@@ -98,7 +98,7 @@ const STY = ['bi', 'it', 'dot', 'dash', 'wavy', 'dbl', 'over', 'box', 'strike'];
 const TENSES = ['P', 'I', 'F', 'A', 'X', 'Y'];
 
 // ---------- state ----------
-const S = { lang: 'en', tr: 'none', on: { P: 1, I: 1, F: 1, A: 1, X: 1, Y: 1 }, vocab: false, last: {}, ptc: 'bi', inf: 'dot', bm: null };
+const S = { lang: 'en', tr: 'none', on: { P: 1, I: 1, F: 1, A: 1, X: 1, Y: 1 }, vocab: false, last: {}, ptc: 'bi', inf: 'dot', bm: null, bms: null };
 try { Object.assign(S, JSON.parse(localStorage.getItem('anagnosis') || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem('anagnosis', JSON.stringify(S)); } catch (e) {} };
 const cache = {};
@@ -133,10 +133,10 @@ function library() {
   D = null; text = null;
   document.title = 'Anagnosis: Greek reader';
   bmButton();
-  const bx = S.bm && TEXTS.find(a => a.id === S.bm.id && ready(a));
+  const bms = bmList();
   $('app').innerHTML = `<div class="wrap">
     <section class="hero"><h1>${esc(t().lib_h)}</h1><p>${esc(t().lib_p)}</p></section>
-    ${bx ? `<a class="cont" id="cont" href="${href(bx, S.bm.book, S.bm.page)}">${BM_SVG}<span><b>${esc(t().bm_cont)}</b><br>${esc(bx.author[S.lang])}, ${esc(bx.title[S.lang])} ${esc(bmWhere(S.bm))}</span></a>` : ''}
+    ${bms.length ? `<div class="conts">${bms.map(([x, m]) => `<a class="cont" href="${href(x, m.book, m.page)}">${BM_SVG}<span><b>${esc(t().bm_cont)}</b><br>${esc(x.author[S.lang])}, ${esc(x.title[S.lang])} ${esc(bmWhere(m))}</span></a>`).join('')}</div>` : ''}
     <nav class="tabs" role="tablist">${['study', 'texts'].map(k => `<button role="tab" data-tab="${k}" aria-selected="${shelfTab() === k}">${esc(t()['tab_' + k])}</button>`).join('')}</nav>
     <div class="shelf">${TEXTS.filter(x => !!x.study === (shelfTab() === 'study')).map(x => `<a class="book${ready(x) ? '' : ' soon'}" href="${href(x, 1)}">
       <div class="gr">${esc(x.gr)}</div>
@@ -157,7 +157,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=20261129h')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=20261129i')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -193,21 +193,27 @@ async function reader(id, b, pg) {
 }
 
 // ---------- bookmark ----------
-// One bookmark, kept in the browser (localStorage): S.bm = { id, book, page, key }.
+// One bookmark per text, kept in the browser (localStorage): S.bms[id] = { id, book, page, key, t }.
+// Setting a bookmark in one text never touches the bookmarks of the others.
 // The red ribbon saves the section at the top of the screen; opening the site returns there.
 const BM_SVG = '<svg viewBox="0 0 24 36" aria-hidden="true"><path d="M1 0h22v34l-11-8-11 8z"/></svg>';
 let bmJump = false, toastT = 0;
 const bmWhere = m => { const x = TEXTS.find(a => a.id === m.id); return x && x.books ? `${ROMAN[m.book]}.${m.key}` : m.key; };
-const bmHere = () => !!(S.bm && text && S.bm.id === text.id && (S.bm.book || null) === (book || null) && String(S.bm.page) === String(page));
+if (S.bm && !S.bms) S.bms = { [S.bm.id]: Object.assign({ t: 0 }, S.bm) };
+if (!S.bms) S.bms = {};
+delete S.bm;
+const bmOf = () => text && S.bms[text.id];
+const bmList = () => Object.values(S.bms).map(m => [TEXTS.find(a => a.id === m.id && ready(a)), m]).filter(p => p[0]).sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
+const bmHere = () => { const m = bmOf(); return !!(m && (m.book || null) === (book || null) && String(m.page) === String(page)); };
 const barBottom = () => { const b = document.querySelector('.bar'); return b && getComputedStyle(b).position === 'sticky' ? Math.max(0, b.getBoundingClientRect().bottom) : 0; };
 function bmButton() {
   const b = $('bm'); b.hidden = !text; document.body.classList.toggle('reading', !!text);
   b.setAttribute('aria-pressed', bmHere()); b.title = t().bm; b.setAttribute('aria-label', t().bm);
   document.querySelectorAll('.sec.bmk').forEach(e => e.classList.remove('bmk'));
-  if (bmHere()) { const e = $('s' + S.bm.key); if (e) e.classList.add('bmk'); }
+  if (bmHere()) { const e = $('s' + bmOf().key); if (e) e.classList.add('bmk'); }
 }
 function bmScroll() {
-  const e = S.bm && $('s' + S.bm.key);
+  const m = bmOf(), e = m && $('s' + m.key);
   if (e) {
     const b = document.querySelector('.bar'), stuck = b && getComputedStyle(b).position === 'sticky' ? b.offsetHeight : 0;
     window.scrollTo({ top: Math.max(0, e.getBoundingClientRect().top + window.scrollY - stuck - 10) });
@@ -219,12 +225,12 @@ function toast(msg) {
 }
 function bmToggle() {
   if (!text) return;
-  const top = barBottom() + 28, secs = [...document.querySelectorAll('#text .sec')];
+  const top = barBottom() + 28, secs = [...document.querySelectorAll('#text .sec[id]')];
   const cur = secs.find(e => e.getBoundingClientRect().bottom > top) || secs[secs.length - 1];
   if (!cur) return;
   const key = cur.id.slice(1);
-  if (bmHere() && S.bm.key === key) { S.bm = null; save(); bmButton(); toast(t().bm_del); return; }
-  S.bm = { id: text.id, book, page, key }; save(); bmButton(); toast(t().bm_set(bmWhere(S.bm)));
+  if (bmHere() && bmOf().key === key) { delete S.bms[text.id]; save(); bmButton(); toast(t().bm_del); return; }
+  S.bms[text.id] = { id: text.id, book, page, key, t: Date.now() }; save(); bmButton(); toast(t().bm_set(bmWhere(S.bms[text.id])));
 }
 
 function sectionHTML(txt, rng) {
@@ -267,7 +273,7 @@ function renderText() {
       ${i > 0 ? `<a class="btn" href="${href(text, book, D.pages[i - 1][0])}">${esc(t().prev)} ${D.pages[i - 1][0]}</a>` : '<span></span>'}
       ${i < D.pages.length - 1 ? `<a class="btn" href="${href(text, book, D.pages[i + 1][0])}">${D.pages[i + 1][0]} ${esc(t().next)}</a>` : ''}
     </div><p class="legend">${esc(t().legend[text.id] || '')}</p>`;
-  if (bmHere()) { const e = $('s' + S.bm.key); if (e) e.classList.add('bmk'); }
+  if (bmHere()) { const e = $('s' + bmOf().key); if (e) e.classList.add('bmk'); }
 }
 
 // ---------- syntactic constructions ----------
@@ -397,7 +403,7 @@ function show(id) {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261129h').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261129i').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true;
@@ -407,7 +413,7 @@ function chdInfo(lem) {
     $('chd').hidden = false; }); }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261129h').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261129i').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -424,7 +430,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261129h').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261129i').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -444,7 +450,7 @@ function govInfo(lem) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null;
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261129h').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261129i').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 function nounInfo(lem, form) {
   loadNouns().then(N => {
@@ -509,7 +515,7 @@ $('app').addEventListener('change', e => { if (e.target.id === 'tr') { S.tr = e.
 $('app').addEventListener('keydown', e => { if (e.key === 'Enter') { const w = e.target.closest('.w'); if (w) show(+w.dataset.i); } });
 $('close').addEventListener('click', hide);
 $('bm').addEventListener('click', bmToggle);
-$('app').addEventListener('click', e => { if (e.target.closest('#cont')) bmJump = true; });
+$('app').addEventListener('click', e => { if (e.target.closest('.cont')) bmJump = true; });
 $('cxt').addEventListener('click', () => {
   cxOn = !cxOn; const X = CXT[S.lang] || CXT.en;
   $('cxt').textContent = cxOn ? X.hide : X.show; cxMark(cxOn);
@@ -532,8 +538,9 @@ document.addEventListener('keydown', e => {
 });
 window.addEventListener('hashchange', () => { hide(); sameLem = null; route(); window.scrollTo({ top: 0 }); });
 // opening the site with no address goes straight to the bookmark
-if (!location.hash.slice(1) && S.bm && TEXTS.find(a => a.id === S.bm.id && ready(a))) {
-  bmJump = true; history.replaceState(null, '', href(TEXTS.find(a => a.id === S.bm.id), S.bm.book, S.bm.page));
+if (!location.hash.slice(1) && bmList().length) {
+  const [x, m] = bmList()[0];
+  bmJump = true; history.replaceState(null, '', href(x, m.book, m.page));
 }
 setLang(S.lang);
 }
