@@ -141,7 +141,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=20261128r')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=20261129a')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -380,7 +380,7 @@ function show(id) {
 }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261128r').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261129a').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -394,12 +394,13 @@ function govInfo(lem) {
     if (!rows || !$('card').classList.contains('on') || $('lem').dataset.l !== lem) return;
     const lg = glossLang(), k = lg === 'ru' ? 1 : lg === 'ka' ? 3 : 2, X = GOVT[lg] || GOVT.en;
     $('gov').innerHTML = `<div class="govh">${esc(X.h)}</div>` + rows.map(r =>
-      `<div class="govr">${r[4] ? `<b lang="grc">${esc(r[4])}</b> ` : ''}<span class="gc ${govCls(r[0])}">${esc(govLabel(r[0], X))}</span> ${itl(r[k] || r[2])}</div>`).join('');
+      `<div class="govr">${r[4] ? `<b lang="grc">${esc(r[4])}</b> ` : ''}<span class="gc ${govCls(r[0])}">${esc(govLabel(r[0], X))}</span> ${itl(r[k] || r[2])}` +
+      (r[5] ? `<div class="gove"><span lang="grc">${esc(r[5])}</span> — <a href="#${esc(r[7])}">${esc(r[6])}</a></div>` : '') + '</div>').join('');
     $('gov').hidden = false;
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null;
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261128r').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261129a').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 function nounInfo(lem, form) {
   loadNouns().then(N => {
