@@ -88,3 +88,8 @@ Code `0` = verb used without object ("без доп."); the 1460 simple lines (+
 `tools/ptc.tsv` (`lemma|key|ru|en|ka`, key = `pres-act`, `aor-mid`, `perf-mid`, `fut-pass`…) holds a
 hand-checked meaning of each participle (lemma + tense/voice) found in the texts.
 `python3 tools/ptc_build.py` writes `data/ptc.json`; the word card shows it as “как причастие / as participle / მიმღეობად”.
+
+## Study materials: E. Cherny, Book of Exercises in Greek Etymology
+The "Study materials" tab holds Greek-only texts without translation. The first is E. Cherny's *Книга упражнений в греческой этимологии* (text of the 6th edition, 19th century, public domain): the Greek exercises of parts I and II and the Aesop fables (`data/cherny-1..3.json`). The Russian exercises, the dictionaries and the 1998 editor's preface are not included.
+Pipeline (`tools/cherny/`, paths inside point to `/tmp/ch` and the GLAUx corpus in `/tmp/gt/glaux`):
+`extract.py` cuts the Greek out of the PDF text (`text.json` is the result) → `lex.py` builds a form→(lemma, tag) lexicon from the GLAUx corpus → `tag.py` tags every word (lexicon with bigram context, then analogy against Cherny's own Greek-Russian dictionary `dict.py`, then the hand-made `man.tsv`) → GLAUx-style XML → `rebuild.sh` (`build.py` + `export_site.py` + `apply_glosses.py`) → `addtitles.py` (exercise and fable titles). The parsing is automatic and context-free, so a few ambiguous forms may be parsed wrongly. New meanings went into `glosses_ru.tsv`, `gloss_ka.json` and `gloss_en_fixes.json`; names were transliterated by `names.py`.

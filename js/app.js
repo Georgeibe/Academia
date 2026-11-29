@@ -14,6 +14,11 @@ const TEXTS = [
     ruLabel: { en: 'Russian — G. A. Yanchevetsky (1878)', ru: 'Русский — Г. А. Янчевецкий (1878)', ka: 'რუსული — გ. იანჩევეცკი (1878)' }, title: { en: 'Cyropaedia', ru: 'Киропедия', ka: 'კიროპედია' },
     author: { en: 'Xenophon', ru: 'Ксенофонт', ka: 'ქსენოფონტი' }, unit: { en: 'Chapter', ru: 'Глава', ka: 'თავი' },
     books: { 1: 'data/cyropaedia-1.json', 2: 'data/cyropaedia-2.json', 3: 'data/cyropaedia-3.json', 4: 'data/cyropaedia-4.json', 5: 'data/cyropaedia-5.json', 6: 'data/cyropaedia-6.json', 7: 'data/cyropaedia-7.json', 8: 'data/cyropaedia-8.json' }, nbooks: 8 },
+  { id: 'cherny', study: true, gr: 'Βιβλίον ἀσκήσεων', title: { en: 'Book of Exercises in Greek Etymology', ru: 'Книга упражнений в греческой этимологии', ka: 'სავარჯიშოების წიგნი ბერძნულ ეტიმოლოგიაში' },
+    author: { en: 'E. Cherny', ru: 'Э. Черный', ka: 'ე. ჩერნი' }, unit: { en: 'Exercise', ru: 'Упражнение', ka: 'სავარჯიშო' },
+    note: { en: 'Greek exercises and Aesop’s fables (6th ed., 19th c.). No translation; automatic parsing.', ru: 'Греческие упражнения и Эзоповы басни (по 6-му изд., XIX в.). Без перевода; разбор автоматический.', ka: 'ბერძნული სავარჯიშოები და ეზოპეს იგავები (VI გამოც., XIX ს.). თარგმანის გარეშე; ავტომატური ანალიზი.' },
+    bookNames: { 1: { en: 'Part I', ru: 'Часть I', ka: 'ნაწილი I' }, 2: { en: 'Part II', ru: 'Часть II', ka: 'ნაწილი II' }, 3: { en: 'Aesop’s fables', ru: 'Эзоповы басни', ka: 'ეზოპეს იგავები' } },
+    books: { 1: 'data/cherny-1.json', 2: 'data/cherny-2.json', 3: 'data/cherny-3.json' }, nbooks: 3 },
 ];
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 
@@ -31,6 +36,7 @@ const T = {
     vocab: 'Page vocabulary', vocab_h: p => `Words on this page (${p})`,
     times: n => `${n}× in this text`, same: 'Mark all forms on this page', unsame: 'Clear marks',
     prev: '←', next: '→', loading: 'Loading the text…', failed: 'The text could not be loaded.',
+    tab_study: 'Study materials', tab_texts: 'Texts', parts: n => `${n} parts`,
     book: 'Book', books_ready: n => `Book${n > 1 ? 's' : ''} ${n === 1 ? 'I' : 'I–' + ROMAN[n]} available`,
     legend: {
       apology: 'Text, lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), based on the Perseus Digital Library. English translation: H. N. Fowler (1914), Perseus, CC BY-SA. Russian translation: M. S. Solovyov (1899–1903), public domain. Georgian translation: Levan Berdzenishvili, used with the translator’s permission. Meanings: Greek Study App dictionary (J. Jansen) and written for this site.',
@@ -51,6 +57,7 @@ const T = {
     vocab: 'Слова страницы', vocab_h: p => `Слова на этой странице (${p})`,
     times: n => `${n}× в этом тексте`, same: 'Отметить все формы на странице', unsame: 'Снять отметки',
     prev: '←', next: '→', loading: 'Загрузка текста…', failed: 'Не удалось загрузить текст.',
+    tab_study: 'Учебные материалы', tab_texts: 'Тексты', parts: n => `${n} части`,
     book: 'Книга', books_ready: n => n === 1 ? 'Доступна книга I' : `Доступны книги I–${ROMAN[n]}`,
     legend: {
       apology: 'Текст, леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0) на основе Perseus Digital Library. Английский перевод: H. N. Fowler (1914), Perseus, CC BY-SA. Русский перевод: М. С. Соловьёв (1899–1903), общественное достояние. Грузинский перевод: Леван Бердзенишвили, публикуется с разрешения переводчика. Значения: словарь Greek Study App (J. Jansen) и составленные для этого сайта.',
@@ -71,6 +78,7 @@ const T = {
     vocab: 'გვერდის ლექსიკა', vocab_h: p => `ამ გვერდის სიტყვები (${p})`,
     times: n => `${n}-ჯერ ამ ტექსტში`, same: 'ამ გვერდზე ყველა ფორმის მონიშვნა', unsame: 'მონიშვნის მოხსნა',
     prev: '←', next: '→', loading: 'ტექსტი იტვირთება…', failed: 'ტექსტის ჩატვირთვა ვერ მოხერხდა.',
+    tab_study: 'სასწავლო მასალა', tab_texts: 'ტექსტები', parts: n => `${n} ნაწილი`,
     book: 'წიგნი', books_ready: n => n === 1 ? 'ხელმისაწვდომია I წიგნი' : `ხელმისაწვდომია I–${ROMAN[n]} წიგნები`,
     legend: {
       apology: 'ტექსტი, ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0), Perseus Digital Library-ის საფუძველზე. ინგლისური თარგმანი: H. N. Fowler (1914), Perseus, CC BY-SA. რუსული თარგმანი: მ. ს. სოლოვიოვი (1899–1903), საზოგადოებრივი საკუთრება. ქართული თარგმანი: ლევან ბერძენიშვილი, ქვეყნდება მთარგმნელის ნებართვით. მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის შედგენილი.',
@@ -114,6 +122,7 @@ function setLang(l) {
 }
 
 // ---------- library ----------
+const shelfTab = () => S.tab === 'texts' ? 'texts' : 'study';
 function library() {
   D = null; text = null;
   document.title = 'Anagnosis: Greek reader';
@@ -122,10 +131,11 @@ function library() {
   $('app').innerHTML = `<div class="wrap">
     <section class="hero"><h1>${esc(t().lib_h)}</h1><p>${esc(t().lib_p)}</p></section>
     ${bx ? `<a class="cont" id="cont" href="${href(bx, S.bm.book, S.bm.page)}">${BM_SVG}<span><b>${esc(t().bm_cont)}</b><br>${esc(bx.author[S.lang])}, ${esc(bx.title[S.lang])} ${esc(bmWhere(S.bm))}</span></a>` : ''}
-    <div class="shelf">${TEXTS.map(x => `<a class="book${ready(x) ? '' : ' soon'}" href="${href(x, 1)}">
+    <nav class="tabs" role="tablist">${['study', 'texts'].map(k => `<button role="tab" data-tab="${k}" aria-selected="${shelfTab() === k}">${esc(t()['tab_' + k])}</button>`).join('')}</nav>
+    <div class="shelf">${TEXTS.filter(x => !!x.study === (shelfTab() === 'study')).map(x => `<a class="book${ready(x) ? '' : ' soon'}" href="${href(x, 1)}">
       <div class="gr">${esc(x.gr)}</div>
       <div class="au">${esc(x.author[S.lang])} · ${esc(x.title[S.lang])}</div>
-      ${x.books ? `<div class="meta">${esc(t().books_ready(nBooks(x)))}</div>` : ''}
+      ${x.note ? `<div class="meta">${esc(x.note[S.lang])}</div>` : x.books ? `<div class="meta">${esc(t().books_ready(nBooks(x)))}</div>` : ''}
       <span class="tag">${esc(ready(x) ? t().open : t().soon)}</span></a>`).join('')}</div>
     <section class="howto"><h2>${esc(t().how_h)}</h2><p>${esc(t().how_p)}</p></section></div>`;
 }
@@ -141,7 +151,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=20261129d')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=20261129e')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -152,17 +162,17 @@ async function reader(id, b, pg) {
   document.title = `${x.title[S.lang]} ${where} · Anagnosis`;
   const hasRu = Object.keys(D.tr.ru || {}).length > 0, hasEn = Object.keys(D.tr.en || {}).length > 0, hasKa = Object.keys(D.tr.ka || {}).length > 0;
   const bookNav = x.books ? `<nav class="pages books" aria-label="${esc(t().book)}">${Array.from({ length: x.nbooks }, (_, i) => i + 1)
-    .map(n => `<button data-b="${n}" aria-current="${n === b}" ${x.books[n] ? '' : 'disabled'}>${esc(t().book)} ${ROMAN[n]}</button>`).join('')}</nav>` : '';
+    .map(n => `<button data-b="${n}" aria-current="${n === b}" ${x.books[n] ? '' : 'disabled'}>${esc(x.bookNames ? x.bookNames[n][S.lang] : t().book + ' ' + ROMAN[n])}</button>`).join('')}</nav>` : '';
   $('app').innerHTML = `
     <div class="bar"><div class="wrap">
-      <div class="title"><a href="#">${esc(t().back)}</a><h1>${esc(x.author[S.lang])}, ${esc(x.title[S.lang])}${x.books ? ' ' + ROMAN[b] : ''}</h1></div>
+      <div class="title"><a href="#">${esc(t().back)}</a><h1>${esc(x.author[S.lang])}, ${esc(x.title[S.lang])}${x.books ? ' · ' + (x.bookNames ? x.bookNames[b][S.lang] : ROMAN[b]) : ''}</h1></div>
       ${bookNav}
       <nav class="pages" aria-label="${esc(x.unit[S.lang])}">${pages.map(p => `<button data-p="${p}" aria-current="${p === page}">${p}</button>`).join('')}</nav>
       <div class="ctrl">
         <div class="key" role="group">${TENSES.map(k => `<button class="T${k}" data-t="${k}" aria-pressed="${!!S.on[k]}"><i></i>${esc(t().tense[k])}</button>`).join('')}<span class="gearw"><button class="gear" id="gear" aria-expanded="false" title="${esc(t().marks)}" aria-label="${esc(t().marks)}">⚙</button><div class="marks" id="marks" hidden><div><label for="mptc">${esc(t().ptc)}</label><select id="mptc">${STY.map(k => `<option value="${k}" ${S.ptc === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div><div><label for="minf">${esc(t().inf)}</label><select id="minf">${STY.map(k => `<option value="${k}" ${S.inf === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div></div></span></div>
         <div class="opts">
-          <label for="tr">${esc(t().trans)}</label>
-          <select id="tr"><option value="none">${esc(t().none)}</option><option value="en" ${hasEn ? '' : 'disabled'}>${esc(t().en)}</option>
+          <label for="tr" ${x.study ? 'hidden' : ''}>${esc(t().trans)}</label>
+          <select id="tr" ${x.study ? 'hidden' : ''}><option value="none">${esc(t().none)}</option><option value="en" ${hasEn ? '' : 'disabled'}>${esc(t().en)}</option>
             <option value="ru" ${hasRu ? '' : 'disabled'}>${esc(hasRu ? (x.ruLabel ? x.ruLabel[S.lang] : t().ru) : t().ru_soon)}</option>${hasKa ? `<option value="ka">${esc(x.kaLabel ? x.kaLabel[S.lang] : t().ka)}</option>` : ''}</select>
           <button class="btn" id="vb" aria-pressed="${S.vocab}">${esc(t().vocab)}</button>
         </div>
@@ -242,7 +252,8 @@ function renderText() {
   const p = D.pages.find(x => x[0] === page);
   const i = D.pages.indexOf(p);
   const tr = S.tr !== 'none' ? (D.tr[S.tr] || {}) : null;
-  $('text').innerHTML = (S.vocab ? vocabHTML(p) : '') + p[1].map(([vs, txt, rng], k) => {
+  const ttl = D.titles && D.titles[page];
+  $('text').innerHTML = (S.vocab ? vocabHTML(p) : '') + (ttl ? `<div class="sec"><span class="m"></span><h2 class="ptitle">${esc(ttl)}</h2></div>` : '') + p[1].map(([vs, txt, rng], k) => {
     const key = secKey(page, vs);
     const label = STEPH() ? (k === 0 ? page : '') + 'abcde'[vs - 1] : (k === 0 ? `${page}.${vs}` : vs);
     return `<div class="sec" id="s${key}"><span class="m">${label}</span><p class="t">${sectionHTML(txt, rng)}</p>${tr && tr[key] ? `<p class="tr">${esc(tr[key].replace(/^¶\s*/, '').replace(/\s*¶\s*/g, ' '))}</p>` : ''}</div>`;
@@ -380,7 +391,7 @@ function show(id) {
 }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261129d').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261129e').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -397,7 +408,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261129d').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261129e').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -417,7 +428,7 @@ function govInfo(lem) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null;
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261129d').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261129e').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 function nounInfo(lem, form) {
   loadNouns().then(N => {
@@ -456,6 +467,8 @@ function route() {
 // ---------- events ----------
 document.querySelector('.lang').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.lang); });
 $('app').addEventListener('click', e => {
+  const tb = e.target.closest('[data-tab]');
+  if (tb) { S.tab = tb.dataset.tab; save(); library(); return; }
   if (e.target.id === 'gear') { const m = $('marks'); m.hidden = !m.hidden; e.target.setAttribute('aria-expanded', !m.hidden); return; }
   if ($('marks') && !$('marks').hidden && !e.target.closest('.gearw')) { $('marks').hidden = true; $('gear').setAttribute('aria-expanded', 'false'); }
   const bb = e.target.closest('.books button');

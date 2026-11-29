@@ -161,3 +161,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 #card .pt { margin: 6px 0 2px; font-size: 15px; }
 #card .pth { opacity: .65; font-size: 13px; font-style: italic; }
 #card .gc.nil { background: #5f5a52; }
+.tabs{display:flex;gap:6px;margin:22px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{font:600 16px/1 inherit;font-family:inherit;padding:10px 14px;border:0;background:none;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.title a{flex-shrink:0}
+.ptitle{font:600 18px/1.3 "Gentium Book Plus",serif;color:var(--mute);margin:6px 0 0}
