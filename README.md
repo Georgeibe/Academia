@@ -103,3 +103,8 @@ The scan was read by Tesseract (polytonic model) combined with the Google text l
 ### J. W. White, First Greek Book
 The third study book is John Williams White's *First Greek Book* (Boston 1896, public domain): the Greek exercises and the Anabasis reading lessons of lessons 3–80, 1067 sentences (`data/white.json`; one page per lesson, numbered as in the book). English exercises, grammar, vocabularies and notes are not included. Files are in `tools/white/`.
 Pages were read by Tesseract (`ext2.py` cuts the numbered exercise sections, `norm.py` fixes long-vowel marks against the lexicon), then every section was proofread by hand against the page images (`corr.py`; `apply.py` writes `final.json`). Tagging as for Kühner (`tag_wh.py`, plus `man.tsv`); `rebuild.sh` builds the data and adds the Russian lesson titles (`titles.json`); new meanings are in `gl.tsv`.
+
+### Noun paradigms for Cherny / Kühner / White
+`data/nouns.json` now also covers nouns from the newer study texts. Built with
+`tools/noun_build_new.py` (headword genitive/article taken from the dictionary entry
+when missing), with manual overrides in `tools/noun_manual_new.py`; existing entries are kept.
