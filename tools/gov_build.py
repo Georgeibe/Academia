@@ -1,9 +1,9 @@
 """Build data/gov.json (verb government) from tools/gov.tsv.
 gov.tsv lines: lemma|code|ru|en|ka|form|example|ref|hash   (form, example, ref, hash may be empty)
-codes: g d a aa ag ad ai di gi i p ap dp gp dg.  Example = a short Greek quote from our texts
+codes: 0 (no object) g d a aa ag ad ai di gi i p ap dp gp dg.  Example = a short Greek quote from our texts
 (found via the GLAUx treebank and checked by hand), ref = 'Anab. 1.3.5', hash = page anchor on the site."""
 import json
-CODES={'g','d','a','aa','ag','ad','ai','di','gi','i','p','ap','dp','gp','dg'}
+CODES={'0','g','d','a','aa','ag','ad','ai','di','gi','i','p','ap','dp','gp','dg'}
 out={}; bad=[]; nex=0
 for n,l in enumerate(open('tools/gov.tsv',encoding='utf8'),1):
     l=l.rstrip('\n')

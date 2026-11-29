@@ -81,6 +81,8 @@ Georgian word meanings and Georgian grammatical labels: `tools/gloss_ka.json` ho
 The optional last field is a special form (e.g. πείθομαι, δεῖ). Words in `_..._` are shown in italics.
 Rebuild with `python3 tools/gov_build.py` → `data/gov.json` (shown in the word card under the meaning).
 
+Code `0` = verb used without object ("без доп."); the 1460 simple lines (+ acc. / no object) were classified by hand, with prepositions and examples taken from the treebank.
+
 ## Participle meanings
 
 `tools/ptc.tsv` (`lemma|key|ru|en|ka`, key = `pres-act`, `aor-mid`, `perf-mid`, `fut-pass`…) holds a

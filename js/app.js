@@ -141,7 +141,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=20261129b')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=20261129c')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -380,7 +380,7 @@ function show(id) {
 }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261129b').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261129c').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -397,13 +397,13 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261129b').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261129c').then(r => r.json()).catch(() => ({})));
 const GOVT = {
-  ru: { h: 'Управление', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
-  en: { h: 'Government', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
-  ka: { h: 'მართვა', g: 'ნათ.', d: 'მიც.', a: 'ბრალ.', i: 'ინფ.', p: 'მიმღ.', aa: '2 ბრალ.' } };
-const govLabel = (c, X) => '+ ' + (c === 'aa' ? X.aa : c.split('').map(k => X[k]).join(' + '));
-const govCls = c => c === 'i' || c === 'p' ? 'inf' : c[0] === 'g' ? 'gen' : c[0] === 'd' ? 'dat' : 'acc';
+  ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
+  en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
+  ka: { h: 'მართვა', '0': 'უობიექტო', g: 'ნათ.', d: 'მიც.', a: 'ბრალ.', i: 'ინფ.', p: 'მიმღ.', aa: '2 ბრალ.' } };
+const govLabel = (c, X) => c === '0' ? X['0'] : '+ ' + (c === 'aa' ? X.aa : c.split('').map(k => X[k]).join(' + '));
+const govCls = c => c === '0' ? 'nil' : c === 'i' || c === 'p' ? 'inf' : c[0] === 'g' ? 'gen' : c[0] === 'd' ? 'dat' : 'acc';
 const itl = s => esc(s).replace(/_([^_]+)_/g, '<i>$1</i>');
 function govInfo(lem) {
   loadGov().then(G => {
@@ -417,7 +417,7 @@ function govInfo(lem) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null;
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261129b').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261129c').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 function nounInfo(lem, form) {
   loadNouns().then(N => {
