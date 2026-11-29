@@ -56,5 +56,8 @@ for lem in site:
     if len(texts)>3: continue
     out[lem]=' ‖ '.join(dict.fromkeys(t for t in texts if t))
 out={k:v for k,v in out.items() if v}
+# homonyms (see tools/apply_glosses.py): δέω² = bind; δέω = need (Cherny's δέομαι)
+if 'δέω' in out and 'δέομαι' in out:
+    out['δέω²']=out['δέω']; out['δέω']='δέομαι '+out['δέομαι']
 json.dump(out,open('data/chdict.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(site),len(out))

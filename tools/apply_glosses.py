@@ -37,6 +37,37 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(os.path.basename(f), 'lemmas', len(d['L']), 'ka', nka, 'ru fixed', nru)
 
+# ---------- homonyms: δέω "bind" (δήσω, ἔδησα, δέδεκα, δέδεμαι, ἐδέθην) vs δέω "need" ----------
+# GLAUx gives both the lemma δέω; unambiguous "bind" forms get their own lemma 'δέω²'.
+import re, unicodedata
+def _plain(s):
+    return ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if not unicodedata.combining(c))
+_BIND = re.compile(r'^(ε?δησ|ε?δεδε[μνσθκ]|ε?δεθ)')
+HOMO = {'δέω': ('δέω²', 'δέω, δήσω, ἔδησα, δέδεκα, δέδεμαι, ἐδέθην', _BIND)}
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'L' not in d:
+        continue
+    ch = False
+    for src, (dst, head, rx) in HOMO.items():
+        li = next((i for i, l in enumerate(d['L']) if l[0] == src), None)
+        if li is None:
+            continue
+        ws = [w for w in d['W'] if w[1] == li and rx.match(_plain(w[0]))]
+        if not ws:
+            continue
+        ni = next((i for i, l in enumerate(d['L']) if l[0] == dst), None)
+        if ni is None:
+            ni = len(d['L']); d['L'].append([dst, head, d['L'][li][2], en.get(dst, ''), ru.get(dst, ''), 0, ka.get(dst, '')])
+        for w in ws:
+            w[1] = ni
+        d['L'][li][5] = sum(1 for w in d['W'] if w[1] == li)
+        d['L'][ni][5] = sum(1 for w in d['W'] if w[1] == ni)
+        ch = True
+    if ch:
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(os.path.basename(f), 'homonyms split')
+
 
 # ---------- Georgian parse labels: P entry [en, ru] -> [en, ru, ka] ----------
 POS = {'verb': 'ზმნა', 'noun': 'არსებითი სახელი', 'adjective': 'ზედსართავი სახელი', 'adverb': 'ზმნიზედა',
