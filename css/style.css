@@ -4,9 +4,9 @@
    COLOUR and TYPE: paper white / night ink, six tense colours, Aegean blue for links; Gentium Book Plus + Inter
    LAYOUT: slim header, sticky page strip and controls, one text column, card at the bottom */
 :root{color-scheme:light dark;
---bg:light-dark(#fcfbf8,#14130f);--ink:light-dark(#1c1a15,#ece8de);--mute:light-dark(#726b5c,#a29c8e);
---line:light-dark(#e6e1d6,#2f2c25);--soft:light-dark(#f2efe8,#1d1c17);--link:light-dark(#1f5fa8,#7fb2ee);
---card:#2a2419;--cardink:#f7f0e2;--hi:light-dark(#ffe98a,#5c4b00);
+--bg:light-dark(#eee2cb,#14130f);--ink:light-dark(#1c1a15,#ece8de);--mute:light-dark(#655d4e,#a29c8e);
+--line:light-dark(#d9c9aa,#2f2c25);--soft:light-dark(#e6d7ba,#1d1c17);--link:light-dark(#1f5fa8,#7fb2ee);
+--card:#2a2419;--cardink:#f7f0e2;--hi:light-dark(#fad66a,#5c4b00);
 --TP:light-dark(#0a922a,#4ed46a);--TI:light-dark(#cf6a06,#ffa54d);--TF:light-dark(#1f6fd0,#6fb0ff);
 --TA:light-dark(#d41c1c,#ff6b6b);--TX:light-dark(#8a1ee0,#c18bff);--TY:light-dark(#bf00bf,#ff7bff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
