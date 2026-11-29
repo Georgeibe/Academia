@@ -151,7 +151,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=20261129e')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=20261129f')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -382,16 +382,26 @@ function show(id) {
   $('same').dataset.l = w[1];
   $('dc').hidden = true; $('pd').hidden = true; $('par').hidden = true; parOpen = false;
   if (L[2] === 'noun') nounInfo(L[0], w[0]);
-  $('gov').hidden = true; $('pt').hidden = true; if (L[2] === 'verb') { govInfo(L[0]); ptcInfo(L[0], P[0]); }
+  $('gov').hidden = true; $('pt').hidden = true; chdInfo(L[0]); if (L[2] === 'verb') { govInfo(L[0]); ptcInfo(L[0], P[0]); }
   cxShow(id);
   $('card').classList.add('on');
   if (sel) sel.classList.remove('sel');
   sel = document.querySelector(`[data-i="${id}"]`);
   if (sel) sel.classList.add('sel');
 }
+// ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
+let CHD = null;
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261129f').then(r => r.json()).catch(() => ({})));
+const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
+function chdInfo(lem) {
+  $('chd').hidden = true;
+  loadChd().then(C => { const v = C[lem];
+    if (!v || !$('card').classList.contains('on') || $('lem').dataset.l !== lem) return;
+    $('chd').innerHTML = `<span class="pth">${esc(CHDH[S.lang] || CHDH.ru)}:</span> ${esc(v)}`;
+    $('chd').hidden = false; }); }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261129e').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261129f').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -408,7 +418,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261129e').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261129f').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -428,7 +438,7 @@ function govInfo(lem) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null;
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261129e').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261129f').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 function nounInfo(lem, form) {
   loadNouns().then(N => {
