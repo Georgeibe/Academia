@@ -157,7 +157,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=20261129i')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=20261129j')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -195,7 +195,7 @@ async function reader(id, b, pg) {
 // ---------- bookmark ----------
 // One bookmark per text, kept in the browser (localStorage): S.bms[id] = { id, book, page, key, t }.
 // Setting a bookmark in one text never touches the bookmarks of the others.
-// The red ribbon saves the section at the top of the screen; opening the site returns there.
+// The red ribbon saves the section at the top of the screen; opening the site in a new tab returns there (a refresh of the library does not).
 const BM_SVG = '<svg viewBox="0 0 24 36" aria-hidden="true"><path d="M1 0h22v34l-11-8-11 8z"/></svg>';
 let bmJump = false, toastT = 0;
 const bmWhere = m => { const x = TEXTS.find(a => a.id === m.id); return x && x.books ? `${ROMAN[m.book]}.${m.key}` : m.key; };
@@ -403,7 +403,7 @@ function show(id) {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261129i').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261129j').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true;
@@ -413,7 +413,7 @@ function chdInfo(lem) {
     $('chd').hidden = false; }); }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261129i').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261129j').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -430,7 +430,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261129i').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261129j').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -450,7 +450,7 @@ function govInfo(lem) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null;
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261129i').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261129j').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 function nounInfo(lem, form) {
   loadNouns().then(N => {
@@ -538,7 +538,10 @@ document.addEventListener('keydown', e => {
 });
 window.addEventListener('hashchange', () => { hide(); sameLem = null; route(); window.scrollTo({ top: 0 }); });
 // opening the site with no address goes straight to the bookmark
-if (!location.hash.slice(1) && bmList().length) {
+// only once per tab: a refresh of the library page stays on the library
+let firstVisit = true;
+try { firstVisit = !sessionStorage.getItem('anagnosis-open'); sessionStorage.setItem('anagnosis-open', '1'); } catch (e) {}
+if (firstVisit && !location.hash.slice(1) && bmList().length) {
   const [x, m] = bmList()[0];
   bmJump = true; history.replaceState(null, '', href(x, m.book, m.page));
 }
