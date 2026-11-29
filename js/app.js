@@ -456,10 +456,17 @@ function nounInfo(lem, form) {
     $('par').hidden = !n[3]; $('par').textContent = t().par;
   });
 }
+// article by gender: sg N G D A V, pl N G D A V (vocative with ὦ)
+const ART = {
+  m: ['ὁ', 'τοῦ', 'τῷ', 'τόν', 'ὦ', 'οἱ', 'τῶν', 'τοῖς', 'τούς', 'ὦ'],
+  f: ['ἡ', 'τῆς', 'τῇ', 'τήν', 'ὦ', 'αἱ', 'τῶν', 'ταῖς', 'τάς', 'ὦ'],
+  n: ['τό', 'τοῦ', 'τῷ', 'τό', 'ὦ', 'τά', 'τῶν', 'τοῖς', 'τά', 'ὦ'],
+};
 function paradigmHTML() {
   const { n, form } = curNoun; const F = n[3].split('|'), st = n[4], me = plainAcc(form);
   const hasPl = F.slice(5).some(Boolean);
-  const cell = i => F[i] ? `<td class="${st[i] === 'g' ? 'rc' : ''}${plainAcc(F[i]) === me ? ' me' : ''}">${esc(F[i])}</td>` : '<td>—</td>';
+  const A = ART[n[2]], art = i => A ? `<span class="art">${A[i]}</span> ` : '';
+  const cell = i => F[i] ? `<td class="${st[i] === 'g' ? 'rc' : ''}${plainAcc(F[i]) === me ? ' me' : ''}">${art(i)}${esc(F[i])}</td>` : '<td>—</td>';
   let h = `<table><tr><th></th><th>${esc(t().sg)}</th>${hasPl ? `<th>${esc(t().pl)}</th>` : ''}</tr>`;
   for (let c = 0; c < 5; c++) h += `<tr><th>${esc(t().cases[c])}</th>${cell(c)}${hasPl ? cell(c + 5) : ''}</tr>`;
   h += '</table>';
