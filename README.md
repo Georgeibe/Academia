@@ -98,3 +98,8 @@ Pipeline (`tools/cherny/`, paths inside point to `/tmp/ch` and the GLAUx corpus 
 ### R. Kühner, A New Greek Delectus
 The second study book is R. Kühner's *A New Greek Delectus* (translated by A. Allen, London 1839, public domain): the Greek "Translate into English" sentences of all 74 exercises, 1116 sentences (`data/kuehner.json`). The English sentences, vocabularies and footnotes are not included. Files are in `tools/kuehner/`.
 The scan was read by Tesseract (polytonic model) combined with the Google text layer (`hyb.py`, `post.py`), then every exercise was proofread by hand against the page images; the corrections are in `corr.py` and `apply.py` writes `final.json`. Book misprints were corrected silently (e.g. πυρευθῆναι → πορευθῆναι). Tagging uses the same method as Cherny (`tag_ku.py`, hand-made forms in `man.tsv`); `rebuild.sh` builds the data file, `titles.py` holds the Russian exercise titles, `gl.tsv` the new meanings (EN/RU/KA).
+
+
+### J. W. White, First Greek Book
+The third study book is John Williams White's *First Greek Book* (Boston 1896, public domain): the Greek exercises and the Anabasis reading lessons of lessons 3–80, 1067 sentences (`data/white.json`; one page per lesson, numbered as in the book). English exercises, grammar, vocabularies and notes are not included. Files are in `tools/white/`.
+Pages were read by Tesseract (`ext2.py` cuts the numbered exercise sections, `norm.py` fixes long-vowel marks against the lexicon), then every section was proofread by hand against the page images (`corr.py`; `apply.py` writes `final.json`). Tagging as for Kühner (`tag_wh.py`, plus `man.tsv`); `rebuild.sh` builds the data and adds the Russian lesson titles (`titles.json`); new meanings are in `gl.tsv`.
