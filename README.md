@@ -80,3 +80,9 @@ Georgian word meanings and Georgian grammatical labels: `tools/gloss_ka.json` ho
 `lemma|code|ru|en|ka[|form]`. Codes: g d a (gen./dat./acc.), aa (two acc.), ag ad ai di gi dg dp gp ap (combinations; i = infinitive, p = participle), i, p.
 The optional last field is a special form (e.g. πείθομαι, δεῖ). Words in `_..._` are shown in italics.
 Rebuild with `python3 tools/gov_build.py` → `data/gov.json` (shown in the word card under the meaning).
+
+## Participle meanings
+
+`tools/ptc.tsv` (`lemma|key|ru|en|ka`, key = `pres-act`, `aor-mid`, `perf-mid`, `fut-pass`…) holds a
+hand-checked meaning of each participle (lemma + tense/voice) found in the texts.
+`python3 tools/ptc_build.py` writes `data/ptc.json`; the word card shows it as “как причастие / as participle / მიმღეობად”.
