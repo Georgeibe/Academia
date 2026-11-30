@@ -108,3 +108,10 @@ Pages were read by Tesseract (`ext2.py` cuts the numbered exercise sections, `no
 `data/nouns.json` now also covers nouns from the newer study texts. Built with
 `tools/noun_build_new.py` (headword genitive/article taken from the dictionary entry
 when missing), with manual overrides in `tools/noun_manual_new.py`; existing entries are kept.
+
+### Cherny: translation from Russian into Greek
+Under each lesson of Part I the site shows the book's Russian exercise with a composer (`js/compose.js`):
+type the start of a word (Latin or Greek, no accents) and pick a form from all forms known to the site (`data/forms.txt`).
+Words are checked against the vocabulary of this and earlier lessons (Cherny's "Слова к части первой" + lemmas of the Greek exercises).
+Greek keys (not in the book) are hand-made, in `tools/cherny/ru_keys.json`; so far lesson 1.
+Rebuild: `python3 tools/cherny/ru_extract.py; python3 tools/cherny/ru_vocab.py; python3 tools/cherny/compose_build.py` (needs /tmp/cherny.txt).

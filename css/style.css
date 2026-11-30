@@ -170,3 +170,28 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 #card .chd{margin:6px 0 2px;font-size:14px;opacity:.85}
 .conts{display:flex;flex-direction:column;gap:8px;margin:0 0 22px}
 .conts .cont{margin:0}
+/* Cherny: translation from Russian (js/compose.js) */
+.cmp{margin:36px 0 10px;padding:18px 18px 12px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.cmp h2{font:700 21px/1.25 "Gentium Book Plus",serif;margin:0 0 6px}.cmp h3{font:700 16px/1.3 Inter,sans-serif;margin:10px 0 4px}.cmp h4{margin:8px 0 2px;font-size:14px}
+.cmp-src,.cmp-help{font-size:13.5px;color:var(--mute);margin:0 0 12px}.cmp-help{margin:14px 0 0}
+.cmp-nav{display:flex;align-items:center;gap:8px}.cmp-nav span{flex:1;text-align:center;color:var(--mute);font-size:14px}
+.cmp-dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:10px 0 4px}
+.cmp-dots i{width:11px;height:11px;border-radius:50%;background:var(--line);cursor:pointer}.cmp-dots i.cur{outline:2px solid var(--ink)}.cmp-dots i.ok{background:var(--TP)}.cmp-dots i.bad{background:var(--TA)}
+.cmp-ru{font:clamp(20px,2.4vw,24px)/1.45 "Gentium Book Plus",serif;margin:10px 0 14px}
+.cmp-ans{min-height:58px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:text}
+.cmp .chip{font:21px "Gentium Book Plus",serif;padding:3px 10px;border-radius:8px;background:var(--soft);border:1px solid var(--line);cursor:pointer}
+.cmp .chip.ok,.cmp .chip.ok0{border-color:var(--TP);color:var(--TP)}.cmp .chip.bad{border-color:var(--TA);color:var(--TA);text-decoration:line-through}
+.cmp .chip.warn,.cmp .chip.form,.cmp .chip.out{border-color:var(--TI);color:var(--TI)}
+#cinp{flex:1;min-width:140px;border:0;outline:0;background:none;font:21px "Gentium Book Plus",serif;color:var(--ink);padding:4px}
+.cmp-sug{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;max-height:310px;overflow:auto}
+.cmp-sug button{display:flex;flex-direction:column;align-items:flex-start;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;color:var(--ink)}
+.cmp-sug button.les{border-color:var(--mute)}
+.cmp-sug b{font:400 20px "Gentium Book Plus",serif}.cmp-sug small{font-size:11.5px;color:var(--mute)}.cmp .more{color:var(--mute);font-size:13px;align-self:center}
+.cmp-act{display:flex;gap:8px;flex-wrap:wrap}.cmp-act .pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cmp-res{margin-top:12px;font-size:15px}.cmp-res .fb{margin:0;padding-left:20px}.cmp-res li{margin:4px 0}
+.cmp-ok{color:var(--TP)}.cmp-w,.cmp-out{color:var(--TI)}.cmp-bad{color:var(--TA)}
+.cmp .why{border:1px solid var(--line);border-radius:6px;background:none;font-size:13px;padding:2px 8px;cursor:pointer;color:var(--ink)}
+.cmp-key{font:22px "Gentium Book Plus",serif;margin:8px 0 0}
+.cmp-voc{margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:14.5px}
+.cmp-voc .vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:3px 16px}.cmp-voc b,.cmp-voc .gw{font-family:"Gentium Book Plus",serif;font-size:17px}
+.cmp-voc summary{cursor:pointer;margin-top:10px;font-weight:600}
