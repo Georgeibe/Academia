@@ -13,7 +13,7 @@ def ru_ex(a,b):
         l=L[i].strip()
         m=ROM.match(l)
         if m: greek=rom(m.group(1)); cur=None; continue
-        m=re.match(r'^(\d+)\.$',l)
+        m=re.match(r'^(\d+)\.+$',l)
         if m: cur={'n':int(m.group(1)),'after':greek,'lines':[]}; ex.append(cur); continue
         if cur is None: continue
         if not l or re.match(r'^\d+\)',l) or re.match(r'^\d+$',l) or l.startswith('III. Примѣры') or re.match(r'^Часть (первая|вторая) ·',l) or l=='⁓ ⁓ ⁓': continue
@@ -32,7 +32,7 @@ def ru_ex2(a,b):
         if re.match(r'^\d+$',l) or l.startswith('III. Примѣры') or re.match(r'^Часть (первая|вторая) ·',l): skip=False; continue
         m=ROM.match(l)
         if m: greek=rom(m.group(1)); cur=None; skip=False; continue
-        m=re.match(r'^(\d+)\.$',l)
+        m=re.match(r'^(\d+)\.+$',l)
         if m: cur={'n':int(m.group(1)),'after':greek,'lines':[]}; ex.append(cur); skip=False; continue
         if cur is None: continue
         if re.match(r'^\d+\)',l): skip=True

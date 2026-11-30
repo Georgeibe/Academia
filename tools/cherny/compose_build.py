@@ -53,7 +53,7 @@ for p in d['pages']:
     n=p[0]; e=EX.get(n)
     gl=sorted({d['L'][d['W'][i-1][1]][0].rstrip('²') for s in p[1] for i in range(s[2][0],s[2][1]+1)})
     rec={'gl':gl,'voc':[[g,r,head_lemma(g,r)] for g,r in VOC.get(n,[])]}
-    if e: rec['n']=e['n']; rec['s']=[HDR.sub('',x[1]).strip() for x in e['s']]
+    if e: rec['n']=e['n']; rec['s']=[re.sub(r'\s*\(См\. синт\..*$','',HDR.sub('',x[1]).replace('страш* Так напечатаны в этой книге все стихи: ямбические триметры (см. Эт. § 141) и гексаметры (Эт. § 94). ны','страшны').replace('прот[…] ','против ')).strip() for x in e['s']]
     if FN.get(n): rec['fn']=[x for x in FN[n] if not x.startswith('прибавь') and not x.startswith('вм.')]
     if str(n) in keys: rec['key']=keys[str(n)]
     out[n]=rec

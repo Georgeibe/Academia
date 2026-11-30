@@ -5,7 +5,7 @@
 // Where a key exists (data/cherny-ru.json: key) the answer is checked against it; otherwise only the vocabulary is checked.
 // app.js calls window.CMP(text, book, page) after drawing a page.
 {
-const V = '20261130d';
+const V = '20261130e';
 let R = null, F = null, LEMS = null, BYF = null, LES = null, cur = 0, lesson = 0;
 const ST = {};
 const $ = id => document.getElementById(id);
