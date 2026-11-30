@@ -5,7 +5,7 @@
 // Where a key exists (data/cherny-ru.json: key) the answer is checked against it; otherwise only the vocabulary is checked.
 // app.js calls window.CMP(text, book, page) after drawing a page.
 {
-const V = '20261130e';
+const V = '20261130f';
 let R = null, F = null, LEMS = null, BYF = null, LES = null, cur = 0, lesson = 0;
 const ST = {};
 const $ = id => document.getElementById(id);
@@ -134,7 +134,7 @@ function check() {
     $('cres').innerHTML = L.length ? `<ul class="fb">${L.map(x => `<li>${x}</li>`).join('')}</ul>` : 'Все слова из словаря уроков. Ключа к этому упражнению пока нет — сверьте перевод сами.';
     return;
   }
-  const tgt = K.tg[cur].map((t, i) => ({ f: t[0], l: t[1], p: t[2], o: t[3], i }));
+  const tgt = K.tg[cur].map((t, i) => ({ f: low(t[0]), l: t[1], p: t[2], o: t[3], i }));
   let left = [...tgt]; const res = ans.map(() => 'bad'), hit = ans.map(() => null);
   const pass = (test, cls) => ans.forEach((w, i) => { if (res[i] !== 'bad') return; const j = left.findIndex(t => test(t, w)); if (j >= 0) { hit[i] = left[j]; left.splice(j, 1); res[i] = cls; } });
   pass((t, w) => t.f === w || eqv(t, w), 'ok');

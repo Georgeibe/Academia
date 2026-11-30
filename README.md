@@ -113,5 +113,6 @@ when missing), with manual overrides in `tools/noun_manual_new.py`; existing ent
 Under each lesson of Part I the site shows the book's Russian exercise with a composer (`js/compose.js`):
 type the start of a word (Latin or Greek, no accents) and pick a form from all forms known to the site (`data/forms.txt`).
 Words are checked against the vocabulary of this and earlier lessons (Cherny's "Слова к части первой" + lemmas of the Greek exercises).
-Greek keys (not in the book) are hand-made, in `tools/cherny/ru_keys.json`; so far lesson 1.
-Rebuild: `python3 tools/cherny/ru_extract.py; python3 tools/cherny/ru_vocab.py; python3 tools/cherny/compose_build.py` (needs /tmp/cherny.txt).
+Greek keys (not in the book) are hand-made for all 80 lessons: `tools/cherny/ru_keys/*.txt` (`[word]` = optional word),
+analysed by `tools/cherny/ru_keys_build.py` (forms of the site's texts + guessers for regular nouns/adjectives/verbs + `tools/cherny/ru_lex.tsv`) into `tools/cherny/ru_keys.json`.
+Rebuild: `python3 tools/cherny/ru_extract.py; python3 tools/cherny/ru_vocab.py; python3 tools/cherny/ru_footnotes.py; python3 tools/cherny/compose_build.py; python3 tools/cherny/ru_keys_build.py; python3 tools/cherny/compose_build.py` (needs /tmp/cherny.txt).
