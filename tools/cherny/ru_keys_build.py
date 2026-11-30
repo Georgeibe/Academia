@@ -62,7 +62,7 @@ for k,c in A.items():
 ADJS={}
 for l in ADJ: ADJS.setdefault(plain(l)[:-2].replace('ς','σ'),set()).add(l)
 END=[('ος','nom.sg.m'),('ου','gen.sg.m'),('ω','dat.sg.m'),('ον','acc.sg.m'),('ον','nom.sg.n'),('ον','acc.sg.n'),('ε','voc.sg.m'),('οι','nom.pl.m'),('ων','gen.pl.m'),('οις','dat.pl.m'),('ους','acc.pl.m'),('α','nom.pl.n'),('α','acc.pl.n'),
-     ('η','nom.sg.f'),('α','nom.sg.f'),('ης','gen.sg.f'),('ας','gen.sg.f'),('η','dat.sg.f'),('α','dat.sg.f'),('ην','acc.sg.f'),('αν','acc.sg.f'),('αι','nom.pl.f'),('ων','gen.pl.f'),('αις','dat.pl.f'),('ας','acc.pl.f')]
+     ('η','nom.sg.f'),('α','nom.sg.f'),('ης','gen.sg.f'),('ας','gen.sg.f'),('η','dat.sg.f'),('α','dat.sg.f'),('ην','acc.sg.f'),('αν','acc.sg.f'),('αι','nom.pl.f'),('ων','gen.pl.f'),('αις','dat.pl.f'),('ας','acc.pl.f'),('ος','nom.sg.f'),('ου','gen.sg.f'),('ω','dat.sg.f'),('ον','acc.sg.f'),('οι','nom.pl.f'),('οις','dat.pl.f'),('ους','acc.pl.f')]
 def guess_adj(w):
     pw=plain(w).replace('ς','σ'); out=[]
     for e,code in END:
