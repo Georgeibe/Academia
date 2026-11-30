@@ -63,6 +63,33 @@ ADJS={}
 for l in ADJ: ADJS.setdefault(plain(l)[:-2].replace('ς','σ'),set()).add(l)
 END=[('ος','nom.sg.m'),('ου','gen.sg.m'),('ω','dat.sg.m'),('ον','acc.sg.m'),('ον','nom.sg.n'),('ον','acc.sg.n'),('ε','voc.sg.m'),('οι','nom.pl.m'),('ων','gen.pl.m'),('οις','dat.pl.m'),('ους','acc.pl.m'),('α','nom.pl.n'),('α','acc.pl.n'),
      ('η','nom.sg.f'),('α','nom.sg.f'),('ης','gen.sg.f'),('ας','gen.sg.f'),('η','dat.sg.f'),('α','dat.sg.f'),('ην','acc.sg.f'),('αν','acc.sg.f'),('αι','nom.pl.f'),('ων','gen.pl.f'),('αις','dat.pl.f'),('ας','acc.pl.f'),('ος','nom.sg.f'),('ου','gen.sg.f'),('ω','dat.sg.f'),('ον','acc.sg.f'),('οι','nom.pl.f'),('οις','dat.pl.f'),('ους','acc.pl.f')]
+ADJ3=set(ADJ)
+try:
+    for r in json.load(open('data/cherny-ru.json')).values():
+        for v in r['voc']: ADJ3.add(v[2])
+except Exception: pass
+for k,c in A.items():
+    for (l,pp) in c:
+        if pp.startswith('прилагательное'): ADJ3.add(l)
+CSTEM={}
+for l in ADJ3:
+    pl=plain(l)
+    for suf,rep in (('ος',''),('ης',''),('ων','ον'),('υς',''),('ους',''),('ας','αν')):
+        if pl.endswith(suf): CSTEM.setdefault(pl[:-len(suf)]+rep,set()).add(l)
+CEND=[(e,c) for e,c in END]
+def guess_cmp(w):
+    pw=plain(w).replace('ς','σ'); out=[]
+    m=re.match(r'^(.*?)(τερ|τατ)(.*)$',pw)
+    if not m: return out
+    pre,deg,end=m.groups()
+    stems=[pre]+[pre[:-k] for k in (1,2,3) if len(pre)>k]
+    lems=set()
+    for st in stems:
+        if len(st)>=2 and CSTEM.get(st): lems=CSTEM[st]; break
+    for e,code in CEND:
+        if end==e.replace('ς','σ'):
+            for l in lems: out.append((l,expand('a.'+code+('.comp' if deg=='τερ' else '.sup'))))
+    return out
 def guess_adj(w):
     pw=plain(w).replace('ς','σ'); out=[]
     for e,code in END:
@@ -100,7 +127,7 @@ for fn in sorted(glob.glob('tools/cherny/ru_keys/*.txt')):
                 if c:
                     top=c.most_common(1)[0][0]; cands=[top]+[k for k,_ in c.most_common() if k[0]==top[0] and k!=top]
                 elif NOUN.get(lw) or NOUN.get(w): cands=[NOUN.get(lw) or NOUN.get(w)]
-                else: cands=guess_adj(lw)
+                else: cands=guess_adj(lw) or guess_cmp(lw)
             if not cands: unknown[(les,lw)]+=1; cands=[('?','?')]
             T.append({'w':w,'lw':lw,'opt':opt,'c':cands,'pick':cands[0],'fixed':bool(code)})
         def cn(x):
