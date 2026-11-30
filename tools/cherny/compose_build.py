@@ -41,7 +41,7 @@ ART={'ὁ','ἡ','τό','οἱ','αἱ','τά'}
 def head_lemma(gr,ru):
     m=re.match(r'^\(([^)]*[Ͱ-Ͽἀ-῿][^)]*)\)',ru)
     if m and re.match(r'^[^\s,]+$',m.group(1).strip()): return ac(m.group(1).strip())
-    w=[x for x in re.split(r'[\s,]+',gr) if x and x not in ART]
+    w=[x for x in re.split(r'[\s,]+',gr.replace('-','')) if x and x not in ART]
     if not w: return ''
     x=ac(w[0])
     if x in lem: return lem[x]

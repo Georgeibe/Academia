@@ -114,12 +114,14 @@ def augm(st):
 VSTEM={}
 for l in VL:
     pl=plain(l); dep=pl.endswith('ομαι'); st=pl[:-4] if dep else pl[:-1]
-    pre=next((p for p in PREFP if st.startswith(p) and len(st)>len(p)+2),'')
+    pre=next((p for p in PREFP if st.startswith(p) and len(st)>len(p)+1),'')
     rest=st[len(pre):]
     VSTEM.setdefault(st,set()).add((l,dep,False))
     for a in augm(rest):
         pa=pre[:-1] if pre and pre[-1] in 'αιο' and pre not in ('περι','προ','ἀμφι') else pre
         if pre in ('ἐκ',): pa='ἐξ'
+        if pre in ('συμ','συν'): pa='συν'
+        if pre in ('ἐμ','ἐν'): pa='ἐν'
         VSTEM.setdefault(plain(pa)+a,set()).add((l,dep,True))
 VA=[('ω','pres.act.ind.1sg'),('ω','pres.act.subj.1sg'),('εισ','pres.act.ind.2sg'),('ει','pres.act.ind.3sg'),('ομεν','pres.act.ind.1pl'),('ετε','pres.act.ind.2pl'),('ετε','pres.act.imp.2pl'),('ουσι','pres.act.ind.3pl'),('ουσιν','pres.act.ind.3pl'),
     ('ησ','pres.act.subj.2sg'),('η','pres.act.subj.3sg'),('ωμεν','pres.act.subj.1pl'),('ητε','pres.act.subj.2pl'),('ωσι','pres.act.subj.3pl'),('ωσιν','pres.act.subj.3pl'),
@@ -136,6 +138,62 @@ def vexp(code,dep):
     if dep: code=code.replace('.mp.','.mid.') if False else code
     if code.startswith('INF.'): t,v=code[4:].split('.'); return expand(f'inf.{t}.{v}')
     return expand('v.'+code)
+VC2={}
+for k,c in A.items():
+    for (l,pp) in c:
+        if pp.startswith('глагол'):
+            m=re.search(r'([αεο])(ω|ομαι)$',plain(l))
+            if m: VC2[l]=m.group(1)
+try:
+    for r in json.load(open('data/cherny-ru.json')).values():
+        for v in r['voc']:
+            m=re.search(r'([αεο])(ω|ομαι)$',plain(v[2]))
+            if m: VC2[v[2]]=m.group(1)
+except Exception: pass
+CT={'α':dict(act=[('ω','pres.act.ind.1sg'),('ασ','pres.act.ind.2sg'),('α','pres.act.ind.3sg'),('ωμεν','pres.act.ind.1pl'),('ατε','pres.act.ind.2pl'),('ατε','pres.act.imp.2pl'),('ωσι','pres.act.ind.3pl'),('ωσιν','pres.act.ind.3pl'),('α','pres.act.imp.2sg'),('ατω','pres.act.imp.3sg'),('ωντων','pres.act.imp.3pl'),('αν','INF.pres.act'),('ωμεν','pres.act.subj.1pl')],
+               ia=[('ων','impf.act.ind.1sg'),('ων','impf.act.ind.3pl'),('ασ','impf.act.ind.2sg'),('α','impf.act.ind.3sg'),('ωμεν','impf.act.ind.1pl'),('ατε','impf.act.ind.2pl')],
+               mid=[('ωμαι','pres.mp.ind.1sg'),('αται','pres.mp.ind.3sg'),('ωμεθα','pres.mp.ind.1pl'),('ασθε','pres.mp.ind.2pl'),('ωνται','pres.mp.ind.3pl'),('ασθαι','INF.pres.mp'),('ω','pres.mp.imp.2sg')],
+               im=[('ωμην','impf.mp.ind.1sg'),('ατο','impf.mp.ind.3sg'),('ωμεθα','impf.mp.ind.1pl'),('ασθε','impf.mp.ind.2pl'),('ωντο','impf.mp.ind.3pl')],
+               pa='ων ωντοσ ωντι ωντα ωντεσ ωντων ωσι ωντασ ωσα ωσησ ωσαν ωσαι ων'.split(),pm='ωμεν'),
+    'ε':dict(act=[('ω','pres.act.ind.1sg'),('εισ','pres.act.ind.2sg'),('ει','pres.act.ind.3sg'),('ουμεν','pres.act.ind.1pl'),('ειτε','pres.act.ind.2pl'),('ειτε','pres.act.imp.2pl'),('ουσι','pres.act.ind.3pl'),('ουσιν','pres.act.ind.3pl'),('ει','pres.act.imp.2sg'),('ειτω','pres.act.imp.3sg'),('ουντων','pres.act.imp.3pl'),('ειν','INF.pres.act'),('ωμεν','pres.act.subj.1pl'),('η','pres.act.subj.3sg'),('οιησ','pres.act.opt.2sg'),('οιη','pres.act.opt.3sg'),('οιμι','pres.act.opt.1sg')],
+               ia=[('ουν','impf.act.ind.1sg'),('ουν','impf.act.ind.3pl'),('εισ','impf.act.ind.2sg'),('ει','impf.act.ind.3sg'),('ουμεν','impf.act.ind.1pl'),('ειτε','impf.act.ind.2pl')],
+               mid=[('ουμαι','pres.mp.ind.1sg'),('ειται','pres.mp.ind.3sg'),('ουμεθα','pres.mp.ind.1pl'),('εισθε','pres.mp.ind.2pl'),('ουνται','pres.mp.ind.3pl'),('εισθαι','INF.pres.mp'),('ου','pres.mp.imp.2sg'),('ωμεθα','pres.mp.subj.1pl')],
+               im=[('ουμην','impf.mp.ind.1sg'),('ειτο','impf.mp.ind.3sg'),('ουμεθα','impf.mp.ind.1pl'),('εισθε','impf.mp.ind.2pl'),('ουντο','impf.mp.ind.3pl')],
+               pa='ων ουντοσ ουντι ουντα ουντεσ ουντων ουσι ουντασ ουσα ουσησ ουσαν ουσαι ουν'.split(),pm='ουμεν'),
+    'ο':dict(act=[('ω','pres.act.ind.1sg'),('οισ','pres.act.ind.2sg'),('οι','pres.act.ind.3sg'),('ουμεν','pres.act.ind.1pl'),('ουτε','pres.act.ind.2pl'),('ουτε','pres.act.imp.2pl'),('ουσι','pres.act.ind.3pl'),('ουσιν','pres.act.ind.3pl'),('ου','pres.act.imp.2sg'),('ουτω','pres.act.imp.3sg'),('ουν','INF.pres.act')],
+               ia=[('ουν','impf.act.ind.1sg'),('ουν','impf.act.ind.3pl'),('ουσ','impf.act.ind.2sg'),('ου','impf.act.ind.3sg'),('ουμεν','impf.act.ind.1pl'),('ουτε','impf.act.ind.2pl')],
+               mid=[('ουμαι','pres.mp.ind.1sg'),('ουται','pres.mp.ind.3sg'),('ουμεθα','pres.mp.ind.1pl'),('ουσθε','pres.mp.ind.2pl'),('ουνται','pres.mp.ind.3pl'),('ουσθαι','INF.pres.mp')],
+               im=[('ουμην','impf.mp.ind.1sg'),('ουτο','impf.mp.ind.3sg'),('ουμεθα','impf.mp.ind.1pl'),('ουσθε','impf.mp.ind.2pl'),('ουντο','impf.mp.ind.3pl')],
+               pa='ων ουντοσ ουντι ουντα ουντεσ ουντων ουσι ουντασ ουσα ουσησ ουσαν ουσαι ουν'.split(),pm='ουμεν')}
+PCODES='nom.sg.m gen.sg.m dat.sg.m acc.sg.m nom.pl.m gen.pl.m dat.pl.m acc.pl.m nom.sg.f gen.sg.f acc.sg.f nom.pl.f nom.sg.n'.split()
+MEND=[('οσ','nom.sg.m'),('ου','gen.sg.m'),('ω','dat.sg.m'),('ον','acc.sg.m'),('οι','nom.pl.m'),('ων','gen.pl.m'),('οισ','dat.pl.m'),('ουσ','acc.pl.m'),('η','nom.sg.f'),('ην','acc.sg.f'),('αι','nom.pl.f')]
+CSTEMV={}
+for l,cls in VC2.items():
+    pl=plain(l); dep=pl.endswith('ομαι'); st=pl[:-5] if dep else pl[:-2]
+    pre=next((p for p in PREFP if st.startswith(p) and len(st)>len(p)+1),'')
+    rest=st[len(pre):]
+    CSTEMV.setdefault(st,set()).add((l,cls,dep,False))
+    for a in augm(rest):
+        pa=pre[:-1] if pre and pre[-1] in 'αιο' and pre not in ('περι','προ') else pre
+        if pre in ('συμ','συν'): pa='συν'
+        CSTEMV.setdefault(pa+a,set()).add((l,cls,dep,True))
+def guess_contract(w):
+    pw=plain(w).replace('ς','σ'); out=[]
+    for st,ls in CSTEMV.items():
+        if not pw.startswith(st): continue
+        end=pw[len(st):]
+        for (l,cls,dep,aug) in ls:
+            T=CT[cls]
+            tabs=(T['im'] if dep else T['ia']+T['im']) if aug else (T['mid'] if dep else T['act']+T['mid'])
+            for e,code in tabs:
+                if end==e: out.append((l,vexp(code,dep)))
+            if not aug:
+                if not dep:
+                    for e,c in zip(T['pa'],PCODES):
+                        if end==e: out.append((l,expand(f'ptc.pres.act.{c}')))
+                for e,c in MEND:
+                    if end==T['pm']+e: out.append((l,expand(f'ptc.pres.mp.{c}')))
+    return out
 def guess_verb(w):
     pw=plain(w).replace('ς','σ'); out=[]
     for st,ls in VSTEM.items():
@@ -188,7 +246,7 @@ for fn in sorted(glob.glob('tools/cherny/ru_keys/*.txt')):
                 if c:
                     top=c.most_common(1)[0][0]; cands=[top]+[k for k,_ in c.most_common() if k[0]==top[0] and k!=top]
                 elif NOUN.get(lw) or NOUN.get(w): cands=[NOUN.get(lw) or NOUN.get(w)]
-                else: cands=guess_adj(lw) or guess_cmp(lw) or guess_verb(lw)
+                else: cands=guess_adj(lw) or guess_cmp(lw) or guess_verb(lw) or guess_contract(lw)
             if not cands: unknown[(les,lw)]+=1; cands=[('?','?')]
             T.append({'w':w,'lw':lw,'opt':opt,'c':cands,'pick':cands[0],'fixed':bool(code)})
         def cn(x):
