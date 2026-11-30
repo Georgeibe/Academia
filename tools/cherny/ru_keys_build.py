@@ -194,6 +194,57 @@ def guess_contract(w):
                 for e,c in MEND:
                     if end==T['pm']+e: out.append((l,expand(f'ptc.pres.mp.{c}')))
     return out
+def sstems(pst,cls=None):
+    if cls=='α': return [pst+'ησ',pst+'ασ']
+    if cls=='ε': return [pst+'ησ',pst+'εσ']
+    if cls=='ο': return [pst+'ωσ']
+    if pst.endswith('πτ'): return [pst[:-2]+'ψ']
+    if pst.endswith('ττ') or pst.endswith('σσ'): return [pst[:-2]+'ξ']
+    if pst[-1:] in 'πβφ': return [pst[:-1]+'ψ']
+    if pst[-1:] in 'κγχ': return [pst[:-1]+'ξ']
+    if pst.endswith('ζ'): return [pst[:-1]+'σ',pst[:-1]+'ξ']
+    if pst[-1:] in 'τδθ': return [pst[:-1]+'σ']
+    if pst[-1:] in 'λρμν': return []
+    return [pst+'σ']
+FA=[(e,c.replace('pres.','fut.')) for e,c in VA if '.subj.' not in c and '.imp.' not in c]
+FM=[(e,c.replace('pres.mp','fut.mid')) for e,c in VM if '.subj.' not in c and '.imp.' not in c]
+AA=[('α','aor.act.ind.1sg'),('ασ','aor.act.ind.2sg'),('ε','aor.act.ind.3sg'),('εν','aor.act.ind.3sg'),('αμεν','aor.act.ind.1pl'),('ατε','aor.act.ind.2pl'),('αν','aor.act.ind.3pl')]
+AAn=[('αι','INF.aor.act'),('ον','aor.act.imp.2sg'),('ατω','aor.act.imp.3sg'),('ατε','aor.act.imp.2pl'),('ω','aor.act.subj.1sg'),('ησ','aor.act.subj.2sg'),('η','aor.act.subj.3sg'),('ωμεν','aor.act.subj.1pl'),('ωσι','aor.act.subj.3pl'),('ωσιν','aor.act.subj.3pl'),('αιμι','aor.act.opt.1sg'),('αισ','aor.act.opt.2sg'),('αι','aor.act.opt.3sg'),('ειε','aor.act.opt.3sg'),('ειεν','aor.act.opt.3sg'),('αιεν','aor.act.opt.3pl'),('ειαν','aor.act.opt.3pl')]
+AM=[('αμην','aor.mid.ind.1sg'),('ω','aor.mid.ind.2sg'),('ατο','aor.mid.ind.3sg'),('αμεθα','aor.mid.ind.1pl'),('ασθε','aor.mid.ind.2pl'),('αντο','aor.mid.ind.3pl')]
+AMn=[('ασθαι','INF.aor.mid'),('αι','aor.mid.imp.2sg'),('ωμαι','aor.mid.subj.1sg'),('ηται','aor.mid.subj.3sg'),('ωμεθα','aor.mid.subj.1pl'),('αιτο','aor.mid.opt.3sg'),('αιντο','aor.mid.opt.3pl')]
+APT=[('ασ','nom.sg.m'),('αντοσ','gen.sg.m'),('αντι','dat.sg.m'),('αντα','acc.sg.m'),('αντεσ','nom.pl.m'),('αντων','gen.pl.m'),('ασι','dat.pl.m'),('ασιν','dat.pl.m'),('αντασ','acc.pl.m'),('ασα','nom.sg.f'),('ασησ','gen.sg.f'),('ασαν','acc.sg.f'),('ασαι','nom.pl.f'),('αν','nom.sg.n')]
+FS={}
+for l in set(VL)|set(VC2):
+    pl=plain(l); dep=pl.endswith('ομαι'); cls=VC2.get(l)
+    st=pl[:-5 if cls else -4] if dep else pl[:-2 if cls else -1]
+    pre=next((p for p in PREFP if st.startswith(p) and len(st)>len(p)+1),'')
+    rest=st[len(pre):]
+    for ss in sstems(rest,cls):
+        FS.setdefault(pre+ss,set()).add((l,dep,'f'))
+        pa=pre[:-1] if pre and pre[-1] in 'αιο' and pre not in ('περι','προ') else pre
+        if pre in ('ἐκ',): pa='ἐξ'
+        if pre in ('συμ','συν'): pa='συν'
+        for a in augm(ss): FS.setdefault(pa+a,set()).add((l,dep,'a'))
+        FS.setdefault(pre+ss,set()).add((l,dep,'an'))
+def guess_fa(w):
+    pw=plain(w).replace('ς','σ'); out=[]
+    for st,ls in FS.items():
+        if not pw.startswith(st): continue
+        end=pw[len(st):]
+        for (l,dep,kind) in ls:
+            if kind=='f':
+                tabs=FM if dep else FA+FM
+                ptc=[] if dep else [(e,f'ptc.fut.act.{c}') for e,c in PTC]
+                ptc+= [(e,f'ptc.fut.mid.{c}') for e,c in PTM]
+            elif kind=='a': tabs=AM if dep else AA+AM; ptc=[]
+            else:
+                tabs=AMn if dep else AAn+AMn
+                ptc=([] if dep else [(e,f'ptc.aor.act.{c}') for e,c in APT])+[('α'+e[1:],f'ptc.aor.mid.{c}') for e,c in PTM]
+            for e,code in tabs:
+                if end==e: out.append((l,vexp(code,dep)))
+            for e,code in ptc:
+                if end==e: out.append((l,expand(code)))
+    return out
 def guess_verb(w):
     pw=plain(w).replace('ς','σ'); out=[]
     for st,ls in VSTEM.items():
@@ -246,7 +297,7 @@ for fn in sorted(glob.glob('tools/cherny/ru_keys/*.txt')):
                 if c:
                     top=c.most_common(1)[0][0]; cands=[top]+[k for k,_ in c.most_common() if k[0]==top[0] and k!=top]
                 elif NOUN.get(lw) or NOUN.get(w): cands=[NOUN.get(lw) or NOUN.get(w)]
-                else: cands=guess_adj(lw) or guess_cmp(lw) or guess_verb(lw) or guess_contract(lw)
+                else: cands=guess_adj(lw) or guess_cmp(lw) or guess_verb(lw) or guess_contract(lw) or guess_fa(lw)
             if not cands: unknown[(les,lw)]+=1; cands=[('?','?')]
             T.append({'w':w,'lw':lw,'opt':opt,'c':cands,'pick':cands[0],'fixed':bool(code)})
         def cn(x):
