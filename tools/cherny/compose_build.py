@@ -33,6 +33,8 @@ LL=sorted({lem[x] for x in forms}); ix={l:i for i,l in enumerate(LL)}
 open('data/forms.txt','w').write('|'.join(LL)+'\n'+'|'.join(f'{x},{ix[lem[x]]:x}' for x in forms))
 # lesson data
 EX={e['after']:e for e in json.load(open('/tmp/ru/ex.json'))}
+FN={int(k):v for k,v in json.load(open('/tmp/ru/fn.json')).items()}
+HDR=re.compile(r'(?<=[.!?»)])\s+(?:\d+-ое склонение|Прилагательн|Существительн|Местоимени|Глагол|Числительн|Наречи|Предлог|Сравнительн|Степени|Неправильн|Спряжени|Склонени|Основы|Имена|Причасти|Отложительн|Слитн|Плавн|Гортанн|Зубн|Средн|Перв|Втор|Трет)[^—]*$')
 VOC={int(k):v for k,v in json.load(open('/tmp/ru/voc.json')).items()}
 d=json.load(open('data/cherny-1.json'))
 ART={'ὁ','ἡ','τό','οἱ','αἱ','τά'}
@@ -51,7 +53,8 @@ for p in d['pages']:
     n=p[0]; e=EX.get(n)
     gl=sorted({d['L'][d['W'][i-1][1]][0].rstrip('²') for s in p[1] for i in range(s[2][0],s[2][1]+1)})
     rec={'gl':gl,'voc':[[g,r,head_lemma(g,r)] for g,r in VOC.get(n,[])]}
-    if e: rec['n']=e['n']; rec['s']=[s[1] for s in e['s']]
+    if e: rec['n']=e['n']; rec['s']=[HDR.sub('',x[1]).strip() for x in e['s']]
+    if FN.get(n): rec['fn']=[x for x in FN[n] if not x.startswith('прибавь') and not x.startswith('вм.')]
     if str(n) in keys: rec['key']=keys[str(n)]
     out[n]=rec
 json.dump(out,open('data/cherny-ru.json','w'),ensure_ascii=False,separators=(',',':'))

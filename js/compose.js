@@ -5,7 +5,7 @@
 // Where a key exists (data/cherny-ru.json: key) the answer is checked against it; otherwise only the vocabulary is checked.
 // app.js calls window.CMP(text, book, page) after drawing a page.
 {
-const V = '20261130b';
+const V = '20261130c';
 let R = null, F = null, LEMS = null, BYF = null, LES = null, cur = 0, lesson = 0;
 const ST = {};
 const $ = id => document.getElementById(id);
@@ -54,7 +54,11 @@ const words = g => g.split(/\s+/).map(w => w.replace(/[.,·;:!?«»"“”’]/g
 const vocUpTo = n => Object.keys(R).filter(k => +k <= n).sort((a, b) => a - b);
 function lessonSet(n) {
   const s = new Set();
-  for (const k of vocUpTo(n)) { R[k].gl.forEach(l => s.add(l)); R[k].voc.forEach(v => v[2] && s.add(v[2])); }
+  for (const k of vocUpTo(n)) {
+    R[k].gl.forEach(l => s.add(l)); R[k].voc.forEach(v => v[2] && s.add(v[2]));
+    (R[k].fn || []).forEach(x => { const w = (x.match(/[\u0370-\u03ff\u1f00-\u1fff]+/g) || []).filter(y => !['ὁ', 'ἡ', 'τό'].includes(y))[0]; if (w) s.add(lemOf(w) || ac(w)); });
+    if (R[k].key) R[k].key.tg.forEach(ws => ws.forEach(t => s.add(t[1])));
+  }
   return s;
 }
 const st = () => (ST[lesson] = ST[lesson] || R[lesson].s.map(() => ({ a: [], r: null })));
@@ -154,6 +158,7 @@ function vocab() {
   const b = $('cvb'); if (!b.hidden) { b.hidden = true; return; }
   const r = R[lesson], prev = vocUpTo(lesson).filter(k => +k < lesson && R[k].voc.length);
   b.innerHTML = (r.voc.length ? `<h3>Слова к уроку ${lesson} (из книги)</h3><div class="vg">${r.voc.map(v => `<span><b>${esc(v[0])}</b> — ${esc(v[1])}</span>`).join('')}</div>` : `<p>Отдельного списка слов к уроку ${lesson} в книге нет.</p>`)
+    + (r.fn && r.fn.length ? `<h3>Из примечаний</h3><p>${r.fn.map(esc).join('; ')}</p>` : '')
     + `<h3>Из греческого упражнения ${lesson}</h3><p class="gw">${r.gl.map(esc).join(', ')}</p>`
     + (prev.length ? `<details><summary>Слова предыдущих уроков</summary>${prev.reverse().map(k => `<h4>Урок ${k}</h4><div class="vg">${R[k].voc.map(v => `<span><b>${esc(v[0])}</b> — ${esc(v[1])}</span>`).join('')}</div>`).join('')}</details>` : '');
   b.hidden = false;
