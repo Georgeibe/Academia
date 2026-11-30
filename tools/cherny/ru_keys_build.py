@@ -32,14 +32,14 @@ MD={'ind':'изъявительное наклонение','subj':'сослаг
 CS={'nom':'им. п.','gen':'род. п.','dat':'дат. п.','acc':'вин. п.','voc':'зват. п.'}
 NM={'sg':'ед. ч.','pl':'мн. ч.','du':'дв. ч.'}; GN={'m':'муж. р.','f':'жен. р.','n':'ср. р.'}
 PR={'n':'существительное','a':'прилагательное','art':'артикль','pd':'указательное местоимение','pp':'личное местоимение','pr':'относительное местоимение','pi':'неопределённое местоимение','pq':'вопросительное местоимение','num':'числительное'}
-def cng(c,n,g=''): return ' '.join(x for x in (CS[c],NM[n],GN.get(g,'')) if x)
+def _cng(c,n,g=''): return ' '.join(x for x in (CS[c],NM[n],GN.get(g,'')) if x)
 def expand(code):
     c=code.split('.')
     if c[0]=='v': pn=c[4]; return f"глагол: {TN[c[1]][0]}, {VC[c[2]][0]}, {MD[c[3]]}, {pn[0]}-е лицо {NM[pn[1:]]}"
     if c[0]=='inf': return f"глагол: инфинитив {TN[c[1]][1]} {VC[c[2]][1]} залога"
-    if c[0]=='ptc': return f"глагол: причастие {TN[c[1]][1]} {VC[c[2]][1]} залога, {cng(c[3],c[4],c[5])}"
+    if c[0]=='ptc': return f"глагол: причастие {TN[c[1]][1]} {VC[c[2]][1]} залога, {_cng(c[3],c[4],c[5])}"
     if c[0] in PR:
-        r=f"{PR[c[0]]}: {cng(c[1],c[2],c[3] if len(c)>3 else '')}"
+        r=f"{PR[c[0]]}: {_cng(c[1],c[2],c[3] if len(c)>3 else '')}"
         if len(c)>4: r+={'comp':' (сравнительная степень)','sup':' (превосходная степень)'}[c[4]]
         return r
     return code
@@ -48,6 +48,29 @@ if os.path.exists('tools/cherny/ru_lex.tsv'):
     for line in open('tools/cherny/ru_lex.tsv',encoding='utf8'):
         if line.strip() and not line.startswith('#'):
             f,l,p=line.rstrip('\n').split('|'); LEX[ac(f)]=(l,expand(p))
+# regular adjectives in -ος (vocabulary lemmas): guess the analyses of a form
+def plain(x): return ''.join(c for c in ud.normalize('NFD',x) if not ud.combining(c)).lower()
+ADJ=set()
+try:
+    for r in json.load(open('data/cherny-ru.json')).values():
+        for v in r['voc']:
+            if v[2].endswith('ος') or v[2].endswith('ός'): ADJ.add(v[2])
+except Exception: pass
+for k,c in A.items():
+    for (l,pp) in c:
+        if pp.startswith('прилагательное') and (l.endswith('ος') or l.endswith('ός')): ADJ.add(l)
+ADJS={}
+for l in ADJ: ADJS.setdefault(plain(l)[:-2].replace('ς','σ'),set()).add(l)
+END=[('ος','nom.sg.m'),('ου','gen.sg.m'),('ω','dat.sg.m'),('ον','acc.sg.m'),('ον','nom.sg.n'),('ον','acc.sg.n'),('ε','voc.sg.m'),('οι','nom.pl.m'),('ων','gen.pl.m'),('οις','dat.pl.m'),('ους','acc.pl.m'),('α','nom.pl.n'),('α','acc.pl.n'),
+     ('η','nom.sg.f'),('α','nom.sg.f'),('ης','gen.sg.f'),('ας','gen.sg.f'),('η','dat.sg.f'),('α','dat.sg.f'),('ην','acc.sg.f'),('αν','acc.sg.f'),('αι','nom.pl.f'),('ων','gen.pl.f'),('αις','dat.pl.f'),('ας','acc.pl.f')]
+def guess_adj(w):
+    pw=plain(w).replace('ς','σ'); out=[]
+    for e,code in END:
+        e2=e.replace('ς','σ')
+        if pw.endswith(e2):
+            for l in ADJS.get(pw[:-len(e2)],set()):
+                out.append((l,expand('a.'+code)))
+    return out
 out={}; unknown=collections.Counter(); amb=[]
 for fn in sorted(glob.glob('tools/cherny/ru_keys/*.txt')):
     les=None
@@ -77,6 +100,7 @@ for fn in sorted(glob.glob('tools/cherny/ru_keys/*.txt')):
                 if c:
                     top=c.most_common(1)[0][0]; cands=[top]+[k for k,_ in c.most_common() if k[0]==top[0] and k!=top]
                 elif NOUN.get(lw) or NOUN.get(w): cands=[NOUN.get(lw) or NOUN.get(w)]
+                else: cands=guess_adj(lw)
             if not cands: unknown[(les,lw)]+=1; cands=[('?','?')]
             T.append({'w':w,'lw':lw,'opt':opt,'c':cands,'pick':cands[0],'fixed':bool(code)})
         def cn(x):
