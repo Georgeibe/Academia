@@ -68,6 +68,42 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print(os.path.basename(f), 'homonyms split')
 
+# ---------- verbal adjectives in -τέος ("one must ...") ----------
+# GLAUx often gives the verb (ποιέω) as lemma of ποιητέον; such forms get the -τέος lemma, glossed "надо ..." in the fix files.
+_VA = re.compile(r'τε(ον|α|ος|οι|αι|ας|ου|ων)$')
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'L' not in d or 'P' not in d:
+        continue
+    idx = {l[0]: i for i, l in enumerate(d['L'])}
+    n = 0
+    for w in d['W']:
+        L = d['L'][w[1]]
+        if not d['P'][w[2]][1].startswith('прилагательное') or L[2] != 'verb' and not L[0].endswith('ω') and not L[0].endswith('ομαι'):
+            continue
+        pw = _plain(w[0])
+        m = _VA.search(pw)
+        if not m or len(pw) < 6:
+            continue
+        nf = unicodedata.normalize('NFC', w[0][0].lower() + w[0][1:])
+        new = nf[:len(nf) - len(m.group(0)) - 1] + nf[len(nf) - len(m.group(0)) - 1] + 'ος' if False else None
+        base = unicodedata.normalize('NFD', nf)
+        k = base.rfind('ε')            # the ε of -τε-: keep its accent, replace the ending
+        new = unicodedata.normalize('NFC', base[:k + 1] + ''.join(c for c in base[k + 1:] if unicodedata.combining(c) and False) )
+        new = unicodedata.normalize('NFC', base[:k] + 'έος') if '\u0301' not in base[k:k + 2] else unicodedata.normalize('NFC', base[:k + 2] + 'ος')
+        if new not in ru:
+            continue
+        if new not in idx:
+            idx[new] = len(d['L']); d['L'].append([new, new, 'adjective', en.get(new, ''), ru.get(new, ''), 0, ka.get(new, '')])
+        w[1] = idx[new]; n += 1
+    if n:
+        for i, l in enumerate(d['L']):
+            l[5] = 0
+        for w in d['W']:
+            d['L'][w[1]][5] += 1
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(os.path.basename(f), 'verbal adjectives', n)
+
 
 # ---------- Georgian parse labels: P entry [en, ru] -> [en, ru, ka] ----------
 POS = {'verb': 'ზმნა', 'noun': 'არსებითი სახელი', 'adjective': 'ზედსართავი სახელი', 'adverb': 'ზმნიზედა',
