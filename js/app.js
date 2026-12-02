@@ -163,7 +163,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=20261202j')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=20261202k')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -402,6 +402,7 @@ function show(id) {
   $('dc').hidden = true; $('pd').hidden = true; $('par').hidden = true; parOpen = false;
   if (L[2] === 'noun') nounInfo(L[0], w[0]);
   $('gov').hidden = true; $('pt').hidden = true; chdInfo(L[0]); lsjInfo(L[0]); if (L[2] === 'verb') { govInfo(L[0]); ptcInfo(L[0], P[0]); }
+  degInfo(L, P[0]);
   cxShow(id);
   $('card').classList.add('on');
   if (sel) sel.classList.remove('sel');
@@ -410,7 +411,7 @@ function show(id) {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261202j').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261202k').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true;
@@ -420,7 +421,7 @@ function chdInfo(lem) {
     $('chd').hidden = false; }); }
 // ---------- LSJ (Perseus, CC BY-SA; data/lsj.json: lemma -> condensed senses) ----------
 let LSJ = null;
-const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=20261202j').then(r => r.json()).catch(() => ({})));
+const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=20261202k').then(r => r.json()).catch(() => ({})));
 const LSJM = { en: 'more…', ru: 'ещё…', ka: 'მეტი…' };
 function lsjInfo(lem) {
   const el = $('lsj'); el.hidden = true;
@@ -433,9 +434,67 @@ function lsjInfo(lem) {
       el.querySelector('.lsjm').onclick = e => { e.stopPropagation(); el.innerHTML = head + esc(v); };
     }
     el.hidden = false; }); }
+// ---------- degrees of comparison: shown in #pt for comparative / superlative forms ----------
+const DEGH = { ru: ['сравнительная степень', 'превосходная степень'], en: ['comparative', 'superlative'], ka: ['შედარებითი ხარისხი', 'აღმატებითი ხარისხი'] };
+const DEGX = { // irregular / common: lemma -> [comparative [ru, en, ka], superlative [ru, en, ka]]
+  'ἀγαθός': [['лучший', 'better', 'უკეთესი'], ['наилучший, самый лучший', 'best', 'საუკეთესო']],
+  'κακός': [['худший', 'worse', 'უარესი'], ['наихудший', 'worst', 'ყველაზე ცუდი']],
+  'πολύς': [['больший, более многочисленный', 'more', 'მეტი'], ['наибольший, самый многочисленный', 'most', 'ყველაზე მეტი, უმეტესი']],
+  'μέγας': [['больший', 'greater, larger', 'უფრო დიდი'], ['величайший, самый большой', 'greatest, largest', 'უდიდესი']],
+  'μικρός': [['меньший', 'smaller, less', 'უფრო პატარა'], ['наименьший', 'smallest, least', 'უმცირესი']],
+  'ὀλίγος': [['меньший (числом)', 'fewer, less', 'უფრო ცოტა'], ['наименьший, очень немногие', 'fewest, least', 'ყველაზე ცოტა']],
+  'καλός': [['более прекрасный', 'more beautiful, finer', 'უფრო ლამაზი'], ['прекраснейший', 'most beautiful, finest', 'ულამაზესი']],
+  'κρατύς': [['более сильный, лучший', 'stronger, better', 'უფრო ძლიერი'], ['сильнейший, наилучший', 'strongest, best', 'უძლიერესი']],
+  'ῥᾴδιος': [['более лёгкий', 'easier', 'უფრო ადვილი'], ['легчайший', 'easiest', 'ყველაზე ადვილი']],
+  'ταχύς': [['более быстрый', 'faster, quicker', 'უფრო სწრაფი'], ['быстрейший', 'fastest, quickest', 'ყველაზე სწრაფი']],
+  'μάλα': [['больше, скорее', 'more, rather', 'უფრო'], ['больше всего, особенно', 'most, especially', 'ყველაზე მეტად']],
+  'ἐχθρός': [['более враждебный', 'more hostile', 'უფრო მტრული'], ['злейший (враг)', 'most hostile, worst (enemy)', 'უმტრესი']],
+  'πρότερος': [['прежний, более ранний (πρότερον — раньше)', 'former, earlier (πρότερον - before)', 'წინა, ადრინდელი (πρότερον - ადრე)'], ['первый', 'first', 'პირველი']],
+  'ὕστερος': [['последующий, более поздний (ὕστερον — позже)', 'later, latter (ὕστερον - later)', 'შემდგომი, უფრო გვიანი'], ['последний', 'last', 'უკანასკნელი']],
+  'ἥσσων': [['более слабый, худший, уступающий', 'weaker, inferior', 'უფრო სუსტი, ნაკლები'], ['слабейший, наименьший (ἥκιστα — меньше всего)', 'weakest, least', 'ყველაზე სუსტი, უმცირესი']],
+  'μείων': [['меньший', 'less, smaller', 'ნაკლები'], ['наименьший', 'least', 'უმცირესი']],
+  'ἐλαχύς': [['меньший', 'smaller, less', 'უფრო მცირე'], ['наименьший', 'smallest, least', 'უმცირესი']],
+  'κρείσσων': [['более сильный, лучший', 'stronger, better', 'უფრო ძლიერი, უკეთესი'], ['сильнейший, наилучший', 'strongest, best', 'უძლიერესი']],
+  'ἐχθίων': [['более ненавистный, более враждебный', 'more hateful, more hostile', 'უფრო საძულველი'], ['самый ненавистный, злейший', 'most hateful', 'ყველაზე საძულველი']],
+  'πρέσβυς': [['старший, более старый', 'older, elder', 'უფროსი'], ['старейший, самый старший', 'oldest, eldest', 'უხუცესი']],
+  'γεραιός': [['старший, более старый', 'older, elder', 'უფროსი'], ['старейший', 'oldest', 'უხუცესი']],
+  'ἦκα': [['меньше', 'less', 'უფრო ნაკლებად'], ['меньше всего, вовсе не', 'least, not at all', 'ყველაზე ნაკლებად']],
+  'ἐγγύς': [['ближе', 'nearer', 'უფრო ახლოს'], ['ближе всего', 'nearest', 'ყველაზე ახლოს']],
+  'βελτίων': [['лучший', 'better', 'უკეთესი'], ['наилучший', 'best', 'საუკეთესო']],
+  'λωΐων': [['лучший, более желательный', 'better, more desirable', 'უკეთესი'], ['наилучший', 'best', 'საუკეთესო']],
+  'φίλος': [['более милый, более дорогой', 'dearer', 'უფრო ძვირფასი'], ['самый милый, дражайший', 'dearest', 'უძვირფასესი']] };
+const ENSYN = new Set('strong weak rich poor wise old young new great small short long fast quick hard harsh sweet safe dear near high low deep brave bold fair true swift light wide few slow kind clear close late large big cheap broad narrow thick thin rough calm wild dark bright cold warm hot dry wet pure easy happy ready mighty wealthy worthy heavy early angry holy lucky noble gentle simple'.split(' '));
+function enDeg(w, sup) {
+  const irr = { bad: ['worse', 'worst'], good: ['better', 'best'], little: ['less', 'least'], much: ['more', 'most'], many: ['more', 'most'], far: ['farther', 'farthest'] };
+  if (irr[w]) return irr[w][sup ? 1 : 0];
+  if (!ENSYN.has(w)) return (sup ? 'most ' : 'more ') + w;
+  if (/[^aeiou]y$/.test(w)) return w.slice(0, -1) + (sup ? 'iest' : 'ier');
+  if (/e$/.test(w)) return w + (sup ? 'st' : 'r');
+  if (/[^aeiou][aeiou][bdgmnpt]$/.test(w)) w += w.slice(-1);
+  return w + (sup ? 'est' : 'er');
+}
+function degInfo(L, p) {
+  const m = /\((comparative|superlative)\)/.exec(p || ''); if (!m) return;
+  const sup = m[1] === 'superlative', lg = glossLang(), k = lg === 'ru' ? 0 : lg === 'ka' ? 2 : 1;
+  let v = DEGX[L[0]] && DEGX[L[0]][sup ? 1 : 0][k];
+  if (!v) {
+    if (L[2] !== 'adjective' && L[2] !== 'adverb') return;
+    const adv = L[2] === 'adverb';
+    const g = (lg === 'ru' ? L[4] : lg === 'ka' ? L[6] : L[3]) || L[3] || '';
+    if (/[\u0370-\u03ff\u1f00-\u1fff]/.test(g.split('\n')[0]) || /^(более|самый|more |most )/.test(g)) return;
+    let ws = g.split('\n')[0].replace(/\([^)]*\)/g, '').split(';')[0].split(',').map(x => x.trim().replace(/^very /, ''))
+      .filter(x => x && !/^(I |to |of |one's )/.test(x));
+    if (k === 1 && ws.some(x => !/ /.test(x))) ws = ws.filter(x => !/ /.test(x));
+    ws = ws.slice(0, 2);
+    if (!ws.length) return;
+    v = ws.map(w => k === 0 ? (sup ? (adv ? 'наиболее ' : 'самый ') : 'более ') + w : k === 2 ? (sup ? 'ყველაზე ' : 'უფრო ') + w : adv ? (sup ? 'most ' : 'more ') + w : enDeg(w, sup)).join(', ');
+  }
+  $('pt').innerHTML = `<span class="pth">${esc((DEGH[lg] || DEGH.en)[sup ? 1 : 0])}:</span> ${esc(v)}`;
+  $('pt').hidden = false;
+}
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261202j').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261202k').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -452,7 +511,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261202j').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261202k').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -472,7 +531,7 @@ function govInfo(lem) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null;
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261202j').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261202k').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 function nounInfo(lem, form) {
   loadNouns().then(N => {
