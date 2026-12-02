@@ -120,3 +120,6 @@ Rebuild: `python3 tools/cherny/ru_extract.py; python3 tools/cherny/ru_vocab.py; 
 
 ### LSJ in the word card
 `data/lsj.json` is built by `tools/lsj_build.py` from the Perseus Digital Library digitisation of Liddell–Scott–Jones, *A Greek-English Lexicon* (CC BY-SA, http://www.perseus.tufts.edu/, source repository https://github.com/PerseusDL/lexica). For every lemma on the site it keeps the English renderings that open each sense (`<tr>`), with the sense numbers and (mid.)/(pass.) marks; citations and examples are left out. The card shows it as "LSJ: …" (three lines, tap to expand). Licence of the derived file: CC BY-SA.
+
+### Fixed expressions (idioms)
+`tools/idioms.py` holds a hand-made list of fixed expressions (εἰς χεῖρας ἰέναι, εὖ πράττειν, περὶ πολλοῦ ποιεῖσθαι, ὡς + superlative, οὐ μόνον … ἀλλὰ καί, τῇ ὑστεραίᾳ …) with RU/EN/KA meanings, finds them in every text by lemma and word form within a sentence, and writes `data/idioms.json` and key `I` (`[[token indices], id]`) into each `data/<text>.json`. Run it after rebuilding any text. Clicking a word of an expression shows its meaning in the card and highlights all its words.

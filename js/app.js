@@ -163,7 +163,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=20261202l')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=20261202m')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -402,7 +402,7 @@ function show(id) {
   $('dc').hidden = true; $('pd').hidden = true; $('par').hidden = true; parOpen = false;
   if (L[2] === 'noun') nounInfo(L[0], w[0]);
   $('gov').hidden = true; $('pt').hidden = true; chdInfo(L[0]); lsjInfo(L[0]); if (L[2] === 'verb') { govInfo(L[0]); ptcInfo(L[0], P[0]); }
-  degInfo(L, P[0]);
+  degInfo(L, P[0]); idmInfo(id - 1);
   cxShow(id);
   $('card').classList.add('on');
   if (sel) sel.classList.remove('sel');
@@ -411,7 +411,7 @@ function show(id) {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261202l').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261202m').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true;
@@ -421,7 +421,7 @@ function chdInfo(lem) {
     $('chd').hidden = false; }); }
 // ---------- LSJ (Perseus, CC BY-SA; data/lsj.json: lemma -> condensed senses) ----------
 let LSJ = null;
-const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=20261202l').then(r => r.json()).catch(() => ({})));
+const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=20261202m').then(r => r.json()).catch(() => ({})));
 const LSJM = { en: 'more…', ru: 'ещё…', ka: 'მეტი…' };
 function lsjInfo(lem) {
   const el = $('lsj'); el.hidden = true;
@@ -434,6 +434,26 @@ function lsjInfo(lem) {
       el.querySelector('.lsjm').onclick = e => { e.stopPropagation(); el.innerHTML = head + esc(v); };
     }
     el.hidden = false; }); }
+// ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
+let IDM = null;
+const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=20261202m').then(r => r.json()).catch(() => ({})));
+const IDMH = { ru: 'Устойчивое выражение', en: 'Fixed expression', ka: 'მყარი გამოთქმა' };
+function idmMark(ks) {
+  document.querySelectorAll('.id-m').forEach(e => e.classList.remove('id-m'));
+  ks.forEach(k => document.querySelector(`[data-i="${k + 1}"]`)?.classList.add('id-m'));
+}
+function idmInfo(i) {
+  const el = $('idm'); el.hidden = true; idmMark([]);
+  const occ = (D.I || []).filter(m => m[0].includes(i)); if (!occ.length) return;
+  loadIdm().then(T => {
+    if (!$('card').classList.contains('on') || !sel || +sel.dataset.i !== i + 1) return;
+    const lg = glossLang(), k = lg === 'ru' ? 1 : lg === 'ka' ? 3 : 2;
+    el.innerHTML = occ.map(([ks, id]) => { const r = T[id]; if (!r) return '';
+      return `<div class="cxb idb"><div class="cxh">${esc(IDMH[lg] || IDMH.en)}</div><div class="cxn" lang="grc">${esc(r[0])}</div>` +
+        `<div class="cxe">${esc(r[k] || r[2])}</div><div class="cxw"><b lang="grc">${esc(ks.map((x, j) => (j && x - ks[j - 1] > 1 ? '… ' : '') + D.W[x][0]).join(' '))}</b></div></div>`; }).join('');
+    el.hidden = false; idmMark([].concat(...occ.map(m => m[0])));
+  });
+}
 // ---------- degrees of comparison: shown in #pt for comparative / superlative forms ----------
 const DEGH = { ru: ['сравнительная степень', 'превосходная степень'], en: ['comparative', 'superlative'], ka: ['შედარებითი ხარისხი', 'აღმატებითი ხარისხი'] };
 const DEGX = { // irregular / common: lemma -> [comparative [ru, en, ka], superlative [ru, en, ka]]
@@ -494,7 +514,7 @@ function degInfo(L, p) {
 }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261202l').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261202m').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -511,7 +531,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261202l').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261202m').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -531,7 +551,7 @@ function govInfo(lem) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null;
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261202l').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261202m').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 function nounInfo(lem, form) {
   loadNouns().then(N => {
@@ -563,7 +583,7 @@ function paradigmHTML() {
   if (st.includes('g')) h += `<p class="note">${esc(t().recon)}</p>`;
   return h;
 }
-function hide() { cxMark(false); $('card').classList.remove('on'); if (sel) sel.classList.remove('sel'); sel = null; }
+function hide() { cxMark(false); idmMark([]); $('card').classList.remove('on'); if (sel) sel.classList.remove('sel'); sel = null; }
 
 // ---------- routing ----------
 function route() {
