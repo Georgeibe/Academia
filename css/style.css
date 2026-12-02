@@ -64,7 +64,7 @@ select{min-height:40px;font:16px Inter,sans-serif;border:1px solid var(--line);b
 .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
 /* text */
-main.read{padding:18px 0 260px}
+main.read{padding-top:18px;padding-bottom:260px}
 .sec{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:0 10px;margin:0 0 16px}
 .m{font:700 15px/2 Inter,sans-serif;color:var(--mute);text-align:right;padding-top:.4em}
 .t{font:clamp(21px,2.6vw,26px)/1.75 "Gentium Book Plus",serif;margin:0}
