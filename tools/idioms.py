@@ -54,6 +54,8 @@ ID = {
    'обращать внимание (на что-л.)', 'pay attention (to sth.)', 'ყურადღების მიქცევა'),
  'hos_sup': ('seq', 0, ['F:ως|οτι', 'S'], 'ὡς (ὅτι) + превосх. степень',
    '«как можно …»: ὡς τάχιστα — как можно скорее, ὡς πλεῖστοι — как можно больше', '“as … as possible”: ὡς τάχιστα — as fast as possible', '«რაც შეიძლება …»: ὡς τάχιστα — რაც შეიძლება სწრაფად'),
+ 'hos_acc': ('seq', 0, ['A:ὡς', 'P'], 'ὡς + вин. п. (о лице)',
+   'к (кому-л.) — только с лицами, после глаголов движения: ὡς βασιλέα — к царю', 'to (a person), only with persons, after verbs of motion: ὡς βασιλέα - to the king', 'ვინმესთან (მხოლოდ პირებზე, მოძრაობის ზმნებთან): ὡς βασιλέα - მეფესთან'),
  'ten_tachisten': ('seq', 0, ['F:την', 'F:ταχιστην'], 'τὴν ταχίστην (ὁδόν)',
    'кратчайшим путём, как можно скорее', 'by the quickest way, as fast as possible', 'უმოკლესი გზით, რაც შეიძლება სწრაფად'),
  'ou_monon': ('seq', 12, ['F:ου|ουκ|ουχ|μη', 'F:μονον', 'F:αλλα|αλλ', 'F:και'], 'οὐ μόνον … ἀλλὰ καί',
@@ -145,6 +147,11 @@ ID = {
 
 }
 
+PERS = set(ud.normalize('NFC', x) for x in 'βασιλεύς ἀνήρ ἄνθρωπος στρατηγός σατράπης τύραννος πατήρ μήτηρ ἀδελφός γυνή παῖς ἑταῖρος δεσπότης θεός ἡγεμών ἄρχων πρέσβυς ἐγώ σύ αὐτός ἑαυτοῦ ἐκεῖνος'.split())
+MOT = set(ud.normalize('NFC', x) for x in '''ἔρχομαι εἶμι ἄγω ἀνάγω ἀπάγω ἐπανάγω πέμπω ἀποπέμπω ἐκπέμπω πορεύομαι πορεύω ἥκω ἀφικνέομαι ἀπέρχομαι εἰσέρχομαι
+ προσέρχομαι ἐξέρχομαι συνέρχομαι παρέρχομαι ἐπανέρχομαι ἀνέρχομαι κατέρχομαι φεύγω καταφεύγω ἀποφεύγω πλέω ἀποπλέω ἐλαύνω ἀπελαύνω
+ στέλλω ἀποστέλλω οἴχομαι ἀποχωρέω ἀναχωρέω φοιτάω αὐτομολέω ἀποδιδράσκω κομίζω ἀνέβη ἀναβαίνω καταβαίνω ἀπαίρω πρεσβεύω'''.split())
+HOS_EXCL = {'ελθοι ως ημας τα'}
 STOPS = set('.;·:!?')
 def acute(s):
     return ud.normalize('NFC', ud.normalize('NFD', s).replace('\u0300', '\u0301')).lower()
@@ -156,6 +163,8 @@ def norm(s):
 def compile_el(e):
     if e == 'S':
         return ('S', None, False)
+    if e == 'P':
+        return ('P', None, False)
     k, v = e[:1], e[2:]
     if k == 'A':
         return ('A', set(acute(x) for x in v.split('|')), False)
@@ -171,6 +180,7 @@ def ok(el, tok):
     if k == 'L': return tok['lem'] in v
     if k == 'F': return bool(v.match(tok['f']))
     if k == 'A': return tok['a'] in v
+    if k == 'P': return tok['pacc']
     return tok['sup']
 
 def find(toks):
@@ -223,12 +233,20 @@ for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
                 tail = txt[pos:pos + 3].lstrip(' ’')
                 if tail[:1] in STOPS: end[t] = True
             if rng[1] - 1 < len(W): end[rng[1] - 1] = True
-    toks = [{'f': norm(w[0]), 'a': acute(w[0]), 'lem': ud.normalize('NFC', L[w[1]][0]), 'sup': '(superlative)' in P[w[2]][0], 'i': i} for i, w in enumerate(W)]
+    toks = [{'f': norm(w[0]), 'a': acute(w[0]), 'lem': ud.normalize('NFC', L[w[1]][0]), 'sup': '(superlative)' in P[w[2]][0], 'i': i,
+             'pacc': 'accusative' in P[w[2]][0] and (L[w[1]][0][:1].isupper() or ud.normalize('NFC', L[w[1]][0]) in PERS)} for i, w in enumerate(W)]
     out, s = [], 0
     for i in range(len(W)):
         if end[i] or i == len(W) - 1:
             sent = toks[s:i + 1]
             for chain, key in find(sent):
+                if key == 'hos_acc':
+                    c0 = chain[0]
+                    if not any(t['lem'] in MOT for t in sent[max(0, c0 - 5):c0 + 6]):
+                        continue
+                    ctx = ' '.join(t['f'] for t in sent[max(0, c0 - 1):c0 + 3])
+                    if ctx in HOS_EXCL:  # ὡς + participle, not "to"
+                        continue
                 out.append([[sent[c]['i'] for c in chain], key])
             s = i + 1
     # drop matches fully contained in a longer one of another idiom
