@@ -128,7 +128,7 @@ function setLang(l) {
 }
 
 // ---------- library ----------
-const shelfTab = () => S.tab === 'texts' ? 'texts' : 'study';
+const shelfTab = () => S.tab === 'study' ? 'study' : 'texts';
 function library() {
   D = null; text = null;
   document.title = 'Anagnosis: Greek reader';
@@ -137,7 +137,7 @@ function library() {
   $('app').innerHTML = `<div class="wrap">
     <section class="hero"><h1>${esc(t().lib_h)}</h1><p>${esc(t().lib_p)}</p></section>
     ${bms.length ? `<div class="conts">${bms.map(([x, m]) => `<a class="cont" href="${href(x, m.book, m.page)}">${BM_SVG}<span><b>${esc(t().bm_cont)}</b><br>${esc(x.author[S.lang])}, ${esc(x.title[S.lang])} ${esc(bmWhere(m))}</span></a>`).join('')}</div>` : ''}
-    <nav class="tabs" role="tablist">${['study', 'texts'].map(k => `<button role="tab" data-tab="${k}" aria-selected="${shelfTab() === k}">${esc(t()['tab_' + k])}</button>`).join('')}</nav>
+    <nav class="tabs" role="tablist">${['texts', 'study'].map(k => `<button role="tab" data-tab="${k}" aria-selected="${shelfTab() === k}">${esc(t()['tab_' + k])}</button>`).join('')}</nav>
     <div class="shelf">${TEXTS.filter(x => !!x.study === (shelfTab() === 'study')).map(x => `<a class="book${ready(x) ? '' : ' soon'}" href="${href(x, 1)}">
       <div class="gr">${esc(x.gr)}</div>
       <div class="au">${esc(x.author[S.lang])} · ${esc(x.title[S.lang])}</div>
@@ -157,7 +157,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=20261202a')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=20261202b')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -404,7 +404,7 @@ function show(id) {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261202a').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261202b').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true;
@@ -414,7 +414,7 @@ function chdInfo(lem) {
     $('chd').hidden = false; }); }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261202a').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261202b').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -431,7 +431,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261202a').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261202b').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -451,7 +451,7 @@ function govInfo(lem) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null;
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261202a').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261202b').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 function nounInfo(lem, form) {
   loadNouns().then(N => {
