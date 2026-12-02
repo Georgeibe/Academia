@@ -70,6 +70,46 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print(os.path.basename(f), 'homonyms split')
 
+# ---------- lemma corrections (tools/lemma_fixes.tsv; found by cross-checking GLAUx with Morpheus) ----------
+_LF = []
+for line in open(os.path.join(here, 'lemma_fixes.tsv'), encoding='utf-8'):
+    if line.strip() and not line.startswith('#'):
+        _LF.append(tuple(unicodedata.normalize('NFC', x) for x in line.strip().split('|')))
+_NEW = json.load(open(os.path.join(here, 'lemma_new.json'), encoding='utf-8'))
+_ALL = {}
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    for l in d.get('L', []):
+        _ALL.setdefault(unicodedata.normalize('NFC', l[0]), l)
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'L' not in d or 'W' not in d:
+        continue
+    idx = {unicodedata.normalize('NFC', l[0]): i for i, l in enumerate(d['L'])}
+    n = 0
+    for w in d['W']:
+        lem = unicodedata.normalize('NFC', d['L'][w[1]][0]); fm = unicodedata.normalize('NFC', w[0])
+        for (ff, a, b) in _LF:
+            if a == lem and (ff == '*' or ff == fm):
+                if b not in idx:
+                    if b in _NEW:
+                        h, pos, e, r, k = _NEW[b]
+                        d['L'].append([b, h, pos, en.get(b, e), ru.get(b, r), 0, ka.get(b, k)])
+                    else:
+                        src = _ALL[b]
+                        d['L'].append(list(src[:5]) + [0] + list(src[6:]))
+                    idx[b] = len(d['L']) - 1
+                w[1] = idx[b]; n += 1
+                break
+    if n:
+        cnt = {}
+        for w in d['W']:
+            cnt[w[1]] = cnt.get(w[1], 0) + 1
+        for i, l in enumerate(d['L']):
+            l[5] = cnt.get(i, 0)
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(os.path.basename(f), 'lemma fixes', n)
+
 # ---------- verbal adjectives in -τέος ("one must ...") ----------
 # GLAUx often gives the verb (ποιέω) as lemma of ποιητέον; such forms get the -τέος lemma, glossed "надо ..." in the fix files.
 _VA = re.compile(r'τε(ον|α|ος|οι|αι|ας|ου|ων)$')

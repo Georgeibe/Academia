@@ -123,3 +123,6 @@ Rebuild: `python3 tools/cherny/ru_extract.py; python3 tools/cherny/ru_vocab.py; 
 
 ### Fixed expressions (idioms)
 `tools/idioms.py` holds a hand-made list of fixed expressions (εἰς χεῖρας ἰέναι, εὖ πράττειν, περὶ πολλοῦ ποιεῖσθαι, ὡς + superlative, οὐ μόνον … ἀλλὰ καί, τῇ ὑστεραίᾳ …) with RU/EN/KA meanings, finds them in every text by lemma and word form within a sentence, and writes `data/idioms.json` and key `I` (`[[token indices], id]`) into each `data/<text>.json`. Run it after rebuilding any text. Clicking a word of an expression shows its meaning in the card and highlights all its words.
+
+### Lemma corrections
+`tools/lemma_fixes.tsv` (form | GLAUx lemma | correct lemma; `*` = all forms) and `tools/lemma_new.json` (head/pos/glosses for lemmas new to the site) are applied by `apply_glosses.py`. The list was made by running every word form of the site through Morpheus (Perseus, https://github.com/perseids-tools/morpheus) and reviewing the forms whose GLAUx lemma Morpheus does not know for that form.
