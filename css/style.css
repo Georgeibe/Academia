@@ -168,6 +168,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 .title a{flex-shrink:0}
 .ptitle{font:600 18px/1.3 "Gentium Book Plus",serif;color:var(--mute);margin:6px 0 0}
 #card .chd{margin:6px 0 2px;font-size:14px;opacity:.85}
+#card .lsj{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+#card .lsj.open{display:block;-webkit-line-clamp:unset}
+#card .lsj.long:not(.open)::after{content:''}
 .conts{display:flex;flex-direction:column;gap:8px;margin:0 0 22px}
 .conts .cont{margin:0}
 /* Cherny: translation from Russian (js/compose.js) */

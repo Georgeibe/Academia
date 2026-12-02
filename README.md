@@ -117,3 +117,6 @@ Words are checked against the vocabulary of this and earlier lessons (Cherny's "
 Greek keys (not in the book) are hand-made for all 80 lessons: `tools/cherny/ru_keys/*.txt` (`[word]` = optional word),
 analysed by `tools/cherny/ru_keys_build.py` (forms of the site's texts + guessers for regular nouns/adjectives/verbs + `tools/cherny/ru_lex.tsv`) into `tools/cherny/ru_keys.json`.
 Rebuild: `python3 tools/cherny/ru_extract.py; python3 tools/cherny/ru_vocab.py; python3 tools/cherny/ru_footnotes.py; python3 tools/cherny/compose_build.py; python3 tools/cherny/ru_keys_build.py; python3 tools/cherny/compose_build.py` (needs /tmp/cherny.txt).
+
+### LSJ in the word card
+`data/lsj.json` is built by `tools/lsj_build.py` from the Perseus Digital Library digitisation of Liddell–Scott–Jones, *A Greek-English Lexicon* (CC BY-SA, http://www.perseus.tufts.edu/, source repository https://github.com/PerseusDL/lexica). For every lemma on the site it keeps the English renderings that open each sense (`<tr>`), with the sense numbers and (mid.)/(pass.) marks; citations and examples are left out. The card shows it as "LSJ: …" (three lines, tap to expand). Licence of the derived file: CC BY-SA.
