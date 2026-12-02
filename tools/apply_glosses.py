@@ -166,6 +166,23 @@ def parse_ka(en):
     return POS[head] + ': ' + ', '.join(nominal(x) for x in parts)
 
 
+# ᾖα / ᾔειν / ᾖσαν (εἶμι, suppletive past of ἔρχομαι) are imperfects in Attic; GLAUx sometimes tags them pluperfect.
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'P' not in d or 'W' not in d:
+        continue
+    ch = 0
+    for w in d['W']:
+        if d['L'][w[1]][0] in ('ἔρχομαι', 'εἶμι') and 'pluperfect' in d['P'][w[2]][0]:
+            en, ru = d['P'][w[2]][0].replace('pluperfect', 'imperfect'), d['P'][w[2]][1].replace('плюсквамперфект', 'имперфект')
+            idx = next((i for i, q in enumerate(d['P']) if q[0] == en), None)
+            if idx is None:
+                d['P'].append([en, ru]); idx = len(d['P']) - 1
+            w[2] = idx; w[3] = 'I'; ch += 1
+    if ch:
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(os.path.basename(f), 'εἶμι pluperfect -> imperfect', ch)
+
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
     if 'P' not in d:
