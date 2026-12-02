@@ -43,7 +43,9 @@ import re, unicodedata
 def _plain(s):
     return ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if not unicodedata.combining(c))
 _BIND = re.compile(r'^(ε?δησ|ε?δεδε[μνσθκ]|ε?δεθ)')
-HOMO = {'δέω': ('δέω²', 'δέω, δήσω, ἔδησα, δέδεκα, δέδεμαι, ἐδέθην', _BIND)}
+HOMO = {'δέω': ('δέω²', 'δέω, δήσω, ἔδησα, δέδεκα, δέδεμαι, ἐδέθην', _BIND),
+        # GLAUx lemmatises ἀπεῖπον / ἀπείρηκα as ἀπολέγω; they are the aorist / perfect of ἀπαγορεύω
+        'ἀπολέγω': ('ἀπαγορεύω', 'ἀπαγορεύω, ἀπερῶ, ἀπεῖπον, ἀπείρηκα', re.compile(r'^απ(ειρ|ειπ|ερ)'))}
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
     if 'L' not in d:
