@@ -27,6 +27,7 @@ The site is plain HTML, CSS and JavaScript with no build step. To try it on your
     `python3 tools/export_site.py tools/apology.db tools/glosses_ru.tsv tools/eng_fowler_apology.json tools/rus_solovyov_apology.json data/apology.json apology stephanus tools/kat_berdzenishvili_apology.json`
     For Anabasis book N (1–7): `python3 tools/export_site.py tools/anabasisN.db tools/glosses_ru.tsv tools/eng_brownson_anabasisN.json - data/anabasis-N.json anabasis section` (for books with a file `tools/rus_anabasisN.json`, use it instead of `-`; it is an experimental translation made for this site)
     For Cyropaedia book N (1–8): `python3 tools/export_site.py tools/cyropaediaN.db tools/glosses_ru.tsv tools/eng_miller_cyropaediaN.json - data/cyropaedia-N.json cyropaedia section`, then `tools/constructions.py` on that book's GLAUx XML (GLAUx file `0032-007.xml`, split by `div_book`) and `python3 tools/apply_glosses.py`. The English translation is Walter Miller's (1914) from Perseus; the parsing is GLAUx's automatic one.
+    For Memorabilia book N (1–4): GLAUx file `0032-002.xml` (annotated by hand in GLAUx), split by `div_book`; `build.py` → `export_site.py tools/memorabiliaN.db tools/glosses_ru.tsv tools/eng_marchant_memorabiliaN.json - data/memorabilia-N.json memorabilia section` → `constructions.py` → `apply_glosses.py`. English: E. C. Marchant (1923), Perseus `tlg0032.tlg002.perseus-eng2.xml`, CC BY-SA. Meanings of the ~700 words new in this text are in the gloss fix files.
 
 ## Adding a text
 1. Run `tools/build.py` on a GLAUx XML file.
