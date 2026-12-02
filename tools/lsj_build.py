@@ -92,7 +92,7 @@ for f in sorted(glob.glob(os.path.join(src, 'grc.lsj.perseus-eng*.xml'))):
             uni = N(beta_to_uni(key))
         except Exception:
             continue
-        cands = [uni] if uni in need else [c for c in need_strip.get(strip(uni), []) if len(strip(c)) > 3]
+        cands = [uni] if uni in need else [c for c in need_strip.get(strip(uni), []) if len(strip(c)) > 3 and c[:1].isupper() == uni[:1].isupper()]
         if not cands:
             continue
         txt = condense(m.group(2))
