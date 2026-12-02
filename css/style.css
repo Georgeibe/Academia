@@ -198,3 +198,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 .cmp-voc{margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:14.5px}
 .cmp-voc .vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:3px 16px}.cmp-voc b,.cmp-voc .gw{font-family:"Gentium Book Plus",serif;font-size:17px}
 .cmp-voc summary{cursor:pointer;margin-top:10px;font-weight:600}
+
+#back{position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:60;display:flex;gap:4px;background:#2a241c;color:#f3ead8;border-radius:22px;padding:4px;box-shadow:0 4px 16px #0004}
+#back button{background:none;border:0;color:inherit;font:inherit;font-size:15px;padding:8px 14px;cursor:pointer;border-radius:18px}
+#back .bx{padding:8px 10px;opacity:.7}
+.sec.flash{background:var(--hi);transition:background 1.5s;border-radius:6px}
