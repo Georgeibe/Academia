@@ -163,7 +163,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=20261203s')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=20261203t')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -403,7 +403,7 @@ function show(id) {
   $('dc').hidden = true; $('pd').hidden = true; $('par').hidden = true; parOpen = false;
   if (L[2] === 'noun') nounInfo(L[0], w[0]);
   $('gov').hidden = true; $('pt').hidden = true; chdInfo(L[0]); lsjInfo(L[0]); if (L[2] === 'verb') { govInfo(L[0]); ptcInfo(L[0], P[0]); } else if (L[2] === 'preposition') prepInfo(L[0], id - 1);
-  degInfo(L, P[0]); idmInfo(id - 1);
+  degInfo(L, P[0], w[0]); idmInfo(id - 1);
   cxShow(id);
   $('card').classList.add('on');
   if (sel) sel.classList.remove('sel');
@@ -412,7 +412,7 @@ function show(id) {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261203s').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261203t').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true;
@@ -422,7 +422,7 @@ function chdInfo(lem) {
     $('chd').hidden = false; }); }
 // ---------- LSJ (Perseus, CC BY-SA; data/lsj.json: lemma -> condensed senses) ----------
 let LSJ = null;
-const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=20261203s').then(r => r.json()).catch(() => ({})));
+const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=20261203t').then(r => r.json()).catch(() => ({})));
 const LSJM = { en: 'more…', ru: 'ещё…', ka: 'მეტი…' }, LSJL = { en: 'less', ru: 'свернуть', ka: 'აკეცვა' };
 function lsjInfo(lem) {
   const el = $('lsj'); el.hidden = true;
@@ -440,7 +440,7 @@ function lsjInfo(lem) {
     el.hidden = false; }); }
 // ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
 let IDM = null;
-const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=20261203s').then(r => r.json()).catch(() => ({})));
+const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=20261203t').then(r => r.json()).catch(() => ({})));
 const IDMH = { ru: 'Устойчивое выражение', en: 'Fixed expression', ka: 'მყარი გამოთქმა' };
 function idmMark(ks) {
   document.querySelectorAll('.id-m').forEach(e => e.classList.remove('id-m'));
@@ -497,28 +497,59 @@ function enDeg(w, sup) {
   if (/[^aeiou][aeiou][bdgmnpt]$/.test(w)) w += w.slice(-1);
   return w + (sup ? 'est' : 'er');
 }
-function degInfo(L, p) {
+const DEGG = { // lemma -> [comparative, superlative] Greek forms
+  'ἀγαθός': ['ἀμείνων, βελτίων, κρείττων', 'ἄριστος, βέλτιστος, κράτιστος'], 'κακός': ['κακίων, χείρων, ἥττων', 'κάκιστος, χείριστος, ἥκιστα'],
+  'πολύς': ['πλείων (πλέων)', 'πλεῖστος'], 'μέγας': ['μείζων', 'μέγιστος'], 'μικρός': ['μικρότερος, ἐλάττων', 'μικρότατος, ἐλάχιστος'],
+  'ὀλίγος': ['ἐλάττων, μείων', 'ὀλίγιστος, ἐλάχιστος'], 'καλός': ['καλλίων', 'κάλλιστος'], 'κρατύς': ['κρείττων', 'κράτιστος'],
+  'ῥᾴδιος': ['ῥᾴων', 'ῥᾷστος'], 'ταχύς': ['θάττων (θάσσων)', 'τάχιστος'], 'μάλα': ['μᾶλλον', 'μάλιστα'], 'ἐχθρός': ['ἐχθίων', 'ἔχθιστος'],
+  'πρότερος': ['πρότερος', 'πρῶτος'], 'ὕστερος': ['ὕστερος', 'ὕστατος'], 'ἥσσων': ['ἥσσων (ἥττων)', 'ἥκιστος (ἥκιστα)'],
+  'ἐλαχύς': ['ἐλάσσων (ἐλάττων)', 'ἐλάχιστος'], 'κρείσσων': ['κρείσσων (κρείττων)', 'κράτιστος'], 'ἐχθίων': ['ἐχθίων', 'ἔχθιστος'],
+  'πρέσβυς': ['πρεσβύτερος', 'πρεσβύτατος'], 'γεραιός': ['γεραίτερος', 'γεραίτατος'], 'ἦκα': ['ἧσσον (ἧττον)', 'ἥκιστα'],
+  'ἐγγύς': ['ἐγγύτερον, ἐγγυτέρω', 'ἐγγύτατα, ἐγγυτάτω'], 'βελτίων': ['βελτίων', 'βέλτιστος'], 'λωΐων': ['λῴων', 'λῷστος'],
+  'φίλος': ['φιλαίτερος, φίλτερος', 'φιλαίτατος, φίλτατος'], 'μείων': ['μείων', 'ἐλάχιστος'],
+  'ἡδύς': ['ἡδίων', 'ἥδιστος'], 'αἰσχρός': ['αἰσχίων', 'αἴσχιστος'], 'ἀλγεινός': ['ἀλγίων, ἀλγεινότερος', 'ἄλγιστος, ἀλγεινότατος'],
+  'μακρός': ['μακρότερος, μάσσων', 'μακρότατος, μήκιστος'], 'μάσσων': ['μάσσων', 'μήκιστος'], 'βραδύς': ['βραδύτερος, βραδίων', 'βραδύτατος, βράδιστος'],
+  'ἐχθρός': ['ἐχθίων', 'ἔχθιστος'] };
+DEGG['πλείων'] = DEGG['πολύς']; DEGG['κράτιστος'] = DEGG['κρείττων'] = DEGG['κρείσσων']; DEGG['λωίων'] = DEGG['λωΐων'];
+// regular -τερος / -τατος: rebuild both nominatives from the attested form
+function degForms(form, adv) {
+  const f = form.normalize('NFD').toLowerCase(), m = /^(.*)τ[εα]́?[ρτ][^τρ]*$/.exec(f); if (!m) return null;
+  let st = m[1];
+  if (adv && /ω$/.test(f)) { st = st.replace(/́/g, '').normalize('NFC'); return [st + 'τέρω', st + 'τάτω']; }
+  if (!/[́̀͂]/.test(st)) { // accent moved to the suffix (χαλεπωτάτου): put the acute back on the stem's last vowel
+    const i = st.search(/[αεηιουω][̓̔̈]*[^αεηιουω]*$/); if (i < 0) return null;
+    st = st.slice(0, i + 1) + '́' + st.slice(i + 1); }
+  st = st.normalize('NFC');
+  return adv ? [st + 'τερον', st + 'τατα'] : [st + 'τερος', st + 'τατος'];
+}
+function degGloss(L, sup, lg, k) {
+  let v = DEGX[L[0]] && DEGX[L[0]][sup ? 1 : 0][k]; if (v) return v;
+  if (L[2] !== 'adjective' && L[2] !== 'adverb') return;
+  const adv = L[2] === 'adverb';
+  const g = (lg === 'ru' ? L[4] : lg === 'ka' ? L[6] : L[3]) || L[3] || '';
+  if (/[Ͱ-Ͽἀ-῿]/.test(g.split('\n')[0]) || /^(более|самый|more |most )/.test(g)) return;
+  let ws = g.split('\n')[0].replace(/\([^)]*\)/g, '').split(';')[0].split(',').map(x => x.trim().replace(/^very /, ''))
+    .filter(x => x && !/^(I |to |of |one's )/.test(x));
+  if (k === 1 && ws.some(x => !/ /.test(x))) ws = ws.filter(x => !/ /.test(x));
+  ws = ws.slice(0, 2);
+  if (!ws.length) return;
+  return ws.map(w => k === 0 ? (sup ? (adv ? 'наиболее ' : 'самый ') : 'более ') + w : k === 2 ? (sup ? 'ყველაზე ' : 'უფრო ') + w : adv ? (sup ? 'most ' : 'more ') + w : enDeg(w, sup)).join(', ');
+}
+function degInfo(L, p, form) {
   const m = /\((comparative|superlative)\)/.exec(p || ''); if (!m) return;
   const sup = m[1] === 'superlative', lg = glossLang(), k = lg === 'ru' ? 0 : lg === 'ka' ? 2 : 1;
-  let v = DEGX[L[0]] && DEGX[L[0]][sup ? 1 : 0][k];
-  if (!v) {
-    if (L[2] !== 'adjective' && L[2] !== 'adverb') return;
-    const adv = L[2] === 'adverb';
-    const g = (lg === 'ru' ? L[4] : lg === 'ka' ? L[6] : L[3]) || L[3] || '';
-    if (/[\u0370-\u03ff\u1f00-\u1fff]/.test(g.split('\n')[0]) || /^(более|самый|more |most )/.test(g)) return;
-    let ws = g.split('\n')[0].replace(/\([^)]*\)/g, '').split(';')[0].split(',').map(x => x.trim().replace(/^very /, ''))
-      .filter(x => x && !/^(I |to |of |one's )/.test(x));
-    if (k === 1 && ws.some(x => !/ /.test(x))) ws = ws.filter(x => !/ /.test(x));
-    ws = ws.slice(0, 2);
-    if (!ws.length) return;
-    v = ws.map(w => k === 0 ? (sup ? (adv ? 'наиболее ' : 'самый ') : 'более ') + w : k === 2 ? (sup ? 'ყველაზე ' : 'უფრო ') + w : adv ? (sup ? 'most ' : 'more ') + w : enDeg(w, sup)).join(', ');
-  }
-  $('pt').innerHTML = `<span class="pth">${esc((DEGH[lg] || DEGH.en)[sup ? 1 : 0])}:</span> ${esc(v)}`;
+  const gr = DEGG[L[0]] || degForms(form || '', L[2] === 'adverb') || [];
+  const rows = [0, 1].map(j => { const v = degGloss(L, !!j, lg, k); if (!v && !gr[j]) return '';
+    const h = `<span class="pth">${esc((DEGH[lg] || DEGH.en)[j])}:</span> `;
+    const body = (gr[j] ? `<span lang="grc">${esc(gr[j])}</span>` + (v ? ' — ' : '') : '') + esc(v || '');
+    return `<div${j === (sup ? 1 : 0) ? ' class="degc"' : ''}>${h}${body}</div>`; }).filter(Boolean);
+  if (!rows.length) return;
+  $('pt').innerHTML = rows.join('');
   $('pt').hidden = false;
 }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261203s').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261203t').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -535,7 +566,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261203s').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261203t').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -556,7 +587,7 @@ function govInfo(lem) {
 }
 // ---------- prepositions: case taken in this place + meanings (data/preps.json: lemma -> {g|d|a: [ru, en, ka]}) ----------
 let PREPS = null;
-const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=20261203s').then(r => r.json()).catch(() => ({})));
+const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=20261203t').then(r => r.json()).catch(() => ({})));
 const PREPH = { ru: 'здесь', en: 'here', ka: 'აქ' };
 function prepCase(i, lem) {
   const CS = { genitive: 'g', dative: 'd', accusative: 'a' };
@@ -580,7 +611,7 @@ function prepInfo(lem, i) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null;
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261203s').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261203t').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 function nounInfo(lem, form) {
   loadNouns().then(N => {
@@ -676,7 +707,7 @@ const NTL = { ru: ['Комментарий', ' (англ.)'], en: ['Notes', ''],
 const NSRC = b => +b >= 5 ? 'J. R. Boise, 1860' : 'Goodwin & White, 1894';
 function notesFill() {
   if (!text || text.id !== 'anabasis') return;
-  const f = `data/notes/${text.id}-${book}.json?v=20261203s`;
+  const f = `data/notes/${text.id}-${book}.json?v=20261203t`;
   (NOTES[f] = NOTES[f] || fetch(f).then(r => r.ok ? r.json() : {}).catch(() => ({}))).then(N => {
     const X = NTL[S.lang] || NTL.en;
     document.querySelectorAll('.nts').forEach(el => {
