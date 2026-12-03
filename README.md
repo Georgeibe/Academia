@@ -129,3 +129,6 @@ Rebuild: `python3 tools/cherny/ru_extract.py; python3 tools/cherny/ru_vocab.py; 
 
 ### Commentary: Goodwin & White
 English notes from W. W. Goodwin and J. W. White, *The First Four Books of Xenophon's Anabasis*, revised edition (Ginn, 1894; public domain), from the archive.org scan `firstfourbooksof0000unse`. `tools/gw/split.py` cuts the OCR text into chapters and sections (`tools/gw/raw/`); the notes are then cleaned by hand into `tools/gw/notes/<book>.<chapter>.json` (Greek corrected against the text, references to the authors' grammars, introduction and dictionary removed, study questions dropped) and merged by `tools/gw/build.py` into `data/notes/anabasis-<book>.json`. Shown under each section as a "Notes" button.
+
+### Commentary: Boise (Books V–VII)
+Goodwin & White stop at Book IV. For Books V–VII the notes come from J. R. Boise, *Xenophon's Anabasis, with explanatory notes* (Appleton, 1860; public domain), archive.org scan `xenophonsanab00xeno`. `tools/boise/split.py` cuts the OCR text into `tools/boise/raw/`; `tools/boise/raw.py B C` prints a chapter with grammar references stripped; cleaned notes live in `tools/boise/notes/<book>.<chapter>.json` (each chapter opens with Boise's summary) and are merged by the same `tools/gw/build.py`. The source line under the Notes button switches by book.
