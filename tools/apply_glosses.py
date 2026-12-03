@@ -225,6 +225,40 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print(os.path.basename(f), 'εἶμι pluperfect -> imperfect', ch)
 
+# ---------- ἡ βασίλεια "queen" vs τὰ βασίλεια "palace" (plural of τὸ βασίλειον) ----------
+# The tagger files both under βασίλεια; neuter-tagged tokens go to βασίλειον, and βασίλειον tokens tagged
+# feminine singular (Κύρῳ βασίλεια ἦν) are neuter plural.
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'L' not in d or 'W' not in d:
+        continue
+    idx = {l[0]: i for i, l in enumerate(d['L'])}
+    if 'βασίλεια' not in idx and 'βασίλειον' not in idx:
+        continue
+    n = 0
+    for w in d['W']:
+        lem, p = d['L'][w[1]][0], d['P'][w[2]][0]
+        if lem == 'βασίλεια' and 'neuter' in p:
+            if 'βασίλειον' not in idx:
+                src = _ALL['βασίλειον']; d['L'].append(list(src[:5]) + [0] + list(src[6:])); idx['βασίλειον'] = len(d['L']) - 1
+            w[1] = idx['βασίλειον']; n += 1
+        elif lem == 'βασίλειον' and 'feminine' in p:
+            q = p.replace('singular feminine', 'plural neuter')
+            w[2] = next((i for i, x in enumerate(d['P']) if x[0] == q), w[2]); n += 1
+    for l in d['L']:
+        if l[0] == 'βασίλεια':
+            l[1] = 'βασίλεια, ας, ἡ'
+        elif l[0] == 'βασίλειον':
+            l[1] = 'βασίλειον, τό (мн. τὰ βασίλεια)'
+    cnt = {}
+    for w in d['W']:
+        cnt[w[1]] = cnt.get(w[1], 0) + 1
+    for i, l in enumerate(d['L']):
+        l[5] = cnt.get(i, 0)
+    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    if n:
+        print(os.path.basename(f), 'βασίλεια/βασίλειον', n)
+
 # ---------- single-token corrections (tools/token_fixes.tsv) ----------
 _TN = dict(present='P', imperfect='I', future='F', aorist='A', perfect='X', pluperfect='Y')
 _MD = dict(indicative='I', subjunctive='S', optative='O', imperative='D', infinitive='N', participle='P')
@@ -292,6 +326,32 @@ for t, fixes in _TF.items():
         l[5] = cnt.get(i, 0)
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(t, 'token fixes', n)
+
+# ---------- vocative after ὦ: the tagger often calls the addressed word nominative (ὦ στρατιῶται, ὦ Ξενοφῶν) ----------
+# The word right after ὦ becomes vocative; following plural nouns/adjectives that agree with it are part of the
+# address too (ὦ ἄνδρες Ἀθηναῖοι, ὦ φίλοι μαθηταί). Singular words after a vocative are left alone (ὦ Κλέαρχε, ἄλλος ...).
+_VC = re.compile(r'^(noun|adjective): (nominative|vocative) (singular|plural|dual) (masculine|feminine|neuter|common)')
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'P' not in d or 'W' not in d:
+        continue
+    W, n = d['W'], 0
+    for i, w in enumerate(W[:-1]):
+        if w[0] not in ('ὦ', 'Ὦ') or d['L'][w[1]][2] != 'interjection':
+            continue
+        prev = None
+        for j in range(i + 1, min(i + 5, len(W))):
+            p = d['P'][W[j][2]][0]; m = _VC.match(p)
+            if not m or 'comparative' in p or (prev and (prev[0] != 'plural' or m.group(3, 4) != prev)):
+                break
+            if m.group(2) == 'nominative':
+                q = p.replace('nominative', 'vocative', 1)
+                ru0 = _PRU.get(q) or d['P'][W[j][2]][1].replace('им. п.', 'зват. п.', 1)
+                W[j][2] = _pidx(d, q, ru0); n += 1
+            prev = m.group(3, 4)
+    if n:
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(os.path.basename(f), 'vocatives after ὦ', n)
 
 # ---------- gender of an ambiguous article form (τῶν, τοῦ, τῷ, τοῖς) next to its noun ----------
 # The tagger sometimes gives τῶν etc. a gender that disagrees with the noun right after it. When no later noun
