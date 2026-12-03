@@ -247,8 +247,17 @@ def _pidx(d, en, ru=None):
     for i, p in enumerate(d['P']):
         if p[0] == en:
             return i
-    d['P'].append([en, ru or _ru_verb(en)])
+    d['P'].append([en, ru or _PRU.get(en) or _ru_verb(en)])
     return len(d['P']) - 1
+_PRU = {}   # English parse -> Russian parse, from every text (for parses a text does not have yet)
+for _f in glob.glob(os.path.join(here, '..', 'data', '*.json')):
+    try:
+        _d = json.load(open(_f, encoding='utf-8'))
+    except Exception:
+        continue
+    if isinstance(_d, dict) and 'P' in _d:
+        for _p in _d['P']:
+            _PRU.setdefault(_p[0], _p[1])
 _TF = {}
 for line in open(os.path.join(here, 'token_fixes.tsv'), encoding='utf-8'):
     if line.strip() and not line.startswith('#'):
