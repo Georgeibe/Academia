@@ -16,6 +16,7 @@ def flush():
         txt = re.sub(r'Page \d+\.?\s?[\]1|}]', '', txt)
         parts = re.split(r'(?:^|\n)\s*[*"\']?\s*[§$ὃἃ]\s?(\d{1,2})[.,]', '\n' + txt)
         d = {}
+        if parts[0].strip(): d[1] = re.sub(r'\s+', ' ', parts[0].replace('-\n', '')).strip()
         for k in range(1, len(parts), 2):
             d[int(parts[k])] = re.sub(r'\s+', ' ', (d.get(int(parts[k]), '') + ' ' + parts[k + 1].replace('-\n', ''))).strip()
         json.dump(d, open(os.path.join(out, f'{book}.{ch}.json'), 'w'), ensure_ascii=False, indent=1)
