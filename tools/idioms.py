@@ -4,7 +4,7 @@
 Writes data/idioms.json  = {id: [greek, ru, en, ka]}
 and in each data/<text>.json the key I = [[[token indices, 0-based], id], ...].
 
-Pattern elements: 'L:lemma|lemma' (lemma), 'F:regex' (form without accents/breathings, lower case,
+Pattern elements: 'L:lemma|lemma' (lemma), 'Q' (nominative participle), 'S' (superlative), 'P' (accusative of a person), 'F:regex' (form without accents/breathings, lower case,
 full match), suffix '?' = optional. Mode 'seq' = in this order with at most `gap` words between
 neighbours; 'bag' = in any order within `win` consecutive words. Never across a sentence end.
 """
@@ -56,6 +56,8 @@ ID = {
    '«как можно …»: ὡς τάχιστα — как можно скорее, ὡς πλεῖστοι — как можно больше', '“as … as possible”: ὡς τάχιστα — as fast as possible', '«რაც შეიძლება …»: ὡς τάχιστα — რაც შეიძლება სწრაფად'),
  'hos_acc': ('seq', 0, ['A:ὡς', 'P'], 'ὡς + вин. п. (о лице)',
    'к (кому-л.) — только с лицами, после глаголов движения: ὡς βασιλέα — к царю', 'to (a person), only with persons, after verbs of motion: ὡς βασιλέα - to the king', 'ვინმესთან (მხოლოდ პირებზე, მოძრაობის ზმნებთან): ὡς βασιλέα - მეფესთან'),
+ 'oichetai_ptc': ('bag', 3, ['L:οἴχομαι', 'Q'], 'οἴχομαι + причастие (ᾤχετο ἀπιών)',
+   'поспешно (сразу) уйти, умчаться; действие передаёт причастие, οἴχομαι — «и был таков»: ᾤχετο ἀπιών — ушёл прочь, ᾤχετο ἀπελαύνων — ускакал', 'be off, be gone (doing): the participle gives the action, οἴχομαι adds “and was gone”: ᾤχετο ἀπιών - he was off, ᾤχετο ἀπελαύνων - he rode off', 'წავიდა და გაქრა; მოქმედებას მიმღეობა გადმოსცემს: ᾤχετο ἀπιών - წავიდა, ᾤχετο ἀπελαύνων - გაჭენდა'),
  'ten_tachisten': ('seq', 0, ['F:την', 'F:ταχιστην'], 'τὴν ταχίστην (ὁδόν)',
    'кратчайшим путём, как можно скорее', 'by the quickest way, as fast as possible', 'უმოკლესი გზით, რაც შეიძლება სწრაფად'),
  'ou_monon': ('seq', 12, ['F:ου|ουκ|ουχ|μη', 'F:μονον', 'F:αλλα|αλλ', 'F:και'], 'οὐ μόνον … ἀλλὰ καί',
@@ -165,6 +167,8 @@ def compile_el(e):
         return ('S', None, False)
     if e == 'P':
         return ('P', None, False)
+    if e == 'Q':
+        return ('Q', None, False)
     k, v = e[:1], e[2:]
     if k == 'A':
         return ('A', set(acute(x) for x in v.split('|')), False)
@@ -181,6 +185,7 @@ def ok(el, tok):
     if k == 'F': return bool(v.match(tok['f']))
     if k == 'A': return tok['a'] in v
     if k == 'P': return tok['pacc']
+    if k == 'Q': return tok['ptc']
     return tok['sup']
 
 def find(toks):
@@ -234,6 +239,7 @@ for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
                 if tail[:1] in STOPS: end[t] = True
             if rng[1] - 1 < len(W): end[rng[1] - 1] = True
     toks = [{'f': norm(w[0]), 'a': acute(w[0]), 'lem': ud.normalize('NFC', L[w[1]][0]), 'sup': '(superlative)' in P[w[2]][0], 'i': i,
+             'ptc': 'participle, nominative' in P[w[2]][0] and 'aorist' not in P[w[2]][0] and ud.normalize('NFC', L[w[1]][0]) != 'οἴχομαι',
              'pacc': 'accusative' in P[w[2]][0] and (L[w[1]][0][:1].isupper() or ud.normalize('NFC', L[w[1]][0]) in PERS)} for i, w in enumerate(W)]
     out, s = [], 0
     for i in range(len(W)):
