@@ -302,6 +302,13 @@ def _ru_verb(en):
     m = re.match(r'verb: (\w+) (active|middle|passive) infinitive$', en)
     if m:
         return f'глагол: инфинитив {_RTG[m.group(1)]} {_RVG[m.group(2)]}'
+    m = re.match(r'verb: (\w+) (active|middle|passive|middle/passive) participle, (\w+) (singular|plural|dual) (masculine|feminine|neuter)$', en)
+    if m:
+        t, v, c, n, g = m.groups()
+        vg = 'средне-страд. залога' if v == 'middle/passive' else _RVG[v]
+        cs = dict(nominative='им. п.', genitive='род. п.', dative='дат. п.', accusative='вин. п.', vocative='зват. п.')[c]
+        gs = dict(masculine='муж. р.', feminine='жен. р.', neuter='ср. р.')[g]
+        return f'глагол: причастие {_RTG[t]} {vg}, {cs} {_RN[n]} {gs}'
     raise ValueError(en)
 def _pidx(d, en, ru=None):
     for i, p in enumerate(d['P']):
@@ -367,16 +374,18 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     if n:
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
-# ---------- -ήλαυνε(ν) is the imperfect of ἐλαύνω and compounds (the aorist is -ήλασε) ----------
+# ---------- -ήλαυνε(ν), -ήγγελλ- are imperfects of ἐλαύνω, ἀγγέλλω and compounds (aorists -ήλασε, -ήγγειλε) ----------
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
     if 'P' not in d or 'W' not in d:
         continue
     n = 0
     for w in d['W']:
-        if re.search(r'ήλαυνεν?’?$', unicodedata.normalize('NFC', w[0])) and d['P'][w[2]][0].startswith('verb: aorist active indicative'):
+        if re.search(r'ήλαυνεν?’?$|[ηή]γγελλ', unicodedata.normalize('NFC', w[0])) and d['P'][w[2]][0].startswith('verb: aorist active indicative'):
             en = d['P'][w[2]][0].replace('aorist', 'imperfect')
             w[2] = _pidx(d, en); w[3] = _TN.get('imperfect', w[3]); n += 1
+        elif unicodedata.normalize('NFC', w[0]) in ('κἂν', 'κἄν', 'Κἂν', 'Κἄν') and d['L'][w[1]][0] == 'ἐάν' and d['P'][w[2]][0] == 'conjunction':
+            w[2] = _pidx(d, 'crasis of καί + ἐάν · conjunction'); n += 1
         elif re.match(r'μαχ(εῖ|οῦ)', unicodedata.normalize('NFC', w[0])) and d['P'][w[2]][0].startswith('verb: present'):
             en = re.sub(r'present middle(/passive)?', 'future middle', d['P'][w[2]][0])   # μαχοῦμαι, μαχεῖσθαι: Attic future
             w[2] = _pidx(d, en); w[3] = _TN.get('future', w[3]); n += 1
