@@ -384,6 +384,8 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         if re.search(r'ήλαυνεν?’?$|[ηή]γγελλ', unicodedata.normalize('NFC', w[0])) and d['P'][w[2]][0].startswith('verb: aorist active indicative'):
             en = d['P'][w[2]][0].replace('aorist', 'imperfect')
             w[2] = _pidx(d, en); w[3] = _TN.get('imperfect', w[3]); n += 1
+        elif unicodedata.normalize('NFC', w[0]) in ('ἤρχοντο', 'ἤρχετο') and d['L'][w[1]][0] == 'ἔρχομαι':
+            w[1] = next(k for k, l in enumerate(d['L']) if l[0] == 'ἄρχω'); n += 1   # the imperfect of ἔρχομαι is ᾔειν
         elif unicodedata.normalize('NFC', w[0]) in ('κἂν', 'κἄν', 'Κἂν', 'Κἄν') and d['L'][w[1]][0] == 'ἐάν' and d['P'][w[2]][0] == 'conjunction':
             w[2] = _pidx(d, 'crasis of καί + ἐάν · conjunction'); n += 1
         elif re.match(r'μαχ(εῖ|οῦ)', unicodedata.normalize('NFC', w[0])) and d['P'][w[2]][0].startswith('verb: present'):
