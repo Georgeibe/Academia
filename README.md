@@ -126,3 +126,6 @@ Rebuild: `python3 tools/cherny/ru_extract.py; python3 tools/cherny/ru_vocab.py; 
 
 ### Lemma corrections
 `tools/lemma_fixes.tsv` (form | GLAUx lemma | correct lemma; `*` = all forms) and `tools/lemma_new.json` (head/pos/glosses for lemmas new to the site) are applied by `apply_glosses.py`. The list was made by running every word form of the site through Morpheus (Perseus, https://github.com/perseids-tools/morpheus) and reviewing the forms whose GLAUx lemma Morpheus does not know for that form.
+
+### Commentary: Goodwin & White
+English notes from W. W. Goodwin and J. W. White, *The First Four Books of Xenophon's Anabasis*, revised edition (Ginn, 1894; public domain), from the archive.org scan `firstfourbooksof0000unse`. `tools/gw/split.py` cuts the OCR text into chapters and sections (`tools/gw/raw/`); the notes are then cleaned by hand into `tools/gw/notes/<book>.<chapter>.json` (Greek corrected against the text, references to the authors' grammars, introduction and dictionary removed, study questions dropped) and merged by `tools/gw/build.py` into `data/notes/anabasis-<book>.json`. Shown under each section as a "Notes" button.
