@@ -163,7 +163,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=20261203e')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=20261203f')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -411,7 +411,7 @@ function show(id) {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261203e').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261203f').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true;
@@ -421,7 +421,7 @@ function chdInfo(lem) {
     $('chd').hidden = false; }); }
 // ---------- LSJ (Perseus, CC BY-SA; data/lsj.json: lemma -> condensed senses) ----------
 let LSJ = null;
-const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=20261203e').then(r => r.json()).catch(() => ({})));
+const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=20261203f').then(r => r.json()).catch(() => ({})));
 const LSJM = { en: 'more…', ru: 'ещё…', ka: 'მეტი…' }, LSJL = { en: 'less', ru: 'свернуть', ka: 'აკეცვა' };
 function lsjInfo(lem) {
   const el = $('lsj'); el.hidden = true;
@@ -439,7 +439,7 @@ function lsjInfo(lem) {
     el.hidden = false; }); }
 // ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
 let IDM = null;
-const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=20261203e').then(r => r.json()).catch(() => ({})));
+const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=20261203f').then(r => r.json()).catch(() => ({})));
 const IDMH = { ru: 'Устойчивое выражение', en: 'Fixed expression', ka: 'მყარი გამოთქმა' };
 function idmMark(ks) {
   document.querySelectorAll('.id-m').forEach(e => e.classList.remove('id-m'));
@@ -517,7 +517,7 @@ function degInfo(L, p) {
 }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261203e').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261203f').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -534,7 +534,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261203e').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261203f').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -555,7 +555,7 @@ function govInfo(lem) {
 }
 // ---------- prepositions: case taken in this place + meanings (data/preps.json: lemma -> {g|d|a: [ru, en, ka]}) ----------
 let PREPS = null;
-const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=20261203e').then(r => r.json()).catch(() => ({})));
+const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=20261203f').then(r => r.json()).catch(() => ({})));
 const PREPH = { ru: 'здесь', en: 'here', ka: 'აქ' };
 function prepCase(i, lem) {
   const CS = { genitive: 'g', dative: 'd', accusative: 'a' };
@@ -579,7 +579,7 @@ function prepInfo(lem, i) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null;
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261203e').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261203f').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 function nounInfo(lem, form) {
   loadNouns().then(N => {
