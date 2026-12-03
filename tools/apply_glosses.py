@@ -225,6 +225,129 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print(os.path.basename(f), 'εἶμι pluperfect -> imperfect', ch)
 
+# ---------- single-token corrections (tools/token_fixes.tsv) ----------
+_TN = dict(present='P', imperfect='I', future='F', aorist='A', perfect='X', pluperfect='Y')
+_MD = dict(indicative='I', subjunctive='S', optative='O', imperative='D', infinitive='N', participle='P')
+_RT = dict(present='настоящее время', imperfect='имперфект', future='будущее время', aorist='аорист', perfect='перфект', pluperfect='плюсквамперфект')
+_RV = dict(active='действительный залог', middle='средний залог', passive='страдательный залог')
+_RVG = dict(active='действ. залога', middle='сред. залога', passive='страд. залога')
+_RTG = dict(present='настоящего времени', imperfect='имперфекта', future='будущего времени', aorist='аориста', perfect='перфекта', pluperfect='плюсквамперфекта')
+_RM = dict(indicative='изъявительное наклонение', subjunctive='сослагательное наклонение (конъюнктив)', optative='желательное наклонение (оптатив)', imperative='повелительное наклонение')
+_RN = {'singular': 'ед. ч.', 'plural': 'мн. ч.', 'dual': 'двойственное число (dualis)'}
+def _ru_verb(en):
+    m = re.match(r'verb: (\w+) (active|middle|passive) (indicative|subjunctive|optative|imperative), (\d)\w\w person (singular|plural|dual)$', en)
+    if m:
+        t, v, md, per, n = m.groups()
+        return f'глагол: {_RT[t]}, {_RV[v]}, {_RM[md]}, {per}-е лицо {_RN[n]}'
+    m = re.match(r'verb: (\w+) (active|middle|passive) infinitive$', en)
+    if m:
+        return f'глагол: инфинитив {_RTG[m.group(1)]} {_RVG[m.group(2)]}'
+    raise ValueError(en)
+def _pidx(d, en, ru=None):
+    for i, p in enumerate(d['P']):
+        if p[0] == en:
+            return i
+    d['P'].append([en, ru or _ru_verb(en)])
+    return len(d['P']) - 1
+_TF = {}
+for line in open(os.path.join(here, 'token_fixes.tsv'), encoding='utf-8'):
+    if line.strip() and not line.startswith('#'):
+        t, sec, form, lem, en_p = [unicodedata.normalize('NFC', x) for x in line.rstrip('\n').split('|')]
+        _TF.setdefault(t, []).append((sec, form, lem, en_p))
+for t, fixes in _TF.items():
+    f = os.path.join(here, '..', 'data', t + '.json')
+    d = json.load(open(f, encoding='utf-8'))
+    idx = {unicodedata.normalize('NFC', l[0]): i for i, l in enumerate(d['L'])}
+    n = 0
+    for sec, form, lem, en_p in fixes:
+        ch, sn = sec.split('.')
+        rng = next(sc[2] for pg in d['pages'] if str(pg[0]) == ch for sc in pg[1] if str(sc[0]) == sn)
+        hits = [i for i in range(rng[0] - 1, rng[1]) if unicodedata.normalize('NFC', d['W'][i][0]) == form]
+        if not hits:
+            print('token fix: not found', t, sec, form); continue
+        for i in hits:
+            w = d['W'][i]
+            if lem:
+                if lem not in idx:
+                    src = _ALL[lem]; d['L'].append(list(src[:5]) + [0] + list(src[6:])); idx[lem] = len(d['L']) - 1
+                w[1] = idx[lem]
+            w[2] = _pidx(d, en_p)
+            tm = re.match(r'verb: (\w+) \w+ (\w+)', en_p)
+            if tm:
+                w[3] = _TN.get(tm.group(1), w[3]); w[4] = _MD.get(tm.group(2).rstrip(','), w[4])
+            n += 1
+    cnt = {}
+    for w in d['W']:
+        cnt[w[1]] = cnt.get(w[1], 0) + 1
+    for i, l in enumerate(d['L']):
+        l[5] = cnt.get(i, 0)
+    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print(t, 'token fixes', n)
+
+# ---------- gender of an ambiguous article form (τῶν, τοῦ, τῷ, τοῖς) next to its noun ----------
+# The tagger sometimes gives τῶν etc. a gender that disagrees with the noun right after it. When no later noun
+# of the article's case/number/gender follows within 4 words (τοῦ Κύρου στρατεύματος), take the noun's gender
+# (from the article in its dictionary heading when there is exactly one: ἐλαιῶν -> ἡ ἐλαία).
+_AMB = {'τῶν': {'masculine', 'feminine', 'neuter'}, 'τοῦ': {'masculine', 'neuter'}, 'τῷ': {'masculine', 'neuter'}, 'τοῖς': {'masculine', 'neuter'}}
+_HG = {'ὁ': 'masculine', 'οἱ': 'masculine', 'ἡ': 'feminine', 'αἱ': 'feminine', 'τό': 'neuter', 'τά': 'neuter'}
+_SKIP_NOUN = {'σῖτος'}   # plural τὰ σῖτα is neuter
+_GR = {'masculine': 'муж. р.', 'feminine': 'жен. р.', 'neuter': 'ср. р.'}
+_CN = re.compile(r'(nominative|genitive|dative|accusative) (singular|plural|dual)')
+_GN = re.compile(r'\b(masculine|feminine|neuter|common)\b')
+def _head_gender(l):
+    arts = [a for a in re.split(r'[,\s]+', l[1]) if a in _HG]
+    gs = {_HG[a] for a in arts}
+    return gs.pop() if len(gs) == 1 and '/' not in l[1] else None
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'W' not in d or 'P' not in d:
+        continue
+    W, L, P = d['W'], d['L'], d['P']
+    n = 0
+    for i in range(len(W) - 1):
+        a = unicodedata.normalize('NFC', W[i][0]).lower()
+        if a not in _AMB or not P[W[i][2]][0].startswith('definite article'):
+            continue
+        pa = P[W[i][2]][0]; nx = W[i + 1]; pn = P[nx[2]][0]; ln = L[nx[1]]
+        ca, cn = _CN.search(pa), _CN.search(pn)
+        ga, gn = _GN.search(pa), _GN.search(pn)
+        if ln[0] in _SKIP_NOUN:
+            continue
+        if not (pn.startswith('noun') and ln[2] == 'noun' and ca and cn and ca.group(0) == cn.group(0) and ga and gn):
+            continue
+        tgt = _head_gender(ln) or (gn.group(1) if gn.group(1) != 'common' else None)
+        if not tgt or tgt == ga.group(1) or tgt not in _AMB[a]:
+            continue
+        later = any(P[W[j][2]][0].startswith(('noun', 'adjective')) and ca.group(0) in P[W[j][2]][0] and ga.group(1) in P[W[j][2]][0]
+                    for j in range(i + 2, min(len(W), i + 6)))
+        if later:
+            continue
+        en2 = pa.replace(ga.group(1), tgt)
+        ru2 = P[W[i][2]][1].replace(_GR.get(ga.group(1), '@'), _GR[tgt])
+        W[i][2] = _pidx(d, en2, ru2)
+        if gn.group(1) != tgt:   # the noun's own label disagrees with its dictionary gender too (ἐλαιῶν)
+            nx[2] = _pidx(d, pn.replace(gn.group(1), tgt), P[nx[2]][1].replace(_GR.get(gn.group(1), '@'), _GR[tgt]))
+        n += 1
+    if n:
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(os.path.basename(f), 'article gender', n)
+
+# ---------- glosses that depend on the text (Κῦρος in the Cyropaedia is Cyrus the Great) ----------
+_TG = json.load(open(os.path.join(here, 'gloss_by_text.json'), encoding='utf-8'))
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    name = os.path.basename(f)[:-5]
+    rules = [v for k, v in _TG.items() if re.match(k, name)]
+    if not rules:
+        continue
+    d = json.load(open(f, encoding='utf-8'))
+    if 'L' not in d:
+        continue
+    for r in rules:
+        for l in d['L']:
+            if l[0] in r:
+                l[3], l[4], l[6] = r[l[0]]
+    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
     if 'P' not in d:

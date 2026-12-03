@@ -132,3 +132,7 @@ English notes from W. W. Goodwin and J. W. White, *The First Four Books of Xenop
 
 ### Commentary: Boise (Books V–VII)
 Goodwin & White stop at Book IV. For Books V–VII the notes come from J. R. Boise, *Xenophon's Anabasis, with explanatory notes* (Appleton, 1860; public domain), archive.org scan `xenophonsanab00xeno`. `tools/boise/split.py` cuts the OCR text into `tools/boise/raw/`; `tools/boise/raw.py B C` prints a chapter with grammar references stripped; cleaned notes live in `tools/boise/notes/<book>.<chapter>.json` (each chapter opens with Boise's summary) and are merged by the same `tools/gw/build.py`. The source line under the Notes button switches by book.
+
+
+### Token-level corrections
+`tools/token_fixes.tsv` fixes the lemma or parse of single words the tagger got wrong (e.g. Kühner's -ῃ forms that are 2nd sg. middle/passive indicative, ἐχρίοντο from χρίω). `apply_glosses.py` also makes an ambiguous article (τῶν, τοῦ, τῷ, τοῖς) take the gender of the noun right after it when no other noun of the article's gender follows, and applies text-specific glosses from `tools/gloss_by_text.json` (Κῦρος = Cyrus the Great in the Cyropaedia).
