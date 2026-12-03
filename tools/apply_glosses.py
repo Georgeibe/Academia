@@ -383,6 +383,36 @@ for t, items in _NPF.items():
                 j += 1
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
+# ---------- sentences with a neuter subject the tagger read as accusative (tools/neut_subj_sections.tsv) ----------
+_NSUB = re.compile(r'^([^:]+): accusative (singular|plural|dual) neuter(.*)$')
+_NSUB_V = re.compile(r'^(verb: [^,]+ participle), accusative (singular|plural|dual) neuter(.*)$')
+for line in open(os.path.join(here, 'neut_subj_sections.tsv'), encoding='utf-8'):
+    if not line.strip() or line.startswith('#'):
+        continue
+    t, secs = line.rstrip('\n').split('|')
+    secs = set(secs.split())
+    f = os.path.join(here, '..', 'data', t + '.json')
+    d = json.load(open(f, encoding='utf-8'))
+    W = d['W']
+    for ch, ss in d['pages']:
+        for sc in ss:
+            if '%s.%s' % (ch, sc[0]) not in secs:
+                continue
+            after_prep = False
+            for i in range(sc[2][0] - 1, sc[2][1]):
+                p = d['P'][W[i][2]][0]
+                m = _NSUB_V.match(p) or _NSUB.match(p)
+                if p.startswith('preposition'):
+                    after_prep = True
+                    continue
+                if m and not after_prep:
+                    W[i][2] = _pidx(d, '%s%s nominative %s neuter%s' % (m.group(1), ',' if m.re is _NSUB_V else ':', m.group(2), m.group(3)))
+                elif not m and not p.startswith(('definite article', 'adjective', 'noun')):
+                    after_prep = False
+                if not m and p.startswith(('noun', 'adjective', 'definite article')) and 'neuter' not in p:
+                    after_prep = False
+    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
 # ---------- vocative after ὦ: the tagger often calls the addressed word nominative (ὦ στρατιῶται, ὦ Ξενοφῶν) ----------
 # The word right after ὦ becomes vocative; following plural nouns/adjectives that agree with it are part of the
 # address too (ὦ ἄνδρες Ἀθηναῖοι, ὦ φίλοι μαθηταί). Singular words after a vocative are left alone (ὦ Κλέαρχε, ἄλλος ...).
