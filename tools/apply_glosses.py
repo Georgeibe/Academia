@@ -276,11 +276,12 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
 
 # ---------- dictionary headings the tagger got wrong ----------
 _HEAD_FIX = {'Ἀγλαϊτάς': 'Ἀγλαϊτάδας, ου, ὁ'}
+_POS_FIX = {'ἕ': 'personal pronoun'}
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
-    ch = [l for l in d.get('L', []) if l[0] in _HEAD_FIX and l[1] != _HEAD_FIX[l[0]]]
+    ch = [l for l in d.get('L', []) if (l[0] in _HEAD_FIX and l[1] != _HEAD_FIX[l[0]]) or (l[0] in _POS_FIX and l[2] != _POS_FIX[l[0]])]
     for l in ch:
-        l[1] = _HEAD_FIX[l[0]]
+        l[1] = _HEAD_FIX.get(l[0], l[1]); l[2] = _POS_FIX.get(l[0], l[2])
     if ch:
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
@@ -353,6 +354,34 @@ for t, fixes in _TF.items():
         l[5] = cnt.get(i, 0)
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(t, 'token fixes', n)
+
+# ---------- ἕως is a conjunction in Attic prose (the tagger calls it a preposition) ----------
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'P' not in d or 'W' not in d:
+        continue
+    n = 0
+    for w in d['W']:
+        if w[0] in ('ἕως', 'Ἕως') and d['P'][w[2]][0] == 'preposition':
+            w[2] = _pidx(d, 'conjunction'); n += 1
+    if n:
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
+# ---------- -ήλαυνε(ν) is the imperfect of ἐλαύνω and compounds (the aorist is -ήλασε) ----------
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'P' not in d or 'W' not in d:
+        continue
+    n = 0
+    for w in d['W']:
+        if re.search(r'ήλαυνεν?’?$', unicodedata.normalize('NFC', w[0])) and d['P'][w[2]][0].startswith('verb: aorist active indicative'):
+            en = d['P'][w[2]][0].replace('aorist', 'imperfect')
+            w[2] = _pidx(d, en); w[3] = _TN.get('imperfect', w[3]); n += 1
+        elif re.match(r'μαχ(εῖ|οῦ)', unicodedata.normalize('NFC', w[0])) and d['P'][w[2]][0].startswith('verb: present'):
+            en = re.sub(r'present middle(/passive)?', 'future middle', d['P'][w[2]][0])   # μαχοῦμαι, μαχεῖσθαι: Attic future
+            w[2] = _pidx(d, en); w[3] = _TN.get('future', w[3]); n += 1
+    if n:
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 # ---------- case of neuter article groups (tools/np_case_fixes.tsv): τό/τά + following neuter words ----------
 # Nominative and accusative neuter look alike, and the tagger often guesses differently for the article and the noun.
