@@ -274,6 +274,16 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     if n:
         print(os.path.basename(f), 'βασίλεια/βασίλειον', n)
 
+# ---------- dictionary headings the tagger got wrong ----------
+_HEAD_FIX = {'Ἀγλαϊτάς': 'Ἀγλαϊτάδας, ου, ὁ'}
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    ch = [l for l in d.get('L', []) if l[0] in _HEAD_FIX and l[1] != _HEAD_FIX[l[0]]]
+    for l in ch:
+        l[1] = _HEAD_FIX[l[0]]
+    if ch:
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
 # ---------- single-token corrections (tools/token_fixes.tsv) ----------
 _TN = dict(present='P', imperfect='I', future='F', aorist='A', perfect='X', pluperfect='Y')
 _MD = dict(indicative='I', subjunctive='S', optative='O', imperative='D', infinitive='N', participle='P')
