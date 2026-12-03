@@ -352,6 +352,37 @@ for t, fixes in _TF.items():
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(t, 'token fixes', n)
 
+# ---------- case of neuter article groups (tools/np_case_fixes.tsv): τό/τά + following neuter words ----------
+# Nominative and accusative neuter look alike, and the tagger often guesses differently for the article and the noun.
+_NPF = {}
+for line in open(os.path.join(here, 'np_case_fixes.tsv'), encoding='utf-8'):
+    if line.strip() and not line.startswith('#'):
+        t, sec, art, nxt, case = line.rstrip('\n').split('|')
+        _NPF.setdefault(t, []).append((sec, art, nxt, case))
+_NW = re.compile(r'^(noun|adjective|definite article): (nominative|accusative) (singular|plural) neuter(.*)$')
+for t, items in _NPF.items():
+    f = os.path.join(here, '..', 'data', t + '.json')
+    d = json.load(open(f, encoding='utf-8'))
+    loc = {}
+    for ch, secs in d['pages']:
+        for sc in secs:
+            for i in range(sc[2][0], sc[2][1] + 1):
+                loc[i - 1] = '%s.%s' % (ch, sc[0])
+    W = d['W']
+    for sec, art, nxt, case in items:
+        hits = [i for i in range(len(W) - 1) if loc.get(i) == sec and W[i][0] == art and W[i + 1][0] == nxt]
+        if not hits:
+            print('np_case_fixes: not found', t, sec, art, nxt)
+        for i in hits:
+            j = i
+            while j < len(W) and j <= i + 3:
+                m = _NW.match(d['P'][W[j][2]][0])
+                if not m:
+                    break
+                W[j][2] = _pidx(d, '%s: %s %s neuter%s' % (m.group(1), case, m.group(3), m.group(4)))
+                j += 1
+    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
 # ---------- vocative after ὦ: the tagger often calls the addressed word nominative (ὦ στρατιῶται, ὦ Ξενοφῶν) ----------
 # The word right after ὦ becomes vocative; following plural nouns/adjectives that agree with it are part of the
 # address too (ὦ ἄνδρες Ἀθηναῖοι, ὦ φίλοι μαθηταί). Singular words after a vocative are left alone (ὦ Κλέαρχε, ἄλλος ...).
