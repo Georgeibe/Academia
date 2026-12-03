@@ -6,7 +6,7 @@ into the lemma tables of data/*.json. Also shows GLAUx's gap marker "G?" as "[�
 L entry: [lemma, display, pos, glossEN, glossRU, count, glossKA]
 Run after export_site.py:  python3 tools/apply_glosses.py
 """
-import json, glob, os
+import json, glob, os, re
 here = os.path.dirname(os.path.abspath(__file__))
 ka = json.load(open(os.path.join(here, 'gloss_ka.json'), encoding='utf-8'))
 ru = json.load(open(os.path.join(here, 'gloss_ru_fixes.json'), encoding='utf-8'))
@@ -19,10 +19,25 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     for w in d['W']:
         if w[0] == 'G?':
             w[0] = '[…]'
+    qopen = False
     for pg in d['pages']:
         for sec in pg[1]:
             if 'G?' in sec[1]:
                 sec[1] = sec[1].replace('G?', '[…]')
+            if 'quot;' in sec[1]:   # HTML entity left in the source text: real quotation marks, paired across the whole text
+                parts = re.split(r'\s*&(?:amp;)?quot;\s*', sec[1])
+                out = parts[0]
+                for part in parts[1:]:
+                    nxt, prv = part[:1], out.rstrip()[-1:]
+                    if not nxt or nxt in '.,;·:!?—)' or re.match(r'(φη|φασ|φαί|ἔφη|ἔφην|ἦ δ’|ἦν δ’|εἶπ)', part):
+                        close = True
+                    elif not prv or prv in '·:—(' or re.search(r'(^|\s)ὅτι$', out.rstrip()):
+                        close = False
+                    else:
+                        close = qopen
+                    out = out.rstrip() + '”' + (' ' if nxt.isalnum() else '') + part if close else out + (' ' if out else '') + '“' + part
+                    qopen = not close
+                sec[1] = out.strip().replace('ἐγὼ” ἀπὸ δρυὸς οὐδ’ ἀπὸ πέτρης “πέφυκα', 'ἐγὼ ‘ἀπὸ δρυὸς οὐδ’ ἀπὸ πέτρης’ πέφυκα')   # Apol. 34d: Homer inside a quotation
     for l in d['L']:
         if l[0] in en:
             l[3] = en[l[0]]
