@@ -330,7 +330,9 @@ for t, fixes in _TF.items():
     for sec, form, lem, en_p in fixes:
         ch, sn = sec.split('.')
         rng = next(sc[2] for pg in d['pages'] if str(pg[0]) == ch for sc in pg[1] if str(sc[0]) == sn)
-        hits = [i for i in range(rng[0] - 1, rng[1]) if unicodedata.normalize('NFC', d['W'][i][0]) == form]
+        prev, _, form1 = form.rpartition(' ')   # 'ἐστιν τὸ' = the τὸ right after ἐστιν
+        hits = [i for i in range(rng[0] - 1, rng[1]) if unicodedata.normalize('NFC', d['W'][i][0]) == form1
+                and (not prev or unicodedata.normalize('NFC', d['W'][i - 1][0]) == prev)]
         if not hits:
             print('token fix: not found', t, sec, form); continue
         for i in hits:
