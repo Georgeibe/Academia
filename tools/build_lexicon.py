@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Build the site lexicon from the corpus, E. Cherny's dictionary and LSJ.
+
+data/lexicon.json  = {"h": [[lemma, display, pos, en, ru, ka, count], ...],   headwords (sorted)
+                      "f": {plain_form: [headword idx, ...]}}                  inflected forms seen in the texts
+data/lexex.json    = {lemma: [[hash, label, before, form, after], ...]}        examples for verbs from the site's texts
+
+Meanings (Cherny, LSJ) and verb government are read by the page from data/chdict.json,
+data/lsj.json and data/gov.json, the same files the word card uses.
+Run after apply_glosses.py:  python3 tools/build_lexicon.py
+"""
+import json, os, re, unicodedata as ud
+from collections import defaultdict
+
+here = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(here, '..', 'data')
+
+# (file stem, text id, book or None, label prefix, authored text?)
+TEXTS = [('apology', 'apology', None, 'Apol.', True)]
+TEXTS += [(f'anabasis-{b}', 'anabasis', b, 'Anab.', True) for b in range(1, 8)]
+TEXTS += [(f'cyropaedia-{b}', 'cyropaedia', b, 'Cyr.', True) for b in range(1, 9)]
+TEXTS += [(f'memorabilia-{b}', 'memorabilia', b, 'Mem.', True) for b in range(1, 5)]
+TEXTS += [(f'cherny-{b}', 'cherny', b, 'Cherny ' + 'I' * b, False) for b in range(1, 4)]
+TEXTS += [('kuehner', 'kuehner', None, 'Kühner', False), ('white', 'white', None, 'White', False)]
+
+MAX_EX = 8          # examples per verb
+CROP = 75           # characters kept on each side of the form when the sentence is long
+
+
+def plain(s):
+    s = ud.normalize('NFD', s)
+    s = ''.join(c for c in s if not ud.combining(c)).lower()
+    return s.replace('ς', 'σ').replace('ϲ', 'σ')
+
+
+def sentence(txt, i, j):
+    """Sentence around txt[i:j], cropped to about CROP characters on each side."""
+    a = max(txt.rfind(c, 0, i) for c in '.;·!?')
+    a = 0 if a < 0 else a + 1
+    bs = [txt.find(c, j) for c in '.;·!?']
+    bs = [b for b in bs if b >= 0]
+    b = min(bs) + 1 if bs else len(txt)
+    pre, post = txt[a:i].lstrip(), txt[j:b].rstrip()
+    if len(pre) > CROP:
+        k = pre.find(' ', len(pre) - CROP)
+        pre = '… ' + pre[k + 1:] if k >= 0 else pre
+    if len(post) > CROP:
+        k = post.rfind(' ', 0, CROP)
+        post = post[:k] + ' …' if k > 0 else post
+    return pre, post
+
+
+heads = {}                       # lemma -> [display, pos, en, ru, ka, count]
+forms = defaultdict(set)         # plain form -> lemmas
+cands = defaultdict(lambda: defaultdict(list))   # verb lemma -> text id -> [(len, ex)]
+
+for stem, tid, book, lab, authored in TEXTS:
+    d = json.load(open(os.path.join(DATA, stem + '.json'), encoding='utf-8'))
+    L, W, P = d['L'], d['W'], d['P']
+    steph = d.get('scheme') != 'section'
+    for l in L:
+        lem, disp, pos, en, ru, cnt, ka = l[0], l[1], l[2], l[3], l[4], l[5], (l[6] if len(l) > 6 else '')
+        h = heads.get(lem)
+        if h is None:
+            heads[lem] = [disp, pos, en, ru, ka, cnt]
+        else:
+            h[5] += cnt
+            for k, v in ((0, disp), (1, pos), (2, en), (3, ru), (4, ka)):
+                if not h[k] and v:
+                    h[k] = v
+    for pg in d['pages']:
+        p = pg[0]
+        for sc in pg[1]:
+            vs, txt, (r0, r1) = sc[0], sc[1], sc[2]
+            key = f'{p}{"abcde"[vs - 1]}' if steph else f'{p}.{vs}'
+            place = (f'{book}.' if book and tid != 'cherny' else '') + key
+            label = f'{lab} {place}'
+            hsh = tid + (f'-{book}' if book else '') + f'-{p}'
+            cur = 0
+            for wi in range(r0 - 1, r1):
+                w = W[wi]
+                f = w[0]
+                if not any(c.isalpha() for c in f):
+                    continue
+                lem = L[w[1]][0]
+                forms[plain(f)].add(lem)
+                i = txt.find(f, cur)
+                if i < 0:
+                    continue
+                cur = i + len(f)
+                if L[w[1]][2] != 'verb':
+                    continue
+                pre, post = sentence(txt, i, cur)
+                ex = [hsh, label, pre, f, post]
+                # prefer authored texts and short, complete sentences
+                n = len(pre) + len(post)
+                score = abs(n - 90) + (0 if authored else 50) + (40 if '…' in pre + post else 0) + (80 if n < 25 else 0)
+                cands[lem][tid].append((score, ex))
+
+# headwords from the two dictionaries that the texts do not have
+for fn in ('chdict', 'lsj'):
+    for lem in json.load(open(os.path.join(DATA, fn + '.json'), encoding='utf-8')):
+        heads.setdefault(lem, [lem, '', '', '', '', 0])
+
+order = sorted(heads, key=lambda s: (plain(s), s))
+idx = {lem: i for i, lem in enumerate(order)}
+H = [[lem] + heads[lem] for lem in order]
+F = {}
+for f, ls in forms.items():
+    F[f] = sorted(idx[l] for l in ls if l in idx)
+# a form identical to the plain headword adds nothing
+for i, lem in enumerate(order):
+    if F.get(plain(lem)) == [i]:
+        del F[plain(lem)]
+
+EX = {}
+for lem, by in cands.items():
+    pools = []
+    for tid, lst in by.items():
+        lst.sort(key=lambda x: x[0])
+        seen, uniq = set(), []
+        for s, ex in lst:
+            k = ex[2] + ex[3] + ex[4]
+            if k not in seen:
+                seen.add(k); uniq.append((s, ex))
+        pools.append(uniq)
+    pools.sort(key=lambda u: u[0][0])
+    out, used = [], set()
+    while len(out) < MAX_EX and any(pools):     # one per text in turn, best text first, new forms first
+        for u in pools:
+            if u and len(out) < MAX_EX:
+                k = next((j for j, (_, ex) in enumerate(u) if ex[3] not in used), 0)
+                ex = u.pop(k)[1]; used.add(ex[3]); out.append(ex)
+    EX[lem] = out
+
+json.dump({'h': H, 'f': F}, open(os.path.join(DATA, 'lexicon.json'), 'w', encoding='utf-8'),
+          ensure_ascii=False, separators=(',', ':'))
+json.dump(EX, open(os.path.join(DATA, 'lexex.json'), 'w', encoding='utf-8'),
+          ensure_ascii=False, separators=(',', ':'))
+print('headwords', len(H), 'forms', len(F), 'verbs with examples', len(EX))
