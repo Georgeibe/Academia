@@ -23,6 +23,7 @@ def hs(w):
 CYR='а-яёА-ЯЁѣѢіІѳѲѵѴъЪ'
 def modern(w):
     s=w
+    if re.search('[а-яё]',s): s=re.sub(r'(?<=[а-яёв])0|0(?=[а-яё])','о',s)
     s=re.sub(r'(?<=[а-яё])[1!|](?=[а-яё])','и',s)          # удовольств!ю, удивлен1е
     s=re.sub(r'(?<=[а-яё])[1!|]$','и',s)
     s=re.sub(r'(?<=[а-яёА-ЯЁ])[$®©]','ѣ',s); s=re.sub(r'(?<=[а-яё])Ё(?=[а-яё])','ѣ',s)
@@ -41,6 +42,12 @@ def lev(a,b):
         for j,cb in enumerate(b,1):
             cur=d[j]; d[j]=min(d[j]+1,d[j-1]+1,pr+(ca!=cb)); pr=cur
     return d[-1]
+CONF=[set('нпиклйц'),set('шщиц'),set('зэвезс'),set('ьъыб'),set('оасе'),set('гтп'),set('ия'),set('ю'+'ио'),set('лд'),set('жх'),set('уч')]
+def ocr_like(a,b):
+    """one-letter difference that OCR typically makes (н/п/и, ш/щ, з/э, ь/ъ, о/а/с/е, г/т/п, л/д …), or a dropped/extra letter"""
+    if len(a)!=len(b): return True
+    d=[(x,y) for x,y in zip(a,b) if x!=y]
+    return len(d)==1 and any(d[0][0] in g and d[0][1] in g for g in CONF)
 def fixword(w):
     """returns (fixed, ok)"""
     m=re.match(r'^([^а-яёА-ЯЁ]*)(.*?)([^а-яёА-ЯЁ]*)$',modern(w))
@@ -54,12 +61,22 @@ def fixword(w):
         if alt!=core and hs(alt)[0]: return pre+alt+post, True
     if core[:1].isupper():                      # names: only modernised, never "corrected"
         return pre+core+post, False
+    # ѣ misread as ф, %, Ъ, Ё, В, &, $ ... inside a word: try е in each such place first
+    c0=core
+    for i,ch in enumerate(c0):                   # "ні" read as "ш": собираше -> собирание
+        if ch=='ш' and i>2:
+            t=c0[:i]+'ни'+c0[i+1:]
+            if hs(t)[0]: return pre+t+post, True
+    for i,ch in enumerate(c0):
+        if ch in 'ф%ЪЁВ&$®' and 0<i<len(c0)-1:
+            t=c0[:i]+'е'+c0[i+1:]
+            if hs(t)[0]: return pre+t+post, True
     if sug:
         c=core.lower()
         sc=lambda s:(lev(c,s.lower()) + 0.5*abs(len(s)-len(c)) + (1 if s[:1].lower()!=c[:1] else 0))
         best=min(sug[:6],key=sc)
         lim = 1
-        if lev(c,best.lower())<=lim and ' ' not in best and '-' not in best:
+        if lev(c,best.lower())<=lim and ' ' not in best and '-' not in best and ocr_like(c,best.lower()):
             return pre+best+post, True
     return pre+core+post, False
 def prefill(words):

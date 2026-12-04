@@ -53,6 +53,7 @@ def clean(s):
                 f,ok=fixword(t); out.append(f)
         else: out.append(t)
     s=' '.join(out)
+    s=re.sub(r'^(\S+,?\s+(?:\S+,\s+)?)8\.',r'\g<1>3.',s)          # "3." (three endings) is often read as "8."
     s=re.sub(r'(?<=, )6(?=[,.\s])','ὁ',s); s=re.sub(r'(?<=, )тб(?=[,.\s])','τό',s); s=re.sub(r'(?<=, )й(?=[,.\s])','ἡ',s)
     s=re.sub(r'\b(отъ|въ|къ|изъ|съ)\b',lambda m:m.group(1)[:-1],s)
     return s
