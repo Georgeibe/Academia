@@ -602,3 +602,20 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     if n:
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print(os.path.basename(f), 'πρῶτος → superlative', n)
+
+# ---------- ἔφην/ἔφασαν etc. are imperfects of φημί; ἁμαρτεῖν is an aorist infinitive ----------
+_FORMFIX = {'ἔφασαν': ('aorist', 'imperfect'), 'ἔφαμεν': ('aorist', 'imperfect'), 'ἔφατε': ('aorist', 'imperfect'),
+            'ἔφην': ('aorist', 'imperfect'), 'ἔφησθα': ('aorist', 'imperfect'), 'ἁμαρτεῖν': ('present', 'aorist')}
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'P' not in d or 'W' not in d:
+        continue
+    n = 0
+    for w in d['W']:
+        fx = _FORMFIX.get(unicodedata.normalize('NFC', w[0]).lower())
+        p = d['P'][w[2]][0]
+        if fx and p.startswith('verb: ' + fx[0] + ' '):
+            w[2] = _pidx(d, p.replace('verb: ' + fx[0], 'verb: ' + fx[1], 1)); w[3] = _TN[fx[1]]; n += 1
+    if n:
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(os.path.basename(f), 'φημί/ἁμαρτεῖν tense', n)
