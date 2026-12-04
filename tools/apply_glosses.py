@@ -312,10 +312,12 @@ def _ru_verb(en):
         cs = dict(nominative='им. п.', genitive='род. п.', dative='дат. п.', accusative='вин. п.', vocative='зват. п.')[c]
         gs = dict(masculine='муж. р.', feminine='жен. р.', neuter='ср. р.')[g]
         return f'глагол: причастие {_RTG[t]} {vg}, {cs} {_RN[n]} {gs}'
-    m = re.match(r'(noun|adjective|personal pronoun): (nominative|genitive|dative|accusative|vocative) (singular|plural|dual) (masculine|feminine|neuter)$', en)
+    m = re.match(r'([a-z ]+): (nominative|genitive|dative|accusative|vocative) (singular|plural|dual) (masculine|feminine|neuter)$', en)
     if m:
         pos, c, n, g = m.groups()
-        ps = {'noun': 'существительное', 'adjective': 'прилагательное', 'personal pronoun': 'личное местоимение'}[pos]
+        ps = next((v.split(':')[0] for k, v in _PRU.items() if k.startswith(pos + ': ')), None)
+        if not ps:
+            raise ValueError(en)
         cs = dict(nominative='им. п.', genitive='род. п.', dative='дат. п.', accusative='вин. п.', vocative='зват. п.')[c]
         gs = dict(masculine='муж. р.', feminine='жен. р.', neuter='ср. р.')[g]
         return f'{ps}: {cs} {_RN[n]} {gs}'
