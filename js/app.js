@@ -164,7 +164,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=c1796392867')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=c1796393204')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -299,7 +299,7 @@ const CXT = {
       acc_abs: ['Винительный самостоятельный', 'accusativus absolutus', 'Причастие безличного глагола в винительном ср. р. (ἐξόν «хотя можно», δέον «хотя нужно», δόξαν «когда решили»). Употребляется вместо родительного самостоятельного, когда подлежащего нет.'],
       tygx: ['Дополнительное причастие (τυγχάνω, λανθάνω, φθάνω)', 'participium coniunctum', 'Главный смысл несёт причастие, а глагол лишь добавляет оттенок: τυγχάνω + прич. «как раз, случайно …», λανθάνω + прич. «… незаметно», φθάνω + прич. «… раньше (кого-то)», διατελέω + прич. «постоянно …».'],
       perc: ['Причастие после глагола восприятия или знания', 'participium in oratione obliqua', 'После «видеть, слышать, знать, узнавать» причастие передаёт содержание восприятия: «увидел, что они приближаются». Переводится придаточным с «что» или «как».'],
-      fut_ptc: ['Будущее причастие цели', 'participium futuri finale', 'Будущее причастие (часто с ὡς) выражает цель: «пришёл, чтобы сражаться». С ὡς цель подаётся как намерение действующего лица.'],
+      fut_ptc: ['Будущее причастие цели', 'participium futuri finale', 'Будущее причастие (часто с ὡς) выражает цель. Общий пример: ἦλθε μαχούμενος — «пришёл, чтобы сражаться». С ὡς цель подаётся как намерение действующего лица.'],
       art_inf: ['Субстантивированный инфинитив', 'infinitivus cum articulo', 'Инфинитив с артиклем ср. р. ведёт себя как существительное и склоняется через артикль: τὸ μάχεσθαι «сражение», τοῦ μάχεσθαι «сражения», διὰ τὸ εἶναι «из-за того, что был».'],
       prin: ['πρίν с инфинитивом', 'priusquam', 'После утвердительного главного предложения πρίν + инфинитив значит «прежде чем, до того как». Подлежащее инфинитива, если оно отличается, стоит в винительном.'],
       hoste_inf: ['ὥστε с инфинитивом', 'consecutio', 'Следствие, которое мыслится как возможное или естественное: «так, чтобы…», «настолько, что могли бы…».'],
@@ -324,7 +324,7 @@ const CXT = {
       acc_abs: ['Accusative absolute', 'accusativus absolutus', 'A neuter accusative participle of an impersonal verb (ἐξόν “although it was possible”, δέον “it being necessary”, δόξαν “when it was decided”), used instead of a genitive absolute when there is no subject.'],
       tygx: ['Supplementary participle (τυγχάνω, λανθάνω, φθάνω)', 'participium coniunctum', 'The participle carries the main idea; the verb adds a nuance: τυγχάνω + ptc. “happen to …”, λανθάνω + ptc. “… unnoticed”, φθάνω + ptc. “… first”, διατελέω + ptc. “keep on …”.'],
       perc: ['Participle after a verb of perceiving or knowing', 'participium in oratione obliqua', 'After “see, hear, know, learn” the participle gives the content of the perception: “saw that they were approaching”.'],
-      fut_ptc: ['Future participle of purpose', 'participium futuri finale', 'A future participle (often with ὡς) expresses purpose: “came to fight”. With ὡς the purpose is presented as the subject’s intention.'],
+      fut_ptc: ['Future participle of purpose', 'participium futuri finale', 'A future participle (often with ὡς) expresses purpose. General example: ἦλθε μαχούμενος — “came to fight”. With ὡς the purpose is presented as the subject’s intention.'],
       art_inf: ['Articular infinitive', 'infinitivus cum articulo', 'An infinitive with the neuter article works as a noun and is declined through the article: τὸ μάχεσθαι “fighting”, διὰ τὸ εἶναι “because of being”.'],
       prin: ['πρίν with infinitive', 'priusquam', 'After an affirmative main clause πρίν + infinitive means “before”. A different subject of the infinitive is in the accusative.'],
       hoste_inf: ['ὥστε with infinitive', 'consecutio', 'A result regarded as possible or natural: “so as to…”.'],
@@ -351,7 +351,7 @@ CXT.ka.c = {
   acc_abs: ['ბრალდებითი აბსოლუტური', 'accusativus absolutus', 'უპირო ზმნის მიმღეობა საშუალო სქესის ბრალდებითში (ἐξόν «თუმცა შეიძლებოდა», δέον «რაკი საჭირო იყო», δόξαν «როცა გადაწყდა»). იხმარება ნათესაობითი აბსოლუტურის ნაცვლად, როცა ქვემდებარე არ არის.'],
   tygx: ['დამატებითი მიმღეობა (τυγχάνω, λανθάνω, φθάνω)', 'participium coniunctum', 'მთავარ აზრს მიმღეობა გამოხატავს, ზმნა კი მხოლოდ ელფერს უმატებს: τυγχάνω + მიმღ. «სწორედ, შემთხვევით …», λανθάνω + მიმღ. «… შეუმჩნევლად», φθάνω + მიმღ. «… უფრო ადრე», διατελέω + მიმღ. «განუწყვეტლივ …».'],
   perc: ['მიმღეობა აღქმისა და ცოდნის ზმნის შემდეგ', 'participium in oratione obliqua', '«ხედვა, მოსმენა, ცოდნა, შეტყობა» ზმნების შემდეგ მიმღეობა აღქმის შინაარსს გადმოსცემს: «დაინახა, რომ ისინი ახლოვდებოდნენ».'],
-  fut_ptc: ['მყოფადის მიმღეობა მიზნის გამოსახატავად', 'participium futuri finale', 'მყოფადის მიმღეობა (ხშირად ὡς-თან ერთად) მიზანს გამოხატავს: «მოვიდა საბრძოლველად». ὡς-ით მიზანი მოქმედი პირის განზრახვად არის წარმოდგენილი.'],
+  fut_ptc: ['მყოფადის მიმღეობა მიზნის გამოსახატავად', 'participium futuri finale', 'მყოფადის მიმღეობა (ხშირად ὡς-თან ერთად) მიზანს გამოხატავს. ზოგადი მაგალითი: ἦλθε μαχούμενος — «მოვიდა საბრძოლველად». ὡς-ით მიზანი მოქმედი პირის განზრახვად არის წარმოდგენილი.'],
   art_inf: ['გაარსებითებული ინფინიტივი', 'infinitivus cum articulo', 'ინფინიტივი საშუალო სქესის არტიკლით არსებით სახელად იქცევა და არტიკლით იბრუნვის: τὸ μάχεσθαι «ბრძოლა», τοῦ μάχεσθαι «ბრძოლისა», διὰ τὸ εἶναι «იმის გამო, რომ იყო».'],
   prin: ['πρίν ინფინიტივთან', 'priusquam', 'მტკიცებითი მთავარი წინადადების შემდეგ πρίν + ინფინიტივი ნიშნავს «სანამ, ვიდრე». ინფინიტივის ქვემდებარე, თუ განსხვავებულია, ბრალდებითშია.'],
   hoste_inf: ['ὥστε ინფინიტივთან', 'consecutio', 'შედეგი, რომელიც შესაძლებლად ან ბუნებრივად მოიაზრება: «ისე, რომ…», «იმდენად, რომ შეეძლოთ…».'],
@@ -415,7 +415,7 @@ function show(id) {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1796392867').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1796393204').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true;
@@ -425,7 +425,7 @@ function chdInfo(lem) {
     $('chd').hidden = false; }); }
 // ---------- LSJ (Perseus, CC BY-SA; data/lsj.json: lemma -> condensed senses) ----------
 let LSJ = null;
-const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=c1796392867').then(r => r.json()).catch(() => ({})));
+const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=c1796393204').then(r => r.json()).catch(() => ({})));
 const LSJM = { en: 'more…', ru: 'ещё…', ka: 'მეტი…' }, LSJL = { en: 'less', ru: 'свернуть', ka: 'აკეცვა' };
 function lsjInfo(lem) {
   const el = $('lsj'); el.hidden = true;
@@ -443,7 +443,7 @@ function lsjInfo(lem) {
     el.hidden = false; }); }
 // ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
 let IDM = null;
-const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1796392867').then(r => r.json()).catch(() => ({})));
+const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1796393204').then(r => r.json()).catch(() => ({})));
 const IDMH = { ru: 'Устойчивое выражение', en: 'Fixed expression', ka: 'მყარი გამოთქმა' };
 function idmMark(ks) {
   document.querySelectorAll('.id-m').forEach(e => e.classList.remove('id-m'));
@@ -552,7 +552,7 @@ function degInfo(L, p, form) {
 }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1796392867').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1796393204').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -569,7 +569,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1796392867').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1796393204').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -590,7 +590,7 @@ function govInfo(lem) {
 }
 // ---------- prepositions: case taken in this place + meanings (data/preps.json: lemma -> {g|d|a: [ru, en, ka]}) ----------
 let PREPS = null;
-const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1796392867').then(r => r.json()).catch(() => ({})));
+const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1796393204').then(r => r.json()).catch(() => ({})));
 const PREPH = { ru: 'здесь', en: 'here', ka: 'აქ' };
 function prepCase(i, lem) {
   const CS = { genitive: 'g', dative: 'd', accusative: 'a' };
@@ -614,7 +614,7 @@ function prepInfo(lem, i) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null;
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1796392867').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1796393204').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 function nounInfo(lem, form) {
   loadNouns().then(N => {
@@ -710,7 +710,7 @@ const NTL = { ru: ['Комментарий', ' (англ.)'], en: ['Notes', ''],
 const NSRC = b => +b >= 5 ? 'J. R. Boise, 1860' : 'Goodwin & White, 1894';
 function notesFill() {
   if (!text || text.id !== 'anabasis') return;
-  const f = `data/notes/${text.id}-${book}.json?v=c1796392867`;
+  const f = `data/notes/${text.id}-${book}.json?v=c1796393204`;
   (NOTES[f] = NOTES[f] || fetch(f).then(r => r.ok ? r.json() : {}).catch(() => ({}))).then(N => {
     const X = NTL[S.lang] || NTL.en;
     document.querySelectorAll('.nts').forEach(el => {
