@@ -384,6 +384,8 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         if re.search(r'ήλαυνεν?’?$|[ηή]γγελλ', unicodedata.normalize('NFC', w[0])) and d['P'][w[2]][0].startswith('verb: aorist active indicative'):
             en = d['P'][w[2]][0].replace('aorist', 'imperfect')
             w[2] = _pidx(d, en); w[3] = _TN.get('imperfect', w[3]); n += 1
+        elif unicodedata.normalize('NFC', w[0]) in ('εἶτα', 'Εἶτα', 'εἶτ’') and d['P'][w[2]][0] in ('conjunction', 'particle'):
+            w[2] = _pidx(d, 'adverb'); n += 1
         elif d['L'][w[1]][0] == 'πρίαμαι' and d['P'][w[2]][0].startswith('verb: present'):
             en = re.sub(r'present middle(/passive)?', 'aorist middle', d['P'][w[2]][0])   # πρίασθαι, πρίαιτο: aorist (ἐπριάμην)
             w[2] = _pidx(d, en); w[3] = _TN['aorist']; n += 1
@@ -398,6 +400,10 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         elif re.match(r'μαχ(εῖ|οῦ)', unicodedata.normalize('NFC', w[0])) and d['P'][w[2]][0].startswith('verb: present'):
             en = re.sub(r'present middle(/passive)?', 'future middle', d['P'][w[2]][0])   # μαχοῦμαι, μαχεῖσθαι: Attic future
             w[2] = _pidx(d, en); w[3] = _TN.get('future', w[3]); n += 1
+    W = d['W']
+    for i in range(len(W) - 1):
+        if unicodedata.normalize('NFC', W[i][0]) in ('μέχρι', 'ἄχρι', 'μέχρις', 'ἄχρις', 'Μέχρι') and W[i + 1][0] in ('ἂν', 'ἄν') and d['P'][W[i][2]][0] == 'preposition':
+            W[i][2] = _pidx(d, 'conjunction'); n += 1   # μέχρι ἄν + subj. "until"
     if n:
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
