@@ -19,6 +19,29 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     for w in d['W']:
         if w[0] == 'G?':
             w[0] = '[…]'
+    # drop stray punctuation tokens (e.g. ',' that inherited a neighbour's lemma and parse);
+    # the punctuation stays in the section text. Remaps section ranges, constructions (C) and idioms (I).
+    drop = [i for i, w in enumerate(d['W']) if w[0] != '[…]' and not any(c.isalpha() for c in w[0])]
+    if drop:
+        import bisect
+        nw = lambda i: i - bisect.bisect_left(drop, i)          # 0-based index -> new 0-based index
+        dset = set(drop)
+        for pg in d['pages']:
+            for sec in pg[1]:
+                a, b = sec[2]
+                keep = [i for i in range(a - 1, b) if i not in dset]
+                sec[2] = [nw(keep[0]) + 1, nw(keep[-1]) + 1] if keep else [nw(a - 1) + 1, nw(a - 1)]
+        for c in d.get('C', []):
+            c[0] = nw(c[0]); c[2] = [nw(x) for x in c[2] if x not in dset]; c[3] = [nw(x) for x in c[3] if x not in dset]
+        for m in d.get('I', []):
+            m[0] = [nw(x) for x in m[0] if x not in dset]
+        d['W'] = [w for i, w in enumerate(d['W']) if i not in dset]
+        cnt = {}
+        for w in d['W']:
+            cnt[w[1]] = cnt.get(w[1], 0) + 1
+        for li, l in enumerate(d['L']):
+            l[5] = cnt.get(li, 0)
+        print(os.path.basename(f), 'dropped punctuation tokens', len(drop))
     qopen = False
     for pg in d['pages']:
         for sec in pg[1]:
