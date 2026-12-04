@@ -787,3 +787,7 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
                 p.append(parse_ka(p[0]))
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print(os.path.basename(f), 'voice / pronoun gender / noun-adjective parses', n)
+
+# ---------- case governed by prepositions with several cases (card mark "← here") ----------
+import prep_cases
+prep_cases.run()
