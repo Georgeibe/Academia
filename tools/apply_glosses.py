@@ -407,6 +407,41 @@ for t, fixes in _TF.items():
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(t, 'token fixes', n)
 
+# ---------- duplicate lemmas (accent, breathing, case or dialect spelling of one word): tools/lemma_merge.json {old: new} ----------
+_MG = {unicodedata.normalize('NFC', k): unicodedata.normalize('NFC', v) for k, v in json.load(open(os.path.join(here, 'lemma_merge.json'), encoding='utf-8')).items()}
+_ALL = {}
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    for l in d.get('L', []):
+        if l[5]:
+            _ALL.setdefault(unicodedata.normalize('NFC', l[0]), l)
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'L' not in d or 'W' not in d:
+        continue
+    idx = {unicodedata.normalize('NFC', l[0]): i for i, l in enumerate(d['L'])}
+    n = 0
+    for w in d['W']:
+        new = _MG.get(unicodedata.normalize('NFC', d['L'][w[1]][0]))
+        if not new:
+            continue
+        if new not in idx:
+            if new in _ALL:
+                src = _ALL[new]; d['L'].append(list(src[:5]) + [0] + list(src[6:]))
+            else:
+                h, pos, e, r, k = _NEW[new]
+                d['L'].append([new, h, pos, en.get(new, e), ru.get(new, r), 0, ka.get(new, k)])
+            idx[new] = len(d['L']) - 1
+        w[1] = idx[new]; n += 1
+    if n:
+        cnt = {}
+        for w in d['W']:
+            cnt[w[1]] = cnt.get(w[1], 0) + 1
+        for i, l in enumerate(d['L']):
+            l[5] = cnt.get(i, 0)
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(os.path.basename(f), 'merged lemmas', n)
+
 # ---------- ἕως is a conjunction in Attic prose (the tagger calls it a preposition) ----------
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
@@ -675,3 +710,80 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     if n:
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print(os.path.basename(f), 'lemma display/pos', n)
+
+
+# ---------- one analysis for one thing in every text ----------
+# 1. voice: present/imperfect/perfect/pluperfect middle and passive forms are the same, so they are "middle/passive"
+#    (some texts said "middle" for deponents, e.g. βούλομαι);
+# 2. ἐγώ, σύ (and ἡμεῖς, ὑμεῖς, σφεῖς) have no gender: "personal pronoun: dative singular" (texts said masculine/common/none);
+#    the masculine/feminine forms of τις, τίς are "common";
+# 3. a noun or adjective token gets the part of speech of its lemma (οἱ πολέμιοι is an adjective used as a noun,
+#    Θρᾷκες πελτασταί a noun in apposition); degrees of comparison stay adjectival.
+_VOX = re.compile(r'^(verb: (?:present|imperfect|perfect|pluperfect)) middle (?!/)')
+_PPR = {'ἐγώ', 'σύ', 'σφεῖς', 'ἡμεῖς', 'ὑμεῖς'}
+_NOUNS = json.load(open(os.path.join(here, '..', 'data', 'nouns.json'), encoding='utf-8'))
+_GNM = {'m': 'masculine', 'f': 'feminine', 'n': 'neuter'}
+_RUG = re.compile(r'\s*(муж\. р\.|жен\. р\.|ср\. р\.|общ\. р\.|общий род)$')
+def _pk(d, en_p, ru_hint=None):
+    for i, p in enumerate(d['P']):
+        if p[0] == en_p:
+            return i
+    r = _PRU.get(en_p) or ru_hint
+    if r is None:
+        try:
+            r = _ru_verb(en_p)
+        except Exception:
+            return None
+    d['P'].append([en_p, r, parse_ka(en_p)])
+    return len(d['P']) - 1
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'W' not in d or 'P' not in d:
+        continue
+    for p in d['P']:
+        _PRU.setdefault(p[0], p[1])
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'W' not in d or 'P' not in d:
+        continue
+    n = [0, 0, 0]
+    for w in d['W']:
+        L, P = d['L'][w[1]], d['P'][w[2]]
+        p = P[0]
+        pre = ''
+        if p.startswith('crasis of ') and ' · ' in p:   # κἀγώ, ἐγᾦμαι: the rules apply to the part after the dot
+            pre, p = p.split(' · ', 1)
+            pre += ' · '
+        if _VOX.match(p):
+            q = _VOX.sub(r'\1 middle/passive ', p)
+            k = _pk(d, pre + q, P[1].replace('средний залог', 'средне-страдательный залог').replace('сред. залога', 'средне-страд. залога'))
+            if k is not None:
+                w[2] = k; n[0] += 1
+        elif L[0] in ('τις', 'τίς') and re.match(r'(indefinite|interrogative) pronoun: \w+ (singular|plural) (masculine|feminine)$', p):
+            # τις, τινός, τινί, τινά, τινές … are one form for both genders ("common"), as most texts already say
+            q = p.rsplit(' ', 1)[0] + ' common'
+            k = _pk(d, pre + q, re.sub(r'(муж|жен)\. р\.$', 'общ. р.', P[1]))
+            if k is not None:
+                w[2] = k; n[1] += 1
+        elif L[0] in _PPR and re.match(r'personal pronoun: \w+ (singular|plural|dual) (masculine|feminine|neuter|common)$', p):
+            q = p.rsplit(' ', 1)[0]
+            k = _pk(d, pre + q, _RUG.sub('', P[1]))
+            if k is not None:
+                w[2] = k; n[1] += 1
+        elif L[2] in ('noun', 'adjective') and re.match(r'(noun|adjective): ', p):
+            other = 'adjective' if L[2] == 'noun' else 'noun'
+            # an adjectival token of a noun lemma becomes a noun only in the noun's own gender
+            # (Θρᾷκες πελτασταί; but neuter αἰχμάλωτα, δοῦλα, ἀδελφά stay adjectives)
+            ok = other == 'noun' or any(p.endswith(' ' + _GNM[c]) for c in _NOUNS.get(L[0], [0, 0, ''])[2] if c in _GNM)
+            if ok and p.startswith(other + ': ') and not (other == 'adjective' and '(' in p):
+                q = L[2] + p[len(other):]
+                rh = P[1].replace('прилагательное', 'существительное', 1) if L[2] == 'noun' else P[1].replace('существительное', 'прилагательное', 1)
+                k = _pk(d, pre + q, rh)
+                if k is not None:
+                    w[2] = k; n[2] += 1
+    if any(n):
+        for p in d['P']:
+            if len(p) < 3:
+                p.append(parse_ka(p[0]))
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(os.path.basename(f), 'voice / pronoun gender / noun-adjective parses', n)

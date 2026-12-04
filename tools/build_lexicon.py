@@ -118,6 +118,9 @@ heads.pop('G', None)                              # gap marker of the texts, not
 for fn in ('chdict', 'lsj'):
     for lem in json.load(open(os.path.join(DATA, fn + '.json'), encoding='utf-8')):
         heads.setdefault(lem, [lem, '', '', '', '', 0])
+for lem in json.load(open(os.path.join(here, 'lemma_merge.json'), encoding='utf-8')):   # spelling duplicates merged into one lemma
+    if heads.get(lem, [0] * 6)[5] == 0:
+        heads.pop(lem, None)
 
 order = sorted(heads, key=lambda s: (plain(s), s))
 idx = {lem: i for i, lem in enumerate(order)}
