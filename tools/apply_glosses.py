@@ -295,6 +295,9 @@ _RTG = dict(present='настоящего времени', imperfect='импер
 _RM = dict(indicative='изъявительное наклонение', subjunctive='сослагательное наклонение (конъюнктив)', optative='желательное наклонение (оптатив)', imperative='повелительное наклонение')
 _RN = {'singular': 'ед. ч.', 'plural': 'мн. ч.', 'dual': 'двойственное число (dualis)', 'dual (dualis)': 'двойственное число (dualis)'}
 def _ru_verb(en):
+    if en.startswith('crasis of '):
+        x, y = en[len('crasis of '):].split(' · ', 1)
+        return 'красис: ' + x + ' · ' + (_PRU.get(y) or _ru_verb(y))
     m = re.match(r'verb: (\w+) (active|middle/passive|middle|passive) (indicative|subjunctive|optative|imperative), (\d)\w\w person (singular|plural|dual \(dualis\)|dual)$', en)
     if m:
         t, v, md, per, n = m.groups()
