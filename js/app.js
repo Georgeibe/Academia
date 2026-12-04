@@ -51,7 +51,7 @@ const T = {
     legend: {
       apology: 'Text, lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), based on the Perseus Digital Library. English translation: H. N. Fowler (1914), Perseus, CC BY-SA. Russian translation: M. S. Solovyov (1899–1903), public domain. Georgian translation: Levan Berdzenishvili, used with the translator’s permission. Meanings: Greek Study App dictionary (J. Jansen) and written for this site.',
       anabasis: 'Text: Perseus Digital Library. Lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), corrected with V. Gorman\'s hand-checked treebank. English translation: C. L. Brownson (1922), Perseus, CC BY-SA. Russian translation: experimental, made for this site directly from the Greek; it may contain errors. Meanings: Greek Study App dictionary (J. Jansen) and written for this site. Georgian translation: experimental, made for this site directly from the Greek; it may contain errors.',
-      cyropaedia: 'Text: Perseus Digital Library. Lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), produced automatically and not checked by hand, so occasional errors are possible. English translation: Walter Miller (1914), Perseus, CC BY-SA. Russian translation: G. A. Yanchevetsky (Kiev, 1878; public domain), transcribed from the scan on the Internet Archive in modern spelling, without his notes. Georgian translation: experimental, made for this site directly from the Greek (books done so far: I–II). Meanings: Greek Study App dictionary (J. Jansen) and written for this site.',
+      cyropaedia: 'Text: Perseus Digital Library. Lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), produced automatically and not checked by hand, so occasional errors are possible. English translation: Walter Miller (1914), Perseus, CC BY-SA. Russian translation: G. A. Yanchevetsky (Kiev, 1878; public domain), transcribed from the scan on the Internet Archive in modern spelling, without his notes. Georgian translation: experimental, made for this site directly from the Greek (books done so far: I–III). Meanings: Greek Study App dictionary (J. Jansen) and written for this site.',
       memorabilia: 'Text: Perseus Digital Library. Lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), annotated by hand in GLAUx. English translation: E. C. Marchant (1923), Perseus, CC BY-SA. Meanings: Greek Study App dictionary (J. Jansen) and written for this site.',
     },
     foot: 'Open project. Corrections are welcome on GitHub.',
@@ -73,7 +73,7 @@ const T = {
     legend: {
       apology: 'Текст, леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0) на основе Perseus Digital Library. Английский перевод: H. N. Fowler (1914), Perseus, CC BY-SA. Русский перевод: М. С. Соловьёв (1899–1903), общественное достояние. Грузинский перевод: Леван Бердзенишвили, публикуется с разрешения переводчика. Значения: словарь Greek Study App (J. Jansen) и составленные для этого сайта.',
       anabasis: 'Текст: Perseus Digital Library. Леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0), исправленный по размеченному вручную корпусу В. Горман. Английский перевод: C. L. Brownson (1922), Perseus, CC BY-SA. Русский перевод: экспериментальный, выполнен для этого сайта непосредственно с греческого; возможны ошибки. Значения: словарь Greek Study App (J. Jansen) и составленные для этого сайта. Грузинский перевод: экспериментальный, сделан для этого сайта прямо с греческого; возможны ошибки.',
-      cyropaedia: 'Текст: Perseus Digital Library. Леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0); разметка автоматическая и вручную не проверялась, поэтому возможны отдельные ошибки. Английский перевод: Walter Miller (1914), Perseus, CC BY-SA. Русский перевод: Г. А. Янчевецкий (Киев, 1878; общественное достояние), переписан со скана Internet Archive в современной орфографии, без примечаний переводчика. Грузинский перевод: экспериментальный, сделан для этого сайта прямо с греческого (готовы книги: I–II). Значения слов: словарь Greek Study App (J. Jansen) и написанные для этого сайта.',
+      cyropaedia: 'Текст: Perseus Digital Library. Леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0); разметка автоматическая и вручную не проверялась, поэтому возможны отдельные ошибки. Английский перевод: Walter Miller (1914), Perseus, CC BY-SA. Русский перевод: Г. А. Янчевецкий (Киев, 1878; общественное достояние), переписан со скана Internet Archive в современной орфографии, без примечаний переводчика. Грузинский перевод: экспериментальный, сделан для этого сайта прямо с греческого (готовы книги: I–III). Значения слов: словарь Greek Study App (J. Jansen) и написанные для этого сайта.',
       memorabilia: 'Текст: Perseus Digital Library. Леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0), размечено вручную. Английский перевод: E. C. Marchant (1923), Perseus, CC BY-SA. Русского перевода пока нет. Значения слов: словарь Greek Study App (J. Jansen) и написанные для этого сайта.',
     },
     foot: 'Открытый проект. Исправления приветствуются на GitHub.',
@@ -95,7 +95,7 @@ const T = {
     legend: {
       apology: 'ტექსტი, ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0), Perseus Digital Library-ის საფუძველზე. ინგლისური თარგმანი: H. N. Fowler (1914), Perseus, CC BY-SA. რუსული თარგმანი: მ. ს. სოლოვიოვი (1899–1903), საზოგადოებრივი საკუთრება. ქართული თარგმანი: ლევან ბერძენიშვილი, ქვეყნდება მთარგმნელის ნებართვით. მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის შედგენილი.',
       anabasis: 'ტექსტი: Perseus Digital Library. ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0), შესწორებული ვ. გორმანის ხელით შემოწმებული კორპუსით. ინგლისური თარგმანი: C. L. Brownson (1922), Perseus, CC BY-SA. რუსული თარგმანი: ექსპერიმენტული, შესრულებულია ამ საიტისთვის უშუალოდ ბერძნულიდან; შესაძლოა შეიცავდეს შეცდომებს. მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის შედგენილი. ქართული თარგმანი: ექსპერიმენტული, ამ საიტისთვის პირდაპირ ბერძნულიდან შესრულებული; შესაძლებელია შეცდომები.',
-      cyropaedia: 'ტექსტი: Perseus Digital Library. ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0); ანალიზი ავტომატურია და ხელით არ შემოწმებულა, ამიტომ შესაძლებელია ცალკეული შეცდომები. ინგლისური თარგმანი: Walter Miller (1914), Perseus, CC BY-SA. რუსული თარგმანი: გ. ა. იანჩევეცკი (კიევი, 1878; საზოგადოებრივი საკუთრება), Internet Archive-ის სკანიდან გადაწერილი თანამედროვე ორთოგრაფიით, მთარგმნელის შენიშვნების გარეშე. ქართული თარგმანი: ექსპერიმენტული, ამ საიტისთვის შესრულებული პირდაპირ ბერძნულიდან (მზადაა წიგნები: I–II). სიტყვების მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის დაწერილი.',
+      cyropaedia: 'ტექსტი: Perseus Digital Library. ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0); ანალიზი ავტომატურია და ხელით არ შემოწმებულა, ამიტომ შესაძლებელია ცალკეული შეცდომები. ინგლისური თარგმანი: Walter Miller (1914), Perseus, CC BY-SA. რუსული თარგმანი: გ. ა. იანჩევეცკი (კიევი, 1878; საზოგადოებრივი საკუთრება), Internet Archive-ის სკანიდან გადაწერილი თანამედროვე ორთოგრაფიით, მთარგმნელის შენიშვნების გარეშე. ქართული თარგმანი: ექსპერიმენტული, ამ საიტისთვის შესრულებული პირდაპირ ბერძნულიდან (მზადაა წიგნები: I–III). სიტყვების მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის დაწერილი.',
       memorabilia: 'ტექსტი: Perseus Digital Library. ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0), ხელით მონიშნული. ინგლისური თარგმანი: E. C. Marchant (1923), Perseus, CC BY-SA. სიტყვების მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის დაწერილი.',
     },
     foot: 'ღია პროექტი. შესწორებებს სიამოვნებით მივიღებთ GitHub-ზე.',
@@ -164,7 +164,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=20261204zt')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=20261204zu')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -413,7 +413,7 @@ function show(id) {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261204zt').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=20261204zu').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true;
@@ -423,7 +423,7 @@ function chdInfo(lem) {
     $('chd').hidden = false; }); }
 // ---------- LSJ (Perseus, CC BY-SA; data/lsj.json: lemma -> condensed senses) ----------
 let LSJ = null;
-const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=20261204zt').then(r => r.json()).catch(() => ({})));
+const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=20261204zu').then(r => r.json()).catch(() => ({})));
 const LSJM = { en: 'more…', ru: 'ещё…', ka: 'მეტი…' }, LSJL = { en: 'less', ru: 'свернуть', ka: 'აკეცვა' };
 function lsjInfo(lem) {
   const el = $('lsj'); el.hidden = true;
@@ -441,7 +441,7 @@ function lsjInfo(lem) {
     el.hidden = false; }); }
 // ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
 let IDM = null;
-const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=20261204zt').then(r => r.json()).catch(() => ({})));
+const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=20261204zu').then(r => r.json()).catch(() => ({})));
 const IDMH = { ru: 'Устойчивое выражение', en: 'Fixed expression', ka: 'მყარი გამოთქმა' };
 function idmMark(ks) {
   document.querySelectorAll('.id-m').forEach(e => e.classList.remove('id-m'));
@@ -550,7 +550,7 @@ function degInfo(L, p, form) {
 }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261204zt').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=20261204zu').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -567,7 +567,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261204zt').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=20261204zu').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -588,7 +588,7 @@ function govInfo(lem) {
 }
 // ---------- prepositions: case taken in this place + meanings (data/preps.json: lemma -> {g|d|a: [ru, en, ka]}) ----------
 let PREPS = null;
-const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=20261204zt').then(r => r.json()).catch(() => ({})));
+const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=20261204zu').then(r => r.json()).catch(() => ({})));
 const PREPH = { ru: 'здесь', en: 'here', ka: 'აქ' };
 function prepCase(i, lem) {
   const CS = { genitive: 'g', dative: 'd', accusative: 'a' };
@@ -612,7 +612,7 @@ function prepInfo(lem, i) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null;
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261204zt').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=20261204zu').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 function nounInfo(lem, form) {
   loadNouns().then(N => {
@@ -708,7 +708,7 @@ const NTL = { ru: ['Комментарий', ' (англ.)'], en: ['Notes', ''],
 const NSRC = b => +b >= 5 ? 'J. R. Boise, 1860' : 'Goodwin & White, 1894';
 function notesFill() {
   if (!text || text.id !== 'anabasis') return;
-  const f = `data/notes/${text.id}-${book}.json?v=20261204zt`;
+  const f = `data/notes/${text.id}-${book}.json?v=20261204zu`;
   (NOTES[f] = NOTES[f] || fetch(f).then(r => r.ok ? r.json() : {}).catch(() => ({}))).then(N => {
     const X = NTL[S.lang] || NTL.en;
     document.querySelectorAll('.nts').forEach(el => {
