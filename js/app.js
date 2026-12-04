@@ -168,7 +168,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=c1796406020')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=c1796406544')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -419,7 +419,7 @@ function show(id) {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1796406020').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1796406544').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true;
@@ -429,7 +429,7 @@ function chdInfo(lem) {
     $('chd').hidden = false; }); }
 // ---------- LSJ (Perseus, CC BY-SA; data/lsj.json: lemma -> condensed senses) ----------
 let LSJ = null;
-const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=c1796406020').then(r => r.json()).catch(() => ({})));
+const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=c1796406544').then(r => r.json()).catch(() => ({})));
 const LSJM = { en: 'more…', ru: 'ещё…', ka: 'მეტი…' }, LSJL = { en: 'less', ru: 'свернуть', ka: 'აკეცვა' };
 function lsjInfo(lem) {
   const el = $('lsj'); el.hidden = true;
@@ -447,7 +447,7 @@ function lsjInfo(lem) {
     el.hidden = false; }); }
 // ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
 let IDM = null;
-const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1796406020').then(r => r.json()).catch(() => ({})));
+const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1796406544').then(r => r.json()).catch(() => ({})));
 const IDMH = { ru: 'Устойчивое выражение', en: 'Fixed expression', ka: 'მყარი გამოთქმა' };
 function idmMark(ks) {
   document.querySelectorAll('.id-m').forEach(e => e.classList.remove('id-m'));
@@ -556,7 +556,7 @@ function degInfo(L, p, form) {
 }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1796406020').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1796406544').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -573,7 +573,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1796406020').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1796406544').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -594,7 +594,7 @@ function govInfo(lem) {
 }
 // ---------- prepositions: case taken in this place + meanings (data/preps.json: lemma -> {g|d|a: [ru, en, ka]}) ----------
 let PREPS = null;
-const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1796406020').then(r => r.json()).catch(() => ({})));
+const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1796406544').then(r => r.json()).catch(() => ({})));
 const PREPH = { ru: 'здесь', en: 'here', ka: 'აქ' };
 function prepCase(i, lem) {
   const CS = { genitive: 'g', dative: 'd', accusative: 'a' };
@@ -618,7 +618,7 @@ function prepInfo(lem, i) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null;
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1796406020').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1796406544').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 function nounInfo(lem, form) {
   loadNouns().then(N => {
@@ -656,25 +656,41 @@ function hide() { cxMark(false); idmMark([]); $('card').classList.remove('on'); 
 // data/lexicon.json = {h: [[lemma, display, pos, en, ru, ka, count]], f: {plain form: [headword idx]}}; data/lexex.json = {lemma: [[hash, label, before, form, after]]}
 const LEXT = {
   ru: { h: 'Лексикон', note: 'Словарь Черного и LSJ: значения, управление глаголов и примеры из текстов сайта.', open: 'Открыть',
-        ph: 'Слово по-гречески (λέγω, λεγ…, ἔλεγον) или значение по-русски', none: 'Ничего не найдено.', site: 'на сайте', ex: 'Примеры из текстов',
-        times: n => n ? `${n}× в текстах сайта` : 'в текстах сайта не встречается', hint: 'Можно вводить без ударений и придыханий, а также любую форму, встречающуюся в текстах.', forms: 'форма' },
+        ph: 'Слово по-гречески (λέγω, λεγ…, ἔλεγον или латиницей: oikos) или значение по-русски', none: 'Ничего не найдено.', site: 'на сайте', ex: 'Примеры из текстов',
+        times: n => n ? `${n}× в текстах сайта` : 'в текстах сайта не встречается', hint: 'Можно вводить без ударений и придыханий, любую форму, встречающуюся в текстах, а также латиницей (oikos, theos, lego).', forms: 'форма' },
   en: { h: 'Lexicon', note: 'Cherny’s dictionary and LSJ: meanings, verb government and examples from the texts on this site.', open: 'Open',
-        ph: 'A Greek word (λέγω, λεγ…, ἔλεγον) or an English meaning', none: 'Nothing found.', site: 'on this site', ex: 'Examples from the texts',
-        times: n => n ? `${n}× in the texts on this site` : 'not found in the texts on this site', hint: 'Accents and breathings are optional; any form that occurs in the texts can be entered.', forms: 'form' },
+        ph: 'A Greek word (λέγω, λεγ…, ἔλεγον, or oikos in Latin letters) or an English meaning', none: 'Nothing found.', site: 'on this site', ex: 'Examples from the texts',
+        times: n => n ? `${n}× in the texts on this site` : 'not found in the texts on this site', hint: 'Accents and breathings are optional; any form that occurs in the texts can be entered; Latin transliteration (oikos, theos, lego) also works.', forms: 'form' },
   ka: { h: 'ლექსიკონი', note: 'ჩერნისა და LSJ-ის ლექსიკონი: მნიშვნელობები, ზმნების მართვა და მაგალითები საიტის ტექსტებიდან.', open: 'გახსნა',
-        ph: 'ბერძნული სიტყვა (λέγω, λεγ…, ἔλεγον) ან მნიშვნელობა ქართულად', none: 'ვერაფერი მოიძებნა.', site: 'საიტზე', ex: 'მაგალითები ტექსტებიდან',
+        ph: 'ბერძნული სიტყვა (λέγω, λεγ…, ἔλεγον ან ლათინურად: oikos) ან მნიშვნელობა ქართულად', none: 'ვერაფერი მოიძებნა.', site: 'საიტზე', ex: 'მაგალითები ტექსტებიდან',
         times: n => n ? `${n}× საიტის ტექსტებში` : 'საიტის ტექსტებში არ გვხვდება', hint: 'მახვილები და სუნთქვის ნიშნები არ არის აუცილებელი; შეიძლება ტექსტებში არსებული ნებისმიერი ფორმის შეყვანა.', forms: 'ფორმა' } };
 const LEXPOS = {
   ru: { noun: 'сущ.', verb: 'глагол', adjective: 'прил.', adverb: 'нареч.', preposition: 'предлог', conjunction: 'союз', particle: 'частица', pronoun: 'местоим.', 'personal pronoun': 'личн. местоим.', 'relative pronoun': 'относит. местоим.', 'demonstrative pronoun': 'указат. местоим.', 'indefinite pronoun': 'неопред. местоим.', 'interrogative pronoun': 'вопрос. местоим.', article: 'артикль', numeral: 'числит.', interjection: 'междом.' },
   ka: { noun: 'არს. სახ.', verb: 'ზმნა', adjective: 'ზედს. სახ.', adverb: 'ზმნიზედა', preposition: 'წინდებული', conjunction: 'კავშირი', particle: 'ნაწილაკი', pronoun: 'ნაცვალსახ.', numeral: 'რიცხვითი', interjection: 'შორისდებული', article: 'არტიკლი' } };
 let LEX = null, LEXEX = null;
-const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1796406020').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
-const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1796406020').then(r => r.json()).catch(() => ({})));
+const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1796406544').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
+const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1796406544').then(r => r.json()).catch(() => ({})));
 const lexPlain = s => s.normalize('NFD').replace(/[̀-ͯ͂-ͅ]/g, '').toLowerCase().replace(/[ςϲ]/g, 'σ');
 const LEXLAB = { ru: { Cherny: 'Черный', Kühner: 'Кюнер', White: 'Уайт' }, ka: { Cherny: 'ჩერნი', Kühner: 'კიუნერი', White: 'უაითი' } };
 const lexLab = s => s.replace(/^(Cherny|Kühner|White)\b/, m => (LEXLAB[S.lang] || {})[m] || m);
 const isGreek = s => /[Ͱ-Ͽἀ-῿]/.test(s);
 const lexGloss = h => S.lang === 'ru' ? (h[4] || h[3]) : S.lang === 'ka' ? (h[5] || h[3]) : h[3];
+// Latin letters -> regex over plain Greek (e/o also match η/ω; h- as rough breathing is dropped)
+function lexTranslit(q) {
+  q = q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
+  if (!q) return null;
+  const M = [['rh', 'ρ'], ['ph', 'φ'], ['th', 'θ'], ['ch', 'χ'], ['kh', 'χ'], ['ps', 'ψ'], ['ks', 'ξ'], ['x', 'ξ'], ['a', 'α'], ['b', 'β'], ['g', 'γ'], ['d', 'δ'],
+    ['e', '[εη]'], ['z', 'ζ'], ['i', 'ι'], ['j', 'ι'], ['k', 'κ'], ['c', 'κ'], ['q', 'κ'], ['l', 'λ'], ['m', 'μ'], ['n', 'ν'], ['o', '[οω]'], ['w', 'ω'],
+    ['p', 'π'], ['r', 'ρ'], ['s', 'σ'], ['t', 'τ'], ['u', 'υ'], ['y', 'υ'], ['v', 'β'], ['f', 'φ']];
+  let out = '', i = 0;
+  if (q[0] === 'h' && q.length > 1) i = 1;
+  while (i < q.length) {
+    const m = M.find(([l]) => q.startsWith(l, i));
+    if (!m) { i++; continue; }
+    out += m[1]; i += m[0].length;
+  }
+  return out || null;
+}
 function lexFind(X, q) {
   q = q.trim(); if (!q) return [];
   const out = [], seen = new Set(), add = i => { if (!seen.has(i)) { seen.add(i); out.push(i); } };
@@ -687,6 +703,15 @@ function lexFind(X, q) {
     X.p.forEach((h, i) => { if (h !== p && h.startsWith(p)) pre.push(i); });
     pre.sort((a, b) => X.h[b][6] - X.h[a][6]).slice(0, 60).forEach(add);
   } else {
+    const rx = lexTranslit(q);
+    if (rx) {                                     // Latin transliteration: oikos, logos, lego, theos …
+      const full = new RegExp('^' + rx + '$'), pre = new RegExp('^' + rx), ex = [], pr = [];
+      X.p.forEach((h, i) => { if (full.test(h)) ex.push(i); else if (pre.test(h)) pr.push(i); });
+      const bc = (a, b) => X.h[b][6] - X.h[a][6];
+      ex.sort(bc).forEach(add);
+      for (const f in X.f) if (full.test(f)) X.f[f].forEach(add);
+      pr.sort(bc).slice(0, 60).forEach(add);
+    }
     const ql = q.toLowerCase(), hits = [];
     X.h.forEach((h, i) => { const g = lexGloss(h).toLowerCase(); if (g && g.includes(ql)) hits.push(i); });
     hits.sort((a, b) => X.h[b][6] - X.h[a][6]).slice(0, 60).forEach(add);
@@ -820,7 +845,7 @@ const NTL = { ru: ['Комментарий', ' (англ.)'], en: ['Notes', ''],
 const NSRC = b => +b >= 5 ? 'J. R. Boise, 1860' : 'Goodwin & White, 1894';
 function notesFill() {
   if (!text || text.id !== 'anabasis') return;
-  const f = `data/notes/${text.id}-${book}.json?v=c1796406020`;
+  const f = `data/notes/${text.id}-${book}.json?v=c1796406544`;
   (NOTES[f] = NOTES[f] || fetch(f).then(r => r.ok ? r.json() : {}).catch(() => ({}))).then(N => {
     const X = NTL[S.lang] || NTL.en;
     document.querySelectorAll('.nts').forEach(el => {
