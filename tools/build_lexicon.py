@@ -61,6 +61,10 @@ for stem, tid, book, lab, authored in TEXTS:
     for l in L:
         lem, disp, pos, en, ru, cnt, ka = l[0], l[1], l[2], l[3], l[4], l[5], (l[6] if len(l) > 6 else '')
         h = heads.get(lem)
+        if h is not None and stem in ('cherny-1', 'kuehner') and en and en != h[2]:
+            # a lemma glossed differently per text (Κῦρος: the Younger in the Anabasis, the Great in the Cyropaedia):
+            # the general gloss of the textbooks covers both
+            h[0:5] = [disp, pos, en, ru, ka]
         if h is None:
             heads[lem] = [disp, pos, en, ru, ka, cnt]
         else:
