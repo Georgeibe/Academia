@@ -659,3 +659,19 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     if n:
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print(os.path.basename(f), 'φημί/ἁμαρτεῖν tense', n)
+
+# ---------- headword display / part of speech corrections (tools/lemma_attr_fixes.json) ----------
+_AF = json.load(open(os.path.join(here, 'lemma_attr_fixes.json'), encoding='utf-8'))
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'L' not in d:
+        continue
+    n = 0
+    for l in d['L']:
+        fx = _AF.get(unicodedata.normalize('NFC', l[0]))
+        if fx:
+            if 'display' in fx and l[1] != fx['display']: l[1] = fx['display']; n += 1
+            if 'pos' in fx and l[2] != fx['pos']: l[2] = fx['pos']; n += 1
+    if n:
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(os.path.basename(f), 'lemma display/pos', n)

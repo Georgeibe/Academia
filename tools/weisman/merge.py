@@ -34,4 +34,4 @@ def page(n, ruok):
         k=(w['b'],w['pa'],w['ln'])
         if k!=key: lines.append([]); key=k
         if w['s']: lines[-1].append(w)
-    return [(' '.join(x['s'] for x in L), L[0]['l']) for L in lines if L]
+    return [(' '.join(x['s'] for x in L), L[0]['l'], min(x['t'] for x in L)) for L in lines if L]

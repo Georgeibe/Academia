@@ -101,6 +101,19 @@ for stem, tid, book, lab, authored in TEXTS:
                 score = abs(n - 90) + (0 if authored else 50) + (40 if '…' in pre + post else 0) + (80 if n < 25 else 0)
                 cands[lem][tid].append((score, ex))
 
+# lemmas no longer used by any text (left over from earlier tagging, glossed with notes about other words'
+# forms) are not headwords; if a dictionary has them, they stay as dictionary-only entries
+CURATED = set(json.load(open(os.path.join(here, 'gloss_en_fixes.json'), encoding='utf-8')))
+dicts = set()
+for fn in ('chdict', 'lsj'):
+    dicts |= set(json.load(open(os.path.join(DATA, fn + '.json'), encoding='utf-8')))
+for lem in [l for l, h in heads.items() if h[5] == 0]:
+    if lem in dicts:
+        h = heads[lem]
+        heads[lem] = h if lem in CURATED else [lem, '', '', '', '', 0]   # keep glosses corrected by hand
+    else:
+        del heads[lem]
+heads.pop('G', None)                              # gap marker of the texts, not a word
 # headwords from the two dictionaries that the texts do not have
 for fn in ('chdict', 'lsj'):
     for lem in json.load(open(os.path.join(DATA, fn + '.json'), encoding='utf-8')):

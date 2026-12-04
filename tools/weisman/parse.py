@@ -9,21 +9,24 @@ def ruok(w):
 def pwidth(n):
     with open(f'/tmp/wv/ocr2/{n}.g.tsv',encoding='utf-8') as fh:
         fh.readline(); return int(fh.readline().split('\t')[8])
+def pdims(n):
+    with open(f'/tmp/wv/ocr2/{n}.g.tsv',encoding='utf-8') as fh:
+        fh.readline(); r=fh.readline().split('\t'); return int(r[8]),int(r[9])
 def entries(n):
-    L=page(n,ruok); W=pwidth(n); out=[]
+    """-> list of [lines, is_start]; the first item of a page may continue the last entry of the previous page"""
+    L=page(n,ruok); W,H=pdims(n); out=[]
     if not L: return out
-    # column split: page center
+    top=min(t for _,_,t in L)
     cols=[[l for l in L if l[1]<W*0.5],[l for l in L if l[1]>=W*0.5]]
     for ci,col in enumerate(cols):
         if not col: continue
-        lefts=sorted(x for _,x in col); m=lefts[len(lefts)//10] if len(lefts)>9 else lefts[0]
-        for i,(t,x) in enumerate(col):
-            if ci==0 and i==0 and re.match(r'^\s*\d+\s+\S+\s*$',t): continue    # running head
-            if ci==1 and i==0 and re.match(r'^\s*\S+\s+\d+\s*$',t): continue
+        lefts=sorted(x for _,x,_ in col); m=lefts[len(lefts)//10] if len(lefts)>9 else lefts[0]
+        for i,(t,x,y) in enumerate(col):
+            if y < top + H*0.012: continue                        # running head (first line of the page)
             t2=re.sub(r'^[^\wͰ-Ͽἀ-῿]+','',t)
             start = x < m + W*0.012
-            if start or not out: out.append([t2])
-            else: out[-1].append(t)
+            if start or not out: out.append([[t2 if start else t], start])
+            else: out[-1][0].append(t)
     return out
 def join(lines):
     s=''
@@ -59,5 +62,5 @@ def clean(s):
     return s
 if __name__=='__main__':
     for n in map(int,sys.argv[1:]):
-        for e in entries(n):
-            j=join(e); print(head(j),'|',clean(j)[:160])
+        for e,st in entries(n):
+            j=join(e); print(st, head(j),'|',clean(j)[:160])
