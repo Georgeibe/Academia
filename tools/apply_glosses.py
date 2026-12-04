@@ -275,8 +275,8 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         print(os.path.basename(f), 'βασίλεια/βασίλειον', n)
 
 # ---------- dictionary headings the tagger got wrong ----------
-_HEAD_FIX = {'Ἀγλαϊτάς': 'Ἀγλαϊτάδας, ου, ὁ'}
-_POS_FIX = {'ἕ': 'personal pronoun'}
+_HEAD_FIX = {'Ἀγλαϊτάς': 'Ἀγλαϊτάδας, ου, ὁ', 'Φοῖνιξ': 'Φοῖνιξ, ικος, ὁ'}
+_POS_FIX = {'ἕ': 'personal pronoun', 'ἦκα': 'adverb'}
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
     ch = [l for l in d.get('L', []) if (l[0] in _HEAD_FIX and l[1] != _HEAD_FIX[l[0]]) or (l[0] in _POS_FIX and l[2] != _POS_FIX[l[0]])]
@@ -575,3 +575,30 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
             p[2] = g
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(os.path.basename(f), 'parses', len(d['P']))
+
+# ---------- ἥκιστα / ἧσσον are adverbs (the tagger sometimes calls ἥκιστα an adjective) ----------
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'P' not in d or 'W' not in d:
+        continue
+    n = 0
+    for w in d['W']:
+        if unicodedata.normalize('NFC', w[0]).lower() in ('ἥκιστα', 'ἥκιστ’') and d['P'][w[2]][0].startswith('adjective'):
+            w[2] = _pidx(d, 'adverb (superlative)'); n += 1
+    if n:
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(os.path.basename(f), 'ἥκιστα → adverb', n)
+
+# ---------- πρῶτος is the superlative of πρότερος (the tagger sometimes marks it "comparative") ----------
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'P' not in d or 'W' not in d:
+        continue
+    n = 0
+    for w in d['W']:
+        p = d['P'][w[2]][0]
+        if _plain(w[0]).startswith('πρωτ') and p.endswith('(comparative)'):
+            w[2] = _pidx(d, p.replace('(comparative)', '(superlative)')); n += 1
+    if n:
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(os.path.basename(f), 'πρῶτος → superlative', n)
