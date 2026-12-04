@@ -109,7 +109,7 @@ for f in sorted(glob.glob(os.path.join(src, 'grc.lsj.perseus-eng*.xml'))):
             else:
                 res[c] = [[txt], c == uni]
 
-SKIP = {'ὁ'}  # article: LSJ entry too composite to condense
+SKIP = {'ὁ', 'ἄν', 'εἰ', 'μή', 'οὐ', 'ὅς', 'γάρ', 'τε', 'ὡς', 'εἰμί'}  # function words: LSJ entries too composite to condense (only example phrases survive)
 out = {k: ' ‖ '.join(v[0][:3]) for k, v in sorted(res.items()) if k not in SKIP}
 json.dump(out, open(os.path.join(here, '..', 'data', 'lsj.json'), 'w', encoding='utf8'),
           ensure_ascii=False, separators=(',', ':'))
