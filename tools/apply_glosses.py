@@ -289,13 +289,13 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
 _TN = dict(present='P', imperfect='I', future='F', aorist='A', perfect='X', pluperfect='Y')
 _MD = dict(indicative='I', subjunctive='S', optative='O', imperative='D', infinitive='N', participle='P')
 _RT = dict(present='настоящее время', imperfect='имперфект', future='будущее время', aorist='аорист', perfect='перфект', pluperfect='плюсквамперфект')
-_RV = dict(active='действительный залог', middle='средний залог', passive='страдательный залог')
+_RV = {'active': 'действительный залог', 'middle': 'средний залог', 'passive': 'страдательный залог', 'middle/passive': 'средне-страдательный залог'}
 _RVG = dict(active='действ. залога', middle='сред. залога', passive='страд. залога')
 _RTG = dict(present='настоящего времени', imperfect='имперфекта', future='будущего времени', aorist='аориста', perfect='перфекта', pluperfect='плюсквамперфекта')
 _RM = dict(indicative='изъявительное наклонение', subjunctive='сослагательное наклонение (конъюнктив)', optative='желательное наклонение (оптатив)', imperative='повелительное наклонение')
-_RN = {'singular': 'ед. ч.', 'plural': 'мн. ч.', 'dual': 'двойственное число (dualis)'}
+_RN = {'singular': 'ед. ч.', 'plural': 'мн. ч.', 'dual': 'двойственное число (dualis)', 'dual (dualis)': 'двойственное число (dualis)'}
 def _ru_verb(en):
-    m = re.match(r'verb: (\w+) (active|middle|passive) (indicative|subjunctive|optative|imperative), (\d)\w\w person (singular|plural|dual)$', en)
+    m = re.match(r'verb: (\w+) (active|middle/passive|middle|passive) (indicative|subjunctive|optative|imperative), (\d)\w\w person (singular|plural|dual \(dualis\)|dual)$', en)
     if m:
         t, v, md, per, n = m.groups()
         return f'глагол: {_RT[t]}, {_RV[v]}, {_RM[md]}, {per}-е лицо {_RN[n]}'
