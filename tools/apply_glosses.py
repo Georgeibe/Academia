@@ -347,7 +347,12 @@ for t, fixes in _TF.items():
             w = d['W'][i]
             if lem:
                 if lem not in idx:
-                    src = _ALL[lem]; d['L'].append(list(src[:5]) + [0] + list(src[6:])); idx[lem] = len(d['L']) - 1
+                    if lem in _ALL:
+                        src = _ALL[lem]; d['L'].append(list(src[:5]) + [0] + list(src[6:]))
+                    else:
+                        h, pos, e, r, k = _NEW[lem]
+                        d['L'].append([lem, h, pos, en.get(lem, e), ru.get(lem, r), 0, ka.get(lem, k)])
+                    idx[lem] = len(d['L']) - 1
                 w[1] = idx[lem]
             w[2] = _pidx(d, en_p)
             tm = re.match(r'verb: (\w+) \w+ (\w+)', en_p)
