@@ -247,3 +247,6 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 .lexnoun .lexm{margin:0 0 4px;font-size:15px;color:var(--ink)}
 
 .fsl{font-size:13px;color:var(--mute)}.fsrow{display:flex !important;align-items:center;gap:10px}.fsrow button{min-width:56px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;font-size:18px;font-weight:600}.fsrow button small{font-size:13px}#fsv{min-width:3.5em;text-align:center;font-size:15px}
+/* reading pages: the column widens with the text size, so larger type does not leave wide empty margins */
+body.reading .wrap{max-width:calc(980px * var(--fs,1))}
+@media (min-width:601px) and (max-width:1366px){body.reading .wrap{padding-inline:max(2.5vw,16px)}}

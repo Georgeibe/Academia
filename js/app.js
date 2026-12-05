@@ -119,6 +119,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 if (!T[S.lang]) S.lang = 'en';
 if (!['bi','it','dot','dash','wavy','dbl','over','box','strike'].includes(S.ptc)) S.ptc = 'bi';
 if (!(S.fs >= 0.7 && S.fs <= 2)) S.fs = 1;
+document.documentElement.style.setProperty('--fs', S.fs);
 if (!['bi','it','dot','dash','wavy','dbl','over','box','strike'].includes(S.inf)) S.inf = 'dot';
 const t = () => T[S.lang] || T.en;
 const ready = x => !!(x.file || x.books);
@@ -870,6 +871,7 @@ $('app').addEventListener('click', e => {
     const top = anchor ? anchor.getBoundingClientRect().top : 0;
     S.fs = nv; save();
     $('text').style.setProperty('--fs', nv);
+    document.documentElement.style.setProperty('--fs', nv);
     $('fsv').textContent = Math.round(nv * 100) + '%';
     if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - top);
     return;
