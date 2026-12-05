@@ -395,7 +395,7 @@ for t, fixes in _TF.items():
                     idx[lem] = len(d['L']) - 1
                 w[1] = idx[lem]
             w[2] = _pidx(d, en_p)
-            tm = re.match(r'verb: (\w+) \w+ (\w+)', en_p)
+            tm = re.match(r'verb: (\w+) [\w/]+ (\w+)', en_p)
             if tm:
                 w[3] = _TN.get(tm.group(1), w[3]); w[4] = _MD.get(tm.group(2).rstrip(','), w[4])
             n += 1
