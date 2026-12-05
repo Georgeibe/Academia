@@ -13,3 +13,4 @@ Pipeline (scripts in this folder, run in this order; paths point to /tmp work fo
    two nearest matched neighbours in alphabetical order) and writes data/weisman.json.
 
 The text is machine-recognised: misprints remain and are flagged as such on the site.
+5. `apply_fixes.py` – hand corrections checked against the scan (`fixes.json`), applied to data/weisman.json.
