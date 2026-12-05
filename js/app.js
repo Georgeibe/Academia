@@ -40,6 +40,7 @@ const T = {
     open: 'Read', soon: 'Coming soon', how_h: 'How to read',
     how_p: 'Underlined words are finite verbs; participles and infinitives have their own markings (bold italic and dotted underline by default — you can change them with the ⚙ button). The colour shows the tense; tap a colour to switch it off. Use the language switch at the top for English or Russian meanings.',
     decl: ['', '1st declension', '2nd declension', '3rd declension'], decl_att: '2nd declension, Attic', like: 'like', stem: 'stem in', gend: { m: 'masculine', f: 'feminine', n: 'neuter' }, par: 'Declension table', unpar: 'Hide table', cases: ['Nom.', 'Gen.', 'Dat.', 'Acc.', 'Voc.'], sg: 'Singular', pl: 'Plural', recon: 'Grey forms are not found in the corpus and are reconstructed from the pattern.', dictf: 'The nominative singular is not found in the corpus; it is taken from the dictionary heading.',
+    fs: 'Text size', fsDn: 'Smaller text', fsUp: 'Larger text',
     marks: 'Marking of participles and infinitives', ptc: 'Participles', inf: 'Infinitives', sty: { bi: 'bold italic', it: 'italic', dot: 'dotted underline', dash: 'dashed underline', wavy: 'wavy underline', dbl: 'double underline', over: 'line above', box: 'frame', strike: 'strikethrough' },
     bm: 'Bookmark', bm_set: w => `Bookmark saved: ${w}`, bm_del: 'Bookmark removed', bm_cont: 'Continue reading', back: '← Library', tense: { P: 'Present', I: 'Imperfect', F: 'Future', A: 'Aorist', X: 'Perfect', Y: 'Pluperfect' },
     trans: 'Translation', none: 'None', en: 'English', ru: 'Russian', ka: 'Georgian', ru_soon: 'Russian (coming soon)',
@@ -62,6 +63,7 @@ const T = {
     open: 'Читать', soon: 'Скоро', how_h: 'Как читать',
     how_p: 'Подчёркнуты личные формы глагола; у причастий и инфинитивов своё обозначение (по умолчанию жирный курсив и пунктирное подчёркивание — его можно поменять кнопкой ⚙). Цвет показывает время; нажмите на цвет, чтобы его отключить. Переключатель языка вверху меняет значения слов на английские или русские.',
     decl: ['', 'I склонение', 'II склонение', 'III склонение'], decl_att: 'II аттическое склонение', like: 'как', stem: 'основа на', gend: { m: 'муж. р.', f: 'жен. р.', n: 'ср. р.' }, par: 'Парадигма', unpar: 'Скрыть парадигму', cases: ['Им.', 'Род.', 'Дат.', 'Вин.', 'Зват.'], sg: 'Ед. ч.', pl: 'Мн. ч.', recon: 'Серым — формы, которых нет в корпусе; они восстановлены по образцу.', dictf: 'Именительный ед. ч. в корпусе не встречается; он взят из словарного заглавия.',
+    fs: 'Размер шрифта', fsDn: 'Мельче', fsUp: 'Крупнее',
     marks: 'Обозначение причастий и инфинитивов', ptc: 'Причастия', inf: 'Инфинитивы', sty: { bi: 'жирный курсив', it: 'курсив', dot: 'пунктир снизу', dash: 'штрихи снизу', wavy: 'волна снизу', dbl: 'двойная линия', over: 'линия сверху', box: 'рамка', strike: 'зачёркивание' },
     bm: 'Закладка', bm_set: w => `Закладка сохранена: ${w}`, bm_del: 'Закладка убрана', bm_cont: 'Продолжить чтение', back: '← Библиотека', tense: { P: 'Настоящее', I: 'Имперфект', F: 'Будущее', A: 'Аорист', X: 'Перфект', Y: 'Плюсквамперфект' },
     trans: 'Перевод', none: 'Нет', en: 'Английский', ru: 'Русский', ka: 'Грузинский', ru_soon: 'Русский (скоро)',
@@ -84,6 +86,7 @@ const T = {
     open: 'კითხვა', soon: 'მალე', how_h: 'როგორ ვიკითხოთ',
     how_p: 'ხაზგასმულია ზმნის პირიანი ფორმები; მიმღეობებსა და ინფინიტივებს საკუთარი აღნიშვნა აქვთ (ნაგულისხმევად მუქი დახრილი და წერტილოვანი ხაზი — შეგიძლიათ შეცვალოთ ⚙ ღილაკით). ფერი დროს აჩვენებს; ფერზე დაჭერით მას გამორთავთ.',
     decl: ['', 'I ბრუნება', 'II ბრუნება', 'III ბრუნება'], decl_att: 'II ატიკური ბრუნება', like: 'როგორც', stem: 'ფუძე', gend: { m: 'მამრ.', f: 'მდედრ.', n: 'საშ.' }, par: 'პარადიგმა', unpar: 'პარადიგმის დამალვა', cases: ['სახ.', 'ნათ.', 'მიც.', 'ბრალდ.', 'წოდ.'], sg: 'მხ.', pl: 'მრ.', recon: 'ნაცრისფრად — კორპუსში დაუდასტურებელი, ნიმუშით აღდგენილი ფორმები.', dictf: 'მხოლობითის სახელობითი კორპუსში არ გვხვდება; აღებულია ლექსიკონის სათაურიდან.',
+    fs: 'შრიფტის ზომა', fsDn: 'უფრო პატარა', fsUp: 'უფრო დიდი',
     marks: 'მიმღეობებისა და ინფინიტივების აღნიშვნა', ptc: 'მიმღეობები', inf: 'ინფინიტივები', sty: { bi: 'მუქი დახრილი', it: 'დახრილი', dot: 'წერტილოვანი ხაზი', dash: 'წყვეტილი ხაზი', wavy: 'ტალღოვანი ხაზი', dbl: 'ორმაგი ხაზი', over: 'ხაზი ზემოთ', box: 'ჩარჩო', strike: 'გადახაზვა' },
     bm: 'სანიშნე', bm_set: w => `სანიშნე შენახულია: ${w}`, bm_del: 'სანიშნე წაშლილია', bm_cont: 'კითხვის გაგრძელება', back: '← ბიბლიოთეკა', tense: { P: 'აწმყო', I: 'იმპერფექტი', F: 'მყოფადი', A: 'აორისტი', X: 'პერფექტი', Y: 'პლუსკვამპერფექტი' },
     trans: 'თარგმანი', none: 'არა', en: 'ინგლისური', ru: 'რუსული', ka: 'ქართული', ru_soon: 'რუსული (მალე)',
@@ -105,7 +108,7 @@ const STY = ['bi', 'it', 'dot', 'dash', 'wavy', 'dbl', 'over', 'box', 'strike'];
 const TENSES = ['P', 'I', 'F', 'A', 'X', 'Y'];
 
 // ---------- state ----------
-const S = { lang: 'en', tr: 'none', on: { P: 1, I: 1, F: 1, A: 1, X: 1, Y: 1 }, vocab: false, last: {}, ptc: 'bi', inf: 'dot', bm: null, bms: null };
+const S = { lang: 'en', tr: 'none', on: { P: 1, I: 1, F: 1, A: 1, X: 1, Y: 1 }, vocab: false, last: {}, ptc: 'bi', inf: 'dot', fs: 1, bm: null, bms: null };
 try { Object.assign(S, JSON.parse(localStorage.getItem('anagnosis') || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem('anagnosis', JSON.stringify(S)); } catch (e) {} };
 const cache = {};
@@ -115,6 +118,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 if (!T[S.lang]) S.lang = 'en';
 if (!['bi','it','dot','dash','wavy','dbl','over','box','strike'].includes(S.ptc)) S.ptc = 'bi';
+if (!(S.fs >= 0.7 && S.fs <= 2)) S.fs = 1;
 if (!['bi','it','dot','dash','wavy','dbl','over','box','strike'].includes(S.inf)) S.inf = 'dot';
 const t = () => T[S.lang] || T.en;
 const ready = x => !!(x.file || x.books);
@@ -186,7 +190,7 @@ async function reader(id, b, pg) {
       ${bookNav}
       <nav class="pages" aria-label="${esc(x.unit[S.lang])}">${pages.map(p => `<button data-p="${p}" aria-current="${p === page}">${p}</button>`).join('')}</nav>
       <div class="ctrl">
-        <div class="key" role="group">${TENSES.map(k => `<button class="T${k}" data-t="${k}" aria-pressed="${!!S.on[k]}"><i></i>${esc(t().tense[k])}</button>`).join('')}<span class="gearw"><button class="gear" id="gear" aria-expanded="false" title="${esc(t().marks)}" aria-label="${esc(t().marks)}">⚙</button><div class="marks" id="marks" hidden><div><label for="mptc">${esc(t().ptc)}</label><select id="mptc">${STY.map(k => `<option value="${k}" ${S.ptc === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div><div><label for="minf">${esc(t().inf)}</label><select id="minf">${STY.map(k => `<option value="${k}" ${S.inf === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div></div></span></div>
+        <div class="key" role="group">${TENSES.map(k => `<button class="T${k}" data-t="${k}" aria-pressed="${!!S.on[k]}"><i></i>${esc(t().tense[k])}</button>`).join('')}<span class="gearw"><button class="gear" id="gear" aria-expanded="false" title="${esc(t().marks)}" aria-label="${esc(t().marks)}">⚙</button><div class="marks" id="marks" hidden><div><span class="fsl">${esc(t().fs)}</span><div class="fsrow"><button id="fsdn" aria-label="${esc(t().fsDn)}" title="${esc(t().fsDn)}"><small>A</small>−</button><span id="fsv">${Math.round(S.fs * 100)}%</span><button id="fsup" aria-label="${esc(t().fsUp)}" title="${esc(t().fsUp)}">A+</button></div></div><div><label for="mptc">${esc(t().ptc)}</label><select id="mptc">${STY.map(k => `<option value="${k}" ${S.ptc === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div><div><label for="minf">${esc(t().inf)}</label><select id="minf">${STY.map(k => `<option value="${k}" ${S.inf === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div></div></span></div>
         <div class="opts">
           <label for="tr" ${x.study ? 'hidden' : ''}>${esc(t().trans)}</label>
           <select id="tr" ${x.study ? 'hidden' : ''}><option value="none">${esc(t().none)}</option><option value="en" ${hasEn ? '' : 'disabled'}>${esc(t().en)}</option>
@@ -195,7 +199,7 @@ async function reader(id, b, pg) {
         </div>
       </div>
     </div></div>
-    <main class="read wrap ptc-${S.ptc} inf-${S.inf}" id="text"></main>`;
+    <main class="read wrap ptc-${S.ptc} inf-${S.inf}" id="text" style="--fs:${S.fs}"></main>`;
   $('tr').value = (S.tr === 'ru' && !hasRu) || (S.tr === 'en' && !hasEn) || (S.tr === 'ka' && !hasKa) ? 'none' : S.tr;
   renderText();
   document.querySelectorAll('.pages [aria-current=true]').forEach(c => c.scrollIntoView({ inline: 'center', block: 'nearest' }));
@@ -857,6 +861,19 @@ document.querySelector('.lang').addEventListener('click', e => { const b = e.tar
 $('app').addEventListener('click', e => {
   const tb = e.target.closest('[data-tab]');
   if (tb) { S.tab = tb.dataset.tab; save(); library(); return; }
+  const fb = e.target.closest('#fsdn,#fsup');
+  if (fb) {
+    const nv = Math.round(Math.min(2, Math.max(0.7, S.fs + (fb.id === 'fsup' ? 0.1 : -0.1))) * 10) / 10;
+    if (nv === S.fs) return;
+    // keep the paragraph at the top of the screen in place
+    const anchor = [...document.querySelectorAll('#text .sec')].find(el => el.getBoundingClientRect().bottom > 80);
+    const top = anchor ? anchor.getBoundingClientRect().top : 0;
+    S.fs = nv; save();
+    $('text').style.setProperty('--fs', nv);
+    $('fsv').textContent = Math.round(nv * 100) + '%';
+    if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - top);
+    return;
+  }
   if (e.target.id === 'gear') { const m = $('marks'); m.hidden = !m.hidden; e.target.setAttribute('aria-expanded', !m.hidden); return; }
   if ($('marks') && !$('marks').hidden && !e.target.closest('.gearw')) { $('marks').hidden = true; $('gear').setAttribute('aria-expanded', 'false'); }
   const bb = e.target.closest('.books button');

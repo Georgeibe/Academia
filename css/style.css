@@ -67,8 +67,8 @@ select{min-height:40px;font:16px Inter,sans-serif;border:1px solid var(--line);b
 main.read{padding-top:18px;padding-bottom:260px}
 .sec{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:0 10px;margin:0 0 16px}
 .m{font:700 15px/2 Inter,sans-serif;color:var(--mute);text-align:right;padding-top:.4em}
-.t{font:clamp(21px,2.6vw,26px)/1.75 "Gentium Book Plus",serif;margin:0}
-.tr{grid-column:2;margin:4px 0 6px;font-size:16px;line-height:1.6;color:var(--mute);border-left:3px solid var(--line);padding-left:12px;max-width:70ch}
+.t{font:calc(clamp(21px,2.6vw,26px) * var(--fs,1))/1.75 "Gentium Book Plus",serif;margin:0}
+.tr{grid-column:2;margin:4px 0 6px;font-size:calc(16px * var(--fs,1));line-height:1.6;color:var(--mute);border-left:3px solid var(--line);padding-left:12px;max-width:70ch}
 .w{cursor:pointer;border-radius:4px}
 .w:hover{background:var(--soft)}
 .vb{color:var(--c);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;text-decoration-skip-ink:none}
@@ -245,3 +245,5 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 .lexnoun .art{color:var(--mute);font-style:normal}
 .lexnoun .note{font-size:13px;color:var(--mute);margin:8px 0 0}
 .lexnoun .lexm{margin:0 0 4px;font-size:15px;color:var(--ink)}
+
+.fsl{font-size:13px;color:var(--mute)}.fsrow{display:flex !important;align-items:center;gap:10px}.fsrow button{min-width:56px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;font-size:18px;font-weight:600}.fsrow button small{font-size:13px}#fsv{min-width:3.5em;text-align:center;font-size:15px}
