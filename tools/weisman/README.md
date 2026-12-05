@@ -14,3 +14,4 @@ Pipeline (scripts in this folder, run in this order; paths point to /tmp work fo
 
 The text is machine-recognised: misprints remain and are flagged as such on the site.
 5. `apply_fixes.py` – hand corrections checked against the scan (`fixes.json`), applied to data/weisman.json.
+6. `autofix.py data/weisman.json data/weisman.json` (before apply_fixes.py) – old-orthography misreadings (ѣ read as ф/Б/В/Ъ/ё, final ъ read as ь, Latin look-alikes); a word is changed only when the result is in the Hunspell dictionary.
