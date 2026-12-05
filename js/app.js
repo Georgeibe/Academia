@@ -434,7 +434,7 @@ function chdInfo(lem) {
     $('chd').hidden = false; }); }
 // ---------- A. D. Weisman, Greek-Russian dictionary (1899, public domain), OCR of the scan; data/weisman.json: lemma -> entry ----------
 let WSM = null;
-const loadWsm = () => WSM || (WSM = fetch('data/weisman.json?v=c1796500196').then(r => r.json()).catch(() => ({})));
+const loadWsm = () => WSM || (WSM = fetch('data/weisman.json?v=c1796500344').then(r => r.json()).catch(() => ({})));
 const WSMH = { ru: 'Вейсман', en: 'Weisman (Russian)', ka: 'ვეისმანი (რუს.)' };
 const WSMN = { ru: 'распознано по скану 1899 г., возможны опечатки', en: 'OCR of the 1899 edition, typos possible', ka: '1899 წლის სკანის ამოცნობა, შესაძლოა შეცდომები' };
 function wsmHTML(v, el, cls) {
