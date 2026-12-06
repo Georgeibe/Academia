@@ -412,8 +412,9 @@ function show(id) {
   $('ps').textContent = S.lang === 'ru' ? P[1] : S.lang === 'ka' ? (P[2] || P[0]) : P[0];
   $('same').textContent = sameLem === w[1] ? t().unsame : t().same;
   $('same').dataset.l = w[1];
-  $('dc').hidden = true; $('pd').hidden = true; $('par').hidden = true; parOpen = false;
+  $('dc').hidden = true; $('pd').hidden = true; $('par').hidden = true; parOpen = false; curNoun = null; curAdj = null;
   if (L[2] === 'noun') nounInfo(L[0], w[0]);
+  else if (L[2] === 'adjective') adjInfo(L[0], w[0]);
   $('gov').hidden = true; $('pt').hidden = true; chdInfo(L[0]); wsmInfo(L[0]); krsInfo(L[0]); lsjInfo(L[0]); if (L[2] === 'verb') { govInfo(L[0]); ptcInfo(L[0], P[0]); } else if (isPrep(P[0])) prepInfo(L[0], id - 1);
   degInfo(L, P[0], w[0]); idmInfo(id - 1);
   cxShow(id);
@@ -662,7 +663,37 @@ function prepInfo(lem, i) {
     $('gov').hidden = false;
   });
 }
-let NOUNS = null, parOpen = false, curNoun = null;
+let NOUNS = null, parOpen = false, curNoun = null, ADJS = null, curAdj = null;
+const loadAdjs = () => ADJS || (ADJS = fetch('data/adjs.json?v=a1796561879').then(r => r.json()).catch(() => ({})));
+const GSH = { en: { m: 'm.', f: 'f.', n: 'n.', mf: 'm./f.' }, ru: { m: 'м.', f: 'ж.', n: 'ср.', mf: 'м./ж.' }, ka: { m: 'მამრ.', f: 'მდედრ.', n: 'საშ.', mf: 'მამრ./მდედრ.' } };
+// adjective paradigm: data/adjs.json = {lemma: [m, f, n (10 forms each, '|'), m/f/n status ('a' attested in the corpus, 'g' generated), two-ending]}
+function adjInfo(lem, form) {
+  loadAdjs().then(A => {
+    const a = A[lem];
+    if (!a || !$('card').classList.contains('on')) return;
+    curAdj = { a, form }; curNoun = null;
+    $('par').hidden = false; $('par').textContent = t().par;
+  });
+}
+function adjParHTML(a, form) {
+  const me = form ? plainAcc(form) : null, G = GSH[S.lang] || GSH.en;
+  const cols = a[6] ? [['mf', 0], ['n', 2]] : [['m', 0], ['f', 1], ['n', 2]];
+  const F = [0, 1, 2].map(i => a[i].split('|')), St = [a[3], a[4], a[5]];
+  const cell = (g, i) => { const w = F[g][i]; if (!w) return '<td>—</td>';
+    return `<td class="${St[g][i] === 'g' ? 'rc' : ''}${w.split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${esc(w)}</td>`; };
+  let h = '';
+  for (const [nm, off] of [[t().sg, 0], [t().pl, 5]]) {
+    if (!F.some(f => f.slice(off, off + 5).some(Boolean))) continue;
+    h += `<table class="adjt"><tr><th>${esc(nm)}</th>${cols.map(([c]) => `<th>${esc(G[c])}</th>`).join('')}</tr>`;
+    for (let c = 0; c < 5; c++) {
+      if (!cols.some(([, g]) => F[g][off + c])) continue;
+      h += `<tr><th>${esc(t().cases[c])}</th>${cols.map(([, g]) => cell(g, off + c)).join('')}</tr>`;
+    }
+    h += '</table>';
+  }
+  if (St.some(x => x.includes('g'))) h += `<p class="note">${esc(t().recon)}</p>`;
+  return h;
+}
 const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1796481430').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 // declension label: "II declension", "II declension (Attic)" for the νεώς type, "(like X)" / "(stem in -X-)", gender
@@ -680,7 +711,7 @@ function nounInfo(lem, form) {
     if (!n || !$('card').classList.contains('on')) return;
     const s = declLabel(lem, n);
     $('dc').textContent = s; $('dc').hidden = !s;
-    curNoun = { n, form };
+    curNoun = { n, form }; curAdj = null;
     $('par').hidden = !n[3]; $('par').textContent = t().par;
   });
 }
@@ -828,6 +859,10 @@ function lexEntry(X, i) {
     <p class="lexm">${pos ? `<span class="lexpos">${esc(pos)}</span> · ` : ''}${esc(X0.times(h[6]))}</p>
     ${lexGloss(h) ? `<p class="lexg">${esc(lexGloss(h))}</p>` : ''}
     <div id="lchd"></div><div id="lwsm" class="lexs"></div><div id="lkrs" class="lexs"></div><div id="llsj"></div><div id="lnoun"></div><div id="lgov"></div><div id="lex"></div></article>`;
+  if (h[2] === 'adjective') loadAdjs().then(A => {
+    const a = A[lem]; if (!a || !$('lnoun')) return;
+    $('lnoun').innerHTML = `<section class="lexgov lexnoun"><h3>${esc(t().par)}</h3>${adjParHTML(a, null)}</section>`;
+  });
   if (h[2] === 'noun') loadNouns().then(N => {
     const n = N[lem]; if (!n || !$('lnoun')) return;
     $('lnoun').innerHTML = `<section class="lexgov lexnoun"><h3>${esc(t().par)}</h3><p class="lexm">${esc(declLabel(lem, n))}</p>${n[3] ? paradigmHTML(n, null) : ''}</section>`;
@@ -916,7 +951,7 @@ $('cxt').addEventListener('click', () => {
 });
 $('par').addEventListener('click', () => {
   parOpen = !parOpen;
-  if (parOpen) $('pd').innerHTML = paradigmHTML();
+  if (parOpen) $('pd').innerHTML = curNoun ? paradigmHTML() : curAdj ? adjParHTML(curAdj.a, curAdj.form) : '';
   $('pd').hidden = !parOpen; $('par').textContent = parOpen ? t().unpar : t().par;
 });
 $('same').addEventListener('click', e => {

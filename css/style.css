@@ -251,3 +251,4 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 body.reading .wrap{max-width:calc(980px * var(--fs,1))}
 @media (min-width:601px) and (max-width:1366px){body.reading .wrap{padding-inline:max(2.5vw,16px)}}
 .krimg { display: block; max-width: 100%; max-height: 220px; margin: .4em 0; background: #fff; border-radius: 4px; }
+.adjt + .adjt{margin-top:12px}
