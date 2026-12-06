@@ -412,10 +412,10 @@ function show(id) {
   $('ps').textContent = S.lang === 'ru' ? P[1] : S.lang === 'ka' ? (P[2] || P[0]) : P[0];
   $('same').textContent = sameLem === w[1] ? t().unsame : t().same;
   $('same').dataset.l = w[1];
-  $('dc').hidden = true; $('pd').hidden = true; $('par').hidden = true; parOpen = false; curNoun = null; curAdj = null;
+  $('dc').hidden = true; $('pd').hidden = true; $('par').hidden = true; parOpen = false; curNoun = null; curAdj = null; curVerb = null;
   if (L[2] === 'noun') nounInfo(L[0], w[0]);
   else if (L[2] === 'adjective') adjInfo(L[0], w[0]);
-  $('gov').hidden = true; $('pt').hidden = true; chdInfo(L[0]); wsmInfo(L[0]); krsInfo(L[0]); lsjInfo(L[0]); if (L[2] === 'verb') { govInfo(L[0]); ptcInfo(L[0], P[0]); } else if (isPrep(P[0])) prepInfo(L[0], id - 1);
+  $('gov').hidden = true; $('pt').hidden = true; chdInfo(L[0]); wsmInfo(L[0]); krsInfo(L[0]); lsjInfo(L[0]); if (L[2] === 'verb') { govInfo(L[0]); ptcInfo(L[0], P[0]); verbInfo(L[0], w[0], P[0]); } else if (isPrep(P[0])) prepInfo(L[0], id - 1);
   degInfo(L, P[0], w[0]); idmInfo(id - 1);
   cxShow(id);
   $('card').classList.add('on');
@@ -694,6 +694,81 @@ function adjParHTML(a, form) {
   if (St.some(x => x.includes('g'))) h += `<p class="note">${esc(t().recon)}</p>`;
   return h;
 }
+// verb paradigm: data/verbs/<hash>.json = {lemma: {group: forms}}; group = tense (p i f a r l) + mood (i s o m n p) + voice (a m p);
+// finite groups hold 6 forms (1–3 sg, 1–3 pl) joined by '|', participles m,f,n joined by ','; '*' marks a form not found in the corpus (generated)
+const VBK = {}, VST = {};
+const vbHash = s => { let x = 5381; for (const c of s) x = (x * 33 + c.codePointAt(0)) >>> 0; return x % 64; };
+const loadVerb = lem => { const k = vbHash(lem); return (VBK[k] = VBK[k] || fetch(`data/verbs/${k}.json?v=v1`).then(r => r.json()).catch(() => ({}))).then(B => B[lem]); };
+const VPL = {
+  en: { t: { p: 'Present', i: 'Imperfect', f: 'Future', a: 'Aorist', r: 'Perfect', l: 'Pluperfect' }, v: { a: 'Active', m: 'Middle', p: 'Passive', mp: 'Middle/Passive' },
+        m: { i: 'Ind.', s: 'Subj.', o: 'Opt.', m: 'Imp.' }, pn: ['1 sg.', '2 sg.', '3 sg.', '1 pl.', '2 pl.', '3 pl.'], inf: 'Infinitive', ptc: 'Participle',
+        note: 'Grey forms are not found in the corpus (Attic prose: Thucydides, Lysias, Isocrates, Plato, Xenophon, Demosthenes) and are generated from the attested stems. The dual is not shown.', h: 'Conjugation' },
+  ru: { t: { p: 'Настоящее', i: 'Имперфект', f: 'Будущее', a: 'Аорист', r: 'Перфект', l: 'Плюсквамперфект' }, v: { a: 'Действ.', m: 'Средний', p: 'Страдат.', mp: 'Средне-страд.' },
+        m: { i: 'Изъяв.', s: 'Сосл.', o: 'Желат.', m: 'Повел.' }, pn: ['1 ед.', '2 ед.', '3 ед.', '1 мн.', '2 мн.', '3 мн.'], inf: 'Инфинитив', ptc: 'Причастие',
+        note: 'Серым — формы, которых нет в корпусе (аттическая проза: Фукидид, Лисий, Исократ, Платон, Ксенофонт, Демосфен); они образованы от засвидетельствованных основ. Двойственное число не показано.', h: 'Спряжение' },
+  ka: { t: { p: 'აწმყო', i: 'იმპერფექტი', f: 'მყოფადი', a: 'აორისტი', r: 'პერფექტი', l: 'პლუსკვამპერფექტი' }, v: { a: 'მოქმ.', m: 'საშუალი', p: 'ვნებ.', mp: 'საშუალ-ვნებ.' },
+        m: { i: 'თხრობ.', s: 'კავშ.', o: 'ნატვრ.', m: 'ბრძან.' }, pn: ['1 მხ.', '2 მხ.', '3 მხ.', '1 მრ.', '2 მრ.', '3 მრ.'], inf: 'ინფინიტივი', ptc: 'მიმღეობა',
+        note: 'ნაცრისფრად — კორპუსში დაუდასტურებელი ფორმები, ნაწარმოები დადასტურებული ფუძეებიდან. ორობითი რიცხვი არ არის ნაჩვენები.', h: 'უღლება' } };
+const VTENSE = 'pifarl';
+function vbTenses(V) { return [...VTENSE].filter(t => Object.keys(V).some(k => k[0] === t)); }
+function vbVoices(V, t) { return [...'amp'].filter(v => Object.keys(V).some(k => k[0] === t && k[2] === v)); }
+// tense and voice of a parsed form ("verb: aorist passive participle …")
+function vbSel(V, parse) {
+  const p = parse || '';
+  const t = /pluperfect/.test(p) ? 'l' : /future perfect/.test(p) ? 'r' : /perfect/.test(p) ? 'r' : /imperfect/.test(p) ? 'i' : /future/.test(p) ? 'f' : /aorist/.test(p) ? 'a' : /present/.test(p) ? 'p' : null;
+  const T = vbTenses(V), tt = T.includes(t) ? t : T[0];
+  const vv = /passive/.test(p) && !/middle/.test(p) ? 'p' : /middle/.test(p) ? 'm' : /active/.test(p) ? 'a' : null;
+  const Vs = vbVoices(V, tt);
+  return { t: tt, v: Vs.includes(vv) ? vv : (vv === 'm' && Vs.includes('p') && 'af'.includes(tt)) ? 'p' : Vs[0] };
+}
+function verbParHTML(id) {
+  const S0 = VST[id]; if (!S0) return '';
+  const { V, form } = S0, X = VPL[S.lang] || VPL.en, me = form ? plainAcc(form) : null;
+  const T = vbTenses(V); if (!T.length) return '';
+  const t = S0.t, Vs = vbVoices(V, t), v = S0.v;
+  const vlab = x => x === 'm' && 'pirl'.includes(t) ? X.v.mp : X.v[x];
+  let gen = false;
+  const td = w => { if (!w) return '<td>—</td>'; const g = w[0] === '*'; if (g) gen = true; const f = g ? w.slice(1) : w;
+    return `<td class="${g ? 'rc' : ''}${plainAcc(f) === me ? ' me' : ''}">${esc(f)}</td>`; };
+  let h = `<div class="vtabs">${T.map(x => `<button class="vtab${x === t ? ' on' : ''}" data-vp="${id}" data-vt="${x}">${esc(X.t[x])}</button>`).join('')}</div>`;
+  if (Vs.length > 1) h += `<div class="vtabs vv">${Vs.map(x => `<button class="vtab${x === v ? ' on' : ''}" data-vp="${id}" data-vv="${x}">${esc(vlab(x))}</button>`).join('')}</div>`;
+  else h += `<p class="vlab">${esc(vlab(v))}</p>`;
+  const M = [...'isom'].filter(m => V[t + m + v]);
+  if (M.length) {
+    const R = M.map(m => V[t + m + v].split('|'));
+    h += `<div class="vscroll"><table class="vbt"><tr><th></th>${M.map(m => `<th>${esc(X.m[m])}</th>`).join('')}</tr>`;
+    for (let i = 0; i < 6; i++) {
+      if (!R.some(r => r[i])) continue;
+      h += `<tr><th>${esc(X.pn[i])}</th>${R.map(r => td(r[i])).join('')}</tr>`;
+    }
+    h += '</table></div>';
+  }
+  const inf = V[t + 'n' + v], pt = V[t + 'p' + v];
+  if (inf || pt) {
+    h += '<table class="vbt vnf">';
+    if (inf) h += `<tr><th>${esc(X.inf)}</th>${td(inf)}</tr>`;
+    if (pt) h += `<tr><th>${esc(X.ptc)}</th><td class="vpt">${pt.split(',').filter(Boolean).map(w => { const g = w[0] === '*'; if (g) gen = true; const f = g ? w.slice(1) : w;
+      return `<span class="${g ? 'rc' : ''}${plainAcc(f) === me ? ' me' : ''}">${esc(f)}</span>`; }).join(', ')}</td></tr>`;
+    h += '</table>';
+  }
+  if (gen) h += `<p class="note">${esc(X.note)}</p>`;
+  return h;
+}
+let curVerb = null;
+function verbInfo(lem, form, parse) {
+  loadVerb(lem).then(V => {
+    if (!V || !$('card').classList.contains('on') || $('lem').dataset.l !== lem) return;
+    VST.pd = { V, form, ...vbSel(V, parse) }; curVerb = true; curNoun = null; curAdj = null;
+    $('par').hidden = false; $('par').textContent = t().par;
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.vtab'); if (!b) return;
+  const id = b.dataset.vp, S0 = VST[id]; if (!S0) return;
+  if (b.dataset.vt) { S0.t = b.dataset.vt; const Vs = vbVoices(S0.V, S0.t); if (!Vs.includes(S0.v)) S0.v = (S0.v === 'm' && Vs.includes('p')) ? 'p' : (S0.v === 'p' && Vs.includes('m')) ? 'm' : Vs[0]; }
+  if (b.dataset.vv) S0.v = b.dataset.vv;
+  const box = id === 'pd' ? $('pd') : $('lvb'); if (box) box.innerHTML = verbParHTML(id);
+});
 const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1796481430').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 // declension label: "II declension", "II declension (Attic)" for the νεώς type, "(like X)" / "(stem in -X-)", gender
@@ -872,6 +947,11 @@ function lexEntry(X, i) {
   loadKrs().then(K => { if (!K[lem] || !$('lkrs')) return; wsmHTML(K[lem], $('lkrs'), KRSH, KRSN); });
   loadLsj().then(L => { if (!L[lem] || !$('llsj')) return; $('llsj').innerHTML = `<p class="lexs"><span class="pth">LSJ:</span> ${esc(L[lem])}</p>`; });
   if (h[2] !== 'verb') return;
+  loadVerb(lem).then(V => {
+    if (!V || !$('lnoun')) return;
+    VST.lvb = { V, form: null, ...vbSel(V, '') };
+    $('lnoun').innerHTML = `<section class="lexgov lexnoun lexverb"><h3>${esc((VPL[S.lang] || VPL.en).h)}</h3><div id="lvb">${verbParHTML('lvb')}</div></section>`;
+  });
   loadGov().then(G => {
     const rows = G[lem]; if (!rows || !$('lgov')) return;
     const k = lg === 'ru' ? 1 : lg === 'ka' ? 3 : 2, GX = GOVT[lg] || GOVT.en;
@@ -951,7 +1031,7 @@ $('cxt').addEventListener('click', () => {
 });
 $('par').addEventListener('click', () => {
   parOpen = !parOpen;
-  if (parOpen) $('pd').innerHTML = curNoun ? paradigmHTML() : curAdj ? adjParHTML(curAdj.a, curAdj.form) : '';
+  if (parOpen) $('pd').innerHTML = curNoun ? paradigmHTML() : curAdj ? adjParHTML(curAdj.a, curAdj.form) : curVerb ? verbParHTML('pd') : '';
   $('pd').hidden = !parOpen; $('par').textContent = parOpen ? t().unpar : t().par;
 });
 $('same').addEventListener('click', e => {
