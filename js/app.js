@@ -434,7 +434,7 @@ function chdInfo(lem) {
     $('chd').hidden = false; }); }
 // ---------- A. D. Weisman, Greek-Russian dictionary (1899, public domain), OCR of the scan; data/weisman.json: lemma -> entry ----------
 let WSM = null;
-const loadWsm = () => WSM || (WSM = fetch('data/weisman.json?v=c1796545589').then(r => r.json()).catch(() => ({})));
+const loadWsm = () => WSM || (WSM = fetch('data/weisman.json?v=c1796545872').then(r => r.json()).catch(() => ({})));
 const WSMH = { ru: 'Вейсман', en: 'Weisman (Russian)', ka: 'ვეისმანი (რუს.)' };
 const WSMN = { ru: 'распознано по скану 1899 г., возможны опечатки', en: 'OCR of the 1899 edition, typos possible', ka: '1899 წლის სკანის ამოცნობა, შესაძლოა შეცდომები' };
 function wsmHTML(v, el, H = WSMH, N = WSMN) {
@@ -454,7 +454,7 @@ function wsmInfo(lem) {
     wsmHTML(v, el); el.hidden = false; }); }
 // ---------- Krause, Homeric dictionary (Russian, pre-1918, public domain; typed text from BHTA weissman/krause DBs); data/krause.json ----------
 let KRS = null;
-const loadKrs = () => KRS || (KRS = fetch('data/krause.json?v=k1').then(r => r.json()).catch(() => ({})));
+const loadKrs = () => KRS || (KRS = fetch('data/krause.json?v=k1796545872').then(r => r.json()).catch(() => ({})));
 const KRSH = { ru: 'Краузе (Гомер)', en: 'Krause, Homer (Russian)', ka: 'კრაუზე, ჰომეროსი (რუს.)' };
 const KRSN = { ru: 'словарь к Гомеру, дореволюционное издание', en: 'Homeric dictionary, pre-1918 edition', ka: 'ჰომეროსის ლექსიკონი, 1918-მდე' };
 function krsInfo(lem) {
@@ -464,7 +464,7 @@ function krsInfo(lem) {
     wsmHTML(v, el, KRSH, KRSN); el.hidden = false; }); }
 // ---------- LSJ (Perseus, CC BY-SA; data/lsj.json: lemma -> condensed senses) ----------
 let LSJ = null;
-const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=c1796481430').then(r => r.json()).catch(() => ({})));
+const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=c1796545872').then(r => r.json()).catch(() => ({})));
 const LSJM = { en: 'more…', ru: 'ещё…', ka: 'მეტი…' }, LSJL = { en: 'less', ru: 'свернуть', ka: 'აკეცვა' };
 function lsjInfo(lem) {
   const el = $('lsj'); el.hidden = true;
