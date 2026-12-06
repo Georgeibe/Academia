@@ -974,12 +974,16 @@ const NSRC = b => +b >= 5 ? 'J. R. Boise, 1860' : 'Goodwin & White, 1894';
 function notesFill() {
   if (!text || text.id !== 'anabasis') return;
   const f = `data/notes/${text.id}-${book}.json?v=c1796481430`;
-  (NOTES[f] = NOTES[f] || fetch(f).then(r => r.ok ? r.json() : {}).catch(() => ({}))).then(N => {
+  // translator's notes to the Russian translation (alternative readings): data/trnotes/<text>-<book>.json, shown in the Russian interface
+  const ft = `data/trnotes/${text.id}-${book}.json?v=t1`;
+  const getJ = u => (NOTES[u] = NOTES[u] || fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  Promise.all([getJ(f), S.lang === 'ru' ? getJ(ft) : Promise.resolve({})]).then(([N, TN]) => {
     const X = NTL[S.lang] || NTL.en;
     document.querySelectorAll('.nts').forEach(el => {
-      const n = N[el.dataset.k]; if (!n || el.dataset.done) return; el.dataset.done = 1;
-      el.innerHTML = `<button class="ntb" aria-expanded="false">${esc(X[0])} · ${n.length}</button><div class="ntl" hidden><p class="nsrc">${esc(NSRC(book) + X[1])}</p>` +
-        n.map(([g, t]) => `<p><b lang="grc">${esc(g)}</b> ${itl(t)}</p>`).join('') + '</div>';
+      const n = N[el.dataset.k] || [], tn = TN[el.dataset.k] || []; if ((!n.length && !tn.length) || el.dataset.done) return; el.dataset.done = 1;
+      el.innerHTML = `<button class="ntb" aria-expanded="false">${esc(X[0])} · ${n.length + tn.length}</button><div class="ntl" hidden>` +
+        (tn.length ? '<p class="nsrc">Примечания к переводу</p>' + tn.map(([g, t]) => `<p><b lang="grc">${esc(g)}</b> ${itl(t)}</p>`).join('') : '') +
+        (n.length ? `<p class="nsrc">${esc(NSRC(book) + X[1])}</p>` + n.map(([g, t]) => `<p><b lang="grc">${esc(g)}</b> ${itl(t)}</p>`).join('') : '') + '</div>';
       el.querySelector('.ntb').onclick = e => { e.stopPropagation(); const l = el.querySelector('.ntl'); l.hidden = !l.hidden; e.target.setAttribute('aria-expanded', !l.hidden); };
     });
   });
