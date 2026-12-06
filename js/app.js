@@ -664,7 +664,7 @@ function prepInfo(lem, i) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null, ADJS = null, curAdj = null;
-const loadAdjs = () => ADJS || (ADJS = fetch('data/adjs.json?v=a1796562028').then(r => r.json()).catch(() => ({})));
+const loadAdjs = () => ADJS || (ADJS = fetch('data/adjs.json?v=a1796571001').then(r => r.json()).catch(() => ({})));
 const GSH = { en: { m: 'm.', f: 'f.', n: 'n.', mf: 'm./f.' }, ru: { m: 'м.', f: 'ж.', n: 'ср.', mf: 'м./ж.' }, ka: { m: 'მამრ.', f: 'მდედრ.', n: 'საშ.', mf: 'მამრ./მდედრ.' } };
 // adjective paradigm: data/adjs.json = {lemma: [m, f, n (10 forms each, '|'), m/f/n status ('a' attested in the corpus, 'g' generated), two-ending]}
 function adjInfo(lem, form) {
@@ -675,10 +675,12 @@ function adjInfo(lem, form) {
     $('par').hidden = false; $('par').textContent = t().par;
   });
 }
+const INDECL = { en: 'Indeclinable.', ru: 'Не склоняется.', ka: 'არ იბრუნვის.' };
 function adjParHTML(a, form) {
+  if (a === 'indecl') return `<p class="note">${esc(INDECL[S.lang] || INDECL.en)}</p>`;
   const me = form ? plainAcc(form) : null, G = GSH[S.lang] || GSH.en;
-  const cols = a[6] ? [['mf', 0], ['n', 2]] : [['m', 0], ['f', 1], ['n', 2]];
   const F = [0, 1, 2].map(i => a[i].split('|')), St = [a[3], a[4], a[5]];
+  const cols = (a[6] ? [['mf', 0], ['n', 2]] : [['m', 0], ['f', 1], ['n', 2]]).filter(([, g]) => F[g].some(Boolean));
   const cell = (g, i) => { const w = F[g][i]; if (!w) return '<td>—</td>';
     return `<td class="${St[g][i] === 'g' ? 'rc' : ''}${w.split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${esc(w)}</td>`; };
   let h = '';
