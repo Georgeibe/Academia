@@ -664,7 +664,7 @@ function prepInfo(lem, i) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null, ADJS = null, curAdj = null;
-const loadAdjs = () => ADJS || (ADJS = fetch('data/adjs.json?v=a1796561879').then(r => r.json()).catch(() => ({})));
+const loadAdjs = () => ADJS || (ADJS = fetch('data/adjs.json?v=a1796562028').then(r => r.json()).catch(() => ({})));
 const GSH = { en: { m: 'm.', f: 'f.', n: 'n.', mf: 'm./f.' }, ru: { m: 'м.', f: 'ж.', n: 'ср.', mf: 'м./ж.' }, ka: { m: 'მამრ.', f: 'მდედრ.', n: 'საშ.', mf: 'მამრ./მდედრ.' } };
 // adjective paradigm: data/adjs.json = {lemma: [m, f, n (10 forms each, '|'), m/f/n status ('a' attested in the corpus, 'g' generated), two-ending]}
 function adjInfo(lem, form) {

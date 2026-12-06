@@ -92,7 +92,25 @@ def s_ous(lem,fem):  # χρυσοῦς, -ῆ/-ᾶ, -οῦν
     n=['οῦν','οῦ','ῷ','οῦν','οῦν','ᾶ','ῶν','οῖς','ᾶ','ᾶ']
     return {'m':[nfc(st+e) for e in m],'f':[nfc(st+e) for e in f],'n':[nfc(st+e) for e in n]}
 from manual import M as MAN
-NOGEN={'ἵλαος','κρατύς','ἐλαχύς','πλέως','ἀξιόχρεως'}
+NOGEN={'κρατύς','ἐλαχύς'}
+COMP={'κρείσσων','κρείττων','βελτίων','ἐχθίων','πλείων','πλέων','μάσσων','λωΐων','λῴων','μείζων','ἐλάσσων','ἐλάττων','θάσσων','θάττων','χείρων','ἀμείνων','καλλίων','κακίων','αἰσχίων','ἡδίων','ῥᾴων','ταχίων'}
+def comp(lem):
+    r=s3_on(lem); st=strip(lem)[:-2]
+    def alt(a,b): return a+'/'+b if a and b else a or b
+    acc_c=nfc(persistent(st+'ω',lem)) if True else None
+    pl_c=nfc(persistent(st+'ους',lem))
+    for g in 'mf':
+        r[g]=r[g][:]; r[g][3]=alt(r[g][3],acc_c); r[g][5]=alt(r[g][5],pl_c); r[g][8]=alt(r[g][8],pl_c); r[g][9]=alt(r[g][9],pl_c)
+    r['n'][5]=alt(r['n'][5],acc_c); r['n'][8]=alt(r['n'][8],acc_c); r['n'][9]=alt(r['n'][9],acc_c)
+    return r
+ATT={'ἔκπλεος':'ἔκπλεως','σύμπλεος':'σύμπλεως','κατάπλεος':'κατάπλεως','ἔμπλεος':'ἔμπλεως','πλέως':'πλέως','ἵλαος':'ἵλεως','ἀξιόχρεως':'ἀξιόχρεως'}
+def attic(lem):
+    w=ATT[lem]; st=strip(w)[:-2]
+    acc=U.normalize('NFD',w)
+    P=lambda e: nfc(w[:-2]+e)
+    m=[w,P('ω'),P('ῳ'),P('ων'),w,P('ῳ'),P('ων'),P('ῳς'),P('ως'),P('ῳ')]
+    n=[P('ων'),m[1],m[2],P('ων'),P('ων'),P('α'),m[6],m[7],P('α'),P('α')]
+    return {'m':m,'f':m[:],'n':n}
 def contract(lem,disp):
     L=strip(lem); st=L[:-3]
     two=',' in disp and disp.split(',',1)[1].strip().split(',')[0].strip() in ('ον','ουν')
@@ -106,10 +124,16 @@ def contract(lem,disp):
 def generate(lem,disp):
     if lem in MAN: return MAN[lem]
     if lem in NOGEN: return None
+    if lem in ATT:
+        try: return attic(lem)
+        except Exception: return None
+    if lem in COMP:
+        try: return comp(lem)
+        except Exception as e: return None
     L0=strip(lem)
     if (L0.endswith('όος') or L0.endswith('οος') or (L0.endswith('εος') and not L0.endswith('τεος') and lem[-4:-3] not in 'έ' and get_accent_type(lem)!=OXYTONE and disp.split(',')[0].strip()!=lem)) :
         pass
-    if (L0.endswith('οος') or L0.endswith('εος')) and (re.search(r'ο[υῦ][ςν]', disp) or lem in ('χρύσεος','χάλκεος','σιδήρεος','ἀργύρεος','πορφύρεος')):
+    if (L0.endswith('οος') or L0.endswith('εος')) and (re.search(r'ο[υῦ][ςν]', disp) or lem in ('χρύσεος','χάλκεος','σιδήρεος','ἀργύρεος','πορφύρεος','φοινίκεος','λίνεος','ἐρέεος','κεράμεος','ὀστέινος')):
         try: return contract(lem,disp)
         except Exception: return None
     if ',' not in disp and L0.endswith('ος'):
@@ -130,7 +154,7 @@ def generate(lem,disp):
         if L.endswith('ος') and len(t)>=2 and t[1] in ('σόν','ὸν') : return o2(lem,'η')
         if L.endswith('ος') and t[:1] in (['ον'],['όν']): return o2(lem,None)
         if L.endswith('ης') and t[:1] in (['ές'],['ες']): return s3_es(lem)
-        if L.endswith('ων') and t[:1]==['ον'] and not lem.endswith('ίων'): return s3_on(lem)
+        if L.endswith('ων') and t[:1] in (['ον'],['ονος'],['ον (ονος)']) or (L.endswith('ων') and '(ονος)' in disp): return s3_on(lem)
         if L.endswith('υς') and t[:2]==['εῖα','ύ']: return s3_us(lem)
         if L.endswith('ους') and t[:2] in (['ῆ','οῦν'],['ᾶ','οῦν']): return s_ous(lem,'η' if t[0]=='ῆ' else 'α')
     except Exception as e:
