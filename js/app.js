@@ -438,11 +438,14 @@ const loadWsm = () => WSM || (WSM = fetch('data/weisman.json?v=c1796545872').the
 const WSMH = { ru: 'Вейсман', en: 'Weisman (Russian)', ka: 'ვეისმანი (რუს.)' };
 const WSMN = { ru: 'распознано по скану 1899 г., возможны опечатки', en: 'OCR of the 1899 edition, typos possible', ka: '1899 წლის სკანის ამოცნობა, შესაძლოა შეცდომები' };
 function wsmHTML(v, el, H = WSMH, N = WSMN) {
+  const pics = [...v.matchAll(/⟦([\w-]+)⟧/g)].map(m => m[1]);   // Krause illustrations
+  v = v.replace(/\s*⟦[\w-]+⟧/g, '');
+  const imgs = pics.map(n => `<img class="krimg" src="data/krause_img/${esc(n)}.png" alt="" loading="lazy">`).join('');
   const lim = 260, head = `<span class="pth" title="${esc(N[S.lang] || N.en)}">${esc(H[S.lang] || H.ru)}:</span> `;
-  if (v.length <= lim + 40) { el.innerHTML = head + esc(v); return; }
+  if (v.length <= lim + 40) { el.innerHTML = head + esc(v) + imgs; return; }
   const cut = v.lastIndexOf(' ', lim);
   const draw = open => {
-    el.innerHTML = head + esc(open ? v : v.slice(0, cut) + ' …') + ` <button class="lsjm">${esc((open ? LSJL : LSJM)[S.lang] || (open ? LSJL : LSJM).en)}</button>`;
+    el.innerHTML = head + esc(open ? v : v.slice(0, cut) + ' …') + ` <button class="lsjm">${esc((open ? LSJL : LSJM)[S.lang] || (open ? LSJL : LSJM).en)}</button>` + imgs;
     el.querySelector('.lsjm').onclick = e => { e.stopPropagation(); draw(!open); };
   };
   draw(false);
@@ -454,7 +457,7 @@ function wsmInfo(lem) {
     wsmHTML(v, el); el.hidden = false; }); }
 // ---------- Krause, Homeric dictionary (Russian, pre-1918, public domain; typed text from BHTA weissman/krause DBs); data/krause.json ----------
 let KRS = null;
-const loadKrs = () => KRS || (KRS = fetch('data/krause.json?v=k1796545872').then(r => r.json()).catch(() => ({})));
+const loadKrs = () => KRS || (KRS = fetch('data/krause.json?v=k1796553479').then(r => r.json()).catch(() => ({})));
 const KRSH = { ru: 'Краузе (Гомер)', en: 'Krause, Homer (Russian)', ka: 'კრაუზე, ჰომეროსი (რუს.)' };
 const KRSN = { ru: 'словарь к Гомеру, дореволюционное издание', en: 'Homeric dictionary, pre-1918 edition', ka: 'ჰომეროსის ლექსიკონი, 1918-მდე' };
 function krsInfo(lem) {
@@ -474,7 +477,7 @@ function lsjInfo(lem) {
     if (seg.length <= 3) el.innerHTML = head + esc(v);
     else {
       const draw = open => {
-        el.innerHTML = head + esc(open ? v : seg.slice(0, 3).join('; ')) + ` <button class="lsjm">${esc((open ? LSJL : LSJM)[S.lang] || (open ? LSJL : LSJM).en)}</button>`;
+        el.innerHTML = head + esc(open ? v : seg.slice(0, 3).join('; ')) + ` <button class="lsjm">${esc((open ? LSJL : LSJM)[S.lang] || (open ? LSJL : LSJM).en)}</button>` + imgs;
         el.querySelector('.lsjm').onclick = e => { e.stopPropagation(); draw(!open); };
       };
       draw(false);

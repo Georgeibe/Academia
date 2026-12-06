@@ -19,3 +19,4 @@ The text is machine-recognised: misprints remain and are flagged as such on the 
 
 ## Krause, Homeric dictionary → data/krause.json
 Pre-1918 Russian dictionary to Homer (public domain), typed text from the BHTA Dictionary app's `krause.db`; matched to site lemmas by exact headword (or same letters and case), tags stripped, spelling modernised as above. Shown in word cards and the lexicon below Weisman.
+Illustrations referenced in Krause entries (`<img>Krause_N</img>`) are kept as `⟦Krause_N⟧` markers and served from `data/krause_img/` (images supplied by the BHTA author).
