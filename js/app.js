@@ -681,15 +681,16 @@ function adjParHTML(a, form) {
   const me = form ? plainAcc(form) : null, G = GSH[S.lang] || GSH.en;
   const F = [0, 1, 2].map(i => a[i].split('|')), St = [a[3], a[4], a[5]];
   const cols = (a[6] ? [['mf', 0], ['n', 2]] : [['m', 0], ['f', 1], ['n', 2]]).filter(([, g]) => F[g].some(Boolean));
-  const cell = (g, i) => { const w = F[g][i]; if (!w) return '<td>—</td>';
-    return `<td class="${St[g][i] === 'g' ? 'rc' : ''}${w.split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${esc(w)}</td>`; };
+  const art = (c, i) => { const m = ART.m[i], f = ART.f[i], x = c === 'mf' ? (m === f ? m : `${m}, ${f}`) : ART[c][i]; return `<span class="art">${x}</span> `; };
+  const cell = (g, i, c) => { const w = F[g][i]; if (!w) return '<td>—</td>';
+    return `<td class="${St[g][i] === 'g' ? 'rc' : ''}${w.split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${art(c, i)}${esc(w)}</td>`; };
   let h = '';
   for (const [nm, off] of [[t().sg, 0], [t().pl, 5]]) {
     if (!F.some(f => f.slice(off, off + 5).some(Boolean))) continue;
     h += `<table class="adjt"><tr><th>${esc(nm)}</th>${cols.map(([c]) => `<th>${esc(G[c])}</th>`).join('')}</tr>`;
     for (let c = 0; c < 5; c++) {
       if (!cols.some(([, g]) => F[g][off + c])) continue;
-      h += `<tr><th>${esc(t().cases[c])}</th>${cols.map(([, g]) => cell(g, off + c)).join('')}</tr>`;
+      h += `<tr><th>${esc(t().cases[c])}</th>${cols.map(([cc, g]) => cell(g, off + c, cc)).join('')}</tr>`;
     }
     h += '</table>';
   }
@@ -749,8 +750,8 @@ function verbParHTML(id) {
   if (inf || pt) {
     h += '<table class="vbt vnf">';
     if (inf) h += `<tr><th>${esc(X.inf)}</th>${td(inf)}</tr>`;
-    if (pt) h += `<tr><th>${esc(X.ptc)}</th><td class="vpt">${pt.split(',').filter(Boolean).map(w => { const g = w[0] === '*'; if (g) gen = true; const f = g ? w.slice(1) : w;
-      return `<span class="${g ? 'rc' : ''}${plainAcc(f) === me ? ' me' : ''}">${esc(f)}</span>`; }).join(', ')}</td></tr>`;
+    if (pt) h += `<tr><th>${esc(X.ptc)}</th><td class="vpt">${pt.split(',').map((w, k) => { if (!w) return ''; const g = w[0] === '*'; if (g) gen = true; const f = g ? w.slice(1) : w;
+      return `<span class="art">${['ὁ', 'ἡ', 'τὸ'][k]}</span> <span class="${g ? 'rc' : ''}${plainAcc(f) === me ? ' me' : ''}">${esc(f)}</span>`; }).filter(Boolean).join(', ')}</td></tr>`;
     h += '</table>';
   }
   if (gen) h += `<p class="note">${esc(X.note)}</p>`;
@@ -794,9 +795,9 @@ function nounInfo(lem, form) {
 }
 // article by gender: sg N G D A V, pl N G D A V (vocative with ὦ)
 const ART = {
-  m: ['ὁ', 'τοῦ', 'τῷ', 'τόν', 'ὦ', 'οἱ', 'τῶν', 'τοῖς', 'τούς', 'ὦ'],
-  f: ['ἡ', 'τῆς', 'τῇ', 'τήν', 'ὦ', 'αἱ', 'τῶν', 'ταῖς', 'τάς', 'ὦ'],
-  n: ['τό', 'τοῦ', 'τῷ', 'τό', 'ὦ', 'τά', 'τῶν', 'τοῖς', 'τά', 'ὦ'],
+  m: ['ὁ', 'τοῦ', 'τῷ', 'τὸν', 'ὦ', 'οἱ', 'τῶν', 'τοῖς', 'τοὺς', 'ὦ'],
+  f: ['ἡ', 'τῆς', 'τῇ', 'τὴν', 'ὦ', 'αἱ', 'τῶν', 'ταῖς', 'τὰς', 'ὦ'],
+  n: ['τὸ', 'τοῦ', 'τῷ', 'τὸ', 'ὦ', 'τὰ', 'τῶν', 'τοῖς', 'τὰ', 'ὦ'],
 };
 function paradigmHTML(n0, form0) {
   const { n, form } = n0 ? { n: n0, form: form0 } : curNoun; const F = n[3].split('|'), st = n[4], me = form ? plainAcc(form) : null;

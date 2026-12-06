@@ -270,3 +270,5 @@ table.vnf th{min-width:90px}
 table.vbt th{white-space:nowrap;padding-right:10px}
 #card .pd table.vbt{font-size:15px}
 #card .pd table.vbt td{padding-right:10px}
+table.vbt .art,.adjt .art{opacity:.6;font-style:normal}
+.lexnoun .adjt .art,.lexnoun table.vbt .art{opacity:1;color:var(--mute)}
