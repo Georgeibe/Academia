@@ -414,7 +414,7 @@ function show(id) {
   $('same').dataset.l = w[1];
   $('dc').hidden = true; $('pd').hidden = true; $('par').hidden = true; parOpen = false;
   if (L[2] === 'noun') nounInfo(L[0], w[0]);
-  $('gov').hidden = true; $('pt').hidden = true; chdInfo(L[0]); wsmInfo(L[0]); lsjInfo(L[0]); if (L[2] === 'verb') { govInfo(L[0]); ptcInfo(L[0], P[0]); } else if (isPrep(P[0])) prepInfo(L[0], id - 1);
+  $('gov').hidden = true; $('pt').hidden = true; chdInfo(L[0]); wsmInfo(L[0]); krsInfo(L[0]); lsjInfo(L[0]); if (L[2] === 'verb') { govInfo(L[0]); ptcInfo(L[0], P[0]); } else if (isPrep(P[0])) prepInfo(L[0], id - 1);
   degInfo(L, P[0], w[0]); idmInfo(id - 1);
   cxShow(id);
   $('card').classList.add('on');
@@ -437,8 +437,8 @@ let WSM = null;
 const loadWsm = () => WSM || (WSM = fetch('data/weisman.json?v=c1796544692').then(r => r.json()).catch(() => ({})));
 const WSMH = { ru: 'Вейсман', en: 'Weisman (Russian)', ka: 'ვეისმანი (რუს.)' };
 const WSMN = { ru: 'распознано по скану 1899 г., возможны опечатки', en: 'OCR of the 1899 edition, typos possible', ka: '1899 წლის სკანის ამოცნობა, შესაძლოა შეცდომები' };
-function wsmHTML(v, el, cls) {
-  const lim = 260, head = `<span class="pth" title="${esc(WSMN[S.lang] || WSMN.en)}">${esc(WSMH[S.lang] || WSMH.ru)}:</span> `;
+function wsmHTML(v, el, H = WSMH, N = WSMN) {
+  const lim = 260, head = `<span class="pth" title="${esc(N[S.lang] || N.en)}">${esc(H[S.lang] || H.ru)}:</span> `;
   if (v.length <= lim + 40) { el.innerHTML = head + esc(v); return; }
   const cut = v.lastIndexOf(' ', lim);
   const draw = open => {
@@ -452,6 +452,16 @@ function wsmInfo(lem) {
   loadWsm().then(W => { const v = W[lem];
     if (!v || !$('card').classList.contains('on') || $('lem').dataset.l !== lem) return;
     wsmHTML(v, el); el.hidden = false; }); }
+// ---------- Krause, Homeric dictionary (Russian, pre-1918, public domain; typed text from BHTA weissman/krause DBs); data/krause.json ----------
+let KRS = null;
+const loadKrs = () => KRS || (KRS = fetch('data/krause.json?v=k1').then(r => r.json()).catch(() => ({})));
+const KRSH = { ru: 'Краузе (Гомер)', en: 'Krause, Homer (Russian)', ka: 'კრაუზე, ჰომეროსი (რუს.)' };
+const KRSN = { ru: 'словарь к Гомеру, дореволюционное издание', en: 'Homeric dictionary, pre-1918 edition', ka: 'ჰომეროსის ლექსიკონი, 1918-მდე' };
+function krsInfo(lem) {
+  const el = $('krs'); el.hidden = true;
+  loadKrs().then(K => { const v = K[lem];
+    if (!v || !$('card').classList.contains('on') || $('lem').dataset.l !== lem) return;
+    wsmHTML(v, el, KRSH, KRSN); el.hidden = false; }); }
 // ---------- LSJ (Perseus, CC BY-SA; data/lsj.json: lemma -> condensed senses) ----------
 let LSJ = null;
 const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=c1796481430').then(r => r.json()).catch(() => ({})));
@@ -814,13 +824,14 @@ function lexEntry(X, i) {
     <h2 lang="grc">${esc(h[1] || lem)}</h2>
     <p class="lexm">${pos ? `<span class="lexpos">${esc(pos)}</span> · ` : ''}${esc(X0.times(h[6]))}</p>
     ${lexGloss(h) ? `<p class="lexg">${esc(lexGloss(h))}</p>` : ''}
-    <div id="lchd"></div><div id="lwsm" class="lexs"></div><div id="llsj"></div><div id="lnoun"></div><div id="lgov"></div><div id="lex"></div></article>`;
+    <div id="lchd"></div><div id="lwsm" class="lexs"></div><div id="lkrs" class="lexs"></div><div id="llsj"></div><div id="lnoun"></div><div id="lgov"></div><div id="lex"></div></article>`;
   if (h[2] === 'noun') loadNouns().then(N => {
     const n = N[lem]; if (!n || !$('lnoun')) return;
     $('lnoun').innerHTML = `<section class="lexgov lexnoun"><h3>${esc(t().par)}</h3><p class="lexm">${esc(declLabel(lem, n))}</p>${n[3] ? paradigmHTML(n, null) : ''}</section>`;
   });
   loadChd().then(C => { if (!C[lem] || !$('lchd')) return; $('lchd').innerHTML = `<p class="lexs"><span class="pth">${esc(CHDH[lg] || CHDH.ru)}:</span> ${esc(C[lem])}</p>`; });
   loadWsm().then(W => { if (!W[lem] || !$('lwsm')) return; wsmHTML(W[lem], $('lwsm')); });
+  loadKrs().then(K => { if (!K[lem] || !$('lkrs')) return; wsmHTML(K[lem], $('lkrs'), KRSH, KRSN); });
   loadLsj().then(L => { if (!L[lem] || !$('llsj')) return; $('llsj').innerHTML = `<p class="lexs"><span class="pth">LSJ:</span> ${esc(L[lem])}</p>`; });
   if (h[2] !== 'verb') return;
   loadGov().then(G => {

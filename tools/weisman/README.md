@@ -16,3 +16,6 @@ The text is machine-recognised: misprints remain and are flagged as such on the 
 5. `apply_fixes.py` – hand corrections checked against the scan (`fixes.json`), applied to data/weisman.json.
 6. `autofix.py data/weisman.json data/weisman.json` (before apply_fixes.py) – old-orthography misreadings (ѣ read as ф/Б/В/Ъ/ё, final ъ read as ь, Latin look-alikes); a word is changed only when the result is in the Hunspell dictionary.
 7. Entries the OCR could not supply (about 3,000 site lemmas) were added to `fixes.json` from the typed text of the same dictionary in the BHTA Dictionary app's `weissman.db` (spelling modernised the same way).
+
+## Krause, Homeric dictionary → data/krause.json
+Pre-1918 Russian dictionary to Homer (public domain), typed text from the BHTA Dictionary app's `krause.db`; matched to site lemmas by exact headword (or same letters and case), tags stripped, spelling modernised as above. Shown in word cards and the lexicon below Weisman.
