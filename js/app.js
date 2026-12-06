@@ -975,7 +975,7 @@ function notesFill() {
   if (!text || text.id !== 'anabasis') return;
   const f = `data/notes/${text.id}-${book}.json?v=c1796481430`;
   // translator's notes to the Russian translation (alternative readings): data/trnotes/<text>-<book>.json, shown in the Russian interface
-  const ft = `data/trnotes/${text.id}-${book}.json?v=t1`;
+  const ft = `data/trnotes/${text.id}-${book}.json?v=t2`;
   const getJ = u => (NOTES[u] = NOTES[u] || fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({})));
   Promise.all([getJ(f), S.lang === 'ru' ? getJ(ft) : Promise.resolve({})]).then(([N, TN]) => {
     const X = NTL[S.lang] || NTL.en;
