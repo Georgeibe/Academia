@@ -47,11 +47,13 @@ def choose(v,key,gen,pn=None,gc=('m','n'),tg=False):
     s=strip(top)
     if pn and not s.endswith(OK_END[pn]): return None,None
     return top,'a'
+from wseeds import seeds as wseeds
+WS=json.load(open('/home/claude/academia/data/weisman.json'))
 OUT={}; st=collections.Counter()
 for h in L:
     if h[2]!='verb': continue
     lem=h[0]
-    v=Verb(lem,A.get(lem,{}),VS); o=v.build(); o.pop('_err',None)
+    v=Verb(lem,A.get(lem,{}),VS,wseeds(lem,WS.get(lem,''))); o=v.build(); o.pop('_err',None)
     res={}
     dep=strip(lem).endswith('μαι')
     for g in G:

@@ -266,7 +266,7 @@ def pers(w, lem):
     except Exception: return None
 
 class Verb:
-    def __init__(self, lemma, att, verbset):
+    def __init__(self, lemma, att, verbset, seeds=None):
         self.lemma = lemma
         self.L = strip(lemma).replace('²', '').replace('¹', '')
         self.att = collections.defaultdict(collections.Counter)  # tag -> forms
@@ -278,6 +278,11 @@ class Verb:
             if nacc(f) != 1: continue
             self.att[tag][f] += c
             self.allforms.append(f)
+        self.learn = collections.defaultdict(collections.Counter)
+        for t, c in self.att.items(): self.learn[t].update(c)
+        for t, f in (seeds or []):
+            f = g2a(f)
+            self.learn[t][f] += 1; self.allforms.append(f)
         self.verbset = verbset
         self.prev = self.detect_prev()
         self.maps = []   # (a, b) augment mappings
@@ -298,7 +303,7 @@ class Verb:
     # ---- attested access ----
     def forms(self, tense=None, mood=None, voice=None, pn=None):
         r = collections.Counter()
-        for tag, c in self.att.items():
+        for tag, c in self.learn.items():
             if tense and tag[3] not in tense: continue
             if mood and tag[4] not in mood: continue
             if voice and tag[5] not in voice: continue
@@ -601,7 +606,7 @@ class Verb:
             s = strip(f)
             return s
         a1 = 0; a2 = 0
-        for tag, c in self.att.items():
+        for tag, c in self.learn.items():
             if tag[3] != 'a' or tag[5] not in 'am': continue
             for f, n in c.items():
                 s = bare(f); d = nfd(f)
@@ -611,6 +616,9 @@ class Verb:
                     elif s.endswith('ασθαι') or (s.endswith('αι') and not s.endswith('ηναι')): a1 += n
                 elif tag[4] == 'i':
                     if (tag[1] + tag[2]) in ('1s',) and s.endswith('α'): a1 += n
+                    if (tag[1] + tag[2]) == '1s' and s.endswith('ον'): a2 += n
+                    if (tag[1] + tag[2]) == '1s' and s.endswith('αμην'): a1 += n
+                    if (tag[1] + tag[2]) == '1s' and s.endswith('ομην'): a2 += n
                     if (tag[1] + tag[2]) == '3p' and s.endswith('αν'): a1 += n
                     if (tag[1] + tag[2]) == '3s' and s.endswith('ατο'): a1 += n
                     if (tag[1] + tag[2]) == '3s' and s.endswith('ετο'): a2 += n

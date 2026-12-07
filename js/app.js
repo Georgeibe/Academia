@@ -711,7 +711,7 @@ function adjParHTML(a, form) {
 // finite groups hold 6 forms (1–3 sg, 1–3 pl) joined by '|', participles m,f,n joined by ','; '*' marks a form not found in the corpus (generated)
 const VBK = {}, VST = {};
 const vbHash = s => { let x = 5381; for (const c of s) x = (x * 33 + c.codePointAt(0)) >>> 0; return x % 64; };
-const loadVerb = lem => { const k = vbHash(lem); return (VBK[k] = VBK[k] || fetch(`data/verbs/${k}.json?v=v1`).then(r => r.json()).catch(() => ({}))).then(B => B[lem]); };
+const loadVerb = lem => { const k = vbHash(lem); return (VBK[k] = VBK[k] || fetch(`data/verbs/${k}.json?v=v2`).then(r => r.json()).catch(() => ({}))).then(B => B[lem]); };
 const VPL = {
   en: { t: { p: 'Present', i: 'Imperfect', f: 'Future', a: 'Aorist', r: 'Perfect', l: 'Pluperfect' }, v: { a: 'Active', m: 'Middle', p: 'Passive', mp: 'Middle/Passive' },
         m: { i: 'Ind.', s: 'Subj.', o: 'Opt.', m: 'Imp.' }, pn: ['1 sg.', '2 sg.', '3 sg.', '1 pl.', '2 pl.', '3 pl.'], inf: 'Infinitive', ptc: 'Participle',
