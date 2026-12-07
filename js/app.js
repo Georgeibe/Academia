@@ -409,10 +409,15 @@ const glossLang = () => S.tr !== 'none' && D && D.tr && D.tr[S.tr] && Object.key
 const gloss = l => { const g = glossLang(); return g === 'ru' ? (l[4] || l[3]) : g === 'ka' ? (l[6] || l[3]) : l[3]; };
 
 // ---------- word card ----------
-function show(id) {
+// How many times this word was looked up, kept in this browser like the bookmarks.
+let VIEWS = {};
+try { VIEWS = JSON.parse(localStorage.getItem('anagnosis_views') || '{}'); } catch (e) {}
+const SEEN = { en: n => `you looked it up ${n}×`, ru: n => `вы смотрели ${n}×`, ka: n => `თქვენ ნახეთ ${n}-ჯერ` };
+function show(id, count = true) {
   const w = D.W[id - 1], L = D.L[w[1]], P = D.P[w[2]];
   $('lem').textContent = L[1]; $('lem').dataset.l = L[0];
-  $('cnt').textContent = t().times(L[5]);
+  if (count) { VIEWS[L[0]] = (VIEWS[L[0]] || 0) + 1; try { localStorage.setItem('anagnosis_views', JSON.stringify(VIEWS)); } catch (e) {} }
+  $('cnt').innerHTML = `${esc(t().times(L[5]))}<span class="seen">${esc((SEEN[S.lang] || SEEN.en)(VIEWS[L[0]] || 0))}</span>`;
   $('gl').textContent = gloss(L);
   $('ps').textContent = S.lang === 'ru' ? P[1] : S.lang === 'ka' ? (P[2] || P[0]) : P[0];
   $('same').textContent = sameLem === w[1] ? t().unsame : t().same;
@@ -1053,7 +1058,7 @@ $('par').addEventListener('click', () => {
 });
 $('same').addEventListener('click', e => {
   const l = +e.target.dataset.l; sameLem = sameLem === l ? null : l;
-  const id = sel ? +sel.dataset.i : null; renderText(); if (id) show(id);
+  const id = sel ? +sel.dataset.i : null; renderText(); if (id) show(id, false);
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') hide();
