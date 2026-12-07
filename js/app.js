@@ -108,8 +108,12 @@ const STY = ['bi', 'it', 'dot', 'dash', 'wavy', 'dbl', 'over', 'box', 'strike'];
 const TENSES = ['P', 'I', 'F', 'A', 'X', 'Y'];
 
 // ---------- state ----------
-const S = { lang: 'en', tr: 'none', on: { P: 1, I: 1, F: 1, A: 1, X: 1, Y: 1 }, vocab: false, last: {}, ptc: 'bi', inf: 'dot', fs: 1, bm: null, bms: null };
+const S = { lang: 'en', tr: 'none', dict: { chd: 1, wsm: 1, krs: 1, lsj: 1 }, on: { P: 1, I: 1, F: 1, A: 1, X: 1, Y: 1 }, vocab: false, last: {}, ptc: 'bi', inf: 'dot', fs: 1, bm: null, bms: null };
 try { Object.assign(S, JSON.parse(localStorage.getItem('anagnosis') || '{}')); } catch (e) {}
+S.dict = Object.assign({ chd: 1, wsm: 1, krs: 1, lsj: 1 }, S.dict || {});
+const DICTS = [['chd', { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' }], ['wsm', { ru: 'Вейсман', en: 'Weisman (Russian)', ka: 'ვეისმანი (რუს.)' }],
+  ['krs', { ru: 'Краузе (Гомер)', en: 'Krause, Homer (Russian)', ka: 'კრაუზე, ჰომეროსი (რუს.)' }], ['lsj', { ru: 'LSJ (англ.)', en: 'LSJ (English)', ka: 'LSJ (ინგლ.)' }]];
+const DICTL = { ru: 'Словари', en: 'Dictionaries', ka: 'ლექსიკონები' };
 const save = () => { try { localStorage.setItem('anagnosis', JSON.stringify(S)); } catch (e) {} };
 const cache = {};
 let D = null, text = null, book = null, page = null, sel = null, sameLem = null;
@@ -197,6 +201,7 @@ async function reader(id, b, pg) {
           <select id="tr" ${x.study ? 'hidden' : ''}><option value="none">${esc(t().none)}</option><option value="en" ${hasEn ? '' : 'disabled'}>${esc(t().en)}</option>
             <option value="ru" ${hasRu ? '' : 'disabled'}>${esc(hasRu ? (x.ruLabel ? x.ruLabel[S.lang] : t().ru) : t().ru_soon)}</option>${hasKa ? `<option value="ka">${esc(x.kaLabel ? x.kaLabel[S.lang] : t().ka)}</option>` : ''}</select>
           <button class="btn" id="vb" aria-pressed="${S.vocab}">${esc(t().vocab)}</button>
+          <span class="gearw dictw"><button class="btn" id="dictb" aria-expanded="false">${esc(DICTL[S.lang] || DICTL.en)}</button><div class="marks dicts" id="dicts" hidden>${DICTS.map(([k, n]) => `<label class="dck"><input type="checkbox" data-dict="${k}" ${S.dict[k] ? 'checked' : ''}> ${esc(n[S.lang] || n.en)}</label>`).join('')}</div></span>
         </div>
       </div>
     </div></div>
@@ -447,7 +452,7 @@ let CHD = null;
 const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1796481430').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
-  $('chd').hidden = true;
+  $('chd').hidden = true; if (!S.dict.chd) return;
   loadChd().then(C => { const v = C[lem];
     if (!v || !$('card').classList.contains('on') || $('lem').dataset.l !== lem) return;
     dictDraw($('chd'), `<span class="pth">${esc(CHDH[S.lang] || CHDH.ru)}:</span> `, v);
@@ -465,7 +470,7 @@ function wsmHTML(v, el, H = WSMH, N = WSMN) {
   dictDraw(el, head, v, imgs);
 }
 function wsmInfo(lem) {
-  const el = $('wsm'); el.hidden = true;
+  const el = $('wsm'); el.hidden = true; if (!S.dict.wsm) return;
   loadWsm().then(W => { const v = W[lem];
     if (!v || !$('card').classList.contains('on') || $('lem').dataset.l !== lem) return;
     wsmHTML(v, el); el.hidden = false; }); }
@@ -475,7 +480,7 @@ const loadKrs = () => KRS || (KRS = fetch('data/krause.json?v=k1796553479').then
 const KRSH = { ru: 'Краузе (Гомер)', en: 'Krause, Homer (Russian)', ka: 'კრაუზე, ჰომეროსი (რუს.)' };
 const KRSN = { ru: 'словарь к Гомеру, дореволюционное издание', en: 'Homeric dictionary, pre-1918 edition', ka: 'ჰომეროსის ლექსიკონი, 1918-მდე' };
 function krsInfo(lem) {
-  const el = $('krs'); el.hidden = true;
+  const el = $('krs'); el.hidden = true; if (!S.dict.krs) return;
   loadKrs().then(K => { const v = K[lem];
     if (!v || !$('card').classList.contains('on') || $('lem').dataset.l !== lem) return;
     wsmHTML(v, el, KRSH, KRSN); el.hidden = false; }); }
@@ -484,7 +489,7 @@ let LSJ = null;
 const loadLsj = () => LSJ || (LSJ = fetch('data/lsj.json?v=c1796545872').then(r => r.json()).catch(() => ({})));
 const LSJM = { en: 'more…', ru: 'ещё…', ka: 'მეტი…' }, LSJL = { en: 'less', ru: 'свернуть', ka: 'აკეცვა' };
 function lsjInfo(lem) {
-  const el = $('lsj'); el.hidden = true;
+  const el = $('lsj'); el.hidden = true; if (!S.dict.lsj) return;
   loadLsj().then(D => { const v = D[lem];
     if (!v || !$('card').classList.contains('on') || $('lem').dataset.l !== lem) return;
     dictDraw(el, `<span class="pth">LSJ:</span> `, v);
@@ -1013,6 +1018,8 @@ $('app').addEventListener('click', e => {
     if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - top);
     return;
   }
+  if (e.target.id === 'dictb') { const m = $('dicts'); m.hidden = !m.hidden; e.target.setAttribute('aria-expanded', !m.hidden); return; }
+  if ($('dicts') && !$('dicts').hidden && !e.target.closest('.dictw')) { $('dicts').hidden = true; $('dictb').setAttribute('aria-expanded', 'false'); }
   if (e.target.id === 'gear') { const m = $('marks'); m.hidden = !m.hidden; e.target.setAttribute('aria-expanded', !m.hidden); return; }
   if ($('marks') && !$('marks').hidden && !e.target.closest('.gearw')) { $('marks').hidden = true; $('gear').setAttribute('aria-expanded', 'false'); }
   const bb = e.target.closest('.books button');
@@ -1027,7 +1034,9 @@ $('app').addEventListener('click', e => {
   else if ($('card').classList.contains('on') && !e.target.closest('button,a,input,select,textarea,label,.cmp')
            && !(window.getSelection && String(window.getSelection()))) hide();
 });
-$('app').addEventListener('change', e => { if (e.target.id === 'tr') { S.tr = e.target.value; save(); hide(); renderText(); }
+$('app').addEventListener('change', e => { if (e.target.dataset && e.target.dataset.dict) { S.dict[e.target.dataset.dict] = e.target.checked ? 1 : 0; save();
+    const L = $('lem') && $('lem').dataset.l; if (L && $('card').classList.contains('on')) ({ chd: chdInfo, wsm: wsmInfo, krs: krsInfo, lsj: lsjInfo })[e.target.dataset.dict](L); return; }
+  if (e.target.id === 'tr') { S.tr = e.target.value; save(); hide(); renderText(); }
   if (e.target.id === 'mptc' || e.target.id === 'minf') { const k = e.target.id.slice(1); $('text').classList.remove(k + '-' + S[k]); S[k] = e.target.value; save(); $('text').classList.add(k + '-' + S[k]); } });
 $('app').addEventListener('keydown', e => { if (e.key === 'Enter') { const w = e.target.closest('.w'); if (w) show(+w.dataset.i); } });
 $('close').addEventListener('click', hide);

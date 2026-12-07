@@ -272,3 +272,6 @@ table.vbt th{white-space:nowrap;padding-right:10px}
 #card .pd table.vbt td{padding-right:10px}
 table.vbt .art,.adjt .art{opacity:.6;font-style:normal}
 .lexnoun .adjt .art,.lexnoun table.vbt .art{opacity:1;color:var(--mute)}
+.dicts{min-width:210px;gap:8px}
+.dicts .dck{display:flex;align-items:center;gap:8px;font-size:15px;color:inherit;cursor:pointer}
+.dicts .dck input{width:18px;height:18px}
