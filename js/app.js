@@ -423,6 +423,25 @@ function show(id) {
   sel = document.querySelector(`[data-i="${id}"]`);
   if (sel) sel.classList.add('sel');
 }
+// dictionary entries in the word card: first two meanings, the rest behind "more…"
+function dictCut(v) {
+  let cut = v.length;
+  const m = v.search(/\s3[.)]\s/);
+  if (m > 0) cut = m;
+  else if (/\s2[.)]\s/.test(v)) cut = v.length;
+  else { const seg = v.split('; '); if (seg.length > 2) cut = seg.slice(0, 2).join('; ').length; }
+  if (cut > 220) { const sp = v.lastIndexOf(' ', 220); cut = sp > 80 ? sp : 220; }
+  return cut >= v.length - 15 ? v.length : cut;
+}
+function dictDraw(el, head, v, imgs = '') {
+  const cut = dictCut(v);
+  if (cut >= v.length) { el.innerHTML = head + esc(v) + imgs; return; }
+  const draw = open => {
+    el.innerHTML = head + esc(open ? v : v.slice(0, cut).replace(/[;,:\s]+$/, '') + ' …') + ` <button class="lsjm">${esc((open ? LSJL : LSJM)[S.lang] || (open ? LSJL : LSJM).en)}</button>` + (open ? imgs : '');
+    el.querySelector('.lsjm').onclick = e => { e.stopPropagation(); draw(!open); };
+  };
+  draw(false);
+}
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
 const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1796481430').then(r => r.json()).catch(() => ({})));
@@ -431,7 +450,7 @@ function chdInfo(lem) {
   $('chd').hidden = true;
   loadChd().then(C => { const v = C[lem];
     if (!v || !$('card').classList.contains('on') || $('lem').dataset.l !== lem) return;
-    $('chd').innerHTML = `<span class="pth">${esc(CHDH[S.lang] || CHDH.ru)}:</span> ${esc(v)}`;
+    dictDraw($('chd'), `<span class="pth">${esc(CHDH[S.lang] || CHDH.ru)}:</span> `, v);
     $('chd').hidden = false; }); }
 // ---------- A. D. Weisman, Greek-Russian dictionary (1899, public domain), OCR of the scan; data/weisman.json: lemma -> entry ----------
 let WSM = null;
@@ -442,14 +461,8 @@ function wsmHTML(v, el, H = WSMH, N = WSMN) {
   const pics = [...v.matchAll(/⟦([\w-]+)⟧/g)].map(m => m[1]);   // Krause illustrations
   v = v.replace(/\s*⟦[\w-]+⟧/g, '');
   const imgs = pics.map(n => `<img class="krimg" src="data/krause_img/${esc(n)}.png" alt="" loading="lazy">`).join('');
-  const lim = 260, head = `<span class="pth" title="${esc(N[S.lang] || N.en)}">${esc(H[S.lang] || H.ru)}:</span> `;
-  if (v.length <= lim + 40) { el.innerHTML = head + esc(v) + imgs; return; }
-  const cut = v.lastIndexOf(' ', lim);
-  const draw = open => {
-    el.innerHTML = head + esc(open ? v : v.slice(0, cut) + ' …') + ` <button class="lsjm">${esc((open ? LSJL : LSJM)[S.lang] || (open ? LSJL : LSJM).en)}</button>` + imgs;
-    el.querySelector('.lsjm').onclick = e => { e.stopPropagation(); draw(!open); };
-  };
-  draw(false);
+  const head = `<span class="pth" title="${esc(N[S.lang] || N.en)}">${esc(H[S.lang] || H.ru)}:</span> `;
+  dictDraw(el, head, v, imgs);
 }
 function wsmInfo(lem) {
   const el = $('wsm'); el.hidden = true;
@@ -474,15 +487,7 @@ function lsjInfo(lem) {
   const el = $('lsj'); el.hidden = true;
   loadLsj().then(D => { const v = D[lem];
     if (!v || !$('card').classList.contains('on') || $('lem').dataset.l !== lem) return;
-    const seg = v.split('; '), head = `<span class="pth">LSJ:</span> `;
-    if (seg.length <= 3) el.innerHTML = head + esc(v);
-    else {
-      const draw = open => {
-        el.innerHTML = head + esc(open ? v : seg.slice(0, 3).join('; ')) + ` <button class="lsjm">${esc((open ? LSJL : LSJM)[S.lang] || (open ? LSJL : LSJM).en)}</button>` + imgs;
-        el.querySelector('.lsjm').onclick = e => { e.stopPropagation(); draw(!open); };
-      };
-      draw(false);
-    }
+    dictDraw(el, `<span class="pth">LSJ:</span> `, v);
     el.hidden = false; }); }
 // ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
 let IDM = null;
