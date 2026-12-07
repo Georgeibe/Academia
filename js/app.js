@@ -715,13 +715,13 @@ const loadVerb = lem => { const k = vbHash(lem); return (VBK[k] = VBK[k] || fetc
 const VPL = {
   en: { t: { p: 'Present', i: 'Imperfect', f: 'Future', a: 'Aorist', r: 'Perfect', l: 'Pluperfect' }, v: { a: 'Active', m: 'Middle', p: 'Passive', mp: 'Middle/Passive' },
         m: { i: 'Ind.', s: 'Subj.', o: 'Opt.', m: 'Imp.' }, pn: ['1 sg.', '2 sg.', '3 sg.', '1 pl.', '2 pl.', '3 pl.'], inf: 'Infinitive', ptc: 'Participle',
-        note: 'Grey forms are not found in the corpus (Attic prose: Thucydides, Lysias, Isocrates, Plato, Xenophon, Demosthenes) and are generated from the attested stems. The dual is not shown.', h: 'Conjugation' },
+        note: 'Grey forms are not found in the corpus (Attic prose: Thucydides, Lysias, Isocrates, Plato, Xenophon, Demosthenes) and are generated from the attested stems or from the principal parts in Weisman’s dictionary. The dual is not shown.', h: 'Conjugation' },
   ru: { t: { p: 'Настоящее', i: 'Имперфект', f: 'Будущее', a: 'Аорист', r: 'Перфект', l: 'Плюсквамперфект' }, v: { a: 'Действ.', m: 'Средний', p: 'Страдат.', mp: 'Средне-страд.' },
         m: { i: 'Изъяв.', s: 'Сосл.', o: 'Желат.', m: 'Повел.' }, pn: ['1 ед.', '2 ед.', '3 ед.', '1 мн.', '2 мн.', '3 мн.'], inf: 'Инфинитив', ptc: 'Причастие',
-        note: 'Серым — формы, которых нет в корпусе (аттическая проза: Фукидид, Лисий, Исократ, Платон, Ксенофонт, Демосфен); они образованы от засвидетельствованных основ. Двойственное число не показано.', h: 'Спряжение' },
+        note: 'Серым — формы, которых нет в корпусе (аттическая проза: Фукидид, Лисий, Исократ, Платон, Ксенофонт, Демосфен); они образованы от засвидетельствованных основ или от основных форм, приведённых у Вейсмана. Двойственное число не показано.', h: 'Спряжение' },
   ka: { t: { p: 'აწმყო', i: 'იმპერფექტი', f: 'მყოფადი', a: 'აორისტი', r: 'პერფექტი', l: 'პლუსკვამპერფექტი' }, v: { a: 'მოქმ.', m: 'საშუალი', p: 'ვნებ.', mp: 'საშუალ-ვნებ.' },
         m: { i: 'თხრობ.', s: 'კავშ.', o: 'ნატვრ.', m: 'ბრძან.' }, pn: ['1 მხ.', '2 მხ.', '3 მხ.', '1 მრ.', '2 მრ.', '3 მრ.'], inf: 'ინფინიტივი', ptc: 'მიმღეობა',
-        note: 'ნაცრისფრად — კორპუსში დაუდასტურებელი ფორმები, ნაწარმოები დადასტურებული ფუძეებიდან. ორობითი რიცხვი არ არის ნაჩვენები.', h: 'უღლება' } };
+        note: 'ნაცრისფრად — კორპუსში დაუდასტურებელი ფორმები, ნაწარმოები დადასტურებული ფუძეებიდან ან ვეისმანის ლექსიკონის ძირითადი ფორმებიდან. ორობითი რიცხვი არ არის ნაჩვენები.', h: 'უღლება' } };
 const VTENSE = 'pifarl';
 function vbTenses(V) { return [...VTENSE].filter(t => Object.keys(V).some(k => k[0] === t)); }
 function vbVoices(V, t) { return [...'amp'].filter(v => Object.keys(V).some(k => k[0] === t && k[2] === v)); }
