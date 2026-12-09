@@ -276,3 +276,9 @@ table.vbt .art,.adjt .art{opacity:.6;font-style:normal}
 .dicts .dck{display:flex;align-items:center;gap:8px;font-size:15px;color:inherit;cursor:pointer}
 .dicts .dck input{width:18px;height:18px}
 #card .cnt .seen{display:block;text-align:right;color:#e8c46a;opacity:1;font-weight:600}
+
+.gref{color:inherit;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
+#gram{position:fixed;inset:3vh 3vw;max-width:860px;margin:auto;z-index:2000;background:#fffdf8;color:#222;border:1px solid #b08a4a;border-radius:10px;box-shadow:0 8px 40px #0006;display:flex;flex-direction:column;overflow:hidden}
+#gram .gh{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid #ddd;font-size:14px}
+#gram .gh span{flex:1}#gram .gh button{background:none;border:1px solid #ccc;border-radius:6px;font-size:16px;min-width:34px;padding:2px 8px;cursor:pointer;color:inherit}
+#gram .gb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}#gram .gb img{display:block;width:100%;height:auto;aspect-ratio:706/1131}
