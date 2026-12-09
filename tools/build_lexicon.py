@@ -21,7 +21,7 @@ TEXTS += [(f'anabasis-{b}', 'anabasis', b, 'Anab.', True) for b in range(1, 8)]
 TEXTS += [(f'cyropaedia-{b}', 'cyropaedia', b, 'Cyr.', True) for b in range(1, 9)]
 TEXTS += [(f'memorabilia-{b}', 'memorabilia', b, 'Mem.', True) for b in range(1, 5)]
 TEXTS += [(f'cherny-{b}', 'cherny', b, 'Cherny ' + 'I' * b, False) for b in range(1, 4)]
-TEXTS += [('kuehner', 'kuehner', None, 'Kühner', False), ('white', 'white', None, 'White', False)]
+TEXTS += [('kuehner', 'kuehner', None, 'Kühner', False), ('white', 'white', None, 'White', False), ('rouse', 'rouse', None, 'Rouse', False)]
 
 MAX_EX = 8          # examples per verb
 CROP = 75           # characters kept on each side of the form when the sentence is long

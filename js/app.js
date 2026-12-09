@@ -26,6 +26,9 @@ const TEXTS = [
   { id: 'kuehner', study: true, file: 'data/kuehner.json', gr: 'Ἐκλογαὶ Ἑλληνικαί', title: { en: 'A New Greek Delectus', ru: 'Новый греческий делектус', ka: 'ახალი ბერძნული დელექტუსი' },
     author: { en: 'R. Kühner', ru: 'Р. Кюнер', ka: 'რ. კიუნერი' }, unit: { en: 'Exercise', ru: 'Упражнение', ka: 'სავარჯიშო' },
     note: { en: 'Greek sentences for translation, 74 exercises (transl. A. Allen, London 1839). No translation; automatic parsing.', ru: 'Греческие предложения для перевода, 74 упражнения (пер. А. Аллена, Лондон 1839). Без перевода; разбор автоматический.', ka: 'ბერძნული წინადადებები სათარგმნად, 74 სავარჯიშო (ა. ალენის თარგმ., ლონდონი 1839). თარგმანის გარეშე; ავტომატური ანალიზი.' } },
+  { id: 'rouse', study: true, file: 'data/rouse.json', gr: 'Παιδίον Ἑλληνικόν', title: { en: 'A Greek Boy at Home', ru: 'Греческий мальчик дома', ka: 'ბერძენი ბიჭი შინ' },
+    author: { en: 'W. H. D. Rouse', ru: 'У. Х. Д. Рауз', ka: 'უ. ჰ. დ. რაუზი' }, unit: { en: 'Chapter', ru: 'Глава', ka: 'თავი' },
+    note: { en: 'A story written in Greek for beginners (London 1909): the life of Thrasymachus, a boy in Attica. Text: transcription by the Greek Learner Texts Project (CC BY-SA 4.0). No translation; automatic parsing.', ru: 'Рассказ на греческом для начинающих (Лондон, 1909): жизнь Фрасимаха, мальчика из Аттики. Текст: расшифровка проекта Greek Learner Texts (CC BY-SA 4.0). Без перевода; разбор автоматический.', ka: 'ბერძნულად დაწერილი მოთხრობა დამწყებთათვის (ლონდონი, 1909): ატიკელი ბიჭის, თრასიმაქოსის ცხოვრება. ტექსტი: Greek Learner Texts-ის პროექტის გადანაწერი (CC BY-SA 4.0). თარგმანის გარეშე; ავტომატური ანალიზი.' } },
   { id: 'white', study: true, file: 'data/white.json', gr: 'Πρῶτον βιβλίον Ἑλληνικόν', title: { en: 'First Greek Book', ru: 'Первая греческая книга', ka: 'პირველი ბერძნული წიგნი' },
     author: { en: 'J. W. White', ru: 'Дж. У. Уайт', ka: 'ჯ. უ. უაითი' }, unit: { en: 'Lesson', ru: 'Урок', ka: 'გაკვეთილი' },
     note: { en: 'Greek exercises and Anabasis reading lessons, lessons 3–80 (Boston 1896). No translation; automatic parsing.', ru: 'Греческие упражнения и чтения из «Анабасиса», уроки 3–80 (Бостон, 1896). Без перевода; разбор автоматический.', ka: 'ბერძნული სავარჯიშოები და საკითხავი «ანაბასისიდან», გაკვეთილები 3–80 (ბოსტონი, 1896). თარგმანის გარეშე; ავტომატური ანალიზი.' } },
@@ -177,7 +180,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=c1796849360')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=c1796851725')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -454,7 +457,7 @@ function dictDraw(el, head, v, imgs = '') {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1796849360').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1796851725').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true; if (!S.dict.chd) return;
@@ -501,7 +504,7 @@ function lsjInfo(lem) {
     el.hidden = false; }); }
 // ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
 let IDM = null;
-const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1796849360').then(r => r.json()).catch(() => ({})));
+const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1796851725').then(r => r.json()).catch(() => ({})));
 const IDMH = { ru: 'Устойчивое выражение', en: 'Fixed expression', ka: 'მყარი გამოთქმა' };
 function idmMark(ks) {
   document.querySelectorAll('.id-m').forEach(e => e.classList.remove('id-m'));
@@ -610,7 +613,7 @@ function degInfo(L, p, form) {
 }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1796849360').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1796851725').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -627,7 +630,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1796849360').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1796851725').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -648,7 +651,7 @@ function govInfo(lem) {
 }
 // ---------- prepositions: case taken in this place + meanings (data/preps.json: lemma -> {g|d|a: [ru, en, ka]}) ----------
 let PREPS = null;
-const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1796849360').then(r => r.json()).catch(() => ({})));
+const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1796851725').then(r => r.json()).catch(() => ({})));
 const PREPH = { ru: 'здесь', en: 'here', ka: 'აქ' };
 const PRENC = { ru: 'падеж в этом месте не установлен', en: 'the case is not determinable here', ka: 'ბრუნვა ამ ადგილას დაუდგენელია' };
 // the block follows the word's function in this place (token parse), not the dictionary part of speech;
@@ -787,7 +790,7 @@ document.addEventListener('click', e => {
   if (b.dataset.vv) S0.v = b.dataset.vv;
   const box = id === 'pd' ? $('pd') : $('lvb'); if (box) box.innerHTML = verbParHTML(id);
 });
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1796849360').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1796851725').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 // declension label: "II declension", "II declension (Attic)" for the νεώς type, "(like X)" / "(stem in -X-)", gender
 function declLabel(lem, n) {
@@ -849,8 +852,8 @@ const LEXPOS = {
         numeral: 'რიცხვითი', interjection: 'შორისდებული', article: 'არტიკლი', 'definite article': 'არტიკლი' } };
 let LEX = null, LEXEX = null;
 let CHDX = null;
-const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1796849360').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
-const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1796849360').then(r => r.json()).catch(() => ({})));
+const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1796851725').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
+const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1796851725').then(r => r.json()).catch(() => ({})));
 const lexPlain = s => s.normalize('NFD').replace(/[̀-ͯ͂-ͅ]/g, '').toLowerCase().replace(/[ςϲ]/g, 'σ');
 const LEXLAB = { ru: { Cherny: 'Черный', Kühner: 'Кюнер', White: 'Уайт' }, ka: { Cherny: 'ჩერნი', Kühner: 'კიუნერი', White: 'უაითი' } };
 const lexLab = s => s.replace(/^(Cherny|Kühner|White)\b/, m => (LEXLAB[S.lang] || {})[m] || m);
