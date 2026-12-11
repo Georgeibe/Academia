@@ -292,3 +292,23 @@ table.vbt .art,.adjt .art{opacity:.6;font-style:normal}
 .pd .cjt .pr,.lexverb .cjt .pr{font:11px system-ui,sans-serif;opacity:.5;display:inline-block;min-width:3.2em}
 .pd .cjt .rc,.lexverb .cjt .rc{opacity:.5;font-style:italic}
 .pd .cjt .me,.lexverb .cjt .me{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em;font-weight:700}
+/* syntax handouts */
+.syn h1{font:700 30px/1.2 "Gentium Book Plus",serif;margin:8px 0 2px}
+.syn .sub{font:italic 20px "Gentium Book Plus",serif;opacity:.8;margin:0 0 14px}
+.syn .sbox{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:12px 0}
+.syn .sbox h2{font:600 13px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin:0 0 6px}
+.syn .sbox p,.syn .sbox li{margin:.3em 0}
+.syn .sbox table{border-collapse:collapse;font-size:15px}
+.syn .sbox td,.syn .sbox th{padding:4px 12px 4px 0;text-align:left;vertical-align:top}
+.syn .exh{font:700 22px "Gentium Book Plus",serif;margin:24px 0 4px}
+.syn .note{font-size:14px;opacity:.75}
+.syn ol.exs{padding-left:1.7em}
+.syn .ex{margin:0 0 18px}
+.syn .ex .g{font:21px/1.5 "Gentium Book Plus",serif}
+.syn mark{background:var(--hi);color:inherit;padding:0 2px;border-radius:3px}
+.syn .ref{font-size:14px;margin:2px 0;color:var(--mute)} .syn .ref a{color:var(--link)}
+.syn .rel{background:color-mix(in srgb,currentColor 12%,transparent);border-radius:6px;padding:1px 7px;font-size:13px}
+.syn details summary{cursor:pointer;opacity:.8;font-size:14px;margin-top:3px}
+.syn .pp{margin:6px 0 4px;padding-left:1.1em;font-size:15px}
+.syn .lit{font-size:15px;opacity:.75;margin:4px 0}
+.syn .trn{margin:4px 0;font-size:17px}

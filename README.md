@@ -138,3 +138,7 @@ Goodwin & White stop at Book IV. For Books V–VII the notes come from J. R. Boi
 
 ### Token-level corrections
 `tools/token_fixes.tsv` fixes the lemma or parse of single words the tagger got wrong (e.g. Kühner's -ῃ forms that are 2nd sg. middle/passive indicative, ἐχρίοντο from χρίω). `apply_glosses.py` also makes an ambiguous article (τῶν, τοῦ, τῷ, τοῖς) take the gender of the noun right after it when no other noun of the article's gender follows, and applies text-specific glosses from `tools/gloss_by_text.json` (Κῦρος = Cyrus the Great in the Cyropaedia).
+
+## Syntax handouts
+
+`data/handouts/<id>.json` (index: `data/handouts/index.json`), shown at `#syntax` in the study shelf. Each handout: a short theory in English, Russian and Georgian (checked against Goodwin's *Greek Grammar* (1879), Yanzina's *Учебник древнегреческого языка* and *Древнегреческий язык. Начальный курс* II–III, with references in the "See also" block) and 20 real examples from Xenophon, Plato, Lysias, Thucydides, Demosthenes, Isocrates and Herodotus, taken verbatim from the GLAUx treebank (`tools/handouts_gx.py` searches it), with analysis and translations made for this site. `tools/handouts_build.py SRC` copies reviewed handout files into `data/handouts/` and writes the index.
