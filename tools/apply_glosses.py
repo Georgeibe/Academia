@@ -311,24 +311,24 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
 # ---------- single-token corrections (tools/token_fixes.tsv) ----------
 _TN = dict(present='P', imperfect='I', future='F', aorist='A', perfect='X', pluperfect='Y')
 _MD = dict(indicative='I', subjunctive='S', optative='O', imperative='D', infinitive='N', participle='P')
-_RT = dict(present='настоящее время', imperfect='имперфект', future='будущее время', aorist='аорист', perfect='перфект', pluperfect='плюсквамперфект')
+_RT = {'future perfect': 'будущее совершенное'}; _RT.update(present='настоящее время', imperfect='имперфект', future='будущее время', aorist='аорист', perfect='перфект', pluperfect='плюсквамперфект')
 _RV = {'active': 'действительный залог', 'middle': 'средний залог', 'passive': 'страдательный залог', 'middle/passive': 'средне-страдательный залог'}
 _RVG = dict(active='действ. залога', middle='сред. залога', passive='страд. залога')
-_RTG = dict(present='настоящего времени', imperfect='имперфекта', future='будущего времени', aorist='аориста', perfect='перфекта', pluperfect='плюсквамперфекта')
+_RTG = {'future perfect': 'будущего совершенного'}; _RTG.update(present='настоящего времени', imperfect='имперфекта', future='будущего времени', aorist='аориста', perfect='перфекта', pluperfect='плюсквамперфекта')
 _RM = dict(indicative='изъявительное наклонение', subjunctive='сослагательное наклонение (конъюнктив)', optative='желательное наклонение (оптатив)', imperative='повелительное наклонение')
 _RN = {'singular': 'ед. ч.', 'plural': 'мн. ч.', 'dual': 'двойственное число (dualis)', 'dual (dualis)': 'двойственное число (dualis)'}
 def _ru_verb(en):
     if en.startswith('crasis of '):
         x, y = en[len('crasis of '):].split(' · ', 1)
         return 'красис: ' + x + ' · ' + (_PRU.get(y) or _ru_verb(y))
-    m = re.match(r'verb: (\w+) (active|middle/passive|middle|passive) (indicative|subjunctive|optative|imperative), (\d)\w\w person (singular|plural|dual \(dualis\)|dual)$', en)
+    m = re.match(r'verb: (future perfect|\w+) (active|middle/passive|middle|passive) (indicative|subjunctive|optative|imperative), (\d)\w\w person (singular|plural|dual \(dualis\)|dual)$', en)
     if m:
         t, v, md, per, n = m.groups()
         return f'глагол: {_RT[t]}, {_RV[v]}, {_RM[md]}, {per}-е лицо {_RN[n]}'
-    m = re.match(r'verb: (\w+) (active|middle|passive) infinitive$', en)
+    m = re.match(r'verb: (future perfect|\w+) (active|middle|passive) infinitive$', en)
     if m:
         return f'глагол: инфинитив {_RTG[m.group(1)]} {_RVG[m.group(2)]}'
-    m = re.match(r'verb: (\w+) (active|middle|passive|middle/passive) participle, (\w+) (singular|plural|dual) (masculine|feminine|neuter)$', en)
+    m = re.match(r'verb: (future perfect|\w+) (active|middle|passive|middle/passive) participle, (\w+) (singular|plural|dual) (masculine|feminine|neuter)$', en)
     if m:
         t, v, c, n, g = m.groups()
         vg = 'средне-страд. залога' if v == 'middle/passive' else _RVG[v]

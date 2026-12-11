@@ -5,6 +5,7 @@ A small static website for reading Ancient Greek texts. Tap any word to see its 
 Texts:
 - Plato, *Apology of Socrates* (Stephanus pages 17–42), with English and Russian translations.
 - Xenophon, *Anabasis*, Books I–VII, with English translation.
+- Xenophon, *Cyropaedia*, *Memorabilia*, *Apology of Socrates*, *Symposium* and *Oeconomicus*, with English, Russian and Georgian translations.
 
 ## Publish on GitHub Pages
 1. Create a new repository on GitHub and upload everything in this folder (keep the folder structure).
@@ -28,6 +29,7 @@ The site is plain HTML, CSS and JavaScript with no build step. To try it on your
     For Anabasis book N (1–7): `python3 tools/export_site.py tools/anabasisN.db tools/glosses_ru.tsv tools/eng_brownson_anabasisN.json - data/anabasis-N.json anabasis section` (for books with a file `tools/rus_anabasisN.json`, use it instead of `-`; it is an experimental translation made for this site)
     For Cyropaedia book N (1–8): `python3 tools/export_site.py tools/cyropaediaN.db tools/glosses_ru.tsv tools/eng_miller_cyropaediaN.json - data/cyropaedia-N.json cyropaedia section`, then `tools/constructions.py` on that book's GLAUx XML (GLAUx file `0032-007.xml`, split by `div_book`) and `python3 tools/apply_glosses.py`. The English translation is Walter Miller's (1914) from Perseus; the parsing is GLAUx's automatic one.
     For Memorabilia book N (1–4): GLAUx file `0032-002.xml` (annotated by hand in GLAUx), split by `div_book`; `build.py` → `export_site.py tools/memorabiliaN.db tools/glosses_ru.tsv tools/eng_marchant_memorabiliaN.json - data/memorabilia-N.json memorabilia section` → `constructions.py` → `apply_glosses.py`. English: E. C. Marchant (1923), Perseus `tlg0032.tlg002.perseus-eng2.xml`, CC BY-SA. Meanings of the ~700 words new in this text are in the gloss fix files.
+    For Xenophon's Apology, Symposium and Oeconomicus (`xapology`, `symposium`, `oeconomicus`): GLAUx files `0032-005.xml`, `0032-004.xml`, `0032-003.xml` with `div_section` prefixed by `1.` (book 1) — for the Apology also chapter `1.` — → `build.py` → `export_site.py tools/<text>.db tools/glosses_ru.tsv tools/eng_<translator>_<text>.json tools/rus_<text>.json data/<text>.json <text> section tools/kat_<text>.json` → `constructions.py` → `apply_glosses.py`. English: O. J. Todd (Apology, Symposium) and E. C. Marchant (Oeconomicus), 1923, Perseus `tlg0032.tlg00{5,4,3}.perseus-eng2.xml`, CC BY-SA, re-split where a sentence fell into the wrong section. Russian and Georgian: experimental translations made for this site from the Greek. In Oec. 20.26 the text's νὴ Σί’ is corrected to νὴ Δί’.
 
 ## Adding a text
 1. Run `tools/build.py` on a GLAUx XML file.
