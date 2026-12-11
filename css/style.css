@@ -312,3 +312,10 @@ table.vbt .art,.adjt .art{opacity:.6;font-style:normal}
 .syn .pp{margin:6px 0 4px;padding-left:1.1em;font-size:15px}
 .syn .lit{font-size:15px;opacity:.75;margin:4px 0}
 .syn .trn{margin:4px 0;font-size:17px}
+.syn{--r-gov:light-dark(#2e7d32,#7fd18a);--r-subj:light-dark(#1f5fa8,#86b8f2);--r-pred:light-dark(#c0392b,#ff8a7a);--r-comp:light-dark(#8e44ad,#d39cf0);--r-mod:light-dark(#9a6a00,#e8b84a)}
+.syn .r-gov{color:var(--r-gov)} .syn .r-subj{color:var(--r-subj)} .syn .r-pred{color:var(--r-pred)} .syn .r-comp{color:var(--r-comp)} .syn .r-mod{color:var(--r-mod)}
+.syn .g [class^="r-"]{font-weight:700}
+.syn .rleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:6px 0 14px}
+.syn .rleg span{font-weight:600}
+.syn .rleg span::before{content:"";display:inline-block;width:.8em;height:.8em;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:-.05em}
+.syn mark{background:color-mix(in srgb,var(--hi) 55%,transparent)}
