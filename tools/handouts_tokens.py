@@ -50,6 +50,22 @@ def lsj_short(lem):
     v = LSJ.get(lem) or ''
     v = re.split(r';', v)[0][:80]
     return v
+# --- examples from texts on the site take the site's (corrected) tokens
+SITE = {}
+def site_page(anchor):
+    if anchor not in SITE:
+        a = anchor.split('-'); f, pg = ('-'.join(a[:2]), a[2]) if a[0] in ('anabasis', 'cyropaedia', 'memorabilia') else (a[0], a[1])
+        try: d = json.load(open(os.path.join(data, f + '.json')))
+        except Exception: SITE[anchor] = None; return None
+        pi = next((k for k, p_ in enumerate(d['pages']) if str(p_[0]) == pg), None)
+        if pi is None: SITE[anchor] = None; return None
+        idx = [i for p_ in d['pages'][max(0, pi - 1):pi + 2] for sc in p_[1] for i in range(sc[2][0] - 1, sc[2][1])]   # neighbouring pages too: sentences cross page breaks
+        SITE[anchor] = (d, idx)
+    return SITE[anchor]
+FIX = {}
+for ln in open(os.path.join(here, 'handouts_token_fixes.tsv'), encoding='utf8'):
+    q = ln.rstrip('\n').split('|')
+    if len(q) == 5 and not ln.startswith('#'): FIX[(q[0], int(q[1]), q[2])] = (q[3], q[4])
 # --- align
 AU = {'Xen.': ['Xenophon'], 'Pl.': ['Plato'], 'Lys.': ['Lysias'], 'Thuc.': ['Thucydides'], 'Hdt.': ['Herodotus'], 'Dem.': ['Demosthenes'], '[Dem.]': ['Demosthenes'], 'Isoc.': ['Isocrates'], '[Xen.]': ['Pseudo-Xenophon']}
 SENTS = {}
@@ -73,7 +89,29 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
                 i = cands.index(s); gw = s + (cands[i + 1] if i + 1 < len(cands) else []) + (cands[i - 1] if i else []); break
         forms = [wn(x['form'].replace('-', '')) for x in gw]
         e['w'] = []
-        for w in words:
+        sp = site_page(e['anchor']) if e.get('anchor') else None
+        SM = {}
+        if sp:   # align with the site's own (corrected) tokens of that page; words not found fall back to GLAUx
+            d, idx = sp; sf = [wn(d['W'][i][0]) for i in idx]; kw = [wn(w) for w in words]
+            best = []
+            for st in [x for x in range(len(sf)) if sf[x] in kw[:3]]:
+                j, m = st, {}
+                for q, k_ in enumerate(kw):
+                    jj = next((x for x in range(j, min(len(sf), j + 25)) if sf[x] == k_), None)
+                    if jj is not None: m[q] = jj; j = jj + 1
+                if len(m) > len(best): best = m
+            if len(best) >= 0.6 * len(kw): SM = {q: idx[jj] for q, jj in best.items()}
+        for qi, w in enumerate(words):
+            if qi in SM:
+                sw = d['W'][SM[qi]]; Ls = d['L'][sw[1]]; Ps = d['P'][sw[2]]; tot += 1; lem = Ls[0]
+                if lem not in Li: Li[lem] = len(L); L.append((list(Ls[:7]) + [''] * 7)[:7])
+                trip = (list(Ps) + ['', ''])[:3]
+                if not trip[2] and trip[0] in PMAP: trip = PMAP[trip[0]]
+                if trip[0] not in Pi: Pi[trip[0]] = len(P); P.append(trip)
+                e['w'].append(len(W)); W.append([w.strip('.,;·:!?()«»“”'), Li[lem], Pi[trip[0]]])
+                k = wn(w)
+                if k in forms: forms[forms.index(k)] = '\0'
+                continue
             k = wn(w); tot += 1; hit = None
             for j, f in enumerate(forms):
                 if f == k or (j + 1 < len(forms) and f + forms[j + 1] == k) or (j + 1 < len(forms) and forms[j + 1] == k and f.endswith('')) and False:
@@ -90,9 +128,16 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
                 pos0 = en_parse(x['postag'], lem)[0].split(':')[0].split(' (')[0]
                 g = HG.get(lem)
                 L.append([lem, h[1], h[2], h[3], h[4], h[6], h[5]] if h else [lem, g[0], pos0, g[1], g[2], 0, g[3]] if g else [lem, lem, pos0, lsj_short(lem), '', 0, ''])
-            cand = en_parse(x['postag'], lem)
+            occ = sum(1 for ww in words[:len(e['w'])] if wn(ww) == k) + 1
+            fx = FIX.get((H['id'], H['examples'].index(e) + 1, w.strip('.,;·:!?()«»“”'))) or FIX.get((H['id'], H['examples'].index(e) + 1, f"{w.strip('.,;·:!?()«»“”')}#{occ}"))
+            if fx and fx[0]:
+                lem = fx[0]
+                if lem not in Li:
+                    h = LEX.get(lem); Li[lem] = len(L); L.append([lem, h[1], h[2], h[3], h[4], h[6], h[5]] if h else [lem, lem, 'particle', '', '', 0, ''])
+            cand = [fx[1]] if fx and fx[1] else en_parse(x['postag'], lem)
             pe = next((c for c in cand if c in PMAP), None)
             trip = PMAP[pe] if pe else [cand[0], cand[0], cand[0]]
+            if fx and fx[1] and not pe: print('parse not on site:', fx[1])
             if trip[0] not in Pi: Pi[trip[0]] = len(P); P.append(trip)
             e['w'].append(len(W)); W.append([w.strip('.,;·:!?()«»“”'), Li[lem], Pi[trip[0]]])
     H['D'] = {'W': W, 'L': L, 'P': P}
