@@ -201,7 +201,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=c1797004447')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=c1797009945')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -478,7 +478,7 @@ function dictDraw(el, head, v, imgs = '') {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1797004447').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1797009945').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true; if (!S.dict.chd) return;
@@ -525,7 +525,7 @@ function lsjInfo(lem) {
     el.hidden = false; }); }
 // ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
 let IDM = null;
-const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1797004447').then(r => r.json()).catch(() => ({})));
+const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1797009945').then(r => r.json()).catch(() => ({})));
 const IDMH = { ru: 'Устойчивое выражение', en: 'Fixed expression', ka: 'მყარი გამოთქმა' };
 function idmMark(ks) {
   document.querySelectorAll('.id-m').forEach(e => e.classList.remove('id-m'));
@@ -634,7 +634,7 @@ function degInfo(L, p, form) {
 }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1797004447').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1797009945').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -651,7 +651,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1797004447').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1797009945').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -672,7 +672,7 @@ function govInfo(lem) {
 }
 // ---------- prepositions: case taken in this place + meanings (data/preps.json: lemma -> {g|d|a: [ru, en, ka]}) ----------
 let PREPS = null;
-const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1797004447').then(r => r.json()).catch(() => ({})));
+const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1797009945').then(r => r.json()).catch(() => ({})));
 const PREPH = { ru: 'здесь', en: 'here', ka: 'აქ' };
 const PRENC = { ru: 'падеж в этом месте не установлен', en: 'the case is not determinable here', ka: 'ბრუნვა ამ ადგილას დაუდგენელია' };
 // the block follows the word's function in this place (token parse), not the dictionary part of speech;
@@ -763,35 +763,37 @@ function vbSel(V, parse) {
   const Vs = vbVoices(V, tt);
   return { t: tt, v: Vs.includes(vv) ? vv : (vv === 'm' && Vs.includes('p') && 'af'.includes(tt)) ? 'p' : Vs[0] };
 }
+// layout after the usual conjugators: one voice at a time, all moods in order, each tense as a block
+const VMOOD = [['i', 'Ὁριστική', 'pifarl'], ['s', 'Ὑποτακτική', 'par'], ['o', 'Εὐκτική', 'pfar'], ['m', 'Προστακτική', 'par'], ['n', 'Ἀπαρέμφατον', 'pfar'], ['p', 'Μετοχή', 'pfar']];
+const VMN = { en: { i: 'indicative', s: 'subjunctive', o: 'optative', m: 'imperative', n: 'infinitive', p: 'participle', mp: 'middle/passive' },
+  ru: { i: 'изъявительное', s: 'сослагательное', o: 'желательное', m: 'повелительное', n: 'инфинитив', p: 'причастие', mp: 'средне-страд.' },
+  ka: { i: 'თხრობითი', s: 'კავშირებითი', o: 'ნატვრითი', m: 'ბრძანებითი', n: 'ინფინიტივი', p: 'მიმღეობა', mp: 'საშუალ-ვნებ.' } };
+function vbAllVoices(V) { return [...'amp'].filter(v => Object.keys(V).some(k => k[2] === v)); }
 function verbParHTML(id) {
   const S0 = VST[id]; if (!S0) return '';
-  const { V, form } = S0, X = VPL[S.lang] || VPL.en, me = form ? plainAcc(form) : null;
-  const T = vbTenses(V); if (!T.length) return '';
-  const t = S0.t, Vs = vbVoices(V, t), v = S0.v;
-  const vlab = x => x === 'm' && 'pirl'.includes(t) ? X.v.mp : X.v[x];
+  const { V, form } = S0, X = VPL[S.lang] || VPL.en, MN = VMN[S.lang] || VMN.en, me = form ? plainAcc(form) : null;
+  const Vs = vbAllVoices(V); if (!Vs.length) return '';
+  const v = Vs.includes(S0.v) ? S0.v : Vs[0];
+  const hasP = Vs.includes('p');
+  // for the passive, present/imperfect/perfect/pluperfect share the middle forms
+  const grp = (t, m) => V[t + m + v] ? [V[t + m + v], false] : (v === 'p' && 'pirl'.includes(t) && V[t + m + 'm']) ? [V[t + m + 'm'], true] : [null, false];
+  const vlab = x => x === 'm' && !hasP ? X.v.mp : X.v[x];
   let gen = false;
-  const td = w => { if (!w) return '<td>—</td>'; const g = w[0] === '*'; if (g) gen = true; const f = g ? w.slice(1) : w;
-    return `<td class="${g ? 'rc' : ''}${plainAcc(f) === me ? ' me' : ''}">${esc(f)}</td>`; };
-  let h = `<div class="vtabs">${T.map(x => `<button class="vtab${x === t ? ' on' : ''}" data-vp="${id}" data-vt="${x}">${esc(X.t[x])}</button>`).join('')}</div>`;
-  if (Vs.length > 1) h += `<div class="vtabs vv">${Vs.map(x => `<button class="vtab${x === v ? ' on' : ''}" data-vp="${id}" data-vv="${x}">${esc(vlab(x))}</button>`).join('')}</div>`;
-  else h += `<p class="vlab">${esc(vlab(v))}</p>`;
-  const M = [...'isom'].filter(m => V[t + m + v]);
-  if (M.length) {
-    const R = M.map(m => V[t + m + v].split('|'));
-    h += `<div class="vscroll"><table class="vbt"><tr><th></th>${M.map(m => `<th>${esc(X.m[m])}</th>`).join('')}</tr>`;
-    for (let i = 0; i < 6; i++) {
-      if (!R.some(r => r[i])) continue;
-      h += `<tr><th>${esc(X.pn[i])}</th>${R.map(r => td(r[i])).join('')}</tr>`;
+  const fm = w => { const g = w[0] === '*'; if (g) gen = true; const f = g ? w.slice(1) : w;
+    return `<span class="${g ? 'rc' : ''}${f.split('/').some(y => plainAcc(y) === me) ? ' me' : ''}">${esc(f)}</span>`; };
+  let h = Vs.length > 1 ? `<div class="vtabs vv">${Vs.map(x => `<button class="vtab${x === v ? ' on' : ''}" data-vp="${id}" data-vv="${x}">${esc(vlab(x))}</button>`).join('')}</div>` : `<p class="vlab">${esc(vlab(v))}</p>`;
+  for (const [m, gr, ts] of VMOOD) {
+    let blocks = '';
+    for (const t of ts) {
+      const [g, shared] = grp(t, m); if (!g) continue;
+      let rows = '';
+      if (m === 'n') rows = `<div>${fm(g)}</div>`;
+      else if (m === 'p') rows = g.split(',').map((w, k) => w ? `<div><span class="pr">${['ὁ', 'ἡ', 'τὸ'][k]}</span> ${fm(w)}</div>` : '').join('');
+      else rows = g.split('|').map((w, i) => w ? `<div><span class="pr">${esc(X.pn[i])}</span> ${fm(w)}</div>` : '').join('');
+      if (!rows.replace(/<[^>]+>/g, '').trim()) continue;
+      blocks += `<div class="cjt"><div class="cjh">${esc(X.t[t])}${shared ? `<small>= ${esc(MN.mp)}</small>` : ''}</div>${rows}</div>`;
     }
-    h += '</table></div>';
-  }
-  const inf = V[t + 'n' + v], pt = V[t + 'p' + v];
-  if (inf || pt) {
-    h += '<table class="vbt vnf">';
-    if (inf) h += `<tr><th>${esc(X.inf)}</th>${td(inf)}</tr>`;
-    if (pt) h += `<tr><th>${esc(X.ptc)}</th><td class="vpt">${pt.split(',').map((w, k) => { if (!w) return ''; const g = w[0] === '*'; if (g) gen = true; const f = g ? w.slice(1) : w;
-      return `<span class="art">${['ὁ', 'ἡ', 'τὸ'][k]}</span> <span class="${g ? 'rc' : ''}${plainAcc(f) === me ? ' me' : ''}">${esc(f)}</span>`; }).filter(Boolean).join(', ')}</td></tr>`;
-    h += '</table>';
+    if (blocks) h += `<div class="cjm"><span lang="grc">${gr}</span> <small>${esc(MN[m])}</small></div><div class="cjg">${blocks}</div>`;
   }
   if (gen) h += `<p class="note">${esc(X.note)}</p>`;
   return h;
@@ -809,9 +811,9 @@ document.addEventListener('click', e => {
   const id = b.dataset.vp, S0 = VST[id]; if (!S0) return;
   if (b.dataset.vt) { S0.t = b.dataset.vt; const Vs = vbVoices(S0.V, S0.t); if (!Vs.includes(S0.v)) S0.v = (S0.v === 'm' && Vs.includes('p')) ? 'p' : (S0.v === 'p' && Vs.includes('m')) ? 'm' : Vs[0]; }
   if (b.dataset.vv) S0.v = b.dataset.vv;
-  const box = id === 'pd' ? $('pd') : $('lvb'); if (box) box.innerHTML = verbParHTML(id);
+  const box = id === 'pd' ? $('pd') : $('lvb'); if (box) { box.innerHTML = verbParHTML(id); const me = box.querySelector('.cjt .me'); if (me && id === 'pd') me.scrollIntoView({ block: 'nearest' }); }
 });
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1797004447').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1797009945').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 // declension label: "II declension", "II declension (Attic)" for the νεώς type, "(like X)" / "(stem in -X-)", gender
 function declLabel(lem, n) {
@@ -873,8 +875,8 @@ const LEXPOS = {
         numeral: 'რიცხვითი', interjection: 'შორისდებული', article: 'არტიკლი', 'definite article': 'არტიკლი' } };
 let LEX = null, LEXEX = null;
 let CHDX = null;
-const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1797004447').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
-const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1797004447').then(r => r.json()).catch(() => ({})));
+const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1797009945').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
+const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1797009945').then(r => r.json()).catch(() => ({})));
 const lexPlain = s => s.normalize('NFD').replace(/[̀-ͯ͂-ͅ]/g, '').toLowerCase().replace(/[ςϲ]/g, 'σ');
 const LEXLAB = { ru: { Cherny: 'Черный', Kühner: 'Кюнер', White: 'Уайт' }, ka: { Cherny: 'ჩერნი', Kühner: 'კიუნერი', White: 'უაითი' } };
 const lexLab = s => s.replace(/^(Cherny|Kühner|White)\b/, m => (LEXLAB[S.lang] || {})[m] || m);
@@ -1081,6 +1083,7 @@ $('par').addEventListener('click', () => {
   parOpen = !parOpen;
   if (parOpen) $('pd').innerHTML = curNoun ? paradigmHTML() : curAdj ? adjParHTML(curAdj.a, curAdj.form) : curVerb ? verbParHTML('pd') : '';
   $('pd').hidden = !parOpen; $('par').textContent = parOpen ? t().unpar : t().par;
+  if (parOpen && curVerb) { const me = $('pd').querySelector('.cjt .me'); if (me) me.scrollIntoView({ block: 'center' }); }
 });
 $('same').addEventListener('click', e => {
   const l = +e.target.dataset.l; sameLem = sameLem === l ? null : l;

@@ -282,3 +282,13 @@ table.vbt .art,.adjt .art{opacity:.6;font-style:normal}
 #gram .gh{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid #ddd;font-size:14px}
 #gram .gh span{flex:1}#gram .gh button{background:none;border:1px solid #ccc;border-radius:6px;font-size:16px;min-width:34px;padding:2px 8px;cursor:pointer;color:inherit}
 #gram .gb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}#gram .gb img{display:block;width:100%;height:auto;aspect-ratio:706/1131}
+/* verb conjugation (blocks by mood and tense) */
+.pd .cjm,.lexverb .cjm{font:700 17px/1.2 "Gentium Book Plus",serif;margin:14px 0 6px;padding-bottom:3px;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.pd .cjm small,.lexverb .cjm small{font:400 12px system-ui,sans-serif;opacity:.65;margin-left:6px}
+.pd .cjg,.lexverb .cjg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 16px}
+.pd .cjt,.lexverb .cjt{font:17px/1.4 "Gentium Book Plus",serif}
+.pd .cjh,.lexverb .cjh{font:600 13px/1.25 system-ui,sans-serif;margin-bottom:3px}
+.pd .cjh small,.lexverb .cjh small{display:block;font-weight:400;font-size:11px;opacity:.6}
+.pd .cjt .pr,.lexverb .cjt .pr{font:11px system-ui,sans-serif;opacity:.5;display:inline-block;min-width:3.2em}
+.pd .cjt .rc,.lexverb .cjt .rc{opacity:.5;font-style:italic}
+.pd .cjt .me,.lexverb .cjt .me{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em;font-weight:700}
