@@ -19,12 +19,15 @@ Full spec of the task: `wip/review/SPEC_owner.md` (the owner's 9-point spec, in 
 ## Owner's standing priority (George, 12 Dec 2026)
 This is a learning site: an error teaches someone wrong, and it is easier not to teach than to re-teach. Quality over quantity, no errors may slip in. Verify every Greek form, accent and § reference against the source (page image, not OCR alone); mark anything you cannot confirm as doubtful instead of guessing; better fewer handouts fully checked than many partly checked.
 
-## State (12 Dec 2026, 15:20 Tbilisi, Claude Duet session)
-- Fully reviewed: gen_abs, opt_desid, relative, rel_attr (earlier) + gen_causae, gen_sep, dat_auct (re-checked from the start in Duet; reports `wip/review/<id>.report.md`; ChatGPT remarks for these three judged in their reports).
-- Review interrupted mid-way (re-check from the start, keep correct edits): dat_causae, dat_modi, ptc_subst, acc_abs, subj_delib, ad_sensum, negation, suppl_ptc, hoste.
+## State (12 Dec 2026, 15:25 Tbilisi) — PAUSED by George
+George asked to pause ("приостанови работу"). Do not resume until he says to go on.
+- Fully reviewed: gen_abs, opt_desid, relative, rel_attr (earlier) + gen_causae, gen_sep, dat_auct, dat_causae, dat_modi, ptc_subst (re-checked from the start in Duet; reports `wip/review/<id>.report.md`, each with ChatGPT remarks judged, disputed points in section 5, and a list of gloss problems).
+- Review interrupted mid-way (re-check from the start, keep correct edits): acc_abs, subj_delib, ad_sensum, negation, suppl_ptc, hoste. Next to do, in that order.
 - Not reviewed yet: the other 30 (see `tools/handouts_build.py`, list CATS).
-- All `wip/review/*.fix.tsv` are merged into `tools/handouts_token_fixes.tsv` (by /tmp/ho/merge_fixes.py, see below); `data/handouts` rebuilt from `wip/handouts_src`; tests FAIL: 0.
-- Sources used in Duet so far: Smyth full text (from github.com/PerseusDL/sg_reader HTML → /tmp/books/smyth.txt), Goodwin GG 1879 page scans in data/goodwin, Штеле 1994 and Начальный курс ч. II (= «Вольф ч. 2») PDFs from George (their text layer is OCR: Russian reliable, Greek garbled — check Greek and § against the page image). Goodwin MT, Kühner–Gerth, CGCG, Янзина, Начальный курс III were not available in this session; George has put them in his Google Drive.
+- All `wip/review/*.fix.tsv` merged into `tools/handouts_token_fixes.tsv` (153 lines); `data/handouts` rebuilt from `wip/handouts_src`; tests FAIL: 0, WARN: 5.
+- Still open after the handouts: gloss problems collected in reports (lexicon pass), spec points on functionality/links/tests, final Word report (SPEC_owner.md).
+- Sources used: Черный «Греческий синтаксис» (clean digital text, from George's Google Drive), Smyth full text (github.com/PerseusDL/sg_reader HTML), Goodwin GG 1879 page scans in data/goodwin, Штеле 1994 and Начальный курс ч. II (= «Вольф ч. 2») PDFs (OCR text layer: Russian reliable, Greek garbled — Greek and § checked on page images).
+- Missing sources: Янзина (both vols) and Начальный курс I are on Drive but over the connector's 10 MB download limit (George could split them); Goodwin MT, Kühner–Gerth, CGCG, Начальный курс III are not on Drive. Kuner.pdf on Drive is Kühner's *Greek Delectus*, not Kühner–Gerth. References to unavailable books are kept and marked "not re-verified".
 
 ## Duet tooling (recreate in /tmp/ho if the machine is new)
 - GLAUx: `git clone --depth 1 https://github.com/alekkeersmaekers/glaux /tmp/gt/glaux` (3.6 GB); `cp tools/handouts_gx.py /tmp/ho/gx.py`.
