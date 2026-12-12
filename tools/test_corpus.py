@@ -1,0 +1,90 @@
+"""Pattern checks for the word cards of the site texts (data/*.json with W, L, P).
+The patterns come from error types found in the review of the syntax handouts (Dec 2026).
+usage: python3 tools/test_corpus.py [--list FILE]   (writes every hit with context to FILE)
+Exit code 1 if a SURE check fires. SUSPECT checks only list places to look at; they are not errors by themselves."""
+import json, glob, os, re, sys, unicodedata as U, collections
+
+here = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(here, '..', 'data')
+N = lambda s: U.normalize('NFC', s)
+def plain(s): return ''.join(c for c in U.normalize('NFD', N(s).lower()) if not U.combining(c)).replace('’', "'").strip(".,;·:!?()«»“”'—")
+ART_CASE = {'nominative', 'genitive', 'dative', 'accusative', 'vocative'}
+def feats(p):
+    """case / number / gender from an English parse string"""
+    w = set(re.findall(r'[a-z]+', p))
+    return (next((x for x in ('nominative', 'genitive', 'dative', 'accusative', 'vocative') if x in w), None),
+            next((x for x in ('singular', 'plural', 'dual') if x in w), None),
+            next((x for x in ('masculine', 'feminine', 'neuter') if x in w), None))
+SKIP_AFTER_ART = {'μεν', 'δε', 'γαρ', 'τε', 'γε', 'δη', 'ουν', 'αυ', 'τοι', 'μεντοι', 'αρα', 'περ'}
+ADV_ως_OK = {'αγηρως', 'ιλεως', 'αθανατως', 'πλεως', 'εκπλεως', 'αξιοχρεως', 'μεστος', 'ως', 'πως', 'πως', 'εως', 'οπως', 'ουτως', 'ωσαυτως', 'ωσπερ', 'καθαπερ', 'ομως', 'ισως', 'ταχεως', 'αλλως'}
+
+checks = collections.defaultdict(list)   # name -> [(file, index, msg)]
+SURE = {'oude_lemma', 'oute_lemma', 'hn_d_egw', 'aor_pass_as_mid', 'prwtos_proteros'}
+
+def ctx(W, i, n=5):
+    return ' '.join(('⟦' + W[k][0] + '⟧') if k == i else W[k][0] for k in range(max(0, i - n), min(len(W), i + n + 1)))
+
+for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
+    try: d = json.load(open(f, encoding='utf8'))
+    except Exception: continue
+    if not isinstance(d, dict) or not all(k in d for k in ('W', 'L', 'P')): continue
+    tid = os.path.basename(f)[:-5]
+    W, L, P = d['W'], d['L'], d['P']
+    def lem(i): return L[W[i][1]][0]
+    def par(i): return P[W[i][2]][0]
+    for i, w in enumerate(W):
+        form, pf = w[0], plain(w[0])
+        lm, pa = lem(i), par(i)
+        # 1. οὐδέ / μηδέ (also elided) lemmatized as δέ
+        if lm == 'δέ' and re.match(r"^(ου|μη)δ", pf):
+            checks['oude_lemma'].append((tid, i, f'{form}: lemma δέ → {"οὐδέ" if pf.startswith("ου") else "μηδέ"}'))
+        # 2. οὔτε / μήτε / εἴτε lemmatized as τε
+        if lm == 'τε' and re.match(r"^(ου|μη|ει)τ", pf):
+            checks['oute_lemma'].append((tid, i, f'{form}: lemma τε → {pf[:2]}τε'))
+        # 3. ἦν δ’ ἐγώ / ἦ δ’ ὅς ('said I / said he') under εἰμί
+        if pf in ('ην', 'η') and lm == 'εἰμί' and i + 2 < len(W) and plain(W[i + 1][0]) in ("δ", "δε") and plain(W[i + 2][0]) in ('εγω', 'ος'):
+            checks['hn_d_egw'].append((tid, i, f'{form} δ’ {W[i + 2][0]}: lemma εἰμί → ἠμί'))
+        # 4. aorist passive forms (-θη-/-θε-) parsed as aorist middle
+        if 'aorist middle' in pa and re.search(r'θ(ην|ης|η|ημεν|ητε|ησαν|εις|εισα|εισαν|εν|εντ\w*|εισ\w*|ω|ωσι|ωσιν|ηναι|ειην|ειης|ειη|ειεν|ητι|ητω)$', pf) and not plain(lm).endswith(('τιθημι', 'θεω')) and not re.search(r'(σθ|θεμ)', pf[-6:]):
+            checks['aor_pass_as_mid'].append((tid, i, f'{form}: {pa}'))
+        # 5. πρῶτος forms under πρότερος
+        if lm == 'πρότερος' and pf.startswith('πρωτ'):
+            checks['prwtos_proteros'].append((tid, i, f'{form}: lemma πρότερος → πρῶτος'))
+        # 6. (suspect) adverb in -ως parsed as adjective / noun
+        if pf.endswith('ως') and pf not in ADV_ως_OK and pa.startswith('adjective') and not plain(lm).endswith(('ως', 'ων')):
+            checks['adv_ws'].append((tid, i, f'{form}: {pa} (adverb?)'))
+        # 7. (suspect) ὁ ἐμός: article + ἐμοί/σοί etc. lemmatized as the personal pronoun
+        if lm in ('ἐγώ', 'σύ') and i and lem(i - 1) == 'ὁ' and pf in ('εμοι', 'σοι', 'εμου', 'σου', 'εμε', 'σε', 'εμον', 'σον', 'εμην', 'σην'):
+            checks['art_pron'].append((tid, i, f'{W[i - 1][0]} {form}: lemma {lm} → possessive ἐμός/σός?'))
+        # 8. (suspect) article not agreeing with the next noun/adjective/participle
+        if pa.startswith('definite article'):
+            j = i + 1
+            pron = j < len(W) and plain(W[j][0]) in ('μεν', 'δε')            # ὁ μέν / ὁ δέ: the article used as a pronoun
+            if j < len(W) and not pron and re.match(r'(noun|adjective|verb: .*participle)', par(j)):
+                a, b = feats(pa), feats(par(j))
+                inf_near = any('infinitive' in par(k) for k in range(j, min(len(W), j + 6)))
+                if a[0] and b[0] and a[0] != b[0] and b[0] != 'genitive' and not inf_near and plain(lem(j)) not in ('ἕνεκα',):
+                    checks['art_case'].append((tid, i, f'{form} ({a[0]}) + {W[j][0]} ({b[0]})'))
+        # 9. (suspect) participle / adjective gender not matching its article (same case)
+            if j < len(W) and re.match(r'(noun|adjective|verb: .*participle)', par(j)):
+                a, b = feats(pa), feats(par(j))
+                inf_near = any('infinitive' in par(k) for k in range(j, min(len(W), j + 6)))
+                if a[0] == b[0] and a[2] and b[2] and a[2] != b[2] and not par(j).startswith('noun') and not inf_near:
+                    checks['art_gender'].append((tid, i, f'{form} ({a[2]}) + {W[j][0]} ({b[2]})'))
+
+out = sys.argv[sys.argv.index('--list') + 1] if '--list' in sys.argv else None
+lines = []
+for name in sorted(checks):
+    hits = checks[name]
+    print(f"{'SURE   ' if name in SURE else 'SUSPECT'} {name:16} {len(hits)}")
+    for tid, i, msg in hits:
+        d = json.load(open(os.path.join(DATA, tid + '.json'), encoding='utf8')) if False else None
+        lines.append(f'{name}\t{tid}\t{i}\t{msg}')
+if out:
+    cache = {}
+    with open(out, 'w', encoding='utf8') as fh:
+        for l in lines:
+            name, tid, i, msg = l.split('\t'); i = int(i)
+            if tid not in cache: cache[tid] = json.load(open(os.path.join(DATA, tid + '.json'), encoding='utf8'))['W']
+            fh.write(f'{l}\t{ctx(cache[tid], i)}\n')
+sys.exit(1 if any(checks[n] for n in SURE) else 0)
