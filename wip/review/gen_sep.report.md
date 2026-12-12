@@ -24,7 +24,7 @@ Re-checked from the start: all 20 examples (quotation, reference, anchor, bracke
 - The other theory points are accurate and unchanged: the table, the pitfalls (δέομαι + gen. of person, πολλοῦ δεῖ / ὀλίγου, Smyth §§ 1398–1399), and ἀποστερέω constructions (Goodwin § 164 N. 2, Smyth § 1394).
 
 ## 3) ChatGPT remarks
-None for this handout.
+- Hdt. 5.55.1 ἐλευθέρας (claimed acc. pl., not gen. sg.): **accepted**. It is predicative with γενομένας and agrees with τὰς Ἀθήνας ('Athens, which had become free of tyrants in this way'), so it is acc. pl. f.; τυράννων is the genitive of separation it governs.; the card is fixed (fix.tsv ex. 19).
 
 ## 4) Card fixes: 6 lines in gen_sep.fix.tsv
 - ex 2 ἄλλως: parse "adjective" → adverb.

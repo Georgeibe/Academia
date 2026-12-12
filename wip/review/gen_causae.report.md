@@ -37,7 +37,7 @@ I re-checked everything from the start: all 20 examples (quotation, ref, anchor,
   - Not re-verified (source not available): Янзина, Учебник (pp. 240, 224, 247, 128); Начальный курс ч. III (Genetivus 13/16/20, pp. 60–61).
 
 ## 3) ChatGPT remarks
-None for this handout.
+- Lys. 10.31 κακηγορίας (claimed gen. sg., not acc. pl.): **accepted**. With φεύγω/διώκω the charge is in the genitive (genetivus criminis, Smyth § 1375; Goodwin § 173, 2); the card now says genitive singular feminine (fix.tsv ex. 15).
 
 ## 4) Card fixes: 3 lines in gen_causae.fix.tsv
 - Ex. 6 οὐδὲν: nominative → accusative singular neuter. It is an adverbial acc., "differed in nothing": the subject of διέφερε is "he". GLAUx's SBJ tag here is a treebank error.

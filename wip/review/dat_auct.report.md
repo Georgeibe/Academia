@@ -19,7 +19,7 @@ I checked the whole handout again from the start: all 20 examples (quotation, re
 - Not re-verified (source not available): Янзина (уроки 6, 26, 27), Начальный курс III (с. 62, 67, 81), Kühner–Gerth I § 378, 11 h, CGCG 30.50, 35.14, 37.2–37.3. All kept unchanged.
 
 ## 3) ChatGPT remarks
-none for this handout
+- Pl. Prt. 340d κακόν (claimed nom. sg.): **accepted**. κακόν is the subject of the passive perfect εἴργασται ('harm has been done by me'), so nom. sg. n., not acc.; the card says nominative singular neuter (fix.tsv ex. 7, kept from the earlier review).
 
 ## 4) Card fixes: 12 lines in dat_auct.fix.tsv
 All 11 earlier lines re-checked and kept: ex. 3 ἐκπρεπέστατα adv. superl.; ex. 6, 17 εἴρηται, ex. 7 εἴργασται, ex. 9 πέπρακταί perf. m/p ind.; ex. 7 κακόν nom. sg. n.; ex. 8 εἰρήσθω perf. m/p imper.; ex. 10 παρεσκεύαστο plpf. m/p; ex. 11 προειργασμένα perf. m/p ptc.; ex. 14 καλῶς adverb; ex. 16 οὐδέ conjunction.

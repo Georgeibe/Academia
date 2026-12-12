@@ -16,11 +16,20 @@ Full spec of the task: `wip/review/SPEC_owner.md` (the owner's 9-point spec, in 
 8. Tests: `python3 tools/test_handouts.py` must report FAIL: 0.
 9. Final report as a Word file: errors found, fixes, rejected ChatGPT remarks with reasons, old vs new wording, justifications, sources, test results, open questions, list of commits.
 
-## State (12 Dec 2026)
-- Fully reviewed: gen_abs, opt_desid, relative, rel_attr (reports in `wip/review/<id>.report.md`).
-- Review interrupted mid-way (re-check from the start, keep correct edits): gen_causae, gen_sep, dat_auct, dat_causae, dat_modi, ptc_subst, acc_abs, subj_delib, ad_sensum, negation, suppl_ptc, hoste.
+## Owner's standing priority (George, 12 Dec 2026)
+This is a learning site: an error teaches someone wrong, and it is easier not to teach than to re-teach. Quality over quantity, no errors may slip in. Verify every Greek form, accent and § reference against the source (page image, not OCR alone); mark anything you cannot confirm as doubtful instead of guessing; better fewer handouts fully checked than many partly checked.
+
+## State (12 Dec 2026, 15:20 Tbilisi, Claude Duet session)
+- Fully reviewed: gen_abs, opt_desid, relative, rel_attr (earlier) + gen_causae, gen_sep, dat_auct (re-checked from the start in Duet; reports `wip/review/<id>.report.md`; ChatGPT remarks for these three judged in their reports).
+- Review interrupted mid-way (re-check from the start, keep correct edits): dat_causae, dat_modi, ptc_subst, acc_abs, subj_delib, ad_sensum, negation, suppl_ptc, hoste.
 - Not reviewed yet: the other 30 (see `tools/handouts_build.py`, list CATS).
-- ChatGPT remarks still to judge: see BRIEF.md section C.
+- All `wip/review/*.fix.tsv` are merged into `tools/handouts_token_fixes.tsv` (by /tmp/ho/merge_fixes.py, see below); `data/handouts` rebuilt from `wip/handouts_src`; tests FAIL: 0.
+- Sources used in Duet so far: Smyth full text (from github.com/PerseusDL/sg_reader HTML → /tmp/books/smyth.txt), Goodwin GG 1879 page scans in data/goodwin, Штеле 1994 and Начальный курс ч. II (= «Вольф ч. 2») PDFs from George (their text layer is OCR: Russian reliable, Greek garbled — check Greek and § against the page image). Goodwin MT, Kühner–Gerth, CGCG, Янзина, Начальный курс III were not available in this session; George has put them in his Google Drive.
+
+## Duet tooling (recreate in /tmp/ho if the machine is new)
+- GLAUx: `git clone --depth 1 https://github.com/alekkeersmaekers/glaux /tmp/gt/glaux` (3.6 GB); `cp tools/handouts_gx.py /tmp/ho/gx.py`.
+- Per-handout agent brief used in Duet: `wip/review/BRIEF_duet.md` (same checks as BRIEF.md A–C, adapted paths).
+- Rebuild: merge every `wip/review/*.fix.tsv` into `tools/handouts_token_fixes.tsv` (later line wins), copy `wip/handouts_src` → /tmp/ho/out, `handouts_build.py /tmp/ho/out && handouts_tokens.py && test_handouts.py`, then regenerate `wip/review/<id>.cards.tsv` from `data/handouts` (one line per word: idx, form, lemma, parse, gloss, role). Scripts: `wip/review/tools/`.
 
 ## How to work
 - Sources of the handouts: `wip/handouts_src/<id>.json` (edit these). Per-handout brief: `wip/review/BRIEF.md` (paths there refer to /tmp/ho/out = wip/handouts_src, /tmp/rv = wip/review, /tmp/books = the grammars).
