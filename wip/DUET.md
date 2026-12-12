@@ -5,7 +5,7 @@ Owner: George (writes in Russian; reply to him in short Russian). Ask him only a
 
 ## Goal
 Bring the existing 46 syntax handouts (920 examples) to the best possible philological and technical quality. No new handouts.
-Full spec of the task: the 9 points below (from the owner).
+Full spec of the task: `wip/review/SPEC_owner.md` (the owner's 9-point spec, in Russian); summary below.
 1. Morphology: fix errors, check forms by context, not endings. Remarks from ChatGPT are never accepted without a philological reason.
 2. Word cards: every Greek word must have a correct card (lemma, parse, gloss) — currently all 12,571 words have cards; check correctness.
 3. Theory: see `wip/review/BRIEF.md` section B (aspect, NcI, genitive types, datives, negation, temporal vs causal, participles, optatives, prohibitions…).
