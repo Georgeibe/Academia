@@ -3,6 +3,7 @@ The patterns come from error types found in the review of the syntax handouts (D
 usage: python3 tools/test_corpus.py [--list FILE]   (writes every hit with context to FILE)
 Exit code 1 if a SURE check fires. SUSPECT checks only list places to look at; they are not errors by themselves."""
 import json, glob, os, re, sys, unicodedata as U, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lemma_entries
 
 here = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(here, '..', 'data')
@@ -19,7 +20,7 @@ SKIP_AFTER_ART = {'μεν', 'δε', 'γαρ', 'τε', 'γε', 'δη', 'ουν', 
 ADV_ως_OK = {'αγηρως', 'ιλεως', 'αθανατως', 'πλεως', 'εκπλεως', 'αξιοχρεως', 'μεστος', 'ως', 'πως', 'πως', 'εως', 'οπως', 'ουτως', 'ωσαυτως', 'ωσπερ', 'καθαπερ', 'ομως', 'ισως', 'ταχεως', 'αλλως'}
 
 checks = collections.defaultdict(list)   # name -> [(file, index, msg)]
-SURE = {'oude_lemma', 'oute_lemma', 'hn_d_egw', 'aor_pass_as_mid', 'prwtos_proteros', 'neg_split', 'verb_lemma_nonverb'}
+SURE = {'eimi_lemma', 'eipon_lemma', 'oude_lemma', 'oute_lemma', 'hn_d_egw', 'aor_pass_as_mid', 'prwtos_proteros', 'neg_split', 'verb_lemma_nonverb'}
 ACC = set('\u0301\u0300\u0342')
 def n_accents(s): return sum(1 for c in U.normalize('NFD', s) if c in ACC)
 
@@ -81,6 +82,11 @@ for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
         # 11. a verb lemma with a non-verb parse (εἰκότως filed under ἔοικα); -τέον verbal adjectives are allowed
         if L[W[i][1]][2] == 'verb' and not pa.startswith(('verb', 'crasis')) and not pf.endswith(('τεον', 'τεα', 'τεοι', 'τεοσ')):
             checks['verb_lemma_nonverb'].append((tid, i, f'{form}: lemma {lm} (verb) but parse {pa}'))
+        # 13. εἶμι forms must carry the εἶμι morphological lemma linked to the ἔρχομαι entry (EDITORIAL.md §1); εἶπον is λέγω (§2)
+        if lm in lemma_entries.MAIN2IBO and lemma_entries.stem_kind(form):
+            checks['eimi_lemma'].append((tid, i, f'{form}: under {lm}, should be {lemma_entries.ibo_key(lemma_entries.MAIN2IBO[lm])}'))
+        if lm == 'εἶπον':
+            checks['eipon_lemma'].append((tid, i, f'{form}: lemma εἶπον → λέγω'))
         # 12. (suspect) τίς parsed as interrogative where the previous word has a second accent (enclitic chain): indefinite τις
         if pa.startswith('interrogative') and pf in ('τις', 'τι') and i and n_accents(W[i - 1][0]) >= 2:
             checks['tis_enclitic'].append((tid, i, f'{W[i - 1][0]} {form}: interrogative → indefinite τις?'))

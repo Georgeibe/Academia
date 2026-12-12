@@ -14,6 +14,9 @@ Texts:
 
 The site is plain HTML, CSS and JavaScript with no build step. To try it on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000. Opening `index.html` directly from disk won't work, because browsers block loading the data file that way.
 
+## Editorial rules
+Lemmatization (morphological lemma vs. main dictionary entry: εἶμι / ἔρχομαι, εἶπον / λέγω, ἱερός / ἱερόν / ἱερά), corrections of the Greek text and their record: see [EDITORIAL.md](EDITORIAL.md).
+
 ## Tests (run before every publish)
 `tools/check.sh` runs all regression tests; `tools/publish.sh "message"` runs them and publishes only if they pass.
 - `tools/test_data.py` — structure of every text: word → lemma/parse indices, sections cover the text, lemma counts, meanings in all three languages, construction and idiom marks, `data/lexicon.json` up to date, files named in `index.html` and `sw.js` exist.

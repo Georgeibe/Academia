@@ -4,7 +4,7 @@ plus, per example, the index of each word ("w").  Run after handouts_build.py:
   python3 tools/handouts_tokens.py"""
 import json, glob, os, re, sys, unicodedata as U, collections
 here = os.path.dirname(os.path.abspath(__file__)); data = os.path.join(here, '..', 'data')
-sys.path.insert(0, here); import handouts_gx as gx
+sys.path.insert(0, here); import handouts_gx as gx; import lemma_entries
 N = lambda s: U.normalize('NFC', s)
 def wn(w): return re.sub(r"[^\w’']", '', N(U.normalize('NFD', w).replace('\u0345', '').replace('\u0300', '\u0301')).lower()).replace("'", '’').replace('ʼ', '’')
 # --- site resources
@@ -182,6 +182,10 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
             new = [tr0[0].replace('personal pronoun', kind[0]), tr0[1].replace('личное местоимение', kind[1]), tr0[2].replace('პირის ნაცვალსახელი', kind[2])]
             if new[0] not in Pi: Pi[new[0]] = len(P); P.append(new)
             ww[2] = Pi[new[0]]
+    # εἶμι forms: morphological lemma linked to the main ἔρχομαι entry, as in the site texts (tools/lemma_entries.py)
+    lemma_entries.apply({'W': W, 'L': L}, lambda k: [LEX[k][1], LEX[k][2], LEX[k][3], LEX[k][4], LEX[k][5]] if k in LEX else None)
+    for li in L:
+        if li[5] == 0 and li[0] in LEX: li[5] = LEX[li[0]][6]
     # handout-specific gloss corrections (where the site lexicon's gloss does not fit the handout examples)
     for li in L:
         o = OVR.get(li[0])

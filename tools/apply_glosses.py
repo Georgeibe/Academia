@@ -9,6 +9,8 @@ Run after export_site.py:  python3 tools/apply_glosses.py
 import json, glob, os, re
 here = os.path.dirname(os.path.abspath(__file__))
 ka = json.load(open(os.path.join(here, 'gloss_ka.json'), encoding='utf-8'))
+import sys as _sys; _sys.path.insert(0, here)
+from lemma_entries import EIMI_HOMOGRAPH as _EIMI_HOMOGRAPH
 ru = json.load(open(os.path.join(here, 'gloss_ru_fixes.json'), encoding='utf-8'))
 en = json.load(open(os.path.join(here, 'gloss_en_fixes.json'), encoding='utf-8'))
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
@@ -67,6 +69,8 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         if l[0] in ru and l[4] != ru[l[0]]:
             l[4] = ru[l[0]]; nru += 1
         g = ka.get(l[0], '')
+        if not g and l[0].endswith(' (εἶμι)') and l[0][:-7] not in _EIMI_HOMOGRAPH:
+            g = ka.get(l[0][:-7], '')          # πρόειμι (εἶμι): the Georgian of πρόειμι
         if len(l) < 7:
             l.append(g)
         else:
@@ -308,6 +312,30 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     if ch:
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
+# ---------- corrections of the Greek text itself (tools/text_corrections.tsv; EDITORIAL.md) ----------
+for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
+    if not line.strip() or line.startswith('#'):
+        continue
+    t, sec, orig, corr = [unicodedata.normalize('NFC', x) for x in line.rstrip('\n').split('|')[:4]]
+    f = os.path.join(here, '..', 'data', t + '.json')
+    d = json.load(open(f, encoding='utf-8'))
+    ch, sn = sec.split('.')
+    sc = next(sc for pg in d['pages'] if str(pg[0]) == ch for sc in pg[1] if str(sc[0]) == sn)
+    txt = unicodedata.normalize('NFC', sc[1])
+    if orig in txt:
+        sc[1] = txt.replace(orig, corr, 1)
+        ow, cw = orig.split(), corr.split()
+        a, b = sc[2]
+        for i in range(a - 1, b - len(ow) + 1):     # the changed word token(s)
+            if [unicodedata.normalize('NFC', d['W'][i + k][0]) for k in range(len(ow))] == ow:
+                for k in range(len(ow)):
+                    d['W'][i + k][0] = cw[k]
+                break
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print('text correction', t, sec, orig, '->', corr)
+    elif corr not in txt:
+        print('text correction: not found', t, sec, orig)
+
 # ---------- single-token corrections (tools/token_fixes.tsv) ----------
 _TN = dict(present='P', imperfect='I', future='F', aorist='A', perfect='X', pluperfect='Y')
 _MD = dict(indicative='I', subjunctive='S', optative='O', imperative='D', infinitive='N', participle='P')
@@ -386,6 +414,9 @@ for t, fixes in _TF.items():
         for i in hits:
             w = d['W'][i]
             if lem:
+                import lemma_entries as _le
+                if lem not in idx and _le.ibo_key(lem) in idx and lem in _le.IBO2MAIN and lem not in _le.EIMI_HOMOGRAPH:
+                    lem = _le.ibo_key(lem)       # εἶμι-only lemma already renamed by lemma_entries
                 if lem not in idx:
                     if lem in _ALL:
                         src = _ALL[lem]; d['L'].append(list(src[:5]) + [0] + list(src[6:]))
@@ -847,3 +878,27 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
 # ---------- case governed by prepositions with several cases (card mark "← here") ----------
 import prep_cases
 prep_cases.run()
+
+# ---------- morphological lemma vs. main dictionary entry: εἶμι forms (tools/lemma_entries.py, EDITORIAL.md) ----------
+import lemma_entries
+_ALLE = {}
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if isinstance(d, dict):
+        for l in d.get('L', []):
+            k = unicodedata.normalize('NFC', l[0])
+            if l[5] and not k.endswith(lemma_entries.TAG) and (k not in _ALLE or not all(_ALLE[k][j] for j in (3, 4, 6))):
+                _ALLE[k] = l
+_gl = lambda k: ([_ALLE[k][1], _ALLE[k][2], _ALLE[k][3], _ALLE[k][4], _ALLE[k][6]] if k in _ALLE else None)
+_ie = 0
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if not isinstance(d, dict) or 'W' not in d or 'pages' not in d:
+        continue
+    before = json.dumps(d['L'], ensure_ascii=False)
+    n = lemma_entries.apply(d, _gl)
+    lemma_entries.recount(d)
+    if n or json.dumps(d['L'], ensure_ascii=False) != before:
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    _ie += n
+print('εἶμι forms linked to their ἔρχομαι main entry', _ie)

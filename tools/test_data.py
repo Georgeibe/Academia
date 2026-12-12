@@ -7,7 +7,7 @@ Checks every reading text listed in js/app.js (TEXTS):
   - the file exists and is valid JSON with W, L, P, pages;
   - every word points to an existing lemma (W[1]) and parse (W[2]);
   - sections (pages) cover the words in order, without gaps or overlaps;
-  - lemma entries have 7 fields, a headword, part of speech and en / ru / ka meanings
+  - lemma entries have 7 fields (8 with a main dictionary entry, which must exist), a headword, part of speech and en / ru / ka meanings
     (a missing meaning is a WARN for rarely used words, a FAIL otherwise);
   - lemma counts (L[5]) match the words;
   - parses have en / ru / ka text;
@@ -70,9 +70,15 @@ for rel in files:
     if pos - 1 != len(W):
         fail(f'{tid}: sections end at word {pos - 1}, text has {len(W)} words')
     # lemmas
+    keys = [N(l[0]) for l in L]
+    dup = sorted({k for k in keys if keys.count(k) > 1})
+    if dup:
+        fail(f'{tid}: duplicate lemma keys {" ".join(dup[:5])}')
     for i, l in enumerate(L):
-        if len(l) != 7:
+        if len(l) not in (7, 8):
             fail(f'{tid} lemma {i}: {len(l)} fields'); continue
+        if len(l) == 8 and not any(m[0] == l[7] for m in L):
+            fail(f'{tid} lemma {l[0]}: main dictionary entry {l[7]} missing from the text')
         if not l[0] or not l[1] or not l[2]:
             fail(f'{tid} lemma {i} {l[0]}: empty headword/display/pos')
         if l[5] != cnt.get(i, 0):

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the site lexicon from the corpus, E. Cherny's dictionary and LSJ.
 
-data/lexicon.json  = {"h": [[lemma, display, pos, en, ru, ka, count], ...],   headwords (sorted)
+data/lexicon.json  = {"h": [[lemma, display, pos, en, ru, ka, count, main?], ...],   headwords (sorted); main = main
+                                                                         dictionary entry of a morphological lemma
                       "f": {plain_form: [headword idx, ...]}}                  inflected forms seen in the texts
 data/lexex.json    = {lemma: [[hash, label, before, form, after], ...]}        examples for verbs from the site's texts
 
@@ -52,6 +53,7 @@ def sentence(txt, i, j):
 
 
 heads = {}                       # lemma -> [display, pos, en, ru, ka, count]
+MAIN, MAINCNT = {}, {}           # morphological lemma -> main dictionary entry; main entry -> words counted under it
 forms = defaultdict(set)         # plain form -> lemmas
 cands = defaultdict(lambda: defaultdict(list))   # verb lemma -> text id -> [(len, ex)]
 
@@ -66,6 +68,9 @@ for stem, tid, book, lab, authored in TEXTS:
             # a lemma glossed differently per text (Κῦρος: the Younger in the Anabasis, the Great in the Cyropaedia):
             # the general gloss of the textbooks covers both
             h[0:5] = [disp, pos, en, ru, ka]
+        if len(l) > 7:
+            MAIN[lem] = l[7]
+            MAINCNT[l[7]] = MAINCNT.get(l[7], 0) + cnt
         if h is None:
             heads[lem] = [disp, pos, en, ru, ka, cnt]
         else:
@@ -89,6 +94,9 @@ for stem, tid, book, lab, authored in TEXTS:
                     continue
                 lem = L[w[1]][0]
                 forms[plain(f)].add(lem)
+                if len(L[w[1]]) > 7:               # morphological lemma (εἶμι form): also under its main entry
+                    lem = L[w[1]][7]
+                    forms[plain(f)].add(lem)
                 i = txt.find(f, cur)
                 if i < 0:
                     continue
@@ -123,9 +131,13 @@ for lem in json.load(open(os.path.join(here, 'lemma_merge.json'), encoding='utf-
     if heads.get(lem, [0] * 6)[5] == 0:
         heads.pop(lem, None)
 
+# one vocabulary: a main entry counts the forms filed under its morphological lemmas too
+for m, c in MAINCNT.items():
+    if m in heads:
+        heads[m][5] += c
 order = sorted(heads, key=lambda s: (plain(s), s))
 idx = {lem: i for i, lem in enumerate(order)}
-H = [[lem] + heads[lem] for lem in order]
+H = [[lem] + heads[lem] + ([MAIN[lem]] if lem in MAIN else []) for lem in order]
 F = {}
 for f, ls in forms.items():
     F[f] = sorted(idx[l] for l in ls if l in idx)

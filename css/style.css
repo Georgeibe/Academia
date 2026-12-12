@@ -346,3 +346,8 @@ table.vbt .art,.adjt .art{opacity:.6;font-style:normal}
 .syn figure.schema figcaption{font-size:15px;margin-top:4px}
 .syn figure.schema figcaption span{font:18px "Gentium Book Plus",serif}
 .sec.flash{background:var(--hi);transition:background 1s;border-radius:6px}
+
+/* main dictionary entry of a morphological lemma (εἶμι forms → ἔρχομαι verbs) */
+.mainent { font-size: .9em; margin: .3em 0 .2em; }
+.mainent a { color: inherit; font-weight: 600; }
+.mainent .men { color: var(--mute); font-size: .92em; margin-top: .2em; }
