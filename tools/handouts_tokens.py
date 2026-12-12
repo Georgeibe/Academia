@@ -65,6 +65,8 @@ def site_page(anchor):
 _RF = ('reflexive pronoun', 'возвратное местоимение', 'უკუქცევითი ნაცვალსახელი')
 REFL = {k: _RF for k in ('ἑαυτοῦ', 'ἐμαυτοῦ', 'σεαυτοῦ', 'σαυτοῦ', 'αὑτοῦ', 'ἡμῶν αὐτῶν')}
 REFL['ἀλλήλων'] = ('reciprocal pronoun', 'взаимное местоимение', 'ურთიერთობითი ნაცვალსახელი')
+_op = os.path.join(here, 'handouts_gloss_overrides.json')
+OVR = json.load(open(_op, encoding='utf8')) if os.path.exists(_op) else {}
 FIX = {}
 def fixlem(w, lem):
     # the treebank sometimes lemmatizes οὐδέ / μηδέ (also elided) as δέ
@@ -180,6 +182,10 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
             new = [tr0[0].replace('personal pronoun', kind[0]), tr0[1].replace('личное местоимение', kind[1]), tr0[2].replace('პირის ნაცვალსახელი', kind[2])]
             if new[0] not in Pi: Pi[new[0]] = len(P); P.append(new)
             ww[2] = Pi[new[0]]
+    # handout-specific gloss corrections (where the site lexicon's gloss does not fit the handout examples)
+    for li in L:
+        o = OVR.get(li[0])
+        if o: li[1], li[3], li[4], li[6] = o[0] or li[1], o[1] or li[3], o[2] or li[4], o[3] or li[6]
     H['D'] = {'W': W, 'L': L, 'P': P}
     json.dump(H, open(p, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 print('words', tot, 'not aligned', miss)

@@ -35,3 +35,13 @@ None of the remarks in the brief concern pot_opt.
 - Ex. 1 (Apol. 28b): ru/ka tr add "мне"/"მითხრას" ('to me'), which en does not have. This is harmless and was left.
 - Ex. 7 (Isoc. 8.107) ἐπὶ τῶν μεγίστων: kept as neuter ('in the greatest matters') after reading the TEI context (108 follows with examples of Athens and Sparta's affairs).
 - Lexicon: **ὁμοιότροπος** (card lemma, Thuc. 1.6.6) has no entry in data/lexicon.json.
+
+## 6. Replacement of ex. 18 (Thuc. 8.66.5 → Thuc. 7.55.2)
+- **Why**: in Thuc. 8.66.5 (οὓς οὐκ ἄν ποτέ τις ᾤετο ἐς ὀλιγαρχίαν τραπέσθαι), ἄν can go with ᾤετο or with τραπέσθαι, so the example of the past potential was disputed. The owner's rule is to replace disputed examples.
+- **New example**: Thuc. 7.55.2 — `… καὶ ἐπειδή γε καὶ ταῖς ναυσὶν ἐκρατήθησαν, [ὃ οὐκ ἂν ᾤοντο], πολλῷ δὴ μᾶλλον ἔτι.` It matches GLAUx exactly. There is no anchor, since Thucydides is not on the site.
+- **Why it is undisputed**: Smyth § 1784 quotes ὃ οὐκ ἂν ᾤοντο itself as a past potential ("which they could not have expected"). There is no infinitive, so ἄν can only go with ᾤοντο, and there is no condition in the sentence.
+- **Content**: I wrote new rel (unchanged class: past potential), parts (ἐκρατήθησαν, ὃ, οὐκ ἂν, ᾤοντο, πολλῷ δὴ μᾶλλον ἔτι), lit, tr (en/ru/ka) and r (15 roles for 15 words). The ellipsis of ἠπόρουν, which is understood from the preceding clause, is explained in the analysis.
+- **Author balance**: unchanged (Thuc. 2, Xen. 6, Pl. 4, Dem. 3, Lys. 2, Isoc. 2, Hdt. 1).
+- **Intro**: no intro block quoted or named the old example, so the intro needed no change. The See-also entry Goodwin MT § 220, 1 (ἄν separated from its infinitive by οἴομαι) had been added for the old example; it is still correct in general and was kept.
+- **Cards**: in /tmp/rv/pot_opt.fix.tsv I deleted the old line `pot_opt|18|καὶ||adverb`, which belonged to Thuc. 8.66.5 and would now hit the wrong καί. I added 15 lines with lemma and parse for every word of the new g. The cards for ex. 18 in pot_opt.cards.tsv still show the old sentence and must be regenerated.
+- **Lexicon**: the entry for κρατέω ("prevail over, rule (+ gen.)") has no passive sense "be defeated". This is not wrong, but the learner has to work it out.
