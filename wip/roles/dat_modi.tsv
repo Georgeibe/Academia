@@ -1,0 +1,289 @@
+## ex 1 | Xen. Anab. 1.7.4 | For their host is large, and they come on with loud shouting.
+0	τὸ		art	ATR l.nom ←πλῆθος
+1	μὲν		conj	AuxY g ←ἐπίασιν
+2	γὰρ		conj	AuxY g ←ἐπίασιν
+3	πλῆθος		subj	SBJ n.nom ←ἐπίασιν
+4	πολὺ		attr	ATR a.nom ←πλῆθος
+5	καὶ		conj	AuxY c ←κραυγῇ
+6	κραυγῇ	*	adv	ADV n.dat ←ἐπίασιν
+7	πολλῇ	*	attr	ATR a.dat ←κραυγῇ
+8	ἐπίασιν·		pred	PRED verb.ind
+## ex 2 | Xen. Anab. 3.2.9 | When they heard it, the soldiers all with one impulse made obeisance to the god, and Xenophon said:
+0	ἀκούσαντες		ipred	ADV verb.ptc ←προσεκύνησαν
+1	δ’		conj	AuxY c ←καὶ
+2	οἱ		art	ATR l.nom ←στρατιῶται
+3	στρατιῶται		subj	SBJ n.nom ←προσεκύνησαν
+4	πάντες		attr	ATR p.nom ←στρατιῶται
+5	μιᾷ	*	attr	ATR m.dat ←ὁρμῇ
+6	ὁρμῇ	*	adv	ADV n.dat ←προσεκύνησαν
+7	προσεκύνησαν		pred	PRED_CO verb.ind ←καὶ
+8	τὸν		art	ATR l.acc ←θεόν
+9	θεόν,		obj	OBJ n.acc ←προσεκύνησαν
+10	καὶ		conj	COORD c
+11	ὁ		art	ATR l.nom ←Ξενοφῶν
+12	Ξενοφῶν		subj	SBJ n.nom ←εἶπε
+13	εἶπε·		pred	PRED_CO verb.ind ←καὶ
+## ex 3 | Xen. Anab. 1.8.18 | And when, as they advanced, a part of the phalanx surged forward, the part left behind broke into a run.
+0	ὡς		conj	AuxC c ←ἤρξατο
+1	δὲ		conj	AuxY c ←ἤρξατο
+2	πορευομένων		ipred	ADV verb.ptc ←ἐξεκύμαινέ
+3	ἐξεκύμαινέ		pred	ADV verb.ind ←ὡς
+4	τι		subj	SBJ p.nom ←ἐξεκύμαινέ
+5	τῆς		art	ATR l.gen ←φάλαγγος
+6	φάλαγγος,		attr	ATR n.gen ←τι
+7	τὸ		art	ATR l.acc ←ὑπολειπόμενον
+8	ὑπολειπόμενον		subj	OBJ verb.ptc ←θεῖν
+9	ἤρξατο		pred	PRED verb.ind
+10	δρόμῳ	*	adv	ADV n.dat ←θεῖν
+11	θεῖν·		ipred	OBJ verb.inf ←ἤρξατο
+## ex 4 | Xen. Anab. 6.5.14 | And Xenophon broke in eagerly and said:
+0	καὶ		conj	AuxY c ←ἔλεξεν
+1	ὁ		art	ATR l.nom ←Ξενοφῶν
+2	Ξενοφῶν		subj	SBJ n.nom ←ἔλεξεν
+3	σπουδῇ	*	adv	ADV n.dat ←ὑπολαβὼν
+4	ὑπολαβὼν		ipred	ADV verb.ptc ←ἔλεξεν
+5	ἔλεξεν·		pred	PRED verb.ind
+## ex 5 | Xen. Cyr. 7.3.11 | And Cyrus wept in silence for a while, and then he spoke:
+0	καὶ		conj	AuxY c ←δ’
+1	ὁ		art	ATR l.nom ←Κῦρος
+2	Κῦρος		subj	SBJ n.nom ←δὲ
+3	χρόνον		adv	ADV n.acc ←κατεδάκρυσεν
+4	μέν		conj	AuxY g ←δὲ
+5	τινα		attr	ATR p.acc ←χρόνον
+6	σιωπῇ	*	adv	ADV n.dat ←κατεδάκρυσεν
+7	κατεδάκρυσεν,		pred	PRED_CO verb.ind ←δὲ
+8	ἔπειτα		adv	AuxY d ←δὲ
+9	δὲ		conj	COORD c
+10	ἐφθέγξατο·		pred	PRED_CO verb.ind ←δὲ
+## ex 6 | Hdt. 9.119.1 | Oeobazus, as he was fleeing into Thrace, was caught by the Apsinthian Thracians, who sacrificed him to their local god Pleistorus after their own fashion; his c
+0	Ὀιόβαζον		obj	OBJ n.acc ←λαβόντες
+1	μέν		conj	AuxY g ←δὲ
+2	νυν		conj	AuxY g ←δὲ
+3	ἐκφεύγοντα		ipred	ATR verb.ptc ←Ὀιόβαζον
+4	ἐς		conj	AuxP r ←ἐκφεύγοντα
+5	τὴν		art	ATR l.acc ←Θρηίκην
+6	Θρηίκην		adv	OBJ n.acc ←ἐς
+7	Θρήικες		subj	SBJ a.nom ←ἔθυσαν
+8	Ἀψίνθιοι		attr	ATR a.nom ←Θρήικες
+9	λαβόντες		ipred	ADV verb.ptc ←ἔθυσαν
+10	ἔθυσαν		pred	PRED_CO verb.ind ←δὲ
+11	Πλειστώρῳ		iobj	OBJ n.dat ←ἔθυσαν
+12	ἐπιχωρίῳ		attr	ATR a.dat ←Πλειστώρῳ
+13	θεῷ		attr	OBJ n.dat ←ἔθυσαν
+14	τρόπῳ	*	adv	ADV n.dat ←ἔθυσαν
+15	τῷ	*	art	ATR l.dat ←τρόπῳ
+16	σφετέρῳ	*	attr	ATR a.dat ←τρόπῳ
+17	τοὺς		obj	OBJ l.acc ←ἐφόνευσαν
+18	δὲ		conj	COORD c
+19	μετ’		conj	AuxP r ←τοὺς
+20	ἐκείνου		attr	ATR p.gen ←μετ’
+21	ἄλλῳ	*	attr	ATR p.dat ←τρόπῳ
+22	τρόπῳ	*	adv	ADV n.dat ←ἐφόνευσαν
+23	ἐφόνευσαν.		pred	PRED_CO verb.ind ←δὲ
+## ex 7 | Xen. Mem. 3.11.10 | And that your friends are dear to you — I know you convince them of that not by words but by deeds.
+0	καὶ		conj	AuxZ c ←εὐνοϊκῶς
+1	ὅτι		conj	AuxC c ←οἶδ’
+2	ἀρεστοί		pnom	PNOM a.nom ←εἰσιν
+3	σοί		iobj	ADV p.dat ←ἀρεστοί
+4	εἰσιν		pred	OBJ verb.ind ←ὅτι
+5	οἱ		art	ATR l.nom ←φίλοι
+6	φίλοι,		subj	SBJ a.nom ←εἰσιν
+7	οἶδ’		pred	PRED verb.ind
+8	ὅτι		conj	AuxC c ←οἶδ’
+9	οὐ		conj	AuxZ d ←λόγῳ
+10	λόγῳ	*	adv	ADV_CO n.dat ←ἀλλ’
+11	ἀλλ’		conj	COORD c ←ἀναπείθεις
+12	ἔργῳ	*	adv	ADV_CO n.dat ←ἀλλ’
+13	ἀναπείθεις.		pred	OBJ verb.ind ←ὅτι
+## ex 8 | Pl. Apol. 20d | For in reality I may well be wise in this way.
+0	τῷ	*	art	ATR l.dat ←ὄντι
+1	ὄντι	*	adv	ADV verb.ptc ←κινδυνεύω
+2	γὰρ		conj	AuxY g ←κινδυνεύω
+3	κινδυνεύω		pred	PRED verb.ind
+4	ταύτην		adv	ADV p.acc ←σοφός
+5	εἶναι		ipred	OBJ verb.inf ←κινδυνεύω
+6	σοφός.		pnom	PNOM a.nom ←εἶναι
+## ex 9 | Pl. Apol. 31c | Perhaps it may seem strange that I go about giving this advice in private and busying myself with people's affairs, but do not venture to come before your assem
+0	ἴσως		adv	ADV d ←δόξειεν
+1	ἂν		conj	AuxY g ←δόξειεν
+2	οὖν		conj	AuxY g ←δόξειεν
+3	δόξειεν		pred	PRED verb.opt
+4	ἄτοπον		pnom	PNOM a.nom ←εἶναι
+5	εἶναι,		ipred	OBJ verb.inf ←δόξειεν
+6	ὅτι		conj	AuxC c ←δόξειεν
+7	δὴ		conj	AuxY g ←καὶ
+8	ἐγὼ		subj	SBJ p.nom ←δὲ
+9	ἰδίᾳ	*	adv	ADV a.dat ←συμβουλεύω
+10	μὲν		conj	AuxY g ←δὲ
+11	ταῦτα		obj	OBJ p.acc ←συμβουλεύω
+12	συμβουλεύω		pred	SBJ_CO verb.ind ←καὶ
+13	περιιὼν		ipred	ADV verb.ptc ←συμβουλεύω
+14	καὶ		conj	COORD b ←δὲ
+15	πολυπραγμονῶ,		pred	SBJ_CO verb.ind ←καὶ
+16	δημοσίᾳ	*	adv	ADV a.dat ←ἀναβαίνων
+17	δὲ		conj	COORD b ←ὅτι
+18	οὐ		conj	AuxZ d ←τολμῶ
+19	τολμῶ		pred	SBJ_CO verb.ind ←δὲ
+20	ἀναβαίνων		ipred	ADV verb.ptc ←τολμῶ
+21	εἰς		conj	AuxP r ←ἀναβαίνων
+22	τὸ		art	ATR l.acc ←πλῆθος
+23	πλῆθος		adv	OBJ n.acc ←εἰς
+24	τὸ		art	ATR l.acc ←πλῆθος
+25	ὑμέτερον		attr	ATR a.acc ←πλῆθος
+26	συμβουλεύειν		ipred	OBJ verb.inf ←τολμῶ
+27	τῇ		art	ATR l.dat ←πόλει
+28	πόλει.		iobj	OBJ n.dat ←συμβουλεύειν
+## ex 10 | Pl. Crito 43b | Then why didn't you wake me at once, instead of sitting by me in silence?
+0	εἶτα		adv	ADV d ←ἀλλὰ
+1	πῶς		adv	ADV d ←ἐπήγειράς
+2	οὐκ		conj	AuxZ d ←ἐπήγειράς
+3	εὐθὺς		adv	ADV d ←ἐπήγειράς
+4	ἐπήγειράς		pred	PRED_CO verb.ind ←ἀλλὰ
+5	με,		obj	OBJ p.acc ←ἐπήγειράς
+6	ἀλλὰ		conj	COORD b
+7	σιγῇ	*	adv	ADV n.dat ←παρακάθησαι
+8	παρακάθησαι;		pred	PRED_CO verb.ind ←ἀλλὰ
+## ex 11 | Pl. Crito 49a | Do we say that one must in no way do wrong willingly, or that in some ways one may and in others not?
+0	οὐδενὶ	*	attr	ATR p.dat ←τρόπῳ
+1	τρόπῳ	*	adv	ADV n.dat ←ἀδικητέον
+2	φαμὲν		pred	PRED verb.ind
+3	ἑκόντας		adv	ADV a.acc ←ἀδικητέον
+4	ἀδικητέον		pnom	PNOM a.acc ←εἶναι
+5	εἶναι,		ipred	OBJ_CO verb.inf ←ἢ
+6	ἢ		conj	COORD b ←φαμὲν
+7	τινὶ	*	attr	ATR p.dat ←τρόπῳ
+8	μὲν		conj	AuxY g ←δὲ
+9	ἀδικητέον		pred	PNOM a.acc ←E
+10	τρόπῳ	*	adv	ADV_CO n.dat ←δὲ
+11	τινὶ	*	attr	ATR p.dat ←E
+12	δὲ		conj	COORD b ←ἀδικητέον
+13	οὔ;		conj	AuxZ d ←E
+## ex 12 | Pl. Leg. 4.713a | Then shouldn't we proceed in this way?
+0	οὐκοῦν		conj	AuxY g ←χρὴ
+1	χρὴ		pred	PRED verb.ind
+2	ταύτῃ	*	adv	OBJ p.dat ←δρᾶν
+3	δρᾶν;		ipred	SBJ verb.inf ←χρὴ
+## ex 13 | Lys. 3.15 | After this the boy took refuge in a fuller's shop, but these men burst in after him and began dragging him off by force, while he shouted, screamed and called o
+0	μετὰ		conj	AuxP r ←δὲ
+1	δὲ		conj	AuxY c ←δὲ
+2	ταῦτα		adv	ADV p.acc ←μετὰ
+3	τὸ		art	ATR l.nom ←μειράκιον
+4	μὲν		conj	AuxY g ←δὲ
+5	μειράκιον		subj	SBJ n.nom ←κατέφυγεν
+6	εἰς		conj	AuxP r ←κατέφυγεν
+7	γναφεῖον		adv	OBJ n.acc ←εἰς
+8	κατέφυγεν,		pred	PRED_CO verb.ind ←δὲ
+9	οὗτοι		subj	SBJ p.nom ←ἦγον
+10	δὲ		conj	COORD c
+11	συνεισπεσόντες		ipred	ADV verb.ptc ←ἦγον
+12	ἦγον		pred	PRED_CO verb.ind ←δὲ
+13	αὐτὸν		obj	OBJ p.acc ←ἦγον
+14	βίᾳ	*	adv	ADV n.dat ←ἦγον
+15	βοῶντα		ipred	ADV_CO verb.ptc ←καὶ
+16	καὶ		conj	AuxY c ←καὶ
+17	κεκραγότα		ipred	ADV_CO verb.ptc ←καὶ
+18	καὶ		conj	COORD c ←ἦγον
+19	μαρτυρόμενον.		ipred	ADV_CO verb.ptc ←καὶ
+## ex 14 | Lys. 19.53 | So if we seem to you to speak reasonably and to offer sufficient proofs, gentlemen of the jury, take pity on us by all means.
+0	εἰ		conj	AuxC c ←ἐλεήσατε
+1	οὖν		conj	AuxY g ←ἐλεήσατε
+2	δοκοῦμεν		pred	ADV verb.ind ←εἰ
+3	εἰκότα		obj	OBJ verb.ptc ←λέγειν
+4	λέγειν		ipred	OBJ_CO verb.inf ←καὶ
+5	καὶ		conj	COORD b ←δοκοῦμεν
+6	ἱκανὰ		attr	ATR a.acc ←τεκμήρια
+7	τεκμήρια		obj	OBJ n.acc ←παρέχεσθαι
+8	παρέχεσθαι,		ipred	OBJ_CO verb.inf ←καὶ
+9	ὦ		conj	AuxZ i ←ἄνδρες
+10	ἄνδρες		-	ExD n.voc ←ἐλεήσατε
+11	δικασταί,		-	APOS n.voc ←ἄνδρες
+12	πάσῃ	*	attr	ATR a.dat ←τέχνῃ
+13	τέχνῃ	*	adv	ADV_CO n.dat ←καὶ
+14	καὶ	*	conj	COORD b ←ἐλεήσατε
+15	μηχανῇ	*	adv	ADV_CO n.dat ←καὶ
+16	ἐλεήσατε·		pred	PRED verb.imp
+## ex 15 | Thuc. 7.40.3 | And they, amid great confusion and most of them without having eaten, embarked in no order and only with difficulty at last put out against the enemy.
+0	οἱ		art	ATR l.nom ←Συρακόσιοι
+1	δὲ		conj	AuxY c ←ἀντανήγοντο
+2	διὰ		conj	AuxP r ←πλείους
+3	πολλοῦ		attr	ATR a.gen ←θορύβου
+4	θορύβου		adv	ADV n.gen ←διὰ
+5	καὶ		conj	AuxY c ←ἄσιτοι
+6	ἄσιτοι		attr	ATR a.nom ←πλείους
+7	οἱ		art	ATR l.nom ←πλείους
+8	πλείους		subj	SBJ a.nom ←ἀντανήγοντο
+9	οὐδενὶ	*	attr	ATR p.dat ←κόσμῳ
+10	κόσμῳ	*	adv	ADV n.dat ←ἐσβάντες
+11	ἐσβάντες		ipred	ADV verb.ptc ←ἀντανήγοντο
+12	μόλις		adv	ADV d ←ἀντανήγοντο
+13	ποτὲ		adv	ADV d ←ἀντανήγοντο
+14	ἀντανήγοντο.		pred	PRED verb.ind
+## ex 16 | Thuc. 4.127.1 | When the barbarians saw this, they pressed upon them with much shouting and uproar, thinking that he was fleeing and that they would overtake and destroy him.
+0	οἱ		art	ATR l.nom ←βάρβαροι
+1	δὲ		conj	AuxY c ←προσέκειντο
+2	βάρβαροι		subj	SBJ a.nom ←προσέκειντο
+3	ἰδόντες		ipred	ADV verb.ptc ←προσέκειντο
+4	πολλῇ	*	attr	ATR a.dat ←βοῇ
+5	βοῇ	*	adv	ADV_CO n.dat ←καὶ
+6	καὶ	*	conj	COORD c ←ἰδόντες
+7	θορύβῳ	*	adv	ADV_CO n.dat ←καὶ
+8	προσέκειντο,		pred	PRED verb.ind
+9	νομίσαντες		ipred	ADV verb.ptc ←προσέκειντο
+10	φεύγειν		ipred	OBJ_CO verb.inf ←καὶ
+11	τε		conj	AuxY c ←καὶ
+12	αὐτὸν		isubj	OBJ p.acc ←φεύγειν
+13	καὶ		conj	COORD c ←νομίσαντες
+14	καταλαβόντες		ipred	OBJ_CO verb.ptc ←καὶ
+15	διαφθερεῖν.		ipred	CO verb.inf ←φεύγειν
+## ex 17 | Thuc. 2.94.3 | Having reached Megara, they went back again towards Corinth by land.
+0	ἀφικόμενοι		ipred	ADV verb.ptc ←ἀπεχώρησαν
+1	δὲ		conj	AuxY c ←ἀπεχώρησαν
+2	ἐς		conj	AuxP r ←ἀφικόμενοι
+3	τὰ		art	ATR l.acc ←Μέγαρα
+4	Μέγαρα		adv	OBJ n.acc ←ἐς
+5	πάλιν		adv	ADV d ←ἀφικόμενοι
+6	ἐπὶ		conj	AuxP r ←ἀπεχώρησαν
+7	τῆς		art	ATR l.gen ←Κορίνθου
+8	Κορίνθου		adv	OBJ n.gen ←ἐπὶ
+9	ἀπεχώρησαν		pred	PRED verb.ind
+10	πεζῇ	*	adv	ADV a.dat ←ἀπεχώρησαν
+## ex 18 | Dem. 19.163 | With such haste and eagerness did they travel then!
+0	τοσαύτῃ	*	attr	ATR p.dat ←σπουδῇ
+1	σπουδῇ	*	adv	ADV_CO n.dat ←καὶ
+2	καὶ	*	conj	COORD c ←ἐχώρουν
+3	προθυμίᾳ	*	adv	ADV_CO n.dat ←καὶ
+4	τότ’		adv	ADV d ←ἐχώρουν
+5	ἐχώρουν.		pred	PRED verb.ind
+## ex 19 | Dem. 21.148 | (His speeches?) In them he has never said anything good in public, while in private he speaks ill of everybody.
+0	ἐν		conj	AuxP r ←εἶπ’
+1	οἷς		adv	ADV p.dat ←ἐν
+2	κοινῇ	*	adv	ADV d ←εἶπ’
+3	μὲν		conj	AuxY g ←δ’
+4	οὐδὲν		obj	OBJ p.acc ←εἶπ’
+5	πώποτ’		adv	ADV d ←εἶπ’
+6	εἶπ’		pred	PRED_CO verb.ind ←δ’
+7	ἀγαθόν,		attr	ATR a.acc ←οὐδὲν
+8	κακῶς		adv	ADV d ←λέγει
+9	δ’		conj	COORD c
+10	ἰδίᾳ	*	adv	ADV a.dat ←λέγει
+11	πάντας		attr	ATR p.acc ←ἀνθρώπους
+12	ἀνθρώπους		obj	OBJ n.acc ←λέγει
+13	λέγει.		pred	PRED_CO verb.ind ←δ’
+## ex 20 | Isoc. 4.162 | Hecatomnos, the governor of Caria, has in reality been in revolt for a long time now, and will openly admit it whenever we wish.
+0	Ἑκατόμνως		subj	OBJ n.acc ←ἀφέστηκεν
+1	δ’		conj	AuxY c ←δ’
+2	ὁ		art	ATR l.nom ←ἐπίσταθμος
+3	Καρίας		attr	ATR n.gen ←ἐπίσταθμος
+4	ἐπίσταθμος		attr	SBJ a.nom ←δ’
+5	τῇ	*	art	ATR l.dat ←ἀληθείᾳ
+6	μὲν	*	conj	AuxY g ←δ’
+7	ἀληθείᾳ	*	adv	ADV n.dat ←ἀφέστηκεν
+8	πολὺν		attr	ATR a.acc ←χρόνον
+9	ἤδη		adv	ADV d ←ἀφέστηκεν
+10	χρόνον		adv	ADV n.acc ←ἀφέστηκεν
+11	ἀφέστηκεν,		pred	PRED_CO verb.ind ←δ’
+12	ὁμολογήσει		pred	PRED_CO verb.ind ←δ’
+13	δ’		conj	COORD c
+14	ὅταν		conj	AuxC c ←ὁμολογήσει
+15	ἡμεῖς		subj	SBJ p.nom ←βουληθῶμεν
+16	βουληθῶμεν.		pred	ADV verb.subj ←ὅταν

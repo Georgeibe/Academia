@@ -1,0 +1,294 @@
+## ex 1 | Xen. Anab. 4.1.19 | … Xenophon went to Cheirisophus and reproached him for not waiting, so that they had been forced to fight and retreat at the same time.
+0	ὁ		art	ATR l.nom ←Ξενοφῶν
+1	Ξενοφῶν		subj	SBJ n.nom ←εἶχεν
+2	ἐλθὼν		ipred	ADV verb.ptc ←ᾐτιᾶτο
+3	πρὸς		conj	AuxP r ←ἐλθὼν
+4	τὸν		art	ATR l.acc ←Χειρίσοφον
+5	Χειρίσοφον		adv	OBJ n.acc ←πρὸς
+6	ᾐτιᾶτο		pred	PRED verb.ind
+7	αὐτὸν		obj	OBJ p.acc ←ᾐτιᾶτο
+8	ὅτι	*	conj	AuxC c ←ᾐτιᾶτο
+9	οὐχ	*	conj	AuxZ d ←ὑπέμενεν
+10	ὑπέμενεν,	*	pred	OBJ_CO verb.ind ←ἀλλ’
+11	ἀλλ’	*	conj	COORD c ←ὅτι
+12	ἠναγκάζοντο	*	pred	OBJ_CO verb.ind ←ἀλλ’
+13	φεύγοντες	*	ipred	ADV verb.ptc ←ἠναγκάζοντο
+14	ἅμα	*	adv	ADV d ←μάχεσθαι
+15	μάχεσθαι	*	ipred	OBJ verb.inf ←ἠναγκάζοντο
+## ex 2 | Isoc. 4.73 | But that is exactly why I can praise our city all the more: having met such rivals, it surpassed them by so much.
+0	ἀλλὰ		conj	AuxY c ←ἔχω
+1	διὰ		conj	AuxP r ←ἔχω
+2	τοῦτο		adv	ADV p.acc ←διὰ
+3	καὶ		conj	AuxZ c ←μᾶλλον
+4	μᾶλλον		adv	ADV d ←ἐπαινεῖν
+5	ἐπαινεῖν		ipred	OBJ verb.inf ←ἔχω
+6	ἔχω		pred	PRED verb.ind
+7	τὴν		art	ATR l.acc ←πόλιν
+8	πόλιν,		obj	OBJ n.acc ←ἐπαινεῖν
+9	ὅτι	*	conj	AuxC c ←ἐπαινεῖν
+10	τοιούτων	*	attr	ATR p.gen ←ἀνταγωνιστῶν
+11	ἀνταγωνιστῶν	*	iobj	OBJ n.gen ←τυχοῦσα
+12	τυχοῦσα	*	ipred	ADV verb.ptc ←διήνεγκεν
+13	τοσοῦτον	*	adv	OBJ p.acc ←διήνεγκεν
+14	αὐτῶν	*	iobj	ATR p.gen ←τοσοῦτον
+15	διήνεγκεν	*	pred	ADV verb.ind ←ὅτι
+## ex 3 | Lys. 24.1 | Members of the Council, I am almost grateful to my accuser for having brought this case against me.
+0	οὐ		conj	AuxZ d ←δέω
+1	πολλοῦ		adv	OBJ a.gen ←δέω
+2	δέω		pred	PRED verb.ind
+3	χάριν		obj	OBJ n.acc ←ἔχειν
+4	ἔχειν,		ipred	OBJ verb.inf ←δέω
+5	ὦ		conj	AuxZ i ←βουλή
+6	βουλή,		-	ExD n.voc ←δέω
+7	τῷ		art	ATR l.dat ←κατηγόρῳ
+8	κατηγόρῳ,		iobj	OBJ a.dat ←ἔχειν
+9	ὅτι	*	conj	AuxC c ←δέω
+10	μοι	*	iobj	ADV p.dat ←παρεσκεύασε
+11	παρεσκεύασε	*	pred	ADV verb.ind ←ὅτι
+12	τὸν	*	art	ATR l.acc ←ἀγῶνα
+13	ἀγῶνα	*	obj	OBJ n.acc ←παρεσκεύασε
+14	τουτονί	*	attr	ATR p.acc ←ἀγῶνα
+## ex 4 | Lys. 13.54 | Agoratus, however, was released, because in the eyes of the Thirty he had done them the greatest service.
+0	Ἀγόρατος		subj	SBJ n.nom ←ἀφείθη
+1	δὲ		conj	AuxY b ←ἀφείθη
+2	ἀφείθη,		pred	PRED verb.ind
+3	διότι	*	conj	AuxC c ←ἀφείθη
+4	ἐδόκει	*	pred	ADV verb.ind ←διότι
+5	ἐκείνοις	*	iobj	OBJ p.dat ←ἐδόκει
+6	τὰ	*	art	ATR l.acc ←ἥδιστα
+7	ἥδιστα	*	obj	OBJ a.acc ←πεποιηκέναι
+8	πεποιηκέναι	*	ipred	OBJ verb.inf ←ἐδόκει
+## ex 5 | Pl. Apol. 27c | I take it that you agree, since you do not answer.
+0	τίθημι		pred	PRED verb.ind
+1	γάρ		conj	AuxY g ←τίθημι
+2	σε		isubj	SBJ p.acc ←ὁμολογοῦντα
+3	ὁμολογοῦντα,		ipred	OBJ verb.ptc ←τίθημι
+4	ἐπειδὴ	*	conj	AuxC c ←τίθημι
+5	οὐκ	*	conj	AuxZ d ←ἀποκρίνῃ
+6	ἀποκρίνῃ	*	pred	ADV verb.ind ←ἐπειδὴ
+## ex 6 | Pl. Apol. 21a | His brother here will testify to you about this, since Chaerephon himself is dead.
+0	καὶ		conj	AuxY b ←μαρτυρήσει
+1	τούτων		adv	ADV p.gen ←πέρι
+2	πέρι		conj	AuxP r ←μαρτυρήσει
+3	ὁ		art	ATR l.nom ←ἀδελφὸς
+4	ἀδελφὸς		subj	SBJ n.nom ←μαρτυρήσει
+5	ὑμῖν		iobj	OBJ p.dat ←μαρτυρήσει
+6	αὐτοῦ		adv	ADV d ←μαρτυρήσει
+7	οὑτοσὶ		attr	ATR p.nom ←ἀδελφὸς
+8	μαρτυρήσει,		pred	PRED verb.ind
+9	ἐπειδὴ	*	conj	AuxC c ←μαρτυρήσει
+10	ἐκεῖνος	*	subj	SBJ p.nom ←τετελεύτηκεν
+11	τετελεύτηκεν	*	pred	ADV verb.ind ←ἐπειδὴ
+## ex 7 | Isoc. 13.11 | But since that is not the case, I should like those who talk such nonsense to stop.
+0	ἐπειδὴ	*	conj	AuxC c ←βουλοίμην
+1	δ’	*	conj	AuxY c ←βουλοίμην
+2	οὐχ	*	conj	AuxZ d ←ἔχει
+3	οὕτως	*	adv	ADV d ←ἔχει
+4	ἔχει	*	pred	ADV verb.ind ←ἐπειδὴ
+5	βουλοίμην		pred	PRED verb.opt
+6	ἂν		conj	AuxY g ←βουλοίμην
+7	παύσασθαι		ipred	OBJ verb.inf ←βουλοίμην
+8	τοὺς		art	ATR l.acc ←φλυαροῦντας
+9	φλυαροῦντας·		isubj	OBJ verb.ptc ←παύσασθαι
+## ex 8 | Pl. Apol. 26d | (Meletus:) “No, by Zeus, gentlemen of the jury — for he says that the sun is a stone and the moon is earth.”
+0	μὰ		conj	AuxP r ←E
+1	Δί’,		-	ExD n.acc ←μὰ
+2	ὦ		conj	AuxZ i ←ἄνδρες
+3	ἄνδρες		-	ExD n.voc ←E
+4	δικασταί,		-	APOS n.voc ←ἄνδρες
+5	ἐπεὶ	*	conj	AuxC c ←E
+6	τὸν	*	art	ATR l.acc ←ἥλιον
+7	μὲν	*	conj	AuxY g ←δὲ
+8	ἥλιον	*	isubj	SBJ n.acc ←εἶναι
+9	λίθον	*	pnom	PNOM n.acc ←εἶναι
+10	φησὶν	*	pred	ADV verb.ind ←ἐπεὶ
+11	εἶναι,	*	ipred	OBJ_CO verb.inf ←δὲ
+12	τὴν	*	art	ATR l.acc ←σελήνην
+13	δὲ	*	conj	COORD b ←φησὶν
+14	σελήνην	*	isubj	SBJ n.acc ←E
+15	γῆν	*	pnom	PNOM n.acc ←E
+## ex 9 | Pl. Apol. 37a | For, I believe, if you had a law, as other peoples do, that capital cases should be tried not in a single day but over several, you would have been convinced.
+0	ἐπεί,	*	conj	?
+1	ὡς	*	conj	?
+2	ἐγᾦμαι,	*	pred	?
+3	εἰ	*	conj	?
+4	ἦν	*	pred	?
+5	ὑμῖν	*	iobj	?
+6	νόμος,	*	subj	?
+7	ὥσπερ	*	conj	?
+8	καὶ	*	conj	?
+9	ἄλλοις	*	attr	?
+10	ἀνθρώποις,	*	iobj	?
+11	περὶ	*	conj	?
+12	θανάτου	*	adv	?
+13	μὴ	*	conj	?
+14	μίαν	*	attr	?
+15	ἡμέραν	*	adv	?
+16	μόνον	*	adv	?
+17	κρίνειν	*	ipred	?
+18	ἀλλὰ	*	conj	?
+19	πολλάς,	*	adv	?
+20	ἐπείσθητε	*	pred	?
+21	ἄν	*	conj	?
+## ex 10 | Dem. 1.1 | Since this is so, you ought to be eager to listen to anyone who wishes to give advice.
+0	ὅτε	*	conj	AuxC c ←προσήκει
+1	τοίνυν	*	conj	AuxY g ←προσήκει
+2	τοῦθ’	*	subj	SBJ p.nom ←ἔχει
+3	οὕτως	*	adv	ADV d ←ἔχει
+4	ἔχει	*	pred	ADV verb.ind ←ὅτε
+5	προσήκει		pred	PRED verb.ind
+6	προθύμως		adv	ADV d ←ἀκούειν
+7	ἐθέλειν		ipred	SBJ verb.inf ←προσήκει
+8	ἀκούειν		ipred	OBJ verb.inf ←ἐθέλειν
+9	τῶν		art	ATR l.gen ←βουλομένων
+10	βουλομένων		iobj	OBJ verb.ptc ←ἀκούειν
+11	συμβουλεύειν·		ipred	OBJ verb.inf ←βουλομένων
+## ex 11 | Pl. Cra. 407d | So, in heaven’s name, let us leave the gods alone, for I am afraid to discuss them.
+0	ἐκ		conj	AuxP r ←ἀπαλλαγῶμεν
+1	μὲν		conj	AuxY g ←ἀπαλλαγῶμεν
+2	οὖν		conj	AuxY g ←ἀπαλλαγῶμεν
+3	τῶν		art	ATR l.gen ←θεῶν
+4	θεῶν		iobj	ADV n.gen ←ἐκ
+5	πρὸς		conj	AuxP r ←ἀπαλλαγῶμεν
+6	θεῶν		-	OBJ n.gen ←πρὸς
+7	ἀπαλλαγῶμεν,		pred	PRED verb.subj
+8	ὡς	*	conj	AuxC c ←ἀπαλλαγῶμεν
+9	ἐγὼ	*	subj	SBJ p.nom ←δέδοικα
+10	δέδοικα	*	pred	ADV verb.ind ←ὡς
+11	περὶ	*	conj	AuxP r ←διαλέγεσθαι
+12	αὐτῶν	*	adv	ADV p.gen ←περὶ
+13	διαλέγεσθαι	*	ipred	OBJ verb.inf ←δέδοικα
+## ex 12 | Xen. Anab. 1.5.14 | But Clearchus was angry that, when he himself had nearly been stoned to death, Proxenus should speak so mildly of what had happened to him…
+0	ὁ		subj	ATR l.nom ←Πρόξενος
+1	δ’		conj	AuxY c ←ἐχαλέπαινεν
+2	ἐχαλέπαινεν		pred	PRED verb.ind
+3	ὅτι	*	conj	AuxC c ←ἐχαλέπαινεν
+4	αὐτοῦ	*	isubj	SBJ p.gen ←δεήσαντος
+5	ὀλίγου	*	adv	SBJ a.gen ←δεήσαντος
+6	δεήσαντος	*	ipred	ADV verb.ptc ←λέγοι
+7	καταλευσθῆναι	*	ipred	OBJ verb.inf ←δεήσαντος
+8	πράως	*	adv	ADV d ←καταλευσθῆναι
+9	λέγοι	*	pred	OBJ_CO verb.opt ←τε
+10	τὸ	*	art	ATR l.acc ←πάθος
+11	αὑτοῦ	*	attr	ATR p.gen ←πάθος
+12	πάθος	*	obj	OBJ n.acc ←καταλευσθῆναι
+## ex 13 | Thuc. 2.21.3 | … they were furious with Pericles … and reviled him because, though he was their general, he would not lead them out to fight.
+0	τὸν		art	ATR l.acc ←Περικλέα
+1	Περικλέα		obj	OBJ n.acc ←εἶχον
+2	ἐν		conj	AuxP r ←εἶχον
+3	ὀργῇ		adv	ADV n.dat ←ἐν
+4	εἶχον,		pred	PRED_CO verb.ind ←ἀλλ’
+5	ἀλλ’		conj	COORD c
+6	ἐκάκιζον		pred	PRED_CO verb.ind ←ἀλλ’
+7	ὅτι	*	conj	AuxC c ←ἐκάκιζον
+8	στρατηγὸς	*	pnom	PNOM n.nom ←ὢν
+9	ὢν	*	ipred	ADV verb.ptc ←ἐπεξάγοι
+10	οὐκ	*	conj	AuxZ d ←ἐπεξάγοι
+11	ἐπεξάγοι	*	pred	OBJ_CO verb.opt ←τε
+## ex 14 | Xen. Mem. 2.7.13 | (The sheep to its master:) “You act strangely: to us … you give nothing …, yet to the dog … you give a share of the very food you have yourself.”
+0	θαυμαστὸν		obj	ADV a.acc ←ποιεῖς
+1	ποιεῖς,		pred	PRED verb.ind
+2	ὃς	*	subj	SBJ p.nom ←δὲ
+3	ἡμῖν	*	iobj	OBJ p.dat ←δίδως
+4	μὲν	*	conj	AuxY g ←δίδως
+5	οὐδὲν	*	obj	OBJ p.acc ←δίδως
+6	δίδως	*	pred	SBJ_CO verb.ind ←δὲ
+7	τῷ	*	art	ATR l.dat ←κυνί
+8	δὲ	*	conj	COORD b ←ποιεῖς
+9	κυνί	*	iobj	OBJ n.dat ←μεταδίδως
+10	μεταδίδως	*	pred	SBJ_CO verb.ind ←δὲ
+11	οὗπερ	*	obj	OBJ p.gen ←ἔχεις
+12	αὐτὸς	*	subj	ADV p.nom ←ἔχεις
+13	ἔχεις	*	pred	ATR verb.ind ←σίτου
+14	σίτου	*	iobj	OBJ n.gen ←μεταδίδως
+## ex 15 | Xen. Mem. 2.3.15 | “What you say is absurd, Socrates, and not at all like you — since you are telling me, the younger brother, to take the first step!”
+0	ἄτοπα		obj	OBJ a.acc ←λέγεις
+1	λέγεις,		pred	PRED verb.ind
+2	ὦ		conj	AuxZ i ←Σώκρατες
+3	Σώκρατες,		-	ExD n.voc ←λέγεις
+4	καὶ		conj	AuxZ d ←οὐδαμῶς
+5	οὐδαμῶς		adv	ADV d ←λέγεις
+6	πρὸς		conj	AuxP r ←οὐδαμῶς
+7	σοῦ,		adv	ADV p.gen ←πρὸς
+8	ὅς	*	subj	SBJ p.nom ←κελεύεις
+9	γε	*	conj	AuxZ d ←ὅς
+10	κελεύεις	*	pred	ATR verb.ind ←σοῦ
+11	ἐμὲ	*	obj	SBJ p.acc ←καθηγεῖσθαι
+12	νεώτερον	*	pnom	PNOM a.acc ←ὄντα
+13	ὄντα	*	ipred	ADV verb.ptc ←καθηγεῖσθαι
+14	καθηγεῖσθαι	*	ipred	OBJ verb.inf ←κελεύεις
+## ex 16 | Pl. Euthphr. 6b | For what can we say, seeing that we ourselves admit that we know nothing about these things?
+0	τί		obj	OBJ p.acc ←φήσομεν
+1	γὰρ		conj	AuxY g ←φήσομεν
+2	καὶ		conj	AuxZ d ←φήσομεν
+3	φήσομεν,		pred	PRED verb.ind
+4	οἵ	*	subj	SBJ p.nom ←ὁμολογοῦμεν
+5	γε	*	conj	AuxZ d ←οἵ
+6	καὶ	*	conj	AuxZ d ←αὐτοὶ
+7	αὐτοὶ	*	subj	ADV p.nom ←οἵ
+8	ὁμολογοῦμεν	*	pred	SBJ verb.ind ←φήσομεν
+9	περὶ	*	conj	AuxP r ←εἰδέναι
+10	αὐτῶν	*	adv	ADV p.gen ←περὶ
+11	μηδὲν	*	obj	OBJ p.acc ←εἰδέναι
+12	εἰδέναι	*	ipred	OBJ verb.inf ←ὁμολογοῦμεν
+## ex 17 | Lys. 31.31 | How can it be right for this man, who did not join in the dangers even at the very last, to be honoured before those who accomplished the deed…?
+0	πῶς		adv	ADV d ←ἐστι
+1	δ’		conj	AuxY c ←ἐστι
+2	εἰκός		pnom	PNOM verb.ptc ←ἐστι
+3	ἐστι		pred	PRED verb.ind
+4	τοῦτον,		isubj	SBJ p.acc ←ἐστι
+5	ὃς	*	subj	SBJ p.nom ←ἦλθε
+6	οὐδὲ	*	conj	?
+7	τελευταῖος	*	adv	ADV a.nom ←ἦλθε
+8	ἐπὶ	*	conj	AuxP r ←ἦλθε
+9	τοὺς	*	art	ATR l.acc ←κινδύνους
+10	κινδύνους	*	adv	OBJ n.acc ←ἐπὶ
+11	ἦλθε	*	pred	ATR verb.ind ←τοῦτον
+12	πρότερον		adv	ADV d ←τιμηθῆναι
+13	τῶν		art	ATR l.gen ←κατεργασαμένων
+14	κατεργασαμένων		iobj	ADV verb.ptc ←πρότερον
+15	τιμηθῆναι;		ipred	OBJ verb.inf ←ἦλθε
+## ex 18 | Thuc. 7.58.4 | … the Sicilian Greeks themselves supplied a larger force in every arm, since they lived in great cities.
+0	οἱ		art	ATR l.nom ←Σικελιῶται
+1	Σικελιῶται		subj	SBJ n.nom ←παρέσχοντο
+2	αὐτοὶ		attr	ADV p.nom ←Σικελιῶται
+3	πλῆθος		obj	OBJ n.acc ←παρέσχοντο
+4	πλέον		attr	ATR a.acc ←πλῆθος
+5	κατὰ		conj	AuxP r ←παρέσχοντο
+6	πάντα		adv	ADV p.acc ←κατὰ
+7	παρέσχοντο		pred	PRED verb.ind
+8	ἅτε	*	conj	ADV d ←οἰκοῦντες
+9	μεγάλας	*	attr	ATR a.acc ←πόλεις
+10	πόλεις	*	obj	OBJ n.acc ←οἰκοῦντες
+11	οἰκοῦντες	*	ipred	ADV verb.ptc ←παρέσχοντο
+## ex 19 | Xen. Cyr. 8.5.8 | He himself, first of all, took up his position in the middle of the camp, on the ground that this was the safest place.
+0	καὶ		conj	AuxZ c ←ἐπεμέλετο
+1	αὐτὸς		subj	SBJ p.nom ←κατετίθετο
+2	μὲν		conj	AuxY g ←κατετίθετο
+3	δὴ		conj	AuxY g ←κατετίθετο
+4	πρῶτον		adv	ADV a.acc ←κατετίθετο
+5	ἑαυτὸν		obj	OBJ p.acc ←κατετίθετο
+6	ἐν		conj	AuxP r ←κατετίθετο
+7	μέσῳ		adv	ADV a.dat ←ἐν
+8	κατετίθετο		pred	PRED verb.ind
+9	τοῦ		art	ATR l.gen ←στρατοπέδου
+10	στρατοπέδου,		attr	ATR n.gen ←μέσῳ
+11	ὡς	*	conj	AuxZ c ←οὔσης
+12	ταύτης	*	attr	ATR p.gen ←χώρας
+13	τῆς	*	art	ATR l.gen ←χώρας
+14	χώρας	*	isubj	SBJ n.gen ←οὔσης
+15	ἐχυρωτάτης	*	pnom	PNOM a.gen ←οὔσης
+16	οὔσης	*	ipred	ADV verb.ptc ←κατετίθετο
+## ex 20 | Xen. Anab. 2.4.3 | For now he is luring us into staying because his army is scattered.
+0	καὶ		conj	AuxZ c ←Ἕλλησι
+1	νῦν		adv	ADV d ←ὑπάγεται
+2	μὲν		conj	AuxY g ←ὑπάγεται
+3	ἡμᾶς		obj	SBJ p.acc ←μένειν
+4	ὑπάγεται		pred	PRED verb.ind
+5	μένειν		ipred	OBJ verb.inf ←ὑπάγεται
+6	διὰ	*	conj	AuxP r ←μένειν
+7	τὸ	*	art	ATR l.acc ←διεσπάρθαι
+8	διεσπάρθαι	*	ipred	ADV verb.inf ←διὰ
+9	αὐτοῦ	*	attr	ATR p.gen ←στράτευμα
+10	τὸ	*	art	ATR l.acc ←στράτευμα
+11	στράτευμα	*	isubj	OBJ n.acc ←διεσπάρθαι

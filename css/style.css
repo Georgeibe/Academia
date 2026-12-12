@@ -337,3 +337,12 @@ table.vbt .art,.adjt .art{opacity:.6;font-style:normal}
 .sxleg .sxk::before{content:"";display:inline-block;width:1.4em;height:3px;margin-right:6px;vertical-align:.25em}
 .sxleg .sx-i{color:var(--sx-i)} .sxleg .sx-i::before{background:var(--sx-i)} .sxleg .sx-p{color:var(--sx-p)} .sxleg .sx-p::before{background:var(--sx-p)} .sxleg .sx-m{color:var(--sx-m)} .sxleg .sx-m::before{background:var(--sx-m)}
 .sxleg small{color:var(--mute)}
+.syn .synq{width:100%;box-sizing:border-box;font:inherit;padding:10px 14px;margin:4px 0 6px;border:1px solid var(--line,#c9bba0);border-radius:10px;background:var(--card,transparent);color:var(--ink)}
+.syn .also{font-size:14px;color:var(--mute);margin:2px 0 4px}
+.syn figure.schema{margin:6px 0;overflow-x:auto}
+.syn figure.schema svg{width:100%;max-width:640px;height:auto;color:var(--ink)}
+.syn figure.schema .sg{font:18px "Gentium Book Plus",serif;fill:currentColor}
+.syn figure.schema .sl{font:12px Inter,system-ui,sans-serif;fill:currentColor;fill-opacity:.75}
+.syn figure.schema figcaption{font-size:15px;margin-top:4px}
+.syn figure.schema figcaption span{font:18px "Gentium Book Plus",serif}
+.sec.flash{background:var(--hi);transition:background 1s;border-radius:6px}

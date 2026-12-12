@@ -1,0 +1,100 @@
+obl_opt#1	OK	
+obl_opt#2	OK	
+obl_opt#3	PARTIAL	governor is ἐννοηθέντες (καὶ ὅτι coordinated with οἷα-clause), not πάσχουσιν which is the verb of the οἷα indirect question
+obl_opt#4	OK	ἐτύγχανον λέγων (past) inside direct speech
+obl_opt#5	WRONG	οἶδα is primary; ὅτι-clause has potential opt. ἂν ἐπιπολάζοι; κινοίη is protasis of εἰ+opt (FLV) comparison, not oblique
+obl_opt#6	OK	
+obl_opt#7	OK	
+obl_opt#8	OK	
+obl_opt#9	PARTIAL	ὅτι is causal (reason as subject's thought, opt. after past) - acceptable as oblique, but governor is ἐνόμιζε, not εἶναι
+obl_opt#10	OK	
+obl_opt#11	OK	
+obl_opt#12	OK	
+obl_opt#13	OK	
+obl_opt#14	WRONG	ὅτι μάλιστα = 'as much as possible' (superlative), not a conjunction; ἐοίκοι is in a ὅπως final clause (final_opt)
+obl_opt#15	OK	
+obl_opt#16	OK	ὅτι here = ὅ τι (indirect question after ἀπορῶν), optative after past ἐγράψω - still oblique opt., but ὅτι is a pronoun not 'that'
+obl_opt#17	WRONG	ὅπως ὅτι πλείστων = final clause with superlative ὅτι; εἴποι is final_opt after ἐκέλευσεν
+obl_opt#18	OK	historic present λέγουσιν
+obl_opt#19	OK	
+obl_opt#20	OK	
+obl_opt#21	OK	
+obl_opt#22	WRONG	ὅτι recitativum + direct speech (1st pers.): οὐκ ἂν δεξαίμην is potential optative, not oblique
+obl_opt#23	OK	
+obl_opt#24	OK	
+obl_opt#25	OK	
+iter_opt#1	OK	ὥσπερ ὁπότε ... πορεύοιτο, general past (εἶχον)
+iter_opt#2	WRONG	optative by assimilation to potential opt. δύναιτο ἄν (Smyth 2186), not past iterative
+iter_opt#3	OK	ἧκον ἄν iterative
+iter_opt#4	OK	
+iter_opt#5	OK	
+iter_opt#6	WRONG	ἐπειδὴ ἀφίκοιντο depends on ὡς δή + fut. ptc. στησομένους: oblique opt. for ἐπειδὰν + subj. (future idea), not iterative; the iterative one is the following ὁπότε ἐγγύτατα γένοιντο
+iter_opt#7	OK	
+iter_opt#8	WRONG	ἐπεί + indic. παρεκάλουν (causal/temporal); καρποίμεθα is in the ὅπως object clause after παρεκάλουν (final_opt); governor ἔχεις irrelevant
+iter_opt#9	OK	ὅτε διαλέγοιτο, general past within ᾔσθετο ... ὑπομένοντα
+iter_opt#10	WRONG	inside indirect discourse (λέξας ὅτι): ὁπότε δέοι = oblique for ὁπόταν δέῃ (present general), not past iterative; governor εἶναι is the inf. of ind. disc.
+iter_opt#11	OK	
+iter_opt#12	OK	
+iter_opt#13	OK	
+iter_opt#14	OK	
+iter_opt#15	OK	
+iter_opt#16	OK	
+iter_opt#17	OK	
+iter_opt#18	OK	governor ἀνίσταντο missing
+iter_opt#19	PARTIAL	iterative ok, but clause goes with μεταδιδόντες/ἐδιδάσκομεν, not ἔχειν
+iter_opt#20	OK	
+iter_opt#21	WRONG	optative by assimilation to potential θαυμαστὴ ἂν εἴη (Apol. 41b), not past iterative
+iter_opt#22	OK	
+iter_opt#23	OK	
+iter_opt#24	PARTIAL	iterative ok, but governor is ἐδόκει ποιεῖν ... ἀπέχεσθαι, not the conjunction ἀλλά
+iter_opt#25	OK	governor ἐπεσκόπει missing
+final_opt#1	OK	ἵνα + opt. after potential opt. ποιήσαιτο ἄν (assimilation), still purpose
+final_opt#2	OK	
+final_opt#3	WRONG	ὡς declarative 'that' (λόγος ἀπομνημονεύεται ὡς λέγοι): oblique opt. of reported speech, not purpose
+final_opt#4	WRONG	οὕτως ... ὡς correlative of manner/stipulation ('on such terms that'), not a purpose clause (doubtful case)
+final_opt#5	OK	
+final_opt#6	OK	purpose after ὑποχρίεσθαι (governor better ὑποχρίεσθαι)
+final_opt#7	OK	effort clause after διαπρᾶξαι; ἀποπλεύσαι = aor. opt.
+final_opt#8	OK	purpose with opt. by assimilation to εἰ πείσαις
+final_opt#9	OK	ὡς ἂν + opt. final (Xenophontic); could also be read 'how' (indirect question)
+final_opt#10	WRONG	ὡς declarative after ἀνέπεισας ('persuaded me that I was knowledgeable'): obl_opt; governor ἀνέπεισας not γεωργεῖν
+final_opt#11	OK	
+final_opt#12	OK	
+final_opt#13	WRONG	ὡς declarative after ἐμποιῆσαι ('instil the conviction that one must obey'): obl_opt, not purpose
+final_opt#14	OK	
+final_opt#15	OK	
+final_opt#16	OK	
+final_opt#17	PARTIAL	purpose ok, but governor is ἐκέλευσεν/παρελαύνειν; ἦσαν belongs to causal ὅτι-clause
+final_opt#18	OK	
+final_opt#19	OK	effort clause (fut. opt.) after ἐπιμελείας
+final_opt#20	OK	
+final_opt#21	OK	could also be indirect question 'how' after ἐμάνθανον
+final_opt#22	OK	
+final_opt#23	OK	
+final_opt#24	PARTIAL	duplicate of #25: δοκοίη is the coordinated verb (ἀλλὰ μὴ μόνον δοκοίη) of the same clause; head should be φαίνοιτο
+final_opt#25	OK	ὡς ἂν + opt. after συμβουλεῦσαι
+ei_opt#1	OK	
+ei_opt#2	OK	εἰ + opt. in implicit ind. disc. after past (governor better παραγγείλας)
+ei_opt#3	OK	
+ei_opt#4	PARTIAL	governor is ἂν διενέγκοιεν; κινδυνεύειν is articular inf. (τῷ ... κινδυνεύειν)
+ei_opt#5	OK	
+ei_opt#6	PARTIAL	condition ok, but governor is ἂν εἴη; ἀλλ' is a conjunction
+ei_opt#7	OK	apodosis = inf. γενέσθαι with ἄν (from οἴει ... ἄν)
+ei_opt#8	OK	apodosis εἰκός ... (governor missing)
+ei_opt#9	PARTIAL	past general condition with ἦν (ἐπικούρημα ἦν); ἐπορεύετο belongs to the preceding εἰ-clause
+ei_opt#10	WRONG	indirect question 'whether' after ἐσκέψατο, not a condition
+ei_opt#11	OK	oblique (for ἐὰν ἐξέλθητε) after ἔφη
+ei_opt#12	OK	
+ei_opt#13	OK	
+ei_opt#14	OK	
+ei_opt#15	OK	
+ei_opt#16	OK	
+ei_opt#17	WRONG	indirect (alternative) question εἰ ... ἢ after ἐβουλεύοντο; also first verb is ἄγοιντο
+ei_opt#18	WRONG	indirect question after ἤλεγχες ('whether he had made a speech'), not a condition
+ei_opt#19	OK	
+ei_opt#20	OK	oblique for ἐὰν μή in a past command (ἐπετέτακτο ... ἰέναι)
+ei_opt#21	OK	
+ei_opt#22	PARTIAL	FLV protasis ok, but governor is not οἶδ' (it belongs to preceding εἰ ... ἤγαγον, unreal); apodosis follows (τί ἂν ...)
+ei_opt#23	OK	
+ei_opt#24	OK	oblique εἰ + opt. in a proclamation after ἀνειπεῖν ἐκέλευσεν (for ἐάν τις ᾖ)
+ei_opt#25	PARTIAL	εἰ δυναίμεθα belongs to κλέψαι/ἁρπάσαι (κρεῖττον ...); μάχεσθαι is the compared alternative after ἢ

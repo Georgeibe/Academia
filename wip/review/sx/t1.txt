@@ -1,0 +1,49 @@
+aci#1	OK	οἶμαι ... τοὺς σοὺς λόγους ἡδύνεσθαι ἄν
+aci#2	OK	narrative AcI after λέγεται: τὸν δὲ ... ἀποπέμψαι καὶ εἰπεῖν (governor empty, which is correct)
+aci#3	OK	μὴ δέῃ σε φοβεῖσθαι
+aci#4	OK	narrative AcI τὸν Κῦρον ἐπερέσθαι (λέγεται chain)
+aci#5	OK	ἀπηγόρευε μηδένα βάλλειν
+aci#6	OK	πῶς οἴει με ἀθύμως ἔχειν
+aci#7	WRONG	πάντας θεούς is the object of ὄμνυμι (swear by); the subject of ἑλέσθαι ἄν is the speaker (this is an_inf, not aci)
+aci#8	WRONG	τοῦτον is the object of θηρᾶσαι (inf. of purpose after the motion verb ἤλθομεν); no acc. subject
+aci#9	PARTIAL	ἀνάγκη ἦν ... τὴν φάλαγγα γενέσθαι is fine, but τὸ βάθος is an acc. of respect, not a subject member
+aci#10	OK	οἴομαι ἂν αὐτὸν ἁλόντα περὶ πολλοῦ ποιεῖσθαί σε
+aci#11	OK	οὐκ ἂν οἴει καὶ ἡμᾶς αἰσχύνεσθαι
+aci#12	WRONG	με is the object of κεκτῆσθαι; ἠξίωσε has the same subject (Cyrus)
+aci#13	OK	ἂν θεὸς διδῷ ἡμῖν τέκνα γενέσθαι
+aci#14	OK	προτρέπειν τοὺς συνόντας ἀσκεῖν (object-AcI; ἐγκράτειαν is the object)
+aci#15	PARTIAL	ἐκ βασιλέως ἰδιώτην φανῆναι depends on λυπηρότερον (ἐστί), not on the parallel inf. γενέσθαι; ἰδιώτην is a predicate of a generic subject left unexpressed
+aci#16	OK	ἡμᾶς δὲ ... δεῖ διδάσκεσθαι
+aci#17	WRONG	ἐμέ is the object of ποιῆσαι; δέομαί σου + inf. (the subject is σύ, gen. σου)
+aci#18	OK	ὧν ἡμᾶς δεῖ ἐπιμελεῖσθαι
+aci#19	WRONG	αὐτόν is the object of ποιήσῃς (ἱκανὸν ποιεῖν τινα); ἄρχειν is an epexegetic inf. after ἱκανόν
+aci#20	OK	(οἴου) ... μὴ τὸ σὸν ὄμμα δύνασθαι (governor empty)
+aci#21	OK	ἡγεῖτο τοὺς τοιούτους ... αὐτούς τε εὐδαίμονας εἶναι
+aci#22	OK	ἡγούμενος αὐτὰς ἐπιζημίους εἶναι
+aci#23	OK	δοκεῖ σοι τὸν μέλλοντα ἄρχειν ... δεῖν ... φέρειν
+aci#24	OK	τὸν μηδὲν εὖ πράττοντα οὔτε χρήσιμον ἔφη εἶναι οὔτε θεοφιλῆ (οὐδέν is adverbial, not a member)
+aci#25	OK	τοῦτ' ἔφη σκεπτέον εἶναι (personal verbal adjective; acceptable)
+an_inf#1	OK	ἢ ἔφη Κύρῳ ἂν εἶναι (unreal ἄν + inf.)
+an_inf#2	PARTIAL	the repeated ἄν belongs to ἐπικουρῆσαι (δοκοῦσιν ἄν σοι ἐπικουρῆσαι), so the head should be ἐπικουρῆσαι; ποιοῦντες is an ordinary participle
+an_inf#3	OK	ἐνόμισαν ... δικαίως ἂν ... βιοτεύειν
+an_inf#4	OK	κατάδηλος εἶναι μηδενὶ ἂν ... αἰσχυνθείς (ἄν + participle)
+an_inf#5	OK	οὐδέποτ' ἂν αἰσθέσθαι (governor empty, which is correct)
+an_inf#6	OK	ἐνόμισεν ... αὐτὸς ἂν λαβεῖν
+an_inf#7	PARTIAL	ὡς οὐκ ἂν ... γενόμενοι (ἄν + participle) is fine, but the governor ποιεῖν is an articular inf. (ἕνεκα τοῦ ... ποιεῖν), so it is wrong
+an_inf#8	PARTIAL	ἄν goes with δύνασθαι (ᾤετο δύνασθαι ἄν), so the head should be δύνασθαι with governor ᾤετο; παρεῖναι depends on δύνασθαι
+an_inf#9	OK	νομίζοντες ... ἂν τιμῆς τυγχάνειν
+an_inf#10	PARTIAL	ἄμεινον ἂν πολεμεῖν is in indirect discourse (verb of saying implied); ἔχοντες is a circumstantial participle, so it is not the governor
+an_inf#11	OK	πολλοῦ ἂν ἄξιος εἶναι (governor δοκεῖ is still missing, but nothing wrong is marked)
+an_inf#12	OK	νομίζοντες ... ἧττον ἂν ... σφάλλειν
+an_inf#13	OK	ἐμαυτοῦ κατέγνων μὴ ἂν καρτερῆσαι
+an_inf#14	WRONG	ὅπως ἂν ... βουλεύωνται: ἄν + subjunctive in an object clause; ἔχοντες is an ordinary participle
+an_inf#15	OK	ὁμολογοῦσι μηδεμίαν μάχην ἂν ὑπομεῖναι
+an_inf#16	OK	γελοῖον τό ... μὴ ἂν ὀργίζεσθαι
+an_inf#17	PARTIAL	πεποιῆσθαι ἄν depends on βουλόμενοι; φοβούμενοι is the negated alternative (οὐ φοβούμενοι ἀλλὰ ... βουλόμενοι)
+an_inf#18	OK	ὡς σφίσι δοκεῖν μὴ ἂν ἐπιλιπεῖν (governor empty)
+an_inf#19	OK	ταχὺ ἂν ... ἡγοῦμαι βλαστάνειν
+an_inf#20	OK	οὕτως ἂν νομίζων ... ἥδεσθαι (head is now correct)
+an_inf#21	OK	νομίζω ὀρθῶς ἂν ποιεῖν
+an_inf#22	OK	ὡς μηδὲν ἂν ἔτι κακὸν παθεῖν
+an_inf#23	OK	οἶμαι ... ἂν ... οὐκ ἂν ἐξαμαρτάνειν
+an_inf#24	OK	οὔτ' ἂν ... ἄξιον εἶναι ζῆν

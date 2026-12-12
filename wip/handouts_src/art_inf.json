@@ -1,0 +1,1594 @@
+{
+ "id": "art_inf",
+ "gr": "infinitivus cum articulo (articular infinitive)",
+ "title": {
+  "en": "The articular infinitive",
+  "ru": "Инфинитив с артиклем",
+  "ka": "არტიკლიანი ინფინიტივი"
+ },
+ "intro": [
+  {
+   "h": {
+    "en": "What it is",
+    "ru": "Что это",
+    "ka": "რა არის"
+   },
+   "html": {
+    "en": "<p>An infinitive with the neuter article (<span lang=\"grc\">τό, τοῦ, τῷ</span>) becomes a <b>verbal noun</b>: <span lang=\"grc\">τὸ ἀποθνῄσκειν</span> 'dying, the fact of dying'. The article shows the case, so the infinitive can be a subject, an object, a genitive or dative, or the object of a preposition — just like a noun.</p><p>At the same time it stays a <b>verb</b>: it keeps its tense-stem (aspect) and voice, takes objects and adverbs, is negated with <span lang=\"grc\">μή</span>, and can have its own subject in the accusative.</p><p>Without a preposition, as subject or object, the article is optional (it only makes the infinitive more prominent); it is <b>required</b> after a preposition and whenever the infinitive has to show its case (genitive, dative).</p>",
+    "ru": "<p>Инфинитив с артиклем среднего рода (<span lang=\"grc\">τό, τοῦ, τῷ</span>) становится <b>отглагольным существительным</b>: <span lang=\"grc\">τὸ ἀποθνῄσκειν</span> «умирание, то, что умираешь». Артикль показывает падеж, поэтому такой инфинитив может быть подлежащим, дополнением, стоять в родительном или дательном падеже, зависеть от предлога — как обычное существительное.</p><p>Но он остаётся и <b>глаголом</b>: сохраняет основу времени (вид) и залог, управляет дополнениями, определяется наречиями, отрицается через <span lang=\"grc\">μή</span> и может иметь своё подлежащее в винительном падеже.</p><p>Без предлога, в роли подлежащего или дополнения, артикль необязателен (он лишь выделяет инфинитив); он <b>обязателен</b> после предлога и всякий раз, когда инфинитив должен показать падеж (родительный, дательный).</p>",
+    "ka": "<p>ინფინიტივი საშუალო სქესის არტიკლით (<span lang=\"grc\">τό, τοῦ, τῷ</span>) იქცევა <b>ზმნურ არსებით სახელად</b>, ქართული მასდარის მსგავსად: <span lang=\"grc\">τὸ ἀποθνῄσκειν</span> „სიკვდილი“. არტიკლი აჩვენებს ბრუნვას, ამიტომ ასეთი ინფინიტივი შეიძლება იყოს ქვემდებარე, დამატება, იდგეს ნათესაობითში ან მიცემითში, ან ემორჩილებოდეს წინდებულს — ჩვეულებრივი არსებითი სახელივით.</p><p>ამავე დროს ის <b>ზმნად</b> რჩება: ინარჩუნებს დროის ფუძეს (ასპექტს) და გვარს, მართავს დამატებებს, განისაზღვრება ზმნიზედებით, უარიყოფა <span lang=\"grc\">μή</span>-თი და შეიძლება ჰქონდეს საკუთარი ქვემდებარე ბრალდებითში.</p><p>წინდებულის გარეშე, ქვემდებარისა და დამატების როლში, არტიკლი აუცილებელი არ არის (ის მხოლოდ გამოყოფს ინფინიტივს); <b>აუცილებელია</b> წინდებულის შემდეგ და ყოველთვის, როცა ინფინიტივმა ბრუნვა უნდა აჩვენოს (ნათესაობითი, მიცემითი).</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "Cases and prepositions",
+    "ru": "Падежи и предлоги",
+    "ka": "ბრუნვები და წინდებულები"
+   },
+   "html": {
+    "en": "<table><tr><th>Case</th><th>Form</th><th>Typical use</th></tr><tr><td>nom.</td><td><span lang=\"grc\">τὸ λέγειν</span></td><td>subject: <span lang=\"grc\">τὸ … δεδιέναι … ἐστίν</span></td></tr><tr><td>acc.</td><td><span lang=\"grc\">τὸ λέγειν</span></td><td>object; <span lang=\"grc\">διὰ τό</span> 'because'; <span lang=\"grc\">πρὸς τό, εἰς τό</span> 'for, with a view to'</td></tr><tr><td>gen.</td><td><span lang=\"grc\">τοῦ λέγειν</span></td><td>with nouns and adjectives (<span lang=\"grc\">πρόφασις τοῦ…, αἴτιος τοῦ…</span>); after a comparative (<span lang=\"grc\">κάλλιον τοῦ…</span>); with verbs taking the genitive (<span lang=\"grc\">ἄρξαντες τοῦ διαβαίνειν</span>), including verbs of stopping/preventing (often with a redundant <span lang=\"grc\">μή</span>); <span lang=\"grc\">πρὸ τοῦ</span> 'before', <span lang=\"grc\">ἀντὶ τοῦ</span> 'instead of', <span lang=\"grc\">ὑπὲρ τοῦ, ἕνεκα τοῦ</span> 'for the sake of', <span lang=\"grc\">ἄνευ τοῦ, χωρὶς τοῦ</span> 'without'; alone — purpose</td></tr><tr><td>dat.</td><td><span lang=\"grc\">τῷ λέγειν</span></td><td>means/cause 'by …-ing'; with verbs taking the dative; <span lang=\"grc\">ἐν τῷ</span> 'in, while', <span lang=\"grc\">ἐπὶ τῷ</span> 'for the purpose of / on condition of', <span lang=\"grc\">πρὸς τῷ</span> 'besides'</td></tr></table>",
+    "ru": "<table><tr><th>Падеж</th><th>Форма</th><th>Типичное употребление</th></tr><tr><td>им.</td><td><span lang=\"grc\">τὸ λέγειν</span></td><td>подлежащее: <span lang=\"grc\">τὸ … δεδιέναι … ἐστίν</span></td></tr><tr><td>вин.</td><td><span lang=\"grc\">τὸ λέγειν</span></td><td>дополнение; <span lang=\"grc\">διὰ τό</span> «из-за того, что»; <span lang=\"grc\">πρὸς τό, εἰς τό</span> «для, в отношении»</td></tr><tr><td>род.</td><td><span lang=\"grc\">τοῦ λέγειν</span></td><td>при существительных и прилагательных (<span lang=\"grc\">πρόφασις τοῦ…, αἴτιος τοῦ…</span>); после сравнительной степени (<span lang=\"grc\">κάλλιον τοῦ…</span>); при глаголах с родительным (<span lang=\"grc\">ἄρξαντες τοῦ διαβαίνειν</span>), в том числе «удерживать, мешать» (часто с избыточным <span lang=\"grc\">μή</span>); <span lang=\"grc\">πρὸ τοῦ</span> «прежде чем», <span lang=\"grc\">ἀντὶ τοῦ</span> «вместо того чтобы», <span lang=\"grc\">ὑπὲρ τοῦ, ἕνεκα τοῦ</span> «ради того чтобы», <span lang=\"grc\">ἄνευ τοῦ, χωρὶς τοῦ</span> «без того чтобы»; без предлога — цель</td></tr><tr><td>дат.</td><td><span lang=\"grc\">τῷ λέγειν</span></td><td>средство/причина «тем, что…»; при глаголах с дательным; <span lang=\"grc\">ἐν τῷ</span> «в том, что; пока, когда», <span lang=\"grc\">ἐπὶ τῷ</span> «с целью; на условии», <span lang=\"grc\">πρὸς τῷ</span> «кроме того, что»</td></tr></table>",
+    "ka": "<table><tr><th>ბრუნვა</th><th>ფორმა</th><th>ტიპური გამოყენება</th></tr><tr><td>სახ.</td><td><span lang=\"grc\">τὸ λέγειν</span></td><td>ქვემდებარე: <span lang=\"grc\">τὸ … δεδιέναι … ἐστίν</span></td></tr><tr><td>ბრალდ.</td><td><span lang=\"grc\">τὸ λέγειν</span></td><td>დამატება; <span lang=\"grc\">διὰ τό</span> „იმის გამო, რომ“; <span lang=\"grc\">πρὸς τό, εἰς τό</span> „იმისთვის, რომ; რაც შეეხება“</td></tr><tr><td>ნათ.</td><td><span lang=\"grc\">τοῦ λέγειν</span></td><td>არსებით და ზედსართავ სახელებთან (<span lang=\"grc\">πρόφασις τοῦ…, αἴτιος τοῦ…</span>); შედარებითი ხარისხის შემდეგ (<span lang=\"grc\">κάλλιον τοῦ…</span>); ნათესაობითის მმართველ ზმნებთან (<span lang=\"grc\">ἄρξαντες τοῦ διαβαίνειν</span>), მათ შორის შეკავებისა და ხელის შეშლის ზმნებთან (ხშირად ზედმეტი <span lang=\"grc\">μή</span>-თი); <span lang=\"grc\">πρὸ τοῦ</span> „სანამ“, <span lang=\"grc\">ἀντὶ τοῦ</span> „ნაცვლად იმისა, რომ“, <span lang=\"grc\">ὑπὲρ τοῦ, ἕνεκα τοῦ</span> „იმისთვის, რომ“, <span lang=\"grc\">ἄνευ τοῦ, χωρὶς τοῦ</span> „ისე, რომ არ…“; წინდებულის გარეშე — მიზანი</td></tr><tr><td>მიც.</td><td><span lang=\"grc\">τῷ λέγειν</span></td><td>საშუალება/მიზეზი „იმით, რომ…“; მიცემითის მმართველ ზმნებთან; <span lang=\"grc\">ἐν τῷ</span> „იმაში, რომ; როცა, სანამ“, <span lang=\"grc\">ἐπὶ τῷ</span> „იმ მიზნით / იმ პირობით, რომ“, <span lang=\"grc\">πρὸς τῷ</span> „გარდა იმისა, რომ“</td></tr></table>"
+   }
+  },
+  {
+   "h": {
+    "en": "Its own subject; the 'sandwich'",
+    "ru": "Собственное подлежащее; «бутерброд»",
+    "ka": "საკუთარი ქვემდებარე; „სენდვიჩი“"
+   },
+   "html": {
+    "en": "<p>If the doer of the infinitive is <b>different</b> from the subject of the main verb, it stands in the <b>accusative</b>: <span lang=\"grc\">διὰ τὸ διεσπάρθαι αὐτοῦ τὸ στράτευμα</span> 'because his army is scattered'. If it is the <b>same</b>, it is not expressed, and a predicate word agrees with the main subject (so it can be nominative): <span lang=\"grc\">φρόνει τῷ μεγαλόψυχος εἶναι</span> 'have (immortal) thoughts by being great-souled'.</p><p>Everything that belongs to the infinitive can stand <b>between</b> the article and the infinitive: <span lang=\"grc\">διὰ τὸ μὴ ἐς ὀλίγους ἀλλ’ ἐς πλείονας οἰκεῖν</span>. When you see an article that agrees with nothing, read on until you find the infinitive.</p>",
+    "ru": "<p>Если производитель действия инфинитива <b>не совпадает</b> с подлежащим главного глагола, он стоит в <b>винительном падеже</b>: <span lang=\"grc\">διὰ τὸ διεσπάρθαι αὐτοῦ τὸ στράτευμα</span> «из-за того, что его войско рассеяно». Если <b>совпадает</b> — не выражается, а именная часть согласуется с подлежащим главного предложения (поэтому может стоять в именительном): <span lang=\"grc\">φρόνει τῷ μεγαλόψυχος εἶναι</span> «будь (бессмертен) мыслями благодаря тому, что великодушен».</p><p>Всё, что относится к инфинитиву, может стоять <b>между</b> артиклем и инфинитивом: <span lang=\"grc\">διὰ τὸ μὴ ἐς ὀλίγους ἀλλ’ ἐς πλείονας οἰκεῖν</span>. Увидели артикль, который ни с чем не согласуется, — читайте дальше, пока не найдёте инфинитив.</p>",
+    "ka": "<p>თუ ინფინიტივის მოქმედების შემსრულებელი <b>განსხვავდება</b> მთავარი ზმნის ქვემდებარისგან, ის დგას <b>ბრალდებითში</b>: <span lang=\"grc\">διὰ τὸ διεσπάρθαι αὐτοῦ τὸ στράτευμα</span> „იმის გამო, რომ მისი ჯარი გაფანტულია“. თუ <b>იგივეა</b>, არ გამოიხატება, ხოლო შედგენილი შემასმენლის სახელადი ნაწილი მთავარ ქვემდებარეს ეთანხმება (ამიტომ შეიძლება სახელობითში იდგეს): <span lang=\"grc\">φρόνει τῷ μεγαλόψυχος εἶναι</span> „(უკვდავი) ფიქრები გქონდეს იმით, რომ დიდსულოვანი ხარ“.</p><p>ყველაფერი, რაც ინფინიტივს ეკუთვნის, შეიძლება იდგეს არტიკლსა და ინფინიტივს <b>შორის</b>: <span lang=\"grc\">διὰ τὸ μὴ ἐς ὀλίγους ἀλλ’ ἐς πλείονας οἰκεῖν</span>. თუ ხედავთ არტიკლს, რომელიც არაფერს ეთანხმება, განაგრძეთ კითხვა, სანამ ინფინიტივს არ იპოვით.</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "τοῦ + infinitive of purpose",
+    "ru": "τοῦ + инфинитив цели",
+    "ka": "τοῦ + მიზნის ინფინიტივი"
+   },
+   "html": {
+    "en": "<p>The genitive <span lang=\"grc\">τοῦ</span> + infinitive <b>without a preposition</b> can express purpose, often negative: <span lang=\"grc\">τοῦ μηδένα ἐπεξιέναι</span> 'so that no one should get out' (Thuc. 2.75.1). It is a favourite of Thucydides and rarer elsewhere. Compare the fuller <span lang=\"grc\">ἕνεκα / ὑπὲρ τοῦ…</span> 'for the sake of…'.</p><p>Do not confuse it with <span lang=\"grc\">τοῦ (μή)</span> + infinitive after verbs of <b>hindering, stopping, keeping from</b> (<span lang=\"grc\">εἴργω, κωλύω, ἐπέχω, ἔχω</span>): <span lang=\"grc\">ἕξει τοῦ μὴ καταδῦναι</span> 'will keep (them) from sinking'. There the genitive depends on the verb, and <span lang=\"grc\">μή</span> only repeats the negative idea of the verb — it is not translated. If the main verb itself is negated, <span lang=\"grc\">μὴ οὐ</span> is used. After such verbs, and after verbs of denying, <span lang=\"grc\">τὸ μή</span> (<span lang=\"grc\">τὸ μὴ οὐ</span>) + infinitive is also found.</p>",
+    "ru": "<p>Родительный <span lang=\"grc\">τοῦ</span> + инфинитив <b>без предлога</b> может выражать цель, часто отрицательную: <span lang=\"grc\">τοῦ μηδένα ἐπεξιέναι</span> «чтобы никто не вышел» (Thuc. 2.75.1). Это излюбленный оборот Фукидида, у других авторов он реже. Ср. более полное <span lang=\"grc\">ἕνεκα / ὑπὲρ τοῦ…</span> «ради того, чтобы…».</p><p>Не путайте с <span lang=\"grc\">τοῦ (μή)</span> + инфинитив при глаголах <b>«мешать, удерживать, не допускать»</b> (<span lang=\"grc\">εἴργω, κωλύω, ἐπέχω, ἔχω</span>): <span lang=\"grc\">ἕξει τοῦ μὴ καταδῦναι</span> «удержит (их), чтобы не утонули». Здесь родительный зависит от глагола, а <span lang=\"grc\">μή</span> лишь повторяет отрицательный смысл глагола и отдельно не переводится. Если главный глагол сам стоит с отрицанием, ставится <span lang=\"grc\">μὴ οὐ</span>. При таких глаголах, а также при глаголах отрицания встречается и <span lang=\"grc\">τὸ μή</span> (<span lang=\"grc\">τὸ μὴ οὐ</span>) + инфинитив.</p>",
+    "ka": "<p>ნათესაობითი <span lang=\"grc\">τοῦ</span> + ინფინიტივი <b>წინდებულის გარეშე</b> შეიძლება მიზანს გამოხატავდეს, ხშირად უარყოფითს: <span lang=\"grc\">τοῦ μηδένα ἐπεξιέναι</span> „რომ ვერავინ გამოსულიყო“ (Thuc. 2.75.1). ეს თუკიდიდესის საყვარელი კონსტრუქციაა, სხვა ავტორებთან უფრო იშვიათია. შდრ. უფრო სრული <span lang=\"grc\">ἕνεκα / ὑπὲρ τοῦ…</span> „იმისთვის, რომ…“.</p><p>ნუ აურევთ <span lang=\"grc\">τοῦ (μή)</span> + ინფინიტივს <b>ხელის შეშლისა და შეკავების</b> ზმნებთან (<span lang=\"grc\">εἴργω, κωλύω, ἐπέχω, ἔχω</span>): <span lang=\"grc\">ἕξει τοῦ μὴ καταδῦναι</span> „შეაკავებს (მათ) ჩაძირვისგან“. აქ ნათესაობითი ზმნაზეა დამოკიდებული, <span lang=\"grc\">μή</span> კი მხოლოდ იმეორებს ზმნის უარყოფით აზრს და ცალკე არ ითარგმნება. თუ მთავარი ზმნა თავად არის უარყოფილი, იხმარება <span lang=\"grc\">μὴ οὐ</span>. ასეთ ზმნებთან, აგრეთვე უარყოფის ზმნებთან, გვხვდება <span lang=\"grc\">τὸ μή</span> (<span lang=\"grc\">τὸ μὴ οὐ</span>) + ინფინიტივიც.</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "How to translate; pitfalls",
+    "ru": "Как переводить; ловушки",
+    "ka": "როგორ ვთარგმნოთ; ხაფანგები"
+   },
+   "html": {
+    "en": "<ul><li>By a plain infinitive ('to fear death is…'), an <i>-ing</i> noun ('the fear of death'), or a clause: <span lang=\"grc\">διὰ τό</span> 'because', <span lang=\"grc\">πρὸ τοῦ</span> 'before', <span lang=\"grc\">ἀντὶ τοῦ</span> 'instead of', <span lang=\"grc\">ἐν τῷ</span> 'while / in the act of', <span lang=\"grc\">τοῦ μή</span> 'so as not to'.</li><li><span lang=\"grc\">τοῦ</span> before an infinitive is not 'his'/'of him' — it is just the case-marker of the infinitive.</li><li>Do not confuse with article + participle: <span lang=\"grc\">τοῦ λέγειν</span> 'of speaking' vs <span lang=\"grc\">τοῦ λέγοντος</span> 'of the one speaking'.</li><li>An accusative after the article may be the <b>subject</b> of the infinitive, not its object: <span lang=\"grc\">τῷ ἐμὲ τετιμῆσθαι</span> 'that I have been honoured'. Decide by sense and voice.</li><li>The negative is <span lang=\"grc\">μή</span>, not <span lang=\"grc\">οὐ</span>. After verbs of hindering it may be redundant and is then left untranslated.</li></ul>",
+    "ru": "<ul><li>Инфинитивом («бояться смерти — это…»), отглагольным существительным («страх смерти») или придаточным: <span lang=\"grc\">διὰ τό</span> «потому что», <span lang=\"grc\">πρὸ τοῦ</span> «прежде чем», <span lang=\"grc\">ἀντὶ τοῦ</span> «вместо того чтобы», <span lang=\"grc\">ἐν τῷ</span> «пока, в то время как; в том, что», <span lang=\"grc\">τοῦ μή</span> «чтобы не».</li><li><span lang=\"grc\">τοῦ</span> перед инфинитивом — не «его», а просто показатель падежа инфинитива.</li><li>Не путайте с артиклем + причастием: <span lang=\"grc\">τοῦ λέγειν</span> «говорения» и <span lang=\"grc\">τοῦ λέγοντος</span> «говорящего».</li><li>Винительный после артикля может быть <b>подлежащим</b> инфинитива, а не дополнением: <span lang=\"grc\">τῷ ἐμὲ τετιμῆσθαι</span> «тому, что я почтён». Решает смысл и залог.</li><li>Отрицание — <span lang=\"grc\">μή</span>, а не <span lang=\"grc\">οὐ</span>. После глаголов «мешать, удерживать» оно может быть избыточным и тогда не переводится.</li></ul>",
+    "ka": "<ul><li>ინფინიტივით ან, ყველაზე ბუნებრივად, მასდარით („სიკვდილის შიში“), ან დამოკიდებული წინადადებით: <span lang=\"grc\">διὰ τό</span> „რადგან“, <span lang=\"grc\">πρὸ τοῦ</span> „სანამ“, <span lang=\"grc\">ἀντὶ τοῦ</span> „ნაცვლად იმისა, რომ“, <span lang=\"grc\">ἐν τῷ</span> „როცა, -ისას; იმაში, რომ“, <span lang=\"grc\">τοῦ μή</span> „რომ არ“.</li><li><span lang=\"grc\">τοῦ</span> ინფინიტივის წინ არ ნიშნავს „მისი“ — ეს მხოლოდ ინფინიტივის ბრუნვის ნიშანია.</li><li>ნუ აურევთ არტიკლს + მიმღეობას: <span lang=\"grc\">τοῦ λέγειν</span> „ლაპარაკისა“ და <span lang=\"grc\">τοῦ λέγοντος</span> „მოლაპარაკისა“.</li><li>ბრალდებითი არტიკლის შემდეგ შეიძლება ინფინიტივის <b>ქვემდებარე</b> იყოს და არა დამატება: <span lang=\"grc\">τῷ ἐμὲ τετιμῆσθαι</span> „იმას, რომ მე პატივი მცეს“. წყვეტს აზრი და გვარი.</li><li>უარყოფა — <span lang=\"grc\">μή</span> და არა <span lang=\"grc\">οὐ</span>. ხელის შეშლის ზმნების შემდეგ ის შეიძლება ზედმეტი იყოს და მაშინ არ ითარგმნება.</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "See also",
+    "ru": "См. также",
+    "ka": "იხ. აგრეთვე"
+   },
+   "html": {
+    "en": "<ul><li>W. W. Goodwin, <i>Greek Grammar</i> (rev. ed. 1879), § 258 (infinitive as verbal noun), § 259 with Note (subject infinitive; article optional), § 260.1 N. 2, § 262 (after prepositions; genitive and dative), § 263 (verbs of hindering: τοῦ, τοῦ μή, τὸ μή), § 264 (the article before the infinitive with all its adjuncts), § 283.3, 6–7 (μή, redundant μή, μὴ οὐ).</li><li>E. V. Yanzina, <i>Uchebnik drevnegrecheskogo yazyka</i> (Moscow State Univ.), lesson 2, § 1.8 'Infinitivus', pp. 47–48; supplementary section § 7.4 'The infinitive with the article', p. 254.</li><li><i>Drevnegrechesky yazyk. Nachalny kurs</i>, part III, 'Modus infinitivus', pp. 75–76 (τοῦ + inf. of purpose).</li></ul>",
+    "ru": "<ul><li>W. W. Goodwin, <i>Greek Grammar</i> (1879), § 258 (инфинитив как отглагольное существительное), § 259 с примеч. (инфинитив-подлежащее; артикль необязателен), § 260.1 прим. 2, § 262 (после предлогов; родительный и дательный), § 263 (глаголы «мешать»: τοῦ, τοῦ μή, τὸ μή), § 264 (артикль перед инфинитивом со всеми зависимыми словами), § 283.3, 6–7 (μή, избыточное μή, μὴ οὐ).</li><li>Э. В. Янзина, <i>Учебник древнегреческого языка</i>, урок 2, § 1.8 «Infinitivus», с. 47–48; доп. раздел § 7.4 «Инфинитив с артиклем. Основные случаи употребления», с. 254.</li><li><i>Древнегреческий язык. Начальный курс</i>, ч. III, «Modus infinitivus», с. 75–76 (τοῦ + инф. цели).</li></ul>",
+    "ka": "<ul><li>W. W. Goodwin, <i>Greek Grammar</i> (1879), § 258 (ინფინიტივი როგორც ზმნური სახელი), § 259 შენიშვნით (ინფინიტივი-ქვემდებარე; არტიკლი აუცილებელი არ არის), § 260.1 შენ. 2, § 262 (წინდებულების შემდეგ; ნათესაობითი და მიცემითი), § 263 (ხელის შეშლის ზმნები: τοῦ, τοῦ μή, τὸ μή), § 264 (არტიკლი ინფინიტივის წინ მთელი მისი დამოკიდებული სიტყვებით), § 283.3, 6–7 (μή, ზედმეტი μή, μὴ οὐ).</li><li>Э. В. Янзина, <i>Учебник древнегреческого языка</i>, გაკვ. 2, § 1.8 „Infinitivus“, გვ. 47–48; დამატებითი ნაწილი § 7.4 „ინფინიტივი არტიკლით“, გვ. 254.</li><li><i>Древнегреческий язык. Начальный курс</i>, ნაწ. III, „Modus infinitivus“, გვ. 75–76 (τοῦ + მიზნის ინფ.).</li></ul>"
+   }
+  }
+ ],
+ "examples": [
+  {
+   "g": "[τὸ γάρ τοι θάνατον δεδιέναι], ὦ ἄνδρες, οὐδὲν ἄλλο ἐστὶν ἢ δοκεῖν σοφὸν εἶναι μὴ ὄντα·",
+   "ref": "Pl. Apol. 29a",
+   "anchor": "apology-29",
+   "rel": {
+    "en": "nominative — subject",
+    "ru": "им. п. — подлежащее",
+    "ka": "სახ. — ქვემდებარე"
+   },
+   "parts": [
+    [
+     "τὸ",
+     {
+      "en": "article nom. sg. n. — turns the infinitive into a noun and shows its case",
+      "ru": "арт. им. ед. ср. — делает инфинитив существительным и показывает его падеж",
+      "ka": "არტ. სახ. მხ. საშ. სქ. — ინფინიტივს არსებით სახელად აქცევს და მის ბრუნვას აჩვენებს"
+     },
+     "art"
+    ],
+    [
+     "δεδιέναι",
+     {
+      "en": "article nom. sg. n. + perf. inf. of δείδω 'fear' (perfect with present meaning) — subject of ἐστίν",
+      "ru": "арт. им. ед. ср. + инф. перф. от δείδω «бояться» (перфект со значением настоящего) — подлежащее при ἐστίν",
+      "ka": "არტ. სახ. მხ. საშ. სქ. + δείδω „შიში“-ს პერფ. ინფ. (პერფექტი აწმყოს მნიშვნელობით) — ἐστίν-ის ქვემდებარე"
+     },
+     "ipred"
+    ],
+    [
+     "θάνατον",
+     {
+      "en": "noun acc. sg. m. — object of the infinitive, standing between article and infinitive",
+      "ru": "сущ. вин. ед. м. — дополнение инфинитива, стоит между артиклем и инфинитивом",
+      "ka": "არს. ბრალდ. მხ. მამრ. — ინფინიტივის დამატება, დგას არტიკლსა და ინფინიტივს შორის"
+     },
+     "obj"
+    ],
+    [
+     "ἐστὶν",
+     {
+      "en": "pres. ind. 3 sg. of εἰμί — the articular infinitive is its subject",
+      "ru": "наст. вр. изъяв. 3 ед. от εἰμί — инфинитив с артиклем его подлежащее",
+      "ka": "εἰμί-ს აწმ. თხრ. 3 მხ. — არტიკლიანი ინფინიტივი მისი ქვემდებარეა"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "'the to-have-feared death … is nothing other than…'",
+    "ru": "«то — бояться смерти — есть не что иное, как…»",
+    "ka": "„(ის), რომ სიკვდილის გეშინოდეს, … სხვა არაფერია, თუ არა…“"
+   },
+   "tr": {
+    "en": "For to fear death, gentlemen, is nothing other than to seem wise without being so.",
+    "ru": "Ведь бояться смерти, мужи, — это не что иное, как казаться мудрым, не будучи им.",
+    "ka": "რადგან სიკვდილის შიში, კაცნო, სხვა არაფერია, თუ არა თავის ბრძენად მოჩვენება, როცა ბრძენი არ ხარ."
+   },
+   "r": [
+    "art",
+    "conj",
+    "conj",
+    "obj",
+    "ipred",
+    "conj",
+    "-",
+    "pnom",
+    "attr",
+    "pred",
+    "conj",
+    "ipred",
+    "pnom",
+    "ipred",
+    "conj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "μὴ [τὸ μὲν λαβεῖν] κέρδος εἶναι νομίζετε, [τὸ δ’ ἀναλῶσαι] ζημίαν·",
+   "ref": "Isoc. 3.50",
+   "anchor": null,
+   "rel": {
+    "en": "accusative — object (acc. + inf.)",
+    "ru": "вин. п. — дополнение (вин. с инф.)",
+    "ka": "ბრალდ. — დამატება (ბრალდ. ინფინიტივით)"
+   },
+   "parts": [
+    [
+     "τὸ μὲν λαβεῖν",
+     {
+      "en": "article acc. sg. n. + aor. inf. of λαμβάνω 'take, receive' — subject-accusative of εἶναι after νομίζετε",
+      "ru": "арт. вин. ед. ср. + инф. аор. от λαμβάνω «брать, получать» — «подлежащее» при εἶναι в обороте вин. с инф. после νομίζετε",
+      "ka": "არტ. ბრალდ. მხ. საშ. სქ. + λαμβάνω „აღება, მიღება“-ს აორ. ინფ. — εἶναι-ს „ქვემდებარე“ ბრალდებითში, νομίζετε-ს შემდეგ"
+     },
+     "ipred"
+    ],
+    [
+     "κέρδος … ζημίαν",
+     {
+      "en": "predicate nouns: 'gain' … 'loss'",
+      "ru": "именная часть: «выгода» … «убыток»",
+      "ka": "შედგენილი შემასმენლის სახელადი ნაწილი: „მოგება“ … „ზარალი“"
+     },
+     "pnom"
+    ],
+    [
+     "τὸ δ’ ἀναλῶσαι",
+     {
+      "en": "the same construction: aor. inf. of ἀναλίσκω 'spend'; μέν … δέ sets the two against each other",
+      "ru": "та же конструкция: инф. аор. от ἀναλίσκω «тратить»; μέν … δέ противопоставляет",
+      "ka": "იგივე კონსტრუქცია: ἀναλίσκω „ხარჯვა“-ს აორ. ინფ.; μέν … δέ ერთმანეთს უპირისპირებს"
+     },
+     "ipred"
+    ],
+    [
+     "νομίζετε",
+     {
+      "en": "pres. imperat. 2 pl. of νομίζω 'think, consider' — governs acc. + inf. (εἶναι)",
+      "ru": "повел. накл. наст. вр. 2 мн. от νομίζω «считать» — управляет вин. п. с инф. (εἶναι)",
+      "ka": "νομίζω „ფიქრი, მიჩნევა“-ს აწმ. ბრძ. 2 მრ. — მართავს ბრალდ. + ინფ. (εἶναι)"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "'do not consider the taking to be gain, and the spending loss'",
+    "ru": "«не считайте взятие выгодой, а трату — убытком»",
+    "ka": "„ნუ ჩათვლით აღებას მოგებად, ხარჯვას კი — ზარალად“"
+   },
+   "tr": {
+    "en": "Do not think that taking in is gain and spending is loss.",
+    "ru": "Не считайте, что получать — это выгода, а тратить — убыток.",
+    "ka": "ნუ ფიქრობთ, რომ მიღება მოგებაა, ხარჯვა კი — ზარალი."
+   },
+   "r": [
+    "conj",
+    "art",
+    "conj",
+    "ipred",
+    "pnom",
+    "ipred",
+    "pred",
+    "art",
+    "conj",
+    "ipred",
+    "pnom"
+   ]
+  },
+  {
+   "g": "καὶ αὕτη αὖ ἄλλη πρόφασις ἦν αὐτῷ [τοῦ ἁθροίζειν στράτευμα].",
+   "ref": "Xen. Anab. 1.1.7",
+   "anchor": "anabasis-1-1",
+   "rel": {
+    "en": "genitive with a noun",
+    "ru": "род. п. при существительном",
+    "ka": "ნათ. არსებით სახელთან"
+   },
+   "parts": [
+    [
+     "πρόφασις",
+     {
+      "en": "noun nom. sg. f. 'pretext' — governs the genitive",
+      "ru": "сущ. им. ед. ж. «предлог» — управляет родительным",
+      "ka": "არს. სახ. მხ. მდედრ. „საბაბი“ — მართავს ნათესაობითს"
+     },
+     "pnom"
+    ],
+    [
+     "τοῦ",
+     {
+      "en": "article gen. sg. n. — turns the infinitive into a noun and shows its case",
+      "ru": "арт. род. ед. ср. — делает инфинитив существительным и показывает его падеж",
+      "ka": "არტ. ნათ. მხ. საშ. სქ. — ინფინიტივს არსებით სახელად აქცევს და მის ბრუნვას აჩვენებს"
+     },
+     "art"
+    ],
+    [
+     "ἁθροίζειν",
+     {
+      "en": "article gen. sg. n. + pres. inf. 'to gather' — 'pretext of gathering'",
+      "ru": "арт. род. ед. ср. + инф. наст. вр. «собирать» — «предлог для сбора»",
+      "ka": "არტ. ნათ. მხ. საშ. სქ. + აწმ. ინფ. „შეკრება“ — „შეკრების საბაბი“"
+     },
+     "ipred"
+    ],
+    [
+     "στράτευμα",
+     {
+      "en": "noun acc. sg. n. — object of the infinitive",
+      "ru": "сущ. вин. ед. ср. — дополнение инфинитива",
+      "ka": "არს. ბრალდ. მხ. საშ. სქ. — ინფინიტივის დამატება"
+     },
+     "obj"
+    ]
+   ],
+   "lit": {
+    "en": "'another pretext of the gathering an army'",
+    "ru": "«ещё один предлог собирания войска»",
+    "ka": "„ჯარის შეკრების კიდევ ერთი საბაბი“"
+   },
+   "tr": {
+    "en": "And this, in turn, was another pretext for him to gather an army.",
+    "ru": "И это, в свою очередь, было для него ещё одним предлогом собирать войско.",
+    "ka": "და ესეც კიდევ ერთი საბაბი იყო მისთვის ჯარის შესაკრებად."
+   },
+   "r": [
+    "conj",
+    "subj",
+    "adv",
+    "attr",
+    "pnom",
+    "pred",
+    "iobj",
+    "art",
+    "ipred",
+    "obj"
+   ]
+  },
+  {
+   "g": "καίτοι πῶς οὐκ ἀμαθία ἐστὶν αὕτη ἡ ἐπονείδιστος, ἡ [τοῦ οἴεσθαι εἰδέναι ἃ οὐκ οἶδεν];",
+   "ref": "Pl. Apol. 29b",
+   "anchor": "apology-29",
+   "rel": {
+    "en": "genitive — defines a noun",
+    "ru": "род. п. — определение к существительному",
+    "ka": "ნათ. — არსებითი სახელის განსაზღვრება"
+   },
+   "parts": [
+    [
+     "ἀμαθία",
+     {
+      "en": "noun nom. sg. f. 'ignorance' — the genitive articular infinitive defines it",
+      "ru": "сущ. им. ед. ж. «невежество» — инфинитив с артиклем в род. п. раскрывает его содержание",
+      "ka": "არს. სახ. მხ. მდედრ. „უმეცრება“ — ნათ. არტიკლიანი ინფინიტივი მის შინაარსს განმარტავს"
+     },
+     "pnom"
+    ],
+    [
+     "τοῦ",
+     {
+      "en": "article gen. sg. n. — turns the infinitive into a noun and shows its case",
+      "ru": "арт. род. ед. ср. — делает инфинитив существительным и показывает его падеж",
+      "ka": "არტ. ნათ. მხ. საშ. სქ. — ინფინიტივს არსებით სახელად აქცევს და მის ბრუნვას აჩვენებს"
+     },
+     "art"
+    ],
+    [
+     "οἴεσθαι",
+     {
+      "en": "ἡ repeats ἀμαθία ('the ignorance'); τοῦ οἴεσθαι — article gen. + pres. inf. 'to think': 'the ignorance of thinking'",
+      "ru": "ἡ повторяет ἀμαθία («то невежество»); τοῦ οἴεσθαι — арт. род. п. + инф. наст. вр. «думать»: «невежество думания»",
+      "ka": "ἡ იმეორებს ἀμαθία-ს („ის უმეცრება“); τοῦ οἴεσθαι — არტ. ნათ. + აწმ. ინფ. „ფიქრი“: „ფიქრის უმეცრება“"
+     },
+     "ipred"
+    ],
+    [
+     "εἰδέναι",
+     {
+      "en": "inf. of οἶδα 'know' — depends on οἴεσθαι (plain infinitive, no article)",
+      "ru": "инф. от οἶδα «знать» — зависит от οἴεσθαι (простой инфинитив, без артикля)",
+      "ka": "οἶδα „ცოდნა“-ს ინფ. — დამოკიდებულია οἴεσθαι-ზე (უბრალო ინფინიტივი, არტიკლის გარეშე)"
+     },
+     "ipred"
+    ],
+    [
+     "ἃ οὐκ οἶδεν",
+     {
+      "en": "relative clause — object of εἰδέναι",
+      "ru": "относительное придаточное — дополнение к εἰδέναι",
+      "ka": "მიმართებითი დამოკიდებული წინადადება — εἰδέναι-ს დამატება"
+     },
+     "obj"
+    ]
+   ],
+   "lit": {
+    "en": "'the (ignorance) of the thinking to know what one does not know'",
+    "ru": "«(невежество) думания, что знаешь то, чего не знаешь»",
+    "ka": "„ფიქრის (უმეცრება), რომ იცი ის, რაც არ იცი“"
+   },
+   "tr": {
+    "en": "And yet how is this not that shameful ignorance — the ignorance of thinking one knows what one does not know?",
+    "ru": "И разве это не то самое постыдное невежество — думать, что знаешь то, чего не знаешь?",
+    "ka": "განა ეს არ არის ის სამარცხვინო უმეცრება — ფიქრი, რომ იცი ის, რაც არ იცი?"
+   },
+   "r": [
+    "conj",
+    "adv",
+    "conj",
+    "pnom",
+    "pred",
+    "subj",
+    "art",
+    "attr",
+    "art",
+    "art",
+    "ipred",
+    "ipred",
+    "obj",
+    "conj",
+    "pred"
+   ]
+  },
+  {
+   "g": "εἰ γὰρ οἴεσθε ἀποκτείνοντες ἀνθρώπους ἐπισχήσειν [τοῦ ὀνειδίζειν τινὰ ὑμῖν] ὅτι οὐκ ὀρθῶς ζῆτε, οὐ καλῶς διανοεῖσθε·",
+   "ref": "Pl. Apol. 39d",
+   "anchor": "apology-39",
+   "rel": {
+    "en": "genitive with a verb of stopping; own subject",
+    "ru": "род. п. при глаголе «удерживать»; своё подлежащее",
+    "ka": "ნათ. შეკავების ზმნასთან; საკუთარი ქვემდებარე"
+   },
+   "parts": [
+    [
+     "ἐπισχήσειν",
+     {
+      "en": "fut. inf. of ἐπέχω 'hold back, stop' — takes a genitive of separation",
+      "ru": "инф. буд. вр. от ἐπέχω «удерживать, останавливать» — требует родительного отделения",
+      "ka": "ἐπέχω „შეკავება, შეჩერება“-ს მყ. ინფ. — მოითხოვს გამოყოფის ნათესაობითს"
+     },
+     "ipred"
+    ],
+    [
+     "τοῦ",
+     {
+      "en": "article gen. sg. n. — turns the infinitive into a noun and shows its case",
+      "ru": "арт. род. ед. ср. — делает инфинитив существительным и показывает его падеж",
+      "ka": "არტ. ნათ. მხ. საშ. სქ. — ინფინიტივს არსებით სახელად აქცევს და მის ბრუნვას აჩვენებს"
+     },
+     "art"
+    ],
+    [
+     "ὀνειδίζειν",
+     {
+      "en": "article gen. + pres. inf. 'to reproach'",
+      "ru": "арт. род. п. + инф. наст. вр. «упрекать»",
+      "ka": "არტ. ნათ. + აწმ. ინფ. „საყვედური“"
+     },
+     "ipred"
+    ],
+    [
+     "τινὰ",
+     {
+      "en": "indef. pron. acc. sg. — subject of the infinitive ('anyone')",
+      "ru": "неопр. мест. вин. ед. — подлежащее инфинитива («кого-либо»)",
+      "ka": "განუსაზღ. ნაცვ. ბრალდ. მხ. — ინფინიტივის ქვემდებარე („ვინმე“)"
+     },
+     "isubj"
+    ],
+    [
+     "ὑμῖν",
+     {
+      "en": "pers. pron. dat. pl. — the people reproached",
+      "ru": "личн. мест. дат. мн. — кого упрекают",
+      "ka": "პირის ნაცვ. მიც. მრ. — ვისაც საყვედურობენ"
+     },
+     "iobj"
+    ]
+   ],
+   "lit": {
+    "en": "'to stop from the anyone reproaching you'",
+    "ru": "«удержать от того, чтобы кто-либо упрекал вас»",
+    "ka": "„შეაკავოთ იქიდან, რომ ვინმემ გისაყვედუროთ“"
+   },
+   "tr": {
+    "en": "For if you think that by killing people you will stop anyone from reproaching you for not living rightly, you are not thinking well.",
+    "ru": "Если вы думаете, что, убивая людей, удержите кого-либо от упрёков в том, что вы живёте неправильно, вы рассуждаете нехорошо.",
+    "ka": "თუ გგონიათ, რომ ადამიანების ხოცვით აღკვეთთ, რომ ვინმემ გისაყვედუროთ არასწორი ცხოვრება, ცუდად მსჯელობთ."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "pred",
+    "ipred",
+    "obj",
+    "ipred",
+    "art",
+    "ipred",
+    "isubj",
+    "iobj",
+    "conj",
+    "conj",
+    "adv",
+    "pred",
+    "conj",
+    "adv",
+    "pred"
+   ]
+  },
+  {
+   "g": "ταῦτα λέγων αἴτιος ἐγένετο [τοῦ ἀποφυγεῖν τοῦτον] ἐπὶ Φυλῇ·",
+   "ref": "Lys. 13.79",
+   "anchor": null,
+   "rel": {
+    "en": "genitive with an adjective; own subject",
+    "ru": "род. п. при прилагательном; своё подлежащее",
+    "ka": "ნათ. ზედსართავთან; საკუთარი ქვემდებარე"
+   },
+   "parts": [
+    [
+     "αἴτιος",
+     {
+      "en": "adj. nom. sg. m. 'responsible for' + gen.",
+      "ru": "прил. им. ед. м. «виновный, причина» + род. п.",
+      "ka": "ზედს. სახ. მხ. მამრ. „მიზეზი, ბრალეული“ + ნათ."
+     },
+     "pnom"
+    ],
+    [
+     "τοῦ",
+     {
+      "en": "article gen. sg. n. — turns the infinitive into a noun and shows its case",
+      "ru": "арт. род. ед. ср. — делает инфинитив существительным и показывает его падеж",
+      "ka": "არტ. ნათ. მხ. საშ. სქ. — ინფინიტივს არსებით სახელად აქცევს და მის ბრუნვას აჩვენებს"
+     },
+     "art"
+    ],
+    [
+     "ἀποφυγεῖν",
+     {
+      "en": "article gen. + aor. inf. of ἀποφεύγω 'escape, get off'",
+      "ru": "арт. род. п. + инф. аор. от ἀποφεύγω «спастись, уйти от наказания»",
+      "ka": "არტ. ნათ. + ἀποφεύγω „გაქცევა, გადარჩენა“-ს აორ. ინფ."
+     },
+     "ipred"
+    ],
+    [
+     "τοῦτον",
+     {
+      "en": "dem. pron. acc. sg. m. — subject of the infinitive (Agoratus)",
+      "ru": "указ. мест. вин. ед. м. — подлежащее инфинитива (Агорат)",
+      "ka": "ჩვენ. ნაცვ. ბრალდ. მხ. მამრ. — ინფინიტივის ქვემდებარე (აგორატე)"
+     },
+     "isubj"
+    ]
+   ],
+   "lit": {
+    "en": "'became responsible for the this-man escaping'",
+    "ru": "«стал виновником того, что этот спасся»",
+    "ka": "„გახდა მიზეზი ამ კაცის გადარჩენისა“"
+   },
+   "tr": {
+    "en": "By saying this he was the reason why this man got away alive at Phyle.",
+    "ru": "Говоря так, он и стал причиной того, что этот человек спасся в Филе.",
+    "ka": "ამის თქმით ის გახდა მიზეზი იმისა, რომ ეს კაცი ფილეში გადარჩა."
+   },
+   "r": [
+    "obj",
+    "ipred",
+    "pnom",
+    "pred",
+    "art",
+    "ipred",
+    "isubj",
+    "conj",
+    "adv"
+   ]
+  },
+  {
+   "g": "ἐν τοιούτῳ δ’ ὄντι μοι κινδυνεύειν ἐδόκει, ὡς [τοῦ γε ἀποθανεῖν] ὑπάρχοντος ἤδη.",
+   "ref": "Lys. 12.13",
+   "anchor": null,
+   "rel": {
+    "en": "inside a genitive absolute",
+    "ru": "в родительном самостоятельном",
+    "ka": "დამოუკიდებელ ნათესაობითში"
+   },
+   "parts": [
+    [
+     "ὡς",
+     {
+      "en": "with the participle: 'since, seeing that' (the speaker's reasoning)",
+      "ru": "при причастии: «так как, поскольку» (довод говорящего)",
+      "ka": "მიმღეობასთან: „რადგან, ვინაიდან“ (მოლაპარაკის მსჯელობა)"
+     },
+     "conj"
+    ],
+    [
+     "τοῦ … ἀποθανεῖν",
+     {
+      "en": "article gen. + aor. inf. of ἀποθνῄσκω 'die' — the 'subject' of the genitive absolute; γε 'at any rate'",
+      "ru": "арт. род. п. + инф. аор. от ἀποθνῄσκω «умереть» — «подлежащее» родительного самостоятельного; γε «во всяком случае»",
+      "ka": "არტ. ნათ. + ἀποθνῄσκω „სიკვდილი“-ს აორ. ინფ. — დამოუკიდებელი ნათესაობითის „ქვემდებარე“; γε „ყოველ შემთხვევაში“"
+     },
+     "isubj"
+    ],
+    [
+     "ὑπάρχοντος",
+     {
+      "en": "pres. part. gen. sg. n. of ὑπάρχω 'be at hand, be already there'",
+      "ru": "прич. наст. вр. род. ед. ср. от ὑπάρχω «быть налицо, уже иметься»",
+      "ka": "ὑπάρχω „არსებობა, უკვე ყოფნა“-ს აწმ. მიმღ. ნათ. მხ. საშ. სქ."
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "'as the dying being already at hand'",
+    "ru": "«так как умирание уже было налицо»",
+    "ka": "„რადგან სიკვდილი უკვე არსებობდა“"
+   },
+   "tr": {
+    "en": "In such a position I decided to take a risk, since death, at any rate, was already certain.",
+    "ru": "В таком положении я решил рискнуть, ведь смерть мне и так уже была обеспечена.",
+    "ka": "ასეთ მდგომარეობაში გადავწყვიტე რისკი გამეწია, რადგან სიკვდილი ისედაც უკვე გარდაუვალი იყო."
+   },
+   "r": [
+    "conj",
+    "adv",
+    "conj",
+    "ipred",
+    "iobj",
+    "ipred",
+    "pred",
+    "conj",
+    "art",
+    "conj",
+    "isubj",
+    "ipred",
+    "adv"
+   ]
+  },
+  {
+   "g": "ἄγε δὴ ἀκούσατε καὶ ἄλλα, ἵνα ἔτι μᾶλλον οἱ βουλόμενοι ὑμῶν ἀπιστῶσι [τῷ ἐμὲ τετιμῆσθαι ὑπὸ δαιμόνων].",
+   "ref": "Xen. Apol. 14",
+   "anchor": "xapology-1",
+   "rel": {
+    "en": "dative with a verb; own subject",
+    "ru": "дат. п. при глаголе; своё подлежащее",
+    "ka": "მიც. ზმნასთან; საკუთარი ქვემდებარე"
+   },
+   "parts": [
+    [
+     "ἀπιστῶσι",
+     {
+      "en": "pres. subj. 3 pl. of ἀπιστέω 'disbelieve' + dat.",
+      "ru": "наст. вр. сосл. накл. 3 мн. от ἀπιστέω «не верить» + дат. п.",
+      "ka": "ἀπιστέω „არ დაჯერება“-ს აწმ. კავშ. 3 მრ. + მიც."
+     },
+     "pred"
+    ],
+    [
+     "τῷ",
+     {
+      "en": "article dat. sg. n. — turns the infinitive into a noun and shows its case",
+      "ru": "арт. дат. ед. ср. — делает инфинитив существительным и показывает его падеж",
+      "ka": "არტ. მიც. მხ. საშ. სქ. — ინფინიტივს არსებით სახელად აქცევს და მის ბრუნვას აჩვენებს"
+     },
+     "art"
+    ],
+    [
+     "τετιμῆσθαι",
+     {
+      "en": "article dat. + perf. pass. inf. of τιμάω 'to have been honoured'",
+      "ru": "арт. дат. п. + инф. перф. страд. от τιμάω «быть почтённым»",
+      "ka": "არტ. მიც. + τιμάω-ს პერფ. ვნებ. გვ. ინფ. „პატივცემული ყოფნა“"
+     },
+     "ipred"
+    ],
+    [
+     "ἐμὲ",
+     {
+      "en": "pers. pron. acc. — subject of the infinitive (different from the subject of ἀπιστῶσι)",
+      "ru": "личн. мест. вин. п. — подлежащее инфинитива (не то же, что у ἀπιστῶσι)",
+      "ka": "პირის ნაცვ. ბრალდ. — ინფინიტივის ქვემდებარე (განსხვავდება ἀπιστῶσι-ს ქვემდებარისგან)"
+     },
+     "isubj"
+    ]
+   ],
+   "lit": {
+    "en": "'disbelieve the me having been honoured by divine powers'",
+    "ru": "«не верили тому, что я почтён божествами»",
+    "ka": "„არ დაუჯერონ ჩემს პატივცემულობას ღვთაებათაგან“"
+   },
+   "tr": {
+    "en": "Come, then, hear more, so that those of you who wish to may disbelieve even more that I have been honoured by the gods.",
+    "ru": "Ну так послушайте и другое, чтобы те из вас, кто хочет, ещё больше не верили, что боги удостоили меня чести.",
+    "ka": "აბა, მოისმინეთ სხვა რამეც, რათა თქვენგან მსურველებმა კიდევ უფრო ნაკლებად დაიჯერონ, რომ ღვთაებებმა პატივი მცეს."
+   },
+   "r": [
+    "pred",
+    "conj",
+    "pred",
+    "conj",
+    "obj",
+    "conj",
+    "adv",
+    "adv",
+    "art",
+    "subj",
+    "attr",
+    "pred",
+    "art",
+    "isubj",
+    "ipred",
+    "conj",
+    "iobj"
+   ]
+  },
+  {
+   "g": "ἀθάνατα μὲν φρόνει [τῷ μεγαλόψυχος εἶναι], θνητὰ δὲ [τῷ συμμέτρως τῶν ὑπαρχόντων ἀπολαύειν].",
+   "ref": "Isoc. 1.32",
+   "anchor": null,
+   "rel": {
+    "en": "dative — means",
+    "ru": "дат. п. — средство",
+    "ka": "მიც. — საშუალება"
+   },
+   "parts": [
+    [
+     "φρόνει",
+     {
+      "en": "pres. imperat. 2 sg. of φρονέω 'think, have thoughts' — the datives say by what means",
+      "ru": "повел. накл. наст. вр. 2 ед. от φρονέω «мыслить, помышлять» — датив с инфинитивом показывает, чем",
+      "ka": "φρονέω „ფიქრი“-ს აწმ. ბრძ. 2 მხ. — მიცემითი ინფინიტივით აჩვენებს, რითი"
+     },
+     "pred"
+    ],
+    [
+     "τῷ … εἶναι",
+     {
+      "en": "article dat. + inf. 'by being'",
+      "ru": "арт. дат. п. + инф. «тем, что ты есть»",
+      "ka": "არტ. მიც. + ინფ. „ყოფნით“"
+     },
+     "ipred"
+    ],
+    [
+     "μεγαλόψυχος",
+     {
+      "en": "adj. nom.! The doer is the same as the subject of φρόνει ('you'), so the predicate stays nominative",
+      "ru": "прил. в им. п.! Действует тот же, кто и в φρόνει («ты»), поэтому именная часть в именительном",
+      "ka": "ზედს. სახ.-ში! მოქმედი იგივეა, რაც φρόνει-ში („შენ“), ამიტომ სახელადი ნაწილი სახელობითშია"
+     },
+     "pnom"
+    ],
+    [
+     "τῷ … ἀπολαύειν",
+     {
+      "en": "article dat. + pres. inf. 'by enjoying'; τῶν ὑπαρχόντων — gen., object of ἀπολαύω",
+      "ru": "арт. дат. п. + инф. наст. вр. «тем, что пользуешься»; τῶν ὑπαρχόντων — род. п., дополнение к ἀπολαύω",
+      "ka": "არტ. მიც. + აწმ. ინფ. „სარგებლობით“; τῶν ὑπαρχόντων — ნათ., ἀπολαύω-ს დამატება"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "'think immortal things by the being great-souled, mortal by the moderately enjoying what you have'",
+    "ru": "«мысли бессмертное тем, что великодушен, а смертное — тем, что умеренно пользуешься имеющимся»",
+    "ka": "„უკვდავი იფიქრე დიდსულოვნებით, მოკვდავი — არსებულით ზომიერი ტკბობით“"
+   },
+   "tr": {
+    "en": "Be immortal in mind by being great-souled, and mortal by enjoying what you have in moderation.",
+    "ru": "Будь бессмертен мыслями благодаря величию души и смертен — благодаря умеренности в пользовании тем, что имеешь.",
+    "ka": "უკვდავი ფიქრები გქონდეს დიდსულოვნებით, მოკვდავი კი — შენი ქონებით ზომიერად ტკბობით."
+   },
+   "r": [
+    "obj",
+    "conj",
+    "pred",
+    "art",
+    "pnom",
+    "ipred",
+    "obj",
+    "conj",
+    "art",
+    "adv",
+    "art",
+    "iobj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ἀνὴρ κατελείπετο [διὰ τὸ μηκέτι δύνασθαι πορεύεσθαι].",
+   "ref": "Xen. Anab. 5.8.8",
+   "anchor": "anabasis-5-8",
+   "rel": {
+    "en": "διά + acc. — cause",
+    "ru": "διά + вин. — причина",
+    "ka": "διά + ბრალდ. — მიზეზი"
+   },
+   "parts": [
+    [
+     "διὰ",
+     {
+      "en": "prep. διά + article acc. = 'because of'",
+      "ru": "предлог διά + арт. вин. п. = «из-за того, что»",
+      "ka": "წინდ. διά + არტ. ბრალდ. = „იმის გამო, რომ“"
+     },
+     "conj"
+    ],
+    [
+     "τὸ",
+     {
+      "en": "article acc. sg. n. — turns the infinitive into a noun and shows its case",
+      "ru": "арт. вин. ед. ср. — делает инфинитив существительным и показывает его падеж",
+      "ka": "არტ. ბრალდ. მხ. საშ. სქ. — ინფინიტივს არსებით სახელად აქცევს და მის ბრუნვას აჩვენებს"
+     },
+     "art"
+    ],
+    [
+     "μηκέτι",
+     {
+      "en": "negation μηκέτι 'no longer' (μή-type!) + pres. inf. of δύναμαι 'be able'",
+      "ru": "отрицание μηκέτι «больше не» (тип μή!) + инф. наст. вр. от δύναμαι «мочь»",
+      "ka": "უარყოფა μηκέτι „აღარ“ (μή-ს ტიპი!) + δύναμαι „შეძლება“-ს აწმ. ინფ."
+     },
+     "adv"
+    ],
+    [
+     "δύνασθαι",
+     {
+      "en": "pres. inf. of δύναμαι 'be able' — the articular infinitive itself",
+      "ru": "инф. наст. вр. от δύναμαι «мочь» — сам инфинитив с артиклем",
+      "ka": "δύναμαι „შეძლება“-ს აწმ. ინფ. — თავად არტიკლიანი ინფინიტივი"
+     },
+     "ipred"
+    ],
+    [
+     "πορεύεσθαι",
+     {
+      "en": "pres. inf. 'to march' — depends on δύνασθαι",
+      "ru": "инф. наст. вр. «идти» — зависит от δύνασθαι",
+      "ka": "აწმ. ინფ. „სვლა“ — დამოკიდებულია δύνασθαι-ზე"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "'because of the no-longer being able to march'",
+    "ru": "«из-за того, что больше не мочь идти»",
+    "ka": "„იმის გამო, რომ სვლა აღარ შეეძლო“"
+   },
+   "tr": {
+    "en": "A man was being left behind because he could no longer march.",
+    "ru": "Один человек отставал, потому что больше не мог идти.",
+    "ka": "ერთი კაცი უკან რჩებოდა, რადგან სიარული აღარ შეეძლო."
+   },
+   "r": [
+    "subj",
+    "pred",
+    "conj",
+    "art",
+    "adv",
+    "ipred",
+    "ipred"
+   ]
+  },
+  {
+   "g": "καὶ ὄνομα μὲν [διὰ τὸ μὴ ἐς ὀλίγους ἀλλ’ ἐς πλείονας οἰκεῖν] δημοκρατία κέκληται·",
+   "ref": "Thuc. 2.37.1",
+   "anchor": null,
+   "rel": {
+    "en": "διά + acc. — cause; 'sandwich'",
+    "ru": "διά + вин. — причина; «бутерброд»",
+    "ka": "διά + ბრალდ. — მიზეზი; „სენდვიჩი“"
+   },
+   "parts": [
+    [
+     "διὰ",
+     {
+      "en": "prep. διά + acc. 'because of' — governs the articular infinitive",
+      "ru": "предлог — διά + вин. п. «из-за»; управляет инфинитивом с артиклем",
+      "ka": "წინდ. — διά + ბრალდ. „-ის გამო“; მართავს არტიკლიან ინფინიტივს"
+     },
+     "conj"
+    ],
+    [
+     "τὸ",
+     {
+      "en": "article acc. sg. n. — turns the infinitive into a noun and shows its case",
+      "ru": "арт. вин. ед. ср. — делает инфинитив существительным и показывает его падеж",
+      "ka": "არტ. ბრალდ. მხ. საშ. სქ. — ინფინიტივს არსებით სახელად აქცევს და მის ბრუნვას აჩვენებს"
+     },
+     "art"
+    ],
+    [
+     "μὴ ἐς ὀλίγους ἀλλ’ ἐς πλείονας",
+     {
+      "en": "everything between article and infinitive belongs to the infinitive: 'not for the few but for the many'; negation μή",
+      "ru": "всё между артиклем и инфинитивом относится к инфинитиву: «не на немногих, а на большинство»; отрицание μή",
+      "ka": "ყველაფერი არტიკლსა და ინფინიტივს შორის ინფინიტივს ეკუთვნის: „არა ცოტათათვის, არამედ მრავალთათვის“; უარყოფა μή"
+     },
+     "adv"
+    ],
+    [
+     "οἰκεῖν",
+     {
+      "en": "'because of the being run': pres. inf. of οἰκέω, here intransitive 'to be governed' (of a state; subject understood)",
+      "ru": "«из-за того, что управляется»: инф. наст. вр. от οἰκέω, здесь непереходное «управляться» (о государстве; подлежащее подразумевается)",
+      "ka": "„იმის გამო, რომ იმართება“: οἰκέω-ს აწმ. ინფ., აქ გარდაუვალი „მართვა“ (სახელმწიფოზე; ქვემდებარე იგულისხმება)"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "'because of the not-for-the-few-but-for-the-many being run'",
+    "ru": "«из-за того, что (он) управляется не для немногих, а для большинства»",
+    "ka": "„იმის გამო, რომ ცოტათათვის კი არა, მრავალთათვის იმართება“"
+   },
+   "tr": {
+    "en": "And it is called a democracy because it is run not for the few but for the many.",
+    "ru": "И называется он демократией, потому что управляется в интересах не немногих, а большинства.",
+    "ka": "სახელად მას დემოკრატია ჰქვია, რადგან ცოტათა კი არა, უმრავლესობის ინტერესებით იმართება."
+   },
+   "r": [
+    "conj",
+    "adv",
+    "conj",
+    "conj",
+    "art",
+    "conj",
+    "conj",
+    "adv",
+    "conj",
+    "conj",
+    "adv",
+    "ipred",
+    "pnom",
+    "pred"
+   ]
+  },
+  {
+   "g": "καὶ νῦν μὲν ἡμᾶς ὑπάγεται μένειν [διὰ τὸ διεσπάρθαι αὐτοῦ τὸ στράτευμα]·",
+   "ref": "Xen. Anab. 2.4.3",
+   "anchor": "anabasis-2-4",
+   "rel": {
+    "en": "διά + acc. — cause; own subject",
+    "ru": "διά + вин. — причина; своё подлежащее",
+    "ka": "διά + ბრალდ. — მიზეზი; საკუთარი ქვემდებარე"
+   },
+   "parts": [
+    [
+     "διὰ τὸ",
+     {
+      "en": "prep. διά + article acc. = 'because of …-ing'",
+      "ru": "предлог διά + арт. вин. п. = «из-за того, что»",
+      "ka": "წინდ. διά + არტ. ბრალდ. = „იმის გამო, რომ“"
+     },
+     "conj"
+    ],
+    [
+     "διεσπάρθαι",
+     {
+      "en": "διά + article acc. + perf. pass. inf. of διασπείρω 'scatter' — a resulting state: 'is scattered'",
+      "ru": "διά + арт. вин. п. + инф. перф. страд. от διασπείρω «рассеивать» — состояние: «рассеяно»",
+      "ka": "διά + არტ. ბრალდ. + διασπείρω „გაფანტვა“-ს პერფ. ვნებ. გვ. ინფ. — მდგომარეობა: „გაფანტულია“"
+     },
+     "ipred"
+    ],
+    [
+     "αὐτοῦ",
+     {
+      "en": "pron. gen. 'his' (the King's)",
+      "ru": "мест. род. п. «его» (царя)",
+      "ka": "ნაცვ. ნათ. „მისი“ (მეფის)"
+     },
+     "attr"
+    ],
+    [
+     "τὸ στράτευμα",
+     {
+      "en": "noun acc. sg. n. — subject of the infinitive",
+      "ru": "сущ. вин. ед. ср. — подлежащее инфинитива",
+      "ka": "არს. ბრალდ. მხ. საშ. სქ. — ინფინიტივის ქვემდებარე"
+     },
+     "isubj"
+    ]
+   ],
+   "lit": {
+    "en": "'because of the his army having been scattered'",
+    "ru": "«из-за того, что его войско рассеяно»",
+    "ka": "„მისი ჯარის გაფანტულობის გამო“"
+   },
+   "tr": {
+    "en": "And for now he is coaxing us to stay because his army is scattered.",
+    "ru": "И сейчас он склоняет нас оставаться, потому что его войско рассеяно.",
+    "ka": "ახლა ის ცდილობს დაგვიყოლიოს, რომ დავრჩეთ, რადგან მისი ჯარი გაფანტულია."
+   },
+   "r": [
+    "conj",
+    "adv",
+    "conj",
+    "obj",
+    "pred",
+    "ipred",
+    "conj",
+    "art",
+    "ipred",
+    "attr",
+    "art",
+    "isubj"
+   ]
+  },
+  {
+   "g": "εἶτα [πρὸ τοῦ δίκην ἀξιῶσαι λαβεῖν], εὐθὺς ἔγραψεν ἀγώγιμον εἶναι.",
+   "ref": "Dem. 23.84",
+   "anchor": null,
+   "rel": {
+    "en": "πρό + gen. — 'before'",
+    "ru": "πρό + род. — «прежде чем»",
+    "ka": "πρό + ნათ. — „სანამ“"
+   },
+   "parts": [
+    [
+     "πρὸ",
+     {
+      "en": "prep. πρό + article gen. = 'before …-ing'",
+      "ru": "предлог πρό + арт. род. п. = «прежде чем»",
+      "ka": "წინდ. πρό + არტ. ნათ. = „სანამ“"
+     },
+     "conj"
+    ],
+    [
+     "τοῦ",
+     {
+      "en": "article gen. sg. n. — turns the infinitive into a noun and shows its case",
+      "ru": "арт. род. ед. ср. — делает инфинитив существительным и показывает его падеж",
+      "ka": "არტ. ნათ. მხ. საშ. სქ. — ინფინიტივს არსებით სახელად აქცევს და მის ბრუნვას აჩვენებს"
+     },
+     "art"
+    ],
+    [
+     "δίκην … λαβεῖν",
+     {
+      "en": "'to obtain justice (by a trial)' — plain infinitive depending on ἀξιῶσαι",
+      "ru": "«получить удовлетворение (по суду)» — простой инфинитив, зависит от ἀξιῶσαι",
+      "ka": "„სამართლის მიღება (სასამართლოთი)“ — უბრალო ინფინიტივი, დამოკიდებულია ἀξιῶσαι-ზე"
+     },
+     "obj"
+    ],
+    [
+     "ἀξιῶσαι",
+     {
+      "en": "aor. inf. of ἀξιόω 'think fit, claim'",
+      "ru": "инф. аор. от ἀξιόω «считать нужным, требовать»",
+      "ka": "ἀξιόω „საჭიროდ ჩათვლა, მოთხოვნა“-ს აორ. ინფ."
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "'before the claiming to get justice'",
+    "ru": "«прежде требования получить удовлетворение по суду»",
+    "ka": "„სამართლის მიღების მოთხოვნამდე“"
+   },
+   "tr": {
+    "en": "Then, before anyone has even thought of seeking a trial, he at once proposed that the man may be seized.",
+    "ru": "Затем, прежде чем кто-либо даже потребует суда, он сразу записал, что такого человека можно схватить.",
+    "ka": "შემდეგ, სანამ ვინმე სასამართლოს მოთხოვნასაც კი მოასწრებდა, მან მაშინვე ჩაწერა, რომ ასეთი კაცის შეპყრობა შეიძლება."
+   },
+   "r": [
+    "adv",
+    "conj",
+    "art",
+    "obj",
+    "ipred",
+    "ipred",
+    "adv",
+    "pred",
+    "pnom",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ταῦτα τοίνυν εἰδὼς Αἰσχίνης οὐδὲν ἧττον ἐμοῦ πομπεύειν [ἀντὶ τοῦ κατηγορεῖν] εἵλετο.",
+   "ref": "Dem. 18.124",
+   "anchor": null,
+   "rel": {
+    "en": "ἀντί + gen. — 'instead of'",
+    "ru": "ἀντί + род. — «вместо того чтобы»",
+    "ka": "ἀντί + ნათ. — „ნაცვლად“"
+   },
+   "parts": [
+    [
+     "πομπεύειν",
+     {
+      "en": "plain infinitive (no article) — object of εἵλετο 'chose': 'to hurl abuse (as in a festive procession)'",
+      "ru": "простой инфинитив (без артикля) — дополнение к εἵλετο «предпочёл»: «браниться (как в праздничной процессии)»",
+      "ka": "უბრალო ინფინიტივი (არტიკლის გარეშე) — εἵλετο „ამჯობინა“-ს დამატება: „ლანძღვა (როგორც დღესასწაულის მსვლელობაში)“"
+     },
+     "ipred"
+    ],
+    [
+     "ἀντὶ",
+     {
+      "en": "prep. ἀντί + article gen. = 'instead of …-ing'",
+      "ru": "предлог ἀντί + арт. род. п. = «вместо того чтобы»",
+      "ka": "წინდ. ἀντί + არტ. ნათ. = „ნაცვლად იმისა, რომ“"
+     },
+     "conj"
+    ],
+    [
+     "τοῦ",
+     {
+      "en": "article gen. sg. n. — turns the infinitive into a noun and shows its case",
+      "ru": "арт. род. ед. ср. — делает инфинитив существительным и показывает его падеж",
+      "ka": "არტ. ნათ. მხ. საშ. სქ. — ინფინიტივს არსებით სახელად აქცევს და მის ბრუნვას აჩვენებს"
+     },
+     "art"
+    ],
+    [
+     "κατηγορεῖν",
+     {
+      "en": "pres. inf. 'to accuse'",
+      "ru": "инф. наст. вр. «обвинять»",
+      "ka": "აწმ. ინფ. „ბრალდება“"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "'chose to revile instead of the accusing'",
+    "ru": "«предпочёл поносить вместо обвинения»",
+    "ka": "„ამჯობინა ლანძღვა ბრალდების ნაცვლად“"
+   },
+   "tr": {
+    "en": "And yet Aeschines, knowing this no less than I do, chose to hurl abuse instead of making an accusation.",
+    "ru": "И всё же Эсхин, зная это не хуже меня, предпочёл поносить, вместо того чтобы обвинять.",
+    "ka": "და მაინც ესქინემ, რომელმაც ეს ჩემზე არანაკლებ იცის, ბრალდების ნაცვლად ლანძღვა არჩია."
+   },
+   "r": [
+    "obj",
+    "conj",
+    "ipred",
+    "subj",
+    "adv",
+    "adv",
+    "iobj",
+    "ipred",
+    "conj",
+    "art",
+    "ipred",
+    "pred"
+   ]
+  },
+  {
+   "g": "οὐ γὰρ ἐπὶ τούτῳ κάθηται ὁ δικαστής, [ἐπὶ τῷ καταχαρίζεσθαι τὰ δίκαια], ἀλλ’ [ἐπὶ τῷ κρίνειν ταῦτα]·",
+   "ref": "Pl. Apol. 35c",
+   "anchor": "apology-35",
+   "rel": {
+    "en": "ἐπί + dat. — purpose",
+    "ru": "ἐπί + дат. — цель",
+    "ka": "ἐπί + მიც. — მიზანი"
+   },
+   "parts": [
+    [
+     "ἐπὶ τούτῳ",
+     {
+      "en": "'for this (purpose)' — explained by the articular infinitive that follows",
+      "ru": "«для этого» — поясняется следующим инфинитивом с артиклем",
+      "ka": "„ამისთვის“ — განმარტავს შემდეგი არტიკლიანი ინფინიტივი"
+     },
+     "adv"
+    ],
+    [
+     "ἐπὶ τῷ καταχαρίζεσθαι",
+     {
+      "en": "ἐπί + article dat. + pres. inf. 'to give away as a favour'; τὰ δίκαια — acc., object",
+      "ru": "ἐπί + арт. дат. п. + инф. наст. вр. «раздаривать в угоду»; τὰ δίκαια — вин. п., дополнение",
+      "ka": "ἐπί + არტ. მიც. + აწმ. ინფ. „მადლად გაცემა“; τὰ δίκαια — ბრალდ., დამატება"
+     },
+     "ipred"
+    ],
+    [
+     "τὰ δίκαια",
+     {
+      "en": "acc. pl. n. 'what is just' — object of καταχαρίζεσθαι",
+      "ru": "вин. мн. ср. «справедливое» — дополнение к καταχαρίζεσθαι",
+      "ka": "ბრალდ. მრ. საშ. სქ. „სამართლიანი“ — καταχαρίζεσθαι-ს დამატება"
+     },
+     "obj"
+    ],
+    [
+     "ἐπὶ τῷ κρίνειν",
+     {
+      "en": "'for judging'; ταῦτα = τὰ δίκαια",
+      "ru": "«для того, чтобы судить»; ταῦτα = τὰ δίκαια",
+      "ka": "„განსჯისთვის“; ταῦτα = τὰ δίκαια"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "'not for this sits the judge, for the giving away justice as a favour, but for the judging it'",
+    "ru": "«не для того сидит судья — для раздаривания справедливости, а для суждения о ней»",
+    "ka": "„არა ამისთვის ზის მოსამართლე — სამართლის მადლად გაცემისთვის, არამედ მისი განსჯისთვის“"
+   },
+   "tr": {
+    "en": "For the juror does not sit here to hand out justice as a favour, but to judge what is just.",
+    "ru": "Ведь судья сидит не для того, чтобы дарить справедливость в угоду, а для того, чтобы выносить о ней суждение.",
+    "ka": "მოსამართლე ხომ იმისთვის კი არ ზის, რომ სამართალი მადლად გასცეს, არამედ იმისთვის, რომ განსაჯოს."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "conj",
+    "adv",
+    "pred",
+    "art",
+    "subj",
+    "conj",
+    "art",
+    "ipred",
+    "art",
+    "obj",
+    "conj",
+    "conj",
+    "art",
+    "ipred",
+    "obj"
+   ]
+  },
+  {
+   "g": "[ἐν γὰρ τῷ κρατεῖν] ἐστι καὶ [τὸ λαμβάνειν τὰ τῶν ἡττόνων]·",
+   "ref": "Xen. Anab. 5.6.32",
+   "anchor": "anabasis-5-6",
+   "rel": {
+    "en": "ἐν + dat.; nominative as subject",
+    "ru": "ἐν + дат.; им. п. как подлежащее",
+    "ka": "ἐν + მიც.; სახ. როგორც ქვემდებარე"
+   },
+   "parts": [
+    [
+     "ἐν",
+     {
+      "en": "prep. ἐν + article dat. + pres. inf. 'to prevail': 'in prevailing'",
+      "ru": "предлог ἐν + арт. дат. п. + инф. наст. вр. «одолевать»: «в победе»",
+      "ka": "წინდ. ἐν + არტ. მიც. + აწმ. ინფ. „ძლევა“: „გამარჯვებაში“"
+     },
+     "conj"
+    ],
+    [
+     "τῷ",
+     {
+      "en": "article dat. sg. n. — turns the infinitive into a noun and shows its case",
+      "ru": "арт. дат. ед. ср. — делает инфинитив существительным и показывает его падеж",
+      "ka": "არტ. მიც. მხ. საშ. სქ. — ინფინიტივს არსებით სახელად აქცევს და მის ბრუნვას აჩვენებს"
+     },
+     "art"
+    ],
+    [
+     "κρατεῖν",
+     {
+      "en": "pres. inf. 'to prevail' — articular infinitive after ἐν",
+      "ru": "инф. наст. вр. «одолевать» — инфинитив с артиклем после ἐν",
+      "ka": "აწმ. ინფ. „ძლევა“ — არტიკლიანი ინფინიტივი ἐν-ის შემდეგ"
+     },
+     "ipred"
+    ],
+    [
+     "ἐστι",
+     {
+      "en": "pres. ind. 3 sg. of εἰμί — τὸ λαμβάνειν is its subject",
+      "ru": "наст. вр. изъяв. 3 ед. от εἰμί — τὸ λαμβάνειν его подлежащее",
+      "ka": "εἰμί-ს აწმ. თხრ. 3 მხ. — τὸ λαμβάνειν მისი ქვემდებარეა"
+     },
+     "pred"
+    ],
+    [
+     "τὸ",
+     {
+      "en": "article nom. sg. n. — turns the infinitive into a noun and shows its case",
+      "ru": "арт. им. ед. ср. — делает инфинитив существительным и показывает его падеж",
+      "ka": "არტ. სახ. მხ. საშ. სქ. — ინფინიტივს არსებით სახელად აქცევს და მის ბრუნვას აჩვენებს"
+     },
+     "art"
+    ],
+    [
+     "λαμβάνειν",
+     {
+      "en": "article nom. + pres. inf. — subject of ἐστι",
+      "ru": "арт. им. п. + инф. наст. вр. — подлежащее при ἐστι",
+      "ka": "არტ. სახ. + აწმ. ინფ. — ἐστι-ს ქვემდებარე"
+     },
+     "ipred"
+    ],
+    [
+     "τὰ τῶν ἡττόνων",
+     {
+      "en": "acc. — object: 'the possessions of the weaker'",
+      "ru": "вин. п. — дополнение: «имущество слабейших»",
+      "ka": "ბრალდ. — დამატება: „სუსტთა კუთვნილება“"
+     },
+     "obj"
+    ]
+   ],
+   "lit": {
+    "en": "'in the prevailing is also the taking the (things) of the weaker'",
+    "ru": "«в одолевании заключается и взятие того, что у слабейших»",
+    "ka": "„ძლევაშია სუსტთა კუთვნილის აღებაც“"
+   },
+   "tr": {
+    "en": "For to the victor belongs also the taking of what belongs to the weaker.",
+    "ru": "Ведь кто одолел, тот вправе и брать имущество слабейших.",
+    "ka": "რადგან გამარჯვებაშივეა სუსტთა კუთვნილის აღებაც."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "art",
+    "ipred",
+    "pred",
+    "conj",
+    "art",
+    "ipred",
+    "obj",
+    "art",
+    "attr"
+   ]
+  },
+  {
+   "g": "ἀλλ’ [ἐν αὐτῷ τῷ τὴν εἰρήνην ποιήσασθαι], πόσ’ ἐξηπάτησθε, πόσων ἀπεστέρησθε.",
+   "ref": "Dem. 10.65",
+   "anchor": null,
+   "rel": {
+    "en": "ἐν + dat. — 'in the very act of'",
+    "ru": "ἐν + дат. — «при самом…»",
+    "ka": "ἐν + მიც. — „თვით …-ისას“"
+   },
+   "parts": [
+    [
+     "ἐν",
+     {
+      "en": "ἐν + article dat.; αὐτῷ 'the very' — emphasis",
+      "ru": "ἐν + арт. дат. п.; αὐτῷ «самом» — усиление",
+      "ka": "ἐν + არტ. მიც.; αὐτῷ „თვით“ — გაძლიერება"
+     },
+     "conj"
+    ],
+    [
+     "αὐτῷ τῷ",
+     {
+      "en": "αὐτῷ 'the very' + article dat. — the article makes the infinitive a noun",
+      "ru": "αὐτῷ «самом» + арт. дат. п. — артикль делает инфинитив существительным",
+      "ka": "αὐτῷ „თვით“ + არტ. მიც. — არტიკლი ინფინიტივს არსებით სახელად აქცევს"
+     },
+     "attr"
+    ],
+    [
+     "τὴν εἰρήνην",
+     {
+      "en": "acc. — object, standing inside the 'sandwich'",
+      "ru": "вин. п. — дополнение внутри «бутерброда»",
+      "ka": "ბრალდ. — დამატება „სენდვიჩის“ შიგნით"
+     },
+     "obj"
+    ],
+    [
+     "ποιήσασθαι",
+     {
+      "en": "aor. mid. inf. of ποιέω; εἰρήνην ποιεῖσθαι 'to make peace'",
+      "ru": "инф. аор. средн. от ποιέω; εἰρήνην ποιεῖσθαι «заключать мир»",
+      "ka": "ποιέω-ს აორ. საშ. გვ. ინფ.; εἰρήνην ποιεῖσθαι „ზავის დადება“"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "'in the very making the peace'",
+    "ru": "«в самом заключении мира»",
+    "ka": "„თვით ზავის დადებაში“"
+   },
+   "tr": {
+    "en": "But in the very making of the peace — how often you were deceived, how much you were robbed of!",
+    "ru": "Но уже при самом заключении мира — сколько раз вас обманули, скольких вещей вас лишили!",
+    "ka": "თვით ზავის დადებისასაც კი — რამდენჯერ მოგატყუეს, რამდენი რამ წაგართვეს!"
+   },
+   "r": [
+    "conj",
+    "conj",
+    "attr",
+    "art",
+    "art",
+    "obj",
+    "ipred",
+    "adv",
+    "pred",
+    "iobj",
+    "pred"
+   ]
+  },
+  {
+   "g": "πᾶς γὰρ ἀσκὸς δύ’ ἄνδρας ἕξει [τοῦ μὴ καταδῦναι].",
+   "ref": "Xen. Anab. 3.5.11",
+   "anchor": "anabasis-3-5",
+   "rel": {
+    "en": "genitive with a verb of hindering (redundant μή)",
+    "ru": "род. п. при глаголе «удерживать» (избыточное μή)",
+    "ka": "ნათ. შეკავების ზმნასთან (ზედმეტი μή)"
+   },
+   "parts": [
+    [
+     "ἕξει",
+     {
+      "en": "fut. ind. act. 3 sg. of ἔχω 'hold'; here 'keep (from)' + genitive",
+      "ru": "буд. вр. изъяв. действ. 3 ед. от ἔχω «держать»; здесь «удерживать (от)» + род. п.",
+      "ka": "ἔχω „ჭერა“-ს მყ. თხრ. მოქმ. გვ. 3 მხ.; აქ „შეკავება (რაიმესგან)“ + ნათ."
+     },
+     "pred"
+    ],
+    [
+     "τοῦ",
+     {
+      "en": "article gen. sg. n. — the genitive of separation required by ἕξει, not a genitive of purpose",
+      "ru": "арт. род. ед. ср. — родительный отделения при ἕξει, а не родительный цели",
+      "ka": "არტ. ნათ. მხ. საშ. სქ. — ἕξει-ს მიერ მოთხოვნილი გამოყოფის ნათესაობითი და არა მიზნისა"
+     },
+     "art"
+    ],
+    [
+     "μὴ",
+     {
+      "en": "redundant μή after a verb of hindering — not translated",
+      "ru": "избыточное μή после глагола помехи — не переводится",
+      "ka": "ზედმეტი μή შეკავების ზმნის შემდეგ — არ ითარგმნება"
+     },
+     "conj"
+    ],
+    [
+     "καταδῦναι",
+     {
+      "en": "neg. + aor. inf. of καταδύω 'sink'; μή only repeats the idea of hindering — leave it untranslated",
+      "ru": "отриц. + инф. аор. от καταδύω «тонуть»; μή лишь повторяет идею помехи и отдельно не переводится",
+      "ka": "უარყ. + καταδύω „ჩაძირვა“-ს აორ. ინფ.; μή მხოლოდ იმეორებს შეკავების აზრს და ცალკე არ ითარგმნება"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "'will hold two men from the (not) sinking'",
+    "ru": "«удержит двух человек от того, чтобы (не) утонуть»",
+    "ka": "„ორ კაცს შეაკავებს ჩაძირვისგან“"
+   },
+   "tr": {
+    "en": "For each skin will hold up two men and keep them from sinking.",
+    "ru": "Ведь каждый мех удержит на воде двух человек и не даст им утонуть.",
+    "ka": "რადგან თითოეული ტიკი ორ კაცს წყალზე შეინარჩუნებს და ჩაძირვისგან დაიცავს."
+   },
+   "r": [
+    "attr",
+    "conj",
+    "subj",
+    "attr",
+    "obj",
+    "pred",
+    "art",
+    "conj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "τό τε λῃστικόν, ὡς εἰκός, καθῄρει ἐκ τῆς θαλάσσης ἐφ’ ὅσον ἐδύνατο, [τοῦ τὰς προσόδους μᾶλλον ἰέναι αὐτῷ].",
+   "ref": "Thuc. 1.4.1",
+   "anchor": null,
+   "rel": {
+    "en": "τοῦ + inf. — purpose; own subject",
+    "ru": "τοῦ + инф. — цель; своё подлежащее",
+    "ka": "τοῦ + ინფ. — მიზანი; საკუთარი ქვემდებარე"
+   },
+   "parts": [
+    [
+     "τοῦ",
+     {
+      "en": "article gen. sg. n. — turns the infinitive into a noun and shows its case",
+      "ru": "арт. род. ед. ср. — делает инфинитив существительным и показывает его падеж",
+      "ka": "არტ. ნათ. მხ. საშ. სქ. — ინფინიტივს არსებით სახელად აქცევს და მის ბრუნვას აჩვენებს"
+     },
+     "art"
+    ],
+    [
+     "τὰς προσόδους",
+     {
+      "en": "noun acc. pl. f. 'revenues' — subject of the infinitive",
+      "ru": "сущ. вин. мн. ж. «доходы» — подлежащее инфинитива",
+      "ka": "არს. ბრალდ. მრ. მდედრ. „შემოსავლები“ — ინფინიტივის ქვემდებარე"
+     },
+     "isubj"
+    ],
+    [
+     "ἰέναι",
+     {
+      "en": "article gen. + pres. inf. of εἶμι 'go, come in' — purpose",
+      "ru": "арт. род. п. + инф. наст. вр. от εἶμι «идти, поступать» — цель",
+      "ka": "არტ. ნათ. + εἶμι „სვლა, შემოსვლა“-ს აწმ. ინფ. — მიზანი"
+     },
+     "ipred"
+    ],
+    [
+     "αὐτῷ",
+     {
+      "en": "pron. dat. 'to him' (Minos)",
+      "ru": "мест. дат. п. «к нему» (Миносу)",
+      "ka": "ნაცვ. მიც. „მას“ (მინოსს)"
+     },
+     "iobj"
+    ]
+   ],
+   "lit": {
+    "en": "'of the revenues coming in to him more'",
+    "ru": "«ради того, чтобы доходы больше поступали к нему»",
+    "ka": "„იმისთვის, რომ შემოსავლები მეტად შემოსვლოდა“"
+   },
+   "tr": {
+    "en": "And, as one would expect, he cleared piracy from the sea as far as he could, so that more revenue would come in to him.",
+    "ru": "И, как и следовало ожидать, он, насколько мог, очищал море от пиратства, чтобы к нему лучше поступали доходы.",
+    "ka": "და, როგორც მოსალოდნელია, რამდენადაც შეეძლო, ზღვას მეკობრეობისგან წმენდდა, რათა შემოსავლები უკეთ შემოსვლოდა."
+   },
+   "r": [
+    "art",
+    "conj",
+    "obj",
+    "conj",
+    "pnom",
+    "pred",
+    "conj",
+    "art",
+    "adv",
+    "conj",
+    "adv",
+    "pred",
+    "art",
+    "art",
+    "isubj",
+    "adv",
+    "ipred",
+    "iobj"
+   ]
+  },
+  {
+   "g": "διότι δ’ ἔλυσαν, τὰς αἰτίας προύγραψα πρῶτον καὶ τὰς διαφοράς, [τοῦ μή τινα ζητῆσαί ποτε] ἐξ ὅτου τοσοῦτος πόλεμος τοῖς Ἕλλησι κατέστη.",
+   "ref": "Thuc. 1.23.5",
+   "anchor": null,
+   "rel": {
+    "en": "τοῦ μή + inf. — negative purpose; own subject",
+    "ru": "τοῦ μή + инф. — отрицательная цель; своё подлежащее",
+    "ka": "τοῦ μή + ინფ. — უარყოფითი მიზანი; საკუთარი ქვემდებარე"
+   },
+   "parts": [
+    [
+     "τοῦ μή",
+     {
+      "en": "article gen. + negation μή — negative purpose: 'so that … not'",
+      "ru": "арт. род. п. + отрицание μή — отрицательная цель: «чтобы не»",
+      "ka": "არტ. ნათ. + უარყ. μή — უარყოფითი მიზანი: „რომ არ“"
+     },
+     "art"
+    ],
+    [
+     "τινα",
+     {
+      "en": "indef. pron. acc. — subject of the infinitive",
+      "ru": "неопр. мест. вин. п. — подлежащее инфинитива",
+      "ka": "განუსაზღ. ნაცვ. ბრალდ. — ინფინიტივის ქვემდებარე"
+     },
+     "isubj"
+    ],
+    [
+     "ζητῆσαί",
+     {
+      "en": "article gen. + neg. + aor. inf. of ζητέω 'seek, inquire' — 'so that no one should…'",
+      "ru": "арт. род. п. + отриц. + инф. аор. от ζητέω «искать, доискиваться» — «чтобы никто не…»",
+      "ka": "არტ. ნათ. + უარყ. + ζητέω „ძიება“-ს აორ. ინფ. — „რომ არავინ…“"
+     },
+     "ipred"
+    ],
+    [
+     "ἐξ ὅτου … κατέστη",
+     {
+      "en": "indirect question — object of ζητῆσαι",
+      "ru": "косвенный вопрос — дополнение к ζητῆσαι",
+      "ka": "ირიბი კითხვა — ζητῆσαι-ს დამატება"
+     },
+     "adv"
+    ]
+   ],
+   "lit": {
+    "en": "'of the not anyone ever to seek from what (cause)…'",
+    "ru": "«ради того, чтобы никто никогда не искал, откуда…»",
+    "ka": "„იმისთვის, რომ ვინმეს ოდესმე არ ეძია, საიდან…“"
+   },
+   "tr": {
+    "en": "As for why they broke the treaty, I have first set out the grievances and disputes, so that no one should ever have to ask how so great a war came upon the Greeks.",
+    "ru": "А почему они расторгли договор — я сначала изложил причины и разногласия, чтобы никому никогда не пришлось доискиваться, откуда у эллинов взялась такая великая война.",
+    "ka": "რაც შეეხება იმას, თუ რატომ დაარღვიეს ზავი, ჯერ მიზეზები და უთანხმოებები აღვწერე, რათა ვინმეს ოდესმე არ დასჭირვებოდა ძიება, საიდან დაატყდა ელინებს ასეთი დიდი ომი."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "pred",
+    "art",
+    "obj",
+    "pred",
+    "adv",
+    "conj",
+    "art",
+    "obj",
+    "art",
+    "conj",
+    "isubj",
+    "ipred",
+    "adv",
+    "conj",
+    "adv",
+    "attr",
+    "subj",
+    "art",
+    "iobj",
+    "pred"
+   ]
+  }
+ ]
+}

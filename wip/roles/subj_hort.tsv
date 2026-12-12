@@ -1,0 +1,244 @@
+## ex 1 | Xen. Anab. 6.5.21 | Let us go against them!
+0	ἴωμεν	*	pred	PRED verb.subj
+1	ἐπὶ		conj	AuxP r ←ἴωμεν
+2	τοὺς		art	ATR l.acc ←ἄνδρας
+3	ἄνδρας.		iobj	OBJ n.acc ←ἐπὶ
+## ex 2 | Xen. Cyr. 7.1.12 | So let us prove ourselves brave men.
+0	ἀλλ’		conj	AuxY c ←γενώμεθα
+1	ἄνδρες		pnom	SBJ n.nom ←γενώμεθα
+2	ἀγαθοὶ		attr	ATR a.nom ←ἄνδρες
+3	γενώμεθα	*	pred	PRED verb.subj
+## ex 3 | Pl. Apol. 19a | Let us, then, go back to the beginning and see what the charge is that gave rise to the slander against me…
+0	ἀναλάβωμεν	*	pred	PRED verb.subj
+1	οὖν		conj	AuxY g ←ἀναλάβωμεν
+2	ἐξ		conj	AuxP r ←ἀναλάβωμεν
+3	ἀρχῆς		adv	ADV n.gen ←ἐξ
+4	τίς		pnom	PNOM p.nom ←ἐστὶν
+5	ἡ		art	ATR l.nom ←κατηγορία
+6	κατηγορία		subj	SBJ n.nom ←ἐστὶν
+7	ἐστὶν		pred	OBJ verb.ind ←ἀναλάβωμεν
+8	ἐξ		conj	AuxP r ←γέγονεν
+9	ἧς		adv	PNOM p.gen ←ἐξ
+10	ἡ		art	ATR l.nom ←διαβολὴ
+11	ἐμὴ		attr	ATR a.nom ←διαβολὴ
+12	διαβολὴ		subj	SBJ n.nom ←γέγονεν
+13	γέγονεν…		pred	ATR_CO verb.ind ←καὶ
+## ex 4 | Pl. Apol. 24c | Let us examine this charge point by point.
+0	τούτου		attr	ATR p.gen ←ἐγκλήματος
+1	δὲ		conj	AuxY b ←ἐξετάσωμεν
+2	τοῦ		art	ATR l.gen ←ἐγκλήματος
+3	ἐγκλήματος		attr	ATR n.gen ←ἓν
+4	ἓν		obj	OBJ a.acc ←ἐξετάσωμεν
+5	ἕκαστον		attr	ATR a.acc ←ἓν
+6	ἐξετάσωμεν	*	pred	PRED verb.subj
+## ex 5 | Isoc. 5.46 | And first let us consider the position of the Spartans.
+0	καὶ		conj	AuxY c ←σκεψώμεθα
+1	πρῶτον		adv	ADV a.acc ←σκεψώμεθα
+2	μὲν		conj	AuxY g ←σκεψώμεθα
+3	σκεψώμεθα	*	pred	PRED verb.subj
+4	τὰ		obj	OBJ l.acc ←σκεψώμεθα
+5	Λακεδαιμονίων.		attr	ATR a.gen ←τὰ
+## ex 6 | Pl. Crito 48d | Let us look into it together, my friend, and if you can object to anything I say, object…
+0	σκοπῶμεν	*	pred	PRED_CO verb.subj ←καὶ
+1	ὦ		conj	AuxZ i ←ἀγαθέ
+2	ἀγαθέ,		-	ExD a.voc ←σκοπῶμεν
+3	κοινῇ,		adv	ADV d ←σκοπῶμεν
+4	καὶ		conj	COORD b
+5	εἴ		conj	AuxC c ←ἀντίλεγε
+6	πῃ		adv	ADV d ←ἔχεις
+7	ἔχεις		pred	ADV verb.ind ←εἴ
+8	ἀντιλέγειν		ipred	OBJ verb.inf ←ἔχεις
+9	ἐμοῦ		isubj	SBJ p.gen ←λέγοντος
+10	λέγοντος,		ipred	ADV verb.ptc ←ἔχεις
+11	ἀντίλεγε	*	pred	PRED_CO verb.imp ←καί
+## ex 7 | Xen. Anab. 7.1.29 | For heaven’s sake, let us not go mad and perish in disgrace, as enemies of our own countries and of our own friends and relatives.
+0	μὴ	*	conj	AuxZ d ←μαινώμεθα
+1	πρὸς		conj	AuxP r ←μαινώμεθα
+2	θεῶν		-	OBJ n.gen ←πρὸς
+3	μαινώμεθα	*	pred	PRED_CO verb.subj ←-δ’
+4	μηδ’	*	conj	?
+5	αἰσχρῶς		adv	ADV d ←ἀπολώμεθα
+6	ἀπολώμεθα	*	pred	PRED_CO verb.subj ←-δ’
+7	πολέμιοι		pnom	PNOM a.nom ←ὄντες
+8	ὄντες		ipred	ADV verb.ptc ←ἀπολώμεθα
+9	καὶ		conj	AuxY c ←καὶ
+10	ταῖς		art	ATR l.dat ←πατρίσι
+11	πατρίσι		iobj	ADV_CO n.dat ←καὶ
+12	καὶ		conj	COORD c ←πολέμιοι
+13	τοῖς		art	ATR l.dat ←ἡμετέροις
+14	ἡμετέροις		attr	ADV_CO a.dat ←καὶ
+15	αὐτῶν		attr	ATR p.gen ←τε
+16	φίλοις		iobj	ADV_CO a.dat ←καὶ
+17	τε		conj	AuxY c ←καὶ
+18	καὶ		conj	COORD c ←καὶ
+19	οἰκείοις.		iobj	ADV_CO a.dat ←καὶ
+## ex 8 | Xen. Anab. 3.2.3 | And if not, let us at least die with honour — but never let us fall alive into the hands of the enemy.
+0	εἰ		conj	AuxC c ←ἀποθνῄσκωμεν
+1	δὲ		conj	AuxY c ←δὲ
+2	μή,		conj	AuxZ d ←E
+3	ἀλλὰ		conj	AuxY c ←δὲ
+4	καλῶς		adv	ADV d ←ἀποθνῄσκωμεν
+5	γε		conj	AuxZ g ←καλῶς
+6	ἀποθνῄσκωμεν	*	pred	PRED_CO verb.subj ←δὲ
+7	ὑποχείριοι		pnom	PNOM a.nom ←γενώμεθα
+8	δὲ		conj	COORD c
+9	μηδέποτε	*	adv	ADV d ←γενώμεθα
+10	γενώμεθα	*	pred	PRED_CO verb.subj ←δὲ
+11	ζῶντες		ipred	ADV verb.ptc ←γενώμεθα
+12	τοῖς		art	ATR l.dat ←πολεμίοις
+13	πολεμίοις.		iobj	OBJ a.dat ←ζῶντες
+## ex 9 | Xen. Anab. 3.1.46 | “And now,” he said, “let us waste no more time, men: go off at once and choose commanders, those of you who need them…”
+0	καὶ		conj	AuxY c ←καὶ
+1	νῦν,		adv	ADV d ←καὶ
+2	ἔφη,		pred	PRED verb.ind
+3	μὴ	*	conj	AuxZ d ←μέλλωμεν
+4	μέλλωμεν	*	pred	OBJ_CO verb.subj ←καὶ
+5	ὦ		conj	AuxZ i ←ἄνδρες
+6	ἄνδρες,		-	ExD n.voc ←καὶ
+7	ἀλλ’		conj	AuxY c ←καὶ
+8	ἀπελθόντες		ipred	ADV verb.ptc ←αἱρεῖσθε
+9	ἤδη		adv	ADV d ←ἀπελθόντες
+10	αἱρεῖσθε	*	pred	OBJ_CO verb.imp ←καὶ
+11	οἱ		art	ATR l.nom ←δεόμενοι
+12	δεόμενοι		subj	SBJ verb.ptc ←αἱρεῖσθε
+13	ἄρχοντας…		obj	OBJ n.acc ←δεόμενοι
+## ex 10 | Pl. Phd. 89d | “Let us not become haters of argument,” he said, “the way people become haters of mankind.”
+0	μὴ	*	conj	AuxZ d ←γενώμεθα
+1	γενώμεθα	*	pred	PRED_CO verb.subj ←δ’
+2	ἦ		pred	PRED_CO verb.ind ←δ’
+3	δ’		conj	COORD c
+4	ὅς,		subj	SBJ p.nom ←E
+5	μισόλογοι,		pnom	PNOM a.nom ←E
+6	ὥσπερ		conj	AuxC c ←ἦ
+7	οἱ		art	ATR l.nom ←μισάνθρωποι
+8	μισάνθρωποι		pnom	PNOM a.nom ←γιγνόμενοι
+9	γιγνόμενοι·		subj	SBJ verb.ptc ←E
+## ex 11 | Dem. 14.36 | But let us not wrong him either — for our own sake, and because of the disorder and mistrust among the other Greeks.
+0	ἀλλὰ		conj	AuxY c ←ἀδικῶμεν
+1	μηδ’	*	conj	?
+2	ἀδικῶμεν	*	pred	PRED verb.subj
+3	αὐτῶν		attr	ADV p.gen ←εἵνεκα
+4	ἡμῶν		adv	ADV p.gen ←εἵνεκα
+5	εἵνεκα		conj	AuxP r ←ἀδικῶμεν
+6	καὶ		conj	AuxY c ←καὶ
+7	τῆς		art	ATR l.gen ←ταραχῆς
+8	τῶν		art	ATR l.gen ←Ἑλλήνων
+9	ἄλλων		attr	ATR p.gen ←Ἑλλήνων
+10	Ἑλλήνων		attr	ATR n.gen ←ταραχῆς
+11	ταραχῆς		adv	ADV_CO n.gen ←καὶ
+12	καὶ		conj	COORD c ←εἵνεκα
+13	ἀπιστίας·		adv	ADV_CO n.gen ←καὶ
+## ex 12 | Isoc. 6.101 | Remembering all this, let us take up the war with more vigour, and not sit waiting for someone else to cure our present misfortunes…
+0	ἁπάντων		attr	ATR p.gen ←τούτων
+1	οὖν		conj	AuxY g ←καὶ
+2	τούτων		iobj	ADV p.gen ←ἐρρωμενέστερον
+3	ἀναμνησθέντες		ipred	ADV verb.ptc ←ἀντιλαβώμεθα
+4	ἐρρωμενέστερον		adv	OCOMP a.acc ←ἀντιλαβώμεθα
+5	ἀντιλαβώμεθα	*	pred	PRED_CO verb.subj ←ἀλλ’
+6	τοῦ		art	ATR l.gen ←πολέμου
+7	πολέμου,		iobj	ADV n.gen ←ἐρρωμενέστερον
+8	καὶ		conj	AuxY c ←ἀλλ’
+9	μὴ	*	conj	AuxZ d ←περιμένωμεν
+10	περιμένωμεν	*	pred	PRED_CO verb.subj ←ἀλλ’
+11	ὡς		conj	AuxZ c ←ἰασομένων
+12	ἄλλων		attr	ATR p.gen ←τινῶν
+13	τινῶν		isubj	SBJ p.gen ←ἰασομένων
+14	τὰς		art	ATR l.acc ←ἀτυχίας
+15	παρούσας		attr	ATR verb.ptc ←ἀτυχίας
+16	ἀτυχίας		obj	OBJ n.acc ←ἰασομένων
+17	ἰασομένων…		ipred	ADV verb.ptc ←περιμένωμεν
+## ex 13 | Thuc. 1.83.3 | Let us, then, first provide the money, and not be carried away in advance by the speeches of our allies…
+0	πορισώμεθα	*	pred	PRED_CO verb.subj ←καὶ
+1	οὖν		conj	AuxY g ←καὶ
+2	πρῶτον		adv	ADV a.acc ←πορισώμεθα
+3	αὐτήν,		obj	OBJ p.acc ←πορισώμεθα
+4	καὶ		conj	AuxY b ←καὶ
+5	μὴ	*	conj	AuxZ d ←ἐπαιρώμεθα
+6	τοῖς		art	ATR l.dat ←λόγοις
+7	τῶν		art	ATR l.gen ←ξυμμάχων
+8	ξυμμάχων		attr	ATR a.gen ←λόγοις
+9	λόγοις		adv	ADV n.dat ←ἐπαιρώμεθα
+10	πρότερον		adv	ADV d ←ἐπαιρώμεθα
+11	ἐπαιρώμεθα	*	pred	PRED_CO verb.subj ←καὶ
+## ex 14 | Xen. Mem. 3.4.7 | “Come then,” he said, “let us examine the tasks of each, to find out whether they are the same or differ in some way.”
+0	ἴθι	*	pred	ExD verb.imp ←ἐξετάσωμεν
+1	δή	*	conj	AuxY g ←ἴθι
+2	ἔφη,		pred	PRED verb.ind
+3	ἐξετάσωμεν	*	pred	OBJ verb.subj ←ἔφη
+4	τὰ		art	ATR l.acc ←ἔργα
+5	ἔργα		obj	OBJ n.acc ←ἐξετάσωμεν
+6	ἑκατέρου		attr	ATR a.gen ←ἔργα
+7	αὐτῶν,		attr	ATR p.gen ←ἑκατέρου
+8	ἵνα		conj	AuxC c ←ἐξετάσωμεν
+9	εἰδῶμεν		pred	ADV verb.subj ←ἵνα
+10	πότερον		conj	AuxY g ←ἢ
+11	τὰ		art	ATR l.nom ←αὐτά
+12	αὐτά		pnom	PNOM p.nom ←ἐστιν
+13	ἐστιν		pred	OBJ_CO verb.ind ←ἢ
+14	ἢ		conj	COORD b ←εἰδῶμεν
+15	διαφέρει		pred	OBJ_CO verb.ind ←ἢ
+16	τι.		adv	ADV p.acc ←διαφέρει
+## ex 15 | Pl. Phd. 116d | Come, Crito, let us do as he says: let someone bring the poison, if it has been prepared.
+0	ἀλλ’		conj	AuxY c ←καὶ
+1	ἄγε	*	pred	AuxY g ←καὶ
+2	δή	*	conj	AuxY g ←καὶ
+3	ὦ		conj	AuxZ i ←Κρίτων
+4	Κρίτων,		-	ExD n.voc ←καὶ
+5	πειθώμεθα	*	pred	PRED_CO verb.subj ←καὶ
+6	αὐτῷ,		iobj	OBJ p.dat ←πειθώμεθα
+7	καὶ		conj	COORD c
+8	ἐνεγκάτω	*	pred	PRED_CO verb.imp ←καὶ
+9	τις		subj	SBJ p.nom ←ἐνεγκάτω
+10	τὸ		art	ATR l.acc ←φάρμακον
+11	φάρμακον,		obj	OBJ n.acc ←ἐνεγκάτω
+12	εἰ		conj	AuxC c ←ἐνεγκάτω
+13	τέτριπται·		pred	ADV verb.ind ←εἰ
+## ex 16 | Hdt. 6.12.3 | Come on, let us obey him no longer!
+0	φέρετε	*	pred	ExD verb.imp
+1	τοῦ		art	ATR l.gen ←λοιποῦ
+2	λοιποῦ		adv	ADV a.gen ←πειθώμεθα
+3	μὴ	*	conj	AuxZ d ←πειθώμεθα
+4	πειθώμεθα	*	pred	PRED verb.subj
+5	αὐτοῦ.		iobj	OBJ p.gen ←πειθώμεθα
+## ex 17 | Dem. 20.63 | Come now, let us examine that point as well.
+0	φέρε	*	pred	?
+1	δὴ	*	conj	?
+2	κἀκεῖν’		obj	?
+3	ἐξετάσωμεν	*	pred	?
+## ex 18 | Pl. Hp. Ma. 288a | Come now, Hippias, let me go over for myself what you are saying.
+0	φέρε	*	pred	ExD verb.imp ←ἀναλάβω
+1	δή	*	conj	AuxY g ←ἀναλάβω
+2	ὦ		conj	AuxZ i ←Ἱππία
+3	Ἱππία,		-	ExD n.voc ←ἀναλάβω
+4	πρὸς		conj	AuxP r ←ἀναλάβω
+5	ἐμαυτὸν		adv	OBJ p.acc ←πρὸς
+6	ἀναλάβω	*	pred	PRED verb.subj
+7	ὃ		obj	OBJ p.acc ←λέγεις
+8	λέγεις.		pred	OBJ verb.ind ←ἀναλάβω
+## ex 19 | Dem. 19.169 | Come, let me also tell you how many of the prisoners I ransomed myself.
+0	φέρε	*	pred	ExD verb.imp ←εἴπω
+1	δὴ	*	conj	AuxY g ←εἴπω
+2	καὶ		conj	AuxY c ←εἴπω
+3	ὅσους		obj	OBJ p.acc ←ἐλυσάμην
+4	αὐτὸς		subj	ADV p.nom ←ἐλυσάμην
+5	ἐλυσάμην		pred	OBJ verb.ind ←εἴπω
+6	τῶν		art	ATR l.gen ←αἰχμαλώτων
+7	αἰχμαλώτων		attr	ATR a.gen ←ὅσους
+8	εἴπω	*	pred	PRED verb.subj
+9	πρὸς		conj	AuxP r ←εἴπω
+10	ὑμᾶς.		iobj	OBJ p.acc ←πρὸς
+## ex 20 | Thuc. 5.10.5 | So let the gates I spoke of be opened for me, and let us sally out as fast as we can, and boldly!
+0	ἀλλὰ		conj	AuxY c ←καὶ
+1	τάς		art	ATR l.acc ←πύλας
+2	τε		conj	AuxY c ←καὶ
+3	πύλας		obj	OBJ n.acc ←ἀνοιγέτω
+4	τις		subj	SBJ p.nom ←ἀνοιγέτω
+5	ἀνοιγέτω	*	pred	PRED_CO verb.imp ←καὶ
+6	ἐμοὶ		iobj	OBJ p.dat ←ἀνοιγέτω
+7	ἃς		obj	OBJ p.acc ←εἴρηται
+8	εἴρηται,		pred	ATR verb.ind ←πύλας
+9	καὶ		conj	COORD c
+10	ἐπεξίωμεν	*	pred	PRED_CO verb.subj ←καὶ
+11	ὡς		conj	AuxZ c ←τάχιστα
+12	τάχιστα		adv	ADV a.acc ←θαρσοῦντες
+13	θαρσοῦντες.		ipred	ADV verb.ptc ←ἐπεξίωμεν

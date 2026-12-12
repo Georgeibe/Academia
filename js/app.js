@@ -328,7 +328,13 @@ function renderText() {
     </div><p class="legend">${esc(t().legend[text.id] || '')}</p>`;
   if (bmHere()) { const e = $('s' + bmOf().key); if (e) e.classList.add('bmk'); }
   notesFill(); sxMark();
+  if (secJump) {
+    const k = STEPH() ? page + secJump : `${page}.${secJump}`, el = document.getElementById('s' + k);
+    secJump = null;
+    if (el) setTimeout(() => { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2500); }, 60);
+  }
 }
+let secJump = null;
 
 // ---------- syntactic constructions ----------
 const CXT = {
@@ -1056,11 +1062,12 @@ function route() {
   if (sx) return syntax(sx[1] || '');
   const lx = location.hash.match(/^#lexicon(?:\/(.*))?$/);
   if (lx) { let q = ''; try { q = decodeURIComponent(lx[1] || ''); } catch (e) {} return lexicon(q); }
-  const m = location.hash.slice(1).match(/^([a-z]+)(?:-(\d+))?(?:-(\d+))?$/);
+  // #text-book-page[-section] or #text-page[-section]: the section (number, or Stephanus letter) is scrolled to
+  const m = location.hash.slice(1).match(/^([a-z]+)(?:-(\d+))?(?:-(\d+|[a-e]))?(?:-(\d+|[a-e]))?$/);
   const x = m && TEXTS.find(a => a.id === m[1]);
   if (!x) return library();
-  if (x.books) reader(x.id, m[2] ? +m[2] : null, m[3] ? +m[3] : null);
-  else reader(x.id, null, m[2] ? +m[2] : null);
+  if (x.books) { secJump = m[4] || null; reader(x.id, m[2] ? +m[2] : null, m[3] ? +m[3] : null); }
+  else { secJump = m[3] || null; reader(x.id, null, m[2] ? +m[2] : null); }
 }
 
 
@@ -1079,6 +1086,10 @@ const ROLES = ['subj', 'pred', 'pnom', 'obj', 'iobj', 'attr', 'adv', 'isubj', 'i
 const ROLE_L = { en: { subj: 'subject', pred: 'predicate (finite verb)', pnom: 'predicate noun / adjective', obj: 'direct object', iobj: 'indirect object', attr: 'attribute', adv: 'adverbial', isubj: 'subject of an infinitive / participle', ipred: 'infinitive / participle (verbal core)', conj: 'conjunction, preposition, particle', art: 'article', gov: 'governing word', comp: 'case form / complement', mod: 'particle' },
   ru: { subj: 'подлежащее', pred: 'сказуемое', pnom: 'именная часть сказуемого', obj: 'прямое дополнение', iobj: 'косвенное дополнение', attr: 'определение', adv: 'обстоятельство', isubj: 'подлежащее оборота (инф. / прич.)', ipred: 'инфинитив / причастие оборота', conj: 'союз, предлог, частица', art: 'артикль', gov: 'управляющее слово', comp: 'падежная форма / дополнение', mod: 'частица' },
   ka: { subj: 'ქვემდებარე', pred: 'შემასმენელი', pnom: 'შემასმენლის სახელადი ნაწილი', obj: 'პირდაპირი დამატება', iobj: 'ირიბი დამატება', attr: 'მსაზღვრელი', adv: 'გარემოება', isubj: 'ბრუნვის ქვემდებარე (ინფ. / მიმღ.)', ipred: 'ბრუნვის ინფინიტივი / მიმღეობა', conj: 'კავშირი, თანდებული, ნაწილაკი', art: 'არტიკლი', gov: 'მმართველი სიტყვა', comp: 'ბრუნვის ფორმა / დამატება', mod: 'ნაწილაკი' } };
+const SYNQ = { en: 'Search: construction, Greek word or Latin term', ru: 'Поиск: конструкция, греческое слово или латинский термин', ka: 'ძებნა: კონსტრუქცია, ბერძნული სიტყვა ან ლათინური ტერმინი' };
+const SYNQ0 = { en: 'Nothing found', ru: 'Ничего не найдено', ka: 'ვერაფერი მოიძებნა' };
+const SYNALSO = { en: 'Also shows', ru: 'Также иллюстрирует', ka: 'ასევე გვიჩვენებს' };
+const sxNorm = s => s.normalize('NFD').replace(/[\u0300-\u036f\u0342-\u0345]/g, '').toLowerCase().replace(/ς/g, 'σ');
 const SYNSEE = { en: 'Related handouts', ru: 'Связанные пособия', ka: 'დაკავშირებული სახელმძღვანელოები' };
 const SYNC = { en: 'Colour sentence members', ru: 'Цвета членов предложения', ka: 'წინადადების წევრების ფერები' };
 const wNorm = w => w.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}’']/gu, '').replace(/'/g, '’');
@@ -1112,8 +1123,15 @@ async function syntax(id) {
   if (!id) {
     document.title = `${X.h} · Anagnosis`;
     $('app').innerHTML = `<div class="wrap syn"><div class="title lext"><a href="#">${esc(t().back)}</a><h1>${esc(X.h)}</h1></div>
-      ${[...new Set(SYNIDX.map(h => h.cat || 'other'))].map(c => `<h2 class="exh">${esc((SYNCAT[S.lang] || SYNCAT.en)[c] || c)}</h2>
-      <div class="shelf">${SYNIDX.filter(h => (h.cat || 'other') === c).map(h => `<a class="book" href="#syntax/${h.id}"><div class="gr">${esc(h.gr)}</div><div class="au">${esc(L3(h.title))}</div><div class="meta">${esc(X.ex(h.n))}</div><span class="tag">${esc(LEXT[S.lang].open)}</span></a>`).join('')}</div>`).join('')}</div>`;
+      <input type="search" id="synq" class="synq" placeholder="${esc((SYNQ[S.lang] || SYNQ.en))}" autocomplete="off">
+      ${[...new Set(SYNIDX.map(h => h.cat || 'other'))].map(c => `<section class="syncat"><h2 class="exh">${esc((SYNCAT[S.lang] || SYNCAT.en)[c] || c)}</h2>
+      <div class="shelf">${SYNIDX.filter(h => (h.cat || 'other') === c).map(h => `<a class="book" href="#syntax/${h.id}" data-q="${esc(sxNorm([h.gr, h.title.en, h.title.ru, h.title.ka, h.kw || ''].join(' ')))}"><div class="gr">${esc(h.gr)}</div><div class="au">${esc(L3(h.title))}</div><div class="meta">${esc(X.ex(h.n))}</div><span class="tag">${esc(LEXT[S.lang].open)}</span></a>`).join('')}</div></section>`).join('')}<p class="empty" id="synnone" hidden>${esc((SYNQ0[S.lang] || SYNQ0.en))}</p></div>`;
+    $('synq').addEventListener('input', e => {
+      const q = sxNorm(e.target.value.trim()).split(/\s+/).filter(Boolean);
+      document.querySelectorAll('.syn .book').forEach(b => { b.hidden = !q.every(w => b.dataset.q.includes(w)); });
+      document.querySelectorAll('.syncat').forEach(c => { c.hidden = !c.querySelector('.book:not([hidden])'); });
+      $('synnone').hidden = !!document.querySelector('.syn .book:not([hidden])');
+    });
     window.scrollTo(0, 0); return;
   }
   let H; try { H = await (await fetch(`data/handouts/${id}.json?v=c1797069249`)).json(); } catch (e) { location.hash = '#syntax'; return; }
@@ -1123,7 +1141,7 @@ async function syntax(id) {
   const used = new Set(H.examples.flatMap(e => e.r || e.parts.map(p => p[2])));
   const legend = `<p class="rleg"><label class="rtog"><input type="checkbox" id="rcol"${S.rcol === 0 ? '' : ' checked'}> ${esc(SYNC[S.lang] || SYNC.en)}</label>${ROLES.filter(r => used.has(r)).map(r => `<span class="r-${r}">${esc(RL[r])}</span>`).join('')}</p>`;
   const ex = H.examples.map(e => `<li class="ex"><div class="g" lang="grc">${grRoles(e.g, e.parts, e.w, e.r)}</div>
-    <div class="ref">${e.anchor ? `<a href="#${e.anchor}">${esc(e.ref)}</a>` : esc(e.ref)} · <span class="rel">${esc(L3(e.rel))}</span></div>
+    <div class="ref">${e.anchor ? `<a href="#${e.anchor}">${esc(e.ref)}</a>` : esc(e.ref)} · <span class="rel">${esc(L3(e.rel))}</span></div>${(e.also || []).length ? `<div class="also">${esc(SYNALSO[S.lang] || SYNALSO.en)}: ${e.also.map(j => SYNIDX.find(h => h.id === j)).filter(Boolean).map(h => `<a class="hlink" href="#syntax/${h.id}">${esc(L3(h.title))}</a>`).join(', ')}</div>` : ''}
     <details><summary>${esc(X.open)}</summary><ul class="pp">${e.parts.map(([w, d, r]) => `<li><b lang="grc" class="${r ? 'r-' + r : ''}">${esc(w)}</b> — ${esc(L3(d))}</li>`).join('')}</ul>
     <p class="lit">${esc(X.lit)}: ${esc(L3(e.lit))}</p><p class="trn">${esc(L3(e.tr))}</p></details></li>`).join('');
   $('app').innerHTML = `<div class="wrap syn${S.rcol === 0 ? ' nocol' : ''}"><div class="title lext"><a href="#syntax">${esc(t().back.replace(/[^←]*$/, ' ' + X.list))}</a></div>
@@ -1296,3 +1314,4 @@ if (firstVisit && !location.hash.slice(1) && bmList().length) {
 }
 setLang(S.lang);
 }
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

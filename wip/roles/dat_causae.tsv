@@ -1,0 +1,293 @@
+## ex 1 | Xen. Anab. 1.3.3 | Soldiers, do not be surprised that I am distressed at the present state of affairs.
+0	ἄνδρες		-	ExD n.voc ←θαυμάζετε
+1	στρατιῶται,		-	MWE2 n.voc ←ἄνδρες
+2	μὴ		conj	AuxZ d ←θαυμάζετε
+3	θαυμάζετε		pred	PRED verb.imp
+4	ὅτι		conj	AuxC c ←θαυμάζετε
+5	χαλεπῶς		adv	ADV d ←φέρω
+6	φέρω		pred	OBJ verb.ind ←ὅτι
+7	τοῖς	*	art	ATR l.dat ←πράγμασιν
+8	παροῦσι	*	attr	ATR verb.ptc ←πράγμασιν
+9	πράγμασιν	*	adv	OBJ n.dat ←φέρω
+## ex 2 | Xen. Cyr. 2.4.5 | When Cyaxares saw him, he was pleased at his speed but annoyed at the plainness of his dress, and said:
+0	ἰδὼν		ipred	ADV verb.ptc ←ἥσθη
+1	δὲ		conj	AuxY c ←δὲ
+2	αὐτὸν		obj	OBJ p.acc ←ἰδὼν
+3	ὁ		art	ATR l.nom ←Κυαξάρης
+4	Κυαξάρης		subj	SBJ n.nom ←δὲ
+5	τῷ	*	art	ATR l.dat ←τάχει
+6	μὲν		conj	AuxY g ←δὲ
+7	τάχει	*	adv	ADV n.dat ←ἥσθη
+8	ἥσθη,		pred	PRED_CO verb.ind ←καὶ
+9	τῇ	*	art	ATR l.dat ←φαυλότητι
+10	δὲ		conj	AuxY c ←καὶ
+11	φαυλότητι	*	adv	OBJ n.dat ←ἠχθέσθη
+12	τῆς	*	art	ATR l.gen ←στολῆς
+13	στολῆς	*	attr	ATR n.gen ←φαυλότητι
+14	ἠχθέσθη,		pred	PRED_CO verb.ind ←καὶ
+15	καὶ		conj	COORD c
+16	εἶπε·		pred	PRED_CO verb.ind ←καὶ
+## ex 3 | Xen. Mem. 1.3.3 | He believed that the gods take most delight in the honours paid by the most pious.
+0	ἀλλ’		conj	AuxY b ←ἐνόμιζε
+1	ἐνόμιζε		pred	PRED verb.ind
+2	τοὺς		art	ATR l.acc ←θεοὺς
+3	θεοὺς		isubj	SBJ n.acc ←χαίρειν
+4	ταῖς	*	art	ATR l.dat ←τιμαῖς
+5	παρὰ	*	conj	AuxP r ←τιμαῖς
+6	τῶν	*	art	ATR l.gen ←εὐσεβεστάτων
+7	εὐσεβεστάτων	*	attr	ATR a.gen ←παρὰ
+8	τιμαῖς	*	adv	OBJ n.dat ←χαίρειν
+9	μάλιστα		adv	ADV d ←χαίρειν
+10	χαίρειν.		ipred	OBJ verb.inf ←ἐνόμιζε
+## ex 4 | Lys. 12.6 | For Theognis and Peison said in the council of the Thirty, about the metics, that some of them were hostile to the regime.
+0	Θέογνις		subj	SBJ_CO n.nom ←καὶ
+1	γὰρ		conj	AuxY g ←ἔλεγον
+2	καὶ		conj	COORD b ←ἔλεγον
+3	Πείσων		subj	SBJ_CO n.nom ←καὶ
+4	ἔλεγον		pred	PRED verb.ind
+5	ἐν		conj	AuxP r ←ἔλεγον
+6	τοῖς		art	ATR l.dat ←τριάκοντα
+7	τριάκοντα		adv	ADV m ←ἐν
+8	περὶ		conj	AuxP r ←ἔλεγον
+9	τῶν		art	ATR l.gen ←μετοίκων
+10	μετοίκων,		adv	ADV n.gen ←περὶ
+11	ὡς		conj	AuxC c ←ἔλεγον
+12	εἶέν		pred	OBJ verb.opt ←ὡς
+13	τινες		subj	SBJ p.nom ←εἶέν
+14	τῇ	*	art	ATR l.dat ←πολιτείᾳ
+15	πολιτείᾳ	*	adv	OBJ n.dat ←ἀχθόμενοι
+16	ἀχθόμενοι·		pnom	PNOM verb.ptc ←εἶέν
+## ex 5 | Dem. 44.19 | When Meidylides arrived, he was indignant at what had happened and was ready to take Leocrates to court.
+0	ἀφικόμενος		ipred	ADV verb.ptc ←ἠγανάκτει
+1	δὲ		conj	AuxY c ←καὶ
+2	ὁ		art	ATR l.nom ←Μειδυλίδης
+3	Μειδυλίδης		subj	SBJ n.nom ←ἠγανάκτει
+4	ἠγανάκτει		pred	PRED_CO verb.ind ←καὶ
+5	τε		conj	AuxY c ←καὶ
+6	τῷ	*	art	ATR l.dat ←γεγενημένῳ
+7	γεγενημένῳ	*	adv	OBJ verb.ptc ←ἠγανάκτει
+8	καὶ		conj	COORD c
+9	οἷος		pnom	PNOM p.nom ←ἦν
+10	ἦν		pred	PRED_CO verb.ind ←καὶ
+11	ἐπεξιέναι		ipred	ADV verb.inf ←οἷος
+12	τῷ		art	ATR l.dat ←Λεωκράτει
+13	Λεωκράτει·		iobj	OBJ n.dat ←ἐπεξιέναι
+## ex 6 | Isoc. 1.31 | Do not be serious when others are jesting, nor delight in jokes when serious matters are at hand (for what is out of season is everywhere unpleasant).
+0	μηδὲ		conj	?
+1	παρὰ		conj	AuxP r ←σπουδάζων
+2	τὰ		art	ATR l.acc ←γελοῖα
+3	γελοῖα		adv	ADV a.acc ←παρὰ
+4	σπουδάζων,		ipred	ADV_CO verb.ptc ←-δὲ
+5	μηδὲ		conj	?
+6	παρὰ		conj	AuxP r ←χαίρων
+7	τὰ		art	ATR l.acc ←σπουδαῖα
+8	σπουδαῖα		adv	ADV a.acc ←παρὰ
+9	τοῖς	*	art	ATR l.dat ←γελοίοις
+10	γελοίοις	*	adv	OBJ a.dat ←χαίρων
+11	χαίρων		ipred	ADV_CO verb.ptc ←-δὲ
+12	(τὸ		art	ATR l.nom ←ἄκαιρον
+13	γὰρ		conj	AuxY g ←E
+14	ἄκαιρον		subj	SBJ a.nom ←E
+15	πανταχοῦ		adv	ADV d ←λυπηρόν
+16	λυπηρόν)·		pnom	PNOM a.nom ←E
+## ex 7 | Thuc. 8.48.3 | And the mass of the soldiers, even if they were somewhat annoyed for the moment at what was going on, kept quiet because of the attractive hope of pay from the 
+0	καὶ		conj	COORD c
+1	ὁ		art	ATR l.nom ←ὄχλος
+2	μὲν		conj	AuxY g ←ἡσύχαζεν
+3	ὄχλος,		subj	SBJ n.nom ←ἡσύχαζεν
+4	εἰ		conj	AuxC c ←ἡσύχαζεν
+5	καί		conj	AuxZ c ←ἤχθετο
+6	τι		adv	OBJ p.acc ←ἤχθετο
+7	παραυτίκα		adv	ADV d ←ἤχθετο
+8	ἤχθετο		pred	ADV verb.ind ←εἰ
+9	τοῖς	*	art	ATR l.dat ←πρασσομένοις
+10	πρασσομένοις	*	adv	OBJ verb.ptc ←ἤχθετο
+11	διὰ		conj	AuxP r ←ἡσύχαζεν
+12	τὸ		art	ATR l.acc ←εὔπορον
+13	εὔπορον		adv	ADV a.acc ←διὰ
+14	τῆς		art	ATR l.gen ←ἐλπίδος
+15	ἐλπίδος		attr	ATR n.gen ←εὔπορον
+16	τοῦ		art	ATR l.gen ←μισθοῦ
+17	παρὰ		conj	AuxP r ←μισθοῦ
+18	βασιλέως		attr	ATR n.gen ←παρὰ
+19	μισθοῦ		attr	ADV n.gen ←ἡσύχαζεν
+20	ἡσύχαζεν·		pred	PRED verb.ind
+## ex 8 | Pl. Leg. 2.655b | Do we all take equal pleasure in every kind of choral dance — or far from it?
+0	πότερον		conj	AuxY g ←ἢ
+1	ἅπαντες		subj	SBJ p.nom ←χαίρομεν
+2	πάσαις	*	attr	ATR p.dat ←χορείαις
+3	χορείαις	*	adv	ADV n.dat ←χαίρομεν
+4	ὁμοίως		adv	ADV d ←χαίρομεν
+5	χαίρομεν,		pred	PRED_CO verb.ind ←ἢ
+6	ἢ		conj	COORD c
+7	πολλοῦ		iobj	OBJ a.gen ←δεῖ
+8	δεῖ;		pred	PRED_CO verb.ind ←ἢ
+## ex 9 | Xen. Anab. 2.6.13 | And so he never had men following him out of friendship and goodwill.
+0	καὶ		conj	AuxY c ←εἶχεν
+1	γὰρ		conj	AuxY g ←εἶχεν
+2	οὖν		conj	AuxY g ←εἶχεν
+3	φιλίᾳ	*	adv	OBJ_CO n.dat ←καὶ
+4	μὲν		conj	AuxY g ←εἶχεν
+5	καὶ		conj	COORD c ←ἑπομένους
+6	εὐνοίᾳ	*	adv	OBJ_CO n.dat ←καὶ
+7	ἑπομένους		obj	OBJ verb.ptc ←εἶχεν
+8	οὐδέποτε		adv	ADV d ←εἶχεν
+9	εἶχεν·		pred	PRED verb.ind
+## ex 10 | Dem. 36.59 | And none of this has he done for the sake of financial gain, but out of kindness and decency of character.
+0	καὶ		conj	COORD c
+1	τούτων		attr	ADV p.gen ←εἵνεκα
+2	οὐδὲν		obj	OBJ p.acc ←πεποίηκεν
+3	εἵνεκα		conj	AuxP r ←πεποίηκεν
+4	τοῦ		art	ATR l.gen ←λυσιτελοῦντος
+5	λυσιτελοῦντος		adv	ADV verb.ptc ←εἵνεκα
+6	εἰς		conj	AuxP r ←πεποίηκεν
+7	χρήματα		adv	OBJ n.acc ←εἰς
+8	πεποίηκεν,		pred	PRED verb.ind
+9	ἀλλὰ		conj	AuxY c ←καὶ
+10	φιλανθρωπίᾳ	*	adv	ADV_CO n.dat ←καὶ
+11	καὶ		conj	COORD c ←πεποίηκεν
+12	τρόπου	*	attr	ADV_CO n.gen ←καὶ
+13	ἐπιεικείᾳ	*	adv	CO n.dat ←φιλανθρωπίᾳ
+## ex 11 | Dem. 21.115 | So these facts clearly prove that he is trying, out of sheer insolence, to drive me out of my country.
+0	οὐκοῦν		conj	AuxY g ←ἐξελέγχεται
+1	ἐξελέγχεται		pred	PRED verb.ind
+2	τούτοις		iobj	OBJ p.dat ←ἐξελέγχεται
+3	ἐναργῶς		adv	ADV d ←ἐξελέγχεται
+4	ὕβρει	*	adv	ADV n.dat ←ζητῶν
+5	ζητῶν		ipred	ADV verb.ptc ←ἐξελέγχεται
+6	μ’		obj	SBJ p.acc ←ἐκβάλλειν
+7	ἐκβάλλειν		ipred	OBJ verb.inf ←ζητῶν
+8	ἐκ		conj	AuxP r ←ἐκβάλλειν
+9	τῆς		art	ATR l.gen ←πατρίδος
+10	πατρίδος.		adv	OBJ n.gen ←ἐκ
+## ex 12 | Pl. Apol. 26e | For this man, men of Athens, seems to me thoroughly insolent and unrestrained, and to have brought this indictment simply out of a kind of insolence, unrestrain
+0	ἐμοὶ		iobj	OBJ p.dat ←δοκεῖς
+1	γὰρ		conj	AuxY g ←δοκεῖ
+2	δοκεῖ		pred	PRED verb.ind
+3	οὑτοσί,		subj	SBJ p.nom ←δοκεῖ
+4	ὦ		conj	AuxZ i ←ἄνδρες
+5	ἄνδρες		-	ExD n.voc ←δοκεῖ
+6	Ἀθηναῖοι,		-	ATR a.voc ←ἄνδρες
+7	πάνυ		adv	ADV d ←καὶ
+8	εἶναι		ipred	OBJ_CO verb.inf ←καὶ
+9	ὑβριστὴς		pnom	PNOM_CO n.nom ←καὶ
+10	καὶ		conj	COORD b ←εἶναι
+11	ἀκόλαστος,		pnom	PNOM_CO a.nom ←καὶ
+12	καὶ		conj	COORD b ←δοκεῖ
+13	ἀτεχνῶς		adv	ADV d ←γράψασθαι
+14	τὴν		art	ATR l.acc ←γραφὴν
+15	γραφὴν		obj	OBJ n.acc ←γράψασθαι
+16	ταύτην		attr	ATR p.acc ←γραφὴν
+17	ὕβρει	*	adv	ADV_CO n.dat ←καὶ
+18	τινὶ	*	attr	ATR p.dat ←ὕβρει
+19	καὶ	*	conj	AuxY b ←καὶ
+20	ἀκολασίᾳ	*	adv	ADV_CO n.dat ←καὶ
+21	καὶ	*	conj	COORD b ←γράψασθαι
+22	νεότητι	*	adv	ADV_CO n.dat ←καὶ
+23	γράψασθαι.		ipred	OBJ_CO verb.inf ←καὶ
+## ex 13 | Thuc. 2.85.2 | So it was in anger that they sent them.
+0	ὀργῇ	*	adv	ADV n.dat ←ἀπέστελλον
+1	οὖν		conj	AuxY g ←ἀπέστελλον
+2	ἀπέστελλον.		pred	PRED verb.ind
+## ex 14 | Thuc. 3.42.4 | For through fear the city is deprived of its advisers.
+0	φόβῳ	*	adv	ADV n.dat ←ἀποστερεῖται
+1	γὰρ		conj	AuxY g ←ἀποστερεῖται
+2	ἀποστερεῖται		pred	PRED verb.ind
+3	τῶν		art	ATR l.gen ←ξυμβούλων
+4	ξυμβούλων.		iobj	ATR n.gen ←φόβῳ
+## ex 15 | Xen. Cyr. 3.1.38 | For he does this not out of ill will towards you, but out of ignorance.
+0	οὐ		conj	AuxZ d ←κακονοίᾳ
+1	γὰρ		conj	AuxY g ←ποιεῖ
+2	κακονοίᾳ	*	adv	OBJ_CO n.dat ←ἀλλ’
+3	τῇ	*	art	ATR l.dat ←κακονοίᾳ
+4	σῇ	*	attr	ATR a.dat ←κακονοίᾳ
+5	τοῦτο		obj	OBJ p.acc ←ποιεῖ
+6	ποιεῖ,		pred	PRED verb.ind
+7	ἀλλ’		conj	COORD c ←ποιεῖ
+8	ἀγνοίᾳ	*	adv	OBJ_CO n.dat ←ἀλλ’
+## ex 16 | Pl. Apol. 22b–c | So I soon realised this about the poets too: that it was not by wisdom that they composed what they composed, but by a kind of natural gift and in a state of in
+0	ἔγνων		pred	PRED verb.ind
+1	οὖν		conj	AuxY g ←ἔγνων
+2	αὖ		adv	ADV d ←ἔγνων
+3	καὶ		conj	AuxZ d ←ποιητῶν
+4	περὶ		conj	AuxP r ←ἔγνων
+5	τῶν		art	ATR l.gen ←ποιητῶν
+6	ποιητῶν		adv	ADV n.gen ←περὶ
+7	ἐν		conj	AuxP r ←ἔγνων
+8	ὀλίγῳ		adv	ADV a.dat ←ἐν
+9	τοῦτο,		obj	OBJ_AP p.acc ←,
+10	ὅτι		conj	AuxC c ←,
+11	οὐ		conj	AuxZ d ←σοφίᾳ
+12	σοφίᾳ	*	adv	ADV_CO n.dat ←ἀλλὰ
+13	ποιοῖεν		pred	OBJ_AP verb.opt ←ὅτι
+14	ἃ		obj	OBJ p.acc ←ποιοῖεν
+15	ποιοῖεν,		pred	OBJ verb.opt ←ποιοῖεν
+16	ἀλλὰ		conj	COORD b ←ποιοῖεν
+17	φύσει	*	adv	ADV_CO n.dat ←καὶ
+18	τινὶ	*	attr	ATR p.dat ←φύσει
+19	καὶ		conj	COORD b ←ἀλλὰ
+20	ἐνθουσιάζοντες		ipred	ADV_CO verb.ptc ←καὶ
+21	ὥσπερ		conj	AuxC c ←ποιοῖεν
+22	οἱ		art	ATR l.nom ←θεομάντεις
+23	θεομάντεις		subj	SBJ_CO n.nom ←καὶ
+24	καὶ		conj	COORD b ←E
+25	οἱ		art	ATR l.nom ←χρησμῳδοί
+26	χρησμῳδοί·		subj	SBJ_CO a.nom ←καὶ
+## ex 17 | Pl. Prt. 357e | And an action that goes wrong without knowledge — you yourselves surely know that it is done through ignorance.
+0	ἡ		art	ATR l.nom ←πρᾶξις
+1	δὲ		conj	AuxY c ←ἴστε
+2	ἐξαμαρτανομένη		attr	ATR verb.ptc ←πρᾶξις
+3	πρᾶξις		subj	SBJ n.nom ←ἴστε
+4	ἄνευ		conj	AuxP r ←ἴστε
+5	ἐπιστήμης		adv	ADV n.gen ←ἄνευ
+6	ἴστε		pred	PRED verb.imp
+7	που		conj	AuxY d ←ἴστε
+8	καὶ		conj	AuxZ c ←αὐτοὶ
+9	αὐτοὶ		subj	ADV p.nom ←πρᾶξις
+10	ὅτι		conj	AuxC c ←ἴστε
+11	ἀμαθίᾳ	*	adv	ADV n.dat ←πράττεται
+12	πράττεται.		pred	OBJ verb.ind ←ὅτι
+## ex 18 | Pl. Menex. 244a | For it was not out of wickedness or hatred that they attacked one another, but through misfortune.
+0	οὐ		conj	AuxZ d ←κακίᾳ
+1	γὰρ		conj	AuxY g ←ἥψαντο
+2	κακίᾳ	*	adv	ADV_CO n.dat ←ἀλλὰ
+3	ἀλλήλων		iobj	ATR p.gen ←κακίᾳ
+4	ἥψαντο		pred	PRED verb.ind
+5	οὐδ’		conj	?
+6	ἔχθρᾳ	*	adv	ADV_CO n.dat ←ἀλλὰ
+7	ἀλλὰ		conj	COORD c ←ἥψαντο
+8	δυστυχίᾳ	*	adv	ADV_CO n.dat ←ἀλλὰ
+## ex 19 | Lys. 2.65 | By the greatest and finest deeds they proved that the city's earlier disaster had come neither from their own cowardice nor from the valour of the enemy.
+0	ἔργοις		adv	OBJ n.dat ←ἐπιδεικνύντες
+1	δὲ		conj	AuxY c ←ἀπελογήσαντο
+2	μεγίστοις		attr	ATR_CO a.dat ←καὶ
+3	καὶ		conj	COORD c ←ἔργοις
+4	καλλίστοις		attr	ATR_CO a.dat ←καὶ
+5	ἀπελογήσαντο,		pred	PRED verb.ind
+6	ὅτι		conj	AuxC c ←ἀπελογήσαντο
+7	οὐ		conj	AuxZ d ←κακίᾳ
+8	κακίᾳ	*	adv	ADV_CO n.dat ←-δ’
+9	τῇ	*	art	ATR l.dat ←κακίᾳ
+10	αὑτῶν	*	attr	ATR p.gen ←κακίᾳ
+11	οὐδ’		conj	?
+12	ἀρετῇ	*	adv	ADV_CO n.dat ←-δ’
+13	τῇ	*	art	ATR l.dat ←ἀρετῇ
+14	τῶν	*	art	ATR l.gen ←πολεμίων
+15	πολεμίων	*	attr	ATR a.gen ←ἀρετῇ
+16	πρότερον		adv	ADV d ←ἐδυστύχησεν
+17	ἐδυστύχησεν		pred	ADV verb.ind ←ὅτι
+18	ἡ		art	ATR l.nom ←πόλις
+19	πόλις·		subj	SBJ n.nom ←ἐδυστύχησεν
+## ex 20 | Xen. Hell. 2.2.21 | For it was no longer possible to delay, because so many people were dying of hunger.
+0	οὐ		conj	AuxZ d ←ἐνεχώρει
+1	γὰρ		conj	AuxY g ←ἐνεχώρει
+2	ἔτι		adv	ADV d ←ἐνεχώρει
+3	ἐνεχώρει		pred	PRED verb.ind
+4	μέλλειν		ipred	OBJ verb.inf ←ἐνεχώρει
+5	διὰ		conj	AuxP r ←μέλλειν
+6	τὸ		art	ATR l.acc ←πλῆθος
+7	πλῆθος		adv	ADV n.acc ←διὰ
+8	τῶν		art	ATR l.gen ←ἀπολλυμένων
+9	ἀπολλυμένων		attr	ATR verb.ptc ←πλῆθος
+10	τῷ	*	art	ATR l.dat ←λιμῷ
+11	λιμῷ	*	adv	OBJ n.dat ←ἀπολλυμένων

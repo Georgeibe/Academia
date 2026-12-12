@@ -1,0 +1,262 @@
+## ex 1 | Xen. Anab. 1.8.12 | 'If we win here,' he said, 'we have achieved everything.'
+0	κἂν		conj	AuxC c ←πεποίηται
+1	τοῦτ’,		obj	OBJ p.acc ←νικῶμεν
+2	ἔφη,		pred	PRED verb.ind
+3	νικῶμεν,		pred	ADV verb.subj ←κἂν
+4	πάνθ’	*	subj	SBJ p.nom ←πεποίηται
+5	ἡμῖν	*	iobj	OBJ p.dat ←πεποίηται
+6	πεποίηται	*	pred	OBJ verb.ind ←ἔφη
+## ex 2 | Xen. Cyr. 4.2.40 | For we have not yet achieved what we want; on the contrary, everything is now at its most critical point and needs attention.
+0	οὐ		conj	AuxZ d ←προσῆκεν
+1	γάρ		conj	AuxY g ←ἀλλ’
+2	πω		adv	AuxZ d ←διαπέπρακται
+3	διαπέπρακται	*	pred	PRED_CO verb.ind ←ἀλλ’
+4	ἡμῖν	*	iobj	OBJ p.dat ←διαπέπρακται
+5	ἃ	*	obj	OBJ p.acc ←βουλόμεθα
+6	βουλόμεθα	*	pred	OBJ verb.ind ←διαπέπρακται
+7	ἀλλ’		conj	COORD c
+8	αὐτὰ		subj	SBJ p.nom ←ἀκμάζει
+9	πάντα		attr	SBJ p.nom ←ἀκμάζει
+10	νῦν		adv	ADV d ←ἀκμάζει
+11	ἀκμάζει		pred	PRED_CO verb.ind ←ἀλλ’
+12	ἐπιμελείας		iobj	OBJ n.gen ←δεόμενα
+13	δεόμενα.		ipred	ADV verb.ptc ←ἀκμάζει
+## ex 3 | Xen. Symp. 8.31 | And indeed, Niceratus, Homer has portrayed Achilles as avenging Patroclus most splendidly, not as his beloved but as a comrade who had died.
+0	ἀλλὰ		conj	AuxY c ←πεποίηται
+1	μήν,		conj	AuxY g ←πεποίηται
+2	ὦ		conj	AuxZ i ←Νικήρατε
+3	Νικήρατε,		-	ExD n.voc ←πεποίηται
+4	καὶ		conj	AuxZ c ←Ἀχιλλεὺς
+5	Ἀχιλλεὺς	*	subj	SBJ n.nom ←πεποίηται
+6	Ὁμήρῳ	*	iobj	OBJ n.dat ←πεποίηται
+7	πεποίηται	*	pred	PRED verb.ind
+8	οὐχ		conj	AuxZ d ←Πατρόκλῳ
+9	ὡς		conj	AuxC c ←τιμωρῆσαι
+10	παιδικοῖς		attr	ATR a.dat ←Πατρόκλῳ
+11	Πατρόκλῳ		iobj	OBJ_CO n.dat ←ἀλλ’
+12	ἀλλ’		conj	COORD c ←τιμωρῆσαι
+13	ὡς		conj	AuxC c ←Πατρόκλῳ
+14	ἑταίρῳ		attr	OBJ_CO n.dat ←ἀλλ’
+15	ἀποθανόντι		attr	ATR verb.ptc ←Ὁμήρῳ
+16	ἐκπρεπέστατα		adv	ADV a.acc ←τιμωρῆσαι
+17	τιμωρῆσαι.		ipred	OBJ verb.inf ←πεποίηται
+## ex 4 | Xen. Apol. 5 | For I knew — and this is the sweetest thing — that I had lived my whole life piously and justly.
+0	ὅπερ		subj	SBJ p.nom ←ἐστιν
+1	γὰρ		conj	AuxY g ←ᾔδειν
+2	ἥδιστόν		pnom	PNOM a.nom ←ἐστιν
+3	ἐστιν,		pred	OBJ verb.ind ←ᾔδειν
+4	ᾔδειν		pred	PRED verb.ind
+5	ὁσίως	*	adv	ADV_CO d ←καὶ
+6	μοι	*	iobj	OBJ p.dat ←βεβιωμένον
+7	καὶ	*	conj	COORD c ←βεβιωμένον
+8	δικαίως	*	adv	ADV_CO d ←καὶ
+9	ἅπαντα	*	attr	ATR p.acc ←βίον
+10	τὸν	*	art	ATR l.acc ←βίον
+11	βίον	*	isubj	OBJ n.acc ←βεβιωμένον
+12	βεβιωμένον	*	ipred	OBJ verb.ptc ←ᾔδειν
+## ex 5 | Pl. Apol. 22b | So I would take up those of their poems which seemed to me to have been most carefully worked out by them and ask them what they meant …
+0	ἀναλαμβάνων		ipred	OBJ verb.ptc ←διηρώτων
+1	οὖν		conj	AuxY g ←διηρώτων
+2	αὐτῶν		attr	ATR p.gen ←ποιήματα
+3	τὰ		art	ATR l.acc ←ποιήματα
+4	ποιήματα		obj	OBJ n.acc ←ἀναλαμβάνων
+5	ἅ		subj	SBJ p.nom ←ἐδόκει
+6	μοι		iobj	OBJ p.dat ←ἐδόκει
+7	ἐδόκει	*	pred	ATR verb.ind ←ποιήματα
+8	μάλιστα		adv	OBJ d ←πεπραγματεῦσθαι
+9	πεπραγματεῦσθαι	*	ipred	OBJ verb.inf ←ἐδόκει
+10	αὐτοῖς	*	iobj	OBJ p.dat ←πεπραγματεῦσθαι
+11	διηρώτων		pred	PRED verb.ind
+12	ἂν		conj	AuxY g ←διηρώτων
+13	αὐτοὺς		obj	OBJ p.acc ←διηρώτων
+14	τί		obj	OBJ p.acc ←λέγοιεν
+15	λέγοιεν		pred	OBJ verb.opt ←διηρώτων
+## ex 6 | Pl. Phdr. 275e | This too you have put quite rightly.
+0	καὶ		conj	AuxY c ←εἴρηται
+1	ταῦτά	*	subj	SBJ p.nom ←εἴρηται
+2	σοι	*	iobj	OBJ p.dat ←εἴρηται
+3	ὀρθότατα	*	adv	ADV a.acc ←εἴρηται
+4	εἴρηται	*	pred	PRED verb.ind
+## ex 7 | Pl. Prt. 340d | So I have done harm, it seems, Protagoras, and I am a ridiculous sort of doctor:
+0	κακὸν	*	obj	OBJ a.acc ←εἴργασται
+1	ἄρα	*	conj	AuxY g ←καὶ
+2	μοι	*	iobj	OBJ p.dat ←εἴργασται
+3	εἴργασται	*	pred	PRED_CO verb.ind ←καὶ
+4	ὡς		conj	AuxC c ←εἴργασται
+5	ἔοικεν,		pred	ADV verb.ind ←ὡς
+6	ὦ		conj	AuxZ i ←Πρωταγόρα
+7	Πρωταγόρα,		-	ExD n.voc ←καὶ
+8	καὶ		conj	COORD c
+9	εἰμί		pred	PRED_CO verb.ind ←καὶ
+10	τις		attr	ATR p.nom ←ἰατρός
+11	γελοῖος		attr	ATR a.nom ←ἰατρός
+12	ἰατρός·		pnom	SBJ n.nom ←εἰμί
+## ex 8 | Lys. 24.4 | So much, then, from me on this point.
+0	περὶ		conj	AuxP r ←εἰρήσθω
+1	μὲν		conj	AuxY g ←εἰρήσθω
+2	οὖν		conj	AuxY g ←εἰρήσθω
+3	τούτων		adv	ADV p.gen ←περὶ
+4	τοσαῦτά	*	subj	SBJ p.nom ←εἰρήσθω
+5	μοι	*	iobj	OBJ p.dat ←εἰρήσθω
+6	εἰρήσθω	*	pred	PRED verb.imp
+## ex 9 | Dem. 18.246 | This [to see events as they begin and to warn the others] I have done.
+0	ταῦτα	*	subj	SBJ p.nom ←πέπρακταί
+1	πέπρακταί	*	pred	PRED verb.ind
+2	μοι	*	iobj	OBJ p.dat ←πέπρακταί
+## ex 10 | Thuc. 1.46.1 | … and the Corinthians, when their preparations were complete, sailed against Corcyra with a hundred and fifty ships.
+0	οἱ		art	ATR l.nom ←Κορίνθιοι
+1	δὲ		conj	COORD b
+2	Κορίνθιοι,		subj	SBJ a.nom ←ἔπλεον
+3	ἐπειδὴ	*	conj	AuxC c ←ἔπλεον
+4	αὐτοῖς	*	iobj	OBJ p.dat ←παρεσκεύαστο
+5	παρεσκεύαστο	*	pred	ADV verb.ind ←ἐπειδὴ
+6	ἔπλεον		pred	PRED_CO verb.ind ←δὲ
+7	ἐπὶ		conj	AuxP r ←ἔπλεον
+8	τὴν		art	ATR l.acc ←Κέρκυραν
+9	Κέρκυραν		adv	OBJ n.acc ←ἐπὶ
+10	ναυσὶ		adv	ADV n.dat ←ἔπλεον
+11	πεντήκοντα		attr	ATR_CO m ←καὶ
+12	καὶ		conj	COORD b ←ναυσὶ
+13	ἑκατόν.		attr	ATR_CO m ←καὶ
+## ex 11 | Thuc. 8.65.2 | And they found that most of the work had already been done by the members of the political clubs.
+0	καὶ		conj	COORD c
+1	καταλαμβάνουσι	*	pred	PRED verb.ind
+2	τὰ	*	art	ATR l.acc ←πλεῖστα
+3	πλεῖστα	*	obj	OBJ a.acc ←προειργασμένα
+4	τοῖς	*	art	ATR l.dat ←ἑταίροις
+5	ἑταίροις	*	iobj	OBJ n.dat ←προειργασμένα
+6	προειργασμένα	*	ipred	OBJ verb.ptc ←καταλαμβάνουσι
+## ex 12 | Xen. Cyr. 2.2.25 | So such men must be removed from our ranks altogether.
+0	ὥστε		conj	AuxY c ←εἰσι
+1	παντάπασιν	*	adv	ADV d ←εἰσι
+2	ἐξαιρετέοι	*	pnom	PNOM a.nom ←εἰσι
+3	ἡμῖν	*	iobj	ADV p.dat ←εἰσι
+4	οἱ	*	art	ATR l.nom ←τοιοῦτοί
+5	τοιοῦτοί	*	subj	SBJ p.nom ←εἰσι
+6	εἰσι	*	pred	PRED verb.ind
+## ex 13 | Pl. Tht. 210d | But now I must go to the Stoa of the King to answer the indictment that Meletus has brought against me.
+0	νῦν		adv	ADV d ←ἀπαντητέον
+1	μὲν		conj	AuxY g ←ἀπαντητέον
+2	οὖν		conj	AuxY g ←ἀπαντητέον
+3	ἀπαντητέον	*	pred	PRED a.nom
+4	μοι	*	iobj	OBJ p.dat ←ἀπαντητέον
+5	εἰς		conj	AuxP r ←ἀπαντητέον
+6	τὴν		art	ATR l.acc ←στοὰν
+7	τοῦ		art	ATR l.gen ←βασιλέως
+8	βασιλέως		attr	ATR n.gen ←στοὰν
+9	στοὰν		adv	OBJ n.acc ←εἰς
+10	ἐπὶ		conj	AuxP r ←ἀπαντητέον
+11	τὴν		art	ATR l.acc ←γραφὴν
+12	Μελήτου		attr	ATR n.gen ←γραφὴν
+13	γραφὴν		adv	ADV n.acc ←ἐπὶ
+14	ἥν		obj	OBJ p.acc ←γέγραπται
+15	με		obj	OBJ p.acc ←γέγραπται
+16	γέγραπται·		pred	ATR verb.ind ←γραφὴν
+## ex 14 | Pl. Alc. 1 134c | If you are going to manage the city's affairs rightly and well, you must give the citizens a share in virtue.
+0	εἰ		conj	AuxC c ←μεταδοτέον
+1	δὴ		conj	AuxY g ←μέλλεις
+2	μέλλεις		pred	ADV verb.ind ←εἰ
+3	τὰ		obj	OBJ l.acc ←πράξειν
+4	τῆς		art	ATR l.gen ←πόλεως
+5	πόλεως		attr	ATR n.gen ←τὰ
+6	πράξειν		ipred	OBJ verb.inf ←μέλλεις
+7	ὀρθῶς		adv	ADV_CO d ←καὶ
+8	καὶ		conj	COORD c ←πράξειν
+9	καλῶς,		adv	ADV_CO d ←καὶ
+10	ἀρετῆς	*	iobj	OBJ n.gen ←μεταδοτέον
+11	σοι	*	iobj	OBJ p.dat ←μεταδοτέον
+12	μεταδοτέον	*	pred	PRED a.nom
+13	τοῖς	*	art	ATR l.dat ←πολίταις
+14	πολίταις	*	iobj	OBJ n.dat ←μεταδοτέον
+## ex 15 | Isoc. 5.83 | About my own affairs, then, and about what you must do with regard to the Greeks, you have now heard nearly everything.
+0	περὶ		conj	AuxP r ←ἀκήκοας
+1	μὲν		conj	AuxY g ←ἀκήκοας
+2	οὖν		conj	AuxY g ←ἀκήκοας
+3	τῶν		art	ATR l.gen ←ἐμῶν
+4	ἐμῶν		adv	ADV_CO a.gen ←καὶ
+5	καὶ		conj	COORD c ←περὶ
+6	ὧν	*	obj	OBJ p.gen ←πρακτέον
+7	σοι	*	iobj	OBJ p.dat ←πρακτέον
+8	πρακτέον	*	pnom	PNOM a.nom ←ἐστὶ
+9	ἐστὶ	*	pred	ADV_CO verb.ind ←καὶ
+10	πρὸς		conj	AuxP r ←πρακτέον
+11	τοὺς		art	ATR l.acc ←Ἕλληνας
+12	Ἕλληνας,		adv	ADV n.acc ←πρὸς
+13	σχεδὸν		adv	ADV d ←ἀκήκοας
+14	ἀκήκοας·		pred	PRED verb.ind
+## ex 16 | Isoc. 12.152 | But I must not tell of these things either before I have said a few words about them by way of preface.
+0	οὐ		conj	AuxZ d ←ἐστί
+1	μὴν		conj	AuxZ g ←ἐστί
+2	οὐδὲ		conj	?
+3	ταῦτά	*	obj	SBJ p.acc ←ἐστί
+4	μοι	*	iobj	ADV p.dat ←ἐστί
+5	πρότερον	*	adv	ADV d ←ἐστί
+6	λεκτέον	*	pnom	PNOM a.nom ←ἐστί
+7	ἐστί	*	pred	PRED verb.ind
+8	πρὶν		conj	AuxC c ←ἐστί
+9	ἂν		conj	AuxY g ←προείπω
+10	μικρὰ		obj	ADV a.acc ←προείπω
+11	προείπω		pred	ADV verb.subj ←πρὶν
+12	περὶ		conj	AuxP r ←προείπω
+13	αὐτῶν.		adv	ADV p.gen ←περὶ
+## ex 17 | Hdt. 1.214.5 | As for the end of Cyrus' life, many stories are told, but the one I have related is the most credible.
+0	τὰ		adv	ATR l.acc ←κατὰ
+1	μὲν		conj	AuxY g ←εἴρηται
+2	δὴ		conj	AuxY g ←εἴρηται
+3	κατὰ		conj	AuxP r ←εἴρηται
+4	τὴν		art	ATR l.acc ←τελευτὴν
+5	Κύρου		attr	ATR n.gen ←τελευτὴν
+6	τελευτὴν		attr	ADV n.acc ←κατὰ
+7	τοῦ		art	ATR l.gen ←βίου
+8	βίου,		attr	ATR n.gen ←τελευτὴν
+9	πολλῶν		attr	ATR a.gen ←λόγων
+10	λόγων		isubj	SBJ n.gen ←λεγομένων
+11	λεγομένων,		ipred	ADV verb.ptc ←εἴρηται
+12	ὅδε	*	subj	SBJ p.nom ←εἴρηται
+13	μοι	*	iobj	ADV p.dat ←εἴρηται
+14	ὁ	*	art	ATR l.nom ←πιθανώτατος
+15	πιθανώτατος	*	attr	ADV a.nom ←εἴρηται
+16	εἴρηται	*	pred	PRED verb.ind
+## ex 18 | Dem. 37.6 | What these men transacted between themselves while I was abroad I could not tell you.
+0	τὰ	*	art	ATR l.acc ←πραχθέντα
+1	μὲν	*	conj	AuxY g ←ἔχοιμ’
+2	δὴ	*	conj	AuxY g ←ἔχοιμ’
+3	πραχθέντα	*	obj	OBJ verb.ptc ←εἰπεῖν
+4	τούτοις	*	iobj	OBJ p.dat ←πραχθέντα
+5	πρὸς	*	conj	AuxP r ←πραχθέντα
+6	αὑτούς	*	adv	ADV p.acc ←πρὸς
+7	ἕως		conj	AuxC r ←ἔχοιμ’
+8	ἀπεδήμουν		pred	ADV verb.ind ←ἕως
+9	ἐγώ,		subj	SBJ p.nom ←ἀπεδήμουν
+10	οὐκ		conj	AuxZ d ←ἔχοιμ’
+11	ἂν		conj	AuxY g ←ἔχοιμ’
+12	ἔχοιμ’		pred	PRED verb.opt
+13	εἰπεῖν.		ipred	OBJ verb.inf ←ἔχοιμ’
+## ex 19 | Xen. Anab. 7.7.1 | These villages had been given by Seuthes to Medosades.
+0	αἱ	*	art	ATR l.nom ←κῶμαι
+1	δὲ	*	conj	AuxY c ←ἦσαν
+2	κῶμαι	*	subj	SBJ n.nom ←ἦσαν
+3	αὗται	*	attr	ATR p.nom ←κῶμαι
+4	ἦσαν	*	pred	PRED verb.ind
+5	δεδομέναι	*	pnom	PNOM verb.ptc ←ἦσαν
+6	ὑπὸ	*	conj	AuxP r ←δεδομέναι
+7	Σεύθου	*	iobj	OBJ n.gen ←ὑπὸ
+8	Μηδοσάδῃ	*	iobj	OBJ n.dat ←δεδομέναι
+## ex 20 | Pl. Apol. 33c | But I, as I say, have been commanded by the god to do this, through oracles and through dreams …
+0	ἐμοὶ	*	iobj	OBJ p.dat ←προστέτακται
+1	δὲ	*	conj	AuxY b ←προστέτακται
+2	τοῦτο	*	obj	ATR p.acc ←πράττειν
+3	ὡς		conj	AuxC c ←προστέτακται
+4	ἐγώ		subj	SBJ p.nom ←φημι
+5	φημι,		pred	ADV verb.ind ←ὡς
+6	προστέτακται	*	pred	PRED verb.ind
+7	ὑπὸ	*	conj	AuxP r ←προστέτακται
+8	τοῦ	*	art	ATR l.gen ←θεοῦ
+9	θεοῦ	*	iobj	OBJ n.gen ←ὑπὸ
+10	πράττειν	*	ipred	SBJ verb.inf ←προστέτακται
+11	καὶ		conj	AuxY b ←καὶ
+12	ἐκ		conj	AuxP r ←καὶ
+13	μαντείων		adv	ADV_CO n.gen ←ἐκ
+14	καὶ		conj	AuxY b ←καὶ
+15	ἐξ		conj	AuxP r ←καὶ
+16	ἐνυπνίων		adv	ADV_CO n.gen ←ἐξ

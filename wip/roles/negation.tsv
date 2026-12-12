@@ -1,0 +1,312 @@
+## ex 1 | Pl. Apol. 20e | And please, men of Athens, do not interrupt me with uproar, not even if you think I am making some great claim; for the words I shall speak will not be my own …
+0	καί		conj	AuxY b ←-δ’
+1	μοι,		iobj	OBJ p.dat ←θορυβήσητε
+2	ὦ		conj	AuxZ i ←ἄνδρες
+3	ἄνδρες		-	ExD n.voc ←-δ’
+4	Ἀθηναῖοι,		-	ATR a.voc ←ἄνδρες
+5	μὴ	*	conj	AuxZ d ←θορυβήσητε
+6	θορυβήσητε	*	pred	PRED_CO verb.subj ←-δ’
+7	μηδ’	*	conj	?
+8	ἐὰν	*	conj	AuxC c ←E
+9	δόξω		pred	ADV verb.subj ←ἐὰν
+10	τι		obj	OBJ p.acc ←λέγειν
+11	ὑμῖν		iobj	OBJ p.dat ←δόξω
+12	μέγα		attr	ATR a.acc ←τι
+13	λέγειν·		ipred	OBJ verb.inf ←δόξω
+14	οὐ	*	conj	AuxZ d ←ἐρῶ
+15	γὰρ		conj	AuxY g ←ἀλλ’
+16	ἐμὸν		attr	ATR a.acc ←λόγον
+17	ἐρῶ	*	pred	PRED_CO verb.ind ←ἀλλ’
+18	τὸν		art	ATR l.acc ←λόγον
+19	λόγον		obj	OBJ n.acc ←ἐρῶ
+20	ὃν		obj	OBJ p.acc ←λέγω
+21	ἂν		conj	AuxY g ←λέγω
+22	λέγω		pred	ATR verb.ind ←λόγον
+## ex 2 | Xen. Anab. 1.3.1 | For the soldiers refused to go any further.
+0	οἱ		art	ATR l.nom ←στρατιῶται
+1	γὰρ		conj	AuxY g ←ἔφασαν
+2	στρατιῶται		subj	SBJ n.nom ←ἔφασαν
+3	οὐκ	*	conj	AuxZ d ←ἔφασαν
+4	ἔφασαν	*	pred	PRED verb.ind
+5	ἰέναι	*	ipred	OBJ verb.inf ←ἔφασαν
+6	τοῦ		art	OBJ l.gen ←ἰέναι
+7	πρόσω·		adv	ATR d ←τοῦ
+## ex 3 | Thuc. 5.39.3 | But the Boeotians refused to give it back unless the Spartans made a separate alliance with them, as they had with the Athenians.
+0	οἱ		art	ATR l.nom ←Λακεδαιμόνιοι
+1	δὲ		conj	AuxY c ←ἔφασαν
+2	Βοιωτοὶ		subj	SBJ n.nom ←ἔφασαν
+3	οὐκ	*	conj	AuxZ d ←ἔφασαν
+4	ἔφασαν	*	pred	PRED verb.ind
+5	ἀποδώσειν	*	ipred	OBJ verb.inf ←ἔφασαν
+6	ἢν	*	conj	AuxC c ←ἀποδώσειν
+7	μὴ	*	conj	AuxZ d ←ποιήσωνται
+8	σφίσι		iobj	OBJ p.dat ←ποιήσωνται
+9	ξυμμαχίαν		obj	OBJ n.acc ←ποιήσωνται
+10	ἰδίαν		attr	ATR a.acc ←ξυμμαχίαν
+11	ποιήσωνται	*	pred	ADV verb.subj ←ἢν
+12	ὥσπερ		conj	AuxC c ←ποιήσωνται
+13	Ἀθηναίοις.		iobj	OBJ a.dat ←E
+## ex 4 | Xen. Mem. 4.2.25 | ‘So it seems to me,’ he said: ‘whoever does not know his own capacity does not know himself.’
+0	οὕτως		adv	ADV d ←ἐπισκεψάμενος
+1	ἔμοιγε		iobj	OBJ p.dat ←δοκεῖ
+2	δοκεῖ,		pred	OBJ verb.ind ←ἔφη
+3	ἔφη,		pred	PRED verb.ind
+4	ὁ	*	art	ATR l.nom ←εἰδὼς
+5	μὴ	*	conj	AuxZ d ←εἰδὼς
+6	εἰδὼς	*	subj	SBJ verb.ptc ←δοκεῖ
+7	τὴν		art	ATR l.acc ←δύναμιν
+8	αὑτοῦ		attr	ATR p.gen ←δύναμιν
+9	δύναμιν		obj	OBJ n.acc ←ἀγνοεῖν
+10	ἀγνοεῖν		ipred	OBJ verb.inf ←δοκεῖ
+11	ἑαυτόν.		obj	OBJ p.acc ←ἀγνοεῖν
+## ex 5 | Lys. 1.25 | He admitted that he was in the wrong, but begged and implored me not to kill him but to take money instead.
+0	κἀκεῖνος		subj	SBJ p.nom ←δὲ
+1	ἀδικεῖν	*	ipred	OBJ verb.inf ←ὡμολόγει
+2	μὲν		conj	AuxY g ←δὲ
+3	ὡμολόγει	*	pred	PRED_CO verb.ind ←δὲ
+4	ἠντεβόλει		pred	PRED_CO verb.ind ←καὶ
+5	δὲ		conj	COORD b
+6	καὶ		conj	COORD b ←δὲ
+7	ἱκέτευε	*	pred	PRED_CO verb.ind ←καὶ
+8	μὴ	*	conj	AuxZ d ←ἀποκτεῖναι
+9	ἀποκτεῖναι	*	ipred	OBJ_CO verb.inf ←ἀλλ’
+10	ἀλλ’		conj	COORD b ←ἱκέτευε
+11	ἀργύριον		obj	OBJ n.acc ←πράξασθαι
+12	πράξασθαι.		ipred	OBJ_CO verb.inf ←ἀλλ’
+## ex 6 | Xen. Hell. 2.4.43 | And having sworn oaths that they would bear no grudge for the past, they still live together as fellow citizens even now, and the people abide by their oaths.
+0	καὶ		conj	COORD c ←συναλλαγῆναι
+1	ὀμόσαντες	*	ipred	ADV verb.ptc ←τε
+2	ὅρκους		obj	OBJ n.acc ←ὀμόσαντες
+3	ἦ	*	conj	AuxY g ←μνησικακήσειν
+4	μὴν	*	conj	AuxZ g ←μνησικακήσειν
+5	μὴ	*	conj	AuxZ d ←μνησικακήσειν
+6	μνησικακήσειν	*	ipred	OBJ verb.inf ←ὀμόσαντες
+7	ἔτι		adv	ADV d ←νῦν
+8	καὶ		conj	AuxZ c ←νῦν
+9	νῦν		adv	ADV d ←πολιτεύονται
+10	ὁμοῦ		adv	ADV d ←πολιτεύονται
+11	τε		conj	AuxY c ←καὶ
+12	πολιτεύονται		pred	PRED_CO verb.ind ←καὶ
+13	καὶ		conj	COORD c
+14	τοῖς		art	ATR l.dat ←ὅρκοις
+15	ὅρκοις		iobj	OBJ n.dat ←ἐμμένει
+16	ἐμμένει		pred	PRED_CO verb.ind ←καὶ
+17	ὁ		art	ATR l.nom ←δῆμος
+18	δῆμος.		subj	SBJ n.nom ←ἐμμένει
+## ex 7 | Dem. 19.117 | Well then, nobody came forward or even showed himself.
+0	οὐ	*	conj	AuxZ d ←παρῆλθεν
+1	τοίνυν		conj	AuxY g ←-δ’
+2	παρῆλθεν	*	pred	PRED_CO verb.ind ←-δ’
+3	οὐδεὶς	*	subj	SBJ p.nom ←-δ’
+4	οὐδ’	*	conj	?
+5	ἔδειξεν		pred	PRED_CO verb.ind ←-δ’
+6	ἑαυτόν.		obj	OBJ p.acc ←ἔδειξεν
+## ex 8 | Isoc. 7.49 | No one — not even a respectable servant — would have dared to eat or drink in a tavern.
+0	ἐν		conj	AuxP r ←ἐτόλμησεν
+1	καπηλείῳ		adv	ADV n.dat ←ἐν
+2	δὲ		conj	AuxY c ←ἐτόλμησεν
+3	φαγεῖν		ipred	OBJ_CO verb.inf ←ἢ
+4	ἢ		conj	COORD c ←ἐτόλμησεν
+5	πιεῖν		ipred	OBJ_CO verb.inf ←ἢ
+6	οὐδεὶς	*	subj	SBJ p.nom ←ἐτόλμησεν
+7	οὐδ’	*	conj	?
+8	ἂν	*	conj	AuxY g ←ἐτόλμησεν
+9	οἰκέτης		subj	SBJ n.nom ←ἐτόλμησεν
+10	ἐπιεικὴς		attr	ATR a.nom ←οἰκέτης
+11	ἐτόλμησεν	*	pred	PRED verb.ind
+## ex 9 | Xen. Symp. 1.9 | And then there was no one among the onlookers whose soul was not stirred by him.
+0	ἔπειτα		adv	ADV d ←ἔπασχέ
+1	τῶν		art	ATR l.gen ←ὁρώντων
+2	ὁρώντων		attr	ATR verb.ptc ←οὐδεὶς
+3	οὐδεὶς	*	subj	SBJ p.nom ←ἔπασχέ
+4	οὐκ	*	conj	AuxZ d ←ἔπασχέ
+5	ἔπασχέ	*	pred	PRED verb.ind
+6	τι		obj	OBJ p.acc ←ἔπασχέ
+7	τὴν		art	ATR l.acc ←ψυχὴν
+8	ψυχὴν		adv	ADV n.acc ←ἔπασχέ
+9	ὑπ’		conj	AuxP r ←ἔπασχέ
+10	ἐκείνου.		iobj	OBJ p.gen ←ὑπ’
+## ex 10 | Pl. Apol. 29d | … and as long as I draw breath and am able, I will never stop practising philosophy …
+0	καὶ		conj	COORD b ←δὲ
+1	ἕωσπερ		conj	AuxC c ←παύσωμαι
+2	ἂν		conj	AuxY g ←καὶ
+3	ἐμπνέω		pred	ADV_CO verb.subj ←καὶ
+4	καὶ		conj	COORD b ←ἕωσπερ
+5	οἷός		pnom	PNOM p.nom ←ὦ
+6	τε		conj	MWE d ←οἷός
+7	ὦ,		pred	ADV_CO verb.subj ←καὶ
+8	οὐ	*	conj	AuxZ d ←καὶ
+9	μὴ	*	conj	AuxZ d ←παύσωμαι
+10	παύσωμαι	*	pred	OBJ_CO verb.subj ←καὶ
+11	φιλοσοφῶν		ipred	ADV_CO verb.ptc ←καὶ
+## ex 11 | Xen. Cyr. 8.1.5 | For this too we must know well: Cyrus will never be able to find anything he can use to his own advantage but not to ours …
+0	καὶ		conj	AuxY c ←χρὴ
+1	τοῦτο		obj	OBJ p.acc ←εἰδέναι
+2	γὰρ		conj	AuxY g ←χρὴ
+3	εὖ		adv	ADV d ←εἰδέναι
+4	εἰδέναι		ipred	SBJ verb.inf ←χρὴ
+5	χρὴ		pred	PRED verb.ind
+6	ὅτι		conj	AuxC c ←τοῦτο
+7	οὐ	*	conj	AuxZ d ←δυνήσεται
+8	μὴ	*	conj	AuxZ d ←δυνήσεται
+9	δυνήσεται	*	pred	OBJ verb.ind ←ὅτι
+10	Κῦρος		subj	SBJ n.nom ←δυνήσεται
+11	εὑρεῖν		ipred	OBJ verb.inf ←δυνήσεται
+12	ὅ		obj	OBJ p.acc ←χρήσεται
+13	τι		obj	ATR p.acc ←ὅ
+14	αὑτῷ		iobj	OBJ p.dat ←χρήσεται
+15	μὲν		conj	AuxY g ←δὲ
+16	ἐπ’		conj	AuxP r ←χρήσεται
+17	ἀγαθῷ		adv	ADV a.dat ←ἐπ’
+18	χρήσεται,		pred	OBJ verb.ind ←εὑρεῖν
+19	ἡμῖν		iobj	OBJ p.dat ←E
+20	δὲ		conj	AuxY c ←E
+21	οὔ		conj	AuxZ d ←E
+## ex 12 | Lys. 30.10 | But those who wanted to destroy him, afraid that they might not get him condemned to death in the law-court, persuade Nicomachus to produce a law …
+0	οἱ		art	SBJ l.nom ←πείθουσι
+1	δὲ		conj	AuxY c ←πείθουσι
+2	βουλόμενοι		subj	ADV verb.ptc ←πείθουσι
+3	αὐτὸν		obj	OBJ p.acc ←ἀπολέσαι
+4	ἀπολέσαι,		ipred	OBJ verb.inf ←βουλόμενοι
+5	δεδιότες	*	ipred	ADV verb.ptc ←πείθουσι
+6	μὴ	*	conj	AuxC d ←δεδιότες
+7	οὐκ	*	conj	AuxZ d ←ἀποκτείνωσιν
+8	ἀποκτείνωσιν	*	pred	OBJ verb.subj ←μὴ
+9	ἐν		conj	AuxP r ←ἀποκτείνωσιν
+10	τῷ		art	ATR l.dat ←δικαστηρίῳ
+11	δικαστηρίῳ,		adv	ADV n.dat ←ἐν
+12	πείθουσι		pred	PRED verb.ind
+13	Νικόμαχον		obj	SBJ n.acc ←ἀποδεῖξαι
+14	νόμον		obj	OBJ n.acc ←ἀποδεῖξαι
+15	ἀποδεῖξαι		ipred	OBJ verb.inf ←πείθουσι
+## ex 13 | Xen. Anab. 1.7.7 | So what I fear is not that I may not have enough to give each of my friends, if things go well, but that I may not have enough friends to give it to.
+0	ὥστε		conj	AuxY c ←ἀλλὰ
+1	οὐ		conj	AuxZ d ←δέδοικα
+2	τοῦτο		obj	OBJ p.acc ←δέδοικα
+3	δέδοικα,	*	pred	PRED_CO verb.ind ←ἀλλὰ
+4	μὴ	*	conj	AuxZ d ←ἔχω
+5	οὐκ	*	conj	AuxZ d ←ἔχω
+6	ἔχω	*	pred	PRED_CO verb.ind ←ἀλλὰ
+7	ὅ		obj	OBJ p.acc ←δῶ
+8	τι		obj	ATR p.acc ←ὅ
+9	δῶ		pred	OBJ verb.subj ←ἔχω
+10	ἑκάστῳ		iobj	OBJ p.dat ←δῶ
+11	τῶν		art	ATR l.gen ←φίλων
+12	φίλων,		attr	ATR a.gen ←ὅ
+13	ἂν		conj	AuxC c ←ἔχω
+14	εὖ		adv	ADV d ←γένηται
+15	γένηται,		pred	ADV verb.subj ←ἂν
+16	ἀλλὰ		conj	COORD c
+17	μὴ	*	conj	AuxZ d ←ἔχω
+18	οὐκ	*	conj	AuxZ d ←ἔχω
+19	ἔχω	*	pred	PRED_CO verb.ind ←ἀλλὰ
+20	ἱκανοὺς		obj	OCOMP a.acc ←ἔχω
+21	οἷς		iobj	OBJ p.dat ←δῶ
+22	δῶ.		pred	ADV verb.subj ←ἱκανοὺς
+## ex 14 | Pl. Apol. 39a | But perhaps, gentlemen, this is not the hard thing — to escape death; far harder is to escape wickedness.
+0	ἀλλὰ	*	conj	AuxY b ←ἀλλὰ
+1	μὴ	*	conj	AuxZ d ←ᾖ
+2	οὐ	*	conj	AuxZ d ←χαλεπόν
+3	τοῦτ’		subj	SBJ_AP p.nom ←,
+4	ᾖ	*	pred	PRED_CO verb.subj ←ἀλλὰ
+5	χαλεπόν,		pnom	PNOM a.nom ←ᾖ
+6	ὦ		conj	AuxZ i ←ἄνδρες
+7	ἄνδρες,		-	ExD n.voc ←ἀλλὰ
+8	θάνατον		obj	OBJ n.acc ←ἐκφυγεῖν
+9	ἐκφυγεῖν,		ipred	SBJ_AP verb.inf ←,
+10	ἀλλὰ		conj	COORD b
+11	πολὺ		adv	ADV a.acc ←χαλεπώτερον
+12	χαλεπώτερον		pnom	PNOM a.nom ←E
+13	πονηρίαν·		obj	OBJ n.acc ←E
+## ex 15 | Pl. Hp. Mi. 369d | Hippias, I am not disputing that you are wiser than I am.
+0	ὦ		conj	AuxZ i ←Ἱππία
+1	Ἱππία,		-	ExD n.voc ←ἀμφισβητῶ
+2	ἐγώ		subj	SBJ p.nom ←ἀμφισβητῶ
+3	τοι		conj	OBJ p.dat ←ἀμφισβητῶ
+4	οὐκ	*	conj	AuxZ d ←ἀμφισβητῶ
+5	ἀμφισβητῶ	*	pred	PRED verb.ind
+6	μὴ	*	conj	AuxZ d ←εἶναι
+7	οὐχὶ	*	conj	AuxZ d ←εἶναι
+8	σὲ	*	isubj	SBJ p.acc ←εἶναι
+9	εἶναι	*	ipred	OBJ verb.inf ←ἀμφισβητῶ
+10	σοφώτερον		pnom	PNOM a.acc ←εἶναι
+11	ἢ		conj	AuxC c ←σοφώτερον
+12	ἐμέ·		iobj	OBJ p.acc ←E
+## ex 16 | Dem. 57.59 | And neither Eubulides nor his associates could deny on oath that they know these facts.
+0	καὶ		conj	COORD c ←ἀνθρώπους
+1	ταῦτ’		obj	OBJ p.acc ←ἐξομόσαιτ’
+2	οὐκ	*	conj	AuxZ d ←ἐξομόσαιτ’
+3	ἂν	*	conj	AuxY g ←ἐξομόσαιτ’
+4	ἐξομόσαιτ’	*	pred	PRED verb.opt
+5	Εὐβουλίδης		subj	SBJ n.nom ←ἐξομόσαιτ’
+6	οὐδ’		conj	?
+7	οἱ		subj	ATR l.nom ←εἰδέναι
+8	μετ’		conj	AuxP r ←οἱ
+9	αὐτοῦ		attr	ATR p.gen ←μετ’
+10	μὴ	*	conj	AuxZ d ←εἰδέναι
+11	οὐκ	*	conj	AuxZ d ←εἰδέναι
+12	εἰδέναι	*	ipred	OBJ verb.inf ←ἐξομόσαιτ’
+## ex 17 | Dem. 21.173 | Elected cavalry commander, he has ruined your cavalry by issuing regulations of such a kind that he himself later denied having issued them.
+0	ἵππαρχος		pnom	SBJ n.nom ←λελύμανται
+1	δὲ		conj	AuxY c ←λελύμανται
+2	χειροτονηθεὶς		ipred	ADV verb.ptc ←λελύμανται
+3	λελύμανται		pred	PRED verb.ind
+4	τὸ		art	ATR l.acc ←ἱππικὸν
+5	ἱππικὸν		obj	OBJ a.acc ←λελύμανται
+6	ὑμῶν,		attr	ATR p.gen ←ἱππικὸν
+7	τοιούτους		attr	ATR p.acc ←νόμους
+8	θεὶς		ipred	ADV verb.ptc ←λελύμανται
+9	νόμους		obj	OBJ n.acc ←θεὶς
+10	οὓς		obj	OBJ p.acc ←τεθεικέναι
+11	πάλιν		adv	ADV d ←ἦν
+12	αὐτὸς		subj	SBJ p.nom ←ἦν
+13	ἔξαρνος	*	pnom	PNOM a.nom ←ἦν
+14	ἦν	*	pred	ATR verb.ind ←νόμους
+15	μὴ	*	conj	AuxZ d ←τεθεικέναι
+16	τεθεικέναι	*	ipred	SBJ verb.inf ←ἦν
+## ex 18 | Thuc. 5.25.3 | For six years and ten months they refrained from invading each other’s territory, but outside it, under an unstable truce, they did each other as much harm as t
+0	καὶ		conj	AuxY c ←ἐγένοντο
+1	ἐπὶ		conj	AuxP r ←ἀπέσχοντο
+2	ἓξ		attr	ATR m ←ἔτη
+3	ἔτη		adv	ADV n.acc ←ἐπὶ
+4	μὲν		conj	AuxY g ←δὲ
+5	καὶ		conj	AuxY c ←δέκα
+6	δέκα		attr	ATR m ←μῆνας
+7	μῆνας		adv	ADV n.acc ←ἐπὶ
+8	ἀπέσχοντο	*	pred	PRED_CO verb.ind ←δὲ
+9	μὴ	*	conj	AuxZ d ←στρατεῦσαι
+10	ἐπὶ		conj	AuxP r ←στρατεῦσαι
+11	τὴν		art	ATR l.acc ←γῆν
+12	ἑκατέρων		attr	ATR p.gen ←γῆν
+13	γῆν		adv	OBJ n.acc ←ἐπὶ
+14	στρατεῦσαι	*	ipred	OBJ verb.inf ←ἀπέσχοντο
+15	ἔξωθεν		adv	ADV d ←ἔβλαπτον
+16	δὲ		conj	COORD c
+17	μετ’		conj	AuxP r ←ἔβλαπτον
+18	ἀνοκωχῆς		adv	ADV n.gen ←μετ’
+19	οὐ		conj	AuxZ d ←βεβαίου
+20	βεβαίου		attr	ATR a.gen ←ἀνοκωχῆς
+21	ἔβλαπτον		pred	PRED_CO verb.ind ←δὲ
+22	ἀλλήλους		obj	OBJ p.acc ←ἔβλαπτον
+23	τὰ		art	ATR l.acc ←μάλιστα
+24	μάλιστα·		adv	ADV d ←ἔβλαπτον
+## ex 19 | Pl. Meno 73b | Surely they could never become good if they were intemperate and unjust? — Certainly not.
+0	μῶν	*	conj	?
+1	ἀκόλαστοι		pnom	?
+2	ὄντες		ipred	?
+3	καὶ		conj	?
+4	ἄδικοι		pnom	?
+5	ἀγαθοὶ		pnom	?
+6	ἄν	*	conj	?
+7	ποτε		adv	?
+8	γένοιντο	*	pred	?
+9	οὐ	*	conj	?
+10	δῆτα.		conj	?
+## ex 20 | Dem. 9.34 | Has he not marched against Ambracia and Leucas, cities of the Corinthians?
+0	οὐ	*	conj	AuxZ d ←ἐλήλυθε
+1	Κορινθίων		attr	ATR a.gen ←Ἀμβρακίαν
+2	ἐπ’		conj	AuxP r ←ἐλήλυθε
+3	Ἀμβρακίαν		adv	OBJ_CO n.acc ←καὶ
+4	ἐλήλυθε	*	pred	PRED verb.ind
+5	καὶ		conj	COORD c ←ἐπ’
+6	Λευκάδα;		adv	OBJ_CO n.acc ←καὶ

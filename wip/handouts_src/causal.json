@@ -1,0 +1,1514 @@
+{
+ "id": "causal",
+ "gr": "propositiones causales (ὅτι, διότι, ἐπεί, ἐπειδή, ὡς, ὅτε)",
+ "title": {
+  "en": "Causal clauses (‘because’, ‘since’)",
+  "ru": "Придаточные причины («потому что», «так как»)",
+  "ka": "მიზეზის დამოკიდებული წინადადებები („რადგან“, „რაკი“)"
+ },
+ "intro": [
+  {
+   "h": {
+    "en": "What it is",
+    "ru": "Что это",
+    "ka": "რა არის"
+   },
+   "html": {
+    "en": "<p>A <b>causal clause</b> gives the reason for the main statement: ‘because, since, as, seeing that’. It is introduced by <span lang=\"grc\">ὅτι</span>, <span lang=\"grc\">διότι</span> ‘because’; <span lang=\"grc\">ἐπεί</span>, <span lang=\"grc\">ἐπειδή</span> ‘since’; <span lang=\"grc\">ὡς</span> ‘as, since’; also <span lang=\"grc\">ὅτε</span>, <span lang=\"grc\">ὁπότε</span> ‘since, now that’ (and the strengthened <span lang=\"grc\">ἐπείπερ</span>, <span lang=\"grc\">ἐπειδήπερ</span>, <span lang=\"grc\">ἐπεί γε</span>).</p><p><b>Mood.</b> As a rule the causal clause states a fact and has the <b>indicative</b> of any tense, with the negative <b><span lang=\"grc\">οὐ</span></b> — after present and past main verbs alike (Goodwin § 250). It may also contain any construction of an independent sentence (a potential optative, an unreal indicative with <span lang=\"grc\">ἄν</span>, even a question). The one special case: after a <b>past</b> main verb the <b>optative</b> (without <span lang=\"grc\">ἄν</span>) may be used to show that the reason is someone else’s, not the writer’s (‘because, as they said…’).</p><p>A reason can also be expressed without a conjunction: by a <b>relative clause</b> (<span lang=\"grc\">ὅς</span>, <span lang=\"grc\">ὅστις</span>, often with <span lang=\"grc\">γε</span>: ‘seeing that he…’), by a <b>participle</b> (with <span lang=\"grc\">ἅτε</span>, <span lang=\"grc\">οἷα</span>, <span lang=\"grc\">ὡς</span>) and by <b><span lang=\"grc\">διὰ τό</span> + infinitive</b>; these are briefly shown here for comparison.</p>",
+    "ru": "<p><b>Придаточное причины</b> сообщает основание для главного высказывания: «потому что, так как, поскольку, раз». Его вводят <span lang=\"grc\">ὅτι</span>, <span lang=\"grc\">διότι</span> «потому что»; <span lang=\"grc\">ἐπεί</span>, <span lang=\"grc\">ἐπειδή</span> «так как, поскольку»; <span lang=\"grc\">ὡς</span> «так как, ибо»; также <span lang=\"grc\">ὅτε</span>, <span lang=\"grc\">ὁπότε</span> «раз, коль скоро» (и усиленные <span lang=\"grc\">ἐπείπερ</span>, <span lang=\"grc\">ἐπειδήπερ</span>, <span lang=\"grc\">ἐπεί γε</span>).</p><p><b>Наклонение.</b> Как правило, причинное придаточное сообщает факт и имеет <b>изъявительное</b> наклонение любого времени с отрицанием <b><span lang=\"grc\">οὐ</span></b> — одинаково после главных и исторических времён (Goodwin § 250). В нём возможна и любая конструкция независимого предложения (потенциальный оптатив, ирреальный индикатив с <span lang=\"grc\">ἄν</span>, даже вопрос). Единственный особый случай: после главного глагола <b>прошедшего</b> времени может стоять <b>оптатив</b> (без <span lang=\"grc\">ἄν</span>), показывающий, что причина приводится от лица другого человека, а не автора («потому что, как они говорили, …»).</p><p>Причину можно выразить и без союза: <b>относительным придаточным</b> (<span lang=\"grc\">ὅς</span>, <span lang=\"grc\">ὅστις</span>, часто с <span lang=\"grc\">γε</span>: «раз уж он…»), <b>причастием</b> (с <span lang=\"grc\">ἅτε</span>, <span lang=\"grc\">οἷα</span>, <span lang=\"grc\">ὡς</span>) и <b><span lang=\"grc\">διὰ τό</span> + инфинитив</b>; для сравнения эти способы здесь кратко показаны.</p>",
+    "ka": "<p><b>მიზეზის დამოკიდებული წინადადება</b> მთავარი ნათქვამის საფუძველს გვეუბნება: „რადგან, ვინაიდან, რაკი, რაკიღა“. მას შემოიტანს <span lang=\"grc\">ὅτι</span>, <span lang=\"grc\">διότι</span> „რადგან“; <span lang=\"grc\">ἐπεί</span>, <span lang=\"grc\">ἐπειδή</span> „ვინაიდან, რაკი“; <span lang=\"grc\">ὡς</span> „რადგან, ვინაიდან“; აგრეთვე <span lang=\"grc\">ὅτε</span>, <span lang=\"grc\">ὁπότε</span> „რაკი, რაკიღა“ (და გაძლიერებული <span lang=\"grc\">ἐπείπερ</span>, <span lang=\"grc\">ἐπειδήπερ</span>, <span lang=\"grc\">ἐπεί γε</span>).</p><p><b>კილო.</b> როგორც წესი, მიზეზის წინადადება ფაქტს გადმოსცემს და აქვს ნებისმიერი დროის <b>თხრობითი</b> კილო, უარყოფით <b><span lang=\"grc\">οὐ</span></b> — ერთნაირად მთავარი და ისტორიული დროების შემდეგ (Goodwin § 250). მასში შეიძლება იყოს დამოუკიდებელი წინადადების ნებისმიერი კონსტრუქციაც (პოტენციური ოპტატივი, ირეალური თხრობითი <span lang=\"grc\">ἄν-</span>ით, კითხვაც კი). ერთადერთი განსაკუთრებული შემთხვევა: <b>წარსული</b> დროის მთავარი ზმნის შემდეგ შეიძლება იყოს <b>ოპტატივი</b> (<span lang=\"grc\">ἄν-</span>ის გარეშე), რომელიც გვიჩვენებს, რომ მიზეზი სხვისი სიტყვებით არის მოტანილი და არა ავტორისა („რადგან, მათი თქმით, …“).</p><p>მიზეზი კავშირის გარეშეც გამოიხატება: <b>მიმართებითი წინადადებით</b> (<span lang=\"grc\">ὅς</span>, <span lang=\"grc\">ὅστις</span>, ხშირად <span lang=\"grc\">γε-</span>თი: „რაკი ის…“), <b>მიმღეობით</b> (<span lang=\"grc\">ἅτε</span>, <span lang=\"grc\">οἷα</span>, <span lang=\"grc\">ὡς-</span>ით) და <b><span lang=\"grc\">διὰ τό</span> + ინფინიტივით</b>; შედარებისთვის ეს საშუალებებიც მოკლედ არის ნაჩვენები.</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "How to recognise it",
+    "ru": "Как узнать",
+    "ka": "როგორ ვიცნოთ"
+   },
+   "html": {
+    "en": "<ul><li><b><span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">διότι</span></b> after a main clause that would otherwise be complete; the main clause often announces it with <span lang=\"grc\">διὰ τοῦτο</span>, <span lang=\"grc\">τούτου ἕνεκα</span> ‘for this reason’ (<span lang=\"grc\">διὰ τοῦτο … ὅτι</span> ‘for this reason, that…’).</li><li><span lang=\"grc\">ὅτι</span> is typical after verbs of <b>emotion, praise and blame</b>: <span lang=\"grc\">θαυμάζω</span>, <span lang=\"grc\">χαλεπαίνω</span>, <span lang=\"grc\">ἀγανακτῶ</span>, <span lang=\"grc\">ἐπαινῶ</span>, <span lang=\"grc\">αἰτιῶμαι</span>, <span lang=\"grc\">κακίζω</span>, <span lang=\"grc\">χάριν ἔχω</span> ‘be grateful’ — ‘(angry / grateful) <i>because / that</i>…’.</li><li><b><span lang=\"grc\">ἐπεί</span>, <span lang=\"grc\">ἐπειδή</span></b> with a present or perfect indicative (or after the main clause) are usually causal: <span lang=\"grc\">ἐπειδὴ οὐκ ἀποκρίνῃ</span> ‘since you are not answering’. <span lang=\"grc\">ἐπεί</span> after a statement often means simply ‘<b>for</b>’ and introduces a sentence of its own (even a question or an unreal condition).</li><li><b><span lang=\"grc\">ὡς</span></b> ‘for, since’ usually comes after the main clause, often with a pronoun: <span lang=\"grc\">ὡς ἐγὼ δέδοικα</span> ‘for I am afraid’.</li><li><b><span lang=\"grc\">ὅτε</span> / <span lang=\"grc\">ὁπότε</span></b> = ‘since, now that’ with a present fact, especially in <span lang=\"grc\">ὅτε τοίνυν τοῦθ’ οὕτως ἔχει</span> ‘since this is so’.</li><li>An <b>optative without <span lang=\"grc\">ἄν</span></b> after <span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">ὡς</span> following a past verb = reported reason.</li><li><b><span lang=\"grc\">γε</span></b> after a relative (<span lang=\"grc\">ὅς γε</span>, <span lang=\"grc\">οἵ γε</span>) is a strong signal of a causal relative clause.</li></ul>",
+    "ru": "<ul><li><b><span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">διότι</span></b> после главного предложения, которое и так было бы законченным; главное часто предупреждает о нём словами <span lang=\"grc\">διὰ τοῦτο</span>, <span lang=\"grc\">τούτου ἕνεκα</span> «поэтому, по этой причине» (<span lang=\"grc\">διὰ τοῦτο … ὅτι</span> «потому…, что»).</li><li><span lang=\"grc\">ὅτι</span> типично после глаголов <b>чувства, похвалы и порицания</b>: <span lang=\"grc\">θαυμάζω</span>, <span lang=\"grc\">χαλεπαίνω</span>, <span lang=\"grc\">ἀγανακτῶ</span>, <span lang=\"grc\">ἐπαινῶ</span>, <span lang=\"grc\">αἰτιῶμαι</span>, <span lang=\"grc\">κακίζω</span>, <span lang=\"grc\">χάριν ἔχω</span> «быть благодарным» — «(сердиться / благодарить) <i>за то, что</i>…».</li><li><b><span lang=\"grc\">ἐπεί</span>, <span lang=\"grc\">ἐπειδή</span></b> с изъявительным настоящего или перфекта (или после главного) обычно причинные: <span lang=\"grc\">ἐπειδὴ οὐκ ἀποκρίνῃ</span> «раз ты не отвечаешь». <span lang=\"grc\">ἐπεί</span> после высказывания часто значит просто «<b>ведь, ибо</b>» и вводит как бы самостоятельное предложение (даже вопрос или ирреальное условие).</li><li><b><span lang=\"grc\">ὡς</span></b> «ибо, так как» обычно стоит после главного, часто с местоимением: <span lang=\"grc\">ὡς ἐγὼ δέδοικα</span> «я ведь боюсь».</li><li><b><span lang=\"grc\">ὅτε</span> / <span lang=\"grc\">ὁπότε</span></b> = «раз, коль скоро» с фактом настоящего, особенно в формуле <span lang=\"grc\">ὅτε τοίνυν τοῦθ’ οὕτως ἔχει</span> «раз так обстоит дело».</li><li><b>Оптатив без <span lang=\"grc\">ἄν</span></b> после <span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">ὡς</span> при прошедшем главном = причина в чужой передаче.</li><li><b><span lang=\"grc\">γε</span></b> после относительного местоимения (<span lang=\"grc\">ὅς γε</span>, <span lang=\"grc\">οἵ γε</span>) — сильный признак причинного относительного придаточного.</li></ul>",
+    "ka": "<ul><li><b><span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">διότι</span></b> მთავარი წინადადების შემდეგ, რომელიც ისედაც დასრულებული იქნებოდა; მთავარი ხშირად წინასწარ მიანიშნებს მასზე სიტყვებით <span lang=\"grc\">διὰ τοῦτο</span>, <span lang=\"grc\">τούτου ἕνεκα</span> „ამიტომ, ამის გამო“ (<span lang=\"grc\">διὰ τοῦτο … ὅτι</span> „იმიტომ…, რომ“).</li><li><span lang=\"grc\">ὅτι</span> ტიპურია <b>გრძნობის, ქების და ძრახვის</b> ზმნების შემდეგ: <span lang=\"grc\">θαυμάζω</span>, <span lang=\"grc\">χαλεπαίνω</span>, <span lang=\"grc\">ἀγανακτῶ</span>, <span lang=\"grc\">ἐπαινῶ</span>, <span lang=\"grc\">αἰτιῶμαι</span>, <span lang=\"grc\">κακίζω</span>, <span lang=\"grc\">χάριν ἔχω</span> „მადლობელი ვარ“ — „(ბრაზობს / მადლობელია) <i>იმის გამო, რომ</i>…“.</li><li><b><span lang=\"grc\">ἐπεί</span>, <span lang=\"grc\">ἐπειδή</span></b> აწმყოს ან პერფექტის თხრობითთან (ან მთავარის შემდეგ) ჩვეულებრივ მიზეზისაა: <span lang=\"grc\">ἐπειδὴ οὐκ ἀποκρίνῃ</span> „რაკი არ მპასუხობ“. <span lang=\"grc\">ἐπεί</span> ნათქვამის შემდეგ ხშირად უბრალოდ „<b>რადგან, ხომ</b>“ ნიშნავს და თითქოს დამოუკიდებელ წინადადებას შემოიტანს (კითხვას ან ირეალურ პირობასაც კი).</li><li><b><span lang=\"grc\">ὡς</span></b> „რადგან“ ჩვეულებრივ მთავარის შემდეგ დგას, ხშირად ნაცვალსახელთან ერთად: <span lang=\"grc\">ὡς ἐγὼ δέδοικα</span> „რადგან მეშინია“.</li><li><b><span lang=\"grc\">ὅτε</span> / <span lang=\"grc\">ὁπότε</span></b> = „რაკი, რაკიღა“ აწმყოს ფაქტთან, განსაკუთრებით ფორმულაში <span lang=\"grc\">ὅτε τοίνυν τοῦθ’ οὕτως ἔχει</span> „რაკი საქმე ასეა“.</li><li><b>ოპტატივი <span lang=\"grc\">ἄν-</span>ის გარეშე</b> <span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">ὡς-</span>ის შემდეგ, როცა მთავარი ზმნა წარსულშია = სხვისი სიტყვებით გადმოცემული მიზეზი.</li><li><b><span lang=\"grc\">γε</span></b> მიმართებითი ნაცვალსახელის შემდეგ (<span lang=\"grc\">ὅς γε</span>, <span lang=\"grc\">οἵ γε</span>) მიზეზის მიმართებითი წინადადების ძლიერი ნიშანია.</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "Means of expressing cause: summary",
+    "ru": "Способы выражения причины: сводка",
+    "ka": "მიზეზის გამოხატვის საშუალებები: შეჯამება"
+   },
+   "html": {
+    "en": "<table><tr><th>Means</th><th>Form</th><th>Negative</th><th>Nuance / translation</th></tr><tr><td><span lang=\"grc\">ὅτι</span>, <span lang=\"grc\">διότι</span></td><td>indicative (any tense)</td><td><span lang=\"grc\">οὐ</span></td><td>‘because’ — the real reason, often new information</td></tr><tr><td><span lang=\"grc\">ἐπεί</span>, <span lang=\"grc\">ἐπειδή</span></td><td>indicative; also any independent construction</td><td><span lang=\"grc\">οὐ</span></td><td>‘since, as; for’ — often a known or obvious reason</td></tr><tr><td><span lang=\"grc\">ὡς</span>; <span lang=\"grc\">ὅτε</span>, <span lang=\"grc\">ὁπότε</span></td><td>indicative</td><td><span lang=\"grc\">οὐ</span></td><td>‘for, since’; ‘since, now that’</td></tr><tr><td><span lang=\"grc\">ὅτι</span>, <span lang=\"grc\">ὡς</span> after a past verb</td><td>optative, no <span lang=\"grc\">ἄν</span> (or the indicative kept)</td><td><span lang=\"grc\">οὐ</span></td><td>reason as someone else saw it: ‘because (as they said)…’</td></tr><tr><td>relative <span lang=\"grc\">ὅς</span>, <span lang=\"grc\">ὅστις</span> (often + <span lang=\"grc\">γε</span>)</td><td>indicative</td><td><span lang=\"grc\">οὐ</span></td><td>‘seeing that he…, since you…’</td></tr><tr><td>participle (+ <span lang=\"grc\">ἅτε</span>, <span lang=\"grc\">οἷα</span> / + <span lang=\"grc\">ὡς</span>)</td><td>agreeing or genitive absolute</td><td><span lang=\"grc\">οὐ</span></td><td><span lang=\"grc\">ἅτε</span>: ‘since in fact’ (the writer’s reason); <span lang=\"grc\">ὡς</span>: ‘on the ground that, thinking that’ (someone’s view)</td></tr><tr><td><span lang=\"grc\">διὰ τό</span> + infinitive</td><td>article + infinitive (accusative subject)</td><td><span lang=\"grc\">μή</span></td><td>‘because of (his) …ing’</td></tr></table><p>The difference between ‘because’ (<span lang=\"grc\">ὅτι</span>) and ‘since’ (<span lang=\"grc\">ἐπεί</span>, <span lang=\"grc\">ἐπειδή</span>) is a tendency, not a rule: <span lang=\"grc\">ὅτι</span> tends to give the decisive reason, often after the main clause; <span lang=\"grc\">ἐπεί</span> / <span lang=\"grc\">ἐπειδή</span> tends to give a circumstance already known, and the clause more often precedes. Both take the same moods.</p>",
+    "ru": "<table><tr><th>Способ</th><th>Форма</th><th>Отрицание</th><th>Оттенок / перевод</th></tr><tr><td><span lang=\"grc\">ὅτι</span>, <span lang=\"grc\">διότι</span></td><td>изъяв. (любое время)</td><td><span lang=\"grc\">οὐ</span></td><td>«потому что» — действительная причина, часто новая информация</td></tr><tr><td><span lang=\"grc\">ἐπεί</span>, <span lang=\"grc\">ἐπειδή</span></td><td>изъяв.; также любая конструкция независимого предложения</td><td><span lang=\"grc\">οὐ</span></td><td>«так как, поскольку; ведь» — часто известная, очевидная причина</td></tr><tr><td><span lang=\"grc\">ὡς</span>; <span lang=\"grc\">ὅτε</span>, <span lang=\"grc\">ὁπότε</span></td><td>изъяв.</td><td><span lang=\"grc\">οὐ</span></td><td>«ибо, так как»; «раз, коль скоро»</td></tr><tr><td><span lang=\"grc\">ὅτι</span>, <span lang=\"grc\">ὡς</span> после прошедшего времени</td><td>оптатив без <span lang=\"grc\">ἄν</span> (или сохранённое изъяв.)</td><td><span lang=\"grc\">οὐ</span></td><td>причина с чужой точки зрения: «потому что (как они говорили)…»</td></tr><tr><td>относительное <span lang=\"grc\">ὅς</span>, <span lang=\"grc\">ὅστις</span> (часто + <span lang=\"grc\">γε</span>)</td><td>изъяв.</td><td><span lang=\"grc\">οὐ</span></td><td>«раз уж он…, ты, который…»</td></tr><tr><td>причастие (+ <span lang=\"grc\">ἅτε</span>, <span lang=\"grc\">οἷα</span> / + <span lang=\"grc\">ὡς</span>)</td><td>согласованное или род. самостоятельный</td><td><span lang=\"grc\">οὐ</span></td><td><span lang=\"grc\">ἅτε</span>: «так как (действительно)» — причина от автора; <span lang=\"grc\">ὡς</span>: «под тем предлогом, что; считая, что» — чьё-то мнение</td></tr><tr><td><span lang=\"grc\">διὰ τό</span> + инфинитив</td><td>артикль + инфинитив (субъект в вин. п.)</td><td><span lang=\"grc\">μή</span></td><td>«из-за того, что…»</td></tr></table><p>Различие между «потому что» (<span lang=\"grc\">ὅτι</span>) и «так как» (<span lang=\"grc\">ἐπεί</span>, <span lang=\"grc\">ἐπειδή</span>) — тенденция, а не правило: <span lang=\"grc\">ὅτι</span> скорее называет решающую причину и чаще стоит после главного; <span lang=\"grc\">ἐπεί</span> / <span lang=\"grc\">ἐπειδή</span> скорее указывают на уже известное обстоятельство, и придаточное чаще предшествует главному. Наклонения при них одни и те же.</p>",
+    "ka": "<table><tr><th>საშუალება</th><th>ფორმა</th><th>უარყოფა</th><th>ელფერი / თარგმანი</th></tr><tr><td><span lang=\"grc\">ὅτι</span>, <span lang=\"grc\">διότι</span></td><td>თხრობ. (ნებისმიერი დრო)</td><td><span lang=\"grc\">οὐ</span></td><td>„რადგან“ — ნამდვილი მიზეზი, ხშირად ახალი ინფორმაცია</td></tr><tr><td><span lang=\"grc\">ἐπεί</span>, <span lang=\"grc\">ἐπειδή</span></td><td>თხრობ.; აგრეთვე დამოუკიდებელი წინადადების ნებისმიერი კონსტრუქცია</td><td><span lang=\"grc\">οὐ</span></td><td>„ვინაიდან, რაკი; ხომ“ — ხშირად ცნობილი, აშკარა მიზეზი</td></tr><tr><td><span lang=\"grc\">ὡς</span>; <span lang=\"grc\">ὅτε</span>, <span lang=\"grc\">ὁπότε</span></td><td>თხრობ.</td><td><span lang=\"grc\">οὐ</span></td><td>„რადგან“; „რაკი, რაკიღა“</td></tr><tr><td><span lang=\"grc\">ὅτι</span>, <span lang=\"grc\">ὡς</span> წარსული დროის შემდეგ</td><td>ოპტ. <span lang=\"grc\">ἄν-</span>ის გარეშე (ან შენარჩუნებული თხრობ.)</td><td><span lang=\"grc\">οὐ</span></td><td>მიზეზი სხვისი თვალსაზრისით: „რადგან (მათი თქმით)…“</td></tr><tr><td>მიმართებითი <span lang=\"grc\">ὅς</span>, <span lang=\"grc\">ὅστις</span> (ხშირად + <span lang=\"grc\">γε</span>)</td><td>თხრობ.</td><td><span lang=\"grc\">οὐ</span></td><td>„რაკი ის…, შენ, ვინც…“</td></tr><tr><td>მიმღეობა (+ <span lang=\"grc\">ἅτε</span>, <span lang=\"grc\">οἷα</span> / + <span lang=\"grc\">ὡς</span>)</td><td>შეთანხმებული ან დამოუკიდებელი ნათ.</td><td><span lang=\"grc\">οὐ</span></td><td><span lang=\"grc\">ἅτε</span>: „რადგან (მართლაც)“ — ავტორის მიზეზი; <span lang=\"grc\">ὡς</span>: „იმ საბაბით, რომ; ფიქრობდა რა, რომ“ — ვინმეს აზრი</td></tr><tr><td><span lang=\"grc\">διὰ τό</span> + ინფინიტივი</td><td>არტიკლი + ინფინიტივი (სუბიექტი ბრალდ.)</td><td><span lang=\"grc\">μή</span></td><td>„იმის გამო, რომ…“</td></tr></table><p>განსხვავება „რადგან“-სა (<span lang=\"grc\">ὅτι</span>) და „რაკი“-ს (<span lang=\"grc\">ἐπεί</span>, <span lang=\"grc\">ἐπειδή</span>) შორის ტენდენციაა და არა წესი: <span lang=\"grc\">ὅτι</span> უფრო გადამწყვეტ მიზეზს ასახელებს და ხშირად მთავარის შემდეგ დგას; <span lang=\"grc\">ἐπεί</span> / <span lang=\"grc\">ἐπειδή</span> უფრო უკვე ცნობილ გარემოებაზე მიუთითებს და წინადადება უფრო ხშირად მთავარს უსწრებს. კილოები ორივესთან ერთნაირია.</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "Comparison with related constructions",
+    "ru": "Сравнение со сходными конструкциями",
+    "ka": "შედარება მონათესავე კონსტრუქციებთან"
+   },
+   "html": {
+    "en": "<ul><li><b>Temporal clauses (‘when’, ‘while’, ‘until’, ‘before’)</b>: <span lang=\"grc\">ἐπεί</span>, <span lang=\"grc\">ἐπειδή</span>, <span lang=\"grc\">ὅτε</span>, <span lang=\"grc\">ὁπότε</span>, <span lang=\"grc\">ὡς</span> are also ‘when’. A past event in the aorist (<span lang=\"grc\">ἐπεὶ ἀφίκοντο</span> ‘when they had arrived’) is usually temporal; a present or perfect fact (<span lang=\"grc\">ἐπειδὴ ἐκεῖνος τετελεύτηκεν</span> ‘since he is dead’) usually causal. Often both senses are present — translate as the context suggests.</li><li><b><span lang=\"grc\">ὅτι</span> ‘that’</b> after verbs of saying, knowing, perceiving is not causal: see <b>Indirect discourse and the oblique optative</b>. The optative in a causal clause after a past verb is the same oblique optative.</li><li><b><span lang=\"grc\">εἰ</span> after verbs of wondering</b> (<span lang=\"grc\">θαυμάζω εἰ</span>…) — a conditional form used where a causal clause might be expected (Goodwin § 228); see <b>Conditional sentences</b>. With <span lang=\"grc\">ὅτι</span> the fact is stated, with <span lang=\"grc\">εἰ</span> it is put more cautiously.</li><li><b>Participles</b>: the causal participle with <span lang=\"grc\">ἅτε</span> or <span lang=\"grc\">ὡς</span> — see <b>The circumstantial participle (participium coniunctum)</b>; in the genitive absolute — see <b>Genitive absolute</b>; <b><span lang=\"grc\">διὰ τό</span> + infinitive</b> — see <b>The articular infinitive</b>.</li><li><b>Purpose and result</b>: <span lang=\"grc\">ὡς</span> ‘because’ ≠ <span lang=\"grc\">ὡς</span> ‘in order that’ (with subjunctive / optative; see <b>Expressing purpose</b>); a relative clause after <span lang=\"grc\">οὕτως</span>, <span lang=\"grc\">τοιοῦτος</span> (<span lang=\"grc\">τίς οὕτως εὐήθης ἐστίν</span>, <span lang=\"grc\">ὅστις</span>… ‘who is so foolish as to…’) expresses result, not cause (see <b>Result clauses: <span lang=\"grc\">ὥστε</span> with infinitive and indicative</b>).</li></ul>",
+    "ru": "<ul><li><b>Придаточные времени («когда», «пока», «пока не», «прежде чем»)</b>: <span lang=\"grc\">ἐπεί</span>, <span lang=\"grc\">ἐπειδή</span>, <span lang=\"grc\">ὅτε</span>, <span lang=\"grc\">ὁπότε</span>, <span lang=\"grc\">ὡς</span> значат и «когда». Событие прошлого в аористе (<span lang=\"grc\">ἐπεὶ ἀφίκοντο</span> «когда они пришли») обычно временное; факт настоящего или перфект (<span lang=\"grc\">ἐπειδὴ ἐκεῖνος τετελεύτηκεν</span> «поскольку он умер») обычно причинный. Часто присутствуют оба оттенка — переводите по контексту.</li><li><b><span lang=\"grc\">ὅτι</span> «что»</b> после глаголов речи, знания, восприятия — не причинное: см. <b>Косвенная речь и косвенный оптатив</b>. Оптатив в причинном придаточном после прошедшего времени — тот же косвенный оптатив.</li><li><b><span lang=\"grc\">εἰ</span> после глаголов удивления</b> (<span lang=\"grc\">θαυμάζω εἰ</span>…) — условная форма там, где ожидалось бы причинное придаточное (Goodwin § 228); см. <b>Условные предложения</b>. С <span lang=\"grc\">ὅτι</span> факт утверждается, с <span lang=\"grc\">εἰ</span> — подаётся осторожнее.</li><li><b>Причастия</b>: причинное причастие с <span lang=\"grc\">ἅτε</span> или <span lang=\"grc\">ὡς</span> — см. <b>Обстоятельственное причастие (participium coniunctum)</b>; в родительном самостоятельном — см. <b>Родительный самостоятельный</b>; <b><span lang=\"grc\">διὰ τό</span> + инфинитив</b> — см. <b>Инфинитив с артиклем</b>.</li><li><b>Цель и следствие</b>: <span lang=\"grc\">ὡς</span> «так как» ≠ <span lang=\"grc\">ὡς</span> «чтобы» (с конъюнктивом / оптативом; см. <b>Выражение цели</b>); относительное придаточное после <span lang=\"grc\">οὕτως</span>, <span lang=\"grc\">τοιοῦτος</span> (<span lang=\"grc\">τίς οὕτως εὐήθης ἐστίν</span>, <span lang=\"grc\">ὅστις</span>… «кто настолько глуп, чтобы…») выражает следствие, а не причину (см. <b>Придаточные следствия: <span lang=\"grc\">ὥστε</span> с инфинитивом и изъявительным</b>).</li></ul>",
+    "ka": "<ul><li><b>დროის დამოკიდებული წინადადებები („როცა“, „სანამ“, „სანამ … არ“, „ვიდრე“)</b>: <span lang=\"grc\">ἐπεί</span>, <span lang=\"grc\">ἐπειδή</span>, <span lang=\"grc\">ὅτε</span>, <span lang=\"grc\">ὁπότε</span>, <span lang=\"grc\">ὡς</span> „როცა“-საც ნიშნავს. წარსულის მოვლენა აორისტში (<span lang=\"grc\">ἐπεὶ ἀφίκοντο</span> „როცა მივიდნენ“) ჩვეულებრივ დროისაა; აწმყოს ფაქტი ან პერფექტი (<span lang=\"grc\">ἐπειδὴ ἐκεῖνος τετελεύτηκεν</span> „რაკი ის გარდაიცვალა“) ჩვეულებრივ მიზეზისა. ხშირად ორივე ელფერია — თარგმნეთ კონტექსტის მიხედვით.</li><li><b><span lang=\"grc\">ὅτι</span> „რომ“</b> თქმის, ცოდნის, აღქმის ზმნების შემდეგ მიზეზისა არ არის: იხ. <b>ირიბი ნათქვამი და ირიბი ოპტატივი</b>. ოპტატივი მიზეზის წინადადებაში წარსული დროის შემდეგ იგივე ირიბი ოპტატივია.</li><li><b><span lang=\"grc\">εἰ</span> გაკვირვების ზმნების შემდეგ</b> (<span lang=\"grc\">θαυμάζω εἰ</span>…) — პირობითი ფორმა იქ, სადაც მიზეზის წინადადებას მოველოდით (Goodwin § 228); იხ. <b>პირობითი წინადადებები</b>. <span lang=\"grc\">ὅτι-</span>თ ფაქტი მტკიცდება, <span lang=\"grc\">εἰ-</span>თი — უფრო ფრთხილად არის მოწოდებული.</li><li><b>მიმღეობები</b>: მიზეზის მიმღეობა <span lang=\"grc\">ἅτε-</span>თი ან <span lang=\"grc\">ὡς-</span>ით — იხ. <b>გარემოებითი მიმღეობა (participium coniunctum)</b>; დამოუკიდებელ ნათესაობითში — იხ. <b>დამოუკიდებელი ნათესაობითი</b>; <b><span lang=\"grc\">διὰ τό</span> + ინფინიტივი</b> — იხ. <b>არტიკლიანი ინფინიტივი</b>.</li><li><b>მიზანი და შედეგი</b>: <span lang=\"grc\">ὡς</span> „რადგან“ ≠ <span lang=\"grc\">ὡς</span> „რათა“ (კონიუნქტივით / ოპტატივით; იხ. <b>მიზნის გამოხატვა</b>); მიმართებითი წინადადება <span lang=\"grc\">οὕτως</span>, <span lang=\"grc\">τοιοῦτος-</span>ის შემდეგ (<span lang=\"grc\">τίς οὕτως εὐήθης ἐστίν</span>, <span lang=\"grc\">ὅστις</span>… „ვინ არის ისეთი სულელი, რომ…“) შედეგს გამოხატავს და არა მიზეზს (იხ. <b>შედეგის დამოკიდებული წინადადებები: <span lang=\"grc\">ὥστε</span> ინფინიტივით და თხრობითით</b>).</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "Exceptions and common pitfalls",
+    "ru": "Исключения и типичные ошибки",
+    "ka": "გამონაკლისები და ხშირი შეცდომები"
+   },
+   "html": {
+    "en": "<ul><li><b>The optative here is not potential</b>: it has no <span lang=\"grc\">ἄν</span> and is not translated ‘would’. It marks the reason as reported (<span lang=\"grc\">ἐκάκιζον ὅτι … οὐκ ἐπεξάγοι</span> ‘they abused him because — as they said — he would not lead them out’). After a past verb the indicative may also be kept (<span lang=\"grc\">ᾐτιᾶτο ὅτι οὐχ ὑπέμενεν</span>); the choice is the writer’s. Grammars describe the same fact differently: Goodwin speaks of the ‘principle of indirect discourse’ (§ 250, Note), Yanzina of optativus obliquus (lesson 25, p. 181).</li><li><b><span lang=\"grc\">ὅτι</span>: ‘because’ or ‘that’?</b> After <span lang=\"grc\">θαυμάζω</span>, <span lang=\"grc\">χαλεπαίνω</span>, <span lang=\"grc\">αἰτιῶμαι</span>, <span lang=\"grc\">χάριν ἔχω</span> both translations are possible (‘angry that / because’); after <span lang=\"grc\">λέγω</span>, <span lang=\"grc\">οἶδα</span>, <span lang=\"grc\">ἀκούω</span> it is ‘that’. Even <span lang=\"grc\">διότι</span> sometimes means ‘that’ in classical prose (<span lang=\"grc\">πυνθάνομαι διότι</span>… ‘I learn that…’, Dem. 18.167). Do not confuse <span lang=\"grc\">ὅτι</span> with <span lang=\"grc\">ὅ τι</span> ‘whatever’.</li><li><b><span lang=\"grc\">ἐπεί</span> ‘for’</b> may be followed by an imperative, a question or an unreal condition (‘for otherwise…’); translate ‘for’, not ‘since’, and do not expect the main clause to follow.</li><li><b>Negative</b>: <span lang=\"grc\">οὐ</span> in causal clauses and causal relatives (a fact); <span lang=\"grc\">μή</span> with <span lang=\"grc\">διὰ τό</span> + infinitive (<span lang=\"grc\">διὰ τὸ μὴ εἰδέναι</span>) and in relatives that are general or conditional rather than causal.</li><li><b>A relative clause is causal only by context</b>: the same <span lang=\"grc\">ὅς</span> may be purely descriptive. <span lang=\"grc\">γε</span>, or a judgement in the main clause (<span lang=\"grc\">θαυμαστὸν ποιεῖς</span>, <span lang=\"grc\">ἄτοπα λέγεις</span>), shows the causal sense. See also <b>Relative clauses: <span lang=\"grc\">ὅς</span>, <span lang=\"grc\">ὅστις</span>, <span lang=\"grc\">οἷος</span>, <span lang=\"grc\">ὅσος</span></b>.</li><li>Don’t confuse <span lang=\"grc\">ἅτε</span> (+ participle, ‘inasmuch as’) with <span lang=\"grc\">ἅτε</span> as plain relative, nor causal <span lang=\"grc\">ὡς</span> + participle (‘on the ground that’, the subject’s view) with <span lang=\"grc\">ὡς</span> + future participle (purpose).</li></ul>",
+    "ru": "<ul><li><b>Оптатив здесь не потенциальный</b>: у него нет <span lang=\"grc\">ἄν</span>, и он не переводится «бы». Он показывает, что причина приводится с чужих слов (<span lang=\"grc\">ἐκάκιζον ὅτι … οὐκ ἐπεξάγοι</span> «бранили его за то, что он, мол, не выводит их»). После прошедшего времени может сохраняться и изъявительное (<span lang=\"grc\">ᾐτιᾶτο ὅτι οὐχ ὑπέμενεν</span>); выбор за автором. Грамматики описывают это по-разному: Гудвин говорит о «принципе косвенной речи» (§ 250, прим.), Янзина — об optativus obliquus (урок 25, с. 181).</li><li><b><span lang=\"grc\">ὅτι</span>: «потому что» или «что»?</b> После <span lang=\"grc\">θαυμάζω</span>, <span lang=\"grc\">χαλεπαίνω</span>, <span lang=\"grc\">αἰτιῶμαι</span>, <span lang=\"grc\">χάριν ἔχω</span> возможны оба перевода («сердится, что / за то, что»); после <span lang=\"grc\">λέγω</span>, <span lang=\"grc\">οἶδα</span>, <span lang=\"grc\">ἀκούω</span> — «что». Даже <span lang=\"grc\">διότι</span> в классической прозе иногда значит «что» (<span lang=\"grc\">πυνθάνομαι διότι</span>… «узнаю, что…», Dem. 18.167). Не путайте <span lang=\"grc\">ὅτι</span> с <span lang=\"grc\">ὅ τι</span> «что бы ни».</li><li><b><span lang=\"grc\">ἐπεί</span> «ведь, ибо»</b> может вводить императив, вопрос или ирреальное условие («ведь иначе…»); переводите «ведь, ибо», а не «так как», и не ждите после него главного предложения.</li><li><b>Отрицание</b>: <span lang=\"grc\">οὐ</span> в причинных и причинно-относительных придаточных (факт); <span lang=\"grc\">μή</span> при <span lang=\"grc\">διὰ τό</span> + инфинитив (<span lang=\"grc\">διὰ τὸ μὴ εἰδέναι</span>) и в относительных придаточных с обобщающим или условным, а не причинным смыслом.</li><li><b>Относительное придаточное причинно только по контексту</b>: то же <span lang=\"grc\">ὅς</span> может быть просто описательным. На причинный смысл указывают <span lang=\"grc\">γε</span> или оценка в главном (<span lang=\"grc\">θαυμαστὸν ποιεῖς</span>, <span lang=\"grc\">ἄτοπα λέγεις</span>). См. также <b>Относительные (определительные) придаточные: <span lang=\"grc\">ὅς</span>, <span lang=\"grc\">ὅστις</span>, <span lang=\"grc\">οἷος</span>, <span lang=\"grc\">ὅσος</span></b>.</li><li>Не путайте причинное <span lang=\"grc\">ὡς</span> + причастие («под тем предлогом, что» — мнение субъекта) с <span lang=\"grc\">ὡς</span> + причастие будущего (цель).</li></ul>",
+    "ka": "<ul><li><b>ოპტატივი აქ პოტენციური არ არის</b>: მას <span lang=\"grc\">ἄν</span> არ ახლავს და „-დი“ ფორმით (ხოლმეობითით, „ვიზამდი“) არ ითარგმნება. ის გვიჩვენებს, რომ მიზეზი სხვისი სიტყვებით არის მოტანილი (<span lang=\"grc\">ἐκάκιζον ὅτι … οὐκ ἐπεξάγοι</span> „ლანძღავდნენ, ბრძოლაში არ გაგვიყვანაო“). წარსული დროის შემდეგ თხრობითიც შეიძლება შენარჩუნდეს (<span lang=\"grc\">ᾐτιᾶτο ὅτι οὐχ ὑπέμενεν</span>); არჩევანი ავტორისაა. გრამატიკები ამას სხვადასხვაგვარად აღწერენ: გუდვინი „ირიბი ნათქვამის პრინციპზე“ ლაპარაკობს (§ 250, შენ.), იანზინა — optativus obliquus-ზე (გაკვ. 25, გვ. 181).</li><li><b><span lang=\"grc\">ὅτι</span>: „რადგან“ თუ „რომ“?</b> <span lang=\"grc\">θαυμάζω</span>, <span lang=\"grc\">χαλεπαίνω</span>, <span lang=\"grc\">αἰτιῶμαι</span>, <span lang=\"grc\">χάριν ἔχω-</span>ს შემდეგ ორივე თარგმანი შესაძლებელია („ბრაზობს, რომ / იმის გამო, რომ“); <span lang=\"grc\">λέγω</span>, <span lang=\"grc\">οἶδα</span>, <span lang=\"grc\">ἀκούω-</span>ს შემდეგ — „რომ“. <span lang=\"grc\">διότι-</span>ც კი კლასიკურ პროზაში ზოგჯერ „რომ“-ს ნიშნავს (<span lang=\"grc\">πυνθάνομαι διότι</span>… „ვიგებ, რომ…“, Dem. 18.167). ნუ აურევთ <span lang=\"grc\">ὅτι-</span>ს და <span lang=\"grc\">ὅ τι</span> „რაც არ უნდა“.</li><li><b><span lang=\"grc\">ἐπεί</span> „რადგან, ხომ“</b> შეიძლება იმპერატივს, კითხვას ან ირეალურ პირობას შემოიტანდეს („თორემ…“); თარგმნეთ „რადგან, ხომ“ და ნუ მოელით მის შემდეგ მთავარ წინადადებას.</li><li><b>უარყოფა</b>: <span lang=\"grc\">οὐ</span> მიზეზის და მიზეზის მიმართებით წინადადებებში (ფაქტი); <span lang=\"grc\">μή</span> — <span lang=\"grc\">διὰ τό</span> + ინფინიტივთან (<span lang=\"grc\">διὰ τὸ μὴ εἰδέναι</span>) და მიმართებით წინადადებებში, რომლებსაც განზოგადებული ან პირობითი და არა მიზეზის აზრი აქვს.</li><li><b>მიმართებითი წინადადება მიზეზისაა მხოლოდ კონტექსტით</b>: იგივე <span lang=\"grc\">ὅς</span> შეიძლება უბრალოდ აღწერითი იყოს. მიზეზის აზრზე მიუთითებს <span lang=\"grc\">γε</span> ან შეფასება მთავარში (<span lang=\"grc\">θαυμαστὸν ποιεῖς</span>, <span lang=\"grc\">ἄτοπα λέγεις</span>). იხ. აგრეთვე <b>მიმართებითი დამოკიდებული წინადადებები: <span lang=\"grc\">ὅς</span>, <span lang=\"grc\">ὅστις</span>, <span lang=\"grc\">οἷος</span>, <span lang=\"grc\">ὅσος</span></b>.</li><li>ნუ აურევთ მიზეზის <span lang=\"grc\">ὡς</span> + მიმღეობას („იმ საბაბით, რომ“ — სუბიექტის აზრი) და <span lang=\"grc\">ὡς</span> + მყოფადის მიმღეობას (მიზანი).</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "See also",
+    "ru": "См. также",
+    "ka": "იხ. აგრეთვე"
+   },
+   "html": {
+    "en": "<ul><li>Goodwin, Greek Grammar (1879), § 250 with Note (pp. 288–289: causal sentences, indicative, negative <span lang=\"grc\">οὐ</span>; optative after past tenses); § 238 (p. 279: causal relative sentences); § 228 with Note (p. 274: <span lang=\"grc\">εἰ</span> after verbs of wondering; <span lang=\"grc\">ὅτι</span>); § 248 (pp. 287–288: principle of indirect discourse in dependent clauses); § 262, 1 (p. 295: <span lang=\"grc\">διὰ τό</span> + infinitive); § 277, 2 and Note 2 (pp. 300–301: causal participle; <span lang=\"grc\">ὡς</span>, <span lang=\"grc\">ἅτε</span>, <span lang=\"grc\">οἷα</span>).</li><li>Smyth, Greek Grammar §§ 2240–2248 (causal clauses); § 2245 (other ways of expressing cause); § 2555 (causal relative clauses).</li><li>Yanzina, Textbook of Ancient Greek (in Russian), lesson 25, § 4, p. 181 (table of adverbial clauses: causal clauses, optativus obliquus; note 16: other means of expressing cause), p. 183 (examples); lesson 29, p. 223 (relative clauses with causal sense).</li><li>Ancient Greek. Beginner’s course (in Russian) II, p. 139 (<span lang=\"grc\">ἐπειδή</span> temporal and causal); III, p. 54 (causal conjunctions).</li></ul>",
+    "ru": "<ul><li>Goodwin, Greek Grammar (1879), § 250 и прим. (с. 288–289: причинные предложения, изъявительное, отрицание <span lang=\"grc\">οὐ</span>; оптатив после прошедших времён); § 238 (с. 279: причинные относительные предложения); § 228 и прим. (с. 274: <span lang=\"grc\">εἰ</span> после глаголов удивления; <span lang=\"grc\">ὅτι</span>); § 248 (с. 287–288: принцип косвенной речи в зависимых предложениях); § 262, 1 (с. 295: <span lang=\"grc\">διὰ τό</span> + инфинитив); § 277, 2 и прим. 2 (с. 300–301: причинное причастие; <span lang=\"grc\">ὡς</span>, <span lang=\"grc\">ἅτε</span>, <span lang=\"grc\">οἷα</span>).</li><li>Smyth, Greek Grammar §§ 2240–2248 (придаточные причины); § 2245 (другие способы выражения причины); § 2555 (причинные относительные придаточные).</li><li>Янзина, Учебник, урок 25, § 4, с. 181 (таблица обстоятельственных придаточных: придаточные причины, optativus obliquus; сн. 16: другие способы выражения причины), с. 183 (примеры); урок 29, с. 223 (относительные придаточные с причинным оттенком).</li><li>Древнегреческий язык. Начальный курс, ч. II, с. 139 (<span lang=\"grc\">ἐπειδή</span> временное и причинное); ч. III, с. 54 (причинные союзы).</li></ul>",
+    "ka": "<ul><li>Goodwin, Greek Grammar (1879), § 250, შენ. (გვ. 288–289: მიზეზის წინადადებები, თხრობითი, უარყოფა <span lang=\"grc\">οὐ</span>; ოპტატივი წარსული დროების შემდეგ); § 238 (გვ. 279: მიზეზის მიმართებითი წინადადებები); § 228, შენ. (გვ. 274: <span lang=\"grc\">εἰ</span> გაკვირვების ზმნების შემდეგ; <span lang=\"grc\">ὅτι</span>); § 248 (გვ. 287–288: ირიბი ნათქვამის პრინციპი დამოკიდებულ წინადადებებში); § 262, 1 (გვ. 295: <span lang=\"grc\">διὰ τό</span> + ინფინიტივი); § 277, 2, შენ. 2 (გვ. 300–301: მიზეზის მიმღეობა; <span lang=\"grc\">ὡς</span>, <span lang=\"grc\">ἅτε</span>, <span lang=\"grc\">οἷα</span>).</li><li>Smyth, Greek Grammar §§ 2240–2248 (მიზეზის წინადადებები); § 2245 (მიზეზის გამოხატვის სხვა საშუალებები); § 2555 (მიზეზის მიმართებითი წინადადებები).</li><li>იანზინა, ძველი ბერძნულის სახელმძღვანელო (რუს.), გაკვ. 25, § 4, გვ. 181 (გარემოებითი წინადადებების ცხრილი: მიზეზის წინადადებები, optativus obliquus; შენ. 16: მიზეზის გამოხატვის სხვა საშუალებები), გვ. 183 (მაგალითები); გაკვ. 29, გვ. 223 (მიმართებითი წინადადებები მიზეზის ელფერით).</li><li>„ძველი ბერძნული. დამწყებთა კურსი“ (რუს.) II, გვ. 139 (<span lang=\"grc\">ἐπειδή</span> დროისა და მიზეზის); III, გვ. 54 (მიზეზის კავშირები).</li></ul>"
+   }
+  }
+ ],
+ "examples": [
+  {
+   "g": "… ὁ Ξενοφῶν ἐλθὼν πρὸς τὸν Χειρίσοφον ᾐτιᾶτο αὐτὸν [ὅτι οὐχ ὑπέμενεν, ἀλλ’ ἠναγκάζοντο φεύγοντες ἅμα μάχεσθαι].",
+   "ref": "Xen. Anab. 4.1.19",
+   "anchor": "anabasis-4-1",
+   "rel": {
+    "en": "ὅτι + indicative after a verb of blaming (reason stated as fact)",
+    "ru": "ὅτι + изъяв. после глагола порицания (причина как факт)",
+    "ka": "ὅτι + თხრობ. ძრახვის ზმნის შემდეგ (მიზეზი როგორც ფაქტი)"
+   },
+   "parts": [
+    [
+     "ᾐτιᾶτο",
+     {
+      "en": "impf. of αἰτιάομαι ‘blame’ — a verb of blaming: the reason follows in a ὅτι-clause",
+      "ru": "имперф. от αἰτιάομαι «обвинять, упрекать» — глагол порицания: причина — в придаточном с ὅτι",
+      "ka": "αἰτιάομαι „დადანაშაულება, საყვედური“-ს იმპერფ. — ძრახვის ზმნა: მიზეზი ὅτι-იან წინადადებაშია"
+     },
+     "pred"
+    ],
+    [
+     "ὅτι",
+     {
+      "en": "conj. ‘because, (for the fact) that’",
+      "ru": "союз «за то, что; потому что»",
+      "ka": "კავშ. „იმის გამო, რომ; რადგან“"
+     },
+     "conj"
+    ],
+    [
+     "οὐχ",
+     {
+      "en": "negative οὐ (οὐχ before a rough breathing) — a fact",
+      "ru": "отрицание οὐ (οὐχ перед густым придыханием) — факт",
+      "ka": "უარყოფა οὐ (οὐχ ძლიერი მისუნთქვის წინ) — ფაქტი"
+     },
+     "conj"
+    ],
+    [
+     "ὑπέμενεν",
+     {
+      "en": "impf. ind. act. 3 sg. of ὑπομένω ‘wait’ — indicative kept after the past ᾐτιᾶτο: Xenophon presents the reason as a fact",
+      "ru": "имперф. изъяв. действ. 3 ед. от ὑπομένω «ждать» — изъявительное сохранено после прошедшего ᾐτιᾶτο: автор подаёт причину как факт",
+      "ka": "ὑπομένω „დალოდება“-ს იმპერფ. თხრობ. მოქმ. გვ. მხ. 3 პ. — თხრობითი შენარჩუნებულია წარსული ᾐτιᾶτο-ს შემდეგ: ავტორი მიზეზს ფაქტად წარმოადგენს"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘Xenophon, having come to Cheirisophus, blamed him because he was not waiting, but they were forced to fight while fleeing’",
+    "ru": "«Ксенофонт, придя к Хирисофу, упрекал его, что тот не ждал, а им приходилось, отступая, одновременно сражаться»",
+    "ka": "„ქსენოფონტი ქირისოფოსთან მივიდა და ადანაშაულებდა, რომ არ ელოდა, მათ კი უხდებოდათ, უკან დახევისას ებრძოლათ“"
+   },
+   "tr": {
+    "en": "… Xenophon went to Cheirisophus and reproached him for not waiting, so that they had been forced to fight and retreat at the same time.",
+    "ru": "…Ксенофонт, придя к Хирисофу, стал упрекать его за то, что тот не подождал и им пришлось одновременно отступать и сражаться.",
+    "ka": "…ქსენოფონტი ქირისოფოსთან მივიდა და უსაყვედურა, რომ არ დაელოდა და ისინი იძულებულნი გახდნენ ერთდროულად უკან დაეხიათ და ებრძოლათ."
+   },
+   "r": [
+    "art",
+    "subj",
+    "ipred",
+    "conj",
+    "art",
+    "adv",
+    "pred",
+    "obj",
+    "conj",
+    "conj",
+    "pred",
+    "conj",
+    "pred",
+    "ipred",
+    "adv",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ἀλλὰ διὰ τοῦτο καὶ μᾶλλον ἐπαινεῖν ἔχω τὴν πόλιν, [ὅτι τοιούτων ἀνταγωνιστῶν τυχοῦσα τοσοῦτον αὐτῶν διήνεγκεν].",
+   "ref": "Isoc. 4.73",
+   "anchor": null,
+   "rel": {
+    "en": "ὅτι + aorist indicative, announced by διὰ τοῦτο",
+    "ru": "ὅτι + изъяв. аориста, подготовлено словами διὰ τοῦτο",
+    "ka": "ὅτι + აორ. თხრობ., διὰ τοῦτο-თი მომზადებული"
+   },
+   "parts": [
+    [
+     "διὰ τοῦτο",
+     {
+      "en": "‘for this reason’ — correlative in the main clause, explained by the ὅτι-clause",
+      "ru": "«поэтому, по этой причине» — соотносительное слово в главном, раскрываемое придаточным с ὅτι",
+      "ka": "„ამიტომ, ამის გამო“ — კორელატი მთავარში, რომელსაც ὅτι-იანი წინადადება ხსნის"
+     },
+     "adv"
+    ],
+    [
+     "ὅτι",
+     {
+      "en": "conj. ‘because, (namely) that’",
+      "ru": "союз «потому что, (а именно) что»",
+      "ka": "კავშ. „რადგან, (სახელდობრ) რომ“"
+     },
+     "conj"
+    ],
+    [
+     "διήνεγκεν",
+     {
+      "en": "aor. ind. act. 3 sg. of διαφέρω ‘surpass’ (+ gen. αὐτῶν) — subject: the city (τὴν πόλιν of the main clause); τυχοῦσα agrees with it",
+      "ru": "аор. изъяв. действ. 3 ед. от διαφέρω «превосходить» (+ род. αὐτῶν) — подлежащее: город (τὴν πόλιν главного); τυχοῦσα согласовано с ним",
+      "ka": "διαφέρω „აჯობება“ (+ ნათ. αὐτῶν)-ს აორ. თხრობ. მოქმ. გვ. მხ. 3 პ. — ქვემდებარე: ქალაქი (მთავარის τὴν πόλιν); τυχοῦσα მას ეთანხმება"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘but for this very reason I can praise the city even more, that having met with such rivals it surpassed them by so much’",
+    "ru": "«но именно поэтому я могу ещё больше хвалить город, что, встретив таких соперников, он настолько их превзошёл»",
+    "ka": "„მაგრამ სწორედ ამიტომ შემიძლია კიდევ უფრო შევაქო ქალაქი, რომ ასეთ მეტოქეებს შეხვდა და მათ ასე აჯობა“"
+   },
+   "tr": {
+    "en": "But that is exactly why I can praise our city all the more: having met such rivals, it surpassed them by so much.",
+    "ru": "Но именно поэтому я могу ещё больше хвалить наш город — ведь, встретив таких соперников, он настолько их превзошёл.",
+    "ka": "მაგრამ სწორედ ამიტომ შემიძლია კიდევ უფრო მეტად შევაქო ჩვენი ქალაქი: ასეთ მეტოქეებს შეხვდა და მაინც ასე ძალიან აჯობა მათ."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "adv",
+    "conj",
+    "adv",
+    "ipred",
+    "pred",
+    "art",
+    "obj",
+    "conj",
+    "attr",
+    "iobj",
+    "ipred",
+    "adv",
+    "iobj",
+    "pred"
+   ]
+  },
+  {
+   "g": "οὐ πολλοῦ δέω χάριν ἔχειν, ὦ βουλή, τῷ κατηγόρῳ, [ὅτι μοι παρεσκεύασε τὸν ἀγῶνα τουτονί].",
+   "ref": "Lys. 24.1",
+   "anchor": null,
+   "rel": {
+    "en": "ὅτι + aorist indicative after an expression of feeling (‘grateful because’)",
+    "ru": "ὅτι + изъяв. аориста после выражения чувства («благодарен за то, что»)",
+    "ka": "ὅτι + აორ. თხრობ. გრძნობის გამოხატვის შემდეგ („მადლობელი ვარ, რომ“)"
+   },
+   "parts": [
+    [
+     "χάριν ἔχειν",
+     {
+      "en": "‘to be grateful’ (+ dat. τῷ κατηγόρῳ) — expressions of feeling take a causal ὅτι-clause",
+      "ru": "«быть благодарным» (+ дат. τῷ κατηγόρῳ) — выражения чувства присоединяют причинное придаточное с ὅτι",
+      "ka": "„მადლიერება“ (+ მიც. τῷ κατηγόρῳ) — გრძნობის გამოთქმებს მიზეზის ὅτι-იანი წინადადება ერთვის"
+     },
+     "obj"
+    ],
+    [
+     "ὅτι",
+     {
+      "en": "conj. ‘because, for (having)…’",
+      "ru": "союз «за то, что»",
+      "ka": "კავშ. „იმისთვის, რომ“"
+     },
+     "conj"
+    ],
+    [
+     "παρεσκεύασε",
+     {
+      "en": "aor. ind. act. 3 sg. of παρασκευάζω ‘provide, arrange’ — subject: the accuser",
+      "ru": "аор. изъяв. действ. 3 ед. от παρασκευάζω «устраивать, доставлять» — подлежащее: обвинитель",
+      "ka": "παρασκευάζω „მოწყობა“-ს აორ. თხრობ. მოქმ. გვ. მხ. 3 პ. — ქვემდებარე: ბრალმდებელი"
+     },
+     "pred"
+    ],
+    [
+     "τὸν ἀγῶνα",
+     {
+      "en": "acc. sg. m. ‘the trial’ — object",
+      "ru": "вин. ед. м. «процесс, тяжба» — дополнение",
+      "ka": "ბრალდ. მხ. მამრ. „პროცესი“ — დამატება"
+     },
+     "obj"
+    ]
+   ],
+   "lit": {
+    "en": "‘I am not far from being grateful, Council, to the accuser, because he has arranged this trial for me’",
+    "ru": "«я недалёк от того, чтобы быть благодарным, Совет, обвинителю за то, что он устроил мне этот процесс»",
+    "ka": "„საბჭოვ, ლამის მადლიერი ვარ ბრალმდებლისა, რომ ეს პროცესი მომიწყო“"
+   },
+   "tr": {
+    "en": "Members of the Council, I am almost grateful to my accuser for having brought this case against me.",
+    "ru": "Я, члены Совета, едва ли не благодарен обвинителю за то, что он устроил мне этот процесс.",
+    "ka": "საბჭოს წევრებო, ლამის მადლობელიც კი ვარ ბრალმდებლისა, რომ ეს პროცესი მომიწყო."
+   },
+   "r": [
+    "conj",
+    "adv",
+    "pred",
+    "obj",
+    "ipred",
+    "conj",
+    "-",
+    "art",
+    "iobj",
+    "conj",
+    "iobj",
+    "pred",
+    "art",
+    "obj",
+    "attr"
+   ]
+  },
+  {
+   "g": "Ἀγόρατος δὲ ἀφείθη, [διότι ἐδόκει ἐκείνοις τὰ ἥδιστα πεποιηκέναι].",
+   "ref": "Lys. 13.54",
+   "anchor": null,
+   "rel": {
+    "en": "διότι + imperfect indicative ‘because’",
+    "ru": "διότι + имперфект изъяв. «потому что»",
+    "ka": "διότι + იმპერფ. თხრობ. „რადგან“"
+   },
+   "parts": [
+    [
+     "διότι",
+     {
+      "en": "conj. ‘because’ (from διὰ τοῦτο ὅτι)",
+      "ru": "союз «потому что» (из διὰ τοῦτο ὅτι)",
+      "ka": "კავშ. „რადგან“ (διὰ τοῦτο ὅτι-დან)"
+     },
+     "conj"
+    ],
+    [
+     "ἐδόκει",
+     {
+      "en": "impf. ind. act. 3 sg. of δοκέω ‘seem’ (personal: subject Agoratus) + inf.",
+      "ru": "имперф. изъяв. действ. 3 ед. от δοκέω «казаться» (личная конструкция: подлежащее — Агорат) + инф.",
+      "ka": "δοκέω „მოჩვენება“-ს იმპერფ. თხრობ. მოქმ. გვ. მხ. 3 პ. (პირიანი კონსტრუქცია: ქვემდებარე — აგორატოსი) + ინფ."
+     },
+     "pred"
+    ],
+    [
+     "πεποιηκέναι",
+     {
+      "en": "perf. inf. act. of ποιέω — ‘to have done’; with τὰ ἥδιστα ‘the most pleasing things’",
+      "ru": "инф. перф. действ. от ποιέω «сделать» — с τὰ ἥδιστα «самое приятное»",
+      "ka": "ποιέω-ს პერფ. ინფ. მოქმ. გვ. „გაკეთებული ჰქონდეს“ — τὰ ἥδιστα „ყველაზე სასიამოვნო“-სთან ერთად"
+     },
+     "ipred"
+    ],
+    [
+     "ἐκείνοις",
+     {
+      "en": "dat. pl. m. ‘to them’ — the Thirty",
+      "ru": "дат. мн. м. «им» — Тридцати",
+      "ka": "მიც. მრ. მამრ. „მათ“ — ოცდაათს"
+     },
+     "iobj"
+    ]
+   ],
+   "lit": {
+    "en": "‘Agoratus was released, because he seemed to them to have done the most pleasing things’",
+    "ru": "«Агорат же был отпущен, потому что казался им сделавшим самое приятное»",
+    "ka": "„აგორატოსი კი გაათავისუფლეს, რადგან მათ ეჩვენებოდათ, რომ მას ყველაზე სასიამოვნო საქმე ჰქონდა გაკეთებული“"
+   },
+   "tr": {
+    "en": "Agoratus, however, was released, because in the eyes of the Thirty he had done them the greatest service.",
+    "ru": "А Агората отпустили, потому что, по мнению Тридцати, он оказал им самую приятную услугу.",
+    "ka": "აგორატოსი კი გაათავისუფლეს, რადგან ოცდაათის აზრით მან მათ ყველაზე სასიამოვნო სამსახური გაუწია."
+   },
+   "r": [
+    "subj",
+    "conj",
+    "pred",
+    "conj",
+    "pred",
+    "iobj",
+    "art",
+    "obj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "τίθημι γάρ σε ὁμολογοῦντα, [ἐπειδὴ οὐκ ἀποκρίνῃ].",
+   "ref": "Pl. Apol. 27c",
+   "anchor": "apology-27",
+   "rel": {
+    "en": "ἐπειδή + present indicative ‘since’ (obvious reason)",
+    "ru": "ἐπειδή + изъяв. наст. вр. «раз, поскольку» (очевидная причина)",
+    "ka": "ἐπειδή + აწმ. თხრობ. „რაკი, ვინაიდან“ (აშკარა მიზეზი)"
+   },
+   "parts": [
+    [
+     "ἐπειδὴ",
+     {
+      "en": "conj. ‘since’ — a reason visible to everybody",
+      "ru": "союз «раз, поскольку» — причина, очевидная всем",
+      "ka": "კავშ. „რაკი“ — ყველასთვის აშკარა მიზეზი"
+     },
+     "conj"
+    ],
+    [
+     "οὐκ",
+     {
+      "en": "negative οὐ — a fact",
+      "ru": "отрицание οὐ — факт",
+      "ka": "უარყოფა οὐ — ფაქტი"
+     },
+     "conj"
+    ],
+    [
+     "ἀποκρίνῃ",
+     {
+      "en": "pres. ind. mid. 2 sg. of ἀποκρίνομαι ‘answer’ (-ῃ = -ει); present: he is silent now",
+      "ru": "наст. изъяв. мед. 2 ед. от ἀποκρίνομαι «отвечать» (-ῃ = -ει); настоящее: Мелет молчит сейчас",
+      "ka": "ἀποκρίνομαι „პასუხის გაცემა“-ს აწმ. თხრობ. საშ. გვ. მხ. 2 პ. (-ῃ = -ει); აწმყო: მელეტოსი ახლა დუმს"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘for I set you down as agreeing, since you do not answer’",
+    "ru": "«ибо полагаю тебя согласным, поскольку ты не отвечаешь»",
+    "ka": "„რადგან გთვლი თანხმად, რაკი არ პასუხობ“"
+   },
+   "tr": {
+    "en": "I take it that you agree, since you do not answer.",
+    "ru": "Я считаю, что ты согласен, раз ты не отвечаешь.",
+    "ka": "ჩავთვლი, რომ ეთანხმები, რაკი არ მპასუხობ."
+   },
+   "r": [
+    "pred",
+    "conj",
+    "isubj",
+    "ipred",
+    "conj",
+    "conj",
+    "pred"
+   ]
+  },
+  {
+   "g": "καὶ τούτων πέρι ὁ ἀδελφὸς ὑμῖν αὐτοῦ οὑτοσὶ μαρτυρήσει, [ἐπειδὴ ἐκεῖνος τετελεύτηκεν].",
+   "ref": "Pl. Apol. 21a",
+   "anchor": "apology-21",
+   "rel": {
+    "en": "ἐπειδή + perfect indicative ‘since’ (present state)",
+    "ru": "ἐπειδή + изъяв. перфекта «поскольку» (состояние в настоящем)",
+    "ka": "ἐπειδή + პერფ. თხრობ. „ვინაიდან“ (მდგომარეობა აწმყოში)"
+   },
+   "parts": [
+    [
+     "ἐπειδὴ",
+     {
+      "en": "conj. ‘since’ — with a perfect, clearly causal, not temporal",
+      "ru": "союз «поскольку» — с перфектом явно причинный, а не временной",
+      "ka": "კავშ. „ვინაიდან“ — პერფექტთან აშკარად მიზეზისაა და არა დროის"
+     },
+     "conj"
+    ],
+    [
+     "ἐκεῖνος",
+     {
+      "en": "nom. sg. m. ‘that man’ — Chaerephon, subject",
+      "ru": "им. ед. м. «тот» — Херефонт, подлежащее",
+      "ka": "სახ. მხ. მამრ. „ის“ — ქერეფონი, ქვემდებარე"
+     },
+     "subj"
+    ],
+    [
+     "τετελεύτηκεν",
+     {
+      "en": "perf. ind. act. 3 sg. of τελευτάω ‘end (one’s life), die’ — perfect: the resulting state ‘is dead’",
+      "ru": "перф. изъяв. действ. 3 ед. от τελευτάω «скончаться» — перфект: результат «умер (и его нет)»",
+      "ka": "τελευτάω „აღსრულება, გარდაცვალება“-ს პერფ. თხრობ. მოქმ. გვ. მხ. 3 პ. — პერფექტი: შედეგი „გარდაცვლილია“"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘and about these things his brother here will testify to you, since that man has died’",
+    "ru": "«и об этом засвидетельствует вам этот вот его брат, поскольку тот скончался»",
+    "ka": "„ამის შესახებ კი აქ მყოფი მისი ძმა დაგიმოწმებთ, რადგან ის გარდაიცვალა“"
+   },
+   "tr": {
+    "en": "His brother here will testify to you about this, since Chaerephon himself is dead.",
+    "ru": "Об этом вам засвидетельствует вот этот его брат, поскольку сам Херефонт уже умер.",
+    "ka": "ამას აქ მყოფი მისი ძმა დაგიმოწმებთ, ვინაიდან თავად ქერეფონი უკვე გარდაცვლილია."
+   },
+   "r": [
+    "conj",
+    "adv",
+    "conj",
+    "art",
+    "subj",
+    "iobj",
+    "adv",
+    "attr",
+    "pred",
+    "conj",
+    "subj",
+    "pred"
+   ]
+  },
+  {
+   "g": "[ἐπειδὴ δ’ οὐχ οὕτως ἔχει], βουλοίμην ἂν παύσασθαι τοὺς φλυαροῦντας·",
+   "ref": "Isoc. 13.11",
+   "anchor": null,
+   "rel": {
+    "en": "ἐπειδή + indicative; main clause a potential optative",
+    "ru": "ἐπειδή + изъяв.; в главном — потенциальный оптатив",
+    "ka": "ἐπειδή + თხრობ.; მთავარში — პოტენციური ოპტატივი"
+   },
+   "parts": [
+    [
+     "ἐπειδὴ",
+     {
+      "en": "conj. ‘since’ — the clause precedes and states the known situation",
+      "ru": "союз «поскольку» — придаточное предшествует и называет известное положение дел",
+      "ka": "კავშ. „რაკი“ — წინადადება მთავარს უსწრებს და ცნობილ ვითარებას ასახელებს"
+     },
+     "conj"
+    ],
+    [
+     "οὐχ",
+     {
+      "en": "negative οὐ — a fact",
+      "ru": "отрицание οὐ — факт",
+      "ka": "უარყოფა οὐ — ფაქტი"
+     },
+     "conj"
+    ],
+    [
+     "ἔχει",
+     {
+      "en": "pres. ind. act. 3 sg. of ἔχω — with an adverb: οὕτως ἔχει ‘it is so’",
+      "ru": "наст. изъяв. действ. 3 ед. от ἔχω — с наречием: οὕτως ἔχει «дело обстоит так»",
+      "ka": "ἔχω-ს აწმ. თხრობ. მოქმ. გვ. მხ. 3 პ. — ზმნიზედასთან: οὕτως ἔχει „ასეა“"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘but since it is not so, I would wish the babblers to stop’",
+    "ru": "«но так как дело обстоит не так, я хотел бы, чтобы болтуны перестали»",
+    "ka": "„მაგრამ რაკი ეს ასე არ არის, ვისურვებდი, რომ მოლაყბეებმა შეწყვიტონ“"
+   },
+   "tr": {
+    "en": "But since that is not the case, I should like those who talk such nonsense to stop.",
+    "ru": "Но поскольку это не так, я хотел бы, чтобы болтуны замолчали.",
+    "ka": "მაგრამ რაკი ეს ასე არ არის, ვისურვებდი, რომ მოლაყბეებმა ლაყბობა შეწყვიტონ."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "conj",
+    "adv",
+    "pred",
+    "pred",
+    "conj",
+    "ipred",
+    "art",
+    "isubj"
+   ]
+  },
+  {
+   "g": "μὰ Δί’, ὦ ἄνδρες δικασταί, [ἐπεὶ τὸν μὲν ἥλιον λίθον φησὶν εἶναι, τὴν δὲ σελήνην γῆν].",
+   "ref": "Pl. Apol. 26d",
+   "anchor": "apology-26",
+   "rel": {
+    "en": "ἐπεί + present indicative ‘for, since’",
+    "ru": "ἐπεί + изъяв. наст. вр. «ведь, так как»",
+    "ka": "ἐπεί + აწმ. თხრობ. „რადგან, ხომ“"
+   },
+   "parts": [
+    [
+     "ἐπεὶ",
+     {
+      "en": "conj. ‘since, for’ — Meletus justifies his ‘No’",
+      "ru": "союз «ведь, так как» — Мелет обосновывает своё «нет»",
+      "ka": "კავშ. „რადგან, ხომ“ — მელეტოსი თავის „არას“ ასაბუთებს"
+     },
+     "conj"
+    ],
+    [
+     "φησὶν",
+     {
+      "en": "pres. ind. 3 sg. of φημί ‘say, assert’ — subject: Socrates",
+      "ru": "наст. изъяв. 3 ед. от φημί «утверждать» — подлежащее: Сократ",
+      "ka": "φημί „მტკიცება, თქმა“-ს აწმ. თხრობ. მხ. 3 პ. — ქვემდებარე: სოკრატე"
+     },
+     "pred"
+    ],
+    [
+     "τὸν μὲν ἥλιον λίθον … εἶναι",
+     {
+      "en": "acc. + inf. after φησίν: ‘that the sun is a stone’ (and ‘the moon earth’, with εἶναι understood)",
+      "ru": "вин. п. с инф. после φησίν: «что солнце — камень» (и «луна — земля», εἶναι подразумевается)",
+      "ka": "ბრალდ. ინფინიტივით φησίν-ის შემდეგ: „რომ მზე ქვაა“ (და „მთვარე — მიწა“, εἶναι იგულისხმება)"
+     },
+     "isubj"
+    ]
+   ],
+   "lit": {
+    "en": "‘No by Zeus, gentlemen judges, since he says the sun is a stone, and the moon earth’",
+    "ru": "«Нет, клянусь Зевсом, господа судьи, ведь он говорит, что солнце — камень, а луна — земля»",
+    "ka": "„არა, ზევსს ვფიცავ, ბატონო მსაჯულებო, რადგან ამბობს, რომ მზე ქვაა, მთვარე კი — მიწა“"
+   },
+   "tr": {
+    "en": "(Meletus:) “No, by Zeus, gentlemen of the jury — for he says that the sun is a stone and the moon is earth.”",
+    "ru": "(Мелет:) «Нет, клянусь Зевсом, господа судьи, ведь он утверждает, что солнце — камень, а луна — земля».",
+    "ka": "(მელეტოსი:) „არა, ზევსს ვფიცავ, ბატონო მსაჯულებო, რადგან ის ამტკიცებს, რომ მზე ქვაა, მთვარე კი — მიწა“."
+   },
+   "r": [
+    "conj",
+    "-",
+    "conj",
+    "-",
+    "-",
+    "conj",
+    "art",
+    "conj",
+    "isubj",
+    "pnom",
+    "pred",
+    "ipred",
+    "art",
+    "conj",
+    "isubj",
+    "pnom"
+   ]
+  },
+  {
+   "g": "[ἐπεί, ὡς ἐγᾦμαι, εἰ ἦν ὑμῖν νόμος, ὥσπερ καὶ ἄλλοις ἀνθρώποις, περὶ θανάτου μὴ μίαν ἡμέραν μόνον κρίνειν ἀλλὰ πολλάς, ἐπείσθητε ἄν]·",
+   "ref": "Pl. Apol. 37a",
+   "anchor": "apology-37",
+   "rel": {
+    "en": "ἐπεί ‘for’ + an unreal conditional sentence",
+    "ru": "ἐπεί «ведь» + ирреальный условный период",
+    "ka": "ἐπεί „რადგან, ხომ“ + ირეალური პირობითი პერიოდი"
+   },
+   "parts": [
+    [
+     "ἐπεί",
+     {
+      "en": "conj. ‘for’ — introduces a whole sentence with its own construction (here an unreal condition); explains the preceding words ‘I do not persuade you’",
+      "ru": "союз «ведь» — вводит целое предложение со своей конструкцией (здесь ирреальное условие); объясняет сказанное ранее «я вас не убеждаю»",
+      "ka": "კავშ. „რადგან, ხომ“ — შემოიტანს მთელ წინადადებას თავისი კონსტრუქციით (აქ ირეალური პირობა); ხსნის ადრე ნათქვამს „ვერ გარწმუნებთ“"
+     },
+     "conj"
+    ],
+    [
+     "εἰ ἦν",
+     {
+      "en": "protasis: εἰ + impf. ind. of εἰμί — unreal present ‘if there were’",
+      "ru": "протасис: εἰ + имперф. изъяв. от εἰμί — ирреальное настоящее «если бы был»",
+      "ka": "პროტასისი: εἰ + εἰμί-ს იმპერფ. თხრობ. — ირეალური აწმყო „რომ ყოფილიყო“"
+     },
+     "pred"
+    ],
+    [
+     "ἐπείσθητε",
+     {
+      "en": "aor. ind. pass. 2 pl. of πείθω ‘persuade’ — apodosis of the unreal condition",
+      "ru": "аор. изъяв. страд. 2 мн. от πείθω «убеждать» — аподосис ирреального условия",
+      "ka": "πείθω „დარწმუნება“-ს აორ. თხრობ. ვნებ. გვ. მრ. 2 პ. — ირეალური პირობის აპოდოსისი"
+     },
+     "pred"
+    ],
+    [
+     "ἄν",
+     {
+      "en": "particle of the unreal apodosis: ‘you would have been persuaded’",
+      "ru": "частица ирреального аподосиса: «вы были бы убеждены»",
+      "ka": "ირეალური აპოდოსისის ნაწილაკი: „დარწმუნდებოდით“"
+     },
+     "conj"
+    ]
+   ],
+   "lit": {
+    "en": "‘for, as I think, if there were for you a law, as also for other men, to judge about death not one day only but many, you would have been persuaded’",
+    "ru": "«ведь, как я думаю, если бы у вас был закон, как и у других людей, судить о смерти не один только день, а много, вы были бы убеждены»",
+    "ka": "„რადგან, როგორც ვფიქრობ, რომ გქონოდათ კანონი, როგორც სხვა ხალხებს, სიკვდილის საქმე ერთ დღეს კი არა, ბევრ დღეს ესამართლათ, დარწმუნდებოდით“"
+   },
+   "tr": {
+    "en": "For, I believe, if you had a law, as other peoples do, that capital cases should be tried not in a single day but over several, you would have been convinced.",
+    "ru": "Ведь, как я думаю, если бы у вас, как и у других людей, был закон решать дела о смертной казни не в один день, а в течение нескольких, вы бы убедились.",
+    "ka": "რადგან, როგორც ვფიქრობ, თქვენც რომ გქონოდათ კანონი, როგორც სხვა ხალხებს აქვთ, რომ სიკვდილით დასჯის საქმე ერთ დღეში კი არა, რამდენიმე დღის განმავლობაში განიხილებოდეს, დარწმუნდებოდით."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "pred",
+    "conj",
+    "pred",
+    "iobj",
+    "subj",
+    "conj",
+    "conj",
+    "attr",
+    "iobj",
+    "conj",
+    "adv",
+    "conj",
+    "attr",
+    "adv",
+    "adv",
+    "ipred",
+    "conj",
+    "adv",
+    "pred",
+    "conj"
+   ]
+  },
+  {
+   "g": "[ὅτε τοίνυν τοῦθ’ οὕτως ἔχει], προσήκει προθύμως ἐθέλειν ἀκούειν τῶν βουλομένων συμβουλεύειν·",
+   "ref": "Dem. 1.1",
+   "anchor": null,
+   "rel": {
+    "en": "ὅτε + present indicative ‘since, now that’",
+    "ru": "ὅτε + изъяв. наст. вр. «раз, коль скоро»",
+    "ka": "ὅτε + აწმ. თხრობ. „რაკი, რაკიღა“"
+   },
+   "parts": [
+    [
+     "ὅτε",
+     {
+      "en": "conj. — here not ‘when’ but ‘since, seeing that’: a present fact drawn from what precedes",
+      "ru": "союз — здесь не «когда», а «раз, коль скоро»: факт настоящего, выведенный из предыдущего",
+      "ka": "კავშ. — აქ არა „როცა“, არამედ „რაკი“: აწმყოს ფაქტი, წინა ნათქვამიდან გამომდინარე"
+     },
+     "conj"
+    ],
+    [
+     "τοῦθ’",
+     {
+      "en": "nom. sg. n. ‘this’ (τοῦτο, elided) — subject",
+      "ru": "им. ед. ср. «это» (τοῦτο с элизией) — подлежащее",
+      "ka": "სახ. მხ. საშ. სქ. „ეს“ (τοῦτο, ელიზიით) — ქვემდებარე"
+     },
+     "subj"
+    ],
+    [
+     "ἔχει",
+     {
+      "en": "pres. ind. act. 3 sg. of ἔχω — οὕτως ἔχει ‘is so’",
+      "ru": "наст. изъяв. действ. 3 ед. от ἔχω — οὕτως ἔχει «обстоит так»",
+      "ka": "ἔχω-ს აწმ. თხრობ. მოქმ. გვ. მხ. 3 პ. — οὕτως ἔχει „ასეა“"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘since then this is so, it is fitting to be eagerly willing to listen to those wishing to advise’",
+    "ru": "«раз, следовательно, это так, подобает охотно желать слушать желающих советовать»",
+    "ka": "„რაკი, მაშასადამე, ეს ასეა, შესაფერისია, ხალისით ისურვოთ მოსმენა მათი, ვისაც რჩევა სურს“"
+   },
+   "tr": {
+    "en": "Since this is so, you ought to be eager to listen to anyone who wishes to give advice.",
+    "ru": "А раз это так, вам следует охотно выслушивать всех, кто хочет дать совет.",
+    "ka": "რაკი ეს ასეა, გმართებთ, ხალისით მოუსმინოთ ყველას, ვისაც რჩევის მოცემა სურს."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "subj",
+    "adv",
+    "pred",
+    "pred",
+    "adv",
+    "ipred",
+    "ipred",
+    "art",
+    "iobj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ἐκ μὲν οὖν τῶν θεῶν πρὸς θεῶν ἀπαλλαγῶμεν, [ὡς ἐγὼ δέδοικα περὶ αὐτῶν διαλέγεσθαι]·",
+   "ref": "Pl. Cra. 407d",
+   "anchor": null,
+   "rel": {
+    "en": "ὡς + indicative ‘for, since’",
+    "ru": "ὡς + изъяв. «ибо, так как»",
+    "ka": "ὡς + თხრობ. „რადგან“"
+   },
+   "parts": [
+    [
+     "ὡς",
+     {
+      "en": "conj. ‘for, since’ — causal ὡς after the main clause (here a hortatory subjunctive)",
+      "ru": "союз «ибо, так как» — причинное ὡς после главного (здесь конъюнктив побуждения)",
+      "ka": "კავშ. „რადგან“ — მიზეზის ὡς მთავარის შემდეგ (აქ მოწოდების კონიუნქტივი)"
+     },
+     "conj"
+    ],
+    [
+     "ἐγὼ",
+     {
+      "en": "nom. — subject; the speaker gives a personal reason",
+      "ru": "им. п. — подлежащее; говорящий называет свою, личную причину",
+      "ka": "სახ. — ქვემდებარე; მოლაპარაკე პირად მიზეზს ასახელებს"
+     },
+     "subj"
+    ],
+    [
+     "δέδοικα",
+     {
+      "en": "perf. ind. 1 sg. of δείδω ‘fear’ — perfect with present meaning ‘I am afraid’",
+      "ru": "перф. изъяв. 1 ед. от δείδω «бояться» — перфект со значением настоящего «я боюсь»",
+      "ka": "δείδω „შიში“-ს პერფ. თხრობ. მხ. 1 პ. — პერფექტი აწმყოს მნიშვნელობით „მეშინია“"
+     },
+     "pred"
+    ],
+    [
+     "διαλέγεσθαι",
+     {
+      "en": "pres. inf. of διαλέγομαι ‘discuss’ — complement of δέδοικα",
+      "ru": "инф. наст. от διαλέγομαι «рассуждать» — дополнение к δέδοικα",
+      "ka": "διαλέγομαι „მსჯელობა“-ს აწმ. ინფ. — δέδοικα-ს დამატება"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘away from the gods, by the gods, let us get away, as I am afraid to discuss about them’",
+    "ru": "«от богов, ради богов, давай отойдём, так как я боюсь рассуждать о них»",
+    "ka": "„ღმერთებს, ღმერთების გულისათვის, მოდი, მოვშორდეთ, რადგან მეშინია მათზე მსჯელობა“"
+   },
+   "tr": {
+    "en": "So, in heaven’s name, let us leave the gods alone, for I am afraid to discuss them.",
+    "ru": "Ради богов, давай оставим богов в покое — я ведь боюсь о них рассуждать.",
+    "ka": "ღმერთების გულისათვის, მოდი, ღმერთებს თავი დავანებოთ, რადგან მეშინია მათზე მსჯელობა."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "conj",
+    "art",
+    "iobj",
+    "conj",
+    "-",
+    "pred",
+    "conj",
+    "subj",
+    "pred",
+    "conj",
+    "adv",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ὁ δ’ ἐχαλέπαινεν [ὅτι αὐτοῦ ὀλίγου δεήσαντος καταλευσθῆναι πράως λέγοι τὸ αὑτοῦ πάθος], …",
+   "ref": "Xen. Anab. 1.5.14",
+   "anchor": "anabasis-1-5",
+   "rel": {
+    "en": "ὅτι + optative after a past verb: the reason as the subject saw it",
+    "ru": "ὅτι + оптатив после прошедшего времени: причина с точки зрения субъекта",
+    "ka": "ὅτι + ოპტ. წარსული დროის შემდეგ: მიზეზი სუბიექტის თვალსაზრისით"
+   },
+   "parts": [
+    [
+     "ἐχαλέπαινεν",
+     {
+      "en": "impf. of χαλεπαίνω ‘be angry’ — past main verb (subject: Clearchus)",
+      "ru": "имперф. от χαλεπαίνω «сердиться» — главный глагол в прошедшем (подлежащее: Клеарх)",
+      "ka": "χαλεπαίνω „გაბრაზება“-ს იმპერფ. — მთავარი ზმნა წარსულში (ქვემდებარე: კლეარქოსი)"
+     },
+     "pred"
+    ],
+    [
+     "ὅτι",
+     {
+      "en": "conj. ‘because, that’",
+      "ru": "союз «что, за то что»",
+      "ka": "კავშ. „რომ, იმის გამო, რომ“"
+     },
+     "conj"
+    ],
+    [
+     "λέγοι",
+     {
+      "en": "pres. opt. act. 3 sg. of λέγω — oblique optative, no ἄν: Clearchus’ grievance (subject: Proxenus)",
+      "ru": "оптатив наст. действ. 3 ед. от λέγω — косвенный оптатив без ἄν: обида Клеарха (подлежащее: Проксен)",
+      "ka": "λέγω-ს აწმ. ოპტ. მოქმ. გვ. მხ. 3 პ. — ირიბი ოპტატივი ἄν-ის გარეშე: კლეარქოსის წყენა (ქვემდებარე: პროქსენოსი)"
+     },
+     "pred"
+    ],
+    [
+     "αὐτοῦ ὀλίγου δεήσαντος",
+     {
+      "en": "genitive absolute ‘when he (Clearchus) had come close (to being stoned)’",
+      "ru": "родительный самостоятельный «когда он (Клеарх) едва не был (побит камнями)»",
+      "ka": "დამოუკიდებელი ნათესაობითი „როცა ის (კლეარქოსი) კინაღამ (ჩაქოლეს)“"
+     },
+     "isubj"
+    ]
+   ],
+   "lit": {
+    "en": "‘he was angry that, he himself having come close to being stoned, (Proxenus) spoke mildly of his suffering’",
+    "ru": "«а тот сердился, что, когда он сам едва не был побит камнями, (Проксен) мягко говорит о его беде»",
+    "ka": "„ის კი ბრაზობდა, რომ, როცა თვითონ კინაღამ ჩაქოლეს, (პროქსენოსი) რბილად ლაპარაკობდა მის უბედურებაზე“"
+   },
+   "tr": {
+    "en": "But Clearchus was angry that, when he himself had nearly been stoned to death, Proxenus should speak so mildly of what had happened to him…",
+    "ru": "А Клеарх рассердился: его самого чуть не забили камнями, а Проксен так мягко говорит о том, что с ним случилось…",
+    "ka": "კლეარქოსი კი გაბრაზდა: თვითონ კინაღამ ჩაქოლეს, პროქსენოსი კი ასე რბილად ლაპარაკობდა მის თავს გადახდენილზე…"
+   },
+   "r": [
+    "subj",
+    "conj",
+    "pred",
+    "conj",
+    "isubj",
+    "adv",
+    "ipred",
+    "ipred",
+    "adv",
+    "pred",
+    "art",
+    "attr",
+    "obj"
+   ]
+  },
+  {
+   "g": "… τὸν Περικλέα ἐν ὀργῇ εἶχον, … ἀλλ’ ἐκάκιζον [ὅτι στρατηγὸς ὢν οὐκ ἐπεξάγοι], …",
+   "ref": "Thuc. 2.21.3",
+   "anchor": null,
+   "rel": {
+    "en": "ὅτι + optative after a past verb: the reason as the Athenians put it",
+    "ru": "ὅτι + оптатив после прошедшего времени: причина в устах афинян",
+    "ka": "ὅτι + ოპტ. წარსული დროის შემდეგ: მიზეზი ათენელთა სიტყვებით"
+   },
+   "parts": [
+    [
+     "ἐκάκιζον",
+     {
+      "en": "impf. of κακίζω ‘abuse, reproach’ — past main verb",
+      "ru": "имперф. от κακίζω «бранить, поносить» — главный глагол в прошедшем",
+      "ka": "κακίζω „ლანძღვა“-ს იმპერფ. — მთავარი ზმნა წარსულში"
+     },
+     "pred"
+    ],
+    [
+     "ὅτι",
+     {
+      "en": "conj. ‘because’",
+      "ru": "союз «потому что, за то что»",
+      "ka": "კავშ. „რადგან, იმის გამო, რომ“"
+     },
+     "conj"
+    ],
+    [
+     "στρατηγὸς ὢν",
+     {
+      "en": "pres. participle of εἰμί + predicate noun: ‘(though) being general’",
+      "ru": "прич. наст. от εἰμί + именная часть: «будучи стратегом»",
+      "ka": "εἰμί-ს აწმ. მიმღ. + სახელადი ნაწილი: „სტრატეგოსი რომ იყო“"
+     },
+     "pnom"
+    ],
+    [
+     "οὐκ",
+     {
+      "en": "negative οὐ — the charge is a statement of fact",
+      "ru": "отрицание οὐ — обвинение утверждает факт",
+      "ka": "უარყოფა οὐ — ბრალდება ფაქტს ამტკიცებს"
+     },
+     "conj"
+    ],
+    [
+     "ἐπεξάγοι",
+     {
+      "en": "pres. opt. act. 3 sg. of ἐπεξάγω ‘lead out (against the enemy)’ — oblique: Thucydides reports their reason, not his own view",
+      "ru": "оптатив наст. действ. 3 ед. от ἐπεξάγω «выводить (против врага)» — косвенный: Фукидид передаёт их довод, а не своё мнение",
+      "ka": "ἐπεξάγω „(მტრის წინააღმდეგ) გაყვანა“-ს აწმ. ოპტ. მოქმ. გვ. მხ. 3 პ. — ირიბი: თუკიდიდე მათ არგუმენტს გადმოსცემს და არა საკუთარ აზრს"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘they held Pericles in anger, … but abused (him) because being general he did not lead (them) out’",
+    "ru": "«Перикла держали в гневе, … и бранили, что он, будучи стратегом, не выводит (их)»",
+    "ka": "„პერიკლესზე განრისხებულნი იყვნენ, … და ლანძღავდნენ, რომ სტრატეგოსი იყო და არ გაჰყავდა (ისინი)“"
+   },
+   "tr": {
+    "en": "… they were furious with Pericles … and reviled him because, though he was their general, he would not lead them out to fight.",
+    "ru": "…на Перикла гневались, … и поносили его за то, что он, стратег, не выводит их на врага.",
+    "ka": "…პერიკლესზე განრისხებულნი იყვნენ … და ლანძღავდნენ, რომ სტრატეგოსი იყო და მტრის წინააღმდეგ არ გაჰყავდა ისინი."
+   },
+   "r": [
+    "art",
+    "obj",
+    "conj",
+    "adv",
+    "pred",
+    "conj",
+    "pred",
+    "conj",
+    "pnom",
+    "ipred",
+    "conj",
+    "pred"
+   ]
+  },
+  {
+   "g": "θαυμαστὸν ποιεῖς, [ὃς ἡμῖν μὲν … οὐδὲν δίδως …, τῷ δὲ κυνί … μεταδίδως οὗπερ αὐτὸς ἔχεις σίτου].",
+   "ref": "Xen. Mem. 2.7.13",
+   "anchor": "memorabilia-2-7",
+   "rel": {
+    "en": "causal relative clause: ὅς + indicative (= ὅτι σύ)",
+    "ru": "причинное относительное придаточное: ὅς + изъяв. (= ὅτι σύ)",
+    "ka": "მიზეზის მიმართებითი წინადადება: ὅς + თხრობ. (= ὅτι σύ)"
+   },
+   "parts": [
+    [
+     "θαυμαστὸν ποιεῖς",
+     {
+      "en": "‘you act strangely’ — a judgement which the relative clause justifies",
+      "ru": "«странно ты поступаешь» — оценка, которую обосновывает относительное придаточное",
+      "ka": "„უცნაურად იქცევი“ — შეფასება, რომელსაც მიმართებითი წინადადება ასაბუთებს"
+     },
+     "obj"
+    ],
+    [
+     "ὃς",
+     {
+      "en": "relative pronoun, nom. sg. m. — ‘you who’ = ‘since you’; verbs in the 2nd person agree with σύ",
+      "ru": "относительное местоимение, им. ед. м. — «ты, который» = «раз ты»; глаголы во 2-м лице согласуются с σύ",
+      "ka": "მიმართებითი ნაცვალსახელი, სახ. მხ. მამრ. — „შენ, ვინც“ = „რაკი შენ“; ზმნები მე-2 პირშია σύ-სთან შეთანხმებით"
+     },
+     "subj"
+    ],
+    [
+     "δίδως",
+     {
+      "en": "pres. ind. act. 2 sg. of δίδωμι ‘give’ (negated by οὐδέν)",
+      "ru": "наст. изъяв. действ. 2 ед. от δίδωμι «давать» (с οὐδέν «ничего»)",
+      "ka": "δίδωμι „მიცემა“-ს აწმ. თხრობ. მოქმ. გვ. მხ. 2 პ. (οὐδέν-ით „არაფერს“)"
+     },
+     "pred"
+    ],
+    [
+     "μεταδίδως",
+     {
+      "en": "pres. ind. act. 2 sg. of μεταδίδωμι ‘give a share of’ (+ gen. σίτου)",
+      "ru": "наст. изъяв. действ. 2 ед. от μεταδίδωμι «уделять» (+ род. σίτου)",
+      "ka": "μεταδίδωμι „გაწილადება“ (+ ნათ. σίτου)-ს აწმ. თხრობ. მოქმ. გვ. მხ. 2 პ."
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘you do a strange thing, who to us … give nothing …, but to the dog … give a share of the food which you yourself have’",
+    "ru": "«странное ты делаешь, ты, который нам … ничего не даёшь …, а собаке … уделяешь от того хлеба, который сам имеешь»",
+    "ka": "„უცნაურ რამეს აკეთებ, შენ, ვინც ჩვენ … არაფერს გვაძლევ …, ძაღლს კი … უწილადებ იმ საჭმლიდან, რაც თავად გაქვს“"
+   },
+   "tr": {
+    "en": "(The sheep to its master:) “You act strangely: to us … you give nothing …, yet to the dog … you give a share of the very food you have yourself.”",
+    "ru": "(Овца хозяину:) «Странно ты поступаешь: нам … ты ничего не даёшь …, а собаке … уделяешь от того хлеба, который ешь сам».",
+    "ka": "(ცხვარი პატრონს:) „უცნაურად იქცევი: ჩვენ … არაფერს გვაძლევ …, ძაღლს კი … იმ საჭმლიდანაც უწილადებ, რომელსაც თვითონ ჭამ“."
+   },
+   "r": [
+    "obj",
+    "pred",
+    "subj",
+    "iobj",
+    "conj",
+    "obj",
+    "pred",
+    "art",
+    "conj",
+    "iobj",
+    "pred",
+    "obj",
+    "subj",
+    "pred",
+    "iobj"
+   ]
+  },
+  {
+   "g": "ἄτοπα λέγεις, ὦ Σώκρατες, καὶ οὐδαμῶς πρὸς σοῦ, [ὅς γε κελεύεις ἐμὲ νεώτερον ὄντα καθηγεῖσθαι]·",
+   "ref": "Xen. Mem. 2.3.15",
+   "anchor": "memorabilia-2-3",
+   "rel": {
+    "en": "causal relative clause with γε: ὅς γε ‘seeing that you’",
+    "ru": "причинное относительное с γε: ὅς γε «раз уж ты»",
+    "ka": "მიზეზის მიმართებითი γε-თი: ὅς γε „რაკი შენ“"
+   },
+   "parts": [
+    [
+     "ἄτοπα λέγεις",
+     {
+      "en": "‘you say strange things’ — the judgement to be justified",
+      "ru": "«странное говоришь» — оценка, которую надо обосновать",
+      "ka": "„უცნაურს ამბობ“ — შეფასება, რომელიც დასაბუთებას საჭიროებს"
+     },
+     "obj"
+    ],
+    [
+     "ὅς",
+     {
+      "en": "relative pronoun nom. sg. m. — ‘you who’ (antecedent: Socrates, addressed)",
+      "ru": "относительное местоимение им. ед. м. — «ты, который» (антецедент — Сократ, к которому обращаются)",
+      "ka": "მიმართებითი ნაცვალსახელი სახ. მხ. მამრ. — „შენ, ვინც“ (ანტეცედენტი — სოკრატე, ვისაც მიმართავენ)"
+     },
+     "subj"
+    ],
+    [
+     "γε",
+     {
+      "en": "particle stressing the reason: ‘you who indeed…’ = ‘since you…’",
+      "ru": "частица, подчёркивающая причину: «ты ведь…» = «раз ты…»",
+      "ka": "ნაწილაკი, რომელიც მიზეზს უსვამს ხაზს: „შენ ხომ…“ = „რაკი შენ…“"
+     },
+     "conj"
+    ],
+    [
+     "κελεύεις",
+     {
+      "en": "pres. ind. act. 2 sg. of κελεύω ‘tell, bid’",
+      "ru": "наст. изъяв. действ. 2 ед. от κελεύω «велеть»",
+      "ka": "κελεύω „ბრძანება“-ს აწმ. თხრობ. მოქმ. გვ. მხ. 2 პ."
+     },
+     "pred"
+    ],
+    [
+     "ἐμὲ … καθηγεῖσθαι",
+     {
+      "en": "acc. + inf. after κελεύω: ‘me to take the lead’",
+      "ru": "вин. п. + инф. после κελεύω: «чтобы я первым начал»",
+      "ka": "ბრალდ. + ინფ. κελεύω-ს შემდეგ: „რომ მე ვიყო წინამძღოლი“"
+     },
+     "obj"
+    ]
+   ],
+   "lit": {
+    "en": "‘you say strange things, Socrates, and not at all like you, who indeed bid me, being younger, to lead the way’",
+    "ru": "«странное говоришь, Сократ, и совсем на тебя не похожее, ты, который велишь мне, младшему, вести»",
+    "ka": "„უცნაურს ამბობ, სოკრატე, და სულაც არ გეკადრება, შენ, ვინც მე, უმცროსს, მიბრძანებ, წინ წავუძღვე“"
+   },
+   "tr": {
+    "en": "“What you say is absurd, Socrates, and not at all like you — since you are telling me, the younger brother, to take the first step!”",
+    "ru": "«Странные вещи ты говоришь, Сократ, совсем на тебя не похоже: раз ты велишь мне, младшему, сделать первый шаг!»",
+    "ka": "„უცნაურს ამბობ, სოკრატე, და სულაც არ გეკადრება: რაკი მე, უმცროს ძმას, მიბრძანებ, პირველმა გადავდგა ნაბიჯი!“"
+   },
+   "r": [
+    "obj",
+    "pred",
+    "conj",
+    "-",
+    "conj",
+    "adv",
+    "conj",
+    "adv",
+    "subj",
+    "conj",
+    "pred",
+    "obj",
+    "pnom",
+    "ipred",
+    "ipred"
+   ]
+  },
+  {
+   "g": "τί γὰρ καὶ φήσομεν, [οἵ γε καὶ αὐτοὶ ὁμολογοῦμεν περὶ αὐτῶν μηδὲν εἰδέναι];",
+   "ref": "Pl. Euthphr. 6b",
+   "anchor": null,
+   "rel": {
+    "en": "causal relative clause: οἵ γε + 1st person",
+    "ru": "причинное относительное: οἵ γε + 1-е лицо",
+    "ka": "მიზეზის მიმართებითი: οἵ γε + 1-ლი პირი"
+   },
+   "parts": [
+    [
+     "οἵ",
+     {
+      "en": "relative pronoun nom. pl. m. — ‘we who’: the verb is 1st pl.",
+      "ru": "относительное местоимение им. мн. м. — «мы, которые»: глагол в 1-м лице мн. ч.",
+      "ka": "მიმართებითი ნაცვალსახელი სახ. მრ. მამრ. — „ჩვენ, ვინც“: ზმნა მრ. 1-ელ პირშია"
+     },
+     "subj"
+    ],
+    [
+     "γε",
+     {
+      "en": "particle marking the causal sense ‘seeing that we…’",
+      "ru": "частица, указывающая на причинный смысл «раз мы…»",
+      "ka": "ნაწილაკი, რომელიც მიზეზის აზრზე მიუთითებს „რაკი ჩვენ…“"
+     },
+     "conj"
+    ],
+    [
+     "ὁμολογοῦμεν",
+     {
+      "en": "pres. ind. act. 1 pl. of ὁμολογέω ‘admit, agree’",
+      "ru": "наст. изъяв. действ. 1 мн. от ὁμολογέω «признавать»",
+      "ka": "ὁμολογέω „აღიარება“-ს აწმ. თხრობ. მოქმ. გვ. მრ. 1 პ."
+     },
+     "pred"
+    ],
+    [
+     "μηδὲν εἰδέναι",
+     {
+      "en": "perf. inf. of οἶδα ‘know’ with μηδέν — what they admit (μή is usual with infinitives after verbs of agreeing, swearing, etc.)",
+      "ru": "инф. перф. от οἶδα «знать» с μηδέν — что они признают (μή обычно при инфинитиве после глаголов согласия, клятвы и т. п.)",
+      "ka": "οἶδα „ცოდნა“-ს პერფ. ინფ. μηδέν-თან — რას აღიარებენ (μή ჩვეულებრივია ინფინიტივთან თანხმობის, ფიცის და მსგ. ზმნების შემდეგ)"
+     },
+     "obj"
+    ]
+   ],
+   "lit": {
+    "en": "‘for what indeed shall we say, we who ourselves too admit about them to know nothing?’",
+    "ru": "«что же нам и говорить, нам, которые и сами признаём, что ничего о них не знаем?»",
+    "ka": "„მართლაც, რაღა ვთქვათ ჩვენ, ვინც თვითონაც ვაღიარებთ, რომ მათ შესახებ არაფერი ვიცით?“"
+   },
+   "tr": {
+    "en": "For what can we say, seeing that we ourselves admit that we know nothing about these things?",
+    "ru": "Да и что нам говорить, раз мы и сами признаём, что ничего об этом не знаем?",
+    "ka": "მართლაც, რაღა უნდა ვთქვათ, როცა თვითონვე ვაღიარებთ, რომ ამის შესახებ არაფერი ვიცით?"
+   },
+   "r": [
+    "obj",
+    "conj",
+    "conj",
+    "pred",
+    "subj",
+    "conj",
+    "conj",
+    "subj",
+    "pred",
+    "conj",
+    "adv",
+    "obj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "πῶς δ’ εἰκός ἐστι τοῦτον, [ὃς οὐδὲ τελευταῖος ἐπὶ τοὺς κινδύνους ἦλθε], πρότερον τῶν κατεργασαμένων … τιμηθῆναι;",
+   "ref": "Lys. 31.31",
+   "anchor": null,
+   "rel": {
+    "en": "causal relative clause in an indignant question (ὅς + aorist indicative)",
+    "ru": "причинное относительное в возмущённом вопросе (ὅς + изъяв. аориста)",
+    "ka": "მიზეზის მიმართებითი აღშფოთებულ კითხვაში (ὅς + აორ. თხრობ.)"
+   },
+   "parts": [
+    [
+     "τοῦτον",
+     {
+      "en": "acc. sg. m. ‘this man’ (Philon) — antecedent; subject of the infinitive τιμηθῆναι",
+      "ru": "вин. ед. м. «этого (человека)» (Филона) — антецедент; субъект инфинитива τιμηθῆναι",
+      "ka": "ბრალდ. მხ. მამრ. „ეს (კაცი)“ (ფილონი) — ანტეცედენტი; ინფინიტივის τιμηθῆναι სუბიექტი"
+     },
+     "isubj"
+    ],
+    [
+     "ὃς",
+     {
+      "en": "relative pronoun nom. sg. m. ‘who’ = ‘seeing that he’",
+      "ru": "относительное местоимение им. ед. м. «который» = «раз он»",
+      "ka": "მიმართებითი ნაცვალსახელი სახ. მხ. მამრ. „ვინც“ = „რაკი ის“"
+     },
+     "subj"
+    ],
+    [
+     "οὐδὲ",
+     {
+      "en": "‘not even’ — οὐ, a fact",
+      "ru": "«даже не» — οὐ, факт",
+      "ka": "„არც კი“ — οὐ, ფაქტი"
+     },
+     "conj"
+    ],
+    [
+     "ἦλθε",
+     {
+      "en": "aor. ind. act. 3 sg. of ἔρχομαι — ‘he did not come (to the dangers) even as the last’",
+      "ru": "аор. изъяв. действ. 3 ед. от ἔρχομαι — «не пришёл (навстречу опасностям) даже последним»",
+      "ka": "ἔρχομαι-ს აორ. თხრობ. მოქმ. გვ. მხ. 3 პ. — „(საფრთხეებთან) უკანასკნელადაც კი არ მივიდა“"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘how is it reasonable that this man, who did not come even last to the dangers, be honoured before those who achieved (it)…?’",
+    "ru": "«как правдоподобно, чтобы этот, который даже последним не пришёл к опасностям, был почтён прежде совершивших (дело)…?»",
+    "ka": "„როგორ იქნება სწორი, რომ ეს კაცი, ვინც საფრთხეებთან უკანასკნელადაც კი არ მივიდა, მათზე ადრე იქნეს პატივცემული, ვინც საქმე აღასრულა…?“"
+   },
+   "tr": {
+    "en": "How can it be right for this man, who did not join in the dangers even at the very last, to be honoured before those who accomplished the deed…?",
+    "ru": "Как можно, чтобы этот человек, который не явился навстречу опасностям даже последним, был почтён раньше тех, кто совершил дело…?",
+    "ka": "როგორ შეიძლება, რომ ეს კაცი, რომელიც საფრთხეს უკანასკნელადაც კი არ შეეგება, იმათზე წინ იქნეს პატივცემული, ვინც საქმე აღასრულა…?"
+   },
+   "r": [
+    "adv",
+    "conj",
+    "pnom",
+    "pred",
+    "isubj",
+    "subj",
+    "conj",
+    "adv",
+    "conj",
+    "art",
+    "adv",
+    "pred",
+    "adv",
+    "art",
+    "iobj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "… οἱ Σικελιῶται αὐτοὶ πλῆθος πλέον κατὰ πάντα παρέσχοντο [ἅτε μεγάλας πόλεις οἰκοῦντες]·",
+   "ref": "Thuc. 7.58.4",
+   "anchor": null,
+   "rel": {
+    "en": "for comparison: causal participle with ἅτε (the writer’s reason)",
+    "ru": "для сравнения: причинное причастие с ἅτε (причина от автора)",
+    "ka": "შედარებისთვის: მიზეზის მიმღეობა ἅτε-თი (ავტორის მიზეზი)"
+   },
+   "parts": [
+    [
+     "ἅτε",
+     {
+      "en": "particle ‘inasmuch as, since in fact’ — marks the participle as causal; the writer vouches for the reason",
+      "ru": "частица «так как, поскольку действительно» — указывает, что причастие причинное; автор сам ручается за причину",
+      "ka": "ნაწილაკი „რადგან (მართლაც)“ — მიმღეობას მიზეზისად აღნიშნავს; მიზეზზე თავად ავტორი აგებს პასუხს"
+     },
+     "conj"
+    ],
+    [
+     "Σικελιῶται",
+     {
+      "en": "nom. pl. m. ‘the Sicilian Greeks’ — subject of the sentence, to which the participle refers",
+      "ru": "им. мн. м. «сицилийские греки» — подлежащее, к которому относится причастие",
+      "ka": "სახ. მრ. მამრ. „სიცილიელი ბერძნები“ — ქვემდებარე, რომელსაც მიმღეობა მიემართება"
+     },
+     "subj"
+    ],
+    [
+     "οἰκοῦντες",
+     {
+      "en": "pres. participle act. nom. pl. m. of οἰκέω ‘inhabit’ — agrees with Σικελιῶται",
+      "ru": "прич. наст. действ. им. мн. м. от οἰκέω «населять» — согласовано с Σικελιῶται",
+      "ka": "οἰκέω „დასახლება, ცხოვრება“-ს აწმ. მიმღ. მოქმ. გვ. სახ. მრ. მამრ. — Σικελιῶται-სთან შეთანხმებული"
+     },
+     "ipred"
+    ],
+    [
+     "μεγάλας πόλεις",
+     {
+      "en": "acc. pl. f. ‘great cities’ — object of the participle",
+      "ru": "вин. мн. ж. «большие города» — дополнение причастия",
+      "ka": "ბრალდ. მრ. მდედრ. „დიდი ქალაქები“ — მიმღეობის დამატება"
+     },
+     "attr"
+    ]
+   ],
+   "lit": {
+    "en": "‘the Sicilian Greeks themselves furnished a greater number in every respect, inasmuch as inhabiting great cities’",
+    "ru": "«сами сицилийцы выставили большее число во всём, так как населяли большие города»",
+    "ka": "„თავად სიცილიელებმა ყველა მხრივ უფრო მეტი რაოდენობა გამოიყვანეს, რადგან დიდ ქალაქებში ცხოვრობდნენ“"
+   },
+   "tr": {
+    "en": "… the Sicilian Greeks themselves supplied a larger force in every arm, since they lived in great cities.",
+    "ru": "…сами сицилийские греки выставили больше войска во всех родах, ведь они населяли большие города.",
+    "ka": "…თავად სიცილიელმა ბერძნებმა ყველა სახის უფრო დიდი ძალა გამოიყვანეს, რადგან დიდ ქალაქებში ცხოვრობდნენ."
+   },
+   "r": [
+    "art",
+    "subj",
+    "attr",
+    "obj",
+    "attr",
+    "conj",
+    "adv",
+    "pred",
+    "conj",
+    "attr",
+    "obj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "καὶ αὐτὸς μὲν δὴ πρῶτον ἑαυτὸν ἐν μέσῳ κατετίθετο τοῦ στρατοπέδου, [ὡς ταύτης τῆς χώρας ἐχυρωτάτης οὔσης]·",
+   "ref": "Xen. Cyr. 8.5.8",
+   "anchor": "cyropaedia-8-5",
+   "rel": {
+    "en": "for comparison: ὡς + genitive absolute (reason in the subject’s mind)",
+    "ru": "для сравнения: ὡς + родительный самостоятельный (причина в представлении субъекта)",
+    "ka": "შედარებისთვის: ὡς + დამოუკიდებელი ნათესაობითი (მიზეზი სუბიექტის წარმოდგენით)"
+   },
+   "parts": [
+    [
+     "ὡς",
+     {
+      "en": "particle with the participle: ‘on the ground that, as (he thought)’ — the reason is Cyrus’ own consideration",
+      "ru": "частица при причастии: «так как (по его расчёту)» — причина как соображение самого Кира",
+      "ka": "ნაწილაკი მიმღეობასთან: „რადგან (მისი აზრით)“ — მიზეზი კიროსის საკუთარი მოსაზრებაა"
+     },
+     "conj"
+    ],
+    [
+     "χώρας",
+     {
+      "en": "gen. sg. f. ‘place’ (with ταύτης τῆς) — subject of the genitive absolute",
+      "ru": "род. ед. ж. «место» (с ταύτης τῆς) — «подлежащее» родительного самостоятельного",
+      "ka": "ნათ. მხ. მდედრ. „ადგილი“ (ταύτης τῆς-თან) — დამოუკიდებელი ნათესაობითის „ქვემდებარე“"
+     },
+     "isubj"
+    ],
+    [
+     "οὔσης",
+     {
+      "en": "pres. participle of εἰμί, gen. sg. f.",
+      "ru": "прич. наст. от εἰμί, род. ед. ж.",
+      "ka": "εἰμί-ს აწმ. მიმღ., ნათ. მხ. მდედრ."
+     },
+     "ipred"
+    ],
+    [
+     "ἐχυρωτάτης",
+     {
+      "en": "superlative of ἐχυρός ‘strong, safe’, gen. sg. f. — predicate",
+      "ru": "превосх. ст. от ἐχυρός «надёжный, укреплённый», род. ед. ж. — именная часть",
+      "ka": "ἐχυρός „მტკიცე, დაცული“-ს აღმატებითი, ნათ. მხ. მდედრ. — სახელადი ნაწილი"
+     },
+     "pnom"
+    ]
+   ],
+   "lit": {
+    "en": "‘and he himself first placed himself in the middle of the camp, as this place being the safest’",
+    "ru": "«а сам он прежде всего помещал себя в середине лагеря, как этому месту являющемуся самым надёжным»",
+    "ka": "„თვითონ კი, უპირველესად, ბანაკის შუაგულში იდებდა თავს, როგორც ამ ადგილისა, ყველაზე დაცულად მყოფისა“"
+   },
+   "tr": {
+    "en": "He himself, first of all, took up his position in the middle of the camp, on the ground that this was the safest place.",
+    "ru": "Сам он прежде всего располагался в середине лагеря, считая это место самым надёжным.",
+    "ka": "თვითონ კი, უპირველეს ყოვლისა, ბანაკის შუაგულში დგებოდა, რადგან ეს ადგილი ყველაზე დაცულად მიაჩნდა."
+   },
+   "r": [
+    "conj",
+    "subj",
+    "conj",
+    "conj",
+    "adv",
+    "obj",
+    "conj",
+    "adv",
+    "pred",
+    "art",
+    "attr",
+    "conj",
+    "attr",
+    "art",
+    "isubj",
+    "pnom",
+    "ipred"
+   ]
+  },
+  {
+   "g": "καὶ νῦν μὲν ἡμᾶς ὑπάγεται μένειν [διὰ τὸ διεσπάρθαι αὐτοῦ τὸ στράτευμα]·",
+   "ref": "Xen. Anab. 2.4.3",
+   "anchor": "anabasis-2-4",
+   "rel": {
+    "en": "for comparison: διὰ τό + infinitive ‘because’",
+    "ru": "для сравнения: διὰ τό + инфинитив «из-за того, что»",
+    "ka": "შედარებისთვის: διὰ τό + ინფინიტივი „იმის გამო, რომ“"
+   },
+   "parts": [
+    [
+     "διὰ τὸ",
+     {
+      "en": "preposition διά + acc. ‘because of’ with the article τό, which turns the infinitive into a noun",
+      "ru": "предлог διά + вин. п. «из-за» с артиклем τό, который субстантивирует инфинитив",
+      "ka": "წინდებული διά + ბრალდ. „გამო“ არტიკლით τό, რომელიც ინფინიტივს აარსებითებს"
+     },
+     "conj"
+    ],
+    [
+     "αὐτοῦ τὸ στράτευμα",
+     {
+      "en": "acc. sg. n. ‘his army’ — subject of the infinitive",
+      "ru": "вин. ед. ср. «его войско» — субъект инфинитива",
+      "ka": "ბრალდ. მხ. საშ. სქ. „მისი ჯარი“ — ინფინიტივის სუბიექტი"
+     },
+     "attr"
+    ],
+    [
+     "διεσπάρθαι",
+     {
+      "en": "perf. inf. pass. of διασπείρω ‘scatter’ — perfect: state ‘is scattered’",
+      "ru": "инф. перф. страд. от διασπείρω «рассеивать» — перфект: состояние «рассеяно»",
+      "ka": "διασπείρω „გაფანტვა“-ს პერფ. ინფ. ვნებ. გვ. — პერფექტი: მდგომარეობა „გაფანტულია“"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘and now he is inducing us to stay because of his army’s having been scattered’",
+    "ru": "«и сейчас он склоняет нас оставаться из-за того, что его войско рассеяно»",
+    "ka": "„და ახლა გვაიძულებს დავრჩეთ იმის გამო, რომ მისი ჯარი გაფანტულია“"
+   },
+   "tr": {
+    "en": "For now he is luring us into staying because his army is scattered.",
+    "ru": "Сейчас он удерживает нас здесь, потому что его войско рассеяно.",
+    "ka": "ახლა ის ცდილობს, აქ დაგვაყოვნოს, რადგან მისი ჯარი გაფანტულია."
+   },
+   "r": [
+    "conj",
+    "adv",
+    "conj",
+    "obj",
+    "pred",
+    "ipred",
+    "conj",
+    "art",
+    "ipred",
+    "attr",
+    "art",
+    "isubj"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+## ex 1 | Pl. Chrm. 154b | And just as he was saying this, Charmides comes in.
+0	καὶ		conj	COORD c ←ἔφη
+1	ἅμα		adv	AuxP d ←εἰσέρχεται
+2	ταῦτ’	*	obj	ADV p.acc ←ἅμα
+3	αὐτοῦ	*	isubj	SBJ p.gen ←λέγοντος
+4	λέγοντος	*	ipred	ADV verb.ptc ←εἰσέρχεται
+5	ὁ		art	ATR l.nom ←Χαρμίδης
+6	Χαρμίδης		subj	SBJ n.nom ←εἰσέρχεται
+7	εἰσέρχεται.		pred	PRED verb.ind
+## ex 2 | Xen. Symp. 1.14 | While they were dining, Philip at once tried to say something funny…
+0	δειπνούντων	*	ipred	ADV verb.ptc ←ἐπεχείρει
+1	δὲ	*	conj	AuxY b ←ἐπεχείρει
+2	αὐτῶν	*	isubj	SBJ p.gen ←δειπνούντων
+3	ὁ		art	ATR l.nom ←Φίλιππος
+4	Φίλιππος		subj	SBJ n.nom ←ἐπεχείρει
+5	γελοῖόν		attr	ATR a.acc ←τι
+6	τι		obj	OBJ p.acc ←λέγειν
+7	εὐθὺς		adv	ADV d ←ἐπεχείρει
+8	ἐπεχείρει		pred	PRED verb.ind
+9	λέγειν,		ipred	OBJ verb.inf ←ἐπεχείρει
+## ex 3 | Xen. Mem. 3.13.2 | When someone else said that he ate without any pleasure, Socrates said: ‘Acumenus teaches a good remedy for that.’
+0	ἄλλου	*	isubj	SBJ p.gen ←λέγοντος
+1	δὲ	*	conj	AuxY c ←ἔφη
+2	λέγοντος	*	ipred	ADV verb.ptc ←ἔφη
+3	ὅτι	*	conj	AuxC c ←λέγοντος
+4	ἀηδῶς	*	adv	ADV d ←ἐσθίοι
+5	ἐσθίοι	*	pred	OBJ verb.opt ←ὅτι
+6	Ἀκουμενός,		subj	SBJ n.nom ←διδάσκει
+7	ἔφη,		pred	PRED verb.ind
+8	τούτου		attr	ATR p.gen ←φάρμακον
+9	φάρμακον		obj	OBJ n.acc ←διδάσκει
+10	ἀγαθὸν		attr	ATR a.acc ←φάρμακον
+11	διδάσκει.		pred	OBJ verb.ind ←ἔφη
+## ex 4 | Xen. Symp. 9.3 | Dionysus had not yet appeared, but the pipe was already playing a Bacchic rhythm.
+0	οὔπω	*	conj	AuxZ d ←φαινομένου
+1	δὲ	*	conj	AuxY c ←ηὐλεῖτο
+2	φαινομένου	*	ipred	ADV verb.ptc ←ηὐλεῖτο
+3	τοῦ	*	art	ATR l.gen ←Διονύσου
+4	Διονύσου	*	isubj	SBJ n.gen ←φαινομένου
+5	ηὐλεῖτο		pred	PRED verb.ind
+6	ὁ		art	ATR l.nom ←ῥυθμός
+7	βακχεῖος		attr	ATR a.nom ←ῥυθμός
+8	ῥυθμός.		subj	SBJ n.nom ←ηὐλεῖτο
+## ex 5 | Thuc. 1.117.2 | When Pericles arrived, they [the Samians] were once more shut in by the fleet.
+0	ἐλθόντος	*	ipred	ADV verb.ptc ←κατεκλῄσθησαν
+1	δὲ	*	conj	AuxY b ←κατεκλῄσθησαν
+2	Περικλέους	*	isubj	SBJ n.gen ←ἐλθόντος
+3	πάλιν		adv	ADV d ←ἐλθόντος
+4	ταῖς		art	ATR l.dat ←ναυσὶ
+5	ναυσὶ		adv	ADV n.dat ←κατεκλῄσθησαν
+6	κατεκλῄσθησαν.		pred	PRED verb.ind
+## ex 6 | Isoc. 17.16 | As we could not agree, the torturers said that they would not carry out the interrogation themselves…
+0	διαφερομένων	*	ipred	ADV verb.ptc ←ἔφασαν
+1	δ’	*	conj	AuxY c ←δὲ
+2	ἡμῶν	*	isubj	SBJ p.gen ←διαφερομένων
+3	οἱ		art	ATR l.nom ←βασανισταὶ
+4	βασανισταὶ		subj	SBJ n.nom ←ἔφασαν
+5	αὐτοὶ		attr	ATR p.nom ←βασανισταὶ
+6	μὲν		conj	AuxY g ←δὲ
+7	οὐκ		conj	AuxZ d ←βασανιεῖν
+8	ἔφασαν		pred	PRED_CO verb.ind ←δὲ
+9	βασανιεῖν,		ipred	OBJ verb.inf ←ἔφασαν
+## ex 7 | Xen. Anab. 1.2.22 | So Cyrus went up into the mountains with no one stopping him, and saw the tents where the Cilicians had been keeping guard.
+0	Κῦρος		subj	SBJ n.nom ←ἀνέβη
+1	δ’		conj	AuxY c ←καὶ
+2	οὖν		conj	AuxY g ←καὶ
+3	ἀνέβη		pred	PRED_CO verb.ind ←καὶ
+4	ἐπὶ		conj	AuxP r ←ἀνέβη
+5	τὰ		art	ATR l.acc ←ὄρη
+6	ὄρη		adv	OBJ n.acc ←ἐπὶ
+7	οὐδενὸς	*	isubj	SBJ p.gen ←κωλύοντος
+8	κωλύοντος	*	ipred	ADV verb.ptc ←ἀνέβη
+9	καὶ		conj	COORD c
+10	εἶδε		pred	PRED_CO verb.ind ←καὶ
+11	τὰς		art	ATR l.acc ←σκηνὰς
+12	σκηνὰς		obj	OBJ n.acc ←εἶδε
+13	οὗ		adv	ADV d ←ἐφύλαττον
+14	οἱ		art	ATR l.nom ←Κίλικες
+15	Κίλικες		subj	SBJ a.nom ←ἐφύλαττον
+16	ἐφύλαττον.		pred	ATR verb.ind ←σκηνὰς
+## ex 8 | Thuc. 1.102.1 | And they [the Athenians] came in no small numbers, under the command of Cimon.
+0	οἱ		subj	SBJ l.nom ←ἦλθον
+1	δ’		conj	AuxY b ←ἦλθον
+2	ἦλθον		pred	PRED verb.ind
+3	Κίμωνος	*	isubj	SBJ n.gen ←στρατηγοῦντος
+4	στρατηγοῦντος	*	ipred	ADV verb.ptc ←ἦλθον
+5	πλήθει		adv	ADV n.dat ←ἦλθον
+6	οὐκ		conj	AuxZ d ←ὀλίγῳ
+7	ὀλίγῳ.		attr	ATR a.dat ←πλήθει
+## ex 9 | Lys. 1.22 | When the sun had already set, I met him as he was coming back from the country.
+0	τούτῳ		iobj	OBJ p.dat ←ἀπήντησα
+1	ἡλίου	*	isubj	SBJ n.gen ←δεδυκότος
+2	δεδυκότος	*	ipred	ADV verb.ptc ←ἀπήντησα
+3	ἰόντι		ipred	ATR verb.ptc ←τούτῳ
+4	ἐξ		conj	AuxP r ←ἰόντι
+5	ἀγροῦ		adv	ADV n.gen ←ἐξ
+6	ἀπήντησα.		pred	PRED verb.ind
+## ex 10 | Thuc. 2.2.3 | That is also why they got in unnoticed more easily: no guard had been posted in advance.
+0	ᾗ		adv	ADV d ←ἔλαθον
+1	καὶ		conj	AuxY c ←ἔλαθον
+2	ῥᾷον		adv	ADV a.acc ←ἔλαθον
+3	ἔλαθον		pred	PRED verb.ind
+4	ἐσελθόντες,		ipred	ADV verb.ptc ←ἔλαθον
+5	φυλακῆς	*	isubj	SBJ n.gen ←προκαθεστηκυίας
+6	οὐ	*	conj	AuxZ d ←προκαθεστηκυίας
+7	προκαθεστηκυίας	*	ipred	ADV verb.ptc ←ἔλαθον
+## ex 11 | Pl. Cra. 405a | [The name is] well-attuned rather, since the god is a musician.
+0	εὐάρμοστον		pnom	PNOM a.nom ←E
+1	μὲν		conj	AuxY g ←E
+2	οὖν,		conj	AuxY g ←E
+3	ἅτε	*	conj	AuxZ d ←ὄντος
+4	μουσικοῦ	*	pnom	PNOM a.gen ←ὄντος
+5	ὄντος	*	ipred	ADV verb.ptc ←E
+6	τοῦ	*	art	ATR l.gen ←θεοῦ
+7	θεοῦ	*	isubj	SBJ n.gen ←ὄντος
+## ex 12 | Xen. Oec. 3.15 | When these things go well, households grow; when they are managed badly, households decline.
+0	καὶ		conj	AuxY c ←δὲ
+1	εὖ	*	adv	ADV d ←γιγνομένων
+2	μὲν	*	conj	AuxY g ←δὲ
+3	τούτων	*	isubj	SBJ p.gen ←γιγνομένων
+4	γιγνομένων	*	ipred	ADV verb.ptc ←αὔξονται
+5	αὔξονται		pred	PRED_CO verb.ind ←δὲ
+6	οἱ		art	ATR l.nom ←οἶκοι
+7	οἶκοι,		subj	SBJ n.nom ←αὔξονται
+8	κακῶς	*	adv	ADV d ←πραττομένων
+9	δὲ	*	conj	COORD c
+10	τούτων	*	isubj	SBJ p.gen ←πραττομένων
+11	πραττομένων	*	ipred	ADV verb.ptc ←μειοῦνται
+12	οἱ		art	ATR l.nom ←οἶκοι
+13	οἶκοι		subj	SBJ n.nom ←μειοῦνται
+14	μειοῦνται.		pred	PRED_CO verb.ind ←δὲ
+## ex 13 | Pl. Tim. 41b | But if these do not come into being, the heaven will be incomplete.
+0	τούτων	*	isubj	SBJ p.gen ←γενομένων
+1	δὲ	*	conj	AuxY c ←ἔσται
+2	μὴ	*	conj	AuxZ d ←γενομένων
+3	γενομένων	*	ipred	ADV verb.ptc ←ἔσται
+4	οὐρανὸς		subj	SBJ n.nom ←ἔσται
+5	ἀτελὴς		pnom	PNOM a.nom ←ἔσται
+6	ἔσται·		pred	PRED verb.ind
+## ex 14 | Dem. 9.76 | And I believe that even now our affairs could still be put right, if this were done.
+0	καὶ		conj	AuxY c ←οἴομαι
+1	οἴομαι		pred	PRED verb.ind
+2	καὶ		conj	AuxZ c ←νῦν
+3	νῦν		adv	ADV d ←ἐπανορθωθῆναι
+4	ἔτ’		adv	ADV d ←ἐπανορθωθῆναι
+5	ἐπανορθωθῆναι		ipred	OBJ verb.inf ←οἴομαι
+6	ἂν		conj	AuxY g ←ἐπανορθωθῆναι
+7	τὰ		art	ATR l.acc ←πράγματα
+8	πράγματα		isubj	SBJ n.acc ←ἐπανορθωθῆναι
+9	τούτων	*	isubj	SBJ p.gen ←γιγνομένων
+10	γιγνομένων	*	ipred	ADV verb.ptc ←ἐπανορθωθῆναι
+## ex 15 | Isoc. 3.7 | Had these matters not been regulated, we would not be able to live with one another.
+0	ὧν	*	isubj	SBJ p.gen ←διαταχθέντων
+1	μὴ	*	conj	AuxZ d ←διαταχθέντων
+2	διαταχθέντων	*	ipred	ADV verb.ptc ←ἦμεν
+3	οὐκ		conj	AuxZ d ←οἷοί
+4	ἂν		conj	AuxY g ←ἦμεν
+5	οἷοί		pnom	PNOM p.nom ←ἦμεν
+6	τ’		conj	MWE g ←οἷοί
+7	ἦμεν		pred	PRED verb.ind
+8	οἰκεῖν		ipred	ADV verb.inf ←οἷοί
+9	μετ’		conj	AuxP r ←οἰκεῖν
+10	ἀλλήλων.		adv	ADV p.gen ←μετ’
+## ex 16 | Pl. Crito 44c | For most people will not believe that you yourself refused to leave this place, although we were eager to help.
+0	οὐ		conj	AuxZ d ←πείσονται
+1	γὰρ		conj	AuxY g ←πείσονται
+2	πείσονται		pred	PRED verb.ind
+3	οἱ		art	ATR l.nom ←πολλοὶ
+4	πολλοὶ		subj	SBJ a.nom ←πείσονται
+5	ὡς		conj	AuxC c ←πείσονται
+6	σὺ		subj	SBJ p.nom ←ἠθέλησας
+7	αὐτὸς		attr	ADV p.nom ←ἠθέλησας
+8	οὐκ		conj	AuxZ d ←ἠθέλησας
+9	ἠθέλησας		pred	OBJ verb.ind ←ὡς
+10	ἀπιέναι		ipred	OBJ verb.inf ←ἠθέλησας
+11	ἐνθένδε		adv	ADV d ←ἀπιέναι
+12	ἡμῶν	*	isubj	SBJ p.gen ←προθυμουμένων
+13	προθυμουμένων	*	ipred	ADV verb.ptc ←ἀπιέναι
+## ex 17 | Lys. 13.31 | So he denounces all these men of his own free will, though nothing compelled him to.
+0	τούτους		obj	OBJ p.acc ←ἀπογράφει
+1	μὲν		conj	AuxY g ←ἀπογράφει
+2	οὖν		conj	AuxY g ←ἀπογράφει
+3	ἅπαντας		attr	ATR a.acc ←τούτους
+4	ἑκὼν		adv	ADV a.nom ←ἀπογράφει
+5	ἀπογράφει,		pred	PRED verb.ind
+6	οὐδεμιᾶς	*	attr	ATR p.gen ←ἀνάγκης
+7	αὐτῷ	*	iobj	PNOM p.dat ←οὔσης
+8	ἀνάγκης	*	isubj	SBJ n.gen ←οὔσης
+9	οὔσης	*	ipred	ADV verb.ptc ←ἀπογράφει
+## ex 18 | Dem. 18.25 | But these men refused to do it even after I had put it in a formal decree.
+0	οὗτοι		subj	SBJ p.nom ←ἠθέλησαν
+1	δ’		conj	AuxY c ←ἠθέλησαν
+2	οὐδὲ		conj	?
+3	γράψαντος	*	ipred	ADV verb.ptc ←ἠθέλησαν
+4	ἐμοῦ	*	isubj	SBJ p.gen ←γράψαντος
+5	ταῦτα		obj	OBJ p.acc ←ποιεῖν
+6	ποιεῖν		ipred	OBJ verb.inf ←ἠθέλησαν
+7	ἠθέλησαν.		pred	PRED verb.ind
+## ex 19 | Xen. Anab. 6.1.30 | At that they burst into loud applause, feeling that Agasias had spoken well.
+0	ἐνταῦθα		adv	ADV d ←ἀνεθορύβησαν
+1	δὴ		conj	AuxY g ←ἀνεθορύβησαν
+2	ὡς	*	conj	AuxZ c ←εἰπόντος
+3	εὖ	*	adv	ADV d ←εἰπόντος
+4	εἰπόντος	*	ipred	ADV verb.ptc ←ἀνεθορύβησαν
+5	τοῦ	*	art	ATR l.gen ←Ἀγασίου
+6	Ἀγασίου	*	isubj	SBJ n.gen ←εἰπόντος
+7	ἀνεθορύβησαν.		pred	PRED verb.ind
+## ex 20 | Dem. 10.63 | So you must make your decision in the conviction that this struggle will be for our very existence…
+0	ὡς	*	conj	AuxZ c ←ἐσομένου
+1	οὖν	*	conj	AuxY g ←προσήκει
+2	ὑπὲρ	*	conj	AuxP r ←ἐσομένου
+3	τῶν	*	art	ATR l.gen ←ἐσχάτων
+4	ἐσχάτων	*	pnom	PNOM a.gen ←ὑπὲρ
+5	ἐσομένου	*	ipred	ADV verb.ptc ←προσήκει
+6	τοῦ	*	art	ATR l.gen ←ἀγῶνος
+7	ἀγῶνος	*	isubj	SBJ n.gen ←ἐσομένου
+8	οὕτω		adv	ADV d ←γιγνώσκειν
+9	προσήκει		pred	PRED verb.ind
+10	γιγνώσκειν,		ipred	SBJ_CO verb.inf ←καὶ

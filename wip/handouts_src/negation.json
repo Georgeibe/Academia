@@ -1,0 +1,1577 @@
+{
+ "id": "negation",
+ "gr": "οὐ / μή (negatio)",
+ "title": {
+  "en": "Negation: οὐ and μή",
+  "ru": "Отрицание: οὐ и μή",
+  "ka": "უარყოფა: οὐ და μή"
+ },
+ "intro": [
+  {
+   "h": {
+    "en": "What it is",
+    "ru": "Что это",
+    "ka": "რა არის"
+   },
+   "html": {
+    "en": "<p>Greek has two negative particles, <span lang=\"grc\">οὐ</span> (<span lang=\"grc\">οὐκ</span> before a smooth vowel, <span lang=\"grc\">οὐχ</span> before a rough one, <span lang=\"grc\">οὔ</span> at the end of a clause) and <span lang=\"grc\">μή</span>. Each has its own family of compounds: <span lang=\"grc\">οὐδέ / μηδέ</span> ‘and not, not even’, <span lang=\"grc\">οὔτε / μήτε</span> ‘neither … nor’, <span lang=\"grc\">οὐδείς / μηδείς</span> ‘no one, nothing’, <span lang=\"grc\">οὔποτε / μήποτε</span> ‘never’, <span lang=\"grc\">οὐκέτι / μηκέτι</span> ‘no longer’. A compound follows the same rule as its simple negative.</p><p>Both mean ‘not’, but they are not interchangeable. As a rule <span lang=\"grc\">οὐ</span> negates a <b>statement of fact</b> (what is or is not so, or would or would not be so), while <span lang=\"grc\">μή</span> negates what is <b>willed, wished, supposed or thought of in general</b>: commands, wishes, purposes, conditions, generic descriptions. In practice the choice is mostly fixed by the <b>construction</b> (mood, type of clause, kind of infinitive or participle), not by the writer’s mood at the moment. A first approximation: <span lang=\"grc\">οὐ</span> with the indicative and the potential optative in statements, <span lang=\"grc\">μή</span> with the imperative and the subjunctive.</p><p><b>Scope.</b> A negative normally belongs to the word or phrase it stands before. Some verbs fuse with <span lang=\"grc\">οὐ</span> into one idea (<span lang=\"grc\">οὔ φημι</span> ‘deny, refuse’, <span lang=\"grc\">οὐκ ἐῶ</span> ‘forbid’, <span lang=\"grc\">οὐκ ἐθέλω</span> ‘refuse’); such an <span lang=\"grc\">οὐ</span> keeps its form even inside a clause that otherwise requires <span lang=\"grc\">μή</span>. Two negatives that belong to <b>different</b> words each keep their own force: <span lang=\"grc\">εἰ μὴ Πρόξενον οὐχ ὑπεδέξαντο</span> ‘if they had not refused (lit. not-received) Proxenus’ (Goodwin § 283, 8; Smyth §§ 2691–2692, 2696, 2760).</p>",
+    "ru": "<p>В греческом две отрицательные частицы: <span lang=\"grc\">οὐ</span> (<span lang=\"grc\">οὐκ</span> перед гласным с тонким придыханием, <span lang=\"grc\">οὐχ</span> — с густым, <span lang=\"grc\">οὔ</span> в конце предложения) и <span lang=\"grc\">μή</span>. У каждой — свой ряд сложных отрицаний: <span lang=\"grc\">οὐδέ / μηδέ</span> «и не, даже не», <span lang=\"grc\">οὔτε / μήτε</span> «ни … ни», <span lang=\"grc\">οὐδείς / μηδείς</span> «никто, ничто», <span lang=\"grc\">οὔποτε / μήποτε</span> «никогда», <span lang=\"grc\">οὐκέτι / μηκέτι</span> «больше не». Сложное отрицание подчиняется тому же правилу, что и простое.</p><p>Обе частицы переводятся «не», но не взаимозаменяемы. Как правило, <span lang=\"grc\">οὐ</span> отрицает <b>утверждение о факте</b> (что есть или чего нет, что было бы или не было бы), а <span lang=\"grc\">μή</span> — то, что <b>желательно, предписано, предположено или мыслится обобщённо</b>: приказ, пожелание, цель, условие, обобщающее описание. На практике выбор почти всегда задан <b>конструкцией</b> (наклонение, тип придаточного, вид инфинитива или причастия), а не сиюминутным отношением автора. Первое приближение: <span lang=\"grc\">οὐ</span> — при изъявительном наклонении и потенциальном оптативе в утверждениях, <span lang=\"grc\">μή</span> — при повелительном наклонении и конъюнктиве.</p><p><b>Сфера действия.</b> Отрицание обычно относится к слову или группе, перед которой стоит. Некоторые глаголы сливаются с <span lang=\"grc\">οὐ</span> в одно понятие (<span lang=\"grc\">οὔ φημι</span> «отрицаю, отказываюсь», <span lang=\"grc\">οὐκ ἐῶ</span> «запрещаю», <span lang=\"grc\">οὐκ ἐθέλω</span> «отказываюсь»); такое <span lang=\"grc\">οὐ</span> сохраняется даже в придаточном, которое в остальном требует <span lang=\"grc\">μή</span>. Два отрицания, относящиеся к <b>разным</b> словам, сохраняют каждое свою силу: <span lang=\"grc\">εἰ μὴ Πρόξενον οὐχ ὑπεδέξαντο</span> «если бы они не отказались принять (букв. не не-приняли) Проксена» (Goodwin § 283, 8; Smyth §§ 2691–2692, 2696, 2760).</p>",
+    "ka": "<p>ბერძნულს ორი უარყოფითი ნაწილაკი აქვს: <span lang=\"grc\">οὐ</span> (<span lang=\"grc\">οὐκ</span> — სუსტი სუნთქვის მქონე ხმოვნის წინ, <span lang=\"grc\">οὐχ</span> — ძლიერი სუნთქვის მქონე ხმოვნის წინ, <span lang=\"grc\">οὔ</span> — წინადადების ბოლოს) და <span lang=\"grc\">μή</span>. თითოეულს თავისი რთული უარყოფითი სიტყვები აქვს: <span lang=\"grc\">οὐδέ / μηδέ</span> „და არც, არც კი“, <span lang=\"grc\">οὔτε / μήτε</span> „არც … არც“, <span lang=\"grc\">οὐδείς / μηδείς</span> „არავინ, არაფერი“, <span lang=\"grc\">οὔποτε / μήποτε</span> „არასოდეს“, <span lang=\"grc\">οὐκέτι / μηκέτι</span> „აღარ“. რთული უარყოფა იმავე წესს ემორჩილება, რასაც მარტივი.</p><p>ორივე ნიშნავს „არ“-ს, მაგრამ ერთმანეთს ვერ ცვლიან. როგორც წესი, <span lang=\"grc\">οὐ</span> უარყოფს <b>ფაქტის მტკიცებას</b> (რა არის ან არ არის, რა იქნებოდა ან არ იქნებოდა), ხოლო <span lang=\"grc\">μή</span> — იმას, რაც <b>სასურველია, ნაბრძანებია, ნავარაუდევია ან ზოგადად იგულისხმება</b>: ბრძანებას, სურვილს, მიზანს, პირობას, განზოგადებულ აღწერას. პრაქტიკაში არჩევანს თითქმის ყოველთვის <b>კონსტრუქცია</b> განსაზღვრავს (კილო, დამოკიდებული წინადადების ტიპი, ინფინიტივისა თუ მიმღეობის სახე) და არა ავტორის წამიერი განწყობა. პირველი მიახლოებით: <span lang=\"grc\">οὐ</span> — თხრობით კილოსა და პოტენციურ ოპტატივთან მტკიცებით წინადადებებში, <span lang=\"grc\">μή</span> — ბრძანებით და კავშირებით კილოებთან.</p><p><b>მოქმედების არე.</b> უარყოფა, ჩვეულებრივ, იმ სიტყვას ან ჯგუფს ეკუთვნის, რომლის წინაც დგას. ზოგი ზმნა <span lang=\"grc\">οὐ</span>-სთან ერთ ცნებად ერწყმის (<span lang=\"grc\">οὔ φημι</span> „უარვყოფ, უარს ვამბობ“, <span lang=\"grc\">οὐκ ἐῶ</span> „ვკრძალავ“, <span lang=\"grc\">οὐκ ἐθέλω</span> „უარს ვამბობ“); ასეთი <span lang=\"grc\">οὐ</span> ინარჩუნებს ფორმას იმ დამოკიდებულ წინადადებაშიც კი, რომელიც სხვა შემთხვევაში <span lang=\"grc\">μή</span>-ს მოითხოვს. <b>სხვადასხვა</b> სიტყვას მიკუთვნებული ორი უარყოფა თითოეული თავის ძალას ინარჩუნებს: <span lang=\"grc\">εἰ μὴ Πρόξενον οὐχ ὑπεδέξαντο</span> „პროქსენოსის მიღებაზე უარი რომ არ ეთქვათ“ (Goodwin § 283, 8; Smyth §§ 2691–2692, 2696, 2760).</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "How to choose: οὐ or μή",
+    "ru": "Как выбрать: οὐ или μή",
+    "ka": "როგორ ავირჩიოთ: οὐ თუ μή"
+   },
+   "html": {
+    "en": "<table><tr><th><span lang=\"grc\">οὐ</span> (fact, statement)</th><th><span lang=\"grc\">μή</span> (will, supposition, generality)</th></tr><tr><td>statements with the indicative (also unreal, with <span lang=\"grc\">ἄν</span>) and the potential optative</td><td>commands and prohibitions: imperative, <span lang=\"grc\">μή</span> + aor. subjunctive; wishes (optative, <span lang=\"grc\">εἴθε</span> + indicative)</td></tr><tr><td><span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">ὡς</span> ‘that’ clauses, causal clauses, result clauses with the indicative</td><td>purpose clauses (<span lang=\"grc\">ἵνα, ὅπως μή</span>), clauses after verbs of effort and of fearing (<span lang=\"grc\">μή</span> ‘that, lest’ is the conjunction; the negative inside a fear clause is <span lang=\"grc\">οὐ</span>: <span lang=\"grc\">μὴ οὐ</span>)</td></tr><tr><td>infinitive and participle in indirect discourse (<span lang=\"grc\">ἔφη οὐκ …, οἶδα οὐκ ὄντα</span>)</td><td>infinitive not in indirect discourse (after <span lang=\"grc\">κελεύω, βούλομαι, δεῖ, ὥστε</span> + inf.); as a rule also after verbs of hoping, promising, swearing (and of agreeing, <span lang=\"grc\">ὁμολογῶ</span>) + inf., usually future</td></tr><tr><td>participle, adjective or relative clause that describes a definite person or fact (<span lang=\"grc\">οἱ οὐκ εἰδότες</span> ‘those (particular) people who do not know’)</td><td>participle, adjective or relative clause with conditional or generic sense (<span lang=\"grc\">οἱ μὴ εἰδότες</span> ‘whoever does not know’); genitive absolute meaning ‘if’</td></tr><tr><td>main clause (apodosis) of a conditional</td><td>‘if’ clause (<span lang=\"grc\">εἰ μή, ἐὰν μή</span>) and conditional relative / temporal clauses (<span lang=\"grc\">ὃς ἂν μή, ὅταν μή</span>)</td></tr><tr><td>question expecting ‘yes’ (<span lang=\"grc\">οὐ, ἆρ’ οὐ, οὐκοῦν</span>)</td><td>question expecting ‘no’ (<span lang=\"grc\">μή, ἆρα μή, μῶν</span>); deliberative subjunctive (<span lang=\"grc\">τί μὴ ποιῶ;</span>)</td></tr></table><p>Main exceptions: the infinitive or participle of indirect discourse occasionally takes <span lang=\"grc\">μή</span> instead of <span lang=\"grc\">οὐ</span> (in emphatic declarations, especially an oracle’s answer: <span lang=\"grc\">ἀνεῖλεν ἡ Πυθία μηδένα σοφώτερον εἶναι</span>; Smyth §§ 2723–2724, CGCG 51.23); in indirect questions with <span lang=\"grc\">εἰ</span> ‘whether’ both negatives occur. <span lang=\"grc\">οὔ φημι</span> usually means ‘I deny, I refuse’, not ‘I do not say’.</p>",
+    "ru": "<table><tr><th><span lang=\"grc\">οὐ</span> (факт, утверждение)</th><th><span lang=\"grc\">μή</span> (воля, предположение, обобщение)</th></tr><tr><td>утверждения с изъявительным наклонением (в т. ч. ирреальным, с <span lang=\"grc\">ἄν</span>) и с потенциальным оптативом</td><td>приказ и запрет: повелительное наклонение, <span lang=\"grc\">μή</span> + конъюнктив аориста; пожелание (оптатив, <span lang=\"grc\">εἴθε</span> + индикатив)</td></tr><tr><td>придаточные с <span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">ὡς</span> «что», причинные, следствия с индикативом</td><td>придаточные цели (<span lang=\"grc\">ἵνα, ὅπως μή</span>), после глаголов стремления и боязни (<span lang=\"grc\">μή</span> «как бы не, что» — союз; отрицание внутри придаточного опасения — <span lang=\"grc\">οὐ</span>: <span lang=\"grc\">μὴ οὐ</span>)</td></tr><tr><td>инфинитив и причастие косвенной речи (<span lang=\"grc\">ἔφη οὐκ …, οἶδα οὐκ ὄντα</span>)</td><td>инфинитив вне косвенной речи (при <span lang=\"grc\">κελεύω, βούλομαι, δεῖ, ὥστε</span> + инф.); как правило, и при глаголах «надеяться, обещать, клясться» (а также «соглашаться», <span lang=\"grc\">ὁμολογῶ</span>) + инф., обычно буд. вр.</td></tr><tr><td>причастие, прилагательное или относительное придаточное, описывающее определённое лицо или факт (<span lang=\"grc\">οἱ οὐκ εἰδότες</span> «те (конкретные) люди, которые не знают»)</td><td>причастие, прилагательное или относительное придаточное с условным или обобщающим смыслом (<span lang=\"grc\">οἱ μὴ εἰδότες</span> «все, кто не знает»); родительный самостоятельный со значением «если»</td></tr><tr><td>главная часть (аподосис) условного периода</td><td>условное придаточное (<span lang=\"grc\">εἰ μή, ἐὰν μή</span>) и условно-относительные / временные (<span lang=\"grc\">ὃς ἂν μή, ὅταν μή</span>)</td></tr><tr><td>вопрос, ожидающий ответа «да» (<span lang=\"grc\">οὐ, ἆρ’ οὐ, οὐκοῦν</span>)</td><td>вопрос, ожидающий ответа «нет» (<span lang=\"grc\">μή, ἆρα μή, μῶν</span>); делиберативный конъюнктив (<span lang=\"grc\">τί μὴ ποιῶ;</span>)</td></tr></table><p>Главные исключения: инфинитив или причастие косвенной речи изредка получают <span lang=\"grc\">μή</span> вместо <span lang=\"grc\">οὐ</span> (в торжественных заявлениях, особенно в ответе оракула: <span lang=\"grc\">ἀνεῖλεν ἡ Πυθία μηδένα σοφώτερον εἶναι</span>; Smyth §§ 2723–2724, CGCG 51.23); в косвенных вопросах с <span lang=\"grc\">εἰ</span> «ли» встречаются оба отрицания. <span lang=\"grc\">οὔ φημι</span> обычно значит «отрицаю, отказываюсь», а не «не говорю».</p>",
+    "ka": "<table><tr><th><span lang=\"grc\">οὐ</span> (ფაქტი, მტკიცება)</th><th><span lang=\"grc\">μή</span> (ნება, ვარაუდი, განზოგადება)</th></tr><tr><td>მტკიცება თხრობით კილოში (მათ შორის ირეალური, <span lang=\"grc\">ἄν</span>-ით) და პოტენციური ოპტატივით</td><td>ბრძანება და აკრძალვა: ბრძანებითი კილო, <span lang=\"grc\">μή</span> + აორისტის კავშირებითი; სურვილი (ოპტატივი, <span lang=\"grc\">εἴθε</span> + თხრობითი)</td></tr><tr><td><span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">ὡς</span> „რომ“-იანი, მიზეზისა და თხრობითიანი შედეგის დამოკიდებული წინადადებები</td><td>მიზნის დამოკიდებული წინადადებები (<span lang=\"grc\">ἵνα, ὅπως μή</span>), ძალისხმევისა და შიშის ზმნების შემდეგ (<span lang=\"grc\">μή</span> „რომ (არ)“ — კავშირია; შიშის წინადადების შიგნით უარყოფა <span lang=\"grc\">οὐ</span>-ა: <span lang=\"grc\">μὴ οὐ</span>)</td></tr><tr><td>ირიბი ნათქვამის ინფინიტივი და მიმღეობა (<span lang=\"grc\">ἔφη οὐκ …, οἶδα οὐκ ὄντα</span>)</td><td>ინფინიტივი ირიბი ნათქვამის გარეთ (<span lang=\"grc\">κελεύω, βούλομαι, δεῖ, ὥστε</span> + ინფ.); როგორც წესი, იმედის, დაპირებისა და ფიცის (აგრეთვე თანხმობის, <span lang=\"grc\">ὁμολογῶ</span>) ზმნებთანაც + ინფ., ჩვეულებრივ მყოფადის</td></tr><tr><td>მიმღეობა, ზედსართავი ან მიმართებითი წინადადება, რომელიც განსაზღვრულ პირს ან ფაქტს აღწერს (<span lang=\"grc\">οἱ οὐκ εἰδότες</span> „ის (კონკრეტული) ადამიანები, ვინც არ იცის“)</td><td>პირობითი ან განზოგადებული აზრის მიმღეობა, ზედსართავი ან მიმართებითი წინადადება (<span lang=\"grc\">οἱ μὴ εἰδότες</span> „ყველა, ვინც არ იცის“); დამოუკიდებელი ნათესაობითი „თუ“-ს მნიშვნელობით</td></tr><tr><td>პირობითი პერიოდის მთავარი ნაწილი (აპოდოზისი)</td><td>პირობითი დამოკიდებული წინადადება (<span lang=\"grc\">εἰ μή, ἐὰν μή</span>) და პირობით-მიმართებითი / დროის წინადადებები (<span lang=\"grc\">ὃς ἂν μή, ὅταν μή</span>)</td></tr><tr><td>კითხვა, რომელიც „კი“-ს მოელის (<span lang=\"grc\">οὐ, ἆρ’ οὐ, οὐκοῦν</span>)</td><td>კითხვა, რომელიც „არა“-ს მოელის (<span lang=\"grc\">μή, ἆρα μή, μῶν</span>); სათათბირო (დელიბერაციული) კავშირებითი (<span lang=\"grc\">τί μὴ ποιῶ;</span>)</td></tr></table><p>ძირითადი გამონაკლისები: ირიბი ნათქვამის ინფინიტივს ან მიმღეობას ზოგჯერ <span lang=\"grc\">οὐ</span>-ს ნაცვლად <span lang=\"grc\">μή</span> ახლავს (საზეიმო განცხადებებში, განსაკუთრებით ორაკულის პასუხში: <span lang=\"grc\">ἀνεῖλεν ἡ Πυθία μηδένα σοφώτερον εἶναι</span>; Smyth §§ 2723–2724, CGCG 51.23); <span lang=\"grc\">εἰ</span> „თუ“-თი შემოტანილ ირიბ კითხვებში ორივე უარყოფა გვხვდება. <span lang=\"grc\">οὔ φημι</span> ჩვეულებრივ ნიშნავს „უარვყოფ, უარს ვამბობ“ და არა „არ ვამბობ“.</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "Two negatives together",
+    "ru": "Сочетания отрицаний",
+    "ka": "უარყოფათა შეერთება"
+   },
+   "html": {
+    "en": "<table><tr><th>combination</th><th>meaning</th><th>example</th></tr><tr><td>simple + following compound(s) in the same clause</td><td>the negation is <b>strengthened</b> (as in Russian «никто не…»)</td><td><span lang=\"grc\">οὐ παρῆλθεν οὐδεὶς οὐδ’ ἔδειξεν ἑαυτόν</span> ‘nobody came forward or showed himself’</td></tr><tr><td>compound + following simple, belonging to the same verb</td><td>they <b>cancel</b>: a positive statement</td><td><span lang=\"grc\">οὐδεὶς οὐκ ἔπασχέ τι</span> ‘there was no one who was not affected’ = everyone was</td></tr><tr><td><span lang=\"grc\">οὐ μή</span> + aor. subjunctive (less often fut. indicative)</td><td><b>emphatic denial</b>: ‘certainly not, never’; in the 2nd person, mostly in drama and usually with the future indicative (rarely the aor. subj.), also a strong prohibition: <span lang=\"grc\">οὐ μὴ καταβήσει</span> ‘don’t come down!’</td><td><span lang=\"grc\">οὐ μὴ παύσωμαι φιλοσοφῶν</span> ‘I shall never stop doing philosophy’</td></tr><tr><td><span lang=\"grc\">μὴ οὐ</span> + subj. / opt. after verbs of fearing (or without one)</td><td>fear that something will <b>not</b> happen (<span lang=\"grc\">μή</span> alone: that it <i>will</i> happen); without a verb of fearing: cautious ‘perhaps … not’</td><td><span lang=\"grc\">δέδοικα μὴ οὐκ ἔχω</span> ‘I fear I may not have’</td></tr><tr><td><span lang=\"grc\">μὴ οὐ</span> + infinitive after a <b>negated</b> (or rhetorically questioned) verb that would take <span lang=\"grc\">μή</span> + inf. — hindering, denying, ‘it is impossible / not right’</td><td>not translated as a double negative: ‘I do not deny that …’</td><td><span lang=\"grc\">οὐκ ἀμφισβητῶ μὴ οὐχὶ σὲ εἶναι σοφώτερον</span> ‘I do not dispute that you are wiser’</td></tr><tr><td>‘redundant’ <span lang=\"grc\">μή</span> + inf. after verbs of hindering, forbidding, denying, refraining (<span lang=\"grc\">εἴργω, ἀπαγορεύω, ἀρνοῦμαι / ἔξαρνός εἰμι, ἀπέχομαι, ἀντιλέγω</span>)</td><td>repeats the negative idea of the verb; <b>not translated</b>, may be omitted; <span lang=\"grc\">κωλύω</span> usually has the bare infinitive</td><td><span lang=\"grc\">ἀπέσχοντο μὴ … στρατεῦσαι</span> ‘they refrained from marching’</td></tr></table><p>Do not confuse <span lang=\"grc\">οὐ μή</span> with the particle combination <span lang=\"grc\">οὐ μήν</span> ‘yet, however’ and with <span lang=\"grc\">μὴ οὐ</span>: the order matters.</p>",
+    "ru": "<table><tr><th>сочетание</th><th>значение</th><th>пример</th></tr><tr><td>простое + следующее за ним сложное (одно или несколько) в одном предложении</td><td>отрицание <b>усиливается</b> (как в русском «никто не…»)</td><td><span lang=\"grc\">οὐ παρῆλθεν οὐδεὶς οὐδ’ ἔδειξεν ἑαυτόν</span> «никто не вышел и не показался»</td></tr><tr><td>сложное + следующее за ним простое при том же глаголе</td><td>отрицания <b>взаимно уничтожаются</b>: утверждение</td><td><span lang=\"grc\">οὐδεὶς οὐκ ἔπασχέ τι</span> «не было никого, кто не был бы взволнован» = все были</td></tr><tr><td><span lang=\"grc\">οὐ μή</span> + конъюнктив аориста (реже индикатив буд. вр.)</td><td><b>усиленное отрицание</b>: «ни за что, никогда»; во 2-м лице, в основном в драме и обычно с индикативом буд. вр. (редко с конъюнктивом аориста), — также резкий запрет: <span lang=\"grc\">οὐ μὴ καταβήσει</span> «не смей спускаться!»</td><td><span lang=\"grc\">οὐ μὴ παύσωμαι φιλοσοφῶν</span> «я ни за что не перестану философствовать»</td></tr><tr><td><span lang=\"grc\">μὴ οὐ</span> + конъюнктив / оптатив после глаголов боязни (или без них)</td><td>опасение, что нечто <b>не</b> произойдёт (одно <span lang=\"grc\">μή</span>: что <i>произойдёт</i>); без глагола боязни — осторожное «пожалуй, не …»</td><td><span lang=\"grc\">δέδοικα μὴ οὐκ ἔχω</span> «боюсь, что у меня не будет»</td></tr><tr><td><span lang=\"grc\">μὴ οὐ</span> + инфинитив при глаголе <b>с отрицанием</b> (или в риторическом вопросе), который сам по себе требует <span lang=\"grc\">μή</span> + инф., — препятствия, отрицания, «невозможно / несправедливо»</td><td>двойным отрицанием не переводится: «я не отрицаю, что …»</td><td><span lang=\"grc\">οὐκ ἀμφισβητῶ μὴ οὐχὶ σὲ εἶναι σοφώτερον</span> «я не спорю, что ты мудрее»</td></tr><tr><td>«избыточное» <span lang=\"grc\">μή</span> + инф. при глаголах препятствия, запрета, отрицания, воздержания (<span lang=\"grc\">εἴργω, ἀπαγορεύω, ἀρνοῦμαι / ἔξαρνός εἰμι, ἀπέχομαι, ἀντιλέγω</span>)</td><td>повторяет отрицательный смысл глагола; <b>не переводится</b>, может отсутствовать; при <span lang=\"grc\">κωλύω</span> обычно просто инфинитив</td><td><span lang=\"grc\">ἀπέσχοντο μὴ … στρατεῦσαι</span> «воздерживались от похода»</td></tr></table><p>Не путайте <span lang=\"grc\">οὐ μή</span> с сочетанием частиц <span lang=\"grc\">οὐ μήν</span> «однако, всё же» и с <span lang=\"grc\">μὴ οὐ</span>: важен порядок.</p>",
+    "ka": "<table><tr><th>შეერთება</th><th>მნიშვნელობა</th><th>მაგალითი</th></tr><tr><td>მარტივი + მის შემდეგ მდგარი რთული (ერთი ან მეტი) ერთსა და იმავე წინადადებაში</td><td>უარყოფა <b>ძლიერდება</b> (როგორც ქართულში „არავინ არ…“)</td><td><span lang=\"grc\">οὐ παρῆλθεν οὐδεὶς οὐδ’ ἔδειξεν ἑαυτόν</span> „არავინ გამოვიდა და არც გამოჩნდა“</td></tr><tr><td>რთული + მის შემდეგ მდგარი მარტივი იმავე ზმნასთან</td><td>უარყოფები ერთმანეთს <b>აბათილებენ</b>: დადებითი მტკიცება</td><td><span lang=\"grc\">οὐδεὶς οὐκ ἔπασχέ τι</span> „არავინ იყო ისეთი, ვინც არ აღელვდა“ = ყველა აღელვდა</td></tr><tr><td><span lang=\"grc\">οὐ μή</span> + აორისტის კავშირებითი (იშვიათად მყოფადის თხრობითი)</td><td><b>გაძლიერებული უარყოფა</b>: „არაფრით, არასოდეს“; მე-2 პირში, ძირითადად დრამაში და ჩვეულებრივ მყოფადის თხრობითით (იშვიათად აორ. კავშირებითით), — მკაცრი აკრძალვაც: <span lang=\"grc\">οὐ μὴ καταβήσει</span> „არ ჩამოხვიდე!“</td><td><span lang=\"grc\">οὐ μὴ παύσωμαι φιλοσοφῶν</span> „არასოდეს შევწყვეტ ფილოსოფოსობას“</td></tr><tr><td><span lang=\"grc\">μὴ οὐ</span> + კავშირებითი / ოპტატივი შიშის ზმნების შემდეგ (ან მათ გარეშე)</td><td>შიში, რომ რაღაც <b>არ</b> მოხდება (მარტო <span lang=\"grc\">μή</span>: რომ <i>მოხდება</i>); შიშის ზმნის გარეშე — ფრთხილი „ალბათ, არ …“</td><td><span lang=\"grc\">δέδοικα μὴ οὐκ ἔχω</span> „მეშინია, რომ არ მექნება“</td></tr><tr><td><span lang=\"grc\">μὴ οὐ</span> + ინფინიტივი <b>უარყოფილ</b> (ან რიტორიკულ კითხვაში მდგარ) ზმნასთან, რომელიც თავად <span lang=\"grc\">μή</span> + ინფ.-ს მოითხოვს — ხელის შეშლა, უარყოფა, „შეუძლებელია / უსამართლოა“</td><td>ორმაგ უარყოფად არ ითარგმნება: „არ უარვყოფ, რომ …“</td><td><span lang=\"grc\">οὐκ ἀμφισβητῶ μὴ οὐχὶ σὲ εἶναι σοφώτερον</span> „არ ვედავები, რომ შენ უფრო ბრძენი ხარ“</td></tr><tr><td>„ზედმეტი“ <span lang=\"grc\">μή</span> + ინფ. ხელის შეშლის, აკრძალვის, უარყოფის, თავის შეკავების ზმნებთან (<span lang=\"grc\">εἴργω, ἀπαγορεύω, ἀρνοῦμαι / ἔξαρνός εἰμι, ἀπέχομαι, ἀντιλέγω</span>)</td><td>ზმნის უარყოფით აზრს იმეორებს; <b>არ ითარგმნება</b>, შეიძლება არც იყოს; <span lang=\"grc\">κωλύω</span>-სთან ჩვეულებრივ უბრალო ინფინიტივია</td><td><span lang=\"grc\">ἀπέσχοντο μὴ … στρατεῦσαι</span> „თავს იკავებდნენ ლაშქრობისგან“</td></tr></table><p>ნუ აურევთ <span lang=\"grc\">οὐ μή</span>-ს ნაწილაკთა შეერთებაში <span lang=\"grc\">οὐ μήν</span> „თუმცა, მაინც“ და <span lang=\"grc\">μὴ οὐ</span>-ში: რიგს აქვს მნიშვნელობა.</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "Questions; related handouts",
+    "ru": "Вопросы; связь с другими пособиями",
+    "ka": "კითხვები; კავშირი სხვა სახელმძღვანელოებთან"
+   },
+   "html": {
+    "en": "<p>In a direct question <span lang=\"grc\">οὐ</span> (also <span lang=\"grc\">ἆρ’ οὐ</span>, <span lang=\"grc\">οὐκοῦν</span>) expects the answer <b>‘yes’</b>: <span lang=\"grc\">οὐ … ἐλήλυθε;</span> ‘hasn’t he come?’ (he has). <span lang=\"grc\">μή</span> (<span lang=\"grc\">ἆρα μή</span>, <span lang=\"grc\">μῶν</span> &lt; <span lang=\"grc\">μὴ οὖν</span>) expects <b>‘no’</b>: ‘surely not …?’, ‘… is it?’. Here <span lang=\"grc\">μή</span> is not translated as ‘not’. The deliberative subjunctive (‘what am I to do?’) always has <span lang=\"grc\">μή</span>.</p><p>The negatives run through the other handouts: <i>Conditional sentences</i> (<span lang=\"grc\">μή</span> in the ‘if’ clause, <span lang=\"grc\">οὐ</span> in the main clause); <i>Expressing purpose</i> (<span lang=\"grc\">ἵνα μή</span>); <i>Prohibitions: μή + aorist subjunctive and μή + present imperative</i>; <i>The deliberative subjunctive (τί ποιῶ;)</i> (always <span lang=\"grc\">μή</span>); <i>Result clauses: ὥστε with infinitive and indicative</i> (<span lang=\"grc\">ὥστε</span> + indicative: <span lang=\"grc\">οὐ</span>; + infinitive: usually <span lang=\"grc\">μή</span>); <i>Accusative with infinitive</i> (declarative infinitive: <span lang=\"grc\">οὐ</span>; dynamic infinitive: <span lang=\"grc\">μή</span>); <i>Genitive absolute</i> (<span lang=\"grc\">μή</span> when conditional or generic); <i>Indirect discourse and the oblique optative</i> and <i>Indirect discourse: an overview</i> (the negative of the original words is kept).</p>",
+    "ru": "<p>В прямом вопросе <span lang=\"grc\">οὐ</span> (также <span lang=\"grc\">ἆρ’ οὐ</span>, <span lang=\"grc\">οὐκοῦν</span>) ожидает ответа <b>«да»</b>: <span lang=\"grc\">οὐ … ἐλήλυθε;</span> «разве он не пришёл?» (пришёл). <span lang=\"grc\">μή</span> (<span lang=\"grc\">ἆρα μή</span>, <span lang=\"grc\">μῶν</span> &lt; <span lang=\"grc\">μὴ οὖν</span>) ожидает ответа <b>«нет»</b>: «неужели …?», «ведь не …?». Здесь <span lang=\"grc\">μή</span> не переводится как «не». Делиберативный конъюнктив («что мне делать?») всегда с <span lang=\"grc\">μή</span>.</p><p>Отрицания проходят через другие пособия: <i>Условные предложения</i> (<span lang=\"grc\">μή</span> в условии, <span lang=\"grc\">οὐ</span> в главной части); <i>Выражение цели</i> (<span lang=\"grc\">ἵνα μή</span>); <i>Запрещения: μή + сослагательное аориста и μή + императив настоящего времени</i>; <i>Сослагательное сомнения (τί ποιῶ;)</i> (всегда <span lang=\"grc\">μή</span>); <i>Придаточные следствия: ὥστε с инфинитивом и изъявительным</i> (<span lang=\"grc\">ὥστε</span> + индикатив: <span lang=\"grc\">οὐ</span>; + инфинитив: обычно <span lang=\"grc\">μή</span>); <i>Винительный с инфинитивом</i> (декларативный инфинитив: <span lang=\"grc\">οὐ</span>; динамический: <span lang=\"grc\">μή</span>); <i>Родительный самостоятельный</i> (<span lang=\"grc\">μή</span> при условном или обобщающем значении); <i>Косвенная речь и косвенный оптатив</i> и <i>Косвенная речь: обзор</i> (отрицание исходных слов сохраняется).</p>",
+    "ka": "<p>პირდაპირ კითხვაში <span lang=\"grc\">οὐ</span> (აგრეთვე <span lang=\"grc\">ἆρ’ οὐ</span>, <span lang=\"grc\">οὐκοῦν</span>) <b>„კი“</b>-ს მოელის: <span lang=\"grc\">οὐ … ἐλήλυθε;</span> „განა არ მოვიდა?“ (მოვიდა). <span lang=\"grc\">μή</span> (<span lang=\"grc\">ἆρα μή</span>, <span lang=\"grc\">μῶν</span> &lt; <span lang=\"grc\">μὴ οὖν</span>) <b>„არა“</b>-ს მოელის: „ნუთუ …?“. აქ <span lang=\"grc\">μή</span> „არ“-ად არ ითარგმნება. სათათბირო კავშირებითს („რა ვქნა?“) ყოველთვის <span lang=\"grc\">μή</span> ახლავს.</p><p>უარყოფები სხვა სახელმძღვანელოებშიც გვხვდება: <i>პირობითი წინადადებები</i> (<span lang=\"grc\">μή</span> პირობაში, <span lang=\"grc\">οὐ</span> მთავარ ნაწილში); <i>მიზნის გამოხატვა</i> (<span lang=\"grc\">ἵνα μή</span>); <i>აკრძალვა: μή + აორისტის კავშირებითი და μή + აწმყოს ბრძანებითი</i>; <i>ყოყმანის კავშირებითი (τί ποιῶ;)</i> (ყოველთვის <span lang=\"grc\">μή</span>); <i>შედეგის დამოკიდებული წინადადებები: ὥστε ინფინიტივით და თხრობითით</i> (<span lang=\"grc\">ὥστε</span> + თხრობითი: <span lang=\"grc\">οὐ</span>; + ინფინიტივი: ჩვეულებრივ <span lang=\"grc\">μή</span>); <i>ბრალდებითი ინფინიტივით</i> (დეკლარაციული ინფინიტივი: <span lang=\"grc\">οὐ</span>; დინამიკური: <span lang=\"grc\">μή</span>); <i>დამოუკიდებელი ნათესაობითი</i> (<span lang=\"grc\">μή</span> პირობითი ან განზოგადებული მნიშვნელობისას); <i>ირიბი ნათქვამი და ირიბი ოპტატივი</i> და <i>ირიბი ნათქვამი: მიმოხილვა</i> (თავდაპირველი სიტყვების უარყოფა ნარჩუნდება).</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "Typical mistakes",
+    "ru": "Типичные ошибки",
+    "ka": "ტიპური შეცდომები"
+   },
+   "html": {
+    "en": "<ul><li>Translating every <span lang=\"grc\">μή</span> as ‘not’. After verbs of fearing <span lang=\"grc\">μή</span> means ‘that (… may)’, <span lang=\"grc\">μὴ οὐ</span> ‘that … not’; in questions <span lang=\"grc\">μή</span> only signals the expected ‘no’; the ‘redundant’ <span lang=\"grc\">μή</span> and <span lang=\"grc\">μὴ οὐ</span> + inf. are not translated at all.</li><li>Ignoring word order: <span lang=\"grc\">οὐ … οὐδείς</span> is a strong ‘no one’, but <span lang=\"grc\">οὐδεὶς … οὐ</span> (same verb) is ‘everyone’.</li><li>Taking <span lang=\"grc\">μή</span> with a participle as automatically conditional: it may be generic (<span lang=\"grc\">ὁ μὴ εἰδώς</span> ‘whoever does not know’). <span lang=\"grc\">οὐ</span> with a participle states a fact about a definite person.</li><li>Reading <span lang=\"grc\">οὐκ ἔφη</span> as ‘he did not say’: usually ‘he said that … not’, ‘he denied / refused’. Logically the <span lang=\"grc\">οὐ</span> negates the reported infinitive, but Greek prefers to attach it to the verb of saying (<span lang=\"grc\">οὔ φημι</span>, not <span lang=\"grc\">φημὶ οὐ</span>).</li><li>Expecting <span lang=\"grc\">οὐ</span> with every infinitive after a verb of saying: verbs of hoping, promising, swearing usually take <span lang=\"grc\">μή</span> with the future infinitive; an infinitive of command (<span lang=\"grc\">εἶπε μὴ …</span> ‘told not to’) also has <span lang=\"grc\">μή</span>.</li></ul>",
+    "ru": "<ul><li>Переводить любое <span lang=\"grc\">μή</span> как «не». После глаголов боязни <span lang=\"grc\">μή</span> значит «что (как бы) …», <span lang=\"grc\">μὴ οὐ</span> — «что … не»; в вопросе <span lang=\"grc\">μή</span> лишь показывает ожидаемое «нет»; «избыточное» <span lang=\"grc\">μή</span> и <span lang=\"grc\">μὴ οὐ</span> + инф. вообще не переводятся.</li><li>Не замечать порядка слов: <span lang=\"grc\">οὐ … οὐδείς</span> — усиленное «никто не», а <span lang=\"grc\">οὐδεὶς … οὐ</span> (при том же глаголе) — «каждый».</li><li>Считать <span lang=\"grc\">μή</span> при причастии непременно условным: оно может быть обобщающим (<span lang=\"grc\">ὁ μὴ εἰδώς</span> «всякий, кто не знает»). <span lang=\"grc\">οὐ</span> при причастии сообщает факт об определённом лице.</li><li>Понимать <span lang=\"grc\">οὐκ ἔφη</span> как «он не сказал»: обычно это «сказал, что не …», «отрицал / отказался». По смыслу <span lang=\"grc\">οὐ</span> отрицает передаваемый инфинитив, но по-гречески его предпочитают ставить при глаголе речи (<span lang=\"grc\">οὔ φημι</span>, а не <span lang=\"grc\">φημὶ οὐ</span>).</li><li>Ждать <span lang=\"grc\">οὐ</span> при всяком инфинитиве после глагола речи: глаголы «надеяться, обещать, клясться» обычно берут <span lang=\"grc\">μή</span> с инфинитивом будущего времени; инфинитив приказа (<span lang=\"grc\">εἶπε μὴ …</span> «велел не …») тоже с <span lang=\"grc\">μή</span>.</li></ul>",
+    "ka": "<ul><li>ყოველი <span lang=\"grc\">μή</span>-ს „არ“-ად თარგმნა. შიშის ზმნების შემდეგ <span lang=\"grc\">μή</span> ნიშნავს „რომ (არ) …“ — ანუ „რომ მოხდება“, <span lang=\"grc\">μὴ οὐ</span> — „რომ არ …“; კითხვაში <span lang=\"grc\">μή</span> მხოლოდ მოსალოდნელ „არა“-ზე მიუთითებს; „ზედმეტი“ <span lang=\"grc\">μή</span> და <span lang=\"grc\">μὴ οὐ</span> + ინფ. სულაც არ ითარგმნება.</li><li>სიტყვათა რიგის უგულებელყოფა: <span lang=\"grc\">οὐ … οὐδείς</span> გაძლიერებული „არავინ“-ია, ხოლო <span lang=\"grc\">οὐδεὶς … οὐ</span> (იმავე ზმნასთან) — „ყველა“.</li><li>მიმღეობასთან <span lang=\"grc\">μή</span>-ს აუცილებლად პირობითად მიჩნევა: ის შეიძლება განზოგადებული იყოს (<span lang=\"grc\">ὁ μὴ εἰδώς</span> „ყველა, ვინც არ იცის“). <span lang=\"grc\">οὐ</span> მიმღეობასთან განსაზღვრული პირის შესახებ ფაქტს გადმოსცემს.</li><li><span lang=\"grc\">οὐκ ἔφη</span>-ს გაგება როგორც „არ თქვა“: ჩვეულებრივ ეს არის „თქვა, რომ არ …“, „უარყო / უარი თქვა“. აზრობრივად <span lang=\"grc\">οὐ</span> გადმოცემულ ინფინიტივს უარყოფს, მაგრამ ბერძნული მას თქმის ზმნასთან სვამს (<span lang=\"grc\">οὔ φημι</span> და არა <span lang=\"grc\">φημὶ οὐ</span>).</li><li>თქმის ზმნის შემდეგ ყოველ ინფინიტივთან <span lang=\"grc\">οὐ</span>-ს მოლოდინი: იმედის, დაპირებისა და ფიცის ზმნები ჩვეულებრივ მყოფადის ინფინიტივთან <span lang=\"grc\">μή</span>-ს იღებენ; ბრძანების ინფინიტივსაც (<span lang=\"grc\">εἶπε μὴ …</span> „უთხრა, არ …“) <span lang=\"grc\">μή</span> ახლავს.</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "See also",
+    "ru": "См. также",
+    "ka": "იხ. აგრეთვე"
+   },
+   "html": {
+    "en": "<ul><li>Goodwin, Greek Grammar § 283 (1, Note: <span lang=\"grc\">οὐ / μή</span> in indirect questions with <span lang=\"grc\">εἰ</span>; 1–2: <span lang=\"grc\">οὐ / μή</span> with the moods; 3–5: with infinitive, participle, adjective; 6: <span lang=\"grc\">μή</span> after verbs of hindering, denying; 7: <span lang=\"grc\">μὴ οὐ</span> with the infinitive; 8–9: two or more negatives), § 257 (<span lang=\"grc\">οὐ μή</span>), § 218 (<span lang=\"grc\">μή / μὴ οὐ</span> after verbs of fearing; N. 2: without a verb of fearing), § 263, 1 with Note (hindering + <span lang=\"grc\">μή</span>, <span lang=\"grc\">μὴ οὐ</span>), § 282, 2 (<span lang=\"grc\">οὐ / μή</span> in questions)</li><li>Янзина, Учебник древнегреческого языка: урок 2, § 2, с. 49 (<span lang=\"grc\">οὐ</span> и <span lang=\"grc\">μή</span>; сочетания простых и сложных отрицаний); урок 27, § 7.2, с. 207–208 (<span lang=\"grc\">ἆρ’ οὐ</span>, <span lang=\"grc\">ἆρα μή</span>, <span lang=\"grc\">μῶν</span>); урок 28, § 3, с. 218 (<span lang=\"grc\">μή / μὴ οὐ</span> после глаголов боязни); дополнительные разделы, § 7.1, с. 251 (<span lang=\"grc\">μή / μὴ οὐ</span> + инф. при глаголах запрета и отрицания; <span lang=\"grc\">ἐλπίζω</span>, <span lang=\"grc\">ὄμνυμι</span>, <span lang=\"grc\">ὑπισχνέομαι</span> + <span lang=\"grc\">μή</span>); § 9 «Отрицания», с. 256–257 (сводная таблица; <span lang=\"grc\">μὴ οὐ</span> и <span lang=\"grc\">οὐ μή</span>)</li><li>Древнегреческий язык. Начальный курс II: урок 38, с. 64 (<span lang=\"grc\">μή / μὴ οὐ</span> после глаголов боязни); урок 47, с. 125 (<span lang=\"grc\">οὐδείς / μηδείς</span>); урок 58, с. 212 (<span lang=\"grc\">οὐ φημι</span> «отрицать, отказываться»); Начальный курс III: раздел IX «Функции форм наклонения», с. 72 (<span lang=\"grc\">μή / μὴ οὐ</span> + конъюнктив без глагола боязни)</li><li>Goodwin, Greek Grammar § 257, N. (<span lang=\"grc\">οὐ μή</span> in prohibitions: fut. ind. and aor. subj.)</li><li>Goodwin, Syntax of the Moods and Tenses (1900): §§ 294–297 (<span lang=\"grc\">οὐ μή</span>: denial, prohibition), § 685 (<span lang=\"grc\">μή</span> with the infinitive after verbs of hoping, promising, swearing, agreeing), § 807 and §§ 815–817 (<span lang=\"grc\">μή</span> and <span lang=\"grc\">μὴ οὐ</span> with the infinitive)</li><li>Smyth, Greek Grammar: §§ 2688–2768 (negatives), esp. §§ 2691–2692 and 2696 (<span lang=\"grc\">οὐ</span> fused with a verb: <span lang=\"grc\">οὔ φημι</span>), §§ 2722–2726 (<span lang=\"grc\">οὐ / μή</span> with the infinitive; oracles; hoping, promising, swearing), §§ 2739–2746 (<span lang=\"grc\">μή</span> and <span lang=\"grc\">μὴ οὐ</span> after verbs of hindering, denying), §§ 2754–2756 (<span lang=\"grc\">οὐ μή</span>), §§ 2760–2761 (successive negatives)</li><li>CGCG (2019): 34.9–34.10 (<span lang=\"grc\">οὐ μή</span>; <span lang=\"grc\">μή / μὴ οὐ</span> + subj. without a verb of fearing), 38.7–38.8 (questions with <span lang=\"grc\">οὐ</span> and <span lang=\"grc\">μή / μῶν</span>), 51.23 and 51.34–51.36 (<span lang=\"grc\">μή</span>, <span lang=\"grc\">μὴ οὐ</span> with the infinitive), 56.1–56.17 (overview of negatives)</li></ul>",
+    "ru": "<ul><li>Goodwin, Greek Grammar § 283 (1, Note: <span lang=\"grc\">οὐ / μή</span> in indirect questions with <span lang=\"grc\">εἰ</span>; 1–2: <span lang=\"grc\">οὐ / μή</span> with the moods; 3–5: with infinitive, participle, adjective; 6: <span lang=\"grc\">μή</span> after verbs of hindering, denying; 7: <span lang=\"grc\">μὴ οὐ</span> with the infinitive; 8–9: two or more negatives), § 257 (<span lang=\"grc\">οὐ μή</span>), § 218 (<span lang=\"grc\">μή / μὴ οὐ</span> after verbs of fearing; N. 2: without a verb of fearing), § 263, 1 with Note (hindering + <span lang=\"grc\">μή</span>, <span lang=\"grc\">μὴ οὐ</span>), § 282, 2 (<span lang=\"grc\">οὐ / μή</span> in questions)</li><li>Янзина, Учебник древнегреческого языка: урок 2, § 2, с. 49 (<span lang=\"grc\">οὐ</span> и <span lang=\"grc\">μή</span>; сочетания простых и сложных отрицаний); урок 27, § 7.2, с. 207–208 (<span lang=\"grc\">ἆρ’ οὐ</span>, <span lang=\"grc\">ἆρα μή</span>, <span lang=\"grc\">μῶν</span>); урок 28, § 3, с. 218 (<span lang=\"grc\">μή / μὴ οὐ</span> после глаголов боязни); дополнительные разделы, § 7.1, с. 251 (<span lang=\"grc\">μή / μὴ οὐ</span> + инф. при глаголах запрета и отрицания; <span lang=\"grc\">ἐλπίζω</span>, <span lang=\"grc\">ὄμνυμι</span>, <span lang=\"grc\">ὑπισχνέομαι</span> + <span lang=\"grc\">μή</span>); § 9 «Отрицания», с. 256–257 (сводная таблица; <span lang=\"grc\">μὴ οὐ</span> и <span lang=\"grc\">οὐ μή</span>)</li><li>Древнегреческий язык. Начальный курс II: урок 38, с. 64 (<span lang=\"grc\">μή / μὴ οὐ</span> после глаголов боязни); урок 47, с. 125 (<span lang=\"grc\">οὐδείς / μηδείς</span>); урок 58, с. 212 (<span lang=\"grc\">οὐ φημι</span> «отрицать, отказываться»); Начальный курс III: раздел IX «Функции форм наклонения», с. 72 (<span lang=\"grc\">μή / μὴ οὐ</span> + конъюнктив без глагола боязни)</li><li>Goodwin, Greek Grammar § 257, N. (<span lang=\"grc\">οὐ μή</span> in prohibitions: fut. ind. and aor. subj.)</li><li>Goodwin, Syntax of the Moods and Tenses (1900): §§ 294–297 (<span lang=\"grc\">οὐ μή</span>: denial, prohibition), § 685 (<span lang=\"grc\">μή</span> with the infinitive after verbs of hoping, promising, swearing, agreeing), § 807 and §§ 815–817 (<span lang=\"grc\">μή</span> and <span lang=\"grc\">μὴ οὐ</span> with the infinitive)</li><li>Smyth, Greek Grammar: §§ 2688–2768 (negatives), esp. §§ 2691–2692 and 2696 (<span lang=\"grc\">οὐ</span> fused with a verb: <span lang=\"grc\">οὔ φημι</span>), §§ 2722–2726 (<span lang=\"grc\">οὐ / μή</span> with the infinitive; oracles; hoping, promising, swearing), §§ 2739–2746 (<span lang=\"grc\">μή</span> and <span lang=\"grc\">μὴ οὐ</span> after verbs of hindering, denying), §§ 2754–2756 (<span lang=\"grc\">οὐ μή</span>), §§ 2760–2761 (successive negatives)</li><li>CGCG (2019): 34.9–34.10 (<span lang=\"grc\">οὐ μή</span>; <span lang=\"grc\">μή / μὴ οὐ</span> + subj. without a verb of fearing), 38.7–38.8 (questions with <span lang=\"grc\">οὐ</span> and <span lang=\"grc\">μή / μῶν</span>), 51.23 and 51.34–51.36 (<span lang=\"grc\">μή</span>, <span lang=\"grc\">μὴ οὐ</span> with the infinitive), 56.1–56.17 (overview of negatives)</li></ul>",
+    "ka": "<ul><li>Goodwin, Greek Grammar § 283 (1, Note: <span lang=\"grc\">οὐ / μή</span> in indirect questions with <span lang=\"grc\">εἰ</span>; 1–2: <span lang=\"grc\">οὐ / μή</span> with the moods; 3–5: with infinitive, participle, adjective; 6: <span lang=\"grc\">μή</span> after verbs of hindering, denying; 7: <span lang=\"grc\">μὴ οὐ</span> with the infinitive; 8–9: two or more negatives), § 257 (<span lang=\"grc\">οὐ μή</span>), § 218 (<span lang=\"grc\">μή / μὴ οὐ</span> after verbs of fearing; N. 2: without a verb of fearing), § 263, 1 with Note (hindering + <span lang=\"grc\">μή</span>, <span lang=\"grc\">μὴ οὐ</span>), § 282, 2 (<span lang=\"grc\">οὐ / μή</span> in questions)</li><li>Янзина, Учебник древнегреческого языка: урок 2, § 2, с. 49 (<span lang=\"grc\">οὐ</span> и <span lang=\"grc\">μή</span>; сочетания простых и сложных отрицаний); урок 27, § 7.2, с. 207–208 (<span lang=\"grc\">ἆρ’ οὐ</span>, <span lang=\"grc\">ἆρα μή</span>, <span lang=\"grc\">μῶν</span>); урок 28, § 3, с. 218 (<span lang=\"grc\">μή / μὴ οὐ</span> после глаголов боязни); дополнительные разделы, § 7.1, с. 251 (<span lang=\"grc\">μή / μὴ οὐ</span> + инф. при глаголах запрета и отрицания; <span lang=\"grc\">ἐλπίζω</span>, <span lang=\"grc\">ὄμνυμι</span>, <span lang=\"grc\">ὑπισχνέομαι</span> + <span lang=\"grc\">μή</span>); § 9 «Отрицания», с. 256–257 (сводная таблица; <span lang=\"grc\">μὴ οὐ</span> и <span lang=\"grc\">οὐ μή</span>)</li><li>Древнегреческий язык. Начальный курс II: урок 38, с. 64 (<span lang=\"grc\">μή / μὴ οὐ</span> после глаголов боязни); урок 47, с. 125 (<span lang=\"grc\">οὐδείς / μηδείς</span>); урок 58, с. 212 (<span lang=\"grc\">οὐ φημι</span> «отрицать, отказываться»); Начальный курс III: раздел IX «Функции форм наклонения», с. 72 (<span lang=\"grc\">μή / μὴ οὐ</span> + конъюнктив без глагола боязни)</li><li>Goodwin, Greek Grammar § 257, N. (<span lang=\"grc\">οὐ μή</span> in prohibitions: fut. ind. and aor. subj.)</li><li>Goodwin, Syntax of the Moods and Tenses (1900): §§ 294–297 (<span lang=\"grc\">οὐ μή</span>: denial, prohibition), § 685 (<span lang=\"grc\">μή</span> with the infinitive after verbs of hoping, promising, swearing, agreeing), § 807 and §§ 815–817 (<span lang=\"grc\">μή</span> and <span lang=\"grc\">μὴ οὐ</span> with the infinitive)</li><li>Smyth, Greek Grammar: §§ 2688–2768 (negatives), esp. §§ 2691–2692 and 2696 (<span lang=\"grc\">οὐ</span> fused with a verb: <span lang=\"grc\">οὔ φημι</span>), §§ 2722–2726 (<span lang=\"grc\">οὐ / μή</span> with the infinitive; oracles; hoping, promising, swearing), §§ 2739–2746 (<span lang=\"grc\">μή</span> and <span lang=\"grc\">μὴ οὐ</span> after verbs of hindering, denying), §§ 2754–2756 (<span lang=\"grc\">οὐ μή</span>), §§ 2760–2761 (successive negatives)</li><li>CGCG (2019): 34.9–34.10 (<span lang=\"grc\">οὐ μή</span>; <span lang=\"grc\">μή / μὴ οὐ</span> + subj. without a verb of fearing), 38.7–38.8 (questions with <span lang=\"grc\">οὐ</span> and <span lang=\"grc\">μή / μῶν</span>), 51.23 and 51.34–51.36 (<span lang=\"grc\">μή</span>, <span lang=\"grc\">μὴ οὐ</span> with the infinitive), 56.1–56.17 (overview of negatives)</li></ul>"
+   }
+  }
+ ],
+ "examples": [
+  {
+   "g": "καί μοι, ὦ ἄνδρες Ἀθηναῖοι, [μὴ θορυβήσητε], [μηδ’ ἐὰν] δόξω τι ὑμῖν μέγα λέγειν· [οὐ] γὰρ ἐμὸν [ἐρῶ] τὸν λόγον ὃν ἂν λέγω …",
+   "ref": "Pl. Apol. 20e",
+   "anchor": "apology-20",
+   "rel": {
+    "en": "prohibition (μή) vs statement (οὐ)",
+    "ru": "запрет (μή) и утверждение (οὐ)",
+    "ka": "აკრძალვა (μή) და მტკიცება (οὐ)"
+   },
+   "parts": [
+    [
+     "μὴ",
+     {
+      "en": "negative of a prohibition",
+      "ru": "отрицание запрета",
+      "ka": "აკრძალვის უარყოფა"
+     },
+     "conj"
+    ],
+    [
+     "θορυβήσητε",
+     {
+      "en": "aor. subj. act. 2 pl. of θορυβέω ‘make an uproar’; μή + aor. subj. = prohibition ‘don’t …’",
+      "ru": "конъюнктив аор. действ. 2 л. мн. ч. от θορυβέω «шуметь»; μή + конъюнктив аориста = запрет «не …»",
+      "ka": "θορυβέω „ხმაურობა“, აორ. კავშირებითი, მოქმ. გვ., 2 პ. მრ.; μή + აორ. კავშირებითი = აკრძალვა „ნუ …“"
+     },
+     "pred"
+    ],
+    [
+     "μηδ’ ἐὰν",
+     {
+      "en": "‘not even if’: μηδέ continues the prohibition (‘do not …, not even if …’); it has the μη- form because it belongs to the prohibition",
+      "ru": "«и даже если»: μηδέ продолжает запрет («не шумите…, даже если…»); форма на μη-, потому что оно относится к запрету",
+      "ka": "„თუნდაც … (ნუ)“: μηδέ აკრძალვას აგრძელებს („ნუ იხმაურებთ …, თუნდაც …“); μη-ფორმა აქვს, რადგან აკრძალვას ეკუთვნის"
+     },
+     "conj"
+    ],
+    [
+     "οὐ",
+     {
+      "en": "negative of a plain statement",
+      "ru": "отрицание простого утверждения",
+      "ka": "მარტივი მტკიცების უარყოფა"
+     },
+     "conj"
+    ],
+    [
+     "ἐρῶ",
+     {
+      "en": "fut. ind. 1 sg. (λέγω / εἶπον) ‘I shall say’",
+      "ru": "индикатив буд. вр. 1 л. ед. ч. (λέγω / εἶπον) «скажу»",
+      "ka": "მყოფ. თხრობ., 1 პ. მხ. (λέγω / εἶπον) „ვიტყვი“"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘and to-me, men Athenians, do-not make-uproar, not-even if I-seem something to-you big to-say; for not mine shall-I-say the word that I-say …’",
+    "ru": "«и мне, мужи афиняне, не зашумите, даже если покажусь вам что-то великое говорить; ведь не моё скажу слово, которое скажу …»",
+    "ka": "„და, ათენელო კაცნო, ნუ იხმაურებთ, თუნდაც მოგეჩვენოთ, რომ რაღაც დიდს ვამბობ; რადგან არა ჩემს ვიტყვი სიტყვას, რომელსაც ვიტყვი …“"
+   },
+   "tr": {
+    "en": "And please, men of Athens, do not interrupt me with uproar, not even if you think I am making some great claim; for the words I shall speak will not be my own …",
+    "ru": "И прошу вас, афиняне, не шумите, даже если вам покажется, что я говорю что-то слишком высокое: ведь не своё слово я вам скажу …",
+    "ka": "და გთხოვთ, ათენელნო, ნუ იხმაურებთ, თუნდაც მოგეჩვენოთ, რომ რაღაც ზედმეტად დიდს ვამბობ: ის სიტყვა, რომელსაც ვიტყვი, ჩემი არ იქნება …"
+   },
+   "r": [
+    "conj",
+    "iobj",
+    "conj",
+    "-",
+    "-",
+    "conj",
+    "pred",
+    "conj",
+    "conj",
+    "pred",
+    "obj",
+    "iobj",
+    "attr",
+    "ipred",
+    "conj",
+    "conj",
+    "attr",
+    "pred",
+    "art",
+    "obj",
+    "obj",
+    "conj",
+    "pred"
+   ]
+  },
+  {
+   "g": "οἱ γὰρ στρατιῶται [οὐκ ἔφασαν ἰέναι] τοῦ πρόσω·",
+   "ref": "Xen. Anab. 1.3.1",
+   "anchor": "anabasis-1-3",
+   "rel": {
+    "en": "οὔ φημι: ‘refuse’ (οὐ in indirect discourse)",
+    "ru": "οὔ φημι: «отказываться» (οὐ в косвенной речи)",
+    "ka": "οὔ φημι: „უარის თქმა“ (οὐ ირიბ ნათქვამში)"
+   },
+   "parts": [
+    [
+     "στρατιῶται",
+     {
+      "en": "nom. pl. m. — subject of ἔφασαν (and, unexpressed, of ἰέναι)",
+      "ru": "им. мн. м. — подлежащее при ἔφασαν (и, невыраженное, при ἰέναι)",
+      "ka": "სახ. მრ. მამრ. — ἔφασαν-ის (და, გამოუხატავად, ἰέναι-ს) ქვემდებარე"
+     },
+     "subj"
+    ],
+    [
+     "οὐκ",
+     {
+      "en": "logically it negates the reported ἰέναι (‘said they would not go’), but it is attached to ἔφασαν: οὐκ ἔφασαν = ‘refused’ (Smyth § 2692)",
+      "ru": "по смыслу отрицает передаваемое ἰέναι («сказали, что не пойдут»), но присоединено к ἔφασαν: οὐκ ἔφασαν = «отказались» (Smyth § 2692)",
+      "ka": "აზრობრივად გადმოცემულ ἰέναι-ს უარყოფს („თქვეს, რომ არ წავიდოდნენ“), მაგრამ ἔφασαν-ს ერთვის: οὐκ ἔφασαν = „უარი თქვეს“ (Smyth § 2692)"
+     },
+     "conj"
+    ],
+    [
+     "ἔφασαν",
+     {
+      "en": "impf. 3 pl. of φημί; οὐκ ἔφασαν = ‘they said they would not, they refused’",
+      "ru": "имперф. 3 л. мн. ч. от φημί; οὐκ ἔφασαν = «говорили, что не …, отказывались»",
+      "ka": "φημί, იმპერფ., 3 პ. მრ.; οὐκ ἔφασαν = „ამბობდნენ, რომ არ …, უარს ამბობდნენ“"
+     },
+     "pred"
+    ],
+    [
+     "ἰέναι",
+     {
+      "en": "pres. inf. of εἶμι ‘go’ (future sense) — infinitive of indirect discourse",
+      "ru": "инф. наст. вр. от εἶμι «идти» (со значением будущего) — инфинитив косвенной речи",
+      "ka": "εἶμι „სვლა“, აწმყ. ინფ. (მყოფადის აზრით) — ირიბი ნათქვამის ინფინიტივი"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘for the soldiers said not to-go further’",
+    "ru": "«ведь воины сказали не идти дальше»",
+    "ka": "„რადგან ჯარისკაცებმა თქვეს, წინ არ წავალთო“"
+   },
+   "tr": {
+    "en": "For the soldiers refused to go any further.",
+    "ru": "Ведь воины отказались идти дальше.",
+    "ka": "რადგან ჯარისკაცებმა უარი თქვეს წინ წასვლაზე."
+   },
+   "r": [
+    "art",
+    "conj",
+    "subj",
+    "conj",
+    "pred",
+    "ipred",
+    "art",
+    "adv"
+   ]
+  },
+  {
+   "g": "οἱ δὲ Βοιωτοὶ [οὐκ ἔφασαν ἀποδώσειν], [ἢν μὴ] σφίσι ξυμμαχίαν ἰδίαν [ποιήσωνται] ὥσπερ Ἀθηναίοις.",
+   "ref": "Thuc. 5.39.3",
+   "anchor": null,
+   "rel": {
+    "en": "statement (οὐ) vs condition (μή)",
+    "ru": "утверждение (οὐ) и условие (μή)",
+    "ka": "მტკიცება (οὐ) და პირობა (μή)"
+   },
+   "parts": [
+    [
+     "οὐκ",
+     {
+      "en": "negative of the reported statement (‘they would not give it back’)",
+      "ru": "отрицание передаваемого утверждения («не отдадут»)",
+      "ka": "გადმოცემული მტკიცების უარყოფა („არ დააბრუნებენ“)"
+     },
+     "conj"
+    ],
+    [
+     "ἔφασαν",
+     {
+      "en": "impf. 3 pl. of φημί — ‘they said’ (οὐκ ἔφασαν: ‘they refused’)",
+      "ru": "имперф. 3 л. мн. ч. от φημί — «сказали» (οὐκ ἔφασαν: «отказались»)",
+      "ka": "φημί, იმპერფ., 3 პ. მრ. — „თქვეს“ (οὐκ ἔφασαν: „უარი თქვეს“)"
+     },
+     "pred"
+    ],
+    [
+     "ἀποδώσειν",
+     {
+      "en": "fut. inf. of ἀποδίδωμι ‘give back’ (they said: οὐκ ἀποδώσομεν)",
+      "ru": "инф. буд. вр. от ἀποδίδωμι «отдать назад» (они сказали: οὐκ ἀποδώσομεν)",
+      "ka": "ἀποδίδωμι „დაბრუნება“, მყოფ. ინფ. (მათ თქვეს: οὐκ ἀποδώσομεν)"
+     },
+     "ipred"
+    ],
+    [
+     "ἢν",
+     {
+      "en": "= ἐάν ‘if’",
+      "ru": "= ἐάν «если»",
+      "ka": "= ἐάν „თუ“"
+     },
+     "conj"
+    ],
+    [
+     "μὴ",
+     {
+      "en": "negative of a condition — always μή",
+      "ru": "отрицание условия — всегда μή",
+      "ka": "პირობის უარყოფა — ყოველთვის μή"
+     },
+     "conj"
+    ],
+    [
+     "ποιήσωνται",
+     {
+      "en": "aor. subj. mid. 3 pl. of ποιέω (ξυμμαχίαν ποιεῖσθαι ‘make an alliance’); subject: the Spartans; the subjunctive of the direct words is kept after the past ἔφασαν",
+      "ru": "конъюнктив аор. ср. 3 л. мн. ч. от ποιέω (ξυμμαχίαν ποιεῖσθαι «заключить союз»); подлежащее — спартанцы; конъюнктив прямой речи сохранён после прошедшего ἔφασαν",
+      "ka": "ποιέω, აორ. კავშირებითი, საშ. გვ., 3 პ. მრ. (ξυμμαχίαν ποιεῖσθαι „კავშირის დადება“); ქვემდებარე — სპარტელები; პირდაპირი ნათქვამის კავშირებითი წარსულ ἔφασαν-ის შემდეგაც შენარჩუნებულია"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘the Boeotians said not to-give-back, if not with-them an-alliance separate they-make, as with-the-Athenians’",
+    "ru": "«беотийцы сказали не отдать, если не с ними союз отдельный заключат, как с афинянами»",
+    "ka": "„ბეოტიელებმა თქვეს, არ დავაბრუნებთო, თუ მათთან ცალკე კავშირს არ დადებენ, როგორც ათენელებთან“"
+   },
+   "tr": {
+    "en": "But the Boeotians refused to give it back unless the Spartans made a separate alliance with them, as they had with the Athenians.",
+    "ru": "Но беотийцы отказались его вернуть, если (спартанцы) не заключат с ними отдельного союза, как с афинянами.",
+    "ka": "ბეოტიელებმა კი უარი თქვეს მის დაბრუნებაზე, თუ (სპარტელები) მათთან ცალკე კავშირს არ დადებდნენ, როგორც ათენელებთან."
+   },
+   "r": [
+    "art",
+    "conj",
+    "subj",
+    "conj",
+    "pred",
+    "ipred",
+    "conj",
+    "conj",
+    "iobj",
+    "obj",
+    "attr",
+    "pred",
+    "conj",
+    "iobj"
+   ]
+  },
+  {
+   "g": "οὕτως ἔμοιγε δοκεῖ, ἔφη, [ὁ μὴ εἰδὼς] τὴν αὑτοῦ δύναμιν ἀγνοεῖν ἑαυτόν.",
+   "ref": "Xen. Mem. 4.2.25",
+   "anchor": "memorabilia-4-2",
+   "rel": {
+    "en": "generic μή with a participle",
+    "ru": "обобщающее μή при причастии",
+    "ka": "განზოგადებული μή მიმღეობასთან"
+   },
+   "parts": [
+    [
+     "ὁ … εἰδὼς",
+     {
+      "en": "perf. ptc. (present meaning) of οἶδα, nom. sg. m., with the article: ‘the one who knows’ — subject of ἀγνοεῖν (δοκεῖ is personal here)",
+      "ru": "прич. перф. (со значением настоящего) от οἶδα, им. ед. м., с артиклем: «знающий» — подлежащее при ἀγνοεῖν (δοκεῖ здесь личное)",
+      "ka": "οἶδα, პერფ. მიმღ. (აწმყოს მნიშვნელობით), სახ. მხ. მამრ., არტიკლით: „ის, ვინც იცის“ — ἀγνοεῖν-ის ქვემდებარე (δοκεῖ აქ პირიანია)"
+     },
+     "subj"
+    ],
+    [
+     "μὴ",
+     {
+      "en": "generic negative: not a particular person but ‘anyone who does not know’ (ὁ οὐκ εἰδώς would point to a definite person)",
+      "ru": "обобщающее отрицание: не конкретный человек, а «всякий, кто не знает» (ὁ οὐκ εἰδώς указывало бы на определённое лицо)",
+      "ka": "განზოგადებული უარყოფა: არა კონკრეტული პირი, არამედ „ყველა, ვინც არ იცის“ (ὁ οὐκ εἰδώς განსაზღვრულ პირზე მიუთითებდა)"
+     },
+     "conj"
+    ],
+    [
+     "ἀγνοεῖν",
+     {
+      "en": "pres. inf. of ἀγνοέω ‘not know, be ignorant of’ — depends on δοκεῖ",
+      "ru": "инф. наст. вр. от ἀγνοέω «не знать» — зависит от δοκεῖ",
+      "ka": "ἀγνοέω „არ ცოდნა“, აწმყ. ინფ. — δοκεῖ-ზეა დამოკიდებული"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘so to-me it-seems, he said, the not knowing his-own power to-be-ignorant-of himself’",
+    "ru": "«так мне кажется, сказал он, не знающий своей силы не знать самого себя»",
+    "ka": "„ასე მეჩვენება, — თქვა მან, — საკუთარი ძალის არმცოდნეს საკუთარი თავი არ სცოდნია“"
+   },
+   "tr": {
+    "en": "‘So it seems to me,’ he said: ‘whoever does not know his own capacity does not know himself.’",
+    "ru": "«Мне кажется, — сказал он, — что так: кто не знает своих возможностей, тот не знает самого себя».",
+    "ka": "„მე ასე მგონია, — თქვა მან, — ვინც საკუთარ შესაძლებლობებს არ იცნობს, ის საკუთარ თავსაც არ იცნობს“."
+   },
+   "r": [
+    "adv",
+    "iobj",
+    "pred",
+    "pred",
+    "art",
+    "conj",
+    "subj",
+    "art",
+    "attr",
+    "obj",
+    "ipred",
+    "obj"
+   ]
+  },
+  {
+   "g": "κἀκεῖνος [ἀδικεῖν] μὲν [ὡμολόγει], ἠντεβόλει δὲ καὶ [ἱκέτευε μὴ ἀποκτεῖναι] ἀλλ’ ἀργύριον πράξασθαι.",
+   "ref": "Lys. 1.25",
+   "anchor": null,
+   "rel": {
+    "en": "statement vs request: declarative and dynamic infinitive",
+    "ru": "утверждение и просьба: декларативный и динамический инфинитив",
+    "ka": "მტკიცება და თხოვნა: დეკლარაციული და დინამიკური ინფინიტივი"
+   },
+   "parts": [
+    [
+     "ὡμολόγει",
+     {
+      "en": "impf. 3 sg. of ὁμολογέω ‘admitted’ — its infinitive reports a statement (declarative infinitive); note that after ὁμολογῶ a negated infinitive often has μή (Goodwin MT § 685)",
+      "ru": "имперф. 3 л. ед. ч. от ὁμολογέω «признавал» — инфинитив передаёт утверждение (декларативный инфинитив); заметьте: при ὁμολογῶ отрицаемый инфинитив часто получает μή (Goodwin MT § 685)",
+      "ka": "ὁμολογέω, იმპერფ., 3 პ. მხ. „აღიარებდა“ — ინფინიტივი მტკიცებას გადმოსცემს (დეკლარაციული ინფინიტივი); შენიშვნა: ὁμολογῶ-სთან უარყოფილ ინფინიტივს ხშირად μή ახლავს (Goodwin MT § 685)"
+     },
+     "pred"
+    ],
+    [
+     "ἀδικεῖν",
+     {
+      "en": "pres. inf. of ἀδικέω ‘be in the wrong’ — declarative infinitive",
+      "ru": "инф. наст. вр. от ἀδικέω «быть виноватым» — декларативный инфинитив",
+      "ka": "ἀδικέω „დამნაშავეობა“, აწმყ. ინფ. — დეკლარაციული ინფინიტივი"
+     },
+     "ipred"
+    ],
+    [
+     "ἱκέτευε",
+     {
+      "en": "impf. 3 sg. of ἱκετεύω ‘begged’ — a verb of asking: the infinitive expresses what is wanted",
+      "ru": "имперф. 3 л. ед. ч. от ἱκετεύω «умолял» — глагол просьбы: инфинитив выражает желаемое",
+      "ka": "ἱκετεύω, იმპერფ., 3 პ. მხ. „ევედრებოდა“ — თხოვნის ზმნა: ინფინიტივი სასურველს გამოხატავს"
+     },
+     "pred"
+    ],
+    [
+     "μὴ",
+     {
+      "en": "negative of a request (dynamic infinitive) — μή",
+      "ru": "отрицание при просьбе (динамический инфинитив) — μή",
+      "ka": "თხოვნის უარყოფა (დინამიკური ინფინიტივი) — μή"
+     },
+     "conj"
+    ],
+    [
+     "ἀποκτεῖναι",
+     {
+      "en": "aor. inf. of ἀποκτείνω ‘kill’ — aspect only (the act as a whole), no time reference",
+      "ru": "инф. аор. от ἀποκτείνω «убить» — только вид (действие в целом), без значения времени",
+      "ka": "ἀποκτείνω „მოკვლა“, აორ. ინფ. — მხოლოდ ასპექტი (მოქმედება მთლიანად), დროის მნიშვნელობის გარეშე"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘and-he to-do-wrong admitted, but entreated and begged not to-kill (him) but money to-exact’",
+    "ru": "«и тот виноватым быть признавал, но упрашивал и умолял не убивать, а деньги взыскать»",
+    "ka": "„ისიც დანაშაულს აღიარებდა, მაგრამ მემუდარებოდა და მევედრებოდა, არ მომეკლა, არამედ ფული გამომერთმია“"
+   },
+   "tr": {
+    "en": "He admitted that he was in the wrong, but begged and implored me not to kill him but to take money instead.",
+    "ru": "Тот признавал, что виноват, но умолял и упрашивал не убивать его, а взять с него деньги.",
+    "ka": "ისიც აღიარებდა, რომ დამნაშავე იყო, მაგრამ მემუდარებოდა და მევედრებოდა, არ მომეკლა, არამედ ფული გამომერთმია."
+   },
+   "r": [
+    "subj",
+    "ipred",
+    "conj",
+    "pred",
+    "pred",
+    "conj",
+    "conj",
+    "pred",
+    "conj",
+    "ipred",
+    "conj",
+    "obj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "καὶ [ὀμόσαντες] ὅρκους [ἦ μὴν μὴ μνησικακήσειν], ἔτι καὶ νῦν ὁμοῦ τε πολιτεύονται καὶ τοῖς ὅρκοις ἐμμένει ὁ δῆμος.",
+   "ref": "Xen. Hell. 2.4.43",
+   "anchor": null,
+   "rel": {
+    "en": "oath + fut. inf.: μή",
+    "ru": "клятва + инф. буд. вр.: μή",
+    "ka": "ფიცი + მყოფ. ინფ.: μή"
+   },
+   "parts": [
+    [
+     "ὀμόσαντες",
+     {
+      "en": "aor. ptc. act. nom. pl. m. of ὄμνυμι ‘having sworn’",
+      "ru": "прич. аор. действ. им. мн. м. от ὄμνυμι «поклявшись»",
+      "ka": "ὄμνυμι, აორ. მიმღ., მოქმ. გვ., სახ. მრ. მამრ. „დაიფიცეს რა“"
+     },
+     "ipred"
+    ],
+    [
+     "ἦ μὴν",
+     {
+      "en": "formula of an oath: ‘verily, truly’",
+      "ru": "клятвенная формула: «воистину»",
+      "ka": "ფიცის ფორმულა: „ჭეშმარიტად“"
+     },
+     "conj"
+    ],
+    [
+     "μὴ",
+     {
+      "en": "verbs of swearing, promising, hoping take μή with the infinitive as a rule, though it reports what will be",
+      "ru": "при глаголах клятвы, обещания, надежды при инфинитиве, как правило, μή, хотя он и сообщает о будущем факте",
+      "ka": "ფიცის, დაპირებისა და იმედის ზმნებთან ინფინიტივს, როგორც წესი, μή ახლავს, თუმცა ის მომავალ ფაქტს გადმოსცემს"
+     },
+     "conj"
+    ],
+    [
+     "μνησικακήσειν",
+     {
+      "en": "fut. inf. of μνησικακέω ‘bear a grudge for past wrongs’",
+      "ru": "инф. буд. вр. от μνησικακέω «помнить зло, мстить за прошлое»",
+      "ka": "μνησικακέω „წარსული წყენის გახსენება“, მყოფ. ინფ."
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘and having-sworn oaths truly not to-remember-wrongs, still even now together they-live-as-citizens, and to-the oaths keeps the people’",
+    "ru": "«и поклявшись клятвами воистину не помнить зла, ещё и ныне вместе живут как граждане, и клятвам верен народ»",
+    "ka": "„და ფიცის დადებით, რომ ჭეშმარიტად წარსულ წყენას არ გაიხსენებდნენ, დღემდე ერთად ცხოვრობენ, და ხალხი ფიცს იცავს“"
+   },
+   "tr": {
+    "en": "And having sworn oaths that they would bear no grudge for the past, they still live together as fellow citizens even now, and the people abide by their oaths.",
+    "ru": "И, поклявшись не мстить за прошлое, они и поныне живут вместе как сограждане, и народ верен клятвам.",
+    "ka": "და მას შემდეგ, რაც დაიფიცეს, რომ წარსულ წყენას არ გაიხსენებდნენ, დღემდე ერთად ცხოვრობენ როგორც თანამოქალაქეები, და ხალხი ფიცის ერთგული რჩება."
+   },
+   "r": [
+    "conj",
+    "ipred",
+    "obj",
+    "conj",
+    "conj",
+    "conj",
+    "ipred",
+    "adv",
+    "conj",
+    "adv",
+    "adv",
+    "conj",
+    "pred",
+    "conj",
+    "art",
+    "iobj",
+    "pred",
+    "art",
+    "subj"
+   ]
+  },
+  {
+   "g": "[οὐ] τοίνυν [παρῆλθεν οὐδεὶς οὐδ’] ἔδειξεν ἑαυτόν.",
+   "ref": "Dem. 19.117",
+   "anchor": null,
+   "rel": {
+    "en": "simple + compound: strengthened",
+    "ru": "простое + сложное: усиление",
+    "ka": "მარტივი + რთული: გაძლიერება"
+   },
+   "parts": [
+    [
+     "οὐ",
+     {
+      "en": "simple negative, first",
+      "ru": "простое отрицание — первым",
+      "ka": "მარტივი უარყოფა — პირველად"
+     },
+     "conj"
+    ],
+    [
+     "παρῆλθεν",
+     {
+      "en": "aor. 3 sg. of παρέρχομαι ‘came forward (to speak)’",
+      "ru": "аор. 3 л. ед. ч. от παρέρχομαι «выступил (с речью)»",
+      "ka": "παρέρχομαι, აორ., 3 პ. მხ. „გამოვიდა (სიტყვით)“"
+     },
+     "pred"
+    ],
+    [
+     "οὐδεὶς",
+     {
+      "en": "compound negative, nom. sg. m. — subject; after οὐ it strengthens the negation",
+      "ru": "сложное отрицание, им. ед. м. — подлежащее; после οὐ усиливает отрицание",
+      "ka": "რთული უარყოფა, სახ. მხ. მამრ. — ქვემდებარე; οὐ-ს შემდეგ უარყოფას აძლიერებს"
+     },
+     "subj"
+    ],
+    [
+     "οὐδ’",
+     {
+      "en": "‘nor’ — a further compound, the negation continues",
+      "ru": "«и не» — ещё одно сложное отрицание, отрицание продолжается",
+      "ka": "„და არც“ — კიდევ ერთი რთული უარყოფა, უარყოფა გრძელდება"
+     },
+     "conj"
+    ]
+   ],
+   "lit": {
+    "en": "‘not then came-forward no-one nor showed himself’",
+    "ru": "«не вышел, стало быть, никто и не показался»",
+    "ka": "„არ გამოვიდა მაშ არავინ და არც გამოჩნდა“"
+   },
+   "tr": {
+    "en": "Well then, nobody came forward or even showed himself.",
+    "ru": "Так вот, никто не выступил и даже не показался.",
+    "ka": "ასე რომ, არავინ გამოვიდა და არც კი გამოჩნდა."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "pred",
+    "subj",
+    "conj",
+    "pred",
+    "obj"
+   ]
+  },
+  {
+   "g": "ἐν καπηλείῳ δὲ φαγεῖν ἢ πιεῖν [οὐδεὶς οὐδ’ ἂν] οἰκέτης ἐπιεικὴς [ἐτόλμησεν]·",
+   "ref": "Isoc. 7.49",
+   "anchor": null,
+   "rel": {
+    "en": "compound + compound: strengthened",
+    "ru": "сложное + сложное: усиление",
+    "ka": "რთული + რთული: გაძლიერება"
+   },
+   "parts": [
+    [
+     "οὐδεὶς",
+     {
+      "en": "‘no one’, nom. sg. m. — subject",
+      "ru": "«никто», им. ед. м. — подлежащее",
+      "ka": "„არავინ“, სახ. მხ. მამრ. — ქვემდებარე"
+     },
+     "subj"
+    ],
+    [
+     "οὐδ’",
+     {
+      "en": "‘not even’ (with οἰκέτης) — a second compound negative: the negation is strengthened, not cancelled",
+      "ru": "«даже не» (при οἰκέτης) — второе сложное отрицание: отрицание усиливается, а не уничтожается",
+      "ka": "„თვით … -იც კი“ (οἰκέτης-თან) — მეორე რთული უარყოფა: უარყოფა ძლიერდება და არ ბათილდება"
+     },
+     "conj"
+    ],
+    [
+     "ἂν",
+     {
+      "en": "with the aorist indicative: ‘would have …’ (past potential)",
+      "ru": "с индикативом аориста: «осмелился бы» (потенциальность в прошлом)",
+      "ka": "აორისტის თხრობითთან: „გაბედავდა“ (წარსულის პოტენციალი)"
+     },
+     "conj"
+    ],
+    [
+     "ἐτόλμησεν",
+     {
+      "en": "aor. ind. 3 sg. of τολμάω ‘dared’",
+      "ru": "индикатив аор. 3 л. ед. ч. от τολμάω «осмелился»",
+      "ka": "τολμάω, აორ. თხრობ., 3 პ. მხ. „გაბედა“"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘in a-tavern to-eat or to-drink no-one, not-even a-decent servant, would have-dared’",
+    "ru": "«в харчевне есть или пить никто, ни даже порядочный слуга, не осмелился бы»",
+    "ka": "„დუქანში ჭამას ან სმას ვერავინ, თვით წესიერი მსახურიც კი, ვერ გაბედავდა“"
+   },
+   "tr": {
+    "en": "No one — not even a respectable servant — would have dared to eat or drink in a tavern.",
+    "ru": "А есть или пить в харчевне никто — даже порядочный слуга — не осмелился бы.",
+    "ka": "ხოლო დუქანში ჭამას ან სმას ვერავინ გაბედავდა — თვით წესიერი მსახურიც კი."
+   },
+   "r": [
+    "conj",
+    "adv",
+    "conj",
+    "ipred",
+    "conj",
+    "ipred",
+    "subj",
+    "conj",
+    "conj",
+    "subj",
+    "attr",
+    "pred"
+   ]
+  },
+  {
+   "g": "ἔπειτα τῶν ὁρώντων [οὐδεὶς οὐκ ἔπασχέ] τι τὴν ψυχὴν ὑπ’ ἐκείνου.",
+   "ref": "Xen. Symp. 1.9",
+   "anchor": "symposium-1",
+   "rel": {
+    "en": "compound + simple: cancelled (= everyone)",
+    "ru": "сложное + простое: уничтожение (= все)",
+    "ka": "რთული + მარტივი: გაბათილება (= ყველა)"
+   },
+   "parts": [
+    [
+     "οὐδεὶς",
+     {
+      "en": "‘no one’, nom. sg. m. — subject; the compound stands first",
+      "ru": "«никто», им. ед. м. — подлежащее; сложное отрицание стоит первым",
+      "ka": "„არავინ“, სახ. მხ. მამრ. — ქვემდებარე; რთული უარყოფა პირველია"
+     },
+     "subj"
+    ],
+    [
+     "οὐκ",
+     {
+      "en": "simple negative after the compound, with the same verb: the two cancel → ‘everyone was …’",
+      "ru": "простое отрицание после сложного при том же глаголе: оба взаимно уничтожаются → «каждый …»",
+      "ka": "მარტივი უარყოფა რთულის შემდეგ იმავე ზმნასთან: ერთმანეთს აბათილებენ → „ყველა …“"
+     },
+     "conj"
+    ],
+    [
+     "ἔπασχέ",
+     {
+      "en": "impf. 3 sg. of πάσχω ‘experienced, was affected’ (accent from the enclitic τι)",
+      "ru": "имперф. 3 л. ед. ч. от πάσχω «испытывал, был взволнован» (ударение — из-за энклитики τι)",
+      "ka": "πάσχω, იმპერფ., 3 პ. მხ. „განიცდიდა, ღელავდა“ (მახვილი — ენკლიტიკის τι-ს გამო)"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘then of-those-watching no-one not was-affected somewhat in-the soul by him’",
+    "ru": "«затем из смотревших никто не не испытывал чего-то в душе от него»",
+    "ka": "„შემდეგ მაყურებელთაგან არავინ არ განიცდიდა რამეს სულში მისგან“"
+   },
+   "tr": {
+    "en": "And then there was no one among the onlookers whose soul was not stirred by him.",
+    "ru": "Затем, из тех, кто смотрел, не было никого, в чьей душе он не пробудил бы волнения.",
+    "ka": "შემდეგ კი მაყურებელთაგან არავინ იყო ისეთი, ვისაც მის გამო სული არ შეძროდა."
+   },
+   "r": [
+    "adv",
+    "art",
+    "attr",
+    "subj",
+    "conj",
+    "pred",
+    "obj",
+    "art",
+    "adv",
+    "conj",
+    "iobj"
+   ]
+  },
+  {
+   "g": "… καὶ ἕωσπερ ἂν ἐμπνέω καὶ οἷός τε ὦ, [οὐ μὴ παύσωμαι] φιλοσοφῶν …",
+   "ref": "Pl. Apol. 29d",
+   "anchor": "apology-29",
+   "rel": {
+    "en": "οὐ μή + aor. subj.: emphatic denial",
+    "ru": "οὐ μή + конъюнктив аориста: усиленное отрицание",
+    "ka": "οὐ μή + აორ. კავშირებითი: გაძლიერებული უარყოფა"
+   },
+   "parts": [
+    [
+     "οὐ μὴ",
+     {
+      "en": "double negative = ‘certainly not, never’ (the two do not cancel)",
+      "ru": "двойное отрицание = «ни за что, никогда» (не уничтожают друг друга)",
+      "ka": "ორმაგი უარყოფა = „არაფრით, არასოდეს“ (ერთმანეთს არ აბათილებენ)"
+     },
+     "conj"
+    ],
+    [
+     "παύσωμαι",
+     {
+      "en": "aor. subj. mid. 1 sg. of παύω; with οὐ μή it has the force of an emphatic future ‘I shall (not) stop’",
+      "ru": "конъюнктив аор. ср. 1 л. ед. ч. от παύω; с οὐ μή — значение усиленного будущего «(не) перестану»",
+      "ka": "παύω, აორ. კავშირებითი, საშ. გვ., 1 პ. მხ.; οὐ μή-სთან გაძლიერებული მყოფადის ძალა აქვს „(არ) შევწყვეტ“"
+     },
+     "pred"
+    ],
+    [
+     "φιλοσοφῶν",
+     {
+      "en": "pres. ptc. nom. sg. m. of φιλοσοφέω — supplementary participle with παύομαι",
+      "ru": "прич. наст. вр. им. ед. м. от φιλοσοφέω — предикативное причастие при παύομαι",
+      "ka": "φιλοσοφέω, აწმყ. მიმღ., სახ. მხ. მამრ. — დამატებითი მიმღეობა παύομαι-სთან"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘and as-long-as I-breathe and am able, not not shall-I-stop philosophizing’",
+    "ru": "«и пока дышу и в силах, не не перестану философствуя»",
+    "ka": "„და სანამ ვსუნთქავ და ძალა შემწევს, არა და არ შევწყვეტ ფილოსოფოსობას“"
+   },
+   "tr": {
+    "en": "… and as long as I draw breath and am able, I will never stop practising philosophy …",
+    "ru": "… и пока я дышу и в силах, я ни за что не перестану философствовать …",
+    "ka": "… და სანამ ვსუნთქავ და ძალა შემწევს, არასოდეს შევწყვეტ ფილოსოფოსობას …"
+   },
+   "r": [
+    "conj",
+    "conj",
+    "conj",
+    "pred",
+    "conj",
+    "pnom",
+    "conj",
+    "pred",
+    "conj",
+    "conj",
+    "pred",
+    "ipred"
+   ]
+  },
+  {
+   "g": "καὶ τοῦτο γὰρ εὖ εἰδέναι χρὴ ὅτι [οὐ μὴ δυνήσεται] Κῦρος εὑρεῖν ὅ τι αὑτῷ μὲν ἐπ’ ἀγαθῷ χρήσεται, ἡμῖν δὲ οὔ …",
+   "ref": "Xen. Cyr. 8.1.5",
+   "anchor": "cyropaedia-8-1",
+   "rel": {
+    "en": "οὐ μή + fut. ind.",
+    "ru": "οὐ μή + индикатив буд. вр.",
+    "ka": "οὐ μή + მყოფ. თხრობითი"
+   },
+   "parts": [
+    [
+     "οὐ μὴ",
+     {
+      "en": "emphatic denial: ‘never, by no means’",
+      "ru": "усиленное отрицание: «никак, ни за что»",
+      "ka": "გაძლიერებული უარყოფა: „ვერაფრით, არასოდეს“"
+     },
+     "conj"
+    ],
+    [
+     "δυνήσεται",
+     {
+      "en": "fut. ind. 3 sg. of δύναμαι ‘will be able’ (the future indicative instead of the usual aor. subj.)",
+      "ru": "индикатив буд. вр. 3 л. ед. ч. от δύναμαι «сможет» (индикатив будущего вместо обычного конъюнктива аориста)",
+      "ka": "δύναμαι, მყოფ. თხრობ., 3 პ. მხ. „შეძლებს“ (მყოფადის თხრობითი ჩვეულებრივი აორ. კავშირებითის ნაცვლად)"
+     },
+     "pred"
+    ],
+    [
+     "Κῦρος",
+     {
+      "en": "nom. sg. m. — subject",
+      "ru": "им. ед. м. — подлежащее",
+      "ka": "სახ. მხ. მამრ. — ქვემდებარე"
+     },
+     "subj"
+    ],
+    [
+     "οὔ",
+     {
+      "en": "οὐ at the end of a clause (accented): ‘but not for us’ — a plain statement",
+      "ru": "οὐ в конце предложения (с ударением): «а нам — нет» — простое утверждение",
+      "ka": "οὐ წინადადების ბოლოს (მახვილით): „ჩვენთვის კი — არა“ — მარტივი მტკიცება"
+     },
+     "conj"
+    ]
+   ],
+   "lit": {
+    "en": "‘and this one-must know well, that not not will-be-able Cyrus to-find what for-himself for good he-will-use, but for-us not’",
+    "ru": "«и это ведь хорошо знать нужно, что не не сможет Кир найти то, что себе на благо употребит, а нам — нет»",
+    "ka": "„ესეც ხომ კარგად უნდა ვიცოდეთ, რომ ვერა და ვერ შეძლებს კვიროსი იპოვოს ის, რასაც თავის სასიკეთოდ გამოიყენებს, ჩვენთვის კი — არა“"
+   },
+   "tr": {
+    "en": "For this too we must know well: Cyrus will never be able to find anything he can use to his own advantage but not to ours …",
+    "ru": "Ведь и это нужно хорошо понимать: Кир никак не сможет найти ничего такого, что пошло бы на пользу ему, но не нам …",
+    "ka": "რადგან ესეც კარგად უნდა ვიცოდეთ: კვიროსი ვერაფრით ვერ იპოვის ისეთს, რაც მას წაადგება, ჩვენ კი — არა …"
+   },
+   "r": [
+    "conj",
+    "obj",
+    "conj",
+    "adv",
+    "ipred",
+    "pred",
+    "conj",
+    "conj",
+    "conj",
+    "pred",
+    "subj",
+    "ipred",
+    "obj",
+    "obj",
+    "iobj",
+    "conj",
+    "conj",
+    "adv",
+    "pred",
+    "iobj",
+    "conj",
+    "conj"
+   ]
+  },
+  {
+   "g": "οἱ δὲ βουλόμενοι αὐτὸν ἀπολέσαι, [δεδιότες μὴ οὐκ ἀποκτείνωσιν] ἐν τῷ δικαστηρίῳ, πείθουσι Νικόμαχον νόμον ἀποδεῖξαι …",
+   "ref": "Lys. 30.10–11",
+   "anchor": null,
+   "rel": {
+    "en": "μὴ οὐ after a verb of fearing",
+    "ru": "μὴ οὐ после глагола боязни",
+    "ka": "μὴ οὐ შიშის ზმნის შემდეგ"
+   },
+   "parts": [
+    [
+     "δεδιότες",
+     {
+      "en": "perf. ptc. (present meaning) nom. pl. m. of δείδω ‘fearing’",
+      "ru": "прич. перф. (со значением настоящего) им. мн. м. от δείδω «боясь»",
+      "ka": "δείδω, პერფ. მიმღ. (აწმყოს მნიშვნელობით), სახ. მრ. მამრ. „შიშობდნენ რა“"
+     },
+     "ipred"
+    ],
+    [
+     "μὴ",
+     {
+      "en": "‘that’ (‘lest’) — introduces the object of fear; not a negation here",
+      "ru": "«что, как бы» — вводит предмет опасения; здесь не отрицание",
+      "ka": "„რომ“ — შიშის საგანს შემოიტანს; აქ უარყოფა არ არის"
+     },
+     "conj"
+    ],
+    [
+     "οὐκ",
+     {
+      "en": "the real negation: they fear that something will NOT happen",
+      "ru": "настоящее отрицание: боятся, что нечто НЕ произойдёт",
+      "ka": "ნამდვილი უარყოფა: ეშინიათ, რომ რაღაც არ მოხდება"
+     },
+     "conj"
+    ],
+    [
+     "ἀποκτείνωσιν",
+     {
+      "en": "aor. subj. act. 3 pl. of ἀποκτείνω ‘(get) him put to death’ (the present subjunctive has the same form; the aorist suits a single outcome); subjunctive after the historic present πείθουσι",
+      "ru": "конъюнктив аор. действ. 3 л. мн. ч. от ἀποκτείνω «(добиться) его казни» (конъюнктив настоящего времени имеет ту же форму; аорист соответствует однократному исходу); конъюнктив после исторического настоящего πείθουσι",
+      "ka": "ἀποκτείνω, აორ. კავშირებითი, მოქმ. გვ., 3 პ. მრ. „(მისი) სიკვდილით დასჯა“ (აწმყოს კავშირებითს იგივე ფორმა აქვს; აორისტი ერთჯერად შედეგს შეესაბამება); კავშირებითი ისტორიული აწმყოს πείθουσι-ს შემდეგ"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘and those wishing him to-destroy, fearing lest not they-kill (him) in the court, persuade Nicomachus a-law to-produce …’",
+    "ru": "«а желающие его погубить, боясь, как бы не не убили в суде, убеждают Никомаха закон предъявить …»",
+    "ka": "„ხოლო მისი დაღუპვის მსურველნი, შიშობდნენ რა, რომ სასამართლოში ვერ მოკლავდნენ, არწმუნებენ ნიკომაქოსს, კანონი წარმოადგინოს …“"
+   },
+   "tr": {
+    "en": "But those who wanted to destroy him, afraid that they might not get him condemned to death in the law-court, persuade Nicomachus to produce a law …",
+    "ru": "А те, кто хотел его погубить, опасаясь, что в суде им не удастся добиться его казни, уговаривают Никомаха предъявить закон …",
+    "ka": "ხოლო ისინი, ვისაც მისი დაღუპვა სურდა, შიშობდნენ, რომ სასამართლოში მის სიკვდილით დასჯას ვერ მიაღწევდნენ, და ნიკომაქოსს არწმუნებენ, კანონი წარმოადგინოს …"
+   },
+   "r": [
+    "art",
+    "conj",
+    "subj",
+    "obj",
+    "ipred",
+    "ipred",
+    "conj",
+    "conj",
+    "pred",
+    "conj",
+    "art",
+    "adv",
+    "pred",
+    "obj",
+    "obj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ὥστε οὐ τοῦτο [δέδοικα, μὴ οὐκ ἔχω] ὅ τι δῶ ἑκάστῳ τῶν φίλων, ἂν εὖ γένηται, ἀλλὰ [μὴ οὐκ ἔχω] ἱκανοὺς οἷς δῶ.",
+   "ref": "Xen. Anab. 1.7.7",
+   "anchor": "anabasis-1-7",
+   "rel": {
+    "en": "μὴ οὐ after a verb of fearing",
+    "ru": "μὴ οὐ после глагола боязни",
+    "ka": "μὴ οὐ შიშის ზმნის შემდეგ"
+   },
+   "parts": [
+    [
+     "δέδοικα",
+     {
+      "en": "perf. (present meaning) 1 sg. of δείδω ‘I fear’",
+      "ru": "перф. (со значением настоящего) 1 л. ед. ч. от δείδω «боюсь»",
+      "ka": "δείδω, პერფ. (აწმყოს მნიშვნელობით), 1 პ. მხ. „მეშინია“"
+     },
+     "pred"
+    ],
+    [
+     "μὴ",
+     {
+      "en": "‘that’ — introduces the fear clause",
+      "ru": "«что» — вводит придаточное опасения",
+      "ka": "„რომ“ — შიშის დამოკიდებულ წინადადებას შემოიტანს"
+     },
+     "conj"
+    ],
+    [
+     "οὐκ",
+     {
+      "en": "negation inside the fear clause: ‘that I may NOT have’",
+      "ru": "отрицание внутри придаточного: «что у меня НЕ будет»",
+      "ka": "უარყოფა დამოკიდებულ წინადადებაში: „რომ არ მექნება“"
+     },
+     "conj"
+    ],
+    [
+     "ἔχω",
+     {
+      "en": "pres. subj. 1 sg. of ἔχω (same form as the indicative)",
+      "ru": "конъюнктив наст. вр. 1 л. ед. ч. от ἔχω (форма совпадает с индикативом)",
+      "ka": "ἔχω, აწმყ. კავშირებითი, 1 პ. მხ. (ფორმა თხრობითს ემთხვევა)"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘so not this I-fear, lest not I-have what I-may-give to-each of-the friends, if well it-turns-out, but lest not I-have enough (men) to-whom I-may-give’",
+    "ru": "«так что не того боюсь, что не будет у меня, что дать каждому из друзей, если всё пойдёт хорошо, а что не будет у меня достаточно (людей), кому дать»",
+    "ka": "„ასე რომ, იმის კი არ მეშინია, რომ არ მექნება, რა მივცე თითოეულ მეგობარს, თუ კარგად წავა, არამედ იმის, რომ არ მეყოლება საკმარისი ხალხი, ვისაც მივცე“"
+   },
+   "tr": {
+    "en": "So what I fear is not that I may not have enough to give each of my friends, if things go well, but that I may not have enough friends to give it to.",
+    "ru": "Так что боюсь я не того, что мне нечего будет дать каждому из друзей, если всё кончится удачно, а того, что у меня не хватит людей, которым это дать.",
+    "ka": "ასე რომ, მე იმის კი არ მეშინია, რომ, თუ საქმე კარგად წავა, მეგობრებისთვის მისაცემი არაფერი მექნება, არამედ იმისა, რომ არ მეყოლება საკმარისი ხალხი, ვისაც მივცემ."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "obj",
+    "pred",
+    "conj",
+    "conj",
+    "pred",
+    "obj",
+    "obj",
+    "pred",
+    "iobj",
+    "art",
+    "attr",
+    "conj",
+    "adv",
+    "pred",
+    "conj",
+    "conj",
+    "conj",
+    "pred",
+    "obj",
+    "iobj",
+    "pred"
+   ]
+  },
+  {
+   "g": "[ἀλλὰ μὴ οὐ] τοῦτ’ [ᾖ] χαλεπόν, ὦ ἄνδρες, θάνατον ἐκφυγεῖν, ἀλλὰ πολὺ χαλεπώτερον πονηρίαν·",
+   "ref": "Pl. Apol. 39a",
+   "anchor": "apology-39",
+   "rel": {
+    "en": "μὴ οὐ + subj. without a verb of fearing: cautious statement",
+    "ru": "μὴ οὐ + конъюнктив без глагола боязни: осторожное утверждение",
+    "ka": "μὴ οὐ + კავშირებითი შიშის ზმნის გარეშე: ფრთხილი მტკიცება"
+   },
+   "parts": [
+    [
+     "μὴ",
+     {
+      "en": "‘(I suspect) that’ — a fear clause with no verb of fearing: a cautious, polite assertion",
+      "ru": "«(боюсь,) что» — придаточное опасения без глагола боязни: осторожное, вежливое утверждение",
+      "ka": "„(ვფიქრობ,) რომ“ — შიშის წინადადება შიშის ზმნის გარეშე: ფრთხილი, თავაზიანი მტკიცება"
+     },
+     "conj"
+    ],
+    [
+     "οὐ",
+     {
+      "en": "real negation: ‘(perhaps) it is NOT …’",
+      "ru": "настоящее отрицание: «(пожалуй,) НЕ …»",
+      "ka": "ნამდვილი უარყოფა: „(ალბათ,) არ არის …“"
+     },
+     "conj"
+    ],
+    [
+     "τοῦτ’",
+     {
+      "en": "nom. sg. n. — subject, explained by θάνατον ἐκφυγεῖν",
+      "ru": "им. ед. ср. — подлежащее, поясняется словами θάνατον ἐκφυγεῖν",
+      "ka": "სახ. მხ. საშ. სქ. — ქვემდებარე, განიმარტება θάνατον ἐκφυγεῖν-ით"
+     },
+     "subj"
+    ],
+    [
+     "ᾖ",
+     {
+      "en": "pres. subj. 3 sg. of εἰμί",
+      "ru": "конъюнктив наст. вр. 3 л. ед. ч. от εἰμί",
+      "ka": "εἰμί, აწმყ. კავშირებითი, 3 პ. მხ."
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘but lest not this be difficult, men, death to-escape, but much more-difficult wickedness’",
+    "ru": "«но как бы не это не было трудно, мужи, — смерти избежать, а гораздо труднее — порочности»",
+    "ka": "„მაგრამ ეგებ ეს არ არის ძნელი, კაცნო, — სიკვდილს გაექცე, არამედ გაცილებით ძნელია — უკეთურებას“"
+   },
+   "tr": {
+    "en": "But perhaps, gentlemen, this is not the hard thing — to escape death; far harder is to escape wickedness.",
+    "ru": "Но, пожалуй, не это трудно, мужи, — избежать смерти; гораздо труднее избежать порочности.",
+    "ka": "მაგრამ, ალბათ, ძნელი ეს არ არის, კაცნო, — სიკვდილს გაექცე; გაცილებით ძნელია უკეთურებას გაექცე."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "conj",
+    "subj",
+    "pred",
+    "pnom",
+    "conj",
+    "-",
+    "obj",
+    "ipred",
+    "conj",
+    "adv",
+    "pnom",
+    "obj"
+   ]
+  },
+  {
+   "g": "ὦ Ἱππία, ἐγώ τοι [οὐκ ἀμφισβητῶ μὴ οὐχὶ σὲ εἶναι] σοφώτερον ἢ ἐμέ·",
+   "ref": "Pl. Hp. Mi. 369d",
+   "anchor": null,
+   "rel": {
+    "en": "μὴ οὐ + inf. after a negated verb of disputing",
+    "ru": "μὴ οὐ + инф. при глаголе спора с отрицанием",
+    "ka": "μὴ οὐ + ინფ. უარყოფილ დავის ზმნასთან"
+   },
+   "parts": [
+    [
+     "οὐκ",
+     {
+      "en": "negates the main verb",
+      "ru": "отрицает главный глагол",
+      "ka": "მთავარ ზმნას უარყოფს"
+     },
+     "conj"
+    ],
+    [
+     "ἀμφισβητῶ",
+     {
+      "en": "pres. 1 sg. of ἀμφισβητέω ‘dispute, deny’ — a verb with a negative idea",
+      "ru": "наст. вр. 1 л. ед. ч. от ἀμφισβητέω «оспаривать» — глагол с отрицательным значением",
+      "ka": "ἀμφισβητέω, აწმყ., 1 პ. მხ. „დავა, შეცილება“ — უარყოფითი აზრის ზმნა"
+     },
+     "pred"
+    ],
+    [
+     "μὴ οὐχὶ",
+     {
+      "en": "not translated: μή repeats the negative idea of the verb, οὐ (emphatic οὐχί) is added because the verb itself is negated",
+      "ru": "не переводится: μή повторяет отрицательный смысл глагола, οὐ (усиленное οὐχί) добавлено, так как сам глагол стоит с отрицанием",
+      "ka": "არ ითარგმნება: μή ზმნის უარყოფით აზრს იმეორებს, οὐ (გაძლიერებული οὐχί) დამატებულია, რადგან თავად ზმნაა უარყოფილი"
+     },
+     "conj"
+    ],
+    [
+     "σὲ",
+     {
+      "en": "acc. — subject of the infinitive",
+      "ru": "вин. п. — подлежащее инфинитива",
+      "ka": "ბრალდ. — ინფინიტივის ქვემდებარე"
+     },
+     "isubj"
+    ],
+    [
+     "εἶναι",
+     {
+      "en": "pres. inf. of εἰμί",
+      "ru": "инф. наст. вр. от εἰμί",
+      "ka": "εἰμί, აწმყ. ინფ."
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘O Hippias, I indeed do-not dispute [μὴ οὐχί] you to-be wiser than me’",
+    "ru": "«Гиппий, я ведь не оспариваю [μὴ οὐχί] тебя быть мудрее меня»",
+    "ka": "„ჰიპიას, მე ხომ არ ვედავები [μὴ οὐχί] შენს ჩემზე ბრძნად ყოფნას“"
+   },
+   "tr": {
+    "en": "Hippias, I am not disputing that you are wiser than I am.",
+    "ru": "Гиппий, я ведь не спорю с тем, что ты мудрее меня.",
+    "ka": "ჰიპიას, მე სულაც არ ვედავები, რომ შენ ჩემზე ბრძენი ხარ."
+   },
+   "r": [
+    "conj",
+    "-",
+    "subj",
+    "conj",
+    "conj",
+    "pred",
+    "conj",
+    "conj",
+    "isubj",
+    "ipred",
+    "pnom",
+    "conj",
+    "iobj"
+   ]
+  },
+  {
+   "g": "καὶ ταῦτ’ [οὐκ ἂν ἐξομόσαιτ’] Εὐβουλίδης οὐδ’ οἱ μετ’ αὐτοῦ [μὴ οὐκ εἰδέναι].",
+   "ref": "Dem. 57.59",
+   "anchor": null,
+   "rel": {
+    "en": "μὴ οὐ + inf. after a negated verb of denying",
+    "ru": "μὴ οὐ + инф. при глаголе отрицания с отрицанием",
+    "ka": "μὴ οὐ + ინფ. უარყოფილ უარყოფის ზმნასთან"
+   },
+   "parts": [
+    [
+     "οὐκ",
+     {
+      "en": "negates the main verb",
+      "ru": "отрицает главный глагол",
+      "ka": "მთავარ ზმნას უარყოფს"
+     },
+     "conj"
+    ],
+    [
+     "ἂν",
+     {
+      "en": "with the optative: potential ‘could, would’",
+      "ru": "с оптативом: потенциальность «мог бы»",
+      "ka": "ოპტატივთან: პოტენციალი „შეეძლო“"
+     },
+     "conj"
+    ],
+    [
+     "ἐξομόσαιτ’",
+     {
+      "en": "aor. opt. mid. 3 sg. of ἐξόμνυμι ‘deny on oath’ (elided)",
+      "ru": "оптатив аор. ср. 3 л. ед. ч. от ἐξόμνυμι «отрицать под присягой» (с элизией)",
+      "ka": "ἐξόμνυμι, აორ. ოპტატივი, საშ. გვ., 3 პ. მხ. „ფიცით უარყოფა“ (ელიზიით)"
+     },
+     "pred"
+    ],
+    [
+     "Εὐβουλίδης",
+     {
+      "en": "nom. sg. m. — subject of the main verb",
+      "ru": "им. ед. м. — подлежащее главного глагола",
+      "ka": "სახ. მხ. მამრ. — მთავარი ზმნის ქვემდებარე"
+     },
+     "subj"
+    ],
+    [
+     "μὴ οὐκ",
+     {
+      "en": "not translated: μή after a verb of denying, οὐ because that verb is negated",
+      "ru": "не переводится: μή — после глагола отрицания, οὐ — потому что этот глагол стоит с отрицанием",
+      "ka": "არ ითარგმნება: μή — უარყოფის ზმნის შემდეგ, οὐ — რადგან ეს ზმნა უარყოფილია"
+     },
+     "conj"
+    ],
+    [
+     "εἰδέναι",
+     {
+      "en": "perf. inf. (present meaning) of οἶδα",
+      "ru": "инф. перф. (со значением настоящего) от οἶδα",
+      "ka": "οἶδα, პერფ. ინფ. (აწმყოს მნიშვნელობით)"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘and these-things not would deny-on-oath Eubulides nor those with him [μὴ οὐκ] to-know’",
+    "ru": "«и этого не стал бы отрицать под клятвой Эвбулид, ни те, кто с ним, [μὴ οὐκ] знать»",
+    "ka": "„და ვერ უარყოფდა ფიცით ევბულიდე, ვერც მისი მომხრეები, [μὴ οὐκ] ამის ცოდნას“"
+   },
+   "tr": {
+    "en": "And neither Eubulides nor his associates could deny on oath that they know these facts.",
+    "ru": "И ни Эвбулид, ни его сторонники не смогли бы под присягой отрицать, что им это известно.",
+    "ka": "და ვერც ევბულიდე და ვერც მისი მომხრეები ფიცით ვერ უარყოფდნენ, რომ ეს იციან."
+   },
+   "r": [
+    "conj",
+    "obj",
+    "conj",
+    "conj",
+    "pred",
+    "subj",
+    "conj",
+    "subj",
+    "conj",
+    "attr",
+    "conj",
+    "conj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ἵππαρχος δὲ χειροτονηθεὶς λελύμανται τὸ ἱππικὸν ὑμῶν, τοιούτους θεὶς νόμους οὓς πάλιν αὐτὸς [ἔξαρνος ἦν μὴ τεθεικέναι].",
+   "ref": "Dem. 21.173",
+   "anchor": null,
+   "rel": {
+    "en": "redundant μή after a verb of denying",
+    "ru": "«избыточное» μή при глаголе отрицания",
+    "ka": "„ზედმეტი“ μή უარყოფის ზმნასთან"
+   },
+   "parts": [
+    [
+     "ἔξαρνος ἦν",
+     {
+      "en": "‘he denied’ (ἔξαρνός εἰμι = ἀρνοῦμαι), impf. of εἰμί",
+      "ru": "«отрицал» (ἔξαρνός εἰμι = ἀρνοῦμαι), имперф. от εἰμί",
+      "ka": "„უარყოფდა“ (ἔξαρνός εἰμι = ἀρνοῦμαι), εἰμί-ს იმპერფ."
+     },
+     "pnom"
+    ],
+    [
+     "μὴ",
+     {
+      "en": "redundant negative: repeats the idea of denial; not translated",
+      "ru": "избыточное отрицание: повторяет идею отрицания; не переводится",
+      "ka": "ზედმეტი უარყოფა: უარყოფის აზრს იმეორებს; არ ითარგმნება"
+     },
+     "conj"
+    ],
+    [
+     "τεθεικέναι",
+     {
+      "en": "perf. inf. act. of τίθημι ‘to have enacted (laws)’",
+      "ru": "инф. перф. действ. от τίθημι «провёл (законы)»",
+      "ka": "τίθημι, პერფ. ინფ., მოქმ. გვ. „(კანონების) შემოღება“"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘elected hipparch, he-has-ruined your cavalry, having-made such laws which afterwards he-himself denied [μή] to-have-made’",
+    "ru": "«избранный гиппархом, он погубил вашу конницу, издав такие законы, которые потом сам отрицал [μή] издать»",
+    "ka": "„ჰიპარქოსად არჩეულმა თქვენი მხედრობა დაღუპა, ისეთი კანონები შემოიღო, რომელთა შემოღებასაც შემდეგ თავადვე უარყოფდა [μή]“"
+   },
+   "tr": {
+    "en": "Elected cavalry commander, he has ruined your cavalry by issuing regulations of such a kind that he himself later denied having issued them.",
+    "ru": "Избранный гиппархом, он погубил вашу конницу, издав такие распоряжения, что потом сам отрицал, что их издавал.",
+    "ka": "ჰიპარქოსად არჩეულმა მან თქვენი მხედრობა დაღუპა: ისეთი წესები შემოიღო, რომ შემდეგ თავადვე უარყოფდა მათ შემოღებას."
+   },
+   "r": [
+    "pnom",
+    "conj",
+    "ipred",
+    "pred",
+    "art",
+    "obj",
+    "attr",
+    "attr",
+    "ipred",
+    "obj",
+    "obj",
+    "adv",
+    "subj",
+    "pnom",
+    "pred",
+    "conj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "καὶ ἐπὶ ἓξ ἔτη μὲν καὶ δέκα μῆνας [ἀπέσχοντο μὴ] ἐπὶ τὴν ἑκατέρων γῆν [στρατεῦσαι], ἔξωθεν δὲ μετ’ ἀνοκωχῆς οὐ βεβαίου ἔβλαπτον ἀλλήλους τὰ μάλιστα·",
+   "ref": "Thuc. 5.25.3",
+   "anchor": null,
+   "rel": {
+    "en": "redundant μή after a verb of refraining",
+    "ru": "«избыточное» μή при глаголе воздержания",
+    "ka": "„ზედმეტი“ μή თავის შეკავების ზმნასთან"
+   },
+   "parts": [
+    [
+     "ἀπέσχοντο",
+     {
+      "en": "aor. mid. 3 pl. of ἀπέχω ‘refrained’",
+      "ru": "аор. ср. 3 л. мн. ч. от ἀπέχω «воздержались»",
+      "ka": "ἀπέχω, აორ., საშ. გვ., 3 პ. მრ. „თავი შეიკავეს“"
+     },
+     "pred"
+    ],
+    [
+     "μὴ",
+     {
+      "en": "redundant negative after a verb of refraining; not translated",
+      "ru": "избыточное отрицание при глаголе воздержания; не переводится",
+      "ka": "ზედმეტი უარყოფა თავის შეკავების ზმნასთან; არ ითარგმნება"
+     },
+     "conj"
+    ],
+    [
+     "στρατεῦσαι",
+     {
+      "en": "aor. inf. of στρατεύω ‘march, invade’",
+      "ru": "инф. аор. от στρατεύω «пойти походом»",
+      "ka": "στρατεύω, აორ. ინფ. „ლაშქრობა“"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘and for six years and ten months they-refrained [μή] against the of-each-other land to-march, but outside, with a-truce not firm, they-harmed each-other very-greatly’",
+    "ru": "«и шесть лет и десять месяцев они воздерживались [μή] идти походом на землю друг друга, а вне её, при перемирии непрочном, вредили друг другу сильнейшим образом»",
+    "ka": "„ექვსი წელი და ათი თვე თავს იკავებდნენ ერთმანეთის მიწაზე ლაშქრობისგან, მის გარეთ კი, არამყარი ზავის დროს, ერთმანეთს ძლიერ აზიანებდნენ“"
+   },
+   "tr": {
+    "en": "For six years and ten months they refrained from invading each other’s territory, but outside it, under an unstable truce, they did each other as much harm as they could.",
+    "ru": "Шесть лет и десять месяцев они воздерживались от вторжения в земли друг друга, но за их пределами, при непрочном перемирии, наносили друг другу величайший вред.",
+    "ka": "ექვსი წლისა და ათი თვის განმავლობაში ისინი თავს იკავებდნენ ერთმანეთის მიწაზე ლაშქრობისგან, მის გარეთ კი, არამყარი ზავის პირობებში, ერთმანეთს რაც შეეძლოთ, ზიანს აყენებდნენ."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "attr",
+    "adv",
+    "conj",
+    "conj",
+    "attr",
+    "adv",
+    "pred",
+    "conj",
+    "conj",
+    "art",
+    "attr",
+    "adv",
+    "ipred",
+    "adv",
+    "conj",
+    "conj",
+    "adv",
+    "conj",
+    "attr",
+    "pred",
+    "obj",
+    "art",
+    "adv"
+   ]
+  },
+  {
+   "g": "[μῶν] ἀκόλαστοι ὄντες καὶ ἄδικοι ἀγαθοὶ [ἄν] ποτε [γένοιντο]; — [οὐ] δῆτα.",
+   "ref": "Pl. Meno 73b",
+   "anchor": null,
+   "rel": {
+    "en": "μῶν: question expecting ‘no’",
+    "ru": "μῶν: вопрос, ожидающий «нет»",
+    "ka": "μῶν: კითხვა, რომელიც „არა“-ს მოელის"
+   },
+   "parts": [
+    [
+     "μῶν",
+     {
+      "en": "= μὴ οὖν: the speaker expects the answer ‘no’ (‘surely not …?’)",
+      "ru": "= μὴ οὖν: говорящий ждёт ответа «нет» («неужели …?»)",
+      "ka": "= μὴ οὖν: მოსაუბრე „არა“-ს მოელის („ნუთუ …?“)"
+     },
+     "conj"
+    ],
+    [
+     "ἄν … γένοιντο",
+     {
+      "en": "aor. opt. mid. 3 pl. of γίγνομαι + ἄν — potential ‘could they become’",
+      "ru": "оптатив аор. ср. 3 л. мн. ч. от γίγνομαι + ἄν — потенциальность «могли бы стать»",
+      "ka": "γίγνομαι, აორ. ოპტატივი, საშ. გვ., 3 პ. მრ. + ἄν — პოტენციალი „შეიძლება გახდნენ“"
+     },
+     "pred"
+    ],
+    [
+     "οὐ",
+     {
+      "en": "the expected answer: ‘no’",
+      "ru": "ожидаемый ответ: «нет»",
+      "ka": "მოსალოდნელი პასუხი: „არა“"
+     },
+     "conj"
+    ]
+   ],
+   "lit": {
+    "en": "‘surely-not, being intemperate and unjust, good would-they ever become? — Not indeed.’",
+    "ru": "«неужели, будучи распущенными и несправедливыми, хорошими они когда-нибудь стали бы? — Не конечно»",
+    "ka": "„ნუთუ თავაშვებულნი და უსამართლონი ოდესმე კარგნი გახდებოდნენ? — არა, რა თქმა უნდა“"
+   },
+   "tr": {
+    "en": "Surely they could never become good if they were intemperate and unjust? — Certainly not.",
+    "ru": "Неужели, будучи распущенными и несправедливыми, они могли бы когда-нибудь стать хорошими? — Конечно, нет.",
+    "ka": "ნუთუ თავაშვებულნი და უსამართლონი ოდესმე კარგ ადამიანებად იქცეოდნენ? — რა თქმა უნდა, არა."
+   },
+   "r": [
+    "conj",
+    "pnom",
+    "ipred",
+    "conj",
+    "pnom",
+    "pnom",
+    "conj",
+    "adv",
+    "pred",
+    "conj",
+    "conj"
+   ]
+  },
+  {
+   "g": "[οὐ] Κορινθίων ἐπ’ Ἀμβρακίαν [ἐλήλυθε] καὶ Λευκάδα;",
+   "ref": "Dem. 9.34",
+   "anchor": null,
+   "rel": {
+    "en": "οὐ: question expecting ‘yes’",
+    "ru": "οὐ: вопрос, ожидающий «да»",
+    "ka": "οὐ: კითხვა, რომელიც „კი“-ს მოელის"
+   },
+   "parts": [
+    [
+     "οὐ",
+     {
+      "en": "in a question: the speaker expects ‘yes’ (‘hasn’t he …?’)",
+      "ru": "в вопросе: говорящий ждёт ответа «да» («разве не …?»)",
+      "ka": "კითხვაში: მოსაუბრე „კი“-ს მოელის („განა არ …?“)"
+     },
+     "conj"
+    ],
+    [
+     "ἐλήλυθε",
+     {
+      "en": "perf. 3 sg. of ἔρχομαι ‘has come, has marched’; subject: Philip",
+      "ru": "перф. 3 л. ед. ч. от ἔρχομαι «пришёл, двинулся»; подлежащее — Филипп",
+      "ka": "ἔρχομαι, პერფ., 3 პ. მხ. „მოვიდა, გაილაშქრა“; ქვემდებარე — ფილიპე"
+     },
+     "pred"
+    ],
+    [
+     "Κορινθίων",
+     {
+      "en": "gen. pl. m. — ‘of the Corinthians’ (Ambracia and Leucas were Corinthian colonies)",
+      "ru": "род. мн. м. — «коринфян» (Амбракия и Левкада — колонии Коринфа)",
+      "ka": "ნათ. მრ. მამრ. — „კორინთელთა“ (ამბრაკია და ლევკადა კორინთის კოლონიები იყო)"
+     },
+     "attr"
+    ]
+   ],
+   "lit": {
+    "en": "‘not of-the-Corinthians against Ambracia has-he-come and Leucas?’",
+    "ru": "«не на Амбракию коринфян пошёл он и на Левкаду?»",
+    "ka": "„განა კორინთელთა ამბრაკიასა და ლევკადაზე არ წავიდა?“"
+   },
+   "tr": {
+    "en": "Has he not marched against Ambracia and Leucas, cities of the Corinthians?",
+    "ru": "Разве он не двинулся на Амбракию и Левкаду, города коринфян?",
+    "ka": "განა არ გაილაშქრა მან ამბრაკიასა და ლევკადაზე, კორინთელთა ქალაქებზე?"
+   },
+   "r": [
+    "conj",
+    "attr",
+    "conj",
+    "adv",
+    "pred",
+    "conj",
+    "adv"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1478 @@
+{
+ "id": "concessive",
+ "gr": "propositiones concessivae (εἰ καί, καὶ εἰ, κἄν, καίπερ, ὅμως, καίτοι)",
+ "title": {
+  "en": "Concessive clauses and phrases (‘although’, ‘even if’)",
+  "ru": "Уступительные придаточные и обороты («хотя», «даже если»)",
+  "ka": "დათმობითი დამოკიდებული წინადადებები და ბრუნვები („თუმცა“, „თუნდაც“)"
+ },
+ "intro": [
+  {
+   "h": {
+    "en": "What it is",
+    "ru": "Что это",
+    "ka": "რა არის"
+   },
+   "html": {
+    "en": "<p>A <b>concessive</b> expression admits a fact or a possibility that might be expected to prevent what the main clause says — and the main statement holds all the same: ‘<i>although</i> he is young, he gives advice’, ‘<i>even if</i> you laugh, I know I am right’. Greek has four main means:</p><ul><li><b>clauses built like conditions, with <span lang=\"grc\">καί</span></b>: <span lang=\"grc\">εἰ καί</span>, <span lang=\"grc\">ἐὰν καί</span> ‘although, even though’; <span lang=\"grc\">καὶ εἰ</span>, <span lang=\"grc\">κἄν</span> (= <span lang=\"grc\">καὶ ἐάν</span>) ‘even if’; negative <span lang=\"grc\">οὐδ’ εἰ</span>, <span lang=\"grc\">οὐδ’ ἐάν</span> ‘not even if’. They take the same moods as conditional clauses;</li><li><b>a participle</b> — alone, or made explicit by <span lang=\"grc\">καίπερ</span> ‘although’ (also in the genitive absolute);</li><li><b><span lang=\"grc\">ὅμως</span></b> ‘nevertheless, still’ in the main clause, which marks the contrast (with a clause, a participle, or after a <span lang=\"grc\">μέν</span>-clause);</li><li><b><span lang=\"grc\">καίτοι</span></b> ‘and yet’ — a particle that opens a new sentence (or clause) and objects to what has just been said.</li></ul>",
+    "ru": "<p><b>Уступительное</b> выражение признаёт факт или возможность, которые, казалось бы, должны помешать сказанному в главном предложении, — но главное утверждение всё равно остаётся в силе: «<i>хотя</i> он молод, он даёт совет», «<i>даже если</i> вы смеётесь, я знаю, что прав». В греческом для этого есть четыре основных средства:</p><ul><li><b>придаточные, построенные как условные, но с <span lang=\"grc\">καί</span></b>: <span lang=\"grc\">εἰ καί</span>, <span lang=\"grc\">ἐὰν καί</span> «хотя, несмотря на то что»; <span lang=\"grc\">καὶ εἰ</span>, <span lang=\"grc\">κἄν</span> (= <span lang=\"grc\">καὶ ἐάν</span>) «даже если»; с отрицанием <span lang=\"grc\">οὐδ’ εἰ</span>, <span lang=\"grc\">οὐδ’ ἐάν</span> «даже если… не». Наклонения в них те же, что в условных придаточных;</li><li><b>причастие</b> — само по себе или с союзом <span lang=\"grc\">καίπερ</span> «хотя» (в том числе в родительном самостоятельном);</li><li><b><span lang=\"grc\">ὅμως</span></b> «однако, всё же, тем не менее» в главном предложении, подчёркивающее противопоставление (после придаточного, причастия или <span lang=\"grc\">μέν</span>-предложения);</li><li><b><span lang=\"grc\">καίτοι</span></b> «и всё же, а между тем» — частица, которая открывает новое предложение и возражает только что сказанному.</li></ul>",
+    "ka": "<p><b>დათმობითი</b> გამოთქმა აღიარებს ფაქტს ან შესაძლებლობას, რომელიც, ერთი შეხედვით, მთავარ წინადადებაში ნათქვამს უნდა უშლიდეს ხელს, — მაგრამ მთავარი მტკიცება მაინც ძალაში რჩება: „<i>თუმცა</i> ახალგაზრდაა, რჩევას იძლევა“, „<i>თუნდაც</i> იცინოთ, ვიცი, რომ მართალი ვარ“. ბერძნულს ამისთვის ოთხი ძირითადი საშუალება აქვს:</p><ul><li><b>პირობითის მსგავსად აგებული დამოკიდებული წინადადებები <span lang=\"grc\">καί</span>-თი</b>: <span lang=\"grc\">εἰ καί</span>, <span lang=\"grc\">ἐὰν καί</span> „თუმცა, მიუხედავად იმისა, რომ“; <span lang=\"grc\">καὶ εἰ</span>, <span lang=\"grc\">κἄν</span> (= <span lang=\"grc\">καὶ ἐάν</span>) „თუნდაც, რომც“; უარყოფით: <span lang=\"grc\">οὐδ’ εἰ</span>, <span lang=\"grc\">οὐδ’ ἐάν</span> „თუნდაც… არც“. კილოები იგივეა, რაც პირობით დამოკიდებულ წინადადებებში;</li><li><b>მიმღეობა</b> — მარტო ან <span lang=\"grc\">καίπερ</span>-ით („თუმცა“), მათ შორის დამოუკიდებელ ნათესაობითშიც;</li><li><b><span lang=\"grc\">ὅμως</span></b> „მაინც, მიუხედავად ამისა“ მთავარ წინადადებაში, რომელიც დაპირისპირებას უსვამს ხაზს (დამოკიდებული წინადადების, მიმღეობის ან <span lang=\"grc\">μέν</span>-იანი წინადადების შემდეგ);</li><li><b><span lang=\"grc\">καίτοι</span></b> „და მაინც, თუმცა კი“ — ნაწილაკი, რომელიც ახალ წინადადებას იწყებს და ახლახან ნათქვამს უპირისპირდება.</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "How to recognise it",
+    "ru": "Как узнать",
+    "ka": "როგორ ვიცნოთ"
+   },
+   "html": {
+    "en": "<ul><li><b><span lang=\"grc\">εἰ</span> / <span lang=\"grc\">ἐάν</span> right next to <span lang=\"grc\">καί</span></b> (before or after it), or the crasis <span lang=\"grc\">κἄν</span> followed by a <b>subjunctive</b>.</li><li><b><span lang=\"grc\">οὐδ’ εἰ</span>, <span lang=\"grc\">μηδ’ εἰ</span>, <span lang=\"grc\">οὐδ’ ἐάν</span></b>: the negative belongs to the main clause, the ‘even’ (<span lang=\"grc\">-δέ</span>) to the condition; the main clause often repeats the negative.</li><li><b><span lang=\"grc\">καίπερ</span></b> (in classical prose only with a participle) — the participle agrees with a noun or pronoun of the sentence, or stands in the genitive absolute.</li><li>A participle with no particle is concessive only when the <b>context</b> sets it against the main verb (‘few … many’, ‘afraid … yet followed’); <span lang=\"grc\">ὅμως</span> in the main clause is the surest signal. Note that <span lang=\"grc\">ὅμως</span> may stand right next to the participle and still belongs to the main verb.</li><li><b><span lang=\"grc\">καίτοι</span></b> at the beginning of a sentence; it is often followed by <span lang=\"grc\">γε</span>.</li><li>Negatives: inside a concessive clause <span lang=\"grc\">μή</span> (as in conditions: <span lang=\"grc\">εἰ καὶ μή</span>, <span lang=\"grc\">κἂν μή</span>); with a concessive participle, as a rule, <span lang=\"grc\">οὐ</span> (<span lang=\"grc\">καίπερ οὐ διανοούμενος</span>, Thuc. 8.40.3).</li></ul>",
+    "ru": "<ul><li><b><span lang=\"grc\">εἰ</span> / <span lang=\"grc\">ἐάν</span> рядом с <span lang=\"grc\">καί</span></b> (перед ним или после него) или слитная форма <span lang=\"grc\">κἄν</span> с <b>конъюнктивом</b>.</li><li><b><span lang=\"grc\">οὐδ’ εἰ</span>, <span lang=\"grc\">μηδ’ εἰ</span>, <span lang=\"grc\">οὐδ’ ἐάν</span></b>: отрицание относится к главному предложению, а «даже» (<span lang=\"grc\">-δέ</span>) — к придаточному; в главном отрицание часто повторяется.</li><li><b><span lang=\"grc\">καίπερ</span></b> (в классической прозе только с причастием) — причастие согласовано с существительным или местоимением предложения либо стоит в родительном самостоятельном.</li><li>Причастие без частицы уступительно лишь тогда, когда <b>контекст</b> противопоставляет его главному глаголу («мало… много», «боялись… но пошли»); самый надёжный сигнал — <span lang=\"grc\">ὅμως</span> в главном предложении. Заметьте: <span lang=\"grc\">ὅμως</span> может стоять вплотную к причастию, но относится к главному глаголу.</li><li><b><span lang=\"grc\">καίτοι</span></b> в начале предложения, часто с последующим <span lang=\"grc\">γε</span>.</li><li>Отрицания: в уступительном придаточном — <span lang=\"grc\">μή</span> (как в условных: <span lang=\"grc\">εἰ καὶ μή</span>, <span lang=\"grc\">κἂν μή</span>); при уступительном причастии, как правило, <span lang=\"grc\">οὐ</span> (<span lang=\"grc\">καίπερ οὐ διανοούμενος</span>, Thuc. 8.40.3).</li></ul>",
+    "ka": "<ul><li><b><span lang=\"grc\">εἰ</span> / <span lang=\"grc\">ἐάν</span> <span lang=\"grc\">καί</span>-ს გვერდით</b> (მის წინ ან მის შემდეგ), ან შერწყმული ფორმა <span lang=\"grc\">κἄν</span> <b>კონიუნქტივით</b>.</li><li><b><span lang=\"grc\">οὐδ’ εἰ</span>, <span lang=\"grc\">μηδ’ εἰ</span>, <span lang=\"grc\">οὐδ’ ἐάν</span></b>: უარყოფა მთავარ წინადადებას ეკუთვნის, „თუნდაც“ (<span lang=\"grc\">-δέ</span>) კი — პირობას; მთავარში უარყოფა ხშირად მეორდება.</li><li><b><span lang=\"grc\">καίπερ</span></b> (კლასიკურ პროზაში მხოლოდ მიმღეობასთან) — მიმღეობა წინადადების არსებით სახელს ან ნაცვალსახელს ეთანხმება, ან დამოუკიდებელ ნათესაობითშია.</li><li>ნაწილაკის გარეშე მიმღეობა დათმობითია მხოლოდ მაშინ, როცა <b>კონტექსტი</b> მას მთავარ ზმნას უპირისპირებს („ცოტა… ბევრი“, „ეშინოდათ… მაგრამ გაჰყვნენ“); ყველაზე საიმედო ნიშანია <span lang=\"grc\">ὅμως</span> მთავარ წინადადებაში. შენიშვნა: <span lang=\"grc\">ὅμως</span> შეიძლება უშუალოდ მიმღეობის გვერდით იდგეს, მაგრამ მაინც მთავარ ზმნას ეკუთვნის.</li><li><b><span lang=\"grc\">καίτοι</span></b> წინადადების დასაწყისში, ხშირად <span lang=\"grc\">γε</span>-თი.</li><li>უარყოფა: დათმობით დამოკიდებულ წინადადებაში — <span lang=\"grc\">μή</span> (როგორც პირობითში: <span lang=\"grc\">εἰ καὶ μή</span>, <span lang=\"grc\">κἂν μή</span>); დათმობით მიმღეობასთან, როგორც წესი, <span lang=\"grc\">οὐ</span> (<span lang=\"grc\">καίπερ οὐ διανοούμενος</span>, Thuc. 8.40.3).</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "Types and translation: ‘although’ vs ‘even if’",
+    "ru": "Типы и перевод: «хотя» и «даже если»",
+    "ka": "ტიპები და თარგმანი: „თუმცა“ და „თუნდაც“"
+   },
+   "html": {
+    "en": "<table><tr><th>Form</th><th>Mood</th><th>Usual sense</th><th>Translation</th></tr><tr><td><span lang=\"grc\">εἰ καί</span> (neg. <span lang=\"grc\">εἰ καὶ μή</span>, <span lang=\"grc\">εἰ μηδέ</span>)</td><td>indicative; also optative, unreal past indicative</td><td>as a rule grants a fact: ‘granted that…’</td><td>‘although, even though’</td></tr><tr><td><span lang=\"grc\">ἐὰν καί</span> (neg. <span lang=\"grc\">ἐὰν καὶ μή</span>, <span lang=\"grc\">ἐὰν μηδέ</span>)</td><td>subjunctive</td><td>the same for future / general cases</td><td>‘although, even if’</td></tr><tr><td><span lang=\"grc\">καὶ εἰ</span> (neg. <span lang=\"grc\">οὐδ’ εἰ</span>, <span lang=\"grc\">μηδ’ εἰ</span>)</td><td>indicative, optative, unreal</td><td>‘even’ goes with the condition: an extreme or merely supposed case</td><td>‘even if’</td></tr><tr><td><span lang=\"grc\">κἄν</span> = <span lang=\"grc\">καὶ ἐάν</span> (neg. <span lang=\"grc\">οὐδ’ ἐάν</span>, <span lang=\"grc\">κἂν μή</span>)</td><td>subjunctive</td><td>the same for future / general cases</td><td>‘even if’</td></tr><tr><td><span lang=\"grc\">καίπερ</span> + participle; bare participle</td><td>—</td><td>a fact, usually</td><td>‘although, though’</td></tr><tr><td><span lang=\"grc\">ὅμως</span> (main clause); <span lang=\"grc\">καίτοι</span> (new sentence)</td><td>—</td><td>marks the contrast</td><td>‘still, nevertheless’; ‘and yet’</td></tr></table><p>In <span lang=\"grc\">εἰ καί</span> the <span lang=\"grc\">καί</span> (‘also, even’) belongs to the whole clause: the speaker usually <b>grants</b> that the condition is real but denies that it is an obstacle (‘although’). In <span lang=\"grc\">καὶ εἰ</span> / <span lang=\"grc\">κἄν</span> the <span lang=\"grc\">καί</span> belongs to <span lang=\"grc\">εἰ</span>: even <b>in this extreme case</b> the main clause holds, without saying that the case is real (‘even if’). This is a tendency, not a law: <span lang=\"grc\">εἰ καί</span> often means ‘even if’ (especially with the optative, Thuc. 6.11.1), and Smyth (§ 2374) notes that a strict distinction cannot be maintained — the context decides. <span lang=\"grc\">καί</span> can also go with a single word: <span lang=\"grc\">εἰ καὶ τὰ μέγιστα</span> ‘if even the greatest wrongs’.</p><p>Tenses: as in conditions; the aorist presents the action as a whole (in <span lang=\"grc\">κἂν</span> + aor. subj. usually as prior to the main action), the present as ongoing or repeated. Russian «хотя», «пусть даже», «даже если»; Georgian „თუმცა“, „თუნდაც“, „-ც რომ“; for <span lang=\"grc\">ὅμως</span> „მაინც“.</p>",
+    "ru": "<table><tr><th>Форма</th><th>Наклонение</th><th>Обычный смысл</th><th>Перевод</th></tr><tr><td><span lang=\"grc\">εἰ καί</span> (отриц. <span lang=\"grc\">εἰ καὶ μή</span>, <span lang=\"grc\">εἰ μηδέ</span>)</td><td>изъявительное; также оптатив, ирреальное прош. изъяв.</td><td>как правило, признаёт факт: «допустим, что…»</td><td>«хотя, хоть и»</td></tr><tr><td><span lang=\"grc\">ἐὰν καί</span> (отриц. <span lang=\"grc\">ἐὰν καὶ μή</span>, <span lang=\"grc\">ἐὰν μηδέ</span>)</td><td>конъюнктив</td><td>то же для будущего / общего случая</td><td>«хотя, пусть даже»</td></tr><tr><td><span lang=\"grc\">καὶ εἰ</span> (отриц. <span lang=\"grc\">οὐδ’ εἰ</span>, <span lang=\"grc\">μηδ’ εἰ</span>)</td><td>изъявительное, оптатив, ирреальное</td><td>«даже» относится к условию: крайний или лишь допускаемый случай</td><td>«даже если»</td></tr><tr><td><span lang=\"grc\">κἄν</span> = <span lang=\"grc\">καὶ ἐάν</span> (отриц. <span lang=\"grc\">οὐδ’ ἐάν</span>, <span lang=\"grc\">κἂν μή</span>)</td><td>конъюнктив</td><td>то же для будущего / общего случая</td><td>«даже если»</td></tr><tr><td><span lang=\"grc\">καίπερ</span> + причастие; причастие без частицы</td><td>—</td><td>обычно факт</td><td>«хотя»</td></tr><tr><td><span lang=\"grc\">ὅμως</span> (в главном); <span lang=\"grc\">καίτοι</span> (новое предложение)</td><td>—</td><td>подчёркивает противопоставление</td><td>«всё же, тем не менее»; «и всё же, а между тем»</td></tr></table><p>В <span lang=\"grc\">εἰ καί</span> <span lang=\"grc\">καί</span> («и, даже») относится ко всему придаточному: говорящий обычно <b>признаёт</b>, что условие выполнено, но отрицает, что оно мешает («хотя»). В <span lang=\"grc\">καὶ εἰ</span> / <span lang=\"grc\">κἄν</span> <span lang=\"grc\">καί</span> относится к <span lang=\"grc\">εἰ</span>: главное утверждение верно даже <b>в этом крайнем случае</b>, причём не говорится, что случай реален («даже если»; так у Янзиной: в первом случае наступление условия допускается, во втором — не ожидается). Это тенденция, а не закон: <span lang=\"grc\">εἰ καί</span> нередко значит «даже если» (особенно с оптативом, Thuc. 6.11.1), и Смит (§ 2374) замечает, что строго провести это различие нельзя — решает контекст. <span lang=\"grc\">καί</span> может относиться и к одному слову: <span lang=\"grc\">εἰ καὶ τὰ μέγιστα</span> «если даже величайшие (обиды)».</p><p>Времена — как в условных: аорист представляет действие как целое (в <span lang=\"grc\">κἂν</span> + конъюнктив аориста обычно как предшествующее главному), презенс — как длящееся или повторяющееся.</p>",
+    "ka": "<table><tr><th>ფორმა</th><th>კილო</th><th>ჩვეული აზრი</th><th>თარგმანი</th></tr><tr><td><span lang=\"grc\">εἰ καί</span> (უარყ. <span lang=\"grc\">εἰ καὶ μή</span>, <span lang=\"grc\">εἰ μηδέ</span>)</td><td>თხრობითი; აგრეთვე ოპტატივი, არარეალური წარს. თხრობითი</td><td>როგორც წესი, ფაქტს აღიარებს: „ვთქვათ, რომ…“</td><td>„თუმცა, მართალია… მაგრამ“</td></tr><tr><td><span lang=\"grc\">ἐὰν καί</span> (უარყ. <span lang=\"grc\">ἐὰν καὶ μή</span>, <span lang=\"grc\">ἐὰν μηδέ</span>)</td><td>კონიუნქტივი</td><td>იგივე მომავლის / ზოგადი შემთხვევისთვის</td><td>„თუმცა, თუნდაც“</td></tr><tr><td><span lang=\"grc\">καὶ εἰ</span> (უარყ. <span lang=\"grc\">οὐδ’ εἰ</span>, <span lang=\"grc\">μηδ’ εἰ</span>)</td><td>თხრობითი, ოპტატივი, არარეალური</td><td>„თუნდაც“ პირობას ეკუთვნის: უკიდურესი ან მხოლოდ დაშვებული შემთხვევა</td><td>„თუნდაც, რომც“</td></tr><tr><td><span lang=\"grc\">κἄν</span> = <span lang=\"grc\">καὶ ἐάν</span> (უარყ. <span lang=\"grc\">οὐδ’ ἐάν</span>, <span lang=\"grc\">κἂν μή</span>)</td><td>კონიუნქტივი</td><td>იგივე მომავლის / ზოგადი შემთხვევისთვის</td><td>„თუნდაც“</td></tr><tr><td><span lang=\"grc\">καίπερ</span> + მიმღეობა; მიმღეობა ნაწილაკის გარეშე</td><td>—</td><td>ჩვეულებრივ ფაქტი</td><td>„თუმცა“</td></tr><tr><td><span lang=\"grc\">ὅμως</span> (მთავარში); <span lang=\"grc\">καίτοι</span> (ახალი წინადადება)</td><td>—</td><td>დაპირისპირებას უსვამს ხაზს</td><td>„მაინც“; „და მაინც, თუმცა კი“</td></tr></table><p><span lang=\"grc\">εἰ καί</span>-ში <span lang=\"grc\">καί</span> („და, -ც“) მთელ დამოკიდებულ წინადადებას ეკუთვნის: მოლაპარაკე ჩვეულებრივ <b>აღიარებს</b>, რომ პირობა რეალურია, მაგრამ უარყოფს, რომ ის დაბრკოლებაა („თუმცა“). <span lang=\"grc\">καὶ εἰ</span> / <span lang=\"grc\">κἄν</span>-ში <span lang=\"grc\">καί</span> <span lang=\"grc\">εἰ</span>-ს ეკუთვნის: მთავარი მტკიცება ჭეშმარიტია <b>ამ უკიდურეს შემთხვევაშიც</b>, ისე, რომ არ ამბობს, რეალურია თუ არა ეს შემთხვევა („თუნდაც“). ეს ტენდენციაა და არა კანონი: <span lang=\"grc\">εἰ καί</span> ხშირად ნიშნავს „თუნდაც“ (განსაკუთრებით ოპტატივთან, Thuc. 6.11.1), და სმაითი (§ 2374) აღნიშნავს, რომ ამ განსხვავების მკაცრად გატარება შეუძლებელია — კონტექსტი წყვეტს. <span lang=\"grc\">καί</span> შეიძლება ცალკე სიტყვასაც ეკუთვნოდეს: <span lang=\"grc\">εἰ καὶ τὰ μέγιστα</span> „თუ უდიდესიც კი (დანაშაული)“.</p><p>დროები — როგორც პირობითში: აორისტი მოქმედებას მთლიანად წარმოადგენს (<span lang=\"grc\">κἂν</span> + აორ. კონიუნქტ.-ში ჩვეულებრივ მთავარ მოქმედებაზე წინმსწრებად), აწმყო — მიმდინარედ ან განმეორებადად.</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "Comparison with related constructions",
+    "ru": "Сравнение со сходными конструкциями",
+    "ka": "შედარება მონათესავე კონსტრუქციებთან"
+   },
+   "html": {
+    "en": "<ul><li><b>Conditional sentences</b> (see that handout): a concessive clause is formally a condition plus <span lang=\"grc\">καί</span>; the moods, <span lang=\"grc\">ἄν</span> and the negative <span lang=\"grc\">μή</span> work exactly as there. The difference is in the logic: a condition says ‘if A, then B’, a concession says ‘B in spite of A’.</li><li><b>Concessive vs. causal participle</b>: <span lang=\"grc\">καίπερ</span> + participle = ‘although’; <span lang=\"grc\">ἅτε</span>, <span lang=\"grc\">οἷα</span>, <span lang=\"grc\">ὡς</span> + participle = ‘since, as’ (cause; see <b>The circumstantial participle (participium coniunctum)</b> and <b>Genitive absolute</b>, where both types occur; for causal clauses see <b>Causal clauses (‘because’, ‘since’)</b>). A bare participle can be temporal, causal, conditional or concessive — only the context decides.</li><li><b><span lang=\"grc\">κἄν</span> = <span lang=\"grc\">καὶ ἄν</span></b> with the optative or a past indicative is not concessive but the potential ‘would even / could even’ — see <b>The potential optative (optative + ἄν)</b>.</li><li>Concession can also be expressed by the accusative absolute of impersonal verbs (<span lang=\"grc\">ἐξόν</span> ‘although it was possible’; see <b>Accusative absolute</b>) and, rarely, by an imperative (‘be rich, if you like…’, the so-called concessive imperative) — Yanzina, lesson 23, note 9; Начальный курс III, p. 74.</li><li>Don’t confuse the concessive participle with <b>The supplementary participle</b> (after <span lang=\"grc\">τυγχάνω, λανθάνω, παύομαι</span> …), which completes the verb rather than standing against it.</li></ul>",
+    "ru": "<ul><li><b>Условные предложения</b> (см. это пособие): уступительное придаточное формально — условие плюс <span lang=\"grc\">καί</span>; наклонения, <span lang=\"grc\">ἄν</span> и отрицание <span lang=\"grc\">μή</span> действуют точно так же. Разница в логике: условие — «если A, то B», уступка — «B вопреки A».</li><li><b>Уступительное и причинное причастие</b>: <span lang=\"grc\">καίπερ</span> + причастие = «хотя»; <span lang=\"grc\">ἅτε</span>, <span lang=\"grc\">οἷα</span>, <span lang=\"grc\">ὡς</span> + причастие = «так как, поскольку» (причина; см. <b>Обстоятельственное причастие (participium coniunctum)</b> и <b>Родительный самостоятельный</b>, где встречаются оба типа; о придаточных причины — <b>Придаточные причины («потому что», «так как»)</b>). Причастие без частицы может быть временным, причинным, условным или уступительным — решает только контекст.</li><li><b><span lang=\"grc\">κἄν</span> = <span lang=\"grc\">καὶ ἄν</span></b> с оптативом или прошедшим изъявительным — не уступка, а потенциальность «даже… бы, мог бы даже» — см. <b>Потенциальный оптатив (оптатив + ἄν)</b>.</li><li>Уступку может выражать и винительный самостоятельный безличных глаголов (<span lang=\"grc\">ἐξόν</span> «хотя было можно»; см. <b>Винительный самостоятельный</b>) и, редко, императив («будь хоть богат…», imperativus concessivus) — Янзина, урок 23, сн. 9; Начальный курс III, с. 74.</li><li>Не путайте уступительное причастие с предикативным причастием (см. <b>Предикативное (дополнительное) причастие</b>) (при <span lang=\"grc\">τυγχάνω, λανθάνω, παύομαι</span> …), которое дополняет глагол, а не противопоставляется ему.</li></ul>",
+    "ka": "<ul><li><b>პირობითი წინადადებები</b> (იხ. ეს სახელმძღვანელო): დათმობითი დამოკიდებული წინადადება ფორმალურად პირობაა პლუს <span lang=\"grc\">καί</span>; კილოები, <span lang=\"grc\">ἄν</span> და უარყოფა <span lang=\"grc\">μή</span> ზუსტად ისევე მოქმედებს. სხვაობა ლოგიკაშია: პირობა — „თუ A, მაშინ B“, დათმობა — „B, მიუხედავად A-სი“.</li><li><b>დათმობითი და მიზეზის მიმღეობა</b>: <span lang=\"grc\">καίπερ</span> + მიმღეობა = „თუმცა“; <span lang=\"grc\">ἅτε</span>, <span lang=\"grc\">οἷα</span>, <span lang=\"grc\">ὡς</span> + მიმღეობა = „რადგან, ვინაიდან“ (მიზეზი; იხ. <b>გარემოებითი მიმღეობა (participium coniunctum)</b> და <b>დამოუკიდებელი ნათესაობითი</b>, სადაც ორივე ტიპი გვხვდება; მიზეზის დამოკიდებულებზე — <b>მიზეზის დამოკიდებული წინადადებები („რადგან“, „რაკი“)</b>). ნაწილაკის გარეშე მიმღეობა შეიძლება იყოს დროის, მიზეზის, პირობის ან დათმობის — მხოლოდ კონტექსტი წყვეტს.</li><li><b><span lang=\"grc\">κἄν</span> = <span lang=\"grc\">καὶ ἄν</span></b> ოპტატივთან ან წარსულის თხრობითთან დათმობა კი არაა, არამედ პოტენციალისი „-ც კი შეეძლო, -ც კი იზამდა“ — იხ. <b>პოტენციური ოპტატივი (ოპტატივი + ἄν)</b>.</li><li>დათმობას გამოხატავს აგრეთვე უპირო ზმნების დამოუკიდებელი ბრალდებითი (<span lang=\"grc\">ἐξόν</span> „თუმცა შესაძლებელი იყო“; იხ. <b>დამოუკიდებელი ბრალდებითი</b>) და, იშვიათად, ბრძანებითი („გინდ მდიდარი იყავი…“, imperativus concessivus) — იანზინა, გაკვ. 23, სქ. 9; „დამწყებთა კურსი“ III, გვ. 74.</li><li>ნუ აურევთ დათმობით მიმღეობას პრედიკატულ მიმღეობაში (იხ. <b>დამატებითი (პრედიკატული) მიმღეობა</b>) (<span lang=\"grc\">τυγχάνω, λανθάνω, παύομαι</span> …-თან), რომელიც ზმნას ავსებს და არ უპირისპირდება მას.</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "Common pitfalls",
+    "ru": "Типичные ошибки",
+    "ka": "ხშირი შეცდომები"
+   },
+   "html": {
+    "en": "<ul><li><b><span lang=\"grc\">κἄν</span> has two sources</b>: <span lang=\"grc\">καὶ ἐάν</span> (+ subjunctive) ‘even if’, and <span lang=\"grc\">καὶ ἄν</span> (+ optative or past indicative) ‘would even’: <span lang=\"grc\">ἀλλὰ κἂν ἀπολοίμην</span> ‘but I would even perish’ (Pl. Apol. 32a). Look at the mood of the verb.</li><li><b><span lang=\"grc\">καὶ εἰ</span> / <span lang=\"grc\">κἄν</span> may simply be ‘and if’</b>: <span lang=\"grc\">κἂν μὲν ᾖ ἐκεῖ</span> ‘and if he is there…’ (Xen. Anab. 1.3.20).</li><li><b><span lang=\"grc\">εἰ καί</span> after verbs of asking, examining, wondering</b> is ‘whether… also / that… also’, not ‘although’: <span lang=\"grc\">ἤροντο εἰ καὶ γυναῖκες συνεμάχοντο</span> ‘they asked whether women too fought’ (Xen. Anab. 6.1.13).</li><li><span lang=\"grc\">ὅμως</span> ‘nevertheless’ (accent on the first syllable) ≠ <span lang=\"grc\">ὁμῶς</span> ‘equally’ (mostly poetic).</li><li><span lang=\"grc\">καίπερ</span> in classical prose takes a participle, not a finite verb; <span lang=\"grc\">καίτοι</span> with a participle is very rare in classical Greek (Smyth § 2893 b), common later.</li><li><span lang=\"grc\">οὐδ’ εἰ</span> is not ‘not if’ but ‘<b>not even</b> if’; the <span lang=\"grc\">οὐ</span> negates the main clause.</li><li>Don’t force ‘although’ on every participle: test whether the main clause states something <i>unexpected</i> in view of the participle.</li></ul>",
+    "ru": "<ul><li><b>У <span lang=\"grc\">κἄν</span> два источника</b>: <span lang=\"grc\">καὶ ἐάν</span> (+ конъюнктив) «даже если» и <span lang=\"grc\">καὶ ἄν</span> (+ оптатив или прошедшее изъявительное) «даже… бы»: <span lang=\"grc\">ἀλλὰ κἂν ἀπολοίμην</span> «но скорее даже погиб бы» (Pl. Apol. 32a). Смотрите на наклонение глагола.</li><li><b><span lang=\"grc\">καὶ εἰ</span> / <span lang=\"grc\">κἄν</span> могут значить просто «и если»</b>: <span lang=\"grc\">κἂν μὲν ᾖ ἐκεῖ</span> «и если он окажется там…» (Xen. Anab. 1.3.20; Янзина, урок 23, сн. 7).</li><li><b><span lang=\"grc\">εἰ καί</span> после глаголов вопроса, исследования, удивления</b> — «ли и…, что и…», а не «хотя»: <span lang=\"grc\">ἤροντο εἰ καὶ γυναῖκες συνεμάχοντο</span> «спрашивали, сражаются ли вместе с ними и женщины» (Xen. Anab. 6.1.13).</li><li><span lang=\"grc\">ὅμως</span> «однако» (ударение на первом слоге) ≠ <span lang=\"grc\">ὁμῶς</span> «одинаково» (в основном в поэзии).</li><li><span lang=\"grc\">καίπερ</span> в классической прозе употребляется с причастием, а не с личной формой; <span lang=\"grc\">καίτοι</span> с причастием в классическом языке очень редко (Smyth § 2893 b), обычно — позже.</li><li><span lang=\"grc\">οὐδ’ εἰ</span> — не «не если», а «<b>даже если</b>… (всё равно не)»; <span lang=\"grc\">οὐ</span> отрицает главное предложение.</li><li>Не навязывайте «хотя» каждому причастию: проверьте, сообщает ли главное предложение нечто <i>неожиданное</i> с учётом причастия.</li></ul>",
+    "ka": "<ul><li><b><span lang=\"grc\">κἄν</span>-ს ორი წყარო აქვს</b>: <span lang=\"grc\">καὶ ἐάν</span> (+ კონიუნქტ.) „თუნდაც“ და <span lang=\"grc\">καὶ ἄν</span> (+ ოპტ. ან წარსულის თხრობ.) „-ც კი იქნებოდა“: <span lang=\"grc\">ἀλλὰ κἂν ἀπολοίμην</span> „არამედ დავიღუპებოდი კიდეც“ (Pl. Apol. 32a). ზმნის კილოს შეხედეთ.</li><li><b><span lang=\"grc\">καὶ εἰ</span> / <span lang=\"grc\">κἄν</span> შეიძლება უბრალოდ „და თუ“ იყოს</b>: <span lang=\"grc\">κἂν μὲν ᾖ ἐκεῖ</span> „და თუ ის იქ იქნება…“ (Xen. Anab. 1.3.20; იანზინა, გაკვ. 23, სქ. 7).</li><li><b><span lang=\"grc\">εἰ καί</span> კითხვის, გამოკვლევის, გაკვირვების ზმნების შემდეგ</b> — „…-ც თუ“, „რომ …-ც“, და არა „თუმცა“: <span lang=\"grc\">ἤροντο εἰ καὶ γυναῖκες συνεμάχοντο</span> „ჰკითხეს, ქალებიც თუ იბრძოდნენ მათთან ერთად“ (Xen. Anab. 6.1.13).</li><li><span lang=\"grc\">ὅμως</span> „მაინც“ (მახვილი პირველ მარცვალზე) ≠ <span lang=\"grc\">ὁμῶς</span> „თანაბრად“ (ძირითადად პოეზიაში).</li><li><span lang=\"grc\">καίπερ</span> კლასიკურ პროზაში მიმღეობასთან იხმარება და არა პირიან ფორმასთან; <span lang=\"grc\">καίτοι</span> მიმღეობასთან კლასიკურ ენაში ძალიან იშვიათია (Smyth § 2893 b), გვიან ხშირდება.</li><li><span lang=\"grc\">οὐδ’ εἰ</span> არ ნიშნავს „არა თუ“, არამედ „<b>თუნდაც</b>… (მაინც არა)“; <span lang=\"grc\">οὐ</span> მთავარ წინადადებას უარყოფს.</li><li>ყოველ მიმღეობას ნუ მიაწერთ „თუმცა“-ს: შეამოწმეთ, ამბობს თუ არა მთავარი წინადადება რამე <i>მოულოდნელს</i> მიმღეობის გათვალისწინებით.</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "See also",
+    "ru": "См. также",
+    "ka": "იხ. აგრეთვე"
+   },
+   "html": {
+    "en": "<ul><li>Goodwin, Greek Grammar (1879), § 277, 5 and Note 1 (b) (p. 301: participle of opposition; <span lang=\"grc\">καίπερ</span>, <span lang=\"grc\">καί</span>, <span lang=\"grc\">οὐδέ περ</span>, <span lang=\"grc\">καὶ ταῦτα</span>); § 278 (p. 302: the same particles with the genitive absolute); § 283, 2 and 4 (p. 308: <span lang=\"grc\">μή</span> in conditions; negatives with participles).</li><li>Smyth, Greek Grammar §§ 2369–2382 (concessive clauses; § 2374: <span lang=\"grc\">καὶ εἰ</span> vs <span lang=\"grc\">εἰ καί</span> not strictly distinguishable; § 2378: <span lang=\"grc\">εἰ καί</span> = ‘even if’; §§ 2381–2382: <span lang=\"grc\">οὐδ’ εἰ</span>); § 2066, § 2070 c, §§ 2082–2083 (concessive participle, <span lang=\"grc\">ὅμως</span>, <span lang=\"grc\">καίπερ</span>); § 2893 (<span lang=\"grc\">καίτοι</span>).</li><li>Yanzina, Учебник, lesson 23, § 3, p. 167 (concessive clauses; notes 7–9); lesson 19, § 4, pp. 139–140 (iterative concessive clauses); lesson 25, § 4, p. 182 (summary table of adverbial clauses, note 20).</li><li>Древнегреческий язык. Начальный курс, part III, p. 54 (concession: <span lang=\"grc\">εἰ καί</span>, <span lang=\"grc\">καὶ εἰ</span>); p. 74 (imperativus concessivus; participle of concession).</li></ul>",
+    "ru": "<ul><li>Goodwin, Greek Grammar (1879), § 277, 5 и примеч. 1 (b) (с. 301: причастие противопоставления; <span lang=\"grc\">καίπερ</span>, <span lang=\"grc\">καί</span>, <span lang=\"grc\">οὐδέ περ</span>, <span lang=\"grc\">καὶ ταῦτα</span>); § 278 (с. 302: те же частицы при родительном самостоятельном); § 283, 2 и 4 (с. 308: <span lang=\"grc\">μή</span> в условиях; отрицания при причастиях).</li><li>Smyth, Greek Grammar §§ 2369–2382 (уступительные придаточные; § 2374: различие <span lang=\"grc\">καὶ εἰ</span> и <span lang=\"grc\">εἰ καί</span> строго не проводится; § 2378: <span lang=\"grc\">εἰ καί</span> = «даже если»; §§ 2381–2382: <span lang=\"grc\">οὐδ’ εἰ</span>); § 2066, § 2070 c, §§ 2082–2083 (уступительное причастие, <span lang=\"grc\">ὅμως</span>, <span lang=\"grc\">καίπερ</span>); § 2893 (<span lang=\"grc\">καίτοι</span>).</li><li>Янзина, Учебник, урок 23, § 3, с. 167 (уступительные придаточные; сн. 7–9); урок 19, § 4, с. 139–140 (итеративные уступительные); урок 25, § 4, с. 182 (сводная таблица обстоятельственных придаточных, сн. 20).</li><li>Древнегреческий язык. Начальный курс, ч. III, с. 54 (уступка: <span lang=\"grc\">εἰ καί</span>, <span lang=\"grc\">καὶ εἰ</span>); с. 74 (imperativus concessivus; причастие со значением уступки).</li></ul>",
+    "ka": "<ul><li>Goodwin, Greek Grammar (1879), § 277, 5 და შენ. 1 (b) (გვ. 301: დაპირისპირების მიმღეობა; <span lang=\"grc\">καίπερ</span>, <span lang=\"grc\">καί</span>, <span lang=\"grc\">οὐδέ περ</span>, <span lang=\"grc\">καὶ ταῦτα</span>); § 278 (გვ. 302: იგივე ნაწილაკები დამოუკიდებელ ნათესაობითთან); § 283, 2 და 4 (გვ. 308: <span lang=\"grc\">μή</span> პირობაში; უარყოფა მიმღეობასთან).</li><li>Smyth, Greek Grammar §§ 2369–2382 (დათმობითი დამოკიდებული წინადადებები; § 2374: <span lang=\"grc\">καὶ εἰ</span> და <span lang=\"grc\">εἰ καί</span> მკაცრად არ განსხვავდება; § 2378: <span lang=\"grc\">εἰ καί</span> = „თუნდაც“; §§ 2381–2382: <span lang=\"grc\">οὐδ’ εἰ</span>); § 2066, § 2070 c, §§ 2082–2083 (დათმობითი მიმღეობა, <span lang=\"grc\">ὅμως</span>, <span lang=\"grc\">καίπερ</span>); § 2893 (<span lang=\"grc\">καίτοι</span>).</li><li>იანზინა, ძველი ბერძნულის სახელმძღვანელო (რუს.), გაკვ. 23, § 3, გვ. 167 (დათმობითი დამოკიდებული წინადადებები; სქ. 7–9); გაკვ. 19, § 4, გვ. 139–140 (განმეორებითი დათმობითი); გაკვ. 25, § 4, გვ. 182 (ვითარებითი დამოკიდებულების შემაჯამებელი ცხრილი, სქ. 20).</li><li>„ძველი ბერძნული. დამწყებთა კურსი“ (რუს.) III, გვ. 54 (დათმობა: <span lang=\"grc\">εἰ καί</span>, <span lang=\"grc\">καὶ εἰ</span>); გვ. 74 (imperativus concessivus; დათმობითი მიმღეობა).</li></ul>"
+   }
+  }
+ ],
+ "examples": [
+  {
+   "g": "… φήσουσι γὰρ δὴ σοφὸν εἶναι, [εἰ καὶ μή εἰμι], οἱ βουλόμενοι ὑμῖν ὀνειδίζειν …",
+   "ref": "Pl. Apol. 38c",
+   "anchor": "apology-38",
+   "rel": {
+    "en": "εἰ καί + indicative: ‘although’ (fact granted)",
+    "ru": "εἰ καί + изъяв.: «хотя» (факт признаётся)",
+    "ka": "εἰ καί + თხრობ.: „თუმცა“ (ფაქტი აღიარებულია)"
+   },
+   "parts": [
+    [
+     "εἰ καὶ",
+     {
+      "en": "conj. εἰ + καί ‘if also’ → ‘although’; καί belongs to the whole clause",
+      "ru": "союз εἰ + καί «если и» → «хотя»; καί относится ко всему придаточному",
+      "ka": "კავშ. εἰ + καί „თუ -ც“ → „თუმცა“; καί მთელ დამოკიდებულ წინადადებას ეკუთვნის"
+     },
+     "conj"
+    ],
+    [
+     "μή",
+     {
+      "en": "negative of the clause — μή, as in a condition",
+      "ru": "отрицание придаточного — μή, как в условном",
+      "ka": "დამოკიდებული წინადადების უარყოფა — μή, როგორც პირობითში"
+     },
+     "conj"
+    ],
+    [
+     "εἰμι",
+     {
+      "en": "pres. ind. 1 sg. of εἰμί ‘I am’ (σοφός understood) — the fact Socrates grants",
+      "ru": "наст. изъяв. 1 ед. от εἰμί «я есмь» (подразумевается σοφός) — факт, который Сократ признаёт",
+      "ka": "εἰμί-ს აწმ. თხრობ. მხ. 1 პ. „ვარ“ (იგულისხმება σοφός) — ფაქტი, რომელსაც სოკრატე აღიარებს"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘for they will say (me) to be wise, if also I am not, those wishing to reproach you’",
+    "ru": "«ведь скажут, что (я) мудр, если и не есмь, желающие вас попрекать»",
+    "ka": "„რადგან იტყვიან, ბრძენიაო, თუმცა არ ვარ, ისინი, ვისაც თქვენი ძრახვა სურს“"
+   },
+   "tr": {
+    "en": "… for those who want to reproach you will say that I am wise, even though I am not …",
+    "ru": "…ведь те, кто захочет вас попрекнуть, будут твердить, что я мудр, хотя я и не мудр…",
+    "ka": "…რადგან ისინი, ვისაც თქვენი ძრახვა მოუნდებათ, იტყვიან, რომ ბრძენი ვარ, თუმცა ბრძენი არ ვარ…"
+   },
+   "r": [
+    "pred",
+    "conj",
+    "conj",
+    "pnom",
+    "ipred",
+    "conj",
+    "conj",
+    "conj",
+    "pred",
+    "art",
+    "subj",
+    "iobj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ἀλλά τοι [εἰ καὶ] πάντα ταῦτα [πεποίηκε] καὶ ἄλλα τούτων πολλαπλάσια, οὐδεὶς ἂν δύναιτο αὐτῆς ἀνασχέσθαι τὴν χαλεπότητα.",
+   "ref": "Xen. Mem. 2.2.7",
+   "anchor": "memorabilia-2-2",
+   "rel": {
+    "en": "εἰ καί + indicative: ‘although’ (fact granted)",
+    "ru": "εἰ καί + изъяв.: «хотя» (факт признаётся)",
+    "ka": "εἰ καί + თხრობ.: „თუმცა“ (ფაქტი აღიარებულია)"
+   },
+   "parts": [
+    [
+     "εἰ καὶ",
+     {
+      "en": "conj. ‘although’ — Lamprocles grants what Socrates has said about his mother",
+      "ru": "союз «хотя» — Лампрокл признаёт сказанное Сократом о его матери",
+      "ka": "კავშ. „თუმცა“ — ლამპროკლე აღიარებს, რაც სოკრატემ დედამისზე თქვა"
+     },
+     "conj"
+    ],
+    [
+     "πάντα ταῦτα",
+     {
+      "en": "acc. pl. n. — object: ‘all these things’",
+      "ru": "вин. мн. ср. — дополнение: «всё это»",
+      "ka": "ბრალდ. მრ. საშ. სქ. — დამატება: „ყოველივე ეს“"
+     },
+     "attr"
+    ],
+    [
+     "πεποίηκε",
+     {
+      "en": "perf. ind. act. 3 sg. of ποιέω ‘she has done’ — a real fact, granted",
+      "ru": "перф. изъяв. действ. 3 ед. от ποιέω «она сделала» — реальный факт, который признаётся",
+      "ka": "ποιέω-ს პერფ. თხრობ. მოქმ. გვ. მხ. 3 პ. „გაუკეთებია“ — რეალური ფაქტი, რომელიც აღიარებულია"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘but truly, if also she has done all these things and others many times more than these, no one could endure her harshness’",
+    "ru": "«но ведь если и сделала она всё это и ещё во много раз больше, никто не смог бы вынести её тяжёлого нрава»",
+    "ka": "„მაგრამ, თუ ყოველივე ეს და ამაზე მრავალჯერ მეტიც გაუკეთებია, მის სიმკაცრეს ვერავინ აიტანდა“"
+   },
+   "tr": {
+    "en": "Still, even though she has done all this and many times more, nobody could put up with her harsh temper.",
+    "ru": "И всё же, пусть она сделала всё это и ещё во много раз больше, никто не смог бы вынести её тяжёлого нрава.",
+    "ka": "და მაინც, თუმცა ყოველივე ეს და ამაზე მრავალჯერ მეტიც გაუკეთებია, მის სიმკაცრეს ვერავინ აიტანდა."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "conj",
+    "conj",
+    "attr",
+    "obj",
+    "pred",
+    "conj",
+    "obj",
+    "iobj",
+    "attr",
+    "subj",
+    "conj",
+    "pred",
+    "attr",
+    "ipred",
+    "art",
+    "obj"
+   ]
+  },
+  {
+   "g": "ἐγώ, ὦ Κλέανδρε, [εἰ καὶ οἴει] με ἀδικοῦντά τι ἄγεσθαι, οὔτε ἔπαιον οὐδένα οὔτε ἔβαλλον, ἀλλ’ εἶπον ὅτι δημόσια εἴη τὰ πρόβατα·",
+   "ref": "Xen. Anab. 6.6.27",
+   "anchor": "anabasis-6-6",
+   "rel": {
+    "en": "εἰ καί + indicative: ‘although’ (fact granted)",
+    "ru": "εἰ καί + изъяв.: «хотя» (факт признаётся)",
+    "ka": "εἰ καί + თხრობ.: „თუმცა“ (ფაქტი აღიარებულია)"
+   },
+   "parts": [
+    [
+     "εἰ καὶ",
+     {
+      "en": "conj. ‘even though’ — the speaker grants that Cleander thinks so",
+      "ru": "союз «хотя» — говорящий признаёт, что Клеандр так думает",
+      "ka": "კავშ. „თუმცა“ — მოლაპარაკე აღიარებს, რომ კლეანდრეს ასე ჰგონია"
+     },
+     "conj"
+    ],
+    [
+     "οἴει",
+     {
+      "en": "pres. ind. 2 sg. of οἴομαι ‘you think’ (Attic -ει = -ῃ)",
+      "ru": "наст. изъяв. 2 ед. от οἴομαι «ты думаешь» (атт. -ει = -ῃ)",
+      "ka": "οἴομαι-ს აწმ. თხრობ. მხ. 2 პ. „გგონია“ (ატიკ. -ει = -ῃ)"
+     },
+     "pred"
+    ],
+    [
+     "με … ἄγεσθαι",
+     {
+      "en": "acc. + pres. inf. pass. after οἴει: ‘that I am being led away’",
+      "ru": "вин. + наст. инф. страд. при οἴει: «что меня уводят»",
+      "ka": "ბრალდ. + აწმ. ინფ. ვნებ. გვ. οἴει-სთან: „რომ მივყავარ“"
+     },
+     "isubj"
+    ]
+   ],
+   "lit": {
+    "en": "‘I, Cleander, if also you think me to be led away doing some wrong, was neither striking anyone nor pelting, but said that the sheep were public’",
+    "ru": "«я, Клеандр, если и думаешь ты, что меня уводят как совершившего что-то дурное, никого не бил и не бросал (камней), но сказал, что овцы общественные»",
+    "ka": "„მე, კლეანდრე, თუმცა გგონია, რომ რაღაც დანაშაულისთვის მივყავარ, არავის ვურტყამდი და არც ვესროდი, არამედ ვთქვი, რომ ცხვარი საერთო იყო“"
+   },
+   "tr": {
+    "en": "Cleander, even though you think I am being taken away for some wrongdoing, I was not striking or pelting anyone; I only said that the sheep were public property.",
+    "ru": "Клеандр, хоть ты и думаешь, что меня уводят за какой-то проступок, я никого не бил и ни в кого не бросал камней, а только сказал, что овцы — общая добыча.",
+    "ka": "კლეანდრე, თუმცა გგონია, რომ რაღაც დანაშაულისთვის მივყავარ, არავისთვის დამირტყამს და არც არავისთვის მისროლია; მხოლოდ ვთქვი, რომ ცხვარი საერთო ნადავლი იყო."
+   },
+   "r": [
+    "subj",
+    "conj",
+    "-",
+    "conj",
+    "conj",
+    "pred",
+    "isubj",
+    "ipred",
+    "obj",
+    "ipred",
+    "conj",
+    "pred",
+    "obj",
+    "conj",
+    "pred",
+    "conj",
+    "pred",
+    "conj",
+    "pnom",
+    "pred",
+    "art",
+    "subj"
+   ]
+  },
+  {
+   "g": "τῶν δ’ [εἰ καὶ κρατήσαιμεν], διὰ πολλοῦ γε καὶ πολλῶν ὄντων χαλεπῶς ἂν ἄρχειν δυναίμεθα.",
+   "ref": "Thuc. 6.11.1",
+   "anchor": null,
+   "rel": {
+    "en": "εἰ καί + optative: here ‘even if’ (a supposed case)",
+    "ru": "εἰ καί + оптатив: здесь «даже если» (допускаемый случай)",
+    "ka": "εἰ καί + ოპტ.: აქ „თუნდაც“ (დაშვებული შემთხვევა)"
+   },
+   "parts": [
+    [
+     "εἰ καὶ",
+     {
+      "en": "conj.; with the optative of a merely supposed future case it means ‘even if’, not ‘although’",
+      "ru": "союз; с оптативом лишь допускаемого будущего случая значит «даже если», а не «хотя»",
+      "ka": "კავშ.; მხოლოდ დაშვებული მომავლის ოპტატივთან ნიშნავს „თუნდაც“ და არა „თუმცა“"
+     },
+     "conj"
+    ],
+    [
+     "κρατήσαιμεν",
+     {
+      "en": "aor. opt. act. 1 pl. of κρατέω ‘we should conquer’ (the conquest as a whole)",
+      "ru": "аор. опт. действ. 1 мн. от κρατέω «мы бы победили» (победа как целое)",
+      "ka": "κρατέω-ს აორ. ოპტ. მოქმ. გვ. მრ. 1 პ. „დავამარცხებდით“ (გამარჯვება მთლიანად)"
+     },
+     "pred"
+    ],
+    [
+     "τῶν",
+     {
+      "en": "article as pronoun, gen. pl. m. ‘them’ (the Sicilians) — genitive with κρατέω and with ἄρχειν",
+      "ru": "артикль в роли местоимения, род. мн. м. «их» (сицилийцев) — род. п. при κρατέω и ἄρχειν",
+      "ka": "არტიკლი ნაცვალსახელად, ნათ. მრ. მამრ. „მათ“ (სიცილიელებს) — ნათესაობითი κρατέω-სა და ἄρχειν-თან"
+     },
+     "iobj"
+    ],
+    [
+     "ἂν",
+     {
+      "en": "particle: the main clause is a potential optative (δυναίμεθα)",
+      "ru": "частица: главное — потенциальный оптатив (δυναίμεθα)",
+      "ka": "ნაწილაკი: მთავარი — პოტენციური ოპტატივი (δυναίμεθα)"
+     },
+     "conj"
+    ]
+   ],
+   "lit": {
+    "en": "‘and them, if even we should conquer, being far away and many, with difficulty we could rule’",
+    "ru": "«а ими, даже если бы мы их победили, раз они далеко и их много, мы с трудом могли бы править»",
+    "ka": "„ხოლო მათ, რომც დავამარცხებდეთ, რადგან შორს არიან და მრავალნი არიან, ძნელად თუ შევძლებდით მათ მართვას“"
+   },
+   "tr": {
+    "en": "And the others, even if we conquered them, we could hardly govern, far away and numerous as they are.",
+    "ru": "А теми, даже если бы мы их и победили, нам было бы трудно править: они далеко, и их много.",
+    "ka": "ხოლო იმათ, რომც დავამარცხებდეთ, ძნელად თუ შევძლებდით მართვას: შორს არიან და მრავალნი არიან."
+   },
+   "r": [
+    "iobj",
+    "conj",
+    "conj",
+    "conj",
+    "pred",
+    "conj",
+    "adv",
+    "conj",
+    "conj",
+    "pnom",
+    "ipred",
+    "adv",
+    "conj",
+    "ipred",
+    "pred"
+   ]
+  },
+  {
+   "g": "ὥστε [εἰ καὶ] τὰ μέγιστα εἰς ἐμὲ [ἐξημάρτανον], οὐκ [ἂν] οἷόν τε ἦν δίκην με παρ’ αὐτῶν λαμβάνειν·",
+   "ref": "Lys. 7.16",
+   "anchor": null,
+   "rel": {
+    "en": "εἰ καί + imperfect: unreal (‘even if they had…’)",
+    "ru": "εἰ καί + имперфект: ирреальное («даже если бы…»)",
+    "ka": "εἰ καί + იმპერფ.: არარეალური („…-ც რომ ჩაედინათ“)"
+   },
+   "parts": [
+    [
+     "εἰ καὶ",
+     {
+      "en": "conj.; here καί also leans on τὰ μέγιστα: ‘if even the gravest (wrongs)’",
+      "ru": "союз; здесь καί тяготеет и к τὰ μέγιστα: «если даже величайшие (проступки)»",
+      "ka": "კავშ.; აქ καί τὰ μέγιστα-საც ეკუთვნის: „თუ უდიდესიც კი (დანაშაული)“"
+     },
+     "conj"
+    ],
+    [
+     "ἐξημάρτανον",
+     {
+      "en": "impf. ind. act. 3 pl. of ἐξαμαρτάνω ‘they were offending’ — unreal, in a supposition about the past situation",
+      "ru": "имперф. изъяв. действ. 3 мн. от ἐξαμαρτάνω «они провинились бы» — ирреальное, предположение о прошлой ситуации",
+      "ka": "ἐξαμαρτάνω-ს იმპერფ. თხრობ. მოქმ. გვ. მრ. 3 პ. „დანაშაულს ჩაიდენდნენ“ — არარეალური, დაშვება წარსულ ვითარებაზე"
+     },
+     "pred"
+    ],
+    [
+     "ἂν",
+     {
+      "en": "particle with the imperfect ἦν in the main clause: ‘it would not have been possible’",
+      "ru": "частица при имперфекте ἦν в главном: «было бы невозможно»",
+      "ka": "ნაწილაკი მთავარი წინადადების იმპერფექტთან (ἦν): „შეუძლებელი იქნებოდა“"
+     },
+     "conj"
+    ]
+   ],
+   "lit": {
+    "en": "‘so that, if even the greatest things they were wronging against me, it would not be possible for me to take justice from them’",
+    "ru": "«так что если бы они даже величайшие проступки против меня совершали, мне невозможно было бы взыскать с них»",
+    "ka": "„ასე რომ, უდიდეს დანაშაულსაც რომ სჩადიოდნენ ჩემ წინააღმდეგ, მათგან სამართლის მიღება ვერ შემეძლებოდა“"
+   },
+   "tr": {
+    "en": "…so that even if they had committed the gravest offences against me, I could not have punished them.",
+    "ru": "…так что, даже если бы они нанесли мне величайшие обиды, я не смог бы с них взыскать.",
+    "ka": "…ასე რომ, უდიდესი დანაშაულიც რომ ჩაედინათ ჩემ წინააღმდეგ, მათ ვერ დავსჯიდი."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "conj",
+    "art",
+    "obj",
+    "conj",
+    "iobj",
+    "pred",
+    "conj",
+    "conj",
+    "pnom",
+    "conj",
+    "pred",
+    "obj",
+    "isubj",
+    "conj",
+    "adv",
+    "ipred"
+   ]
+  },
+  {
+   "g": "δεῖ δέ, [καὶ εἰ ἠδίκησαν], μὴ προσποιεῖσθαι, ὅπως ὃ μόνον ἡμῖν ἔτι ξύμμαχόν ἐστι μὴ πολέμιον γένηται.",
+   "ref": "Thuc. 3.47.4",
+   "anchor": null,
+   "rel": {
+    "en": "καὶ εἰ + aorist indicative: ‘even if’",
+    "ru": "καὶ εἰ + аорист изъяв.: «даже если»",
+    "ka": "καὶ εἰ + აორ. თხრობ.: „თუნდაც“"
+   },
+   "parts": [
+    [
+     "καὶ εἰ",
+     {
+      "en": "‘even if’ — καί ‘even’ strengthens the condition; Diodotus does not admit the guilt",
+      "ru": "«даже если» — καί «даже» усиливает условие; Диодот не признаёт вины",
+      "ka": "„თუნდაც“ — καί აძლიერებს პირობას; დიოდოტე დანაშაულს არ აღიარებს"
+     },
+     "conj"
+    ],
+    [
+     "ἠδίκησαν",
+     {
+      "en": "aor. ind. act. 3 pl. of ἀδικέω ‘they did wrong’ (the Mytilenean commons)",
+      "ru": "аор. изъяв. действ. 3 мн. от ἀδικέω «они провинились» (митиленский демос)",
+      "ka": "ἀδικέω-ს აორ. თხრობ. მოქმ. გვ. მრ. 3 პ. „დააშავეს“ (მიტილენელი ხალხი)"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘it is necessary, even if they did wrong, not to notice, so that what alone is still allied to us may not become hostile’",
+    "ru": "«нужно, даже если они провинились, не подавать вида, чтобы единственное, что ещё нам союзно, не стало враждебным»",
+    "ka": "„საჭიროა, თუნდაც დააშავეს, არ ვაჩვენოთ, რომ ვამჩნევთ, რათა ის, რაც ჯერ კიდევ ერთადერთი მოკავშირეა ჩვენთვის, მტრად არ იქცეს“"
+   },
+   "tr": {
+    "en": "Even if they did wrong, we must pretend not to notice, so that the only party still allied to us does not become hostile.",
+    "ru": "Даже если они и виноваты, нужно делать вид, что мы этого не замечаем, чтобы единственная ещё союзная нам сила не стала враждебной.",
+    "ka": "თუნდაც დააშავეს, თავი ისე უნდა დავიჭიროთ, თითქოს ვერ ვამჩნევთ, რათა ერთადერთი, ვინც ჯერ კიდევ მოკავშირედ გვრჩება, მტრად არ გადაიქცეს."
+   },
+   "r": [
+    "pred",
+    "conj",
+    "conj",
+    "conj",
+    "pred",
+    "conj",
+    "ipred",
+    "conj",
+    "subj",
+    "adv",
+    "iobj",
+    "adv",
+    "pnom",
+    "pred",
+    "conj",
+    "pnom",
+    "pred"
+   ]
+  },
+  {
+   "g": "ἀλλ’ ἐδόκει ἡμῖν, [καὶ εἰ μὴ] χρήματά [τις τύχοι ἔχων], [ὅμως] εἶναί τις ἐπιστήμη οἰκονομίας.",
+   "ref": "Xen. Oec. 2.12",
+   "anchor": "oeconomicus-2",
+   "rel": {
+    "en": "καὶ εἰ + optative (after a past tense) + ὅμως",
+    "ru": "καὶ εἰ + оптатив (после прошедшего) + ὅμως",
+    "ka": "καὶ εἰ + ოპტ. (წარსულის შემდეგ) + ὅμως"
+   },
+   "parts": [
+    [
+     "καὶ εἰ",
+     {
+      "en": "‘even if’",
+      "ru": "«даже если»",
+      "ka": "„თუნდაც“"
+     },
+     "conj"
+    ],
+    [
+     "μὴ",
+     {
+      "en": "negative of the condition",
+      "ru": "отрицание условия",
+      "ka": "პირობის უარყოფა"
+     },
+     "conj"
+    ],
+    [
+     "τις",
+     {
+      "en": "indef. pron. nom. sg. ‘someone’ — subject of the clause",
+      "ru": "неопр. мест. им. ед. «кто-нибудь» — подлежащее придаточного",
+      "ka": "განუსაზღ. ნაცვ. სახ. მხ. „ვინმე“ — დამოკიდებული წინადადების ქვემდებარე"
+     },
+     "subj"
+    ],
+    [
+     "τύχοι ἔχων",
+     {
+      "en": "aor. opt. 3 sg. of τυγχάνω + ptc. ‘should happen to have’; the optative because the general statement depends on the past ἐδόκει (in the present: ἐὰν … τύχῃ)",
+      "ru": "аор. опт. 3 ед. от τυγχάνω + прич. «случилось бы иметь»; оптатив, т. к. общее положение зависит от прошедшего ἐδόκει (в настоящем: ἐὰν … τύχῃ)",
+      "ka": "τυγχάνω-ს აორ. ოპტ. მხ. 3 პ. + მიმღ. „რომ ჰქონდეს“; ოპტატივი, რადგან ზოგადი დებულება წარსულ ἐδόκει-ზეა დამოკიდებული (აწმყოში: ἐὰν … τύχῃ)"
+     },
+     "pred"
+    ],
+    [
+     "ὅμως",
+     {
+      "en": "‘nevertheless’ — marks the main clause (here the infinitive εἶναι)",
+      "ru": "«всё же» — отмечает главное (здесь инфинитив εἶναι)",
+      "ka": "„მაინც“ — მთავარს აღნიშნავს (აქ ინფინიტივი εἶναι)"
+     },
+     "adv"
+    ]
+   ],
+   "lit": {
+    "en": "‘but it seemed to us, even if someone should not happen to have property, nevertheless there is a knowledge of household management’",
+    "ru": "«но нам казалось, что даже если у кого-то и не окажется имущества, всё же существует некая наука хозяйствования»",
+    "ka": "„მაგრამ ჩვენ გვეჩვენა, რომ, თუნდაც ვინმეს ქონება არ აღმოაჩნდეს, მაინც არსებობს ოჯახის მართვის რაღაც ცოდნა“"
+   },
+   "tr": {
+    "en": "But we agreed that even if a man happens to have no property, there is still such a thing as a science of household management.",
+    "ru": "Но мы ведь решили, что, даже если у человека нет имущества, всё же существует наука ведения хозяйства.",
+    "ka": "მაგრამ ხომ შევთანხმდით, რომ, თუნდაც ადამიანს ქონება არ ჰქონდეს, მაინც არსებობს ოჯახის მართვის მეცნიერება."
+   },
+   "r": [
+    "conj",
+    "pred",
+    "iobj",
+    "conj",
+    "conj",
+    "conj",
+    "obj",
+    "subj",
+    "pred",
+    "ipred",
+    "adv",
+    "ipred",
+    "attr",
+    "subj",
+    "attr"
+   ]
+  },
+  {
+   "g": "εὐλαβοῦ τὰς διαβολάς, [κἂν ψευδεῖς ὦσιν]·",
+   "ref": "Isoc. 1.17",
+   "anchor": null,
+   "rel": {
+    "en": "κἄν (= καὶ ἐάν) + subjunctive: ‘even if’ (general)",
+    "ru": "κἄν (= καὶ ἐάν) + конъюнктив: «даже если» (общее)",
+    "ka": "κἄν (= καὶ ἐάν) + კონიუნქტ.: „თუნდაც“ (ზოგადი)"
+   },
+   "parts": [
+    [
+     "κἂν",
+     {
+      "en": "crasis of καὶ ἐάν ‘even if’ — like ἐάν, it takes the subjunctive",
+      "ru": "слитное καὶ ἐάν «даже если» — как и ἐάν, требует конъюнктива",
+      "ka": "შერწყმული καὶ ἐάν „თუნდაც“ — ἐάν-ის მსგავსად კონიუნქტივს მოითხოვს"
+     },
+     "conj"
+    ],
+    [
+     "ψευδεῖς",
+     {
+      "en": "adj. nom. pl. f. ‘false’ — predicate (subject: the slanders)",
+      "ru": "прил. им. мн. ж. «ложные» — именная часть (подлежащее — клеветы)",
+      "ka": "ზედს. სახ. მრ. მდედრ. „ყალბი“ — შედგენილი შემასმენლის სახელადი ნაწილი (ქვემდებარე — ცილისწამებანი)"
+     },
+     "pnom"
+    ],
+    [
+     "ὦσιν",
+     {
+      "en": "pres. subj. 3 pl. of εἰμί ‘they are / be’",
+      "ru": "наст. конъюнкт. 3 мн. от εἰμί «будут, окажутся»",
+      "ka": "εἰμί-ს აწმ. კონიუნქტ. მრ. 3 პ. „იყვნენ“"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘beware the slanders, even if they be false’",
+    "ru": "«остерегайся клевет, даже если они ложны»",
+    "ka": "„ერიდე ცილისწამებას, თუნდაც ყალბი იყოს“"
+   },
+   "tr": {
+    "en": "Beware of slander, even if it is false.",
+    "ru": "Остерегайся клеветы, даже если она ложна.",
+    "ka": "ერიდე ცილისწამებას, თუნდაც ყალბი იყოს."
+   },
+   "r": [
+    "pred",
+    "art",
+    "obj",
+    "conj",
+    "pnom",
+    "pred"
+   ]
+  },
+  {
+   "g": "πέρας μὲν γὰρ ἅπασιν ἀνθρώποις ἐστὶ τοῦ βίου θάνατος, [κἂν] ἐν οἰκίσκῳ [τις] αὑτὸν καθείρξας [τηρῇ]·",
+   "ref": "Dem. 18.97",
+   "anchor": null,
+   "rel": {
+    "en": "κἄν + subjunctive: ‘even if’ (general truth)",
+    "ru": "κἄν + конъюнктив: «даже если» (общая истина)",
+    "ka": "κἄν + კონიუნქტ.: „თუნდაც“ (ზოგადი ჭეშმარიტება)"
+   },
+   "parts": [
+    [
+     "κἂν",
+     {
+      "en": "= καὶ ἐάν ‘even if’",
+      "ru": "= καὶ ἐάν «даже если»",
+      "ka": "= καὶ ἐάν „თუნდაც“"
+     },
+     "conj"
+    ],
+    [
+     "τις",
+     {
+      "en": "indef. pron. ‘someone’ — subject",
+      "ru": "неопр. мест. «кто-нибудь» — подлежащее",
+      "ka": "განუსაზღ. ნაცვ. „ვინმე“ — ქვემდებარე"
+     },
+     "subj"
+    ],
+    [
+     "καθείρξας",
+     {
+      "en": "aor. ptc. act. nom. sg. m. of καθείργνυμι ‘having shut up’ (prior to τηρῇ)",
+      "ru": "аор. прич. действ. им. ед. м. от καθείργνυμι «запершись» (предшествует τηρῇ)",
+      "ka": "καθείργνυμι-ს აორ. მიმღ. მოქმ. გვ. სახ. მხ. მამრ. „ჩაკეტილი“ (τηρῇ-ზე წინმსწრები)"
+     },
+     "ipred"
+    ],
+    [
+     "τηρῇ",
+     {
+      "en": "pres. subj. act. 3 sg. of τηρέω ‘guards, keeps (himself)’",
+      "ru": "наст. конъюнкт. действ. 3 ед. от τηρέω «стережёт (себя)»",
+      "ka": "τηρέω-ს აწმ. კონიუნქტ. მოქმ. გვ. მხ. 3 პ. „უფრთხილდება (თავს)“"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘for the end of life for all men is death, even if someone, having shut himself in a little room, keeps (himself)’",
+    "ru": "«ведь предел жизни для всех людей — смерть, даже если кто, запершись в каморке, будет себя стеречь»",
+    "ka": "„რადგან ყველა ადამიანისთვის სიცოცხლის დასასრული სიკვდილია, თუნდაც ვინმე პატარა ოთახში ჩაიკეტოს და თავს უფრთხილდებოდეს“"
+   },
+   "tr": {
+    "en": "For death is the end of life for every man, even if he shuts himself up in a closet and keeps guard over himself.",
+    "ru": "Ведь конец жизни для всех людей — смерть, даже если кто-нибудь запрётся в каморке и будет себя стеречь.",
+    "ka": "ვინაიდან ყველა ადამიანისთვის სიცოცხლის დასასრული სიკვდილია, თუნდაც ვინმე პატარა ოთახში ჩაიკეტოს და თავს უფრთხილდებოდეს."
+   },
+   "r": [
+    "pnom",
+    "conj",
+    "conj",
+    "attr",
+    "iobj",
+    "pred",
+    "art",
+    "attr",
+    "subj",
+    "conj",
+    "conj",
+    "adv",
+    "subj",
+    "obj",
+    "ipred",
+    "pred"
+   ]
+  },
+  {
+   "g": "ἐγὼ δέ, [κἂν ὑμεῖς γελᾶτε], [ὅμως] εὖ οἶδ’ ὅτι ἀληθῆ λέγω.",
+   "ref": "Pl. Symp. 212e",
+   "anchor": null,
+   "rel": {
+    "en": "κἄν + subjunctive, with ὅμως",
+    "ru": "κἄν + конъюнктив, с ὅμως",
+    "ka": "κἄν + კონიუნქტ., ὅμως-ით"
+   },
+   "parts": [
+    [
+     "κἂν",
+     {
+      "en": "= καὶ ἐάν ‘even if’",
+      "ru": "= καὶ ἐάν «даже если»",
+      "ka": "= καὶ ἐάν „თუნდაც“"
+     },
+     "conj"
+    ],
+    [
+     "ὑμεῖς",
+     {
+      "en": "pron. nom. pl. ‘you’ — subject",
+      "ru": "мест. им. мн. «вы» — подлежащее",
+      "ka": "ნაცვ. სახ. მრ. „თქვენ“ — ქვემდებარე"
+     },
+     "subj"
+    ],
+    [
+     "γελᾶτε",
+     {
+      "en": "pres. subj. act. 2 pl. of γελάω (contracted: the same form as the indicative — κἄν shows that it is subjunctive)",
+      "ru": "наст. конъюнкт. действ. 2 мн. от γελάω (стяжённая форма совпадает с изъявительной — κἄν показывает конъюнктив)",
+      "ka": "γελάω-ს აწმ. კონიუნქტ. მოქმ. გვ. მრ. 2 პ. (შეკუმშული ფორმა თხრობითს ემთხვევა — κἄν მიუთითებს კონიუნქტივზე)"
+     },
+     "pred"
+    ],
+    [
+     "ὅμως",
+     {
+      "en": "‘all the same’ in the main clause",
+      "ru": "«всё равно» в главном",
+      "ka": "„მაინც“ მთავარში"
+     },
+     "adv"
+    ]
+   ],
+   "lit": {
+    "en": "‘but I, even if you laugh, all the same know well that I speak true things’",
+    "ru": "«а я, даже если вы смеётесь, всё же хорошо знаю, что говорю правду»",
+    "ka": "„მე კი, თუნდაც იცინოთ, მაინც კარგად ვიცი, რომ ჭეშმარიტს ვამბობ“"
+   },
+   "tr": {
+    "en": "But I — laugh if you like — I know perfectly well that I am telling the truth.",
+    "ru": "А я, даже если вы будете смеяться, всё равно прекрасно знаю, что говорю правду.",
+    "ka": "მე კი, თუნდაც იცინოთ, მაინც კარგად ვიცი, რომ სიმართლეს ვამბობ."
+   },
+   "r": [
+    "subj",
+    "conj",
+    "conj",
+    "subj",
+    "pred",
+    "adv",
+    "adv",
+    "pred",
+    "conj",
+    "obj",
+    "pred"
+   ]
+  },
+  {
+   "g": "καί μοι, ὦ ἄνδρες Ἀθηναῖοι, μὴ θορυβήσητε, [μηδ’ ἐὰν] [δόξω] τι ὑμῖν μέγα λέγειν·",
+   "ref": "Pl. Apol. 20e",
+   "anchor": "apology-20",
+   "rel": {
+    "en": "μηδ’ ἐάν + subjunctive: ‘not even if’ (after a prohibition)",
+    "ru": "μηδ’ ἐάν + конъюнктив: «даже если… (не)» (после запрета)",
+    "ka": "μηδ’ ἐάν + კონიუნქტ.: „თუნდაც… (მაინც არა)“ (აკრძალვის შემდეგ)"
+   },
+   "parts": [
+    [
+     "μὴ θορυβήσητε",
+     {
+      "en": "μή + aor. subj. act. 2 pl. of θορυβέω — prohibition ‘do not make an uproar’; the main clause",
+      "ru": "μή + аор. конъюнкт. действ. 2 мн. от θορυβέω — запрет «не шумите»; главное предложение",
+      "ka": "μή + θορυβέω-ს აორ. კონიუნქტ. მოქმ. გვ. მრ. 2 პ. — აკრძალვა „ნუ ახმაურდებით“; მთავარი წინადადება"
+     },
+     "pred"
+    ],
+    [
+     "μηδ’ ἐὰν",
+     {
+      "en": "‘not even if’: the μη- continues the prohibition of the main clause (μή, not οὐ, because it is a prohibition), -δέ ‘even’ goes with the condition",
+      "ru": "«даже если… (не)»: μη- продолжает запрет главного (μή, а не οὐ, потому что это запрет), -δέ «даже» относится к условию",
+      "ka": "„თუნდაც… (მაინც ნუ)“: μη- მთავარის აკრძალვას აგრძელებს (μή და არა οὐ, რადგან აკრძალვაა), -δέ „-ც“ პირობას ეკუთვნის"
+     },
+     "conj"
+    ],
+    [
+     "δόξω",
+     {
+      "en": "aor. subj. act. 1 sg. of δοκέω ‘I (should) seem’ — future condition (ἐάν + subj.)",
+      "ru": "аор. конъюнкт. действ. 1 ед. от δοκέω «покажусь» — будущее условие (ἐάν + конъюнктив)",
+      "ka": "δοκέω-ს აორ. კონიუნქტ. მოქმ. გვ. მხ. 1 პ. „მოგეჩვენებით“ — მომავლის პირობა (ἐάν + კონიუნქტ.)"
+     },
+     "pred"
+    ],
+    [
+     "μέγα λέγειν",
+     {
+      "en": "pres. inf. act. + adv. acc. n. ‘to speak big, boastfully’ — complement of δόξω",
+      "ru": "наст. инф. действ. + вин. ср. в роли наречия «говорить высокомерно, хвастливо» — при δόξω",
+      "ka": "აწმ. ინფ. მოქმ. გვ. + ბრალდ. საშ. სქ. ზმნიზედად „ამპარტავნულად, კვეხნით ლაპარაკი“ — δόξω-სთან"
+     },
+     "attr"
+    ]
+   ],
+   "lit": {
+    "en": "‘and do not, men of Athens, make an uproar at me, not even if I seem to you to say something big’",
+    "ru": "«и не шумите на меня, мужи афинские, даже если покажется вам, что я говорю нечто высокомерное»",
+    "ka": "„და ნუ ახმაურდებით ჩემზე, ათენელო კაცებო, თუნდაც მოგეჩვენოთ, რომ რაღაც ამპარტავნულს ვამბობ“"
+   },
+   "tr": {
+    "en": "And please, men of Athens, do not interrupt me with an uproar, not even if I seem to you to be boasting.",
+    "ru": "И прошу вас, мужи афинские, не шумите, даже если вам покажется, что я говорю слишком самонадеянно.",
+    "ka": "და გთხოვთ, ათენელო კაცებო, ნუ ახმაურდებით, თუნდაც მოგეჩვენოთ, რომ ზედმეტად თავდაჯერებულად ვლაპარაკობ."
+   },
+   "r": [
+    "conj",
+    "iobj",
+    "conj",
+    "-",
+    "-",
+    "conj",
+    "pred",
+    "conj",
+    "conj",
+    "pred",
+    "obj",
+    "iobj",
+    "attr",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ἐπεὶ δὲ εἶδον αὐτὸν οἵπερ πρόσθεν προσεκύνουν, καὶ τότε προσεκύνησαν, [καίπερ εἰδότες] ὅτι ἐπὶ θάνατον ἄγοιτο.",
+   "ref": "Xen. Anab. 1.6.10",
+   "anchor": "anabasis-1-6",
+   "rel": {
+    "en": "καίπερ + participle",
+    "ru": "καίπερ + причастие",
+    "ka": "καίπερ + მიმღეობა"
+   },
+   "parts": [
+    [
+     "καίπερ",
+     {
+      "en": "particle ‘although’ — makes the concessive sense of the participle explicit",
+      "ru": "частица «хотя» — делает уступительный смысл причастия явным",
+      "ka": "ნაწილაკი „თუმცა“ — მიმღეობის დათმობით აზრს აშკარას ხდის"
+     },
+     "conj"
+    ],
+    [
+     "εἰδότες",
+     {
+      "en": "perf. ptc. act. nom. pl. m. of οἶδα ‘knowing’ — agrees with the subject of προσεκύνησαν",
+      "ru": "перф. прич. действ. им. мн. м. от οἶδα «зная» — согласовано с подлежащим προσεκύνησαν",
+      "ka": "οἶδα-ს პერფ. მიმღ. მოქმ. გვ. სახ. მრ. მამრ. „მცოდნენი“ — ეთანხმება προσεκύνησαν-ის ქვემდებარეს"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘when those who before were bowing down saw him, they bowed down then too, although knowing that he was being led to death’",
+    "ru": "«когда увидели его те, кто прежде падал ниц, они и тогда пали ниц, хотя знали, что его ведут на смерть»",
+    "ka": "„როცა დაინახეს ისინი, ვინც მანამდე თაყვანს სცემდნენ, მაშინაც თაყვანი სცეს, თუმცა იცოდნენ, რომ სასიკვდილოდ მიჰყავდათ“"
+   },
+   "tr": {
+    "en": "When those who used to bow down before him saw him, they bowed down even then, although they knew he was being led to his death.",
+    "ru": "Когда его увидели те, кто прежде падал перед ним ниц, они пали ниц и тогда, хотя знали, что его ведут на смерть.",
+    "ka": "როცა ისინი, ვინც მანამდე მის წინაშე თაყვანს სცემდნენ, დაინახეს იგი, მაშინაც თაყვანი სცეს, თუმცა იცოდნენ, რომ სასიკვდილოდ მიჰყავდათ."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "pred",
+    "obj",
+    "subj",
+    "adv",
+    "pred",
+    "conj",
+    "adv",
+    "pred",
+    "conj",
+    "ipred",
+    "conj",
+    "conj",
+    "adv",
+    "pred"
+   ]
+  },
+  {
+   "g": "εἰ γὰρ μὴ ἐξήμαρτον, οὐδὲ σὺ ἐξελέγξεις, [καίπερ σοφὸς ὤν], οὐδ’ ἔχεις ὅτι χρῇ τῷ λόγῳ·",
+   "ref": "Pl. Euthd. 287e",
+   "anchor": null,
+   "rel": {
+    "en": "καίπερ + participle",
+    "ru": "καίπερ + причастие",
+    "ka": "καίπερ + მიმღეობა"
+   },
+   "parts": [
+    [
+     "καίπερ",
+     {
+      "en": "‘although’",
+      "ru": "«хотя»",
+      "ka": "„თუმცა“"
+     },
+     "conj"
+    ],
+    [
+     "σοφὸς",
+     {
+      "en": "adj. nom. sg. m. ‘wise’ — predicate with ὤν",
+      "ru": "прил. им. ед. м. «мудрый» — именная часть при ὤν",
+      "ka": "ზედს. სახ. მხ. მამრ. „ბრძენი“ — ὤν-ის სახელადი ნაწილი"
+     },
+     "pnom"
+    ],
+    [
+     "ὤν",
+     {
+      "en": "pres. ptc. of εἰμί, nom. sg. m. — agrees with σύ",
+      "ru": "наст. прич. от εἰμί, им. ед. м. — согласовано с σύ",
+      "ka": "εἰμί-ს აწმ. მიმღ., სახ. მხ. მამრ. — ეთანხმება σύ-ს"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘for if I did not err, not even you will refute (me), although being wise, nor do you have what to do with the argument’",
+    "ru": "«ведь если я не ошибся, то и ты не опровергнешь, хоть ты и мудр, и не знаешь, что делать с этим рассуждением»",
+    "ka": "„რადგან თუ არ შევმცდარვარ, ვერც შენ უარყოფ, თუმცა ბრძენი ხარ, და არც იცი, რა უყო მსჯელობას“"
+   },
+   "tr": {
+    "en": "For if I made no mistake, you won’t refute me either, clever as you are, and you don’t know what to do with the argument.",
+    "ru": "Ведь если я не ошибся, то и ты меня не опровергнешь, хоть ты и мудрец, и не знаешь, что делать с этим рассуждением.",
+    "ka": "რადგან თუ არ შევმცდარვარ, ვერც შენ უარმყოფ, თუმცა ბრძენი ხარ, და არც იცი, რა უყო ამ მსჯელობას."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "conj",
+    "pred",
+    "conj",
+    "subj",
+    "pred",
+    "conj",
+    "pnom",
+    "ipred",
+    "conj",
+    "pred",
+    "obj",
+    "pred",
+    "art",
+    "iobj"
+   ]
+  },
+  {
+   "g": "[ὅμως] δ’ οὐκ ἀπέστην, [καίπερ τηλικοῦτος ὤν].",
+   "ref": "Isoc. 15.11",
+   "anchor": null,
+   "rel": {
+    "en": "καίπερ + participle, with ὅμως",
+    "ru": "καίπερ + причастие, с ὅμως",
+    "ka": "καίπερ + მიმღეობა, ὅμως-ით"
+   },
+   "parts": [
+    [
+     "ὅμως",
+     {
+      "en": "‘nevertheless’ — here first in the sentence, pointing back to the difficulty just described",
+      "ru": "«и всё же» — здесь в начале фразы, отсылает к только что описанной трудности",
+      "ka": "„და მაინც“ — აქ წინადადების დასაწყისშია და ახლახან აღწერილ სირთულეს უბრუნდება"
+     },
+     "adv"
+    ],
+    [
+     "καίπερ",
+     {
+      "en": "‘although’",
+      "ru": "«хотя»",
+      "ka": "„თუმცა“"
+     },
+     "conj"
+    ],
+    [
+     "τηλικοῦτος",
+     {
+      "en": "pron. adj. nom. sg. m. ‘of such an age, so old’ (Isocrates was 82)",
+      "ru": "мест. прил. им. ед. м. «в таких летах, столь старый» (Исократу было 82 года)",
+      "ka": "ნაცვ. ზედს. სახ. მხ. მამრ. „ამ ასაკისა, ასე მოხუცი“ (ისოკრატე 82 წლის იყო)"
+     },
+     "pnom"
+    ],
+    [
+     "ὤν",
+     {
+      "en": "pres. ptc. of εἰμί — simultaneous with ἀπέστην; agrees with the subject ‘I’",
+      "ru": "наст. прич. от εἰμί — одновременно с ἀπέστην; согласовано с подлежащим «я»",
+      "ka": "εἰμί-ს აწმ. მიმღ. — ἀπέστην-თან ერთდროული; ეთანხმება ქვემდებარეს „მე“"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘nevertheless I did not stand off, although being of such an age’",
+    "ru": "«однако я не отступил, хотя и в таких летах»",
+    "ka": "„მაინც არ დავიხიე, თუმცა ასეთი ასაკისა ვარ“"
+   },
+   "tr": {
+    "en": "Nevertheless I did not give up, old as I am.",
+    "ru": "И всё же я не отступился, хоть я и в таких летах.",
+    "ka": "და მაინც არ დავიხიე უკან, თუმცა ამ ასაკში ვარ."
+   },
+   "r": [
+    "adv",
+    "conj",
+    "conj",
+    "pred",
+    "conj",
+    "pnom",
+    "ipred"
+   ]
+  },
+  {
+   "g": "οὔτε γὰρ ἡ ἐν τῇ Σικελίᾳ ξυμφορά, [καίπερ μεγάλη τότε δόξασα εἶναι], οὔτε ἄλλο οὐδέν πω οὕτως ἐφόβησεν.",
+   "ref": "Thuc. 8.96.1",
+   "anchor": null,
+   "rel": {
+    "en": "καίπερ + participle",
+    "ru": "καίπερ + причастие",
+    "ka": "καίπερ + მიმღეობა"
+   },
+   "parts": [
+    [
+     "ξυμφορά",
+     {
+      "en": "noun nom. sg. f. ‘disaster’ — the word the participle agrees with",
+      "ru": "сущ. им. ед. ж. «бедствие» — слово, с которым согласовано причастие",
+      "ka": "არს. სახ. მხ. მდედრ. „უბედურება“ — სიტყვა, რომელსაც მიმღეობა ეთანხმება"
+     },
+     "subj"
+    ],
+    [
+     "καίπερ",
+     {
+      "en": "‘although’",
+      "ru": "«хотя»",
+      "ka": "„თუმცა“"
+     },
+     "conj"
+    ],
+    [
+     "δόξασα",
+     {
+      "en": "aor. ptc. act. nom. sg. f. of δοκέω ‘having seemed’ (prior to ἐφόβησεν)",
+      "ru": "аор. прич. действ. им. ед. ж. от δοκέω «показавшись» (предшествует ἐφόβησεν)",
+      "ka": "δοκέω-ს აორ. მიმღ. მოქმ. გვ. სახ. მხ. მდედრ. „რომ ჩანდა“ (ἐφόβησεν-ზე წინმსწრები)"
+     },
+     "ipred"
+    ],
+    [
+     "μεγάλη",
+     {
+      "en": "adj. nom. sg. f. ‘great’ — predicate with εἶναι",
+      "ru": "прил. им. ед. ж. «великое» — именная часть при εἶναι",
+      "ka": "ზედს. სახ. მხ. მდედრ. „დიდი“ — εἶναι-ს სახელადი ნაწილი"
+     },
+     "pnom"
+    ]
+   ],
+   "lit": {
+    "en": "‘for neither the disaster in Sicily, although having seemed then to be great, nor anything else yet so frightened (them)’",
+    "ru": "«ведь ни бедствие в Сицилии, хотя оно тогда и показалось великим, ни что-либо другое ещё так (их) не пугало»",
+    "ka": "„რადგან არც სიცილიის უბედურებას, თუმცა მაშინ დიდი ჩანდა, და არც სხვა რამეს ისინი ჯერ ასე არ შეუშინებია“"
+   },
+   "tr": {
+    "en": "For neither the disaster in Sicily, great as it had seemed at the time, nor anything else had ever frightened them so much.",
+    "ru": "Ведь ни поражение в Сицилии, хотя оно и казалось тогда огромным, ни что-либо иное никогда ещё так их не пугало.",
+    "ka": "რადგან არც სიცილიის უბედურებას, თუმცა მაშინ დიდი ჩანდა, და არც სხვა რამეს ისინი ასე არასოდეს შეუშინებია."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "art",
+    "conj",
+    "art",
+    "attr",
+    "subj",
+    "conj",
+    "pnom",
+    "adv",
+    "ipred",
+    "ipred",
+    "conj",
+    "attr",
+    "subj",
+    "adv",
+    "adv",
+    "pred"
+   ]
+  },
+  {
+   "g": "ἀλλὰ [καίπερ ἀθλίως καὶ κακῶς τῶν στρατηγῶν τῶν ὑμετέρων πολεμούντων αὐτῷ], [ὅμως] ὑπ’ αὐτοῦ τοῦ πολέμου καὶ τῶν λῃστῶν μυρί’ ἔπασχε κακά.",
+   "ref": "Dem. 18.145",
+   "anchor": null,
+   "rel": {
+    "en": "καίπερ + genitive absolute, with ὅμως",
+    "ru": "καίπερ + родительный самостоятельный, с ὅμως",
+    "ka": "καίπερ + დამოუკიდებელი ნათესაობითი, ὅμως-ით"
+   },
+   "parts": [
+    [
+     "καίπερ",
+     {
+      "en": "‘although’ — with a genitive absolute (Smyth § 2070 c: καίπερ is usually added)",
+      "ru": "«хотя» — при родительном самостоятельном (Smyth § 2070 c: καίπερ обычно добавляется)",
+      "ka": "„თუმცა“ — დამოუკიდებელ ნათესაობითთან (Smyth § 2070 c: καίπερ ჩვეულებრივ ემატება)"
+     },
+     "conj"
+    ],
+    [
+     "τῶν στρατηγῶν",
+     {
+      "en": "noun gen. pl. m. ‘the generals’ — subject of the genitive absolute",
+      "ru": "сущ. род. мн. м. «полководцы» — «подлежащее» оборота",
+      "ka": "არს. ნათ. მრ. მამრ. „სტრატეგები“ — ბრუნვის „ქვემდებარე“"
+     },
+     "isubj"
+    ],
+    [
+     "πολεμούντων",
+     {
+      "en": "pres. ptc. act. gen. pl. m. of πολεμέω ‘waging war’ (ongoing)",
+      "ru": "наст. прич. действ. род. мн. м. от πολεμέω «воюющих» (длительно)",
+      "ka": "πολεμέω-ს აწმ. მიმღ. მოქმ. გვ. ნათ. მრ. მამრ. „მეომარნი“ (ხანგრძლივი)"
+     },
+     "ipred"
+    ],
+    [
+     "ὅμως",
+     {
+      "en": "‘still’ — in the main clause",
+      "ru": "«всё же» — в главном",
+      "ka": "„მაინც“ — მთავარში"
+     },
+     "adv"
+    ]
+   ],
+   "lit": {
+    "en": "‘but although your generals were warring wretchedly and badly against him, nevertheless from the war itself and from the pirates he was suffering countless evils’",
+    "ru": "«но хотя ваши полководцы жалко и плохо воевали с ним, он всё же терпел от самой войны и от разбойников бесчисленные бедствия»",
+    "ka": "„მაგრამ, თუმცა თქვენი სტრატეგები მასთან საცოდავად და ცუდად ომობდნენ, თავად ომისგან და მეკობრეებისგან მაინც უამრავ უბედურებას იტანდა“"
+   },
+   "tr": {
+    "en": "But although your generals were fighting him wretchedly and badly, he still suffered countless hardships from the war itself and from the privateers.",
+    "ru": "Но хотя ваши полководцы воевали с ним жалко и неумело, он всё же терпел бесчисленные бедствия от самой войны и от морских разбойников.",
+    "ka": "მაგრამ, თუმცა თქვენი სტრატეგები მასთან საცოდავად და უნიჭოდ ომობდნენ, თვითონ ომისა და მეკობრეებისგან მაინც უამრავ ზიანს იტანდა."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "adv",
+    "conj",
+    "adv",
+    "art",
+    "isubj",
+    "art",
+    "attr",
+    "ipred",
+    "iobj",
+    "adv",
+    "conj",
+    "attr",
+    "art",
+    "iobj",
+    "conj",
+    "art",
+    "iobj",
+    "attr",
+    "pred",
+    "obj"
+   ]
+  },
+  {
+   "g": "ὦ Κῦρε, ὡς [ὀλίγα δυνάμενοι προορᾶν] ἅνθρωποι περὶ τοῦ μέλλοντος πολλὰ ἐπιχειροῦμεν πράττειν.",
+   "ref": "Xen. Cyr. 3.2.15",
+   "anchor": "cyropaedia-3-2",
+   "rel": {
+    "en": "participle alone (contrast ὀλίγα ↔ πολλά)",
+    "ru": "причастие без частицы (контраст ὀλίγα ↔ πολλά)",
+    "ka": "მიმღეობა ნაწილაკის გარეშე (კონტრასტი ὀλίγα ↔ πολλά)"
+   },
+   "parts": [
+    [
+     "ἅνθρωποι",
+     {
+      "en": "crasis οἱ ἄνθρωποι, nom. pl. — ‘we men’, apposition to the subject of ἐπιχειροῦμεν",
+      "ru": "слитное οἱ ἄνθρωποι, им. мн. — «мы, люди», приложение к подлежащему ἐπιχειροῦμεν",
+      "ka": "შერწყმული οἱ ἄνθρωποι, სახ. მრ. — „ჩვენ, ადამიანები“, ἐπιχειροῦμεν-ის ქვემდებარის დანართი"
+     },
+     "subj"
+    ],
+    [
+     "δυνάμενοι",
+     {
+      "en": "pres. ptc. nom. pl. m. of δύναμαι ‘being able’ — no καίπερ: the concession comes from the contrast with πολλά",
+      "ru": "наст. прич. им. мн. м. от δύναμαι «будучи в состоянии» — без καίπερ: уступка видна из противопоставления πολλά",
+      "ka": "δύναμαι-ს აწმ. მიმღ. სახ. მრ. მამრ. „რომ შეგვიძლია“ — καίπερ-ის გარეშე: დათმობა πολλά-სთან დაპირისპირებიდან ჩანს"
+     },
+     "ipred"
+    ],
+    [
+     "ὀλίγα",
+     {
+      "en": "adj. acc. pl. n. ‘few things’ — object of προορᾶν, opposed to πολλά",
+      "ru": "прил. вин. мн. ср. «немногое» — дополнение к προορᾶν, противопоставлено πολλά",
+      "ka": "ზედს. ბრალდ. მრ. საშ. სქ. „ცოტა რამ“ — προορᾶν-ის დამატება, πολλά-ს უპირისპირდება"
+     },
+     "obj"
+    ]
+   ],
+   "lit": {
+    "en": "‘O Cyrus, how, being able to foresee few things about the future, we men undertake to do many things!’",
+    "ru": "«Кир, как, будучи в силах предвидеть немногое о будущем, мы, люди, берёмся делать многое!»",
+    "ka": "„კიროს, როგორ ვკისრულობთ ადამიანები მრავალი რამის კეთებას, თუმცა მომავალზე ცოტა რამის განჭვრეტა შეგვიძლია!“"
+   },
+   "tr": {
+    "en": "Cyrus, how little we men can foresee of the future — and how much we undertake to do!",
+    "ru": "Кир, как мало мы, люди, способны предвидеть будущее — и как много берёмся делать!",
+    "ka": "კიროს, რაოდენ ცოტა რამის განჭვრეტა შეგვიძლია ადამიანებს მომავალზე — და რამდენ რამეს ვკისრულობთ!"
+   },
+   "r": [
+    "conj",
+    "-",
+    "adv",
+    "obj",
+    "ipred",
+    "ipred",
+    "subj",
+    "conj",
+    "art",
+    "adv",
+    "obj",
+    "pred",
+    "ipred"
+   ]
+  },
+  {
+   "g": "[φοβούμενοι] δὲ τὴν ὁδὸν καὶ [ἄκοντες] [ὅμως] οἱ πολλοὶ δι’ αἰσχύνην καὶ ἀλλήλων καὶ Κύρου συνηκολούθησαν·",
+   "ref": "Xen. Anab. 3.1.10",
+   "anchor": "anabasis-3-1",
+   "rel": {
+    "en": "participle + ὅμως",
+    "ru": "причастие + ὅμως",
+    "ka": "მიმღეობა + ὅμως"
+   },
+   "parts": [
+    [
+     "φοβούμενοι",
+     {
+      "en": "pres. ptc. nom. pl. m. of φοβέομαι ‘fearing’ — concessive only through ὅμως",
+      "ru": "наст. прич. им. мн. м. от φοβέομαι «боясь» — уступительно лишь благодаря ὅμως",
+      "ka": "φοβέομαι-ს აწმ. მიმღ. სახ. მრ. მამრ. „მოშიშნი“ — დათმობითია მხოლოდ ὅμως-ის წყალობით"
+     },
+     "ipred"
+    ],
+    [
+     "ἄκοντες",
+     {
+      "en": "adj. (old participle) nom. pl. m. ‘unwilling’",
+      "ru": "прил. (по происхождению причастие) им. мн. м. «нехотя»",
+      "ka": "ზედს. (წარმოშობით მიმღეობა) სახ. მრ. მამრ. „უნებლიედ“"
+     },
+     "ipred"
+    ],
+    [
+     "ὅμως",
+     {
+      "en": "‘nevertheless’ — placed next to the participles, but belongs to συνηκολούθησαν",
+      "ru": "«всё же» — стоит рядом с причастиями, но относится к συνηκολούθησαν",
+      "ka": "„მაინც“ — მიმღეობების გვერდით დგას, მაგრამ συνηκολούθησαν-ს ეკუთვნის"
+     },
+     "adv"
+    ],
+    [
+     "οἱ πολλοὶ",
+     {
+      "en": "‘the majority’ — subject of the sentence",
+      "ru": "«большинство» — подлежащее предложения",
+      "ka": "„უმეტესობა“ — წინადადების ქვემდებარე"
+     },
+     "subj"
+    ]
+   ],
+   "lit": {
+    "en": "‘fearing the road and unwilling, nevertheless the most, out of shame before one another and Cyrus, followed along’",
+    "ru": "«боясь пути и нехотя, большинство всё же из стыда друг перед другом и перед Киром последовало (за ним)»",
+    "ka": "„ეშინოდათ გზის და არ სურდათ, მაგრამ უმეტესობა მაინც ერთმანეთისა და კიროსის წინაშე სირცხვილის გამო გაჰყვა“"
+   },
+   "tr": {
+    "en": "Though they feared the march and were unwilling, most of them followed all the same, out of shame before one another and before Cyrus.",
+    "ru": "Хотя они боялись этого похода и шли неохотно, большинство всё же последовало за Киром — из стыда друг перед другом и перед ним.",
+    "ka": "თუმცა ეშინოდათ ამ ლაშქრობის და ნებით არ მიდიოდნენ, უმეტესობა მაინც გაჰყვა — ერთმანეთისა და კიროსის წინაშე სირცხვილის გამო."
+   },
+   "r": [
+    "ipred",
+    "conj",
+    "art",
+    "obj",
+    "conj",
+    "ipred",
+    "adv",
+    "art",
+    "subj",
+    "conj",
+    "adv",
+    "conj",
+    "attr",
+    "conj",
+    "attr",
+    "pred"
+   ]
+  },
+  {
+   "g": "ὑμεῖς δ’ [ὅμως καὶ οὕτω διακείμενοι] ἐθορυβεῖτε ὡς οὐ ποιήσοντες ταῦτα·",
+   "ref": "Lys. 12.73",
+   "anchor": null,
+   "rel": {
+    "en": "ὅμως + participle (‘even in that state’)",
+    "ru": "ὅμως + причастие («даже в таком положении»)",
+    "ka": "ὅμως + მიმღეობა („ასეთ მდგომარეობაშიც“)"
+   },
+   "parts": [
+    [
+     "ὑμεῖς",
+     {
+      "en": "pron. nom. pl. ‘you’ — subject; the participle agrees with it",
+      "ru": "мест. им. мн. «вы» — подлежащее; с ним согласовано причастие",
+      "ka": "ნაცვ. სახ. მრ. „თქვენ“ — ქვემდებარე; მიმღეობა მას ეთანხმება"
+     },
+     "subj"
+    ],
+    [
+     "ὅμως",
+     {
+      "en": "‘nevertheless’ — belongs to ἐθορυβεῖτε",
+      "ru": "«всё же» — относится к ἐθορυβεῖτε",
+      "ka": "„მაინც“ — ἐθορυβεῖτε-ს ეკუთვნის"
+     },
+     "adv"
+    ],
+    [
+     "καὶ οὕτω",
+     {
+      "en": "‘even so, even in this way’ — strengthens the concession",
+      "ru": "«даже так» — усиливает уступку",
+      "ka": "„ასეც კი“ — დათმობას აძლიერებს"
+     },
+     "adv"
+    ],
+    [
+     "διακείμενοι",
+     {
+      "en": "pres. ptc. nom. pl. m. of διάκειμαι ‘being disposed, placed (thus)’",
+      "ru": "наст. прич. им. мн. м. от διάκειμαι «находясь (в таком положении)»",
+      "ka": "διάκειμαι-ს აწმ. მიმღ. სახ. მრ. მამრ. „(ასე) მყოფნი“"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘but you, nevertheless, even being disposed thus, were raising an uproar as not going to do these things’",
+    "ru": "«вы же, всё-таки, даже находясь в таком положении, шумели, давая понять, что не сделаете этого»",
+    "ka": "„თქვენ კი, მაინც, ასეთ მდგომარეობაშიც, ხმაურობდით იმის ნიშნად, რომ ამას არ გააკეთებდით“"
+   },
+   "tr": {
+    "en": "Yet you, even in that position, raised an uproar to show that you would not do it.",
+    "ru": "Вы же, даже находясь в таком положении, всё-таки подняли шум, показывая, что не сделаете этого.",
+    "ka": "თქვენ კი, ასეთ მდგომარეობაშიც, მაინც ხმაური ატეხეთ იმის ნიშნად, რომ ამას არ გააკეთებდით."
+   },
+   "r": [
+    "subj",
+    "conj",
+    "adv",
+    "conj",
+    "adv",
+    "ipred",
+    "pred",
+    "conj",
+    "conj",
+    "ipred",
+    "obj"
+   ]
+  },
+  {
+   "g": "[καίτοι] ἀληθές γε ὡς ἔπος εἰπεῖν οὐδὲν [εἰρήκασιν].",
+   "ref": "Pl. Apol. 17a",
+   "anchor": "apology-17",
+   "rel": {
+    "en": "καίτοι ‘and yet’ (opens a new sentence)",
+    "ru": "καίτοι «и всё же» (открывает новое предложение)",
+    "ka": "καίτοι „და მაინც“ (ახალ წინადადებას იწყებს)"
+   },
+   "parts": [
+    [
+     "καίτοι",
+     {
+      "en": "particle (καί + τοι) ‘and yet’ — objects to what precedes (the accusers spoke so persuasively)",
+      "ru": "частица (καί + τοι) «и всё же» — возражает предыдущему (обвинители говорили так убедительно)",
+      "ka": "ნაწილაკი (καί + τοι) „და მაინც“ — წინა ნათქვამს უპირისპირდება (ბრალმდებლები ისე დამაჯერებლად ლაპარაკობდნენ)"
+     },
+     "conj"
+    ],
+    [
+     "ἀληθές … οὐδὲν",
+     {
+      "en": "‘nothing true’ — object; γε stresses ἀληθές",
+      "ru": "«ничего истинного» — дополнение; γε выделяет ἀληθές",
+      "ka": "„არაფერი ჭეშმარიტი“ — დამატება; γε ἀληθές-ს უსვამს ხაზს"
+     },
+     "attr"
+    ],
+    [
+     "εἰρήκασιν",
+     {
+      "en": "perf. ind. act. 3 pl. of λέγω (εἴρηκα) ‘they have said’",
+      "ru": "перф. изъяв. действ. 3 мн. от λέγω (εἴρηκα) «они сказали»",
+      "ka": "λέγω-ს (εἴρηκα) პერფ. თხრობ. მოქმ. გვ. მრ. 3 პ. „უთქვამთ“"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘and yet true, so to speak, nothing have they said’",
+    "ru": "«и всё же истинного, так сказать, ничего они не сказали»",
+    "ka": "„და მაინც ჭეშმარიტი, ასე ვთქვათ, არაფერი უთქვამთ“"
+   },
+   "tr": {
+    "en": "And yet, practically speaking, they have said nothing true.",
+    "ru": "И всё же правды они, можно сказать, не сказали ни слова.",
+    "ka": "და მაინც, შეიძლება ითქვას, სიმართლე არაფერი უთქვამთ."
+   },
+   "r": [
+    "conj",
+    "attr",
+    "conj",
+    "conj",
+    "obj",
+    "ipred",
+    "obj",
+    "pred"
+   ]
+  }
+ ]
+}

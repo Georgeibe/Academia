@@ -1,0 +1,222 @@
+## ex 1 | Pl. Apol. 28b | Perhaps, then, someone might say:
+0	ἴσως		adv	AuxZ d ←εἴποι
+1	ἂν	*	conj	AuxY g ←εἴποι
+2	οὖν		conj	AuxY g ←εἴποι
+3	εἴποι	*	pred	PRED verb.opt
+4	τις·		subj	SBJ p.nom ←εἴποι
+## ex 2 | Pl. Apol. 38b | Perhaps I could manage to pay you a mina of silver.
+0	ἴσως		adv	ADV d ←δυναίμην
+1	δ’		conj	AuxY b ←δυναίμην
+2	ἂν	*	conj	AuxY g ←δυναίμην
+3	δυναίμην	*	pred	PRED verb.opt
+4	ἐκτεῖσαι		ipred	OBJ verb.inf ←δυναίμην
+5	ὑμῖν		iobj	OBJ p.dat ←ἐκτεῖσαι
+6	που		adv	AuxZ d ←ἐκτεῖσαι
+7	μνᾶν		obj	OBJ n.acc ←ἐκτεῖσαι
+8	ἀργυρίου·		attr	ATR n.gen ←μνᾶν
+## ex 3 | Xen. Anab. 3.1.45 | For the benefit would be shared by us all.
+0	κοινὸν		pnom	PNOM a.nom ←εἴη
+1	γὰρ		conj	AuxY g ←εἴη
+2	ἂν	*	conj	AuxY g ←εἴη
+3	εἴη	*	pred	PRED verb.opt
+4	τὸ		art	ATR l.nom ←ἀγαθόν
+5	ἀγαθόν.		subj	SBJ a.nom ←εἴη
+## ex 4 | Xen. Mem. 3.5.6 | You can see proof of this in men aboard ships as well.
+0	τεκμήραιο	*	pred	PRED verb.opt
+1	δ’	*	conj	AuxY b ←τεκμήραιο
+2	ἂν	*	conj	AuxY g ←τεκμήραιο
+3	τοῦτο		obj	OBJ p.acc ←τεκμήραιο
+4	καὶ		conj	AuxZ d ←ἀπὸ
+5	ἀπὸ		conj	AuxP r ←τεκμήραιο
+6	τῶν		adv	ADV l.gen ←ἀπὸ
+7	ἐν		conj	AuxP r ←τῶν
+8	ταῖς		art	ATR l.dat ←ναυσίν
+9	ναυσίν·		attr	ATR n.dat ←ἐν
+## ex 5 | Xen. Cyr. 8.3.26 | He answered: 'A kingdom I would not take for it — but the chance to earn a good man's gratitude, that I would take.'
+0	τὸν		isubj	ATR l.acc ←νεανίσκον
+1	δ’		conj	AuxY c ←ἀποκρίνασθαι
+2	ἀποκρίνασθαι		ipred	PRED verb.inf
+3	ὅτι		conj	AuxC c ←ἀποκρίνασθαι
+4	βασιλείαν		obj	OBJ n.acc ←δεξαίμην
+5	μὲν		conj	AuxY g ←δὲ
+6	οὐκ	*	conj	AuxZ d ←δεξαίμην
+7	ἂν	*	conj	AuxY g ←δὲ
+8	δεξαίμην	*	pred	OBJ_CO verb.opt ←δὲ
+9	χάριν		obj	OBJ n.acc ←καταθέσθαι
+10	δὲ		conj	COORD c ←ὅτι
+11	ἀνδρὶ		iobj	OBJ n.dat ←καταθέσθαι
+12	ἀγαθῷ		attr	ATR a.dat ←ἀνδρὶ
+13	καταθέσθαι		ipred	OBJ verb.inf ←δεξαίμην
+14	δεξαίμην	*	pred	OBJ_CO verb.opt ←δὲ
+15	ἄν	*	conj	AuxY g ←δεξαίμην
+## ex 6 | Lys. 10.21 | I, at any rate, would rather have thrown away every shield there is than have such feelings toward my father.
+0	ἐγὼ		subj	SBJ p.nom ←δεξαίμην
+1	γοῦν		conj	AuxY g ←δεξαίμην
+2	δεξαίμην	*	pred	PRED verb.opt
+3	ἂν	*	conj	AuxY g ←δεξαίμην
+4	πάσας		attr	ATR p.acc ←ἀσπίδας
+5	τὰς		art	ATR l.acc ←ἀσπίδας
+6	ἀσπίδας		obj	OBJ n.acc ←ἐρριφέναι
+7	ἐρριφέναι		ipred	OBJ_CO verb.inf ←ἢ
+8	ἢ		conj	COORD c ←δεξαίμην
+9	τοιαύτην		attr	ATR p.acc ←γνώμην
+10	γνώμην		obj	OBJ n.acc ←ἔχειν
+11	ἔχειν		ipred	OBJ_CO verb.inf ←ἢ
+12	περὶ		conj	AuxP r ←ἔχειν
+13	τὸν		art	ATR l.acc ←πατέρα
+14	πατέρα.		adv	ADV n.acc ←περὶ
+## ex 7 | Isoc. 8.107 | And one can see this in the very greatest affairs.
+0	καὶ		conj	AuxY c ←δὲ
+1	ταῦτ’		obj	OBJ p.acc ←ἴδοι
+2	ἴδοι	*	pred	PRED verb.opt
+3	τις	*	subj	SBJ p.nom ←ἴδοι
+4	ἂν	*	conj	AuxY g ←ἴδοι
+5	ἐπὶ		conj	AuxP r ←ἴδοι
+6	τῶν		art	ATR l.gen ←μεγίστων
+7	μεγίστων·		adv	ADV a.gen ←ἐπὶ
+## ex 8 | Thuc. 1.6.6 | One could point out many other ways, too, in which the early Greek world lived just like the barbarian world of today.
+0	πολλὰ		adv	ADV_CO a.acc ←καὶ
+1	δ’		conj	AuxY b ←ἀποδείξειε
+2	ἂν	*	conj	AuxY g ←ἀποδείξειε
+3	καὶ		conj	COORD b ←διαιτώμενον
+4	ἄλλα		adv	ADV_CO p.acc ←καὶ
+5	τις		subj	SBJ p.nom ←ἀποδείξειε
+6	ἀποδείξειε	*	pred	PRED verb.opt
+7	τὸ		art	ATR l.acc ←Ἑλληνικὸν
+8	παλαιὸν		attr	ATR a.acc ←Ἑλληνικὸν
+9	Ἑλληνικὸν		isubj	SBJ a.acc ←διαιτώμενον
+10	ὁμοιότροπα		adv	ATR a.acc ←καὶ
+11	τῷ		art	ATR l.dat ←βαρβαρικῷ
+12	νῦν		attr	ATR d ←βαρβαρικῷ
+13	βαρβαρικῷ		iobj	ADV a.dat ←ὁμοιότροπα
+14	διαιτώμενον.		ipred	OBJ verb.ptc ←ἀποδείξειε
+## ex 9 | Hdt. 1.2.1 | These were probably Cretans.
+0	εἴησαν	*	pred	PRED verb.opt
+1	δ’	*	conj	AuxY b ←εἴησαν
+2	ἄν	*	conj	AuxY g ←εἴησαν
+3	οὗτοι		subj	SBJ p.nom ←εἴησαν
+4	Κρῆτες.		pnom	PNOM n.nom ←εἴησαν
+## ex 10 | Dem. 27.63 | They could not tell you.
+0	οὐκ	*	conj	AuxZ d ←ἔχοιεν
+1	ἂν	*	conj	AuxY g ←ἔχοιεν
+2	ἔχοιεν	*	pred	PRED verb.opt
+3	εἰπεῖν.		ipred	OBJ verb.inf ←ἔχοιεν
+## ex 11 | Pl. Parm. 126a | 'Then tell us what you want,' he said.
+0	λέγοις	*	pred	OBJ verb.opt ←ἔφη
+1	ἄν	*	conj	AuxY g ←λέγοις
+2	ἔφη,		pred	PRED verb.ind
+3	τὴν		art	ATR l.acc ←δέησιν
+4	δέησιν.		obj	OBJ n.acc ←λέγοις
+## ex 12 | Xen. Mem. 1.2.64 | How, then, could he be guilty as charged?
+0	πῶς		adv	ADV d ←εἴη
+1	οὖν		conj	AuxY g ←εἴη
+2	ἂν	*	conj	AuxY g ←εἴη
+3	ἔνοχος		pnom	PNOM a.nom ←εἴη
+4	εἴη	*	pred	PRED verb.opt
+5	τῇ		art	ATR l.dat ←γραφῇ
+6	γραφῇ;		iobj	ADV n.dat ←ἔνοχος
+## ex 13 | Pl. Apol. 41a | Or again, what would any of you not give to be with Orpheus and Musaeus, Hesiod and Homer?
+0	ἢ		conj	AuxY b ←δέξαιτ’
+1	αὖ		adv	ADV d ←δέξαιτ’
+2	Ὀρφεῖ		iobj	OBJ_CO n.dat ←καὶ
+3	συγγενέσθαι		ipred	OBJ verb.inf ←δέξαιτ’
+4	καὶ		conj	OBJ d ←καὶ
+5	Μουσαίῳ		iobj	OBJ_CO n.dat ←καὶ
+6	καὶ		conj	OBJ d ←καὶ
+7	Ἡσιόδῳ		iobj	OBJ_CO n.dat ←καὶ
+8	καὶ		conj	COORD b ←συγγενέσθαι
+9	Ὁμήρῳ		iobj	OBJ_CO n.dat ←καὶ
+10	ἐπὶ		conj	AuxP r ←δέξαιτ’
+11	πόσῳ		adv	ADV p.dat ←ἐπὶ
+12	ἄν	*	conj	AuxY g ←δέξαιτ’
+13	τις		subj	SBJ p.nom ←δέξαιτ’
+14	δέξαιτ’	*	pred	PRED verb.opt
+15	ἂν	*	conj	AuxY g ←δέξαιτ’
+16	ὑμῶν;		attr	ATR p.gen ←τις
+## ex 14 | Lys. 11.7 | So why should I not get justice from him?
+0	ὥστε		conj	AuxY c ←λάβοιμι
+1	διὰ		conj	AuxP r ←λάβοιμι
+2	τί		adv	ADV p.acc ←διὰ
+3	οὐκ	*	conj	AuxZ d ←λάβοιμι
+4	ἂν	*	conj	AuxY g ←λάβοιμι
+5	λάβοιμι	*	pred	PRED verb.opt
+6	δίκην		obj	OBJ n.acc ←λάβοιμι
+7	παρ’		conj	AuxP r ←λάβοιμι
+8	αὐτοῦ;		iobj	ADV p.gen ←παρ’
+## ex 15 | Isoc. 17.47 | And which of you would think me guilty of such madness and stupidity?
+0	καὶ		conj	AuxY c ←ἀξιώσειε
+1	τίς		subj	SBJ p.nom ←ἀξιώσειε
+2	ἂν	*	conj	AuxY g ←ἀξιώσειε
+3	ὑμῶν		attr	ATR p.gen ←τίς
+4	ἀξιώσειε	*	pred	PRED verb.opt
+5	καταγνῶναί		ipred	OBJ verb.inf ←ἀξιώσειε
+6	μου		iobj	ATR p.gen ←καὶ
+7	τοσαύτην		attr	ATR p.acc ←μανίαν
+8	μανίαν		obj	OBJ_CO n.acc ←καὶ
+9	καὶ		conj	COORD c ←καταγνῶναί
+10	ἀμαθίαν;		obj	OBJ_CO n.acc ←καὶ
+## ex 16 | Dem. 36.48 | And so you have reached such a pitch of madness — what else could one call it? — that…
+0	εἶτ’		adv	ADV d ←ἥκεις
+1	εἰς		conj	AuxP r ←ἥκεις
+2	τοῦθ’		adv	OBJ p.acc ←εἰς
+3	ἥκεις		pred	PRED verb.ind
+4	μανίας		attr	OBJ n.gen ←ἥκεις
+5	(τί		obj	OBJ p.acc ←εἴποι
+6	γὰρ		conj	AuxY g ←εἴποι
+7	ἂν	*	conj	AuxY g ←εἴποι
+8	ἄλλο		attr	ATR p.acc ←τί
+9	τις		subj	SBJ p.nom ←εἴποι
+10	εἴποι	*	pred	ExD verb.opt ←ἥκεις
+## ex 17 | Xen. Cyr. 3.3.70 | That was when one could see that the Peers had been trained as they should be.
+0	ἔνθα		adv	ADV d ←ἔγνω
+1	δὴ		conj	AuxY g ←ἔγνω
+2	ἔγνω	*	pred	PRED verb.ind
+3	τις	*	subj	SBJ p.nom ←ἔγνω
+4	ἂν	*	conj	AuxY g ←ἔγνω
+5	τοὺς		art	ATR l.acc ←ὁμοτίμους
+6	ὁμοτίμους		isubj	OBJ a.acc ←πεπαιδευμένους
+7	πεπαιδευμένους		ipred	OBJ verb.ptc ←ἔγνω
+8	ὡς		conj	AuxC c ←πεπαιδευμένους
+9	δεῖ·		pred	ADV verb.ind ←ὡς
+## ex 18 | Thuc. 8.66.5 | For among them were men whom no one would ever have imagined turning to oligarchy.
+0	ἐνῆσαν		pred	PRED verb.ind
+1	γὰρ		conj	AuxY g ←ἐνῆσαν
+2	καὶ		conj	AuxY c ←ᾤετο
+3	οὓς		isubj	OBJ p.acc ←τραπέσθαι
+4	οὐκ	*	conj	AuxZ d ←ᾤετο
+5	ἄν	*	conj	AuxY g ←ᾤετο
+6	ποτέ		adv	ADV d ←ᾤετο
+7	τις		subj	SBJ p.nom ←ᾤετο
+8	ᾤετο	*	pred	SBJ verb.ind ←ἐνῆσαν
+9	ἐς		conj	AuxP r ←τραπέσθαι
+10	ὀλιγαρχίαν		adv	OBJ n.acc ←ἐς
+11	τραπέσθαι·		ipred	OBJ verb.inf ←ᾤετο
+## ex 19 | Xen. Cyr. 6.1.38 | 'If only,' said Araspas, 'there were some way in which I could be of timely service to you in return!'
+0	εἰ	*	conj	AuxC c ←ἔφη
+1	γὰρ	*	conj	AuxY g ←ἔφη
+2	γένοιτο	*	pred	ADV verb.opt ←εἰ
+3	ἔφη		pred	PRED verb.ind
+4	ὁ		art	ATR l.nom ←Ἀράσπας
+5	Ἀράσπας,		subj	SBJ n.nom ←ἔφη
+6	ὅ		adv	SBJ p.acc ←γενοίμην
+7	τι		attr	ATR p.acc ←ὅ
+8	ἐγώ		subj	SBJ p.nom ←γενοίμην
+9	σοι		iobj	ADV p.dat ←γενοίμην
+10	ἐν		conj	AuxP r ←γενοίμην
+11	καιρῷ		adv	ADV n.dat ←ἐν
+12	ἂν	*	conj	AuxY g ←γενοίμην
+13	γενοίμην	*	pred	ATR verb.opt ←Ἀράσπας
+14	αὖ		adv	ADV d ←γενοίμην
+15	χρήσιμος.		pnom	PNOM a.nom ←γενοίμην
+## ex 20 | Dem. 9.65 | And yet, men of Athens, may it never come to that!
+0	καίτοι		conj	AuxY g ←γένοιτο
+1	μὴ	*	conj	AuxZ d ←γένοιτο
+2	γένοιτο	*	pred	PRED verb.opt
+3	μέν,		conj	AuxY g ←γένοιτο
+4	ὦ		conj	AuxZ i ←ἄνδρες
+5	ἄνδρες		-	ExD n.voc ←γένοιτο
+6	Ἀθηναῖοι,		-	ATR a.voc ←ἄνδρες
+7	τὰ		art	ATR l.nom ←πράγματ’
+8	πράγματ’		subj	SBJ n.nom ←γένοιτο
+9	ἐν		conj	AuxP r ←γένοιτο
+10	τούτῳ·		adv	ADV p.dat ←ἐν

@@ -1,0 +1,247 @@
+## ex 1 | Xen. Anab. 1.2.26 | When Cyrus had entered the city, he sent for Syennesis to come to him.
+0	Κῦρος		subj	SBJ n.nom ←μετεπέμπετο
+1	δ’		conj	AuxY c ←μετεπέμπετο
+2	ἐπεὶ	*	conj	AuxC c ←μετεπέμπετο
+3	εἰσήλασεν	*	pred	ADV verb.ind ←ἐπεὶ
+4	εἰς	*	conj	AuxP r ←εἰσήλασεν
+5	τὴν	*	art	ATR l.acc ←πόλιν
+6	πόλιν	*	adv	OBJ n.acc ←εἰς
+7	μετεπέμπετο		pred	PRED verb.ind
+8	τὸν		art	ATR l.acc ←Συέννεσιν
+9	Συέννεσιν		obj	OBJ n.acc ←μετεπέμπετο
+10	πρὸς		conj	AuxP r ←μετεπέμπετο
+11	ἑαυτόν·		adv	OBJ p.acc ←πρὸς
+## ex 2 | Dem. 39.4 | Once she had done this, my father had to introduce them to the members of his phratry, and he had no argument left.
+0	ὡς	*	conj	AuxC c ←καὶ
+1	δὲ	*	conj	AuxY c ←καὶ
+2	τοῦτ’	*	obj	OBJ p.acc ←ἐποίησεν
+3	ἐποίησεν	*	pred	ADV verb.ind ←ὡς
+4	εἰσάγειν		ipred	SBJ verb.inf ←ἦν
+5	εἰς		conj	AuxP r ←εἰσάγειν
+6	τοὺς		art	ATR l.acc ←φράτερας
+7	φράτερας		adv	OBJ n.acc ←εἰς
+8	ἦν		pred	PRED_CO verb.ind ←καὶ
+9	ἀνάγκη		pnom	PNOM n.nom ←ἦν
+10	τούτους		obj	OBJ p.acc ←εἰσάγειν
+11	καὶ		conj	COORD c
+12	λόγος		subj	SBJ n.nom ←ὑπελείπετο
+13	οὐδεὶς		attr	ATR p.nom ←λόγος
+14	ὑπελείπετο.		pred	PRED_CO verb.ind ←καὶ
+## ex 3 | Lys. 3.8 | For he called me out of the house, and as soon as I came out he immediately set about beating me.
+0	ἐκκαλέσας		ipred	ADV verb.ptc ←ἐπεχείρησεν
+1	γάρ		conj	AuxY g ←ἐπεχείρησεν
+2	με		obj	OBJ p.acc ←ἐκκαλέσας
+3	ἔνδοθεν,		adv	ADV d ←ἐκκαλέσας
+4	ἐπειδὴ	*	conj	AuxC c ←ἐπεχείρησεν
+5	τάχιστα	*	adv	ADV a.acc ←ἐξῆλθον
+6	ἐξῆλθον	*	pred	ADV verb.ind ←ἐπειδὴ
+7	εὐθύς		adv	ADV d ←ἐπεχείρησεν
+8	με		obj	SBJ p.acc ←τύπτειν
+9	τύπτειν		ipred	OBJ verb.inf ←ἐπεχείρησεν
+10	ἐπεχείρησεν·		pred	PRED verb.ind
+## ex 4 | Lys. 30.26 | But while you were risking your lives on campaigns at sea, this man stayed here and was corrupting the laws of Solon.
+0	ἀλλὰ		conj	AuxY c ←ἐλυμαίνετο
+1	ὅτε	*	conj	AuxC c ←ἐλυμαίνετο
+2	ὑμεῖς	*	subj	SBJ p.nom ←ἐκινδυνεύετε
+3	ἐκινδυνεύετε	*	pred	ADV verb.ind ←ὅτε
+4	ἐκπλέοντες	*	ipred	ADV verb.ptc ←ἐκινδυνεύετε
+5	οὗτος		subj	SBJ p.nom ←ἐλυμαίνετο
+6	αὐτοῦ		adv	ADV d ←μένων
+7	μένων		ipred	ADV verb.ptc ←ἐλυμαίνετο
+8	τοὺς		art	ATR l.acc ←νόμους
+9	Σόλωνος		attr	ATR n.gen ←νόμους
+10	νόμους		obj	OBJ n.acc ←μένων
+11	ἐλυμαίνετο.		pred	PRED verb.ind
+## ex 5 | Xen. Anab. 1.8.8 | When it was getting on into the afternoon, a cloud of dust appeared, like a white cloud…
+0	ἡνίκα	*	conj	AuxC c ←ἐφάνη
+1	δὲ	*	conj	AuxY c ←ἐφάνη
+2	δείλη	*	subj	SBJ n.nom ←ἐγίγνετο
+3	ἐγίγνετο	*	pred	ADV verb.ind ←ἡνίκα
+4	ἐφάνη		pred	PRED verb.ind
+5	κονιορτὸς		subj	SBJ n.nom ←ἐφάνη
+6	ὥσπερ		conj	AuxC c ←ἐφάνη
+7	νεφέλη		subj	SBJ n.nom ←ὥσπερ
+8	λευκή		attr	ATR a.nom ←νεφέλη
+## ex 6 | Xen. Anab. 6.1.33 | The rest we shall discuss when we get there.
+0	τὰ		art	ATR l.acc ←ἄλλα
+1	δ’		conj	AuxY c ←βουλευσόμεθα
+2	ἄλλα,		obj	OBJ p.acc ←βουλευσόμεθα
+3	ἐπειδὰν	*	conj	AuxC c ←βουλευσόμεθα
+4	ἐκεῖσε	*	adv	OBJ d ←ἔλθωμεν
+5	ἔλθωμεν	*	pred	ADV verb.subj ←ἐπειδὰν
+6	βουλευσόμεθα.		pred	PRED verb.ind
+## ex 7 | Dem. 4.14 | Judge when you have heard everything; do not make up your minds in advance.
+0	ἐπειδὰν	*	conj	AuxC c ←κρίνατε
+1	ἅπαντ’	*	obj	OBJ a.acc ←ἀκούσητε
+2	ἀκούσητε	*	pred	ADV verb.subj ←ἐπειδὰν
+3	κρίνατε,		pred	PRED_CO verb.imp ←,
+4	μὴ		conj	AuxZ d ←προλαμβάνετε
+5	πρότερον		adv	ADV d ←προλαμβάνετε
+6	προλαμβάνετε·		pred	PRED_CO verb.imp ←,
+## ex 8 | Pl. Apol. 23b | And whenever he does not seem to me to be wise, I come to the god’s aid and show him that he is not wise.
+0	καὶ		conj	COORD b ←περιιὼν
+1	ἐπειδάν	*	conj	AuxC c ←ἐνδείκνυμαι
+2	μοι	*	iobj	OBJ p.dat ←δοκῇ
+3	μὴ	*	conj	AuxZ d ←δοκῇ
+4	δοκῇ	*	pred	ADV verb.subj ←ἐπειδάν
+5	τῷ		art	ATR l.dat ←θεῷ
+6	θεῷ		iobj	OBJ n.dat ←βοηθῶν
+7	βοηθῶν		ipred	ADV verb.ptc ←ἐνδείκνυμαι
+8	ἐνδείκνυμαι		pred	PRED verb.ind
+9	ὅτι		conj	AuxC c ←ἐνδείκνυμαι
+10	οὐκ		conj	AuxZ d ←ἔστι
+11	ἔστι		pred	OBJ verb.ind ←ὅτι
+12	σοφός.		pnom	PNOM a.nom ←ἔστι
+## ex 9 | Dem. 8.11 | We, on the other hand, start making a commotion and preparing only once we hear that something is happening.
+0	ἡμεῖς		subj	SBJ p.nom ←καὶ
+1	δ’		conj	AuxY c ←καὶ
+2	ἐπειδὰν	*	conj	AuxC c ←καὶ
+3	πυθώμεθά	*	pred	ADV verb.subj ←ἐπειδὰν
+4	τι	*	isubj	SBJ p.acc ←γιγνόμενον
+5	γιγνόμενον	*	ipred	OBJ verb.ptc ←πυθώμεθά
+6	τηνικαῦτα		adv	ADV d ←καὶ
+7	θορυβούμεθα		pred	PRED_CO verb.ind ←καὶ
+8	καὶ		conj	COORD c
+9	παρασκευαζόμεθα.		pred	PRED_CO verb.ind ←καὶ
+## ex 10 | Pl. Phd. 59d | And as soon as it was opened, we would go in to Socrates and spend most of the day with him.
+0	ἐπειδὴ	*	conj	AuxC c ←εἰσῇμεν
+1	δὲ	*	conj	AuxY c ←καὶ
+2	ἀνοιχθείη	*	pred	ADV verb.opt ←ἐπειδὴ
+3	εἰσῇμεν		pred	PRED_CO verb.ind ←καὶ
+4	παρὰ		conj	AuxP r ←εἰσῇμεν
+5	τὸν		art	ATR l.acc ←Σωκράτη
+6	Σωκράτη		adv	OBJ n.acc ←παρὰ
+7	καὶ		conj	COORD c
+8	τὰ		art	ATR l.acc ←πολλὰ
+9	πολλὰ		adv	OBJ a.acc ←διημερεύομεν
+10	διημερεύομεν		pred	PRED_CO verb.ind ←καὶ
+11	μετ’		conj	AuxP r ←διημερεύομεν
+12	αὐτοῦ.		adv	ADV p.gen ←μετ’
+## ex 11 | Thuc. 2.79.6 | Whenever the Athenians advanced, they gave ground; but when the Athenians fell back, they pressed on them and showered them with javelins.
+0	καὶ		conj	AuxZ c ←ἀναχωροῦσι
+1	ὁπότε	*	conj	AuxC c ←ἐνεδίδοσαν
+2	μὲν	*	conj	AuxY g ←δ’
+3	ἐπίοιεν	*	pred	ADV verb.opt ←ὁπότε
+4	οἱ	*	art	ATR l.nom ←Ἀθηναῖοι
+5	Ἀθηναῖοι	*	subj	SBJ a.nom ←ἐπίοιεν
+6	ἐνεδίδοσαν,		pred	PRED verb.ind
+7	ἀναχωροῦσι		iobj	OBJ verb.ptc ←καὶ
+8	δ’		conj	AuxY c ←καὶ
+9	ἐνέκειντο		pred	PRED_CO verb.ind ←καὶ
+10	καὶ		conj	COORD c ←ἐνεδίδοσαν
+11	ἐσηκόντιζον.		pred	PRED_CO verb.ind ←καὶ
+## ex 12 | Pl. Phd. 89c | “Then call on me too as your Iolaus,” he said, “while it is still light.”
+0	ἀλλὰ		conj	AuxY c ←παρακάλει
+1	καὶ		conj	AuxZ c ←ἐμέ
+2	ἐμέ,		obj	OBJ p.acc ←παρακάλει
+3	ἔφη,		pred	PRED verb.ind
+4	τὸν		art	ATR l.acc ←ἐμέ
+5	Ἰόλεων		pnom	ATR n.gen ←τὸν
+6	παρακάλει,		pred	OBJ verb.imp ←ἔφη
+7	ἕως	*	conj	AuxC r ←παρακάλει
+8	ἔτι	*	adv	ADV d ←ἐστιν
+9	φῶς	*	subj	SBJ n.nom ←ἐστιν
+10	ἐστιν	*	pred	ADV verb.ind ←ἕως
+## ex 13 | Xen. Anab. 2.5.30 | But Clearchus kept pressing hard until he got it agreed that five generals and twenty captains should go.
+0	ὁ		art	ATR l.nom ←Κλέαρχος
+1	δὲ		conj	AuxY c ←κατέτεινεν
+2	Κλέαρχος		subj	SBJ n.nom ←κατέτεινεν
+3	ἰσχυρῶς		adv	ADV d ←κατέτεινεν
+4	κατέτεινεν,		pred	PRED verb.ind
+5	ἔστε	*	conj	AuxC c ←κατέτεινεν
+6	διεπράξατο	*	pred	ADV verb.ind ←ἔστε
+7	πέντε	*	attr	ATR m ←στρατηγοὺς
+8	μὲν	*	conj	AuxY g ←δὲ
+9	στρατηγοὺς	*	isubj	OBJ_CO n.acc ←δὲ
+10	ἰέναι,	*	ipred	OBJ verb.inf ←διεπράξατο
+11	εἴκοσι	*	attr	ATR m ←λοχαγούς
+12	δὲ	*	conj	COORD c ←ἰέναι
+13	λοχαγούς	*	isubj	OBJ_CO n.acc ←δὲ
+## ex 14 | Pl. Phd. 117a | “Nothing else,” he said, “but to drink it and walk about until your legs feel heavy, and then lie down.”
+0	οὐδὲν		obj	OBJ p.acc ←περιιέναι
+1	ἄλλο,		attr	ATR p.acc ←οὐδὲν
+2	ἔφη,		pred	PRED verb.ind
+3	ἢ		conj	AuxC c ←ἄλλο
+4	πιόντα		ipred	ADV verb.ptc ←περιιέναι
+5	περιιέναι,		ipred	OBJ_CO verb.inf ←ἔπειτα
+6	ἕως	*	conj	AuxC r ←περιιέναι
+7	ἄν	*	conj	AuxY g ←γένηται
+8	σου	*	attr	ATR p.gen ←βάρος
+9	βάρος	*	subj	SBJ n.nom ←γένηται
+10	ἐν	*	conj	AuxP r ←γένηται
+11	τοῖς	*	art	ATR l.dat ←σκέλεσι
+12	σκέλεσι	*	adv	ADV n.dat ←ἐν
+13	γένηται	*	pred	ADV verb.subj ←ἕως
+14	ἔπειτα		adv	COORD d ←ἔφη
+15	κατακεῖσθαι·		ipred	OBJ_CO verb.inf ←ἔπειτα
+## ex 15 | Pl. Prt. 325c | They begin when the children are small and go on teaching and admonishing them as long as they live.
+0	ἐκ		conj	AuxP r ←ἀρξάμενοι
+1	παίδων		adv	OBJ n.gen ←ἐκ
+2	σμικρῶν		attr	ATR a.gen ←παίδων
+3	ἀρξάμενοι,		ipred	ADV verb.ptc ←καὶ
+4	μέχρι	*	conj	AuxC r ←ἀρξάμενοι
+5	οὗπερ	*	conj	MWE p.gen ←μέχρι
+6	ἂν	*	conj	AuxY g ←ζῶσι
+7	ζῶσι	*	pred	ADV verb.subj ←μέχρι
+8	καὶ		conj	AuxY c ←καὶ
+9	διδάσκουσι		pred	PRED_CO verb.ind ←καὶ
+10	καὶ		conj	COORD c
+11	νουθετοῦσιν.		pred	PRED_CO verb.ind ←καὶ
+## ex 16 | Xen. Anab. 2.1.2 | So they decided … to advance until they should join Cyrus.
+0	ἔδοξεν		pred	PRED verb.ind
+1	οὖν		conj	AuxY g ←ἔδοξεν
+2	αὐτοῖς		iobj	OBJ p.dat ←ἔδοξεν
+3	προϊέναι		ipred	SBJ verb.inf ←ἔδοξεν
+4	εἰς		conj	AuxP r ←προϊέναι
+5	τὸ		art	ATR l.acc ←πρόσθεν
+6	πρόσθεν,		adv	OBJ d ←εἰς
+7	ἕως	*	conj	AuxC r ←προϊέναι
+8	Κύρῳ	*	iobj	OBJ n.dat ←συμμείξειαν
+9	συμμείξειαν	*	pred	ADV verb.opt ←ἕως
+## ex 17 | Xen. Anab. 1.4.16 | When they heard this, they followed his advice and crossed before the others had given their answer.
+0	ἀκούσαντες		ipred	ADV verb.ptc ←καὶ
+1	ταῦτα		obj	OBJ p.acc ←ἀκούσαντες
+2	ἐπείθοντο		pred	PRED_CO verb.ind ←καὶ
+3	καὶ		conj	COORD c
+4	διέβησαν		pred	PRED_CO verb.ind ←καὶ
+5	πρὶν	*	conj	AuxC c ←διέβησαν
+6	τοὺς	*	art	ATR l.acc ←ἄλλους
+7	ἄλλους	*	isubj	SBJ p.acc ←ἀποκρίνασθαι
+8	ἀποκρίνασθαι	*	ipred	ADV verb.inf ←πρὶν
+## ex 18 | Isoc. 8.68 | And we did not stop fighting … until the Spartans agreed to conclude the treaty on autonomy.
+0	οὐ		conj	AuxZ d ←πρότερον
+1	πρότερον		adv	ADV d ←ἐπαυσάμεθα
+2	δ’		conj	AuxY c ←ἐπαυσάμεθα
+3	ἐπαυσάμεθα		pred	PRED verb.ind
+4	πολεμοῦντες		ipred	ADV_CO verb.ptc ←καὶ
+5	πρὶν	*	conj	AuxC c ←ἐπαυσάμεθα
+6	ἠθέλησαν	*	pred	ADV verb.ind ←πρὶν
+7	Λακεδαιμόνιοι	*	subj	SBJ a.nom ←ἠθέλησαν
+8	ποιήσασθαι	*	ipred	OBJ verb.inf ←ἠθέλησαν
+9	τὰς	*	art	ATR l.acc ←συνθήκας
+10	συνθήκας	*	obj	OBJ n.acc ←ποιήσασθαι
+11	τὰς	*	art	ATR l.acc ←συνθήκας
+12	περὶ	*	conj	AuxP r ←συνθήκας
+13	τῆς	*	art	ATR l.gen ←αὐτονομίας
+14	αὐτονομίας	*	attr	ATR n.gen ←περὶ
+## ex 19 | Pl. Tht. 190e | I won’t tell you until I have tried looking at it from every side.
+0	οὐκ		conj	AuxZ d ←ἐρῶ
+1	ἐρῶ		pred	PRED verb.ind
+2	σοι		iobj	OBJ p.dat ←ἐρῶ
+3	πρὶν	*	conj	AuxC c ←ἐρῶ
+4	ἂν	*	conj	AuxY g ←πειραθῶ
+5	πανταχῇ	*	adv	ADV d ←πειραθῶ
+6	πειραθῶ	*	pred	ADV verb.subj ←πρὶν
+7	σκοπῶν	*	ipred	ADV verb.ptc ←πειραθῶ
+## ex 20 | Thuc. 2.84.1 | Phormio had ordered them in advance not to attack until he himself gave the signal.
+0	προείρητο		pred	PRED verb.ind
+1	δ’		conj	AuxY c ←προείρητο
+2	αὐτοῖς		iobj	OBJ p.dat ←προείρητο
+3	ὑπὸ		conj	AuxP r ←προείρητο
+4	Φορμίωνος		iobj	OBJ n.gen ←ὑπὸ
+5	μὴ		conj	AuxZ d ←ἐπιχειρεῖν
+6	ἐπιχειρεῖν		ipred	OBJ verb.inf ←προείρητο
+7	πρὶν	*	conj	AuxC c ←ἐπιχειρεῖν
+8	ἂν	*	conj	AuxY g ←σημήνῃ
+9	αὐτὸς	*	subj	SBJ p.nom ←σημήνῃ
+10	σημήνῃ	*	pred	ADV verb.subj ←πρὶν

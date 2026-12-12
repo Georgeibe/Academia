@@ -1,0 +1,263 @@
+## ex 1 | Xen. Anab. 3.1.14 | And what age am I to wait for? (Xenophon urging himself to act now.)
+0	ποίαν	*	attr	ATR p.acc ←ἡλικίαν
+1	δ’		conj	AuxY c ←ἀναμείνω
+2	ἡλικίαν		obj	OBJ n.acc ←ἐλθεῖν
+3	ἐμαυτῷ		iobj	OBJ p.dat ←ἐλθεῖν
+4	ἐλθεῖν		ipred	OBJ verb.inf ←ἀναμείνω
+5	ἀναμείνω	*	pred	PRED verb.subj
+## ex 2 | Hdt. 4.118.3 | (The Scythian envoys to the neighbouring kings:) What is to become of us if you refuse to help us?
+0	τί	*	obj	OBJ p.acc ←πάθωμεν
+1	γὰρ		conj	AuxY g ←πάθωμεν
+2	πάθωμεν	*	pred	PRED verb.subj
+3	μὴ		conj	AuxZ d ←βουλομένων
+4	βουλομένων		ipred	ADV verb.ptc ←πάθωμεν
+5	ὑμέων		iobj	OBJ p.gen ←τιμωρέειν
+6	τιμωρέειν;		ipred	OBJ verb.inf ←βουλομένων
+## ex 3 | Pl. Crito 52d | What shall we say to that, Crito? Must we not agree?
+0	τί	*	obj	?
+1	φῶμεν	*	pred	?
+2	πρὸς		conj	?
+3	ταῦτα,		adv	?
+4	ὦ		conj	?
+5	Κρίτων;		-	?
+6	ἄλλο	*	attr	?
+7	τι	*	adv	?
+8	ἢ	*	conj	?
+9	ὁμολογῶμεν	*	pred	?
+## ex 4 | Pl. Apol. 37c | Well then, shall I propose exile as my penalty?
+0	ἀλλὰ		conj	AuxY b ←τιμήσωμαι
+1	δὴ		conj	AuxY g ←τιμήσωμαι
+2	φυγῆς	*	iobj	OBJ n.gen ←τιμήσωμαι
+3	τιμήσωμαι	*	pred	PRED verb.subj
+## ex 5 | Pl. Apol. 37b | Am I, instead of this, to choose something I know very well to be an evil, by proposing that as my penalty?
+0	ἀντὶ		conj	AuxP r ←ἕλωμαι
+1	τούτου		adv	ADV p.gen ←ἀντὶ
+2	δὴ		conj	AuxY g ←ἕλωμαι
+3	ἕλωμαι	*	pred	PRED verb.subj
+4	ὧν		obj	ATR p.gen ←τι
+5	εὖ		adv	ADV d ←οἶδά
+6	οἶδά		pred	ATR verb.ind ←τούτου
+7	τι	*	obj	OBJ p.acc ←οἶδά
+8	κακῶν		pnom	PNOM a.gen ←ὄντων
+9	ὄντων		ipred	ATR verb.ptc ←ὧν
+10	τούτου		iobj	OBJ p.gen ←τιμησάμενος
+11	τιμησάμενος;		ipred	ADV verb.ptc ←ἕλωμαι
+## ex 6 | Xen. Oec. 16.8 | ‘Where would you like me to begin, Socrates,’ he said, ‘in reminding you about farming?’
+0	πόθεν	*	adv	ADV d ←βούλῃ
+1	οὖν		conj	AuxY g ←βούλῃ
+2	βούλῃ	*	pred	OBJ verb.ind ←ἔφη
+3	ἔφη,		pred	PRED verb.ind
+4	ὦ		conj	AuxZ i ←Σώκρατες
+5	Σώκρατες,		-	ExD n.voc ←ἄρξωμαί
+6	ἄρξωμαί	*	pred	OBJ verb.subj ←ἔφη
+7	σε		obj	SBJ p.acc ←ὑπομιμνῄσκειν
+8	τῆς		art	ATR l.gen ←γεωργίας
+9	γεωργίας		iobj	OBJ n.gen ←ὑπομιμνῄσκειν
+10	ὑπομιμνῄσκειν;		ipred	OBJ verb.inf ←ἄρξωμαί
+## ex 7 | Dem. 22.67 | Would you like me to tell you, men of Athens, the reason for all this?
+0	βούλεσθ’	*	pred	PRED verb.ind
+1	ὦ		conj	AuxZ i ←ἄνδρες
+2	ἄνδρες		-	ExD n.voc ←βούλεσθ’
+3	Ἀθηναῖοι,		-	ATR a.voc ←ἄνδρες
+4	τὸ		art	ATR l.acc ←αἴτιον
+5	τούτων		attr	ATR p.gen ←αἴτιον
+6	αἴτιον		obj	OBJ a.acc ←εἴπω
+7	ἐγὼ	*	subj	SBJ p.nom ←εἴπω
+8	ὑμῖν		iobj	OBJ p.dat ←εἴπω
+9	εἴπω	*	pred	OBJ verb.subj ←βούλεσθ’
+## ex 8 | Pl. Resp. 1.337b | Am I not to give any of the answers you ruled out in advance?
+0	μὴ	*	conj	AuxZ d ←ἀποκρίνωμαι
+1	ἀποκρίνωμαι	*	pred	PRED verb.subj
+2	ὧν		obj	ATR p.gen ←μηδέν
+3	προεῖπες		pred	OBJ verb.ind ←ἀποκρίνωμαι
+4	μηδέν;		obj	OBJ p.acc ←προεῖπες
+## ex 9 | Xen. Mem. 1.2.45 | And what the few lay down for the many, not by persuading them but by overpowering them — shall we call that force or not?
+0	ὅσα		obj	OBJ p.acc ←γράφει
+1	δὲ		conj	AuxY b ←γράφουσι
+2	οἱ		art	ATR l.nom ←ὀλίγοι
+3	ὀλίγοι		subj	SBJ a.nom ←γράφουσι
+4	τοὺς		art	ATR l.acc ←πολλοὺς
+5	πολλοὺς		obj	OBJ a.acc ←ἀλλὰ
+6	μὴ		conj	AuxZ d ←πείσαντες
+7	πείσαντες,		ipred	ADV_CO verb.ptc ←ἀλλὰ
+8	ἀλλὰ		conj	COORD b ←γράφουσι
+9	κρατοῦντες		ipred	ADV_CO verb.ptc ←ἀλλὰ
+10	γράφουσι,		pred	PRED verb.ind
+11	πότερον	*	conj	AuxY p.acc ←ἢ
+12	βίαν		pnom	OBJ n.acc ←φῶμεν
+13	φῶμεν	*	pred	OBJ_CO verb.subj ←ἢ
+14	ἢ		conj	COORD b ←γράφουσι
+15	μὴ	*	conj	AuxZ d ←φῶμεν
+16	φῶμεν	*	pred	OBJ_CO verb.subj ←ἢ
+17	εἶναι;		ipred	OBJ verb.inf ←φῶμεν
+## ex 10 | Isoc. 11.7 | Are we to compare him with what is told of Aeolus? (…or liken him to the deeds of Orpheus?)
+0	πότερα	*	conj	AuxY p.acc ←παρατάξωμεν
+1	γὰρ		conj	AuxY g ←παρατάξωμεν
+2	τοῖς		art	ATR l.dat ←λεγομένοις
+3	περὶ		conj	AuxP r ←λεγομένοις
+4	Αἰόλου		adv	ADV n.gen ←περὶ
+5	λεγομένοις		iobj	OBJ verb.ptc ←παρατάξωμεν
+6	αὐτὸν	*	obj	OBJ p.acc ←παρατάξωμεν
+7	παρατάξωμεν	*	pred	PRED verb.subj
+## ex 11 | Dem. 19.320 | (Philip’s reasoning, as Demosthenes imagines it:) ‘How, then, can I get everything I want without lying openly or appearing to break my oath?’
+0	πῶς	*	adv	ADV d ←ψεύσωμαι
+1	οὖν		conj	AuxY g ←ψεύσωμαι
+2	μήτε	*	conj	?
+3	ψεύσωμαι	*	pred	PRED verb.subj
+4	φανερῶς,		adv	ADV d ←ψεύσωμαι
+5	μήτ’	*	conj	?
+6	ἐπιορκεῖν		ipred	OBJ verb.inf ←δόξας
+7	δόξας		ipred	ADV verb.ptc ←διαπράξωμαι
+8	πάνθ’		obj	OBJ p.acc ←ἐπιορκεῖν
+9	ἃ		obj	OBJ p.acc ←βούλομαι
+10	βούλομαι		pred	ATR verb.ind ←πάνθ’
+11	διαπράξωμαι	*	pred	CO verb.subj ←ψεύσωμαι
+## ex 12 | Dem. 9.18 | And am I then to tell you that the man who is bringing this engine of war against our city is at peace with us?
+0	εἶτα	*	adv	ADV d ←φῶ
+1	τὸν		art	ATR l.acc ←ἱστάντα
+2	τοῦτο		attr	ATR p.acc ←μηχάνημ’
+3	τὸ		art	ATR l.acc ←μηχάνημ’
+4	μηχάνημ’		obj	OBJ n.acc ←ἱστάντα
+5	ἐπὶ		conj	AuxP r ←ἱστάντα
+6	τὴν		art	ATR l.acc ←πόλιν
+7	πόλιν		adv	OBJ n.acc ←ἐπὶ
+8	ἱστάντα,		attr	ATR verb.ptc ←τοῦτον
+9	τοῦτον		isubj	OBJ p.acc ←ἄγειν
+10	εἰρήνην		obj	OBJ n.acc ←ἄγειν
+11	ἄγειν		ipred	OBJ verb.inf ←φῶ
+12	ἐγὼ	*	subj	SBJ p.nom ←φῶ
+13	φῶ	*	pred	PRED verb.subj
+14	πρὸς		conj	AuxP r ←ἄγειν
+15	ὑμᾶς;		iobj	OBJ p.acc ←πρὸς
+## ex 13 | Pl. Euthphr. 11b | But, Socrates, I don’t know how to tell you what I have in mind.
+0	ἀλλ’,		conj	COORD b
+1	ὦ		conj	AuxZ i ←Σώκρατες
+2	Σώκρατες,		-	ExD n.voc ←ἔχω
+3	οὐκ	*	conj	AuxZ d ←ἔχω
+4	ἔχω	*	pred	PRED_CO verb.ind ←ἀλλ’
+5	ἔγωγε		subj	SBJ p.nom ←ἔχω
+6	ὅπως	*	adv	ADV d ←εἴπω
+7	σοι		iobj	OBJ p.dat ←εἴπω
+8	εἴπω	*	pred	OBJ verb.subj ←ἔχω
+9	ὃ		obj	OBJ p.acc ←νοῶ
+10	νοῶ·		pred	OBJ verb.ind ←εἴπω
+## ex 14 | Xen. Cyr. 1.4.13 | ‘Then it’s time,’ said Cyrus, ‘for you to get something ready to whip me with — I am planning how to give you the slip and take my friends out hunting.’
+0	ὥρα		pnom	SBJ n.nom ←εἴη
+1	ἄν,		conj	AuxY g ←εἴη
+2	ἔφη		pred	PRED verb.ind
+3	ὁ		art	ATR l.nom ←Κῦρος
+4	Κῦρος,		subj	SBJ n.nom ←ἔφη
+5	σοὶ		iobj	PNOM p.dat ←εἴη
+6	παρασκευάζεσθαι		ipred	ATR verb.inf ←ὥρα
+7	εἴη		pred	OBJ verb.opt ←ἔφη
+8	ὅτῳ		adv	ADV p.dat ←μαστιγώσεις
+9	μαστιγώσεις		pred	OBJ verb.ind ←παρασκευάζεσθαι
+10	με,		obj	OBJ p.acc ←μαστιγώσεις
+11	ὡς		conj	AuxC c ←εἴη
+12	βουλεύομαί	*	pred	ADV verb.ind ←ὡς
+13	γε		conj	AuxZ d ←βουλεύομαί
+14	ὅπως	*	conj	AuxC c ←βουλεύομαί
+15	σε		obj	OBJ p.acc ←ἀποδρῶ
+16	ἀποδρῶ	*	pred	OBJ verb.subj ←ὅπως
+17	λαβὼν		ipred	ADV verb.ptc ←ἀποδρῶ
+18	τοὺς		art	ATR l.acc ←ἡλικιώτας
+19	ἡλικιώτας		obj	OBJ n.acc ←λαβὼν
+20	ἐπὶ		conj	AuxP r ←λαβὼν
+21	θήραν.		adv	ADV n.acc ←ἐπὶ
+## ex 15 | Isoc. 15.140 | I am at a loss how to deal with what remains — which point to mention first and which second.
+0	ἀπορῶ	*	pred	PRED_CO verb.ind ←καὶ
+1	δ’		conj	AuxY c ←καὶ
+2	ὅ	*	obj	OBJ p.acc ←χρήσομαι
+3	τι	*	obj	ATR p.acc ←ὅ
+4	χρήσομαι	*	pred	OBJ verb.ind ←ἀπορῶ
+5	τοῖς		art	ATR l.dat ←ὑπολοίποις
+6	ὑπολοίποις,		iobj	OBJ a.dat ←χρήσομαι
+7	καὶ		conj	COORD c
+8	τίνος	*	iobj	OBJ_CO p.gen ←καὶ
+9	πρώτου		attr	ATR a.gen ←τίνος
+10	μνησθῶ	*	pred	PRED_CO verb.subj ←καὶ
+11	καὶ		conj	COORD c ←μνησθῶ
+12	ποίου		attr	ATR p.gen ←δευτέρου
+13	δευτέρου·		iobj	OBJ_CO a.gen ←καὶ
+## ex 16 | Lys. 21.21 | For I could not think of any greater evil to wish upon them than this.
+0	οὐ		conj	AuxZ d ←ἔχοιμι
+1	γὰρ		conj	AuxY g ←ἔχοιμι
+2	ἂν	*	conj	AuxY g ←ἔχοιμι
+3	ἔχοιμι	*	pred	PRED verb.opt
+4	ὅ	*	obj	OBJ p.acc ←εὐξαίμην
+5	τι	*	obj	ATR p.acc ←ὅ
+6	τούτου		iobj	ADV p.gen ←μεῖζον
+7	μεῖζον		attr	ATR a.acc ←κακόν
+8	αὐτοῖς		iobj	OBJ p.dat ←εὐξαίμην
+9	εὐξαίμην	*	pred	OBJ verb.opt ←ἔχοιμι
+10	κακόν·		obj	OBJ a.acc ←εὐξαίμην
+## ex 17 | Xen. Cyr. 3.1.4 | The king himself, when he saw what was happening, did not know which way to turn and fled to a hill.
+0	ὁ		art	ATR l.nom ←παῖς
+1	δὲ		conj	AuxY c ←τράποιτο
+2	βασιλεὺς		subj	SBJ n.nom ←τράποιτο
+3	αὐτός,		attr	ATR p.nom ←βασιλεὺς
+4	ὡς		conj	AuxC c ←τράποιτο
+5	ᾔσθετο		pred	ADV verb.ind ←ὡς
+6	τὰ		art	ATR l.acc ←γιγνόμενα
+7	γιγνόμενα,		obj	OBJ verb.ptc ←ᾔσθετο
+8	ἀπορῶν	*	ipred	ADV verb.ptc ←τράποιτο
+9	ποῖ	*	adv	OBJ d ←ἀπορῶν
+10	τράποιτο	*	pred	PRED verb.opt
+11	ἐπὶ		conj	AuxP r ←καταφεύγει
+12	λόφον		adv	OBJ n.acc ←ἐπὶ
+13	τινὰ		attr	ATR p.acc ←λόφον
+14	καταφεύγει.		pred	CO verb.ind ←τράποιτο
+## ex 18 | Xen. Anab. 1.10.17 | And they themselves deliberated whether to stay where they were and have the baggage brought there, or to go back to the camp.
+0	καὶ		conj	AuxY c ←ἐβουλεύοντο
+1	αὐτοὶ		subj	SBJ p.nom ←ἐβουλεύοντο
+2	ἐβουλεύοντο	*	pred	PRED verb.ind
+3	εἰ	*	conj	AuxC c ←ἐβουλεύοντο
+4	αὐτοῦ		adv	ADV d ←μείναντες
+5	μείναντες		ipred	ADV verb.ptc ←ἢ
+6	τὰ		art	ATR l.acc ←σκευοφόρα
+7	σκευοφόρα		obj	OBJ a.acc ←μείναντες
+8	ἐνταῦθα		adv	ADV d ←ἄγοιντο
+9	ἄγοιντο	*	pred	OBJ_CO verb.opt ←ἢ
+10	ἢ	*	conj	COORD c ←εἰ
+11	ἀπίοιεν	*	pred	OBJ_CO verb.opt ←ἢ
+12	ἐπὶ		conj	AuxP r ←ἀπίοιεν
+13	τὸ		art	ATR l.acc ←στρατόπεδον
+14	στρατόπεδον.		adv	OBJ n.acc ←ἐπὶ
+## ex 19 | Isoc. 18.12 | Not knowing how to deal with my troubles, I decided it was best to make the risk equal for both of us and come before you.
+0	ἀπορῶν	*	ipred	ADV verb.ptc ←ἡγησάμην
+1	δ’		conj	AuxY c ←ἡγησάμην
+2	ὅ	*	obj	OBJ p.acc ←χρησαίμην
+3	τι	*	obj	ATR p.acc ←ὅ
+4	χρησαίμην	*	pred	OBJ verb.opt ←ἀπορῶν
+5	τοῖς		art	ATR l.dat ←κακοῖς
+6	κακοῖς,		iobj	OBJ a.dat ←χρησαίμην
+7	ἡγησάμην	*	pred	PRED verb.ind
+8	εἶναι		ipred	OBJ verb.inf ←ἡγησάμην
+9	κράτιστον		pnom	PNOM a.acc ←εἶναι
+10	ἐξ		conj	AuxP r ←καταστήσαντ’
+11	ἴσου		adv	ADV a.gen ←ἐξ
+12	καταστήσαντ’		ipred	ADV verb.ptc ←εἰσελθεῖν
+13	ἀμφοτέροις		iobj	OBJ a.dat ←εἰσελθεῖν
+14	τὸν		art	ATR l.acc ←κίνδυνον
+15	κίνδυνον		obj	OBJ n.acc ←εἰσελθεῖν
+16	εἰσελθεῖν		ipred	SBJ verb.inf ←εἶναι
+17	εἰς		conj	AuxP r ←εἰσελθεῖν
+18	ὑμᾶς.		adv	OBJ p.acc ←εἰς
+## ex 20 | Lys. 9.5 | Not knowing what to do, I asked one of my fellow citizens for advice on how to handle the matter, and learned that they were even threatening to put me in priso
+0	ἀπορούμενος	*	ipred	ADV_CO verb.ptc ←καὶ
+1	δὲ		conj	AuxY c ←ἐπυθόμην
+2	καὶ		conj	COORD c ←ἐπυθόμην
+3	συμβουλευόμενός	*	ipred	ADV_CO verb.ptc ←καὶ
+4	τινι		iobj	OBJ p.dat ←συμβουλευόμενός
+5	τῶν		art	ATR l.gen ←πολιτῶν
+6	πολιτῶν		attr	ATR n.gen ←τινι
+7	τί	*	obj	OBJ p.acc ←χρήσωμαι
+8	χρήσωμαι	*	pred	OBJ verb.subj ←συμβουλευόμενός
+9	τῷ		art	ATR l.dat ←πράγματι
+10	πράγματι,		iobj	OBJ n.dat ←χρήσωμαι
+11	ἐπυθόμην	*	pred	PRED verb.ind
+12	ὡς		conj	AuxC c ←ἐπυθόμην
+13	καὶ		conj	AuxZ c ←δήσειν
+14	δήσειν		ipred	OBJ verb.inf ←ἀπειλοῖεν
+15	με		obj	SBJ p.acc ←δήσειν
+16	ἀπειλοῖεν,		pred	OBJ verb.opt ←ὡς

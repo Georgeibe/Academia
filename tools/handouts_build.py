@@ -11,6 +11,8 @@ CATS = [('cases', ['acc_resp', 'acc_ext', 'double_acc', 'gen_part', 'gen_comp', 
 ORDER = [i for _, ids in CATS for i in ids]
 CAT = {i: c for c, ids in CATS for i in ids}
 import re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from handouts_schemas import insert as add_schema
 def strip_map(h):
     out, pos, i = [], [], 0
     while i < len(h):
@@ -61,8 +63,25 @@ for i in ORDER:
         for l in ('en', 'ru', 'ka'):
             if b['html'].get(l):
                 new = linkify(b['html'][l], i, TT[l]); nl += new.count('class="hlink"') - b['html'][l].count('class="hlink"'); b['html'][l] = new
+    # deep links: anchor of a site text + the section of the reference (Anab. 6.6.1 → anabasis-6-6-1; Pl. Apol. 21b → apology-21-b)
+    for e in H['examples']:
+        a = e.get('anchor')
+        if not a or a.count('-') > (2 if re.match(r'(anabasis|cyropaedia|memorabilia)-', a) else 1): continue
+        nums = re.findall(r'(\d+)([a-e])?', e['ref'].split(' ', 2)[-1])
+        if re.match(r'apology-', a) and e['ref'].startswith('Pl.'):
+            m = re.search(r'(\d+)([a-e])', e['ref'])
+            if m and a == f'apology-{m.group(1)}': e['anchor'] = f'{a}-{m.group(2)}'
+        elif a == 'xapology-1' and nums: e['anchor'] = f'{a}-{nums[0][0]}'
+        elif nums:
+            parts = [n for n, _ in nums]
+            want = a.split('-')[1:]
+            if parts[:len(want)] == want and len(parts) > len(want): e['anchor'] = a + '-' + parts[len(want)]
+    add_schema(H)
     OUT[i] = H
-    idx.append({'id': i, 'gr': H['gr'], 'title': H['title'], 'n': len(H['examples']), 'cat': CAT[i]})
+    # search keywords: Latin terms (in <i>) and Greek words (<span lang="grc">) of the theory, in all languages
+    blob = ' '.join(b['html'][l] for b in H['intro'] if not b.get('schema') for l in ('en', 'ru', 'ka') if b['html'].get(l))
+    kw = set(re.findall(r'<i>([^<]{3,40})</i>', blob)) | set(re.findall(r'<span lang="grc">([^<]{1,30})</span>', blob))
+    idx.append({'id': i, 'gr': H['gr'], 'title': H['title'], 'n': len(H['examples']), 'cat': CAT[i], 'kw': ' · '.join(sorted(kw))[:1500]})
 links = {i: set(re.findall(r'href="#syntax/([a-z_]+)"', json.dumps(H['intro'], ensure_ascii=False).replace('\\"', '"'))) - {i} for i, H in OUT.items()}
 for i, H in OUT.items():
     H['see'] = [j for j in ORDER if j in OUT and (j in links[i] or i in links.get(j, ()))]

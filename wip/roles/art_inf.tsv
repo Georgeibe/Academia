@@ -1,0 +1,284 @@
+## ex 1 | Pl. Apol. 29a | For to fear death, gentlemen, is nothing other than to seem wise without being so.
+0	τὸ	*	art	ADV l.nom ←δεδιέναι
+1	γάρ	*	conj	AuxY g ←ἐστὶν
+2	τοι	*	conj	AuxY g ←δεδιέναι
+3	θάνατον	*	obj	OBJ n.acc ←δεδιέναι
+4	δεδιέναι	*	ipred	SBJ verb.inf ←ἐστὶν
+5	ὦ		conj	AuxZ i ←ἄνδρες
+6	ἄνδρες,		-	ExD n.voc ←ἐστὶν
+7	οὐδὲν		pnom	PNOM p.nom ←ἐστὶν
+8	ἄλλο		attr	ADV p.nom ←οὐδὲν
+9	ἐστὶν		pred	PRED verb.ind
+10	ἢ		conj	AuxC c ←ἄλλο
+11	δοκεῖν		ipred	ADV verb.inf ←ἢ
+12	σοφὸν		pnom	AuxZ a.acc ←εἶναι
+13	εἶναι		ipred	OBJ verb.inf ←δοκεῖν
+14	μὴ		conj	AuxZ d ←ὄντα
+15	ὄντα·		ipred	ADV verb.ptc ←δοκεῖν
+## ex 2 | Isoc. 3.50 | Do not think that taking in is gain and spending is loss.
+0	μὴ		conj	AuxZ d ←πλοῦτον
+1	τὸ	*	art	ATR l.acc ←λαβεῖν
+2	μὲν	*	conj	AuxY g ←δ’
+3	λαβεῖν	*	ipred	OBJ verb.inf ←νομίζετε
+4	κέρδος		pnom	PNOM n.acc ←εἶναι
+5	εἶναι		ipred	OBJ verb.inf ←νομίζετε
+6	νομίζετε,		pred	PRED_CO verb.imp ←δ’
+7	τὸ	*	art	ATR l.acc ←ἀναλῶσαι
+8	δ’	*	conj	COORD c
+9	ἀναλῶσαι	*	ipred	SBJ verb.inf ←E
+10	ζημίαν·		pnom	OBJ n.acc ←ἀναλῶσαι
+## ex 3 | Xen. Anab. 1.1.7 | And this, in turn, was another pretext for him to gather an army.
+0	καὶ		conj	AuxY c ←καὶ
+1	αὕτη		subj	SBJ p.nom ←ἦν
+2	αὖ		adv	ADV d ←ἦν
+3	ἄλλη		attr	ATR p.nom ←πρόφασις
+4	πρόφασις		pnom	SBJ n.nom ←ἦν
+5	ἦν		pred	PRED verb.ind
+6	αὐτῷ		iobj	ADV p.dat ←ἦν
+7	τοῦ	*	art	ATR l.gen ←ἁθροίζειν
+8	ἁθροίζειν	*	ipred	ATR verb.inf ←πρόφασις
+9	στράτευμα	*	obj	OBJ n.acc ←ἁθροίζειν
+## ex 4 | Pl. Apol. 29b | And yet how is this not that shameful ignorance — the ignorance of thinking one knows what one does not know?
+0	καίτοι		conj	AuxY g ←ἐστὶν
+1	πῶς		adv	ADV d ←ἐστὶν
+2	οὐκ		conj	AuxZ d ←ἀμαθία
+3	ἀμαθία		pnom	PNOM n.nom ←ἐστὶν
+4	ἐστὶν		pred	PRED verb.ind
+5	αὕτη		subj	SBJ p.nom ←ἐστὶν
+6	ἡ		art	ATR l.nom ←ἀμαθία
+7	ἐπονείδιστος,		attr	OBJ a.nom ←ἀμαθία
+8	ἡ		art	OBJ l.nom ←αὕτη
+9	τοῦ	*	art	OBJ l.gen ←οἴεσθαι
+10	οἴεσθαι	*	ipred	OBJ verb.inf ←αὕτη
+11	εἰδέναι	*	ipred	OBJ verb.inf ←οἴεσθαι
+12	ἃ	*	obj	OBJ p.acc ←οἶδεν
+13	οὐκ	*	conj	AuxZ d ←οἶδεν
+14	οἶδεν	*	pred	OBJ verb.ind ←εἰδέναι
+## ex 5 | Pl. Apol. 39d | For if you think that by killing people you will stop anyone from reproaching you for not living rightly, you are not thinking well.
+0	εἰ		conj	AuxC c ←διανοεῖσθε
+1	γὰρ		conj	AuxY g ←διανοεῖσθε
+2	οἴεσθε		pred	ADV verb.ind ←εἰ
+3	ἀποκτείνοντες		ipred	ADV verb.ptc ←ἐπισχήσειν
+4	ἀνθρώπους		obj	OBJ n.acc ←ἀποκτείνοντες
+5	ἐπισχήσειν		ipred	OBJ verb.inf ←οἴεσθε
+6	τοῦ	*	art	ATR l.gen ←ὀνειδίζειν
+7	ὀνειδίζειν	*	ipred	OBJ verb.inf ←ἐπισχήσειν
+8	τινὰ	*	isubj	SBJ p.acc ←ὀνειδίζειν
+9	ὑμῖν	*	iobj	OBJ p.dat ←ὀνειδίζειν
+10	ὅτι		conj	AuxC c ←ὀνειδίζειν
+11	οὐκ		conj	AuxZ d ←ζῆτε
+12	ὀρθῶς		adv	ADV d ←ζῆτε
+13	ζῆτε,		pred	ADV verb.ind ←ὅτι
+14	οὐ		conj	AuxZ d ←καλῶς
+15	καλῶς		adv	ADV d ←διανοεῖσθε
+16	διανοεῖσθε·		pred	PRED verb.ind
+## ex 6 | Lys. 13.79 | By saying this he was the reason why this man got away alive at Phyle.
+0	ταῦτα		obj	OBJ p.acc ←λέγων
+1	λέγων		ipred	ADV verb.ptc ←ἐγένετο
+2	αἴτιος		pnom	PNOM a.nom ←ἐγένετο
+3	ἐγένετο		pred	PRED verb.ind
+4	τοῦ	*	art	ATR l.gen ←ἀποφυγεῖν
+5	ἀποφυγεῖν	*	ipred	ADV verb.inf ←αἴτιος
+6	τοῦτον	*	isubj	SBJ p.acc ←ἀποφυγεῖν
+7	ἐπὶ		conj	AuxP r ←ἀποφυγεῖν
+8	Φυλῇ·		adv	ADV n.dat ←ἐπὶ
+## ex 7 | Lys. 12.13 | In such a position I decided to take a risk, since death, at any rate, was already certain.
+0	ἐν		conj	AuxP r ←ὄντι
+1	τοιούτῳ		adv	PNOM p.dat ←ἐν
+2	δ’		conj	AuxY b ←ἐδόκει
+3	ὄντι		ipred	ATR verb.ptc ←μοι
+4	μοι		iobj	OBJ p.dat ←ἐδόκει
+5	κινδυνεύειν		ipred	SBJ verb.inf ←ἐδόκει
+6	ἐδόκει,		pred	PRED verb.ind
+7	ὡς		conj	AuxZ d ←ὑπάρχοντος
+8	τοῦ	*	art	ATR l.gen ←ἀποθανεῖν
+9	γε	*	conj	AuxZ d ←ἀποθανεῖν
+10	ἀποθανεῖν	*	isubj	SBJ verb.inf ←ὑπάρχοντος
+11	ὑπάρχοντος		ipred	ADV verb.ptc ←ἐδόκει
+12	ἤδη.		adv	ADV d ←ὑπάρχοντος
+## ex 8 | Xen. Apol. 14 | Come, then, hear more, so that those of you who wish to may disbelieve even more that I have been honoured by the gods.
+0	ἄγε		pred	AuxY g ←ἀκούσατε
+1	δὴ		conj	AuxY g ←ἀκούσατε
+2	ἀκούσατε		pred	PRED verb.imp
+3	καὶ		conj	AuxZ c ←ἄλλα
+4	ἄλλα,		obj	OBJ p.acc ←ἀκούσατε
+5	ἵνα		conj	AuxC c ←ἀκούσατε
+6	ἔτι		adv	ADV d ←μᾶλλον
+7	μᾶλλον		adv	ADV d ←ἀπιστῶσι
+8	οἱ		art	ATR l.nom ←βουλόμενοι
+9	βουλόμενοι		subj	SBJ verb.ptc ←ἀπιστῶσι
+10	ὑμῶν		attr	OBJ p.gen ←βουλόμενοι
+11	ἀπιστῶσι		pred	ADV verb.subj ←ἵνα
+12	τῷ	*	art	ATR l.dat ←τετιμῆσθαι
+13	ἐμὲ	*	isubj	SBJ p.acc ←τετιμῆσθαι
+14	τετιμῆσθαι	*	ipred	OBJ verb.inf ←ἀπιστῶσι
+15	ὑπὸ	*	conj	AuxP r ←τετιμῆσθαι
+16	δαιμόνων	*	iobj	OBJ n.gen ←ὑπὸ
+## ex 9 | Isoc. 1.32 | Be immortal in mind by being great-souled, and mortal by enjoying what you have in moderation.
+0	ἀθάνατα		obj	PNOM a.acc ←εἶναι
+1	μὲν		conj	AuxY g ←δὲ
+2	φρόνει		pred	PRED verb.imp
+3	τῷ	*	art	ATR l.dat ←εἶναι
+4	μεγαλόψυχος	*	pnom	PNOM a.nom ←εἶναι
+5	εἶναι	*	ipred	OBJ_CO verb.inf ←δὲ
+6	θνητὰ		obj	ADV a.acc ←ἀπολαύειν
+7	δὲ		conj	COORD c ←φρόνει
+8	τῷ	*	art	ATR l.dat ←ἀπολαύειν
+9	συμμέτρως	*	adv	ADV d ←ἀπολαύειν
+10	τῶν	*	art	ATR l.gen ←ὑπαρχόντων
+11	ὑπαρχόντων	*	iobj	ADV verb.ptc ←θνητὰ
+12	ἀπολαύειν	*	ipred	OBJ_CO verb.inf ←δὲ
+## ex 10 | Xen. Anab. 5.8.8 | A man was being left behind because he could no longer march.
+0	ἀνὴρ		subj	SBJ n.nom ←κατελείπετο
+1	κατελείπετο		pred	PRED verb.ind
+2	διὰ	*	conj	AuxP r ←κατελείπετο
+3	τὸ	*	art	ATR l.acc ←δύνασθαι
+4	μηκέτι	*	adv	ADV d ←δύνασθαι
+5	δύνασθαι	*	ipred	ADV verb.inf ←διὰ
+6	πορεύεσθαι	*	ipred	OBJ verb.inf ←δύνασθαι
+## ex 11 | Thuc. 2.37.1 | And it is called a democracy because it is run not for the few but for the many.
+0	καὶ		conj	AuxY b ←κέκληται
+1	ὄνομα		adv	ADV n.acc ←κέκληται
+2	μὲν		conj	AuxY g ←κέκληται
+3	διὰ	*	conj	AuxP r ←κέκληται
+4	τὸ	*	art	ATR l.acc ←οἰκεῖν
+5	μὴ	*	conj	AuxZ d ←ἐς
+6	ἐς	*	conj	AuxP r ←ἀλλ’
+7	ὀλίγους	*	adv	ADV_CO a.acc ←ἐς
+8	ἀλλ’	*	conj	COORD b ←οἰκεῖν
+9	ἐς	*	conj	AuxP r ←ἀλλ’
+10	πλείονας	*	adv	ADV_CO a.acc ←ἐς
+11	οἰκεῖν	*	ipred	ADV verb.inf ←διὰ
+12	δημοκρατία		pnom	PNOM n.nom ←κέκληται
+13	κέκληται·		pred	PRED verb.ind
+## ex 12 | Xen. Anab. 2.4.3 | And for now he is coaxing us to stay because his army is scattered.
+0	καὶ		conj	AuxZ c ←Ἕλλησι
+1	νῦν		adv	ADV d ←ὑπάγεται
+2	μὲν		conj	AuxY g ←ὑπάγεται
+3	ἡμᾶς		obj	SBJ p.acc ←μένειν
+4	ὑπάγεται		pred	PRED verb.ind
+5	μένειν		ipred	OBJ verb.inf ←ὑπάγεται
+6	διὰ	*	conj	AuxP r ←μένειν
+7	τὸ	*	art	ATR l.acc ←διεσπάρθαι
+8	διεσπάρθαι	*	ipred	ADV verb.inf ←διὰ
+9	αὐτοῦ	*	attr	ATR p.gen ←στράτευμα
+10	τὸ	*	art	ATR l.acc ←στράτευμα
+11	στράτευμα	*	isubj	OBJ n.acc ←διεσπάρθαι
+## ex 13 | Dem. 23.84 | Then, before anyone has even thought of seeking a trial, he at once proposed that the man may be seized.
+0	εἶτα		adv	ADV d ←ἔγραψεν
+1	πρὸ	*	conj	AuxP r ←ἔγραψεν
+2	τοῦ	*	art	ATR l.gen ←ἀξιῶσαι
+3	δίκην	*	obj	OBJ n.acc ←ἀξιῶσαι
+4	ἀξιῶσαι	*	ipred	ADV verb.inf ←πρὸ
+5	λαβεῖν	*	ipred	OBJ verb.inf ←ἀξιῶσαι
+6	εὐθὺς		adv	ADV d ←ἔγραψεν
+7	ἔγραψεν		pred	PRED verb.ind
+8	ἀγώγιμον		pnom	PNOM a.acc ←εἶναι
+9	εἶναι.		ipred	OBJ verb.inf ←ἔγραψεν
+## ex 14 | Dem. 18.124 | And yet Aeschines, knowing this no less than I do, chose to hurl abuse instead of making an accusation.
+0	ταῦτα		obj	ADV p.acc ←εἰς
+1	τοίνυν		conj	AuxY g ←εἵλετο
+2	εἰδὼς		ipred	ADV verb.ptc ←εἵλετο
+3	Αἰσχίνης		subj	SBJ n.nom ←εἵλετο
+4	οὐδὲν		adv	ADV p.acc ←ἧττον
+5	ἧττον		adv	ADV a.acc ←πομπεύειν
+6	ἐμοῦ		iobj	ADV p.gen ←ἧττον
+7	πομπεύειν		ipred	OBJ verb.inf ←εἵλετο
+8	ἀντὶ	*	conj	AuxP r ←εἵλετο
+9	τοῦ	*	art	ATR l.gen ←κατηγορεῖν
+10	κατηγορεῖν	*	ipred	ADV verb.inf ←ἀντὶ
+11	εἵλετο.		pred	PRED verb.ind
+## ex 15 | Pl. Apol. 35c | For the juror does not sit here to hand out justice as a favour, but to judge what is just.
+0	οὐ		conj	AuxZ d ←δεῖσθαι
+1	γὰρ		conj	AuxY g ←κάθηται
+2	ἐπὶ		conj	AuxP r ←,
+3	τούτῳ		adv	ADV_AP_CO p.dat ←ἐπὶ
+4	κάθηται		pred	PRED verb.subj
+5	ὁ		art	ATR l.nom ←δικαστής
+6	δικαστής,		subj	SBJ n.nom ←κάθηται
+7	ἐπὶ	*	conj	AuxP r ←,
+8	τῷ	*	art	ATR l.dat ←καταχαρίζεσθαι
+9	καταχαρίζεσθαι	*	ipred	ADV_AP_CO verb.inf ←ἐπὶ
+10	τὰ	*	art	ATR l.acc ←δίκαια
+11	δίκαια	*	obj	OBJ a.acc ←καταχαρίζεσθαι
+12	ἀλλ’		conj	COORD b ←κάθηται
+13	ἐπὶ	*	conj	AuxP r ←ἀλλ’
+14	τῷ	*	art	ATR l.dat ←κρίνειν
+15	κρίνειν	*	ipred	ADV_CO verb.inf ←ἐπὶ
+16	ταῦτα	*	obj	OBJ p.acc ←κρίνειν
+## ex 16 | Xen. Anab. 5.6.32 | For to the victor belongs also the taking of what belongs to the weaker.
+0	ἐν	*	conj	AuxP r ←ἐστι
+1	γὰρ	*	conj	AuxY g ←ἐστι
+2	τῷ	*	art	ATR l.dat ←κρατεῖν
+3	κρατεῖν	*	ipred	ADV verb.inf ←ἐν
+4	ἐστι		pred	PRED verb.ind
+5	καὶ		conj	AuxZ c ←λαμβάνειν
+6	τὸ	*	art	ATR l.nom ←λαμβάνειν
+7	λαμβάνειν	*	ipred	SBJ verb.inf ←ἐστι
+8	τὰ	*	obj	OBJ l.acc ←λαμβάνειν
+9	τῶν	*	art	ATR l.gen ←ἡττόνων
+10	ἡττόνων	*	attr	ATR a.gen ←τὰ
+## ex 17 | Dem. 10.65 | But in the very making of the peace — how often you were deceived, how much you were robbed of!
+0	ἀλλ’		conj	AuxY c ←ἀπεστέρησθε
+1	ἐν	*	conj	AuxP r ←ἀπεστέρησθε
+2	αὐτῷ	*	attr	ADV p.dat ←ἐν
+3	τῷ	*	art	ATR l.dat ←ποιήσασθαι
+4	τὴν	*	art	ATR l.acc ←εἰρήνην
+5	εἰρήνην	*	obj	OBJ n.acc ←ποιήσασθαι
+6	ποιήσασθαι	*	ipred	ADV verb.inf ←ἐν
+7	πόσ’		adv	SBJ p.nom ←ἐξηπάτησθε
+8	ἐξηπάτησθε,		pred	OBJ verb.ind ←ποιήσασθαι
+9	πόσων		iobj	OBJ p.gen ←ἀπεστέρησθε
+10	ἀπεστέρησθε.		pred	PRED verb.ind
+## ex 18 | Xen. Anab. 3.5.11 | For each skin will hold up two men and keep them from sinking.
+0	πᾶς		attr	ATR p.nom ←ἀσκὸς
+1	γὰρ		conj	AuxY g ←ἕξει
+2	ἀσκὸς		subj	SBJ n.nom ←ἕξει
+3	δύ’		attr	ATR m ←ἄνδρας
+4	ἄνδρας		obj	OBJ n.acc ←ἕξει
+5	ἕξει		pred	PRED verb.ind
+6	τοῦ	*	art	ATR l.gen ←καταδῦναι
+7	μὴ	*	conj	AuxZ d ←καταδῦναι
+8	καταδῦναι	*	ipred	ATR verb.inf ←ἄνδρας
+## ex 19 | Thuc. 1.4.1 | And, as one would expect, he cleared piracy from the sea as far as he could, so that more revenue would come in to him.
+0	τό		art	ATR l.acc ←λῃστικόν
+1	τε		conj	AuxY b ←καθῄρει
+2	λῃστικόν,		obj	OBJ a.acc ←καθῄρει
+3	ὡς		conj	AuxC c ←καθῄρει
+4	εἰκός,		pnom	PNOM verb.ptc ←E
+5	καθῄρει		pred	PRED verb.ind
+6	ἐκ		conj	AuxP r ←καθῄρει
+7	τῆς		art	ATR l.gen ←θαλάσσης
+8	θαλάσσης		adv	ADV n.gen ←ἐκ
+9	ἐφ’		conj	AuxP r ←ἐδύνατο
+10	ὅσον		adv	ADV p.acc ←ἐφ’
+11	ἐδύνατο,		pred	ADV verb.ind ←καθῄρει
+12	τοῦ	*	art	ATR l.gen ←ἰέναι
+13	τὰς	*	art	ATR l.acc ←προσόδους
+14	προσόδους	*	isubj	SBJ n.acc ←ἰέναι
+15	μᾶλλον	*	adv	ADV d ←ἰέναι
+16	ἰέναι	*	ipred	ADV verb.inf ←καθῄρει
+17	αὐτῷ	*	iobj	OBJ p.dat ←ἰέναι
+## ex 20 | Thuc. 1.23.5 | As for why they broke the treaty, I have first set out the grievances and disputes, so that no one should ever have to ask how so great a war came upon the Gree
+0	διότι		conj	AuxC c ←προύγραψα
+1	δ’		conj	AuxY b ←προύγραψα
+2	ἔλυσαν,		pred	ADV verb.ind ←διότι
+3	τὰς		art	ATR l.acc ←αἰτίας
+4	αἰτίας		obj	OBJ_CO n.acc ←καὶ
+5	προύγραψα		pred	PRED verb.ind
+6	πρῶτον		adv	ADV a.acc ←προύγραψα
+7	καὶ		conj	COORD b ←προύγραψα
+8	τὰς		art	ATR l.acc ←διαφοράς
+9	διαφοράς,		obj	OBJ_CO n.acc ←καὶ
+10	τοῦ	*	art	ATR l.gen ←ζητῆσαί
+11	μή	*	conj	AuxZ d ←ζητῆσαί
+12	τινα	*	isubj	SBJ p.acc ←ζητῆσαί
+13	ζητῆσαί	*	ipred	ADV verb.inf ←προύγραψα
+14	ποτε	*	adv	ADV d ←ζητῆσαί
+15	ἐξ		conj	AuxP r ←κατέστη
+16	ὅτου		adv	ADV p.gen ←ἐξ
+17	τοσοῦτος		attr	ATR p.nom ←πόλεμος
+18	πόλεμος		subj	SBJ n.nom ←κατέστη
+19	τοῖς		art	ATR l.dat ←Ἕλλησι
+20	Ἕλλησι		iobj	OBJ n.dat ←κατέστη
+21	κατέστη.		pred	OBJ verb.ind ←ζητῆσαί

@@ -1,0 +1,1401 @@
+{
+ "id": "dat_auct",
+ "gr": "dativus auctoris",
+ "title": {
+  "en": "Dative of agent",
+  "ru": "Дательный действующего лица",
+  "ka": "მოქმედი პირის მიცემითი"
+ },
+ "intro": [
+  {
+   "h": {
+    "en": "What it is",
+    "ru": "Что это",
+    "ka": "რა არის"
+   },
+   "html": {
+    "en": "<p>The <b>dative of agent</b> (<i>dativus auctoris</i>) names the person <b>by whom</b> something is done, but only with certain passive forms: as a rule with the <b>perfect and pluperfect passive</b> and with the <b>verbal adjective in <span lang=\"grc\">-τέος, -τέον</span></b>: <span lang=\"grc\">τοῦτο ἤδη σοι πέπρακται</span> 'this has now been done by you'; <span lang=\"grc\">ποταμὸς ἡμῖν ἐστι διαβατέος</span> 'a river must be crossed by us'.</p><p>It is usually explained as a <b>dative of interest</b> ('for whom'): the perfect describes a finished state, and the dative names the person to whom that result belongs — 'it is done, as far as I am concerned' → 'I have done it'. That is why the borderline with the dative of interest is often fluid. With the other passive tenses (present, aorist, future) the agent is regularly expressed by <b><span lang=\"grc\">ὑπό</span> + genitive</b>; the dative there is rare in prose and more common in poetry.</p>",
+    "ru": "<p><b>Дательный действующего лица</b> (<i>dativus auctoris</i>) называет того, <b>кем</b> совершено действие, но лишь при определённых страдательных формах: как правило, при <b>перфекте и плюсквамперфекте страдательного залога</b> и при <b>отглагольном прилагательном на <span lang=\"grc\">-τέος, -τέον</span></b>: <span lang=\"grc\">τοῦτο ἤδη σοι πέπρακται</span> «это уже сделано тобой»; <span lang=\"grc\">ποταμὸς ἡμῖν ἐστι διαβατέος</span> «нам нужно перейти реку».</p><p>Обычно его объясняют как разновидность <b>дательного интереса</b> («для кого»): перфект описывает достигнутое состояние, а дательный называет лицо, которому принадлежит результат, — «сделано, что касается меня» → «я сделал». Поэтому граница с дательным интереса нередко размыта. При прочих временах страдательного залога (презенс, аорист, будущее) деятель обычно выражается через <b><span lang=\"grc\">ὑπό</span> + родительный</b>; дательный там в прозе редок и чаще встречается в поэзии.</p>",
+    "ka": "<p><b>მოქმედი პირის მიცემითი</b> (<i>dativus auctoris</i>) ასახელებს პირს, <b>ვის მიერაც</b> სრულდება მოქმედება, მაგრამ მხოლოდ გარკვეულ ვნებით ფორმებთან: როგორც წესი, <b>ვნებითი გვარის პერფექტთან და პლუსკვამპერფექტთან</b> და <b><span lang=\"grc\">-τέος, -τέον</span>-ზე დაბოლოებულ ზმნურ ზედსართავთან</b>: <span lang=\"grc\">τοῦτο ἤδη σοι πέπρακται</span> „ეს უკვე შენ მიერ არის გაკეთებული“; <span lang=\"grc\">ποταμὸς ἡμῖν ἐστι διαβατέος</span> „მდინარე უნდა გადავლახოთ“.</p><p>მას ჩვეულებრივ <b>ინტერესის მიცემითის</b> („ვისთვის“) სახეობად ხსნიან: პერფექტი მიღწეულ მდგომარეობას აღწერს, მიცემითი კი ასახელებს პირს, ვისაც ეს შედეგი ეკუთვნის — „გაკეთებულია, რაც ჩემზეა დამოკიდებული“ → „მე გავაკეთე“. ამიტომ ინტერესის მიცემითთან ზღვარი ხშირად ბუნდოვანია. ვნებითი გვარის სხვა დროებთან (აწმყო, აორისტი, მყოფადი) მოქმედი პირი ჩვეულებრივ <b><span lang=\"grc\">ὑπό</span> + ნათესაობითით</b> გადმოიცემა; მიცემითი იქ პროზაში იშვიათია და უფრო პოეზიაში გვხვდება.</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "How to recognise it",
+    "ru": "Как узнать",
+    "ka": "როგორ ვიცნოთ"
+   },
+   "html": {
+    "en": "<ul><li>Look for a <b>perfect or pluperfect passive</b> form — finite (<span lang=\"grc\">πεποίηται, εἴρηται, παρεσκεύαστο</span>), participle (<span lang=\"grc\">πεπραγμένα</span>), infinitive (<span lang=\"grc\">πεπραγματεῦσθαι</span>) or the perfect imperative <span lang=\"grc\">εἰρήσθω</span> 'let it have been said' — or a <b>verbal adjective</b> in <span lang=\"grc\">-τέος / -τέον</span>.</li><li>Next to it stands a <b>dative of a person</b>, very often a personal pronoun (<span lang=\"grc\">μοι, σοι, ἡμῖν, ὑμῖν, αὐτοῖς</span>), less often a noun (<span lang=\"grc\">Ὁμήρῳ, τοῖς ἑταίροις</span>).</li><li>That dative has no other job in the sentence: it is not the indirect object ('to whom'), not governed by the verb, and there is no <span lang=\"grc\">ὑπό</span> + genitive beside it.</li><li><b>Test:</b> turn the sentence into the active with the dative as subject: <span lang=\"grc\">πάντα ἡμῖν πεποίηται</span> → <span lang=\"grc\">πάντα πεποιήκαμεν</span> 'we have done everything'; <span lang=\"grc\">ἡμῖν πορευτέον</span> → <span lang=\"grc\">δεῖ ἡμᾶς πορεύεσθαι</span> 'we must go'. If this gives good sense, it is the dative of agent.</li></ul>",
+    "ru": "<ul><li>Ищите форму <b>перфекта или плюсквамперфекта страдательного залога</b> — личную (<span lang=\"grc\">πεποίηται, εἴρηται, παρεσκεύαστο</span>), причастие (<span lang=\"grc\">πεπραγμένα</span>), инфинитив (<span lang=\"grc\">πεπραγματεῦσθαι</span>) или перфектный императив <span lang=\"grc\">εἰρήσθω</span> «пусть будет сказано» — или <b>отглагольное прилагательное</b> на <span lang=\"grc\">-τέος / -τέον</span>.</li><li>Рядом стоит <b>дательный падеж лица</b>, очень часто личное местоимение (<span lang=\"grc\">μοι, σοι, ἡμῖν, ὑμῖν, αὐτοῖς</span>), реже существительное (<span lang=\"grc\">Ὁμήρῳ, τοῖς ἑταίροις</span>).</li><li>Других функций у этого дательного нет: это не косвенное дополнение («кому»), он не управляется глаголом, и рядом нет <span lang=\"grc\">ὑπό</span> + родительного.</li><li><b>Проверка:</b> переделайте фразу в действительный залог, сделав дательный подлежащим: <span lang=\"grc\">πάντα ἡμῖν πεποίηται</span> → <span lang=\"grc\">πάντα πεποιήκαμεν</span> «мы всё сделали»; <span lang=\"grc\">ἡμῖν πορευτέον</span> → <span lang=\"grc\">δεῖ ἡμᾶς πορεύεσθαι</span> «нам надо идти». Если получается осмысленно — это дательный действующего лица.</li></ul>",
+    "ka": "<ul><li>მოძებნეთ <b>ვნებითი გვარის პერფექტის ან პლუსკვამპერფექტის</b> ფორმა — პირიანი (<span lang=\"grc\">πεποίηται, εἴρηται, παρεσκεύαστο</span>), მიმღეობა (<span lang=\"grc\">πεπραγμένα</span>), ინფინიტივი (<span lang=\"grc\">πεπραγματεῦσθαι</span>) ან პერფექტის ბრძანებითი <span lang=\"grc\">εἰρήσθω</span> „დაე, ნათქვამი იყოს“ — ან <b><span lang=\"grc\">-τέος / -τέον</span>-ზე დაბოლოებული ზმნური ზედსართავი</b>.</li><li>მის გვერდით დგას <b>პირის მიცემითი</b>, ძალიან ხშირად პირის ნაცვალსახელი (<span lang=\"grc\">μοι, σοι, ἡμῖν, ὑμῖν, αὐτοῖς</span>), უფრო იშვიათად — არსებითი სახელი (<span lang=\"grc\">Ὁμήρῳ, τοῖς ἑταίροις</span>).</li><li>ამ მიცემითს წინადადებაში სხვა ფუნქცია არ აქვს: ის არ არის ირიბი დამატება („ვის“), ზმნა არ მართავს და გვერდით არ დგას <span lang=\"grc\">ὑπό</span> + ნათესაობითი.</li><li><b>შემოწმება:</b> გადააკეთეთ წინადადება მოქმედებით გვარში ისე, რომ მიცემითი ქვემდებარედ იქცეს: <span lang=\"grc\">πάντα ἡμῖν πεποίηται</span> → <span lang=\"grc\">πάντα πεποιήκαμεν</span> „ყველაფერი გავაკეთეთ“; <span lang=\"grc\">ἡμῖν πορευτέον</span> → <span lang=\"grc\">δεῖ ἡμᾶς πορεύεσθαι</span> „უნდა წავიდეთ“. თუ აზრი გამოდის, ეს მოქმედი პირის მიცემითია.</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "Types and how to translate",
+    "ru": "Разновидности и перевод",
+    "ka": "სახეობები და თარგმნა"
+   },
+   "html": {
+    "en": "<table><tr><th>With</th><th>Example</th><th>Translate</th></tr><tr><td>perfect / pluperfect passive</td><td><span lang=\"grc\">ταῦτα πέπρακταί μοι</span></td><td>active, perfect sense: 'I have done this'</td></tr><tr><td>verbal adjective, personal</td><td><span lang=\"grc\">ἐξαιρετέοι ἡμῖν οἱ τοιοῦτοί εἰσι</span></td><td>'we must remove such men'</td></tr><tr><td>verbal adjective, impersonal <span lang=\"grc\">-τέον</span></td><td><span lang=\"grc\">ἀπαντητέον μοι</span></td><td>'I must go'</td></tr><tr><td>other passive tenses (rare)</td><td><span lang=\"grc\">τὰ πραχθέντα τούτοις</span></td><td>'what these men did'</td></tr></table><ul><li>A literal 'by me' is possible ('this has been done by me'), but natural English usually turns the dative into the <b>subject</b>: 'I have done', 'we must'.</li><li>Russian can often keep the dative (<span lang=\"grc\">ἡμῖν πορευτέον</span> «нам надо идти») or use the instrumental («сделано мною»); Georgian likes the resultative with a dative-like subject: „გაკეთებული მაქვს“, „ნათქვამი გაქვს“.</li><li>The perfect stresses the <b>result</b> that the agent now 'has': <span lang=\"grc\">πάνθ’ ἡμῖν πεποίηται</span> 'we have everything done' = 'we have won the whole game'.</li></ul>",
+    "ru": "<table><tr><th>При чём</th><th>Пример</th><th>Как переводить</th></tr><tr><td>перфект / плюсквамперфект страд.</td><td><span lang=\"grc\">ταῦτα πέπρακταί μοι</span></td><td>действительным оборотом: «это сделал я», «это мною сделано»</td></tr><tr><td>отглаг. прил., личная конструкция</td><td><span lang=\"grc\">ἐξαιρετέοι ἡμῖν οἱ τοιοῦτοί εἰσι</span></td><td>«таких нам нужно удалить»</td></tr><tr><td>отглаг. прил., безличная <span lang=\"grc\">-τέον</span></td><td><span lang=\"grc\">ἀπαντητέον μοι</span></td><td>«мне надо идти»</td></tr><tr><td>другие времена страд. залога (редко)</td><td><span lang=\"grc\">τὰ πραχθέντα τούτοις</span></td><td>«то, что сделали эти люди»</td></tr></table><ul><li>По-русски часто можно сохранить дательный (<span lang=\"grc\">ἡμῖν πορευτέον</span> «нам надо идти») или передать творительным («сделано мною»), но естественнее обычно сделать дательный <b>подлежащим</b>: «я сделал», «мы должны».</li><li>Перфект подчёркивает <b>результат</b>, который «есть» у деятеля: <span lang=\"grc\">πάνθ’ ἡμῖν πεποίηται</span> «у нас всё сделано» = «дело выиграно».</li></ul>",
+    "ka": "<table><tr><th>რასთან</th><th>მაგალითი</th><th>როგორ ვთარგმნოთ</th></tr><tr><td>ვნებ. გვ. პერფექტი / პლუსკვამპერფექტი</td><td><span lang=\"grc\">ταῦτα πέπρακταί μοι</span></td><td>„ეს გაკეთებული მაქვს“, „ეს მე გავაკეთე“</td></tr><tr><td>ზმნური ზედსართავი, პირიანი</td><td><span lang=\"grc\">ἐξαιρετέοι ἡμῖν οἱ τοιοῦτοί εἰσι</span></td><td>„ასეთები უნდა მოვიშოროთ“</td></tr><tr><td>ზმნური ზედსართავი, უპირო <span lang=\"grc\">-τέον</span></td><td><span lang=\"grc\">ἀπαντητέον μοι</span></td><td>„უნდა წავიდე“</td></tr><tr><td>ვნებ. გვ. სხვა დროები (იშვიათად)</td><td><span lang=\"grc\">τὰ πραχθέντα τούτοις</span></td><td>„ის, რაც ამ ადამიანებმა გააკეთეს“</td></tr></table><ul><li>ქართულად ბუნებრივია შედეგობითი ფორმა, რომელშიც მოქმედი პირი ირიბი ობიექტის ნიშნით არის აღნიშნული: „გაკეთებული მაქვს“, „ნათქვამი გაქვს“, „მომზადებული ჰქონდათ“; ან უბრალოდ მოქმედებითი კონსტრუქცია: „მე გავაკეთე“, „უნდა წავიდეთ“. სიტყვასიტყვითი „ჩემ მიერ“ შესაძლებელია, მაგრამ მძიმედ ჟღერს.</li><li>პერფექტი ხაზს უსვამს <b>შედეგს</b>, რომელიც მოქმედ პირს „აქვს“: <span lang=\"grc\">πάνθ’ ἡμῖν πεποίηται</span> „ყველაფერი გაკეთებული გვაქვს“ = „საქმე მოგებულია“.</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "Dative of agent vs ὑπό + genitive and other datives",
+    "ru": "Дательный деятеля, ὑπό + родительный и другие дательные",
+    "ka": "მოქმედი პირის მიცემითი, ὑπό + ნათესაობითი და სხვა მიცემითები"
+   },
+   "html": {
+    "en": "<ul><li><b><span lang=\"grc\">ὑπό</span> + genitive</b> is the normal agent construction with all passive tenses, and it is <b>also</b> used with the perfect. As a tendency (Smyth §§ 1492–1493), the dative is preferred when the subject is a thing or the construction is impersonal (<span lang=\"grc\">ταῦτα πέπρακταί μοι</span>), while <span lang=\"grc\">ὑπό</span> + gen. is preferred when the subject is a person (or a city, a country), with intransitive verbs, and for emphasis: <span lang=\"grc\">ἐμοὶ δὲ τοῦτο προστέτακται ὑπὸ τοῦ θεοῦ</span> 'this has been commanded to me by the god'. This is not a strict rule (cf. example 3, <span lang=\"grc\">Ἀχιλλεὺς Ὁμήρῳ πεποίηται</span>).</li><li>When a passive perfect has <b>both</b> a dative and <span lang=\"grc\">ὑπό</span> + genitive, the <span lang=\"grc\">ὑπό</span> phrase is the agent and the dative is something else, usually the indirect object: <span lang=\"grc\">δεδομέναι ὑπὸ Σεύθου Μηδοσάδῃ</span> 'given by Seuthes to Medosades'.</li><li>The <b>instrumental dative</b> names a <i>thing</i> (means, tool): <span lang=\"grc\">ᾠκοδομημένον πλίνθοις</span> 'built with bricks', <span lang=\"grc\">γέφυρα ἐζευγμένη πλοίοις</span> 'a bridge made of boats lashed together'. The dative of agent names a <i>person</i>. See the handout “Instrumental dative”.</li><li>With the impersonal <span lang=\"grc\">-τέον</span> the agent may also be in the <b>accusative</b>, as with <span lang=\"grc\">δεῖ</span>. For the verbal adjective itself see the handout “Verbal adjectives in -τέος / -τέον”.</li><li>Grammars classify it differently: Goodwin lists it among the causal and instrumental datives (§ 188), while explaining it by the agent's interest in the result; Yanzina and the Начальный курс treat it as a separate function (<i>dativus auctoris</i>).</li></ul>",
+    "ru": "<ul><li><b><span lang=\"grc\">ὑπό</span> + родительный</b> — обычный способ указать деятеля при всех временах страдательного залога, и он <b>тоже</b> встречается при перфекте. Как тенденция (Smyth §§ 1492–1493): дательный предпочитается, когда подлежащее — вещь или конструкция безличная (<span lang=\"grc\">ταῦτα πέπρακταί μοι</span>), а <span lang=\"grc\">ὑπό</span> + род. — когда подлежащее — лицо (или город, страна), при непереходных глаголах и для выделения: <span lang=\"grc\">ἐμοὶ δὲ τοῦτο προστέτακται ὑπὸ τοῦ θεοῦ</span> «мне это поручено богом». Это не строгое правило (ср. пример 3, <span lang=\"grc\">Ἀχιλλεὺς Ὁμήρῳ πεποίηται</span>).</li><li>Если при страдательном перфекте есть <b>и</b> дательный, <b>и</b> <span lang=\"grc\">ὑπό</span> + родительный, то деятель — это <span lang=\"grc\">ὑπό</span> + родительный, а дательный выполняет другую роль, обычно косвенного дополнения: <span lang=\"grc\">δεδομέναι ὑπὸ Σεύθου Μηδοσάδῃ</span> «отданы Севфом Медосаду».</li><li><b>Дательный орудийный</b> называет <i>предмет</i> (средство, орудие): <span lang=\"grc\">ᾠκοδομημένον πλίνθοις</span> «построенный из кирпичей», <span lang=\"grc\">γέφυρα ἐζευγμένη πλοίοις</span> «мост, наведённый на лодках». Дательный действующего лица называет <i>лицо</i>. См. пособие «Дательный орудийный».</li><li>При безличном <span lang=\"grc\">-τέον</span> деятель может стоять и в <b>винительном</b>, как при <span lang=\"grc\">δεῖ</span>. Об отглагольном прилагательном см. пособие «Отглагольные прилагательные на -τέος / -τέον».</li><li>Грамматики классифицируют его по-разному: Гудвин помещает его среди дательных причины и орудия (§ 188), объясняя заинтересованностью деятеля в результате, а Янзина и «Начальный курс» выделяют его как особую функцию (<i>dativus auctoris</i>).</li></ul>",
+    "ka": "<ul><li><b><span lang=\"grc\">ὑπό</span> + ნათესაობითი</b> მოქმედი პირის ჩვეულებრივი გამოხატვაა ვნებითი გვარის ყველა დროსთან და პერფექტთანაც <b>გვხვდება</b>. ტენდენციის სახით (Smyth §§ 1492–1493): მიცემითს ანიჭებენ უპირატესობას, როცა ქვემდებარე საგანია ან კონსტრუქცია უპიროა (<span lang=\"grc\">ταῦτα πέπρακταί μοι</span>), <span lang=\"grc\">ὑπό</span> + ნათ.-ს კი — როცა ქვემდებარე პირია (ან ქალაქი, ქვეყანა), გარდაუვალ ზმნებთან და ხაზგასასმელად: <span lang=\"grc\">ἐμοὶ δὲ τοῦτο προστέτακται ὑπὸ τοῦ θεοῦ</span> „ეს ღმერთმა დამავალა“. ეს მკაცრი წესი არ არის (შდრ. მე-3 მაგალითი, <span lang=\"grc\">Ἀχιλλεὺς Ὁμήρῳ πεποίηται</span>).</li><li>თუ ვნებით პერფექტთან <b>ერთდროულად</b> არის მიცემითიც და <span lang=\"grc\">ὑπό</span> + ნათესაობითიც, მოქმედი პირი <span lang=\"grc\">ὑπό</span>-იანი ფრაზაა, მიცემითი კი სხვა ფუნქციას ასრულებს, ჩვეულებრივ ირიბი დამატებისას: <span lang=\"grc\">δεδομέναι ὑπὸ Σεύθου Μηδοσάδῃ</span> „სევთესის მიერ მედოსადესისთვის გადაცემული“.</li><li><b>იარაღის მიცემითი</b> ასახელებს <i>საგანს</i> (საშუალებას, იარაღს): <span lang=\"grc\">ᾠκοδομημένον πλίνθοις</span> „აგურით ნაშენი“, <span lang=\"grc\">γέφυρα ἐζευγμένη πλοίοις</span> „ნავებზე გადებული ხიდი“. მოქმედი პირის მიცემითი კი <i>პირს</i> ასახელებს. იხ. „იარაღის მიცემითი“.</li><li>უპირო <span lang=\"grc\">-τέον</span>-თან მოქმედი პირი შეიძლება <b>ბრალდებითშიც</b> იდგეს, როგორც <span lang=\"grc\">δεῖ</span>-სთან. თვით ზმნურ ზედსართავზე იხ. „ზმნური ზედსართავები -τέος / -τέον-ზე“.</li><li>გრამატიკები მას განსხვავებულად აჯგუფებენ: გუდვინი მიზეზისა და იარაღის მიცემითებს შორის ათავსებს (§ 188) და მოქმედი პირის შედეგით დაინტერესებით ხსნის, იანზინა და „Начальный курс“ კი ცალკე ფუნქციად გამოყოფენ (<i>dativus auctoris</i>).</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "Pitfalls",
+    "ru": "Типичные ошибки",
+    "ka": "ტიპური შეცდომები"
+   },
+   "html": {
+    "en": "<ul><li>Not every dative next to a perfect passive is the agent. It may be the <b>indirect object</b> (<span lang=\"grc\">τοῖς ἱππεῦσιν εἴρητο … διώκειν</span> 'the cavalry had been told to pursue'), the <b>object</b> required by the verb (<span lang=\"grc\">τῷ νόμῳ πειστέον</span> 'one must obey the law'; <span lang=\"grc\">ἠναντίωταί μοι</span> 'it has opposed me'), a dative of <b>interest or disadvantage</b>, or the dative after <span lang=\"grc\">δοκεῖ</span>: in <span lang=\"grc\">ἅ μοι ἐδόκει πεπραγματεῦσθαι αὐτοῖς</span> <span lang=\"grc\">μοι</span> means 'seemed <i>to me</i>', and only <span lang=\"grc\">αὐτοῖς</span> is the agent.</li><li>Not every perfect in <span lang=\"grc\">-ται</span> is passive: many are <b>middle</b> with active sense and take an accusative object: <span lang=\"grc\">ἥν με γέγραπται</span> 'which he has brought against me' (Pl. Tht. 210d). Perfects of deponents (<span lang=\"grc\">εἴργασται, πεπραγματεῦσθαι</span>) can be active ('he has done') or, as in examples 5 and 7, passive.</li><li>Do not translate 'for me' where the agent is meant — though the two meanings overlap, and with tenses other than the perfect one may sometimes hesitate between 'by you' and 'for you' (e.g. <span lang=\"grc\">ηὔξω ἂν … σοι καταπραχθῆναι</span>, Xen. Anab. 7.7.27, where the context — the army, not Seuthes, did the work — favours 'accomplished <i>for</i> you').</li><li>The impersonal <span lang=\"grc\">-τέον</span> keeps the case of its verb: in <span lang=\"grc\">ἀρετῆς σοι μεταδοτέον τοῖς πολίταις</span> <span lang=\"grc\">σοι</span> is the agent, <span lang=\"grc\">τοῖς πολίταις</span> the indirect object of <span lang=\"grc\">μεταδίδωμι</span>.</li></ul>",
+    "ru": "<ul><li>Не всякий дательный при страдательном перфекте — деятель. Это может быть <b>косвенное дополнение</b> (<span lang=\"grc\">τοῖς ἱππεῦσιν εἴρητο … διώκειν</span> «всадникам было приказано преследовать»), <b>дополнение</b>, которого требует глагол (<span lang=\"grc\">τῷ νόμῳ πειστέον</span> «надо повиноваться закону»; <span lang=\"grc\">ἠναντίωταί μοι</span> «оно воспротивилось мне»), дательный <b>интереса или ущерба</b> или дательный при <span lang=\"grc\">δοκεῖ</span>: в <span lang=\"grc\">ἅ μοι ἐδόκει πεπραγματεῦσθαι αὐτοῖς</span> <span lang=\"grc\">μοι</span> значит «казалось <i>мне</i>», а деятель — только <span lang=\"grc\">αὐτοῖς</span>.</li><li>Не всякий перфект на <span lang=\"grc\">-ται</span> страдательный: многие — <b>медиальные</b> с активным значением и прямым дополнением: <span lang=\"grc\">ἥν με γέγραπται</span> «которую он подал на меня» (Pl. Tht. 210d). Перфекты отложительных глаголов (<span lang=\"grc\">εἴργασται, πεπραγματεῦσθαι</span>) могут быть активными («он сделал») или, как в примерах 5 и 7, страдательными.</li><li>Не переводите «для меня» там, где имеется в виду деятель, — хотя значения смыкаются, и при других временах, кроме перфекта, можно колебаться между «тобой» и «для тебя» (например, <span lang=\"grc\">ηὔξω ἂν … σοι καταπραχθῆναι</span>, Xen. Anab. 7.7.27, где контекст — дело сделало войско, а не Севф, — говорит в пользу «совершено <i>для</i> тебя»).</li><li>Безличное <span lang=\"grc\">-τέον</span> сохраняет управление глагола: в <span lang=\"grc\">ἀρετῆς σοι μεταδοτέον τοῖς πολίταις</span> <span lang=\"grc\">σοι</span> — деятель, <span lang=\"grc\">τοῖς πολίταις</span> — косвенное дополнение при <span lang=\"grc\">μεταδίδωμι</span>.</li></ul>",
+    "ka": "<ul><li>ვნებით პერფექტთან მდგარი ყოველი მიცემითი მოქმედი პირი არ არის. ის შეიძლება იყოს <b>ირიბი დამატება</b> (<span lang=\"grc\">τοῖς ἱππεῦσιν εἴρητο … διώκειν</span> „მხედრებს ებრძანათ დევნა“), ზმნის მიერ მოთხოვნილი <b>დამატება</b> (<span lang=\"grc\">τῷ νόμῳ πειστέον</span> „კანონს უნდა დავემორჩილოთ“; <span lang=\"grc\">ἠναντίωταί μοι</span> „წინ აღმიდგა“), <b>ინტერესის ან ზიანის</b> მიცემითი ან <span lang=\"grc\">δοκεῖ</span>-სთან მდგარი მიცემითი: <span lang=\"grc\">ἅ μοι ἐδόκει πεπραγματεῦσθαι αὐτοῖς</span>-ში <span lang=\"grc\">μοι</span> ნიშნავს „<i>მე</i> მეჩვენებოდა“, მოქმედი პირი კი მხოლოდ <span lang=\"grc\">αὐτοῖς</span>-ია.</li><li><span lang=\"grc\">-ται</span>-ზე დაბოლოებული ყოველი პერფექტი ვნებითი არ არის: ბევრი <b>საშუალი გვარისაა</b> მოქმედებითი მნიშვნელობით და პირდაპირ დამატებას იღებს: <span lang=\"grc\">ἥν με γέγραπται</span> „რომელიც მან ჩემ წინააღმდეგ შეიტანა“ (Pl. Tht. 210d). დეპონენტური ზმნების პერფექტი (<span lang=\"grc\">εἴργασται, πεπραγματεῦσθαι</span>) შეიძლება მოქმედებითი იყოს („გააკეთა“) ან, როგორც მე-5 და მე-7 მაგალითებში, ვნებითი.</li><li>ნუ თარგმნით „ჩემთვის“, როცა მოქმედი პირია ნაგულისხმევი — თუმცა მნიშვნელობები ერთმანეთს ეხება, და პერფექტის გარდა სხვა დროებთან ზოგჯერ ძნელია არჩევა „შენ მიერ“-სა და „შენთვის“-ს შორის (მაგ. <span lang=\"grc\">ηὔξω ἂν … σοι καταπραχθῆναι</span>, Xen. Anab. 7.7.27, სადაც კონტექსტი — საქმე ჯარმა გააკეთა და არა სევთესმა — „<i>შენთვის</i> აღსრულებულის“ სასარგებლოდ მეტყველებს).</li><li>უპირო <span lang=\"grc\">-τέον</span> ზმნის მართვას ინარჩუნებს: <span lang=\"grc\">ἀρετῆς σοι μεταδοτέον τοῖς πολίταις</span>-ში <span lang=\"grc\">σοι</span> მოქმედი პირია, <span lang=\"grc\">τοῖς πολίταις</span> კი <span lang=\"grc\">μεταδίδωμι</span>-ის ირიბი დამატება.</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "See also",
+    "ru": "См. также",
+    "ka": "იხ. აგრეთვე"
+   },
+   "html": {
+    "en": "<ul><li>Goodwin, <i>Greek Grammar</i> (1879), § 188, 3 (dative of agent with the perfect and pluperfect passive) and 4 (with the verbal in <span lang=\"grc\">-τέος</span>); § 197, 1 (<span lang=\"grc\">ὑπό</span> + genitive as the regular agent) and 2; § 281 (personal and impersonal verbal); § 184, 3 (dative of interest); § 191, VI, 7 (<span lang=\"grc\">ὑπό</span>).</li><li>Э. В. Янзина, <i>Учебник древнегреческого языка</i>: урок 6, § 3, с. 80 (genitivus auctoris, прим. 18); урок 26, § 6, с. 196 (dativus auctoris); урок 27, § 2, с. 204 (отглагольные прилагательные).</li><li><i>Древнегреческий язык. Начальный курс</i> III, с. 62 (dativus auctoris); с. 67 (passivum: genetivus и dativus auctoris); с. 81 (<span lang=\"grc\">ὑπό</span> + gen.).</li><li>Smyth, <i>Greek Grammar</i> §§ 1488–1493 (dative of agent; § 1490 other tenses; §§ 1492–1493 dative vs <span lang=\"grc\">ὑπό</span> + gen.).</li><li>Kühner–Gerth I, § 378, 11 h, p. 128 (dative of the agent: regularly with verbal adjectives, often with the perfect, more rarely with other tenses).</li><li><i>Cambridge Grammar of Classical Greek</i> (2019) 30.50; 35.14; 37.2–37.3.</li></ul>",
+    "ru": "<ul><li>Goodwin, <i>Greek Grammar</i> (1879), § 188, 3 (дательный деятеля при перфекте и плюсквамперфекте страд.) и 4 (при отглагольном на <span lang=\"grc\">-τέος</span>); § 197, 1 (<span lang=\"grc\">ὑπό</span> + род. как обычное обозначение деятеля) и 2; § 281 (личная и безличная конструкция); § 184, 3 (дательный интереса); § 191, VI, 7 (<span lang=\"grc\">ὑπό</span>).</li><li>Э. В. Янзина, <i>Учебник древнегреческого языка</i>: урок 6, § 3, с. 80 (genitivus auctoris, прим. 18); урок 26, § 6, с. 196 (dativus auctoris); урок 27, § 2, с. 204 (отглагольные прилагательные).</li><li><i>Древнегреческий язык. Начальный курс</i> III, с. 62 (dativus auctoris); с. 67 (passivum: genetivus и dativus auctoris); с. 81 (<span lang=\"grc\">ὑπό</span> + gen.).</li><li>Smyth, <i>Greek Grammar</i> §§ 1488–1493 (дательный деятеля; § 1490 — при других временах; §§ 1492–1493 — дательный или <span lang=\"grc\">ὑπό</span> + род.).</li><li>Kühner–Gerth I, § 378, 11 h, S. 128 (дательный деятеля: регулярно при отглагольных прилагательных, часто при перфекте, реже при других временах).</li><li><i>Cambridge Grammar of Classical Greek</i> (2019) 30.50; 35.14; 37.2–37.3.</li></ul>",
+    "ka": "<ul><li>Goodwin, <i>Greek Grammar</i> (1879), § 188, 3 (მოქმედი პირის მიცემითი ვნებ. გვ. პერფექტთან და პლუსკვამპერფექტთან) და 4 (<span lang=\"grc\">-τέος</span>-ზე ზმნურ ზედსართავთან); § 197, 1 (<span lang=\"grc\">ὑπό</span> + ნათ. — მოქმედი პირის ჩვეულებრივი გამოხატვა) და 2; § 281 (პირიანი და უპირო კონსტრუქცია); § 184, 3 (ინტერესის მიცემითი); § 191, VI, 7 (<span lang=\"grc\">ὑπό</span>).</li><li>Э. В. Янзина, <i>Учебник древнегреческого языка</i>: урок 6, § 3, с. 80 (genitivus auctoris, შენ. 18); урок 26, § 6, с. 196 (dativus auctoris); урок 27, § 2, с. 204 (ზმნური ზედსართავები).</li><li><i>Древнегреческий язык. Начальный курс</i> III, с. 62 (dativus auctoris); с. 67 (passivum: genetivus და dativus auctoris); с. 81 (<span lang=\"grc\">ὑπό</span> + gen.).</li><li>Smyth, <i>Greek Grammar</i> §§ 1488–1493 (მოქმედი პირის მიცემითი; § 1490 — სხვა დროებთან; §§ 1492–1493 — მიცემითი თუ <span lang=\"grc\">ὑπό</span> + ნათ.).</li><li>Kühner–Gerth I, § 378, 11 h, S. 128 (მოქმედი პირის მიცემითი: რეგულარულად ზმნურ ზედსართავებთან, ხშირად პერფექტთან, უფრო იშვიათად სხვა დროებთან).</li><li><i>Cambridge Grammar of Classical Greek</i> (2019) 30.50; 35.14; 37.2–37.3.</li></ul>"
+   }
+  }
+ ],
+ "examples": [
+  {
+   "g": "κἂν τοῦτ’, ἔφη, νικῶμεν, [πάνθ’ ἡμῖν πεποίηται].",
+   "ref": "Xen. Anab. 1.8.12",
+   "anchor": "anabasis-1-8",
+   "rel": {
+    "en": "perfect passive",
+    "ru": "перфект страд. залога",
+    "ka": "ვნებ. გვ. პერფექტი"
+   },
+   "parts": [
+    [
+     "πεποίηται",
+     {
+      "en": "perf. pass. 3 sg. of ποιέω 'do, make': 'has been done' (neuter pl. subject with sg. verb)",
+      "ru": "перф. страд. 3 л. ед. ч. от ποιέω «делать»: «сделано» (подлежащее — ср. р. мн. ч. при глаголе в ед. ч.)",
+      "ka": "ποιέω „კეთება“, პერფ. ვნებ. გვ. 3 პ. მხ.: „გაკეთებულია“ (საშ. სქ. მრ. ქვემდებარე მხ. რიცხვის ზმნით)"
+     },
+     "pred"
+    ],
+    [
+     "ἡμῖν",
+     {
+      "en": "dat. pl. of ἐγώ — dative of agent: 'by us' → 'we have done'",
+      "ru": "дат. мн. от ἐγώ — дательный деятеля: «нами» → «мы сделали»",
+      "ka": "ἐγώ, მიც. მრ. — მოქმედი პირის მიცემითი: „ჩვენ მიერ“ → „გაკეთებული გვაქვს“"
+     },
+     "iobj"
+    ],
+    [
+     "πάνθ’",
+     {
+      "en": "= πάντα, nom. pl. n. 'everything' — grammatical subject",
+      "ru": "= πάντα, им. мн. ср. «всё» — грамматическое подлежащее",
+      "ka": "= πάντα, სახ. მრ. საშ. სქ. „ყველაფერი“ — გრამატიკული ქვემდებარე"
+     },
+     "subj"
+    ]
+   ],
+   "lit": {
+    "en": "'everything has been done by us'",
+    "ru": "«всё нами сделано»",
+    "ka": "„ყველაფერი ჩვენ მიერ გაკეთებულია“"
+   },
+   "tr": {
+    "en": "'If we win here,' he said, 'we have achieved everything.'",
+    "ru": "«Если здесь победим, — сказал он, — у нас всё сделано».",
+    "ka": "„თუ აქ გავიმარჯვებთ, — თქვა მან, — ყველაფერი გაკეთებული გვექნება.“"
+   },
+   "r": [
+    "conj",
+    "obj",
+    "pred",
+    "pred",
+    "subj",
+    "iobj",
+    "pred"
+   ]
+  },
+  {
+   "g": "οὐ γάρ πω [διαπέπρακται ἡμῖν ἃ βουλόμεθα], ἀλλ’ αὐτὰ πάντα νῦν ἀκμάζει ἐπιμελείας δεόμενα.",
+   "ref": "Xen. Cyr. 4.2.40",
+   "anchor": "cyropaedia-4-2",
+   "rel": {
+    "en": "perfect passive",
+    "ru": "перфект страд. залога",
+    "ka": "ვნებ. გვ. პერფექტი"
+   },
+   "parts": [
+    [
+     "διαπέπρακται",
+     {
+      "en": "perf. pass. 3 sg. of διαπράττω 'accomplish': 'has been accomplished'",
+      "ru": "перф. страд. 3 л. ед. ч. от διαπράττω «довести до конца»: «доведено до конца»",
+      "ka": "διαπράττω „ბოლომდე მიყვანა“, პერფ. ვნებ. გვ. 3 პ. მხ.: „შესრულებულია“"
+     },
+     "pred"
+    ],
+    [
+     "ἡμῖν",
+     {
+      "en": "dat. pl. — dative of agent: 'by us'",
+      "ru": "дат. мн. — дательный деятеля: «нами»",
+      "ka": "მიც. მრ. — მოქმედი პირის მიცემითი: „ჩვენ მიერ“"
+     },
+     "iobj"
+    ],
+    [
+     "ἃ βουλόμεθα",
+     {
+      "en": "relative clause 'what we want' — as a whole the subject of διαπέπρακται; inside it ἅ (acc. pl. n.) is the object of βουλόμεθα",
+      "ru": "относительное придаточное «то, чего мы хотим» — в целом подлежащее при διαπέπρακται; внутри него ἅ (вин. мн. ср.) — дополнение при βουλόμεθα",
+      "ka": "მიმართებითი დამოკიდებული „ის, რაც გვსურს“ — მთლიანად διαπέπρακται-ს ქვემდებარეა; მის შიგნით ἅ (ბრალდ. მრ. საშ. სქ.) βουλόμεθα-ს დამატებაა"
+     },
+     "obj"
+    ]
+   ],
+   "lit": {
+    "en": "'not yet has been accomplished by us what we want'",
+    "ru": "«ещё не доведено нами до конца то, чего мы хотим»",
+    "ka": "„ჯერ არ არის ჩვენ მიერ შესრულებული ის, რაც გვსურს“"
+   },
+   "tr": {
+    "en": "For we have not yet achieved what we want; on the contrary, everything is now at its most critical point and needs attention.",
+    "ru": "Ведь мы ещё не добились того, чего хотим: напротив, сейчас всё в самом разгаре и требует заботы.",
+    "ka": "ჯერ ხომ არ მიგვიღწევია ის, რაც გვსურს; პირიქით, ახლა ყველაფერი გადამწყვეტ ეტაპზეა და ზრუნვას მოითხოვს."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "adv",
+    "pred",
+    "iobj",
+    "obj",
+    "pred",
+    "conj",
+    "subj",
+    "attr",
+    "adv",
+    "pred",
+    "iobj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ἀλλὰ μήν, ὦ Νικήρατε, καὶ [Ἀχιλλεὺς Ὁμήρῳ πεποίηται] οὐχ ὡς παιδικοῖς Πατρόκλῳ ἀλλ’ ὡς ἑταίρῳ ἀποθανόντι ἐκπρεπέστατα τιμωρῆσαι.",
+   "ref": "Xen. Symp. 8.31",
+   "anchor": "symposium-8",
+   "rel": {
+    "en": "perfect passive, noun as agent",
+    "ru": "перфект страд., деятель — существительное",
+    "ka": "ვნებ. გვ. პერფექტი, მოქმედი პირი — არსებითი სახელი"
+   },
+   "parts": [
+    [
+     "πεποίηται",
+     {
+      "en": "perf. pass. 3 sg. of ποιέω, here 'has been represented (as doing)', with the infinitive τιμωρῆσαι",
+      "ru": "перф. страд. 3 л. ед. ч. от ποιέω, здесь «изображён (делающим)», с инфинитивом τιμωρῆσαι",
+      "ka": "ποιέω, პერფ. ვნებ. გვ. 3 პ. მხ., აქ „გამოხატულია (როგორც მოქმედი)“, ინფინიტივით τιμωρῆσαι"
+     },
+     "pred"
+    ],
+    [
+     "Ὁμήρῳ",
+     {
+      "en": "dat. sg. m. 'by Homer' — dative of agent (a noun, not a pronoun)",
+      "ru": "дат. ед. м. «Гомером» — дательный деятеля (существительное, не местоимение)",
+      "ka": "მიც. მხ. მამრ. „ჰომეროსის მიერ“ — მოქმედი პირის მიცემითი (არსებითი სახელი და არა ნაცვალსახელი)"
+     },
+     "iobj"
+    ],
+    [
+     "Ἀχιλλεὺς",
+     {
+      "en": "nom. sg. m. — grammatical subject",
+      "ru": "им. ед. м. — грамматическое подлежащее",
+      "ka": "სახ. მხ. მამრ. — გრამატიკული ქვემდებარე"
+     },
+     "subj"
+    ]
+   ],
+   "lit": {
+    "en": "'Achilles has been made by Homer to avenge …'",
+    "ru": "«Ахилл Гомером сделан мстящим …»",
+    "ka": "„აქილევსი ჰომეროსის მიერ გამოხატულია, როგორც შურისმაძიებელი …“"
+   },
+   "tr": {
+    "en": "And indeed, Niceratus, Homer has portrayed Achilles as avenging Patroclus most splendidly, not as his beloved but as a comrade who had died.",
+    "ru": "Да ведь и Ахилла, Никерат, Гомер изобразил так, что тот блистательно мстит за Патрокла не как за возлюбленного, а как за погибшего товарища.",
+    "ka": "მაგრამ, ნიკერატე, ჰომეროსს ხომ აქილევსი ისე ჰყავს გამოხატული, რომ ის პატროკლესთვის ყველაზე ბრწყინვალედ იძიებს შურს არა როგორც სატრფოსთვის, არამედ როგორც დაღუპული მეგობრისთვის."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "conj",
+    "-",
+    "conj",
+    "subj",
+    "iobj",
+    "pred",
+    "conj",
+    "conj",
+    "attr",
+    "iobj",
+    "conj",
+    "conj",
+    "attr",
+    "attr",
+    "adv",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ὅπερ γὰρ ἥδιστόν ἐστιν, ᾔδειν [ὁσίως μοι καὶ δικαίως ἅπαντα τὸν βίον βεβιωμένον]·",
+   "ref": "Xen. Apol. 5",
+   "anchor": "xapology-1",
+   "rel": {
+    "en": "perfect passive participle",
+    "ru": "причастие перфекта страд.",
+    "ka": "ვნებ. გვ. პერფექტის მიმღეობა"
+   },
+   "parts": [
+    [
+     "βεβιωμένον",
+     {
+      "en": "perf. pass. participle, acc. sg. m., of βιόω 'live', agreeing with τὸν βίον; supplementary participle after ᾔδειν 'I knew'",
+      "ru": "причастие перф. страд., вин. ед. м., от βιόω «жить», согласовано с τὸν βίον; дополнительное причастие при ᾔδειν «я знал»",
+      "ka": "βιόω „ცხოვრება“, ვნებ. გვ. პერფ. მიმღეობა, ბრალდ. მხ. მამრ., ეთანხმება τὸν βίον-ს; დამატებითი მიმღეობა ᾔδειν-თან „ვიცოდი“"
+     },
+     "ipred"
+    ],
+    [
+     "μοι",
+     {
+      "en": "dat. sg. — dative of agent: 'lived by me'",
+      "ru": "дат. ед. — дательный деятеля: «прожита мною»",
+      "ka": "მიც. მხ. — მოქმედი პირის მიცემითი: „ჩემ მიერ განვლილი“"
+     },
+     "iobj"
+    ],
+    [
+     "ἅπαντα τὸν βίον",
+     {
+      "en": "acc. sg. m. 'my whole life' — the passive of the cognate object (βίον βιοῦν 'live a life')",
+      "ru": "вин. ед. м. «всю жизнь» — пассив от внутреннего дополнения (βίον βιοῦν «прожить жизнь»)",
+      "ka": "ბრალდ. მხ. მამრ. „მთელი ცხოვრება“ — შინაგანი დამატების (βίον βιοῦν „ცხოვრების გავლა“) ვნებითი"
+     },
+     "isubj"
+    ]
+   ],
+   "lit": {
+    "en": "'I knew the whole life piously and justly lived by me'",
+    "ru": "«я знал всю жизнь благочестиво и справедливо прожитой мною»",
+    "ka": "„ვიცოდი მთელი ცხოვრება ჩემ მიერ ღვთისმოსავად და სამართლიანად განვლილად“"
+   },
+   "tr": {
+    "en": "For I knew — and this is the sweetest thing — that I had lived my whole life piously and justly.",
+    "ru": "Ведь я знал — а это самое отрадное, — что всю жизнь прожил благочестиво и справедливо.",
+    "ka": "ვიცოდი — და ეს ყველაზე სასიამოვნოა, — რომ მთელი ცხოვრება ღვთისმოსავად და სამართლიანად მქონდა განვლილი."
+   },
+   "r": [
+    "subj",
+    "conj",
+    "pnom",
+    "pred",
+    "pred",
+    "adv",
+    "iobj",
+    "conj",
+    "adv",
+    "attr",
+    "art",
+    "isubj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ἀναλαμβάνων οὖν αὐτῶν τὰ ποιήματα ἅ μοι [ἐδόκει] μάλιστα [πεπραγματεῦσθαι αὐτοῖς], διηρώτων ἂν αὐτοὺς τί λέγοιεν …",
+   "ref": "Pl. Apol. 22b",
+   "anchor": "apology-22",
+   "rel": {
+    "en": "perfect passive infinitive (deponent verb)",
+    "ru": "инфинитив перфекта страд. (отложительный глагол)",
+    "ka": "ვნებ. გვ. პერფექტის ინფინიტივი (დეპონენტური ზმნა)"
+   },
+   "parts": [
+    [
+     "ἐδόκει",
+     {
+      "en": "impf. of δοκέω 'seemed' — governs the infinitive; its dative μοι means 'to me' (the one who judges), not the agent",
+      "ru": "имперф. от δοκέω «казалось» — управляет инфинитивом; его дательный μοι значит «мне» (тот, кто судит), а не деятель",
+      "ka": "δοκέω, იმპერფ. „ეჩვენებოდა“ — მართავს ინფინიტივს; მასთან მდგარი μοι ნიშნავს „მე“ (ვინც აფასებს) და არა მოქმედ პირს"
+     },
+     "pred"
+    ],
+    [
+     "πεπραγματεῦσθαι",
+     {
+      "en": "perf. inf. of the deponent πραγματεύομαι 'work at', here passive: 'to have been worked out'",
+      "ru": "перф. инф. отложительного πραγματεύομαι «трудиться над», здесь страдательно: «быть отделанным»",
+      "ka": "დეპონენტური πραγματεύομαι „რაიმეზე მუშაობა“, პერფ. ინფ., აქ ვნებითი მნიშვნელობით: „დამუშავებული ყოფნა“"
+     },
+     "ipred"
+    ],
+    [
+     "αὐτοῖς",
+     {
+      "en": "dat. pl. m. — dative of agent: 'by them' (the poets)",
+      "ru": "дат. мн. м. — дательный деятеля: «ими» (поэтами)",
+      "ka": "მიც. მრ. მამრ. — მოქმედი პირის მიცემითი: „მათ მიერ“ (პოეტების)"
+     },
+     "iobj"
+    ],
+    [
+     "ἅ",
+     {
+      "en": "relative pron., nom. pl. n. ('which', the poems) — subject of ἐδόκει (personal construction δοκεῖ + infinitive, 'which seemed to have been…'; neuter plural with a singular verb)",
+      "ru": "относит. мест., им. мн. ср. («которые», стихи) — подлежащее при ἐδόκει (личная конструкция δοκεῖ + инфинитив: «которые казались …»; ср. р. мн. ч. при глаголе в ед. ч.)",
+      "ka": "მიმართ. ნაცვ., სახ. მრ. საშ. სქ. („რომლებიც“, ლექსები) — ἐδόκει-ს ქვემდებარე (δοκεῖ-ს პირიანი კონსტრუქცია ინფინიტივით: „რომლებიც ჩანდა, რომ …“; საშ. სქ. მრ. რიცხვი ზმნის მხ. რიცხვით)"
+     },
+     "subj"
+    ]
+   ],
+   "lit": {
+    "en": "'which seemed to me to have been most worked out by them'",
+    "ru": "«которые казались мне наиболее отделанными ими»",
+    "ka": "„რომლებიც მეჩვენებოდა, რომ მათ მიერ ყველაზე მეტად იყო დამუშავებული“"
+   },
+   "tr": {
+    "en": "So I would take up those of their poems which seemed to me to have been most carefully worked out by them and ask them what they meant …",
+    "ru": "Итак, беря те их стихи, которые, как мне казалось, были ими отделаны тщательнее всего, я расспрашивал их, что они хотели сказать …",
+    "ka": "ავიღებდი ხოლმე მათ ლექსებს, რომლებიც, როგორც მეჩვენებოდა, ყველაზე გულმოდგინედ ჰქონდათ დამუშავებული, და ვეკითხებოდი, რას გულისხმობდნენ …"
+   },
+   "r": [
+    "ipred",
+    "conj",
+    "attr",
+    "art",
+    "obj",
+    "subj",
+    "iobj",
+    "pred",
+    "adv",
+    "ipred",
+    "iobj",
+    "pred",
+    "conj",
+    "obj",
+    "obj",
+    "pred"
+   ]
+  },
+  {
+   "g": "καὶ [ταῦτά σοι ὀρθότατα εἴρηται].",
+   "ref": "Pl. Phdr. 275e",
+   "anchor": null,
+   "rel": {
+    "en": "perfect passive",
+    "ru": "перфект страд. залога",
+    "ka": "ვნებ. გვ. პერფექტი"
+   },
+   "parts": [
+    [
+     "εἴρηται",
+     {
+      "en": "perf. pass. 3 sg. of λέγω (stem ἐρ-/ῥη-): 'has been said'",
+      "ru": "перф. страд. 3 л. ед. ч. от λέγω (основа ἐρ-/ῥη-): «сказано»",
+      "ka": "λέγω (ფუძე ἐρ-/ῥη-), პერფ. ვნებ. გვ. 3 პ. მხ.: „ნათქვამია“"
+     },
+     "pred"
+    ],
+    [
+     "σοι",
+     {
+      "en": "dat. sg. — dative of agent: 'by you'",
+      "ru": "дат. ед. — дательный деятеля: «тобой»",
+      "ka": "მიც. მხ. — მოქმედი პირის მიცემითი: „შენ მიერ“"
+     },
+     "iobj"
+    ],
+    [
+     "ταῦτά",
+     {
+      "en": "nom. pl. n. 'these things' — grammatical subject",
+      "ru": "им. мн. ср. «это» — грамматическое подлежащее",
+      "ka": "სახ. მრ. საშ. სქ. „ეს“ — გრამატიკული ქვემდებარე"
+     },
+     "subj"
+    ]
+   ],
+   "lit": {
+    "en": "'and these things have been said by you most correctly'",
+    "ru": "«и это тобой сказано вернее всего»",
+    "ka": "„და ეს შენ მიერ ყველაზე სწორად არის ნათქვამი“"
+   },
+   "tr": {
+    "en": "This too you have put quite rightly.",
+    "ru": "И это ты сказал совершенно верно.",
+    "ka": "ესეც სავსებით სწორად გაქვს ნათქვამი."
+   },
+   "r": [
+    "conj",
+    "subj",
+    "iobj",
+    "adv",
+    "pred"
+   ]
+  },
+  {
+   "g": "[κακὸν ἄρα μοι εἴργασται], ὡς ἔοικεν, ὦ Πρωταγόρα, καὶ εἰμί τις γελοῖος ἰατρός·",
+   "ref": "Pl. Prt. 340d",
+   "anchor": null,
+   "rel": {
+    "en": "perfect passive (deponent verb)",
+    "ru": "перфект страд. (отложительный глагол)",
+    "ka": "ვნებ. გვ. პერფექტი (დეპონენტური ზმნა)"
+   },
+   "parts": [
+    [
+     "εἴργασται",
+     {
+      "en": "perf. of the deponent ἐργάζομαι 'work, do', here passive: 'has been done'",
+      "ru": "перф. отложительного ἐργάζομαι «работать, делать», здесь страдательно: «сделано»",
+      "ka": "დეპონენტური ἐργάζομαι „მუშაობა, კეთება“, პერფ., აქ ვნებითი: „გაკეთებულია“"
+     },
+     "pred"
+    ],
+    [
+     "μοι",
+     {
+      "en": "dat. sg. — dative of agent: 'by me'",
+      "ru": "дат. ед. — дательный деятеля: «мною»",
+      "ka": "მიც. მხ. — მოქმედი პირის მიცემითი: „ჩემ მიერ“"
+     },
+     "iobj"
+    ],
+    [
+     "κακὸν",
+     {
+      "en": "nom. sg. n. (not acc.: it is the subject of the passive εἴργασται) 'harm' — grammatical subject",
+      "ru": "им. ед. ср. (не вин.: это подлежащее при страдательном εἴργασται) «зло, вред» — грамматическое подлежащее",
+      "ka": "სახ. მხ. საშ. სქ. „ზიანი“ — გრამატიკული ქვემდებარე"
+     },
+     "subj"
+    ]
+   ],
+   "lit": {
+    "en": "'harm, then, has been done by me'",
+    "ru": "«значит, мною сделано зло»",
+    "ka": "„მაშასადამე, ჩემ მიერ ზიანია მიყენებული“"
+   },
+   "tr": {
+    "en": "So I have done harm, it seems, Protagoras, and I am a ridiculous sort of doctor:",
+    "ru": "Выходит, Протагор, я натворил беды и оказался каким-то смешным врачом:",
+    "ka": "როგორც ჩანს, პროტაგორა, ზიანი მიმიყენებია და რაღაც სასაცილო ექიმი გამოვდივარ:"
+   },
+   "r": [
+    "subj",
+    "conj",
+    "iobj",
+    "pred",
+    "conj",
+    "pred",
+    "conj",
+    "-",
+    "conj",
+    "pred",
+    "attr",
+    "attr",
+    "pnom"
+   ]
+  },
+  {
+   "g": "περὶ μὲν οὖν τούτων [τοσαῦτά μοι εἰρήσθω]·",
+   "ref": "Lys. 24.4",
+   "anchor": null,
+   "rel": {
+    "en": "perfect passive imperative",
+    "ru": "перфектный императив страд.",
+    "ka": "ვნებ. გვ. პერფექტის ბრძანებითი"
+   },
+   "parts": [
+    [
+     "εἰρήσθω",
+     {
+      "en": "perf. pass. imperative 3 sg. of λέγω: 'let it have been said' — a standard formula for closing a topic",
+      "ru": "перф. страд. императив 3 л. ед. ч. от λέγω: «пусть будет сказано» — обычная формула завершения темы",
+      "ka": "λέγω, პერფ. ვნებ. გვ. ბრძანებითი 3 პ. მხ.: „დაე, ნათქვამი იყოს“ — თემის დასრულების ჩვეული ფორმულა"
+     },
+     "pred"
+    ],
+    [
+     "μοι",
+     {
+      "en": "dat. sg. — dative of agent: 'by me'",
+      "ru": "дат. ед. — дательный деятеля: «мною»",
+      "ka": "მიც. მხ. — მოქმედი პირის მიცემითი: „ჩემ მიერ“"
+     },
+     "iobj"
+    ],
+    [
+     "τοσαῦτά",
+     {
+      "en": "nom. pl. n. 'so much' — grammatical subject",
+      "ru": "им. мн. ср. «столько» — грамматическое подлежащее",
+      "ka": "სახ. მრ. საშ. სქ. „ამდენი“ — გრამატიკული ქვემდებარე"
+     },
+     "subj"
+    ]
+   ],
+   "lit": {
+    "en": "'about these things let so much have been said by me'",
+    "ru": "«об этом пусть столько будет мною сказано»",
+    "ka": "„ამის შესახებ დაე, ამდენი იყოს ჩემ მიერ ნათქვამი“"
+   },
+   "tr": {
+    "en": "So much, then, from me on this point.",
+    "ru": "Итак, об этом я сказал достаточно.",
+    "ka": "ამის შესახებ, მაშ, ამდენი ვთქვი და კმარა."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "conj",
+    "adv",
+    "subj",
+    "iobj",
+    "pred"
+   ]
+  },
+  {
+   "g": "[ταῦτα πέπρακταί μοι].",
+   "ref": "Dem. 18.246",
+   "anchor": null,
+   "rel": {
+    "en": "perfect passive",
+    "ru": "перфект страд. залога",
+    "ka": "ვნებ. გვ. პერფექტი"
+   },
+   "parts": [
+    [
+     "πέπρακταί",
+     {
+      "en": "perf. pass. 3 sg. of πράττω: 'has been done' (accent from the following enclitic)",
+      "ru": "перф. страд. 3 л. ед. ч. от πράττω: «сделано» (второе ударение — от следующей энклитики)",
+      "ka": "πράττω, პერფ. ვნებ. გვ. 3 პ. მხ.: „გაკეთებულია“ (მეორე მახვილი მომდევნო ენკლიტიკის გამოა)"
+     },
+     "pred"
+    ],
+    [
+     "μοι",
+     {
+      "en": "dat. sg. — dative of agent: 'by me'",
+      "ru": "дат. ед. — дательный деятеля: «мною»",
+      "ka": "მიც. მხ. — მოქმედი პირის მიცემითი: „ჩემ მიერ“"
+     },
+     "iobj"
+    ],
+    [
+     "ταῦτα",
+     {
+      "en": "nom. pl. n. 'these things' (to foresee events and warn others) — grammatical subject",
+      "ru": "им. мн. ср. «это» (предвидеть события и предупреждать других) — грамматическое подлежащее",
+      "ka": "სახ. მრ. საშ. სქ. „ეს“ (მოვლენების წინასწარ დანახვა და სხვების გაფრთხილება) — გრამატიკული ქვემდებარე"
+     },
+     "subj"
+    ]
+   ],
+   "lit": {
+    "en": "'these things have been done by me'",
+    "ru": "«это сделано мною»",
+    "ka": "„ეს ჩემ მიერ არის გაკეთებული“"
+   },
+   "tr": {
+    "en": "This [to see events as they begin and to warn the others] I have done.",
+    "ru": "Это [видеть дела в самом начале и предупреждать других] мною сделано.",
+    "ka": "ეს [საქმეების დასაწყისშივე დანახვა და სხვების გაფრთხილება] მე გაკეთებული მაქვს."
+   },
+   "r": [
+    "subj",
+    "pred",
+    "iobj"
+   ]
+  },
+  {
+   "g": "… οἱ δὲ Κορίνθιοι, [ἐπειδὴ αὐτοῖς παρεσκεύαστο], ἔπλεον ἐπὶ τὴν Κέρκυραν ναυσὶ πεντήκοντα καὶ ἑκατόν.",
+   "ref": "Thuc. 1.46.1",
+   "anchor": null,
+   "rel": {
+    "en": "pluperfect passive, impersonal",
+    "ru": "плюсквамперфект страд., безлично",
+    "ka": "ვნებ. გვ. პლუსკვამპერფექტი, უპიროდ"
+   },
+   "parts": [
+    [
+     "ἐπειδὴ",
+     {
+      "en": "conj. 'when, after'",
+      "ru": "союз «когда, после того как»",
+      "ka": "კავშ. „როცა, მას შემდეგ რაც“"
+     },
+     "conj"
+    ],
+    [
+     "παρεσκεύαστο",
+     {
+      "en": "plpf. pass. 3 sg. of παρασκευάζω 'prepare', impersonal: 'preparation had been made'",
+      "ru": "плюсквамперф. страд. 3 л. ед. ч. от παρασκευάζω «готовить», безлично: «было приготовлено»",
+      "ka": "παρασκευάζω „მომზადება“, პლუსკვამპერფ. ვნებ. გვ. 3 პ. მხ., უპიროდ: „მომზადებული იყო“"
+     },
+     "pred"
+    ],
+    [
+     "αὐτοῖς",
+     {
+      "en": "dat. pl. m. — dative of agent: 'by them' (the Corinthians); cf. Goodwin's example ἐπειδὴ παρεσκεύαστο τοῖς Κορινθίοις",
+      "ru": "дат. мн. м. — дательный деятеля: «ими» (коринфянами); ср. пример Гудвина ἐπειδὴ παρεσκεύαστο τοῖς Κορινθίοις",
+      "ka": "მიც. მრ. მამრ. — მოქმედი პირის მიცემითი: „მათ მიერ“ (კორინთელების); შდრ. გუდვინის მაგალითი ἐπειδὴ παρεσκεύαστο τοῖς Κορινθίοις"
+     },
+     "iobj"
+    ]
+   ],
+   "lit": {
+    "en": "'when it had been prepared by them'",
+    "ru": "«когда ими было приготовлено»",
+    "ka": "„როცა მათ მიერ მომზადებული იყო“"
+   },
+   "tr": {
+    "en": "… and the Corinthians, when their preparations were complete, sailed against Corcyra with a hundred and fifty ships.",
+    "ru": "… а коринфяне, когда у них всё было готово, поплыли на Керкиру со ста пятьюдесятью кораблями.",
+    "ka": "… კორინთელებმა კი, როცა მზადება დაასრულეს, ას ორმოცდაათი ხომალდით კერკირისკენ გასწიეს."
+   },
+   "r": [
+    "art",
+    "conj",
+    "subj",
+    "conj",
+    "iobj",
+    "pred",
+    "pred",
+    "conj",
+    "art",
+    "adv",
+    "adv",
+    "attr",
+    "conj",
+    "attr"
+   ]
+  },
+  {
+   "g": "καὶ [καταλαμβάνουσι] [τὰ πλεῖστα τοῖς ἑταίροις προειργασμένα].",
+   "ref": "Thuc. 8.65.2",
+   "anchor": null,
+   "rel": {
+    "en": "perfect passive participle",
+    "ru": "причастие перфекта страд.",
+    "ka": "ვნებ. გვ. პერფექტის მიმღეობა"
+   },
+   "parts": [
+    [
+     "καταλαμβάνουσι",
+     {
+      "en": "historic present 'they find' — takes a predicative participle",
+      "ru": "историческое настоящее «застают» — с предикативным причастием",
+      "ka": "ისტორიული აწმყო „აღმოაჩენენ“ — პრედიკატული მიმღეობით"
+     },
+     "pred"
+    ],
+    [
+     "προειργασμένα",
+     {
+      "en": "perf. pass. participle, acc. pl. n., of the deponent προεργάζομαι 'work out beforehand', here passive: 'already prepared'",
+      "ru": "причастие перф. страд., вин. мн. ср., от отложительного προεργάζομαι «заранее подготовить», здесь страдательно: «уже подготовленными»",
+      "ka": "დეპონენტური προεργάζομαι „წინასწარ მომზადება“, პერფ. მიმღ., ბრალდ. მრ. საშ. სქ., აქ ვნებითი: „უკვე მომზადებული“"
+     },
+     "ipred"
+    ],
+    [
+     "τοῖς ἑταίροις",
+     {
+      "en": "dat. pl. m. 'by the comrades' (members of the oligarchic clubs) — dative of agent",
+      "ru": "дат. мн. м. «товарищами» (членами олигархических гетерий) — дательный деятеля",
+      "ka": "მიც. მრ. მამრ. „ამხანაგების მიერ“ (ოლიგარქიული ჰეტერიების წევრები) — მოქმედი პირის მიცემითი"
+     },
+     "iobj"
+    ],
+    [
+     "τὰ πλεῖστα",
+     {
+      "en": "acc. pl. n. 'most things' — object of καταλαμβάνουσι",
+      "ru": "вин. мн. ср. «бо́льшую часть» — дополнение при καταλαμβάνουσι",
+      "ka": "ბრალდ. მრ. საშ. სქ. „უმეტესი ნაწილი“ — καταλαμβάνουσι-ს დამატება"
+     },
+     "obj"
+    ]
+   ],
+   "lit": {
+    "en": "'and they find most things already worked out by the comrades'",
+    "ru": "«и застают бо́льшую часть заранее подготовленной товарищами»",
+    "ka": "„და პოულობენ უმეტეს საქმეს ამხანაგების მიერ წინასწარ მომზადებულს“"
+   },
+   "tr": {
+    "en": "And they found that most of the work had already been done by the members of the political clubs.",
+    "ru": "И они обнаружили, что бо́льшая часть дела уже подготовлена членами гетерий.",
+    "ka": "და აღმოაჩინეს, რომ საქმის უდიდესი ნაწილი ჰეტერიების წევრებს უკვე წინასწარ ჰქონდათ მომზადებული."
+   },
+   "r": [
+    "conj",
+    "pred",
+    "art",
+    "obj",
+    "art",
+    "iobj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ὥστε [παντάπασιν ἐξαιρετέοι ἡμῖν οἱ τοιοῦτοί εἰσι].",
+   "ref": "Xen. Cyr. 2.2.25",
+   "anchor": "cyropaedia-2-2",
+   "rel": {
+    "en": "verbal adjective, personal",
+    "ru": "отглаг. прил., личная конструкция",
+    "ka": "ზმნური ზედსართავი, პირიანი კონსტრუქცია"
+   },
+   "parts": [
+    [
+     "ἐξαιρετέοι",
+     {
+      "en": "verbal adj. of ἐξαιρέω 'take out, remove', nom. pl. m., agreeing with οἱ τοιοῦτοι: 'to be removed'",
+      "ru": "отглаг. прил. от ἐξαιρέω «изъять, удалить», им. мн. м., согласовано с οἱ τοιοῦτοι: «подлежащие удалению»",
+      "ka": "ἐξαιρέω „ამოღება, მოშორება“, ზმნ. ზედს., სახ. მრ. მამრ., ეთანხმება οἱ τοιοῦτοι-ს: „მოსაშორებელი“"
+     },
+     "pnom"
+    ],
+    [
+     "ἡμῖν",
+     {
+      "en": "dat. pl. — dative of agent: 'by us' → 'we must'",
+      "ru": "дат. мн. — дательный деятеля: «нами» → «нам нужно»",
+      "ka": "მიც. მრ. — მოქმედი პირის მიცემითი: „ჩვენ მიერ“ → „უნდა მოვიშოროთ“"
+     },
+     "iobj"
+    ],
+    [
+     "οἱ τοιοῦτοί",
+     {
+      "en": "nom. pl. m. 'such men' — grammatical subject",
+      "ru": "им. мн. м. «такие люди» — грамматическое подлежащее",
+      "ka": "სახ. მრ. მამრ. „ასეთები“ — გრამატიკული ქვემდებარე"
+     },
+     "subj"
+    ],
+    [
+     "εἰσι",
+     {
+      "en": "copula 'are'",
+      "ru": "связка «суть»",
+      "ka": "მეშველი ზმნა „არიან“"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "'such men are entirely to-be-removed by us'",
+    "ru": "«такие люди нами подлежат полному удалению»",
+    "ka": "„ასეთები ჩვენ მიერ სრულიად მოსაშორებელნი არიან“"
+   },
+   "tr": {
+    "en": "So such men must be removed from our ranks altogether.",
+    "ru": "Так что таких людей нам следует совершенно удалить.",
+    "ka": "ამიტომ ასეთები სრულიად უნდა მოვიშოროთ."
+   },
+   "r": [
+    "conj",
+    "adv",
+    "pnom",
+    "iobj",
+    "art",
+    "subj",
+    "pred"
+   ]
+  },
+  {
+   "g": "νῦν μὲν οὖν [ἀπαντητέον μοι] εἰς τὴν τοῦ βασιλέως στοὰν ἐπὶ τὴν Μελήτου γραφὴν ἥν με γέγραπται·",
+   "ref": "Pl. Tht. 210d",
+   "anchor": null,
+   "rel": {
+    "en": "verbal adjective, impersonal (intransitive verb)",
+    "ru": "отглаг. прил., безличная конструкция (непереходный глагол)",
+    "ka": "ზმნური ზედსართავი, უპირო კონსტრუქცია (გარდაუვალი ზმნა)"
+   },
+   "parts": [
+    [
+     "ἀπαντητέον",
+     {
+      "en": "verbal adj. of ἀπαντάω 'go to meet, present oneself', neut. sg., impersonal: 'one must go'",
+      "ru": "отглаг. прил. от ἀπαντάω «явиться», ср. ед., безлично: «надо явиться»",
+      "ka": "ἀπαντάω „გამოცხადება“, ზმნ. ზედს., საშ. სქ. მხ., უპიროდ: „უნდა გამოცხადდე“"
+     },
+     "pred"
+    ],
+    [
+     "μοι",
+     {
+      "en": "dat. sg. — dative of agent: 'I must'. Note: ἥν με γέγραπται is a perfect <i>middle</i> with active sense ('which he has brought against me'), not a passive",
+      "ru": "дат. ед. — дательный деятеля: «мне надо». Заметьте: ἥν με γέγραπται — <i>медиальный</i> перфект с активным значением («которую он подал на меня»), а не страдательный",
+      "ka": "მიც. მხ. — მოქმედი პირის მიცემითი: „უნდა წავიდე“. შენიშვნა: ἥν με γέγραπται <i>საშუალი გვარის</i> პერფექტია მოქმედებითი მნიშვნელობით („რომელიც მან ჩემ წინააღმდეგ შეიტანა“) და არა ვნებითი"
+     },
+     "iobj"
+    ]
+   ],
+   "lit": {
+    "en": "'now it is to-be-gone by me to the King's Stoa'",
+    "ru": "«теперь мне надлежит явиться в царский портик»",
+    "ka": "„ახლა ჩემ მიერ მეფის სტოაში გამოსაცხადებელია“"
+   },
+   "tr": {
+    "en": "But now I must go to the Stoa of the King to answer the indictment that Meletus has brought against me.",
+    "ru": "А сейчас мне нужно явиться в царский портик по поводу жалобы, которую подал на меня Мелет.",
+    "ka": "ახლა კი მეფის სტოაში უნდა გამოვცხადდე მელეტოსის საჩივრის გამო, რომელიც მან ჩემ წინააღმდეგ შეიტანა."
+   },
+   "r": [
+    "adv",
+    "conj",
+    "conj",
+    "pred",
+    "iobj",
+    "conj",
+    "art",
+    "art",
+    "attr",
+    "adv",
+    "conj",
+    "art",
+    "attr",
+    "adv",
+    "obj",
+    "obj",
+    "pred"
+   ]
+  },
+  {
+   "g": "εἰ δὴ μέλλεις τὰ τῆς πόλεως πράξειν ὀρθῶς καὶ καλῶς, [ἀρετῆς σοι μεταδοτέον τοῖς πολίταις].",
+   "ref": "Pl. Alc. 1 134c",
+   "anchor": null,
+   "rel": {
+    "en": "verbal adjective, impersonal, with two datives",
+    "ru": "отглаг. прил., безлично, с двумя дательными",
+    "ka": "ზმნური ზედსართავი, უპიროდ, ორი მიცემითით"
+   },
+   "parts": [
+    [
+     "μεταδοτέον",
+     {
+      "en": "verbal adj. of μεταδίδωμι 'give a share', neut. sg., impersonal: keeps the construction μεταδίδωμί τινί τινος",
+      "ru": "отглаг. прил. от μεταδίδωμι «уделять», ср. ед., безлично: сохраняет управление μεταδίδωμί τινί τινος",
+      "ka": "μεταδίδωμι „წილის მიცემა“, ზმნ. ზედს., საშ. სქ. მხ., უპიროდ: ინარჩუნებს მართვას μεταδίδωμί τινί τινος"
+     },
+     "pred"
+    ],
+    [
+     "σοι",
+     {
+      "en": "dat. sg. — dative of agent: 'you must'",
+      "ru": "дат. ед. — дательный деятеля: «тебе нужно»",
+      "ka": "მიც. მხ. — მოქმედი პირის მიცემითი: „უნდა …“ (შენ)"
+     },
+     "iobj"
+    ],
+    [
+     "τοῖς πολίταις",
+     {
+      "en": "dat. pl. m. 'to the citizens' — indirect object of μεταδίδωμι, NOT the agent",
+      "ru": "дат. мн. м. «гражданам» — косвенное дополнение при μεταδίδωμι, НЕ деятель",
+      "ka": "მიც. მრ. მამრ. „მოქალაქეებს“ — μεταδίδωμι-ს ირიბი დამატება, და არა მოქმედი პირი"
+     },
+     "iobj"
+    ],
+    [
+     "ἀρετῆς",
+     {
+      "en": "gen. sg. f. 'virtue' — partitive genitive kept from μεταδίδωμι ('a share of virtue')",
+      "ru": "род. ед. ж. «добродетели» — разделительный родительный при μεταδίδωμι («долю добродетели»)",
+      "ka": "ნათ. მხ. მდედრ. „სიქველისა“ — μεταδίδωμι-სთან შენარჩუნებული ნაწილობითი ნათესაობითი („სიქველის წილი“)"
+     },
+     "iobj"
+    ]
+   ],
+   "lit": {
+    "en": "'a share of virtue is to-be-given by you to the citizens'",
+    "ru": "«тобою должна быть уделена гражданам добродетель»",
+    "ka": "„შენ მიერ მოქალაქეებისთვის სიქველის წილი გასაზიარებელია“"
+   },
+   "tr": {
+    "en": "If you are going to manage the city's affairs rightly and well, you must give the citizens a share in virtue.",
+    "ru": "Если ты собираешься вести дела города правильно и хорошо, тебе нужно приобщить граждан к добродетели.",
+    "ka": "თუ აპირებ ქალაქის საქმეები სწორად და კარგად წარმართო, მოქალაქეებს სიქველე უნდა გაუზიარო."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "pred",
+    "obj",
+    "art",
+    "attr",
+    "ipred",
+    "adv",
+    "conj",
+    "adv",
+    "iobj",
+    "iobj",
+    "pred",
+    "art",
+    "iobj"
+   ]
+  },
+  {
+   "g": "περὶ μὲν οὖν τῶν ἐμῶν καὶ [ὧν σοι πρακτέον ἐστὶ] πρὸς τοὺς Ἕλληνας, σχεδὸν ἀκήκοας·",
+   "ref": "Isoc. 5.83",
+   "anchor": null,
+   "rel": {
+    "en": "verbal adjective, impersonal",
+    "ru": "отглаг. прил., безличная конструкция",
+    "ka": "ზმნური ზედსართავი, უპირო კონსტრუქცია"
+   },
+   "parts": [
+    [
+     "πρακτέον",
+     {
+      "en": "verbal adj. of πράττω, neut. sg., impersonal: 'one must do'",
+      "ru": "отглаг. прил. от πράττω, ср. ед., безлично: «надо делать»",
+      "ka": "πράττω, ზმნ. ზედს., საშ. სქ. მხ., უპიროდ: „უნდა გააკეთო“"
+     },
+     "pnom"
+    ],
+    [
+     "σοι",
+     {
+      "en": "dat. sg. — dative of agent: 'you must'",
+      "ru": "дат. ед. — дательный деятеля: «тебе надо»",
+      "ka": "მიც. მხ. — მოქმედი პირის მიცემითი: „შენ უნდა“"
+     },
+     "iobj"
+    ],
+    [
+     "ὧν",
+     {
+      "en": "relative pron., gen. pl. n., attracted into the case of the omitted antecedent (περὶ τούτων ἃ …): the object 'what'",
+      "ru": "относит. мест., род. мн. ср., притянуто к падежу опущенного антецедента (περὶ τούτων ἃ …): дополнение «что»",
+      "ka": "მიმართ. ნაცვ., ნათ. მრ. საშ. სქ., მიზიდულია გამოტოვებული ანტეცედენტის ბრუნვაში (περὶ τούτων ἃ …): დამატება „რაც“"
+     },
+     "obj"
+    ],
+    [
+     "ἐστὶ",
+     {
+      "en": "copula 'is'",
+      "ru": "связка «есть»",
+      "ka": "მეშველი ზმნა „არის“"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "'about what is to-be-done by you towards the Greeks'",
+    "ru": "«о том, что тобой должно быть сделано по отношению к эллинам»",
+    "ka": "„იმაზე, რაც შენ მიერ ელინებთან მიმართებით გასაკეთებელია“"
+   },
+   "tr": {
+    "en": "About my own affairs, then, and about what you must do with regard to the Greeks, you have now heard nearly everything.",
+    "ru": "Итак, о моих делах и о том, что тебе следует сделать в отношении эллинов, ты, можно сказать, уже выслушал.",
+    "ka": "ჩემი საქმეების შესახებ და იმაზე, თუ რა უნდა გააკეთო ელინებთან მიმართებით, თითქმის ყველაფერი უკვე მოისმინე."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "conj",
+    "art",
+    "adv",
+    "conj",
+    "obj",
+    "iobj",
+    "pnom",
+    "pred",
+    "conj",
+    "art",
+    "adv",
+    "adv",
+    "pred"
+   ]
+  },
+  {
+   "g": "οὐ μὴν οὐδὲ [ταῦτά μοι πρότερον λεκτέον ἐστί], πρὶν ἂν μικρὰ προείπω περὶ αὐτῶν.",
+   "ref": "Isoc. 12.152",
+   "anchor": null,
+   "rel": {
+    "en": "verbal adjective, impersonal, with object",
+    "ru": "отглаг. прил., безлично, с дополнением",
+    "ka": "ზმნური ზედსართავი, უპიროდ, დამატებით"
+   },
+   "parts": [
+    [
+     "λεκτέον",
+     {
+      "en": "verbal adj. of λέγω, neut. sg., impersonal: 'one must tell'",
+      "ru": "отглаг. прил. от λέγω, ср. ед., безлично: «надо рассказывать»",
+      "ka": "λέγω, ზმნ. ზედს., საშ. სქ. მხ., უპიროდ: „უნდა ვთქვა“"
+     },
+     "pnom"
+    ],
+    [
+     "μοι",
+     {
+      "en": "dat. sg. — dative of agent: 'I must'",
+      "ru": "дат. ед. — дательный деятеля: «мне надо»",
+      "ka": "მიც. მხ. — მოქმედი პირის მიცემითი: „მე უნდა“"
+     },
+     "iobj"
+    ],
+    [
+     "ταῦτά",
+     {
+      "en": "acc. pl. n. 'these things' — object kept by the impersonal construction",
+      "ru": "вин. мн. ср. «это» — дополнение, сохраняемое безличной конструкцией",
+      "ka": "ბრალდ. მრ. საშ. სქ. „ეს“ — უპირო კონსტრუქციის მიერ შენარჩუნებული დამატება"
+     },
+     "obj"
+    ],
+    [
+     "ἐστί",
+     {
+      "en": "copula 'is'",
+      "ru": "связка «есть»",
+      "ka": "მეშველი ზმნა „არის“"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "'nor is it to-be-told by me first these things'",
+    "ru": "«и это мне не следует рассказывать раньше»",
+    "ka": "„არც ეს არის ჩემ მიერ ჯერ სათქმელი“"
+   },
+   "tr": {
+    "en": "But I must not tell of these things either before I have said a few words about them by way of preface.",
+    "ru": "Однако и об этом мне не следует рассказывать, прежде чем скажу о них несколько вступительных слов.",
+    "ka": "თუმცა არც ამაზე უნდა ვილაპარაკო მანამ, სანამ ამის შესახებ წინასწარ რამდენიმე სიტყვას არ ვიტყვი."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "conj",
+    "obj",
+    "iobj",
+    "adv",
+    "pnom",
+    "pred",
+    "conj",
+    "conj",
+    "obj",
+    "pred",
+    "conj",
+    "adv"
+   ]
+  },
+  {
+   "g": "τὰ μὲν δὴ κατὰ τὴν Κύρου τελευτὴν τοῦ βίου, πολλῶν λόγων λεγομένων, [ὅδε μοι ὁ πιθανώτατος εἴρηται].",
+   "ref": "Hdt. 1.214.5",
+   "anchor": null,
+   "rel": {
+    "en": "perfect passive (Ionic prose)",
+    "ru": "перфект страд. залога (ионийская проза)",
+    "ka": "ვნებ. გვ. პერფექტი (იონიური პროზა)"
+   },
+   "parts": [
+    [
+     "εἴρηται",
+     {
+      "en": "perf. pass. 3 sg. of λέγω (stem ἐρ-/ῥη-): 'has been told'",
+      "ru": "перф. страд. 3 л. ед. ч. от λέγω (основа ἐρ-/ῥη-): «рассказан»",
+      "ka": "λέγω (ფუძე ἐρ-/ῥη-), პერფ. ვნებ. გვ. 3 პ. მხ.: „მოთხრობილია“"
+     },
+     "pred"
+    ],
+    [
+     "μοι",
+     {
+      "en": "dat. sg. of ἐγώ — dative of agent: 'by me' → 'I have told'",
+      "ru": "дат. ед. от ἐγώ — дательный деятеля: «мною» → «я рассказал»",
+      "ka": "ἐγώ, მიც. მხ. — მოქმედი პირის მიცემითი: „ჩემ მიერ“ → „მოვყევი“"
+     },
+     "iobj"
+    ],
+    [
+     "ὅδε … ὁ πιθανώτατος",
+     {
+      "en": "nom. sg. m. (sc. λόγος) 'this, the most credible (account)' — grammatical subject",
+      "ru": "им. ед. м. (подразумевается λόγος) «этот, самый правдоподобный (рассказ)» — грамматическое подлежащее",
+      "ka": "სახ. მხ. მამრ. (იგულისხმება λόγος) „ეს, ყველაზე სარწმუნო (ამბავი)“ — გრამატიკული ქვემდებარე"
+     },
+     "subj"
+    ]
+   ],
+   "lit": {
+    "en": "'this most credible one has been told by me'",
+    "ru": "«этот, самый правдоподобный, мною рассказан»",
+    "ka": "„ეს, ყველაზე სარწმუნო, ჩემ მიერ არის მოთხრობილი“"
+   },
+   "tr": {
+    "en": "As for the end of Cyrus' life, many stories are told, but the one I have related is the most credible.",
+    "ru": "Что касается кончины Кира, то о ней рассказывают многое, но я передал самый правдоподобный рассказ.",
+    "ka": "რაც შეეხება კიროსის აღსასრულს, ამაზე ბევრ რამეს ჰყვებიან, მაგრამ მე ყველაზე სარწმუნო ამბავი მოგიყევით."
+   },
+   "r": [
+    "adv",
+    "conj",
+    "conj",
+    "conj",
+    "art",
+    "attr",
+    "attr",
+    "art",
+    "attr",
+    "attr",
+    "isubj",
+    "ipred",
+    "subj",
+    "iobj",
+    "art",
+    "attr",
+    "pred"
+   ]
+  },
+  {
+   "g": "[τὰ μὲν δὴ πραχθέντα τούτοις πρὸς αὑτούς], ἕως ἀπεδήμουν ἐγώ, οὐκ ἂν ἔχοιμ’ εἰπεῖν.",
+   "ref": "Dem. 37.6",
+   "anchor": null,
+   "rel": {
+    "en": "aorist passive participle (less usual)",
+    "ru": "причастие аориста страд. (реже)",
+    "ka": "ვნებ. გვ. აორისტის მიმღეობა (უფრო იშვიათი)"
+   },
+   "parts": [
+    [
+     "πραχθέντα",
+     {
+      "en": "aor. pass. participle, acc. pl. n., of πράττω, with τά: 'the things done, the transactions'",
+      "ru": "причастие аор. страд., вин. мн. ср., от πράττω, с τά: «сделанное, сделки»",
+      "ka": "πράττω, ვნებ. გვ. აორ. მიმღ., ბრალდ. მრ. საშ. სქ., τά-სთან ერთად: „გაკეთებული, გარიგებები“"
+     },
+     "obj"
+    ],
+    [
+     "τούτοις",
+     {
+      "en": "dat. pl. m. 'by these men' — dative of agent. With an aorist the dative of agent is rare in prose (Smyth § 1490); some readers feel here also a nuance of interest ('the transactions they had made among themselves')",
+      "ru": "дат. мн. м. «этими людьми» — дательный деятеля. При аористе дательный деятеля в прозе редок (Smyth § 1490); здесь можно ощутить и оттенок интереса («сделки, заключённые ими между собой»)",
+      "ka": "მიც. მრ. მამრ. „ამ ადამიანების მიერ“ — მოქმედი პირის მიცემითი. აორისტთან მოქმედი პირის მიცემითი პროზაში იშვიათია (Smyth § 1490); აქ ინტერესის ელფერიც შეიძლება ვიგრძნოთ („მათ მიერ ერთმანეთს შორის დადებული გარიგებები“)"
+     },
+     "iobj"
+    ]
+   ],
+   "lit": {
+    "en": "'the things done by these men among themselves'",
+    "ru": "«сделанное этими людьми между собой»",
+    "ka": "„ამ ადამიანების მიერ ერთმანეთს შორის გაკეთებული“"
+   },
+   "tr": {
+    "en": "What these men transacted between themselves while I was abroad I could not tell you.",
+    "ru": "Что эти люди сделали между собой, пока я был в отъезде, я сказать не могу.",
+    "ka": "რა გააკეთეს ამ ადამიანებმა ერთმანეთს შორის, სანამ მე შინ არ ვიყავი, ვერ გეტყვით."
+   },
+   "r": [
+    "art",
+    "conj",
+    "conj",
+    "obj",
+    "iobj",
+    "conj",
+    "adv",
+    "conj",
+    "pred",
+    "subj",
+    "conj",
+    "conj",
+    "pred",
+    "ipred"
+   ]
+  },
+  {
+   "g": "[αἱ δὲ κῶμαι αὗται ἦσαν δεδομέναι ὑπὸ Σεύθου Μηδοσάδῃ].",
+   "ref": "Xen. Anab. 7.7.1",
+   "anchor": "anabasis-7-7",
+   "rel": {
+    "en": "contrast: ὑπό + gen. is the agent, the dative is the recipient",
+    "ru": "сравнение: деятель — ὑπό + род., дательный — получатель",
+    "ka": "შედარება: მოქმედი პირი — ὑπό + ნათ., მიცემითი — მიმღები"
+   },
+   "parts": [
+    [
+     "ἦσαν δεδομέναι",
+     {
+      "en": "periphrastic pluperfect passive of δίδωμι: 'had been given'",
+      "ru": "описательный плюсквамперфект страд. от δίδωμι: «были отданы»",
+      "ka": "δίδωμι, აღწერითი პლუსკვამპერფექტი ვნებ. გვ.: „გადაცემული იყო“"
+     },
+     "pred"
+    ],
+    [
+     "ὑπὸ Σεύθου",
+     {
+      "en": "ὑπό + gen. sg. m. 'by Seuthes' — the agent",
+      "ru": "ὑπό + род. ед. м. «Севфом» — деятель",
+      "ka": "ὑπό + ნათ. მხ. მამრ. „სევთესის მიერ“ — მოქმედი პირი"
+     },
+     "iobj"
+    ],
+    [
+     "Μηδοσάδῃ",
+     {
+      "en": "dat. sg. m. 'to Medosades' — indirect object (recipient), NOT the agent",
+      "ru": "дат. ед. м. «Медосаду» — косвенное дополнение (получатель), НЕ деятель",
+      "ka": "მიც. მხ. მამრ. „მედოსადესს“ — ირიბი დამატება (მიმღები), და არა მოქმედი პირი"
+     },
+     "iobj"
+    ],
+    [
+     "αἱ … κῶμαι",
+     {
+      "en": "nom. pl. f. 'the villages' — grammatical subject",
+      "ru": "им. мн. ж. «деревни» — грамматическое подлежащее",
+      "ka": "სახ. მრ. მდედრ. „სოფლები“ — გრამატიკული ქვემდებარე"
+     },
+     "subj"
+    ]
+   ],
+   "lit": {
+    "en": "'these villages had been given by Seuthes to Medosades'",
+    "ru": "«эти деревни были отданы Севфом Медосаду»",
+    "ka": "„ეს სოფლები სევთესის მიერ მედოსადესისთვის იყო გადაცემული“"
+   },
+   "tr": {
+    "en": "These villages had been given by Seuthes to Medosades.",
+    "ru": "Эти деревни были отданы Севфом Медосаду.",
+    "ka": "ეს სოფლები სევთესს მედოსადესისთვის ჰქონდა გადაცემული."
+   },
+   "r": [
+    "art",
+    "conj",
+    "subj",
+    "attr",
+    "pred",
+    "pnom",
+    "conj",
+    "iobj",
+    "iobj"
+   ]
+  },
+  {
+   "g": "[ἐμοὶ δὲ τοῦτο], ὡς ἐγώ φημι, [προστέτακται ὑπὸ τοῦ θεοῦ πράττειν] καὶ ἐκ μαντείων καὶ ἐξ ἐνυπνίων …",
+   "ref": "Pl. Apol. 33c",
+   "anchor": "apology-33",
+   "rel": {
+    "en": "contrast: perfect with ὑπό + gen.; the dative is the person ordered",
+    "ru": "сравнение: перфект с ὑπό + род.; дательный — тот, кому приказано",
+    "ka": "შედარება: პერფექტი ὑπό + ნათ.-ით; მიცემითი — ის, ვისაც ებრძანა"
+   },
+   "parts": [
+    [
+     "προστέτακται",
+     {
+      "en": "perf. pass. 3 sg. of προστάττω 'command': 'has been commanded'",
+      "ru": "перф. страд. 3 л. ед. ч. от προστάττω «приказывать»: «поручено»",
+      "ka": "προστάττω „ბრძანება“, პერფ. ვნებ. გვ. 3 პ. მხ.: „დავალებულია“"
+     },
+     "pred"
+    ],
+    [
+     "ὑπὸ τοῦ θεοῦ",
+     {
+      "en": "ὑπό + gen. 'by the god' — the agent, even with a perfect",
+      "ru": "ὑπό + род. «богом» — деятель, хотя глагол в перфекте",
+      "ka": "ὑπό + ნათ. „ღმერთის მიერ“ — მოქმედი პირი, თუმცა ზმნა პერფექტშია"
+     },
+     "iobj"
+    ],
+    [
+     "ἐμοὶ",
+     {
+      "en": "dat. sg. 'to me' — the person to whom the order is given (προστάττω τινί), NOT the agent",
+      "ru": "дат. ед. «мне» — тот, кому дан приказ (προστάττω τινί), НЕ деятель",
+      "ka": "მიც. მხ. „მე“ — ის, ვისაც ბრძანება მიეცა (προστάττω τινί), და არა მოქმედი პირი"
+     },
+     "iobj"
+    ],
+    [
+     "πράττειν",
+     {
+      "en": "pres. inf. 'to do' — content of the order; τοῦτο is its object",
+      "ru": "инф. наст. вр. «делать» — содержание приказа; τοῦτο — его дополнение",
+      "ka": "აწმ. ინფ. „კეთება“ — ბრძანების შინაარსი; τοῦτο მისი დამატებაა"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "'to me this has been commanded by the god to do'",
+    "ru": "«мне это поручено богом делать»",
+    "ka": "„მე ეს ღმერთის მიერ მაქვს დავალებული, რომ ვაკეთო“"
+   },
+   "tr": {
+    "en": "But I, as I say, have been commanded by the god to do this, through oracles and through dreams …",
+    "ru": "А мне, как я утверждаю, это поручено богом — и через прорицания, и через сновидения …",
+    "ka": "მე კი, როგორც ვამბობ, ეს ღმერთმა დამავალა — მისნობითაც და სიზმრებითაც …"
+   },
+   "r": [
+    "iobj",
+    "conj",
+    "obj",
+    "conj",
+    "subj",
+    "pred",
+    "pred",
+    "conj",
+    "art",
+    "iobj",
+    "ipred",
+    "conj",
+    "conj",
+    "adv",
+    "conj",
+    "conj",
+    "adv"
+   ]
+  }
+ ]
+}

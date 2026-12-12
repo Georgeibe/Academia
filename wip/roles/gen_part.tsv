@@ -1,0 +1,298 @@
+## ex 1 | Xen. Anab. 1.10.19 | So most of the Greeks went without supper.
+0	ὥστε		conj	AuxY c ←ἦσαν
+1	ἄδειπνοι		pnom	PNOM a.nom ←ἦσαν
+2	ἦσαν		pred	PRED verb.ind
+3	οἱ	*	art	ATR l.nom ←πλεῖστοι
+4	πλεῖστοι	*	subj	SBJ a.nom ←ἦσαν
+5	τῶν	*	art	ATR l.gen ←Ἑλλήνων
+6	Ἑλλήνων	*	attr	ATR n.gen ←πλεῖστοι
+## ex 2 | Xen. Cyr. 2.3.5 | Then Chrysantas, one of the Peers, stood up — a man neither tall nor strong to look at, but outstanding in good sense — and spoke:
+0	ἐνταῦθα		adv	ADV d ←ἀναστὰς
+1	δὴ		conj	AuxY g ←ἔλεξεν
+2	ἀναστὰς		ipred	ADV verb.ptc ←ἔλεξεν
+3	Χρυσάντας,		subj	SBJ n.nom ←ἔλεξεν
+4	εἷς	*	attr	APOS m.nom ←Χρυσάντας
+5	τῶν	*	art	ATR l.gen ←ὁμοτίμων
+6	ὁμοτίμων	*	attr	ATR a.gen ←εἷς
+7	ἀνὴρ		attr	APOS n.nom ←Χρυσάντας
+8	οὔτε		conj	?
+9	μέγας		attr	ATR_CO a.nom ←δὲ
+10	οὔτε		conj	?
+11	ἰσχυρὸς		attr	ATR_CO a.nom ←-τε
+12	ἰδεῖν,		ipred	ADV verb.inf ←ἰσχυρὸς
+13	φρονήσει		adv	OBJ n.dat ←διαφέρων
+14	δὲ		conj	COORD c ←-τε
+15	διαφέρων,		attr	ATR_CO verb.ptc ←δὲ
+16	ἔλεξεν·		pred	PRED verb.ind
+## ex 3 | Xen. Anab. 1.6.10 | After this, he said, at Cyrus’ command everyone stood up, his kinsmen too, and took Orontas by the belt as a sign of the death sentence.
+0	μετὰ		conj	AuxP r ←ἔλαβον
+1	ταῦτα,		adv	ADV p.acc ←μετὰ
+2	ἔφη,		pred	PRED verb.ind
+3	κελεύοντος		ipred	ADV verb.ptc ←ἔλαβον
+4	Κύρου		isubj	SBJ n.gen ←κελεύοντος
+5	ἔλαβον	*	pred	OBJ verb.ind ←ἔφη
+6	τῆς	*	art	ATR l.gen ←ζώνης
+7	ζώνης	*	iobj	ATR n.gen ←Ὀρόνταν
+8	τὸν		art	ATR l.acc ←Ὀρόνταν
+9	Ὀρόνταν		obj	OBJ n.acc ←ἔλαβον
+10	ἐπὶ		conj	AuxP r ←ἀναστάντες
+11	θανάτῳ		adv	ADV n.dat ←ἐπὶ
+12	ἅπαντες		subj	ADV_CO p.nom ←καὶ
+13	ἀναστάντες		ipred	ADV verb.ptc ←ἔλαβον
+14	καὶ		conj	COORD c ←ἀναστάντες
+15	οἱ		art	ATR l.nom ←συγγενεῖς
+16	συγγενεῖς·		subj	ADV_CO a.nom ←καὶ
+## ex 4 | Xen. Anab. 1.9.26 | So he wants you too to taste them. (message sent by Cyrus with half-eaten geese, half-loaves and the like)
+0	βούλεται		pred	PRED verb.ind
+1	οὖν		conj	AuxY g ←βούλεται
+2	καὶ		conj	AuxZ c ←σὲ
+3	σὲ		isubj	SBJ p.acc ←γεύσασθαι
+4	τούτων	*	iobj	OBJ p.gen ←γεύσασθαι
+5	γεύσασθαι	*	ipred	OBJ verb.inf ←βούλεται
+## ex 5 | Xen. Mem. 2.4.1 | He said he had heard many people say that a true and good friend would be the best of all possessions.
+0	τοῦτο		obj	OBJ p.acc ←ἀκούειν
+1	μὲν		conj	AuxY g ←ἔφη
+2	γὰρ		conj	AuxY g ←ἔφη
+3	δὴ		conj	AuxY g ←ἔφη
+4	πολλῶν		iobj	OBJ a.gen ←ἀκούειν
+5	ἔφη		pred	PRED verb.ind
+6	ἀκούειν,		ipred	OBJ verb.inf ←ἔφη
+7	ὡς		conj	AuxC c ←ἀκούειν
+8	πάντων	*	attr	ATR a.gen ←κτημάτων
+9	κτημάτων	*	attr	ADV n.gen ←κράτιστον
+10	κράτιστον	*	pnom	PNOM a.nom ←εἴη
+11	ἂν		conj	AuxY g ←εἴη
+12	εἴη		pred	OBJ verb.opt ←ὡς
+13	φίλος		subj	SBJ a.nom ←εἴη
+14	σαφὴς		attr	ATR_CO a.nom ←καὶ
+15	καὶ		conj	COORD b ←φίλος
+16	ἀγαθός·		attr	ATR_CO a.nom ←καὶ
+## ex 6 | Xen. Hell. 7.2.19 | Since they had stayed awake all night, they slept until late in the day.
+0	ὡς		conj	AuxC c ←ἐκάθευδον
+1	δὲ		conj	AuxY c ←ἐκάθευδον
+2	τὴν		art	ATR l.acc ←νύκτα
+3	νύκτα		adv	ADV n.acc ←ἠγρύπνησαν
+4	ἠγρύπνησαν,		pred	ADV verb.ind ←ὡς
+5	ἐκάθευδον		pred	PRED verb.ind
+6	μέχρι		conj	AuxP r ←ἐκάθευδον
+7	πόρρω	*	adv	ADV d ←μέχρι
+8	τῆς	*	art	ATR l.gen ←ἡμέρας
+9	ἡμέρας	*	attr	ADV n.gen ←πόρρω
+## ex 7 | Pl. Apol. 17a | But of the many lies they told, one surprised me most: when they said that you must be careful not to be deceived by me, since I am a clever speaker.
+0	μάλιστα		adv	ADV d ←ἐθαύμασα
+1	δὲ		conj	AuxY b ←ἐθαύμασα
+2	αὐτῶν		iobj	ATR p.gen ←ἓν
+3	ἓν	*	obj	OBJ m.acc ←ἐθαύμασα
+4	ἐθαύμασα		pred	PRED verb.ind
+5	τῶν	*	art	ATR l.gen ←αὐτῶν
+6	πολλῶν	*	attr	ATR a.gen ←αὐτῶν
+7	ὧν		obj	OBJ p.gen ←ἐψεύσαντο
+8	ἐψεύσαντο,		pred	ATR verb.ind ←αὐτῶν
+9	τοῦτο		attr	ATR p.acc ←ἓν
+10	ἐν		conj	AuxP r ←ἔλεγον
+11	ᾧ		adv	ADV p.dat ←ἐν
+12	ἔλεγον		pred	ATR verb.ind ←ἓν
+13	ὡς		conj	AuxC c ←ἔλεγον
+14	χρῆν		pred	OBJ verb.ind ←ὡς
+15	ὑμᾶς		isubj	SBJ p.acc ←εὐλαβεῖσθαι
+16	εὐλαβεῖσθαι		ipred	SBJ verb.inf ←χρῆν
+17	μὴ		conj	AuxC c ←εὐλαβεῖσθαι
+18	ὑπ’		conj	AuxP r ←ἐξαπατηθῆτε
+19	ἐμοῦ		iobj	OBJ p.gen ←ὑπ’
+20	ἐξαπατηθῆτε		pred	OBJ verb.subj ←μὴ
+21	ὡς		conj	AuxZ d ←ὄντος
+22	δεινοῦ		pnom	PNOM a.gen ←ὄντος
+23	ὄντος		ipred	ADV verb.ptc ←ἐξαπατηθῆτε
+24	λέγειν.		ipred	ADV verb.inf ←δεινοῦ
+## ex 8 | Pl. Apol. 29a | For no one knows whether death may not be the greatest of all goods for a man, yet people fear it as if they knew well that it is the greatest of evils.
+0	οἶδε		pred	PRED_CO verb.ind ←δ’
+1	μὲν		conj	AuxY g ←δ’
+2	γὰρ		conj	AuxY g ←δ’
+3	οὐδεὶς		subj	SBJ p.nom ←δ’
+4	τὸν		art	ATR l.acc ←θάνατον
+5	θάνατον		obj	OBJ n.acc ←οἶδε
+6	οὐδ’		conj	?
+7	εἰ		conj	AuxC c ←οἶδε
+8	τυγχάνει		pred	ADV verb.ind ←εἰ
+9	τῷ		art	ATR l.dat ←ἀνθρώπῳ
+10	ἀνθρώπῳ		iobj	ATR n.dat ←μέγιστον
+11	πάντων	*	attr	ATR a.gen ←ἀγαθῶν
+12	μέγιστον	*	pnom	PNOM a.acc ←ὂν
+13	ὂν		ipred	PNOM verb.ptc ←τυγχάνει
+14	τῶν	*	art	ATR l.gen ←ἀγαθῶν
+15	ἀγαθῶν	*	attr	ATR a.gen ←μέγιστον
+16	δεδίασι		pred	PRED_CO verb.ind ←δ’
+17	δ’		conj	COORD b
+18	ὡς		conj	AuxZ d ←εἰδότες
+19	εὖ		adv	ADV d ←εἰδότες
+20	εἰδότες		ipred	ADV verb.ptc ←δεδίασι
+21	ὅτι		conj	AuxC c ←εἰδότες
+22	μέγιστον	*	pnom	PNOM a.nom ←ἐστι
+23	τῶν	*	art	ATR l.gen ←κακῶν
+24	κακῶν	*	attr	ATR a.gen ←μέγιστον
+25	ἐστι.		pred	OBJ verb.ind ←ὅτι
+## ex 9 | Pl. Apol. 23b | That is why even now I go about, seeking and investigating as the god bids, whenever I think that someone, citizen or foreigner, is wise.
+0	ταῦτ’		obj	OBJ p.acc ←ζητῶ
+1	οὖν		conj	AuxY g ←καὶ
+2	ἐγὼ		subj	SBJ p.nom ←καὶ
+3	μὲν		conj	AuxY g ←καὶ
+4	ἔτι		adv	ADV_CO d ←καὶ
+5	καὶ		conj	COORD b ←περιιὼν
+6	νῦν		adv	ADV_CO d ←καὶ
+7	περιιὼν		ipred	ADV verb.ptc ←καὶ
+8	ζητῶ		pred	PRED_CO verb.ind ←καὶ
+9	καὶ		conj	COORD b
+10	ἐρευνῶ		pred	PRED_CO verb.ind ←καὶ
+11	κατὰ		conj	AuxP r ←καὶ
+12	τὸν		art	ATR l.acc ←θεὸν
+13	θεὸν		adv	ADV n.acc ←κατὰ
+14	καὶ		conj	AuxY b ←καὶ
+15	τῶν	*	art	ATR l.gen ←ἀστῶν
+16	ἀστῶν	*	attr	ATR_CO n.gen ←καὶ
+17	καὶ	*	conj	COORD b ←τινα
+18	ξένων	*	attr	ATR_CO a.gen ←καὶ
+19	ἄν		conj	AuxY g ←οἴωμαι
+20	τινα	*	isubj	OBJ p.acc ←ἐρευνῶ
+21	οἴωμαι		pred	ATR verb.subj ←τινα
+22	σοφὸν		pnom	PNOM a.acc ←εἶναι
+23	εἶναι·		ipred	OBJ verb.inf ←οἴωμαι
+## ex 10 | Pl. Resp. 3.403e | For surely anyone may be allowed, rather than a guardian, to get drunk and not know where on earth he is.
+0	παντὶ		iobj	OBJ p.dat ←ἐγχωρεῖ
+1	γάρ		conj	AuxY g ←ἐγχωρεῖ
+2	που		conj	AuxY d ←ἐγχωρεῖ
+3	μᾶλλον		adv	ADV d ←ἐγχωρεῖ
+4	ἐγχωρεῖ		pred	PRED verb.ind
+5	ἢ		conj	AuxC c ←μᾶλλον
+6	φύλακι		iobj	OBJ n.dat ←εἰδέναι
+7	μεθυσθέντι		ipred	ATR verb.ptc ←φύλακι
+8	μὴ		conj	AuxZ d ←εἰδέναι
+9	εἰδέναι		ipred	ADV verb.inf ←ἢ
+10	ὅπου	*	adv	ADV d ←ἐστιν
+11	γῆς	*	attr	PNOM n.gen ←ἐστιν
+12	ἐστιν.		pred	OBJ verb.ind ←εἰδέναι
+## ex 11 | Pl. Hp. Mi. 375a | Is it better to have the soul of an archer that misses the mark on purpose, or one that misses against its will?
+0	ἀνθρώπου		attr	ATR n.gen ←ψυχὴν
+1	ψυχὴν		obj	OBJ n.acc ←ἐκτῆσθαι
+2	ἐκτῆσθαι		ipred	SBJ verb.inf ←ἐστιν
+3	τοξότου		attr	ADV n.gen ←ἄμεινόν
+4	ἄμεινόν		pnom	PNOM a.nom ←ἐστιν
+5	ἐστιν,		pred	PRED verb.ind
+6	ἥτις		subj	SBJ p.nom ←ἁμαρτάνει
+7	ἑκουσίως		adv	ADV d ←ἁμαρτάνει
+8	ἁμαρτάνει	*	pred	ATR_CO verb.ind ←ἢ
+9	τοῦ	*	art	ATR l.gen ←σκοποῦ
+10	σκοποῦ	*	iobj	OBJ n.gen ←ἁμαρτάνει
+11	ἢ		conj	COORD c ←ψυχὴν
+12	ἥτις		subj	SBJ p.nom ←E
+13	ἀκουσίως;		adv	ADV d ←E
+## ex 12 | Hdt. 1.43.2 | Then the stranger, hurling his javelin at the boar, misses it and hits the son of Croesus.
+0	ἔνθα		adv	ADV d ←ἁμαρτάνει
+1	δὴ		conj	AuxY g ←δὲ
+2	ὁ		art	ATR l.nom ←ξεῖνος
+3	ξεῖνος		subj	SBJ a.nom ←ἁμαρτάνει
+4	ἀκοντίζων		ipred	ADV verb.ptc ←ἁμαρτάνει
+5	τὸν		art	ATR l.acc ←ὗν
+6	ὗν		obj	OBJ n.acc ←ἀκοντίζων
+7	τοῦ	*	iobj	OBJ l.gen ←ἁμαρτάνει
+8	μὲν	*	conj	AuxY g ←τοῦ
+9	ἁμαρτάνει	*	pred	PRED_CO verb.ind ←δὲ
+10	τυγχάνει	*	pred	PRED_CO verb.ind ←δὲ
+11	δὲ	*	conj	COORD b
+12	τοῦ	*	art	ATR l.gen ←Κροίσου
+13	Κροίσου	*	attr	ATR n.gen ←παιδός
+14	παιδός	*	iobj	OBJ n.gen ←τυγχάνει
+## ex 13 | Thuc. 2.56.4 | Arriving at Epidaurus in the Peloponnese, they ravaged most of its land…
+0	ἀφικόμενοι		ipred	ADV verb.ptc ←ἔτεμον
+1	δὲ		conj	AuxY c ←καὶ
+2	ἐς		conj	AuxP r ←ἀφικόμενοι
+3	Ἐπίδαυρον		adv	OBJ n.acc ←ἐς
+4	τῆς	*	art	ATR l.gen ←Πελοποννήσου
+5	Πελοποννήσου	*	attr	ATR n.gen ←Ἐπίδαυρον
+6	ἔτεμον		pred	PRED verb.ind
+7	τῆς	*	art	ATR l.gen ←γῆς
+8	γῆς	*	attr	ATR n.gen ←πολλήν
+9	τὴν	*	art	ATR l.acc ←πολλήν
+10	πολλήν	*	obj	OBJ a.acc ←ἔτεμον
+## ex 14 | Thuc. 2.89.7 | (Many armies have fallen through inexperience or lack of daring) — and we now have no share in either of these.
+0	ὧν	*	attr	ATR p.gen ←οὐδετέρου
+1	οὐδετέρου	*	iobj	OBJ p.gen ←μετέχομεν
+2	ἡμεῖς		subj	SBJ p.nom ←μετέχομεν
+3	νῦν		adv	ADV d ←μετέχομεν
+4	μετέχομεν	*	pred	PRED verb.ind
+## ex 15 | Lys. 16.3 | First I shall show that I did not serve in the cavalry or even live in Athens under the Thirty, and that I took no part in the regime of that time.
+0	πρῶτον		adv	ADV a.acc ←ἀποδείξω
+1	δὲ		conj	AuxY c ←ἀποδείξω
+2	ἀποδείξω		pred	PRED verb.ind
+3	ὡς		conj	AuxC c ←ἀποδείξω
+4	οὐχ		conj	AuxZ d ←ἵππευον
+5	ἵππευον		pred	OBJ_CO verb.ind ←-δὲ
+6	οὐδ’		conj	?
+7	ἐπεδήμουν		pred	OBJ_CO verb.ind ←-δὲ
+8	ἐπὶ		conj	AuxP r ←ἐπεδήμουν
+9	τῶν		art	ATR l.gen ←τριάκοντα
+10	τριάκοντα,		adv	OBJ m ←ἐπὶ
+11	οὐδὲ		conj	?
+12	μετέσχον	*	pred	OBJ_CO verb.ind ←-δὲ
+13	τῆς	*	art	ATR l.gen ←πολιτείας
+14	τότε	*	attr	ATR d ←πολιτείας
+15	πολιτείας	*	iobj	OBJ n.gen ←μετέσχον
+## ex 16 | Lys. 1.7 | At first, men of Athens, she was the best wife there could be.
+0	ἐν		conj	AuxP r ←ἦν
+1	μὲν		conj	AuxY g ←ἦν
+2	οὖν		conj	AuxY g ←ἦν
+3	τῷ		art	ATR l.dat ←χρόνῳ
+4	πρώτῳ		attr	ATR a.dat ←χρόνῳ
+5	χρόνῳ,		adv	ADV n.dat ←ἐν
+6	ὦ		conj	AuxZ i ←Ἀθηναῖοι
+7	Ἀθηναῖοι,		-	ExD a.voc ←ἦν
+8	πασῶν	*	attr	ADV a.gen ←βελτίστη
+9	ἦν	*	pred	PRED verb.ind
+10	βελτίστη	*	pnom	PNOM a.nom ←ἦν
+## ex 17 | Lys. 24.13 | …so that, one man against so many of you, he tries to persuade you that I am not one of the disabled.
+0	ὥστε		conj	AuxC c ←διενήνοχεν
+1	ὑμᾶς		obj	OBJ p.acc ←πείθειν
+2	πειρᾶται		pred	ADV verb.ind ←ὥστε
+3	πείθειν,		ipred	OBJ verb.inf ←πειρᾶται
+4	τοσούτους		pnom	PNOM p.acc ←ὄντας
+5	ὄντας		ipred	ADV verb.ptc ←ὑμᾶς
+6	εἷς		pnom	PNOM m.nom ←ὤν
+7	ὤν,		ipred	ADV verb.ptc ←πειρᾶται
+8	ὡς		conj	AuxC c ←πείθειν
+9	οὐκ		conj	AuxZ d ←εἰμὶ
+10	εἰμὶ	*	pred	OBJ verb.ind ←ὡς
+11	τῶν	*	art	ATR l.gen ←ἀδυνάτων
+12	ἀδυνάτων	*	pnom	PNOM a.gen ←εἰμὶ
+13	ἐγώ.		subj	SBJ p.nom ←εἰμὶ
+## ex 18 | Dem. 4.2 | For what is worst in our affairs, judging by the past, is the very thing that gives the best hope for the future.
+0	ὃ		subj	SBJ p.nom ←ἐστι
+1	γάρ		conj	AuxY g ←ὑπάρχει
+2	ἐστι	*	pred	ATR verb.ind ←τοῦτο
+3	χείριστον	*	pnom	PNOM a.nom ←ἐστι
+4	αὐτῶν	*	attr	ATR p.gen ←χείριστον
+5	ἐκ		conj	AuxP r ←αὐτῶν
+6	τοῦ		art	ATR l.gen ←χρόνου
+7	παρεληλυθότος		attr	ATR verb.ptc ←χρόνου
+8	χρόνου,		adv	ATR n.gen ←ἐκ
+9	τοῦτο		subj	SBJ p.nom ←ὑπάρχει
+10	πρὸς		conj	AuxP r ←βέλτιστον
+11	τὰ		art	ATR l.acc ←μέλλοντα
+12	μέλλοντα		adv	ADV verb.ptc ←πρὸς
+13	βέλτιστον		pnom	PNOM a.nom ←ὑπάρχει
+14	ὑπάρχει.		pred	PRED verb.ind
+## ex 19 | Isoc. 15.206 | …so that it is clear to everyone that they have received the same education.
+0	ὥστε		conj	AuxC c ←οὕτως
+1	πᾶσιν		iobj	OBJ p.dat ←εἶναι
+2	εἶναι		ipred	ADV verb.inf ←ὥστε
+3	φανερὸν		pnom	PNOM a.acc ←εἶναι
+4	ὅτι		conj	AuxC c ←εἶναι
+5	τῆς	*	art	ATR l.gen ←παιδείας
+6	αὐτῆς	*	attr	ATR p.gen ←παιδείας
+7	παιδείας	*	iobj	OBJ n.gen ←μετεσχήκασι
+8	μετεσχήκασι	*	pred	SBJ verb.ind ←ὅτι
+## ex 20 | Isoc. 1.42 | Consider nothing in human life secure.
+0	νόμιζε		pred	PRED verb.imp
+1	μηδὲν	*	isubj	SBJ p.acc ←εἶναι
+2	εἶναι	*	ipred	OBJ verb.inf ←νόμιζε
+3	τῶν	*	art	ATR l.gen ←ἀνθρωπίνων
+4	ἀνθρωπίνων	*	attr	ATR a.gen ←βέβαιον
+5	βέβαιον·		pnom	PNOM a.acc ←εἶναι

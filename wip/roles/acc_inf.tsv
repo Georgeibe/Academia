@@ -1,0 +1,196 @@
+## ex 1 | Xen. Mem. 4.4.12 | For I say that what is lawful is just.
+0	φημὶ		pred	PRED verb.ind
+1	γὰρ		conj	AuxY g ←φημὶ
+2	ἐγὼ		subj	SBJ p.nom ←φημὶ
+3	τὸ	*	art	ATR l.acc ←νόμιμον
+4	νόμιμον	*	isubj	SBJ a.acc ←εἶναι
+5	δίκαιον	*	pnom	PNOM a.acc ←εἶναι
+6	εἶναι	*	ipred	OBJ verb.inf ←φημὶ
+## ex 2 | Xen. Anab. 1.2.12 | It was also said that Cyrus had slept with the Cilician queen.
+0	ἐλέγετο		pred	PRED verb.ind
+1	δὲ		conj	AuxY c ←ἐλέγετο
+2	καὶ		conj	AuxZ c ←συγγενέσθαι
+3	συγγενέσθαι	*	ipred	SBJ verb.inf ←ἐλέγετο
+4	Κῦρον	*	isubj	SBJ n.acc ←συγγενέσθαι
+5	τῇ	*	art	ATR l.dat ←Κιλίσσῃ
+6	Κιλίσσῃ	*	iobj	OBJ n.dat ←συγγενέσθαι
+## ex 3 | Thuc. 2.5.6 | That is the Thebans’ account, and they claim that the Plataeans confirmed it on oath.
+0	Θηβαῖοι		subj	SBJ a.nom ←λέγουσι
+1	μὲν		conj	AuxY g ←καὶ
+2	ταῦτα		obj	OBJ p.acc ←καὶ
+3	λέγουσι		pred	PRED_CO verb.ind ←καὶ
+4	καὶ		conj	COORD c
+5	ἐπομόσαι	*	ipred	OBJ verb.inf ←φασὶν
+6	φασὶν		pred	PRED_CO verb.ind ←καὶ
+7	αὐτούς	*	isubj	SBJ p.acc ←ἐπομόσαι
+## ex 4 | Thuc. 5.27.2 | And they said that many would come over to them out of hatred for the Lacedaemonians.
+0	ἔφασαν		pred	PRED verb.ind
+1	δὲ		conj	AuxY c ←ἔφασαν
+2	πολλοὺς	*	isubj	SBJ a.acc ←προσχωρήσεσθαι
+3	προσχωρήσεσθαι	*	ipred	OBJ verb.inf ←ἔφασαν
+4	μίσει		adv	ADV n.dat ←προσχωρήσεσθαι
+5	τῶν		art	ATR l.gen ←Λακεδαιμονίων
+6	Λακεδαιμονίων.		attr	ATR a.gen ←μίσει
+## ex 5 | Dem. 7.26 | And he claims that Amphipolis belongs to him.
+0	φησὶ		pred	PRED verb.ind
+1	δ’		conj	AuxY c ←φησὶ
+2	Ἀμφίπολιν	*	isubj	SBJ n.acc ←εἶναι
+3	ἑαυτοῦ	*	pnom	ATR p.gen ←Ἀμφίπολιν
+4	εἶναι	*	ipred	OBJ verb.inf ←φησὶ
+## ex 6 | Xen. Anab. 1.7.14 | For he expected the King to give battle that very day.
+0	ᾤετο		pred	PRED verb.ind
+1	γὰρ		conj	AuxY g ←ᾤετο
+2	ταύτῃ	*	attr	ATR p.dat ←ἡμέρᾳ
+3	τῇ	*	art	ATR l.dat ←ἡμέρᾳ
+4	ἡμέρᾳ	*	adv	ADV n.dat ←μαχεῖσθαι
+5	μαχεῖσθαι	*	ipred	OBJ verb.inf ←ᾤετο
+6	βασιλέα	*	isubj	SBJ n.acc ←μαχεῖσθαι
+## ex 7 | Xen. Mem. 1.1.5 | But if he trusted in the gods, how could he believe that there are no gods?
+0	πιστεύων		ipred	ADV verb.ptc ←ἐνόμιζεν
+1	δὲ		conj	AuxY b ←ἐνόμιζεν
+2	θεοῖς		iobj	OBJ n.dat ←πιστεύων
+3	πῶς		adv	ADV d ←ἐνόμιζεν
+4	οὐκ	*	conj	AuxZ d ←εἶναι
+5	εἶναι	*	ipred	OBJ verb.inf ←ἐνόμιζεν
+6	θεοὺς	*	isubj	SBJ n.acc ←εἶναι
+7	ἐνόμιζεν;		pred	PRED verb.ind
+## ex 8 | Lys. 12.14 | For he believed that Theognis would do anything if someone gave him money.
+0	ἡγεῖτο		pred	PRED verb.ind
+1	γὰρ		conj	AuxY g ←ἡγεῖτο
+2	ἅπαν	*	obj	OBJ a.acc ←ποιήσειν
+3	ποιήσειν	*	ipred	OBJ verb.inf ←ἡγεῖτο
+4	αὐτόν	*	isubj	SBJ p.acc ←ποιήσειν
+5	εἴ		conj	AuxC c ←ποιήσειν
+6	τις		subj	SBJ p.nom ←διδοίη
+7	ἀργύριον		obj	OBJ n.acc ←διδοίη
+8	διδοίη.		pred	ADV verb.opt ←εἴ
+## ex 9 | Isoc. 16.31 | For I think that he won her, too, as a prize for valour.
+0	ἡγοῦμαι		pred	PRED verb.ind
+1	γὰρ		conj	AuxY g ←ἡγοῦμαι
+2	καὶ		conj	AuxZ c ←ταύτην
+3	ταύτην	*	obj	SBJ p.acc ←λαβεῖν
+4	ἀριστεῖον	*	pnom	OCOMP a.acc ←λαβεῖν
+5	αὐτὸν	*	isubj	SBJ p.acc ←λαβεῖν
+6	λαβεῖν	*	ipred	OBJ verb.inf ←ἡγοῦμαι
+## ex 10 | Isoc. 1.42 | Consider that nothing in human life is secure.
+0	νόμιζε		pred	PRED verb.imp
+1	μηδὲν	*	isubj	SBJ p.acc ←εἶναι
+2	εἶναι	*	ipred	OBJ verb.inf ←νόμιζε
+3	τῶν	*	art	ATR l.gen ←ἀνθρωπίνων
+4	ἀνθρωπίνων	*	attr	ATR a.gen ←βέβαιον
+5	βέβαιον	*	pnom	PNOM a.acc ←εἶναι
+## ex 11 | Dem. 20.167 | For I think that nothing of what has been said has escaped you.
+0	οἶμαι		pred	PRED verb.ind
+1	γὰρ		conj	AuxY g ←οἶμαι
+2	ὑμᾶς	*	isubj	SBJ p.acc ←ἀγνοεῖν
+3	οὐδὲν	*	obj	OBJ p.acc ←ἀγνοεῖν
+4	ἀγνοεῖν	*	ipred	OBJ verb.inf ←οἶμαι
+5	τῶν	*	art	ATR l.gen ←εἰρημένων
+6	εἰρημένων	*	attr	ATR verb.ptc ←οὐδὲν
+## ex 12 | Dem. 16.18 | But I think we would then be in danger over many things.
+0	περὶ		conj	AuxP r ←εἶναι
+1	πολλῶν		adv	ADV a.gen ←περὶ
+2	δ’		conj	AuxY c ←οἶμαι
+3	ἂν		conj	AuxY g ←οἶμαι
+4	οἶμαι		pred	PRED verb.ind
+5	κίνδυνον	*	isubj	SBJ n.acc ←γενέσθαι
+6	ἡμῖν	*	iobj	ADV p.dat ←γενέσθαι
+7	γενέσθαι	*	ipred	OBJ verb.inf ←οἶμαι
+## ex 13 | Pl. Apol. 37c | And why should I live in prison, a slave to whatever officials are appointed at the time — the Eleven?
+0	καὶ		conj	AuxY b ←δεῖ
+1	τί		adv	ADV p.acc ←δεῖ
+2	με	*	isubj	SBJ p.acc ←ζῆν
+3	δεῖ		pred	PRED verb.ind
+4	ζῆν	*	ipred	SBJ verb.inf ←δεῖ
+5	ἐν		conj	AuxP r ←ζῆν
+6	δεσμωτηρίῳ,		adv	ADV n.dat ←ἐν
+7	δουλεύοντα	*	ipred	ADV verb.ptc ←ζῆν
+8	τῇ		art	ATR l.dat ←ἀρχῇ
+9	ἀεὶ		adv	ADV d ←καθισταμένῃ
+10	καθισταμένῃ		attr	ADV verb.ptc ←ἀρχῇ
+11	ἀρχῇ,		iobj	OBJ_AP n.dat ←,
+12	τοῖς		art	ATR l.dat ←ἕνδεκα
+13	ἕνδεκα;		attr	OBJ_AP m ←,
+## ex 14 | Lys. 9.13 | But you must know not only the grounds of the charge but also the cause of the enmity.
+0	δεῖ		pred	PRED verb.ind
+1	δ’		conj	AuxY c ←δεῖ
+2	ὑμᾶς	*	isubj	SBJ p.acc ←εἰδέναι
+3	μὴ		conj	AuxZ d ←μόνον
+4	μόνον		adv	ADV d ←αἰτίαν
+5	τοῦ		art	ATR l.gen ←ἐγκλήματος
+6	ἐγκλήματος		attr	ATR_CO n.gen ←ἀλλὰ
+7	τὴν		art	ATR l.acc ←αἰτίαν
+8	αἰτίαν		obj	OBJ n.acc ←εἰδέναι
+9	ἀλλὰ		conj	COORD c ←αἰτίαν
+10	καὶ		conj	AuxZ c ←ἔχθρας
+11	τῆς		art	ATR l.gen ←ἔχθρας
+12	ἔχθρας		attr	ATR_CO n.gen ←ἀλλὰ
+13	τὴν		art	ATR l.acc ←πρόφασιν
+14	πρόφασιν		obj	OBJ n.acc ←εἰδέναι
+15	εἰδέναι	*	ipred	SBJ verb.inf ←δεῖ
+## ex 15 | Xen. Cyr. 3.3.44 | Men of Assyria, now is the time to be brave men.
+0	ἄνδρες		-	ExD n.voc ←δεῖ
+1	Ἀσσύριοι,		attr	ATR a.voc ←ἄνδρες
+2	νῦν		adv	ADV d ←δεῖ
+3	δεῖ		pred	PRED verb.ind
+4	ἄνδρας	*	pnom	SBJ n.acc ←εἶναι
+5	ἀγαθοὺς	*	attr	ATR a.acc ←ἄνδρας
+6	εἶναι	*	ipred	SBJ verb.inf ←δεῖ
+## ex 16 | Lys. 30.29 | The same man may not serve twice as under-secretary to the same board…
+0	ὑπογραμματεῦσαι	*	ipred	SBJ verb.inf ←ἔξεστι
+1	μὲν		conj	AuxY g ←δὲ
+2	οὐκ		conj	AuxZ d ←ἔξεστι
+3	ἔξεστι		pred	PRED_CO verb.ind ←δὲ
+4	δὶς		adv	ADV d ←ὑπογραμματεῦσαι
+5	τὸν	*	art	ATR l.acc ←αὐτὸν
+6	αὐτὸν	*	isubj	SBJ p.acc ←ὑπογραμματεῦσαι
+7	τῇ		art	ATR l.dat ←ἀρχῇ
+8	ἀρχῇ		iobj	OBJ n.dat ←ὑπογραμματεῦσαι
+9	τῇ		art	ATR l.dat ←ἀρχῇ
+10	αὐτῇ,		attr	ATR p.dat ←ἀρχῇ
+## ex 17 | Dem. 2.11 | So I say that we must help the Olynthians…
+0	φημὶ		pred	PRED verb.ind
+1	δὴ		conj	AuxY g ←φημὶ
+2	δεῖν	*	ipred	OBJ verb.inf ←φημὶ
+3	ἡμᾶς	*	isubj	SBJ p.acc ←βοηθεῖν
+4	τοῖς	*	art	ATR l.dat ←Ὀλυνθίοις
+5	μὲν	*	conj	AuxY g ←βοηθεῖν
+6	Ὀλυνθίοις	*	iobj	OBJ n.dat ←βοηθεῖν
+7	βοηθεῖν	*	ipred	SBJ verb.inf ←δεῖν
+## ex 18 | Pl. Euthphr. 8c | Or do they actually admit that they do wrong, Euthyphro, and yet, while admitting it, claim that they need not pay the penalty?
+0	ἦ		conj	AuxY g ←καὶ
+1	καὶ		conj	AuxY b ←καὶ
+2	ὁμολογοῦσιν,		pred	PRED_CO verb.ind ←καὶ
+3	ὦ		conj	AuxZ i ←Εὐθύφρων
+4	Εὐθύφρων,		-	ExD n.voc ←καὶ
+5	ἀδικεῖν,		ipred	OBJ verb.inf ←ὁμολογοῦσιν
+6	καὶ		conj	COORD b
+7	ὁμολογοῦντες		ipred	ADV verb.ptc ←φασὶ
+8	ὅμως		adv	ADV d ←φασὶ
+9	οὐ	*	conj	AuxZ d ←δεῖν
+10	δεῖν	*	ipred	OBJ verb.inf ←φασὶ
+11	φασὶ		pred	PRED_CO verb.ind ←καὶ
+12	σφᾶς	*	isubj	SBJ p.acc ←διδόναι
+13	διδόναι	*	ipred	SBJ verb.inf ←δεῖν
+14	δίκην	*	obj	OBJ n.acc ←διδόναι
+## ex 19 | Pl. Apol. 21c | And then I tried to show him that he thought he was wise but was not.
+0	κἄπειτα		adv	ADV d ←ἐπειρώμην
+1	ἐπειρώμην		pred	PRED verb.ind
+2	αὐτῷ		iobj	OBJ p.dat ←δεικνύναι
+3	δεικνύναι		ipred	OBJ verb.inf ←ἐπειρώμην
+4	ὅτι		conj	AuxC c ←δεικνύναι
+5	οἴοιτο	*	pred	OBJ_CO verb.opt ←δ’
+6	μὲν	*	conj	AuxY g ←δ’
+7	εἶναι	*	ipred	OBJ verb.inf ←οἴοιτο
+8	σοφός	*	pnom	PNOM a.nom ←εἶναι
+9	εἴη		pred	OBJ_CO verb.opt ←δ’
+10	δ’		conj	COORD b ←ὅτι
+11	οὔ.		conj	AuxZ d ←εἴη
+## ex 20 | Xen. Symp. 3.4 | For I think I am able to make people better.
+0	ἀνθρώπους		obj	OBJ n.acc ←ποιεῖν
+1	γὰρ		conj	AuxY g ←οἶμαι
+2	οἶμαι		pred	PRED verb.ind
+3	ἱκανὸς	*	pnom	PNOM a.nom ←εἶναι
+4	εἶναι	*	ipred	OBJ verb.inf ←οἶμαι
+5	βελτίους		pnom	OCOMP a.acc ←ποιεῖν
+6	ποιεῖν.		ipred	ADV verb.inf ←ἱκανὸς

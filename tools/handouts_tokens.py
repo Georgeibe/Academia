@@ -62,7 +62,15 @@ def site_page(anchor):
         idx = [i for p_ in d['pages'][max(0, pi - 1):pi + 2] for sc in p_[1] for i in range(sc[2][0] - 1, sc[2][1])]   # neighbouring pages too: sentences cross page breaks
         SITE[anchor] = (d, idx)
     return SITE[anchor]
+_RF = ('reflexive pronoun', 'возвратное местоимение', 'უკუქცევითი ნაცვალსახელი')
+REFL = {k: _RF for k in ('ἑαυτοῦ', 'ἐμαυτοῦ', 'σεαυτοῦ', 'σαυτοῦ', 'αὑτοῦ', 'ἡμῶν αὐτῶν')}
+REFL['ἀλλήλων'] = ('reciprocal pronoun', 'взаимное местоимение', 'ურთიერთობითი ნაცვალსახელი')
 FIX = {}
+def fixlem(w, lem):
+    # the treebank sometimes lemmatizes οὐδέ / μηδέ (also elided) as δέ
+    k = wn(w)
+    if lem == 'δέ' and k.startswith(('οὐδ', 'μηδ')): return 'οὐδέ' if k.startswith('οὐ') else 'μηδέ'
+    return lem
 for ln in open(os.path.join(here, 'handouts_token_fixes.tsv'), encoding='utf8'):
     q = ln.rstrip('\n').split('|')
     if len(q) == 5 and not ln.startswith('#'): FIX[(q[0], int(q[1]), q[2])] = (q[3], q[4])
@@ -122,6 +130,7 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
                 sw = d['W'][SM[qi]]; Ls = d['L'][sw[1]]; Ps = d['P'][sw[2]]; tot += 1; lem = Ls[0]
                 occ = sum(1 for ww in words[:qi] if wn(ww) == wn(w)) + 1
                 fx = FIX.get((H['id'], H['examples'].index(e) + 1, w.strip('.,;·:!?()«»“”'))) or FIX.get((H['id'], H['examples'].index(e) + 1, f"{w.strip('.,;·:!?()«»“”')}#{occ}"))
+                if fixlem(w, lem) != lem: fx = (fixlem(w, lem), fx[1] if fx else '')
                 if fx and fx[0] and fx[0] != lem:
                     lem = fx[0]; h = LEX.get(lem); Ls = [lem, h[1], h[2], h[3], h[4], h[6], h[5]] if h else [lem, lem, 'particle', '', '', 0, '']
                 if lem not in Li: Li[lem] = len(L); L.append((list(Ls[:7]) + [''] * 7)[:7])
@@ -144,7 +153,7 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
                     if forms[j] + forms[j + 1] == k or (forms[j + 1] == k): hit = j + 1; break
             if hit is None: miss += 1; e['w'].append(None); continue
             x = gw[hit]; forms[hit] = '\0'
-            lem = MERGE.get(N(x['lemma']), N(x['lemma']))
+            lem = fixlem(w, MERGE.get(N(x['lemma']), N(x['lemma'])))
             if lem not in Li:
                 h = LEX.get(lem)
                 Li[lem] = len(L)
@@ -163,6 +172,14 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
             if fx and fx[1] and not pe: print('parse not on site:', fx[1])
             if trip[0] not in Pi: Pi[trip[0]] = len(P); P.append(trip)
             e['w'].append(len(W)); W.append([w.strip('.,;·:!?()«»“”'), Li[lem], Pi[trip[0]]])
+    # reflexive and reciprocal pronouns: the treebank parse says only 'personal pronoun'
+    for ww in W:
+        lem = L[ww[1]][0]; tr0 = P[ww[2]]
+        kind = REFL.get(lem)
+        if kind and tr0[0].startswith('personal pronoun'):
+            new = [tr0[0].replace('personal pronoun', kind[0]), tr0[1].replace('личное местоимение', kind[1]), tr0[2].replace('პირის ნაცვალსახელი', kind[2])]
+            if new[0] not in Pi: Pi[new[0]] = len(P); P.append(new)
+            ww[2] = Pi[new[0]]
     H['D'] = {'W': W, 'L': L, 'P': P}
     json.dump(H, open(p, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 print('words', tot, 'not aligned', miss)

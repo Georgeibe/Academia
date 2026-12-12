@@ -1,0 +1,302 @@
+## ex 1 | Xen. Anab. 1.2.6 | Having crossed this river, he marches through Phrygia one stage, eight parasangs, to Colossae, an inhabited city, prosperous and large.
+0	τοῦτον		obj	OBJ p.acc ←διαβὰς
+1	διαβὰς		ipred	ADV verb.ptc ←ἐξελαύνει
+2	ἐξελαύνει	*	pred	PRED verb.ind
+3	διὰ		conj	AuxP r ←ἐξελαύνει
+4	Φρυγίας		adv	ADV n.gen ←διὰ
+5	σταθμὸν	*	adv	OBJ n.acc ←ἐξελαύνει
+6	ἕνα	*	attr	ATR m.acc ←σταθμὸν
+7	παρασάγγας	*	adv	ATR n.acc ←σταθμὸν
+8	ὀκτὼ	*	attr	ATR m ←παρασάγγας
+9	εἰς		conj	AuxP r ←ἐξελαύνει
+10	Κολοσσάς,		adv	OBJ n.acc ←εἰς
+11	πόλιν		attr	APOS n.acc ←παρασάγγας
+12	οἰκουμένην		attr	ATR_CO n.acc ←καὶ
+13	καὶ		conj	AuxY c ←καὶ
+14	εὐδαίμονα		attr	ATR_CO a.acc ←καὶ
+15	καὶ		conj	COORD c ←πόλιν
+16	μεγάλην.		attr	ATR_CO a.acc ←καὶ
+## ex 2 | Xen. Anab. 2.4.13 | Near it there was a large and populous city called Sittace, fifteen stades from the river.
+0	πρὸς		conj	AuxP r ←ἦν
+1	ᾧ		adv	ADV p.dat ←πρὸς
+2	πόλις		subj	SBJ n.nom ←ἦν
+3	ἦν		pred	PRED verb.ind
+4	μεγάλη		attr	ATR_CO a.nom ←καὶ
+5	καὶ		conj	COORD c ←πόλις
+6	πολυάνθρωπος		attr	ATR_CO a.nom ←καὶ
+7	ᾗ		iobj	ADV p.dat ←E
+8	ὄνομα		subj	SBJ n.nom ←E
+9	Σιττάκη,		pnom	SBJ n.nom ←E
+10	ἀπέχουσα	*	ipred	ADV verb.ptc ←ἦν
+11	τοῦ		art	ATR l.gen ←ποταμοῦ
+12	ποταμοῦ		iobj	ATR n.gen ←σταδίους
+13	σταδίους	*	adv	ADV n.acc ←ἀπέχουσα
+14	πεντεκαίδεκα	*	attr	ATR m ←σταδίους
+## ex 3 | Xen. Anab. 4.3.2 | For all the seven days that they marched through the land of the Carduchians they had been fighting without a break, and they had suffered more than all that th
+0	ἑπτὰ	*	attr	ATR m ←ἡμέρας
+1	γὰρ		conj	AuxY g ←καὶ
+2	ἡμέρας	*	adv	ADV n.acc ←ἐπορεύθησαν
+3	ὅσασπερ		adv	ATR a.acc ←ἡμέρας
+4	ἐπορεύθησαν		pred	ADV verb.ind ←διετέλεσαν
+5	διὰ		conj	AuxP r ←μαχόμενοι
+6	τῶν		art	ATR l.gen ←Καρδούχων
+7	Καρδούχων		adv	ADV n.gen ←διὰ
+8	πάσας	*	attr	OBJ p.acc ←μαχόμενοι
+9	μαχόμενοι		ipred	ADV verb.ptc ←διετέλεσαν
+10	διετέλεσαν,		pred	PRED_CO verb.ind ←καὶ
+11	καὶ		conj	COORD c
+12	ἔπαθον		pred	PRED_CO verb.ind ←καὶ
+13	κακὰ		obj	OBJ a.acc ←ἔπαθον
+14	ὅσα		obj	OBJ p.acc ←E
+15	οὐδὲ		conj	?
+16	τὰ		art	ATR l.acc ←σύμπαντα
+17	σύμπαντα		obj	OBJ a.acc ←E
+18	ὑπὸ		conj	AuxP r ←ἔπαθον
+19	βασιλέως		iobj	OBJ_CO n.gen ←καὶ
+20	καὶ		conj	COORD c ←ὑπὸ
+21	Τισσαφέρνους.		iobj	OBJ_CO n.gen ←καὶ
+## ex 4 | Xen. Anab. 5.8.24 | Fierce dogs are tied up by day and let loose at night; but this man, if you are wise, you will tie up for the night and let loose for the day.
+0	τοὺς		art	ATR l.acc ←κύνας
+1	μὲν		conj	AuxY g ←δέ
+2	γὰρ		conj	AuxY g ←δέ
+3	κύνας		obj	OBJ n.acc ←διδέασι
+4	τοὺς		art	ATR l.acc ←κύνας
+5	χαλεποὺς		attr	ATR a.acc ←κύνας
+6	τὰς	*	art	ATR l.acc ←ἡμέρας
+7	μὲν	*	conj	AuxY g ←δέ
+8	ἡμέρας	*	adv	ADV n.acc ←διδέασι
+9	διδέασι,		pred	PRED verb.ind
+10	τὰς	*	art	ATR l.acc ←νύκτας
+11	δὲ	*	conj	AuxY c ←δέ
+12	νύκτας	*	adv	ADV n.acc ←ἀφιᾶσι
+13	ἀφιᾶσι,		pred	CO verb.ind ←διδέασι
+14	τοῦτον		obj	OBJ p.acc ←δήσετε
+15	δέ,		conj	AuxY c ←δὲ
+16	ἢν		conj	AuxC c ←δήσετε
+17	σωφρονῆτε,		pred	ADV verb.subj ←ἢν
+18	τὴν	*	art	ATR l.acc ←νύκτα
+19	νύκτα	*	adv	ADV n.acc ←δήσετε
+20	μὲν		conj	AuxY g ←δὲ
+21	δήσετε,		pred	PRED_CO verb.ind ←δὲ
+22	τὴν	*	art	ATR l.acc ←ἡμέραν
+23	δὲ	*	conj	COORD c ←διδέασι
+24	ἡμέραν	*	adv	OBJ n.acc ←ἀφήσετε
+25	ἀφήσετε.		pred	PRED_CO verb.ind ←δὲ
+## ex 5 | Hdt. 1.25.1 | Alyattes the Lydian, after carrying through the war with the Milesians, later died, having reigned fifty-seven years.
+0	Ἀλυάττης		subj	SBJ n.nom ←τελευτᾷ
+1	δὲ		conj	AuxY b ←τελευτᾷ
+2	ὁ		art	ATR l.nom ←Λυδὸς
+3	Λυδὸς		attr	APOS a.nom ←Ἀλυάττης
+4	τὸν		art	ATR l.acc ←πόλεμον
+5	πρὸς		conj	AuxP r ←πόλεμον
+6	Μιλησίους		attr	ATR a.acc ←πρὸς
+7	πόλεμον		obj	OBJ n.acc ←διενείκας
+8	διενείκας		ipred	ADV verb.ptc ←τελευτᾷ
+9	μετέπειτα		adv	ADV d ←τελευτᾷ
+10	τελευτᾷ,		pred	PRED verb.ind
+11	βασιλεύσας	*	ipred	ADV verb.ptc ←τελευτᾷ
+12	ἔτεα	*	adv	ADV n.acc ←βασιλεύσας
+13	ἑπτὰ	*	attr	ATR_CO m ←καὶ
+14	καὶ	*	conj	COORD b ←ἔτεα
+15	πεντήκοντα	*	attr	ATR_CO m ←καὶ
+## ex 6 | Xen. Cyr. 6.3.11 | They were doing this very same thing both yesterday and the day before.
+0	καὶ		conj	AuxY c ←ἔπραττον
+1	ἐχθὲς		adv	ADV d ←ἔπραττον
+2	δὲ		conj	AuxY c ←ἔπραττον
+3	καὶ		conj	AuxY c ←τρίτην
+4	τρίτην	*	attr	ATR a.acc ←ἡμέραν
+5	ἡμέραν	*	adv	ADV n.acc ←ἔπραττον
+6	τὸ		art	ATR l.acc ←τοῦτο
+7	αὐτὸ		attr	ATR p.acc ←ἡμέραν
+8	τοῦτο		obj	OBJ p.acc ←ἔπραττον
+9	ἔπραττον.		pred	PRED verb.ind
+## ex 7 | Xen. Anab. 1.7.8 | When they heard this, they themselves became much more eager and passed the word on to the others.
+0	οἱ		subj	ATR l.nom ←ἀκούσαντες
+1	δὲ		conj	AuxY c ←τε
+2	ταῦτα		obj	OBJ p.acc ←ἀκούσαντες
+3	ἀκούσαντες		ipred	SBJ verb.ptc ←ἦσαν
+4	αὐτοί		attr	SBJ p.nom ←ἦσαν
+5	τε		conj	AuxY c ←καὶ
+6	ἦσαν		pred	PRED_CO verb.ind ←καὶ
+7	πολὺ	*	adv	ADV a.acc ←προθυμότεροι
+8	προθυμότεροι		pnom	PNOM a.nom ←ἦσαν
+9	καὶ		conj	COORD c
+10	τοῖς		art	ATR l.dat ←ἄλλοις
+11	ἄλλοις		iobj	OBJ p.dat ←ἐξήγγελλον
+12	ἐξήγγελλον.		pred	PRED_CO verb.ind ←καὶ
+## ex 8 | Pl. Apol. 17d | Now, for the first time, I have come before a court, at the age of seventy.
+0	νῦν		adv	ADV d ←ἀναβέβηκα
+1	ἐγὼ		subj	SBJ p.nom ←ἀναβέβηκα
+2	πρῶτον		adv	ADV a.acc ←ἀναβέβηκα
+3	ἐπὶ		conj	AuxP r ←ἀναβέβηκα
+4	δικαστήριον		adv	ADV n.acc ←ἐπὶ
+5	ἀναβέβηκα,		pred	PRED verb.ind
+6	ἔτη	*	adv	PNOM n.acc ←γεγονὼς
+7	γεγονὼς	*	ipred	ADV verb.ptc ←ἀναβέβηκα
+8	ἑβδομήκοντα	*	attr	ATR m ←ἔτη
+## ex 9 | Pl. Apol. 21b | And for a long time I was at a loss what he could mean.
+0	καὶ		conj	AuxY b ←ἠπόρουν
+1	πολὺν	*	attr	ATR a.acc ←χρόνον
+2	μὲν		conj	AuxY g ←ἠπόρουν
+3	χρόνον	*	adv	ADV n.acc ←ἠπόρουν
+4	ἠπόρουν		pred	PRED verb.ind
+5	τί		obj	OBJ p.acc ←λέγει
+6	ποτε		adv	ADV d ←λέγει
+7	λέγει·		pred	OBJ verb.ind ←ἠπόρουν
+## ex 10 | Pl. Prt. 309d | — Is Protagoras in town? — Yes, since the day before yesterday.
+0	Πρωταγόρας		subj	?
+1	ἐπιδεδήμηκεν;		pred	?
+2	τρίτην	*	attr	?
+3	γε		conj	?
+4	ἤδη		adv	?
+5	ἡμέραν	*	adv	?
+## ex 11 | Pl. Leg. 3.682d | After staying there some ten years, the Achaeans laid Troy waste.
+0	δέκα	*	attr	ATR m ←ἔτη
+1	δ’		conj	AuxY c ←ἐποίησαν
+2	ἔτη	*	adv	ADV n.acc ←μείναντες
+3	που		adv	ADV d ←μείναντες
+4	μείναντες		ipred	ADV verb.ptc ←ἐποίησαν
+5	Ἀχαιοὶ		subj	SBJ a.nom ←ἐποίησαν
+6	τὴν		art	ATR l.acc ←Τροίαν
+7	Τροίαν		obj	OBJ n.acc ←ἐποίησαν
+8	ἀνάστατον		pnom	OCOMP a.acc ←ἐποίησαν
+9	ἐποίησαν.		pred	PRED verb.ind
+## ex 12 | Pl. Phdr. 229c | No, but lower down, some two or three stades, where we cross over to the sanctuary at Agrae.
+0	οὔκ,		conj	AuxZ d ←E
+1	ἀλλὰ		conj	AuxY c ←E
+2	κάτωθεν		adv	ADV d ←E
+3	ὅσον	*	adv	ATR p.acc ←στάδια
+4	δύ’	*	attr	ATR_CO m ←ἢ
+5	ἢ	*	conj	COORD c ←στάδια
+6	τρία	*	attr	ATR_CO m.acc ←ἢ
+7	στάδια	*	adv	ADV n.acc ←E
+8	ᾗ		adv	ADV d ←διαβαίνομεν
+9	πρὸς		conj	AuxP r ←διαβαίνομεν
+10	τὸ		adv	ADV l.acc ←πρὸς
+11	ἐν		conj	AuxP r ←τὸ
+12	Ἄγρας		attr	ATR n.gen ←ἐν
+13	διαβαίνομεν·		pred	ATR verb.ind ←στάδια
+## ex 13 | Thuc. 2.5.2 | Plataea is seventy stades from Thebes, and the rain that had fallen in the night made them come more slowly.
+0	ἀπέχει	*	pred	PRED_CO verb.ind ←καὶ
+1	δὲ		conj	AuxY c ←καὶ
+2	ἡ		art	ATR l.nom ←Πλάταια
+3	Πλάταια		subj	SBJ n.nom ←ἀπέχει
+4	τῶν		art	ATR l.gen ←Θηβῶν
+5	Θηβῶν		iobj	ATR n.gen ←σταδίους
+6	σταδίους	*	adv	ADV n.acc ←ἀπέχει
+7	ἑβδομήκοντα	*	attr	ATR m ←σταδίους
+8	καὶ		conj	COORD c
+9	τὸ		art	ATR l.nom ←ὕδωρ
+10	ὕδωρ		subj	SBJ n.nom ←ἐποίησε
+11	τὸ		art	ATR l.nom ←γενόμενον
+12	γενόμενον		attr	ATR verb.ptc ←ὕδωρ
+13	τῆς		art	ATR l.gen ←νυκτὸς
+14	νυκτὸς		adv	PNOM n.gen ←γενόμενον
+15	ἐποίησε		pred	PRED_CO verb.ind ←καὶ
+16	βραδύτερον		adv	ADV a.acc ←ἐλθεῖν
+17	αὐτοὺς		isubj	SBJ p.acc ←ἐλθεῖν
+18	ἐλθεῖν·		ipred	OBJ verb.inf ←ἐποίησε
+## ex 14 | Thuc. 4.130.1 | On the next day the Athenians sailed round to the side facing Scione, took the suburb and spent the whole day ravaging the land…, while the three hundred Sciona
+0	τῇ		art	ATR l.dat ←ἡμέρᾳ
+1	δ’		conj	AuxY c ←δὲ
+2	ὑστεραίᾳ		adv	ADV a.dat ←δὲ
+3	οἱ		art	ATR l.nom ←Ἀθηναῖοι
+4	μὲν		conj	AuxY g ←δὲ
+5	Ἀθηναῖοι		subj	SBJ a.nom ←δὲ
+6	περιπλεύσαντες		ipred	ADV verb.ptc ←τε
+7	ἐς		conj	AuxP r ←περιπλεύσαντες
+8	τὸ		adv	ATR l.acc ←προάστειον
+9	πρὸς		conj	AuxP r ←προάστειον
+10	Σκιώνης		attr	ATR n.gen ←πρὸς
+11	τό		art	ATR l.acc ←προάστειον
+12	τε		conj	AuxY c ←καὶ
+13	προάστειον		obj	OBJ n.acc ←εἷλον
+14	εἷλον		pred	PRED_CO verb.ind ←δὲ
+15	καὶ		conj	COORD c
+16	τὴν	*	art	ATR l.acc ←ἡμέραν
+17	ἡμέραν	*	adv	OBJ n.acc ←ἐδῄουν
+18	ἅπασαν	*	attr	ATR p.acc ←ἡμέραν
+19	ἐδῄουν		pred	PRED_CO verb.ind ←καὶ
+20	τὴν		art	ATR l.acc ←γῆν
+21	γῆν		obj	OBJ n.acc ←ἐδῄουν
+22	οἱ		art	ATR l.nom ←τριακόσιοι
+23	δὲ		conj	COORD c ←καὶ
+24	τριακόσιοι		subj	SBJ m.nom ←ἀπεχώρησαν
+25	τῶν		art	ATR l.gen ←Σκιωναίων
+26	Σκιωναίων		attr	ATR a.gen ←τριακόσιοι
+27	τῆς		art	ATR l.gen ←νυκτὸς
+28	ἐπιούσης		attr	ATR verb.ptc ←νυκτὸς
+29	νυκτὸς		adv	ADV n.gen ←ἀπεχώρησαν
+30	ἀπεχώρησαν		pred	PRED_CO verb.ind ←δὲ
+31	ἐπ’		conj	AuxP r ←ἀπεχώρησαν
+32	οἴκου.		adv	OBJ n.gen ←ἐπ’
+## ex 15 | Thuc. 4.118.10 | The truce shall last for one year.
+0	αἱ		art	ATR l.nom ←σπονδαὶ
+1	δὲ		conj	AuxY c ←ἔσονται
+2	σπονδαὶ		subj	SBJ n.nom ←ἔσονται
+3	ἐνιαυτὸν	*	adv	ADV n.acc ←ἔσονται
+4	ἔσονται.		pred	PRED verb.ind
+## ex 16 | Lys. 24.6 | My father left me nothing; my mother died, and I stopped having to support her two years ago; and I have no children yet to look after me.
+0	ἐμοὶ		iobj	OBJ p.dat ←κατέλιπεν
+1	γὰρ		conj	AuxY g ←δέ
+2	ὁ		art	ATR l.nom ←πατὴρ
+3	μὲν		conj	AuxY g ←δέ
+4	πατὴρ		subj	SBJ n.nom ←κατέλιπεν
+5	κατέλιπεν		pred	PRED_CO verb.ind ←δέ
+6	οὐδέν,		obj	OBJ p.acc ←κατέλιπεν
+7	τὴν		art	ATR l.acc ←μητέρα
+8	δὲ		conj	AuxY b ←δέ
+9	μητέρα		obj	OBJ n.acc ←τρέφων
+10	τελευτήσασαν		ipred	ADV verb.ptc ←μητέρα
+11	πέπαυμαι		pred	PRED_CO verb.ind ←δέ
+12	τρέφων		ipred	ADV verb.ptc ←πέπαυμαι
+13	τρίτον	*	attr	ATR a.acc ←ἔτος
+14	ἔτος	*	adv	ADV n.acc ←πέπαυμαι
+15	τουτί	*	attr	ATR p.acc ←ἔτος
+16	παῖδες		subj	SBJ n.nom ←εἰσὶν
+17	δέ		conj	COORD b
+18	μοι		iobj	PNOM p.dat ←εἰσὶν
+19	οὔπω		conj	AuxZ d ←εἰσὶν
+20	εἰσὶν		pred	PRED_CO verb.ind ←δέ
+21	οἵ		subj	SBJ p.nom ←θεραπεύσουσι
+22	με		obj	OBJ p.acc ←θεραπεύσουσι
+23	θεραπεύσουσι.		pred	ATR verb.ind ←παῖδες
+## ex 17 | Lys. 7.10 | And then Proteas too leased it in the same way for three years.
+0	κᾆτα		adv	ADV d ←ἐμισθώσατο
+1	τρία	*	attr	ATR m.acc ←ἔτη
+2	ἔτη	*	adv	ADV n.acc ←ἐμισθώσατο
+3	ὁμοίως		adv	ADV d ←ἐμισθώσατο
+4	καὶ		conj	AuxZ c ←Πρωτέας
+5	Πρωτέας		subj	SBJ n.nom ←ἐμισθώσατο
+6	ἐμισθώσατο.		pred	PRED verb.ind
+## ex 18 | Dem. 6.17 | He has been doing wrong for a long time now, and he himself knows this better than anyone.
+0	ἀδικεῖ		pred	PRED_CO verb.ind ←καὶ
+1	πολὺν	*	attr	ATR a.acc ←χρόνον
+2	ἤδη	*	adv	ADV d ←ἀδικεῖ
+3	χρόνον	*	adv	ADV n.acc ←ἀδικεῖ
+4	καὶ		conj	COORD c
+5	τοῦτ’		obj	OBJ p.acc ←σύνοιδεν
+6	αὐτὸς		subj	ADV p.nom ←σύνοιδεν
+7	ἄριστα		adv	ADV a.acc ←σύνοιδεν
+8	σύνοιδεν		pred	PRED_CO verb.ind ←καὶ
+9	αὑτῷ·		iobj	OBJ p.dat ←σύνοιδεν
+## ex 19 | Dem. 29.41 | …whom it would have been far better to prosecute, if you really had been wronged.
+0	οὓς		obj	OBJ p.acc ←διώκειν
+1	πολὺ	*	adv	ADV a.acc ←κάλλιον
+2	κάλλιον		pnom	PNOM a.nom ←ἦν
+3	ἦν,		pred	PRED verb.ind
+4	εἴπερ		conj	AuxC c ←διώκειν
+5	ἠδίκησο,		pred	ADV verb.ind ←εἴπερ
+6	διώκειν.		ipred	SBJ verb.inf ←ἦν
+## ex 20 | Isoc. 1.19 | For money quickly leaves us, but what we have learned stays with us for all time.
+0	τὰ		subj	SBJ l.nom ←ἀπολείπει
+1	μὲν		conj	AuxY g ←δὲ
+2	γὰρ		conj	AuxY g ←δὲ
+3	ταχέως		adv	ADV d ←ἀπολείπει
+4	ἀπολείπει,		pred	PRED_CO verb.ind ←δὲ
+5	τὰ		subj	SBJ l.nom ←παραμένει
+6	δὲ		conj	COORD c
+7	πάντα	*	attr	ATR p.acc ←χρόνον
+8	τὸν	*	art	ATR l.acc ←χρόνον
+9	χρόνον	*	adv	ADV n.acc ←παραμένει
+10	παραμένει·		pred	PRED_CO verb.ind ←δὲ

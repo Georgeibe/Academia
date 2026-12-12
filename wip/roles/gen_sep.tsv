@@ -1,0 +1,280 @@
+## ex 1 | Xen. Cyr. 8.6.3 | These men I shall not remove from their command, since they have kept well what they were ordered to guard.
+0	τούτους	*	obj	OBJ p.acc ←παύσω
+1	μὲν		conj	AuxY g ←παύσω
+2	οὖν		conj	AuxY g ←παύσω
+3	οὐ	*	conj	AuxZ d ←παύσω
+4	παύσω	*	pred	PRED verb.ind
+5	τῆς	*	art	ATR l.gen ←ἀρχῆς
+6	ἀρχῆς	*	iobj	OBJ n.gen ←παύσω
+7	ἐπεὶ		conj	AuxC c ←παύσω
+8	καλῶς		adv	ADV d ←διαπεφυλάχασι
+9	διαπεφυλάχασι		pred	ADV verb.ind ←ἐπεὶ
+10	τὰ		art	ATR l.acc ←προσταχθέντα
+11	προσταχθέντα·		obj	OBJ verb.ptc ←διαπεφυλάχασι
+## ex 2 | Pl. Symp. 188e | Or if you have some other way of praising the god in mind, praise him — since your hiccups have stopped too.
+0	ἢ		conj	AuxY c ←ἐγκωμίαζε
+1	εἴ		conj	AuxC c ←ἐγκωμίαζε
+2	πως		adv	AuxY d ←ἔχεις
+3	ἄλλως		adv	ADV d ←ἔχεις
+4	ἐν		conj	AuxP r ←ἐγκωμιάζειν
+5	νῷ		adv	ADV n.dat ←ἐν
+6	ἔχεις		pred	ADV verb.ind ←εἴ
+7	ἐγκωμιάζειν		ipred	OBJ verb.inf ←ἔχεις
+8	τὸν		art	ATR l.acc ←θεόν
+9	θεόν,		obj	OBJ n.acc ←ἐγκωμιάζειν
+10	ἐγκωμίαζε,		pred	PRED verb.imp
+11	ἐπειδὴ		conj	AuxC c ←ἐγκωμίαζε
+12	καὶ		conj	AuxZ c ←πέπαυσαι
+13	τῆς	*	art	ATR l.gen ←λυγγὸς
+14	λυγγὸς	*	iobj	OBJ n.gen ←πέπαυσαι
+15	πέπαυσαι	*	pred	ADV verb.ind ←ἐπειδὴ
+## ex 3 | Lys. 19.6 | For by then your anger has subsided: you listen to them and are now willing to accept their proofs.
+0	πεπαυμένοι	*	ipred	ADV verb.ptc ←ἀκροᾶσθε
+1	γὰρ	*	conj	AuxY g ←καὶ
+2	τῆς	*	art	ATR l.gen ←ὀργῆς
+3	ὀργῆς	*	iobj	OBJ n.gen ←πεπαυμένοι
+4	αὐτῶν		iobj	OBJ p.gen ←ἀκροᾶσθε
+5	ἀκροᾶσθε,		pred	PRED_CO verb.ind ←καὶ
+6	καὶ		conj	COORD b
+7	τοὺς		art	ATR l.acc ←ἐλέγχους
+8	ἐλέγχους		obj	OBJ n.acc ←ἀποδέχεσθε
+9	ἤδη		adv	ADV d ←ἐθέλοντες
+10	ἐθέλοντες		ipred	ADV verb.ptc ←ἀποδέχεσθε
+11	ἀποδέχεσθε.		pred	PRED_CO verb.ind ←καὶ
+## ex 4 | Xen. Mem. 1.3.8 | He urged them to keep firmly away from sexual relations with the beautiful.
+0	ἀφροδισίων	*	iobj	OBJ a.gen ←ἀπέχεσθαι
+1	δὲ		conj	AuxY b ←παρῄνει
+2	παρῄνει		pred	PRED verb.ind
+3	τῶν	*	art	ATR l.gen ←ἀφροδισίων
+4	καλῶν	*	attr	ATR a.gen ←ἀφροδισίων
+5	ἰσχυρῶς		adv	ADV d ←ἀπέχεσθαι
+6	ἀπέχεσθαι	*	ipred	OBJ verb.inf ←παρῄνει
+## ex 5 | Isoc. 3.49 | Keep your hands off what belongs to others, so that you may possess your own households more securely.
+0	ἀπέχεσθε	*	pred	PRED verb.imp
+1	τῶν	*	art	ATR l.gen ←ἀλλοτρίων
+2	ἀλλοτρίων	*	iobj	OBJ a.gen ←ἀπέχεσθε
+3	ἵν’		conj	AuxC c ←ἀπέχεσθε
+4	ἀσφαλέστερον		adv	ADV a.acc ←κεκτῆσθε
+5	τοὺς		art	ATR l.acc ←οἴκους
+6	οἴκους		obj	OBJ n.acc ←κεκτῆσθε
+7	τοὺς		art	ATR l.acc ←οἴκους
+8	ὑμετέρους		attr	ATR a.acc ←οἴκους
+9	αὐτῶν		attr	ATR p.gen ←ὑμετέρους
+10	κεκτῆσθε.		pred	ADV verb.subj ←ἵν’
+## ex 6 | Xen. Anab. 4.3.1 | The river was six or seven stades away from the mountains of the Carduchians.
+0	ἀπεῖχε	*	pred	PRED verb.ind
+1	δὲ	*	conj	AuxY c ←ἀπεῖχε
+2	τῶν	*	art	ATR l.gen ←ὀρέων
+3	ὀρέων	*	iobj	OBJ n.gen ←ἀπεῖχε
+4	ὁ		art	ATR l.nom ←ποταμὸς
+5	ποταμὸς		subj	SBJ n.nom ←ἀπεῖχε
+6	ἓξ		attr	ATR_CO m ←ἢ
+7	ἢ		conj	COORD c ←στάδια
+8	ἑπτὰ		attr	ATR_CO m ←ἢ
+9	στάδια		adv	ADV n.acc ←ἀπεῖχε
+10	τῶν	*	art	ATR l.gen ←Καρδούχων
+11	Καρδούχων	*	attr	ATR n.gen ←στάδια
+## ex 7 | Thuc. 3.45.3 | All men, both individually and as communities, are by nature prone to do wrong, and there is no law that will keep them from it, …
+0	πεφύκασί		pred	PRED_CO verb.ind ←καὶ
+1	τε		conj	AuxY c ←καὶ
+2	ἅπαντες		subj	SBJ p.nom ←πεφύκασί
+3	καὶ		conj	AuxY c ←καὶ
+4	ἰδίᾳ		adv	ADV_CO a.dat ←καὶ
+5	καὶ		conj	COORD c ←ἁμαρτάνειν
+6	δημοσίᾳ		adv	ADV_CO d ←καὶ
+7	ἁμαρτάνειν,		ipred	OBJ verb.inf ←πεφύκασί
+8	καὶ		conj	COORD c
+9	οὐκ	*	conj	AuxZ d ←ἔστι
+10	ἔστι	*	pred	PRED_CO verb.ind ←καὶ
+11	νόμος	*	subj	SBJ n.nom ←ἔστι
+12	ὅστις	*	subj	SBJ p.nom ←ἀπείρξει
+13	ἀπείρξει	*	pred	ATR verb.ind ←νόμος
+14	τούτου	*	iobj	OBJ p.gen ←ἀπείρξει
+## ex 8 | Xen. Anab. 6.6.16 | For in this way you would be cleared of the charge.
+0	οὕτω		adv	ADV d ←εἴητε
+1	γὰρ		conj	AuxY g ←εἴητε
+2	ἂν		conj	AuxY g ←εἴητε
+3	ὑμεῖς		subj	SBJ p.nom ←εἴητε
+4	ἀπολελυμένοι	*	pnom	PNOM verb.ptc ←εἴητε
+5	τῆς	*	art	ATR l.gen ←αἰτίας
+6	αἰτίας	*	iobj	OBJ n.gen ←ἀπολελυμένοι
+7	εἴητε.		pred	PRED verb.opt
+## ex 9 | Xen. Cyr. 8.3.47 | “Only,” he said, “release me from this responsibility; for if I have leisure from these things, …”
+0	μόνον,		adv	?
+1	ἔφη,		pred	?
+2	ἐμὲ	*	obj	?
+3	ἀπόλυσον	*	pred	?
+4	ταύτης	*	attr	?
+5	τῆς	*	art	?
+6	ἐπιμελείας	*	iobj	?
+7	ἢν		conj	?
+8	γὰρ		conj	?
+9	ἐγὼ		subj	?
+10	σχολὴν		obj	?
+11	ἄγω		pred	?
+12	ἀπὸ		conj	?
+13	τούτων,		adv	?
+## ex 10 | Isoc. 5.101 | But now this man (the King himself) has rid them of that fear.
+0	νῦν		adv	ADV d ←ἀπήλλαξεν
+1	δ’		conj	AuxY c ←ἀπήλλαξεν
+2	οὗτος		subj	SBJ p.nom ←ἀπήλλαξεν
+3	ἀπήλλαξεν	*	pred	PRED verb.ind
+4	αὐτοὺς	*	obj	OBJ p.acc ←ἀπήλλαξεν
+5	τοῦ	*	art	ATR l.gen ←δέους
+6	δέους	*	iobj	OBJ n.gen ←ἀπήλλαξεν
+7	τούτου	*	attr	ATR p.gen ←δέους
+## ex 11 | Pl. Apol. 41d | Nor has what has happened to me now come about by chance: it is clear to me that it was better for me to die now and be rid of my troubles.
+0	οὐδὲ		conj	?
+1	τὰ		art	ATR l.nom ←πράγματα
+2	ἐμὰ		subj	SBJ a.nom ←γέγονεν
+3	νῦν		adv	ADV d ←γέγονεν
+4	ἀπὸ		conj	AuxP r ←γέγονεν
+5	τοῦ		art	ATR l.gen ←αὐτομάτου
+6	αὐτομάτου		adv	PNOM a.gen ←ἀπὸ
+7	γέγονεν,		pred	PRED_CO verb.ind ←ἀλλά
+8	ἀλλά		conj	COORD b
+9	μοι		iobj	ADV p.dat ←δῆλόν
+10	δῆλόν		pnom	PNOM a.nom ←ἐστι
+11	ἐστι		pred	PRED_CO verb.ind ←ἀλλά
+12	τοῦτο,		subj	SBJ_AP p.nom ←,
+13	ὅτι		conj	AuxC c ←,
+14	ἤδη		adv	ADV d ←τεθνάναι
+15	τεθνάναι		ipred	SBJ_CO verb.inf ←καὶ
+16	καὶ		conj	COORD b ←ἦν
+17	ἀπηλλάχθαι	*	ipred	SBJ_CO verb.inf ←καὶ
+18	πραγμάτων	*	iobj	OBJ n.gen ←ἀπηλλάχθαι
+19	βέλτιον		pnom	PNOM a.nom ←ἦν
+20	ἦν		pred	SBJ_AP verb.ind ←ὅτι
+21	μοι.		iobj	ADV p.dat ←βέλτιον
+## ex 12 | Dem. 20.52 | Some of them are deprived of their homeland because of their goodwill towards you.
+0	ὧν		attr	ATR p.gen ←ἔνιοι
+1	ἔνιοι		subj	SBJ a.nom ←στέρονται
+2	διὰ		conj	AuxP r ←στέρονται
+3	τὴν		art	ATR l.acc ←εὔνοιαν
+4	πρὸς		conj	AuxP r ←εὔνοιαν
+5	ὑμᾶς		attr	ATR p.acc ←πρὸς
+6	εὔνοιαν		adv	ADV n.acc ←διὰ
+7	στέρονται	*	pred	PRED verb.ind
+8	τῆς	*	art	ATR l.gen ←πατρίδος
+9	πατρίδος	*	iobj	OBJ n.gen ←στέρονται
+## ex 13 | Thuc. 3.2.3 | …and that unless someone forestalls it at once, they would lose Lesbos.
+0	καὶ		conj	AuxY b ←καὶ
+1	εἰ		conj	AuxC c ←στερήσεσθαι
+2	μή		conj	AuxZ d ←προκαταλήψεται
+3	τις		subj	SBJ p.nom ←προκαταλήψεται
+4	προκαταλήψεται		pred	ADV verb.ind ←εἰ
+5	ἤδη,		adv	ADV d ←προκαταλήψεται
+6	στερήσεσθαι	*	ipred	PRED verb.inf
+7	αὐτοὺς	*	isubj	SBJ p.acc ←στερήσεσθαι
+8	Λέσβου	*	iobj	OBJ n.gen ←στερήσεσθαι
+## ex 14 | Pl. Apol. 36d | For he makes you seem to be happy, while I make you be happy; and he has no need of maintenance, but I do.
+0	ὁ		subj	SBJ l.nom ←ποιεῖ
+1	μὲν		conj	AuxY g ←δὲ
+2	γὰρ		conj	AuxY g ←καὶ
+3	ὑμᾶς		obj	OBJ p.acc ←ποιεῖ
+4	ποιεῖ		pred	PRED_CO verb.ind ←δὲ
+5	εὐδαίμονας		pnom	PNOM a.acc ←εἶναι
+6	δοκεῖν		ipred	OCOMP verb.inf ←ποιεῖ
+7	εἶναι,		ipred	OBJ verb.inf ←δοκεῖν
+8	ἐγὼ		subj	SBJ p.nom ←E
+9	δὲ		conj	COORD b ←καὶ
+10	εἶναι,		ipred	OCOMP verb.inf ←E
+11	καὶ		conj	COORD b
+12	ὁ		subj	SBJ l.nom ←δεῖται
+13	μὲν		conj	AuxY g ←δὲ
+14	τροφῆς	*	iobj	SBJ n.gen ←δεῖται
+15	οὐδὲν	*	adv	ADV p.acc ←δεῖται
+16	δεῖται	*	pred	PRED_CO verb.ind ←δὲ
+17	ἐγὼ		subj	SBJ p.nom ←δέομαι
+18	δὲ		conj	COORD b ←καὶ
+19	δέομαι	*	pred	PRED_CO verb.ind ←δὲ
+## ex 15 | Dem. 1.20 | Money is needed, and without it nothing that ought to be done can be done.
+0	δεῖ	*	pred	PRED_CO verb.ind ←καὶ
+1	δὲ	*	conj	AuxY b ←καὶ
+2	χρημάτων	*	iobj	OBJ n.gen ←δεῖ
+3	καὶ		conj	COORD b
+4	ἄνευ		conj	AuxP r ←ἔστι
+5	τούτων		adv	ADV p.gen ←ἄνευ
+6	οὐδὲν		isubj	SBJ p.acc ←γενέσθαι
+7	ἔστι		pred	PRED_CO verb.ind ←καὶ
+8	γενέσθαι		ipred	SBJ verb.inf ←ἔστι
+9	τῶν		art	ATR l.gen ←δεόντων
+10	δεόντων.		attr	ATR verb.ptc ←οὐδὲν
+## ex 16 | Xen. Anab. 2.2.11 | Now we plan to march by a longer road, but we shall not be short of provisions.
+0	νῦν		adv	ADV d ←ἐπινοοῦμεν
+1	δ’		conj	AuxY c ←δ’
+2	ἐπινοοῦμεν		pred	PRED_CO verb.ind ←δ’
+3	πορεύεσθαι		ipred	OBJ verb.inf ←ἐπινοοῦμεν
+4	μακροτέραν		adv	ADV a.acc ←πορεύεσθαι
+5	μέν,		conj	AuxY g ←δ’
+6	τῶν	*	art	ATR l.gen ←ἐπιτηδείων
+7	δ’	*	conj	COORD c
+8	ἐπιτηδείων	*	iobj	OBJ a.gen ←ἀπορήσομεν
+9	οὐκ	*	conj	AuxZ d ←ἀπορήσομεν
+10	ἀπορήσομεν	*	pred	PRED_CO verb.ind ←δ’
+## ex 17 | Pl. Grg. 472c | So let us set them side by side and see whether they differ at all from each other.
+0	παραβαλόντες		ipred	ADV verb.ptc ←σκεψώμεθα
+1	οὖν		conj	AuxY g ←σκεψώμεθα
+2	παρ’		conj	AuxP r ←παραβαλόντες
+3	ἀλλήλους		adv	OBJ p.acc ←παρ’
+4	σκεψώμεθα		pred	PRED verb.subj
+5	εἴ	*	conj	AuxC c ←σκεψώμεθα
+6	τι	*	adv	OBJ p.acc ←διοίσουσιν
+7	διοίσουσιν	*	pred	OBJ verb.ind ←εἴ
+8	ἀλλήλων	*	iobj	OBJ p.gen ←διοίσουσιν
+## ex 18 | Pl. Apol. 22a | Those with the highest reputation seemed to me, as I searched at the god’s bidding, to be very nearly the most deficient, while others thought inferior were bet
+0	οἱ		art	ATR l.nom ←εὐδοκιμοῦντες
+1	μὲν		conj	AuxY g ←δὲ
+2	μάλιστα		adv	ADV d ←εὐδοκιμοῦντες
+3	εὐδοκιμοῦντες		subj	SBJ verb.ptc ←ἔδοξάν
+4	ἔδοξάν		pred	PRED_CO verb.ind ←δὲ
+5	μοι		iobj	OBJ p.dat ←ἔδοξάν
+6	ὀλίγου	*	iobj	OBJ a.gen ←δεῖν
+7	δεῖν	*	ipred	ADV verb.inf ←ἔδοξάν
+8	τοῦ	*	art	ATR l.gen ←πλείστου
+9	πλείστου	*	iobj	ADV a.gen ←ἐνδεεῖς
+10	ἐνδεεῖς	*	pnom	PNOM a.nom ←εἶναι
+11	εἶναι		ipred	OBJ verb.inf ←ἔδοξάν
+12	ζητοῦντι		ipred	ADV verb.ptc ←ἔδοξάν
+13	κατὰ		conj	AuxP r ←ζητοῦντι
+14	τὸν		art	ATR l.acc ←θεόν
+15	θεόν,		adv	ADV n.acc ←κατὰ
+16	ἄλλοι		subj	SBJ p.nom ←E
+17	δὲ		conj	COORD b
+18	δοκοῦντες		attr	ATR verb.ptc ←ἄλλοι
+19	φαυλότεροι		pnom	PNOM a.nom ←δοκοῦντες
+20	ἐπιεικέστεροι		attr	ATR a.nom ←ἄνδρες
+21	εἶναι		ipred	OBJ verb.inf ←E
+22	ἄνδρες		pnom	PNOM n.nom ←εἶναι
+23	πρὸς		conj	AuxP r ←ἐπιεικέστεροι
+24	τὸ		art	ATR l.acc ←ἔχειν
+25	φρονίμως		adv	ADV d ←ἔχειν
+26	ἔχειν.		ipred	ADV verb.inf ←πρὸς
+## ex 19 | Hdt. 5.55.1 | Driven out of Sparta, Aristagoras went to Athens, which had been freed from its tyrants in the following way.
+0	ἀπελαυνόμενος		ipred	ADV verb.ptc ←ἤιε
+1	δὲ		conj	AuxY b ←ἤιε
+2	ὁ		art	ATR l.nom ←Ἀρισταγόρης
+3	Ἀρισταγόρης		subj	SBJ n.nom ←ἤιε
+4	ἐκ		conj	AuxP r ←ἀπελαυνόμενος
+5	τῆς		art	ATR l.gen ←Σπάρτης
+6	Σπάρτης		adv	OBJ n.gen ←ἐκ
+7	ἤιε		pred	PRED verb.ind
+8	ἐς		conj	AuxP r ←ἤιε
+9	τὰς		art	ATR l.acc ←Ἀθήνας
+10	Ἀθήνας		adv	OBJ n.acc ←ἐς
+11	γενομένας	*	attr	ATR verb.ptc ←Ἀθήνας
+12	τυράννων	*	iobj	OBJ n.gen ←ἐλευθέρας
+13	ὧδε	*	adv	ADV d ←γενομένας
+14	ἐλευθέρας	*	pnom	PNOM a.gen ←γενομένας
+## ex 20 | Pl. Resp. 10.621a | For (he said) it was bare of trees and of everything that the earth grows.
+0	καὶ		conj	AuxY c ←διεξελθόντα
+1	γὰρ		conj	AuxY g ←καὶ
+2	εἶναι		ipred	OBJ_CO verb.inf ←καὶ
+3	αὐτὸ	*	isubj	SBJ p.acc ←εἶναι
+4	κενὸν	*	pnom	PNOM a.acc ←εἶναι
+5	δένδρων	*	iobj	ATR n.gen ←κενὸν
+6	τε		conj	AuxY c ←δένδρων
+7	καὶ		conj	COORD c ←E
+8	ὅσα		obj	OBJ p.acc ←φύει
+9	γῆ		subj	SBJ n.nom ←φύει
+10	φύει.		pred	OBJ_CO verb.ind ←καὶ

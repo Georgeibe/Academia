@@ -1,0 +1,321 @@
+## ex 1 | Xen. Anab. 4.5.33 | When they came to Cheirisophus, they found his men too in their quarters, wearing wreaths of dry hay…
+0	ἐπεὶ		conj	?
+1	δ’		conj	?
+2	ἦλθον		pred	?
+3	πρὸς		conj	?
+4	Χειρίσοφον,		adv	?
+5	κατελάμβανον		pred	?
+6	κἀκείνους		obj	?
+7	σκηνοῦντας		ipred	?
+8	ἐστεφανωμένους		ipred	?
+9	τοῦ	*	art	?
+10	ξηροῦ	*	attr	?
+11	χιλοῦ	*	attr	?
+12	στεφάνοις	*	adv	?
+## ex 2 | Hdt. 8.124.2 | As the prize for valour they gave Eurybiades a wreath of olive, and for wisdom and cleverness they gave Themistocles, too, a wreath of olive.
+0	ἀριστήια		obj	OBJ n.acc ←ἔδοσαν
+1	μέν		conj	AuxY g ←δὲ
+2	νυν		conj	AuxY g ←δὲ
+3	ἔδοσαν		pred	PRED verb.ind
+4	Εὐρυβιάδῃ		iobj	OBJ n.dat ←ἔδοσαν
+5	ἐλαίης	*	attr	ATR n.gen ←στέφανον
+6	στέφανον	*	obj	OBJ n.acc ←ἔδοσαν
+7	σοφίης		adv	ATR_CO n.gen ←καὶ
+8	δὲ		conj	AuxY c ←E
+9	καὶ		conj	COORD c ←Θεμιστοκλέι
+10	δεξιότητος		adv	ATR_CO n.gen ←καὶ
+11	Θεμιστοκλέι		iobj	OBJ_CO n.dat ←καὶ
+12	καὶ		conj	COORD c ←E
+13	τούτῳ		iobj	OBJ_CO p.dat ←καὶ
+14	στέφανον	*	obj	CO n.acc ←στέφανον
+15	ἐλαίης	*	attr	ATR n.gen ←στέφανον
+## ex 3 | Xen. Anab. 6.4.4 | There is a spring of fresh water, flowing abundantly right by the sea, below the commanding height of the place.
+0	κρήνη	*	subj	SBJ_CO n.nom ←καὶ
+1	δὲ		conj	AuxY c ←E
+2	ἡδέος	*	attr	ATR a.gen ←ὕδατος
+3	ὕδατος	*	attr	ATR n.gen ←κρήνη
+4	καὶ		conj	COORD c ←E
+5	ἄφθονος		adv	SBJ_CO a.nom ←καὶ
+6	ῥέουσα		attr	ADV verb.ptc ←E
+7	ἐπ’		conj	AuxP r ←ῥέουσα
+8	αὐτῇ		attr	ATR p.dat ←θαλάττῃ
+9	τῇ		art	ATR l.dat ←θαλάττῃ
+10	θαλάττῃ		adv	ADV n.dat ←ἐπ’
+11	ὑπὸ		conj	AuxP r ←ῥέουσα
+12	τῇ		art	ATR l.dat ←ἐπικρατείᾳ
+13	ἐπικρατείᾳ		adv	ADV n.dat ←ὑπὸ
+14	τοῦ		art	ATR l.gen ←χωρίου
+15	χωρίου.		attr	ATR n.gen ←ἐπικρατείᾳ
+## ex 4 | Xen. Cyr. 2.4.18 | So Cyaxares at once began gathering horsemen and foot-soldiers at the frontier forts, and sent wagons of grain ahead along the road to the forts.
+0	οὕτω		adv	ADV d ←ἥθροιζεν
+1	δὴ		conj	AuxY g ←δὲ
+2	ὁ		art	ATR l.nom ←Κυαξάρης
+3	μὲν		conj	AuxY g ←δὲ
+4	Κυαξάρης		subj	SBJ n.nom ←ἥθροιζεν
+5	εὐθέως		adv	ADV d ←ἥθροιζεν
+6	πρὸς		conj	AuxP r ←ἥθροιζεν
+7	τὰ		art	ATR l.acc ←φρούρια
+8	φρούρια		adv	OBJ n.acc ←πρὸς
+9	ἥθροιζεν		pred	PRED_CO verb.ind ←δὲ
+10	ἱππέας		obj	OBJ_CO n.acc ←καὶ
+11	καὶ		conj	COORD c ←ἥθροιζεν
+12	πεζούς,		obj	OBJ_CO a.acc ←καὶ
+13	καὶ		conj	AuxY c ←δὲ
+14	ἁμάξας	*	obj	OBJ n.acc ←προέπεμπε
+15	δὲ		conj	COORD c
+16	σίτου	*	attr	ATR n.gen ←ἁμάξας
+17	προέπεμπε		pred	PRED_CO verb.ind ←δὲ
+18	τὴν		art	ATR l.acc ←ὁδόν
+19	ἐπὶ		conj	AuxP r ←ὁδόν
+20	τὰ		art	ATR l.acc ←φρούρια
+21	φρούρια		attr	ATR n.acc ←ἐπὶ
+22	ὁδόν.		adv	OBJ n.acc ←προέπεμπε
+## ex 5 | Lys. 12.9 | I said that I was ready to give him a talent of silver.
+0	εἶπον		pred	PRED verb.ind
+1	ὅτι		conj	AuxC c ←εἶπον
+2	τάλαντον	*	obj	OBJ n.acc ←δοῦναι
+3	ἀργυρίου	*	attr	ATR n.gen ←τάλαντον
+4	ἕτοιμος		pnom	PNOM a.nom ←εἴην
+5	εἴην		pred	OBJ verb.opt ←ὅτι
+6	δοῦναι·		ipred	ADV verb.inf ←ἕτοιμος
+## ex 6 | Dem. 42.20 | You naturally grow rich, since you produce more than a thousand medimnoi of grain and over eight hundred measures of wine.
+0	σὺ		subj	SBJ p.nom ←πλουτεῖς
+1	δ’		conj	AuxY c ←πλουτεῖς
+2	πλουτεῖς		pred	PRED verb.ind
+3	εἰκότως,		adv	ADV d ←πλουτεῖς
+4	ἐπειδὰν		conj	AuxC c ←πλουτεῖς
+5	ποιῇς		pred	ADV verb.subj ←ἐπειδὰν
+6	σίτου	*	attr	ATR n.gen ←μεδίμνους
+7	μὲν		conj	AuxY g ←δὲ
+8	μεδίμνους	*	obj	OBJ n.acc ←ποιῇς
+9	πλέον		adv	ATR a.acc ←μεδίμνους
+10	ἢ		conj	AuxC c ←πλέον
+11	χιλίους,		attr	OBJ m.acc ←E
+12	οἴνου	*	attr	ATR n.gen ←μετρήτας
+13	δὲ		conj	AuxY c ←μετρήτας
+14	μετρήτας	*	obj	OBJ n.acc ←E
+15	ὑπὲρ		conj	AuxP r ←E
+16	ὀκτακοσίους.		attr	ADV m.acc ←ὑπὲρ
+## ex 7 | Pl. Lys. 219e | Does he then value an earthenware cup in no way more than his own son, nor three cups of wine more than his son?
+0	ἆρ’		conj	AuxY g ←ποιεῖται
+1	οὖν		conj	AuxY g ←ποιεῖται
+2	τότε		adv	ADV d ←ποιεῖται
+3	οὐδὲν		adv	OBJ p.acc ←ποιεῖται
+4	περὶ		conj	AuxP r ←ποιεῖται
+5	πλείονος		adv	ADV a.gen ←περὶ
+6	ποιεῖται,		pred	PRED verb.ind
+7	κύλικα		obj	APOS_CO n.acc ←ἢ
+8	κεραμέαν		attr	ATR a.acc ←κύλικα
+9	ἢ		conj	COORD c ←οὐδὲν
+10	τὸν		art	ATR l.acc ←ὑὸν
+11	ὑὸν		iobj	APOS_CO n.acc ←ἢ
+12	τὸν		art	ATR l.acc ←ὑὸν
+13	αὑτοῦ,		attr	ATR p.gen ←ὑὸν
+14	οὐδὲ		conj	?
+15	τρεῖς	*	attr	ATR m.acc ←κοτύλας
+16	κοτύλας	*	obj	APOS_CO n.acc ←ἢ
+17	οἴνου	*	attr	ATR n.gen ←κοτύλας
+18	ἢ		conj	COORD c ←ἢ
+19	τὸν		art	ATR l.acc ←ὑόν
+20	ὑόν;		iobj	APOS_CO n.acc ←ἢ
+## ex 8 | Thuc. 2.13.5 | He pointed out that the statue carried forty talents’ weight of refined gold, and that all of it could be removed.
+0	ἀπέφαινε		pred	PRED_CO verb.ind ←καὶ
+1	δ’		conj	AuxY c ←καὶ
+2	ἔχον		ipred	ADV verb.ptc ←ἀπέφαινε
+3	τὸ		art	ATR l.nom ←ἄγαλμα
+4	ἄγαλμα		obj	SBJ n.nom ←ἀπέφαινε
+5	τεσσαράκοντα	*	attr	ATR m ←τάλαντα
+6	τάλαντα	*	obj	OBJ n.acc ←ἔχον
+7	σταθμὸν	*	adv	ATR n.acc ←τάλαντα
+8	χρυσίου	*	attr	ATR n.gen ←σταθμὸν
+9	ἀπέφθου	*	attr	ATR a.gen ←χρυσίου
+10	καὶ		conj	COORD c
+11	περιαιρετὸν		pnom	PNOM a.acc ←εἶναι
+12	εἶναι		ipred	PRED_CO verb.inf ←καὶ
+13	ἅπαν.		isubj	SBJ p.acc ←εἶναι
+## ex 9 | Xen. Cyr. 7.5.22 | Their porches catch fire easily: the doors are made of palm-wood and coated with asphalt, which makes good tinder.
+0	εὔφλεκτα		pnom	PNOM a.nom ←E
+1	δὲ		conj	AuxY c ←E
+2	τὰ		art	ATR l.nom ←πρόθυρα
+3	πρόθυρα		subj	SBJ n.nom ←E
+4	αὐτῶν,		attr	ATR p.gen ←πρόθυρα
+5	φοίνικος	*	adv	OBJ n.gen ←πεποιημέναι
+6	μὲν		conj	AuxY g ←δὲ
+7	αἱ	*	art	ATR l.nom ←θύραι
+8	θύραι	*	subj	SBJ n.nom ←E
+9	πεποιημέναι	*	pnom	ADV_CO verb.ptc ←δὲ
+10	ἀσφάλτῳ		adv	ADV n.dat ←κεχριμέναι
+11	δὲ		conj	COORD c ←E
+12	ὑπεκκαύματι		attr	ADV n.dat ←κεχριμέναι
+13	κεχριμέναι.		pnom	ADV_CO verb.ptc ←δὲ
+## ex 10 | Thuc. 4.31.2 | For there was also an old fort there, built of rough stones, which they thought would be useful to them if they were forced back.
+0	καὶ		conj	AuxY c ←τε
+1	γάρ		conj	AuxY g ←ἦν
+2	τι		attr	ATR p.nom ←ἔρυμα
+3	καὶ		conj	AuxZ c ←ἔρυμα
+4	ἔρυμα	*	subj	SBJ n.nom ←ἦν
+5	αὐτόθι		adv	ADV d ←ἦν
+6	ἦν		pred	PRED verb.ind
+7	παλαιὸν		attr	ATR a.nom ←ἔρυμα
+8	λίθων	*	adv	OBJ n.gen ←πεποιημένον
+9	λογάδην	*	adv	ADV d ←πεποιημένον
+10	πεποιημένον	*	attr	ATR verb.ptc ←ἔρυμα
+11	ὃ		isubj	SBJ p.acc ←εἶναι
+12	ἐνόμιζον		pred	ATR verb.ind ←ἔρυμα
+13	σφίσιν		iobj	ADV p.dat ←ὠφέλιμον
+14	ὠφέλιμον		pnom	PNOM a.acc ←εἶναι
+15	ἂν		conj	AuxY g ←εἶναι
+16	εἶναι,		ipred	OBJ verb.inf ←ἐνόμιζον
+17	εἰ		conj	AuxC c ←εἶναι
+18	καταλαμβάνοι		pred	ADV verb.opt ←εἰ
+19	ἀναχώρησις		subj	SBJ n.nom ←καταλαμβάνοι
+20	βιαιοτέρα.		attr	ATR a.nom ←ἀναχώρησις
+## ex 11 | Pl. Leg. 12.943c | The prize for each shall be a wreath of olive leaves.
+0	στέφανον	*	pnom	SBJ n.acc ←εἶναι
+1	δὲ		conj	AuxY c ←εἶναι
+2	τὸ		art	ATR l.acc ←στέφανον
+3	νικητήριον		isubj	ATR a.acc ←στέφανον
+4	ἑκάστοις		iobj	ADV p.dat ←εἶναι
+5	εἶναι		ipred	OBJ verb.inf ←E
+6	θαλλοῦ	*	attr	ATR n.gen ←νικητήριον
+## ex 12 | Xen. Anab. 3.4.10 | The base was of polished shell-limestone, fifty feet wide and fifty high.
+0	ἦν		pred	PRED verb.ind
+1	δὲ		conj	AuxY c ←ἦν
+2	ἡ	*	art	ATR l.nom ←κρηπὶς
+3	μὲν	*	conj	AuxY g ←ἦν
+4	κρηπὶς	*	subj	SBJ n.nom ←ἦν
+5	λίθου	*	pnom	ATR n.gen ←κρηπὶς
+6	ξεστοῦ	*	attr	ATR a.gen ←κογχυλιάτου
+7	κογχυλιάτου	*	attr	ATR n.gen ←λίθου
+8	τὸ	*	art	ATR l.acc ←εὖρος
+9	εὖρος	*	adv	APOS_CO n.acc ←καὶ
+10	πεντήκοντα	*	attr	ATR m ←ποδῶν
+11	ποδῶν	*	pnom	ATR n.gen ←εὖρος
+12	καὶ		conj	COORD c ←κρηπὶς
+13	τὸ		art	ATR l.acc ←ὕψος
+14	ὕψος		adv	APOS_CO n.acc ←καὶ
+15	πεντήκοντα.		pnom	ATR m ←ὕψος
+## ex 13 | Pl. Criti. 116a | The island on which the palace stood was five stades across.
+0	ἡ		art	ATR l.nom ←νῆσος
+1	δὲ		conj	AuxY c ←εἶχεν
+2	νῆσος,		subj	SBJ n.nom ←εἶχεν
+3	ἐν		conj	AuxP r ←ἦν
+4	ᾗ		pnom	PNOM p.dat ←ἐν
+5	τὰ		art	ATR l.nom ←βασίλεια
+6	βασίλεια		subj	SBJ n.nom ←ἦν
+7	ἦν,		pred	ATR verb.ind ←νῆσος
+8	πέντε	*	attr	ATR m ←σταδίων
+9	σταδίων	*	attr	ATR n.gen ←διάμετρον
+10	τὴν	*	art	ATR l.acc ←διάμετρον
+11	διάμετρον	*	obj	OBJ n.acc ←εἶχεν
+12	εἶχεν.		pred	PRED verb.ind
+## ex 14 | Pl. Meno 82c | So if this side were two feet long and this one two, how many square feet would the whole be?
+0	εἰ		conj	AuxC c ←E
+1	οὖν		conj	AuxY g ←E
+2	εἴη		pred	ADV verb.opt ←εἰ
+3	αὕτη		attr	ATR p.nom ←πλευρὰ
+4	ἡ		art	ATR l.nom ←πλευρὰ
+5	πλευρὰ		subj	SBJ n.nom ←εἴη
+6	δυοῖν	*	attr	ATR m.gen ←ποδοῖν
+7	ποδοῖν	*	pnom	ATR n.gen ←πλευρὰ
+8	καὶ		conj	AuxZ c ←αὕτη
+9	αὕτη		subj	SBJ p.nom ←E
+10	δυοῖν,		pnom	PNOM m.gen ←E
+11	πόσων	*	attr	ATR p.gen ←ποδῶν
+12	ἂν	*	conj	AuxY g ←εἴη
+13	εἴη	*	pred	ATR verb.opt ←αὕτη
+14	ποδῶν	*	pnom	ATR n.gen ←ὅλον
+15	τὸ		art	ATR l.nom ←ὅλον
+16	ὅλον;		subj	SBJ a.nom ←εἴη
+## ex 15 | Dem. 21.88 | ‘But the suit was only for a thousand drachmas.’
+0	ἀλλὰ		conj	AuxY c ←ἦν
+1	χιλίων	*	attr	ATR m.gen ←δραχμῶν
+2	ἡ	*	art	ATR l.nom ←δίκη
+3	δίκη	*	subj	SBJ n.nom ←ἦν
+4	μόνον		adv	ADV d ←ἦν
+5	ἦν	*	pred	PRED verb.ind
+6	δραχμῶν	*	pnom	PNOM n.gen ←ἦν
+## ex 16 | Thuc. 1.48.1 | When the Corinthians were ready, they took three days’ provisions and put out by night from Cheimerium, prepared for a sea battle…
+0	ἐπειδὴ		conj	AuxC c ←καὶ
+1	δὲ		conj	AuxY b ←καὶ
+2	παρεσκεύαστο		pred	ADV verb.ind ←ἐπειδὴ
+3	τοῖς		art	ATR l.dat ←Κορινθίοις
+4	Κορινθίοις,		iobj	OBJ a.dat ←παρεσκεύαστο
+5	λαβόντες		ipred	ADV verb.ptc ←ἀνήγοντο
+6	τριῶν	*	attr	ATR m.gen ←ἡμερῶν
+7	ἡμερῶν	*	attr	ATR n.gen ←σιτία
+8	σιτία	*	obj	OBJ n.acc ←λαβόντες
+9	ἀνήγοντο		pred	PRED_CO verb.ind ←καὶ
+10	ὡς		conj	AuxC c ←ἀνήγοντο
+11	ἐπὶ		conj	AuxP r ←E
+12	ναυμαχίαν		obj	OBJ n.acc ←ἐπὶ
+13	ἀπὸ		conj	AuxP r ←ἀνήγοντο
+14	τοῦ		art	ATR l.gen ←Χειμερίου
+15	Χειμερίου		adv	ADV n.gen ←ἀπὸ
+16	νυκτός		adv	ADV n.gen ←ἀνήγοντο
+## ex 17 | Xen. Anab. 2.6.20 | When he died, he was about thirty years old.
+0	ὅτε		conj	AuxC c ←ἦν
+1	δὲ		conj	AuxY c ←ἦν
+2	ἀπέθνῃσκεν		pred	ADV verb.ind ←ὅτε
+3	ἦν	*	pred	PRED verb.ind
+4	ἐτῶν	*	pnom	PNOM n.gen ←ἦν
+5	ὡς	*	adv	AuxZ c ←τριάκοντα
+6	τριάκοντα	*	attr	ATR m ←ἐτῶν
+## ex 18 | Pl. Leg. 6.755a | Let no Guardian of the Laws hold office for more than twenty years, and let none be put forward for the office who is under fifty.
+0	μὴ		conj	AuxZ d ←μετεχέτω
+1	πλέον		adv	ADV a.acc ←ἀρχέτω
+2	δὲ		conj	AuxY c ←δ’
+3	εἴκοσιν		attr	ATR m ←ἐτῶν
+4	ἐτῶν		iobj	ADV n.gen ←πλέον
+5	νομοφύλαξ		subj	SBJ n.nom ←ἀρχέτω
+6	ἀρχέτω,		pred	PRED_CO verb.imp ←δ’
+7	φερέσθω		pred	PRED_CO verb.imp ←δ’
+8	δ’		conj	COORD c
+9	εἰς		conj	AuxP r ←φερέσθω
+10	τὴν		art	ATR l.acc ←ἀρχὴν
+11	ἀρχὴν		adv	OBJ n.acc ←εἰς
+12	μὴ		conj	AuxZ d ←ἔλαττον
+13	ἔλαττον		adv	ADV a.acc ←γεγονὼς
+14	ἢ		conj	AuxC c ←ἔλαττον
+15	πεντήκοντα	*	attr	ATR m ←ἐτῶν
+16	γεγονὼς	*	ipred	ADV verb.ptc ←φερέσθω
+17	ἐτῶν	*	pnom	ADV n.gen ←ἔλαττον
+## ex 19 | Thuc. 1.113.2 | As they were passing Coronea, they were attacked by the Boeotian exiles from Orchomenus, the Locrians with them, the Euboean exiles and all who shared their vie
+0	πορευομένοις		ipred	ATR verb.ptc ←αὐτοῖς
+1	δ’		conj	AuxY b ←καὶ
+2	αὐτοῖς		iobj	OBJ p.dat ←ἐπιτίθενται
+3	ἐν		conj	AuxP r ←πορευομένοις
+4	Κορωνείᾳ		adv	ADV n.dat ←ἐν
+5	ἐπιτίθενται		pred	PRED_CO verb.ind ←καὶ
+6	οἵ		art	ATR l.nom ←φυγάδες
+7	τε		conj	AuxY b ←καὶ
+8	ἐκ		conj	AuxP r ←φυγάδες
+9	τῆς		art	ATR l.gen ←Ὀρχομενοῦ
+10	Ὀρχομενοῦ		attr	ATR n.gen ←ἐκ
+11	φυγάδες		subj	SBJ_CO n.nom ←καὶ
+12	Βοιωτῶν		attr	ATR n.gen ←φυγάδες
+13	καὶ		conj	AuxY b ←καὶ
+14	Λοκροὶ		subj	SBJ_CO n.nom ←καὶ
+15	μετ’		conj	AuxP r ←Λοκροὶ
+16	αὐτῶν		attr	ATR p.gen ←μετ’
+17	καὶ		conj	AuxY b ←καὶ
+18	Εὐβοέων		attr	ATR n.gen ←φυγάδες
+19	φυγάδες		subj	SBJ_CO n.nom ←καὶ
+20	καὶ		conj	COORD b ←ἐπιτίθενται
+21	ὅσοι	*	subj	SBJ p.nom ←ἦσαν
+22	τῆς	*	art	ATR l.gen ←γνώμης
+23	αὐτῆς	*	attr	ATR p.gen ←γνώμης
+24	γνώμης	*	pnom	PNOM n.gen ←ἦσαν
+25	ἦσαν	*	pred	SBJ_CO verb.ind ←καὶ
+## ex 20 | Isoc. 10.13 | For it does not take the same kind of mind to speak worthily about each of these two kinds of subject…
+0	οὐ		conj	AuxZ d ←ἐστὶν
+1	γὰρ		conj	AuxY g ←δὲ
+2	τῆς	*	art	ATR l.gen ←γνώμης
+3	αὐτῆς	*	attr	ATR p.gen ←γνώμης
+4	γνώμης	*	pnom	ADV n.gen ←ἀξίως
+5	ἐστὶν	*	pred	PRED_CO verb.ind ←δὲ
+6	ἀξίως		adv	ADV d ←εἰπεῖν
+7	εἰπεῖν	*	ipred	SBJ verb.inf ←ἐστὶν
+8	περὶ		conj	AuxP r ←εἰπεῖν
+9	ἑκατέρων		attr	ATR p.gen ←αὐτῶν
+10	αὐτῶν		adv	ADV p.gen ←περὶ

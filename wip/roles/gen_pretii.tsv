@@ -1,0 +1,339 @@
+## ex 1 | Xen. Anab. 1.5.6 | The army ran out of grain, and it could not be bought except in the Lydian market in Cyrus’ barbarian army, at four sigloi for a capithe of wheat flour or barle
+0	τὸ		art	ATR l.acc ←στράτευμα
+1	δὲ		conj	AuxY c ←καὶ
+2	στράτευμα		obj	OBJ n.acc ←ἐπέλιπε
+3	ὁ		art	ATR l.nom ←σῖτος
+4	σῖτος		subj	SBJ n.nom ←ἐπέλιπε
+5	ἐπέλιπε,		pred	PRED_CO verb.ind ←καὶ
+6	καὶ		conj	COORD c
+7	πρίασθαι	*	ipred	SBJ verb.inf ←ἦν
+8	οὐκ		conj	AuxZ d ←ἦν
+9	ἦν		pred	PRED_CO verb.ind ←καὶ
+10	εἰ		conj	PNOM c ←ἦν
+11	μὴ		conj	AuxZ d ←εἰ
+12	ἐν		conj	AuxP r ←εἰ
+13	τῇ		art	ATR l.dat ←ἀγορᾷ
+14	Λυδίᾳ		attr	ATR a.dat ←ἀγορᾷ
+15	ἀγορᾷ		adv	ADV n.dat ←ἐν
+16	ἐν		conj	AuxP r ←εἰ
+17	τῷ		art	ATR l.dat ←βαρβαρικῷ
+18	Κύρου		attr	ATR n.gen ←βαρβαρικῷ
+19	βαρβαρικῷ,		adv	ADV a.dat ←ἐν
+20	τὴν		art	ATR l.acc ←καπίθην
+21	καπίθην		obj	OBJ n.acc ←πρίασθαι
+22	ἀλεύρων		attr	ATR_CO n.gen ←ἢ
+23	ἢ		conj	COORD c ←καπίθην
+24	ἀλφίτων		attr	ATR_CO n.gen ←ἢ
+25	τεττάρων	*	attr	ATR m.gen ←σίγλων
+26	σίγλων	*	adv	ATR n.gen ←ἀλφίτων
+## ex 2 | Pl. Apol. 20b | “Who is he,” I said, “where is he from, and what does he charge?” — “Evenus, Socrates,” he said, “from Paros; five minas.”
+0	“τίς,”		pnom	PNOM p.nom ←E
+1	ἦν		pred	PRED verb.ind
+2	δ’		conj	AuxY b ←ἦν
+3	ἐγώ,		subj	SBJ p.nom ←ἦν
+4	“καὶ		conj	AuxY b ←καὶ
+5	ποδαπός,		pnom	PNOM a.nom ←E
+6	καὶ		conj	COORD b ←ἦν
+7	πόσου	*	adv	OBJ p.gen ←διδάσκει
+8	διδάσκει	*	pred	OBJ_CO verb.ind ←καὶ
+9	“Εὔηνος,”		pnom	PNOM n.nom ←E
+10	ἔφη,		pred	PRED verb.ind
+11	“ὦ		conj	AuxZ i ←Σώκρατες
+12	Σώκρατες,		-	ExD n.voc ←,
+13	Πάριος,		pnom	PNOM a.nom ←E
+14	πέντε	*	attr	ATR m ←μνῶν
+15	μνῶν	*	adv	OBJ n.gen ←E
+## ex 3 | Xen. Mem. 1.2.60 | Some of them, having received small portions from him for nothing, sold them to others at a high price…
+0	ὧν		attr	ATR p.gen ←τινες
+1	τινες		subj	SBJ p.nom ←καὶ
+2	μικρὰ		attr	ATR a.acc ←μέρη
+3	μέρη		obj	OBJ n.acc ←λαβόντες
+4	παρ’		conj	AuxP r ←λαβόντες
+5	ἐκείνου		adv	ADV p.gen ←παρ’
+6	προῖκα		adv	ADV n.acc ←λαβόντες
+7	λαβόντες		ipred	ADV verb.ptc ←καὶ
+8	πολλοῦ	*	adv	ADV a.gen ←ἐπώλουν
+9	τοῖς		art	ATR l.dat ←ἄλλοις
+10	ἄλλοις		iobj	OBJ p.dat ←ἐπώλουν
+11	ἐπώλουν	*	pred	PRED_CO verb.ind ←καὶ
+## ex 4 | Xen. Mem. 3.10.10 | “But tell me, Pistias,” he said, “why do you sell your breastplates for more, though you make them neither stronger nor more costly than the others?”
+0	ἀτάρ,		conj	AuxY g ←λέξον
+1	ἔφη,		pred	PRED verb.ind
+2	λέξον		pred	OBJ verb.imp ←ἔφη
+3	μοι,		iobj	OBJ p.dat ←λέξον
+4	ὦ		conj	AuxZ i ←Πιστία
+5	Πιστία,		-	ExD n.voc ←λέξον
+6	διὰ		conj	AuxP r ←πωλεῖς
+7	τί		adv	ADV p.acc ←διὰ
+8	οὔτ’		conj	?
+9	ἰσχυροτέρους		pnom	OCOMP_CO a.acc ←-τε
+10	οὔτε		conj	?
+11	πολυτελεστέρους		pnom	OCOMP_CO a.acc ←-τε
+12	τῶν		art	ATR l.gen ←ἄλλων
+13	ἄλλων		iobj	ATR p.gen ←πολυτελεστέρους
+14	ποιῶν		ipred	ADV verb.ptc ←πωλεῖς
+15	τοὺς		art	ATR l.acc ←θώρακας
+16	θώρακας		obj	OBJ n.acc ←πωλεῖς
+17	πλείονος	*	adv	ADV a.gen ←πωλεῖς
+18	πωλεῖς	*	pred	OBJ verb.ind ←ἔφη
+## ex 5 | Hdt. 3.139.3 | Syloson, seeing that Darius badly wanted the cloak, said, by some divine stroke of luck: “I will not sell it for any price, but I give it to you as a gift, if i
+0	ὁ		art	ATR l.nom ←Συλοσῶν
+1	δὲ		conj	AuxY c ←λέγει
+2	Συλοσῶν		subj	SBJ n.nom ←λέγει
+3	ὁρέων		ipred	ADV verb.ptc ←λέγει
+4	τὸν		art	ATR l.acc ←Δαρεῖον
+5	Δαρεῖον		obj	OBJ n.acc ←ὁρέων
+6	μεγάλως		adv	ADV d ←ἐπιθυμέοντα
+7	ἐπιθυμέοντα		ipred	OBJ verb.ptc ←ὁρέων
+8	τῆς		art	ATR l.gen ←χλανίδος
+9	χλανίδος,		iobj	OBJ n.gen ←ἐπιθυμέοντα
+10	θείῃ		attr	ATR a.dat ←τύχῃ
+11	τύχῃ		iobj	OBJ n.dat ←χρεώμενος
+12	χρεώμενος		ipred	ADV verb.ptc ←λέγει
+13	λέγει		pred	PRED verb.ind
+14	“ἐγὼ		subj	SBJ p.nom ←δὲ
+15	ταύτην		obj	OBJ p.acc ←πωλέω
+16	πωλέω	*	pred	OBJ_CO verb.ind ←δὲ
+17	μὲν		conj	AuxY g ←δὲ
+18	οὐδενὸς	*	attr	ATR p.gen ←χρήματος
+19	χρήματος	*	adv	OBJ n.gen ←πωλέω
+20	δίδωμι		pred	OBJ_CO verb.ind ←δὲ
+21	δὲ		conj	COORD c ←λέγει
+22	ἄλλως,		adv	ADV d ←δίδωμι
+23	εἴ		conj	AuxC c ←δίδωμι
+24	περ		conj	AuxZ d ←εἴ
+25	οὕτω		adv	ADV d ←γενέσθαι
+26	δεῖ		pred	ADV verb.ind ←εἴ
+27	γενέσθαι		ipred	SBJ verb.inf ←δεῖ
+28	πάντως		adv	ADV d ←γενέσθαι
+29	τοι”.		conj	ADV p.dat ←γενέσθαι
+## ex 6 | Lys. 18.20 | But as it is, you know that some of the property is made to disappear by these men, while things worth a great deal are sold for little.
+0	νῦν		adv	ADV d ←ἐπίστασθε
+1	δ’		conj	AuxY c ←ἐπίστασθε
+2	ἐπίστασθε		pred	PRED verb.ind
+3	ὅτι		conj	AuxC c ←ἐπίστασθε
+4	τὰ		subj	SBJ l.nom ←ἀφανίζεται
+5	μὲν		conj	AuxY g ←δὲ
+6	αὐτῶν		attr	ATR p.gen ←τὰ
+7	ὑπὸ		conj	AuxP r ←ἀφανίζεται
+8	τούτων		iobj	OBJ p.gen ←ὑπὸ
+9	ἀφανίζεται,		pred	OBJ_CO verb.ind ←δὲ
+10	τὰ		art	ATR l.nom ←ἄξια
+11	δὲ		conj	COORD c ←ὅτι
+12	πολλοῦ	*	iobj	ADV a.gen ←ἄξια
+13	ἄξια	*	pnom	PNOM a.nom ←ὄντα
+14	ὄντα		subj	ADV verb.ptc ←πιπράσκεται
+15	ὀλίγου	*	adv	ADV a.gen ←ἄξια
+16	πιπράσκεται	*	pred	OBJ_CO verb.ind ←δὲ
+## ex 7 | Dem. 37.31 | For what we bought for a hundred and five minas you later sold for three talents and two thousand six hundred drachmas.
+0	ἃ		obj	OBJ p.acc ←ἐωνήμεθα
+1	γὰρ		conj	AuxY g ←ἀπέδου
+2	ἡμεῖς		subj	SBJ p.nom ←ἐωνήμεθα
+3	πέντε	*	attr	ATR_CO m ←καὶ
+4	καὶ	*	conj	COORD c ←μνῶν
+5	ἑκατὸν	*	attr	ATR_CO m ←καὶ
+6	μνῶν	*	adv	ADV n.gen ←ἐωνήμεθα
+7	ἐωνήμεθα	*	pred	ATR verb.ind ←ταῦθ’
+8	ταῦθ’		obj	OBJ p.acc ←ἀπέδου
+9	ὕστερον		adv	ADV d ←ἀπέδου
+10	τριῶν	*	attr	ATR m.gen ←ταλάντων
+11	ταλάντων	*	adv	OBJ_CO n.gen ←καὶ
+12	καὶ	*	conj	AuxY c ←καὶ
+13	δισχιλίων	*	adv	OBJ_CO m.gen ←καὶ
+14	καὶ	*	conj	COORD c ←ἀπέδου
+15	ἑξακοσίων	*	adv	OBJ_CO m.gen ←καὶ
+16	ἀπέδου	*	pred	PRED verb.ind
+17	σύ·		subj	SBJ p.nom ←ἀπέδου
+## ex 8 | Xen. Mem. 2.5.2 | For of slaves one is worth perhaps two minas, another not even half a mina, another five minas, and another as much as ten.
+0	τῶν		art	ATR l.gen ←οἰκετῶν
+1	γὰρ		conj	AuxY g ←δὲ
+2	οἰκετῶν		attr	ATR n.gen ←δὲ
+3	ὁ		subj	SBJ l.nom ←ἐστιν
+4	μέν		conj	AuxY g ←ἐστιν
+5	που		adv	AuxY g ←ἐστιν
+6	δυοῖν	*	attr	ATR m.gen ←μναῖν
+7	μναῖν	*	iobj	ADV n.gen ←ἄξιός
+8	ἄξιός	*	pnom	PNOM a.nom ←ἐστιν
+9	ἐστιν	*	pred	PRED_CO verb.ind ←δὲ
+10	ὁ		subj	SBJ l.nom ←E
+11	δὲ		conj	AuxY b ←δὲ
+12	οὐδ’		conj	?
+13	ἡμιμναίου	*	iobj	PNOM n.gen ←E
+14	ὁ		subj	SBJ l.nom ←E
+15	δὲ		conj	AuxY b ←δὲ
+16	πέντε	*	attr	ATR m ←μνῶν
+17	μνῶν	*	iobj	PNOM n.gen ←E
+18	ὁ		subj	SBJ l.nom ←E
+19	δὲ		conj	COORD b
+20	καὶ		conj	AuxZ d ←δέκα
+21	δέκα	*	iobj	PNOM m ←E
+## ex 9 | Pl. Crito 46b | My dear Crito, your eagerness would be worth a great deal, if it had some rightness in it.
+0	ὦ		conj	AuxZ i ←Σώκρατες
+1	φίλε		-	ATR a.voc ←Κρίτων
+2	Κρίτων,		-	ExD n.voc ←E
+3	ἡ		art	ATR l.nom ←προθυμία
+4	προθυμία		subj	SBJ n.nom ←E
+5	σου		attr	ATR p.gen ←προθυμία
+6	πολλοῦ	*	iobj	ADV a.gen ←ἀξία
+7	ἀξία	*	pnom	PNOM a.nom ←E
+8	εἰ		conj	AuxC c ←E
+9	μετά		conj	AuxP r ←εἴη
+10	τινος		attr	ATR p.gen ←ὀρθότητος
+11	ὀρθότητος		adv	PNOM n.gen ←μετά
+12	εἴη·		pred	ADV verb.opt ←εἰ
+## ex 10 | Isoc. 3.29 | For I think everyone would agree that, of all the virtues, self-control and justice are worth the most.
+0	οἶμαι		pred	PRED verb.ind
+1	γὰρ		conj	AuxY g ←οἶμαι
+2	ἐγὼ		subj	SBJ p.nom ←οἶμαι
+3	πάντας		isubj	SBJ p.acc ←ὁμολογῆσαι
+4	ἂν		conj	AuxY g ←ὁμολογῆσαι
+5	ὁμολογῆσαι		ipred	OBJ verb.inf ←οἶμαι
+6	πλείστου	*	iobj	ADV a.gen ←ἀξίας
+7	τῶν		art	ATR l.gen ←ἀρετῶν
+8	ἀρετῶν		attr	ADV n.gen ←ἀξίας
+9	ἀξίας	*	pnom	PNOM a.acc ←εἶναι
+10	εἶναι		ipred	OBJ verb.inf ←οἶμαι
+11	τήν		art	ATR l.acc ←σωφροσύνην
+12	τε		conj	AuxY c ←καὶ
+13	σωφροσύνην		isubj	SBJ_CO n.acc ←καὶ
+14	καὶ		conj	COORD c ←εἶναι
+15	τὴν		art	ATR l.acc ←δικαιοσύνην
+16	δικαιοσύνην.		isubj	SBJ_CO n.acc ←καὶ
+## ex 11 | Xen. Anab. 7.8.9 | To guide them to it she sent her own cousin and Daphnagoras, whom she valued most highly.
+0	ταῦτα		obj	OBJ p.acc ←καθηγησομένους
+1	δὲ		conj	AuxY c ←ἔπεμψε
+2	καθηγησομένους		ipred	ADV verb.ptc ←ἔπεμψε
+3	ἔπεμψε		pred	PRED verb.ind
+4	τόν		art	ATR l.acc ←ἀνεψιὸν
+5	τε		conj	AuxY c ←καὶ
+6	αὑτῆς		attr	ATR p.gen ←ἀνεψιὸν
+7	ἀνεψιὸν		obj	OBJ_CO n.acc ←καὶ
+8	καὶ		conj	COORD c ←ἔπεμψε
+9	Δαφναγόραν,		obj	OBJ_CO n.acc ←καὶ
+10	ὃν		obj	OBJ p.acc ←ἐποιεῖτο
+11	περὶ	*	conj	AuxP r ←ἐποιεῖτο
+12	πλείστου	*	adv	ADV a.gen ←περὶ
+13	ἐποιεῖτο	*	pred	ATR verb.ind ←Δαφναγόραν
+## ex 12 | Pl. Crito 44c | And yet what reputation could be more shameful than this — to be thought to value money more than friends?
+0	καίτοι		conj	AuxY g ←εἴη
+1	τίς		attr	ATR p.nom ←δόξα
+2	ἂν		conj	AuxY g ←εἴη
+3	αἰσχίων		pnom	PNOM a.nom ←εἴη
+4	εἴη		pred	PRED verb.opt
+5	ταύτης		iobj	ADV p.gen ←αἰσχίων
+6	δόξα		subj	SBJ n.nom ←εἴη
+7	ἢ		conj	AuxC c ←ταύτης
+8	δοκεῖν		ipred	APOS verb.inf ←ἢ
+9	χρήματα	*	obj	OBJ n.acc ←ποιεῖσθαι
+10	περὶ	*	conj	AuxP r ←ποιεῖσθαι
+11	πλείονος	*	adv	ADV a.gen ←περὶ
+12	ποιεῖσθαι	*	ipred	OBJ verb.inf ←δοκεῖν
+13	ἢ		conj	AuxC c ←πλείονος
+14	φίλους;		obj	OBJ a.acc ←E
+## ex 13 | Lys. 12.7 | For they thought nothing of killing people, but set great store by getting money.
+0	ἀποκτιννύναι		ipred	OBJ verb.inf ←ἡγοῦντο
+1	μὲν		conj	AuxY g ←δὲ
+2	γὰρ		conj	AuxY g ←δὲ
+3	ἀνθρώπους		obj	OBJ n.acc ←ἀποκτιννύναι
+4	περὶ	*	conj	AuxP r ←ἡγοῦντο
+5	οὐδενὸς	*	adv	ADV p.gen ←περὶ
+6	ἡγοῦντο	*	pred	PRED_CO verb.ind ←δὲ
+7	λαμβάνειν		ipred	OBJ verb.inf ←ἐποιοῦντο
+8	δὲ		conj	COORD b
+9	χρήματα		obj	OBJ n.acc ←λαμβάνειν
+10	περὶ	*	conj	AuxP r ←ἐποιοῦντο
+11	πολλοῦ	*	adv	ADV a.gen ←περὶ
+12	ἐποιοῦντο	*	pred	PRED_CO verb.ind ←δὲ
+## ex 14 | Pl. Apol. 36b | Well then, the man proposes death as my penalty.
+0	τιμᾶται	*	pred	PRED verb.ind
+1	δ’		conj	AuxY b ←τιμᾶται
+2	οὖν		conj	AuxY g ←τιμᾶται
+3	μοι	*	iobj	OBJ p.dat ←τιμᾶται
+4	ὁ		art	ATR l.nom ←ἀνὴρ
+5	ἀνὴρ		subj	SBJ n.nom ←τιμᾶται
+6	θανάτου	*	adv	OBJ n.gen ←τιμᾶται
+## ex 15 | Pl. Apol. 36e | So if I must propose a penalty that is just and fits what I deserve, this is what I propose: free meals in the Prytaneum.
+0	εἰ		conj	AuxC c ←τιμῶμαι
+1	οὖν		conj	AuxY g ←τιμῶμαι
+2	δεῖ		pred	ADV verb.ind ←εἰ
+3	με		isubj	SBJ p.acc ←τιμᾶσθαι
+4	κατὰ		conj	AuxP r ←τιμᾶσθαι
+5	τὸ		art	ATR l.acc ←δίκαιον
+6	δίκαιον		adv	ADV a.acc ←κατὰ
+7	τῆς	*	art	ATR l.gen ←ἀξίας
+8	ἀξίας	*	adv	ATR n.gen ←δίκαιον
+9	τιμᾶσθαι	*	ipred	SBJ verb.inf ←δεῖ
+10	τούτου	*	adv	OBJ_AP p.gen ←,
+11	τιμῶμαι	*	pred	PRED verb.ind
+12	ἐν	*	conj	AuxP r ←σιτήσεως
+13	πρυτανείῳ	*	attr	ATR n.dat ←ἐν
+14	σιτήσεως	*	adv	OBJ_AP n.gen ←,
+## ex 16 | Pl. Apol. 38b | But Plato here, men of Athens, and Crito, Critobulus and Apollodorus urge me to propose a fine of thirty minas, and they will stand surety for it themselves.
+0	Πλάτων		subj	SBJ_CO n.nom ←καὶ
+1	δὲ		conj	AuxY b ←κελεύουσί
+2	ὅδε,		attr	ATR p.nom ←Πλάτων
+3	ὦ		conj	AuxZ i ←ἄνδρες
+4	ἄνδρες		-	ExD n.voc ←κελεύουσί
+5	Ἀθηναῖοι,		-	ATR a.voc ←ἄνδρες
+6	καὶ		conj	AuxY b ←καὶ
+7	Κρίτων		subj	SBJ_CO n.nom ←καὶ
+8	καὶ		conj	AuxY b ←καὶ
+9	Κριτόβουλος		subj	SBJ_CO n.nom ←καὶ
+10	καὶ		conj	COORD b ←κελεύουσί
+11	Ἀπολλόδωρος		subj	SBJ_CO n.nom ←καὶ
+12	κελεύουσί		pred	PRED verb.ind
+13	με	*	obj	OBJ p.acc ←κελεύουσί
+14	τριάκοντα	*	attr	OBJ m ←τιμήσασθαι
+15	μνῶν	*	adv	ATR n.gen ←τριάκοντα
+16	τιμήσασθαι	*	ipred	OBJ_CO verb.inf ←δ’
+17	αὐτοὶ		isubj	AtvV p.nom ←ἐγγυᾶσθαι
+18	δ’		conj	COORD b ←κελεύουσί
+19	ἐγγυᾶσθαι·		ipred	OBJ_CO verb.inf ←δ’
+## ex 17 | Xen. Hell. 5.4.24 | The ephors recalled Sphodrias and put him on trial for his life.
+0	οἱ		art	ATR l.nom ←ἔφοροι
+1	δ’		conj	AuxY c ←τε
+2	ἔφοροι		subj	SBJ n.nom ←τε
+3	ἀνεκάλεσάν		pred	PRED_CO verb.ind ←καὶ
+4	τε		conj	AuxY c ←καὶ
+5	τὸν		art	ATR l.acc ←Σφοδρίαν
+6	Σφοδρίαν		obj	OBJ n.acc ←ἀνεκάλεσάν
+7	καὶ		conj	COORD c
+8	ὑπῆγον	*	pred	PRED_CO verb.ind ←καὶ
+9	θανάτου	*	iobj	OBJ n.gen ←ὑπῆγον
+## ex 18 | Lys. 27.3 | And this is not the first time they have been caught doing wrong: they were tried for bribery once before.
+0	καὶ		conj	AuxY c ←καὶ
+1	οὐ		conj	AuxZ d ←ὤφθησαν
+2	νῦν		adv	ADV d ←ὤφθησαν
+3	πρῶτον		adv	ADV a.acc ←ὤφθησαν
+4	ὤφθησαν		pred	PRED_CO verb.ind ←ἀλλὰ
+5	ἀδικοῦντες,		ipred	ADV verb.ptc ←ὤφθησαν
+6	ἀλλὰ		conj	COORD c
+7	καὶ		conj	AuxZ c ←πρότερον
+8	πρότερον		adv	ADV d ←ἐκρίθησαν
+9	ἤδη		adv	ADV d ←ἐκρίθησαν
+10	δώρων	*	iobj	OBJ n.gen ←ἐκρίθησαν
+11	ἐκρίθησαν	*	pred	PRED_CO verb.ind ←ἀλλὰ
+## ex 19 | Dem. 21.58 | This man was convicted of evading military service, and disaster befell him.
+0	οὗτος		subj	SBJ p.nom ←καὶ
+1	ἀστρατείας	*	iobj	OBJ n.gen ←ἑάλω
+2	ἑάλω	*	pred	PRED_CO verb.ind ←καὶ
+3	καὶ		conj	COORD c
+4	κέχρηται		pred	PRED_CO verb.ind ←καὶ
+5	συμφορᾷ.		iobj	OBJ n.dat ←κέχρηται
+## ex 20 | Thuc. 8.67.2 | And they laid down heavy penalties for anyone who indicted the speaker for an illegal proposal or harmed him in any other way.
+0	ἢν		conj	AuxC c ←ἐπέθεσαν
+1	δέ		conj	AuxY c ←ἐπέθεσαν
+2	τις		subj	SBJ p.nom ←γράψηται
+3	τὸν		art	ATR l.acc ←εἰπόντα
+4	εἰπόντα		obj	OBJ verb.ptc ←γράψηται
+5	ἢ		conj	AuxY c ←ἢ
+6	γράψηται	*	pred	ADV_CO verb.subj ←ἢ
+7	παρανόμων	*	iobj	OBJ a.gen ←γράψηται
+8	ἢ		conj	COORD c ←ἢν
+9	ἄλλῳ		attr	ATR p.dat ←τρόπῳ
+10	τῳ		attr	ATR p.dat ←τρόπῳ
+11	τρόπῳ		adv	ADV n.dat ←βλάψῃ
+12	βλάψῃ,		pred	ADV_CO verb.subj ←ἢ
+13	μεγάλας		attr	ATR a.acc ←ζημίας
+14	ζημίας		obj	OBJ n.acc ←ἐπέθεσαν
+15	ἐπέθεσαν.		pred	PRED verb.ind

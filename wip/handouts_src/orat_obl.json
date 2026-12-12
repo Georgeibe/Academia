@@ -1,0 +1,1782 @@
+{
+ "id": "orat_obl",
+ "gr": "oratio obliqua",
+ "title": {
+  "en": "Indirect discourse: an overview",
+  "ru": "Косвенная речь: обзор",
+  "ka": "ირიბი ნათქვამი: მიმოხილვა"
+ },
+ "intro": [
+  {
+   "h": {
+    "en": "What it is",
+    "ru": "Что это",
+    "ka": "რა არის"
+   },
+   "html": {
+    "en": "<p><b>Indirect discourse</b> (oratio obliqua) reports someone’s words or thoughts not word for word but as a dependent part of a sentence with a verb of saying, thinking, knowing or perceiving: <span lang=\"grc\">λέγει τις «ταῦτα βούλομαι»</span> → <span lang=\"grc\">λέγει τις ὅτι ταῦτα βούλεται</span> or <span lang=\"grc\">φησί τις ταῦτα βούλεσθαι</span> ‘someone says that he wants this’. Greek has <b>three ways</b> of doing this:</p><ul><li><b>infinitive</b> — accusative + infinitive, or the infinitive alone (with a nominative predicate) when the subject is the same as that of the main verb;</li><li><b><span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">ὡς</span> ‘that’ + a finite verb</b> (indicative, or after a past main verb also the oblique optative);</li><li><b>participle</b> — accusative + participle, or a nominative participle when the subject is the same.</li></ul><p>Which one is used depends mainly on the <b>governing verb</b> — it is a matter of established usage, not of meaning. This handout compares the three; details are in <i>Accusative with infinitive</i>, <i>Nominative with infinitive</i>, <i>The supplementary participle</i> and <i>Indirect discourse and the oblique optative</i>.</p>",
+    "ru": "<p><b>Косвенная речь</b> (oratio obliqua) передаёт чужие слова или мысли не дословно, а как зависимую часть предложения с глаголом речи, мысли, знания или восприятия: <span lang=\"grc\">λέγει τις «ταῦτα βούλομαι»</span> → <span lang=\"grc\">λέγει τις ὅτι ταῦτα βούλεται</span> или <span lang=\"grc\">φησί τις ταῦτα βούλεσθαι</span> «кто-то говорит, что хочет этого». В греческом для этого <b>три способа</b>:</p><ul><li><b>инфинитив</b> — винительный с инфинитивом или один инфинитив (с именной частью в именительном), если подлежащее то же, что у главного глагола;</li><li><b><span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">ὡς</span> «что» + личная форма глагола</b> (индикатив, а после глагола прошедшего времени также косвенный оптатив);</li><li><b>причастие</b> — винительный с причастием или причастие в именительном, если подлежащее то же.</li></ul><p>Выбор зависит прежде всего от <b>управляющего глагола</b> — это дело сложившегося употребления, а не смысла. Это пособие сравнивает три способа; подробности — в пособиях <i>Винительный с инфинитивом</i>, <i>Именительный падеж с инфинитивом</i>, <i>Предикативное (дополнительное) причастие</i> и <i>Косвенная речь и косвенный оптатив</i>.</p>",
+    "ka": "<p><b>ირიბი ნათქვამი</b> (oratio obliqua) სხვის სიტყვებს ან აზრებს სიტყვასიტყვით კი არ გადმოსცემს, არამედ თქმის, ფიქრის, ცოდნის ან აღქმის ზმნიანი წინადადების დამოკიდებულ ნაწილად: <span lang=\"grc\">λέγει τις «ταῦτα βούλομαι»</span> → <span lang=\"grc\">λέγει τις ὅτι ταῦτα βούλεται</span> ან <span lang=\"grc\">φησί τις ταῦτα βούλεσθαι</span> „ვიღაც ამბობს, რომ ეს სურს“. ბერძნულში ამისთვის <b>სამი გზაა</b>:</p><ul><li><b>ინფინიტივი</b> — ბრალდებითი ინფინიტივით, ან მხოლოდ ინფინიტივი (სახელობითში მდგარი სახელადი ნაწილით), თუ ქვემდებარე მთავარი ზმნისას ემთხვევა;</li><li><b><span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">ὡς</span> „რომ“ + პირიანი ზმნა</b> (თხრობითი, ხოლო წარსული დროის მთავარი ზმნის შემდეგ ირიბი ოპტატივიც);</li><li><b>მიმღეობა</b> — ბრალდებითი მიმღეობით, ან სახელობითში მდგარი მიმღეობა, თუ ქვემდებარე იგივეა.</li></ul><p>არჩევანი უპირველესად <b>მმართველ ზმნაზეა</b> დამოკიდებული — ეს დამკვიდრებული ხმარების საქმეა და არა მნიშვნელობისა. ეს სახელმძღვანელო სამივე გზას ადარებს; დეტალები — სახელმძღვანელოებში <i>ბრალდებითი ინფინიტივით</i>, <i>სახელობითი ინფინიტივით</i>, <i>დამატებითი (პრედიკატული) მიმღეობა</i> და <i>ირიბი ნათქვამი და ირიბი ოპტატივი</i>.</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "Which verb takes which construction",
+    "ru": "Какой глагол — какая конструкция",
+    "ka": "რომელი ზმნა — რომელი კონსტრუქცია"
+   },
+   "html": {
+    "en": "<table><tr><th>construction</th><th>typical governing verbs</th><th>notes</th></tr><tr><td>infinitive</td><td><span lang=\"grc\">φημί</span> (regularly), verbs of thinking and believing <span lang=\"grc\">οἴομαι, νομίζω, ἡγοῦμαι, δοκῶ</span> (as a rule); <span lang=\"grc\">λέγεται</span> ‘he is said’ (+ nom. + inf.)</td><td><span lang=\"grc\">φημί</span> never takes <span lang=\"grc\">ὅτι</span>; but <span lang=\"grc\">ἔφη</span> also introduces or interrupts <b>direct</b> speech</td></tr><tr><td><span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">ὡς</span> + finite verb</td><td><span lang=\"grc\">εἶπον</span> (mostly), <span lang=\"grc\">λέγω</span> in the active (usually; the infinitive also occurs), <span lang=\"grc\">ἀποκρίνομαι, ἀγγέλλω, διδάσκω</span>; also most verbs of knowing and perceiving</td><td><span lang=\"grc\">ὡς</span> differs little from <span lang=\"grc\">ὅτι</span>; it is sometimes preferred when the statement is presented as someone’s claim</td></tr><tr><td>participle</td><td><span lang=\"grc\">οἶδα, ἐπίσταμαι, γιγνώσκω, ὁράω, ἀκούω, αἰσθάνομαι, πυνθάνομαι, ἀγγέλλω, δείκνυμι</span>, <span lang=\"grc\">δῆλός / φανερός εἰμι</span></td><td>presents the content as a fact that is known or perceived; most of these verbs can also take <span lang=\"grc\">ὅτι</span></td></tr></table><p>Several verbs allow more than one construction: <span lang=\"grc\">λέγω</span> (infinitive or <span lang=\"grc\">ὅτι</span>), <span lang=\"grc\">ἀγγέλλω</span> and <span lang=\"grc\">ἀκούω</span> (participle, infinitive or <span lang=\"grc\">ὅτι</span>). <span lang=\"grc\">οἶδα</span> + infinitive means ‘know how to’ (not indirect discourse): <span lang=\"grc\">οἶδα τοῦτο μαθεῖν</span> ‘I know how to learn this’, but <span lang=\"grc\">οἶδα τοῦτο μαθών</span> ‘I know that I learned this’.</p>",
+    "ru": "<table><tr><th>конструкция</th><th>типичные управляющие глаголы</th><th>замечания</th></tr><tr><td>инфинитив</td><td><span lang=\"grc\">φημί</span> (регулярно), глаголы мысли и мнения <span lang=\"grc\">οἴομαι, νομίζω, ἡγοῦμαι, δοκῶ</span> (как правило); <span lang=\"grc\">λέγεται</span> «говорят, что он…» (+ им. п. + инф.)</td><td><span lang=\"grc\">φημί</span> не употребляется с <span lang=\"grc\">ὅτι</span>; но <span lang=\"grc\">ἔφη</span> также вводит или прерывает <b>прямую</b> речь</td></tr><tr><td><span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">ὡς</span> + личная форма</td><td><span lang=\"grc\">εἶπον</span> (в основном), <span lang=\"grc\">λέγω</span> в действительном залоге (обычно; встречается и инфинитив), <span lang=\"grc\">ἀποκρίνομαι, ἀγγέλλω, διδάσκω</span>; также большинство глаголов знания и восприятия</td><td><span lang=\"grc\">ὡς</span> мало отличается от <span lang=\"grc\">ὅτι</span>; иногда его предпочитают, когда сообщение подаётся как чьё-то утверждение</td></tr><tr><td>причастие</td><td><span lang=\"grc\">οἶδα, ἐπίσταμαι, γιγνώσκω, ὁράω, ἀκούω, αἰσθάνομαι, πυνθάνομαι, ἀγγέλλω, δείκνυμι</span>, <span lang=\"grc\">δῆλός / φανερός εἰμι</span></td><td>подаёт содержание как известный или воспринятый факт; большинство этих глаголов допускает и <span lang=\"grc\">ὅτι</span></td></tr></table><p>Некоторые глаголы допускают несколько конструкций: <span lang=\"grc\">λέγω</span> (инфинитив или <span lang=\"grc\">ὅτι</span>), <span lang=\"grc\">ἀγγέλλω</span> и <span lang=\"grc\">ἀκούω</span> (причастие, инфинитив или <span lang=\"grc\">ὅτι</span>). <span lang=\"grc\">οἶδα</span> + инфинитив значит «уметь» (это не косвенная речь): <span lang=\"grc\">οἶδα τοῦτο μαθεῖν</span> «я умею этому научиться», но <span lang=\"grc\">οἶδα τοῦτο μαθών</span> «я знаю, что научился этому».</p>",
+    "ka": "<table><tr><th>კონსტრუქცია</th><th>ტიპური მმართველი ზმნები</th><th>შენიშვნები</th></tr><tr><td>ინფინიტივი</td><td><span lang=\"grc\">φημί</span> (რეგულარულად), ფიქრისა და აზრის ზმნები <span lang=\"grc\">οἴομαι, νομίζω, ἡγοῦμαι, δοκῶ</span> (როგორც წესი); <span lang=\"grc\">λέγεται</span> „ამბობენ, რომ ის…“ (+ სახ. + ინფ.)</td><td><span lang=\"grc\">φημί</span> <span lang=\"grc\">ὅτι</span>-ს არ იღებს; მაგრამ <span lang=\"grc\">ἔφη</span> <b>პირდაპირ</b> ნათქვამსაც შემოიტანს ან წყვეტს</td></tr><tr><td><span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">ὡς</span> + პირიანი ზმნა</td><td><span lang=\"grc\">εἶπον</span> (უმეტესად), <span lang=\"grc\">λέγω</span> მოქმედებით გვარში (ჩვეულებრივ; ინფინიტივიც გვხვდება), <span lang=\"grc\">ἀποκρίνομαι, ἀγγέλλω, διδάσκω</span>; ასევე ცოდნისა და აღქმის ზმნათა უმეტესობა</td><td><span lang=\"grc\">ὡς</span> <span lang=\"grc\">ὅτι</span>-სგან ცოტათი განსხვავდება; ზოგჯერ მას ირჩევენ, როცა ნათქვამი ვინმეს მტკიცებად არის წარმოდგენილი</td></tr><tr><td>მიმღეობა</td><td><span lang=\"grc\">οἶδα, ἐπίσταμαι, γιγνώσκω, ὁράω, ἀκούω, αἰσθάνομαι, πυνθάνομαι, ἀγγέλλω, δείκνυμι</span>, <span lang=\"grc\">δῆλός / φανερός εἰμι</span></td><td>შინაარსს ცნობილ ან აღქმულ ფაქტად წარმოადგენს; ამ ზმნათა უმეტესობა <span lang=\"grc\">ὅτι</span>-საც იღებს</td></tr></table><p>ზოგი ზმნა რამდენიმე კონსტრუქციას უშვებს: <span lang=\"grc\">λέγω</span> (ინფინიტივი ან <span lang=\"grc\">ὅτι</span>), <span lang=\"grc\">ἀγγέλλω</span> და <span lang=\"grc\">ἀκούω</span> (მიმღეობა, ინფინიტივი ან <span lang=\"grc\">ὅτι</span>). <span lang=\"grc\">οἶδα</span> + ინფინიტივი ნიშნავს „შემიძლია, ვიცი, როგორ“ (ეს ირიბი ნათქვამი არ არის): <span lang=\"grc\">οἶδα τοῦτο μαθεῖν</span> „ვიცი, როგორ ვისწავლო ეს“, მაგრამ <span lang=\"grc\">οἶδα τοῦτο μαθών</span> „ვიცი, რომ ეს ვისწავლე“.</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "Tense and mood: what changes",
+    "ru": "Время и наклонение: что меняется",
+    "ka": "დრო და კილო: რა იცვლება"
+   },
+   "html": {
+    "en": "<table><tr><th>direct words</th><th>infinitive</th><th>participle</th><th><span lang=\"grc\">ὅτι</span> after a past verb</th></tr><tr><td><span lang=\"grc\">γράφω</span></td><td><span lang=\"grc\">γράφειν</span></td><td><span lang=\"grc\">γράφοντα</span></td><td><span lang=\"grc\">ὅτι γράφει / γράφοι</span></td></tr><tr><td><span lang=\"grc\">ἔγραφον</span></td><td><span lang=\"grc\">γράφειν</span></td><td><span lang=\"grc\">γράφοντα</span></td><td><span lang=\"grc\">ὅτι ἔγραφε</span> (as a rule kept)</td></tr><tr><td><span lang=\"grc\">ἔγραψα</span></td><td><span lang=\"grc\">γράψαι</span></td><td><span lang=\"grc\">γράψαντα</span></td><td><span lang=\"grc\">ὅτι ἔγραψε / γράψειε</span></td></tr><tr><td><span lang=\"grc\">γέγραφα</span></td><td><span lang=\"grc\">γεγραφέναι</span></td><td><span lang=\"grc\">γεγραφότα</span></td><td><span lang=\"grc\">ὅτι γέγραφε / γεγραφὼς εἴη</span></td></tr><tr><td><span lang=\"grc\">γράψω</span></td><td><span lang=\"grc\">γράψειν</span></td><td><span lang=\"grc\">γράψοντα</span></td><td><span lang=\"grc\">ὅτι γράψει / γράψοι</span></td></tr><tr><td><span lang=\"grc\">ἔγραψα ἄν / γράψαιμι ἄν</span></td><td><span lang=\"grc\">γράψαι ἄν</span></td><td><span lang=\"grc\">γράψαντα ἄν</span></td><td>unchanged (with <span lang=\"grc\">ἄν</span>)</td></tr></table><p><b>Infinitive and participle.</b> Their tense is the tense of the original words and expresses time <b>relative to the main verb</b>: present = at the same time (also for an original imperfect), aorist = earlier (the action presented as a whole), perfect = completed with a present result (also for a pluperfect), future = later. With <span lang=\"grc\">ἄν</span> they stand for an indicative or optative with <span lang=\"grc\">ἄν</span>. (Contrast the dynamic infinitive after <span lang=\"grc\">βούλομαι, κελεύω, δεῖ</span>, where present and aorist differ only in aspect.)</p><p><b><span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">ὡς</span> clauses.</b> After a main verb in a primary tense (present, future, perfect) mood and tense stay as in the original. After a past (secondary) tense, an indicative may be <b>changed to the optative of the same tense</b> (oblique optative) or <b>kept</b>; keeping it sounds more vivid, closer to a quotation, and both may alternate in one sentence. The imperfect and pluperfect are as a rule kept; an indicative or optative with <span lang=\"grc\">ἄν</span>, an unreal indicative and an original optative are never changed. The <b>person</b> changes as in English or Russian (‘I’ → ‘he’), and the <b>negative</b> of the original is kept (<span lang=\"grc\">οὐ</span>).</p>",
+    "ru": "<table><tr><th>прямая речь</th><th>инфинитив</th><th>причастие</th><th><span lang=\"grc\">ὅτι</span> после прошедшего</th></tr><tr><td><span lang=\"grc\">γράφω</span></td><td><span lang=\"grc\">γράφειν</span></td><td><span lang=\"grc\">γράφοντα</span></td><td><span lang=\"grc\">ὅτι γράφει / γράφοι</span></td></tr><tr><td><span lang=\"grc\">ἔγραφον</span></td><td><span lang=\"grc\">γράφειν</span></td><td><span lang=\"grc\">γράφοντα</span></td><td><span lang=\"grc\">ὅτι ἔγραφε</span> (как правило, сохраняется)</td></tr><tr><td><span lang=\"grc\">ἔγραψα</span></td><td><span lang=\"grc\">γράψαι</span></td><td><span lang=\"grc\">γράψαντα</span></td><td><span lang=\"grc\">ὅτι ἔγραψε / γράψειε</span></td></tr><tr><td><span lang=\"grc\">γέγραφα</span></td><td><span lang=\"grc\">γεγραφέναι</span></td><td><span lang=\"grc\">γεγραφότα</span></td><td><span lang=\"grc\">ὅτι γέγραφε / γεγραφὼς εἴη</span></td></tr><tr><td><span lang=\"grc\">γράψω</span></td><td><span lang=\"grc\">γράψειν</span></td><td><span lang=\"grc\">γράψοντα</span></td><td><span lang=\"grc\">ὅτι γράψει / γράψοι</span></td></tr><tr><td><span lang=\"grc\">ἔγραψα ἄν / γράψαιμι ἄν</span></td><td><span lang=\"grc\">γράψαι ἄν</span></td><td><span lang=\"grc\">γράψαντα ἄν</span></td><td>без изменений (с <span lang=\"grc\">ἄν</span>)</td></tr></table><p><b>Инфинитив и причастие.</b> Их время — время исходных слов, и оно выражает время <b>относительно главного глагола</b>: настоящее — одновременность (передаёт и исходный имперфект), аорист — предшествование (действие в целом), перфект — завершённость с результатом (передаёт и плюсквамперфект), будущее — следование. С <span lang=\"grc\">ἄν</span> они передают индикатив или оптатив с <span lang=\"grc\">ἄν</span>. (Ср. динамический инфинитив при <span lang=\"grc\">βούλομαι, κελεύω, δεῖ</span>, где настоящее и аорист различаются только видом.)</p><p><b>Придаточные с <span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">ὡς</span>.</b> После главного глагола в главном времени (настоящее, будущее, перфект) наклонение и время остаются как в прямой речи. После прошедшего (исторического) времени индикатив может быть <b>заменён оптативом того же времени</b> (косвенный оптатив) или <b>сохранён</b>; сохранение звучит живее, ближе к цитате, и оба способа могут чередоваться в одной фразе. Имперфект и плюсквамперфект, как правило, сохраняются; индикатив или оптатив с <span lang=\"grc\">ἄν</span>, ирреальный индикатив и исходный оптатив не меняются никогда. <b>Лицо</b> меняется, как в русском («я» → «он»), <b>отрицание</b> исходных слов сохраняется (<span lang=\"grc\">οὐ</span>).</p>",
+    "ka": "<table><tr><th>პირდაპირი ნათქვამი</th><th>ინფინიტივი</th><th>მიმღეობა</th><th><span lang=\"grc\">ὅτι</span> წარსულის შემდეგ</th></tr><tr><td><span lang=\"grc\">γράφω</span></td><td><span lang=\"grc\">γράφειν</span></td><td><span lang=\"grc\">γράφοντα</span></td><td><span lang=\"grc\">ὅτι γράφει / γράφοι</span></td></tr><tr><td><span lang=\"grc\">ἔγραφον</span></td><td><span lang=\"grc\">γράφειν</span></td><td><span lang=\"grc\">γράφοντα</span></td><td><span lang=\"grc\">ὅτι ἔγραφε</span> (როგორც წესი, ნარჩუნდება)</td></tr><tr><td><span lang=\"grc\">ἔγραψα</span></td><td><span lang=\"grc\">γράψαι</span></td><td><span lang=\"grc\">γράψαντα</span></td><td><span lang=\"grc\">ὅτι ἔγραψε / γράψειε</span></td></tr><tr><td><span lang=\"grc\">γέγραφα</span></td><td><span lang=\"grc\">γεγραφέναι</span></td><td><span lang=\"grc\">γεγραφότα</span></td><td><span lang=\"grc\">ὅτι γέγραφε / γεγραφὼς εἴη</span></td></tr><tr><td><span lang=\"grc\">γράψω</span></td><td><span lang=\"grc\">γράψειν</span></td><td><span lang=\"grc\">γράψοντα</span></td><td><span lang=\"grc\">ὅτι γράψει / γράψοι</span></td></tr><tr><td><span lang=\"grc\">ἔγραψα ἄν / γράψαιμι ἄν</span></td><td><span lang=\"grc\">γράψαι ἄν</span></td><td><span lang=\"grc\">γράψαντα ἄν</span></td><td>უცვლელად (<span lang=\"grc\">ἄν</span>-ით)</td></tr></table><p><b>ინფინიტივი და მიმღეობა.</b> მათი დრო თავდაპირველი სიტყვების დროა და გამოხატავს დროს <b>მთავარ ზმნასთან მიმართებით</b>: აწმყო — ერთდროულობა (თავდაპირველ იმპერფექტსაც გადმოსცემს), აორისტი — წინსწრება (მოქმედება მთლიანად), პერფექტი — დასრულებულობა შედეგით (პლუსკვამპერფექტსაც გადმოსცემს), მყოფადი — მომდევნოობა. <span lang=\"grc\">ἄν</span>-ით ისინი <span lang=\"grc\">ἄν</span>-იან თხრობითს ან ოპტატივს გადმოსცემენ. (შდრ. დინამიკური ინფინიტივი <span lang=\"grc\">βούλομαι, κελεύω, δεῖ</span>-სთან, სადაც აწმყო და აორისტი მხოლოდ ასპექტით განსხვავდება.)</p><p><b><span lang=\"grc\">ὅτι</span> / <span lang=\"grc\">ὡς</span>-იანი წინადადებები.</b> მთავარი დროის (აწმყო, მყოფადი, პერფექტი) მთავარი ზმნის შემდეგ კილო და დრო ისეთივე რჩება, როგორიც პირდაპირ ნათქვამში. წარსული (ისტორიული) დროის შემდეგ თხრობითი შეიძლება <b>შეიცვალოს იმავე დროის ოპტატივით</b> (ირიბი ოპტატივი) ან <b>შენარჩუნდეს</b>; შენარჩუნება უფრო ცოცხლად, ციტატასთან ახლოს ჟღერს, და ორივე ხერხი ერთ წინადადებაშიც შეიძლება მონაცვლეობდეს. იმპერფექტი და პლუსკვამპერფექტი, როგორც წესი, ნარჩუნდება; <span lang=\"grc\">ἄν</span>-იანი თხრობითი ან ოპტატივი, ირეალური თხრობითი და თავდაპირველი ოპტატივი არასოდეს იცვლება. <b>პირი</b> იცვლება („მე“ → „ის“), თავდაპირველი სიტყვების <b>უარყოფა</b> კი ნარჩუნდება (<span lang=\"grc\">οὐ</span>).</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "Subordinate clauses inside reported speech",
+    "ru": "Придаточные внутри косвенной речи",
+    "ka": "დამოკიდებული წინადადებები ირიბი ნათქვამის შიგნით"
+   },
+   "html": {
+    "en": "<p>The same rule applies to ‘if’, ‘when’, ‘until’ and relative clauses inside the report, whether the main reported verb is an infinitive, a participle or a <span lang=\"grc\">ὅτι</span>-clause. After a primary main verb nothing changes. After a past main verb a subjunctive (with <span lang=\"grc\">ἄν</span>) or a primary-tense indicative <b>may</b> become an optative of the same tense — and then <span lang=\"grc\">ἄν</span> disappears: <span lang=\"grc\">ἐάν</span> → <span lang=\"grc\">εἰ</span>, <span lang=\"grc\">ὅταν</span> → <span lang=\"grc\">ὅτε / ὁπότε</span>, <span lang=\"grc\">ἕως ἄν</span> → <span lang=\"grc\">ἕως</span>, <span lang=\"grc\">ὃς ἄν</span> → <span lang=\"grc\">ὅς</span>. But it may also be <b>kept</b> (<span lang=\"grc\">ἢν δὲ κελεύῃ, δώσειν ἔφη</span>). Past indicatives in subordinate clauses (imperfect, aorist) are normally kept. A remark of the narrator himself is not part of the report and stays indicative. Occasionally a relative or temporal clause inside an infinitive report itself takes the infinitive (by assimilation).</p><p>The optative of reported thought also appears without an explicit verb of saying — in clauses that give someone’s past intention or expectation (e.g. after verbs of wishing or commanding).</p>",
+    "ru": "<p>То же правило действует для условных, временны́х и относительных придаточных внутри косвенной речи — будь главное передаваемое сказуемое инфинитивом, причастием или придаточным с <span lang=\"grc\">ὅτι</span>. После главного времени ничего не меняется. После прошедшего конъюнктив (с <span lang=\"grc\">ἄν</span>) или индикатив главного времени <b>может</b> перейти в оптатив того же времени — и тогда <span lang=\"grc\">ἄν</span> исчезает: <span lang=\"grc\">ἐάν</span> → <span lang=\"grc\">εἰ</span>, <span lang=\"grc\">ὅταν</span> → <span lang=\"grc\">ὅτε / ὁπότε</span>, <span lang=\"grc\">ἕως ἄν</span> → <span lang=\"grc\">ἕως</span>, <span lang=\"grc\">ὃς ἄν</span> → <span lang=\"grc\">ὅς</span>. Но он может и <b>сохраниться</b> (<span lang=\"grc\">ἢν δὲ κελεύῃ, δώσειν ἔφη</span>). Исторические времена индикатива в придаточных (имперфект, аорист) обычно сохраняются. Замечание самого рассказчика не входит в передаваемую речь и остаётся в индикативе. Изредка относительное или временное придаточное внутри инфинитивной косвенной речи само переходит в инфинитив (по уподоблению).</p><p>Оптатив передаваемой мысли встречается и без явного глагола речи — в придаточных, передающих чьё-то прошлое намерение или ожидание (например, при глаголах желания или приказа).</p>",
+    "ka": "<p>იგივე წესი მოქმედებს პირობით, დროისა და მიმართებით დამოკიდებულ წინადადებებზე ირიბი ნათქვამის შიგნით — იქნება მთავარი გადმოცემული შემასმენელი ინფინიტივი, მიმღეობა თუ <span lang=\"grc\">ὅτι</span>-იანი წინადადება. მთავარი დროის შემდეგ არაფერი იცვლება. წარსულის შემდეგ კავშირებითი (<span lang=\"grc\">ἄν</span>-ით) ან მთავარი დროის თხრობითი <b>შეიძლება</b> იმავე დროის ოპტატივში გადავიდეს — და მაშინ <span lang=\"grc\">ἄν</span> ქრება: <span lang=\"grc\">ἐάν</span> → <span lang=\"grc\">εἰ</span>, <span lang=\"grc\">ὅταν</span> → <span lang=\"grc\">ὅτε / ὁπότε</span>, <span lang=\"grc\">ἕως ἄν</span> → <span lang=\"grc\">ἕως</span>, <span lang=\"grc\">ὃς ἄν</span> → <span lang=\"grc\">ὅς</span>. მაგრამ შეიძლება <b>შენარჩუნდეს</b> კიდეც (<span lang=\"grc\">ἢν δὲ κελεύῃ, δώσειν ἔφη</span>). დამოკიდებულ წინადადებებში თხრობითის ისტორიული დროები (იმპერფექტი, აორისტი) ჩვეულებრივ ნარჩუნდება. თავად მთხრობლის შენიშვნა გადმოცემულ ნათქვამს არ ეკუთვნის და თხრობითში რჩება. ზოგჯერ ინფინიტივიან ირიბ ნათქვამში მიმართებითი ან დროის დამოკიდებული წინადადებაც ინფინიტივში გადადის (მიმსგავსებით).</p><p>გადმოცემული აზრის ოპტატივი თქმის ზმნის გარეშეც გვხვდება — წინადადებებში, რომლებიც ვინმეს წარსულ განზრახვას ან მოლოდინს გადმოსცემს (მაგ., სურვილისა და ბრძანების ზმნებთან).</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "Comparison and typical mistakes",
+    "ru": "Сравнение и типичные ошибки",
+    "ka": "შედარება და ტიპური შეცდომები"
+   },
+   "html": {
+    "en": "<ul><li><b>Not every infinitive after a verb of saying is indirect discourse.</b> <span lang=\"grc\">εἶπον</span> / <span lang=\"grc\">λέγω</span> + infinitive often means ‘told (someone) to’: a command, i.e. a dynamic infinitive with <span lang=\"grc\">μή</span> and without time reference (<span lang=\"grc\">εἶπεν περιμένειν καὶ μὴ … παριέναι</span> ‘told us to wait and not to go in’).</li><li><b><span lang=\"grc\">ὅτι</span> before direct speech.</b> <span lang=\"grc\">ὅτι</span> can introduce the exact words (like a colon and quotation marks); the clue is the 1st or 2nd person, a vocative, a tense that does not fit the narrative. Do not translate it as ‘that’.</li><li><b>Do not translate the oblique optative as ‘would’.</b> Without <span lang=\"grc\">ἄν</span> it only marks the words as reported: <span lang=\"grc\">εἶπεν ὅτι γράφοι</span> ‘he said that he was writing’. Russian and Georgian keep the tense of the original («сказал, что пишет»; „თქვა, რომ წერს“); English shifts it back.</li><li><b>Same subject → nominative.</b> If the reported subject is the subject of the main verb, the infinitive or participle has no accusative subject, and predicates are nominative (<span lang=\"grc\">ἀγγέλλεται ὁ Στρομβιχίδης … ἀφιγμένος</span>).</li><li><b>Negatives.</b> The reported statement keeps <span lang=\"grc\">οὐ</span> (with infinitive and participle too; occasionally <span lang=\"grc\">μή</span>); conditions and generic relative clauses inside it keep <span lang=\"grc\">μή</span>. <span lang=\"grc\">οὔ φημι</span> = ‘deny, refuse’. See <i>Negation: οὐ and μή</i>.</li></ul>",
+    "ru": "<ul><li><b>Не всякий инфинитив после глагола речи — косвенная речь.</b> <span lang=\"grc\">εἶπον</span> / <span lang=\"grc\">λέγω</span> + инфинитив часто значит «велел»: это приказ, т. е. динамический инфинитив с <span lang=\"grc\">μή</span> и без значения времени (<span lang=\"grc\">εἶπεν περιμένειν καὶ μὴ … παριέναι</span> «велел подождать и не входить»).</li><li><b><span lang=\"grc\">ὅτι</span> перед прямой речью.</b> <span lang=\"grc\">ὅτι</span> может вводить дословные слова (как двоеточие и кавычки); признаки — 1-е или 2-е лицо, обращение, время, не вписывающееся в рассказ. Переводить «что» не нужно.</li><li><b>Не переводите косвенный оптатив сослагательным «бы».</b> Без <span lang=\"grc\">ἄν</span> он лишь помечает слова как чужие: <span lang=\"grc\">εἶπεν ὅτι γράφοι</span> «сказал, что пишет». По-русски и по-грузински сохраняется время исходной фразы; в английском происходит сдвиг времён.</li><li><b>То же подлежащее → именительный.</b> Если подлежащее передаваемой мысли совпадает с подлежащим главного глагола, при инфинитиве или причастии нет винительного подлежащего, а именная часть стоит в именительном (<span lang=\"grc\">ἀγγέλλεται ὁ Στρομβιχίδης … ἀφιγμένος</span>).</li><li><b>Отрицания.</b> Передаваемое утверждение сохраняет <span lang=\"grc\">οὐ</span> (и при инфинитиве, и при причастии; изредка <span lang=\"grc\">μή</span>); условия и обобщающие относительные придаточные внутри него сохраняют <span lang=\"grc\">μή</span>. <span lang=\"grc\">οὔ φημι</span> = «отрицаю, отказываюсь». См. пособие <i>Отрицание: οὐ и μή</i>.</li></ul>",
+    "ka": "<ul><li><b>თქმის ზმნის შემდეგ ყოველი ინფინიტივი ირიბი ნათქვამი არ არის.</b> <span lang=\"grc\">εἶπον</span> / <span lang=\"grc\">λέγω</span> + ინფინიტივი ხშირად ნიშნავს „უბრძანა, უთხრა, რომ ექნა“: ეს ბრძანებაა, ე. ი. დინამიკური ინფინიტივი <span lang=\"grc\">μή</span>-თი და დროის მნიშვნელობის გარეშე (<span lang=\"grc\">εἶπεν περιμένειν καὶ μὴ … παριέναι</span> „გვითხრა, დავლოდებოდით და არ შევსულიყავით“).</li><li><b><span lang=\"grc\">ὅτι</span> პირდაპირი ნათქვამის წინ.</b> <span lang=\"grc\">ὅτι</span>-მ შეიძლება ზუსტი სიტყვები შემოიტანოს (როგორც ორწერტილმა და ბრჭყალებმა); ნიშნებია 1-ლი ან მე-2 პირი, მიმართვა, თხრობაში ჩაუჯდომელი დრო. „რომ“-ად თარგმნა საჭირო არ არის.</li><li><b>ნუ თარგმნით ირიბ ოპტატივს პირობითად („-და“).</b> <span lang=\"grc\">ἄν</span>-ის გარეშე ის მხოლოდ ნიშნავს, რომ სიტყვები გადმოცემულია: <span lang=\"grc\">εἶπεν ὅτι γράφοι</span> „თქვა, რომ წერს“. ქართულსა და რუსულში თავდაპირველი ფრაზის დრო ნარჩუნდება; ინგლისურში დროთა გადაწევა ხდება.</li><li><b>იგივე ქვემდებარე → სახელობითი.</b> თუ გადმოცემული აზრის ქვემდებარე მთავარი ზმნის ქვემდებარეს ემთხვევა, ინფინიტივს ან მიმღეობას ბრალდებითი ქვემდებარე არ ახლავს, სახელადი ნაწილი კი სახელობითშია (<span lang=\"grc\">ἀγγέλλεται ὁ Στρομβιχίδης … ἀφιγμένος</span>).</li><li><b>უარყოფები.</b> გადმოცემული მტკიცება <span lang=\"grc\">οὐ</span>-ს ინარჩუნებს (ინფინიტივთან და მიმღეობასთანაც; ზოგჯერ <span lang=\"grc\">μή</span>); პირობები და განზოგადებული მიმართებითი წინადადებები მის შიგნით <span lang=\"grc\">μή</span>-ს ინარჩუნებენ. <span lang=\"grc\">οὔ φημι</span> = „უარვყოფ, უარს ვამბობ“. იხ. სახელმძღვანელო <i>უარყოფა: οὐ და μή</i>.</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "See also",
+    "ru": "См. также",
+    "ka": "იხ. აგრეთვე"
+   },
+   "html": {
+    "en": "<ul><li>Goodwin, Greek Grammar §§ 241–248 (§ 241, 2 with Note: <span lang=\"grc\">ὅτι</span>, <span lang=\"grc\">ὡς</span>, infinitive, participle; <span lang=\"grc\">ὅτι</span> before a direct quotation; § 242: general rules, <span lang=\"grc\">ἄν</span>, the negative; § 243 with Notes 1–2; § 245: indicative and optative with <span lang=\"grc\">ἄν</span>; § 246 with Note: tenses of infinitive and participle, infinitive in and not in indirect discourse; § 247 with Notes 1–2: dependent clauses; § 248: implied indirect discourse), § 260, 2 with Notes 1–2 (<span lang=\"grc\">φημί</span>, <span lang=\"grc\">εἶπον</span>, <span lang=\"grc\">λέγω</span>; infinitive by assimilation in a dependent clause), § 280 with Notes 1–3 (participle in indirect discourse; <span lang=\"grc\">δῆλός εἰμι</span>; <span lang=\"grc\">σύνοιδα ἐμαυτῷ</span> + nom. / dat.; <span lang=\"grc\">οἶδα</span> + infinitive ‘know how’), § 283, 3–4 (negatives)</li><li>Янзина, Учебник древнегреческого языка: урок 4, с. 67–69 (декларативный и динамический инфинитив; <span lang=\"grc\">ὅτι / ὡς</span> и <span lang=\"grc\">φημί</span>); урок 20, § 2, с. 145–148 (предикативное причастие при глаголах знания и восприятия); урок 27, §§ 5–6, с. 205–207 (способы передачи косвенной речи, optativus obliquus, придаточные внутри косвенной речи); дополнительные разделы, § 7.2, с. 252 (глаголы с динамическим и декларативным инфинитивом)</li><li>Древнегреческий язык. Начальный курс II: урок 36, с. 47 (participium praedicativum при verba sentiendi); урок 37, с. 54 (optativus obliquus в косвенном вопросе); урок 38, с. 63 (optativus obliquus в придаточных с <span lang=\"grc\">ὅτι</span>, <span lang=\"grc\">ὡς</span>); урок 56, с. 196 (<span lang=\"grc\">οἶδα</span> + participium, <span lang=\"grc\">σύνοιδα ἐμαυτῷ</span> + причастие в им. п.)</li></ul>",
+    "ru": "<ul><li>Goodwin, Greek Grammar §§ 241–248 (§ 241, 2 with Note: <span lang=\"grc\">ὅτι</span>, <span lang=\"grc\">ὡς</span>, infinitive, participle; <span lang=\"grc\">ὅτι</span> before a direct quotation; § 242: general rules, <span lang=\"grc\">ἄν</span>, the negative; § 243 with Notes 1–2; § 245: indicative and optative with <span lang=\"grc\">ἄν</span>; § 246 with Note: tenses of infinitive and participle, infinitive in and not in indirect discourse; § 247 with Notes 1–2: dependent clauses; § 248: implied indirect discourse), § 260, 2 with Notes 1–2 (<span lang=\"grc\">φημί</span>, <span lang=\"grc\">εἶπον</span>, <span lang=\"grc\">λέγω</span>; infinitive by assimilation in a dependent clause), § 280 with Notes 1–3 (participle in indirect discourse; <span lang=\"grc\">δῆλός εἰμι</span>; <span lang=\"grc\">σύνοιδα ἐμαυτῷ</span> + nom. / dat.; <span lang=\"grc\">οἶδα</span> + infinitive ‘know how’), § 283, 3–4 (negatives)</li><li>Янзина, Учебник древнегреческого языка: урок 4, с. 67–69 (декларативный и динамический инфинитив; <span lang=\"grc\">ὅτι / ὡς</span> и <span lang=\"grc\">φημί</span>); урок 20, § 2, с. 145–148 (предикативное причастие при глаголах знания и восприятия); урок 27, §§ 5–6, с. 205–207 (способы передачи косвенной речи, optativus obliquus, придаточные внутри косвенной речи); дополнительные разделы, § 7.2, с. 252 (глаголы с динамическим и декларативным инфинитивом)</li><li>Древнегреческий язык. Начальный курс II: урок 36, с. 47 (participium praedicativum при verba sentiendi); урок 37, с. 54 (optativus obliquus в косвенном вопросе); урок 38, с. 63 (optativus obliquus в придаточных с <span lang=\"grc\">ὅτι</span>, <span lang=\"grc\">ὡς</span>); урок 56, с. 196 (<span lang=\"grc\">οἶδα</span> + participium, <span lang=\"grc\">σύνοιδα ἐμαυτῷ</span> + причастие в им. п.)</li></ul>",
+    "ka": "<ul><li>Goodwin, Greek Grammar §§ 241–248 (§ 241, 2 with Note: <span lang=\"grc\">ὅτι</span>, <span lang=\"grc\">ὡς</span>, infinitive, participle; <span lang=\"grc\">ὅτι</span> before a direct quotation; § 242: general rules, <span lang=\"grc\">ἄν</span>, the negative; § 243 with Notes 1–2; § 245: indicative and optative with <span lang=\"grc\">ἄν</span>; § 246 with Note: tenses of infinitive and participle, infinitive in and not in indirect discourse; § 247 with Notes 1–2: dependent clauses; § 248: implied indirect discourse), § 260, 2 with Notes 1–2 (<span lang=\"grc\">φημί</span>, <span lang=\"grc\">εἶπον</span>, <span lang=\"grc\">λέγω</span>; infinitive by assimilation in a dependent clause), § 280 with Notes 1–3 (participle in indirect discourse; <span lang=\"grc\">δῆλός εἰμι</span>; <span lang=\"grc\">σύνοιδα ἐμαυτῷ</span> + nom. / dat.; <span lang=\"grc\">οἶδα</span> + infinitive ‘know how’), § 283, 3–4 (negatives)</li><li>Янзина, Учебник древнегреческого языка: урок 4, с. 67–69 (декларативный и динамический инфинитив; <span lang=\"grc\">ὅτι / ὡς</span> и <span lang=\"grc\">φημί</span>); урок 20, § 2, с. 145–148 (предикативное причастие при глаголах знания и восприятия); урок 27, §§ 5–6, с. 205–207 (способы передачи косвенной речи, optativus obliquus, придаточные внутри косвенной речи); дополнительные разделы, § 7.2, с. 252 (глаголы с динамическим и декларативным инфинитивом)</li><li>Древнегреческий язык. Начальный курс II: урок 36, с. 47 (participium praedicativum при verba sentiendi); урок 37, с. 54 (optativus obliquus в косвенном вопросе); урок 38, с. 63 (optativus obliquus в придаточных с <span lang=\"grc\">ὅτι</span>, <span lang=\"grc\">ὡς</span>); урок 56, с. 196 (<span lang=\"grc\">οἶδα</span> + participium, <span lang=\"grc\">σύνοιδα ἐμαυτῷ</span> + причастие в им. п.)</li></ul>"
+   }
+  }
+ ],
+ "examples": [
+  {
+   "g": "[ἔφη] γάρ οἱ [Σωκράτη ἐντυχεῖν] λελουμένον τε καὶ τὰς βλαύτας ὑποδεδεμένον, ἃ ἐκεῖνος ὀλιγάκις [ἐποίει]· καὶ [ἐρέσθαι] αὐτὸν [ὅποι ἴοι] οὕτω καλὸς γεγενημένος.",
+   "ref": "Pl. Symp. 174a",
+   "anchor": null,
+   "rel": {
+    "en": "infinitive (φημί); the report goes on in the infinitive",
+    "ru": "инфинитив (φημί); рассказ продолжается в инфинитиве",
+    "ka": "ინფინიტივი (φημί); თხრობა ინფინიტივით გრძელდება"
+   },
+   "parts": [
+    [
+     "ἔφη",
+     {
+      "en": "impf. 3 sg. of φημί (subject: Aristodemus, the narrator’s source)",
+      "ru": "имперф. 3 л. ед. ч. от φημί (подлежащее — Аристодем, источник рассказчика)",
+      "ka": "φημί, იმპერფ., 3 პ. მხ. (ქვემდებარე — არისტოდემოსი, მთხრობლის წყარო)"
+     },
+     "pred"
+    ],
+    [
+     "Σωκράτη",
+     {
+      "en": "acc. sg. m. — subject of the infinitive",
+      "ru": "вин. ед. м. — подлежащее инфинитива",
+      "ka": "ბრალდ. მხ. მამრ. — ინფინიტივის ქვემდებარე"
+     },
+     "isubj"
+    ],
+    [
+     "ἐντυχεῖν",
+     {
+      "en": "aor. inf. of ἐντυγχάνω ‘met’ (+ dat. οἱ ‘him’) — aorist = earlier than ἔφη (original: ἐνέτυχε)",
+      "ru": "инф. аор. от ἐντυγχάνω «встретил» (+ дат. οἱ «его») — аорист = предшествование относительно ἔφη (исходно: ἐνέτυχε)",
+      "ka": "ἐντυγχάνω, აორ. ინფ. „შეხვდა“ (+ მიც. οἱ „მას“) — აორისტი = წინსწრება ἔφη-სთან მიმართებით (თავდაპირველად: ἐνέτυχε)"
+     },
+     "ipred"
+    ],
+    [
+     "ἐποίει",
+     {
+      "en": "impf. ind. — the narrator’s own remark (‘which he seldom did’), not part of the report, so not changed",
+      "ru": "имперф. индикатива — замечание самого рассказчика («что он редко делал»), не часть передаваемой речи, поэтому не меняется",
+      "ka": "იმპერფ. თხრობ. — თავად მთხრობლის შენიშვნა („რასაც იშვიათად აკეთებდა“), გადმოცემული ნათქვამის ნაწილი არ არის, ამიტომ არ იცვლება"
+     },
+     "pred"
+    ],
+    [
+     "ἐρέσθαι",
+     {
+      "en": "aor. inf. of ἔρομαι ‘asked’ — a new main verb of the report, still depending on ἔφη",
+      "ru": "инф. аор. от ἔρομαι «спросил» — новое сказуемое передаваемого рассказа, всё ещё зависящее от ἔφη",
+      "ka": "ἔρομαι, აორ. ინფ. „ჰკითხა“ — გადმოცემული თხრობის ახალი შემასმენელი, ისევ ἔφη-ზე დამოკიდებული"
+     },
+     "ipred"
+    ],
+    [
+     "ὅποι",
+     {
+      "en": "‘where to’ — indirect question (direct: ποῖ;)",
+      "ru": "«куда» — косвенный вопрос (прямой: ποῖ;)",
+      "ka": "„საით“ — ირიბი კითხვა (პირდაპირი: ποῖ;)"
+     },
+     "adv"
+    ],
+    [
+     "ἴοι",
+     {
+      "en": "pres. opt. 3 sg. of εἶμι ‘go’ — oblique optative (direct: ποῖ εἶ; ‘where are you going?’)",
+      "ru": "оптатив наст. вр. 3 л. ед. ч. от εἶμι «идти» — косвенный оптатив (прямо: ποῖ εἶ; «куда идёшь?»)",
+      "ka": "εἶμι „სვლა“, აწმყ. ოპტატივი, 3 პ. მხ. — ირიბი ოპტატივი (პირდაპირ: ποῖ εἶ; „საით მიდიხარ?“)"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘he-said for to-him Socrates to-have-met, bathed and the sandals having-put-on, which he seldom did; and to-have-asked him where he-was-going so handsome having-become’",
+    "ru": "«сказал ведь, ему Сократ встретиться, вымытый и сандалии обувший, что тот редко делал; и спросить его, куда идёт, таким красивым ставший»",
+    "ka": "„თქვა, რომ მას სოკრატე შეხვდა, ნაბანი და სანდლებჩაცმული, რასაც ის იშვიათად აკეთებდა; და რომ ჰკითხა, საით მიდიოდა ასე ლამაზად მოკაზმული“"
+   },
+   "tr": {
+    "en": "He said that Socrates had met him freshly bathed and wearing sandals — which he seldom did — and that he had asked him where he was going looking so fine.",
+    "ru": "Он рассказывал, что ему повстречался Сократ, вымытый и в сандалиях, — что с ним бывало редко, — и что он спросил его, куда это он идёт таким нарядным.",
+    "ka": "მან მიამბო, რომ შეხვდა სოკრატე, ნაბანი და სანდლებჩაცმული — რასაც ის იშვიათად აკეთებდა, — და რომ ჰკითხა, საით მიდიოდა ასე მოკაზმული."
+   },
+   "r": [
+    "pred",
+    "conj",
+    "iobj",
+    "isubj",
+    "ipred",
+    "ipred",
+    "conj",
+    "conj",
+    "art",
+    "obj",
+    "ipred",
+    "obj",
+    "subj",
+    "adv",
+    "pred",
+    "conj",
+    "ipred",
+    "obj",
+    "adv",
+    "pred",
+    "adv",
+    "pnom",
+    "ipred"
+   ]
+  },
+  {
+   "g": "[ἤρετο] γὰρ δὴ [εἴ] τις ἐμοῦ [εἴη] σοφώτερος. [ἀνεῖλεν] οὖν ἡ Πυθία [μηδένα σοφώτερον εἶναι].",
+   "ref": "Pl. Apol. 21a",
+   "anchor": "apology-21",
+   "rel": {
+    "en": "indirect question (opt.) + infinitive (with μή)",
+    "ru": "косвенный вопрос (оптатив) + инфинитив (с μή)",
+    "ka": "ირიბი კითხვა (ოპტატივი) + ინფინიტივი (μή-თი)"
+   },
+   "parts": [
+    [
+     "ἤρετο",
+     {
+      "en": "aor. 3 sg. of ἔρομαι ‘asked’ (subject: Chaerephon)",
+      "ru": "аор. 3 л. ед. ч. от ἔρομαι «спросил» (подлежащее — Херефонт)",
+      "ka": "ἔρομαι, აორ., 3 პ. მხ. „იკითხა“ (ქვემდებარე — ქერეფონი)"
+     },
+     "pred"
+    ],
+    [
+     "εἴ",
+     {
+      "en": "‘whether’ (accent from the enclitic τις)",
+      "ru": "«ли» (ударение — из-за энклитики τις)",
+      "ka": "„თუ“ (მახვილი — ენკლიტიკის τις-ის გამო)"
+     },
+     "conj"
+    ],
+    [
+     "εἴη",
+     {
+      "en": "pres. opt. 3 sg. of εἰμί — oblique optative after a past verb (direct: ἔστι τις σοφώτερος;)",
+      "ru": "оптатив наст. вр. 3 л. ед. ч. от εἰμί — косвенный оптатив после прошедшего (прямо: ἔστι τις σοφώτερος;)",
+      "ka": "εἰμί, აწმყ. ოპტატივი, 3 პ. მხ. — ირიბი ოპტატივი წარსულის შემდეგ (პირდაპირ: ἔστι τις σοφώτερος;)"
+     },
+     "pred"
+    ],
+    [
+     "ἀνεῖλεν",
+     {
+      "en": "aor. 3 sg. of ἀναιρέω ‘gave an oracular answer’ — construed like a verb of saying",
+      "ru": "аор. 3 л. ед. ч. от ἀναιρέω «изрекла (ответ оракула)» — управляет как глагол речи",
+      "ka": "ἀναιρέω, აორ., 3 პ. მხ. „(ორაკულმა) უპასუხა“ — თქმის ზმნასავით მართავს"
+     },
+     "pred"
+    ],
+    [
+     "μηδένα",
+     {
+      "en": "acc. sg. m. — subject of εἶναι; note μη-, not οὐ-: an occasional exception with the infinitive of indirect discourse (here a solemn oracle)",
+      "ru": "вин. ед. м. — подлежащее при εἶναι; обратите внимание: μη-, а не οὐ- — нечастое исключение при инфинитиве косвенной речи (здесь торжественный ответ оракула)",
+      "ka": "ბრალდ. მხ. მამრ. — εἶναι-ს ქვემდებარე; ყურადღება: μη- და არა οὐ- — იშვიათი გამონაკლისი ირიბი ნათქვამის ინფინიტივთან (აქ ორაკულის საზეიმო პასუხი)"
+     },
+     "isubj"
+    ],
+    [
+     "εἶναι",
+     {
+      "en": "pres. inf. of εἰμί (direct: οὐδείς ἐστι σοφώτερος)",
+      "ru": "инф. наст. вр. от εἰμί (прямо: οὐδείς ἐστι σοφώτερος)",
+      "ka": "εἰμί, აწმყ. ინფ. (პირდაპირ: οὐδείς ἐστι σοφώτερος)"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘he-asked whether anyone than-me were wiser. Answered then the Pythia no-one wiser to-be’",
+    "ru": "«спросил, есть ли кто меня мудрее. Изрекла же Пифия никого мудрее не быть»",
+    "ka": "„იკითხა, არის თუ არა ვინმე ჩემზე ბრძენი. და პითიამ მიუგო, არავინ არის უფრო ბრძენიო“"
+   },
+   "tr": {
+    "en": "For he asked whether there was anyone wiser than I. And the Pythia answered that no one was wiser.",
+    "ru": "Он спросил, есть ли кто-нибудь мудрее меня. И Пифия ответила, что никого мудрее нет.",
+    "ka": "მან იკითხა, არის თუ არა ვინმე ჩემზე ბრძენი. და პითიამ უპასუხა, რომ უფრო ბრძენი არავინაა."
+   },
+   "r": [
+    "pred",
+    "conj",
+    "conj",
+    "conj",
+    "subj",
+    "iobj",
+    "pred",
+    "pnom",
+    "pred",
+    "conj",
+    "art",
+    "subj",
+    "isubj",
+    "pnom",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ἐγὼ μὲν [οἶμαι], [ἔφη] ὁ Πρωταγόρας, [τοὺς πολλοὺς ἂν ταῦτα ἀποκρίνασθαι].",
+   "ref": "Pl. Prt. 353e",
+   "anchor": null,
+   "rel": {
+    "en": "infinitive + ἄν (← optative + ἄν)",
+    "ru": "инфинитив + ἄν (← оптатив + ἄν)",
+    "ka": "ინფინიტივი + ἄν (← ოპტატივი + ἄν)"
+   },
+   "parts": [
+    [
+     "οἶμαι",
+     {
+      "en": "pres. 1 sg. of οἴομαι ‘I think’ — verbs of thinking take the infinitive",
+      "ru": "наст. вр. 1 л. ед. ч. от οἴομαι «думаю» — глаголы мысли берут инфинитив",
+      "ka": "οἴομαι, აწმყ., 1 პ. მხ. „მგონია“ — ფიქრის ზმნები ინფინიტივს იღებენ"
+     },
+     "pred"
+    ],
+    [
+     "ἔφη",
+     {
+      "en": "impf. 3 sg. of φημί — here it only interrupts Protagoras’ direct words (‘he said’)",
+      "ru": "имперф. 3 л. ед. ч. от φημί — здесь лишь вставлено в прямую речь Протагора («сказал он»)",
+      "ka": "φημί, იმპერფ., 3 პ. მხ. — აქ მხოლოდ ჩართულია პროტაგორას პირდაპირ ნათქვამში („თქვა მან“)"
+     },
+     "pred"
+    ],
+    [
+     "τοὺς πολλοὺς",
+     {
+      "en": "acc. pl. m. ‘the many, most people’ — subject of the infinitive",
+      "ru": "вин. мн. м. «большинство» — подлежащее инфинитива",
+      "ka": "ბრალდ. მრ. მამრ. „უმრავლესობა“ — ინფინიტივის ქვემდებარე"
+     },
+     "isubj"
+    ],
+    [
+     "ἂν",
+     {
+      "en": "with the infinitive: represents a potential optative",
+      "ru": "при инфинитиве: передаёт потенциальный оптатив",
+      "ka": "ინფინიტივთან: პოტენციურ ოპტატივს გადმოსცემს"
+     },
+     "conj"
+    ],
+    [
+     "ἀποκρίνασθαι",
+     {
+      "en": "aor. inf. mid. of ἀποκρίνομαι; with ἄν = ἀποκρίναιντο ἄν ‘they would answer’",
+      "ru": "инф. аор. ср. от ἀποκρίνομαι; с ἄν = ἀποκρίναιντο ἄν «ответили бы»",
+      "ka": "ἀποκρίνομαι, აორ. ინფ., საშ. გვ.; ἄν-ით = ἀποκρίναιντο ἄν „უპასუხებდნენ“"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘I for-my-part think, said Protagoras, the many would these-things answer’",
+    "ru": "«я думаю, сказал Протагор, многих бы это ответить»",
+    "ka": "„მე ვფიქრობ, — თქვა პროტაგორამ, — უმრავლესობა ამას უპასუხებდა“"
+   },
+   "tr": {
+    "en": "‘I think,’ said Protagoras, ‘that most people would answer like that.’",
+    "ru": "«Я думаю, — сказал Протагор, — что большинство ответило бы именно так».",
+    "ka": "„მე მგონია, — თქვა პროტაგორამ, — რომ უმრავლესობა სწორედ ასე უპასუხებდა“."
+   },
+   "r": [
+    "subj",
+    "conj",
+    "pred",
+    "pred",
+    "art",
+    "subj",
+    "art",
+    "isubj",
+    "conj",
+    "obj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ὁ δ’ [οὐκ ἂν ἔφη ἐξαγαγεῖν] μὴ γιγνομένων τῶν ἱερῶν.",
+   "ref": "Xen. Anab. 6.4.19",
+   "anchor": "anabasis-6-4",
+   "rel": {
+    "en": "infinitive + ἄν; negative οὐ",
+    "ru": "инфинитив + ἄν; отрицание οὐ",
+    "ka": "ინფინიტივი + ἄν; უარყოფა οὐ"
+   },
+   "parts": [
+    [
+     "οὐκ",
+     {
+      "en": "negative of the reported statement; it belongs to the infinitive (οὐκ ἂν ἐξαγάγοιμι) though placed before ἔφη",
+      "ru": "отрицание передаваемого утверждения; относится к инфинитиву (οὐκ ἂν ἐξαγάγοιμι), хотя стоит перед ἔφη",
+      "ka": "გადმოცემული მტკიცების უარყოფა; ინფინიტივს ეკუთვნის (οὐκ ἂν ἐξαγάγοιμι), თუმცა ἔφη-ს წინ დგას"
+     },
+     "conj"
+    ],
+    [
+     "ἂν",
+     {
+      "en": "with the infinitive: represents the optative with ἄν",
+      "ru": "при инфинитиве: передаёт оптатив с ἄν",
+      "ka": "ინფინიტივთან: ἄν-იან ოპტატივს გადმოსცემს"
+     },
+     "conj"
+    ],
+    [
+     "ἔφη",
+     {
+      "en": "impf. 3 sg. of φημί (subject: Xenophon)",
+      "ru": "имперф. 3 л. ед. ч. от φημί (подлежащее — Ксенофонт)",
+      "ka": "φημί, იმპერფ., 3 პ. მხ. (ქვემდებარე — ქსენოფონი)"
+     },
+     "pred"
+    ],
+    [
+     "ἐξαγαγεῖν",
+     {
+      "en": "aor. inf. of ἐξάγω ‘lead (the army) out’; same subject as ἔφη, so no accusative",
+      "ru": "инф. аор. от ἐξάγω «вывести (войско)»; подлежащее то же, что у ἔφη, поэтому винительного нет",
+      "ka": "ἐξάγω, აორ. ინფ. „(ჯარის) გაყვანა“; ქვემდებარე ἔφη-სას ემთხვევა, ამიტომ ბრალდებითი არ არის"
+     },
+     "ipred"
+    ],
+    [
+     "μὴ",
+     {
+      "en": "in the genitive absolute with conditional sense: ‘if the sacrifices were not (favourable)’ — μή",
+      "ru": "в родительном самостоятельном с условным значением: «если жертвы не будут (благоприятны)» — μή",
+      "ka": "დამოუკიდებელ ნათესაობითში პირობითი მნიშვნელობით: „თუ მსხვერპლი (კეთილი) არ იქნება“ — μή"
+     },
+     "conj"
+    ]
+   ],
+   "lit": {
+    "en": "‘he not would said to-lead-out, not being-(favourable) the sacrifices’",
+    "ru": "«он не бы сказал вывести, не выходящих (благоприятными) жертв»",
+    "ka": "„მან თქვა, არ გავიყვანდიო, თუ მსხვერპლი არ იქნებოდა კეთილი“"
+   },
+   "tr": {
+    "en": "But he said he would not lead the army out while the sacrifices were unfavourable.",
+    "ru": "А он сказал, что не стал бы выводить войско, пока жертвы неблагоприятны.",
+    "ka": "მან კი თქვა, რომ ჯარს არ გაიყვანდა, სანამ მსხვერპლი კეთილ ნიშნებს არ აჩვენებდა."
+   },
+   "r": [
+    "subj",
+    "conj",
+    "conj",
+    "conj",
+    "pred",
+    "ipred",
+    "conj",
+    "ipred",
+    "art",
+    "isubj"
+   ]
+  },
+  {
+   "g": "τῷ οὖν Ἀπόλλωνι [ηὔξαντο] ὡς λέγεται τότε, [εἰ σωθεῖεν], ἑκάστου ἔτους θεωρίαν [ἀπάξειν] εἰς Δῆλον·",
+   "ref": "Pl. Phd. 58b",
+   "anchor": null,
+   "rel": {
+    "en": "infinitive + εἰ + opt. (← ἐάν + subj.)",
+    "ru": "инфинитив + εἰ + оптатив (← ἐάν + конъюнктив)",
+    "ka": "ინფინიტივი + εἰ + ოპტატივი (← ἐάν + კავშირებითი)"
+   },
+   "parts": [
+    [
+     "ηὔξαντο",
+     {
+      "en": "aor. mid. 3 pl. of εὔχομαι ‘vowed’ — takes the future infinitive",
+      "ru": "аор. ср. 3 л. мн. ч. от εὔχομαι «дали обет» — с инфинитивом будущего времени",
+      "ka": "εὔχομαι, აორ., საშ. გვ., 3 პ. მრ. „აღთქმა დადეს“ — მყოფადის ინფინიტივით"
+     },
+     "pred"
+    ],
+    [
+     "ἀπάξειν",
+     {
+      "en": "fut. inf. of ἀπάγω ‘send, lead off (a sacred mission)’ (direct: ἀπάξομεν)",
+      "ru": "инф. буд. вр. от ἀπάγω «отправлять (священное посольство)» (прямо: ἀπάξομεν)",
+      "ka": "ἀπάγω, მყოფ. ინფ. „(წმინდა ელჩობის) გაგზავნა“ (პირდაპირ: ἀπάξομεν)"
+     },
+     "ipred"
+    ],
+    [
+     "εἰ",
+     {
+      "en": "‘if’ — replaces ἐάν of the direct words",
+      "ru": "«если» — вместо ἐάν прямой речи",
+      "ka": "„თუ“ — პირდაპირი ნათქვამის ἐάν-ის ნაცვლად"
+     },
+     "conj"
+    ],
+    [
+     "σωθεῖεν",
+     {
+      "en": "aor. opt. pass. 3 pl. of σῴζω ‘they were saved’ — after a past verb ἐὰν σωθῶμεν became εἰ σωθεῖεν (ἄν drops)",
+      "ru": "оптатив аор. страд. 3 л. мн. ч. от σῴζω «спасутся» — после прошедшего ἐὰν σωθῶμεν стало εἰ σωθεῖεν (ἄν исчезает)",
+      "ka": "σῴζω, აორ. ოპტატივი, ვნებ. გვ., 3 პ. მრ. „გადარჩებოდნენ“ — წარსულის შემდეგ ἐὰν σωθῶμεν იქცა εἰ σωθεῖεν-ად (ἄν ქრება)"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘to Apollo then they-vowed, as is-said, at-that-time, if they-should-be-saved, every year a-mission to-send to Delos’",
+    "ru": "«Аполлону же дали обет, как говорят, тогда, если спасутся, каждый год посольство отправлять на Делос»",
+    "ka": "„აპოლონს მაშინ, როგორც ამბობენ, აღთქმა მისცეს, თუ გადავრჩებითო, ყოველწლიურად ელჩობას გავგზავნით დელოსზეო“"
+   },
+   "tr": {
+    "en": "So at that time, the story goes, they vowed to Apollo that if they were saved they would send a sacred mission to Delos every year.",
+    "ru": "И вот тогда, как рассказывают, они дали Аполлону обет, если спасутся, ежегодно отправлять на Делос священное посольство.",
+    "ka": "და მაშინ, როგორც ამბობენ, აპოლონს აღთქმა მისცეს, რომ თუ გადარჩებოდნენ, ყოველწლიურად დელოსზე წმინდა ელჩობას გაგზავნიდნენ."
+   },
+   "r": [
+    "art",
+    "conj",
+    "iobj",
+    "pred",
+    "conj",
+    "pred",
+    "adv",
+    "conj",
+    "pred",
+    "attr",
+    "adv",
+    "obj",
+    "ipred",
+    "conj",
+    "adv"
+   ]
+  },
+  {
+   "g": "[ἢν] δὲ [κελεύῃ], [δώσειν ἔφη] ἐντελῆ τὴν δραχμήν.",
+   "ref": "Thuc. 8.29.1",
+   "anchor": null,
+   "rel": {
+    "en": "infinitive; subordinate subjunctive kept after a past verb",
+    "ru": "инфинитив; конъюнктив в придаточном сохранён после прошедшего",
+    "ka": "ინფინიტივი; დამოკიდებული წინადადების კავშირებითი წარსულის შემდეგ შენარჩუნებულია"
+   },
+   "parts": [
+    [
+     "ἔφη",
+     {
+      "en": "impf. 3 sg. of φημί (subject: Tissaphernes)",
+      "ru": "имперф. 3 л. ед. ч. от φημί (подлежащее — Тиссаферн)",
+      "ka": "φημί, იმპერფ., 3 პ. მხ. (ქვემდებარე — ტისაფერნე)"
+     },
+     "pred"
+    ],
+    [
+     "δώσειν",
+     {
+      "en": "fut. inf. of δίδωμι ‘would give’ (direct: δώσω)",
+      "ru": "инф. буд. вр. от δίδωμι «будет давать» (прямо: δώσω)",
+      "ka": "δίδωμι, მყოფ. ინფ. „მისცემს“ (პირდაპირ: δώσω)"
+     },
+     "ipred"
+    ],
+    [
+     "ἢν",
+     {
+      "en": "= ἐάν ‘if’",
+      "ru": "= ἐάν «если»",
+      "ka": "= ἐάν „თუ“"
+     },
+     "conj"
+    ],
+    [
+     "κελεύῃ",
+     {
+      "en": "pres. subj. 3 sg. of κελεύω (subject: the King) — the form of the direct words is kept; εἰ κελεύοι would also be possible",
+      "ru": "конъюнктив наст. вр. 3 л. ед. ч. от κελεύω (подлежащее — царь) — форма прямой речи сохранена; возможно было бы и εἰ κελεύοι",
+      "ka": "κελεύω, აწმყ. კავშირებითი, 3 პ. მხ. (ქვემდებარე — მეფე) — პირდაპირი ნათქვამის ფორმა შენარჩუნებულია; შესაძლებელი იყო εἰ κελεύοι-ც"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘if he-orders, to-give he-said full the drachma’",
+    "ru": "«если же прикажет, давать, сказал, полную драхму»",
+    "ka": "„თუ ბრძანებს, სრულ დრაქმას მივცემო, თქვა“"
+   },
+   "tr": {
+    "en": "But if the King ordered it, he said, he would pay the full drachma.",
+    "ru": "А если царь прикажет, сказал он, он будет выплачивать полную драхму.",
+    "ka": "ხოლო თუ მეფე ბრძანებს, — თქვა მან, — სრულ დრაქმას გადაიხდის."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "pred",
+    "ipred",
+    "pred",
+    "attr",
+    "art",
+    "obj"
+   ]
+  },
+  {
+   "g": "καὶ ἐρωτώμενοι οἱ ἐκπίπτοντες [ἔλεγον ὅτι] ἄκρα τέ [ἐστιν] ἔνδον καὶ οἱ πολέμιοι πολλοί, [οἳ παίουσιν] ἐκδεδραμηκότες τοὺς ἔνδον ἀνθρώπους.",
+   "ref": "Xen. Anab. 5.2.17",
+   "anchor": "anabasis-5-2",
+   "rel": {
+    "en": "ὅτι + indicative kept after a past verb",
+    "ru": "ὅτι + индикатив, сохранённый после прошедшего",
+    "ka": "ὅτι + თხრობითი, შენარჩუნებული წარსულის შემდეგ"
+   },
+   "parts": [
+    [
+     "ἔλεγον",
+     {
+      "en": "impf. 3 pl. of λέγω — past main verb",
+      "ru": "имперф. 3 л. мн. ч. от λέγω — главный глагол в прошедшем",
+      "ka": "λέγω, იმპერფ., 3 პ. მრ. — წარსულში მდგარი მთავარი ზმნა"
+     },
+     "pred"
+    ],
+    [
+     "ὅτι",
+     {
+      "en": "‘that’",
+      "ru": "«что»",
+      "ka": "„რომ“"
+     },
+     "conj"
+    ],
+    [
+     "ἄκρα",
+     {
+      "en": "nom. sg. f. ‘citadel’ — subject of the reported clause",
+      "ru": "им. ед. ж. «акрополь, цитадель» — подлежащее передаваемой фразы",
+      "ka": "სახ. მხ. მდედრ. „ციხე-სიმაგრე“ — გადმოცემული ფრაზის ქვემდებარე"
+     },
+     "subj"
+    ],
+    [
+     "ἐστιν",
+     {
+      "en": "pres. ind. 3 sg. of εἰμί — kept as in the direct words (vivid); ἄκρα εἴη would also be correct",
+      "ru": "индикатив наст. вр. 3 л. ед. ч. от εἰμί — сохранён, как в прямой речи (живее); было бы правильно и ἄκρα εἴη",
+      "ka": "εἰμί, აწმყ. თხრობ., 3 პ. მხ. — შენარჩუნებულია, როგორც პირდაპირ ნათქვამში (უფრო ცოცხალია); სწორი იქნებოდა ἄκρα εἴη-ც"
+     },
+     "pred"
+    ],
+    [
+     "οἳ",
+     {
+      "en": "relative pronoun, nom. pl. m. — subject of the dependent clause",
+      "ru": "относительное местоимение, им. мн. м. — подлежащее придаточного",
+      "ka": "მიმართებითი ნაცვალსახელი, სახ. მრ. მამრ. — დამოკიდებული წინადადების ქვემდებარე"
+     },
+     "subj"
+    ],
+    [
+     "παίουσιν",
+     {
+      "en": "pres. ind. 3 pl. of παίω ‘strike’ — the relative clause inside the report also keeps the indicative",
+      "ru": "индикатив наст. вр. 3 л. мн. ч. от παίω «бить» — относительное придаточное внутри косвенной речи тоже сохраняет индикатив",
+      "ka": "παίω, აწმყ. თხრობ., 3 პ. მრ. „ცემა“ — ირიბი ნათქვამის შიგნით მიმართებითი წინადადებაც თხრობითს ინარჩუნებს"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘and being-asked those being-thrown-out said that a-citadel there-is inside and the enemies (are) many, who strike, having-run-out, the men inside’",
+    "ru": "«и, расспрашиваемые, вытесняемые говорили, что акрополь есть внутри и враги многочисленны, которые бьют, выбежав, находящихся внутри людей»",
+    "ka": "„და გამოკითხულმა გამოდევნილებმა თქვეს, რომ შიგნით ციხე-სიმაგრეა და მტერი ბევრია, რომელიც გამოვარდნილი შიგნით მყოფ ხალხს ცემს“"
+   },
+   "tr": {
+    "en": "When questioned, the men who were being driven out said that there was a citadel inside and many enemies, who were sallying out and striking the men within.",
+    "ru": "На расспросы вытесняемые отвечали, что внутри есть акрополь и много врагов, которые делают вылазки и бьют тех, кто внутри.",
+    "ka": "როცა ჰკითხეს, გამოდევნილებმა თქვეს, რომ შიგნით ციხე-სიმაგრეა და მტერი ბევრია, რომელიც გამოიჭრება და შიგნით მყოფებს ურტყამს."
+   },
+   "r": [
+    "conj",
+    "ipred",
+    "art",
+    "subj",
+    "pred",
+    "conj",
+    "subj",
+    "conj",
+    "pred",
+    "adv",
+    "conj",
+    "art",
+    "subj",
+    "attr",
+    "subj",
+    "pred",
+    "ipred",
+    "art",
+    "attr",
+    "obj"
+   ]
+  },
+  {
+   "g": "καὶ ἐν τούτῳ διαφερομένων αὐτῶν [ἠγγέλθη ὅτι] οἱ Ἰλλυριοὶ μετ’ Ἀρραβαίου προδόντες Περδίκκαν [γεγένηνται]·",
+   "ref": "Thuc. 4.125.1",
+   "anchor": null,
+   "rel": {
+    "en": "ὅτι + perfect indicative kept",
+    "ru": "ὅτι + индикатив перфекта сохранён",
+    "ka": "ὅτι + პერფექტის თხრობითი შენარჩუნებულია"
+   },
+   "parts": [
+    [
+     "ἠγγέλθη",
+     {
+      "en": "aor. pass. 3 sg. of ἀγγέλλω, impersonal: ‘it was reported’",
+      "ru": "аор. страд. 3 л. ед. ч. от ἀγγέλλω, безлично: «было сообщено»",
+      "ka": "ἀγγέλλω, აორ., ვნებ. გვ., 3 პ. მხ., უპიროდ: „ეცნობა, ამბავი მოვიდა“"
+     },
+     "pred"
+    ],
+    [
+     "ὅτι",
+     {
+      "en": "‘that’",
+      "ru": "«что»",
+      "ka": "„რომ“"
+     },
+     "conj"
+    ],
+    [
+     "οἱ Ἰλλυριοὶ",
+     {
+      "en": "nom. pl. m. — subject of the reported clause",
+      "ru": "им. мн. м. — подлежащее передаваемой фразы",
+      "ka": "სახ. მრ. მამრ. — გადმოცემული ფრაზის ქვემდებარე"
+     },
+     "subj"
+    ],
+    [
+     "γεγένηνται",
+     {
+      "en": "perf. ind. mid. 3 pl. of γίγνομαι; with μετ’ Ἀρραβαίου: ‘have gone over to Arrhabaeus’ — kept (the optative would be γεγενημένοι εἶεν)",
+      "ru": "индикатив перф. ср. 3 л. мн. ч. от γίγνομαι; с μετ’ Ἀρραβαίου: «перешли к Аррабею» — сохранён (оптатив был бы γεγενημένοι εἶεν)",
+      "ka": "γίγνομαι, პერფ. თხრობ., საშ. გვ., 3 პ. მრ.; μετ’ Ἀρραβαίου-სთან: „არაბეოსის მხარეს გადავიდნენ“ — შენარჩუნებულია (ოპტატივი იქნებოდა γεγενημένοι εἶεν)"
+     },
+     "pred"
+    ],
+    [
+     "προδόντες",
+     {
+      "en": "aor. ptc. act. nom. pl. m. of προδίδωμι ‘having betrayed’",
+      "ru": "прич. аор. действ. им. мн. м. от προδίδωμι «предав»",
+      "ka": "προδίδωμι, აორ. მიმღ., მოქმ. გვ., სახ. მრ. მამრ. „უღალატეს რა“"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘and meanwhile, while they were disagreeing, it-was-reported that the Illyrians with Arrhabaeus, having-betrayed Perdiccas, have-become’",
+    "ru": "«и тем временем, когда они расходились во мнениях, было сообщено, что иллирийцы с Аррабеем, предав Пердикку, стали»",
+    "ka": "„და ამასობაში, როცა ისინი დავობდნენ, ეცნობათ, რომ ილირიელები, პერდიკას უღალატეს რა, არაბეოსთან არიან“"
+   },
+   "tr": {
+    "en": "And while they were still at odds, news came that the Illyrians had betrayed Perdiccas and gone over to Arrhabaeus.",
+    "ru": "И пока они спорили, пришло известие, что иллирийцы, предав Пердикку, перешли на сторону Аррабея.",
+    "ka": "და სანამ ისინი დავობდნენ, ამბავი მოვიდა, რომ ილირიელებმა პერდიკას უღალატეს და არაბეოსის მხარეს გადავიდნენ."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "adv",
+    "ipred",
+    "isubj",
+    "pred",
+    "conj",
+    "art",
+    "subj",
+    "conj",
+    "adv",
+    "ipred",
+    "obj",
+    "pred"
+   ]
+  },
+  {
+   "g": "ὁ γὰρ αὐτὸς [ἀπήγγειλεν ὡς] τοὺς ὑπὲρ ἐμοῦ μέλλοντας λέγειν [ἀποτρέψειν φάσκοιτε], τοὺς δέ τινας ἤδη [κωλύσαιτε].",
+   "ref": "Lys. 8.12",
+   "anchor": null,
+   "rel": {
+    "en": "ὡς + oblique optative (a report within a report)",
+    "ru": "ὡς + косвенный оптатив (речь в речи)",
+    "ka": "ὡς + ირიბი ოპტატივი (ნათქვამი ნათქვამში)"
+   },
+   "parts": [
+    [
+     "ἀπήγγειλεν",
+     {
+      "en": "aor. 3 sg. of ἀπαγγέλλω ‘reported’ — past main verb",
+      "ru": "аор. 3 л. ед. ч. от ἀπαγγέλλω «сообщил» — главный глагол в прошедшем",
+      "ka": "ἀπαγγέλλω, აორ., 3 პ. მხ. „შეატყობინა“ — წარსულში მდგარი მთავარი ზმნა"
+     },
+     "pred"
+    ],
+    [
+     "ὡς",
+     {
+      "en": "‘that’ (as reported, perhaps with a hint ‘allegedly’)",
+      "ru": "«что, будто»",
+      "ka": "„რომ, თითქოს“"
+     },
+     "conj"
+    ],
+    [
+     "φάσκοιτε",
+     {
+      "en": "pres. opt. 2 pl. of φάσκω ‘you were saying, claiming’ (direct: φάσκετε) — itself governs the infinitive",
+      "ru": "оптатив наст. вр. 2 л. мн. ч. от φάσκω «вы говорили, утверждали» (прямо: φάσκετε) — сам управляет инфинитивом",
+      "ka": "φάσκω, აწმყ. ოპტატივი, 2 პ. მრ. „ამბობდით, ამტკიცებდით“ (პირდაპირ: φάσκετε) — თავად მართავს ინფინიტივს"
+     },
+     "pred"
+    ],
+    [
+     "ἀποτρέψειν",
+     {
+      "en": "fut. inf. of ἀποτρέπω ‘you would deter’ — second level of reported speech",
+      "ru": "инф. буд. вр. от ἀποτρέπω «отговорите» — второй уровень косвенной речи",
+      "ka": "ἀποτρέπω, მყოფ. ინფ. „გადაათქმევინებთ“ — ირიბი ნათქვამის მეორე დონე"
+     },
+     "ipred"
+    ],
+    [
+     "κωλύσαιτε",
+     {
+      "en": "aor. opt. 2 pl. of κωλύω ‘you (had) prevented’ (direct: ἐκωλύσατε) — the aorist indicative of a main reported verb may become an aorist optative",
+      "ru": "оптатив аор. 2 л. мн. ч. от κωλύω «помешали» (прямо: ἐκωλύσατε) — индикатив аориста главного передаваемого сказуемого может стать оптативом аориста",
+      "ka": "κωλύω, აორ. ოპტატივი, 2 პ. მრ. „ხელი შეუშალეთ“ (პირდაპირ: ἐκωλύσατε) — გადმოცემული მთავარი შემასმენლის აორისტის თხრობითი შეიძლება აორისტის ოპტატივად იქცეს"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘for the same man reported that those on-behalf-of me intending to-speak to-deter you-were-claiming, and some already you-had-prevented’",
+    "ru": "«ведь тот же самый сообщил, что тех, кто за меня собирался говорить, отговорить вы утверждаете (опт.), а некоторым уже помешали (опт.)»",
+    "ka": "„რადგან იმავე კაცმა შემატყობინა, თითქოს ამბობდით, ჩემს დასაცავად სიტყვის მთქმელებს გადავათქმევინებთო, ზოგიერთს კი უკვე ხელი შეუშალეთ“"
+   },
+   "tr": {
+    "en": "For the same man reported that you were declaring you would deter those who intended to speak on my behalf, and that some of them you had already stopped.",
+    "ru": "Ведь тот же человек сообщил, что вы грозились отговорить тех, кто собирался выступить в мою защиту, а некоторым уже помешали.",
+    "ka": "რადგან იმავე კაცმა შემატყობინა, რომ თქვენ ამბობდით, ვინც ჩემს დასაცავად გამოსვლას აპირებს, გადავათქმევინებთო, ზოგიერთს კი უკვე შეუშალეთ ხელი."
+   },
+   "r": [
+    "art",
+    "conj",
+    "subj",
+    "pred",
+    "conj",
+    "art",
+    "conj",
+    "adv",
+    "obj",
+    "ipred",
+    "ipred",
+    "pred",
+    "obj",
+    "conj",
+    "attr",
+    "adv",
+    "pred"
+   ]
+  },
+  {
+   "g": "οἱ δὲ [ἀπεκρίναντο ὅτι] καὶ αὔριον, ἕωθεν [εἰ] εὔζωνοι [πορεύοιντο], [καταλήψοιντο]· ὑπὸ γὰρ τοῦ ὄχλου καὶ τῶν ἁμαξῶν σχολῇ [πορεύεσθαι αὐτούς]·",
+   "ref": "Xen. Cyr. 4.2.6",
+   "anchor": "cyropaedia-4-2",
+   "rel": {
+    "en": "ὅτι + opt.; εἰ + opt. (← ἐάν + subj.); then the infinitive",
+    "ru": "ὅτι + оптатив; εἰ + оптатив (← ἐάν + конъюнктив); затем инфинитив",
+    "ka": "ὅτι + ოპტატივი; εἰ + ოპტატივი (← ἐάν + კავშირებითი); შემდეგ ინფინიტივი"
+   },
+   "parts": [
+    [
+     "ἀπεκρίναντο",
+     {
+      "en": "aor. mid. 3 pl. of ἀποκρίνομαι ‘answered’",
+      "ru": "аор. ср. 3 л. мн. ч. от ἀποκρίνομαι «ответили»",
+      "ka": "ἀποκρίνομαι, აორ., საშ. გვ., 3 პ. მრ. „უპასუხეს“"
+     },
+     "pred"
+    ],
+    [
+     "ὅτι",
+     {
+      "en": "‘that’",
+      "ru": "«что»",
+      "ka": "„რომ“"
+     },
+     "conj"
+    ],
+    [
+     "καταλήψοιντο",
+     {
+      "en": "fut. opt. mid. 3 pl. of καταλαμβάνω ‘they would overtake’ (direct: καταληψόμεθα) — the future optative occurs only in indirect discourse",
+      "ru": "оптатив буд. вр. ср. 3 л. мн. ч. от καταλαμβάνω «настигнут» (прямо: καταληψόμεθα) — оптатив будущего бывает только в косвенной речи",
+      "ka": "καταλαμβάνω, მყოფ. ოპტატივი, საშ. გვ., 3 პ. მრ. „დაეწევიან“ (პირდაპირ: καταληψόμεθα) — მყოფადის ოპტატივი მხოლოდ ირიბ ნათქვამში გვხვდება"
+     },
+     "pred"
+    ],
+    [
+     "εἰ",
+     {
+      "en": "‘if’ — replaces ἐάν",
+      "ru": "«если» — вместо ἐάν",
+      "ka": "„თუ“ — ἐάν-ის ნაცვლად"
+     },
+     "conj"
+    ],
+    [
+     "πορεύοιντο",
+     {
+      "en": "pres. opt. mid. 3 pl. of πορεύομαι (direct: ἐὰν πορευώμεθα)",
+      "ru": "оптатив наст. вр. ср. 3 л. мн. ч. от πορεύομαι (прямо: ἐὰν πορευώμεθα)",
+      "ka": "πορεύομαι, აწმყ. ოპტატივი, საშ. გვ., 3 პ. მრ. (პირდაპირ: ἐὰν πορευώμεθα)"
+     },
+     "pred"
+    ],
+    [
+     "πορεύεσθαι",
+     {
+      "en": "pres. inf. — the next sentence of the report switches to the infinitive (direct: πορεύονται)",
+      "ru": "инф. наст. вр. — следующая фраза передаваемой речи переходит на инфинитив (прямо: πορεύονται)",
+      "ka": "აწმყ. ინფ. — გადმოცემული ნათქვამის მომდევნო ფრაზა ინფინიტივზე გადადის (პირდაპირ: πορεύονται)"
+     },
+     "ipred"
+    ],
+    [
+     "αὐτούς",
+     {
+      "en": "acc. pl. m. ‘they’ (the enemy) — subject of the infinitive",
+      "ru": "вин. мн. м. «они» (враги) — подлежащее инфинитива",
+      "ka": "ბრალდ. მრ. მამრ. „ისინი“ (მტერი) — ინფინიტივის ქვემდებარე"
+     },
+     "isubj"
+    ]
+   ],
+   "lit": {
+    "en": "‘they answered that even tomorrow, at-dawn, if light-armed they-should-march, they-would-overtake (them); for because-of the crowd and the wagons slowly to-march them’",
+    "ru": "«они ответили, что и завтра, на рассвете, если налегке выступят (опт.), настигнут (опт.); ведь из-за толпы и повозок медленно идти им»",
+    "ka": "„მათ უპასუხეს, რომ ხვალაც, განთიადისას, თუ მსუბუქად აღჭურვილნი გაემართებოდნენ, დაეწეოდნენ; რადგან ხალხმრავლობისა და ურმების გამო ისინი ნელა მიდიანო“"
+   },
+   "tr": {
+    "en": "They replied that they could overtake them even tomorrow, if they set out at dawn without heavy gear; for the enemy, they said, were moving slowly because of the crowd and the wagons.",
+    "ru": "Те ответили, что настигнут их и завтра, если выступят на рассвете налегке: из-за толпы и повозок враги, мол, движутся медленно.",
+    "ka": "მათ უპასუხეს, რომ ხვალაც დაეწეოდნენ, თუ განთიადისას მსუბუქად აღჭურვილნი დაიძვრებოდნენ: ხალხმრავლობისა და ურმების გამო მტერი ნელა მიდისო."
+   },
+   "r": [
+    "subj",
+    "conj",
+    "pred",
+    "conj",
+    "conj",
+    "adv",
+    "adv",
+    "conj",
+    "adv",
+    "pred",
+    "pred",
+    "conj",
+    "conj",
+    "art",
+    "adv",
+    "conj",
+    "art",
+    "adv",
+    "adv",
+    "ipred",
+    "isubj"
+   ]
+  },
+  {
+   "g": "ἐξελθὼν δέ τις αὐτόμολος [εἶπεν ὅτι] ἐπιτίθεσθαι [μέλλοιεν] αὐτῷ, [ὁπότε ἀπάγοι] τὸ στράτευμα·",
+   "ref": "Xen. Cyr. 7.5.2",
+   "anchor": "cyropaedia-7-5",
+   "rel": {
+    "en": "ὁπότε + opt. (← ὅταν + subj.)",
+    "ru": "ὁπότε + оптатив (← ὅταν + конъюнктив)",
+    "ka": "ὁπότε + ოპტატივი (← ὅταν + კავშირებითი)"
+   },
+   "parts": [
+    [
+     "εἶπεν",
+     {
+      "en": "aor. 3 sg. of εἶπον ‘said’ — εἶπον usually takes ὅτι / ὡς",
+      "ru": "аор. 3 л. ед. ч. от εἶπον «сказал» — εἶπον обычно с ὅτι / ὡς",
+      "ka": "εἶπον, აორ., 3 პ. მხ. „თქვა“ — εἶπον ჩვეულებრივ ὅτι / ὡς-ს იღებს"
+     },
+     "pred"
+    ],
+    [
+     "ὅτι",
+     {
+      "en": "‘that’",
+      "ru": "«что»",
+      "ka": "„რომ“"
+     },
+     "conj"
+    ],
+    [
+     "μέλλοιεν",
+     {
+      "en": "pres. opt. 3 pl. of μέλλω ‘they intended’ (direct: μέλλουσι)",
+      "ru": "оптатив наст. вр. 3 л. мн. ч. от μέλλω «собираются» (прямо: μέλλουσι)",
+      "ka": "μέλλω, აწმყ. ოპტატივი, 3 პ. მრ. „აპირებენ“ (პირდაპირ: μέλλουσι)"
+     },
+     "pred"
+    ],
+    [
+     "ὁπότε",
+     {
+      "en": "‘when(ever)’ — replaces ὅταν / ὁπόταν (ἄν drops)",
+      "ru": "«когда» — вместо ὅταν / ὁπόταν (ἄν исчезает)",
+      "ka": "„როცა“ — ὅταν / ὁπόταν-ის ნაცვლად (ἄν ქრება)"
+     },
+     "conj"
+    ],
+    [
+     "ἀπάγοι",
+     {
+      "en": "pres. opt. 3 sg. of ἀπάγω ‘lead away’ (direct: ὅταν ἀπάγῃ)",
+      "ru": "оптатив наст. вр. 3 л. ед. ч. от ἀπάγω «отводить» (прямо: ὅταν ἀπάγῃ)",
+      "ka": "ἀπάγω, აწმყ. ოპტატივი, 3 პ. მხ. „უკან წაყვანა“ (პირდაპირ: ὅταν ἀπάγῃ)"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘having-come-out a deserter said that to-attack they-intended him, when he-should-lead-away the army’",
+    "ru": "«выйдя, некий перебежчик сказал, что напасть собираются (опт.) на него, когда будет отводить (опт.) войско»",
+    "ka": "„გამოსულმა ერთმა გადმობეგულმა თქვა, რომ თავს დაესხმებიან, როცა ჯარს უკან წაიყვანს“"
+   },
+   "tr": {
+    "en": "But a deserter came out and said that they meant to attack him when he led his army away.",
+    "ru": "Но некий перебежчик, выйдя из города, сказал, что они собираются напасть на него, когда он станет отводить войско.",
+    "ka": "მაგრამ ერთმა გადმობეგულმა, ქალაქიდან რომ გამოვიდა, თქვა, რომ მასზე თავდასხმას აპირებდნენ, როცა ჯარს უკან წაიყვანდა."
+   },
+   "r": [
+    "ipred",
+    "conj",
+    "subj",
+    "attr",
+    "pred",
+    "conj",
+    "ipred",
+    "pred",
+    "iobj",
+    "conj",
+    "pred",
+    "art",
+    "obj"
+   ]
+  },
+  {
+   "g": "[διετεθρύλητο] γὰρ [ὡς φαίη] Σωκράτης [τὸ δαιμόνιον] ἑαυτῷ [σημαίνειν]·",
+   "ref": "Xen. Mem. 1.1.2",
+   "anchor": "memorabilia-1-1",
+   "rel": {
+    "en": "ὡς + opt. + infinitive (a report within a report)",
+    "ru": "ὡς + оптатив + инфинитив (речь в речи)",
+    "ka": "ὡς + ოპტატივი + ინფინიტივი (ნათქვამი ნათქვამში)"
+   },
+   "parts": [
+    [
+     "διετεθρύλητο",
+     {
+      "en": "plpf. pass. 3 sg. of διαθρυλέω, impersonal: ‘it had been spread about, everybody was saying’",
+      "ru": "плюсквамперф. страд. 3 л. ед. ч. от διαθρυλέω, безлично: «повсюду толковали»",
+      "ka": "διαθρυλέω, პლუსკვამპერფ., ვნებ. გვ., 3 პ. მხ., უპიროდ: „ყველგან ლაპარაკობდნენ“"
+     },
+     "pred"
+    ],
+    [
+     "ὡς",
+     {
+      "en": "‘that’ (as the rumour had it)",
+      "ru": "«что, будто»",
+      "ka": "„რომ, თითქოს“"
+     },
+     "conj"
+    ],
+    [
+     "φαίη",
+     {
+      "en": "pres. opt. 3 sg. of φημί ‘he said’ (direct: φησί) — oblique optative after the past verb",
+      "ru": "оптатив наст. вр. 3 л. ед. ч. от φημί «говорит» (прямо: φησί) — косвенный оптатив после прошедшего",
+      "ka": "φημί, აწმყ. ოპტატივი, 3 პ. მხ. „ამბობს“ (პირდაპირ: φησί) — ირიბი ოპტატივი წარსულის შემდეგ"
+     },
+     "pred"
+    ],
+    [
+     "τὸ δαιμόνιον",
+     {
+      "en": "acc. sg. n. ‘the divine (sign)’ — subject of σημαίνειν",
+      "ru": "вин. ед. ср. «божественное (знамение)» — подлежащее при σημαίνειν",
+      "ka": "ბრალდ. მხ. საშ. სქ. „ღვთაებრივი (ნიშანი)“ — σημαίνειν-ის ქვემდებარე"
+     },
+     "isubj"
+    ],
+    [
+     "σημαίνειν",
+     {
+      "en": "pres. inf. of σημαίνω ‘give signs’ — depends on φαίη (φημί + infinitive)",
+      "ru": "инф. наст. вр. от σημαίνω «подавать знаки» — зависит от φαίη (φημί + инфинитив)",
+      "ka": "σημαίνω, აწმყ. ინფ. „ნიშნების მიცემა“ — φαίη-ზეა დამოკიდებული (φημί + ინფინიტივი)"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘it-had-been-noised-about that said Socrates the divine to-himself to-give-signs’",
+    "ru": "«было разнесено, что говорит (опт.) Сократ божественное ему подавать знаки»",
+    "ka": "„ყველგან ჭორობდნენ, თითქოს სოკრატე ამბობდა, ღვთაებრივი ნიშნებს მაძლევსო“"
+   },
+   "tr": {
+    "en": "For it was common talk that Socrates claimed the divine sign gave him signals.",
+    "ru": "Ведь повсюду толковали, будто Сократ утверждает, что божество подаёт ему знаки.",
+    "ka": "რადგან ყველგან ლაპარაკობდნენ, თითქოს სოკრატე ამბობდა, რომ ღვთაებრივი ნიშანი (დაიმონიონი) მას მინიშნებებს აძლევს."
+   },
+   "r": [
+    "pred",
+    "conj",
+    "conj",
+    "pred",
+    "subj",
+    "art",
+    "isubj",
+    "iobj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "τῶν οὖν ὑπηρετῶν τις [ἀπεκρίνατο ὅτι] ὦ δέσποτα, [οὐ ζῇ], ἀλλ’ ἐν τῇ μάχῃ [ἀπέθανεν] ἐμβαλὼν τὸ ἅρμα εἰς τοὺς Αἰγυπτίους·",
+   "ref": "Xen. Cyr. 7.3.3",
+   "anchor": "cyropaedia-7-3",
+   "rel": {
+    "en": "ὅτι before direct speech",
+    "ru": "ὅτι перед прямой речью",
+    "ka": "ὅτι პირდაპირი ნათქვამის წინ"
+   },
+   "parts": [
+    [
+     "ἀπεκρίνατο",
+     {
+      "en": "aor. mid. 3 sg. of ἀποκρίνομαι ‘answered’",
+      "ru": "аор. ср. 3 л. ед. ч. от ἀποκρίνομαι «ответил»",
+      "ka": "ἀποκρίνομαι, აორ., საშ. გვ., 3 პ. მხ. „უპასუხა“"
+     },
+     "pred"
+    ],
+    [
+     "ὅτι",
+     {
+      "en": "here not ‘that’ but a sign of quotation (like a colon): the vocative ὦ δέσποτα shows that the servant’s own words follow",
+      "ru": "здесь не «что», а знак цитаты (как двоеточие): обращение ὦ δέσποτα показывает, что дальше — собственные слова слуги",
+      "ka": "აქ „რომ“ კი არა, ციტატის ნიშანია (როგორც ორწერტილი): მიმართვა ὦ δέσποτα გვიჩვენებს, რომ შემდეგ მსახურის საკუთარი სიტყვებია"
+     },
+     "conj"
+    ],
+    [
+     "οὐ",
+     {
+      "en": "negative of a statement",
+      "ru": "отрицание утверждения",
+      "ka": "მტკიცების უარყოფა"
+     },
+     "conj"
+    ],
+    [
+     "ζῇ",
+     {
+      "en": "pres. ind. 3 sg. of ζάω ‘is alive’ — the tense of the direct words",
+      "ru": "индикатив наст. вр. 3 л. ед. ч. от ζάω «жив» — время прямой речи",
+      "ka": "ζάω, აწმყ. თხრობ., 3 პ. მხ. „ცოცხალია“ — პირდაპირი ნათქვამის დრო"
+     },
+     "pred"
+    ],
+    [
+     "ἀπέθανεν",
+     {
+      "en": "aor. ind. 3 sg. of ἀποθνῄσκω ‘died, fell’",
+      "ru": "индикатив аор. 3 л. ед. ч. от ἀποθνῄσκω «погиб»",
+      "ka": "ἀποθνῄσκω, აორ. თხრობ., 3 პ. მხ. „დაიღუპა“"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘one of-the attendants answered (that): Master, he-is not alive, but in the battle he-died, having-driven the chariot into the Egyptians’",
+    "ru": "«один из слуг ответил (что): владыка, не жив, но в битве погиб, врезавшись колесницей в египтян»",
+    "ka": "„ერთმა მსახურმა უპასუხა: ბატონო, ცოცხალი არ არის, არამედ ბრძოლაში დაიღუპა, ეტლით ეგვიპტელებს რომ შეუვარდა“"
+   },
+   "tr": {
+    "en": "One of the attendants answered: ‘Master, he is no longer alive: he fell in the battle, driving his chariot into the Egyptians.’",
+    "ru": "Один из слуг ответил: «Владыка, его нет в живых: он пал в битве, врезавшись на колеснице в ряды египтян».",
+    "ka": "ერთმა მსახურმა უპასუხა: „ბატონო, ის ცოცხალი აღარ არის: ბრძოლაში დაეცა, როცა ეტლით ეგვიპტელებს შეუვარდა“."
+   },
+   "r": [
+    "art",
+    "conj",
+    "attr",
+    "subj",
+    "pred",
+    "conj",
+    "conj",
+    "-",
+    "conj",
+    "pred",
+    "conj",
+    "conj",
+    "art",
+    "adv",
+    "pred",
+    "ipred",
+    "art",
+    "obj",
+    "conj",
+    "art",
+    "adv"
+   ]
+  },
+  {
+   "g": "ἐγὼ γὰρ δὴ οὔτε μέγα οὔτε σμικρὸν [σύνοιδα ἐμαυτῷ σοφὸς ὤν]·",
+   "ref": "Pl. Apol. 21b",
+   "anchor": "apology-21",
+   "rel": {
+    "en": "participle (σύνοιδα ἐμαυτῷ): same subject → nominative",
+    "ru": "причастие (σύνοιδα ἐμαυτῷ): то же подлежащее → именительный",
+    "ka": "მიმღეობა (σύνοιδα ἐμαυτῷ): იგივე ქვემდებარე → სახელობითი"
+   },
+   "parts": [
+    [
+     "σύνοιδα",
+     {
+      "en": "perf. (present meaning) 1 sg. of σύνοιδα; σύνοιδα ἐμαυτῷ ‘I am conscious (of myself)’ — a verb of knowing, takes the participle",
+      "ru": "перф. (со значением настоящего) 1 л. ед. ч. от σύνοιδα; σύνοιδα ἐμαυτῷ «сознаю за собой» — глагол знания, берёт причастие",
+      "ka": "σύνοιδα, პერფ. (აწმყოს მნიშვნელობით), 1 პ. მხ.; σύνοιδα ἐμαυτῷ „ვაცნობიერებ (ჩემს თავში)“ — ცოდნის ზმნა, მიმღეობას იღებს"
+     },
+     "pred"
+    ],
+    [
+     "ἐμαυτῷ",
+     {
+      "en": "reflexive dat. sg. m. ‘with myself’ — part of the expression σύνοιδα ἐμαυτῷ",
+      "ru": "возвратное дат. ед. м. «за собой» — часть выражения σύνοιδα ἐμαυτῷ",
+      "ka": "უკუქცევითი, მიც. მხ. მამრ. „ჩემს თავს“ — σύνοιδα ἐμαυτῷ გამოთქმის ნაწილი"
+     },
+     "iobj"
+    ],
+    [
+     "σοφὸς",
+     {
+      "en": "nom. sg. m. ‘wise’ — predicate adjective in the nominative, agreeing with the unexpressed subject ‘I’",
+      "ru": "им. ед. м. «мудрый» — именная часть в именительном, согласуется с невыраженным подлежащим «я»",
+      "ka": "სახ. მხ. მამრ. „ბრძენი“ — სახელადი ნაწილი სახელობითში, ეთანხმება გამოუხატავ ქვემდებარეს „მე“"
+     },
+     "pnom"
+    ],
+    [
+     "ὤν",
+     {
+      "en": "pres. ptc. nom. sg. m. of εἰμί (direct: σοφός εἰμι) — nominative because its subject is the subject of σύνοιδα (the dative σοφῷ ὄντι, agreeing with ἐμαυτῷ, would also be possible)",
+      "ru": "прич. наст. вр. им. ед. м. от εἰμί (прямо: σοφός εἰμι) — именительный, так как его подлежащее совпадает с подлежащим σύνοιδα (возможен и дательный σοφῷ ὄντι, в согласии с ἐμαυτῷ)",
+      "ka": "εἰμί, აწმყ. მიმღ., სახ. მხ. მამრ. (პირდაპირ: σοφός εἰμι) — სახელობითშია, რადგან მისი ქვემდებარე σύνοιδα-ს ქვემდებარეს ემთხვევა (შესაძლებელია მიცემითიც: σοφῷ ὄντι, ἐμαυτῷ-სთან შეთანხმებით)"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘for I indeed neither much nor little am-conscious to-myself wise being’",
+    "ru": "«ведь я ни много ни мало не сознаю за собой мудрым будучи»",
+    "ka": "„რადგან მე არც დიდად და არც მცირედ არ ვაცნობიერებ ჩემს თავში ბრძენად ყოფნას“"
+   },
+   "tr": {
+    "en": "For I am not aware of being wise in anything, great or small.",
+    "ru": "Ведь я сам знаю за собой, что я ни в большом, ни в малом не мудр.",
+    "ka": "რადგან მე ვიცი, რომ არც დიდში და არც მცირეში ბრძენი არ ვარ."
+   },
+   "r": [
+    "subj",
+    "conj",
+    "conj",
+    "conj",
+    "adv",
+    "conj",
+    "adv",
+    "pred",
+    "iobj",
+    "pnom",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ἀμφότερ’ οὖν [οἶδε], καὶ [αὑτὸν] ὑμῖν [ἐπιβουλεύοντα] καὶ [ὑμᾶς αἰσθανομένους]·",
+   "ref": "Dem. 6.18",
+   "anchor": null,
+   "rel": {
+    "en": "participle (οἶδα): two facts",
+    "ru": "причастие (οἶδα): два факта",
+    "ka": "მიმღეობა (οἶδα): ორი ფაქტი"
+   },
+   "parts": [
+    [
+     "οἶδε",
+     {
+      "en": "perf. (present meaning) 3 sg. of οἶδα ‘he knows’ (subject: Philip)",
+      "ru": "перф. (со значением настоящего) 3 л. ед. ч. от οἶδα «знает» (подлежащее — Филипп)",
+      "ka": "οἶδα, პერფ. (აწმყოს მნიშვნელობით), 3 პ. მხ. „იცის“ (ქვემდებარე — ფილიპე)"
+     },
+     "pred"
+    ],
+    [
+     "αὑτὸν",
+     {
+      "en": "reflexive acc. sg. m. ‘himself’ — subject of the first participle; accusative here, parallel to ὑμᾶς (usually a same-subject participle stands in the nominative)",
+      "ru": "возвратное вин. ед. м. «сам себя» — подлежащее первого причастия; здесь в винительном, параллельно ὑμᾶς (обычно при том же подлежащем причастие стоит в именительном)",
+      "ka": "უკუქცევითი, ბრალდ. მხ. მამრ. „თავად“ — პირველი მიმღეობის ქვემდებარე; აქ ბრალდებითშია, ὑμᾶς-ის პარალელურად (ჩვეულებრივ იმავე ქვემდებარისას მიმღეობა სახელობითშია)"
+     },
+     "isubj"
+    ],
+    [
+     "ἐπιβουλεύοντα",
+     {
+      "en": "pres. ptc. acc. sg. m. of ἐπιβουλεύω ‘plot against’ (+ dat. ὑμῖν)",
+      "ru": "прич. наст. вр. вин. ед. м. от ἐπιβουλεύω «злоумышлять против» (+ дат. ὑμῖν)",
+      "ka": "ἐπιβουλεύω, აწმყ. მიმღ., ბრალდ. მხ. მამრ. „ბოროტის განზრახვა“ (+ მიც. ὑμῖν)"
+     },
+     "ipred"
+    ],
+    [
+     "ὑμᾶς",
+     {
+      "en": "acc. pl. ‘you’ — subject of the second participle",
+      "ru": "вин. мн. «вас» — подлежащее второго причастия",
+      "ka": "ბრალდ. მრ. „თქვენ“ — მეორე მიმღეობის ქვემდებარე"
+     },
+     "isubj"
+    ],
+    [
+     "αἰσθανομένους",
+     {
+      "en": "pres. ptc. acc. pl. m. of αἰσθάνομαι ‘perceive, be aware’",
+      "ru": "прич. наст. вр. вин. мн. м. от αἰσθάνομαι «замечать, понимать»",
+      "ka": "αἰσθάνομαι, აწმყ. მიმღ., ბრალდ. მრ. მამრ. „შემჩნევა, ხვდომა“"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘both-things then he-knows, both himself against-you plotting and you perceiving (it)’",
+    "ru": "«и то и другое, стало быть, он знает: и себя против вас злоумышляющим, и вас замечающими»",
+    "ka": "„ორივე იცის მაშ: თავისი თავი თქვენ წინააღმდეგ ბოროტის მზრახველი და თქვენ — ამის შემმჩნევნი“"
+   },
+   "tr": {
+    "en": "So he knows both things: that he is plotting against you, and that you are aware of it.",
+    "ru": "Итак, он знает и то и другое: что он сам злоумышляет против вас и что вы это замечаете.",
+    "ka": "ასე რომ, მან ორივე იცის: ისიც, რომ თავად თქვენ წინააღმდეგ ბოროტს განიზრახავს, და ისიც, რომ თქვენ ეს გესმით."
+   },
+   "r": [
+    "obj",
+    "conj",
+    "pred",
+    "conj",
+    "isubj",
+    "iobj",
+    "ipred",
+    "conj",
+    "isubj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ἐγὼ δὲ [πολλοὺς] μὲν [οἶδα] διὰ τὸν πόλεμον μεγάλην εὐδαιμονίαν [κτησαμένους], πολλοὺς δὲ τῆς ὑπαρχούσης [ἀποστερηθέντας] διὰ τὴν εἰρήνην·",
+   "ref": "Isoc. 6.49",
+   "anchor": null,
+   "rel": {
+    "en": "participle (οἶδα): aorist = earlier",
+    "ru": "причастие (οἶδα): аорист = предшествование",
+    "ka": "მიმღეობა (οἶδα): აორისტი = წინსწრება"
+   },
+   "parts": [
+    [
+     "οἶδα",
+     {
+      "en": "‘I know’ — takes the participle",
+      "ru": "«знаю» — с причастием",
+      "ka": "„ვიცი“ — მიმღეობით"
+     },
+     "pred"
+    ],
+    [
+     "πολλοὺς",
+     {
+      "en": "acc. pl. m. ‘many (people)’ — subject of the participles (twice)",
+      "ru": "вин. мн. м. «многих» — подлежащее причастий (дважды)",
+      "ka": "ბრალდ. მრ. მამრ. „ბევრი (ადამიანი)“ — მიმღეობების ქვემდებარე (ორჯერ)"
+     },
+     "isubj"
+    ],
+    [
+     "κτησαμένους",
+     {
+      "en": "aor. ptc. mid. acc. pl. m. of κτάομαι ‘acquired’ — aorist = an earlier event (direct: ἐκτήσαντο)",
+      "ru": "прич. аор. ср. вин. мн. м. от κτάομαι «приобрели» — аорист = более раннее событие (прямо: ἐκτήσαντο)",
+      "ka": "κτάομαι, აორ. მიმღ., საშ. გვ., ბრალდ. მრ. მამრ. „მოიპოვეს“ — აორისტი = უფრო ადრინდელი მოვლენა (პირდაპირ: ἐκτήσαντο)"
+     },
+     "ipred"
+    ],
+    [
+     "ἀποστερηθέντας",
+     {
+      "en": "aor. ptc. pass. acc. pl. m. of ἀποστερέω ‘deprived of’ (+ gen.) (direct: ἀπεστερήθησαν)",
+      "ru": "прич. аор. страд. вин. мн. м. от ἀποστερέω «лишённые» (+ род.) (прямо: ἀπεστερήθησαν)",
+      "ka": "ἀποστερέω, აორ. მიმღ., ვნებ. გვ., ბრალდ. მრ. მამრ. „მოკლებული“ (+ ნათ.) (პირდაპირ: ἀπεστερήθησαν)"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘I know many through the war great prosperity having-acquired, and many of-the existing (prosperity) deprived through the peace’",
+    "ru": "«я же многих знаю благодаря войне большое благополучие приобретшими, а многих существующего лишёнными из-за мира»",
+    "ka": "„მე კი ვიცი ბევრნი ომის წყალობით დიდი კეთილდღეობის მომპოვებელნი, ბევრნი კი მშვიდობის გამო არსებულს მოკლებულნი“"
+   },
+   "tr": {
+    "en": "But I know of many who won great prosperity through war, and of many who lost what they had through peace.",
+    "ru": "Я же знаю многих, кто благодаря войне достиг большого благополучия, и многих, кто из-за мира лишился того, что имел.",
+    "ka": "მე კი ვიცი, რომ ბევრმა ომის წყალობით დიდ კეთილდღეობას მიაღწია, ბევრმა კი მშვიდობის გამო დაკარგა ის, რაც ჰქონდა."
+   },
+   "r": [
+    "subj",
+    "conj",
+    "isubj",
+    "conj",
+    "pred",
+    "conj",
+    "art",
+    "adv",
+    "attr",
+    "obj",
+    "ipred",
+    "isubj",
+    "conj",
+    "art",
+    "iobj",
+    "ipred",
+    "conj",
+    "art",
+    "adv"
+   ]
+  },
+  {
+   "g": "[ὁρῶ] δὲ καὶ [ὑμᾶς] ταύτῃ τῇ γνώμῃ [χρωμένους], καὶ πολλοὺς μὲν τῶν τότε ἱππευσάντων [βουλεύοντας], πολλοὺς δ’ αὐτῶν στρατηγοὺς καὶ ἱππάρχους [κεχειροτονημένους].",
+   "ref": "Lys. 16.8",
+   "anchor": null,
+   "rel": {
+    "en": "participle (ὁράω = ‘realise’)",
+    "ru": "причастие (ὁράω = «понимать»)",
+    "ka": "მიმღეობა (ὁράω = „ვხედავ, ვხვდები“)"
+   },
+   "parts": [
+    [
+     "ὁρῶ",
+     {
+      "en": "pres. 1 sg. of ὁράω ‘I see’ — here mental perception, with the participle of indirect discourse",
+      "ru": "наст. вр. 1 л. ед. ч. от ὁράω «вижу» — здесь умственное восприятие, с причастием косвенной речи",
+      "ka": "ὁράω, აწმყ., 1 პ. მხ. „ვხედავ“ — აქ გონებრივი აღქმა, ირიბი ნათქვამის მიმღეობით"
+     },
+     "pred"
+    ],
+    [
+     "ὑμᾶς",
+     {
+      "en": "acc. pl. — subject of χρωμένους",
+      "ru": "вин. мн. — подлежащее при χρωμένους",
+      "ka": "ბრალდ. მრ. — χρωμένους-ის ქვემდებარე"
+     },
+     "isubj"
+    ],
+    [
+     "χρωμένους",
+     {
+      "en": "pres. ptc. mid. acc. pl. m. of χράομαι (+ dat.) ‘hold (an opinion)’ (direct: χρῆσθε)",
+      "ru": "прич. наст. вр. ср. вин. мн. м. от χράομαι (+ дат.) «держаться (мнения)» (прямо: χρῆσθε)",
+      "ka": "χράομαι, აწმყ. მიმღ., საშ. გვ., ბრალდ. მრ. მამრ. (+ მიც.) „(აზრის) გაზიარება“ (პირდაპირ: χρῆσθε)"
+     },
+     "ipred"
+    ],
+    [
+     "βουλεύοντας",
+     {
+      "en": "pres. ptc. acc. pl. m. of βουλεύω ‘be a member of the Council’",
+      "ru": "прич. наст. вр. вин. мн. м. от βουλεύω «быть членом Совета»",
+      "ka": "βουλεύω, აწმყ. მიმღ., ბრალდ. მრ. მამრ. „საბჭოს წევრობა“"
+     },
+     "ipred"
+    ],
+    [
+     "κεχειροτονημένους",
+     {
+      "en": "perf. ptc. pass. acc. pl. m. of χειροτονέω ‘have been elected’ — perfect = a present result",
+      "ru": "прич. перф. страд. вин. мн. м. от χειροτονέω «избраны» — перфект = результат в настоящем",
+      "ka": "χειροτονέω, პერფ. მიმღ., ვნებ. გვ., ბრალდ. მრ. მამრ. „არჩეულნი არიან“ — პერფექტი = შედეგი აწმყოში"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘I-see also you this opinion holding, and many of-those who-then-served-as-cavalry being-councillors, and many of-them generals and hipparchs having-been-elected’",
+    "ru": "«вижу и вас этим мнением пользующимися, и многих из тогда служивших в коннице заседающими в Совете, а многих из них стратегами и гиппархами избранными»",
+    "ka": "„ვხედავ თქვენც ამ აზრის მქონეთ, მაშინდელ მხედართაგან ბევრს — საბჭოს წევრად, ბევრს კი — სტრატეგად და ჰიპარქოსად არჩეულს“"
+   },
+   "tr": {
+    "en": "And I see that you too take this view: many of those who served in the cavalry then are members of the Council, and many of them have been elected generals and cavalry commanders.",
+    "ru": "Я вижу, что и вы держитесь того же мнения: многие из тех, кто служил тогда в коннице, заседают в Совете, а многие избраны стратегами и гиппархами.",
+    "ka": "ვხედავ, რომ თქვენც ამ აზრს იზიარებთ: მაშინდელ მხედართაგან ბევრი საბჭოს წევრია, ბევრი კი სტრატეგად და ჰიპარქოსად არის არჩეული."
+   },
+   "r": [
+    "pred",
+    "conj",
+    "conj",
+    "isubj",
+    "attr",
+    "art",
+    "iobj",
+    "ipred",
+    "conj",
+    "isubj",
+    "conj",
+    "art",
+    "adv",
+    "attr",
+    "ipred",
+    "isubj",
+    "conj",
+    "attr",
+    "pnom",
+    "conj",
+    "pnom",
+    "ipred"
+   ]
+  },
+  {
+   "g": "καὶ τῇ ὑστεραίᾳ μελλόντων αὐτῶν ἐπιπλεῖν τῇ Σάμῳ [ἀγγέλλεται ὁ Στρομβιχίδης] ταῖς ἀπὸ τοῦ Ἑλλησπόντου ναυσὶν [ἀφιγμένος]·",
+   "ref": "Thuc. 8.79.5",
+   "anchor": null,
+   "rel": {
+    "en": "personal passive + nominative participle",
+    "ru": "личный пассив + причастие в именительном",
+    "ka": "პირიანი ვნებითი + სახელობითში მდგარი მიმღეობა"
+   },
+   "parts": [
+    [
+     "ἀγγέλλεται",
+     {
+      "en": "pres. pass. 3 sg. of ἀγγέλλω (historic present) — personal: ‘Strombichides is reported …’",
+      "ru": "наст. вр. страд. 3 л. ед. ч. от ἀγγέλλω (историческое настоящее) — лично: «о Стромбихиде сообщают, что …»",
+      "ka": "ἀγγέλλω, აწმყ., ვნებ. გვ., 3 პ. მხ. (ისტორიული აწმყო) — პირიანად: „სტრომბიქიდეზე იტყობინებიან, რომ …“"
+     },
+     "pred"
+    ],
+    [
+     "ὁ Στρομβιχίδης",
+     {
+      "en": "nom. sg. m. — subject both of ἀγγέλλεται and of the participle",
+      "ru": "им. ед. м. — подлежащее и при ἀγγέλλεται, и при причастии",
+      "ka": "სახ. მხ. მამრ. — როგორც ἀγγέλλεται-ის, ისე მიმღეობის ქვემდებარე"
+     },
+     "subj"
+    ],
+    [
+     "ἀφιγμένος",
+     {
+      "en": "perf. ptc. mid. nom. sg. m. of ἀφικνέομαι ‘has arrived’ (direct: ἀφῖκται) — nominative because it agrees with the subject",
+      "ru": "прич. перф. ср. им. ед. м. от ἀφικνέομαι «прибыл» (прямо: ἀφῖκται) — именительный, так как согласуется с подлежащим",
+      "ka": "ἀφικνέομαι, პერფ. მიმღ., საშ. გვ., სახ. მხ. მამრ. „ჩამოვიდა“ (პირდაპირ: ἀφῖκται) — სახელობითში, რადგან ქვემდებარეს ეთანხმება"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘and on-the next-day, they being-about to-sail-against Samos, is-reported Strombichides with-the from the Hellespont ships having-arrived’",
+    "ru": "«и на следующий день, когда они собирались плыть на Самос, сообщается Стромбихид с кораблями из Геллеспонта прибывшим»",
+    "ka": "„და მეორე დღეს, როცა სამოსზე ცურვას აპირებდნენ, იუწყებიან სტრომბიქიდეს ჰელესპონტოსის ხომალდებით ჩამოსულად“"
+   },
+   "tr": {
+    "en": "The next day, when they were about to sail against Samos, news came that Strombichides had arrived with the ships from the Hellespont.",
+    "ru": "А на следующий день, когда они собирались плыть на Самос, приходит известие, что Стромбихид прибыл с кораблями из Геллеспонта.",
+    "ka": "მეორე დღეს კი, როცა სამოსზე ცურვას აპირებდნენ, ამბავი მოვიდა, რომ სტრომბიქიდე ჰელესპონტოსიდან ხომალდებით ჩამოსულა."
+   },
+   "r": [
+    "conj",
+    "art",
+    "adv",
+    "ipred",
+    "isubj",
+    "ipred",
+    "art",
+    "iobj",
+    "pred",
+    "art",
+    "subj",
+    "art",
+    "conj",
+    "art",
+    "attr",
+    "adv",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ἐν τούτῳ δὲ περὶ δείλην ἤδη ὀψίαν [ἀγγέλλεται] αὐτοῖς [τὰς ἀπὸ Πελοποννήσου καὶ Σικελίας πέντε καὶ πεντήκοντα ναῦς ὅσον οὐ παρεῖναι].",
+   "ref": "Thuc. 8.26.1",
+   "anchor": null,
+   "rel": {
+    "en": "the same verb with accusative + infinitive",
+    "ru": "тот же глагол с винительным и инфинитивом",
+    "ka": "იგივე ზმნა ბრალდებითითა და ინფინიტივით"
+   },
+   "parts": [
+    [
+     "ἀγγέλλεται",
+     {
+      "en": "pres. pass. 3 sg. of ἀγγέλλω, here impersonal: ‘it is reported’ — ἀγγέλλω can take the infinitive as well as the participle or ὅτι",
+      "ru": "наст. вр. страд. 3 л. ед. ч. от ἀγγέλλω, здесь безлично: «сообщают» — ἀγγέλλω допускает и инфинитив, и причастие, и ὅτι",
+      "ka": "ἀγγέλλω, აწმყ., ვნებ. გვ., 3 პ. მხ., აქ უპიროდ: „იუწყებიან“ — ἀγγέλλω-ს შეუძლია ინფინიტივიც, მიმღეობაც და ὅτι-ც"
+     },
+     "pred"
+    ],
+    [
+     "τὰς … ναῦς",
+     {
+      "en": "acc. pl. f. ‘the ships’ — subject of the infinitive",
+      "ru": "вин. мн. ж. «корабли» — подлежащее инфинитива",
+      "ka": "ბრალდ. მრ. მდედრ. „ხომალდები“ — ინფინიტივის ქვემდებარე"
+     },
+     "isubj"
+    ],
+    [
+     "ὅσον οὐ",
+     {
+      "en": "‘all but, almost’ (lit. ‘as much as not’)",
+      "ru": "«почти, вот-вот» (букв. «насколько не»)",
+      "ka": "„თითქმის“ (სიტყვასიტყვით „რამდენადაც არა“)"
+     },
+     "adv"
+    ],
+    [
+     "παρεῖναι",
+     {
+      "en": "pres. inf. of πάρειμι ‘be present, be here’",
+      "ru": "инф. наст. вр. от πάρειμι «быть здесь, прибыть»",
+      "ka": "πάρειμι, აწმყ. ინფ. „აქ ყოფნა, მოსვლა“"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘meanwhile, about late afternoon already, it-is-reported to-them the from Peloponnese and Sicily fifty-five ships all-but to-be-present’",
+    "ru": "«тем временем, уже под вечер, сообщается им корабли из Пелопоннеса и Сицилии, пятьдесят пять, почти присутствовать»",
+    "ka": "„ამასობაში, უკვე საღამოსკენ, ეუწყებათ პელოპონესისა და სიცილიის ორმოცდათხუთმეტი ხომალდის თითქმის აქ ყოფნა“"
+   },
+   "tr": {
+    "en": "Meanwhile, late in the afternoon, they received word that the fifty-five ships from the Peloponnese and Sicily were all but there.",
+    "ru": "Тем временем, уже под вечер, им сообщают, что пятьдесят пять кораблей из Пелопоннеса и Сицилии вот-вот подойдут.",
+    "ka": "ამასობაში, უკვე საღამოსკენ, მათ აცნობეს, რომ პელოპონესიდან და სიცილიიდან ორმოცდათხუთმეტი ხომალდი თითქმის აქ იყო."
+   },
+   "r": [
+    "conj",
+    "adv",
+    "conj",
+    "conj",
+    "adv",
+    "adv",
+    "attr",
+    "pred",
+    "iobj",
+    "art",
+    "conj",
+    "attr",
+    "conj",
+    "attr",
+    "attr",
+    "conj",
+    "attr",
+    "isubj",
+    "adv",
+    "conj",
+    "ipred"
+   ]
+  },
+  {
+   "g": "καὶ ἥκομεν καὶ ἡμῖν ἐξελθὼν ὁ θυρωρός, ὅσπερ εἰώθει ὑπακούειν, [εἶπεν περιμένειν καὶ μὴ] πρότερον [παριέναι ἕως ἂν] αὐτὸς [κελεύσῃ]·",
+   "ref": "Pl. Phd. 59e",
+   "anchor": null,
+   "rel": {
+    "en": "not indirect discourse: εἶπον + infinitive = command",
+    "ru": "не косвенная речь: εἶπον + инфинитив = приказ",
+    "ka": "არა ირიბი ნათქვამი: εἶπον + ინფინიტივი = ბრძანება"
+   },
+   "parts": [
+    [
+     "εἶπεν",
+     {
+      "en": "aor. 3 sg. of εἶπον — with the infinitive it means ‘told (us) to’",
+      "ru": "аор. 3 л. ед. ч. от εἶπον — с инфинитивом значит «велел»",
+      "ka": "εἶπον, აორ., 3 პ. მხ. — ინფინიტივთან ნიშნავს „გვითხრა, რომ …, გვიბრძანა“"
+     },
+     "pred"
+    ],
+    [
+     "περιμένειν",
+     {
+      "en": "pres. inf. of περιμένω ‘wait’ — dynamic infinitive: what we are to do, not a reported fact",
+      "ru": "инф. наст. вр. от περιμένω «подождать» — динамический инфинитив: что нам делать, а не сообщаемый факт",
+      "ka": "περιμένω, აწმყ. ინფ. „დალოდება“ — დინამიკური ინფინიტივი: რა უნდა ვქნათ და არა გადმოცემული ფაქტი"
+     },
+     "ipred"
+    ],
+    [
+     "μὴ",
+     {
+      "en": "the negative of a command — μή, not οὐ",
+      "ru": "отрицание приказа — μή, а не οὐ",
+      "ka": "ბრძანების უარყოფა — μή და არა οὐ"
+     },
+     "conj"
+    ],
+    [
+     "παριέναι",
+     {
+      "en": "pres. inf. of πάρειμι (εἶμι) ‘go in’",
+      "ru": "инф. наст. вр. от πάρειμι (εἶμι) «входить»",
+      "ka": "πάρειμι (εἶμι), აწმყ. ინფ. „შესვლა“"
+     },
+     "ipred"
+    ],
+    [
+     "ἕως ἂν",
+     {
+      "en": "‘until’ + subjunctive — kept after the past εἶπεν",
+      "ru": "«пока не» + конъюнктив — сохранено после прошедшего εἶπεν",
+      "ka": "„სანამ“ + კავშირებითი — შენარჩუნებულია წარსულ εἶπεν-ის შემდეგ"
+     },
+     "conj"
+    ],
+    [
+     "κελεύσῃ",
+     {
+      "en": "aor. subj. 3 sg. of κελεύω ‘tells (us)’",
+      "ru": "конъюнктив аор. 3 л. ед. ч. от κελεύω «прикажет»",
+      "ka": "κελεύω, აორ. კავშირებითი, 3 პ. მხ. „გვიბრძანებს“"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘and we-came, and to-us having-come-out the doorkeeper, who used to answer, said to-wait and not sooner to-go-in until he-himself orders’",
+    "ru": "«и мы пришли, и нам, выйдя, привратник, который обычно отворял, сказал подождать и не прежде входить, пока сам не велит»",
+    "ka": "„და მივედით, და გამოსულმა კარისკაცმა, რომელიც ჩვეულებრივ გვიღებდა, გვითხრა, დავლოდებოდით და არ შევსულიყავით, სანამ თვითონ არ გვეტყოდა“"
+   },
+   "tr": {
+    "en": "We came, and the doorkeeper who usually let us in came out and told us to wait and not to go in until he himself gave the word.",
+    "ru": "Мы пришли, и привратник, который обычно нам открывал, вышел и велел подождать и не входить, пока он сам не позовёт.",
+    "ka": "მივედით, და კარისკაცი, რომელიც ჩვეულებრივ კარს გვიღებდა, გამოვიდა და გვითხრა, დავლოდებოდით და არ შევსულიყავით, სანამ თავად არ გვიბრძანებდა."
+   },
+   "r": [
+    "conj",
+    "pred",
+    "conj",
+    "iobj",
+    "ipred",
+    "art",
+    "subj",
+    "subj",
+    "pred",
+    "ipred",
+    "pred",
+    "ipred",
+    "conj",
+    "conj",
+    "adv",
+    "ipred",
+    "conj",
+    "conj",
+    "subj",
+    "pred"
+   ]
+  }
+ ]
+}

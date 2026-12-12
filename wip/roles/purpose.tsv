@@ -1,0 +1,296 @@
+## ex 1 | Pl. Apol. 20c | So tell us what it is, so that we don't have to make up our own guesses about you.
+0	λέγε		pred	PRED verb.imp
+1	οὖν		conj	AuxY g ←λέγε
+2	ἡμῖν		iobj	OBJ p.dat ←λέγε
+3	τί		pnom	SBJ p.nom ←ἐστιν
+4	ἐστιν,		pred	OBJ verb.ind ←λέγε
+5	ἵνα	*	conj	AuxC c ←λέγε
+6	μὴ	*	conj	AuxZ d ←αὐτοσχεδιάζωμεν
+7	ἡμεῖς		subj	SBJ p.nom ←αὐτοσχεδιάζωμεν
+8	περὶ		conj	AuxP r ←αὐτοσχεδιάζωμεν
+9	σοῦ		adv	ADV p.gen ←περὶ
+10	αὐτοσχεδιάζωμεν	*	pred	ADV verb.subj ←ἵνα
+## ex 2 | Xen. Cyr. 1.3.6 | Well then, child, if that is how you see it, at least feast on the meat, so that you go home a strong young man.
+0	εἰ		conj	AuxC c ←εὐωχοῦ
+1	τοίνυν		conj	AuxY g ←εὐωχοῦ
+2	οὕτω		adv	ADV d ←γιγνώσκεις
+3	γιγνώσκεις,		pred	ADV verb.ind ←εἰ
+4	ὦ		conj	AuxZ i ←παῖ
+5	παῖ,		-	ExD n.voc ←εὐωχοῦ
+6	ἀλλὰ		conj	AuxY b ←εὐωχοῦ
+7	κρέα		obj	OBJ n.acc ←εὐωχοῦ
+8	γε		conj	AuxZ d ←κρέα
+9	εὐωχοῦ	*	pred	PRED verb.imp
+10	ἵνα	*	conj	AuxC c ←εὐωχοῦ
+11	νεανίας		pnom	ADV n.nom ←ἀπέλθῃς
+12	οἴκαδε		adv	ADV d ←ἀπέλθῃς
+13	ἀπέλθῃς	*	pred	ADV verb.subj ←ἵνα
+## ex 3 | Lys. 13.38 | And so that you may know how many people have died because of this man, I want to read their names out to you.
+0	ἵνα	*	conj	AuxC c ←βούλομαι
+1	δὲ		conj	AuxY b ←βούλομαι
+2	εἰδῆτε	*	pred	ADV verb.subj ←ἵνα
+3	ὡς		conj	AuxC c ←εἰδῆτε
+4	πολλοὶ		subj	SBJ a.nom ←τεθνᾶσι
+5	ὑπὸ		conj	AuxP r ←τεθνᾶσι
+6	τούτου		iobj	OBJ p.gen ←ὑπὸ
+7	τεθνᾶσι,		pred	OBJ verb.ind ←ὡς
+8	βούλομαι		pred	PRED verb.ind
+9	ὑμῖν		iobj	OBJ p.dat ←ἀναγνῶναι
+10	τὰ		art	ATR l.acc ←ὀνόματα
+11	ὀνόματα		obj	OBJ n.acc ←ἀναγνῶναι
+12	αὐτῶν		attr	ATR p.gen ←ὀνόματα
+13	ἀναγνῶναι.		ipred	OBJ verb.inf ←βούλομαι
+## ex 4 | Dem. 4.22 | Since he has a navy, we too need fast triremes, so that our force can sail in safety.
+0	δεῖ	*	pred	PRED verb.ind
+1	γάρ,		conj	AuxY g ←δεῖ
+2	ἔχοντος		ipred	ADV verb.ptc ←δεῖ
+3	ἐκείνου		isubj	SBJ p.gen ←ἔχοντος
+4	ναυτικόν,		obj	OBJ n.acc ←ἔχοντος
+5	καὶ		conj	AuxZ d ←τριήρων
+6	ταχειῶν		attr	ADV a.gen ←τριήρων
+7	τριήρων		iobj	OBJ n.gen ←δεῖ
+8	ἡμῖν,		iobj	ADV p.dat ←δεῖ
+9	ὅπως	*	conj	AuxC c ←δεῖ
+10	ἀσφαλῶς		adv	ADV d ←πλέῃ
+11	ἡ		art	ATR l.nom ←δύναμις
+12	δύναμις		subj	SBJ n.nom ←πλέῃ
+13	πλέῃ	*	pred	ADV verb.subj ←ὅπως
+## ex 5 | Isoc. 1.21 | Train yourself with toils you choose, so that you can also endure the ones you do not choose.
+0	γύμναζε	*	pred	PRED verb.imp
+1	σεαυτὸν		obj	OBJ p.acc ←γύμναζε
+2	πόνοις		adv	ADV n.dat ←γύμναζε
+3	ἑκουσίοις,		attr	ATR a.dat ←πόνοις
+4	ὅπως	*	conj	AuxC c ←γύμναζε
+5	ἂν	*	conj	AuxY g ←δύνῃ
+6	δύνῃ	*	pred	ADV verb.subj ←ὅπως
+7	καὶ		conj	AuxZ c ←ἀκουσίους
+8	τοὺς		art	ATR l.acc ←ἀκουσίους
+9	ἀκουσίους		obj	OBJ a.acc ←ὑπομένειν
+10	ὑπομένειν.		ipred	OBJ verb.inf ←δύνῃ
+## ex 6 | Thuc. 3.81.1 | They hauled their ships across the Isthmus of Leucas, so that they would not be seen sailing round it, and made their way home.
+0	καὶ		conj	AuxY c ←ἀποκομίζονται
+1	ὑπερενεγκόντες		ipred	ADV verb.ptc ←ἀποκομίζονται
+2	τὸν		art	ATR l.acc ←ἰσθμὸν
+3	Λευκαδίων		attr	ATR n.gen ←ἰσθμὸν
+4	ἰσθμὸν		obj	OBJ n.acc ←ὑπερενεγκόντες
+5	τὰς		art	ATR l.acc ←ναῦς
+6	ναῦς,		obj	OBJ n.acc ←ὑπερενεγκόντες
+7	ὅπως	*	conj	AuxC c ←ἀποκομίζονται
+8	μὴ	*	conj	AuxZ d ←ὀφθῶσιν
+9	περιπλέοντες		ipred	ADV verb.ptc ←ὀφθῶσιν
+10	ὀφθῶσιν	*	pred	ADV verb.subj ←ὅπως
+11	ἀποκομίζονται	*	pred	PRED verb.ind
+## ex 7 | Lys. 1.12 | And I told my wife to go and give the baby the breast, so that it would stop crying.
+0	καὶ		conj	AuxY b ←ἐκέλευον
+1	ἐγὼ		subj	SBJ p.nom ←ἐκέλευον
+2	τὴν		art	ATR l.acc ←γυναῖκα
+3	γυναῖκα		obj	OBJ n.acc ←ἐκέλευον
+4	ἀπιέναι		ipred	OBJ_CO verb.inf ←καὶ
+5	ἐκέλευον	*	pred	PRED verb.ind
+6	καὶ		conj	COORD b ←ἐκέλευον
+7	δοῦναι		ipred	OBJ_CO verb.inf ←καὶ
+8	τῷ		art	ATR l.dat ←παιδίῳ
+9	παιδίῳ		iobj	OBJ n.dat ←δοῦναι
+10	τὸν		art	ATR l.acc ←τιτθόν
+11	τιτθόν,		obj	OBJ n.acc ←δοῦναι
+12	ἵνα	*	conj	AuxC c ←ἐκέλευον
+13	παύσηται	*	pred	ADV verb.subj ←ἵνα
+14	κλᾶον.		ipred	ADV verb.ptc ←παύσηται
+## ex 8 | Xen. Anab. 1.1.6 | He gathered the Greek force, concealing it as much as he could, so that he might catch the king as unprepared as possible.
+0	τὴν		art	ATR l.acc ←δύναμιν
+1	δὲ		conj	AuxY c ←ἥθροιζεν
+2	Ἑλληνικὴν		attr	ATR a.acc ←δύναμιν
+3	δύναμιν		obj	OBJ n.acc ←ἥθροιζεν
+4	ἥθροιζεν	*	pred	PRED verb.ind
+5	ὡς		conj	AuxZ c ←μάλιστα
+6	μάλιστα		adv	ADV d ←ἐδύνατο
+7	ἐδύνατο		pred	ADV verb.ind ←ἥθροιζεν
+8	ἐπικρυπτόμενος,		ipred	ADV verb.ptc ←ἐδύνατο
+9	ὅπως	*	conj	AuxC c ←ἥθροιζεν
+10	ὅτι		conj	AuxC c ←ὅπως
+11	ἀπαρασκευότατον		attr	ATR a.acc ←βασιλέα
+12	λάβοι	*	pred	ADV verb.opt ←ὅτι
+13	βασιλέα.		obj	OBJ n.acc ←λάβοι
+## ex 9 | Xen. Anab. 2.6.21 | He wanted to be a friend of the most powerful, so that he could do wrong without paying for it.
+0	φίλος		pnom	PNOM a.nom ←εἶναι
+1	τε		conj	AuxY c ←ἐβούλετο
+2	ἐβούλετο	*	pred	PRED verb.ind
+3	εἶναι		ipred	OBJ verb.inf ←ἐβούλετο
+4	τοῖς		art	ATR l.dat ←δυναμένοις
+5	μέγιστα		adv	OBJ a.acc ←δυναμένοις
+6	δυναμένοις,		iobj	ADV verb.ptc ←φίλος
+7	ἵνα	*	conj	AuxC c ←εἶναι
+8	ἀδικῶν		ipred	ADV verb.ptc ←διδοίη
+9	μὴ	*	conj	AuxZ d ←διδοίη
+10	διδοίη	*	pred	ADV verb.opt ←ἵνα
+11	δίκην.		obj	OBJ n.acc ←διδοίη
+## ex 10 | Lys. 3.30 | So at that time I kept quiet, so as not to become the talk of the town, regarding this man's wickedness as my own misfortune.
+0	καὶ		conj	COORD c ←ἦλθον
+1	τότε		adv	ADV d ←ἦγον
+2	μὲν		conj	AuxY g ←ἦγον
+3	ἄρα,		conj	AuxY g ←ἦγον
+4	ἵνα	*	conj	AuxC c ←ἦγον
+5	μὴ	*	conj	AuxZ d ←εἴην
+6	περιβόητος		pnom	PNOM a.nom ←εἴην
+7	εἴην	*	pred	ADV verb.opt ←ἵνα
+8	ἡσυχίαν		obj	OBJ n.acc ←ἦγον
+9	ἦγον	*	pred	PRED verb.ind
+10	συμφορὰν		pnom	OCOMP n.acc ←νομίζων
+11	ἐμαυτοῦ		attr	ATR p.gen ←συμφορὰν
+12	νομίζων		ipred	ADV verb.ptc ←ἦγον
+13	τὴν		art	ATR l.acc ←πονηρίαν
+14	τούτου		attr	ATR p.gen ←πονηρίαν
+15	πονηρίαν·		obj	OBJ n.acc ←νομίζων
+## ex 11 | Thuc. 1.134.1 | He went into a small building that belonged to the sanctuary, so as not to suffer out in the open, and stayed there quietly.
+0	καὶ		conj	AuxY b ←ἡσύχαζεν
+1	ἐς		conj	AuxP r ←ἐσελθών
+2	οἴκημα		adv	OBJ n.acc ←ἐς
+3	οὐ		conj	AuxZ d ←μέγα
+4	μέγα		attr	ATR a.acc ←οἴκημα
+5	ὃ		subj	SBJ p.nom ←ἦν
+6	ἦν		pred	ATR verb.ind ←οἴκημα
+7	τοῦ		art	ATR l.gen ←ἱεροῦ
+8	ἱεροῦ		pnom	PNOM a.gen ←ἦν
+9	ἐσελθών,		ipred	ADV verb.ptc ←ἡσύχαζεν
+10	ἵνα	*	conj	AuxC c ←ἐσελθών
+11	μὴ	*	conj	AuxZ d ←ταλαιπωροίη
+12	ὑπαίθριος		adv	ADV a.nom ←ταλαιπωροίη
+13	ταλαιπωροίη	*	pred	ADV verb.opt ←ἵνα
+14	ἡσύχαζεν	*	pred	PRED verb.ind
+## ex 12 | Xen. Anab. 3.1.47 | And as soon as he had said this he stood up, so that what had to be done would not be put off but carried out.
+0	καὶ		conj	AuxZ c ←Τολμίδης
+1	ἅμα		adv	AuxP d ←ἀνέστη
+2	ταῦτ’		obj	ADV p.acc ←ἅμα
+3	εἰπὼν		ipred	ADV verb.ptc ←ἀνέστη
+4	ἀνέστη	*	pred	PRED verb.ind
+5	ὡς	*	conj	AuxC c ←ἀνέστη
+6	μὴ	*	conj	AuxZ d ←μέλλοιτο
+7	μέλλοιτο	*	pred	ADV_CO verb.opt ←ἀλλὰ
+8	ἀλλὰ		conj	COORD c ←ὡς
+9	περαίνοιτο	*	pred	ADV_CO verb.opt ←ἀλλὰ
+10	τὰ		art	ATR l.acc ←δέοντα
+11	δέοντα.		subj	OBJ verb.ptc ←περαίνοιτο
+## ex 13 | Thuc. 1.18.2 | And in the tenth year after it (Marathon) the barbarian came again with his great armada to enslave Greece.
+0	δεκάτῳ		attr	ATR a.dat ←ἔτει
+1	δὲ		conj	AuxY b ←ἦλθεν
+2	ἔτει		adv	ADV n.dat ←ἦλθεν
+3	μετ’		conj	AuxP r ←δεκάτῳ
+4	αὐτὴν		attr	ADV p.acc ←μετ’
+5	αὖθις		adv	ADV d ←ἦλθεν
+6	ὁ		art	ATR l.nom ←βάρβαρος
+7	βάρβαρος		subj	SBJ a.nom ←ἦλθεν
+8	τῷ		art	ATR l.dat ←στόλῳ
+9	μεγάλῳ		attr	ATR a.dat ←στόλῳ
+10	στόλῳ		adv	ADV n.dat ←ἦλθεν
+11	ἐπὶ		conj	AuxP r ←ἦλθεν
+12	τὴν		art	ATR l.acc ←Ἑλλάδα
+13	Ἑλλάδα		adv	OBJ n.acc ←ἐπὶ
+14	δουλωσόμενος	*	ipred	ADV verb.ptc ←ἦλθεν
+15	ἦλθεν	*	pred	PRED verb.ind
+## ex 14 | Lys. 12.16 | When I reached the house of Archeneos the shipowner, I sent him to the city to find out what had happened to my brother.
+0	ἀφικόμενος		ipred	ADV verb.ptc ←πέμπω
+1	δὲ		conj	AuxY b ←πέμπω
+2	εἰς		conj	AuxP r ←ἀφικόμενος
+3	Ἀρχένεω		adv	OBJ n.gen ←εἰς
+4	τοῦ		art	ATR l.gen ←Ἀρχένεω
+5	ναυκλήρου		attr	ATR n.gen ←Ἀρχένεω
+6	ἐκεῖνον		obj	OBJ p.acc ←πέμπω
+7	πέμπω	*	pred	PRED verb.ind
+8	εἰς		conj	AuxP r ←πέμπω
+9	ἄστυ,		adv	OBJ n.acc ←εἰς
+10	πευσόμενον	*	ipred	ADV verb.ptc ←πέμπω
+11	περὶ		conj	AuxP r ←πευσόμενον
+12	τοῦ		art	ATR l.gen ←ἀδελφοῦ
+13	ἀδελφοῦ·		adv	ADV n.gen ←περὶ
+## ex 15 | Pl. Phd. 116a | After saying this he got up and went into another room to bathe; Crito followed him, and he told us to wait.
+0	ταῦτ’		obj	OBJ p.acc ←εἰπὼν
+1	εἰπὼν		ipred	ADV verb.ptc ←ἀνίστατο
+2	ἐκεῖνος		subj	SBJ p.nom ←ἀνίστατο
+3	μὲν		conj	AuxY g ←δ’
+4	ἀνίστατο	*	pred	PRED_CO verb.ind ←δ’
+5	εἰς		conj	AuxP r ←ἀνίστατο
+6	οἴκημά		adv	OBJ n.acc ←εἰς
+7	τι		attr	ATR p.acc ←οἴκημά
+8	ὡς	*	conj	AuxZ c ←λουσόμενος
+9	λουσόμενος	*	ipred	ADV verb.ptc ←ἀνίστατο
+10	καὶ		conj	AuxY c ←δ’
+11	ὁ		art	ATR l.nom ←Κρίτων
+12	Κρίτων		subj	SBJ n.nom ←εἵπετο
+13	εἵπετο		pred	PRED_CO verb.ind ←δ’
+14	αὐτῷ,		iobj	OBJ p.dat ←εἵπετο
+15	ἡμᾶς		obj	SBJ p.acc ←περιμένειν
+16	δ’		conj	COORD c
+17	ἐκέλευε		pred	PRED_CO verb.ind ←δ’
+18	περιμένειν.		ipred	OBJ verb.inf ←ἐκέλευε
+## ex 16 | Dem. 9.33 | And he sends mercenaries — some to Porthmus, to drive out the Eretrian democracy, others to Oreus, to set up Philistides as tyrant?
+0	πέμπει	*	pred	PRED_CO verb.ind ←δ’
+1	δὲ		conj	AuxY c ←δ’
+2	ξένους		obj	OBJ a.acc ←πέμπει
+3	τοὺς		obj	OBJ l.acc ←πέμπει
+4	μὲν		conj	AuxY g ←δ’
+5	εἰς		conj	AuxP r ←πέμπει
+6	Πορθμόν,		adv	OBJ n.acc ←εἰς
+7	τὸν		art	ATR l.acc ←δῆμον
+8	δῆμον		obj	OBJ n.acc ←ἐκβαλοῦντας
+9	ἐκβαλοῦντας	*	ipred	ADV verb.ptc ←πέμπει
+10	τὸν		art	ATR l.acc ←δῆμον
+11	Ἐρετριέων,		attr	ATR n.gen ←δῆμον
+12	τοὺς		obj	OBJ l.acc ←E
+13	δ’		conj	COORD c
+14	ἐπ’		conj	AuxP r ←E
+15	Ὠρεόν,		adv	OBJ n.acc ←ἐπ’
+16	τύραννον		pnom	OCOMP n.acc ←καταστήσοντας
+17	Φιλιστίδην		obj	OBJ n.acc ←καταστήσοντας
+18	καταστήσοντας	*	ipred	ATR verb.ptc ←τοὺς
+## ex 17 | Xen. Cyr. 2.1.11 | For a leader must not only show himself good; he must also see to it that those he commands become as good as possible.
+0	ἄρχοντος		pnom	ADV verb.ptc ←ἐστιν
+1	γάρ		conj	AuxY g ←ἀλλὰ
+2	ἐστιν		pred	PRED_CO verb.ind ←ἀλλὰ
+3	οὐχ		conj	AuxZ d ←μόνον
+4	ἑαυτὸν		obj	OBJ p.acc ←παρέχειν
+5	μόνον		adv	ADV d ←ἀγαθὸν
+6	ἀγαθὸν		pnom	OCOMP a.acc ←παρέχειν
+7	παρέχειν,		ipred	SBJ verb.inf ←ἐστιν
+8	ἀλλὰ		conj	COORD c
+9	δεῖ		pred	PRED_CO verb.ind ←ἀλλὰ
+10	καὶ		conj	AuxZ c ←ἀρχομένων
+11	τῶν		art	ATR l.gen ←ἀρχομένων
+12	ἀρχομένων		iobj	OBJ verb.ptc ←ἐπιμελεῖσθαι
+13	ἐπιμελεῖσθαι	*	ipred	SBJ verb.inf ←δεῖ
+14	ὅπως	*	conj	AuxC c ←ἐπιμελεῖσθαι
+15	ὡς		conj	AuxC c ←ἔσονται
+16	βέλτιστοι		pnom	PNOM a.nom ←ἔσονται
+17	ἔσονται	*	pred	OBJ verb.ind ←ὅπως
+## ex 18 | Pl. Apol. 24c | Isn't it true that you care more than anything about the young people turning out as good as possible?
+0	ἄλλο		attr	ATR p.acc ←τι
+1	τι		adv	ADV_CO p.acc ←ἢ
+2	ἢ		conj	COORD b ←ποιῇ
+3	περὶ		conj	AuxP r ←ἢ
+4	πλείστου		adv	ADV_CO a.gen ←περὶ
+5	ποιῇ	*	pred	PRED verb.ind
+6	ὅπως	*	conj	AuxY g ←ποιῇ
+7	ὡς		conj	AuxC c ←ποιῇ
+8	βέλτιστοι		pnom	PNOM a.nom ←ἔσονται
+9	οἱ		art	ATR l.nom ←νεώτεροι
+10	νεώτεροι		subj	SBJ a.nom ←ἔσονται
+11	ἔσονται	*	pred	OBJ verb.ind ←ὡς
+## ex 19 | Xen. Symp. 2.19 | At first I was astonished, and afraid that you had gone mad.
+0	καὶ		conj	AuxY b ←καὶ
+1	τὸ		art	ATR l.acc ←πρῶτον
+2	μέν		conj	AuxY g ←καὶ
+3	γε		conj	AuxZ d ←πρῶτον
+4	πρῶτον		adv	ADV a.acc ←καὶ
+5	ἐξεπλάγην		pred	PRED_CO verb.ind ←καὶ
+6	καὶ		conj	COORD b
+7	ἔδεισα	*	pred	PRED_CO verb.ind ←καὶ
+8	μὴ	*	conj	AuxC c ←ἔδεισα
+9	μαίνοιο	*	pred	OBJ verb.opt ←μὴ
+## ex 20 | Isoc. 8.36 | But as it is, I fear that I am saying such things in vain.
+0	νῦν		adv	ADV d ←δέδοικα
+1	δὲ		conj	AuxY c ←δέδοικα
+2	δέδοικα	*	pred	PRED verb.ind
+3	μὴ	*	conj	AuxC d ←δέδοικα
+4	μάτην		adv	ADV d ←λέγω
+5	τὰ		art	ATR l.acc ←τοιαῦτα
+6	τοιαῦτα		obj	OBJ p.acc ←λέγω
+7	λέγω	*	pred	OBJ verb.subj ←μὴ

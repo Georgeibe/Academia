@@ -1,0 +1,287 @@
+## ex 1 | Xen. Cyr. 1.2.8 | They also teach the boys self-control.
+0	διδάσκουσι	*	pred	PRED verb.ind
+1	δὲ		conj	AuxY b ←διδάσκουσι
+2	τοὺς	*	art	ATR l.acc ←παῖδας
+3	παῖδας	*	obj	OBJ n.acc ←διδάσκουσι
+4	καὶ		conj	AuxZ d ←σωφροσύνην
+5	σωφροσύνην	*	obj	OBJ n.acc ←διδάσκουσι
+## ex 2 | Xen. Cyr. 8.3.41 | For now many servants ask me for food, many for drink, many for clothes.
+0	νῦν		adv	ADV d ←αἰτοῦσι
+1	γὰρ		conj	AuxY g ←δὲ
+2	δὴ		conj	AuxY g ←δὲ
+3	ἐμὲ	*	obj	OBJ p.acc ←αἰτοῦσι
+4	πολλοὶ		attr	ATR a.nom ←οἰκέται
+5	μὲν		conj	AuxY g ←δὲ
+6	οἰκέται		subj	SBJ n.nom ←αἰτοῦσι
+7	σῖτον	*	obj	OBJ n.acc ←αἰτοῦσι
+8	αἰτοῦσι	*	pred	PRED_CO verb.ind ←δὲ
+9	πολλοὶ		subj	SBJ a.nom ←E
+10	δὲ		conj	AuxY c ←δὲ
+11	πιεῖν,		ipred	OBJ verb.inf ←E
+12	πολλοὶ		subj	SBJ a.nom ←E
+13	δὲ		conj	COORD c
+14	ἱμάτια	*	obj	OBJ n.acc ←E
+## ex 3 | Xen. Mem. 1.2.12 | 'But,' said the accuser, 'Critias and Alcibiades, who had been companions of Socrates, did the city the greatest harm.'
+0	ἀλλ’		conj	AuxY b ←ἔφη
+1	ἔφη		pred	PRED verb.ind
+2	γε		conj	AuxZ d ←ἔφη
+3	ὁ		art	ATR l.nom ←κατήγορος
+4	κατήγορος,		subj	SBJ n.nom ←ἔφη
+5	Σωκράτει		iobj	OBJ n.dat ←γενομένω
+6	ὁμιλητὰ		pnom	PNOM n.nom ←γενομένω
+7	γενομένω		ipred	ADV verb.ptc ←ἐποιησάτην
+8	Κριτίας		subj	SBJ_CO n.nom ←καὶ
+9	τε		conj	AuxY b ←καὶ
+10	καὶ		conj	COORD b ←ἐποιησάτην
+11	Ἀλκιβιάδης		subj	SBJ_CO n.nom ←καὶ
+12	πλεῖστα	*	attr	ATR a.acc ←κακὰ
+13	κακὰ	*	obj	OBJ a.acc ←ἐποιησάτην
+14	τὴν	*	art	ATR l.acc ←πόλιν
+15	πόλιν	*	obj	OBJ n.acc ←ἐποιησάτην
+16	ἐποιησάτην	*	pred	OBJ verb.ind ←ἔφη
+## ex 4 | Xen. Mem. 2.8.1 | Since we were stripped of our property abroad, and in Attica my father left me nothing, I am forced … to earn my living by the work of my hands.
+0	ἐπειδὴ		conj	AuxC c ←ἀναγκάζομαι
+1	γὰρ		conj	AuxY g ←ἀναγκάζομαι
+2	ἀφῃρέθημεν	*	pred	ADV_CO verb.ind ←δὲ
+3	τὰ	*	art	ATR l.acc ←κτήματα
+4	ἐν	*	conj	AuxP r ←κτήματα
+5	τῇ	*	art	ATR l.dat ←ὑπερορίᾳ
+6	ὑπερορίᾳ	*	attr	ATR n.dat ←ἐν
+7	κτήματα	*	obj	OBJ n.acc ←ἀφῃρέθημεν
+8	ἐν		conj	AuxP r ←κατέλιπεν
+9	δὲ		conj	COORD b ←ἐπειδὴ
+10	τῇ		art	ATR l.dat ←Ἀττικῇ
+11	Ἀττικῇ		adv	ADV a.dat ←ἐν
+12	ὁ		art	ATR l.nom ←πατήρ
+13	πατήρ		subj	SBJ n.nom ←κατέλιπεν
+14	μοι		iobj	OBJ p.dat ←κατέλιπεν
+15	οὐδὲν		obj	OBJ p.acc ←κατέλιπεν
+16	κατέλιπεν,		pred	ADV_CO verb.ind ←δὲ
+17	ἀναγκάζομαι		pred	PRED verb.ind
+18	ἐργαζόμενος		ipred	ADV verb.ptc ←πορίζεσθαι
+19	τὰ		art	ATR l.acc ←ἐπιτήδεια
+20	ἐπιτήδεια		obj	OBJ a.acc ←πορίζεσθαι
+21	πορίζεσθαι.		ipred	OBJ verb.inf ←ἀναγκάζομαι
+## ex 5 | Xen. Anab. 5.7.34 | And they made the captains the judges.
+0	δικαστὰς	*	pnom	OCOMP n.acc ←ἐποιήσαντο
+1	δὲ		conj	AuxY c ←ἐποιήσαντο
+2	τοὺς	*	art	ATR l.acc ←λοχαγοὺς
+3	λοχαγοὺς	*	obj	OBJ n.acc ←ἐποιήσαντο
+4	ἐποιήσαντο	*	pred	PRED verb.ind
+## ex 6 | Xen. Oec. 12.13 | Will these be the only ones we cannot teach this diligence, or are there others besides?
+0	οὗτοι		subj	SBJ p.nom ←ἔσονται
+1	αὖ		adv	ADV d ←ἔσονται
+2	μόνοι		attr	ADV a.nom ←οὗτοι
+3	ἀδύνατοι		pnom	PNOM a.nom ←ἔσονται
+4	ἡμῖν		iobj	ADV p.dat ←ἀδύνατοι
+5	ἔσονται		pred	OBJ verb.ind ←ἔφην
+6	ταύτην	*	attr	ATR p.acc ←ἐπιμέλειαν
+7	τὴν	*	art	ATR l.acc ←ἐπιμέλειαν
+8	ἐπιμέλειαν	*	obj	OBJ n.acc ←διδαχθῆναι
+9	διδαχθῆναι	*	ipred	ADV verb.inf ←ἀδύνατοι
+10	ἢ		conj	AuxC c ←ἀδύνατοι
+11	καὶ		conj	AuxZ c ←τινὲς
+12	ἄλλοι		attr	ATR p.nom ←τινὲς
+13	τινὲς		subj	SBJ p.nom ←E
+14	πρὸς		conj	AuxP r ←E
+15	τούτοις;		adv	ADV p.dat ←πρὸς
+## ex 7 | Pl. Meno 82e | Do you see, Meno, that I am teaching him nothing, but only asking him everything?
+0	ὁρᾷς,		pred	PRED verb.ind
+1	ὦ		conj	AuxZ i ←Μένων
+2	Μένων,		-	ExD n.voc ←ὁρᾷς
+3	ὡς		conj	AuxC c ←ὁρᾷς
+4	ἐγὼ		subj	SBJ p.nom ←διδάσκω
+5	τοῦτον	*	obj	OBJ p.acc ←διδάσκω
+6	οὐδὲν	*	obj	OBJ p.acc ←διδάσκω
+7	διδάσκω	*	pred	OBJ_CO verb.ind ←ἀλλ’
+8	ἀλλ’		conj	COORD c ←ὡς
+9	ἐρωτῶ	*	pred	OBJ_CO verb.ind ←ἀλλ’
+10	πάντα	*	obj	OBJ p.acc ←ἐρωτῶ
+## ex 8 | Pl. Euthd. 272c | So the boys who are my fellow pupils, seeing this, laugh at me and call Connus 'the old men's schoolmaster'.
+0	ὁρῶντες		ipred	ADV verb.ptc ←τε
+1	οὖν		conj	AuxY g ←καὶ
+2	οἱ		art	ATR l.nom ←παῖδες
+3	παῖδες		subj	SBJ n.nom ←τε
+4	οἱ		art	ATR l.nom ←συμφοιτηταί
+5	συμφοιτηταί		attr	APOS n.nom ←παῖδες
+6	μοι		attr	OBJ p.dat ←καταγελῶσι
+7	ἐμοῦ		iobj	OBJ p.gen ←καταγελῶσι
+8	τε		conj	AuxY c ←καὶ
+9	καταγελῶσι		pred	PRED_CO verb.ind ←καὶ
+10	καὶ		conj	COORD c
+11	τὸν	*	art	ATR l.acc ←Κόννον
+12	Κόννον	*	obj	OBJ n.acc ←καλοῦσι
+13	καλοῦσι	*	pred	PRED_CO verb.ind ←καὶ
+14	γεροντοδιδάσκαλον	*	pnom	OCOMP n.acc ←καλοῦσι
+## ex 9 | Pl. Apol. 24d | Come then, tell these men: who makes them better?
+0	ἴθι		pred	ExD verb.imp ←εἰπὲ
+1	δή		conj	AuxY g ←εἰπὲ
+2	νυν		conj	AuxY g ←ἴθι
+3	εἰπὲ		pred	PRED verb.imp
+4	τούτοις,		iobj	OBJ p.dat ←εἰπὲ
+5	τίς	*	subj	SBJ p.nom ←ποιεῖ
+6	αὐτοὺς	*	obj	OBJ p.acc ←ποιεῖ
+7	βελτίους	*	pnom	OCOMP a.acc ←ποιεῖ
+8	ποιεῖ	*	pred	OBJ verb.ind ←εἰπὲ
+## ex 10 | Pl. Apol. 31d | …if I had long ago tried to take part in politics, I would long ago have perished and done no good either to you or to myself.
+0	εἰ		conj	AuxC c ←καὶ
+1	ἐγὼ		subj	SBJ p.nom ←ἐπεχείρησα
+2	πάλαι		adv	ADV d ←ἐπεχείρησα
+3	ἐπεχείρησα		pred	ADV verb.ind ←εἰ
+4	πράττειν		ipred	OBJ verb.inf ←ἐπεχείρησα
+5	τὰ		art	ATR l.acc ←πράγματα
+6	πολιτικὰ		attr	ATR a.acc ←πράγματα
+7	πράγματα,		obj	OBJ n.acc ←πράττειν
+8	πάλαι		adv	ADV d ←ἀπολώλη
+9	ἂν		conj	AuxY g ←ἀπολώλη
+10	ἀπολώλη		pred	PRED_CO verb.ind ←καὶ
+11	καὶ		conj	COORD b
+12	οὔτ’		conj	?
+13	ἂν		conj	AuxY g ←ὠφελήκη
+14	ὑμᾶς	*	obj	OBJ p.acc ←ὠφελήκη
+15	ὠφελήκη	*	pred	PRED_CO verb.ind ←-τ’
+16	οὐδὲν	*	obj	OBJ p.acc ←ὠφελήκη
+17	οὔτ’		conj	?
+18	ἂν		conj	AuxY g ←E
+19	ἐμαυτόν	*	obj	OBJ p.acc ←E
+## ex 11 | Lys. 29.3 | Did he [Ergocles] not get him off the roll of your hoplites, make him steward of his own money, and finally appoint him trierarch?
+0	οὐ		conj	AuxZ d ←ἐξήγαγε
+1	τῶν		art	ATR l.gen ←ὁπλιτῶν
+2	μὲν		conj	AuxY g ←δ’
+3	ὑμετέρων		attr	ATR a.gen ←ὁπλιτῶν
+4	ὁπλιτῶν		iobj	OBJ n.gen ←ἐξήγαγε
+5	αὐτὸν		obj	OBJ p.acc ←ἐξήγαγε
+6	ἐξήγαγε,		pred	PRED_CO verb.ind ←καὶ
+7	τῶν		art	ATR l.gen ←χρημάτων
+8	δ’		conj	AuxY c ←καὶ
+9	αὑτοῦ		attr	ATR p.gen ←χρημάτων
+10	χρημάτων		attr	ATR n.gen ←ταμίαν
+11	ταμίαν	*	pnom	OBJ n.acc ←ἐποίησε
+12	ἐποίησε	*	pred	PRED_CO verb.ind ←καὶ
+13	καὶ		conj	COORD c
+14	τὸ		art	ATR l.acc ←τελευταῖον
+15	τελευταῖον		adv	ADV a.acc ←κατέστησε
+16	τριήραρχον	*	pnom	OCOMP n.acc ←κατέστησε
+17	αὐτὸν	*	obj	OBJ p.acc ←κατέστησε
+18	κατέστησε	*	pred	PRED_CO verb.ind ←καὶ
+## ex 12 | Lys. 12.65 | …and he himself, seen as most devoted to the regime, was elected general by them.
+0	αὐτὸς		subj	SBJ p.nom ←ᾑρέθη
+1	δὲ		conj	COORD b
+2	δοκῶν		ipred	ADV verb.ptc ←ᾑρέθη
+3	εὐνούστατος		pnom	PNOM a.nom ←εἶναι
+4	εἶναι		ipred	OBJ verb.inf ←δοκῶν
+5	τοῖς		art	ATR l.dat ←πράγμασι
+6	πράγμασι		iobj	ADV n.dat ←δοκῶν
+7	στρατηγὸς	*	pnom	PNOM n.nom ←ᾑρέθη
+8	ὑπ’		conj	AuxP r ←ᾑρέθη
+9	αὐτῶν		iobj	OBJ p.gen ←ὑπ’
+10	ᾑρέθη	*	pred	PRED_CO verb.ind ←δὲ
+## ex 13 | Lys. 1.2 | So true is it, gentlemen, that all mankind regards this outrage as the most terrible of all.
+0	οὕτως,		adv	ADV d ←ἡγοῦνται
+1	ὦ		conj	AuxZ i ←ἄνδρες
+2	ἄνδρες,		-	ExD n.voc ←ἡγοῦνται
+3	ταύτην	*	attr	ATR p.acc ←ὕβριν
+4	τὴν	*	art	ATR l.acc ←ὕβριν
+5	ὕβριν	*	obj	OBJ n.acc ←ἡγοῦνται
+6	ἅπαντες		attr	ATR a.nom ←ἄνθρωποι
+7	ἄνθρωποι		subj	SBJ n.nom ←ἡγοῦνται
+8	δεινοτάτην	*	pnom	OCOMP a.acc ←ἡγοῦνται
+9	ἡγοῦνται	*	pred	PRED verb.ind
+## ex 14 | Dem. 20.83 | And then are we to take away from his son the very things for which he thought he must die or conquer?
+0	εἶθ’		adv	ADV d ←ἀφελώμεθα
+1	ὑπὲρ		conj	AuxP r ←ἢ
+2	ὧν		adv	ADV p.gen ←ὑπὲρ
+3	ἐκεῖνος		subj	SBJ p.nom ←ᾤετο
+4	ᾤετο		pred	ATR verb.ind ←ταῦθ’
+5	δεῖν		ipred	OBJ verb.inf ←ᾤετο
+6	ἀποθνῄσκειν		ipred	SBJ_CO verb.inf ←ἢ
+7	ἢ		conj	COORD c ←δεῖν
+8	νικᾶν,		ipred	SBJ_CO verb.inf ←ἢ
+9	ταῦθ’	*	obj	OBJ p.acc ←ἀφελώμεθα
+10	ἡμεῖς	*	subj	SBJ p.nom ←ἀφελώμεθα
+11	ἀφελώμεθα	*	pred	PRED verb.subj
+12	τὸν	*	art	ATR l.acc ←υἱὸν
+13	υἱὸν	*	obj	OBJ n.acc ←ἀφελώμεθα
+14	αὐτοῦ;		attr	ATR p.gen ←υἱὸν
+## ex 15 | Dem. 40.2 | …and because of this I was robbed of two thirds of my father's estate.
+0	καὶ		conj	COORD c ←ὅταν
+1	διὰ		conj	AuxP r ←ἀπεστερήθην
+2	τοῦτο		adv	ADV p.acc ←διὰ
+3	τὰ	*	art	ATR l.acc ←μέρη
+4	δύο	*	attr	ATR m ←μέρη
+5	μέρη	*	obj	OBJ n.acc ←ἀπεστερήθην
+6	τῶν		art	ATR l.gen ←πατρῴων
+7	πατρῴων		attr	ATR a.gen ←μέρη
+8	ἀπεστερήθην	*	pred	APOS_CO verb.ind ←καὶ
+## ex 16 | Dem. 18.43 | The despicable Thessalians and the senseless Thebans regarded Philip as their friend, benefactor and saviour.
+0	οἱ		art	ATR l.nom ←Φωκεῖς
+1	μὲν		conj	AuxY g ←ἡγοῦντο
+2	κατάπτυστοι		attr	ATR a.nom ←Θηβαῖοι
+3	Θετταλοὶ		subj	ATR a.nom ←Θηβαῖοι
+4	καὶ		conj	AuxY c ←Θηβαῖοι
+5	ἀναίσθητοι		attr	CO a.nom ←Θετταλοὶ
+6	Θηβαῖοι		subj	SBJ a.nom ←ἡγοῦντο
+7	φίλον,	*	pnom	OCOMP a.acc ←ἡγοῦντο
+8	εὐεργέτην,	*	pnom	CO n.acc ←φίλον
+9	σωτῆρα	*	pnom	OBJ n.acc ←ἡγοῦντο
+10	τὸν	*	art	ATR l.acc ←Φίλιππον
+11	Φίλιππον	*	obj	APOS n.acc ←σωτῆρα
+12	ἡγοῦντο	*	pred	PRED verb.ind
+## ex 17 | Isoc. 4.172 | For we do not end our wars but put them off, and wait for the moment when we shall be able to do each other some irreparable harm.
+0	οὐ		conj	AuxZ d ←διαλυόμεθα
+1	γὰρ		conj	AuxY g ←καὶ
+2	διαλυόμεθα		pred	PRED_CO verb.ind ←καὶ
+3	τοὺς		art	ATR l.acc ←πολέμους
+4	πολέμους		obj	OBJ n.acc ←διαλυόμεθα
+5	ἀλλ’		conj	COORD c
+6	ἀναβαλλόμεθα,		pred	PRED_CO verb.ind ←ἀλλ’
+7	καὶ		conj	COORD c ←ἀλλ’
+8	περιμένομεν		pred	PRED_CO verb.ind ←καὶ
+9	τοὺς		art	ATR l.acc ←καιροὺς
+10	καιροὺς		obj	OBJ n.acc ←περιμένομεν
+11	ἐν		conj	AuxP r ←ἐργάσασθαι
+12	οἷς		adv	ADV p.dat ←ἐν
+13	ἀνήκεστόν	*	attr	ATR a.acc ←τι
+14	τι	*	attr	ATR p.acc ←κακὸν
+15	κακὸν	*	obj	OBJ a.acc ←ἐργάσασθαι
+16	ἀλλήλους	*	obj	OBJ p.acc ←ἐργάσασθαι
+17	ἐργάσασθαι	*	ipred	OBJ verb.inf ←δυνησόμεθα
+18	δυνησόμεθα.		pred	ATR verb.ind ←καιροὺς
+## ex 18 | Isoc. 7.49 | And the witty and those good at mockery, whom people now call 'gifted', our ancestors regarded as unfortunate.
+0	καὶ		conj	AuxY c ←ἐνόμιζον
+1	τοὺς		art	ATR l.acc ←εὐτραπέλους
+2	εὐτραπέλους		obj	OBJ a.acc ←δυναμένους
+3	δὲ		conj	AuxY c ←ἐνόμιζον
+4	καὶ		conj	AuxY c ←δυναμένους
+5	τοὺς		art	ATR l.acc ←δυναμένους
+6	σκώπτειν		ipred	OBJ verb.inf ←δυναμένους
+7	δυναμένους,		obj	OBJ verb.ptc ←ἐνόμιζον
+8	οὓς	*	obj	OBJ p.acc ←προσαγορεύουσιν
+9	νῦν		adv	ADV d ←προσαγορεύουσιν
+10	εὐφυεῖς	*	pnom	OCOMP a.acc ←προσαγορεύουσιν
+11	προσαγορεύουσιν	*	pred	ATR verb.ind ←ἐκεῖνοι
+12	ἐκεῖνοι		subj	SBJ p.nom ←ἐνόμιζον
+13	δυστυχεῖς	*	pnom	OCOMP a.acc ←ἐνόμιζον
+14	ἐνόμιζον	*	pred	PRED verb.ind
+## ex 19 | Thuc. 1.62.2 | The allies had chosen Aristeus as commander of all the infantry, and Perdiccas of the cavalry.
+0	στρατηγὸν	*	pnom	OCOMP n.acc ←ᾕρηντο
+1	μὲν		conj	AuxY g ←δὲ
+2	οὖν		conj	AuxY g ←δὲ
+3	τοῦ		art	ATR l.gen ←πεζοῦ
+4	πεζοῦ		attr	ATR a.gen ←στρατηγὸν
+5	παντὸς		attr	ATR a.gen ←πεζοῦ
+6	οἱ		art	ATR l.nom ←ξύμμαχοι
+7	ξύμμαχοι		subj	SBJ a.nom ←δὲ
+8	ᾕρηντο	*	pred	PRED_CO verb.ind ←δὲ
+9	Ἀριστέα	*	obj	OBJ n.acc ←ᾕρηντο
+10	τῆς		art	ATR l.gen ←ἵππου
+11	δὲ		conj	COORD b
+12	ἵππου		attr	ATR n.gen ←E
+13	Περδίκκαν	*	obj	OBJ n.acc ←E
+## ex 20 | Thuc. 1.101.2 | That is why they were all called Messenians.
+0	ᾗ		adv	ADV p.dat ←ἐκλήθησαν
+1	καὶ		conj	AuxY b ←ἐκλήθησαν
+2	Μεσσήνιοι	*	pnom	PNOM a.nom ←ἐκλήθησαν
+3	ἐκλήθησαν	*	pred	PRED verb.ind
+4	οἱ		art	ATR l.nom ←πάντες
+5	πάντες.		subj	SBJ a.nom ←ἐκλήθησαν
