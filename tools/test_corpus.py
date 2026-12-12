@@ -74,9 +74,21 @@ for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
 
 out = sys.argv[sys.argv.index('--list') + 1] if '--list' in sys.argv else None
 lines = []
+# suspect places already checked by a reader and found correct: name<TAB>text<TAB>index<TAB>form
+REV = set()
+_rp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_corpus_reviewed.tsv')
+if os.path.exists(_rp):
+    REV = {tuple(l.rstrip('\n').split('\t')[:4]) for l in open(_rp, encoding='utf8') if l.strip() and not l.startswith('#')}
+new_suspects = 0
 for name in sorted(checks):
     hits = checks[name]
-    print(f"{'SURE   ' if name in SURE else 'SUSPECT'} {name:16} {len(hits)}")
+    fresh = [h for h in hits if (name, h[0], str(h[1]), h[2].split(':')[0]) not in REV]
+    if name not in SURE:
+        new_suspects += len(fresh)
+    print(f"{'SURE   ' if name in SURE else 'SUSPECT'} {name:16} {len(hits)}" + ('' if name in SURE else f'  (not yet reviewed: {len(fresh)})'))
+    if name not in SURE:
+        for tid, i, msg in fresh[:20]:
+            print(f'    new: {tid} {i} {msg}')
     for tid, i, msg in hits:
         d = json.load(open(os.path.join(DATA, tid + '.json'), encoding='utf8')) if False else None
         lines.append(f'{name}\t{tid}\t{i}\t{msg}')
@@ -87,4 +99,4 @@ if out:
             name, tid, i, msg = l.split('\t'); i = int(i)
             if tid not in cache: cache[tid] = json.load(open(os.path.join(DATA, tid + '.json'), encoding='utf8'))['W']
             fh.write(f'{l}\t{ctx(cache[tid], i)}\n')
-sys.exit(1 if any(checks[n] for n in SURE) else 0)
+sys.exit(1 if any(checks[n] for n in SURE) or new_suspects else 0)
