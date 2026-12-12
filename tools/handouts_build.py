@@ -10,15 +10,62 @@ CATS = [('cases', ['acc_resp', 'acc_ext', 'double_acc', 'gen_part', 'gen_comp', 
         ('other', ['orat_obl', 'obl_opt', 'negation', 'ad_sensum'])]
 ORDER = [i for _, ids in CATS for i in ids]
 CAT = {i: c for c, ids in CATS for i in ids}
+import re
+def strip_map(h):
+    out, pos, i = [], [], 0
+    while i < len(h):
+        if h[i] == '<':
+            j = h.find('>', i); i = (j + 1) if j >= 0 else len(h); continue
+        out.append(h[i]); pos.append(i); i += 1
+    return ''.join(out), pos
+def balanced(frag):
+    st = []
+    for m in re.finditer(r'<(/?)([a-zA-Z]+)[^>]*?(/?)>', frag):
+        if m.group(3): continue
+        if m.group(1):
+            if not st or st[-1] != m.group(2).lower(): return False
+            st.pop()
+        else: st.append(m.group(2).lower())
+    return not st
+def linkify(h, me, TT):
+    # wrap every mention of another handout's full title in a link to it (titles of the same language only)
+    for tid, title in TT:
+        if tid == me or len(title) < 8: continue
+        txt, pos = strip_map(h); k = 0; parts = []; last = 0
+        while True:
+            a = txt.find(title, k)
+            if a < 0: break
+            b = a + len(title); k = b
+            ra, rb = pos[a], pos[b - 1] + 1
+            frag = h[ra:rb]
+            before = h[:ra]
+            if not balanced(frag) or before.count('<a ') > before.count('</a>'): continue
+            parts.append(h[last:ra] + f'<a class="hlink" href="#syntax/{tid}">' + frag + '</a>'); last = rb
+        if parts: h = ''.join(parts) + h[last:]
+    return h
 src = sys.argv[1]; dst = os.path.join(os.path.dirname(__file__), '..', 'data', 'handouts')
-idx = []
+TT = {l: [] for l in ('en', 'ru', 'ka')}
+for i in ORDER:
+    p = os.path.join(src, i + '.json')
+    if os.path.exists(p):
+        for l, v in json.load(open(p, encoding='utf8'))['title'].items(): TT[l].append((i, v))
+for l in TT: TT[l].sort(key=lambda x: -len(x[1]))
+idx = []; nl = 0; OUT = {}
 for i in ORDER:
     p = os.path.join(src, i + '.json')
     if not os.path.exists(p): continue
     H = json.load(open(p, encoding='utf8'))
     for e in H['examples']:
         for k in ('rel', 'lit', 'tr'): assert all(e[k].get(l) for l in ('en', 'ru', 'ka')), (i, e['ref'], k)
-    json.dump(H, open(os.path.join(dst, i + '.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    for b in H['intro']:
+        for l in ('en', 'ru', 'ka'):
+            if b['html'].get(l):
+                new = linkify(b['html'][l], i, TT[l]); nl += new.count('class="hlink"') - b['html'][l].count('class="hlink"'); b['html'][l] = new
+    OUT[i] = H
     idx.append({'id': i, 'gr': H['gr'], 'title': H['title'], 'n': len(H['examples']), 'cat': CAT[i]})
+links = {i: set(re.findall(r'href="#syntax/([a-z_]+)"', json.dumps(H['intro'], ensure_ascii=False).replace('\\"', '"'))) - {i} for i, H in OUT.items()}
+for i, H in OUT.items():
+    H['see'] = [j for j in ORDER if j in OUT and (j in links[i] or i in links.get(j, ()))]
+    json.dump(H, open(os.path.join(dst, i + '.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(idx, open(os.path.join(dst, 'index.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-print(len(idx), 'handouts')
+print(len(idx), 'handouts,', nl, 'cross-links')

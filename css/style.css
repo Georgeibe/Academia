@@ -312,10 +312,15 @@ table.vbt .art,.adjt .art{opacity:.6;font-style:normal}
 .syn .pp{margin:6px 0 4px;padding-left:1.1em;font-size:15px}
 .syn .lit{font-size:15px;opacity:.75;margin:4px 0}
 .syn .trn{margin:4px 0;font-size:17px}
-.syn{--r-gov:light-dark(#2e7d32,#7fd18a);--r-subj:light-dark(#1f5fa8,#86b8f2);--r-pred:light-dark(#c0392b,#ff8a7a);--r-comp:light-dark(#8e44ad,#d39cf0);--r-mod:light-dark(#9a6a00,#e8b84a)}
-.syn .r-gov{color:var(--r-gov)} .syn .r-subj{color:var(--r-subj)} .syn .r-pred{color:var(--r-pred)} .syn .r-comp{color:var(--r-comp)} .syn .r-mod{color:var(--r-mod)}
+.syn{--r-subj:light-dark(#1f5fa8,#86b8f2);--r-pred:light-dark(#c0392b,#ff8a7a);--r-pnom:light-dark(#a0306e,#f08cc4);--r-obj:light-dark(#2e7d32,#7fd18a);--r-iobj:light-dark(#00796b,#5fd3c4);--r-attr:light-dark(#7b4fb3,#c4a2f0);--r-adv:light-dark(#9a5a00,#eeb35c);--r-conj:light-dark(#777,#a0a0a0);--r-art:light-dark(#9a9a9a,#808080);--r-gov:light-dark(#2e7d32,#7fd18a);--r-comp:light-dark(#8e44ad,#d39cf0);--r-mod:light-dark(#9a6a00,#e8b84a)}
+.syn .r-subj,.syn .r-isubj{color:var(--r-subj)} .syn .r-pred,.syn .r-ipred{color:var(--r-pred)} .syn .r-pnom{color:var(--r-pnom)} .syn .r-obj{color:var(--r-obj)} .syn .r-iobj{color:var(--r-iobj)} .syn .r-attr{color:var(--r-attr)} .syn .r-adv{color:var(--r-adv)} .syn .r-conj{color:var(--r-conj)} .syn .r-art{color:var(--r-art)} .syn .r-gov{color:var(--r-gov)} .syn .r-comp{color:var(--r-comp)} .syn .r-mod{color:var(--r-mod)}
+.syn .r-isubj,.syn .r-ipred{text-decoration:underline dashed;text-underline-offset:.22em;text-decoration-thickness:1px}
+.syn.nocol .g [class*="r-"],.syn.nocol .pp [class*="r-"]{color:inherit;text-decoration:none}
+.syn.nocol .rleg span{opacity:.35}
+.syn .rtog{flex-basis:100%;display:block;margin-bottom:.35em;color:var(--fg,inherit);font-size:.95em;cursor:pointer}
 .syn .g [class^="r-"]{font-weight:700}
 .syn .rleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:6px 0 14px}
 .syn .rleg span{font-weight:600}
 .syn .rleg span::before{content:"";display:inline-block;width:.8em;height:.8em;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:-.05em}
 .syn mark{background:color-mix(in srgb,var(--hi) 55%,transparent)}
+.syn .see .muted{opacity:.6;font-size:.9em;margin-left:.3em} .syn a.hlink{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.2em}

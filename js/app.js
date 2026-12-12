@@ -205,7 +205,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=c1797055874')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=c1797059056')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -482,7 +482,7 @@ function dictDraw(el, head, v, imgs = '') {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1797055874').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1797059056').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true; if (!S.dict.chd) return;
@@ -529,7 +529,7 @@ function lsjInfo(lem) {
     el.hidden = false; }); }
 // ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
 let IDM = null;
-const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1797055874').then(r => r.json()).catch(() => ({})));
+const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1797059056').then(r => r.json()).catch(() => ({})));
 const IDMH = { ru: 'Устойчивое выражение', en: 'Fixed expression', ka: 'მყარი გამოთქმა' };
 function idmMark(ks) {
   document.querySelectorAll('.id-m').forEach(e => e.classList.remove('id-m'));
@@ -638,7 +638,7 @@ function degInfo(L, p, form) {
 }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1797055874').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1797059056').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -655,7 +655,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1797055874').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1797059056').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -676,7 +676,7 @@ function govInfo(lem) {
 }
 // ---------- prepositions: case taken in this place + meanings (data/preps.json: lemma -> {g|d|a: [ru, en, ka]}) ----------
 let PREPS = null;
-const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1797055874').then(r => r.json()).catch(() => ({})));
+const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1797059056').then(r => r.json()).catch(() => ({})));
 const PREPH = { ru: 'здесь', en: 'here', ka: 'აქ' };
 const PRENC = { ru: 'падеж в этом месте не установлен', en: 'the case is not determinable here', ka: 'ბრუნვა ამ ადგილას დაუდგენელია' };
 // the block follows the word's function in this place (token parse), not the dictionary part of speech;
@@ -817,7 +817,7 @@ document.addEventListener('click', e => {
   if (b.dataset.vv) S0.v = b.dataset.vv;
   const box = id === 'pd' ? $('pd') : $('lvb'); if (box) { box.innerHTML = verbParHTML(id); const me = box.querySelector('.cjt .me'); if (me && id === 'pd') me.scrollIntoView({ block: 'nearest' }); }
 });
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1797055874').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1797059056').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 // declension label: "II declension", "II declension (Attic)" for the νεώς type, "(like X)" / "(stem in -X-)", gender
 function declLabel(lem, n) {
@@ -879,8 +879,8 @@ const LEXPOS = {
         numeral: 'რიცხვითი', interjection: 'შორისდებული', article: 'არტიკლი', 'definite article': 'არტიკლი' } };
 let LEX = null, LEXEX = null;
 let CHDX = null;
-const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1797055874').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
-const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1797055874').then(r => r.json()).catch(() => ({})));
+const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1797059056').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
+const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1797059056').then(r => r.json()).catch(() => ({})));
 const lexPlain = s => s.normalize('NFD').replace(/[̀-ͯ͂-ͅ]/g, '').toLowerCase().replace(/[ςϲ]/g, 'σ');
 const LEXLAB = { ru: { Cherny: 'Черный', Kühner: 'Кюнер', White: 'Уайт' }, ka: { Cherny: 'ჩერნი', Kühner: 'კიუნერი', White: 'უაითი' } };
 const lexLab = s => s.replace(/^(Cherny|Kühner|White)\b/, m => (LEXLAB[S.lang] || {})[m] || m);
@@ -1050,17 +1050,19 @@ const SYNCAT = { en: { cases: 'Uses of the cases', inf: 'Infinitive', ptc: 'Part
   ka: { cases: 'ბრუნვების მნიშვნელობები', inf: 'ინფინიტივი', ptc: 'მიმღეობა', moods: 'კილოები', clauses: 'დამოკიდებული წინადადებები', other: 'ირიბი თქმა, უარყოფა, შეთანხმება' } };
 const L3 = o => o ? (o[S.lang] || o.en || '') : '';
 const grMark = g => esc(g).replace(/\[/g, '<mark>').replace(/\]/g, '</mark>');
-const ROLES = ['gov', 'subj', 'pred', 'comp', 'mod'];
-const ROLE_L = { en: { gov: 'governing word', subj: 'subject of the construction', pred: 'verb form', comp: 'case form / complement', mod: 'particle' },
-  ru: { gov: 'управляющее слово', subj: 'подлежащее оборота', pred: 'глагольная форма', comp: 'падежная форма / дополнение', mod: 'частица' },
-  ka: { gov: 'მმართველი სიტყვა', subj: 'კონსტრუქციის ქვემდებარე', pred: 'ზმნური ფორმა', comp: 'ბრუნვის ფორმა / დამატება', mod: 'ნაწილაკი' } };
+const ROLES = ['subj', 'pred', 'pnom', 'obj', 'iobj', 'attr', 'adv', 'isubj', 'ipred', 'conj', 'art', 'gov', 'comp', 'mod'];
+const ROLE_L = { en: { subj: 'subject', pred: 'predicate (finite verb)', pnom: 'predicate noun / adjective', obj: 'direct object', iobj: 'indirect object', attr: 'attribute', adv: 'adverbial', isubj: 'subject of an infinitive / participle', ipred: 'infinitive / participle (verbal core)', conj: 'conjunction, preposition, particle', art: 'article', gov: 'governing word', comp: 'case form / complement', mod: 'particle' },
+  ru: { subj: 'подлежащее', pred: 'сказуемое', pnom: 'именная часть сказуемого', obj: 'прямое дополнение', iobj: 'косвенное дополнение', attr: 'определение', adv: 'обстоятельство', isubj: 'подлежащее оборота (инф. / прич.)', ipred: 'инфинитив / причастие оборота', conj: 'союз, предлог, частица', art: 'артикль', gov: 'управляющее слово', comp: 'падежная форма / дополнение', mod: 'частица' },
+  ka: { subj: 'ქვემდებარე', pred: 'შემასმენელი', pnom: 'შემასმენლის სახელადი ნაწილი', obj: 'პირდაპირი დამატება', iobj: 'ირიბი დამატება', attr: 'მსაზღვრელი', adv: 'გარემოება', isubj: 'ბრუნვის ქვემდებარე (ინფ. / მიმღ.)', ipred: 'ბრუნვის ინფინიტივი / მიმღეობა', conj: 'კავშირი, თანდებული, ნაწილაკი', art: 'არტიკლი', gov: 'მმართველი სიტყვა', comp: 'ბრუნვის ფორმა / დამატება', mod: 'ნაწილაკი' } };
+const SYNSEE = { en: 'Related handouts', ru: 'Связанные пособия', ka: 'დაკავშირებული სახელმძღვანელოები' };
+const SYNC = { en: 'Colour sentence members', ru: 'Цвета членов предложения', ka: 'წინადადების წევრების ფერები' };
 const wNorm = w => w.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}’']/gu, '').replace(/'/g, '’');
 // colour the words of each analysed part inside the Greek sentence
-function grRoles(g, parts, wi) {
+function grRoles(g, parts, wi, rr) {
   const toks = g.match(/\[|\]|\s+|[^\s\[\]]+/g) || [];
   const role = new Array(toks.length).fill(null);
   let inMark = false; const inside = toks.map(t => { if (t === '[') inMark = true; else if (t === ']') inMark = false; return inMark; });
-  for (const p of parts) {
+  if (!rr) for (const p of parts) {
     if (!ROLES.includes(p[2])) continue;
     for (const w of p[0].split(/\s+/)) {
       const n = wNorm(w); if (!n) continue;
@@ -1073,15 +1075,15 @@ function grRoles(g, parts, wi) {
   return toks.map((t, i) => {
     if (t === '[') return '<mark>'; if (t === ']') return '</mark>';
     if (/^\s/.test(t) || !wNorm(t)) return esc(t);
-    const j = wi ? wi[k] : null; k++;
-    const cls = (j != null ? 'w' : '') + (role[i] ? ` r-${role[i]}` : '');
+    const j = wi ? wi[k] : null; const rk = rr ? rr[k] : role[i]; k++;
+    const cls = (j != null ? 'w' : '') + (rk && rk !== '-' ? ` r-${rk}` : '');
     return cls ? `<span class="${cls.trim()}"${j != null ? ` data-i="${j + 1}" tabindex="0"` : ''}>${esc(t)}</span>` : esc(t);
   }).join('');
 }
 async function syntax(id) {
   D = null; text = null; bmButton();
   const X = SYNT[S.lang] || SYNT.en;
-  try { if (!SYNIDX) SYNIDX = await (await fetch('data/handouts/index.json?v=c1797055874')).json(); } catch (e) { $('app').innerHTML = `<div class="wrap"><p class="empty">${esc(t().failed)}</p></div>`; return; }
+  try { if (!SYNIDX) SYNIDX = await (await fetch('data/handouts/index.json?v=c1797059056')).json(); } catch (e) { $('app').innerHTML = `<div class="wrap"><p class="empty">${esc(t().failed)}</p></div>`; return; }
   if (!id) {
     document.title = `${X.h} · Anagnosis`;
     $('app').innerHTML = `<div class="wrap syn"><div class="title lext"><a href="#">${esc(t().back)}</a><h1>${esc(X.h)}</h1></div>
@@ -1089,18 +1091,20 @@ async function syntax(id) {
       <div class="shelf">${SYNIDX.filter(h => (h.cat || 'other') === c).map(h => `<a class="book" href="#syntax/${h.id}"><div class="gr">${esc(h.gr)}</div><div class="au">${esc(L3(h.title))}</div><div class="meta">${esc(X.ex(h.n))}</div><span class="tag">${esc(LEXT[S.lang].open)}</span></a>`).join('')}</div>`).join('')}</div>`;
     window.scrollTo(0, 0); return;
   }
-  let H; try { H = await (await fetch(`data/handouts/${id}.json?v=c1797055874`)).json(); } catch (e) { location.hash = '#syntax'; return; }
+  let H; try { H = await (await fetch(`data/handouts/${id}.json?v=c1797059056`)).json(); } catch (e) { location.hash = '#syntax'; return; }
   document.title = `${L3(H.title)} · Anagnosis`;
   D = Object.assign({ tr: {}, C: [], I: [], pages: [] }, H.D || { W: [], L: [], P: [] });
   const RL = ROLE_L[S.lang] || ROLE_L.en;
-  const legend = `<p class="rleg">${ROLES.map(r => `<span class="r-${r}">${esc(RL[r])}</span>`).join('')}</p>`;
-  const ex = H.examples.map(e => `<li class="ex"><div class="g" lang="grc">${grRoles(e.g, e.parts, e.w)}</div>
+  const used = new Set(H.examples.flatMap(e => e.r || e.parts.map(p => p[2])));
+  const legend = `<p class="rleg"><label class="rtog"><input type="checkbox" id="rcol"${S.rcol === 0 ? '' : ' checked'}> ${esc(SYNC[S.lang] || SYNC.en)}</label>${ROLES.filter(r => used.has(r)).map(r => `<span class="r-${r}">${esc(RL[r])}</span>`).join('')}</p>`;
+  const ex = H.examples.map(e => `<li class="ex"><div class="g" lang="grc">${grRoles(e.g, e.parts, e.w, e.r)}</div>
     <div class="ref">${e.anchor ? `<a href="#${e.anchor}">${esc(e.ref)}</a>` : esc(e.ref)} · <span class="rel">${esc(L3(e.rel))}</span></div>
     <details><summary>${esc(X.open)}</summary><ul class="pp">${e.parts.map(([w, d, r]) => `<li><b lang="grc" class="${r ? 'r-' + r : ''}">${esc(w)}</b> — ${esc(L3(d))}</li>`).join('')}</ul>
     <p class="lit">${esc(X.lit)}: ${esc(L3(e.lit))}</p><p class="trn">${esc(L3(e.tr))}</p></details></li>`).join('');
-  $('app').innerHTML = `<div class="wrap syn"><div class="title lext"><a href="#syntax">${esc(t().back.replace(/[^←]*$/, ' ' + X.list))}</a></div>
+  $('app').innerHTML = `<div class="wrap syn${S.rcol === 0 ? ' nocol' : ''}"><div class="title lext"><a href="#syntax">${esc(t().back.replace(/[^←]*$/, ' ' + X.list))}</a></div>
     <h1>${esc(L3(H.title))}</h1><p class="sub" lang="grc">${esc(H.gr)}</p>
     ${H.intro.map(b => `<section class="sbox"><h2>${esc(L3(b.h))}</h2>${L3(b.html)}</section>`).join('')}
+    ${(H.see || []).length ? `<section class="sbox see"><h2>${esc(SYNSEE[S.lang] || SYNSEE.en)}</h2><ul>${H.see.map(j => SYNIDX.find(h => h.id === j)).filter(Boolean).map(h => `<li><a class="hlink" href="#syntax/${h.id}">${esc(L3(h.title))}</a> <span lang="grc" class="muted">${esc(h.gr)}</span></li>`).join('')}</ul></section>` : ''}
     <h2 class="exh">${esc(X.ex(H.examples.length))}</h2><p class="note">${esc(X.try)}</p>${legend}<ol class="exs">${ex}</ol></div>`;
   window.scrollTo(0, 0);
 }
@@ -1142,6 +1146,7 @@ $('app').addEventListener('click', e => {
 });
 $('app').addEventListener('change', e => { if (e.target.dataset && e.target.dataset.dict) { S.dict[e.target.dataset.dict] = e.target.checked ? 1 : 0; save();
     const L = $('lem') && $('lem').dataset.l; if (L && $('card').classList.contains('on')) ({ chd: chdInfo, wsm: wsmInfo, krs: krsInfo, lsj: lsjInfo })[e.target.dataset.dict](L); return; }
+  if (e.target.id === 'rcol') { S.rcol = e.target.checked ? 1 : 0; save(); e.target.closest('.syn').classList.toggle('nocol', !e.target.checked); return; }
   if (e.target.id === 'tr') { S.tr = e.target.value; save(); hide(); renderText(); }
   if (e.target.id === 'mptc' || e.target.id === 'minf') { const k = e.target.id.slice(1); $('text').classList.remove(k + '-' + S[k]); S[k] = e.target.value; save(); $('text').classList.add(k + '-' + S[k]); } });
 $('app').addEventListener('keydown', e => { if (e.key === 'Enter') { const w = e.target.closest('.w'); if (w) show(+w.dataset.i); } });
