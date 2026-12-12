@@ -19,7 +19,9 @@ SKIP_AFTER_ART = {'μεν', 'δε', 'γαρ', 'τε', 'γε', 'δη', 'ουν', 
 ADV_ως_OK = {'αγηρως', 'ιλεως', 'αθανατως', 'πλεως', 'εκπλεως', 'αξιοχρεως', 'μεστος', 'ως', 'πως', 'πως', 'εως', 'οπως', 'ουτως', 'ωσαυτως', 'ωσπερ', 'καθαπερ', 'ομως', 'ισως', 'ταχεως', 'αλλως'}
 
 checks = collections.defaultdict(list)   # name -> [(file, index, msg)]
-SURE = {'oude_lemma', 'oute_lemma', 'hn_d_egw', 'aor_pass_as_mid', 'prwtos_proteros'}
+SURE = {'oude_lemma', 'oute_lemma', 'hn_d_egw', 'aor_pass_as_mid', 'prwtos_proteros', 'neg_split', 'verb_lemma_nonverb'}
+ACC = set('\u0301\u0300\u0342')
+def n_accents(s): return sum(1 for c in U.normalize('NFD', s) if c in ACC)
 
 def ctx(W, i, n=5):
     return ' '.join(('⟦' + W[k][0] + '⟧') if k == i else W[k][0] for k in range(max(0, i - n), min(len(W), i + n + 1)))
@@ -71,6 +73,17 @@ for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
                 inf_near = any('infinitive' in par(k) for k in range(j, min(len(W), j + 6)))
                 if a[0] == b[0] and a[2] and b[2] and a[2] != b[2] and not par(j).startswith('noun') and not inf_near:
                     checks['art_gender'].append((tid, i, f'{form} ({a[2]}) + {W[j][0]} ({b[2]})'))
+        # 10. οὔ τε / μή τε / οὐ δέ / μὴ δέ split by the tagger: the halves must carry the whole word's card
+        if i + 1 < len(W) and pf in ('ου', 'μη') and plain(W[i + 1][0]) in ('τε', 'τ', 'δε', 'δ') and lm not in ('οὔτε', 'μήτε', 'οὐδέ', 'μηδέ'):
+            sec = next((sc for pg in d['pages'] for sc in pg[1] if sc[2][0] - 1 <= i < sc[2][1]), None)
+            if sec and (N(W[i][0]) + N(W[i + 1][0])) in N(sec[1]):
+                checks['neg_split'].append((tid, i, f'{form} {W[i + 1][0]}: printed as one word, card says {lm} + {lem(i + 1)}'))
+        # 11. a verb lemma with a non-verb parse (εἰκότως filed under ἔοικα); -τέον verbal adjectives are allowed
+        if L[W[i][1]][2] == 'verb' and not pa.startswith(('verb', 'crasis')) and not pf.endswith(('τεον', 'τεα', 'τεοι', 'τεοσ')):
+            checks['verb_lemma_nonverb'].append((tid, i, f'{form}: lemma {lm} (verb) but parse {pa}'))
+        # 12. (suspect) τίς parsed as interrogative where the previous word has a second accent (enclitic chain): indefinite τις
+        if pa.startswith('interrogative') and pf in ('τις', 'τι') and i and n_accents(W[i - 1][0]) >= 2:
+            checks['tis_enclitic'].append((tid, i, f'{W[i - 1][0]} {form}: interrogative → indefinite τις?'))
 
 out = sys.argv[sys.argv.index('--list') + 1] if '--list' in sys.argv else None
 lines = []

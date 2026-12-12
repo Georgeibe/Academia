@@ -407,6 +407,62 @@ for t, fixes in _TF.items():
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(t, 'token fixes', n)
 
+# ---------- οὔτε / μήτε / οὐδέ / μηδέ split into two tokens by the tagger ----------
+# The text has one word (οὔτε), the tagger made two (οὔ + τε), so the halves read "not" and "and".
+# Both halves get the card of the whole word when the printed text has them joined.
+_NEG = {('ου', 'τε'): 'οὔτε', ('ου', 'τ'): 'οὔτε', ('μη', 'τε'): 'μήτε', ('μη', 'τ'): 'μήτε',
+        ('ου', 'δε'): 'οὐδέ', ('ου', 'δ'): 'οὐδέ', ('μη', 'δε'): 'μηδέ', ('μη', 'δ'): 'μηδέ'}
+def _bare(s):
+    s = unicodedata.normalize('NFD', s.replace('’', '').replace("'", ''))
+    s = ''.join(c for c in s if unicodedata.category(c) != 'Mn' or c in '\u0313\u0314')
+    return unicodedata.normalize('NFC', s.replace('\u0313', '').replace('\u0314', ''))
+_negfix = 0
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if not isinstance(d, dict) or 'W' not in d or 'pages' not in d:
+        continue
+    W, L = d['W'], d['L']
+    idx = {unicodedata.normalize('NFC', l[0]): i for i, l in enumerate(L)}
+    n = 0
+    for pg in d['pages']:
+        for sc in pg[1]:
+            txt, (a, b) = sc[1], sc[2]
+            cur, pos = 0, {}
+            for i in range(a - 1, b):
+                k = txt.find(W[i][0], cur)
+                if k >= 0:
+                    pos[i] = k; cur = k + len(W[i][0])
+            for i in range(a - 1, b - 1):
+                key = (_bare(W[i][0]), _bare(W[i + 1][0]))
+                lem = _NEG.get(key)
+                if not lem or i not in pos or i + 1 not in pos or pos[i] + len(W[i][0]) != pos[i + 1]:
+                    continue
+                if lem not in idx:
+                    src = _ALL.get(lem) if '_ALL' in globals() else None
+                    if not src:
+                        continue
+                    L.append(list(src[:5]) + [0] + list(src[6:])); idx[lem] = len(L) - 1
+                par = _pidx(d, 'conjunction' if lem.endswith('τε') else 'adverb')
+                for j in (i, i + 1):
+                    if W[j][1] != idx[lem] or W[j][2] != par:
+                        W[j][1] = idx[lem]; W[j][2] = par; n += 1
+    # μά (in oaths) is not a preposition: "adverb of swearing" (Smyth 1596 b), particle (LSJ s.v.)
+    if 'μά' in idx:
+        par = None
+        for w in W:
+            if w[1] == idx['μά'] and d['P'][w[2]][0] != 'particle':
+                par = par if par is not None else _pidx(d, 'particle')
+                w[2] = par; n += 1
+    if n:
+        cnt = {}
+        for w in W:
+            cnt[w[1]] = cnt.get(w[1], 0) + 1
+        for i, l in enumerate(L):
+            l[5] = cnt.get(i, 0)
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        _negfix += n
+print('split οὔτε/μήτε/οὐδέ/μηδέ cards fixed', _negfix)
+
 # ---------- duplicate lemmas (accent, breathing, case or dialect spelling of one word): tools/lemma_merge.json {old: new} ----------
 _MG = {unicodedata.normalize('NFC', k): unicodedata.normalize('NFC', v) for k, v in json.load(open(os.path.join(here, 'lemma_merge.json'), encoding='utf-8')).items()}
 _ALL = {}
