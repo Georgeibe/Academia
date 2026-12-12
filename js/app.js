@@ -205,7 +205,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=c1797059056')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=c1797068349')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -229,6 +229,7 @@ async function reader(id, b, pg) {
           <select id="tr" ${x.study ? 'hidden' : ''}><option value="none">${esc(t().none)}</option><option value="en" ${hasEn ? '' : 'disabled'}>${esc(t().en)}</option>
             <option value="ru" ${hasRu ? '' : 'disabled'}>${esc(hasRu ? (x.ruLabel ? x.ruLabel[S.lang] : t().ru) : t().ru_soon)}</option>${hasKa ? `<option value="ka">${esc(x.kaLabel ? x.kaLabel[S.lang] : t().ka)}</option>` : ''}</select>
           <button class="btn" id="vb" aria-pressed="${S.vocab}">${esc(t().vocab)}</button>
+          <button class="btn" id="sxb" aria-pressed="${!!S.syn}" title="${esc((SXL[S.lang] || SXL.en).tip)}">${esc((SXL[S.lang] || SXL.en).btn)}</button>
           <span class="gearw dictw"><button class="btn" id="dictb" aria-expanded="false">${esc(DICTL[S.lang] || DICTL.en)}</button><div class="marks dicts" id="dicts" hidden>${DICTS.map(([k, n]) => `<label class="dck"><input type="checkbox" data-dict="${k}" ${S.dict[k] ? 'checked' : ''}> ${esc(n[S.lang] || n.en)}</label>`).join('')}</div></span>
         </div>
       </div>
@@ -326,7 +327,7 @@ function renderText() {
       ${i < D.pages.length - 1 ? `<a class="btn" href="${href(text, book, D.pages[i + 1][0])}">${D.pages[i + 1][0]} ${esc(t().next)}</a>` : ''}
     </div><p class="legend">${esc(t().legend[text.id] || '')}</p>`;
   if (bmHere()) { const e = $('s' + bmOf().key); if (e) e.classList.add('bmk'); }
-  notesFill();
+  notesFill(); sxMark();
 }
 
 // ---------- syntactic constructions ----------
@@ -335,24 +336,24 @@ const CXT = {
     head: 'Конструкция', mem: 'Связанные слова', gov: 'Зависит от', show: 'Показать конструкцию', hide: 'Скрыть конструкцию',
     auto: 'Определено автоматически по синтаксическому разбору; возможны ошибки.',
     c: {
-      aci: ['Винительный с инфинитивом', 'accusativus cum infinitivo', 'Подлежащее инфинитива стоит в винительном падеже. Оборот зависит от глагола речи, мысли, желания или приказа и обычно переводится придаточным: «что…», «чтобы…».'],
+      aci: ["Винительный с инфинитивом", "accusativus cum infinitivo", "Подлежащее инфинитива, если оно не совпадает с подлежащим главного глагола, стоит в винительном. Оборот обычно зависит от глагола речи, мысли, желания или приказа либо от δεῖ, χρή и переводится придаточным: «что…», «чтобы…»."],
       nci: ['Именительный с инфинитивом', 'nominativus cum infinitivo', 'Подлежащее инфинитива то же, что у управляющего глагола (δοκεῖ «кажется», λέγεται «говорят»), поэтому оно и именная часть стоят в именительном: «он, кажется, …», «говорят, что он …».'],
       gen_abs: ['Родительный самостоятельный', 'genitivus absolutus', 'Причастие и его подлежащее стоят в родительном и грамматически не связаны с остальным предложением. Переводится придаточным: «когда…», «так как…», «хотя…», «если…».'],
-      acc_abs: ['Винительный самостоятельный', 'accusativus absolutus', 'Причастие безличного глагола в винительном ср. р. (ἐξόν «хотя можно», δέον «хотя нужно», δόξαν «когда решили»). Употребляется вместо родительного самостоятельного, когда подлежащего нет.'],
-      tygx: ['Дополнительное причастие (τυγχάνω, λανθάνω, φθάνω)', 'participium coniunctum', 'Главный смысл несёт причастие, а глагол лишь добавляет оттенок: τυγχάνω + прич. «как раз, случайно …», λανθάνω + прич. «… незаметно», φθάνω + прич. «… раньше (кого-то)», διατελέω + прич. «постоянно …».'],
-      perc: ['Причастие после глагола восприятия или знания', 'participium in oratione obliqua', 'После «видеть, слышать, знать, узнавать» причастие передаёт содержание восприятия: «увидел, что они приближаются». Переводится придаточным с «что» или «как».'],
+      acc_abs: ["Винительный самостоятельный", "accusativus absolutus", "Причастие безличного глагола в винительном ср. р. (ἐξόν «когда (хотя) можно», δέον «когда нужно», δόξαν «когда решили») стоит вместо родительного самостоятельного. Переводится придаточным: «когда…», «так как…», «хотя…»."],
+      tygx: ["Дополнительное причастие (τυγχάνω, λανθάνω, φθάνω)", "participium praedicativum", "Главный смысл несёт причастие, а глагол лишь добавляет оттенок: τυγχάνω + прич. «как раз, случайно …», λανθάνω + прич. «… незаметно», φθάνω + прич. «… раньше (кого-то)», διατελέω + прич. «постоянно …»."],
+      perc: ["Причастие после глагола восприятия или знания", "participium praedicativum", "После «видеть, слышать, знать, узнавать» причастие передаёт то, что воспринято: «видел, как они приближаются» (само восприятие) или «узнал, что они приближаются» (узнанный факт, как в косвенной речи)."],
       fut_ptc: ['Будущее причастие цели', 'participium futuri finale', 'Будущее причастие (часто с ὡς) выражает цель. Общий пример: ἦλθε μαχούμενος — «пришёл, чтобы сражаться». С ὡς цель подаётся как намерение действующего лица.'],
       art_inf: ['Субстантивированный инфинитив', 'infinitivus cum articulo', 'Инфинитив с артиклем ср. р. ведёт себя как существительное и склоняется через артикль: τὸ μάχεσθαι «сражение», τοῦ μάχεσθαι «сражения», διὰ τὸ εἶναι «из-за того, что был».'],
       prin: ['πρίν с инфинитивом', 'priusquam', 'После утвердительного главного предложения πρίν + инфинитив значит «прежде чем, до того как». Подлежащее инфинитива, если оно отличается, стоит в винительном.'],
-      hoste_inf: ['ὥστε с инфинитивом', 'consecutio', 'Следствие, которое мыслится как возможное или естественное: «так, чтобы…», «настолько, что могли бы…».'],
-      hoste_ind: ['ὥστε с изъявительным', 'consecutio', 'Действительно наступившее следствие: «так что (и на самом деле)…».'],
-      pot_opt: ['Потенциальный оптатив', 'optativus potentialis', 'Оптатив с ἄν выражает возможность или вежливое утверждение: «мог бы», «пожалуй». С οὐ — «вряд ли», «не смог бы».'],
-      unreal: ['Ирреальное условие', 'irrealis', 'Прошедшее время изъявительного наклонения с ἄν описывает то, чего на деле нет или не было: имперфект — «…бы» (сейчас), аорист — «…бы» (в прошлом).'],
+      hoste_inf: ["ὥστε с инфинитивом", "infinitivus consecutivus", "Следствие, которое естественно вытекает из главного действия (ожидаемое, возможное): «так, чтобы…», «так что…». Наступило ли оно на деле, не утверждается, хотя часто наступило."],
+      hoste_ind: ["ὥστε с изъявительным", "propositio consecutiva", "Следствие, которое утверждается как действительный факт: «так что (и на самом деле)…»."],
+      pot_opt: ["Потенциальный оптатив", "optativus potentialis", "Оптатив с ἄν выражает возможность или смягчённое утверждение: «мог бы», «пожалуй». С οὐ — «не смог бы», а нередко твёрдое «ни за что не …»."],
+      unreal: ["Ирреальное условие", "irrealis", "Прошедшее время изъявительного наклонения с ἄν описывает то, чего на деле нет или не было: имперфект обычно — «…бы» (сейчас), аорист — «…бы» (в прошлом). Без условия та же форма может значить «бывало, …» или «можно было бы…»."],
       an_inf: ['ἄν при инфинитиве или причастии', 'potentialis in oratione obliqua', 'В косвенной речи ἄν при инфинитиве или причастии сохраняет значение возможности или нереальности, которое в прямой речи имел оптатив или изъявительное с ἄν.'],
-      obl_opt: ['Оптатив косвенной речи', 'optativus obliquus', 'После прошедшего времени в главном предложении глагол придаточного (ὅτι, ὡς, косвенный вопрос) может стоять в оптативе. По-русски переводится обычным изъявительным: «сказал, что он ушёл».'],
+      obl_opt: ["Оптатив косвенной речи", "optativus obliquus", "После прошедшего времени в главном предложении глагол придаточного (ὅτι, ὡς, косвенный вопрос) может стоять в оптативе. По-русски переводится обычным изъявительным: «сказал, что он болен»."],
       iter_opt: ['Повторяющееся действие в прошлом', 'optativus iterativus', 'Оптатив во временном или относительном придаточном (ἐπεί, ὁπότε, ὅστις) после прошедшего времени означает повторение: «всякий раз, когда…».'],
-      final_opt: ['Придаточное цели или старания', 'optativus finalis', 'После прошедшего времени глагол в придаточном цели (ἵνα, ὅπως, ὡς) может стоять в оптативе вместо конъюнктива: «чтобы…».'],
-      ei_opt: ['εἰ с оптативом', 'condicio potentialis / iterativa', 'Условие с εἰ + оптатив: либо «если бы (вдруг)…» о будущем (обычно с ἄν + оптатив в главном), либо «всякий раз, если…» о прошлом, либо косвенный вопрос «ли».'],
+      final_opt: ["Придаточное цели или старания", "optativus finalis", "После прошедшего времени глагол в придаточном цели (ἵνα, ὅπως, ὡς, μή) может стоять в оптативе вместо конъюнктива: «чтобы…»; в придаточном старания с ὅπως изредка — будущий оптатив вместо будущего изъявительного."],
+      ei_opt: ["εἰ с оптативом", "condicio potentialis / iterativa", "Условие с εἰ + оптатив: либо «если бы (вдруг)…» о будущем (обычно с ἄν + оптатив в главном), либо «всякий раз, когда…» о повторявшемся в прошлом, либо косвенный вопрос «ли»."],
       wish_opt: ['Оптатив желания', 'optativus cupitivus', 'Оптатив без ἄν (часто с εἴθε, εἰ γάρ) выражает пожелание: «да будет…», «о если бы…».'],
     },
   },
@@ -360,24 +361,24 @@ const CXT = {
     head: 'Construction', mem: 'Related words', gov: 'Depends on', show: 'Show construction', hide: 'Hide construction',
     auto: 'Detected automatically from the syntactic parse; errors are possible.',
     c: {
-      aci: ['Accusative and infinitive', 'accusativus cum infinitivo', 'The subject of the infinitive is in the accusative. It depends on a verb of saying, thinking, wishing or ordering and is usually translated with a clause: “that…”.'],
+      aci: ["Accusative and infinitive", "accusativus cum infinitivo", "The subject of the infinitive, when it differs from that of the main verb, is in the accusative. It usually depends on a verb of saying, thinking, wishing or ordering, or on δεῖ, χρή, and is translated with “that…” or “to…”."],
       nci: ['Nominative and infinitive', 'nominativus cum infinitivo', 'The infinitive has the same subject as the governing verb (δοκεῖ “seems”, λέγεται “is said”), so subject and predicate stay in the nominative: “he seems to be…”.'],
       gen_abs: ['Genitive absolute', 'genitivus absolutus', 'A participle and its subject in the genitive, grammatically independent of the rest of the sentence. Translate with a clause: “when…”, “since…”, “although…”, “if…”.'],
-      acc_abs: ['Accusative absolute', 'accusativus absolutus', 'A neuter accusative participle of an impersonal verb (ἐξόν “although it was possible”, δέον “it being necessary”, δόξαν “when it was decided”), used instead of a genitive absolute when there is no subject.'],
-      tygx: ['Supplementary participle (τυγχάνω, λανθάνω, φθάνω)', 'participium coniunctum', 'The participle carries the main idea; the verb adds a nuance: τυγχάνω + ptc. “happen to …”, λανθάνω + ptc. “… unnoticed”, φθάνω + ptc. “… first”, διατελέω + ptc. “keep on …”.'],
-      perc: ['Participle after a verb of perceiving or knowing', 'participium in oratione obliqua', 'After “see, hear, know, learn” the participle gives the content of the perception: “saw that they were approaching”.'],
+      acc_abs: ["Accusative absolute", "accusativus absolutus", "A neuter accusative participle of an impersonal verb (ἐξόν “it being possible”, δέον “it being necessary”, δόξαν “it having been decided”), used instead of a genitive absolute. Translate with a clause: “when/since/although it was possible…”."],
+      tygx: ["Supplementary participle (τυγχάνω, λανθάνω, φθάνω)", "participium praedicativum", "The participle carries the main idea; the verb adds a nuance: τυγχάνω + ptc. “happen to …, just …”, λανθάνω + ptc. “… unnoticed”, φθάνω + ptc. “… first”, διατελέω + ptc. “keep on …”."],
+      perc: ["Participle after a verb of perceiving or knowing", "participium praedicativum", "After “see, hear, know, learn” the participle gives what is perceived: “saw them approaching” (actual perception) or “learned that they were approaching” (a fact learned, as in indirect discourse)."],
       fut_ptc: ['Future participle of purpose', 'participium futuri finale', 'A future participle (often with ὡς) expresses purpose. General example: ἦλθε μαχούμενος — “came to fight”. With ὡς the purpose is presented as the subject’s intention.'],
       art_inf: ['Articular infinitive', 'infinitivus cum articulo', 'An infinitive with the neuter article works as a noun and is declined through the article: τὸ μάχεσθαι “fighting”, διὰ τὸ εἶναι “because of being”.'],
       prin: ['πρίν with infinitive', 'priusquam', 'After an affirmative main clause πρίν + infinitive means “before”. A different subject of the infinitive is in the accusative.'],
-      hoste_inf: ['ὥστε with infinitive', 'consecutio', 'A result regarded as possible or natural: “so as to…”.'],
-      hoste_ind: ['ὥστε with indicative', 'consecutio', 'A result that actually happened: “so that (in fact)…”.'],
-      pot_opt: ['Potential optative', 'optativus potentialis', 'The optative with ἄν expresses possibility or a polite statement: “could”, “might”, “would”.'],
-      unreal: ['Contrary-to-fact', 'irrealis', 'A past tense of the indicative with ἄν describes what is or was not so: imperfect “would (now)”, aorist “would have”.'],
+      hoste_inf: ["ὥστε with infinitive", "infinitivus consecutivus", "A result presented as following naturally from the main action (intended, expected or possible): “so as to…”, “so that…”. It does not say whether the result actually occurred; often it did."],
+      hoste_ind: ["ὥστε with indicative", "propositio consecutiva", "A result stated as an actual fact: “so that (in fact)…”."],
+      pot_opt: ["Potential optative", "optativus potentialis", "The optative with ἄν expresses possibility or a softened statement: “could”, “might”, “would”. With οὐ it may be a firm denial: “I would not, I will not”."],
+      unreal: ["Contrary-to-fact", "irrealis", "A past tense of the indicative with ἄν describes what is or was not so: imperfect usually “would (now)”, aorist “would have”. Without a condition the same form can also mean “used to…” or “one would have…”."],
       an_inf: ['ἄν with infinitive or participle', 'potentialis in oratione obliqua', 'In indirect speech ἄν with an infinitive or participle keeps the potential or unreal sense of an optative or indicative with ἄν in direct speech.'],
-      obl_opt: ['Optative of indirect discourse', 'optativus obliquus', 'After a past tense in the main clause, the verb of a ὅτι/ὡς clause or indirect question may be put into the optative. Translate as an ordinary indicative.'],
+      obl_opt: ["Optative of indirect discourse", "optativus obliquus", "After a past tense in the main clause, the verb of a ὅτι/ὡς clause or indirect question may be put into the optative. Translate as an ordinary indicative: “said that he was ill”."],
       iter_opt: ['Repeated action in the past', 'optativus iterativus', 'An optative in a temporal or relative clause (ἐπεί, ὁπότε, ὅστις) after a past tense means repetition: “whenever…”.'],
-      final_opt: ['Purpose or effort clause', 'optativus finalis', 'After a past tense the verb of a purpose clause (ἵνα, ὅπως, ὡς) may be in the optative instead of the subjunctive: “in order that…”.'],
-      ei_opt: ['εἰ with optative', 'condicio potentialis / iterativa', 'A condition with εἰ + optative: “if (ever)… should” about the future, “whenever… if” about the past, or an indirect question “whether”.'],
+      final_opt: ["Purpose or effort clause", "optativus finalis", "After a past tense the verb of a purpose clause (ἵνα, ὅπως, ὡς, μή) may be in the optative instead of the subjunctive: “in order that…”; in effort clauses with ὅπως, occasionally the future optative instead of the future indicative."],
+      ei_opt: ["εἰ with optative", "condicio potentialis / iterativa", "A condition with εἰ + optative: “if… should, were to” about the future (usually with ἄν + optative in the main clause), “if ever, whenever” about repeated past action, or an indirect question “whether”."],
       wish_opt: ['Optative of wish', 'optativus cupitivus', 'The optative without ἄν (often with εἴθε, εἰ γάρ) expresses a wish: “may…”, “if only…”.'],
     },
   },
@@ -387,26 +388,50 @@ const CXT = {
   },
 };
 CXT.ka.c = {
-  aci: ['ბრალდებითი ინფინიტივთან', 'accusativus cum infinitivo', 'ინფინიტივის ქვემდებარე ბრალდებით ბრუნვაშია. ბრუნვა დამოკიდებულია თქმის, ფიქრის, სურვილის ან ბრძანების ზმნაზე და ჩვეულებრივ დამოკიდებული წინადადებით ითარგმნება: «რომ…».'],
+  aci: ["ბრალდებითი ინფინიტივთან", "accusativus cum infinitivo", "ინფინიტივის ქვემდებარე, თუ ის მთავარი ზმნის ქვემდებარისგან განსხვავდება, ბრალდებითშია. კონსტრუქცია ჩვეულებრივ დამოკიდებულია თქმის, ფიქრის, სურვილის ან ბრძანების ზმნაზე ან δεῖ, χρή-ზე და ითარგმნება დამოკიდებული წინადადებით: «რომ…», «რათა…»."],
   nci: ['სახელობითი ინფინიტივთან', 'nominativus cum infinitivo', 'ინფინიტივს იგივე ქვემდებარე აქვს, რაც მმართველ ზმნას (δοκεῖ «ჩანს», λέγεται «ამბობენ»), ამიტომ ქვემდებარეც და სახელადი ნაწილიც სახელობითშია: «ის, როგორც ჩანს, …», «ამბობენ, რომ ის…».'],
   gen_abs: ['ნათესაობითი აბსოლუტური', 'genitivus absolutus', 'მიმღეობა და მისი ქვემდებარე ნათესაობითშია და გრამატიკულად არ უკავშირდება დანარჩენ წინადადებას. ითარგმნება დამოკიდებული წინადადებით: «როცა…», «რადგან…», «თუმცა…», «თუ…».'],
-  acc_abs: ['ბრალდებითი აბსოლუტური', 'accusativus absolutus', 'უპირო ზმნის მიმღეობა საშუალო სქესის ბრალდებითში (ἐξόν «თუმცა შეიძლებოდა», δέον «რაკი საჭირო იყო», δόξαν «როცა გადაწყდა»). იხმარება ნათესაობითი აბსოლუტურის ნაცვლად, როცა ქვემდებარე არ არის.'],
-  tygx: ['დამატებითი მიმღეობა (τυγχάνω, λανθάνω, φθάνω)', 'participium coniunctum', 'მთავარ აზრს მიმღეობა გამოხატავს, ზმნა კი მხოლოდ ელფერს უმატებს: τυγχάνω + მიმღ. «სწორედ, შემთხვევით …», λανθάνω + მიმღ. «… შეუმჩნევლად», φθάνω + მიმღ. «… უფრო ადრე», διατελέω + მიმღ. «განუწყვეტლივ …».'],
-  perc: ['მიმღეობა აღქმისა და ცოდნის ზმნის შემდეგ', 'participium in oratione obliqua', '«ხედვა, მოსმენა, ცოდნა, შეტყობა» ზმნების შემდეგ მიმღეობა აღქმის შინაარსს გადმოსცემს: «დაინახა, რომ ისინი ახლოვდებოდნენ».'],
+  acc_abs: ["ბრალდებითი აბსოლუტური", "accusativus absolutus", "უპირო ზმნის მიმღეობა საშუალო სქესის ბრალდებითში (ἐξόν «როცა (თუმცა) შეიძლებოდა», δέον «როცა საჭირო იყო», δόξαν «როცა გადაწყდა») იხმარება ნათესაობითი აბსოლუტურის ნაცვლად. ითარგმნება დამოკიდებული წინადადებით: «როცა…», «რადგან…», «თუმცა…»."],
+  tygx: ["დამატებითი მიმღეობა (τυγχάνω, λανθάνω, φθάνω)", "participium praedicativum", "მთავარ აზრს მიმღეობა გამოხატავს, ზმნა კი მხოლოდ ელფერს უმატებს: τυγχάνω + მიმღ. «სწორედ, შემთხვევით …», λανθάνω + მიმღ. «… შეუმჩნევლად», φθάνω + მიმღ. «… უფრო ადრე», διατελέω + მიმღ. «განუწყვეტლივ …»."],
+  perc: ["მიმღეობა აღქმისა და ცოდნის ზმნის შემდეგ", "participium praedicativum", "«ხედვა, მოსმენა, ცოდნა, შეტყობა» ზმნების შემდეგ მიმღეობა აღქმულს გადმოსცემს: «დაინახა, როგორ ახლოვდებოდნენ» (თვით აღქმა) ან «შეიტყო, რომ ახლოვდებოდნენ» (შეტყობილი ფაქტი, როგორც ირიბ ნათქვამში)."],
   fut_ptc: ['მყოფადის მიმღეობა მიზნის გამოსახატავად', 'participium futuri finale', 'მყოფადის მიმღეობა (ხშირად ὡς-თან ერთად) მიზანს გამოხატავს. ზოგადი მაგალითი: ἦλθε μαχούμενος — «მოვიდა საბრძოლველად». ὡς-ით მიზანი მოქმედი პირის განზრახვად არის წარმოდგენილი.'],
   art_inf: ['გაარსებითებული ინფინიტივი', 'infinitivus cum articulo', 'ინფინიტივი საშუალო სქესის არტიკლით არსებით სახელად იქცევა და არტიკლით იბრუნვის: τὸ μάχεσθαι «ბრძოლა», τοῦ μάχεσθαι «ბრძოლისა», διὰ τὸ εἶναι «იმის გამო, რომ იყო».'],
   prin: ['πρίν ინფინიტივთან', 'priusquam', 'მტკიცებითი მთავარი წინადადების შემდეგ πρίν + ინფინიტივი ნიშნავს «სანამ, ვიდრე». ინფინიტივის ქვემდებარე, თუ განსხვავებულია, ბრალდებითშია.'],
-  hoste_inf: ['ὥστε ინფინიტივთან', 'consecutio', 'შედეგი, რომელიც შესაძლებლად ან ბუნებრივად მოიაზრება: «ისე, რომ…», «იმდენად, რომ შეეძლოთ…».'],
-  hoste_ind: ['ὥστε თხრობით კილოსთან', 'consecutio', 'ნამდვილად დამდგარი შედეგი: «ისე რომ (მართლაც)…».'],
-  pot_opt: ['პოტენციური ოპტატივი', 'optativus potentialis', 'ოპტატივი ἄν-თან ერთად შესაძლებლობას ან თავაზიან მტკიცებას გამოხატავს: «შეეძლო», «ალბათ». οὐ-სთან — «ძნელად თუ», «ვერ შეძლებდა».'],
-  unreal: ['ირეალური პირობა', 'irrealis', 'თხრობითი კილოს წარსული დრო ἄν-თან ერთად აღწერს იმას, რაც სინამდვილეში არ არის ან არ ყოფილა: იმპერფექტი — «…-და» (ახლა), აორისტი — «…-და» (წარსულში).'],
+  hoste_inf: ["ὥστε ინფინიტივთან", "infinitivus consecutivus", "შედეგი, რომელიც ბუნებრივად გამომდინარეობს მთავარი მოქმედებიდან (მოსალოდნელი, შესაძლებელი): «ისე, რომ…», «იმდენად, რომ…». არ არის ნათქვამი, დადგა თუ არა იგი სინამდვილეში, თუმცა ხშირად დადგა."],
+  hoste_ind: ["ὥστε თხრობით კილოსთან", "propositio consecutiva", "შედეგი, რომელიც ნამდვილ ფაქტად არის წარმოდგენილი: «ისე რომ (მართლაც)…»."],
+  pot_opt: ["პოტენციური ოპტატივი", "optativus potentialis", "ოპტატივი ἄν-თან ერთად შესაძლებლობას ან შერბილებულ მტკიცებას გამოხატავს: «შეეძლებოდა», «ალბათ». οὐ-სთან — «ვერ შეძლებდა», ხშირად კი მტკიცე უარი: «არამც და არამც არ …»."],
+  unreal: ["ირეალური პირობა", "irrealis", "თხრობითი კილოს წარსული დრო ἄν-თან ერთად აღწერს იმას, რაც სინამდვილეში არ არის ან არ ყოფილა: იმპერფექტი ჩვეულებრივ — «…-და» (ახლა), აორისტი — «…-და» (წარსულში). პირობის გარეშე იგივე ფორმა შეიძლება ნიშნავდეს «ხოლმე…» ან «შეიძლებოდა…»."],
   an_inf: ['ἄν ინფინიტივთან ან მიმღეობასთან', 'potentialis in oratione obliqua', 'ირიბ ნათქვამში ἄν ინფინიტივთან ან მიმღეობასთან ინარჩუნებს შესაძლებლობის ან ირეალობის მნიშვნელობას, რომელიც პირდაპირ ნათქვამში ოპტატივს ან ἄν-იან თხრობითს ჰქონდა.'],
-  obl_opt: ['ირიბი ნათქვამის ოპტატივი', 'optativus obliquus', 'მთავარ წინადადებაში წარსული დროის შემდეგ დამოკიდებული წინადადების ზმნა (ὅτι, ὡς, ირიბი კითხვა) შეიძლება ოპტატივში იდგეს. ითარგმნება ჩვეულებრივი თხრობითი კილოთი: «თქვა, რომ ის მიდის».'],
+  obl_opt: ["ირიბი ნათქვამის ოპტატივი", "optativus obliquus", "როცა მთავარი წინადადების ზმნა წარსულ დროშია, დამოკიდებული წინადადების ზმნა (ὅτι, ὡς, ირიბი კითხვა) შეიძლება ოპტატივში იდგეს. ითარგმნება ჩვეულებრივი თხრობითი კილოთი: «თქვა, რომ ავად არის»."],
   iter_opt: ['განმეორებადი მოქმედება წარსულში', 'optativus iterativus', 'ოპტატივი დროის ან მიმართებით დამოკიდებულ წინადადებაში (ἐπεί, ὁπότε, ὅστις) წარსული დროის შემდეგ განმეორებას ნიშნავს: «ყოველთვის, როცა…».'],
-  final_opt: ['მიზნის ან ცდის დამოკიდებული წინადადება', 'optativus finalis', 'წარსული დროის შემდეგ მიზნის დამოკიდებული წინადადების ზმნა (ἵνα, ὅπως, ὡς) შეიძლება კონიუნქტივის ნაცვლად ოპტატივში იდგეს: «რათა…».'],
-  ei_opt: ['εἰ ოპტატივთან', 'condicio potentialis / iterativa', 'პირობა εἰ + ოპტატივით: ან «თუკი (უცებ)…» მომავალზე (ჩვეულებრივ მთავარში ἄν + ოპტატივი), ან «ყოველთვის, თუ…» წარსულზე, ან ირიბი კითხვა «თუ არა».'],
+  final_opt: ["მიზნის ან ცდის დამოკიდებული წინადადება", "optativus finalis", "წარსული დროის შემდეგ მიზნის დამოკიდებული წინადადების ზმნა (ἵνα, ὅπως, ὡς, μή) შეიძლება კონიუნქტივის ნაცვლად ოპტატივში იდგეს: «რათა…»; ὅπως-იან ცდის წინადადებაში იშვიათად — მყოფადის ოპტატივი მყოფადი თხრობითის ნაცვლად."],
+  ei_opt: ["εἰ ოპტატივთან", "condicio potentialis / iterativa", "პირობა εἰ + ოპტატივით: ან «თუკი (უცებ)…» მომავალზე (ჩვეულებრივ მთავარში ἄν + ოპტატივი), ან «ყოველთვის, როცა…» წარსულში განმეორებულზე, ან ირიბი კითხვა «თუ არა»."],
   wish_opt: ['ნატვრის ოპტატივი', 'optativus cupitivus', 'ოპტატივი ἄν-ის გარეშე (ხშირად εἴθε, εἰ γάρ-თან) ნატვრას გამოხატავს: «დაე…», «ნეტავ…».'],
 };
+// syntax reading mode: constructions detected from the treebank (D.C) shown in the running text
+const SXF = { aci: 'i', nci: 'i', art_inf: 'i', an_inf: 'i', prin: 'i', hoste_inf: 'i', gen_abs: 'p', acc_abs: 'p', tygx: 'p', perc: 'p', fut_ptc: 'p',
+  pot_opt: 'm', obl_opt: 'm', iter_opt: 'm', final_opt: 'm', ei_opt: 'm', wish_opt: 'm', unreal: 'm', hoste_ind: 'm' };
+const SXH = { aci: 'acc_inf', nci: 'nom_inf', art_inf: 'art_inf', an_inf: 'orat_obl', prin: 'temporal', hoste_inf: 'hoste', hoste_ind: 'hoste', gen_abs: 'gen_abs', acc_abs: 'acc_abs',
+  tygx: 'suppl_ptc', perc: 'suppl_ptc', fut_ptc: 'purpose', pot_opt: 'pot_opt', obl_opt: 'obl_opt', iter_opt: 'temporal', final_opt: 'purpose', ei_opt: 'cond', wish_opt: 'opt_desid', unreal: 'cond' };
+const SXL = { en: { btn: 'Syntax', tip: 'Show grammatical constructions in the text', i: 'infinitive constructions', p: 'participle constructions', m: 'moods and clauses', note: 'Constructions are found automatically from the treebank and may contain errors. Tap a word for an explanation.', ho: 'Handout with 20 examples' },
+  ru: { btn: 'Синтаксис', tip: 'Показать грамматические конструкции в тексте', i: 'обороты с инфинитивом', p: 'обороты с причастием', m: 'наклонения и придаточные', note: 'Конструкции найдены автоматически по синтаксическому разбору, возможны ошибки. Нажмите на слово, чтобы увидеть объяснение.', ho: 'Пособие с 20 примерами' },
+  ka: { btn: 'სინტაქსი', tip: 'ტექსტში გრამატიკული კონსტრუქციების ჩვენება', i: 'ინფინიტივიანი ბრუნვები', p: 'მიმღეობიანი ბრუნვები', m: 'კილოები და დამოკიდებული წინადადებები', note: 'კონსტრუქციები ავტომატურად არის ნაპოვნი სინტაქსური ანალიზით; შესაძლებელია შეცდომები. დააჭირეთ სიტყვას ახსნისთვის.', ho: 'სახელმძღვანელო 20 მაგალითით' } };
+function sxMark() {
+  const box = $('text'); if (!box) return;
+  box.classList.toggle('sxon', !!S.syn);
+  const old = document.querySelector('.sxleg'); if (old) old.remove();
+  if (!S.syn) return;
+  const X = SXL[S.lang] || SXL.en;
+  box.insertAdjacentHTML('afterbegin', `<p class="sxleg">${['i', 'p', 'm'].map(f => `<span class="sxk sx-${f}">${esc(X[f])}</span>`).join('')}<br><small>${esc(X.note)}</small></p>`);
+  const CXN = (CXT[S.lang] || CXT.en).c;
+  for (const [h, code, m] of D.C || []) {
+    const f = SXF[code]; if (!f) continue;
+    const q = k => box.querySelector(`[data-i="${k + 1}"]`);
+    const he = q(h); if (!he) continue;
+    he.classList.add('sx', 'sx-' + f, 'sxh'); he.title = CXN[code] ? CXN[code][0] : code;
+    for (const k of m) { const e = q(k); if (e) { e.classList.add('sx', 'sx-' + f); if (!e.title) e.title = he.title; } }
+  }
+}
 let cxOn = true, cxCur = [];
 function cxMark(on) {
   document.querySelectorAll('.cx-me,.cx-m,.cx-g').forEach(e => e.classList.remove('cx-me', 'cx-m', 'cx-g'));
@@ -423,7 +448,7 @@ function cxShow(id) {
   $('cx').innerHTML = cxCur.map(([, code, m, g]) => {
     const [name, lat, ex] = X.c[code];
     return `<div class="cxb"><div class="cxh">${esc(X.head)}</div><div class="cxn">${esc(name)} <span class="lat">· ${esc(lat)}</span></div>
-      <div class="cxe">${esc(ex)}</div>${m.length ? `<div class="cxw">${esc(X.mem)}: <b>${esc(words(m))}</b></div>` : ''}${g.length ? `<div class="cxw">${esc(X.gov)}: <b>${esc(words(g))}</b></div>` : ''}</div>`;
+      <div class="cxe">${esc(ex)}</div>${SXH[code] ? `<div class="cxw"><a class="hlink" href="#syntax/${SXH[code]}">${esc((SXL[S.lang] || SXL.en).ho)} →</a></div>` : ''}${m.length ? `<div class="cxw">${esc(X.mem)}: <b>${esc(words(m))}</b></div>` : ''}${g.length ? `<div class="cxw">${esc(X.gov)}: <b>${esc(words(g))}</b></div>` : ''}</div>`;
   }).join('') + (cxCur.length ? `<p class="note">${esc(X.auto)}</p>` : '');
   $('cx').hidden = !cxCur.length; $('cxt').hidden = !cxCur.length;
   $('cxt').textContent = cxOn ? X.hide : X.show;
@@ -482,7 +507,7 @@ function dictDraw(el, head, v, imgs = '') {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1797059056').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1797068349').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true; if (!S.dict.chd) return;
@@ -529,7 +554,7 @@ function lsjInfo(lem) {
     el.hidden = false; }); }
 // ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
 let IDM = null;
-const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1797059056').then(r => r.json()).catch(() => ({})));
+const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1797068349').then(r => r.json()).catch(() => ({})));
 const IDMH = { ru: 'Устойчивое выражение', en: 'Fixed expression', ka: 'მყარი გამოთქმა' };
 function idmMark(ks) {
   document.querySelectorAll('.id-m').forEach(e => e.classList.remove('id-m'));
@@ -638,7 +663,7 @@ function degInfo(L, p, form) {
 }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1797059056').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1797068349').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -655,7 +680,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1797059056').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1797068349').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -676,7 +701,7 @@ function govInfo(lem) {
 }
 // ---------- prepositions: case taken in this place + meanings (data/preps.json: lemma -> {g|d|a: [ru, en, ka]}) ----------
 let PREPS = null;
-const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1797059056').then(r => r.json()).catch(() => ({})));
+const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1797068349').then(r => r.json()).catch(() => ({})));
 const PREPH = { ru: 'здесь', en: 'here', ka: 'აქ' };
 const PRENC = { ru: 'падеж в этом месте не установлен', en: 'the case is not determinable here', ka: 'ბრუნვა ამ ადგილას დაუდგენელია' };
 // the block follows the word's function in this place (token parse), not the dictionary part of speech;
@@ -817,7 +842,7 @@ document.addEventListener('click', e => {
   if (b.dataset.vv) S0.v = b.dataset.vv;
   const box = id === 'pd' ? $('pd') : $('lvb'); if (box) { box.innerHTML = verbParHTML(id); const me = box.querySelector('.cjt .me'); if (me && id === 'pd') me.scrollIntoView({ block: 'nearest' }); }
 });
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1797059056').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1797068349').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 // declension label: "II declension", "II declension (Attic)" for the νεώς type, "(like X)" / "(stem in -X-)", gender
 function declLabel(lem, n) {
@@ -879,8 +904,8 @@ const LEXPOS = {
         numeral: 'რიცხვითი', interjection: 'შორისდებული', article: 'არტიკლი', 'definite article': 'არტიკლი' } };
 let LEX = null, LEXEX = null;
 let CHDX = null;
-const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1797059056').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
-const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1797059056').then(r => r.json()).catch(() => ({})));
+const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1797068349').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
+const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1797068349').then(r => r.json()).catch(() => ({})));
 const lexPlain = s => s.normalize('NFD').replace(/[̀-ͯ͂-ͅ]/g, '').toLowerCase().replace(/[ςϲ]/g, 'σ');
 const LEXLAB = { ru: { Cherny: 'Черный', Kühner: 'Кюнер', White: 'Уайт' }, ka: { Cherny: 'ჩერნი', Kühner: 'კიუნერი', White: 'უაითი' } };
 const lexLab = s => s.replace(/^(Cherny|Kühner|White)\b/, m => (LEXLAB[S.lang] || {})[m] || m);
@@ -1083,7 +1108,7 @@ function grRoles(g, parts, wi, rr) {
 async function syntax(id) {
   D = null; text = null; bmButton();
   const X = SYNT[S.lang] || SYNT.en;
-  try { if (!SYNIDX) SYNIDX = await (await fetch('data/handouts/index.json?v=c1797059056')).json(); } catch (e) { $('app').innerHTML = `<div class="wrap"><p class="empty">${esc(t().failed)}</p></div>`; return; }
+  try { if (!SYNIDX) SYNIDX = await (await fetch('data/handouts/index.json?v=c1797068349')).json(); } catch (e) { $('app').innerHTML = `<div class="wrap"><p class="empty">${esc(t().failed)}</p></div>`; return; }
   if (!id) {
     document.title = `${X.h} · Anagnosis`;
     $('app').innerHTML = `<div class="wrap syn"><div class="title lext"><a href="#">${esc(t().back)}</a><h1>${esc(X.h)}</h1></div>
@@ -1091,7 +1116,7 @@ async function syntax(id) {
       <div class="shelf">${SYNIDX.filter(h => (h.cat || 'other') === c).map(h => `<a class="book" href="#syntax/${h.id}"><div class="gr">${esc(h.gr)}</div><div class="au">${esc(L3(h.title))}</div><div class="meta">${esc(X.ex(h.n))}</div><span class="tag">${esc(LEXT[S.lang].open)}</span></a>`).join('')}</div>`).join('')}</div>`;
     window.scrollTo(0, 0); return;
   }
-  let H; try { H = await (await fetch(`data/handouts/${id}.json?v=c1797059056`)).json(); } catch (e) { location.hash = '#syntax'; return; }
+  let H; try { H = await (await fetch(`data/handouts/${id}.json?v=c1797068349`)).json(); } catch (e) { location.hash = '#syntax'; return; }
   document.title = `${L3(H.title)} · Anagnosis`;
   D = Object.assign({ tr: {}, C: [], I: [], pages: [] }, H.D || { W: [], L: [], P: [] });
   const RL = ROLE_L[S.lang] || ROLE_L.en;
@@ -1138,6 +1163,7 @@ $('app').addEventListener('click', e => {
   if (pb) { location.hash = href(text, book, pb.dataset.p); return; }
   const kb = e.target.closest('.key button');
   if (kb) { const k = kb.dataset.t; S.on[k] = S.on[k] ? 0 : 1; save(); kb.setAttribute('aria-pressed', !!S.on[k]); renderText(); return; }
+  if (e.target.id === 'sxb') { S.syn = !S.syn; save(); e.target.setAttribute('aria-pressed', S.syn); sxMark(); return; }
   if (e.target.id === 'vb') { S.vocab = !S.vocab; save(); e.target.setAttribute('aria-pressed', S.vocab); renderText(); return; }
   const w = e.target.closest('.w');
   if (w) show(+w.dataset.i);

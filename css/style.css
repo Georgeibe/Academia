@@ -324,3 +324,16 @@ table.vbt .art,.adjt .art{opacity:.6;font-style:normal}
 .syn .rleg span::before{content:"";display:inline-block;width:.8em;height:.8em;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:-.05em}
 .syn mark{background:color-mix(in srgb,var(--hi) 55%,transparent)}
 .syn .see .muted{opacity:.6;font-size:.9em;margin-left:.3em} .syn a.hlink{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.2em}
+/* syntax reading mode */
+#text{--sx-i:light-dark(#1f5fa8,#86b8f2);--sx-p:light-dark(#2e7d32,#7fd18a);--sx-m:light-dark(#b0521a,#f0a868)}
+#text.sxon .w{color:inherit;text-decoration:none;font-style:normal;font-weight:400;outline:none}
+#text.sxon .sx{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em;text-decoration-skip-ink:none}
+#text.sxon .sx-i{text-decoration-color:var(--sx-i)} #text.sxon .sx-p{text-decoration-color:var(--sx-p)} #text.sxon .sx-m{text-decoration-color:var(--sx-m)}
+#text.sxon .sxh{border-radius:3px;font-weight:600}
+#text.sxon .sxh.sx-i{background:color-mix(in srgb,var(--sx-i) 18%,transparent)} #text.sxon .sxh.sx-p{background:color-mix(in srgb,var(--sx-p) 18%,transparent)} #text.sxon .sxh.sx-m{background:color-mix(in srgb,var(--sx-m) 18%,transparent)}
+#text.sxon .w.cx-me,#text.sxon .w.cx-m{background:var(--hi)}
+.sxleg{font-size:14px;margin:0 0 12px;line-height:1.6}
+.sxleg .sxk{display:inline-block;margin-right:14px;font-weight:600}
+.sxleg .sxk::before{content:"";display:inline-block;width:1.4em;height:3px;margin-right:6px;vertical-align:.25em}
+.sxleg .sx-i{color:var(--sx-i)} .sxleg .sx-i::before{background:var(--sx-i)} .sxleg .sx-p{color:var(--sx-p)} .sxleg .sx-p::before{background:var(--sx-p)} .sxleg .sx-m{color:var(--sx-m)} .sxleg .sx-m::before{background:var(--sx-m)}
+.sxleg small{color:var(--mute)}
