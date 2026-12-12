@@ -14,6 +14,13 @@ Texts:
 
 The site is plain HTML, CSS and JavaScript with no build step. To try it on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000. Opening `index.html` directly from disk won't work, because browsers block loading the data file that way.
 
+## Tests (run before every publish)
+`tools/check.sh` runs all regression tests; `tools/publish.sh "message"` runs them and publishes only if they pass.
+- `tools/test_data.py` — structure of every text: word → lemma/parse indices, sections cover the text, lemma counts, meanings in all three languages, construction and idiom marks, `data/lexicon.json` up to date, files named in `index.html` and `sw.js` exist.
+- `tools/test_corpus.py` — known error patterns in the word cards (οὐδέ/οὔτε filed under δέ/τε, πρῶτος under πρότερος, ἦν δ’ ἐγώ under εἰμί, deponent aorists in -θη- parsed as middle; article vs. next word in case or gender, ὁ ἐμός filed under ἐγώ, -ως adverbs parsed as adjectives). Places a reader has checked and found correct are listed in `tools/test_corpus_reviewed.tsv`; any new place fails the test until it is fixed (in `tools/token_fixes.tsv`) or reviewed.
+- `tools/test_handouts.py` — the syntax handouts (see below).
+- `tools/test_browser.py` — opens every text and handout in Chrome at phone and desktop size: words and cards, syntax mode, deep links, handout search and diagrams, no JavaScript errors. Needs Python Playwright; skipped if it is missing (`tools/check.sh --no-browser` skips it on purpose).
+
 ## Folders
 - `index.html`, `css/`, `js/`: the website.
 - `data/apology.json`, `data/anabasis-1.json`: each text with every word's parsing, the dictionary (English and Russian meanings) and the translations. Multi-book texts have one file per book.

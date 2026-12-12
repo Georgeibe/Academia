@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Structure checks for the site data (run before every publish, see tools/check.sh).
+
+usage: python3 tools/test_data.py
+
+Checks every reading text listed in js/app.js (TEXTS):
+  - the file exists and is valid JSON with W, L, P, pages;
+  - every word points to an existing lemma (W[1]) and parse (W[2]);
+  - sections (pages) cover the words in order, without gaps or overlaps;
+  - lemma entries have 7 fields, a headword, part of speech and en / ru / ka meanings
+    (a missing meaning is a WARN for rarely used words, a FAIL otherwise);
+  - lemma counts (L[5]) match the words;
+  - parses have en / ru / ka text;
+  - construction marks (C) and fixed expressions (I) point inside the text, idioms exist;
+and the shared files:
+  - data/lexicon.json lists every lemma used in a text;
+  - files named in sw.js and index.html exist.
+Exit code 1 if anything FAILs.
+"""
+import json, os, re, sys, unicodedata
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+N = lambda s: unicodedata.normalize('NFC', s)
+fails, warns = [], []
+def fail(m): fails.append(m)
+def warn(m): warns.append(m)
+
+app = open(os.path.join(ROOT, 'js/app.js'), encoding='utf8').read()
+block = app[app.index('const TEXTS = ['):]
+block = block[:block.index('\n];')]
+files = list(dict.fromkeys(re.findall(r"'(data/[^']+\.json)'", block)))
+if not files:
+    fail('no texts found in js/app.js TEXTS')
+
+used = set()
+IDI = json.load(open(os.path.join(ROOT, 'data/idioms.json'), encoding='utf8'))
+nwords = 0
+for rel in files:
+    path = os.path.join(ROOT, rel)
+    tid = os.path.basename(rel)[:-5]
+    if not os.path.exists(path):
+        fail(f'{rel}: missing'); continue
+    try:
+        d = json.load(open(path, encoding='utf8'))
+    except Exception as e:
+        fail(f'{rel}: bad JSON {e}'); continue
+    if not all(k in d for k in ('W', 'L', 'P', 'pages')):
+        fail(f'{rel}: missing W/L/P/pages'); continue
+    W, L, P = d['W'], d['L'], d['P']
+    nwords += len(W)
+    cnt = {}
+    for i, w in enumerate(W):
+        if not (isinstance(w, list) and len(w) >= 3 and w[0]):
+            fail(f'{tid} word {i}: malformed {w!r}'); continue
+        if not (0 <= w[1] < len(L)):
+            fail(f'{tid} word {i} {w[0]}: lemma index {w[1]} out of range'); continue
+        if not (0 <= w[2] < len(P)):
+            fail(f'{tid} word {i} {w[0]}: parse index {w[2]} out of range')
+        cnt[w[1]] = cnt.get(w[1], 0) + 1
+    # sections
+    pos = 1
+    for pg in d['pages']:
+        for sc in pg[1]:
+            a, b = sc[2]
+            if a != pos:
+                fail(f'{tid} {pg[0]}.{sc[0]}: section starts at word {a}, expected {pos}')
+            if b < a - 1:
+                fail(f'{tid} {pg[0]}.{sc[0]}: empty/reversed range {a}-{b}')
+            pos = b + 1
+    if pos - 1 != len(W):
+        fail(f'{tid}: sections end at word {pos - 1}, text has {len(W)} words')
+    # lemmas
+    for i, l in enumerate(L):
+        if len(l) != 7:
+            fail(f'{tid} lemma {i}: {len(l)} fields'); continue
+        if not l[0] or not l[1] or not l[2]:
+            fail(f'{tid} lemma {i} {l[0]}: empty headword/display/pos')
+        if l[5] != cnt.get(i, 0):
+            fail(f'{tid} lemma {l[0]}: count {l[5]} but {cnt.get(i, 0)} words')
+        if cnt.get(i):
+            used.add(N(l[0]))
+            missing = [lang for lang, v in (('en', l[3]), ('ru', l[4]), ('ka', l[6])) if not str(v).strip()]
+            if missing:
+                (fail if cnt[i] >= 5 else warn)(f'{tid} lemma {l[0]} ({cnt[i]}×): no meaning in {",".join(missing)}')
+    for i, p in enumerate(P):
+        if len(p) < 3 or not all(str(x).strip() for x in p[:3]):
+            fail(f'{tid} parse {i}: missing en/ru/ka {p!r}')
+    # constructions
+    for c in d.get('C', []):
+        for x in [c[0]] + list(c[2]) + list(c[3] if len(c) > 3 else []):
+            if not (0 <= x < len(W)):
+                fail(f'{tid} construction {c[1]}: word {x} out of range'); break
+    for it in d.get('I', []):
+        if not all(0 <= x < len(W) for x in it[0]):
+            fail(f'{tid} idiom {it[1]}: word {it[0]} out of text')
+        elif it[1] not in IDI:
+            fail(f'{tid} idiom {it[1]}: not in data/idioms.json')
+
+# lexicon
+try:
+    lex = json.load(open(os.path.join(ROOT, 'data/lexicon.json'), encoding='utf8'))
+    heads = {N(h[0]) for h in lex['h']}
+    miss = sorted(used - heads - {'G'})   # G = gap marker […], not a word
+    if miss:
+        fail(f'lexicon.json lacks {len(miss)} lemmas used in texts (rerun tools/build_lexicon.py): {" ".join(miss[:10])}')
+except Exception as e:
+    fail(f'data/lexicon.json: {e}')
+
+# files referenced by the shell
+sw = open(os.path.join(ROOT, 'sw.js'), encoding='utf8').read()
+shell = re.search(r'SHELL\s*=\s*\[([^\]]*)\]', sw)
+for f in re.findall(r"'([^']+)'", shell.group(1) if shell else ''):
+    if f != './' and not os.path.exists(os.path.join(ROOT, f)):
+        fail(f'sw.js SHELL: {f} missing')
+idx = open(os.path.join(ROOT, 'index.html'), encoding='utf8').read()
+for f in re.findall(r'(?:src|href)="([^"?#:]+)(?:\?[^"]*)?"', idx):
+    if not f.startswith(('http', '//', 'mailto')) and not os.path.exists(os.path.join(ROOT, f)):
+        fail(f'index.html: {f} missing')
+
+for m in warns[:15]:
+    print('WARN', m)
+if len(warns) > 15:
+    print(f'WARN … {len(warns) - 15} more')
+for m in fails[:40]:
+    print('FAIL', m)
+print(f'{len(files)} texts, {nwords} words; FAIL: {len(fails)}   WARN: {len(warns)}')
+sys.exit(1 if fails else 0)
