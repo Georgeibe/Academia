@@ -45,7 +45,7 @@ for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
         if pf in ('ην', 'η') and lm == 'εἰμί' and i + 2 < len(W) and plain(W[i + 1][0]) in ("δ", "δε") and plain(W[i + 2][0]) in ('εγω', 'ος'):
             checks['hn_d_egw'].append((tid, i, f'{form} δ’ {W[i + 2][0]}: lemma εἰμί → ἠμί'))
         # 4. aorist passive forms (-θη-/-θε-) parsed as aorist middle
-        if 'aorist middle' in pa and re.search(r'θ(ην|ης|η|ημεν|ητε|ησαν|εις|εισα|εισαν|εν|εντ\w*|εισ\w*|ω|ωσι|ωσιν|ηναι|ειην|ειης|ειη|ειεν|ητι|ητω)$', pf) and not plain(lm).endswith(('τιθημι', 'θεω')) and not re.search(r'(σθ|θεμ)', pf[-6:]):
+        if 'aorist middle' in pa and re.search(r'θ(ην|ης|η|ημεν|ητε|ησαν|εις|εισα|εισαν|εν|εντ\w*|εισ\w*|ω|ωσι|ωσιν|ηναι|ειην|ειης|ειη|ειεν|ητι|ητω)$', pf) and not plain(lm).endswith(('τιθημι', 'θεω', 'πυνθανομαι')) and not re.search(r'(σθ|θεμ)', pf[-6:]):
             checks['aor_pass_as_mid'].append((tid, i, f'{form}: {pa}'))
         # 5. πρῶτος forms under πρότερος
         if lm == 'πρότερος' and pf.startswith('πρωτ'):
