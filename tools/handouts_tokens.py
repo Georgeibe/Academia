@@ -6,7 +6,7 @@ import json, glob, os, re, sys, unicodedata as U, collections
 here = os.path.dirname(os.path.abspath(__file__)); data = os.path.join(here, '..', 'data')
 sys.path.insert(0, here); import handouts_gx as gx
 N = lambda s: U.normalize('NFC', s)
-def wn(w): return re.sub(r"[^\w’']", '', N(U.normalize('NFD', w).replace('\u0345', '')).lower()).replace("'", '’').replace('ʼ', '’')
+def wn(w): return re.sub(r"[^\w’']", '', N(U.normalize('NFD', w).replace('\u0345', '').replace('\u0300', '\u0301')).lower()).replace("'", '’').replace('ʼ', '’')
 # --- site resources
 LEX = {h[0]: h for h in json.load(open(os.path.join(data, 'lexicon.json')))['h']}
 MERGE = json.load(open(os.path.join(here, 'lemma_merge.json')))
@@ -90,7 +90,7 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
     for e in H['examples']:
         words = [x for x in re.split(r'\s+', e['g'].replace('[', ' ').replace(']', ' ')) if wn(x)]
         cands = []
-        for a in AU.get(e['ref'].split()[0], []): cands += sents(a)
+        for a in AU.get(e['ref'].split()[0].strip('[]'), []): cands += sents(a)
         segs = sorted((s for s in re.split(r'…', e['g'].replace('[', '').replace(']', '')) if wn(s)), key=len, reverse=True)
         # several short keys (4 words each, from every segment): crasis split in the treebank (κα- κἄν) or a stray
         # section letter must not stop the whole example from being found
@@ -102,7 +102,7 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
         keys = [k_ for k_ in keys if len(k_) >= 12] or keys
         gw = []
         if not hasattr(sents, 'J'): sents.J = {}
-        ak = e['ref'].split()[0]
+        ak = e['ref'].split()[0].strip('[]')
         if ak not in sents.J: sents.J[ak] = [''.join(wn(x['form']) for x in s if not x['form'].endswith('-')) for s in cands]
         J = sents.J[ak]
         from collections import Counter as _C
@@ -131,7 +131,7 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
             if qi in SM:
                 sw = d['W'][SM[qi]]; Ls = d['L'][sw[1]]; Ps = d['P'][sw[2]]; tot += 1; lem = Ls[0]
                 occ = sum(1 for ww in words[:qi] if wn(ww) == wn(w)) + 1
-                fx = FIX.get((H['id'], H['examples'].index(e) + 1, w.strip('.,;·:!?()«»“”'))) or FIX.get((H['id'], H['examples'].index(e) + 1, f"{w.strip('.,;·:!?()«»“”')}#{occ}"))
+                fx = FIX.get((H['id'], H['examples'].index(e) + 1, f"{w.strip('.,;·:!?()«»“”')}#{occ}")) or FIX.get((H['id'], H['examples'].index(e) + 1, w.strip('.,;·:!?()«»“”')))
                 if fixlem(w, lem) != lem: fx = (fixlem(w, lem), fx[1] if fx else '')
                 if fx and fx[0] and fx[0] != lem:
                     lem = fx[0]; h = LEX.get(lem); Ls = [lem, h[1], h[2], h[3], h[4], h[6], h[5]] if h else [lem, lem, 'particle', '', '', 0, '']
@@ -163,7 +163,7 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
                 g = HG.get(lem)
                 L.append([lem, h[1], h[2], h[3], h[4], h[6], h[5]] if h else [lem, g[0], pos0, g[1], g[2], 0, g[3]] if g else [lem, lem, pos0, lsj_short(lem), '', 0, ''])
             occ = sum(1 for ww in words[:len(e['w'])] if wn(ww) == k) + 1
-            fx = FIX.get((H['id'], H['examples'].index(e) + 1, w.strip('.,;·:!?()«»“”'))) or FIX.get((H['id'], H['examples'].index(e) + 1, f"{w.strip('.,;·:!?()«»“”')}#{occ}"))
+            fx = FIX.get((H['id'], H['examples'].index(e) + 1, f"{w.strip('.,;·:!?()«»“”')}#{occ}")) or FIX.get((H['id'], H['examples'].index(e) + 1, w.strip('.,;·:!?()«»“”')))
             if fx and fx[0]:
                 lem = fx[0]
                 if lem not in Li:
