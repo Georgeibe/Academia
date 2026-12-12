@@ -2,37 +2,37 @@
 0	ἀλλὰ	ἀλλά	conjunction	but, except	conj
 1	τούτους	οὗτος	demonstrative pronoun: accusative plural masculine	this, he, she, it	obj
 2	μὲν	μέν	particle	truly, indeed
-μέν ... δέ - on the one hand ... on the other 	conj
+μέν ... δέ - on the one hand ... on the other hand	conj
 3	οἱ	ὁ	definite article: nominative plural masculine	the	art
 4	θεοὶ	θεός	noun: nominative plural masculine	god, God	subj
 5	ἀποτείσαιντο	ἀποτίνω	verb: aorist middle optative, 3rd person plural	I repay, pay what is due	pred
 ## ex 2 | Dem. 9.76 | ὅ τι δ’ ὑμῖν δόξει, τοῦτ’, ὦ πάντες θεοί, [συνενέγκοι].
 0	ὅ	ὅς	relative pronoun: nominative singular neuter	who, which, what, that	subj
-1	τι	τις	indefinite pronoun: nominative singular neuter	any one, some one	attr
+1	τι	τις	indefinite pronoun: nominative singular neuter	any one, some one	subj
 2	δ’	δέ	conjunction	but, on the other hand, and	conj
 3	ὑμῖν	σύ	personal pronoun: dative plural common	you (sg.), you (pl.)	iobj
-4	δόξει,	δοκέω	verb: future active indicative, 3rd person singular	I think, seem, appear, it seems (good/best)	pred
-5	τοῦτ’,	οὗτος	demonstrative pronoun: accusative singular neuter	this, he, she, it	subj
+4	δόξει	δοκέω	verb: future active indicative, 3rd person singular	I think, seem, appear, it seems (good/best)	pred
+5	τοῦτ’	οὗτος	demonstrative pronoun: nominative singular neuter	this, he, she, it	subj
 6	ὦ	ὦ	interjection	O, an exclamation
 (often used to introduce the vocative)	conj
 7	πάντες	πᾶς	adjective: vocative plural masculine	all, the whole, every kind of	-
-8	θεοί,	θεός	noun: vocative plural masculine	god, God	-
+8	θεοί	θεός	noun: vocative plural masculine	god, God	-
 9	συνενέγκοι	συμφέρω	verb: aorist active optative, 3rd person singular	I bring together; be useful
 συμφέρει - it is expedient	pred
 ## ex 3 | Dem. 42.1 | [πολλὰ κἀγαθὰ γένοιτο], ὦ ἄνδρες δικασταί, πρῶτον μὲν ὑμῖν ἅπασιν, ἔπειτα δὲ καὶ Σόλωνι τῷ νομοθετήσαντι τὸν περὶ τῶν ἀντιδόσεων νόμον.
 0	πολλὰ	πολύς	adjective: nominative plural neuter	much, many, often	subj
-1	κἀγαθὰ	ἀγαθός	adjective: nominative plural neuter	good	subj
+1	κἀγαθὰ	ἀγαθός	crasis of καί + ἀγαθός · adjective: nominative plural neuter	good	subj
 2	γένοιτο	γίγνομαι	verb: aorist middle optative, 3rd person singular	I become, come to be, happen; be born	pred
 3	ὦ	ὦ	interjection	O, an exclamation
 (often used to introduce the vocative)	conj
 4	ἄνδρες	ἀνήρ	noun: vocative plural masculine	man
 ὦ ἄνδρες Ἀθηναῖοι - gentlemen of Athens	-
-5	δικασταί,	δικαστής	noun: vocative plural masculine	juror, judge	-
+5	δικασταί	δικαστής	noun: vocative plural masculine	juror, judge	-
 6	πρῶτον	πρῶτος	adjective: accusative singular neuter	first, before	adv
 7	μὲν	μέν	particle	truly, indeed
-μέν ... δέ - on the one hand ... on the other 	conj
+μέν ... δέ - on the one hand ... on the other hand	conj
 8	ὑμῖν	σύ	personal pronoun: dative plural common	you (sg.), you (pl.)	iobj
-9	ἅπασιν,	ἅπας	adjective: dative plural masculine	all, the whole	attr
+9	ἅπασιν	ἅπας	adjective: dative plural masculine	all, the whole	attr
 10	ἔπειτα	ἔπειτα	adverb	then, thereafter, afterwards	adv
 11	δὲ	δέ	conjunction	but, on the other hand, and	conj
 12	καὶ	καί	conjunction	and, even, also, namely	conj
@@ -43,7 +43,7 @@
 17	περὶ	περί	preposition	(gen) about, concerning; (acc) around	conj
 18	τῶν	ὁ	definite article: genitive plural feminine	the	art
 19	ἀντιδόσεων	ἀντίδοσις	noun: genitive plural feminine	antidosis, (challenge to) exchange of property; exchange	attr
-20	νόμον.	νόμος	noun: accusative singular masculine	law, custom	obj
+20	νόμον	νόμος	noun: accusative singular masculine	law, custom	obj
 ## ex 4 | Pl. Phdr. 279c | τὸ δὲ χρυσοῦ πλῆθος [εἴη] μοι ὅσον μήτε φέρειν μήτε ἄγειν δύναιτο ἄλλος ἢ ὁ σώφρων.
 0	τὸ	ὁ	definite article: nominative singular neuter	the	art
 1	δὲ	δέ	conjunction	but, on the other hand, and	conj
@@ -52,17 +52,15 @@
 4	εἴη	εἰμί	verb: present active optative, 3rd person singular	I am, exist	pred
 5	μοι	ἐγώ	personal pronoun: dative singular common	I, we	iobj
 6	ὅσον	ὅσος	relative pronoun: accusative singular neuter	how much, how great, how many	obj
-7	μήτε	τε	conjunction	and
-τε ... καί - both ... and	conj
+7	μήτε	μήτε	conjunction	and not; μήτε … μήτε - neither … nor	conj
 8	φέρειν	φέρω	verb: present active infinitive	I carry, bear, bring, lead	ipred
-9	μήτε	τε	conjunction	and
-τε ... καί - both ... and	conj
+9	μήτε	μήτε	conjunction	and not; μήτε … μήτε - neither … nor	conj
 10	ἄγειν	ἄγω	verb: present active infinitive	I lead	ipred
 11	δύναιτο	δύναμαι	verb: present middle optative, 3rd person singular	I am powerful, am able	pred
 12	ἄλλος	ἄλλος	adjective: nominative singular masculine	other, another, different	subj
 13	ἢ	ἤ	conjunction	or, than	conj
 14	ὁ	ὁ	definite article: nominative singular masculine	the	art
-15	σώφρων.	σώφρων	adjective: nominative singular masculine	of sound mind, self-controlled, prudent	subj
+15	σώφρων	σώφρων	adjective: nominative singular masculine	of sound mind, self-controlled, prudent	subj
 ## ex 5 | Pl. Phd. 117c | ἃ δὴ καὶ ἐγὼ εὔχομαί τε καὶ [γένοιτο] ταύτῃ.
 0	ἃ	ὅς	relative pronoun: accusative plural neuter	who, which, what, that	obj
 1	δὴ	δή	particle	so, then, indeed, truly	conj
@@ -73,48 +71,48 @@
 τε ... καί - both ... and	conj
 6	καὶ	καί	conjunction	and, even, also, namely	conj
 7	γένοιτο	γίγνομαι	verb: aorist middle optative, 3rd person singular	I become, come to be, happen; be born	pred
-8	ταύτῃ.	οὗτος	demonstrative pronoun: dative singular feminine	this, he, she, it	adv
+8	ταύτῃ	οὗτος	demonstrative pronoun: dative singular feminine	this, he, she, it	adv
 ## ex 6 | Xen. Oec. 10.4 | [μὴ γένοιο] σὺ τοιοῦτος· οὐ γὰρ [ἂν] ἔγωγέ σε [δυναίμην], εἰ τοιοῦτος εἴης, ἀσπάσασθαι ἐκ τῆς ψυχῆς.
 0	μὴ	μή	adverb	not, lest	conj
 1	γένοιο	γίγνομαι	verb: aorist middle optative, 2nd person singular	I become, come to be, happen; be born	pred
 2	σὺ	σύ	personal pronoun: nominative singular	you (sg.), you (pl.)	subj
-3	τοιοῦτος·	τοιοῦτος	demonstrative pronoun: nominative singular masculine	of such a kind, such	pnom
+3	τοιοῦτος	τοιοῦτος	demonstrative pronoun: nominative singular masculine	of such a kind, such	pnom
 4	οὐ	οὐ	adverb	no, not	conj
 5	γὰρ	γάρ	particle	for	conj
-6	ἂν	ἄν	particle	particle marking potential or indefinite statements (would, 	conj
+6	ἂν	ἄν	particle	particle marking potential or indefinite statements (would, -ever)	conj
 7	ἔγωγέ	ἐγώ	personal pronoun: nominative singular	I, we	subj
 8	σε	σύ	personal pronoun: accusative singular	you (sg.), you (pl.)	obj
 9	δυναίμην	δύναμαι	verb: present middle/passive optative, 1st person singular	I am powerful, am able	pred
 10	εἰ	εἰ	conjunction	if, (εἰ μή) except	conj
 11	τοιοῦτος	τοιοῦτος	demonstrative pronoun: nominative singular masculine	of such a kind, such	pnom
-12	εἴης,	εἰμί	verb: present active optative, 2nd person singular	I am, exist	pred
+12	εἴης	εἰμί	verb: present active optative, 2nd person singular	I am, exist	pred
 13	ἀσπάσασθαι	ἀσπάζομαι	verb: aorist middle infinitive	I greet, salute, pay my respects to	ipred
 14	ἐκ	ἐκ	preposition	(gen) out of, out from among, from	conj
 15	τῆς	ὁ	definite article: genitive singular feminine	the	art
-16	ψυχῆς.	ψυχή	noun: genitive singular feminine	soul; life	adv
+16	ψυχῆς	ψυχή	noun: genitive singular feminine	soul; life	adv
 ## ex 7 | Xen. Cyr. 5.3.7 | ἀλλὰ [μήποτέ] σοι [λήξειεν] αὕτη ἡ μεταμέλεια·
 0	ἀλλὰ	ἀλλά	conjunction	but, except	conj
-1	μήποτέ	μήποτε	adverb	never, by no means (adv.) / in clauses of fear and precautio	adv
+1	μήποτέ	μήποτε	adverb	never, by no means (adv.) / in clauses of fear and precaution μή ποτε: lest ever, lest at any time	adv
 2	σοι	σύ	personal pronoun: dative singular	you (sg.), you (pl.)	iobj
 3	λήξειεν	λήγω	verb: aorist active optative, 3rd person singular	I cease	pred
 4	αὕτη	οὗτος	demonstrative pronoun: nominative singular feminine	this, he, she, it	attr
 5	ἡ	ὁ	definite article: nominative singular feminine	the	art
-6	μεταμέλεια·	μεταμέλεια	noun: nominative singular feminine	regret, repentance	subj
+6	μεταμέλεια	μεταμέλεια	noun: nominative singular feminine	regret, repentance	subj
 ## ex 8 | Dem. 9.65 | καίτοι [μὴ γένοιτο] μέν, ὦ ἄνδρες Ἀθηναῖοι, τὰ πράγματ’ ἐν τούτῳ·
 0	καίτοι	καίτοι	particle	and yet, although	conj
 1	μὴ	μή	adverb	not, lest	conj
 2	γένοιτο	γίγνομαι	verb: aorist middle optative, 3rd person singular	I become, come to be, happen; be born	pred
-3	μέν,	μέν	particle	truly, indeed
-μέν ... δέ - on the one hand ... on the other 	conj
+3	μέν	μέν	particle	truly, indeed
+μέν ... δέ - on the one hand ... on the other hand	conj
 4	ὦ	ὦ	interjection	O, an exclamation
 (often used to introduce the vocative)	conj
 5	ἄνδρες	ἀνήρ	noun: vocative plural masculine	man
 ὦ ἄνδρες Ἀθηναῖοι - gentlemen of Athens	-
-6	Ἀθηναῖοι,	Ἀθηναῖος	adjective: vocative plural masculine	Athenian	-
+6	Ἀθηναῖοι	Ἀθηναῖος	adjective: vocative plural masculine	Athenian	-
 7	τὰ	ὁ	definite article: nominative plural neuter	the	art
 8	πράγματ’	πρᾶγμα	noun: nominative plural neuter	a thing done, a matter	subj
 9	ἐν	ἐν	preposition	(dat) in, on, among	conj
-10	τούτῳ·	οὗτος	demonstrative pronoun: dative singular neuter	this, he, she, it	adv
+10	τούτῳ	οὗτος	demonstrative pronoun: dative singular neuter	this, he, she, it	adv
 ## ex 9 | Lys. 19.38 | νῦν τοίνυν εἰ δημεύσαιτε τὰ τοῦ Τιμοθέου — [ὃ μὴ γένοιτο], εἰ μή τι μέλλει μέγα ἀγαθὸν ἔσεσθαι τῇ πόλει — …
 0	νῦν	νῦν	adverb	now, already, at present	adv
 1	τοίνυν	τοίνυν	particle	indeed now, therefore	conj
@@ -122,28 +120,28 @@
 3	δημεύσαιτε	δημεύω	verb: aorist active optative, 2nd person plural	seize as public property, confiscate, make public	pred
 4	τὰ	ὁ	definite article: accusative plural neuter	the	obj
 5	τοῦ	ὁ	definite article: genitive singular masculine	the	art
-6	Τιμοθέου	Τιμόθεος	noun: genitive singular masculine		attr
+6	Τιμοθέου	Τιμόθεος	noun: genitive singular masculine	Timotheus (son of Conon)	attr
 7	ὃ	ὅς	relative pronoun: nominative singular neuter	who, which, what, that	subj
 8	μὴ	μή	adverb	not, lest	conj
 9	γένοιτο	γίγνομαι	verb: aorist middle optative, 3rd person singular	I become, come to be, happen; be born	pred
 10	εἰ	εἰ	conjunction	if, (εἰ μή) except	conj
 11	μή	μή	adverb	not, lest	conj
-12	τι	τις	indefinite pronoun: nominative singular neuter	any one, some one	subj
+12	τι	τις	indefinite pronoun: nominative singular neuter	any one, some one	attr
 13	μέλλει	μέλλω	verb: present active indicative, 3rd person singular	I am about to	pred
 14	μέγα	μέγας	adjective: nominative singular neuter	large, great	attr
-15	ἀγαθὸν	ἀγαθός	adjective: nominative singular neuter	good	attr
+15	ἀγαθὸν	ἀγαθός	adjective: nominative singular neuter	good	subj
 16	ἔσεσθαι	εἰμί	verb: future middle infinitive	I am, exist	ipred
 17	τῇ	ὁ	definite article: dative singular feminine	the	art
 18	πόλει	πόλις	noun: dative singular feminine	a city	iobj
 ## ex 10 | Lys. 24.26 | [μὴ] τοίνυν, ὦ βουλή, μηδὲν ἡμαρτηκὼς ὁμοίων ὑμῶν [τύχοιμι] τοῖς πολλὰ ἠδικηκόσιν…
 0	μὴ	μή	adverb	not, lest	conj
-1	τοίνυν,	τοίνυν	particle	indeed now, therefore	conj
+1	τοίνυν	τοίνυν	particle	indeed now, therefore	conj
 2	ὦ	ὦ	interjection	O, an exclamation
 (often used to introduce the vocative)	conj
-3	βουλή,	βουλή	noun: vocative singular feminine	council; plan	-
+3	βουλή	βουλή	noun: vocative singular feminine	council; plan	-
 4	μηδὲν	μηδείς	adjective: accusative singular neuter	no one, nothing	obj
 5	ἡμαρτηκὼς	ἁμαρτάνω	verb: perfect active participle, nominative singular masculine	I miss, fail; do wrong	ipred
-6	ὁμοίων	ὅμοιος	adjective: genitive plural masculine	like, similar to	iobj
+6	ὁμοίων	ὅμοιος	adjective: genitive plural neuter	like, similar to	iobj
 7	ὑμῶν	σύ	personal pronoun: genitive plural common	you (sg.), you (pl.)	iobj
 8	τύχοιμι	τυγχάνω	verb: aorist active optative, 1st person singular	I obtain, I happen, perhaps	pred
 9	τοῖς	ὁ	definite article: dative plural masculine	the	art
@@ -151,20 +149,20 @@
 11	ἠδικηκόσιν…	ἀδικέω	verb: perfect active participle, dative plural masculine	I act unjustly towards	iobj
 ## ex 11 | Dem. 18.324 | [μὴ] δῆτ’, ὦ πάντες θεοί, [μηδεὶς] ταῦθ’ ὑμῶν [ἐπινεύσειεν], ἀλλὰ μάλιστα μὲν καὶ τούτοις βελτίω τινὰ νοῦν καὶ φρένας [ἐνθείητε]…
 0	μὴ	μή	adverb	not, lest	conj
-1	δῆτ’,	δῆτα	particle	indeed, then	conj
+1	δῆτ’	δῆτα	particle	indeed, then	conj
 2	ὦ	ὦ	interjection	O, an exclamation
 (often used to introduce the vocative)	conj
 3	πάντες	πᾶς	adjective: vocative plural masculine	all, the whole, every kind of	-
-4	θεοί,	θεός	noun: vocative plural masculine	god, God	-
+4	θεοί	θεός	noun: vocative plural masculine	god, God	-
 5	μηδεὶς	μηδείς	adjective: nominative singular masculine	no one, nothing	subj
 6	ταῦθ’	οὗτος	demonstrative pronoun: accusative plural neuter	this, he, she, it	obj
 7	ὑμῶν	σύ	personal pronoun: genitive plural common	you (sg.), you (pl.)	attr
 8	ἐπινεύσειεν	ἐπινεύω	verb: aorist active optative, 3rd person singular	to nod assent	pred
 9	ἀλλὰ	ἀλλά	conjunction	but, except	conj
 10	μάλιστα	μάλα	adverb (superlative)	very, exceedingly
-μᾶλλον - more, rather; μάλιστα - most, esp	adv
+μᾶλλον - more, rather; μάλιστα - most, especially	adv
 11	μὲν	μέν	particle	truly, indeed
-μέν ... δέ - on the one hand ... on the other 	conj
+μέν ... δέ - on the one hand ... on the other hand	conj
 12	καὶ	καί	conjunction	and, even, also, namely	conj
 13	τούτοις	οὗτος	demonstrative pronoun: dative plural masculine	this, he, she, it	iobj
 14	βελτίω	ἀγαθός	adjective: accusative singular masculine (comparative)	good	attr
@@ -181,9 +179,9 @@
 3	χρὴ	χρή	verb: present active indicative, 3rd person singular	it is necessary, proper	pred
 4	πένητι	πένης	noun: dative singular masculine	poor man; (adj.) poor	iobj
 5	μᾶλλον	μάλα	adverb (comparative)	very, exceedingly
-μᾶλλον - more, rather; μάλιστα - most, esp	adv
+μᾶλλον - more, rather; μάλιστα - most, especially	adv
 6	ἢ	ἤ	conjunction	or, than	conj
-7	πλουσίῳ,	πλούσιος	adjective: dative singular masculine	rich	iobj
+7	πλουσίῳ	πλούσιος	adjective: dative singular masculine	rich	iobj
 8	καὶ	καί	conjunction	and, even, also, namely	conj
 9	πρεσβυτέρῳ	πρέσβυς	adjective: dative singular masculine (comparative)	old
 πρεσβύτερος - older, elder	iobj
@@ -192,17 +190,14 @@
 ## ex 13 | Pl. Leg. 7.823d | ὦ φίλοι, [εἴθ’] ὑμᾶς [μήτε] τις ἐπιθυμία μήτ’ ἔρως τῆς περὶ θάλατταν θήρας ποτὲ [λάβοι]…
 0	ὦ	ὦ	interjection	O, an exclamation
 (often used to introduce the vocative)	conj
-1	φίλοι,	φίλος	adjective: vocative plural masculine	dear, beloved
+1	φίλοι	φίλος	adjective: vocative plural masculine	dear, beloved
 ὁ φίλος - a friend	-
-2	εἴθ’	τε	conjunction	and
-τε ... καί - both ... and	conj
+2	εἴθ’	εἴθε	particle	would that (+ opt.)	conj
 3	ὑμᾶς	σύ	personal pronoun: accusative plural common	you (sg.), you (pl.)	obj
-4	μήτε	τε	conjunction	and
-τε ... καί - both ... and	conj
+4	μήτε	μήτε	conjunction	and not; μήτε … μήτε - neither … nor	conj
 5	τις	τις	indefinite pronoun: nominative singular common	any one, some one	attr
 6	ἐπιθυμία	ἐπιθυμία	noun: nominative singular feminine	desire	subj
-7	μήτ’	τε	conjunction	and
-τε ... καί - both ... and	conj
+7	μήτ’	μήτε	conjunction	and not; μήτε … μήτε - neither … nor	conj
 8	ἔρως	ἔρως	noun: nominative singular masculine	love, desire	subj
 9	τῆς	ὁ	definite article: genitive singular feminine	the	art
 10	περὶ	περί	preposition	(gen) about, concerning; (acc) around	conj
@@ -211,33 +206,33 @@
 13	ποτὲ	ποτέ	adverb	at one time or other	adv
 14	λάβοι	λαμβάνω	verb: aorist active optative, 3rd person singular	I receive, take	pred
 ## ex 14 | Hdt. 1.27.3 | [αἲ γὰρ] τοῦτο [θεοὶ ποιήσειαν] ἐπὶ νόον νησιώτῃσι, ἐλθεῖν ἐπὶ Λυδῶν παῖδας σὺν ἵπποισι.
-0	αἲ	ὁ	definite article: nominative plural feminine	the	conj
+0	αἲ	εἰ	conjunction	if, (εἰ μή) except	conj
 1	γὰρ	γάρ	particle	for	conj
 2	τοῦτο	οὗτος	demonstrative pronoun: accusative singular neuter	this, he, she, it	obj
-3	θεοὶ	θεός	noun: nominative plural feminine	god, God	subj
+3	θεοὶ	θεός	noun: nominative plural masculine	god, God	subj
 4	ποιήσειαν	ποιέω	verb: aorist active optative, 3rd person plural	I do, make	pred
-5	ἐπὶ	ἐπί	preposition	(gen) on, over; (dat) on, at, on the basis of; (acc) on, to,	conj
+5	ἐπὶ	ἐπί	preposition	(gen) on, over; (dat) on, at, on the basis of; (acc) on, to, against, for	conj
 6	νόον	νόος	noun: accusative singular masculine	mind, sense
 τὸν νοῦν προσέχειν - pay attention	adv
-7	νησιώτῃσι,	νησιώτης	noun: dative plural masculine	islander, swimmer, insular, island	iobj
+7	νησιώτῃσι	νησιώτης	noun: dative plural masculine	islander, swimmer, insular, island	iobj
 8	ἐλθεῖν	ἔρχομαι	verb: aorist active infinitive	I come, go	ipred
-9	ἐπὶ	ἐπί	preposition	(gen) on, over; (dat) on, at, on the basis of; (acc) on, to,	conj
+9	ἐπὶ	ἐπί	preposition	(gen) on, over; (dat) on, at, on the basis of; (acc) on, to, against, for	conj
 10	Λυδῶν	Λυδός	noun: genitive plural masculine	a Lydian	attr
-11	παῖδας	παῖς	noun: accusative plural common	child, boy, girl; son, daughter; slave	iobj
+11	παῖδας	παῖς	noun: accusative plural common	child, boy, girl; son, daughter; slave	adv
 12	σὺν	σύν	preposition	(dat) with	conj
-13	ἵπποισι.	ἵππος	noun: dative plural masculine	a horse	adv
+13	ἵπποισι	ἵππος	noun: dative plural masculine	a horse	adv
 ## ex 15 | Pl. Prt. 310d | [εἰ γάρ], ἦ δ’ ὅς, ὦ Ζεῦ καὶ θεοί, ἐν τούτῳ [εἴη]·
 0	εἰ	εἰ	conjunction	if, (εἰ μή) except	conj
 1	γάρ	γάρ	particle	for	conj
 2	ἦ	ἠμί	verb: imperfect active indicative, 3rd person singular	I say
 ἦν δ’ ἐγώ - said I; ἦ δ’ ὅς - said he	pred
 3	δ’	δέ	conjunction	but, on the other hand, and	conj
-4	ὅς,	ὅς	relative pronoun: nominative singular masculine	who, which, what, that	subj
+4	ὅς	ὅς	demonstrative pronoun: nominative singular masculine	who, which, what, that	subj
 5	ὦ	ὦ	interjection	O, an exclamation
 (often used to introduce the vocative)	conj
 6	Ζεῦ	Ζεύς	noun: vocative singular masculine	Zeus	-
 7	καὶ	καί	conjunction	and, even, also, namely	conj
-8	θεοί,	θεός	noun: vocative plural masculine	god, God	-
+8	θεοί	θεός	noun: vocative plural masculine	god, God	-
 9	ἐν	ἐν	preposition	(dat) in, on, among	conj
 10	τούτῳ	οὗτος	demonstrative pronoun: dative singular neuter	this, he, she, it	adv
 11	εἴη	εἰμί	verb: present active optative, 3rd person singular	I am, exist	pred
@@ -247,34 +242,34 @@
 2	γένοιτο	γίγνομαι	verb: aorist middle optative, 3rd person singular	I become, come to be, happen; be born	pred
 3	ἔφη	φημί	verb: imperfect active indicative, 3rd person singular	I say	pred
 4	ὁ	ὁ	definite article: nominative singular masculine	the	art
-5	Ἀράσπας,	Ἀράσπης	noun: nominative singular masculine	Araspas (a Mede, friend of Cyrus)	subj
-6	ὅ	ὅς	relative pronoun: nominative singular neuter	who, which, what, that	adv
-7	τι	τις	indefinite pronoun: nominative singular neuter	any one, some one	attr
+5	Ἀράσπας	Ἀράσπης	noun: nominative singular masculine	Araspas (a Mede, friend of Cyrus)	subj
+6	ὅ	ὅς	relative pronoun: accusative singular neuter	who, which, what, that	adv
+7	τι	τις	indefinite pronoun: accusative singular neuter	any one, some one	adv
 8	ἐγώ	ἐγώ	personal pronoun: nominative singular	I, we	subj
 9	σοι	σύ	personal pronoun: dative singular	you (sg.), you (pl.)	iobj
 10	ἐν	ἐν	preposition	(dat) in, on, among	conj
 11	καιρῷ	καιρός	noun: dative singular masculine	fitting season, opportunity, time	adv
-12	ἂν	ἄν	particle	particle marking potential or indefinite statements (would, 	conj
+12	ἂν	ἄν	particle	particle marking potential or indefinite statements (would, -ever)	conj
 13	γενοίμην	γίγνομαι	verb: aorist middle optative, 1st person singular	I become, come to be, happen; be born	pred
 14	αὖ	αὖ	adverb	again, in turn, on the other hand	adv
-15	χρήσιμος.	χρήσιμος	adjective: nominative singular masculine	useful, profitable	pnom
+15	χρήσιμος	χρήσιμος	adjective: nominative singular masculine	useful, profitable	pnom
 ## ex 17 | Xen. Mem. 1.2.46 | [εἴθε] σοι, ὦ Περίκλεις, τότε [συνεγενόμην] ὅτε δεινότατος ἑαυτοῦ ἦσθα.
 0	εἴθε	εἴθε	particle	would that (+ opt.)	conj
-1	σοι,	σύ	personal pronoun: dative singular	you (sg.), you (pl.)	iobj
+1	σοι	σύ	personal pronoun: dative singular	you (sg.), you (pl.)	iobj
 2	ὦ	ὦ	interjection	O, an exclamation
 (often used to introduce the vocative)	conj
-3	Περίκλεις,	Περικλῆς	noun: vocative singular masculine	Perikles	-
+3	Περίκλεις	Περικλῆς	noun: vocative singular masculine	Perikles	-
 4	τότε	τότε	adverb	then	adv
 5	συνεγενόμην	συγγίγνομαι	verb: aorist middle indicative, 1st person singular	I associate with, keep company with (+ dat.)	pred
 6	ὅτε	ὅτε	conjunction	when	conj
 7	δεινότατος	δεινός	adjective: nominative singular masculine (superlative)	terrible, dreadful; clever, skilled	pnom
-8	ἑαυτοῦ	ἑαυτοῦ	personal pronoun: genitive singular masculine	himself, herself, itself	iobj
-9	ἦσθα.	εἰμί	verb: imperfect active indicative, 2nd person singular	I am, exist	pred
+8	ἑαυτοῦ	ἑαυτοῦ	reflexive pronoun: genitive singular masculine	himself, herself, itself	iobj
+9	ἦσθα	εἰμί	verb: imperfect active indicative, 2nd person singular	I am, exist	pred
 ## ex 18 | Xen. Anab. 2.1.4 | ἀλλ’ [ὤφελε] μὲν Κῦρος [ζῆν]·
 0	ἀλλ’	ἀλλά	conjunction	but, except	conj
 1	ὤφελε	ὀφείλω	verb: aorist active indicative, 3rd person singular	I owe, ought	pred
 2	μὲν	μέν	particle	truly, indeed
-μέν ... δέ - on the one hand ... on the other 	conj
+μέν ... δέ - on the one hand ... on the other hand	conj
 3	Κῦρος	Κῦρος	noun: nominative singular masculine	Cyrus (the Younger, brother of King Artaxerxes)	subj
 4	ζῆν	ζάω	verb: present active infinitive	I live	ipred
 ## ex 19 | Pl. Crito 44d | [εἰ γὰρ ὤφελον], ὦ Κρίτων, οἷοί τ’ [εἶναι] οἱ πολλοὶ τὰ μέγιστα κακὰ ἐργάζεσθαι, ἵνα οἷοί τ’ ἦσαν καὶ ἀγαθὰ τὰ μέγιστα…
@@ -283,7 +278,7 @@
 2	ὤφελον	ὀφείλω	verb: aorist active indicative, 3rd person plural	I owe, ought	pred
 3	ὦ	ὦ	interjection	O, an exclamation
 (often used to introduce the vocative)	conj
-4	Κρίτων,	Κρίτων	noun: vocative singular masculine	Crito (friend of Socrates)	-
+4	Κρίτων	Κρίτων	noun: vocative singular masculine	Crito (friend of Socrates)	-
 5	οἷοί	οἷος	relative pronoun: nominative plural masculine	such as, of what sort	pnom
 6	τ’	τε	conjunction	and
 τε ... καί - both ... and	conj
@@ -293,7 +288,7 @@
 10	τὰ	ὁ	definite article: accusative plural neuter	the	art
 11	μέγιστα	μέγας	adjective: accusative plural neuter	large, great	attr
 12	κακὰ	κακός	adjective: accusative plural neuter	bad, evil	obj
-13	ἐργάζεσθαι,	ἐργάζομαι	verb: present middle infinitive	I work, trade, do	ipred
+13	ἐργάζεσθαι	ἐργάζομαι	verb: present middle infinitive	I work, trade, do	ipred
 14	ἵνα	ἵνα	conjunction	in order that, so that	conj
 15	οἷοί	οἷος	relative pronoun: nominative plural masculine	such as, of what sort	pnom
 16	τ’	τε	conjunction	and
@@ -307,6 +302,6 @@
 0	ἐπειδὴ	ἐπειδή	conjunction	when, since	conj
 1	δ’	δέ	conjunction	but, on the other hand, and	conj
 2	ἃ	ὅς	relative pronoun: nominative plural neuter	who, which, what, that	subj
-3	μήποτ’	μήποτε	adverb	never, by no means (adv.) / in clauses of fear and precautio	adv
+3	μήποτ’	μήποτε	adverb	never, by no means (adv.) / in clauses of fear and precaution μή ποτε: lest ever, lest at any time	adv
 4	ὤφελεν	ὀφείλω	verb: aorist active indicative, 3rd person singular	I owe, ought	pred
 5	συνέβη…	συμβαίνω	verb: aorist active indicative, 3rd person singular	I happen, occur	pred
