@@ -6,7 +6,7 @@ import json, glob, os, re, sys, unicodedata as U, collections
 here = os.path.dirname(os.path.abspath(__file__)); data = os.path.join(here, '..', 'data')
 sys.path.insert(0, here); import handouts_gx as gx
 N = lambda s: U.normalize('NFC', s)
-def wn(w): return re.sub(r"[^\w’']", '', N(w).lower()).replace("'", '’').replace('ʼ', '’')
+def wn(w): return re.sub(r"[^\w’']", '', N(U.normalize('NFD', w).replace('\u0345', '')).lower()).replace("'", '’').replace('ʼ', '’')
 # --- site resources
 LEX = {h[0]: h for h in json.load(open(os.path.join(data, 'lexicon.json')))['h']}
 MERGE = json.load(open(os.path.join(here, 'lemma_merge.json')))
@@ -82,12 +82,28 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
         cands = []
         for a in AU.get(e['ref'].split()[0], []): cands += sents(a)
         segs = sorted((s for s in re.split(r'…', e['g'].replace('[', '').replace(']', '')) if wn(s)), key=len, reverse=True)
-        key = ''.join(wn(x) for x in segs[0].split())[:60] if segs else ''
+        # several short keys (4 words each, from every segment): crasis split in the treebank (κα- κἄν) or a stray
+        # section letter must not stop the whole example from being found
+        keys = []
+        for sg in segs:
+            ws_ = [wn(x) for x in sg.split() if wn(x)]
+            n_ = 4 if len(ws_) >= 8 else 2
+            for st in range(0, max(1, len(ws_) - n_ + 1), 1 if n_ == 2 else 3): keys.append(''.join(ws_[st:st + n_]))
+        keys = [k_ for k_ in keys if len(k_) >= 12] or keys
         gw = []
-        for s in cands:   # the example may span two treebank sentences: take the hit and the next one
-            if key and key in ''.join(wn(x['form']) for x in s):
-                i = cands.index(s); gw = s + (cands[i + 1] if i + 1 < len(cands) else []) + (cands[i - 1] if i else []); break
-        forms = [wn(x['form'].replace('-', '')) for x in gw]
+        if not hasattr(sents, 'J'): sents.J = {}
+        ak = e['ref'].split()[0]
+        if ak not in sents.J: sents.J[ak] = [''.join(wn(x['form']) for x in s if not x['form'].endswith('-')) for s in cands]
+        J = sents.J[ak]
+        from collections import Counter as _C
+        hits = _C()
+        for k_ in set(keys):
+            for i, js in enumerate(J):
+                if k_ and k_ in js: hits[i] += 1
+        if hits:
+            i = max(hits, key=lambda x: (hits[x], -x))
+            gw = cands[i] + (cands[i + 1] if i + 1 < len(cands) else []) + (cands[i - 1] if i else [])
+        forms = ['\0' if x['form'].endswith('-') else wn(x['form'].replace('-', '')) for x in gw]
         e['w'] = []
         sp = site_page(e['anchor']) if e.get('anchor') else None
         SM = {}
@@ -104,8 +120,15 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
         for qi, w in enumerate(words):
             if qi in SM:
                 sw = d['W'][SM[qi]]; Ls = d['L'][sw[1]]; Ps = d['P'][sw[2]]; tot += 1; lem = Ls[0]
+                occ = sum(1 for ww in words[:qi] if wn(ww) == wn(w)) + 1
+                fx = FIX.get((H['id'], H['examples'].index(e) + 1, w.strip('.,;·:!?()«»“”'))) or FIX.get((H['id'], H['examples'].index(e) + 1, f"{w.strip('.,;·:!?()«»“”')}#{occ}"))
+                if fx and fx[0] and fx[0] != lem:
+                    lem = fx[0]; h = LEX.get(lem); Ls = [lem, h[1], h[2], h[3], h[4], h[6], h[5]] if h else [lem, lem, 'particle', '', '', 0, '']
                 if lem not in Li: Li[lem] = len(L); L.append((list(Ls[:7]) + [''] * 7)[:7])
                 trip = (list(Ps) + ['', ''])[:3]
+                if fx and fx[1]:
+                    trip = PMAP.get(fx[1]) or [fx[1], fx[1], fx[1]]
+                    if fx[1] not in PMAP: print('parse not on site:', fx[1])
                 if not trip[2] and trip[0] in PMAP: trip = PMAP[trip[0]]
                 if trip[0] not in Pi: Pi[trip[0]] = len(P); P.append(trip)
                 e['w'].append(len(W)); W.append([w.strip('.,;·:!?()«»“”'), Li[lem], Pi[trip[0]]])
