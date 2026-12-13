@@ -24,7 +24,11 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
             w[0] = '[…]'
     # drop stray punctuation tokens (e.g. ',' that inherited a neighbour's lemma and parse);
     # the punctuation stays in the section text. Remaps section ranges, constructions (C) and idioms (I).
-    drop = [i for i, w in enumerate(d['W']) if w[0] != '[…]' and not any(c.isalpha() for c in w[0])]
+    drop = [i for i, w in enumerate(d['W']) if w[0] != '[…]' and not any(c.isalpha() for c in w[0])
+            or w[0] == 'γ' and d['L'][w[1]][0] == 'γ']   # GLAUx's stray "γ" (a line mark of its source, Phaedo 57a …)
+    if any(w[0] == 'γ' and d['L'][w[1]][0] == 'γ' for w in d['W']):
+        for pg in d['pages']:
+            for sec in pg[1]: sec[1] = re.sub(r'(?<=[\s;·.,])γ\s+', '', sec[1])
     if drop:
         import bisect
         nw = lambda i: i - bisect.bisect_left(drop, i)          # 0-based index -> new 0-based index
@@ -510,11 +514,13 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
                 for j in (i, i + 1):
                     if W[j][1] != idx[lem] or W[j][2] != par:
                         W[j][1] = idx[lem]; W[j][2] = par; n += 1
-    # μά (in oaths) is not a preposition: "adverb of swearing" (Smyth 1596 b), particle (LSJ s.v.)
-    if 'μά' in idx:
+    # μά and νή (in oaths) are not prepositions: "adverbs of swearing" (Smyth 1596 b), particles (LSJ s.v.)
+    for _sw in ('μά', 'νή'):
+        if _sw not in idx:
+            continue
         par = None
         for w in W:
-            if w[1] == idx['μά'] and d['P'][w[2]][0] != 'particle':
+            if w[1] == idx[_sw] and d['P'][w[2]][0] != 'particle':
                 par = par if par is not None else _pidx(d, 'particle')
                 w[2] = par; n += 1
     if n:

@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Translations of Plato's dialogues split by Stephanus section (2a, 2b …).
+
+  perseus  FILE.xml   H. N. Fowler's English (Perseus canonical-greekLit, tlg0059.tlgNNN.perseus-eng2.xml, CC BY-SA)
+  karpov   FILE.html  V. N. Karpov's Russian (1863, public domain): ru.wikisource.org, page rendered with action=render;
+                      the Stephanus marks are the anchors <span id="2a">; footnotes and page numbers are left out
+  lines    FILE.html  a Wikisource page whose lines start with the Stephanus page or letter
+                      (M. S. Solovyov's Crito, 1893, public domain: "43 Сократ. …", "b Сократ. …")
+usage: extract_plato_tr.py MODE FILE OUT.json
+"""
+import re, json, html, sys
+
+mode, src, out = sys.argv[1:4]
+FIX = {'12d': '102d'} if 'Федон' in src else {}   # a Wikisource typo in an anchor (Phaedo 102d)
+s = open(src, encoding='utf8').read()
+sec = {}
+
+
+def clean(t):
+    t = re.sub(r'\s+', ' ', t).strip()
+    return re.sub(r'(\S)\s+([,.;:!?])', r'\1\2', t)
+
+
+if mode == 'perseus':
+    body = s[s.find('<body'):]
+    body = re.sub(r'<note.*?</note>', '', body, flags=re.S)
+    body = re.sub(r'<milestone(?=[^>]*unit="section")[^>]*\bn="(\d+[a-e])"[^>]*/>', r'@@SEC \1@@', body)
+    body = re.sub(r'<milestone[^>]*unit="para"[^>]*/>', '@@P@@', body)
+    body = re.sub(r'<said[^>]*who="#?([^"]+)"[^>]*>', r' @@SP \1@@ ', body)
+    body = html.unescape(re.sub(r'<[^>]+>', ' ', body))
+    parts = re.split(r'@@SEC (\d+[a-e])@@', body)
+    for i in range(1, len(parts), 2):
+        t = re.sub(r'@@SP [^@]*@@', ' ', parts[i + 1]).replace('@@P@@', ' ')
+        sec[parts[i]] = clean(t)
+elif mode == 'karpov':
+    t = s[s.find('prp-pages-output'):]
+    t = re.sub(r'<sup[^>]*class="reference".*?</sup>', '', t, flags=re.S)                     # footnote marks
+    t = re.sub(r'<span[^>]*pagenumber.*?</span>', '', t, flags=re.S)                              # [355]
+    t = re.sub(r'<span id="(\d+[a-e])">', r'@@SEC \1@@', t)
+    t = re.sub(r'<span style="float:right[^>]*>[^<]*</span>', '', t)                              # margin "2." "B."
+    t = re.sub(r'<ol class="references">.*', '', t, flags=re.S)                                   # the notes themselves
+    t = re.sub(r'</p>', ' ¶ ', t)
+    t = html.unescape(re.sub(r'<[^>]+>', ' ', t))
+    t = re.split(r'Примечания', t)[0]
+    parts = re.split(r'@@SEC (\d+[a-e])@@', t)
+    # the first speech starts before the first margin mark: Ἐuthyphro "Что за новость, Сократ! ты прекратил свои | 2."
+    head = parts[0].split('ЛИЦА РАЗГОВАРИВАЮЩИЕ')[-1]
+    head = re.split(r'(?=(?:Эвт|Эхекр|Сокр|Крит)\. )', head, maxsplit=1)
+    lead = head[1] if len(head) > 1 else ''
+    for i in range(1, len(parts), 2):
+        k = parts[i]
+        k = FIX.get(k, k)
+        sec[k] = clean((sec.get(k, '') + ' ' + (lead if i == 1 else '') + ' ' + parts[i + 1]).replace('¶', ' '))
+elif mode == 'lines':
+    t = html.unescape(re.sub(r'<[^>]+>', '\n', s[s.find('Сократ, Критон'):]))
+    t = re.sub(r'\[\s*\d+\s*\]', '', t)                 # note marks
+    t = re.split(r'\n\s*Примечания|Перевод М\. С\. Соловьева\. В кн', t)[0]
+    t = re.sub(r'(^|\n)\s*([b-e])(?=[А-Я])', r'\1\2 ', t)    # "eСократ." → "e Сократ."
+    t = re.sub(r'([.!?»])\s*([b-e])(?=[А-Я])', r'\1\n\2 ', t)
+    page, cur = None, None
+    for ln in t.split('\n'):
+        ln = ln.strip()
+        if not ln: continue
+        m = re.match(r'^(\d{2,3})(?: (\S.*))?$', ln) or re.match(r'^([b-e])(?: (\S.*))?$', ln)
+        if m:
+            if m.group(1).isdigit(): page = m.group(1); cur = page + 'a'
+            elif page: cur = page + m.group(1)
+            ln = m.group(2) or ''
+        if cur and ln: sec[cur] = clean(sec.get(cur, '') + ' ' + ln)
+else:
+    sys.exit('mode: perseus | karpov | lines')
+for k in sec: sec[k] = re.sub(r'\s*Перевод М\. С\. Соловьева\..*$', '', sec[k])
+json.dump(sec, open(out, 'w', encoding='utf8'), ensure_ascii=False, indent=0)
+print(len(sec), 'sections', list(sec)[:3], list(sec)[-2:])

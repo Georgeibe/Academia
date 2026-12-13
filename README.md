@@ -61,6 +61,9 @@ The growing library includes:
 | Author | Work |
 |---|---|
 | Plato | Apology of Socrates |
+| Plato | Euthyphro |
+| Plato | Crito |
+| Plato | Phaedo |
 | Xenophon | Anabasis — Books I–VII |
 | Xenophon | Cyropaedia — Books I–VIII |
 | Xenophon | Memorabilia — Books I–IV |
@@ -140,8 +143,8 @@ The platform provides interactive morphological reference tools, including:
 - Noun declensions.
 - Adjective declensions.
 - Attic declension patterns.
-- Verb conjugation paradigms (2,811 verbs).
-- Full participle declensions: every case, number (including the dual) and gender of 10,622 participle paradigms of 2,775 verbs, with the form in the text highlighted, examples from the site's texts with translations, and variant forms explained.
+- Verb conjugation paradigms (2,942 verbs).
+- Full participle declensions: every case, number (including the dual) and gender of 10,985 participle paradigms of 2,902 verbs, with the form in the text highlighted, examples from the site's texts with translations, and variant forms explained.
 - A Participia tab for each verb: all participles by tense and voice, each opening its declension.
 - Regular and irregular morphological forms.
 - Context-sensitive grammatical analysis.
@@ -318,6 +321,7 @@ Particular acknowledgement is due to:
 - [GLAUx](https://github.com/alekkeersmaekers/glaux), Alek Keersmaekers and KU Leuven — annotated Ancient Greek linguistic corpus.
 - [Vanessa Gorman's Greek Dependency Treebanks](https://github.com/vgorman1/Greek-Dependency-Trees) — manually annotated Greek texts.
 - [Greek Study App](https://github.com/claypotfrog/GNTSP), Jeff Jansen — lexical resources.
+- [Wikisource](https://ru.wikisource.org/) — public-domain Russian translations of Plato: V. N. Karpov (Euthyphro, Phaedo; 1863) and M. S. Solovyov (Crito).
 - Greek Learner Texts Project — transcription of educational Greek texts.
 - The authors and editors of classical Greek dictionaries, grammars, textbooks, translations, and commentaries.
 - Levan Berdzenishvili — permission to include his Georgian translation of Plato's Apology of Socrates.
