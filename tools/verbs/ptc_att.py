@@ -110,6 +110,61 @@ def matches(form, gen):
     return False
 
 
+IMPERSONAL = {'ἔξεστι', 'ἔνεστι', 'δεῖ', 'χρή', 'μέλει', 'μεταμέλει'}
+
+
+def vb_hash(s):  # = vbHash in js/app.js
+    x = 5381
+    for c in s: x = (x * 33 + ord(c)) & 0xffffffff
+    return x % 64
+
+
+def derive(D, A):
+    """participles the verb tables lack (deponents' active aorists and perfects: ἐλθών, γεγονώς; εἶμι and its
+    compounds: ἰών, ἀπιών; perfects middle never generated): the nominative is found from the attested forms
+    (tools/ptc_derive.js: the masculine whose paradigm reproduces them) and stored with the note 'auto'"""
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import ptc_occ
+    occ, toks = ptc_occ.collect()
+    have = {}
+    for p, B in D.items():
+        for lem, V in B.items(): have[lem] = V
+    groups = collections.defaultdict(collections.Counter)
+    site = set(); sitef = set()
+    for lem, k, ci, f, label in toks:
+        f2 = one_accent(norm(f)); groups[(lem, k)][(ci, f2)] += 1; site.add((lem, k)); sitef.add((lem, k, ci, f2))
+    for lem in list(have):
+        for key2, cnt in (A.get(lem) or {}).items():
+            tag, form = key2.split('|')
+            if tag[4] != 'p' or tag[3] not in 'pfar': continue
+            v = 'a' if tag[5] == 'a' else 'p' if tag[5] == 'p' and tag[3] in 'af' else 'm'
+            ci = cell_of(tag)
+            if ci is None: continue
+            groups[(lem, tag[3] + 'p' + v)][(ci, one_accent(norm(form)))] += cnt
+    miss = [(lk, c) for lk, c in groups.items() if lk[1] not in have.get(lk[0], {}) and (lk[0] in have or lk in site)]
+    if not miss: return
+    jobs = [[l, k, [[ci, f, n, (l, k, ci, f) in sitef] for (ci, f), n in c.items()]] for (l, k), c in miss]
+    r = subprocess.run(['node', os.path.join(ROOT, 'tools/ptc_derive.js')], input=json.dumps(jobs, ensure_ascii=False),
+                       capture_output=True, text=True, check=True)
+    for ((lem, k), c), vs in zip(miss, json.loads(r.stdout)):
+        keep = []
+        for i, (m, s_site, t_site, s_all, t_all) in enumerate(vs or []):
+            # accepted when it explains most of what is left: of the site's tokens if there are any, else of the corpus
+            if i == 0:
+                ok = s_site >= max(1, 0.6 * t_site) if t_site else s_all >= max(2, 0.8 * t_all)
+            else:   # a second aorist / perfect (ἑστηκώς and ἑστώς), not a spelling of the first (ξυν-, ἐσ-, ῃ/ει)
+                ok = k in ('apa', 'apm', 'app', 'rpa', 'rpm') and s_all >= 3 and spelling(m) != spelling(keep[0]) \
+                     and not re.sub('^(ξυ|ἐσ)', '', m) in (keep[0][2:], keep[0][3:])
+            if ok: keep.append(m)
+            else: break
+        if not keep: continue
+        if lem not in have:
+            p = os.path.join(ROOT, 'data/verbs', f'{vb_hash(lem)}.json'); D[p][lem] = have[lem] = {}
+        V = have[lem]
+        if lem in IMPERSONAL: V[k] = ',,' + re.sub('ών$', 'όν', keep[0]); V[k + '!'] = 'imp'
+        else: V[k] = '/'.join(keep); V[k + '!'] = '/'.join(['auto'] * len(keep))
+
+
 def main(check=False):
     F = load_fix()
     A = json.load(open(ATT)) if os.path.exists(ATT) else None
@@ -117,19 +172,27 @@ def main(check=False):
         print('no', ATT, '(GLAUx attestation) – cannot rebuild', file=sys.stderr); return 0 if check else 1
     files = sorted(glob.glob(os.path.join(ROOT, 'data/verbs/*.json')), key=lambda p: int(os.path.basename(p)[:-5]))
     D = {p: json.load(open(p, encoding='utf8')) for p in files}
-    jobs, where = [], []
-    for p, B in D.items():
+    for B in D.values():
         for lem, V in B.items():
-            for k in [k for k in V if k.endswith('!')]: del V[k]
+            for k in [k for k in V if k.endswith('!')]:
+                if V[k].split('/')[0] in ('auto', 'imp'): V.pop(k[:-1], None); V.pop(k[:-1] + '~', None)   # derived: derived again below
+                del V[k]
             for (l2, k), (val, notes) in F.items():
                 if l2 != lem: continue
                 if val == '-': V.pop(k, None); continue
                 V[k] = val
                 if notes.strip('/'): V[k + '!'] = notes
+        for lem in [l for l, V in B.items() if not [k for k in V if not k.endswith('~')]]: del B[lem]
+    derive(D, A)
+    jobs, where = [], []
+    for p, B in D.items():
+        for lem, V in B.items():
             for k, val in V.items():
                 if len(k) != 3 or k[1] != 'p': continue
                 hints = [x for kk, s in V.items() if kk[0] == k[0] and len(kk) == 3 for y in re.split('[|,]', s) for x in y.split('/') if x]
                 ms, fs, ns = [x.split('/') for x in (val.split(',') + ['', ''])[:3]]
+                if not any(ms) and ns and ns[0]:   # impersonal: only the neuter (ἐξόν)
+                    ms = [re.sub('όν$', 'ών', ns[0])]
                 for i, m in enumerate(ms):
                     if not m: continue
                     f = fs[i] if i < len(fs) else ''
@@ -183,6 +246,7 @@ def main(check=False):
             for k in [k for k in V if k.endswith('~')]: del V[k]
             for k in [k for k in V if len(k) == 3 and k[1] == 'p']:
                 if (lem, k) in masks: V[k + '~'] = masks[(lem, k)]
+        B = {l: dict(sorted(V.items())) for l, V in B.items()}
         new = json.dumps(B, ensure_ascii=False, separators=(',', ':'))
         old = open(p, encoding='utf8').read()
         if new != old:

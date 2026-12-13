@@ -23,7 +23,8 @@
       const x = t[i]; if (!VOW.includes(x.b)) continue;
       const y = t[i + 1];
       const diph = y && 'ιυ'.includes(y.b) && !y.m.includes(DIA) && !/[̓̔̀́͂ͅ]/.test(x.m) &&
-        (y.b === 'ι' ? 'αεου'.includes(x.b) : 'αεηο'.includes(x.b));
+        (y.b === 'ι' ? 'αεου'.includes(x.b) : 'αεηο'.includes(x.b)) &&
+        !(x.b === 'ο' && y.b === 'υ' && t[i + 2] && t[i + 2].b === 'ι' && !t[i + 2].m.includes(DIA));   // ἀκηκο-υῖα, not ἀκηκου-ῖα
       const j = diph ? i + 1 : i, mk = x.m + (diph ? y.m : '');
       let len = diph || x.m.includes(ISUB) || 'ηω'.includes(x.b) ? true : 'εο'.includes(x.b) ? false : null;
       if (len === null && (mk.includes(MAC) || mk.includes(CIR))) len = true;
@@ -72,7 +73,7 @@
       if (key && key[0] === 'f') return 'eont';                     // contract futures (ἐρῶν, βαλῶν, -ιῶν) are all ε-contracts
       return /αω$|αομαι$/.test(pl) ? 'aont' : 'eont';
     }
-    if (/ως$/.test(p)) return pf ? (/ωσα$/.test(pf) ? 'wt' : /υια$/.test(pf) ? 'ot' : null) : /εστως$/.test(p) ? 'wt' : 'ot';
+    if (/ως$/.test(p)) return pf ? (/ωσα$/.test(pf) ? 'wt' : /υια$/.test(pf) ? 'ot' : null) : /(εστως|βεβως|τεθνεως)$/.test(p) ? 'wt' : 'ot';   // ἑστώς, βεβώς, τεθνεώς
     if (/ας$/.test(p)) return 'ant';
     if (/εις$/.test(p)) return 'ent';
     if (/ους$/.test(p)) return 'ous';
@@ -160,6 +161,6 @@
   // forms as they are written in a text: dative plural in -σι also with movable ν
   const variants = w => /σι$/.test(w) ? [w, w + 'ν'] : [w];
   const show = w => /σι$/.test(w) ? w + '(ν)' : w;
-  const API = { decline, model, variants, show, plain, unacc };
+  const API = { decline, model, variants, show, plain, unacc, MODELS, MEND, toks, nuclei, join };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.PTC = API;
 })(typeof window !== 'undefined' ? window : globalThis);
