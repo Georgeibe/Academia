@@ -11,6 +11,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 ka = json.load(open(os.path.join(here, 'gloss_ka.json'), encoding='utf-8'))
 import sys as _sys; _sys.path.insert(0, here)
 from lemma_entries import EIMI_HOMOGRAPH as _EIMI_HOMOGRAPH
+_NEWKA = json.load(open(os.path.join(here, 'lemma_new.json'), encoding='utf-8'))
 ru = json.load(open(os.path.join(here, 'gloss_ru_fixes.json'), encoding='utf-8'))
 en = json.load(open(os.path.join(here, 'gloss_en_fixes.json'), encoding='utf-8'))
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
@@ -71,6 +72,10 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         g = ka.get(l[0], '')
         if not g and l[0].endswith(' (εἶμι)') and l[0][:-7] not in _EIMI_HOMOGRAPH:
             g = ka.get(l[0][:-7], '')          # πρόειμι (εἶμι): the Georgian of πρόειμι
+        if not g and l[0] in _NEWKA:
+            g = _NEWKA[l[0]][4]                  # new lemma: its Georgian from lemma_new.json
+        if not g and len(l) > 6:
+            g = l[6]
         if len(l) < 7:
             l.append(g)
         else:
