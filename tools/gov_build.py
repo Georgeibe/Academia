@@ -15,4 +15,4 @@ for n,l in enumerate(open('tools/gov.tsv',encoding='utf8'),1):
     if f[6]: row+= [f[6],f[7],f[8]]; nex+=1
     out.setdefault(f[0],[]).append(row)
 json.dump(out,open('data/gov.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
-print(len(out),'verbs',sum(map(len,out.values())),'lines,',nex,'with examples; bad:',bad)
+print(len(out),'lemmas',sum(map(len,out.values())),'lines,',nex,'with examples; bad:',bad)
