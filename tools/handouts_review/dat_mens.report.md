@@ -65,3 +65,12 @@ None of the listed remarks concerns dat_mens.
 - **Card lemmas:** the cards for ὕστερον are inconsistent: ὕστερος in ex. 1 and 15, but ὕστερον in ex. 19. Not changed.
 - **Ex. 10 (Phd. 96d):** GLAUx takes σμικρῷ as a neuter measure with μείζων. The handout, and its tr, take it with παραστάς, "beside a short man". The handout's reading is the usual one, because otherwise two measures (σμικρῷ and τῇ κεφαλῇ) would stand side by side, so I kept it.
 - **r column:** ὦ (interjection) has r = conj by site convention. Not changed.
+
+## 6) Open points settled (13 Dec 2026)
+- No lexicon entry for νυνδή — KEPT: already covered by tools/handouts_gloss_overrides.json ("just now, a moment ago; (with pres.) now"); card ex. 14 shows this gloss.
+- ὕστερος glossed "last" — KEPT: already fixed in data/lexicon.json ("later, latter, next; ὕστερον … later").
+- ὑπηρεσία only "service" — KEPT: already fixed ("service; ship's crew, rowers"), sufficient for ex. 16.
+- κρατίστην under κρατύς — KEPT: lexicon convention; κρατύς gloss lists κράτιστος "strongest, best".
+- ὕστερον card lemmas inconsistent — FIXED: dat_mens.fix.tsv ex. 19 ὕστερον → lemma ὕστερος, "adverb (comparative)", as in ex. 1 and 15 (the ὕστερος entry covers adverbial ὕστερον).
+- Ex. 10 σμικρῷ with παραστάς vs GLAUx measure reading — KEPT: the measure reading would give two datives of measure side by side (σμικρῷ, τῇ κεφαλῇ); the handout's reading is the usual one.
+- ὦ r = conj — KEPT: site convention in the role rules (interjection ὦ = conj).

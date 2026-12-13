@@ -65,3 +65,14 @@ None of the listed remarks concerns gen_mat.
   - Adverbs carded under other lemmas get wrong glosses: εἰκότως under ἔοικα "I am like, resemble"; ἀξίως under ἄξιος "worthy".
   - ἑτοῖμος: the lemma has the epic/Ionic accent. Attic and the text have ἕτοιμος. This is minor.
 - **ex 7 ὑόν (= υἱόν).** The card lemma υἱός is correct.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 20 characteristic vs quality — KEPT: both readings already stated in parts.
+- Ex. 13 πέντε σταδίων attr — KEPT: predicative complement of the object, no separate role code; attr is the closest.
+- Ex. 9 φοίνικος / ex. 10 λίθων adv vs pnom — KEPT: complement of the participle of making; adv is defensible and consistent within the handout.
+- ἄγαλμα en lacks "statue" — KEPT: already fixed ("statue (esp. of a god); glory, delight, ornament").
+- σταθμός lacks "weight" — KEPT: already fixed ("…; weight" in en/ru/ka).
+- ἆρα en "expecting a negative response" — KEPT: already fixed (neutral; ἆρ’ οὐ / ἆρα μή explained).
+- εἰκότως under ἔοικα, ἀξίως under ἄξιος — FIXED: gen_mat.fix.tsv ex. 6 εἰκότως → lemma εἰκότως (existing entry "reasonably, naturally"); ex. 20 ἀξίως → lemma ἀξίως, with new entry proposed in gen_mat.gloss.tsv (LSJ, Weisman s.v. ἄξιος).
+- ἑτοῖμος Ionic/epic accent as key — KEPT: Attic ἕτοιμος is correct (Weisman: "эп. ион. ἑτοῖμος"), but the key drives the gloss in 4 cards across handouts; renaming the lexicon key is a site-wide data change, recommended to the coordinator.
+- Ex. 7 ὑόν (= υἱόν) lemma υἱός — KEPT: correct.

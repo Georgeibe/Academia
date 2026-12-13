@@ -62,3 +62,9 @@ Glosses to note (the lexicon was not edited):
 - Ex 10 κατεαγότα is a perfect active with intransitive meaning, under the label "part affected (passive)". This is acceptable because the type is described as "passive / intransitive" in the intro.
 - Ex 20 ἐλάσσονες: lemma ἐλαχύς (the formal positive), while `parts` says "comparative of ὀλίγος". Both are standard descriptions; I left it.
 - Ex 19: Smyth § 1602 cites Lys. 10.29 for νεανίαι τὰς ὄψεις, which is a different phrase in the same section as our sentence. The citation is not wrong; I note it as a possible future example of the accusative with a noun.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 8–10 respect acc. vs retained acc. — KEPT: intro already gives both views (Smyth § 1601 a N., KG, CGCG vs Goodwin § 197 N. 2, Smyth § 1748 b); neutral label.
+- Ex. 10 κατεαγότα (pf. act. intransitive) under "part affected (passive)" — FIXED: rel of ex. 8–10 aligned with the intro table label "part affected (passive / intransitive)" / «затронутая часть (при страд. / непереходном)» / „დაზარალებული ნაწილი (ვნებითთან / გარდაუვალთან)“.
+- Ex. 20 ἐλάσσονες lemma ἐλαχύς vs parts "comparative of ὀλίγος" — KEPT: ἐλαχύς is the site lexicon's key for ἐλάττων/ἐλάχιστος (gloss "smaller, less" is right); the parts description is standard.
+- Ex. 19 Smyth § 1602 cites a different phrase of Lys. 10.29 — KEPT: the citation is correct as it stands; no change needed (possible future example only).

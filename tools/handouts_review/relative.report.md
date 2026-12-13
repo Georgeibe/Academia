@@ -51,3 +51,9 @@ All 20 Greek quotations were checked against GLAUx (find script by sentence). Al
 - **Reflexive pronouns** (ἑαυτοῦ, ex 13 and 17) are parsed "personal pronoun". parses_allowed.txt has no "reflexive pronoun" category, so they were left as they are.
 - **Ex 8, τῶν ἐμῶν:** taken as neuter ("nothing of mine", the usual reading). Masculine ("none of my people") is grammatically possible but unlikely in context.
 - **Ex 6, Anab. 1.3.15:** the "(let him say)" supplement in tr is one interpretation of the elliptic ὡς δέ after μηδεὶς … λεγέτω. Left as is.
+
+## 6) Open points settled (13 Dec 2026)
+- Site-wide οὐδέ/μηδέ lemma δέ — KEPT: fixed in this handout; none of the 16 handouts in this batch has such a card; others are outside this task.
+- Reflexive pronouns parsed "personal pronoun" — KEPT: parses_allowed.txt has no reflexive category; the parse is not wrong, only less specific.
+- Ex. 8 τῶν ἐμῶν neuter — FIXED: neuter kept; new part "τῶν ἐμῶν" names the masculine reading as possible but less fitting (en/ru/ka).
+- Ex. 6 "(let him say)" supplement — FIXED: supplement kept (it is the standard way to supply a positive verb from μηδεὶς … λεγέτω, checked in GLAUx Anab. 1.3.15); new part "ὡς δὲ" explains the ellipsis and the alternative "be assured that" (en/ru/ka).

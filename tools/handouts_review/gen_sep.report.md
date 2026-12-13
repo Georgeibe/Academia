@@ -47,3 +47,12 @@ Glosses to note (lexicon not edited):
 - Ex 18 `parts` "ὀλίγου δεῖν" has the phrase role iobj (the role of ὀλίγου). As a whole the idiom works adverbially ("almost").
 - Ex 14 and 18 cards: ὁ in ὁ μέν is parsed "definite article". Morphologically that is correct; its pronoun use is shown by the role subj. Not changed.
 - διαφέρω (ex 17) is classed here under separation (Goodwin § 174, "distinguished"). Smyth § 1401 and Штеле § 83c treat it with comparison/distinction. The intro now says this.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 14 ὑμᾶς (ποιεῖ ὑμᾶς … δοκεῖν): obj vs isubj — KEPT: both are sound. obj follows GLAUx (OBJ of ποιεῖ, infinitive as complement). The word lies outside the highlighted construction (τροφῆς δεῖται / δέομαι), and the example already has the maximum of 4 parts, so a note would only crowd the genitive analysis.
+- Ex. 3 αὐτῶν: with ἀκροᾶσθε or with τῆς ὀργῆς — FIXED (analysis): the usual reading (object of ἀκροᾶσθε) is kept, and the αὐτῶν part (en/ru/ka) now names the alternative, "your anger at them" (objective gen. with τῆς ὀργῆς).
+- Ex. 18 δοκοῦντες φαυλότεροι: attr vs circumstantial/concessive — FIXED (analysis): attr is kept (GLAUx ATR, and the translation "others thought inferior"). A 4th part "δοκοῦντες φαυλότεροι" (en/ru/ka) gives the concessive alternative, "though reputed inferior".
+- Ex. 19 γενομένας without article: attr vs circumstantial — FIXED (analysis): attr is kept (Smyth § 2049, checked: attributive participle "with or without the article"; GLAUx ATR). The γενομένας part (en/ru/ka) now cites § 2049 and gives the circumstantial reading.
+- Ex. 18 part "ὀλίγου δεῖν" role iobj while the idiom works adverbially — FIXED: the part role is now adv (the role of the phrase in the sentence, "almost" with ἐνδεεῖς), and the text adds that. The word-level r is unchanged: ὀλίγου iobj (genitive of want with δεῖν), δεῖν ipred.
+- Ex. 14 and 18 ὁ in ὁ μέν parsed "definite article" — KEPT: morphologically correct (the site has no separate parse for the demonstrative article), and the pronoun use is shown by r = subj.
+- διαφέρω (ex. 17), separation vs distinction/comparison — KEPT: re-checked; the intro already states the different classifications (Smyth § 1401, Goodwin § 174, Штеле § 83c).

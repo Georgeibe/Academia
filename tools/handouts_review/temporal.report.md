@@ -39,3 +39,12 @@ None of the listed remarks concern temporal.
   - κατατείνω: "stretch out"; the intransitive ‘exert oneself, insist’ is missing.
   - ἔγκειμαι: "lie in"; ‘press hard upon’ is missing.
   - ὡς, ὅτε, ὁπότε: the ‘when’ / ‘since’ senses are incomplete.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 13 κατέτεινεν imperfect or aorist (identical forms) — KEPT: card aorist as in GLAUx; the part already explains that both fit before an 'until'-clause.
+- Lexicon ἐπεί lacks temporal 'when, after' — KEPT: gloss now "when, after; since, because" (ru «когда; поскольку», ka «როცა; რადგან»).
+- Lexicon πρίν lacks 'until' — FIXED: gloss proposal in temporal.gloss.tsv (LSJ "Adv. and Conj., before, until"); ex. 17–20 use it.
+- Lexicon πυνθάνομαι lacks 'learn, hear' — KEPT: gloss now "I learn (by inquiry), hear of; ask, inquire" in en/ru/ka.
+- Lexicon κατατείνω lacks intr. 'exert oneself, insist' — FIXED: gloss proposal (LSJ intr. 'strive earnestly', ἰσχυρῶς κ. X. An. 2.5.30 = ex. 13; Weisman 3) настаивать).
+- Lexicon ἔγκειμαι lacks 'press hard upon' — FIXED: gloss proposal (LSJ 'press hard', of troops; Weisman 'теснить, преследовать'); ex. 11 ἐνέκειντο.
+- Lexicon ὡς, ὅτε, ὁπότε 'when'/'since' senses incomplete — KEPT: ὡς now has "when, after; since"; ὅτε "when; (causal) since"; ὁπότε "when, whenever; (causal) since, because" (en/ru/ka).

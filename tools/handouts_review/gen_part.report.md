@@ -49,3 +49,16 @@ None of the remarks in the brief concern gen_part.
   - Adverbs are carded under their adjectives with adjectival glosses: ἑκουσίως → ἑκούσιος "voluntary". ἀκουσίως has no form entry.
   - Ὀρόντης is used as the lemma key while the headword is Ὀρόντας (Xenophon's form).
   - κρατύς has the headword "κρείττων, ον".
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 16 Lys. 1.7 vs GLAUx 1.6 — KEPT: checked against Bauschatz's translation of Carey's OCT (sites.arizona.edu/jbausch1/?p=200), where § 7 begins "In that initial period, then, Athenians, she was the best of women" = ἐν μὲν οὖν τῷ πρώτῳ χρόνῳ … πασῶν ἦν βελτίστη. The standard numbering is 1.7; GLAUx's division is off by one here.
+- Genitive with verbs of touching/hitting and of place/time kept apart from the "partitive proper" — KEPT: a sound teaching choice, and the intro and rel lines already say that grammars group these differently.
+- Ex. 7 αὐτῶν with ἐθαύμασα or partitive with τῶν πολλῶν — FIXED: Smyth § 1388 cites this very passage (αὐτῶν ἓν ἐθαύμασα 'I was astonished at one thing in them') as a genitive of the person that seems to depend on the verb but is really governed by the accusative ἓν; GLAUx too attaches αὐτῶν to ἓν. The part (en/ru/ka) now gives this and the plain 'genitive with θαυμάζω' reading, and says that the partitive here is τῶν πολλῶν. It no longer flatly says "not partitive" without explanation. r unchanged.
+- Ex. 12 ξεῖνος carded as adjective (ξένος) — KEPT: the ξένος entry is an adjective with "ὁ ξένος - foreigner; guest-friend", the same treatment as substantival φίλος/ἐχθρός.
+- Ex. 12 τοῦ (pronominal article), ex. 19 αὐτῆς ('the same') as "personal pronoun" — KEPT: parses_allowed.txt has no better strings; the parts explain both.
+- Ex. 9 περιιών lemma περιέρχομαι — KEPT: the current card already has lemma "περίειμι (εἶμι)", consistent with the part.
+- Lexicon: οὔτε falling back to τε — KEPT: the ex. 2 cards now have lemma οὔτε ("and not; οὔτε … οὔτε - neither … nor").
+- Lexicon: πρωτοσ → πρότερος — KEPT: ex. 15/16 cards have lemma πρῶτος.
+- Lexicon: ἑκουσίως/ἀκουσίως under adjectives with adjective glosses — KEPT: both entries (ἑκούσιος, ἀκούσιος) now carry the adverb line ("ἑκουσίως - voluntarily, willingly"; "ἀκουσίως - involuntarily…"), shown on the ex. 11 cards.
+- Lexicon: Ὀρόντης key vs headword Ὀρόντας — KEPT: the displayed headword and gloss "Orontas…" are right; the key is only the normalized lemma.
+- Lexicon: κρατύς headword "κρείττων, ον" — KEPT: headword now displays "κρατύς (κρείττων, κράτιστος)" (overrides file).

@@ -68,3 +68,9 @@ None of the listed remarks concerns acc_inf.
 - **Intro 2 example:** ἐνόμιζον αὐτὸν γράψαι is a made-up grammar illustration, not a quotation. It is grammatical and was kept, but it is the only unattested Greek left in the intro apart from Goodwin's βούλεται τοὺς πολίτας πολεμικοὺς εἶναι.
 - **Smyth § 2737 a** prints the Isocrates passage with a doubled "εἶναι". GLAUx and Perseus both have the single εἶναι, as in our ex. 10. Our text was not changed.
 - **Lexicon:** I noticed no wrong glosses for this handout's words. συγγίγνομαι is glossed only "associate with", without the sexual sense that ex. 2 needs, but the part explains it.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 5 Dem. 7 (Hegesippus), "[Dem.]" — KEPT: the ref already reads "[Dem.] 7.26", the same convention as [Isoc.] 1, [Lys.] 6/20, [Dem.] 50/60 elsewhere in the handouts; nothing left to decide.
+- Intro 2, made-up ἐνόμιζον αὐτὸν γράψαι — FIXED: replaced (en/ru/ka) by the attested Lys. 26.14 ὑμᾶς ᾤοντο ὀργισθέντας Λεωδάμαντα ἀποδοκιμάσαι 'they thought that you, in anger, had rejected Leodamas' (GLAUx-checked; aorist inf. = earlier than the main verb), so the point is illustrated by a real sentence.
+- Smyth § 2737 a prints a doubled εἶναι in [Isoc.] 1.42 — KEPT: GLAUx and Perseus have one εἶναι; ex. 10 follows the transmitted text, and the Smyth citation is only for the μή rule, which does not depend on the doubling.
+- Lexicon συγγίγνομαι lacking the sexual sense — KEPT: data/lexicon.json already has "have sexual intercourse with" (en/ru/ka); the ex. 2 card shows it. No other wrong glosses.

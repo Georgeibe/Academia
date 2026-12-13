@@ -87,3 +87,13 @@ None of section C concerns this handout.
   - φεύγω en "flee, escape, shun": lacks "be a defendant" (ru/ka have it).
   - ἀποδίδωμι ru "отдавать, возвращать; уплачивать": lacks "(ср.) продавать" (en/ka have it).
   - The key Δαφναγόρης has headword Δαφναγόρας (Ionic key; harmless).
+
+## 6) Open points settled (13 Dec 2026)
+- Role convention: ἄξιος + gen. iobj, price gen. adv, ex. 17 θανάτου iobj vs ex. 14–16 adv — KEPT: matches the role rules (ἄξιός τινος = iobj; gen. of price = adv); ex. 17 ὑπάγειν θανάτου sits between penalty and charge and its part states both (Goodwin's genitive of price, compared with the charge), so iobj like the charge genitives of ex. 18–20 is defensible.
+- Ex. 6 two readings — KEPT: the analysis already gives both.
+- Ex. 1 lemma πρίαμαι vs "aor. of ὠνέομαι" — KEPT: both standard (LSJ *πρίαμαι supplies the aorist of ὠνέομαι).
+- ὑπάγω lacks legal sense — KEPT: already fixed ("bring to trial, impeach").
+- κρίνω lacks "bring to trial; (pass.) be tried" — FIXED: proposal in gen_pretii.gloss.tsv (LSJ "bring to trial", "accuse"; Weisman 2b).
+- φεύγω en lacks "be a defendant" — FIXED: proposal in gen_pretii.gloss.tsv (LSJ "to be accused or prosecuted at law").
+- ἀποδίδωμι ru lacks "(ср.) продавать" — FIXED: proposal in gen_pretii.gloss.tsv (LSJ Med. "sell"; Weisman).
+- Key Δαφναγόρης with headword Δαφναγόρας — KEPT: harmless (Ionic key, correct display).

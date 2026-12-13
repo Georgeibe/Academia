@@ -49,3 +49,9 @@ None were addressed to this handout.
 - **Ex 12, ex 13:** reflexive αὑτοῦ is parsed "personal pronoun" because parses_allowed.txt has no reflexive category.
 - **Site-wide:** οὐδέ/μηδέ have lemma δέ in many cards (see the relative report).
 - **Ex 9, ὀργίζεσθε:** indicative or imperative. Both are recorded in the part.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 15 card lemma ἀσύνετος for ἀξυνετώτατοι — KEPT: ἀσύνετος is the site lexicon's headword and key ("foolish, witless"), and the Attic spelling of LSJ's ἀξύνετος; the card lemma must match the key.
+- Ex. 12/13 reflexive αὑτοῦ parsed "personal pronoun" — KEPT: the current card (ex. 13, the only αὑτοῦ in the handout) already reads "reflexive pronoun: genitive singular masculine", lemma ἑαυτοῦ. Note for the owner of parses_allowed.txt: that list has no "reflexive pronoun" strings, though cards use them.
+- Site-wide οὐδέ/μηδέ with lemma δέ — KEPT: this handout's cards now have lemmas οὐδέ (ex. 2, 5) and μηδέ (ex. 9).
+- Ex. 9 ὀργίζεσθε indicative or imperative — FIXED (voice): parse → "verb: present middle/passive indicative, 2nd person plural" (passive-form ὀργίζομαι, as in nom_inf ex. 20) (rel_attr.fix.tsv). (the current reading stays: KEPT indicative on the card (the part records both readings))

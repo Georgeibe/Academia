@@ -32,3 +32,10 @@ Gloss problems (lexicon not edited): διερωτάω "I find by inquiry" should
 - Ex. 19/20, the ὑπό + gen. agent is marked iobj, in line with the handout's treating of the agent as iobj. Under the general rule for prepositional phrases it would be adv.
 - Ex. 18, τούτοις with an aorist participle: I keep the agent reading (Smyth § 1490). The note already mentions a possible nuance of interest.
 - Ex. 17, ὁ πιθανώτατος: marked attr (appositive with the article). It could also be taken more predicatively: 'this one, as the most credible, has been told by me'.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 20 τοῦτο object of πράττειν or subject of προστέτακται — FIXED: current reading kept; the πράττειν part now names the alternative (τοῦτο as subject: 'this has been enjoined on me … to do') in en/ru/ka.
+- Ex. 4 ἅπαντα τὸν βίον isubj vs obj of ᾔδειν — KEPT: noun of a supplementary-participle construction after οἶδα = isubj under the role rules; the analysis (participle agreeing with τὸν βίον) is the same either way.
+- Ex. 19/20 ὑπό + gen. agent coded iobj — KEPT: consistent site-wide (all 6 agent phrases with ὑπό in the handouts are iobj), parallel to the dative of agent.
+- Ex. 18 τούτοις agent with aorist participle — KEPT: Smyth § 1490; the note already mentions the nuance of interest.
+- Ex. 17 ὁ πιθανώτατος attr vs predicative — FIXED: attr kept; the part now says it can be felt as predicative ('told by me as the most credible'), which is what the tr renders (en/ru/ka).

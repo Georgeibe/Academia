@@ -55,3 +55,9 @@ The 9 earlier lines were kept, so the file now has 11 lines.
 - **Ex. 11**: Μηθύμνης (after πλήν) is attr and ἀπ’ Ἀθηναίων is iobj, which differs from the usual "PP noun = adv" convention. Both are defensible and were left.
 - **Card glosses (not editable via fix.tsv)**: ex. 11 ἀπέστη shows the transitive gloss of ἀφίστημι, though the lemma and parse (intransitive root aorist) are correct.
 - A shared scratch folder (/tmp/rv/me2) is also used by another agent. Once during this session ad_sensum.json was found reverted to its original state. The edits were re-applied, and my backup copies were removed from that folder. The final file was verified.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 15 θησαυροποιὸς ἀνήρ: part role attr vs r ἀνήρ subj — FIXED: the phrase is an apposition to τις (resumed by οὗτος), and ROLES2 classes apposition as attr; r[13] ἀνήρ subj → attr so r and the part agree, and the part (en/ru/ka) now says "in apposition to τις".
+- Ex. 11 Μηθύμνης attr, ἀπ’ Ἀθηναίων iobj — KEPT: both follow the role scheme (ROLES2): πλὴν Μηθύμνης limits the noun Λέσβος (adnominal → attr), and ἀπό + gen. is the required complement of ἀφίσταμαι "revolt from" (like ἀπέχεσθαι ἀπό τινος → iobj).
+- Ex. 11 ἀπέστη card gloss transitive — KEPT: lexicon.json ἀφίστημι already has "(intrans.) I stand aloof, revolt (from), depart" (en) and «(непер.) отпадать» / "(გარდაუვ.) განდგომა"; the card's first line is only the first sense; lemma/parse correct, nothing to change.
+- Shared scratch folder / file once reverted — KEPT: re-checked /tmp/hw/out/ad_sensum.json: the earlier edits (ex. 4 lit, part roles of ex. 2, 7, 13, 18, intro Thuc. 1.58.1 counter-example, Smyth § 926) are all present; JSON valid, len(r) correct for all 20.

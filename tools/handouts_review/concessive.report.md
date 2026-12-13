@@ -51,3 +51,12 @@ None of the remarks in the brief concern concessive.
   - **κἄν** has an empty entry.
   - **ἔπος**: the en gloss "a word, so to speak" mixes the gloss with the idiom ὡς ἔπος εἰπεῖν.
   - **οἰκίσκος**: ru «клетка; домик» / ka "გალია; სახლაკი" put "cage" first; in Dem. 18.97 the sense is "small room".
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 16 αὐτοῦ (τοῦ πολέμου) intensive, card "personal pronoun" — KEPT: the site parses every form of αὐτός as "personal pronoun" (no intensive parse in parses_allowed.txt; same in all handouts); the intensive use is shown by role attr in r and by "the war itself" in lit/tr (en/ru/ka).
+- Ex. 6 (Thuc. 3.47.4) μόνον adverb vs predicative adjective with ὅ — KEPT: GLAUx tags μόνον as adverb (d, ADV of ἐστι); "what alone is still allied" fits both readings and the word lies outside the concessive construction.
+- Lexicon καθείργνυμι / κατείργω missing — FIXED: proposed an entry for καθείργνυμι (card lemma of ex. 9 καθείρξας) in concessive.gloss.tsv, from LSJ (which cites this very passage, D. 18.97).
+- Lexicon τηλικοῦτος en lacks "of such an age" — KEPT: already fixed in lexicon.json: "so great; (of persons) of such an age, so old (or so young)".
+- Lexicon κἄν empty — FIXED: proposed a full en/ru/ka entry in concessive.gloss.tsv (LSJ s.v. κἄν; Вейсман).
+- Lexicon ἔπος en mixes gloss with ὡς ἔπος εἰπεῖν — KEPT: already fixed: "word; (pl.) epic verses, poetry" with the idiom on a separate line in en/ru/ka.
+- Lexicon οἰκίσκος ru/ka put "cage" first — KEPT: already fixed: ru «комнатка, каморка; клетка», ka "პატარა ოთახი; გალია".

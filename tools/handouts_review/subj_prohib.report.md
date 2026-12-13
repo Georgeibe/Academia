@@ -33,3 +33,7 @@ None of the remarks in the brief concerns subj_prohib.
 ## 5) Unresolved / disputed
 - Pl. Apol. 20e μὴ θορυβήσητε is labelled "warning in advance". This agrees with CGCG 38.30, which reads it as a simple instruction before the outrageous claim. Smyth § 1841 b allows the anticipatory-interruption reading as well. The label was kept.
 - Lexicon: ὅτι has only conjunction senses. The adverbial use with superlatives (ὅτι μάλιστα, ὅτι τάχιστα) is missing.
+
+## 6) Open points settled (13 Dec 2026)
+- Apol. 20e μὴ θορυβήσητε "warning in advance" — FIXED: label kept (CGCG 38.30); the θορυβήσητε part now names Smyth § 1841 b's anticipatory-check reading and contrasts the later present μὴ θορυβεῖτε (21a, 30c, checked in GLAUx).
+- ὅτι lacks the use with superlatives — KEPT: already fixed in data/lexicon.json ("(with superl.) as … as possible (ὅτι μάλιστα …)").

@@ -40,3 +40,9 @@ Resumed review. The handout already contained earlier corrections (for example t
 - Ex. 12 (Isoc. 18.22): explaining τοὺς οὐδὲν ἠδικηκότας by "definite persons (in fact the speaker)" is an interpretation. It is consistent with Smyth 2052 and CGCG 56.16, but οὐ could also be read as stating a fact. Not changed.
 - Ex. 14 τοιαῦτα (r = obj) could also be tagged attr to πολλά; left as it is.
 - Ex. 7 (Dem. 10.60): the authenticity of the Fourth Philippic is disputed. The example is still valid Attic prose. Not mentioned in the handout.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 2 three translations of ἑαυτὸν κατοικίζειν — KEPT: already handled (literal in tr, others named in parts).
+- Ex. 12 οὐ with "definite persons" — FIXED: explanation kept (Smyth 2052, CGCG 56.16); the οὐδὲν part now adds the simpler reading (οὐ states a fact, μή would make the group hypothetical) in en/ru/ka.
+- Ex. 14 τοιαῦτα obj vs attr to πολλά — KEPT: both sound (apposition 'many things, such things' vs 'many such things'); current coding kept.
+- Ex. 7 Dem. 10.60, authenticity of the Fourth Philippic disputed — OWNER: cite as "Dem. 10.60" (current) or mark as "[Dem.] 10.60" / add a note on the dispute?

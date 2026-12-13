@@ -26,3 +26,7 @@ All 20 Greek quotations were checked against GLAUx (gx.py), including accents, b
 ## 5) Unresolved or disputed
 - Ex. 18 (Dem. 18.25) ταῦτα ποιεῖν: I took it as depending on ἠθέλησαν (the usual reading, and the one the tr follows). The other syntax, γράψαντος ἐμοῦ [ταῦτα ποιεῖν] ("when I had moved that they do this"), is possible, but the genitive absolute and the translation stay essentially the same, so I left it unchanged.
 - Cards: ἀηδῶς (ex. 3) and κακῶς (ex. 12) have the adjective as lemma. This is a site convention, so I left it.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 18 (Dem. 18.25) ταῦτα ποιεῖν with ἠθέλησαν or with γράψαντος — FIXED (alternative now stated): new part for ταῦτα ποιεῖν (en/ru/ka) names the alternative 'when I had moved that they do this' and notes that the genitive absolute is the same either way. (the current reading stays: KEPT (with ἠθέλησαν, the usual reading; tr and r unchanged))
+- Ex. 3 ἀηδῶς / ex. 12 κακῶς carded under the adjective — FIXED (gloss gap): gen_abs.gloss.tsv proposes adding the adverb line to ἀηδής and κακός (LSJ, Weisman), so the card no longer shows only 'unpleasant' / 'bad'. (the current reading stays: KEPT the lemma (site convention: the form index sends these adverbs to the adjective, as with ἑκουσίως → ἑκούσιος))

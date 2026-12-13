@@ -50,3 +50,9 @@ None of the listed remarks concern causal.
   - ὁμολογέω includes "praise", which is doubtful.
   - ὑπομένω lacks ‘wait for, await’.
   - ἐπεί, ὅτε, ὁπότε lack the causal or temporal sense respectively (see the temporal report).
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 16 περὶ αὐτῶν neuter vs masculine — FIXED: kept neuter (it picks up περὶ τῶν τοιούτων of the preceding sentence, checked in GLAUx Euthphr. 6b) and added a part for περὶ αὐτῶν naming the masculine "about the gods" reading (en/ru/ka).
+- Lexicon ὁμολογέω "praise" — FIXED: gloss proposal in causal.gloss.tsv without "praise" (not in LSJ s.v.).
+- Lexicon ὑπομένω lacks "await" — FIXED: gloss proposal in causal.gloss.tsv (LSJ "abide or await another", Weisman 2) поджидать).
+- Lexicon ἐπεί, ὅτε, ὁπότε lack causal/temporal sense — KEPT: already fixed in data/lexicon.json (ἐπεί "when, after; since, because"; ὅτε "(causal) since"; ὁπότε "(causal) since, because").

@@ -36,3 +36,9 @@ All 20 Greek quotations were checked against GLAUx (gx.py). All are verbatim (ac
 - Ex. 9: εἰ μή τι μέλλει μέγα ἀγαθὸν ἔσεσθαι could also be read with the confiscation as an implied subject ("unless it is going to be some great good"). I followed the more common reading, with "some great good" as the subject.
 - Ex. 11 μὴ δῆτ’: the first μή can also be read as an exclamatory "no!" before the wish μηδεὶς … ἐπινεύσειεν. The part's label "negative of the wish" was left as is.
 - ἑαυτοῦ (ex. 17) and ἀλλήλων (gen_abs ex. 15) are labelled "personal pronoun" on the cards, because parses_allowed.txt has no reflexive or reciprocal category.
+
+## 6) Open points settled (13 Dec 2026)
+- Origin of εἰ-wishes (Goodwin vs KG) and the label of ὤφελον (aorist vs imperfect) — KEPT: re-checked. The intro states both views (Goodwin § 251, 1 N. 3 vs KG I § 395 Anm. 2; aorist per Goodwin/Smyth/Yanzina vs "imperfect form" CGCG 38.40) and marks neither as wrong.
+- Ex. 9 (Lys. 19.38) εἰ μή τι μέλλει μέγα ἀγαθὸν ἔσεσθαι: subject reading vs implied subject — FIXED (analysis): the usual reading (τι … μέγα ἀγαθόν subject; translation unchanged) is kept, and a 4th part "τι … μέγα ἀγαθὸν" (en/ru/ka) gives the alternative: predicate, with the confiscation as the understood subject.
+- Ex. 11 (Dem. 18.324) μὴ δῆτ’: negative of the wish vs exclamatory "no!" — FIXED (analysis): the label "negative of the wish" is kept, and the μή part (en/ru/ka) now gives the alternative: a separate exclamation "No, indeed!" before μηδεὶς … ἐπινεύσειεν.
+- ἑαυτοῦ (ex. 17) and ἀλλήλων labelled "personal pronoun" — KEPT: parses_allowed.txt has no reflexive or reciprocal category, and "personal pronoun" is the nearest allowed parse (case/number on the card are right). The lexicon entry names the word itself.

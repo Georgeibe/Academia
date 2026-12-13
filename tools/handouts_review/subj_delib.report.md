@@ -67,3 +67,11 @@ The 11 earlier lines were kept, so the file now has 12 lines.
   - ἀπίοιεν (ex. 18) has lemma ἀπέρχομαι. The site maps εἶμι forms to ἔρχομαι/ἀπέρχομαι, while the part says ἄπειμι. Both are defensible.
   - κράτιστον (ex. 19) has lemma κρατύς, used consistently across the site. One could argue for ἀγαθός or κράτιστος.
 - **Card glosses (not editable via fix.tsv)**: ex. 20 δήσειν (lemma δέω "bind" is correct) shows the gloss of the homonym δεῖ "it is necessary".
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 2 τί πάθωμεν: deliberative vs futural — KEPT: the example has already been replaced by an undisputed deliberative (Isoc. 6.77 τίνα … οἰηθῶμεν), and τί πάθω is discussed only in the intro, with both views (Smyth § 1811, KG I § 394 Anm. 3 vs Goodwin MT § 290). Nothing is left to decide.
+- Ex. 14 ὅπως after βουλεύομαι: indirect question vs object clause of effort — KEPT: re-checked; the ὅπως part already gives both readings (Goodwin GG § 244, MT § 677).
+- Ex. 3 ἄλλο τι: card acc. (GLAUx) vs Smyth's nominative paraphrase — FIXED (analysis): the card is kept (acc., GLAUx OBJ), and the "ἄλλο τι ἢ" part (en/ru/ka) now gives both construals (nom. with ἐστί understood, or acc. object of an understood verb) and notes that the sense is the same.
+- Lemma convention ἀπίοιεν (ἀπέρχομαι vs ἄπειμι) — KEPT: the card now reads "ἄπειμι (εἶμι)", so card and part agree. The site convention for εἶμι compounds is uniform.
+- Lemma κράτιστον under κρατύς — KEPT: used consistently across the site. The lexicon entry κρατύς carries "superl. κράτιστος – strongest, best", which the card shows.
+- Ex. 20 δήσειν shows the gloss of δεῖ — FIXED: card lemma δέω → δέω² ("bind, tie", a separate entry in lexicon.json, already used for δήσετε in acc_ext); subj_delib.fix.tsv, parse unchanged.

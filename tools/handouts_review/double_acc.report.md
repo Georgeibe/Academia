@@ -42,3 +42,8 @@ None of the remarks apply to this handout.
 - Kühner–Gerth § 411: page numbers are certain only for the whole section (318–328, from the running heads). Sub-items are cited by number, not by page.
 - Штеле: § numbers only, because the scan's page numbers are unclear.
 - Ex. 14 (Dem. 20.83), lit.ru «отнимем ли мы это — его сына? (= у его сына)» is clumsy but explained in the text, so I left it.
+
+## 6) Open points settled (13 Dec 2026)
+- Kühner–Gerth § 411: pages certain only for the whole section — KEPT: the handout cites "§ 411, pp. 318–328" with sub-items by number only (1, 6, 7, Anm. 7), which is accurate and makes no claim about sub-item pages.
+- Штеле cited by § only — KEPT: "§ 74 a, e, g" is a complete reference. No uncertain scan page number is added.
+- Ex. 14 (Dem. 20.83) lit.ru «отнимем ли мы это — его сына? (= у его сына)» clumsy — FIXED: now «отнимем ли мы это (вин.) — его сына (вин.)?» (по-русски: «у его сына»). Both accusatives are marked, and the Russian idiom is given separately. en/ka unchanged (ka შვილს already reads naturally).

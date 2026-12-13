@@ -48,3 +48,10 @@ None of the listed remarks concerns gen_abund.
 
 ## Note by the coordinator
 Ex 9 (Isoc. 17.4): both GLAUx and the Perseus TEI text (tlg0010.tlg005.perseus-grc2) read "γεμίσας οὖς ὁ πατήρ", evidently a misprint for οὖν, but no printed edition was available to confirm the reading, so the word stays cut ("…") as before instead of being restored by conjecture.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 9 οὖν restoration (Isoc. 17.4) — KEPT: moot; the Isocrates example is no longer in the handout (ex. 9 is now Thuc. 7.53.4), so no conjecture is printed.
+- Ex. 16 ὀλίγου δεῖν part role iobj — KEPT: role is ὀλίγου's (gen. with δεῖν), δεῖν ipred; the part already says the phrase as a whole means 'almost'.
+- Ex. 2 ὅπερ … δεινότατον, οἶμαι governing vs parenthetical — FIXED: roles kept; new part "ὅπερ οἶμαι δεινότατον" names the parenthetical reading (then ὅπερ subj, δεινότατον pnom) in en/ru/ka.
+- Ex. 11 ἀλλήλων card feminine, should be masculine — OWNER: parses_allowed.txt has no "reciprocal pronoun" string, though 14 other cards use "reciprocal pronoun: genitive plural masculine"; add that string to the allowed list so gen_abund|11|ἀλλήλων|ἀλλήλων|reciprocal pronoun: genitive plural masculine can be applied?
+- Lexicon ἀλλήλων pos "personal pronoun" — OWNER: the pos should be "reciprocal pronoun" (gloss itself "one another" is right); the pos field cannot be changed through gloss.tsv — change it together with the parse string above?

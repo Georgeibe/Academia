@@ -45,3 +45,10 @@ None of the remarks in the brief concern pot_opt.
 - **Intro**: no intro block quoted or named the old example, so the intro needed no change. The See-also entry Goodwin MT § 220, 1 (ἄν separated from its infinitive by οἴομαι) had been added for the old example; it is still correct in general and was kept.
 - **Cards**: in /tmp/rv/pot_opt.fix.tsv I deleted the old line `pot_opt|18|καὶ||adverb`, which belonged to Thuc. 8.66.5 and would now hit the wrong καί. I added 15 lines with lemma and parse for every word of the new g. The cards for ex. 18 in pot_opt.cards.tsv still show the old sentence and must be regenerated.
 - **Lexicon**: the entry for κρατέω ("prevail over, rule (+ gen.)") has no passive sense "be defeated". This is not wrong, but the learner has to work it out.
+
+## 6) Open points settled (13 Dec 2026)
+- Hdt. 1.2.1 accent ἂν (grave) against GLAUx — KEPT: grave before a following word (οὗτοι) is the correct orthography; GLAUx's acute is a digitisation slip, not a textual variant.
+- Thuc. 8.66.5 ambiguous past-potential example — KEPT: already replaced; the contrast example is now Thuc. 7.55.2 ὃ οὐκ ἂν ᾤοντο (Smyth § 1784), unambiguous.
+- Ex. 1 ru/ka add 'to me' — FIXED: tr ru «Так вот, пожалуй, кто-нибудь мог бы сказать:», ka „ამიტომ, შესაძლოა, ვინმემ თქვას:“ (no 'to me', potential sense and οὖν kept, like en).
+- Ex. 7 ἐπὶ τῶν μεγίστων neuter — KEPT: context (Isoc. 8.108) supports 'in the greatest matters'.
+- ὁμοιότροπος no lexicon entry — KEPT: covered by tools/handouts_glosses.json ("of like character"); card ex. 8 shows it.

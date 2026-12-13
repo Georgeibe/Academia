@@ -74,3 +74,9 @@ None of the listed remarks concern gen_subj.
 - **Lexicon glosses (not edited):**
   - the card lemma for εἴργεσθαι is the lexicon headword **ἔργω**, the Ionic/epic form; the Attic and LSJ headword is **εἴργω**. Suggest renaming the headword (the cards depend on it, so I did not change the lemma);
   - see also gen_obj report § 5 (γείνομαι accent, δέος duplication, Ὀρόντης gloss, ἐπιστήμων gloss).
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 13 (Xen. Anab. 4.7.20) τῆς τῶν Ἑλλήνων εὐνοίας could be subjective — FIXED (alternative now stated): the τῶν Ἑλλήνων part (en/ru/ka) now cites Smyth § 1331, names the subjective reading ('to win the Greeks' goodwill') and says why the context excludes it. (the current reading stays: KEPT objective (Smyth § 1331 quotes this very phrase as an objective genitive, 'good-will towards the Greeks'))
+- Ex. 12 (Pl. Menex. 241b) ἐχόμενον middle or passive — FIXED (alternative now stated): the φόβον part (en/ru/ka) now gives middle 'clinging, persisting' and the passive alternative 'held fast, entrenched'. The τῶν Ἑλλήνων part also cites Smyth § 2577 ('the fear felt by the Greeks', subjective). (the current reading stays: KEPT middle (card; GLAUx also tags it middle))
+- Lexicon: εἴργεσθαι under headword ἔργω (Ionic) — KEPT: the entry now displays "εἴργω (Ion. ἔργω)" (overrides file); the key stays because the cards depend on it.
+- Lexicon items referred to the gen_obj report (γείνομαι accent, δέος, Ὀρόντης, ἐπιστήμων) — KEPT: all four now have correct entries (γείνομαι "be born; (aor.) beget…", δέος "fear, alarm", Ὀρόντης "Orontas…", ἐπιστήμων "knowing, expert in (+ gen.)…"). None of them is on this handout's cards.

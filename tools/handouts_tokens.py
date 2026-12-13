@@ -167,7 +167,9 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
             if fx and fx[0]:
                 lem = fx[0]
                 if lem not in Li:
-                    h = LEX.get(lem); Li[lem] = len(L); L.append([lem, h[1], h[2], h[3], h[4], h[6], h[5]] if h else [lem, lem, 'particle', '', '', 0, ''])
+                    h = LEX.get(lem); Li[lem] = len(L); g = HG.get(lem)
+                    pos1 = (fx[1] or 'particle').split(':')[0].split(' (')[0]
+                    L.append([lem, h[1], h[2], h[3], h[4], h[6], h[5]] if h else [lem, g[0], pos1, g[1], g[2], 0, g[3]] if g else [lem, lem, 'particle', '', '', 0, ''])
             cand = [fx[1]] if fx and fx[1] else en_parse(x['postag'], lem)
             pe = next((c for c in cand if c in PMAP), None)
             trip = PMAP[pe] if pe else [cand[0], cand[0], cand[0]]

@@ -46,3 +46,9 @@ None of the remarks in brief section C concerns ptc_attr.
 - **Wrong or incomplete glosses in the site lexicon (not edited):**
   - διαλείπω: only "cease, give over, give up", with no sense "leave an interval, stand at intervals" (ex. 16).
   - ἐπέρχομαι: has no sense "(of time) come on, follow", as in ἡ ἐπιοῦσα νύξ (ex. 2).
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 16 and 17, attributive vs circumstantial — KEPT: re-checked. Both parts (διαλείποντα, δεομένῳ) already give the circumstantial alternative in en/ru/ka, and the attributive classification follows Smyth § 2049 (attributive participle with or without the article).
+- Ex. 13 βασιλέων (ὑπὸ τῶν βασιλέων) role iobj vs adv — KEPT: the agent with a passive is coded like the dative of agent (iobj in ROLES2), as in the other handouts (gen_causae ex. 11, suppl_ptc ex. 2). The part already calls it "agent with the passive sense of the participle".
+- Lexicon διαλείπω lacks "leave an interval, stand at intervals" — KEPT: already fixed in lexicon.json: "I leave an interval, intermit; (intrans.) stand at intervals; cease, give over" (ru/ka likewise).
+- Lexicon ἐπέρχομαι lacks "(of time) come on, follow" — FIXED: ἐπέρχομαι is already fixed ("(of time) come on, follow; ἡ ἐπιοῦσα …"). But the ex. 2 card now has lemma ἔπειμι (εἶμι), whose entry lacks that sense, so an LSJ-based ἔπειμι gloss is proposed (ptc_attr.gloss.tsv). The ἐπιούσης part still said "the card files it under ἐπέρχομαι", which was out of date; it now says that Attic ἔπειμι serves as the present/future of ἐπέρχομαι (en/ru/ka).

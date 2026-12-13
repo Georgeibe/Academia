@@ -39,3 +39,8 @@ No new card fixes. The 14 existing lines in dat_causae.fix.tsv were re-checked a
 - Ex. 5 ἐπεξιέναι: the card lemma is ἐπεξέρχομαι. Strictly, the form belongs to ἐπέξειμι (εἶμι), which serves as the Attic present/future of ἐπεξέρχομαι. I left it, because the site regularly lemmatizes -ιέναι forms under -έρχομαι (ἀπιέναι, παριέναι, περιιέναι). In dat_modi, though, περιιών was changed to περίειμι in the earlier session, so the site is inconsistent. The owner should pick one convention.
 - Ex. 6 card lemma γέλοιος (with γελοῖα). LSJ's headword is γελοῖος, and Attic γέλοιος is the grammarians' accent. This is harmless but inconsistent. Not changed.
 - Ex. 13 and 16 (ὀργῇ; σοφίᾳ / φύσει τινί) are borderline cause/manner and cause/means. Both readings are now stated in the handout.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 5 ἐπεξιέναι lemma ἐπεξέρχομαι vs ἐπέξειμι; site convention for -ιέναι forms — KEPT: the card already reads "ἐπέξειμι (εἶμι)", and the convention is now uniform across all handout cards (εἶμι compounds as "X (εἶμι)": ἄπειμι, πάρειμι, περίειμι, ἔπειμι, εἴσειμι, σύνειμι; no -ιέναι/-ιών form is left under -έρχομαι). No owner decision is needed.
+- Ex. 6 lemma γέλοιος vs γελοῖος — KEPT: the reviewer's premise is wrong. LSJ's headword is "γέλοιος or γελοῖος", with γέλοιος first, and the site lexicon has γέλοιος, so card and lexicon match.
+- Ex. 13 ὀργῇ and ex. 16 σοφίᾳ / φύσει τινί, cause vs manner/means — KEPT: re-checked; the parts (en/ru/ka) already give both readings (ex. 13 with Smyth § 1527 b and KG I § 425, 6; ex. 16 "some grammars would call such datives means").

@@ -41,3 +41,12 @@ None of the remarks in the brief concern subj_hort.
   - **τρίβω** (card lemma of τέτριπται) has no entry in data/lexicon.json.
   - **ἐπαίρω**: the gloss "raise, lift up; urge on" lacks the passive sense '(pass.) be elated, be carried away', which is needed for Thuc. 1.83.3.
   - **ἀναλαμβάνω**: the en gloss "I take up, raise" lacks 'take up again, go over again, resume', which is needed for Apol. 19a and Hp. Ma. 288a. The ru gloss has «возобновлять».
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 6 (Crito 48d) ἐμοῦ λέγοντος: genitive absolute (cards) or genitive with ἀντιλέγειν — FIXED (alternative now stated): new part for ἐμοῦ λέγοντος (en/ru/ka) names the alternative and notes that LSJ s.v. ἀντιλέγω gives the person contradicted in the dative, so the absolute reading is the safer one. (the current reading stays: KEPT genitive absolute (GLAUx agrees: ἐμοῦ SBJ of λέγοντος, ADV))
+- Ex. 14 (Mem. 3.4.7) διαφέρει τι: adverbial acc. vs subject — FIXED (alternative now stated): new part for διαφέρει τι (en/ru/ka) gives both readings and why the adverbial one is more natural. (the current reading stays: KEPT adverbial)
+- Card conventions ἄγε (particle) vs φέρε/φέρετε (φέρω) and ἴθι (now lemma εἶμι) — KEPT: each matches the lexicon (ἄγε has its own particle entry; φέρε/ἴθι are real imperatives with interjectional use, and the parts say so).
+- Lexicon πη without iota subscript — KEPT: the entry now displays the headword "πῃ" (overrides file); the key πη stays because cards depend on it.
+- Lexicon τρίβω (τέτριπται, ex. 15) has no entry — FIXED: new-entry gloss proposal in subj_hort.gloss.tsv (LSJ senses, incl. 'pound, grind' needed in Phd. 116d).
+- Lexicon ἐπαίρω lacks pass. 'be elated' — KEPT: gloss now "…; (pass.) be elated, be carried away" in en/ru/ka (ex. 13 card).
+- Lexicon ἀναλαμβάνω en lacks 'resume' — KEPT: en now "I take up, raise; take up again, resume" (ex. 3, 18 cards).

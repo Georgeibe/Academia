@@ -64,3 +64,9 @@ None of the remarks in the brief concerns verbal_adj.
 - Resp. 4.421b–c: CGCG cites 421b, while GLAUx places πειστέον in 421c. Cited as "421b–c".
 - Lexicon has no entries for ἀδικητέος, πολεμητέος, δοκιμαστέος, εἰσοιστέος, θρεπτέος. The cards use these lemmas, so entries should be added.
 - Lexicon headword for διδακτός reads "διδακτός, ή, όν, ός", which has a stray "ός".
+
+## 6) Open points settled (13 Dec 2026)
+- -τέον/-τέα in acc.-and-infinitive parsed accusative — KEPT: the predicate of an infinitive with accusative subject stands in the accusative (cf. ἑκόντας … ἀδικητέον εἶναι, Crito 49a); the neuter form is identical, so acc. (as GLAUx) is the better parse.
+- Resp. 4.421b–c — KEPT: "421b–c" covers both CGCG's and GLAUx's location.
+- No lexicon entries for ἀδικητέος, πολεμητέος, δοκιμαστέος, εἰσοιστέος, θρεπτέος — KEPT: all five cards already show glosses (handout gloss data, e.g. tools/handouts_glosses.json for δοκιμαστέος, εἰσοιστέος, θρεπτέος).
+- διδακτός headword with stray "ός" — KEPT: already fixed ("διδακτός, ή, όν").

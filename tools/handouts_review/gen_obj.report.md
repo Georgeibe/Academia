@@ -83,3 +83,12 @@ None of the listed remarks concern gen_obj.
   - δέος: the en gloss repeats itself (“fear, alarm, fear, fear of”).
   - Ὀρόντης (form Ὀρόντας): the gloss “Orontas (Persian nobleman)” fits Anab. 1.6, but Anab. 3.5.17 is a different man, the satrap of Armenia. A neutral gloss is suggested (e.g. “Orontas, name of Persian nobles”).
   - ἐπιστήμων: the en gloss “skillful, experienced” lacks the main sense ‘knowing, expert in (+ gen.)’.
+
+## 6) Open points settled (13 Dec 2026)
+- Isoc. 1.21 (To Demonicus), authenticity — KEPT: the ref already reads "[Isoc.] 1.21", the convention used for Isoc. 1 in every handout (acc_ext, acc_inf, dat_causae, purpose …). No owner decision is needed.
+- Thuc. 1.77.6 τάχα ἄν "soon" vs "perhaps" — FIXED (analysis): the translation "would soon lose" is kept, since both renderings are found in translations. A part "τάχα ἂν" (en/ru/ka) now gives the alternative "probably, perhaps", citing LSJ s.v. τάχα (τάχ’ ἄν with opt. "probably, perhaps", citing Th. 1.81) and Smyth § 1766 (τάχ’ ἄν "perhaps").
+- Yanzina vs Smyth on the reflexive — KEPT: handled in gen_subj, as noted. Nothing in gen_obj depends on it.
+- Lexicon γείνομαι accent οἱ γειναμένοι — KEPT: already fixed: lexicon.json has "οἱ γεινάμενοι" in en/ru/ka.
+- Lexicon δέος en repeats itself — KEPT: already fixed: "fear, alarm".
+- Lexicon Ὀρόντης gloss tied to Anab. 1.6 — KEPT: already fixed: "Orontas (name of Persian nobles: the King's kinsman executed by Cyrus; the satrap of Armenia)", also in ru/ka.
+- Lexicon ἐπιστήμων lacks 'knowing, expert in (+ gen.)' — KEPT: already fixed: "knowing, expert in (+ gen.); skillful, experienced".

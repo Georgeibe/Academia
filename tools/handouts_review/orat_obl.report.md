@@ -60,3 +60,9 @@ None of the listed remarks concerns orat_obl.
 - Ex. 16 Isoc. 6.49: οἶδα πολλοὺς … κτησαμένους could also be read as 'I know many people who…' (object + participle). The participle of indirect discourse is the standard analysis, and the translation already allows both readings. Not changed.
 - Ex. 3 and others: the cards give the lemma ἀποκρίνω and εἶπεν → λέγω, while the parts say ἀποκρίνομαι / εἶπον. This is a site convention and was left as it is.
 - Lexicon: the en gloss of ἀναιρέω ("I take up, abolish, murder") lacks the oracle sense 'give an answer (of an oracle)'. The ru and ka glosses have it, and that is the sense needed in Apol. 21a. Not edited.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 3 (Prt. 353e) ἂν … ἀποκρίνασθαι potential vs unreal — FIXED (alternative now stated): the ἄν part (en/ru/ka) now says that ἄν + inf. can formally also stand for an unreal indicative (Smyth § 2023; ἀπεκρίναντο ἄν) and why the context favours the potential reading. (the current reading stays: KEPT potential)
+- Ex. 16 (Isoc. 6.49) οἶδα πολλοὺς … κτησαμένους: indirect-discourse participle vs 'I know many people who…' — FIXED (alternative now stated): the οἶδα part (en/ru/ka) now names the alternative (πολλούς as plain object) and notes that the translation fits both. (the current reading stays: KEPT the indirect-discourse analysis)
+- Card lemmas ἀποκρίνω (for ἀποκρίνομαι) and εἶπεν → λέγω vs parts — KEPT: site convention (the lexicon entry ἀποκρίνω is glossed "(mid.) answer, reply"; εἶπον is the aorist of λέγω in the lexicon); the parts name the form actually used.
+- Lexicon ἀναιρέω en lacks the oracle sense — KEPT: en now reads "… (of an oracle) answer, ordain", the sense needed in Apol. 21a (ex. 2 card).

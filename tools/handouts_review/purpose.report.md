@@ -49,3 +49,8 @@ None of the ChatGPT remarks concern this handout.
 - **Ex 20, Isoc. 8.36.** λέγω may be subjunctive or indicative. The analysis already says both are possible: the indicative is supported by Goodwin 1879 § 218 N. 3 and Smyth 2233, the subjunctive by CGCG 43.4. The card shows the subjunctive, which is acceptable.
 - **Ex 11, Thuc. 1.134.1.** ὑπαίθριος is a predicative adjunct; it was left as adv in r.
 - **Lexicon gloss to correct.** βάρβαρος: "ὁ βάρβαρος - a foreigner who speaks neither Greek nor Latin". "Nor Latin" is anachronistic for classical Greek; it should read "a non-Greek, foreigner".
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 20 (Isoc. 8.36) λέγω: subjunctive or indicative — KEPT: re-checked. The λέγω part (en/ru/ka) says the two forms coincide and gives the indicative reading (Goodwin § 218 N. 3). The card's subjunctive is the regular construction after δέδοικα μή, so both readings are visible.
+- Ex. 11 (Thuc. 1.134.1) ὑπαίθριος, predicative adjunct coded adv — KEPT: there is no role code for a predicative adjunct. adv follows GLAUx (ADV), and the parts call it "predicative, agrees with the subject". dat_modi ex. 15 ἄσιτοι now uses adv in the same way, for consistency.
+- Lexicon βάρβαρος "neither Greek nor Latin" — KEPT: already fixed in lexicon.json: "foreign, non-Greek; ὁ βάρβαρος - a non-Greek, foreigner, barbarian" (ru/ka likewise).

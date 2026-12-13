@@ -62,3 +62,12 @@ There was no earlier art_inf.fix.tsv.
   - ἐπέχω (ex 5): "hold fast, pay attention" lacks 'hold back, stop (+ gen.)'.
   - ὑπάγω (ex 12): "lead on; withdraw" lacks mid. 'induce, coax'.
   - οἰκέω (ex 11): "inhabit, dwell" lacks intr. 'be governed, administered (of a state)'.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 11 ἐς πλείονας οἰκεῖν, unverified alternative 'in the hands of the many' — FIXED: the main reading is now backed by LSJ s.v. οἰκέω ('to be governed in the interest of the few or the many', Th. 2.37), cited in the part (en/ru/ka); the alternative stays as an unattributed second reading (it is a sound reading of εἰς + acc. with οἰκεῖν and no source is claimed for it).
+- Ex. 19 ἰέναι card lemma ἔρχομαι vs parts "inf. of εἶμι" — KEPT: the current card already has lemma εἶμι, so card and part agree.
+- Lexicon Αἰσχίνης (ex. 14) only Aeschines of Sphettus — KEPT: tools/handouts_gloss_overrides.json already gives "the Athenian orator, opponent of Demosthenes; also Aeschines of Sphettus…" (en/ru/ka); the card shows it.
+- Lexicon ἀγώγιμος 'transportable' — KEPT: lexicon already has "(of persons) liable to seizure" in en/ru/ka.
+- Lexicon ἐπέχω lacks 'hold back, stop (+ gen.)' — KEPT: lexicon en already has "check, stop, restrain (τινά τινος sb. from sth.)"; ru «удерживать, задерживать», ka «შეკავება, შეჩერება» cover it.
+- Lexicon ὑπάγω lacks mid. 'induce, coax' — FIXED: gloss proposal in art_inf.gloss.tsv (LSJ Med. 'lead on', cf. X. An. 2.4.3).
+- Lexicon οἰκέω lacks intr. 'be governed' — FIXED: gloss proposal in art_inf.gloss.tsv (current gloss has it for the passive only; LSJ gives the active intr. for Th. 2.37).

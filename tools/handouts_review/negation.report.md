@@ -47,3 +47,8 @@ negation.fix.tsv now has 11 lines (it had 12):
 - Ex. 1 μηδ’ ἐάν: the card keeps "conjunction", while ex. 8 οὐδ’ 'not even' is "adverb". Both are defensible: μηδ’ continues the prohibition and also means 'not even'. I left it as it is.
 - Ex. 15 ἐμέ (after ἤ) has r = iobj, by analogy with the genitive of comparison (ROLES2). Another reviewer might prefer to treat it as an object.
 - The card glosses (not lemma or parse) are out of scope. No gloss in this handout is wrong in a way that misleads.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 1 μηδ’ ἐάν: card "conjunction" vs ex. 8 οὐδ’ "adverb" — KEPT: each card fits its use. In ex. 1 μηδ’ links a second member to the prohibition ("nor/not even if"), so it is a connective; in ex. 8 οὐδ’ is the focusing "not even" with οἰκέτης. The μηδ’ ἐάν part already gives both functions ("μηδέ continues the prohibition … ‘not even if’").
+- Ex. 15 ἐμέ after ἤ: r iobj — KEPT: the second term of a comparison is coded like the genitive of comparison (ROLES2: "genitive of comparison (μείζων ἐκείνου) → iobj"), so ἤ ἐμέ = ἐμοῦ gets the same role. It is not an object of any verb, so obj would be wrong.
+- Card glosses out of scope; none misleading — KEPT: no action needed. No card in this handout has a wrong lemma or parse among the points raised.

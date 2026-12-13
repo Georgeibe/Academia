@@ -52,3 +52,8 @@ New lines: 0. All other cards were checked. The lemma conventions follow the sit
 - Ex. 20 μέμνησθ’ could formally also be a perfect imperative ('remember!'). I kept the indicative ('you remember'), which is the usual reading of Dem. 3.4. Doubtful only in a formal sense.
 - Ex. 2 (Apol. 31a): the r roles οἷος = isubj and θεοῦ = iobj (agent with ὑπό) follow the existing role scheme. They are debatable but were left unchanged.
 - Ex. 12 πρεσβεύωμεν: the card gloss ("be an envoy") does not fit the meaning here ('honour, put first'). Glosses are outside the fix format, so this is not corrected.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 20 (Dem. 3.4) μέμνησθ’: indicative vs perfect imperative — FIXED (analysis): the indicative ("you remember", the usual reading) is kept. A part "μέμνησθ’" (en/ru/ka) now explains the form (perfect with present meaning, elided μέμνησθε) and names the formally possible imperative "remember!".
+- Ex. 2 (Apol. 31a) r: οἷος = isubj, θεοῦ = iobj — KEPT: both follow the role scheme. οἷος is the subject of the infinitive δεδόσθαι in the οἷος + inf. construction, and the agent ὑπὸ τοῦ θεοῦ with a passive is coded like the dative of agent (iobj), as in gen_causae ex. 11 and ptc_attr ex. 13.
+- Ex. 12 πρεσβεύωμεν: card gloss "be an envoy" does not fit — KEPT: already fixed in lexicon.json: "I am the elder, take precedence; (trans.) honour, put first; am an envoy, negotiate" (ru/ka likewise). The card now shows the right sense, and lemma/parse are correct.

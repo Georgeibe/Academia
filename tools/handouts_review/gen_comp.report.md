@@ -48,3 +48,14 @@ None of the remarks in the brief concern gen_comp.
   - γράφω lacks the sense "propose (a decree/law)", which is needed in Ex 15 (γράφειν παρὰ τοὺς νόμους).
   - ἡσσάομαι is glossed only "I am defeated", without "be inferior to, be outdone by" (Ex 2, 5, 17).
   - Ἀβροκόμης is used as the lemma key while the headword is Ἀβροκόμας (Xenophon's form).
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 14 τοῦ παρόντος masc. (sc. καιροῦ) or neut. — KEPT: card neuter (τὸ παρόν), and the part already gives both readings (en/ru/ka).
+- Ex. 7 ἀπῇα lemma ἀπέρχομαι by convention — KEPT: the current card already has lemma "ἄπειμι (εἶμι)" (the εἶμι compound), so card and part agree.
+- Ex. 7 αὐτῷ ('the same') parsed "personal pronoun" — KEPT: parses_allowed.txt has no intensive/identity-pronoun category; the card gloss includes "same" and the part explains τῷ αὐτῷ … ᾧπερ.
+- Штеле cited by § only; unclear whether OCR numbers are § or pages — KEPT, verified: the standalone numbers in the OCR are page footers, but Штеле's index uses section numbers ("Генетив: … отделительный 83"), and § 83 c is "Генетив при сравнительной степени", so "§ 83 c" is correct.
+- Lexicon: form πρωτοσ → πρότερος (ex. 12 card error) — KEPT: the ex. 12 card now has lemma πρῶτος; the form-index entry is a lexicon-build matter, not a gloss.
+- Lexicon: ὁμοίως carded under ὅμοιος "like, similar to" — FIXED: card ex. 17 → lemma ὁμοίως (adverb), which has its own lexicon entry "in like manner, likewise" (gen_comp.fix.tsv).
+- Lexicon γράφω lacks 'propose (a decree/law)' (ex. 15) — KEPT: gloss already "write, draw; propose (a decree, a law); (mid.) indict" in en/ru/ka.
+- Lexicon ἡσσάομαι only "I am defeated" (ex. 2, 5, 17) — KEPT: gloss already "I am inferior to, am weaker than, yield to (+ gen.); am defeated" in en/ru/ka.
+- Lexicon Ἀβροκόμης key vs headword Ἀβροκόμας — KEPT: the key is the normalized lemma, the displayed headword is Xenophon's Ἀβροκόμας and the gloss is right; nothing wrong on the card.

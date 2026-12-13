@@ -81,3 +81,14 @@ None of section C concerns this handout.
   - κρείττων is filed under κρατύς.
   - χράομαι is under χράω.
   - No wrong glosses found in this handout's cards.
+
+## 6) Open points settled (13 Dec 2026)
+- gr label "dativus instrumentalis" vs "dativus instrumenti" — KEPT: already done; out/dat_instr.json and the site's data/handouts/index.json (and data/handouts/dat_instr.json) both read "dativus instrumenti" now, as in Yanzina and the Начальный курс.
+- ka term for degree of difference ("განსხვავების ზომა" vs dat_mens title "სხვაობის ზომა") — FIXED: all 8 occurrences in dat_instr (table, rel lines, notes) changed to "სხვაობის ზომა", the term of the dat_mens title.
+- Ex. 2 (Lys. 3.8) Ἀριστοκρίτου coded iobj; GLAUx OBJ of συντρίβει, possessive also possible — FIXED (alternative now stated): new part for Ἀριστοκρίτου (en/ru/ka) gives the reading with συντρίβει (person affected + τὸ μέτωπον as the part, as GLAUx) and the possessive alternative. (the current reading stays: KEPT r = iobj (site convention for a genitive complement of the verb))
+- Ex. 1 (Anab. 5.4.23) πολεμίων pnom (ἦσαν τῶν πολεμίων οἳ …) — KEPT: partitive genitive as predicate of ἦσαν 'there were some of the enemy who'; GLAUx agrees.
+- Ex. 13 (Crito 46a) ἀλλά + imperative = "No, Socrates —" — KEPT: Smyth § 2784 c (appeals and commands; Cr. 45a ἀλλ᾽ ἐμοὶ πείθου … "nay, take my advice") supports the rendering.
+- Lexicon ἀνυστός keyed with smooth breathing vs text ἁνυστόν — KEPT: ἀνυστός is the LSJ headword; the card lemma must match the lexicon key, and the form in the text keeps the Attic rough breathing. Not a gloss error.
+- Lexicon κρείττων under κρατύς — KEPT: site convention; the headword display is "κρατύς (κρείττων, κράτιστος)" (overrides file), gloss gives κρείττων 'stronger, better'.
+- Lexicon χράομαι under χράω — KEPT: the χράω entry is glossed "(mid. χράομαι) use, treat (+ dat.)" in en/ru/ka, correct for the cards.
+- No wrong glosses in the cards — KEPT.

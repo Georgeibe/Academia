@@ -43,3 +43,8 @@ None of the remarks apply to this handout.
 - Штеле: the scan's page numbering is unclear, so only the § number is cited.
 - Ex. 7 (Anab. 1.7.8): the translations say "became much more eager" for ἦσαν. This is defensible after ἀκούσαντες and is consistent in all three languages, so it is left as it is.
 - Ex. 12 Ἄγρας: the card gives lemma Ἄγρα (gen. sg. f., with ellipsis of ἱερόν). This is the usual explanation, but I did not verify it in LSJ.
+
+## 6) Open points settled (13 Dec 2026)
+- Штеле cited by § only — KEPT: § 75 checked in /tmp/books/shtele_1994.txt ("Аккузатив расстояния (accusativus spatii) … протяженность в пространстве или во времени"); a § reference is enough, and no unreliable scan page number is added.
+- Ex. 7 ἦσαν rendered "became much more eager" — KEPT: lit (en/ru/ka) gives the literal "were much more eager"; tr is a free rendering after ἀκούσαντες, the same in all three languages, and the point of the example (πολύ + comparative) is unaffected.
+- Ex. 12 Ἄγρας, lemma Ἄγρα (gen. sg. f., ellipsis) — FIXED: verified, lemma/parse correct — LSJ s.v. ἄγρα lists "Ἄγρα, ἡ, title of Artemis at Athens, Pl. Phdr. 229c" (this passage) and "Ἄγραι, αἱ, the precinct"; ἐν Ἄγρας = ἐν (ἱερῷ) Ἄγρας. The lexicon had no entry for Ἄγρα (card gloss "district"), so an LSJ-based gloss is proposed an LSJ-based gloss in acc_ext.gloss.tsv.

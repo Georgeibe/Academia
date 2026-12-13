@@ -65,3 +65,10 @@ The brief lists none for dat_poss.
 - Lexicon gloss ποιέω gives only "do, make". The middle ποιοῦμαι "adopt (a son)" (ex. 10, Dem. 41.3) is missing. This is a minor point.
 - Roles: genitives that depend on an adjective or on ὑπό (θηρίων with πλήρης, Χαλκιδέως after ὑπό) are coded iobj. This is the site-wide convention, so I left it.
 - Intro 4, "the thing possessed is usually indefinite (no article)": this is a plausible tendency, but I found no grammar that states it in these words. I left it as worded ("usually"), with the Crito 45b example of the "at your disposal" shift (cf. Smyth § 1480).
+
+## 6) Open points settled (13 Dec 2026)
+- Lexicon Χαλκιδεύς lacks the proper name Chalcideus (ex. 18) — KEPT: data/lexicon.json already reads "a Chalcidian; (proper name) Chalcideus, Spartan commander (412 BC)" in en/ru/ka; the card shows it.
+- Lexicon ὑπάρχω en "am in possession" misleading — KEPT: the en gloss is now "I begin; am, exist, am at hand; (+ dat.) belong to, be available to"; ru/ka were already fine.
+- Lexicon ποιέω lacks mid. 'adopt (a son)' (ex. 10) — KEPT: already "(mid.) make for oneself; adopt (as a son)" in en/ru/ka.
+- Roles: genitives after an adjective or ὑπό coded iobj — KEPT: site-wide role convention (iobj = non-accusative complement); no change in one handout.
+- Intro 4 "the thing possessed is usually indefinite" without a source — FIXED: the tendency is now supported by Smyth § 1480 (dative answers 'what is it that he has?') and CGCG 30.41 (complement of 'existential' εἰμί/γίγνομαι), and explicitly called a tendency (en/ru/ka). The Crito 45b quotation was also restored to the GLAUx wording σοὶ δὲ ὑπάρχει μὲν τὰ ἐμὰ χρήματα (δέ, μέν had been dropped).

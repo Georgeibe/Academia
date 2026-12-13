@@ -47,3 +47,9 @@ None of the ChatGPT remarks concern this handout.
 - **Ex 10, τούτων.** It can be partitive with τι or depend on ἐπιμελές; r = attr fits both.
 - **Ex 18, καὶ ἤν.** Filed as present general. It is also concessive ("even if"); the part notes this.
 - **Lexicon:** no wrong glosses found for this handout.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 1 τῆς ἀξίας: with τὸ δίκαιον or genitive of value with τιμᾶσθαι — FIXED (alternative now stated): a new part for τῆς ἀξίας (en/ru/ka) gives the GLAUx reading and the alternative genitive of value (cf. τούτου τιμῶμαι). (the current reading stays: KEPT (r = attr, GLAUx reading))
+- Ex. 10 τούτων: partitive with τι or dependent on ἐπιμελές — FIXED (alternative now stated): new part for τούτων gives both readings, the second backed by LSJ s.v. ἐπιμελής (c. dat. et gen., Pl. Lg. 763e). Also a gloss proposal for ἐπιμελής (pass. 'an object of care'), because the card gloss "careful" does not fit ἐπιμελές μοι. (the current reading stays: KEPT (r = attr fits both))
+- Ex. 18 καὶ ἤν: present general vs concessive 'even if' — KEPT: both are true at once (a general condition introduced by concessive καί); the part already says 'even if' and the lit/tr render it so.
+- Lexicon: no wrong glosses found — KEPT, except the ἐπιμελής addition noted above (cond.gloss.tsv).

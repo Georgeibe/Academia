@@ -55,3 +55,9 @@ I re-checked everything from the start: all 20 examples (quotation, ref, anchor,
 - Ex. 3 and 14: a bare genitive with ἄγαμαι/θαυμάζω can be read as an object (Goodwin § 171, 2; Smyth § 1389) or as a cause (Smyth § 1405). The handout already states both readings.
 - Ex. 11 ὑπὸ Μελήτου: role kept iobj (agent, by analogy with the dative of agent). adv is a possible alternative.
 - The νή cards (ex. 3, 11) say "preposition", which follows the site lexicon. It is better described as a particle of swearing. Left unchanged as a site convention.
+
+## 6) Open points settled (13 Dec 2026)
+- Gen. of cause with verbs of emotion: role iobj vs adv — KEPT: the genitive is governed by the verb (ἄγαμαι, θαυμάζω, ζηλόω τινός), like other verb-governed genitives that ROLES2 codes iobj, and GLAUx tags it OBJ. The handout applies this consistently and keeps exclamatory genitives (ex. 7, 13) and ἕνεκα phrases (ex. 20) as adv.
+- Ex. 3 and 14, bare genitive with ἄγαμαι/θαυμάζω: object or cause — KEPT: both readings are already stated in the parts (Goodwin § 171, 2 vs Smyth § 1405).
+- Ex. 11 ὑπὸ Μελήτου: iobj vs adv — KEPT: φεύγω "be prosecuted" works as a passive, and ὑπό + gen. names the agent. ROLES2 codes the agent dative iobj, and the handout follows that analogy. The part already says "as with a passive verb".
+- νή cards (ex. 3, 11) say "preposition" — FIXED: card parse → "particle" (gen_causae.fix.tsv, 2 lines). LSJ: "Particle of strong affirmation"; Smyth calls it an adverb of swearing; it never governs a case as a preposition does (the accusative is the accusative of oath). A lexicon proposal to change the part of speech to particle is in gen_causae.gloss.tsv. Other handouts' νή cards still follow the lexicon until the owner applies it.

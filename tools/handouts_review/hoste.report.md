@@ -47,3 +47,9 @@ Glosses to note (the lexicon was not edited):
 - Ex 8 (Apol. 37c): `parts` and the intro call the εἰ-clause "the main clause is a condition". Strictly, it is the clause on which ὥστε depends (the protasis). This follows Smyth § 2266, "principal clause that expresses a condition", so I kept it.
 - Ex 14 ἄκων has `r` = adv. Treating it as a predicative adjective (pnom/ipred) is also possible.
 - Ex 20 μηκέτι has `r` = adv, while other negations are `conj`. It is a temporal adverb as well as a negation, so I kept adv.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 6 λυπῆσαι "caused no harm" (en/ka) vs «не обидел» (ru) — FIXED: translations kept (both sound); the λυπῆσαι part now explains both senses in each language (LSJ "does no harm", Pl. Cra. 393e, and the epitaph formula οὐδένα λυπήσας vs basic "distress, offend").
+- Ex. 8 "the main clause is a condition" — FIXED: part reworded to "the clause on which ὥστε depends is itself a condition (εἰ … εἰμι)" (en/ru/ka); intro general rule left as is.
+- Ex. 14 ἄκων r = adv — KEPT: consistent with ἑκόντες (adv) elsewhere on the site; predicative reading noted only here.
+- Ex. 20 μηκέτι r = adv — KEPT: temporal adverb 'no longer', not one of the bare negations (οὐ/μή/οὐδέ/μηδέ) that the role rules put under conj; same coding as μηκέτι elsewhere.

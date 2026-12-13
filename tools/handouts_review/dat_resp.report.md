@@ -61,3 +61,11 @@ The brief lists none for dat_resp.
 - The tendency "accusative for body parts and measures, dative with verbs of excelling" (intro 3) is plausible, but I did not find it stated as such in the grammars I checked. It is left hedged ("As a tendency"), and the counter-example is now given.
 - φύσει … νόμῳ (ex. 4–5) and ὀνόματι … ἔργῳ (ex. 9) can be read as respect or as manner. The handout already says that grammars differ (Yanzina p. 82 puts λόγῳ … ἔργῳ under modi; Smyth § 1516 puts respect under manner).
 - dat_resp ex. 4: τῷ μὲν … τὸν δέ are carded as "definite article" though they are used as pronouns. This follows the site convention, so I left it.
+
+## 6) Open points settled (13 Dec 2026)
+- Proper-noun entry Ἱππεύς needed — KEPT: card ex. 7 already shows "Hippeus (Samian commander at Arginusae, 406 BC)" via the handout gloss overrides; nothing further needed.
+- Κλεινίας gloss conflates several men — KEPT: card ex. 14 already carries the neutral gloss ("name of several Athenians: father of Alcibiades; son of Axiochus…"); the main lexicon gloss is right for the reading texts (Xen. Symp.).
+- ὑπάρχω (en) "am in possession" — KEPT: already fixed in data/lexicon.json ("(+ dat.) belong to, be available to").
+- Tendency "acc. for body parts, dat. with verbs of excelling" — KEPT: already hedged ("As a tendency") with counter-example.
+- φύσει … νόμῳ, ὀνόματι … ἔργῳ respect vs manner — KEPT: the handout already states that grammars differ (Yanzina p. 82, Smyth § 1516).
+- τῷ μὲν … τὸν δέ parsed "definite article" — KEPT: site parse convention; roles are already pronominal (iobj/obj), not art.

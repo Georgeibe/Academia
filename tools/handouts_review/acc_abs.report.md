@@ -51,3 +51,9 @@ Resumed review. The handout already contained earlier corrections; I re-checked 
 - Ex. 7: the reading ἐπιτεταγμένον (site text and GLAUx) differs from the προστεταγμένον quoted by Smyth and Goodwin. The note added in the parts covers this.
 - Ex. 10 ὑγιεῖς (r = attr) is a predicative adjective with ἀπῆλθον. "attr" (обособленное определение) is acceptable, so I left it.
 - KG page numbers come from OCR running heads ("gg", "39" = 88, 89). The table of contents confirms § 487 begins on p. 87.
+
+## 6) Open points settled (13 Dec 2026)
+- Infinitive with ἐξόν/δέον etc. tagged ipred, articular τὸ κλέπτειν (ex. 6) isubj — KEPT: follows the role rules (bare infinitive = verbal core; in ex. 6 ὄν is the core and the articular infinitive is the accusative "subject" of the absolute); parts describe both.
+- Ex. 7 ἐπιτεταγμένον vs Smyth/Goodwin προστεταγμένον — KEPT: site text and GLAUx read ἐπιτεταγμένον; the note in parts already records the grammars' reading.
+- Ex. 10 ὑγιεῖς r = attr — KEPT: predicative adjective with a non-copula verb; no separate role code, attr (обособленное определение) is the site's usage for such words (μόνος, ὑγιεῖς).
+- KG page numbers from OCR running heads — KEPT: checked kuehner_gerth_2.txt: § 487 starts under running head "gy" (= 87), next heads "gg" (88) and "39" (89); pp. 87–89 correct.

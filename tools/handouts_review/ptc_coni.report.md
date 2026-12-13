@@ -80,3 +80,14 @@ None of the remarks in brief section C concerns ptc_coni. None of the words or p
   - ὡς: no prepositional sense "to (a person)" (ex. 4 ὡς ἐμέ).
   - τυγχάνω: "obtain, happen, perhaps", with no sense "hit the mark, succeed" (ex. 10).
   - ἐπιτίθημι: only "(mid.) attack", with no sense "apply oneself to, take up" (ex. 9 ναυκληρίᾳ ἐπιθέμενος).
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 12 (Hdt. 1.86.3) οἱ 'to him' (Croesus) vs 'by him' (Solon) — KEPT: both readings are grammatical and the οἱ part already gives both (en/ru/ka); no local source decides between them.
+- Ex. 9 [Lys.] 6 (Against Andocides) ref convention — KEPT: the ref already reads "[Lys.] 6.19", the convention used for all spurious works in the handouts ([Isoc.] 1, [Dem.] 7/50/60, [Lys.] 20).
+- Ex. 2 αὐτόν in πρέσβεις πέμψαντες πρὸς αὐτόν coded iobj — KEPT: under the role rules (ROLES2: "a prepositional phrase that is a required object of the verb (λέγω πρός τινα) → iobj") the addressee of sending envoys counts as a complement; adv would only be a different label for the same analysis, not another reading.
+- Ex. 17 αἴρουσα card lemma ἀείρω vs part αἴρω — KEPT: ἀείρω is the LSJ headword, of which Attic αἴρω is the contracted form, and the site lexicon has no separate αἴρω; gloss "I lift, raise" fits.
+- Lexicon πρέσβυς lacks 'envoys' — KEPT: gloss now has "οἱ πρέσβεις - envoys, ambassadors" (en/ru/ka); ex. 2 card shows it.
+- Lexicon ἐπέχω lacks 'check, stop' — KEPT: now "check, stop, restrain (τινά τινος …)"; ex. 3 card shows it.
+- Lexicon ὡς lacks prep. 'to (a person)' — KEPT: now "(prep. + acc. of persons) to" in en/ru/ka; ex. 4 card is parsed "preposition".
+- Lexicon τυγχάνω lacks 'hit the mark, succeed' — KEPT: now "I hit (the mark), succeed; obtain (+ gen.); happen…"; ex. 10 cards show it.
+- Lexicon ἐπιτίθημι lacks 'apply oneself to' — KEPT: now "(mid.) attack (+ dat.); apply oneself to, take up (+ dat.)"; ex. 9 card shows it.

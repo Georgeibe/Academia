@@ -52,3 +52,9 @@ None of the listed remarks concerns obl_opt.
 - Ex. 13 Anab. 1.8.16 ὅ τι: the cards split it into ὅς + τις. This is morphologically defensible, since both halves of ὅστις decline, and was left as it is.
 - Ex. 5 Apol. 22d: g begins with "…", which counts as a token, so len(r) = 10 against 11 tokens. The site cards skip "…" (10 cards), so this matches the site and is not an error.
 - Ex. 7 Lys. 12.6 ὡς εἶέν τινες … ἀχθόμενοι: existential 'there were some who were vexed' or periphrastic. The parts allow both. Not changed.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 10 Ἐλάτεια card key Ἐλατεία — FIXED: obl_opt.fix.tsv sets lemma Ἐλάτεια (text forms Ἐλάτεια, Ἐλάτειαν, Ἐλατείᾳ in GLAUx = proparoxytone with short α); obl_opt.gloss.tsv proposes the entry under the correct key (same gloss as the misaccented key in tools/handouts_glosses.json).
+- Ex. 13 ὅ τι carded as ὅς + τις — KEPT: both halves decline (ὅστις); morphologically correct.
+- Ex. 5 "…" counted as a token — KEPT: not an error; the tokenizer (roleprep_lib.wordtoks) skips "…", len(r) = 10 = words.
+- Ex. 7 εἶέν … ἀχθόμενοι existential or periphrastic — FIXED: current analysis kept; the part now names both readings explicitly (en/ru/ka).

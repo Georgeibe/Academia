@@ -64,3 +64,11 @@ There was no earlier nom_inf.fix.tsv.
   - εἰκότως (ex 5) is filed under ἔοικα, so the card shows "I am like, resemble". A sub-entry "εἰκότως – reasonably, naturally" is needed.
   - ὑφηγέομαι (ex 11): only "lead the way, guide". The sense 'describe, explain' is missing.
   - ἐπέχω (art_inf ex 5) lacks 'hold back, stop (+ gen.)'.
+
+## 6) Open points settled (13 Dec 2026)
+- Ex. 11 οἷον neuter (card, GLAUx) or masculine after τοιοῦτος — FIXED (alternative now stated): new part for οἷον (en/ru/ka) gives the neuter reading and the masculine alternative 'such (a man) as you describe'. (the current reading stays: KEPT neuter)
+- Ex. 15 Ὠρωπόν gender unchecked — KEPT masculine, verified: in GLAUx the town has the masculine article throughout (τὸν Ὠρωπόν ×10, τοῦ Ὠρωποῦ ×4, ὁ Ὠρωπός ×1, none feminine).
+- Ex. 20 ὀργίζεσθε "present middle" — FIXED: card parse → "verb: present middle/passive indicative, 2nd person plural" (ὀργίζομαι is passive in form, aor. ὠργίσθην; the lexicon gloss is "(pass.) be angry") (nom_inf.fix.tsv).
+- Lexicon εἰκότως filed under ἔοικα — KEPT: εἰκότως now has its own entry ("reasonably, naturally, with good reason"), and the ex. 5 card uses it.
+- Lexicon ὑφηγέομαι lacks 'describe, explain' — KEPT: gloss already "I lead the way, guide; instruct, explain, describe" in en/ru/ka.
+- Lexicon ἐπέχω lacks 'hold back, stop (+ gen.)' — KEPT: en gloss already has "check, stop, restrain (τινά τινος sb. from sth.)".
