@@ -20,7 +20,7 @@ SKIP_AFTER_ART = {'μεν', 'δε', 'γαρ', 'τε', 'γε', 'δη', 'ουν', 
 ADV_ως_OK = {'αγηρως', 'ιλεως', 'αθανατως', 'πλεως', 'εκπλεως', 'αξιοχρεως', 'μεστος', 'ως', 'πως', 'πως', 'εως', 'οπως', 'ουτως', 'ωσαυτως', 'ωσπερ', 'καθαπερ', 'ομως', 'ισως', 'ταχεως', 'αλλως'}
 
 checks = collections.defaultdict(list)   # name -> [(file, index, msg)]
-SURE = {'eimi_lemma', 'eipon_lemma', 'oude_lemma', 'oute_lemma', 'hn_d_egw', 'aor_pass_as_mid', 'prwtos_proteros', 'neg_split', 'verb_lemma_nonverb'}
+SURE = {'h_d_hos', 'ouden_lemma', 'crasis_junk', 'eimi_lemma', 'eipon_lemma', 'oude_lemma', 'oute_lemma', 'hn_d_egw', 'aor_pass_as_mid', 'prwtos_proteros', 'neg_split', 'verb_lemma_nonverb'}
 ACC = set('\u0301\u0300\u0342')
 def n_accents(s): return sum(1 for c in U.normalize('NFD', s) if c in ACC)
 
@@ -87,6 +87,15 @@ for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
             checks['eimi_lemma'].append((tid, i, f'{form}: under {lm}, should be {lemma_entries.ibo_key(lemma_entries.MAIN2IBO[lm])}'))
         if lm == 'εἶπον':
             checks['eipon_lemma'].append((tid, i, f'{form}: lemma εἶπον → λέγω'))
+        # 14. ἦ δ’ ὅς / ἦ δ’ ἥ / ἦ δ’ ἐγώ "said he / she / I": ἦ is ἠμί, not the particle ἦ
+        if pf == 'η' and i + 2 < len(W) and plain(W[i + 1][0]) in ('δ', 'δε') and plain(W[i + 2][0]) in ('ος', 'η', 'εγω') and lm != 'ἠμί':
+            checks['h_d_hos'].append((tid, i, f'{form} {W[i + 1][0]} {W[i + 2][0]}: lemma {lm}, should be ἠμί'))
+        # 15. οὐδέν / μηδέν (pronoun) filed under the adverb οὐδέ / μηδέ
+        if pf in ('ουδεν', 'μηδεν') and lm in ('οὐδέ', 'μηδέ'):
+            checks['ouden_lemma'].append((tid, i, f'{form}: lemma {lm}, should be {"οὐδείς" if pf[0] == "ο" else "μηδείς"}'))
+        # 16. tagger debris "crasis of - + …" on a word that is no crasis
+        if pa.startswith('crasis of -'):
+            checks['crasis_junk'].append((tid, i, f'{form}: parse "{pa[:40]}…"'))
         # 12. (suspect) τίς parsed as interrogative where the previous word has a second accent (enclitic chain): indefinite τις
         if pa.startswith('interrogative') and pf in ('τις', 'τι') and i and n_accents(W[i - 1][0]) >= 2:
             checks['tis_enclitic'].append((tid, i, f'{W[i - 1][0]} {form}: interrogative → indefinite τις?'))
@@ -118,4 +127,5 @@ if out:
             name, tid, i, msg = l.split('\t'); i = int(i)
             if tid not in cache: cache[tid] = json.load(open(os.path.join(DATA, tid + '.json'), encoding='utf8'))['W']
             fh.write(f'{l}\t{ctx(cache[tid], i)}\n')
-sys.exit(1 if any(checks[n] for n in SURE) or new_suspects else 0)
+sure_left = sum(1 for n in SURE for h in checks[n] if (n, h[0], str(h[1]), h[2].split(':')[0]) not in REV)
+sys.exit(1 if sure_left or new_suspects else 0)

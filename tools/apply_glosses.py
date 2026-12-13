@@ -494,6 +494,42 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         _negfix += n
 print('split οὔτε/μήτε/οὐδέ/μηδέ cards fixed', _negfix)
 
+# ---------- ὅ τι (ὅστις printed as two words): both halves carry the card of ὅστις ----------
+import re as _re
+_osti = 0
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if not isinstance(d, dict) or 'W' not in d or 'pages' not in d:
+        continue
+    W, L = d['W'], d['L']
+    idx = {unicodedata.normalize('NFC', l[0]): i for i, l in enumerate(L)}
+    n = 0
+    for i in range(len(W) - 1):
+        a, b = unicodedata.normalize('NFC', W[i][0]), unicodedata.normalize('NFC', W[i + 1][0])
+        if a not in ('ὅ', 'ὃ') or b not in ('τι', 'τί'):
+            continue
+        if L[W[i][1]][0] not in ('ὅς', 'ὁ', 'ὅστις') or L[W[i + 1][1]][0] not in ('τις', 'τίς', 'ὅστις'):
+            continue
+        if 'ὅστις' not in idx:
+            src = _ALL.get('ὅστις')
+            if not src:
+                break
+            L.append(list(src[:5]) + [0] + list(src[6:7])); idx['ὅστις'] = len(L) - 1
+        m = _re.search(r'(nominative|genitive|dative|accusative)', d['P'][W[i][2]][0]) or _re.search(r'(nominative|genitive|dative|accusative)', d['P'][W[i + 1][2]][0])
+        par = _pidx(d, f'relative pronoun: {m.group(1) if m else "accusative"} singular neuter')
+        for j in (i, i + 1):
+            if W[j][1] != idx['ὅστις'] or W[j][2] != par:
+                W[j][1] = idx['ὅστις']; W[j][2] = par; n += 1
+    if n:
+        cnt = {}
+        for w in W:
+            cnt[w[1]] = cnt.get(w[1], 0) + 1
+        for k, l in enumerate(L):
+            l[5] = cnt.get(k, 0)
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        _osti += n
+print('ὅ τι cards set to ὅστις', _osti)
+
 # ---------- duplicate lemmas (accent, breathing, case or dialect spelling of one word): tools/lemma_merge.json {old: new} ----------
 _MG = {unicodedata.normalize('NFC', k): unicodedata.normalize('NFC', v) for k, v in json.load(open(os.path.join(here, 'lemma_merge.json'), encoding='utf-8')).items()}
 _ALL = {}
