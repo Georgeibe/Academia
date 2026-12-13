@@ -85,3 +85,14 @@ name: λύκος / Λύκος).
 
 Rebuild with `python3 tools/apply_glosses.py && python3 tools/build_lexicon.py` (and, for handouts,
 `tools/handouts_tokens.py`), then run `tools/check.sh`: structure, word cards, handouts, browser.
+
+## 7. Syntax marks in the study texts
+
+Cherny, Kühner, White and Rouse have no treebank. Their syntax marks come from rules on the morphology
+(`tools/constructions_rules.py`) plus an automatic parse for the accusative with infinitive and the
+genitive absolute (`tools/parse/`, refreshed with `tools/parse_texts.py`).
+Every mark must be checked by hand and have a line in `tools/syntax_review.tsv`
+(`ok`, `drop`, `recode:CODE`, `fix` with corrected words, or `add` for a mark the rules missed).
+`tools/check.sh` warns about marks without a review line, review lines that no longer match
+(the text changed), and sections without a current parse. A new text or a new batch of marks
+is published only after these warnings are cleared.
