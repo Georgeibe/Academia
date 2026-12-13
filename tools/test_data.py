@@ -96,6 +96,8 @@ for rel in files:
         for x in [c[0]] + list(c[2]) + list(c[3] if len(c) > 3 else []):
             if not (0 <= x < len(W)):
                 fail(f'{tid} construction {c[1]}: word {x} out of range'); break
+    if 'R' in d and len(d['R']) != len(W):   # sentence members (tools/roles.py) must be rebuilt after any change of the token list
+        fail(f"{tid}: sentence-member codes R has {len(d['R'])} entries for {len(W)} words: rerun tools/roles.py {tid}")
     for it in d.get('I', []):
         if not all(0 <= x < len(W) for x in it[0]):
             fail(f'{tid} idiom {it[1]}: word {it[0]} out of text')

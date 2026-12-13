@@ -1,0 +1,82 @@
+"""Sentence members (subject, predicate, objects, attributes, adverbials …) for the reader's "Sentence members" button.
+For every treebank text: read the dependency tree (GLAUx; the same alignment to the site tokens as tools/constructions.py)
+and write data['R'] = one character per token of data['W'] (codes below; '-' = none / not aligned) and
+data['Rsrc'] = 'manual' | 'auto' | 'mixed' (share of sentences annotated by hand in GLAUx).
+Run after constructions.py / apply_glosses.py (any change of the token list needs a rerun: test_data.py checks the length).
+usage: roles.py [text ...]   (default: all texts in TEXTS; needs the GLAUx clone in /tmp/gt/glaux/xml)"""
+import sys, os, re, json, collections, unicodedata as U
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GX = '/tmp/gt/glaux/xml/'
+TEXTS = {'apology': ('0059-002', None), 'euthyphro': ('0059-001', None), 'crito': ('0059-003', None), 'phaedo': ('0059-004', None),
+         'xapology': ('0032-005', None), 'symposium': ('0032-004', None), 'oeconomicus': ('0032-003', None)}
+TEXTS.update({f'anabasis-{n}': ('0032-006', str(n)) for n in range(1, 8)})
+TEXTS.update({f'cyropaedia-{n}': ('0032-007', str(n)) for n in range(1, 9)})
+TEXTS.update({f'memorabilia-{n}': ('0032-002', str(n)) for n in range(1, 5)})
+CODE = dict(subj='s', pred='p', pnom='n', obj='o', iobj='i', attr='a', adv='d', isubj='S', ipred='P', conj='c', art='t')
+
+def nfc(s): return U.normalize('NFC', s)
+def base(s): return nfc(''.join(c for c in U.normalize('NFD', s) if not U.combining(c))).lower()
+
+def role(t, T):
+    pt = t['pt']; r = t['rel']; h = T.get(t.get('head')) or {}
+    hp = h.get('pt', '---------')
+    # the real head of a coordinated member is the head of the coordination
+    if hp[0] in 'c-' and h.get('rel', '').startswith('COORD') or h.get('rel') == 'AuxP':
+        g = T.get(h.get('head')) or {}
+        if g: hp = g.get('pt', hp)
+    if pt[0] == 'l': return 'art'
+    if r in ('AuxC', 'AuxY', 'AuxZ', 'AuxP', 'COORD', 'AuxV') or pt[0] in ('c', 'r', 'g', 'd') and r not in ('ADV', 'PNOM', 'OBJ', 'SBJ', 'ATR', 'PRED'):
+        return 'conj' if pt[0] in ('c', 'r', 'g') or r in ('AuxC', 'AuxY', 'AuxZ', 'AuxP', 'COORD') else 'adv'
+    if pt[0] == 'v':
+        if pt[4] == 'n': return 'ipred'
+        if pt[4] == 'p':
+            return {'SBJ': 'subj', 'OBJ': 'obj', 'ATR': 'attr', 'PNOM': 'pnom'}.get(r, 'ipred')
+        return 'pred'
+    if r == 'SBJ': return 'isubj' if hp[0] == 'v' and hp[4] in 'np' else 'subj'
+    if r in ('PNOM', 'OCOMP'): return 'pnom'
+    if r == 'OBJ': return 'obj' if pt[7] == 'a' else 'iobj'
+    if r in ('ATR', 'APOS'): return 'attr'
+    if r == 'ADV': return 'adv'
+    if r == 'PRED': return 'pred'
+    return None
+
+def run(text):
+    xf, book = TEXTS[text]; xmlf = GX + xf + '.xml'; dataf = os.path.join(ROOT, 'data', text + '.json')
+    if not os.path.exists(xmlf):
+        print(text, 'skipped: no', xmlf); return
+    toks = []; sid = 0; man = {}
+    for m in re.finditer(r'<sentence ([^>]*)>|<word ([^>]*)/>', open(xmlf, encoding='utf8').read()):
+        if m.group(2) is None:
+            sid += 1; man[sid] = 'analysis="manual"' in m.group(1); continue
+        a = dict(re.findall(r'(\w+)="([^"]*)"', m.group(2)))
+        if book and a.get('div_book') != book: continue
+        a['sid'] = sid; a['form'] = nfc(a['form']); a['pt'] = a.get('postag', '---------').ljust(9, '-')
+        a['rel'] = a.get('relation', '').split('_')[0]; toks.append(a)
+    T = {t['id']: t for t in toks}
+    d = json.load(open(dataf, encoding='utf8')); W = d['W']
+    BW = [base(w[0]) for w in W]
+    words = [t for t in toks if t['pt'][0] not in 'u' and t['form'] not in ('', '·', ',', '.', ';')]
+    idx = {}; wi = 0
+    for k, t in enumerate(words):          # = the alignment in tools/constructions.py
+        f = base(t['form'])
+        for j in range(wi, min(wi + 6, len(W))):
+            if BW[j] == f:
+                idx[t['id']] = j; wi = j + 1; break
+        else:
+            nx = [base(x['form']) for x in words[k + 1:k + 3]]
+            for j in range(wi, min(wi + 400, len(W) - 2)):
+                if BW[j] == f and BW[j + 1:j + 1 + len(nx)] == nx:
+                    idx[t['id']] = j; wi = j + 1; break
+    R = ['-'] * len(W); st = collections.Counter()
+    for t in words:
+        if t['id'] not in idx: continue
+        r = role(t, T)
+        if r: R[idx[t['id']]] = CODE[r]; st[r] += 1
+    sids = {t['sid'] for t in words}
+    m = sum(1 for s in sids if man.get(s)) / max(1, len(sids))
+    d['R'] = ''.join(R); d['Rsrc'] = 'manual' if m > .95 else 'auto' if m < .05 else 'mixed'
+    json.dump(d, open(dataf, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    print(text, 'aligned', len(idx), 'of', len(words), 'tokens', len(W), d['Rsrc'], dict(st))
+
+for t in (sys.argv[1:] or TEXTS):
+    run(t)

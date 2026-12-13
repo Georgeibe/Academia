@@ -380,3 +380,15 @@ table.psum th{font:600 12px system-ui,sans-serif;text-align:left}
 @media (max-width:480px){table.ptct td{font-size:15px;padding-left:3px;padding-right:3px}table.ptct .art{font-size:12px}}
 .book.authb{text-align:left;font:inherit;cursor:pointer;width:100%}
 .authback{padding:20px 0 0}
+
+/* sentence members in the reader (js/app.js rlMark): the legend replaces the tense buttons */
+.bar.rlon,#text.rlon{--r-subj:light-dark(#1f5fa8,#86b8f2);--r-pred:light-dark(#c0392b,#ff8a7a);--r-pnom:light-dark(#a0306e,#f08cc4);--r-obj:light-dark(#2e7d32,#7fd18a);--r-iobj:light-dark(#00796b,#5fd3c4);--r-attr:light-dark(#7b4fb3,#c4a2f0);--r-adv:light-dark(#9a5a00,#eeb35c);--r-conj:light-dark(#777,#a0a0a0);--r-art:light-dark(#9a9a9a,#808080);--r-gov:light-dark(#2e7d32,#7fd18a);--r-comp:light-dark(#8e44ad,#d39cf0);--r-mod:light-dark(#9a6a00,#e8b84a)}
+.bar.rlon .key button[data-t]{display:none}
+.rlleg{display:contents;font-size:14px;font-weight:600}
+.rlleg>span,.rlleg>small{font-size:14px;align-self:center;margin-right:6px}
+.rlleg[hidden]{display:none}
+.rlleg span::before{content:"";display:inline-block;width:.8em;height:.8em;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:-.05em}
+.rlleg .rlnote{font-weight:400;opacity:.7}
+#text.rlon .vb{color:inherit;text-decoration:none;outline:none}
+#text.rlon .r-subj,#text.rlon .r-isubj,.rlleg .r-subj,.rlleg .r-isubj{color:var(--r-subj)} #text.rlon .r-pred,#text.rlon .r-ipred,.rlleg .r-pred,.rlleg .r-ipred{color:var(--r-pred)} #text.rlon .r-pnom,.rlleg .r-pnom{color:var(--r-pnom)} #text.rlon .r-obj,.rlleg .r-obj{color:var(--r-obj)} #text.rlon .r-iobj,.rlleg .r-iobj{color:var(--r-iobj)} #text.rlon .r-attr,.rlleg .r-attr{color:var(--r-attr)} #text.rlon .r-adv,.rlleg .r-adv{color:var(--r-adv)} #text.rlon .r-conj,.rlleg .r-conj{color:var(--r-conj)} #text.rlon .r-art,.rlleg .r-art{color:var(--r-art)}
+#text.rlon .r-isubj,#text.rlon .r-ipred,.rlleg .r-isubj,.rlleg .r-ipred{text-decoration:underline dashed;text-underline-offset:.22em;text-decoration-thickness:1px}

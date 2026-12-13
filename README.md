@@ -97,6 +97,8 @@ Depending on the word, the interactive card provides:
 
 The reader also provides configurable grammatical highlighting, adjustable typography, translations alongside the Greek text, bookmarks, and reading continuity.
 
+In the treebank texts (Plato, Xenophon) the **Sentence members** button colours every word by its function in the sentence — subject, predicate, predicate noun, direct and indirect object, attribute, adverbial, and the subject and verbal core of infinitive and participle phrases — with the legend in place of the tense buttons. The roles come from the GLAUx dependency trees; texts parsed automatically are marked as such.
+
 The objective is to help readers understand the original language rather than become dependent on translations.
 
 ## Grammar and Syntax
