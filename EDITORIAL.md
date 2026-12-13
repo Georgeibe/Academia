@@ -72,7 +72,16 @@ exact place and the reason; `apply_glosses.py` applies it to the text and to the
 Grave and acute are not errors: an oxytone takes the grave before another word (φῂς σύ is the grave form of
 φῄς; οὒ, as in ἐξικνοῦντο γὰρ οὒ οὐδ’ ἔβλαπτον, is the accented οὔ at the end of a clause).
 
-## 5. After any change
+## 5. One headword per word
+
+A word has one lemma on the whole site. Variants of the same word are merged into one headword
+(`tools/lemma_merge.json`): -ττ-/-σσ- spellings (καταπράττω → καταπράσσω), active and middle headwords of one verb
+(πορεύομαι → πορεύω, χαρίζομαι → χαρίζω, as the site already files most forms), accent or breathing variants
+(ἄμαξα → ἅμαξα, ὀφρύς → ὀφρῦς), contracted and uncontracted spellings. The middle meaning stays in the gloss
+("(mid.) …"). Different words that only look alike stay apart (νόμος / νομός, ὄρος / ὅρος, θέα / θεά, a common noun and a
+name: λύκος / Λύκος).
+
+## 6. After any change
 
 Rebuild with `python3 tools/apply_glosses.py && python3 tools/build_lexicon.py` (and, for handouts,
 `tools/handouts_tokens.py`), then run `tools/check.sh`: structure, word cards, handouts, browser.
