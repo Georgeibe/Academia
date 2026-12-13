@@ -971,3 +971,8 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     _ie += n
 print('εἶμι forms linked to their ἔρχομαι main entry', _ie)
+
+# syntax marks for the study texts (no treebank): rule-based, rebuilt after every change
+import constructions_rules
+for _t in constructions_rules.TEXTS:
+    constructions_rules.run(os.path.join(here, '..', 'data', _t + '.json'))
