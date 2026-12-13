@@ -321,7 +321,9 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
 for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
     if not line.strip() or line.startswith('#'):
         continue
-    t, sec, orig, corr = [unicodedata.normalize('NFC', x) for x in line.rstrip('\n').split('|')[:4]]
+    parts = line.rstrip('\n').split('|')
+    t, sec, orig, corr = [unicodedata.normalize('NFC', x) for x in parts[:4]]
+    ins = unicodedata.normalize('NFC', parts[7]) if len(parts) > 7 else ''   # "after FORM[#n]: form form …" — words to add as tokens
     f = os.path.join(here, '..', 'data', t + '.json')
     d = json.load(open(f, encoding='utf-8'))
     ch, sn = sec.split('.')
@@ -331,15 +333,41 @@ for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
         sc[1] = txt.replace(orig, corr, 1)
         ow, cw = orig.split(), corr.split()
         a, b = sc[2]
-        for i in range(a - 1, b - len(ow) + 1):     # the changed word token(s)
-            if [unicodedata.normalize('NFC', d['W'][i + k][0]) for k in range(len(ow))] == ow:
-                for k in range(len(ow)):
-                    d['W'][i + k][0] = cw[k]
-                break
+        if ins:
+            # words missing from the text get tokens of their own (their cards: tools/token_fixes.tsv);
+            # every later word index (sections, PC) moves along
+            m = re.match(r'after (\S+?)(?:#(\d+))?: (.+)$', ins)
+            anc, nth, new_words = m.group(1), int(m.group(2) or 1), m.group(3).split()
+            occ = [i for i in range(a - 1, b) if unicodedata.normalize('NFC', d['W'][i][0]) == anc]
+            pos = occ[nth - 1] + 1
+            k = len(new_words)
+            for j, wf in enumerate(new_words):
+                d['W'].insert(pos + j, [wf, d['W'][pos - 1][1], d['W'][pos - 1][2], '', ''])
+            for pg in d['pages']:
+                for s2 in pg[1]:
+                    x, y = s2[2]
+                    if x - 1 >= pos:
+                        s2[2] = [x + k, y + k]
+                    elif y >= pos:
+                        s2[2] = [x, y + k]
+            if d.get('PC'):
+                d['PC'] = {str(int(i) + k if int(i) >= pos else int(i)): v for i, v in d['PC'].items()}
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print('text correction', t, sec, orig, '->', corr)
     elif corr not in txt:
         print('text correction: not found', t, sec, orig)
+        continue
+    # the word tokens follow the corrected spelling (καί τοι → καίτοι: the tokens καί + τοι stay, inside the one word)
+    _st = lambda w: w.strip('«»“”.,·;:!?()—')
+    ow, cw = [_st(x) for x in orig.split()], [_st(x) for x in corr.split()]
+    if not ins and len(ow) == len(cw) and ow != cw:
+        a, b = sc[2]
+        for i in range(a - 1, b - len(ow) + 1):
+            if [unicodedata.normalize('NFC', d['W'][i + k][0]) for k in range(len(ow))] == ow:
+                for k in range(len(ow)):
+                    d['W'][i + k][0] = cw[k]
+                json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+                break
 
 # ---------- single-token corrections (tools/token_fixes.tsv) ----------
 _TN = dict(present='P', imperfect='I', future='F', aorist='A', perfect='X', pluperfect='Y')

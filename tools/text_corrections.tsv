@@ -1,6 +1,101 @@
 # Corrections of the Greek text itself (EDITORIAL.md §4). Applied by apply_glosses.py to the section text and the word token.
 # Every line keeps the original reading, the corrected reading, the kind of error, the source checked and the reason.
-# text|chapter.section|original|corrected|kind|source|reason
+# text|chapter.section|original|corrected|kind|source|reason[|after FORM[#n]: words — words missing from the text, added as tokens (their cards in token_fixes.tsv)]
 memorabilia-2|1.13|οἱ ἀνδρεῖον καὶ|οἱ ἀνδρεῖοι καὶ|digital transcription|Bibliotheca Augustana (Xen. Mem. II, 2.1.13: οἱ ἀνδρεῖοι καὶ δυνατοὶ); E. Talbot's bilingual Mémorables (remacle.org: οἱ ἀνδρεῖοι καὶ δυνατοὶ)|the Perseus/GLAUx text has ἀνδρεῖον, which cannot agree with οἱ … δυνατοί (nominative plural masculine, subject of καρποῦνται)
 rouse|62.1|ἡ γῇ καὶ|ἡ γῆ καὶ|digital transcription|scan of the 1909 edition (archive.org greekboyathomest01rousuoft, OCR: "η ^γή", no iota subscript)|subject of γυμνοῦται with the article ἡ: nominative γῆ; the dative γῇ came from our OCR
 rouse|81.9|ἡ δ’ πυγμὴ|ἡ δὲ πυγμὴ|misprint of the printed edition|scan of the 1909 edition (archive.org greekboyathomest01rousuoft, OCR: "η Β ττυ'γμη" — δ without ε)|δέ cannot be elided before a consonant (π); ordinary connective δέ, as in the neighbouring definitions
+# Rouse, checked 2026-12-13 against the OCR of the 1909 scan; diacritic-only corrections follow the orthographic rule
+rouse|4.2|τὰ δ’ ἄλλα ἐκ ἀριστερᾶς|τὰ δ’ ἄλλα ἐξ ἀριστερᾶς|digital transcription|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR "εζ αριστεράς"|ἐξ before a vowel
+rouse|35.1|ἐν τοῖς μεγάροις|ἐν τοῖς Μεγάροις|digital transcription|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR "Μ,εΎάροις" (capital)|the city of Megara
+rouse|42.3|οὕτως λέγεις περὶ|οὕτως λέξεις περὶ|digital transcription|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR "Χέζεις" = λέξεις|the edition has the future λέξεις
+rouse|56.9|καί τοι ἦσαν|καίτοι ἦσαν|digital transcription|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR "καίτοι" (one word)|one word καίτοι
+rouse|58.4|Πρεσβύτατός τε|πρεσβύτατός τε|digital transcription|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR lower-case "ττρεσβύτατος"|no capital in mid-sentence
+rouse|83.2|περιέχει δὲ τὸ χωρία|περιέχει δὲ τὰ χωρία|digital transcription|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR "τα χωρία"|article agrees with χωρία
+rouse|97.3|Πορεύομαι κατ’|πορεύομαι κατ’|digital transcription|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR lower-case "ττορβυομαι"|no capital in mid-line
+rouse|81.11|τὸ δ’ ἵππιος χρῶνται.|τὸ δ’ ἵππιος σημαίνει τὸ μῆκος μόνον· οὐ γὰρ ἵπποις χρῶνται.|digital transcription|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR "το δ' ΐτττΓίος σημαίνβι το μήκος μόνον ου γαρ ϊττττοις χρωνται"|words lost in our transcription: "ἵππιος only means the length; for they do not use horses"|after ἵππιος: σημαίνει τὸ μῆκος μόνον οὐ γὰρ ἵπποις
+rouse|82.1|κατὰ ὴν πόλιν|κατὰ τὴν πόλιν|digital transcription|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR "κατά -ην ποΧιν"|τ lost in our transcription|after κατὰ: τὴν
+rouse|79.9|λέγε δή.» δ’ ἔλεγεν.|λέγε δή.» ἡ δ’ ἔλεγεν.|digital transcription|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR "λέγε οη, η ο ελεγει"|the article ἡ (she) was lost in our transcription|after δή: ἡ
+rouse|4.2|ὁρῶ δ’ τὸ|ὁρῶ δὲ τὸ|misprint of the printed edition|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR shows δ without ε|δέ is not elided before a consonant
+rouse|43.1|λαβούσης δ’ τῆς|λαβούσης δὲ τῆς|misprint of the printed edition|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR shows δ without ε|δέ is not elided before a consonant
+rouse|50.1|τὸ δ’ κάτωθεν|τὸ δὲ κάτωθεν|misprint of the printed edition|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR shows δ without ε|δέ is not elided before a consonant
+rouse|53.1|αἱ δ’ τρίχες|αἱ δὲ τρίχες|misprint of the printed edition|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR shows δ without ε|δέ is not elided before a consonant
+rouse|8.1|ποιοῦμεν καὶ ἡμᾶς·|ποιοῦμεν καὶ ἡμεῖς·|misprint of the printed edition|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR "ημάς"|subject of ποιοῦμεν: nominative ἡμεῖς
+rouse|96.5|ὅρκον, ἡ μὴν|ὅρκον, ἦ μὴν|digital transcription|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR "η μην" (no diacritics)|oath formula ἦ μήν
+rouse|84.12|«ἰδοῦ τὸ ἱερεῖον|«ἰδού τὸ ἱερεῖον|digital transcription|scan of the 1909 edition (archive.org greekboyathomest01rousuoft), OCR "ιΒού"|interjection ἰδού
+rouse|1.1|ὅς γεωργεῖ|ὃς γεωργεῖ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|1.2|γὰρ ἐστι|γάρ ἐστι|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|1.2|ὅ λέγω|ὃ λέγω|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|2.3|ἄλλως δὴ.|ἄλλως δή.|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|3.7|ἄρα ἔχει|ἆρα ἔχει|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|4.1|Εὑρυδίκης|Εὐρυδίκης|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|4.1|ἀδελφὴ ἐστί μου|ἀδελφή ἐστί μου|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|13.1|μικρός εἰμί·|μικρός εἰμι·|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|13.1|τὴν τροφόν ἡμῶν|τὴν τροφὸν ἡμῶν|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|15.1|αἱ ἀμπέλοι|αἱ ἄμπελοι|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|22.2|ἕξ καί εἴκοσιν|ἕξ καὶ εἴκοσιν|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|22.3|ἕξ καί τριάκοντα|ἕξ καὶ τριάκοντα|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|22.4|ἕξ καί τετταράκοντα|ἕξ καὶ τετταράκοντα|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|22.5|ἕξ καί πεντήκοντα|ἕξ καὶ πεντήκοντα|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|23.1|ἑπτά καὶ δέκα|ἑπτὰ καὶ δέκα|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|23.1|ὀκτώ καὶ δέκα|ὀκτὼ καὶ δέκα|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|23.3|ὀκτώ καὶ δέκα|ὀκτὼ καὶ δέκα|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|23.4|ὀκτώ καὶ δέκα|ὀκτὼ καὶ δέκα|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|23.4|ἑπτά καὶ εἴκοσιν|ἑπτὰ καὶ εἴκοσιν|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|24.8|τριακοστὴ δεύτερα|τριακοστὴ δευτέρα|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|28.1|ἥ ἦν ἐν|ἣ ἦν ἐν|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|29.1|ἰσχυρός εἰμί|ἰσχυρός εἰμι|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|31.1|πέδιον|πεδίον|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|32.1|Ἀθηναῖς|Ἀθήναις|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|34.1|«ἄλλ’, ἦ δ’|«ἀλλ’, ἦ δ’|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|39.1|πονήρου|πονηροῦ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|45.1|μέρος ὄν τρίτον|μέρος ὂν τρίτον|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|46.1|δ’ ἄν ἐν|δ’ ἂν ἐν|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|46.1|βασιλικὸν ὄν τὸ|βασιλικὸν ὂν τὸ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|47.1|ταῖς Ἀθηναῖς|ταῖς Ἀθήναις|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|47.1|πάθωσι τι|πάθωσί τι|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|48.1|Ἀσκληπίειον|Ἀσκληπιεῖον|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|48.1|ἰατρόν ἵνα|ἰατρὸν ἵνα|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|49.1|τὰ τε γένη|τά τε γένη|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|53.1|οἳ ὀδόντες|οἱ ὀδόντες|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|53.3|δέ ἑκατέρωθέν|δὲ ἑκατέρωθέν|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|54.1|ὧς δ’ ἔδοξεν|ὡς δ’ ἔδοξεν|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|56.27|σίγατε|σιγᾶτε|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|56.27|ἕως νύξ ἐπῆλθεν|ἕως νὺξ ἐπῆλθεν|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|56.29|εἴ ἀληθῶς|εἰ ἀληθῶς|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|57.1|μήδων|Μήδων|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|57.5|ὄιμοι|οἴμοι|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|57.5|ἐγώ τὸ|ἐγὼ τὸ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|58.3|ἐτρέχον|ἔτρεχον|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|60.4|τριχῆ|τριχῇ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|64.1|ἡμισύς ἐστι|ἥμισύς ἐστι|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|67.2|φλοῖον|φλοιόν|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|67.3|ξυλὰ|ξύλα|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|68.3|λυπὴν|λύπην|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|69.1|ὄφρυας|ὀφρύας|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|71.2|χρόνω|χρόνῳ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|71.2|Σίκελος|Σικελός|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|73.5|ἐδοκεῖ|ἐδόκει|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|74.2|τι ἐστι τὸ ὄνομά σου|τί ἐστι τὸ ὄνομά σου|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|74.5|ὅποι’|ὁποῖ’|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|74.5|εἰκῆ|εἰκῇ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|74.6|δρόμω|δρόμῳ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|74.9|χάνη|χάνῃ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|74.10|γενομένον|γενόμενον|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|75.4|ἠπείρω|ἠπείρῳ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|77.2|οἵ σοί γ’|οἱ σοί γ’|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|79.4|μιλησίαν|Μιλησίαν|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|79.10|ζῴα|ζῷα|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|79.12|οὐδέν ἄλλον|οὐδέν’ ἄλλον|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|79.15|ὦ Ἀπολλον|ὦ Ἄπολλον|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|81.2|ὧς ἐνίκησε|ὡς ἐνίκησε|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|82.7|ἄλλω|ἄλλῳ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|82.18|κίττοῦ|κιττοῦ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|82.20|μεγὰ φρονῶ|μέγα φρονῶ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|84.1|χρόνω|χρόνῳ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|84.2|ἔχόντες|ἔχοντες|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|84.12|δικτύω|δικτύῳ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|84.12|ἥ δὲ|ἣ δὲ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|90.11|ὥς μὴ|ὡς μὴ|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|97.2|ὄδοντας|ὀδόντας|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|102.3|ὅποιός|ὁποῖός|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|standard accentuation / orthography
+rouse|24.8|τετταρακοστὴ δεύτερα|τετταρακοστὴ δευτέρα|digital transcription|orthography (accent/breathing/iota subscript rule); not checkable in the scan's OCR, which drops diacritics|feminine ordinal, as τετταρακοστὴ πρώτη
