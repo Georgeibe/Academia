@@ -2,12 +2,14 @@
 usage: python3 tools/handouts_build.py SRC_DIR   (SRC_DIR holds <id>.json in the handout format)"""
 import json, os, sys
 CATS = [('cases', ['acc_resp', 'acc_ext', 'double_acc', 'gen_part', 'gen_comp', 'gen_causae', 'gen_sep', 'gen_obj', 'gen_subj', 'gen_mat', 'gen_abund', 'gen_pretii',
-                    'dat_instr', 'dat_poss', 'dat_auct', 'dat_resp', 'dat_causae', 'dat_modi', 'dat_mens']),
+                    'dat_instr', 'dat_poss', 'dat_auct', 'dat_resp', 'dat_causae', 'dat_modi', 'dat_mens',
+                    'gen_crim', 'gen_excl', 'gen_temp', 'acc_int', 'acc_ret', 'dat_comm', 'dat_soc', 'dat_eth', 'dat_temp']),
         ('inf', ['acc_inf', 'nom_inf', 'art_inf']),
-        ('ptc', ['gen_abs', 'acc_abs', 'ptc_coni', 'ptc_attr', 'ptc_subst', 'suppl_ptc']),
+        ('ptc', ['gen_abs', 'acc_abs', 'ptc_coni', 'ptc_attr', 'ptc_subst', 'suppl_ptc', 'acc_ptc']),
         ('moods', ['pot_opt', 'opt_desid', 'subj_hort', 'subj_delib', 'subj_prohib', 'verbal_adj']),
-        ('clauses', ['cond', 'purpose', 'hoste', 'temporal', 'causal', 'concessive', 'relative', 'rel_attr']),
-        ('other', ['orat_obl', 'obl_opt', 'negation', 'ad_sensum'])]
+        ('clauses', ['cond', 'purpose', 'hoste', 'temporal', 'causal', 'concessive', 'relative', 'rel_attr', 'prin', 'timendi', 'curandi', 'impediendi']),
+        ('other', ['orat_obl', 'obl_opt', 'interrog', 'negation', 'ad_sensum', 'attica']),
+        ('particles', ['an', 'part_conn', 'part_emph', 'part_adv'])]
 ORDER = [i for _, ids in CATS for i in ids]
 CAT = {i: c for c, ids in CATS for i in ids}
 import re

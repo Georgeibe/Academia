@@ -106,4 +106,4 @@ is published only after these warnings are cleared.
 - Mixed alphabets inside a Greek word (Cyrillic or Latin look-alike letters) are errors; `tools/test_data.py` fails on them (`tools/mixed_script.py check|fix`). Krause's etymological notation (j, ϳ, ϝ) is allowed.
 - Philologically sound alternative interpretations are kept in the analyses (the current reading stays, the alternative is stated).
 - Points settled in the handout review (tools/handouts_review/*.report.md, section 6) are not reopened without new philological grounds.
-- The reviewed 46 handouts are the stable baseline (git tag `handouts-v1`) before new handouts are added.
+- The reviewed 46 handouts are the stable baseline (branch `handouts-v1` in the repository) before new handouts are added.
