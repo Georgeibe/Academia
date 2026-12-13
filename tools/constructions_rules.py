@@ -29,6 +29,7 @@ MOTION = {'ἔρχομαι', 'εἶμι', 'ἥκω', 'πορεύω', 'πορεύ
           'βαίνω', 'ἀπέρχομαι', 'ἐξέρχομαι', 'εἰσέρχομαι', 'πλέω', 'ἐλαύνω', 'ἄγω', 'ὁρμάω', 'καλέω', 'ἐξειμι', 'ἄπειμι'}
 FEAR = {'δείδω', 'δέδοικα', 'φοβέω', 'φοβέομαι', 'κίνδυνος', 'ὀκνέω', 'εὐλαβέομαι', 'δέος', 'φόβος'}
 QUEST = {'τίς', 'πότερος', 'ποῖος', 'πόσος', 'πῶς', 'ποῦ', 'ποῖ', 'πόθεν', 'πότε', 'πότερον', 'ὅστις', 'ὁποῖος', 'ὁπόσος'}
+ASK = {'ἐρωτάω', 'ἐπερωτάω', 'ἔρομαι', 'ἐπανερωτάω', 'βουλεύω', 'βουλεύομαι', 'σκοπέω', 'συμβουλεύομαι', 'πυνθάνομαι', 'ἀπορέω'}
 WANT = {'βούλομαι', 'ἐθέλω', 'δύναμαι', 'πειράω', 'σπεύδω'}
 SKIP_ART = {'particle', 'conjunction', 'adverb'}
 
@@ -67,6 +68,14 @@ def detect(d):
     for cl, s in clauses(d):
         lems = [lem(i) for i in cl]
         an = [i for i in cl if lem(i) == 'ἄν']
+        # each ἄν belongs to the nearest verb form that can take it (optative, past indicative, infinitive,
+        # participle, subjunctive); ties go to the following verb
+        cand = [j for j in cl if pos(j) == 'verb' and (mood(j) in ('O', 'N', 'P', 'S') or (mood(j) == 'I' and tense(j) in ('I', 'A', 'Y')))]
+        owner = {}
+        for a_ in an:
+            if cand:
+                best = min(cand, key=lambda j: (abs(j - a_), j < a_))
+                owner.setdefault(best, a_)
         used = set()   # each ὥστε / πρίν / article introduces one infinitive only
         for k, i in enumerate(cl):
             m, l = mood(i), lem(i)
@@ -75,7 +84,10 @@ def detect(d):
                 hits = [j for j in before if lem(j) in words]
                 return hits[-1] if hits else None
             if m == 'O' and pos(i) == 'verb':
-                if an:
+                if i in owner:
+                    C.append([i, 'pot_opt', [owner[i]], []]); continue
+                sub_here = last({'εἰ', 'ἵνα', 'ὅπως', 'ὁπότε', 'ὅτε', 'ἐπειδή', 'ἐπεί', 'ὅτι'})
+                if an and sub_here is None:   # coordinated optative sharing the ἄν of another
                     C.append([i, 'pot_opt', an[:1], []]); continue
                 j = last({'εἴθε'})
                 if j is None:
@@ -83,6 +95,9 @@ def detect(d):
                     if e is not None and e + 1 < len(W) and lem(e + 1) == 'γάρ': j = e
                 if j is not None:
                     C.append([i, 'wish_opt', [j], []]); continue
+                e = last({'εἰ'})
+                if e is not None and any(lem(j) in ASK for j in sent[s] if j < e):   # ἐρωτάω εἰ … : indirect question
+                    C.append([i, 'obl_opt', [e], []]); continue
                 for words, code in (({'ἵνα', 'ὅπως'}, 'final_opt'), ({'εἰ'}, 'ei_opt'),
                                     ({'ὁπότε', 'ὅτε', 'ἐπειδή', 'ἐπεί'}, 'iter_opt'), ({'ὅτι'}, 'obl_opt')):
                     j = last(words)
@@ -97,8 +112,8 @@ def detect(d):
                         continue   # fear clause (μή + optative): not a wish
                     if not any(lem(j) in SUBORD or mood(j) == 'O' for j in prev) and not any(lem(j) == 'ἄν' for j in sent[s]):
                         C.append([i, 'wish_opt', [], []])
-            elif m == 'I' and tense(i) in ('I', 'A', 'Y') and an:
-                C.append([i, 'unreal', an[:1], []])
+            elif m == 'I' and tense(i) in ('I', 'A', 'Y') and i in owner:
+                C.append([i, 'unreal', [owner[i]], []])
             if m == 'N':
                 j = last({'ὥστε'})
                 if j is not None:
@@ -187,10 +202,54 @@ def detect_tree(d, res):
     return C
 
 
+def review(d, stem, C):
+    """apply tools/syntax_review.tsv (hand review of every mark).
+    line: text|ch.sec|headform#n|code <TAB> ok|drop|recode:CODE|fix|add <TAB> reason [<TAB> members]
+    members = form#n,form#n (n-th occurrence of the form in the same section) replaces the marked words;
+    'add' creates a mark the rules missed."""
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'syntax_review.tsv')
+    if not os.path.exists(f): return C
+    V = {}
+    for line in open(f, encoding='utf-8'):
+        if line.strip() and not line.startswith('#'):
+            x = line.rstrip('\n').split('\t'); V[x[0]] = (x[1], x[3] if len(x) > 3 else '')
+    W = d['W']; sec = {}; secs_by = {}
+    for p, secs in d['pages']:
+        for v, _t, (a, b) in secs:
+            secs_by[f'{p}.{v}'] = (a - 1, b)
+            for i in range(a - 1, b): sec[i] = (f'{p}.{v}', a - 1)
+    def find(key, fn):
+        a, b = secs_by[key]; form, n = fn.rsplit('#', 1); n = int(n)
+        for i in range(a, b):
+            if W[i][0] == form:
+                n -= 1
+                if not n: return i
+        return None
+    out = []
+    for c in C:
+        key, a = sec[c[0]]
+        n = sum(1 for k in range(a, c[0] + 1) if W[k][0] == W[c[0]][0])
+        v, mem = V.pop(f'{stem}|{key}|{W[c[0]][0]}#{n}|{c[1]}', ('ok', ''))
+        if v == 'drop': continue
+        c = list(c)
+        if v.startswith('recode:'): c[1] = v[7:]
+        if mem: c[2] = [i for i in (find(key, m) for m in mem.split(',')) if i is not None]
+        out.append(c)
+    for k, (v, mem) in V.items():
+        if v != 'add' or not k.startswith(stem + '|'): continue
+        _s, key, hf, code = k.split('|')
+        if key not in secs_by: continue
+        h = find(key, hf)
+        if h is None: continue
+        out.append([h, code, [i for i in (find(key, m) for m in mem.split(',')) if i is not None] if mem else [], []])
+    return out
+
+
 def run(path):
     d = json.load(open(path, encoding='utf-8'))
     if d.get('C') and d.get('Csrc') != 'rules': return None   # treebank text: leave alone
-    d['C'] = detect(d) + detect_tree(d, parsed(d, path)); d['Csrc'] = 'rules'
+    stem = os.path.splitext(os.path.basename(path))[0]
+    d['C'] = review(d, stem, detect(d) + detect_tree(d, parsed(d, path))); d['Csrc'] = 'rules'
     json.dump(d, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     return len(d['C'])
 

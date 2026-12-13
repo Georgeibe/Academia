@@ -1,0 +1,839 @@
+# hand review of every syntax mark in the study texts: key<TAB>ok|drop|recode:CODE<TAB>reason[<TAB>members=form#n,…]
+cherny-1|49.14|βουλοίμεθα#1|pot_opt	ok	
+cherny-1|50.13|τελευτᾶν#1|art_inf	ok	
+cherny-1|57.7|αἰτήσοντας#1|fut_ptc	ok	
+cherny-1|61.6|ἀλλάξαι#1|pot_opt	ok	
+cherny-1|62.14|φράσαι#1|pot_opt	ok	
+cherny-1|68.4|πείθεσθαι#1|art_inf	ok	
+cherny-1|75.14|αἰτήσοντας#1|fut_ptc	ok	
+cherny-1|79.12|χρησαίμεθα#1|ei_opt	ok	
+cherny-1|50.4|νικᾶν#1|aci	ok	
+cherny-1|60.10|πέμψαι#1|aci	ok	πείθω τινά + inf., accepted like κελεύω
+cherny-1|65.5|πεφιλῆσθαι#1|aci	ok	
+cherny-1|67.5|καταλυθείσης#1|gen_abs	ok	
+cherny-1|73.9|τετροφέναι#1|aci	drop	Δία is the object of τετροφέναι; subject αἴξ is nominative (NCI with λέγεται)
+cherny-1|77.8|διεφθαρμένων#1|gen_abs	ok	
+cherny-2|82.8|ὑβρίζοιεν#1|final_opt	ok	
+cherny-2|85.9|ἀποδιδοῖμεν#1|pot_opt	ok	
+cherny-2|88.13|φρονεῖν#1|art_inf	ok	
+cherny-2|92.5|πρίαιο#1|pot_opt	ok	
+cherny-2|94.4|παρείη#1|iter_opt	ok	
+cherny-2|97.2|γνοίη#1|pot_opt	ok	
+cherny-2|99.3|ἀποσβέσειας#1|pot_opt	ok	
+cherny-2|103.11|εἴη#1|wish_opt	ok	
+cherny-2|106.5|πλευσούμενος#1|fut_ptc	ok	
+cherny-2|109.4|καταπράξειεν#1|ei_opt	ok	
+cherny-2|111.10|αἴσθοιντο#1|final_opt	ok	
+cherny-2|114.9|ἀπώλεσας#1|unreal	ok	
+cherny-2|115.14|σχοῖεν#1|ei_opt	ok	
+cherny-2|116.7|ὀψόμενος#1|fut_ptc	ok	
+cherny-2|119.6|γένοιντο#1|pot_opt	ok	
+cherny-2|121.6|γένοιτό#1|pot_opt	ok	
+cherny-2|122.8|εἴποι#1|pot_opt	ok	
+cherny-2|123.13|εὔξαιο#1|pot_opt	ok	
+cherny-2|124.12|ἑλοίμην#1|pot_opt	ok	
+cherny-2|88.8|πειρωμένου#1|gen_abs	ok	
+cherny-2|91.7|φήσαντος#1|gen_abs	fix	member should be Ποσειδῶνος, not the article τοῦ	Ποσειδῶνος#1
+cherny-2|97.6|ἀναδοθῆναι#1|aci	ok	
+cherny-2|102.1|διαγελώντων#1|gen_abs	ok	
+cherny-2|103.2|θύοντος#1|gen_abs	ok	
+cherny-2|108.5|κελευσάσης#1|gen_abs	ok	
+cherny-2|110.2|λέγοντος#1|gen_abs	ok	
+cherny-2|112.4|κληθῆναί#1|aci	ok	
+cherny-2|115.10|κατασχουσῶν#1|gen_abs	ok	
+cherny-2|118.10|θανόντος#1|gen_abs	ok	
+cherny-2|122.1|πέμψαντος#1|gen_abs	ok	
+cherny-2|123.13|γενέσθαι#1|aci	ok	
+cherny-3|7.1|ἐφοβήθην#1|unreal	ok	
+cherny-3|9.1|διώκοιμι#1|ei_opt	ok	
+cherny-3|13.1|ἀφαιρησομένη#1|fut_ptc	ok	
+cherny-3|22.1|κλαίειν#1|art_inf	ok	
+cherny-3|26.1|εἰσῆλθον#1|unreal	ok	
+cherny-3|31.1|συνεβούλευσας#1|unreal	ok	
+cherny-3|1.1|Ἐμπαγέντων#1|gen_abs	fix	member should be ποδῶν (αὐτῶν is possessive: "their feet")	ποδῶν#1
+cherny-3|4.1|ὁρμωμένων#1|gen_abs	ok	
+cherny-3|14.1|ἐπιθέντος#1|gen_abs	ok	
+cherny-3|17.1|φερόντων#1|gen_abs	ok	
+cherny-3|26.1|εἰσιόντων#1|gen_abs	drop	πολλῶν εἰσιόντων is governed by ἴχνη ("tracks of many going in"), not absolute
+cherny-3|29.1|προτιμᾶσθαι#1|aci	fix	πρόβατα is subject of συγχωρῆσαι; subject of προτιμᾶσθαι is τὸν κύνα	κύνα#1
+kuehner|30.27|κελεύειν#1|art_inf	ok	
+kuehner|36.11|χαίροι#1|final_opt	ok	
+kuehner|38.11|πιστεύσαι#1|pot_opt	ok	
+kuehner|38.14|ἐπιβουλεύσαιεν#1|obl_opt	ok	
+kuehner|42.5|παιδευθεῖεν#1|wish_opt	ok	
+kuehner|44.15|τολμῴην#1|pot_opt	ok	
+kuehner|45.13|τελέοις#1|wish_opt	ok	
+kuehner|46.12|ζηλοῖεν#1|wish_opt	ok	
+kuehner|49.11|ζημιοῖντο#1|wish_opt	ok	
+kuehner|53.8|πείσειε#1|pot_opt	ok	
+kuehner|56.6|κλαύσειε#1|pot_opt	ok	
+kuehner|58.19|ἔλαθεν#1|tygx	ok	
+kuehner|60.17|βούλοιτο#2|obl_opt	ok	
+kuehner|64.15|θείη#1|pot_opt	ok	
+kuehner|67.2|δύναιτο#1|pot_opt	ok	
+kuehner|71.4|εἴποι#1|pot_opt	ok	
+kuehner|72.14|ἦν#2|unreal	ok	
+kuehner|74.9|φθάνει#1|tygx	ok	
+kuehner|45.15|θέλοντος#1|gen_abs	ok	
+kuehner|60.10|καθευδῆσαι#1|aci	ok	
+kuehner|72.4|καθεῖναι#1|aci	drop	Πέδας is the object of καθεῖναι; its subject is Ξέρξην
+white|14.8|ἦν#1|hoste_ind	ok	
+white|36.10|εἶναι#1|prin	ok	
+white|38.2|παρέχοιμεν#1|ei_opt	ok	
+white|38.4|ἔχοι#1|pot_opt	ok	
+white|38.6|δόξειε#1|ei_opt	ok	
+white|38.8|εἴη#1|ei_opt	ok	
+white|39.1|ἄγοι#1|final_opt	ok	
+white|39.6|εἴη#1|final_opt	ok	
+white|39.9|εἴην#2|ei_opt	ok	
+white|40.3|σωθεῖμεν#1|final_opt	ok	
+white|40.5|στερηθεῖμεν#1|pot_opt	ok	
+white|40.8|σῳζοίμεθα#1|pot_opt	ok	
+white|41.2|ἀκούσαιμι#1|ei_opt	ok	
+white|41.5|θαυμάζοιμι#1|pot_opt	ok	
+white|41.9|ἡττῷντο#1|ei_opt	ok	
+white|45.12|βρεχθείη#1|final_opt	ok	
+white|51.13|ἔλεξεν#1|unreal	drop	ἔλεξεν is not modal; ἂν goes with optatives κατακόψειεν / κωλύσειε (pot_opt in indirect speech)
+white|53.4|καταληψομένους#1|fut_ptc	ok	
+white|56.13|εἴην#1|ei_opt	ok	
+white|57.3|ὑπολύοιτο#1|ei_opt	ok	
+white|57.10|δοκοίη#1|ei_opt	ok	
+white|58.6|βούλοιντο#1|iter_opt	ok	
+white|60.9|πορευοίμεθά#1|pot_opt	ok	
+white|60.10|ποιοῖτο#1|pot_opt	ok	
+white|61.6|ἄγοι#1|obl_opt	ok	
+white|61.12|εἰργάσαντο#1|unreal	ok	
+white|63.6|κτείνειαν#1|ei_opt	recode:obl_opt	εἰ = "whether": indirect (deliberative) question after ἐβουλεύοντο, not a condition
+white|64.8|ἐπόνουν#1|hoste_ind	ok	
+white|64.12|δέδοικα#1|hoste_ind	ok	
+white|66.1|ἠρώτησε#1|unreal	drop	ἠρώτησε is not modal; ἂν goes with ἴδοι (pot_opt in indirect question ποῦ ἂν ἴδοι)
+white|67.11|ἔλθοιμι#1|pot_opt	ok	
+white|70.3|εἶεν#1|ei_opt	recode:obl_opt	εἰ = "whether": indirect question after ἠρώτησεν
+white|71.8|εἶπεν#1|unreal	drop	εἶπεν is not modal; ἂν goes with infinitive τυχεῖν (ἄν + inf. in indirect speech)
+white|71.10|δέοι#1|pot_opt	recode:ei_opt	εἰ μάχεσθαι δέοι is the protasis; ἂν belongs to πορευοίμεθα — member should be εἰ
+white|72.8|διώκειν#1|art_inf	ok	
+white|72.11|ταφείησαν#1|pot_opt	ok	
+white|74.5|ἐνθείη#1|final_opt	ok	
+white|75.12|μέλοι#1|obl_opt	ok	
+white|76.13|συναντῆσαι#1|hoste_inf	ok	
+white|77.5|δέοι#1|obl_opt	ok	
+white|78.16|ἔχοι#1|obl_opt	ok	
+white|16.11|ἀθροίζειν#1|aci	ok	
+white|17.10|ἄγειν#1|aci	ok	
+white|23.14|ταχθῆναι#1|aci	ok	
+white|35.11|λέγειν#1|aci	ok	
+white|47.7|συμπέμπειν#1|aci	ok	
+white|50.6|ἥξειν#1|aci	ok	
+white|53.10|ἀγαγεῖν#1|aci	ok	
+white|56.10|λέξαντος#1|gen_abs	ok	
+white|61.1|συντάξαι#1|aci	ok	
+white|69.5|ὑπεσχῆσθαι#1|aci	ok	
+white|77.11|πορευομένων#1|gen_abs	ok	
+rouse|8.1|τίκτει#4|hoste_ind	ok	
+rouse|14.3|καίειν#1|hoste_inf	ok	
+rouse|25.2|ἀριθμοῦμεν#1|hoste_ind	ok	
+rouse|27.1|ἐστίν#1|hoste_ind	ok	
+rouse|29.1|γελῶ#2|hoste_ind	ok	
+rouse|33.1|ἔδοξεν#1|hoste_ind	ok	
+rouse|38.1|ἀκούοις#1|pot_opt	ok	
+rouse|41.1|φυτεύειν#1|hoste_inf	ok	
+rouse|42.2|ἔτυχε#1|tygx	ok	
+rouse|42.3|ποιοῖεν#1|pot_opt	ok	
+rouse|43.1|εἶεν#1|wish_opt	ok	
+rouse|46.1|ἴδοις#1|pot_opt	ok	
+rouse|48.1|λοιδορηθείης#1|final_opt	ok	
+rouse|53.1|ὁρᾶν#1|hoste_inf	recode:art_inf	τοῦ ὁρᾶν is an articular infinitive (cf. τοῦ ἀκούειν); ὥστε here = "and so" with a nominal clause — member should be τοῦ	τοῦ#1
+rouse|55.1|ἐρέττειν#1|hoste_inf	drop	ὥστε goes with the indicative ἔδοξε (hoste_ind); ἐρέττειν depends on ἔδοξε
+rouse|56.2|ἀποφυγεῖν#1|hoste_inf	ok	
+rouse|56.14|ἔχοις#1|pot_opt	ok	
+rouse|56.26|λέγοις#1|wish_opt	ok	
+rouse|57.5|νικᾶν#1|art_inf	ok	
+rouse|58.3|ἔφθασεν#1|tygx	ok	
+rouse|59.4|χρησόμενος#1|fut_ptc	ok	
+rouse|59.6|παύσοιτο#1|obl_opt	ok	
+rouse|61.2|φθάνοις#1|pot_opt	ok	
+rouse|61.2|ποιοίης#1|pot_opt	ok	
+rouse|65.1|σβέσοντες#1|fut_ptc	ok	
+rouse|67.1|ἔλαθεν#1|hoste_ind	ok	
+rouse|69.1|φαίνεσθαι#1|hoste_inf	ok	
+rouse|71.1|θλῖψαι#1|hoste_inf	ok	
+rouse|72.2|γνωρίσειεν#1|pot_opt	ok	
+rouse|73.6|εἴη#1|wish_opt	ok	
+rouse|74.7|ἐνόμιζον#1|unreal	ok	
+rouse|74.8|εἴη#1|pot_opt	ok	
+rouse|74.10|ποιεῖσθαι#1|hoste_inf	ok	
+rouse|75.4|ἔτυχεν#1|tygx	ok	
+rouse|75.4|λέγοις#1|pot_opt	ok	
+rouse|76.1|ὥρμησεν#1|hoste_ind	ok	
+rouse|77.1|εἶναι#2|hoste_inf	ok	
+rouse|78.8|δέξασθαι#1|hoste_inf	ok	
+rouse|79.11|ἐκπηδήσειεν#1|pot_opt	ok	
+rouse|79.11|εἶναι#2|hoste_inf	ok	
+rouse|79.12|παρέχειν#1|hoste_inf	ok	
+rouse|79.15|λέγοιμ’#1|pot_opt	ok	
+rouse|79.15|ἐλαύνοι#1|ei_opt	ok	
+rouse|80.10|σχολάσαις#1|pot_opt	ok	
+rouse|80.35|διετέλουν#1|unreal	ok	
+rouse|80.51|ᾠόμην#1|unreal	ok	
+rouse|81.16|ἀποστῆναι#1|hoste_inf	ok	
+rouse|82.1|κατακεοίμεθα#1|final_opt	ok	
+rouse|82.10|φέροις#1|pot_opt	ok	
+rouse|82.19|μεταστρέψαιμι#1|iter_opt	ok	ὁπότε + opt. of repeated action; main verb κατατρέχει is vivid present
+rouse|82.20|γενησοίμην#1|final_opt	ok	ὅπως + fut. opt. after ἐπιμελούμενος: object clause of effort (secondary sequence), closest listed code
+rouse|83.4|ὀκνήσαιμεν#1|ei_opt	ok	
+rouse|84.1|βουλοίμην#1|pot_opt	ok	
+rouse|84.4|ἔλαβον#1|unreal	ok	
+rouse|84.5|δοίην#1|pot_opt	ok	
+rouse|84.6|λέγοι#1|pot_opt	ok	
+rouse|84.6|πάθοι#1|wish_opt	ok	
+rouse|84.12|ὀψόμενος#1|fut_ptc	ok	
+rouse|90.13|θέλοις#1|pot_opt	ok	
+rouse|99.4|τεμῶν#1|fut_ptc	ok	
+rouse|39.1|χαίρειν#1|aci	ok	
+rouse|54.1|ἑλκομένων#1|gen_abs	ok	
+rouse|56.29|εὐδοκιμῆσαι#1|aci	drop	κακὸν is the object of ἐργασαμένην; subject of εὐδοκιμῆσαι is αὐτὴν (and it is ὥστε + inf. after συνέβη)
+rouse|56.30|λέγοντος#1|gen_abs	ok	
+rouse|61.1|παρεσκευασμένου#1|gen_abs	ok	
+rouse|63.1|πορευομένων#1|gen_abs	ok	
+rouse|74.6|ῥεῖν#1|aci	ok	
+rouse|75.4|εὔξασθαι#1|aci	drop	νησιώτας is the object of λαβεῖν; subject of εὔξασθαι/λαβεῖν is σύ (nominative)
+rouse|77.1|κρατοῦντος#1|gen_abs	ok	
+rouse|79.13|δώσειν#1|aci	ok	
+rouse|80.32|δεῖν#1|aci	drop	δεῖν is impersonal; αὐτὸν is the subject of ἔχειν (αὐτὸν … χάριν ἔχειν after δεῖν)
+rouse|81.13|φερομένων#1|gen_abs	ok	
+rouse|82.13|αἰρομένης#1|gen_abs	ok	
+rouse|83.4|εἰσδέξασθαί#1|aci	ok	
+rouse|84.4|λαμβάνειν#1|aci	drop	χοίνικας is the object of λαμβάνειν (ἔστιν ὑμῖν λαμβάνειν); not governed by ἐπιτρέψητε
+rouse|84.5|ποιεῖν#1|aci	ok	
+rouse|84.6|ψεύδεσθαί#1|aci	ok	
+rouse|84.12|ἐχόντων#1|gen_abs	ok	
+rouse|101.1|παρούσης#1|gen_abs	ok	
+cherny-1|50.8|τολμᾶν#1|art_inf	ok	
+cherny-1|52.12|σιγᾶν#1|art_inf	ok	
+cherny-1|60.8|κελεύσοντα#1|fut_ptc	ok	
+cherny-1|61.8|ἀπαλλάξειεν#1|pot_opt	ok	
+cherny-1|63.2|τιμωρησόμενος#1|fut_ptc	ok	
+cherny-1|70.8|τελεσθείη#1|pot_opt	ok	
+cherny-1|76.1|ᾐσχύνθην#1|unreal	ok	
+cherny-1|79.12|σωθείημεν#1|pot_opt	ok	
+cherny-1|52.19|νοσούσης#1|gen_abs	drop	Ψυχῆς νοσούσης depends on φάρμακον (remedy for a sick soul), not absolute
+cherny-1|61.4|τελευτησάσης#1|gen_abs	ok	
+cherny-1|66.3|πεπρᾶχθαι#1|aci	ok	
+cherny-1|68.10|κρυφθῆναι#1|aci	ok	
+cherny-1|74.7|λέξαντος#1|gen_abs	ok	
+cherny-2|81.9|ὑπερτιθείης#1|wish_opt	ok	
+cherny-2|83.5|ἀφισταίητε#1|pot_opt	ok	
+cherny-2|87.4|ἐπιθησόμενοι#1|fut_ptc	ok	
+cherny-2|89.7|ἀληθεύειν#1|art_inf	ok	
+cherny-2|92.7|γίγνοιτο#1|pot_opt	ok	
+cherny-2|94.8|ἔσοιτο#1|obl_opt	ok	
+cherny-2|97.7|βιοίη#1|obl_opt	ok	
+cherny-2|100.7|Ὄλοιθ’#1|wish_opt	ok	
+cherny-2|104.11|ἦμεν#1|unreal	ok	
+cherny-2|107.9|διαβαῖεν#1|iter_opt	ok	
+cherny-2|109.11|καταληψόμενος#1|fut_ptc	ok	
+cherny-2|112.8|πορευθείη#1|pot_opt	ok	
+cherny-2|114.13|ᾠήθη#1|unreal	ok	
+cherny-2|116.3|ἴδοι#1|pot_opt	ok	
+cherny-2|116.12|πάθοις#1|pot_opt	ok	
+cherny-2|120.1|ἐνθείη#1|final_opt	ok	
+cherny-2|121.6|εἴη#1|obl_opt	recode:ei_opt	εἴη is in the εἰ-clause (εἰ τῶν ἐπιθυμιῶν εἴη πένης); πῶς belongs to the question with γένοιτο
+cherny-2|123.8|ἀποβλέπειν#1|hoste_inf	ok	
+cherny-2|123.14|ἔλθοι#1|ei_opt	ok	
+cherny-2|83.10|προϊστάναι#1|aci	ok	
+cherny-2|89.6|νικηθέντων#1|gen_abs	ok	
+cherny-2|94.2|παρόντος#1|gen_abs	ok	
+cherny-2|100.8|ἀνεῳγμένων#1|gen_abs	ok	
+cherny-2|102.3|εἰδέναι#1|aci	ok	
+cherny-2|103.3|κατέχειν#1|aci	drop	impersonal λέγεται: subject of κατέχειν is πλῆθος θηρίων; Σάμον is its object
+cherny-2|109.4|συστρατεύεσθαι#1|aci	ok	
+cherny-2|110.6|μεμνῆσθαι#1|aci	ok	
+cherny-2|112.5|βεβουλεῦσθαι#1|aci	drop	δόξῃ is personal (subject τις); αὐτὸν is object of ἀποκτείνουσιν
+cherny-2|116.11|ὀφθῆναι#1|aci	ok	
+cherny-2|119.1|στρατεύεσθαι#1|aci	ok	
+cherny-2|122.2|ἀπολομένων#1|gen_abs	fix	member wrong: ναυμαχίας goes with Γενομένης; subject of ἀπολομένων is νεῶν…ἀνθρώπων	νεῶν#1,ἀνθρώπων#1
+cherny-2|124.1|αἰσθήσεσθαι#1|aci	ok	
+cherny-3|8.1|δύναιτ’#1|pot_opt	ok	
+cherny-3|10.1|λεχθείη#1|pot_opt	ok	
+cherny-3|15.1|λαθεῖν#1|tygx	drop	λαθεῖν is an infinitive after δόξασα; no participle with λανθάνω
+cherny-3|24.1|λανθάνουσι#1|tygx	drop	participle of λανθάνουσι is προϊέμενοι, not ἐπαρκούμενοι
+cherny-3|29.1|κλέπτεσθαι#1|hoste_inf	ok	
+cherny-3|32.1|εὐχαρίστησα#1|unreal	ok	
+cherny-3|3.1|φανέντος#1|gen_abs	ok	
+cherny-3|4.1|βασιλεύοντος#1|gen_abs	ok	
+cherny-3|16.1|ἐγχειρίζεσθαι#1|aci	ok	
+cherny-3|17.1|μοχθούντων#1|gen_abs	ok	
+cherny-3|27.1|κατορωρύχθαι#1|aci	ok	
+cherny-3|30.1|ξηρανθείσης#1|gen_abs	ok	
+kuehner|30.27|πράττειν#1|art_inf	ok	
+kuehner|36.16|Ἀποτρέποιτε#1|wish_opt	ok	
+kuehner|38.11|πιστεύσειε#1|obl_opt	recode:pot_opt	Τίς ἂν πιστεύσειε: potential optative with ἄν (Kühner gives two forms), not oblique
+kuehner|39.12|λανθάνει#1|tygx	ok	
+kuehner|44.11|πεινῆν#1|prin	ok	
+kuehner|44.16|διψῴη#1|pot_opt	ok	
+kuehner|45.14|εὐτυχοῖτε#1|wish_opt	ok	
+kuehner|46.13|ἐλευθεροῖεν#1|final_opt	ok	
+kuehner|50.2|λογίζεσθαι#1|art_inf	ok	
+kuehner|55.4|Αἰσχυνθείην#1|pot_opt	ok	
+kuehner|57.6|πεπωκέναι#1|art_inf	ok	
+kuehner|59.5|εὕροις#1|pot_opt	ok	
+kuehner|61.1|γήμαι#1|ei_opt	recode:obl_opt	εἰ γήμαι is an indirect question (whether the wise man would marry) after ἐρωτήσαντα
+kuehner|65.13|δοίη#1|wish_opt	ok	
+kuehner|68.3|θεῖτο#1|pot_opt	ok	
+kuehner|71.12|Πριαίμην#1|wish_opt	ok	
+kuehner|73.1|ἐπιθυμεῖν#1|prin	ok	
+kuehner|74.10|ἔλαθεν#1|tygx	ok	
+kuehner|52.20|μεταλλαχθέντος#1|gen_abs	ok	
+kuehner|68.4|τεθνάναι#1|aci	ok	
+kuehner|72.20|προσιόντος#1|gen_abs	ok	
+white|17.14|ὑποπτεύει#1|hoste_ind	ok	
+white|37.11|λέγειν#1|prin	ok	
+white|38.2|ἔχοιτ’#1|pot_opt	ok	
+white|38.4|ἔχοιεν#1|ei_opt	ok	
+white|38.6|ποιήσαιτε#1|pot_opt	ok	
+white|38.8|συνάγοιεν#1|pot_opt	ok	
+white|39.2|ἔχοι#1|final_opt	ok	
+white|39.7|εἶτε#1|pot_opt	ok	
+white|39.9|εἴην#3|pot_opt	ok	
+white|40.4|ἔχοι#1|pot_opt	ok	
+white|40.6|πιεζοίμεθα#1|ei_opt	ok	
+white|40.8|ἔχοιμεν#1|pot_opt	ok	
+white|41.2|τιμωρησαίμην#1|pot_opt	ok	
+white|41.5|πειρῷντο#1|pot_opt	recode:ei_opt	πειρῷντο is in the εἰ-clause; ἂν goes with θαυμάζοιμι
+white|41.9|σωθεῖεν#1|pot_opt	ok	
+white|48.11|ἐφοβήθησαν#1|hoste_ind	ok	
+white|51.13|ἐπιτρέψειεν#1|pot_opt	recode:ei_opt	ἐπιτρέψειεν is in the εἰ-clause; ἂν goes with κατακόψειεν/κωλύσειε
+white|55.5|στρατοπεδεύοιτο#1|ei_opt	ok	
+white|56.13|δόξαιμι#1|pot_opt	ok	
+white|57.5|ἐποίησε#1|unreal	ok	
+white|58.3|φοβοίμην#1|pot_opt	ok	
+white|58.7|προσεκύνησαν#1|unreal	ok	
+white|60.9|δέοι#1|pot_opt	recode:ei_opt	δέοι is in εἰ μάχεσθαι δέοι; ἂν goes with πορευοίμεθα/μαχοίμεθα
+white|60.10|παρῄνει#1|unreal	drop	παρῄνει is a plain imperfect; ἂν belongs to πῶς ἂν ποιοῖτο
+white|61.7|βούλοιτο#1|obl_opt	ok	
+white|62.11|βούλοιο#1|ei_opt	ok	
+white|63.10|ἀκούοι#1|obl_opt	ok	
+white|64.10|πορευοίμεθά#1|pot_opt	ok	
+white|65.2|εἶπον#1|unreal	drop	εἶπον is a plain aorist; ἂν belongs to ἂν φύγοιεν
+white|66.1|ἴδοι#1|pot_opt	ok	
+white|68.6|ἀπεκτόνοι#1|obl_opt	ok	
+white|70.11|ἐπορεύετο#1|hoste_ind	ok	
+white|71.8|φλυαροίη#1|pot_opt	recode:obl_opt	φλυαροίη is oblique opt. after εἶπεν ὅτι; ἂν belongs to ἂν τυχεῖν
+white|71.10|μαχοίμεθα#1|pot_opt	ok	
+white|72.10|συλλεγεῖεν#1|ei_opt	ok	
+white|73.4|εἴη#1|pot_opt	ok	
+white|74.10|εἶναι#1|hoste_inf	ok	
+white|75.12|ἔχοι#1|final_opt	recode:obl_opt	ὅπως καλῶς ἔχοι is an object clause after μέλοι in reported speech (oblique for fut. ind.), not purpose
+white|76.13|παραγγέλλοι#1|ei_opt	recode:obl_opt	εἴ τι παραγγέλλοι is an indirect question after ἤρετο
+white|77.13|ἐξικνεῖσθαι#1|prin	ok	
+white|79.4|ἀπίοιμεν#1|pot_opt	ok	
+white|16.11|ἐπιβουλεύειν#1|aci	ok	governing verb is ἐνόμιζε (ὡς ἔλεγε is parenthetical)
+white|18.13|στρατεύειν#1|aci	ok	
+white|24.8|τάττειν#1|aci	ok	
+white|36.11|διαβαίνειν#1|aci	ok	
+white|49.2|ἰέναι#1|aci	ok	
+white|50.8|προσήκειν#1|aci	ok	
+white|53.10|ταχθῆναι#1|aci	ok	
+white|56.10|ἀδικῆσαι#1|aci	drop	αὐτόν is object of ἠρώτησεν; ὁμολογεῖς ἀδικῆσαι has no accusative subject
+white|61.15|βουλήσεσθαι#1|aci	ok	
+white|70.9|ἀπεστάλθαι#1|aci	ok	
+white|78.8|οἴχεσθαι#1|aci	drop	Κῦρον goes with ᾔδεσαν…τεθνηκότα; subject of οἴχεσθαι is unexpressed
+rouse|9.1|ζητεῖν#1|art_inf	ok	
+rouse|16.8|ἐσθίειν#1|art_inf	ok	
+rouse|26.1|ἔχομεν#2|hoste_ind	ok	
+rouse|27.1|ῥεῖ#1|hoste_ind	ok	
+rouse|29.1|ἔχει#1|hoste_ind	ok	
+rouse|34.1|εὕροις#1|wish_opt	ok	
+rouse|38.1|τρυφᾶν#1|art_inf	ok	
+rouse|41.1|κατατέμνειν#1|art_inf	ok	
+rouse|42.3|μεταλλάττοιεν#1|pot_opt	ok	
+rouse|42.3|εἶναι#2|hoste_inf	ok	
+rouse|43.1|ἔχοιμι#1|wish_opt	ok	
+rouse|47.1|ἐκέλευον#1|hoste_ind	ok	
+rouse|49.1|ἰέναι#1|prin	ok	
+rouse|53.1|ἀκούειν#1|art_inf	ok	
+rouse|56.1|ἀκούοιμεν#1|pot_opt	ok	
+rouse|56.8|λέγοις#1|pot_opt	ok	
+rouse|56.14|τύχω#1|tygx	ok	
+rouse|56.27|κελεύοι#1|iter_opt	ok	
+rouse|57.5|ἐνικήσαμεν#1|unreal	ok	
+rouse|58.3|τιμωροῖντο#1|final_opt	ok	
+rouse|59.4|ἐστιν#1|hoste_ind	ok	
+rouse|59.8|γένοιτο#1|wish_opt	ok	
+rouse|61.2|ἀμφικαλύψαι#1|prin	ok	
+rouse|62.3|εἶχε#1|unreal	ok	
+rouse|65.1|ἀμέλξαι#1|art_inf	ok	
+rouse|67.3|γενέσθαι#1|hoste_inf	ok	
+rouse|69.1|λανθάνομεν#1|tygx	drop	participle of λανθάνομεν is φεύγοντες; φοβούμενοι is circumstantial
+rouse|71.4|ἐνόμιζέ#1|unreal	ok	
+rouse|73.6|χαίροις#1|wish_opt	ok	
+rouse|74.1|ἔδακον#1|unreal	ok	
+rouse|74.7|στρέφειν#1|hoste_inf	ok	
+rouse|74.8|λέγοις#1|pot_opt	ok	
+rouse|74.12|εἴη#1|obl_opt	ok	
+rouse|75.4|εἴη#1|ei_opt	recode:obl_opt	εἴ τι εἴη is an indirect question after ἠρώτησε
+rouse|75.4|ἀλεῖν#3|art_inf	ok	
+rouse|77.1|λέγοιεν#1|pot_opt	ok	
+rouse|78.2|γενέσθαι#1|hoste_inf	ok	
+rouse|79.10|ἑστιᾶν#1|hoste_inf	ok	
+rouse|79.11|ποιοίη#1|pot_opt	ok	
+rouse|79.12|ἔλαθε#1|tygx	ok	
+rouse|79.12|ἐνόμισεν#1|unreal	ok	
+rouse|79.15|μηνύσαιμ’#1|pot_opt	ok	
+rouse|79.15|ἀπόλοιτο#1|wish_opt	ok	
+rouse|80.26|εἰπεῖν#1|prin	ok	
+rouse|80.35|δεῖ#2|hoste_ind	ok	
+rouse|81.4|γενέσθαι#1|hoste_inf	ok	
+rouse|81.16|φθάσῃ#1|tygx	ok	
+rouse|82.1|εἴη#1|obl_opt	ok	
+rouse|82.17|κηλεῖν#1|hoste_inf	ok	
+rouse|82.19|γενέσθαι#1|hoste_inf	ok	
+rouse|82.20|δυναίμην#1|pot_opt	ok	
+rouse|83.4|ἀφεῖμεν#1|pot_opt	ok	
+rouse|84.1|σωθείη#1|pot_opt	ok	
+rouse|84.4|φθάνοιμεν#1|pot_opt	ok	
+rouse|84.5|ἀποκεκρύφθαι#1|hoste_inf	ok	
+rouse|84.6|πιστεύσειέ#1|pot_opt	ok	
+rouse|84.7|ἐτύχομεν#1|tygx	ok	
+rouse|86.14|δανειζοίμην#1|pot_opt	ok	
+rouse|94.2|κλέψαι#1|hoste_inf	ok	
+rouse|100.4|λέγοιμ’#1|pot_opt	ok	
+rouse|42.2|ἀποχωρησάσης#1|gen_abs	ok	
+rouse|56.1|ἐσθιόντων#1|gen_abs	ok	
+rouse|56.29|μαθεῖν#1|aci	ok	
+rouse|58.2|πνέοντος#1|gen_abs	ok	
+rouse|61.2|ἀμφιέσασθαι#1|aci	drop	χλαῖναν is the object of ἀμφιέσασθαι; χρή has no acc. subject here
+rouse|68.2|δοῦναι#1|aci	ok	
+rouse|74.6|καλεῖσθαι#1|aci	ok	
+rouse|75.4|εὔχεσθαι#1|aci	ok	
+rouse|77.2|ἐγγιγνομένου#1|gen_abs	ok	
+rouse|79.15|ἀπατήσειν#1|aci	drop	σ’ is the subject of ἀπατήσειν; πολλοὺς is its object
+rouse|80.35|ἐπιτεθῆναι#1|aci	drop	subject of ἐπιτεθῆναι is ταῦτα; κόσμον is predicate (as an ornament)
+rouse|81.17|φαινομένων#1|gen_abs	ok	
+rouse|82.16|ἀρχομένου#1|gen_abs	ok	
+rouse|84.1|συλλαμβάνοντος#1|gen_abs	ok	
+rouse|84.4|ἀπέχεσθαι#1|aci	ok	
+rouse|84.5|ἐᾶν#1|aci	drop	τούτους is the object of ἐᾶν (impersonal ἐμοὶ δοκεῖ), not its subject
+rouse|84.6|διαγόντων#1|gen_abs	ok	
+rouse|86.9|σωθείσης#1|gen_abs	ok	
+rouse|101.4|νικᾶν#1|aci	fix	subject NP is γνώμην…τὴν πλείοσιν δοκοῦσαν; better member: γνώμην	γνώμην#1
+cherny-1|50.9|ζῆν#1|art_inf	ok	
+cherny-1|52.12|λαλεῖν#1|art_inf	ok	
+cherny-1|60.10|πείσοντας#1|fut_ptc	ok	
+cherny-1|62.11|βούλοιτο#1|iter_opt	ok	
+cherny-1|64.5|πεφροντίκοις#1|wish_opt	ok	
+cherny-1|74.4|ἀπαγγελοῦντας#1|fut_ptc	drop	substantival τοὺς … ἀπαγγελοῦντας (with article: 'the men to announce'), not a bare purpose participle
+cherny-1|79.4|ποιεῖν#1|art_inf	ok	
+cherny-1|79.13|ἐπαύετ’#1|unreal	ok	
+cherny-1|53.5|δεῖσθαι#1|aci	ok	
+cherny-1|62.10|σῶσαι#1|aci	ok	
+cherny-1|66.13|κεκρύφθαι#1|aci	ok	
+cherny-1|71.9|φευξεῖσθαι#1|aci	ok	
+cherny-1|75.10|ἀποκτεῖναι#1|aci	ok	
+cherny-2|81.11|ἀδικοῖτε#1|wish_opt	ok	
+cherny-2|84.11|τυγχάνει#1|tygx	ok	
+cherny-2|87.6|στρατεύοιτο#1|ei_opt	recode:obl_opt	ἐπηρώτησε εἰ στρατεύοιτο = indirect question 'whether', not a condition
+cherny-2|89.7|εὐεργετεῖν#1|art_inf	ok	
+cherny-2|92.7|ἐπίσταιτο#1|ei_opt	ok	
+cherny-2|95.7|εἰδείη#1|pot_opt	ok	
+cherny-2|97.8|διαβαῖεν#1|pot_opt	ok	
+cherny-2|101.13|νουθετεῖν#1|art_inf	ok	
+cherny-2|105.10|εἴην#1|wish_opt	ok	
+cherny-2|107.13|δύναιο#1|pot_opt	ok	
+cherny-2|111.4|ἀναλώσοντας#1|fut_ptc	ok	
+cherny-2|113.6|ἀλέξαιντο#1|pot_opt	ok	
+cherny-2|115.4|ἕψοιντο#1|ei_opt	ok	
+cherny-2|116.3|ἀκούσαι#1|pot_opt	ok	
+cherny-2|117.11|γένοιτο#1|pot_opt	ok	
+cherny-2|120.2|τολμήσειεν#1|pot_opt	ok	
+cherny-2|121.10|γίγνοιτ’#1|pot_opt	ok	
+cherny-2|123.8|δεηθείη#1|iter_opt	ok	
+cherny-2|124.4|μεθύοιεν#1|final_opt	ok	
+cherny-2|85.12|διδόντος#1|gen_abs	ok	
+cherny-2|89.7|δεδόσθαι#1|aci	ok	
+cherny-2|95.1|προειδέναι#1|aci	ok	
+cherny-2|101.1|Τελευτήσαντος#1|gen_abs	ok	
+cherny-2|102.8|πληθούσης#1|gen_abs	ok	
+cherny-2|104.8|παρούσης#1|gen_abs	ok	
+cherny-2|109.6|ἐζεῦχθαι#1|aci	ok	
+cherny-2|111.1|τεθνάναι#1|aci	ok	
+cherny-2|114.8|κεχαρῆσθαι#1|aci	ok	
+cherny-2|117.10|ἐξενεχθῆναι#1|aci	ok	
+cherny-2|119.2|ἐμπεσόντος#1|gen_abs	ok	
+cherny-2|122.4|γενομένης#1|gen_abs	ok	
+cherny-2|124.15|ἀφικέσθαι#1|aci	ok	
+cherny-3|8.1|τιμωρήσασθαι#2|art_inf	ok	
+cherny-3|12.1|γένοιτο#1|pot_opt	ok	
+cherny-3|20.1|ἐξανασπάσαι#1|ei_opt	ok	
+cherny-3|25.1|λανθάνουσι#1|tygx	fix	wrong member: ἐπιβουλεύοντες is the substantival subject (οἱ … ἐπιβουλεύοντες); the participle with λανθάνουσι is προσαπολλύντες — re-mark with that member	προσαπολλύντες#1
+cherny-3|29.1|προφυλάττοιμι#1|ei_opt	ok	
+cherny-3|32.1|χρήσαιτ’#1|pot_opt	ok	
+cherny-3|4.1|βουλευσαμένων#1|gen_abs	ok	
+cherny-3|5.1|ἐπιφανέντων#1|gen_abs	ok	
+cherny-3|16.1|γενήσεσθαι#1|aci	ok	
+cherny-3|21.1|παραινοῦντος#1|gen_abs	fix	wrong member: φύσεως depends on πόρρω; subject of the gen. abs. is Τοῦ (δέ) — re-mark Τοῦ δὲ παραινοῦντος	Τοῦ#1
+cherny-3|28.1|κοιμωμένου#1|gen_abs	ok	
+cherny-3|32.1|παραγενομένων#1|gen_abs	ok	
+kuehner|34.8|λέγειν#1|art_inf	ok	
+kuehner|36.17|κεύθοις#1|wish_opt	ok	
+kuehner|38.12|ἀνύσαιμι#1|wish_opt	ok	
+kuehner|39.14|βουλεύοιντο#1|wish_opt	ok	
+kuehner|44.11|διψῆν#1|prin	ok	
+kuehner|44.16|πεινῴη#1|pot_opt	ok	
+kuehner|45.15|πλέοις#1|pot_opt	ok	
+kuehner|47.12|ἀγαπῷντο#1|wish_opt	ok	
+kuehner|51.5|ἐξαλείψειεν#1|pot_opt	ok	
+kuehner|55.4|φανείην#1|ei_opt	ok	
+kuehner|57.9|ἀποτίσαιντο#1|wish_opt	ok	
+kuehner|59.20|γένοιθ’#1|wish_opt	ok	
+kuehner|63.15|Παρασταίητε#1|wish_opt	ok	
+kuehner|65.19|διδοῖεν#1|wish_opt	ok	
+kuehner|69.10|προδίδοιο#1|wish_opt	ok	
+kuehner|71.13|ἐρᾶν#1|prin	ok	
+kuehner|73.2|ἀνακαύσειας#1|pot_opt	ok	
+kuehner|74.14|ῥυῆναι#1|hoste_inf	ok	
+kuehner|56.13|τακέντος#1|gen_abs	ok	
+kuehner|71.4|διδάσκειν#1|aci	ok	
+kuehner|73.8|συμπαγῆναι#1|aci	ok	
+white|31.7|ἔσχεν#1|unreal	ok	
+white|38.1|ποιήσειεν#1|ei_opt	ok	
+white|38.3|νικήσαιμεν#1|ei_opt	ok	
+white|38.5|ἀπάγοιμι#1|ei_opt	ok	
+white|38.7|κλείσειαν#1|ei_opt	ok	
+white|38.9|πέμψειεν#1|ei_opt	ok	
+white|39.4|εἴησαν#1|final_opt	ok	strictly an object clause of effort after ἐπεμελεῖτο ὅπως (opt. in secondary sequence); final_opt is the closest code
+white|39.7|πορίζοιτε#1|ei_opt	ok	
+white|40.2|πλησιάζοιεν#1|ei_opt	ok	
+white|40.4|ψηφίσαιντο#1|ei_opt	ok	
+white|40.6|πορευοίμεθα#1|pot_opt	ok	
+white|40.10|συμβουλευοίμην#1|final_opt	ok	
+white|41.4|νικῷεν#1|ei_opt	ok	
+white|41.7|ἔχοιμεν#1|ei_opt	ok	
+white|41.10|μισθοῖτο#1|pot_opt	ok	
+white|50.9|εἶναι#1|hoste_inf	ok	
+white|51.13|κατακόψειεν#1|pot_opt	ok	
+white|55.5|ὁπλίσαιντο#1|pot_opt	ok	
+white|57.1|ὑπόσχοιτό#1|ei_opt	ok	
+white|57.7|ἐπαινοίη#1|pot_opt	ok	
+white|58.3|πέμψειεν#1|pot_opt	drop	ἂν belongs to φοβοίμην (pot_opt); πέμψειεν is an optative in the relative clause ᾧ … πέμψειεν without ἄν — re-mark head φοβοίμην
+white|58.7|ἐβούλοντο#1|unreal	drop	ἂν belongs to προσεκύνησαν (unreal); ἐβούλοντο is the plain verb of the relative clause ὃν μὴ ἐβούλοντο — re-mark head προσεκύνησαν
+white|60.9|μαχοίμεθα#1|pot_opt	ok	
+white|61.3|μαχούμενον#1|fut_ptc	ok	
+white|61.8|ἔσοιτο#1|obl_opt	ok	
+white|62.11|εἴης#1|pot_opt	ok	
+white|63.11|μένοιεν#1|ei_opt	recode:obl_opt	ἐβουλεύετο εἰ μένοιεν ἢ πορεύοιντο = indirect (deliberative) question 'whether', not a condition
+white|64.10|δέοι#1|ei_opt	ok	
+white|65.2|φύγοιεν#1|pot_opt	ok	
+white|67.4|καύσοντας#1|fut_ptc	ok	
+white|68.13|σημανοῦντα#1|fut_ptc	ok	
+white|71.4|ἀνοίξειαν#1|ei_opt	ok	
+white|71.8|λέγοι#1|pot_opt	recode:obl_opt	ἂν goes with the infinitive τυχεῖν, not with λέγοι; λέγοι is an oblique optative in the ὅστις-clause after εἶπεν ὅτι (drop member ἂν)
+white|72.2|πορευθείη#1|ei_opt	ok	
+white|72.10|κινδυνεύσειεν#1|pot_opt	ok	
+white|73.4|τύχοιεν#1|pot_opt	recode:ei_opt	ἂν belongs to εἴη (οὐκ ἂν εἴη θαυμαστόν); τύχοιεν is εἰ + optative (member should be εἰ; also a τυγχάνω + ptc μαθόντες)
+white|75.3|ἠρώτων#1|unreal	drop	ἠρώτων is a plain imperfect; ἂν belongs to δοῖεν (pot. opt. kept in the indirect question) — re-mark as pot_opt on δοῖεν
+white|76.8|ἐβουλεύοντο#1|unreal	drop	ἐβουλεύοντο is a plain imperfect; ἂν belongs to διαβαῖεν (ὅπως ἂν διαβαῖεν, pot. opt. in indirect question) — re-mark on διαβαῖεν
+white|76.14|εἴη#1|obl_opt	ok	
+white|78.10|ἄγοιτο#1|obl_opt	ok	
+white|79.8|διαβαίη#1|final_opt	ok	
+white|17.7|λέγειν#1|aci	ok	
+white|19.12|ἥκειν#1|aci	ok	
+white|33.11|ἔχειν#1|aci	ok	
+white|42.3|ἡγεῖσθαι#1|aci	ok	
+white|49.12|ἕπεσθαι#1|aci	ok	
+white|52.10|λαμβάνειν#1|aci	ok	
+white|56.6|κελεύσαντος#1|gen_abs	ok	
+white|59.14|ἡγεῖσθαι#1|aci	ok	
+white|68.1|μαχεῖσθαι#1|aci	ok	
+white|74.2|θέσθαι#1|aci	ok	
+white|80.3|ἀφιέναι#1|aci	ok	
+rouse|9.2|πάρεστιν#1|hoste_ind	ok	
+rouse|20.1|γράφομεν#3|hoste_ind	ok	
+rouse|26.1|ἔχομεν#4|hoste_ind	ok	
+rouse|28.1|δοκοῦσιν#1|hoste_ind	ok	
+rouse|30.1|βλέπουσι#1|hoste_ind	ok	
+rouse|36.1|ἦσαν#3|hoste_ind	ok	
+rouse|38.1|ἡσυχάζειν#1|art_inf	ok	
+rouse|41.1|καίειν#1|art_inf	ok	
+rouse|42.3|εἶναι#1|hoste_inf	ok	
+rouse|43.1|βουκολεῖν#1|art_inf	ok	
+rouse|44.1|διατρίβοιεν#1|final_opt	ok	
+rouse|47.1|πιστεύοιεν#1|ei_opt	ok	
+rouse|52.1|ὀνομάζομεν#1|hoste_ind	ok	
+rouse|53.1|ὁρᾶν#2|art_inf	ok	
+rouse|56.2|αἰτήσοντας#1|fut_ptc	ok	
+rouse|56.9|ναυμαχήσοντες#1|fut_ptc	ok	
+rouse|56.23|ἔπαιον#1|hoste_ind	drop	Aeschylus Pers. 424: ὥστε = 'like' (comparative: ὥστε θύννους), not a result clause
+rouse|56.27|παρεῖναι#2|hoste_inf	ok	
+rouse|57.5|ἄρξαι#1|art_inf	ok	
+rouse|58.3|δήσοντες#1|fut_ptc	ok	
+rouse|59.5|χρησόμενος#1|fut_ptc	ok	
+rouse|60.2|εἰσίν#1|hoste_ind	ok	
+rouse|61.2|πήξαις#1|pot_opt	ok	
+rouse|63.12|ἐστιν#1|hoste_ind	ok	
+rouse|67.1|περιδῆσαι#1|hoste_inf	ok	
+rouse|67.3|ἐπέσομεν#1|hoste_ind	ok	
+rouse|70.1|λέγοις#1|wish_opt	ok	
+rouse|71.5|ἐδόκουν#1|hoste_ind	ok	
+rouse|73.6|δέξαισθε#1|wish_opt	ok	
+rouse|74.1|ἔφθασας#1|tygx	ok	
+rouse|74.8|ἔχοιμί#1|wish_opt	ok	
+rouse|74.10|λάθοιμι#1|final_opt	ok	
+rouse|74.12|κατέβης#1|unreal	ok	
+rouse|75.4|ποιήσειαν#1|wish_opt	ok	
+rouse|76.1|ληψόμενος#1|fut_ptc	ok	
+rouse|77.1|λάβοιεν#1|ei_opt	ok	
+rouse|78.7|διώκουσί#1|hoste_ind	ok	
+rouse|79.10|συνεστιασομένη#1|fut_ptc	ok	
+rouse|79.11|ἔλαθεν#1|tygx	ok	
+rouse|79.12|ἔφθασεν#1|tygx	ok	
+rouse|79.13|ἔλαθεν#1|tygx	drop	τὸ γενόμενον is the substantival subject ('what happened did not escape her'); no λανθάνω + supplementary participle
+rouse|79.15|ὑπόσχοιο#1|ei_opt	ok	
+rouse|79.17|εἴην#1|wish_opt	ok	
+rouse|80.32|ἔλαβεν#1|unreal	ok	
+rouse|80.39|γένοιτο#1|wish_opt	ok	
+rouse|81.8|πεσεῖν#1|hoste_inf	ok	
+rouse|82.1|ἐτύχομεν#1|tygx	ok	
+rouse|82.2|πίνοιμεν#1|pot_opt	ok	
+rouse|82.19|ἀναδήσων#1|fut_ptc	ok	
+rouse|82.19|ἀναστρέψαιμι#1|iter_opt	ok	
+rouse|82.20|λέγοις#1|pot_opt	ok	
+rouse|84.1|ἐτύγχανον#1|tygx	ok	
+rouse|84.2|ἐτύχομεν#1|tygx	ok	
+rouse|84.5|τυγχάνοιεν#1|pot_opt	ok	
+rouse|84.5|καταγελᾶν#1|hoste_inf	ok	
+rouse|84.6|εἴη#1|wish_opt	ok	
+rouse|84.9|ἔτυχε#1|unreal	ok	
+rouse|89.6|εἰσίν#1|hoste_ind	ok	
+rouse|94.4|γένοιτο#1|pot_opt	ok	
+rouse|100.5|δύνασθαι#1|hoste_inf	ok	
+rouse|54.1|διαθεόντων#1|gen_abs	ok	
+rouse|56.29|ἀποθανόντος#1|gen_abs	ok	
+rouse|56.29|εἰπεῖν#3|aci	ok	
+rouse|58.2|γενομένου#1|gen_abs	ok	
+rouse|62.1|ἀρχομένου#1|gen_abs	ok	
+rouse|71.1|ἀκμαζούσης#1|gen_abs	ok	
+rouse|74.6|ἐπιλιπόντων#1|gen_abs	ok	
+rouse|75.4|πιεσθῆναι#1|aci	ok	
+rouse|77.2|γενομένου#1|gen_abs	ok	
+rouse|79.17|μηνύειν#1|aci	ok	
+rouse|81.10|ἑστώτων#1|gen_abs	ok	
+rouse|82.12|αἰρομένου#1|gen_abs	ok	
+rouse|83.2|γενομένης#1|gen_abs	ok	
+rouse|84.2|ἀποθανόντος#1|gen_abs	ok	
+rouse|84.4|πυρσεύειν#1|aci	ok	
+rouse|84.5|εἰπόντος#1|gen_abs	ok	
+rouse|84.7|λέγοντος#1|gen_abs	ok	
+rouse|96.2|πνέοντος#1|gen_abs	ok	
+cherny-1|50.11|ζῆν#1|art_inf	ok	
+cherny-1|55.8|δηλοῖτο#1|pot_opt	ok	
+cherny-1|61.3|φυλάξειαν#1|wish_opt	ok	
+cherny-1|62.12|ἁρπάσαι#1|art_inf	ok	
+cherny-1|65.2|ἐμεμαστίγωσο#1|unreal	ok	
+cherny-1|75.5|φθείρειαν#1|wish_opt	ok	
+cherny-1|79.4|κελεῦσαι#1|art_inf	ok	
+cherny-1|48.8|ἀγορευόντων#1|gen_abs	ok	
+cherny-1|56.9|καθεύδειν#1|aci	ok	
+cherny-1|64.11|ἕπεσθαι#1|aci	ok	
+cherny-1|67.4|φονευθέντων#1|gen_abs	ok	
+cherny-1|72.10|τραφῆναι#1|aci	ok	
+cherny-1|76.7|διαφθαρήσεσθαι#1|aci	ok	
+cherny-2|81.11|προστιθεῖτε#1|wish_opt	ok	
+cherny-2|85.2|διδοίη#1|pot_opt	ok	
+cherny-2|87.6|προσθεῖτο#1|ei_opt	recode:obl_opt	indirect question after ἐπηρώτησε (εἰ = whether), not a condition
+cherny-2|91.6|ὄναιτ’#1|wish_opt	drop	question 'would a man benefit…?' (potential sense, ἄν missing in this text), not a wish
+cherny-2|93.2|ἰοίην#1|pot_opt	ok	
+cherny-2|97.1|τολμήσειαν#1|iter_opt	ok	
+cherny-2|99.3|ἀνακαύσειας#1|pot_opt	ok	
+cherny-2|102.1|ἦν#2|unreal	ok	
+cherny-2|106.1|θαυμάσειε#1|pot_opt	ok	
+cherny-2|108.4|εἴη#1|obl_opt	ok	
+cherny-2|111.10|ἀποθάνοι#1|iter_opt	ok	
+cherny-2|113.8|εἴη#1|obl_opt	ok	
+cherny-2|115.6|Ἑλοίμην#1|pot_opt	ok	
+cherny-2|116.7|συνεσόμενος#1|fut_ptc	ok	
+cherny-2|118.7|περιγένοιντο#1|ei_opt	ok	
+cherny-2|121.2|λαθεῖν#1|tygx	ok	
+cherny-2|122.3|φύγοιεν#1|final_opt	ok	
+cherny-2|123.11|βουλεύειν#1|art_inf	ok	
+cherny-2|124.11|εὐεργετήσειεν#1|pot_opt	ok	
+cherny-2|86.5|προδοῦναι#1|aci	ok	
+cherny-2|90.3|σπεῖραι#1|aci	ok	
+cherny-2|96.3|κειμένων#1|gen_abs	ok	
+cherny-2|101.5|κολάζεσθαι#1|aci	ok	
+cherny-2|102.9|λέγοντός#1|gen_abs	ok	
+cherny-2|107.5|κλαπέντος#1|gen_abs	ok	could also be gen. of the crime with δίκην ἔτισεν; gen. abs. reading accepted
+cherny-2|109.6|διεσκάφθαι#1|aci	ok	
+cherny-2|111.2|ἀποτμηθείσης#1|gen_abs	ok	
+cherny-2|115.2|τυραννεύοντος#1|gen_abs	ok	
+cherny-2|118.6|παρόντων#1|gen_abs	drop	Φίλων is the object of μέμνησο (μιμνῄσκομαι + gen.), participles agree with it; not gen. abs.
+cherny-2|121.3|ἀφιέντων#1|gen_abs	ok	
+cherny-2|123.4|διαφθαρῆναι#1|aci	ok	
+cherny-3|6.1|ἦν#1|unreal	ok	
+cherny-3|9.1|εἴην#1|pot_opt	ok	
+cherny-3|12.1|ἔχοι#1|ei_opt	ok	
+cherny-3|20.1|βλάψαι#1|art_inf	ok	
+cherny-3|26.1|ἔχοι#1|obl_opt	ok	
+cherny-3|29.1|δύναισθε#1|pot_opt	ok	
+cherny-3|1.1|ἐκχυθέντος#1|gen_abs	ok	
+cherny-3|4.1|χειροτονεῖσθαι#1|aci	ok	
+cherny-3|8.1|ἐλθόντος#1|gen_abs	ok	
+cherny-3|17.1|τρίζοντος#1|gen_abs	ok	
+cherny-3|26.1|καταναλωθέντων#1|gen_abs	ok	
+cherny-3|28.1|περισωθῆναι#1|aci	ok	
+cherny-3|32.1|πυνθανομένων#1|gen_abs	fix	τοῦ δρυτόμου is the person asked (πυνθάνομαι τινος); subject of πυνθανομένων is τῶν κυνηγῶν — re-mark with κυνηγῶν	κυνηγῶν#1
+kuehner|34.8|πράττειν#1|art_inf	ok	
+kuehner|38.4|ἐπιβουλεύσοιεν#1|obl_opt	ok	
+kuehner|38.13|Ἀκούσαις#1|wish_opt	drop	Kühner paradigm list of alternative aorist optative forms, not a sentence
+kuehner|41.3|πορεύσοιτο#1|obl_opt	ok	
+kuehner|44.14|ἀγαπῷεν#1|wish_opt	ok	
+kuehner|44.18|ζῆν#1|art_inf	ok	
+kuehner|46.3|ἐξισοῖς#1|pot_opt	ok	ἐξισοῖς / ἐξισοίης are listed alternative optative forms; ἐξισοῖς also = pres. ind.
+kuehner|49.7|ταπεινοῖτο#1|wish_opt	ok	
+kuehner|51.14|τερφθείης#1|pot_opt	ok	
+kuehner|55.16|εὐφρανθείης#1|pot_opt	ok	
+kuehner|57.13|εὐδαιμονοίης#1|pot_opt	ok	
+kuehner|60.17|βούλοιτο#1|ei_opt	recode:obl_opt	indirect question after ἐρωτηθείς (εἰ = whether), not a condition
+kuehner|64.8|μετατιθείη#1|pot_opt	ok	
+kuehner|66.12|ὀμνύοιτε#1|wish_opt	ok	
+kuehner|70.7|σβεννύοιτο#1|wish_opt	ok	
+kuehner|72.13|εἴην#1|wish_opt	ok	
+kuehner|73.11|ἐξολέσειεν#1|wish_opt	ok	
+kuehner|38.17|κινδυνεῦσαι#1|aci	ok	
+kuehner|56.13|περιῤῥυέντων#1|gen_abs	ok	
+kuehner|71.7|προσημαίνειν#1|aci	ok	
+white|13.5|εἶχεν#1|hoste_ind	ok	
+white|31.13|ἐπορεύετο#1|unreal	ok	
+white|38.1|ἀποχωρήσαιμεν#1|pot_opt	ok	
+white|38.3|διαρπάσειεν#1|pot_opt	ok	
+white|38.5|ἔχοιεν#1|pot_opt	ok	
+white|38.7|πολιορκήσαιτε#1|pot_opt	ok	
+white|38.9|ἔχοι#1|pot_opt	ok	
+white|39.5|συμβουλεύοιεν#1|final_opt	ok	
+white|39.9|εἴην#1|pot_opt	ok	
+white|40.2|φοβηθεῖεν#1|pot_opt	ok	
+white|40.5|ἔχοιμεν#1|ei_opt	ok	
+white|40.8|νικήσαιμεν#1|ei_opt	ok	
+white|41.1|ποιοίμην#1|pot_opt	ok	
+white|41.4|ἔχοι#1|pot_opt	ok	
+white|41.7|χρῴμεθα#1|pot_opt	ok	
+white|41.10|πορεύοιντο#1|ei_opt	ok	
+white|50.10|εἶναι#1|prin	ok	
+white|51.13|κωλύσειε#1|pot_opt	ok	
+white|56.12|εἴης#1|pot_opt	ok	
+white|57.2|κλέπτοι#1|ei_opt	ok	
+white|57.7|ἀδικοίην#1|ei_opt	ok	
+white|58.5|καταψηφίζοιντό#1|iter_opt	ok	
+white|59.13|μαχούμενον#1|fut_ptc	ok	
+white|60.10|συνεβουλεύετό#1|unreal	drop	ἄν belongs to ποιοῖτο (πῶς ἂν ποιοῖτο, potential opt. in indirect question), not to imperfect συνεβουλεύετο
+white|61.4|σκεψομένους#1|fut_ptc	ok	
+white|61.12|ἔλεξεν#1|unreal	drop	ἄν belongs to εἰργάσαντο (aor. ind. + ἄν), not to ἔλεξεν (head should be εἰργάσαντο)
+white|63.3|ἀποκρινοῖντο#1|obl_opt	ok	
+white|63.11|πορεύοιντο#1|ei_opt	recode:obl_opt	deliberative indirect question after ἐβουλεύετο (εἰ … ἢ = whether … or), not a condition
+white|64.10|μαχοίμεθα#1|obl_opt	recode:pot_opt	primary sequence (δεῖ λέγειν) so not oblique; μαχοίμεθα shares the ἄν of πῶς ἂν πορευοίμεθα
+white|65.4|ἑλεῖν#1|hoste_inf	ok	
+white|67.11|ὁρῴην#1|ei_opt	ok	
+white|69.10|ἐκπεπλῆχθαι#1|hoste_inf	ok	
+white|71.6|καταπράξειε#1|ei_opt	ok	εἰ + opt. = ἐάν + subj. of the promise in secondary sequence
+white|71.10|πορευοίμεθά#1|pot_opt	ok	
+white|72.2|ἐκπλαγεῖεν#1|pot_opt	ok	
+white|72.11|ἐβουλευόμεθα#1|unreal	drop	ἄν belongs to ταφείησαν (πῶς ἂν ταφείησαν, potential opt.), not to ἐβουλευόμεθα
+white|73.5|ἐτύγχανεν#1|tygx	ok	
+white|75.3|δοῖεν#1|pot_opt	ok	
+white|76.8|διαβαῖεν#1|pot_opt	ok	
+white|76.16|εἴη#1|obl_opt	ok	
+white|78.14|προΐδοιεν#1|iter_opt	ok	
+white|80.9|διώκειν#1|art_inf	ok	
+white|17.9|ἁρπάζειν#1|aci	ok	
+white|19.13|συστρατεύεσθαι#1|aci	ok	
+white|35.9|ἔχειν#1|aci	ok	
+white|43.12|συνεπισπεύδειν#1|aci	ok	
+white|50.2|τοξευθῆναι#1|aci	ok	
+white|52.11|ὑποδέχεσθαι#1|aci	drop	αὐτὸν is the OBJECT of ὑποδέχεσθαι (receive him as a friend); subject = the soldiers
+white|56.8|κωλύοντος#1|gen_abs	ok	
+white|60.2|ἐρωτᾶν#1|aci	ok	
+white|68.7|λελοιπέναι#1|aci	ok	
+white|74.7|μεῖναι#1|aci	ok	
+white|80.8|γενομένης#1|gen_abs	ok	
+rouse|12.1|ἀναβαίνουσιν#1|hoste_ind	ok	
+rouse|21.2|λέγειν#1|hoste_inf	ok	
+rouse|26.1|ἔχομεν#6|hoste_ind	ok	
+rouse|29.1|καλοῦσιν#1|hoste_ind	ok	
+rouse|32.1|ἔνεισιν#1|hoste_ind	ok	
+rouse|37.1|ῥαψῳδεῖν#1|art_inf	ok	
+rouse|41.1|λέγω#1|hoste_ind	ok	
+rouse|42.1|εἶναι#3|hoste_inf	ok	
+rouse|42.3|γένοιτο#1|wish_opt	ok	
+rouse|43.1|δοκεῖ#1|hoste_ind	ok	
+rouse|44.1|παρέχειν#1|hoste_inf	ok	
+rouse|48.1|σωθείη#1|final_opt	ok	
+rouse|52.1|ἐφαίνετο#1|hoste_ind	ok	
+rouse|53.1|ἀκούειν#2|art_inf	ok	
+rouse|56.2|καταστρεψόμενος#1|fut_ptc	ok	
+rouse|56.9|ἔμελλε#1|hoste_ind	ok	
+rouse|56.24|ὠργίζετο#1|unreal	ok	
+rouse|56.28|λέγοις#1|pot_opt	ok	
+rouse|58.1|προσδέοι#1|ei_opt	ok	
+rouse|58.6|ὤμνυ#1|hoste_ind	ok	
+rouse|59.6|πράττοι#1|obl_opt	ok	
+rouse|60.4|εἶναι#1|hoste_inf	ok	
+rouse|61.2|μηχανήσαιο#1|pot_opt	ok	
+rouse|65.1|ᾔκασεν#1|unreal	ok	
+rouse|67.1|ἔλαθεν#1|unreal	ok	
+rouse|68.3|ἐμποιήσεις#1|hoste_ind	ok	
+rouse|70.2|ἀφικέσθαι#1|prin	ok	
+rouse|71.6|φιλεῖ#1|hoste_ind	ok	
+rouse|73.6|εἴης#1|wish_opt	ok	
+rouse|74.1|δοίη#1|wish_opt	ok	
+rouse|74.8|ἕλκειν#1|hoste_inf	ok	
+rouse|74.10|ἐγκάψειεν#1|pot_opt	ok	
+rouse|74.12|διασκέψασθαι#1|prin	ok	
+rouse|75.4|πέποιθα#1|hoste_ind	ok	
+rouse|76.1|ῥαπίζω#1|hoste_ind	ok	
+rouse|77.1|λέγοις#1|pot_opt	ok	
+rouse|78.8|καταδῦναι#1|prin	ok	
+rouse|79.10|ἦν#1|unreal	ok	
+rouse|79.11|ἠχεῖν#1|hoste_inf	ok	
+rouse|79.12|ἐπορεύοντο#1|hoste_ind	ok	
+rouse|79.14|λέγοις#1|pot_opt	ok	
+rouse|79.15|εἴη#1|pot_opt	ok	
+rouse|79.18|ἐγέλασεν#1|hoste_ind	ok	
+rouse|80.35|κερδάνειε#1|final_opt	ok	
+rouse|80.42|γένοιτο#1|wish_opt	ok	
+rouse|81.9|γενέσθαι#1|hoste_inf	ok	
+rouse|82.1|ἰέναι#1|art_inf	ok	
+rouse|82.3|ἔδοξεν#1|unreal	drop	ἄν goes with subjunctive βούληται (ὅσον ἂν … βούληται), not with ἔδοξεν; no unreal
+rouse|82.19|ἐφοβοῦντο#1|hoste_ind	ok	
+rouse|82.20|θεῴμην#1|pot_opt	ok	
+rouse|83.2|φέρεται#1|hoste_ind	ok	
+rouse|84.1|ἴδοιμι#1|ei_opt	ok	εἰ + opt. 'in case / to see if' (Smyth 2354), protasis with implied apodosis
+rouse|84.4|ἐδόκουν#1|hoste_ind	ok	
+rouse|84.5|ἐθέλοι#1|ei_opt	ok	
+rouse|84.6|ἐθέλοιμεν#1|obl_opt	ok	
+rouse|84.6|μαρτυρήσειεν#1|pot_opt	ok	
+rouse|84.12|θαυμάζοιμι#1|iter_opt	ok	
+rouse|90.12|ἐκβαλοῦσα#1|fut_ptc	ok	ἐκβαλοῦσα is formally also aorist; future of purpose with ὡς fits sense
+rouse|97.1|φανῆναι#1|prin	ok	
+rouse|38.1|παρόντος#1|gen_abs	ok	
+rouse|54.1|κελεύοντος#1|gen_abs	ok	
+rouse|56.29|ὑπάρχοντος#1|gen_abs	fix	subject of ὑπάρχοντος is παιδὸς; νεανίου is predicative ('being young') — re-mark with παιδὸς	παιδὸς#1
+rouse|56.29|εἰπεῖν#4|aci	ok	
+rouse|60.2|ἱσταμένου#1|gen_abs	drop	τοῦ μηνὸς … ἱσταμένου καὶ μεσοῦντος καὶ φθίνοντος depends on τρία μέρη (parts of the month), not gen. abs.
+rouse|62.4|ἀροῦντος#1|gen_abs	ok	
+rouse|71.4|συρίζειν#1|aci	ok	
+rouse|75.4|λέγειν#1|aci	ok	
+rouse|76.1|διαρρῆξαι#1|aci	ok	
+rouse|79.9|παιζουσῶν#1|gen_abs	ok	
+rouse|79.18|ζητεῖν#1|aci	ok	
+rouse|81.11|διαθεόντων#1|gen_abs	ok	gen. abs. 'when the runners run across'; could also be read as gen. dependent on δίαυλος
+rouse|82.13|λέγειν#1|aci	ok	
+rouse|83.3|περιοικοδομηθείσης#1|gen_abs	ok	
+rouse|84.4|ἐληλυθέναι#1|aci	ok	
+rouse|84.4|λέγοντος#1|gen_abs	ok	
+rouse|84.5|εἰπεῖν#1|aci	ok	
+rouse|84.7|διαφθαρείσης#1|gen_abs	ok	
+rouse|96.5|μενεῖν#1|aci	drop	ὅρκον is the object of προσθέντες; subject of μενεῖν is unexpressed 'we'
+rouse|55.1|ἔδοξε#1|hoste_ind	add	ὥστε … ἔδοξε (review)	ὥστε#1
+rouse|80.32|ἔχειν#1|aci	add	αὐτὸν … χάριν ἔχειν after δεῖν (review)	αὐτὸν#1
+white|60.9|μαχοίμεθα#1|ei_opt	recode:pot_opt	shares the ἄν of πορευοίμεθα	ἂν#1
+white|71.10|μαχοίμεθα#1|ei_opt	recode:pot_opt	shares the ἄν of πορευοίμεθα	ἂν#1
