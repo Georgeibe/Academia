@@ -16,7 +16,7 @@ usage: ptc_att.py [--check]   (--check: change nothing, fail if data/verbs is no
 import json, glob, os, subprocess, sys, unicodedata, collections, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-ATT = '/tmp/vb/att.json'
+ATT = '/tmp/vb/att.json' if os.path.exists('/tmp/vb/att.json') else os.path.join(ROOT, 'tools/verbs/att.json.gz')   # tools/verbs/attest.py
 FIX = os.path.join(ROOT, 'tools/verbs/ptc_fix.tsv')
 REP = os.path.join(ROOT, 'tools/verbs/ptc_report.json')
 CELLS = [(g, n, c) for g in 'mfn' for n, cs in (('s', 'ngdav'), ('p', 'ngdav'), ('d', 'NG')) for c in cs]
@@ -40,7 +40,7 @@ def one_accent(w):  # an enclitic's accent thrown back onto the ultima (ἔχο�
     return nfc(d[:k[-1]] + d[k[-1] + 1:]) if len(k) > 1 else w
 
 
-SPELL = [('ττ', 'σσ'), ('ρρ', 'ρσ'), ('μιγ', 'μειγ'), ('μιξ', 'μειξ'), ('γιν', 'γιγν'), ('ηυρ', 'ευρ'), ('εορα', 'εωρα'), ('ληιτ', 'λειτ'), ('λητ', 'λειτ'), ('δηι', 'δη'), ('κληι', 'κλει'), ('κλῃ', 'κλει')]
+SPELL = [('οικτιρ', 'οικτειρ'), ('φιλονικ', 'φιλονεικ'), ('ευηργ', 'ευεργ'), ('ττ', 'σσ'), ('ρρ', 'ρσ'), ('μιγ', 'μειγ'), ('μιξ', 'μειξ'), ('γιν', 'γιγν'), ('ηυρ', 'ευρ'), ('εορα', 'εωρα'), ('ληιτ', 'λειτ'), ('λητ', 'λειτ'), ('δηι', 'δη'), ('κληι', 'κλει'), ('κλῃ', 'κλει')]
 def spelling(w):  # Attic ττ / ρρ and the Thucydidean ξυν- against the forms of the dictionary
     p = plain(w)
     for a, b in SPELL: p = p.replace(a, b)
@@ -51,8 +51,9 @@ def spelling(w):  # Attic ττ / ρρ and the Thucydidean ξυν- against the fo
 
 ELIDE = {'θ': 'τ', 'φ': 'π', 'χ': 'κ'}
 FINAL_OK = 'αεηιουωςρξψ'
-def elided(form, gen):  # ὄντ’ / ὄνθ’ for ὄντα
+def elided(form, gen):  # ὄντ’ / ὄνθ’ for ὄντα; crasis τἀρκοῦντα, κἀπενεγκών
     if not gen or not form: return False
+    if plain(form)[:1] in 'τκχθ' and plain(gen)[:1] in 'αεηιουω' and plain(form)[1:] == plain(gen): return True
     f, g = plain(form), plain(gen)
     if f.endswith('ν') and g == f + 'α': return True                      # -μεν’ for -μενα
     if form[-1] in FINAL_OK + 'ν': return False
@@ -70,6 +71,12 @@ def voices(t, v):
     if v == 'a': return 'a'
     if v == 'm': return 'mpe' if t in 'pr' else 'me'
     return 'p' if t in 'af' else 'mpe'
+
+
+def load_att():
+    if not os.path.exists(ATT): return None
+    import gzip
+    with (gzip.open(ATT, 'rt', encoding='utf8') if ATT.endswith('.gz') else open(ATT, encoding='utf8')) as fh: return json.load(fh)
 
 
 def load_fix():
@@ -170,7 +177,7 @@ def derive(D, A):
 
 def main(check=False):
     F = load_fix()
-    A = json.load(open(ATT)) if os.path.exists(ATT) else None
+    A = load_att()
     if A is None:
         print('no', ATT, '(GLAUx attestation) – cannot rebuild', file=sys.stderr); return 0 if check else 1
     files = sorted(glob.glob(os.path.join(ROOT, 'data/verbs/*.json')), key=lambda p: int(os.path.basename(p)[:-5]))
@@ -195,7 +202,7 @@ def main(check=False):
                 hints = [x for kk, s in V.items() if kk[0] == k[0] and len(kk) == 3 for y in re.split('[|,]', s) for x in y.split('/') if x]
                 ms, fs, ns = [x.split('/') for x in (val.split(',') + ['', ''])[:3]]
                 if not any(ms) and ns and ns[0]:   # impersonal: only the neuter (ἐξόν)
-                    ms = [re.sub('όν$', 'ών', ns[0])]
+                    ms = [re.sub('ός$', 'ώς', re.sub('όν$', 'ών', ns[0]))]
                 for i, m in enumerate(ms):
                     if not m: continue
                     f = fs[i] if i < len(fs) else ''

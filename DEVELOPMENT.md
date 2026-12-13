@@ -113,6 +113,12 @@ hand-checked meaning of each participle (lemma + tense/voice) found in the texts
 - `tools/ptc_occ.py` — the site's participle tokens per cell → `data/ptco/<n>.json` (same hash as `data/verbs`;
   fetched only when a participle table is opened); coverage report `tools/verbs/ptc_site_report.json`.
 - Order after a change of texts or verbs: `python3 tools/verbs/ptc_att.py && python3 tools/ptc_occ.py`.
+- Corpus attestation: `tools/verbs/att.json.gz` (GLAUx Attic prose, counted per lemma, tag and form), rebuilt with
+  `python3 tools/verbs/attest.py <GLAUx xml dir>` from a clone of https://github.com/alekkeersmaekers/glaux; the tools
+  use `/tmp/vb/att.json` instead if it exists. `tools/test_ptc.py` says which file it checked, or that it skipped.
+- Verb tables after a change of `tools/verbs/gen.py`: build with the old and the new generator
+  (`build_all.py base.json`, `build_all.py new.json`) and merge with `tools/verbs/merge.py base.json new.json --hand <data/verbs before
+  the participle steps> --write`: groups changed by hand in data/verbs are kept and listed; then rerun the participle steps.
 - Tests: `tools/test_ptc.py` (reference paradigms, control sequences, dictionary base, corpus coverage ≥ 99 %);
   browser checks in `tools/test_browser.py`.
 

@@ -98,6 +98,12 @@ def collect():
     return occ, toks
 
 
+SCLS = {}
+for _ln in open(os.path.join(ROOT, 'tools/verbs/ptc_site_class.tsv'), encoding='utf-8'):
+    if _ln.strip() and not _ln.startswith('#'):
+        _x = _ln.rstrip('\n').split('\t'); SCLS[(_x[0], _x[1])] = _x[2:]
+
+
 def main(check=False):
     occ, toks = collect()
     # the generated paradigms of these participles
@@ -111,7 +117,7 @@ def main(check=False):
             if k not in V: continue
             hints = [x for kk, s in V.items() if kk[0] == k[0] and len(kk) == 3 for y in re.split('[|,]', s) for x in y.split('/') if x]
             ms, fs, ns = [x.split('/') for x in (V[k].split(',') + ['', ''])[:3]]
-            if not any(ms) and ns and ns[0]: ms = [re.sub('όν$', 'ών', ns[0])]   # impersonal: only the neuter (ἐξόν)
+            if not any(ms) and ns and ns[0]: ms = [re.sub('ός$', 'ώς', re.sub('όν$', 'ών', ns[0]))]   # impersonal: only the neuter (ἐξόν)
             for i, m in enumerate(ms):
                 if m: jobs.append([m, fs[i] if i < len(fs) else '', ns[i] if i < len(ns) else '', lem, k, hints]); where.append((lem, k))
     res = PA.decline_all(jobs)
@@ -128,7 +134,7 @@ def main(check=False):
         if any(PA.matches(f2, g[ci]) or PA.elided(f2, g[ci]) for g in G): st['ok'] += 1; continue
         if any(PA.spelling(f2) in (PA.spelling(g[ci]), PA.spelling(g[ci]) + 'ν') for g in G if g[ci]): st['spelling'] += 1; continue
         other = [PA.CELLS[j] for g in G for j, x in enumerate(g) if PA.matches(f2, x)]
-        cls = 'other cell (parse)' if other else 'absent'
+        cls = SCLS.get((label, f.replace('’', '')), ['other cell (parse)' if other else 'absent'])[0]
         st[cls] += 1; bad[cls].append([lem, k, ''.join(PA.CELLS[ci]), f, label, ''.join(other[0]) if other else G[0][ci]])
     os.makedirs(OUT, exist_ok=True)
     chunks = collections.defaultdict(dict)

@@ -123,6 +123,8 @@ Topics include:
 - Agreement by sense.
 - Other constructions characteristic of classical Greek prose.
 
+The collection currently holds 66 handouts with 1,320 analysed examples.
+
 Each handout combines grammatical theory with authentic examples from classical authors, detailed linguistic explanations, morphological word cards, literal and literary translations, and references to related constructions.
 
 Colour-coded syntactic roles and diagrams help readers visualise grammatical relationships within complex sentences.
@@ -138,7 +140,9 @@ The platform provides interactive morphological reference tools, including:
 - Noun declensions.
 - Adjective declensions.
 - Attic declension patterns.
-- Verb conjugation paradigms.
+- Verb conjugation paradigms (2,811 verbs).
+- Full participle declensions: every case, number (including the dual) and gender of 10,622 participle paradigms of 2,775 verbs, with the form in the text highlighted, examples from the site's texts with translations, and variant forms explained.
+- A Participia tab for each verb: all participles by tense and voice, each opening its declension.
 - Regular and irregular morphological forms.
 - Context-sensitive grammatical analysis.
 - Distinction between morphological lemmas and principal dictionary entries.
@@ -264,8 +268,6 @@ Planned development includes:
 
 - Expansion of the Platonic corpus.
 - Addition of further classical authors.
-- Comprehensive participle declension paradigms.
-- Interactive Participia tables for individual verbs.
 - Expansion of grammatical and syntactic reference materials.
 - Deeper integration between grammatical explanations and original texts.
 - Improved vocabulary acquisition tools.

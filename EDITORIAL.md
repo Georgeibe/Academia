@@ -128,3 +128,12 @@ is published only after these warnings are cleared.
 - Corpus forms the paradigm does not contain are classified, not forced into it (tools/verbs/ptc_report.json,
   ptc_class.tsv): GLAUx lemmatisation, tense/voice tagging, dialect, spelling (ττ/σσ, ξυν-, ἐσ-), crasis, unresolved.
   Greek texts are never changed to fit the generator.
+
+## 10. Verb tables (December 2026)
+- A verb in -μαι has active forms only in the tenses the corpus attests in the active (ἦλθον, ἐλήλυθα, γέγονα, ἑάλων),
+  never in the present system. Where only the 3rd singular is attested (impersonal μετεμέλησε, περιγέγονε), or fewer
+  than three forms, nothing is generated beside the attested forms.
+- Perfect and pluperfect middle/passive follow the stem type read from the attested μ-forms (Smyth §409): labial
+  λέλειμμαι, -ψαι, -πται; velar πέπραγμαι, -ξαι, -κται; dental and σ-stems πέπεισμαι, -σαι, -σται; liquid ἤγγελμαι, -σαι,
+  -ται; 3rd plural periphrastic (-μένοι εἰσί / ἦσαν). A -ζω verb with only the infinitive attested is dental if its
+  aorist or future has σ. The accent does not go back past the reduplication of a compound (ἀφῖγμαι).

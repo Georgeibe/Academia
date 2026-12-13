@@ -1,7 +1,9 @@
-import json,sys,collections,difflib,os
-sys.path.insert(0,'/tmp/vb')
+import json,sys,collections,difflib,os,re
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from gen import *
-A=json.load(open('/tmp/vb/att.json'))
+import gzip
+_att='/tmp/vb/att.json' if os.path.exists('/tmp/vb/att.json') else os.path.join(os.path.dirname(os.path.abspath(__file__)),'att.json.gz')
+A=json.load(gzip.open(_att,'rt',encoding='utf8') if _att.endswith('.gz') else open(_att))
 L=json.load(open('/home/claude/academia/data/lexicon.json'))['h']
 VS={bare(h[0]) for h in L if h[2]=='verb'}|{bare(k) for k in A}
 G=[]
@@ -56,9 +58,12 @@ for h in L:
     v=Verb(lem,A.get(lem,{}),VS,wseeds(lem,WS.get(lem,''))); o=v.build(); o.pop('_err',None)
     res={}
     dep=strip(lem).endswith('μαι')
+    # a verb in -μαι has active forms only in the tenses the corpus attests in the active (ἦλθον, ἐλήλυθα, γέγονα),
+    # never in the present system
+    dep_act={tag[3] for tag,c in v.att.items() if tag[5]=='a' and tag[3] in 'farl' and sum(c.values())>=2}
     for g in G:
         t,m,vo=g
-        if dep and vo=='a': continue
+        if dep and vo=='a' and t not in dep_act: continue
         tg=any(k[0]==t for k in o)
         if m=='n':
             f,s=choose(v,g,o.get(g),tg=tg)
@@ -79,6 +84,17 @@ for h in L:
                 fs.append(f or ''); ss.append(s or '')
             if any(fs):
                 res[g]='|'.join(('*' if s=='g' else '')+f for f,s in zip(fs,ss))
+    if dep:   # a deponent's active tense with few attested forms (impersonal μετεμέλησε, περιγέγονε): no generated forms
+        for t in dep_act:
+            ks=[g for g in res if g[0]==t and g[2]=='a']
+            cells=sum(1 for g in ks for x in re.split('[|,]',res[g]) if x and not x.startswith('*'))
+            personal=any(x and not x.startswith('*') and i!=2 for g in ks if g[1] in 'isom' for i,x in enumerate(res[g].split('|')))
+            if cells>=3 and personal: continue   # only 3rd singular attested: an impersonal use, nothing generated
+            for g in ks:
+                sep=',' if g[1]=='p' else '|'
+                val=sep.join('' if x.startswith('*') else x for x in res[g].split(sep))
+                if val.replace(sep,''): res[g]=val
+                else: del res[g]
     if res:
         OUT[lem]=res; st['verbs']+=1
         for x in res.values():
@@ -86,5 +102,6 @@ for h in L:
                 for z in y.split(','):
                     if z: st['g' if z.startswith('*') else 'a']+=1
 print(st)
-json.dump(OUT,open('/tmp/vb/verbs.json','w'),ensure_ascii=False)
-print(os.path.getsize('/tmp/vb/verbs.json'))
+OUTF=sys.argv[1] if len(sys.argv)>1 else '/tmp/vb/verbs.json'
+json.dump(OUT,open(OUTF,'w'),ensure_ascii=False)
+print(OUTF, os.path.getsize(OUTF))

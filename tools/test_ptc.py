@@ -64,7 +64,7 @@ for lem, V in D.items():
         if len(k) != 3 or k[1] != 'p': continue
         hints = [x for kk, s in V.items() if kk[0] == k[0] and len(kk) == 3 for y in re.split('[|,]', s) for x in y.split('/') if x]
         ms, fs, ns = [x.split('/') for x in (val.split(',') + ['', ''])[:3]]
-        if not any(ms) and ns[0]: ms = [re.sub('όν$', 'ών', ns[0])]
+        if not any(ms) and ns[0]: ms = [re.sub('ός$', 'ώς', re.sub('όν$', 'ών', ns[0]))]
         masks = V.get(k + '~', '').split('/')
         if len(masks) != len([m for m in ms if m]): fails.append(f'{lem} {k}: {len(masks)} masks for {len(ms)} variants')
         if any(not re.fullmatch('[0-9a-f]+', x) or int(x, 16) >= 1 << 36 for x in masks): fails.append(f'{lem} {k}~: bad mask {masks}')
@@ -81,7 +81,10 @@ print(f'dictionary base: {len(D)} verbs, {len(jobs)} participle paradigms; store
 if warn > 10: fails.append(f"{warn} stored nominatives differ from the generated ones (more than the known old variants)")
 
 # 4. corpus
-if os.path.exists(PA.ATT):
+if not os.path.exists(PA.ATT):
+    print('SKIPPED: corpus attestation check — no', PA.ATT, '(rebuild: python3 tools/verbs/attest.py GLAUX_XML_DIR)')
+else:
+    print('corpus attestation from', os.path.relpath(PA.ATT, ROOT) if PA.ATT.startswith(ROOT) else PA.ATT)
     if subprocess.run([sys.executable, os.path.join(ROOT, 'tools/verbs/ptc_att.py'), '--check'], capture_output=True).returncode:
         fails.append('data/verbs is not up to date: run tools/verbs/ptc_att.py')
 r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/ptc_occ.py'), '--check'], capture_output=True, text=True)

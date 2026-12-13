@@ -650,7 +650,6 @@ class Verb:
                 if s and bare(s)[-1:] in VOW and bare(s)[-1:] not in 'ιυ' and not bare(s).endswith(('ευ', 'αυ', 'ου')):
                     return   # suspicious stem
         voices = [v for v, c in (('a', A), ('m', M)) if c]
-        if self.L.endswith('μαι') and 'a' in voices: voices.remove('a')
         for v in voices:
             if kind == 1:
                 E = A1_A if v == 'a' else A1_M
@@ -707,12 +706,61 @@ class Verb:
                 pl = self.plpf_stem(st)
                 if pl:
                     for i, e in enumerate(LA_I): self.put(f'lia{PN[i]}', self.R(self.mark_long(pl) + e, aug_stem=True))
-        rm = self.stems_from(self.forms('r', 'i', 'm') + self.forms('r', 'i', 'p'), RM_I) + self.stems_from(self.forms('r', 'n', 'mp'), ['σθαι']) + \
-             self.stems_from(self.forms('r', 'p', 'mp'), ['μενος', 'μενοι', 'μενον', 'μενου', 'μενους', 'μενων', 'μενη', 'μενα', 'μενοις', 'μενης', 'μενην', 'μεναι', 'μενας', 'μενῳ'])
-        st = self.best(rm)
-        if st and (plain(st)[-1:] in VOW):
+        self.perfect_mp()
+
+    # ---- perfect middle/passive ----
+    # Consonant stems assimilate before the endings (Smyth §409): labial λέλειμμαι -ψαι -πται -μμεθα -φθε, inf. -φθαι;
+    # velar πέπραγμαι -ξαι -κται -γμεθα -χθε, -χθαι; dental (and most -ζω) πέπεισμαι -σαι -σται -σμεθα -σθε, -σθαι;
+    # liquid ἤγγελμαι -σαι -ται -μεθα -θε, -θαι. The 3rd plural is periphrastic (-μένοι εἰσί, -μένοι ἦσαν).
+    # The stem type is read from the attested μ-forms (-σμένος, -μμένος, -γμένος); an infinitive in -σθαι alone does not
+    # show it (ἠγοράσθαι, πεποιῆσθαι), so a -ζω verb with a σ-aorist/future counts as dental; a ζ-verb with ξ, as velar.
+    CONS = {'lab': ('μμ', ['μμαι', 'ψαι', 'πται', 'μμεθα', 'φθε', None], ['μμην', 'ψο', 'πτο', 'μμεθα', 'φθε', None], 'φθαι'),
+            'vel': ('γμ', ['γμαι', 'ξαι', 'κται', 'γμεθα', 'χθε', None], ['γμην', 'ξο', 'κτο', 'γμεθα', 'χθε', None], 'χθαι'),
+            'den': ('σμ', ['σμαι', 'σαι', 'σται', 'σμεθα', 'σθε', None], ['σμην', 'σο', 'στο', 'σμεθα', 'σθε', None], 'σθαι'),
+            'liq': ('μ', ['μαι', 'σαι', 'ται', 'μεθα', 'θε', None], ['μην', 'σο', 'το', 'μεθα', 'θε', None], 'θαι')}
+    def perfect_mp(self):
+        MEN = ['μενος', 'μενοι', 'μενον', 'μενου', 'μενους', 'μενων', 'μενη', 'μενα', 'μενοις', 'μενης', 'μενην', 'μεναι', 'μενας', 'μενῳ']
+        fin = self.forms('r', 'i', 'm') + self.forms('r', 'i', 'p')
+        mu = self.stems_from(fin, ['μαι', 'μεθα']) + self.stems_from(self.forms('r', 'p', 'mp'), MEN)
+        inf = collections.Counter({f: c for f, c in self.forms('r', 'n', 'mp').items()
+                                   if not bare(f).endswith(('σεσθαι', 'ψεσθαι', 'ξεσθαι'))})   # future perfect, not perfect
+        # consonant stems: the μ-forms show the consonant (-σμαι, -μμαι, -γμαι, -λμαι / -ρμαι)
+        cons = collections.Counter()
+        for st, c in mu.items():
+            b = bare(st)
+            # the ending took one μ: κατακεκομ|μένα, πεπραγ|μένα, ἠγορασ|μένα, ἠγγελ|μένα
+            k = ('lab', st[:-1]) if b.endswith('μ') else ('vel', st[:-1]) if b.endswith('γ') else ('den', st[:-1]) if b.endswith('σ') else \
+                ('liq', st) if b.endswith(('λ', 'ρ')) else None
+            if k: cons[k] += c
+        vst = collections.Counter()
+        for st, c in (self.stems_from(fin, RM_I) + self.stems_from(self.forms('r', 'p', 'mp'), MEN) + self.stems_from(inf, ['σθαι'])).items():
+            if plain(st)[-1:] in VOW: vst[st] += c
+        L = plain(self.L)
+        if not cons and vst and re.search('ζ(ω|ομαι)$', L):   # ἠγοράσθαι: a ζ-verb has no vowel stem
+            sig = self.forms('af', None, 'am')
+            velar = sum(c for f, c in sig.items() if re.search('ξ', bare(f)))
+            dental = sum(c for f, c in sig.items() if re.search('σ', bare(f)))
+            if velar > dental: vst = collections.Counter()      # no μ-form, -χθαι would be expected: leave to the corpus
+            else: cons[('den', self.best(vst))] += 1; vst = collections.Counter()
+        if cons:
+            kind, B = self.best(cons)
+            _, IE, LE, IN = self.CONS[kind]
+            ptc = [accent_at(B + IE[0][:-3] + e, 2) for e in ('μενος', 'μενη', 'μενον')]   # -σμένος, -μμένος, -γμένος, -λμένος
+            if None in ptc: return
+            pl3 = unmac(accent_at(B + IE[0][:-3] + 'μενοι', 2))
+            BL = self.mark_long(B)
+            for i, e in enumerate(IE):
+                self.put(f'rim{PN[i]}', self.R(BL + e, aug_stem=True) if e else pl3 + ' εἰσί')   # not before the reduplication: ἀφῖγμαι
+            self.put('rnm', acc_pen(BL + IN))
+            self.put('rpm', ', '.join(ptc))
+            pl = self.plpf_stem(B)
+            if pl:
+                for i, e in enumerate(LE): self.put(f'lim{PN[i]}', self.R(self.mark_long(pl) + e, aug_stem=True) if e else pl3 + ' ἦσαν')
+            return
+        st = self.best(vst)
+        if st:
             sL = self.mark_long(st)
-            for i, e in enumerate(RM_I): self.put(f'rim{PN[i]}', self.R(sL + e))
+            for i, e in enumerate(RM_I): self.put(f'rim{PN[i]}', self.R(sL + e, aug_stem=True))
             self.put('rnm', acc_pen(sL + 'σθαι'))
             self.put('rpm', ', '.join(accent_at(st + e, 2) for e in ('μενος', 'μενη', 'μενον')))
             pl = self.plpf_stem(st)

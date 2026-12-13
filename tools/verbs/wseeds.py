@@ -1,5 +1,5 @@
 import re, json, unicodedata as U
-import sys; sys.path.insert(0,'/tmp/vb')
+import sys; sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from gen import strip, plain, nfc
 GR = r'[Ͱ-Ͽἀ-῿̀-ͯ]'
 DIAL = {'эп.', 'ион.', 'поэт.', 'позд.', 'дор.', 'эол.', 'нов.', 'редко', 'лак.', 'гом.', 'тр.', 'неопр.', 'учащ.', 'прич.', 'д.', 'сосл.', 'жел.', 'пов.', 'неп.', 'инф.'}
