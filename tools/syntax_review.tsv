@@ -93,7 +93,6 @@ white|41.2|ἀκούσαιμι#1|ei_opt	ok
 white|41.5|θαυμάζοιμι#1|pot_opt	ok	
 white|41.9|ἡττῷντο#1|ei_opt	ok	
 white|45.12|βρεχθείη#1|final_opt	ok	
-white|51.13|ἔλεξεν#1|unreal	drop	ἔλεξεν is not modal; ἂν goes with optatives κατακόψειεν / κωλύσειε (pot_opt in indirect speech)
 white|53.4|καταληψομένους#1|fut_ptc	ok	
 white|56.13|εἴην#1|ei_opt	ok	
 white|57.3|ὑπολύοιτο#1|ei_opt	ok	
@@ -103,14 +102,12 @@ white|60.9|πορευοίμεθά#1|pot_opt	ok
 white|60.10|ποιοῖτο#1|pot_opt	ok	
 white|61.6|ἄγοι#1|obl_opt	ok	
 white|61.12|εἰργάσαντο#1|unreal	ok	
-white|63.6|κτείνειαν#1|ei_opt	recode:obl_opt	εἰ = "whether": indirect (deliberative) question after ἐβουλεύοντο, not a condition
+white|63.6|κτείνειαν#1|obl_opt	ok	rule now gives the reviewed code
 white|64.8|ἐπόνουν#1|hoste_ind	ok	
 white|64.12|δέδοικα#1|hoste_ind	ok	
-white|66.1|ἠρώτησε#1|unreal	drop	ἠρώτησε is not modal; ἂν goes with ἴδοι (pot_opt in indirect question ποῦ ἂν ἴδοι)
 white|67.11|ἔλθοιμι#1|pot_opt	ok	
-white|70.3|εἶεν#1|ei_opt	recode:obl_opt	εἰ = "whether": indirect question after ἠρώτησεν
-white|71.8|εἶπεν#1|unreal	drop	εἶπεν is not modal; ἂν goes with infinitive τυχεῖν (ἄν + inf. in indirect speech)
-white|71.10|δέοι#1|pot_opt	recode:ei_opt	εἰ μάχεσθαι δέοι is the protasis; ἂν belongs to πορευοίμεθα — member should be εἰ
+white|70.3|εἶεν#1|obl_opt	ok	rule now gives the reviewed code
+white|71.10|δέοι#1|ei_opt	ok	rule now gives the reviewed code
 white|72.8|διώκειν#1|art_inf	ok	
 white|72.11|ταφείησαν#1|pot_opt	ok	
 white|74.5|ἐνθείη#1|final_opt	ok	
@@ -277,7 +274,7 @@ kuehner|50.2|λογίζεσθαι#1|art_inf	ok
 kuehner|55.4|Αἰσχυνθείην#1|pot_opt	ok	
 kuehner|57.6|πεπωκέναι#1|art_inf	ok	
 kuehner|59.5|εὕροις#1|pot_opt	ok	
-kuehner|61.1|γήμαι#1|ei_opt	recode:obl_opt	εἰ γήμαι is an indirect question (whether the wise man would marry) after ἐρωτήσαντα
+kuehner|61.1|γήμαι#1|obl_opt	ok	rule now gives the reviewed code
 kuehner|65.13|δοίη#1|wish_opt	ok	
 kuehner|68.3|θεῖτο#1|pot_opt	ok	
 kuehner|71.12|Πριαίμην#1|wish_opt	ok	
@@ -299,32 +296,29 @@ white|40.4|ἔχοι#1|pot_opt	ok
 white|40.6|πιεζοίμεθα#1|ei_opt	ok	
 white|40.8|ἔχοιμεν#1|pot_opt	ok	
 white|41.2|τιμωρησαίμην#1|pot_opt	ok	
-white|41.5|πειρῷντο#1|pot_opt	recode:ei_opt	πειρῷντο is in the εἰ-clause; ἂν goes with θαυμάζοιμι
+white|41.5|πειρῷντο#1|ei_opt	ok	rule now gives the reviewed code
 white|41.9|σωθεῖεν#1|pot_opt	ok	
 white|48.11|ἐφοβήθησαν#1|hoste_ind	ok	
-white|51.13|ἐπιτρέψειεν#1|pot_opt	recode:ei_opt	ἐπιτρέψειεν is in the εἰ-clause; ἂν goes with κατακόψειεν/κωλύσειε
+white|51.13|ἐπιτρέψειεν#1|ei_opt	ok	rule now gives the reviewed code
 white|55.5|στρατοπεδεύοιτο#1|ei_opt	ok	
 white|56.13|δόξαιμι#1|pot_opt	ok	
 white|57.5|ἐποίησε#1|unreal	ok	
 white|58.3|φοβοίμην#1|pot_opt	ok	
 white|58.7|προσεκύνησαν#1|unreal	ok	
-white|60.9|δέοι#1|pot_opt	recode:ei_opt	δέοι is in εἰ μάχεσθαι δέοι; ἂν goes with πορευοίμεθα/μαχοίμεθα
-white|60.10|παρῄνει#1|unreal	drop	παρῄνει is a plain imperfect; ἂν belongs to πῶς ἂν ποιοῖτο
+white|60.9|δέοι#1|ei_opt	ok	rule now gives the reviewed code
 white|61.7|βούλοιτο#1|obl_opt	ok	
 white|62.11|βούλοιο#1|ei_opt	ok	
 white|63.10|ἀκούοι#1|obl_opt	ok	
 white|64.10|πορευοίμεθά#1|pot_opt	ok	
-white|65.2|εἶπον#1|unreal	drop	εἶπον is a plain aorist; ἂν belongs to ἂν φύγοιεν
 white|66.1|ἴδοι#1|pot_opt	ok	
 white|68.6|ἀπεκτόνοι#1|obl_opt	ok	
 white|70.11|ἐπορεύετο#1|hoste_ind	ok	
-white|71.8|φλυαροίη#1|pot_opt	recode:obl_opt	φλυαροίη is oblique opt. after εἶπεν ὅτι; ἂν belongs to ἂν τυχεῖν
-white|71.10|μαχοίμεθα#1|pot_opt	ok	
+white|71.8|φλυαροίη#1|obl_opt	ok	rule now gives the reviewed code
 white|72.10|συλλεγεῖεν#1|ei_opt	ok	
 white|73.4|εἴη#1|pot_opt	ok	
 white|74.10|εἶναι#1|hoste_inf	ok	
 white|75.12|ἔχοι#1|final_opt	recode:obl_opt	ὅπως καλῶς ἔχοι is an object clause after μέλοι in reported speech (oblique for fut. ind.), not purpose
-white|76.13|παραγγέλλοι#1|ei_opt	recode:obl_opt	εἴ τι παραγγέλλοι is an indirect question after ἤρετο
+white|76.13|παραγγέλλοι#1|obl_opt	ok	rule now gives the reviewed code
 white|77.13|ἐξικνεῖσθαι#1|prin	ok	
 white|79.4|ἀπίοιμεν#1|pot_opt	ok	
 white|16.11|ἐπιβουλεύειν#1|aci	ok	governing verb is ἐνόμιζε (ὡς ἔλεγε is parenthetical)
@@ -371,7 +365,7 @@ rouse|74.1|ἔδακον#1|unreal	ok
 rouse|74.7|στρέφειν#1|hoste_inf	ok	
 rouse|74.8|λέγοις#1|pot_opt	ok	
 rouse|74.12|εἴη#1|obl_opt	ok	
-rouse|75.4|εἴη#1|ei_opt	recode:obl_opt	εἴ τι εἴη is an indirect question after ἠρώτησε
+rouse|75.4|εἴη#1|obl_opt	ok	rule now gives the reviewed code
 rouse|75.4|ἀλεῖν#3|art_inf	ok	
 rouse|77.1|λέγοιεν#1|pot_opt	ok	
 rouse|78.2|γενέσθαι#1|hoste_inf	ok	
@@ -432,7 +426,7 @@ cherny-1|71.9|φευξεῖσθαι#1|aci	ok
 cherny-1|75.10|ἀποκτεῖναι#1|aci	ok	
 cherny-2|81.11|ἀδικοῖτε#1|wish_opt	ok	
 cherny-2|84.11|τυγχάνει#1|tygx	ok	
-cherny-2|87.6|στρατεύοιτο#1|ei_opt	recode:obl_opt	ἐπηρώτησε εἰ στρατεύοιτο = indirect question 'whether', not a condition
+cherny-2|87.6|στρατεύοιτο#1|obl_opt	ok	rule now gives the reviewed code
 cherny-2|89.7|εὐεργετεῖν#1|art_inf	ok	
 cherny-2|92.7|ἐπίσταιτο#1|ei_opt	ok	
 cherny-2|95.7|εἰδείη#1|pot_opt	ok	
@@ -516,23 +510,18 @@ white|55.5|ὁπλίσαιντο#1|pot_opt	ok
 white|57.1|ὑπόσχοιτό#1|ei_opt	ok	
 white|57.7|ἐπαινοίη#1|pot_opt	ok	
 white|58.3|πέμψειεν#1|pot_opt	drop	ἂν belongs to φοβοίμην (pot_opt); πέμψειεν is an optative in the relative clause ᾧ … πέμψειεν without ἄν — re-mark head φοβοίμην
-white|58.7|ἐβούλοντο#1|unreal	drop	ἂν belongs to προσεκύνησαν (unreal); ἐβούλοντο is the plain verb of the relative clause ὃν μὴ ἐβούλοντο — re-mark head προσεκύνησαν
-white|60.9|μαχοίμεθα#1|pot_opt	ok	
 white|61.3|μαχούμενον#1|fut_ptc	ok	
 white|61.8|ἔσοιτο#1|obl_opt	ok	
 white|62.11|εἴης#1|pot_opt	ok	
-white|63.11|μένοιεν#1|ei_opt	recode:obl_opt	ἐβουλεύετο εἰ μένοιεν ἢ πορεύοιντο = indirect (deliberative) question 'whether', not a condition
+white|63.11|μένοιεν#1|obl_opt	ok	rule now gives the reviewed code
 white|64.10|δέοι#1|ei_opt	ok	
 white|65.2|φύγοιεν#1|pot_opt	ok	
 white|67.4|καύσοντας#1|fut_ptc	ok	
 white|68.13|σημανοῦντα#1|fut_ptc	ok	
 white|71.4|ἀνοίξειαν#1|ei_opt	ok	
-white|71.8|λέγοι#1|pot_opt	recode:obl_opt	ἂν goes with the infinitive τυχεῖν, not with λέγοι; λέγοι is an oblique optative in the ὅστις-clause after εἶπεν ὅτι (drop member ἂν)
+white|71.8|λέγοι#1|obl_opt	ok	rule now gives the reviewed code
 white|72.2|πορευθείη#1|ei_opt	ok	
 white|72.10|κινδυνεύσειεν#1|pot_opt	ok	
-white|73.4|τύχοιεν#1|pot_opt	recode:ei_opt	ἂν belongs to εἴη (οὐκ ἂν εἴη θαυμαστόν); τύχοιεν is εἰ + optative (member should be εἰ; also a τυγχάνω + ptc μαθόντες)
-white|75.3|ἠρώτων#1|unreal	drop	ἠρώτων is a plain imperfect; ἂν belongs to δοῖεν (pot. opt. kept in the indirect question) — re-mark as pot_opt on δοῖεν
-white|76.8|ἐβουλεύοντο#1|unreal	drop	ἐβουλεύοντο is a plain imperfect; ἂν belongs to διαβαῖεν (ὅπως ἂν διαβαῖεν, pot. opt. in indirect question) — re-mark on διαβαῖεν
 white|76.14|εἴη#1|obl_opt	ok	
 white|78.10|ἄγοιτο#1|obl_opt	ok	
 white|79.8|διαβαίη#1|final_opt	ok	
@@ -640,7 +629,7 @@ cherny-1|72.10|τραφῆναι#1|aci	ok
 cherny-1|76.7|διαφθαρήσεσθαι#1|aci	ok	
 cherny-2|81.11|προστιθεῖτε#1|wish_opt	ok	
 cherny-2|85.2|διδοίη#1|pot_opt	ok	
-cherny-2|87.6|προσθεῖτο#1|ei_opt	recode:obl_opt	indirect question after ἐπηρώτησε (εἰ = whether), not a condition
+cherny-2|87.6|προσθεῖτο#1|obl_opt	ok	rule now gives the reviewed code
 cherny-2|91.6|ὄναιτ’#1|wish_opt	drop	question 'would a man benefit…?' (potential sense, ἄν missing in this text), not a wish
 cherny-2|93.2|ἰοίην#1|pot_opt	ok	
 cherny-2|97.1|τολμήσειαν#1|iter_opt	ok	
@@ -693,7 +682,7 @@ kuehner|49.7|ταπεινοῖτο#1|wish_opt	ok
 kuehner|51.14|τερφθείης#1|pot_opt	ok	
 kuehner|55.16|εὐφρανθείης#1|pot_opt	ok	
 kuehner|57.13|εὐδαιμονοίης#1|pot_opt	ok	
-kuehner|60.17|βούλοιτο#1|ei_opt	recode:obl_opt	indirect question after ἐρωτηθείς (εἰ = whether), not a condition
+kuehner|60.17|βούλοιτο#1|obl_opt	ok	rule now gives the reviewed code
 kuehner|64.8|μετατιθείη#1|pot_opt	ok	
 kuehner|66.12|ὀμνύοιτε#1|wish_opt	ok	
 kuehner|70.7|σβεννύοιτο#1|wish_opt	ok	
@@ -725,11 +714,9 @@ white|57.2|κλέπτοι#1|ei_opt	ok
 white|57.7|ἀδικοίην#1|ei_opt	ok	
 white|58.5|καταψηφίζοιντό#1|iter_opt	ok	
 white|59.13|μαχούμενον#1|fut_ptc	ok	
-white|60.10|συνεβουλεύετό#1|unreal	drop	ἄν belongs to ποιοῖτο (πῶς ἂν ποιοῖτο, potential opt. in indirect question), not to imperfect συνεβουλεύετο
 white|61.4|σκεψομένους#1|fut_ptc	ok	
-white|61.12|ἔλεξεν#1|unreal	drop	ἄν belongs to εἰργάσαντο (aor. ind. + ἄν), not to ἔλεξεν (head should be εἰργάσαντο)
 white|63.3|ἀποκρινοῖντο#1|obl_opt	ok	
-white|63.11|πορεύοιντο#1|ei_opt	recode:obl_opt	deliberative indirect question after ἐβουλεύετο (εἰ … ἢ = whether … or), not a condition
+white|63.11|πορεύοιντο#1|obl_opt	ok	rule now gives the reviewed code
 white|64.10|μαχοίμεθα#1|obl_opt	recode:pot_opt	primary sequence (δεῖ λέγειν) so not oblique; μαχοίμεθα shares the ἄν of πῶς ἂν πορευοίμεθα
 white|65.4|ἑλεῖν#1|hoste_inf	ok	
 white|67.11|ὁρῴην#1|ei_opt	ok	
@@ -737,7 +724,6 @@ white|69.10|ἐκπεπλῆχθαι#1|hoste_inf	ok
 white|71.6|καταπράξειε#1|ei_opt	ok	εἰ + opt. = ἐάν + subj. of the promise in secondary sequence
 white|71.10|πορευοίμεθά#1|pot_opt	ok	
 white|72.2|ἐκπλαγεῖεν#1|pot_opt	ok	
-white|72.11|ἐβουλευόμεθα#1|unreal	drop	ἄν belongs to ταφείησαν (πῶς ἂν ταφείησαν, potential opt.), not to ἐβουλευόμεθα
 white|73.5|ἐτύγχανεν#1|tygx	ok	
 white|75.3|δοῖεν#1|pot_opt	ok	
 white|76.8|διαβαῖεν#1|pot_opt	ok	
@@ -802,7 +788,6 @@ rouse|80.35|κερδάνειε#1|final_opt	ok
 rouse|80.42|γένοιτο#1|wish_opt	ok	
 rouse|81.9|γενέσθαι#1|hoste_inf	ok	
 rouse|82.1|ἰέναι#1|art_inf	ok	
-rouse|82.3|ἔδοξεν#1|unreal	drop	ἄν goes with subjunctive βούληται (ὅσον ἂν … βούληται), not with ἔδοξεν; no unreal
 rouse|82.19|ἐφοβοῦντο#1|hoste_ind	ok	
 rouse|82.20|θεῴμην#1|pot_opt	ok	
 rouse|83.2|φέρεται#1|hoste_ind	ok	
@@ -837,3 +822,6 @@ rouse|55.1|ἔδοξε#1|hoste_ind	add	ὥστε … ἔδοξε (review)	ὥσ�
 rouse|80.32|ἔχειν#1|aci	add	αὐτὸν … χάριν ἔχειν after δεῖν (review)	αὐτὸν#1
 white|60.9|μαχοίμεθα#1|ei_opt	recode:pot_opt	shares the ἄν of πορευοίμεθα	ἂν#1
 white|71.10|μαχοίμεθα#1|ei_opt	recode:pot_opt	shares the ἄν of πορευοίμεθα	ἂν#1
+
+white|73.4|τύχοιεν#1|tygx	ok	εἰ τύχοιεν ταῦτα μαθόντες (checked)
+white|73.4|τύχοιεν#1|ei_opt	ok	εἰ τύχοιεν (ἂν belongs to εἴη; checked)

@@ -134,6 +134,14 @@ for f in re.findall(r'(?:src|href)="([^"?#:]+)(?:\?[^"]*)?"', idx):
     if not f.startswith(('http', '//', 'mailto')) and not os.path.exists(os.path.join(ROOT, f)):
         fail(f'index.html: {f} missing')
 
+# syntax marks of the study texts: every mark needs a hand-review line (tools/syntax_review.tsv)
+import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import constructions_rules as _CR
+_un, _stale, _unp = _CR.audit()
+if _un: warn(f'syntax: {len(_un)} marks not reviewed yet, e.g. {", ".join(_un[:3])} (list: python3 tools/constructions_rules.py --audit)')
+if _stale: warn(f'syntax: {len(_stale)} review lines match no mark (text changed?), e.g. {", ".join(_stale[:3])}')
+if _unp: warn(f'syntax: {len(_unp)} sections without a current parse (no aci / gen_abs there; run tools/parse_texts.py), e.g. {", ".join(_unp[:3])}')
+
 for m in warns[:15]:
     print('WARN', m)
 if len(warns) > 15:

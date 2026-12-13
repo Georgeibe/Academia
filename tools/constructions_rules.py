@@ -29,6 +29,8 @@ MOTION = {'ἔρχομαι', 'εἶμι', 'ἥκω', 'πορεύω', 'πορεύ
           'βαίνω', 'ἀπέρχομαι', 'ἐξέρχομαι', 'εἰσέρχομαι', 'πλέω', 'ἐλαύνω', 'ἄγω', 'ὁρμάω', 'καλέω', 'ἐξειμι', 'ἄπειμι'}
 FEAR = {'δείδω', 'δέδοικα', 'φοβέω', 'φοβέομαι', 'κίνδυνος', 'ὀκνέω', 'εὐλαβέομαι', 'δέος', 'φόβος'}
 QUEST = {'τίς', 'πότερος', 'ποῖος', 'πόσος', 'πῶς', 'ποῦ', 'ποῖ', 'πόθεν', 'πότε', 'πότερον', 'ὅστις', 'ὁποῖος', 'ὁπόσος'}
+SEP = {'ὅτι', 'ὡς', 'εἰ', 'ἐάν', 'ἵνα', 'ὅπως', 'ὅτε', 'ὁπότε', 'ἐπεί', 'ἐπειδή', 'ὅς', 'ὅστις', 'οἷος', 'ὅσος', 'πρίν', 'ἕως',
+       'ὥστε', 'τίς', 'πῶς', 'ποῦ', 'ποῖ', 'πόθεν', 'πότε', 'πότερον', 'ὅπου', 'ὅθεν'}
 ASK = {'ἐρωτάω', 'ἐπερωτάω', 'ἔρομαι', 'ἐπανερωτάω', 'βουλεύω', 'βουλεύομαι', 'σκοπέω', 'συμβουλεύομαι', 'πυνθάνομαι', 'ἀπορέω'}
 WANT = {'βούλομαι', 'ἐθέλω', 'δύναμαι', 'πειράω', 'σπεύδω'}
 SKIP_ART = {'particle', 'conjunction', 'adverb'}
@@ -68,14 +70,19 @@ def detect(d):
     for cl, s in clauses(d):
         lems = [lem(i) for i in cl]
         an = [i for i in cl if lem(i) == 'ἄν']
-        # each ἄν belongs to the nearest verb form that can take it (optative, past indicative, infinitive,
-        # participle, subjunctive); ties go to the following verb
-        cand = [j for j in cl if pos(j) == 'verb' and (mood(j) in ('O', 'N', 'P', 'S') or (mood(j) == 'I' and tense(j) in ('I', 'A', 'Y')))]
+        # each ἄν belongs to one verb: a finite form (optative, subjunctive, past indicative) not cut off from it by
+        # a subordinating or interrogative word, the first one after ἄν, else the nearest before it; an infinitive
+        # or participle only when it stands right after ἄν; a finite verb right before ἄν (κατακόψειεν ἄν) takes it first;
+        # infinitive and no such finite form follows
+        fin = [j for j in cl if pos(j) == 'verb' and (mood(j) in ('O', 'S') or (mood(j) == 'I' and tense(j) in ('I', 'A', 'Y')))]
+        nonfin = [j for j in cl if pos(j) == 'verb' and mood(j) in ('N', 'P')]
         owner = {}
         for a_ in an:
-            if cand:
-                best = min(cand, key=lambda j: (abs(j - a_), j < a_))
-                owner.setdefault(best, a_)
+            ok = [j for j in fin if not any(lem(x) in SEP for x in range(min(j, a_) + 1, max(j, a_)) if x in set(cl))]
+            after = [j for j in ok if j > a_]; bef = [j for j in ok if j < a_]
+            nf = [j for j in nonfin if j == a_ + 1]
+            best = bef[-1] if bef and bef[-1] == a_ - 1 else (after[0] if after else (nf[0] if nf else (bef[-1] if bef else None)))
+            if best is not None: owner.setdefault(best, a_)
         used = set()   # each ὥστε / πρίν / article introduces one infinitive only
         for k, i in enumerate(cl):
             m, l = mood(i), lem(i)
@@ -245,6 +252,40 @@ def review(d, stem, C):
     return out
 
 
+def audit():
+    """for tools/test_data.py: marks with no line in syntax_review.tsv, review lines that match nothing,
+    and sections whose cached parse no longer fits the text (their aci / gen_abs marks are missing)"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    V = {}
+    for line in open(os.path.join(here, 'syntax_review.tsv'), encoding='utf-8'):
+        if line.strip() and not line.startswith('#'):
+            x = line.rstrip('\n').split('\t'); V[x[0]] = x[1]
+    unreviewed, seen, unparsed = [], set(), []
+    for stem in TEXTS:
+        path = os.path.join(here, '..', 'data', stem + '.json')
+        d = json.load(open(path, encoding='utf-8')); W = d['W']
+        res = parsed(d, path)
+        sec = {}
+        for p, secs in d['pages']:
+            for v, _t, (a, b) in secs:
+                if any(W[i][4] for i in range(a - 1, b)) and (a - 1) not in res: unparsed.append(f'{stem} {p}.{v}')
+                for i in range(a - 1, b): sec[i] = (f'{p}.{v}', a - 1)
+        for c in detect(d) + detect_tree(d, res):
+            key, a = sec[c[0]]
+            n = sum(1 for k in range(a, c[0] + 1) if W[k][0] == W[c[0]][0])
+            k = f'{stem}|{key}|{W[c[0]][0]}#{n}|{c[1]}'
+            seen.add(k)
+            if k not in V: unreviewed.append(k)
+        for k, v in V.items():   # an added mark counts as found when its head word is still there
+            if v == 'add' and k.startswith(stem + '|'):
+                _s, key, hf, _c = k.split('|'); form, n = hf.rsplit('#', 1)
+                for p, secs in d['pages']:
+                    for vv, _t, (a, b) in secs:
+                        if f'{p}.{vv}' == key and sum(1 for i in range(a - 1, b) if W[i][0] == form) >= int(n): seen.add(k)
+    stale = [k for k in V if k not in seen]
+    return unreviewed, stale, unparsed
+
+
 def run(path):
     d = json.load(open(path, encoding='utf-8'))
     if d.get('C') and d.get('Csrc') != 'rules': return None   # treebank text: leave alone
@@ -255,4 +296,11 @@ def run(path):
 
 
 if __name__ == '__main__':
-    for p in sys.argv[1:]: print(p, run(p))
+    if sys.argv[1:] == ['--audit']:
+        un, stale, unp = audit()
+        for k in un: print('UNREVIEWED', k)
+        for k in stale: print('STALE', k)
+        for k in unp: print('UNPARSED', k)
+        print(len(un), 'unreviewed,', len(stale), 'stale,', len(unp), 'unparsed sections')
+    else:
+        for p in sys.argv[1:]: print(p, run(p))
