@@ -1,162 +1,380 @@
-# Ἀνάγνωσις: Ancient Greek, word by word
+# Ἀνάγνωσις — Anagnosis
 
-A small static website for reading Ancient Greek texts. Tap any word to see its dictionary form, meaning (English or Russian) and full parsing. Verbs are coloured by tense, and a translation can be shown under each section.
+### Ancient Greek, word by word.
 
-Texts:
-- Plato, *Apology of Socrates* (Stephanus pages 17–42), with English and Russian translations.
-- Xenophon, *Anabasis*, Books I–VII, with English translation.
-- Xenophon, *Cyropaedia*, *Memorabilia*, *Apology of Socrates*, *Symposium* and *Oeconomicus*, with English, Russian and Georgian translations.
+*A free, independent, open-source educational platform for learning Ancient Greek, reading classical literature, and rediscovering humanity's intellectual heritage.*
 
-## Publish on GitHub Pages
-1. Create a new repository on GitHub and upload everything in this folder (keep the folder structure).
-2. In the repository, go to **Settings → Pages**. Under "Build and deployment", choose **Deploy from a branch**, then branch `main` and folder `/ (root)`. Save.
-3. After a minute the site is live at `https://<your-username>.github.io/<repository-name>/`.
+**[Open the Library](https://georgeibe.github.io/Academia/) · [Grammar & Syntax](https://georgeibe.github.io/Academia/#syntax)**
 
-The site is plain HTML, CSS and JavaScript with no build step. To try it on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000. Opening `index.html` directly from disk won't work, because browsers block loading the data file that way.
+## Our Mission
 
-## Editorial rules
-Lemmatization (morphological lemma vs. main dictionary entry: εἶμι / ἔρχομαι, εἶπον / λέγω, ἱερός / ἱερόν / ἱερά), corrections of the Greek text and their record: see [EDITORIAL.md](EDITORIAL.md).
+**Classical knowledge should be accessible to everyone.**
 
-## Tests (run before every publish)
-`tools/check.sh` runs all regression tests; `tools/publish.sh "message"` runs them and publishes only if they pass.
-- `tools/test_data.py` — structure of every text: word → lemma/parse indices, sections cover the text, lemma counts, meanings in all three languages, construction and idiom marks, `data/lexicon.json` up to date, files named in `index.html` and `sw.js` exist.
-- `tools/test_corpus.py` — known error patterns in the word cards (οὐδέ/οὔτε filed under δέ/τε, πρῶτος under πρότερος, ἦν δ’ ἐγώ under εἰμί, deponent aorists in -θη- parsed as middle; article vs. next word in case or gender, ὁ ἐμός filed under ἐγώ, -ως adverbs parsed as adjectives). Places a reader has checked and found correct are listed in `tools/test_corpus_reviewed.tsv`; any new place fails the test until it is fixed (in `tools/token_fixes.tsv`) or reviewed.
-- `tools/test_handouts.py` — the syntax handouts (see below).
-- `tools/test_browser.py` — opens every text and handout in Chrome at phone and desktop size: words and cards, syntax mode, deep links, handout search and diagrams, no JavaScript errors. Needs Python Playwright; skipped if it is missing (`tools/check.sh --no-browser` skips it on purpose).
+Access to humanity's intellectual heritage should not depend on financial circumstances, geographical location, or access to formal academic education.
 
-## Folders
-- `index.html`, `css/`, `js/`: the website.
-- `data/apology.json`, `data/anabasis-1.json`: each text with every word's parsing, the dictionary (English and Russian meanings) and the translations. Multi-book texts have one file per book.
-- `tools/`: scripts that produce the data.
-  - `build.py` converts a GLAUx text to a word database.
-  - `export_site.py` turns that database into the website JSON.
-  - `merge_gorman.py` replaces GLAUx's automatic parsing with Vanessa Gorman's hand-checked treebank where one exists (used for Anabasis I and III; the other books use GLAUx's automatic parsing).
-  - `extract_perseus_sections.py` extracts a Perseus translation divided by book/chapter/section (Brownson's Anabasis).
-  - `extract_fowler.py` extracts the English translation of the Apology, and `extract_solovyov.py` the Russian one (from a PDF of the plato.today page), both split by Stephanus section.
-  - `glosses.tsv` and `glosses_ru.tsv` are the hand-written English and Russian meanings. Edit them to fix a meaning.
-  - `apology.db` is the converted Apology. To fix a Russian meaning, edit `glosses_ru.tsv` and run:
-    `python3 tools/export_site.py tools/apology.db tools/glosses_ru.tsv tools/eng_fowler_apology.json tools/rus_solovyov_apology.json data/apology.json apology stephanus tools/kat_berdzenishvili_apology.json`
-    For Anabasis book N (1–7): `python3 tools/export_site.py tools/anabasisN.db tools/glosses_ru.tsv tools/eng_brownson_anabasisN.json - data/anabasis-N.json anabasis section` (for books with a file `tools/rus_anabasisN.json`, use it instead of `-`; it is an experimental translation made for this site)
-    For Cyropaedia book N (1–8): `python3 tools/export_site.py tools/cyropaediaN.db tools/glosses_ru.tsv tools/eng_miller_cyropaediaN.json - data/cyropaedia-N.json cyropaedia section`, then `tools/constructions.py` on that book's GLAUx XML (GLAUx file `0032-007.xml`, split by `div_book`) and `python3 tools/apply_glosses.py`. The English translation is Walter Miller's (1914) from Perseus; the parsing is GLAUx's automatic one.
-    For Memorabilia book N (1–4): GLAUx file `0032-002.xml` (annotated by hand in GLAUx), split by `div_book`; `build.py` → `export_site.py tools/memorabiliaN.db tools/glosses_ru.tsv tools/eng_marchant_memorabiliaN.json - data/memorabilia-N.json memorabilia section` → `constructions.py` → `apply_glosses.py`. English: E. C. Marchant (1923), Perseus `tlg0032.tlg002.perseus-eng2.xml`, CC BY-SA. Meanings of the ~700 words new in this text are in the gloss fix files.
-    For Xenophon's Apology, Symposium and Oeconomicus (`xapology`, `symposium`, `oeconomicus`): GLAUx files `0032-005.xml`, `0032-004.xml`, `0032-003.xml` with `div_section` prefixed by `1.` (book 1) — for the Apology also chapter `1.` — → `build.py` → `export_site.py tools/<text>.db tools/glosses_ru.tsv tools/eng_<translator>_<text>.json tools/rus_<text>.json data/<text>.json <text> section tools/kat_<text>.json` → `constructions.py` → `apply_glosses.py`. English: O. J. Todd (Apology, Symposium) and E. C. Marchant (Oeconomicus), 1923, Perseus `tlg0032.tlg00{5,4,3}.perseus-eng2.xml`, CC BY-SA, re-split where a sentence fell into the wrong section. Russian and Georgian: experimental translations made for this site from the Greek. In Oec. 20.26 the text's νὴ Σί’ is corrected to νὴ Δί’.
+More than two thousand years ago, Greek philosophers asked fundamental questions about virtue, justice, knowledge, happiness, freedom, and the meaning of human life. These questions remain as relevant today as they were in the time of Socrates.
 
-## Adding a text
-1. Run `tools/build.py` on a GLAUx XML file.
-2. Write `glosses_ru.tsv` entries for any new words.
-3. Run `tools/export_site.py` to make `data/<text>.json`.
-4. Add the text to the `TEXTS` list at the top of `js/app.js`.
+Yet classical languages, philosophy, and the cultivation of independent thought receive disproportionately little attention in modern society.
 
-## Sources and licences
-- Greek text, lemmas and parsing: [GLAUx](https://github.com/alekkeersmaekers/glaux) (A. Keersmaekers, KU Leuven), CC BY-SA 4.0. It is based on the [Perseus Digital Library](http://www.perseus.tufts.edu/). For the Apology, the annotation comes from Vanessa Gorman's hand-made treebank.
-- Anabasis: Greek text from Perseus; parsing from GLAUx, corrected with [Vanessa Gorman's treebank](https://github.com/vgorman1/Greek-Dependency-Trees). English translation: C. L. Brownson (1922), Perseus, CC BY-SA.
-- English translation of the Apology: H. N. Fowler, *Plato in Twelve Volumes* (1914), from [Perseus](https://github.com/PerseusDL/canonical-greekLit), CC BY-SA.
-- Russian translation: M. S. Solovyov, *Творения Платона* (Moscow, 1899–1903), public domain; text as reprinted in Платон, Собр. соч. в 4 т., т. 1 (Moscow: Мысль, 1990), via plato.today. The editorial headings and A. A. Takho-Godi's notes are not included. Section breaks were placed automatically from the Stephanus margin marks and may be off by a phrase.
-- Georgian translation: Levan Berdzenishvili, used with the translator's written permission (26 November 2026). This translation is **not** covered by the site's open licences; please ask the translator before reusing it. The notes and part headings are not included.
-- English meanings: partly from the dictionary of the [Greek Study App](https://github.com/claypotfrog/GNTSP) by Jeff Jansen (GPL-3.0), partly written for this site.
-- Russian meanings: written for this site.
-- Code and data of this site: GPL-3.0 (see `LICENSE`). CC BY-SA 4.0 material can be included in GPL-3.0 works.
+Anagnosis seeks to make the original works of Plato, Xenophon, and other classical authors accessible to anyone willing to engage with them.
 
-Corrections and suggestions are welcome as issues or pull requests.
+There is something particularly meaningful in using humanity's most advanced technology to rediscover the wisdom of its ancient thinkers.
+
+Artificial intelligence should not merely help humanity produce more, work faster, and acquire more knowledge. It can also help us reconsider what is worth knowing and what makes a life worth living.
+
+Cultural and educational value cannot always be measured in GitHub stars, download numbers, or commercial potential.
+
+I cannot promise that making Plato more accessible will save humanity, but I think it is at least worth trying. :)
+
+## About the Founder
+
+My name is Giorgi Zhghenti. I hold a PhD in Computer Science and live in Georgia.
+
+Around the age of forty, I began questioning whether professional success and material achievements were sufficient to give meaning to one's life.
+
+Studying classical philosophy profoundly changed my perspective. Anagnosis grew out of my own experience of learning Ancient Greek and my desire to make that experience accessible to others.
+
+I develop and use this platform in my daily studies, continually improving it as I encounter new linguistic, grammatical, and philosophical questions.
+
+The project is independently developed and financed, without institutional funding or commercial ambitions.
+
+## What Is Anagnosis?
+
+Anagnosis is an interactive environment for reading, understanding, and studying Ancient Greek in its original form.
+
+Rather than constantly switching between printed dictionaries, grammar books, translations, and commentaries, readers can access these resources directly alongside the Greek text.
+
+The platform is intended for:
+
+- Independent learners of Ancient Greek.
+- Students of classical literature and philosophy.
+- Teachers and researchers.
+- Readers wishing to progress from translations to original texts.
+- Anyone interested in the intellectual heritage of ancient Greece.
+
+The platform is freely accessible without a subscription.
+
+## Classical Library
+
+The growing library includes:
+
+| Author | Work |
+|---|---|
+| Plato | Apology of Socrates |
+| Xenophon | Anabasis — Books I–VII |
+| Xenophon | Cyropaedia — Books I–VIII |
+| Xenophon | Memorabilia — Books I–IV |
+| Xenophon | Apology of Socrates |
+| Xenophon | Symposium |
+| Xenophon | Oeconomicus |
+
+The long-term objective is to build a comprehensive interactive library of classical Greek literature, with particular emphasis on Plato and the philosophical tradition.
+
+Texts are organised according to standard scholarly references, allowing readers to navigate directly to individual books, chapters, and sections.
+
+## Interactive Reading
+
+Every word in the annotated Greek texts can be selected to reveal its linguistic information.
+
+Depending on the word, the interactive card provides:
+
+- Dictionary headword.
+- Morphological lemma.
+- Contextual meaning.
+- Grammatical analysis.
+- Tense, voice, mood, person, and number.
+- Case, gender, and number.
+- Declension or conjugation paradigms.
+- Verb government.
+- Contextual meanings of participles.
+- Dictionary definitions.
+- Fixed expressions and idioms.
+- Related syntactic constructions.
+- Vocabulary frequency information.
+
+The reader also provides configurable grammatical highlighting, adjustable typography, translations alongside the Greek text, bookmarks, and reading continuity.
+
+The objective is to help readers understand the original language rather than become dependent on translations.
+
+## Grammar and Syntax
+
+Anagnosis includes an extensive and continually expanding collection of interactive syntactic handouts.
+
+Topics include:
+
+- Accusativus cum infinitivo.
+- Nominativus cum infinitivo.
+- Genetivus absolutus.
+- Accusativus absolutus.
+- Participium coniunctum.
+- Participium supplementarium.
+- Participium attributivum.
+- Participium substantivatum.
+- Infinitivus cum articulo.
+- Attractio relativi.
+- Optativus potentialis.
+- Optativus obliquus.
+- Functions of grammatical cases.
+- Conditional sentences.
+- Purpose and result clauses.
+- Relative clauses.
+- Indirect speech.
+- Negation.
+- Agreement by sense.
+- Other constructions characteristic of classical Greek prose.
+
+Each handout combines grammatical theory with authentic examples from classical authors, detailed linguistic explanations, morphological word cards, literal and literary translations, and references to related constructions.
+
+Colour-coded syntactic roles and diagrams help readers visualise grammatical relationships within complex sentences.
+
+Where a construction allows more than one academically defensible interpretation, alternative analyses are explained rather than artificially eliminated.
+
+[Explore Grammar and Syntax](https://georgeibe.github.io/Academia/#syntax)
+
+## Morphology and Grammatical Paradigms
+
+The platform provides interactive morphological reference tools, including:
+
+- Noun declensions.
+- Adjective declensions.
+- Attic declension patterns.
+- Verb conjugation paradigms.
+- Regular and irregular morphological forms.
+- Context-sensitive grammatical analysis.
+- Distinction between morphological lemmas and principal dictionary entries.
+
+Attested forms are distinguished from forms reconstructed according to grammatical patterns.
+
+Particular attention is given to Ancient Greek accentuation, irregular stems, suppletive paradigms, homonymy, and contextual ambiguity.
+
+The morphological system is continuously expanded and refined.
+
+## Dictionaries and Vocabulary
+
+Vocabulary tools integrate multiple lexical resources with contextual analysis.
+
+These include:
+
+- A searchable Ancient Greek lexicon.
+- English, Russian, and Georgian definitions.
+- Definitions derived from Liddell–Scott–Jones.
+- Text-specific lexical meanings.
+- Verb government and construction patterns.
+- Idiomatic expressions.
+- Vocabulary frequency information.
+- Page-specific vocabulary lists.
+- Contextual distinctions between homonymous words.
+
+Dictionary entries and grammatical analyses are continually reviewed and corrected.
+
+## Classical Study Materials
+
+Anagnosis also incorporates historical teaching materials for learners at different levels.
+
+| Author | Textbook |
+|---|---|
+| E. Cherny | Book of Exercises in Greek Etymology |
+| R. Kühner | A New Greek Delectus |
+| J. W. White | First Greek Book |
+| W. H. D. Rouse | A Greek Boy at Home |
+
+The study materials combine traditional classical-language education with interactive morphological and syntactic analysis.
+
+Selected exercises also support active composition and translation into Ancient Greek.
+
+The library additionally incorporates classical commentaries on Xenophon's Anabasis by Goodwin and White, and Boise.
+
+## Multilingual Education
+
+The platform supports three languages:
+
+- English.
+- Russian.
+- Georgian.
+
+These languages are used throughout the interface, vocabulary definitions, grammatical explanations, syntactic handouts, and available translations.
+
+Georgian-language support is particularly important because of the limited availability of modern interactive resources for studying Ancient Greek in Georgian.
+
+Certain translations are experimental and remain subject to continued editorial review.
+
+## Offline Access
+
+Anagnosis is designed as a lightweight Progressive Web App.
+
+Previously cached texts and resources can be accessed without an internet connection, making it possible to continue studying while travelling or in environments with limited connectivity.
+
+The platform is designed to work on desktop computers, tablets, and mobile devices.
+
+No proprietary desktop application is required.
+
+## Artificial Intelligence and Classical Scholarship
+
+Anagnosis explores how artificial intelligence can contribute to classical education and the preservation of cultural heritage.
+
+AI-assisted development makes it possible for an independent developer to undertake work that would otherwise require considerable institutional resources.
+
+Artificial intelligence assists with:
+
+- Software development.
+- Linguistic data processing.
+- Morphological analysis.
+- Syntactic annotation.
+- Lexicographical research.
+- Preparation of educational materials.
+- Translation assistance.
+- Systematic error detection.
+- Automated quality assurance.
+
+However, AI-generated linguistic analysis cannot be accepted uncritically.
+
+The project therefore combines AI-assisted development with contextual analysis, established dictionaries, authoritative grammars, textual criticism, editorial review, and automated regression testing.
+
+The objective is not to replace classical scholarship, but to make its accumulated knowledge more accessible.
+
+## Editorial Standards
+
+Anagnosis follows documented editorial principles covering:
+
+- Morphological accuracy.
+- Consistent lemmatisation.
+- Context-sensitive grammatical interpretation.
+- Distinction between homonymous words.
+- Preservation of legitimate textual and dialectal variants.
+- Verification of quotations.
+- Correction of transcription errors.
+- Documentation of textual corrections.
+- Recognition of alternative scholarly interpretations.
+
+The project draws on established works of classical scholarship, including grammars by Smyth, Goodwin, Kühner–Gerth, Kühner–Blass, the Cambridge Grammar of Classical Greek, and other authoritative resources.
+
+Original Greek texts are not modified merely to achieve artificial grammatical or orthographic consistency.
+
+Confirmed textual corrections are documented together with their sources and explanations.
+
+The platform is a continuously developing educational resource. Despite systematic verification, errors may remain in automatically assisted analyses and experimental translations.
+
+Corrections from readers and classical scholars are particularly welcome.
+
+See [EDITORIAL.md](EDITORIAL.md) for the project's editorial policy.
+
+## Roadmap
+
+Planned development includes:
+
+- Expansion of the Platonic corpus.
+- Addition of further classical authors.
+- Comprehensive participle declension paradigms.
+- Interactive Participia tables for individual verbs.
+- Expansion of grammatical and syntactic reference materials.
+- Deeper integration between grammatical explanations and original texts.
+- Improved vocabulary acquisition tools.
+- Additional interactive exercises.
+- Continued improvement of translations.
+- Systematic philological verification.
+- Expanded multilingual accessibility.
+
+New functionality is developed with particular attention to grammatical accuracy, educational usefulness, and long-term maintainability.
+
+## Supporting the Project
+
+Anagnosis is a non-commercial project developed and financed independently.
+
+The principal resource requirements are software development, linguistic verification, expansion of the classical library, and preparation of multilingual educational materials.
+
+Support in the form of AI computing resources, development tools, academic collaboration, linguistic corrections, or open-source contributions would help the project grow while remaining freely accessible.
+
+The computational cost of AI-assisted linguistic verification is particularly significant. Ancient Greek morphology and syntax require extensive contextual analysis, and educational accuracy cannot be sacrificed for the sake of reducing development costs.
+
+Support dedicated to Anagnosis will be used exclusively for the development and maintenance of this educational project.
+
+No commercialisation of the platform is planned.
+
+## Contributing
+
+Contributions are welcome from classical scholars, teachers, students, translators, linguists, and software developers.
+
+You can contribute by:
+
+- Reporting grammatical or lexical errors.
+- Suggesting improved translations.
+- Identifying incorrect morphological analyses.
+- Providing alternative scholarly interpretations.
+- Suggesting additional texts and educational resources.
+- Improving accessibility and usability.
+- Contributing software improvements.
+
+Please use GitHub Issues or Pull Requests.
+
+## Sources and Acknowledgements
+
+Anagnosis builds upon the valuable work of the international classical scholarship and open-source communities.
+
+Particular acknowledgement is due to:
+
+- [Perseus Digital Library](https://www.perseus.tufts.edu/) — classical texts, translations, and dictionaries.
+- [GLAUx](https://github.com/alekkeersmaekers/glaux), Alek Keersmaekers and KU Leuven — annotated Ancient Greek linguistic corpus.
+- [Vanessa Gorman's Greek Dependency Treebanks](https://github.com/vgorman1/Greek-Dependency-Trees) — manually annotated Greek texts.
+- [Greek Study App](https://github.com/claypotfrog/GNTSP), Jeff Jansen — lexical resources.
+- Greek Learner Texts Project — transcription of educational Greek texts.
+- The authors and editors of classical Greek dictionaries, grammars, textbooks, translations, and commentaries.
+- Levan Berdzenishvili — permission to include his Georgian translation of Plato's Apology of Socrates.
+
+The project gratefully acknowledges the generations of scholars whose work has made classical literature accessible to modern readers.
+
+## Technology
+
+The platform is implemented using:
+
+- HTML.
+- CSS.
+- JavaScript.
+- Python-based linguistic data processing.
+- JSON-based lexical and grammatical resources.
+- Progressive Web App technologies.
+- GitHub Pages.
+- Automated regression and browser testing.
+
+The public website does not require a proprietary application or a dedicated server-side application runtime.
+
+### Running Locally
+
+Clone the repository and start a local HTTP server:
+
+```bash
+git clone https://github.com/Georgeibe/Academia.git
+cd Academia
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000` in your browser.
+
+### Quality Assurance
+
+The repository includes automated checks for data integrity, lexical consistency, morphological annotations, grammar handouts, internal navigation, and browser behaviour.
+
+Run the project's regression checks:
+
+```bash
+bash tools/check.sh
+```
+
+## Licence
+
+The original software developed for Anagnosis is distributed under the GNU General Public License v3.0.
+
+Third-party texts, translations, dictionaries, and linguistic datasets retain their respective licences and attribution requirements.
+
+These include public-domain materials and resources distributed under Creative Commons Attribution-ShareAlike licences.
+
+The Georgian translation of Plato's Apology of Socrates by Levan Berdzenishvili is included with the translator's permission and is not covered by the project's open-source licence. Separate permission is required for its reuse.
+
+See [LICENSE](LICENSE) and the relevant source attributions for further information.
 
 ---
 
-# Ἀνάγνωσις: древнегреческий, слово за словом
+**Ἀνάγνωσις — Anagnosis**
 
-Небольшой статический сайт для чтения древнегреческих текстов. Нажмите на любое слово, чтобы увидеть его словарную форму, значение (по-английски или по-русски) и полный разбор. Глаголы окрашены по времени, под каждым разделом можно показать перевод.
+*Using the technology of tomorrow to rediscover the wisdom of yesterday.*
 
-
-Публикация на GitHub Pages:
-1. Загрузите эту папку в новый репозиторий.
-2. Откройте **Settings → Pages**, выберите ветку `main` и папку `/ (root)`.
-3. Через минуту сайт будет доступен по адресу `https://<имя>.github.io/<репозиторий>/`.
-
-Чтобы исправить русское значение слова, отредактируйте `tools/glosses_ru.tsv` и выполните:
-`python3 tools/export_site.py tools/apology.db tools/glosses_ru.tsv tools/eng_fowler_apology.json tools/rus_solovyov_apology.json data/apology.json`
-
-## Noun declensions
-
-`data/nouns.json` gives every noun its declension, gender and a full paradigm. It is built by `tools/noun_attest.py` (attested forms from GLAUx Attic prose: Xenophon, Plato, Thucydides, Lysias, Demosthenes, Isocrates) and `tools/noun_build.py` / `tools/noun_gen.py` (rule-based generation with accent placement). Attested forms take priority. Cells that are not attested are generated and shown in grey as reconstructed.
-
-## Syntactic constructions
-
-`tools/constructions.py treebank.xml data/<text>.json [book]` detects constructions in the dependency trees (Gorman/GLAUx) and writes `C` into the site data file. Run it after `export_site.py`, since the export overwrites the data file. Detected: accusative/nominative + infinitive, genitive/accusative absolute, supplementary participles (τυγχάνω, λανθάνω, φθάνω, διατελέω), participles after verbs of perception, future participle of purpose, articular infinitive, πρίν/ὥστε + infinitive, ὥστε + indicative, potential optative, contrary-to-fact, ἄν with infinitive/participle, oblique, iterative and final optatives, εἰ + optative, wishes with εἴθε. The rules were checked by sampling: for every construction, random detections were judged by hand against Smyth/Goodwin in three rounds, and the rules tightened after each round (τυγχάνω + genitive = 'obtain', genitive governed by ἀκούω etc. or by a preposition, same-subject verbs without an accusative subject, unreal conditions only with εἰ + past indicative, final ὡς only with μή/ἄν, iterative optative only after a past indicative outside indirect speech, …). In sentences that GLAUx parsed automatically, accusative + infinitive is accepted only under a known verb of saying, thinking, wishing or ordering or an impersonal. Measured precision in the last round: 85–100 % depending on the construction. The **Syntax** button in the reader (`S.syn`) underlines these constructions in the running text (blue: infinitive, green: participle, orange: moods and clauses; the head word is shaded) and the word card links each construction to its handout.
-
-## Experimental Georgian translation (Anabasis)
-
-`tools/kat_anabasisN.json` holds an experimental Georgian translation by section, made for this site directly from the Greek. It is injected into `data/anabasis-N.json` as `tr.ka` (or pass it as the 8th argument of `export_site.py`). All seven books are done.
-
-Georgian word meanings and Georgian grammatical labels: `tools/gloss_ka.json` holds a Georgian gloss for every lemma (verbs are given as verbal nouns, as in Georgian dictionaries); `tools/gloss_ru_fixes.json` lists Russian glosses corrected during the review (the same corrections are in `glosses_ru.tsv`). `tools/gloss_en_fixes.json` holds English glosses written for this site for words first met in the Cyropaedia (they replace the automatic LSJ extracts). `export_site.py` does not know about them, so after any re-export run `python3 tools/apply_glosses.py`: it adds the Georgian gloss as the 7th field of each lemma entry and a Georgian label as the 3rd field of each parse entry in `data/*.json`.
-
-## Verb government
-`tools/gov.tsv` lists what case or construction each verb takes, one line per construction:
-`lemma|code|ru|en|ka[|form]`. Codes: g d a (gen./dat./acc.), aa (two acc.), ag ad ai di gi dg dp gp ap (combinations; i = infinitive, p = participle), i, p.
-The optional last field is a special form (e.g. πείθομαι, δεῖ). Words in `_..._` are shown in italics.
-Rebuild with `python3 tools/gov_build.py` → `data/gov.json` (shown in the word card under the meaning).
-
-Code `0` = verb used without object ("без доп."); the 1460 simple lines (+ acc. / no object) were classified by hand, with prepositions and examples taken from the treebank.
-
-## Participle meanings
-
-`tools/ptc.tsv` (`lemma|key|ru|en|ka`, key = `pres-act`, `aor-mid`, `perf-mid`, `fut-pass`…) holds a
-hand-checked meaning of each participle (lemma + tense/voice) found in the texts.
-`python3 tools/ptc_build.py` writes `data/ptc.json`; the word card shows it as “как причастие / as participle / მიმღეობად”.
-
-## Study materials: E. Cherny, Book of Exercises in Greek Etymology
-The "Study materials" tab holds Greek-only texts without translation. The first is E. Cherny's *Книга упражнений в греческой этимологии* (text of the 6th edition, 19th century, public domain): the Greek exercises of parts I and II and the Aesop fables (`data/cherny-1..3.json`). The Russian exercises, the dictionaries and the 1998 editor's preface are not included.
-Pipeline (`tools/cherny/`, paths inside point to `/tmp/ch` and the GLAUx corpus in `/tmp/gt/glaux`):
-`chdict_build.py` makes `data/chdict.json` from Cherny's Greek-Russian dictionary (`cdict.json`, modern spelling); the word card shows it as "Черный: …" for every text.
-`extract.py` cuts the Greek out of the PDF text (`text.json` is the result) → `lex.py` builds a form→(lemma, tag) lexicon from the GLAUx corpus → `tag.py` tags every word (lexicon with bigram context, then analogy against Cherny's own Greek-Russian dictionary `dict.py`, then the hand-made `man.tsv`) → GLAUx-style XML → `rebuild.sh` (`build.py` + `export_site.py` + `apply_glosses.py`) → `addtitles.py` (exercise and fable titles). The parsing is automatic and context-free, so a few ambiguous forms may be parsed wrongly. New meanings went into `glosses_ru.tsv`, `gloss_ka.json` and `gloss_en_fixes.json`; names were transliterated by `names.py`.
-
-### R. Kühner, A New Greek Delectus
-The second study book is R. Kühner's *A New Greek Delectus* (translated by A. Allen, London 1839, public domain): the Greek "Translate into English" sentences of all 74 exercises, 1116 sentences (`data/kuehner.json`). The English sentences, vocabularies and footnotes are not included. Files are in `tools/kuehner/`.
-The scan was read by Tesseract (polytonic model) combined with the Google text layer (`hyb.py`, `post.py`), then every exercise was proofread by hand against the page images; the corrections are in `corr.py` and `apply.py` writes `final.json`. Book misprints were corrected silently (e.g. πυρευθῆναι → πορευθῆναι). Tagging uses the same method as Cherny (`tag_ku.py`, hand-made forms in `man.tsv`); `rebuild.sh` builds the data file, `titles.py` holds the Russian exercise titles, `gl.tsv` the new meanings (EN/RU/KA).
-
-
-### J. W. White, First Greek Book
-The third study book is John Williams White's *First Greek Book* (Boston 1896, public domain): the Greek exercises and the Anabasis reading lessons of lessons 3–80, 1067 sentences (`data/white.json`; one page per lesson, numbered as in the book). English exercises, grammar, vocabularies and notes are not included. Files are in `tools/white/`.
-Pages were read by Tesseract (`ext2.py` cuts the numbered exercise sections, `norm.py` fixes long-vowel marks against the lexicon), then every section was proofread by hand against the page images (`corr.py`; `apply.py` writes `final.json`). Tagging as for Kühner (`tag_wh.py`, plus `man.tsv`); `rebuild.sh` builds the data and adds the Russian lesson titles (`titles.json`); new meanings are in `gl.tsv`.
-
-### Noun paradigms for Cherny / Kühner / White
-`data/nouns.json` now also covers nouns from the newer study texts. Built with
-`tools/noun_build_new.py` (headword genitive/article taken from the dictionary entry
-when missing), with manual overrides in `tools/noun_manual_new.py`; existing entries are kept.
-
-### Cherny: translation from Russian into Greek
-Under each lesson of Part I the site shows the book's Russian exercise with a composer (`js/compose.js`):
-type the start of a word (Latin or Greek, no accents) and pick a form from all forms known to the site (`data/forms.txt`).
-Words are checked against the vocabulary of this and earlier lessons (Cherny's "Слова к части первой" + lemmas of the Greek exercises).
-Greek keys (not in the book) are hand-made for all 80 lessons: `tools/cherny/ru_keys/*.txt` (`[word]` = optional word),
-analysed by `tools/cherny/ru_keys_build.py` (forms of the site's texts + guessers for regular nouns/adjectives/verbs + `tools/cherny/ru_lex.tsv`) into `tools/cherny/ru_keys.json`.
-Rebuild: `python3 tools/cherny/ru_extract.py; python3 tools/cherny/ru_vocab.py; python3 tools/cherny/ru_footnotes.py; python3 tools/cherny/compose_build.py; python3 tools/cherny/ru_keys_build.py; python3 tools/cherny/compose_build.py` (needs /tmp/cherny.txt).
-
-### LSJ in the word card
-`data/lsj.json` is built by `tools/lsj_build.py` from the Perseus Digital Library digitisation of Liddell–Scott–Jones, *A Greek-English Lexicon* (CC BY-SA, http://www.perseus.tufts.edu/, source repository https://github.com/PerseusDL/lexica). For every lemma on the site it keeps the English renderings that open each sense (`<tr>`), with the sense numbers and (mid.)/(pass.) marks; citations and examples are left out. The card shows it as "LSJ: …" (three lines, tap to expand). Licence of the derived file: CC BY-SA.
-
-### Fixed expressions (idioms)
-`tools/idioms.py` holds a hand-made list of fixed expressions (εἰς χεῖρας ἰέναι, εὖ πράττειν, περὶ πολλοῦ ποιεῖσθαι, ὡς + superlative, οὐ μόνον … ἀλλὰ καί, τῇ ὑστεραίᾳ …) with RU/EN/KA meanings, finds them in every text by lemma and word form within a sentence, and writes `data/idioms.json` and key `I` (`[[token indices], id]`) into each `data/<text>.json`. Run it after rebuilding any text. Clicking a word of an expression shows its meaning in the card and highlights all its words.
-
-### Lemma corrections
-`tools/lemma_fixes.tsv` (form | GLAUx lemma | correct lemma; `*` = all forms) and `tools/lemma_new.json` (head/pos/glosses for lemmas new to the site) are applied by `apply_glosses.py`. The list was made by running every word form of the site through Morpheus (Perseus, https://github.com/perseids-tools/morpheus) and reviewing the forms whose GLAUx lemma Morpheus does not know for that form.
-
-### Commentary: Goodwin & White
-English notes from W. W. Goodwin and J. W. White, *The First Four Books of Xenophon's Anabasis*, revised edition (Ginn, 1894; public domain), from the archive.org scan `firstfourbooksof0000unse`. `tools/gw/split.py` cuts the OCR text into chapters and sections (`tools/gw/raw/`); the notes are then cleaned by hand into `tools/gw/notes/<book>.<chapter>.json` (Greek corrected against the text, references to the authors' grammars, introduction and dictionary removed, study questions dropped) and merged by `tools/gw/build.py` into `data/notes/anabasis-<book>.json`. Shown under each section as a "Notes" button.
-
-### Commentary: Boise (Books V–VII)
-Goodwin & White stop at Book IV. For Books V–VII the notes come from J. R. Boise, *Xenophon's Anabasis, with explanatory notes* (Appleton, 1860; public domain), archive.org scan `xenophonsanab00xeno`. `tools/boise/split.py` cuts the OCR text into `tools/boise/raw/`; `tools/boise/raw.py B C` prints a chapter with grammar references stripped; cleaned notes live in `tools/boise/notes/<book>.<chapter>.json` (each chapter opens with Boise's summary) and are merged by the same `tools/gw/build.py`. The source line under the Notes button switches by book.
-
-
-### Token-level corrections
-`tools/token_fixes.tsv` fixes the lemma or parse of single words the tagger got wrong (e.g. Kühner's -ῃ forms that are 2nd sg. middle/passive indicative, ἐχρίοντο from χρίω). `apply_glosses.py` also makes an ambiguous article (τῶν, τοῦ, τῷ, τοῖς) take the gender of the noun right after it when no other noun of the article's gender follows, and applies text-specific glosses from `tools/gloss_by_text.json` (Κῦρος = Cyrus the Great in the Cyropaedia).
-
-## Syntax handouts
-
-`data/handouts/<id>.json` (index: `data/handouts/index.json`), shown at `#syntax` in the study shelf: 46 handouts, 20 real examples each (920 examples, 12,583 Greek words). Each handout has a short theory in English, Russian and Georgian with a "See also" block of references, a diagram for the hardest constructions (acc./nom. with infinitive, genitive/accusative absolute, relative attraction; `tools/handouts_schemas.py`), and examples from Xenophon, Plato, Lysias, Thucydides, Demosthenes, Isocrates and Herodotus taken verbatim from the GLAUx treebank (`tools/handouts_gx.py` searches it), with analysis, literal and literary translations. Works of disputed authorship are cited in brackets ([Isoc.] 1, [Dem.] 7, 17, 50, 60, [Lys.] 6, 20).
-
-- Sources: `tools/handouts_src/<id>.json`. Build: `python3 tools/handouts_build.py tools/handouts_src && python3 tools/handouts_tokens.py && python3 tools/test_handouts.py`.
-- `handouts_build.py` writes the index (category, search keywords), links mentions of other handouts and adds the "Related handouts" list, deep-links examples from site texts to their section (`#anabasis-6-6-1`, `#apology-21-b`), and inserts the diagrams.
-- `handouts_tokens.py` gives every Greek word a word card: words from site texts use the site's own tokens, the rest are aligned with GLAUx. Manual corrections: `tools/handouts_token_fixes.tsv` (`id|example|word[#occurrence]|lemma|parse`, a later line wins); glosses for lemmas missing from the site lexicon: `tools/handouts_glosses.json`; handout-specific gloss corrections: `tools/handouts_gloss_overrides.json`.
-- Every word has a sentence-member role (`r`: subject, predicate, predicate noun, direct/indirect object, attribute, adverbial, subject and verbal core of an infinitive/participle construction, function words, article), shown as colours that can be switched off; the roles were assigned from the GLAUx dependency relations and checked by hand (`tools/handouts_roles.md`).
-- An example can name other handouts it also illustrates (`also`).
-- Review (Dec 2026): every handout was checked end to end — quotations and references against GLAUx and the site texts, morphology and syntax in context, translations in all three languages, theory and every cited section against Smyth, Goodwin (*Greek Grammar*, *Moods and Tenses*), Kühner–Gerth, the *Cambridge Grammar of Classical Greek*, Yanzina, Stehle and *Начальный курс*. Reports per handout: `tools/handouts_review/`. `tools/test_handouts.py` checks completeness of the three languages, card indices and forms, roles, internal links and anchors, and JSON integrity.
-- The site works offline (`sw.js`): the handouts are cached at once, texts and dictionaries after their first opening.
+[Start reading Ancient Greek](https://georgeibe.github.io/Academia/)
