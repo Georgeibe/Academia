@@ -1,0 +1,1330 @@
+{
+ "id": "dat_eth",
+ "gr": "dativus ethicus",
+ "title": {
+  "en": "Ethic dative",
+  "ru": "Этический дательный (дательный участия)",
+  "ka": "ეთიკური მიცემითი (მონაწილეობის მიცემითი)"
+ },
+ "intro": [
+  {
+   "h": {
+    "en": "What it is",
+    "ru": "Что это",
+    "ka": "რა არის"
+   },
+   "html": {
+    "en": "<p>The <b>ethic dative</b> (<i>dativus ethicus</i>; Smyth: ‘dative of feeling’; in Yanzina «дательный нравственного участия») is the dative of a personal pronoun of the <b>first or second person</b> — <span lang=\"grc\">μοι, ἡμῖν, σοι, ὑμῖν</span> — that shows the speaker’s <b>emotional involvement</b> (‘please’, ‘I beg you’, ‘for my sake’) or draws the listener into what is said (‘you see’, ‘mark you’). It adds no new participant: nobody receives, gains or loses anything, and the sentence says the same without it: <span lang=\"grc\">μέμνησθέ μοι μὴ θορυβεῖν</span> ‘please remember not to make a noise’ (ex. 1); <span lang=\"grc\">ὦ μῆτερ, ὡς καλός μοι ὁ πάππος</span> ‘Mother, how handsome Grandfather is!’ (ex. 14).</p><p>It belongs to lively, spoken style — dialogue, speeches, the law court — and is a form of the dative of advantage (Smyth § 1486 b; see “Dative of advantage and disadvantage”). Goodwin describes the pronoun as having ‘the force of <i>for my sake</i>’ and adds that it ‘sometimes cannot easily be translated’ (§ 184, 3, N. 6).</p>",
+    "ru": "<p><b>Этический дательный</b> (<i>dativus ethicus</i>; у Смита — «дательный чувства», у Янзиной — «дательный нравственного участия») — это дательный падеж личного местоимения <b>первого или второго лица</b> — <span lang=\"grc\">μοι, ἡμῖν, σοι, ὑμῖν</span>, — который выражает <b>душевное участие</b> говорящего («пожалуйста», «прошу вас», «ради меня») или вовлекает слушателя в сказанное («знаете ли», «вот вам»). Нового участника он не вводит: никто ничего не получает, не выигрывает и не теряет, и без него предложение говорит то же самое: <span lang=\"grc\">μέμνησθέ μοι μὴ θορυβεῖν</span> «помните же, не шумите» (пример 1); <span lang=\"grc\">ὦ μῆτερ, ὡς καλός μοι ὁ πάππος</span> «мама, какой красивый у меня дедушка!» (пример 14).</p><p>Он принадлежит живой разговорной речи — диалогу, речам, суду — и является разновидностью дательного пользы (Smyth § 1486 b; см. «Дательный пользы и ущерба (дательный интереса)»). Гудвин пишет, что местоимение здесь имеет силу «ради меня» и «иногда с трудом поддаётся переводу» (§ 184, 3, N. 6).</p>",
+    "ka": "<p><b>ეთიკური მიცემითი</b> (<i>dativus ethicus</i>; სმიტთან — „გრძნობის მიცემითი“, იანზინასთან — «дательный нравственного участия») არის <b>პირველი ან მეორე პირის</b> ნაცვალსახელის მიცემითი — <span lang=\"grc\">μοι, ἡμῖν, σοι, ὑμῖν</span>, — რომელიც მოლაპარაკის <b>სულიერ მონაწილეობას</b> გამოხატავს („გეთაყვა“, „გთხოვთ“, „ჩემი გულისთვის“) ან მსმენელს ითრევს ნათქვამში („ხომ იცით“, „აი, თქვენ“). ახალ მონაწილეს იგი არ შემოიყვანს: არავინ არაფერს იღებს, იგებს ან კარგავს, და მის გარეშეც წინადადება იმავეს ამბობს: <span lang=\"grc\">μέμνησθέ μοι μὴ θορυβεῖν</span> „გეთაყვა, გახსოვდეთ, ნუ ხმაურობთ“ (მაგ. 1); <span lang=\"grc\">ὦ μῆτερ, ὡς καλός μοι ὁ πάππος</span> „დედა, რა ლამაზი ბაბუა მყავს!“ (მაგ. 14).</p><p>იგი ცოცხალ, სასაუბრო მეტყველებას ეკუთვნის — დიალოგს, სიტყვებს, სასამართლოს — და სარგებლის მიცემითის სახეობაა (Smyth § 1486 b; იხ. „სარგებლისა და ზიანის მიცემითი (ინტერესის მიცემითი)“). გუდვინის თქმით, ნაცვალსახელს აქ „ჩემი გულისთვის“-ის ძალა აქვს და „ზოგჯერ ძნელად ითარგმნება“ (§ 184, 3, N. 6).</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "How to recognise it",
+    "ru": "Как узнать",
+    "ka": "როგორ ვიცნოთ"
+   },
+   "html": {
+    "en": "<ul><li>Almost always an <b>unemphatic pronoun</b>: usually the enclitic <span lang=\"grc\">μοι, σοι</span>, in the plural <span lang=\"grc\">ἡμῖν, ὑμῖν</span>; it stands early in the clause, often right after the first word: <span lang=\"grc\">καί μοι…</span>, <span lang=\"grc\">μή μοι…</span>, <span lang=\"grc\">ἴθι δή μοι…</span>.</li><li>The verb or the expression <b>does not take a dative</b>: <span lang=\"grc\">ἀνάβητε</span> ‘come up’, <span lang=\"grc\">σκόπει</span> ‘look’, <span lang=\"grc\">μέμνησθε</span> ‘remember’, <span lang=\"grc\">καλός</span> ‘handsome’. If the dative is needed by the verb (<span lang=\"grc\">εἰπέ μοι</span> ‘tell me’, <span lang=\"grc\">δοκεῖ μοι</span> ‘it seems to me’, <span lang=\"grc\">ἀπόκριναί μοι</span> ‘answer me’), it is not ethic.</li><li>Typical places: <b>imperatives and requests</b> (especially in court: <span lang=\"grc\">καί μοι ἀνάβητε</span>, <span lang=\"grc\">κάλει μοι</span>), <b>prohibitions with <span lang=\"grc\">μή</span></b>, <b>exclamations</b>, and lively <b>statements</b> addressed to the listener.</li><li><b>Test:</b> leave the pronoun out. If only the tone changes (warmth, urgency, irony) and the content stays the same, it is an ethic dative.</li></ul>",
+    "ru": "<ul><li>Почти всегда это <b>невыделенное местоимение</b>: обычно энклитическое <span lang=\"grc\">μοι, σοι</span>, во множественном числе <span lang=\"grc\">ἡμῖν, ὑμῖν</span>; оно стоит в начале клаузы, часто сразу после первого слова: <span lang=\"grc\">καί μοι…</span>, <span lang=\"grc\">μή μοι…</span>, <span lang=\"grc\">ἴθι δή μοι…</span>.</li><li>Глагол или выражение <b>не требует дательного</b>: <span lang=\"grc\">ἀνάβητε</span> «поднимитесь», <span lang=\"grc\">σκόπει</span> «смотри», <span lang=\"grc\">μέμνησθε</span> «помните», <span lang=\"grc\">καλός</span> «красивый». Если дательного требует глагол (<span lang=\"grc\">εἰπέ μοι</span> «скажи мне», <span lang=\"grc\">δοκεῖ μοι</span> «мне кажется», <span lang=\"grc\">ἀπόκριναί μοι</span> «ответь мне»), он не этический.</li><li>Типичные места: <b>повеления и просьбы</b> (особенно в суде: <span lang=\"grc\">καί μοι ἀνάβητε</span>, <span lang=\"grc\">κάλει μοι</span>), <b>запреты с <span lang=\"grc\">μή</span></b>, <b>восклицания</b> и живые <b>утверждения</b>, обращённые к слушателю.</li><li><b>Проверка:</b> уберите местоимение. Если изменился только тон (теплота, настойчивость, ирония), а содержание осталось прежним, это этический дательный.</li></ul>",
+    "ka": "<ul><li>თითქმის ყოველთვის <b>გამოუყოფელი ნაცვალსახელია</b>: ჩვეულებრივ ენკლიტიკური <span lang=\"grc\">μοι, σοι</span>, მრავლობითში <span lang=\"grc\">ἡμῖν, ὑμῖν</span>; კლაუზის დასაწყისში დგას, ხშირად პირველი სიტყვის შემდეგ: <span lang=\"grc\">καί μοι…</span>, <span lang=\"grc\">μή μοι…</span>, <span lang=\"grc\">ἴθι δή μοι…</span>.</li><li>ზმნა ან გამოთქმა <b>მიცემითს არ მოითხოვს</b>: <span lang=\"grc\">ἀνάβητε</span> „ამოდით“, <span lang=\"grc\">σκόπει</span> „შეხედე“, <span lang=\"grc\">μέμνησθε</span> „გახსოვდეთ“, <span lang=\"grc\">καλός</span> „ლამაზი“. თუ მიცემითს ზმნა მოითხოვს (<span lang=\"grc\">εἰπέ μοι</span> „მითხარი“, <span lang=\"grc\">δοκεῖ μοι</span> „მეჩვენება“, <span lang=\"grc\">ἀπόκριναί μοι</span> „მიპასუხე“), ის ეთიკური არ არის.</li><li>ტიპური ადგილები: <b>ბრძანებები და თხოვნები</b> (განსაკუთრებით სასამართლოში: <span lang=\"grc\">καί μοι ἀνάβητε</span>, <span lang=\"grc\">κάλει μοι</span>), <b>აკრძალვები <span lang=\"grc\">μή</span>-თი</b>, <b>შეძახილები</b> და მსმენელისადმი მიმართული ცოცხალი <b>მტკიცებები</b>.</li><li><b>შემოწმება:</b> ამოიღეთ ნაცვალსახელი. თუ მხოლოდ ტონი შეიცვალა (სითბო, დაჟინება, ირონია), შინაარსი კი იგივე დარჩა, ეს ეთიკური მიცემითია.</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "Types",
+    "ru": "Разновидности",
+    "ka": "სახეობები"
+   },
+   "html": {
+    "en": "<table><tr><th>Type</th><th>Example</th><th>Translation</th></tr><tr><td>request (imperative)</td><td><span lang=\"grc\">μέμνησθέ μοι μὴ θορυβεῖν</span> (Pl. Apol. 27a)</td><td>‘please remember not to make a noise’</td></tr><tr><td>courtroom formulas to witnesses and the clerk</td><td><span lang=\"grc\">καί μοι ἀνάβητε τούτων μάρτυρες</span> (Lys. 1.29); <span lang=\"grc\">κάλει μοι τούτων τοὺς μάρτυρας</span> (Dem. 18.137)</td><td>‘witnesses of this, please come up’; ‘please call the witnesses of this’</td></tr><tr><td>prohibition and indignant rejection with <span lang=\"grc\">μή</span></td><td><span lang=\"grc\">μή μοι μυρίους μηδὲ δισμυρίους ξένους</span> (Dem. 4.19)</td><td>‘don’t talk to me of ten or twenty thousand mercenaries’</td></tr><tr><td>exclamation</td><td><span lang=\"grc\">ὦ μῆτερ, ὡς καλός μοι ὁ πάππος</span> (Xen. Cyr. 1.3.2)</td><td>‘Mother, how handsome Grandfather is!’</td></tr><tr><td>statement addressed to the listener (<span lang=\"grc\">σοι, ὑμῖν</span>)</td><td><span lang=\"grc\">ὁ δὲ Ἀρταφρένης ὑμῖν Ὑστάσπεος μὲν ἐστὶ παῖς</span> (Hdt. 5.30.5)</td><td>‘Artaphrenes, you know, is the son of Hystaspes’</td></tr><tr><td>third person (very rare)</td><td><span lang=\"grc\">ὅς γε αὐτῇ οὐδὲ πρόβατα οὐδὲ ποιμένα γιγνώσκεις</span> (Pl. Resp. 1.343a)</td><td>‘you who — to her shame — can’t tell sheep from shepherd’</td></tr></table><p>All illustrations are examples of this handout (1, 6, 9, 13, 14, 18, 20). The division follows where the dative occurs, not different meanings: in every type the pronoun only colours the utterance.</p>",
+    "ru": "<table><tr><th>Разновидность</th><th>Пример</th><th>Перевод</th></tr><tr><td>просьба (повелительное наклонение)</td><td><span lang=\"grc\">μέμνησθέ μοι μὴ θορυβεῖν</span> (Pl. Apol. 27a)</td><td>«помните же, не шумите»</td></tr><tr><td>судебные формулы, обращённые к свидетелям и писцу</td><td><span lang=\"grc\">καί μοι ἀνάβητε τούτων μάρτυρες</span> (Lys. 1.29); <span lang=\"grc\">κάλει μοι τούτων τοὺς μάρτυρας</span> (Dem. 18.137)</td><td>«поднимитесь-ка, свидетели этого»; «вызови-ка свидетелей этого»</td></tr><tr><td>запрет и возмущённый отказ с <span lang=\"grc\">μή</span></td><td><span lang=\"grc\">μή μοι μυρίους μηδὲ δισμυρίους ξένους</span> (Dem. 4.19)</td><td>«и не говорите мне о десяти или двадцати тысячах наёмников»</td></tr><tr><td>восклицание</td><td><span lang=\"grc\">ὦ μῆτερ, ὡς καλός μοι ὁ πάππος</span> (Xen. Cyr. 1.3.2)</td><td>«мама, какой красивый у меня дедушка!»</td></tr><tr><td>утверждение, обращённое к слушателю (<span lang=\"grc\">σοι, ὑμῖν</span>)</td><td><span lang=\"grc\">ὁ δὲ Ἀρταφρένης ὑμῖν Ὑστάσπεος μὲν ἐστὶ παῖς</span> (Hdt. 5.30.5)</td><td>«Артафрен же, знаете ли, сын Гистаспа»</td></tr><tr><td>третье лицо (очень редко)</td><td><span lang=\"grc\">ὅς γε αὐτῇ οὐδὲ πρόβατα οὐδὲ ποιμένα γιγνώσκεις</span> (Pl. Resp. 1.343a)</td><td>«ты ведь у неё не отличаешь ни овец, ни пастуха»</td></tr></table><p>Все иллюстрации — примеры этого пособия (1, 6, 9, 13, 14, 18, 20). Деление идёт по тому, где встречается дательный, а не по разным значениям: во всех случаях местоимение лишь окрашивает высказывание.</p>",
+    "ka": "<table><tr><th>სახეობა</th><th>მაგალითი</th><th>თარგმანი</th></tr><tr><td>თხოვნა (ბრძანებითი)</td><td><span lang=\"grc\">μέμνησθέ μοι μὴ θορυβεῖν</span> (Pl. Apol. 27a)</td><td>„გეთაყვა, გახსოვდეთ, ნუ ხმაურობთ“</td></tr><tr><td>სასამართლო ფორმულები, მოწმეებისა და მწიგნობრისადმი მიმართული</td><td><span lang=\"grc\">καί μοι ἀνάβητε τούτων μάρτυρες</span> (Lys. 1.29); <span lang=\"grc\">κάλει μοι τούτων τοὺς μάρτυρας</span> (Dem. 18.137)</td><td>„ამოდით, გეთაყვა, ამის მოწმეებო“; „აბა, გამოიძახე ამის მოწმეები“</td></tr><tr><td>აკრძალვა და აღშფოთებული უარი <span lang=\"grc\">μή</span>-თი</td><td><span lang=\"grc\">μή μοι μυρίους μηδὲ δισμυρίους ξένους</span> (Dem. 4.19)</td><td>„ნუ მელაპარაკებით ათ ან ოც ათას დაქირავებულზე“</td></tr><tr><td>შეძახილი</td><td><span lang=\"grc\">ὦ μῆτερ, ὡς καλός μοι ὁ πάππος</span> (Xen. Cyr. 1.3.2)</td><td>„დედა, რა ლამაზი ბაბუა მყავს!“</td></tr><tr><td>მსმენელისადმი მიმართული მტკიცება (<span lang=\"grc\">σοι, ὑμῖν</span>)</td><td><span lang=\"grc\">ὁ δὲ Ἀρταφρένης ὑμῖν Ὑστάσπεος μὲν ἐστὶ παῖς</span> (Hdt. 5.30.5)</td><td>„არტაფრენე კი, ხომ იცით, ჰისტასპეს ძეა“</td></tr><tr><td>მესამე პირი (ძალიან იშვიათად)</td><td><span lang=\"grc\">ὅς γε αὐτῇ οὐδὲ πρόβατα οὐδὲ ποιμένα γιγνώσκεις</span> (Pl. Resp. 1.343a)</td><td>„შენ, მისდა სამარცხვინოდ, ცხვარსა და მწყემსს ვერ არჩევ“</td></tr></table><p>ყველა ილუსტრაცია ამ სახელმძღვანელოს მაგალითებიდანაა (1, 6, 9, 13, 14, 18, 20). დაყოფა იმის მიხედვითაა, სად გვხვდება მიცემითი, და არა სხვადასხვა მნიშვნელობით: ყველა შემთხვევაში ნაცვალსახელი მხოლოდ ელფერს აძლევს გამონათქვამს.</p>"
+   }
+  },
+  {
+   "h": {
+    "en": "Exceptions and special cases",
+    "ru": "Исключения и особые случаи",
+    "ka": "გამონაკლისები და განსაკუთრებული შემთხვევები"
+   },
+   "html": {
+    "en": "<ul><li><b>Third person</b>: very rare (Smyth § 1486 a, citing <span lang=\"grc\">αὐτῇ</span> in Pl. Resp. 343a; Kühner–Gerth I § 423, 18 d; the Начальный курс quotes the same passage). There the nurse is presented as concerned in the boy’s ignorance (ex. 20).</li><li><b>The particle <span lang=\"grc\">τοι</span></b> ‘surely, you know’, which often introduces general statements and maxims, is in origin a petrified ethic dative (= <span lang=\"grc\">σοι</span>) (Smyth § 1486; Начальный курс III, p. 92).</li><li><b>Ethic dative or advantage?</b> In court formulas such as <span lang=\"grc\">κάλει μοι</span>, <span lang=\"grc\">λαβέ μοι</span> one can also hear ‘call, take <i>for me</i>’, since the speaker does profit; the two are not sharply separated (Smyth § 1486 b: ‘a form of’ the dative of advantage). Штеле lists <span lang=\"grc\">μή μοι θορυβήσητε</span> simply among datives ‘for whom’ (§ 78 b).</li><li><b>Next to another dative</b>: the ethic dative can stand beside a dative that the verb requires: in <span lang=\"grc\">τούτῳ πάνυ μοι προσέχετε τὸν νοῦν</span> <span lang=\"grc\">τούτῳ</span> is the object of <span lang=\"grc\">προσέχετε</span>, <span lang=\"grc\">μοι</span> is ethic (ex. 5; Goodwin 1900 § 1171 quotes it).</li><li><b>In elliptical phrases</b> the verb may be missing and only the pronoun remains: <span lang=\"grc\">μή μοι μυρίους…</span> (sc. ‘talk of’, ‘propose’) (ex. 13).</li><li>A non-enclitic <span lang=\"grc\">ἐμοί</span> is normally not ethic: it is stressed because it carries content (‘<i>to me</i>, in <i>my</i> view’).</li></ul>",
+    "ru": "<ul><li><b>Третье лицо</b>: очень редко (Smyth § 1486 a, где приводится <span lang=\"grc\">αὐτῇ</span> из Pl. Resp. 343a; Kühner–Gerth I § 423, 18 d; то же место приводит «Начальный курс»). Кормилица там представлена как причастная к невежеству мальчика (пример 20).</li><li><b>Частица <span lang=\"grc\">τοι</span></b> «право же, знаешь ли», которая часто вводит общие суждения и сентенции, по происхождению — застывший этический дательный (= <span lang=\"grc\">σοι</span>) (Smyth § 1486; «Начальный курс» III, с. 92).</li><li><b>Этический дательный или дательный пользы?</b> В судебных формулах вроде <span lang=\"grc\">κάλει μοι</span>, <span lang=\"grc\">λαβέ μοι</span> можно услышать и «вызови, возьми <i>для меня</i>» — ведь говорящему это выгодно; резко эти случаи не разделяются (Smyth § 1486 b: «разновидность» дательного пользы). Штеле приводит <span lang=\"grc\">μή μοι θορυβήσητε</span> просто среди дательных «для кого» (§ 78 b).</li><li><b>Рядом с другим дательным</b>: этический дательный может стоять рядом с дательным, которого требует глагол: в <span lang=\"grc\">τούτῳ πάνυ μοι προσέχετε τὸν νοῦν</span> <span lang=\"grc\">τούτῳ</span> — дополнение при <span lang=\"grc\">προσέχετε</span>, <span lang=\"grc\">μοι</span> — этический (пример 5; Гудвин 1900, § 1171, приводит эту фразу).</li><li><b>В эллиптических оборотах</b> глагол может отсутствовать, остаётся лишь местоимение: <span lang=\"grc\">μή μοι μυρίους…</span> (подразумевается «говорите», «предлагайте») (пример 13).</li><li>Ударное <span lang=\"grc\">ἐμοί</span> обычно не этическое: оно выделено, потому что несёт смысл («<i>мне</i>, по <i>моему</i> мнению»).</li></ul>",
+    "ka": "<ul><li><b>მესამე პირი</b>: ძალიან იშვიათად (Smyth § 1486 a, სადაც მოყვანილია <span lang=\"grc\">αὐτῇ</span> Pl. Resp. 343a-დან; Kühner–Gerth I § 423, 18 d; იმავე ადგილს „Начальный курс“-იც მოიყვანს). ძიძა იქ ბიჭის უმეცრებაში თანამონაწილედაა წარმოდგენილი (მაგ. 20).</li><li><b>ნაწილაკი <span lang=\"grc\">τοι</span></b> „მართლაც, ხომ იცი“, რომელიც ხშირად ზოგად დებულებებსა და სენტენციებს შემოიტანს, წარმოშობით გაქვავებული ეთიკური მიცემითია (= <span lang=\"grc\">σοι</span>) (Smyth § 1486; „Начальный курс“ III, გვ. 92).</li><li><b>ეთიკური მიცემითი თუ სარგებლისა?</b> სასამართლო ფორმულებში, როგორიცაა <span lang=\"grc\">κάλει μοι</span>, <span lang=\"grc\">λαβέ μοι</span>, შეიძლება მოვისმინოთ „გამოიძახე, აიღე <i>ჩემთვის</i>“ — მოლაპარაკეს ხომ ეს სარგებლობს; მკვეთრად ეს შემთხვევები არ განირჩევა (Smyth § 1486 b: სარგებლის მიცემითის „სახეობა“). შტელე <span lang=\"grc\">μή μοι θορυβήσητε</span>-ს უბრალოდ „ვისთვის“ მიცემითებს შორის მოიხსენიებს (§ 78 b).</li><li><b>სხვა მიცემითის გვერდით</b>: ეთიკური მიცემითი შეიძლება იდგეს იმ მიცემითის გვერდით, რომელსაც ზმნა მოითხოვს: <span lang=\"grc\">τούτῳ πάνυ μοι προσέχετε τὸν νοῦν</span>-ში <span lang=\"grc\">τούτῳ</span> <span lang=\"grc\">προσέχετε</span>-ს დამატებაა, <span lang=\"grc\">μοι</span> კი ეთიკური (მაგ. 5; გუდვინი 1900, § 1171, ამ ფრაზას მოიყვანს).</li><li><b>ელიფსურ გამოთქმებში</b> ზმნა შეიძლება გამოტოვებული იყოს და მხოლოდ ნაცვალსახელი დარჩეს: <span lang=\"grc\">μή μοι μυρίους…</span> (იგულისხმება „ილაპარაკოთ“, „შემომთავაზოთ“) (მაგ. 13).</li><li>მახვილიანი <span lang=\"grc\">ἐμοί</span> ჩვეულებრივ ეთიკური არ არის: იგი გამოყოფილია, რადგან შინაარსი აქვს („<i>მე</i>, <i>ჩემი</i> აზრით“).</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "Typical mistakes",
+    "ru": "Типичные ошибки",
+    "ka": "ტიპური შეცდომები"
+   },
+   "html": {
+    "en": "<ul><li><b>Translating <span lang=\"grc\">μοι</span> as ‘to me / for me’ every time.</b> <span lang=\"grc\">καί μοι ἀνάβητε</span> is not ‘come up to me’ but ‘please come up’; <span lang=\"grc\">ἴθι δή μοι … σκόπει</span> is ‘come now, look’.</li><li><b>Calling an indirect object ethic.</b> With verbs of saying, giving, showing, answering the dative is required: <span lang=\"grc\">εἰπέ μοι</span> ‘tell me’, <span lang=\"grc\">δεῖξόν μοι</span> ‘show me’; with <span lang=\"grc\">δοκεῖ</span> the dative is the person who judges.</li><li><b>Reading a statement-<span lang=\"grc\">ὑμῖν</span> as a real participant.</b> <span lang=\"grc\">ὁ δὲ Ἀρταφρένης ὑμῖν … ἐστὶ παῖς</span> does not say that Artaphrenes is ‘a son to you’; it means ‘Artaphrenes, you know, is the son of…’. Sometimes ‘your’ is a fair rendering (<span lang=\"grc\">ἀμουσότεροι γενήσονται ὑμῖν οἱ νέοι</span> ‘your young men will be less cultured’, ex. 17).</li><li><b>Taking it for a dative of agent</b> next to a perfect passive or a verbal adjective: there <span lang=\"grc\">μοι</span> is the doer (<span lang=\"grc\">εἰρήσθω μοι</span> ‘let this have been said by me’); the ethic dative never names who acts.</li><li><b>Over-translating.</b> Often the best equivalent is a particle or a tone (‘please’, ‘now’, ‘you see’), and sometimes nothing at all: ‘sometimes the idea cannot be given in translation’ (Smyth § 1486 b).</li></ul>",
+    "ru": "<ul><li><b>Всякий раз переводить <span lang=\"grc\">μοι</span> как «мне / для меня».</b> <span lang=\"grc\">καί μοι ἀνάβητε</span> — не «поднимитесь ко мне», а «поднимитесь, пожалуйста»; <span lang=\"grc\">ἴθι δή μοι … σκόπει</span> — «ну-ка, посмотри».</li><li><b>Считать этическим косвенное дополнение.</b> При глаголах говорения, давания, показа, ответа дательного требует глагол: <span lang=\"grc\">εἰπέ μοι</span> «скажи мне», <span lang=\"grc\">δεῖξόν μοι</span> «покажи мне»; при <span lang=\"grc\">δοκεῖ</span> дательный — тот, кто судит.</li><li><b>Видеть в <span lang=\"grc\">ὑμῖν</span> утверждения настоящего участника.</b> <span lang=\"grc\">ὁ δὲ Ἀρταφρένης ὑμῖν … ἐστὶ παῖς</span> не значит, что Артафрен — «вам сын»; смысл: «Артафрен же, знаете ли, сын…». Иногда уместно «ваш» (<span lang=\"grc\">ἀμουσότεροι γενήσονται ὑμῖν οἱ νέοι</span> «молодёжь у вас станет менее образованной», пример 17).</li><li><b>Путать с дательным действующего лица</b> при перфекте страдательного залога или отглагольном прилагательном: там <span lang=\"grc\">μοι</span> — деятель (<span lang=\"grc\">εἰρήσθω μοι</span> «пусть это будет мною сказано»); этический дательный никогда не называет того, кто действует.</li><li><b>Переводить слишком тяжело.</b> Часто лучший эквивалент — частица или интонация («-ка», «же», «пожалуйста», «вот»), а иногда и ничего: «иногда эту мысль невозможно передать в переводе» (Smyth § 1486 b).</li></ul>",
+    "ka": "<ul><li><b><span lang=\"grc\">μοι</span>-ს ყოველთვის „მე / ჩემთვის“-ად თარგმნა.</b> <span lang=\"grc\">καί μοι ἀνάβητε</span> არ ნიშნავს „ჩემთან ამოდით“, არამედ „ამოდით, გეთაყვა“; <span lang=\"grc\">ἴθι δή μοι … σκόπει</span> — „აბა, შეხედე“.</li><li><b>ირიბი დამატების ეთიკურად მიჩნევა.</b> თქმის, მიცემის, ჩვენების, პასუხის ზმნებთან მიცემითს ზმნა მოითხოვს: <span lang=\"grc\">εἰπέ μοι</span> „მითხარი“, <span lang=\"grc\">δεῖξόν μοι</span> „მაჩვენე“; <span lang=\"grc\">δοκεῖ</span>-სთან მიცემითი ის არის, ვინც მსჯელობს.</li><li><b>მტკიცებაში მდგარ <span lang=\"grc\">ὑμῖν</span>-ში ნამდვილი მონაწილის დანახვა.</b> <span lang=\"grc\">ὁ δὲ Ἀρταφρένης ὑμῖν … ἐστὶ παῖς</span> არ ნიშნავს, რომ არტაფრენე „თქვენი შვილია“; აზრია: „არტაფრენე კი, ხომ იცით, ძეა…“. ზოგჯერ „თქვენი“ შესაფერისია (<span lang=\"grc\">ἀμουσότεροι γενήσονται ὑμῖν οἱ νέοι</span> „თქვენი ახალგაზრდები ნაკლებად განათლებულნი გახდებიან“, მაგ. 17).</li><li><b>მოქმედი პირის მიცემითთან არევა</b> ვნებითი გვარის პერფექტთან ან ზმნურ ზედსართავთან: იქ <span lang=\"grc\">μοι</span> მოქმედი პირია (<span lang=\"grc\">εἰρήσθω μοι</span> „ეს ჩემ მიერ თქმულად ჩაითვალოს“); ეთიკური მიცემითი არასოდეს ასახელებს მოქმედს.</li><li><b>ზედმეტად მძიმე თარგმანი.</b> ხშირად საუკეთესო შესატყვისი ნაწილაკი ან ინტონაციაა („აბა“, „ერთი“, „გეთაყვა“, „აი“), ზოგჯერ კი არაფერი: „ზოგჯერ ამ აზრის თარგმანში გადმოცემა შეუძლებელია“ (Smyth § 1486 b).</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "Comparison with similar constructions",
+    "ru": "Сравнение с похожими конструкциями",
+    "ka": "შედარება მსგავს კონსტრუქციებთან"
+   },
+   "html": {
+    "en": "<ul><li><b>“Dative of advantage and disadvantage”</b>: there is a real beneficiary or loser, who may be any person or noun (<span lang=\"grc\">ἄλλο δὲ στράτευμα αὐτῷ συνελέγετο</span> ‘another army was being raised for him’); the ethic dative is almost always a first- or second-person pronoun (third person very rarely, ex. 20) and adds no participant.</li><li><b>“Dative of possession”</b>: in <span lang=\"grc\">ἔστι μοι</span> ‘I have’ the pronoun is indispensable — without it the sentence means something else.</li><li><b>Indirect object</b> (‘to whom’) with verbs of giving and saying, and datives governed by verbs and adjectives (<span lang=\"grc\">πείθομαί σοι, φίλος μοι</span>): required, with content.</li><li><b>Dative of reference (point of view)</b>, e.g. <span lang=\"grc\">ὡς ἐμοί</span> ‘in my opinion’ (Goodwin § 184, 5; Smyth §§ 1495–1497): it says in whose judgement something holds — a real limitation, not a mere tone.</li><li><b>“Dative of agent”</b>: <span lang=\"grc\">εἰρήσθω μοι</span> ‘let it have been said by me’ — the pronoun names the doer.</li><li><b>Particles</b>: the ethic dative often does the work of a particle of appeal (<span lang=\"grc\">δή, τοι</span>); see “Emphatic and limiting particles (<span lang=\"grc\">γε, δή, περ, μήν, τοι</span>)”.</li></ul>",
+    "ru": "<ul><li><b>«Дательный пользы и ущерба (дательный интереса)»</b>: есть настоящий выгодополучатель или пострадавший, им может быть любое лицо или существительное (<span lang=\"grc\">ἄλλο δὲ στράτευμα αὐτῷ συνελέγετο</span> «другое войско собиралось для него»); этический дательный — почти всегда местоимение 1-го или 2-го лица (3-е лицо очень редко, пример 20) и участника не добавляет.</li><li><b>«Дательный принадлежности»</b>: в <span lang=\"grc\">ἔστι μοι</span> «у меня есть» местоимение необходимо — без него фраза значит другое.</li><li><b>Косвенное дополнение</b> («кому») при глаголах давания и говорения и дательный, которым управляют глаголы и прилагательные (<span lang=\"grc\">πείθομαί σοι, φίλος μοι</span>): обязателен и несёт смысл.</li><li><b>Дательный точки зрения</b>, например <span lang=\"grc\">ὡς ἐμοί</span> «по-моему» (Goodwin § 184, 5; Smyth §§ 1495–1497): говорит, по чьему суждению что-то верно, — это реальное ограничение, а не просто тон.</li><li><b>«Дательный действующего лица»</b>: <span lang=\"grc\">εἰρήσθω μοι</span> «пусть это будет мною сказано» — местоимение называет деятеля.</li><li><b>Частицы</b>: этический дательный часто выполняет работу частицы обращения (<span lang=\"grc\">δή, τοι</span>); см. пособие о частицах «Emphatic and limiting particles (<span lang=\"grc\">γε, δή, περ, μήν, τοι</span>)».</li></ul>",
+    "ka": "<ul><li><b>„სარგებლისა და ზიანის მიცემითი (ინტერესის მიცემითი)“</b>: არსებობს ნამდვილი მოგების მიმღები ან დაზარალებული, რომელიც შეიძლება იყოს ნებისმიერი პირი ან არსებითი სახელი (<span lang=\"grc\">ἄλλο δὲ στράτευμα αὐτῷ συνελέγετο</span> „სხვა ლაშქარი მისთვის გროვდებოდა“); ეთიკური მიცემითი თითქმის ყოველთვის I ან II პირის ნაცვალსახელია (III პირი ძალიან იშვიათად, მაგ. 20) და მონაწილეს არ უმატებს.</li><li><b>„კუთვნილების მიცემითი“</b>: <span lang=\"grc\">ἔστι μοι</span> „მაქვს“-ში ნაცვალსახელი აუცილებელია — მის გარეშე ფრაზა სხვას ნიშნავს.</li><li><b>ირიბი დამატება</b> („ვის“) მიცემისა და თქმის ზმნებთან და მიცემითი, რომელსაც ზმნები და ზედსართავები მართავს (<span lang=\"grc\">πείθομαί σοι, φίλος μοι</span>): აუცილებელია და შინაარსი აქვს.</li><li><b>თვალსაზრისის მიცემითი</b>, მაგალითად <span lang=\"grc\">ὡς ἐμοί</span> „ჩემი აზრით“ (Goodwin § 184, 5; Smyth §§ 1495–1497): ამბობს, ვისი მსჯელობით არის რაიმე მართებული, — ეს ნამდვილი შეზღუდვაა და არა მხოლოდ ტონი.</li><li><b>„მოქმედი პირის მიცემითი“</b>: <span lang=\"grc\">εἰρήσθω μοι</span> „ეს ჩემ მიერ თქმულად ჩაითვალოს“ — ნაცვალსახელი მოქმედს ასახელებს.</li><li><b>ნაწილაკები</b>: ეთიკური მიცემითი ხშირად მიმართვის ნაწილაკის ფუნქციას ასრულებს (<span lang=\"grc\">δή, τοι</span>); იხ. სახელმძღვანელო ნაწილაკებზე „Emphatic and limiting particles (<span lang=\"grc\">γε, δή, περ, μήν, τοι</span>)“.</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "How to translate",
+    "ru": "Как переводить",
+    "ka": "როგორ ვთარგმნოთ"
+   },
+   "html": {
+    "en": "<ul><li>With requests: <i>please, I beg you, pray, now, do</i> (‘please call the witnesses’, ‘do remember’).</li><li>With prohibitions and rejections: ‘don’t talk to me of…’, ‘I won’t have…’.</li><li>In statements: <i>you see, you know, mark you, let me tell you</i>; sometimes a possessive (‘your young men’).</li><li>In exclamations: often nothing, or ‘my’ (‘what a handsome grandfather I have!’). Leaving the pronoun untranslated is often the best solution.</li></ul>",
+    "ru": "<ul><li>В русском есть такой же оборот, и его иногда можно сохранить: «Ты мне не шуми!», «Он у меня попляшет!», «Вот вам и тирания»; Янзина приводит крыловское «Пускай его себе живёт».</li><li>При просьбах — частицы и вежливые формулы: «-ка», «же», «пожалуйста», «прошу вас» («вызови-ка свидетелей», «помните же»).</li><li>При запретах и отказах: «и не говорите мне о…», «только не…».</li><li>В утверждениях: «знаете ли», «вот», «смотрите»; иногда «ваш», «у вас».</li><li>В восклицаниях — «у меня»: «какой у меня красивый дедушка!» — или вовсе без местоимения.</li></ul>",
+    "ka": "<ul><li>თხოვნებთან — ნაწილაკები და თავაზიანი ფორმულები: „აბა“, „ერთი“, „გეთაყვა“, „თუ შეიძლება“ („აბა, გამოიძახე მოწმეები“, „გეთაყვა, გახსოვდეთ“).</li><li>აკრძალვებსა და უარში: „ნუ მელაპარაკებით…“, „ოღონდ ნუ…“.</li><li>მტკიცებებში: „ხომ იცით“, „აი“, „იცოდეთ“; ზოგჯერ „თქვენი“.</li><li>შეძახილებში ქართული ზმნის პირის ნიშანი თავისთავად იძლევა ამ ელფერს: „რა ლამაზი ბაბუა მყავს!“. ქართულ სასაუბრო ენაშიც გვხვდება მსგავსი „მონაწილეობის“ ნიშანი ზმნაში: „შვილო, არ გამიცივდე!“ — მაგრამ ლიტერატურულ თარგმანში ჩვეულებრივ ნაწილაკი სჯობს, ან ნაცვალსახელი სულაც ითარგმნება.</li></ul>"
+   }
+  },
+  {
+   "h": {
+    "en": "See also",
+    "ru": "См. также",
+    "ka": "იხ. აგრეთვე"
+   },
+   "html": {
+    "en": "<ul><li>Smyth, <i>Greek Grammar</i>: § 1486 with a (third person) and b (style, translation; ‘a form of 1481’); § 1481 (dative of advantage); § 1474 (dative of interest); §§ 1495–1497 (reference).</li><li>Goodwin, <i>Greek Grammar</i> (1879): § 184, 3, N. 6, p. 232; § 184, 5 (reference).</li><li>Goodwin, <i>Greek Grammar</i> (1900): § 1171, p. 248 (with Dem. 18.178).</li><li>Kühner–Gerth I, § 423, 18 d, p. 423 (with Xen. Cyr. 1.3.2 and 1.3.15, Hiero 8.2, Hdt. 5.30 and 5.92, Pl. Resp. 343a).</li><li>CGCG 30.53.</li><li>Э. В. Янзина, <i>Учебник древнегреческого языка</i>: Дополнительные разделы, «Функции падежей», с. 240 (dativus ethicus, «дательный нравственного участия»).</li><li><i>Древнегреческий язык. Начальный курс</i> III, IV «Функции падежных форм»: Dativus 18 (ethicus), с. 64 (with Pl. Resp. 343a); on <span lang=\"grc\">τοι</span>, p. 92.</li><li>М. Штеле, <i>Грамматика древнегреческого языка</i> (1994): § 78 b (<span lang=\"grc\">μή μοι θορυβήσητε</span>).</li></ul>",
+    "ru": "<ul><li>Smyth, <i>Greek Grammar</i>: § 1486 с a (третье лицо) и b (стиль, перевод; «разновидность § 1481»); § 1481 (дательный пользы); § 1474 (дательный интереса); §§ 1495–1497 (точка зрения).</li><li>Goodwin, <i>Greek Grammar</i> (1879): § 184, 3, N. 6, с. 232; § 184, 5 (точка зрения).</li><li>Goodwin, <i>Greek Grammar</i> (1900): § 1171, с. 248 (с Dem. 18.178).</li><li>Kühner–Gerth I, § 423, 18 d, S. 423 (с Xen. Cyr. 1.3.2 и 1.3.15, Hiero 8.2, Hdt. 5.30 и 5.92, Pl. Resp. 343a).</li><li>CGCG 30.53.</li><li>Э. В. Янзина, <i>Учебник древнегреческого языка</i>: Дополнительные разделы, «Функции падежей», с. 240 (dativus ethicus, «дательный нравственного участия»).</li><li><i>Древнегреческий язык. Начальный курс</i> III, IV «Функции падежных форм»: Dativus 18 (ethicus), с. 64 (с Pl. Resp. 343a); о <span lang=\"grc\">τοι</span> — с. 92.</li><li>М. Штеле, <i>Грамматика древнегреческого языка</i> (1994): § 78 b (<span lang=\"grc\">μή μοι θορυβήσητε</span>).</li></ul>",
+    "ka": "<ul><li>Smyth, <i>Greek Grammar</i>: § 1486, a (მესამე პირი) და b (სტილი, თარგმანი; „§ 1481-ის სახეობა“); § 1481 (სარგებლის მიცემითი); § 1474 (ინტერესის მიცემითი); §§ 1495–1497 (თვალსაზრისი).</li><li>Goodwin, <i>Greek Grammar</i> (1879): § 184, 3, N. 6, გვ. 232; § 184, 5 (თვალსაზრისი).</li><li>Goodwin, <i>Greek Grammar</i> (1900): § 1171, გვ. 248 (Dem. 18.178-ით).</li><li>Kühner–Gerth I, § 423, 18 d, გვ. 423 (Xen. Cyr. 1.3.2 და 1.3.15, Hiero 8.2, Hdt. 5.30 და 5.92, Pl. Resp. 343a).</li><li>CGCG 30.53.</li><li>Э. В. Янзина, <i>Учебник древнегреческого языка</i> (რუს.): Дополнительные разделы, „Функции падежей“, გვ. 240 (dativus ethicus, «дательный нравственного участия»).</li><li>„Древнегреческий язык. Начальный курс“ (რუს.) III, IV „Функции падежных форм“: Dativus 18 (ethicus), გვ. 64 (Pl. Resp. 343a-ით); <span lang=\"grc\">τοι</span>-ზე — გვ. 92.</li><li>М. Штеле, „Грамматика древнегреческого языка“ (რუს., 1994): § 78 b (<span lang=\"grc\">μή μοι θορυβήσητε</span>).</li></ul>"
+   }
+  }
+ ],
+ "examples": [
+  {
+   "g": "ὑμεῖς δέ, ὅπερ κατ’ ἀρχὰς ὑμᾶς παρῃτησάμην, μέμνησθέ [μοι] μὴ θορυβεῖν ἐὰν ἐν τῷ εἰωθότι τρόπῳ τοὺς λόγους ποιῶμαι.",
+   "ref": "Pl. Apol. 27a",
+   "anchor": "apology-27",
+   "rel": {
+    "en": "request (imperative)",
+    "ru": "просьба (повелительное наклонение)",
+    "ka": "თხოვნა (ბრძანებითი)"
+   },
+   "parts": [
+    [
+     "μοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative: Socrates’ appeal to the jury (‘please’); μέμνημαι takes no dative (Smyth § 1486 quotes μέμνησθέ μοι μὴ θορυβεῖν)",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный: обращение Сократа к судьям («прошу вас»); μέμνημαι дательного не требует (Смит § 1486 приводит μέμνησθέ μοι μὴ θορυβεῖν)",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — ეთიკური მიცემითი: სოკრატეს მიმართვა მსაჯულებისადმი („გთხოვთ“); μέμνημαι მიცემითს არ მოითხოვს (სმიტი § 1486 მოიყვანს μέμνησθέ μοι μὴ θορυβεῖν-ს)"
+     },
+     "iobj"
+    ],
+    [
+     "μέμνησθέ",
+     {
+      "en": "perf. imper. 2 pl. of μιμνῄσκομαι ‘remember’ (perfect with present meaning)",
+      "ru": "перф. повел. 2 мн. от μιμνῄσκομαι «помнить» (перфект со значением настоящего)",
+      "ka": "μιμνῄσκομαι „გახსოვება“-ს პერფ. ბრძან. 2 მრ. (პერფექტი აწმყოს მნიშვნელობით)"
+     },
+     "pred"
+    ],
+    [
+     "θορυβεῖν",
+     {
+      "en": "pres. inf. of θορυβέω ‘make an uproar’, with μή — what they must remember not to do",
+      "ru": "наст. инф. от θορυβέω «шуметь», с μή — чего они должны не делать",
+      "ka": "θορυβέω „ხმაური“-ს აწმყოს ინფ., μή-თი — რა არ უნდა გააკეთონ"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘remember, please, not to make an uproar’",
+    "ru": "«помните мне не шуметь»",
+    "ka": "„გახსოვდეთ ჩემთვის, ნუ ახმაურდებით“"
+   },
+   "tr": {
+    "en": "But you, as I asked you at the beginning, please remember not to make an uproar if I conduct my argument in my usual way.",
+    "ru": "А вы, как я и просил вас вначале, помните же, не поднимайте шума, если я поведу речь своим обычным способом.",
+    "ka": "თქვენ კი, როგორც თავიდანვე გთხოვეთ, გეთაყვა, გახსოვდეთ: ნუ ახმაურდებით, თუ ჩემებური წესით ვილაპარაკებ."
+   },
+   "r": [
+    "subj",
+    "conj",
+    "obj",
+    "conj",
+    "adv",
+    "obj",
+    "pred",
+    "pred",
+    "iobj",
+    "conj",
+    "ipred",
+    "conj",
+    "conj",
+    "art",
+    "attr",
+    "adv",
+    "art",
+    "obj",
+    "pred"
+   ]
+  },
+  {
+   "g": "τόδε δὲ πάντων μάλιστά [μοι] μέμνησο μηδέποτε ἀναμένειν τὸ πορίζεσθαι τὰ ἐπιτήδεια ἔστ’ ἂν ἡ χρεία σε ἀναγκάσῃ·",
+   "ref": "Xen. Cyr. 1.6.10",
+   "anchor": "cyropaedia-1-6",
+   "rel": {
+    "en": "request (imperative)",
+    "ru": "просьба (повелительное наклонение)",
+    "ka": "თხოვნა (ბრძანებითი)"
+   },
+   "parts": [
+    [
+     "μοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative: the father’s urgent advice to Cyrus (‘mind you’, ‘I beg you’)",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный: настойчивый совет отца Киру («смотри же», «прошу тебя»)",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — ეთიკური მიცემითი: მამის დაჟინებული რჩევა კვიროსს („იცოდე“, „გთხოვ“)"
+     },
+     "iobj"
+    ],
+    [
+     "μέμνησο",
+     {
+      "en": "perf. imper. 2 sg. of μιμνῄσκομαι ‘remember’; object τόδε, explained by the infinitive ἀναμένειν",
+      "ru": "перф. повел. 2 ед. от μιμνῄσκομαι «помнить»; дополнение τόδε, раскрытое инфинитивом ἀναμένειν",
+      "ka": "μιμνῄσκομαι „გახსოვება“-ს პერფ. ბრძან. 2 მხ.; დამატება τόδε, რომელსაც ინფინიტივი ἀναμένειν განმარტავს"
+     },
+     "pred"
+    ],
+    [
+     "ἀναμένειν",
+     {
+      "en": "pres. inf. of ἀναμένω ‘wait for’, with μηδέποτε ‘never’",
+      "ru": "наст. инф. от ἀναμένω «дожидаться», с μηδέποτε «никогда»",
+      "ka": "ἀναμένω „ლოდინი“-ს აწმყოს ინფ., μηδέποτε-თი „არასოდეს“"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘remember this to me above all’",
+    "ru": "«помни мне это больше всего»",
+    "ka": "„ეს ყველაზე მეტად დამიხსომე“"
+   },
+   "tr": {
+    "en": "And above all, mind you remember this: never wait to procure provisions until need forces you.",
+    "ru": "А больше всего, смотри, помни вот что: никогда не откладывай заготовку припасов до тех пор, пока тебя не заставит нужда.",
+    "ka": "ყველაზე მეტად კი, იცოდე, ეს დაიმახსოვრე: სურსათის შოვნას ნუ გადადებ, სანამ საჭიროება არ გაიძულებს."
+   },
+   "r": [
+    "obj",
+    "conj",
+    "adv",
+    "adv",
+    "iobj",
+    "pred",
+    "adv",
+    "ipred",
+    "art",
+    "ipred",
+    "art",
+    "obj",
+    "conj",
+    "conj",
+    "art",
+    "subj",
+    "obj",
+    "pred"
+   ]
+  },
+  {
+   "g": "ἴθι δή [μοι], ἔφην, ὧδε σκόπει.",
+   "ref": "Pl. Resp. 9.577c",
+   "anchor": null,
+   "rel": {
+    "en": "request (imperative)",
+    "ru": "просьба (повелительное наклонение)",
+    "ka": "თხოვნა (ბრძანებითი)"
+   },
+   "parts": [
+    [
+     "μοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative: the speaker’s appeal (‘please’); the verb takes no dative",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный: просьба говорящего («пожалуйста»); глагол дательного не требует",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — ეთიკური მიცემითი: მოლაპარაკის თხოვნა („გეთაყვა“); ზმნა მიცემითს არ მოითხოვს"
+     },
+     "iobj"
+    ],
+    [
+     "ἴθι",
+     {
+      "en": "pres. imper. 2 sg. of εἶμι ‘go’ — used as ‘come now!’ before another imperative",
+      "ru": "наст. повел. 2 ед. от εἶμι «идти» — в значении «ну-ка!» перед другим повелительным",
+      "ka": "εἶμι „სვლა“-ს აწმყოს ბრძან. 2 მხ. — „აბა!“-ს მნიშვნელობით სხვა ბრძანებითის წინ"
+     },
+     "pred"
+    ],
+    [
+     "σκόπει",
+     {
+      "en": "pres. imper. 2 sg. of σκοπέω ‘look, consider’",
+      "ru": "наст. повел. 2 ед. от σκοπέω «смотреть, рассматривать»",
+      "ka": "σκοπέω „შეხედვა, განხილვა“-ს აწმყოს ბრძან. 2 მხ."
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘come now, to me, look at it this way’",
+    "ru": "«ну-ка мне, посмотри вот так»",
+    "ka": "„აბა ერთი, ასე შეხედე“"
+   },
+   "tr": {
+    "en": "“Come now,” I said, “look at it this way.”",
+    "ru": "«Ну-ка, — сказал я, — посмотри вот как».",
+    "ka": "„აბა ერთი, — ვთქვი მე, — ასე შეხედე“."
+   },
+   "r": [
+    "pred",
+    "conj",
+    "iobj",
+    "pred",
+    "adv",
+    "pred"
+   ]
+  },
+  {
+   "g": "σκόπει δή [μοι] τόδε αὐτῶν·",
+   "ref": "Pl. Tht. 182a",
+   "anchor": null,
+   "rel": {
+    "en": "request (imperative)",
+    "ru": "просьба (повелительное наклонение)",
+    "ka": "თხოვნა (ბრძანებითი)"
+   },
+   "parts": [
+    [
+     "μοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative: the speaker’s appeal (‘please’); the verb takes no dative",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный: просьба говорящего («пожалуйста»); глагол дательного не требует",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — ეთიკური მიცემითი: მოლაპარაკის თხოვნა („გეთაყვა“); ზმნა მიცემითს არ მოითხოვს"
+     },
+     "iobj"
+    ],
+    [
+     "σκόπει",
+     {
+      "en": "pres. imper. 2 sg. of σκοπέω ‘consider’; object τόδε",
+      "ru": "наст. повел. 2 ед. от σκοπέω «рассматривать»; дополнение τόδε",
+      "ka": "σκοπέω „განხილვა“-ს აწმყოს ბრძან. 2 მხ.; დამატება τόδε"
+     },
+     "pred"
+    ],
+    [
+     "αὐτῶν",
+     {
+      "en": "personal pronoun, gen. pl. — ‘of theirs’ (the thinkers discussed), depends on τόδε",
+      "ru": "личн. мест., род. мн. — «их» (обсуждаемых мыслителей), зависит от τόδε",
+      "ka": "პირის ნაცვ., ნათ. მრ. — „მათი“ (განსახილველი მოაზროვნეებისა), τόδε-ზეა დამოკიდებული"
+     },
+     "attr"
+    ]
+   ],
+   "lit": {
+    "en": "‘look, to me, at this point of theirs’",
+    "ru": "«рассмотри мне вот это у них»",
+    "ka": "„აბა, ეს მათი დებულება განიხილე“"
+   },
+   "tr": {
+    "en": "Now please consider this point of theirs.",
+    "ru": "Рассмотри-ка вот какое их положение.",
+    "ka": "აბა, მათი ეს დებულება განიხილე."
+   },
+   "r": [
+    "pred",
+    "conj",
+    "iobj",
+    "obj",
+    "attr"
+   ]
+  },
+  {
+   "g": "τούτῳ πάνυ [μοι] προσέχετε τὸν νοῦν.",
+   "ref": "Dem. 18.178",
+   "anchor": null,
+   "rel": {
+    "en": "request (imperative)",
+    "ru": "просьба (повелительное наклонение)",
+    "ka": "თხოვნა (ბრძანებითი)"
+   },
+   "parts": [
+    [
+     "μοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative ‘I beg you’ (Goodwin 1900 § 1171 quotes this sentence); the object of προσέχετε is τούτῳ",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный «прошу вас» (Гудвин 1900, § 1171, приводит эту фразу); дополнение при προσέχετε — τούτῳ",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — ეთიკური მიცემითი „გთხოვთ“ (გუდვინი 1900, § 1171, ამ ფრაზას მოიყვანს); προσέχετε-ს დამატებაა τούτῳ"
+     },
+     "iobj"
+    ],
+    [
+     "τούτῳ",
+     {
+      "en": "demonstrative, dat. sg. n. — ‘to this’: what they are to attend to, required by προσέχω τὸν νοῦν",
+      "ru": "указ. мест., дат. ед. ср. — «к этому»: на что обратить внимание; требуется оборотом προσέχω τὸν νοῦν",
+      "ka": "ჩვენ. ნაცვ., მიც. მხ. საშ. — „ამას“: რას უნდა მიაქციონ ყურადღება; προσέχω τὸν νοῦν-ის მიერ მოთხოვნილი"
+     },
+     "iobj"
+    ],
+    [
+     "προσέχετε",
+     {
+      "en": "pres. imper. 2 pl. of προσέχω; προσέχειν τὸν νοῦν ‘pay attention’",
+      "ru": "наст. повел. 2 мн. от προσέχω; προσέχειν τὸν νοῦν «обращать внимание»",
+      "ka": "προσέχω-ს აწმყოს ბრძან. 2 მრ.; προσέχειν τὸν νοῦν „ყურადღების მიქცევა“"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘to this, to me, quite turn your mind’",
+    "ru": "«к этому мне очень обратите ум»",
+    "ka": "„ამას, გეთაყვა, ძალიან მიაქციეთ გონება“"
+   },
+   "tr": {
+    "en": "To this, I beg you, pay very close attention.",
+    "ru": "На это, прошу вас, обратите самое пристальное внимание.",
+    "ka": "ამას, გთხოვთ, განსაკუთრებული ყურადღება მიაქციეთ."
+   },
+   "r": [
+    "iobj",
+    "adv",
+    "iobj",
+    "pred",
+    "art",
+    "obj"
+   ]
+  },
+  {
+   "g": "καί [μοι] ἀνάβητε τούτων μάρτυρες.",
+   "ref": "Lys. 1.29",
+   "anchor": null,
+   "rel": {
+    "en": "courtroom formula",
+    "ru": "судебная формула",
+    "ka": "სასამართლო ფორმულა"
+   },
+   "parts": [
+    [
+     "μοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative of the courtroom formula: ‘please’; ἀναβαίνω ‘step up (to the platform)’ takes no dative",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный судебной формулы: «пожалуйста»; ἀναβαίνω «подниматься (на возвышение)» дательного не требует",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — სასამართლო ფორმულის ეთიკური მიცემითი: „გეთაყვა“; ἀναβαίνω „ამოსვლა (კათედრაზე)“ მიცემითს არ მოითხოვს"
+     },
+     "iobj"
+    ],
+    [
+     "ἀνάβητε",
+     {
+      "en": "aor. imper. 2 pl. of ἀναβαίνω ‘come up’",
+      "ru": "аор. повел. 2 мн. от ἀναβαίνω «подняться»",
+      "ka": "ἀναβαίνω „ამოსვლა“-ს აორ. ბრძან. 2 მრ."
+     },
+     "pred"
+    ],
+    [
+     "μάρτυρες",
+     {
+      "en": "noun, nom./voc. pl. m. — the witnesses addressed; τούτων ‘of these facts’ depends on it. (It could also be read as nominative ‘come up as witnesses’; the address is more natural)",
+      "ru": "сущ., им./зв. мн. м. — обращение к свидетелям; от него зависит τούτων «этого». (Можно понять и как им. п. «поднимитесь как свидетели»; обращение естественнее)",
+      "ka": "არს. სახ., სახ./წოდ. მრ. მამრ. — მოწმეებისადმი მიმართვა; მასზეა დამოკიდებული τούτων „ამისა“. (შეიძლება სახელობითადაც გავიგოთ: „ამოდით, როგორც მოწმეები“; მიმართვა უფრო ბუნებრივია)"
+     },
+     "-"
+    ]
+   ],
+   "lit": {
+    "en": "‘and to me come up, witnesses of these things’",
+    "ru": "«и мне поднимитесь, свидетели этого»",
+    "ka": "„და ამოდით ჩემთვის, ამის მოწმეებო“"
+   },
+   "tr": {
+    "en": "Witnesses of these facts, please come up.",
+    "ru": "Поднимитесь же, свидетели этого.",
+    "ka": "ამოდით, გეთაყვა, ამის მოწმეებო."
+   },
+   "r": [
+    "conj",
+    "iobj",
+    "pred",
+    "-",
+    "-"
+   ]
+  },
+  {
+   "g": "καί [μοι] ἀνάβητε, μάρτυρες.",
+   "ref": "Isoc. 17.37",
+   "anchor": null,
+   "rel": {
+    "en": "courtroom formula",
+    "ru": "судебная формула",
+    "ka": "სასამართლო ფორმულა"
+   },
+   "parts": [
+    [
+     "μοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative: the speaker’s appeal (‘please’); the verb takes no dative",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный: просьба говорящего («пожалуйста»); глагол дательного не требует",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — ეთიკური მიცემითი: მოლაპარაკის თხოვნა („გეთაყვა“); ზმნა მიცემითს არ მოითხოვს"
+     },
+     "iobj"
+    ],
+    [
+     "ἀνάβητε",
+     {
+      "en": "aor. imper. 2 pl. of ἀναβαίνω ‘come up’",
+      "ru": "аор. повел. 2 мн. от ἀναβαίνω «подняться»",
+      "ka": "ἀναβαίνω „ამოსვლა“-ს აორ. ბრძან. 2 მრ."
+     },
+     "pred"
+    ],
+    [
+     "μάρτυρες",
+     {
+      "en": "noun, voc. pl. m. — address",
+      "ru": "сущ., зв. мн. м. — обращение",
+      "ka": "არს. სახ., წოდ. მრ. მამრ. — მიმართვა"
+     },
+     "-"
+    ]
+   ],
+   "lit": {
+    "en": "‘and to me come up, witnesses’",
+    "ru": "«и мне поднимитесь, свидетели»",
+    "ka": "„და ამოდით ჩემთვის, მოწმეებო“"
+   },
+   "tr": {
+    "en": "Witnesses, please come up.",
+    "ru": "Свидетели, поднимитесь, пожалуйста.",
+    "ka": "მოწმეებო, გეთაყვა, ამოდით."
+   },
+   "r": [
+    "conj",
+    "iobj",
+    "pred",
+    "-"
+   ]
+  },
+  {
+   "g": "καί [μοι] ἐπίλαβε τὸ ὕδωρ.",
+   "ref": "Lys. 23.4",
+   "anchor": null,
+   "rel": {
+    "en": "courtroom formula",
+    "ru": "судебная формула",
+    "ka": "სასამართლო ფორმულა"
+   },
+   "parts": [
+    [
+     "μοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative: the speaker asks the attendant to stop the water-clock while evidence is read (‘please’); one may also feel ‘for me’ (advantage)",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный: оратор просит служителя остановить водяные часы на время чтения показаний («пожалуйста»); можно услышать и «для меня» (дательный пользы)",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — ეთიკური მიცემითი: ორატორი მსახურს სთხოვს, ჩვენების კითხვისას წყლის საათი შეაჩეროს („გეთაყვა“); შეიძლება „ჩემთვის“-იც ვიგრძნოთ (სარგებლის მიცემითი)"
+     },
+     "iobj"
+    ],
+    [
+     "ἐπίλαβε",
+     {
+      "en": "aor. imper. 2 sg. of ἐπιλαμβάνω ‘stop, hold’",
+      "ru": "аор. повел. 2 ед. от ἐπιλαμβάνω «остановить, придержать»",
+      "ka": "ἐπιλαμβάνω „შეჩერება, დაჭერა“-ს აორ. ბრძან. 2 მხ."
+     },
+     "pred"
+    ],
+    [
+     "τὸ ὕδωρ",
+     {
+      "en": "noun with article, acc. sg. n. — the water of the water-clock (klepsydra)",
+      "ru": "сущ. с артиклем, вин. ед. ср. — вода водяных часов (клепсидры)",
+      "ka": "არს. სახ. არტიკლით, ბრალდ. მხ. საშ. — წყლის საათის (კლეფსიდრის) წყალი"
+     },
+     "obj"
+    ]
+   ],
+   "lit": {
+    "en": "‘and to me stop the water’",
+    "ru": "«и мне останови воду»",
+    "ka": "„და შემიჩერე წყალი“"
+   },
+   "tr": {
+    "en": "And please stop the water.",
+    "ru": "И останови-ка воду.",
+    "ka": "და, გეთაყვა, წყალი შეაჩერე."
+   },
+   "r": [
+    "conj",
+    "iobj",
+    "pred",
+    "art",
+    "obj"
+   ]
+  },
+  {
+   "g": "καὶ ὅτι ταῦτ’ ἀληθῆ λέγω, κάλει [μοι] τούτων τοὺς μάρτυρας.",
+   "ref": "Dem. 18.137",
+   "anchor": null,
+   "rel": {
+    "en": "courtroom formula",
+    "ru": "судебная формула",
+    "ka": "სასამართლო ფორმულა"
+   },
+   "parts": [
+    [
+     "μοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative in the formula addressed to the clerk: ‘please call’ (it can also be felt as ‘call for me’)",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный в формуле, обращённой к писцу: «вызови-ка» (можно понять и «вызови для меня»)",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — ეთიკური მიცემითი მწიგნობრისადმი მიმართულ ფორმულაში: „აბა, გამოიძახე“ (შეიძლება „ჩემთვის გამოიძახე“-დაც გავიგოთ)"
+     },
+     "iobj"
+    ],
+    [
+     "κάλει",
+     {
+      "en": "pres. imper. 2 sg. of καλέω ‘call’",
+      "ru": "наст. повел. 2 ед. от καλέω «звать»",
+      "ka": "καλέω „დაძახება“-ს აწმყოს ბრძან. 2 მხ."
+     },
+     "pred"
+    ],
+    [
+     "ὅτι",
+     {
+      "en": "conjunction ‘that’ — ‘(to show) that’, the clause depends on an understood ‘as evidence’",
+      "ru": "союз «что» — «(в доказательство) того, что», придаточное зависит от подразумеваемого «в доказательство»",
+      "ka": "კავშირი „რომ“ — „(იმის დასამტკიცებლად,) რომ“, დამოკიდებული წინადადება ნაგულისხმევ „დასამტკიცებლად“-ზეა დამოკიდებული"
+     },
+     "conj"
+    ]
+   ],
+   "lit": {
+    "en": "‘call to me the witnesses of these things’",
+    "ru": "«вызови мне свидетелей этого»",
+    "ka": "„გამომიძახე ამის მოწმეები“"
+   },
+   "tr": {
+    "en": "And to show that what I say is true, please call the witnesses to these facts.",
+    "ru": "А в доказательство того, что я говорю правду, вызови-ка свидетелей этого.",
+    "ka": "იმის დასამტკიცებლად კი, რომ სიმართლეს ვამბობ, აბა, გამოიძახე ამის მოწმეები."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "obj",
+    "attr",
+    "pred",
+    "pred",
+    "iobj",
+    "attr",
+    "art",
+    "obj"
+   ]
+  },
+  {
+   "g": "ἀλλὰ μὴν ὅτι καὶ ταῦτ’ ἀληθῆ λέγω, λαβέ [μοι] καὶ ταύτην τὴν μαρτυρίαν.",
+   "ref": "Dem. 19.165",
+   "anchor": null,
+   "rel": {
+    "en": "courtroom formula",
+    "ru": "судебная формула",
+    "ka": "სასამართლო ფორმულა"
+   },
+   "parts": [
+    [
+     "μοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative in the request to the clerk (‘please take’); close to advantage ‘for me’",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный в просьбе к писцу («возьми-ка»); близок к дательному пользы «для меня»",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — ეთიკური მიცემითი მწიგნობრისადმი თხოვნაში („აბა, აიღე“); ახლოსაა სარგებლის მიცემითთან „ჩემთვის“"
+     },
+     "iobj"
+    ],
+    [
+     "λαβέ",
+     {
+      "en": "aor. imper. 2 sg. of λαμβάνω ‘take’",
+      "ru": "аор. повел. 2 ед. от λαμβάνω «взять»",
+      "ka": "λαμβάνω „აღება“-ს აორ. ბრძან. 2 მხ."
+     },
+     "pred"
+    ],
+    [
+     "μαρτυρίαν",
+     {
+      "en": "noun, acc. sg. f. — ‘deposition’, object",
+      "ru": "сущ., вин. ед. ж. — «свидетельское показание», дополнение",
+      "ka": "არს. სახ., ბრალდ. მხ. მდედრ. — „მოწმის ჩვენება“, დამატება"
+     },
+     "obj"
+    ]
+   ],
+   "lit": {
+    "en": "‘take to me this deposition too’",
+    "ru": "«возьми мне и это показание»",
+    "ka": "„ეს ჩვენებაც ამიღე“"
+   },
+   "tr": {
+    "en": "And to show that this too is true, please take this deposition as well.",
+    "ru": "А в доказательство того, что и это правда, возьми-ка и это показание.",
+    "ka": "იმის დასამტკიცებლად კი, რომ ესეც სიმართლეა, აბა, ეს ჩვენებაც აიღე."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "conj",
+    "conj",
+    "obj",
+    "attr",
+    "pred",
+    "pred",
+    "iobj",
+    "conj",
+    "attr",
+    "art",
+    "obj"
+   ]
+  },
+  {
+   "g": "καὶ μή [μοι] ὑπολάβῃ Ἐρυξίμαχος, κωμῳδῶν τὸν λόγον, ὡς Παυσανίαν καὶ Ἀγάθωνα λέγω …",
+   "ref": "Pl. Symp. 193b",
+   "anchor": null,
+   "rel": {
+    "en": "prohibition / rejection with μή",
+    "ru": "запрет / отказ с μή",
+    "ka": "აკრძალვა / უარი μή-თი"
+   },
+   "parts": [
+    [
+     "μοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative: Aristophanes’ lively ‘please don’t let him…’; ὑπολαμβάνω ‘suppose’ takes no dative",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный: живое «пусть только не…» Аристофана; ὑπολαμβάνω «предполагать» дательного не требует",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — ეთიკური მიცემითი: არისტოფანეს ცოცხალი „ოღონდ ნუ…“; ὑπολαμβάνω „ვარაუდი“ მიცემითს არ მოითხოვს"
+     },
+     "iobj"
+    ],
+    [
+     "μή … ὑπολάβῃ",
+     {
+      "en": "aor. act. subj. 3 sg. of ὑπολαμβάνω with μή — prohibition in the third person ‘let him not suppose’",
+      "ru": "аор. действ. конъюнктив 3 ед. от ὑπολαμβάνω с μή — запрет в 3-м лице «пусть не думает»",
+      "ka": "ὑπολαμβάνω-ს აორ. მოქმ. კავშირებ. 3 მხ. μή-თი — აკრძალვა მესამე პირში „ნუ იფიქრებს“"
+     },
+     "pred"
+    ],
+    [
+     "κωμῳδῶν",
+     {
+      "en": "pres. act. ptc. of κωμῳδέω ‘make fun of’, nom. sg. m. — circumstantial, with Ἐρυξίμαχος",
+      "ru": "прич. наст. действ. от κωμῳδέω «высмеивать», им. ед. м. — обстоятельственное, при Ἐρυξίμαχος",
+      "ka": "κωμῳδέω „დაცინვა“-ს აწმყოს მოქმ. მიმღ., სახ. მხ. მამრ. — გარემოებითი, Ἐρυξίμαχος-თან"
+     },
+     "ipred"
+    ]
+   ],
+   "lit": {
+    "en": "‘and let not Eryximachus, to me, suppose’",
+    "ru": "«и пусть мне не думает Эриксимах»",
+    "ka": "„და ნუ მიფიქრებს ერიქსიმაქოსი“"
+   },
+   "tr": {
+    "en": "And please don’t let Eryximachus suppose, making fun of my speech, that I mean Pausanias and Agathon …",
+    "ru": "И пусть только Эриксимах, высмеивая мою речь, не думает, будто я говорю о Павсании и Агафоне…",
+    "ka": "და ოღონდ ერიქსიმაქოსი, ჩემი სიტყვის დაცინვისას, ნუ იფიქრებს, თითქოს პავსანიასსა და აგათონზე ვლაპარაკობ…"
+   },
+   "r": [
+    "conj",
+    "conj",
+    "iobj",
+    "pred",
+    "subj",
+    "ipred",
+    "art",
+    "obj",
+    "conj",
+    "obj",
+    "conj",
+    "obj",
+    "pred"
+   ]
+  },
+  {
+   "g": "μή [μοι] σῳζέσθω μηδ’ ἀπολλύσθω μηδείς, ἂν ὁ δεῖνα βούληται, …",
+   "ref": "Dem. 19.296",
+   "anchor": null,
+   "rel": {
+    "en": "prohibition / rejection with μή",
+    "ru": "запрет / отказ с μή",
+    "ka": "აკრძალვა / უარი μή-თი"
+   },
+   "parts": [
+    [
+     "μοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative: the orator’s indignant ‘I won’t have it that…’",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный: возмущённое «не допущу, чтобы…» оратора",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — ეთიკური მიცემითი: ორატორის აღშფოთებული „არ დავუშვებ, რომ…“"
+     },
+     "iobj"
+    ],
+    [
+     "σῳζέσθω",
+     {
+      "en": "pres. pass. imper. 3 sg. of σῴζω ‘save’, with μή — ‘let no one be saved’",
+      "ru": "наст. страд. повел. 3 ед. от σῴζω «спасать», с μή — «пусть никто не спасается»",
+      "ka": "σῴζω „გადარჩენა“-ს აწმყოს ვნებ. ბრძან. 3 მხ., μή-თი — „ნურავინ გადარჩება“"
+     },
+     "pred"
+    ],
+    [
+     "μηδείς",
+     {
+      "en": "pronoun, nom. sg. m. — subject of both imperatives",
+      "ru": "мест., им. ед. м. — подлежащее обоих повелительных",
+      "ka": "ნაცვ., სახ. მხ. მამრ. — ორივე ბრძანებითის ქვემდებარე"
+     },
+     "subj"
+    ]
+   ],
+   "lit": {
+    "en": "‘let no one, to me, be saved or ruined’",
+    "ru": "«пусть мне никто не спасается и не гибнет»",
+    "ka": "„ნურავინ გადამირჩება და ნურავინ დამეღუპება“"
+   },
+   "tr": {
+    "en": "Let no one, I beg you, be saved or ruined just because so-and-so wishes it, …",
+    "ru": "Пусть же никто не спасается и не погибает только потому, что так угодно такому-то, …",
+    "ka": "გთხოვთ, ნურავინ გადარჩება და ნურავინ დაიღუპება მხოლოდ იმიტომ, რომ ვიღაცას ასე სურს, …"
+   },
+   "r": [
+    "conj",
+    "iobj",
+    "pred",
+    "conj",
+    "pred",
+    "subj",
+    "conj",
+    "art",
+    "subj",
+    "pred"
+   ]
+  },
+  {
+   "g": "μή [μοι] μυρίους μηδὲ δισμυρίους ξένους, μηδὲ τὰς ἐπιστολιμαίους ταύτας δυνάμεις, …",
+   "ref": "Dem. 4.19",
+   "anchor": null,
+   "rel": {
+    "en": "prohibition / rejection with μή",
+    "ru": "запрет / отказ с μή",
+    "ka": "აკრძალვა / უარი μή-თი"
+   },
+   "parts": [
+    [
+     "μοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative in an elliptical rejection; the verb (‘talk of’, ‘propose’) is left out",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный в эллиптическом отказе; глагол («говорите о», «предлагайте») опущен",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — ეთიკური მიცემითი ელიფსურ უარში; ზმნა („ილაპარაკეთ“, „შემომთავაზეთ“) გამოტოვებულია"
+     },
+     "iobj"
+    ],
+    [
+     "ξένους",
+     {
+      "en": "noun, acc. pl. m. — ‘mercenaries’, object of the understood verb; μυρίους … δισμυρίους numerals",
+      "ru": "сущ., вин. мн. м. — «наёмников», дополнение подразумеваемого глагола; μυρίους … δισμυρίους — числительные",
+      "ka": "არს. სახ., ბრალდ. მრ. მამრ. — „დაქირავებულები“, ნაგულისხმევი ზმნის დამატება; μυρίους … δισμυρίους — რიცხვითები"
+     },
+     "obj"
+    ],
+    [
+     "ἐπιστολιμαίους",
+     {
+      "en": "adj., acc. pl. f. — ‘existing only in letters’, i.e. paper armies",
+      "ru": "прил., вин. мн. ж. — «существующие лишь в письмах», т. е. войска на бумаге",
+      "ka": "ზედს., ბრალდ. მრ. მდედრ. — „მხოლოდ წერილებში არსებული“, ე. ი. ქაღალდზე დაწერილი ჯარები"
+     },
+     "attr"
+    ]
+   ],
+   "lit": {
+    "en": "‘not to me ten thousand nor twenty thousand mercenaries’",
+    "ru": "«не мне десять тысяч и не двадцать тысяч наёмников»",
+    "ka": "„ნუ მეუბნებით ათ ათასსა და ოც ათას დაქირავებულს“"
+   },
+   "tr": {
+    "en": "Don’t talk to me of ten or twenty thousand mercenaries, nor of these forces that exist only in letters, …",
+    "ru": "И не говорите мне о десяти или двадцати тысячах наёмников, ни об этих войсках, что существуют только в письмах, …",
+    "ka": "ნუ მელაპარაკებით ათ ან ოც ათას დაქირავებულზე, არც ამ ჯარებზე, რომლებიც მხოლოდ წერილებში არსებობს, …"
+   },
+   "r": [
+    "conj",
+    "iobj",
+    "attr",
+    "conj",
+    "attr",
+    "obj",
+    "conj",
+    "art",
+    "attr",
+    "attr",
+    "obj"
+   ]
+  },
+  {
+   "g": "ὦ μῆτερ, ὡς καλός [μοι] ὁ πάππος.",
+   "ref": "Xen. Cyr. 1.3.2",
+   "anchor": "cyropaedia-1-3",
+   "rel": {
+    "en": "exclamation",
+    "ru": "восклицание",
+    "ka": "შეძახილი"
+   },
+   "parts": [
+    [
+     "μοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative of surprise and delight (Smyth § 1486; CGCG 30.53 quotes this sentence)",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный удивления и восторга (Smyth § 1486; CGCG 30.53 приводит эту фразу)",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — გაოცებისა და აღტაცების ეთიკური მიცემითი (Smyth § 1486; CGCG 30.53 ამ ფრაზას მოიყვანს)"
+     },
+     "iobj"
+    ],
+    [
+     "ὡς",
+     {
+      "en": "exclamatory adverb ‘how!’",
+      "ru": "восклицательное наречие «как!»",
+      "ka": "ძახილის ზმნიზედა „რა!“"
+     },
+     "adv"
+    ],
+    [
+     "καλός",
+     {
+      "en": "adj., nom. sg. m. — predicate; the copula is omitted",
+      "ru": "прил., им. ед. м. — именная часть сказуемого; связка опущена",
+      "ka": "ზედს., სახ. მხ. მამრ. — შემასმენლის სახელადი ნაწილი; მეშველი ზმნა გამოტოვებულია"
+     },
+     "pnom"
+    ]
+   ],
+   "lit": {
+    "en": "‘how handsome to me (is) Grandfather’",
+    "ru": "«как красив мне дедушка»",
+    "ka": "„რა ლამაზია ჩემთვის ბაბუა“"
+   },
+   "tr": {
+    "en": "Mother, how handsome Grandfather is!",
+    "ru": "Мама, какой красивый у меня дедушка!",
+    "ka": "დედა, რა ლამაზი ბაბუა მყავს!"
+   },
+   "r": [
+    "conj",
+    "-",
+    "adv",
+    "pnom",
+    "iobj",
+    "art",
+    "subj"
+   ]
+  },
+  {
+   "g": "… ὅταν μὲν ἐν Πέρσαις ὦ, οἶμαί [σοι] ἐκείνους τοὺς ἀγαθοὺς τὰ πεζικὰ ῥᾳδίως νικήσειν, …",
+   "ref": "Xen. Cyr. 1.3.15",
+   "anchor": "cyropaedia-1-3",
+   "rel": {
+    "en": "statement addressed to the listener",
+    "ru": "утверждение, обращённое к слушателю",
+    "ka": "მსმენელისადმი მიმართული მტკიცება"
+   },
+   "parts": [
+    [
+     "σοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative: the boy Cyrus to his mother, ‘you’ll see’ (Kühner–Gerth I § 423, 18 d quote this passage)",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный: мальчик Кир матери, «вот увидишь» (Kühner–Gerth I § 423, 18 d приводят это место)",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — ეთიკური მიცემითი: ბავშვი კვიროსი დედას: „აი, ნახავ“ (Kühner–Gerth I § 423, 18 d ამ ადგილს მოიყვანენ)"
+     },
+     "iobj"
+    ],
+    [
+     "νικήσειν",
+     {
+      "en": "fut. act. inf. of νικάω ‘defeat’ — depends on οἶμαι; subject = the speaker",
+      "ru": "буд. инф. действ. от νικάω «побеждать» — зависит от οἶμαι; подлежащее — сам говорящий",
+      "ka": "νικάω „დამარცხება“-ს მყ. მოქმ. ინფ. — οἶμαι-ზეა დამოკიდებული; ქვემდებარე — თვით მოლაპარაკე"
+     },
+     "ipred"
+    ],
+    [
+     "τὰ πεζικὰ",
+     {
+      "en": "adj. with article, acc. pl. n. — accusative of respect with ἀγαθούς: ‘good at fighting on foot’",
+      "ru": "прил. с артиклем, вин. мн. ср. — винительный отношения при ἀγαθούς: «хороших в пешем бою»",
+      "ka": "ზედს. არტიკლით, ბრალდ. მრ. საშ. — მიმართების ბრალდებითი ἀγαθούς-თან: „ქვეითად ბრძოლაში კარგებს“"
+     },
+     "adv"
+    ]
+   ],
+   "lit": {
+    "en": "‘I think, to you, I’ll easily beat those good at foot-fighting’",
+    "ru": "«думаю тебе, легко одолею тех, кто хорош в пешем бою»",
+    "ka": "„ვფიქრობ, შენთვის, ადვილად დავამარცხებ ქვეითად კარგებს“"
+   },
+   "tr": {
+    "en": "… whenever I am among the Persians, I’ll easily beat, you’ll see, those fellows who are so good at fighting on foot, …",
+    "ru": "… когда я буду у персов, я, вот увидишь, легко одолею тех молодцов, что так хороши в пешем бою, …",
+    "ka": "… როცა სპარსელებთან ვიქნები, აი, ნახავ, ადვილად დავამარცხებ იმ ყოჩაღებს, ქვეითად ბრძოლაში რომ კარგები არიან, …"
+   },
+   "r": [
+    "conj",
+    "conj",
+    "conj",
+    "adv",
+    "pred",
+    "pred",
+    "iobj",
+    "obj",
+    "art",
+    "attr",
+    "art",
+    "adv",
+    "adv",
+    "ipred"
+   ]
+  },
+  {
+   "g": "ἄρξομαι δέ [σοι] ἀπὸ τῶν μικροτάτων παραδειγμάτων.",
+   "ref": "Xen. Hiero 8.2",
+   "anchor": null,
+   "rel": {
+    "en": "statement addressed to the listener",
+    "ru": "утверждение, обращённое к слушателю",
+    "ka": "მსმენელისადმი მიმართული მტკიცება"
+   },
+   "parts": [
+    [
+     "σοι",
+     {
+      "en": "personal pronoun, dat. sg., enclitic — ethic dative: Simonides to Hiero, ‘if you please, let me tell you’ (Kühner–Gerth I § 423, 18 d); one may also feel ‘for you’ (advantage)",
+      "ru": "личн. мест., дат. ед., энклитика — этический дательный: Симонид Гиерону, «изволь», «скажу тебе» (Kühner–Gerth I § 423, 18 d); можно услышать и «для тебя» (дательный пользы)",
+      "ka": "პირის ნაცვ., მიც. მხ., ენკლიტიკა — ეთიკური მიცემითი: სიმონიდე ჰიერონს: „თუ ნებას დამრთავ“, „გეტყვი“ (Kühner–Gerth I § 423, 18 d); შეიძლება „შენთვის“-იც ვიგრძნოთ (სარგებლის მიცემითი)"
+     },
+     "iobj"
+    ],
+    [
+     "ἄρξομαι",
+     {
+      "en": "fut. mid. 1 sg. of ἄρχω ‘begin’ (middle: begin one’s own activity)",
+      "ru": "буд. ср. 1 ед. от ἄρχω «начинать» (средний залог: начинать своё действие)",
+      "ka": "ἄρχω „დაწყება“-ს მყ. საშ. 1 მხ. (საშუალი: საკუთარი მოქმედების დაწყება)"
+     },
+     "pred"
+    ],
+    [
+     "παραδειγμάτων",
+     {
+      "en": "noun, gen. pl. n., with ἀπό — ‘from the smallest examples’",
+      "ru": "сущ., род. мн. ср., с ἀπό — «с самых малых примеров»",
+      "ka": "არს. სახ., ნათ. მრ. საშ., ἀπό-თი — „უმცირესი მაგალითებიდან“"
+     },
+     "adv"
+    ]
+   ],
+   "lit": {
+    "en": "‘I will begin, to you, from the smallest examples’",
+    "ru": "«начну тебе с самых малых примеров»",
+    "ka": "„დაგიწყებ უმცირესი მაგალითებიდან“"
+   },
+   "tr": {
+    "en": "I will begin, if you like, with the smallest examples.",
+    "ru": "Начну-ка я с самых мелких примеров.",
+    "ka": "ერთი, უმცირესი მაგალითებიდან დავიწყებ."
+   },
+   "r": [
+    "pred",
+    "conj",
+    "iobj",
+    "conj",
+    "art",
+    "attr",
+    "adv"
+   ]
+  },
+  {
+   "g": "… ὅθεν ἀμουσότεροι γενήσονται [ὑμῖν] οἱ νέοι.",
+   "ref": "Pl. Resp. 8.546d",
+   "anchor": null,
+   "rel": {
+    "en": "statement addressed to the listener",
+    "ru": "утверждение, обращённое к слушателю",
+    "ka": "მსმენელისადმი მიმართული მტკიცება"
+   },
+   "parts": [
+    [
+     "ὑμῖν",
+     {
+      "en": "personal pronoun, dat. pl. — ethic dative (Smyth § 1486 quotes this clause: ‘your young men’): the Muses draw their hearers in",
+      "ru": "личн. мест., дат. мн. — этический дательный (Смит § 1486 приводит эту фразу: «ваша молодёжь»): Музы вовлекают слушателей",
+      "ka": "პირის ნაცვ., მიც. მრ. — ეთიკური მიცემითი (სმიტი § 1486 ამ ფრაზას მოიყვანს: „თქვენი ახალგაზრდები“): მუზები მსმენელებს ითრევენ"
+     },
+     "iobj"
+    ],
+    [
+     "ἀμουσότεροι",
+     {
+      "en": "comparative adj., nom. pl. m. — ‘less cultured, less musical’, predicate with γενήσονται",
+      "ru": "сравнит. ст. прил., им. мн. м. — «менее образованные, менее причастные Музам», именная часть при γενήσονται",
+      "ka": "ზედს. შედარ. ხარისხი, სახ. მრ. მამრ. — „ნაკლებად განათლებულები, მუზებისგან უფრო შორს მდგომნი“, შემასმენლის სახელადი ნაწილი γενήσονται-სთან"
+     },
+     "pnom"
+    ],
+    [
+     "γενήσονται",
+     {
+      "en": "fut. mid. 3 pl. of γίγνομαι ‘become’",
+      "ru": "буд. ср. 3 мн. от γίγνομαι «становиться»",
+      "ka": "γίγνομαι „გახდომა“-ს მყ. საშ. 3 მრ."
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘the young will become less cultured to you’",
+    "ru": "«молодые станут вам менее образованными»",
+    "ka": "„ახალგაზრდები ნაკლებად განათლებულნი გაგიხდებიან“"
+   },
+   "tr": {
+    "en": "… and so, you see, your young people will become less cultured.",
+    "ru": "… отчего, вот увидите, молодёжь у вас станет менее образованной.",
+    "ka": "… რის გამოც, აი, ნახავთ, თქვენი ახალგაზრდები ნაკლებად განათლებულნი გახდებიან."
+   },
+   "r": [
+    "adv",
+    "pnom",
+    "pred",
+    "iobj",
+    "art",
+    "subj"
+   ]
+  },
+  {
+   "g": "ὁ δὲ Ἀρταφρένης [ὑμῖν] Ὑστάσπεος μὲν ἐστὶ παῖς, Δαρείου δὲ τοῦ βασιλέος ἀδελφεός, …",
+   "ref": "Hdt. 5.30.5",
+   "anchor": null,
+   "rel": {
+    "en": "statement addressed to the listener",
+    "ru": "утверждение, обращённое к слушателю",
+    "ka": "მსმენელისადმი მიმართული მტკიცება"
+   },
+   "parts": [
+    [
+     "ὑμῖν",
+     {
+      "en": "personal pronoun, dat. pl. — ethic dative: ‘you know, let me tell you’ (Aristagoras to the Naxian exiles); Smyth § 1486 quotes this sentence. Herodotus (Ionic)",
+      "ru": "личн. мест., дат. мн. — этический дательный: «знаете ли, скажу я вам» (Аристагор наксосским изгнанникам); Смит § 1486 приводит эту фразу. Геродот (ионийский диалект)",
+      "ka": "პირის ნაცვ., მიც. მრ. — ეთიკური მიცემითი: „ხომ იცით, გეტყვით“ (არისტაგორასი ნაქსოსელ დევნილებს); სმიტი § 1486 ამ ფრაზას მოიყვანს. ჰეროდოტე (იონიური დიალექტი)"
+     },
+     "iobj"
+    ],
+    [
+     "ἐστὶ",
+     {
+      "en": "pres. 3 sg. of εἰμί — copula; παῖς and ἀδελφεός are predicates",
+      "ru": "наст. 3 ед. от εἰμί — связка; παῖς и ἀδελφεός — именная часть",
+      "ka": "εἰμί-ს აწმყო 3 მხ. — მეშველი ზმნა; παῖς და ἀδελφεός შემასმენლის სახელადი ნაწილია"
+     },
+     "pred"
+    ],
+    [
+     "βασιλέος",
+     {
+      "en": "noun, gen. sg. m. — Ionic for βασιλέως (Herodotus)",
+      "ru": "сущ., род. ед. м. — ионийская форма вместо βασιλέως (Геродот)",
+      "ka": "არს. სახ., ნათ. მხ. მამრ. — იონიური ფორმა βασιλέως-ის ნაცვლად (ჰეროდოტე)"
+     },
+     "attr"
+    ]
+   ],
+   "lit": {
+    "en": "‘Artaphrenes, to you, is the son of Hystaspes’",
+    "ru": "«Артафрен вам сын Гистаспа»",
+    "ka": "„არტაფრენე თქვენთვის ჰისტასპეს ძეა“"
+   },
+   "tr": {
+    "en": "Artaphrenes, you know, is the son of Hystaspes and the brother of King Darius, …",
+    "ru": "А Артафрен, знаете ли, сын Гистаспа и брат царя Дария, …",
+    "ka": "არტაფრენე კი, ხომ იცით, ჰისტასპეს ძეა და მეფე დარიოსის ძმა, …"
+   },
+   "r": [
+    "art",
+    "conj",
+    "subj",
+    "iobj",
+    "attr",
+    "conj",
+    "pred",
+    "pnom",
+    "attr",
+    "conj",
+    "art",
+    "attr",
+    "pnom"
+   ]
+  },
+  {
+   "g": "τοιοῦτο μὲν [ὑμῖν] ἐστὶ ἡ τυραννίς, ὦ Λακεδαιμόνιοι, καὶ τοιούτων ἔργων.",
+   "ref": "Hdt. 5.92η.4",
+   "anchor": null,
+   "rel": {
+    "en": "statement addressed to the listener",
+    "ru": "утверждение, обращённое к слушателю",
+    "ka": "მსმენელისადმი მიმართული მტკიცება"
+   },
+   "parts": [
+    [
+     "ὑμῖν",
+     {
+      "en": "personal pronoun, dat. pl. — ethic dative: ‘there you have it, that is tyranny for you’ (Socles to the Spartans); quoted by Smyth § 1486 and CGCG 30.53. Herodotus (Ionic)",
+      "ru": "личн. мест., дат. мн. — этический дательный: «вот вам что такое тирания» (Сокл спартанцам); приводится у Смита § 1486 и в CGCG 30.53. Геродот (ионийский диалект)",
+      "ka": "პირის ნაცვ., მიც. მრ. — ეთიკური მიცემითი: „აი, რა არის თქვენთვის ტირანია“ (სოკლე სპარტელებს); მოჰყავთ სმიტს § 1486 და CGCG 30.53. ჰეროდოტე (იონიური დიალექტი)"
+     },
+     "iobj"
+    ],
+    [
+     "τοιοῦτο",
+     {
+      "en": "demonstrative, nom. sg. n. (the form without -ν, beside τοιοῦτον) — predicate ‘such a thing’; the copula ἐστί agrees with the subject ἡ τυραννίς",
+      "ru": "указ. мест., им. ед. ср. (форма без -ν, наряду с τοιοῦτον) — именная часть «таково»; подлежащее — ἡ τυραννίς",
+      "ka": "ჩვენ. ნაცვ., სახ. მხ. საშ. (ფორმა -ν-ს გარეშე, τοιοῦτον-ის გვერდით) — შემასმენლის სახელადი ნაწილი „ასეთი“; ქვემდებარეა ἡ τυραννίς"
+     },
+     "pnom"
+    ],
+    [
+     "ἔργων",
+     {
+      "en": "noun, gen. pl. n. — predicate genitive: ‘(consisting) of such deeds’",
+      "ru": "сущ., род. мн. ср. — предикативный родительный: «(состоит) из таких дел»",
+      "ka": "არს. სახ., ნათ. მრ. საშ. — შემასმენლის ნათესაობითი: „(შედგება) ასეთი საქმეებისგან“"
+     },
+     "pnom"
+    ]
+   ],
+   "lit": {
+    "en": "‘such to you is tyranny’",
+    "ru": "«такова вам тирания»",
+    "ka": "„ასეთია თქვენთვის ტირანია“"
+   },
+   "tr": {
+    "en": "That, Lacedaemonians, is what tyranny is, you see, and these are its deeds.",
+    "ru": "Вот вам, лакедемоняне, что такое тирания и каковы её дела.",
+    "ka": "აი, ლაკედემონელებო, რა არის ტირანია და როგორია მისი საქმეები."
+   },
+   "r": [
+    "pnom",
+    "conj",
+    "iobj",
+    "pred",
+    "art",
+    "subj",
+    "conj",
+    "-",
+    "conj",
+    "attr",
+    "pnom"
+   ]
+  },
+  {
+   "g": "ὅτι τοί σε, ἔφη, κορυζῶντα περιορᾷ καὶ οὐκ ἀπομύττει δεόμενον, ὅς γε [αὐτῇ] οὐδὲ πρόβατα οὐδὲ ποιμένα γιγνώσκεις.",
+   "ref": "Pl. Resp. 1.343a",
+   "anchor": null,
+   "rel": {
+    "en": "third person (very rare)",
+    "ru": "третье лицо (очень редко)",
+    "ka": "მესამე პირი (ძალიან იშვიათად)"
+   },
+   "parts": [
+    [
+     "αὐτῇ",
+     {
+      "en": "personal pronoun, dat. sg. f. — the nurse (τίτθη, in Socrates’ question just before); a rare third-person ethic dative: the nurse is presented as concerned in the boy’s ignorance (Smyth § 1486 a; Kühner–Gerth I § 423, 18 d). Some take it as a dative of disadvantage ‘to her shame’; both views make the same point",
+      "ru": "личн. мест., дат. ед. ж. — кормилица (τίτθη, из вопроса чуть выше); редкий этический дательный 3-го лица: кормилица представлена причастной к невежеству мальчика (Smyth § 1486 a; Kühner–Gerth I § 423, 18 d). Иные видят здесь дательный ущерба «ей на позор»; смысл тот же",
+      "ka": "პირის ნაცვ., მიც. მხ. მდედრ. — ძიძა (τίτθη, ცოტა ზემოთ დასმული კითხვიდან); იშვიათი მესამე პირის ეთიკური მიცემითი: ძიძა ბიჭის უმეცრებაში თანამონაწილედაა წარმოდგენილი (Smyth § 1486 a; Kühner–Gerth I § 423, 18 d). ზოგი აქ ზიანის მიცემითს ხედავს „მისდა სამარცხვინოდ“; აზრი იგივეა"
+     },
+     "iobj"
+    ],
+    [
+     "τοί",
+     {
+      "en": "particle ‘surely, you know’ — itself in origin a petrified ethic dative (= σοι)",
+      "ru": "частица «право же» — сама по происхождению застывший этический дательный (= σοι)",
+      "ka": "ნაწილაკი „მართლაც“ — თვითონ წარმოშობით გაქვავებული ეთიკური მიცემითი (= σοι)"
+     },
+     "conj"
+    ],
+    [
+     "γιγνώσκεις",
+     {
+      "en": "pres. act. 2 sg. of γιγνώσκω ‘recognise, tell apart’; subject ὅς (= you)",
+      "ru": "наст. действ. 2 ед. от γιγνώσκω «распознавать»; подлежащее ὅς (= ты)",
+      "ka": "γιγνώσκω „ცნობა, გარჩევა“-ს აწმყოს მოქმ. 2 მხ.; ქვემდებარე ὅς (= შენ)"
+     },
+     "pred"
+    ]
+   ],
+   "lit": {
+    "en": "‘you who to her don’t even know sheep or shepherd’",
+    "ru": "«ты, который у неё не знаешь ни овец, ни пастуха»",
+    "ka": "„შენ, ვინც მისთვის არც ცხვარს იცნობ და არც მწყემსს“"
+   },
+   "tr": {
+    "en": "“Because,” he said, “she lets you go about with a runny nose and doesn’t wipe it when you need it — you, who — to her shame — can’t even tell sheep from shepherd.”",
+    "ru": "«Да потому, — сказал он, — что она не смотрит, как у тебя течёт из носа, и не утирает его, когда нужно: ты ведь у неё не отличаешь ни овец, ни пастуха».",
+    "ka": "„იმიტომ, — თქვა მან, — რომ ცხვირმოუხოცავს გტოვებს და საჭიროებისას ცხვირს არ გწმენდს: შენ ხომ, მისდა სამარცხვინოდ, ცხვარსა და მწყემსს ვერ არჩევ“."
+   },
+   "r": [
+    "conj",
+    "conj",
+    "obj",
+    "pred",
+    "ipred",
+    "pred",
+    "conj",
+    "conj",
+    "pred",
+    "ipred",
+    "subj",
+    "conj",
+    "iobj",
+    "conj",
+    "obj",
+    "conj",
+    "obj",
+    "pred"
+   ]
+  }
+ ]
+}

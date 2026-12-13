@@ -22,6 +22,8 @@ for f in glob.glob(os.path.join(data, '*.json')):
         if len(p) >= 3 and p[2]: PMAP[p[0]] = p[:3]
     for w in d['W']:
         CAT[d['L'][w[1]][0]][d['P'][w[2]][0].split(':')[0].split(' (')[0]] += 1
+# parse strings the site texts do not contain (e.g. 2nd person dual), with their translations
+PMAP.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'handouts_parse_extra.json'), encoding='utf8')))
 LSJ = json.load(open(os.path.join(data, 'lsj.json')))
 HG = json.load(open(os.path.join(here, 'handouts_glosses.json')))
 CS = dict(n='nominative', g='genitive', d='dative', a='accusative', v='vocative')
