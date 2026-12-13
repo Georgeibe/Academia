@@ -1,0 +1,20 @@
+Tests at the handouts-v1 baseline, 2026-12-13T12:13Z
+
+$ tools/test_data.py
+WARN no declension table: 11 nouns (Νέβις εἶ λάμβδα μῦ νῦ οὖ πῖ φῖ…), 18 adjectives (Εὐβοΐς διπόδης δύσερως νιν οἷόσπερ οὔτις παραπλήξ πρέσβυς…)
+29 texts, 276696 words; FAIL: 0   WARN: 1
+
+$ tools/test_corpus.py
+SUSPECT art_gender       19  (not yet reviewed: 0)
+SUSPECT art_pron         30  (not yet reviewed: 0)
+SURE    hn_d_egw         1
+
+$ tools/test_handouts.py -v
+46 handouts, 920 examples, 12583 Greek words
+FAIL: 0   WARN: 3
+  warn art_inf ex 8 (Xen. Apol. 14): "ἄγε" tagged pred but card says "particle"
+  warn causal ex 9 (Pl. Apol. 37a–b): "ἐγᾦμαι," tagged pred but card says "crasis of ἐγώ + οἴομαι · verb: present active indicative, 1st person singular"
+  warn subj_hort ex 15 (Pl. Phd. 116d): "ἄγε" tagged pred but card says "particle"
+
+$ tools/constructions_rules.py --audit
+0 unreviewed, 0 stale, 0 unparsed sections

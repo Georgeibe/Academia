@@ -96,3 +96,14 @@ Every mark must be checked by hand and have a line in `tools/syntax_review.tsv`
 `tools/check.sh` warns about marks without a review line, review lines that no longer match
 (the text changed), and sections without a current parse. A new text or a new batch of marks
 is published only after these warnings are cleared.
+
+## 8. Decisions approved on 13 December 2026
+
+- Demosthenes 10 (Fourth Philippic) is cited without brackets (Dem. 10.60): modern scholarship mostly accepts it as Demosthenes'; a bibliographic note on the debate can be added if the work enters the library.
+- φῂς (grave before another word) and οὒ (accented οὔ with grave before another word) are the editions' orthography, not misprints; they are kept.
+- Rouse γῇ is corrected only where the context and the 1909 scan justify it (62.1); other places stay.
+- ἀλλήλων: the gender is decided by context in each place; masculine is never applied automatically.
+- Mixed alphabets inside a Greek word (Cyrillic or Latin look-alike letters) are errors; `tools/test_data.py` fails on them (`tools/mixed_script.py check|fix`). Krause's etymological notation (j, ϳ, ϝ) is allowed.
+- Philologically sound alternative interpretations are kept in the analyses (the current reading stays, the alternative is stated).
+- Points settled in the handout review (tools/handouts_review/*.report.md, section 6) are not reopened without new philological grounds.
+- The reviewed 46 handouts are the stable baseline (git tag `handouts-v1`) before new handouts are added.

@@ -134,6 +134,14 @@ for f in re.findall(r'(?:src|href)="([^"?#:]+)(?:\?[^"]*)?"', idx):
     if not f.startswith(('http', '//', 'mailto')) and not os.path.exists(os.path.join(ROOT, f)):
         fail(f'index.html: {f} missing')
 
+# mixed alphabets inside one word (Greek with Cyrillic / Latin look-alikes): tools/mixed_script.py
+import glob as _g, mixed_script as _MS
+for _f in sorted(_g.glob(os.path.join(ROOT, 'data', '*.json')) + _g.glob(os.path.join(ROOT, 'data', 'handouts', '*.json'))
+                 + _g.glob(os.path.join(ROOT, 'tools', 'handouts_src', '*.json')) + _g.glob(os.path.join(ROOT, 'tools', 'gloss_*.json'))
+                 + [os.path.join(ROOT, 'tools', n) for n in ('handouts_glosses.json', 'handouts_gloss_overrides.json', 'lemma_new.json', 'text_corrections.tsv', 'token_fixes.tsv', 'handouts_token_fixes.tsv', 'gov.tsv')]):
+    _m = _MS.check_file(_f)
+    if _m: fail(f'mixed alphabets in {os.path.relpath(_f, ROOT)}: {" ".join(_m[:8])} (fix: python3 tools/mixed_script.py fix FILE)')
+
 # syntax marks of the study texts: every mark needs a hand-review line (tools/syntax_review.tsv)
 import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import constructions_rules as _CR
