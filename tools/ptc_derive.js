@@ -39,7 +39,7 @@ function accOK(m, md, key, lemma) {
   const base = P.plain(m).slice(0, -2);
   if (md === 'ant') return key === 'apa' && (/[σψξλνρ]$/.test(base) || /χεω$/.test(P.plain(lemma))) ? a === L - 1 : a === L;
   // ont: 2nd aorists and the participles of εἰμί / εἶμι (ὤν, παρών, ἰών, ἀπιών) are oxytone, the others have the accent on the penult
-  const oxy = key === 'apa' || /ειμι/.test(P.plain(lemma)) || /εστι$/.test(P.plain(lemma));
+  const oxy = key === 'apa' || /ειμι|ερχομαι$/.test(P.plain(lemma)) || /εστι$/.test(P.plain(lemma));   // ἰών, ἀπιών: εἶμι in the present system of ἔρχομαι
   return oxy ? a === L && !circ : a === L - 1;
 }
 let s = ''; process.stdin.setEncoding('utf8'); process.stdin.on('data', d => s += d).on('end', () => {

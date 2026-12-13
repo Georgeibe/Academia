@@ -26,6 +26,7 @@ TEXTS += [('xapology', 'xapology', None, 'Xen. Apol.'), ('symposium', 'symposium
 TEXTS += [(f'cherny-{b}', 'cherny', b, 'Cherny ' + 'I' * b) for b in range(1, 4)]
 TEXTS += [('kuehner', 'kuehner', None, 'Kühner'), ('white', 'white', None, 'White'), ('rouse', 'rouse', None, 'Rouse')]
 MAX, CROP = 4, 60
+EIMI_TAG = ' (εἶμι)'
 TENSE = {'present': 'p', 'aorist': 'a', 'future': 'f', 'perfect': 'r'}
 CASE = {'nominative': 0, 'genitive': 1, 'dative': 2, 'accusative': 3, 'vocative': 4}
 
@@ -86,7 +87,8 @@ def collect():
                     if len(w) < 3 or w[2] is None: continue
                     pk = parse_key(P[w[2]][0])
                     if not pk: continue
-                    lem = L[w[1]][0]
+                    # the verb table the card opens: the main entry of a morphological lemma (εἶμι forms → ἔρχομαι, js/app.js show())
+                    lem = L[w[1]][7] if len(L[w[1]]) > 7 else L[w[1]][0].replace(EIMI_TAG, '')
                     k, ci = pk
                     o = occ[lem][k][ci]; o[0] += 1
                     if len(o[1]) < MAX:

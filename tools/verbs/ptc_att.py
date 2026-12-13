@@ -162,7 +162,10 @@ def derive(D, A):
             p = os.path.join(ROOT, 'data/verbs', f'{vb_hash(lem)}.json'); D[p][lem] = have[lem] = {}
         V = have[lem]
         if lem in IMPERSONAL: V[k] = ',,' + re.sub('ών$', 'όν', keep[0]); V[k + '!'] = 'imp'
-        else: V[k] = '/'.join(keep); V[k + '!'] = '/'.join(['auto'] * len(keep))
+        else:
+            V[k] = '/'.join(keep)
+            # ἰών, ἀπιών: the present participle of ἔρχομαι is supplied by εἶμι (EDITORIAL.md)
+            V[k + '!'] = 'eimi' if k == 'ppa' and lem.endswith('έρχομαι') else '/'.join(['auto'] * len(keep))
 
 
 def main(check=False):
@@ -175,7 +178,7 @@ def main(check=False):
     for B in D.values():
         for lem, V in B.items():
             for k in [k for k in V if k.endswith('!')]:
-                if V[k].split('/')[0] in ('auto', 'imp'): V.pop(k[:-1], None); V.pop(k[:-1] + '~', None)   # derived: derived again below
+                if V[k].split('/')[0] in ('auto', 'imp', 'eimi'): V.pop(k[:-1], None); V.pop(k[:-1] + '~', None)   # derived: derived again below
                 del V[k]
             for (l2, k), (val, notes) in F.items():
                 if l2 != lem: continue
