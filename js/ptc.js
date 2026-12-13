@@ -1,0 +1,165 @@
+// Participle declension: one generator for the site (browser) and for the tests (node).
+// Input: the nominative singular m, f, n of one participle (as stored in data/verbs, '*' = unattested).
+// Output: every case of sg / pl / dual in the three genders, with dictionary accentuation (acute, never grave).
+// Models after Smyth §§300–310: ντ-stems (-ων -ουσα -ον; -ᾱς -ᾱσα -αν; -είς -εῖσα -έν; -ούς -οῦσα -όν; -ῡ́ς -ῦσα -ύν),
+// contracts (-ῶν -ῶσα -ῶν; -ῶν -οῦσα -οῦν, §385), perfect -ώς -υῖα -ός (§309), -ώς -ῶσα -ός (ἑστώς, §309 a),
+// and -μενος -η -ον (§300, like ἀγαθός). The accent is persistent (on the syllable it has in the masculine nominative,
+// moved only as far right as the long ultima demands); fem. gen. pl. of ντ/οτ-stems is -ῶν (Smyth §§305–309);
+// the vocative is the nominative (§302). Vowel length of an ambiguous stem vowel (α ι υ) is taken from the given
+// neuter or the verb's other forms; if it cannot be known, the affected cell is returned as doubtful, never guessed.
+(function (root) {
+  'use strict';
+  const ACU = '́', GRV = '̀', CIR = '͂', DIA = '̈', ISUB = 'ͅ', MAC = '̄', BRV = '̆';
+  const SM = '̓', RO = '̔';
+  const VOW = 'αεηιουω';
+  const toks = s => { const o = []; for (const c of s.normalize('NFD')) { if (/[̀-ͯ]/.test(c) && o.length) o[o.length - 1].m += c; else o.push({ b: c, m: '' }); } return o; };
+  const join = t => t.map(x => x.b + x.m).join('').normalize('NFC');
+  const unacc = s => s.normalize('NFD').replace(/[̀́͂]/g, '').normalize('NFC');
+  const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC');
+  // vowel nuclei: [{i, j (last token index), len: true|false|null, circ, acute}]
+  function nuclei(t, inner) {
+    const N = [];
+    for (let i = 0; i < t.length; i++) {
+      const x = t[i]; if (!VOW.includes(x.b)) continue;
+      const y = t[i + 1];
+      const diph = y && 'ιυ'.includes(y.b) && !y.m.includes(DIA) && !/[̓̔̀́͂ͅ]/.test(x.m) &&
+        (y.b === 'ι' ? 'αεου'.includes(x.b) : 'αεηο'.includes(x.b));
+      const j = diph ? i + 1 : i, mk = x.m + (diph ? y.m : '');
+      let len = diph || x.m.includes(ISUB) || 'ηω'.includes(x.b) ? true : 'εο'.includes(x.b) ? false : null;
+      if (len === null && (mk.includes(MAC) || mk.includes(CIR))) len = true;
+      if (len === null && mk.includes(BRV)) len = false;
+      N.push({ i, j, len, circ: mk.includes(CIR), acute: mk.includes(ACU) || mk.includes(GRV) });
+      i = j;
+    }
+    // final -αι / -οι count short for the accent
+    const L = N[N.length - 1];
+    if (!inner && L && L.j === t.length - 1 && L.j > L.i && t[L.i].b !== 'υ' && t[L.j].b === 'ι' && 'αο'.includes(t[L.i].b)) L.len = false;
+    return N;
+  }
+  const accentIdx = N => N.findIndex(n => n.circ || n.acute);
+  function putAcc(t, n, mark) {
+    const x = t[n.j]; const m = x.m.replace(/[̀́͂]/g, '');
+    const k = m.indexOf(ISUB); x.m = k < 0 ? m + mark : m.slice(0, k) + mark + m.slice(k);
+  }
+  // models: endings for m, f, n × sg [N G D A V], pl [N G D A V], du [NAV GD]; '!' = fem. gen. pl. with -ῶν
+  const E = (a, b, c) => ({ m: a, f: b, n: c });
+  const ntm = (s, st, dp) => ({ sg: [s, st + 'ος', st + 'ι', st + 'α', s], pl: [st + 'ες', st + 'ων', dp, st + 'ας', st + 'ες'], du: [st + 'ε', st + 'οιν'] });
+  const ntn = (s, st, dp) => ({ sg: [s, st + 'ος', st + 'ι', s, s], pl: [st + 'α', st + 'ων', dp, st + 'α', st + 'α'], du: [st + 'ε', st + 'οιν'] });
+  const fsa = st => ({ sg: [st + 'α', st + 'ης', st + 'ῃ', st + 'αν', st + 'α'], pl: [st + 'αι', '!' + st + 'ων', st + 'αις', st + 'ᾱς', st + 'αι'], du: [st + 'ᾱ', st + 'αιν'] });
+  const MODELS = {
+    ont: E(ntm('ων', 'οντ', 'ουσι'), fsa('ουσ'), ntn('ον', 'οντ', 'ουσι')),            // λύων, λαβών, ὤν, ἰών
+    aont: E(ntm('ων', 'ωντ', 'ωσι'), fsa('ωσ'), ntn('ων', 'ωντ', 'ωσι')),              // τιμῶν (-άω)
+    eont: E(ntm('ων', 'ουντ', 'ουσι'), fsa('ουσ'), ntn('ουν', 'ουντ', 'ουσι')),        // ποιῶν, δηλῶν, ἐρῶν
+    ant: E(ntm('ᾱς', 'αντ', 'ᾱσι'), fsa('ᾱσ'), ntn('αν', 'αντ', 'ᾱσι')),               // λύσας, στάς, ἱστάς
+    ent: E(ntm('εις', 'εντ', 'εισι'), fsa('εισ'), ntn('εν', 'εντ', 'εισι')),           // λυθείς, τιθείς, θείς
+    ous: E(ntm('ους', 'οντ', 'ουσι'), fsa('ουσ'), ntn('ον', 'οντ', 'ουσι')),           // διδούς, δούς
+    unt: E(ntm('ῡς', 'υντ', 'ῡσι'), fsa('ῡσ'), ntn('υν', 'υντ', 'ῡσι')),               // δεικνύς
+    ot: E(ntm('ως', 'οτ', 'οσι'), { sg: ['υια', 'υιᾱς', 'υιᾳ', 'υιαν', 'υια'], pl: ['υιαι', '!υιων', 'υιαις', 'υιᾱς', 'υιαι'], du: ['υιᾱ', 'υιαιν'] }, ntn('ος', 'οτ', 'οσι')), // λελυκώς, εἰδώς
+    wt: E(ntm('ως', 'ωτ', 'ωσι'), fsa('ωσ'), ntn('ος', 'ωτ', 'ωσι')),                  // ἑστώς
+    men: E({ sg: ['ος', 'ου', 'ῳ', 'ον', 'ε'], pl: ['οι', 'ων', 'οις', 'ους', 'οι'], du: ['ω', 'οιν'] },
+      { sg: ['η', 'ης', 'ῃ', 'ην', 'η'], pl: ['αι', 'ων', 'αις', 'ᾱς', 'αι'], du: ['ᾱ', 'αιν'] },
+      { sg: ['ον', 'ου', 'ῳ', 'ον', 'ον'], pl: ['α', 'ων', 'οις', 'α', 'α'], du: ['ω', 'οιν'] }),
+  };
+  const MEND = { ont: 'ων', aont: 'ων', eont: 'ων', ant: 'ας', ent: 'εις', ous: 'ους', unt: 'υς', ot: 'ως', wt: 'ως', men: 'ος' };
+  // which model? by the masculine (and the feminine / lemma where the masculine is ambiguous)
+  function model(m, f, lemma, key) {
+    const p = plain(m), pf = f ? plain(f) : '', t = toks(m), N = nuclei(t), last = N[N.length - 1];
+    if (/μενος$/.test(p)) return 'men';
+    if (/ων$/.test(p)) {
+      if (!(last && last.circ)) return 'ont';
+      if (pf) return /ωσα$/.test(pf) ? 'aont' : /ουσα$/.test(pf) ? 'eont' : null;
+      const pl = plain(lemma || '');
+      if (key && key[0] === 'f') return 'eont';                     // contract futures (ἐρῶν, βαλῶν, -ιῶν) are all ε-contracts
+      return /αω$|αομαι$/.test(pl) ? 'aont' : 'eont';
+    }
+    if (/ως$/.test(p)) return pf ? (/ωσα$/.test(pf) ? 'wt' : /υια$/.test(pf) ? 'ot' : null) : /εστως$/.test(p) ? 'wt' : 'ot';
+    if (/ας$/.test(p)) return 'ant';
+    if (/εις$/.test(p)) return 'ent';
+    if (/ους$/.test(p)) return 'ous';
+    if (/υς$/.test(p)) return 'unt';
+    return null;
+  }
+  // build one form: base tokens + ending; accent persistent on nucleus `anc` (counted from the start)
+  function build(base, baseLen, end, anc, contracted, breath) {
+    const special = end[0] === '!'; if (special) end = end.slice(1);
+    const bt = toks(base), et = toks(end), t = bt.concat(et), N = nuclei(t);
+    if (!N.length) return { w: '' };
+    const nb = N.filter(n => n.i < bt.length).length;
+    N.forEach((n, k) => { if (k < nb) { if (baseLen[k] !== undefined && baseLen[k] !== null) n.len = baseLen[k]; } else if (n.len === null) n.len = false; });
+    const L = N.length - 1;
+    if (breath && !nb) { const n = N[0], x = t[n.j]; x.m = breath + x.m; }
+    let k, mark, doubt = null;
+    if (special) { k = L; mark = CIR; }
+    else {
+      k = Math.min(anc, L);
+      if (L - k > 2) k = L - 2;
+      if (L - k === 2 && N[L].len) k = L - 1;
+      if (k === L) mark = contracted && k === anc && N[k].len ? CIR : ACU;
+      else if (k === L - 1 && !N[L].len) { if (N[k].len === null) { doubt = 'len'; mark = ACU; } else mark = N[k].len ? CIR : ACU; }
+      else mark = ACU;
+    }
+    putAcc(t, N[k], mark);
+    const w = join(t).normalize('NFD').replace(/[̄̆]/g, '').normalize('NFC');
+    return { w, doubt };
+  }
+  // length of the base vowels from words of the same verb whose accent sits on that vowel
+  function stemLen(base, words) {
+    const bt = toks(base), BN = nuclei(bt, true), nb = BN.length, out = BN.map(n => n.len);
+    const ub = plain(base);
+    for (const w0 of words || []) {
+      if (!w0) continue; const w = w0.replace(/^\*/, '');
+      if (!plain(w).startsWith(ub)) continue;
+      const t = toks(w), N = nuclei(t), a = accentIdx(N); if (a < 0 || a >= nb || out[a] !== null) continue;
+      if (N[a].i !== BN[a].i || N[a].j !== BN[a].j) continue;      // the same vowel, not a diphthong or contraction across the stem end
+      if (N[a].circ) out[a] = true;
+      else if (a === N.length - 2 && N[a].acute && N[N.length - 1].len === false && 'εο'.includes(t[N[N.length - 1].i].b)) out[a] = false;
+    }
+    return out;
+  }
+  const CASES = ['sg', 'pl', 'du'];
+  // decline(m, f, n, {lemma, hints}) → {model, m:{sg,pl,du}, f, n, doubt:{'n.sg.0': reason}, warn:[]} or null
+  function decline(m0, f0, n0, o) {
+    o = o || {};
+    const clean = s => s ? s.replace(/^\*/, '').normalize('NFD').replace(/̀/g, ACU).normalize('NFC') : '';
+    const m = clean(m0), f = clean(f0), n = clean(n0);
+    if (!m) return null;
+    const md = model(m, f, o.lemma, o.key); if (!md) return null;
+    const pm = plain(m), cut = MEND[md].length;
+    if (!pm.endsWith(MEND[md])) return null;
+    // the base: the masculine without its ending, keeping its marks (breathing; the accent is re-placed)
+    const mt = toks(m); let base = '', cnt = 0;
+    const baseToks = []; for (const x of mt) { if (cnt >= pm.length - cut) break; baseToks.push({ b: x.b, m: x.m.replace(/[̀́͂]/g, '') }); cnt++; }
+    base = join(baseToks);
+    const mN = nuclei(mt), anc = accentIdx(mN);
+    if (anc < 0) return null;
+    // breathing on a vowel of the ending (ὤν, ὤν → ὄντος, οὖσα)
+    let breath = ''; if (!nuclei(baseToks, true).length) { const x = mt[mN[0].j], bm = x.m.match(/[̓̔]/); if (bm) breath = bm[0]; }
+    const contracted = md === 'aont' || md === 'eont';
+    const words = [n, f].concat(o.hints || []);
+    const bl = stemLen(base, words);
+    const M = MODELS[md], R = { model: md, doubt: {}, warn: [] };
+    for (const g of ['m', 'f', 'n']) {
+      R[g] = {};
+      for (const nm of CASES) R[g][nm] = M[g][nm].map((e, i) => {
+        let end = e;
+        if (md === 'wt' && g === 'n' && (i === 0 || i === 3 || i === 4) && nm === 'sg' && n && /ως$/.test(plain(n))) end = 'ως';
+        const r = build(base, bl, end, anc, contracted, breath);
+        if (r.doubt) R.doubt[`${g}.${nm}.${i}`] = r.doubt;
+        return r.w;
+      });
+    }
+    // the generated nominatives must reproduce the given ones
+    if (R.m.sg[0] !== m) R.warn.push(`m: ${m} ≠ ${R.m.sg[0]}`);
+    if (f && R.f.sg[0] !== f) R.warn.push(`f: ${f} ≠ ${R.f.sg[0]}`);
+    if (n && R.n.sg[0] !== n && !R.doubt['n.sg.0']) R.warn.push(`n: ${n} ≠ ${R.n.sg[0]}`);
+    if (n && R.doubt['n.sg.0']) { // the given neuter settles the length
+      for (const k of ['n.sg.0', 'n.sg.3', 'n.sg.4']) { delete R.doubt[k]; R.n.sg[+k.slice(-1)] = n; }
+    }
+    return R;
+  }
+  // forms as they are written in a text: dative plural in -σι also with movable ν
+  const variants = w => /σι$/.test(w) ? [w, w + 'ν'] : [w];
+  const show = w => /σι$/.test(w) ? w + '(ν)' : w;
+  const API = { decline, model, variants, show, plain, unacc };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.PTC = API;
+})(typeof window !== 'undefined' ? window : globalThis);

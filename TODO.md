@@ -6,3 +6,6 @@
   declension patterns and reviewed like the noun tables (accents: λύουσα – λυούσης, οὖσι, -ουσῶν).
 - **Participle-label of the paradigm button**: for verbs the English button reads "Declension table" although it opens
   the conjugation; fix the label together with the item above.
+
+## Verb tables: finite perfect middle of dental-stem verbs (found with the participles, Dec 2026)
+The generated (grey) finite perfect/pluperfect middle of ἀγοράζω, ἀτιμάζω, ἀποικίζω, ἐπιτειχίζω, καταδικάζω, ἀνδραποδίζω, προσδανείζω, σκεπάζω, σωφρονίζω, στοχάζομαι lacks σ (*ἠγόραμαι for ἠγόρασμαι), and κατακόπτω has *κατακεκόψεμαι for κατακέκομμαι. The participles are corrected (tools/verbs/ptc_fix.tsv); the finite forms still need the same correction in tools/verbs/gen.py.
