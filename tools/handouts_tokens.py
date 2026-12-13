@@ -89,6 +89,19 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
     H = json.load(open(p)); W, L, P, Li, Pi = [], [], [], {}, {}
     for e in H['examples']:
         words = [x for x in re.split(r'\s+', e['g'].replace('[', ' ').replace(']', ' ')) if wn(x)]
+        if e.get('tok'):   # example not in GLAUx (verse): hand-made cards [[lemma, parse], …], one per Greek word
+            e['w'] = []
+            assert len(e['tok']) == len(words), (H['id'], e['ref'], len(e['tok']), len(words))
+            for w, (lem, pe) in zip(words, e['tok']):
+                tot += 1
+                if lem not in Li:
+                    h = LEX.get(lem); g = HG.get(lem); pos1 = pe.split(':')[0].split(' (')[0]
+                    Li[lem] = len(L); L.append([lem, h[1], h[2], h[3], h[4], h[6], h[5]] if h else [lem, g[0], pos1, g[1], g[2], 0, g[3]] if g else [lem, lem, pos1, lsj_short(lem), '', 0, ''])
+                trip = PMAP.get(pe) or [pe, pe, pe]
+                if pe not in PMAP: print('parse not on site:', pe)
+                if trip[0] not in Pi: Pi[trip[0]] = len(P); P.append(trip)
+                e['w'].append(len(W)); W.append([w.strip('.,;·:!?()«»“”'), Li[lem], Pi[trip[0]]])
+            continue
         cands = []
         for a in AU.get(e['ref'].split()[0].strip('[]'), []): cands += sents(a)
         segs = sorted((s for s in re.split(r'…', e['g'].replace('[', '').replace(']', '')) if wn(s)), key=len, reverse=True)
