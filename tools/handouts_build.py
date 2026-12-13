@@ -10,6 +10,10 @@ CATS = [('cases', ['acc_resp', 'acc_ext', 'double_acc', 'gen_part', 'gen_comp', 
         ('clauses', ['cond', 'purpose', 'hoste', 'temporal', 'causal', 'concessive', 'relative', 'rel_attr', 'prin', 'timendi', 'curandi', 'impediendi']),
         ('other', ['orat_obl', 'obl_opt', 'interrog', 'negation', 'ad_sensum', 'attica']),
         ('particles', ['an', 'part_conn', 'part_emph', 'part_adv'])]
+# inside each section: most frequent first (tools/handouts_freq.json); a top-10 list "start here" across sections
+FREQ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'handouts_freq.json'), encoding='utf8'))['counts']
+CATS = [(c, sorted(ids, key=lambda i: -FREQ.get(i, 0))) for c, ids in CATS]
+TOP = [i for i in sorted(FREQ, key=lambda i: -FREQ[i]) if i not in ('part_conn', 'part_emph', 'part_adv', 'negation', 'an')][:10]
 ORDER = [i for _, ids in CATS for i in ids]
 CAT = {i: c for c, ids in CATS for i in ids}
 import re
@@ -83,7 +87,7 @@ for i in ORDER:
     # search keywords: Latin terms (in <i>) and Greek words (<span lang="grc">) of the theory, in all languages
     blob = ' '.join(b['html'][l] for b in H['intro'] if not b.get('schema') for l in ('en', 'ru', 'ka') if b['html'].get(l))
     kw = set(re.findall(r'<i>([^<]{3,40})</i>', blob)) | set(re.findall(r'<span lang="grc">([^<]{1,30})</span>', blob))
-    idx.append({'id': i, 'gr': H['gr'], 'title': H['title'], 'n': len(H['examples']), 'cat': CAT[i], 'kw': ' · '.join(sorted(kw))[:1500]})
+    idx.append({'id': i, 'gr': H['gr'], 'title': H['title'], 'n': len(H['examples']), 'cat': CAT[i], 'f': FREQ.get(i, 0), **({'top': TOP.index(i) + 1} if i in TOP else {}), 'kw': ' · '.join(sorted(kw))[:1500]})
 links = {i: set(re.findall(r'href="#syntax/([a-z_]+)"', json.dumps(H['intro'], ensure_ascii=False).replace('\\"', '"'))) - {i} for i, H in OUT.items()}
 for i, H in OUT.items():
     H['see'] = [j for j in ORDER if j in OUT and (j in links[i] or i in links.get(j, ()))]
