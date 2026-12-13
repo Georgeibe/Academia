@@ -12,11 +12,14 @@ morphology and a marker word inside one clause (between punctuation marks) are d
   prin       πρίν + infinitive                   art_inf    neuter article + infinitive
   fut_ptc    ὡς + future participle, or one with a verb of motion                 tygx       τυγχάνω / λανθάνω / φθάνω + participle
 
-Accusative with infinitive, nominative with infinitive, genitive absolute and the other
-participle constructions need the tree and are NOT marked here.
+Accusative with infinitive (aci) and the genitive absolute (gen_abs) need the tree: they come from
+an automatic dependency parse (stanza, grc perseus model) cached in tools/parse/<text>.json, with the
+word lists of tools/constructions.py and our own morphology. Checked on Xenophon against the treebank and
+by hand on samples of the study texts: roughly 3 in 4 aci and 4 in 5 gen_abs marks are right.
+A section whose words changed since the parse is skipped until it is parsed again (tools/parse_texts.py).
 Writes data['C'] = [[head, code, [members], []], ...] and data['Csrc'] = 'rules'.
 usage: constructions_rules.py data/rouse.json [...]   (apply_glosses.py runs it on the study texts)"""
-import sys, json, re
+import sys, json, re, os
 
 TEXTS = ['cherny-1', 'cherny-2', 'cherny-3', 'kuehner', 'white', 'rouse']
 PUNCT = re.compile(r'[,.;·:!?«»“”"()\[\]—]')
@@ -126,10 +129,68 @@ def detect(d):
     return C
 
 
+def _sets():
+    """word lists shared with tools/constructions.py"""
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'constructions.py'), encoding='utf-8').read().split('\n')
+    names = ('SAMESUBJ', 'GENV', 'SOUNDN', 'TIMEN', 'ACI_GOV'); g = {}; i = 0
+    while i < len(src):
+        if src[i].split(' =')[0] in names:
+            blk = [src[i]]
+            while ''.join(blk).count('{') > ''.join(blk).count('}'): i += 1; blk.append(src[i])
+            exec('\n'.join(blk), g)
+        i += 1
+    return g
+
+
+def parsed(d, path):
+    """{token index: (head index or -1, deprel)} from the cached parse, only for sections whose words still match"""
+    stem = os.path.splitext(os.path.basename(path))[0]
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'parse', stem + '.json')
+    if not os.path.exists(f): return {}
+    cache = json.load(open(f, encoding='utf-8')); W = d['W']; res = {}
+    for p, secs in d['pages']:
+        for v, _txt, (a, b) in secs:
+            rows = cache.get(f'{p}.{v}')
+            if not rows or [r[0] for r in rows] != [W[i][0] for i in range(a - 1, b)]: continue
+            for k, (_f, off, rel) in enumerate(rows):
+                i = a - 1 + k; res[i] = (i + off if off is not None else -1, rel)
+    return res
+
+
+def detect_tree(d, res):
+    S = _sets()
+    W, L, P = d['W'], d['L'], d['P']
+    parse = lambda i: P[W[i][2]][0]; mood = lambda i: W[i][4]; lem = lambda i: L[W[i][1]][0]; pos = lambda i: L[W[i][1]][2]
+    kids = {}
+    for i, (h, rel) in res.items(): kids.setdefault(h, []).append((i, rel))
+    def gov(i):
+        h = res[i][0]
+        while h >= 0 and res[i][1] == 'conj' and h in res: i = h; h = res[i][0]
+        return h
+    C = []
+    for i, (h, rel) in res.items():
+        g = gov(i)
+        if mood(i) == 'N':
+            if any(lem(k) == 'ὁ' and 'neuter' in parse(k) for k, r in kids.get(i, [])): continue
+            subj = [k for k, r in kids.get(i, []) if r.startswith('nsubj') and 'accusative' in parse(k) and pos(k) != 'definite article']
+            if subj and g >= 0 and pos(g) == 'verb' and lem(g) in S['ACI_GOV'] and lem(g) not in S['SAMESUBJ']:
+                C.append([i, 'aci', subj[:1], [g]])
+        if mood(i) == 'P' and 'genitive' in parse(i):
+            subj = [k for k, r in kids.get(i, []) if r.startswith('nsubj') and 'genitive' in parse(k) and lem(k) not in S['TIMEN']]
+            if not subj: continue
+            g0 = min([i] + subj)
+            if i and lem(i - 1) == 'ὁ' and 'genitive' in parse(i - 1): continue                   # attributive τοῦ … -οντος
+            if g >= 0 and (lem(g) in S['GENV'] or pos(g) in ('noun', 'preposition')): continue
+            if any(lem(x) in S['GENV'] and pos(x) == 'verb' for x in range(max(0, g0 - 5), g0)): continue  # ἀκούω τινὸς λέγοντος
+            if any(lem(x) in S['SOUNDN'] or pos(x) == 'preposition' for x in range(max(0, g0 - 2), g0)): continue
+            C.append([i, 'gen_abs', subj[:1], [g] if g >= 0 else []])
+    return C
+
+
 def run(path):
     d = json.load(open(path, encoding='utf-8'))
     if d.get('C') and d.get('Csrc') != 'rules': return None   # treebank text: leave alone
-    d['C'] = detect(d); d['Csrc'] = 'rules'
+    d['C'] = detect(d) + detect_tree(d, parsed(d, path)); d['Csrc'] = 'rules'
     json.dump(d, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     return len(d['C'])
 
