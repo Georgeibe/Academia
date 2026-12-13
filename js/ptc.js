@@ -162,5 +162,5 @@
   const variants = w => /σι$/.test(w) ? [w, w + 'ν'] : [w];
   const show = w => /σι$/.test(w) ? w + '(ν)' : w;
   const API = { decline, model, variants, show, plain, unacc, MODELS, MEND, toks, nuclei, join };
-  if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.PTC = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.PTCD = API;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -352,3 +352,29 @@ table.vbt .art,.adjt .art{opacity:.6;font-style:normal}
 .mainent a { color: inherit; font-weight: 600; }
 .mainent .men { color: var(--mute); font-size: .92em; margin-top: .2em; }
 .syn .synnote{font-size:.85em;color:var(--mut,#7a6a55);margin:-4px 0 8px}
+/* participles: declension tables (js/ptc.js) and the Participia summary */
+.pbtn{font:17px/1.4 "Gentium Book Plus",serif;background:none;border:0;padding:1px 2px;margin:0;color:inherit;cursor:pointer;text-align:left;text-decoration:underline dotted;text-underline-offset:.25em;text-decoration-thickness:1px}
+.pbtn:hover{text-decoration-style:solid}
+.pbtn .rc{opacity:.55;font-style:italic}
+.lexnoun .pbtn .rc{opacity:1;color:var(--mute)}
+.pbtn .me{font-weight:700}
+.phd{margin:10px 0 6px}
+.phd .pnom{font:20px/1.35 "Gentium Book Plus",serif}
+.phd .lexm{margin:2px 0;font-size:13px}
+table.ptct td{font:17px/1.4 "Gentium Book Plus",serif;white-space:nowrap}
+table.ptct td.rc{opacity:.55;font-style:italic}
+.lexnoun table.ptct td.rc{opacity:1;color:var(--mute)}
+table.ptct td.me{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em;font-weight:700}
+table.ptct td.pocc{cursor:pointer}
+table.ptct sup.pn{font:10px system-ui,sans-serif;opacity:.7;margin-left:2px}
+table.psum td{font:16px/1.5 "Gentium Book Plus",serif;vertical-align:top}
+table.psum td.psame{font:12px system-ui,sans-serif;opacity:.6}
+table.psum th{font:600 12px system-ui,sans-serif;text-align:left}
+.pnote{font:11px system-ui,sans-serif;opacity:.65}
+.pex{margin-top:10px}
+.pex h3{font:600 13px system-ui,sans-serif;margin:0 0 4px}
+.pex p{margin:4px 0;font-size:15px}
+.ptr{font:11px system-ui,sans-serif;border:1px solid var(--line,rgba(0,0,0,.18));border-radius:10px;background:none;color:inherit;padding:1px 7px;cursor:pointer}
+.ptrt{display:block;font-size:13px;opacity:.85;margin-top:2px}
+.ptw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:480px){table.ptct td{font-size:15px;padding-left:3px;padding-right:3px}table.ptct .art{font-size:12px}}

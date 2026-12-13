@@ -74,6 +74,24 @@ async def run(b, vw, name):
         await pg.goto(BASE + '?r=' + h + '#' + h); await pg.wait_for_timeout(1200)
         if not await pg.evaluate("!!document.querySelector('.sec.flash')"):
             fails.append(f'{name} deep link #{h}: section not highlighted')
+    # participles: the card of a participle opens its declension (cell of the parse highlighted), Participia, lexicon
+    await pg.goto(BASE + '#anabasis-1'); await pg.wait_for_selector('#text .w')
+    ok = await pg.evaluate("""()=>{const e=[...document.querySelectorAll('#text .w')].find(x=>x.textContent.normalize('NFC').startsWith('λαβὼν'));if(!e)return false;e.click();return true}""")
+    await pg.wait_for_timeout(700)
+    if not ok or await pg.evaluate("document.getElementById('par').hidden"): fails.append(f'{name} participle λαβών: no table button')
+    else:
+        await pg.locator('#par').click(); await pg.wait_for_timeout(800)
+        if await pg.locator('#pd table.ptct td.me').count() != 1: fails.append(f'{name} participle λαβών: declension with the current cell not shown')
+        await pg.locator('#pd [data-pv=sum]').click(); await pg.wait_for_timeout(400)
+        if await pg.locator('#pd table.psum .pbtn').count() < 5: fails.append(f'{name} Participia summary missing')
+        await pg.locator('#pd table.psum .pbtn').first.click(); await pg.wait_for_timeout(600)
+        if await pg.locator('#pd table.ptct').count() != 1: fails.append(f'{name} Participia → declension failed')
+    await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
+    await pg.goto(BASE + '#lexicon/' + 'λύω'); await pg.wait_for_timeout(1500)
+    if await pg.locator('#lvb [data-pv=sum]').count():
+        await pg.locator('#lvb [data-pv=sum]').click(); await pg.wait_for_timeout(400)
+        if await pg.locator('#lvb table.psum').count() != 1: fails.append(f'{name} lexicon Participia missing')
+    else: fails.append(f'{name} lexicon λύω: no Participia tab')
     # handouts
     await pg.goto(BASE + '#syntax'); await pg.wait_for_selector('#synq')
     total = await pg.locator('.syn .book').count()

@@ -107,3 +107,24 @@ is published only after these warnings are cleared.
 - Philologically sound alternative interpretations are kept in the analyses (the current reading stays, the alternative is stated).
 - Points settled in the handout review (tools/handouts_review/*.report.md, section 6) are not reopened without new philological grounds.
 - The reviewed 46 handouts are the stable baseline (branch `handouts-v1` in the repository) before new handouts are added.
+
+## 9. Participles (December 2026)
+- One generator, `js/ptc.js`, declines every participle for the site and for the tests. It is checked against
+  hand-written reference paradigms from the grammars (`tools/ptc_reference.json`: Smyth §§300–310, Goodwin, CGCG,
+  Янзина, Штеле), not against its own output.
+- Rules followed: persistent accent; fem. gen. pl. of ντ/οτ-stems in -ῶν; vocative = nominative for ντ/οτ-participles
+  (Smyth §302), -ε for -μενος (declined like ἀγαθός; φιλούμενε, τετυφωμένε are attested); dative plural shown
+  as -σι(ν); dual article τώ, τοῖν. Where the accent depends on a vowel length that is not known, the cell is
+  marked “?”, never guessed.
+- Variants are kept side by side with a note, not merged: two aorists or perfects with different meaning
+  (στήσας tr. / στάς intr.; ἑστηκώς / ἑστώς; ἀπολωλεκώς / ἀπολωλώς; τρεψάμενος / τραπόμενος), suppletive stems
+  (ῥηθείς / λεχθείς; εἰπών / λέξας), by-forms (δεικνύς / δεικνύων; εἰκώς / ἐοικώς; τεθνεώς). The list with
+  sources is `tools/verbs/ptc_fix.tsv`.
+- The present participle of ἔρχομαι and its compounds is supplied by εἶμι (ἰών, ἀπιών): present, not future (§1).
+- Participles the verb tables lacked (deponents' active aorists and perfects, ἐλθών, γεγονώς; perfects middle) are
+  reconstructed only from attested forms: the nominative whose paradigm reproduces them; marked “auto”.
+- Impersonal verbs have the neuter only (ἐξόν); the other genders show “—”.
+- “Attested” = found in the corpus (Attic prose, GLAUx) or in a text of the site; other forms are grey.
+- Corpus forms the paradigm does not contain are classified, not forced into it (tools/verbs/ptc_report.json,
+  ptc_class.tsv): GLAUx lemmatisation, tense/voice tagging, dialect, spelling (ττ/σσ, ξυν-, ἐσ-), crasis, unresolved.
+  Greek texts are never changed to fit the generator.

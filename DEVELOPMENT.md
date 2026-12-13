@@ -21,6 +21,7 @@ Lemmatization (morphological lemma vs. main dictionary entry: εἶμι / ἔρ�
 `tools/check.sh` runs all regression tests; `tools/publish.sh "message"` runs them and publishes only if they pass.
 - `tools/test_data.py` — structure of every text: word → lemma/parse indices, sections cover the text, lemma counts, meanings in all three languages, construction and idiom marks, `data/lexicon.json` up to date, files named in `index.html` and `sw.js` exist.
 - `tools/test_corpus.py` — known error patterns in the word cards (οὐδέ/οὔτε filed under δέ/τε, πρῶτος under πρότερος, ἦν δ’ ἐγώ under εἰμί, deponent aorists in -θη- parsed as middle; article vs. next word in case or gender, ὁ ἐμός filed under ἐγώ, -ως adverbs parsed as adjectives). Places a reader has checked and found correct are listed in `tools/test_corpus_reviewed.tsv`; any new place fails the test until it is fixed (in `tools/token_fixes.tsv`) or reviewed.
+- `tools/test_ptc.py` — participles: the generator against the reference paradigms of the grammars, control sequences, every stored participle, corpus coverage (see “Participle declensions”).
 - `tools/test_handouts.py` — the syntax handouts (see below).
 - `tools/test_browser.py` — opens every text and handout in Chrome at phone and desktop size: words and cards, syntax mode, deep links, handout search and diagrams, no JavaScript errors. Needs Python Playwright; skipped if it is missing (`tools/check.sh --no-browser` skips it on purpose).
 
@@ -101,6 +102,19 @@ Code `0` = verb used without object ("без доп."); the 1460 simple lines (+
 `tools/ptc.tsv` (`lemma|key|ru|en|ka`, key = `pres-act`, `aor-mid`, `perf-mid`, `fut-pass`…) holds a
 hand-checked meaning of each participle (lemma + tense/voice) found in the texts.
 `python3 tools/ptc_build.py` writes `data/ptc.json`; the word card shows it as “как причастие / as participle / მიმღეობად”.
+
+## Participle declensions
+- `js/ptc.js` — the generator (models after Smyth §§300–310); used by the site (`PTCD`) and by the tools through
+  `tools/ptc_node.js` (stdin/stdout JSON).
+- `tools/verbs/ptc_att.py` — applies `tools/verbs/ptc_fix.tsv` (corrections and variants of the stored nominatives),
+  derives the participles the tables lack (`tools/ptc_derive.js`), and writes per participle key into `data/verbs`:
+  `<key>~` (hex mask per variant of the 36 attested cells: m, f, n × sg N G D A V, pl N G D A V, du NAV GD) and
+  `<key>!` (notes). Needs the GLAUx attestation `/tmp/vb/att.json` (tools/verbs/attest.py). Report: `ptc_report.json`.
+- `tools/ptc_occ.py` — the site's participle tokens per cell → `data/ptco/<n>.json` (same hash as `data/verbs`;
+  fetched only when a participle table is opened); coverage report `tools/verbs/ptc_site_report.json`.
+- Order after a change of texts or verbs: `python3 tools/verbs/ptc_att.py && python3 tools/ptc_occ.py`.
+- Tests: `tools/test_ptc.py` (reference paradigms, control sequences, dictionary base, corpus coverage ≥ 99 %);
+  browser checks in `tools/test_browser.py`.
 
 ## Study materials: E. Cherny, Book of Exercises in Greek Etymology
 The "Study materials" tab holds Greek-only texts without translation. The first is E. Cherny's *Книга упражнений в греческой этимологии* (text of the 6th edition, 19th century, public domain): the Greek exercises of parts I and II and the Aesop fables (`data/cherny-1..3.json`). The Russian exercises, the dictionaries and the 1998 editor's preface are not included.
