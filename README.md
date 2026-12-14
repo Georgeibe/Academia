@@ -99,6 +99,8 @@ Depending on the word, the interactive card provides:
 
 The reader also provides configurable grammatical highlighting, adjustable typography, translations alongside the Greek text, bookmarks, and reading continuity.
 
+The word card shows the morphological analysis first, then where it comes from (Perseus AGDT, Pedalion, Vanessa Gorman, GLAUx automatic annotation, or an Anagnosis correction) and how far it has been checked, and other readings that the form or the context allows. The controls can be folded away, colour marking can be switched off, and the language of the word meanings can be chosen independently of the translation. LSJ in the card is an abridged extract of the Perseus digitisation (main senses only), not the full dictionary.
+
 In the treebank texts (Plato, Xenophon) the **Sentence members** button colours every word by its function in the sentence — subject, predicate, predicate noun, direct and indirect object, attribute, adverbial, and the subject and verbal core of infinitive and participle phrases — with the legend in place of the tense buttons. The roles come from the GLAUx dependency trees; texts parsed automatically are marked as such.
 
 The objective is to help readers understand the original language rather than become dependent on translations.

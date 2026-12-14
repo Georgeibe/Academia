@@ -392,3 +392,11 @@ table.psum th{font:600 12px system-ui,sans-serif;text-align:left}
 #text.rlon .vb{color:inherit;text-decoration:none;outline:none}
 #text.rlon .r-subj,#text.rlon .r-isubj,.rlleg .r-subj,.rlleg .r-isubj{color:var(--r-subj)} #text.rlon .r-pred,#text.rlon .r-ipred,.rlleg .r-pred,.rlleg .r-ipred{color:var(--r-pred)} #text.rlon .r-pnom,.rlleg .r-pnom{color:var(--r-pnom)} #text.rlon .r-obj,.rlleg .r-obj{color:var(--r-obj)} #text.rlon .r-iobj,.rlleg .r-iobj{color:var(--r-iobj)} #text.rlon .r-attr,.rlleg .r-attr{color:var(--r-attr)} #text.rlon .r-adv,.rlleg .r-adv{color:var(--r-adv)} #text.rlon .r-conj,.rlleg .r-conj{color:var(--r-conj)} #text.rlon .r-art,.rlleg .r-art{color:var(--r-art)}
 #text.rlon .r-isubj,#text.rlon .r-ipred,.rlleg .r-isubj,.rlleg .r-ipred{text-decoration:underline dashed;text-underline-offset:.22em;text-decoration-thickness:1px}
+
+/* reading options (B. Crowell's review, Dec 2026): folded controls, colours off, provenance and alternatives in the card */
+.bar .fold{border:0;background:none;font-size:15px;cursor:pointer;padding:0 6px;color:inherit;vertical-align:middle}
+.bar.folded .pages,.bar.folded .ctrl{display:none}
+#text.nocol .vb,#text.nocol [class*=" r-"],#text.nocol .cxm{color:inherit!important;text-decoration:none!important;background:none!important;outline:none!important;border-color:transparent!important}
+#card .ps{order:-1;font-weight:600;margin:2px 0 4px}
+#card .prov,#card .alts{font-size:13px;opacity:.85;margin:2px 0}
+#card .alts .altm{opacity:.85}

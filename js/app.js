@@ -160,7 +160,7 @@ const S = { lang: 'en', tr: 'none', dict: { chd: 1, wsm: 1, krs: 1, lsj: 1 }, on
 try { Object.assign(S, JSON.parse(localStorage.getItem('anagnosis') || '{}')); } catch (e) {}
 S.dict = Object.assign({ chd: 1, wsm: 1, krs: 1, lsj: 1 }, S.dict || {});
 const DICTS = [['chd', { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' }], ['wsm', { ru: 'Вейсман', en: 'Weisman (Russian)', ka: 'ვეისმანი (რუს.)' }],
-  ['krs', { ru: 'Краузе (Гомер)', en: 'Krause, Homer (Russian)', ka: 'კრაუზე, ჰომეროსი (რუს.)' }], ['lsj', { ru: 'LSJ (англ.)', en: 'LSJ (English)', ka: 'LSJ (ინგლ.)' }]];
+  ['krs', { ru: 'Краузе (Гомер)', en: 'Krause, Homer (Russian)', ka: 'კრაუზე, ჰომეროსი (რუს.)' }], ['lsj', { ru: 'LSJ (англ., сокращённо, Perseus)', en: 'LSJ (English, abridged, Perseus)', ka: 'LSJ (ინგლ., შემოკლებით, Perseus)' }]];
 const DICTL = { ru: 'Словари', en: 'Dictionaries', ka: 'ლექსიკონები' };
 const save = () => { try { localStorage.setItem('anagnosis', JSON.stringify(S)); } catch (e) {} };
 const cache = {};
@@ -170,7 +170,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 if (!T[S.lang]) S.lang = 'en';
 if (!['bi','it','dot','dash','wavy','dbl','over','box','strike'].includes(S.ptc)) S.ptc = 'bi';
-if (!(S.fs >= 0.7 && S.fs <= 2)) S.fs = 1;
+if (!(S.fs >= 0.7 && S.fs <= 2)) S.fs = 0.9;   // a little smaller by default (B. Crowell's review); a saved size is kept
 document.documentElement.style.setProperty('--fs', S.fs);
 if (!['bi','it','dot','dash','wavy','dbl','over','box','strike'].includes(S.inf)) S.inf = 'dot';
 const t = () => T[S.lang] || T.en;
@@ -244,7 +244,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=c1797213741')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=c1797216758')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -257,12 +257,12 @@ async function reader(id, b, pg) {
   const bookNav = x.books ? `<nav class="pages books" aria-label="${esc(t().book)}">${Array.from({ length: x.nbooks }, (_, i) => i + 1)
     .map(n => `<button data-b="${n}" aria-current="${n === b}" ${x.books[n] ? '' : 'disabled'}>${esc(x.bookNames ? x.bookNames[n][S.lang] : t().book + ' ' + ROMAN[n])}</button>`).join('')}</nav>` : '';
   $('app').innerHTML = `
-    <div class="bar"><div class="wrap">
-      <div class="title"><a href="#">${esc(t().back)}</a><h1>${esc(x.author[S.lang])}, ${esc(x.title[S.lang])}${x.books ? ' · ' + (x.bookNames ? x.bookNames[b][S.lang] : ROMAN[b]) : ''}</h1></div>
+    <div class="bar${S.fold ? ' folded' : ''}"><div class="wrap">
+      <div class="title"><a href="#">${esc(t().back)}</a><button class="fold" id="fold" aria-expanded="${!S.fold}" title="${esc(S.fold ? ux().unfold : ux().fold)}" aria-label="${esc(S.fold ? ux().unfold : ux().fold)}">${S.fold ? '▸' : '▾'}</button><h1>${esc(x.author[S.lang])}, ${esc(x.title[S.lang])}${x.books ? ' · ' + (x.bookNames ? x.bookNames[b][S.lang] : ROMAN[b]) : ''}</h1></div>
       ${bookNav}
       <nav class="pages" aria-label="${esc(x.unit[S.lang])}">${pages.map(p => `<button data-p="${p}" aria-current="${p === page}">${p}</button>`).join('')}</nav>
       <div class="ctrl">
-        <div class="key" role="group">${TENSES.map(k => `<button class="T${k}" data-t="${k}" aria-pressed="${!!S.on[k]}"><i></i>${esc(t().tense[k])}</button>`).join('')}${D.R ? rlLegend() : ''}<span class="gearw"><button class="gear" id="gear" aria-expanded="false" title="${esc(t().marks)}" aria-label="${esc(t().marks)}">⚙</button><div class="marks" id="marks" hidden><div><span class="fsl">${esc(t().fs)}</span><div class="fsrow"><button id="fsdn" aria-label="${esc(t().fsDn)}" title="${esc(t().fsDn)}"><small>A</small>−</button><span id="fsv">${Math.round(S.fs * 100)}%</span><button id="fsup" aria-label="${esc(t().fsUp)}" title="${esc(t().fsUp)}">A+</button></div></div><div><label for="mptc">${esc(t().ptc)}</label><select id="mptc">${STY.map(k => `<option value="${k}" ${S.ptc === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div><div><label for="minf">${esc(t().inf)}</label><select id="minf">${STY.map(k => `<option value="${k}" ${S.inf === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div></div></span></div>
+        <div class="key" role="group">${TENSES.map(k => `<button class="T${k}" data-t="${k}" aria-pressed="${!!S.on[k]}"><i></i>${esc(t().tense[k])}</button>`).join('')}${D.R ? rlLegend() : ''}<span class="gearw"><button class="gear" id="gear" aria-expanded="false" title="${esc(t().marks)}" aria-label="${esc(t().marks)}">⚙</button><div class="marks" id="marks" hidden><div><span class="fsl">${esc(t().fs)}</span><div class="fsrow"><button id="fsdn" aria-label="${esc(t().fsDn)}" title="${esc(t().fsDn)}"><small>A</small>−</button><span id="fsv">${Math.round(S.fs * 100)}%</span><button id="fsup" aria-label="${esc(t().fsUp)}" title="${esc(t().fsUp)}">A+</button></div></div><div><label for="mptc">${esc(t().ptc)}</label><select id="mptc">${STY.map(k => `<option value="${k}" ${S.ptc === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div><div><label for="minf">${esc(t().inf)}</label><select id="minf">${STY.map(k => `<option value="${k}" ${S.inf === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div><div><label for="mgll">${esc(ux().gll)}</label><select id="mgll">${[['auto', ux().auto], ['en', 'English'], ['ru', 'Русский'], ['ka', 'ქართული']].map(([k, n]) => `<option value="${k}" ${(S.gll || 'auto') === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div><div><label class="dck"><input type="checkbox" id="mcol" ${S.nocol ? '' : 'checked'}> ${esc(ux().col)}</label></div></div></span></div>
         <div class="opts">
           <label for="tr" ${x.study ? 'hidden' : ''}>${esc(t().trans)}</label>
           <select id="tr" ${x.study ? 'hidden' : ''}><option value="none">${esc(t().none)}</option><option value="en" ${hasEn ? '' : 'disabled'}>${esc(t().en)}</option>
@@ -273,7 +273,7 @@ async function reader(id, b, pg) {
         </div>
       </div>
     </div></div>
-    <main class="read wrap ptc-${S.ptc} inf-${S.inf}" id="text" style="--fs:${S.fs}"></main>`;
+    <main class="read wrap ptc-${S.ptc} inf-${S.inf}${S.nocol ? ' nocol' : ''}" id="text" style="--fs:${S.fs}"></main>`;
   $('tr').value = (S.tr === 'ru' && !hasRu) || (S.tr === 'en' && !hasEn) || (S.tr === 'ka' && !hasKa) ? 'none' : S.tr === 'ru2' && !hasRu2 ? (hasRu ? 'ru' : 'none') : S.tr;
   renderText();
   document.querySelectorAll('.pages [aria-current=true]').forEach(c => c.scrollIntoView({ inline: 'center', block: 'nearest' }));
@@ -524,9 +524,44 @@ function cxShow(id) {
 // Word meanings follow the language of the chosen translation; with no translation shown
 // (or one this text lacks) they follow the interface language.
 // L = [lemma, display, pos, en, ru, count, ka]
-const glossLang = () => S.tr !== 'none' && D && D.tr && D.tr[S.tr] && Object.keys(D.tr[S.tr]).length ? (S.tr === 'ru2' ? 'ru' : S.tr) : S.lang;
+const glossLang = () => S.gll && S.gll !== 'auto' ? S.gll : S.tr !== 'none' && D && D.tr && D.tr[S.tr] && Object.keys(D.tr[S.tr]).length ? (S.tr === 'ru2' ? 'ru' : S.tr) : S.lang;
 const gloss = l => { const g = glossLang(); return g === 'ru' ? (l[4] || l[3]) : g === 'ka' ? (l[6] || l[3]) : l[3]; };
 
+// ---------- reading options added after B. Crowell's review (Dec 2026) ----------
+const UIX = {
+  en: { gll: 'Meanings in', auto: 'as the translation', col: 'Colour marking', fold: 'Hide controls', unfold: 'Show controls',
+        src: 'Analysis', st: { m: 'original hand annotation', i: 'checked with AI assistance', h: 'checked by a person', a: 'automatic, not further checked', d: 'ambiguous: see alternatives' },
+        so: { a: 'Perseus AGDT', p: 'Pedalion', g: 'V. Gorman', x: 'GLAUx (automatic)' }, fix: 'corrected by Anagnosis',
+        altc: 'Also possible in this context', altm: 'Same form, other analyses (out of context)', lsj: 'LSJ (Perseus digitisation, abridged: main senses only)' },
+  ru: { gll: 'Значения на', auto: 'как перевод', col: 'Цветовая разметка', fold: 'Скрыть панель', unfold: 'Показать панель',
+        src: 'Разбор', st: { m: 'исходная ручная разметка', i: 'проверено с помощью ИИ', h: 'проверено человеком', a: 'автоматически, без дополнительной проверки', d: 'неоднозначно: см. альтернативы' },
+        so: { a: 'Perseus AGDT', p: 'Pedalion', g: 'В. Горман', x: 'GLAUx (автоматически)' }, fix: 'исправлено Anagnosis',
+        altc: 'В этом контексте возможно также', altm: 'Та же форма, другие разборы (вне контекста)', lsj: 'LSJ (оцифровка Perseus, сокращённо: только основные значения)' },
+  ka: { gll: 'მნიშვნელობები', auto: 'თარგმანის მიხედვით', col: 'ფერადი მონიშვნა', fold: 'პანელის დამალვა', unfold: 'პანელის ჩვენება',
+        src: 'ანალიზი', st: { m: 'ორიგინალური ხელით მონიშვნა', i: 'შემოწმებულია ხელოვნური ინტელექტის დახმარებით', h: 'შემოწმებულია ადამიანის მიერ', a: 'ავტომატური, დამატებით შეუმოწმებელი', d: 'ორაზროვანი: იხ. ალტერნატივები' },
+        so: { a: 'Perseus AGDT', p: 'Pedalion', g: 'ვ. გორმანი', x: 'GLAUx (ავტომატური)' }, fix: 'შესწორებულია Anagnosis-ის მიერ',
+        altc: 'ამ კონტექსტში შესაძლებელია აგრეთვე', altm: 'იგივე ფორმა, სხვა ანალიზი (კონტექსტის გარეშე)', lsj: 'LSJ (Perseus-ის დიგიტალიზაცია, შემოკლებით: მხოლოდ ძირითადი მნიშვნელობები)' } };
+const ux = () => UIX[S.lang] || UIX.en;
+// where the analysis of this token comes from (data S, Q, AC: tools/provenance.py)
+function provInfo(id) {
+  const el = $('prov'); const s = D.S ? D.S[id - 1] : null, q = D.Q ? D.Q[id - 1] : null;
+  if (!s || s === '-' && !q) { el.hidden = true; return; }
+  const X = ux(), so = X.so[s.toLowerCase()], fixed = s !== s.toLowerCase();
+  el.innerHTML = `<span class="pth">${esc(X.src)}:</span> ${so ? esc(so) : ''}${fixed ? ' · ' + esc(X.fix) : ''}${q && X.st[q] ? ' · ' + esc(X.st[q]) : ''}`;
+  el.hidden = false;
+}
+function altInfo(id, w) {
+  const el = $('alts'); const X = ux(); let h = '';
+  const ac = D.AC && D.AC[id];
+  if (ac) h += `<div><span class="pth">${esc(X.altc)}:</span> ${ac.map(a => `${esc(a[1])}${a[2] ? ` <span class="note">(${esc(a[2])})</span>` : ''}`).join('; ')}</div>`;
+  el.innerHTML = h; el.hidden = !h;
+  el.dataset.base = h;
+}
+// out of context: other cells of the word's own table with the same form (nouns, adjectives)
+function altMorph(cells) {
+  const el = $('alts'); if (!cells.length) return;
+  el.innerHTML = (el.dataset.base || '') + `<div class="altm"><span class="pth">${esc(ux().altm)}:</span> ${esc(cells.join('; '))}</div>`; el.hidden = false;
+}
 // ---------- word card ----------
 // How many times this word was looked up, kept in this browser like the bookmarks.
 let VIEWS = {};
@@ -543,6 +578,7 @@ function show(id, count = true) {
   $('gl').textContent = gloss(L);
   mainInfo(L);
   $('ps').textContent = S.lang === 'ru' ? P[1] : S.lang === 'ka' ? (P[2] || P[0]) : P[0];
+  provInfo(id); altInfo(id, w);
   $('same').textContent = sameLem === w[1] ? t().unsame : t().same;
   $('same').dataset.l = w[1];
   $('dc').hidden = true; $('pd').hidden = true; $('par').hidden = true; parOpen = false; curNoun = null; curAdj = null; curVerb = null;
@@ -593,7 +629,7 @@ function dictDraw(el, head, v, imgs = '') {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1797213741').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1797216758').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true; if (!S.dict.chd) return;
@@ -636,11 +672,11 @@ function lsjInfo(lem) {
   const el = $('lsj'); el.hidden = true; if (!S.dict.lsj) return;
   loadLsj().then(D => { const v = D[lem];
     if (!v || !$('card').classList.contains('on') || $('lem').dataset.lsj !== lem) return;
-    dictDraw(el, `<span class="pth">LSJ:</span> `, v);
+    dictDraw(el, `<span class="pth" title="${esc(ux().lsj)}">${esc(ux().lsj)}:</span> `, v);
     el.hidden = false; }); }
 // ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
 let IDM = null;
-const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1797213741').then(r => r.json()).catch(() => ({})));
+const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1797216758').then(r => r.json()).catch(() => ({})));
 const IDMH = { ru: 'Устойчивое выражение', en: 'Fixed expression', ka: 'მყარი გამოთქმა' };
 function idmMark(ks) {
   document.querySelectorAll('.id-m').forEach(e => e.classList.remove('id-m'));
@@ -749,7 +785,7 @@ function degInfo(L, p, form) {
 }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1797213741').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1797216758').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -766,7 +802,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1797213741').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1797216758').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', n: 'им.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', n: 'nom.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -787,7 +823,7 @@ function govInfo(lem) {
 }
 // ---------- prepositions: case taken in this place + meanings (data/preps.json: lemma -> {g|d|a: [ru, en, ka]}) ----------
 let PREPS = null;
-const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1797213741').then(r => r.json()).catch(() => ({})));
+const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1797216758').then(r => r.json()).catch(() => ({})));
 const PREPH = { ru: 'здесь', en: 'here', ka: 'აქ' };
 const PRENC = { ru: 'падеж в этом месте не установлен', en: 'the case is not determinable here', ka: 'ბრუნვა ამ ადგილას დაუდგენელია' };
 // the block follows the word's function in this place (token parse), not the dictionary part of speech;
@@ -827,6 +863,11 @@ function adjInfo(lem, form) {
     if (!a || !$('card').classList.contains('on')) return;
     curAdj = { a, form }; curNoun = null;
     $('par').hidden = false; $('par').textContent = t().par;
+    if (a !== 'indecl') {
+      const me = plainAcc(form), out = [], G = GSH[S.lang] || GSH.en;
+      ['m', 'f', 'n'].forEach((g, k) => { if (a[k]) a[k].split('|').forEach((f, i) => { if (f && f.split('/').some(x => plainAcc(x) === me)) out.push(`${G[g]} ${t().cases[i % 5]} ${i < 5 ? t().sg : t().pl}`.toLowerCase()); }); });
+      if (out.length > 1) altMorph(out);
+    }
   });
 }
 const INDECL = { en: 'Indeclinable.', ru: 'Не склоняется.', ka: 'არ იბრუნვის.' };
@@ -855,7 +896,7 @@ function adjParHTML(a, form) {
 // finite groups hold 6 forms (1–3 sg, 1–3 pl) joined by '|', participles m,f,n joined by ','; '*' marks a form not found in the corpus (generated)
 const VBK = {}, VST = {};
 const vbHash = s => { let x = 5381; for (const c of s) x = (x * 33 + c.codePointAt(0)) >>> 0; return x % 64; };
-const loadVerb = lem => { const k = vbHash(lem); return (VBK[k] = VBK[k] || fetch(`data/verbs/${k}.json?v=c1797213741`).then(r => r.json()).catch(() => ({}))).then(B => B[lem]); };
+const loadVerb = lem => { const k = vbHash(lem); return (VBK[k] = VBK[k] || fetch(`data/verbs/${k}.json?v=c1797216758`).then(r => r.json()).catch(() => ({}))).then(B => B[lem]); };
 const VPL = {
   en: { t: { p: 'Present', i: 'Imperfect', f: 'Future', a: 'Aorist', r: 'Perfect', l: 'Pluperfect' }, v: { a: 'Active', m: 'Middle', p: 'Passive', mp: 'Middle/Passive' },
         m: { i: 'Ind.', s: 'Subj.', o: 'Opt.', m: 'Imp.' }, pn: ['1 sg.', '2 sg.', '3 sg.', '1 pl.', '2 pl.', '3 pl.'], inf: 'Infinitive', ptc: 'Participle',
@@ -959,7 +1000,7 @@ document.addEventListener('click', e => {
 const PKEYS = [['p', 'a'], ['p', 'm'], ['f', 'a'], ['f', 'm'], ['f', 'p'], ['a', 'a'], ['a', 'm'], ['a', 'p'], ['r', 'a'], ['r', 'm']];
 const PCELL = (g, nm, i) => 'mfn'.indexOf(g) * 12 + (nm === 'sg' ? 0 : nm === 'pl' ? 5 : 10) + i;
 const PTO = {};
-const loadPtco = lem => { const k = vbHash(lem); return (PTO[k] = PTO[k] || fetch(`data/ptco/${k}.json?v=c1797213741`).then(r => r.json()).catch(() => ({}))).then(B => B[lem] || {}); };
+const loadPtco = lem => { const k = vbHash(lem); return (PTO[k] = PTO[k] || fetch(`data/ptco/${k}.json?v=c1797216758`).then(r => r.json()).catch(() => ({}))).then(B => B[lem] || {}); };
 const PTX = {
   en: { sum: 'Participia', conj: 'Conjugation', back: 'Back', lat: { p: 'praesentis', f: 'futuri', a: 'aoristi', r: 'perfecti' }, vl: { a: 'activi', m: 'medii', p: 'passivi', mp: 'medii et passivi' },
     loc: { p: 'present', f: 'future', a: 'aorist', r: 'perfect', a2: 'active', m: 'middle', p2: 'passive', mp: 'middle/passive' },
@@ -1127,7 +1168,7 @@ function ptcRender(id) { const box = id === 'pd' ? $('pd') : $('lvb'); if (box) 
 // translations of the examples: the text's own file, kept like the texts the reader opens
 async function ptcTr(hash, ref) {
   const file = 'data/' + hash.replace(/-[^-]+$/, '') + '.json';
-  if (!cache[file]) { try { cache[file] = await (await fetch(file + '?v=c1797213741')).json(); } catch (e) { return null; } }
+  if (!cache[file]) { try { cache[file] = await (await fetch(file + '?v=c1797216758')).json(); } catch (e) { return null; } }
   const T = cache[file].tr || {}, lg = T[S.lang] && Object.keys(T[S.lang]).length ? S.lang : (T.ru ? 'ru' : 'en');
   return (T[lg] || {})[ref] || null;
 }
@@ -1163,7 +1204,7 @@ function ptcAlsoPtc(V, lem, form) {
   }
   return out;
 }
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1797213741').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1797216758').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 // declension label: "II declension", "II declension (Attic)" for the νεώς type, "(like X)" / "(stem in -X-)", gender
 function declLabel(lem, n) {
@@ -1182,6 +1223,9 @@ function nounInfo(lem, form) {
     $('dc').textContent = s; $('dc').hidden = !s;
     curNoun = { n, form }; curAdj = null;
     $('par').hidden = !n[3]; $('par').textContent = t().par;
+    const F = n[3].split('|'), me = plainAcc(form), out = [];
+    F.forEach((f, i) => { if (f && f.split('/').some(x => plainAcc(x) === me)) out.push(`${t().cases[i % 5]} ${i < 5 ? t().sg : t().pl}`.toLowerCase()); });
+    if (out.length > 1) altMorph(out);
   });
 }
 // article by gender: sg N G D A V, pl N G D A V (vocative with ὦ)
@@ -1225,8 +1269,8 @@ const LEXPOS = {
         numeral: 'რიცხვითი', interjection: 'შორისდებული', article: 'არტიკლი', 'definite article': 'არტიკლი' } };
 let LEX = null, LEXEX = null;
 let CHDX = null;
-const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1797213741').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
-const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1797213741').then(r => r.json()).catch(() => ({})));
+const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1797216758').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
+const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1797216758').then(r => r.json()).catch(() => ({})));
 const lexPlain = s => s.normalize('NFD').replace(/[̀-ͯ͂-ͅ]/g, '').toLowerCase().replace(/[ςϲ]/g, 'σ');
 const LEXLAB = { ru: { Cherny: 'Черный', Kühner: 'Кюнер', White: 'Уайт' }, ka: { Cherny: 'ჩერნი', Kühner: 'კიუნერი', White: 'უაითი' } };
 const lexLab = s => s.replace(/^(Cherny|Kühner|White)\b/, m => (LEXLAB[S.lang] || {})[m] || m);
@@ -1341,7 +1385,7 @@ function lexEntry(X, i) {
   loadChd().then(C => { if (!C[lem] || !$('lchd')) return; $('lchd').innerHTML = `<p class="lexs"><span class="pth">${esc(CHDH[lg] || CHDH.ru)}:</span> ${esc(C[lem])}</p>`; });
   loadWsm().then(W => { if (!W[lem] || !$('lwsm')) return; wsmHTML(W[lem], $('lwsm')); });
   loadKrs().then(K => { if (!K[lem] || !$('lkrs')) return; wsmHTML(K[lem], $('lkrs'), KRSH, KRSN); });
-  loadLsj().then(L => { if (!L[lem] || !$('llsj')) return; $('llsj').innerHTML = `<p class="lexs"><span class="pth">LSJ:</span> ${esc(L[lem])}</p>`; });
+  loadLsj().then(L => { if (!L[lem] || !$('llsj')) return; $('llsj').innerHTML = `<p class="lexs"><span class="pth">${esc(ux().lsj)}:</span> ${esc(L[lem])}</p>`; });
   loadGov().then(G => {
     const rows = G[lem]; if (!rows || !$('lgov')) return;
     const k = lg === 'ru' ? 1 : lg === 'ka' ? 3 : 2, GX = GOVT[lg] || GOVT.en;
@@ -1438,7 +1482,7 @@ function grRoles(g, parts, wi, rr) {
 async function syntax(id) {
   D = null; text = null; bmButton();
   const X = SYNT[S.lang] || SYNT.en;
-  try { if (!SYNIDX) SYNIDX = await (await fetch('data/handouts/index.json?v=c1797213741')).json(); } catch (e) { $('app').innerHTML = `<div class="wrap"><p class="empty">${esc(t().failed)}</p></div>`; return; }
+  try { if (!SYNIDX) SYNIDX = await (await fetch('data/handouts/index.json?v=c1797216758')).json(); } catch (e) { $('app').innerHTML = `<div class="wrap"><p class="empty">${esc(t().failed)}</p></div>`; return; }
   if (!id) {
     document.title = `${X.h} · Anagnosis`;
     $('app').innerHTML = `<div class="wrap syn"><div class="title lext"><a href="#">${esc(t().back)}</a><h1>${esc(X.h)}</h1></div>
@@ -1455,7 +1499,7 @@ async function syntax(id) {
     });
     window.scrollTo(0, 0); return;
   }
-  let H; try { H = await (await fetch(`data/handouts/${id}.json?v=c1797213741`)).json(); } catch (e) { location.hash = '#syntax'; return; }
+  let H; try { H = await (await fetch(`data/handouts/${id}.json?v=c1797216758`)).json(); } catch (e) { location.hash = '#syntax'; return; }
   document.title = `${L3(H.title)} · Anagnosis`;
   D = Object.assign({ tr: {}, C: [], I: [], pages: [] }, H.D || { W: [], L: [], P: [] });
   const RL = ROLE_L[S.lang] || ROLE_L.en;
@@ -1496,6 +1540,8 @@ $('app').addEventListener('click', e => {
   }
   if (e.target.id === 'dictb') { const m = $('dicts'); m.hidden = !m.hidden; e.target.setAttribute('aria-expanded', !m.hidden); return; }
   if ($('dicts') && !$('dicts').hidden && !e.target.closest('.dictw')) { $('dicts').hidden = true; $('dictb').setAttribute('aria-expanded', 'false'); }
+  if (e.target.id === 'fold') { S.fold = !S.fold; save(); const b = document.querySelector('.bar'); b.classList.toggle('folded', S.fold); e.target.textContent = S.fold ? '▸' : '▾'; e.target.setAttribute('aria-expanded', !S.fold); e.target.title = S.fold ? ux().unfold : ux().fold; return; }
+  if (e.target.id === 'mcol') { S.nocol = !e.target.checked; save(); $('text').classList.toggle('nocol', S.nocol); return; }
   if (e.target.id === 'gear') { const m = $('marks'); m.hidden = !m.hidden; e.target.setAttribute('aria-expanded', !m.hidden); return; }
   if ($('marks') && !$('marks').hidden && !e.target.closest('.gearw')) { $('marks').hidden = true; $('gear').setAttribute('aria-expanded', 'false'); }
   const bb = e.target.closest('.books button');
@@ -1516,6 +1562,7 @@ $('app').addEventListener('change', e => { if (e.target.dataset && e.target.data
     const L = $('lem') && $('lem').dataset.l; if (L && $('card').classList.contains('on')) (e.target.dataset.dict === 'lsj' ? lsjInfo($('lem').dataset.lsj) : ({ chd: chdInfo, wsm: wsmInfo, krs: krsInfo })[e.target.dataset.dict](L)); return; }
   if (e.target.id === 'rcol') { S.rcol = e.target.checked ? 1 : 0; save(); e.target.closest('.syn').classList.toggle('nocol', !e.target.checked); return; }
   if (e.target.id === 'tr') { S.tr = e.target.value; save(); hide(); renderText(); }
+  if (e.target.id === 'mgll') { S.gll = e.target.value; save(); const sel0 = document.querySelector('[data-i].sel'); if (sel0 && $('card').classList.contains('on')) show(+sel0.dataset.i, false); return; }
   if (e.target.id === 'mptc' || e.target.id === 'minf') { const k = e.target.id.slice(1); $('text').classList.remove(k + '-' + S[k]); S[k] = e.target.value; save(); $('text').classList.add(k + '-' + S[k]); } });
 $('app').addEventListener('keydown', e => { if (e.key === 'Enter') { const w = e.target.closest('.w'); if (w) show(+w.dataset.i); } });
 $('close').addEventListener('click', hide);
