@@ -30,3 +30,4 @@ Translated from the Greek of meno_grc.json (151 keys, 70a–100c); Lamb used onl
 - 98d: Burnet's crux "† οὔτ’ † ἐπίκτητα" is translated as printed: „არც შეძენილი“. The sense is uncertain (Lamb: "being acquired").
 - 75c: "εἶεν· εἰ δὲ δὴ τὴν χρόαν…" is given to Meno, following Burnet/Lamb.
 - 86c: "πάνυ μὲν οὖν. οὐ μέντοι…" is given to Meno as one speech.
+- 94b, 99e: speakers corrected after Burnet (Socrates continues; «мне до этого нет дела» is Socrates').
