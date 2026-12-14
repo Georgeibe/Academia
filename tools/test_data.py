@@ -119,7 +119,7 @@ for rel in files:
 try:
     lex = json.load(open(os.path.join(ROOT, 'data/lexicon.json'), encoding='utf8'))
     heads = {N(h[0]) for h in lex['h']}
-    miss = sorted(used - heads - {'G'})   # G = gap marker […], not a word
+    miss = sorted(used - heads - {'G', 'Gv'})   # G = gap marker […], Gv = verse quotation breaking off (Burnet's gap in a quoted line); not words
     if miss:
         fail(f'lexicon.json lacks {len(miss)} lemmas used in texts (rerun tools/build_lexicon.py): {" ".join(miss[:10])}')
 except Exception as e:

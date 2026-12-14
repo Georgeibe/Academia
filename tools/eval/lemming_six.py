@@ -1,6 +1,8 @@
 """Lemming/Morpheus comparison of every word card of the six newer Plato dialogues (Laches, Charmides, Ion, Protagoras,
-Meno, Gorgias), Dec 2026: the pilot (pilot.py) run on all tokens instead of a sample. Then only meaningful differences are
-kept (lemming_six_flag.py).
+Meno, Gorgias), Dec 2026: every site token (also those GLAUx alignment misses: g_lem/g_tag empty, no_glaux=1) is checked
+independently against Lemming and Morpheus. Candidates are looked up once per form (cache: $LEMCACHE, default
+/tmp/ev/lemming_six_cache.json) and written out in full (no truncation). The strict comparison (part of speech, degree,
+every feature, explicit lemma conventions) is in lemming_six_flag.py.
 Based on: Pilot comparison (Dec 2026) of the site's word cards with other analysers on 1000 Plato/Xenophon tokens.
 Sources per token: Academia (data/<text>.json, current card) · GLAUx (original lemma/postag, and whether the sentence is
 hand-annotated: then it comes from Perseus AGDT, Pedalion or Gorman, see DATA_SOURCES.md) · Morpheus (all analyses of the
@@ -103,15 +105,17 @@ for text in ['laches', 'charmides', 'ion', 'protagoras', 'meno', 'gorgias']:
     for p, ss in d['pages']:
         for s in ss:
             for i in range(s[2][0] - 1, s[2][1]): sec[i] = f'{p}.{s[0]}'
-    words = glaux(text); wi = 0
+    words = glaux(text); wi = 0; G = {}
     for k, t in enumerate(words):
         f = plain(t['form']); j0 = None
         for j in range(wi, min(wi + 6, len(W))):
             if BW[j] == f: j0 = j; break
         if j0 is None: continue
-        wi = j0 + 1; w = W[j0]
+        wi = j0 + 1; G[j0] = t
+    for j0, w in enumerate(W):
+        t = G.get(j0, {})
         rows.append(dict(text=text, i=j0 + 1, sec=sec.get(j0, ''), form=w[0], a_lem=d['L'][w[1]][0], a_parse=d['P'][w[2]][0] if w[2] is not None else '',
-                         g_lem=t['lemma'], g_tag=t.get('postag', ''), manual=t['man'],
+                         g_lem=t.get('lemma', ''), g_tag=t.get('postag', ''), manual=t.get('man', ''), no_glaux=int(not t),
                          ctx=' '.join(x[0] for x in W[max(0, j0 - 7):j0]) + ' ⟦' + w[0] + '⟧ ' + ' '.join(x[0] for x in W[j0 + 1:j0 + 8])))
 
 samp = rows
@@ -123,15 +127,18 @@ BETA = {'α': 'a', 'β': 'b', 'γ': 'g', 'δ': 'd', 'ε': 'e', 'ζ': 'z', 'η': 
 MARK = {'̓': ')', '̔': '(', '́': '/', '̀': '/', '͂': '=', 'ͅ': '|', '̈': '+'}
 UNB = {v: k for k, v in BETA.items() if k != 'ς'}
 def beta(w): return ''.join(BETA.get(c, MARK.get(c, '')) for c in U.normalize('NFD', w.lower())) + ("'" if w.endswith(('’', '᾽', 'ʼ')) else '')
-forms = sorted({r['form'] for r in samp})
-out = subprocess.run([os.path.join(MORPH, 'bin/cruncher'), '-d'], input='\n'.join(beta(f) for f in forms) + '\n', capture_output=True, text=True,
-                     env={**os.environ, 'MORPHLIB': os.path.join(MORPH, 'stemlib')}).stdout
-MA = collections.defaultdict(list); cur = lem = None
-for ln in out.split('\n'):
-    if ln.startswith(':raw '): cur = ln[5:].strip(); continue
-    if ln.startswith(':lem '): lem = ''.join(UNB.get(c, '') for c in re.sub(r'\d', '', ln[5:].strip().split(',')[0].lower())); continue
-    if ln.startswith(':end ') and cur: MA[cur].append((lem, re.sub(r'\s+', ' ', ln[5:]).strip()))
-# ---- Lemming database (all lemma/postag pairs of the form)
+CACHE = os.environ.get('LEMCACHE', '/tmp/ev/lemming_six_cache.json')
+cache = json.load(open(CACHE, encoding='utf8')) if os.path.exists(CACHE) else {}
+forms = sorted({r['form'] for r in samp} - set(cache))
+MA = collections.defaultdict(list)
+if forms:
+    out = subprocess.run([os.path.join(MORPH, 'bin/cruncher'), '-d'], input='\n'.join(beta(f) for f in forms) + '\n', capture_output=True, text=True,
+                         env={**os.environ, 'MORPHLIB': os.path.join(MORPH, 'stemlib')}).stdout
+    cur = lem = None
+    for ln in out.split('\n'):
+        if ln.startswith(':raw '): cur = ln[5:].strip(); continue
+        if ln.startswith(':lem '): lem = ''.join(UNB.get(c, '') for c in re.sub(r'\d', '', ln[5:].strip().split(',')[0].lower())); continue
+        if ln.startswith(':end ') and cur: MA[cur].append((lem, re.sub(r'\s+', ' ', ln[5:]).strip()))
 db = sqlite3.connect(LEMDB)
 def acute(f): return nfc(U.normalize('NFD', f).replace('\u0300', '\u0301'))
 def lemming(f):
@@ -142,27 +149,32 @@ def lemming(f):
     if not r:
         r = db.execute('select lemma,pos from common_parses where form=?', (nfc(f),)).fetchall()
     return r
+for f in forms: cache[f] = {'m': sorted(set(map(tuple, MA.get(beta(f), [])))), 'l': sorted(set(map(tuple, lemming(f))))}
+if forms: json.dump(cache, open(CACHE, 'w', encoding='utf8'), ensure_ascii=False)
+print('forms looked up now', len(forms), 'from cache', len({r['form'] for r in samp}) - len(forms))
 
-cols = ['set', 'text', 'i', 'sec', 'form', 'a_lem', 'a_parse', 'g_lem', 'g_tag', 'manual', 'morpheus', 'lemming',
+cols = ['set', 'text', 'i', 'sec', 'form', 'a_lem', 'a_parse', 'g_lem', 'g_tag', 'manual', 'no_glaux', 'morpheus', 'lemming',
         'lem_a_g', 'pos_a_g', 'morph_a_g', 'a_in_morpheus', 'a_in_lemming', 'g_in_morpheus', 'g_in_lemming', 'n_morpheus', 'n_lemming', 'ctx']
 with open(OUT, 'w', encoding='utf8') as fh:
     fh.write('\t'.join(cols) + '\n')
     for r in samp:
         A = site(r['a_parse']); G = agdt(r['g_tag'])
-        ma = MA.get(beta(r['form']), []); le = lemming(r['form'])
+        ma = [tuple(x) for x in cache[r['form']]['m']]; le = [tuple(x) for x in cache[r['form']]['l']]
         mfe = [(l, x) for l, s in ma for x in morph(s)]; lfe = [(lemkey(l), agdt(p)) for l, p in le]
-        al, gl = lemkey(r['a_lem']), lemkey(r['g_lem'])
+        al, gl = lemkey(r['a_lem']), lemkey(r['g_lem']) if r['g_lem'] else ''
         def inn(lem, f, cands): return any((l == lem or l.rstrip('0123456789') == lem) and same_morph(f, x) for l, x in cands)
-        r.update(morpheus=' ; '.join(sorted({f'{l}: {s}' for l, s in ma}))[:300], lemming=' ; '.join(sorted({f'{l} {p}' for l, p in le}))[:300],
+        r.update(morpheus=' ; '.join(sorted({f'{l}: {s}' for l, s in ma})), lemming=' ; '.join(sorted({f'{l} {p}' for l, p in le})),
                  lem_a_g=int(al == gl), pos_a_g=int((A['pos'] or 'x') == (G['pos'] or 'x') or {A['pos'], G['pos']} <= {'p', 'a', 'm'}),
                  morph_a_g=int(same_morph(A, G) and same_morph(G, A)),
                  a_in_morpheus=int(inn(al, A, mfe)) if ma else '', a_in_lemming=int(inn(al, A, lfe)) if le else '',
                  g_in_morpheus=int(inn(gl, G, mfe)) if ma else '', g_in_lemming=int(inn(gl, G, lfe)) if le else '',
                  n_morpheus=len(ma), n_lemming=len(le))
+        if r['no_glaux']: r.update(lem_a_g='', pos_a_g='', morph_a_g='', g_in_morpheus='', g_in_lemming='')   # no GLAUx analysis: marked, not compared
         fh.write('\t'.join(str(r.get(c, '')) for c in cols) + '\n')
 c = collections.Counter()
 for r in samp:
-    c[(r['set'], 'lemma≠')] += 1 - r['lem_a_g']; c[(r['set'], 'pos≠')] += 1 - r['pos_a_g']; c[(r['set'], 'morph≠')] += 1 - r['morph_a_g']
+    c[(r['set'], 'tokens')] += 1; c[(r['set'], 'no GLAUx analysis')] += r['no_glaux']
+    if not r['no_glaux']: c[(r['set'], 'lemma≠')] += 1 - r['lem_a_g']; c[(r['set'], 'pos≠')] += 1 - r['pos_a_g']; c[(r['set'], 'morph≠')] += 1 - r['morph_a_g']
     c[(r['set'], 'A∉Morpheus')] += r['a_in_morpheus'] == 0; c[(r['set'], 'A∉Lemming')] += r['a_in_lemming'] == 0
     c[(r['set'], 'unknown Morpheus')] += r['n_morpheus'] == 0; c[(r['set'], 'unknown Lemming')] += r['n_lemming'] == 0
 for k in sorted(c): print(k, c[k])
