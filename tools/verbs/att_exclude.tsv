@@ -1,0 +1,12 @@
+# Corpus forms GLAUx assigns to the wrong verb: not used for the lemma's table (they belong to the verb named).
+# lemma	regex on the unaccented form	belongs to	source
+φράζω	^(πε)?φρα(χθ|γμ|κτ|ξ)	φράσσω	LSJ s.v. φράσσω; φράζω has dental stem (ἐφράσθην, πέφρασμαι)
+ἐκλέγω	^εξ(ει|ε)π	ἐξεῖπον (λέγω say)	LSJ s.v. ἐξεῖπον
+προλέγω	^προ(ῃ|ηι|η)ρ	προαιρέομαι	LSJ s.v. προαιρέω
+οἰνοχοεύω	^(ῳ|ω|οι)νοχο(ε|ο|η|ω|ει|ου)(?!υ)	οἰνοχοέω	LSJ: οἰνοχοεύω keeps -ευ- (ᾠνοχόευον)
+καίνω	^εχαν	χάσκω	LSJ s.v. καίνω: aor. ἔκανον
+ἐπιτίθημι	^επιθωμεν$	ἐπιτίθημι aorist (tagged present)	Smyth 416: aor. subj. ἐπιθῶμεν; present ἐπιτιθῶμεν
+μετατίθημι	^μεταθωνται$	accent error of the source (μεταθῶνται)	Smyth 416
+ψευδομαρτυρέω	ιοις$	typo of the source (ψευδομαρτυροίης)	contract optative -οίης
+καίνω	^ε?χαν	κανῶ, ἔκανον (the Weisman entry prints χ for κ)	LSJ s.v. καίνω: fut. κανῶ, aor. ἔκανον
+τυραννεύω	^ε?τυρανν(?!ευ)	τυραννέω	LSJ: τυραννεύω and τυραννέω are two verbs

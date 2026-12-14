@@ -3,7 +3,19 @@ import sys; sys.path.insert(0, __import__('os').path.dirname(__import__('os').pa
 from gen import strip, plain, nfc
 GR = r'[Ͱ-Ͽἀ-῿̀-ͯ]'
 DIAL = {'эп.', 'ион.', 'поэт.', 'позд.', 'дор.', 'эол.', 'нов.', 'редко', 'лак.', 'гом.', 'тр.', 'неопр.', 'учащ.', 'прич.', 'д.', 'сосл.', 'жел.', 'пов.', 'неп.', 'инф.'}
+def no_breath_vowel(part):
+    d = U.normalize('NFD', part)
+    return d[:1] and plain(d[0]) in 'αεηιουω' and not any(c in d[:3] for c in ('\u0313', '\u0314'))
 def expand(lem, part, tag):
+    if not part.startswith('-') and no_breath_vowel(part):
+        # Weisman writes endings without a hyphen: "κοιμίζω, б. ίσω, атт. ιῶ" = κοιμίσω, κοιμιῶ
+        if tag[3] != 'f': return None
+        L = strip(lem); st = L[:-4] if L.endswith('ομαι') else L[:-1]
+        if plain(st)[-1:] in 'αεο' and plain(L).endswith(('αω', 'εω', 'οω', 'αομαι', 'εομαι', 'οομαι')):
+            return nfc(st[:-1] + part)   # contract verb: the ending replaces the stem vowel (πηδάω, ήσομαι)
+        v = plain(part)[0]; k = plain(st).rfind(v)
+        if k <= 0: return None
+        return nfc(st[:k] + part)
     if not part.startswith('-'):
         return part
     if tag[3] != 'f': return None
@@ -28,14 +40,15 @@ def seeds(lem, entry):
     head = entry[:320]
     # stop at the first numbered sense or the first long Russian word run after forms
     toks = re.findall(r'\(|\)|[^\s,;()]+', head)
-    out = []; label = []; skip = False; depth = 0; i = 0
+    out = []; label = []; skip = False; depth = 0; i = 0; attic = False; last_lab = ''
     while i < len(toks):
         t = toks[i]
         if t == '(': depth += 1; i += 1; continue
         if t == ')': depth = max(0, depth - 1); i += 1; continue
         if re.fullmatch(GR + '+', t.lstrip('-')) and t.lstrip('-'):
-            if label and depth == 0 and not skip:
-                lab = ' '.join(label)
+            if (label or attic and last_lab) and depth == 0 and not skip:
+                lab = ' '.join(label) if label else last_lab
+                last_lab = lab
                 tag = None
                 f = t
                 pf = plain(f)
@@ -49,12 +62,15 @@ def seeds(lem, entry):
                     else: tag = 'v1saia---'
                 if tag:
                     g = expand(lem, f, tag)
-                    if g and len(plain(g)) > 2: out.append((tag, g))
+                    if g and len(plain(g)) > 2:
+                        if attic: out.insert(0, (tag, g)); out.insert(0, (tag, g))   # Attic form preferred (counts twice)
+                        else: out.append((tag, g))
+                    attic = False
             label = []; skip = False
             i += 1; continue
         if t in DIAL: skip = True; label = []; i += 1; continue
         if re.fullmatch(r'[а-яё]{1,4}\.|αρ\.|\d\.?|[а-яё]{1,3}', t):
-            if t in ('атт.',): i += 1; continue
+            if t in ('атт.',): attic = True; i += 1; continue
             label.append(t); i += 1; continue
         if re.search('[а-яё]{5,}', t): break   # meaning starts
         i += 1

@@ -265,14 +265,104 @@ def pers(w, lem):
     try: return nfc(persistent(w, lem, default_short=True))
     except Exception: return None
 
+import os as _os
+ATT_EXCLUDE = [l.rstrip('\n').split('\t') for l in open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'att_exclude.tsv'), encoding='utf8')
+               if l.strip() and not l.startswith('#')]
+SPECIAL_AUG = [('ἐνοχλ', 'ἠνωχλ'), ('ἀμφισβητ', 'ἠμφεσβητ')]   # Smyth 451 double augment
+# ---- preverbs (Smyth 450-452: the augment stands after the last preposition of a compound) ----
+PV_VOWFINAL = {'ἀμφι', 'ἀνα', 'ἀντι', 'ἀπο', 'δια', 'ἐπι', 'κατα', 'μετα', 'παρα', 'ὑπο'}      # elide before a vowel
+PV_KEEPV = {'περι', 'προ'}                                                               # never elide
+PV_ELIDED = {'ἀμφ', 'ἀν', 'ἀντ', 'ἀπ', 'δι', 'ἐπ', 'κατ', 'μετ', 'παρ', 'ὑπ'}              # before a vowel (smooth)
+PV_ASP = {'ἀνθ': 'ἀντ', 'ἀφ': 'ἀπ', 'ἐφ': 'ἐπ', 'καθ': 'κατ', 'μεθ': 'μετ', 'ὑφ': 'ὑπ'}       # before a rough vowel
+PV_CONS = {'εἰσ': '', 'ἐκ': 'cons', 'ἐξ': 'vow', 'ἐν': '', 'ἐμ': 'πβφψμ', 'ἐγ': 'κγχξ', 'ἐλ': 'λ', 'προσ': '', 'ὑπερ': '',
+           'συν': '', 'συμ': 'πβφψμ', 'συγ': 'κγχξ', 'συλ': 'λ', 'συρ': 'ρ', 'συσ': 'σ', 'συ': 'σζ', 'ξυν': '', 'ξυμ': 'πβφψμ', 'ξυγ': 'κγχξ'}
+PV_ALL = sorted(set(PV_VOWFINAL) | PV_KEEPV | PV_ELIDED | set(PV_ASP) | set(PV_CONS), key=lambda x: -len(x))
+INIT2 = set('βλ βρ γλ γν γρ δρ θλ θν θρ κλ κν κρ κτ μν πλ πν πρ πτ σβ σθ σκ σμ σπ στ σφ σχ τλ τμ τρ φθ φλ φρ χλ χρ χθ'.split())
+PV_EXCEPT = {'καθαιρω', 'καθευδω', 'καθημαι', 'καθιζω', 'αμφιεννυμι', 'αμφισβητεω', 'ενοχλεω', 'αντιβολεω', 'αναγκαζω',
+             'απαταω', 'αποραω', 'επιστευω', 'διαιταω', 'επισταμαι', 'εγγυαω', 'εγκωμιαζω', 'εμπεδοω', 'ενδοιαζω', 'απορεω',
+             'επειγω', 'επομαι', 'ελπιζω'}
+
+def _pv_ok(pv, rest):
+    """may the preverb pv stand before the (unaccented) rest of the word?"""
+    if not rest or len(plain(rest)) < 3: return False
+    r = plain(rest); r0 = r[0]; vow = r0 in VOW
+    if pv in PV_VOWFINAL: return not vow
+    if pv in PV_KEEPV: return True
+    if pv in PV_ELIDED or pv in PV_ASP: return vow
+    need = PV_CONS[pv]
+    if need == 'cons': return not vow
+    if need == 'vow': return vow
+    if need: return r0 in need
+    return True
+
+def _simplex_known(rest, verbset):
+    b = drop_breath(bare(rest))
+    alts = {b, b.replace('ρρ', 'ρ', 1) if b.startswith('ρρ') else b}
+    for x in list(alts):
+        if x.endswith('ομαι'): alts.add(x[:-4] + 'ω')
+        if x.endswith('ω'): alts.add(x[:-1] + 'ομαι')
+    vs = {drop_breath(v) for v in verbset} if not hasattr(_simplex_known, 'vs') or _simplex_known.src is not verbset else _simplex_known.vs
+    _simplex_known.vs, _simplex_known.src = vs, verbset
+    return bool(alts & vs)
+
+def _starts_well(rest):
+    r = plain(rest)
+    return r[0] in VOW or r[0] in 'ρζξψ' or r[:2] in INIT2 or (len(r) > 1 and r[1] in VOW)
+
+def split_preverbs(L, verbset):
+    """the chain of preverbs of a compound verb, e.g. συγκαταλαμβάνω → ['συγ', 'κατα'], or []"""
+    b = strip(L)
+    if drop_breath(bare(b)) in PV_EXCEPT: return []
+    best = None
+    def rec_(w, chain):
+        nonlocal best
+        for pv in PV_ALL:
+            if (w.startswith(pv) or chain and drop_breath(w).startswith(drop_breath(pv))) and _pv_ok(pv, w[len(pv):]):
+                rest = w[len(pv):]
+                if _simplex_known(rest, verbset):
+                    cand = (2, len(chain) + 1, chain + [pv])
+                    if best is None or cand[:2] > best[:2]: best = cand
+                if _simplex_known(rest, verbset): rec_(rest, chain + [pv])   # a double compound only through a known compound
+                if not chain and best is None and (pv not in PV_ELIDED and pv not in PV_ASP) and _starts_well(rest) and len(plain(rest)) >= 4:
+                    cand = (1, 1, [pv])
+                    if best is None: best = cand
+    rec_(b, [])
+    return best[2] if best else []
+
+def pv_join_aug(chain, rest):
+    """the augmented form of a compound: preverbs + augment on the simplex (Smyth 450)"""
+    head, last = [x[1] for x in chain[:-1]], chain[-1][0]
+    base = PV_ASP.get(last, last)
+    r0 = plain(rest)[0]
+    if r0 in VOW:
+        a = simple_augment(rest)
+        if a is None: return None
+        lp = last if last in PV_ASP or last in PV_ELIDED else ({'ἐξ': 'ἐξ'}.get(last) or (last[:-1] if last in PV_VOWFINAL else last))
+        if last == 'προ': return None
+        if head: lp = drop_breath(lp)
+        return nfc(''.join(head) + lp + drop_breath(a))
+    if last == 'προ': return None
+    lp = {'ἐκ': 'ἐξ', 'ἐμ': 'ἐν', 'ἐγ': 'ἐν', 'ἐλ': 'ἐν', 'συμ': 'συν', 'συγ': 'συν', 'συλ': 'συν', 'συρ': 'συν', 'συσ': 'συν', 'συ': 'συν',
+          'ξυμ': 'ξυν', 'ξυγ': 'ξυν'}.get(base, base)
+    if lp in PV_VOWFINAL: lp = lp[:-1]
+    if head: lp = drop_breath(lp)
+    r = rest if not plain(rest).startswith('ρ') or plain(rest).startswith('ρρ') else 'ρ' + rest
+    return nfc(''.join(head) + lp + 'ε' + r)
+
 class Verb:
     def __init__(self, lemma, att, verbset, seeds=None):
         self.lemma = lemma
         self.L = strip(lemma).replace('²', '').replace('¹', '')
+        if 'πραυν' in plain(self.L): self.L = nfc(nfd(self.L).replace('πραυ', 'πραυ' + DIA))   # πραΰνω: diaeresis lost in the lemma
         self.att = collections.defaultdict(collections.Counter)  # tag -> forms
         self.allforms = []
+        erx = strip(lemma).endswith('ερχομαι') or strip(lemma) == 'ἔρχομαι'
+        excl = [re.compile(x[1]) for x in ATT_EXCLUDE if x[0] == lemma]
         for k, c in att.items():
             tag, f = k.split('|', 1)
+            if erx and not re.search(r'ερχ|ελθ|ηλθ|ηλυθ|ελευσ|ηρχ|ῆλθ|ἐλθ|ἐρχ|ἦλθ|ἠρχ', plain(f)): continue
+            if any(r.search(plain(f)) for r in excl): continue
+            if strip(lemma).startswith('συ') and plain(f).startswith('ξυ'): f = 'σ' + f[1:]   # Thucydidean ξυν-: the table is in Attic συν-
             if '’' in f or "'" in f or 'ʼ' in f: continue
             f = g2a(f)
             if nacc(f) != 1: continue
@@ -282,6 +372,7 @@ class Verb:
         for t, c in self.att.items(): self.learn[t].update(c)
         for t, f in (seeds or []):
             f = g2a(f)
+            if any(r.search(plain(f)) for r in excl): continue
             self.learn[t][f] += 1; self.allforms.append(f)
         self.verbset = verbset
         self.prev = self.detect_prev()
@@ -290,6 +381,12 @@ class Verb:
         self.longs = set()
 
     def detect_prev(self):
+        ch = split_preverbs(self.L, self.verbset)
+        n = sum(len(x) for x in ch)
+        self.chain = [(c, self.L[sum(len(x) for x in ch[:i]):sum(len(x) for x in ch[:i + 1])]) for i, c in enumerate(ch)]
+        return self.L[:n] if ch else None
+
+    def detect_prev_old(self):
         b = self.L
         for p, q in PREV:
             if b.startswith(p) and len(b) > len(p) + 2:
@@ -381,9 +478,14 @@ class Verb:
     def aug(self, st):
         if st is None: return None
         s = strip(st)
+        for a, b in SPECIAL_AUG:
+            if s.startswith(a): return b + s[len(a):]
         for a, b in self.maps:
             if s.startswith(a) and (a or True):
                 return b + s[len(a):]
+        ch = getattr(self, 'chain', None)
+        if ch and s.startswith(self.prev):
+            return pv_join_aug(ch, s[len(self.prev):])
         return augment(s, bool(self.prev))
     def unaug(self, st):
         if st is None: return None
@@ -392,7 +494,7 @@ class Verb:
             if b and s.startswith(b):
                 return a + s[len(b):]
         # rule inverse for simplex consonant stems
-        if not self.prev and s.startswith('ἐ') and len(s) > 2 and bare(s)[1] not in VOW:
+        if not self.prev and s.startswith('ἐ') and len(s) > 2 and bare(s)[1] not in VOW and not (strip(self.L).startswith('ἐ') and plain(self.L)[1:2] == plain(s)[1:2]):
             r = s[1:]
             return r
         return None
@@ -401,9 +503,16 @@ class Verb:
     def consprefix(self):
         p = self.prev
         if not p: return None
+        ch = getattr(self, 'chain', None)
+        if ch and len(ch) > 1:
+            last = ch[-1][0]; base = PV_ASP.get(last, last)
+            lp = {'ἐκ': 'ἐξ', 'ἐμ': 'ἐν', 'ἐγ': 'ἐν', 'ἐλ': 'ἐν'}.get(base, 'συν' if base.startswith('συ') else base)
+            lp = drop_breath(lp)
+            return ''.join(x[1] for x in ch[:-1]) + (lp[:-1] if lp in {drop_breath(v) for v in PV_VOWFINAL} else lp)
         if p in ('ἐκ', 'ἐξ'): return 'ἐξ'
         if p in ('ἐν', 'ἐμ', 'ἐγ'): return 'ἐν'
         if p.startswith('συ'): return 'συν'
+        if p.startswith('ξυ'): return 'ξυν'
         if p in ('προ', 'περι'): return p
         if p in FULLV: return p[:-1]
         return p
@@ -439,7 +548,7 @@ class Verb:
             if bare(cv) not in 'αεο': cv = None
         rest = strip(stem)
         if self.prev and rest.startswith(self.prev): rest = rest[len(self.prev):]
-        mono = cv == 'ε' and plain(rest) in ('πλ', 'πν', 'θ', 'ρ', 'ρρ', 'δ', 'χ', 'ν')
+        mono = cv == 'ε' and plain(rest) in ('πλ', 'πν', 'θ', 'ρ', 'ρρ', 'δ', 'χ', 'ν', 'ζ')
         ETA_CONTRACT[0] = drop_breath(bare(L)) in ETA_VERBS or any(drop_breath(bare(L)).endswith(x) for x in ('χραομαι',))
         # Attic spelling of the present stem from the corpus (ττ for σσ, ᾄδω, αἴρω …)
         pres = self.forms('p', 'isomnp', 'am')
@@ -556,7 +665,7 @@ class Verb:
     # ---- aorist ----
     IRREG = {'βαίνω', 'γιγνώσκω', 'φύω', 'δύω', 'ἁλίσκομαι', 'βιόω', 'διδράσκω', 'ἵστημι', 'δίδωμι', 'τίθημι', 'ἵημι', 'εἶμι', 'εἰμί', 'οἶδα', 'φημί',
              'ἔχω', 'εἶπον', 'ἐρῶ', 'ὁράω', 'ἔρχομαι', 'φέρω', 'αἱρέω', 'ἐσθίω', 'τρέχω', 'πίνω', 'σκέλλω', 'πέτομαι', 'κάμνω', 'πάσχω', 'πίπτω',
-             'γηράσκω', 'σβέννυμι', 'φθάνω', 'πλέω', 'πνέω', 'θέω', 'ῥέω', 'χέω', 'καίω', 'κλαίω', 'λέγω', 'ἀγορεύω', 'ὄλλυμι', 'ἀπόλλυμι'}
+             'γηράσκω', 'σβέννυμι', 'τλάω', 'φθάνω', 'πλέω', 'πνέω', 'θέω', 'ῥέω', 'χέω', 'καίω', 'κλαίω', 'λέγω', 'ἀγορεύω', 'ὄλλυμι', 'ἀπόλλυμι'}
     def is_irreg_aor(self):
         L = self.L
         if L.endswith('μι') or L.endswith('μαι') and not L.endswith('ομαι'): return True
@@ -771,6 +880,8 @@ class Verb:
         s = strip(st)
         cp = self.consprefix()
         p = self.prev
+        if cp and s.startswith(cp) and len(s) > len(cp) and plain(s[len(cp):])[0] in VOW and plain(self.L[len(cp):])[:1] not in VOW:
+            return s   # the perfect stem already has a vowel after the preverb (συν-εσκεύασμαι): no second augment
         if p and s.startswith(p) and len(s) > len(p) and plain(s[len(p):])[0] not in VOW:
             if p in ('περι',): return 'περιε' + s[len(p):]
             if p == 'προ': return None
@@ -786,4 +897,10 @@ class Verb:
             try: fn()
             except Exception as ex:
                 self.out.setdefault('_err', []).append(f'{fn.__name__}: {ex!r}')
+        if 'πραυ' in plain(self.L):   # πραΰνω: υ is a separate vowel in every form
+            for k, v in list(self.out.items()):
+                if isinstance(v, str): self.out[k] = nfc(re.sub('(πρα[̄]?υ)(' + ACU + '|' + CIR + ')?(?!' + DIA + ')', lambda m: m.group(1) + DIA + (m.group(2) or ''), nfd(v)))
+        if strip(self.lemma).endswith('ερχομαι'):
+            # Attic: ἔρχομαι only in the indicative (and ptc/inf); the other moods come from εἶμι (Smyth 774)
+            for k in [k for k in self.out if k[:3] in ('psm', 'pom', 'pmm')]: del self.out[k]
         return self.out
