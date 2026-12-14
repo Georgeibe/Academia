@@ -99,6 +99,11 @@ for rel in files:
     for key in ('S', 'Q'):   # provenance and review status (tools/provenance.py)
         if key in d and len(d[key]) != len(W):
             fail(f"{tid}: {key} has {len(d[key])} entries for {len(W)} words: rerun tools/provenance.py {tid}")
+    if 'Q' in d and ('AF' not in d or len(d.get('PG', [])) != len(P)):   # other analyses (tools/alt_forms.py, after provenance.py)
+        fail(f'{tid}: other analyses missing or stale: rerun tools/alt_forms.py')
+    if 'Q' in d and set(d['Q']) - set('mihad'): fail(f"{tid}: unknown review status {set(d['Q']) - set('mihad')}")
+    for k, rows in d.get('AF', {}).items():
+        if any(not (0 <= r[3] < len(d['AP'])) for r in rows): fail(f'{tid}: AF {k}: bad AP index'); break
     if 'R' in d and len(d['R']) != len(W):   # sentence members (tools/roles.py) must be rebuilt after any change of the token list
         fail(f"{tid}: sentence-member codes R has {len(d['R'])} entries for {len(W)} words: rerun tools/roles.py {tid}")
     for it in d.get('I', []):

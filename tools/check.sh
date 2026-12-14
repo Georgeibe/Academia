@@ -5,6 +5,8 @@ cd "$(dirname "$0")/.." || exit 1
 rc=0
 echo "== data structure";   python3 tools/test_data.py     || rc=1
 echo "== word cards";       python3 tools/test_corpus.py   || rc=1
+echo "== verb tables";      python3 tools/verbs/test_gen.py | tail -1 && python3 tools/verbs/apply_hand.py --check || rc=1
+python3 tools/eval/verbs_vs_lemming.py /tmp/verbs_vs_lemming.tsv 2>&1 | tail -1; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
 echo "== participles";      python3 tools/test_ptc.py | tail -4; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
 echo "== syntax handouts";  python3 tools/test_handouts.py | tail -3; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
 if [ "$1" != "--no-browser" ]; then

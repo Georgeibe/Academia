@@ -1,0 +1,33 @@
+"""Apply tools/verbs/hand_groups.tsv to data/verbs (run after build_all.py / merge.py; --check only verifies).
+A hand form found in the site's texts is written without '*', any other with '*' (generated = not attested)."""
+import os, sys, json, glob, unicodedata as U
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+def h(s):
+    x = 5381
+    for c in s: x = (x * 33 + ord(c)) & 0xffffffff
+    return x % 64
+nfc = lambda s: U.normalize('NFC', s)
+ATT = set()
+for f in glob.glob(os.path.join(ROOT, 'data', '*.json')):
+    try: d = json.load(open(f, encoding='utf8'))
+    except Exception: continue
+    if isinstance(d, dict) and 'W' in d: ATT.update(nfc(U.normalize('NFD', w[0]).replace('̀', '́')) for w in d['W'])
+def star(cells):
+    def one(v): return v if not v or v in ATT else '*' + v
+    return '|'.join(','.join('/'.join(one(v) for v in c.split('/')) for c in cell.split(',')) for cell in cells.split('|'))
+rows = [l.rstrip('\n').split('\t') for l in open(os.path.join(ROOT, 'tools/verbs/hand_groups.tsv'), encoding='utf8') if l.strip() and not l.startswith('#')]
+files = {}; bad = 0
+for lem, g, cells, *_ in rows:
+    lem = nfc(lem); p = os.path.join(ROOT, 'data/verbs/%d.json' % h(lem))
+    if p not in files: files[p] = json.load(open(p, encoding='utf8'))
+    V = files[p].get(lem)
+    if V is None: print('no table for', lem); bad += 1; continue
+    want = None if cells == '-' else star(nfc(cells))
+    if V.get(g) != want:
+        if '--check' in sys.argv: print('hand group not applied:', lem, g); bad += 1
+        elif want is None: V.pop(g, None)
+        else: V[g] = want
+if '--check' not in sys.argv:
+    for p, d in files.items(): json.dump(d, open(p, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+print(len(rows), 'hand groups', 'checked' if '--check' in sys.argv else 'applied', '; problems:', bad)
+sys.exit(1 if bad else 0)

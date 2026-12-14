@@ -1,0 +1,15 @@
+# Review procedures actually carried out (tools/provenance.py gives their tokens review status i).
+# text|scope (all = every word card of the text)|procedure (ai = read by an AI reviewer against the Greek, fixes recorded)|date|evidence
+# Single tokens corrected one by one are in tools/token_fixes.tsv and need no line here. Do not add a text that was only
+# changed by site-wide rules or sampled: such cards stay 'automatic, not further checked'.
+euthyphro|all|ai|2026-12-14|commit fb5895a: every word card checked, fixes in tools/token_fixes.tsv
+crito|all|ai|2026-12-14|commit fb5895a: every word card checked, fixes in tools/token_fixes.tsv
+phaedo|all|ai|2026-12-14|commit fb5895a: every word card checked, fixes in tools/token_fixes.tsv
+alcibiades|all|ai|2026-12-14|commit aba942f: every word card checked (370 fixes)
+hippiasmajor|all|ai|2026-12-14|commit aba942f: every word card checked (370 fixes, with Alcibiades I)
+rouse|all|ai|2026-12-13|commit 99756fb: full close reading (~1850 card fixes)
+cherny-1|all|ai|2026-12-13|commit cfbf9ed: full close reading of the study texts (348 card fixes)
+cherny-2|all|ai|2026-12-13|commit cfbf9ed: full close reading of the study texts
+cherny-3|all|ai|2026-12-13|commit cfbf9ed: full close reading of the study texts
+kuehner|all|ai|2026-12-13|commit cfbf9ed: full close reading of the study texts
+white|all|ai|2026-12-13|commit cfbf9ed: full close reading of the study texts

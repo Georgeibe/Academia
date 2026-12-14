@@ -399,4 +399,6 @@ table.psum th{font:600 12px system-ui,sans-serif;text-align:left}
 #text.nocol .vb,#text.nocol [class*=" r-"],#text.nocol .cxm{color:inherit!important;text-decoration:none!important;background:none!important;outline:none!important;border-color:transparent!important}
 #card .ps{order:-1;font-weight:600;margin:2px 0 4px}
 #card .prov,#card .alts{font-size:13px;opacity:.85;margin:2px 0}
-#card .alts .altm{opacity:.85}
+#card .alts summary{cursor:pointer}
+#card .alts .actx{font-style:italic}
+#card .alts details>div{margin:3px 0 0 12px}

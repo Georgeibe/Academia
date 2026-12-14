@@ -8,6 +8,10 @@ Starts a local server on a free port and, on a phone-size and a desktop-size pag
   - syntax mode marks constructions and a construction card opens;
   - deep links scroll to the section;
   - the handout list opens, search filters it, every handout shows 20 examples with cards and diagrams;
+  - reading options and the word card (fresh browser profile): default text size 90% on the first visit, a chosen
+    size kept after reload, folding the controls, colours off, meaning language independent of the translation,
+    other analyses (αὐτόν Anab. 1.2.20: reading in context and the breathing variant αὑτόν; ἔλεγον 1st sg./3rd pl.),
+    source and review status line, and no stale paradigm after a fast switch between cards;
   - no JavaScript errors.
 Exit code 1 on any failure; 2 if Playwright or a browser is missing (then the test is skipped by check.sh).
 """
@@ -118,6 +122,95 @@ async def run(b, vw, name):
         fails.append(f'{name} JS error: {e[:200]}')
     await pg.close()
 
+JS_TOKEN = """([sec, form]) => { const D0 = window.__D || null; const el = [...document.querySelectorAll('#text .w')]
+  .find(x => x.textContent.normalize('NFC') === form && x.closest('[data-s]') && x.closest('[data-s]').dataset.s === sec); return el ? +el.dataset.i : 0 }"""
+async def click_word(pg, form, nth=0):
+    i = await pg.evaluate("""([f, n]) => { const els = [...document.querySelectorAll('#text .w')].filter(x => x.textContent.normalize('NFC') === f);
+      const e = els[n]; if (!e) return 0; e.scrollIntoView({block: 'center'}); e.click(); return +e.dataset.i }""", [form, nth])
+    await pg.wait_for_timeout(700); return i
+
+async def features(b, vw, name):
+    ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]})   # empty localStorage: a first visit
+    pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    F = lambda m: fails.append(f'{name} {m}')
+    await pg.goto(BASE + '#anabasis-1'); await pg.wait_for_selector('#text .w')
+    fs = await pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--fs').trim()")
+    if fs != '0.9': F(f'first visit: text size {fs!r}, expected 0.9')
+    await pg.locator('#gear').click(); await pg.locator('#fsup').click(); await pg.locator('#fsup').click()
+    await pg.reload(); await pg.wait_for_selector('#text .w')
+    fs = await pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--fs').trim()")
+    if fs != '1.1': F(f'chosen text size not kept after reload: {fs!r}')
+    # folding the controls
+    await pg.locator('#fold').click(); await pg.wait_for_timeout(200)
+    if not await pg.evaluate("document.querySelector('.bar').classList.contains('folded') && getComputedStyle(document.querySelector('.bar .ctrl') || document.querySelector('.bar .pages')).display === 'none'"):
+        F('fold: controls still shown')
+    await pg.reload(); await pg.wait_for_selector('#text .w')
+    if not await pg.evaluate("document.querySelector('.bar').classList.contains('folded')"): F('fold not kept after reload')
+    await pg.locator('#fold').click(); await pg.wait_for_timeout(200)
+    if await pg.evaluate("document.querySelector('.bar').classList.contains('folded')"): F('unfold failed')
+    # colours off
+    vb = "getComputedStyle(document.querySelector('#text .vb:not(.off)')).color"
+    plainc = "getComputedStyle(document.querySelector('#text .w:not(.vb)')).color"
+    if await pg.evaluate(vb) == await pg.evaluate(plainc): F('verbs not coloured by default')
+    await pg.locator('#gear').click(); await pg.locator('#mcol').uncheck(); await pg.wait_for_timeout(200)
+    if await pg.evaluate(vb) != await pg.evaluate(plainc): F('colours off: verbs still coloured')
+    await pg.locator('#mcol').check(); await pg.wait_for_timeout(200)
+    if await pg.evaluate(vb) == await pg.evaluate(plainc): F('colours on again: verbs not coloured')
+    # meaning language, independent of the translation (no translation chosen)
+    for lg, rx in (('ka', '[\u10D0-\u10FF]'), ('ru', '[\u0400-\u04FF]'), ('en', '^[^\u0400-\u04FF\u10D0-\u10FF]*$')):
+        if await pg.evaluate("document.getElementById('marks').hidden"): await pg.locator('#gear').click()
+        await pg.select_option('#mgll', lg); await pg.keyboard.press('Escape'); await click_word(pg, 'Κῦρον')
+        gl = await pg.locator('#gl').inner_text()
+        if not re.search(rx, gl): F(f'meaning language {lg}: card shows {gl!r}')
+        await pg.keyboard.press('Escape')
+    if await pg.evaluate("document.getElementById('marks').hidden"): await pg.locator('#gear').click()
+    await pg.select_option('#mgll', 'auto'); await pg.keyboard.press('Escape')
+    # αὐτόν, Anab. 1.2.20 (B. Crowell's example): source line, folded other analyses
+    await pg.goto(BASE + '#anabasis-1-2'); await pg.wait_for_selector('#text .w')
+    n = await pg.evaluate("""() => { const e = document.querySelector('#text .w[data-i="1541"]'); if (!e) return ''; e.scrollIntoView({block:'center'}); e.click(); return e.textContent }""")
+    await pg.wait_for_timeout(700)
+    if n != 'αὐτόν': F(f'Anab. 1.2.20: token 1541 is {n!r}')
+    else:
+        if not await pg.locator('#alts details').count(): F('αὐτόν 1.2.20: no other analyses')
+        elif await pg.evaluate("document.querySelector('#alts details').open"): F('αὐτόν: other analyses not folded by default')
+        else:
+            await pg.locator('#alts summary').click()
+            if not await pg.locator('#alts [data-k=ctx]').count(): F('αὐτόν 1.2.20: reading in context missing')
+            br = await pg.locator('#alts [data-k=br]').inner_text() if await pg.locator('#alts [data-k=br]').count() else ''
+            if 'ἑαυτ' not in br: F(f'αὐτόν: breathing variant αὑτόν (ἑαυτοῦ) missing: {br!r}')
+            if await pg.locator('#alts [data-k=par]').count(): F('αὐτόν: false same-paradigm alternative')
+            await pg.locator('#alts summary').click()
+        prov = await pg.locator('#prov').inner_text()
+        if 'Gorman' not in prov or 'ambiguous' not in prov: F(f'αὐτόν: source line {prov!r}')
+    # an ambiguous finite verb: ἔλεγον (1st sg. / 3rd pl.)
+    for r in ('#anabasis-1', '#anabasis-2', '#anabasis-3', '#cyropaedia-1'):
+        await pg.goto(BASE + r); await pg.wait_for_selector('#text .w')
+        if await click_word(pg, 'ἔλεγον'): break
+    else: F('ἔλεγον not found')
+    txt = await pg.locator('#alts [data-k=par]').text_content() if await pg.locator('#alts [data-k=par]').count() else ''
+    if not re.search('1st person singular|3rd person plural', txt): F(f'ἔλεγον: other person not offered: {txt!r}')
+    await pg.keyboard.press('Escape')
+    # status of a text checked as a whole (recorded review) and of an unchecked automatic card
+    await pg.goto(BASE + '#phaedo'); await pg.wait_for_selector('#text .w'); await pg.locator('#text .w').nth(3).click(); await pg.wait_for_timeout(500)
+    if 'recorded review' not in await pg.locator('#prov').inner_text() and 'hand annotation' not in await pg.locator('#prov').inner_text(): F('Phaedo: review status not shown')
+    await pg.keyboard.press('Escape')
+    await pg.goto(BASE + '#rouse'); await pg.wait_for_selector('#text .w'); await pg.locator('#text .w').nth(3).click(); await pg.wait_for_timeout(500)
+    if 'no treebank' not in await pg.locator('#prov').inner_text(): F('Rouse: own tagging not named')
+    await pg.keyboard.press('Escape')
+    # fast switch: a noun card whose table is still loading, then a verb card — the noun table must not appear
+    async def slow(route): await asyncio.sleep(1.5); await route.continue_()
+    await ctx.route('**/data/nouns.json*', slow); await ctx.route('**/data/adjs.json*', slow)
+    pg2 = await ctx.new_page(); pg2.on('pageerror', lambda e: errs.append(str(e)))
+    await pg2.goto(BASE + '#anabasis-1'); await pg2.wait_for_selector('#text .w')
+    await click_word(pg2, 'παῖδες'); await click_word(pg2, 'γίγνονται'); await pg2.wait_for_timeout(2500)
+    if await pg2.evaluate("document.getElementById('lem').textContent") != 'γίγνομαι': F('fast switch: wrong card')
+    elif await pg2.evaluate("document.getElementById('par').hidden"): F('fast switch: verb table button missing')
+    else:
+        await pg2.locator('#par').click(); await pg2.wait_for_timeout(600)
+        if not await pg2.locator('#pd .cjt').count(): F('fast switch: the earlier noun table replaced the verb table')
+    for e in errs: F(f'JS error: {e[:200]}')
+    await ctx.close()
+
 async def main():
     async with async_playwright() as p:
         try:
@@ -126,7 +219,8 @@ async def main():
             print('SKIP: no browser:', str(e).splitlines()[0]); sys.exit(2)
         for vw, name in (((430, 900), 'phone'), ((1280, 900), 'desktop')):
             try:
-                await run(b, vw, name)
+                if not os.environ.get('ONLY_FEATURES'): await run(b, vw, name)
+                await features(b, vw, name)
             except Exception as e:
                 fails.append(f'{name}: stopped: {str(e).splitlines()[0]}')
         await b.close()
