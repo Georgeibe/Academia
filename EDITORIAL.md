@@ -137,3 +137,10 @@ is published only after these warnings are cleared.
   λέλειμμαι, -ψαι, -πται; velar πέπραγμαι, -ξαι, -κται; dental and σ-stems πέπεισμαι, -σαι, -σται; liquid ἤγγελμαι, -σαι,
   -ται; 3rd plural periphrastic (-μένοι εἰσί / ἦσαν). A -ζω verb with only the infinitive attested is dental if its
   aorist or future has σ. The accent does not go back past the reduplication of a compound (ἀφῖγμαι).
+
+## 11. Noun or adjective (December 2026)
+- A substantivized adjective keeps the part of speech of its dictionary entry: οἱ φίλοι, οἱ πολέμιοι, οἱ βάρβαροι, ethnics in -ιος/-αῖος (Ὑρκάνιοι, Χαλδαῖοι), ἐκ τοῦ ἀντίου are "adjective".
+- A noun in apposition or used predicatively stays a noun: πελτασταὶ Θρᾷκες, ἄνδρες Ἕλληνες, ὥσπερ αἰχμάλωτον, δαρεικόν, οἰωνὸν χρηστόν.
+- Where the dictionary entry itself has the wrong part of speech, the entry is corrected (πρέσβυς, pl. πρέσβεις "envoys": noun; ἀγνώς, αἴθων: adjectives), not the single cards.
+- Single-token decisions (tools/token_fixes.tsv) state noun or adjective explicitly; the check (tools/token_select.py) never treats the two as the same.
+- Nouns of both genders (ὁ/ἡ αἴξ, βοῦς, ἔλαφος, κύων, ὄνος, παῖς, ὄρνις: "mf" in data/nouns.json) take the gender shown by their context (article, agreeing adjective or participle); none is assumed where the context shows none.

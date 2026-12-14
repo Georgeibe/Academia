@@ -59,7 +59,8 @@ for lem, n in NOUNS.items():
     if not isinstance(n, list) or len(n) < 4 or not n[3]: continue
     st = n[4] if len(n) > 4 and isinstance(n[4], str) else ''
     for i, fm in enumerate(n[3].split('|')):
-        if fm: add(fm, lem, f"noun: {CASES[i % 5]} {'singular' if i < 5 else 'plural'} {GEN.get(n[2], 'common')}", st[i:i + 1] == 'a')
+        for g in (n[2] if n[2] in ('m', 'f', 'n', 'mf') else ''):   # 'mf': common gender, both readings
+            if fm: add(fm, lem, f"noun: {CASES[i % 5]} {'singular' if i < 5 else 'plural'} {GEN[g]}", st[i:i + 1] == 'a')
 ADJS = json.load(open(os.path.join(D, 'adjs.json'), encoding='utf8'))
 for lem, a in ADJS.items():
     if a == 'indecl' or not isinstance(a, list): continue

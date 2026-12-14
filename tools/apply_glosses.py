@@ -764,6 +764,10 @@ _SKIP_NOUN = {'σῖτος'}   # plural τὰ σῖτα is neuter
 _GR = {'masculine': 'муж. р.', 'feminine': 'жен. р.', 'neuter': 'ср. р.'}
 _CN = re.compile(r'(nominative|genitive|dative|accusative) (singular|plural|dual)')
 _GN = re.compile(r'\b(masculine|feminine|neuter|common)\b')
+_NOUNG = json.load(open(os.path.join(here, '..', 'data', 'nouns.json'), encoding='utf-8'))
+def _common(l):   # nouns of both genders: 'mf' in data/nouns.json or ὁ/ἡ in the dictionary heading
+    n = _NOUNG.get(unicodedata.normalize('NFC', l[0]))
+    return (isinstance(n, list) and n[2] == 'mf') or bool(re.search(r'ὁ\s*/\s*ἡ|ὁ,\s*ἡ', l[1]))
 def _head_gender(l):
     arts = [a for a in re.split(r'[,\s]+', l[1]) if a in _HG]
     gs = {_HG[a] for a in arts}
@@ -781,7 +785,7 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         pa = P[W[i][2]][0]; nx = W[i + 1]; pn = P[nx[2]][0]; ln = L[nx[1]]
         ca, cn = _CN.search(pa), _CN.search(pn)
         ga, gn = _GN.search(pa), _GN.search(pn)
-        if ln[0] in _SKIP_NOUN:
+        if ln[0] in _SKIP_NOUN or _common(ln):   # common gender (ὁ/ἡ αἴξ): the noun follows its context, not the reverse
             continue
         if not (pn.startswith('noun') and ln[2] == 'noun' and ca and cn and ca.group(0) == cn.group(0) and ga and gn):
             continue
@@ -995,6 +999,44 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     _ie += n
 print('εἶμι forms linked to their ἔρχομαι main entry', _ie)
+
+# ---------- gender of a common-gender noun (ὁ/ἡ αἴξ, βοῦς, ἔλαφος …) from its context ----------
+# After the individual decisions: the noun takes the gender of a definite article right before it, or else of the
+# nearest article / adjective / participle in the same case and number within 4 words after it (τῶν αἰγῶν τὰς πολλάς).
+# No gender is assumed where the context does not show one.
+_GRU = {'masculine': 'муж. р.', 'feminine': 'жен. р.'}
+def _cn_g(p):
+    m = re.search(r'(nominative|genitive|dative|accusative|vocative) (singular|plural|dual)', p); g = re.search(r'\b(masculine|feminine)\b', p)
+    return (m.group(0) if m else None), (g.group(1) if g else None)
+_cg = 0
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if not isinstance(d, dict) or 'W' not in d or 'P' not in d: continue
+    W, L, P = d['W'], d['L'], d['P']; n = 0
+    for i, w in enumerate(W):
+        pn = P[w[2]][0] if w[2] is not None else ''
+        if not pn.startswith('noun:') or L[w[1]][2] != 'noun' or not _common(L[w[1]]): continue
+        cn, gn = _cn_g(pn)
+        if not cn: continue
+        tgt = None
+        if i and W[i - 1][2] is not None and P[W[i - 1][2]][0].startswith('definite article'):
+            ca, ga = _cn_g(P[W[i - 1][2]][0])
+            if ca == cn: tgt = ga
+        if not tgt:
+            for j in range(i + 1, min(len(W), i + 5)):
+                pj = P[W[j][2]][0] if W[j][2] is not None else ''
+                if pj.startswith(('definite article', 'adjective', 'verb: ')) and ('participle' in pj or not pj.startswith('verb')):
+                    cj, gj = _cn_g(pj)
+                    if cj == cn and gj: tgt = gj; break
+        if tgt and gn != tgt:
+            en2 = re.sub(r'\b(masculine|feminine|common)\b', tgt, pn) if gn or 'common' in pn else pn + ' ' + tgt
+            ru2 = re.sub(r'(муж|жен|общ)\. р\.', _GRU[tgt], P[w[2]][1])
+            w[2] = _pidx(d, en2, ru2); n += 1
+    if n:
+        for p_ in d['P']:
+            if len(p_) < 3: p_.append(parse_ka(p_[0]))
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); _cg += n
+print('common-gender nouns given the gender of their context', _cg)
 
 # ---------- individual decisions take priority over the site-wide rules above (tools/token_select.py: equivalent) ----------
 _apply_token_fixes(final=True)

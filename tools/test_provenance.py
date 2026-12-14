@@ -63,6 +63,17 @@ for (t, i), (n, lem, en) in F.items():
     if not equivalent(lem, en, L[0], L[2], P0, w[0], nb):
         fails.append(f'token_fixes {t} {lines[n][1]} {lines[n][2]}: card {L[0]} / {P0} differs from the decision {lem or "(lemma kept)"} / {en}')
     elif 'Q' in D and D['Q'][i] not in 'idh': fails.append(f'token_fixes {t} {lines[n][1]} {lines[n][2]}: status {D["Q"][i]!r}, not checked')
+# 5. nouns of both genders: the gender in the card agrees with the article right before it (Rouse 63.14 τῶν αἰγῶν)
+NG = json.load(open(os.path.join(here, '..', 'data', 'nouns.json'), encoding='utf8')); _g = lambda p: _re.search(r'\b(masculine|feminine)\b', p)
+for t in REQ:
+    D = allc.get(t)
+    if not D: continue
+    for i in range(1, len(D['W'])):
+        w = D['W'][i]; L = D['L'][w[1]]; n_ = NG.get(U.normalize('NFC', L[0]))
+        if not (isinstance(n_, list) and n_[2] == 'mf') or w[2] is None: continue
+        pn, pa = D['P'][w[2]][0], D['P'][D['W'][i - 1][2]][0] if D['W'][i - 1][2] is not None else ''
+        if pn.startswith('noun') and pa.startswith('definite article') and pn.split(':')[1].split()[:2] == pa.split(':')[1].split()[:2]:
+            if _g(pa) and _g(pn) and _g(pa).group(1) != _g(pn).group(1): fails.append(f'{t} token {i + 1} {w[0]}: article {_g(pa).group(1)}, noun {_g(pn).group(1)}')
 print(f'{nall} tokens with an individual decision: card agrees (documented conventions allowed); {len(REQ)} texts need review status')
 # 4. the conventions themselves (tools/token_select.py)
 E = lambda *a: equivalent(*a)
@@ -70,7 +81,8 @@ for args, want in [(('', 'verb: present middle indicative, 3rd person plural', '
                    (('', 'verb: aorist middle indicative, 3rd person plural', 'χρίω', 'verb', 'verb: aorist middle/passive indicative, 3rd person plural', 'ἐχρίσαντο', ('', '')), False),
                    (('', 'definite article: genitive plural feminine', 'ὁ', 'definite article', 'definite article: genitive plural masculine', 'τῶν', ('', '')), False),
                    (('', 'personal pronoun: dative singular masculine', 'ἐγώ', 'personal pronoun', 'personal pronoun: dative singular', 'μοι', ('', '')), True),
-                   (('', 'noun: accusative plural masculine', 'πρέσβυς', 'adjective', 'adjective: accusative plural masculine', 'πρέσβεις', ('', '')), True),
+                   (('', 'noun: accusative plural masculine', 'πρέσβυς', 'adjective', 'adjective: accusative plural masculine', 'πρέσβεις', ('', '')), False),   # 'envoys' is a noun
+                   (('', 'noun: accusative plural masculine', 'φίλος', 'adjective', 'adjective: accusative plural masculine', 'φίλους', ('', '')), False),   # stated in the decision, never folded
                    (('ἐξέρχομαι', 'verb: present active subjunctive, 3rd person singular', 'ἔξειμι (εἶμι)', 'verb', 'verb: present active subjunctive, 3rd person singular', 'ἐξίῃ', ('', '')), True),
                    (('ὅς', 'relative pronoun: nominative singular neuter', 'ὅστις', 'relative pronoun', 'relative pronoun: nominative singular neuter', 'ὅ', ('', 'τι')), True),
                    (('ὅς', 'relative pronoun: nominative singular neuter', 'ὅστις', 'relative pronoun', 'relative pronoun: nominative singular neuter', 'ὅ', ('', 'καί')), False),

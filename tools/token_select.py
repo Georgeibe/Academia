@@ -13,6 +13,7 @@ def token_hits(d, sec, form):
     return hits[nth - 1:nth] if nth else hits
 
 # ---------- an individual decision and the final card: documented admissible transformations ----------
+# Noun vs adjective is never folded here: each decision states it (EDITORIAL.md §11).
 # Site-wide conventions applied after tools/token_fixes.tsv that do not change the analysis (EDITORIAL.md,
 # apply_glosses.py "one analysis for one thing", lemma_entries.py). Anything else is a real difference: the final
 # pass of apply_glosses.py restores the individual decision, and tools/test_provenance.py fails on it.
@@ -37,8 +38,6 @@ def parse_norm(p, lemma, lpos, form, nb):
         h = h.replace(' middle ', ' middle/passive ')
     base = nfc(lemma).split(' (')[0]
     if base in GENDERLESS: h = re.sub(r' (masculine|feminine|common)\b', '', h)
-    k = h.split(':')[0]
-    if k in ('noun', 'adjective') and lpos in ('noun', 'adjective'): h = lpos + h[len(k):]   # kind follows the lemma
     if base == 'ὅστις' and otti(form, nb): h = re.sub(r'^(indefinite|relative) pronoun', 'relative pronoun', h)
     return h.strip()
 def equivalent(fix_lem, fix_parse, card_lem, card_pos, card_parse, form, nb):
