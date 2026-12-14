@@ -325,6 +325,27 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     if ch:
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
+# ---------- a conversion error of the digital text: ᾁ (rough breathing, no accent) for ᾄ in ᾄδω, ᾆσμα, ᾄσσω ----------
+# (Prt. ᾁσματος, Grg. ᾁσεται, Hp. Ma. ᾁσας …): a word beginning with ᾁ that has no accent of its own gets ᾄ.
+def _fix_adi(w):
+    n = unicodedata.normalize('NFC', w)
+    if n.startswith('\u1f81') and not any(c in unicodedata.normalize('NFD', n[1:]) for c in '\u0301\u0300\u0342'):
+        return '\u1f84' + n[1:]
+    return w
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if not isinstance(d, dict) or 'W' not in d or 'pages' not in d: continue
+    ch = 0
+    for w in d['W']:
+        nw = _fix_adi(w[0])
+        if nw != w[0]: w[0] = nw; ch += 1
+    if ch:
+        for pg in d['pages']:
+            for sc in pg[1]:
+                sc[1] = re.sub(r'(?<![^\s«“(—])\u1f81[^\s,.;·:!?»”)’]*', lambda m: _fix_adi(m.group(0)), unicodedata.normalize('NFC', sc[1]))
+        json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print('ᾁ → ᾄ', os.path.basename(f), ch)
+
 # ---------- corrections of the Greek text itself (tools/text_corrections.tsv; EDITORIAL.md) ----------
 for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
     if not line.strip() or line.startswith('#'):
