@@ -358,7 +358,7 @@ for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
     ch, sn = sec.split('.')
     sc = next(sc for pg in d['pages'] if str(pg[0]) == ch for sc in pg[1] if str(sc[0]) == sn)
     txt = unicodedata.normalize('NFC', sc[1])
-    if orig in txt:
+    if orig in txt and not (orig in corr and corr in txt):   # applied once: a correction that extends its own text is not repeated
         sc[1] = txt.replace(orig, corr, 1)
         ow, cw = orig.split(), corr.split()
         a, b = sc[2]

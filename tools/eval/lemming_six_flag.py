@@ -19,7 +19,7 @@ src = open(os.path.join(ROOT, 'tools/eval/lemming_six.py'), encoding='utf8').rea
 ns = {'re': re, 'U': U}
 exec(src[src.index('def nfc'):src.index('# ---- tokens')], ns)
 site, agdt, morph, lemkey, MORPHK = ns['site'], ns['agdt'], ns['morph'], ns['lemkey'], ns['MORPHK']
-TEXTS = ['laches', 'charmides', 'ion', 'protagoras', 'meno', 'gorgias']
+TEXTS = ['laches', 'charmides', 'ion', 'protagoras', 'meno', 'gorgias', 'phaedrus', 'psymposium']
 
 # explicit lemma conventions: site lemma -> {tool lemma: implied degree or ''}
 CONV = {'λέγω': {'εἶπον': '', 'ἐρῶ': '', 'εἴρω': '', 'ἐρέω': '', 'εἴρω2': '', 'ἐνέπω': ''},
