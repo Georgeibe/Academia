@@ -649,8 +649,8 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         elif d['L'][w[1]][0] == 'πρίαμαι' and d['P'][w[2]][0].startswith('verb: present'):
             en = re.sub(r'present middle(/passive)?', 'aorist middle', d['P'][w[2]][0])   # πρίασθαι, πρίαιτο: aorist (ἐπριάμην)
             w[2] = _pidx(d, en); w[3] = _TN['aorist']; n += 1
-        elif unicodedata.normalize('NFC', w[0]).rstrip('’') in ('ἧκε', 'ἧκεν') and d['L'][w[1]][0] == 'ἵημι':
-            # in this corpus every ἧκε is "came" (ἥκω), never the aorist of ἵημι
+        elif unicodedata.normalize('NFC', w[0]).rstrip('’') in ('ἧκε', 'ἧκεν') and d['L'][w[1]][0] == 'ἵημι' and any(l[0] == 'ἥκω' for l in d['L']) and d.get('id') != 'ion':
+            # in the prose texts every ἧκε is "came" (ἥκω); the Homeric ἀπὸ ἕθεν ἧκε χαμᾶζε (Ion 539d) is the aorist of ἵημι
             w[1] = next(k for k, l in enumerate(d['L']) if l[0] == 'ἥκω')
             w[2] = _pidx(d, 'verb: imperfect active indicative, 3rd person singular'); w[3] = _TN['imperfect']; n += 1
         elif unicodedata.normalize('NFC', w[0]) in ('ἤρχοντο', 'ἤρχετο') and d['L'][w[1]][0] == 'ἔρχομαι':

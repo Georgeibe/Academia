@@ -17,7 +17,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(here, '..', 'data')
 
 # (file stem, text id, book or None, label prefix, authored text?)
-TEXTS = [('apology', 'apology', None, 'Apol.', True), ('euthyphro', 'euthyphro', None, 'Euthphr.', True), ('crito', 'crito', None, 'Crit.', True), ('phaedo', 'phaedo', None, 'Phd.', True), ('alcibiades', 'alcibiades', None, 'Alc. 1', True), ('hippiasmajor', 'hippiasmajor', None, 'Hp. Ma.', True)]
+TEXTS = [('apology', 'apology', None, 'Apol.', True), ('euthyphro', 'euthyphro', None, 'Euthphr.', True), ('crito', 'crito', None, 'Crit.', True), ('phaedo', 'phaedo', None, 'Phd.', True), ('alcibiades', 'alcibiades', None, 'Alc. 1', True), ('hippiasmajor', 'hippiasmajor', None, 'Hp. Ma.', True), ('laches', 'laches', None, 'La.', True), ('charmides', 'charmides', None, 'Chrm.', True), ('ion', 'ion', None, 'Ion', True)]
 TEXTS += [(f'anabasis-{b}', 'anabasis', b, 'Anab.', True) for b in range(1, 8)]
 TEXTS += [(f'cyropaedia-{b}', 'cyropaedia', b, 'Cyr.', True) for b in range(1, 9)]
 TEXTS += [(f'memorabilia-{b}', 'memorabilia', b, 'Mem.', True) for b in range(1, 5)]

@@ -7,6 +7,8 @@
   lines    FILE.html  a Wikisource page whose lines start with the Stephanus page or letter
                       (M. S. Solovyov's Crito, 1893, public domain: "43 Сократ. …", "b Сократ. …")
 usage: extract_plato_tr.py MODE FILE OUT.json
+Where the source has no mark for a section (Karpov: Charm. 153d, 155c; La. 186c, 194b, 195c; Lamb: Ion 539d), the section
+was split off by hand in the JSON at the nearest sentence boundary matching the Greek.
 """
 import re, json, html, sys
 
