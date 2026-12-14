@@ -197,6 +197,19 @@ async def features(b, vw, name):
     await pg.goto(BASE + '#rouse'); await pg.wait_for_selector('#text .w'); await pg.locator('#text .w').nth(3).click(); await pg.wait_for_timeout(500)
     if 'no treebank' not in await pg.locator('#prov').inner_text(): F('Rouse: own tagging not named')
     await pg.keyboard.press('Escape')
+    # drag bar: the card moves right, stays there for the next card, double-tap brings it back
+    await pg.goto(BASE + '#anabasis-1'); await pg.wait_for_selector('#text .w'); await click_word(pg, 'παῖδες')
+    x1 = (await pg.locator('#card').bounding_box())['x']; gb = await pg.locator('#grip').bounding_box()
+    await pg.mouse.move(gb['x'] + gb['width'] / 2, gb['y'] + gb['height'] / 2); await pg.mouse.down()
+    await pg.mouse.move(gb['x'] + gb['width'] / 2 + 120, gb['y'] + gb['height'] / 2, steps=5); await pg.mouse.up()
+    x2 = (await pg.locator('#card').bounding_box())['x']
+    if not 100 <= x2 - x1 <= 140: F(f'drag bar: card moved {x2 - x1:.0f} px instead of 120')
+    if not await pg.evaluate("document.getElementById('card').classList.contains('on')"): F('drag bar: dragging closed the card')
+    await click_word(pg, 'γίγνονται')
+    if abs((await pg.locator('#card').bounding_box())['x'] - x2) > 2: F('drag bar: position not kept for the next card')
+    await pg.locator('#grip').dblclick(); await pg.wait_for_timeout(200)
+    if abs((await pg.locator('#card').bounding_box())['x'] - x1) > 2: F('drag bar: double-tap did not bring the card back')
+    await pg.keyboard.press('Escape')
     # fast switch: a noun card whose table is still loading, then a verb card — the noun table must not appear
     async def slow(route): await asyncio.sleep(1.5); await route.continue_()
     await ctx.route('**/data/nouns.json*', slow); await ctx.route('**/data/adjs.json*', slow)
