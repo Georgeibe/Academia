@@ -1,0 +1,156 @@
+# Whole speeches moved to the Stephanus section where Burnet has them (tools/speaker_check.py --shift, Dec 2026).
+# The translators' words are unchanged; only the cut between sections moved, always at a speaker's name.
+# text	language	move (from→to)
+ion	en	530a→530b
+ion	en	531b→531c
+ion	en	537c→537d
+ion	ru	530a→530b
+ion	ru	531b→531c
+ion	ru	532a→532b
+ion	ru	532c→532d
+ion	ru	535d→535e
+ion	ru	536e→536d
+laches	en	185d→185e
+laches	en	193c→193b
+laches	en	198d→198c
+laches	ru	191a→190e
+laches	ru	193c→193d
+laches	ru	193e→194a
+laches	ru	194b→194c
+laches	ru	194d→194e
+laches	ru	195a→195b
+laches	ru	199a→199b
+meno	en	74b→74a
+meno	en	77d→77c
+meno	en	80d→80e
+meno	en	85b→85a
+meno	en	86a→86b
+meno	en	87d→87e
+meno	en	88c→88b
+meno	en	89e→89d
+meno	en	92c→92b
+meno	ru	75e→76a
+meno	ru	77b→77c
+meno	ru	79c→79d
+meno	ru	80d→80e
+meno	ru	86a→86b
+meno	ru	92b→92c
+meno	ru	93d→93e
+meno	ru	97d→97e
+meno	ru	98d→98e
+meno	ru	99d→99e
+gorgias	en	454c→454d
+gorgias	en	455a→454e
+gorgias	en	459a→459b
+gorgias	en	460a→460b
+gorgias	en	460e→460d
+gorgias	en	462c→462b
+gorgias	en	463c→463d
+gorgias	en	468e→468d
+gorgias	en	470d→470c
+gorgias	en	474e→475a
+gorgias	en	476e→476d
+gorgias	en	477c→477b
+gorgias	en	477e→478a
+gorgias	en	478e→478d
+gorgias	en	479c→479d
+gorgias	en	481c→481b
+gorgias	en	489d→489c
+gorgias	en	495d→495c
+gorgias	en	496a→495e
+gorgias	en	496e→497a
+gorgias	en	505d→505c
+gorgias	en	510b→510a
+gorgias	en	510e→510d
+gorgias	ru	450e→451a
+gorgias	ru	452e→452d
+gorgias	ru	453b→453a
+gorgias	ru	462b→462a
+gorgias	ru	466c→466b
+gorgias	ru	471d→471e
+gorgias	ru	474b→474c
+gorgias	ru	474d→474e
+gorgias	ru	475d→475e
+gorgias	ru	476c→476b
+gorgias	ru	477c→477d
+gorgias	ru	479e→480a
+gorgias	ru	489c→489d
+gorgias	ru	490e→491a
+gorgias	ru	492d→492e
+gorgias	ru	495b→495c
+gorgias	ru	497c→497d
+gorgias	ru	497e→498a
+gorgias	ru	503b→503c
+gorgias	ru	505d→505e
+gorgias	ru	513d→513e
+gorgias	ru	515a→514e
+gorgias	ru	515d→515e
+gorgias	ru	516c→516d
+gorgias	ru	519d→519e
+gorgias	ru	521b→521a
+gorgias	ru	522e→523a
+protagoras	ru	309b→309c
+laches	ru	185a|185b +1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+meno	en	73a|73b -1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+meno	en	73b|73c +1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+meno	en	77e|78a +1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+meno	en	78a|78b -1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+meno	ru	73a|73b -1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+meno	ru	74b|74c +1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+meno	ru	95c|95d -1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+meno	ru	74a|74b -1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+gorgias	en	449d|449e +1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+gorgias	ru	448e|449a -1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+gorgias	ru	449a|449b +1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+gorgias	ru	449d|449e +1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+gorgias	ru	451e|452a +1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+gorgias	ru	468c|468d -1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+gorgias	ru	506a|506b -1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
+laches	en	190b|190c cut moved to «Lach. I certainly think not, S…»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: current cut splits sentence; Greek boundary is 9 words before end of Soc.'s question)
+laches	en	196b|196c cut moved to «Soc. I agree that it is out of…»	exact (AI review: Greek 196c starts with Socrates' 'οὐδὲν οὐδ’ ἐμοὶ δοκεῖ'; current cut mid-sentence)
+laches	ru	181d|181e cut moved to «Изучать юношам эту науку, каже…»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: Greek boundary inside Nicias' 'δοκεῖ γὰρ καὶ | ἐμοὶ'; current cut splits Socrates' sentence)
+laches	ru	197e|198a cut moved to «Помнишь ли, что мужество, при …»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: Greek boundary 'πάλιν ἐξ | ἀρχῆς' mid-sentence; current cut splits sentence; next sentence start is 1 word away)
+laches	ru	200b|200c cut moved to «Лах. О, ты очень мудр, Никиас…»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: Greek boundary 'δοκεῖς | γάρ μοι' at end of Nicias' speech; current cut splits Laches' sentence)
+meno	en	82c|82d cut moved to «Boy. Yes. Soc. But as it is tw…»	exact (AI review: Greek 82d starts with the boy's 'ναί')
+meno	en	83c|83d cut moved to «Boy. I think so. Soc. Excellen…»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: Greek 83d starts at last word of question 'τοσησδί; ἢ οὔ; ἔμοιγε δοκεῖ'; current cut mid-sentence and too early)
+meno	ru	75a|75b cut moved to «Мен. Нет, скажи сам, Сократ.…»	exact (AI review: Greek 75b starts with Meno's 'μή, ἀλλὰ σύ, ὦ Σώκρατες, εἰπέ')
+meno	ru	77e|78a cut moved to «Мен. Необходимо. Сокр. А тех, …»	exact (AI review: Greek 78a starts with 'ἀνάγκη'; current cut two exchanges too late)
+meno	ru	78a|78b cut moved to «Мен. Ты, должно быть, говоришь…»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: Greek boundary 'κινδυνεύεις | ἀληθῆ λέγειν' – inside Meno's reply; current cut splits sentence)
+meno	ru	78b|78c cut moved to «Мен. Я думаю совершенно так, к…»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: Greek 78c starts with last words of Soc.'s sentence 'δύναμις τοῦ πορίζεσθαι τἀγαθά'; current cut splits Meno's sentence)
+meno	ru	81a|81b cut moved to «Сокр. Говорят некоторые жрецы …»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: Greek boundary 'οἵοις τ’ εἶναι | διδόναι' inside Socrates' long sentence; its start is nearer than its end; current cut )
+meno	ru	82b|82c cut moved to «Сокр. Следовательно четвероуго…»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: Greek boundary 'ἔστιν οὖν | τετράγωνον' inside Soc.'s question; current cut splits sentence)
+meno	ru	82c|82d cut moved to «Мал. Равнялось бы. Сокр. А так…»	exact (AI review: Greek 82d starts with the boy's 'ναί'; current cut mid-sentence)
+meno	ru	83a|83b cut moved to «Мал. Да. Сокр. Проведем же от …»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: Greek 83b 'τοσαῦται | γένωνται; ναί. ἀναγραψώμεθα'; current cut mid-sentence and too late)
+meno	ru	84e|85a cut moved to «Мал. Рассекает. Сокр. Не проис…»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: Greek boundary 'εἰς γωνίαν | τέμνουσα δίχα' near end of question; current cut splits sentence)
+meno	ru	85b|85c cut moved to «Мен. Нет, все его. Сокр. Однак…»	exact (AI review: Greek 85c starts with Meno's 'οὔκ, ἀλλ’ ἑαυτοῦ')
+meno	ru	90b|90c cut moved to «А рассматривай вот как: если б…»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: Greek boundary 'ἰατρὸν | γενέσθαι' inside Soc.'s sentence 'ὧδε δὲ σκέψαι...'; its start is about as near as its end)
+meno	ru	96b|96c cut moved to «Сокр. А если уж нет учителей, …»	exact (AI review: Greek 96c starts 'εἰ δέ γε μὴ διδάσκαλοι, οὐδὲ μαθηταί;'; current cut mid-sentence)
+meno	ru	96c|96d cut moved to «Мен. Невероятно, хотя наши исс…»	exact (AI review: Greek 96d starts with Meno's 'οὐκ ἔοικεν'; current cut mid-sentence)
+gorgias	en	497e|498a cut moved to «Soc. Nothing; only answer. Cal…»	exact (AI review: Greek 498a starts with Soc.'s 'οὐδέν· ἀλλ’ ἀποκρίνου')
+gorgias	ru	448a|448b cut moved to «Пол. Какая нужда, лишь бы для …»	exact (AI review: Greek 448b starts with Polus' 'τί δὲ τοῦτο, ἐὰν σοί γε ἱκανῶς;')
+gorgias	ru	448b|448c cut moved to «Пол. Явно, что имя живописца.…»	exact (AI review: Greek 448c starts 'δῆλον ὅτι ζωγράφον')
+gorgias	ru	448c|448d cut moved to «Сокр. Видно, Горгиас, что Поло…»	exact (AI review: Greek 448d starts with Soc.'s 'καλῶς γε, ὦ Γοργία'; current cut mid-sentence)
+gorgias	ru	460a|460b cut moved to «Горг. Уж конечно. Сокр. Так чт…»	exact (AI review: Greek 460b starts with Gorgias' 'πάνυ γε'; current cut mid-sentence)
+gorgias	ru	466d|466e cut moved to «Пол. А это разве не значит — и…»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: Greek boundary 'οὐδὲν | γὰρ ποιεῖν' in latter part of Soc.'s long sentence; its end is nearer than its start)
+gorgias	ru	466e|467a cut moved to «Сокр. Так опровергая меня, док…»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: Greek boundary 'νοῦν ἔχοντας καὶ | τέχνην' near start of this sentence; current cut splits earlier sentence)
+gorgias	ru	476e|477a cut moved to «Сокр. Если же прекрасное, то и…»	exact (AI review: Greek 477a starts 'οὐκοῦν εἴπερ καλά, ἀγαθά;'; current cut mid-sentence)
+gorgias	ru	478b|478c cut moved to «Пол. Да. Сокр. Потому что чело…»	exact (AI review: Greek 478c starts with Polus' 'ναί. μεγάλου γὰρ κακοῦ'; current cut mid-sentence)
+gorgias	ru	478c|478d cut moved to «Сокр. Что ж? из двух человек, …»	exact (AI review: Greek 478d starts 'τί δέ; ἀθλιώτερος πότερος'; current cut mid-sentence)
+gorgias	ru	488b|488c cut moved to «Ведь тогда-то я не мог узнать…»	exact (AI review: Greek 488c starts 'οὐδὲ γάρ τοι τότε'; the preceding question belongs to 488b)
+gorgias	ru	489e|490a cut moved to «Сокр. Следовательно иногда оди…»	exact (AI review: Greek 490a starts 'πολλάκις ἄρα εἷς φρονῶν'; current cut mid-sentence)
+gorgias	ru	490a|490b cut moved to «Сокр. Помни же это и смотри…»	exact (AI review: Greek 490b starts 'ἔχε δὴ αὐτοῦ'; Callicles' reply belongs to 490a)
+gorgias	ru	494b|494c cut moved to «Сокр. Чтобы жаждать и, жаждая,…»	exact (AI review: Greek 494c starts 'καὶ διψῆν γε καὶ διψῶντα πίνειν;'; current cut mid-sentence)
+gorgias	ru	494c|494d cut moved to «Калл. Как это нелепо, Сократ!…»	exact (AI review: Greek 494d starts 'ὡς ἄτοπος εἶ, ὦ Σώκρατες'; current cut mid-sentence)
+gorgias	ru	495d|495e cut moved to «Сокр. Не соглашается. Да не со…»	exact (AI review: Greek 495e starts 'οὐχ ὁμολογεῖ'; current cut mid-sentence)
+gorgias	ru	495e|496a cut moved to «Ведь страдает иногда человек г…»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: Greek boundary 'ἀπολαβὼν | σκόπει' – last word of sentence; next sentence start is nearest)
+gorgias	ru	496d|496e cut moved to «Калл. Да. Сокр. А пить — есть…»	exact (AI review: Greek 496e starts with 'ναί. τὸ δὲ πίνειν'; current cut mid-sentence)
+gorgias	ru	502a|502b cut moved to «Сокр. Но что̀ теперь эта важна…»	exact (AI review: Greek 502b starts 'τί δὲ δὴ ἡ σεμνὴ αὕτη'; current cut mid-sentence)
+gorgias	ru	502e|503a cut moved to «Калл. Этот вопрос твой еще не …»	APPROXIMATE: Greek boundary falls mid-sentence (AI review: Greek boundary 'ἢ χείρους | διὰ ταῦτα, οὐδὲν φροντίζουσιν;' = end of Soc.'s question; current cut splits Callicles' sent)
+gorgias	ru	509e|510a cut moved to «Калл. Пускай будет так, Сократ…»	exact (AI review: Greek 510a starts 'ἔστω σοι τοῦτο, ὦ Σώκρατες'; current cut mid-sentence)
+gorgias	ru	510e|511a cut moved to «Сокр. Поэтому его, как человек…»	exact (AI review: Greek 511a starts 'οὐκοῦν τὸ μέγιστον'; 'φαίνεται' = 'Калл. Кажется.' belongs to 510e)
+gorgias	ru	511a|511b cut moved to «Сокр. Известно, добрый Калликл…»	exact (AI review: Greek 511b starts 'οἶδα, ὠγαθὲ Καλλίκλεις'; current cut mid-sentence)
+gorgias	ru	520b|520c cut moved to «Калл. Конечно. Сокр. Им-то одн…»	exact (AI review: Greek 520c starts with Callicles' 'πάνυ γε')
+gorgias	ru	499a→499d	Wikisource anchor typo: the D. mark of p. 499 is labelled "499a"; its text (Калл. И очень … одни из них) had been appended to 499a
+protagoras	ru	312a→312d	Wikisource anchor typo (D. mark labelled "312a"); its text had been appended to 312a
+phaedo	ru	89a→89e	Wikisource anchor typo (E. mark labelled "89a"); its text had been appended to 89a
+alcibiades	ru	118a→118b	Wikisource anchor typo (B. mark labelled "118a"); its text had been appended to 118a

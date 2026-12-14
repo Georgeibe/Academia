@@ -47,6 +47,8 @@ elif mode == 'karpov':
     t = re.sub(r'<span id="(\d+[a-e])">', r'@@SEC \1@@', t)
     t = re.sub(r'<span style="float:right[^>]*>[^<]*</span>', '', t)                              # margin "2." "B."
     t = re.sub(r'<ol class="references">.*', '', t, flags=re.S)                                   # the notes themselves
+    t = re.sub(r'<style[^>]*>.*?</style>', '', t, flags=re.S)                                    # inline CSS of verse blocks
+    t = re.sub(r'<span style="visibility:hidden">.*?</span>', '', t, flags=re.S)                # invisible indent of half-lines
     t = re.sub(r'</p>', ' ¶ ', t)
     t = html.unescape(re.sub(r'<[^>]+>', ' ', t))
     t = re.split(r'Примечания', t)[0]
@@ -64,6 +66,8 @@ elif mode == 'karpov':
     for i in range(1, len(parts), 2):
         k = parts[i]
         k = FIX.get(k, k)
+        if k in sec and i > 1:   # a repeated anchor is a typo for the next letter (Grg. 499d "499a", Prt. 312d "312a", Phd. 89e, Alc. 118b)
+            pk = FIX.get(parts[i - 2], parts[i - 2]); k = pk[:-1] + 'abcde'['abcde'.index(pk[-1]) + 1]
         sec[k] = clean((sec.get(k, '') + ' ' + (lead if i == 1 else '') + ' ' + parts[i + 1]).replace('¶', ' '))
 elif mode == 'lines':
     t = html.unescape(re.sub(r'<[^>]+>', '\n', s[s.find('Сократ, Критон'):]))

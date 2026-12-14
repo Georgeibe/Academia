@@ -66,6 +66,12 @@ The growing library includes:
 | Plato | Phaedo |
 | Plato | Alcibiades I |
 | Plato | Hippias Major |
+| Plato | Laches |
+| Plato | Charmides |
+| Plato | Ion |
+| Plato | Protagoras |
+| Plato | Meno |
+| Plato | Gorgias |
 | Xenophon | Anabasis — Books I–VII |
 | Xenophon | Cyropaedia — Books I–VIII |
 | Xenophon | Memorabilia — Books I–IV |
@@ -149,8 +155,8 @@ The platform provides interactive morphological reference tools, including:
 - Noun declensions.
 - Adjective declensions.
 - Attic declension patterns.
-- Verb conjugation paradigms (2,942 verbs).
-- Full participle declensions: every case, number (including the dual) and gender of 10,985 participle paradigms of 2,902 verbs, with the form in the text highlighted, examples from the site's texts with translations, and variant forms explained.
+- Verb conjugation paradigms (3,055 verbs).
+- Full participle declensions: every case, number (including the dual) and gender of 11,226 participle paradigms of 3,011 verbs, with the form in the text highlighted, examples from the site's texts with translations, and variant forms explained.
 - A Participia tab for each verb: all participles by tense and voice, each opening its declension.
 - Regular and irregular morphological forms.
 - Context-sensitive grammatical analysis.
@@ -323,11 +329,11 @@ Anagnosis builds upon the valuable work of the international classical scholarsh
 
 Particular acknowledgement is due to:
 
-- [Perseus Digital Library](https://www.perseus.tufts.edu/) — classical texts, translations, and dictionaries.
+- [Perseus Digital Library](https://www.perseus.tufts.edu/) — classical texts, translations, and dictionaries (English translations of Plato by H. N. Fowler and W. R. M. Lamb, CC BY-SA; Burnet's Greek text used to check the GLAUx text).
 - [GLAUx](https://github.com/alekkeersmaekers/glaux), Alek Keersmaekers and KU Leuven — annotated Ancient Greek linguistic corpus.
 - [Vanessa Gorman's Greek Dependency Treebanks](https://github.com/vgorman1/Greek-Dependency-Trees) — manually annotated Greek texts.
 - [Greek Study App](https://github.com/claypotfrog/GNTSP), Jeff Jansen — lexical resources.
-- [Wikisource](https://ru.wikisource.org/) — public-domain Russian translations of Plato: V. N. Karpov (Euthyphro, Phaedo, Alcibiades I, Hippias Major; 1863) and M. S. Solovyov (Crito).
+- [Wikisource](https://ru.wikisource.org/) — public-domain Russian translations of Plato: V. N. Karpov (Euthyphro, Phaedo, Alcibiades I, Hippias Major, Laches, Charmides, Ion, Protagoras, Meno, Gorgias; 1863) and M. S. Solovyov (Crito).
 - Greek Learner Texts Project — transcription of educational Greek texts.
 - The authors and editors of classical Greek dictionaries, grammars, textbooks, translations, and commentaries.
 - Levan Berdzenishvili — permission to include his Georgian translation of Plato's Apology of Socrates.
