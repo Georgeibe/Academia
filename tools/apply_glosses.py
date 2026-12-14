@@ -429,6 +429,7 @@ for _f in glob.glob(os.path.join(here, '..', 'data', '*.json')):
     if isinstance(_d, dict) and 'P' in _d:
         for _p in _d['P']:
             _PRU.setdefault(_p[0], _p[1])
+from token_select import token_hits
 _TF = {}
 for line in open(os.path.join(here, 'token_fixes.tsv'), encoding='utf-8'):
     if line.strip() and not line.startswith('#'):
@@ -440,18 +441,9 @@ for t, fixes in _TF.items():
     idx = {unicodedata.normalize('NFC', l[0]): i for i, l in enumerate(d['L'])}
     n = 0
     for sec, form, lem, en_p in fixes:
-        ch, sn = sec.split('.')
-        rng = next(sc[2] for pg in d['pages'] if str(pg[0]) == ch for sc in pg[1] if str(sc[0]) == sn)
-        nth = None
-        if '#' in form:                         # 'ἅρματα#1' = only the 1st match in the section
-            form, nth = form.split('#'); nth = int(nth)
-        prev, _, form1 = form.rpartition(' ')   # 'ἐστιν τὸ' = the τὸ right after ἐστιν
-        hits = [i for i in range(rng[0] - 1, rng[1]) if unicodedata.normalize('NFC', d['W'][i][0]) == form1
-                and (not prev or unicodedata.normalize('NFC', d['W'][i - 1][0]) == prev)]
+        hits = token_hits(d, sec, form)
         if not hits:
             print('token fix: not found', t, sec, form); continue
-        if nth:
-            hits = hits[nth - 1:nth]
         for i in hits:
             w = d['W'][i]
             if lem:

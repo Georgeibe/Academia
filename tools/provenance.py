@@ -15,6 +15,8 @@ Gorman's morphology (tools/merge_gorman.py); their cards are compared with Gorma
 corrections there show as G.
 usage: provenance.py [text …]   (needs /tmp/gt/glaux/xml; rerun after apply_glosses.py)"""
 import sys, os, re, json, unicodedata as U
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from token_select import token_hits
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GX = '/tmp/gt/glaux/xml/'
 src = open(os.path.join(ROOT, 'tools/roles.py'), encoding='utf8').read()
@@ -93,7 +95,7 @@ FIXED = set()   # single-token corrections decided one by one
 for l in open(os.path.join(ROOT, 'tools/token_fixes.tsv'), encoding='utf8'):
     if l.strip() and not l.startswith('#'):
         x = l.rstrip('\n').split('|')
-        if len(x) > 2: FIXED.add((x[0], x[1], nfc(x[2].split('#')[0])))
+        if len(x) > 2: FIXED.add((x[0], x[1], nfc(x[2])))   # form as in the file: '#n' and 'previous word' kept
 HUMAN = set()
 _hp = os.path.join(ROOT, 'tools/review_human.tsv')
 if os.path.exists(_hp):
@@ -119,10 +121,9 @@ def gorman(text, d, S, Q):
 def status(text, d, sec, S, Q):
     """Q from procedures actually carried out: token_fixes (one by one), review_log (whole text), review_human."""
     W = d['W']
-    for (t_, sc, fm) in FIXED:
+    for (t_, sc, fm) in FIXED:   # exactly the tokens apply_glosses.py corrected (tools/token_select.py)
         if t_ == text:
-            for i in sec.get(sc, []):
-                if nfc(W[i][0]) == fm: Q[i] = 'i'
+            for i in token_hits(d, sc, fm): Q[i] = 'i'
     if text in REVIEWED: Q[:] = ['i' if q == 'a' else q for q in Q]
 def run_study(text):
     """Study texts without a treebank: the site's own tagging (DEVELOPMENT.md, Study materials)."""
