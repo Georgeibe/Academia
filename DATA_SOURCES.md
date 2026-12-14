@@ -1,0 +1,34 @@
+# Data sources and licences
+
+The site's own code is GPL-3.0. That licence covers only the code. Every data source below keeps its own terms. Each entry was checked against the source's own licence file or README (December 2026). Where two statements disagree, both are given.
+
+## Used in the site
+
+| Resource | What the site takes | Licence (as stated by the source) |
+|---|---|---|
+| GLAUx corpus (A. Keersmaekers, KU Leuven), github.com/alekkeersmaekers/glaux | Greek text, lemmas, morphology and dependency trees of all Plato and Xenophon texts | Corpus "generally CC BY-SA 4.0"; per `metadata.txt` every text the site uses has SOURCE = Perseus, SOURCE_LICENSE = CC BY-SA 4.0 |
+| Hand annotation inside GLAUx, per `metadata.txt` | Euthyphro: Perseus AGDT. Crito, Memorabilia: Pedalion. Apology (Plato), Symposium, Cyropaedia: Gorman. Phaedo, Alcibiades I, Hippias Major, Oeconomicus, Apology (Xen.), Anabasis: automatic (NA) | AGDT CC BY-SA 3.0; Pedalion CC BY-SA 4.0; Gorman — see next row |
+| V. Gorman, Greek-Dependency-Trees (also merged directly for Anabasis I, III) | Hand trees and morphology | **Conflicting.** The repository's file `TREEBANK LICENSE` is CC BY-SA 4.0. The GLAUx README lists it as CC BY-NC-SA 4.0. Lemming's LICENSE says Gorman "states three different licenses" and leaves her data out. Open question: ask Gorman for a statement before any commercial or relicensed use. |
+| Perseus canonical-greekLit | Greek texts (Stephanus check) and English translations (Fowler, Lamb, Dakyns …) | CC BY-SA; credit the Perseus Digital Library with a link to perseus.tufts.edu; corrections to be offered to Perseus |
+| Perseus LSJ (`lexica`) | `data/lsj.json` | CC BY-SA 4.0 (`license.md`) |
+| GNTSP / Greek Study App (J. Jansen), github.com/claypotfrog/GNTSP | Base glosses database | Repository licence file: GPL-3.0. No separate data licence is stated. |
+| ru.wikisource.org | Russian translations: Karpov (1863), M. S. Solovyov | Public domain (translators died before 1956) |
+| archive.org scans | Cherny, Kühner/Allen 1839, White 1896, Rouse, Goodwin & White 1894, Boise 1860 | Public domain (pre-1929 editions; Cherny per DEVELOPMENT.md) |
+| L. Berdzenishvili | Georgian translation of Plato's Apology | Used with permission; not open-licensed |
+| Experimental ru/ka translations, glosses, fixes | The project's own editorial work | Covered by the project's terms; not third-party data |
+
+## Evaluated (December 2026), not shipped
+
+| Resource | Code | Data |
+|---|---|---|
+| Morpheus, github.com/perseids-tools/morpheus | LICENSE file: MPL 2.0 | Stem library in the same repository. The Ifthimos README argues that copyright ownership was never recorded, so no packager could validly license it. Use it only as a test oracle; do not ship its output. |
+| Lemming (B. Crowell), bitbucket.org/ben-crowell/lemming | GPL-3.0 | Lemmatisation database CC BY-SA 3.0. It is built from Perseus (CC BY-SA) and others; PROIEL (BY-NC-SA) and Gorman are left out. |
+| Lexika (B. Crowell), bitbucket.org/ben-crowell/lexika | GPL-3.0 | **Conflicting.** LICENSE: "Textual material is CC0". README: short glosses CC BY-SA. Lemming `lexical/README`: Crowell's own glosses CC BY-SA 4.0; verbatim LSJ, Cunliffe, White & Morgan glosses public domain; Wiktionary CC BY-SA 3.0. Treat the glosses as CC BY-SA. |
+| Ifthimos (B. Crowell), bitbucket.org/ben-crowell/ifthimos | GPL-3.0 | — |
+| shortdefs (H. Dik, Logeion), github.com/helmadik/shortdefs | — | **No licence file.** Based on the Perseus short definitions. The README asks for credit to Perseus and Logeion and for corrections to be reported. Do not import any of it until a licence is confirmed. |
+| lightandmatter.com/greekware | — | Overview page only; it states no licences. The repositories above are authoritative. |
+
+## Rules for this project
+- GPL-3.0 applies to the site's code only. It does not extend to any data source above.
+- CC BY-SA 3.0 data (Lemming database, Wiktionary glosses) is used as data with attribution. It is never mixed into GPL code.
+- Nothing licensed NC enters the site without a decision. Until the Gorman question is settled, Gorman-derived trees are listed separately.

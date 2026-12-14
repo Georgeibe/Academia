@@ -1,0 +1,213 @@
+id	verdict	error_type	correct	note
+12	A_OK	-	-	LSJ: particle of affirmation/oath; GLAUx and Morpheus tag preposition (AGDT convention).
+22	CONVENTION	-	-	Split μή τε token lemmatised as μήτε; tools lemmatise the split part as μή.
+29	CONVENTION	-	-	Koine spelling γινώσκω as lemma; Attic headword γιγνώσκω (Morpheus).
+37	A_OK	-	-	τὸν θεῖον = uncle, substantive θεῖος (LSJ θεῖος B); GLAUx tags adjective.
+38	CONVENTION	-	-	Split οὔ τε token lemmatised as οὔτε; tools take οὐ adverb.
+48	CONVENTION	-	-	κἄν = καὶ ἐάν + subj.; tools keep crasis lemma κἄν.
+51	CONVENTION	-	-	Neut. pl. superlative used adverbially (Smyth 345); adverb vs adjective tag is convention.
+69	CONVENTION	-	-	εἶμι compound vs ἔρχομαι-type lemma (GLAUx suppletive convention).
+77	A_OK	-	-	κάνδυς is masculine (οἱ κάνδυες); Morpheus wrong gender (fem).
+97	CONVENTION	-	-	Comparative/superlative adverb under μάλα; tools lemmatise as separate adverb.
+118	TOOL_GAP	-	-	ταύτῃ adverb "in this respect"; Lemming has only pronoun reading.
+124	TOOL_GAP	-	-	οὐδέν case correct in context; Lemming has only odd masc voc; adj/pronoun label convention.
+130	A_OK	-	-	οἳ δ’ ἂν + subj.: ἄν particle in general relative clause (Smyth 2567); GLAUx wrong (ἐάν).
+131	CONVENTION	-	-	Split οὐ δέ token lemmatised as οὐδέ; tools take οὐ.
+165	TOOL_GAP	-	-	τοιαῦτα neut acc pl; Lemming has only adverb reading.
+174	CONVENTION	-	-	εἴρηται suppletive perfect of λέγω; LSJ files under εἴρω (B); tools εἴρω/εἴρομαι.
+192	A_OK	-	-	τι retained/inner acc. with passive εὐεργέτηται (Smyth 1632); GLAUx wrong case (nom).
+209	A_OK	-	-	Causal conjunction ἐπεί (Smyth 2240); GLAUx tags particle.
+224	TOOL_GAP	-	-	Δία acc of Ζεύς in oath νὴ Δία; Morpheus lacks Ζεύς reading.
+229	A_OK	-	-	Causal conjunction ἐπεί (Smyth 2240); GLAUx tags particle.
+240	TOOL_GAP	-	-	οὐδέν case correct in context; Lemming has only odd masc voc; adj/pronoun label convention.
+242	TOOL_GAP	-	-	ἤδη adverb; Lemming lacks adverb reading.
+274	CONVENTION	-	-	Aor. καταλιπ- lemmatised under καταλείπω; Morpheus uses καταλιμπάνω.
+293	CONVENTION	-	-	Split οὐ δέ token lemmatised as οὐδέ; tools take οὐ.
+297	CONVENTION	-	-	αὑτ- = contracted ἑαυτοῦ (reflexive, better label than personal); Lemming lemma αὑτοῦ.
+316	BOTH_POSSIBLE	-	πρῶτον adverb (neut. acc., Smyth 1611)	πρῶτόν με: adverbial "first" usual reading; masc. predicate with με possible. GLAUx lemma πρότερος convention.
+318	CONVENTION	-	-	Superlative βέλτιστον under ἀγαθός; tools lemma βέλτιστος. Case/gender correct.
+319	CONVENTION	-	-	Suppletive aorist εἰπ- under λέγω; tools lemma εἶπον.
+333	CONVENTION	-	-	οὕτω = οὕτως before consonant; Lemming lemma οὕτω.
+348	A_OK	-	-	LSJ: particle of affirmation/oath; GLAUx and Morpheus tag preposition (AGDT convention).
+353	A_OK	-	-	τὸ τεθνάναι subject of ἐστιν (articular inf. nom.); GLAUx wrong case (acc).
+378	CONVENTION	-	-	Comparative/superlative adverb under μάλα; tools lemmatise as separate adverb.
+379	TOOL_GAP	-	-	δύο μνᾶς acc pl (compared with acc φίλον); Lemming has only gen sg.
+382	TOOL_GAP	-	-	πολύ acc of degree with comparative ἔλαττον (Smyth 1586); Lemming lacks neut acc.
+383	A_OK	-	-	Καλλίου τούτου τοῦ πλουσιωτάτου masc gen; GLAUx wrong gender (neut).
+389	CONVENTION	-	-	Suppletive aorist εἰπ- under λέγω; tools lemma εἶπον.
+401	CONVENTION	-	-	Split οὐ δέ token lemmatised as οὐδέ; tools take οὐ.
+406	CONVENTION	-	-	σκεψάμενος suppletive aorist of σκοπέω; tools lemma σκέπτομαι.
+419	CONVENTION	-	-	-ως adverb lemmatised under adjective; Lemming uses adverb as lemma.
+425	CONVENTION	-	-	-ως adverb lemmatised under adjective; Lemming uses adverb as lemma.
+428	CONVENTION	-	-	-ως adverb lemmatised under adjective; Lemming uses adverb as lemma.
+433	TOOL_GAP	-	-	καὶ τοῦτο nom. subject with ellipsis of ἐστί; Lemming lacks nom.
+461	CONVENTION	-	-	-ως adverb lemmatised under adjective; Lemming uses adverb as lemma.
+485	A_OK	-	-	ἀγαθόν predicate nom. with ἔσται; GLAUx wrong case (acc).
+487	TOOL_GAP	-	-	οὐδέν case correct in context; Lemming has only odd masc voc; adj/pronoun label convention.
+505	CONVENTION	-	-	Split οὔ τε token lemmatised as οὔτε; tools take οὐ adverb.
+510	TOOL_GAP	-	-	τοιοῦτον neuter (Attic -ον); Morpheus offers only masc acc.
+518	CONVENTION	-	-	Verbal adjective in -τέον: lemma -τέος vs GLAUx base verb.
+525	CONVENTION	-	-	ὅσπερ lemmatised as ὅς (+περ); case correct in context.
+535	A_OK	-	-	νέω ὄντε αὐτώ object of κατεῖχε: acc. dual; GLAUx nom dual wrong.
+541	A_OK	-	-	ἀφεμένω dual nom. subject of τράποιντο; GLAUx wrong (gen sg).
+557	CONVENTION	-	-	Verbal adjective in -τέον: lemma -τέος vs GLAUx base verb.
+561	CONVENTION	-	-	Split οὔ τε token lemmatised as οὔτε; tools take οὐ adverb.
+564	CONVENTION	-	-	κἄν = καὶ ἄν with potential opt.; tools keep crasis lemma κἄν.
+568	CONVENTION	-	-	-ως adverb lemmatised under adjective; Lemming uses adverb as lemma.
+585	A_OK	-	-	μαχουμένους Attic future μαχοῦμαι (parallel τάξοντας); GLAUx wrong tense (present).
+600	A_OK	-	-	LSJ συμφοιτάω; Lemming wrong lemma συμφοιτέω.
+604	A_OK	-	-	ἀτεχνῶς "simply" (LSJ) distinct from ἀτέχνως (ἄτεχνος); GLAUx wrong lemma.
+613	CONVENTION	-	-	-ως adverb lemmatised under adjective; Lemming uses adverb as lemma.
+616	CONVENTION	-	-	ὅσπερ lemmatised as ὅς (+περ); case correct in context.
+628	CONVENTION	-	-	Split οὔ τε token lemmatised as οὔτε; tools take οὐ adverb.
+629	TOOL_GAP	-	-	τοιοῦτον neuter (Attic -ον); Morpheus offers only masc acc.
+631	TOOL_GAP	-	-	ποιοῦσιν 3 pl pres ind; Lemming lacks indicative of ποιέω.
+637	CONVENTION	-	-	εἰκός filed under ἔοικα (LSJ) vs adjective εἰκός; impersonal predicate.
+638	CONVENTION	-	-	Split οὔ τε token lemmatised as οὔτε; tools take οὐ adverb.
+667	TOOL_GAP	-	-	οὐδέν case correct in context; Lemming has only odd masc voc; adj/pronoun label convention.
+677	TOOL_GAP	-	-	οὐδέν case correct in context; Lemming has only odd masc voc; adj/pronoun label convention.
+678	TOOL_GAP	-	-	τὸ παρόν ptc of πάρειμι; Lemming has only παρός.
+687	TOOL_GAP	-	-	ταὔτ’ = τὰ αὐτά (crasis), nom pl n; Morpheus lacks crasis.
+688	A_OK	-	-	ὁτιδή = ὅ τι δή, indefinite ὅστις; GLAUx lemma ὅς wrong; Morpheus lacks form.
+695	CONVENTION	-	-	Split ὅ τι: τι lemmatised as part of ὅστις; tools take enclitic τις. Acc correct.
+696	CONVENTION	-	-	-ως adverb lemmatised under adjective; Lemming uses adverb as lemma.
+713	TOOL_GAP	-	-	ἄν = ἐάν + subj. σιωπᾷς (no other verb for ἄν); Lemming has only particle.
+721	TOOL_GAP	-	-	τοῦτο nominative subject; Lemming lacks nom.
+727	CONVENTION	-	-	εἶμι compound vs ἔρχομαι-type lemma (GLAUx suppletive convention).
+741	CONVENTION	-	-	-ως adverb lemmatised under adjective; Lemming uses adverb as lemma.
+743	CONVENTION	-	-	Split ὅ τι: τι lemmatised as part of ὅστις; tools take enclitic τις. Acc correct.
+745	A_OK	-	-	ῥᾷον predicate nom. with impersonal (ἐστί) + inf.; GLAUx acc doubtful.
+755	CONVENTION	-	-	Split οὐ δέ token lemmatised as οὐδέ; tools take οὐ.
+762	CONVENTION	-	-	ἄριστα adverbial superlative (Smyth 345) with ἐξετάζειν; lemma ἀγαθός vs ἄριστος convention.
+778	CONVENTION	-	-	Aor. καταλιπ- lemmatised under καταλείπω; Morpheus uses καταλιμπάνω.
+779	CONVENTION	-	-	οὐδὲν ἧττον adverbial acc; lemma ἥσσων vs Attic ἥττων/adverb lemma.
+785	CONVENTION	-	-	ὅσπερ lemmatised as ὅς (+περ); case correct in context.
+798	CONVENTION	-	-	Split ὅ τι: τι lemmatised as part of ὅστις; tools take enclitic τις. Acc correct.
+799	TOOL_GAP	-	-	περὶ πολὺ τεῖχος acc sg neut; Lemming lacks neut acc.
+818	CONVENTION	-	-	-ως adverb lemmatised under adjective; Lemming uses adverb as lemma.
+836	TOOL_GAP	-	-	ὁπόσον predicate nom. in indirect question; Lemming lacks neut.
+837	CONVENTION	-	-	-ως adverb lemmatised under adjective; Lemming uses adverb as lemma.
+840	TOOL_GAP	-	-	οὐδέν case correct in context; Lemming has only odd masc voc; adj/pronoun label convention.
+852	CONVENTION	-	-	Split οὔ τε token lemmatised as οὔτε; tools take οὐ adverb.
+862	CONVENTION	-	-	Split μή τε token lemmatised as μήτε; tools lemmatise the split part as μή.
+871	TOOL_GAP	-	-	οὐδέν case correct in context; Lemming has only odd masc voc; adj/pronoun label convention.
+876	CONVENTION	-	-	Split μή τε token lemmatised as μήτε; tools lemmatise the split part as μή.
+893	TOOL_GAP	-	-	Elided Δί’ = Δία (Ζεύς) in oath; Morpheus/Lemming lack elided form.
+895	TOOL_GAP	-	-	οὐδέν case correct in context; Lemming has only odd masc voc; adj/pronoun label convention.
+906	CONVENTION	-	-	Comparative under positive ἀγαθός; Morpheus lemma ἀμείνων/βελτίων. Case correct.
+907	CONVENTION	-	-	Split ὅ τι: ὅ part of ὅστις, nom subject of λυπήσοι; GLAUx ὅς.
+908	CONVENTION	-	-	-ως adverb lemmatised under adjective; Lemming uses adverb as lemma.
+912	TOOL_GAP	-	-	Elided Δί’ = Δία (Ζεύς) in oath; Morpheus/Lemming lack elided form.
+916	CONVENTION	-	-	Comparative under positive ἀγαθός; Morpheus lemma ἀμείνων/βελτίων. Case correct.
+923	TOOL_GAP	-	-	τοῦτο nominative subject; Lemming lacks nom.
+933	CONVENTION	-	-	Split ὅ τι: τι lemmatised as part of ὅστις; tools take enclitic τις. Acc correct.
+959	TOOL_GAP	-	-	Gen. absolute of ἐκπίπτω; Morpheus offers only ἐκπίτνω.
+963	A_OK	-	-	ἔργον predicate nom. "it is hard work" + inf.; GLAUx wrong case (acc).
+971	A_WRONG	CONTEXT	κεῖμαι pres mp ptc nom sg n	τὸ ὁρατόν…κείμενον subject of πέπονθεν (Phd. 80c): nom.; κεῖμαι present in sense (Smyth 791). GLAUx same error.
+976	TOOL_GAP	-	-	οὐδέν case correct in context; Lemming has only odd masc voc; adj/pronoun label convention.
+977	CONVENTION	-	-	-ως adverb lemmatised under adjective; Lemming uses adverb as lemma.
+978	CONVENTION	-	-	Split ὅ τι: τι lemmatised as part of ὅστις; tools take enclitic τις. Acc correct.
+986	CONVENTION	-	-	Verbal adjective lemma βλεπτέος vs GLAUx βλεπτέον; impersonal neut nom.
+987	CONVENTION	-	-	Superlative βέλτιστον under ἀγαθός; tools lemma βέλτιστος. Case/gender correct.
+988	CONVENTION	-	-	αὑτ- = contracted ἑαυτοῦ (reflexive, better label than personal); Lemming lemma αὑτοῦ.
+991	A_OK	-	-	πάρεισι 3 pl (antecedent of οὕς); GLAUx wrong number (sg).
+363	A_OK	-	-	Control: analysis correct in context.
+170	A_OK	-	-	Control: analysis correct in context.
+447	A_OK	-	-	Control: analysis correct in context.
+744	A_OK	-	-	Control: analysis correct in context.
+57	A_OK	-	-	Control: analysis correct in context.
+84	A_OK	-	-	Control: analysis correct in context.
+943	A_OK	-	-	Control: analysis correct in context.
+607	A_OK	-	-	Control: analysis correct in context.
+107	A_OK	-	-	Control: analysis correct in context.
+413	A_OK	-	-	Control: analysis correct in context.
+662	A_OK	-	-	Control: analysis correct in context.
+67	A_OK	-	-	Control: analysis correct in context.
+575	A_OK	-	-	Control: analysis correct in context.
+241	A_OK	-	-	Control: analysis correct in context.
+44	A_OK	-	-	Control: analysis correct in context.
+99	A_OK	-	-	Control: analysis correct in context.
+490	A_OK	-	-	Control: analysis correct in context.
+472	A_OK	-	-	Control: analysis correct in context.
+81	A_OK	-	-	Control: analysis correct in context.
+269	A_OK	-	-	Control: analysis correct in context.
+103	A_OK	-	-	Control: analysis correct in context.
+625	A_OK	-	-	Control: analysis correct in context.
+478	A_OK	-	-	Control: analysis correct in context.
+68	A_OK	-	-	Control: analysis correct in context.
+949	A_OK	-	-	Control: analysis correct in context.
+645	A_OK	-	-	Control: analysis correct in context.
+141	A_OK	-	-	Control: analysis correct in context.
+251	A_OK	-	-	Control: analysis correct in context.
+719	A_OK	-	-	Control: analysis correct in context.
+716	A_OK	-	-	Control: analysis correct in context.
+989	A_OK	-	-	Control: analysis correct in context.
+72	A_OK	-	-	Control: analysis correct in context.
+656	A_OK	-	-	Control: analysis correct in context.
+665	A_OK	-	-	Control: analysis correct in context.
+449	A_OK	-	-	Control: analysis correct in context.
+58	A_OK	-	-	Control: analysis correct in context.
+249	A_OK	-	-	Control: analysis correct in context.
+55	A_OK	-	-	Control: analysis correct in context.
+634	A_OK	-	-	Control: analysis correct in context.
+151	A_OK	-	-	Control: analysis correct in context.
+325	A_OK	-	-	Control: analysis correct in context.
+473	A_OK	-	-	Control: analysis correct in context.
+162	A_OK	-	-	Control: analysis correct in context.
+612	A_OK	-	-	Control: analysis correct in context.
+135	A_OK	-	-	Control: analysis correct in context.
+650	A_OK	-	-	Control: analysis correct in context.
+345	A_OK	-	-	Control: analysis correct in context.
+639	A_OK	-	-	Control: analysis correct in context.
+938	A_OK	-	-	Control: analysis correct in context.
+781	A_OK	-	-	Control: analysis correct in context.
+203	A_OK	-	-	Control: analysis correct in context.
+116	A_OK	-	-	Control: analysis correct in context.
+661	A_OK	-	-	Control: analysis correct in context.
+945	A_OK	-	-	Control: analysis correct in context.
+730	A_OK	-	-	Control: analysis correct in context.
+211	A_OK	-	-	Control: analysis correct in context.
+421	A_OK	-	-	Control: analysis correct in context.
+110	A_OK	-	-	Control: analysis correct in context.
+621	A_OK	-	-	Control: analysis correct in context.
+815	A_OK	-	-	Control: analysis correct in context.
+73	A_OK	-	-	Control: analysis correct in context.
+643	A_OK	-	-	Control: analysis correct in context.
+70	A_OK	-	-	Control: analysis correct in context.
+706	A_OK	-	-	Control: analysis correct in context.
+231	A_OK	-	-	Control: analysis correct in context.
+562	A_OK	-	-	Control: analysis correct in context.
+777	A_OK	-	-	Control: analysis correct in context.
+602	A_OK	-	-	Control: γε is better labelled particle, but analysis agrees.
+481	A_OK	-	-	Control: analysis correct in context.
+889	A_OK	-	-	Control: analysis correct in context.
+352	A_OK	-	-	Control: analysis correct in context.
+526	A_OK	-	-	Control: analysis correct in context.
+957	A_OK	-	-	Control: analysis correct in context.
+512	A_OK	-	-	Control: analysis correct in context.
+409	A_OK	-	-	Control: analysis correct in context.
+336	A_OK	-	-	Control: analysis correct in context.
+278	A_OK	-	-	Control: analysis correct in context.
+202	A_OK	-	-	Control: analysis correct in context.
+801	A_OK	-	-	Control: analysis correct in context.
+892	A_OK	-	-	Control: analysis correct in context.
+272	A_OK	-	-	Control: analysis correct in context.
+93	A_OK	-	-	Control: analysis correct in context.
+654	A_OK	-	-	Control: analysis correct in context.
+337	A_OK	-	-	Control: analysis correct in context.
+594	A_OK	-	-	Control: analysis correct in context.
+559	A_OK	-	-	Control: analysis correct in context.
+387	A_OK	-	-	Control: analysis correct in context.
+833	A_OK	-	-	Control: analysis correct in context.
+506	A_OK	-	-	Control: analysis correct in context.
+323	A_OK	-	-	Control: analysis correct in context.
+694	A_OK	-	-	Control: analysis correct in context.
+995	A_OK	-	-	Control: analysis correct in context.
+946	A_OK	-	-	Control: analysis correct in context.
+580	A_OK	-	-	Control: analysis correct in context.
+979	A_OK	-	-	Control: analysis correct in context.
+185	A_OK	-	-	Control: analysis correct in context.
+867	A_OK	-	-	Control: analysis correct in context.
+386	A_OK	-	-	Control: analysis correct in context.
+171	A_OK	-	-	Control: analysis correct in context.
+552	A_OK	-	-	Control: analysis correct in context.
