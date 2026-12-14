@@ -7,13 +7,13 @@
   lines    FILE.html  a Wikisource page whose lines start with the Stephanus page or letter
                       (M. S. Solovyov's Crito, 1893, public domain: "43 Сократ. …", "b Сократ. …")
 usage: extract_plato_tr.py MODE FILE OUT.json
-Where the source has no mark for a section (Karpov: Charm. 153d, 155c; La. 186c, 194b, 195c; Lamb: Ion 539d), the section
+Where the source has no mark for a section (Karpov: Charm. 153d, 155c; La. 186c, 194b, 195c; Prt. 312d, 319e, 337b, 349b, 357b, 361b; Men. 82b; Grg. 447a, 447d, 476e, 483e, 499d, 505c, 523b, 526e; Lamb: Ion 539d, Prt. 332c), the section
 was split off by hand in the JSON at the nearest sentence boundary matching the Greek.
 """
 import re, json, html, sys
 
 mode, src, out = sys.argv[1:4]
-FIX = {'12d': '102d'} if 'Федон' in src else {}   # a Wikisource typo in an anchor (Phaedo 102d)
+FIX = {'12d': '102d'} if 'Федон' in src else {'366e': '526e'} if 'Горгиас' in src else {}   # Wikisource typos in anchors (Phaedo 102d, Gorgias 526e)
 s = open(src, encoding='utf8').read()
 sec = {}
 
@@ -52,9 +52,15 @@ elif mode == 'karpov':
     t = re.split(r'Примечания', t)[0]
     parts = re.split(r'@@SEC (\d+[a-e])@@', t)
     # the first speech starts before the first margin mark: Ἐuthyphro "Что за новость, Сократ! ты прекратил свои | 2."
+    # everything after the list of persons (and the rule under it) belongs to the first section, speaker or not
+    # (Laches "Лиз. Вы, Никиас…", Charmides "Возвратившись накануне…", Gorgias "Калл. Так-то…")
     head = parts[0].split('ЛИЦА РАЗГОВАРИВАЮЩИЕ')[-1]
-    head = re.split(r'(?=(?:Эвт|Эхекр|Сокр|Крит)\. )', head, maxsplit=1)
-    lead = head[1] if len(head) > 1 else ''
+    if 'hr-custom' in head:
+        lead = head.split('}', 1)[1] if '}' in head.split('hr-custom', 1)[1] else ''
+        lead = lead.split('}')[-1] if '}' in lead else lead
+    else:
+        head = re.split(r'(?=(?:Эвт|Эхекр|Сокр|Крит)\. )', head, maxsplit=1)
+        lead = head[1] if len(head) > 1 else ''
     for i in range(1, len(parts), 2):
         k = parts[i]
         k = FIX.get(k, k)
