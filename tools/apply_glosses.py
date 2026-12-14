@@ -25,7 +25,11 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     # drop stray punctuation tokens (e.g. ',' that inherited a neighbour's lemma and parse);
     # the punctuation stays in the section text. Remaps section ranges, constructions (C) and idioms (I).
     drop = [i for i, w in enumerate(d['W']) if w[0] != '[…]' and not any(c.isalpha() for c in w[0])
-            or w[0] == 'γ' and d['L'][w[1]][0] == 'γ']   # GLAUx's stray "γ" (a line mark of its source, Phaedo 57a …)
+            or w[0] == 'γ' and d['L'][w[1]][0] == 'γ'    # GLAUx's stray "γ" (a line mark of its source, Phaedo 57a …)
+            or w[0].startswith('SPEAKER=')]              # GLAUx's speaker marks taken as words (Alcibiades I 115e …)
+    if any(w[0].startswith('SPEAKER=') for w in d['W']):
+        for pg in d['pages']:
+            for sec in pg[1]: sec[1] = re.sub(r'\s*SPEAKER=\S+', '', sec[1]).strip()
     if any(w[0] == 'γ' and d['L'][w[1]][0] == 'γ' for w in d['W']):
         for pg in d['pages']:
             for sec in pg[1]: sec[1] = re.sub(r'(?<=[\s;·.,])γ\s+', '', sec[1])
@@ -523,6 +527,13 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
             if w[1] == idx[_sw] and d['P'][w[2]][0] != 'particle':
                 par = par if par is not None else _pidx(d, 'particle')
                 w[2] = par; n += 1
+    # ἐπεί is a conjunction (temporal/causal), never a particle (LSJ s.v.); GLAUx sometimes tags it particle
+    if 'ἐπεί' in idx:
+        cj = None
+        for w in W:
+            if w[1] == idx['ἐπεί'] and d['P'][w[2]][0] == 'particle':
+                cj = cj if cj is not None else _pidx(d, 'conjunction')
+                w[2] = cj; n += 1
     if n:
         cnt = {}
         for w in W:
