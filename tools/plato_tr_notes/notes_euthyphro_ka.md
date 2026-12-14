@@ -4,7 +4,7 @@ This is translated from the Greek in euthyphro_grc.json, not from the Russian. E
 
 ## Terminology (used the same way throughout)
 - ὅσιον / ἀνόσιον — ღვთისმოსავი / უღვთო; ὁσιότης — ღვთისმოსაობა; ἀνοσιότης — უღვთოობა.
-- εὐσεβές / ἀσεβές — ღვთისმოშიში / ღვთისმოუშიში; εὐσέβεια — ღვთისმოშიშობა; ἀσέβεια (the charge against Socrates) — ღვთისმოუშიშობა. These keep ὅσιον and εὐσεβές apart and give each its own opposite.
+- εὐσεβές / ἀσεβές — ღვთისმოშიში / უღმერთო; εὐσέβεια — ღვთისმოშიშობა; ἀσέβεια (the charge against Socrates) — უღმერთობა. These keep ὅσιον and εὐσεβές apart and give each its own opposite.
 - θεοφιλές / θεομισές — ღმერთთა საყვარელი / ღმერთთა საძულველი; προσφιλὲς τοῖς θεοῖς — ღმერთთათვის სათნო; φίλον τοῖς θεοῖς (15b–c) — ღმერთებისთვის საყვარელი. This keeps the link with θεοφιλές that the argument in 15c depends on.
 - φιλούμενον / φιλοῦν — საყვარელი / მოყვარული; φερόμενον / φέρον — ტარებული / მტარებელი; ἀγόμενον / ἄγον — წაყვანილი / წამყვანი; ὁρώμενον / ὁρῶν — დანახული / მხედველი; γιγνόμενον — ქმნადი (γίγνεται — იქმნება); πάσχον — განმცდელი.
 - θεραπεία — მოვლა; ὑπηρετική — მსახურება; ὑπηρέται — მსახურები.
@@ -32,3 +32,6 @@ These are the same places as in notes_euthyphro_ru2.md:
 - 13b ἡ δέ γε βοηλατικὴ βοῶν — the ellipsis is kept ("ხოლო მეხრეობა — ხარების").
 - 14c τὸν ἐρῶντα τῷ ἐρωμένῳ — translated as printed ("მიჯნური სატრფოს მიჰყვეს", the lover must follow the beloved). The variant ἐρωτῶντα / ἐρωτωμένῳ (questioner / questioned) is the one Fowler follows.
 - 15c ἄλλο τι ἢ θεοφιλές — "განა სხვა რამ ხდება, თუ არა ღმერთთა საყვარელი?" (is it anything other than dear to the gods?).
+
+
+2026-12-14: at the user's request ἀσέβεια = უღმერთობა (as in the dictionary glosses), ἀσεβής = უღმერთო, ἀσεβέω = უღმერთოდ მოქმედება.
