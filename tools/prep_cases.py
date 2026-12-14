@@ -65,7 +65,7 @@ def auto(d, i, lem, pa):
     p = P[W[seq[0]][2]][0]
     c1 = case(p)
     if p.startswith('definite article') or p.startswith('crasis of ὁ'):
-        return c1 if c1 in al else None
+        return c1 if c1 and c1 in al else None
     if not c1 or c1 not in al:
         return None
     if c1 != 'g' or p.startswith('relative pronoun'):

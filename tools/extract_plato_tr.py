@@ -29,9 +29,15 @@ if mode == 'perseus':
     body = re.sub(r'<said[^>]*who="#?([^"]+)"[^>]*>', r' @@SP \1@@ ', body)
     body = html.unescape(re.sub(r'<[^>]+>', ' ', body))
     parts = re.split(r'@@SEC (\d+[a-e])@@', body)
+    keys = parts[1::2]
+    for j, k in enumerate(keys):   # a section mark printed twice where the one before is missing (Hippias Major: 302e, 302e = 302d, 302e)
+        if k in keys[j + 1:] and k[-1] != 'a':
+            prev = k[:-1] + chr(ord(k[-1]) - 1)
+            if prev not in keys:
+                keys[j] = prev
     for i in range(1, len(parts), 2):
         t = re.sub(r'@@SP [^@]*@@', ' ', parts[i + 1]).replace('@@P@@', ' ')
-        sec[parts[i]] = clean(t)
+        sec[keys[i // 2]] = clean(t)
 elif mode == 'karpov':
     t = s[s.find('prp-pages-output'):]
     t = re.sub(r'<sup[^>]*class="reference".*?</sup>', '', t, flags=re.S)                     # footnote marks
