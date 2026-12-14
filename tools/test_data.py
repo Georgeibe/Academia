@@ -99,7 +99,9 @@ for rel in files:
     for key in ('S', 'Q'):   # provenance and review status (tools/provenance.py)
         if key in d and len(d[key]) != len(W):
             fail(f"{tid}: {key} has {len(d[key])} entries for {len(W)} words: rerun tools/provenance.py {tid}")
-    if 'I' not in d: fail(f'{tid}: idiom marks missing: run tools/idioms.py')   # every text, new ones included
+    if 'I' not in d: fail(f'{tid}: idiom marks missing: run tools/idioms.py')
+    caps = [w[0] for w in W if any(c.isupper() and p.islower() for p, c in zip(w[0], w[0][1:]))]   # ζητουΜένων (GLAUx Meno)
+    if caps: fail(f'{tid}: capital letter inside a word: {caps[:5]} (tools/text_corrections.tsv)')   # every text, new ones included
     if 'Q' in d and ('AF' not in d or len(d.get('PG', [])) != len(P)):   # other analyses (tools/alt_forms.py, after provenance.py)
         fail(f'{tid}: other analyses missing or stale: rerun tools/alt_forms.py')
     if 'Q' in d and set(d['Q']) - set('mihad'): fail(f"{tid}: unknown review status {set(d['Q']) - set('mihad')}")
