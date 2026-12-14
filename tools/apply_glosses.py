@@ -365,6 +365,11 @@ for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
     elif corr not in txt:
         print('text correction: not found', t, sec, orig)
         continue
+    # punctuation glued to a word in the source (ζητητήν ·ἐπεὶ, Charm. 175e): the token is the word alone
+    for w in d['W']:
+        if len(w[0]) > 1 and w[0][0] in '·;' and w[0] != unicodedata.normalize('NFC', w[0][1:]):
+            w[0] = w[0][1:]
+    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     # the word tokens follow the corrected spelling (καί τοι → καίτοι: the tokens καί + τοι stay, inside the one word)
     _st = lambda w: w.strip('«»“”.,·;:!?()—')
     ow, cw = [_st(x) for x in orig.split()], [_st(x) for x in corr.split()]
