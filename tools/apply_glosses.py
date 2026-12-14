@@ -429,47 +429,62 @@ for _f in glob.glob(os.path.join(here, '..', 'data', '*.json')):
     if isinstance(_d, dict) and 'P' in _d:
         for _p in _d['P']:
             _PRU.setdefault(_p[0], _p[1])
-from token_select import token_hits
+from token_select import token_hits, equivalent
 _TF = {}
 for line in open(os.path.join(here, 'token_fixes.tsv'), encoding='utf-8'):
     if line.strip() and not line.startswith('#'):
         t, sec, form, lem, en_p = [unicodedata.normalize('NFC', x) for x in line.rstrip('\n').split('|')]
         _TF.setdefault(t, []).append((sec, form, lem, en_p))
-for t, fixes in _TF.items():
-    f = os.path.join(here, '..', 'data', t + '.json')
-    d = json.load(open(f, encoding='utf-8'))
-    idx = {unicodedata.normalize('NFC', l[0]): i for i, l in enumerate(d['L'])}
-    n = 0
-    for sec, form, lem, en_p in fixes:
-        hits = token_hits(d, sec, form)
-        if not hits:
-            print('token fix: not found', t, sec, form); continue
-        for i in hits:
-            w = d['W'][i]
-            if lem:
-                import lemma_entries as _le
-                if lem not in idx and _le.ibo_key(lem) in idx and lem in _le.IBO2MAIN and lem not in _le.EIMI_HOMOGRAPH:
-                    lem = _le.ibo_key(lem)       # εἶμι-only lemma already renamed by lemma_entries
-                if lem not in idx:
-                    if lem in _ALL:
-                        src = _ALL[lem]; d['L'].append(list(src[:5]) + [0] + list(src[6:]))
-                    else:
-                        h, pos, e, r, k = _NEW[lem]
-                        d['L'].append([lem, h, pos, en.get(lem, e), ru.get(lem, r), 0, ka.get(lem, k)])
-                    idx[lem] = len(d['L']) - 1
-                w[1] = idx[lem]
-            w[2] = _pidx(d, en_p)
-            tm = re.match(r'verb: (\w+) [\w/]+ (\w+)', en_p)
-            if tm:
-                w[3] = _TN.get(tm.group(1), w[3]); w[4] = _MD.get(tm.group(2).rstrip(','), w[4])
-            n += 1
-    cnt = {}
-    for w in d['W']:
-        cnt[w[1]] = cnt.get(w[1], 0) + 1
-    for i, l in enumerate(d['L']):
-        l[5] = cnt.get(i, 0)
-    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print(t, 'token fixes', n)
+def _apply_token_fixes(final=False):
+  for t, fixes in _TF.items():
+      f = os.path.join(here, '..', 'data', t + '.json')
+      d = json.load(open(f, encoding='utf-8'))
+      idx = {unicodedata.normalize('NFC', l[0]): i for i, l in enumerate(d['L'])}
+      n = 0
+      force = {}   # token -> number of the last line naming it (that decision is in force)
+      for k, (sec, form, lem, en_p) in enumerate(fixes):
+          for i in token_hits(d, sec, form): force[i] = k
+      for k, (sec, form, lem, en_p) in enumerate(fixes):
+          hits = token_hits(d, sec, form)
+          if not hits:
+              print('token fix: not found', t, sec, form); continue
+          if final:   # only tokens where a later site-wide rule changed the decision beyond the documented conventions
+              hits = [i for i in hits if force[i] == k and not equivalent(lem, en_p, d['L'][d['W'][i][1]][0], d['L'][d['W'][i][1]][2],
+                      d['P'][d['W'][i][2]][0] if d['W'][i][2] is not None else '', d['W'][i][0],
+                      (d['W'][i - 1][0] if i else '', d['W'][i + 1][0] if i + 1 < len(d['W']) else ''))]
+              for i in hits: print('  individual decision restored:', t, sec, form, '|', d['L'][d['W'][i][1]][0], d['P'][d['W'][i][2]][0], '->', lem or '(lemma kept)', en_p)
+          for i in hits:
+              w = d['W'][i]
+              if lem:
+                  import lemma_entries as _le
+                  if lem not in idx and _le.ibo_key(lem) in idx and lem in _le.IBO2MAIN and lem not in _le.EIMI_HOMOGRAPH:
+                      lem = _le.ibo_key(lem)       # εἶμι-only lemma already renamed by lemma_entries
+                  if lem not in idx:
+                      if lem in _ALL:
+                          src = _ALL[lem]; d['L'].append(list(src[:5]) + [0] + list(src[6:]))
+                      else:
+                          h, pos, e, r, k = _NEW[lem]
+                          d['L'].append([lem, h, pos, en.get(lem, e), ru.get(lem, r), 0, ka.get(lem, k)])
+                      idx[lem] = len(d['L']) - 1
+                  w[1] = idx[lem]
+              w[2] = _pidx(d, en_p)
+              tm = re.match(r'verb: (\w+) [\w/]+ (\w+)', en_p)
+              if tm:
+                  w[3] = _TN.get(tm.group(1), w[3]); w[4] = _MD.get(tm.group(2).rstrip(','), w[4])
+              n += 1
+      if final and not n: continue
+      cnt = {}
+      for w in d['W']:
+          cnt[w[1]] = cnt.get(w[1], 0) + 1
+      for i, l in enumerate(d['L']):
+          l[5] = cnt.get(i, 0)
+      if final:
+          for p_ in d['P']:
+              if len(p_) < 3: p_.append(parse_ka(p_[0]))
+      json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+      print(t, 'token fixes' + (' restored (final pass)' if final else ''), n)
+
+_apply_token_fixes()
 
 # ---------- οὔτε / μήτε / οὐδέ / μηδέ split into two tokens by the tagger ----------
 # The text has one word (οὔτε), the tagger made two (οὔ + τε), so the halves read "not" and "and".
@@ -980,6 +995,9 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     _ie += n
 print('εἶμι forms linked to their ἔρχομαι main entry', _ie)
+
+# ---------- individual decisions take priority over the site-wide rules above (tools/token_select.py: equivalent) ----------
+_apply_token_fixes(final=True)
 
 # syntax marks for the study texts (no treebank): rule-based, rebuilt after every change
 import constructions_rules

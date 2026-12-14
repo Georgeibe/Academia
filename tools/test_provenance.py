@@ -16,7 +16,7 @@ lines = [l.rstrip('\n').split('|') for l in open(os.path.join(here, 'token_fixes
 plain_tok = {}
 for x in lines:
     if '#' not in x[2] and ' ' not in x[2]: plain_tok.setdefault((x[0], x[1], U.normalize('NFC', x[2])), True)
-cache = {}; n = 0
+cache = {}; n2 = 0
 for t, sec, form, *_ in lines:
     if ('#' not in form and ' ' not in form) or t in REV: continue
     if t not in cache: cache[t] = json.load(open(os.path.join(here, '..', 'data', t + '.json'), encoding='utf8'))
@@ -33,23 +33,49 @@ for t, sec, form, *_ in lines:
         if t2 == t and s2 == sec and U.normalize('NFC', f2.split('#')[0].rpartition(' ')[2]) == base: named.update(token_hits(D, s2, f2))
     for i in others:
         if i not in named and D['Q'][i] == 'i': fails.append(f'{t} {sec} {form}: token {i + 1} marked checked but not corrected')
-    n += 1
-# 3. every line of token_fixes.tsv, fully reviewed texts included: its token must exist, carry the corrected
-#    and have review status i (or d: disputed, h: by a person); a line whose token is gone is stale
-allc = {}; nall = 0; later = 0
-for t, sec, form, lem, en_p, *_ in lines:
-    if t not in allc:
-        try: allc[t] = json.load(open(os.path.join(here, '..', 'data', t + '.json'), encoding='utf8'))
-        except FileNotFoundError: fails.append(f'{t}: no data file for token_fixes line {sec} {form}'); allc[t] = None
-    D = allc[t]
-    if D is None: continue
-    hits = token_hits(D, sec, form); nall += 1
-    if not hits: fails.append(f'token_fixes {t} {sec} {form}: no such token (stale line)'); continue
-    for i in hits:
-        w = D['W'][i]; L0 = D['L'][w[1]][0]; P0 = D['P'][w[2]][0] if w[2] is not None else ''
-        if U.normalize('NFC', P0) != U.normalize('NFC', en_p): later += 1   # changed again by a later site-wide step: info only
-        if 'Q' in D and D['Q'][i] not in 'idh': fails.append(f'token_fixes {t} {sec} {form}: status {D["Q"][i]!r}, not checked')
-print(f'all {nall} token_fixes lines found in the data and marked checked ({later} tokens since changed again by later site-wide steps)')
+    n2 += 1
+# 3. every line of token_fixes.tsv, fully reviewed texts included: its token must exist; the decision in force (the
+#    last line naming a token) must still be the card, lemma included, up to the documented conventions
+#    (tools/token_select.py: equivalent); a line overridden in full by a later one is stale; the token is marked checked
+from token_select import equivalent, last_fixes
+import re as _re
+_src = open(os.path.join(here, 'provenance.py'), encoding='utf8').read()
+_roles = open(os.path.join(here, 'roles.py'), encoding='utf8').read()
+REQ = set(eval(_re.search(r'TEXTS = (\{.*?\})\n', _roles, _re.S).group(1)))
+for l in _re.findall(r'TEXTS\.update\((.*)\)\n', _roles): REQ.update(eval(l))
+REQ.update(eval(_re.search(r'STUDY = (\[.*?\])', _src).group(1)))
+allc = {}
+for t in sorted(REQ | {x[0] for x in lines}):
+    try: allc[t] = json.load(open(os.path.join(here, '..', 'data', t + '.json'), encoding='utf8'))
+    except FileNotFoundError: fails.append(f'{t}: no data file'); allc[t] = None; continue
+    if t in REQ and ('Q' not in allc[t] or len(allc[t]['Q']) != len(allc[t]['W'])):
+        fails.append(f'{t}: review status Q missing or out of date (rerun tools/provenance.py)')
+for n, x in enumerate(lines):
+    if allc.get(x[0]) is not None and not token_hits(allc[x[0]], x[1], x[2]): fails.append(f'token_fixes {x[0]} {x[1]} {x[2]}: no such token (stale line)')
+F = last_fixes(lines, allc); inforce = {v[0] for v in F.values()}; nall = 0
+for n, x in enumerate(lines):
+    D = allc.get(x[0])
+    if D is not None and token_hits(D, x[1], x[2]) and n not in inforce:
+        fails.append(f'token_fixes {x[0]} {x[1]} {x[2]}: overridden in full by a later line (stale)')
+for (t, i), (n, lem, en) in F.items():
+    D = allc[t]; w = D['W'][i]; L = D['L'][w[1]]; P0 = D['P'][w[2]][0] if w[2] is not None else ''; nall += 1
+    nb = (D['W'][i - 1][0] if i else '', D['W'][i + 1][0] if i + 1 < len(D['W']) else '')
+    if not equivalent(lem, en, L[0], L[2], P0, w[0], nb):
+        fails.append(f'token_fixes {t} {lines[n][1]} {lines[n][2]}: card {L[0]} / {P0} differs from the decision {lem or "(lemma kept)"} / {en}')
+    elif 'Q' in D and D['Q'][i] not in 'idh': fails.append(f'token_fixes {t} {lines[n][1]} {lines[n][2]}: status {D["Q"][i]!r}, not checked')
+print(f'{nall} tokens with an individual decision: card agrees (documented conventions allowed); {len(REQ)} texts need review status')
+# 4. the conventions themselves (tools/token_select.py)
+E = lambda *a: equivalent(*a)
+for args, want in [(('', 'verb: present middle indicative, 3rd person plural', 'χρίω', 'verb', 'verb: present middle/passive indicative, 3rd person plural', 'χρίονται', ('', '')), True),
+                   (('', 'verb: aorist middle indicative, 3rd person plural', 'χρίω', 'verb', 'verb: aorist middle/passive indicative, 3rd person plural', 'ἐχρίσαντο', ('', '')), False),
+                   (('', 'definite article: genitive plural feminine', 'ὁ', 'definite article', 'definite article: genitive plural masculine', 'τῶν', ('', '')), False),
+                   (('', 'personal pronoun: dative singular masculine', 'ἐγώ', 'personal pronoun', 'personal pronoun: dative singular', 'μοι', ('', '')), True),
+                   (('', 'noun: accusative plural masculine', 'πρέσβυς', 'adjective', 'adjective: accusative plural masculine', 'πρέσβεις', ('', '')), True),
+                   (('ἐξέρχομαι', 'verb: present active subjunctive, 3rd person singular', 'ἔξειμι (εἶμι)', 'verb', 'verb: present active subjunctive, 3rd person singular', 'ἐξίῃ', ('', '')), True),
+                   (('ὅς', 'relative pronoun: nominative singular neuter', 'ὅστις', 'relative pronoun', 'relative pronoun: nominative singular neuter', 'ὅ', ('', 'τι')), True),
+                   (('ὅς', 'relative pronoun: nominative singular neuter', 'ὅστις', 'relative pronoun', 'relative pronoun: nominative singular neuter', 'ὅ', ('', 'καί')), False),
+                   (('πείθω', 'verb: present active indicative, 1st person singular', 'πειθώ', 'noun', 'verb: present active indicative, 1st person singular', 'πείθω', ('', '')), False)]:
+    if E(*args) != want: fails.append(f'convention case {args[0] or args[2]} {args[1]!r} vs {args[4]!r}: expected {want}')
 for f in fails: print('FAIL', f)
-print(f'provenance: selector cases and {n} token_fixes lines with #n / previous word; FAIL: {len(fails)}')
+print(f'provenance: selector cases and {n2} token_fixes lines with #n / previous word; FAIL: {len(fails)}')
 sys.exit(1 if fails else 0)

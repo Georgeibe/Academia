@@ -16,7 +16,7 @@ corrections there show as G.
 usage: provenance.py [text …]   (needs /tmp/gt/glaux/xml; rerun after apply_glosses.py)"""
 import sys, os, re, json, unicodedata as U
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from token_select import token_hits
+from token_select import token_hits, equivalent, last_fixes
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GX = '/tmp/gt/glaux/xml/'
 src = open(os.path.join(ROOT, 'tools/roles.py'), encoding='utf8').read()
@@ -91,11 +91,10 @@ for l in open(os.path.join(ROOT, 'tools/review_log.tsv'), encoding='utf8'):
     if l.strip() and not l.startswith('#'):
         x = l.rstrip('\n').split('|')
         if x[1] == 'all' and x[2] == 'ai': REVIEWED[x[0]] = x
-FIXED = set()   # single-token corrections decided one by one
-for l in open(os.path.join(ROOT, 'tools/token_fixes.tsv'), encoding='utf8'):
-    if l.strip() and not l.startswith('#'):
-        x = l.rstrip('\n').split('|')
-        if len(x) > 2: FIXED.add((x[0], x[1], nfc(x[2])))   # form as in the file: '#n' and 'previous word' kept
+FIXLINES = [l.rstrip('\n').split('|') for l in open(os.path.join(ROOT, 'tools/token_fixes.tsv'), encoding='utf8') if l.strip() and not l.startswith('#')]
+FORCE = {}   # text -> {token: (line, lemma, parse)} single-token corrections decided one by one, last line in force
+def _force(text, d):
+    FORCE[text] = {i: v for (t, i), v in last_fixes([x for x in FIXLINES if x[0] == text], {text: d}).items()}
 HUMAN = set()
 _hp = os.path.join(ROOT, 'tools/review_human.tsv')
 if os.path.exists(_hp):
@@ -119,12 +118,15 @@ def gorman(text, d, S, Q):
                     break
     return n
 def status(text, d, sec, S, Q):
-    """Q from procedures actually carried out: token_fixes (one by one), review_log (whole text), review_human."""
-    W = d['W']
-    for (t_, sc, fm) in FIXED:   # exactly the tokens apply_glosses.py corrected (tools/token_select.py)
-        if t_ == text:
-            for i in token_hits(d, sc, fm): Q[i] = 'i'
+    """Q from procedures actually carried out: review_log (whole text), token_fixes (one by one), review_human."""
+    W = d['W']; _force(text, d)
     if text in REVIEWED: Q[:] = ['i' if q == 'a' else q for q in Q]
+    # the token's own decision (the last line naming it) counts only while the card still agrees with it
+    # (tools/token_select.py: equivalent); a card changed since then is no longer the checked analysis
+    for (i, (n, lem, en)) in FORCE[text].items():
+        w = W[i]; nb = (W[i - 1][0] if i else '', W[i + 1][0] if i + 1 < len(W) else '')
+        ok = equivalent(lem, en, d['L'][w[1]][0], d['L'][w[1]][2], d['P'][w[2]][0] if w[2] is not None else '', w[0], nb)
+        if Q[i] != 'd': Q[i] = 'i' if ok else 'a'
 def run_study(text):
     """Study texts without a treebank: the site's own tagging (DEVELOPMENT.md, Study materials)."""
     dataf = os.path.join(ROOT, 'data', text + '.json'); d = json.load(open(dataf, encoding='utf8'))
