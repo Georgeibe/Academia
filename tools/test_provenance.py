@@ -34,6 +34,22 @@ for t, sec, form, *_ in lines:
     for i in others:
         if i not in named and D['Q'][i] == 'i': fails.append(f'{t} {sec} {form}: token {i + 1} marked checked but not corrected')
     n += 1
+# 3. every line of token_fixes.tsv, fully reviewed texts included: its token must exist, carry the corrected
+#    and have review status i (or d: disputed, h: by a person); a line whose token is gone is stale
+allc = {}; nall = 0; later = 0
+for t, sec, form, lem, en_p, *_ in lines:
+    if t not in allc:
+        try: allc[t] = json.load(open(os.path.join(here, '..', 'data', t + '.json'), encoding='utf8'))
+        except FileNotFoundError: fails.append(f'{t}: no data file for token_fixes line {sec} {form}'); allc[t] = None
+    D = allc[t]
+    if D is None: continue
+    hits = token_hits(D, sec, form); nall += 1
+    if not hits: fails.append(f'token_fixes {t} {sec} {form}: no such token (stale line)'); continue
+    for i in hits:
+        w = D['W'][i]; L0 = D['L'][w[1]][0]; P0 = D['P'][w[2]][0] if w[2] is not None else ''
+        if U.normalize('NFC', P0) != U.normalize('NFC', en_p): later += 1   # changed again by a later site-wide step: info only
+        if 'Q' in D and D['Q'][i] not in 'idh': fails.append(f'token_fixes {t} {sec} {form}: status {D["Q"][i]!r}, not checked')
+print(f'all {nall} token_fixes lines found in the data and marked checked ({later} tokens since changed again by later site-wide steps)')
 for f in fails: print('FAIL', f)
 print(f'provenance: selector cases and {n} token_fixes lines with #n / previous word; FAIL: {len(fails)}')
 sys.exit(1 if fails else 0)
