@@ -99,6 +99,7 @@ for rel in files:
     for key in ('S', 'Q'):   # provenance and review status (tools/provenance.py)
         if key in d and len(d[key]) != len(W):
             fail(f"{tid}: {key} has {len(d[key])} entries for {len(W)} words: rerun tools/provenance.py {tid}")
+    if 'I' not in d: fail(f'{tid}: idiom marks missing: run tools/idioms.py')   # every text, new ones included
     if 'Q' in d and ('AF' not in d or len(d.get('PG', [])) != len(P)):   # other analyses (tools/alt_forms.py, after provenance.py)
         fail(f'{tid}: other analyses missing or stale: rerun tools/alt_forms.py')
     if 'Q' in d and set(d['Q']) - set('mihad'): fail(f"{tid}: unknown review status {set(d['Q']) - set('mihad')}")
