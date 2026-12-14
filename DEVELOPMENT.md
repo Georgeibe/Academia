@@ -5,6 +5,7 @@ A small static website for reading Ancient Greek texts. Tap any word to see its 
 Texts:
 - Plato, *Apology of Socrates* (Stephanus pages 17–42), with English and Russian translations.
 - Plato, *Euthyphro* (2–16), *Crito* (43–54) and *Phaedo* (57–118), with English and Russian translations.
+- Plato, *Alcibiades I* (103–135, id `alcibiades`) and *Hippias Major* (281–304, id `hippiasmajor`): GLAUx `0059-013.xml`, `0059-025.xml` (automatic), the same pipeline; English W. R. M. Lamb / H. N. Fowler (Perseus eng2, CC BY-SA; in Hippias Major Perseus prints 302e twice for 302d, 302e — `extract_plato_tr.py` corrects a repeated mark when the one before is missing), Russian Karpov (1863; no separate 118b, 122e in Alcibiades, 298c in Hippias). Text ids must be letters only (the router reads `#id-page-section`). GLAUx speaker marks (`SPEAKER=…`) are dropped by `apply_glosses.py`.
 - Xenophon, *Anabasis*, Books I–VII, with English translation.
 - Xenophon, *Cyropaedia*, *Memorabilia*, *Apology of Socrates*, *Symposium* and *Oeconomicus*, with English, Russian and Georgian translations.
 

@@ -64,6 +64,8 @@ The growing library includes:
 | Plato | Euthyphro |
 | Plato | Crito |
 | Plato | Phaedo |
+| Plato | Alcibiades I |
+| Plato | Hippias Major |
 | Xenophon | Anabasis — Books I–VII |
 | Xenophon | Cyropaedia — Books I–VIII |
 | Xenophon | Memorabilia — Books I–IV |
@@ -323,7 +325,7 @@ Particular acknowledgement is due to:
 - [GLAUx](https://github.com/alekkeersmaekers/glaux), Alek Keersmaekers and KU Leuven — annotated Ancient Greek linguistic corpus.
 - [Vanessa Gorman's Greek Dependency Treebanks](https://github.com/vgorman1/Greek-Dependency-Trees) — manually annotated Greek texts.
 - [Greek Study App](https://github.com/claypotfrog/GNTSP), Jeff Jansen — lexical resources.
-- [Wikisource](https://ru.wikisource.org/) — public-domain Russian translations of Plato: V. N. Karpov (Euthyphro, Phaedo; 1863) and M. S. Solovyov (Crito).
+- [Wikisource](https://ru.wikisource.org/) — public-domain Russian translations of Plato: V. N. Karpov (Euthyphro, Phaedo, Alcibiades I, Hippias Major; 1863) and M. S. Solovyov (Crito).
 - Greek Learner Texts Project — transcription of educational Greek texts.
 - The authors and editors of classical Greek dictionaries, grammars, textbooks, translations, and commentaries.
 - Levan Berdzenishvili — permission to include his Georgian translation of Plato's Apology of Socrates.

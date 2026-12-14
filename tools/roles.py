@@ -7,7 +7,7 @@ usage: roles.py [text ...]   (default: all texts in TEXTS; needs the GLAUx clone
 import sys, os, re, json, collections, unicodedata as U
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GX = '/tmp/gt/glaux/xml/'
-TEXTS = {'apology': ('0059-002', None), 'euthyphro': ('0059-001', None), 'crito': ('0059-003', None), 'phaedo': ('0059-004', None), 'alcibiades1': ('0059-013', None), 'hippiasmajor': ('0059-025', None),
+TEXTS = {'apology': ('0059-002', None), 'euthyphro': ('0059-001', None), 'crito': ('0059-003', None), 'phaedo': ('0059-004', None), 'alcibiades': ('0059-013', None), 'hippiasmajor': ('0059-025', None),
          'xapology': ('0032-005', None), 'symposium': ('0032-004', None), 'oeconomicus': ('0032-003', None)}
 TEXTS.update({f'anabasis-{n}': ('0032-006', str(n)) for n in range(1, 8)})
 TEXTS.update({f'cyropaedia-{n}': ('0032-007', str(n)) for n in range(1, 9)})
