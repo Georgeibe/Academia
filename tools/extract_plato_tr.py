@@ -27,6 +27,7 @@ def clean(t):
 if mode == 'perseus':
     body = s[s.find('<body'):]
     body = re.sub(r'<note.*?</note>', '', body, flags=re.S)
+    body = re.sub(r'<bibl[^>]*>(.*?)</bibl>', lambda m: ' [' + re.sub(r'<[^>]+>', '', m.group(1)).strip() + '] ', body, flags=re.S)   # source of a quotation: editorial, bracketed
     body = re.sub(r'<milestone(?=[^>]*unit="section")[^>]*\bn="(\d+[a-e])"[^>]*/>', r'@@SEC \1@@', body)
     body = re.sub(r'<milestone[^>]*unit="para"[^>]*/>', '@@P@@', body)
     body = re.sub(r'<said[^>]*who="#?([^"]+)"[^>]*>', r' @@SP \1@@ ', body)
