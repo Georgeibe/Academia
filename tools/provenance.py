@@ -10,6 +10,7 @@ Writes into data/<text>.json (one character per token of W, like R from tools/ro
        recorded in tools/review_log.tsv · h checked by a person (tools/review_human.tsv) ·
      a automatic, not further checked (also cards changed only by site-wide rules) · d ambiguous/disputed (AC)
   AC alternative readings in context: {token number: [[lemma, parse, note], …]} from tools/alt_context.tsv
+  TN textual notes (variant readings): {token number: [en, ru, ka]} from tools/text_notes.tsv
 Hand annotation is decided per sentence (GLAUx analysis="manual"), never for a whole work. Anabasis I and III take
 Gorman's morphology (tools/merge_gorman.py); their cards are compared with Gorman's original trees, so editorial
 corrections there show as G.
@@ -86,6 +87,10 @@ ALT = {}
 for l in open(os.path.join(ROOT, 'tools/alt_context.tsv'), encoding='utf8'):
     if l.startswith('#') or not l.strip(): continue
     x = l.rstrip('\n').split('|'); ALT.setdefault(x[0], []).append(x)
+TNOTE = {}   # textual notes on a word (variant readings): tools/text_notes.tsv text|page.section|form[#n]|en|ru|ka -> d['TN'] {token number: [en, ru, ka]}
+for l in open(os.path.join(ROOT, 'tools/text_notes.tsv'), encoding='utf8'):
+    if l.startswith('#') or not l.strip(): continue
+    x = l.rstrip('\n').split('|'); TNOTE.setdefault(x[0], []).append(x)
 REVIEWED = {}   # text -> procedure (whole-text card reviews actually carried out)
 for l in open(os.path.join(ROOT, 'tools/review_log.tsv'), encoding='utf8'):
     if l.strip() and not l.startswith('#'):
@@ -189,6 +194,14 @@ def run(text):
     d['S'] = ''.join(S); d['Q'] = ''.join(Q)
     if AC: d['AC'] = AC
     else: d.pop('AC', None)
+    TN = {}
+    for x in TNOTE.get(text, []):
+        idx = [i for i in sec.get(x[1], []) if nfc(W[i][0]) == nfc(x[2].split('#')[0])]
+        n = int(x[2].split('#')[1]) if '#' in x[2] else 1
+        if len(idx) >= n: TN[str(idx[n - 1] + 1)] = x[3:6]
+        else: print(text, 'text_notes: not found', x[1], x[2])
+    if TN: d['TN'] = TN
+    else: d.pop('TN', None)
     json.dump(d, open(dataf, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     import collections
     print(text, dict(collections.Counter(S)), dict(collections.Counter(Q)), 'alternatives', len(AC))

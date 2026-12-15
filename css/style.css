@@ -408,3 +408,4 @@ table.psum th{font:600 12px system-ui,sans-serif;text-align:left}
 #card .grip span{width:56px;height:5px;border-radius:3px;background:currentColor;opacity:.35}
 #card .grip:hover span,#card .grip:focus-visible span,#card.drag .grip span{opacity:.7}
 #card.drag{transition:none;user-select:none}#card.drag .grip{cursor:grabbing}
+.prov .tnote { margin-top: .35em; font-style: italic; }
