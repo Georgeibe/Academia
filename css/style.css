@@ -146,7 +146,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 .bm svg{width:18px;height:30px;display:block;margin:7px auto auto;fill:#c62828;fill-opacity:.18;stroke:#c62828;stroke-width:1.6;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25));transition:fill-opacity .15s}
 .bm[aria-pressed=true] svg{fill-opacity:1}
 .bm:active svg{fill-opacity:.6}
-body.reading .top .lang{margin-right:30px}   /* room for the bookmark, which sits just left of the language switcher */
+body.reading .top .lang{margin-right:30px}   /* room for the bookmark, which sits just right of the language switcher */
 .sec.bmk>.m{color:#c62828;font-weight:700}
 .sec.bmk>.m::before{content:"";display:inline-block;width:.55em;height:.85em;margin-right:.25em;background:#c62828;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);vertical-align:-.05em}
 #toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-150%);z-index:40;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:14px;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:transform .2s,opacity .2s;pointer-events:none}
