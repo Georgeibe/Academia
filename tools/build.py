@@ -30,6 +30,10 @@ for i, w in enumerate(W):
         continue
     _W.append(w)
 W = _W
+_q = False   # GLAUx gives quotation marks as the entity text '&quot;' (Theaetetus, Sophist): alternate opening and closing marks
+for w in W:
+    if w['form'] in ('&quot;', '"'):
+        w['form'] = w['lemma'] = '”' if _q else '“'; _q = not _q
 for w in W:
     w['joined'] = w['form'].startswith('-')
     w['form'] = N(w['form']).lstrip('-')
@@ -271,7 +275,7 @@ for w in words:
         seen.add(k); db.execute('insert into search values (?,?,?)', k)
 
 # verses (with punctuation)
-NOSPACE_BEFORE = set(',.;:·’)]»!?')
+NOSPACE_BEFORE = set(',.;:·’)]»!?”')
 verses = collections.OrderedDict()
 for w in W:
     if w['ch'] == 0:
@@ -281,7 +285,7 @@ for (ch, vs), ws in verses.items():
     text = ''
     for w in ws:
         f = w['form']
-        if text and not w['joined'] and not (w.get('punct') and f[:1] in NOSPACE_BEFORE) and not text.endswith(('(', '«')):
+        if text and not w['joined'] and not (w.get('punct') and f[:1] in NOSPACE_BEFORE) and not text.endswith(('(', '«', '“')):
             text += ' '
         text += f
     real = [w for w in ws if not w.get('punct')]

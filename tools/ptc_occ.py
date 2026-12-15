@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ver
 import ptc_att as PA
 
 ROOT = PA.ROOT; DATA = os.path.join(ROOT, 'data'); OUT = os.path.join(DATA, 'ptco')
-TEXTS = [('apology', 'apology', None, 'Apol.'), ('euthyphro', 'euthyphro', None, 'Euthphr.'), ('crito', 'crito', None, 'Crit.'), ('phaedo', 'phaedo', None, 'Phd.'), ('alcibiades', 'alcibiades', None, 'Alc. 1'), ('hippiasmajor', 'hippiasmajor', None, 'Hp. Ma.'), ('laches', 'laches', None, 'La.'), ('charmides', 'charmides', None, 'Chrm.'), ('ion', 'ion', None, 'Ion'), ('protagoras', 'protagoras', None, 'Prt.'), ('meno', 'meno', None, 'Men.'), ('gorgias', 'gorgias', None, 'Grg.'), ('phaedrus', 'phaedrus', None, 'Phdr.'), ('psymposium', 'psymposium', None, 'Smp.')]
+TEXTS = [('apology', 'apology', None, 'Apol.'), ('euthyphro', 'euthyphro', None, 'Euthphr.'), ('crito', 'crito', None, 'Crit.'), ('phaedo', 'phaedo', None, 'Phd.'), ('alcibiades', 'alcibiades', None, 'Alc. 1'), ('hippiasmajor', 'hippiasmajor', None, 'Hp. Ma.'), ('laches', 'laches', None, 'La.'), ('charmides', 'charmides', None, 'Chrm.'), ('ion', 'ion', None, 'Ion'), ('protagoras', 'protagoras', None, 'Prt.'), ('meno', 'meno', None, 'Men.'), ('gorgias', 'gorgias', None, 'Grg.'), ('phaedrus', 'phaedrus', None, 'Phdr.'), ('psymposium', 'psymposium', None, 'Smp.'), ('theaetetus', 'theaetetus', None, 'Tht.'), ('sophist', 'sophist', None, 'Sph.')]
 TEXTS += [(f'anabasis-{b}', 'anabasis', b, 'Anab.') for b in range(1, 8)]
 TEXTS += [(f'cyropaedia-{b}', 'cyropaedia', b, 'Cyr.') for b in range(1, 9)]
 TEXTS += [(f'memorabilia-{b}', 'memorabilia', b, 'Mem.') for b in range(1, 5)]

@@ -454,6 +454,9 @@ def _ru_verb(en):
         cs = dict(nominative='им. п.', genitive='род. п.', dative='дат. п.', accusative='вин. п.', vocative='зват. п.')[c]
         gs = dict(masculine='муж. р.', feminine='жен. р.', neuter='ср. р.')[g]
         return f'глагол: причастие {_RTG[t]} {vg}, {cs} {_RN[n]} {gs}'
+    for k, v in ((' (superlative)', ' (превосходная степень)'), (' (comparative)', ' (сравнительная степень)')):
+        if en.endswith(k):
+            return _ru_verb(en[:-len(k)]) + v
     m = re.match(r'([a-z ]+): (nominative|genitive|dative|accusative|vocative) (singular|plural|dual) (masculine|feminine|neuter)$', en)
     if m:
         pos, c, n, g = m.groups()

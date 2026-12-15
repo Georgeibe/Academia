@@ -7,7 +7,7 @@ usage: roles.py [text ...]   (default: all texts in TEXTS; needs the GLAUx clone
 import sys, os, re, json, collections, unicodedata as U
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GX = '/tmp/gt/glaux/xml/'
-TEXTS = {'apology': ('0059-002', None), 'euthyphro': ('0059-001', None), 'crito': ('0059-003', None), 'phaedo': ('0059-004', None), 'alcibiades': ('0059-013', None), 'hippiasmajor': ('0059-025', None), 'laches': ('0059-019', None), 'charmides': ('0059-018', None), 'ion': ('0059-027', None), 'protagoras': ('0059-022', None), 'meno': ('0059-024', None), 'gorgias': ('0059-023', None), 'phaedrus': ('0059-012', None), 'psymposium': ('0059-011', None),
+TEXTS = {'apology': ('0059-002', None), 'euthyphro': ('0059-001', None), 'crito': ('0059-003', None), 'phaedo': ('0059-004', None), 'alcibiades': ('0059-013', None), 'hippiasmajor': ('0059-025', None), 'laches': ('0059-019', None), 'charmides': ('0059-018', None), 'ion': ('0059-027', None), 'protagoras': ('0059-022', None), 'meno': ('0059-024', None), 'gorgias': ('0059-023', None), 'phaedrus': ('0059-012', None), 'psymposium': ('0059-011', None), 'theaetetus': ('0059-006', None), 'sophist': ('0059-007', None),
          'xapology': ('0032-005', None), 'symposium': ('0032-004', None), 'oeconomicus': ('0032-003', None)}
 TEXTS.update({f'anabasis-{n}': ('0032-006', str(n)) for n in range(1, 8)})
 TEXTS.update({f'cyropaedia-{n}': ('0032-007', str(n)) for n in range(1, 9)})

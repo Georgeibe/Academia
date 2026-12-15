@@ -50,7 +50,12 @@ for t in PLATO:
                         prev = B[js[0] - 1][1] if js[0] else ''
                         rows.append([t, ref, sg, ' '.join(B[j][1] for j in js), 'in our text' + (f' after {prev}' if prev else ' at the start')]); continue
                 rows.append([t, ref, sg, words, 'not in our text' if not any(i in where for i in idx) else 'partly in our text'])
-with open(os.path.join(ROOT, 'tools', 'critical_signs.tsv'), 'w', encoding='utf8') as f:
+# texts already in the file keep their lines: once the brackets are shown in our text, a new run would misread them
+CS = os.path.join(ROOT, 'tools', 'critical_signs.tsv')
+old = [l.rstrip('\n').split('|') for l in open(CS, encoding='utf8') if l.strip() and not l.startswith('#')] if os.path.exists(CS) else []
+done = {r[0] for r in old}
+rows = old + [r for r in rows if r[0] not in done]
+with open(CS, 'w', encoding='utf8') as f:
     f.write("# Burnet's critical signs (source: Modern Translation Project corpus, checked against our text; see DATA_SOURCES.md)\n")
     f.write('# text|page.section|sign (deleted ⟦⟧ = shown [ ], added ⟨⟩, crux †)|words|status\n')
     for r in rows: f.write('|'.join(r) + '\n')
