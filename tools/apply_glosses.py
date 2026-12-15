@@ -346,6 +346,30 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print('ᾁ → ᾄ', os.path.basename(f), ch)
 
+# ---------- Burnet's critical signs in the reading text (tools/critical_signs.tsv; from the Modern Translation Project
+# corpus, checked against our text): words the editor deletes are shown in [ ], words he adds in ⟨ ⟩. Only the section
+# text changes; the word tokens and their cards stay. Applied once (a bracketed passage is not bracketed again).
+for line in open(os.path.join(here, 'critical_signs.tsv'), encoding='utf-8'):
+    if line.startswith('#') or not line.strip(): continue
+    t, sec, sign, words, status = [unicodedata.normalize('NFC', x) for x in line.rstrip('\n').split('|')]
+    if sign not in ('deleted', 'added') or not status.startswith('in our text'): continue
+    f = os.path.join(here, '..', 'data', t + '.json')
+    if not os.path.exists(f): continue
+    d = json.load(open(f, encoding='utf-8'))
+    ch, sn = sec.split('.')
+    sc = next((sc for pg in d['pages'] if str(pg[0]) == ch for sc in pg[1] if str(sc[0]) == sn), None)
+    if sc is None: continue
+    op, cl = ('[', ']') if sign == 'deleted' else ('⟨', '⟩')
+    prev = status[len('in our text after '):] if 'after' in status else ''
+    txt = unicodedata.normalize('NFC', sc[1])
+    pat = (re.escape(prev) + r'(\s+)' if prev else r'^(\s*)') + re.escape(words)
+    if re.search((re.escape(prev) + r'\s+' if prev else r'^\s*') + re.escape(op + words), txt): continue
+    m = re.search(pat, txt)
+    if not m: print('critical sign: not found', t, sec, sign, words); continue
+    i = m.end() - len(words)
+    sc[1] = txt[:i] + op + words + cl + txt[m.end():]
+    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
 # ---------- corrections of the Greek text itself (tools/text_corrections.tsv; EDITORIAL.md) ----------
 for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
     if not line.strip() or line.startswith('#'):
