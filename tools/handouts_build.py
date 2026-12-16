@@ -6,7 +6,7 @@ CATS = [('cases', ['acc_resp', 'acc_ext', 'double_acc', 'gen_part', 'gen_comp', 
                     'gen_crim', 'gen_excl', 'gen_temp', 'acc_int', 'acc_ret', 'dat_comm', 'dat_soc', 'dat_eth', 'dat_temp']),
         ('inf', ['acc_inf', 'nom_inf', 'art_inf']),
         ('ptc', ['gen_abs', 'acc_abs', 'ptc_coni', 'ptc_attr', 'ptc_subst', 'suppl_ptc', 'acc_ptc']),
-        ('moods', ['pot_opt', 'opt_desid', 'subj_hort', 'subj_delib', 'subj_prohib', 'verbal_adj']),
+        ('moods', ['pot_opt', 'opt_desid', 'subj_hort', 'subj_delib', 'subj_prohib', 'hort_aor', 'verbal_adj']),
         ('clauses', ['cond', 'purpose', 'hoste', 'temporal', 'causal', 'concessive', 'relative', 'rel_attr', 'prin', 'timendi', 'curandi', 'impediendi']),
         ('other', ['orat_obl', 'obl_opt', 'interrog', 'negation', 'ad_sensum', 'attica']),
         ('particles', ['an', 'part_conn', 'part_emph', 'part_adv'])]

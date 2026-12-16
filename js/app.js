@@ -303,7 +303,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=c1797449408')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=c1797451125')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -519,7 +519,7 @@ CXT.ka.c = {
 // syntax reading mode: constructions detected from the treebank (D.C) shown in the running text
 const SXF = { aci: 'i', nci: 'i', art_inf: 'i', an_inf: 'i', prin: 'i', hoste_inf: 'i', gen_abs: 'p', acc_abs: 'p', tygx: 'p', perc: 'p', fut_ptc: 'p',
   pot_opt: 'm', obl_opt: 'm', iter_opt: 'm', final_opt: 'm', ei_opt: 'm', wish_opt: 'm', unreal: 'm', hoste_ind: 'm', hort_q: 'm' };
-const SXH = { aci: 'acc_inf', nci: 'nom_inf', art_inf: 'art_inf', an_inf: 'orat_obl', prin: 'temporal', hoste_inf: 'hoste', hoste_ind: 'hoste', gen_abs: 'gen_abs', acc_abs: 'acc_abs',
+const SXH = { hort_q: 'hort_aor', aci: 'acc_inf', nci: 'nom_inf', art_inf: 'art_inf', an_inf: 'orat_obl', prin: 'temporal', hoste_inf: 'hoste', hoste_ind: 'hoste', gen_abs: 'gen_abs', acc_abs: 'acc_abs',
   tygx: 'suppl_ptc', perc: 'suppl_ptc', fut_ptc: 'purpose', pot_opt: 'pot_opt', obl_opt: 'obl_opt', iter_opt: 'temporal', final_opt: 'purpose', ei_opt: 'cond', wish_opt: 'opt_desid', unreal: 'cond' };
 const SXL = { en: { noteR: 'This study text has no treebank, so only constructions recognisable from forms and marker words are shown (ἄν + optative or past indicative, wishes, εἰ / ἵνα / ὅπως / ὅτι + optative, ὥστε, πρίν, article + infinitive, future and supplementary participles). The accusative with infinitive and the genitive absolute come from an automatic parse (about 3 in 4 and 4 in 5 are right); the nominative with infinitive is not marked here. Errors are possible.', btn: 'Syntax', tip: 'Show grammatical constructions in the text', i: 'infinitive constructions', p: 'participle constructions', m: 'moods and clauses', note: 'Constructions are found automatically from the treebank and may contain errors. Tap a word for an explanation.', ho: 'Handout with 20 examples' },
   ru: { noteR: 'У этого учебного текста нет синтаксического дерева, поэтому показаны только конструкции, которые узнаются по формам и словам-сигналам: ἄν + оптатив или прошедшее изъявительное, пожелания, εἰ / ἵνα / ὅπως / ὅτι + оптатив, ὥστε, πρίν, артикль + инфинитив, причастие будущего и при τυγχάνω / λανθάνω / φθάνω. Винительный с инфинитивом и родительный самостоятельный найдены автоматическим синтаксическим разбором (верны примерно 3 из 4 и 4 из 5); именительный с инфинитивом здесь не отмечается. Возможны ошибки.', btn: 'Синтаксис', tip: 'Показать грамматические конструкции в тексте', i: 'обороты с инфинитивом', p: 'обороты с причастием', m: 'наклонения и придаточные', note: 'Конструкции найдены автоматически по синтаксическому разбору, возможны ошибки. Нажмите на слово, чтобы увидеть объяснение.', ho: 'Пособие с 20 примерами' },
@@ -744,7 +744,7 @@ function dictDraw(el, head, v, imgs = '') {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1797449408').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1797451125').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true; if (!S.dict.chd) return;
@@ -791,7 +791,7 @@ function lsjInfo(lem) {
     el.hidden = false; }); }
 // ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
 let IDM = null;
-const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1797449408').then(r => r.json()).catch(() => ({})));
+const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1797451125').then(r => r.json()).catch(() => ({})));
 const IDMH = { ru: 'Устойчивое выражение', en: 'Fixed expression', ka: 'მყარი გამოთქმა' };
 function idmMark(ks) {
   document.querySelectorAll('.id-m').forEach(e => e.classList.remove('id-m'));
@@ -900,7 +900,7 @@ function degInfo(L, p, form) {
 }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1797449408').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1797451125').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -917,7 +917,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1797449408').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1797451125').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', n: 'им.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', n: 'nom.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -938,7 +938,7 @@ function govInfo(lem) {
 }
 // ---------- prepositions: case taken in this place + meanings (data/preps.json: lemma -> {g|d|a: [ru, en, ka]}) ----------
 let PREPS = null;
-const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1797449408').then(r => r.json()).catch(() => ({})));
+const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1797451125').then(r => r.json()).catch(() => ({})));
 const PREPH = { ru: 'здесь', en: 'here', ka: 'აქ' };
 const PRENC = { ru: 'падеж в этом месте не установлен', en: 'the case is not determinable here', ka: 'ბრუნვა ამ ადგილას დაუდგენელია' };
 // the block follows the word's function in this place (token parse), not the dictionary part of speech;
@@ -1006,7 +1006,7 @@ function adjParHTML(a, form) {
 // finite groups hold 6 forms (1–3 sg, 1–3 pl) joined by '|', participles m,f,n joined by ','; '*' marks a form not found in the corpus (generated)
 const VBK = {}, VST = {};
 const vbHash = s => { let x = 5381; for (const c of s) x = (x * 33 + c.codePointAt(0)) >>> 0; return x % 64; };
-const loadVerb = lem => { const k = vbHash(lem); return (VBK[k] = VBK[k] || fetch(`data/verbs/${k}.json?v=c1797449408`).then(r => r.json()).catch(() => ({}))).then(B => B[lem]); };
+const loadVerb = lem => { const k = vbHash(lem); return (VBK[k] = VBK[k] || fetch(`data/verbs/${k}.json?v=c1797451125`).then(r => r.json()).catch(() => ({}))).then(B => B[lem]); };
 const VPL = {
   en: { t: { p: 'Present', i: 'Imperfect', f: 'Future', a: 'Aorist', r: 'Perfect', l: 'Pluperfect' }, v: { a: 'Active', m: 'Middle', p: 'Passive', mp: 'Middle/Passive' },
         m: { i: 'Ind.', s: 'Subj.', o: 'Opt.', m: 'Imp.' }, pn: ['1 sg.', '2 sg.', '3 sg.', '1 pl.', '2 pl.', '3 pl.'], inf: 'Infinitive', ptc: 'Participle',
@@ -1110,7 +1110,7 @@ document.addEventListener('click', e => {
 const PKEYS = [['p', 'a'], ['p', 'm'], ['f', 'a'], ['f', 'm'], ['f', 'p'], ['a', 'a'], ['a', 'm'], ['a', 'p'], ['r', 'a'], ['r', 'm']];
 const PCELL = (g, nm, i) => 'mfn'.indexOf(g) * 12 + (nm === 'sg' ? 0 : nm === 'pl' ? 5 : 10) + i;
 const PTO = {};
-const loadPtco = lem => { const k = vbHash(lem); return (PTO[k] = PTO[k] || fetch(`data/ptco/${k}.json?v=c1797449408`).then(r => r.json()).catch(() => ({}))).then(B => B[lem] || {}); };
+const loadPtco = lem => { const k = vbHash(lem); return (PTO[k] = PTO[k] || fetch(`data/ptco/${k}.json?v=c1797451125`).then(r => r.json()).catch(() => ({}))).then(B => B[lem] || {}); };
 const PTX = {
   en: { sum: 'Participia', conj: 'Conjugation', back: 'Back', lat: { p: 'praesentis', f: 'futuri', a: 'aoristi', r: 'perfecti' }, vl: { a: 'activi', m: 'medii', p: 'passivi', mp: 'medii et passivi' },
     loc: { p: 'present', f: 'future', a: 'aorist', r: 'perfect', a2: 'active', m: 'middle', p2: 'passive', mp: 'middle/passive' },
@@ -1278,7 +1278,7 @@ function ptcRender(id) { const box = id === 'pd' ? $('pd') : $('lvb'); if (box) 
 // translations of the examples: the text's own file, kept like the texts the reader opens
 async function ptcTr(hash, ref) {
   const file = 'data/' + hash.replace(/-[^-]+$/, '') + '.json';
-  if (!cache[file]) { try { cache[file] = await (await fetch(file + '?v=c1797449408')).json(); } catch (e) { return null; } }
+  if (!cache[file]) { try { cache[file] = await (await fetch(file + '?v=c1797451125')).json(); } catch (e) { return null; } }
   const T = cache[file].tr || {}, lg = T[S.lang] && Object.keys(T[S.lang]).length ? S.lang : (T.ru ? 'ru' : 'en');
   return (T[lg] || {})[ref] || null;
 }
@@ -1314,7 +1314,7 @@ function ptcAlsoPtc(V, lem, form) {
   }
   return out;
 }
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1797449408').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1797451125').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 // declension label: "II declension", "II declension (Attic)" for the νεώς type, "(like X)" / "(stem in -X-)", gender
 function declLabel(lem, n) {
@@ -1376,8 +1376,8 @@ const LEXPOS = {
         numeral: 'რიცხვითი', interjection: 'შორისდებული', article: 'არტიკლი', 'definite article': 'არტიკლი' } };
 let LEX = null, LEXEX = null;
 let CHDX = null;
-const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1797449408').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
-const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1797449408').then(r => r.json()).catch(() => ({})));
+const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1797451125').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
+const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1797451125').then(r => r.json()).catch(() => ({})));
 const lexPlain = s => s.normalize('NFD').replace(/[̀-ͯ͂-ͅ]/g, '').toLowerCase().replace(/[ςϲ]/g, 'σ');
 const LEXLAB = { ru: { Cherny: 'Черный', Kühner: 'Кюнер', White: 'Уайт' }, ka: { Cherny: 'ჩერნი', Kühner: 'კიუნერი', White: 'უაითი' } };
 const lexLab = s => s.replace(/^(Cherny|Kühner|White)\b/, m => (LEXLAB[S.lang] || {})[m] || m);
@@ -1589,7 +1589,7 @@ function grRoles(g, parts, wi, rr) {
 async function syntax(id) {
   D = null; text = null; bmButton();
   const X = SYNT[S.lang] || SYNT.en;
-  try { if (!SYNIDX) SYNIDX = await (await fetch('data/handouts/index.json?v=c1797449408')).json(); } catch (e) { $('app').innerHTML = `<div class="wrap"><p class="empty">${esc(t().failed)}</p></div>`; return; }
+  try { if (!SYNIDX) SYNIDX = await (await fetch('data/handouts/index.json?v=c1797451125')).json(); } catch (e) { $('app').innerHTML = `<div class="wrap"><p class="empty">${esc(t().failed)}</p></div>`; return; }
   if (!id) {
     document.title = `${X.h} · Anagnosis`;
     $('app').innerHTML = `<div class="wrap syn"><div class="title lext"><a href="#">${esc(t().back)}</a><h1>${esc(X.h)}</h1></div>
@@ -1606,7 +1606,7 @@ async function syntax(id) {
     });
     window.scrollTo(0, 0); return;
   }
-  let H; try { H = await (await fetch(`data/handouts/${id}.json?v=c1797449408`)).json(); } catch (e) { location.hash = '#syntax'; return; }
+  let H; try { H = await (await fetch(`data/handouts/${id}.json?v=c1797451125`)).json(); } catch (e) { location.hash = '#syntax'; return; }
   document.title = `${L3(H.title)} · Anagnosis`;
   D = Object.assign({ tr: {}, C: [], I: [], pages: [] }, H.D || { W: [], L: [], P: [] });
   const RL = ROLE_L[S.lang] || ROLE_L.en;
