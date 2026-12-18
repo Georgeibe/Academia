@@ -249,6 +249,8 @@ body.reading .top .lang{margin-right:30px}   /* room for the bookmark, which sit
 .fsl{font-size:13px;color:var(--mute)}.fsrow{display:flex !important;align-items:center;gap:10px}.fsrow button{min-width:56px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;font-size:18px;font-weight:600}.fsrow button small{font-size:13px}#fsv{min-width:3.5em;text-align:center;font-size:15px}
 /* reading pages: the column widens with the text size, so larger type does not leave wide empty margins */
 body.reading .wrap{max-width:calc(980px * var(--fs,1))}
+/* the header and the controls never get narrower than at 100%: a smaller font should not wrap the buttons */
+body.reading .top .wrap,body.reading .bar .wrap{max-width:calc(980px * max(1, var(--fs,1)))}
 @media (min-width:601px) and (max-width:1366px){body.reading .wrap{padding-inline:max(2.5vw,16px)}}
 .krimg { display: block; max-width: 100%; max-height: 220px; margin: .4em 0; background: #fff; border-radius: 4px; }
 .adjt + .adjt{margin-top:12px}
