@@ -17,6 +17,7 @@ The site's own code is GPL-3.0. That licence covers only the code. Every data so
 | archive.org scans | Cherny, Kühner/Allen 1839, White 1896, Rouse, Goodwin & White 1894, Boise 1860 | Public domain (pre-1929 editions; Cherny per DEVELOPMENT.md) |
 | L. Berdzenishvili | Georgian translation of Plato's Apology | Used with permission; not open-licensed |
 | Experimental ru/ka translations, glosses, fixes | The project's own editorial work | Covered by the project's terms; not third-party data |
+| Margin ornaments (`img/margins`: two vines, a bird) | Decoration of the reading pages | Original AI-generated artwork supplied by the project owner (package "Anagnosis — Living illuminated margins"); project's own, not third-party data |
 
 ## Evaluated (December 2026), not shipped
 

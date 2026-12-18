@@ -2,7 +2,7 @@
 // (so updates arrive at once), offline the cached copy is used. The app shell and the syntax handouts
 // are stored at install time, other texts and dictionaries as soon as they have been opened once.
 const CACHE = 'anagnosis-v1';
-const SHELL = ['./', 'index.html', 'css/style.css', 'js/ptc.js', 'js/app.js', 'data/handouts/index.json'];
+const SHELL = ['./', 'index.html', 'css/style.css', 'css/margins.css', 'js/ptc.js', 'js/app.js', 'data/handouts/index.json'];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
