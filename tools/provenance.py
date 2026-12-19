@@ -144,7 +144,7 @@ def run_study(text):
     json.dump(d, open(dataf, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     import collections
     print(text, dict(collections.Counter(Q)))
-STUDY = ['cherny-1', 'cherny-2', 'cherny-3', 'kuehner', 'rouse', 'white']
+STUDY = ['cherny-1', 'cherny-2', 'cherny-3', 'kuehner', 'rouse', 'white', 'yanzina']
 
 def run(text):
     xf, book = TEXTS[text]; xmlf = GX + xf + '.xml'; dataf = os.path.join(ROOT, 'data', text + '.json')

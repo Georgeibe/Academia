@@ -411,3 +411,4 @@ table.psum th{font:600 12px system-ui,sans-serif;text-align:left}
 #card .grip:hover span,#card .grip:focus-visible span,#card.drag .grip span{opacity:.7}
 #card.drag{transition:none;user-select:none}#card.drag .grip{cursor:grabbing}
 .prov .tnote { margin-top: .35em; font-style: italic; }
+.srcref{grid-column:2;margin:.15em 0 0;font:400 14px/1.4 Inter,sans-serif;color:var(--mute)}

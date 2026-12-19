@@ -17,6 +17,7 @@ The site's own code is GPL-3.0. That licence covers only the code. Every data so
 | archive.org scans | Cherny, Kühner/Allen 1839, White 1896, Rouse, Goodwin & White 1894, Boise 1860 | Public domain (pre-1929 editions; Cherny per DEVELOPMENT.md) |
 | L. Berdzenishvili | Georgian translation of Plato's Apology | Used with permission; not open-licensed |
 | Experimental ru/ka translations, glosses, fixes | The project's own editorial work | Covered by the project's terms; not third-party data |
+| Phrases for the lessons of E. V. Yanzina's textbook (`data/yanzina.json`) | Study text | The textbook is used only as an index (lesson, phrase number, reference); the Greek is from GLAUx / Perseus / First1K (CC BY-SA) and First1K Alciphron (Schepers 1905, public domain); phrases marked ⚠ are given as printed in the textbook (not yet checked against an open edition) |
 | Margin ornaments (`img/margins`: two vines, a bird) | Decoration of the reading pages | Original AI-generated artwork supplied by the project owner (package "Anagnosis — Living illuminated margins"); project's own, not third-party data |
 
 ## Evaluated (December 2026), not shipped

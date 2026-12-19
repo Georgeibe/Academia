@@ -21,7 +21,7 @@ Writes data['C'] = [[head, code, [members], []], ...] and data['Csrc'] = 'rules'
 usage: constructions_rules.py data/rouse.json [...]   (apply_glosses.py runs it on the study texts)"""
 import sys, json, re, os
 
-TEXTS = ['cherny-1', 'cherny-2', 'cherny-3', 'kuehner', 'white', 'rouse']
+TEXTS = ['cherny-1', 'cherny-2', 'cherny-3', 'kuehner', 'white', 'rouse', 'yanzina']
 PUNCT = re.compile(r'[,.;·:!?«»“”"()\[\]—]')
 SUBORD = {'εἰ', 'ἐάν', 'ἵνα', 'ὅπως', 'ὡς', 'ὅτε', 'ὁπότε', 'ἐπεί', 'ἐπειδή', 'ὅτι', 'ὅς', 'ὅστις', 'οἷος', 'ὅσος',
           'ὁπόσος', 'ὁποῖος', 'πρίν', 'ἕως', 'ὥστε', 'ὅπου', 'ὅθεν', 'οὗ', 'ἔνθα', 'ἡνίκα', 'μέχρι', 'ἄχρι'}
