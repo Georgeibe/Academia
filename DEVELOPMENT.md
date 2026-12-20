@@ -215,4 +215,4 @@ Goodwin & White stop at Book IV. For Books V–VII the notes come from J. R. Boi
 
 ## Conjugation of λύω (#luo)
 
-Study page built from data/paradigm_luo.json (written by hand, standard Attic paradigm as in the grammars (Smyth, Greek Grammar)), rendered by paradigm() in js/app.js. Layout follows the user's handwritten paradigm sheet: tenses as column groups (present, future, aorist, perfect, future perfect), moods as rows; secondary indicative row holds imperfect, aorist and pluperfect. Periphrastic forms are grey italic.
+Study page built from data/paradigm_luo.json (written by hand, standard Attic paradigm as in the grammars (Smyth, Greek Grammar)), rendered by paradigm() in js/app.js. Layout follows the user's handwritten paradigm sheet: tenses as column groups (present, future, aorist, perfect, future perfect), inside each the voices in the order active, middle, passive; moods as rows; secondary indicative row holds imperfect, aorist and pluperfect. Periphrastic forms are grey italic.
