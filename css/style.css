@@ -417,3 +417,30 @@ table.psum th{font:600 12px system-ui,sans-serif;text-align:left}
 .m .cpy:hover,.m .cpy:focus-visible{opacity:1;background:var(--line)}
 .m .cpy.ok{opacity:1;color:#2e7d32}
 .m .cpy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+/* conjugation page (#luo) */
+.par{max-width:none}
+.par .parnote{color:var(--mute);font-size:14px;max-width:900px}
+.pscroll{overflow-x:auto;margin:10px 0 24px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.ptab{border-collapse:collapse;font-family:'Gentium Plus','GFS Didot',serif;font-size:17px;line-height:1.45;white-space:nowrap}
+.ptab th,.ptab td{border-left:1px solid var(--line);border-right:1px solid var(--line);padding:2px 9px;vertical-align:top;text-align:left}
+.ptab thead th{border:1px solid var(--line)}
+.ptab tr.r0>*{border-top:1px solid var(--mute)}.ptab tbody tr:last-child>*{border-bottom:1px solid var(--line)}
+.ptab thead th{font:600 13px/1.3 Inter,sans-serif;text-align:center;background:var(--bg)}
+.ptab th.g{font-size:15px;color:var(--ink)}
+.ptab th.rl{position:sticky;left:0;z-index:1;background:var(--bg);font:600 13px/1.3 Inter,sans-serif;white-space:normal;min-width:110px;max-width:130px}
+.ptab td.pp{font:12px/2.1 Inter,sans-serif;color:var(--mute);white-space:nowrap}
+.ptab tr.r0>td,.ptab tr.r0>th{padding-top:6px}
+.ptab td.e{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px)}
+.ptab .st{color:#c62828;font-weight:inherit}
+.ptab .rare{color:var(--mute);font-style:italic}
+.ptab .sub{font:italic 12px/1.3 Inter,sans-serif;color:var(--mute);margin-bottom:2px}
+.ptab .g-f,.ptab .g-x{background:color-mix(in srgb,var(--line) 25%,transparent)}
+.ptab tr.r-in.r0>*,.ptab tr.r-pt.r0>*{border-top:2px solid var(--mute)}
+.pdecs{display:flex;flex-wrap:wrap;gap:16px}
+.pdec{border-collapse:collapse;font-family:'Gentium Plus','GFS Didot',serif;font-size:16px}
+.pdec caption{font-weight:700;font-size:19px;text-align:left;padding:2px 0 4px}
+.pdec th,.pdec td{border:1px solid var(--line);padding:3px 8px;text-align:left}
+.pdec th{font:600 12px/1.3 Inter,sans-serif;color:var(--mute)}
+.pdec th.num{text-align:center;background:var(--bg)}
+.pdec .st{color:#c62828;font-weight:inherit}
+@media print{.pscroll{overflow:visible;border:0}.ptab{font-size:11px}.ptab th.rl{position:static}}

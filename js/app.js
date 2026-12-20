@@ -287,6 +287,10 @@ function library() {
       <div class="gr">Λεξικόν</div>
       <div class="au">${esc(LEXT[S.lang].h)}</div>
       <div class="meta">${esc(LEXT[S.lang].note)}</div>
+      <span class="tag">${esc(LEXT[S.lang].open)}</span></a><a class="book lexb" href="#luo">
+      <div class="gr">Συζυγία ῥήματος</div>
+      <div class="au">${esc((PART[S.lang] || PART.en).h)}</div>
+      <div class="meta">${esc((PART[S.lang] || PART.en).card)}</div>
       <span class="tag">${esc(LEXT[S.lang].open)}</span></a><a class="book lexb" href="#syntax">
       <div class="gr">Συντακτικά</div>
       <div class="au">${esc(SYNT[S.lang].h)}</div>
@@ -306,7 +310,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=c1797794848')).json(); }
+    try { cache[file] = await (await fetch(file + '?v=c1797796004')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -772,7 +776,7 @@ function dictDraw(el, head, v, imgs = '') {
 }
 // ---------- E. Cherny's Greek-Russian dictionary (data/chdict.json: lemma -> text) ----------
 let CHD = null;
-const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1797794848').then(r => r.json()).catch(() => ({})));
+const loadChd = () => CHD || (CHD = fetch('data/chdict.json?v=c1797796004').then(r => r.json()).catch(() => ({})));
 const CHDH = { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' };
 function chdInfo(lem) {
   $('chd').hidden = true; if (!S.dict.chd) return;
@@ -819,7 +823,7 @@ function lsjInfo(lem) {
     el.hidden = false; }); }
 // ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
 let IDM = null;
-const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1797794848').then(r => r.json()).catch(() => ({})));
+const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1797796004').then(r => r.json()).catch(() => ({})));
 const IDMH = { ru: 'Устойчивое выражение', en: 'Fixed expression', ka: 'მყარი გამოთქმა' };
 function idmMark(ks) {
   document.querySelectorAll('.id-m').forEach(e => e.classList.remove('id-m'));
@@ -928,7 +932,7 @@ function degInfo(L, p, form) {
 }
 // ---------- participle meanings (data/ptc.json: lemma -> {"aor-act": [ru, en, ka], ...}) ----------
 let PTC = null;
-const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1797794848').then(r => r.json()).catch(() => ({})));
+const loadPtc = () => PTC || (PTC = fetch('data/ptc.json?v=c1797796004').then(r => r.json()).catch(() => ({})));
 const PTCH = { ru: 'как причастие', en: 'as participle', ka: 'მიმღეობად' };
 function ptcKey(p) {
   const m = /(future perfect|present|aorist|perfect|future|pluperfect) (active|middle\/passive|middle|passive) participle/.exec(p || '');
@@ -945,7 +949,7 @@ function ptcInfo(lem, p) {
     $('pt').hidden = false; }); }
 // ---------- verb government (data/gov.json: lemma -> [[code, ru, en, ka, form?], ...]) ----------
 let GOV = null;
-const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1797794848').then(r => r.json()).catch(() => ({})));
+const loadGov = () => GOV || (GOV = fetch('data/gov.json?v=c1797796004').then(r => r.json()).catch(() => ({})));
 const GOVT = {
   ru: { h: 'Управление', '0': 'без доп.', g: 'род.', n: 'им.', d: 'дат.', a: 'вин.', i: 'инф.', p: 'прич.', aa: '2 вин.' },
   en: { h: 'Government', '0': 'no object', g: 'gen.', n: 'nom.', d: 'dat.', a: 'acc.', i: 'inf.', p: 'ptc.', aa: '2 acc.' },
@@ -966,7 +970,7 @@ function govInfo(lem) {
 }
 // ---------- prepositions: case taken in this place + meanings (data/preps.json: lemma -> {g|d|a: [ru, en, ka]}) ----------
 let PREPS = null;
-const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1797794848').then(r => r.json()).catch(() => ({})));
+const loadPreps = () => PREPS || (PREPS = fetch('data/preps.json?v=c1797796004').then(r => r.json()).catch(() => ({})));
 const PREPH = { ru: 'здесь', en: 'here', ka: 'აქ' };
 const PRENC = { ru: 'падеж в этом месте не установлен', en: 'the case is not determinable here', ka: 'ბრუნვა ამ ადგილას დაუდგენელია' };
 // the block follows the word's function in this place (token parse), not the dictionary part of speech;
@@ -1036,7 +1040,7 @@ function adjParHTML(a, form, pron) {
 // finite groups hold 6 forms (1–3 sg, 1–3 pl) joined by '|', participles m,f,n joined by ','; '*' marks a form not found in the corpus (generated)
 const VBK = {}, VST = {};
 const vbHash = s => { let x = 5381; for (const c of s) x = (x * 33 + c.codePointAt(0)) >>> 0; return x % 64; };
-const loadVerb = lem => { const k = vbHash(lem); return (VBK[k] = VBK[k] || fetch(`data/verbs/${k}.json?v=c1797794848`).then(r => r.json()).catch(() => ({}))).then(B => B[lem]); };
+const loadVerb = lem => { const k = vbHash(lem); return (VBK[k] = VBK[k] || fetch(`data/verbs/${k}.json?v=c1797796004`).then(r => r.json()).catch(() => ({}))).then(B => B[lem]); };
 const VPL = {
   en: { t: { p: 'Present', i: 'Imperfect', f: 'Future', a: 'Aorist', r: 'Perfect', l: 'Pluperfect' }, v: { a: 'Active', m: 'Middle', p: 'Passive', mp: 'Middle/Passive' },
         m: { i: 'Ind.', s: 'Subj.', o: 'Opt.', m: 'Imp.' }, pn: ['1 sg.', '2 sg.', '3 sg.', '1 pl.', '2 pl.', '3 pl.'], inf: 'Infinitive', ptc: 'Participle',
@@ -1140,7 +1144,7 @@ document.addEventListener('click', e => {
 const PKEYS = [['p', 'a'], ['p', 'm'], ['f', 'a'], ['f', 'm'], ['f', 'p'], ['a', 'a'], ['a', 'm'], ['a', 'p'], ['r', 'a'], ['r', 'm']];
 const PCELL = (g, nm, i) => 'mfn'.indexOf(g) * 12 + (nm === 'sg' ? 0 : nm === 'pl' ? 5 : 10) + i;
 const PTO = {};
-const loadPtco = lem => { const k = vbHash(lem); return (PTO[k] = PTO[k] || fetch(`data/ptco/${k}.json?v=c1797794848`).then(r => r.json()).catch(() => ({}))).then(B => B[lem] || {}); };
+const loadPtco = lem => { const k = vbHash(lem); return (PTO[k] = PTO[k] || fetch(`data/ptco/${k}.json?v=c1797796004`).then(r => r.json()).catch(() => ({}))).then(B => B[lem] || {}); };
 const PTX = {
   en: { sum: 'Participia', conj: 'Conjugation', back: 'Back', lat: { p: 'praesentis', f: 'futuri', a: 'aoristi', r: 'perfecti' }, vl: { a: 'activi', m: 'medii', p: 'passivi', mp: 'medii et passivi' },
     loc: { p: 'present', f: 'future', a: 'aorist', r: 'perfect', a2: 'active', m: 'middle', p2: 'passive', mp: 'middle/passive' },
@@ -1308,7 +1312,7 @@ function ptcRender(id) { const box = id === 'pd' ? $('pd') : $('lvb'); if (box) 
 // translations of the examples: the text's own file, kept like the texts the reader opens
 async function ptcTr(hash, ref) {
   const file = 'data/' + hash.replace(/-[^-]+$/, '') + '.json';
-  if (!cache[file]) { try { cache[file] = await (await fetch(file + '?v=c1797794848')).json(); } catch (e) { return null; } }
+  if (!cache[file]) { try { cache[file] = await (await fetch(file + '?v=c1797796004')).json(); } catch (e) { return null; } }
   const T = cache[file].tr || {}, lg = T[S.lang] && Object.keys(T[S.lang]).length ? S.lang : (T.ru ? 'ru' : 'en');
   return (T[lg] || {})[ref] || null;
 }
@@ -1344,7 +1348,7 @@ function ptcAlsoPtc(V, lem, form) {
   }
   return out;
 }
-const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1797794848').then(r => r.json()).catch(() => ({})));
+const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1797796004').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
 // declension label: "II declension", "II declension (Attic)" for the νεώς type, "(like X)" / "(stem in -X-)", gender
 function declLabel(lem, n) {
@@ -1406,8 +1410,8 @@ const LEXPOS = {
         numeral: 'რიცხვითი', interjection: 'შორისდებული', article: 'არტიკლი', 'definite article': 'არტიკლი' } };
 let LEX = null, LEXEX = null;
 let CHDX = null;
-const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1797794848').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
-const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1797794848').then(r => r.json()).catch(() => ({})));
+const loadLex = () => LEX || (LEX = fetch('data/lexicon.json?v=c1797796004').then(r => r.json()).then(d => { d.p = d.h.map(h => lexPlain(h[0])); return d; }));
+const loadLexEx = () => LEXEX || (LEXEX = fetch('data/lexex.json?v=c1797796004').then(r => r.json()).catch(() => ({})));
 const lexPlain = s => s.normalize('NFD').replace(/[̀-ͯ͂-ͅ]/g, '').toLowerCase().replace(/[ςϲ]/g, 'σ');
 const LEXLAB = { ru: { Cherny: 'Черный', Kühner: 'Кюнер', White: 'Уайт' }, ka: { Cherny: 'ჩერნი', Kühner: 'კიუნერი', White: 'უაითი' } };
 const lexLab = s => s.replace(/^(Cherny|Kühner|White)\b/, m => (LEXLAB[S.lang] || {})[m] || m);
@@ -1558,6 +1562,7 @@ $('app').addEventListener('click', e => {
 
 // ---------- routing ----------
 function route() {
+  if (location.hash === '#luo') return paradigm();
   const sx = location.hash.match(/^#syntax(?:\/([a-z_]+))?$/);
   if (sx) return syntax(sx[1] || '');
   const lx = location.hash.match(/^#lexicon(?:\/(.*))?$/);
@@ -1570,6 +1575,60 @@ function route() {
   else { secJump = m[3] || null; reader(x.id, null, m[2] ? +m[2] : null); }
 }
 
+
+
+// ---------- conjugation of λύω (study material: one page, the layout of the classic paradigm sheet) ----------
+const PART = {
+  en: { h: 'Conjugation of λύω', card: 'The full paradigm of λύω: all tenses, moods, voices, infinitives and participles', back: '← Library',
+    grp: { p: 'Present', f: 'Future', a: 'Aorist', x: 'Perfect', q: 'Future perfect' }, act: 'active', mid: 'middle', pas: 'passive', mp: 'middle-passive',
+    rows: { pi: 'Primary indicative', si: 'Secondary indicative', sj: 'Subjunctive', op: 'Optative', im: 'Imperative', in: 'Infinitive', pt: 'Participle' },
+    impf: 'imperfect', plpf: 'pluperfect', per: ['1 sg', '2 sg', '3 sg', '1 pl', '2 pl', '3 pl'], ipr: ['2 sg', '3 sg', '2 pl', '3 pl'], ptg: ['masc.', 'fem.', 'neut.'], sit: 'imperfect · aorist · pluperfect',
+    note: 'The stem λυ- is red. Grey italic: periphrastic or rare forms. λύει/λύῃ: both 2nd sg. endings are Attic. The future and the aorist have no secondary indicative; the future has no subjunctive or imperative.',
+    dec: 'Participles in full', cases: ['nom.', 'gen.', 'dat.', 'acc.'], sg: 'singular', pl: 'plural', gn: ['masculine', 'feminine', 'neuter'],
+    decn: 'Middle and passive participles in -μενος (λυόμενος, λυσάμενος, λελυμένος…) decline like λυόμενος. The vocative equals the nominative.' },
+  ru: { h: 'Спряжение глагола λύω', card: 'Полная парадигма λύω: все времена, наклонения, залоги, инфинитивы и причастия', back: '← Библиотека',
+    grp: { p: 'Настоящее', f: 'Будущее', a: 'Аорист', x: 'Перфект', q: 'Будущее совершенное' }, act: 'действ.', mid: 'средний', pas: 'страд.', mp: 'средне-страд.',
+    rows: { pi: 'Изъявительное (главные времена)', si: 'Изъявительное (исторические времена)', sj: 'Сослагательное', op: 'Желательное', im: 'Повелительное', in: 'Инфинитив', pt: 'Причастие' },
+    impf: 'имперфект', plpf: 'плюсквамперфект', per: ['1 ед.', '2 ед.', '3 ед.', '1 мн.', '2 мн.', '3 мн.'], ipr: ['2 ед.', '3 ед.', '2 мн.', '3 мн.'], ptg: ['м. р.', 'ж. р.', 'ср. р.'], sit: 'имперфект · аорист · плюсквамперфект',
+    note: 'Основа λυ- выделена красным. Серым курсивом — описательные или редкие формы. λύει/λύῃ: в аттическом встречаются оба окончания 2 л. ед. ч. У будущего и аориста нет второго ряда изъявительного (их «исторические» формы — это сам аорист), у будущего нет сослагательного и повелительного.',
+    dec: 'Склонение причастий', cases: ['им.', 'род.', 'дат.', 'вин.'], sg: 'единственное', pl: 'множественное', gn: ['мужской', 'женский', 'средний'],
+    decn: 'Причастия на -μενος (λυόμενος, λυσάμενος, λελυμένος…) склоняются как λυόμενος. Звательный падеж совпадает с именительным.' },
+  ka: { h: 'λύω ზმნის უღლება', card: 'λύω-ს სრული პარადიგმა: ყველა დრო, კილო, გვარი, ინფინიტივი და მიმღეობა', back: '← ბიბლიოთეკა',
+    grp: { p: 'აწმყო', f: 'მყოფადი', a: 'აორისტი', x: 'პერფექტი', q: 'მყოფადი სრული' }, act: 'მოქმ.', mid: 'საშუალი', pas: 'ვნებ.', mp: 'საშუალ-ვნებ.',
+    rows: { pi: 'თხრობითი (მთავარი დროები)', si: 'თხრობითი (ისტორიული დროები)', sj: 'კავშირებითი', op: 'სურვილობითი', im: 'ბრძანებითი', in: 'ინფინიტივი', pt: 'მიმღეობა' },
+    impf: 'იმპერფექტი', plpf: 'პლუსკვამპერფექტი', per: ['1 მხ.', '2 მხ.', '3 მხ.', '1 მრ.', '2 მრ.', '3 მრ.'], ipr: ['2 მხ.', '3 მხ.', '2 მრ.', '3 მრ.'], ptg: ['მამ.', 'მდედ.', 'საშ.'], sit: 'იმპერფექტი · აორისტი · პლუსკვამპერფექტი',
+    note: 'ფუძე λυ- წითლადაა. ნაცრისფერი დახრილით — აღწერითი ან იშვიათი ფორმები. λύει/λύῃ: ატიკურში ორივე დაბოლოება გვხვდება.',
+    dec: 'მიმღეობების ბრუნება', cases: ['სახ.', 'ნათ.', 'მიც.', 'ბრალ.'], sg: 'მხოლობითი', pl: 'მრავლობითი', gn: ['მამრობითი', 'მდედრობითი', 'საშუალი'],
+    decn: '-μενος-ზე დაბოლოებული მიმღეობები (λυόμενος, λυσάμενος, λελυμένος…) ბრუნდება როგორც λυόμενος.' } };
+let PARD = null;
+const parWord = w => w.replace(/(λ[υύῦ])(?!.*λ[υύῦ])/, '<b class="st">$1</b>');
+const parStem = f => f.split(/(\s+|\/)/).map(w => parWord(esc(w))).join('');
+const PAUX = /(^| )(ὦ|ᾖς?|ὦμεν|ἦτε|ὦσι\(ν\)|εἴη[ςν]?|εἶμεν|εἶτε|εἶεν|ἴσθι|ἔστω|ἔστε|ὄντων|ἔσομαι|ἔσει|ἔσται|ἐσόμεθα|ἔσεσθε|ἔσονται|ἔσεσθαι)$/;
+const parForm = f => f.split(' / ').map(x => `<span${PAUX.test(x) ? ' class="rare"' : ''}>${parStem(x)}</span>`).join(' / ');
+async function paradigm() {
+  D = null; text = null; bmButton();
+  const X = PART[S.lang] || PART.en;
+  document.title = `${X.h} · Anagnosis`;
+  if (!PARD) { try { PARD = await (await fetch('data/paradigm_luo.json?v=c1797796004')).json(); } catch (e) { $('app').innerHTML = '<div class="wrap"><p>…</p></div>'; return; } }
+  const P = PARD.P;
+  const G = [['p', ['pa', 'act'], ['pm', 'mp']], ['f', ['fa', 'act'], ['fm', 'mid'], ['fp', 'pas']], ['a', ['aa', 'act'], ['am', 'mid'], ['ap', 'pas']], ['x', ['xm', 'mp'], ['xa', 'act']], ['q', ['qm', 'mp'], ['qa', 'act']]];
+  const cols = G.flatMap(g => g.slice(1).map(c => ({ g: g[0], k: c[0], v: c[1] })));
+  const head1 = `<tr><th class="rl" rowspan="2"></th><th class="pp" rowspan="2"></th>${G.map(g => `<th class="g g-${g[0]}" colspan="${g.length - 1}">${esc(X.grp[g[0]])}</th>`).join('')}</tr>`;
+  const head2 = `<tr>${cols.map(c => `<th class="v g-${c.g}">${esc(X[c.v])}</th>`).join('')}</tr>`;
+  const body = ['pi', 'si', 'sj', 'op', 'im', 'in', 'pt'].map(r => {
+    const per = r === 'im' ? X.ipr : r === 'in' ? [''] : r === 'pt' ? X.ptg : X.per, n = per.length;
+    return per.map((pl, i) => `<tr class="r-${r}${i === 0 ? ' r0' : ''}">${i === 0 ? `<th class="rl" rowspan="${n}">${esc(X.rows[r])}${r === 'si' ? `<div class="sub">${esc(X.sit)}</div>` : ''}</th>` : ''}<td class="pp">${esc(pl)}</td>${cols.map(c => {
+      const v = P[c.k][r];
+      if (!v) return i === 0 ? `<td class="e g-${c.g}" rowspan="${n}"></td>` : '';
+      const f = Array.isArray(v) ? v[i] : v;
+      return `<td class="g-${c.g}">${f ? parForm(f) : ''}</td>`; }).join('')}</tr>`).join(''); }).join('');
+  const dec = Object.entries(PARD.DEC).map(([h, g]) => `<table class="pdec"><caption>${esc(h)}</caption><thead><tr><th></th>${X.gn.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>
+    ${[0, 1].map(n => `<tr><th colspan="4" class="num">${esc(n ? X.pl : X.sg)}</th></tr>` + X.cases.map((cs, i) => `<tr><th>${esc(cs)}</th>${g.map(col => `<td>${parStem(col[n * 4 + i])}</td>`).join('')}</tr>`).join('')).join('')}</tbody></table>`).join('');
+  $('app').innerHTML = `<div class="wrap par"><div class="title lext"><a href="#">${esc(X.back)}</a><h1>${esc(X.h)}</h1></div>
+    <p class="parnote">${esc(X.note)}</p>
+    <div class="pscroll"><table class="ptab"><thead>${head1}${head2}</thead><tbody>${body}</tbody></table></div>
+    <h2>${esc(X.dec)}</h2><div class="pdecs">${dec}</div><p class="parnote">${esc(X.decn)}</p></div>`;
+}
 
 // ---------- syntax handouts ----------
 const SYNT = {
@@ -1623,7 +1682,7 @@ function grRoles(g, parts, wi, rr) {
 async function syntax(id) {
   D = null; text = null; bmButton();
   const X = SYNT[S.lang] || SYNT.en;
-  try { if (!SYNIDX) SYNIDX = await (await fetch('data/handouts/index.json?v=c1797794848')).json(); } catch (e) { $('app').innerHTML = `<div class="wrap"><p class="empty">${esc(t().failed)}</p></div>`; return; }
+  try { if (!SYNIDX) SYNIDX = await (await fetch('data/handouts/index.json?v=c1797796004')).json(); } catch (e) { $('app').innerHTML = `<div class="wrap"><p class="empty">${esc(t().failed)}</p></div>`; return; }
   if (!id) {
     document.title = `${X.h} · Anagnosis`;
     $('app').innerHTML = `<div class="wrap syn"><div class="title lext"><a href="#">${esc(t().back)}</a><h1>${esc(X.h)}</h1></div>
@@ -1640,7 +1699,7 @@ async function syntax(id) {
     });
     window.scrollTo(0, 0); return;
   }
-  let H; try { H = await (await fetch(`data/handouts/${id}.json?v=c1797794848`)).json(); } catch (e) { location.hash = '#syntax'; return; }
+  let H; try { H = await (await fetch(`data/handouts/${id}.json?v=c1797796004`)).json(); } catch (e) { location.hash = '#syntax'; return; }
   document.title = `${L3(H.title)} · Anagnosis`;
   D = Object.assign({ tr: {}, C: [], I: [], pages: [] }, H.D || { W: [], L: [], P: [] });
   const RL = ROLE_L[S.lang] || ROLE_L.en;
