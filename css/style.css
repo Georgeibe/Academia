@@ -439,6 +439,7 @@ table.psum th{font:600 12px system-ui,sans-serif;text-align:left}
 .pdecs{display:flex;flex-wrap:wrap;gap:16px}
 .pdec{border-collapse:collapse;font-family:'Gentium Plus','GFS Didot',serif;font-size:16px}
 .pdec caption{font-weight:700;font-size:19px;text-align:left;padding:2px 0 4px}
+.pdec caption span{font:400 13px Inter,sans-serif;color:var(--mute);margin-left:6px}
 .pdec th,.pdec td{border:1px solid var(--line);padding:3px 8px;text-align:left}
 .pdec th{font:600 12px/1.3 Inter,sans-serif;color:var(--mute)}
 .pdec th.num{text-align:center;background:var(--bg)}
