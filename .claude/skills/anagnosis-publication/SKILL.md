@@ -31,7 +31,7 @@ Do not rely on the chat history: the journal (`tools/stages/journal/WORK.json`) 
 
 | mode | when | what to do |
 |---|---|---|
-| FULL_IMPORT | a new work | add `WORK|profile|managed|` to `tools/stages/works.tsv` and its source files to `tools/stages/sources.json`, then stages A01 → A09 in order |
+| FULL_IMPORT | a new work | add `WORK|profile|managed|` to `tools/stages/works.tsv` and its source files to `tools/stages/sources.json`, then stages A01 → A12 in order |
 | UPDATE | cards, text or translation of a work changed | `status WORK` → for each stage it names: automatic → `run`; reviewed → `exec` again, decide what is open (decisions for unchanged passages stay valid), `record` |
 | AUDIT | full re-check of a published (legacy) work | `exec WORK STAGE --full` for each stage; the work stays `legacy` until every stage is PASS |
 | REGRESSION | hunt a known error class in the whole corpus | `references/regression.md` |
@@ -59,6 +59,14 @@ A change of design or code touches no stage.
 | A07 | known error classes | automatic | `test_corpus.py`, `test_decisions.py` |
 | A08 | new lemmas: headword, three languages, tables | reviewed | built-in list of lemmas found in no other text |
 | A09 | provenance and review status | automatic | built-in + `test_provenance.py` |
+| A10 | syntax marks, sentence members, preposition marks, idioms, other analyses | automatic | built-in + `test_data.py`, `test_alt_forms.py` |
+| A11 | verb government and the paradigms the cards link to | automatic | built-in + `test_ptc.py`, `verbs/test_gen.py`, `apply_hand.py --check` |
+| A12 | grammar detectors: lists of suspects, never corrections | reviewed | `detect_grammar.py` |
+
+A work in several files (`anabasis-1` … `anabasis-7`) is one work: every stage runs over every file, item ids carry the
+file name, section keys the book (`5:8.3`). A change of syntax marks, members, preposition marks, idioms or other
+analyses makes A10 stale; a change of `data/gov.json` or of a paradigm table a card of the text links to makes A11
+stale; a change of a card or a member makes A12 stale (`references/syntax.md`).
 
 ```
 python3 tools/stages.py run WORK A04                      # automatic
@@ -67,6 +75,12 @@ python3 tools/stages.py decide WORK A02 --id ID --verdict fixed --ref 'tools/tex
 python3 tools/stages.py decide WORK A02 --match 'mtp:49a:*' --verdict accepted --note 'why our reading stands'
 python3 tools/stages.py record WORK A02
 ```
+In both modes `exec` runs the stage's programs over the whole text. For a legacy text only the passages changed since
+the baseline are kept for review, but the comparison itself has run: a missing source is BLOCKED, not "no changes".
+`record` checks that the reports of that very run are still on disk with the hashes of the receipt: reports of an
+older run, or edited ones, are refused (BLOCKED if missing, FAIL if changed) — run `exec` again.
+A reading confirmed on the image of a printed page gets a line in `tools/stages/print_checks.tsv` (edition, scan,
+leaf, who looked); cite it with `--ref`. OCR text is not the page: it loses brackets (Crito 53c).
 `fixed` needs `FILE:KEY` naming an existing line of a file in the repository (KEY = the start of the line);
 `accepted` needs the reason; one decision per item (`--replace` to change it). An unreadable scan or an open question
 is `unresolved`: it blocks, and that is correct. Never mark it accepted to get past the gate. Read the items in

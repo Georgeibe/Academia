@@ -173,3 +173,23 @@ phaedrus	ru	265a|265b +1 speeches	boundary moved by whole speeches (speaker_chec
 phaedrus	ru	266d|266e +1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
 phaedrus	ru	272c|272d +1 speeches	boundary moved by whole speeches (speaker_check --fixbounds)
 phaedrus	ru	270e|271a cut at «Сокр. Итак, к этому клонится…»	exact: Karpov's mark stood three short speeches after the Greek boundary (οὐκοῦν ἡ ἅμιλλα …)
+# Crito, Russian (Solovyov): the cuts between sections stood at the nearest speaker's name; re-cut on Dec 21, 2026 by reading the Greek start of every section
+# whose speaker sequence differed from Burnet's (AI; words and their order unchanged, checked by tr_check.py). Where Russian word order does not allow the exact cut, it is at the nearest clause (48a, 49a, 52e).
+crito	ru	43c now starts «Критон. И другим, Сократ, случается по»
+crito	ru	43d now starts «с приходом которого я должен умереть? »
+crito	ru	44a now starts «Критон. Из чего ты это заключаешь? Сок»
+crito	ru	44b now starts «в белых одеждах, позвала меня и сказал»
+crito	ru	47b now starts «человек, занимающийся гимнастикой, обр»
+crito	ru	47c now starts «Сократ. Пусть так. А если он этого одн»
+crito	ru	47e now starts «после того, как оно будет разрушено? А»
+crito	ru	48a now starts «Или, может быть, то, на что действует »
+crito	ru	48b now starts «Критон. Конечно, скажут, Сократ. Сокра»
+crito	ru	48c now starts «афинян, или же это будет несправедливо»
+crito	ru	48d now starts «тем, кто меня отсюда выведет, и станем»
+crito	ru	48e now starts «на мои слова, то возражай, и я тебя по»
+crito	ru	49a now starts «и постарайся отвечать на вопросы то, ч»
+crito	ru	49b now starts «не заметили того, что ничем не отличае»
+crito	ru	49c now starts «Критон. Очевидно, нет. Сократ. Так что»
+crito	ru	49d now starts «Обрати внимание, Критон, что, соглашая»
+crito	ru	50a now starts «без согласия государства, не причиняем»
+crito	ru	52e now starts «не нарушаешь ли ты обязательств и согл»

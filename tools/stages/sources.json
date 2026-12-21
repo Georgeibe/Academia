@@ -3,7 +3,10 @@
  "mtp": {
   "env": "ANAGNOSIS_MTP",
   "path": "/tmp/mtp2/src/plato-greek.json",
-  "about": "Modern Translation Project, Greek text of Plato (private, see DEVELOPMENT.md)"
+  "about": "Modern Translation Project, Greek text of Plato (private, see DEVELOPMENT.md)",
+  "pin": {
+   "*": "b20e39a70407"
+  }
  },
  "perseus_grc": {
   "env": "ANAGNOSIS_PERSEUS",
@@ -12,32 +15,41 @@
   "files": {
    "apology": "tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml",
    "crito": "tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml"
-  }
- },
- "glaux": {
-  "env": "ANAGNOSIS_GLAUX",
-  "path": "/tmp/gt/glaux/xml/{f}",
-  "about": "GLAUx treebank XML",
-  "files": {
-   "crito": "0059-003.xml",
-   "euthyphro": "0059-001.xml",
-   "phaedo": "0059-004.xml"
+  },
+  "pin": {
+   "crito": "8083e9b4dadf"
   }
  },
  "glaux_dir": {
   "env": "ANAGNOSIS_GLAUX_DIR",
   "path": "/tmp/gt/glaux/xml",
-  "about": "GLAUx XML folder (lemming_six.py reads it)"
+  "about": "GLAUx treebank XML folder; the file and book of each text come from tools/roles.py TEXTS",
+  "pin": {
+   "anabasis-1": "19588704269e",
+   "anabasis-2": "19588704269e",
+   "anabasis-3": "19588704269e",
+   "anabasis-4": "19588704269e",
+   "anabasis-5": "19588704269e",
+   "anabasis-6": "19588704269e",
+   "anabasis-7": "19588704269e",
+   "crito": "a67538761221"
+  }
  },
  "morpheus": {
   "env": "MORPHEUS",
   "path": "/home/claude/morpheus",
   "probe": "bin/cruncher",
-  "about": "Morpheus built from source (perseids-tools/morpheus)"
+  "about": "Morpheus built from source (perseids-tools/morpheus)",
+  "pin": {
+   "*": "e7c5f1c318a3"
+  }
  },
  "lemming_db": {
   "env": "LEMDB",
   "path": "/tmp/ev/lemdb/lemmatizer.sqlite",
-  "about": "Lemming lemmatizer database"
+  "about": "Lemming lemmatizer database",
+  "pin": {
+   "*": "8c2d65794591"
+  }
  }
 }

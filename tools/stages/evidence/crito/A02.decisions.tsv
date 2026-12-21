@@ -1,0 +1,13 @@
+#id	verdict	reference (FILE:KEY)	note	fp of the passage when decided
+mtp:crito:43d:addition:5eb05d	accepted	tools/stages/print_checks.tsv:crito|43d4	site = Burnet's page: [τῶν ἀγγέλων] in square brackets (page image, leaf n79); the MTP file has the words without the sign	89549508e77e
+burnet:crito:43d:extra_on_site:da76fb	accepted	tools/stages/print_checks.tsv:crito|43d4	the words stand in Burnet's text in square brackets (page image, leaf n79); the Perseus transcription drops bracketed words	89549508e77e
+mtp:crito:44b:punctuation:8b5348	accepted	tools/stages/print_checks.tsv:crito|44b1	no difference of reading: the MTP file marks the line break before the verse (Σώκρατες,|); the comma is on Burnet's page (leaves n79–n80)	1f802d8d5fa8
+mtp:crito:47c:addition:273452	accepted	tools/stages/print_checks.tsv:crito|47c2	site = Burnet's page: [λόγους] in square brackets (leaf n84)	cb422502fb3c
+burnet:crito:47c:extra_on_site:0ce788	accepted	tools/stages/print_checks.tsv:crito|47c2	in Burnet's text in square brackets (leaf n84); the Perseus transcription drops bracketed words	cb422502fb3c
+mtp:crito:49a:critical_deleted:bc9e1b	accepted	tools/stages/print_checks.tsv:crito|49a7	site = Burnet's page: [ὅπερ καὶ ἄρτι ἐλέγετο] and [γέροντες] in square brackets (leaf n87; second place: print_checks crito|49a10)	525298d4e6b1
+mtp:crito:49a:addition:3dd469	accepted	tools/stages/print_checks.tsv:crito|49a7	site = Burnet's page: [ὅπερ καὶ ἄρτι ἐλέγετο] and [γέροντες] in square brackets (leaf n87; second place: print_checks crito|49a10)	525298d4e6b1
+burnet:crito:49a:extra_on_site:4db331	accepted	tools/stages/print_checks.tsv:crito|49a7	both passages stand in Burnet's text in square brackets (leaf n87; second place: print_checks crito|49a10); the Perseus transcription drops bracketed words	525298d4e6b1
+burnet:crito:49a:extra_on_site:d22932	accepted	tools/stages/print_checks.tsv:crito|49a7	both passages stand in Burnet's text in square brackets (leaf n87; second place: print_checks crito|49a10); the Perseus transcription drops bracketed words	525298d4e6b1
+mtp:crito:53c:addition:88c318	accepted	tools/stages/print_checks.tsv:crito|53c8	site = Burnet's page: ἄσχημον [ἂν] φανεῖσθαι (leaf n93). An earlier OCR reading without brackets was wrong: the OCR text loses the brackets	3aab4f01255b
+burnet:crito:53c:extra_on_site:abfd33	accepted	tools/stages/print_checks.tsv:crito|53c8	in Burnet's text in square brackets (leaf n93); the Perseus transcription drops bracketed words	3aab4f01255b
+burnet:crito:43a:missing_on_site:e85b3d	accepted		not a reading: Κρίτων is the heading of the dialogue in the Perseus file (<head>), which the site shows as the title, not in section 43a	e14784daa10e

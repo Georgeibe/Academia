@@ -21,28 +21,31 @@ def data(g1=G1, g2=G2, **ch):
          'L': [['τίς', 'τίς, τί', 'pronoun', 'who? what?', 'кто? что?', 1, 'ვინ? რა?'], ['εἰμί', 'εἰμί', 'verb', 'be', 'быть', 1, 'ყოფნა'],
                ['νόμος', 'νόμος, ου, ὁ', 'noun', 'law', 'закон', 1, 'კანონი'], ['καλός', 'καλός, ή, όν', 'adjective', 'beautiful', 'прекрасный', 1, 'ლამაზი']],
          'P': [['interrogative pronoun: nominative singular neuter'], ['verb: present active indicative, 3rd person singular'], ['noun: nominative singular masculine'], ['adjective: nominative singular masculine']],
-         'pages': [[17, [[1, g1, [1, 3]]]], [18, [[1, g2, [4, 4]]]]], 'tr': {'en': {'17a': 'What is law?', '18a': 'Fine.'}}, 'S': 'xxxx', 'Q': 'aaia'}
-    d.update(ch); w('data/demo.json', json.dumps(d, ensure_ascii=False))
+         'pages': [[17, [[1, g1, [1, 3]]]], [18, [[1, g2, [4, 4]]]]], 'tr': {'en': {'17a': 'What is law?', '18a': 'Fine.'}}, 'S': 'xxxx', 'Q': 'aaia',
+         'R': 'dpsn', 'C': [[1, 'nom_pred', [2], []]], 'PC': {}, 'I': [], 'AF': {'τι': [['τί', 'τίς', 'τίς, τί', 0, 'c']]}, 'AP': [['p', 'p', 'p', 'p']]}
+    name = ch.pop('name', 'demo'); d.update(ch); w(f'data/{name}.json', json.dumps(d, ensure_ascii=False))
 def source(s1='τί ἐστιν νόμος;', s2='καλόν.'): w('src/print.txt', f'17.1\t{s1}\n18.1\t{s2}\n')     # the "printed edition": differs from the site in both sections
 CMP = '''import json, os, sys
-R = os.environ['ANAGNOSIS_ROOT']; d = json.load(open(R + '/data/demo.json')); src = dict(l.rstrip('\\n').split('\\t') for l in open(sys.argv[1], encoding='utf8'))
+R = os.environ['ANAGNOSIS_ROOT']; name = sys.argv[2]; d = json.load(open(R + '/data/' + name + '.json')); src = dict(l.rstrip('\\n').split('\\t') for l in open(sys.argv[1], encoding='utf8'))
 if os.path.exists(R + '/tools/crash.flag'): sys.exit(3)
 secs = [(f'{p}.{s[0]}', s[1]) for p, ss in d['pages'] for s in ss]
 if os.path.exists(R + '/tools/partial.flag'): secs = secs[:1]
 for k, t in secs:
-    if src.get(k) != t: print(f'ITEM\\tdiff:{k}\\tsec:{k}\\tsite «{t}» / print «{src.get(k)}»')
+    if src.get(k) != t: print(f'ITEM\\tdiff:{name}:{k}\\tsec:{k}\\tsite «{t}» / print «{src.get(k)}»')
 print(f'CHECKED\\t{len(secs)}')
 '''
-SPK = "import json, os\nd = json.load(open(os.environ['ANAGNOSIS_ROOT'] + '/data/demo.json')); print('CHECKED\\t%d' % sum(len(p[1]) for p in d['pages']))\n"
+SPK = "import json, os, sys\nd = json.load(open(os.environ['ANAGNOSIS_ROOT'] + '/data/' + sys.argv[1] + '.json')); print('CHECKED\\t%d' % sum(len(p[1]) for p in d['pages']))\n"
 def REG(cutoff=None, order=None, a02_extra=None):
     r = {'legacy_cutoff': cutoff, 'required_checks': ['tools/test_data.py'], 'stages': {
         'A02': {'title': 'text', 'kind': 'reviewed', 'depends': ['greek'], 'rules': ['tools/text_corrections.tsv'],
-                'producers': [{'name': 'cmp', 'program': 'tools/cmp.py', 'cmd': 'python3 tools/cmp.py {src:print}', 'sources': ['print'], 'parser': 'generic'}]},
+                'producers': [{'name': 'cmp', 'program': 'tools/cmp.py', 'cmd': 'python3 tools/cmp.py {src:print} {work}', 'sources': ['print'], 'parser': 'generic'}]},
         'A04': {'title': 'sections', 'kind': 'auto', 'depends': ['sections', 'greek'], 'builtin': ['sections']},
-        'A05': {'title': 'translations', 'kind': 'reviewed', 'depends': ['tr'], 'producers': [{'name': 'spk', 'program': 'tools/spk.py', 'cmd': 'python3 tools/spk.py', 'parser': 'generic'}]},
+        'A05': {'title': 'translations', 'kind': 'reviewed', 'depends': ['tr'], 'producers': [{'name': 'spk', 'program': 'tools/spk.py', 'cmd': 'python3 tools/spk.py {work}', 'parser': 'generic'}]},
         'A07': {'title': 'error classes', 'kind': 'auto', 'depends': ['cards'], 'commands': ['test -f tools/ok.flag']},
         'A08': {'title': 'lemmas', 'kind': 'reviewed', 'depends': ['lemmas'], 'builtin': ['glosses'], 'producers': [{'name': 'new_lemmas', 'builtin': 'new_lemmas'}]},
-        'A09': {'title': 'provenance', 'kind': 'auto', 'depends': ['prov', 'cards'], 'builtin': ['provenance']}},
+        'A09': {'title': 'provenance', 'kind': 'auto', 'depends': ['prov', 'cards'], 'builtin': ['provenance']},
+        'A10': {'title': 'syntax', 'kind': 'auto', 'depends': ['syntax', 'roles', 'prep', 'idioms', 'alt'], 'builtin': ['syntax']},
+        'A11': {'title': 'tables', 'kind': 'auto', 'depends': ['gov', 'paradigms'], 'builtin': ['paradigms']}},
         'profiles': {'plato': {}, 'study': {'na': {'A05': 'no translation'}, 'na_allowed': ['A02']}}}
     if order: r['section_order_allowed'] = {'demo': {'17': {'order': order}}}
     if a02_extra: r['stages']['A02'].update(a02_extra)
@@ -52,13 +55,14 @@ def setup(state='managed'):
         p = os.path.join(T, f); shutil.rmtree(p, ignore_errors=True) if os.path.isdir(p) else rm(f)
     w('js/app.js', "const TEXTS = [\n  { id: 'demo', file: 'data/demo.json' },\n];\n"); w('tools/check.sh', 'python3 tools/test_data.py\n'); w('tools/cmp.py', CMP); w('tools/spk.py', SPK)
     w('tools/text_corrections.tsv', '# text|section|original|corrected\ndemo|17.1|ἐστιν|ἐστι|letters|print|ν movable\nother|1.1|α|β\n'); w('tools/ok.flag', '')
+    w('data/gov.json', json.dumps({'εἰμί': [['d', 'у кого есть']], 'λύω': [['a', 'развязывать']]}, ensure_ascii=False)); w('data/nouns.json', json.dumps({'νόμος': [2, 'λόγος', 'm', 'νόμος|νόμου|νόμῳ|νόμον|νόμε|νόμοι|νόμων|νόμοις|νόμους|νόμοι', 'aaaaaaaaaa']}, ensure_ascii=False))
     w('tools/stages/sources.json', json.dumps({'print': {'path': os.path.join(T, 'src/print.txt')}})); w('tools/stages/works.tsv', f'demo|plato|{state}|\n'); w('tools/stages/human_signoff.tsv', '')
     data(); source(); REG(git('rev-parse', 'HEAD') if state == 'legacy' else None)
 FIX = ['--verdict', 'fixed', '--ref', 'tools/text_corrections.tsv:demo|17.1|ἐστιν']; ACC = ['--verdict', 'accepted', '--note', 'the print has the neuter here; our reading is the manuscript reading (p. 18)']
-def a02(): return [run('exec', 'demo', 'A02'), run('decide', 'demo', 'A02', '--id', 'diff:17.1', *FIX), run('decide', 'demo', 'A02', '--id', 'diff:18.1', *ACC), run('record', 'demo', 'A02')]
+def a02(): return [run('exec', 'demo', 'A02'), run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *FIX), run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC), run('record', 'demo', 'A02')]
 def all_pass(state='managed'):
     setup(state); r = a02(); r += [run('run', 'demo', 'A04'), run('exec', 'demo', 'A05'), run('record', 'demo', 'A05'), run('run', 'demo', 'A07'), run('exec', 'demo', 'A08'),
-        run('decide', 'demo', 'A08', '--match', 'lemma:*', '--verdict', 'accepted', '--note', 'headword and meanings read against LSJ'), run('record', 'demo', 'A08'), run('run', 'demo', 'A09')]; return r
+        run('decide', 'demo', 'A08', '--match', 'lemma:*', '--verdict', 'accepted', '--note', 'headword and meanings read against LSJ'), run('record', 'demo', 'A08'), run('run', 'demo', 'A09'), run('run', 'demo', 'A10'), run('run', 'demo', 'A11')]; return r
 def J(): return json.load(open(os.path.join(T, 'tools/stages/journal/demo.json')))
 def edit_journal(f): j = J(); f(j); json.dump(j, open(os.path.join(T, 'tools/stages/journal/demo.json'), 'w'))
 try:
@@ -67,7 +71,7 @@ try:
     rc, out = run('gate'); ok('B1 nothing done → blocked (A02 pending)', rc == 1 and 'demo A02' in out and 'PENDING' in out, out)
     res = all_pass(); ok('B0 a fully checked text passes every stage', all(r[0] == 0 for r in res), res); rc, out = run('gate'); ok('B0 gate passes', rc == 0, out)
     c = J()['stages']['A02']['counts']; ok('B0 found = fixed + accepted + unresolved', c == {'found': 2, 'fixed': 1, 'accepted': 1, 'unresolved': 0}, c)
-    run('decide', 'demo', 'A02', '--id', 'diff:18.1', '--verdict', 'unresolved', '--note', 'scan unreadable', '--replace'); rc, out = run('record', 'demo', 'A02')
+    run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', '--verdict', 'unresolved', '--note', 'scan unreadable', '--replace'); rc, out = run('record', 'demo', 'A02')
     ok('B2 unresolved difference → FAIL, gate blocked', rc == 1 and 'FAIL' in out and run('gate')[0] == 1, out)
     all_pass(); d = json.load(open(os.path.join(T, 'data/demo.json'))); d['L'][2][0] = 'νομός'; data(L=d['L']); rc, out = run('gate')
     ok('B3 lemma changed after the check → A07, A08, A09 stale', rc == 1 and all(x in out for x in ('A07', 'A08', 'A09', 'STALE')) and 'A02' not in out, out)
@@ -83,9 +87,9 @@ try:
     rc, out = run('record', 'demo', 'A07'); ok('B10 automatic stage cannot be recorded by hand', rc != 0 and 'automatic' in out, out)
     edit_journal(lambda j: j['stages']['A07'].update(status='PASS')); rc, out = run('gate'); ok('B10 PASS typed into the journal → blocked', rc == 1 and 'A07' in out, out)
     all_pass(); w('tools/check.sh', '# tests removed\n'); rc, out = run('gate'); ok('B10 a test removed from check.sh → blocked', rc == 1 and 'no longer runs' in out, out)
-    setup(); run('exec', 'demo', 'A02'); run('decide', 'demo', 'A02', '--id', 'diff:17.1', *FIX); rc, out = run('record', 'demo', 'A02'); rc2, out2 = run('status', 'demo')
-    ok('B11 interrupted: IN_PROGRESS, status names the next item', 'IN_PROGRESS' in out and 'diff:18.1' in out2 and '→ next: A02' in out2, out + out2)
-    run('decide', 'demo', 'A02', '--id', 'diff:18.1', *ACC); rc, out = run('record', 'demo', 'A02'); ok('B11 resumed → PASS', rc == 0, out)
+    setup(); run('exec', 'demo', 'A02'); run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *FIX); rc, out = run('record', 'demo', 'A02'); rc2, out2 = run('status', 'demo')
+    ok('B11 interrupted: IN_PROGRESS, status names the next item', 'IN_PROGRESS' in out and 'diff:demo:18.1' in out2 and '→ next: A02' in out2, out + out2)
+    run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC); rc, out = run('record', 'demo', 'A02'); ok('B11 resumed → PASS', rc == 0, out)
     rc, out = run('na', 'demo', 'A02', '--reason', 'x'); ok('B12 "not applicable" refused where the profile does not allow it', rc != 0 and 'refused' in out, out)
     all_pass(); w('tools/stages/works.tsv', ''); rc, out = run('gate'); ok('B13 unregistered text → blocked', rc == 1 and 'not registered' in out, out)
     p = subprocess.run(['bash', '-c', 'rc=0; false | tail -1; [ "${PIPESTATUS[0]}" = 0 ] || rc=1; exit $rc']); ok('B14 a failure before "| tail" is not lost', p.returncode == 1)
@@ -102,21 +106,30 @@ try:
     ok('R1 zero differences but only half of the text read → FAIL', rc == 1 and '1 of 2' in out and rc2 == 1, out + out2)
     rm('tools/partial.flag'); rc, out = run('exec', 'demo', 'A02'); rc2, out2 = run('record', 'demo', 'A02'); ok('R1 zero differences after a complete run → PASS', rc == 0 and rc2 == 0 and '"found": 0' in out2, out + out2)
     p = J()['stages']['A02']['producers'][0]; ok('R1 receipt: program, hash, command, source hash, exit, report hash, checked, expected, found',
-        all(p.get(k) not in (None, '') for k in ('program', 'program_sha', 'cmd', 'report_sha')) and p['sources']['print']['sha'] and (p['exit'], p['checked'], p['expected'], p['found']) == (0, 2, 2, 0), p)
+        all(p.get(k) not in (None, '') for k in ('program', 'program_sha', 'cmd', 'run_id')) and p['reports']['demo']['sha'] and os.path.exists(p['reports']['demo']['path']) and p['sources']['print']['sha'] and (p['exit'], p['checked'], p['expected'], p['found']) == (0, 2, 2, 0), p)
     all_pass(); w('tools/stages/evidence/demo/A02.items.tsv', '#id\n'); rc, out = run('record', 'demo', 'A02'); ok('R1 item list emptied after the run → FAIL', rc == 1 and 'not the one the programs wrote' in out, out)
+    # ---------- R1b (review 2): the report of the run must be on disk, unchanged, and written by that run ----------
+    OUTD = os.path.join(T, '_out'); repf = lambda: J_rc()['producers'][0]['reports']['demo']['path']; J_rc = lambda: json.load(open(os.path.join(T, 'tools/stages/evidence/demo/A02.receipt.json')))
+    setup(); run('exec', 'demo', 'A02'); run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *FIX); run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC); old_report = open(repf()).read()
+    open(repf(), 'w').write('CHECKED\t2\n'); rc, out = run('record', 'demo', 'A02'); ok('R1b report altered after the run → FAIL', rc == 1 and 'not the one the run wrote' in out, out)
+    open(repf(), 'w').write(old_report); ok('R1b … and with the untouched report → PASS', run('record', 'demo', 'A02')[0] == 0)
+    os.remove(repf()); rc, out = run('record', 'demo', 'A02'); ok('R1b report missing when the result is confirmed → BLOCKED', rc == 1 and 'BLOCKED' in out and 'missing' in out, out)
+    setup(); run('exec', 'demo', 'A02'); run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *FIX); run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC); keep = (open(os.path.join(T, 'tools/stages/evidence/demo/A02.receipt.json')).read(), open(os.path.join(T, 'tools/stages/evidence/demo/A02.items.tsv')).read())
+    data(g2='καλὸς.'); run('exec', 'demo', 'A02'); w('tools/stages/evidence/demo/A02.receipt.json', keep[0]); w('tools/stages/evidence/demo/A02.items.tsv', keep[1]); data(); rc, out = run('record', 'demo', 'A02')
+    ok('R1b receipt of an earlier run put back over a newer run → refused', rc == 1 and 'another run' in out, out)
     # ---------- R2: old decisions do not cover new data ----------
     all_pass(); data(g2='καλὸς.'); rc, out = run('record', 'demo', 'A02'); ok('R2 data changed, record again with the old evidence → refused (STALE)', rc == 1 and 'STALE' in out, out)
     rc, out = run('exec', 'demo', 'A02'); rc2, out2 = run('record', 'demo', 'A02')
-    ok('R2 after a new run: the decision for the unchanged section stands, the changed one is open', 'IN_PROGRESS' in out2 and '1 of 2' in out2 and 'diff:18.1' in out2 and 'no longer apply' in out2, out + out2)
-    run('decide', 'demo', 'A02', '--id', 'diff:18.1', *ACC); rc, out = run('record', 'demo', 'A02'); ok('R2 … and one new decision completes it (incremental)', rc == 0, out)
-    rc, out = run('decide', 'demo', 'A02', '--id', 'diff:18.1', '--verdict', 'fixed', '--ref', 'tools/text_corrections.tsv:demo|99.9|nothing', '--replace'); ok('R2 "fixed" with a reference to a line that does not exist → refused', rc != 0 and 'refused' in out, out)
-    rc, out = run('decide', 'demo', 'A02', '--id', 'diff:18.1', '--verdict', 'fixed', '--ref', '/etc/passwd:root', '--replace'); ok('R2 reference outside the repository → refused', rc != 0, out)
-    fp = [l.split('\t')[2] for l in open(os.path.join(T, 'tools/stages/evidence/demo/A02.items.tsv')) if l.startswith('diff:18.1')][0]
-    open(os.path.join(T, 'tools/stages/evidence/demo/A02.decisions.tsv'), 'a').write(f'diff:18.1\tfixed\ttools/nothing.tsv:x\t\t{fp}\n'); rc, out = run('record', 'demo', 'A02')
+    ok('R2 after a new run: the decision for the unchanged section stands, the changed one is open', 'IN_PROGRESS' in out2 and '1 of 2' in out2 and 'diff:demo:18.1' in out2 and 'no longer apply' in out2, out + out2)
+    run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC); rc, out = run('record', 'demo', 'A02'); ok('R2 … and one new decision completes it (incremental)', rc == 0, out)
+    rc, out = run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', '--verdict', 'fixed', '--ref', 'tools/text_corrections.tsv:demo|99.9|nothing', '--replace'); ok('R2 "fixed" with a reference to a line that does not exist → refused', rc != 0 and 'refused' in out, out)
+    rc, out = run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', '--verdict', 'fixed', '--ref', '/etc/passwd:root', '--replace'); ok('R2 reference outside the repository → refused', rc != 0, out)
+    fp = [l.split('\t')[2] for l in open(os.path.join(T, 'tools/stages/evidence/demo/A02.items.tsv')) if l.startswith('diff:demo:18.1')][0]
+    open(os.path.join(T, 'tools/stages/evidence/demo/A02.decisions.tsv'), 'a').write(f'diff:demo:18.1\tfixed\ttools/nothing.tsv:x\t\t{fp}\n'); rc, out = run('record', 'demo', 'A02')
     ok('R2 hand-written second, contradicting decision → FAIL', rc == 1 and 'more than one decision' in out, out)
     all_pass(); data(g1='τί ἐστιν νόμος;', W=[['τί', 0, 0], ['ἐστιν', 1, 1], ['νόμος', 2, 2], ['καλός', 3, 3]]); rc, out = run('exec', 'demo', 'A02'); rc2, out2 = run('record', 'demo', 'A02')
     ok('R2 a corrected difference disappears from the report but stays counted as fixed', rc2 == 0 and J()['stages']['A02']['counts'] == {'found': 2, 'fixed': 1, 'accepted': 1, 'unresolved': 0} and 'found 1' in out, out + out2)
-    rc, out = run('decide', 'demo', 'A02', '--id', 'diff:17.1', *ACC); ok('R2 deciding an item twice → refused without --replace', rc != 0 and 'already decided' in out, out)
+    rc, out = run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *ACC); ok('R2 deciding an item twice → refused without --replace', rc != 0 and 'already decided' in out, out)
     # ---------- R3: legacy texts ----------
     all_pass('legacy'); shutil.rmtree(os.path.join(T, 'tools/stages/journal')); shutil.rmtree(os.path.join(T, 'tools/stages/evidence')); rc, out = run('gate'); ok('R3 unchanged legacy text: not blocked, nothing credited', rc == 0 and '0 changed legacy' in out, out)
     w('css/style.css', 'body{color:red}'); w('js/app.js', "const TEXTS = [\n  { id: 'demo', file: 'data/demo.json' },\n];\n// new design code\n"); ok('R3 design change → no philological re-check', run('gate')[0] == 0)
@@ -126,6 +139,12 @@ try:
     run('decide', 'demo', 'A02', '--match', 'chg:*', '--verdict', 'accepted', '--note', 'corrected to the reading of the print, p. 18'); r1 = run('record', 'demo', 'A02'); r2 = run('run', 'demo', 'A04'); rc, out = run('gate')
     ok('R3 change reviewed + automatic stage rerun → publishable', r1[0] == 0 and r2[0] == 0 and rc == 0 and '1 changed legacy' in out, str(r1) + out)
     data(g2='καλή.'); rc, out = run('gate'); ok('R3 a further change → blocked again', rc == 1 and 'A02' in out, out)
+    all_pass('legacy'); shutil.rmtree(os.path.join(T, 'tools/stages/journal')); shutil.rmtree(os.path.join(T, 'tools/stages/evidence')); data(g2='καλή.'); rc, out = run('exec', 'demo', 'A02'); it = [l.split('\t')[0] for l in open(os.path.join(T, 'tools/stages/evidence/demo/A02.items.tsv')) if not l.startswith('#')]
+    ok('R3b delta: the comparison program runs on the changed text and its finding in the changed section is listed', 'cmp exit 0, checked 2/2' in out and 'diff:demo:18.1' in it and any(i.startswith('chg:greek:18.1') for i in it) and 'diff:demo:17.1' not in it, out + str(it))
+    os.rename(os.path.join(T, 'src/print.txt'), os.path.join(T, 'src/away.txt')); rc, out = run('exec', 'demo', 'A02'); rc2, out2 = run('gate'); ok('R3b delta without the source → BLOCKED, gate blocked', rc == 1 and 'BLOCKED' in out and 'source print' in out and rc2 == 1, out + out2)
+    os.rename(os.path.join(T, 'src/away.txt'), os.path.join(T, 'src/print.txt')); w('tools/crash.flag', ''); rc, out = run('exec', 'demo', 'A02'); ok('R3b delta with a failing program → FAIL', rc == 1 and 'exit code 3' in out, out); rm('tools/crash.flag')
+    all_pass('legacy'); shutil.rmtree(os.path.join(T, 'tools/stages/journal')); shutil.rmtree(os.path.join(T, 'tools/stages/evidence')); data(PC={'1': 'x'}); rc, out = run('gate'); r2 = run('run', 'demo', 'A10')
+    ok('R3b legacy: a changed preposition mark requires the syntax stage, which finds the bad value', rc == 1 and 'A10' in out and 'A02' not in out and r2[0] == 1 and 'preposition mark' in r2[1], out + r2[1])
     w('data/extra.json', open(os.path.join(T, 'data/demo.json')).read()); w('js/app.js', "  { id: 'demo', file: 'data/demo.json' },\n  { id: 'extra', file: 'data/extra.json' },\n"); w('tools/stages/works.tsv', 'demo|plato|legacy|\nextra|plato|legacy|\n')
     rc, out = run('gate'); ok('R3 a new text declared legacy → blocked (not in the repository at the cutoff)', rc == 1 and 'extra: listed as legacy' in out, out); rm('data/extra.json')
     # ---------- R4: what makes a check stale, and what does not ----------
@@ -135,12 +154,51 @@ try:
     open(os.path.join(T, 'tools/text_corrections.tsv'), 'a').write('demo|18.1|καλός|καλόν\n'); rc, out = run('gate'); ok("R4 this text's lines in the rule file changed → stale", rc == 1 and 'A02' in out and 'rule files' in out, out)
     all_pass(); source('τί ἐστιν νόμος;', 'καλὸν.'); rc, out = run('exec', 'demo', 'A02'); ok('R4 external corpus changed → not run silently: BLOCKED until the new version is accepted', rc == 1 and 'not the pinned version' in out, out)
     all_pass(); source('τί ἐστιν νόμος;', 'καλὸν.'); run('pin', 'print'); rc, out = run('gate'); ok('R4 new corpus version pinned → the stage that used the old one is stale', rc == 1 and 'A02' in out and 'external source' in out and 'A05' not in out, out)
+    # ---------- C: syntax marks, sentence members, prepositions, idioms, other analyses, government, paradigms ----------
+    all_pass(); data(C=[[1, 'nom_pred', [3], []]]); rc, out = run('gate'); ok('C syntax mark changed → only the syntax stage is stale', rc == 1 and 'A10' in out and 'syntax ×1' in out and not any(x in out for x in ('A02', 'A07', 'A09', 'A11')), out)
+    all_pass(); data(R='dpsa'); rc, out = run('gate'); ok('C sentence member changed → syntax stage stale', rc == 1 and 'A10' in out and 'roles ×1' in out and 'A07' not in out, out)
+    all_pass(); data(I=[[[0, 1], 'ti_esti']]); rc, out = run('gate'); ok('C idiom added → syntax stage stale', rc == 1 and 'A10' in out and 'idioms' in out, out)
+    all_pass(); data(AF={'τι': [['τί', 'τίς', 'τίς, τί', 0, 't']]}); rc, out = run('gate'); ok('C other analysis changed → syntax stage stale', rc == 1 and 'A10' in out and 'alt ×1' in out, out)
+    data(C=[[1, 'nom_pred', [99], []]]); rc, out = run('run', 'demo', 'A10'); ok('C syntax mark pointing outside the text → FAIL', rc == 1 and 'outside the text' in out, out)
+    data(R='dps'); rc, out = run('run', 'demo', 'A10'); ok('C sentence members not covering every word → FAIL', rc == 1 and '3 codes for 4 words' in out, out)
+    all_pass(); w('data/gov.json', json.dumps({'εἰμί': [['g', 'принадлежать']], 'λύω': [['a', 'развязывать']]}, ensure_ascii=False)); rc, out = run('gate'); ok("C government of a verb of the text changed → the tables stage is stale", rc == 1 and 'A11' in out and 'gov ×1' in out and 'A10' not in out, out)
+    all_pass(); w('data/gov.json', json.dumps({'εἰμί': [['d', 'у кого есть']], 'λύω': [['g', 'x']]}, ensure_ascii=False)); ok('C government of a verb that is not in the text changed → nothing stale', run('gate')[0] == 0)
+    all_pass(); w('data/nouns.json', json.dumps({'νόμος': [2, 'λόγος', 'm', 'νόμος|νόμου', 'aa']}, ensure_ascii=False)); r1 = run('gate'); r2 = run('run', 'demo', 'A11'); ok('C paradigm of a noun of the text changed → stale, and the broken table fails', r1[0] == 1 and 'paradigms ×1' in r1[1] and r2[0] == 1 and 'not 10 cells' in r2[1], r1[1] + r2[1])
+    # ---------- M: a work in several files ----------
+    setup(); rm('data/demo.json'); w('js/app.js', "  { id: 'multi', books: 2 },\n"); w('tools/stages/works.tsv', 'multi|plato|managed|\n'); data(name='multi-1'); data(name='multi-2', g2='καλόν.')
+    rc, out = run('exec', 'multi', 'A02'); it = [l.split('\t')[:2] for l in open(os.path.join(T, 'tools/stages/evidence/multi/A02.items.tsv')) if not l.startswith('#')]
+    ok('M every file is compared; keys carry the book', 'checked 4/4' in out and sorted(it) == [['diff:multi-1:17.1', 'sec:1:17.1'], ['diff:multi-1:18.1', 'sec:1:18.1'], ['diff:multi-2:17.1', 'sec:2:17.1']], out + str(it))
+    run('decide', 'multi', 'A02', '--match', 'diff:*', *ACC); r1 = run('record', 'multi', 'A02'); data(name='multi-2', g2='καλή.'); r2 = run('exec', 'multi', 'A02'); r3 = run('record', 'multi', 'A02')
+    ok('M a change in book 2 reopens only what the programs report there', r1[0] == 0 and '1 of 4 items not decided' in r3[1] and 'diff:multi-2:18.1' in r3[1], r1[1] + r2[1] + r3[1])
+    r = [run('run', 'multi', 'A04'), run('exec', 'multi', 'A08'), run('run', 'multi', 'A09'), run('run', 'multi', 'A10'), run('run', 'multi', 'A11')]; it = [l.split('\t')[0] for l in open(os.path.join(T, 'tools/stages/evidence/multi/A08.items.tsv')) if not l.startswith('#')]
+    ok('M automatic stages and the lemma list cover both books (a lemma is new only in the first book it occurs in)', all(x[0] == 0 for x in r) and 'checked 8/8' in r[1][1] and all(i.startswith('lemma:1:') for i in it) and len(it) == 4, str(r) + str(it))
+    os.remove(os.path.join(T, 'data/multi-2.json')); data(name='multi-2', pages=[[17, [[1, G1, [1, 3]]]], [17, [[2, G2, [4, 4]]]]]); rc, out = run('run', 'multi', 'A04'); ok('M a pagination error in book 2 is found and named', rc == 1 and '2:page 17' in out, out)
+    # ---------- D: grammar detectors (they list, they do not correct) ----------
+    def det(W, L, P, R=''):
+        w('data/det.json', json.dumps({'W': W, 'L': [[l, l, 'x', 'a', 'b', 1, 'c'] for l in L], 'P': [[p_] for p_ in P], 'pages': [[1, [[1, 'x', [1, len(W)]]]]], 'R': R}, ensure_ascii=False))
+        p = subprocess.run([sys.executable, os.path.join(here, 'detect_grammar.py'), 'det'], env=ENV, capture_output=True, text=True); return [l.split('\t')[1].split(':')[1] for l in p.stdout.splitlines() if l.startswith('ITEM')], p.stdout
+    VB = 'verb: present active %s, 3rd person singular'
+    k, o = det([['ἐὰν', 0, 0], ['λύει', 1, 1]], ['ἐάν', 'λύω'], ['conjunction', VB % 'indicative']); ok('D ἐάν + indicative → listed', k == ['ean_mood'], o)
+    k, o = det([['ἐὰν', 0, 0], ['λύῃ', 1, 1]], ['ἐάν', 'λύω'], ['conjunction', VB % 'subjunctive']); ok('D ἐάν + subjunctive → not listed', k == [], o)
+    k, o = det([['εἰ', 0, 0], ['λύει', 1, 1]], ['εἰ', 'λύω'], ['conjunction', VB % 'indicative']); ok('D εἰ + indicative → not listed', k == [], o)
+    w('data/verbs/1.json', json.dumps({'κρίνω': {'iia': '*ἔκρινον|*ἔκρινες|ἔκρινε|*ἐκρίνομεν|*ἐκρίνετε|*ἔκρινον', 'aia': '*ἔκρινα|*ἔκρινας|ἔκρινε|*ἐκρίναμεν|*ἐκρίνατε|*ἔκριναν'}, 'λύω': {'iia': 'ἔλυον|ἔλυες|ἔλυε|ἐλύομεν|ἐλύετε|ἔλυον', 'aia': 'ἔλυσα|ἔλυσας|ἔλυσε|ἐλύσαμεν|ἐλύσατε|ἔλυσαν'}}, ensure_ascii=False))
+    k, o = det([['ἔκρινεν', 0, 0]], ['κρίνω'], ['verb: imperfect active indicative, 3rd person singular']); ok('D form that is imperfect and aorist in the paradigm → listed', k == ['impf_aor'], o)
+    k, o = det([['ἔλυε', 0, 0]], ['λύω'], ['verb: imperfect active indicative, 3rd person singular']); ok('D form that is only imperfect → not listed', k == [], o)
+    k, o = det([['ὦ', 0, 0], ['Σώκρατες', 1, 1]], ['ὦ', 'Σωκράτης'], ['interjection', 'noun: nominative singular masculine']); ok('D noun after ὦ not vocative → listed', k == ['voc'], o)
+    k, o = det([['ὦ', 0, 0], ['Σώκρατες', 1, 1]], ['ὦ', 'Σωκράτης'], ['interjection', 'noun: vocative singular masculine']); ok('D vocative after ὦ → not listed', k == [], o)
+    k, o = det([['ἔργον', 0, 0], ['ἐστί', 1, 1]], ['ἔργον', 'εἰμί'], ['noun: accusative singular neuter', VB % 'indicative'], 'sp'); ok('D subject of a finite verb parsed accusative → listed', k == ['case_role'], o)
+    k, o = det([['ἔργον', 0, 0], ['ἐστί', 1, 1]], ['ἔργον', 'εἰμί'], ['noun: nominative singular neuter', VB % 'indicative'], 'sp'); ok('D subject parsed nominative → not listed', k == [], o)
+    k, o = det([['τὸ', 0, 0], ['ἔργον', 1, 1], ['ἐστί', 2, 2]], ['ὁ', 'ἔργον', 'εἰμί'], ['definite article: accusative singular neuter', 'noun: accusative singular neuter', VB % 'indicative'], 'tsp'); ok('D with an article: left to the article tests, not listed here', k == [], o)
+    k, o = det([['ζῷα', 0, 0], ['τρέχουσι', 1, 1]], ['ζῷον', 'τρέχω'], ['noun: nominative plural neuter', 'verb: present active indicative, 3rd person plural'], 'sp'); ok('D neuter plural subject + plural verb → listed', k == ['neut_pl'], o)
+    k, o = det([['ζῷα', 0, 0], ['τρέχει', 1, 1]], ['ζῷον', 'τρέχω'], ['noun: nominative plural neuter', VB % 'indicative'], 'sp'); ok('D neuter plural subject + singular verb → not listed', k == [], o)
+    before = open(os.path.join(T, 'data/det.json')).read(); det([['ἐὰν', 0, 0], ['λύει', 1, 1]], ['ἐάν', 'λύω'], ['conjunction', VB % 'indicative']); after = json.load(open(os.path.join(T, 'data/det.json')))
+    ok('D a detector never changes a card', after['P'][1][0] == VB % 'indicative')
     # ---------- R5: human sign-off ----------
     all_pass(); rc, out = run('record', 'demo', 'A02', '--type', 'human'); ok('R5 "human" without a sign-off line → refused', rc != 0 and 'refused' in out, out)
     w('tools/stages/human_signoff.tsv', 'demo|A02|N. N.|2026-12-01\n'); rc, out = run('record', 'demo', 'A02', '--type', 'human'); ok('R5 a line without the version code → refused', rc != 0, out)
     tok = run('token', 'demo', 'A02')[1].strip().split('|')[-1]; w('tools/stages/human_signoff.tsv', f'demo|A02|N. N.|2026-12-21|both sections|{tok}\n'); rc, out = run('record', 'demo', 'A02', '--type', 'human')
     ok('R5 sign-off for this version of data and decisions → accepted', rc == 0 and run('gate')[0] == 0 and J()['stages']['A02']['type'] == 'human', out)
-    data(g2='καλὸς.'); run('exec', 'demo', 'A02'); run('decide', 'demo', 'A02', '--id', 'diff:18.1', *ACC); rc, out = run('record', 'demo', 'A02', '--type', 'human'); ok('R5 the old signature does not confirm changed data', rc != 0 and 'refused' in out, out)
+    data(g2='καλὸς.'); run('exec', 'demo', 'A02'); run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC); rc, out = run('record', 'demo', 'A02', '--type', 'human'); ok('R5 the old signature does not confirm changed data', rc != 0 and 'refused' in out, out)
     all_pass(); edit_journal(lambda j: j['stages']['A02'].update(type='human')); rc, out = run('gate'); ok('R5 journal edited to "human" → blocked', rc == 1 and 'sign-off' in out, out)
     # ---------- R6: one documented section order, nothing else ----------
     setup(); REG(order=[1, 3, 2]); P3 = lambda o: [[17, [[n, x, [i + 1, i + 1]] for i, (n, x) in enumerate(zip(o, ('τί', 'ἐστι', 'νόμος;')))]], [18, [[1, G2, [4, 4]]]]]

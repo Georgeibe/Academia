@@ -14,7 +14,9 @@
   "tools/test_ptc.py",
   "tools/test_handouts.py",
   "tools/test_browser.py",
-  "tools/test_stages.py"
+  "tools/test_stages.py",
+  "tools/test_alt_forms.py",
+  "tools/test_fixes.py"
  ],
  "stages": {
   "A01": {
@@ -33,7 +35,7 @@
      "name": "align",
      "builtin": "align_glaux",
      "sources": [
-      "glaux"
+      "glaux_dir"
      ]
     }
    ],
@@ -235,6 +237,87 @@
    "rules": [
     "tools/review_log.tsv"
    ]
+  },
+  "A10": {
+   "title": "syntax marks, sentence members, preposition marks, idioms, other analyses",
+   "kind": "auto",
+   "depends": [
+    "syntax",
+    "roles",
+    "prep",
+    "idioms",
+    "alt"
+   ],
+   "ref": "references/syntax.md",
+   "builtin": [
+    "syntax"
+   ],
+   "commands": [
+    "python3 tools/test_data.py",
+    "python3 tools/test_alt_forms.py"
+   ],
+   "tools": [
+    "tools/constructions.py",
+    "tools/constructions_rules.py",
+    "tools/roles.py",
+    "tools/prep_cases.py",
+    "tools/idioms.py",
+    "tools/alt_forms.py",
+    "tools/hortative.py",
+    "tools/test_data.py"
+   ],
+   "rules": [
+    "tools/prep_case_fixes.tsv",
+    "tools/syntax_review.tsv",
+    "tools/hortative.tsv",
+    "tools/alt_context.tsv",
+    "tools/role_fixes.tsv"
+   ]
+  },
+  "A11": {
+   "title": "verb government and paradigms the cards link to",
+   "kind": "auto",
+   "depends": [
+    "gov",
+    "paradigms"
+   ],
+   "ref": "references/vocabulary.md",
+   "builtin": [
+    "paradigms"
+   ],
+   "commands": [
+    "python3 tools/test_ptc.py",
+    "python3 tools/verbs/test_gen.py",
+    "python3 tools/verbs/apply_hand.py --check"
+   ],
+   "tools": [
+    "tools/gov_build.py",
+    "tools/test_ptc.py",
+    "tools/verbs/test_gen.py",
+    "tools/verbs/apply_hand.py"
+   ],
+   "rules": []
+  },
+  "A12": {
+   "title": "grammar detectors: mood after ἐάν/ὅταν, imperfect or aorist, vocative, case against sentence member, neuter plural subject",
+   "kind": "reviewed",
+   "depends": [
+    "cards",
+    "roles"
+   ],
+   "ref": "references/regression.md",
+   "producers": [
+    {
+     "name": "grammar",
+     "program": "tools/detect_grammar.py",
+     "cmd": "python3 tools/detect_grammar.py {work}",
+     "parser": "generic"
+    }
+   ],
+   "tools": [],
+   "rules": [
+    "tools/token_fixes.tsv"
+   ]
   }
  },
  "profiles": {
@@ -291,7 +374,7 @@
      26
     ],
     "source": "Xenophontis opera omnia, recogn. E. C. Marchant, t. III: Expeditio Cyri, Oxonii, e typographeo Clarendoniano, 1904 (Scriptorum classicorum bibliotheca Oxoniensis; the volume has no page numbers: VI. iii. 13–19). Scan: Internet Archive, xenophontisopera03xeno. The same order with double numbering in the electronic text (GLAUx / Perseus).",
-    "verified_on_print": "2026-12-21, partly: in the OCR text of that scan the sentence ἡμεῖς γὰρ ἀποδραίημεν … (§16) stands before νῦν μὲν οὖν στρατοπεδευσώμεθα … (§14), as on the site. Read through a text tool by an AI; the page image and the marginal numbers themselves were not seen."
+    "verified_on_print": "2026-12-21, on the page images (leaves n202 and n203 of that scan), by Claude (AI): the margin has 13, 16 (14), 17 (15), 18 (16), 14 (17), 15 (18), 19, 20 in this order, as on the site; apparatus: «sectionum ordinem turbatum restituit Rehdantz : in codd. §§ 14, 15 sequuntur κινδυνεύ(σ)ωμεν, nisi quod ταῦτ’ εἰπὼν ἡγεῖτο (§ 15) ante οἱ δὲ ἱππεῖς (§ 19) ponitur». Line: tools/stages/print_checks.tsv anabasis-6|3.13-19"
    }
   }
  }

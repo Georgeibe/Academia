@@ -136,9 +136,13 @@ def main():
     spk = burnet_seq(keys, spk)
     n = 0
     for lg in langs:
-        T = d['tr'].get(lg, {})
+        T = d['tr'].get(lg, {}); last = None
         for k in keys:
             b = spk[k]; t = squash(labels(T.get(k, '')))
+            # a label that only repeats the speaker of the end of the previous section (a new paragraph of the same speech,
+            # as the Loeb translations print it) is not a new speech: the same rule burnet_seq applies to Burnet's labels
+            if t and t[0] == last and (not b or b[0] != t[0]): t = t[1:]
+            if labels(T.get(k, '')): last = labels(T.get(k, ''))[-1]
             if b != t:
                 n += 1; print(f'{text}\t{lg}\t{k}\tBurnet {" ".join(b) or "-"}\ttranslation {" ".join(t) or "-"}')
     print(f'# {text}: {n} differences in {len(keys)} sections x {len(langs)} translations', file=sys.stderr)
