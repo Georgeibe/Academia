@@ -1,0 +1,55 @@
+{
+ "_about": "External sources of the comparison programs. path may be overridden by the environment variable; {f} = the file of the text (files). pin = the version (hash) the recorded checks were made with: 'stages.py pin SOURCE [WORK]' accepts a new version and makes the stages that used the old one stale. The sources themselves are never put in the repository.",
+ "mtp": {
+  "env": "ANAGNOSIS_MTP",
+  "path": "/tmp/mtp2/src/plato-greek.json",
+  "about": "Modern Translation Project, Greek text of Plato (private, see DEVELOPMENT.md)",
+  "pin": {
+   "*": "b20e39a70407"
+  }
+ },
+ "perseus_grc": {
+  "env": "ANAGNOSIS_PERSEUS",
+  "path": "/tmp/gt/canonical-greekLit/data/{f}",
+  "about": "PerseusDL/canonical-greekLit (Burnet as digitised by Perseus)",
+  "files": {
+   "apology": "tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml",
+   "crito": "tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml"
+  },
+  "pin": {
+   "crito": "8083e9b4dadf"
+  }
+ },
+ "glaux_dir": {
+  "env": "ANAGNOSIS_GLAUX_DIR",
+  "path": "/tmp/gt/glaux/xml",
+  "about": "GLAUx treebank XML folder; the file and book of each text come from tools/roles.py TEXTS",
+  "pin": {
+   "anabasis-1": "19588704269e",
+   "anabasis-2": "19588704269e",
+   "anabasis-3": "19588704269e",
+   "anabasis-4": "19588704269e",
+   "anabasis-5": "19588704269e",
+   "anabasis-6": "19588704269e",
+   "anabasis-7": "19588704269e",
+   "crito": "a67538761221"
+  }
+ },
+ "morpheus": {
+  "env": "MORPHEUS",
+  "path": "/home/claude/morpheus",
+  "probe": "bin/cruncher",
+  "about": "Morpheus built from source (perseids-tools/morpheus)",
+  "pin": {
+   "*": "e7c5f1c318a3"
+  }
+ },
+ "lemming_db": {
+  "env": "LEMDB",
+  "path": "/tmp/ev/lemdb/lemmatizer.sqlite",
+  "about": "Lemming lemmatizer database",
+  "pin": {
+   "*": "8c2d65794591"
+  }
+ }
+}

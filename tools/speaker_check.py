@@ -12,6 +12,7 @@ ABBR = {  # Burnet label -> names used in the translations (en Lamb, ru Karpov, 
     'ΛΥ.': ['Lys', 'Лиз', 'Лисимах', 'ლისიმაქე'], 'ΜΕ.': ['Mel', 'Мел', 'Мелесий', 'მელესია'], 'ΠΑΙ.': ['Boy', 'Boys', 'Мальч', 'Дети', 'Мальчик', 'Сыновья', 'ბიჭი', 'ვაჟები', 'Отр'],
     'ΙΩΝ.': ['Ion', 'Ион', 'იონი'], 'ΜΕΝ.': ['Men', 'Мен', 'Менон', 'მენონი'], 'ΑΝ.': ['An', 'Any', 'Ан', 'Анит', 'ანიტოსი'],
     'ΚΑΛ.': ['Cal', 'Call', 'Калл', 'Калликл', 'კალიკლე'], 'ΠΩΛ.': ['Pol', 'Пол', 'პოლოსი'], 'ΓΟΡ.': ['Gor', 'Gorg', 'Горг', 'Горгий', 'გორგია'],
+    'ΚΡ.': ['Crito', 'Cri', 'Критон', 'Крит', 'კრიტონი'],   # Crito (added for the stage journal trial, Dec 21, 2026)
     'ΧΑΙ.': ['Chaer', 'Хер', 'Херефонт', 'ქერეფონი'], 'ΕΤ.': ['Fr', 'Fri', 'Friend', 'Com', 'Comp', 'Др', 'Друг', 'მეგობარი'],
 }
 NAME = {n: k for k, v in ABBR.items() for n in v}
@@ -135,12 +136,16 @@ def main():
     spk = burnet_seq(keys, spk)
     n = 0
     for lg in langs:
-        T = d['tr'].get(lg, {})
+        T = d['tr'].get(lg, {}); last = None
         for k in keys:
             b = spk[k]; t = squash(labels(T.get(k, '')))
+            # a label that only repeats the speaker of the end of the previous section (a new paragraph of the same speech,
+            # as the Loeb translations print it) is not a new speech: the same rule burnet_seq applies to Burnet's labels
+            if t and t[0] == last and (not b or b[0] != t[0]): t = t[1:]
+            if labels(T.get(k, '')): last = labels(T.get(k, ''))[-1]
             if b != t:
                 n += 1; print(f'{text}\t{lg}\t{k}\tBurnet {" ".join(b) or "-"}\ttranslation {" ".join(t) or "-"}')
-    print(f'# {text}: {n} differences', file=sys.stderr)
+    print(f'# {text}: {n} differences in {len(keys)} sections x {len(langs)} translations', file=sys.stderr)
 
 
 # ---------- moving whole speeches across a section boundary (python3 tools/speaker_check.py --shift …) ----------

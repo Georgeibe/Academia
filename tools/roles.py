@@ -72,11 +72,23 @@ def run(text):
         if t['id'] not in idx: continue
         r = role(t, T)
         if r: R[idx[t['id']]] = CODE[r]; st[r] += 1
+    fx = os.path.join(ROOT, 'tools', 'role_fixes.tsv'); nfx = 0      # hand corrections: text|page.section|form#n|code|reason
+    for ln in (open(fx, encoding='utf8') if os.path.exists(fx) else ()):
+        c = ln.rstrip('\n').split('|')
+        if ln.startswith('#') or len(c) < 5 or c[0] != text: continue
+        fm, _, n = c[2].partition('#'); n = int(n or 1); hit = None
+        for pg in d['pages']:
+            for sc in pg[1]:
+                if f'{pg[0]}.{sc[0]}' == c[1]:
+                    js = [j for j in range(sc[2][0] - 1, sc[2][1]) if nfc(W[j][0]) == nfc(fm)]
+                    if len(js) >= n: hit = js[n - 1]
+        if hit is None or c[3] not in set(CODE.values()) | {'-'}: sys.exit(f'role_fixes.tsv: no such word or code: {ln.strip()[:80]}')
+        R[hit] = c[3]; nfx += 1
     sids = {t['sid'] for t in words}
     m = sum(1 for s in sids if man.get(s)) / max(1, len(sids))
     d['R'] = ''.join(R); d['Rsrc'] = 'manual' if m > .95 else 'auto' if m < .05 else 'mixed'
     json.dump(d, open(dataf, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-    print(text, 'aligned', len(idx), 'of', len(words), 'tokens', len(W), d['Rsrc'], dict(st))
+    print(text, 'aligned', len(idx), 'of', len(words), 'tokens', len(W), d['Rsrc'], dict(st), 'hand corrections:', nfx)
 
 for t in (sys.argv[1:] or TEXTS):
     run(t)

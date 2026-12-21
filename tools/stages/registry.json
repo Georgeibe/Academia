@@ -1,0 +1,381 @@
+{
+ "_about": "Stages of preparing a text (the procedure is in DEVELOPMENT.md; this file says what the gate requires). kind auto: status from the exit codes. kind reviewed: 'producers' are the programs that must run (exec) and whose reports are the item list; every item needs a decision. depends: the parts of the data a stage describes (greek, sections, tr, cards, lemmas, prov). A stage goes stale when its depends change, when a program in producers/tools or its definition here changes, when this text's lines in 'rules' change, or when a pinned external source changes. Nothing else touches it.",
+ "legacy_cutoff": "2b639b3",
+ "required_checks": [
+  "tools/test_data.py",
+  "tools/test_corpus.py",
+  "tools/tr_check.py",
+  "tools/test_lemming_six.py",
+  "tools/test_decisions.py",
+  "tools/verbs/test_gen.py",
+  "tools/verbs/apply_hand.py --check",
+  "tools/test_provenance.py",
+  "tools/eval/verbs_vs_lemming.py",
+  "tools/test_ptc.py",
+  "tools/test_handouts.py",
+  "tools/test_browser.py",
+  "tools/test_stages.py",
+  "tools/test_alt_forms.py",
+  "tools/test_fixes.py"
+ ],
+ "stages": {
+  "A01": {
+   "title": "import and word-by-word alignment",
+   "kind": "reviewed",
+   "depends": [
+    "greek"
+   ],
+   "ref": "references/import.md",
+   "tools": [
+    "tools/build.py",
+    "tools/export_site.py"
+   ],
+   "producers": [
+    {
+     "name": "align",
+     "builtin": "align_glaux",
+     "sources": [
+      "glaux_dir"
+     ]
+    }
+   ],
+   "rules": []
+  },
+  "A02": {
+   "title": "textual comparison, every difference read on the printed page",
+   "kind": "reviewed",
+   "depends": [
+    "greek"
+   ],
+   "ref": "references/textual-criticism.md",
+   "tools": [],
+   "producers": [
+    {
+     "name": "mtp",
+     "program": "tools/eval/mtp_corpus_compare.py",
+     "cmd": "python3 tools/eval/mtp_corpus_compare.py {src:mtp} {out}/mtp {work}",
+     "sources": [
+      "mtp"
+     ],
+     "report": "{out}/mtp/diffs.tsv",
+     "parser": "mtp_diffs"
+    },
+    {
+     "name": "burnet",
+     "program": "tools/burnet_compare.py",
+     "cmd": "python3 tools/burnet_compare.py {work} {src:perseus_grc} {out}/burnet",
+     "sources": [
+      "perseus_grc"
+     ],
+     "report": "{out}/burnet.tsv",
+     "parser": "burnet_tsv"
+    }
+   ],
+   "rules": [
+    "tools/text_corrections.tsv"
+   ]
+  },
+  "A03": {
+   "title": "Burnet's critical signs",
+   "kind": "reviewed",
+   "depends": [
+    "greek"
+   ],
+   "ref": "references/textual-criticism.md",
+   "tools": [],
+   "producers": [
+    {
+     "name": "signs",
+     "program": "tools/eval/mtp_critical_signs.py",
+     "cmd": "python3 tools/eval/mtp_critical_signs.py {src:mtp}",
+     "sources": [
+      "mtp"
+     ],
+     "parser": "critical_signs"
+    }
+   ],
+   "rules": [
+    "tools/critical_signs.tsv"
+   ]
+  },
+  "A04": {
+   "title": "sections (Stephanus pagination): order, no duplicates, continuous text",
+   "kind": "auto",
+   "depends": [
+    "sections",
+    "greek"
+   ],
+   "ref": "references/textual-criticism.md",
+   "builtin": [
+    "sections"
+   ],
+   "tools": [],
+   "rules": []
+  },
+  "A05": {
+   "title": "translations and speakers",
+   "kind": "reviewed",
+   "depends": [
+    "tr",
+    "sections"
+   ],
+   "ref": "references/translations.md",
+   "tools": [
+    "tools/tr_check.py"
+   ],
+   "producers": [
+    {
+     "name": "speakers",
+     "program": "tools/speaker_check.py",
+     "cmd": "python3 tools/speaker_check.py {work} {out:A02}/burnet_speakers.json",
+     "sources": [
+      "perseus_grc"
+     ],
+     "parser": "speaker_lines"
+    }
+   ],
+   "rules": [
+    "tools/tr_section_moves.tsv",
+    "tools/tr_typos.tsv"
+   ]
+  },
+  "A06": {
+   "title": "morphology: every unexplained difference from Lemming/Morpheus",
+   "kind": "reviewed",
+   "depends": [
+    "cards"
+   ],
+   "ref": "references/morphology.md",
+   "tools": [
+    "tools/eval/lemming_six_flag.py",
+    "tools/token_select.py"
+   ],
+   "producers": [
+    {
+     "name": "morpheus",
+     "program": "tools/morph_check.py",
+     "cmd": "MORPHEUS={src:morpheus} python3 tools/morph_check.py data/{work}.json {out}/morph.tsv",
+     "sources": [
+      "morpheus"
+     ],
+     "report": "{out}/morph.tsv",
+     "parser": "morph_tsv"
+    },
+    {
+     "name": "lemming",
+     "program": "tools/eval/lemming_six.py",
+     "cmd": "LEMSIX_TEXTS={work} LEMDB={src:lemming_db} MORPHEUS={src:morpheus} python3 tools/eval/lemming_six.py {out}/lem.tsv && LEMSIX_TEXTS={work} LEMSIX_COVERAGE={out}/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py {out}/lem.tsv {out}/lem_flagged.tsv",
+     "sources": [
+      "lemming_db",
+      "morpheus"
+     ],
+     "report": "{out}/lem_flagged.tsv",
+     "parser": "lemming_flagged"
+    }
+   ],
+   "rules": [
+    "tools/token_fixes.tsv",
+    "tools/lemma_fixes.tsv"
+   ]
+  },
+  "A07": {
+   "title": "known classes of grammatical errors",
+   "kind": "auto",
+   "depends": [
+    "cards"
+   ],
+   "ref": "references/regression.md",
+   "commands": [
+    "python3 tools/test_corpus.py",
+    "python3 tools/test_decisions.py"
+   ],
+   "tools": [
+    "tools/test_corpus.py",
+    "tools/test_decisions.py"
+   ],
+   "rules": [
+    "tools/test_corpus_reviewed.tsv"
+   ]
+  },
+  "A08": {
+   "title": "new lemmas: headword, meanings in three languages, tables",
+   "kind": "reviewed",
+   "depends": [
+    "lemmas"
+   ],
+   "ref": "references/vocabulary.md",
+   "builtin": [
+    "glosses"
+   ],
+   "tools": [],
+   "producers": [
+    {
+     "name": "new_lemmas",
+     "builtin": "new_lemmas"
+    }
+   ],
+   "rules": []
+  },
+  "A09": {
+   "title": "provenance and review status",
+   "kind": "auto",
+   "depends": [
+    "prov",
+    "cards"
+   ],
+   "ref": "references/provenance.md",
+   "builtin": [
+    "provenance"
+   ],
+   "commands": [
+    "python3 tools/test_provenance.py"
+   ],
+   "tools": [
+    "tools/provenance.py",
+    "tools/test_provenance.py"
+   ],
+   "rules": [
+    "tools/review_log.tsv"
+   ]
+  },
+  "A10": {
+   "title": "syntax marks, sentence members, preposition marks, idioms, other analyses",
+   "kind": "auto",
+   "depends": [
+    "syntax",
+    "roles",
+    "prep",
+    "idioms",
+    "alt"
+   ],
+   "ref": "references/syntax.md",
+   "builtin": [
+    "syntax"
+   ],
+   "commands": [
+    "python3 tools/test_data.py",
+    "python3 tools/test_alt_forms.py"
+   ],
+   "tools": [
+    "tools/constructions.py",
+    "tools/constructions_rules.py",
+    "tools/roles.py",
+    "tools/prep_cases.py",
+    "tools/idioms.py",
+    "tools/alt_forms.py",
+    "tools/hortative.py",
+    "tools/test_data.py"
+   ],
+   "rules": [
+    "tools/prep_case_fixes.tsv",
+    "tools/syntax_review.tsv",
+    "tools/hortative.tsv",
+    "tools/alt_context.tsv",
+    "tools/role_fixes.tsv"
+   ]
+  },
+  "A11": {
+   "title": "verb government and paradigms the cards link to",
+   "kind": "auto",
+   "depends": [
+    "gov",
+    "paradigms"
+   ],
+   "ref": "references/vocabulary.md",
+   "builtin": [
+    "paradigms"
+   ],
+   "commands": [
+    "python3 tools/test_ptc.py",
+    "python3 tools/verbs/test_gen.py",
+    "python3 tools/verbs/apply_hand.py --check"
+   ],
+   "tools": [
+    "tools/gov_build.py",
+    "tools/test_ptc.py",
+    "tools/verbs/test_gen.py",
+    "tools/verbs/apply_hand.py"
+   ],
+   "rules": []
+  },
+  "A12": {
+   "title": "grammar detectors: mood after ἐάν/ὅταν, imperfect or aorist, vocative, case against sentence member, neuter plural subject",
+   "kind": "reviewed",
+   "depends": [
+    "cards",
+    "roles"
+   ],
+   "ref": "references/regression.md",
+   "producers": [
+    {
+     "name": "grammar",
+     "program": "tools/detect_grammar.py",
+     "cmd": "python3 tools/detect_grammar.py {work}",
+     "parser": "generic"
+    }
+   ],
+   "tools": [],
+   "rules": [
+    "tools/token_fixes.tsv"
+   ]
+  }
+ },
+ "profiles": {
+  "plato": {
+   "about": "Plato: base text MTP, cards GLAUx, compared with Perseus/Burnet and the scan of Burnet"
+  },
+  "prose": {
+   "about": "other authors with a GLAUx/Perseus text (Xenophon)",
+   "na": {
+    "A03": "critical signs are taken over only for Burnet's Plato"
+   },
+   "na_allowed": []
+  },
+  "study": {
+   "about": "study texts tagged by the site itself",
+   "na": {
+    "A03": "no critical edition with signs",
+    "A06": "no GLAUx/Lemming base: every card is read in A07/whole-text review recorded in tools/review_log.tsv"
+   },
+   "na_allowed": [
+    "A05"
+   ]
+  }
+ },
+ "section_order_allowed": {
+  "anabasis": {
+   "6:3": {
+    "order": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     16,
+     17,
+     18,
+     14,
+     15,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26
+    ],
+    "source": "Xenophontis opera omnia, recogn. E. C. Marchant, t. III: Expeditio Cyri, Oxonii, e typographeo Clarendoniano, 1904 (Scriptorum classicorum bibliotheca Oxoniensis; the volume has no page numbers: VI. iii. 13–19). Scan: Internet Archive, xenophontisopera03xeno. The same order with double numbering in the electronic text (GLAUx / Perseus).",
+    "verified_on_print": "2026-12-21, on the page images (leaves n202 and n203 of that scan), by Claude (AI): the margin has 13, 16 (14), 17 (15), 18 (16), 14 (17), 15 (18), 19, 20 in this order, as on the site; apparatus: «sectionum ordinem turbatum restituit Rehdantz : in codd. §§ 14, 15 sequuntur κινδυνεύ(σ)ωμεν, nisi quod ταῦτ’ εἰπὼν ἡγεῖτο (§ 15) ante οἱ δὲ ἱππεῖς (§ 19) ponitur». Line: tools/stages/print_checks.tsv anabasis-6|3.13-19"
+   }
+  }
+ }
+}

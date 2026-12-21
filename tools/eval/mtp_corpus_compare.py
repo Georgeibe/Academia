@@ -121,9 +121,16 @@ def main():
     with open(os.path.join(out, 'diffs.tsv'), 'w', encoding='utf8') as f:
         f.write('text\tsection\tcategory\tMTP\tours\tcontext (MTP)\n')
         for r in rows: f.write('\t'.join(r) + '\n')
-    json.dump({t: dict(c) for t, c in cnt.items()}, open(os.path.join(out, 'summary.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    summ = {t: dict(c) for t, c in cnt.items()}
+    # scope of the comparison (for the stage journal, tools/stages.py): site sections that have an MTP section, of all site sections
+    summ['_checked'] = {}
+    for t in texts:
+        d = json.load(open(os.path.join(ROOT, 'data', t + '.json'), encoding='utf8'))
+        site = {f"{pg[0]}{'abcde'[sc[0] - 1]}" for pg in d['pages'] for sc in pg[1]}
+        summ['_checked'][t] = [len(site & {s['ref'] for p in W[MAP.get(t, t)]['parts'] for s in p['sections']}), len(site)]
+    json.dump(summ, open(os.path.join(out, 'summary.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     tot = collections.Counter()
-    for c in cnt.values(): tot.update(c)
+    for c in cnt.values(): tot.update(c)   # (summ['_checked'] is not a category)
     print(dict(tot))
 
 if __name__ == '__main__':

@@ -1,0 +1,45 @@
+# NOT ACTIVE. An example of a server-side check; it becomes real only if the owner copies it to
+# .github/workflows/gate.yml AND changes the repository settings named below. Written 2026-12-21.
+#
+# Why: tools/publish.sh runs check.sh and the stage gate before it pushes, but GitHub Pages serves the branch `main`
+# as it is. `git push origin main` from any clone, a merge on github.com or an edit in the web editor reaches the
+# site without the gate. A local git hook does not help either: hooks are not part of a clone and `--no-verify` skips them.
+#
+# What a server-side check can and cannot do:
+#  1. It CAN run the gate on every push and show a red mark, but with "Deploy from a branch" the site is already updated.
+#  2. To stop an unchecked commit, ONE of these settings is needed (Settings of the repository, owner only):
+#     a) Pages → Source: "GitHub Actions". Then only this workflow publishes, and it publishes only after the gate job.
+#     b) Branches → protection rule for `main`: require the status check `gate`, changes through a pull request.
+#        (Direct pushes by tools/publish.sh would then have to go through a pull request as well.)
+#  3. The gate needs no external sources: `stages.py gate` only compares the journal, the receipts kept in the
+#     repository and the data. Reviewed stages are never run on the server (MTP files and Morpheus are not there):
+#     a text whose stage is stale stays blocked until it is prepared locally.
+#  4. tools/check.sh needs Python and, for the browser tests, Playwright; tools that read /tmp sources skip or must be
+#     left out on the server. Only the gate and the offline tests are run here.
+name: gate
+on:
+  push: { branches: [main] }
+  pull_request: { branches: [main] }
+permissions: { contents: read, pages: write, id-token: write }
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }        # the gate reads the baseline commit of legacy texts from the history
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 tools/test_stages.py
+      - run: python3 tools/test_fixes.py
+      - run: python3 tools/test_data.py
+      - run: python3 tools/stages.py gate
+  deploy:                               # only with Pages → Source: "GitHub Actions" (setting 2a)
+    needs: gate
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: . }
+      - uses: actions/deploy-pages@v4

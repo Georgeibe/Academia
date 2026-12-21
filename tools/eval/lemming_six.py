@@ -98,7 +98,8 @@ def glaux(text):
         toks.append(a)
     return [t for t in toks if (t.get('postag') or 'u')[0] != 'u' and t['form'] not in ('', '·', ',', '.', ';')]
 rows = []
-for text in ['laches', 'charmides', 'ion', 'protagoras', 'meno', 'gorgias', 'phaedrus', 'psymposium']:
+# LEMSIX_TEXTS=a,b runs the same comparison for other texts (stage A06 of tools/stages.py); the default list is unchanged
+for text in (os.environ['LEMSIX_TEXTS'].split(',') if os.environ.get('LEMSIX_TEXTS') else ['laches', 'charmides', 'ion', 'protagoras', 'meno', 'gorgias', 'phaedrus', 'psymposium']):
     d = json.load(open(os.path.join(ROOT, 'data', text + '.json'), encoding='utf8'))
     W = d['W']; BW = [plain(w[0]) for w in W]
     sec = {}

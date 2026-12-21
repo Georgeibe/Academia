@@ -120,8 +120,10 @@ def run(f, d):
     for k in sorted(keys):
         lems = {x for pair in own[k] for x in pair}
         out = {}
-        for (fm, lem, en, src) in IDX.get(k, ()): out[(fm, lem, sig(en))] = (fm, lem, en, src)
-        for (fm, lem, en, own_only) in TAB.get(k, ()):
+        # sets have no stable order: of two labels with one signature the same one must win on every run
+        # (the crasis label, else the last in sort order), or a rebuild changes the data at random
+        for (fm, lem, en, src) in sorted(IDX.get(k, ()), key=lambda x: ('crasis' in x[2], x)): out[(fm, lem, sig(en))] = (fm, lem, en, src)
+        for (fm, lem, en, own_only) in sorted(TAB.get(k, ())):
             if own_only and lem not in lems: continue
             out.setdefault((fm, lem, sig(en)), (fm, lem, en, 't'))
         out = prune(out, IDX.get(k, ()))
