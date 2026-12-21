@@ -1,0 +1,33 @@
+# Every text on the site. work|profile|state|note
+# state legacy = on the site before the stage journal existed (2026-12-21): not blocked, and no stage is credited to it;
+#   an audit can fill its journal later, and it becomes 'managed' only when every stage is PASS.
+# state managed = publishable only when tools/stages.py gate finds every required stage PASS and current.
+# A new text is added here as managed. A legacy line is valid only if the data file existed at the cutoff commit (registry.json).
+apology|plato|legacy|
+euthyphro|plato|legacy|
+crito|plato|legacy|
+phaedo|plato|legacy|
+alcibiades|plato|legacy|
+hippiasmajor|plato|legacy|
+laches|plato|legacy|
+charmides|plato|legacy|
+ion|plato|legacy|
+protagoras|plato|legacy|
+meno|plato|legacy|
+gorgias|plato|legacy|
+phaedrus|plato|legacy|
+psymposium|plato|legacy|
+theaetetus|plato|legacy|
+sophist|plato|legacy|
+statesman|plato|legacy|
+anabasis|prose|legacy|
+cyropaedia|prose|legacy|
+memorabilia|prose|legacy|
+xapology|prose|legacy|
+symposium|prose|legacy|
+oeconomicus|prose|legacy|
+cherny|study|legacy|
+kuehner|study|legacy|
+rouse|study|legacy|
+white|study|legacy|
+yanzina|study|legacy|

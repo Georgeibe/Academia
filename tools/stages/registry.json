@@ -1,0 +1,182 @@
+{
+ "_about": "Stages of preparing a text (the procedure itself is described in DEVELOPMENT.md; this file only says what the gate requires). kind auto: status comes from the exit code of the check. kind reviewed: status comes from the items/decisions files. depends: the parts of the data a check describes (greek, sections, tr, cards, lemmas, prov) — when one of them changes, the check is stale.",
+ "legacy_cutoff": "2b639b3",
+ "required_checks": [
+  "tools/test_data.py",
+  "tools/test_corpus.py",
+  "tools/tr_check.py",
+  "tools/test_lemming_six.py",
+  "tools/test_decisions.py",
+  "tools/verbs/test_gen.py",
+  "tools/verbs/apply_hand.py --check",
+  "tools/test_provenance.py",
+  "tools/eval/verbs_vs_lemming.py",
+  "tools/test_ptc.py",
+  "tools/test_handouts.py",
+  "tools/test_browser.py",
+  "tools/test_stages.py"
+ ],
+ "stages": {
+  "A01": {
+   "title": "import and word-by-word alignment",
+   "kind": "reviewed",
+   "depends": [
+    "greek"
+   ],
+   "ref": "references/import.md",
+   "items_from": "alignment report of the import (every tokenisation mismatch between the base text and GLAUx; an empty list with its header if there is none)",
+   "tools": [
+    "tools/build.py",
+    "tools/export_site.py"
+   ]
+  },
+  "A02": {
+   "title": "textual comparison, every difference read on the printed page",
+   "kind": "reviewed",
+   "depends": [
+    "greek"
+   ],
+   "ref": "references/textual-criticism.md",
+   "items_from": "diffs.tsv of tools/eval/mtp_corpus_compare.py and the output of tools/burnet_compare.py",
+   "tools": [
+    "tools/eval/mtp_corpus_compare.py",
+    "tools/burnet_compare.py",
+    "tools/text_corrections.tsv"
+   ]
+  },
+  "A03": {
+   "title": "Burnet's critical signs",
+   "kind": "reviewed",
+   "depends": [
+    "greek"
+   ],
+   "ref": "references/textual-criticism.md",
+   "items_from": "the rows of tools/critical_signs.tsv for this text (tools/eval/mtp_critical_signs.py)",
+   "tools": [
+    "tools/eval/mtp_critical_signs.py",
+    "tools/critical_signs.tsv"
+   ]
+  },
+  "A04": {
+   "title": "sections (Stephanus pagination): order, no duplicates, continuous text",
+   "kind": "auto",
+   "depends": [
+    "sections",
+    "greek"
+   ],
+   "ref": "references/textual-criticism.md",
+   "builtin": [
+    "sections"
+   ]
+  },
+  "A05": {
+   "title": "translations and speakers",
+   "kind": "reviewed",
+   "depends": [
+    "tr",
+    "sections"
+   ],
+   "ref": "references/translations.md",
+   "items_from": "tools/speaker_check.py (--shift, --bounds) and the unmarked sections reported by tools/extract_plato_tr.py",
+   "tools": [
+    "tools/speaker_check.py",
+    "tools/tr_check.py",
+    "tools/tr_section_moves.tsv"
+   ]
+  },
+  "A06": {
+   "title": "morphology: every unexplained difference from Lemming/Morpheus",
+   "kind": "reviewed",
+   "depends": [
+    "cards"
+   ],
+   "ref": "references/morphology.md",
+   "items_from": "tools/eval/lemming_six_flag.py (the flagged rows of this text)",
+   "tools": [
+    "tools/eval/lemming_six.py",
+    "tools/eval/lemming_six_flag.py",
+    "tools/token_fixes.tsv",
+    "tools/token_select.py"
+   ]
+  },
+  "A07": {
+   "title": "known classes of grammatical errors",
+   "kind": "auto",
+   "depends": [
+    "cards"
+   ],
+   "ref": "references/regression.md",
+   "commands": [
+    "python3 tools/test_corpus.py",
+    "python3 tools/test_decisions.py"
+   ],
+   "tools": [
+    "tools/test_corpus.py",
+    "tools/test_corpus_reviewed.tsv"
+   ]
+  },
+  "A08": {
+   "title": "new lemmas: headword, meanings in three languages, tables",
+   "kind": "reviewed",
+   "depends": [
+    "lemmas"
+   ],
+   "ref": "references/vocabulary.md",
+   "builtin": [
+    "glosses"
+   ],
+   "items_from": "builtin:new_lemmas",
+   "tools": [
+    "tools/lemma_new.json",
+    "tools/gloss_en_fixes.json",
+    "tools/gloss_ru_fixes.json"
+   ]
+  },
+  "A09": {
+   "title": "provenance and review status",
+   "kind": "auto",
+   "depends": [
+    "prov",
+    "cards"
+   ],
+   "ref": "references/provenance.md",
+   "builtin": [
+    "provenance"
+   ],
+   "commands": [
+    "python3 tools/test_provenance.py"
+   ],
+   "tools": [
+    "tools/provenance.py",
+    "tools/review_log.tsv"
+   ]
+  }
+ },
+ "profiles": {
+  "plato": {
+   "about": "Plato: base text MTP, cards GLAUx, compared with Perseus/Burnet and the scan of Burnet"
+  },
+  "prose": {
+   "about": "other authors with a GLAUx/Perseus text (Xenophon)",
+   "na": {
+    "A03": "critical signs are taken over only for Burnet's Plato"
+   },
+   "na_allowed": []
+  },
+  "study": {
+   "about": "study texts tagged by the site itself",
+   "na": {
+    "A03": "no critical edition with signs",
+    "A06": "no GLAUx/Lemming base: every card is read in A07/whole-text review recorded in tools/review_log.tsv"
+   },
+   "na_allowed": [
+    "A05"
+   ]
+  }
+ },
+ "section_order_allowed": {
+  "anabasis": {
+   "6:3": "sections 16–18 stand before 14–15: the transposition of the modern editions (text as in GLAUx/Perseus)"
+  }
+ }
+}

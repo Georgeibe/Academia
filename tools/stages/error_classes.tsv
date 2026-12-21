@@ -1,0 +1,27 @@
+# Known classes of errors in the word cards. class|detected by|decisions kept in|note
+# detected by: a check name of tools/test_corpus.py (SURE fails, SUSPECT lists) · another test · reading = no automatic detector, found only by reading (A06, whole-text review)
+article and noun: case|test_corpus art_case (SUSPECT)|token_fixes.tsv, test_corpus_reviewed.tsv|also covers neuter nominative/accusative confusions next to an article
+article and noun: gender|test_corpus art_gender (SUSPECT)|token_fixes.tsv, test_corpus_reviewed.tsv|
+article + possessive/pronoun filed under the pronoun (ὁ ἐμός under ἐγώ)|test_corpus art_pron (SUSPECT)|token_fixes.tsv|
+-ως adverb parsed as adjective|test_corpus adv_ws (SUSPECT)|test_corpus_reviewed.tsv|ἡμίσεως and the like are real genitives
+οὐδέ / οὔτε filed under δέ / τε; split negatives|test_corpus oude_lemma, oute_lemma, neg_split (SURE)|lemma_fixes.tsv|
+οὐδέν lemma|test_corpus ouden_lemma (SURE)|lemma_fixes.tsv|
+πρῶτος filed under πρότερος|test_corpus prwtos_proteros (SURE)|lemma_fixes.tsv|
+ἦν δ’ ἐγώ, ἦ δ’ ὅς filed under εἰμί / ὅς|test_corpus hn_d_egw, h_d_hos (SURE)|token_fixes.tsv|
+εἰμί / εἶμι, εἶπον / λέγω|test_corpus eimi_lemma, eipon_lemma (SURE)|EDITORIAL.md, lemma_fixes.tsv|
+deponent aorist in -θη- parsed as middle|test_corpus aor_pass_as_mid (SURE)|token_fixes.tsv|
+verb lemma on a non-verb card|test_corpus verb_lemma_nonverb (SURE)|token_fixes.tsv|
+crasis leftovers|test_corpus crasis_junk (SURE)|token_fixes.tsv|
+case after prepositions|tools/prep_cases.py|prep_case_fixes.tsv|
+noun-phrase case agreement|np_case_fixes.tsv applied by apply_glosses.py|np_case_fixes.tsv|
+neuter plural subject with singular verb|neut_subj_sections.tsv|neut_subj_sections.tsv|
+hortative subjunctive vs indicative|tools/hortative.py|hortative.tsv|
+verb government|tools/gov_build.py|gov.tsv|
+participle forms and declension|tools/test_ptc.py|ptc.tsv|
+verb paradigms|tools/verbs/test_gen.py, tools/eval/verbs_vs_lemming.py|tools/verbs/hand_groups.tsv, tools/eval/verbs_decisions.tsv|
+individual decisions that must not come back|tools/test_decisions.py|test_decisions.py CASES|
+nominative / accusative / vocative without an article; predicate nouns|reading|token_fixes.tsv|
+subjunctive after ἐάν, ὅταν, ἐπειδάν; indicative vs subjunctive in homonymous forms|reading|token_fixes.tsv|candidate for a pattern test
+aorist vs imperfect in homonymous forms|reading|token_fixes.tsv|
+genitive absolute, accusative / nominative with infinitive|constructions_rules.py marks them; correctness by reading|syntax_review.tsv|
+Attic declension, middle vs passive, merged homonymous lemmas|reading (Lemming/Morpheus differences in A06)|token_fixes.tsv, lemma_fixes.tsv|

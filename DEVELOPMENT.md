@@ -216,3 +216,7 @@ Goodwin & White stop at Book IV. For Books V–VII the notes come from J. R. Boi
 ## Conjugation of λύω (#luo)
 
 Study page built from data/paradigm_luo.json (written by hand, standard Attic paradigm as in the grammars (Smyth, Greek Grammar)), rendered by paradigm() in js/app.js. Layout follows the user's handwritten paradigm sheet: tenses as column groups (present, future, aorist, perfect, future perfect), inside each the voices in the order active, middle, passive; moods as rows; secondary indicative row holds imperfect, aorist and pluperfect. Periphrastic forms are grey italic.
+
+## Stage journal and publication gate (Dec 21, 2026)
+
+`tools/stages.py` keeps, for each text, a journal of the preparation stages A01–A09 (`tools/stages/registry.json`, journals in `tools/stages/journal/`, evidence in `tools/stages/evidence/`) and blocks `tools/publish.sh` when a managed text has a missing, failed, unfinished or stale stage (stale = the part of the data the stage describes changed after the check; fingerprints per section). Statuses are derived from exit codes and from the items/decisions files, never typed in. Texts on the site before this date are `legacy` in `tools/stages/works.tsv`: not blocked, no stage credited. Tests on a made-up text: `tools/test_stages.py` (in check.sh). Working instructions: `.claude/skills/anagnosis-publication/`. Known error classes: `tools/stages/error_classes.tsv`.
