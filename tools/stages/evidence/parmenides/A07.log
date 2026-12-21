@@ -20,11 +20,6 @@ SUSPECT art_gender       34  (not yet reviewed: 6)
     new: parmenides 15492 τῶν (masculine) + ἄλλων (neuter)
 SUSPECT art_pron         44  (not yet reviewed: 0)
 
-== python3 tools/test_decisions.py: exit 1
-FAIL parmenides 130.1: critical sign ⟨ἂν⟩ not shown
-FAIL parmenides 130.4: critical sign ⟨τι⟩ not shown
-FAIL parmenides 134.5: critical sign ⟨ᾖ⟩ not shown
-FAIL parmenides 160.4: critical sign ⟨γὰρ⟩ not shown
-FAIL parmenides 162.1: critical sign ⟨μὴ⟩ not shown
-decisions: 15 cards, 3 restored lines, critical signs, Phdr. 270a note; FAIL: 5
+== python3 tools/test_decisions.py: exit 0
+decisions: 15 cards, 3 restored lines, critical signs, Phdr. 270a note; FAIL: 0
 
