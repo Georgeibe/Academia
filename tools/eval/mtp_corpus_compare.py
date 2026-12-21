@@ -16,7 +16,7 @@ import json, os, re, sys, difflib, unicodedata as U, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MAP = {'alcibiades': 'alcibiades-1', 'hippiasmajor': 'hippias-major', 'psymposium': 'symposium'}
 PLATO = ['apology', 'euthyphro', 'crito', 'phaedo', 'alcibiades', 'hippiasmajor', 'laches', 'charmides', 'ion',
-         'protagoras', 'meno', 'gorgias', 'phaedrus', 'psymposium', 'theaetetus', 'sophist', 'statesman']
+         'protagoras', 'meno', 'gorgias', 'phaedrus', 'psymposium', 'theaetetus', 'sophist', 'statesman', 'parmenides']
 APOS = dict.fromkeys(map(ord, "ʼ'‘`᾽"), '’')
 LAB = re.compile(r'(?:(?<=^)|(?<=\s)|(?<=[“”]))([ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ]{2,5})\.(?=\s|$)')
 PUN = '.,;·:!?—–-“”«»()|'

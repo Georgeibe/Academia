@@ -84,6 +84,9 @@ const TEXTS = [
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1879)', ru: 'Русский — В. Н. Карпов (1879)', ka: 'რუსული — ვ. კარპოვი (1879)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
+  { id: 'parmenides', enLabel: { en: 'English — H. N. Fowler (1926)', ru: 'Английский — Г. Н. Фаулер (1926)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1926)' }, file: 'data/parmenides.json', gr: 'Παρμενίδης', title: { en: 'Parmenides', ru: 'Парменид', ka: 'პარმენიდე' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+    unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
+    ruLabel: { en: 'Russian — V. N. Karpov (1879)', ru: 'Русский — В. Н. Карпов (1879)', ka: 'რუსული — ვ. კარპოვი (1879)' } },
   { id: 'anabasis', enLabel: { en: 'English — C. L. Brownson (1922)', ru: 'Английский — К. Л. Браунсон (1922)', ka: 'ინგლისური — კ. ლ. ბრაუნსონი (1922)' }, gr: 'Κύρου Ἀνάβασις', title: { en: 'Anabasis', ru: 'Анабасис', ka: 'ანაბასისი' },
     author: { en: 'Xenophon', ru: 'Ксенофонт', ka: 'ქსენოფონტი' },
     ruLabel: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' },
@@ -239,7 +242,7 @@ const ready = x => !!(x.file || x.books);
 const nBooks = x => x.books ? Object.keys(x.books).length : 0;
 // hash for a place in a text: #apology-17, #anabasis-1-3
 const href = (x, b, p) => '#' + x.id + (x.books ? `-${b}` : '') + (p ? `-${p}` : '');
-const MTP_TEXTS = new Set(['apology', 'euthyphro', 'crito', 'phaedo', 'alcibiades', 'hippiasmajor', 'laches', 'charmides', 'ion', 'protagoras', 'meno', 'gorgias', 'phaedrus', 'psymposium', 'theaetetus', 'sophist', 'statesman']);   // Greek checked with the Modern Translation Project corpus (DATA_SOURCES.md)
+const MTP_TEXTS = new Set(['apology', 'euthyphro', 'crito', 'phaedo', 'alcibiades', 'hippiasmajor', 'laches', 'charmides', 'ion', 'protagoras', 'meno', 'gorgias', 'phaedrus', 'psymposium', 'theaetetus', 'sophist', 'statesman', 'parmenides']);   // Greek checked with the Modern Translation Project corpus (DATA_SOURCES.md)
 const STEPH = () => D.scheme !== 'section';
 const secKey = (p, vs) => STEPH() ? p + 'abcde'[vs - 1] : `${p}.${vs}`;
 
