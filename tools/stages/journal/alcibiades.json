@@ -2,7 +2,7 @@
  "stages": {
   "A10": {
    "algo": {
-    "stage definition": "cde7f4e8331f",
+    "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
     "tools/alt_forms.py": "5d884c5d53ff",
     "tools/constructions.py": "16897e0d092d",
@@ -10,28 +10,31 @@
     "tools/hortative.py": "83523fadb4a0",
     "tools/idioms.py": "c6bbbc76ecf8",
     "tools/prep_cases.py": "0d4f3e2bd1e3",
-    "tools/roles.py": "34ef1e424705",
+    "tools/roles.py": "6bb422c2804f",
     "tools/test_data.py": "ac752a85c5c3"
    },
    "checked": {
+    "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 11800
    },
-   "commit": "8885855",
+   "commit": "19ee3c7",
    "data": {
     "alcibiades.json": "8378a5f1502e"
    },
    "date": "2026-12-21",
    "evidence": "tools/stages/evidence/alcibiades/A10.log",
    "exits": {
+    "python3 tools/test_alt_forms.py": 0,
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
-   "log_sha": "3b423fa0edb7",
+   "log_sha": "396636398ab0",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "b62fd03d39db",
     "tools/prep_case_fixes.tsv": "e3b0c44298fc",
+    "tools/role_fixes.tsv": "e3b0c44298fc",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {

@@ -417,9 +417,8 @@ def verify(work, sid, reg, j, fp=None, legacy=False):
         if any(x != 0 for x in e.get('exits', {}).values()) or not e.get('checked'): return 'FAIL', 'the recorded run did not succeed or checked nothing'
     ch = changed(e.get('snapshot', {}), fp)
     if any(ch.values()) or set(e.get('snapshot', {})) != set(st['depends']): return 'STALE', 'data changed after the check: ' + ', '.join(f'{c} ×{len(v)}' for c, v in ch.items() if v)
-    if not legacy:
-        s = stale_tools(e, st, work)
-        if s: return 'STALE', s
+    s = stale_tools(e, st, work)            # also for a changed legacy text: its review was made with these programs and rules
+    if s: return 'STALE', s
     return 'PASS', ''
 def stamp(work, st, extra):
     fp = fingerprints(work)

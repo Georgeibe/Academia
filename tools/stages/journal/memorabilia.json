@@ -2,7 +2,7 @@
  "stages": {
   "A10": {
    "algo": {
-    "stage definition": "cde7f4e8331f",
+    "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
     "tools/alt_forms.py": "5d884c5d53ff",
     "tools/constructions.py": "16897e0d092d",
@@ -10,14 +10,15 @@
     "tools/hortative.py": "83523fadb4a0",
     "tools/idioms.py": "c6bbbc76ecf8",
     "tools/prep_cases.py": "0d4f3e2bd1e3",
-    "tools/roles.py": "34ef1e424705",
+    "tools/roles.py": "6bb422c2804f",
     "tools/test_data.py": "ac752a85c5c3"
    },
    "checked": {
+    "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 41938
    },
-   "commit": "8885855",
+   "commit": "19ee3c7",
    "data": {
     "memorabilia-1.json": "4fc54875e520",
     "memorabilia-2.json": "1e4d5140c386",
@@ -27,14 +28,16 @@
    "date": "2026-12-21",
    "evidence": "tools/stages/evidence/memorabilia/A10.log",
    "exits": {
+    "python3 tools/test_alt_forms.py": 0,
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
-   "log_sha": "5476fe59c381",
+   "log_sha": "420d833009c7",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "1d229c02e22a",
     "tools/prep_case_fixes.tsv": "77176f967fb8",
+    "tools/role_fixes.tsv": "e3b0c44298fc",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {

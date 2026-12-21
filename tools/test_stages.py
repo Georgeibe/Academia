@@ -145,6 +145,11 @@ try:
     os.rename(os.path.join(T, 'src/away.txt'), os.path.join(T, 'src/print.txt')); w('tools/crash.flag', ''); rc, out = run('exec', 'demo', 'A02'); ok('R3b delta with a failing program → FAIL', rc == 1 and 'exit code 3' in out, out); rm('tools/crash.flag')
     all_pass('legacy'); shutil.rmtree(os.path.join(T, 'tools/stages/journal')); shutil.rmtree(os.path.join(T, 'tools/stages/evidence')); data(PC={'1': 'x'}); rc, out = run('gate'); r2 = run('run', 'demo', 'A10')
     ok('R3b legacy: a changed preposition mark requires the syntax stage, which finds the bad value', rc == 1 and 'A10' in out and 'A02' not in out and r2[0] == 1 and 'preposition mark' in r2[1], out + r2[1])
+    all_pass('legacy'); shutil.rmtree(os.path.join(T, 'tools/stages/journal')); shutil.rmtree(os.path.join(T, 'tools/stages/evidence')); data(g2='καλή.'); run('exec', 'demo', 'A02')
+    run('decide', 'demo', 'A02', '--match', '*', '--verdict', 'accepted', '--note', 'read on the page'); r1 = run('record', 'demo', 'A02'); s1 = [l for l in run('status', 'demo')[1].split('\n') if ' A02 ' in l]
+    w('tools/cmp.py', CMP + '# another algorithm\n'); s2 = [l for l in run('status', 'demo')[1].split('\n') if ' A02 ' in l]; rc, out = run('gate')
+    ok('R3c legacy: the review of a changed text goes stale when the comparison program changes (no exemption for legacy texts)', r1[0] == 0 and 'PASS' in s1[0] and 'STALE' in s2[0] and 'tools/cmp.py' in s2[0] and rc == 1 and 'A02' in out, str(r1) + str(s1) + str(s2) + out)
+    w('tools/cmp.py', CMP)
     w('data/extra.json', open(os.path.join(T, 'data/demo.json')).read()); w('js/app.js', "  { id: 'demo', file: 'data/demo.json' },\n  { id: 'extra', file: 'data/extra.json' },\n"); w('tools/stages/works.tsv', 'demo|plato|legacy|\nextra|plato|legacy|\n')
     rc, out = run('gate'); ok('R3 a new text declared legacy → blocked (not in the repository at the cutoff)', rc == 1 and 'extra: listed as legacy' in out, out); rm('data/extra.json')
     # ---------- R4: what makes a check stale, and what does not ----------

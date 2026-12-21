@@ -2,7 +2,7 @@
  "stages": {
   "A10": {
    "algo": {
-    "stage definition": "cde7f4e8331f",
+    "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
     "tools/alt_forms.py": "5d884c5d53ff",
     "tools/constructions.py": "16897e0d092d",
@@ -14,10 +14,11 @@
     "tools/test_data.py": "ac752a85c5c3"
    },
    "checked": {
+    "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 65559
    },
-   "commit": "8885855",
+   "commit": "19ee3c7",
    "data": {
     "anabasis-1.json": "c1e36cec173b",
     "anabasis-2.json": "c72afc848947",
@@ -30,14 +31,16 @@
    "date": "2026-12-21",
    "evidence": "tools/stages/evidence/anabasis/A10.log",
    "exits": {
+    "python3 tools/test_alt_forms.py": 0,
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
-   "log_sha": "4f0f9fc3fbe8",
+   "log_sha": "a68840592daa",
    "rules": {
     "tools/alt_context.tsv": "6ba605624f0b",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "f3e967b56862",
+    "tools/role_fixes.tsv": "e3b0c44298fc",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
