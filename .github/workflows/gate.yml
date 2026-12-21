@@ -1,0 +1,22 @@
+# Runs the stage gate and the offline tests on every push and pull request to main.
+# It only REPORTS (green or red mark on the commit). It does not stop a push and does not publish:
+# GitHub Pages still serves the branch main as it is. To make the check mandatory the owner has to
+# change the repository settings: see tools/stages/github-actions-gate.yml.example, points 2a / 2b.
+name: gate
+on:
+  push: { branches: [main] }
+  pull_request: { branches: [main] }
+permissions: { contents: read }
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }        # the gate reads the baseline commit of legacy texts from the history
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 tools/test_stages.py
+      - run: python3 tools/test_fixes.py
+      - run: python3 tools/test_alt_forms.py
+      - run: python3 tools/test_data.py
+      - run: python3 tools/stages.py gate
