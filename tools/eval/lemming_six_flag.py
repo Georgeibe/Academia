@@ -19,7 +19,7 @@ src = open(os.path.join(ROOT, 'tools/eval/lemming_six.py'), encoding='utf8').rea
 ns = {'re': re, 'U': U}
 exec(src[src.index('def nfc'):src.index('# ---- tokens')], ns)
 site, agdt, morph, lemkey, MORPHK = ns['site'], ns['agdt'], ns['morph'], ns['lemkey'], ns['MORPHK']
-TEXTS = ['laches', 'charmides', 'ion', 'protagoras', 'meno', 'gorgias', 'phaedrus', 'psymposium']
+TEXTS = os.environ['LEMSIX_TEXTS'].split(',') if os.environ.get('LEMSIX_TEXTS') else ['laches', 'charmides', 'ion', 'protagoras', 'meno', 'gorgias', 'phaedrus', 'psymposium']   # other texts: stage A06 of tools/stages.py
 
 # explicit lemma conventions: site lemma -> {tool lemma: implied degree or ''}
 CONV = {'λέγω': {'εἶπον': '', 'ἐρῶ': '', 'εἴρω': '', 'ἐρέω': '', 'εἴρω2': '', 'ἐνέπω': ''},
@@ -131,7 +131,7 @@ def main(IN, OUT, PREV=None):
                                r['no_glaux'], v, r['lemming'], r['morpheus'], r['ctx'], pv]) + '\n')
     cov = collections.Counter(); ng = collections.Counter()
     for r in rows: cov[r['text']] += 1; ng[r['text']] += r['no_glaux'] == '1'
-    with open(os.path.join(ROOT, 'tools/eval/lemming_six_coverage.tsv'), 'w', encoding='utf8') as f:
+    with open(os.environ.get('LEMSIX_COVERAGE') or os.path.join(ROOT, 'tools/eval/lemming_six_coverage.tsv'), 'w', encoding='utf8') as f:
         f.write('text\ttokens_compared\tno_glaux\n')
         for t in TEXTS: f.write(f'{t}\t{cov[t]}\t{ng[t]}\n')
     print('tokens', len(rows), 'with an individual decision', len(dec))

@@ -1,5 +1,5 @@
 {
- "_about": "Stages of preparing a text (the procedure itself is described in DEVELOPMENT.md; this file only says what the gate requires). kind auto: status comes from the exit code of the check. kind reviewed: status comes from the items/decisions files. depends: the parts of the data a check describes (greek, sections, tr, cards, lemmas, prov) — when one of them changes, the check is stale.",
+ "_about": "Stages of preparing a text (the procedure is in DEVELOPMENT.md; this file says what the gate requires). kind auto: status from the exit codes. kind reviewed: 'producers' are the programs that must run (exec) and whose reports are the item list; every item needs a decision. depends: the parts of the data a stage describes (greek, sections, tr, cards, lemmas, prov). A stage goes stale when its depends change, when a program in producers/tools or its definition here changes, when this text's lines in 'rules' change, or when a pinned external source changes. Nothing else touches it.",
  "legacy_cutoff": "2b639b3",
  "required_checks": [
   "tools/test_data.py",
@@ -24,11 +24,20 @@
     "greek"
    ],
    "ref": "references/import.md",
-   "items_from": "alignment report of the import (every tokenisation mismatch between the base text and GLAUx; an empty list with its header if there is none)",
    "tools": [
     "tools/build.py",
     "tools/export_site.py"
-   ]
+   ],
+   "producers": [
+    {
+     "name": "align",
+     "builtin": "align_glaux",
+     "sources": [
+      "glaux"
+     ]
+    }
+   ],
+   "rules": []
   },
   "A02": {
    "title": "textual comparison, every difference read on the printed page",
@@ -37,10 +46,30 @@
     "greek"
    ],
    "ref": "references/textual-criticism.md",
-   "items_from": "diffs.tsv of tools/eval/mtp_corpus_compare.py and the output of tools/burnet_compare.py",
-   "tools": [
-    "tools/eval/mtp_corpus_compare.py",
-    "tools/burnet_compare.py",
+   "tools": [],
+   "producers": [
+    {
+     "name": "mtp",
+     "program": "tools/eval/mtp_corpus_compare.py",
+     "cmd": "python3 tools/eval/mtp_corpus_compare.py {src:mtp} {out}/mtp {work}",
+     "sources": [
+      "mtp"
+     ],
+     "report": "{out}/mtp/diffs.tsv",
+     "parser": "mtp_diffs"
+    },
+    {
+     "name": "burnet",
+     "program": "tools/burnet_compare.py",
+     "cmd": "python3 tools/burnet_compare.py {work} {src:perseus_grc} {out}/burnet",
+     "sources": [
+      "perseus_grc"
+     ],
+     "report": "{out}/burnet.tsv",
+     "parser": "burnet_tsv"
+    }
+   ],
+   "rules": [
     "tools/text_corrections.tsv"
    ]
   },
@@ -51,9 +80,19 @@
     "greek"
    ],
    "ref": "references/textual-criticism.md",
-   "items_from": "the rows of tools/critical_signs.tsv for this text (tools/eval/mtp_critical_signs.py)",
-   "tools": [
-    "tools/eval/mtp_critical_signs.py",
+   "tools": [],
+   "producers": [
+    {
+     "name": "signs",
+     "program": "tools/eval/mtp_critical_signs.py",
+     "cmd": "python3 tools/eval/mtp_critical_signs.py {src:mtp}",
+     "sources": [
+      "mtp"
+     ],
+     "parser": "critical_signs"
+    }
+   ],
+   "rules": [
     "tools/critical_signs.tsv"
    ]
   },
@@ -67,7 +106,9 @@
    "ref": "references/textual-criticism.md",
    "builtin": [
     "sections"
-   ]
+   ],
+   "tools": [],
+   "rules": []
   },
   "A05": {
    "title": "translations and speakers",
@@ -77,11 +118,23 @@
     "sections"
    ],
    "ref": "references/translations.md",
-   "items_from": "tools/speaker_check.py (--shift, --bounds) and the unmarked sections reported by tools/extract_plato_tr.py",
    "tools": [
-    "tools/speaker_check.py",
-    "tools/tr_check.py",
-    "tools/tr_section_moves.tsv"
+    "tools/tr_check.py"
+   ],
+   "producers": [
+    {
+     "name": "speakers",
+     "program": "tools/speaker_check.py",
+     "cmd": "python3 tools/speaker_check.py {work} {out:A02}/burnet_speakers.json",
+     "sources": [
+      "perseus_grc"
+     ],
+     "parser": "speaker_lines"
+    }
+   ],
+   "rules": [
+    "tools/tr_section_moves.tsv",
+    "tools/tr_typos.tsv"
    ]
   },
   "A06": {
@@ -91,12 +144,36 @@
     "cards"
    ],
    "ref": "references/morphology.md",
-   "items_from": "tools/eval/lemming_six_flag.py (the flagged rows of this text)",
    "tools": [
-    "tools/eval/lemming_six.py",
     "tools/eval/lemming_six_flag.py",
-    "tools/token_fixes.tsv",
     "tools/token_select.py"
+   ],
+   "producers": [
+    {
+     "name": "morpheus",
+     "program": "tools/morph_check.py",
+     "cmd": "MORPHEUS={src:morpheus} python3 tools/morph_check.py data/{work}.json {out}/morph.tsv",
+     "sources": [
+      "morpheus"
+     ],
+     "report": "{out}/morph.tsv",
+     "parser": "morph_tsv"
+    },
+    {
+     "name": "lemming",
+     "program": "tools/eval/lemming_six.py",
+     "cmd": "LEMSIX_TEXTS={work} LEMDB={src:lemming_db} MORPHEUS={src:morpheus} python3 tools/eval/lemming_six.py {out}/lem.tsv && LEMSIX_TEXTS={work} LEMSIX_COVERAGE={out}/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py {out}/lem.tsv {out}/lem_flagged.tsv",
+     "sources": [
+      "lemming_db",
+      "morpheus"
+     ],
+     "report": "{out}/lem_flagged.tsv",
+     "parser": "lemming_flagged"
+    }
+   ],
+   "rules": [
+    "tools/token_fixes.tsv",
+    "tools/lemma_fixes.tsv"
    ]
   },
   "A07": {
@@ -112,6 +189,9 @@
    ],
    "tools": [
     "tools/test_corpus.py",
+    "tools/test_decisions.py"
+   ],
+   "rules": [
     "tools/test_corpus_reviewed.tsv"
    ]
   },
@@ -125,12 +205,14 @@
    "builtin": [
     "glosses"
    ],
-   "items_from": "builtin:new_lemmas",
-   "tools": [
-    "tools/lemma_new.json",
-    "tools/gloss_en_fixes.json",
-    "tools/gloss_ru_fixes.json"
-   ]
+   "tools": [],
+   "producers": [
+    {
+     "name": "new_lemmas",
+     "builtin": "new_lemmas"
+    }
+   ],
+   "rules": []
   },
   "A09": {
    "title": "provenance and review status",
@@ -148,6 +230,9 @@
    ],
    "tools": [
     "tools/provenance.py",
+    "tools/test_provenance.py"
+   ],
+   "rules": [
     "tools/review_log.tsv"
    ]
   }
@@ -176,7 +261,38 @@
  },
  "section_order_allowed": {
   "anabasis": {
-   "6:3": "sections 16–18 stand before 14–15: the transposition of the modern editions (text as in GLAUx/Perseus)"
+   "6:3": {
+    "order": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     16,
+     17,
+     18,
+     14,
+     15,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26
+    ],
+    "source": "Xenophontis opera omnia, recogn. E. C. Marchant, t. III: Expeditio Cyri, Oxonii, e typographeo Clarendoniano, 1904 (Scriptorum classicorum bibliotheca Oxoniensis; the volume has no page numbers: VI. iii. 13–19). Scan: Internet Archive, xenophontisopera03xeno. The same order with double numbering in the electronic text (GLAUx / Perseus).",
+    "verified_on_print": "2026-12-21, partly: in the OCR text of that scan the sentence ἡμεῖς γὰρ ἀποδραίημεν … (§16) stands before νῦν μὲν οὖν στρατοπεδευσώμεθα … (§14), as on the site. Read through a text tool by an AI; the page image and the marginal numbers themselves were not seen."
+   }
   }
  }
 }

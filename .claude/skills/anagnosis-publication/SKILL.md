@@ -10,60 +10,84 @@ The procedure itself lives in `DEVELOPMENT.md` and `EDITORIAL.md`; the tools liv
 
 Two controls, both programs, neither of them a promise:
 - `tools/check.sh` — regression tests of the whole site. Never weaken, skip or delete a test to make it pass.
-- `tools/stages.py` — the stage journal of each text and the gate. `tools/publish.sh` runs both and refuses to publish
-  if either fails. A status is never typed in: automatic stages get it from an exit code, reviewed stages from the
-  items/decisions files (found = fixed + accepted + unresolved, unresolved must be 0).
+- `tools/stages.py` — the stage journal of each text and the gate. `tools/publish.sh` synchronises with the remote
+  first, then runs both on exactly the commit it pushes, and pushes nothing if either fails.
+
+A status is never typed in. A stage is PASS only when the programs it names **were run by `stages.py`** over the whole
+text as it is now (receipt: program and hash, command, source hashes, exit code, report hash, checked/expected),
+every difference they reported has one decision made for the present state of the passage, and nothing the stage
+depends on has changed since (data, program, the stage's rules, the pinned external source).
+No source, no program, no report → BLOCKED. Say so; do not work around it.
 
 ## First step, always
 
 ```
 python3 tools/stages.py status [WORK]     # what is PASS, what is stale, what comes next
 ```
-Do not rely on the chat history: the journal (`tools/stages/journal/WORK.json`) and the evidence files
+Do not rely on the chat history: the journal (`tools/stages/journal/WORK.json`) and the evidence
 (`tools/stages/evidence/WORK/`) are the memory. Work on the stage it names; read only the reference of that stage.
 
 ## Modes (pick from the request; ask only if two fit)
 
 | mode | when | what to do |
 |---|---|---|
-| FULL_IMPORT | a new work | add `WORK|profile|managed|` to `tools/stages/works.tsv`, then stages A01 → A09 in order |
-| UPDATE | cards, text or translation of a work changed | `status WORK` → for each STALE stage: automatic → `run`; reviewed → `items WORK STAGE --changed`, decide the listed sections only, `record` |
-| AUDIT | re-check of a published (legacy) work | same stages as FULL_IMPORT, filled as far as the sources allow; the work stays `legacy` until every stage is PASS |
+| FULL_IMPORT | a new work | add `WORK|profile|managed|` to `tools/stages/works.tsv` and its source files to `tools/stages/sources.json`, then stages A01 → A09 in order |
+| UPDATE | cards, text or translation of a work changed | `status WORK` → for each stage it names: automatic → `run`; reviewed → `exec` again, decide what is open (decisions for unchanged passages stay valid), `record` |
+| AUDIT | full re-check of a published (legacy) work | `exec WORK STAGE --full` for each stage; the work stays `legacy` until every stage is PASS |
 | REGRESSION | hunt a known error class in the whole corpus | `references/regression.md` |
-| RESUME | continue after a break | `status WORK`, continue at "next" (a reviewed stage shows the next undecided items) |
+| RESUME | continue after a break | `status WORK`, continue at "next" (it names the next undecided items) |
 | PUBLISH | only on the owner's explicit word | `references/publication.md` |
 
 Without an explicit request to publish: prepare and check only.
 
+**Legacy texts** (on the site before 2026-12-21) keep that state without a retrospective check, and no stage is
+credited to them. But the gate compares their content with the baseline commit: as soon as a section, card,
+translation or lemma changes, the stages that cover that part are required **for what changed** — `exec` lists exactly
+the changed sections (`chg:…` items), each needs a decision with its reference; automatic stages are rerun.
+A change of design or code touches no stage.
+
 ## Stages (details: the reference named in `status`; requirements: `tools/stages/registry.json`)
 
-| stage | what | kind | proof |
+| stage | what | kind | programs that must run |
 |---|---|---|---|
-| A01 | import, word-by-word alignment of base text and GLAUx | reviewed | every tokenisation mismatch decided |
-| A02 | textual comparison; every difference read on the printed page | reviewed | diff list of the compare tools, each row decided, fixes in `text_corrections.tsv` |
-| A03 | Burnet's critical signs | reviewed | rows of `critical_signs.tsv` |
-| A04 | sections / Stephanus pagination | automatic | built-in check |
-| A05 | translations and speakers | reviewed | `speaker_check.py` output; moves in `tr_section_moves.tsv` |
-| A06 | morphology: every unexplained difference from Lemming/Morpheus | reviewed | flagged rows, fixes in `token_fixes.tsv` |
+| A01 | import: site tokens against GLAUx, word by word | reviewed | built-in alignment (source `glaux`) |
+| A02 | textual comparison; every difference read on the printed page | reviewed | `mtp_corpus_compare.py`, `burnet_compare.py` |
+| A03 | Burnet's critical signs | reviewed | `mtp_critical_signs.py` |
+| A04 | sections / Stephanus pagination | automatic | built-in |
+| A05 | translations and speakers | reviewed | `speaker_check.py` (after A02) |
+| A06 | morphology: every difference from Morpheus and Lemming | reviewed | `morph_check.py`, `lemming_six.py` + `lemming_six_flag.py` |
 | A07 | known error classes | automatic | `test_corpus.py`, `test_decisions.py` |
-| A08 | new lemmas: headword, three languages, tables | reviewed | list from `stages.py items WORK A08` |
-| A09 | provenance and review status | automatic | built-in check + `test_provenance.py` |
+| A08 | new lemmas: headword, three languages, tables | reviewed | built-in list of lemmas found in no other text |
+| A09 | provenance and review status | automatic | built-in + `test_provenance.py` |
 
-Commands: `stages.py run WORK A04` (automatic) · `stages.py items WORK A08` then `stages.py record WORK A08` (reviewed).
-Decisions file: `id<TAB>fixed|accepted|unresolved<TAB>reference<TAB>note` — `fixed` needs the reference to the
-correction (file and line key), `accepted` needs the reason. An unreadable scan or an open question is `unresolved`:
-it blocks, and that is correct. Never mark it accepted to get past the gate.
+```
+python3 tools/stages.py run WORK A04                      # automatic
+python3 tools/stages.py exec WORK A02                     # reviewed: runs the programs, writes items + receipt
+python3 tools/stages.py decide WORK A02 --id ID --verdict fixed --ref 'tools/text_corrections.tsv:WORK|52.1|…'
+python3 tools/stages.py decide WORK A02 --match 'mtp:49a:*' --verdict accepted --note 'why our reading stands'
+python3 tools/stages.py record WORK A02
+```
+`fixed` needs `FILE:KEY` naming an existing line of a file in the repository (KEY = the start of the line);
+`accepted` needs the reason; one decision per item (`--replace` to change it). An unreadable scan or an open question
+is `unresolved`: it blocks, and that is correct. Never mark it accepted to get past the gate. Read the items in
+slices (`cut -f1,5 … | head`), never the whole list into the conversation. Program reports stay outside the repository
+(`$ANAGNOSIS_OUT`): they may quote MTP text.
 
 ## Rules that are not negotiable
 
-- A check by Claude is `ai`. `human` exists only with the person's own line in `tools/stages/human_signoff.tsv` /
-  `tools/review_human.tsv`. Never give a neighbouring or same-form word the status of the word that was checked:
-  select the token with `tools/token_select.py` syntax (`form#n`, previous word).
+- A check by Claude is `ai`. `human` exists only with the person's own line in `tools/stages/human_signoff.tsv`
+  carrying the version code printed by `stages.py token WORK STAGE`; it stops being valid when the data or the
+  decisions change. Claude never writes that line, nor `tools/review_human.tsv`. Never give a neighbouring or
+  same-form word the status of the word that was checked: select the token with `tools/token_select.py` syntax.
 - The Greek is changed only on textual grounds, recorded in `tools/text_corrections.tsv`; the print decides, not the
-  majority of digital sources. Historical translators' words are never changed; only section cuts move, and each move is logged.
+  majority of digital sources. If only an OCR of the print was read, say so in the note; a contradiction between the
+  OCR and the digital texts is `unresolved` until the page image is seen.
+- Historical translators' words are never changed; only section cuts move, and each move is logged.
 - MTP terms (DEVELOPMENT.md, "Modern Translation Project corpus"): Greek text only; no modern translations, no
   Sanskrit material, source archives never published whole; attribution kept.
 - Not applicable is decided by the profile in `registry.json`, with its reason. Do not invent it for a single text.
+- A new version of an external source is accepted deliberately (`stages.py pin SOURCE [WORK]`); the stages that used
+  the old one go stale. Do not edit `sources.json`, the journal, receipts or item lists by hand.
 
 ## Saving tokens without skipping checks
 

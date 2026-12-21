@@ -16,7 +16,7 @@ ru = json.load(open(os.path.join(here, 'gloss_ru_fixes.json'), encoding='utf-8')
 en = json.load(open(os.path.join(here, 'gloss_en_fixes.json'), encoding='utf-8'))
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
-    if 'L' not in d:
+    if 'L' not in d or 'W' not in d:
         continue
     nka = nru = 0
     for w in d['W']:
@@ -103,7 +103,7 @@ HOMO = {'δέω': ('δέω²', 'δέω, δήσω, ἔδησα, δέδεκα, δ�
         'ἀπολέγω': ('ἀπαγορεύω', 'ἀπαγορεύω, ἀπερῶ, ἀπεῖπον, ἀπείρηκα', re.compile(r'^απ(ειρ|ειπ|ερ)'))}
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
-    if 'L' not in d:
+    if 'L' not in d or 'W' not in d:
         continue
     ch = False
     for src, (dst, head, rx) in HOMO.items():
@@ -170,7 +170,7 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
 _VA = re.compile(r'τε(ον|α|ος|οι|αι|ας|ου|ων)$')
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
-    if 'L' not in d or 'P' not in d:
+    if 'L' not in d or 'P' not in d or 'W' not in d:
         continue
     idx = {l[0]: i for i, l in enumerate(d['L'])}
     n = 0
@@ -877,7 +877,7 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
 
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
-    if 'P' not in d:
+    if 'P' not in d or 'W' not in d:
         continue
     for p in d['P']:
         g = parse_ka(p[0])
@@ -936,7 +936,7 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
 _AF = json.load(open(os.path.join(here, 'lemma_attr_fixes.json'), encoding='utf-8'))
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
-    if 'L' not in d:
+    if 'L' not in d or 'W' not in d:
         continue
     n = 0
     for l in d['L']:

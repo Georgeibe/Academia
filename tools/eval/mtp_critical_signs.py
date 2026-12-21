@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'eval'))
 from mtp_corpus_compare import MAP, PLATO, nfc, LAB, strip, ACC
 W = json.load(open(sys.argv[1], encoding='utf8'))['works']
-rows = []
+rows = []; checked = {}   # sections read per text (for the stage journal)
 def plain(s): return strip(re.sub(r'[^\w\s̀-ͯ’]', ' ', nfc(s)), ACC).lower().split()
 for t in PLATO:
     d = json.load(open(os.path.join(ROOT, 'data', t + '.json'), encoding='utf8'))
@@ -16,6 +16,7 @@ for t in PLATO:
     for p in W[MAP.get(t, t)]['parts']:
         for s in p['sections']:
             if s['ref'] not in secs: continue
+            checked[t] = checked.get(t, 0) + 1
             ref, ours = secs[s['ref']]
             txt = LAB.sub(' ', nfc(s['text']))
             # MTP tokens with their sign, aligned with our words: a deleted/added word that aligns with one of ours is in our text
@@ -29,7 +30,8 @@ for t in PLATO:
                     if A: A[-1] = (A[-1][0], A[-1][1] or 'crux', A[-1][2] if A[-1][1] else -1)
                     continue
                 for w in plain(x): A.append((w, mode, g if mode else 0))
-            ow = [w for w in re.findall(r'\S+', ours)]
+            # brackets our text already shows (an earlier run) are not part of the words: without this a second run reads '[λόγους]' as the word and the brackets are doubled
+            ow = [w for w in re.findall(r'\S+', re.sub(r'[\[\]⟨⟩]', '', ours))]
             B = [(plain(w)[0] if plain(w) else '', w) for w in ow]
             B = [b for b in B if b[0]]
             import difflib
@@ -60,3 +62,4 @@ with open(CS, 'w', encoding='utf8') as f:
     f.write('# text|page.section|sign (deleted ⟦⟧ = shown [ ], added ⟨⟩, crux †)|words|status\n')
     for r in rows: f.write('|'.join(r) + '\n')
 import collections; print(collections.Counter((r[2], r[4]) for r in rows))
+for t, n in checked.items(): print(f'CHECKED\t{t}\t{n}')

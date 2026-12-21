@@ -12,6 +12,7 @@ ABBR = {  # Burnet label -> names used in the translations (en Lamb, ru Karpov, 
     'ΛΥ.': ['Lys', 'Лиз', 'Лисимах', 'ლისიმაქე'], 'ΜΕ.': ['Mel', 'Мел', 'Мелесий', 'მელესია'], 'ΠΑΙ.': ['Boy', 'Boys', 'Мальч', 'Дети', 'Мальчик', 'Сыновья', 'ბიჭი', 'ვაჟები', 'Отр'],
     'ΙΩΝ.': ['Ion', 'Ион', 'იონი'], 'ΜΕΝ.': ['Men', 'Мен', 'Менон', 'მენონი'], 'ΑΝ.': ['An', 'Any', 'Ан', 'Анит', 'ანიტოსი'],
     'ΚΑΛ.': ['Cal', 'Call', 'Калл', 'Калликл', 'კალიკლე'], 'ΠΩΛ.': ['Pol', 'Пол', 'პოლოსი'], 'ΓΟΡ.': ['Gor', 'Gorg', 'Горг', 'Горгий', 'გორგია'],
+    'ΚΡ.': ['Crito', 'Cri', 'Критон', 'Крит', 'კრიტონი'],   # Crito (added for the stage journal trial, Dec 21, 2026)
     'ΧΑΙ.': ['Chaer', 'Хер', 'Херефонт', 'ქერეფონი'], 'ΕΤ.': ['Fr', 'Fri', 'Friend', 'Com', 'Comp', 'Др', 'Друг', 'მეგობარი'],
 }
 NAME = {n: k for k, v in ABBR.items() for n in v}
@@ -140,7 +141,7 @@ def main():
             b = spk[k]; t = squash(labels(T.get(k, '')))
             if b != t:
                 n += 1; print(f'{text}\t{lg}\t{k}\tBurnet {" ".join(b) or "-"}\ttranslation {" ".join(t) or "-"}')
-    print(f'# {text}: {n} differences', file=sys.stderr)
+    print(f'# {text}: {n} differences in {len(keys)} sections x {len(langs)} translations', file=sys.stderr)
 
 
 # ---------- moving whole speeches across a section boundary (python3 tools/speaker_check.py --shift …) ----------

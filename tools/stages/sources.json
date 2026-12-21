@@ -1,0 +1,43 @@
+{
+ "_about": "External sources of the comparison programs. path may be overridden by the environment variable; {f} = the file of the text (files). pin = the version (hash) the recorded checks were made with: 'stages.py pin SOURCE [WORK]' accepts a new version and makes the stages that used the old one stale. The sources themselves are never put in the repository.",
+ "mtp": {
+  "env": "ANAGNOSIS_MTP",
+  "path": "/tmp/mtp2/src/plato-greek.json",
+  "about": "Modern Translation Project, Greek text of Plato (private, see DEVELOPMENT.md)"
+ },
+ "perseus_grc": {
+  "env": "ANAGNOSIS_PERSEUS",
+  "path": "/tmp/gt/canonical-greekLit/data/{f}",
+  "about": "PerseusDL/canonical-greekLit (Burnet as digitised by Perseus)",
+  "files": {
+   "apology": "tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml",
+   "crito": "tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml"
+  }
+ },
+ "glaux": {
+  "env": "ANAGNOSIS_GLAUX",
+  "path": "/tmp/gt/glaux/xml/{f}",
+  "about": "GLAUx treebank XML",
+  "files": {
+   "crito": "0059-003.xml",
+   "euthyphro": "0059-001.xml",
+   "phaedo": "0059-004.xml"
+  }
+ },
+ "glaux_dir": {
+  "env": "ANAGNOSIS_GLAUX_DIR",
+  "path": "/tmp/gt/glaux/xml",
+  "about": "GLAUx XML folder (lemming_six.py reads it)"
+ },
+ "morpheus": {
+  "env": "MORPHEUS",
+  "path": "/home/claude/morpheus",
+  "probe": "bin/cruncher",
+  "about": "Morpheus built from source (perseids-tools/morpheus)"
+ },
+ "lemming_db": {
+  "env": "LEMDB",
+  "path": "/tmp/ev/lemdb/lemmatizer.sqlite",
+  "about": "Lemming lemmatizer database"
+ }
+}
