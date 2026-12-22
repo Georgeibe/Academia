@@ -43,6 +43,10 @@ try:
     def spk(): r = subprocess.run([sys.executable, os.path.join(T, 'tools', 'speaker_check.py'), 'demo', os.path.join(T, 'spk.json')], capture_output=True, text=True); return r.stdout, r.stderr
     o, e = spk(); ok('F4 speaker_check.py: a label repeating the speaker who was speaking at the end of the section before is no difference (6 false alarms in the Crito)', o.strip() == '' and '0 differences' in e, o + e)
     D2['tr']['en']['1b'] = 'Cri. and on. Soc. Four.'; w('data/demo.json', D2); o, e = spk(); ok('F4 a really different speaker is still reported', 'demo\ten\t1b' in o, o + e)
+    adjs = json.load(open(os.path.join(os.path.dirname(here), 'data', 'adjs.json'), encoding='utf8'))
+    badt = [k for k, v in adjs.items() if v != 'indecl' and not (isinstance(v, list) and len(v) >= 6 and all(isinstance(x, str) and x.count('|') == 9 for x in v[:3]) and all(isinstance(x, str) and len(x) == 10 for x in v[3:6]))]
+    ok('F6 every adjective table has 3 × 10 cells and 3 × 10 marks, or is "indecl" (ἄχρως had 11 empty cells)', not badt, badt[:5])
+    ok('F6 ἄχρως: Attic declension, the attested ἄχρων marked', adjs['ἄχρως'][2].split('|')[3] == 'ἄχρων' and adjs['ἄχρως'][5][3] == 'a' and adjs['ἄχρως'][0].split('|')[1] == 'ἄχρω')
     ag = open(os.path.join(here, 'apply_glosses.py'), encoding='utf8').read(); ok('F5 heading of ὀρφανία has its genitive', "'ὀρφανία': 'ὀρφανία, ας, ἡ'" in ag)
 finally: shutil.rmtree(T, ignore_errors=True)
 print(f'tool fixes: {"FAIL" if fails else "ok"} ({N[0]} cases)'); [print('  FAIL', f) for f in fails]; sys.exit(1 if fails else 0)
