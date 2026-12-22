@@ -1,0 +1,118 @@
+{
+ "commit": "f0238aec",
+ "data": {
+  "xapology.json": "08df98f39dd3"
+ },
+ "date": "2026-12-22",
+ "items_sha": "7f5752f9ccc9",
+ "mode": "delta",
+ "producers": [
+  {
+   "checked": 34,
+   "cmd": [
+    "python3 tools/detect_grammar.py xapology"
+   ],
+   "error": "",
+   "exit": 0,
+   "expected": 34,
+   "found": 0,
+   "name": "grammar",
+   "parts": {
+    "xapology": {
+     "checked": 34,
+     "cmd": "python3 tools/detect_grammar.py xapology",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 34,
+     "key": null,
+     "log_sha": "a29d8cd16bf3"
+    }
+   },
+   "program": "tools/detect_grammar.py",
+   "program_sha": "2bb98408d47a",
+   "reports": {
+    "xapology": {
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/xapology/A12/xapology/grammar.log",
+     "sha": "a29d8cd16bf3"
+    }
+   },
+   "run_id": "142358da5966",
+   "sources": {}
+  }
+ ],
+ "run_id": "142358da5966",
+ "snapshot": {
+  "cards": {
+   "1.1": "bce4315ff2a5",
+   "1.10": "097a2b5587b2",
+   "1.11": "020b1f22fc6b",
+   "1.12": "eff085ad89fa",
+   "1.13": "3e8f82c6085f",
+   "1.14": "eb1d44701c12",
+   "1.15": "9f37d660a878",
+   "1.16": "c09d28b56cc9",
+   "1.17": "9ef607e773e2",
+   "1.18": "b8fc3fdcac4c",
+   "1.19": "33a90aa62258",
+   "1.2": "27e1cddbd651",
+   "1.20": "5d42a0c0dc1b",
+   "1.21": "ad1985d04357",
+   "1.22": "3b52602614a6",
+   "1.23": "9e03fbe8b731",
+   "1.24": "1e873fec5eed",
+   "1.25": "2a8e2029ee42",
+   "1.26": "70652d7e5f81",
+   "1.27": "7816700105f8",
+   "1.28": "f444f157bcbf",
+   "1.29": "aa2fdd06ec5f",
+   "1.3": "44abd4929ba9",
+   "1.30": "d8c19eada3d4",
+   "1.31": "0a691978da24",
+   "1.32": "4970f922f650",
+   "1.33": "407ea0f37589",
+   "1.34": "0b365cc532df",
+   "1.4": "c681c66541f0",
+   "1.5": "31e62a8e128a",
+   "1.6": "4e5b694585d5",
+   "1.7": "590ab3f42a99",
+   "1.8": "dc175b8f4e67",
+   "1.9": "617d2fd9ad73"
+  },
+  "roles": {
+   "1.1": "4d536713bc6b",
+   "1.10": "83af5d1e35ea",
+   "1.11": "e46680a1dcf3",
+   "1.12": "5703f59f8c31",
+   "1.13": "062cda1ae4a6",
+   "1.14": "b4c5a4cecf4f",
+   "1.15": "d454f6881571",
+   "1.16": "46e7b6dffc21",
+   "1.17": "1789273b8426",
+   "1.18": "a0ca09c4d70c",
+   "1.19": "abccf68c1e48",
+   "1.2": "61ed1205e19f",
+   "1.20": "e492aaa3c42c",
+   "1.21": "db83c77fabbf",
+   "1.22": "4d384cde2d1c",
+   "1.23": "d31b3d728c62",
+   "1.24": "9a6b82ba04d6",
+   "1.25": "43c8aa872125",
+   "1.26": "00123f998187",
+   "1.27": "88d96a4f2a7b",
+   "1.28": "fa19a54203b9",
+   "1.29": "1ba5dc3c5a2e",
+   "1.3": "66820575b74c",
+   "1.30": "14f292c2ee21",
+   "1.31": "eb4075927d6d",
+   "1.32": "36fddda5fefc",
+   "1.33": "8027621e95f1",
+   "1.34": "52c3d4981e51",
+   "1.4": "6734a37ab06d",
+   "1.5": "30fb084b2b3c",
+   "1.6": "83e16f858c23",
+   "1.7": "80bf31ebd062",
+   "1.8": "be70070a9dbf",
+   "1.9": "7d5bde09d8ef"
+  }
+ }
+}

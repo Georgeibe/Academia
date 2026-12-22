@@ -1,17 +1,17 @@
 {
- "commit": "b3e70ce",
+ "commit": "f0238aec",
  "data": {
-  "cyropaedia-1.json": "39e602a33f09",
-  "cyropaedia-2.json": "556fbd0fe5ba",
-  "cyropaedia-3.json": "5c725ed578bc",
-  "cyropaedia-4.json": "d8b8f312559d",
-  "cyropaedia-5.json": "21dd7f54ae50",
-  "cyropaedia-6.json": "893f93a66724",
-  "cyropaedia-7.json": "34939dd1152e",
-  "cyropaedia-8.json": "181c38e96c96"
+  "cyropaedia-1.json": "7536ac645c36",
+  "cyropaedia-2.json": "c5601cc36b95",
+  "cyropaedia-3.json": "fa4720b45422",
+  "cyropaedia-4.json": "805157a2a4fe",
+  "cyropaedia-5.json": "cfe9d8d08d5a",
+  "cyropaedia-6.json": "a76586615a29",
+  "cyropaedia-7.json": "2370ad009b95",
+  "cyropaedia-8.json": "30d3d6166ce5"
  },
- "date": "2026-12-21",
- "items_sha": "e8e483e4d2ef",
+ "date": "2026-12-22",
+ "items_sha": "4f9b3dc9123a",
  "mode": "delta",
  "producers": [
   {
@@ -31,47 +31,121 @@
    "expected": 1409,
    "found": 120,
    "name": "grammar",
+   "parts": {
+    "cyropaedia-1": {
+     "checked": 128,
+     "cmd": "python3 tools/detect_grammar.py cyropaedia-1",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 128,
+     "key": null,
+     "log_sha": "3780b6b9a379"
+    },
+    "cyropaedia-2": {
+     "checked": 118,
+     "cmd": "python3 tools/detect_grammar.py cyropaedia-2",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 118,
+     "key": null,
+     "log_sha": "194edbf71bd6"
+    },
+    "cyropaedia-3": {
+     "checked": 144,
+     "cmd": "python3 tools/detect_grammar.py cyropaedia-3",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 144,
+     "key": null,
+     "log_sha": "0656d4ffd7eb"
+    },
+    "cyropaedia-4": {
+     "checked": 177,
+     "cmd": "python3 tools/detect_grammar.py cyropaedia-4",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 177,
+     "key": null,
+     "log_sha": "afc3f9e6695c"
+    },
+    "cyropaedia-5": {
+     "checked": 225,
+     "cmd": "python3 tools/detect_grammar.py cyropaedia-5",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 225,
+     "key": null,
+     "log_sha": "f955a618e543"
+    },
+    "cyropaedia-6": {
+     "checked": 153,
+     "cmd": "python3 tools/detect_grammar.py cyropaedia-6",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 153,
+     "key": null,
+     "log_sha": "ba25e135f19f"
+    },
+    "cyropaedia-7": {
+     "checked": 196,
+     "cmd": "python3 tools/detect_grammar.py cyropaedia-7",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 196,
+     "key": null,
+     "log_sha": "b25a2040993a"
+    },
+    "cyropaedia-8": {
+     "checked": 268,
+     "cmd": "python3 tools/detect_grammar.py cyropaedia-8",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 268,
+     "key": null,
+     "log_sha": "b43fb61cc0ab"
+    }
+   },
    "program": "tools/detect_grammar.py",
    "program_sha": "2bb98408d47a",
    "reports": {
     "cyropaedia-1": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/cyropaedia/A12/cyropaedia-1/grammar.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/cyropaedia/A12/cyropaedia-1/grammar.log",
      "sha": "3780b6b9a379"
     },
     "cyropaedia-2": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/cyropaedia/A12/cyropaedia-2/grammar.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/cyropaedia/A12/cyropaedia-2/grammar.log",
      "sha": "194edbf71bd6"
     },
     "cyropaedia-3": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/cyropaedia/A12/cyropaedia-3/grammar.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/cyropaedia/A12/cyropaedia-3/grammar.log",
      "sha": "0656d4ffd7eb"
     },
     "cyropaedia-4": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/cyropaedia/A12/cyropaedia-4/grammar.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/cyropaedia/A12/cyropaedia-4/grammar.log",
      "sha": "afc3f9e6695c"
     },
     "cyropaedia-5": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/cyropaedia/A12/cyropaedia-5/grammar.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/cyropaedia/A12/cyropaedia-5/grammar.log",
      "sha": "f955a618e543"
     },
     "cyropaedia-6": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/cyropaedia/A12/cyropaedia-6/grammar.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/cyropaedia/A12/cyropaedia-6/grammar.log",
      "sha": "ba25e135f19f"
     },
     "cyropaedia-7": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/cyropaedia/A12/cyropaedia-7/grammar.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/cyropaedia/A12/cyropaedia-7/grammar.log",
      "sha": "b25a2040993a"
     },
     "cyropaedia-8": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/cyropaedia/A12/cyropaedia-8/grammar.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/cyropaedia/A12/cyropaedia-8/grammar.log",
      "sha": "b43fb61cc0ab"
     }
    },
-   "run_id": "903fcae57ab6",
+   "run_id": "6c16ee23ca57",
    "sources": {}
   }
  ],
- "run_id": "903fcae57ab6",
+ "run_id": "6c16ee23ca57",
  "snapshot": {
   "cards": {
    "1:1.1": "c987a1ffcd66",
@@ -88,7 +162,7 @@
    "1:2.14": "33b6fc990a7b",
    "1:2.15": "8d7114550b03",
    "1:2.16": "ccba33729a80",
-   "1:2.2": "ad52b96bf02a",
+   "1:2.2": "58c84aa7d293",
    "1:2.3": "5d4c95d25cd9",
    "1:2.4": "2bcdce944d00",
    "1:2.5": "b7c7f80a7377",
@@ -98,7 +172,7 @@
    "1:2.9": "5d07afa338ae",
    "1:3.1": "c53b05f45566",
    "1:3.10": "e340cbcbdf13",
-   "1:3.11": "4dda774455c4",
+   "1:3.11": "849f9b38aaf1",
    "1:3.12": "b436bb47137e",
    "1:3.13": "7455de9cb980",
    "1:3.14": "6eb904808547",
@@ -112,8 +186,8 @@
    "1:3.5": "56a1281a5376",
    "1:3.6": "543cbfa86f82",
    "1:3.7": "98da2e0e5672",
-   "1:3.8": "36175d2817cc",
-   "1:3.9": "3319ba5d02a0",
+   "1:3.8": "e826b1f5db8c",
+   "1:3.9": "2510ed0e5adf",
    "1:4.1": "915d34d9b82c",
    "1:4.10": "f5d4df923267",
    "1:4.11": "4de32c73f65c",
@@ -1499,7 +1573,7 @@
    "1:2.14": "b997e0fbe9f5",
    "1:2.15": "4ba354d74ef3",
    "1:2.16": "91f25c8088e1",
-   "1:2.2": "e1865e18fb7c",
+   "1:2.2": "4d28aff7a8ed",
    "1:2.3": "19ed1f1b6ce6",
    "1:2.4": "dcf65ae90b99",
    "1:2.5": "34a268f2bcfd",

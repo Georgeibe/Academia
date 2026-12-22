@@ -1,13 +1,13 @@
 {
- "commit": "4e7ddda0",
+ "commit": "f0238aec",
  "data": {
-  "anabasis-1.json": "c4f9c0613389",
-  "anabasis-2.json": "64ed6901acdc",
-  "anabasis-3.json": "56d8bbd56c21",
-  "anabasis-4.json": "192477c80c96",
-  "anabasis-5.json": "f67802eea02d",
-  "anabasis-6.json": "b76072882824",
-  "anabasis-7.json": "90cff4099a92"
+  "anabasis-1.json": "210d6ebb146b",
+  "anabasis-2.json": "b824bd7f09bb",
+  "anabasis-3.json": "0eed50492fce",
+  "anabasis-4.json": "1c617e9fa10f",
+  "anabasis-5.json": "a889bfb24a21",
+  "anabasis-6.json": "6e52eb00fad7",
+  "anabasis-7.json": "84c5491b6169"
  },
  "date": "2026-12-22",
  "items_sha": "88d2eb7a44e9",
@@ -37,7 +37,8 @@
      "exit": 0,
      "expected": 9322,
      "key": "34efc98524ca",
-     "log_sha": "460f80136234"
+     "log_sha": "460f80136234",
+     "reused": "disk"
     },
     "anabasis-2": {
      "checked": 6744,
@@ -46,7 +47,8 @@
      "exit": 0,
      "expected": 6744,
      "key": "1f63cc290b67",
-     "log_sha": "534a54a6e4d9"
+     "log_sha": "534a54a6e4d9",
+     "reused": "disk"
     },
     "anabasis-3": {
      "checked": 6938,
@@ -55,7 +57,8 @@
      "exit": 0,
      "expected": 6938,
      "key": "c78afc4828b8",
-     "log_sha": "0e1b0b195738"
+     "log_sha": "0e1b0b195738",
+     "reused": "disk"
     },
     "anabasis-4": {
      "checked": 8237,
@@ -64,7 +67,8 @@
      "exit": 0,
      "expected": 8237,
      "key": "ba983b0d5c60",
-     "log_sha": "c5f15f26dd23"
+     "log_sha": "c5f15f26dd23",
+     "reused": "disk"
     },
     "anabasis-5": {
      "checked": 8155,
@@ -73,7 +77,8 @@
      "exit": 0,
      "expected": 8155,
      "key": "543fcdb1b0e5",
-     "log_sha": "de6ebc2cd7ef"
+     "log_sha": "de6ebc2cd7ef",
+     "reused": "disk"
     },
     "anabasis-6": {
      "checked": 6782,
@@ -82,7 +87,8 @@
      "exit": 0,
      "expected": 6782,
      "key": "6f34b7f282f5",
-     "log_sha": "91a885139daf"
+     "log_sha": "91a885139daf",
+     "reused": "disk"
     },
     "anabasis-7": {
      "checked": 10998,
@@ -91,7 +97,8 @@
      "exit": 0,
      "expected": 10998,
      "key": "dbfc331e8a47",
-     "log_sha": "4b31513dd4eb"
+     "log_sha": "4b31513dd4eb",
+     "reused": "disk"
     }
    },
    "program": "tools/print_compare.py",
@@ -126,7 +133,7 @@
      "sha": "b9b1fc321109"
     }
    },
-   "run_id": "7031ab6ae68c",
+   "run_id": "fda95069d512",
    "sources": {
     "perseus_grc:anabasis-1": {
      "sha": "828fc2be2050"
@@ -175,7 +182,8 @@
      "exit": 0,
      "expected": 9322,
      "key": "1d666aba8749",
-     "log_sha": "fb56b79648a5"
+     "log_sha": "fb56b79648a5",
+     "reused": "disk"
     },
     "anabasis-2": {
      "checked": 6744,
@@ -184,7 +192,8 @@
      "exit": 0,
      "expected": 6744,
      "key": "1cb51570f6ef",
-     "log_sha": "ae186b43cc91"
+     "log_sha": "ae186b43cc91",
+     "reused": "disk"
     },
     "anabasis-3": {
      "checked": 6938,
@@ -193,7 +202,8 @@
      "exit": 0,
      "expected": 6938,
      "key": "5eb378fe4359",
-     "log_sha": "1995f382e0d7"
+     "log_sha": "1995f382e0d7",
+     "reused": "disk"
     },
     "anabasis-4": {
      "checked": 8237,
@@ -202,7 +212,8 @@
      "exit": 0,
      "expected": 8237,
      "key": "f1e094be27d8",
-     "log_sha": "9db8d290acb3"
+     "log_sha": "9db8d290acb3",
+     "reused": "disk"
     },
     "anabasis-5": {
      "checked": 8154,
@@ -211,7 +222,8 @@
      "exit": 0,
      "expected": 8154,
      "key": "f28b59d42d8b",
-     "log_sha": "759a21b22709"
+     "log_sha": "759a21b22709",
+     "reused": "disk"
     },
     "anabasis-6": {
      "checked": 6781,
@@ -220,7 +232,8 @@
      "exit": 0,
      "expected": 6781,
      "key": "f2dcd23e5204",
-     "log_sha": "87884877efc3"
+     "log_sha": "87884877efc3",
+     "reused": "disk"
     },
     "anabasis-7": {
      "checked": 10997,
@@ -229,7 +242,8 @@
      "exit": 0,
      "expected": 10997,
      "key": "d769b1a4349c",
-     "log_sha": "3c7eee3ac0c8"
+     "log_sha": "3c7eee3ac0c8",
+     "reused": "disk"
     }
    },
    "program": "tools/print_compare.py",
@@ -264,7 +278,7 @@
      "sha": "eedb0bf7ae10"
     }
    },
-   "run_id": "7031ab6ae68c",
+   "run_id": "fda95069d512",
    "sources": {
     "print_scans:anabasis-1": {
      "sha": "e68cf1ab02d4"
@@ -313,7 +327,8 @@
      "exit": 0,
      "expected": 9322,
      "key": "fde00a218d38",
-     "log_sha": "931ba9a47222"
+     "log_sha": "931ba9a47222",
+     "reused": "disk"
     },
     "anabasis-2": {
      "checked": 6744,
@@ -322,7 +337,8 @@
      "exit": 0,
      "expected": 6744,
      "key": "4fa4f3df83c3",
-     "log_sha": "4721639d5601"
+     "log_sha": "4721639d5601",
+     "reused": "disk"
     },
     "anabasis-3": {
      "checked": 6938,
@@ -331,7 +347,8 @@
      "exit": 0,
      "expected": 6938,
      "key": "ee874d203bf3",
-     "log_sha": "4b65a60e5f73"
+     "log_sha": "4b65a60e5f73",
+     "reused": "disk"
     },
     "anabasis-4": {
      "checked": 8237,
@@ -340,7 +357,8 @@
      "exit": 0,
      "expected": 8237,
      "key": "428bfaa795cb",
-     "log_sha": "9316c815dd0e"
+     "log_sha": "9316c815dd0e",
+     "reused": "disk"
     },
     "anabasis-5": {
      "checked": 8154,
@@ -349,7 +367,8 @@
      "exit": 0,
      "expected": 8154,
      "key": "a984521330a3",
-     "log_sha": "df1e648a1e20"
+     "log_sha": "df1e648a1e20",
+     "reused": "disk"
     },
     "anabasis-6": {
      "checked": 6781,
@@ -358,7 +377,8 @@
      "exit": 0,
      "expected": 6781,
      "key": "ccac136faca2",
-     "log_sha": "78758ffd2ea0"
+     "log_sha": "78758ffd2ea0",
+     "reused": "disk"
     },
     "anabasis-7": {
      "checked": 10997,
@@ -367,7 +387,8 @@
      "exit": 0,
      "expected": 10997,
      "key": "7ba5d6e77398",
-     "log_sha": "9f059e8a9340"
+     "log_sha": "9f059e8a9340",
+     "reused": "disk"
     }
    },
    "program": "tools/print_compare.py",
@@ -402,7 +423,7 @@
      "sha": "e652cc4addf0"
     }
    },
-   "run_id": "7031ab6ae68c",
+   "run_id": "fda95069d512",
    "sources": {
     "perseus_grc:anabasis-1": {
      "sha": "828fc2be2050"
@@ -449,7 +470,7 @@
    }
   }
  ],
- "run_id": "7031ab6ae68c",
+ "run_id": "fda95069d512",
  "snapshot": {
   "greek": {
    "1:1.1": "cac18b1ffeaa",

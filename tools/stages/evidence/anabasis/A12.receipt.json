@@ -1,16 +1,16 @@
 {
- "commit": "ccbdd044",
+ "commit": "f0238aec",
  "data": {
-  "anabasis-1.json": "6eb30476b8ce",
-  "anabasis-2.json": "9120fc3f91ae",
-  "anabasis-3.json": "e869cdb435bf",
-  "anabasis-4.json": "33b95f70cbf5",
-  "anabasis-5.json": "cc1f1eed41fe",
-  "anabasis-6.json": "af04e06e543a",
-  "anabasis-7.json": "0634a75d04e6"
+  "anabasis-1.json": "210d6ebb146b",
+  "anabasis-2.json": "b824bd7f09bb",
+  "anabasis-3.json": "0eed50492fce",
+  "anabasis-4.json": "1c617e9fa10f",
+  "anabasis-5.json": "a889bfb24a21",
+  "anabasis-6.json": "6e52eb00fad7",
+  "anabasis-7.json": "84c5491b6169"
  },
  "date": "2026-12-22",
- "items_sha": "a423d832eec0",
+ "items_sha": "7ec55a417092",
  "mode": "delta",
  "producers": [
   {
@@ -73,7 +73,7 @@
      "exit": 0,
      "expected": 219,
      "key": null,
-     "log_sha": "8a8afad5c251"
+     "log_sha": "2bfd78e49c99"
     },
     "anabasis-6": {
      "checked": 175,
@@ -91,46 +91,46 @@
      "exit": 0,
      "expected": 294,
      "key": null,
-     "log_sha": "b4f7098d7c63"
+     "log_sha": "57aead4b72e1"
     }
    },
    "program": "tools/detect_grammar.py",
    "program_sha": "2bb98408d47a",
    "reports": {
     "anabasis-1": {
-     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A12/anabasis-1/grammar.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A12/anabasis-1/grammar.log",
      "sha": "6cfd3b2e5606"
     },
     "anabasis-2": {
-     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A12/anabasis-2/grammar.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A12/anabasis-2/grammar.log",
      "sha": "2218c2cef7d2"
     },
     "anabasis-3": {
-     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A12/anabasis-3/grammar.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A12/anabasis-3/grammar.log",
      "sha": "d5e421b195b0"
     },
     "anabasis-4": {
-     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A12/anabasis-4/grammar.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A12/anabasis-4/grammar.log",
      "sha": "70e3c161d9da"
     },
     "anabasis-5": {
-     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A12/anabasis-5/grammar.log",
-     "sha": "8a8afad5c251"
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A12/anabasis-5/grammar.log",
+     "sha": "2bfd78e49c99"
     },
     "anabasis-6": {
-     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A12/anabasis-6/grammar.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A12/anabasis-6/grammar.log",
      "sha": "2cc505ef9058"
     },
     "anabasis-7": {
-     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A12/anabasis-7/grammar.log",
-     "sha": "b4f7098d7c63"
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A12/anabasis-7/grammar.log",
+     "sha": "57aead4b72e1"
     }
    },
-   "run_id": "ba9565e515af",
+   "run_id": "ca46998250d9",
    "sources": {}
   }
  ],
- "run_id": "ba9565e515af",
+ "run_id": "ca46998250d9",
  "snapshot": {
   "cards": {
    "1:1.1": "d0a7ecae1a2a",
@@ -1107,7 +1107,7 @@
    "5:7.7": "3ea6c199b268",
    "5:7.8": "0680e2da3b5a",
    "5:7.9": "feabac75f056",
-   "5:8.1": "05e60a7576c5",
+   "5:8.1": "7d9efd2438c4",
    "5:8.10": "9bd7ccd11cd6",
    "5:8.11": "c91d853dd027",
    "5:8.12": "83670d88ce83",
@@ -1290,7 +1290,7 @@
    "6:6.25": "d4e9a5de8342",
    "6:6.26": "64aaf47cfe36",
    "6:6.27": "08fb80a319fd",
-   "6:6.28": "a91a4361859f",
+   "6:6.28": "32d96e6d44cb",
    "6:6.29": "81707ac6bde2",
    "6:6.3": "d730a663c4a0",
    "6:6.30": "764e408da474",
@@ -1578,7 +1578,7 @@
    "7:7.9": "8b34828719a7",
    "7:8.1": "0f519708215a",
    "7:8.10": "6d8154bcd08a",
-   "7:8.11": "2ea80de47fa3",
+   "7:8.11": "6cdea5843b30",
    "7:8.12": "dcd3963decb4",
    "7:8.13": "5650acc778c8",
    "7:8.14": "7f0af7461adb",
@@ -2578,7 +2578,7 @@
    "5:7.7": "a6caac69fc26",
    "5:7.8": "b2d67691d8b2",
    "5:7.9": "8363b2ea68e0",
-   "5:8.1": "dde390f29cdf",
+   "5:8.1": "39e283c60764",
    "5:8.10": "a7008b5d1f05",
    "5:8.11": "d24fec0e1fbd",
    "5:8.12": "f69cd626de67",
@@ -2761,7 +2761,7 @@
    "6:6.25": "542232a099f5",
    "6:6.26": "82a8e8025f4f",
    "6:6.27": "dc84f45d1fff",
-   "6:6.28": "7a829c3b3611",
+   "6:6.28": "c3bfdc9a12d8",
    "6:6.29": "7d93b35ead18",
    "6:6.3": "c87b5f5eba79",
    "6:6.30": "08963a4637f5",
@@ -3049,7 +3049,7 @@
    "7:7.9": "848d00372636",
    "7:8.1": "a1182147c9fe",
    "7:8.10": "c8dc10f21cf8",
-   "7:8.11": "cafcb467d005",
+   "7:8.11": "aca0fa518569",
    "7:8.12": "ca2d27e83ed5",
    "7:8.13": "d56f79721cca",
    "7:8.14": "03d9e2da4872",
