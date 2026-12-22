@@ -211,6 +211,12 @@ async def features(b, vw, name):
         c = await pg.locator('#card').inner_text()
         if '[…]' not in c or 'lacuna' not in c or 'a gap in the transmitted text' not in c: F(f'{r}: card of the gap sign: {c[:200]!r}')
         await pg.keyboard.press('Escape')
+    # the word supplied at the gap of An. 6.6.28 is explained under the two translations that supply it, not under Brownson
+    await pg.goto(BASE + '#anabasis-6-6'); await pg.wait_for_selector('#text .w')
+    for lang, n in (('ru', 1), ('ka', 1), ('en', 0)):
+        await pg.evaluate("l => { const e = document.getElementById('tr'); e.value = l; e.dispatchEvent(new Event('change', { bubbles: true })); }", lang); await pg.wait_for_timeout(300)
+        x = await pg.locator('#text .tradd').all_inner_texts()
+        if len(x) != n or n and 'τοιοῦτος' not in x[0]: F(f'An. 6.6.28 {lang}: note under the translation: {x}')
     # sections of a translation added by an AI say so (tools/tr_added.tsv); the others do not, nor does Brownson
     await pg.goto(BASE + '#anabasis-4-1'); await pg.wait_for_selector('#text .w')
     for lang, n in (('ru', 4), ('ka', 4), ('en', 0)):

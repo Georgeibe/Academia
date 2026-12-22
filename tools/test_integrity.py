@@ -34,7 +34,7 @@ ok('derived analyses are counted apart', c(AF={'τι': []}) == {'other analyses'
 ok('an analysis', c(P=[['p0'], ['p1'], ['pX']]) == {'analysis'}); ok('a translation', c(tr={'en': {'17a': 'Law?'}}) == {'translation en'}); ok('a sentence member', c(R='npo') == {'sentence members'})
 ok('the Greek', 'section text and borders' in c(g='τί ἐστι νόμος')); ok('review status', c(Q='iia') == {'source and review status'})
 G = os.path.join(T, 'repo'); g = lambda *x: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *x], cwd=G, capture_output=True, text=True)
-os.makedirs(os.path.join(G, 'data')); os.makedirs(os.path.join(G, 'tools/stages')); [shutil.copy(os.path.join(H, x), os.path.join(G, 'tools')) for x in ('semdiff.py', 'key_check.py', 'token_select.py', 'tr_moves.py', 'tr_check.py')]
+os.makedirs(os.path.join(G, 'data')); os.makedirs(os.path.join(G, 'tools/stages')); [shutil.copy(os.path.join(H, x), os.path.join(G, 'tools')) for x in ('semdiff.py', 'provenance_tables.py', 'key_check.py', 'token_select.py', 'tr_moves.py', 'tr_check.py')]
 wr = lambda f, x: open(os.path.join(G, f), 'w', encoding='utf8').write(x if isinstance(x, str) else json.dumps(x)); wr('data/demo.json', a); wr('data/nouns.json', {'νόμος': [2]}); g('init', '-q'); g('add', '-A'); g('commit', '-qm', 'x')
 run = lambda: subprocess.run([sys.executable, 'tools/semdiff.py', 'HEAD', '--strict'], cwd=G, capture_output=True, text=True).returncode
 wr('data/new.json', text()); wr('data/nouns.json', {'νόμος': [2], 'ἅψις': [3]}); ok('a new text and a new table entry → accepted', run() == 0)
@@ -120,6 +120,9 @@ HAVE = {os.path.basename(f)[:-5]: d_['TA'] for f in glob.glob(os.path.join(H, '.
 for t_, v in WANT.items():
     d_ = json.load(open(os.path.join(H, '..', 'data', t_ + '.json'), encoding='utf8')); ok(f'sections added by an AI: {t_} has them, written as the page writes its keys', all(k in d_['tr'].get(l, {}) for l, ks in v.items() for k in ks))
 ok('sections added by an AI: marked in the data as in tr_added.tsv', WANT == HAVE, (WANT, HAVE))
+from provenance_tables import under
+ALL = {os.path.basename(f)[:-5]: d_ for f in glob.glob(os.path.join(H, '..', 'data', '*.json')) for d_ in [json.load(open(f, encoding='utf8'))] if isinstance(d_, dict) and 'W' in d_}
+ok('notes under a translation: in the data as in tr_notes.tsv, each under a section that exists', all((d_.get('TX') or {}) == under(t_) and all(k in d_['tr'][l] for l, v in under(t_).items() for k in v) for t_, d_ in ALL.items()) and any(d_.get('TX') for d_ in ALL.values()))
 x_ = two('Soc. What is law?', 'Law.'); f0 = ST.fingerprints('demo', [('', x_)], {'gov': {}, 'par': {}})['tr']; x_['TA'] = {'en': ['17b']}; f1 = ST.fingerprints('demo', [('', x_)], {'gov': {}, 'par': {}})['tr']; ok('the mark belongs to the fingerprint of its section only', f0['en:17b'] != f1['en:17b'] and f0['en:17a'] == f1['en:17a'])
 open(os.path.join(T, 'r3.tsv'), 'w').write('data\tpassed\t\nbrowser\tnot run\tno browser\n'); q = subprocess.run([sys.executable, os.path.join(H, 'check_summary.py'), os.path.join(T, 'r3.tsv'), '3'], capture_output=True, text=True); ok('summary: a check that did not run is no pass', q.stdout.startswith('## INCOMPLETE') and '1 passed' in q.stdout and '1 not run' in q.stdout, q.stdout[:200])
 q = subprocess.run([sys.executable, os.path.join(H, 'check_summary.py'), os.path.join(T, 'r3.tsv'), '0'], capture_output=True, text=True); ok('summary: nor when the exit code is 0 by mistake', q.stdout.startswith('## INCOMPLETE'), q.stdout[:100])

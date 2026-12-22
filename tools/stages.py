@@ -222,7 +222,7 @@ def chk_tr_read(work):
     return tr_read.check(work)
 def sense_errors(work):
     import tr_read
-    return tr_read.open_errors(work)
+    return tr_read.blocking(work)
 def sense_debt(work):
     import tr_read
     return tr_read.debt(work)
@@ -459,7 +459,7 @@ def evaluate(work, sid, st, fp=None, legacy=False, strict=False):
     c = {'found': len(items), 'fixed': 0, 'accepted': 0, 'unresolved': 0}
     for v in dec.values(): c[v] += 1
     todo = [i['id'] for i in items if i['id'] not in dec]; pre = [e for b in st.get('builtin', []) if rc['mode'] == 'full' or b not in FULL_ONLY for e in BUILTIN[b](work)[0]]
-    if rc['mode'] != 'full' and 'tr_read' in st.get('builtin', []): pre += sense_errors(work)
+    if 'tr_read' in st.get('builtin', []): pre += [e for e in sense_errors(work) if e not in pre]       # whatever the mode, and also in a work published before the rule
     res = {'counts': c, 'undecided': len(todo), 'next': todo[:5], 'mode': rc['mode'], 'receipt_sha': fsha(rp), 'items_sha': rc['items_sha'], 'decisions_sha': fsha(evp(work, sid, 'decisions')),
            'checked': {p['name']: p['checked'] for p in rc.get('producers', [])}}
     if len(names) > 1:            # per book: found, not decided; or not run yet

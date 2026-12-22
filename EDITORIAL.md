@@ -174,6 +174,8 @@ The rules of §12 hold for Marchant's edition too (Anabasis: t. III, Oxford 1904
   shown at the exact place. **† †** corrupt words stand in the reading text as before. A **gap** he marks (dots or * * *) is not a word. It is shown
   as **[…]** with a card that says so and a note (`tools/text_notes.tsv`) with the form of the sign in the print; nothing is supplied (An. 5.8.1, 6.6.28, 7.8.11;
   decided by the owner on 22 December 2026, before that recorded only).
+  A translation of this site may give, in [ ], the word one manuscript has there, if the apparatus on the page confirms it, with a note under the section
+  (`tools/tr_notes.tsv`; An. 6.6.28 «[таков]», τοιοῦτος B). Historical translations are left as they are.
 - A bracket may take in **whole sections** (An. 2.1.1, 2.2.6, 3.1.1, 4.1.1–4, 5.1.1, 5.5.4, 7.1.1: the summaries at the head of the books and
   the sums of the march). The site has these sections, with the numbers of the print.
 - A bracket that runs over several sections (4.1.1–4, 7.8.25–26) is one pair in the print; on the site **each section has its own pair**,

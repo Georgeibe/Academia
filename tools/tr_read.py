@@ -13,17 +13,21 @@ cut: the last and first 15 words on both sides of the border, Greek and translat
 counts, and no other.
 usage: tr_read.py coverage [WORK]                    all works: cuts and sections with valid proof, by language: what is left
        tr_read.py status WORK [LANG]                 sense: read / to read again (changed) / never read, per file and language
+       tr_read.py changes [WORK]                      what stops a publication: changed words, moved cuts, new translations not read; old proof; open errors
        tr_read.py todo TEXT LANG [N]                  the next N sections to read: Greek and translation side by side, with their context
        tr_read.py record TEXT LANG LINES.tsv --by READER [--scope cut]
-                                                      LINES: section<TAB>ok|error<TAB>note. READER = main-ai, agent, human:NAME
+                                                      LINES: section<TAB>ok|translator|error<TAB>note. READER = main-ai, agent, human:NAME
        tr_read.py import LINES.tsv --by READER --date DATE --evidence FILE --at COMMIT
                                                       earlier proof kept in another journal. LINES: file<TAB>language<TAB>section<TAB>cut|sense. A line is taken
                                                       over only if the text read (the state of COMMIT) is the text of now; READER may be "ai" (which: see FILE)
-A line is written for each section named, never for "all". "error" needs a note and keeps the stage open until the section is corrected and
+Verdicts. ok: the section says what the Greek says. translator: a HISTORICAL translator left out, added or understood something otherwise himself; the note
+names the Greek words; nothing is changed. If words are missing, the page of his edition must have been seen (note: "print seen"), otherwise it may be a loss
+of the digital copy. error: a fault of this site (its own translation) or of the digital copy, still to be corrected.
+A line is written for each section named, never for "all". "error" and "translator" need a note; "error" keeps the stage open until the section is corrected and
 read again. A "human" line only from that person's own words; Claude does not write one for him."""
-import datetime, json, os, re, subprocess, sys
+import collections, datetime, difflib, functools, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import stages as s
-READERS = ('main-ai', 'agent'); SCOPES = ('sense', 'cut'); EDGE = 15; HEAD = '#file\tlanguage\tsection\tscope\tverdict\tread by\tdate\tnote\thash of what was read\n'
+READERS = ('main-ai', 'agent'); SCOPES = ('sense', 'cut'); HISTORICAL = collections.defaultdict(lambda: ('en', 'ru'), apology=('en', 'ru', 'ka'), anabasis=('en',), memorabilia=('en',), xapology=('en',), symposium=('en',), oeconomicus=('en',)); EDGE = 15; HEAD = '#file\tlanguage\tsection\tscope\tverdict\tread by\tdate\tnote\thash of what was read\n'
 def path(work): return s.evp(work, 'A05', 'read')
 def family(text): return re.sub(r'-\d+$', '', text)
 def tr_of(T, page, n):
@@ -54,7 +58,7 @@ def survey(work, scope='sense'):
         for lang in (l for l, t in (d.get('tr') or {}).items() if t):
             st = {}
             for k, hash_ in hashes(d, lang, scope).items():
-                r = L.get((name, lang, k)); st[k] = 'never' if not r else 'changed' if r[8] != hash_ else 'read' if r[4] == 'ok' else 'error'
+                r = L.get((name, lang, k)); st[k] = 'never' if not r else 'changed' if r[8] != hash_ else 'read' if r[4] in ('ok', 'translator') else 'error'
             out.append((name, lang, st))
     return out
 WHAT = {'never': 'never read beside the Greek', 'changed': 'changed since it was read (or its context did)', 'error': 'read, with an error still open'}
@@ -74,6 +78,44 @@ def open_errors(work, *scopes):
     """errors found by a reading and not yet corrected: they stop every work, also a published one of which only the changes are reviewed"""
     if not os.path.exists(path(work)): return []
     return [f'{name} {lang}: {len(c)} sections read ({scope}), with an error still open: {", ".join(c[:4])}' for scope in scopes or SCOPES for name, lang, st in survey(work, scope) for c in [[k for k, x in st.items() if x == 'error']] if c]
+@functools.lru_cache(None)
+def base_file(ref, name): r = subprocess.run(['git', '-C', s.ROOT, 'show', f'{ref}:data/{name}.json'], capture_output=True); return json.loads(r.stdout) if r.returncode == 0 else None
+def words(d, lang):
+    """the words of the whole translation, and where each section begins. A dash stands by itself: a cut beside it changes no word"""
+    out, start = [], {}
+    for k, _, t in table(d, lang): start[k] = len(out); out += t.replace('—', ' — ').split()
+    return out, start
+def since_published(work):
+    """[(file, language, {sections whose words changed}, {sections whose beginning moved})] against the last published state (registry.json,
+    sense_reading.published_at). A move is no change of words, whatever the section looks like afterwards; None = the language or the text is new"""
+    ref = s.registry().get('sense_reading', {}).get('published_at'); out = []
+    if not ref: return out
+    if subprocess.run(['git', '-C', s.ROOT, 'cat-file', '-e', ref + '^{commit}'], capture_output=True).returncode: sys.exit(f'commit {ref} (registry.json, sense_reading.published_at) is not in this clone: git fetch --unshallow')
+    for _, name, d in s.parts(work):
+        o = base_file(ref, name)
+        for lang in (l for l, t in (d.get('tr') or {}).items() if t):
+            if not o or not (o.get('tr') or {}).get(lang): out.append((name, lang, None, None)); continue
+            (a, A), (b, B) = words(o, lang), words(d, lang); keys = list(B); at = lambda j: next(k for k in reversed(keys) if B[k] <= j)
+            ops = [('equal', 0, len(a), 0, len(b))] if a == b else difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+            touched = set()
+            for tag, i1, i2, j1, j2 in ops:
+                if tag != 'equal': touched |= {at(j) for j in range(j1, j2)} or {at(min(j1, len(b) - 1)), at(max(j1 - 1, 0))}
+            def to(i): return next((j1 + min(i - i1, j2 - j1) for tag, i1, i2, j1, j2 in ops if i1 <= i < i2 or i == i2 == len(a)), len(b))
+            moved = {k for k in keys[1:] if k not in A or to(A[k]) != B[k]}
+            out.append((name, lang, touched | {k for k in keys if k not in A}, moved))
+    return out
+def blocking(work):
+    """what stops a publication in every work, also one published before the rule of which only the changes are reviewed:
+    an error left open; proof that no longer fits the text; a new translation or changed words not read for their sense; a moved cut nobody read"""
+    err = open_errors(work); st = {(n, l, sc): q for sc in SCOPES for n, l, q in survey(work, sc)}
+    say = lambda n, l, c, what: err.append(f'{n} {l}: {len(c)} {what}: {", ".join(c[:6])}{" …" if len(c) > 6 else ""}') if c else None
+    for (n, l, sc), q in st.items(): say(n, l, [k for k, v in q.items() if v == 'changed'], f'sections changed since they were read ({sc}): the proof is out of date')
+    for n, l, touched, moved in since_published(work):
+        se, cu = st[n, l, 'sense'], st[n, l, 'cut']
+        if touched is None: say(n, l, [k for k, v in se.items() if v != 'read'], 'sections of a new translation not read for their sense'); continue
+        say(n, l, [k for k in se if k in touched and se[k] == 'never'], 'sections with changed words not read for their sense')
+        say(n, l, [k for k in cu if k in moved and cu[k] == 'never' and se.get(k) != 'read'], 'cuts moved and not read (scope cut)')
+    return err
 def debt(work):
     """a work on the site before the rule: what is still to be read for its sense, or ''. It keeps the stage at PARTIAL, never PASS"""
     n = r = 0
@@ -111,9 +153,10 @@ def record(text, lang, file, by, scope='sense'):
         r += [''] * (3 - len(r)); r[0] = norm(r[0], S)
         if r[0] not in S: err.append(f'{r[0]}: no such section')
         elif r[0] in seen: err.append(f'{r[0]}: twice')
-        elif r[1] not in ('ok', 'error'): err.append(f'{r[0]}: verdict {r[1]!r} (ok or error)')
-        elif r[1] == 'error' and not r[2].strip(): err.append(f'{r[0]}: an error needs a note')
-        elif r[1] == 'ok' and not text_of.get(r[0], '').strip(): err.append(f'{r[0]}: there is no translation to read')
+        elif r[1] not in ('ok', 'translator', 'error'): err.append(f'{r[0]}: verdict {r[1]!r} (ok, translator or error)')
+        elif r[1] != 'ok' and not r[2].strip(): err.append(f'{r[0]}: {r[1]} needs a note')
+        elif r[1] == 'translator' and lang not in HISTORICAL[work]: err.append(f'{r[0]}: {lang} of {work} is a translation of this site: a deviation there is an error')
+        elif r[1] != 'error' and not text_of.get(r[0], '').strip(): err.append(f'{r[0]}: there is no translation to read')
         seen.add(r[0])
     if err or not new: sys.exit(f'refused, nothing written: {"; ".join(err[:5]) or "no lines"}')
     write(work, [[text, lang, r[0], scope, r[1], by, datetime.date.today().isoformat(), r[2].strip(), S[r[0]]] for r in new]); print(f'{text} {lang}: {len(new)} sections recorded as read by {by} ({scope})')
@@ -146,6 +189,7 @@ if __name__ == '__main__':
     a = sys.argv[1:]; opt = {}
     while any(x.startswith('--') for x in a[:-1]): i = next(i for i, x in enumerate(a) if x.startswith('--')); opt[a[i][2:]] = a[i + 1]; del a[i:i + 2]
     if a[:1] == ['status'] and len(a) > 1: status(a[1], a[2] if len(a) > 2 else None)
+    elif a[:1] == ['changes']: E = [x for w in (a[1:] or s.works()) for x in blocking(w)]; print('\n'.join(E) or 'nothing'); sys.exit(1 if E else 0)
     elif a[:1] == ['coverage']: coverage(a[1] if len(a) > 1 else None)
     elif a[:1] == ['todo'] and len(a) > 2: todo(a[1], a[2], int(a[3]) if len(a) > 3 else 10)
     elif a[:1] == ['record'] and len(a) == 4 and 'by' in opt and not set(opt) - {'by', 'scope'}: record(a[1], a[2], a[3], opt['by'], opt.get('scope', 'sense'))

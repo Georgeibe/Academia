@@ -30,6 +30,7 @@ Procedure: DEVELOPMENT.md, Plato paragraphs under "Folders" (extract_plato_tr.py
 - **Reading (owner's rule, Dec 22, 2026).** At the first full check of a work every translation is read whole beside the Greek, section by section, for its sense; programs do not replace
   it. `tools/tr_read.py todo TEXT LANG` gives the sections still to read, `record` takes one line per section (ok / error + note), `status WORK` shows what is left. Later only the
   sections that changed, and their neighbours where a Greek sentence runs over the border, ask to be read again. In force for Plato, Xenophon and other prose (`tr_read` in `registry.json`). The works on the site before the rule are named in `registry.json`, `sense_reading`: their A05 is PARTIAL until
-  the reading is complete, also when only their changes were reviewed; that does not stop a publication. An error left open, a section read and changed since, and a translation
-  new in the work do. `tr_read.py coverage`: what is left. Earlier proof: `tr_read.py import`.
+  the reading is complete, also when only their changes were reviewed; that does not stop a publication. What does stop it (`tr_read.py changes`,
+  in the gate for every work): an error left open; proof whose text has changed; a new translation or work not read; words changed since the published state (`published_at`) in a section nobody
+  read for its sense; a cut moved and not read (scope `cut`: moving words between sections is no change of words, `tr_moves.py` proves that). `tr_read.py coverage`: what is left. Earlier proof: `tr_read.py import`.
   First compare the translation in the data with its source file (`tools/rus*_*.json`, `kat_*.json`, `eng_*.json`): a difference no log explains is an error of the data.
