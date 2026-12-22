@@ -153,7 +153,9 @@ is published only after these warnings are cleared.
   printed, and its review status. It has no treebank source, so its source is "-".
 - The words Burnet adds are shown in angle brackets ⟨ ⟩ at the exact place: where the same words occur twice in a section,
   `tools/critical_signs.tsv` names the occurrence ("after τοῦ#2").
-- Both experimental translations of a new dialogue translate the bracketed words, in [ ].
+- The signs belong to the Greek text. The experimental translations carry none: they translate the text Burnet prints, without the
+  words he deletes and with those he adds, as an ordinary sentence of the language (decided by the owner on 22 December 2026;
+  before that the translations of the Parmenides had copied the brackets, which broke the grammar, e.g. 162a).
 - The dialogues published before this decision are not changed in bulk. What they lack is listed in
   `tools/stages/missing_signs.tsv` (made from the MTP text by `tools/eval/missing_signs.py`; not yet seen on the page).
 - Speeches run on: where Burnet separates the speeches of a dialogue by dashes and the speakers are not named (Parmenides

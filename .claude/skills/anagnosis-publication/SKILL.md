@@ -108,6 +108,20 @@ slices (`cut -f1,5 … | head`), never the whole list into the conversation. Pro
 - A new version of an external source is accepted deliberately (`stages.py pin SOURCE [WORK]`); the stages that used
   the old one go stale. Do not edit `sources.json`, the journal, receipts or item lists by hand.
 
+## Three guards for every new dialogue
+
+1. **Base of the text, before anything is imported.** A new Plato dialogue is built on the MTP text by `tools/mtp_base.py`; GLAUx gives
+   tokens and first cards only. Declare the base in `tools/stages/text_base.tsv` before the export. A01 accepts `mtp` only with the
+   receipt that `mtp_base.py` writes (`evidence/WORK/base.json`) and only if every section is still that text or has a correction line.
+   "Built on GLAUx and compared with MTP" is `glaux`, and for a new dialogue A01 then fails (`references/import.md`).
+2. **Other texts stay as they were.** After every build: `python3 tools/semdiff.py main --work WORK --strict`. It compares every published
+   text by meaning (Greek, cards, translations, syntax, members, status) and the shared tables. An intended change is declared in
+   `tools/stages/changes.tsv` with its reason; `tools/publish.sh` refuses any other.
+3. **Who checked what.** `tools/stages/checks.tsv`, one line per object and kind: `agents-full`, `main-full`, `sample`, `program`, `human`
+   (`tools/checks.py` explains them and refuses "full" for a part). Write what was done, not what was planned: work the agents read and
+   the main AI did not is `agents-full` alone; corrections re-read are not the cards re-read; a number is counted, never estimated.
+   Reports to the owner use these words: `python3 tools/checks.py WORK`.
+
 ## Saving tokens without skipping checks
 
 Programs first: comparisons, hashes and tests produce lists; the model reads only the rows of those lists, with the

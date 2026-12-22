@@ -203,7 +203,12 @@ def chk_paradigms(work):
             n += 1
             if not g or g[0] not in CODES: err.append(f'government of {l}: unknown code {g[:1]}')
     return err[:40], n
-BUILTIN = {'sections': chk_sections, 'glosses': chk_glosses, 'provenance': chk_prov, 'syntax': chk_syntax, 'paradigms': chk_paradigms}
+def chk_text_base(work):
+    """a Plato dialogue: the declared origin of its Greek is true (tools/base_check.py, tools/stages/text_base.tsv)"""
+    if works().get(work, {}).get('profile') != 'plato': return [], 0
+    from base_check import origin
+    return origin(work, ROOT), 1
+BUILTIN = {'text_base': chk_text_base, 'sections': chk_sections, 'glosses': chk_glosses, 'provenance': chk_prov, 'syntax': chk_syntax, 'paradigms': chk_paradigms}
 
 # ---------- external sources ----------
 def sources(): p = os.path.join(SD, 'sources.json'); return json.load(open(p, encoding='utf8')) if os.path.exists(p) else {}

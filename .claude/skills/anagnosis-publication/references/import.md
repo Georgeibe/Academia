@@ -6,6 +6,9 @@ Procedure and exact commands: DEVELOPMENT.md → "Folders" (per-author command l
   LOST lines = a word of GLAUx the MTP text does not have: stop and look at the page. Every NEW token (Burnet's [ ] words)
   needs its own line in `token_fixes.tsv` (lemma + full parse); the page image of each goes to `print_checks.tsv`.
   Other authors: GLAUx text and cards (profile `prose`); study texts: the site's own tagging (profile `study`).
+- First line of an import: `WORK|mtp|new rule|…` in `tools/stages/text_base.tsv`. Last step of every build:
+  `python3 tools/base_check.py WORK` (character by character against MTP, and the receipt) and
+  `python3 tools/semdiff.py main --work WORK --strict` (nothing else on the site changed).
 - `python3 tools/stages.py exec WORK A01` aligns the site's tokens with the GLAUx tokens of the work (file named in
   `tools/stages/sources.json` → `glaux.files`) and lists every place where they do not align one to one. GLAUx's
   artificial nodes for elided words are not words. Expected and acceptable: a crasis the site keeps as one token

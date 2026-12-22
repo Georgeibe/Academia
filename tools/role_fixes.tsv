@@ -1,7 +1,7 @@
 # Sentence members corrected by hand (tools/roles.py applies them after reading the GLAUx trees).
 # text|page.section|form#n (n-th in the section, default 1)|code (s p n o i a d S P c t -)|reason
 crito|45.4|μέρος|d|τὸ σὸν μέρος 'for your part': adverbial accusative (Crit. 45d), not the subject of τύχωσι; found by tools/detect_grammar.py (case against sentence member), read by Claude (AI) 2026-12-21
-# Parmenides: every token read in context by four AI agents, checked by Claude (AI), 2026-12-22
+# Parmenides: found by four AI agents who read every token in context; every line read in context by the main AI, Claude (second pass, 2026-12-22)
 parmenides|126.1|ἀγορὰν|d|adverbial κατ’ ἀγοράν, not object
 parmenides|126.1|Χαῖρ’|p|imperative, finite verb of quoted speech
 parmenides|126.2|τί#1|n|interrogative predicate; ὄνομα is subject
@@ -43,7 +43,7 @@ parmenides|128.4|λόγῳ|i|dative with συμβαίνει
 parmenides|128.4|γελοιότερα|o|object of πάσχοι
 parmenides|128.4|νέου|n|predicate with ὄντος
 parmenides|128.4|γραφέν|P|circumstantial participle with αὐτό
-parmenides|128.5|ἐξοιστέον|n|verbal adjective, own lemma; impersonal predicate
+parmenides|128.5|ἐξοιστέον|p|impersonal verbal adjective in -τέον with its object αὐτό, as σκεπτέον, λεκτέον
 parmenides|128.5|αὐτὸ#3|a|αὐτὸ καθ’ αὑτό with εἶδός τι
 parmenides|129.1|τι#2|S|acc. subject of εἶναι
 parmenides|129.1|ἐναντίον|a|attribute of ἄλλο τι
@@ -293,7 +293,7 @@ parmenides|138.4|ἐγγιγνόμενον|P|circumstantial participle "while st
 parmenides|138.4|τι#2|s|subject of πείσεται
 parmenides|138.5|ἐκεῖνο|s|subject of πάσχοι
 parmenides|138.5|τὸ#2|s|τὸ δέ pronominal: subject of εἴη
-parmenides|138.5|ὅλον#1|a|predicative "as a whole" with the subject τὸ μὴ ἔχον
+parmenides|138.5|ὅλον#1|n|predicative ὅλον with εἶναι, as 131b ὅλον ἅμα ἐνέσται
 parmenides|138.5|ἅμα#2|d|temporal adverb "at once"
 parmenides|138.5|μέρη#3|s|subject of existential εἰσί
 parmenides|139.1|αὐτῷ#2|d|ἐν + dative, as 4522 and 4597
@@ -418,7 +418,7 @@ parmenides|142.5|ἑνὸς#1|a|genitive depending on μορίων
 parmenides|142.5|ὄντος|a|attributive participle with τοῦ ἑνός
 parmenides|142.5|μορίου#1|i|genitive of separation, complement of ἀπολείπεσθον
 parmenides|142.5|μορίου#2|i|genitive of separation, complement of ἀπολείπεσθον
-parmenides|142.5|ἐλάχιστον|a|attribute of τὸ μόριον
+parmenides|142.5|ἐλάχιστον|d|τὸ ἐλάχιστον "at the least": adverbial, as 149a τὸ ὀλίγιστον
 parmenides|142.5|μορίω|o|object of ἴσχει
 parmenides|142.5|ὂν#2|o|object of ἴσχει
 parmenides|142.5|ἕν|o|object of understood ἴσχει
@@ -1131,3 +1131,41 @@ parmenides|166.2|τι|n|predicate of ἔστιν; subject τἆλλα
 parmenides|166.2|ἓν#4|s|subject of ἔστιν
 parmenides|166.3|ἓν#2|s|subject of ἔστιν
 parmenides|166.3|πάντα|n|predicate of ἐστί, cf. 160b πάντα τέ ἐστι τὸ ἕν
+# Parmenides: same construction, same member — found by comparing all tokens after the second reading of the corrections, Claude (AI), 2026-12-22
+parmenides|126.1|Κλαζομενῶν|d|prepositional phrase: adverbial, as elsewhere
+parmenides|126.3|αὐτόν|d|prepositional phrase: adverbial, as elsewhere
+parmenides|127.1|Παναθήναια|d|prepositional phrase: adverbial, as elsewhere
+parmenides|128.5|φῶς|d|prepositional phrase: adverbial, as elsewhere
+parmenides|130.1|ἀλλήλους|d|prepositional phrase: adverbial, as elsewhere
+parmenides|135.4|λόγους|d|prepositional phrase: adverbial, as elsewhere
+parmenides|135.4|τοῦτό|d|prepositional phrase: adverbial, as elsewhere
+parmenides|137.1|ἔρωτα|d|prepositional phrase: adverbial, as elsewhere
+parmenides|138.2|ὅλον|n|predicative ὅλον, as 131b
+parmenides|140.1|ἄλλῳ#1|d|dative with ταὐτόν
+parmenides|140.1|ἑαυτοῦ|a|genitive with ἕτερον, as elsewhere
+parmenides|141.1|αὑτῷ|d|dative with τὴν αὐτήν
+parmenides|141.1|ἄλλῳ|d|dative with τὴν αὐτήν
+parmenides|141.2|ἑαυτοῦ#1|d|genitive of comparison, as elsewhere
+parmenides|148.4|ἑαυτῷ#2|d|dative with ταὐτόν
+parmenides|150.1|ἑνὶ#2|d|dative with ἐξ ἴσου
+parmenides|150.5|ἑαυτῷ#4|d|prepositional phrase: adverbial, as elsewhere
+parmenides|151.1|ἑαυτοῦ#2|d|genitive of comparison, as elsewhere
+parmenides|151.1|μείζονι|d|prepositional phrase: adverbial, as elsewhere
+parmenides|151.1|τῳ#2|d|prepositional phrase: adverbial, as elsewhere
+parmenides|151.4|αὑτοῦ|d|genitive of comparison, as elsewhere
+parmenides|151.5|ἑαυτοῦ#1|d|genitive of comparison, as elsewhere
+parmenides|154.1|ἐκείνου|d|genitive of comparison, as elsewhere
+parmenides|154.1|ἄλλων#2|d|genitive of comparison, as elsewhere
+parmenides|155.3|ἀλλήλων|d|genitive of comparison, as elsewhere
+parmenides|156.4|χρόνῳ|d|prepositional phrase: adverbial, as elsewhere
+parmenides|156.5|χρόνῳ#1|d|prepositional phrase: adverbial, as elsewhere
+parmenides|157.4|οἷς|d|prepositional phrase: adverbial, as elsewhere
+parmenides|158.5|ἀλλήλοις#1|d|dative with ὅμοια / ἀνόμοια
+parmenides|159.3|ταὐτῷ|d|prepositional phrase: adverbial, as elsewhere
+parmenides|161.2|ἑνός#2|d|prepositional phrase: adverbial, as elsewhere
+parmenides|161.2|ἄλλου|d|prepositional phrase: adverbial, as elsewhere
+parmenides|161.2|ἑνός#3|d|περὶ … ἑνός
+parmenides|162.4|τῳ|d|prepositional phrase: adverbial, as elsewhere
+parmenides|164.5|αὐτοῖς#1|d|prepositional phrase: adverbial, as elsewhere
+parmenides|165.5|πολλοῖς|d|prepositional phrase: adverbial, as elsewhere
+parmenides|166.1|ἄλλοις|d|prepositional phrase: adverbial, as elsewhere

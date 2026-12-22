@@ -8,8 +8,9 @@ afterwards through tools/text_corrections.tsv.
 Site conventions kept: a speech opening is not capitalised (names are); ⟦ ⟧ is shown as [ ], ⟨ ⟩ as printed.
 usage: mtp_base.py MTP_JSON data/TEXT.json [--dashes FROM:WORD]     FROM = section from which Burnet runs the speeches on,
        WORD = the first speech opening that has a dash (every later speech opening gets " — " before it)
+Writes the receipt tools/stages/evidence/TEXT/base.json (tools/base_check.py: proof that the text was built on MTP).
 Prints one line per change of a word (NEW / FORM) and LOST for a GLAUx word the MTP text does not have; LOST = exit 1."""
-import difflib, json, os, re, sys, unicodedata as U
+import difflib, hashlib, json, os, re, sys, unicodedata as U
 from collections import Counter
 APOS = dict.fromkeys(map(ord, "ʼ'‘`᾽"), '’')
 nfc = lambda s: U.normalize('NFC', s.translate(APOS))
@@ -80,4 +81,7 @@ if __name__ == '__main__':
         for s in p['sections']: M[s['ref']] = (M.get(s['ref'], '') + ' ' + s['text']).strip()
     d = json.load(open(f, encoding='utf8')); log = []; c = rebuild(d, M, ds, log)
     json.dump(d, open(f, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    rec = sys.argv[sys.argv.index('--receipt') + 1] if '--receipt' in sys.argv else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools/stages/evidence', name, 'base.json')
+    os.makedirs(os.path.dirname(rec), exist_ok=True); H = lambda b: hashlib.sha256(b).hexdigest()
+    json.dump({'program': 'tools/mtp_base.py', 'base': 'mtp', 'source_sha256': H(open(src, 'rb').read()), 'counts': dict(c), 'sections': {f'{pg[0]}.{sc[0]}': H(sc[1].encode('utf8'))[:12] for pg in d['pages'] for sc in pg[1]}}, open(rec, 'w', encoding='utf8'), indent=0)
     print('\n'.join(log)); print(name, dict(c), len(d['W']), 'tokens'); sys.exit(1 if c['lost'] else 0)

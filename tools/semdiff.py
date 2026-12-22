@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""What building one text changed in the others: every data file against a reference commit, by meaning, not by bytes.
+usage: semdiff.py REF [--work NEW_TEXT …] [--strict] [--report FILE]
+Texts: token forms, lemma + part of speech, heading, analysis, meanings (en ru ka) of every token; section text, numbers and
+borders; every translation; sentence members, syntax marks, preposition marks, idioms; source and review status. The other
+analyses of the same form (AF, AP, PG, AC) are derived from the tables of all texts: they are counted apart.
+Shared files: tables of nouns, adjectives, pronouns, verbs, government, meanings of the lexicon: entries removed or altered.
+--strict: exit 1 if a published text changed in anything but the derived analyses and the change is not declared in
+tools/stages/changes.tsv (text|field|reason|date; field as printed here; only what is declared may change)."""
+import collections, glob, json, os, subprocess, sys
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DERIVED = {'other analyses'}      # and data/ptco, data/lexex: examples picked anew from all texts
+def git(ref, f):
+    r = subprocess.run(['git', 'show', f'{ref}:{f}'], capture_output=True, cwd=R); return json.loads(r.stdout) if r.returncode == 0 else None
+def is_text(d): return isinstance(d, dict) and 'W' in d and 'L' in d and 'P' in d and 'pages' in d
+def view(d):
+    """the text as a reader sees it, independent of how lemmas and analyses are numbered in the file"""
+    W, L, P = d['W'], d['L'], d['P']; v = {}
+    lem = lambda w: L[w[1]] if w[1] is not None else ['', '', '', '', '', 0, '']
+    v['word forms'] = [w[0] for w in W]
+    v['lemma, part of speech, heading'] = [lem(w)[:3] for w in W]
+    v['analysis'] = [P[w[2]] if w[2] is not None else None for w in W]
+    v['meanings'] = [[lem(w)[3], lem(w)[4], (lem(w) + [''] * 7)[6], w[3:]] for w in W]
+    v['section text and borders'] = [[pg[0], sc] for pg in d['pages'] for sc in pg[1]]
+    for l, t in (d.get('tr') or {}).items(): v[f'translation {l}'] = t
+    v['syntax marks'] = d.get('C'); v['preposition marks'] = d.get('PC'); v['sentence members'] = d.get('R'); v['idioms'] = d.get('I')
+    v['source and review status'] = [d.get('S'), d.get('Q')]
+    v['other analyses'] = [d.get(k) for k in ('AF', 'AP', 'PG', 'AC')]
+    v['other fields'] = {k: x for k, x in d.items() if k not in ('W', 'L', 'P', 'pages', 'tr', 'C', 'PC', 'R', 'I', 'S', 'Q', 'AF', 'AP', 'PG', 'AC')}
+    return v
+def count(a, b):
+    if isinstance(a, dict) and isinstance(b, dict): return sum(a.get(k) != b.get(k) for k in set(a) | set(b))
+    if isinstance(a, (list, str)) and isinstance(b, type(a)) and len(a) == len(b): return sum(x != y for x, y in zip(a, b))
+    return -1        # another length: everything after the first difference may have moved
+def compare(old, new):
+    a, b = view(old), view(new); return {k: count(a.get(k), b.get(k)) for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)}
+def main():
+    a = sys.argv[1:]; ref = a[0]; strict = '--strict' in a; work = set(); rep = None
+    if '--work' in a: work = {x for x in a[a.index('--work') + 1:] if not x.startswith('--')}
+    if '--report' in a: rep = a[a.index('--report') + 1]; work.discard(rep)
+    if subprocess.run(['git', 'rev-parse', '-q', '--verify', ref + '^{commit}'], capture_output=True, cwd=R).returncode: sys.exit(f'no commit {ref}')
+    dec = set(); p = os.path.join(R, 'tools/stages/changes.tsv')
+    if os.path.exists(p): dec = {tuple(l.split('|')[:2]) for l in open(p, encoding='utf8') if l.strip() and not l.startswith('#')}
+    out, bad, n, tok, same = [], [], 0, 0, 0
+    names = {os.path.relpath(f, R) for f in glob.glob(os.path.join(R, 'data/*.json')) + glob.glob(os.path.join(R, 'data/verbs/*.json'))}
+    names |= set(subprocess.run(['git', 'ls-tree', '-r', '--name-only', ref, 'data'], capture_output=True, text=True, cwd=R).stdout.split('\n'))
+    lex = [0, 0, 0]
+    for f in sorted(x for x in names if x.endswith('.json') and (x.count('/') == 1 or x.startswith('data/verbs/'))):
+        old = git(ref, f); new = json.load(open(os.path.join(R, f), encoding='utf8')) if os.path.exists(os.path.join(R, f)) else None
+        t = os.path.basename(f)[:-5]
+        if old is None: out.append((t, 'new file', '')); continue
+        if new is None: out.append((t, 'FILE REMOVED', '')); bad.append((t, 'file removed')); continue
+        if is_text(old) or is_text(new):
+            n += 1; tok += len(new['W']); r = compare(old, new)
+            for k, c in r.items():
+                out.append((t, k, 'length differs' if c < 0 else c))
+                if k not in DERIVED and t not in work and (t, k) not in dec: bad.append((t, k))
+            if not set(r) - DERIVED: same += 1
+        elif f == 'data/lexicon.json':
+            A = {(h[0], h[2]): h[1:7] for h in old['h']}; B = {(h[0], h[2]): h[1:7] for h in new['h']}
+            M = lambda h: (h[0], h[2], h[3], h[-1] if isinstance(h[-1], str) else '')
+            lost = [k for k in A if k not in B]; ch = [k for k in A if k in B and M(A[k]) != M(B[k])]
+            out.append(('lexicon', 'headwords', f'{len(B) - len(A):+d}; removed {len(lost)}; heading or meanings changed {len(ch)}: ' + ', '.join(k[0] for k in (lost + ch)[:12])))
+            for k in lost + ch:
+                if ('lexicon', k[0]) not in dec: bad.append(('lexicon', k[0]))
+        elif isinstance(old, dict) and old != new:
+            verb = f.startswith('data/verbs/'); strip = lambda v: {k: x for k, x in v.items() if k[-1] not in '~!'} if verb and isinstance(v, dict) else v
+            lost = [k for k in old if k not in new]; ch = [k for k in old if k in new and strip(old[k]) != strip(new[k])]; add = [k for k in new if k not in old]
+            out.append(('verbs/' + t if verb else t, 'entries', f'added {len(add)}, altered {len(ch)}, removed {len(lost)}' + (': ' + ', '.join((lost + ch)[:10]) if lost + ch else '') + ('; added: ' + ', '.join(add[:12]) if add else '')))
+            for k in lost + ch:
+                if (t, k) not in dec and t not in ('ptco', 'lexex'): bad.append((t, k))
+        elif old != new: out.append((t, 'changed', ''))
+    head = f'{n} published texts, {tok} words compared with {ref}: {same} have the same text, cards, translations, syntax and status; undeclared changes: {len(bad)}'
+    body = '\n'.join(' | '.join(map(str, x)) for x in out)
+    if rep: open(rep, 'w', encoding='utf8').write(head + '\n' + body + '\n')
+    print(body); print(head)
+    for b in bad[:40]: print('  UNDECLARED', *b)
+    return 1 if strict and bad else 0
+if __name__ == '__main__': sys.exit(main())

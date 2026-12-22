@@ -106,5 +106,5 @@ Made 2026-12-22 by Claude (AI) directly from the Greek before translating. Follo
 - Part 1 (126a–137b) is a narrated conversation: «сказал» / „თქვა“ stand where the Greek has ἔφη, φάναι, εἰπεῖν; direct speech in « » (RU) and „ “ (KA).
 - Part 2 (from 137c εἶεν δή): the Greek text separates the speeches with « — ». The translation has exactly the same dashes in the same places and no names.
 - 137c εἰ ἕν ἐστιν — «если единое есть единое» is NOT said by the Greek; translate «если есть единое» / „თუ ერთი არის“; 142b ἓν εἰ ἔστιν — «единое если есть» / „ერთი თუ არსებობს“: the stress moves to ἔστιν. The interpretation of the two hypotheses is disputed; keep the word order, write no gloss.
-- Words in [ ] in the Greek (deleted by Burnet) are translated in [ ] too; words in ⟨ ⟩ are translated without a sign.
+- No critical signs in the translations (EDITORIAL.md §12): words in [ ] (deleted by Burnet) are not translated, words in ⟨ ⟩ are.
 - 136e the poet Ibycus: Ивик / იბიკოსი. Names: Кефал, Адимант, Главкон, Антифонт, Пифодор, Зенон, Парменид, Сократ, Аристотель (one of the Thirty, not the philosopher), Пириламп, Клазомены, Мелита, Керамик, Панафинеи / კეფალე, ადიმანტე, გლავკონი, ანტიფონტე, პითოდორე, ზენონი, პარმენიდე, სოკრატე, არისტოტელე, პირილამპე, კლაზომენე, მელიტე, კერამიკოსი, პანათენეა.

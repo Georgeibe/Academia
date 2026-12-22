@@ -1,0 +1,18 @@
+# Who really looked at what (tools/checks.py explains the five kinds; they are never merged or rounded up).
+# text|object|kind|checked|of|date|note
+parmenides|word cards|agents-full|15698|15698|2026-12-22|four AI agents, every token in its sentence
+parmenides|word cards|sample|588|15698|2026-12-22|main AI: only the proposed corrections that were not uniform; cards left unchanged by the agents were not re-read
+parmenides|proposed card corrections|sample|588|681|2026-12-22|main AI re-read them in context; the other 93 are uniform (same form, same change) and were applied by rule
+parmenides|corrections of sentence members|main-full|1129|1129|2026-12-22|main AI read each in context (second pass); 3 changed
+parmenides|sentence members|program|15698|15698|2026-12-22|same construction, same member (genitive with ἕτερον and with comparatives, dative with ὅμοιος / ταὐτόν / ἴσος, nouns after prepositions, -τέον, repeated word groups); 37 more tokens corrected
+parmenides|Morpheus and Lemming differences|agents-full|535|535|2026-12-22|read by the agents with a reason for each; the main AI recorded their reasons and did not re-read them one by one
+parmenides|split οὔτε, οὐδέ, μήτε, μηδέ|program|1156|1156|2026-12-22|differences that come only from storing one printed word as two tokens
+parmenides|Greek text against MTP|program|201|201|2026-12-22|sections, character by character (tools/base_check.py): no unexplained difference
+parmenides|Greek text against Burnet (Perseus)|program|201|201|2026-12-22|sections, word by word (tools/burnet_compare.py)
+parmenides|critical signs on the page image|main-full|19|19|2026-12-22|every place seen on the page of Burnet II
+parmenides|speech dashes on the page image|sample|23|1071|2026-12-22|main AI: the places where MTP and the OCR of Burnet disagree
+parmenides|translation ru2|sample|105|201|2026-12-22|AI translators against the Greek after translating: parts a and c re-read whole, b and d in part
+parmenides|translation ru2|main-full|201|201|2026-12-22|main AI read every section beside the Greek; corrections in tools/plato_tr_notes/notes_parmenides_review.md
+parmenides|translation ka|sample|105|201|2026-12-22|AI translators against the Greek after translating: parts a and c re-read whole, b and d in part; no native speaker has read it
+parmenides|translation ka|sample|22|201|2026-12-22|main AI beside the Greek; besides, 14 sections corrected together with the Russian
+parmenides|section cuts of Karpov|main-full|200|200|2026-12-22|main AI read every proposed cut
