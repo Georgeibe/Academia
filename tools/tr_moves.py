@@ -15,16 +15,17 @@ from tr_check import sections
 norm = lambda s: ' '.join(str(s).split())
 def read(f): p = os.path.join(R, f); return [l.rstrip('\n').split('\t') for l in open(p, encoding='utf8') if l.strip() and l[0] != '#'] if os.path.exists(p) else []
 def order(d, T): return sections(d, T) or list(T)
-def text(ks, T): return ' '.join(x for x in (norm(T[k]) for k in ks if k in T) if x)
+def text(ks, T): return re.sub(r'—\s', '—', ' '.join(x for x in (norm(T[k]) for k in ks if k in T) if x))       # a cut after a dash puts a space there
 def starts(ks, T):
-    """section → number of words before it"""
+    """section → number of characters before it (white space left out: a cut may fall at a dash)"""
     o, n = {}, 0
     for k in ks:
-        o[k] = n; n += len(norm(T.get(k, '')).split())
+        o[k] = n; n += len(re.sub(r'\s', '', T.get(k, '')))
     return o
 def compare(t, lang, old, new):
     """(problems, moved sections, sha256 of the old whole text with the logged changes of words, sha256 of the new one, number of those changes)"""
     A, B = old['tr'].get(lang) or {}, new['tr'].get(lang) or {}; bad = []
+    added = {f'{p[0]}.{s[0]}' for p in new['pages'] for s in p[1]} - {f'{p[0]}.{s[0]}' for p in old['pages'] for s in p[1]}; B = {k: x for k, x in B.items() if k not in added or k in A}      # sections put into the Greek itself bring their translation (key_check.py has their line)
     if set(A) != set(B): bad.append(f'sections added or removed: {sorted(set(A) ^ set(B))[:6]}')
     ka, kb = order(old, A), order(new, B); a, b = dict(A), dict(B); fixes = 0
     for r in read('tools/tr_typos.tsv'):       # deliberate changes of the words, each at its own place
