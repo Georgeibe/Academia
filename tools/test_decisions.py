@@ -57,6 +57,20 @@ for line in open(os.path.join(ROOT, 'tools/critical_signs.tsv'), encoding='utf8'
     op, cl = ('[', ']') if sign == 'deleted' else ('⟨', '⟩')
     if txt.count(op + words + cl) < 1: fail.append(f'{t} {sec}: critical sign {op}{words}{cl} not shown')
     if '[[' in txt or '⟨⟨' in txt: fail.append(f'{t} {sec}: doubled bracket')
+# a text prepared through every stage (managed) shows every word Burnet brackets, and each word GLAUx did not have has a card of its own
+managed = {l.split('|')[0] for l in open(os.path.join(ROOT, 'tools/stages/works.tsv'), encoding='utf8') if '|managed|' in l}
+TF = {tuple(l.split('|')[:2]) + (l.split('|')[2].split('#')[0].split(' ')[-1],) for l in open(os.path.join(ROOT, 'tools/token_fixes.tsv'), encoding='utf8') if l.count('|') >= 4}
+for line in open(os.path.join(ROOT, 'tools/critical_signs.tsv'), encoding='utf8'):
+    if line.startswith('#') or not line.strip(): continue
+    t, sec, sign, words, status = line.rstrip('\n').split('|')
+    if t not in managed: continue
+    if sign == 'deleted' and not status.startswith('in our text'): fail.append(f'{t} {sec}: Burnet\'s bracketed words [{words}] are not in the text ({status})'); continue
+    if sign != 'deleted': continue
+    d, idx, txt = tokens(t, sec)
+    for f in words.split():
+        f = re.sub(r'[^\w’]', '', f); hits = [i for i in idx if nfc(d['W'][i][0]) == nfc(f)]
+        if not hits: fail.append(f'{t} {sec}: no token for the bracketed word {f}')
+        elif all(d['S'][i] == '-' for i in hits) and (t, sec, f) not in TF: fail.append(f'{t} {sec}: the restored word {f} has no card of its own in token_fixes.tsv')
 d, idx, _ = tokens('phaedrus', '270.1')
 tn = [d.get('TN', {}).get(str(i + 1)) for i in idx if d['W'][i][0] == 'διανοίας']
 if not tn or not tn[0] or len(tn[0]) != 3 or not all('ἀνοίας' in x and 'ἐννοίας' in x for x in tn[0]):

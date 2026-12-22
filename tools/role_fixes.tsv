@@ -1,3 +1,1171 @@
 # Sentence members corrected by hand (tools/roles.py applies them after reading the GLAUx trees).
 # text|page.section|form#n (n-th in the section, default 1)|code (s p n o i a d S P c t -)|reason
 crito|45.4|μέρος|d|τὸ σὸν μέρος 'for your part': adverbial accusative (Crit. 45d), not the subject of τύχωσι; found by tools/detect_grammar.py (case against sentence member), read by Claude (AI) 2026-12-21
+# Parmenides: found by four AI agents who read every token in context; every line read in context by the main AI, Claude (second pass, 2026-12-22)
+parmenides|126.1|ἀγορὰν|d|adverbial κατ’ ἀγοράν, not object
+parmenides|126.1|Χαῖρ’|p|imperative, finite verb of quoted speech
+parmenides|126.2|τί#1|n|interrogative predicate; ὄνομα is subject
+parmenides|126.2|παῖς|n|predicate of ἦν
+parmenides|126.3|πολλὰ#1|d|adverbial accusative "often" with ἐντετύχηκε
+parmenides|126.3|πολλὰ#2|d|τὰ πολλά adverbial "mostly"
+parmenides|127.1|Πυθόδωρον|S|acc. subject of λέγειν
+parmenides|127.1|μεγάλα|a|attribute of Παναθήναια
+parmenides|127.2|εὐμήκη|n|predicate of εἶναι (Ζήνωνα)
+parmenides|127.2|χαρίεντα|n|predicate of εἶναι (Ζήνωνα)
+parmenides|127.3|Σωκράτη#1|S|acc. subject of ἀφικέσθαι
+parmenides|127.3|τινὰς|S|acc. subject of ἀφικέσθαι
+parmenides|127.3|πολλούς|a|attribute of ἄλλους τινάς
+parmenides|127.3|αὐτόν|a|intensive with Ζήνωνα
+parmenides|127.3|βραχὺ|S|acc. subject of εἶναι
+parmenides|127.3|λοιπὸν|n|predicate of εἶναι
+parmenides|127.3|τῶν#2|a|partitive with λοιπόν, not genitive absolute (127c)
+parmenides|127.3|ἀναγιγνωσκομένων|a|partitive with λοιπόν, not genitive absolute (127c)
+parmenides|127.4|Παρμενίδην|S|acc. subject of ἐπεισελθεῖν
+parmenides|127.4|Ἀριστοτέλη|S|acc. subject of ἐπεισελθεῖν
+parmenides|127.4|ἀναγνωσθείσης|P|genitive absolute participle
+parmenides|127.5|ἀνόμοια#2|S|acc. subject of εἶναι
+parmenides|127.5|ὅμοια#2|S|acc. subject of εἶναι
+parmenides|127.5|ὅμοια#4|S|acc. subject of εἶναι
+parmenides|127.5|λεγόμενα|d|substantivised participle after παρά
+parmenides|128.1|Σωκράτη|S|acc. subject of εἰπεῖν
+parmenides|128.1|ταὐτὸν|o|object of γέγραφε, answered by ὅπερ
+parmenides|128.1|ἡμᾶς|o|object of ἐξαπατᾶν
+parmenides|128.2|τὸν#1|S|pronominal τὸν μέν, subject of φάναι
+parmenides|128.2|τὸν#2|S|pronominal τὸν δέ, subject of φάναι
+parmenides|128.2|πολλά#2|o|with understood φάναι, parallel to ἕν
+parmenides|128.2|τι|d|adverbial in σχεδόν τι
+parmenides|128.2|ἄλλους|a|attribute of ἡμᾶς
+parmenides|128.3|ἀληθὲς|d|adverbial accusative "in truth"
+parmenides|128.3|βοήθειά|n|predicate nominal; subject ταῦτα
+parmenides|128.3|ταῦτα|s|subject of ἔστι
+parmenides|128.3|ἐπιχειροῦντας|d|substantivised participle after πρός
+parmenides|128.4|λόγῳ|i|dative with συμβαίνει
+parmenides|128.4|γελοιότερα|o|object of πάσχοι
+parmenides|128.4|νέου|n|predicate with ὄντος
+parmenides|128.4|γραφέν|P|circumstantial participle with αὐτό
+parmenides|128.5|ἐξοιστέον|p|impersonal verbal adjective in -τέον with its object αὐτό, as σκεπτέον, λεκτέον
+parmenides|128.5|αὐτὸ#3|a|αὐτὸ καθ’ αὑτό with εἶδός τι
+parmenides|129.1|τι#2|S|acc. subject of εἶναι
+parmenides|129.1|ἐναντίον|a|attribute of ἄλλο τι
+parmenides|129.1|τούτοιν|i|genitive with μεταλαμβάνειν; the two forms, neuter
+parmenides|129.1|πολλὰ|n|object predicate with καλοῦμεν
+parmenides|129.1|μεταλαμβάνοντα|S|acc. subject of γίγνεσθαι
+parmenides|129.1|ἀνομοιότητος|i|genitive with understood μεταλαμβάνοντα
+parmenides|129.1|ἀνόμοια#1|n|predicate with γίγνεσθαι
+parmenides|129.1|ἀμφοτέρων#1|i|genitive with understood μεταλαμβάνοντα
+parmenides|129.1|ἀμφότερα|n|predicate with γίγνεσθαι
+parmenides|129.1|ἀμφοτέρων#2|i|genitive object of μεταλαμβάνει
+parmenides|129.2|ἀνόμοια#2|o|object of ἀπέφαινεν, parallel to τὰ ὅμοια
+parmenides|129.2|τούτων|i|genitive with μετέχοντα
+parmenides|129.2|ἀμφότερα|o|object of πεπονθότα
+parmenides|129.2|ἓν|n|object predicate with ἀποφαίνει
+parmenides|129.2|ἅπαντα|o|object of ἀποφαίνει
+parmenides|129.2|πολλὰ#1|n|object predicate with ἀποφαίνει
+parmenides|129.2|πλήθους|i|genitive with μετέχειν
+parmenides|129.2|πολλὰ#2|n|object predicate with ἀποδείξει
+parmenides|129.3|ἕν#1|n|object predicate with ἀποδείξει
+parmenides|129.3|πολλὰ|n|object predicate with ἀποφῆναι (sc. ἐμέ)
+parmenides|129.3|ἕτερα#1|n|predicate; τὰ ἐπὶ δεξιά is subject
+parmenides|129.3|ἕτερα#2|n|predicate; τὰ ἐπ’ ἀριστερά is subject
+parmenides|129.3|ἕτερα#3|n|predicate; τὰ πρόσθεν is subject
+parmenides|129.3|ἕτερα#4|n|predicate; τὰ ὄπισθεν is subject
+parmenides|129.3|ἕν#3|n|object predicate with understood ἀποφῆναι
+parmenides|129.4|ἑνός|i|genitive with μετέχων
+parmenides|129.4|ἀληθῆ|n|object predicate with ἀποφαίνει
+parmenides|129.4|πολλὰ#1|n|object predicate with ἀποφαίνειν
+parmenides|129.4|ἓν#1|n|object predicate with ἀποφαίνειν
+parmenides|129.4|πολλὰ#2|n|object predicate with ἀποδεικνύναι
+parmenides|129.4|ἓν#2|n|object predicate with ἀποδεικνύναι
+parmenides|129.4|πολλὰ#3|n|object predicate; τὸ ἕν is object
+parmenides|129.4|ἕν|n|object predicate; τὰ πολλά is object
+parmenides|129.4|θαυμαστὸν|a|attribute of τι
+parmenides|129.4|χωρὶς|d|no genitive: adverb with διαιρῆται
+parmenides|129.4|εἴδη|o|object of διαιρῆται
+parmenides|129.5|ταῦτα#2|S|acc. subject of passive πεπραγματεῦσθαι
+parmenides|130.1|ὁρωμένοις|d|substantivised participle after ἐν
+parmenides|130.1|λαμβανομένοις|d|substantivised participle after ἐν
+parmenides|130.1|Παρμενίδην#1|S|acc. subject of ἄχθεσθαι
+parmenides|130.1|Ζήνωνα|S|acc. subject of ἄχθεσθαι
+parmenides|130.1|τοὺς|S|pronominal τοὺς δέ, subject of προσέχειν
+parmenides|130.1|Παρμενίδην#2|S|acc. subject of εἰπεῖν
+parmenides|130.2|εἴδη|o|object of διῄρησαι
+parmenides|130.2|τούτων|i|genitive with μετέχοντα
+parmenides|130.2|μετέχοντα|o|substantivised participle, object of διῄρησαι
+parmenides|130.2|τί|n|enclitic after καί, accent from σοι: "to be something"
+parmenides|130.2|ὁμοιότης|s|subject of δοκεῖ εἶναι
+parmenides|130.2|ἓν|s|coordinated with αὐτὴ ὁμοιότης, subject of δοκεῖ
+parmenides|130.2|πολλὰ|s|coordinated with αὐτὴ ὁμοιότης, subject of δοκεῖ
+parmenides|130.2|πάντα|s|coordinated with αὐτὴ ὁμοιότης, subject of δοκεῖ
+parmenides|130.2|Ζήνωνος|i|genitive of person with ἤκουες
+parmenides|130.2|τοιαῦτα|s|subject of understood δοκεῖ εἶναι
+parmenides|130.2|ἀγαθοῦ|a|genitive with εἶδος, like δικαίου, καλοῦ
+parmenides|130.2|ναί|-|interjection, not predicate nominal
+parmenides|130.3|τί|s|elliptical τί δέ, no infinitive
+parmenides|130.3|εἶδος#1|s|subject of understood δοκεῖ εἶναι
+parmenides|130.3|εἶδος#2|s|apposition to subject εἶδος; nominative
+parmenides|130.4|χωρίς|d|no genitive governed: "separately"
+parmenides|130.4|εἶδος#2|S|acc. subject of εἶναι
+parmenides|130.4|ἃ|S|acc. subject of ἔχειν after ἐλέγομεν
+parmenides|130.5|σου|i|genitive with ἀντείληπται
+parmenides|130.5|ἀνθρώπων|a|genitive with δόξας
+parmenides|130.5|δόξας|d|noun after πρός: "opinions of men"
+parmenides|130.5|εἴδη|s|subject of δοκεῖ εἶναι (existential)
+parmenides|130.5|ὧν|i|genitive with μεταλαμβάνοντα
+parmenides|131.1|μεγέθους|i|genitive with μεταλαβόντα
+parmenides|131.1|μεγάλα|n|predicate with γίγνεσθαι
+parmenides|131.1|κάλλους|i|genitive with μεταλαβόντα
+parmenides|131.1|δικαιοσύνης|i|genitive with μεταλαβόντα
+parmenides|131.1|φάναι#1|P|infinitive of reported speech
+parmenides|131.1|εἴδους|i|genitive with μεταλαμβάνει
+parmenides|131.1|μέρους|i|genitive with μεταλαμβάνει
+parmenides|131.1|ἑκάστῳ|d|each of the many things, neuter; after ἐν
+parmenides|131.1|τί|s|subject of κωλύει
+parmenides|131.2|ἓν#1|n|predicate with ὄν
+parmenides|131.2|ταὐτὸν#1|n|predicate with ὄν
+parmenides|131.2|χωρὶς#1|d|no genitive governed: "apart", with οὖσιν
+parmenides|131.2|ὅλον#1|n|predicative with ἐνέσται, not subject
+parmenides|131.2|μία|n|predicate with οὖσα
+parmenides|131.2|οὖσα|P|circumstantial participle with ἡμέρα
+parmenides|131.2|ἓν#2|n|predicate; ἕκαστον is subject
+parmenides|131.2|ταὐτὸν#2|n|predicate with εἴη
+parmenides|131.2|ἀνθρώπους|o|object of καταπετάσας
+parmenides|131.2|ὅλον#2|n|predicative; ἕν is subject of εἶναι
+parmenides|131.3|φάναι#2|P|infinitive of reported speech
+parmenides|131.3|αὐτῶν|i|genitive with μετέχοντα
+parmenides|131.3|εἶδος|S|acc. subject of μερίζεσθαι
+parmenides|131.3|ἓν#2|n|predicate of ἔσται
+parmenides|131.4|σμικρὸν#1|a|attribute of μέρος
+parmenides|131.4|τούτου|d|genitive of comparison with μεῖζον
+parmenides|131.4|μέρους|n|predicate with ὄντος
+parmenides|131.5|εἰδῶν|i|genitive with μεταλήψεται
+parmenides|132.1|ἓν#1|n|predicate with εἶναι
+parmenides|132.1|ἄττα|s|subject of personal δόξῃ
+parmenides|132.1|αὐτὴ|n|predicate ἡ αὐτή with εἶναι
+parmenides|132.1|ψυχῇ|d|instrumental dative
+parmenides|132.1|ᾧ|d|instrumental dative
+parmenides|132.1|ταῦτα|S|acc. subject of infinitive φαίνεσθαι
+parmenides|132.1|μετέχοντα|d|substantivised participle after παρά
+parmenides|132.1|αὐτοῦ|i|genitive with μετέχοντα
+parmenides|132.2|ἓν#1|n|predicate; ἕκαστον is subject
+parmenides|132.2|ἕκαστον#1|s|subject of ᾖ
+parmenides|132.2|νόημα#1|n|predicate of ᾖ
+parmenides|132.2|ἓν#2|n|predicate; ἕκαστον is subject
+parmenides|132.2|νόημα#2|n|predicate with understood ἐστί
+parmenides|132.2|ἀδύνατον|n|predicate, impersonal
+parmenides|132.3|ναί|-|interjection, not predicate nominal
+parmenides|132.3|τἆλλα|S|acc. subject of μετέχειν
+parmenides|132.3|εἰδῶν|i|genitive with μετέχειν
+parmenides|132.3|πάντα|S|subject of νοεῖν: "everything thinks"
+parmenides|132.4|εἴδη|s|personal καταφαίνεται, parallel to nominative ἡ μέθεξις
+parmenides|132.4|ἄλλα|s|personal construction, subject of ἐοικέναι
+parmenides|132.4|ἄλλοις|i|dative with γίγνεσθαι
+parmenides|132.4|εἶδος|S|acc. subject of εἶναι after οἷόν τε
+parmenides|132.4|εἰκασθέντι|d|substantivised participle with ὅμοιον
+parmenides|132.4|ὅμοιον#4|S|acc. subject of μετέχειν
+parmenides|132.4|μεγάλη|a|attribute of ἀνάγκη
+parmenides|132.4|ἑνὸς|i|genitive with μετέχειν
+parmenides|132.5|οὗ|i|genitive with μετέχοντα
+parmenides|132.5|μετέχοντα|P|circumstantial participle with τὰ ὅμοια
+parmenides|132.5|εἶδος#1|n|predicate; ἐκεῖνο is subject
+parmenides|132.5|εἶδος#2|S|acc. subject of understood εἶναι
+parmenides|132.5|ἄλλῳ|d|dative with ὅμοιον
+parmenides|133.1|ἑαυτοῦ|i|genitive with μετέχοντι
+parmenides|133.1|μετέχοντι|d|substantivised participle with ὅμοιον
+parmenides|133.1|τἆλλα|s|subject of μεταλαμβάνει
+parmenides|133.1|εἰδῶν|i|genitive with μεταλαμβάνει
+parmenides|133.1|ᾧ|d|instrumental dative
+parmenides|133.1|φάναι#1|P|infinitive of reported speech
+parmenides|133.1|ὅση|n|predicate; ἡ ἀπορία is subject
+parmenides|133.2|αὐτῆς|i|genitive with ἅπτῃ
+parmenides|133.2|ἄλλα|s|elliptical: "many other things too"
+parmenides|133.2|ὄντα|P|participle with αὐτά
+parmenides|133.2|τοιαῦτα|n|predicate with ὄντα
+parmenides|133.2|λέγοντι|i|dative with ἐνδείξασθαι
+parmenides|133.2|ὢν|P|supplementary participle with τύχοι
+parmenides|133.2|πόρρωθεν|d|own lemma, as usually on the site; adverbial
+parmenides|133.2|ἐνδεικνυμένου|S|subject of genitive absolute
+parmenides|133.3|ἄγνωστα|n|predicate with εἶναι; αὐτά is subject
+parmenides|133.3|αὐτήν|a|intensive with οὐσίαν
+parmenides|133.4|ὁμοιώματα|n|object predicate with τίθεται
+parmenides|133.4|ἕκαστα|n|predicate nominative with passive ἐπονομαζόμεθα εἶναι
+parmenides|133.4|φάναι#2|P|infinitive of reported speech
+parmenides|133.5|δεσπότης#2|s|subject with article; first δεσπότης is predicate
+parmenides|133.5|ἀμφότερα|a|attribute of ταῦτα
+parmenides|133.5|ταῦτ’|n|predicate; subject is the man
+parmenides|133.5|ἐκεῖνα#1|d|after πρός, with δύναμιν ἔχει
+parmenides|133.5|δύναμιν|o|object of ἔχει
+parmenides|133.5|αὑτὰ|d|after πρός
+parmenides|134.1|Σωκράτη|S|acc. subject of εἰπεῖν
+parmenides|134.1|αὐτὴ|a|intensive with ἐπιστήμη
+parmenides|134.1|ἀλήθεια|n|predicate; ὅ is subject
+parmenides|134.1|ἡμῖν#5|a|τῶν παρ’ ἡμῖν ὄντων, attributive
+parmenides|134.2|ναί|-|interjection, not predicate nominal
+parmenides|134.3|αὐτὰς|a|intensive with ἰδέας ("Ideas themselves")
+parmenides|134.3|ἐπιστήμην#1|S|compared with acc. subject αὐτό
+parmenides|134.3|κάλλος|S|parallel to acc. subject αὐτό
+parmenides|134.3|τἆλλα|S|parallel to acc. subject αὐτό
+parmenides|134.3|τινα|S|acc. subject of ἔχειν
+parmenides|134.3|θεὸν|S|compared with acc. subject τινα
+parmenides|134.4|ἡμῖν#1|a|τὰ παρ’ ἡμῖν, attributive
+parmenides|134.4|αὐτὴν|a|intensive with ἐπιστήμην
+parmenides|134.4|τί|d|adverbial in τί γὰρ οὔ
+parmenides|134.4|εἴδη|S|acc. subject of ἔχειν
+parmenides|134.4|αὐτὰ|a|still under ὡμολόγηται … ἔχειν, acc. subject group
+parmenides|134.4|ἑκάτερα|S|acc. subject of understood ἔχειν
+parmenides|134.4|αὕτη#2|s|subject; ἡ ἀκριβεστάτη ἐπιστήμη is predicate
+parmenides|134.4|ἡμῶν|i|genitive with δεσπόσειεν
+parmenides|134.5|τι|o|object of γνοίη, parallel to ἡμᾶς
+parmenides|134.5|ἐκείνων|i|genitive with ἄρχομεν
+parmenides|134.5|ἀρχῇ|d|instrumental dative
+parmenides|134.5|ἐπιστήμῃ|d|instrumental dative
+parmenides|135.1|εἴδη|S|acc. subject of ἔχειν; ταῦτα … πολλά is object
+parmenides|135.1|ἀκούοντα|S|acc. subject of ἀπορεῖν
+parmenides|135.2|τι|a|attribute of εἶδος
+parmenides|135.3|ἑκάστου|a|genitive with ἰδέαν
+parmenides|135.3|αὐτὴν|n|predicate τὴν αὐτήν with εἶναι
+parmenides|135.3|παρόντι|d|ἐν τῷ παρόντι, substantivised participle
+parmenides|135.3|τι|a|with καλόν, "something fair"
+parmenides|135.4|σου|i|genitive with ἀκούων
+parmenides|135.4|δοκούσης|d|substantivised participle after διά
+parmenides|135.4|καλουμένης|d|coordinated with δοκούσης after διά
+parmenides|135.4|πολλῶν|i|agent with ὑπό
+parmenides|135.4|ἀδολεσχίας|n|predicate with καλουμένης
+parmenides|135.4|τίς|n|predicate; ὁ τρόπος is subject
+parmenides|135.4|φάναι|P|infinitive of reported speech
+parmenides|135.4|οὗτος|s|"this one": independent answer
+parmenides|135.5|σου|i|genitive with ἠγάσθην
+parmenides|135.5|ὁρωμένοις|d|substantivised participle after ἐν
+parmenides|135.5|οὐδὲν|d|adverbial accusative: not at all hard
+parmenides|135.5|ὅμοια|o|object of πάσχοντα
+parmenides|135.5|ἀνόμοια|o|object of πάσχοντα
+parmenides|135.5|ἕκαστον|s|subject of ἔστιν in the εἰ-clause
+parmenides|136.1|τοῦτο|s|subject of ἔστι in the εἰ-clause
+parmenides|136.1|τί#1|S|acc. subject of συμβαίνειν
+parmenides|136.1|ἑνὶ#1|i|dative with συμβαίνειν
+parmenides|136.1|πολλοῖς#2|i|dative with συμβήσεται
+parmenides|136.2|αὑτὰ#1|d|after πρός
+parmenides|136.2|ἄλληλα#1|d|after πρός
+parmenides|136.2|ὁμοιότης|s|subject of existential ἔστιν
+parmenides|136.2|ὑποτεθεῖσιν|i|dative with συμβήσεται
+parmenides|136.2|ἄλλοις|i|dative with συμβήσεται
+parmenides|136.2|αὑτὰ#2|d|after πρός
+parmenides|136.2|ἄλληλα#2|d|after πρός
+parmenides|136.2|αὐτοῦ|a|intensive with τοῦ εἶναι
+parmenides|136.3|ἓν|a|attribute of ἕκαστον
+parmenides|136.3|τἆλλα|o|object of understood σκοπεῖν
+parmenides|136.3|ἄντε|c|conjunction, not predicate verb
+parmenides|136.4|αὐτοῦ|a|intensive with Παρμενίδου
+parmenides|136.5|Παρμενίδην|S|acc. subject of φάναι
+parmenides|136.5|ἵππου|a|genitive with article τό
+parmenides|137.1|ᾧ|i|dative with ἀπεικάζων
+parmenides|137.1|αὐτοί|n|predicate: "we are by ourselves"
+parmenides|137.2|ἕν#2|n|predicate with understood ἐστίν
+parmenides|137.2|τί#2|S|acc. subject of συμβαίνειν
+parmenides|137.2|ἀνάπαυλα|n|predicate; ἡ ἀπόκρισις is subject
+parmenides|137.3|Ἀριστοτέλη|S|acc. subject of φάναι
+parmenides|137.3|νεώτατον|o|object of λέγων
+parmenides|137.3|εἶεν|-|transitional "well then", not optative of εἰμί
+parmenides|137.3|ἄλλο|d|formula ἄλλο τι, "surely?"
+parmenides|137.3|τι|d|formula ἄλλο τι; subject is τὸ ἕν
+parmenides|137.3|πολλὰ|n|predicate; τὸ ἕν is subject
+parmenides|137.3|ὅλον#1|n|predicate; αὐτό is subject
+parmenides|137.3|αὐτὸ|S|acc. subject of εἶναι
+parmenides|137.3|οὗ|d|genitive of separation with ἀπῇ
+parmenides|137.4|μέρη#2|n|predicate nominal: "such things would be its parts"
+parmenides|137.5|οὗ#1|a|possessive genitive with τὰ ἔσχατα ("whose extremities")
+parmenides|137.5|εὐθύ|n|predicate nominal
+parmenides|137.5|οὗ#2|a|genitive with τὸ μέσον
+parmenides|137.5|ἐσχάτοιν|d|noun governed by ἐπίπροσθεν
+parmenides|138.1|πολλοῖς|d|dative "with many (parts)", not indirect object
+parmenides|138.1|κύκλου|i|genitive object of μετέχοντος
+parmenides|138.1|ἑαυτῷ#2|d|ἐν + dative, adverbial of place
+parmenides|138.2|ἑαυτῷ|d|ἐν + dative, adverbial of place
+parmenides|138.2|τι#2|n|ἕτερόν τι is the predicate, αὐτὸ τὸ περιέχον the subject
+parmenides|138.2|ἕτερον#2|n|predicate nominal, subject τὸ περιεχόμενον
+parmenides|138.2|ἄμφω|o|object of πείσεται καὶ ποιήσει
+parmenides|138.2|ταὐτὸν|s|subject of πείσεται καὶ ποιήσει
+parmenides|138.2|ἔχον|P|circumstantial participle, not object
+parmenides|138.3|ἑαυτοῦ#1|d|genitive of separation with ἀλλοιούμενον
+parmenides|138.4|μηχανὴ|s|subject of understood ἐστί, no infinitive verb
+parmenides|138.4|τοῦτο|S|subject of passive infinitive ἐνεχθῆναι
+parmenides|138.4|αὐτῷ|i|dative with ἀδύνατον, not attribute of τινι
+parmenides|138.4|ἐγγιγνόμενον|P|circumstantial participle "while still coming to be in"
+parmenides|138.4|τι#2|s|subject of πείσεται
+parmenides|138.5|ἐκεῖνο|s|subject of πάσχοι
+parmenides|138.5|τὸ#2|s|τὸ δέ pronominal: subject of εἴη
+parmenides|138.5|ὅλον#1|n|predicative ὅλον with εἶναι, as 131b ὅλον ἅμα ἐνέσται
+parmenides|138.5|ἅμα#2|d|temporal adverb "at once"
+parmenides|138.5|μέρη#3|s|subject of existential εἰσί
+parmenides|139.1|αὐτῷ#2|d|ἐν + dative, as 4522 and 4597
+parmenides|139.2|αὐτῷ|d|ἐν + dative, as 4522 and 4597
+parmenides|139.2|ταὐτόν#1|n|predicate of ἔσται
+parmenides|139.2|ἕτερον#1|n|predicate of εἴη
+parmenides|139.2|ἑαυτοῦ|a|genitive with ἕτερον
+parmenides|139.2|ἑνὸς|a|genitive with ἕτερον
+parmenides|139.2|ἑτέρῳ#2|d|dative with ταὐτόν
+parmenides|139.2|ὂν#3|P|circumstantial participle
+parmenides|139.2|ἐκεῖνο|n|predicate: "it would be that other"
+parmenides|139.2|αὐτὸ|n|predicate: "it would not be itself"
+parmenides|139.3|ὅπερ|n|predicate of ἔστιν "what it is"
+parmenides|139.3|ἕτερον#1|n|predicate of εἴη
+parmenides|139.3|ταὐτὸν|n|predicate of ἔσται
+parmenides|139.3|ἕτερον#2|n|predicate of ἔσται
+parmenides|139.3|ἕτερον#3|n|predicate of ἔσται
+parmenides|139.3|ἑνὶ|i|dative with προσήκει
+parmenides|139.3|ἑτέρῳ#3|i|dative with understood προσήκει
+parmenides|139.3|οὐδενί|i|dative with understood προσήκει
+parmenides|139.3|ἕτερον#4|n|predicate of ἔσται
+parmenides|139.3|αὑτῷ|d|dative "by itself", parallel to ἑαυτῷ
+parmenides|139.4|ταὐτόν#1|n|predicate of ἔσται
+parmenides|139.4|ταὐτὸν#1|n|predicate of γένηται
+parmenides|139.4|ἓν#1|n|predicate of γίγνεται
+parmenides|139.4|γενόμενον|P|circumstantial participle of understood acc. subject
+parmenides|139.4|πολλὰ|n|predicate of γίγνεσθαι
+parmenides|139.4|ταὐτὸν#4|n|predicate of ἐγίγνετο
+parmenides|139.4|ἓν#3|n|predicate of ἐγίγνετο
+parmenides|139.4|ἕν#2|n|predicate of understood ἐγίγνετο
+parmenides|139.4|ταὐτόν#2|n|predicate of understood ἐγίγνετο
+parmenides|139.5|ταὐτὸν#1|n|predicate of ἔσται
+parmenides|139.5|ἑνὶ|i|dative with ἀδύνατον
+parmenides|139.5|ταὐτόν#1|n|predicate of εἶναι
+parmenides|139.5|ἕτερόν|n|predicate of εἴη
+parmenides|139.5|ταὐτὸν#2|n|predicate of εἴη
+parmenides|139.5|ταὐτόν#2|o|object of πεπονθός
+parmenides|139.5|φύσιν|d|accusative of respect "in nature"
+parmenides|140.1|ἕν#1|s|subject of πέπονθε, not of the infinitive
+parmenides|140.1|ἕν#2|n|parallel to predicate πλείω
+parmenides|140.1|ταὐτὸν|o|object of πεπονθός
+parmenides|140.1|ἕν#4|n|parallel to predicate πλείω
+parmenides|140.1|ἕτερον|o|object of πεπονθός
+parmenides|140.2|ταὐτὸν|o|object of πεπονθός
+parmenides|140.2|ἕτερον|o|object of πεπονθός
+parmenides|140.2|πεπονθὸς#2|P|circumstantial participle, subject is τὸ ἕν
+parmenides|140.2|ἑτέρῳ#2|d|dative with ὅμοιον / ἀνόμοιον
+parmenides|140.2|ἑαυτῷ#1|d|dative with ὅμοιον / ἀνόμοιον
+parmenides|140.2|μέτρων|n|predicate genitive of measure with ἔσται
+parmenides|140.3|ἐλαττόνων#1|d|genitive of comparison with πλείω
+parmenides|140.3|μετέχον|S|acc. subject of εἶναι
+parmenides|140.3|ὡντινωνοῦν|a|attribute of ἄλλων
+parmenides|140.3|ἐλαττόνων#2|a|attribute of μέτρων, parallel to πλειόνων
+parmenides|140.3|μέτρων#5|n|predicate genitive of measure "of as many measures"
+parmenides|140.3|μερῶν|n|predicate genitive with ἂν εἴη
+parmenides|140.4|ὅσαπερ|n|predicate of the clause, τὰ μέτρα is subject
+parmenides|140.4|αὐτοῦ|i|τοῦ αὐτοῦ, genitive object of μετέχον
+parmenides|140.5|πρεσβύτερον|n|predicate (sc. εἶναι), parallel to ἔχειν
+parmenides|140.5|νεώτερον|n|predicate, parallel to πρεσβύτερον
+parmenides|140.5|ἓν|S|acc. subject of ἔχειν
+parmenides|140.5|τῳ|i|dative of person with δοκεῖ
+parmenides|140.5|ἄλλῳ|i|dative with τὴν αὐτήν, parallel to αὑτῷ
+parmenides|140.5|χρόνου|a|genitive depending on ἰσότητος "equality of time"
+parmenides|141.1|νεώτερον|n|predicate of εἶναι, parallel to πρεσβύτερον
+parmenides|141.2|γιγνόμενον|s|τὸ … γιγνόμενον, subject of γίγνεται
+parmenides|141.2|ὄντος#1|P|circumstantial (genitive absolute) participle
+parmenides|141.2|ὄντος#2|d|τοῦ ὄντος, genitive "from what already is" with διάφορον
+parmenides|141.2|γεγονότος|d|τοῦ γεγονότος, genitive with διάφορον
+parmenides|141.2|μέλλοντος|d|τοῦ μέλλοντος, genitive with διάφορον
+parmenides|141.2|γιγνομένου|d|τοῦ γιγνομένου, genitive with διάφορον
+parmenides|141.3|πρεσβύτερον#1|s|τὸ πρεσβύτερον is the subject of ἐστίν
+parmenides|141.3|διαφορότης|n|predicate nominal without article
+parmenides|141.3|νεωτέρου|a|genitive depending on διαφορότης
+parmenides|141.3|οὐδενὸς|a|genitive depending on διαφορότης, parallel to νεωτέρου
+parmenides|141.3|γιγνόμενον|S|acc. subject of γίγνεσθαι
+parmenides|141.3|ἅμα|d|temporal adverb "at once"
+parmenides|141.3|ἑαυτοῦ#3|d|genitive of comparison with πλείω
+parmenides|141.3|χρόνῳ|d|ἐν χρόνῳ, adverbial of place/time
+parmenides|141.4|ἕκαστον|S|acc. subject of ἔχειν and γίγνεσθαι
+parmenides|141.5|ἔπειτα#2|d|temporal adverb "afterwards"
+parmenides|141.5|οὐσίας#1|i|genitive object of μετάσχοι
+parmenides|141.5|τούτων|a|partitive genitive with τι
+parmenides|141.5|τι#2|d|noun phrase governed by κατά
+parmenides|141.5|οὐσίας#2|i|genitive object of μετέχει
+parmenides|142.1|λόγῳ|i|dative object of πιστεύειν
+parmenides|142.1|ὄντι|i|τῷ μὴ ὄντι, dative of possession with εἴη
+parmenides|142.1|αὐτῷ#1|i|dative of possession, resumes τούτῳ τῷ μὴ ὄντι
+parmenides|142.1|αὐτῷ#2|i|dative of possession with ἔστιν
+parmenides|142.1|αὐτοῦ#2|i|genitive object of αἰσθάνεται
+parmenides|142.1|ἓν|d|noun governed by περί
+parmenides|142.1|ταῦτα|S|acc. subject of ἔχειν
+parmenides|142.2|ὑπόθεσιν|d|noun governed by ἐπί
+parmenides|142.2|ἓν#1|s|subject of existential ἔστιν "if one is"
+parmenides|142.2|ἓν#2|s|subject of existential ἔστιν "if one is"
+parmenides|142.3|ἕν#2|S|acc. subject of existential εἶναι "that one is"
+parmenides|142.3|ἓν#1|S|subject of quoted ἓν ἕν "one (is) one"
+parmenides|142.3|ἕν#3|n|predicate of quoted ἓν ἕν "one (is) one"
+parmenides|142.3|ἕν#4|n|predicate of verbless εἰ ἓν ἕν
+parmenides|142.3|τί#1|S|acc. subject of συμβαίνειν
+parmenides|142.3|ἓν#3|s|subject of existential ἔστιν, contrasted with ἓν ἕν
+parmenides|142.3|τι|o|object of σημαῖνον
+parmenides|142.3|σημαῖνον|P|ὡς + participle, "since ἔστι signifies"
+parmenides|142.3|ἕν#5|d|genitive of comparison (quoted word) with ἄλλο τι
+parmenides|142.3|ἄλλο#2|n|predicate of εἴη: "other than that …"
+parmenides|142.3|ἓν#4|s|subject of existential ἔστιν
+parmenides|142.3|ὑπόθεσιν|S|acc. subject of σημαίνειν
+parmenides|142.4|ἑνὸς#1|d|genitive "of the one which is" with λέγεται
+parmenides|142.4|ὄντος#1|a|attributive participle with τοῦ ἑνός
+parmenides|142.4|ἑνός|d|genitive with λέγεται, ὄντος its attribute
+parmenides|142.4|αὐτὸ|n|predicate "the same", subjects οὐσία and τὸ ἕν
+parmenides|142.4|ἐκείνου|n|predicate genitive of belonging "but belong to that same thing"
+parmenides|142.4|οὗ|o|object of ὑπεθέμεθα, attracted into the genitive
+parmenides|142.4|ἑνὸς#2|a|apposition to ἐκείνου
+parmenides|142.4|ὄντος#3|a|attributive participle with τοῦ ἑνός
+parmenides|142.4|ἓν#3|S|acc. subject of γίγνεσθαι
+parmenides|142.4|ἑκάτερον#1|o|object of προσεροῦμεν
+parmenides|142.4|μόριον#1|n|predicate accusative "call each a part"
+parmenides|142.4|μόριον#2|n|predicate with προσρητέον "to be called part of the whole"
+parmenides|142.4|ὅλου#2|a|genitive depending on understood μόριον
+parmenides|142.4|μορίων#2|a|partitive genitive with ἑκάτερον
+parmenides|142.5|ἑνὸς#1|a|genitive depending on μορίων
+parmenides|142.5|ὄντος|a|attributive participle with τοῦ ἑνός
+parmenides|142.5|μορίου#1|i|genitive of separation, complement of ἀπολείπεσθον
+parmenides|142.5|μορίου#2|i|genitive of separation, complement of ἀπολείπεσθον
+parmenides|142.5|ἐλάχιστον|d|τὸ ἐλάχιστον "at the least": adverbial, as 149a τὸ ὀλίγιστον
+parmenides|142.5|μορίω|o|object of ἴσχει
+parmenides|142.5|ὂν#2|o|object of ἴσχει
+parmenides|142.5|ἕν|o|object of understood ἴσχει
+parmenides|143.1|δύ’|n|predicate of γιγνόμενον "becoming two"
+parmenides|143.1|πλῆθος|d|accusative of respect
+parmenides|143.1|ὂν#1|s|τὸ ἓν ὄν, subject of εἴη
+parmenides|143.1|ὃ|S|acc. subject of μετέχειν
+parmenides|143.1|ἓν#4|n|predicate of φανήσεται
+parmenides|143.1|πολλὰ#2|n|predicate of φανήσεται
+parmenides|143.2|τι|d|formulaic ἄλλο τι "is it not so that", not subject of infinitive
+parmenides|143.2|ἕτερον#1|n|predicate of εἶναι, subject τὴν οὐσίαν
+parmenides|143.2|ἕτερον#2|n|predicate of understood εἶναι
+parmenides|143.2|αὐτό|S|acc. subject of understood εἶναι
+parmenides|143.2|οὐσία#1|n|predicate without article, subject τὸ ἕν
+parmenides|143.2|ἕν#1|s|subject of verbless clause
+parmenides|143.2|ἓν#1|n|predicative "as one"
+parmenides|143.2|οὐσίας#1|i|genitive object of μετέσχεν
+parmenides|143.2|ἕτερον#3|n|predicate of verbless clause, subject ἡ οὐσία
+parmenides|143.2|ἓν#2|n|predicate in τῷ ἓν (εἶναι)
+parmenides|143.2|ἓν#3|s|subject of verbless clause
+parmenides|143.2|ἕτερον#5|n|predicate of verbless clause
+parmenides|143.2|οὐσία#4|s|subject of understood ἐστί, not of the infinitive
+parmenides|143.2|ἄλλο#2|n|predicate of verbless clause
+parmenides|143.2|ἑτέρῳ|d|dative of cause "by virtue of the different"
+parmenides|143.2|ἄλλῳ|d|dative of cause "by virtue of the other"
+parmenides|143.2|ἕτερα|n|predicate of understood ἐστί
+parmenides|143.2|ταὐτόν|n|predicate of ἐστιν, subject τὸ ἕτερον
+parmenides|143.3|ὣ|S|acc. subject of καλεῖσθαι
+parmenides|143.3|αὐτοῖν|a|partitive genitive with ἑκάτερον
+parmenides|143.3|οὐσία#1|o|quoted word, object of εἴπω
+parmenides|143.3|ἕν#2|o|quoted word, object of εἴπω
+parmenides|143.3|οὐσία#2|o|quoted word, object of understood εἴπω
+parmenides|143.3|ἕτερον#3|o|quoted word, object of understood εἴπω
+parmenides|143.3|ἕτερόν|o|quoted word, object of understood εἴπω
+parmenides|143.3|ἕν#3|o|quoted word, object of understood εἴπω
+parmenides|143.4|ἄμφω#1|n|predicate of passive προσαγορεύησθον "are called both"
+parmenides|143.4|ἄμφω#2|n|predicate of εἶναι, subject αὐτώ
+parmenides|143.4|δύο#1|n|predicate of understood εἶναι
+parmenides|143.4|αὐτοῖν|a|partitive genitive with ἑκάτερον
+parmenides|143.4|ἕκαστα|s|subject of συμβαίνει, σύνδυο is predicate
+parmenides|143.4|ἓν#2|n|predicate of εἴη, subject ἕκαστον
+parmenides|143.4|ἓν#3|n|predicate of ἐστι, subject ἕκαστον
+parmenides|143.4|δύο#3|s|subject, ἄρτια is predicate
+parmenides|143.5|τριῶν#1|S|subject of genitive absolute
+parmenides|143.5|δύο#1|i|τῷ δύο, dative with ὑπάρχει
+parmenides|143.5|τρία#1|i|τῷ τρία, dative with ὑπάρχει
+parmenides|143.5|ἕν|s|subject of ὑπάρχει, parallel to τὸ δὶς ἕν
+parmenides|143.5|δυοῖν#1|S|subject of genitive absolute
+parmenides|143.5|τριῶν#2|S|subject of elliptical genitive absolute
+parmenides|143.5|τρὶς#2|d|adverb with understood ὄντων
+parmenides|143.5|τρία#2|S|acc. subject of existential εἶναι, parallel to δύο
+parmenides|143.5|τριῶν#3|S|subject of genitive absolute
+parmenides|143.5|δυοῖν#2|S|subject of genitive absolute
+parmenides|143.5|τρία#3|S|acc. subject of existential εἶναι
+parmenides|143.5|δύο#3|S|acc. subject of existential εἶναι
+parmenides|143.5|ἄρτιά|s|subject of existential εἴη
+parmenides|144.1|περιττὰ#1|s|subject of existential εἴη
+parmenides|144.1|ἄρτια|s|subject of existential εἴη
+parmenides|144.1|περιττὰ#2|s|subject of existential εἴη
+parmenides|144.1|ἀριθμὸν#1|S|acc. subject of ὑπολείπεσθαι
+parmenides|144.1|ἕν|s|subject of existential ἔστιν "if one is"
+parmenides|144.1|ἀριθμὸν#2|S|acc. subject of existential εἶναι
+parmenides|144.1|πολλὰ|s|subject of existential εἴη, parallel to πλῆθος
+parmenides|144.1|ἄπειρος|n|predicate of γίγνεται
+parmenides|144.1|μετέχων|n|predicate participle with γίγνεται
+parmenides|144.1|οὐσίας#2|i|genitive object of μετέχει
+parmenides|144.2|του|i|genitive object of ἀποστατοῖ
+parmenides|144.2|πανταχῶς|d|adverb with ὄντα "of every kind"
+parmenides|144.2|ὄντα#2|o|accusative of result with κατακεκερμάτισται
+parmenides|144.3|πλεῖστα#2|n|predicate of understood ἐστί
+parmenides|144.3|τι#2|a|goes with ἕν "some one thing"
+parmenides|144.3|μηδὲν|n|predicate of understood εἶναι "to be nothing"
+parmenides|144.4|ὅλον#2|n|predicate of understood ἐστί
+parmenides|144.4|ἅμα#2|d|temporal adverb "at once"
+parmenides|144.4|μεριστὸν|S|acc. subject of εἶναι
+parmenides|144.4|τοσαῦτα|n|predicate of εἶναι
+parmenides|144.4|ὅσαπερ|n|predicate of the clause, correlative of τοσαῦτα
+parmenides|144.4|μέρη#1|s|subject of verbless relative clause
+parmenides|144.4|πλείω|o|accusative of result "into more parts"
+parmenides|144.5|ἴσα|o|accusative of result, parallel to πλείω
+parmenides|144.5|ἑνὸς|i|genitive of separation with ἀπολείπεται
+parmenides|144.5|ὄντος#1|i|genitive of separation with ἀπολείπεται
+parmenides|144.5|κεκερματισμένον|P|circumstantial participle, predicate is πολλά τε καὶ ἄπειρα
+parmenides|144.5|πλῆθός|d|accusative of respect
+parmenides|144.5|ὂν#2|a|attributive participle, τὸ ὂν ἕν "the one that is"
+parmenides|144.5|ἓν#3|s|head of the subject τὸ ὂν ἕν
+parmenides|144.5|ἓν#4|S|acc. subject of εἶναι with ἀνάγκη
+parmenides|144.5|ὄντος#2|i|agent with ὑπό, as οὐσίας above
+parmenides|144.5|διανενεμημένον|P|circumstantial participle
+parmenides|144.5|πολλὰ|n|predicate of εἶναι
+parmenides|145.1|πέρας|n|predicate, subject τὸ περιέχον
+parmenides|145.1|ὅλον#1|n|predicate of ἐστί
+parmenides|145.1|ὅλον#3|n|predicate of εἶναι, subject τι
+parmenides|145.1|του|i|genitive of separation with ἀποστατῇ
+parmenides|145.2|σχήματος|i|genitive object of μετέχοι
+parmenides|145.2|ἑαυτῷ|d|ἐν + dative, adverbial of place
+parmenides|145.2|ἄλλῳ|d|ἐν + dative, adverbial of place
+parmenides|145.3|τι|a|goes with πλέον "anything more"; subject is τὸ ἕν
+parmenides|145.3|πάντα#2|n|after ἤ, parallel to predicate πλέον
+parmenides|145.3|ἕν#2|n|predicate, subject τὸ ὅλον
+parmenides|145.3|ὅλῳ|d|ἐν + dative, adverbial of place
+parmenides|145.3|πάντα#4|s|substantivised subject τὰ πάντα
+parmenides|145.3|ἓν#1|n|predicate, subjects τὰ πάντα and τὸ ὅλον
+parmenides|145.3|ἑαυτῷ|d|ἐν + dative, adverbial of place
+parmenides|145.3|μέρεσίν|d|ἐν + dative, adverbial of place
+parmenides|145.4|τινι|a|indefinite with ἑνί "some one"
+parmenides|145.4|ἁπάντων|n|predicate partitive genitive with ἐστί "is one of them all"
+parmenides|145.4|τισὶ#2|d|ἐν + dative, adverbial of place
+parmenides|145.4|ἐλάττονι|d|ἐν + dative, adverbial of place
+parmenides|145.4|πλέοσιν|d|ἐν + dative, adverbial of place
+parmenides|145.5|αὑτῷ|d|ἐν + dative, adverbial of place
+parmenides|145.5|ὅλον#2|n|predicate of understood ἐστί
+parmenides|145.5|ἓν#2|S|acc. subject of εἶναι
+parmenides|145.5|αὐτό|a|intensive αὐτό with τὸ ἕν
+parmenides|145.5|ἑαυτῷ#2|d|ἐν + dative, adverbial of place
+parmenides|145.5|ἑτέρῳ|d|ἐν + dative, adverbial of place
+parmenides|145.5|ἓν#3|S|acc. subject of κινεῖσθαι and ἑστάναι
+parmenides|145.5|ἑαυτῷ#3|d|ἐν + dative, adverbial of place
+parmenides|146.1|ὂν#2|S|τὸ … ὄν, acc. subject of εἶναι
+parmenides|146.1|ἑστὸς#1|n|predicate participle with εἶναι
+parmenides|146.1|ὂν#3|S|τὸ … ὄν, acc. subject of εἶναι
+parmenides|146.1|ταὐτῷ|d|ἐν + dative, adverbial of place
+parmenides|146.1|ἕν|S|acc. subject of κινεῖσθαι and ἑστάναι
+parmenides|146.1|αὐτό|a|intensive αὐτό with τὸ ἕν
+parmenides|146.1|ταὐτόν|n|predicate of εἶναι, subject αὐτό
+parmenides|146.1|ἕτερον|n|predicate of εἶναι, subject αὐτό
+parmenides|146.2|ταὐτόν#1|n|predicate of εἶναι
+parmenides|146.2|ἕτερον#1|n|predicate of εἶναι
+parmenides|146.2|ταὐτόν#2|n|predicate of ἐστιν, subject πᾶν
+parmenides|146.2|ἕτερον#2|n|predicate of ἐστιν, subject πᾶν
+parmenides|146.2|ταὐτὸν|n|predicate of ᾖ
+parmenides|146.2|ἕτερον#3|n|predicate of ᾖ
+parmenides|146.2|μέρος#1|n|predicate of εἴη
+parmenides|146.2|ὅλον#1|n|predicate of εἴη
+parmenides|146.2|ἓν|s|subject of ἐστίν
+parmenides|146.2|μέρος#3|n|predicate of ἐστίν, subject τὸ ἕν
+parmenides|146.3|ἕτερόν|n|predicate of ἐστιν, subject τὸ ἕν
+parmenides|146.3|ἑαυτοῦ#1|a|genitive with ἕτερον
+parmenides|146.3|ἕτερον#1|n|predicate of εἴη
+parmenides|146.3|ἕτερον#2|n|predicate of ἐστιν, subject αὐτό
+parmenides|146.3|ὅλον|n|predicate of ἐστιν, subject αὐτό
+parmenides|146.3|μέρος|n|predicate of ἐστιν, subject αὐτό
+parmenides|146.3|ταὐτὸν|n|predicate of εἶναι, subject αὐτό
+parmenides|146.3|ὂν#1|S|τὸ … ὄν, acc. subject of εἶναι
+parmenides|146.3|αὐτὸ#3|a|intensive αὐτό with τὸ ἑτέρωθι ὄν
+parmenides|146.3|ἑαυτῷ#2|d|dative with ἐν τῷ αὐτῷ "in the same place as itself"
+parmenides|146.3|αὐτό|a|intensive αὐτό with τὸ ἕν
+parmenides|146.3|ἑαυτῷ#3|d|ἐν + dative, adverbial of place
+parmenides|146.3|ἑτέρῳ|d|ἐν + dative, adverbial of place
+parmenides|146.3|ἕτερον#4|n|predicate of εἴη, subject τὸ ἕν
+parmenides|146.4|τού|a|genitive with ἕτερον
+parmenides|146.4|ἕτερόν|n|predicate of ἐστιν, subject τι
+parmenides|146.4|ἕτερον#1|n|predicate of ἔσται
+parmenides|146.4|ἅπανθ’|s|subject of verbless clause
+parmenides|146.4|ἕτερα|n|predicate of verbless clause
+parmenides|146.4|ἕτερον#3|n|predicate of understood εἴη
+parmenides|146.4|ἕτερον#5|s|subject of understood ἐθελήσει
+parmenides|146.5|ὁντινοῦν|d|accusative of duration, not subject
+parmenides|146.5|τῳ|d|ἐν + dative, adverbial of place
+parmenides|146.5|ταὐτῷ|d|ἐν + dative, adverbial of place
+parmenides|146.5|αὐτῷ|d|ἐν + dative, adverbial of place
+parmenides|146.5|τινι|d|ἐν + dative, adverbial of place
+parmenides|146.5|ἓν#1|d|τοῖς μὴ ἕν, phrase governed by ἐν
+parmenides|146.5|ἑνὶ|d|ἐν + dative, adverbial of place
+parmenides|146.5|ἕτερα|n|predicate of understood εἴη
+parmenides|147.1|ἕτερά|n|predicate of ἐστι
+parmenides|147.1|ἕτερα|n|predicate of εἶναι
+parmenides|147.1|ἕν#1|s|subject of μετέχει, object is τοῦ ἑνός
+parmenides|147.1|ἀριθμὸς|n|predicate of εἴη, subject τὰ μὴ ἕν
+parmenides|147.1|ἓν#3|n|predicate of ἦν
+parmenides|147.1|μόριά|n|predicate of ἐστιν, subject τὰ μὴ ἕν
+parmenides|147.1|ἕν#3|s|subject of μετεῖχε, object is τοῦ ἑνός
+parmenides|147.2|μόριον|n|predicate of εἴη, subject τὸ ἕν
+parmenides|147.2|ὅλον|n|predicate of εἴη, parallel to μόριον
+parmenides|147.2|ἓν#3|s|head of τὰ μὴ ἕν, subject of (ἂν εἴη)
+parmenides|147.2|μόρια#1|n|predicate of understood ἂν εἴη
+parmenides|147.2|ὅλα#1|n|predicate of understood ἂν εἴη
+parmenides|147.2|ταὐτὰ|n|predicate of ἔσεσθαι, subject τὰ μήτε μόρια κτλ.
+parmenides|147.2|ἓν#5|d|object of preposition πρός
+parmenides|147.2|αὐτὸ|n|predicate of εἶναι, subject τὸ ἕν
+parmenides|147.2|αὐτοῖς|d|dative with τὸ αὐτό
+parmenides|147.2|ταὐτὸν|n|predicate of ἐστίν
+parmenides|147.3|ἕτερον#1|n|predicate of ἐφάνη
+parmenides|147.3|ἕτερα|n|predicate of ἂν εἴη, subject τἆλλα
+parmenides|147.3|ἕτερον#2|n|predicate of understood ἐστί
+parmenides|147.3|τί#2|d|adverbial τί γὰρ ἄν (how else)
+parmenides|147.3|τἆλλα#2|s|subject of understood πέπονθεν
+parmenides|147.3|ταὐτὸν|o|object of πεπονθότα
+parmenides|147.5|ἕτερον#1|n|predicate of τἆλλα, ἐστί understood
+parmenides|147.5|ἕτερον#2|n|predicate of τὸ ἕν, ἐστί understood
+parmenides|147.5|ἕτερον#4|n|predicate, ἐστί understood; subject τὸ ἕν
+parmenides|148.1|ἕτερον#1|o|object of πεπονθέναι
+parmenides|148.1|ἄλλο|o|object of πεπονθός
+parmenides|148.1|αὐτὸ#2|o|object of πεπονθός
+parmenides|148.1|ταὐτὸν|o|object of πεπονθός
+parmenides|148.1|ἕτερον#2|n|predicate of εἶναι, subject τὸ ἕν
+parmenides|148.1|ἅπαν#1|s|subject of ἂν εἴη: the whole one
+parmenides|148.1|ἕτερόν|n|predicate of ἐστίν, subject ἅπαν
+parmenides|148.1|ὅμοιον#3|s|subject of verbless clause, ἐναντίον predicate
+parmenides|148.2|ταὐτόν#1|n|predicate of (ἐστί), subject τὸ ἕν
+parmenides|148.2|τοὐναντίον#1|a|attribute of πάθος
+parmenides|148.2|πάθος#1|n|predicate of ἐστί, subject τὸ εἶναι ταὐτόν
+parmenides|148.2|ἕτερον#2|n|predicate, ᾗ … ἕτερον (ἐστί)
+parmenides|148.2|ταὐτόν#2|n|predicate, ᾗ … ταὐτόν (ἐστί)
+parmenides|148.2|πάθος#2|d|object of κατά
+parmenides|148.2|ἕτερον#3|s|subject of ὡμοίου: the different made it like
+parmenides|148.2|ταὐτόν#3|s|subject of ἀνομοιώσει, then of ἐναντίον ἔσται
+parmenides|148.3|ἕτερον|n|predicate, ᾗ μὲν ἕτερον (ἐστί)
+parmenides|148.3|ταὐτόν#1|n|predicate, ᾗ δὲ ταὐτόν (ἐστί)
+parmenides|148.3|ᾗ#3|d|adverbial "in so far as", as in 8443
+parmenides|148.3|ἀλλοῖον#1|o|object of πεπονθέναι
+parmenides|148.3|ἀλλοῖον#2|o|object of πεπονθός
+parmenides|148.3|ἀνόμοιον#3|n|predicate of understood εἶναι
+parmenides|148.3|ἄλλο|o|object of πέπονθεν
+parmenides|148.3|ὂν#2|P|circumstantial participle with τὸ ἕν
+parmenides|148.3|ἓν#2|s|subject of ἂν εἴη
+parmenides|148.4|ἕτερόν|n|predicate of ἐφάνη
+parmenides|148.4|ταὐτὸν|n|predicate of ἐφάνη
+parmenides|148.4|ἓν#1|S|subject of ἅπτεσθαι
+parmenides|148.4|αὑτοῦ|i|genitive object of ἅπτεσθαι
+parmenides|148.4|ἄλλων|i|genitive object of ἅπτεσθαι
+parmenides|148.5|αὑτοῦ#2|i|genitive object of ἅπτοιτο
+parmenides|148.5|ἄλλων#3|i|τὰ ἄλλα neuter; object of ἅπτοιτο
+parmenides|148.5|μέλλον|S|subject of κεῖσθαι
+parmenides|148.5|ἓν#2|S|subject of δεῖ … κεῖσθαι, as κατέχον shows
+parmenides|148.5|ἓν#3|s|subject of ποιήσειεν
+parmenides|149.1|ἕν|n|predicate of ᾖ
+parmenides|149.1|αὐτῷ|a|neuter; intensive with τῷ ἑνί
+parmenides|149.1|μέλλον|S|subject of δεῖ … εἶναι
+parmenides|149.1|χωρὶς|n|adverb without case, predicate of ὄν
+parmenides|149.1|ἐκείνῳ|i|dative with ἐφεξῆς, not predicate
+parmenides|149.1|τρίτον#1|a|attribute of μηδέν: no third thing
+parmenides|149.1|δύο#2|S|subject of δεῖ εἶναι: there must be two
+parmenides|149.1|ὀλίγιστον|d|adverbial τὸ ὀλίγιστον "at the least"
+parmenides|149.1|ἅψις|s|subject of μέλλει … εἶναι
+parmenides|149.1|ὅροιν|i|dative with προσγένηται: added to the two terms
+parmenides|149.2|δύο#1|n|predicate of αἱ ἅψεις; indeclinable as elsewhere
+parmenides|149.2|μία|a|attribute of ἅψις
+parmenides|149.2|ᾧ|d|dative of measure, answered by τῷ ἴσῳ τούτῳ
+parmenides|149.2|πρῶτα|a|attribute of δύο
+parmenides|149.2|ἅψεις#3|S|compared with τὸν ἀριθμόν, subject of εἶναι
+parmenides|149.2|τούτῳ|a|attribute of τῷ ἴσῳ
+parmenides|149.3|λοιπὸν|d|adverbial τὸ λοιπόν "from then on"
+parmenides|149.3|ὅσα|n|predicate of ἐστίν, subject τὰ ὄντα
+parmenides|149.3|ὄντα|s|subject of ἐστίν
+parmenides|149.3|ἀριθμόν|d|accusative of respect
+parmenides|149.3|ἅψις#2|s|subject of existential εἴη
+parmenides|149.3|ἄλλα#2|n|predicate of ἐστίν: "if they are other"
+parmenides|149.4|ἀριθμοῦ|a|genitive depending on ὄνομα
+parmenides|149.4|μόνον|a|"only the one", attribute of τὸ ἕν
+parmenides|149.4|δυοῖν|S|subject in genitive absolute with ὄντοιν
+parmenides|149.4|ἄλλων#1|i|genitive object of ἅπτεται
+parmenides|149.4|ἑνός|i|genitive object of ἅπτεται
+parmenides|149.4|ἄλλων#2|i|genitive object of ἅπτεται
+parmenides|149.4|ἑαυτοῦ|i|genitive object of ἅπτεται
+parmenides|149.4|τἆλλα|s|compared with τὸ ἕν, same function
+parmenides|149.5|ἄλλα#2|n|predicate of εἶναι, subject τἆλλα accusative
+parmenides|149.5|τοιαῦτα|n|predicate of articular εἶναι
+parmenides|149.5|ἑκάτερα|S|subject of articular εἶναι
+parmenides|149.5|ἕν|s|subject of understood ἔχοι
+parmenides|149.5|τἆλλα#2|s|subject of understood ἔχοι
+parmenides|149.5|ὁποτέρῳ|a|agrees with τῷ εἴδει
+parmenides|149.5|εἴδει|i|dative with προσείη
+parmenides|149.5|ᾧ|i|dative with understood προσείη
+parmenides|150.1|οὖσιν|d|substantivised, object of ἐν
+parmenides|150.1|ὅλου|a|predicative with αὐτοῦ after διά
+parmenides|150.1|ἴσην|n|predicate of εἶναι, subject σμικρότητα
+parmenides|150.1|μείζω|n|predicate of εἶναι, subject σμικρότητα
+parmenides|150.2|σμικρότητος|d|object of πλήν
+parmenides|150.2|ἄλλο|a|attribute of τι
+parmenides|150.3|μεγέθους#1|d|object of πλήν
+parmenides|150.3|ταῦτα|d|adverbial καὶ ταῦτα "and that too"
+parmenides|150.3|σμικροῦ|S|subject in genitive absolute with ὄντος
+parmenides|150.3|αὐτῷ|i|dative with ὄντος, no predicate
+parmenides|150.3|σμικρότητος|d|genitive of comparison, parallel to ἄλλου
+parmenides|150.3|μεγέθους#2|d|genitive of comparison, parallel to ἄλλου
+parmenides|150.4|ἔλαττον#1|n|predicate of εἴη, parallel to μεῖζον
+parmenides|150.4|αὐτὸ|S|accusative subject of ὑπερέχειν, ὑπερέχεσθαι
+parmenides|150.4|ἐκείνων|i|genitive object of ὑπερέχειν
+parmenides|150.4|ὑπερέχον|S|subject of εἶναι
+parmenides|150.4|ὑπερεχόμενον|S|subject of εἶναι
+parmenides|150.5|περιέχον|P|circumstantial participle, μεῖζον is the predicate
+parmenides|151.1|περιεχόμενον|P|circumstantial participle, ἔλαττον is the predicate
+parmenides|151.1|τόδε|s|subject of ἀνάγκη (ἐστίν), explained by the infinitive
+parmenides|151.1|που|d|indefinite of place, "somewhere", with εἶναι
+parmenides|151.1|ὂν#1|S|subject of δεῖ εἶναι
+parmenides|151.1|ὄν|P|circumstantial participle with ἔλαττον
+parmenides|151.2|αὐτό#2|a|intensive with subject τὸ ἕν
+parmenides|151.2|ἴσων|a|attribute of μέτρων
+parmenides|151.3|μέτρων#1|n|genitive predicate of understood εἴη
+parmenides|151.3|μερῶν#1|n|genitive predicate of understood εἴη
+parmenides|151.3|ἴσων#1|a|attribute of μέτρων
+parmenides|151.3|ἴσον#1|n|predicate of εἴη
+parmenides|151.3|μέτρων#4|n|genitive predicate of understood εἴη
+parmenides|151.3|μερῶν#2|n|genitive predicate of understood εἴη
+parmenides|151.4|μέτρων#2|n|genitive predicate of understood εἴη
+parmenides|151.4|μερῶν#1|n|genitive predicate of understood εἴη
+parmenides|151.4|πλῆθος#1|d|accusative of respect, parallel to τὸν ἀριθμόν
+parmenides|151.4|πλειόνων#2|n|genitive predicate, sc. μερῶν ὄν
+parmenides|151.4|ἐλαττόνων#2|n|genitive predicate, sc. μερῶν ὄν
+parmenides|151.4|ἀριθμὸν#1|d|accusative of respect
+parmenides|151.4|ἀριθμὸν#2|d|accusative of respect; πλέον agrees with τὸ ἕν
+parmenides|151.4|πλῆθος#2|d|accusative of respect; ἴσον agrees with τὸ ἕν
+parmenides|151.5|ἴσον|n|predicate of ἔσται
+parmenides|151.5|πλέον|n|predicate of ἔσται
+parmenides|151.5|ἔλαττον|n|predicate of ἔσται
+parmenides|151.5|αὐτό#1|a|intensive with subject τὸ ἕν
+parmenides|151.5|χρόνου#1|i|genitive object of μετέχει
+parmenides|151.5|αὐτό#2|a|intensive with subject τὸ ἕν
+parmenides|151.5|χρόνου#2|i|genitive object of μετέχον
+parmenides|151.5|ἓν#2|s|ἓν ἔστιν: subject, existential (151e)
+parmenides|151.5|ἄλλο|a|attribute of indefinite τι
+parmenides|151.5|μέθεξις|n|predicate of ἐστιν after ἤ, subject τὸ εἶναι
+parmenides|152.1|παρεληλυθότος|d|sc. χρόνου, masculine; object of μετά
+parmenides|152.1|μέλλοντος|d|sc. χρόνου, masculine; object of μετά
+parmenides|152.1|οὐσίας|a|genitive depending on κοινωνία
+parmenides|152.1|κοινωνία|n|predicate of ἐστί, subjects τὸ ἦν, τὸ ἔσται
+parmenides|152.2|νῦν#2|o|object of ὑπερβήσεται
+parmenides|152.3|νῦν#1|i|τῷ νῦν, dative with ἐντύχῃ
+parmenides|152.3|ἔπειτα#1|a|apposition to ἀμφοτέρων, as νῦν before
+parmenides|152.3|νῦν#4|i|genitive object of ἀφιέμενον
+parmenides|152.3|ἔπειτα#2|i|genitive object of ἐπιλαμβανόμενον
+parmenides|152.3|νῦν#5|a|apposition to ἀμφοτέρων, as ἔπειτα before
+parmenides|152.3|νῦν#6|o|object of παρελθεῖν
+parmenides|152.3|γιγνόμενον#2|S|subject of παρελθεῖν
+parmenides|152.3|τοῦτο|d|object of κατά
+parmenides|152.4|τοῦτο|n|predicate of ἔστι: it is then that which it was becoming
+parmenides|152.4|ὅτι|n|predicate of γιγνόμενον
+parmenides|152.4|νῦν#1|i|τῷ νῦν, dative with ἐντύχῃ
+parmenides|152.4|τούτου|d|genitive of comparison with πρεσβύτερον
+parmenides|152.4|αὑτοῦ#1|d|refers to τὸ ἕν, neuter; genitive of comparison
+parmenides|152.4|νῦν#2|i|τῷ νῦν, dative with ἐντύχῃ
+parmenides|152.5|νῦν#1|s|τὸ νῦν, subject of πάρεστι
+parmenides|152.5|παντὸς|a|attribute of τοῦ εἶναι
+parmenides|152.5|ἴσον#1|d|accusative of duration, sc. χρόνον
+parmenides|152.5|ἴσον#2|d|accusative of duration, sc. χρόνον
+parmenides|152.5|γιγνόμενον#2|P|circumstantial participle with τὸ ἕν
+parmenides|152.5|ὂν#2|P|circumstantial participle with τὸ ἕν
+parmenides|152.5|ἄλλων|d|τὰ ἄλλα neuter; genitive of comparison, elliptical
+parmenides|153.1|ἕτερά|n|predicate of ἐστιν
+parmenides|153.1|ἕτερον#1|n|predicate of understood ἐστίν
+parmenides|153.1|ἀριθμοῦ#1|i|genitive object of μετέχοι
+parmenides|153.1|ἐλάττω#1|S|subject of understood γίγνεσθαι, γεγονέναι
+parmenides|153.1|ἐλάττω#2|S|subject of understood γίγνεσθαι, γεγονέναι
+parmenides|153.2|ἄλλα#1|n|predicate of ἐστίν
+parmenides|153.2|ἄλλο|n|predicate of ἐστίν
+parmenides|153.2|γεγονὸς|P|circumstantial participle, πρῶτον γεγονός
+parmenides|153.3|μέρη#2|o|object of understood ἔχει
+parmenides|153.3|ἀρχὴ|s|subject of γίγνεται
+parmenides|153.3|τἆλλα#1|s|subject of understood γίγνεται
+parmenides|153.3|πάντα#1|a|attribute of τἆλλα
+parmenides|153.3|μόριά|n|predicate of εἶναι, subject ταῦτα πάντα τἆλλα
+parmenides|153.3|ταῦτ’|a|attribute of πάντα τἆλλα, the subject
+parmenides|153.3|αὐτὸ|a|intensive with ἐκεῖνο
+parmenides|153.3|ὕστατον|d|adverbial "last"; subject τελευτή is feminine
+parmenides|153.4|αὐτὸ|a|intensive with τὸ ἕν
+parmenides|153.4|ἀρχὴν|S|subject of ἓν εἶναι
+parmenides|153.4|μέρος#1|S|subject of ἓν εἶναι
+parmenides|153.4|ἄλλου|a|with ὁτουοῦν, genitive depending on μέρος
+parmenides|153.4|μέρος#2|n|predicate of ᾖ
+parmenides|153.4|μέρη|n|predicate of understood ᾖ
+parmenides|153.5|ἄλλων#1|a|partitive genitive with οὐδενός
+parmenides|153.5|ἓν|n|predicate of γένηται
+parmenides|153.5|ἄλλων#2|d|genitive of comparison
+parmenides|154.1|πρεσβύτερόν#1|n|predicate, sc. τὸ ἕν ἐστιν; not with λόγον
+parmenides|154.1|νεώτερον#2|n|predicate, sc. τὸ ἕν ἐστιν; not with λόγον
+parmenides|154.1|τἆλλα#2|s|subject of understood ἐστί
+parmenides|154.1|τἆλλα#3|S|subject of γίγνεσθαι
+parmenides|154.2|αὐτὸ|s|subject of δύναιτο, on which γίγνεσθαι depends
+parmenides|154.2|ἡλικίᾳ|d|dative of respect
+parmenides|154.2|ὂν#1|s|subject of understood δύναιτο
+parmenides|154.2|ἴσα|s|subject of ποιεῖ, with προστιθέμενα
+parmenides|154.2|ὄντος|d|genitive of comparison
+parmenides|154.3|ἡλικίαν|d|accusative of respect
+parmenides|154.3|νεώτερον#2|n|τὸ δέ "the other", νεώτερον predicate
+parmenides|154.3|ἓν#1|s|subject of γίγνεται
+parmenides|154.3|ὂν|P|circumstantial participle with τὸ ἕν
+parmenides|154.3|ἄλλων#1|d|genitive of comparison
+parmenides|154.4|χρόνῳ|i|dative with προστιθῶμεν
+parmenides|154.4|ἐλάττονος|d|genitive of comparison
+parmenides|154.4|σμικροτέρῳ#2|d|sc. μορίῳ, neuter
+parmenides|154.4|ὅτιπερ|n|predicate of ἦν, taken up by τοῦτο
+parmenides|154.4|πρῶτον|d|adverbial τὸ πρῶτον "at first"
+parmenides|154.4|τοῦτο|n|predicate of ἔσται, answers ὅτιπερ
+parmenides|154.4|χρόνον#2|o|object of λαμβάνον
+parmenides|154.4|ἔλαττον#2|d|adverbial with διαφέρον; τό belongs to διαφέρον
+parmenides|154.5|πρόσθεν|d|substantivised, object of ἐν
+parmenides|154.5|νεώτερον#4|n|predicate of γεγονός
+parmenides|154.5|γεγονὸς|s|subject of γίγνεται, τὸ … γεγονός
+parmenides|154.5|γεγονός|d|object of πρός
+parmenides|154.5|πρεσβύτερον#3|n|predicate of ὄν
+parmenides|154.5|ὄν|d|with πρὸς τὸ, parallel to γεγονός
+parmenides|155.1|ἐναντίον#2|n|predicate of γίγνεσθον: become the opposite
+parmenides|155.1|νεωτέρου#2|d|genitive of comparison
+parmenides|155.2|ἀλλήλων|i|genitive with διαφέρειν
+parmenides|155.2|τἆλλα#2|s|subject of understood γίγνοιτ’ ἄν
+parmenides|155.2|ᾗ#2|d|adverbial, ᾗ μέν … ᾗ δέ
+parmenides|155.3|πρότερα|n|predicate of γενόμενα
+parmenides|155.3|ὑστέρων|i|neuter comparative; genitive with διαφέρειν
+parmenides|155.3|γενόμενα|S|subject of διαφέρειν
+parmenides|155.3|ὕστερα|S|comparative; subject of διαφέρειν, γενόμενα understood
+parmenides|155.3|προτέρων|i|genitive with διαφέρειν
+parmenides|155.3|αὑτοῦ#2|d|genitive of comparison
+parmenides|155.3|ἄλλων#3|d|genitive of comparison
+parmenides|155.4|ποτὲ|i|τοῦ ποτέ, genitive object of μετέχειν
+parmenides|155.4|ἔπειτα|i|τοῦ ἔπειτα, genitive object of μετέχειν
+parmenides|155.4|ἐκείνῳ|i|refers to τὸ ἕν, neuter; dative of possession
+parmenides|155.5|ἓν#1|d|object of περί
+parmenides|155.5|αὐτό|S|subject of μετέχειν
+parmenides|155.5|μετέχον|P|circumstantial participle with αὐτό
+parmenides|155.5|ἕν#2|s|ὅτι μὲν ἔστιν ἕν: subject, existential (155e)
+parmenides|156.1|χρόνος|s|subject of existential ἔστι
+parmenides|156.1|οὐσίας#2|i|genitive of separation with ἀπαλλάττεσθαι
+parmenides|156.2|πολλὰ#2|n|predicate of articular εἶναι
+parmenides|156.2|πολλά|n|predicate of understood γίγνηται
+parmenides|156.2|πολλὰ#3|n|predicate of γιγνόμενον, beside ἕν
+parmenides|156.3|τι|S|subject of κινεῖσθαι, ἑστάναι
+parmenides|156.4|τοῦτο|a|attribute of τὸ ἄτοπον
+parmenides|156.4|ποῖον|s|takes up nominative τὸ ἄτοπον τοῦτο
+parmenides|156.4|ἐξαίφνης#1|s|substantivised τὸ ἐξαίφνης, answers τὸ ποῖον
+parmenides|156.4|ἐξαίφνης#2|s|substantivised, subject of ἔοικε
+parmenides|156.4|ἑκάτερον|d|object of εἰς
+parmenides|157.1|τινων|a|attribute of κινήσεων
+parmenides|157.1|ἕν|n|predicate of ἐστιν, subject unexpressed
+parmenides|157.1|πολλά|n|predicate of ἐστιν
+parmenides|157.1|ὅμοιον#2|n|predicate of εἴη
+parmenides|157.1|ἀνόμοιον#2|n|predicate of εἴη
+parmenides|157.2|παθήματα|o|object of πάσχοι
+parmenides|157.2|τί#1|o|object of πάσχειν
+parmenides|157.2|σκεπτέον#1|p|impersonal verbal adjective as predicate
+parmenides|157.2|τἆλλα#1|S|accusative subject of πεπονθέναι
+parmenides|157.2|ἄλλα|n|predicate of ἐστιν
+parmenides|157.2|τἆλλα#2|n|predicate; subject is τὸ ἕν
+parmenides|157.3|ἄλλα#1|n|predicate of ἦν
+parmenides|157.3|ἑνὸς#2|i|genitive governed by στέρεται
+parmenides|157.3|ἔχοντα|P|circumstantial participle with τὰ ἄλλα
+parmenides|157.3|ἄλλα#3|n|predicate of ἐστίν
+parmenides|157.3|ὅλον#1|n|predicate of ᾖ
+parmenides|157.3|ὅλον#2|S|subject of εἶναι
+parmenides|157.3|ἓν#2|n|predicate of εἶναι
+parmenides|157.3|μόρια#4|n|predicate of ἔσται; subject τὰ μόρια
+parmenides|157.3|μόριον#1|n|predicate of εἶναι
+parmenides|157.3|τι|s|subject of εἴη
+parmenides|157.3|μόριον#2|n|predicate of εἴη
+parmenides|157.4|μόριον#1|n|predicate of ἔσται
+parmenides|157.4|ἑνὸς#1|a|genitive with μόριον, like ἑκάστου
+parmenides|157.4|τούτου|d|object of the preposition πλήν
+parmenides|157.4|ἄλλων#2|a|genitive with (μόριον) ἔσται
+parmenides|157.4|μόριον#3|n|predicate of ἔσται
+parmenides|157.4|τι|n|predicate of εἶναι
+parmenides|157.4|οὐδέν|n|predicate of ἐστι
+parmenides|157.4|μόριον#5|n|predicate of εἶναι, parallel to τι
+parmenides|157.4|ὁτιοῦν|n|predicate of εἶναι, parallel to τι
+parmenides|157.4|πάντων#3|a|genitive with μόριον
+parmenides|157.5|ὅλον#1|n|predicate accusative with καλοῦμεν
+parmenides|157.5|τἆλλα#1|s|subject of ἔχει
+parmenides|157.5|ὅλον#2|n|predicate of εἶναι
+parmenides|157.5|τοῦτο|S|subject of μετέχειν
+parmenides|158.1|ἕκαστον#1|s|subject of ἐστι
+parmenides|158.1|μόριόν|n|predicate of ἐστι
+parmenides|158.1|ἕκαστον#2|n|predicate inside τὸ … εἶναι
+parmenides|158.1|ἓν#1|o|object of σημαίνει
+parmenides|158.1|ἕκαστον#3|n|predicate of ἔσται
+parmenides|158.1|ἕν#1|n|predicate of ὄν
+parmenides|158.1|ἑνὸς#2|i|genitive governed by μετέχειν
+parmenides|158.1|τὸ#1|s|τὸ μέν as pronoun, subject of ἔσται
+parmenides|158.1|ἓν#2|a|with ὅλον: 'one whole'
+parmenides|158.1|ὅλον|n|predicate of ἔσται
+parmenides|158.1|τὸ#2|s|τὸ δέ as pronoun, subject
+parmenides|158.1|μόριον|n|predicate of (ἔσται)
+parmenides|158.2|αὐτοῦ#1|i|genitive governed by μετέχοντα
+parmenides|158.2|ἓν#1|n|predicate of εἴη; subject τἆλλα
+parmenides|158.2|ἑνὸς#3|d|genitive of comparison with πλείω
+parmenides|158.2|οὐδὲν|n|predicate of εἴη
+parmenides|158.2|μορίου|i|genitive governed by μετέχοντα
+parmenides|158.2|μεταλαμβάνοντα|S|subject of εἶναι
+parmenides|158.2|ἑνός#3|i|genitive governed by μεταλαμβάνοντα
+parmenides|158.3|πλήθη#2|n|answer repeats predicate πλήθη (ὄντα)
+parmenides|158.3|ὀλίγιστον|o|object of ἀφελεῖν
+parmenides|158.3|ἀφαιρεθὲν|S|subject of εἶναι
+parmenides|158.3|ἐκεῖνο|a|with τὸ ἀφαιρεθέν
+parmenides|158.3|αὐτὴν|a|intensive with τὴν ἑτέραν φύσιν
+parmenides|158.4|μόριον#2|n|predicate of γένηται
+parmenides|158.4|ὅλον#2|s|subject of (ἔχει πέρας)
+parmenides|158.4|ὅλα|a|predicative with τὰ ἄλλα: 'as wholes'
+parmenides|158.4|μόρια#2|d|prepositional phrase κατὰ μόρια
+parmenides|158.5|πεπονθότα#2|n|supplement of εἴη, as at the previous εἴη
+parmenides|158.5|ἐναντία|a|with predicate πάθη
+parmenides|159.1|πάθη#1|o|object of πέπονθεν
+parmenides|159.1|ταὐτὰ|n|predicative accusative with τἆλλα after εὑρήσομεν
+parmenides|159.1|ἕτερα|n|predicative accusative with τἆλλα after εὑρήσομεν
+parmenides|159.1|κινούμενα|n|predicative accusative with τἆλλα after εὑρήσομεν
+parmenides|159.1|ἑστῶτα|n|predicative accusative with τἆλλα after εὑρήσομεν
+parmenides|159.1|πεπονθότα|P|supplementary participle with εὑρήσομεν
+parmenides|159.2|ἓν#1|s|subject of ἔστιν
+parmenides|159.2|ἄλλα#2|S|subject of πεπονθέναι
+parmenides|159.2|ἄλλων#1|d|genitive with χωρίς
+parmenides|159.2|ἑνὸς#3|d|genitive with χωρίς
+parmenides|159.2|ἄλλο#2|n|predicate of (ἐστι)
+parmenides|159.3|ἕν|S|subject of ἔχειν
+parmenides|159.4|ἑνός#1|i|genitive governed by μετέχοι
+parmenides|159.4|ἕκαστον|s|subject of ἦν
+parmenides|159.4|μόριον|n|predicate of ἦν
+parmenides|159.4|ἓν#4|n|predicate of ἐστι
+parmenides|159.4|πολλὰ#2|n|predicate of ἐστι
+parmenides|159.4|ὅλον#2|n|predicate of ἐστι
+parmenides|159.4|μόριά|n|predicate of ἐστι
+parmenides|159.4|δύο|n|predicate of ἐστι
+parmenides|159.4|τρία|n|predicate of ἐστι
+parmenides|159.4|αὐτά|a|intensive with τὰ ἄλλα
+parmenides|159.5|αὐτά|a|intensive with τὰ ἄλλα
+parmenides|159.5|ἐναντία|a|with εἴδη
+parmenides|159.5|ἃ|s|subject of μετέχοι
+parmenides|159.5|ἀμφότερα|n|predicate of (ἐστιν)
+parmenides|160.1|ἀμφότερα|n|predicate of ὄντα
+parmenides|160.1|ἐναντίοιν|i|genitive governed by (μετέχοι)
+parmenides|160.1|αὐτὰ|n|predicate of (ἐστι τὰ ἄλλα)
+parmenides|160.1|ἕτερα|n|predicate of (ἐστι τὰ ἄλλα)
+parmenides|160.1|κινούμενα|n|predicate of (ἐστι τὰ ἄλλα)
+parmenides|160.1|ἑστῶτα|n|predicate of (ἐστι τὰ ἄλλα)
+parmenides|160.1|γιγνόμενα|n|predicate of (ἐστι τὰ ἄλλα)
+parmenides|160.1|ἀπολλύμενα|n|predicate of (ἐστι τὰ ἄλλα)
+parmenides|160.1|μείζω|n|predicate of (ἐστι τὰ ἄλλα)
+parmenides|160.1|ἐλάττω|n|predicate of (ἐστι τὰ ἄλλα)
+parmenides|160.1|ἴσα|n|predicate of (ἐστι τὰ ἄλλα)
+parmenides|160.1|ἄλλα|s|subject of ὑπομένει
+parmenides|160.2|στερομένοις|P|circumstantial participle with αὐτοῖς
+parmenides|160.2|ἓν#1|s|subject of ἔστιν
+parmenides|160.2|πάντα|n|predicate of ἐστι
+parmenides|160.2|τί|S|subject of συμβαίνειν
+parmenides|160.2|σκεπτέον#1|p|impersonal verbal adjective as predicate
+parmenides|160.2|σκεπτέον#2|p|impersonal verbal adjective as predicate
+parmenides|160.2|τῆσδε|i|genitive governed by διαφέρει
+parmenides|160.3|τοὐναντίον#1|n|predicate of ἐστίν; subject is εἰπεῖν
+parmenides|160.3|τοὐναντίον#2|n|predicate, repeated from the question
+parmenides|160.3|μέγεθος|s|subject of ἔστιν
+parmenides|160.3|ἕτερον#1|n|predicative with τὸ μὴ ὄν after λέγει
+parmenides|160.3|ἓν#3|s|subject of ἔστι
+parmenides|160.3|αὐτῷ|i|indirect object of προσθείς
+parmenides|160.4|οὐδὲν|d|adverbial with ἧττον
+parmenides|160.4|λεκτέον|p|impersonal verbal adjective as predicate
+parmenides|160.4|τί#2|S|subject of εἶναι with χρή
+parmenides|160.4|ὅτι#2|s|= ὅ τι, subject of λέγεται
+parmenides|160.4|ἓν#2|s|subject of ἔστιν
+parmenides|160.4|ἕτερα|n|predicate of εἶναι
+parmenides|160.4|ἐκεῖνο|S|subject of λέγεσθαι
+parmenides|160.4|ἕτερον|n|predicate with λέγεσθαι
+parmenides|160.5|ἓν#1|o|object of λέγῃ
+parmenides|160.5|ἕτερον|n|predicate accusative with λέγῃ
+parmenides|160.5|ἐκείνου#2|i|genitive governed by μετέχει
+parmenides|160.5|τούτου|i|genitive governed by μετέχει
+parmenides|160.5|ὂν|a|attributive participle with ἕν
+parmenides|160.5|ἕν|s|subject of μετέχει
+parmenides|160.5|ἑνὶ|i|dative with οἷόν τε
+parmenides|160.5|πολλῶν|i|genitive governed by μετέχειν
+parmenides|160.5|οὐδὲν|s|subject of κωλύει
+parmenides|161.1|ἐκεῖνο#1|a|demonstrative with τὸ ἕν
+parmenides|161.1|του|d|with περί
+parmenides|161.1|ἐκεῖνο#3|a|demonstrative with τὸ ἕν
+parmenides|161.1|ἐκείνου|i|genitive governed by μετεῖναι
+parmenides|161.1|πολλῶν|i|genitive governed by μετεῖναι
+parmenides|161.1|ἄλλα#2|s|subject of εἴη
+parmenides|161.2|ὁμοιότητα|S|subject of εἶναι
+parmenides|161.2|ἑνί|i|dative of possession with ἔστι
+parmenides|161.3|ἀμφότερα|a|with ταῦτα
+parmenides|161.3|ἕν#1|s|subject of ἔστιν
+parmenides|161.4|ἑνί|i|dative of possession with ἔστιν
+parmenides|161.4|τοῦτο|o|object of (ἔχω εἰπεῖν)
+parmenides|161.4|αὐτῷ#2|i|dative of possession with ἔστι
+parmenides|161.4|οὖσα|P|circumstantial participle with ἰσότης
+parmenides|161.5|ἑνὶ|i|dative with μετείη
+parmenides|161.5|ἀληθῆ#2|o|object of (λέγομεν)
+parmenides|161.5|ὄντα|n|predicative participle with αὐτά
+parmenides|161.5|αὐτὰ|o|object of λέγομεν
+parmenides|162.1|ὄν#4|n|predicate of τὸ εἶναι
+parmenides|162.1|ὂν#1|S|subject of ἔχειν
+parmenides|162.1|ὂν#5|s|distributive subject with μετέχοντα
+parmenides|162.1|οὐσίας#1|i|genitive governed by μετέχοντα
+parmenides|162.1|οὐσίας#2|i|genitive governed by μετέχοντα
+parmenides|162.2|οὐσίας#1|i|genitive governed by (μετέχον)
+parmenides|162.2|οὐσίας#2|i|genitive governed by (μετέχον)
+parmenides|162.2|ὄντι#1|i|dative with μέτεστι
+parmenides|162.2|ὄντι#2|i|dative with μέτεστι
+parmenides|162.2|ἔχον|S|subject of ἔχειν
+parmenides|162.3|κίνησις#2|n|predicate, answer repeating κίνησις
+parmenides|162.3|ἓν#1|s|subject of ἐφάνη
+parmenides|162.3|ὄν|n|predicative participle with ἐφάνη
+parmenides|162.3|ὂν#1|n|predicative participle with ἐφάνη
+parmenides|162.3|κινούμενον|n|predicative participle with πέφανται
+parmenides|162.3|ὂν#2|a|attributive participle with ἕν
+parmenides|162.3|ἓν#2|s|subject of πέφανται
+parmenides|162.3|ὄντων|a|partitive genitive with μηδαμοῦ
+parmenides|162.4|ὂν#2|S|subject of εἶναι
+parmenides|162.4|ἕν|s|subject of δύναιτο
+parmenides|162.4|ἑαυτοῦ#1|i|genitive governed by ἀλλοιοῦται, as at ἠλλοιοῦτο
+parmenides|162.4|ὂν#4|s|in apposition to the subject τὸ ἕν
+parmenides|162.4|ὄν|s|in apposition to the subject τὸ ἕν
+parmenides|162.4|τινός|d|with περί
+parmenides|162.5|ἀκίνητον|S|subject of ἄγειν
+parmenides|162.5|ἡσυχάζον|S|subject of ἑστάναι
+parmenides|163.1|κινούμενον#1|P|circumstantial participle with τὸ ἕν
+parmenides|163.1|ὂν#1|a|attributive participle with ἕν
+parmenides|163.1|ἕν|s|subject of κινεῖται
+parmenides|163.1|ἓν#2|s|subject of ἀλλοιοῦται
+parmenides|163.1|ἀλλοιούμενον|S|subject of γίγνεσθαι
+parmenides|163.1|ἕτερον|n|predicate of γίγνεσθαι
+parmenides|163.2|ἀλλοιούμενον#1|S|subject of γίγνεσθαι
+parmenides|163.2|ἓν#1|s|subject of γίγνεται
+parmenides|163.2|ἀλλοιούμενον#2|P|circumstantial participle with τὸ ἕν
+parmenides|163.2|ἀλλοιούμενον#3|P|circumstantial participle with τὸ ἕν
+parmenides|163.2|ὂν#2|P|participle with τὸ ἕν
+parmenides|163.2|ἀρχὴν|d|prepositional phrase ἐπὶ τὴν ἀρχήν
+parmenides|163.2|ταὐτὰ|n|predicate of φανεῖται
+parmenides|163.2|ἕτερα|n|predicate of φανεῖται
+parmenides|163.3|τί|S|subject of συμβαίνειν
+parmenides|163.3|τι#1|o|object of σημαίνει
+parmenides|163.3|οὐδὲν|o|object of (σημαίνει)
+parmenides|163.3|πὼς#2|d|enclitic adverb πώς
+parmenides|163.3|λεγόμενον|P|circumstantial participle with τὸ μὴ ἔστι
+parmenides|163.4|τι|n|predicate of ἦν; subjects are the infinitives
+parmenides|163.4|οὐδὲν|n|predicate of (ἦν)
+parmenides|163.4|ἑκτέον|p|impersonal verbal adjective as predicate
+parmenides|163.4|ἀπαλλακτέον|p|impersonal verbal adjective as predicate
+parmenides|163.4|μεταληπτέον|p|impersonal verbal adjective as predicate
+parmenides|163.4|ὂν|a|attributive participle with ἕν
+parmenides|163.4|ἓν|s|subject of ἀπόλλυται
+parmenides|163.5|τοῦτο|o|object of πάσχον
+parmenides|163.5|ὄν|S|subject of ἑστάναι
+parmenides|163.5|ἑστὸς|S|subject of εἶναι
+parmenides|163.5|αὐτῷ#2|d|repeats ἐν τῷ αὐτῷ
+parmenides|163.5|ὂν|S|subject of ἑστάναι
+parmenides|164.1|αὑτὸ|d|prepositional phrase πρὸς αὑτό
+parmenides|164.1|τἆλλα#1|d|prepositional phrase πρὸς τἆλλα
+parmenides|164.1|αὐτῷ#3|i|dative of possession with εἴη
+parmenides|164.1|αὐτῷ#4|i|dative of possession with εἶναι
+parmenides|164.1|τοῦτο|s|subject of ἔσται
+parmenides|164.1|ἄλλου|a|genitive like τούτου
+parmenides|164.1|ἄλλῳ|i|dative like τὸ ἐκείνῳ
+parmenides|164.2|ἐπιστήμη|s|subject of ἔσται
+parmenides|164.2|δόξα|s|subject of ἔσται
+parmenides|164.2|αἴσθησις|s|subject of ἔσται
+parmenides|164.2|λόγος#1|s|subject of ἔσται
+parmenides|164.2|ὄνομα|s|subject of ἔσται
+parmenides|164.2|ὁτιοῦν|s|subject of ἔσται
+parmenides|164.2|ὂν#1|d|prepositional phrase περὶ τὸ μὴ ὄν
+parmenides|164.2|ἓν#1|s|subject of ἔχει
+parmenides|164.2|τἆλλα|S|subject of πεπονθέναι
+parmenides|164.2|ἄλλα#1|n|predicate of εἶναι; subject αὐτά
+parmenides|164.2|ἄλλα#2|n|predicate of ἐστίν
+parmenides|164.3|ἕτερον#2|n|predicate of εἶναι; subject τὸ ἕτερον
+parmenides|164.3|ἄλλο#2|n|predicate of εἶναι; subject τὸ ἄλλο
+parmenides|164.3|οὗ|a|genitive with ἄλλα
+parmenides|164.3|ἄλλα#2|n|predicate of ἔσται
+parmenides|164.3|τί|n|interrogative predicate of εἴη
+parmenides|164.3|ἄλλα#3|n|predicate of ἔσται
+parmenides|164.3|ἀλλήλων#1|a|genitive with (ἄλλα)
+parmenides|164.3|μηδενὸς|a|genitive with ἄλλοις
+parmenides|164.3|ἄλλα#4|n|predicate of ἐστί
+parmenides|164.3|ἕκαστος|a|with ὁ ὄγκος
+parmenides|164.4|ὄναρ|d|comparison ὥσπερ ὄναρ
+parmenides|164.4|κερματιζόμενα|d|prepositional phrase πρὸς τὰ κερματιζόμενα
+parmenides|164.4|ἄλλα#1|n|predicate of εἴη
+parmenides|164.4|ἑνὸς#2|S|subject of the genitive absolute ὄντος
+parmenides|164.4|ἄλλα#2|n|predicate of ἐστίν
+parmenides|164.4|ἕκαστος|s|distributive subject with φαινόμενος
+parmenides|164.5|ἓν#1|n|predicate; subject ἕκαστον
+parmenides|164.5|ἕκαστον#1|s|subject of (δόξει εἶναι)
+parmenides|164.5|σμικρότατόν|s|subject of δόξει
+parmenides|165.1|αὐτός|a|intensive with (ὄγκος), subject of ἔχων
+parmenides|165.1|τι#2|n|predicate of ὄν
+parmenides|165.2|ὄν|S|subject of θρύπτεσθαι
+parmenides|165.3|νοοῦντι|P|circumstantial participle, parallel to ὁρῶντι
+parmenides|165.3|ἄπειρον|n|predicate with φανῆναι
+parmenides|165.3|ἑνὸς|i|genitive governed by στέρεται
+parmenides|165.3|πέρας|o|object of ἔχοντα
+parmenides|165.3|ἓν#5|n|predicate of φαινόμενα
+parmenides|165.3|πάντα|S|subject of φαίνεσθαι
+parmenides|165.4|ἕτερα|n|predicate of (φαίνεσθαι)
+parmenides|165.4|αὐτοὺς|n|predicate of (φαίνεσθαι), subject τοὺς ὄγκους
+parmenides|165.4|ἑτέρους|n|predicate of (φαίνεσθαι), subject τοὺς ὄγκους
+parmenides|165.4|ἁπτομένους|n|predicate of (φαίνεσθαι), subject τοὺς ὄγκους
+parmenides|165.4|κινουμένους|n|predicate of (φαίνεσθαι), subject τοὺς ὄγκους
+parmenides|165.4|ἑστῶτας|n|predicate of (φαίνεσθαι), subject τοὺς ὄγκους
+parmenides|165.4|γιγνομένους|n|predicate of (φαίνεσθαι), subject τοὺς ὄγκους
+parmenides|165.4|ἀπολλυμένους|n|predicate of (φαίνεσθαι), subject τοὺς ὄγκους
+parmenides|165.4|μηδέτερα|n|predicate of (φαίνεσθαι), subject τοὺς ὄγκους
+parmenides|165.4|τοιαῦτα|n|predicate of (φαίνεσθαι), closing the list
+parmenides|165.4|ἑνὸς|S|subject of the genitive absolute ὄντος
+parmenides|165.5|πολλὰ#1|s|subject of existential ἔστιν
+parmenides|165.5|ἀρχὴν|d|prepositional phrase ἐπὶ τὴν ἀρχήν
+parmenides|165.5|ἓν#2|n|predicate of ἔσται; subject τἆλλα
+parmenides|165.5|πολλά|n|predicate of (ἔσται)
+parmenides|165.5|οὐδέν|n|predicate of ἐστιν; subject ἅπαντα
+parmenides|165.5|πολλὰ#3|n|predicate of ἐστι; subject τἆλλα
+parmenides|165.5|ἕν#3|n|predicate of ἐστι; subject τἆλλα
+parmenides|166.1|ἓν#1|n|predicate with φαίνεται
+parmenides|166.1|πολλά|n|predicate with φαίνεται
+parmenides|166.1|οὐδενὶ|i|dative with κοινωνίαν ἔχει
+parmenides|166.1|ἄλλων#1|a|partitive genitive with τῳ
+parmenides|166.1|οὖσιν|i|dative of possession with ἐστί
+parmenides|166.2|ἓν#3|n|predicate with ἔστιν and δοξάζεται
+parmenides|166.2|πολλά#2|n|predicate with ἔστιν and δοξάζεται
+parmenides|166.2|αὐτά#1|n|predicate of (ἐστι τἆλλα)
+parmenides|166.2|ἕτερα|n|predicate of (ἐστι τἆλλα)
+parmenides|166.2|ἁπτόμενα|n|predicate of (ἐστι τἆλλα)
+parmenides|166.2|χωρίς|n|predicate of (ἐστι τἆλλα)
+parmenides|166.2|ἄλλα|n|predicate, resumed by τούτων τι
+parmenides|166.2|ὅσα|o|object of διήλθομεν
+parmenides|166.2|τι|n|predicate of ἔστιν; subject τἆλλα
+parmenides|166.2|ἓν#4|s|subject of ἔστιν
+parmenides|166.3|ἓν#2|s|subject of ἔστιν
+parmenides|166.3|πάντα|n|predicate of ἐστί, cf. 160b πάντα τέ ἐστι τὸ ἕν
+# Parmenides: same construction, same member — found by comparing all tokens after the second reading of the corrections, Claude (AI), 2026-12-22
+parmenides|126.1|Κλαζομενῶν|d|prepositional phrase: adverbial, as elsewhere
+parmenides|126.3|αὐτόν|d|prepositional phrase: adverbial, as elsewhere
+parmenides|127.1|Παναθήναια|d|prepositional phrase: adverbial, as elsewhere
+parmenides|128.5|φῶς|d|prepositional phrase: adverbial, as elsewhere
+parmenides|130.1|ἀλλήλους|d|prepositional phrase: adverbial, as elsewhere
+parmenides|135.4|λόγους|d|prepositional phrase: adverbial, as elsewhere
+parmenides|135.4|τοῦτό|d|prepositional phrase: adverbial, as elsewhere
+parmenides|137.1|ἔρωτα|d|prepositional phrase: adverbial, as elsewhere
+parmenides|138.2|ὅλον|n|predicative ὅλον, as 131b
+parmenides|140.1|ἄλλῳ#1|d|dative with ταὐτόν
+parmenides|140.1|ἑαυτοῦ|a|genitive with ἕτερον, as elsewhere
+parmenides|141.1|αὑτῷ|d|dative with τὴν αὐτήν
+parmenides|141.1|ἄλλῳ|d|dative with τὴν αὐτήν
+parmenides|141.2|ἑαυτοῦ#1|d|genitive of comparison, as elsewhere
+parmenides|148.4|ἑαυτῷ#2|d|dative with ταὐτόν
+parmenides|150.1|ἑνὶ#2|d|dative with ἐξ ἴσου
+parmenides|150.5|ἑαυτῷ#4|d|prepositional phrase: adverbial, as elsewhere
+parmenides|151.1|ἑαυτοῦ#2|d|genitive of comparison, as elsewhere
+parmenides|151.1|μείζονι|d|prepositional phrase: adverbial, as elsewhere
+parmenides|151.1|τῳ#2|d|prepositional phrase: adverbial, as elsewhere
+parmenides|151.4|αὑτοῦ|d|genitive of comparison, as elsewhere
+parmenides|151.5|ἑαυτοῦ#1|d|genitive of comparison, as elsewhere
+parmenides|154.1|ἐκείνου|d|genitive of comparison, as elsewhere
+parmenides|154.1|ἄλλων#2|d|genitive of comparison, as elsewhere
+parmenides|155.3|ἀλλήλων|d|genitive of comparison, as elsewhere
+parmenides|156.4|χρόνῳ|d|prepositional phrase: adverbial, as elsewhere
+parmenides|156.5|χρόνῳ#1|d|prepositional phrase: adverbial, as elsewhere
+parmenides|157.4|οἷς|d|prepositional phrase: adverbial, as elsewhere
+parmenides|158.5|ἀλλήλοις#1|d|dative with ὅμοια / ἀνόμοια
+parmenides|159.3|ταὐτῷ|d|prepositional phrase: adverbial, as elsewhere
+parmenides|161.2|ἑνός#2|d|prepositional phrase: adverbial, as elsewhere
+parmenides|161.2|ἄλλου|d|prepositional phrase: adverbial, as elsewhere
+parmenides|161.2|ἑνός#3|d|περὶ … ἑνός
+parmenides|162.4|τῳ|d|prepositional phrase: adverbial, as elsewhere
+parmenides|164.5|αὐτοῖς#1|d|prepositional phrase: adverbial, as elsewhere
+parmenides|165.5|πολλοῖς|d|prepositional phrase: adverbial, as elsewhere
+parmenides|166.1|ἄλλοις|d|prepositional phrase: adverbial, as elsewhere

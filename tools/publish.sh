@@ -14,6 +14,8 @@ sed -i -E "s/(css\/style\.css\?v=)[^\"]*/\1s$(date +%s)/" index.html
 git add -A && git commit -qm "$1" || { echo "Not published: nothing to commit."; exit 1; }
 for try in 1 2 3; do
   git pull -q --rebase=merges "$remote" "$branch" || { echo "Not published: could not rebase on $remote/$branch (the commit stays local)."; exit 1; }
+  # nothing in the texts already published changed unless tools/stages/changes.tsv says so (FETCH_HEAD = the published state)
+  git fetch -q "$remote" "$branch" && python3 tools/semdiff.py FETCH_HEAD --strict | tail -45 && [ "${PIPESTATUS[0]}" = 0 ] || { echo "Not published: a published text changed in a way nobody declared (tools/semdiff.py). The commit stays local."; exit 1; }
   tools/check.sh || { echo "Not published: fix the failures above first (the commit stays local, nothing was pushed)."; exit 1; }
   python3 tools/stages.py gate || { echo "Not published: see .claude/skills/anagnosis-publication/SKILL.md (tools/stages.py status). The commit stays local, nothing was pushed."; exit 1; }
   if [ -n "$(git status --porcelain)" ]; then echo "Not published: files changed while the checks ran (what was checked is not what is committed):"; git status --short | head; exit 1; fi

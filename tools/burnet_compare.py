@@ -14,6 +14,7 @@ def nfd(s): return U.normalize('NFD', s)
 def norm(w, accents=True):
     w = U.normalize('NFC', w).replace('᾽', '’').replace('ʼ', '’').replace("'", '’')
     w = re.sub(r'[^\w’]', '', w).lower().rstrip('’')
+    if len(w) == 2 and w[1] == 'ι' and w[0] in 'ἧὧἇἥὥ': w = U.normalize('NFC', nfd(w[0]) + 'ͅ')   # Ἧι = ᾗ
     d = nfd(w).replace('̀', '́')
     if not accents: d = ''.join(c for c in d if not U.combining(c))
     return U.normalize('NFC', d)
@@ -22,7 +23,8 @@ def burnet(xml):
     s = open(xml, encoding='utf8').read()
     s = s[s.find('<body'):]
     s = re.sub(r'<(note|bibl)\b.*?</\1>', ' ', s, flags=re.S)
-    s = re.sub(r'<del\b.*?</del>', ' ', s, flags=re.S)   # words Burnet brackets as spurious: GLAUx leaves them out
+    # words Burnet brackets as spurious (<del>): kept and marked; the site must show them in [ ] (EDITORIAL.md)
+    s = re.sub(r'<del\b[^>]*>(.*?)</del>', lambda m: ' ' + re.sub(r'(\S+)', '\x03\\1', re.sub(r'<[^>]+>', ' ', m.group(1))) + ' ', s, flags=re.S)
     s = re.sub(r'<milestone(?=[^>]*unit="section")[^>]*\bn="(\d+[a-e])"[^>]*/>', lambda m: ' \x01S' + m.group(1) + '\x01 ', s)
     s = re.sub(r'<label[^>]*>([^<]*)</label>', lambda m: ' \x01L' + m.group(1).strip() + '\x01 ', s)
     t = html.unescape(re.sub(r'<[^>]+>', ' ', s))
@@ -31,15 +33,24 @@ def burnet(xml):
         if piece.startswith('\x01S'): sec = piece[2:-1]; continue
         if piece.startswith('\x01L'): spk = piece[2:-1]; toks.append(('\x02', sec, spk)); continue
         for w in re.split(r'[\s—–]+', piece):
-            if norm(w): toks.append((w, sec, None))
+            if norm(w): toks.append((w.replace('\x03', ''), sec, 'del' if '\x03' in w else None))
     return toks
 
+PART = {}      # token number → True: a later part of a printed word; False: starts one; missing: not known
 def site(text):
     d = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', text + '.json'), encoding='utf8'))
     out = []
     for pg in d['pages']:
         for sc in pg[1]:
             k = f"{pg[0]}{'abcde'[sc[0] - 1]}"
+            # is the token the first / a later part of one printed word (οὔτε = οὔ + τε), or a word of its own (εἴ τε, Prm. 135a)?
+            i, e = sc[2][0] - 1, sc[2][1]; F = lambda x: norm(re.sub(r'^[^\w]+|[^\w’]+$', '', x), False)
+            for w in sc[1].split():
+                if not F(w): continue
+                got = ''; j = i
+                while j < e and got != F(w) and len(got) < len(F(w)) + 1: got += F(d['W'][j][0]); j += 1
+                if got != F(w): break
+                PART.update({x + 1: x > i for x in range(i, j)}); i = j
             for i in range(sc[2][0] - 1, sc[2][1]): out.append((d['W'][i][0], k, i + 1))
     return out
 
@@ -52,7 +63,7 @@ def main():
     for i, (w, k, n) in enumerate(S):
         pw, cw = (norm(J[-1][0], False) if J else ''), norm(w, False)
         pa = U.normalize('NFC', J[-1][0]) if J else ''
-        if J and J[-1][3] == 1 and ((cw in ('τε', 'τ', 'θ') and pa in ('οὐ', 'οὔ', 'οὐκ', 'μή', 'μη', 'εἴ', 'εἰ', 'ἐάν', 'ἐὰν')) or (cw in ('δε', 'δ') and pa in ('οὐ', 'μή', 'μη'))):
+        if J and J[-1][3] == 1 and PART.get(n, True) and ((cw in ('τε', 'τ', 'θ') and pa in ('οὐ', 'οὔ', 'οὐκ', 'μή', 'μη', 'εἴ', 'εἰ', 'ἐάν', 'ἐὰν')) or (cw in ('δε', 'δ') and pa in ('οὐ', 'μή', 'μη'))):
             J[-1] = (J[-1][0] + w, J[-1][1], J[-1][2], 2); continue
         J.append((w, k, n, 1))
     S = [(w, k, n) for w, k, n, _ in J]
@@ -70,6 +81,8 @@ def main():
                 else: kind = 'spelling'
                 rows.append((kind, S[i1 + k][1], S[i1 + k][0], bw[j1 + k][0], S[i1 + k][2]))
             continue
+        if op == 'insert' and all(x[2] == 'del' for x in bw[j1:j2]):
+            rows.append(('bracketed word missing', S[i1][1] if i1 < len(S) else S[-1][1], '', ' '.join(w for w, _, _ in bw[j1:j2]), S[i1][2] if i1 < len(S) else '')); continue
         rows.append(({'delete': 'extra on site', 'insert': 'missing on site', 'replace': 'different words'}[op],
                       S[i1][1] if i1 < len(S) else S[-1][1], ' '.join(w for w, _, _ in S[i1:i2]),
                       ' '.join(w for w, _, _ in bw[j1:j2]), S[i1][2] if i1 < len(S) else ''))

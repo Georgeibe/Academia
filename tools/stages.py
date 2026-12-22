@@ -203,7 +203,12 @@ def chk_paradigms(work):
             n += 1
             if not g or g[0] not in CODES: err.append(f'government of {l}: unknown code {g[:1]}')
     return err[:40], n
-BUILTIN = {'sections': chk_sections, 'glosses': chk_glosses, 'provenance': chk_prov, 'syntax': chk_syntax, 'paradigms': chk_paradigms}
+def chk_text_base(work):
+    """a Plato dialogue: the declared origin of its Greek is true (tools/base_check.py, tools/stages/text_base.tsv)"""
+    if works().get(work, {}).get('profile') != 'plato': return [], 0
+    from base_check import origin
+    return origin(work, ROOT), 1
+BUILTIN = {'text_base': chk_text_base, 'sections': chk_sections, 'glosses': chk_glosses, 'provenance': chk_prov, 'syntax': chk_syntax, 'paradigms': chk_paradigms}
 
 # ---------- external sources ----------
 def sources(): p = os.path.join(SD, 'sources.json'); return json.load(open(p, encoding='utf8')) if os.path.exists(p) else {}
@@ -529,8 +534,23 @@ def cmd_exec(a):
     return 0 if r['status'] in ('PASS', 'IN_PROGRESS') else 1
 def cmd_decide(a):
     items = read_items(a.work, a.stage); dp = evp(a.work, a.stage, 'decisions'); cur = rows(dp, '\t')
+    if getattr(a, 'file', None):          # many decisions, each with its own reason: ID, verdict, reference, note per line; all or nothing, same rules as one by one
+        by = {i['id']: i for i in items}; new = [r + [''] * (4 - len(r)) for r in rows(a.file, '\t')]; err = []
+        valid = {r[0] for r in cur if len(r) >= 5 and r[0] in by and by[r[0]]['fp'] == r[4]}; seen = set()
+        for i, v, ref, note in (r[:4] for r in new):
+            if i not in by: err.append(f'no such item {i}')
+            elif i in seen: err.append(f'twice in the file: {i}')
+            elif i in valid and not a.replace: err.append(f'already decided: {i}')
+            elif v not in ('fixed', 'accepted', 'unresolved'): err.append(f'{i}: verdict {v!r}')
+            elif v == 'fixed' and not ref_ok(ref): err.append(f'{i}: reference {ref!r}')
+            elif not note.strip(): err.append(f'{i}: no reason')
+            seen.add(i)
+        if err: sys.exit(f'refused, nothing written ({len(err)}): ' + '; '.join(err[:5]))
+        cur = [r for r in cur if r[0] not in seen] + [[i, v, ref, note, by[i]['fp']] for i, v, ref, note in (r[:4] for r in new)]
+        open(dp, 'w', encoding='utf8').write('#id\tverdict\treference (FILE:KEY)\tnote\tfp of the passage when decided\n' + ''.join('\t'.join(r) + '\n' for r in cur)); print(f'{len(seen)} decided'); return 0
     hit = [i for i in items if (a.id and i['id'] == a.id) or (a.match and fnmatch.fnmatch(i['id'], a.match))]
     if not hit: sys.exit('no such item')
+    if not a.verdict: sys.exit('refused: --verdict is needed')
     if a.verdict == 'fixed' and not ref_ok(a.ref): sys.exit(f'refused: --ref must be FILE:KEY naming an existing line (file inside the repository, KEY = the start of the line); got {a.ref!r}')
     if a.verdict == 'accepted' and not a.note.strip(): sys.exit('refused: accepted needs --note with the reason')
     valid = {r[0] for r in cur if len(r) >= 5 and any(i['id'] == r[0] and i['fp'] == r[4] for i in items)}
@@ -589,7 +609,7 @@ if __name__ == '__main__':
         p = sub.add_parser(n); p.add_argument('work'); p.add_argument('stage', nargs='?' if n == 'pin' else None)
         if n == 'exec': p.add_argument('--full', action='store_true')
         if n == 'decide':
-            p.add_argument('--id'); p.add_argument('--match'); p.add_argument('--verdict', required=True, choices=['fixed', 'accepted', 'unresolved'])
+            p.add_argument('--id'); p.add_argument('--match'); p.add_argument('--file', help='TSV: id, verdict, reference, note'); p.add_argument('--verdict', default='', choices=['', 'fixed', 'accepted', 'unresolved'])
             p.add_argument('--ref', default=''); p.add_argument('--note', default=''); p.add_argument('--replace', action='store_true')
         if n == 'record': p.add_argument('--type', choices=['ai', 'human'], default='ai')
         if n == 'na': p.add_argument('--reason', required=True)

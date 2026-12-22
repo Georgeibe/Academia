@@ -2,15 +2,16 @@
  "stages": {
   "A01": {
    "algo": {
-    "stage definition": "339b0bb6f060",
+    "stage definition": "d4e0b2cf34dc",
     "stages.py:align_glaux": "8870b89dcecd",
+    "stages.py:text_base": "f81d180576ee",
     "tools/build.py": "358c801b623a",
     "tools/export_site.py": "0e39f8cc5003"
    },
    "checked": {
     "align": 4243
    },
-   "commit": "8885855",
+   "commit": "d5e562d",
    "counts": {
     "accepted": 9,
     "fixed": 0,
@@ -18,9 +19,9 @@
     "unresolved": 0
    },
    "data": {
-    "crito.json": "6e828875beb0"
+    "crito.json": "58da6ac7fc2f"
    },
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "decisions_sha": "63cac5b80d1a",
    "evidence": "tools/stages/evidence/crito/A01.decisions.tsv",
    "items_sha": "3cf87ff00fa8",
@@ -44,7 +45,7 @@
        "sha": "2a390bec4109"
       }
      },
-     "run_id": "b3d8e500caf9",
+     "run_id": "a412101a791f",
      "sources": {
       "glaux_dir": {
        "sha": "a67538761221"
@@ -52,8 +53,8 @@
      }
     }
    ],
-   "receipt_sha": "0e2e9330f47b",
-   "reports_confirmed": "2026-12-21T12:00:12",
+   "receipt_sha": "64d129b44779",
+   "reports_confirmed": "2026-12-22T12:02:22",
    "rules": {},
    "snapshot": {
     "greek": {
@@ -128,27 +129,27 @@
     "stage definition": "31cfcfef12aa",
     "stages.py:burnet_tsv": "960175a7532f",
     "stages.py:mtp_diffs": "85b7c2d84430",
-    "tools/burnet_compare.py": "66e079b358f4",
-    "tools/eval/mtp_corpus_compare.py": "87591ed2fad7"
+    "tools/burnet_compare.py": "39561882a17b",
+    "tools/eval/mtp_corpus_compare.py": "c465c1c543ec"
    },
    "checked": {
     "burnet": 4175,
     "mtp": 59
    },
-   "commit": "8885855",
+   "commit": "38ff62c",
    "counts": {
-    "accepted": 12,
+    "accepted": 2,
     "fixed": 0,
-    "found": 12,
+    "found": 2,
     "unresolved": 0
    },
    "data": {
-    "crito.json": "6e828875beb0"
+    "crito.json": "58da6ac7fc2f"
    },
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "decisions_sha": "e52ed2317365",
    "evidence": "tools/stages/evidence/crito/A02.decisions.tsv",
-   "items_sha": "de177331371d",
+   "items_sha": "79242d01d28f",
    "mode": "full",
    "producers": [
     {
@@ -159,17 +160,17 @@
      "error": "",
      "exit": 0,
      "expected": 59,
-     "found": 6,
+     "found": 1,
      "name": "mtp",
      "program": "tools/eval/mtp_corpus_compare.py",
-     "program_sha": "87591ed2fad7",
+     "program_sha": "c465c1c543ec",
      "reports": {
       "crito": {
        "path": "/tmp/anagnosis_stages/4babddc8e098/crito/A02/crito/mtp/diffs.tsv",
-       "sha": "e59955f7437f"
+       "sha": "7f0e5d36259a"
       }
      },
-     "run_id": "a0e176b4428b",
+     "run_id": "570302925d7f",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -184,17 +185,17 @@
      "error": "",
      "exit": 0,
      "expected": 4175,
-     "found": 6,
+     "found": 1,
      "name": "burnet",
      "program": "tools/burnet_compare.py",
-     "program_sha": "66e079b358f4",
+     "program_sha": "39561882a17b",
      "reports": {
       "crito": {
        "path": "/tmp/anagnosis_stages/4babddc8e098/crito/A02/crito/burnet.tsv",
-       "sha": "8d1d2f25f9f9"
+       "sha": "48218e6dbcc2"
       }
      },
-     "run_id": "a0e176b4428b",
+     "run_id": "570302925d7f",
      "sources": {
       "perseus_grc": {
        "sha": "8083e9b4dadf"
@@ -202,8 +203,8 @@
      }
     }
    ],
-   "receipt_sha": "7cc24d64ea77",
-   "reports_confirmed": "2026-12-21T12:00:12",
+   "receipt_sha": "ee8ee97cdc13",
+   "reports_confirmed": "2026-12-22T11:09:28",
    "rules": {
     "tools/text_corrections.tsv": "e47e8387f5de"
    },
@@ -279,12 +280,12 @@
    "algo": {
     "stage definition": "ad98fd296603",
     "stages.py:critical_signs": "35ea97ef3136",
-    "tools/eval/mtp_critical_signs.py": "2b9dc454041a"
+    "tools/eval/mtp_critical_signs.py": "27e5dcae908d"
    },
    "checked": {
     "signs": 59
    },
-   "commit": "8885855",
+   "commit": "38ff62c",
    "counts": {
     "accepted": 5,
     "fixed": 0,
@@ -292,9 +293,9 @@
     "unresolved": 0
    },
    "data": {
-    "crito.json": "6e828875beb0"
+    "crito.json": "58da6ac7fc2f"
    },
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "decisions_sha": "9a1ab77153c6",
    "evidence": "tools/stages/evidence/crito/A03.decisions.tsv",
    "items_sha": "8b13c524ef48",
@@ -311,14 +312,14 @@
      "found": 5,
      "name": "signs",
      "program": "tools/eval/mtp_critical_signs.py",
-     "program_sha": "2b9dc454041a",
+     "program_sha": "27e5dcae908d",
      "reports": {
       "crito": {
        "path": "/tmp/anagnosis_stages/4babddc8e098/crito/A03/crito/signs.log",
-       "sha": "a0c92c2d4b0f"
+       "sha": "d773e6d5c023"
       }
      },
-     "run_id": "3d7ac6d211d3",
+     "run_id": "b4dfbcd48432",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -326,8 +327,8 @@
      }
     }
    ],
-   "receipt_sha": "c698a5fe19f9",
-   "reports_confirmed": "2026-12-21T12:00:13",
+   "receipt_sha": "4dad3e588545",
+   "reports_confirmed": "2026-12-22T11:09:28",
    "rules": {
     "tools/critical_signs.tsv": "bccde3f4133f"
    },
@@ -897,23 +898,23 @@
    "algo": {
     "stage definition": "6e23c66e6b32",
     "tools/test_corpus.py": "53924a75da2e",
-    "tools/test_decisions.py": "3932844dbc10"
+    "tools/test_decisions.py": "661c9e06b279"
    },
    "checked": {
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "8885855",
+   "commit": "38ff62c",
    "data": {
-    "crito.json": "6e828875beb0"
+    "crito.json": "58da6ac7fc2f"
    },
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "evidence": "tools/stages/evidence/crito/A07.log",
    "exits": {
     "python3 tools/test_corpus.py": 0,
     "python3 tools/test_decisions.py": 0
    },
-   "log_sha": "32dd45946265",
+   "log_sha": "770a008877e9",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "c119c81e3017"
    },
@@ -1736,24 +1737,24 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "0356a095232f",
+    "tools/provenance.py": "b70451d10cdd",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 4243,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "8885855",
+   "commit": "38ff62c",
    "data": {
-    "crito.json": "6e828875beb0"
+    "crito.json": "58da6ac7fc2f"
    },
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "evidence": "tools/stages/evidence/crito/A09.log",
    "exits": {
     "provenance": 0,
     "python3 tools/test_provenance.py": 0
    },
-   "log_sha": "da953865e381",
+   "log_sha": "865a60db8d7f",
    "rules": {
     "tools/review_log.tsv": "30465cb9fc59"
    },
@@ -1890,31 +1891,31 @@
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
     "tools/alt_forms.py": "5d884c5d53ff",
-    "tools/constructions.py": "16897e0d092d",
+    "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "66029503ea20",
     "tools/hortative.py": "83523fadb4a0",
     "tools/idioms.py": "c6bbbc76ecf8",
     "tools/prep_cases.py": "0d4f3e2bd1e3",
-    "tools/roles.py": "6bb422c2804f",
+    "tools/roles.py": "0cbfe81e6fa5",
     "tools/test_data.py": "ac752a85c5c3"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 4935
+    "syntax": 4936
    },
-   "commit": "8885855",
+   "commit": "38ff62c",
    "data": {
-    "crito.json": "6e828875beb0"
+    "crito.json": "58da6ac7fc2f"
    },
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "evidence": "tools/stages/evidence/crito/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
-   "log_sha": "c1f359d77b14",
+   "log_sha": "fe12b0939694",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -2222,6 +2223,7 @@
      "οῦσιν": "bb30a8f043b1",
      "πάντα": "02514c1abee4",
      "πάντων": "842707c14800",
+     "πάσχοντα": "8aebdd2ec503",
      "πάσχῃ": "1487515f9a12",
      "παίδων": "4d2a08e091e0",
      "παιδιά": "3a78755e8b36",
@@ -2242,7 +2244,7 @@
      "πειρῶ": "a483cee712ce",
      "πεισόμεθα": "9bed5170f1ea",
      "πλέον": "6d59838d6efd",
-     "πλείονος": "9d2e0ca5b100",
+     "πλείονος": "ad04dbceb33d",
      "πλείστου": "1cdde276f95d",
      "πλείω": "7f6621a0d2ff",
      "πλημμελές": "20fca7a2ab20",

@@ -5,12 +5,12 @@
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
     "tools/alt_forms.py": "5d884c5d53ff",
-    "tools/constructions.py": "16897e0d092d",
+    "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "66029503ea20",
     "tools/hortative.py": "83523fadb4a0",
     "tools/idioms.py": "c6bbbc76ecf8",
     "tools/prep_cases.py": "0d4f3e2bd1e3",
-    "tools/roles.py": "6bb422c2804f",
+    "tools/roles.py": "0cbfe81e6fa5",
     "tools/test_data.py": "ac752a85c5c3"
    },
    "checked": {
@@ -18,18 +18,18 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 4504
    },
-   "commit": "19ee3c7",
+   "commit": "38ff62c",
    "data": {
     "ion.json": "20a161e4d63d"
    },
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "evidence": "tools/stages/evidence/ion/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
-   "log_sha": "33d53acc8571",
+   "log_sha": "3e9e441a3528",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",

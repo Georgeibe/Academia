@@ -975,31 +975,31 @@
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
     "tools/alt_forms.py": "5d884c5d53ff",
-    "tools/constructions.py": "16897e0d092d",
+    "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "66029503ea20",
     "tools/hortative.py": "83523fadb4a0",
     "tools/idioms.py": "c6bbbc76ecf8",
     "tools/prep_cases.py": "0d4f3e2bd1e3",
-    "tools/roles.py": "6bb422c2804f",
+    "tools/roles.py": "0cbfe81e6fa5",
     "tools/test_data.py": "ac752a85c5c3"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 9495
+    "syntax": 9498
    },
-   "commit": "b3e70ce",
+   "commit": "38ff62c",
    "data": {
-    "charmides.json": "3e93a47531a8"
+    "charmides.json": "32a17d819193"
    },
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "evidence": "tools/stages/evidence/charmides/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
-   "log_sha": "9e07e07f60a1",
+   "log_sha": "91ea9829b770",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "ef90139ff0b2",
@@ -1082,7 +1082,7 @@
      "αγνῶτας": "403364e517b0",
      "αγχίνοια": "9f4dbdcca887",
      "αδικῶ": "fb0eb7515fde",
-     "αδύνατα": "0446be2012cf",
+     "αδύνατα": "5068d95df433",
      "αδύνατον": "4680fa6b8ed9",
      "αδύνατος": "0007f0710b5f",
      "αισθήσεις": "d81beaaab94f",
@@ -1100,6 +1100,7 @@
      "αλλοτρίων": "2e66bacf5145",
      "αλλότρια": "a16791bbb39b",
      "αμάρτημα": "74285f46b423",
+     "αμήχανόν": "6212cc499238",
      "αμαρτίας": "716d8bd95a2c",
      "αμείνω": "0a0c1e1b3578",
      "αμφισβητῶ": "fc57b92e8d31",
@@ -1163,7 +1164,7 @@
      "γνωρίμων": "5abd86d06df5",
      "γνῶσιν": "6cf590201ea9",
      "γράμμα": "ca8c9f6339d3",
-     "γράμματα": "3d707ac35f3c",
+     "γράμματα": "fc999b979d81",
      "γράφῃ": "9f0a60a62523",
      "δέ": "52bfab4af42a",
      "δέῃ": "32e7fe24ce55",
@@ -1444,6 +1445,7 @@
      "παῖς": "6e41cf543ee3",
      "πείθω": "9464e04a496d",
      "πείσομαι": "03f44ea53f4e",
+     "πεπονθότα": "7d6f8acae116",
      "περιέρρεον": "13924f82dbd8",
      "πιστεύω": "aa1e68a643b0",
      "πλάγιον": "c33662246f58",
@@ -1555,6 +1557,7 @@
      "τοσούτῳ": "696441474523",
      "τοσοῦτον": "2c4e0275975e",
      "τουτί": "7b5c9b30f6e4",
+     "τούνομα": "ae0011bbe798",
      "τούτοις": "e8734396c2df",
      "τούτου": "b21c31c2e4c5",
      "τούτων": "0ab97733c735",
@@ -1642,7 +1645,7 @@
      "ύστερον": "2cc8d0b9c88f",
      "ώσπερ": "bdbfce6212d1",
      "ώστε": "121dcbb42a26",
-     "ῃτινιοῦν": "948e19aa33d2",
+     "ῃτινιοῦν": "9a7e6c4db122",
      "ῆ": "e9d912fc7b03",
      "ῆκε": "53555fc3ec8a",
      "ῆν": "f53b97acccd5",
@@ -2033,11 +2036,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "b3e70ce",
+   "commit": "38ff62c",
    "data": {
-    "charmides.json": "3e93a47531a8"
+    "charmides.json": "32a17d819193"
    },
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "evidence": "tools/stages/evidence/charmides/A11.log",
    "exits": {
     "paradigms": 0,
@@ -2045,7 +2048,7 @@
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
-   "log_sha": "e202807d4b0a",
+   "log_sha": "89693d597d90",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -3068,7 +3071,7 @@
      "ὑποκινέω": "6232c68bf2b1",
      "ὑποκριτής": "7eed41f3b77b",
      "ὑπολαμβάνω": "9287f9134e28",
-     "ὑποτίθημι": "fe4e9fe605d4",
+     "ὑποτίθημι": "4ac1f858d05a",
      "ὑπόδεσις": "b2a9636e4a75",
      "ὑπόδημα": "4b1f238ea9c9",
      "ὑφαίνω": "786c842230f2",

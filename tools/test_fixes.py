@@ -47,6 +47,26 @@ try:
     badt = [k for k, v in adjs.items() if v != 'indecl' and not (isinstance(v, list) and len(v) >= 6 and all(isinstance(x, str) and x.count('|') == 9 for x in v[:3]) and all(isinstance(x, str) and len(x) == 10 for x in v[3:6]))]
     ok('F6 every adjective table has 3 × 10 cells and 3 × 10 marks, or is "indecl" (ἄχρως had 11 empty cells)', not badt, badt[:5])
     ok('F6 ἄχρως: Attic declension, the attested ἄχρων marked', adjs['ἄχρως'][2].split('|')[3] == 'ἄχρων' and adjs['ἄχρως'][5][3] == 'a' and adjs['ἄχρως'][0].split('|')[1] == 'ἄχρω')
+    # mtp_base.py: the MTP text becomes the reading text, GLAUx's tokens are aligned with it
+    def mod(name, path): sp = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+    MB = mod('mtp_base', os.path.join(here, 'mtp_base.py'))
+    def base(text, forms, mtp, dashes=None):
+        d = {'W': [[f, 0, 0, '', ''] for f in forms], 'pages': [['1', [[1, text, [1, len(forms)]]]]]}; log = []; c = MB.rebuild(d, {'1a': mtp}, dashes, log); return d['pages'][0][1][0], [x[0] for x in d['W']], c, log
+    sc, W2, c, log = base('βοήθειά τις ταῦτα τῷ λόγῳ.', ['βοήθειά', 'τις', 'ταῦτα', 'τῷ', 'λόγῳ'], 'Βοήθειά τις ταῦτα ⟦τὰ γράμματα⟧ τῷ λόγῳ.')
+    ok('F7 mtp_base: words Burnet brackets come into the text in [ ] and get tokens of their own', sc[1] == 'βοήθειά τις ταῦτα [τὰ γράμματα] τῷ λόγῳ.' and W2 == ['βοήθειά', 'τις', 'ταῦτα', 'τὰ', 'γράμματα', 'τῷ', 'λόγῳ'] and sc[2] == [1, 7] and c['new'] == 2, (sc, W2))
+    sc, W2, c, log = base('οὔτε ἕν. ἧι δὲ μή;', ['οὔ', 'τε', 'ἕν', 'ἧι', 'δὲ', 'μή'], 'Οὔτε ἕν. Ἧι δὲ μή;', ('1a', 'Ἧι'))
+    ok('F7 mtp_base: a split token stays split, Ἧι → ᾗ, a dash before a speech opening', sc[1] == 'οὔτε ἕν. — ᾗ δὲ μή;' and W2 == ['οὔ', 'τε', 'ἕν', 'ᾗ', 'δὲ', 'μή'], (sc, W2))
+    sc, W2, c, log = base('ὁ Ζήνων λέγει νῦν', ['ὁ', 'Ζήνων', 'λέγει', 'νῦν'], 'Ὁ Ζήνων λέγει'); ok('F7 mtp_base: a word the MTP text does not have is reported as LOST, a name keeps its capital', c['lost'] == 1 and any(l.startswith('LOST') and 'νῦν' in l for l in log) and 'Ζήνων' in sc[1], log)
+    CC = mod('mcc', os.path.join(here, 'eval', 'mtp_corpus_compare.py')); CC.ROOT = T
+    import collections
+    def cmp(ours, theirs):
+        w('data/demo.json', {'W': [], 'pages': [['1', [[1, ours, [1, 1]]]]]}); rows = []; CC.compare('demo', {'parts': [{'sections': [{'ref': '1a', 'text': theirs}]}]}, rows, collections.defaultdict(collections.Counter)); return [r[2] for r in rows]
+    M = 'τοῦ μὴ εἶναι ὄν, οὐσίας δὲ τοῦ ⟨μὴ⟩ εἶναι ⟦εἴδους⟧ ὄν.'
+    ok('F8 comparison with MTP: brackets shown in the same places are no difference', cmp('τοῦ μὴ εἶναι ὄν, οὐσίας δὲ τοῦ ⟨μὴ⟩ εἶναι [εἴδους] ὄν.', M) == [], cmp('τοῦ μὴ εἶναι ὄν, οὐσίας δὲ τοῦ ⟨μὴ⟩ εἶναι [εἴδους] ὄν.', M))
+    ok('F8 a sign at the wrong one of two identical places is reported (Prm. 162a)', cmp('τοῦ ⟨μὴ⟩ εἶναι ὄν, οὐσίας δὲ τοῦ μὴ εἶναι [εἴδους] ὄν.', M) == ['sign', 'sign'])
+    ok('F8 a bracketed word missing on the site is reported', 'critical_deleted' in cmp('τοῦ μὴ εἶναι ὄν, οὐσίας δὲ τοῦ ⟨μὴ⟩ εἶναι ὄν.', M))
+    ok('F8 Ἧι = ᾗ', cmp('ᾗ ἄρα', 'Ἧι ἄρα') == [])
+    MS = mod('ms', os.path.join(here, 'eval', 'missing_signs.py')); ok('F9 missing_signs.py lists absent bracketed words and displaced signs', [x[2] for x in MS.audit('α β ⟨γ⟩ δ', 'α ⟦κ⟧ β γ ⟨δ⟩')] == ['absent', 'no sign', 'sign at another place'], MS.audit('α β ⟨γ⟩ δ', 'α ⟦κ⟧ β γ ⟨δ⟩'))
     ag = open(os.path.join(here, 'apply_glosses.py'), encoding='utf8').read(); ok('F5 heading of ὀρφανία has its genitive', "'ὀρφανία': 'ὀρφανία, ας, ἡ'" in ag)
 finally: shutil.rmtree(T, ignore_errors=True)
 print(f'tool fixes: {"FAIL" if fails else "ok"} ({N[0]} cases)'); [print('  FAIL', f) for f in fails]; sys.exit(1 if fails else 0)

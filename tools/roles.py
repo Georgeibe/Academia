@@ -7,7 +7,7 @@ usage: roles.py [text ...]   (default: all texts in TEXTS; needs the GLAUx clone
 import sys, os, re, json, collections, unicodedata as U
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GX = '/tmp/gt/glaux/xml/'
-TEXTS = {'apology': ('0059-002', None), 'euthyphro': ('0059-001', None), 'crito': ('0059-003', None), 'phaedo': ('0059-004', None), 'alcibiades': ('0059-013', None), 'hippiasmajor': ('0059-025', None), 'laches': ('0059-019', None), 'charmides': ('0059-018', None), 'ion': ('0059-027', None), 'protagoras': ('0059-022', None), 'meno': ('0059-024', None), 'gorgias': ('0059-023', None), 'phaedrus': ('0059-012', None), 'psymposium': ('0059-011', None), 'theaetetus': ('0059-006', None), 'sophist': ('0059-007', None), 'statesman': ('0059-008', None),
+TEXTS = {'apology': ('0059-002', None), 'euthyphro': ('0059-001', None), 'crito': ('0059-003', None), 'phaedo': ('0059-004', None), 'alcibiades': ('0059-013', None), 'hippiasmajor': ('0059-025', None), 'laches': ('0059-019', None), 'charmides': ('0059-018', None), 'ion': ('0059-027', None), 'protagoras': ('0059-022', None), 'meno': ('0059-024', None), 'gorgias': ('0059-023', None), 'phaedrus': ('0059-012', None), 'psymposium': ('0059-011', None), 'theaetetus': ('0059-006', None), 'sophist': ('0059-007', None), 'statesman': ('0059-008', None), 'parmenides': ('0059-009', None),
          'xapology': ('0032-005', None), 'symposium': ('0032-004', None), 'oeconomicus': ('0032-003', None)}
 TEXTS.update({f'anabasis-{n}': ('0032-006', str(n)) for n in range(1, 8)})
 TEXTS.update({f'cyropaedia-{n}': ('0032-007', str(n)) for n in range(1, 9)})
@@ -15,6 +15,7 @@ TEXTS.update({f'memorabilia-{n}': ('0032-002', str(n)) for n in range(1, 5)})
 CODE = dict(subj='s', pred='p', pnom='n', obj='o', iobj='i', attr='a', adv='d', isubj='S', ipred='P', conj='c', art='t')
 
 def nfc(s): return U.normalize('NFC', s)
+G2W = {'ηι': 'η', 'ωι': 'ω'}      # GLAUx keeps the iota adscript of Burnet's capitals (Ἧι): ᾗ on the site; a question mark can be glued to its next word
 def base(s): return nfc(''.join(c for c in U.normalize('NFD', s) if not U.combining(c))).lower()
 
 def role(t, T):
@@ -58,12 +59,12 @@ def run(text):
     words = [t for t in toks if t['pt'][0] not in 'u' and t['form'] not in ('', '·', ',', '.', ';')]
     idx = {}; wi = 0
     for k, t in enumerate(words):          # = the alignment in tools/constructions.py
-        f = base(t['form'])
+        f = base(t['form'].lstrip(';·')); f = G2W.get(f, f)
         for j in range(wi, min(wi + 6, len(W))):
             if BW[j] == f:
                 idx[t['id']] = j; wi = j + 1; break
         else:
-            nx = [base(x['form']) for x in words[k + 1:k + 3]]
+            nx = [base(x['form'].lstrip(';·')) for x in words[k + 1:k + 3]]
             for j in range(wi, min(wi + 400, len(W) - 2)):
                 if BW[j] == f and BW[j + 1:j + 1 + len(nx)] == nx:
                     idx[t['id']] = j; wi = j + 1; break

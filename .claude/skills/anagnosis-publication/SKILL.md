@@ -73,6 +73,7 @@ python3 tools/stages.py run WORK A04                      # automatic
 python3 tools/stages.py exec WORK A02                     # reviewed: runs the programs, writes items + receipt
 python3 tools/stages.py decide WORK A02 --id ID --verdict fixed --ref 'tools/text_corrections.tsv:WORK|52.1|…'
 python3 tools/stages.py decide WORK A02 --match 'mtp:49a:*' --verdict accepted --note 'why our reading stands'
+python3 tools/stages.py decide WORK A06 --file DECISIONS.tsv    # many at once: id, verdict, reference, note per line; all or nothing
 python3 tools/stages.py record WORK A02
 ```
 In both modes `exec` runs the stage's programs over the whole text. For a legacy text only the passages changed since
@@ -96,12 +97,30 @@ slices (`cut -f1,5 … | head`), never the whole list into the conversation. Pro
 - The Greek is changed only on textual grounds, recorded in `tools/text_corrections.tsv`; the print decides, not the
   majority of digital sources. If only an OCR of the print was read, say so in the note; a contradiction between the
   OCR and the digital texts is `unresolved` until the page image is seen.
+- Burnet's [ ] and ⟨ ⟩ words are part of the text (EDITORIAL.md §12). The base of a new Plato text is the MTP text
+  (`tools/mtp_base.py`), never the GLAUx text compared with it afterwards.
+- Meanings of technical terms that hold for one work: `tools/text_glosses.tsv`; a philosophical work gets a trilingual
+  glossary in `tools/plato_tr_notes/` BEFORE its cards are glossed and before it is translated.
 - Historical translators' words are never changed; only section cuts move, and each move is logged.
 - MTP terms (DEVELOPMENT.md, "Modern Translation Project corpus"): Greek text only; no modern translations, no
   Sanskrit material, source archives never published whole; attribution kept.
 - Not applicable is decided by the profile in `registry.json`, with its reason. Do not invent it for a single text.
 - A new version of an external source is accepted deliberately (`stages.py pin SOURCE [WORK]`); the stages that used
   the old one go stale. Do not edit `sources.json`, the journal, receipts or item lists by hand.
+
+## Three guards for every new dialogue
+
+1. **Base of the text, before anything is imported.** A new Plato dialogue is built on the MTP text by `tools/mtp_base.py`; GLAUx gives
+   tokens and first cards only. Declare the base in `tools/stages/text_base.tsv` before the export. A01 accepts `mtp` only with the
+   receipt that `mtp_base.py` writes (`evidence/WORK/base.json`) and only if every section is still that text or has a correction line.
+   "Built on GLAUx and compared with MTP" is `glaux`, and for a new dialogue A01 then fails (`references/import.md`).
+2. **Other texts stay as they were.** After every build: `python3 tools/semdiff.py main --work WORK --strict`. It compares every published
+   text by meaning (Greek, cards, translations, syntax, members, status) and the shared tables. An intended change is declared in
+   `tools/stages/changes.tsv` with its reason; `tools/publish.sh` refuses any other.
+3. **Who checked what.** `tools/stages/checks.tsv`, one line per object and kind: `agents-full`, `main-full`, `sample`, `program`, `human`
+   (`tools/checks.py` explains them and refuses "full" for a part). Write what was done, not what was planned: work the agents read and
+   the main AI did not is `agents-full` alone; corrections re-read are not the cards re-read; a number is counted, never estimated.
+   Reports to the owner use these words: `python3 tools/checks.py WORK`.
 
 ## Saving tokens without skipping checks
 

@@ -315,7 +315,7 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         print(os.path.basename(f), 'βασίλεια/βασίλειον', n)
 
 # ---------- dictionary headings the tagger got wrong ----------
-_HEAD_FIX = {'Ἀγλαϊτάς': 'Ἀγλαϊτάδας, ου, ὁ', 'Φοῖνιξ': 'Φοῖνιξ, ικος, ὁ', 'ὀρφανία': 'ὀρφανία, ας, ἡ', 'ἄχρως': 'ἄχρως, ων'}
+_HEAD_FIX = {'Ἀγλαϊτάς': 'Ἀγλαϊτάδας, ου, ὁ', 'Φοῖνιξ': 'Φοῖνιξ, ικος, ὁ', 'ὀρφανία': 'ὀρφανία, ας, ἡ', 'ἄχρως': 'ἄχρως, ων', 'ἅψις': 'ἅψις, εως, ἡ', 'ἑτεροῖος': 'ἑτεροῖος, α, ον', 'δεσποτεία': 'δεσποτεία, ας, ἡ', 'ἐπιδημία': 'ἐπιδημία, ας, ἡ', 'Κλαζομεναί': 'Κλαζομεναί, ῶν, αἱ'}
 _POS_FIX = {'ἕ': 'personal pronoun', 'ἦκα': 'adverb'}
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
@@ -361,13 +361,14 @@ for line in open(os.path.join(here, 'critical_signs.tsv'), encoding='utf-8'):
     if sc is None: continue
     op, cl = ('[', ']') if sign == 'deleted' else ('⟨', '⟩')
     prev = status[len('in our text after '):] if 'after' in status else ''
+    prev, _, nth = prev.partition('#'); nth = int(nth or 1)       # "after τοῦ#2" = the 2nd place of the section with the same words
     txt = unicodedata.normalize('NFC', sc[1])
-    pat = (re.escape(prev) + r'(\s+)' if prev else r'^(\s*)') + re.escape(words)
-    if re.search((re.escape(prev) + r'\s+' if prev else r'^\s*') + re.escape(op + words), txt): continue
-    m = re.search(pat, txt)
-    if not m: print('critical sign: not found', t, sec, sign, words); continue
-    i = m.end() - len(words)
-    sc[1] = txt[:i] + op + words + cl + txt[m.end():]
+    _w = r'[\[⟨]?' + re.escape(words) + r'[\]⟩]?'                    # the words with or without the sign already shown
+    ms = list(re.finditer((r'(?<!\S)' + re.escape(prev) + r'\s+' if prev else r'^\s*') + r'(' + _w + r')(?![\w’])', txt))
+    if len(ms) < nth: print('critical sign: not found', t, sec, sign, words); continue
+    m = ms[nth - 1]
+    if m.group(1) == op + words + cl: continue
+    sc[1] = txt[:m.start(1)] + op + words + cl + txt[m.end(1):]
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 # ---------- corrections of the Greek text itself (tools/text_corrections.tsv; EDITORIAL.md) ----------
@@ -1093,6 +1094,27 @@ print('common-gender nouns given the gender of their context', _cg)
 
 # ---------- individual decisions take priority over the site-wide rules above (tools/token_select.py: equivalent) ----------
 _apply_token_fixes(final=True)
+
+# ---------- meanings that hold for one text only (tools/text_glosses.tsv: text|lemma|en|ru|ka) ----------
+# The same word can be a technical term in one dialogue (Prm.: οὐσία 'being', ἄπειρος 'unlimited'); the entry of the
+# other texts and of the lexicon stays as it is.
+_tg = {}
+for line in open(os.path.join(here, 'text_glosses.tsv'), encoding='utf-8'):
+    if line.startswith('#') or not line.strip(): continue
+    c = [unicodedata.normalize('NFC', x) for x in line.rstrip('\n').split('|')]
+    _tg.setdefault(c[0], {})[c[1]] = c[2:5]
+for t, g in _tg.items():
+    f = os.path.join(here, '..', 'data', t + '.json')
+    if not os.path.exists(f): continue
+    d = json.load(open(f, encoding='utf-8')); hit = set()
+    for l in d['L']:
+        if l[0] in g:
+            l[3], l[4] = g[l[0]][0], g[l[0]][1]; hit.add(l[0])
+            if len(l) > 6: l[6] = g[l[0]][2]
+            else: l.append(g[l[0]][2])
+    for k in set(g) - hit: print('text gloss: no such lemma', t, k)
+    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('text glosses', t, len(hit))
 
 # syntax marks for the study texts (no treebank): rule-based, rebuilt after every change
 import constructions_rules

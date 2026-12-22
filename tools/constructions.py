@@ -5,6 +5,7 @@ import sys, re, json, unicodedata as U
 xmlf, dataf = sys.argv[1], sys.argv[2]
 book = sys.argv[3] if len(sys.argv) > 3 else None
 def nfc(s): return U.normalize('NFC', s)
+G2W = {'ηι': 'η', 'ωι': 'ω'}      # GLAUx keeps the iota adscript of Burnet's capitals (Ἧι): ᾗ on the site; a question mark can be glued to its next word
 def base(s): return nfc(''.join(c for c in U.normalize('NFD', s) if not U.combining(c))).lower()
 toks = []; sid = 0; MANUAL = set()
 for m in re.finditer(r'<sentence ([^>]*)>|<word ([^>]*)/>', open(xmlf, encoding='utf8').read()):
@@ -259,13 +260,13 @@ idx = {}; wi = 0
 words = [t for t in toks if pos(t) not in 'u' and t['form'] not in ('', '·', ',', '.', ';')]
 BW = [base(w[0]) for w in W]
 for k, t in enumerate(words):
-    f = base(t['form'])
+    f = base(t['form'].lstrip(';·')); f = G2W.get(f, f)
     for j in range(wi, min(wi + 6, len(W))):
         if BW[j] == f:
             idx[t['id']] = j; wi = j + 1; break
     else:
         # resynchronise after a gap: the next three words must match in sequence
-        nx = [base(x['form']) for x in words[k + 1:k + 3]]
+        nx = [base(x['form'].lstrip(';·')) for x in words[k + 1:k + 3]]
         for j in range(wi, min(wi + 400, len(W) - 2)):
             if BW[j] == f and BW[j + 1:j + 1 + len(nx)] == nx:
                 idx[t['id']] = j; wi = j + 1; break

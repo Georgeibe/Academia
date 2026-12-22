@@ -7,6 +7,7 @@ echo "== data structure";   python3 tools/test_data.py     || rc=1
 echo "== word cards";       python3 tools/test_corpus.py   || rc=1
 echo "== translations";     python3 tools/tr_check.py | tail -12; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
 echo "== morphology check"; python3 tools/test_lemming_six.py | tail -6; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
+echo "== ledger, text base, other texts"; python3 tools/checks.py --check | tail -8; [ "${PIPESTATUS[0]}" = 0 ] || rc=1; python3 tools/test_integrity.py | tail -6; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
 echo "== decisions";       python3 tools/test_decisions.py | tail -8; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
 echo "== verb tables";      python3 tools/verbs/test_gen.py | tail -1; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
 python3 tools/verbs/apply_hand.py --check || rc=1

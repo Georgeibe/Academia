@@ -130,6 +130,10 @@ try:
     all_pass(); data(g1='τί ἐστιν νόμος;', W=[['τί', 0, 0], ['ἐστιν', 1, 1], ['νόμος', 2, 2], ['καλός', 3, 3]]); rc, out = run('exec', 'demo', 'A02'); rc2, out2 = run('record', 'demo', 'A02')
     ok('R2 a corrected difference disappears from the report but stays counted as fixed', rc2 == 0 and J()['stages']['A02']['counts'] == {'found': 2, 'fixed': 1, 'accepted': 1, 'unresolved': 0} and 'found 1' in out, out + out2)
     rc, out = run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *ACC); ok('R2 deciding an item twice → refused without --replace', rc != 0 and 'already decided' in out, out)
+    tsv = os.path.join(T, 'dec.tsv'); wt = lambda t: open(tsv, 'w', encoding='utf8').write(t)
+    wt('diff:demo:17.1\taccepted\t\treason\ndiff:demo:99.9\taccepted\t\treason\n'); rc, out = run('decide', 'demo', 'A02', '--file', tsv, '--replace'); ok('R2 a file of decisions with an unknown item → nothing written', rc != 0 and 'nothing written' in out, out)
+    wt('diff:demo:17.1\taccepted\t\t\n'); rc, out = run('decide', 'demo', 'A02', '--file', tsv, '--replace'); ok('R2 a file of decisions without a reason → refused', rc != 0 and 'no reason' in out, out)
+    wt('diff:demo:17.1\tfixed\ttools/text_corrections.tsv:demo|99.9|nothing\tx\n'); rc, out = run('decide', 'demo', 'A02', '--file', tsv, '--replace'); ok('R2 a file of decisions with a reference to no line → refused', rc != 0 and 'reference' in out, out)
     # ---------- R3: legacy texts ----------
     all_pass('legacy'); shutil.rmtree(os.path.join(T, 'tools/stages/journal')); shutil.rmtree(os.path.join(T, 'tools/stages/evidence')); rc, out = run('gate'); ok('R3 unchanged legacy text: not blocked, nothing credited', rc == 0 and '0 changed legacy' in out, out)
     w('css/style.css', 'body{color:red}'); w('js/app.js', "const TEXTS = [\n  { id: 'demo', file: 'data/demo.json' },\n];\n// new design code\n"); ok('R3 design change → no philological re-check', run('gate')[0] == 0)

@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Tests of the three guards added on 22 December 2026: origin of the Greek text (base_check.origin), changes in other texts
+(semdiff.compare / --strict), ledger of checks (checks.problems). Each with cases that must pass and cases that must be refused."""
+import json, os, shutil, subprocess, sys, tempfile
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+import base_check as B, semdiff as D
+bad = 0
+def ok(name, c, info=''):
+    global bad
+    if not c: bad += 1; print('FAIL', name, info)
+T = tempfile.mkdtemp()
+def w(p, t): os.makedirs(os.path.dirname(os.path.join(T, p)), exist_ok=True); open(os.path.join(T, p), 'w', encoding='utf8').write(t)
+def text(g='τί ἐστι νόμος;', **k):
+    d = {'id': 'demo', 'W': [['τί', 0, 0], ['ἐστι', 1, 1], ['νόμος', 2, 2]], 'L': [['τίς', 'τίς, τί', 'pronoun', 'who?', 'кто?', 1, 'ვინ?'], ['εἰμί', 'εἰμί', 'verb', 'be', 'быть', 1, 'ყოფნა'], ['νόμος', 'νόμος, ου, ὁ', 'noun', 'law', 'закон', 1, 'კანონი']],
+         'P': [['p0'], ['p1'], ['p2']], 'pages': [[17, [[1, g, [1, 3]]]]], 'tr': {'en': {'17a': 'What is law?'}}, 'R': 'nps', 'C': [], 'PC': {}, 'I': [], 'S': 'xxx', 'Q': 'iii', 'AF': {}, 'AP': []}
+    d.update(k); return d
+# --- origin of the text
+w('data/demo.json', json.dumps(text())); w('tools/text_corrections.tsv', '')
+o = lambda: B.origin('demo', T)
+ok('no declaration → refused', 'not declared' in ' '.join(o()))
+w('tools/stages/text_base.tsv', 'demo|glaux|new rule|\n'); ok('a new dialogue built on GLAUx → refused', 'must be built on MTP' in ' '.join(o()))
+w('tools/stages/text_base.tsv', 'demo|glaux|earlier|\n'); ok('an old dialogue honestly declared as GLAUx → accepted', o() == [], o())
+w('tools/stages/text_base.tsv', 'demo|mtp|new rule|\n'); ok('"mtp" without the receipt of mtp_base.py → refused', 'no receipt' in ' '.join(o()))
+w('tools/stages/evidence/demo/base.json', json.dumps({'sections': {'17.1': B.sha('τί ἐστι νόμος;')}})); ok('"mtp" with the receipt → accepted', o() == [], o())
+w('data/demo.json', json.dumps(text('τί ἐστιν νόμος;'))); ok('text changed after the receipt without a correction line → refused', '17.1' in ' '.join(o()))
+w('tools/text_corrections.tsv', 'demo|17.1|ἐστι|ἐστιν|letters|Burnet|print\n'); ok('the same change with its correction line → accepted', o() == [], o())
+# --- comparison by kind of difference
+ok('punctuation is a difference', B.kind('νόμος,', 'νόμος') == 'punctuation'); ok('accent is a difference', B.kind('ὥς', 'ὡς') == 'diacritics')
+ok('a bracket is a difference', B.kind('[νόμος]', 'νόμος') == 'critical sign'); ok('a capital at a speech opening is none', B.kind('πῶς', 'Πῶς') == '')
+# --- other texts
+a = text(); c = lambda **k: set(D.compare(a, text(**k)))
+ok('same text → nothing', c() == set()); ok('renumbered lemmas are no change', c(W=[['τί', 1, 0], ['ἐστι', 0, 1], ['νόμος', 2, 2]], L=[a['L'][1], a['L'][0], a['L'][2]]) == set())
+ok('derived analyses are counted apart', c(AF={'τι': []}) == {'other analyses'}); ok('a meaning', c(L=[a['L'][0], a['L'][1], ['νόμος', 'νόμος, ου, ὁ', 'noun', 'custom', 'закон', 1, 'კანონი']]) == {'meanings'})
+ok('an analysis', c(P=[['p0'], ['p1'], ['pX']]) == {'analysis'}); ok('a translation', c(tr={'en': {'17a': 'Law?'}}) == {'translation en'}); ok('a sentence member', c(R='npo') == {'sentence members'})
+ok('the Greek', 'section text and borders' in c(g='τί ἐστι νόμος')); ok('review status', c(Q='iia') == {'source and review status'})
+G = os.path.join(T, 'repo'); g = lambda *x: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *x], cwd=G, capture_output=True, text=True)
+os.makedirs(os.path.join(G, 'data')); os.makedirs(os.path.join(G, 'tools/stages')); shutil.copy(os.path.join(H, 'semdiff.py'), os.path.join(G, 'tools'))
+wr = lambda f, x: open(os.path.join(G, f), 'w', encoding='utf8').write(x if isinstance(x, str) else json.dumps(x)); wr('data/demo.json', a); wr('data/nouns.json', {'νόμος': [2]}); g('init', '-q'); g('add', '-A'); g('commit', '-qm', 'x')
+run = lambda: subprocess.run([sys.executable, 'tools/semdiff.py', 'HEAD', '--strict'], cwd=G, capture_output=True, text=True).returncode
+wr('data/new.json', text()); wr('data/nouns.json', {'νόμος': [2], 'ἅψις': [3]}); ok('a new text and a new table entry → accepted', run() == 0)
+wr('data/demo.json', text(R='npo')); ok('another text changed → refused', run() == 1); wr('tools/stages/changes.tsv', 'demo|sentence members|r|d\n'); ok('… declared → accepted', run() == 0)
+wr('data/nouns.json', {'νόμος': [1], 'ἅψις': [3]}); ok('a shared table entry altered → refused', run() == 1)
+# --- ledger
+os.environ['ANAGNOSIS_ROOT'] = T; import checks as C
+C.R = T
+def led(*l): w('tools/stages/checks.tsv', '\n'.join(l) + '\n'); return ' '.join(C.problems()[0])
+w('tools/stages/works.tsv', 'demo|plato|managed|\n')
+ok('a full check of all words', led('demo|word cards|agents-full|3|3|d|n') == '', led('demo|word cards|agents-full|3|3|d|n'))
+ok('"full" with a part → refused', 'sample' in led('demo|word cards|main-full|2|3|d|n')); ok('a sample stays a sample', led('demo|word cards|sample|2|3|d|n') == '')
+ok('wrong total → refused', 'another state' in led('demo|word cards|agents-full|9|9|d|n')); ok('human without a signature → refused', 'signed' in led('demo|word cards|human|3|3|d|n'))
+w('tools/review_log.tsv', 'demo|all|ai|d|every card\n'); ok('review_log "all" resting on a sample → refused', 'does not say by whom' in led('demo|word cards|sample|2|3|d|n')); ok('an unknown kind → refused', 'kind' in led('demo|word cards|ai|3|3|d|n'))
+shutil.rmtree(T); print(f'origin, other texts, ledger: FAIL {bad}'); sys.exit(1 if bad else 0)

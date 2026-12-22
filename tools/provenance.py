@@ -27,6 +27,7 @@ TREEBANK = {'0059-001': 'a', '0059-003': 'p', '0032-002': 'p', '0059-002': 'g', 
 GORMAN = '/tmp/gt/Greek-Dependency-Trees/xml versions/'
 GORMAN_FILES = {'anabasis-1': ['Xen_Anab_book_1.1-5.xml', 'Xen_Anab_book_1.6-9.xml'], 'anabasis-3': ['Xen_Anab_book_3.xml']}
 def nfc(s): return U.normalize('NFC', s)
+G2W = {'ηι': 'η', 'ωι': 'ω'}      # as in tools/constructions.py: GLAUx keeps the iota adscript of capitals
 def plain(s): return ''.join(c for c in U.normalize('NFD', s.lower()) if not U.combining(c)).replace('ς', 'σ')
 def lemkey(l): return plain(re.sub(r'[¹²³⁴0-9]', '', l.split(' (')[0])).strip()
 AG = dict(num={'s': 'sg', 'p': 'pl', 'd': 'du'}, tns={'p': 'pres', 'i': 'impf', 'r': 'perf', 'l': 'plpf', 't': 'fperf', 'f': 'fut', 'a': 'aor'},
@@ -159,11 +160,11 @@ def run(text):
     d = json.load(open(dataf, encoding='utf8')); W = d['W']; BW = [plain(w[0]) for w in W]
     S = ['-'] * len(W); Q = ['a'] * len(W); wi = 0
     for k, t in enumerate(words):
-        f = plain(t['form']); cand = None
+        f = plain(t['form'].lstrip(';·')); f = G2W.get(f, f); cand = None
         for j in range(wi, min(wi + 6, len(W))):
             if BW[j] == f: cand = j; break
         if cand is None:   # as in tools/constructions.py: a longer look-ahead, confirmed by the next two words
-            nx = [plain(x['form']) for x in words[k + 1:k + 3]]
+            nx = [plain(x['form'].lstrip(';·')) for x in words[k + 1:k + 3]]
             for j in range(wi, min(wi + 400, len(W) - 2)):
                 if BW[j] == f and BW[j + 1:j + 1 + len(nx)] == nx: cand = j; break
         for j in ([cand] if cand is not None else []):
