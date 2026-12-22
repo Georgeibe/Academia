@@ -8,7 +8,7 @@ Order of the owner: every existing translation, for its sense. Way: skill `anagn
 | Parmenides | en, ru, ka × 201 | 603 | ru2: 201 | ok 538, translator 65 (without ru2) |
 | Anabasis I-VII | en, ru, ka × 1,469 | 4,369 | 38 | ok 4,346, translator 61 |
 
-**First reader**: 45 agents, each its own sheet, 41 to 173 sections. **Second reader**: other agents got each proposed correction of our own translations as two versions in random order, without the reason.
+**First reader**: 53 agents, no two on the same sheet, 41 to 173 sections each. **Second reader**: 11 other agents got each proposed correction of our own translations as two versions in random order, without the reason.
 
 | corrections | number | on what ground |
 |---|---|---|
