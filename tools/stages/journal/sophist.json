@@ -339,7 +339,7 @@
     "burnet": 16033,
     "mtp": 262
    },
-   "commit": "e62112b",
+   "commit": "f57112dd",
    "counts": {
     "accepted": 0,
     "fixed": 30,
@@ -347,7 +347,7 @@
     "unresolved": 0
    },
    "data": {
-    "sophist.json": "ff8c9d834c65"
+    "sophist.json": "0ca7cf2973f4"
    },
    "date": "2026-12-22",
    "decisions_sha": "30c8cc203cc7",
@@ -358,22 +358,33 @@
     {
      "checked": 262,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/sophist/A02/sophist/mtp sophist"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/sophist/A02/sophist/mtp sophist"
      ],
      "error": "",
      "exit": 0,
      "expected": 262,
      "found": 17,
      "name": "mtp",
+     "parts": {
+      "sophist": {
+       "checked": 262,
+       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/sophist/A02/sophist/mtp sophist",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 262,
+       "key": "315ef992508f",
+       "log_sha": "54557c8d7f23"
+      }
+     },
      "program": "tools/eval/mtp_corpus_compare.py",
      "program_sha": "c465c1c543ec",
      "reports": {
       "sophist": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A02/sophist/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/sophist/A02/sophist/mtp/diffs.tsv",
        "sha": "d7ab20310aac"
       }
      },
-     "run_id": "ade685ad78e0",
+     "run_id": "118a0fc2c231",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -383,22 +394,33 @@
     {
      "checked": 16033,
      "cmd": [
-      "python3 tools/burnet_compare.py sophist /tmp/gt/canonical-greekLit/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/f21e94f41fc6/sophist/A02/sophist/burnet"
+      "python3 tools/burnet_compare.py sophist /tmp/gt/canonical-greekLit/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/sophist/A02/sophist/burnet"
      ],
      "error": "",
      "exit": 0,
      "expected": 16033,
      "found": 0,
      "name": "burnet",
+     "parts": {
+      "sophist": {
+       "checked": 16033,
+       "cmd": "python3 tools/burnet_compare.py sophist /tmp/gt/canonical-greekLit/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/sophist/A02/sophist/burnet",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 16033,
+       "key": null,
+       "log_sha": "b956a0a799ad"
+      }
+     },
      "program": "tools/burnet_compare.py",
      "program_sha": "766f0df9873f",
      "reports": {
       "sophist": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A02/sophist/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/sophist/A02/sophist/burnet.tsv",
        "sha": "810d31c5637c"
       }
      },
-     "run_id": "ade685ad78e0",
+     "run_id": "118a0fc2c231",
      "sources": {
       "perseus_grc": {
        "sha": "83a44ba4eb09"
@@ -406,8 +428,8 @@
      }
     }
    ],
-   "receipt_sha": "d19566db48af",
-   "reports_confirmed": "2026-12-22T15:24:17",
+   "receipt_sha": "51947a357b2d",
+   "reports_confirmed": "2026-12-22T18:51:35",
    "rules": {
     "tools/text_corrections.tsv": "2e61b04dd232"
    },
@@ -1303,23 +1325,25 @@
   },
   "A05": {
    "algo": {
-    "stage definition": "f18830b82d7d",
+    "stage definition": "bb2afa982265",
     "stages.py:cuts": "66fcd4a0ef8c",
-    "stages.py:cuts_read": "4acd8f5c8b9e",
+    "stages.py:cuts_read": "55038cd81a5b",
     "stages.py:speaker_lines": "64c144d1f9b7",
     "stages.py:speech_cuts": "b306abcf4ba0",
+    "stages.py:tr_read": "4321d8ec0baf",
     "tools/speaker_align.py": "e028ff36272a",
     "tools/speaker_check.py": "fe7cab298971",
-    "tools/tr_align.py": "7f275ea8875c",
+    "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "64df8f9df3ab"
+    "tools/tr_moves.py": "2b033c36c57d",
+    "tools/tr_read.py": "fa428f623e25"
    },
    "checked": {
     "cuts": 1048,
     "speakers": 1048,
     "speech_cuts": 1048
    },
-   "commit": "e62112b",
+   "commit": "f57112dd",
    "counts": {
     "accepted": 17,
     "fixed": 417,
@@ -1327,7 +1351,7 @@
     "unresolved": 0
    },
    "data": {
-    "sophist.json": "ff8c9d834c65"
+    "sophist.json": "0ca7cf2973f4"
    },
    "date": "2026-12-22",
    "decisions_sha": "447ab9ecdf7f",
@@ -1338,22 +1362,33 @@
     {
      "checked": 1048,
      "cmd": [
-      "python3 tools/speaker_check.py sophist /tmp/anagnosis_stages/f21e94f41fc6/sophist/A02/sophist/burnet_speakers.json"
+      "python3 tools/speaker_check.py sophist /tmp/anagnosis_stages/d28e54fc6eb3/sophist/A02/sophist/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
      "expected": 1048,
      "found": 4,
      "name": "speakers",
+     "parts": {
+      "sophist": {
+       "checked": 1048,
+       "cmd": "python3 tools/speaker_check.py sophist /tmp/anagnosis_stages/d28e54fc6eb3/sophist/A02/sophist/burnet_speakers.json",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 1048,
+       "key": null,
+       "log_sha": "3e7b286c04aa"
+      }
+     },
      "program": "tools/speaker_check.py",
      "program_sha": "fe7cab298971",
      "reports": {
       "sophist": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A05/sophist/speakers.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/sophist/A05/sophist/speakers.log",
        "sha": "3e7b286c04aa"
       }
      },
-     "run_id": "4871fe542939",
+     "run_id": "96b81198f371",
      "sources": {
       "perseus_grc": {
        "sha": "83a44ba4eb09"
@@ -1363,22 +1398,33 @@
     {
      "checked": 1048,
      "cmd": [
-      "python3 tools/speaker_align.py sophist /tmp/anagnosis_stages/f21e94f41fc6/sophist/A02/sophist/burnet_speakers.json"
+      "python3 tools/speaker_align.py sophist /tmp/anagnosis_stages/d28e54fc6eb3/sophist/A02/sophist/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
      "expected": 1048,
      "found": 1,
      "name": "speech_cuts",
+     "parts": {
+      "sophist": {
+       "checked": 1048,
+       "cmd": "python3 tools/speaker_align.py sophist /tmp/anagnosis_stages/d28e54fc6eb3/sophist/A02/sophist/burnet_speakers.json",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 1048,
+       "key": null,
+       "log_sha": "21941b63f1b0"
+      }
+     },
      "program": "tools/speaker_align.py",
      "program_sha": "e028ff36272a",
      "reports": {
       "sophist": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A05/sophist/speech_cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/sophist/A05/sophist/speech_cuts.log",
        "sha": "21941b63f1b0"
       }
      },
-     "run_id": "4871fe542939",
+     "run_id": "96b81198f371",
      "sources": {
       "perseus_grc": {
        "sha": "83a44ba4eb09"
@@ -1388,27 +1434,38 @@
     {
      "checked": 1048,
      "cmd": [
-      "python3 tools/tr_align.py --greek sophist"
+      "python3 tools/tr_align.py --greek --dialogue sophist"
      ],
      "error": "",
      "exit": 0,
      "expected": 1048,
      "found": 65,
      "name": "cuts",
+     "parts": {
+      "sophist": {
+       "checked": 1048,
+       "cmd": "python3 tools/tr_align.py --greek --dialogue sophist",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 1048,
+       "key": "f9474173b9e8",
+       "log_sha": "45ceaf210354"
+      }
+     },
      "program": "tools/tr_align.py",
-     "program_sha": "7f275ea8875c",
+     "program_sha": "1cd68bf9783c",
      "reports": {
       "sophist": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A05/sophist/cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/sophist/A05/sophist/cuts.log",
        "sha": "45ceaf210354"
       }
      },
-     "run_id": "4871fe542939",
+     "run_id": "96b81198f371",
      "sources": {}
     }
    ],
-   "receipt_sha": "8fa8db70a97e",
-   "reports_confirmed": "2026-12-22T15:32:31",
+   "receipt_sha": "b50aa9b611d7",
+   "reports_confirmed": "2026-12-22T18:51:08",
    "rules": {
     "tools/tr_section_moves.tsv": "a5ae4ea331fb",
     "tools/tr_typos.tsv": "b7cc82b2ee9b"
@@ -2468,10 +2525,10 @@
      "ru:268d": "04e1ed010014"
     }
    },
-   "status": "PASS",
+   "status": "PARTIAL",
    "type": "ai",
    "undecided": 0,
-   "why": ""
+   "why": "sense read beside the Greek: 0 of 1048 sections; the rest is still to be read (tr_read.py coverage sophist)"
   },
   "A06": {
    "algo": {

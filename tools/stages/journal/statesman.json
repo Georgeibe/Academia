@@ -349,7 +349,7 @@
     "burnet": 16977,
     "mtp": 272
    },
-   "commit": "e62112b",
+   "commit": "f57112dd",
    "counts": {
     "accepted": 0,
     "fixed": 19,
@@ -357,7 +357,7 @@
     "unresolved": 0
    },
    "data": {
-    "statesman.json": "d914fb623433"
+    "statesman.json": "16db90b7b381"
    },
    "date": "2026-12-22",
    "decisions_sha": "63babb476ea7",
@@ -368,22 +368,33 @@
     {
      "checked": 272,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/statesman/A02/statesman/mtp statesman"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/statesman/A02/statesman/mtp statesman"
      ],
      "error": "",
      "exit": 0,
      "expected": 272,
      "found": 0,
      "name": "mtp",
+     "parts": {
+      "statesman": {
+       "checked": 272,
+       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/statesman/A02/statesman/mtp statesman",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 272,
+       "key": "b8fc40d41439",
+       "log_sha": "468595698f13"
+      }
+     },
      "program": "tools/eval/mtp_corpus_compare.py",
      "program_sha": "c465c1c543ec",
      "reports": {
       "statesman": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/statesman/A02/statesman/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/statesman/A02/statesman/mtp/diffs.tsv",
        "sha": "8c3e1edd8320"
       }
      },
-     "run_id": "9f285e5a8e25",
+     "run_id": "943a2de32527",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -393,22 +404,33 @@
     {
      "checked": 16977,
      "cmd": [
-      "python3 tools/burnet_compare.py statesman /tmp/gt/canonical-greekLit/data/tlg0059/tlg008/tlg0059.tlg008.perseus-grc2.xml /tmp/anagnosis_stages/f21e94f41fc6/statesman/A02/statesman/burnet"
+      "python3 tools/burnet_compare.py statesman /tmp/gt/canonical-greekLit/data/tlg0059/tlg008/tlg0059.tlg008.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/statesman/A02/statesman/burnet"
      ],
      "error": "",
      "exit": 0,
      "expected": 16977,
      "found": 1,
      "name": "burnet",
+     "parts": {
+      "statesman": {
+       "checked": 16977,
+       "cmd": "python3 tools/burnet_compare.py statesman /tmp/gt/canonical-greekLit/data/tlg0059/tlg008/tlg0059.tlg008.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/statesman/A02/statesman/burnet",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 16977,
+       "key": null,
+       "log_sha": "c6bfcd35f696"
+      }
+     },
      "program": "tools/burnet_compare.py",
      "program_sha": "766f0df9873f",
      "reports": {
       "statesman": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/statesman/A02/statesman/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/statesman/A02/statesman/burnet.tsv",
        "sha": "32461de75d90"
       }
      },
-     "run_id": "9f285e5a8e25",
+     "run_id": "943a2de32527",
      "sources": {
       "perseus_grc": {
        "sha": "87c46a79067e"
@@ -416,8 +438,8 @@
      }
     }
    ],
-   "receipt_sha": "531b48dd11f7",
-   "reports_confirmed": "2026-12-22T15:24:41",
+   "receipt_sha": "e4f3d08280a1",
+   "reports_confirmed": "2026-12-22T18:51:35",
    "rules": {
     "tools/text_corrections.tsv": "2a40fc5cba41"
    },
@@ -1343,57 +1365,70 @@
   },
   "A05": {
    "algo": {
-    "stage definition": "f18830b82d7d",
+    "stage definition": "bb2afa982265",
     "stages.py:cuts": "66fcd4a0ef8c",
-    "stages.py:cuts_read": "4acd8f5c8b9e",
+    "stages.py:cuts_read": "55038cd81a5b",
     "stages.py:speaker_lines": "64c144d1f9b7",
     "stages.py:speech_cuts": "b306abcf4ba0",
+    "stages.py:tr_read": "4321d8ec0baf",
     "tools/speaker_align.py": "e028ff36272a",
     "tools/speaker_check.py": "fe7cab298971",
-    "tools/tr_align.py": "7f275ea8875c",
+    "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "64df8f9df3ab"
+    "tools/tr_moves.py": "2b033c36c57d",
+    "tools/tr_read.py": "fa428f623e25"
    },
    "checked": {
     "cuts": 1088,
     "speakers": 1088,
     "speech_cuts": 1088
    },
-   "commit": "e62112b",
+   "commit": "f57112dd",
    "counts": {
-    "accepted": 35,
+    "accepted": 34,
     "fixed": 449,
-    "found": 484,
+    "found": 483,
     "unresolved": 0
    },
    "data": {
-    "statesman.json": "d914fb623433"
+    "statesman.json": "16db90b7b381"
    },
    "date": "2026-12-22",
    "decisions_sha": "3f7b5f2e8d8e",
    "evidence": "tools/stages/evidence/statesman/A05.decisions.tsv",
-   "items_sha": "d8e05450cff9",
+   "items_sha": "7d58e77a7dd1",
    "mode": "delta",
    "producers": [
     {
      "checked": 1088,
      "cmd": [
-      "python3 tools/speaker_check.py statesman /tmp/anagnosis_stages/f21e94f41fc6/statesman/A02/statesman/burnet_speakers.json"
+      "python3 tools/speaker_check.py statesman /tmp/anagnosis_stages/d28e54fc6eb3/statesman/A02/statesman/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
      "expected": 1088,
      "found": 1,
      "name": "speakers",
+     "parts": {
+      "statesman": {
+       "checked": 1088,
+       "cmd": "python3 tools/speaker_check.py statesman /tmp/anagnosis_stages/d28e54fc6eb3/statesman/A02/statesman/burnet_speakers.json",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 1088,
+       "key": null,
+       "log_sha": "205c9e7c3cc6"
+      }
+     },
      "program": "tools/speaker_check.py",
      "program_sha": "fe7cab298971",
      "reports": {
       "statesman": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/statesman/A05/statesman/speakers.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/statesman/A05/statesman/speakers.log",
        "sha": "205c9e7c3cc6"
       }
      },
-     "run_id": "590986cbd88e",
+     "run_id": "d57c8ee6596f",
      "sources": {
       "perseus_grc": {
        "sha": "87c46a79067e"
@@ -1403,22 +1438,33 @@
     {
      "checked": 1088,
      "cmd": [
-      "python3 tools/speaker_align.py statesman /tmp/anagnosis_stages/f21e94f41fc6/statesman/A02/statesman/burnet_speakers.json"
+      "python3 tools/speaker_align.py statesman /tmp/anagnosis_stages/d28e54fc6eb3/statesman/A02/statesman/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
      "expected": 1088,
      "found": 3,
      "name": "speech_cuts",
+     "parts": {
+      "statesman": {
+       "checked": 1088,
+       "cmd": "python3 tools/speaker_align.py statesman /tmp/anagnosis_stages/d28e54fc6eb3/statesman/A02/statesman/burnet_speakers.json",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 1088,
+       "key": null,
+       "log_sha": "a0fb9935de0d"
+      }
+     },
      "program": "tools/speaker_align.py",
      "program_sha": "e028ff36272a",
      "reports": {
       "statesman": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/statesman/A05/statesman/speech_cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/statesman/A05/statesman/speech_cuts.log",
        "sha": "a0fb9935de0d"
       }
      },
-     "run_id": "590986cbd88e",
+     "run_id": "d57c8ee6596f",
      "sources": {
       "perseus_grc": {
        "sha": "87c46a79067e"
@@ -1428,27 +1474,38 @@
     {
      "checked": 1088,
      "cmd": [
-      "python3 tools/tr_align.py --greek statesman"
+      "python3 tools/tr_align.py --greek --dialogue statesman"
      ],
      "error": "",
      "exit": 0,
      "expected": 1088,
      "found": 99,
      "name": "cuts",
-     "program": "tools/tr_align.py",
-     "program_sha": "7f275ea8875c",
-     "reports": {
+     "parts": {
       "statesman": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/statesman/A05/statesman/cuts.log",
-       "sha": "fb0c1920e181"
+       "checked": 1088,
+       "cmd": "python3 tools/tr_align.py --greek --dialogue statesman",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 1088,
+       "key": "019fef918871",
+       "log_sha": "e0baade18761"
       }
      },
-     "run_id": "590986cbd88e",
+     "program": "tools/tr_align.py",
+     "program_sha": "1cd68bf9783c",
+     "reports": {
+      "statesman": {
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/statesman/A05/statesman/cuts.log",
+       "sha": "e0baade18761"
+      }
+     },
+     "run_id": "d57c8ee6596f",
      "sources": {}
     }
    ],
-   "receipt_sha": "c6618fa7e475",
-   "reports_confirmed": "2026-12-22T15:32:52",
+   "receipt_sha": "d072737bc1e4",
+   "reports_confirmed": "2026-12-22T18:51:09",
    "rules": {
     "tools/tr_section_moves.tsv": "9e8d7aaa3a64",
     "tools/tr_typos.tsv": "bdf781214526"
@@ -2548,10 +2605,10 @@
      "ru:311c": "83bba6a989d3"
     }
    },
-   "status": "PASS",
+   "status": "PARTIAL",
    "type": "ai",
    "undecided": 0,
-   "why": ""
+   "why": "sense read beside the Greek: 0 of 1088 sections; the rest is still to be read (tr_read.py coverage statesman)"
   },
   "A06": {
    "algo": {

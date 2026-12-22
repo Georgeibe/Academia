@@ -1,7 +1,7 @@
 {
- "commit": "e62112b",
+ "commit": "f57112dd",
  "data": {
-  "euthyphro.json": "7a7fe8e0c220"
+  "euthyphro.json": "c812559189c1"
  },
  "date": "2026-12-22",
  "items_sha": "5234109722d3",
@@ -10,22 +10,33 @@
   {
    "checked": 280,
    "cmd": [
-    "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_stages/f21e94f41fc6/euthyphro/A02/euthyphro/burnet_speakers.json"
+    "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_stages/d28e54fc6eb3/euthyphro/A02/euthyphro/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
    "expected": 280,
    "found": 0,
    "name": "speakers",
+   "parts": {
+    "euthyphro": {
+     "checked": 280,
+     "cmd": "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_stages/d28e54fc6eb3/euthyphro/A02/euthyphro/burnet_speakers.json",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 280,
+     "key": null,
+     "log_sha": "b4e7d16f1ea7"
+    }
+   },
    "program": "tools/speaker_check.py",
    "program_sha": "fe7cab298971",
    "reports": {
     "euthyphro": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/euthyphro/A05/euthyphro/speakers.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/euthyphro/A05/euthyphro/speakers.log",
      "sha": "b4e7d16f1ea7"
     }
    },
-   "run_id": "5b6cfca78b70",
+   "run_id": "8aecf1193851",
    "sources": {
     "perseus_grc": {
      "sha": "45ea0a0f2951"
@@ -35,22 +46,33 @@
   {
    "checked": 280,
    "cmd": [
-    "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_stages/f21e94f41fc6/euthyphro/A02/euthyphro/burnet_speakers.json"
+    "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_stages/d28e54fc6eb3/euthyphro/A02/euthyphro/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
    "expected": 280,
    "found": 1,
    "name": "speech_cuts",
+   "parts": {
+    "euthyphro": {
+     "checked": 280,
+     "cmd": "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_stages/d28e54fc6eb3/euthyphro/A02/euthyphro/burnet_speakers.json",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 280,
+     "key": null,
+     "log_sha": "bdf3d95d8361"
+    }
+   },
    "program": "tools/speaker_align.py",
    "program_sha": "e028ff36272a",
    "reports": {
     "euthyphro": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/euthyphro/A05/euthyphro/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/euthyphro/A05/euthyphro/speech_cuts.log",
      "sha": "bdf3d95d8361"
     }
    },
-   "run_id": "5b6cfca78b70",
+   "run_id": "8aecf1193851",
    "sources": {
     "perseus_grc": {
      "sha": "45ea0a0f2951"
@@ -60,26 +82,37 @@
   {
    "checked": 280,
    "cmd": [
-    "python3 tools/tr_align.py --greek euthyphro"
+    "python3 tools/tr_align.py --greek --dialogue euthyphro"
    ],
    "error": "",
    "exit": 0,
    "expected": 280,
    "found": 56,
    "name": "cuts",
+   "parts": {
+    "euthyphro": {
+     "checked": 280,
+     "cmd": "python3 tools/tr_align.py --greek --dialogue euthyphro",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 280,
+     "key": "9b445a14c7e3",
+     "log_sha": "f1493811a917"
+    }
+   },
    "program": "tools/tr_align.py",
-   "program_sha": "7f275ea8875c",
+   "program_sha": "1cd68bf9783c",
    "reports": {
     "euthyphro": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/euthyphro/A05/euthyphro/cuts.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/euthyphro/A05/euthyphro/cuts.log",
      "sha": "f1493811a917"
     }
    },
-   "run_id": "5b6cfca78b70",
+   "run_id": "8aecf1193851",
    "sources": {}
   }
  ],
- "run_id": "5b6cfca78b70",
+ "run_id": "8aecf1193851",
  "snapshot": {
   "sections": {
    "-": "e274a87385fb"

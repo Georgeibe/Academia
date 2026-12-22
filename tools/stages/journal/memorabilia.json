@@ -2279,30 +2279,30 @@
     "stage definition": "ac5f02cfe8fd",
     "stages.py:cuts": "66fcd4a0ef8c",
     "stages.py:tr_read": "4321d8ec0baf",
-    "tools/tr_align.py": "9da41d04bfb9",
+    "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_read.py": "d2a626da5218"
+    "tools/tr_read.py": "fa428f623e25"
    },
    "checked": {
     "cuts": 1824
    },
-   "commit": "e59bd165",
+   "commit": "f57112dd",
    "counts": {
-    "accepted": 1,
+    "accepted": 9,
     "fixed": 0,
-    "found": 1,
+    "found": 9,
     "unresolved": 0
    },
    "data": {
-    "memorabilia-1.json": "ccfe80fef9d0",
-    "memorabilia-2.json": "8aaaa9104764",
-    "memorabilia-3.json": "025c7cc7a91e",
-    "memorabilia-4.json": "9edd2fb16c61"
+    "memorabilia-1.json": "9e9deb5a282b",
+    "memorabilia-2.json": "93ef454fc369",
+    "memorabilia-3.json": "618d948e9106",
+    "memorabilia-4.json": "803ca0970d6e"
    },
    "date": "2026-12-22",
-   "decisions_sha": "b238ef4bcc05",
+   "decisions_sha": "541e01e8d758",
    "evidence": "tools/stages/evidence/memorabilia/A05.decisions.tsv",
-   "items_sha": "5c3bbbad4ac9",
+   "items_sha": "b105c63fd494",
    "mode": "delta",
    "producers": [
     {
@@ -2325,7 +2325,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 432,
-       "key": "6039775968cf",
+       "key": "d5a63eb0fb00",
        "log_sha": "d0385584c9a4"
       },
       "memorabilia-2": {
@@ -2334,7 +2334,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 456,
-       "key": "6039775968cf",
+       "key": "d5a63eb0fb00",
        "log_sha": "d4be87879ad3"
       },
       "memorabilia-3": {
@@ -2343,7 +2343,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 528,
-       "key": "6039775968cf",
+       "key": "d5a63eb0fb00",
        "log_sha": "833dd61e4bc7"
       },
       "memorabilia-4": {
@@ -2352,36 +2352,36 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 408,
-       "key": "6039775968cf",
+       "key": "d5a63eb0fb00",
        "log_sha": "d29ddd1926bb"
       }
      },
      "program": "tools/tr_align.py",
-     "program_sha": "9da41d04bfb9",
+     "program_sha": "1cd68bf9783c",
      "reports": {
       "memorabilia-1": {
-       "path": "/tmp/int_out/c85f26f55948/memorabilia/A05/memorabilia-1/cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/memorabilia/A05/memorabilia-1/cuts.log",
        "sha": "d0385584c9a4"
       },
       "memorabilia-2": {
-       "path": "/tmp/int_out/c85f26f55948/memorabilia/A05/memorabilia-2/cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/memorabilia/A05/memorabilia-2/cuts.log",
        "sha": "d4be87879ad3"
       },
       "memorabilia-3": {
-       "path": "/tmp/int_out/c85f26f55948/memorabilia/A05/memorabilia-3/cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/memorabilia/A05/memorabilia-3/cuts.log",
        "sha": "833dd61e4bc7"
       },
       "memorabilia-4": {
-       "path": "/tmp/int_out/c85f26f55948/memorabilia/A05/memorabilia-4/cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/memorabilia/A05/memorabilia-4/cuts.log",
        "sha": "d29ddd1926bb"
       }
      },
-     "run_id": "470b8818fd7c",
+     "run_id": "46d308142f46",
      "sources": {}
     }
    ],
-   "receipt_sha": "c36ab7941e89",
-   "reports_confirmed": "2026-12-22T15:46:41",
+   "receipt_sha": "995124860536",
+   "reports_confirmed": "2026-12-22T18:51:10",
    "rules": {
     "tools/tr_section_moves.tsv": "e3b0c44298fc",
     "tools/tr_typos.tsv": "e3b0c44298fc"
@@ -2532,7 +2532,7 @@
      "1:7.3": "a0c54e4e973b",
      "1:7.4": "a3db5db161ca",
      "1:7.5": "a18df6c688e2",
-     "2:1.1": "61c82ff047e9",
+     "2:1.1": "c36de4934264",
      "2:1.10": "0d619d20f476",
      "2:1.11": "408c11a6a90b",
      "2:1.12": "ab0177385911",
@@ -2540,7 +2540,7 @@
      "2:1.14": "ea17bbda69bb",
      "2:1.15": "81dade442f75",
      "2:1.16": "d5b836c78bd7",
-     "2:1.17": "106c223a53b0",
+     "2:1.17": "3c4f2f970e64",
      "2:1.18": "9a5b761c2257",
      "2:1.19": "549f3c5b81d9",
      "2:1.2": "a1eb7ee57983",
@@ -2548,7 +2548,7 @@
      "2:1.21": "80b2e73d72df",
      "2:1.22": "4332d3184ef6",
      "2:1.23": "6b7db45afe4e",
-     "2:1.24": "0f8971ecdd0f",
+     "2:1.24": "a052cf1f3d0c",
      "2:1.25": "68831eea8161",
      "2:1.26": "84fcfdc18160",
      "2:1.27": "03ea3af8d1e4",
@@ -2607,7 +2607,7 @@
      "2:3.9": "b6e32f5a87ac",
      "2:4.1": "c8e5db7fc472",
      "2:4.2": "e71d1c7c8720",
-     "2:4.3": "499416b03fab",
+     "2:4.3": "7aa3ec886a23",
      "2:4.4": "8791c1c310db",
      "2:4.5": "8ee48f31621d",
      "2:4.6": "bee0bc451716",
@@ -2636,7 +2636,7 @@
      "2:6.24": "b89ba5060301",
      "2:6.25": "f560dffe355a",
      "2:6.26": "99d0a2142b65",
-     "2:6.27": "d8f35cba70ec",
+     "2:6.27": "917179dafd01",
      "2:6.28": "018aa78b4f9b",
      "2:6.29": "e41dce4616dd",
      "2:6.3": "cd2151b06641",
@@ -2649,7 +2649,7 @@
      "2:6.36": "bcb4867b36a3",
      "2:6.37": "e5d42d92c367",
      "2:6.38": "8710d9bf06c3",
-     "2:6.39": "0195ac0f0185",
+     "2:6.39": "3bf295e07b1d",
      "2:6.4": "726fded49f40",
      "2:6.5": "dfec323702a2",
      "2:6.6": "9276b9bf8f95",
@@ -2669,7 +2669,7 @@
      "2:7.6": "0b50bffe491d",
      "2:7.7": "f9b532622214",
      "2:7.8": "5dd81d6f3646",
-     "2:7.9": "fa04e09d7441",
+     "2:7.9": "2141622e68ec",
      "2:8.1": "6c7dba7f4f06",
      "2:8.2": "cbc4a3bc5189",
      "2:8.3": "d304431d1f08",
@@ -2680,7 +2680,7 @@
      "2:9.2": "707b89cf0483",
      "2:9.3": "0fc4752ba612",
      "2:9.4": "28b293cceef0",
-     "2:9.5": "2fb590229141",
+     "2:9.5": "e4ba52bca542",
      "2:9.6": "ae86153a2325",
      "2:9.7": "37bb3ce31ea6",
      "2:9.8": "a0017720e9b7",
@@ -4830,10 +4830,10 @@
      "4:ru:8.9": "e88d962273a1"
     }
    },
-   "status": "PASS",
+   "status": "PARTIAL",
    "type": "ai",
    "undecided": 0,
-   "why": ""
+   "why": "sense read beside the Greek: 0 of 1824 sections; the rest is still to be read (tr_read.py coverage memorabilia)"
   },
   "A06": {
    "algo": {

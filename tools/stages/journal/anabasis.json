@@ -5078,35 +5078,37 @@
   },
   "A05": {
    "algo": {
-    "stage definition": "b60fab5d5008",
+    "stage definition": "ac5f02cfe8fd",
     "stages.py:cuts": "66fcd4a0ef8c",
-    "tools/tr_align.py": "9da41d04bfb9",
-    "tools/tr_check.py": "18244b73ce97"
+    "stages.py:tr_read": "4321d8ec0baf",
+    "tools/tr_align.py": "1cd68bf9783c",
+    "tools/tr_check.py": "18244b73ce97",
+    "tools/tr_read.py": "fa428f623e25"
    },
    "checked": {
     "cuts": 4407
    },
-   "commit": "53a347af",
+   "commit": "f57112dd",
    "counts": {
-    "accepted": 194,
+    "accepted": 219,
     "fixed": 0,
-    "found": 194,
+    "found": 219,
     "unresolved": 0
    },
    "data": {
-    "anabasis-1.json": "6eb30476b8ce",
-    "anabasis-2.json": "9120fc3f91ae",
-    "anabasis-3.json": "e869cdb435bf",
-    "anabasis-4.json": "33b95f70cbf5",
-    "anabasis-5.json": "cc1f1eed41fe",
-    "anabasis-6.json": "af04e06e543a",
-    "anabasis-7.json": "0634a75d04e6"
+    "anabasis-1.json": "210d6ebb146b",
+    "anabasis-2.json": "b824bd7f09bb",
+    "anabasis-3.json": "0eed50492fce",
+    "anabasis-4.json": "1c617e9fa10f",
+    "anabasis-5.json": "a889bfb24a21",
+    "anabasis-6.json": "6e52eb00fad7",
+    "anabasis-7.json": "84c5491b6169"
    },
    "date": "2026-12-22",
-   "decisions_sha": "4fbaaa98db01",
+   "decisions_sha": "beee2180b624",
    "evidence": "tools/stages/evidence/anabasis/A05.decisions.tsv",
-   "items_sha": "e1d9c2e606f1",
-   "mode": "full",
+   "items_sha": "bba7475cc8e9",
+   "mode": "delta",
    "producers": [
     {
      "checked": 4407,
@@ -5122,7 +5124,7 @@
      "error": "",
      "exit": 0,
      "expected": 4407,
-     "found": 194,
+     "found": 196,
      "name": "cuts",
      "parts": {
       "anabasis-1": {
@@ -5131,8 +5133,8 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 615,
-       "key": "7dba6a26b1f5",
-       "log_sha": "d676b0db216b"
+       "key": "c5b3fd44dd84",
+       "log_sha": "45c2d91aa7af"
       },
       "anabasis-2": {
        "checked": 519,
@@ -5140,8 +5142,8 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 519,
-       "key": "7dba6a26b1f5",
-       "log_sha": "e7529ee77e17"
+       "key": "c5b3fd44dd84",
+       "log_sha": "d2da31099817"
       },
       "anabasis-3": {
        "checked": 519,
@@ -5149,8 +5151,8 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 519,
-       "key": "7dba6a26b1f5",
-       "log_sha": "2569e36f91aa"
+       "key": "c5b3fd44dd84",
+       "log_sha": "5b1358cd1a3a"
       },
       "anabasis-4": {
        "checked": 690,
@@ -5158,7 +5160,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 690,
-       "key": "7dba6a26b1f5",
+       "key": "c5b3fd44dd84",
        "log_sha": "f4055649698e"
       },
       "anabasis-5": {
@@ -5167,7 +5169,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 657,
-       "key": "7dba6a26b1f5",
+       "key": "c5b3fd44dd84",
        "log_sha": "65d697c51edf"
       },
       "anabasis-6": {
@@ -5176,7 +5178,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 525,
-       "key": "7dba6a26b1f5",
+       "key": "c5b3fd44dd84",
        "log_sha": "3777035846ea"
       },
       "anabasis-7": {
@@ -5185,51 +5187,51 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 882,
-       "key": "7dba6a26b1f5",
+       "key": "c5b3fd44dd84",
        "log_sha": "1c0475d505c7"
       }
      },
      "program": "tools/tr_align.py",
-     "program_sha": "9da41d04bfb9",
+     "program_sha": "1cd68bf9783c",
      "reports": {
       "anabasis-1": {
-       "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A05/anabasis-1/cuts.log",
-       "sha": "d676b0db216b"
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A05/anabasis-1/cuts.log",
+       "sha": "45c2d91aa7af"
       },
       "anabasis-2": {
-       "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A05/anabasis-2/cuts.log",
-       "sha": "e7529ee77e17"
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A05/anabasis-2/cuts.log",
+       "sha": "d2da31099817"
       },
       "anabasis-3": {
-       "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A05/anabasis-3/cuts.log",
-       "sha": "2569e36f91aa"
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A05/anabasis-3/cuts.log",
+       "sha": "5b1358cd1a3a"
       },
       "anabasis-4": {
-       "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A05/anabasis-4/cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A05/anabasis-4/cuts.log",
        "sha": "f4055649698e"
       },
       "anabasis-5": {
-       "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A05/anabasis-5/cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A05/anabasis-5/cuts.log",
        "sha": "65d697c51edf"
       },
       "anabasis-6": {
-       "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A05/anabasis-6/cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A05/anabasis-6/cuts.log",
        "sha": "3777035846ea"
       },
       "anabasis-7": {
-       "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A05/anabasis-7/cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A05/anabasis-7/cuts.log",
        "sha": "1c0475d505c7"
       }
      },
-     "run_id": "7bbe345dcb6e",
+     "run_id": "3c3d8af123ae",
      "sources": {}
     }
    ],
-   "receipt_sha": "5d16fbf4b5c8",
-   "reports_confirmed": "2026-12-22T15:54:04",
+   "receipt_sha": "a59e7fad853e",
+   "reports_confirmed": "2026-12-22T18:51:10",
    "rules": {
     "tools/tr_section_moves.tsv": "8308ce54df8d",
-    "tools/tr_typos.tsv": "bef9284404a3"
+    "tools/tr_typos.tsv": "1983c33d8727"
    },
    "snapshot": {
     "greek": {
@@ -6207,7 +6209,7 @@
      "5:7.7": "a31ecb1a1b74",
      "5:7.8": "804586c2b4e8",
      "5:7.9": "6fed096c798b",
-     "5:8.1": "d923d1a0685c",
+     "5:8.1": "7bceb2467b1c",
      "5:8.10": "07adb1fb99fc",
      "5:8.11": "41a82d565d32",
      "5:8.12": "1d98c654c1e7",
@@ -6390,7 +6392,7 @@
      "6:6.25": "fec279e1741c",
      "6:6.26": "9fd480d8b3ec",
      "6:6.27": "f11ecd0c1db8",
-     "6:6.28": "cf0f0e759914",
+     "6:6.28": "90cd5371f4ef",
      "6:6.29": "540990945ace",
      "6:6.3": "88d40ad5de8e",
      "6:6.30": "e42382a1881f",
@@ -6678,7 +6680,7 @@
      "7:7.9": "82cb79a33b13",
      "7:8.1": "78f6e3164d42",
      "7:8.10": "df3435b700a7",
-     "7:8.11": "122ad10a7b27",
+     "7:8.11": "73d474dcb1ec",
      "7:8.12": "e71877c38c46",
      "7:8.13": "ff59ae11ce61",
      "7:8.14": "fa6d48f520c6",
@@ -7133,7 +7135,7 @@
      "1:ru:1.6": "b37807ce8d83",
      "1:ru:1.7": "85d614d45fed",
      "1:ru:1.8": "b594f8c522b8",
-     "1:ru:1.9": "c749b915d2ba",
+     "1:ru:1.9": "154e796c4e52",
      "1:ru:10.1": "0b08305d0dae",
      "1:ru:10.10": "be46772f7ffe",
      "1:ru:10.11": "c6b321b3dfb3",
@@ -7501,7 +7503,7 @@
      "2:en:6.7": "177f3175e881",
      "2:en:6.8": "c31276041f8e",
      "2:en:6.9": "114b7a9a0b7a",
-     "2:ka:1.1": "3c6c63762a36",
+     "2:ka:1.1": "a18f92492f35",
      "2:ka:1.10": "e8cfbedeedb2",
      "2:ka:1.11": "d2bb2ba9caec",
      "2:ka:1.12": "420dc5d5ff63",
@@ -7541,7 +7543,7 @@
      "2:ka:2.3": "f656ba409308",
      "2:ka:2.4": "c8a356fc9203",
      "2:ka:2.5": "0f72ab1cdd11",
-     "2:ka:2.6": "859ef41086b5",
+     "2:ka:2.6": "1ca4052cb2f0",
      "2:ka:2.7": "695f9cc267c9",
      "2:ka:2.8": "30bd7d9678cb",
      "2:ka:2.9": "778e4f08098e",
@@ -7674,7 +7676,7 @@
      "2:ka:6.7": "92b3db01a232",
      "2:ka:6.8": "c3aa4900a762",
      "2:ka:6.9": "8b0e16c25318",
-     "2:ru:1.1": "d47b4451d3c4",
+     "2:ru:1.1": "9c1ccdbbf0a6",
      "2:ru:1.10": "b815a899b586",
      "2:ru:1.11": "d27b48b71d66",
      "2:ru:1.12": "338d04e5e3d0",
@@ -7684,7 +7686,7 @@
      "2:ru:1.16": "5a36597f2254",
      "2:ru:1.17": "dda9f39d13e5",
      "2:ru:1.18": "63a2bf9fba38",
-     "2:ru:1.19": "39a0d37eaa75",
+     "2:ru:1.19": "636a0b928047",
      "2:ru:1.2": "6c0676249650",
      "2:ru:1.20": "17af25a62e9d",
      "2:ru:1.21": "0e1ff98dd644",
@@ -7714,7 +7716,7 @@
      "2:ru:2.3": "d8397d4d2939",
      "2:ru:2.4": "95b0e814fe6f",
      "2:ru:2.5": "e2162753791a",
-     "2:ru:2.6": "cd6b8b82fddd",
+     "2:ru:2.6": "d2287c3d6f27",
      "2:ru:2.7": "44d25ea4b706",
      "2:ru:2.8": "e454e09cf4e6",
      "2:ru:2.9": "a4c09eb24188",
@@ -8020,7 +8022,7 @@
      "3:en:5.7": "c5d37719bcbc",
      "3:en:5.8": "d3200d479074",
      "3:en:5.9": "711a229ccbc0",
-     "3:ka:1.1": "4ccde9d542be",
+     "3:ka:1.1": "6892211fc084",
      "3:ka:1.10": "82de6f27e2dd",
      "3:ka:1.11": "7f21e06b60a5",
      "3:ka:1.12": "f79a19ce2c25",
@@ -8193,7 +8195,7 @@
      "3:ka:5.7": "f7406ab0c2e3",
      "3:ka:5.8": "005e32fa93e6",
      "3:ka:5.9": "3d44ae44898f",
-     "3:ru:1.1": "b62aee8b8614",
+     "3:ru:1.1": "9e76755edf66",
      "3:ru:1.10": "be19db89e962",
      "3:ru:1.11": "def38c3e3383",
      "3:ru:1.12": "04376dc2bae0",
@@ -8596,7 +8598,7 @@
      "4:en:8.7": "cd7b3434681b",
      "4:en:8.8": "3951302a6855",
      "4:en:8.9": "28f3afd7ffd4",
-     "4:ka:1.1": "3dc88a810ff5",
+     "4:ka:1.1": "f81372f35638",
      "4:ka:1.10": "46077f40fbd6",
      "4:ka:1.11": "2aae1a1103b4",
      "4:ka:1.12": "d13b350c6ac0",
@@ -8607,7 +8609,7 @@
      "4:ka:1.17": "2a4344ed1ff8",
      "4:ka:1.18": "15b52358d577",
      "4:ka:1.19": "a28e21afaf90",
-     "4:ka:1.2": "d2c0d98cfd48",
+     "4:ka:1.2": "dd8a0a69ab86",
      "4:ka:1.20": "56d763282525",
      "4:ka:1.21": "73ce020ce711",
      "4:ka:1.22": "b723859d67a8",
@@ -8617,8 +8619,8 @@
      "4:ka:1.26": "3b627e88f14b",
      "4:ka:1.27": "9f02751ed7ec",
      "4:ka:1.28": "32f16b906b3e",
-     "4:ka:1.3": "26ca2ff442a9",
-     "4:ka:1.4": "7524b75b7687",
+     "4:ka:1.3": "1ede49cab846",
+     "4:ka:1.4": "e04afbe6df5e",
      "4:ka:1.5": "65a00b2fcef2",
      "4:ka:1.6": "8ad5855c0bd6",
      "4:ka:1.7": "f0d9d2a3c837",
@@ -8826,7 +8828,7 @@
      "4:ka:8.7": "41e38a9fb490",
      "4:ka:8.8": "1b8dcaa8c077",
      "4:ka:8.9": "e479b941822d",
-     "4:ru:1.1": "9af9d6b7e2af",
+     "4:ru:1.1": "59d18f388850",
      "4:ru:1.10": "20d6e8618779",
      "4:ru:1.11": "b7768d050d24",
      "4:ru:1.12": "8afa3ecd7e86",
@@ -8837,7 +8839,7 @@
      "4:ru:1.17": "e5b02cece688",
      "4:ru:1.18": "e0954beffb92",
      "4:ru:1.19": "10f9c5b9b181",
-     "4:ru:1.2": "afe7b44b663f",
+     "4:ru:1.2": "f7bc6617ba87",
      "4:ru:1.20": "733541eee864",
      "4:ru:1.21": "929f4e3335c0",
      "4:ru:1.22": "58bd4ef5e15d",
@@ -8847,8 +8849,8 @@
      "4:ru:1.26": "806cdb856a08",
      "4:ru:1.27": "2ac8737ec3dc",
      "4:ru:1.28": "920b3791dbf6",
-     "4:ru:1.3": "7ccb39234007",
-     "4:ru:1.4": "ca4f92eddd5a",
+     "4:ru:1.3": "0b5d6cb3886f",
+     "4:ru:1.4": "34ee8f63fe60",
      "4:ru:1.5": "deeb6eab2564",
      "4:ru:1.6": "652ba3043959",
      "4:ru:1.7": "8a9856d5822f",
@@ -9275,7 +9277,7 @@
      "5:en:8.7": "a3bdc7a25398",
      "5:en:8.8": "b28e56d4f5a9",
      "5:en:8.9": "ce3dc1f91deb",
-     "5:ka:1.1": "13f0e20aa6dd",
+     "5:ka:1.1": "0285f804d891",
      "5:ka:1.10": "cbc0506d7eaa",
      "5:ka:1.11": "5f7b9ae8a989",
      "5:ka:1.12": "21c2837ff70e",
@@ -9390,7 +9392,7 @@
      "5:ka:5.24": "0cbe433e0f63",
      "5:ka:5.25": "dfdffd801380",
      "5:ka:5.3": "954d2270a0f9",
-     "5:ka:5.4": "831940f4e17e",
+     "5:ka:5.4": "5447d61e0531",
      "5:ka:5.5": "c0a22dfb4f4d",
      "5:ka:5.6": "e4cda2ec5d19",
      "5:ka:5.7": "8fcb922db7b8",
@@ -9494,7 +9496,7 @@
      "5:ka:8.7": "2c93ee612bb1",
      "5:ka:8.8": "1604bcf6683f",
      "5:ka:8.9": "cf6d0c63d8c9",
-     "5:ru:1.1": "405281ddbcd0",
+     "5:ru:1.1": "9430d559447d",
      "5:ru:1.10": "b9146e8ece64",
      "5:ru:1.11": "8c318163e2a0",
      "5:ru:1.12": "e780f03e6619",
@@ -9609,7 +9611,7 @@
      "5:ru:5.24": "735a6f65a355",
      "5:ru:5.25": "34358a11c3ca",
      "5:ru:5.3": "7c2806f3c1c9",
-     "5:ru:5.4": "8b08b4a43923",
+     "5:ru:5.4": "435782c23a71",
      "5:ru:5.5": "6c1aaba2de9a",
      "5:ru:5.6": "8cb0cf46f6b8",
      "5:ru:5.7": "19f0ef4da24e",
@@ -9663,7 +9665,7 @@
      "5:ru:7.17": "fe2b32d39766",
      "5:ru:7.18": "dce729883b9b",
      "5:ru:7.19": "ff7a9d8d09b1",
-     "5:ru:7.2": "930c025bdcea",
+     "5:ru:7.2": "c035a4343256",
      "5:ru:7.20": "1068bc0f066b",
      "5:ru:7.21": "0593e387609b",
      "5:ru:7.22": "02966bfd3efe",
@@ -10532,7 +10534,7 @@
      "7:en:8.7": "26daadbb16a3",
      "7:en:8.8": "cc99f0a6b237",
      "7:en:8.9": "1395f87ed124",
-     "7:ka:1.1": "a7d1290d8d62",
+     "7:ka:1.1": "5a448b63ec14",
      "7:ka:1.10": "2120d51f0bf5",
      "7:ka:1.11": "6e66dd7a10a9",
      "7:ka:1.12": "82eaddac5fb6",
@@ -10826,7 +10828,7 @@
      "7:ka:8.7": "b1803c215b74",
      "7:ka:8.8": "515384d969f8",
      "7:ka:8.9": "3deb818df4bd",
-     "7:ru:1.1": "258793e2b1d3",
+     "7:ru:1.1": "53ccc737579c",
      "7:ru:1.10": "0df28f212eac",
      "7:ru:1.11": "55be34238033",
      "7:ru:1.12": "3c8482e0b492",
@@ -11122,10 +11124,10 @@
      "7:ru:8.9": "d666cbeaede6"
     }
    },
-   "status": "PASS",
+   "status": "PARTIAL",
    "type": "ai",
    "undecided": 0,
-   "why": ""
+   "why": "sense read beside the Greek: 24 of 4407 sections; the rest is still to be read (tr_read.py coverage anabasis)"
   },
   "A06": {
    "algo": {

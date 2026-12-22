@@ -1,7 +1,7 @@
 {
- "commit": "e62112b",
+ "commit": "f57112dd",
  "data": {
-  "sophist.json": "ff8c9d834c65"
+  "sophist.json": "0ca7cf2973f4"
  },
  "date": "2026-12-22",
  "items_sha": "df35976ba96e",
@@ -10,22 +10,33 @@
   {
    "checked": 1048,
    "cmd": [
-    "python3 tools/speaker_check.py sophist /tmp/anagnosis_stages/f21e94f41fc6/sophist/A02/sophist/burnet_speakers.json"
+    "python3 tools/speaker_check.py sophist /tmp/anagnosis_stages/d28e54fc6eb3/sophist/A02/sophist/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
    "expected": 1048,
    "found": 4,
    "name": "speakers",
+   "parts": {
+    "sophist": {
+     "checked": 1048,
+     "cmd": "python3 tools/speaker_check.py sophist /tmp/anagnosis_stages/d28e54fc6eb3/sophist/A02/sophist/burnet_speakers.json",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 1048,
+     "key": null,
+     "log_sha": "3e7b286c04aa"
+    }
+   },
    "program": "tools/speaker_check.py",
    "program_sha": "fe7cab298971",
    "reports": {
     "sophist": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A05/sophist/speakers.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/sophist/A05/sophist/speakers.log",
      "sha": "3e7b286c04aa"
     }
    },
-   "run_id": "4871fe542939",
+   "run_id": "96b81198f371",
    "sources": {
     "perseus_grc": {
      "sha": "83a44ba4eb09"
@@ -35,22 +46,33 @@
   {
    "checked": 1048,
    "cmd": [
-    "python3 tools/speaker_align.py sophist /tmp/anagnosis_stages/f21e94f41fc6/sophist/A02/sophist/burnet_speakers.json"
+    "python3 tools/speaker_align.py sophist /tmp/anagnosis_stages/d28e54fc6eb3/sophist/A02/sophist/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
    "expected": 1048,
    "found": 1,
    "name": "speech_cuts",
+   "parts": {
+    "sophist": {
+     "checked": 1048,
+     "cmd": "python3 tools/speaker_align.py sophist /tmp/anagnosis_stages/d28e54fc6eb3/sophist/A02/sophist/burnet_speakers.json",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 1048,
+     "key": null,
+     "log_sha": "21941b63f1b0"
+    }
+   },
    "program": "tools/speaker_align.py",
    "program_sha": "e028ff36272a",
    "reports": {
     "sophist": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A05/sophist/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/sophist/A05/sophist/speech_cuts.log",
      "sha": "21941b63f1b0"
     }
    },
-   "run_id": "4871fe542939",
+   "run_id": "96b81198f371",
    "sources": {
     "perseus_grc": {
      "sha": "83a44ba4eb09"
@@ -60,26 +82,37 @@
   {
    "checked": 1048,
    "cmd": [
-    "python3 tools/tr_align.py --greek sophist"
+    "python3 tools/tr_align.py --greek --dialogue sophist"
    ],
    "error": "",
    "exit": 0,
    "expected": 1048,
    "found": 65,
    "name": "cuts",
+   "parts": {
+    "sophist": {
+     "checked": 1048,
+     "cmd": "python3 tools/tr_align.py --greek --dialogue sophist",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 1048,
+     "key": "f9474173b9e8",
+     "log_sha": "45ceaf210354"
+    }
+   },
    "program": "tools/tr_align.py",
-   "program_sha": "7f275ea8875c",
+   "program_sha": "1cd68bf9783c",
    "reports": {
     "sophist": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A05/sophist/cuts.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/sophist/A05/sophist/cuts.log",
      "sha": "45ceaf210354"
     }
    },
-   "run_id": "4871fe542939",
+   "run_id": "96b81198f371",
    "sources": {}
   }
  ],
- "run_id": "4871fe542939",
+ "run_id": "96b81198f371",
  "snapshot": {
   "sections": {
    "-": "fce167be76eb"

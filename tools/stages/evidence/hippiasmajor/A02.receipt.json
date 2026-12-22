@@ -1,7 +1,7 @@
 {
- "commit": "e62112b",
+ "commit": "f57112dd",
  "data": {
-  "hippiasmajor.json": "e848e0cabb39"
+  "hippiasmajor.json": "b315e76ff2ad"
  },
  "date": "2026-12-22",
  "items_sha": "d7e595f54ec3",
@@ -10,22 +10,33 @@
   {
    "checked": 119,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/hippiasmajor/A02/hippiasmajor/mtp hippiasmajor"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/mtp hippiasmajor"
    ],
    "error": "",
    "exit": 0,
    "expected": 119,
    "found": 1,
    "name": "mtp",
+   "parts": {
+    "hippiasmajor": {
+     "checked": 119,
+     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/mtp hippiasmajor",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 119,
+     "key": "1c09b7960b86",
+     "log_sha": "5e2081226a41"
+    }
+   },
    "program": "tools/eval/mtp_corpus_compare.py",
    "program_sha": "c465c1c543ec",
    "reports": {
     "hippiasmajor": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/hippiasmajor/A02/hippiasmajor/mtp/diffs.tsv",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/mtp/diffs.tsv",
      "sha": "b2bfa55b72ac"
     }
    },
-   "run_id": "1090752e9ab4",
+   "run_id": "09f4818366cc",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -35,22 +46,33 @@
   {
    "checked": 8454,
    "cmd": [
-    "python3 tools/burnet_compare.py hippiasmajor /tmp/gt/canonical-greekLit/data/tlg0059/tlg025/tlg0059.tlg025.perseus-grc2.xml /tmp/anagnosis_stages/f21e94f41fc6/hippiasmajor/A02/hippiasmajor/burnet"
+    "python3 tools/burnet_compare.py hippiasmajor /tmp/gt/canonical-greekLit/data/tlg0059/tlg025/tlg0059.tlg025.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/burnet"
    ],
    "error": "",
    "exit": 0,
    "expected": 8454,
    "found": 2,
    "name": "burnet",
+   "parts": {
+    "hippiasmajor": {
+     "checked": 8454,
+     "cmd": "python3 tools/burnet_compare.py hippiasmajor /tmp/gt/canonical-greekLit/data/tlg0059/tlg025/tlg0059.tlg025.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/burnet",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 8454,
+     "key": null,
+     "log_sha": "1f58f97e4d9a"
+    }
+   },
    "program": "tools/burnet_compare.py",
    "program_sha": "766f0df9873f",
    "reports": {
     "hippiasmajor": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/hippiasmajor/A02/hippiasmajor/burnet.tsv",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/burnet.tsv",
      "sha": "14b8bbeb521d"
     }
    },
-   "run_id": "1090752e9ab4",
+   "run_id": "09f4818366cc",
    "sources": {
     "perseus_grc": {
      "sha": "1bb54eee5e5b"
@@ -58,7 +80,7 @@
    }
   }
  ],
- "run_id": "1090752e9ab4",
+ "run_id": "09f4818366cc",
  "snapshot": {
   "greek": {
    "281.1": "22e8fd1ca01b",

@@ -1,31 +1,42 @@
 {
- "commit": "e62112b",
+ "commit": "f57112dd",
  "data": {
-  "alcibiades.json": "aacab68a950b"
+  "alcibiades.json": "28a956abbb84"
  },
  "date": "2026-12-22",
- "items_sha": "1e08c14f1d10",
+ "items_sha": "1eeec2d5573f",
  "mode": "delta",
  "producers": [
   {
    "checked": 648,
    "cmd": [
-    "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A02/alcibiades/burnet_speakers.json"
+    "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/d28e54fc6eb3/alcibiades/A02/alcibiades/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
    "expected": 648,
    "found": 9,
    "name": "speakers",
+   "parts": {
+    "alcibiades": {
+     "checked": 648,
+     "cmd": "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/d28e54fc6eb3/alcibiades/A02/alcibiades/burnet_speakers.json",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 648,
+     "key": null,
+     "log_sha": "f78c09960350"
+    }
+   },
    "program": "tools/speaker_check.py",
    "program_sha": "fe7cab298971",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A05/alcibiades/speakers.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/alcibiades/A05/alcibiades/speakers.log",
      "sha": "f78c09960350"
     }
    },
-   "run_id": "f221eb6e2b97",
+   "run_id": "51d23b656a19",
    "sources": {
     "perseus_grc": {
      "sha": "a859e51b5494"
@@ -35,22 +46,33 @@
   {
    "checked": 648,
    "cmd": [
-    "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A02/alcibiades/burnet_speakers.json"
+    "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/d28e54fc6eb3/alcibiades/A02/alcibiades/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
    "expected": 648,
    "found": 3,
    "name": "speech_cuts",
+   "parts": {
+    "alcibiades": {
+     "checked": 648,
+     "cmd": "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/d28e54fc6eb3/alcibiades/A02/alcibiades/burnet_speakers.json",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 648,
+     "key": null,
+     "log_sha": "e6b0cce7d375"
+    }
+   },
    "program": "tools/speaker_align.py",
    "program_sha": "e028ff36272a",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A05/alcibiades/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/alcibiades/A05/alcibiades/speech_cuts.log",
      "sha": "e6b0cce7d375"
     }
    },
-   "run_id": "f221eb6e2b97",
+   "run_id": "51d23b656a19",
    "sources": {
     "perseus_grc": {
      "sha": "a859e51b5494"
@@ -60,26 +82,37 @@
   {
    "checked": 648,
    "cmd": [
-    "python3 tools/tr_align.py --greek alcibiades"
+    "python3 tools/tr_align.py --greek --dialogue alcibiades"
    ],
    "error": "",
    "exit": 0,
    "expected": 648,
    "found": 71,
    "name": "cuts",
-   "program": "tools/tr_align.py",
-   "program_sha": "7f275ea8875c",
-   "reports": {
+   "parts": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A05/alcibiades/cuts.log",
-     "sha": "4048732b0bf9"
+     "checked": 648,
+     "cmd": "python3 tools/tr_align.py --greek --dialogue alcibiades",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 648,
+     "key": "b1d5d754edfa",
+     "log_sha": "aa4ee1c958f0"
     }
    },
-   "run_id": "f221eb6e2b97",
+   "program": "tools/tr_align.py",
+   "program_sha": "1cd68bf9783c",
+   "reports": {
+    "alcibiades": {
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/alcibiades/A05/alcibiades/cuts.log",
+     "sha": "aa4ee1c958f0"
+    }
+   },
+   "run_id": "51d23b656a19",
    "sources": {}
   }
  ],
- "run_id": "f221eb6e2b97",
+ "run_id": "51d23b656a19",
  "snapshot": {
   "sections": {
    "-": "050527e4ab87"

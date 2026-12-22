@@ -196,7 +196,7 @@
     "burnet": 8454,
     "mtp": 119
    },
-   "commit": "e62112b",
+   "commit": "f57112dd",
    "counts": {
     "accepted": 0,
     "fixed": 4,
@@ -204,7 +204,7 @@
     "unresolved": 0
    },
    "data": {
-    "hippiasmajor.json": "e848e0cabb39"
+    "hippiasmajor.json": "b315e76ff2ad"
    },
    "date": "2026-12-22",
    "decisions_sha": "08dbbfbecfb6",
@@ -215,22 +215,33 @@
     {
      "checked": 119,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/hippiasmajor/A02/hippiasmajor/mtp hippiasmajor"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/mtp hippiasmajor"
      ],
      "error": "",
      "exit": 0,
      "expected": 119,
      "found": 1,
      "name": "mtp",
+     "parts": {
+      "hippiasmajor": {
+       "checked": 119,
+       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/mtp hippiasmajor",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 119,
+       "key": "1c09b7960b86",
+       "log_sha": "5e2081226a41"
+      }
+     },
      "program": "tools/eval/mtp_corpus_compare.py",
      "program_sha": "c465c1c543ec",
      "reports": {
       "hippiasmajor": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/hippiasmajor/A02/hippiasmajor/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/mtp/diffs.tsv",
        "sha": "b2bfa55b72ac"
       }
      },
-     "run_id": "1090752e9ab4",
+     "run_id": "09f4818366cc",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -240,22 +251,33 @@
     {
      "checked": 8454,
      "cmd": [
-      "python3 tools/burnet_compare.py hippiasmajor /tmp/gt/canonical-greekLit/data/tlg0059/tlg025/tlg0059.tlg025.perseus-grc2.xml /tmp/anagnosis_stages/f21e94f41fc6/hippiasmajor/A02/hippiasmajor/burnet"
+      "python3 tools/burnet_compare.py hippiasmajor /tmp/gt/canonical-greekLit/data/tlg0059/tlg025/tlg0059.tlg025.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/burnet"
      ],
      "error": "",
      "exit": 0,
      "expected": 8454,
      "found": 2,
      "name": "burnet",
+     "parts": {
+      "hippiasmajor": {
+       "checked": 8454,
+       "cmd": "python3 tools/burnet_compare.py hippiasmajor /tmp/gt/canonical-greekLit/data/tlg0059/tlg025/tlg0059.tlg025.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/burnet",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 8454,
+       "key": null,
+       "log_sha": "1f58f97e4d9a"
+      }
+     },
      "program": "tools/burnet_compare.py",
      "program_sha": "766f0df9873f",
      "reports": {
       "hippiasmajor": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/hippiasmajor/A02/hippiasmajor/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/burnet.tsv",
        "sha": "14b8bbeb521d"
       }
      },
-     "run_id": "1090752e9ab4",
+     "run_id": "09f4818366cc",
      "sources": {
       "perseus_grc": {
        "sha": "1bb54eee5e5b"
@@ -263,8 +285,8 @@
      }
     }
    ],
-   "receipt_sha": "ddf3de0c0565",
-   "reports_confirmed": "2026-12-22T15:21:24",
+   "receipt_sha": "1b4fa4500d37",
+   "reports_confirmed": "2026-12-22T18:51:31",
    "rules": {
     "tools/text_corrections.tsv": "3e5cf21507e0"
    },
@@ -731,23 +753,25 @@
   },
   "A05": {
    "algo": {
-    "stage definition": "f18830b82d7d",
+    "stage definition": "bb2afa982265",
     "stages.py:cuts": "66fcd4a0ef8c",
-    "stages.py:cuts_read": "4acd8f5c8b9e",
+    "stages.py:cuts_read": "55038cd81a5b",
     "stages.py:speaker_lines": "64c144d1f9b7",
     "stages.py:speech_cuts": "b306abcf4ba0",
+    "stages.py:tr_read": "4321d8ec0baf",
     "tools/speaker_align.py": "e028ff36272a",
     "tools/speaker_check.py": "fe7cab298971",
-    "tools/tr_align.py": "7f275ea8875c",
+    "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "64df8f9df3ab"
+    "tools/tr_moves.py": "2b033c36c57d",
+    "tools/tr_read.py": "fa428f623e25"
    },
    "checked": {
     "cuts": 476,
     "speakers": 476,
     "speech_cuts": 476
    },
-   "commit": "e62112b",
+   "commit": "f57112dd",
    "counts": {
     "accepted": 21,
     "fixed": 92,
@@ -766,22 +790,33 @@
     {
      "checked": 476,
      "cmd": [
-      "python3 tools/speaker_check.py hippiasmajor /tmp/anagnosis_stages/f21e94f41fc6/hippiasmajor/A02/hippiasmajor/burnet_speakers.json"
+      "python3 tools/speaker_check.py hippiasmajor /tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
      "expected": 476,
      "found": 6,
      "name": "speakers",
+     "parts": {
+      "hippiasmajor": {
+       "checked": 476,
+       "cmd": "python3 tools/speaker_check.py hippiasmajor /tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/burnet_speakers.json",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 476,
+       "key": null,
+       "log_sha": "a26a2e6374ae"
+      }
+     },
      "program": "tools/speaker_check.py",
      "program_sha": "fe7cab298971",
      "reports": {
       "hippiasmajor": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/hippiasmajor/A05/hippiasmajor/speakers.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A05/hippiasmajor/speakers.log",
        "sha": "a26a2e6374ae"
       }
      },
-     "run_id": "7cba3568cae8",
+     "run_id": "f48ad4767639",
      "sources": {
       "perseus_grc": {
        "sha": "1bb54eee5e5b"
@@ -791,22 +826,33 @@
     {
      "checked": 476,
      "cmd": [
-      "python3 tools/speaker_align.py hippiasmajor /tmp/anagnosis_stages/f21e94f41fc6/hippiasmajor/A02/hippiasmajor/burnet_speakers.json"
+      "python3 tools/speaker_align.py hippiasmajor /tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
      "expected": 476,
      "found": 5,
      "name": "speech_cuts",
+     "parts": {
+      "hippiasmajor": {
+       "checked": 476,
+       "cmd": "python3 tools/speaker_align.py hippiasmajor /tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A02/hippiasmajor/burnet_speakers.json",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 476,
+       "key": null,
+       "log_sha": "eea2cce9a8d2"
+      }
+     },
      "program": "tools/speaker_align.py",
      "program_sha": "e028ff36272a",
      "reports": {
       "hippiasmajor": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/hippiasmajor/A05/hippiasmajor/speech_cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A05/hippiasmajor/speech_cuts.log",
        "sha": "eea2cce9a8d2"
       }
      },
-     "run_id": "7cba3568cae8",
+     "run_id": "f48ad4767639",
      "sources": {
       "perseus_grc": {
        "sha": "1bb54eee5e5b"
@@ -816,27 +862,38 @@
     {
      "checked": 476,
      "cmd": [
-      "python3 tools/tr_align.py --greek hippiasmajor"
+      "python3 tools/tr_align.py --greek --dialogue hippiasmajor"
      ],
      "error": "",
      "exit": 0,
      "expected": 476,
      "found": 88,
      "name": "cuts",
+     "parts": {
+      "hippiasmajor": {
+       "checked": 476,
+       "cmd": "python3 tools/tr_align.py --greek --dialogue hippiasmajor",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 476,
+       "key": "e79b07b39767",
+       "log_sha": "0637db0415cd"
+      }
+     },
      "program": "tools/tr_align.py",
-     "program_sha": "7f275ea8875c",
+     "program_sha": "1cd68bf9783c",
      "reports": {
       "hippiasmajor": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/hippiasmajor/A05/hippiasmajor/cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/hippiasmajor/A05/hippiasmajor/cuts.log",
        "sha": "0637db0415cd"
       }
      },
-     "run_id": "7cba3568cae8",
+     "run_id": "f48ad4767639",
      "sources": {}
     }
    ],
-   "receipt_sha": "f73db6874063",
-   "reports_confirmed": "2026-12-22T15:35:23",
+   "receipt_sha": "9aaac4c4c6c8",
+   "reports_confirmed": "2026-12-22T18:51:02",
    "rules": {
     "tools/tr_section_moves.tsv": "ff7c56ee7ac9",
     "tools/tr_typos.tsv": "e3b0c44298fc"
@@ -1324,10 +1381,10 @@
      "ru:304e": "2d2ead0442b0"
     }
    },
-   "status": "PASS",
+   "status": "PARTIAL",
    "type": "ai",
    "undecided": 0,
-   "why": ""
+   "why": "sense read beside the Greek: 0 of 476 sections; the rest is still to be read (tr_read.py coverage hippiasmajor)"
   },
   "A06": {
    "algo": {

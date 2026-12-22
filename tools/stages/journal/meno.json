@@ -228,7 +228,7 @@
     "burnet": 9703,
     "mtp": 151
    },
-   "commit": "e62112b",
+   "commit": "f57112dd",
    "counts": {
     "accepted": 0,
     "fixed": 4,
@@ -236,7 +236,7 @@
     "unresolved": 0
    },
    "data": {
-    "meno.json": "66ec6020750b"
+    "meno.json": "0a444be76848"
    },
    "date": "2026-12-22",
    "decisions_sha": "a4eee6527323",
@@ -247,22 +247,33 @@
     {
      "checked": 151,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/meno/A02/meno/mtp meno"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/mtp meno"
      ],
      "error": "",
      "exit": 0,
      "expected": 151,
      "found": 25,
      "name": "mtp",
+     "parts": {
+      "meno": {
+       "checked": 151,
+       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/mtp meno",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 151,
+       "key": "486576b56a26",
+       "log_sha": "47e9e1a660c1"
+      }
+     },
      "program": "tools/eval/mtp_corpus_compare.py",
      "program_sha": "c465c1c543ec",
      "reports": {
       "meno": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/meno/A02/meno/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/mtp/diffs.tsv",
        "sha": "c368c6496b70"
       }
      },
-     "run_id": "66aa7c5e1de1",
+     "run_id": "ea3f931151e6",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -272,22 +283,33 @@
     {
      "checked": 9703,
      "cmd": [
-      "python3 tools/burnet_compare.py meno /tmp/gt/canonical-greekLit/data/tlg0059/tlg024/tlg0059.tlg024.perseus-grc2.xml /tmp/anagnosis_stages/f21e94f41fc6/meno/A02/meno/burnet"
+      "python3 tools/burnet_compare.py meno /tmp/gt/canonical-greekLit/data/tlg0059/tlg024/tlg0059.tlg024.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/burnet"
      ],
      "error": "",
      "exit": 0,
      "expected": 9703,
      "found": 1,
      "name": "burnet",
+     "parts": {
+      "meno": {
+       "checked": 9703,
+       "cmd": "python3 tools/burnet_compare.py meno /tmp/gt/canonical-greekLit/data/tlg0059/tlg024/tlg0059.tlg024.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/burnet",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 9703,
+       "key": null,
+       "log_sha": "258f3c0bcca0"
+      }
+     },
      "program": "tools/burnet_compare.py",
      "program_sha": "766f0df9873f",
      "reports": {
       "meno": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/meno/A02/meno/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/burnet.tsv",
        "sha": "aa7962e3c623"
       }
      },
-     "run_id": "66aa7c5e1de1",
+     "run_id": "ea3f931151e6",
      "sources": {
       "perseus_grc": {
        "sha": "709778fae0c3"
@@ -295,8 +317,8 @@
      }
     }
    ],
-   "receipt_sha": "0ce876b9ef6b",
-   "reports_confirmed": "2026-12-22T15:22:24",
+   "receipt_sha": "5a9afc308b25",
+   "reports_confirmed": "2026-12-22T18:51:33",
    "rules": {
     "tools/text_corrections.tsv": "15df449086f5"
    },
@@ -859,23 +881,25 @@
   },
   "A05": {
    "algo": {
-    "stage definition": "f18830b82d7d",
+    "stage definition": "bb2afa982265",
     "stages.py:cuts": "66fcd4a0ef8c",
-    "stages.py:cuts_read": "4acd8f5c8b9e",
+    "stages.py:cuts_read": "55038cd81a5b",
     "stages.py:speaker_lines": "64c144d1f9b7",
     "stages.py:speech_cuts": "b306abcf4ba0",
+    "stages.py:tr_read": "4321d8ec0baf",
     "tools/speaker_align.py": "e028ff36272a",
     "tools/speaker_check.py": "fe7cab298971",
-    "tools/tr_align.py": "7f275ea8875c",
+    "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "64df8f9df3ab"
+    "tools/tr_moves.py": "2b033c36c57d",
+    "tools/tr_read.py": "fa428f623e25"
    },
    "checked": {
     "cuts": 604,
     "speakers": 604,
     "speech_cuts": 604
    },
-   "commit": "e62112b",
+   "commit": "f57112dd",
    "counts": {
     "accepted": 30,
     "fixed": 103,
@@ -883,7 +907,7 @@
     "unresolved": 0
    },
    "data": {
-    "meno.json": "30796d274a21"
+    "meno.json": "0a444be76848"
    },
    "date": "2026-12-22",
    "decisions_sha": "610e1a046261",
@@ -894,22 +918,33 @@
     {
      "checked": 604,
      "cmd": [
-      "python3 tools/speaker_check.py meno /tmp/anagnosis_stages/f21e94f41fc6/meno/A02/meno/burnet_speakers.json"
+      "python3 tools/speaker_check.py meno /tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
      "expected": 604,
      "found": 7,
      "name": "speakers",
+     "parts": {
+      "meno": {
+       "checked": 604,
+       "cmd": "python3 tools/speaker_check.py meno /tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/burnet_speakers.json",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 604,
+       "key": null,
+       "log_sha": "1e0db9705e97"
+      }
+     },
      "program": "tools/speaker_check.py",
      "program_sha": "fe7cab298971",
      "reports": {
       "meno": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/meno/A05/meno/speakers.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/meno/A05/meno/speakers.log",
        "sha": "1e0db9705e97"
       }
      },
-     "run_id": "46287d68d4d6",
+     "run_id": "6ac01be6222d",
      "sources": {
       "perseus_grc": {
        "sha": "709778fae0c3"
@@ -919,22 +954,33 @@
     {
      "checked": 604,
      "cmd": [
-      "python3 tools/speaker_align.py meno /tmp/anagnosis_stages/f21e94f41fc6/meno/A02/meno/burnet_speakers.json"
+      "python3 tools/speaker_align.py meno /tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
      "expected": 604,
      "found": 9,
      "name": "speech_cuts",
+     "parts": {
+      "meno": {
+       "checked": 604,
+       "cmd": "python3 tools/speaker_align.py meno /tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/burnet_speakers.json",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 604,
+       "key": null,
+       "log_sha": "99dec937283c"
+      }
+     },
      "program": "tools/speaker_align.py",
      "program_sha": "e028ff36272a",
      "reports": {
       "meno": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/meno/A05/meno/speech_cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/meno/A05/meno/speech_cuts.log",
        "sha": "99dec937283c"
       }
      },
-     "run_id": "46287d68d4d6",
+     "run_id": "6ac01be6222d",
      "sources": {
       "perseus_grc": {
        "sha": "709778fae0c3"
@@ -944,27 +990,38 @@
     {
      "checked": 604,
      "cmd": [
-      "python3 tools/tr_align.py --greek meno"
+      "python3 tools/tr_align.py --greek --dialogue meno"
      ],
      "error": "",
      "exit": 0,
      "expected": 604,
      "found": 88,
      "name": "cuts",
+     "parts": {
+      "meno": {
+       "checked": 604,
+       "cmd": "python3 tools/tr_align.py --greek --dialogue meno",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 604,
+       "key": "97a45b0ae187",
+       "log_sha": "c5fb73f4bd13"
+      }
+     },
      "program": "tools/tr_align.py",
-     "program_sha": "7f275ea8875c",
+     "program_sha": "1cd68bf9783c",
      "reports": {
       "meno": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/meno/A05/meno/cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/meno/A05/meno/cuts.log",
        "sha": "c5fb73f4bd13"
       }
      },
-     "run_id": "46287d68d4d6",
+     "run_id": "6ac01be6222d",
      "sources": {}
     }
    ],
-   "receipt_sha": "d16abb0062d3",
-   "reports_confirmed": "2026-12-22T15:35:53",
+   "receipt_sha": "3c940c3501a2",
+   "reports_confirmed": "2026-12-22T18:51:04",
    "rules": {
     "tools/tr_section_moves.tsv": "d7256151520d",
     "tools/tr_typos.tsv": "9cfe9fdf2a4f"
@@ -1580,10 +1637,10 @@
      "ru:99e": "2f4acf8713e7"
     }
    },
-   "status": "PASS",
+   "status": "PARTIAL",
    "type": "ai",
    "undecided": 0,
-   "why": ""
+   "why": "sense read beside the Greek: 0 of 604 sections; the rest is still to be read (tr_read.py coverage meno)"
   },
   "A06": {
    "algo": {

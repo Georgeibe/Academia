@@ -420,7 +420,7 @@
     "burnet": 22521,
     "mtp": 343
    },
-   "commit": "e62112b",
+   "commit": "f57112dd",
    "counts": {
     "accepted": 0,
     "fixed": 20,
@@ -428,7 +428,7 @@
     "unresolved": 0
    },
    "data": {
-    "theaetetus.json": "2082b8dd57be"
+    "theaetetus.json": "d1626165e3ad"
    },
    "date": "2026-12-22",
    "decisions_sha": "8c154cb57881",
@@ -439,22 +439,33 @@
     {
      "checked": 343,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A02/theaetetus/mtp theaetetus"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/theaetetus/A02/theaetetus/mtp theaetetus"
      ],
      "error": "",
      "exit": 0,
      "expected": 343,
      "found": 9,
      "name": "mtp",
+     "parts": {
+      "theaetetus": {
+       "checked": 343,
+       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/theaetetus/A02/theaetetus/mtp theaetetus",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 343,
+       "key": "cd1dfa13fb26",
+       "log_sha": "6e96de27dc41"
+      }
+     },
      "program": "tools/eval/mtp_corpus_compare.py",
      "program_sha": "c465c1c543ec",
      "reports": {
       "theaetetus": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A02/theaetetus/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/theaetetus/A02/theaetetus/mtp/diffs.tsv",
        "sha": "2ee42036b38d"
       }
      },
-     "run_id": "ea3ddc4883e1",
+     "run_id": "6f4175e8fec4",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -464,22 +475,33 @@
     {
      "checked": 22521,
      "cmd": [
-      "python3 tools/burnet_compare.py theaetetus /tmp/gt/canonical-greekLit/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A02/theaetetus/burnet"
+      "python3 tools/burnet_compare.py theaetetus /tmp/gt/canonical-greekLit/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/theaetetus/A02/theaetetus/burnet"
      ],
      "error": "",
      "exit": 0,
      "expected": 22521,
      "found": 3,
      "name": "burnet",
+     "parts": {
+      "theaetetus": {
+       "checked": 22521,
+       "cmd": "python3 tools/burnet_compare.py theaetetus /tmp/gt/canonical-greekLit/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/theaetetus/A02/theaetetus/burnet",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 22521,
+       "key": null,
+       "log_sha": "7aca8ff70268"
+      }
+     },
      "program": "tools/burnet_compare.py",
      "program_sha": "766f0df9873f",
      "reports": {
       "theaetetus": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A02/theaetetus/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/theaetetus/A02/theaetetus/burnet.tsv",
        "sha": "0a19cb379151"
       }
      },
-     "run_id": "ea3ddc4883e1",
+     "run_id": "6f4175e8fec4",
      "sources": {
       "perseus_grc": {
        "sha": "b1457d6fe4b3"
@@ -487,8 +509,8 @@
      }
     }
    ],
-   "receipt_sha": "da084de14a8e",
-   "reports_confirmed": "2026-12-22T15:23:50",
+   "receipt_sha": "2c43072ed9c4",
+   "reports_confirmed": "2026-12-22T18:51:34",
    "rules": {
     "tools/text_corrections.tsv": "d0275a6141a7"
    },
@@ -1627,23 +1649,25 @@
   },
   "A05": {
    "algo": {
-    "stage definition": "f18830b82d7d",
+    "stage definition": "bb2afa982265",
     "stages.py:cuts": "66fcd4a0ef8c",
-    "stages.py:cuts_read": "4acd8f5c8b9e",
+    "stages.py:cuts_read": "55038cd81a5b",
     "stages.py:speaker_lines": "64c144d1f9b7",
     "stages.py:speech_cuts": "b306abcf4ba0",
+    "stages.py:tr_read": "4321d8ec0baf",
     "tools/speaker_align.py": "e028ff36272a",
     "tools/speaker_check.py": "fe7cab298971",
-    "tools/tr_align.py": "7f275ea8875c",
+    "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "64df8f9df3ab"
+    "tools/tr_moves.py": "2b033c36c57d",
+    "tools/tr_read.py": "fa428f623e25"
    },
    "checked": {
     "cuts": 1372,
     "speakers": 1372,
     "speech_cuts": 1372
    },
-   "commit": "e62112b",
+   "commit": "f57112dd",
    "counts": {
     "accepted": 35,
     "fixed": 597,
@@ -1651,7 +1675,7 @@
     "unresolved": 0
    },
    "data": {
-    "theaetetus.json": "2082b8dd57be"
+    "theaetetus.json": "d1626165e3ad"
    },
    "date": "2026-12-22",
    "decisions_sha": "2fc03f38aa80",
@@ -1662,22 +1686,33 @@
     {
      "checked": 1372,
      "cmd": [
-      "python3 tools/speaker_check.py theaetetus /tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A02/theaetetus/burnet_speakers.json"
+      "python3 tools/speaker_check.py theaetetus /tmp/anagnosis_stages/d28e54fc6eb3/theaetetus/A02/theaetetus/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
      "expected": 1372,
      "found": 5,
      "name": "speakers",
+     "parts": {
+      "theaetetus": {
+       "checked": 1372,
+       "cmd": "python3 tools/speaker_check.py theaetetus /tmp/anagnosis_stages/d28e54fc6eb3/theaetetus/A02/theaetetus/burnet_speakers.json",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 1372,
+       "key": null,
+       "log_sha": "8bbd86a4bb72"
+      }
+     },
      "program": "tools/speaker_check.py",
      "program_sha": "fe7cab298971",
      "reports": {
       "theaetetus": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A05/theaetetus/speakers.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/theaetetus/A05/theaetetus/speakers.log",
        "sha": "8bbd86a4bb72"
       }
      },
-     "run_id": "0a4b66fedeb8",
+     "run_id": "8ddc6ddedf9b",
      "sources": {
       "perseus_grc": {
        "sha": "b1457d6fe4b3"
@@ -1687,22 +1722,33 @@
     {
      "checked": 1372,
      "cmd": [
-      "python3 tools/speaker_align.py theaetetus /tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A02/theaetetus/burnet_speakers.json"
+      "python3 tools/speaker_align.py theaetetus /tmp/anagnosis_stages/d28e54fc6eb3/theaetetus/A02/theaetetus/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
      "expected": 1372,
      "found": 6,
      "name": "speech_cuts",
+     "parts": {
+      "theaetetus": {
+       "checked": 1372,
+       "cmd": "python3 tools/speaker_align.py theaetetus /tmp/anagnosis_stages/d28e54fc6eb3/theaetetus/A02/theaetetus/burnet_speakers.json",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 1372,
+       "key": null,
+       "log_sha": "fc4b9873e48c"
+      }
+     },
      "program": "tools/speaker_align.py",
      "program_sha": "e028ff36272a",
      "reports": {
       "theaetetus": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A05/theaetetus/speech_cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/theaetetus/A05/theaetetus/speech_cuts.log",
        "sha": "fc4b9873e48c"
       }
      },
-     "run_id": "0a4b66fedeb8",
+     "run_id": "8ddc6ddedf9b",
      "sources": {
       "perseus_grc": {
        "sha": "b1457d6fe4b3"
@@ -1712,27 +1758,38 @@
     {
      "checked": 1372,
      "cmd": [
-      "python3 tools/tr_align.py --greek theaetetus"
+      "python3 tools/tr_align.py --greek --dialogue theaetetus"
      ],
      "error": "",
      "exit": 0,
      "expected": 1372,
      "found": 98,
      "name": "cuts",
+     "parts": {
+      "theaetetus": {
+       "checked": 1372,
+       "cmd": "python3 tools/tr_align.py --greek --dialogue theaetetus",
+       "date": "2026-12-22",
+       "exit": 0,
+       "expected": 1372,
+       "key": "19b1fd3910f6",
+       "log_sha": "320679a599ef"
+      }
+     },
      "program": "tools/tr_align.py",
-     "program_sha": "7f275ea8875c",
+     "program_sha": "1cd68bf9783c",
      "reports": {
       "theaetetus": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A05/theaetetus/cuts.log",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/theaetetus/A05/theaetetus/cuts.log",
        "sha": "320679a599ef"
       }
      },
-     "run_id": "0a4b66fedeb8",
+     "run_id": "8ddc6ddedf9b",
      "sources": {}
     }
    ],
-   "receipt_sha": "36fc0b8ae32d",
-   "reports_confirmed": "2026-12-22T15:32:14",
+   "receipt_sha": "bbecf5655265",
+   "reports_confirmed": "2026-12-22T18:51:07",
    "rules": {
     "tools/tr_section_moves.tsv": "c1c19a2c385d",
     "tools/tr_typos.tsv": "bdd7e2e87d71"
@@ -3116,10 +3173,10 @@
      "ru:210d": "e0d6e163564b"
     }
    },
-   "status": "PASS",
+   "status": "PARTIAL",
    "type": "ai",
    "undecided": 0,
-   "why": ""
+   "why": "sense read beside the Greek: 0 of 1372 sections; the rest is still to be read (tr_read.py coverage theaetetus)"
   },
   "A06": {
    "algo": {
