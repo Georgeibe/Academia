@@ -168,7 +168,10 @@ def merge(text, paths):
     return keep, len(secs), notes + [f'{len(R)} scan(s) of the text; {sum(word)} of {len(S)} words and {sum(pair)} of {len(S)} joins read by at least one; {len(keep)} places to look at']
 if __name__ == '__main__':
     if len(sys.argv) < 3: sys.exit(__doc__)
-    paths = [f for a in sys.argv[2:] for f in (sorted(glob.glob(os.path.join(a, '*_djvu.xml'))) if os.path.isdir(a) else [a])]
+    # scans of the edition the site follows first: places are shown in the first scan that has them (order of SCANS in tools/sources.py)
+    order = [i for v in __import__('sources').SCANS.values() for i in v] if any(os.path.isdir(a) for a in sys.argv[2:]) else []
+    rank_ = lambda f: next((n for n, i in enumerate(order) if os.path.basename(f) == i + '_djvu.xml'), 99)
+    paths = [f for a in sys.argv[2:] for f in (sorted(glob.glob(os.path.join(a, '*_djvu.xml')), key=lambda f: (rank_(f), f)) if os.path.isdir(a) else [a])]
     if not paths: sys.exit('no *_djvu.xml there (python3 tools/sources.py fetch scan_prose TEXT)')
     items, n, notes = merge(sys.argv[1], paths)
     if items is None: print(n); sys.exit(1)

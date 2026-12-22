@@ -21,4 +21,5 @@ p, it = run([S[0], S[1].replace('πάντες', '[πάντες]')], [S[0], S[1].
 p, it = run(S, [S[0], S[1] + '<note>a note δέ</note>']); ok('notes are no text', not it, it)
 p, it = run(S, S[:1]); ok('half of the sections missing: refused', p.returncode != 0 and 'CHECKED' not in p.stdout, p.stdout)
 p, it = run(S, ['τῇ δὲ ὑστεραίᾳ ἧκεν ἄγγελος λέγων ὅτι λελοιπὼς εἴη.', S[1]]); ok('another text under the same numbers: refused', p.returncode != 0, p.stdout)
+p, it = run([S[0].replace('ἤλαυνεν.', 'ἤλαυνεν;'), S[1]], S); ok('punctuation', K(it) == ['punct'], it)
 print(f'prose_compare: {n} cases; FAIL: {len(fails)}'); print('\n'.join(fails)); sys.exit(1 if fails else 0)

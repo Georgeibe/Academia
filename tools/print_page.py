@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fetch the image of a printed page from the Internet Archive, to look at one place (tools/print_compare.py names leaf and crop).
-usage: print_page.py SCAN_ID LEAF [--crop X,Y,W,H] [--out FILE.png]     LEAF = 291 or n291; prints the name of the picture
+usage: print_page.py SCAN_ID LEAF [--crop X,Y,W,H] [--out FILE.png]     LEAF = 291, n291 or 52-53 (two pages side by side,
+still well legible); prints the name of the picture
 The crop is enlarged and has the lines above and below the place. Look at the picture: the OCR never decides a reading.
 Pages are kept in $ANAGNOSIS_OUT/pages (outside the repository)."""
 import argparse, os, re, sys, urllib.request
@@ -17,6 +18,11 @@ def page(scan, leaf):
     return p
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('scan'); ap.add_argument('leaf'); ap.add_argument('--crop'); ap.add_argument('--out'); a = ap.parse_args()
+    m = re.fullmatch(r'n?(\d+)-n?(\d+)', a.leaf)
+    if m:
+        ims = [Image.open(page(a.scan, l)).convert('L') for l in range(int(m[1]), int(m[2]) + 1)][:2]; h = 1650; ims = [i.resize((round(i.size[0] * h / i.size[1]), h)) for i in ims]; o = Image.new('L', (sum(i.size[0] for i in ims), h)); x = 0
+        for i in ims: o.paste(i, (x, 0)); x += i.size[0]
+        out = a.out or os.path.join(OUT, f'{a.scan}_n{m[1]}-{m[2]}.png'); o.save(out); print(out); return
     leaf = int(a.leaf.lstrip('n')); im = Image.open(page(a.scan, leaf)); W, H = im.size
     if a.crop:
         x, y, w, h = map(int, a.crop.split(',')); box = (max(0, x - 200), max(0, y - 60), min(W, x + w + 200), min(H, y + h + 60))

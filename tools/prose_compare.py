@@ -4,6 +4,7 @@ The site's text CAME from this one (Perseus → GLAUx → site). So agreement pr
 an error of Perseus is on the site too and is NOT seen here. The independent witness is the print (print_compare.py).
 
   word / missing / extra   another word, a word lost, a word added on the way      accent   same letters, other accent or breathing
+  punct     another punctuation mark after the same word
   sign      Perseus marks the word: <del> deleted by the editor, <add> added, <sic>/<corr> corrupt, <gap/>; not shown on the site
   section   a section one of the two does not have
 usage: prose_compare.py TEXT PERSEUS_grc.xml     (TEXT = data file, anabasis-3 = book 3)
@@ -49,6 +50,12 @@ def compare(text, path):
             x, y = ' '.join(w[1] for w in a[i1:i2]), ' '.join(w[1] for w in b[j1:j2]); same = ''.join(bare(w[1]) for w in a[i1:i2]) == ''.join(bare(w[1]) for w in b[j1:j2])
             hit('accent' if same else {'replace': 'word', 'delete': 'extra', 'insert': 'missing'}[op], k, x, y, f'site «{x}» / Perseus «{y}»')
         marks = B[k][1] + [('del', m) for m in re.findall(r'\[([^\]]*)\]', B[k][0])] + [('add', m) for m in re.findall(r'[⟨<]([^⟩>]*)[⟩>]', B[k][0])] + ([('sic', '†')] if '†' in B[k][0] else [])   # some files print the signs as characters
+        pun = lambda t: [(w, p) for w, p in re.findall(r'([^\W\d_]+)[’ʼ᾽\]⟩>†”"»)]*\s*([.,;·:!]?)', U.normalize('NFC', t).replace('\u0387', '·').replace('\u037e', ';')) if bare(w)]
+        x, y = pun(S[k]), pun(B[k][0])
+        if [bare(w) for w, _ in x] == [bare(w) for w, _ in y]:
+            for (w, p), (_, q) in zip(x, y):
+                if p != q: hit('punct', k, w + p, w + q, f'site «{w}{p}» / Perseus «{w}{q}»')
+        if S[k].count('†') and S[k].count('†') != B[k][0].count('†') and '†' in B[k][0]: hit('sign', k, '††', str(B[k][0].count('†')), f'{S[k].count("†")} daggers on the site, {B[k][0].count("†")} in Perseus')
         for sg, t in marks:
             shown = {'del': '[', 'add': '⟨', 'sic': '†', 'gap': '…'}[sg]
             if shown not in S[k]: hit('sign', k, sg, t, f'«{t}»: {SIGN[sg]} (Perseus <{sg}>); the site shows no sign')
