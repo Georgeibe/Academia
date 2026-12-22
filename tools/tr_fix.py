@@ -9,6 +9,11 @@ import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tr_read as R
 def keys(sec): p, _, n = sec.rpartition('.'); return [sec] + ([p + 'abcde'[int(n) - 1]] if n in tuple('12345') else [])
 def dump(path, d, like): open(path, 'w', encoding='utf8').write(json.dumps(d, ensure_ascii=False, **({'indent': len(m[1])} if (m := re.match(r'\{\n( +)', like)) else {} if '": ' in like[:4000] else {'separators': (',', ':')})) + ('\n' if like.endswith('\n') else ''))
+def widen(T, whole, old, new):
+    """the log names words that stand once in the whole translation (tr_moves.py finds them by that): as many neighbouring words as this needs"""
+    i = whole.index(old); j = i + len(old); once = lambda w: sum(str(x).count(w) for x in T.values()) == 1
+    while not once(whole[i:j]) and (i, j) != (0, len(whole)): i = max(0, whole.rfind(' ', 0, max(0, i - 1)) + 1); j = len(whole) if (q := whole.find(' ', j + 1)) < 0 else q
+    a = whole[i:j].strip(); return a, a.replace(old, new)
 def main(lst, dry):
     rows = [l.rstrip('\n').split('\t') for l in open(lst, encoding='utf8') if l.strip() and l[0] != '#']; root = R.s.ROOT; F = {}; err = []; log = []; no = set()
     def load(p):
@@ -20,11 +25,15 @@ def main(lst, dry):
         if lang in R.HISTORICAL[R.family(t)] and not why.startswith('print:'): err.append(f'{r[0]}: a historical translation: reason "print: edition, page"'); continue
         f = load(os.path.join(root, 'data', t + '.json')); T = f[0]['tr'].get(lang, {}); k = next((k for k in keys(sec) if isinstance(T.get(k), str)), None)
         if not k or T[k].count(old) != 1: err.append(f'{r[0]}: {old!r} stands {T[k].count(old) if k else 0} times'); continue
-        whole = T[k]; T[k] = whole.replace(old, new); f[2] = True; log.append('\t'.join((t, lang, k, old, new, why))); hit = 0
+        whole = T[k]; a, b = widen(T, whole, old, new); T[k] = whole.replace(old, new); f[2] = True; log.append('\t'.join((t, lang, k, a, b, why))); hit = 0
         base = re.sub(r'-(\d+)$', r'\1', t); pre = {'en': 'eng', 'ka': 'kat'}.get(lang, 'rus2' if lang == 'ru2' else 'rus')
         for p in glob.glob(os.path.join(root, 'tools', f'{pre}*_{base}.json')) + glob.glob(os.path.join(root, 'tools', f'{pre}_{base}.json')):
             if lang == 'ru' and 'rus2' in os.path.basename(p): continue
             g = load(p); kk = next((x for x in keys(sec) if isinstance(g[0], dict) and isinstance(g[0].get(x), str)), None)
+            if isinstance(g[0], dict) and not (kk and g[0][kk].strip() == whole.strip()):       # cut elsewhere: the place whose words stand once in the whole file
+                c = [x for x, v in g[0].items() if isinstance(v, str) and a in v]
+                if len(c) == 1 and g[0][c[0]].count(a) == 1: g[0][c[0]] = g[0][c[0]].replace(a, b); g[2] = True; hit = 1; break
+                continue
             if kk and g[0][kk].strip() == whole.strip(): g[0][kk] = g[0][kk].replace(old, new); g[2] = True; hit = 1; break
         if not hit: no.add(f'{t} {lang}')
     if err: sys.exit(f'nothing written: {len(err)}: ' + '; '.join(err[:8]))

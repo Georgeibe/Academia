@@ -20,7 +20,7 @@ A reader who asks "does this sound like the Greek?" finds lost negations, wrong 
 3. **Verdict.**
 
 ## The line for each section
-`text|language|section<TAB>verdict<TAB>small words<TAB>finding`
+`text|language|section<TAB>verdict<TAB>small words<TAB>finding<TAB>old words<TAB>new words` (the last two only for an `error` that can be corrected: the old words copied exactly, standing once in the section; the smallest change)
 - *small words* is always filled: each one found in step 2 with its answer, `τινες=некоторые; ἤδη=—` (`none` if the section has none).
 - *verdict*: `ok`; `error` = our own translation says something else than the Greek, or the digital copy of a historical one differs from what its translator can have written; `translator` = a historical translator's own freedom, omission or addition: his words stay.
 - Not a verdict of its own, `ok` with a note in *finding*: a misprint, a stop or a capital that leaves the sense whole (`misprint: old → new`); που, γάρ, οὖν, δή without an answer where the connection is plain (`small: που`).
@@ -36,6 +36,6 @@ Read only the sheet; no program decides; nothing is changed in the repository. W
 | taking over | `python3 tools/tr_read.py take SHEET ANSWER --by agent`: refused if a section or its small words are missing or the text changed. A finding becomes an open error, it blocks publication until it is settled. Commit and push after each sheet: that is the point to continue from |
 | second reader | every finding, by another agent, who gets the Greek, the old and the proposed text in random order as [1] and [2] without the reason: which says what the Greek says, or both, or neither? Where the two differ, the main AI decides beside the Greek |
 | sample | of the `ok`, 5 % or at least 15 a text, read again by a fresh agent with the same instructions among sections with planted errors. One real error in it: the sheet it came from is read again whole |
-| correction | our own translation: the source file, `data/`, a line in `tools/tr_typos.tsv`, `tr_check.py --update`, `tr_moves.py REF`; then read again as corrected (`record`). A historical one: only a loss of the digital copy, seen on the page of its edition; otherwise verdict `translator` |
+| correction | `python3 tools/tr_fix.py LIST.tsv`: `data/`, the source file and the log `tools/tr_typos.tsv` at once; then `tr_check.py --update`, `tr_moves.py REF`; then read again as corrected (`record`). A historical one: only a loss of the digital copy, seen on the page of its edition; otherwise verdict `translator` |
 
 Proved on control sheets with planted errors (22 Dec 2026, `tools/stages/trial_2026-12-22_translation_review.md`): without this skill 82 % of the subtle errors found, with it 93 %.
