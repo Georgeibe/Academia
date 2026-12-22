@@ -34,7 +34,7 @@ the reference as well: with the bracketed words restored, 55 992 tokens agree on
 2. Tht. 162a φίλος ἁνήρ: the card of φίλος says "crasis of ὁ + ἀνήρ"; the crasis belongs to ἁνήρ. One line in `token_fixes.tsv`:
    adjective, nominative singular masculine.
 3. Sph. 223b (twice), 231d, 249a, 258c: the comma or full stop after ⟩, not before it; Sph. 226b †διακρίνειν.†, 249d ἄρα,† as printed
-   (page images n385, n390, n427, n442 seen; 231d and 249a by the MTP text, page still to be seen).
+   (page images n385, n390, n398, n426, n427, n442 seen).
 4. The order of ” and full stop, and the space beside †, are conventions of the site and the same in all dialogues: leave them.
 5. **The cuts of the historical translations.** Nobody had compared them by speakers for these three dialogues (`speaker_check.py` did
    not know ΘΕΑΙ., ΘΕΟ., ΞΕ.). Karpov's text is cut a speech or more too early or too late in 320 of 877 sections, Fowler's in 100. The words
