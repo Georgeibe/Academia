@@ -1,5 +1,5 @@
 {
- "_about": "tools/eval/bench_prose.py, 2026-12-22, seed 20261222; print and digital: X. Ap. and Mem. II (digital: X. Ap.), cuts: Smp. and Mem. I in en, ru, ka. A = skills-audit (7711b3d8), B = xenophon-infrastructure (c6bd825e), integrated = skills-audit-integration",
+ "_about": "tools/eval/bench_prose.py, 2026-12-22, seed 20261222, the same planted errors for all; print: X. Ap. and Mem. II, digital: X. Ap., cuts: Smp. and Mem. I in en, ru, ka. A = skills-audit (7711b3d8), B = xenophon-infrastructure as it was at c6bd825e, C = the same at ccbdd044, final = skills-audit-integration. t. II of Marchant has no @grc reading: the four readings of the Anabasis were not tried here",
  "print": {
   "A, 1 scan": {
    "found": {
@@ -271,7 +271,52 @@
    },
    "seconds a run": 2.0
   },
-  "integrated, 2 scans": {
+  "C, as configured (1 scan)": {
+   "found": {
+    "punctuation": [
+     0,
+     40
+    ],
+    "added": [
+     40,
+     40
+    ],
+    "breathing": [
+     39,
+     40
+    ],
+    "other word": [
+     40,
+     40
+    ],
+    "accent": [
+     40,
+     40
+    ],
+    "ending": [
+     40,
+     40
+    ],
+    "dropped": [
+     0,
+     40
+    ],
+    "swapped": [
+     39,
+     40
+    ]
+   },
+   "all": [
+    238,
+    320
+   ],
+   "reports on the clean text": {
+    "xapology": 141,
+    "memorabilia-2": 627
+   },
+   "seconds a run": 0.8
+  },
+  "C, 2 scans": {
    "found": {
     "punctuation": [
      0,
@@ -298,7 +343,52 @@
      40
     ],
     "dropped": [
+     37,
+     40
+    ],
+    "swapped": [
      38,
+     40
+    ]
+   },
+   "all": [
+    273,
+    320
+   ],
+   "reports on the clean text": {
+    "xapology": 102,
+    "memorabilia-2": 440
+   },
+   "seconds a run": 1.5
+  },
+  "final, 1 scan": {
+   "found": {
+    "punctuation": [
+     0,
+     40
+    ],
+    "added": [
+     40,
+     40
+    ],
+    "breathing": [
+     39,
+     40
+    ],
+    "other word": [
+     40,
+     40
+    ],
+    "accent": [
+     40,
+     40
+    ],
+    "ending": [
+     40,
+     40
+    ],
+    "dropped": [
+     39,
      40
     ],
     "swapped": [
@@ -307,14 +397,59 @@
     ]
    },
    "all": [
-    276,
+    278,
     320
    ],
    "reports on the clean text": {
-    "xapology": 114,
-    "memorabilia-2": 471
+    "xapology": 147,
+    "memorabilia-2": 655
    },
-   "seconds a run": 1.5
+   "seconds a run": 0.9
+  },
+  "final, 2 scans": {
+   "found": {
+    "punctuation": [
+     0,
+     40
+    ],
+    "added": [
+     40,
+     40
+    ],
+    "breathing": [
+     39,
+     40
+    ],
+    "other word": [
+     40,
+     40
+    ],
+    "accent": [
+     40,
+     40
+    ],
+    "ending": [
+     39,
+     40
+    ],
+    "dropped": [
+     37,
+     40
+    ],
+    "swapped": [
+     38,
+     40
+    ]
+   },
+   "all": [
+    273,
+    320
+   ],
+   "reports on the clean text": {
+    "xapology": 102,
+    "memorabilia-2": 439
+   },
+   "seconds a run": 1.7
   }
  },
  "digital": {
@@ -406,10 +541,54 @@
    },
    "seconds a run": 0.1
   },
-  "integrated edition": {
+  "C punct, 2 scans + Perseus": {
    "found": {
     "punctuation": [
      20,
+     20
+    ],
+    "added": [
+     1,
+     20
+    ],
+    "breathing": [
+     0,
+     20
+    ],
+    "other word": [
+     4,
+     20
+    ],
+    "accent": [
+     0,
+     20
+    ],
+    "ending": [
+     1,
+     20
+    ],
+    "dropped": [
+     0,
+     20
+    ],
+    "swapped": [
+     4,
+     20
+    ]
+   },
+   "all": [
+    30,
+    160
+   ],
+   "reports on the clean text": {
+    "xapology": 62
+   },
+   "seconds a run": 1.4
+  },
+  "C edition": {
+   "found": {
+    "punctuation": [
+     0,
      20
     ],
     "added": [
@@ -442,11 +621,11 @@
     ]
    },
    "all": [
-    160,
+    140,
     160
    ],
    "reports on the clean text": {
-    "xapology": 7
+    "xapology": 0
    },
    "seconds a run": 0.2
   }
@@ -525,6 +704,135 @@
     "memorabilia-1 ka": 2
    },
    "seconds a run": 0.7
+  },
+  "C tr_align --greek": {
+   "found": {
+    "moved 6-10": [
+     79,
+     90
+    ],
+    "negation removed": [
+     1,
+     90
+    ],
+    "clause dropped": [
+     1,
+     90
+    ],
+    "moved 3-5": [
+     77,
+     90
+    ],
+    "moved 11+": [
+     87,
+     90
+    ]
+   },
+   "all": [
+    245,
+    450
+   ],
+   "reports on the clean text": {
+    "symposium en": 17,
+    "symposium ru": 18,
+    "symposium ka": 15,
+    "memorabilia-1 en": 12,
+    "memorabilia-1 ru": 10,
+    "memorabilia-1 ka": 12
+   },
+   "seconds a run": 0.8
+  }
+ },
+ "punctuation": {
+  "punct, 1 scan, without Perseus": {
+   "found": {
+    "punctuation": [
+     40,
+     40
+    ],
+    "added": [
+     1,
+     40
+    ],
+    "breathing": [
+     0,
+     40
+    ],
+    "other word": [
+     6,
+     40
+    ],
+    "accent": [
+     0,
+     40
+    ],
+    "ending": [
+     9,
+     40
+    ],
+    "dropped": [
+     2,
+     40
+    ],
+    "swapped": [
+     5,
+     40
+    ]
+   },
+   "all": [
+    63,
+    320
+   ],
+   "reports on the clean text": {
+    "xapology": 19,
+    "memorabilia-2": 89
+   },
+   "seconds a run": 1.0
+  },
+  "punct, 2 scans, without Perseus": {
+   "found": {
+    "punctuation": [
+     40,
+     40
+    ],
+    "added": [
+     1,
+     40
+    ],
+    "breathing": [
+     1,
+     40
+    ],
+    "other word": [
+     6,
+     40
+    ],
+    "accent": [
+     0,
+     40
+    ],
+    "ending": [
+     9,
+     40
+    ],
+    "dropped": [
+     1,
+     40
+    ],
+    "swapped": [
+     5,
+     40
+    ]
+   },
+   "all": [
+    63,
+    320
+   ],
+   "reports on the clean text": {
+    "xapology": 62,
+    "memorabilia-2": 330
+   },
+   "seconds a run": 1.7
   }
  }
 }
