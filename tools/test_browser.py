@@ -204,6 +204,21 @@ async def features(b, vw, name):
     await pg.goto(BASE + '#rouse'); await pg.wait_for_selector('#text .w'); await pg.locator('#text .w').nth(3).click(); await pg.wait_for_timeout(500)
     if 'no treebank' not in await pg.locator('#prov').inner_text(): F('Rouse: own tagging not named')
     await pg.keyboard.press('Escape')
+    # a gap the editor marks: the sign has a card with its own headword and the note; no analysis of a word is pretended
+    for r in ('#anabasis-5-8', '#anabasis-6-6', '#anabasis-7-8'):
+        await pg.goto(BASE + r); await pg.wait_for_selector('#text .w')
+        if not await click_word(pg, '[…]') and not await click_word(pg, '…'): F(f'{r}: the gap sign cannot be tapped'); continue
+        c = await pg.locator('#card').inner_text()
+        if '[…]' not in c or 'lacuna' not in c or 'a gap in the transmitted text' not in c: F(f'{r}: card of the gap sign: {c[:200]!r}')
+        await pg.keyboard.press('Escape')
+    # sections of a translation added by an AI say so (tools/tr_added.tsv); the others do not, nor does Brownson
+    await pg.goto(BASE + '#anabasis-4-1'); await pg.wait_for_selector('#text .w')
+    for lang, n in (('ru', 4), ('ka', 4), ('en', 0)):
+        await pg.evaluate("l => { const e = document.getElementById('tr'); e.value = l; e.dispatchEvent(new Event('change', { bubbles: true })); }", lang); await pg.wait_for_timeout(300)
+        k = await pg.locator('#text .tradd').count(); shown = await pg.locator('#text .tr').count()
+        if k != n or shown < 5: F(f'An. 4.1 {lang}: {k} sections marked as added by an AI instead of {n} ({shown} translated)')
+        if k and await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F('the mark of an added section makes the page wider than the screen')
+    await pg.evaluate("() => { const e = document.getElementById('tr'); e.value = 'none'; e.dispatchEvent(new Event('change', { bubbles: true })); }")
     # drag bar: the card moves right, stays there for the next card, double-tap brings it back
     await pg.goto(BASE + '#anabasis-1'); await pg.wait_for_selector('#text .w'); await click_word(pg, 'παῖδες')
     x1 = (await pg.locator('#card').bounding_box())['x']; gb = await pg.locator('#grip').bounding_box()

@@ -9,7 +9,7 @@ Shared files: tables of nouns, adjectives, pronouns, verbs, government, meanings
 of a text that is decided word by word in tools/key_check.py (token_changes.tsv: this word, this field, this old and new
 value; the Greek by its correction lines); a translation may only have its cuts moved, each logged, or a change of words
 logged in tr_typos.tsv (tools/tr_moves.py); shared entries in tools/stages/changes.tsv (file or lexicon|entry|reason|date)."""
-import collections, glob, json, os, subprocess, sys
+import collections, glob, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import key_check as K, tr_moves as M_
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -45,6 +45,41 @@ def only_new(a, b, k):
     if not k.startswith('translation '): return False
     x, y = ((d.get('tr') or {}).get(k.split()[1]) or {} for d in (a, b)); had = {f'{p[0]}.{s[0]}' for p in a['pages'] for s in p[1]}; has = {f'{p[0]}.{s[0]}' for p in b['pages'] for s in p[1]}
     return all(q in has - had for q in set(x) | set(y) if x.get(q) != y.get(q))
+LEDGERS = ('tools/tr_section_moves.tsv', 'tools/stages/completed.tsv', 'tools/stages/human_signoff.tsv', 'tools/stages/restored_signs.tsv', 'tools/stages/restored_signs_marchant.tsv')
+def logged(root=None):
+    """logged corrections that are not in the data any more. A merge that falls back to the state of main looks like "no change" to every
+    comparison with main; the logs still say what the data must be: the last move of a cut, and the corrected Greek (or what a later line made of it)"""
+    D, out = {}, []; root = root or R
+    def data(t):
+        if t not in D: f = os.path.join(root, 'data', t + '.json'); D[t] = json.load(open(f, encoding='utf8')) if os.path.exists(f) else None
+        return D[t]
+    read = lambda f: [l.rstrip('\n') for l in open(os.path.join(root, f), encoding='utf8') if l.strip() and l[0] != '#'] if os.path.exists(os.path.join(root, f)) else []
+    last = {}
+    for l in read('tools/tr_section_moves.tsv'):
+        r = l.split('\t'); m = len(r) > 2 and re.match(r'(\S+) now starts «(.*?)» \(', r[2])
+        if m: last[r[0], r[1], m[1]] = m[2].strip()
+    typo = {}
+    for r in (l.split('\t') for l in read('tools/tr_typos.tsv')):
+        if len(r) > 4: typo.setdefault((r[0], r[1], r[2]), []).append((r[3], r[4]))
+    for (t, l, k), v in last.items():
+        s = (((data(t) or {}).get('tr') or {}).get(l) or {}).get(k)
+        if s is None: continue
+        s = re.sub(r'\s+', ' ', s.strip()); was = s
+        for x in reversed(typo.get((t, l, k), [])): was = was.replace(x[1], x[0], 1)             # the move was logged before the word was corrected
+        if not s.startswith(v) and not was.startswith(v): out.append((t, f'translation {l}', f'{k} does not start «{v}» as logged in tr_section_moves.tsv'))
+    C = [r for r in (l.split('|') for l in read('tools/text_corrections.tsv')) if len(r) > 3]
+    for i, r in enumerate(C):
+        d = data(r[0]); g = next((x[1] for p in d['pages'] for x in p[1] if f'{p[0]}.{x[0]}' == r[1]), None) if d else None
+        if g is not None and r[3] not in g and not any(q[:2] == r[:2] and (q[2] in r[3] or r[3] in q[2]) for q in C[i + 1:]): out.append((r[0], 'Greek text', f'{r[1]}: «{r[3]}» (text_corrections.tsv) is not in the text'))
+    return out
+def ledgers(ref):
+    """lines of the logs that only grow which stood there at REF and are gone"""
+    out = []
+    for f in LEDGERS:
+        r = subprocess.run(['git', 'show', f'{ref}:{f}'], capture_output=True, text=True, cwd=R); p = os.path.join(R, f)
+        now = set(open(p, encoding='utf8').read().split('\n')) if os.path.exists(p) else set()
+        out += [(os.path.basename(f), 'line removed', l[:90]) for l in (r.stdout.split('\n') if r.returncode == 0 else []) if l.strip() and l[0] != '#' and l not in now]
+    return out
 def main():
     a = sys.argv[1:]; ref = a[0]; strict = '--strict' in a; work = set(); rep = None
     if '--work' in a: work = {x for x in a[a.index('--work') + 1:] if not x.startswith('--')}
@@ -92,6 +127,7 @@ def main():
             for k in lost + ch:
                 if (t, k) not in dec and t not in ('ptco', 'lexex'): bad.append((t, k))
         elif old != new: out.append((t, 'changed', ''))
+    bad += logged() + ledgers(ref)
     head = f'{n} published texts, {tok} words compared with {ref}: {same} have the same text, cards, translations, syntax and status; undeclared changes: {len(bad)}'
     body = '\n'.join(' | '.join(map(str, x)) for x in out)
     if rep: open(rep, 'w', encoding='utf8').write(head + '\n' + body + '\n')

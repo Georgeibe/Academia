@@ -408,7 +408,7 @@ function sectionHTML(txt, rng) {
   const inner = /[\u0370-\u03FF\u1F00-\u1FFF][⟨\[][\u0370-\u03FF\u1F00-\u1FFF]/.test(txt);   // letters added inside a word: Ἀγάθων⟨ος⟩ is one word with one card
   for (let id = rng[0]; id <= rng[1]; id++) {
     const w = D.W[id - 1], f = w[0];
-    if (!/[\u0370-\u03FF\u1F00-\u1FFF]/.test(f)) continue;   // stray punctuation token: plain text, no card
+    if (f !== '[…]' && !/[\u0370-\u03FF\u1F00-\u1FFF]/.test(f)) continue;   // stray punctuation token: plain text, no card; the gap sign has one that explains it
     let i = txt.indexOf(f, cur), shown = f;
     if (inner) { const m = new RegExp([...f].join('[\\[\\]⟨⟩]*'), 'g'); m.lastIndex = cur; const h = m.exec(txt); if (h) { i = h.index; shown = h[0]; if (/[⟨\[][^⟩\]]*$/.test(shown) && /[⟩\]]/.test(txt[i + shown.length] || '')) shown += txt[i + shown.length]; } }
     if (i < 0) continue;
@@ -732,6 +732,7 @@ function show(id, count = true) {
   mainInfo(L);
   $('ps').textContent = S.lang === 'ru' ? P[1] : S.lang === 'ka' ? (P[2] || P[0]) : P[0];
   provInfo(id); altInfo(id);
+  if (L[0] === 'G' || L[0] === 'Gv') { $('ps').textContent = ''; $('alts').hidden = true; }   // the sign of a gap is no word: no part of speech, no other analyses
   $('same').textContent = sameLem === w[1] ? t().unsame : t().same;
   $('same').dataset.l = w[1];
   $('dc').hidden = true; $('pd').hidden = true; $('par').hidden = true; parOpen = false; curNoun = null; curAdj = null; curVerb = null;

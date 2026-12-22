@@ -89,4 +89,9 @@ rep = os.path.join(T, 'rep.tsv'); os.environ['ANAGNOSIS_CHECK_REPORT'] = rep; ch
 q = subprocess.run([sys.executable, os.path.join(H, "check_summary.py"), rep, "1"], capture_output=True, text=True); ok("summary for GitHub: failure on top, a check that did not run is named with a warning", q.stdout.startswith("## FAILED") and "| verb tables against Lemming | **not run** |" in q.stdout and "::warning title=Check not run: verb tables against Lemming" in q.stderr, q.stdout[:300])
 ok('check.sh: the report names every check with its state', r['verb tables against Lemming'] == 'not run' and r['data structure'] == 'FAILED' and r['decisions'] == 'passed' and len(r) > 20, r)
 q = chk('[[ "$1" == *test_browser* ]] && exit 2; exit 0'); ok('check.sh: no browser → 3', q[0] == 3, q); ok('check.sh --no-browser → 3', chk('exit 0', '--no-browser')[0] == 3)
+# logged corrections must be in the data: a merge that falls back to main looks like "no change" to a comparison with main
+Z = os.path.join(T, 'log'); LG = lambda greek, tr: (w('log/data/demo.json', json.dumps({'pages': [['1', [[1, 'α', [1, 1]], [2, greek, [2, 3]]]]], 'tr': {'en': {'1.1': 'a', '1.2': tr}}})), D.logged(Z))[1]
+w('log/tools/tr_section_moves.tsv', 'demo\ten\t1.2 now starts «old» (+1 words)\ndemo\ten\t1.2 now starts «right words» (-2 words)\n'); w('log/tools/text_corrections.tsv', 'demo|1.2|x|τὸν βίον|k|s|r\ndemo|1.2|βίον|βίον [ὅλον]|k|s|r\n')
+ok('logged: the data are what the logs say', LG('τὸν βίον [ὅλον]', 'right words here') == [], LG('τὸν βίον [ὅλον]', 'right words here')); ok('logged: a cut fallen back is seen', len(LG('τὸν βίον [ὅλον]', 'old right words')) == 1); ok('logged: a correction fallen back is seen', len(LG('τὸν βίων', 'right words')) >= 1)
+real = D.logged(); ok('logged: every logged move and correction of the site is in the data', not real, real[:5])
 shutil.rmtree(T); print(f'origin, other texts, ledger: FAIL {bad}'); sys.exit(1 if bad else 0)
