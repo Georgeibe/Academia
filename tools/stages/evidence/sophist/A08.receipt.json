@@ -1,35 +1,35 @@
 {
- "commit": "38ff62c",
+ "commit": "ffcf7dc",
  "data": {
-  "sophist.json": "f7895e3607ff"
+  "sophist.json": "a97b0036da4a"
  },
  "date": "2026-12-22",
- "items_sha": "f4a80f2c8b03",
+ "items_sha": "4d25aac2fce3",
  "mode": "delta",
  "producers": [
   {
-   "checked": 1546,
+   "checked": 1551,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 1546,
-   "found": 190,
+   "expected": 1551,
+   "found": 193,
    "name": "new_lemmas",
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "sophist": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/sophist/A08/sophist/new_lemmas.tsv",
-     "sha": "35303ba6ce4d"
+     "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A08/sophist/new_lemmas.tsv",
+     "sha": "6c3e433f957d"
     }
    },
-   "run_id": "28a9a08faa7d",
+   "run_id": "24691967ba03",
    "sources": {}
   }
  ],
- "run_id": "28a9a08faa7d",
+ "run_id": "24691967ba03",
  "snapshot": {
   "lemmas": {
    "Δίκη": "07b1e2d8b96d",
@@ -61,6 +61,7 @@
    "αὐτοποιητικός": "deed8766d69f",
    "αὐτοπωλικός": "813f5f84d70e",
    "αὐτοπώλης": "4941d839aedd",
+   "αὐτουργικός": "47e535f9ea09",
    "αὐτουργός": "084f3f1c752b",
    "αὐτοφυής": "96483a185539",
    "αὐτοῦ": "a5245af8861c",
@@ -527,6 +528,7 @@
    "μιμητικός": "446f944da397",
    "μιμνῄσκω": "469f684c713e",
    "μισθαρνητικός": "9a3d68f39384",
+   "μισθαρνικός": "db52d475f13e",
    "μισθός": "12fa2e47bd9c",
    "μνημονεύω": "0a78b8cfcf2d",
    "μουσική": "7a64a718d15e",
@@ -664,6 +666,7 @@
    "πατρικός": "03121397b02b",
    "παῖς": "c2486df6b6b3",
    "πείθω": "c23ccf333ddb",
+   "πεζοθηρία": "2b0d56f515cc",
    "πεζοθηρικός": "bb30ae35a9a8",
    "πεζός": "b88479ecef1b",
    "πειθώ": "c33a44ce0ba8",
@@ -682,6 +685,7 @@
    "πη": "2e1eee8ec6f3",
    "πιθανοθηρία": "4fef5472147b",
    "πιθανουργικός": "e4151ba30449",
+   "πιπράσκω": "08f547771291",
    "πλάνη": "7c0d2fa828ff",
    "πλάσμα": "f458808d67b8",
    "πλάσσω": "e723451d9b7a",
@@ -939,6 +943,7 @@
    "τέχνη": "077a2314d16d",
    "τί": "e7f94f046270",
    "τίθημι": "1f5375feefa9",
+   "τίμιος": "a1d11c1c4a83",
    "τίς": "e91818a89ee2",
    "ταράσσω": "8d8ddee98600",
    "ταχύς": "9264a1e8c47d",

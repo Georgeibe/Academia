@@ -45,7 +45,7 @@ def site(text):
             k = f"{pg[0]}{'abcde'[sc[0] - 1]}"
             # is the token the first / a later part of one printed word (οὔτε = οὔ + τε), or a word of its own (εἴ τε, Prm. 135a)?
             i, e = sc[2][0] - 1, sc[2][1]; F = lambda x: norm(re.sub(r'^[^\w]+|[^\w’]+$', '', x), False)
-            for w in sc[1].split():
+            for w in re.sub(r'[⟨⟩\[\]]', '', sc[1]).split():        # Ἀγάθων⟨ος⟩ is one word
                 if not F(w): continue
                 got = ''; j = i
                 while j < e and got != F(w) and len(got) < len(F(w)) + 1: got += F(d['W'][j][0]); j += 1

@@ -1,31 +1,31 @@
 {
- "commit": "b3e70ce",
+ "commit": "ffcf7dc",
  "data": {
-  "alcibiades.json": "163094179641"
+  "alcibiades.json": "b589614f65e7"
  },
- "date": "2026-12-21",
- "items_sha": "f835aa7b0bdf",
+ "date": "2026-12-22",
+ "items_sha": "e65403b9df17",
  "mode": "delta",
  "producers": [
   {
-   "checked": 10357,
+   "checked": 10370,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/alcibiades.json /tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/alcibiades.json /tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/morph.tsv"
    ],
    "error": "",
    "exit": 0,
-   "expected": 10357,
-   "found": 396,
+   "expected": 10370,
+   "found": 397,
    "name": "morpheus",
    "program": "tools/morph_check.py",
    "program_sha": "513eea9446d2",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/morph.tsv",
-     "sha": "13e4d02704b4"
+     "path": "/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/morph.tsv",
+     "sha": "08c1504a1692"
     }
    },
-   "run_id": "a48f80ba5418",
+   "run_id": "ca7529906fef",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -33,24 +33,24 @@
    }
   },
   {
-   "checked": 10357,
+   "checked": 10370,
    "cmd": [
-    "LEMSIX_TEXTS=alcibiades LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/lem.tsv && LEMSIX_TEXTS=alcibiades LEMSIX_COVERAGE=/tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/lem.tsv /tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/lem_flagged.tsv"
+    "LEMSIX_TEXTS=alcibiades LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/lem.tsv && LEMSIX_TEXTS=alcibiades LEMSIX_COVERAGE=/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/lem.tsv /tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
-   "expected": 10357,
+   "expected": 10370,
    "found": 147,
    "name": "lemming",
    "program": "tools/eval/lemming_six.py",
    "program_sha": "7cc6b6702fda",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/lem_flagged.tsv",
-     "sha": "71292394004e"
+     "path": "/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/lem_flagged.tsv",
+     "sha": "3cdd3edd932b"
     }
    },
-   "run_id": "a48f80ba5418",
+   "run_id": "ca7529906fef",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -61,7 +61,7 @@
    }
   }
  ],
- "run_id": "a48f80ba5418",
+ "run_id": "ca7529906fef",
  "snapshot": {
   "cards": {
    "103.1": "62e1f8b2c9ea",
@@ -74,8 +74,8 @@
    "105.1": "51e64d32fffc",
    "105.2": "e54af0b60175",
    "105.3": "4064fde4c139",
-   "105.4": "7664e79009c3",
-   "105.5": "c13225b7de40",
+   "105.4": "df28cbd2aae8",
+   "105.5": "4c1e0619fc64",
    "106.1": "b69730adc0ba",
    "106.2": "d3e7ccc41817",
    "106.3": "61ffec2d2170",
@@ -93,7 +93,7 @@
    "108.5": "e5ef9cb85e14",
    "109.1": "cb93287ae3b2",
    "109.2": "8511fea521af",
-   "109.3": "47b1a34037fa",
+   "109.3": "e041bef66ea1",
    "109.4": "24189738aeef",
    "109.5": "9eb5691530fd",
    "110.1": "3c2b06b9f575",
@@ -108,7 +108,7 @@
    "111.5": "94b6962c72f6",
    "112.1": "4d4fd3948429",
    "112.2": "ecdd656e7b4c",
-   "112.3": "594f05e5fa1f",
+   "112.3": "99f77c95eab3",
    "112.4": "7bfcd150ead4",
    "112.5": "e40c7ed93340",
    "113.1": "8ad25811bd1f",
@@ -183,7 +183,7 @@
    "126.5": "4771a704adf6",
    "127.1": "c9bf945ac257",
    "127.2": "18a0b5445b6c",
-   "127.3": "f43504b29b62",
+   "127.3": "61273efa9fe2",
    "127.4": "8779e9dd6a49",
    "127.5": "b0b5bcb36aac",
    "128.1": "643643d88112",

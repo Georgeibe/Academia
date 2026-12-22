@@ -291,7 +291,7 @@ def par_mtp(X, log):
     c = json.load(open(os.path.join(X.out, 'mtp', 'summary.json'))).get('_checked', {}).get(X.name, [0, None]); return it, c[0], c[1]
 def par_burnet(X, log):
     it = [(f'burnet:{X.name}:{r[1]}:{r[0].replace(" ", "_")}:{h("|".join(r[2:4]))[:6]}', f'sec:{X.steph(r[1])}', f'{r[0]}: site «{r[2]}» / Burnet «{r[3]}»') for r in rows(os.path.join(X.out, 'burnet.tsv'), '\t')[1:]]
-    m = re.search(r'(\d+) site tokens', log); return it, int(m.group(1)) if m else 0, sum(len([t for t in s_[1].split() if re.search(r'\w', t)]) for p in X.d['pages'] for s_ in p[1])
+    m = re.search(r'(\d+) site tokens', log); return it, int(m.group(1)) if m else 0, sum(len([t for t in s_[1].split() if re.search(r'\w|…\]', t)]) for p in X.d['pages'] for s_ in p[1])   # […] = a verse broken off, a token of its own
 def par_signs(X, log):
     it = [(f'sign:{X.name}:{r[1]}:{r[2]}:{h(r[3])[:6]}', f'sec:{X.pre}{r[1]}', f'{r[2]}: «{r[3]}» — {r[4]}') for r in rows(os.path.join(ROOT, 'tools', 'critical_signs.tsv')) if r[0] == X.name]
     m = re.search(rf'CHECKED\t{X.name}\t(\d+)', log); return it, int(m.group(1)) if m else 0, X.nsec()

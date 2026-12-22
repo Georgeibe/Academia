@@ -59,7 +59,7 @@ def tied(d, mp=None):
     return o
 def main():
     ref = sys.argv[1]; moved = '--moved' in sys.argv; only = set(sys.argv[2:]) - {'--moved'}; bad = []; tot = [0, 0, 0]; p = os.path.join(ROOT, 'tools/stages/changes.tsv')
-    dec = {tuple(l.split('|')[:2]) for l in open(p, encoding='utf8') if '|tied data: ' in l}
+    dec = {tuple(l.split('|')[:2]) for l in (open(p, encoding='utf8') if os.path.exists(p) else ()) if '|tied data: ' in l}
     OF = {f: old(ref, 'tools/' + f) for f in FILES}; rd = lambda q: open(q, encoding='utf8').read() if os.path.exists(q) else ''; NF = {f: rd(os.path.join(ROOT, 'tools', f)) for f in FILES}
     for f in sorted(glob.glob(os.path.join(ROOT, 'data/*.json'))):
         t = os.path.basename(f)[:-5]
