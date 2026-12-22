@@ -23,6 +23,7 @@ A reader who asks "does this sound like the Greek?" finds lost negations, wrong 
 `text|language|section<TAB>verdict<TAB>small words<TAB>finding`
 - *small words* is always filled: each one found in step 2 with its answer, `τινες=некоторые; ἤδη=—` (`none` if the section has none).
 - *verdict*: `ok`; `error` = our own translation says something else than the Greek, or the digital copy of a historical one differs from what its translator can have written; `translator` = a historical translator's own freedom, omission or addition: his words stay.
+- Not a verdict of its own, `ok` with a note in *finding*: a misprint, a stop or a capital that leaves the sense whole (`misprint: old → new`); που, γάρ, οὖν, δή without an answer where the connection is plain (`small: που`).
 - *finding* (error, translator): the Greek words, what is wrong, the proposed text, for our own translations only. Two readings of the Greek possible = `ok`, with the other one named.
 
 ## Rules for the reader
