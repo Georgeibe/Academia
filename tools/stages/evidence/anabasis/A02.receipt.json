@@ -1,13 +1,13 @@
 {
- "commit": "232d7ed8",
+ "commit": "ccbdd044",
  "data": {
   "anabasis-1.json": "6eb30476b8ce",
-  "anabasis-2.json": "0e439bbff080",
-  "anabasis-3.json": "efb2182d6295",
-  "anabasis-4.json": "102ee13915bc",
-  "anabasis-5.json": "98534ac2055a",
-  "anabasis-6.json": "2b9371df0407",
-  "anabasis-7.json": "84340bbae468"
+  "anabasis-2.json": "9120fc3f91ae",
+  "anabasis-3.json": "e869cdb435bf",
+  "anabasis-4.json": "33b95f70cbf5",
+  "anabasis-5.json": "cc1f1eed41fe",
+  "anabasis-6.json": "af04e06e543a",
+  "anabasis-7.json": "0634a75d04e6"
  },
  "date": "2026-12-22",
  "items_sha": "5efe7e466031",
@@ -37,7 +37,8 @@
      "exit": 0,
      "expected": 9322,
      "key": "c5351a3fd8a7",
-     "log_sha": "e4baa2c1b599"
+     "log_sha": "e4baa2c1b599",
+     "reused": "disk"
     },
     "anabasis-2": {
      "checked": 6744,
@@ -55,8 +56,8 @@
      "date": "2026-12-22",
      "exit": 0,
      "expected": 6938,
-     "key": "1e7083bd03ff",
-     "log_sha": "d280c2c9ba46"
+     "key": "aaa6c3f94925",
+     "log_sha": "23fe0b7adbc5"
     },
     "anabasis-4": {
      "checked": 8237,
@@ -64,9 +65,8 @@
      "date": "2026-12-22",
      "exit": 0,
      "expected": 8237,
-     "key": "16b18487935a",
-     "log_sha": "d4711f0ea9fe",
-     "reused": "disk"
+     "key": "4fce31946d03",
+     "log_sha": "12d51c3d3731"
     },
     "anabasis-5": {
      "checked": 8154,
@@ -95,7 +95,8 @@
      "exit": 0,
      "expected": 10997,
      "key": "d4d02dd5c6a6",
-     "log_sha": "5c0705ec6e04"
+     "log_sha": "5c0705ec6e04",
+     "reused": "disk"
     }
    },
    "program": "tools/print_compare.py",
@@ -130,7 +131,7 @@
      "sha": "1d19256b9d75"
     }
    },
-   "run_id": "3f70f58955b2",
+   "run_id": "555df711cdf0",
    "sources": {
     "perseus_grc:anabasis-1": {
      "sha": "828fc2be2050"
@@ -179,7 +180,8 @@
      "exit": 0,
      "expected": 9322,
      "key": "ae1f8fa1c1da",
-     "log_sha": "fb56b79648a5"
+     "log_sha": "fb56b79648a5",
+     "reused": "disk"
     },
     "anabasis-2": {
      "checked": 6744,
@@ -197,7 +199,7 @@
      "date": "2026-12-22",
      "exit": 0,
      "expected": 6938,
-     "key": "fdefe89627e1",
+     "key": "90a09a036831",
      "log_sha": "1995f382e0d7"
     },
     "anabasis-4": {
@@ -206,9 +208,8 @@
      "date": "2026-12-22",
      "exit": 0,
      "expected": 8237,
-     "key": "bad192d89609",
-     "log_sha": "9db8d290acb3",
-     "reused": "disk"
+     "key": "9ca14ae5969c",
+     "log_sha": "9db8d290acb3"
     },
     "anabasis-5": {
      "checked": 8154,
@@ -237,7 +238,8 @@
      "exit": 0,
      "expected": 10997,
      "key": "215ce118f37d",
-     "log_sha": "3c7eee3ac0c8"
+     "log_sha": "3c7eee3ac0c8",
+     "reused": "disk"
     }
    },
    "program": "tools/print_compare.py",
@@ -272,7 +274,7 @@
      "sha": "68016896faaf"
     }
    },
-   "run_id": "3f70f58955b2",
+   "run_id": "555df711cdf0",
    "sources": {
     "print_scans:anabasis-1": {
      "sha": "e68cf1ab02d4"
@@ -321,7 +323,8 @@
      "exit": 0,
      "expected": 9322,
      "key": "be404ea6b051",
-     "log_sha": "931ba9a47222"
+     "log_sha": "931ba9a47222",
+     "reused": "disk"
     },
     "anabasis-2": {
      "checked": 6744,
@@ -339,7 +342,7 @@
      "date": "2026-12-22",
      "exit": 0,
      "expected": 6938,
-     "key": "ad6c4855b54f",
+     "key": "439fdff8ef1b",
      "log_sha": "4b65a60e5f73"
     },
     "anabasis-4": {
@@ -348,9 +351,8 @@
      "date": "2026-12-22",
      "exit": 0,
      "expected": 8237,
-     "key": "bf907b93882d",
-     "log_sha": "9316c815dd0e",
-     "reused": "disk"
+     "key": "6d1ef0d7adb9",
+     "log_sha": "9316c815dd0e"
     },
     "anabasis-5": {
      "checked": 8154,
@@ -379,7 +381,8 @@
      "exit": 0,
      "expected": 10997,
      "key": "29b043da3039",
-     "log_sha": "9f059e8a9340"
+     "log_sha": "9f059e8a9340",
+     "reused": "disk"
     }
    },
    "program": "tools/print_compare.py",
@@ -414,7 +417,7 @@
      "sha": "e652cc4addf0"
     }
    },
-   "run_id": "3f70f58955b2",
+   "run_id": "555df711cdf0",
    "sources": {
     "perseus_grc:anabasis-1": {
      "sha": "828fc2be2050"
@@ -461,7 +464,7 @@
    }
   }
  ],
- "run_id": "3f70f58955b2",
+ "run_id": "555df711cdf0",
  "snapshot": {
   "greek": {
    "1:1.1": "cac18b1ffeaa",
