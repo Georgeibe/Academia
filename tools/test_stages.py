@@ -189,6 +189,12 @@ try:
     open(os.path.join(T, 'tools/text_corrections.tsv'), 'a').write('demo|18.1|καλός|καλόν\n'); rc, out = run('gate'); ok("R4 this text's lines in the rule file changed → stale", rc == 1 and 'A02' in out and 'rule files' in out, out)
     all_pass(); source('τί ἐστιν νόμος;', 'καλὸν.'); rc, out = run('exec', 'demo', 'A02'); ok('R4 external corpus changed → not run silently: BLOCKED until the new version is accepted', rc == 1 and 'not the pinned version' in out, out)
     all_pass(); source('τί ἐστιν νόμος;', 'καλὸν.'); run('pin', 'print'); rc, out = run('gate'); ok('R4 new corpus version pinned → the stage that used the old one is stale', rc == 1 and 'A02' in out and 'external source' in out and 'A05' not in out, out)
+    # ---------- P: which version of a source a run was made with ----------
+    pin = lambda: json.load(open(os.path.join(T, 'tools/stages/sources.json')))['print'].get('pin')
+    setup(); w('tools/crash.flag', ''); run('exec', 'demo', 'A02'); ok('P1 a failed run pins nothing', pin() is None, pin()); rm('tools/crash.flag'); run('exec', 'demo', 'A02'); ok('P1 a successful run pins the version', bool(pin()), pin())
+    setup(); w('tools/stages/sources.json', json.dumps({'print': {'env': 'P2SRC', 'path': '/nowhere/{f}', 'files': {'demo': 'print.txt'}}})); ENV['P2SRC'] = os.path.join(T, 'src'); rc, out = run('exec', 'demo', 'A02'); del ENV['P2SRC']; ok('P2 the environment names the folder: the file of the work is looked for in it', rc == 0 and 'exit 0' in out, out)
+    setup(); rm('data/demo.json'); [data(name=f'demo-{b}') for b in (1, 2)]; run('exec', 'demo', 'A02'); [run('decide', 'demo', 'A02', '--match', f'diff:demo-{b}:*', *ACC) for b in (1, 2)]; rc, out = run('record', 'demo', 'A02'); a = run('status', 'demo')[1]
+    source(s1='τί ἐστιν νόμος'); run('pin', 'print'); b = run('status', 'demo')[1]; ok('P3 a work in several files: another version of the source pinned → stale', rc == 0 and 'A02 PASS' in a and 'A02 STALE' in b and 'external source' in b, a + b); [rm(f'data/demo-{b}.json') for b in (1, 2)]
     # ---------- S: a shallow clone ----------
     setup('legacy'); REG('0123abc'); shutil.rmtree(os.path.join(T, '_out'), ignore_errors=True); rc, out = run('gate'); ok('S1 the cutoff commit is not in the clone: said so, no text is blamed', rc != 0 and 'shallow clone' in out and 'git fetch' in out and 'was not in the repository' not in out, out)
     rc, out = run('status', 'demo'); ok('S1 the same for status', rc != 0 and 'shallow clone' in out and 'Traceback' not in out, out)

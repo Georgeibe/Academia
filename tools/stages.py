@@ -228,6 +228,10 @@ def src_path(name, work):
         f = s_.get('files', {}).get(work)
         if not f: return None
         t = t.replace('{f}', f)
+    elif '{f}' in s_.get('path', ''):                     # the environment names only the folder: the file of this text in it
+        f = s_.get('files', {}).get(work)
+        if not f: return None
+        t = os.path.join(t, f)
     if s_.get('suffix'):       # a folder with the files of several texts: all files named for this one must be there
         return t if s_.get('files', {}).get(work) and all(os.path.exists(os.path.join(t, x + s_['suffix'])) for x in s_['files'][work].split('+')) else None
     p = os.path.join(t, s_['probe']) if s_.get('probe') else t
@@ -368,7 +372,8 @@ def stale_tools(e, st, work):
     if ch: return "this text's lines in the rule files changed: " + ', '.join(ch)
     for p in e.get('producers', []):
         for n, s in p.get('sources', {}).items():
-            if pin_of(n, work) and pin_of(n, work) != s['sha']: return f'external source {n} was run in another version than the one pinned in sources.json'
+            n, _, f = n.partition(':'); f = f or work             # a work in several files: SOURCE:FILE
+            if pin_of(n, f) and pin_of(n, f) != s['sha']: return f'external source {n} was run in another version than the one pinned in sources.json'
     return ''
 
 # ---------- evaluation of a reviewed stage, from the evidence only ----------
@@ -581,7 +586,6 @@ def cmd_exec(a):
                 if not path or (sn == 'glaux_dir' and not src_sha(sn, name)): return block(f'source {sn} is not available for {name} (tools/stages/sources.json; ${sources().get(sn, {}).get("env", "?")})')
                 sha = src_sha(sn, name)
                 if pin_of(sn, name) and pin_of(sn, name) != sha: return block(f'source {sn} is not the pinned version for {name} ({sha} ≠ {pin_of(sn, name)}); accept it deliberately with "stages.py pin {sn} {name}"')
-                if not pin_of(sn, name): set_pin(sn, name, sha)
                 src[sn] = path; agg['sources'][f'{sn}:{name}' if len(P) > 1 else sn] = {'sha': sha}
             rep = os.path.join(X.out, {'align_glaux': 'align.tsv', 'new_lemmas': 'new_lemmas.tsv'}[p['builtin']] if p.get('builtin') else (p['report'].replace('{out}/', '') if p.get('report') else p['name'] + '.log'))
             if os.path.exists(rep): os.remove(rep)                                  # an old report is never evidence of this run
@@ -597,6 +601,9 @@ def cmd_exec(a):
                     it, n, exp = PARSERS[p['parser']](X, log) if code == 0 else ([], 0, None)
             except Exception as ex: it, n, exp, code, log = [], 0, None, 99, f'{type(ex).__name__}: {ex}'
             if code == 0 and not os.path.exists(rep): code, log = 98, f'the program wrote no report ({rep})'
+            if code == 0:                                       # a version is pinned by a run that worked, never by one that failed
+                for sn in src:
+                    if not pin_of(sn, name): set_pin(sn, name, src_sha(sn, name))
             lg = os.path.join(X.out, p['name'] + '.log')
             if p.get('program'): agg['parts'][name] = {'key': run_key(p, name, a.work, reg), 'exit': code, 'checked': n, 'expected': exp, 'log_sha': fsha(lg), 'date': datetime.date.today().isoformat(), 'cmd': cmd}
             agg['cmd'].append(cmd); agg['exit'] = agg['exit'] or code; agg['checked'] += n; agg['expected'] = (agg['expected'] + exp) if exp is not None and agg['expected'] is not None else None
