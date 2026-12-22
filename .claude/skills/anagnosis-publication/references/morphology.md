@@ -11,3 +11,8 @@ Do not "correct" a possible construction because it is rarer than the pattern: h
   card stands in the list only when its lemma differs too. Do not report "case checked" for the rest of the text.
 - A rebuilt Morpheus or a newer Lemming database has another hash than the pinned one. Accept it for the work in hand: `stages.py pin morpheus WORK`, `stages.py pin lemming_db WORK`, then
   `exec`. Equal results on other works (`sources.py compare`) prove nothing for this one.
+- **Both analysers agreeing proves nothing**: of the cards corrected in the Anabasis most were in no list. For a full check every card is read in its sentence by two agents (`python3 tools/card_read.py pack DIR TEXT`, task: `tools/stages/trial_cards/BRIEF.md`;
+  the open items of A06, A12 and `table_check.py` stand on the sheet, so nothing is read twice), a third decides where they differ, a sample with planted errors follows (`--key`). Figures and what stays open: `tools/stages/morphology_review_2026-12-23.md`.
+- Conventions the readers must have (else half their findings are none): in that brief. A morphology skill was tried against it and brought nothing (same file).
+- Classes that come back in every text: adverbial neuters (`test_cards.py`), nominative and accusative of neuters, ἄν = ἐάν, ethnics in -ιος as nouns, μύριοι and μυρίοι, members of the automatic parse, optatives without a mark, two spellings of one name as two headwords.
+- Corrections of syntax marks of a treebank text: `tools/mark_fixes.tsv`, then `mark_fixes.py` (after `apply_glosses.py` and `roles.py`). Headings and parts of speech: `tools/heading_fixes.tsv`. Verb tables: `verbs/hand_groups.tsv` → `verbs/apply_hand.py` → `verbs/long_vowels.py` → `verbs/ptc_att.py` → `ptc_occ.py`.

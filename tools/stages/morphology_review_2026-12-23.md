@@ -1,0 +1,28 @@
+# Anabasis I–VII: every word card read in its sentence (December 23, 2026)
+
+By AI agents, never by a person. Record: `evidence/anabasis/cards.read.tsv`, decisions A06, A08, A12; corrections: `token_fixes.tsv`, `role_fixes.tsv`, `mark_fixes.tsv`, `gov.tsv`, `heading_fixes.tsv`, `table_fixes.tsv`, `verbs/hand_groups.tsv`.
+
+| step | extent | result |
+|---|---|---|
+| first reading | 57,465 words, 1,469 sections, 26 sheets, open items of Morpheus, Lemming and the tables beside them | findings of each reader for the next step |
+| second reading, independent, the same sheets | the same | the two agree in 80–90 % of their findings |
+| third reader: where they differ | books I–VII | 1,565 cards corrected (parse, lemma or sentence member), 134 proposals refused, 33 not taken (convention) |
+| dictionary: heading, part of speech, meanings in three languages, government | all 3,579 headwords of the Anabasis; a second agent on each proposal; 90 of 90 planted errors found | 504 meanings, 208 headings or parts of speech, 34 lines of government; 60 double headwords merged |
+| tables | nouns and adjectives by rule and by agents, verbs by agents, forms of the text by `table_check.py` | 91 cells of nouns and adjectives, 132 verb groups, 178 hidden long vowels |
+| syntax marks | found by the card readers; then every optative without a mark (220 of 761) by two agents (213 equal), every ὥστε by the main AI | 687 lines in `mark_fixes.tsv` |
+| **sample** of the corrected state, three fresh agents | 159 sections, 6,007 words, 40 planted errors | planted: 36 of 40 found (missed: οἷς masculine or neuter, twice ὡς, μέντοι: particle or conjunction). Real errors left: 2 parses (0.03 % of the words), 11 members (0.2 %), about 20 marks, which led to the reading of all optatives |
+
+What the numbers do not say: members and marks outside the optatives were not read a second time after the sample; a rate of about 0.2 % wrong members must be expected.
+
+## In all other texts
+Comparatives, ordinals and ταχύ in the neuter: 1,284 cards by two agents (1,261 equal, the rest by the main AI); neuters plural of the superlative by the main AI: 193 places. 792 are adverbs and were adjectives; 24 had another wrong case or gender.
+
+## Is a skill of its own needed for morphology?
+Comparative trial on two sheets of book I with 50 planted errors (key: `trial_cards/key1.json`), four agents:
+
+| | found of 50 |
+|---|---|
+| plain task (`trial_cards/BRIEF.md`) | 49 and 46 |
+| the same with a page of guidance (classes of errors, order of checking) | 49 and 49 |
+
+The one place always missed (1.1.10 δεῖται) was a question of convention. The difference is within what two readers of the same kind differ by, so **no skill was made**; what was missing was a list of conventions, and that stands in the brief. The keys stay as control sheets: try again when a new kind of error is missed.

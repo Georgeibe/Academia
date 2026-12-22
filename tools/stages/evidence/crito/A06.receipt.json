@@ -1,31 +1,42 @@
 {
- "commit": "8885855",
+ "commit": "f10c8676",
  "data": {
-  "crito.json": "6e828875beb0"
+  "crito.json": "a0ab9198e360"
  },
- "date": "2026-12-21",
- "items_sha": "32044fa0c30e",
+ "date": "2026-12-23",
+ "items_sha": "750e719631f7",
  "mode": "full",
  "producers": [
   {
    "checked": 4243,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/crito.json /tmp/anagnosis_stages/4babddc8e098/crito/A06/crito/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/crito.json /tmp/anagnosis_stages/cd2b18b2c64d/crito/A06/crito/morph.tsv"
    ],
    "error": "",
    "exit": 0,
    "expected": 4243,
-   "found": 201,
+   "found": 202,
    "name": "morpheus",
+   "parts": {
+    "crito": {
+     "checked": 4243,
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/crito.json /tmp/anagnosis_stages/cd2b18b2c64d/crito/A06/crito/morph.tsv",
+     "date": "2026-12-23",
+     "exit": 0,
+     "expected": 4243,
+     "key": "90c7f22e8a51",
+     "log_sha": "e9d7b08cf99f"
+    }
+   },
    "program": "tools/morph_check.py",
    "program_sha": "513eea9446d2",
    "reports": {
     "crito": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/crito/A06/crito/morph.tsv",
-     "sha": "e6891b7b17d7"
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/crito/A06/crito/morph.tsv",
+     "sha": "fad48caa86d6"
     }
    },
-   "run_id": "e5932e13e2e8",
+   "run_id": "d81071100b01",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -35,22 +46,33 @@
   {
    "checked": 4243,
    "cmd": [
-    "LEMSIX_TEXTS=crito LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/4babddc8e098/crito/A06/crito/lem.tsv && LEMSIX_TEXTS=crito LEMSIX_COVERAGE=/tmp/anagnosis_stages/4babddc8e098/crito/A06/crito/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/4babddc8e098/crito/A06/crito/lem.tsv /tmp/anagnosis_stages/4babddc8e098/crito/A06/crito/lem_flagged.tsv"
+    "LEMSIX_TEXTS=crito LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/cd2b18b2c64d/crito/A06/crito/lem.tsv && LEMSIX_TEXTS=crito LEMSIX_COVERAGE=/tmp/anagnosis_stages/cd2b18b2c64d/crito/A06/crito/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/cd2b18b2c64d/crito/A06/crito/lem.tsv /tmp/anagnosis_stages/cd2b18b2c64d/crito/A06/crito/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
    "expected": 4243,
-   "found": 103,
+   "found": 104,
    "name": "lemming",
+   "parts": {
+    "crito": {
+     "checked": 4243,
+     "cmd": "LEMSIX_TEXTS=crito LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/cd2b18b2c64d/crito/A06/crito/lem.tsv && LEMSIX_TEXTS=crito LEMSIX_COVERAGE=/tmp/anagnosis_stages/cd2b18b2c64d/crito/A06/crito/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/cd2b18b2c64d/crito/A06/crito/lem.tsv /tmp/anagnosis_stages/cd2b18b2c64d/crito/A06/crito/lem_flagged.tsv",
+     "date": "2026-12-23",
+     "exit": 0,
+     "expected": 4243,
+     "key": "7156b4ce31be",
+     "log_sha": "99394c6cf5a8"
+    }
+   },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "7cc6b6702fda",
    "reports": {
     "crito": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/crito/A06/crito/lem_flagged.tsv",
-     "sha": "2f7d44ec024b"
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/crito/A06/crito/lem_flagged.tsv",
+     "sha": "7be0cd9e05c0"
     }
    },
-   "run_id": "e5932e13e2e8",
+   "run_id": "d81071100b01",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -61,7 +83,7 @@
    }
   }
  ],
- "run_id": "e5932e13e2e8",
+ "run_id": "d81071100b01",
  "snapshot": {
   "cards": {
    "43.1": "8f72e64150ae",
@@ -92,7 +114,7 @@
    "48.2": "6111a44db8de",
    "48.3": "0c8fd818387e",
    "48.4": "c53907e277c5",
-   "48.5": "4ad9bda34cc7",
+   "48.5": "12e87665b38e",
    "49.1": "6e6977b74588",
    "49.2": "d802c61bb6ed",
    "49.3": "4701dffc3c87",
@@ -110,7 +132,7 @@
    "51.5": "9bba4c54f19e",
    "52.1": "9d3fbd35a043",
    "52.2": "d42d32932a2d",
-   "52.3": "a2fcde03f559",
+   "52.3": "a9e49cc947c3",
    "52.4": "8d0dce48f87a",
    "52.5": "46ee5237daf5",
    "53.1": "444e8fbaeffb",
