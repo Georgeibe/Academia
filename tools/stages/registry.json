@@ -18,7 +18,12 @@
   "tools/test_alt_forms.py",
   "tools/test_fixes.py",
   "tools/test_xenophon.py",
-  "tools/test_text_tokens.py"
+  "tools/test_text_tokens.py",
+  "tools/sources.py env",
+  "tools/test_sources.py",
+  "tools/test_integrity.py",
+  "tools/checks.py --check",
+  "tools/print_register.py --check"
  ],
  "stages": {
   "A01": {

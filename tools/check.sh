@@ -1,37 +1,45 @@
 #!/bin/bash
 # Regression tests: run before every publish (tools/publish.sh calls this).
 # usage: tools/check.sh [--no-browser]     exit 0 = everything ran and passed; 1 = a failure; 3 = something could not run
+# ANAGNOSIS_CHECK_REPORT=FILE: one line per check there (name, passed / FAILED / not run / partly run, reason), for GitHub
 cd "$(dirname "$0")/.." || exit 1
-rc=0
-# a check that could not run is not a pass: every line "SKIP…" makes the run incomplete (exit 3), and publish.sh refuses it
-LOG=$(mktemp); trap 'rm -f "$LOG"' EXIT
-main() {
-echo "== tools the checks need"; python3 tools/sources.py env || rc=1
-echo "== data structure";   python3 tools/test_data.py     || rc=1
-echo "== section text against word list"; python3 tools/test_text_tokens.py || rc=1
-echo "== word cards";       python3 tools/test_corpus.py   || rc=1
-echo "== translations";     python3 tools/tr_check.py | tail -12; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
-echo "== morphology check"; python3 tools/test_lemming_six.py | tail -6; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
-echo "== ledger, text base, other texts"; python3 tools/checks.py --check | tail -8; [ "${PIPESTATUS[0]}" = 0 ] || rc=1; python3 tools/test_integrity.py | tail -6; [ "${PIPESTATUS[0]}" = 0 ] || rc=1; python3 tools/print_register.py --check | tail -6; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
-echo "== decisions";       python3 tools/test_decisions.py | tail -8; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
-echo "== verb tables";      python3 tools/verbs/test_gen.py | tail -1; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
-python3 tools/verbs/apply_hand.py --check || rc=1
-echo "== other analyses";  python3 tools/test_alt_forms.py || rc=1
-echo "== tool fixes";      python3 tools/test_fixes.py || rc=1
-echo "== Xenophon comparisons"; python3 tools/test_xenophon.py || rc=1
-echo "== stage gate";      python3 tools/test_stages.py | tail -4; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
-echo "== provenance";       python3 tools/test_provenance.py | tail -3; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
-python3 tools/eval/verbs_vs_lemming.py /tmp/verbs_vs_lemming.tsv 2>&1 | tail -1; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
-echo "== participles";      python3 tools/test_ptc.py | tail -4; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
-echo "== syntax handouts";  python3 tools/test_handouts.py | tail -3; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
-if [ "$1" != "--no-browser" ]; then
-  echo "== browser"
-  python3 tools/test_browser.py; b=$?
-  if [ $b = 2 ]; then echo "SKIPPED: browser test"; elif [ $b != 0 ]; then rc=1; fi
-else echo "SKIPPED: browser test (--no-browser)"; fi
-return $rc
+TMP=$(mktemp); REP=${ANAGNOSIS_CHECK_REPORT:-$(mktemp)}; : > "$REP"; rc=0; skipped=0
+trap 'rm -f "$TMP"; [ -n "$ANAGNOSIS_CHECK_REPORT" ] || rm -f "$REP"' EXIT
+# t NAME LINES COMMAND…: run, show the last LINES of the output (0 = all). A check that could not run is not a pass: exit code 2, or any
+# line "SKIP…" anywhere in the output (also above the lines shown), makes the whole run incomplete, and publish.sh refuses it.
+t() {
+  local name=$1 n=$2; shift 2; echo "== $name"; env -u ANAGNOSIS_CHECK_REPORT "$@" > "$TMP" 2>&1; local c=$? skip; skip=$(grep '^SKIP' "$TMP")
+  if [ "$n" = 0 ]; then cat "$TMP"; else [ -n "$skip" ] && ! tail -"$n" "$TMP" | grep -q '^SKIP' && echo "$skip"; tail -"$n" "$TMP"; fi
+  local s=passed why=
+  if [ $c = 2 ]; then s='not run'; why=${skip:-exit code 2}; skipped=1
+  elif [ $c != 0 ]; then s=FAILED; why="exit code $c"; rc=1
+  elif [ -n "$skip" ]; then s='partly run'; why=$skip; skipped=1; fi
+  printf '%s\t%s\t%s\n' "$name" "$s" "$(echo "$why" | sed 's/^SKIP[A-Z]*: *//' | tr '\n' ';' | sed 's/;$//')" >> "$REP"
 }
-main "$@" 2>&1 | tee "$LOG"; rc=${PIPESTATUS[0]}
-if [ $rc != 0 ]; then echo "CHECKS FAILED"; exit 1; fi
-if grep -q '^SKIP' "$LOG"; then echo "CHECKS INCOMPLETE: not run (this is not a pass):"; grep '^SKIP' "$LOG"; exit 3; fi
+t "tools and sources the checks need" 0 python3 tools/sources.py env
+t "data structure" 0                    python3 tools/test_data.py
+t "section text against word list" 0    python3 tools/test_text_tokens.py
+t "word cards: known error classes" 0   python3 tools/test_corpus.py
+t "translations: text and completeness" 12 python3 tools/tr_check.py
+t "morphology comparison" 6             python3 tools/test_lemming_six.py
+t "ledger of checks" 8                  python3 tools/checks.py --check
+t "text base, other texts" 6            python3 tools/test_integrity.py
+t "register of printed pages" 6         python3 tools/print_register.py --check
+t "decisions" 8                         python3 tools/test_decisions.py
+t "verb tables: generator" 1            python3 tools/verbs/test_gen.py
+t "verb tables: hand corrections" 0     python3 tools/verbs/apply_hand.py --check
+t "verb tables against Lemming" 1       python3 tools/eval/verbs_vs_lemming.py /tmp/verbs_vs_lemming.tsv
+t "other analyses" 0                    python3 tools/test_alt_forms.py
+t "tool fixes" 0                        python3 tools/test_fixes.py
+t "comparisons for Xenophon" 0          python3 tools/test_xenophon.py
+t "stage gate: its own tests" 4         python3 tools/test_stages.py
+t "sources" 0                           python3 tools/test_sources.py
+t "provenance" 3                        python3 tools/test_provenance.py
+t "participles" 4                       python3 tools/test_ptc.py
+t "syntax handouts" 3                   python3 tools/test_handouts.py
+if [ "$1" = "--no-browser" ]; then echo "SKIPPED: browser test (--no-browser)"; printf 'browser\tnot run\t--no-browser\n' >> "$REP"; skipped=1
+else t "browser" 0 python3 tools/test_browser.py; fi
+echo; echo "checks: $(grep -c "	passed	" "$REP") passed, $(grep -c "	FAILED	" "$REP") failed, $(grep -c "	partly run	" "$REP") partly run, $(grep -c "	not run	" "$REP") not run"
+if [ $rc != 0 ]; then echo "CHECKS FAILED"; grep "	FAILED	" "$REP"; exit 1; fi
+if [ $skipped != 0 ]; then echo "CHECKS INCOMPLETE: not run (this is not a pass):"; grep "	\(partly run\|not run\)	" "$REP"; exit 3; fi
 echo "ALL CHECKS PASSED"

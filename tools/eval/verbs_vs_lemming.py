@@ -5,11 +5,11 @@ Every difference gets a category: academia_error / external_error / variant / di
 missing_in_other / accent / unresolved. Deterministic rules first (ττ~σσ, ξυν~συν, ρρ~ρσ, accent only, Lemming has only
 Ionic/epic forms); then the stored decisions in tools/eval/verbs_decisions.tsv; the rest is 'unresolved'.
 A form decided as academia_error that is still in the tables makes the run fail (regression guard).
-usage: verbs_vs_lemming.py OUT.tsv [--set-baseline]   (LEMDB=…/lemmatizer.sqlite; without the database: prints SKIPPED, exit 0)"""
+usage: verbs_vs_lemming.py OUT.tsv [--set-baseline]   (LEMDB=…/lemmatizer.sqlite; without the database: prints SKIPPED, exit 2)"""
 import sys, os, re, json, glob, sqlite3, collections, unicodedata as U
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 _db = os.environ.get('LEMDB', '/tmp/ev/lemdb/lemmatizer.sqlite')
-if not os.path.exists(_db): print('SKIPPED: no Lemming database at', _db); sys.exit(0)
+if not os.path.exists(_db): print('SKIPPED: no Lemming database at', _db); sys.exit(2)      # not run: check.sh counts it as missing, never as passed
 db = sqlite3.connect(_db)
 def bare(f): return ''.join(c for c in U.normalize('NFD', f) if not U.combining(c)).lower()
 DEC = {}
