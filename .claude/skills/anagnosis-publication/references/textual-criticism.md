@@ -12,7 +12,7 @@ The Perseus text shares its typing with GLAUx and the site: agreement with it pr
 `burnet_compare.py` (Perseus: import errors, bracketed words, section boundaries) and `print_compare.py` (OCR of the printed page, source `print_scans`; get it with
 `print_compare.py fetch TEXT DIR`). Then look at the pages, not at the OCR: `print_compare.py sheet TEXT SCANS REPORT_PREFIX PNG_PREFIX [KINDS [CHAPTERS]]` cuts every
 reported place out of the scan, 24 on a sheet; `show TEXT 1.4 SCANS OUT.png` gives a whole section. Of a divided word the strip shows only the part the OCR read
-best: use `show`. "accents" are mostly the OCR's (ἦν read ἣν, iota subscript lost), but each is looked at. Punctuation is not compared.
+best: use `show`. `reread` makes a second reading of a scan with Tesseract's Ancient Greek model (needed for the readings `ID@grc` named in `sources.json`). "accents" are mostly the OCR's (ἦν read ἣν, iota subscript lost), but each is looked at. Punctuation has its own program (`punct`); an OCR difference is never corrected without the page. Marchant's [ ] and ⟨ ⟩: EDITORIAL.md §12a.
 ## A03
 `python3 tools/stages.py exec WORK A03` runs `mtp_critical_signs.py` (it keeps the lines of texts already in `tools/critical_signs.tsv`; for a true re-run remove this text's lines first). Items = the rows of this text. Check pairs, position, that the words are unchanged; every word Burnet brackets must be in the text in [ ] with a card of its own, every word he adds in ⟨ ⟩ at the right one of several identical places (EDITORIAL.md §12): look at each on the page image. For a managed text a line "not in our text" is an error (`test_decisions.py`). Cruxes are recorded only.
 ## A04

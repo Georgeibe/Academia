@@ -19,9 +19,9 @@ new about its review status. One work at a time; nothing is marked in bulk.
 | stage | state | size of the work |
 |---|---|---|
 | A01 alignment with GLAUx | ran, 56 884 / 56 884 words | 78 differences (mostly crases; τὰ / τυ in 6.2.4; stray tokens `g`) |
-| A02 textual comparison | unblocked 2026-12-22 | see "Unblocked" below |
+| A02 textual comparison | **PASS**, all seven books, 2026-12-22 | see "A02 and A05" below |
 | A04 sections | automatic | VI.3 order confirmed on Marchant's page images (`print_checks.tsv`) |
-| A05 translations | unblocked 2026-12-22 | see "Unblocked" below |
+| A05 translations | **PASS**, all seven books, 2026-12-22 | see "A02 and A05" below |
 | A06 morphology | ran | 2 940 differences (2 082 Morpheus, 858 Lemming) |
 | A07 known error classes | automatic | — |
 | A08 new lemmas | ran | 683 lemmas found in no other work (mostly names) |
@@ -30,10 +30,8 @@ new about its review status. One work at a time; nothing is marked in bulk.
 
 ## Anabasis: steps
 
-1. **A02** (tools ready): `stages.py exec anabasis A02 --full --book N`, then `print_compare.py sheet …` and read the strips.
-   Every difference is settled on the page image; readings that matter are logged in `print_checks.tsv`. A reading that cannot be
-   seen stays `unresolved`.
-2. **A05** (tools ready): `stages.py exec anabasis A05 --full --book N`; read each reported cut beside the Greek.
+1. **A02, A05** are done (full). After a change of the text or a translation `exec` repeats only what changed.
+2. Next: A06–A12 for the whole text (so far only the passages changed on 2026-12-22 were read).
 3. **Book I as the pilot**: A01 → A12 for the whole work are run by the programs, but the items are read book by
    book (item ids carry the book). After book I: count how many of the A06 items fall into classes already settled in
    the Crito (split οὐδέ / μήτε, suppletive verbs and comparison, proper names unknown to Morpheus). A class may be
@@ -45,36 +43,46 @@ new about its review status. One work at a time; nothing is marked in bulk.
 6. `record` each stage as `ai`; `human` only with the owner's own line in `human_signoff.tsv`.
 7. Only when every stage is PASS: `anabasis|prose|managed|` in `works.tsv`, publication through `tools/publish.sh`.
 
-## Unblocked on 2026-12-22 (branch xenophon-infrastructure)
+## A02 and A05 of the Anabasis (22 December 2026, branch xenophon-infrastructure)
 
-**Perseus is not an independent witness of Xenophon.** Over the seven books it differs from the site in 2 word forms, 1 section
-boundary and 58 bracketed passages (which GLAUx drops): site, GLAUx and Perseus share one typing of Marchant, errors included. So A02 of
-the profile `prose` has two programs:
-- `edition` = `burnet_compare.py` with the Perseus file (all Xenophon works are in `sources.json`): import errors, brackets, boundaries;
-- `print` = `print_compare.py`: the OCR layers of two scans of the printed book. It is the independent witness; the page image decides.
+**Perseus is not an independent witness of Xenophon.** Site, GLAUx and Perseus share one typing of Marchant, errors included. A02 of the
+profile `prose` has three programs:
+- `edition` = `burnet_compare.py` with the Perseus file: import errors, brackets, section boundaries;
+- `print` = `print_compare.py compare`: words, accents, brackets of the printed book. Four readings of the page: two archive.org scans, each with
+  the archive's OCR and a second reading by Tesseract with its Ancient Greek model (`print_compare.py reread`; needs `pip install opencv-python-headless`);
+- `punct` = `print_compare.py punct`: stops, commas, questions, parentheses, editor's signs left open, openings of speech.
+The OCR only points; what decides is the page image. Nothing is corrected by program.
 
-| book | words | confirmed with accents | to look at | `edition` | cuts (A05) |
-|---|---|---|---|---|---|
-| I | 9 258 | 9 074 | 203 | 10 | 14 |
-| II | 6 648 | 6 533 | 127 | 8 | 14 |
-| III | 6 895 | 6 784 | 125 | 9 | 16 |
-| IV | 8 070 | 7 927 | 160 | 11 | 13 |
-| V | 8 050 | 7 861 | 201 | 10 | 20 |
-| VI | 6 740 | 6 615 | 132 | 6 | 17 |
-| VII | 10 934 | 10 714 | 240 | 7 | 28 |
+| book | words | places read (A02) | reported cuts read (A05) | English cuts moved |
+|---|---|---|---|---|
+| I | 9 322 | 144 | 25 | – |
+| II | 6 744 | 113 | 29 | – |
+| III | 6 938 | 110 | 26 | – |
+| IV | 8 237 | 123 | 25 | 2 |
+| V | 8 154 | 162 | 30 | 13 |
+| VI | 6 781 | 136 | 20 | 10 |
+| VII | 10 997 | 171 | 39 | 14 |
 
-Pilot: chapters I.1–3 (75 places of `print`) and all 14 cuts of book I were read; everything else in the table is a program run only.
-In the pilot the site's words were right except [καὶ φύλακας] 1.2.12. Found outside the pilot chapters and seen on the page:
-**1.9.29 φιλαίτερον** (site, GLAUx and Perseus: φίλτερον). To be looked at: 7.7.3 πολεμίους / OCR πολεμίοις. No text was changed.
-Tried with errors put into book I: `print` reported 59 of 60 changed letters, 54 of 55 changed accents, 55 of 60 dropped and
-60 of 60 added words. The cut check found 80–92 % of displaced clauses of 6–10 words, 92–100 % of longer ones and only
-59–70 % of clauses of 3–5 words; all 14 of its reports in book I were false alarms. Neither program compares punctuation.
+**Found on the page.** Errors of the digital text, corrected: 1.8.14 αὐτῷ **τῷ** στρατεύματι (word lost), 1.9.29 φιλαίτερον (φίλτερον), 7.6.20 ὅσῳ (ὅσω,),
+3.4.16 one obelus (two). Marchant's [ ]: 57 passages (577 words, 10 whole sections) and [ἀνα]λεγόμενον restored, 19 ⟨ ⟩, 7.8.25–26.
+Recorded, not changed (`print_checks.tsv`): three gaps he prints as dots (5.8.1, 6.6.28, 7.8.11: EDITORIAL.md §12, a gap is recorded only); misprints
+of accents in the edition (3.2.22 ἄποροί ὦσι, 5.2.21 πλήθος, 7.7.54 ἀπιόντά γε). The punctuation of the site agrees with the print everywhere else.
 
-**Open, for the owner:** are the words Marchant brackets [ ] restored in Xenophon, as Burnet's are (EDITORIAL.md §12)? Until then
-these items stay `unresolved` and A02 cannot become PASS.
+**Who read.** Seven AI readers, one per book, read the strips; 56 wrong readings had been planted in the captions, all 56 were found. The main AI saw
+every place where a reader reported a difference. A05: all 1 462 cuts of Brownson were read against the Greek (27 planted errors, all found; the 26 real ones of
+a first reading of the reported cuts were all found again): 39 moved, words identical (`tr_moves.py`). For the Russian and the Georgian the reported cuts of all books
+and every cut of book V were read (28 planted errors, all found): none is wrong. A person has not read them.
 
-Other works of Xenophon: `edition` and the cut check run on all; for `print` there is only one usable scan of the right edition
-(Cyropaedia t. IV 1910; the rest t. II, 2nd ed. 1921), so it reports 5–10 % of the words instead of 2 %. A second scan would help.
+**Sensitivity** (artificial errors in four to five books): changed letters 300/300, accents 258/264, words left out 296/300 (first version 253/300), words added
+299/300; the four words not reported stand where the program reports the line anyway. Marks: 754 of 756. Cuts: clauses of 3–5 words 92–95 % (before 59–70 %), 6–10 words
+94–98 %, longer ones 97–100 %. The gain comes from a second look at the end of the sentence; **a whole short sentence on the wrong side is still missed at times**
+(13 of the 39 real cases in the English were not reported): for an old translation read all cuts once, as was done here.
+
+**Not possible here:** A06 needs the Lemming database (`lemmatizer.sqlite`), which this workspace does not have; Morpheus alone has no objection to the restored words
+except proper names.
+
+Other works of Xenophon: `edition` and the cut check run on all; for `print` there is one usable scan of the right edition (Cyropaedia t. IV 1910; the rest t. II,
+2nd ed. 1921): use `reread` to get a second reading of it before A02.
 
 ## Found on the way, to be handled as regression tasks (REGRESSION mode), not inside one text
 

@@ -180,7 +180,7 @@ The rules of §12 hold for Marchant's edition too (Anabasis: t. III, Oxford 1904
 - Punctuation stands inside or outside the bracket as printed, also where the print is odd (1.7.15 γέφυραι, δ’ ἔπεισιν).
 - **Translations.** Words deleted inside a section are not translated (§12). A section that is bracketed as a whole would be empty: its
   experimental translation renders it and stands in [ ] as a whole. Historical translations keep the translator's own words and brackets.
-- Register of the pages: `tools/stages/restored_signs_marchant.tsv` (78 signs, all seen on the page; not repeated without a reason).
+- Register of the pages: `tools/stages/restored_signs_marchant.tsv` (81 lines, all seen on the page; not repeated without a reason).
 
 ## 13. The Greek text of a new Plato dialogue
 - The base is the text of the Modern Translation Project (DEVELOPMENT.md, "Adding a text", 5), put under the tokens by

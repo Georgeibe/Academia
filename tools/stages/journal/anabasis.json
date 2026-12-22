@@ -1603,7 +1603,7 @@
     "print": 57173,
     "punct": 57173
    },
-   "commit": "232d7ed8",
+   "commit": "53a347af",
    "counts": {
     "accepted": 959,
     "fixed": 0,
@@ -1612,12 +1612,12 @@
    },
    "data": {
     "anabasis-1.json": "6eb30476b8ce",
-    "anabasis-2.json": "0e439bbff080",
-    "anabasis-3.json": "efb2182d6295",
-    "anabasis-4.json": "102ee13915bc",
-    "anabasis-5.json": "98534ac2055a",
-    "anabasis-6.json": "2b9371df0407",
-    "anabasis-7.json": "84340bbae468"
+    "anabasis-2.json": "9120fc3f91ae",
+    "anabasis-3.json": "e869cdb435bf",
+    "anabasis-4.json": "33b95f70cbf5",
+    "anabasis-5.json": "cc1f1eed41fe",
+    "anabasis-6.json": "af04e06e543a",
+    "anabasis-7.json": "0634a75d04e6"
    },
    "date": "2026-12-22",
    "decisions_sha": "28c6c798c296",
@@ -1649,7 +1649,8 @@
        "exit": 0,
        "expected": 9322,
        "key": "c5351a3fd8a7",
-       "log_sha": "e4baa2c1b599"
+       "log_sha": "e4baa2c1b599",
+       "reused": "disk"
       },
       "anabasis-2": {
        "checked": 6744,
@@ -1667,8 +1668,8 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 6938,
-       "key": "1e7083bd03ff",
-       "log_sha": "d280c2c9ba46"
+       "key": "aaa6c3f94925",
+       "log_sha": "23fe0b7adbc5"
       },
       "anabasis-4": {
        "checked": 8237,
@@ -1676,9 +1677,8 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 8237,
-       "key": "16b18487935a",
-       "log_sha": "d4711f0ea9fe",
-       "reused": "disk"
+       "key": "4fce31946d03",
+       "log_sha": "12d51c3d3731"
       },
       "anabasis-5": {
        "checked": 8154,
@@ -1707,7 +1707,8 @@
        "exit": 0,
        "expected": 10997,
        "key": "d4d02dd5c6a6",
-       "log_sha": "5c0705ec6e04"
+       "log_sha": "5c0705ec6e04",
+       "reused": "disk"
       }
      },
      "program": "tools/print_compare.py",
@@ -1742,7 +1743,7 @@
        "sha": "1d19256b9d75"
       }
      },
-     "run_id": "3f70f58955b2",
+     "run_id": "555df711cdf0",
      "sources": {
       "perseus_grc:anabasis-1": {
        "sha": "828fc2be2050"
@@ -1791,7 +1792,8 @@
        "exit": 0,
        "expected": 9322,
        "key": "ae1f8fa1c1da",
-       "log_sha": "fb56b79648a5"
+       "log_sha": "fb56b79648a5",
+       "reused": "disk"
       },
       "anabasis-2": {
        "checked": 6744,
@@ -1809,7 +1811,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 6938,
-       "key": "fdefe89627e1",
+       "key": "90a09a036831",
        "log_sha": "1995f382e0d7"
       },
       "anabasis-4": {
@@ -1818,9 +1820,8 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 8237,
-       "key": "bad192d89609",
-       "log_sha": "9db8d290acb3",
-       "reused": "disk"
+       "key": "9ca14ae5969c",
+       "log_sha": "9db8d290acb3"
       },
       "anabasis-5": {
        "checked": 8154,
@@ -1849,7 +1850,8 @@
        "exit": 0,
        "expected": 10997,
        "key": "215ce118f37d",
-       "log_sha": "3c7eee3ac0c8"
+       "log_sha": "3c7eee3ac0c8",
+       "reused": "disk"
       }
      },
      "program": "tools/print_compare.py",
@@ -1884,7 +1886,7 @@
        "sha": "68016896faaf"
       }
      },
-     "run_id": "3f70f58955b2",
+     "run_id": "555df711cdf0",
      "sources": {
       "print_scans:anabasis-1": {
        "sha": "e68cf1ab02d4"
@@ -1933,7 +1935,8 @@
        "exit": 0,
        "expected": 9322,
        "key": "be404ea6b051",
-       "log_sha": "931ba9a47222"
+       "log_sha": "931ba9a47222",
+       "reused": "disk"
       },
       "anabasis-2": {
        "checked": 6744,
@@ -1951,7 +1954,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 6938,
-       "key": "ad6c4855b54f",
+       "key": "439fdff8ef1b",
        "log_sha": "4b65a60e5f73"
       },
       "anabasis-4": {
@@ -1960,9 +1963,8 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 8237,
-       "key": "bf907b93882d",
-       "log_sha": "9316c815dd0e",
-       "reused": "disk"
+       "key": "6d1ef0d7adb9",
+       "log_sha": "9316c815dd0e"
       },
       "anabasis-5": {
        "checked": 8154,
@@ -1991,7 +1993,8 @@
        "exit": 0,
        "expected": 10997,
        "key": "29b043da3039",
-       "log_sha": "9f059e8a9340"
+       "log_sha": "9f059e8a9340",
+       "reused": "disk"
       }
      },
      "program": "tools/print_compare.py",
@@ -2026,7 +2029,7 @@
        "sha": "e652cc4addf0"
       }
      },
-     "run_id": "3f70f58955b2",
+     "run_id": "555df711cdf0",
      "sources": {
       "perseus_grc:anabasis-1": {
        "sha": "828fc2be2050"
@@ -2073,8 +2076,8 @@
      }
     }
    ],
-   "receipt_sha": "f46a67d11142",
-   "reports_confirmed": "2026-12-22T15:33:59",
+   "receipt_sha": "d62c8304c3dc",
+   "reports_confirmed": "2026-12-22T16:05:58",
    "rules": {
     "tools/text_corrections.tsv": "96edd8623f59"
    },
@@ -5077,7 +5080,7 @@
    "checked": {
     "cuts": 4407
    },
-   "commit": "232d7ed8",
+   "commit": "53a347af",
    "counts": {
     "accepted": 194,
     "fixed": 0,
@@ -5086,12 +5089,12 @@
    },
    "data": {
     "anabasis-1.json": "6eb30476b8ce",
-    "anabasis-2.json": "0e439bbff080",
-    "anabasis-3.json": "efb2182d6295",
-    "anabasis-4.json": "102ee13915bc",
-    "anabasis-5.json": "98534ac2055a",
-    "anabasis-6.json": "2b9371df0407",
-    "anabasis-7.json": "84340bbae468"
+    "anabasis-2.json": "9120fc3f91ae",
+    "anabasis-3.json": "e869cdb435bf",
+    "anabasis-4.json": "33b95f70cbf5",
+    "anabasis-5.json": "cc1f1eed41fe",
+    "anabasis-6.json": "af04e06e543a",
+    "anabasis-7.json": "0634a75d04e6"
    },
    "date": "2026-12-22",
    "decisions_sha": "4fbaaa98db01",
@@ -5122,7 +5125,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 615,
-       "key": "5ee78873b6f6",
+       "key": "7dba6a26b1f5",
        "log_sha": "d676b0db216b"
       },
       "anabasis-2": {
@@ -5131,7 +5134,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 519,
-       "key": "5ee78873b6f6",
+       "key": "7dba6a26b1f5",
        "log_sha": "e7529ee77e17"
       },
       "anabasis-3": {
@@ -5140,7 +5143,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 519,
-       "key": "5ee78873b6f6",
+       "key": "7dba6a26b1f5",
        "log_sha": "2569e36f91aa"
       },
       "anabasis-4": {
@@ -5149,7 +5152,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 690,
-       "key": "5ee78873b6f6",
+       "key": "7dba6a26b1f5",
        "log_sha": "f4055649698e"
       },
       "anabasis-5": {
@@ -5158,7 +5161,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 657,
-       "key": "5ee78873b6f6",
+       "key": "7dba6a26b1f5",
        "log_sha": "65d697c51edf"
       },
       "anabasis-6": {
@@ -5167,7 +5170,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 525,
-       "key": "5ee78873b6f6",
+       "key": "7dba6a26b1f5",
        "log_sha": "3777035846ea"
       },
       "anabasis-7": {
@@ -5176,7 +5179,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 882,
-       "key": "5ee78873b6f6",
+       "key": "7dba6a26b1f5",
        "log_sha": "1c0475d505c7"
       }
      },
@@ -5212,12 +5215,12 @@
        "sha": "1c0475d505c7"
       }
      },
-     "run_id": "ef76d5051612",
+     "run_id": "7bbe345dcb6e",
      "sources": {}
     }
    ],
-   "receipt_sha": "e48069ca3a11",
-   "reports_confirmed": "2026-12-22T15:34:08",
+   "receipt_sha": "5d16fbf4b5c8",
+   "reports_confirmed": "2026-12-22T15:54:04",
    "rules": {
     "tools/tr_section_moves.tsv": "8308ce54df8d",
     "tools/tr_typos.tsv": "bef9284404a3"

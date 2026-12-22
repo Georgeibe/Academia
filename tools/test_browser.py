@@ -174,9 +174,9 @@ async def features(b, vw, name):
         await pg.keyboard.press('Escape')
     # αὐτόν, Anab. 1.2.20 (B. Crowell's example): source line, folded other analyses
     await pg.goto(BASE + '#anabasis-1-2'); await pg.wait_for_selector('#text .w')
-    n = await pg.evaluate("""() => { const e = document.querySelector('#text .w[data-i="1541"]'); if (!e) return ''; e.scrollIntoView({block:'center'}); e.click(); return e.textContent }""")
+    n = await pg.evaluate("""() => { const e = document.querySelector('#text .w[data-i="1543"]'); if (!e) return ''; e.scrollIntoView({block:'center'}); e.click(); return e.textContent }""")
     await pg.wait_for_timeout(700)
-    if n != 'αὐτόν': F(f'Anab. 1.2.20: token 1541 is {n!r}')
+    if n != 'αὐτόν': F(f'Anab. 1.2.20: token 1543 is {n!r}')
     else:
         if not await pg.locator('#alts details').count(): F('αὐτόν 1.2.20: no other analyses')
         elif await pg.evaluate("document.querySelector('#alts details').open"): F('αὐτόν: other analyses not folded by default')
