@@ -30,3 +30,5 @@ participle forms and declension|tools/test_ptc.py: generator against hand-writte
 verb tables|tools/verbs/test_gen.py; tools/eval/verbs_vs_lemming.py (needs the Lemming database, else SKIPPED)|tables, not token cards|decided groups only|tools/verbs/hand_groups.tsv; tools/eval/verbs_decisions.tsv|both, in check.sh|—
 verb government shown in the card|none (tools/gov_build.py only builds data/gov.json from the hand list gov.tsv)|—|yes|gov.tsv|none|test that every example in gov.tsv still exists in the texts
 individual decisions that must not come back|tools/test_decisions.py|only the listed tokens|—|test_decisions.py CASES|test_decisions.py|—
+a comparison that cannot see its object and reports no difference|tools/speaker_check.py (speakers of six dialogues were not in its table)|all dialogues of Plato|yes|SPEAKERS, NARRATED|test_fixes.py F13|exit 2 when a speaker is not covered
+a translation cut in another speech than the Greek|tools/speaker_align.py|all dialogues of Plato with speakers|Theaetetus, Sophist, Statesman only|tr_section_moves.tsv|test_fixes.py F14, test_integrity.py (tr_moves)|12 other dialogues: diag_2026-12-22_plato_cuts.tsv

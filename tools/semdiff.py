@@ -7,10 +7,11 @@ analyses of the same form (AF, AP, PG, AC) are derived from the tables of all te
 Shared files: tables of nouns, adjectives, pronouns, verbs, government, meanings of the lexicon: entries removed or altered.
 --strict: exit 1 if a published text changed in anything but the derived analyses and the change is not allowed. For the words
 of a text that is decided word by word in tools/key_check.py (token_changes.tsv: this word, this field, this old and new
-value; the Greek by its correction lines); shared entries in tools/stages/changes.tsv (file or lexicon|entry|reason|date)."""
+value; the Greek by its correction lines); a translation may only have its cuts moved, each logged, or a change of words
+logged in tr_typos.tsv (tools/tr_moves.py); shared entries in tools/stages/changes.tsv (file or lexicon|entry|reason|date)."""
 import collections, glob, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import key_check as K
+import key_check as K, tr_moves as M_
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # compared word by word in tools/key_check.py; a change needs its own line in token_changes.tsv (word, field, old value, new value)
 KEYED = {'word forms', 'lemma, part of speech, heading', 'analysis', 'meanings', 'section text and borders', 'syntax marks', 'preposition marks', 'sentence members', 'idioms', 'source and review status', 'textual notes'}
@@ -59,7 +60,11 @@ def main():
             n += 1; tok += len(new['W']); r = compare(old, new)
             for k, c in r.items():
                 out.append((t, k, 'length differs' if c < 0 else c))
-                if t not in work and k not in DERIVED and k not in KEYED: bad.append((t, k))
+                if t in work: continue
+                if k.startswith('translation '):       # the words the same, every moved cut logged (tools/tr_moves.py)
+                    l = k.split(' ', 1)[1]; had, has = bool((old.get('tr') or {}).get(l)), bool((new.get('tr') or {}).get(l))
+                    bad += [(t, k, x) for x in (M_.compare(t, l, old, new)[0] if had and has else ['translation removed'] if had else ['new translation'])]
+                elif k not in DERIVED and k not in KEYED: bad.append((t, k))
             if t not in work and set(r) - {'other analyses'} | {k for k in r if k == 'other analyses' and old.get('AC') != new.get('AC')}:
                 ctx = ctx or K.Ctx(ref); q = K.compare(t, old, new, ctx); bad += [(t, *x[1:]) for x in q['bad']]     # word by word: token_changes.tsv
             if not set(r) - DERIVED: same += 1

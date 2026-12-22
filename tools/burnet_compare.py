@@ -105,7 +105,7 @@ def main():
         if t[0] == '\x02':
             nxt = j + 1
             while nxt < len(bw) and nxt not in amap: nxt += 1
-            if nxt < len(bw): spk.setdefault(S[amap[nxt]][1], []).append([t[2], amap[nxt] + 1])
+            if nxt < len(bw): spk.setdefault(S[amap[nxt]][1], []).append([t[2], S[amap[nxt]][2]])      # token number in the site's file
         else: j += 1
     json.dump(spk, open(pre + '_speakers.json', 'w', encoding='utf8'), ensure_ascii=False, indent=0)
     with open(pre + '.tsv', 'w', encoding='utf8') as f:

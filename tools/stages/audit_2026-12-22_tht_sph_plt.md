@@ -38,7 +38,7 @@ follows the print, the space beside † stays as everywhere on the site); 5 is d
 3. Sph. 223b (twice), 231d, 249a, 258c: the comma or full stop after ⟩, not before it; Sph. 226b †διακρίνειν.†, 249d ἄρα,† as printed
    (page images n385, n390, n398, n426, n427, n442 seen).
 4. The order of ” and full stop, and the space beside †, are conventions of the site and the same in all dialogues: leave them.
-5. **The cuts of the historical translations.** Nobody had compared them by speakers for these three dialogues (`speaker_check.py` did
+5. **The cuts of the historical translations.** *Done 2026-12-22 on the branch `translation-alignment`: 465 cuts moved, see `completed.tsv`.* Nobody had compared them by speakers for these three dialogues (`speaker_check.py` did
    not know ΘΕΑΙ., ΘΕΟ., ΞΕ.). Karpov's text is cut a speech or more too early or too late in 320 of 877 sections, Fowler's in 100. The words
    are complete and in order; only the section marks are off, as they were in the Parmenides. List: `audit_2026-12-22_tr_cuts.tsv`.
    Proposed: the procedure of the Parmenides (`tools/tr_align.py`: the cut moves to the Greek section start, no word is changed,
