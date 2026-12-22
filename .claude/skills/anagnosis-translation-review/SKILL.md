@@ -1,0 +1,40 @@
+---
+name: anagnosis-translation-review
+description: Use when a translation on the Anagnosis site has to be read beside the Greek for its sense (stage A05, scope sense), when packages of sections are given to agents for that reading, or when a correction of a translation needs a second reader.
+---
+
+# Reading a translation beside the Greek
+
+A reader who asks "does this sound like the Greek?" finds lost negations, wrong numbers, swapped persons. He passes over the small words: the translation without them reads smoothly and says nearly the same. So every section is read twice, and the second reading goes from the Greek to the translation, word by word.
+
+## Each section
+1. **The sentence.** Who does what to whom; negations (μή, μὴ οὐ after hindering, denying, freeing, fearing is no second negation: "not freed from grieving"); numbers and names; time, condition, command; who speaks; every clause of the Greek present, nothing added. A sentence that runs over the border of a section is judged with its neighbour.
+2. **The small words.** Go through the Greek from left to right, stop at each word of these kinds, and point to the word of the translation that answers it:
+   - how many, which: τις, τινες, ἔνιοι, πᾶς, ἕκαστος, ὀλίγοι, πολλοί, πλεῖστοι, μόνος, ἄλλος, αὐτός
+   - how much: μᾶλλον, ἧττον, μάλιστα, ἥκιστα, comparatives and superlatives, σχεδόν, πάνυ, σφόδρα, ὅσον, πλείους ἤ, κατὰ δύναμιν
+   - when: ἤδη, ἔτι, οὔπω, ποτέ, ἀεί, πάλαι, αὖθις, εὐθύς
+   - how sure: ἄν, ἴσως, που, δοκεῖ, φαίνεται, κινδυνεύει, ὡς with a participle, εἴ πως, δεῖ, χρή, ἔξεστι
+   - to whom a word belongs: case, number and gender of each participle, αὐτοῦ / ἑαυτοῦ / ἐκείνου / οὗτος
+   - what joins the clauses: γάρ, οὖν, ὥστε, ἵνα, ἐπεί, καί / ἤ
+   No answer in the translation, or one of another strength = a finding. Not a finding: γε, δή, μέν, τε and the like, which Russian, Georgian and English give by word order; a word whose sense another word of the sentence carries.
+3. **Verdict.**
+
+## The line for each section
+`text|language|section<TAB>verdict<TAB>small words<TAB>finding`
+- *small words* is always filled: each one found in step 2 with its answer, `τινες=некоторые; ἤδη=—` (`none` if the section has none).
+- *verdict*: `ok`; `error` = our own translation says something else than the Greek, or the digital copy of a historical one differs from what its translator can have written; `translator` = a historical translator's own freedom, omission or addition: his words stay.
+- *finding* (error, translator): the Greek words, what is wrong, the proposed text, for our own translations only. Two readings of the Greek possible = `ok`, with the other one named.
+
+## Rules for the reader
+Read only the sheet; no program decides; nothing is changed in the repository. Write the answer in portions of about 30 lines. The same number of lines as `###` in the sheet, in its order; CONTEXT is read, not judged. Report the counts of the verdicts and what is doubtful.
+
+## Around the reading (main AI)
+| step | how |
+|---|---|
+| sheets | `python3 tools/tr_read.py pack DIR TEXT LANG …`: only sections without valid proof, 80 to a sheet; one agent per sheet, four to six at once |
+| taking over | `python3 tools/tr_read.py take SHEET ANSWER --by agent`: refused if a section or its small words are missing or the text changed. A finding becomes an open error, it blocks publication until it is settled. Commit and push after each sheet: that is the point to continue from |
+| second reader | every finding, by another agent, who gets the Greek, the old and the proposed text in random order as [1] and [2] without the reason: which says what the Greek says, or both, or neither? Where the two differ, the main AI decides beside the Greek |
+| sample | of the `ok`, 5 % or at least 15 a text, read again by a fresh agent with the same instructions among sections with planted errors. One real error in it: the sheet it came from is read again whole |
+| correction | our own translation: the source file, `data/`, a line in `tools/tr_typos.tsv`, `tr_check.py --update`, `tr_moves.py REF`; then read again as corrected (`record`). A historical one: only a loss of the digital copy, seen on the page of its edition; otherwise verdict `translator` |
+
+Proved on control sheets with planted errors (22 Dec 2026, `tools/stages/trial_2026-12-22_translation_review.md`): without this skill 82 % of the subtle errors found, with it 93 %.

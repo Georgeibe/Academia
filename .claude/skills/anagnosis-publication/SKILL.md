@@ -43,6 +43,8 @@ The automatic tests always run. When a series is finished, add its line to `comp
 Do not rely on the chat history: the journal (`tools/stages/journal/WORK.json`) and the evidence
 (`tools/stages/evidence/WORK/`) are the memory. Work on the stage it names; read only the reference of that stage.
 
+A full check of a work, and every task with several packages or agents: `references/coordination.md`.
+
 ## Modes (pick from the request; ask only if two fit)
 
 | mode | when | what to do |

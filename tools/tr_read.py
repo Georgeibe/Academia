@@ -17,6 +17,9 @@ usage: tr_read.py coverage [WORK]                    all works: cuts and section
        tr_read.py todo TEXT LANG [N]                  the next N sections to read: Greek and translation side by side, with their context
        tr_read.py record TEXT LANG LINES.tsv --by READER [--scope cut]
                                                       LINES: section<TAB>ok|translator|error<TAB>note. READER = main-ai, agent, human:NAME
+       tr_read.py pack DIR TEXT LANG [TEXT LANG …] [--size 80]
+                                                      sheets for agents (skill anagnosis-translation-review): only sections without valid proof, Greek and translation, neighbours as context
+       tr_read.py take SHEET ANSWER.tsv --by READER   the agent's answer to a sheet: text|language|section, verdict, small words, finding. Taken only whole and only if the text is still the sheet's
        tr_read.py import LINES.tsv --by READER --date DATE --evidence FILE --at COMMIT
                                                       earlier proof kept in another journal. LINES: file<TAB>language<TAB>section<TAB>cut|sense. A line is taken
                                                       over only if the text read (the state of COMMIT) is the text of now; READER may be "ai" (which: see FILE)
@@ -160,6 +163,29 @@ def record(text, lang, file, by, scope='sense'):
         seen.add(r[0])
     if err or not new: sys.exit(f'refused, nothing written: {"; ".join(err[:5]) or "no lines"}')
     write(work, [[text, lang, r[0], scope, r[1], by, datetime.date.today().isoformat(), r[2].strip(), S[r[0]]] for r in new]); print(f'{text} {lang}: {len(new)} sections recorded as read by {by} ({scope})')
+def item(text, lang, k, g, x, mark='###'): return f'{mark} {text}|{lang}|{k}\nGREEK: {g}\nTRANSLATION: {x}\n'
+def pack(out, pairs, size=80):
+    os.makedirs(out, exist_ok=True); n = 0
+    for text, lang in pairs:
+        S = table(data(text), lang); st = next((x[2] for x in survey(family(text)) if x[:2] == (text, lang)), None) or sys.exit(f'no translation {lang} of {text}'); open_ = [i for i, r in enumerate(S) if st[r[0]] != 'read']
+        for a in range(0, len(open_), size):
+            part = open_[a:a + size]; L = []
+            for i in part:
+                if i and i - 1 not in part: L.append(f'CONTEXT {S[i - 1][0]} (not judged)\nGREEK: {S[i - 1][1]}\nTRANSLATION: {S[i - 1][2]}\n')
+                L.append(item(text, lang, *S[i]))
+                if i + 1 < len(S) and i + 1 not in part: L.append(f'CONTEXT {S[i + 1][0]} (not judged)\nGREEK: {S[i + 1][1]}\nTRANSLATION: {S[i + 1][2]}\n')
+            f = os.path.join(out, f'{text}.{lang}.{a // size + 1:02d}.txt'); open(f, 'w', encoding='utf8').write('\n'.join(L)); n += 1; print(f'{f}: {len(part)} sections, {S[part[0]][0]}-{S[part[-1]][0]}')
+    print(f'{n} sheets')
+def take(sheet, answer, by):
+    want = {}; body = open(sheet, encoding='utf8').read(); got = [l.rstrip('\n').split('\t') for l in open(answer, encoding='utf8') if l.strip()]
+    for m in re.finditer(r'^### (\S+?)\|(\w+)\|(\S+)\n(GREEK: .*\nTRANSLATION: .*)$', body, re.M): want[m[1], m[2], m[3]] = m[4]
+    keys = [tuple(r[0].split('|')) for r in got]; err = [f'{"|".join(k)}: no answer' for k in want if k not in keys] + [f'{"|".join(k)}: not in the sheet' for k in keys if k not in want] + [f'{"|".join(k)}: twice' for k, c in collections.Counter(keys).items() if c > 1] + [f'{r[0]}: the small words are not filled in' for r in got if len(r) < 3 or not r[2].strip()]
+    now = {(t, l): {k: (g, x) for k, g, x in table(data(t), l)} for t, l in {k[:2] for k in want}}
+    err += [f'{"|".join(k)}: the text changed since the sheet was written' for k, v in want.items() if 'GREEK: {}\nTRANSLATION: {}'.format(*now[k[:2]].get(k[2], ('', ''))) != v]
+    if err or not want: sys.exit(f'refused, nothing written: {len(err)}: {"; ".join(err[:6]) or "no sections in the sheet"}')
+    import tempfile
+    for t, l in dict.fromkeys(k[:2] for k in want):
+        with tempfile.NamedTemporaryFile('w', suffix='.tsv', encoding='utf8') as f: f.write(''.join(f'{k[2]}\t{r[1]}\t{r[3] if len(r) > 3 else ""}\n' for k, r in zip(keys, got) if k[:2] == (t, l))); f.flush(); record(t, l, f.name, by)
 def take_over(file, by, date, evidence, at):
     if by not in READERS + ('ai',): sys.exit('refused: earlier proof is by main-ai, agent or ai; a person signs for himself')
     if not re.fullmatch(r'\d{4}-\d\d-\d\d', date) or not os.path.exists(os.path.join(s.ROOT, evidence)): sys.exit('refused: --date YYYY-MM-DD and --evidence FILE of the repository')
@@ -192,6 +218,8 @@ if __name__ == '__main__':
     elif a[:1] == ['changes']: E = [x for w in (a[1:] or s.works()) for x in blocking(w)]; print('\n'.join(E) or 'nothing'); sys.exit(1 if E else 0)
     elif a[:1] == ['coverage']: coverage(a[1] if len(a) > 1 else None)
     elif a[:1] == ['todo'] and len(a) > 2: todo(a[1], a[2], int(a[3]) if len(a) > 3 else 10)
+    elif a[:1] == ['pack'] and len(a) > 3 and len(a) % 2 == 0 and not set(opt) - {'size'}: pack(a[1], list(zip(a[2::2], a[3::2])), int(opt.get('size', 80)))
+    elif a[:1] == ['take'] and len(a) == 3 and set(opt) == {'by'}: take(a[1], a[2], opt['by'])
     elif a[:1] == ['record'] and len(a) == 4 and 'by' in opt and not set(opt) - {'by', 'scope'}: record(a[1], a[2], a[3], opt['by'], opt.get('scope', 'sense'))
     elif a[:1] == ['import'] and len(a) == 2 and set(opt) == {'by', 'date', 'evidence', 'at'}: take_over(a[1], opt['by'], opt['date'], opt['evidence'], opt['at'])
     else: sys.exit(__doc__)
