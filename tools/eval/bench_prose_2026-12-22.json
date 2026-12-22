@@ -1,0 +1,530 @@
+{
+ "_about": "tools/eval/bench_prose.py, 2026-12-22, seed 20261222; print and digital: X. Ap. and Mem. II (digital: X. Ap.), cuts: Smp. and Mem. I in en, ru, ka. A = skills-audit (7711b3d8), B = xenophon-infrastructure (c6bd825e), integrated = skills-audit-integration",
+ "print": {
+  "A, 1 scan": {
+   "found": {
+    "punctuation": [
+     1,
+     40
+    ],
+    "added": [
+     40,
+     40
+    ],
+    "breathing": [
+     2,
+     40
+    ],
+    "other word": [
+     40,
+     40
+    ],
+    "accent": [
+     1,
+     40
+    ],
+    "ending": [
+     40,
+     40
+    ],
+    "dropped": [
+     39,
+     40
+    ],
+    "swapped": [
+     36,
+     40
+    ]
+   },
+   "all": [
+    199,
+    320
+   ],
+   "reports on the clean text": {
+    "xapology": 159,
+    "memorabilia-2": 607
+   },
+   "seconds a run": 3.3
+  },
+  "B, 1 scan (as configured)": {
+   "found": {
+    "punctuation": [
+     0,
+     40
+    ],
+    "added": [
+     40,
+     40
+    ],
+    "breathing": [
+     39,
+     40
+    ],
+    "other word": [
+     40,
+     40
+    ],
+    "accent": [
+     40,
+     40
+    ],
+    "ending": [
+     40,
+     40
+    ],
+    "dropped": [
+     36,
+     40
+    ],
+    "swapped": [
+     40,
+     40
+    ]
+   },
+   "all": [
+    275,
+    320
+   ],
+   "reports on the clean text": {
+    "xapology": 148,
+    "memorabilia-2": 652
+   },
+   "seconds a run": 0.8
+  },
+  "A, 2 scans": {
+   "found": {
+    "punctuation": [
+     1,
+     40
+    ],
+    "added": [
+     40,
+     40
+    ],
+    "breathing": [
+     1,
+     40
+    ],
+    "other word": [
+     40,
+     40
+    ],
+    "accent": [
+     1,
+     40
+    ],
+    "ending": [
+     40,
+     40
+    ],
+    "dropped": [
+     38,
+     40
+    ],
+    "swapped": [
+     40,
+     40
+    ]
+   },
+   "all": [
+    201,
+    320
+   ],
+   "reports on the clean text": {
+    "xapology": 76,
+    "memorabilia-2": 292
+   },
+   "seconds a run": 4.0
+  },
+  "B, 2 scans": {
+   "found": {
+    "punctuation": [
+     0,
+     40
+    ],
+    "added": [
+     40,
+     40
+    ],
+    "breathing": [
+     39,
+     40
+    ],
+    "other word": [
+     40,
+     40
+    ],
+    "accent": [
+     40,
+     40
+    ],
+    "ending": [
+     39,
+     40
+    ],
+    "dropped": [
+     33,
+     40
+    ],
+    "swapped": [
+     38,
+     40
+    ]
+   },
+   "all": [
+    269,
+    320
+   ],
+   "reports on the clean text": {
+    "xapology": 102,
+    "memorabilia-2": 436
+   },
+   "seconds a run": 1.4
+  },
+  "A, 3 scans": {
+   "found": {
+    "punctuation": [
+     1,
+     40
+    ],
+    "added": [
+     40,
+     40
+    ],
+    "breathing": [
+     1,
+     40
+    ],
+    "other word": [
+     40,
+     40
+    ],
+    "accent": [
+     1,
+     40
+    ],
+    "ending": [
+     40,
+     40
+    ],
+    "dropped": [
+     36,
+     40
+    ],
+    "swapped": [
+     40,
+     40
+    ]
+   },
+   "all": [
+    199,
+    320
+   ],
+   "reports on the clean text": {
+    "xapology": 47,
+    "memorabilia-2": 176
+   },
+   "seconds a run": 4.9
+  },
+  "B, 3 scans": {
+   "found": {
+    "punctuation": [
+     0,
+     40
+    ],
+    "added": [
+     40,
+     40
+    ],
+    "breathing": [
+     39,
+     40
+    ],
+    "other word": [
+     40,
+     40
+    ],
+    "accent": [
+     40,
+     40
+    ],
+    "ending": [
+     39,
+     40
+    ],
+    "dropped": [
+     33,
+     40
+    ],
+    "swapped": [
+     36,
+     40
+    ]
+   },
+   "all": [
+    267,
+    320
+   ],
+   "reports on the clean text": {
+    "xapology": 53,
+    "memorabilia-2": 210
+   },
+   "seconds a run": 2.0
+  },
+  "integrated, 2 scans": {
+   "found": {
+    "punctuation": [
+     0,
+     40
+    ],
+    "added": [
+     40,
+     40
+    ],
+    "breathing": [
+     39,
+     40
+    ],
+    "other word": [
+     40,
+     40
+    ],
+    "accent": [
+     40,
+     40
+    ],
+    "ending": [
+     39,
+     40
+    ],
+    "dropped": [
+     38,
+     40
+    ],
+    "swapped": [
+     40,
+     40
+    ]
+   },
+   "all": [
+    276,
+    320
+   ],
+   "reports on the clean text": {
+    "xapology": 114,
+    "memorabilia-2": 471
+   },
+   "seconds a run": 1.5
+  }
+ },
+ "digital": {
+  "A prose_compare": {
+   "found": {
+    "punctuation": [
+     20,
+     20
+    ],
+    "added": [
+     20,
+     20
+    ],
+    "breathing": [
+     20,
+     20
+    ],
+    "other word": [
+     20,
+     20
+    ],
+    "accent": [
+     20,
+     20
+    ],
+    "ending": [
+     20,
+     20
+    ],
+    "dropped": [
+     20,
+     20
+    ],
+    "swapped": [
+     20,
+     20
+    ]
+   },
+   "all": [
+    160,
+    160
+   ],
+   "reports on the clean text": {
+    "xapology": 6
+   },
+   "seconds a run": 0.1
+  },
+  "B edition (burnet_compare)": {
+   "found": {
+    "punctuation": [
+     0,
+     20
+    ],
+    "added": [
+     20,
+     20
+    ],
+    "breathing": [
+     20,
+     20
+    ],
+    "other word": [
+     20,
+     20
+    ],
+    "accent": [
+     20,
+     20
+    ],
+    "ending": [
+     20,
+     20
+    ],
+    "dropped": [
+     20,
+     20
+    ],
+    "swapped": [
+     20,
+     20
+    ]
+   },
+   "all": [
+    140,
+    160
+   ],
+   "reports on the clean text": {
+    "xapology": 0
+   },
+   "seconds a run": 0.1
+  },
+  "integrated edition": {
+   "found": {
+    "punctuation": [
+     20,
+     20
+    ],
+    "added": [
+     20,
+     20
+    ],
+    "breathing": [
+     20,
+     20
+    ],
+    "other word": [
+     20,
+     20
+    ],
+    "accent": [
+     20,
+     20
+    ],
+    "ending": [
+     20,
+     20
+    ],
+    "dropped": [
+     20,
+     20
+    ],
+    "swapped": [
+     20,
+     20
+    ]
+   },
+   "all": [
+    160,
+    160
+   ],
+   "reports on the clean text": {
+    "xapology": 7
+   },
+   "seconds a run": 0.2
+  }
+ },
+ "cuts": {
+  "A tr_anchor": {
+   "found": {
+    "moved 6-10": [
+     27,
+     90
+    ],
+    "negation removed": [
+     10,
+     90
+    ],
+    "clause dropped": [
+     6,
+     90
+    ],
+    "moved 3-5": [
+     23,
+     90
+    ],
+    "moved 11+": [
+     76,
+     90
+    ]
+   },
+   "all": [
+    142,
+    450
+   ],
+   "reports on the clean text": {
+    "symposium en": 27,
+    "symposium ru": 8,
+    "symposium ka": 9,
+    "memorabilia-1 en": 12,
+    "memorabilia-1 ru": 4,
+    "memorabilia-1 ka": 3
+   },
+   "seconds a run": 0.1
+  },
+  "B tr_align --greek": {
+   "found": {
+    "moved 6-10": [
+     53,
+     90
+    ],
+    "negation removed": [
+     0,
+     90
+    ],
+    "clause dropped": [
+     1,
+     90
+    ],
+    "moved 3-5": [
+     32,
+     90
+    ],
+    "moved 11+": [
+     82,
+     90
+    ]
+   },
+   "all": [
+    168,
+    450
+   ],
+   "reports on the clean text": {
+    "symposium en": 12,
+    "symposium ru": 8,
+    "symposium ka": 1,
+    "memorabilia-1 en": 6,
+    "memorabilia-1 ru": 2,
+    "memorabilia-1 ka": 2
+   },
+   "seconds a run": 0.7
+  }
+ }
+}
