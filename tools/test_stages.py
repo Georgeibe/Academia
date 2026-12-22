@@ -215,10 +215,11 @@ try:
     data(pages=P3([3, 1, 2])); rc, out = run('run', 'demo', 'A04'); ok('R6 another permutation in the same chapter → FAIL', rc == 1 and 'documented order' in out, out)
     data(pages=[[17, [[1, G1, [1, 3]]]], [18, [[2, 'καλός', [4, 4]], [1, '.', [5, 4]]]]]); rc, out = run('run', 'demo', 'A04'); ok('R6 the exception does not switch the check off elsewhere', rc == 1 and 'section order' in out, out)
     # ---------- R8: publish.sh pushes exactly what was checked ----------
+    PT = lambda x: json.dumps({'W': [[x, 0, 0, '', '']], 'L': [['λόγος', 'λόγος, ου, ὁ', 'noun', 'word', 'слово', 1, '']], 'P': [['noun: nominative singular masculine', '', '']], 'pages': [[1, [[1, x, [1, 1]]]]]}, ensure_ascii=False)
     def repo():
         d = tempfile.mkdtemp(prefix='pub_', dir=T); rem, A, B = (os.path.join(d, x) for x in ('remote.git', 'A', 'B')); subprocess.run(['git', 'init', '-q', '--bare', '-b', 'main', rem], env=ENV); subprocess.run(['git', 'clone', '-q', rem, A], env=ENV, capture_output=True)
         w('tools/check.sh', '#!/bin/bash\n[ -x tools/hook.sh ] && tools/hook.sh\n! test -f BROKEN\n', A); w('tools/stages.py', 'import sys; sys.exit(0)\n', A); w('index.html', '<script src="js/app.js?v=c1"></script><link href="css/style.css?v=s1">', A); w('js/app.js', '', A)
-        shutil.copy(os.path.join(here, 'publish.sh'), os.path.join(A, 'tools/publish.sh')); [os.chmod(os.path.join(A, 'tools', f), 0o755) for f in ('check.sh', 'publish.sh')]
+        w('data/t.json', PT('λόγος'), A); [shutil.copy(os.path.join(here, x), os.path.join(A, 'tools', x)) for x in ('publish.sh', 'semdiff.py')]; [os.chmod(os.path.join(A, 'tools', f), 0o755) for f in ('check.sh', 'publish.sh')]
         git('checkout', '-q', '-B', 'main', d=A); git('add', '-A', d=A); git('commit', '-qm', 'init', d=A); git('push', '-q', '-u', 'origin', 'main', d=A); subprocess.run(['git', 'clone', '-q', rem, B], env=ENV, capture_output=True); return rem, A, B
     def pub(A): w('note.txt', 'x', A); p = subprocess.run(['bash', 'tools/publish.sh', 'my change'], cwd=A, env=ENV, capture_output=True, text=True); return p.returncode, p.stdout + p.stderr
     tip = lambda rem: git('log', '-1', '--format=%s', 'main', d=rem)
@@ -229,5 +230,7 @@ try:
     ok('R8 a file changed while the checks ran → nothing pushed', rc == 1 and tip(rem) == 'init' and 'files changed while the checks ran' in out, out)
     rem, A, B = repo(); w('tools/hook.sh', f'#!/bin/bash\n[ -f {B}/done ] && exit 0\ntouch {B}/done; echo y > {B}/other.txt; git -C {B} add other.txt; git -C {B} commit -qm "pushed meanwhile"; git -C {B} push -q\n', A); os.chmod(os.path.join(A, 'tools/hook.sh'), 0o755)
     rc, out = pub(A); ok('R8 the remote moved while the checks ran → synchronised, checked again, then pushed', rc == 0 and 'checking again' in out and tip(rem) == 'my change' and 'pushed meanwhile' in git('log', '--format=%s', 'main', d=rem), out)
+    rem, A, B = repo(); w('data/t.json', PT('νόμος'), A); rc, out = pub(A); ok('R9 a published text changed and nobody declared it → nothing pushed', rc == 1 and tip(rem) == 'init' and 'nobody declared' in out and 'UNDECLARED t word forms' in out, out)
+    rem, A, B = repo(); w('data/t.json', PT('νόμος'), A); w('tools/stages/changes.tsv', 't|word forms|a test|2026-12-22\nt|section text and borders|a test|2026-12-22\n', A); rc, out = pub(A); ok('R9 the same change, declared → pushed', rc == 0 and tip(rem) == 'my change', out)
 finally: shutil.rmtree(T, ignore_errors=True)
 print(f'stage gate: {"FAIL" if fails else "ok"} ({N[0]} cases)'); [print('  FAIL', f) for f in fails]; sys.exit(1 if fails else 0)
