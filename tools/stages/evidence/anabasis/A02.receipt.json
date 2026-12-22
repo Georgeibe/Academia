@@ -1,94 +1,473 @@
 {
- "commit": "b814647e",
+ "commit": "8c33b2be",
  "data": {
-  "anabasis-1.json": "d5b78f3d2b0c",
-  "anabasis-2.json": "d623ea29b141",
-  "anabasis-3.json": "7eadeeadd3be",
-  "anabasis-4.json": "0ad390635963",
-  "anabasis-5.json": "6aebc7e68cd0",
-  "anabasis-6.json": "ed5862c7298a",
-  "anabasis-7.json": "5e2a5c419ebb"
+  "anabasis-1.json": "28cb3a8faab0",
+  "anabasis-2.json": "0e439bbff080",
+  "anabasis-3.json": "5f29fdb4ba71",
+  "anabasis-4.json": "6e21f96675ad",
+  "anabasis-5.json": "32ff9ac408db",
+  "anabasis-6.json": "23c476c054a8",
+  "anabasis-7.json": "144d7502c13a"
  },
  "date": "2026-12-22",
- "items_sha": "7ac44aeb8336",
+ "items_sha": "3c12796d9b0e",
  "mode": "full",
  "producers": [
   {
-   "checked": 9258,
+   "checked": 57172,
    "cmd": [
-    "python3 tools/burnet_compare.py anabasis-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-1/edition"
+    "python3 tools/print_compare.py edition anabasis-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-1/edition",
+    "python3 tools/print_compare.py edition anabasis-2 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-2/edition",
+    "python3 tools/print_compare.py edition anabasis-3 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-3/edition",
+    "python3 tools/print_compare.py edition anabasis-4 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-4/edition",
+    "python3 tools/print_compare.py edition anabasis-5 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-5/edition",
+    "python3 tools/print_compare.py edition anabasis-6 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-6/edition",
+    "python3 tools/print_compare.py edition anabasis-7 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-7/edition"
    ],
    "error": "",
    "exit": 0,
-   "expected": 9258,
-   "found": 10,
+   "expected": 57172,
+   "found": 5,
    "name": "edition",
    "parts": {
     "anabasis-1": {
-     "checked": 9258,
-     "cmd": "python3 tools/burnet_compare.py anabasis-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-1/edition",
+     "checked": 9321,
+     "cmd": "python3 tools/print_compare.py edition anabasis-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-1/edition",
      "date": "2026-12-22",
      "exit": 0,
-     "expected": 9258,
-     "key": "103800e72295",
-     "log_sha": "49c0a95e33d9",
+     "expected": 9321,
+     "key": "8eb4135f8a30",
+     "log_sha": "cabad2c1b80c"
+    },
+    "anabasis-2": {
+     "checked": 6744,
+     "cmd": "python3 tools/print_compare.py edition anabasis-2 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-2/edition",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 6744,
+     "key": "bf107ca772c8",
+     "log_sha": "a0c0d7568873",
+     "reused": "disk"
+    },
+    "anabasis-3": {
+     "checked": 6938,
+     "cmd": "python3 tools/print_compare.py edition anabasis-3 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-3/edition",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 6938,
+     "key": "687e196f7e11",
+     "log_sha": "9339c1eaeb6c",
+     "reused": "disk"
+    },
+    "anabasis-4": {
+     "checked": 8237,
+     "cmd": "python3 tools/print_compare.py edition anabasis-4 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-4/edition",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 8237,
+     "key": "16b18487935a",
+     "log_sha": "d4711f0ea9fe",
+     "reused": "disk"
+    },
+    "anabasis-5": {
+     "checked": 8154,
+     "cmd": "python3 tools/print_compare.py edition anabasis-5 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-5/edition",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 8154,
+     "key": "ca3eec210c43",
+     "log_sha": "abb875f8f04c",
+     "reused": "disk"
+    },
+    "anabasis-6": {
+     "checked": 6781,
+     "cmd": "python3 tools/print_compare.py edition anabasis-6 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-6/edition",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 6781,
+     "key": "a302aeb8c329",
+     "log_sha": "028a6f682927",
+     "reused": "disk"
+    },
+    "anabasis-7": {
+     "checked": 10997,
+     "cmd": "python3 tools/print_compare.py edition anabasis-7 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-7/edition",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 10997,
+     "key": "475f9c375fe7",
+     "log_sha": "ea9c0ead1b7d",
      "reused": "disk"
     }
    },
-   "program": "tools/burnet_compare.py",
-   "program_sha": "c29af1579b02",
+   "program": "tools/print_compare.py",
+   "program_sha": "7925fff13ed8",
    "reports": {
     "anabasis-1": {
      "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-1/edition.tsv",
-     "sha": "c187efd01529"
+     "sha": "e882a58119c2"
+    },
+    "anabasis-2": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-2/edition.tsv",
+     "sha": "c36383900417"
+    },
+    "anabasis-3": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-3/edition.tsv",
+     "sha": "810d31c5637c"
+    },
+    "anabasis-4": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-4/edition.tsv",
+     "sha": "810d31c5637c"
+    },
+    "anabasis-5": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-5/edition.tsv",
+     "sha": "810d31c5637c"
+    },
+    "anabasis-6": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-6/edition.tsv",
+     "sha": "a32e2ad2280e"
+    },
+    "anabasis-7": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-7/edition.tsv",
+     "sha": "810d31c5637c"
     }
    },
-   "run_id": "962f494e6982",
+   "run_id": "b48bf239ff01",
    "sources": {
     "perseus_grc:anabasis-1": {
+     "sha": "828fc2be2050"
+    },
+    "perseus_grc:anabasis-2": {
+     "sha": "828fc2be2050"
+    },
+    "perseus_grc:anabasis-3": {
+     "sha": "828fc2be2050"
+    },
+    "perseus_grc:anabasis-4": {
+     "sha": "828fc2be2050"
+    },
+    "perseus_grc:anabasis-5": {
+     "sha": "828fc2be2050"
+    },
+    "perseus_grc:anabasis-6": {
+     "sha": "828fc2be2050"
+    },
+    "perseus_grc:anabasis-7": {
      "sha": "828fc2be2050"
     }
    }
   },
   {
-   "checked": 9258,
+   "checked": 57172,
    "cmd": [
-    "python3 tools/print_compare.py compare anabasis-1 /tmp/gt/scan /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-1/print"
+    "python3 tools/print_compare.py compare anabasis-1 /tmp/gt/scan /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-1/print",
+    "python3 tools/print_compare.py compare anabasis-2 /tmp/gt/scan /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-2/print",
+    "python3 tools/print_compare.py compare anabasis-3 /tmp/gt/scan /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-3/print",
+    "python3 tools/print_compare.py compare anabasis-4 /tmp/gt/scan /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-4/print",
+    "python3 tools/print_compare.py compare anabasis-5 /tmp/gt/scan /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-5/print",
+    "python3 tools/print_compare.py compare anabasis-6 /tmp/gt/scan /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-6/print",
+    "python3 tools/print_compare.py compare anabasis-7 /tmp/gt/scan /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-7/print"
    ],
    "error": "",
    "exit": 0,
-   "expected": 9258,
-   "found": 203,
+   "expected": 57172,
+   "found": 886,
    "name": "print",
    "parts": {
     "anabasis-1": {
-     "checked": 9258,
+     "checked": 9321,
      "cmd": "python3 tools/print_compare.py compare anabasis-1 /tmp/gt/scan /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-1/print",
      "date": "2026-12-22",
      "exit": 0,
-     "expected": 9258,
-     "key": "66d43eb409f7",
-     "log_sha": "77c6bdc323aa",
+     "expected": 9321,
+     "key": "7be672b9f52a",
+     "log_sha": "b29f1220ea58"
+    },
+    "anabasis-2": {
+     "checked": 6744,
+     "cmd": "python3 tools/print_compare.py compare anabasis-2 /tmp/gt/scan /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-2/print",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 6744,
+     "key": "56b0f4f58681",
+     "log_sha": "ae186b43cc91",
+     "reused": "disk"
+    },
+    "anabasis-3": {
+     "checked": 6938,
+     "cmd": "python3 tools/print_compare.py compare anabasis-3 /tmp/gt/scan /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-3/print",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 6938,
+     "key": "38bdfd78c2be",
+     "log_sha": "1995f382e0d7",
+     "reused": "disk"
+    },
+    "anabasis-4": {
+     "checked": 8237,
+     "cmd": "python3 tools/print_compare.py compare anabasis-4 /tmp/gt/scan /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-4/print",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 8237,
+     "key": "bad192d89609",
+     "log_sha": "9db8d290acb3",
+     "reused": "disk"
+    },
+    "anabasis-5": {
+     "checked": 8154,
+     "cmd": "python3 tools/print_compare.py compare anabasis-5 /tmp/gt/scan /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-5/print",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 8154,
+     "key": "ce6029630476",
+     "log_sha": "759a21b22709",
+     "reused": "disk"
+    },
+    "anabasis-6": {
+     "checked": 6781,
+     "cmd": "python3 tools/print_compare.py compare anabasis-6 /tmp/gt/scan /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-6/print",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 6781,
+     "key": "4d33dcb9d9d3",
+     "log_sha": "87884877efc3",
+     "reused": "disk"
+    },
+    "anabasis-7": {
+     "checked": 10997,
+     "cmd": "python3 tools/print_compare.py compare anabasis-7 /tmp/gt/scan /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-7/print",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 10997,
+     "key": "27bead24c4be",
+     "log_sha": "bcf91bed82d7",
      "reused": "disk"
     }
    },
    "program": "tools/print_compare.py",
-   "program_sha": "280e2370a1cb",
+   "program_sha": "7925fff13ed8",
    "reports": {
     "anabasis-1": {
      "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-1/print.tsv",
-     "sha": "9eacf4fd7303"
+     "sha": "8fc5c667c8bb"
+    },
+    "anabasis-2": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-2/print.tsv",
+     "sha": "a9838556c243"
+    },
+    "anabasis-3": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-3/print.tsv",
+     "sha": "7d9421160fd1"
+    },
+    "anabasis-4": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-4/print.tsv",
+     "sha": "f80b856932ef"
+    },
+    "anabasis-5": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-5/print.tsv",
+     "sha": "513a58553cdc"
+    },
+    "anabasis-6": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-6/print.tsv",
+     "sha": "3123fc130050"
+    },
+    "anabasis-7": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-7/print.tsv",
+     "sha": "fae195522cd3"
     }
    },
-   "run_id": "962f494e6982",
+   "run_id": "b48bf239ff01",
    "sources": {
     "print_scans:anabasis-1": {
-     "sha": "eefae5352f38"
+     "sha": "e68cf1ab02d4"
+    },
+    "print_scans:anabasis-2": {
+     "sha": "e68cf1ab02d4"
+    },
+    "print_scans:anabasis-3": {
+     "sha": "e68cf1ab02d4"
+    },
+    "print_scans:anabasis-4": {
+     "sha": "e68cf1ab02d4"
+    },
+    "print_scans:anabasis-5": {
+     "sha": "e68cf1ab02d4"
+    },
+    "print_scans:anabasis-6": {
+     "sha": "e68cf1ab02d4"
+    },
+    "print_scans:anabasis-7": {
+     "sha": "e68cf1ab02d4"
+    }
+   }
+  },
+  {
+   "checked": 57172,
+   "cmd": [
+    "python3 tools/print_compare.py punct anabasis-1 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-1/punct",
+    "python3 tools/print_compare.py punct anabasis-2 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-2/punct",
+    "python3 tools/print_compare.py punct anabasis-3 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-3/punct",
+    "python3 tools/print_compare.py punct anabasis-4 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-4/punct",
+    "python3 tools/print_compare.py punct anabasis-5 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-5/punct",
+    "python3 tools/print_compare.py punct anabasis-6 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-6/punct",
+    "python3 tools/print_compare.py punct anabasis-7 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-7/punct"
+   ],
+   "error": "",
+   "exit": 0,
+   "expected": 57172,
+   "found": 67,
+   "name": "punct",
+   "parts": {
+    "anabasis-1": {
+     "checked": 9321,
+     "cmd": "python3 tools/print_compare.py punct anabasis-1 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-1/punct",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 9321,
+     "key": "6eeaec87ee64",
+     "log_sha": "e8e138ad9d48"
+    },
+    "anabasis-2": {
+     "checked": 6744,
+     "cmd": "python3 tools/print_compare.py punct anabasis-2 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-2/punct",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 6744,
+     "key": "6d530342ab8d",
+     "log_sha": "4721639d5601",
+     "reused": "disk"
+    },
+    "anabasis-3": {
+     "checked": 6938,
+     "cmd": "python3 tools/print_compare.py punct anabasis-3 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-3/punct",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 6938,
+     "key": "6435e69972a7",
+     "log_sha": "7b88c225c8b6",
+     "reused": "disk"
+    },
+    "anabasis-4": {
+     "checked": 8237,
+     "cmd": "python3 tools/print_compare.py punct anabasis-4 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-4/punct",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 8237,
+     "key": "bf907b93882d",
+     "log_sha": "9316c815dd0e",
+     "reused": "disk"
+    },
+    "anabasis-5": {
+     "checked": 8154,
+     "cmd": "python3 tools/print_compare.py punct anabasis-5 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-5/punct",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 8154,
+     "key": "f94fb4eb7521",
+     "log_sha": "df1e648a1e20",
+     "reused": "disk"
+    },
+    "anabasis-6": {
+     "checked": 6781,
+     "cmd": "python3 tools/print_compare.py punct anabasis-6 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-6/punct",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 6781,
+     "key": "1c6ba7bda2b0",
+     "log_sha": "78758ffd2ea0",
+     "reused": "disk"
+    },
+    "anabasis-7": {
+     "checked": 10997,
+     "cmd": "python3 tools/print_compare.py punct anabasis-7 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-7/punct",
+     "date": "2026-12-22",
+     "exit": 0,
+     "expected": 10997,
+     "key": "3993f415150e",
+     "log_sha": "74645e86b91b",
+     "reused": "disk"
+    }
+   },
+   "program": "tools/print_compare.py",
+   "program_sha": "7925fff13ed8",
+   "reports": {
+    "anabasis-1": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-1/punct.tsv",
+     "sha": "5a12cdea62ab"
+    },
+    "anabasis-2": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-2/punct.tsv",
+     "sha": "9b3dd653082a"
+    },
+    "anabasis-3": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-3/punct.tsv",
+     "sha": "b56622661369"
+    },
+    "anabasis-4": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-4/punct.tsv",
+     "sha": "4b1d89082d19"
+    },
+    "anabasis-5": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-5/punct.tsv",
+     "sha": "c2d624639a5e"
+    },
+    "anabasis-6": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-6/punct.tsv",
+     "sha": "c02eba2c957b"
+    },
+    "anabasis-7": {
+     "path": "/tmp/anagnosis_stages/da4ef6700e45/anabasis/A02/anabasis-7/punct.tsv",
+     "sha": "98dfd32d71f3"
+    }
+   },
+   "run_id": "b48bf239ff01",
+   "sources": {
+    "perseus_grc:anabasis-1": {
+     "sha": "828fc2be2050"
+    },
+    "perseus_grc:anabasis-2": {
+     "sha": "828fc2be2050"
+    },
+    "perseus_grc:anabasis-3": {
+     "sha": "828fc2be2050"
+    },
+    "perseus_grc:anabasis-4": {
+     "sha": "828fc2be2050"
+    },
+    "perseus_grc:anabasis-5": {
+     "sha": "828fc2be2050"
+    },
+    "perseus_grc:anabasis-6": {
+     "sha": "828fc2be2050"
+    },
+    "perseus_grc:anabasis-7": {
+     "sha": "828fc2be2050"
+    },
+    "print_scans:anabasis-1": {
+     "sha": "e68cf1ab02d4"
+    },
+    "print_scans:anabasis-2": {
+     "sha": "e68cf1ab02d4"
+    },
+    "print_scans:anabasis-3": {
+     "sha": "e68cf1ab02d4"
+    },
+    "print_scans:anabasis-4": {
+     "sha": "e68cf1ab02d4"
+    },
+    "print_scans:anabasis-5": {
+     "sha": "e68cf1ab02d4"
+    },
+    "print_scans:anabasis-6": {
+     "sha": "e68cf1ab02d4"
+    },
+    "print_scans:anabasis-7": {
+     "sha": "e68cf1ab02d4"
     }
    }
   }
  ],
- "run_id": "962f494e6982",
+ "run_id": "b48bf239ff01",
  "snapshot": {
   "greek": {
    "1:1.1": "cac18b1ffeaa",
@@ -102,7 +481,7 @@
    "1:1.7": "84fcce15de47",
    "1:1.8": "c7f117fad586",
    "1:1.9": "3dffa59b831f",
-   "1:10.1": "ba965079b859",
+   "1:10.1": "982a2a085f54",
    "1:10.10": "51abcdcdb3a5",
    "1:10.11": "cbf8b7d64bbe",
    "1:10.12": "6c3de6511a1a",
@@ -124,7 +503,7 @@
    "1:2.1": "1643521da47c",
    "1:2.10": "aca5adaf8bb6",
    "1:2.11": "c163f524a5e9",
-   "1:2.12": "374b6fbc88fc",
+   "1:2.12": "f39c96b946d0",
    "1:2.13": "1af5d5a72f0f",
    "1:2.14": "967aae126479",
    "1:2.15": "d8447a20bfb4",
@@ -182,10 +561,10 @@
    "1:4.19": "305326a2217b",
    "1:4.2": "9166272fc382",
    "1:4.3": "ba3d4107807b",
-   "1:4.4": "2bec287d5cf9",
+   "1:4.4": "88d0f49ec803",
    "1:4.5": "61e153c580aa",
    "1:4.6": "0a5926d609b4",
-   "1:4.7": "681b0a695ebc",
+   "1:4.7": "b2268571fe79",
    "1:4.8": "c6be94b92e6b",
    "1:4.9": "fcce43498005",
    "1:5.1": "df3ec6157e04",
@@ -220,9 +599,9 @@
    "1:7.10": "3701fd9ae58e",
    "1:7.11": "e2707b6bcc8e",
    "1:7.12": "95f1c2c25952",
-   "1:7.13": "2399d59b894b",
+   "1:7.13": "a193fa0f784e",
    "1:7.14": "f16d67683193",
-   "1:7.15": "af0c584f2377",
+   "1:7.15": "a7a0af979403",
    "1:7.16": "6e3adc81d140",
    "1:7.17": "cba8eec8c2f6",
    "1:7.18": "70d68fd12f54",
@@ -243,7 +622,7 @@
    "1:8.13": "e97425eade5a",
    "1:8.14": "49ae3be5ac1f",
    "1:8.15": "f6b9d3d5b15e",
-   "1:8.16": "85303e257f93",
+   "1:8.16": "39527dbfefe1",
    "1:8.17": "b8cf0283295e",
    "1:8.18": "1ca6dadc2768",
    "1:8.19": "c290821bc5f4",
@@ -261,8 +640,8 @@
    "1:8.3": "94f20639fd8c",
    "1:8.4": "7555dde40272",
    "1:8.5": "5ab348390d64",
-   "1:8.6": "c9fb56fd1822",
-   "1:8.7": "cae53606a6f3",
+   "1:8.6": "2ade04e53a17",
+   "1:8.7": "2ba5c3046f94",
    "1:8.8": "6bbb3e15d9c3",
    "1:8.9": "4727090bb8eb",
    "1:9.1": "df88e88b635a",
@@ -286,7 +665,7 @@
    "1:9.26": "40057f6cd585",
    "1:9.27": "40013909bec3",
    "1:9.28": "1b7e1980f7de",
-   "1:9.29": "3a6187d352ad",
+   "1:9.29": "48448ece6b54",
    "1:9.3": "ff305c1c1efd",
    "1:9.30": "f8368809f8bf",
    "1:9.31": "72fb61f337c8",
@@ -296,6 +675,7 @@
    "1:9.7": "23fa51d764b6",
    "1:9.8": "f63d811a9304",
    "1:9.9": "4c432d326992",
+   "2:1.1": "bc4340d496ac",
    "2:1.10": "0ad2f1396300",
    "2:1.11": "f4acc9348003",
    "2:1.12": "222544cbf32f",
@@ -303,7 +683,7 @@
    "2:1.14": "c767776327ad",
    "2:1.15": "a49d551b0a57",
    "2:1.16": "797479e51c1d",
-   "2:1.17": "77446a72e643",
+   "2:1.17": "6e2c49f81a7a",
    "2:1.18": "2c0ea20b498d",
    "2:1.19": "6ac32f63882e",
    "2:1.2": "f490cd51191e",
@@ -335,13 +715,14 @@
    "2:2.3": "20dc0203c388",
    "2:2.4": "ba127068f964",
    "2:2.5": "9039029e4183",
+   "2:2.6": "637a286614ab",
    "2:2.7": "7de27c99118f",
    "2:2.8": "8d22478981ae",
    "2:2.9": "d8d53f042fad",
    "2:3.1": "fa87b6e96dbd",
    "2:3.10": "c28c262eb1c8",
    "2:3.11": "c1915d759dd3",
-   "2:3.12": "4b4c44640390",
+   "2:3.12": "e6d4e45f2762",
    "2:3.13": "64abb3a0bad9",
    "2:3.14": "fef86cf5101a",
    "2:3.15": "b9f9a0e22c71",
@@ -361,13 +742,13 @@
    "2:3.28": "9d28926b3bc7",
    "2:3.29": "ec6cc2b23b40",
    "2:3.3": "eb95232220ee",
-   "2:3.4": "5c551064f5c8",
+   "2:3.4": "55dcf95dda53",
    "2:3.5": "d8084ebbd0b2",
    "2:3.6": "b385a99aeb66",
    "2:3.7": "f9986eb0b829",
    "2:3.8": "d1171ab86cc7",
    "2:3.9": "85c021f94ad9",
-   "2:4.1": "25e485bc00f4",
+   "2:4.1": "4298a64ef8ff",
    "2:4.10": "2da50d684451",
    "2:4.11": "27a34abfcf48",
    "2:4.12": "d54407d3e388",
@@ -383,9 +764,9 @@
    "2:4.21": "2b7fe75d3c17",
    "2:4.22": "86c0dbe67468",
    "2:4.23": "516ad723d785",
-   "2:4.24": "29d9aef9e7d9",
+   "2:4.24": "0bfc97f7cd39",
    "2:4.25": "7d6b788ec41f",
-   "2:4.26": "1ef4a74e4be1",
+   "2:4.26": "1531d8db1249",
    "2:4.27": "d78eb5ee2c4f",
    "2:4.28": "3f23b212a8cb",
    "2:4.3": "ac6311ecfbd4",
@@ -397,10 +778,10 @@
    "2:4.9": "9702d7f81cb3",
    "2:5.1": "6bf2db325bdc",
    "2:5.10": "0a30634ed97c",
-   "2:5.11": "b36b01e29b70",
+   "2:5.11": "215dc45c3ae0",
    "2:5.12": "e1fc9ada44de",
    "2:5.13": "2dd221c49f1d",
-   "2:5.14": "e48b687abb50",
+   "2:5.14": "5d978bca89a3",
    "2:5.15": "1242fc7ba0aa",
    "2:5.16": "b72bdd087477",
    "2:5.17": "54a9539cf15f",
@@ -457,7 +838,7 @@
    "2:6.25": "4cf21005f65e",
    "2:6.26": "c6a55223509a",
    "2:6.27": "6a23e03c6b3d",
-   "2:6.28": "5a21201a3600",
+   "2:6.28": "18c1152bc6de",
    "2:6.29": "289a14cfe796",
    "2:6.3": "e7b6842dd7cd",
    "2:6.30": "4438b1a45b10",
@@ -467,6 +848,7 @@
    "2:6.7": "cd919c8b8f8f",
    "2:6.8": "f43eaa37c5a3",
    "2:6.9": "9fdd4cf11e8d",
+   "3:1.1": "321a3d5aaade",
    "3:1.10": "fec39ac99e2b",
    "3:1.11": "416839f38adb",
    "3:1.12": "f9d52a47c1e1",
@@ -520,10 +902,10 @@
    "3:2.13": "55cea6871cc9",
    "3:2.14": "3e76992c0b34",
    "3:2.15": "86c40ddab6f2",
-   "3:2.16": "d095e620eb52",
+   "3:2.16": "8fa5c808026a",
    "3:2.17": "b8f14feea98f",
    "3:2.18": "c1aad0470192",
-   "3:2.19": "2861f5f33a72",
+   "3:2.19": "087f2d26d371",
    "3:2.2": "106d92a4314c",
    "3:2.20": "f3ce2ca5b531",
    "3:2.21": "5b59f7c3e2e7",
@@ -531,13 +913,13 @@
    "3:2.23": "5006fcf1fba5",
    "3:2.24": "87a1f167313f",
    "3:2.25": "52670ff6e3c8",
-   "3:2.26": "1c5bc300564a",
+   "3:2.26": "624309d9c223",
    "3:2.27": "98a4899df086",
    "3:2.28": "e5f66a3d8b1f",
    "3:2.29": "e1f689b6d7ba",
    "3:2.3": "7c8c1f2835e3",
    "3:2.30": "97b0ac6c5802",
-   "3:2.31": "72c6b4924568",
+   "3:2.31": "c9a4fb9b833f",
    "3:2.32": "9946dba870ec",
    "3:2.33": "6d5b2a389c35",
    "3:2.34": "971ad884cf98",
@@ -578,26 +960,26 @@
    "3:4.12": "54edf91a27f8",
    "3:4.13": "86e7604b32f9",
    "3:4.14": "3bbfe04ee7ac",
-   "3:4.15": "f8530322eca0",
+   "3:4.15": "17e9a6898a63",
    "3:4.16": "991eed695666",
    "3:4.17": "da43fd63b931",
    "3:4.18": "0c46ecf380a6",
-   "3:4.19": "f0c743335f5a",
+   "3:4.19": "740a66b8b7fb",
    "3:4.2": "ca35c0087823",
    "3:4.20": "05691a7dffb7",
-   "3:4.21": "b59c10626d1d",
+   "3:4.21": "6307fa01a868",
    "3:4.22": "99539ebe7f73",
    "3:4.23": "b1fc77dd00ce",
    "3:4.24": "d185a32513d9",
-   "3:4.25": "d9f45ff22f37",
+   "3:4.25": "628afcea331f",
    "3:4.26": "3792131c0694",
    "3:4.27": "7541d247a555",
    "3:4.28": "06342dee21d2",
    "3:4.29": "e3f09fb964c4",
    "3:4.3": "1b997b7cbd00",
-   "3:4.30": "3e46db09c9a6",
+   "3:4.30": "83a40f5b00e2",
    "3:4.31": "ecf5908aa011",
-   "3:4.32": "454bcdf738df",
+   "3:4.32": "eac02b8d231c",
    "3:4.33": "dcebe6180ecd",
    "3:4.34": "c73f7d60cf67",
    "3:4.35": "bbc25ad1f7c3",
@@ -625,7 +1007,7 @@
    "3:5.10": "644b169e7054",
    "3:5.11": "ad0a95590019",
    "3:5.12": "8b4d4d7b193f",
-   "3:5.13": "cd8dda4ac83d",
+   "3:5.13": "258a545e02c0",
    "3:5.14": "6b75f7ecb1c3",
    "3:5.15": "10ba4acdc89b",
    "3:5.16": "7a7c3c13ccd0",
@@ -639,6 +1021,7 @@
    "3:5.7": "5c2550e1362a",
    "3:5.8": "a4cdc8b0928a",
    "3:5.9": "20530b3b5b4c",
+   "4:1.1": "be5d1cb0f601",
    "4:1.10": "369462ebc983",
    "4:1.11": "6c5d39f84546",
    "4:1.12": "0e6a9f6648fe",
@@ -649,6 +1032,7 @@
    "4:1.17": "6dfe5858f360",
    "4:1.18": "28ab3715edbb",
    "4:1.19": "1959248c8086",
+   "4:1.2": "409c182df4f3",
    "4:1.20": "dd2677cdb78a",
    "4:1.21": "32c998898d86",
    "4:1.22": "eb7fde0133f2",
@@ -656,8 +1040,10 @@
    "4:1.24": "3bd1165cb6ea",
    "4:1.25": "da65bd6cb338",
    "4:1.26": "172c78f83ddc",
-   "4:1.27": "496272671a68",
+   "4:1.27": "5fdc8aa61caa",
    "4:1.28": "42ffe64e1c7b",
+   "4:1.3": "6c35d6b13235",
+   "4:1.4": "c2a882e1732a",
    "4:1.5": "98c1450f1828",
    "4:1.6": "8ab5434bd6e8",
    "4:1.7": "6733adac840f",
@@ -667,7 +1053,7 @@
    "4:2.10": "4b8e00290d48",
    "4:2.11": "50f5e95e5e8c",
    "4:2.12": "46634ca929ae",
-   "4:2.13": "41ca3ab25613",
+   "4:2.13": "c967e0f78ae4",
    "4:2.14": "85536a3982b7",
    "4:2.15": "c6719ae693d1",
    "4:2.16": "6734c04748d1",
@@ -676,7 +1062,7 @@
    "4:2.19": "7fdaceab3447",
    "4:2.2": "e236e60d8da2",
    "4:2.20": "009e6bd8a19d",
-   "4:2.21": "79c5c6675622",
+   "4:2.21": "c3cfe3a2b036",
    "4:2.22": "07b35c90973b",
    "4:2.23": "d4fb535d8160",
    "4:2.24": "718a2faae3a5",
@@ -730,9 +1116,9 @@
    "4:4.11": "6125f49a88dc",
    "4:4.12": "4dfcd6b82bf1",
    "4:4.13": "c9cd46373ede",
-   "4:4.14": "4c2139d0e579",
+   "4:4.14": "93a6a750efec",
    "4:4.15": "20e5eef9ebb7",
-   "4:4.16": "44d3cbd0c4cf",
+   "4:4.16": "3046bac7ab0a",
    "4:4.17": "32594cbfe446",
    "4:4.18": "b4510748e5a3",
    "4:4.19": "ef42ee9d91b3",
@@ -778,16 +1164,16 @@
    "4:5.35": "0004ea5df159",
    "4:5.36": "4dc08624bba3",
    "4:5.4": "32fd4f9d340e",
-   "4:5.5": "0750cc888057",
+   "4:5.5": "6f4ceb99f34f",
    "4:5.6": "35285c41a9e9",
    "4:5.7": "24005bccb224",
    "4:5.8": "c93a666ee9c4",
    "4:5.9": "7bb36f47a6a1",
    "4:6.1": "4620692c7cdd",
-   "4:6.10": "23f300386928",
+   "4:6.10": "019791732276",
    "4:6.11": "63dfca6f264a",
    "4:6.12": "a8b1340e6307",
-   "4:6.13": "eac4ab3993c5",
+   "4:6.13": "a5e1d7f9b6da",
    "4:6.14": "fb18104c4176",
    "4:6.15": "4ad4994576d4",
    "4:6.16": "b8e6e6fb5d7a",
@@ -822,7 +1208,7 @@
    "4:7.18": "00b21527ac33",
    "4:7.19": "801a8eb9fb99",
    "4:7.2": "5505ef8384d1",
-   "4:7.20": "9e7359c05f2b",
+   "4:7.20": "0b85222328e5",
    "4:7.21": "9ba23f684508",
    "4:7.22": "74550fd11fe6",
    "4:7.23": "5f262e22a6e9",
@@ -840,7 +1226,7 @@
    "4:8.1": "6987a1acfd62",
    "4:8.10": "c9ead605a8de",
    "4:8.11": "7d46fd6eb27d",
-   "4:8.12": "6384b13230a4",
+   "4:8.12": "f5ca487510bf",
    "4:8.13": "151acb31775c",
    "4:8.14": "e7ae16cbbccc",
    "4:8.15": "4224de085139",
@@ -865,6 +1251,7 @@
    "4:8.7": "ea3787b27886",
    "4:8.8": "7fb879064d3e",
    "4:8.9": "f8abd9ae7a30",
+   "5:1.1": "3d937c4743f4",
    "5:1.10": "85880a37bcef",
    "5:1.11": "46728e3816ab",
    "5:1.12": "f4522d78774e",
@@ -880,7 +1267,7 @@
    "5:1.6": "69b1a2900f08",
    "5:1.7": "7a5d1c0558ea",
    "5:1.8": "2c79cca090a0",
-   "5:1.9": "b4d1b435150c",
+   "5:1.9": "8b82bf23f8bb",
    "5:2.1": "5c445abe0c39",
    "5:2.10": "0ff8c14b586d",
    "5:2.11": "ca3ae116e658",
@@ -929,7 +1316,7 @@
    "5:4.1": "5461df068f25",
    "5:4.10": "db86fa69387e",
    "5:4.11": "ed941e8ec250",
-   "5:4.12": "68a19f06d584",
+   "5:4.12": "6b2c1e5d01d8",
    "5:4.13": "d65ae92d0e55",
    "5:4.14": "7bacdf1ba98c",
    "5:4.15": "5f6c95c488c5",
@@ -940,7 +1327,7 @@
    "5:4.2": "b70e4194f5ae",
    "5:4.20": "3d7d9ae03239",
    "5:4.21": "09c17dc7726d",
-   "5:4.22": "0439bfaffa9a",
+   "5:4.22": "4fa9aabb2a40",
    "5:4.23": "cf0f3a9af3ac",
    "5:4.24": "f0fd380a988e",
    "5:4.25": "350bfa9b55e9",
@@ -953,7 +1340,7 @@
    "5:4.31": "292d751c8323",
    "5:4.32": "8f64e2c2aad3",
    "5:4.33": "74e9b44763ad",
-   "5:4.34": "d9ce19b69f91",
+   "5:4.34": "63e1f5826a9a",
    "5:4.4": "0c05b5b0ce10",
    "5:4.5": "5fe407f29f32",
    "5:4.6": "43c0b238fafd",
@@ -979,6 +1366,7 @@
    "5:5.24": "491b1313df38",
    "5:5.25": "c644438c16bf",
    "5:5.3": "2d4a1fd25972",
+   "5:5.4": "20fc936817fd",
    "5:5.5": "b1401bdc6ec6",
    "5:5.6": "f4ee90136c03",
    "5:5.7": "7181ddaa8184",
@@ -1003,7 +1391,7 @@
    "5:6.24": "4ff8c19ce96b",
    "5:6.25": "a31f5c339e46",
    "5:6.26": "a306f6709ed6",
-   "5:6.27": "2cb60def9730",
+   "5:6.27": "a74f98433a7f",
    "5:6.28": "317c9edd3dc9",
    "5:6.29": "18f61a2dcbfa",
    "5:6.3": "1f47975fcee3",
@@ -1012,10 +1400,10 @@
    "5:6.32": "7650a8877dfe",
    "5:6.33": "e03ca0f5a229",
    "5:6.34": "3325c90e97fe",
-   "5:6.35": "0fe08d40eddd",
+   "5:6.35": "d799ec3dc7f1",
    "5:6.36": "08af4151ab85",
    "5:6.37": "2bf1c6658cdc",
-   "5:6.4": "85c109276fa5",
+   "5:6.4": "babc6d859066",
    "5:6.5": "05c8d7770268",
    "5:6.6": "7e4ce605aba9",
    "5:6.7": "07fd3da339e0",
@@ -1032,10 +1420,10 @@
    "5:7.17": "96b14a9583ab",
    "5:7.18": "d25cee3c21c5",
    "5:7.19": "224700ebd0b5",
-   "5:7.2": "53396adf7517",
+   "5:7.2": "69ae392e7132",
    "5:7.20": "56a3ab4b7f58",
    "5:7.21": "05141f372d9b",
-   "5:7.22": "b35db161ced8",
+   "5:7.22": "3dc8b1347124",
    "5:7.23": "537e0e667320",
    "5:7.24": "795acac43153",
    "5:7.25": "dd2aeeafd1fb",
@@ -1084,7 +1472,7 @@
    "5:8.9": "3c363fe9c3b8",
    "6:1.1": "35ed1b0f4164",
    "6:1.10": "ad74e8ea6388",
-   "6:1.11": "c77c70435cde",
+   "6:1.11": "5f3222a36338",
    "6:1.12": "bba75c1500b5",
    "6:1.13": "6fe4d7f6859f",
    "6:1.14": "294f116d8e28",
@@ -1105,17 +1493,17 @@
    "6:1.28": "c0c4d78327da",
    "6:1.29": "e8468896d0c7",
    "6:1.3": "de91e8abbaea",
-   "6:1.30": "59d9e328ebb6",
+   "6:1.30": "930fcbb8f6a7",
    "6:1.31": "23403e2cf08b",
    "6:1.32": "d38ac8799fa5",
    "6:1.33": "6ebd319958f9",
    "6:1.4": "d168b270810c",
-   "6:1.5": "37372f0f85e9",
+   "6:1.5": "071f3ce5f981",
    "6:1.6": "34ce245e239f",
    "6:1.7": "47f6e23609e5",
    "6:1.8": "b348df24e825",
    "6:1.9": "b27a82f0b0c1",
-   "6:2.1": "05c9576a2789",
+   "6:2.1": "9f8a383d36e1",
    "6:2.10": "61327c4096c1",
    "6:2.11": "5884783e0f09",
    "6:2.12": "4daa041194c2",
@@ -1137,7 +1525,7 @@
    "6:3.1": "02885add2087",
    "6:3.10": "5d61f7d113fe",
    "6:3.11": "4189015283b8",
-   "6:3.12": "e8a1c586b7f1",
+   "6:3.12": "daa59702161f",
    "6:3.13": "5d311e8c31c1",
    "6:3.14": "7277bfa5d8e2",
    "6:3.15": "dc950ba8861e",
@@ -1163,17 +1551,17 @@
    "6:4.1": "ae1bd334ff3d",
    "6:4.10": "a17070bea103",
    "6:4.11": "9c96b9c452b3",
-   "6:4.12": "e9149577ac44",
+   "6:4.12": "65f71b68583c",
    "6:4.13": "b676b00a427e",
    "6:4.14": "16358e92f781",
    "6:4.15": "658acce717b9",
    "6:4.16": "01fed744ee49",
    "6:4.17": "8b148a772cdb",
-   "6:4.18": "db9f131cd667",
+   "6:4.18": "d9b30d2f8a62",
    "6:4.19": "4f5c4a186d29",
    "6:4.2": "3e7f4ec1629c",
    "6:4.20": "da887ffc71e0",
-   "6:4.21": "feb48adb64b3",
+   "6:4.21": "c52bc4156068",
    "6:4.22": "35ed110ac590",
    "6:4.23": "d783c3d72d70",
    "6:4.24": "a7ea1ffd3f14",
@@ -1230,7 +1618,7 @@
    "6:6.17": "bc35f92aa41c",
    "6:6.18": "f3c6e03c4d54",
    "6:6.19": "be426b3fc1de",
-   "6:6.2": "6ffdc060ebcf",
+   "6:6.2": "db2a76360539",
    "6:6.20": "9d322afb71d5",
    "6:6.21": "8dd8f0181bdb",
    "6:6.22": "72c0d392bcd1",
@@ -1257,6 +1645,7 @@
    "6:6.7": "1193934db0bd",
    "6:6.8": "6e6f35481d73",
    "6:6.9": "2908a674d0a5",
+   "7:1.1": "fa4c0c504664",
    "7:1.10": "29a195feb946",
    "7:1.11": "930d5fe6ada1",
    "7:1.12": "a13553310d33",
@@ -1270,7 +1659,7 @@
    "7:1.2": "af19f82ce917",
    "7:1.20": "a5ec36d30da5",
    "7:1.21": "807a660ea886",
-   "7:1.22": "63a75ffe8bca",
+   "7:1.22": "4103f09f7fc1",
    "7:1.23": "580cfa20464a",
    "7:1.24": "2ee4a8a98b3f",
    "7:1.25": "b8b57f427ae6",
@@ -1300,7 +1689,7 @@
    "7:2.1": "c61a070a2ce7",
    "7:2.10": "d72c97d30bc0",
    "7:2.11": "7e1ef4b5a7b0",
-   "7:2.12": "f34d9a01b307",
+   "7:2.12": "1773c609a4e1",
    "7:2.13": "e6df403bc024",
    "7:2.14": "168ea99df978",
    "7:2.15": "487af965d2d5",
@@ -1362,7 +1751,7 @@
    "7:3.31": "9d968185854b",
    "7:3.32": "1fe9b787d943",
    "7:3.33": "48c9996ebc8d",
-   "7:3.34": "571ae9459689",
+   "7:3.34": "6314e2bc7277",
    "7:3.35": "327837449e35",
    "7:3.36": "32982e798109",
    "7:3.37": "e168a955f467",
@@ -1407,7 +1796,7 @@
    "7:4.7": "5ae9e45b6013",
    "7:4.8": "0be62b00de34",
    "7:4.9": "f930b8771998",
-   "7:5.1": "3d478a55db4c",
+   "7:5.1": "c34db113d1d6",
    "7:5.10": "79e8e7bc95a7",
    "7:5.11": "dd91550276fa",
    "7:5.12": "1b375412956e",
@@ -1424,7 +1813,7 @@
    "7:5.8": "4f0798107d94",
    "7:5.9": "603a94e2f41f",
    "7:6.1": "60bc06dd9a1e",
-   "7:6.10": "b9ec970d367e",
+   "7:6.10": "7207ec2818ca",
    "7:6.11": "060030921c0c",
    "7:6.12": "7a8d1673a4b9",
    "7:6.13": "be7ed29ba7fa",
@@ -1439,7 +1828,7 @@
    "7:6.21": "80d190bb75c0",
    "7:6.22": "ca2d9cf26ebc",
    "7:6.23": "2d89b8ab610d",
-   "7:6.24": "465cc8b5ac2c",
+   "7:6.24": "fdaf96255458",
    "7:6.25": "bef908ba9eba",
    "7:6.26": "4dc9cb64c5ae",
    "7:6.27": "4caeee6b5eea",
@@ -1541,13 +1930,13 @@
    "7:8.22": "9596d62cedc2",
    "7:8.23": "851e3650d87c",
    "7:8.24": "68646f2dbaed",
-   "7:8.25": "3625207edfee",
-   "7:8.26": "241c645a0be4",
+   "7:8.25": "8ad294f97a15",
+   "7:8.26": "a84f15d8b9ef",
    "7:8.3": "88caa5d52248",
    "7:8.4": "e2fab8009f57",
    "7:8.5": "57cec72b1e9f",
    "7:8.6": "1413916e257c",
-   "7:8.7": "b8241ad8400f",
+   "7:8.7": "52939a5e150c",
    "7:8.8": "c686d3ccf6fa",
    "7:8.9": "8bbe5d3e690a"
   }
