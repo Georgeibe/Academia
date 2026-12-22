@@ -385,7 +385,7 @@ def _critical_signs(report):
 _critical_signs(False)
 
 # ---------- corrections of the Greek text itself (tools/text_corrections.tsv; EDITORIAL.md) ----------
-from insert_tokens import insert_tokens
+from insert_tokens import insert_tokens, insert_section, add_marks
 for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
     if not line.strip() or line.startswith('#'):
         continue
@@ -395,7 +395,12 @@ for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
     f = os.path.join(here, '..', 'data', t + '.json')
     d = json.load(open(f, encoding='utf-8'))
     ch, sn = sec.split('.')
-    sc = next(sc for pg in d['pages'] if str(pg[0]) == ch for sc in pg[1] if str(sc[0]) == sn)
+    sc = next((sc for pg in d['pages'] if str(pg[0]) == ch for sc in pg[1] if str(sc[0]) == sn), None)
+    if ins.startswith('new section before '):                     # a whole section the site lacks: "new section before 1.2: words"
+        bef, _, ws = ins[len('new section before '):].partition(': ')
+        if sc is None: insert_section(d, int(ch), int(sn), corr, ws.split(), bef); json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print('new section', t, sec)
+        elif corr not in sc[1]: print('text correction: not found', t, sec, orig)
+        continue
     txt = unicodedata.normalize('NFC', sc[1])
     if orig in txt and not (orig in corr and corr in txt):   # applied once: a correction that extends its own text is not repeated
         sc[1] = txt.replace(orig, corr, 1)
@@ -422,7 +427,7 @@ for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
             w[0] = w[0][1:]
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     # the word tokens follow the corrected spelling (καί τοι → καίτοι: the tokens καί + τοι stay, inside the one word)
-    _st = lambda w: w.strip('«»“”.,·;:!?()—')
+    _st = lambda w: re.sub(r'\[[\w’]+\](?=[\w’])', '', w).strip('«»“”.,·;:!?()—[]⟨⟩')       # [ἀνα]λεγόμενον (An. 2.1.17): the word is λεγόμενον
     ow, cw = [_st(x) for x in orig.split()], [_st(x) for x in corr.split()]
     if not ins and len(ow) == len(cw) and ow != cw:
         a, b = sc[2]
@@ -1127,3 +1132,8 @@ for t, g in _tg.items():
 import constructions_rules
 for _t in constructions_rules.TEXTS:
     constructions_rules.run(os.path.join(here, '..', 'data', _t + '.json'))
+
+# syntax marks of words put back into a published text (tools/syntax_marks.tsv)
+for _t in sorted({l.split('|')[0] for l in open(os.path.join(here, 'syntax_marks.tsv'), encoding='utf-8') if l.strip() and l[0] != '#'}):
+    _f = os.path.join(here, '..', 'data', _t + '.json'); _d = json.load(open(_f, encoding='utf-8')); print('syntax marks', _t, add_marks(_t, _d))
+    json.dump(_d, open(_f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

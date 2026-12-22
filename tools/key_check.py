@@ -138,7 +138,11 @@ def compare(t, a, b, ctx):
     A, B = secs(a), secs(b); byk = collections.defaultdict(list)
     for i in new: byk[where[i][0]].append(nfc(b['W'][i][0]))
     for i in lost: r['bad'].append((t, '?', nfc(a['W'][i][0]), 'word lost', '', ''))
-    if list(A) != list(B): r['bad'].append((t, '-', '-', 'set or order of sections', '', ''))
+    new_ = {'.'.join(map(str, k)): k for k in B if k not in A}; line = {c[1]: c for c in ctx.corr if c[0] == t and len(c) > 7 and c[7].startswith('new section before ')}
+    for s_, k in new_.items():                                # a whole section put in: its own line, letter by letter, word by word
+        if s_ in line and nfc(line[s_][3]) == nfc(B[k][1]) and nfc(line[s_][7]).split(': ', 1)[1].split() == byk.get(s_, []): r['new sections'] = r.get('new sections', 0) + 1
+        else: r['bad'].append((t, s_, '-', 'new section without its line in text_corrections', '', ''))
+    if list(A) != [k for k in B if k in A]: r['bad'].append((t, '-', '-', 'set or order of sections', '', ''))
     for k, s in A.items():
         if k not in B: continue
         sec = f'{k[0]}.{k[1]}'; txt, words = (nfc(s[1]), []) if nfc(s[1]) == nfc(B[k][1]) else replay(t, sec, s[1], ctx.corr, ctx.signs)

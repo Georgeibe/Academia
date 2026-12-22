@@ -24,6 +24,25 @@ def insert_tokens(d, pos, words, sc=None):
     for key in ('R', 'S', 'Q'):
         if isinstance(d.get(key), str) and len(d[key]) == len(W) - k: d[key] = d[key][:pos] + '-' * k + d[key][pos:]
 
+def insert_section(d, page, sec, text, words, before):
+    """a whole section the site lacks (Marchant brackets An. 4.1.1–4), put before the section `before` ("1.5"); its words like insert_tokens"""
+    pg, i = next((pg, i) for pg in d['pages'] for i, s in enumerate(pg[1]) if f'{pg[0]}.{s[0]}' == before); assert pg[0] == page
+    pos = pg[1][i][2][0] - 1; insert_tokens(d, pos, words); pg[1].insert(i, [sec, text, [pos + 1, pos + len(words)]])
+
+def add_marks(text, d):
+    """syntax marks of restored words (tools/syntax_marks.tsv): the treebank does not have them, constructions.py cannot find them.
+    text|section|head FORM#n|code|members: +1 -2 …|governor: -3|reason — numbers count words from the head"""
+    import os
+    from token_select import token_hits
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'syntax_marks.tsv'); n = 0; num = lambda x, h: [h + int(k) for k in x.split()]
+    for l in open(f, encoding='utf8') if os.path.exists(f) else []:
+        c = l.rstrip('\n').split('|')
+        if c[0] != text or len(c) < 7: continue
+        h = token_hits(d, c[1], c[2])
+        if len(h) != 1: print('syntax mark: not found', *c[:3]); continue
+        d['C'] = sorted([x for x in d.get('C', []) if not (x[0] == h[0] and x[1] == c[3])] + [[h[0], c[3], num(c[4], h[0]), num(c[5], h[0])]]); n += 1
+    return n
+
 def restored(text, d):
     """numbers of the words put back into a published text (role_fixes.tsv, reason "… restored …"): GLAUx does not have
     them, so the alignment of roles.py and provenance.py with GLAUx passes over them"""

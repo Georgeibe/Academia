@@ -16,7 +16,7 @@ Two scans of the same printing are read, each with its own OCR errors. Kinds of 
   bracket     both scans have the same square bracket or ⟨ ⟩ at a word
   unread      neither scan has our letters and they do not agree: the program cannot say, the page must be looked at
 Not compared: punctuation, capitals, breathings of capital letters, words added at a page break."""
-import collections, difflib, functools, json, os, re, subprocess, sys, tempfile, unicodedata as U
+import collections, difflib, functools, html, json, os, re, subprocess, sys, tempfile, unicodedata as U
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import burnet_compare as bc
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,7 +39,6 @@ def scans(work):
 def ocr(path):
     """[word, leaf, line number, (x0, y0, x1, y1)] of a djvu.xml; a word divided at the end of a line is put together again"""
     out = []; xml = open(path, encoding='utf8').read(); ln = 0
-    import html
     for leaf, ob in enumerate(re.split(r'(?=<OBJECT)', xml)[1:]):
         for line in re.findall(r'<LINE>(.*?)</LINE>', ob, re.S):
             W = [(html.unescape(t), tuple(int(x) for x in c.split(',')[:4])) for c, t in re.findall(r'<WORD coords="([\d,]+)"[^>]*>([^<]*)</WORD>', line)]

@@ -39,6 +39,11 @@ def count(a, b):
     return -1        # another length: everything after the first difference may have moved
 def compare(old, new):
     a, b = view(old), view(new); return {k: count(a.get(k), b.get(k)) for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)}
+def only_new(a, b, k):
+    """a translation that differs only by the sections put into the Greek (their line is checked by key_check.py)"""
+    if not k.startswith('translation '): return False
+    x, y = ((d.get('tr') or {}).get(k.split()[1]) or {} for d in (a, b)); had = {f'{p[0]}.{s[0]}' for p in a['pages'] for s in p[1]}; has = {f'{p[0]}.{s[0]}' for p in b['pages'] for s in p[1]}
+    return all(q in has - had for q in set(x) | set(y) if x.get(q) != y.get(q))
 def main():
     a = sys.argv[1:]; ref = a[0]; strict = '--strict' in a; work = set(); rep = None
     if '--work' in a: work = {x for x in a[a.index('--work') + 1:] if not x.startswith('--')}
@@ -59,7 +64,7 @@ def main():
             n += 1; tok += len(new['W']); r = compare(old, new)
             for k, c in r.items():
                 out.append((t, k, 'length differs' if c < 0 else c))
-                if t not in work and k not in DERIVED and k not in KEYED: bad.append((t, k))
+                if t not in work and k not in DERIVED and k not in KEYED and not only_new(old, new, k): bad.append((t, k))
             if t not in work and set(r) - {'other analyses'} | {k for k in r if k == 'other analyses' and old.get('AC') != new.get('AC')}:
                 ctx = ctx or K.Ctx(ref); q = K.compare(t, old, new, ctx); bad += [(t, *x[1:]) for x in q['bad']]     # word by word: token_changes.tsv
             if not set(r) - DERIVED: same += 1

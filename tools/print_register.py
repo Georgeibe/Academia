@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """One register of readings seen on the image of a printed page, kept in two files that never repeat each other:
   tools/stages/print_checks.tsv     single places, whatever the question was (letters, stops, dashes, signs)
+  tools/stages/restored_signs_marchant.tsv   the 78 signs of Marchant's Anabasis (same columns; the digital text = Perseus)
   tools/stages/restored_signs.tsv   the series of 197 critical signs restored on 2026-12-22 (with the MTP reading, decision, reason)
 A new place goes to print_checks.tsv; a new series may have a file of its own if it is added to FILES below.
 usage: print_register.py [TEXT [SECTION]]    what has been seen (section as 57a or 57.1)
@@ -11,7 +12,7 @@ R = os.environ.get('ANAGNOSIS_ROOT') or os.path.dirname(os.path.dirname(os.path.
 rows = lambda p: [l.rstrip('\n').split('|') for l in open(os.path.join(R, p), encoding='utf8') if l.strip() and l[0] != '#'] if os.path.exists(os.path.join(R, p)) else []
 def single(c): return dict(text=c[0], place=c[1], printed=c[2], page=c[3], who=c[4], date=c[5])
 def series(c): return dict(text=c[0], place=c[1], printed=c[3], page=c[4], who='Claude (AI)', date='2026-12-22', decision=c[5])
-FILES = (('tools/stages/print_checks.tsv', 6, single), ('tools/stages/restored_signs.tsv', 7, series))
+FILES = (('tools/stages/print_checks.tsv', 6, single), ('tools/stages/restored_signs.tsv', 7, series), ('tools/stages/restored_signs_marchant.tsv', 7, series))
 def sec(place):
     """43d4, 43d → 43.4; 43.4 stays"""
     m = re.match(r'(\d+)([a-e])', place); return f"{m.group(1)}.{'abcde'.index(m.group(2)) + 1}" if m else '.'.join(place.split('.')[:2])
@@ -30,7 +31,7 @@ def problems():
         for k in ('printed', 'page', 'who', 'date'):
             if not r[k].strip(): err.append(f"{r['file']}: {t} {r['place']}: {k} is empty")
     sg = lambda r: set(re.findall(r'\[[^\]]+\]|⟨[^⟩]+⟩', r['printed']))
-    a, b = ([r for r in reg if r['file'] == os.path.basename(p)] for p, _, _ in FILES)
+    a, b = [r for r in reg if r['file'] == 'print_checks.tsv'], [r for r in reg if r['file'] != 'print_checks.tsv']
     for r in b:
         for q in a:
             if (r['text'], r['section']) == (q['text'], q['section']) and {core(x) for x in sg(r)} & {core(x) for x in sg(q)}: err.append(f"{r['text']} {r['place']}: the same sign in both files")
@@ -38,7 +39,7 @@ def problems():
     for r in reg: seen.setdefault((r['text'], r['section']), []).append(core(r['printed'].replace(' ', '')))
     n = 0
     for c in rows('tools/text_corrections.tsv'):
-        if len(c) > 7 and 'Burnet prints in his text in [ ]' in c[6]:
+        if len(c) > 7 and re.search(r'(Burnet|Marchant) prints in his text in \[ \]', c[6]):
             n += 1
             for w in set(re.findall(r'\[[^\]]+\]', c[3])) - set(re.findall(r'\[[^\]]+\]', c[2])):
                 if not any(core(w.replace(' ', '')).lower() in x.lower() for x in seen.get((c[0], c[1]), [])): err.append(f'{c[0]} {c[1]}: {w} restored, but no page is recorded for it')

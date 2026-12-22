@@ -167,6 +167,21 @@ is published only after these warnings are cleared.
   from 137c), the site shows " — " before every speech, also where Burnet starts a new paragraph. A speech opening is not
   capitalised on the site.
 
+### 12a. Marchant's critical signs in Xenophon (decided by the owner on 22 December 2026)
+The rules of §12 hold for Marchant's edition too (Anabasis: t. III, Oxford 1904), with these particulars:
+- **[ ]** words Marchant deletes: always shown, in square brackets, each with a full card (`tools/token_fixes.tsv`), sentence member
+  (`tools/role_fixes.tsv`) and, where there is one, its syntax mark (`tools/syntax_marks.tsv`). **⟨ ⟩** words he or an earlier editor adds:
+  shown at the exact place. **† †** corrupt words stand in the reading text as before. A gap he marks (* * *) is not a word: it is recorded only.
+- A bracket may take in **whole sections** (An. 2.1.1, 2.2.6, 3.1.1, 4.1.1–4, 5.1.1, 5.5.4, 7.1.1: the summaries at the head of the books and
+  the sums of the march). The site has these sections, with the numbers of the print.
+- A bracket that runs over several sections (4.1.1–4, 7.8.25–26) is one pair in the print; on the site **each section has its own pair**,
+  because each is shown and linked by itself.
+- A sign inside a word: [ἀνα]λεγόμενον (2.1.17). The card is that of the word the editor reads (λεγόμενον); a textual note gives the other.
+- Punctuation stands inside or outside the bracket as printed, also where the print is odd (1.7.15 γέφυραι, δ’ ἔπεισιν).
+- **Translations.** Words deleted inside a section are not translated (§12). A section that is bracketed as a whole would be empty: its
+  experimental translation renders it and stands in [ ] as a whole. Historical translations keep the translator's own words and brackets.
+- Register of the pages: `tools/stages/restored_signs_marchant.tsv` (78 signs, all seen on the page; not repeated without a reason).
+
 ## 13. The Greek text of a new Plato dialogue
 - The base is the text of the Modern Translation Project (DEVELOPMENT.md, "Adding a text", 5), put under the tokens by
   `tools/mtp_base.py`; GLAUx gives the tokens and the first version of the cards, not the text. Burnet's printed page decides.
