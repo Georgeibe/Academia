@@ -171,7 +171,9 @@ is published only after these warnings are cleared.
 The rules of §12 hold for Marchant's edition too (Anabasis: t. III, Oxford 1904), with these particulars:
 - **[ ]** words Marchant deletes: always shown, in square brackets, each with a full card (`tools/token_fixes.tsv`), sentence member
   (`tools/role_fixes.tsv`) and, where there is one, its syntax mark (`tools/syntax_marks.tsv`). **⟨ ⟩** words he or an earlier editor adds:
-  shown at the exact place. **† †** corrupt words stand in the reading text as before. A gap he marks (* * *) is not a word: it is recorded only.
+  shown at the exact place. **† †** corrupt words stand in the reading text as before. A **gap** he marks (dots or * * *) is not a word. It is shown
+  as **[…]** with a card that says so and a note (`tools/text_notes.tsv`) with the form of the sign in the print; nothing is supplied (An. 5.8.1, 6.6.28, 7.8.11;
+  decided by the owner on 22 December 2026, before that recorded only).
 - A bracket may take in **whole sections** (An. 2.1.1, 2.2.6, 3.1.1, 4.1.1–4, 5.1.1, 5.5.4, 7.1.1: the summaries at the head of the books and
   the sums of the march). The site has these sections, with the numbers of the print.
 - A bracket that runs over several sections (4.1.1–4, 7.8.25–26) is one pair in the print; on the site **each section has its own pair**,
@@ -179,7 +181,8 @@ The rules of §12 hold for Marchant's edition too (Anabasis: t. III, Oxford 1904
 - A sign inside a word: [ἀνα]λεγόμενον (2.1.17). The card is that of the word the editor reads (λεγόμενον); a textual note gives the other.
 - Punctuation stands inside or outside the bracket as printed, also where the print is odd (1.7.15 γέφυραι, δ’ ἔπεισιν).
 - **Translations.** Words deleted inside a section are not translated (§12). A section that is bracketed as a whole would be empty: its
-  experimental translation renders it and stands in [ ] as a whole. Historical translations keep the translator's own words and brackets.
+  translation on this site renders it and stands in [ ] as a whole; the Russian and Georgian of these ten sections were added by an AI and are marked so under the
+  section (`tools/tr_added.tsv`), never credited to the translator of the rest. Historical translations keep the translator's own words and brackets.
 - Register of the pages: `tools/stages/restored_signs_marchant.tsv` (81 lines, all seen on the page; not repeated without a reason).
 
 ## 13. The Greek text of a new Plato dialogue

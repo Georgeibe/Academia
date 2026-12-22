@@ -4,7 +4,7 @@ from gen import *
 import gzip
 _att='/tmp/vb/att.json' if os.path.exists('/tmp/vb/att.json') else os.path.join(os.path.dirname(os.path.abspath(__file__)),'att.json.gz')
 A=json.load(gzip.open(_att,'rt',encoding='utf8') if _att.endswith('.gz') else open(_att))
-L=json.load(open('/home/claude/academia/data/lexicon.json'))['h']
+L=json.load(open(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/data/lexicon.json'))['h']
 VS={bare(h[0]) for h in L if h[2]=='verb'}|{bare(k) for k in A}
 G=[]
 for t,moods,voices in [('p','isom','am'),('i','i','am'),('f','io','amp'),('a','isom','amp'),('r','i','am'),('l','i','am')]:
@@ -50,7 +50,7 @@ def choose(v,key,gen,pn=None,gc=('m','n'),tg=False):
     if pn and not s.endswith(OK_END[pn]): return None,None
     return top,'a'
 from wseeds import seeds as wseeds
-WS=json.load(open('/home/claude/academia/data/weisman.json'))
+WS=json.load(open(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/data/weisman.json'))
 OUT={}; st=collections.Counter()
 for h in L:
     if h[2]!='verb': continue

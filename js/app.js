@@ -436,6 +436,8 @@ function vocabHTML(p) {
 }
 
 // copy button next to every section number: copies the Greek of the whole section
+// a section of a translation added later by an AI (tools/tr_added.tsv → D.TA): said under the section, never credited to the translator named in the selector
+const TADD = { en: 'Translation of this section added by an AI; not by the translator of the rest.', ru: 'Перевод этого раздела добавлен искусственным интеллектом и не принадлежит переводчику остального текста.', ka: 'ამ მონაკვეთის თარგმანი დამატებულია ხელოვნური ინტელექტის მიერ და არ ეკუთვნის დანარჩენი ტექსტის მთარგმნელს.' };
 const CPY = { en: ['Copy the Greek text', 'Copied'], ru: ['Копировать греческий текст', 'Скопировано'], ka: ['ბერძნული ტექსტის კოპირება', 'დაკოპირდა'] };
 const CPY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg>';
 function copyText(s) {
@@ -458,7 +460,7 @@ function renderText() {
   $('text').innerHTML = (S.vocab ? vocabHTML(p) : '') + (ttl ? `<div class="sec"><span class="m"></span><h2 class="ptitle">${esc(ttl)}</h2></div>` : '') + p[1].map(([vs, txt, rng], k) => {
     const key = secKey(page, vs);
     const label = STEPH() ? (k === 0 ? page : '') + 'abcde'[vs - 1] : (k === 0 ? `${page}.${vs}` : vs);
-    return `<div class="sec" id="s${key}"><span class="m">${label}<button class="cpy" data-vs="${vs}" title="${esc(CPY[S.lang] ? CPY[S.lang][0] : CPY.en[0])}" aria-label="${esc(CPY[S.lang] ? CPY[S.lang][0] : CPY.en[0])}">${CPY_SVG}</button></span><p class="t">${sectionHTML(txt, rng)}</p>${D.SRC && D.SRC[key] ? `<p class="srcref">${esc(D.SRC[key])}</p>` : ''}${tr && tr[key] ? `<p class="tr">${esc(tr[key].replace(/^¶\s*/, '').replace(/\s*¶\s*/g, ' '))}</p>` : ''}<div class="nts" data-k="${key}"></div></div>`;
+    return `<div class="sec" id="s${key}"><span class="m">${label}<button class="cpy" data-vs="${vs}" title="${esc(CPY[S.lang] ? CPY[S.lang][0] : CPY.en[0])}" aria-label="${esc(CPY[S.lang] ? CPY[S.lang][0] : CPY.en[0])}">${CPY_SVG}</button></span><p class="t">${sectionHTML(txt, rng)}</p>${D.SRC && D.SRC[key] ? `<p class="srcref">${esc(D.SRC[key])}</p>` : ''}${tr && tr[key] ? `<p class="tr">${esc(tr[key].replace(/^¶\s*/, '').replace(/\s*¶\s*/g, ' '))}</p>` : ''}${tr && tr[key] && D.TA && (D.TA[S.tr] || []).includes(key) ? `<p class="tradd">${esc(TADD[S.lang] || TADD.en)}</p>` : ''}<div class="nts" data-k="${key}"></div></div>`;
   }).join('') + `<div class="pager">
       ${i > 0 ? `<a class="btn" href="${href(text, book, D.pages[i - 1][0])}">${esc(t().prev)} ${D.pages[i - 1][0]}</a>` : '<span></span>'}
       ${i < D.pages.length - 1 ? `<a class="btn" href="${href(text, book, D.pages[i + 1][0])}">${D.pages[i + 1][0]} ${esc(t().next)}</a>` : ''}

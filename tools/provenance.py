@@ -90,6 +90,12 @@ ALT = {}
 for l in open(os.path.join(ROOT, 'tools/alt_context.tsv'), encoding='utf8'):
     if l.startswith('#') or not l.strip(): continue
     x = l.rstrip('\n').split('|'); ALT.setdefault(x[0], []).append(x)
+def added(text):
+    """sections of a translation added by an AI: {language: [section, …]} from tools/tr_added.tsv"""
+    T = {}
+    for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tr_added.tsv'), encoding='utf8'):
+        if l.strip() and l[0] != '#' and l.split('|')[0] == text: T.setdefault(l.split('|')[1], []).append(l.split('|')[2])
+    return T
 TNOTE = {}   # textual notes on a word (variant readings): tools/text_notes.tsv text|page.section|form[#n]|en|ru|ka -> d['TN'] {token number: [en, ru, ka]}
 for l in open(os.path.join(ROOT, 'tools/text_notes.tsv'), encoding='utf8'):
     if l.startswith('#') or not l.strip(): continue
@@ -205,6 +211,9 @@ def run(text):
         else: print(text, 'text_notes: not found', x[1], x[2])
     if TN: d['TN'] = TN
     else: d.pop('TN', None)
+    TA = added(text)
+    if TA: d['TA'] = TA
+    else: d.pop('TA', None)
     json.dump(d, open(dataf, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     import collections
     print(text, dict(collections.Counter(S)), dict(collections.Counter(Q)), 'alternatives', len(AC))

@@ -76,6 +76,6 @@ def seeds(lem, entry):
         i += 1
     return out
 if __name__ == '__main__':
-    W = json.load(open('/home/claude/academia/data/weisman.json'))
+    W = json.load(open(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/data/weisman.json'))
     for l in ['λάμπω', 'πέμπω', 'λαμβάνω', 'τρέπω', 'ἄγω', 'κρίνω', 'εὐλαβέομαι', 'λύω', 'παιδεύω']:
         print(l, seeds(l, W.get(l, '')))

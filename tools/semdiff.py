@@ -32,7 +32,7 @@ def view(d):
     v['syntax marks'] = d.get('C'); v['preposition marks'] = d.get('PC'); v['sentence members'] = d.get('R'); v['idioms'] = d.get('I')
     v['source and review status'] = [d.get('S'), d.get('Q')]
     v['other analyses'] = [d.get(k) for k in ('AF', 'AP', 'PG', 'AC')]
-    v['other fields'] = {k: x for k, x in d.items() if k not in ('W', 'L', 'P', 'pages', 'tr', 'C', 'PC', 'R', 'I', 'S', 'Q', 'AF', 'AP', 'PG', 'AC', 'TN')}; v['textual notes'] = d.get('TN')
+    v['other fields'] = {k: x for k, x in d.items() if k not in ('W', 'L', 'P', 'pages', 'tr', 'C', 'PC', 'R', 'I', 'S', 'Q', 'AF', 'AP', 'PG', 'AC', 'TN', 'TA')}; v['textual notes'] = d.get('TN'); v['sections translated by an AI'] = d.get('TA')
     return v
 def count(a, b):
     if isinstance(a, dict) and isinstance(b, dict): return sum(a.get(k) != b.get(k) for k in set(a) | set(b))
@@ -69,6 +69,11 @@ def main():
                 if k.startswith('translation '):       # the words the same, every moved cut logged (tools/tr_moves.py)
                     l = k.split(' ', 1)[1]; had, has = bool((old.get('tr') or {}).get(l)), bool((new.get('tr') or {}).get(l))
                     bad += [(t, k, x) for x in (M_.compare(t, l, old, new)[0] if had and has else ['translation removed'] if had else ['new translation'])]
+                elif k == 'sections translated by an AI':      # declared one by one in tools/tr_added.tsv
+                    want = {}
+                    for x in (l.split('|') for l in open(os.path.join(R, 'tools/tr_added.tsv'), encoding='utf8') if l.strip() and l[0] != '#'):
+                        if x[0] == t: want.setdefault(x[1], []).append(x[2])
+                    if (new.get('TA') or {}) != want: bad.append((t, k))
                 elif k not in DERIVED and k not in KEYED: bad.append((t, k))
             if t not in work and set(r) - {'other analyses'} | {k for k in r if k == 'other analyses' and old.get('AC') != new.get('AC')}:
                 ctx = ctx or K.Ctx(ref); q = K.compare(t, old, new, ctx); bad += [(t, *x[1:]) for x in q['bad']]     # word by word: token_changes.tsv

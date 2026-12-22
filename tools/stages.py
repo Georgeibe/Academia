@@ -95,7 +95,7 @@ def fingerprints(work, loaded=None, tab=None):
                 for i in range(a, b): where[i] = key
         fp['sections'][pre or '-'] = h(' '.join(order))
         for lang, t in (d.get('tr') or {}).items():
-            for k, v in t.items(): fp['tr'][f'{pre}{lang}:{k}'] = h(v if isinstance(v, str) else json.dumps(v, ensure_ascii=False))
+            for k, v in t.items(): fp['tr'][f'{pre}{lang}:{k}'] = h((v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)) + ('\x1fadded by an AI' if k in (d.get('TA') or {}).get(lang, []) else ''))
         for l in L:
             fp['lemmas'][pre + l[0]] = h('|'.join(str(x) for i, x in enumerate(l) if i != 5))
             if not l[5]: continue
