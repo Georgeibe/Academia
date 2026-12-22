@@ -249,7 +249,7 @@ for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
     if not isinstance(d, dict) or 'W' not in d or 'pages' not in d: continue
     W, L, P = d['W'], d['L'], d['P']
     # sentence ends: look at the character after each token in its section text
-    end = [False] * len(W)
+    end = [False] * len(W); cut = set()     # cut = words Burnet deletes, [ ]: a fixed expression is read without them (Phd. 66a εἴπερ τις [καὶ] ἄλλος; Chrm. 175e πάνυ μὲν [οὖν] οὐκ is none)
     for pg in d['pages']:
         for sec in pg[1]:
             txt, rng = sec[1], sec[2]
@@ -259,6 +259,7 @@ for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
                 k = txt.find(W[t][0], pos)
                 if k < 0: continue
                 pos = k + len(W[t][0])
+                if txt.count('[', 0, k) > txt.count(']', 0, k): cut.add(t)
                 tail = txt[pos:pos + 3].lstrip(' ’')
                 if tail[:1] in STOPS: end[t] = True
             if rng[1] - 1 < len(W): end[rng[1] - 1] = True
@@ -268,7 +269,7 @@ for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
     out, s = [], 0
     for i in range(len(W)):
         if end[i] or i == len(W) - 1:
-            sent = toks[s:i + 1]
+            sent = [x for x in toks[s:i + 1] if x['i'] not in cut]
             for chain, key in find(sent):
                 if key == 'hos_acc':
                     c0 = chain[0]

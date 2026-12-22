@@ -219,7 +219,7 @@ try:
     def repo():
         d = tempfile.mkdtemp(prefix='pub_', dir=T); rem, A, B = (os.path.join(d, x) for x in ('remote.git', 'A', 'B')); subprocess.run(['git', 'init', '-q', '--bare', '-b', 'main', rem], env=ENV); subprocess.run(['git', 'clone', '-q', rem, A], env=ENV, capture_output=True)
         w('tools/check.sh', '#!/bin/bash\n[ -x tools/hook.sh ] && tools/hook.sh\n! test -f BROKEN\n', A); w('tools/stages.py', 'import sys; sys.exit(0)\n', A); w('index.html', '<script src="js/app.js?v=c1"></script><link href="css/style.css?v=s1">', A); w('js/app.js', '', A)
-        w('data/t.json', PT('λόγος'), A); [shutil.copy(os.path.join(here, x), os.path.join(A, 'tools', x)) for x in ('publish.sh', 'semdiff.py')]; [os.chmod(os.path.join(A, 'tools', f), 0o755) for f in ('check.sh', 'publish.sh')]
+        w('data/t.json', PT('λόγος'), A); w('.gitignore', '__pycache__/\n', A); [shutil.copy(os.path.join(here, x), os.path.join(A, 'tools', x)) for x in ('publish.sh', 'semdiff.py', 'key_check.py', 'token_select.py')]; [os.chmod(os.path.join(A, 'tools', f), 0o755) for f in ('check.sh', 'publish.sh')]
         git('checkout', '-q', '-B', 'main', d=A); git('add', '-A', d=A); git('commit', '-qm', 'init', d=A); git('push', '-q', '-u', 'origin', 'main', d=A); subprocess.run(['git', 'clone', '-q', rem, B], env=ENV, capture_output=True); return rem, A, B
     def pub(A): w('note.txt', 'x', A); p = subprocess.run(['bash', 'tools/publish.sh', 'my change'], cwd=A, env=ENV, capture_output=True, text=True); return p.returncode, p.stdout + p.stderr
     tip = lambda rem: git('log', '-1', '--format=%s', 'main', d=rem)
@@ -232,5 +232,14 @@ try:
     rc, out = pub(A); ok('R8 the remote moved while the checks ran → synchronised, checked again, then pushed', rc == 0 and 'checking again' in out and tip(rem) == 'my change' and 'pushed meanwhile' in git('log', '--format=%s', 'main', d=rem), out)
     rem, A, B = repo(); w('data/t.json', PT('νόμος'), A); rc, out = pub(A); ok('R9 a published text changed and nobody declared it → nothing pushed', rc == 1 and tip(rem) == 'init' and 'nobody declared' in out and 'UNDECLARED t word forms' in out, out)
     rem, A, B = repo(); w('data/t.json', PT('νόμος'), A); w('tools/stages/changes.tsv', 't|word forms|a test|2026-12-22\nt|section text and borders|a test|2026-12-22\n', A); rc, out = pub(A); ok('R9 the same change, declared → pushed', rc == 0 and tip(rem) == 'my change', out)
+    PT2 = lambda ws, c: json.dumps({'W': [[x, 0, 0, '', ''] for x in ws], 'L': [['λόγος', 'λόγος, ου, ὁ', 'noun', 'word', 'слово', 1, '']], 'P': [['noun: nominative singular masculine', '', '']], 'R': c, 'pages': [[1, [[1, ' '.join(ws), [1, len(ws)]]]]]}, ensure_ascii=False)
+    def ins(R, tf):
+        rem, A, B = repo(); w('data/t.json', PT2(['ὁ', 'λόγος', 'ὁ'], 'tst'), A); w('tools/token_fixes.tsv', 't|1.1|ὁ#2||definite article: nominative singular masculine\n', A); [w('tools/' + x, '', A) for x in ('role_fixes.tsv', 'alt_context.tsv', 'hortative.tsv', 'text_notes.tsv')]
+        w('tools/stages/changes.tsv', ''.join(f't|{k}|a test|2026-12-22\n' for k in ('word forms', 'section text and borders', 'sentence members', 'analysis', 'meanings', 'lemma, part of speech, heading')), A); git('add', '-A', d=A); git('commit', '-qm', 'init', d=A); git('push', '-q', d=A)
+        w('data/t.json', PT2(['ὁ', '[ὁ]', 'λόγος', 'ὁ'], R).replace('"[ὁ]"', '"ὁ"'), A); w('tools/token_fixes.tsv', tf, A); rc, out = pub(A); return rc, out, tip(rem)
+    keep = 't|1.1|ὁ#3||definite article: nominative singular masculine\n'
+    rc, out, tp = ins('t-st', keep); ok('R10 a word inserted, everything else moved along → pushed', rc == 0 and tp == 'my change', out)
+    rc, out, tp = ins('tst-', keep); ok('R10 a mark left on the wrong word → nothing pushed', rc == 1 and tp == 'init' and 'DIFFERENT t sentence member' in out, out)
+    rc, out, tp = ins('t-st', keep.replace('#3', '#2')); ok('R10 a decision by number now means the inserted word → nothing pushed', rc == 1 and tp == 'init' and 'DIFFERENT t token_fixes.tsv' in out, out)
 finally: shutil.rmtree(T, ignore_errors=True)
 print(f'stage gate: {"FAIL" if fails else "ok"} ({N[0]} cases)'); [print('  FAIL', f) for f in fails]; sys.exit(1 if fails else 0)

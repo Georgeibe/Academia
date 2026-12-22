@@ -405,10 +405,12 @@ function bmToggle() {
 
 function sectionHTML(txt, rng) {
   let out = '', cur = 0;
+  const inner = /[\u0370-\u03FF\u1F00-\u1FFF][⟨\[][\u0370-\u03FF\u1F00-\u1FFF]/.test(txt);   // letters added inside a word: Ἀγάθων⟨ος⟩ is one word with one card
   for (let id = rng[0]; id <= rng[1]; id++) {
     const w = D.W[id - 1], f = w[0];
     if (!/[\u0370-\u03FF\u1F00-\u1FFF]/.test(f)) continue;   // stray punctuation token: plain text, no card
-    const i = txt.indexOf(f, cur);
+    let i = txt.indexOf(f, cur), shown = f;
+    if (inner) { const m = new RegExp([...f].join('[\\[\\]⟨⟩]*'), 'g'); m.lastIndex = cur; const h = m.exec(txt); if (h) { i = h.index; shown = h[0]; } }
     if (i < 0) continue;
     out += esc(txt.slice(cur, i));
     let cls = 'w';
@@ -417,8 +419,8 @@ function sectionHTML(txt, rng) {
       cls += ` vb T${tn}${S.on[tn] ? '' : ' off'}${w[4] === 'P' ? ' ptc' : w[4] === 'N' ? ' inf' : ''}`;
     }
     if (sameLem !== null && w[1] === sameLem) cls += ' same';
-    out += `<span class="${cls}" tabindex="0" data-i="${id}">${esc(f)}</span>`;
-    cur = i + f.length;
+    out += `<span class="${cls}" tabindex="0" data-i="${id}">${esc(shown)}</span>`;
+    cur = i + shown.length;
   }
   return out + esc(txt.slice(cur));
 }

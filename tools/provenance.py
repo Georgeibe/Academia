@@ -18,6 +18,7 @@ usage: provenance.py [text …]   (needs /tmp/gt/glaux/xml; rerun after apply_gl
 import sys, os, re, json, unicodedata as U
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from token_select import token_hits, equivalent, last_fixes
+from insert_tokens import restored
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GX = '/tmp/gt/glaux/xml/'
 src = open(os.path.join(ROOT, 'tools/roles.py'), encoding='utf8').read()
@@ -28,7 +29,8 @@ GORMAN = '/tmp/gt/Greek-Dependency-Trees/xml versions/'
 GORMAN_FILES = {'anabasis-1': ['Xen_Anab_book_1.1-5.xml', 'Xen_Anab_book_1.6-9.xml'], 'anabasis-3': ['Xen_Anab_book_3.xml']}
 def nfc(s): return U.normalize('NFC', s)
 G2W = {'ηι': 'η', 'ωι': 'ω'}      # as in tools/constructions.py: GLAUx keeps the iota adscript of capitals
-def plain(s): return ''.join(c for c in U.normalize('NFD', s.lower()) if not U.combining(c)).replace('ς', 'σ')
+ADSCR = {'ωι': 'ω', 'ηι': 'η'}   # ὧι, ἧι = ᾧ, ᾗ
+def plain(s): b = ''.join(c for c in U.normalize('NFD', s.lower()) if not U.combining(c)).replace('ς', 'σ'); return ADSCR.get(b, b)
 def lemkey(l): return plain(re.sub(r'[¹²³⁴0-9]', '', l.split(' (')[0])).strip()
 AG = dict(num={'s': 'sg', 'p': 'pl', 'd': 'du'}, tns={'p': 'pres', 'i': 'impf', 'r': 'perf', 'l': 'plpf', 't': 'fperf', 'f': 'fut', 'a': 'aor'},
           mood={'i': 'ind', 's': 'subj', 'o': 'opt', 'n': 'inf', 'm': 'imp', 'p': 'part'}, gen={'m': 'm', 'f': 'f', 'n': 'n'},
@@ -157,19 +159,19 @@ def run(text):
         if book and a.get('div_book') != book: continue
         a['man'] = man[sid]; a['form'] = nfc(a['form']); a['lemma'] = nfc(a.get('lemma', '')); toks.append(a)
     words = [t for t in toks if (t.get('postag') or 'u')[0] != 'u' and t['form'] not in ('', '·', ',', '.', ';')]
-    d = json.load(open(dataf, encoding='utf8')); W = d['W']; BW = [plain(w[0]) for w in W]
+    d = json.load(open(dataf, encoding='utf8')); W = d['W']; put = restored(text, d); NO = [i for i in range(len(W)) if i not in put]; BW = [plain(W[i][0]) for i in NO]   # restored words are not in GLAUx
     S = ['-'] * len(W); Q = ['a'] * len(W); wi = 0
     for k, t in enumerate(words):
         f = plain(t['form'].lstrip(';·')); f = G2W.get(f, f); cand = None
-        for j in range(wi, min(wi + 6, len(W))):
+        for j in range(wi, min(wi + 6, len(BW))):
             if BW[j] == f: cand = j; break
         if cand is None:   # as in tools/constructions.py: a longer look-ahead, confirmed by the next two words
             nx = [plain(x['form'].lstrip(';·')) for x in words[k + 1:k + 3]]
-            for j in range(wi, min(wi + 400, len(W) - 2)):
+            for j in range(wi, min(wi + 400, len(BW) - 2)):
                 if BW[j] == f and BW[j + 1:j + 1 + len(nx)] == nx: cand = j; break
         for j in ([cand] if cand is not None else []):
             if True:
-                wi = j + 1
+                wi = j + 1; j = NO[j]
                 s = TREEBANK.get(xf, 'x') if t['man'] else 'x'
                 if differs(d['L'][W[j][1]][0], d['P'][W[j][2]][0] if W[j][2] is not None else '', t['lemma'], t.get('postag', '')):
                     s = s.upper()
