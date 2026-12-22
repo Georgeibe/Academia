@@ -40,7 +40,8 @@ Counter-example. Memorabilia II 2.1: site, GLAUx and Perseus ἀχαρίστου
 Reported places are cut out of the page by the stage's program (`sheet`, `show`). When a page carries many places, read it whole once, with the list beside it: that also
 shows stops, daggers and spaces. Every reading that decides something gets its line in the register: scan, leaf, edition as printed on the title page.
 
-No program finds a wrong stop that Perseus shares: stops are compared with Perseus only. They are checked where a page is read, nowhere else.
+Stops: `punct` compares them with the scans and with Perseus. The OCR reads a stop wrongly far more often than a word, so a reported stop is a place to look at, never
+a correction.
 
 ## What the report must say
 
