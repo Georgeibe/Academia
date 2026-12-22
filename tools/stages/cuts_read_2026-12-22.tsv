@@ -1,6 +1,10 @@
 # Decision for every single section cut of the translations of Plato that was read against the Greek on 2026-12-22 (both branches). Do not read
 # these again unless the Greek, the translation or the cut changed. moved = moved to the place found; stays = read, no better place.
 # Cuts that stand at the beginning of a speech and were confirmed by program only (speaker_align.py) are not listed. Who read: checks.tsv, completed.tsv.
+# Compared with the data on the integration branch (Dec 22, 2026): every decision agrees with the present cut. "stays" = the cut was right when it was read;
+# Crito en 43c, 44a, 48b had been moved a little earlier from the list of cuts in a wrong speech (tr_section_moves.tsv), so the reading found them right.
+# Not in this list although read and moved by the main AI on the branch before: Statesman en 263b, ru 263c (tr_section_moves.tsv).
+# All these lines are taken over into evidence/WORK/A05.read.tsv (scope cut: the place of the cut, not the sense).
 # text|language|section|decision
 alcibiades|en|107b|moved
 alcibiades|en|109b|moved

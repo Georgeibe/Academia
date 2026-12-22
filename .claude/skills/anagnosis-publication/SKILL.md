@@ -13,7 +13,8 @@ Two controls, both programs, neither of them a promise:
 - `tools/stages.py` — the stage journal of each text and the gate. `tools/publish.sh` synchronises with the remote
   first, then runs both on exactly the commit it pushes, and pushes nothing if either fails.
 
-A status is never typed in. A stage is PASS only when the programs it names **were run by `stages.py`** over the whole
+A status is never typed in. PARTIAL (A05 of the works published before the rule on reading): all proved but the reading for the sense, with the number of sections left; it is not a PASS.
+ A stage is PASS only when the programs it names **were run by `stages.py`** over the whole
 text as it is now (receipt: program and hash, command, source hashes, exit code, report hash, checked/expected),
 every difference they reported has one decision made for the present state of the passage, and nothing the stage
 depends on has changed since (data, program, the stage's rules, the pinned external source).
@@ -25,8 +26,19 @@ No source, no program, no report → BLOCKED. Say so; do not work around it.
 python3 tools/stages.py status [WORK]     # what is PASS, what is stale, what comes next
 python3 tools/sources.py status WORK      # new session: which sources of the stages are here, how to get the others
 ```
-Then read `tools/stages/completed.tsv`: finished audits and series of checks with their evidence. Do not repeat them; add a line when a
-series is finished (what, scope, result, evidence, what it does not cover).
+
+## No repeated work (permanent rule of the owner, Dec 22, 2026)
+
+Look before each task, agents too (put this list into their brief):
+1. tools: `ls tools`, `registry.json`, DEVELOPMENT.md. An existing program is extended; no second one for the same purpose;
+2. what is done: `completed.tsv`, `checks.tsv`, `stages.py status`, `print_register.py`, `tr_read.py coverage`, `text_corrections.tsv`, `token_changes.tsv`, `error_classes.tsv`;
+3. who is at it: `git fetch`, `git branch -r`, `git log origin/main..origin/BRANCH`; what other agents were given;
+4. versions: data (fingerprints), programs, sources (`sources.py status WORK`).
+
+A passage already read is read again only if (a) its text or the context that matters changed, (b) the algorithm changed and that affects its result,
+(c) the evidence is not sufficient, (d) a contradiction was found, or (e) an independent second reading was ordered. Otherwise the earlier decision stands: `exec`
+takes it over; proof kept in another journal is taken over by `tr_read.py import`, which compares the text. A new format of a journal annuls nothing.
+The automatic tests always run. When a series is finished, add its line to `completed.tsv` (what, scope, result, evidence, what it does not cover).
 
 Do not rely on the chat history: the journal (`tools/stages/journal/WORK.json`) and the evidence
 (`tools/stages/evidence/WORK/`) are the memory. Work on the stage it names; read only the reference of that stage.

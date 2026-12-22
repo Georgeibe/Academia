@@ -51,6 +51,7 @@ def data_files(work):
     return [one] if os.path.exists(one) else sorted(glob.glob(os.path.join(ROOT, 'data', work + '-[0-9]*.json')), key=lambda p: int(re.search(r'-(\d+)\.json$', p).group(1)))
 def jpath(work): return os.path.join(SD, 'journal', work + '.json')
 def journal(work): return json.load(open(jpath(work), encoding='utf8')) if os.path.exists(jpath(work)) else {'work': work, 'stages': {}}
+GOOD = ('PASS', 'PARTIAL')          # PARTIAL = proved except the reading for the sense, in a work that was on the site before that rule; it is never shown or counted as PASS
 def save(work, j):
     os.makedirs(os.path.dirname(jpath(work)), exist_ok=True)
     open(jpath(work), 'w', encoding='utf8').write(json.dumps(j, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
@@ -219,6 +220,9 @@ def chk_tr_read(work):
     """every section of every translation read beside the Greek in its present state (tools/tr_read.py, the owner's rule of Dec 22, 2026)"""
     import tr_read
     return tr_read.check(work)
+def sense_debt(work):
+    import tr_read
+    return tr_read.debt(work)
 FULL_ONLY = {'tr_read'}        # belongs to the full check of a work; in a published text not yet checked in full only the changed passages are reviewed
 def chk_cuts_read(work):
     """programs see a wrong cut inside a speech about every second time, so for a managed text every cut of the historical translations
@@ -461,7 +465,9 @@ def evaluate(work, sid, st, fp=None, legacy=False, strict=False):
     elif res.get('not_run'): res.update(status='IN_PROGRESS', why=f'not run yet for {", ".join(res["not_run"])}; of the rest {len(todo)} of {len(items)} items not decided' + (f'; next: {", ".join(todo[:3])}' if todo else ''))
     elif todo: res.update(status='IN_PROGRESS', why=f'{len(todo)} of {len(items)} items not decided' + (f' ({old} earlier decisions no longer apply: the passage changed)' if old else '') + f'; next: {", ".join(todo[:3])}')
     elif c['unresolved']: res.update(status='FAIL', why=f'{c["unresolved"]} unresolved')
-    else: res['status'] = 'PASS'
+    else:
+        res['status'] = 'PASS'; owed = sense_debt(work) if rc['mode'] == 'full' and 'tr_read' in st.get('builtin', []) else ''
+        if owed: res.update(status='PARTIAL', why=owed)          # a work published before the rule: everything else is proved, the reading for the sense is not complete
     assert c['found'] == c['fixed'] + c['accepted'] + c['unresolved'] + len(todo)
     return res
 def token(work, sid, st, fp=None):
@@ -474,14 +480,14 @@ def verify(work, sid, reg, j, fp=None, legacy=False):
     st = stage(reg, work, sid); e = j['stages'].get(sid); fp = fp or fingerprints(work)
     if not e:
         if st['kind'] == 'reviewed' and os.path.exists(evp(work, sid, 'receipt.json')):      # programs ran, nothing recorded yet: say how far the review is
-            r = evaluate(work, sid, st, fp, legacy); return ('IN_PROGRESS' if r['status'] == 'PASS' else r['status']), (r.get('why') or 'every item decided: record the stage')
+            r = evaluate(work, sid, st, fp, legacy); return ('IN_PROGRESS' if r['status'] in GOOD else r['status']), (r.get('why') or 'every item decided: record the stage')
         return 'PENDING', 'not done'
     if e.get('status') == 'NOT_APPLICABLE':
         prof = works()[work]['profile']
         return ('NOT_APPLICABLE', e.get('reason', '')) if sid in reg['profiles'][prof].get('na_allowed', []) and e.get('reason', '').strip() else ('FAIL', 'not applicable is not allowed for this stage and profile, or has no reason')
     if st['kind'] == 'reviewed':
         r = evaluate(work, sid, st, fp, legacy)
-        if r['status'] != 'PASS': return r['status'], r['why']
+        if r['status'] not in GOOD: return r['status'], r['why']
         if any(r[k] != e.get(k) for k in ('items_sha', 'decisions_sha', 'receipt_sha')): return 'STALE', 'evidence changed after the stage was recorded: record it again'
         if not e.get('reports_confirmed'): return 'FAIL', 'the reports of the programs were not confirmed when the stage was recorded'
         if e.get('type') == 'human' and not signed(work, sid, st, fp): return 'FAIL', 'recorded as checked by a person, but there is no sign-off line for this version of the data and decisions'
@@ -493,7 +499,7 @@ def verify(work, sid, reg, j, fp=None, legacy=False):
     if any(ch.values()) or set(e.get('snapshot', {})) != set(st['depends']): return 'STALE', 'data changed after the check: ' + ', '.join(f'{c} ×{len(v)}' for c, v in ch.items() if v)
     s = stale_tools(e, st, work)            # also for a changed legacy text: its review was made with these programs and rules
     if s: return 'STALE', s
-    return 'PASS', ''
+    return ('PARTIAL', r['why']) if st['kind'] == 'reviewed' and r['status'] == 'PARTIAL' else ('PASS', '')
 def stamp(work, st, extra):
     fp = fingerprints(work)
     return dict(extra, date=datetime.date.today().isoformat(), commit=head(), data={os.path.basename(f): fsha(f) for f in data_files(work)}, algo=algo(st), rules=rules(st, work), snapshot={c: fp[c] for c in st['depends']})
@@ -503,7 +509,7 @@ def cmd_status(a):
     reg, wk = registry(), works()
     for work in ([a.work] if a.work else [w for w, v in wk.items() if v['state'] == 'managed']):
         if work not in wk: print(f'{work}: not in tools/stages/works.tsv'); continue
-        leg = wk[work]['state'] == 'legacy'; j = journal(work); fp = fingerprints(work) if data_files(work) else None; nxt = None
+        leg = wk[work]['state'] == 'legacy'; j = journal(work); fp = fingerprints(work) if data_files(work) else None; nxt = None; part = []
         print(f'{work}  [{wk[work]["profile"]}, {wk[work]["state"]}]' + ('' if fp else '  (no data file yet)'))
         need = None
         if leg and fp:
@@ -514,13 +520,14 @@ def cmd_status(a):
             if sid in reg['profiles'][wk[work]['profile']].get('na', {}): print(f'  {sid} NOT_APPLICABLE  {st["title"]}: {reg["profiles"][wk[work]["profile"]]["na"][sid]}'); continue
             s, why = verify(work, sid, reg, j, fp, leg) if fp else ('PENDING', 'no data')
             req = need is None or bool(need & set(st['depends'])); e = j['stages'].get(sid, {})
-            tail = f'  [{e.get("type")}, {e.get("mode", "full")}, {e.get("date")}' + (f', {json.dumps(e["counts"])}' if 'counts' in e else '') + (f', checked {json.dumps(e["checked"])}' if e.get('checked') else '') + ']' if s == 'PASS' else ''
+            tail = f'  [{e.get("type")}, {e.get("mode", "full")}, {e.get("date")}' + (f', {json.dumps(e["counts"])}' if 'counts' in e else '') + (f', checked {json.dumps(e["checked"])}' if e.get('checked') else '') + ']' if s in GOOD else ''
             print(f'  {sid} {s:<14} {st["title"]}' + ('' if req else '  (not required: nothing it covers changed)') + (f' — {why}' if why and (req or s != "PENDING") else '') + tail)
+            if s == 'PARTIAL': part.append(sid)
             if st['kind'] == 'reviewed' and len(data_files(work)) > 1 and os.path.exists(evp(work, sid, 'receipt.json')):
                 bk = evaluate(work, sid, st, fp, leg).get('books')
                 if bk: print('       books: ' + ', '.join(f'{b}: {v if v == "not run" else f"{v[0]} items, {v[1]} open"}' for b, v in bk.items()))
-            if req and s not in ('PASS', 'NOT_APPLICABLE') and not nxt: nxt = sid
-        print(f'  → next: {nxt} ({reg["stages"][nxt]["kind"]}; reference: {reg["stages"][nxt].get("ref", "")})' if nxt else '  → nothing to do: every required stage is PASS and current')
+            if req and s not in (*GOOD, 'NOT_APPLICABLE') and not nxt: nxt = sid
+        print(f'  → next: {nxt} ({reg["stages"][nxt]["kind"]}; reference: {reg["stages"][nxt].get("ref", "")})' if nxt else '  → nothing to do: every required stage is PASS and current' if not part else f'  → every required stage is current; NOT COMPLETE (published before the rule, to be finished step by step): {", ".join(part)}')
     return 0
 def cmd_run(a):
     reg = registry(); st = stage(reg, a.work, a.stage)
@@ -575,7 +582,7 @@ def reusable(p, X, work, sid, st, reg, multi):
         if old['program_sha'] != fsha(os.path.join(ROOT, p['program'])) or al.get(f'stages.py:{p["parser"]}') != h(inspect.getsource(PARSERS[p['parser']])) or al.get('stage definition') != algo(st)['stage definition']: return None
         if any(src_or_pin(n, X.name) != old['sources'].get(n, {}).get('sha') for n in p.get('sources', [])) or rc.get('data', {}).get(f) != fsha(os.path.join(ROOT, 'data', f)): return None
         if ru.get('sources') or (ru.get('inputs') and git('diff', '--quiet', rc.get('commit') or 'none', '--', *ru['inputs']).returncode): return None
-    if rc['mode'] == 'full' and e.get('status') == 'PASS' and e.get('reports_confirmed') and e.get('receipt_sha') == fsha(rp) and e.get('items_sha') == rc['items_sha']: return old, 'confirmed'
+    if rc['mode'] == 'full' and e.get('status') in GOOD and e.get('reports_confirmed') and e.get('receipt_sha') == fsha(rp) and e.get('items_sha') == rc['items_sha']: return old, 'confirmed'
     return None
 def cmd_exec(a):
     reg = registry(); st = stage(reg, a.work, a.stage); wk = works()[a.work]
@@ -584,7 +591,7 @@ def cmd_exec(a):
     out = os.path.join(OUT, h(ROOT), a.work, a.stage); os.makedirs(out, exist_ok=True); os.makedirs(os.path.dirname(evp(a.work, a.stage, 'items')), exist_ok=True)
     fp = fingerprints(a.work); items = []; prods = []; rp = evp(a.work, a.stage, 'receipt.json'); run_id = os.urandom(6).hex()
     def block(why):
-        if a.stage in journal(a.work)['stages'] and verify(a.work, a.stage, reg, journal(a.work), fp, wk['state'] == 'legacy')[0] == 'PASS':      # nothing it covers changed: the evidence of the recorded run stays
+        if a.stage in journal(a.work)['stages'] and verify(a.work, a.stage, reg, journal(a.work), fp, wk['state'] == 'legacy')[0] in GOOD:      # nothing it covers changed: the evidence of the recorded run stays
             print(f'{a.work} {a.stage}: BLOCKED, not run again — {why}. The recorded PASS stands: nothing it covers has changed.'); return 1
         json.dump({'blocked': why, 'date': datetime.date.today().isoformat()}, open(rp, 'w'), indent=1); print(f'{a.work} {a.stage}: BLOCKED — {why}'); return 1
     if not st.get('producers'): return block('the stage names no program')
@@ -638,8 +645,8 @@ def cmd_exec(a):
         prods.append(agg)
     json.dump({'run_id': run_id, 'started': datetime.datetime.now().isoformat(timespec='seconds')}, open(os.path.join(out, 'RUN.json'), 'w'))
     if mode == 'delta':
-        e = journal(a.work)['stages'].get(a.stage); since = 'the last check' if e and e.get('status') == 'PASS' else 'the baseline'
-        base = e['snapshot'] if e and e.get('status') == 'PASS' else baseline(a.work, reg)
+        e = journal(a.work)['stages'].get(a.stage); since = 'the last check' if e and e.get('status') in GOOD else 'the baseline'
+        base = e['snapshot'] if e and e.get('status') in GOOD else baseline(a.work, reg)
         if base is None: return block('no baseline: the text was not in the repository at the cutoff commit')
         ck = changed_keys(base, fp, st['depends']); keep = {d_[0] for d_ in rows(evp(a.work, a.stage, 'decisions'), '\t')}
         new = [i for i in items if i[1] in ck or (i[1] == 'text' and ck)]                                    # what the programs report in the changed passages
@@ -656,7 +663,7 @@ def cmd_exec(a):
                'snapshot': {c: fp[c] for c in st['depends']}}, open(rp, 'w', encoding='utf8'), ensure_ascii=False, indent=1, sort_keys=True)
     r = evaluate(a.work, a.stage, st, fp, wk['state'] == 'legacy', strict=True)
     print(f'{a.work} {a.stage} [{mode}]: ' + '; '.join(f'{p["name"]} exit {p["exit"]}, checked {p["checked"]}/{p["expected"]}, found {p["found"]}' + (f' ({r_} of {len(p["reports"])} taken over from an earlier run)' if (r_ := sum('reused' in x for x in p['parts'].values())) else '') for p in prods) + f' → {len(items)} items → {r["status"]}' + (f' — {r["why"]}' if r.get('why') else ''))
-    return 0 if r['status'] in ('PASS', 'IN_PROGRESS') else 1
+    return 0 if r['status'] in (*GOOD, 'IN_PROGRESS') else 1
 def cmd_decide(a):
     items = read_items(a.work, a.stage); dp = evp(a.work, a.stage, 'decisions'); cur = rows(dp, '\t')
     if getattr(a, 'file', None):          # many decisions, each with its own reason: ID, verdict, reference, note per line; all or nothing, same rules as one by one
@@ -694,7 +701,7 @@ def cmd_record(a):
     rc = json.load(open(evp(a.work, a.stage, 'receipt.json'), encoding='utf8'))
     j['stages'][a.stage] = stamp(a.work, st, {'status': r['status'], 'type': a.type, 'mode': r['mode'], 'counts': r['counts'], 'undecided': r['undecided'], 'checked': r['checked'], 'producers': rc.get('producers', []),
         'items_sha': r['items_sha'], 'decisions_sha': r['decisions_sha'], 'receipt_sha': r['receipt_sha'], 'why': r.get('why', ''), 'reports_confirmed': datetime.datetime.now().isoformat(timespec='seconds'), 'evidence': os.path.relpath(evp(a.work, a.stage, 'decisions'), ROOT)}); save(a.work, j)
-    print(f'{a.work} {a.stage}: {r["status"]}  {json.dumps(r["counts"])}' + (f' — {r["why"]}' if r.get('why') else '')); return 0 if r['status'] == 'PASS' else 1
+    print(f'{a.work} {a.stage}: {r["status"]}  {json.dumps(r["counts"])}' + (f' — {r["why"]}' if r.get('why') else '')); return 0 if r['status'] in GOOD else 1
 def cmd_token(a): print(f'{a.work}|{a.stage}|NAME|DATE|SCOPE|{token(a.work, a.stage, stage(registry(), a.work, a.stage))}'); return 0
 def cmd_pin(a):
     name, work = a.work, a.stage or '*'                                       # argparse: pin SOURCE [WORK]
@@ -707,7 +714,7 @@ def cmd_na(a):
     if a.stage not in reg['profiles'][prof].get('na_allowed', []) or not a.reason.strip(): sys.exit(f'refused: {a.stage} cannot be "not applicable" for profile {prof} (or no reason given)')
     j = journal(a.work); j['stages'][a.stage] = {'status': 'NOT_APPLICABLE', 'reason': a.reason, 'date': datetime.date.today().isoformat(), 'type': 'ai'}; save(a.work, j); return 0
 def cmd_gate(a):
-    reg, wk = registry(), works(); block = []; nm = nl = 0
+    reg, wk = registry(), works(); block = []; part = []; nm = nl = 0
     for t in site_texts():
         if not data_files(t): continue                       # announced, not on the site yet
         if t not in wk: block.append(f'{t}: on the site but not registered in tools/stages/works.tsv'); continue
@@ -722,11 +729,13 @@ def cmd_gate(a):
         for sid in required(reg, wk[t]['profile']):
             if leg and not need & set(stage(reg, t, sid)['depends']): continue
             s, why = verify(t, sid, reg, j, fp, leg)
-            if s not in ('PASS', 'NOT_APPLICABLE'): block.append(f'{t} {sid} ({reg["stages"][sid]["title"]}): {s} — {why}' + (' [legacy text changed since the baseline]' if leg else ''))
+            if s == 'PARTIAL': part.append(f'{t} {sid}: {why}')
+            elif s not in ('PASS', 'NOT_APPLICABLE'): block.append(f'{t} {sid} ({reg["stages"][sid]["title"]}): {s} — {why}' + (' [legacy text changed since the baseline]' if leg else ''))
     chk = open(os.path.join(ROOT, 'tools', 'check.sh'), encoding='utf8').read() if os.path.exists(os.path.join(ROOT, 'tools', 'check.sh')) else ''
     block += [f'tools/check.sh no longer runs {c}' for c in reg.get('required_checks', []) if c not in chk]
     if block: print('PUBLICATION BLOCKED by the stage gate:'); print('\n'.join('  ' + b for b in block)); return 1
-    print(f'stage gate: ok ({nm} managed text{"s" if nm != 1 else ""} fully checked; {nl} changed legacy text{"s" if nl != 1 else ""} with every change reviewed; unchanged legacy texts carry no stage credit)'); return 0
+    if part: print('not complete, published before the rule and allowed to be finished step by step (registry.json, sense_reading):\n' + '\n'.join('  ' + x for x in part))
+    print(f'stage gate: ok ({nm - len({x.split()[0] for x in part if wk[x.split()[0]]["state"] == "managed"})} managed text{"s" if nm != 1 else ""} fully checked{f", {len(part)} text{'s' if len(part) != 1 else ''} not complete (above)" if part else ""}; {nl} changed legacy text{"s" if nl != 1 else ""} with every change reviewed; unchanged legacy texts carry no stage credit)'); return 0
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd', required=True)

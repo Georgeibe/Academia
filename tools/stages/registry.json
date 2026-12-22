@@ -1,6 +1,11 @@
 {
  "_about": "Stages of preparing a text (the procedure is in DEVELOPMENT.md; this file says what the gate requires). kind auto: status from the exit codes. kind reviewed: 'producers' are the programs that must run (exec) and whose reports are the item list; every item needs a decision. depends: the parts of the data a stage describes (greek, sections, tr, cards, lemmas, prov). A stage goes stale when its depends change, when a program in producers/tools or its definition here changes, when this text's lines in 'rules' change, or when a pinned external source changes. Nothing else touches it.",
  "legacy_cutoff": "2b639b3",
+ "sense_reading": {
+  "_about": "The owner's rule of Dec 22, 2026: every section of every translation of Plato, Xenophon and other prose is read beside the Greek for its sense (tools/tr_read.py). A work added later needs the whole reading for A05 PASS. The works named here were on the site before: until their reading is complete A05 is PARTIAL (shown with the number of sections left, never counted as PASS) and does not stop a publication. Take a work off this list when its reading is complete; never add one.",
+  "since": "2026-12-22",
+  "published_before": ["apology", "euthyphro", "crito", "phaedo", "alcibiades", "hippiasmajor", "laches", "charmides", "ion", "protagoras", "meno", "gorgias", "phaedrus", "psymposium", "theaetetus", "sophist", "statesman", "anabasis", "cyropaedia", "memorabilia", "xapology", "symposium", "oeconomicus", "parmenides"]
+ },
  "required_checks": [
   "tools/test_data.py",
   "tools/test_corpus.py",
@@ -132,7 +137,8 @@
    "ref": "references/translations.md",
    "tools": [
     "tools/tr_check.py",
-    "tools/tr_moves.py"
+    "tools/tr_moves.py",
+    "tools/tr_read.py"
    ],
    "producers": [
     {
@@ -165,7 +171,8 @@
     "tools/tr_typos.tsv"
    ],
    "builtin": [
-    "cuts_read"
+    "cuts_read",
+    "tr_read"
    ]
   },
   "A06": {

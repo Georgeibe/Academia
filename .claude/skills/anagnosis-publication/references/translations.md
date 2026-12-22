@@ -1,5 +1,5 @@
 # A05 — translations and speakers
-Five questions, five different answers. Never report one for another ("no differences" of a program is not "read").
+Six questions, six different answers. Never report one for another ("no differences" of a program is not "read").
 
 | question | how | what it proves |
 |---|---|---|
@@ -7,14 +7,15 @@ Five questions, five different answers. Never report one for another ("no differ
 | 2 the translator's words, order, punctuation kept? | `tr_check.py` (fingerprint, rubbish of the import, a passage taken in twice), `tr_moves.py REF` (sha256 before and after; changed words only by `tr_typos.tsv`) | program, all texts. A NEW text: compare it once word by word with the page it came from, damaged places on the page image of the edition |
 | 3 right speaker? | `speaker_check.py` | program; nothing for a narrated text |
 | 4 cut at the right speech? | `speaker_align.py` | program; nothing for a narrated text, nothing about cuts inside a speech |
-| 5 does the section say what the Greek section says? | `tr_align.py --greek` lists suspects; then **every cut is read** | only the reading. The program had seen 40 % of the cuts that reading moved |
+| 5 cut at the right word? | `tr_align.py --greek` lists suspects (with `--dialogue` for Plato); then **every cut is read**; proof: `tr_read.py`, scope `cut`; ledger line, built-in `cuts_read` | only the reading. The program had seen 40 % (`--dialogue`) to 65 % of the cuts that reading moved. **Nothing about the sense** |
+| 6 does the section say what the Greek section says? | every section read beside the Greek: `tr_read.py`, scope `sense` | only the reading; by an AI = `ai`, by a person only over his own line |
 
-**Reading the cuts (question 5; the only way for narrated texts: Apology, Charmides, Parmenides, most of Phaedo, Protagoras, Symposium).**
+**Reading the cuts (question 5, not 6; the only way for narrated texts: Apology, Charmides, Parmenides, most of Phaedo, Protagoras, Symposium).**
 1. `tr_align.py --sheet WORK LANG > sheet.txt` for the historical translations (en, ru). ru2 and ka are written section by section.
 2. Read every item: with which word of the translation does what follows ‖ begin? By the sense, never by counting words. Free word order: the place that leaves the fewest content words on the wrong side; among equals the clause border. Names of speakers go with their speech. One or two function words: KEEP. A cut stands between words, never inside a word joined by a dash.
 3. With agents: one agent per text and language (about 200 items), a few places of known answer mixed in; a second agent then gets every proposed move with the old and the new place in random order, not knowing which is which. Where they differ, and where the word order is crossed, the main AI decides.
 4. `tr_align.py --move decisions.tsv`, then `tr_moves.py REF`, `tr_check.py`, `speaker_align.py`; look at sections much shorter or longer than usual: a neighbouring cut may be wrong too (Phdr. 236c–d).
-5. One line per language in `checks.tsv`: `WORK|section cuts en|agents-full|N|N|date|who`. The gate asks for it (built-in `cuts_read`) for every managed text; for a legacy text it asks for a decision on each changed section.
+5. `tr_read.py record TEXT LANG LINES --by agent --scope cut` for every cut read. One line per language in `checks.tsv`: `WORK|section cuts en|agents-full|N|N|date|who`. The gate asks for it (built-in `cuts_read`) for every managed text; for a legacy text it asks for a decision on each changed section.
 
 Procedure: DEVELOPMENT.md, Plato paragraphs under "Folders" (extract_plato_tr.py, add_tr.py, speaker_check.py, tr_check.py).
 - Historical translations (Fowler, Lamb, Karpov, Solovyov…): the words are never changed. Only the cut between sections moves, always logged in `tools/tr_section_moves.tsv`; approximate cuts made with AI are marked as approximate there.
@@ -28,5 +29,6 @@ Procedure: DEVELOPMENT.md, Plato paragraphs under "Folders" (extract_plato_tr.py
 - `python3 tools/tr_moves.py REF`: the whole translation before and after is the same text (sha256) and every moved cut has its line in `tools/tr_section_moves.tsv`; a changed word needs its line in `tools/tr_typos.tsv`. `semdiff.py --strict` runs it at every publication.
 - **Reading (owner's rule, Dec 22, 2026).** At the first full check of a work every translation is read whole beside the Greek, section by section, for its sense; programs do not replace
   it. `tools/tr_read.py todo TEXT LANG` gives the sections still to read, `record` takes one line per section (ok / error + note), `status WORK` shows what is left. Later only the
-  sections that changed, and their neighbours where a Greek sentence runs over the border, ask to be read again. In force for the profile `prose` (`tr_read` in `registry.json`).
+  sections that changed, and their neighbours where a Greek sentence runs over the border, ask to be read again. In force for Plato, Xenophon and other prose (`tr_read` in `registry.json`). The works on the site before the rule are named in `registry.json`, `sense_reading`: their A05 is PARTIAL until
+  the reading is complete; that does not stop a publication, an error left open does. `tr_read.py coverage`: what is left. Earlier proof: `tr_read.py import`.
   First compare the translation in the data with its source file (`tools/rus*_*.json`, `kat_*.json`, `eng_*.json`): a difference no log explains is an error of the data.
