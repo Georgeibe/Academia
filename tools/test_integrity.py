@@ -55,6 +55,12 @@ for name, q in (('a word lost with the move', two('Soc. What is law?', 'Hipp. Ru
 wr('data/demo.json', two('Soc. What is law? Hipp. A rule.', 'Socrates. Law?')); ok('a changed word without a line → refused', run() == 1); wr('tools/tr_typos.tsv', 'demo\ten\t17b\tSoc. Law?\tSocrates. Law?\ttypo\n'); ok('… with its line in tr_typos.tsv → accepted', run() == 0)
 wr('data/demo.json', two('Socrates. What is law? Hipp. A rule.', 'Socrates. Law?')); ok('… the line covers its own section only', run() == 1)
 x = two('Soc. What is law? Hipp. A rule.', 'Soc. Law?'); x['tr'] = {}; wr('data/demo.json', x); ok('a translation removed → refused', run() == 1)
+# --- words of a section put in their right place (Rouse 81.11): the same words, the text unchanged
+import key_check as K
+order = lambda o, **k: text(W=[text()['W'][i] for i in o], **k); al = lambda x, y: K.align(x, y)
+ok('moved words are found again when the new order is the text', al(order([1, 2, 0]), text()) == ({0: 1, 1: 2, 2: 0}, []), al(order([1, 2, 0]), text()))
+ok('words moved out of the order of the text → lost', al(text(), order([1, 2, 0]))[1] != [])
+ok('words moved while the text changed too → lost', al(order([1, 2, 0], g='τί ἐστιν ὁ νόμος;'), text())[1] != [])
 # --- ledger
 os.environ['ANAGNOSIS_ROOT'] = T; import checks as C
 C.R = T
