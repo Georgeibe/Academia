@@ -23,6 +23,7 @@ No source, no program, no report → BLOCKED. Say so; do not work around it.
 
 ```
 python3 tools/stages.py status [WORK]     # what is PASS, what is stale, what comes next
+python3 tools/sources.py status WORK      # new session: which sources of the stages are here, how to get the others
 ```
 Then read `tools/stages/completed.tsv`: finished audits and series of checks with their evidence. Do not repeat them; add a line when a
 series is finished (what, scope, result, evidence, what it does not cover).
@@ -54,10 +55,10 @@ A change of design or code touches no stage.
 | stage | what | kind | programs that must run |
 |---|---|---|---|
 | A01 | import: site tokens against GLAUx, word by word | reviewed | built-in alignment (source `glaux`) |
-| A02 | textual comparison; every difference read on the printed page | reviewed | `mtp_corpus_compare.py`, `burnet_compare.py` |
+| A02 | textual comparison; every difference read on the printed page | reviewed | `mtp_corpus_compare.py`, `burnet_compare.py`; profile `prose`: `print_compare.py`; judging a difference there: skill `anagnosis-prose-collation` |
 | A03 | Burnet's critical signs | reviewed | `mtp_critical_signs.py` |
 | A04 | sections / Stephanus pagination | automatic | built-in |
-| A05 | translations and speakers | reviewed | `speaker_check.py` (after A02) |
+| A05 | translations and speakers | reviewed | `speaker_check.py` (after A02); profile `prose`: `tr_align.py --greek` and a reading of every section (`tr_read.py`) |
 | A06 | morphology: every difference from Morpheus and Lemming | reviewed | `morph_check.py`, `lemming_six.py` + `lemming_six_flag.py` |
 | A07 | known error classes | automatic | `test_corpus.py`, `test_decisions.py` |
 | A08 | new lemmas: headword, three languages, tables | reviewed | built-in list of lemmas found in no other text |
