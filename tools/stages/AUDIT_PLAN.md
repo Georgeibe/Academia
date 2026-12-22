@@ -30,12 +30,13 @@ new about its review status. One work at a time; nothing is marked in bulk.
 
 ## Anabasis: steps
 
-1. **Unblock A02.** Add the Perseus text of the Anabasis (canonical-greekLit, tlg0032.tlg006, CC BY-SA: used for
+1. **Unblock A02** (done Dec 22, 2026, branch `skills-audit`: `prose_compare.py`, `print_compare.py`, skill `anagnosis-prose-collation`;
+   the comparison with Perseus alone would have proved nothing: the site's text comes from it). The plan was: add the Perseus text of the Anabasis (canonical-greekLit, tlg0032.tlg006, CC BY-SA: used for
    comparison only, never copied) to `sources.json`; make the comparison program work for a text that is not Plato
    (reference by book.chapter.section; no Stephanus pages; no speaker labels). Tests with a made-up text. The print
    is Marchant's OCT (archive.org `xenophontisopera03xeno`): every difference is settled on the page image and logged
    in `print_checks.tsv`. A reading that cannot be seen stays `unresolved`.
-2. **A05.** Decide what replaces the speaker check for a narrative text (section cuts of each translation against
+2. **A05** (proposal in the same branch: `tr_anchor.py` for suspects + a full reading recorded in `checks.tsv`; the owner decides). Decide what replaces the speaker check for a narrative text (section cuts of each translation against
    the Greek sections); the profile `prose` must say so in `registry.json` — not an exception typed in for one text.
 3. **Book I as the pilot**: A01 → A12 for the whole work are run by the programs, but the items are read book by
    book (item ids carry the book). After book I: count how many of the A06 items fall into classes already settled in

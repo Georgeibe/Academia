@@ -163,6 +163,20 @@ try:
     open(os.path.join(T, 'tools/text_corrections.tsv'), 'a').write('demo|18.1|καλός|καλόν\n'); rc, out = run('gate'); ok("R4 this text's lines in the rule file changed → stale", rc == 1 and 'A02' in out and 'rule files' in out, out)
     all_pass(); source('τί ἐστιν νόμος;', 'καλὸν.'); rc, out = run('exec', 'demo', 'A02'); ok('R4 external corpus changed → not run silently: BLOCKED until the new version is accepted', rc == 1 and 'not the pinned version' in out, out)
     all_pass(); source('τί ἐστιν νόμος;', 'καλὸν.'); run('pin', 'print'); rc, out = run('gate'); ok('R4 new corpus version pinned → the stage that used the old one is stale', rc == 1 and 'A02' in out and 'external source' in out and 'A05' not in out, out)
+    # ---------- P: profiles with programs of their own, proved builds, sources given by the environment ----------
+    pin = lambda: json.load(open(os.path.join(T, 'tools/stages/sources.json')))['print'].get('pin')
+    def prose(**k): r = REG(); r['profiles']['prose'] = {'stages': k}; w('tools/stages/registry.json', json.dumps(r))
+    OTH = {'producers': [{'name': 'other', 'program': 'tools/spk.py', 'cmd': 'python3 tools/spk.py {work}', 'parser': 'generic'}]}
+    all_pass(); prose(A02=OTH); rc, out = run('gate'); ok('P1 another profile gets its own program → nothing recorded for this one goes stale', rc == 0, out)
+    setup(); prose(A02=OTH); w('tools/stages/works.tsv', 'demo|prose|managed|\n'); rc, out = run('exec', 'demo', 'A02'); ok('P2 the profile\'s program runs, the common one does not', rc == 0 and 'other exit 0' in out and 'cmp' not in out, out)
+    LED = 'demo|translation en|{}|2|2|2026-12-22|read\n'
+    setup(); prose(A05={'builtin': ['tr_read']}); w('tools/stages/works.tsv', 'demo|prose|managed|\n'); rc, out = run('exec', 'demo', 'A05'); ok('P3 translation nobody read → FAIL although the program found nothing', rc == 1 and 'was read beside the Greek' in out, out)
+    w('tools/stages/checks.tsv', LED.format('program')); ok('P3 a program is no reading', run('exec', 'demo', 'A05')[0] == 1); w('tools/stages/checks.tsv', LED.format('main-full')); rc, out = run('exec', 'demo', 'A05'); ok('P3 a full reading in the ledger → PASS', rc == 0 and 'PASS' in out, out); rm('tools/stages/checks.tsv')
+    setup(); w('tools/crash.flag', ''); run('exec', 'demo', 'A02'); ok('P4 a failed run pins nothing', pin() is None, pin()); rm('tools/crash.flag'); run('exec', 'demo', 'A02'); ok('P4 a successful run pins the version', bool(pin()), pin())
+    all_pass(); old = pin()['*']; source('τί ἐστιν νόμος;', 'καλὸν.'); rc, out = run('exec', 'demo', 'A02'); import re; sha = re.search(r'\((\w+) ≠', out).group(1)
+    w('tools/stages/source_equivalents.tsv', f'print|{sha}|{old}|demo 2/2 rows|2026-12-22\n'); rc, out = run('exec', 'demo', 'A02'); ok('P5 a build proved equivalent is accepted', 'not the pinned version' not in out, out)
+    w('tools/stages/source_equivalents.tsv', f'print|{sha}|anotherpin|demo|2026-12-22\n'); rc, out = run('exec', 'demo', 'A02'); ok('P5 equivalent to some other pin → still blocked', 'not the pinned version' in out, out); rm('tools/stages/source_equivalents.tsv')
+    setup(); w('tools/stages/sources.json', json.dumps({'print': {'env': 'P6SRC', 'path': '/nowhere/{f}', 'files': {'demo': 'print.txt'}}})); ENV['P6SRC'] = os.path.join(T, 'src'); rc, out = run('exec', 'demo', 'A02'); del ENV['P6SRC']; ok('P6 a folder in the environment variable: the file of the work is looked for in it', rc == 0 and 'exit 0' in out, out)
     # ---------- C: syntax marks, sentence members, prepositions, idioms, other analyses, government, paradigms ----------
     all_pass(); data(C=[[1, 'nom_pred', [3], []]]); rc, out = run('gate'); ok('C syntax mark changed → only the syntax stage is stale', rc == 1 and 'A10' in out and 'syntax ×1' in out and not any(x in out for x in ('A02', 'A07', 'A09', 'A11')), out)
     all_pass(); data(R='dpsa'); rc, out = run('gate'); ok('C sentence member changed → syntax stage stale', rc == 1 and 'A10' in out and 'roles ×1' in out and 'A07' not in out, out)

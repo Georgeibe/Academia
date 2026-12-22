@@ -109,6 +109,7 @@ def baseline(work, reg):
     """fingerprints of a legacy text as it was at the cutoff commit (content, not mere existence); None if it was not there"""
     c = reg.get('legacy_cutoff'); cache = os.path.join(OUT, 'baseline', f'{h(ROOT)}_{c}_{work}_v2.json')
     if os.path.exists(cache): return json.load(open(cache))
+    if git('cat-file', '-e', f'{c}^{{commit}}').returncode: sys.exit(f'the cutoff commit {c} is not in this clone (a shallow clone?): git fetch --depth=1000 origin main')
     names = [n for n in git('ls-tree', '--name-only', c, 'data/').stdout.split() if re.fullmatch(rf'data/{work}(-\d+)?\.json', n)]
     if not names: return None
     names.sort(key=lambda n: int(re.search(r'-(\d+)\.json$', n).group(1)) if '-' in os.path.basename(n) else 0)
@@ -208,7 +209,16 @@ def chk_text_base(work):
     if works().get(work, {}).get('profile') != 'plato': return [], 0
     from base_check import origin
     return origin(work, ROOT), 1
-BUILTIN = {'text_base': chk_text_base, 'sections': chk_sections, 'glosses': chk_glosses, 'provenance': chk_prov, 'syntax': chk_syntax, 'paradigms': chk_paradigms}
+def chk_tr_read(work):
+    """a text without speaker labels: programs see little of a translation, so every translation must have been read whole beside
+    the Greek, and the ledger (tools/stages/checks.tsv) must say by whom"""
+    led = rows(os.path.join(SD, 'checks.tsv')); err = []; n = 0
+    for pre, name, d in parts(work):
+        for lang in (l for l, t in (d.get('tr') or {}).items() if t):
+            n += 1
+            if not any(len(r) == 7 and r[:2] == [name, f'translation {lang}'] and r[2] in ('agents-full', 'main-full', 'human') and r[3] == r[4] for r in led): err.append(f'{name}: no line in tools/stages/checks.tsv says that the whole translation {lang} was read beside the Greek')
+    return err, n
+BUILTIN = {'tr_read': chk_tr_read, 'text_base': chk_text_base, 'sections': chk_sections, 'glosses': chk_glosses, 'provenance': chk_prov, 'syntax': chk_syntax, 'paradigms': chk_paradigms}
 
 # ---------- external sources ----------
 def sources(): p = os.path.join(SD, 'sources.json'); return json.load(open(p, encoding='utf8')) if os.path.exists(p) else {}
@@ -221,6 +231,10 @@ def src_path(name, work):
         f = s_.get('files', {}).get(work)
         if not f: return None
         t = t.replace('{f}', f)
+    elif '{f}' in s_.get('path', ''):                     # the environment names only the folder: the file of this text in it
+        f = s_.get('files', {}).get(work)
+        if not f: return None
+        t = os.path.join(t, f)
     p = os.path.join(t, s_['probe']) if s_.get('probe') else t
     return t if os.path.exists(p) else None
 def src_sha(name, work):
@@ -229,6 +243,9 @@ def src_sha(name, work):
     if name == 'glaux_dir' and glaux_of(work): return fsha(os.path.join(p, glaux_of(work)[0] + '.xml'))    # the one file this text is read from
     return fsha(os.path.join(p, s_['probe']) if s_.get('probe') else p)
 def pin_of(name, work): p = sources().get(name, {}).get('pin', {}); return p.get(work, p.get('*'))
+def same_source(name, work, sha):
+    """the pinned version, or one proved to give the same reports (tools/sources.py verify → source_equivalents.tsv)"""
+    p = pin_of(name, work); return sha == p or any(r[:3] == [name, sha, p] for r in rows(os.path.join(SD, 'source_equivalents.tsv')))
 def set_pin(name, work, sha):
     S = sources(); S[name].setdefault('pin', {})['*' if '{f}' not in S[name].get('path', '') and name != 'glaux_dir' else work] = sha
     open(os.path.join(SD, 'sources.json'), 'w', encoding='utf8').write(json.dumps(S, ensure_ascii=False, indent=1) + '\n')
@@ -338,7 +355,7 @@ def stale_tools(e, st, work):
     if ch: return "this text's lines in the rule files changed: " + ', '.join(ch)
     for p in e.get('producers', []):
         for n, s in p.get('sources', {}).items():
-            if pin_of(n, work) and pin_of(n, work) != s['sha']: return f'external source {n} was run in another version than the one pinned in sources.json'
+            if pin_of(n, work) and not same_source(n, work, s['sha']): return f'external source {n} was run in another version than the one pinned in sources.json'
     return ''
 
 # ---------- evaluation of a reviewed stage, from the evidence only ----------
@@ -399,10 +416,14 @@ def token(work, sid, st, fp=None):
     fp = fp or fingerprints(work); return jh([{c: fp[c] for c in st['depends']}, fsha(evp(work, sid, 'items')), fsha(evp(work, sid, 'decisions'))])
 def signed(work, sid, st, fp=None):
     t = token(work, sid, st, fp); return any(x[:2] == [work, sid] and len(x) >= 6 and x[5].strip() == t and x[2].strip() for x in rows(os.path.join(SD, 'human_signoff.tsv')))
+def stage(reg, work, sid):
+    """the definition of a stage for this work: the common one, with what its profile replaces ('stages' in the profile). The common
+    definition itself is not touched, so a change for prose makes no record of Plato stale."""
+    return dict(reg['stages'][sid], **reg['profiles'].get(works().get(work, {}).get('profile'), {}).get('stages', {}).get(sid, {}))
 def required(reg, prof): return [s for s in reg['stages'] if s not in reg['profiles'][prof].get('na', {})]
 def verify(work, sid, reg, j, fp=None, legacy=False):
     """(status, reason): the recorded entry checked again against evidence, data, programs and sources"""
-    st = reg['stages'][sid]; e = j['stages'].get(sid); fp = fp or fingerprints(work)
+    st = stage(reg, work, sid); e = j['stages'].get(sid); fp = fp or fingerprints(work)
     if not e:
         if st['kind'] == 'reviewed' and os.path.exists(evp(work, sid, 'receipt.json')):      # programs ran, nothing recorded yet: say how far the review is
             r = evaluate(work, sid, st, fp, legacy); return ('IN_PROGRESS' if r['status'] == 'PASS' else r['status']), (r.get('why') or 'every item decided: record the stage')
@@ -441,17 +462,17 @@ def cmd_status(a):
             b = baseline(work, reg); ch = changed(b, fp, COMPS) if b else {}; need = {c for c, v in ch.items() if v}
             print('  legacy: ' + ('unchanged since the baseline: nothing required' if not need else 'changed since the baseline: ' + ', '.join(f'{c} ×{len(ch[c])}' for c in sorted(need))))
         for sid in reg['stages']:
-            st = reg['stages'][sid]
+            st = stage(reg, work, sid)
             if sid in reg['profiles'][wk[work]['profile']].get('na', {}): print(f'  {sid} NOT_APPLICABLE  {st["title"]}: {reg["profiles"][wk[work]["profile"]]["na"][sid]}'); continue
             s, why = verify(work, sid, reg, j, fp, leg) if fp else ('PENDING', 'no data')
             req = need is None or bool(need & set(st['depends'])); e = j['stages'].get(sid, {})
             tail = f'  [{e.get("type")}, {e.get("mode", "full")}, {e.get("date")}' + (f', {json.dumps(e["counts"])}' if 'counts' in e else '') + (f', checked {json.dumps(e["checked"])}' if e.get('checked') else '') + ']' if s == 'PASS' else ''
             print(f'  {sid} {s:<14} {st["title"]}' + ('' if req else '  (not required: nothing it covers changed)') + (f' — {why}' if why and (req or s != "PENDING") else '') + tail)
             if req and s not in ('PASS', 'NOT_APPLICABLE') and not nxt: nxt = sid
-        print(f'  → next: {nxt} ({reg["stages"][nxt]["kind"]}; reference: {reg["stages"][nxt].get("ref", "")})' if nxt else '  → nothing to do: every required stage is PASS and current')
+        print(f'  → next: {nxt} ({stage(reg, work, nxt)["kind"]}; reference: {stage(reg, work, nxt).get("ref", "")})' if nxt else '  → nothing to do: every required stage is PASS and current')
     return 0
 def cmd_run(a):
-    reg = registry(); st = reg['stages'][a.stage]
+    reg = registry(); st = stage(reg, a.work, a.stage)
     if st['kind'] != 'auto': sys.exit(f'{a.stage} is a reviewed stage: use exec / decide / record')
     out, ok, exits, checked = [], True, {}, {}
     for b in st.get('builtin', []):
@@ -470,7 +491,7 @@ def changed_keys(base, fp, comps):
         for k in ks: out.setdefault('text' if c == 'sections' else f'{kind.get(c, "sec")}:{k}', []).append((c, fp[c].get(k, 'gone')))
     return out
 def cmd_exec(a):
-    reg = registry(); st = reg['stages'][a.stage]; wk = works()[a.work]
+    reg = registry(); st = stage(reg, a.work, a.stage); wk = works()[a.work]
     if st['kind'] != 'reviewed': sys.exit(f'{a.stage} is automatic: use run')
     mode = 'full' if a.full or wk['state'] != 'legacy' else 'delta'
     out = os.path.join(OUT, h(ROOT), a.work, a.stage); os.makedirs(out, exist_ok=True); os.makedirs(os.path.dirname(evp(a.work, a.stage, 'items')), exist_ok=True)
@@ -490,8 +511,7 @@ def cmd_exec(a):
                 path = src_path(sn, name)
                 if not path or (sn == 'glaux_dir' and not src_sha(sn, name)): return block(f'source {sn} is not available for {name} (tools/stages/sources.json; ${sources().get(sn, {}).get("env", "?")})')
                 sha = src_sha(sn, name)
-                if pin_of(sn, name) and pin_of(sn, name) != sha: return block(f'source {sn} is not the pinned version for {name} ({sha} ≠ {pin_of(sn, name)}); accept it deliberately with "stages.py pin {sn} {name}"')
-                if not pin_of(sn, name): set_pin(sn, name, sha)
+                if pin_of(sn, name) and not same_source(sn, name, sha): return block(f'source {sn} is not the pinned version for {name} ({sha} ≠ {pin_of(sn, name)}); accept it deliberately with "stages.py pin {sn} {name}"')
                 src[sn] = path; agg['sources'][f'{sn}:{name}' if len(P) > 1 else sn] = {'sha': sha}
             rep = os.path.join(X.out, {'align_glaux': 'align.tsv', 'new_lemmas': 'new_lemmas.tsv'}[p['builtin']] if p.get('builtin') else (p['report'].replace('{out}/', '') if p.get('report') else p['name'] + '.log'))
             if os.path.exists(rep): os.remove(rep)                                  # an old report is never evidence of this run
@@ -507,6 +527,9 @@ def cmd_exec(a):
                     it, n, exp = PARSERS[p['parser']](X, log) if code == 0 else ([], 0, None)
             except Exception as ex: it, n, exp, code, log = [], 0, None, 99, f'{type(ex).__name__}: {ex}'
             if code == 0 and not os.path.exists(rep): code, log = 98, f'the program wrote no report ({rep})'
+            if code == 0:                                       # a version is pinned by a run that worked, never by one that failed
+                for sn in src:
+                    if not pin_of(sn, name): set_pin(sn, name, src_sha(sn, name))
             agg['cmd'].append(cmd); agg['exit'] = agg['exit'] or code; agg['checked'] += n; agg['expected'] = (agg['expected'] + exp) if exp is not None and agg['expected'] is not None else None
             agg['found'] += len(it); agg['reports'][name] = {'path': rep, 'sha': fsha(rep)}; agg['error'] = agg['error'] or (log[-300:] if code else '')
             items += [(i, k, item_fp(fp, st, k), p['name'], w_) for i, k, w_ in it]
@@ -560,7 +583,7 @@ def cmd_decide(a):
     cur += [[i['id'], a.verdict, a.ref, a.note.replace('\t', ' '), i['fp']] for i in hit]
     open(dp, 'w', encoding='utf8').write('#id\tverdict\treference (FILE:KEY)\tnote\tfp of the passage when decided\n' + ''.join('\t'.join(r) + '\n' for r in cur)); print(f'{len(hit)} decided'); return 0
 def cmd_record(a):
-    reg = registry(); st = reg['stages'][a.stage]; leg = works()[a.work]['state'] == 'legacy'
+    reg = registry(); st = stage(reg, a.work, a.stage); leg = works()[a.work]['state'] == 'legacy'
     if st['kind'] != 'reviewed': sys.exit(f'{a.stage} is automatic: its status comes from "run", not from a person or a model')
     r = evaluate(a.work, a.stage, st, None, leg, strict=True); j = journal(a.work)        # strict: the reports of the run must be on disk and unchanged now
     if r['status'] in ('BLOCKED', 'STALE') or 'counts' not in r: print(f'{a.work} {a.stage}: {r["status"]} — {r["why"]}'); return 1
@@ -570,7 +593,7 @@ def cmd_record(a):
     j['stages'][a.stage] = stamp(a.work, st, {'status': r['status'], 'type': a.type, 'mode': r['mode'], 'counts': r['counts'], 'undecided': r['undecided'], 'checked': r['checked'], 'producers': rc.get('producers', []),
         'items_sha': r['items_sha'], 'decisions_sha': r['decisions_sha'], 'receipt_sha': r['receipt_sha'], 'why': r.get('why', ''), 'reports_confirmed': datetime.datetime.now().isoformat(timespec='seconds'), 'evidence': os.path.relpath(evp(a.work, a.stage, 'decisions'), ROOT)}); save(a.work, j)
     print(f'{a.work} {a.stage}: {r["status"]}  {json.dumps(r["counts"])}' + (f' — {r["why"]}' if r.get('why') else '')); return 0 if r['status'] == 'PASS' else 1
-def cmd_token(a): print(f'{a.work}|{a.stage}|NAME|DATE|SCOPE|{token(a.work, a.stage, registry()["stages"][a.stage])}'); return 0
+def cmd_token(a): print(f'{a.work}|{a.stage}|NAME|DATE|SCOPE|{token(a.work, a.stage, stage(registry(), a.work, a.stage))}'); return 0
 def cmd_pin(a):
     name, work = a.work, a.stage or '*'                                       # argparse: pin SOURCE [WORK]
     sha = src_sha(name, work)
@@ -594,9 +617,9 @@ def cmd_gate(a):
             nl += 1
         else: nm += 1
         for sid in required(reg, wk[t]['profile']):
-            if leg and not need & set(reg['stages'][sid]['depends']): continue
+            if leg and not need & set(stage(reg, t, sid)['depends']): continue
             s, why = verify(t, sid, reg, j, fp, leg)
-            if s not in ('PASS', 'NOT_APPLICABLE'): block.append(f'{t} {sid} ({reg["stages"][sid]["title"]}): {s} — {why}' + (' [legacy text changed since the baseline]' if leg else ''))
+            if s not in ('PASS', 'NOT_APPLICABLE'): block.append(f'{t} {sid} ({stage(reg, t, sid)["title"]}): {s} — {why}' + (' [legacy text changed since the baseline]' if leg else ''))
     chk = open(os.path.join(ROOT, 'tools', 'check.sh'), encoding='utf8').read() if os.path.exists(os.path.join(ROOT, 'tools', 'check.sh')) else ''
     block += [f'tools/check.sh no longer runs {c}' for c in reg.get('required_checks', []) if c not in chk]
     if block: print('PUBLICATION BLOCKED by the stage gate:'); print('\n'.join('  ' + b for b in block)); return 1

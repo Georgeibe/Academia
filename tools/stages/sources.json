@@ -54,5 +54,63 @@
   "pin": {
    "*": "8c2d65794591"
   }
+ },
+ "perseus_prose": {
+  "env": "ANAGNOSIS_PERSEUS",
+  "path": "/tmp/gt/canonical-greekLit/data/{f}",
+  "about": "PerseusDL/canonical-greekLit, Xenophon: the digital text GLAUx and so the site come from. Not an independent witness.",
+  "files": {
+   "xapology": "tlg0032/tlg005/tlg0032.tlg005.perseus-grc2.xml",
+   "symposium": "tlg0032/tlg004/tlg0032.tlg004.perseus-grc2.xml",
+   "oeconomicus": "tlg0032/tlg003/tlg0032.tlg003.perseus-grc2.xml",
+   "anabasis-1": "tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+   "anabasis-2": "tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+   "anabasis-3": "tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+   "anabasis-4": "tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+   "anabasis-5": "tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+   "anabasis-6": "tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+   "anabasis-7": "tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+   "cyropaedia-1": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml",
+   "cyropaedia-2": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml",
+   "cyropaedia-3": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml",
+   "cyropaedia-4": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml",
+   "cyropaedia-5": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml",
+   "cyropaedia-6": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml",
+   "cyropaedia-7": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml",
+   "cyropaedia-8": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml",
+   "memorabilia-1": "tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml",
+   "memorabilia-2": "tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml",
+   "memorabilia-3": "tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml",
+   "memorabilia-4": "tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml"
+  }
+ },
+ "scan_prose": {
+  "env": "ANAGNOSIS_SCANS",
+  "path": "/tmp/gt/scans/{f}",
+  "about": "folder with the OCR (*_djvu.xml) of scans of Xenophontis opera omnia, recogn. E. C. Marchant, one file per copy; volumes and scan ids: tools/sources.py",
+  "files": {
+   "xapology": "marchant2",
+   "symposium": "marchant2",
+   "oeconomicus": "marchant2",
+   "anabasis-1": "marchant3",
+   "anabasis-2": "marchant3",
+   "anabasis-3": "marchant3",
+   "anabasis-4": "marchant3",
+   "anabasis-5": "marchant3",
+   "anabasis-6": "marchant3",
+   "anabasis-7": "marchant3",
+   "cyropaedia-1": "marchant4",
+   "cyropaedia-2": "marchant4",
+   "cyropaedia-3": "marchant4",
+   "cyropaedia-4": "marchant4",
+   "cyropaedia-5": "marchant4",
+   "cyropaedia-6": "marchant4",
+   "cyropaedia-7": "marchant4",
+   "cyropaedia-8": "marchant4",
+   "memorabilia-1": "marchant2",
+   "memorabilia-2": "marchant2",
+   "memorabilia-3": "marchant2",
+   "memorabilia-4": "marchant2"
+  }
  }
 }

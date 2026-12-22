@@ -27,6 +27,9 @@ Lemmatization (morphological lemma vs. main dictionary entry: εἶμι / ἔρ�
 - `tools/test_handouts.py` — the syntax handouts (see below).
 - `tools/test_browser.py` — opens every text and handout in Chrome at phone and desktop size: words and cards, syntax mode, deep links, handout search and diagrams, no JavaScript errors. Needs Python Playwright; skipped if it is missing (`tools/check.sh --no-browser` skips it on purpose).
 
+- `tools/test_print_compare.py`, `test_prose_compare.py`, `test_tr_anchor.py` — the comparison programs of the prose texts, on made-up texts and scans.
+- What the tests need besides Python 3: `pip install greek-accentuation pillow playwright`; external sources: `python3 tools/sources.py status` (without them some tests say SKIPPED and pass).
+
 ## Folders
 - `index.html`, `css/`, `js/`: the website.
 - `data/apology.json`, `data/anabasis-1.json`: each text with every word's parsing, the dictionary (English and Russian meanings) and the translations. Multi-book texts have one file per book.

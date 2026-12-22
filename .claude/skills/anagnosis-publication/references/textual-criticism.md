@@ -1,6 +1,7 @@
 # A02–A04 — text, critical signs, pagination
 Procedure: DEVELOPMENT.md → "Adding a text" §5, "Modern Translation Project corpus", and the Plato paragraphs under "Folders"; rules: EDITORIAL.md §4.
 ## A02
+Xenophon and other prose: skill `anagnosis-prose-collation` (other programs, other edition). Below: Plato.
 1. `python3 tools/stages.py exec WORK A02` runs `mtp_corpus_compare.py` (source `mtp`) and `burnet_compare.py` (source `perseus_grc`; add the work's file to `sources.json`).
 2. Items = every row that is a real difference (the class `case` — capitalised speech openings — is counted by the tool and is no item). The title of the dialogue in the Perseus file is reported as a word missing on the site: `accepted`.
 3. Each item is read on the scan of Burnet's page: letters, accents, breathings, iota subscript, elision, crasis, word division, omissions, duplicates. Scans are opened only for these places; printed pages are not OCR'd wholesale.

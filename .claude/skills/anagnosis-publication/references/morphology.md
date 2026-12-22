@@ -7,3 +7,7 @@ Procedure: DEVELOPMENT.md → "Folders" (Lemming/Morpheus check), "Token-level c
 5. Then `apply_glosses.py` → `provenance.py` → `alt_forms.py` → `ptc_occ.py`.
 A whole-text reading of every card is recorded in `tools/review_log.tsv` (procedure `ai`), never as human.
 Do not "correct" a possible construction because it is rarer than the pattern: hyperbaton, ellipsis and the author's usage come first.
+- What the two analysers cannot show: a nominative / accusative (or masculine / neuter) mix-up in forms that are spelt alike, and an adverb parsed as adjective
+  (ἧττον, βέλτιον). Such a card appears in the list only by accident, when its lemma differs too. So read the case of comparatives and neuters on
+  the rows you have, and do not report "case checked" for the rest of the text.
+- A rebuilt Morpheus or a newer Lemming database has another hash than the pinned one: `python3 tools/sources.py verify SOURCE`, not `pin`.

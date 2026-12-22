@@ -16,7 +16,12 @@
   "tools/test_browser.py",
   "tools/test_stages.py",
   "tools/test_alt_forms.py",
-  "tools/test_fixes.py"
+  "tools/test_fixes.py",
+  "tools/test_integrity.py",
+  "tools/checks.py --check",
+  "tools/test_print_compare.py",
+  "tools/test_prose_compare.py",
+  "tools/test_tr_anchor.py"
  ],
  "stages": {
   "A01": {
@@ -284,7 +289,7 @@
     "gov",
     "paradigms"
    ],
-   "ref": "references/vocabulary.md",
+   "ref": "references/syntax.md",
    "builtin": [
     "paradigms"
    ],
@@ -308,7 +313,7 @@
     "cards",
     "roles"
    ],
-   "ref": "references/regression.md",
+   "ref": "references/syntax.md",
    "producers": [
     {
      "name": "grammar",
@@ -332,7 +337,50 @@
    "na": {
     "A03": "critical signs are taken over only for Burnet's Plato"
    },
-   "na_allowed": []
+   "na_allowed": [],
+   "stages": {
+    "A02": {
+     "title": "textual comparison with the digital source and with the print, every difference looked at on the page",
+     "ref": ".claude/skills/anagnosis-prose-collation/SKILL.md",
+     "tools": [
+      "tools/print_page.py"
+     ],
+     "producers": [
+      {
+       "name": "perseus",
+       "program": "tools/prose_compare.py",
+       "cmd": "python3 tools/prose_compare.py {work} {src:perseus_prose}",
+       "sources": [
+        "perseus_prose"
+       ],
+       "parser": "generic"
+      },
+      {
+       "name": "print",
+       "program": "tools/print_compare.py",
+       "cmd": "python3 tools/print_compare.py {work} {src:scan_prose}",
+       "sources": [
+        "scan_prose"
+       ],
+       "parser": "generic"
+      }
+     ]
+    },
+    "A05": {
+     "title": "translations: section cuts, completeness, sense (no speaker labels)",
+     "builtin": [
+      "tr_read"
+     ],
+     "producers": [
+      {
+       "name": "anchors",
+       "program": "tools/tr_anchor.py",
+       "cmd": "python3 tools/tr_anchor.py {work}",
+       "parser": "generic"
+      }
+     ]
+    }
+   }
   },
   "study": {
    "about": "study texts tagged by the site itself",
