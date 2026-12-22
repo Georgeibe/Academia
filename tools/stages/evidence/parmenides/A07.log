@@ -1,23 +1,7 @@
-== python3 tools/test_corpus.py: exit 1
+== python3 tools/test_corpus.py: exit 0
 SUSPECT adv_ws           3  (not yet reviewed: 0)
-SUSPECT art_case         126  (not yet reviewed: 10)
-    new: parmenides 4313 τὸ (accusative) + ἕν (nominative)
-    new: parmenides 4956 τὸ (accusative) + ἓν (nominative)
-    new: parmenides 4988 τὸ (accusative) + ἕν (nominative)
-    new: parmenides 6204 τὸ (accusative) + ἕν (nominative)
-    new: parmenides 6293 τῷ (dative) + ἓν (nominative)
-    new: parmenides 7358 τὸ (accusative) + ἓν (nominative)
-    new: parmenides 10353 τῶν (genitive) + ἀριθμὸν (accusative)
-    new: parmenides 11113 τὸ (accusative) + ἓν (nominative)
-    new: parmenides 11952 τὸ (accusative) + ἕν (nominative)
-    new: parmenides 13386 τὸ (accusative) + ἓν (nominative)
-SUSPECT art_gender       34  (not yet reviewed: 6)
-    new: parmenides 1618 τῶν (masculine) + πολλῶν (neuter)
-    new: parmenides 10934 τοῖς (masculine) + ἄλλοις (neuter)
-    new: parmenides 11171 τῶν (neuter) + ὑστέρων (masculine)
-    new: parmenides 13059 τοῖν (masculine) + ἐναντίοιν (neuter)
-    new: parmenides 15318 τοῦ (masculine) + ἑτέρου (neuter)
-    new: parmenides 15492 τῶν (masculine) + ἄλλων (neuter)
+SUSPECT art_case         117  (not yet reviewed: 0)
+SUSPECT art_gender       28  (not yet reviewed: 0)
 SUSPECT art_pron         44  (not yet reviewed: 0)
 
 == python3 tools/test_decisions.py: exit 0

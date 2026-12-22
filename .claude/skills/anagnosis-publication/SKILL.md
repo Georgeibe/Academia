@@ -73,6 +73,7 @@ python3 tools/stages.py run WORK A04                      # automatic
 python3 tools/stages.py exec WORK A02                     # reviewed: runs the programs, writes items + receipt
 python3 tools/stages.py decide WORK A02 --id ID --verdict fixed --ref 'tools/text_corrections.tsv:WORK|52.1|…'
 python3 tools/stages.py decide WORK A02 --match 'mtp:49a:*' --verdict accepted --note 'why our reading stands'
+python3 tools/stages.py decide WORK A06 --file DECISIONS.tsv    # many at once: id, verdict, reference, note per line; all or nothing
 python3 tools/stages.py record WORK A02
 ```
 In both modes `exec` runs the stage's programs over the whole text. For a legacy text only the passages changed since

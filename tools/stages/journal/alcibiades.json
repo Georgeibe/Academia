@@ -265,23 +265,23 @@
    "algo": {
     "stage definition": "6e23c66e6b32",
     "tools/test_corpus.py": "53924a75da2e",
-    "tools/test_decisions.py": "3932844dbc10"
+    "tools/test_decisions.py": "661c9e06b279"
    },
    "checked": {
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "b3e70ce",
+   "commit": "38ff62c",
    "data": {
-    "alcibiades.json": "163094179641"
+    "alcibiades.json": "d06d37fbeb9c"
    },
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "evidence": "tools/stages/evidence/alcibiades/A07.log",
    "exits": {
     "python3 tools/test_corpus.py": 0,
     "python3 tools/test_decisions.py": 0
    },
-   "log_sha": "32dd45946265",
+   "log_sha": "770a008877e9",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "92f9f530ae23"
    },
@@ -459,24 +459,24 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "0356a095232f",
+    "tools/provenance.py": "b70451d10cdd",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 10357,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "b3e70ce",
+   "commit": "38ff62c",
    "data": {
-    "alcibiades.json": "163094179641"
+    "alcibiades.json": "d06d37fbeb9c"
    },
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "evidence": "tools/stages/evidence/alcibiades/A09.log",
    "exits": {
     "provenance": 0,
     "python3 tools/test_provenance.py": 0
    },
-   "log_sha": "0ca1bbfaf605",
+   "log_sha": "4c84fc655ba7",
    "rules": {
     "tools/review_log.tsv": "fef0fbe33ce8"
    },
@@ -819,31 +819,31 @@
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
     "tools/alt_forms.py": "5d884c5d53ff",
-    "tools/constructions.py": "16897e0d092d",
+    "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "66029503ea20",
     "tools/hortative.py": "83523fadb4a0",
     "tools/idioms.py": "c6bbbc76ecf8",
     "tools/prep_cases.py": "0d4f3e2bd1e3",
-    "tools/roles.py": "6bb422c2804f",
+    "tools/roles.py": "0cbfe81e6fa5",
     "tools/test_data.py": "ac752a85c5c3"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 11800
+    "syntax": 11803
    },
-   "commit": "19ee3c7",
+   "commit": "38ff62c",
    "data": {
-    "alcibiades.json": "8378a5f1502e"
+    "alcibiades.json": "d06d37fbeb9c"
    },
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "evidence": "tools/stages/evidence/alcibiades/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
-   "log_sha": "396636398ab0",
+   "log_sha": "854aaeb7e0fe",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "b62fd03d39db",
@@ -907,10 +907,11 @@
      "έρωμαι": "afc32f9d00d0",
      "έρως": "d6217dafaeff",
      "έρωτος": "0109f7f110bc",
-     "έσχατα": "e875c008fd0e",
+     "έσχατα": "1e07fcf7e0d3",
      "έσχατον": "a5fa6ceef877",
      "έτερα": "5d34c87790b3",
      "έτερον": "2d9c6e7d19df",
+     "έτερ’": "db1cb3ab27e9",
      "έτη": "59e1abd390aa",
      "έτος": "d84b9cc140e5",
      "έχει": "28678c6b3755",
@@ -1053,7 +1054,7 @@
      "γιγνόμενον": "1508fa9173cf",
      "γιγνώσκουσιν": "f7663cd8952c",
      "γράμμα": "ca8c9f6339d3",
-     "γράμματα": "3d707ac35f3c",
+     "γράμματα": "fc999b979d81",
      "γυμναστική": "de4bc36d7f59",
      "γυμναστικόν": "08fbe0fe74a0",
      "γυναικεῖα": "d33ba5c4b89b",
@@ -1104,6 +1105,7 @@
      "εί": "9e5ada91e280",
      "είδωλον": "14f0d45c0059",
      "είη": "e7911f8d6ebd",
+     "εαυτοῖς": "706994cfbd65",
      "εαυτοῦ": "a313420c5e57",
      "εαυτῶν": "ed64f1e8e162",
      "εγίγνωσκον": "acf87569a690",
@@ -1329,7 +1331,7 @@
      "οικοδομίας": "845708ac71cb",
      "οκνῶ": "e98cd3edf3dd",
      "ολίγου": "6ce18a2cf4b0",
-     "ολίγων": "f57d417b5085",
+     "ολίγων": "53d8c55cc941",
      "ολίγῳ": "af79beb49f1b",
      "ομοίως": "abed548e8e84",
      "ομονοίας": "4822ef2ee301",
@@ -1509,6 +1511,7 @@
      "τοιοῦτον": "9a12dd58c1db",
      "τοιόνδε": "f29e3a0be96d",
      "τολμητέον": "657a5b21caa8",
+     "τοσαῦτα": "c92ee6cc83b4",
      "τοσούτων": "3f1d1cff56b6",
      "τοσοῦτον": "2c4e0275975e",
      "τοσόνδε": "19652d43d809",

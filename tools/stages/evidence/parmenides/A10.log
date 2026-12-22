@@ -1,24 +1,9 @@
-== builtin syntax: ok (17012 objects)
-== python3 tools/test_data.py: exit 1
-WARN parmenides lemma δεσποτεία (4×): no meaning in ru,ka
-WARN parmenides lemma ἑτεροιότης (3×): no meaning in ru,ka
-WARN parmenides lemma ἑτεροῖος (3×): no meaning in ru,ka
-WARN parmenides lemma Κλαζομεναί (2×): no meaning in en,ru,ka
-WARN parmenides lemma μεριστός (2×): no meaning in ru,ka
-WARN parmenides lemma πανταχῶς (2×): no meaning in ru,ka
-WARN parmenides lemma ἀρτιάκις (2×): no meaning in ru,ka
-WARN parmenides lemma περιττάκις (2×): no meaning in en,ru,ka
-WARN parmenides lemma Χαίρις (1×): no meaning in en,ru,ka
-WARN parmenides lemma ;Ἀντιφῶν (1×): no meaning in en,ru,ka
-WARN parmenides lemma ;οἵδε (1×): no meaning in en,ru,ka
-WARN parmenides lemma διαμελετάω (1×): no meaning in ru,ka
-WARN parmenides lemma Μελίτη (1×): no meaning in ru,ka
-WARN parmenides lemma ἐπιδημία (1×): no meaning in ru,ka
-WARN parmenides lemma εὐμήκης (1×): no meaning in ru,ka
-WARN … 20 more
-FAIL parmenides lemma ἅψις (13×): no meaning in ru,ka
-FAIL parmenides: idiom marks missing: run tools/idioms.py
-47 texts, 509142 words; FAIL: 2   WARN: 35
+== builtin syntax: ok (17192 objects)
+== python3 tools/test_data.py: exit 0
+WARN no declension table: 61 nouns (Αἰθαλία Δαυλία Εὖρος Θούκριτος Καρμανός Κύρνος Νέβις ΣΩ…), 69 adjectives (Εὐβοΐς Τιρύνθιος Χαλκιδεύς αἴθων βρώσιμος δεῖνα διπόδης δύσερως…)
+WARN syntax: 11 marks not reviewed yet, e.g. yanzina|2.8|πονεῖν#1|art_inf, yanzina|5.19|σιγᾶν#1|hoste_inf, yanzina|5.20|ἀκούειν#1|hoste_inf (list: python3 tools/constructions_rules.py --audit)
+WARN syntax: 183 sections without a current parse (no aci / gen_abs there; run tools/parse_texts.py), e.g. yanzina 2.2, yanzina 2.3, yanzina 2.5
+47 texts, 509159 words; FAIL: 0   WARN: 3
 
 == python3 tools/test_alt_forms.py: exit 0
 alt_forms: deterministic over 8 hash seeds, 5 texts

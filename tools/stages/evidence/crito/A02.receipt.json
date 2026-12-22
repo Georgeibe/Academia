@@ -1,10 +1,10 @@
 {
- "commit": "8885855",
+ "commit": "38ff62c",
  "data": {
-  "crito.json": "6e828875beb0"
+  "crito.json": "58da6ac7fc2f"
  },
- "date": "2026-12-21",
- "items_sha": "de177331371d",
+ "date": "2026-12-22",
+ "items_sha": "79242d01d28f",
  "mode": "full",
  "producers": [
   {
@@ -15,17 +15,17 @@
    "error": "",
    "exit": 0,
    "expected": 59,
-   "found": 6,
+   "found": 1,
    "name": "mtp",
    "program": "tools/eval/mtp_corpus_compare.py",
-   "program_sha": "87591ed2fad7",
+   "program_sha": "c465c1c543ec",
    "reports": {
     "crito": {
      "path": "/tmp/anagnosis_stages/4babddc8e098/crito/A02/crito/mtp/diffs.tsv",
-     "sha": "e59955f7437f"
+     "sha": "7f0e5d36259a"
     }
    },
-   "run_id": "a0e176b4428b",
+   "run_id": "570302925d7f",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -40,17 +40,17 @@
    "error": "",
    "exit": 0,
    "expected": 4175,
-   "found": 6,
+   "found": 1,
    "name": "burnet",
    "program": "tools/burnet_compare.py",
-   "program_sha": "66e079b358f4",
+   "program_sha": "39561882a17b",
    "reports": {
     "crito": {
      "path": "/tmp/anagnosis_stages/4babddc8e098/crito/A02/crito/burnet.tsv",
-     "sha": "8d1d2f25f9f9"
+     "sha": "48218e6dbcc2"
     }
    },
-   "run_id": "a0e176b4428b",
+   "run_id": "570302925d7f",
    "sources": {
     "perseus_grc": {
      "sha": "8083e9b4dadf"
@@ -58,7 +58,7 @@
    }
   }
  ],
- "run_id": "a0e176b4428b",
+ "run_id": "570302925d7f",
  "snapshot": {
   "greek": {
    "43.1": "6ebb8546552a",
