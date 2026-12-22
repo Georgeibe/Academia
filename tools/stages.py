@@ -115,6 +115,7 @@ def baseline(work, reg):
     """fingerprints of a legacy text as it was at the cutoff commit (content, not mere existence); None if it was not there"""
     c = reg.get('legacy_cutoff'); cache = os.path.join(OUT, 'baseline', f'{h(ROOT)}_{c}_{work}_v2.json')
     if os.path.exists(cache): return json.load(open(cache))
+    if git('cat-file', '-e', f'{c}^{{commit}}').returncode: sys.exit(f'the cutoff commit {c} is not in this clone (a shallow clone?): git fetch --depth=1000 origin main')
     names = [n for n in git('ls-tree', '--name-only', c, 'data/').stdout.split() if re.fullmatch(rf'data/{work}(-\d+)?\.json', n)]
     if not names: return None
     names.sort(key=lambda n: int(re.search(r'-(\d+)\.json$', n).group(1)) if '-' in os.path.basename(n) else 0)

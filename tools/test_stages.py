@@ -189,6 +189,9 @@ try:
     open(os.path.join(T, 'tools/text_corrections.tsv'), 'a').write('demo|18.1|καλός|καλόν\n'); rc, out = run('gate'); ok("R4 this text's lines in the rule file changed → stale", rc == 1 and 'A02' in out and 'rule files' in out, out)
     all_pass(); source('τί ἐστιν νόμος;', 'καλὸν.'); rc, out = run('exec', 'demo', 'A02'); ok('R4 external corpus changed → not run silently: BLOCKED until the new version is accepted', rc == 1 and 'not the pinned version' in out, out)
     all_pass(); source('τί ἐστιν νόμος;', 'καλὸν.'); run('pin', 'print'); rc, out = run('gate'); ok('R4 new corpus version pinned → the stage that used the old one is stale', rc == 1 and 'A02' in out and 'external source' in out and 'A05' not in out, out)
+    # ---------- S: a shallow clone ----------
+    setup('legacy'); REG('0123abc'); shutil.rmtree(os.path.join(T, '_out'), ignore_errors=True); rc, out = run('gate'); ok('S1 the cutoff commit is not in the clone: said so, no text is blamed', rc != 0 and 'shallow clone' in out and 'git fetch' in out and 'was not in the repository' not in out, out)
+    rc, out = run('status', 'demo'); ok('S1 the same for status', rc != 0 and 'shallow clone' in out and 'Traceback' not in out, out)
     # ---------- C: syntax marks, sentence members, prepositions, idioms, other analyses, government, paradigms ----------
     all_pass(); data(C=[[1, 'nom_pred', [3], []]]); rc, out = run('gate'); ok('C syntax mark changed → only the syntax stage is stale', rc == 1 and 'A10' in out and 'syntax ×1' in out and not any(x in out for x in ('A02', 'A07', 'A09', 'A11')), out)
     all_pass(); data(R='dpsa'); rc, out = run('gate'); ok('C sentence member changed → syntax stage stale', rc == 1 and 'A10' in out and 'roles ×1' in out and 'A07' not in out, out)
