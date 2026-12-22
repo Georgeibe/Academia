@@ -1,7 +1,7 @@
 {
- "commit": "d5e562d",
+ "commit": "f4a6f8f",
  "data": {
-  "parmenides.json": "1b2451ce1293"
+  "parmenides.json": "daafb2777a7a"
  },
  "date": "2026-12-22",
  "items_sha": "1d752c7940c2",
@@ -10,7 +10,7 @@
   {
    "checked": 804,
    "cmd": [
-    "python3 tools/speaker_check.py parmenides /tmp/anagnosis_stages/4babddc8e098/parmenides/A02/parmenides/burnet_speakers.json"
+    "python3 tools/speaker_check.py parmenides /tmp/anagnosis_stages/f21e94f41fc6/parmenides/A02/parmenides/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -18,14 +18,14 @@
    "found": 0,
    "name": "speakers",
    "program": "tools/speaker_check.py",
-   "program_sha": "b76f967a76ea",
+   "program_sha": "fe7cab298971",
    "reports": {
     "parmenides": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/parmenides/A05/parmenides/speakers.log",
-     "sha": "179c083db5a6"
+     "path": "/tmp/anagnosis_stages/f21e94f41fc6/parmenides/A05/parmenides/speakers.log",
+     "sha": "360f35b0e6da"
     }
    },
-   "run_id": "cbc1d0f5629b",
+   "run_id": "4d17853be04d",
    "sources": {
     "perseus_grc": {
      "sha": "e0c75d9e5856"
@@ -33,7 +33,7 @@
    }
   }
  ],
- "run_id": "cbc1d0f5629b",
+ "run_id": "4d17853be04d",
  "snapshot": {
   "sections": {
    "-": "0d82245fc40f"

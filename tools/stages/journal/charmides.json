@@ -188,18 +188,18 @@
     "stage definition": "31cfcfef12aa",
     "stages.py:burnet_tsv": "ade9d7c40a4a",
     "stages.py:mtp_diffs": "85b7c2d84430",
-    "tools/burnet_compare.py": "36bb1a984043",
+    "tools/burnet_compare.py": "766f0df9873f",
     "tools/eval/mtp_corpus_compare.py": "c465c1c543ec"
    },
    "checked": {
     "burnet": 8322,
     "mtp": 118
    },
-   "commit": "fad5ab3",
+   "commit": "f4a6f8f",
    "counts": {
-    "accepted": 1,
+    "accepted": 0,
     "fixed": 14,
-    "found": 15,
+    "found": 14,
     "unresolved": 0
    },
    "data": {
@@ -208,7 +208,7 @@
    "date": "2026-12-22",
    "decisions_sha": "ed65ea4c2b59",
    "evidence": "tools/stages/evidence/charmides/A02.decisions.tsv",
-   "items_sha": "dd35ae737332",
+   "items_sha": "6e3b9a8362e3",
    "mode": "delta",
    "producers": [
     {
@@ -229,7 +229,7 @@
        "sha": "48af84fdbf40"
       }
      },
-     "run_id": "7a43bc9c15dc",
+     "run_id": "4042c121d456",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -247,14 +247,14 @@
      "found": 2,
      "name": "burnet",
      "program": "tools/burnet_compare.py",
-     "program_sha": "36bb1a984043",
+     "program_sha": "766f0df9873f",
      "reports": {
       "charmides": {
        "path": "/tmp/anagnosis_stages/f21e94f41fc6/charmides/A02/charmides/burnet.tsv",
        "sha": "f0c600a509d7"
       }
      },
-     "run_id": "7a43bc9c15dc",
+     "run_id": "4042c121d456",
      "sources": {
       "perseus_grc": {
        "sha": "3cb4c59674f6"
@@ -262,8 +262,8 @@
      }
     }
    ],
-   "receipt_sha": "1647f0a8cbdd",
-   "reports_confirmed": "2026-12-22T13:19:27",
+   "receipt_sha": "cf8cf9c64252",
+   "reports_confirmed": "2026-12-22T14:30:37",
    "rules": {
     "tools/text_corrections.tsv": "f0a73cc105d3"
    },
@@ -1101,7 +1101,7 @@
    "checked": {
     "new_lemmas": 877
    },
-   "commit": "c560d7a",
+   "commit": "f4a6f8f",
    "counts": {
     "accepted": 1,
     "fixed": 1,
@@ -1131,16 +1131,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "charmides": {
-       "path": "/tmp/anagnosis_stages/4babddc8e098/charmides/A08/charmides/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/f21e94f41fc6/charmides/A08/charmides/new_lemmas.tsv",
        "sha": "c6b04ab7c3d0"
       }
      },
-     "run_id": "6d0f3897b0fb",
+     "run_id": "8dd371c83fa8",
      "sources": {}
     }
    ],
-   "receipt_sha": "14f5e756a22f",
-   "reports_confirmed": "2026-12-22T14:21:29",
+   "receipt_sha": "cff516d0e93e",
+   "reports_confirmed": "2026-12-22T14:30:39",
    "rules": {},
    "snapshot": {
     "lemmas": {

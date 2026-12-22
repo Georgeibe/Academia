@@ -232,27 +232,27 @@
     "stage definition": "31cfcfef12aa",
     "stages.py:burnet_tsv": "ade9d7c40a4a",
     "stages.py:mtp_diffs": "85b7c2d84430",
-    "tools/burnet_compare.py": "36bb1a984043",
+    "tools/burnet_compare.py": "766f0df9873f",
     "tools/eval/mtp_corpus_compare.py": "c465c1c543ec"
    },
    "checked": {
     "burnet": 10278,
     "mtp": 162
    },
-   "commit": "fad5ab3",
+   "commit": "f4a6f8f",
    "counts": {
-    "accepted": 4,
+    "accepted": 0,
     "fixed": 9,
-    "found": 13,
+    "found": 9,
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "b589614f65e7"
+    "alcibiades.json": "18e9ba495050"
    },
    "date": "2026-12-22",
    "decisions_sha": "ed33058dd46c",
    "evidence": "tools/stages/evidence/alcibiades/A02.decisions.tsv",
-   "items_sha": "e1cbafc676b9",
+   "items_sha": "4a22fd707603",
    "mode": "delta",
    "producers": [
     {
@@ -273,7 +273,7 @@
        "sha": "555a49ba87fb"
       }
      },
-     "run_id": "37eb7a14978e",
+     "run_id": "8ffa19aa4dff",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -291,14 +291,14 @@
      "found": 6,
      "name": "burnet",
      "program": "tools/burnet_compare.py",
-     "program_sha": "36bb1a984043",
+     "program_sha": "766f0df9873f",
      "reports": {
       "alcibiades": {
        "path": "/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A02/alcibiades/burnet.tsv",
        "sha": "eefd43ed67e7"
       }
      },
-     "run_id": "37eb7a14978e",
+     "run_id": "8ffa19aa4dff",
      "sources": {
       "perseus_grc": {
        "sha": "a859e51b5494"
@@ -306,8 +306,8 @@
      }
     }
    ],
-   "receipt_sha": "7fb80d9bae78",
-   "reports_confirmed": "2026-12-22T13:19:18",
+   "receipt_sha": "351577c54df0",
+   "reports_confirmed": "2026-12-22T14:30:18",
    "rules": {
     "tools/text_corrections.tsv": "8582fc6a6a4b"
    },
@@ -915,7 +915,7 @@
     "lemming": 10370,
     "morpheus": 10370
    },
-   "commit": "c560d7a",
+   "commit": "f4a6f8f",
    "counts": {
     "accepted": 0,
     "fixed": 7,
@@ -934,7 +934,7 @@
     {
      "checked": 10370,
      "cmd": [
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/alcibiades.json /tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/morph.tsv"
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/alcibiades.json /tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/morph.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -945,11 +945,11 @@
      "program_sha": "513eea9446d2",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/morph.tsv",
+       "path": "/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/morph.tsv",
        "sha": "08c1504a1692"
       }
      },
-     "run_id": "97af3d1ae61c",
+     "run_id": "61e864da144b",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -959,7 +959,7 @@
     {
      "checked": 10370,
      "cmd": [
-      "LEMSIX_TEXTS=alcibiades LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/lem.tsv && LEMSIX_TEXTS=alcibiades LEMSIX_COVERAGE=/tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/lem.tsv /tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/lem_flagged.tsv"
+      "LEMSIX_TEXTS=alcibiades LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/lem.tsv && LEMSIX_TEXTS=alcibiades LEMSIX_COVERAGE=/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/lem.tsv /tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/lem_flagged.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -970,11 +970,11 @@
      "program_sha": "7cc6b6702fda",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/lem_flagged.tsv",
+       "path": "/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/lem_flagged.tsv",
        "sha": "3cdd3edd932b"
       }
      },
-     "run_id": "97af3d1ae61c",
+     "run_id": "61e864da144b",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -985,8 +985,8 @@
      }
     }
    ],
-   "receipt_sha": "36e4bacf3950",
-   "reports_confirmed": "2026-12-22T14:21:20",
+   "receipt_sha": "10210ab9b10a",
+   "reports_confirmed": "2026-12-22T14:30:25",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "ea51b80a6634"
@@ -4210,7 +4210,7 @@
    "checked": {
     "grammar": 162
    },
-   "commit": "c560d7a",
+   "commit": "f4a6f8f",
    "counts": {
     "accepted": 0,
     "fixed": 12,
@@ -4240,16 +4240,16 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/4babddc8e098/alcibiades/A12/alcibiades/grammar.log",
+       "path": "/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A12/alcibiades/grammar.log",
        "sha": "fd1b65cdc727"
       }
      },
-     "run_id": "458a8c687f22",
+     "run_id": "6de072b32781",
      "sources": {}
     }
    ],
-   "receipt_sha": "95fe57b4e6c4",
-   "reports_confirmed": "2026-12-22T14:21:21",
+   "receipt_sha": "c1cdb130f182",
+   "reports_confirmed": "2026-12-22T14:30:26",
    "rules": {
     "tools/token_fixes.tsv": "ea51b80a6634"
    },
