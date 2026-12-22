@@ -63,7 +63,7 @@ TF = {tuple(l.split('|')[:2]) + (l.split('|')[2].split('#')[0].split(' ')[-1],) 
 for line in open(os.path.join(ROOT, 'tools/critical_signs.tsv'), encoding='utf8'):
     if line.startswith('#') or not line.strip(): continue
     t, sec, sign, words, status = line.rstrip('\n').split('|')
-    if t not in managed: continue
+    if sign != 'deleted': continue
     if sign == 'deleted' and not status.startswith('in our text'): fail.append(f'{t} {sec}: Burnet\'s bracketed words [{words}] are not in the text ({status})'); continue
     if sign != 'deleted': continue
     d, idx, txt = tokens(t, sec)

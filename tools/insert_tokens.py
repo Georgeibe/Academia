@@ -1,0 +1,36 @@
+"""Insert words into a published text without losing what is tied to the other words (used by tools/apply_glosses.py for
+the lines "after FORM: words" of tools/text_corrections.tsv).
+Tied by number, moved along here: section borders, syntax marks C, preposition marks PC, idioms I, readings in context AC,
+textual notes TN, sentence members R, source and review status S and Q. The new words get '-' in R, S, Q: their cards come
+from tools/token_fixes.tsv, their members from tools/role_fixes.tsv, their status from tools/provenance.py.
+Tied by section and form ("ἐστιν#2"): the lines of token_fixes, role_fixes, alt_context … — tools/key_check.py proves
+that every such line still means the same word."""
+def insert_tokens(d, pos, words, sc=None):
+    """words go before the present token number pos (0-based); sc = the section that receives them"""
+    k = len(words); W = d['W']; near = W[pos - 1] if pos else W[0]
+    mv = lambda i: i + k if i >= pos else i              # 0-based numbers
+    for j, f in enumerate(words): W.insert(pos + j, [f, near[1], near[2], '', ''])
+    for pg in d['pages']:
+        for s in pg[1]:
+            x, y = s[2]                                  # 1-based, inclusive
+            if s is sc: s[2] = [x, y + k]
+            elif x - 1 >= pos: s[2] = [x + k, y + k]
+            elif y > pos: s[2] = [x, y + k]
+    if d.get('C'): d['C'] = [[mv(c[0]), c[1], [mv(i) for i in c[2]], [mv(i) for i in c[3]]] + c[4:] for c in d['C']]
+    if d.get('I'): d['I'] = [[[mv(i) for i in x[0]]] + x[1:] for x in d['I']]
+    if d.get('PC'): d['PC'] = {str(mv(int(i))): v for i, v in d['PC'].items()}
+    for key in ('AC', 'TN'):                             # keyed by the 1-based number the page uses
+        if d.get(key): d[key] = {str(mv(int(i) - 1) + 1): v for i, v in d[key].items()}
+    for key in ('R', 'S', 'Q'):
+        if isinstance(d.get(key), str) and len(d[key]) == len(W) - k: d[key] = d[key][:pos] + '-' * k + d[key][pos:]
+
+def restored(text, d):
+    """numbers of the words put back into a published text (role_fixes.tsv, reason "… restored …"): GLAUx does not have
+    them, so the alignment of roles.py and provenance.py with GLAUx passes over them"""
+    import os
+    from token_select import token_hits
+    out = set(); f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'role_fixes.tsv')
+    for l in open(f, encoding='utf8'):
+        c = l.rstrip('\n').split('|')
+        if c[0] == text and len(c) > 4 and "[ ] restored" in c[4]: out.update(token_hits(d, c[1], c[2]))
+    return out

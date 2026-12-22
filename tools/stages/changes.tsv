@@ -1,5 +1,5 @@
 # Changes in published texts and shared entries that were meant (tools/semdiff.py --strict refuses every other one).
-# text or shared file|field or entry|reason|date
+# shared file|entry|reason|date      (words of a text are declared one by one in token_changes.tsv; there is no line for a whole text)
 lexicon|βυθός|new headword form and meaning taken from the Parmenides (130d εἴς τινα βυθὸν φλυαρίας); the cards of Oeconomicus and Rouse keep theirs|2026-12-22
 lexicon|ἕδρα|meaning "place, position" added for Prm. 148e; the cards of the other texts keep theirs|2026-12-22
 12|ὑποτίθημι|aorist passive participle ὑποτεθείς added (Prm. 136b ὑποτεθεῖσιν); no form altered|2026-12-22

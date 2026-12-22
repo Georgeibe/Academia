@@ -269,16 +269,16 @@
   "A02": {
    "algo": {
     "stage definition": "31cfcfef12aa",
-    "stages.py:burnet_tsv": "960175a7532f",
+    "stages.py:burnet_tsv": "ade9d7c40a4a",
     "stages.py:mtp_diffs": "85b7c2d84430",
-    "tools/burnet_compare.py": "39561882a17b",
+    "tools/burnet_compare.py": "36bb1a984043",
     "tools/eval/mtp_corpus_compare.py": "c465c1c543ec"
    },
    "checked": {
     "burnet": 15261,
     "mtp": 201
    },
-   "commit": "d5e562d",
+   "commit": "e22dd0a",
    "counts": {
     "accepted": 1,
     "fixed": 0,
@@ -286,7 +286,7 @@
     "unresolved": 0
    },
    "data": {
-    "parmenides.json": "1b2451ce1293"
+    "parmenides.json": "daafb2777a7a"
    },
    "date": "2026-12-22",
    "decisions_sha": "ddb81df562bb",
@@ -297,7 +297,7 @@
     {
      "checked": 201,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/4babddc8e098/parmenides/A02/parmenides/mtp parmenides"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/parmenides/A02/parmenides/mtp parmenides"
      ],
      "error": "",
      "exit": 0,
@@ -308,11 +308,11 @@
      "program_sha": "c465c1c543ec",
      "reports": {
       "parmenides": {
-       "path": "/tmp/anagnosis_stages/4babddc8e098/parmenides/A02/parmenides/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/f21e94f41fc6/parmenides/A02/parmenides/mtp/diffs.tsv",
        "sha": "8c3e1edd8320"
       }
      },
-     "run_id": "60e74d9ecc7d",
+     "run_id": "094ef97b25ce",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -322,7 +322,7 @@
     {
      "checked": 15261,
      "cmd": [
-      "python3 tools/burnet_compare.py parmenides /tmp/gt/canonical-greekLit/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml /tmp/anagnosis_stages/4babddc8e098/parmenides/A02/parmenides/burnet"
+      "python3 tools/burnet_compare.py parmenides /tmp/gt/canonical-greekLit/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml /tmp/anagnosis_stages/f21e94f41fc6/parmenides/A02/parmenides/burnet"
      ],
      "error": "",
      "exit": 0,
@@ -330,14 +330,14 @@
      "found": 1,
      "name": "burnet",
      "program": "tools/burnet_compare.py",
-     "program_sha": "39561882a17b",
+     "program_sha": "36bb1a984043",
      "reports": {
       "parmenides": {
-       "path": "/tmp/anagnosis_stages/4babddc8e098/parmenides/A02/parmenides/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/f21e94f41fc6/parmenides/A02/parmenides/burnet.tsv",
        "sha": "f5069e029825"
       }
      },
-     "run_id": "60e74d9ecc7d",
+     "run_id": "094ef97b25ce",
      "sources": {
       "perseus_grc": {
        "sha": "e0c75d9e5856"
@@ -345,8 +345,8 @@
      }
     }
    ],
-   "receipt_sha": "c11a6dfdaee5",
-   "reports_confirmed": "2026-12-22T12:02:57",
+   "receipt_sha": "1f452eca4c7f",
+   "reports_confirmed": "2026-12-22T14:12:55",
    "rules": {
     "tools/text_corrections.tsv": "2c42086ca31b"
    },
@@ -2235,15 +2235,15 @@
    "algo": {
     "stage definition": "6e23c66e6b32",
     "tools/test_corpus.py": "53924a75da2e",
-    "tools/test_decisions.py": "661c9e06b279"
+    "tools/test_decisions.py": "439daa546e26"
    },
    "checked": {
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "d5e562d",
+   "commit": "e22dd0a",
    "data": {
-    "parmenides.json": "1b2451ce1293"
+    "parmenides.json": "daafb2777a7a"
    },
    "date": "2026-12-22",
    "evidence": "tools/stages/evidence/parmenides/A07.log",
@@ -3317,16 +3317,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "b70451d10cdd",
+    "tools/provenance.py": "5de158e07070",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 15698,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "d5e562d",
+   "commit": "fad5ab3",
    "data": {
-    "parmenides.json": "1b2451ce1293"
+    "parmenides.json": "daafb2777a7a"
    },
    "date": "2026-12-22",
    "evidence": "tools/stages/evidence/parmenides/A09.log",
@@ -3334,7 +3334,7 @@
     "provenance": 0,
     "python3 tools/test_provenance.py": 0
    },
-   "log_sha": "adccd6f57f62",
+   "log_sha": "51b8df530cce",
    "rules": {
     "tools/review_log.tsv": "3c4a8c0c1a4b"
    },
@@ -3758,9 +3758,9 @@
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "66029503ea20",
     "tools/hortative.py": "83523fadb4a0",
-    "tools/idioms.py": "c6bbbc76ecf8",
+    "tools/idioms.py": "fcdc10b42194",
     "tools/prep_cases.py": "0d4f3e2bd1e3",
-    "tools/roles.py": "0cbfe81e6fa5",
+    "tools/roles.py": "4bdee0f9335d",
     "tools/test_data.py": "ac752a85c5c3"
    },
    "checked": {
@@ -3768,9 +3768,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 17191
    },
-   "commit": "d5e562d",
+   "commit": "fad5ab3",
    "data": {
-    "parmenides.json": "1b2451ce1293"
+    "parmenides.json": "daafb2777a7a"
    },
    "date": "2026-12-22",
    "evidence": "tools/stages/evidence/parmenides/A10.log",
@@ -3779,7 +3779,7 @@
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
-   "log_sha": "d9383763021f",
+   "log_sha": "1fe12c2e37bc",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -4405,7 +4405,7 @@
      "όλα": "2ba161033143",
      "όλον": "1163c734615e",
      "όλου": "4b4a8e1085d1",
-     "όλῳ": "f28dfbe08f06",
+     "όλῳ": "22e02923424b",
      "όμοιά": "443d28ced30e",
      "όμοια": "651e2f220348",
      "όμοιον": "3cd58ea6d227",

@@ -1,0 +1,6 @@
+# Work that is finished: read this before starting a check, and do not repeat what stands here. A check is repeated only if its input changed
+# (stages.py status shows it), if a new error class is found, or if the owner asks.
+# date|what|scope|result|where the evidence is|what is NOT covered by it
+2026-12-22|Burnet's critical signs missing on the site|all 17 dialogues published before the Parmenides; 197 places in 14 of them|every place seen on the page image; 189 passages (293 words) restored with cards and members, 8 signs added; tools/eval/missing_signs.py finds nothing|tools/stages/restored_signs.tsv, tools/print_register.py, token_changes.tsv|the cards were given by the main AI and compared with Morpheus and Lemming; no person has read them
+2026-12-22|Audit against a reference built on the MTP text|Theaetetus, Sophist, Statesman|the Greek is equivalent, no rebuild; small corrections applied (3 iota subscripts, 1 card, 7 stops)|tools/stages/audit_2026-12-22_tht_sph_plt.md|the section cuts of the English and Russian translations (list: audit_2026-12-22_tr_cuts.tsv; branch translation-alignment)
+2026-12-22|Seven changes of members found by the comparison, read again in context|Phd. 67d, Chrm. 175e, Prt. 356e, Smp. 202d and 218c, Sph. 245b, Tht. 210b|all seven right|tools/stages/token_changes.tsv|-

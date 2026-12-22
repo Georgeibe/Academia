@@ -30,12 +30,22 @@ try:
             [('ἑβδομήκοντα', 'm--------', 'ATR', 2), ('ἔτη', 'n-p---na-', 'SBJ', 0), ('τὸ', 'l-s---na-', 'ATR', 4), ('μέρος', 'n-s---na-', 'SBJ', 0)], 1)))
     src = src.replace("GX = '/tmp/gt/glaux/xml/'", f'GX = {xml!r}').replace("TEXTS = {", "TEXTS = {'demo': ('9999-001', None), ", 1)
     open(os.path.join(T, 'tools', 'roles.py'), 'w', encoding='utf8').write(src)
+    [shutil.copy(os.path.join(here, x), os.path.join(T, 'tools', x)) for x in ('insert_tokens.py', 'token_select.py')]; w('tools/role_fixes.tsv', '# none\n')
     def roles(): r = subprocess.run([sys.executable, os.path.join(T, 'tools', 'roles.py'), 'demo'], capture_output=True, text=True); return r.returncode, r.stdout + r.stderr, json.load(open(os.path.join(T, 'data/demo.json')))['R']
     rc, out, R = roles(); ok('F3 roles.py without corrections: the member comes from the tree', rc == 0 and R[3] == 's', (out, R))
     w('tools/role_fixes.tsv', '# c\ndemo|1.1|μέρος|d|adverbial accusative\n'); rc, out, R = roles()
     ok('F3 roles.py applies tools/role_fixes.tsv (τὸ σὸν μέρος, Crit. 45d, was shown as a subject)', rc == 0 and R[3] == 'd' and R[1] == 's' and 'hand corrections: 1' in out, (out, R))
     w('tools/role_fixes.tsv', 'demo|1.1|μέρος#2|d|x\n'); rc, out, R = roles(); ok('F3 a correction that names no word of the section stops the run', rc != 0 and 'no such word' in out, out)
     w('tools/role_fixes.tsv', 'demo|1.1|μέρος|z|x\n'); rc, out, R = roles(); ok('F3 an unknown member code stops the run', rc != 0, out)
+    # words put back into a published text (Burnet's [ ]): what is tied to the others moves along, GLAUx is aligned past them
+    sp = importlib.util.spec_from_file_location('it', os.path.join(here, 'insert_tokens.py')); IT = importlib.util.module_from_spec(sp); sp.loader.exec_module(IT)
+    d = {'W': [[x, 0, 0, '', ''] for x in 'abcd'], 'pages': [['1', [[1, 'a b', [1, 2]], [2, 'c d', [3, 4]]]]], 'R': 'sopd', 'S': 'xXxx', 'Q': 'iaia', 'C': [[2, 'k', [3], [1]]], 'I': [[[1, 2], 'e']], 'PC': {'2': 'g'}, 'AC': {'3': 1}, 'TN': {'1': 2}}
+    IT.insert_tokens(d, 2, ['y', 'z'], d['pages'][0][1][1])
+    ok('F10 insert_tokens at the start of a section', [x[0] for x in d['W']] == list('abyzcd') and [q[2] for q in d['pages'][0][1]] == [[1, 2], [3, 6]] and d['R'] == 'so--pd' and d['S'] == 'xX--xx' and d['Q'] == 'ia--ia' and d['C'] == [[4, 'k', [5], [1]]] and d['I'] == [[[1, 4], 'e']] and d['PC'] == {'4': 'g'} and d['AC'] == {'5': 1} and d['TN'] == {'1': 2}, d)
+    IT.insert_tokens(d, 2, ['q'], d['pages'][0][1][0]); ok('F10 insert_tokens at the end of a section', [q[2] for q in d['pages'][0][1]] == [[1, 3], [4, 7]] and d['R'] == 'so---pd', d)
+    D3 = json.loads(json.dumps(D)); D3['W'].insert(2, ['τὸ', 0, 0, '', '']); D3['pages'] = [['1', [[1, 'ἑβδομήκοντα ἔτη [τὸ] τὸ μέρος', [1, 5]]]]]; w('data/demo.json', D3)
+    w('tools/role_fixes.tsv', "demo|1.1|τὸ#1|t|word in Burnet's [ ] restored 2026-12-22\n"); rc, out, R = roles(); ok('F10 roles.py: a restored word does not take the place of the word GLAUx has', rc == 0 and len(R) == 5 and R[3] == 't' and R[4] == 's' and 'aligned 4 of 4' in out, (out, R))
+    w('data/demo.json', D)
     # speaker_check.py: a label that only repeats the speaker of the section before is not a change of speaker
     shutil.copy(os.path.join(here, 'speaker_check.py'), os.path.join(T, 'tools'))
     D2 = dict(D, pages=[['1', [[1, 'α β', [1, 2]], [2, 'γ δ', [3, 4]]]]], tr={'en': {'1a': 'Soc. One. Cri. Two. Soc. Three goes on', '1b': 'Soc. and on. Cri. Four.'}})

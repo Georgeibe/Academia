@@ -1,35 +1,35 @@
 {
- "commit": "b3e70ce",
+ "commit": "fad5ab3",
  "data": {
-  "charmides.json": "3e93a47531a8"
+  "charmides.json": "1139cf1470dd"
  },
- "date": "2026-12-21",
- "items_sha": "ae359f742ccf",
+ "date": "2026-12-22",
+ "items_sha": "4ff71831e96c",
  "mode": "delta",
  "producers": [
   {
-   "checked": 876,
+   "checked": 877,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 876,
+   "expected": 877,
    "found": 35,
    "name": "new_lemmas",
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "charmides": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/charmides/A08/charmides/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/f21e94f41fc6/charmides/A08/charmides/new_lemmas.tsv",
      "sha": "c6b04ab7c3d0"
     }
    },
-   "run_id": "f4443d542eaa",
+   "run_id": "9f18072a2622",
    "sources": {}
   }
  ],
- "run_id": "f4443d542eaa",
+ "run_id": "9f18072a2622",
  "snapshot": {
   "lemmas": {
    "·ἐπεί": "7e9cb107b7cc",
@@ -633,6 +633,7 @@
    "ἀπογράφω": "055598674cf3",
    "ἀποδέχομαι": "7f3d29d3c4ec",
    "ἀποδίδωμι": "a8431a5d3bf8",
+   "ἀποδείκνυμι": "c1e2b64854e7",
    "ἀποδύνω": "49151518b69d",
    "ἀποδύω": "6c2b06fe2ab3",
    "ἀποθνῄσκω": "6eb069001c8d",

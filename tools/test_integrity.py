@@ -34,11 +34,11 @@ ok('derived analyses are counted apart', c(AF={'τι': []}) == {'other analyses'
 ok('an analysis', c(P=[['p0'], ['p1'], ['pX']]) == {'analysis'}); ok('a translation', c(tr={'en': {'17a': 'Law?'}}) == {'translation en'}); ok('a sentence member', c(R='npo') == {'sentence members'})
 ok('the Greek', 'section text and borders' in c(g='τί ἐστι νόμος')); ok('review status', c(Q='iia') == {'source and review status'})
 G = os.path.join(T, 'repo'); g = lambda *x: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *x], cwd=G, capture_output=True, text=True)
-os.makedirs(os.path.join(G, 'data')); os.makedirs(os.path.join(G, 'tools/stages')); shutil.copy(os.path.join(H, 'semdiff.py'), os.path.join(G, 'tools'))
+os.makedirs(os.path.join(G, 'data')); os.makedirs(os.path.join(G, 'tools/stages')); [shutil.copy(os.path.join(H, x), os.path.join(G, 'tools')) for x in ('semdiff.py', 'key_check.py', 'token_select.py')]
 wr = lambda f, x: open(os.path.join(G, f), 'w', encoding='utf8').write(x if isinstance(x, str) else json.dumps(x)); wr('data/demo.json', a); wr('data/nouns.json', {'νόμος': [2]}); g('init', '-q'); g('add', '-A'); g('commit', '-qm', 'x')
 run = lambda: subprocess.run([sys.executable, 'tools/semdiff.py', 'HEAD', '--strict'], cwd=G, capture_output=True, text=True).returncode
 wr('data/new.json', text()); wr('data/nouns.json', {'νόμος': [2], 'ἅψις': [3]}); ok('a new text and a new table entry → accepted', run() == 0)
-wr('data/demo.json', text(R='npo')); ok('another text changed → refused', run() == 1); wr('tools/stages/changes.tsv', 'demo|sentence members|r|d\n'); ok('… declared → accepted', run() == 0)
+wr('data/demo.json', text(R='npo')); ok('another text changed → refused', run() == 1); wr('tools/stages/changes.tsv', 'demo|sentence members|r|d\n'); ok('… a line for the whole text allows nothing', run() == 1); wr('tools/stages/token_changes.tsv', 'demo|17.1|νόμος#1|sentence member|s|o|r|d\n'); ok('… declared for this word and value → accepted', run() == 0)
 wr('data/nouns.json', {'νόμος': [1], 'ἅψις': [3]}); ok('a shared table entry altered → refused', run() == 1)
 # --- ledger
 os.environ['ANAGNOSIS_ROOT'] = T; import checks as C
@@ -49,4 +49,19 @@ ok('a full check of all words', led('demo|word cards|agents-full|3|3|d|n') == ''
 ok('"full" with a part → refused', 'sample' in led('demo|word cards|main-full|2|3|d|n')); ok('a sample stays a sample', led('demo|word cards|sample|2|3|d|n') == '')
 ok('wrong total → refused', 'another state' in led('demo|word cards|agents-full|9|9|d|n')); ok('human without a signature → refused', 'signed' in led('demo|word cards|human|3|3|d|n'))
 w('tools/review_log.tsv', 'demo|all|ai|d|every card\n'); ok('review_log "all" resting on a sample → refused', 'does not say by whom' in led('demo|word cards|sample|2|3|d|n')); ok('an unknown kind → refused', 'kind' in led('demo|word cards|ai|3|3|d|n'))
+# --- one register of page images
+import print_register as PR
+PR.R = T; w('data/demo.json', json.dumps(text())); pc = 'demo|17a|τί [ἐστι] νόμος|Burnet; leaf n1|Claude (AI)|d\n'; rs = 'demo|17a|τί ⟦ἐστι⟧ νόμος|τί [ἐστι] νόμος|scan, n1|restored|r\n'
+w('tools/text_corrections.tsv', 'demo|17.1|τί νόμος|τί [ἐστι] νόμος|omission|Burnet|words Burnet prints in his text in [ ]: restored|after τί: ἐστι\n')
+def reg(a, b): w('tools/stages/print_checks.tsv', a); w('tools/stages/restored_signs.tsv', b); return ' '.join(PR.problems()[0])
+ok('a restored word with its page in either file', reg(pc, '') == '' and reg('', rs) == '', reg('', rs)); ok('the same sign in both files → refused', 'both files' in reg(pc, rs))
+ok('a restored word without a page → refused', 'no page is recorded' in reg('', '')); ok('a place that does not exist → refused', 'no such section' in reg('', rs + rs.replace('17a', '99b')))
+# --- check.sh: what could not run is not a pass
+S = os.path.join(T, 'chk'); os.makedirs(os.path.join(S, 'tools')); os.makedirs(os.path.join(S, 'bin')); shutil.copy(os.path.join(H, 'check.sh'), os.path.join(S, 'tools'))
+def chk(body, *a):
+    p = os.path.join(S, 'bin', 'python3'); open(p, 'w').write('#!/bin/bash\n' + body + '\n'); os.chmod(p, 0o755)
+    r = subprocess.run(['bash', 'tools/check.sh', *a], cwd=S, env=dict(os.environ, PATH=os.path.join(S, 'bin') + ':' + os.environ['PATH']), capture_output=True, text=True); return r.returncode, r.stdout
+ok('check.sh: everything ran → 0', chk('exit 0')[0] == 0 and 'ALL CHECKS PASSED' in chk('exit 0')[1]); ok('check.sh: a failure → 1', chk('[[ "$1" == *test_corpus* ]] && exit 1; exit 0')[0] == 1)
+q = chk('[[ "$1" == *verbs_vs_lemming* ]] && echo "SKIPPED: no Lemming database"; exit 0'); ok('check.sh: one check could not run → 3, not a pass', q[0] == 3 and 'ALL CHECKS PASSED' not in q[1] and 'INCOMPLETE' in q[1], q)
+q = chk('[[ "$1" == *test_browser* ]] && exit 2; exit 0'); ok('check.sh: no browser → 3', q[0] == 3, q); ok('check.sh --no-browser → 3', chk('exit 0', '--no-browser')[0] == 3)
 shutil.rmtree(T); print(f'origin, other texts, ledger: FAIL {bad}'); sys.exit(1 if bad else 0)

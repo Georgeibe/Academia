@@ -1652,19 +1652,19 @@
    "algo": {
     "stage definition": "6e23c66e6b32",
     "tools/test_corpus.py": "53924a75da2e",
-    "tools/test_decisions.py": "661c9e06b279"
+    "tools/test_decisions.py": "439daa546e26"
    },
    "checked": {
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "38ff62c",
+   "commit": "e22dd0a",
    "data": {
     "cyropaedia-1.json": "b0bd923ba105",
     "cyropaedia-2.json": "1669417560a9",
     "cyropaedia-3.json": "4a2e1d68acb5",
     "cyropaedia-4.json": "29bae3fccd46",
-    "cyropaedia-5.json": "44cc9bd04038",
+    "cyropaedia-5.json": "6c83823dc163",
     "cyropaedia-6.json": "35a3dc15ecdc",
     "cyropaedia-7.json": "1902e6ecd3dc",
     "cyropaedia-8.json": "d588254589de"
@@ -3100,20 +3100,20 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "b70451d10cdd",
+    "tools/provenance.py": "5de158e07070",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 79758,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "38ff62c",
+   "commit": "fad5ab3",
    "data": {
     "cyropaedia-1.json": "b0bd923ba105",
     "cyropaedia-2.json": "1669417560a9",
     "cyropaedia-3.json": "4a2e1d68acb5",
     "cyropaedia-4.json": "29bae3fccd46",
-    "cyropaedia-5.json": "44cc9bd04038",
+    "cyropaedia-5.json": "6c83823dc163",
     "cyropaedia-6.json": "35a3dc15ecdc",
     "cyropaedia-7.json": "1902e6ecd3dc",
     "cyropaedia-8.json": "d588254589de"
@@ -3124,7 +3124,7 @@
     "provenance": 0,
     "python3 tools/test_provenance.py": 0
    },
-   "log_sha": "ebe83edd5113",
+   "log_sha": "6b4d668d8884",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -5964,9 +5964,9 @@
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "66029503ea20",
     "tools/hortative.py": "83523fadb4a0",
-    "tools/idioms.py": "c6bbbc76ecf8",
+    "tools/idioms.py": "fcdc10b42194",
     "tools/prep_cases.py": "0d4f3e2bd1e3",
-    "tools/roles.py": "0cbfe81e6fa5",
+    "tools/roles.py": "4bdee0f9335d",
     "tools/test_data.py": "ac752a85c5c3"
    },
    "checked": {
@@ -5974,13 +5974,13 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 91657
    },
-   "commit": "38ff62c",
+   "commit": "fad5ab3",
    "data": {
     "cyropaedia-1.json": "b0bd923ba105",
     "cyropaedia-2.json": "1669417560a9",
     "cyropaedia-3.json": "4a2e1d68acb5",
     "cyropaedia-4.json": "29bae3fccd46",
-    "cyropaedia-5.json": "44cc9bd04038",
+    "cyropaedia-5.json": "6c83823dc163",
     "cyropaedia-6.json": "35a3dc15ecdc",
     "cyropaedia-7.json": "1902e6ecd3dc",
     "cyropaedia-8.json": "d588254589de"
@@ -5992,7 +5992,7 @@
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
-   "log_sha": "79e5d14fd9b0",
+   "log_sha": "8f17127ea7b3",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "c2087303c742",
@@ -10233,7 +10233,7 @@
      "5:ωφελήσω": "72640c1181d4",
      "5:ό": "0ffbae4858e5",
      "5:όλου": "4b4a8e1085d1",
-     "5:όλῳ": "f28dfbe08f06",
+     "5:όλῳ": "22e02923424b",
      "5:όμματα": "ea347c9b98c0",
      "5:όμοροι": "0f6c5e206724",
      "5:όν": "8f29386f4147",
