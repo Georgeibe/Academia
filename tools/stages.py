@@ -323,9 +323,9 @@ def nth(it):
 def par_edition(X, log):
     """burnet_compare.py for an edition in books, chapters and sections (Marchant's Xenophon as typed by Perseus)"""
     it = [(f'edition:{X.name}:{r[1]}:{r[0].replace(" ", "_")}:{h("|".join(r[2:4]))[:6]}', f'sec:{X.pre}{r[1]}', f'{r[0]}: site «{r[2]}» / Perseus «{r[3]}»') for r in rows(os.path.join(X.out, 'edition.tsv'), '\t')[1:]]
-    return nth(it), *count_words(X, log)
-def count_words(X, log):
-    m = re.search(r'(\d+) site tokens', log) or re.search(r', (\d+) looked up', log); return int(m.group(1)) if m else 0, sum(len([t for t in s_[1].split() if re.search(r'\w', t)]) for p in X.d['pages'] for s_ in p[1])
+    return nth(it), *count_words(X, log, True)
+def count_words(X, log, gaps=False):
+    m = re.search(r'(\d+) site tokens', log) or re.search(r', (\d+) looked up', log); return int(m.group(1)) if m else 0, sum(len([t for t in s_[1].split() if re.search(r'\w|…\]' if gaps else r'\w', t)]) for p in X.d['pages'] for s_ in p[1])      # […] = a gap: burnet_compare.py counts the token, print_compare.py only words
 def par_print(X, log):
     it = [(f'print:{X.name}:{r[1]}:{r[0].replace(" ", "_")}:{h("|".join(r[2:4]))[:6]}', f'sec:{X.pre}{r[1]}', f'{r[0]}: site «{r[2]}» / print (OCR) «{r[3]}» · word {r[4]} · {r[5]}') for r in rows(os.path.join(X.out, 'print.tsv'), '\t')[1:]]
     return nth(it), *count_words(X, log)
