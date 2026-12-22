@@ -23,7 +23,7 @@ One list for all sessions. Nothing here is begun without the owner's word ("chec
 | 1 | Crito | translations read; Russian text replaced by the print of 1903 and read again (23 December 2026); nothing open |
 | 2 | Parmenides | translations read (branch `translation-review`) |
 | 3 | Anabasis I–VII | translations read (branch `translation-review`); left: A06, A08, A12 for the whole text (row 6) |
-| 4 | the smaller works of Xenophon: Apology, Symposium, Oeconomicus, Memorabilia, Cyropaedia | first the print with its signs (row 7), then the translations |
+| 4 | the smaller works of Xenophon: Apology, Symposium, Oeconomicus, Memorabilia, Cyropaedia | Apology, Symposium, Oeconomicus: translations read (branch `xenophon-small-translations`, 23 December 2026, not published); left there: the signs of the print (row 7; seen on the page: Oec. 17.14 [τὴν τροφὴν], leaf n225, Symp. 8.35 [πόλει], leaf n277 of archive.org xenophontisopera02xeno; the Perseus file has 15 such places in the Oeconomicus, 7 in the Symposium), then a look at the translations of those places. Memorabilia, Cyropaedia: nothing yet |
 | 5 | the other dialogues of Plato in the order of the site | remaining cuts and misprints (rows 2, 4) together with the reading |
 
 1–4 in this order by the owner's instruction of 22 December 2026; 5 is a proposal.
