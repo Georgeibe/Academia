@@ -58,7 +58,7 @@ A change of design or code touches no stage.
 | A02 | textual comparison; every difference read on the printed page | reviewed | `mtp_corpus_compare.py`, `burnet_compare.py`; profile `prose`: `print_compare.py`; judging a difference there: skill `anagnosis-prose-collation` |
 | A03 | Burnet's critical signs | reviewed | `mtp_critical_signs.py` |
 | A04 | sections / Stephanus pagination | automatic | built-in |
-| A05 | translations and speakers | reviewed | `speaker_check.py` (after A02); profile `prose`: `tr_align.py --greek` and a reading of every section (`tr_read.py`) |
+| A05 | translations: complete, words kept, speakers, cuts at the speeches, cuts by the sense, sense beside the Greek | reviewed | `speaker_check.py`, `speaker_align.py`, `tr_align.py --greek --dialogue` (after A02), built-in `cuts_read`; profile `prose`: `tr_align.py --greek`, built-in `tr_read` (every section read) |
 | A06 | morphology: every difference from Morpheus and Lemming | reviewed | `morph_check.py`, `lemming_six.py` + `lemming_six_flag.py` |
 | A07 | known error classes | automatic | `test_corpus.py`, `test_decisions.py` |
 | A08 | new lemmas: headword, three languages, tables | reviewed | built-in list of lemmas found in no other text |

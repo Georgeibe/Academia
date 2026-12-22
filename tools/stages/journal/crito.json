@@ -136,7 +136,7 @@
     "burnet": 4175,
     "mtp": 59
    },
-   "commit": "92d796c",
+   "commit": "e62112b",
    "counts": {
     "accepted": 2,
     "fixed": 0,
@@ -144,7 +144,7 @@
     "unresolved": 0
    },
    "data": {
-    "crito.json": "58da6ac7fc2f"
+    "crito.json": "f0169f0130a0"
    },
    "date": "2026-12-22",
    "decisions_sha": "e52ed2317365",
@@ -155,7 +155,7 @@
     {
      "checked": 59,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/4babddc8e098/crito/A02/crito/mtp crito"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/crito/A02/crito/mtp crito"
      ],
      "error": "",
      "exit": 0,
@@ -166,11 +166,11 @@
      "program_sha": "c465c1c543ec",
      "reports": {
       "crito": {
-       "path": "/tmp/anagnosis_stages/4babddc8e098/crito/A02/crito/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/f21e94f41fc6/crito/A02/crito/mtp/diffs.tsv",
        "sha": "7f0e5d36259a"
       }
      },
-     "run_id": "c5d051f293ee",
+     "run_id": "3e2a256704e4",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -180,7 +180,7 @@
     {
      "checked": 4175,
      "cmd": [
-      "python3 tools/burnet_compare.py crito /tmp/gt/canonical-greekLit/data/tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml /tmp/anagnosis_stages/4babddc8e098/crito/A02/crito/burnet"
+      "python3 tools/burnet_compare.py crito /tmp/gt/canonical-greekLit/data/tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml /tmp/anagnosis_stages/f21e94f41fc6/crito/A02/crito/burnet"
      ],
      "error": "",
      "exit": 0,
@@ -191,11 +191,11 @@
      "program_sha": "766f0df9873f",
      "reports": {
       "crito": {
-       "path": "/tmp/anagnosis_stages/4babddc8e098/crito/A02/crito/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/f21e94f41fc6/crito/A02/crito/burnet.tsv",
        "sha": "48218e6dbcc2"
       }
      },
-     "run_id": "c5d051f293ee",
+     "run_id": "3e2a256704e4",
      "sources": {
       "perseus_grc": {
        "sha": "8083e9b4dadf"
@@ -203,8 +203,8 @@
      }
     }
    ],
-   "receipt_sha": "4db692c8f6a0",
-   "reports_confirmed": "2026-12-22T14:57:46",
+   "receipt_sha": "063ccc78c27b",
+   "reports_confirmed": "2026-12-22T15:20:33",
    "rules": {
     "tools/text_corrections.tsv": "e47e8387f5de"
    },
@@ -491,34 +491,42 @@
   },
   "A05": {
    "algo": {
-    "stage definition": "f64697de1a48",
+    "stage definition": "f18830b82d7d",
+    "stages.py:cuts": "66fcd4a0ef8c",
+    "stages.py:cuts_read": "4acd8f5c8b9e",
     "stages.py:speaker_lines": "64c144d1f9b7",
+    "stages.py:speech_cuts": "b306abcf4ba0",
+    "tools/speaker_align.py": "e028ff36272a",
     "tools/speaker_check.py": "fe7cab298971",
-    "tools/tr_check.py": "18244b73ce97"
+    "tools/tr_align.py": "7f275ea8875c",
+    "tools/tr_check.py": "18244b73ce97",
+    "tools/tr_moves.py": "64df8f9df3ab"
    },
    "checked": {
-    "speakers": 177
+    "cuts": 177,
+    "speakers": 177,
+    "speech_cuts": 177
    },
-   "commit": "92d796c",
+   "commit": "e62112b",
    "counts": {
-    "accepted": 0,
+    "accepted": 25,
     "fixed": 0,
-    "found": 0,
+    "found": 25,
     "unresolved": 0
    },
    "data": {
-    "crito.json": "58da6ac7fc2f"
+    "crito.json": "3c237b05dbf2"
    },
    "date": "2026-12-22",
-   "decisions_sha": null,
+   "decisions_sha": "0dc084389cb8",
    "evidence": "tools/stages/evidence/crito/A05.decisions.tsv",
-   "items_sha": "1d752c7940c2",
+   "items_sha": "0555b1f7615e",
    "mode": "full",
    "producers": [
     {
      "checked": 177,
      "cmd": [
-      "python3 tools/speaker_check.py crito /tmp/anagnosis_stages/4babddc8e098/crito/A02/crito/burnet_speakers.json"
+      "python3 tools/speaker_check.py crito /tmp/anagnosis_stages/f21e94f41fc6/crito/A02/crito/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -529,22 +537,68 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "crito": {
-       "path": "/tmp/anagnosis_stages/4babddc8e098/crito/A05/crito/speakers.log",
+       "path": "/tmp/anagnosis_stages/f21e94f41fc6/crito/A05/crito/speakers.log",
        "sha": "d3533a34a4f7"
       }
      },
-     "run_id": "402cf7311443",
+     "run_id": "e955691a749d",
      "sources": {
       "perseus_grc": {
        "sha": "8083e9b4dadf"
       }
      }
+    },
+    {
+     "checked": 177,
+     "cmd": [
+      "python3 tools/speaker_align.py crito /tmp/anagnosis_stages/f21e94f41fc6/crito/A02/crito/burnet_speakers.json"
+     ],
+     "error": "",
+     "exit": 0,
+     "expected": 177,
+     "found": 1,
+     "name": "speech_cuts",
+     "program": "tools/speaker_align.py",
+     "program_sha": "e028ff36272a",
+     "reports": {
+      "crito": {
+       "path": "/tmp/anagnosis_stages/f21e94f41fc6/crito/A05/crito/speech_cuts.log",
+       "sha": "32a898603ed9"
+      }
+     },
+     "run_id": "e955691a749d",
+     "sources": {
+      "perseus_grc": {
+       "sha": "8083e9b4dadf"
+      }
+     }
+    },
+    {
+     "checked": 177,
+     "cmd": [
+      "python3 tools/tr_align.py --greek crito"
+     ],
+     "error": "",
+     "exit": 0,
+     "expected": 177,
+     "found": 24,
+     "name": "cuts",
+     "program": "tools/tr_align.py",
+     "program_sha": "7f275ea8875c",
+     "reports": {
+      "crito": {
+       "path": "/tmp/anagnosis_stages/f21e94f41fc6/crito/A05/crito/cuts.log",
+       "sha": "66cfab70694c"
+      }
+     },
+     "run_id": "e955691a749d",
+     "sources": {}
     }
    ],
-   "receipt_sha": "22063c41a3f5",
-   "reports_confirmed": "2026-12-22T14:57:47",
+   "receipt_sha": "661244bbfb7d",
+   "reports_confirmed": "2026-12-22T15:29:05",
    "rules": {
-    "tools/tr_section_moves.tsv": "29f48c168ca1",
+    "tools/tr_section_moves.tsv": "6c6c5e24bdac",
     "tools/tr_typos.tsv": "8d05f9ecec36"
    },
    "snapshot": {
@@ -553,63 +607,63 @@
     },
     "tr": {
      "en:43a": "cf258fb51fd1",
-     "en:43b": "0dfa630eb915",
-     "en:43c": "64146dcad8d7",
-     "en:43d": "6814d256cffe",
-     "en:44a": "70fedc8018b9",
-     "en:44b": "b8d18a06531f",
+     "en:43b": "65df2fc1b7b5",
+     "en:43c": "057eb72b98ce",
+     "en:43d": "7ac89b3d4ffc",
+     "en:44a": "8e89a1adbd36",
+     "en:44b": "3ceeba44e3a5",
      "en:44c": "e6ad19b28e93",
      "en:44d": "0aef479b1c70",
-     "en:44e": "dcc6c6eb1f1e",
-     "en:45a": "e8112005b7bc",
-     "en:45b": "cb4b84355d54",
-     "en:45c": "43588c927d0f",
-     "en:45d": "f51b16ba6ab2",
-     "en:45e": "8492695199b9",
+     "en:44e": "e8b898c458ed",
+     "en:45a": "15ffda912bc0",
+     "en:45b": "462577d2cca0",
+     "en:45c": "6ed74d980bd5",
+     "en:45d": "f45c7758be10",
+     "en:45e": "dca079b3bf7f",
      "en:46a": "d9550d07b9c9",
      "en:46b": "b6d540150378",
-     "en:46c": "056fceb32bae",
-     "en:46d": "f8276c0ad2d1",
-     "en:46e": "ede3d71f1f4c",
-     "en:47a": "9097c46d8dee",
+     "en:46c": "42e3b22a122f",
+     "en:46d": "b6750e9e1b64",
+     "en:46e": "8a9994c91fb0",
+     "en:47a": "407ea0c45058",
      "en:47b": "0ce238c93294",
-     "en:47c": "ce1ec3ccc7cd",
-     "en:47d": "dbe672b04f19",
-     "en:47e": "59eae7c10302",
-     "en:48a": "15356f7f2928",
-     "en:48b": "7a1596eb6cef",
+     "en:47c": "315bd2f2ede4",
+     "en:47d": "b63d87ff7996",
+     "en:47e": "daea49c9a38c",
+     "en:48a": "f24289cc7ce3",
+     "en:48b": "2bddd0d5b696",
      "en:48c": "87642c61188e",
-     "en:48d": "a37a2749a5cf",
-     "en:48e": "32dda5fcac3f",
-     "en:49a": "0eccbcf0ddc3",
-     "en:49b": "21199b403f8f",
+     "en:48d": "425e09533a72",
+     "en:48e": "72ca0711fb69",
+     "en:49a": "0b970ea38eeb",
+     "en:49b": "931e9fd82300",
      "en:49c": "c1e5a4b13b85",
-     "en:49d": "145c860e3395",
-     "en:49e": "6f446fcb2e5b",
-     "en:50a": "825ff83b715d",
-     "en:50b": "aaae89c5fa96",
-     "en:50c": "25acabeb83b8",
-     "en:50d": "210ef189f457",
-     "en:50e": "35fbeef8896e",
-     "en:51a": "4f9e8d930147",
-     "en:51b": "c9bf9efabd2d",
-     "en:51c": "c430fa91a334",
-     "en:51d": "12819e842c7e",
-     "en:51e": "133facb7398a",
-     "en:52a": "af424cb28541",
-     "en:52b": "eb22bcd50869",
-     "en:52c": "f7906e80bb3a",
+     "en:49d": "85cb30bf2c4e",
+     "en:49e": "4413f56b643c",
+     "en:50a": "bb8f1a06bdc0",
+     "en:50b": "39bf2e5f1f41",
+     "en:50c": "fd70c7d2f83b",
+     "en:50d": "c5748d3c8fc4",
+     "en:50e": "c434af3c9787",
+     "en:51a": "c3da071ec54a",
+     "en:51b": "d88763bbe5d1",
+     "en:51c": "f445ed7a9d82",
+     "en:51d": "d823d32091eb",
+     "en:51e": "7bc24d1bde9b",
+     "en:52a": "8f2449dae24c",
+     "en:52b": "63cd17e97815",
+     "en:52c": "e9655ad52f06",
      "en:52d": "bc3418911d47",
-     "en:52e": "6add896171b1",
-     "en:53a": "1f53e7f1f1ae",
-     "en:53b": "75c6579ae264",
-     "en:53c": "8d0a6432b0e1",
-     "en:53d": "62d396bbed27",
-     "en:53e": "44db815319b4",
-     "en:54a": "9829a05db96e",
-     "en:54b": "e10417a24e8c",
-     "en:54c": "9dfe15ad2f70",
-     "en:54d": "9b7507f9d001",
+     "en:52e": "007d016b6ae7",
+     "en:53a": "83d2b2fd47b9",
+     "en:53b": "70ddbb7aae4e",
+     "en:53c": "115165c03c94",
+     "en:53d": "21ae461dccf7",
+     "en:53e": "998c988c6cd3",
+     "en:54a": "1bad79dd9956",
+     "en:54b": "ebbca765cb77",
+     "en:54c": "193640cff080",
+     "en:54d": "cbc78b7412fb",
      "en:54e": "70a3138dc9bf",
      "ka:43a": "16e2e7b3653b",
      "ka:43b": "b105aae29923",
@@ -667,34 +721,34 @@
      "ka:53e": "b7e3734de509",
      "ka:54a": "631db167cbe3",
      "ka:54b": "d205fab4554e",
-     "ka:54c": "df50e7c728ab",
-     "ka:54d": "c961fca007c1",
+     "ka:54c": "646821c0cef2",
+     "ka:54d": "0b54c9685d6b",
      "ka:54e": "35420318a237",
      "ru:43a": "82ca38dfec48",
      "ru:43b": "e195e3e84a46",
      "ru:43c": "a89bbb09bf8f",
      "ru:43d": "311174b89d93",
      "ru:44a": "310b0dcfab1e",
-     "ru:44b": "d01e0c9c4f10",
-     "ru:44c": "892e95fd6a4e",
+     "ru:44b": "a71cd12af156",
+     "ru:44c": "124f9f657d88",
      "ru:44d": "22665a0071d9",
      "ru:44e": "d2a9f606098b",
      "ru:45a": "752acfa8db7b",
      "ru:45b": "6d86fdbef28e",
-     "ru:45c": "9e2848b56108",
-     "ru:45d": "145d082aa1d2",
-     "ru:45e": "eec9c20f04f6",
-     "ru:46a": "392c00f2bed0",
-     "ru:46b": "1e1c1dc41c89",
-     "ru:46c": "a2b5b93e7796",
-     "ru:46d": "830600d67924",
-     "ru:46e": "ea001f893714",
-     "ru:47a": "784e3ea277b6",
+     "ru:45c": "77c666010f7c",
+     "ru:45d": "33405acefa49",
+     "ru:45e": "120e1cc9b1ed",
+     "ru:46a": "a73fb41d8b76",
+     "ru:46b": "0075a00c149a",
+     "ru:46c": "792e420f8948",
+     "ru:46d": "49489fa9d166",
+     "ru:46e": "222a295631a8",
+     "ru:47a": "f389de8f66b8",
      "ru:47b": "619f4c3d1588",
      "ru:47c": "ed58fefcb558",
      "ru:47d": "09ff6562fa72",
-     "ru:47e": "8ec215af03e8",
-     "ru:48a": "a28fdd3d291d",
+     "ru:47e": "f1416ee1fd1d",
+     "ru:48a": "fba9ebec5294",
      "ru:48b": "62c6fa2f02ec",
      "ru:48c": "818095226082",
      "ru:48d": "cfd0283ede27",
@@ -705,29 +759,29 @@
      "ru:49d": "a5a4835da054",
      "ru:49e": "d066e82e7091",
      "ru:50a": "2573e25f6ec3",
-     "ru:50b": "9ab5f32ead66",
-     "ru:50c": "639341f614de",
-     "ru:50d": "6c75e918c856",
-     "ru:50e": "c221dfca95b0",
-     "ru:51a": "751212b424d8",
-     "ru:51b": "9e04dcadf91e",
-     "ru:51c": "538c4e86d2e9",
-     "ru:51d": "8526dcf93c51",
-     "ru:51e": "27b842d737c8",
-     "ru:52a": "db5a16c13b2c",
-     "ru:52b": "e8d3cd2631f6",
+     "ru:50b": "a139aac37553",
+     "ru:50c": "c2ebe7be669d",
+     "ru:50d": "6a51847fe025",
+     "ru:50e": "9ae78f723642",
+     "ru:51a": "d73bd0f561b1",
+     "ru:51b": "b0638540f8a5",
+     "ru:51c": "e753d856ea60",
+     "ru:51d": "0614a96e9f23",
+     "ru:51e": "4b9e3cefb24f",
+     "ru:52a": "d0c959dbd5ca",
+     "ru:52b": "da22d85acb3e",
      "ru:52c": "9e11015fc1aa",
      "ru:52d": "369736b31830",
-     "ru:52e": "0acae98053a8",
-     "ru:53a": "6fb5e2095a3f",
-     "ru:53b": "d0ef04e805bc",
-     "ru:53c": "092d58eec895",
-     "ru:53d": "bf88479f30cd",
-     "ru:53e": "ecebf130e010",
-     "ru:54a": "e3d37278b22d",
-     "ru:54b": "3dbf18f43040",
-     "ru:54c": "70ee95c210fa",
-     "ru:54d": "8fa70b2a99fe",
+     "ru:52e": "cdd7e9d13d01",
+     "ru:53a": "19ef4dd7edcc",
+     "ru:53b": "af52bcd651ab",
+     "ru:53c": "35a609afed91",
+     "ru:53d": "eb9f0c4ec4ce",
+     "ru:53e": "7cd1a9822e7e",
+     "ru:54a": "34048f2879b0",
+     "ru:54b": "b8c194ba086e",
+     "ru:54c": "f302537491d0",
+     "ru:54d": "54ba4d8209de",
      "ru:54e": "96788527cb15"
     }
    },

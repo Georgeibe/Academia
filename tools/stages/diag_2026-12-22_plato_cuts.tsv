@@ -1,6 +1,6 @@
 # Cuts of the translations standing in another speech than in the Greek (tools/speaker_align.py), all dialogues of Plato on the
 # site except the narrated ones (Apology, Charmides, Parmenides) and Theaetetus, Sophist, Statesman (repaired 2026-12-22).
-# DIAGNOSIS ONLY: nothing in these translations was changed. state: read = found for the first time now, read by Claude (AI) against
+# REPAIRED the same day on the branch translation-alignment-remaining (completed.tsv); the list shows the state before. state: read = found for the first time now, read by Claude (AI) against
 # the Greek 2026-12-22; known = in a section the old speaker_check.py had already reported, not read again.
 # kind: speech = the right place is certain; mid = inside a sentence, the place has to be chosen; none = the translation marks the speeches otherwise.
 # text|language|section|kind|words to move (+ = earlier)|the section starts now|the speech starts|state

@@ -1,0 +1,136 @@
+{
+ "commit": "e62112b",
+ "data": {
+  "euthyphro.json": "da4f9ec8a0d1"
+ },
+ "date": "2026-12-22",
+ "items_sha": "1d752c7940c2",
+ "mode": "delta",
+ "producers": [
+  {
+   "checked": 70,
+   "cmd": [
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/euthyphro/A02/euthyphro/mtp euthyphro"
+   ],
+   "error": "",
+   "exit": 0,
+   "expected": 70,
+   "found": 3,
+   "name": "mtp",
+   "program": "tools/eval/mtp_corpus_compare.py",
+   "program_sha": "c465c1c543ec",
+   "reports": {
+    "euthyphro": {
+     "path": "/tmp/anagnosis_stages/f21e94f41fc6/euthyphro/A02/euthyphro/mtp/diffs.tsv",
+     "sha": "5d6d1b1297d9"
+    }
+   },
+   "run_id": "500458b64b7f",
+   "sources": {
+    "mtp": {
+     "sha": "b20e39a70407"
+    }
+   }
+  },
+  {
+   "checked": 5170,
+   "cmd": [
+    "python3 tools/burnet_compare.py euthyphro /tmp/gt/canonical-greekLit/data/tlg0059/tlg001/tlg0059.tlg001.perseus-grc1.xml /tmp/anagnosis_stages/f21e94f41fc6/euthyphro/A02/euthyphro/burnet"
+   ],
+   "error": "",
+   "exit": 0,
+   "expected": 5170,
+   "found": 10,
+   "name": "burnet",
+   "program": "tools/burnet_compare.py",
+   "program_sha": "766f0df9873f",
+   "reports": {
+    "euthyphro": {
+     "path": "/tmp/anagnosis_stages/f21e94f41fc6/euthyphro/A02/euthyphro/burnet.tsv",
+     "sha": "e38e90d35a2b"
+    }
+   },
+   "run_id": "500458b64b7f",
+   "sources": {
+    "perseus_grc": {
+     "sha": "45ea0a0f2951"
+    }
+   }
+  }
+ ],
+ "run_id": "500458b64b7f",
+ "snapshot": {
+  "greek": {
+   "10.1": "2e8fcf2790a7",
+   "10.2": "f05b344b327a",
+   "10.3": "80817b460265",
+   "10.4": "165cf92c1f93",
+   "10.5": "3530a30fdf6d",
+   "11.1": "77e2a0c1357b",
+   "11.2": "f02680dde246",
+   "11.3": "b3bb39031163",
+   "11.4": "0e59e8435ad9",
+   "11.5": "b4ced6e04bf1",
+   "12.1": "3dd418c5363c",
+   "12.2": "10e8ca65e969",
+   "12.3": "2d3346ded70e",
+   "12.4": "9fac0af0fbc2",
+   "12.5": "fd14a6b91d81",
+   "13.1": "82f6fd2a4bf8",
+   "13.2": "dfa5340c2acc",
+   "13.3": "1f7482ceb641",
+   "13.4": "c92b934cbee1",
+   "13.5": "451d8ee70967",
+   "14.1": "aeed24b40acd",
+   "14.2": "944be001729e",
+   "14.3": "5d34c6883c12",
+   "14.4": "383dbf5defbf",
+   "14.5": "ef2192c7dc4e",
+   "15.1": "4b209d0660f1",
+   "15.2": "49b24db04a05",
+   "15.3": "a7be264f8c87",
+   "15.4": "184495250907",
+   "15.5": "75759c6176cf",
+   "16.1": "10d682bf6bd1",
+   "2.1": "0407eb80e255",
+   "2.2": "c9290b6b4df5",
+   "2.3": "4f2ea5f3a7cb",
+   "2.4": "c985d2ba2de7",
+   "3.1": "88548b835ac7",
+   "3.2": "ba0c4b3d91b0",
+   "3.3": "2dc3f4844e8c",
+   "3.4": "22f852de3767",
+   "3.5": "b99e42bd379c",
+   "4.1": "7cde2959a725",
+   "4.2": "ae071115e78f",
+   "4.3": "555997c37153",
+   "4.4": "23590afeb05e",
+   "4.5": "d6601282713a",
+   "5.1": "d742fc5d4fd1",
+   "5.2": "76ff0c7f8e69",
+   "5.3": "cb79a458e134",
+   "5.4": "95c762329f4c",
+   "5.5": "cf64818e91ed",
+   "6.1": "591eb4f292fa",
+   "6.2": "12008777d56d",
+   "6.3": "79507c85597a",
+   "6.4": "391b94235235",
+   "6.5": "1109af2a8915",
+   "7.1": "baffff4a215f",
+   "7.2": "65fb0bbbaf2e",
+   "7.3": "5be528fb04c3",
+   "7.4": "4c085592d65f",
+   "7.5": "61c46c2c346b",
+   "8.1": "12d294ef4731",
+   "8.2": "1dfdc402ed00",
+   "8.3": "875e674f5023",
+   "8.4": "ff748c65b233",
+   "8.5": "29bab2677663",
+   "9.1": "9f9a64b78eba",
+   "9.2": "11e5e3b274a3",
+   "9.3": "23330f3a7ba7",
+   "9.4": "d5ab045db6bc",
+   "9.5": "27fe3290df67"
+  }
+ }
+}

@@ -220,7 +220,19 @@ def chk_tr_read(work):
     import tr_read
     return tr_read.check(work)
 FULL_ONLY = {'tr_read'}        # belongs to the full check of a work; in a published text not yet checked in full only the changed passages are reviewed
-BUILTIN = {'tr_read': chk_tr_read, 'text_base': chk_text_base, 'sections': chk_sections, 'glosses': chk_glosses, 'provenance': chk_prov, 'syntax': chk_syntax, 'paradigms': chk_paradigms}
+def chk_cuts_read(work):
+    """programs see a wrong cut inside a speech about every second time, so for a managed text every cut of the historical translations
+    (en, ru) must have been read against the Greek, and the ledger (checks.tsv, object "section cuts LANG") must say by whom. The site's
+    own translations (ru2, ka) are written section by section; a legacy text is asked for the sections that changed, one by one"""
+    if works().get(work, {}).get('state') == 'legacy': return [], 0
+    led = rows(os.path.join(SD, 'checks.tsv')); err = []; n = 0
+    for pre, name, d in parts(work):
+        c = sum(len(p[1]) for p in d['pages']) - 1
+        for lang in (l for l in ('en', 'ru') if (d.get('tr') or {}).get(l)):
+            n += 1
+            if not any(len(r) == 7 and r[:2] == [name, f'section cuts {lang}'] and r[2] in ('agents-full', 'main-full', 'human') and r[3] == r[4] == str(c) for r in led): err.append(f'{name}: no line in tools/stages/checks.tsv says that all {c} section cuts of the translation {lang} were read against the Greek')
+    return err, n
+BUILTIN = {'tr_read': chk_tr_read, 'cuts_read': chk_cuts_read, 'text_base': chk_text_base, 'sections': chk_sections, 'glosses': chk_glosses, 'provenance': chk_prov, 'syntax': chk_syntax, 'paradigms': chk_paradigms}
 
 # ---------- external sources ----------
 def sources(): p = os.path.join(SD, 'sources.json'); return json.load(open(p, encoding='utf8')) if os.path.exists(p) else {}
@@ -332,6 +344,9 @@ def par_print(X, log):
 def par_punct(X, log):
     it = [(f'mark:{X.name}:{r[1]}:{re.sub(r"[ ?]", "_", r[0])}:{h("|".join(r[2:4]))[:6]}', f'sec:{X.pre}{r[1]}', f'{r[0]}: site «{r[2]}» / print (OCR) «{r[3]}» · word {r[4]} · {r[5]}') for r in rows(os.path.join(X.out, 'punct.tsv'), '\t')[1:]]
     return nth(it), *count_words(X, log)
+def par_speech_cuts(X, log):
+    it = [(f'speech:{X.name}:{r[1]}:{r[2]}:{h("|".join(r[3:]))[:6]}', f'tr:{X.pre}{r[1]}:{r[2]}', f'{r[3]} {r[4]} words: now «{r[5]}» / speech «{r[6]}»') for r in (l.split('\t') for l in log.splitlines()) if len(r) == 7 and r[0] == X.name]
+    m = re.search(r'^CHECKED\t(\d+)', log, re.M); return it, int(m.group(1)) if m else 0, X.nsec() * len(X.d.get('tr') or {})
 def par_cuts(X, log):
     it = [(f'cut:{X.name}:{r[1]}:{r[2]}:{h("|".join(r[3:]))[:6]}', f'tr:{X.pre}{r[1]}:{r[2]}', f'{r[3]} words (gain {r[4]}): {r[5]}') for r in (l.split('\t') for l in log.splitlines()) if len(r) == 6 and r[0] == X.name]
     m = re.search(r'^CHECKED\t(\d+)', log, re.M); return it, int(m.group(1)) if m else 0, X.nsec() * len(X.d.get('tr') or {})
@@ -356,7 +371,7 @@ def par_generic(X, log):
             i, k, w_ = (l.split('\t') + ['', ''])[1:4]; kk, _, rest = k.partition(':'); it.append((i, f'{kk}:{X.pre}{rest}' if kk in ('sec', 'lemma', 'form') else k, w_))
     m = re.search(r'^CHECKED\t(\d+)', log, re.M); return it, int(m.group(1)) if m else 0, X.nsec()
 PRODUCERS = {'align_glaux': prod_align_glaux, 'new_lemmas': prod_new_lemmas}
-PARSERS = {'mtp_diffs': par_mtp, 'burnet_tsv': par_burnet, 'critical_signs': par_signs, 'speaker_lines': par_speakers, 'morph_tsv': par_morph, 'lemming_flagged': par_lemming, 'generic': par_generic, 'edition_tsv': par_edition, 'print_tsv': par_print, 'punct_tsv': par_punct, 'cuts': par_cuts}
+PARSERS = {'mtp_diffs': par_mtp, 'burnet_tsv': par_burnet, 'critical_signs': par_signs, 'speaker_lines': par_speakers, 'morph_tsv': par_morph, 'lemming_flagged': par_lemming, 'generic': par_generic, 'edition_tsv': par_edition, 'print_tsv': par_print, 'punct_tsv': par_punct, 'cuts': par_cuts, 'speech_cuts': par_speech_cuts}
 
 def algo(st):
     """hashes of everything that decides the outcome of the stage: programs, built-in functions, the stage's own definition"""
@@ -628,7 +643,7 @@ def cmd_exec(a):
         if base is None: return block('no baseline: the text was not in the repository at the cutoff commit')
         ck = changed_keys(base, fp, st['depends']); keep = {d_[0] for d_ in rows(evp(a.work, a.stage, 'decisions'), '\t')}
         new = [i for i in items if i[1] in ck or (i[1] == 'text' and ck)]                                    # what the programs report in the changed passages
-        old = [(i['id'], i['key'], i['fp'], i['source'], i['what']) for i in read_items(a.work, a.stage) if i['id'] in keep and i['id'].startswith('chg:')]   # earlier, decided changes stay on record
+        old = [(i['id'], i['key'], i['fp'], i['source'], i['what']) for i in read_items(a.work, a.stage) if i['id'] in keep and (i['id'].startswith('chg:') or i['id'] in {x[0] for x in items})]   # earlier, decided changes stay on record
         items = old + new + [(f'chg:{c}:{k.split(":", 1)[-1]}:{nh}', k, item_fp(fp, st, k), 'change', f'{c} changed since {since}') for k, v in ck.items() for c, nh in v]
     else:      # a difference that was corrected is no longer reported: it stays on record as fixed, so that found = fixed + accepted + unresolved holds over the whole life of the stage
         got = {i[0] for i in items}; was = {i['id']: i for i in read_items(a.work, a.stage)}

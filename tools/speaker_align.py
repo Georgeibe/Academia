@@ -55,12 +55,16 @@ def diagnose(d, spk, lang):
     return out, len(G), len(L), len(M)
 def main():
     t, spk = sys.argv[1], json.load(open(sys.argv[2], encoding='utf8'))
-    if t in S.NARRATED: print(f'# {t}: narrated, nothing to align (tools/tr_align.py)', file=sys.stderr); return
-    S.use(t); d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', t + '.json'), encoding='utf8'))
+    if t in S.NARRATED: narrated = True
+    else: narrated = False; S.use(t)
+    d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', t + '.json'), encoding='utf8'))
+    n_ = sum(len(p[1]) for p in d['pages']) * len(d['tr'])
+    if narrated: print(f'# {t}: narrated, no speeches to align: only tr_align.py --greek and reading help here', file=sys.stderr); print(f'CHECKED\t{n_}'); return
     un = S.uncovered(t, spk, d['tr'])
     if un: sys.exit('NOT COVERED ' + '; '.join(un))
     for l in sys.argv[3:] or [l for l in sorted(d['tr']) if d['tr'][l]]:
         out, g, n, m = diagnose(d, spk, l)
         for r in out: print(t, l, *r, sep='\t')
         print(f'# {t} {l}: speeches in the Greek {g}, in the translation {n}, aligned {m}; cuts in the wrong speech {sum(r[1] != "none" for r in out)}, not decidable {sum(r[1] == "none" for r in out)}', file=sys.stderr)
+    print(f'CHECKED\t{n_}')
 if __name__ == '__main__': main()
