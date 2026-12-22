@@ -48,11 +48,30 @@ try:
     w('data/demo.json', D)
     # speaker_check.py: a label that only repeats the speaker of the section before is not a change of speaker
     shutil.copy(os.path.join(here, 'speaker_check.py'), os.path.join(T, 'tools'))
-    D2 = dict(D, pages=[['1', [[1, 'α β', [1, 2]], [2, 'γ δ', [3, 4]]]]], tr={'en': {'1a': 'Soc. One. Cri. Two. Soc. Three goes on', '1b': 'Soc. and on. Cri. Four.'}})
-    w('data/demo.json', D2); w('spk.json', {'1a': [['ΣΩ.', 1], ['ΚΡ.', 2], ['ΣΩ.', 2]], '1b': [['ΚΡ.', 4]]})
-    def spk(): r = subprocess.run([sys.executable, os.path.join(T, 'tools', 'speaker_check.py'), 'demo', os.path.join(T, 'spk.json')], capture_output=True, text=True); return r.stdout, r.stderr
+    D2 = dict(D, pages=[['1', [[1, 'α β', [1, 2]], [2, 'γ δ', [3, 4]]]]], tr={'en': {'1a': 'Soc. One. Crito. Two. Soc. Three goes on', '1b': 'Soc. and on. Crito. Four.'}})
+    w('data/crito.json', D2); w('spk.json', {'1a': [['ΣΩ.', 1], ['ΚΡ.', 2], ['ΣΩ.', 2]], '1b': [['ΚΡ.', 4]]})
+    def spk(t='crito'): r = subprocess.run([sys.executable, os.path.join(T, 'tools', 'speaker_check.py'), t, os.path.join(T, 'spk.json')], capture_output=True, text=True); spk.rc = r.returncode; return r.stdout, r.stderr
     o, e = spk(); ok('F4 speaker_check.py: a label repeating the speaker who was speaking at the end of the section before is no difference (6 false alarms in the Crito)', o.strip() == '' and '0 differences' in e, o + e)
-    D2['tr']['en']['1b'] = 'Cri. and on. Soc. Four.'; w('data/demo.json', D2); o, e = spk(); ok('F4 a really different speaker is still reported', 'demo\ten\t1b' in o, o + e)
+    D2['tr']['en']['1b'] = 'Crito. and on. Soc. Four.'; w('data/crito.json', D2); o, e = spk(); ok('F4 a really different speaker is still reported', 'crito\ten\t1b' in o, o + e)
+    # speaker_check.py: it says so when it cannot see a speaker (Theaetetus, Sophist, Statesman, Alcibiades, Hippias Major were 'compared' without their speakers)
+    SC_ = importlib.util.spec_from_file_location('speaker_check', os.path.join(here, 'speaker_check.py')); SC = importlib.util.module_from_spec(SC_); SC_.loader.exec_module(SC)
+    w('spk.json', {'1a': [['ΣΩ.', 1], ['ΕΡΜ.', 2]], '1b': [['ΣΩ.', 4]]}); o, e = spk(); ok("F13 a speaker of Burnet's not in the table → exit 2, not '0 differences'", spk.rc == 2 and 'NOT COVERED' in e and 'differences' not in e, o + e)
+    w('spk.json', {'1a': [['ΣΩ.', 1], ['ΚΡ.', 2]], '1b': [['ΣΩ.', 4]]}); D2['tr']['en'] = {'1a': 'Soc. One. Kriton. Two.', '1b': 'Soc. Four.'}; w('data/crito.json', D2); o, e = spk(); ok('F13 a speaker whose name in the translation is unknown → exit 2', spk.rc == 2 and 'never found' in e, o + e)
+    w('data/unknown.json', D2); o, e = spk('unknown'); ok('F13 a dialogue without a table → stops', spk.rc != 0 and 'no table' in e, o + e)
+    w('spk.json', {}); o, e = spk(); ok('F13 no speakers at all in a dialogue that is not narrated → exit 2', spk.rc == 2, o + e); w('data/parmenides.json', D2); o, e = spk('parmenides'); ok('F13 a narrated dialogue: said plainly that nothing is compared', spk.rc == 0 and 'nothing compared' in e, o + e)
+    lab = lambda t, x: (SC.use(t), ' '.join(SC.labels(x)))[1]
+    ok('F13 two-word names', lab('statesman', 'Str. Yes? Y. Soc. No. Soc. Why? Theo. So.') == 'ΞΕ. ΝΕ. ΣΩ. ΣΩ. ΘΕΟ.' and lab('statesman', 'Сокр. Мл. Да. Ин. Так. Сокр. Нет. უმცროსი სოკრატე: კი.') == 'ΝΕ. ΣΩ. ΞΕ. ΣΩ. ΝΕ. ΣΩ.', lab('statesman', 'Сокр. Мл. Да. Ин. Так. Сокр. Нет.'))
+    ok('F13 capitals', lab('theaetetus', 'SOC. One. THEAET. Two.') == 'ΣΩ. ΘΕΑΙ.'); ok('F13 a name inside a sentence is no label', lab('theaetetus', 'Сократ: как говорил Феодор: да, Теэтет: нет.') == 'ΣΩ.' and lab('crito', 'Socrates. Why, Crito. Crito. Yes, Socrates.') == 'ΣΩ. ΚΡ.')
+    ok('F13 an abbreviation after a sentence printed without its stop', lab('sophist', 'come into existence Theaet. What do you mean?') == 'ΘΕΑΙ.')
+    # speaker_align.py: a cut in the middle of the speech before, which leaves the names of the section unchanged (Crito 43c, Fowler)
+    shutil.copy(os.path.join(here, 'speaker_align.py'), os.path.join(T, 'tools')); GW = [[x, 0, 0] for x in 'α β γ δ ε ζ η θ'.split()]
+    def cut(a, b):
+        w('data/crito.json', dict(D, W=GW, pages=[['1', [[1, 'α β γ δ', [1, 4]], [2, 'ε ζ η θ', [5, 8]]]]], tr={'en': {'1a': a, '1b': b}})); w('spk.json', {'1a': [['ΣΩ.', 1]], '1b': [['ΚΡ.', 5]]})
+        return subprocess.run([sys.executable, os.path.join(T, 'tools', 'speaker_align.py'), 'crito', os.path.join(T, 'spk.json')], capture_output=True, text=True).stdout
+    ok('F14 the cut at the speech → nothing', cut('Soc. It would be absurd if at my age I minded.', 'Crito. Other men mind.') == ''); o = cut('Soc. It would be absurd', 'if at my age I minded. Crito. Other men mind.'); ok('F14 the cut before the speech → found, with the words to move', 'crito\ten\t1b\tspeech\t-6' in o, o)
+    o = cut('Soc. It would be absurd if at my age I minded. Crito. Other', 'men mind.'); ok('F14 the cut after the beginning of the speech → found', 'crito\ten\t1b\tspeech\t2' in o, o)
+    pl = [l.split('|')[0] for l in open(os.path.join(here, 'stages', 'works.tsv'), encoding='utf8') if l.strip() and l[0] != '#' and l.split('|')[1] == 'plato']
+    ok('F13 every dialogue of Plato on the site has its speakers in the table or is named as narrated', pl and all(x in SC.SPEAKERS or x in SC.NARRATED for x in pl), [x for x in pl if x not in SC.SPEAKERS and x not in SC.NARRATED])
     adjs = json.load(open(os.path.join(os.path.dirname(here), 'data', 'adjs.json'), encoding='utf8'))
     badt = [k for k, v in adjs.items() if v != 'indecl' and not (isinstance(v, list) and len(v) >= 6 and all(isinstance(x, str) and x.count('|') == 9 for x in v[:3]) and all(isinstance(x, str) and len(x) == 10 for x in v[3:6]))]
     ok('F6 every adjective table has 3 × 10 cells and 3 × 10 marks, or is "indecl" (ἄχρως had 11 empty cells)', not badt, badt[:5])

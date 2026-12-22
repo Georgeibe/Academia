@@ -5,7 +5,9 @@
 3. sequence: the translation, read in the order of the Greek sections, is the same text as recorded in
    tools/tr_sequence.tsv (word count and SHA-1 of the whitespace-normalised text). Moving a section boundary keeps it;
    losing, duplicating, reordering or changing words breaks it. After a deliberate text change (a logged typo fix, a new
-   translation) run `tr_check.py --update` and commit the new fingerprint with the change.
+   translation) run `tr_check.py --update` and commit the new fingerprint with the change;
+4. no rubbish of the import: notes of Wikisource about misprints, markup, a passage of 25 words or more taken in twice
+   (Plt. 276e had 82 words of 275e–276a a second time).
 usage: tr_check.py [--update]"""
 import json, os, sys, glob, hashlib, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,6 +27,16 @@ def fingerprint(order, T):
     txt = ' '.join(' '.join(str(T.get(k, '')) for k in order).split())
     return (str(len(txt.split())), hashlib.sha1(txt.encode('utf8')).hexdigest()[:16])
 
+RUBBISH = re.compile(r'справлена опечатка|[Оо]печатка, правильно|\([ОO][12]\)|</?[a-z]+[ >]|\{\{|\}\}|\[\[|&[a-z]+;|@@')
+# the Greek itself repeats the passage: Lysias' speech read again (Phdr. 262e, 263e = 230e); the borders of the empire (Cyr. 8.8.1 = 8.6.21)
+REPEATED = {'phaedrus', 'cyropaedia-8'}
+def rubbish(order, T, n=25, rep=False):
+    bad = [f'{k}: «{m[0]}»' for k in order for m in [RUBBISH.search(str(T.get(k, '')))] if m]; seen = {}; W = [(w, k) for k in order for w in str(T.get(k, '')).split()]
+    for i in range(len(W) - n + 1):
+        g = ' '.join(w for w, _ in W[i:i + n]); j = seen.setdefault(g, i)
+        if i - j >= n and not rep: bad.append(f'{W[i][1]}: {n} words stand already in {W[j][1]}: «{g[:60]}…»'); break
+    return bad
+
 def selftest():
     """the fingerprint must survive a boundary move and catch a lost word, a duplicated word and swapped sections"""
     T = {'1a': 'Сокр. Первая речь. Ипп. Ответ.', '1b': 'Сокр. Вторая речь, длинная.', '1c': 'Ипп. Третья.'}
@@ -33,6 +45,7 @@ def selftest():
     lost = dict(T, **{'1b': 'Сокр. Вторая речь.'}); dup = dict(T, **{'1c': 'Ипп. Третья. Третья.'})
     swapped = dict(T, **{'1a': T['1b'], '1b': T['1a']})
     ok = fingerprint(o, moved) == base and all(fingerprint(o, x) != base for x in (lost, dup, swapped))
+    long = ' '.join(f'слово{i}' for i in range(30)); ok = ok and not rubbish(o, T) and rubbish(o, dict(T, **{'1b': 'Да. Исправлена опечатка: ты (О1) мы'})) and rubbish(o, {'1a': long, '1b': 'Так.', '1c': 'И ' + long}) and not rubbish(['1a'], {'1a': long})
     print('tr_check self-test:', 'pass' if ok else 'FAIL'); return ok
 
 def main():
@@ -67,6 +80,7 @@ def main():
             else:
                 order = sections(d, T) or list(T)
             new[(t, lg)] = fingerprint(order, T)
+            fail += [f'{t} {lg} {x}' for x in rubbish(order, T, rep=t in REPEATED)]
             if not update and (t, lg) in old and old[(t, lg)] != new[(t, lg)]:
                 fail.append(f'{t} {lg}: text sequence changed (words {old[(t, lg)][0]} → {new[(t, lg)][0]}); '
                             'if the change is deliberate run tools/tr_check.py --update')

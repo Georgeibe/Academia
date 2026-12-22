@@ -1,5 +1,5 @@
 {
- "commit": "e22dd0a",
+ "commit": "92d796c",
  "data": {
   "parmenides.json": "daafb2777a7a"
  },
@@ -10,7 +10,7 @@
   {
    "checked": 201,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/parmenides/A02/parmenides/mtp parmenides"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/4babddc8e098/parmenides/A02/parmenides/mtp parmenides"
    ],
    "error": "",
    "exit": 0,
@@ -21,11 +21,11 @@
    "program_sha": "c465c1c543ec",
    "reports": {
     "parmenides": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/parmenides/A02/parmenides/mtp/diffs.tsv",
+     "path": "/tmp/anagnosis_stages/4babddc8e098/parmenides/A02/parmenides/mtp/diffs.tsv",
      "sha": "8c3e1edd8320"
     }
    },
-   "run_id": "094ef97b25ce",
+   "run_id": "46f84e29809f",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -35,7 +35,7 @@
   {
    "checked": 15261,
    "cmd": [
-    "python3 tools/burnet_compare.py parmenides /tmp/gt/canonical-greekLit/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml /tmp/anagnosis_stages/f21e94f41fc6/parmenides/A02/parmenides/burnet"
+    "python3 tools/burnet_compare.py parmenides /tmp/gt/canonical-greekLit/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml /tmp/anagnosis_stages/4babddc8e098/parmenides/A02/parmenides/burnet"
    ],
    "error": "",
    "exit": 0,
@@ -43,14 +43,14 @@
    "found": 1,
    "name": "burnet",
    "program": "tools/burnet_compare.py",
-   "program_sha": "36bb1a984043",
+   "program_sha": "766f0df9873f",
    "reports": {
     "parmenides": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/parmenides/A02/parmenides/burnet.tsv",
+     "path": "/tmp/anagnosis_stages/4babddc8e098/parmenides/A02/parmenides/burnet.tsv",
      "sha": "f5069e029825"
     }
    },
-   "run_id": "094ef97b25ce",
+   "run_id": "46f84e29809f",
    "sources": {
     "perseus_grc": {
      "sha": "e0c75d9e5856"
@@ -58,7 +58,7 @@
    }
   }
  ],
- "run_id": "094ef97b25ce",
+ "run_id": "46f84e29809f",
  "snapshot": {
   "greek": {
    "126.1": "08161a6b2c56",

@@ -25,3 +25,7 @@ restored signs (14 dialogues)|ties changed on purpose|main-full|24|24|2026-12-22
 theaetetus|Greek against the MTP reference|program|22752|22752|2026-12-22|audit, tools/stages/audit_2026-12-22_tht_sph_plt.md
 sophist|Greek against the MTP reference|program|16142|16142|2026-12-22|audit, the same
 statesman|Greek against the MTP reference|program|17098|17098|2026-12-22|audit, the same
+theaetetus, sophist, statesman|translation cuts moved|main-full|465|465|2026-12-22|main AI read each against the Greek and the neighbouring sections; words, order and punctuation proved identical by program (tools/tr_moves.py)
+theaetetus, sophist, statesman|listed sections of the old translations|main-full|420|420|2026-12-22|every section of audit_2026-12-22_tr_cuts.tsv: 472 of the 569 cuts beside them read, the other 97 stand at the right speech by program
+theaetetus|speaker places of the experimental translations|main-full|9|9|2026-12-22|3 names of speakers added, 6 false alarms
+Plato, 12 other dialogues|cuts in the wrong speech|sample|317|472|2026-12-22|the new ones read; the other 155 stand in sections the old tool had already reported and were not read again; nothing changed

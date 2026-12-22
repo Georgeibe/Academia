@@ -6,24 +6,61 @@ A difference means either a wrong speaker, a speech moved across a section bound
 cut elsewhere than the Greek), or a speech the translator did not mark. Prints one line per difference."""
 import sys, os, re, json
 
-ABBR = {  # Burnet label -> names used in the translations (en Lamb, ru Karpov, ru2, ka)
-    'ΣΩ.': ['Soc', 'Socrates', 'Сокр', 'Сократ', 'სოკრატე'], 'ΦΑΙ.': ['Phaedrus', 'Phaedr', 'Федр', 'ფედროსი'],
-    'ΑΠΟΛ.': ['Ap', 'Apol', 'Apollodorus', 'Аполл', 'Аполлодор', 'აპოლოდორე'], 'ΕΤΑΙ.': ['Comp', 'Com', 'Fr', 'Friend', 'Др', 'Друг', 'მეგობარი'], 'ΛΑ.': ['Lach', 'Лах', 'Лахет', 'ლაქესი'], 'ΝΙ.': ['Nic', 'Ник', 'Никий', 'ნიკიასი'],
-    'ΛΥ.': ['Lys', 'Лиз', 'Лисимах', 'ლისიმაქე'], 'ΜΕ.': ['Mel', 'Мел', 'Мелесий', 'მელესია'], 'ΠΑΙ.': ['Boy', 'Boys', 'Мальч', 'Дети', 'Мальчик', 'Сыновья', 'ბიჭი', 'ვაჟები', 'Отр'],
-    'ΙΩΝ.': ['Ion', 'Ион', 'იონი'], 'ΜΕΝ.': ['Men', 'Мен', 'Менон', 'მენონი'], 'ΑΝ.': ['An', 'Any', 'Ан', 'Анит', 'ანიტოსი'],
-    'ΚΑΛ.': ['Cal', 'Call', 'Калл', 'Калликл', 'კალიკლე'], 'ΠΩΛ.': ['Pol', 'Пол', 'პოლოსი'], 'ΓΟΡ.': ['Gor', 'Gorg', 'Горг', 'Горгий', 'გორგია'],
-    'ΚΡ.': ['Crito', 'Cri', 'Критон', 'Крит', 'კრიტონი'],   # Crito (added for the stage journal trial, Dec 21, 2026)
-    'ΧΑΙ.': ['Chaer', 'Хер', 'Херефонт', 'ქერეფონი'], 'ΕΤ.': ['Fr', 'Fri', 'Friend', 'Com', 'Comp', 'Др', 'Друг', 'მეგობარი'],
-}
-NAME = {n: k for k, v in ABBR.items() for n in v}
-
-def labels(s):
-    """speaker names opening a speech: at the start or after a sentence end, followed by ':' or '.' (Karpov, Lamb)"""
-    out = []
-    for m in re.finditer(r'(?:^|(?<=[.?!…»;—“"]\s)|(?<=[.?!…»;]))\s*([A-ZА-ЯЁ][a-zа-яё]{1,9}|[ა-ჿ]{3,12})(?:[.:])\s', s):
-        n = m.group(1)
-        if n in NAME: out.append(NAME[n])
-    return out
+# Burnet's label → the names of this speaker in the translations (en, ru, ru2, ka), written exactly as they are printed,
+# with the point or colon. A table of its own for every dialogue: the same abbreviation is another person elsewhere.
+SOC = 'Soc. SOC. Socrates. Сокр. Сократ. Сократ: სოკრატე:'
+SPEAKERS = {k: {l: [n.replace('_', ' ') for n in v.split()] for l, v in d.items()} for k, d in {
+    'euthyphro': {'ΣΩ.': SOC, 'ΕΥΘ.': 'Euthyphro. Эвт. Евтифрон: ევთიფრონი:'},
+    'crito': {'ΣΩ.': SOC, 'ΚΡ.': 'Crito. Критон. Критон: კრიტონი:'},
+    'phaedo': {'ΕΧ.': 'Echecrates. Эхекр. Эхекрат: ექეკრატე:', 'ΦΑΙΔ.': 'Phaedo. Фед. Федон: ფედონი:'},
+    'theaetetus': {'ΣΩ.': SOC, 'ΘΕΑΙ.': 'THEAET. Theaet. Теэт. Теэтет: თეეტეტი:', 'ΘΕΟ.': 'THEO. Theo. Феод. Феодор: თეოდოროსი:', 'ΕΥ.': 'EU. Эвкл. Евклид: ევკლიდე:', 'ΤΕΡ.': 'TERP. Терп. Терпсион: ტერფსიონი:'},
+    'sophist': {'ΣΩ.': SOC, 'ΘΕΑΙ.': 'Theaet. Теэт. Теэтет: თეეტეტი:', 'ΘΕΟ.': 'Theo. Феод. Феодор: თეოდოროსი:', 'ΞΕ.': 'Str. Ин. Чужеземец: უცხოელი:'},
+    'statesman': {'ΣΩ.': SOC, 'ΘΕΟ.': 'Theo. Феод. Феодор: თეოდოროსი:', 'ΞΕ.': 'Str. Ин. Чужеземец: უცხოელი:', 'ΝΕ. ΣΩ.': 'Y._Soc. Сокр._Мл. Сократ_Младший: უმცროსი_სოკრატე:'},
+    'psymposium': {'ΑΠΟΛ.': 'Ap. Apol. Аполл. Аполлодор: აპოლოდორე:', 'ΕΤΑΙ.': 'Comp. Com. Fr. Друг. Др. Друг: მეგობარი:'},
+    'phaedrus': {'ΣΩ.': SOC, 'ΦΑΙ.': 'Phaedrus. Федр. Федр: ფედროსი:'},
+    'alcibiades': {'ΣΩ.': SOC, 'ΑΛ.': 'Alc. Алк. Алкивиад: ალკიბიადე:'},
+    'laches': {'ΣΩ.': SOC, 'ΛΥ.': 'Lys. Лиз. Лисимах: ლისიმაქე:', 'ΜΕ.': 'Mel. Мел. Мелесий: მელესია:', 'ΝΙ.': 'Nic. Ник. Никий: ნიკიასი:', 'ΛΑ.': 'Lach. Лах. Лахет: ლაქესი:', 'ΠΑΙ.': 'Boy. Boys. Sons. Son. Мальч. Дети. Сын. Сыновья: Мальчик: ბიჭი: ვაჟები:'},
+    'protagoras': {'ΣΩ.': SOC, 'ΕΤ.': 'Fr. Др. Друг: მეგობარი:'},
+    'gorgias': {'ΣΩ.': SOC, 'ΚΑΛ.': 'Call. Калл. Калликл: კალიკლე:', 'ΧΑΙ.': 'Chaer. Хереф. Хер. Херефонт: ქერეფონი:', 'ΓΟΡ.': 'Gorg. Горг. Горгий: გორგია:', 'ΠΩΛ.': 'Pol. Пол. Пол: პოლოსი:'},
+    'meno': {'ΣΩ.': SOC, 'ΜΕΝ.': 'Men. Мен. Менон: მენონი:', 'ΠΑΙ.': 'Boy. Мал. Мальч. Мальчик: ბიჭი:', 'ΑΝ.': 'An. Any. Ан. Анит: ანიტოსი:'},
+    'hippiasmajor': {'ΣΩ.': SOC, 'ΙΠ.': 'Hipp. Ипп. Гиппий: ჰიპიასი:'},
+    'ion': {'ΣΩ.': SOC, 'ΙΩΝ.': 'Ion. Ион. Ион: იონი:'},
+}.items()}
+# narrated: Burnet prints no speakers. For these the program proves nothing: the cuts are read with tools/tr_align.py
+NARRATED = {'apology', 'charmides', 'parmenides'}
+# whole names are also vocatives and subjects: a label only at the beginning of a sentence. An abbreviation is always a label,
+# also where the translation lacks the stop before it («never come into existence Theaet. What do you mean?»)
+FULL = {'Socrates.', 'Сократ.', 'Crito.', 'Критон.', 'Phaedrus.', 'Phaedo.', 'Echecrates.', 'Euthyphro.', 'Федр.', 'Ион.', 'Ion.', 'Пол.', 'Boy.', 'Boys.', 'Son.', 'Sons.', 'Сын.', 'Дети.', 'Друг.', 'Ан.', 'An.', 'Men.', 'Fr.'}
+NAME, _RX = {}, None
+def use(text):
+    """choose the table of one dialogue; stops if the dialogue has none"""
+    global NAME, _RX
+    if text not in SPEAKERS: sys.exit(f'speaker_check: no table of speakers for {text}: add its speakers to SPEAKERS')
+    NAME = {n: l for l, v in SPEAKERS[text].items() for n in v}
+    alt = lambda ns: '|'.join(re.escape(n) for n in sorted(ns, key=len, reverse=True)) or '(?!)'
+    ab = [n for n in NAME if n[-1] == '.' and n not in FULL]; fu = [n for n in NAME if n not in ab]
+    _RX = re.compile(r'(?:^|(?<=[.?!…»;—“”")\]]\s)|(?<=[.?!…»;]))\s*(' + alt(fu) + r')(?=\s|$)|(?<![\w.])(' + alt(ab) + r')(?=\s|$)')
+def spans(s):
+    """[(position, Burnet's label)] of the names that open a speech"""
+    return [(m.start(1) if m[1] else m.start(2), NAME[m[1] or m[2]]) for m in _RX.finditer(s)]
+def labels(s): return [x[1] for x in spans(s)]
+def uncovered(text, spk, tr):
+    """what makes a comparison worthless: a speaker of Burnet's not in the table, a speaker never found in a translation"""
+    bad = []; bl = {}
+    for v in spk.values():
+        for x in v: bl[x[0]] = bl.get(x[0], 0) + 1
+    if not bl and text not in NARRATED: bad.append('no speakers in the Greek source, and the text is not listed as narrated')
+    for l in bl:
+        if l not in SPEAKERS.get(text, {}): bad.append(f'{l} ({bl[l]} speeches) is not in the table SPEAKERS')
+    if not bad and bl:
+        for lg, T in tr.items():
+            if not T: continue
+            c = {}
+            for t in T.values():
+                for x in labels(str(t)): c[x] = c.get(x, 0) + 1
+            for l in bl:
+                if not c.get(l): bad.append(f'{lg}: {l} ({bl[l]} speeches in the Greek) never found: its name in this translation is not in the table')
+    return bad
 
 def squash(seq):
     r = []
@@ -117,7 +154,7 @@ def fix_bounds(text, spk, lang, T, maxoff=2):
 
 def main():
     if sys.argv[1] == '--fixbounds':   # speaker_check.py --fixbounds TEXT SPEAKERS.json LANG SOURCE.json [LOG]
-        text, sp, lg, src = sys.argv[2:6]
+        text, sp, lg, src = sys.argv[2:6]; use(text)
         T = json.load(open(src, encoding='utf8')); mv = fix_bounds(text, json.load(open(sp, encoding='utf8')), lg, T)
         json.dump(T, open(src, 'w', encoding='utf8'), ensure_ascii=False, indent=0)
         if len(sys.argv) > 6:
@@ -125,14 +162,20 @@ def main():
                 for m in mv: f.write(f'{text}\t{lg}\t{m}\tboundary moved by whole speeches (speaker_check --fixbounds)\n')
         print(text, lg, len(mv), 'moved:', ' '.join(mv)); return
     if sys.argv[1] == '--bounds':   # speaker_check.py --bounds TEXT SPEAKERS.json LANG…
-        text, spk = sys.argv[2], json.load(open(sys.argv[3], encoding='utf8'))
+        text, spk = sys.argv[2], json.load(open(sys.argv[3], encoding='utf8')); use(text)
         for lg in sys.argv[4:]:
             for k, off in boundaries(text, spk, lg): print(f'{text}\t{lg}\t{k}\t{off:+d}')
         return
     text, spk = sys.argv[1], json.load(open(sys.argv[2], encoding='utf8'))
+    if text in NARRATED: SPEAKERS.setdefault(text, {})
+    use(text)
     d = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', text + '.json'), encoding='utf8'))
     keys = [f"{pg[0]}{'abcde'[sc[0] - 1]}" for pg in d['pages'] for sc in pg[1]]
     langs = sys.argv[3:] or sorted(d['tr'])
+    un = uncovered(text, spk, {l: d['tr'].get(l) for l in langs})
+    for x in un: print('NOT COVERED', text, x, file=sys.stderr)
+    if un: sys.exit(2)          # no result is better than a result that looks complete
+    if not any(spk.values()): print(f'# {text}: narrated, no speakers in the Greek: nothing compared here (tools/tr_align.py)', file=sys.stderr)
     spk = burnet_seq(keys, spk)
     n = 0
     for lg in langs:
@@ -149,12 +192,6 @@ def main():
 
 
 # ---------- moving whole speeches across a section boundary (python3 tools/speaker_check.py --shift …) ----------
-def spans(s):
-    out = []
-    for m in re.finditer(r'(?:^|(?<=[.?!…»;—“"]\s)|(?<=[.?!…»;]))\s*([A-ZА-ЯЁ][a-zа-яё]{1,9}|[ა-ჿ]{3,12})(?:[.:])\s', s):
-        if m.group(1) in NAME: out.append((m.start(1), NAME[m.group(1)]))
-    return out
-
 def shift(text, spk, lang, T):
     """Where a translation puts a whole speech in the neighbouring section (Ion 530a/b in Lamb and Karpov), move it
     to the section where Burnet has it. Only whole speeches move, cut at the speaker's name: no word is changed."""
@@ -182,7 +219,7 @@ def shift(text, spk, lang, T):
 
 if __name__ == '__main__':
     if '--shift' in sys.argv:   # speaker_check.py --shift TEXT SPEAKERS.json LANG SOURCE.json  (rewrites SOURCE.json)
-        _, _, text, sp, lang, src = sys.argv
+        _, _, text, sp, lang, src = sys.argv; use(text)
         T = json.load(open(src, encoding='utf8')); m = shift(text, json.load(open(sp, encoding='utf8')), lang, T)
         json.dump(T, open(src, 'w', encoding='utf8'), ensure_ascii=False, indent=0); print(text, lang, 'moved', len(m), m)
     else: main()

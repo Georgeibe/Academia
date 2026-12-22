@@ -271,14 +271,14 @@
     "stage definition": "31cfcfef12aa",
     "stages.py:burnet_tsv": "ade9d7c40a4a",
     "stages.py:mtp_diffs": "85b7c2d84430",
-    "tools/burnet_compare.py": "36bb1a984043",
+    "tools/burnet_compare.py": "766f0df9873f",
     "tools/eval/mtp_corpus_compare.py": "c465c1c543ec"
    },
    "checked": {
     "burnet": 15261,
     "mtp": 201
    },
-   "commit": "e22dd0a",
+   "commit": "92d796c",
    "counts": {
     "accepted": 1,
     "fixed": 0,
@@ -297,7 +297,7 @@
     {
      "checked": 201,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/parmenides/A02/parmenides/mtp parmenides"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/4babddc8e098/parmenides/A02/parmenides/mtp parmenides"
      ],
      "error": "",
      "exit": 0,
@@ -308,11 +308,11 @@
      "program_sha": "c465c1c543ec",
      "reports": {
       "parmenides": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/parmenides/A02/parmenides/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/4babddc8e098/parmenides/A02/parmenides/mtp/diffs.tsv",
        "sha": "8c3e1edd8320"
       }
      },
-     "run_id": "094ef97b25ce",
+     "run_id": "46f84e29809f",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -322,7 +322,7 @@
     {
      "checked": 15261,
      "cmd": [
-      "python3 tools/burnet_compare.py parmenides /tmp/gt/canonical-greekLit/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml /tmp/anagnosis_stages/f21e94f41fc6/parmenides/A02/parmenides/burnet"
+      "python3 tools/burnet_compare.py parmenides /tmp/gt/canonical-greekLit/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml /tmp/anagnosis_stages/4babddc8e098/parmenides/A02/parmenides/burnet"
      ],
      "error": "",
      "exit": 0,
@@ -330,14 +330,14 @@
      "found": 1,
      "name": "burnet",
      "program": "tools/burnet_compare.py",
-     "program_sha": "36bb1a984043",
+     "program_sha": "766f0df9873f",
      "reports": {
       "parmenides": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/parmenides/A02/parmenides/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/4babddc8e098/parmenides/A02/parmenides/burnet.tsv",
        "sha": "f5069e029825"
       }
      },
-     "run_id": "094ef97b25ce",
+     "run_id": "46f84e29809f",
      "sources": {
       "perseus_grc": {
        "sha": "e0c75d9e5856"
@@ -345,8 +345,8 @@
      }
     }
    ],
-   "receipt_sha": "1f452eca4c7f",
-   "reports_confirmed": "2026-12-22T14:12:55",
+   "receipt_sha": "9f15df06b718",
+   "reports_confirmed": "2026-12-22T14:58:07",
    "rules": {
     "tools/text_corrections.tsv": "2c42086ca31b"
    },
@@ -1061,13 +1061,13 @@
    "algo": {
     "stage definition": "f64697de1a48",
     "stages.py:speaker_lines": "64c144d1f9b7",
-    "tools/speaker_check.py": "b76f967a76ea",
-    "tools/tr_check.py": "5fcf507e4a10"
+    "tools/speaker_check.py": "fe7cab298971",
+    "tools/tr_check.py": "18244b73ce97"
    },
    "checked": {
     "speakers": 804
    },
-   "commit": "d5e562d",
+   "commit": "92d796c",
    "counts": {
     "accepted": 0,
     "fixed": 0,
@@ -1075,7 +1075,7 @@
     "unresolved": 0
    },
    "data": {
-    "parmenides.json": "1b2451ce1293"
+    "parmenides.json": "daafb2777a7a"
    },
    "date": "2026-12-22",
    "decisions_sha": null,
@@ -1094,14 +1094,14 @@
      "found": 0,
      "name": "speakers",
      "program": "tools/speaker_check.py",
-     "program_sha": "b76f967a76ea",
+     "program_sha": "fe7cab298971",
      "reports": {
       "parmenides": {
        "path": "/tmp/anagnosis_stages/4babddc8e098/parmenides/A05/parmenides/speakers.log",
-       "sha": "179c083db5a6"
+       "sha": "360f35b0e6da"
       }
      },
-     "run_id": "cbc1d0f5629b",
+     "run_id": "df96baa727e2",
      "sources": {
       "perseus_grc": {
        "sha": "e0c75d9e5856"
@@ -1109,8 +1109,8 @@
      }
     }
    ],
-   "receipt_sha": "50ad1c09f376",
-   "reports_confirmed": "2026-12-22T12:02:57",
+   "receipt_sha": "c19cdb12b837",
+   "reports_confirmed": "2026-12-22T14:58:08",
    "rules": {
     "tools/tr_section_moves.tsv": "7746728eaf9e",
     "tools/tr_typos.tsv": "e3b0c44298fc"

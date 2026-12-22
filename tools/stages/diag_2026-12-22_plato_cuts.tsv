@@ -1,0 +1,478 @@
+# Cuts of the translations standing in another speech than in the Greek (tools/speaker_align.py), all dialogues of Plato on the
+# site except the narrated ones (Apology, Charmides, Parmenides) and Theaetetus, Sophist, Statesman (repaired 2026-12-22).
+# DIAGNOSIS ONLY: nothing in these translations was changed. state: read = found for the first time now, read by Claude (AI) against
+# the Greek 2026-12-22; known = in a section the old speaker_check.py had already reported, not read again.
+# kind: speech = the right place is certain; mid = inside a sentence, the place has to be chosen; none = the translation marks the speeches otherwise.
+# text|language|section|kind|words to move (+ = earlier)|the section starts now|the speech starts|state
+euthyphro|en|2b|speech|11|for I don’t accuse you of having brought|Euthyphro. What? Somebody has, it seems,|read
+euthyphro|en|9a|speech|6|inform me, that I may be made wiser, wha|Socrates. Come now, my dear Euthyphro, i|read
+euthyphro|en|9c|speech|13|But this occurred to me while you were t|Socrates. They will listen, if they find|read
+euthyphro|en|10a|speech|10|Just consider this question:—Is that whi|Socrates. We shall soon know more about |read
+euthyphro|en|10d|speech|11|Euthyphro. It is loved by all the gods, |Socrates. Now what do you say about that|read
+euthyphro|en|10e|speech|-26|Euthyphro. Of course. Socrates. Then tha|Euthyphro. How so, Socrates? Socrates. B|read
+euthyphro|en|13e|speech|9|that serves shipbuilders serves to produ|Socrates. Well then; what is it which th|read
+euthyphro|en|14d|speech|-9|and praying is asking from them? Euthyph|Socrates. Then holiness, according to th|read
+euthyphro|en|14e|speech|11|what they need from us? For it would not|Socrates. And the right way of giving, t|read
+euthyphro|ru|2b|speech|21|Сокр. Конечно нет. Эвт. Значит, на тебя |Эвт. Что ты говоришь? Так видно на тебя |read
+euthyphro|ru|2c|mid|8|маловажен: молодому человеку знать такое|Эвт. Не помню, Сократ. А в чём состоит д|read
+euthyphro|ru|3b|speech|7|что я творю богов; то есть, ввожу новых |Сокр. И слышать-то странно, почтеннейший|read
+euthyphro|ru|4a|speech|7|сумасшедшим. Сокр. Что? уж не на-лету ли|Эвт. Того, кого преследуя, можно тотчас |read
+euthyphro|ru|7a|mid|8|каком я просил тебя. Верен ли он, конечн|Эвт. Святое есть то, что приятно богам, |read
+euthyphro|ru|7b|speech|14|бывают ссоры, взаимное несогласие и враж|Эвт. Думаю, Сократ; ведь сказано. Сокр. |read
+euthyphro|ru|7e|speech|6|и дурным, добрым и злым одни из богов, б|Сокр. Значит, справедливым и несправедли|read
+euthyphro|ru|8a|mid|2|Сокр. Стало быть, одно и тоже и ненавидя|Сокр. Между тем в том-то, как ты говориш|read
+euthyphro|ru|9c|speech|8|хорошею. Но между тем как ты говорил, — |Сокр. Будут слушать, лишь бы твоя речь п|read
+euthyphro|ru|9e|speech|9|свято, а ненавистное всем богам несвято.|Эвт. Да, я могу допустить, что любезное |read
+euthyphro|ru|10a|speech|22|свято? Эвт. Я не понимаю твоих слов, Сок|Сокр. А вот сей-час узнаем обстоятельнее|read
+euthyphro|ru|10b|speech|9|его носят, или по чему иному? Эвт. Нет, |Сокр. Скажи же мне: носимое потому ли но|read
+euthyphro|ru|10d|speech|9|не то ли, что оно, согласно с прежним тв|Сокр. Итак, что же скажем мы о святом, Э|read
+euthyphro|ru|10e|speech|14|что свято, а не по тому свято, что любим|Эвт. Как же так, Сократ? Сокр. Так. Мы с|read
+euthyphro|ru|12b|mid|0|Эвт. Скажи. Сокр. Я не думаю, что где ст|Сокр. Однакож ты во сколько моложе меня,|read
+euthyphro|ru|13b|speech|2|Сокр. А искусство пастуха — служба быкам|Эвт. Да. Сокр. А искусство пастуха — слу|read
+euthyphro|ru|13e|speech|12|Эвт. Явно, что в постройке кораблей, Сок|Сокр. Что ж? а кораблестроителям искусст|read
+euthyphro|ru|14a|speech|8|однакож о главном деле их сказать нетруд|Сокр. Конечно, — и у полководцев также, |read
+euthyphro|ru|14d|speech|7|уменье просить богов и давать им? Эвт. Т|Сокр. Следовательно святость, по твоим с|read
+euthyphro|ru|14e|speech|10|их тем, что им нужно с нашей стороны? — |Сокр. И опять, справедливо давать, не зн|read
+crito|en|43c|speech|-12|if at my age I were disturbed because I |Crito. Other men as old, Socrates, becom|read
+crito|en|44a|speech|-4|it will come today. Crito. What is your |Crito. What is your reason for not think|read
+crito|en|48b|speech|-15|But it might, of course, be said that th|Crito. That is clear, too. It would be s|read
+phaedo|en|59c|speech|-5|Echecrates. Were any foreigners there? P|Phaedo. Yes, Simmias of Thebes and Cebes|read
+phaedo|ka|89a|none|0|ის, რომ მას ჰქონდა, რა ეთქვა, ალბათ არაფ||read
+phaedo|ru|58a|speech|11|ним суд? Эхекр. Да, нам кто-то сказывал,|Фед. Так вы не знаете и о том, как проис|read
+phaedo|ru|58d|speech|9|Эхекр. Постарайся же рассказать нам обо |Фед. О, нет, с ним были некоторые, даже |read
+phaedo|ru|58e|speech|7|удивительное. Во мне даже не возбуждалос|Фед. Находясь у Сократа, я испытал что-т|read
+phaedo|ru|59b|mid|4|Фед. Так вот он находился точно в таком |Фед. Находясь у Сократа, я испытал что-т|read
+phaedo|ru|89b|mid|0|Фед. Я скажу. Мне случилось сидеть на по|Фед. Я скажу. Мне случилось сидеть на по|read
+phaedo|ru2|89a|none|0|То, что у него нашлось, что сказать, пож||read
+alcibiades|en|107b|speech|-13|Soc. For a builder will give better advi|Alc. Yes. Soc. Nor yet will it be about |read
+alcibiades|en|109b|speech|-10|and what name we give it when we do so? |Alc. I do: we say we are victims of dece|read
+alcibiades|en|109e|speech|-18|I would by no means take in vain. Come, |Alc. But what if I cannot? Do you think |read
+alcibiades|en|111b|mid|0|Alc. Of course. Soc. And that those who |Soc. You know that those who are going t|read
+alcibiades|en|111d|speech|-11|Soc. Then naturally they will be good te|Alc. Yes. Soc. And if we should wish to |read
+alcibiades|en|115d|none|0|Soc. And most of all, the greatest goods||read
+alcibiades|en|117e|speech|-2|Alc. Yes. Soc. But when people think the|Soc. But when people think they do not k|read
+alcibiades|en|119d|speech|16|Alc. How do you mean? Is not my contest |Soc. Is that a worthy question to be ask|read
+alcibiades|en|127d|speech|11|about which we must be wise and well-adv|Soc. Then whatever do you mean by that f|read
+alcibiades|en|129d|speech|13|and what he uses are always, in your opi|Soc. Well then, that is what I was askin|read
+alcibiades|en|130e|speech|3|Soc. Well, that is just what we suggeste|Alc. Quite so. Soc. Well, that is just w|read
+alcibiades|en|131e|speech|7|the son of Cleinias, it seems, neither h|Soc. You see how you stand: Alcibiades, |read
+alcibiades|en|133b|speech|-56|Alc. That is true. Soc. Then an eye view|Alc. That is true. Soc. Then if an eye i|read
+alcibiades|en|134b|speech|2|Soc. So it is the bad men who are wretch|Alc. Impossible. Soc. So it is the bad m|read
+alcibiades|en|134c|mid|3|Soc. But could one possibly impart a thi|Soc. And if you are to manage the city’s|read
+alcibiades|en|135c|speech|3|Soc. Then it becomes a bad man to be a s|Alc. Of course. Soc. Then it becomes a b|read
+alcibiades|ru|106c|mid|9|будешь спрашивать-то. Сокр. Хорошо. Итак|Сокр. Но ведь я буду спрашивать тебя, ка|read
+alcibiades|ru|106d|speech|17|самом, что случилось тебе уразуметь? Алк|Алк. Конечно, отвечал бы, что разумею де|read
+alcibiades|ru|107a|speech|8|каким бы образом правильно писать, — вст|Сокр. Итак, если бы Афиняне совещались о|read
+alcibiades|ru|107b|speech|9|Афиняне вздумают совещаться и о прорицан|Алк. Да. Сокр. Ты не захочешь также учас|read
+alcibiades|ru|107c|mid|0|Алк. И справедливо. Сокр. Так о чём же д|Сокр. То есть, когда Афиняне держат сове|read
+alcibiades|ru|107d|speech|8|должны они рассуждать? Алк. О войне, о м|Сокр. О каких же своих делах, говоришь т|read
+alcibiades|ru|108c|speech|11|гимнастика. Алк. Да, сказал. Сокр. И вед|Сокр. Так вот я и сказал, что в борьбе л|read
+alcibiades|ru|109b|speech|7|притесняют, или лишают чего-нибудь. Сокр|Алк. Знаю. Мы находим, что нас обманываю|read
+alcibiades|ru|109c|speech|9|надобно воевать со справедливыми, всё-та|Алк. Труден вопрос! Пусть бы кто и подум|read
+alcibiades|ru|110b|speech|9|играя в кости, или в какую-нибудь иную и|Сокр. Я часто слыхал, что во время своег|read
+alcibiades|ru|110c|speech|12|сознавал, что меня обижают. Сокр. Поэтом|Алк. Но клянусь Зевсом, — я не то что зн|read
+alcibiades|ru|111a|speech|-4|Сокр. Чему ж это? Алк. У него, например,|Алк. У него, например, научился я говори|read
+alcibiades|ru|111b|mid|4|Сокр. Но не правда ли, что знающие должн|Сокр. Разве не известно тебе, что люди, |read
+alcibiades|ru|111d|speech|2|Сокр. Итак, если бы мы вздумали сообщить|Алк. Да. Сокр. Итак, если бы мы вздумали|read
+alcibiades|ru|112c|speech|3|Сокр. Думаю, что и в Танагре причиною см|Алк. Твоя правда. Сокр. Думаю, что и в Т|read
+alcibiades|ru|112d|mid|0|Алк. Нет, не думаю. Сокр. И не таким ли |Сокр. Итак эти ли, скажешь, знают то, ка|read
+alcibiades|ru|113b|speech|9|Алк. Да. Сокр. И не ты ли отвечал? Алк. |Сокр. А не я ли сейчас непрерывно спраши|read
+alcibiades|ru|113c|speech|10|Еврипидова поговорка. Ты, видно, слышал |Алк. Оказывается так. Сокр. Стало быть, |read
+alcibiades|ru|113d|speech|17|несправедливо, ибо признают это очевидны|Алк. Но я полагаю, Сократ, что Афиняне и|read
+alcibiades|ru|114d|none|0|отличается от народного оратора только т||read
+alcibiades|ru|115d|speech|8|Алк. Да. Сокр. И лишиться его хотел бы в|Сокр. И не то ли преимущественно, которо|read
+alcibiades|ru|116a|mid|0|Алк. Мне кажется. Сокр. А поколику добро|Сокр. Так не вправе ли мы теперь дать им|read
+alcibiades|ru|116e|mid|0|Алк. Но, клянусь богами, Сократ, — я и с|Сокр. Так вот, если бы кто стал советова|read
+alcibiades|ru|117a|speech|50|отвечать, кажется, одно и то же. Сокр. Н|Алк. Конечно не знаю. Сокр. Но представь|read
+alcibiades|ru|117b|speech|45|Сокр. Но что? знаешь ли ты, каким образо|Алк. Вероятно. Сокр. Но не сам ли ты гов|read
+alcibiades|ru|117e|speech|-2|Алк. Да. Сокр. А кто уже уверен, что не |Сокр. А кто уже уверен, что не знает, то|read
+alcibiades|ru|118a|mid|4|Сокр. Значит, это-то незнание, это низко|Сокр. Если же и не те, которые знают, и |read
+alcibiades|ru|118b|mid|3|Сокр. Бедный Алкивиад! как жалко твое со|Сокр. Если же заблуждаешься, то из сказа|read
+alcibiades|ru|118c|mid|9|сделался мудрым, а обращался со многими |Сокр. Бедный Алкивиад! как жалко твое со|read
+alcibiades|ru|118d|speech|10|научит другого? Алк. Да. Сокр. Таким же |Сокр. Ведь и ты, наученный им, был бы в |read
+alcibiades|ru|118e|speech|-6|начиная со своих сыновей, сделал мудрецо|Алк. Но что делать, Сократ, когда сыновь|read
+alcibiades|ru|119a|speech|11|Афинянина или иностранца, который имел б|Сокр. Но укажи мне хоть на раба, хоть на|read
+alcibiades|ru|119b|speech|7|твое замечание и согласен с ним. Ведь пр|Алк. Посудим вместе, Сократ. Впрочем, я |read
+alcibiades|ru|119c|mid|0|Сокр. Ах, что ты сказал, почтеннейший! Э|Алк. Так если бы они были образованы, то|read
+alcibiades|ru|119d|speech|12|Алк. Что ты говоришь? разве не с ними бу|Сокр. И об этом-то может спрашивать чело|read
+alcibiades|ru|120a|speech|6|Сократ? Сокр. Разве не знаешь, что наш г|Алк. Которых же полководцев разумеешь ты|read
+alcibiades|ru|120d|mid|0|Алк. Явно, что когда буду почитать их ст|Сокр. Во-первых, тогда ли, думаешь, увел|read
+alcibiades|ru|120e|mid|4|Сокр. А благородных, если они притом и х|Сокр. Благородные ли поколения, по всему|read
+alcibiades|ru|121a|speech|10|Эврисаков — от Зевса. Сокр. Да и мой — о|Алк. Но ведь и наш идет от Эврисака, Сок|read
+alcibiades|ru|124d|speech|3|Сокр. Может быть; однакож то справедливо|Алк. Шутишь, Сократ. Сокр. Может быть; о|read
+alcibiades|ru|124e|mid|0|Алк. Да. Сокр. В какой добродетели? Алк.|Сокр. Да, не годится; но должно исследыв|read
+alcibiades|ru|125a|speech|8|или неумных? Алк. Умных. Сокр. Следовате|Сокр. Но честными и добрыми ты называешь|read
+alcibiades|ru|125b|speech|8|Сокр. Так из наших слов вытекает, что од|Сокр. Значит, в этом он зол? Алк. Да. Со|read
+alcibiades|ru|125c|speech|9|Алк. Говорю, делают. Сокр. Что же такое?|Сокр. Так они ничего не делают? или что-|read
+alcibiades|ru|125d|mid|0|Алк. Нет. Сокр. Потому что это опять ест|Сокр. Но, может быть, ты говоришь о нача|read
+alcibiades|ru|125e|speech|7|как сейчас говорили, какое знание делает|Сокр. Потом, над людьми, участвующими в |read
+alcibiades|ru|126a|speech|10|спасению мореплавателей. Сокр. Ты хорошо|Алк. Мне кажется, — по крайней мере в от|read
+alcibiades|ru|126b|speech|2|Сокр. А если бы ты опять спросил меня: к|Алк. Так. Сокр. А если бы ты опять спрос|read
+alcibiades|ru|126c|speech|8|взаимная любовь граждан и нет ненависти |Алк. Мне кажется, Сократ, что в нём есть|read
+alcibiades|ru|126d|mid|0|Алк. Ну что ж? Сокр. И частные люди — др|Сокр. А чрез какое искусство каждый нахо|read
+alcibiades|ru|126e|mid|0|Алк. Я думаю, что любовью и единомыслием|Сокр. Так что же оно? Не поленись отвеча|read
+alcibiades|ru|127a|speech|21|Сокр. Потому, вероятно, скажешь ты опять|Сокр. Что еще? жена может ли одно мыслит|read
+alcibiades|ru|127b|speech|14|не любят. Алк. Нет. Сокр. Поэтому нехоро|Алк. По-видимому, не бывают. Сокр. Стало|read
+alcibiades|ru|127c|speech|17|любовь? Разве можно иметь единомыслие ка|Сокр. Однакож недавно казалось не то. Ка|read
+alcibiades|ru|127d|speech|19|и благосоветливы, чтобы сделаться людьми|Сокр. Так что же избираешь ты — любовь, |read
+alcibiades|ru|128a|mid|0|Сокр. Хорошо; что же значит заботиться о|Сокр. Хорошо; что же значит заботиться о|read
+alcibiades|ru|128b|speech|2|Сокр. Так не заботимся ли мы о ногах, ко|Алк. Да. Сокр. Так не заботимся ли мы о |read
+alcibiades|ru|128c|speech|2|Сокр. Посредством его ли и о ноге? им ли|Алк. Да. Сокр. Посредством его ли и о но|read
+alcibiades|ru|128d|mid|-24|Сокр. Равным образом, посредством гимнас|Сокр. То же, посредством гимнастики — о |read
+alcibiades|ru|129b|speech|10|себе? Тогда, вероятно, открылось бы ведь|Сокр. Что ж? каким бы образом открыть эт|read
+alcibiades|ru|129c|speech|4|Сокр. Но беседовать и пользоваться слово|Алк. Как же иначе? Сокр. Но беседовать и|read
+alcibiades|ru|129e|mid|0|Алк. Явно. Сокр. Не пользуется ли челове|Сокр. Стало быть, сапожник и цитрист — н|read
+alcibiades|ru|130a|speech|8|Алк. Не иное что. Сокр. Поколику душа уп|Сокр. Что же иное пользуется им, кроме д|read
+alcibiades|ru|130b|speech|2|Сокр. Так неужели тело управляет самим с|Алк. Согласились. Сокр. Так неужели тело|read
+alcibiades|ru|130d|mid|0|Алк. Что же такое пропустили мы? Сокр. П|Сокр. Да пусть доказательство и не точно|read
+alcibiades|ru|130e|speech|3|Сокр. Вот это-то самое мы недавно и сказ|Алк. Без сомнения. Сокр. Вот это-то само|read
+alcibiades|ru|131a|speech|2|Сокр. Стало быть, кто знает что-нибудь п|Алк. Вероятно. Сокр. Стало быть, кто зна|read
+alcibiades|ru|131b|mid|4|Сокр. Итак если самопознание состоит в р|Сокр. А земледельцы и другие ремесленник|read
+alcibiades|ru|131e|speech|8|у Алкивиада, сына Клиниасова, не было, к|Сокр. Так дело-то твое вот каково: выход|read
+alcibiades|ru|132b|speech|9|нужно знать для вступления на поприще гр|Сокр. Сначала займись, мой друг, и узнай|read
+alcibiades|ru|132c|speech|9|ее иметь в виду. Алк. Явно. Сокр. А попе|Сокр. После этого нам остается заботитьс|read
+alcibiades|ru|132d|speech|18|только по зрению. Алк. Что хочешь ты ска|Сокр. Я скажу тебе, какой смысл и совет |read
+alcibiades|ru|132e|mid|0|Алк. Явно, Сократ, что на зеркало, или н|Сокр. Вникнем же, на что в ряду существ |read
+alcibiades|ru|133b|speech|2|Сокр. Итак, желая видеть себя, глаз долж|Алк. Правда. Сокр. Итак, желая видеть се|read
+alcibiades|ru|133d|speech|6|не зная Алкивиада, знать Алкивиадово, то|Сокр. Тебе, конечно, представляется нево|read
+alcibiades|ru|134b|speech|12|Алк. И очень. Сокр. Стало быть, избавляе|Алк. Конечно не может. Сокр. А потому лю|read
+alcibiades|ru|134c|mid|4|Сокр. Но можно ли передать то, чего не и|Сокр. Итак, если ты намерен устроить дел|read
+alcibiades|ru|134d|speech|6|рассудительно, как ты, так и город, вы б|Сокр. Потому что, действуя справедливо и|read
+alcibiades|ru|135b|mid|0|Алк. Необходимо. Сокр. Итак, почтеннейши|Сокр. Не такое же ли бедствие постигает |read
+alcibiades|ru|135c|speech|11|потому что для него это лучше. Алк. Да. |Алк. Как же иначе? Сокр. Значит, злу при|read
+alcibiades|ru|135d|speech|2|Сокр. Как? Алк. Если ты захочешь, Сократ|Алк. Знаю. Сокр. Как? Алк. Если ты захоч|read
+hippiasmajor|en|281d|mid|-11|or most of them, found to refrain from a|Hipp. What else do you suppose, Socrates|read
+hippiasmajor|en|283d|mid|0|Hipp. No certainly, Socrates, the Laceda|Soc. Well, then, the Siceliotes desire t|read
+hippiasmajor|en|284a|mid|0|Soc. And in well-governed states virtue |Hipp. Of course it is. Soc. And in well-|read
+hippiasmajor|en|284d|speech|14|or a benefit? Hipp. It is made, I think,|Soc. But, Hippias, do you say that law i|read
+hippiasmajor|en|284e|mid|0|Hipp. Speaking accurately, Socrates, tha|Soc. Then, when those who make the laws |read
+hippiasmajor|en|285b|mid|0|Soc. Then the Lacedaemonians in not givi|Hipp. But certainly they will be benefit|read
+hippiasmajor|en|287d|mid|0|Hipp. Yes, by the beautiful. Soc. By the|Soc. Then are not all beautiful things b|read
+hippiasmajor|en|287e|mid|-28|but what the beautiful is. Hipp. And wha|Soc. Well, surely it is plain that you k|read
+hippiasmajor|en|293b|speech|7|Hipp. Not those who were children of god|Soc. Nor for the heroes either, apparent|read
+hippiasmajor|en|296c|mid|-3|Hipp. Evidently not. Soc. But yet it is |Soc. But yet it is by power that those a|read
+hippiasmajor|en|296d|mid|0|Hipp. Far from it, in my opinion, Socrat|Soc. Well, then, this power and these us|read
+hippiasmajor|en|296e|mid|0|Hipp. Yes, in my opinion. Soc. But surel|Soc. Then that assertion, that the power|read
+hippiasmajor|en|297a|mid|0|Hipp. Yes, it is. Soc. But surely, Hippi|Soc. Then the beautiful is the cause of |read
+hippiasmajor|en|297b|mid|0|Hipp. Certainly. Soc. If, then, the beau|Soc. The cause, then, is not the cause o|read
+hippiasmajor|en|297c|mid|0|Hipp. To be sure it is well said. Soc. A|Soc. Then is this well said, too, that t|read
+hippiasmajor|en|298c|mid|-16|and pretending that I was talking sense |Soc. Socrates, the son of Sophroniscus, |read
+hippiasmajor|en|299d|speech|-23|that either of these pleasant things wou|Hipp. Certainly. Soc. Does, then, he wil|read
+hippiasmajor|en|301d|mid|0|Hipp. You will speak to one who knows, S|Soc. Human affairs, Hippias, are not wha|read
+hippiasmajor|en|302b|mid|4|Soc. Then it is not absolutely inevitabl|Soc. Then because we are both even, is e|read
+hippiasmajor|en|302e|mid|0|Hipp. Yes, that is what was said. Soc. S|Soc. But for this reason, because these |read
+hippiasmajor|ka|284a|mid|0|სოკრატე: კარგი კანონებით მართულ ქალაქებშ|ჰიპიასი: როგორ არა? სოკრატე: კარგი კანონ|read
+hippiasmajor|ru|283d|mid|0|Ипп. Без сомнения, и Лакедемоняне, Сокра|Сокр. Так видно, Сицилийцы желают сделат|read
+hippiasmajor|ru|284a|mid|6|весьма уважается. Ипп. Конечно. Сокр. И |Ипп. Как не благозаконный. Сокр. А в бла|read
+hippiasmajor|ru|284c|mid|0|Ипп. Я не сказал бы этого, Сократ. Сокр.|Сокр. Что ты говоришь? У Лакедемонян неп|read
+hippiasmajor|ru|284d|speech|9|или пользою? Ипп. Закон постановляется, |Сокр. А закон порчею ли города называешь|read
+hippiasmajor|ru|284e|mid|0|Ипп. Судя строго, Сократ, это конечно та|Сокр. Стало быть, когда намеревающиеся п|read
+hippiasmajor|ru|285b|mid|9|своих сыновей, Лакедемоняне поступают пр|Ипп. Конечно, мог доставить пользу, Сокр|read
+hippiasmajor|ru|287a|mid|0|Сокр. Хорошо же ты говоришь, Иппиас. Кля|Ипп. Конечно, никто; ибо иначе мое дело |read
+hippiasmajor|ru|287d|mid|0|Ипп. Да, прекрасным. Сокр. Которое тоже |Сокр. Так и всё прекрасное прекрасно не |read
+hippiasmajor|ru|287e|mid|0|Ипп. Понимаю, добряк, и вот готов отвеча|Сокр. Но явно, без сомнения, что ты лучш|read
+hippiasmajor|ru|288a|mid|0|Ипп. Да как мог бы ты быть опровергнут, |Сокр. Прекрасно же, клянусь собакою, и с|read
+hippiasmajor|ru|288b|speech|9|тебя, как бы, то есть, то, что ты говори|Ипп. И ты думаешь еще, что он решится оп|read
+hippiasmajor|ru|289a|speech|6|вопрос надобно сказать вопреки следующее|Сокр. Хорошо, понимаю, Иппиас; предлагаю|read
+hippiasmajor|ru|290c|speech|8|правильно поступил; потому что слоновая |Ипп. Тут нет ничего трудного. Мы скажем:|read
+hippiasmajor|ru|290d|speech|9|кость и золото, если употребляются прили|Сокр. Так что же? мудрец ты, скажет он: |read
+hippiasmajor|ru|291d|speech|9|чего-то такого прекрасного, что никогда,|Ипп. Скажу тебе. Ты, кажется, ищешь для |read
+hippiasmajor|ru|293a|mid|0|Ипп. Что это? ну его к богу! Эти-то вопр|Сокр. Сказал ли элейский иностранец, спр|read
+hippiasmajor|ru|295a|speech|7|вопроса: у меня есть еще некоторая надеж|Сокр. Однакож, друг мой, мы не оставим-т|read
+hippiasmajor|ru|296d|mid|5|Сокр. Стало быть, мочь и польза, Иппиас,|Сокр. Что же? Эту мочь и ту пользу, кото|read
+hippiasmajor|ru|296e|mid|3|Сокр. А это-то полезно, или нет? Ипп. Ко|Сокр. По крайней мере, мысль, что просто|read
+hippiasmajor|ru|297a|mid|-17|Ипп. Конечно так. Сокр. А делающее-то ес|Сокр. Следовательно, прекрасное есть при|read
+hippiasmajor|ru|297b|mid|0|Ипп. Конечно. Сокр. Итак, если прекрасно|Сокр. Стало быть, причина-то есть причин|read
+hippiasmajor|ru|297c|mid|0|Ипп. Конечно хорошо. Сокр. И причина-то |Сокр. Не хорошо ли говорю и то, что ни о|read
+hippiasmajor|ru|297d|mid|-7|Ипп. Нет, клянусь Зевсом, мне не нравитс|Сокр. Да, клянусь Зевсом, Иппиас; и мне-|read
+hippiasmajor|ru|298c|none|0|Ипп. Мне и самому, когда ты говоришь, пр||read
+hippiasmajor|ru|299d|speech|3|Сокр. Но приятное от приятного, — что-ни|Ипп. Без сомнения. Сокр. Но приятное от |read
+hippiasmajor|ru|300c|speech|4|Ипп. Я никак не могу понять ни природы э|Сокр. Тебе не кажется? Ипп. Я никак не м|read
+hippiasmajor|ru|300e|speech|8|слова и значат что-нибудь, да я не поним|Сокр. Как ты говоришь, Иппиас? Может быт|read
+hippiasmajor|ru|301d|mid|0|Ипп. Ты будешь говорить знающему, Сократ|Сокр. Наше дело, Иппиас, таково, что, по|read
+hippiasmajor|ru|302b|mid|3|Сокр. Стало быть, нет крайней необходимо|Сокр. Но так как оба мы четы, то и кажды|read
+hippiasmajor|ru|302e|mid|0|Ипп. Так и было сказано. Сокр. Смотри же|Сокр. А между тем мы говорили, что эти-т|read
+hippiasmajor|ru|303a|mid|2|Сокр. Итак, оба мы назовем прекрасными, |Сокр. Стало быть, каждое из них порознь |read
+hippiasmajor|ru|303b|speech|8|прекрасное? на той ли, которую ты опреде|Сокр. На которой же стороне, Иппиас, каж|read
+ion|en|531b|mid|0|Soc. But what of those where they do not|Ion. I should do it equally well in thos|read
+ion|en|531e|mid|0|Ion. I agree. Soc. And will this some on|Soc. Well now, Ion, dear soul; when seve|read
+ion|en|537e|mid|0|Ion. Yes. Soc. Since, I suppose, if it w|Soc. Do you argue this as I do, and call|read
+ion|en|540d|mid|0|Ion. No. Soc. But he will know what a ma|Soc. Well, the sort of thing that a woma|read
+ion|en|542b|speech|15|Soc. Then you may count on this nobler t|Ion. The difference is great, Socrates; |known
+ion|ru|531b|mid|0|Сокр. Ну, а о чём говорят они не то же с|Ион. О том-то, Сократ, одинаково, о чём |read
+ion|ru|531d|mid|0|Ион. Ты правду говоришь, Сократ. Сокр. Н|Сокр. Как же это? В отношении к Омиру ты|read
+ion|ru|531e|mid|0|Ион. Полагаю. Сокр. Кто же может? тот ли|Сокр. Но любезная голова, Ион! представь|read
+ion|ru|532b|mid|0|Ион. Вероятно. Сокр. Значит, мы не ошибе|Сокр. Так если ты знаешь рассуждающего х|read
+ion|ru|535a|mid|0|Ион. Нет, клянусь Зевсом. Ты своими слов|Сокр. Я и смотрю, Ион, и намерен высказа|read
+ion|ru|536e|mid|0|Ион. Знай, Сократ, что такого предмета у|Сокр. Мне и хочется-таки послушать, толь|read
+ion|ru|537a|speech|-4|чего я не знаю? Сокр. Да хоть об искусст|Сокр. Да хоть об искусствах — как часто |read
+ion|ru|537d|speech|13|Что познаем чрез одно, того не узнаем чр|Ион. Конечно нет. Сокр. То же самое и в |known
+ion|ru|537e|mid|10|тех же предметах, то каким бы образом мы|Сокр. Но я называю одно отличным от друг|known
+ion|ru|540a|speech|6|Сокр. Ты не помнишь, что искусство рапсо|Ион. Да что же я забываю? Сокр. Ты не по|known
+ion|ru|540b|speech|7|предметы почти всех прочих искусств. Так|Сокр. Однакож, под такими у тебя разумею|known
+ion|ru|540c|speech|7|неужели рапсодист будет знать лучше, неж|Сокр. А что прилично говорить начальнику|known
+ion|ru|540d|mid|2|Сокр. Или что мужчине-полководцу приличн|Сокр. Или что женщине, прядильщице шерст|known
+ion|ru|541b|mid|0|Ион. Конечно. Сокр. Но из Эллинов ты — с|Сокр. А то думаешь, что кто — хороший ра|read
+laches|en|186a|speech|-7|not in one only, but several cases. Lach|Lach. That is truly spoken. Soc. We also|read
+laches|en|187c|mid|0|Lys. To my mind, good sirs, these remark|Lys. To my mind, good sirs, these remark|known
+laches|en|189c|speech|-5|the difference of our ages. Soc. You two|Soc. You two, it seems, will give us no |read
+laches|en|190c|mid|0|Lach. I certainly think not, Socrates. S|Soc. Then our first requisite is to know|known
+laches|en|192c|mid|0|Soc. Why, of course we must, if we are e|Lach. Well then, I take it to be a certa|read
+laches|en|193a|mid|0|Lach. That is no case of it, in any sens|Soc. Or what do you call it in the case |read
+laches|ru|181d|speech|-20|скажете вы о том, с чего было начато? ка|Сокр. Попытаюсь, Лизимах, дать совет, ка|read
+laches|ru|184d|mid|0|Лиз. Да, прошу тебя, Сократ, темь более,|Лиз. Да, прошу тебя, Сократ, темь более,|known
+laches|ru|184e|mid|0|Сокр. Не ужели и ты поступишь так же, Ме|Сокр. Не ужели и ты поступишь так же, Ме|known
+laches|ru|185a|mid|0|Сокр. Поэтому, прежде должно исследывать|Сокр. Поэтому, прежде должно исследывать|known
+laches|ru|185c|mid|0|Ник. Но разве не известно, Сократ, что м|Сокр. Может быть яснее будет так: кажетс|known
+laches|ru|185d|speech|7|ли надеть на лошадь узду, или нет, и ког|Сокр. Равным образом, если бы рассуждали|known
+laches|ru|185e|speech|10|Ник. Да. Сокр. Итак надобно определить: |Сокр. А мы теперь рассуждаем о науке для|known
+laches|ru|186a|speech|-8|хорошо выполненным делом — один, или нес|Лах. Это правда. Сокр. Стало быть и мы, |known
+laches|ru|190b|mid|5|Сокр. Не за тем ли, Лахес, эти люди ныне|Сокр. Надобно послушаться Лизимаха и Мел|known
+laches|ru|190c|mid|0|Лах. Мне кажется, нельзя, Сократ. Сокр. |Сокр. Так наперед не нужно ли знать, что|known
+laches|ru|190d|mid|0|Лах. Сделаем и так, Сократ, если угодно.|Сокр. Однакож, почтеннейший, не станем с|read
+laches|ru|192c|mid|7|отвечать на вопрос. Однако, мне кажется,|Лах. По моему мнению, мужеством, если то|known
+laches|ru|192d|speech|7|вероятно противоположная, то есть, дурна|Сокр. Какова же она будет без рассудител|known
+laches|ru|192e|speech|8|всём ли, как в великом, так и в маловажн|Сокр. Посмотрим же, в чём она благоразум|known
+laches|ru|193a|mid|0|Лах. Нет, и это не такое мужество. Сокр.|Сокр. А врача, который не смягчается, но|known
+laches|ru|195b|mid|0|Лах. Да, да, Никиас; я еще постараюсь до|Ник. Нет, Сократ; Лахесу, кажется, по то|read
+laches|ru|195c|mid|0|Сокр. Ну, как тебе кажется Никиас? Лахес|Лах. Конечно и земледельцев также, — хот|read
+laches|ru|196c|speech|10|посмотрим, не думает ли Никиас что-нибуд|Сокр. И я также, Лахес, ничего тут не ви|known
+laches|ru|196d|mid|2|Сокр. Однако это знание принадлежит без |Сокр. Скажи-ка мне, или лучше нам, Никиа|known
+laches|ru|197c|mid|7|огораживает речью, а тех, кого все призн|Ник. Я не называю мужественным, Лахес, н|known
+laches|ru|197d|speech|9|что эту мудрость он заимствовал у нашего|Сокр. И не говори-таки, Лахес; ты, кажет|known
+laches|ru|197e|speech|7|делами, тому прилично иметь и великий ум|Сокр. Однако ж, Лахес, кто располагает в|known
+laches|ru|198b|speech|2|Сокр. Помни же, что в этом мы согласилис|Ник. Конечно. Сокр. Помни же, что в этом|known
+laches|ru|198c|speech|4|Сокр. Вот же наше мнение, Никиас: то, че|Лах. Без сомнения, Сократ. Сокр. Вот же |known
+laches|ru|199b|mid|0|Ник. Правда. Сокр. А мы согласились в зн|Сокр. Но мужество, почтеннейший, по твои|read
+laches|ru|199c|mid|0|Ник. Выходит. Сокр. И так, Никиас, ты оп|Сокр. Следовательно, мужество есть знани|read
+laches|ru|200c|mid|0|Лах. О, ты очень мудр, Никиас; однакож я|Ник. Хорошо, Лахес, что ты нисколько не |read
+protagoras|ru|309b|mid|0|Др. Да что мне в том? Ведь правда, что т|Сокр. Так что ж из этого? Разве ты не од|read
+meno|en|73c|mid|0|Men. Yes. Soc. So all mankind are good i|Soc. Only if they are temperate and just|read
+meno|en|74b|mid|0|Soc. And no wonder; but I will make an e|Men. No, for I am not yet able, Socrates|read
+meno|en|75c|mid|0|Men. But it is such a silly one, Socrate|Soc. Come now, let me try and tell you w|read
+meno|en|77d|mid|0|Soc. And does he think the evil benefits|Men. Yes; what else could it be? Soc. An|read
+meno|en|78b|mid|0|Soc. Well now, you were saying a moment |Men. It seems that what you say is true,|read
+meno|en|78d|mid|0|Soc. Very well: procuring gold and silve|Men. No, I refer only to everything of t|read
+meno|en|82c|mid|0|Soc. Now, a square figure has these line|Soc. Now, a square figure has these line|known
+meno|en|83b|mid|2|Soc. Then let us describe the square, dr|Soc. And you say we shall get our eight-|known
+meno|en|83c|mid|0|Soc. Thus, from the double-sized line, b|Soc. Thus, from the double-sized line, b|known
+meno|en|83d|mid|0|Boy. I think so. Soc. Excellent: always |Soc. Will it not be made from a line lon|known
+meno|en|85b|mid|0|Boy. Eight feet. Soc. From what line do |Soc. And how many feet is this space? Bo|read
+meno|en|87e|mid|0|Men. Yes. Soc. And if good, profitable; |Soc. Now it is by virtue that we are goo|read
+meno|en|88b|mid|0|Men. Yes. Soc. Now tell me; such of thes|Soc. Then let us consider next the goods|read
+meno|en|88c|mid|0|Soc. And in brief, all the undertakings |Men. Most certainly. Soc. And in brief, |read
+meno|en|95c|speech|-5|to be teachers of virtue? Men. That is a|Men. That is a point, Socrates, for whic|read
+meno|en|98e|speech|10|but if there were none, it could not? Me|Soc. And if there were teachers, it coul|known
+meno|en|99a|speech|8|true opinion and knowledge—that guide ri|Soc. And that there are only two things—|known
+meno|ru|72c|speech|10|мне, Менон, то самое, чем пчелы не отлич|Сокр. Но если бы потом я спросил тебя: с|known
+meno|ru|72d|mid|8|не так для меня ясен, как бы мне хотелос|Сокр. Вот так-то и о добродетелях: хотя |known
+meno|ru|72e|mid|12|Сокр. Следовательно — и величина и сила?|Сокр. Но только ли добродетель, Менон, т|known
+meno|ru|73c|mid|2|Сокр. Итак все люди добры одинаковым обр|Сокр. А рассудительные и справедливые? М|known
+meno|ru|73d|mid|9|Менон, свойственна эта самая добродетель|Мен. Что другое, как не уменье управлять|known
+meno|ru|73e|speech|8|добродетель? Мен. Как это? Сокр. Как и д|Сокр. Но добродетель ли она, Менон, или |known
+meno|ru|74a|speech|9|тебе все фигуры, если прикажешь: перечти|Сокр. Скажи же, какие именно. Вот я гото|known
+meno|ru|74b|mid|0|Сокр. И естественно; однакож я постараюс|Мен. Да, Сократ; схватить, согласно с тв|known
+meno|ru|74d|mid|0|Мен. Перечислил бы. Сокр. А если бы кто-|Сокр. И когда попросили бы тебя перечисл|read
+meno|ru|75c|mid|0|Мен. Но ведь это-то, Сократ, простовато.|Сокр. Хорошо; попытаемся же сказать тебе|read
+meno|ru|76d|mid|0|Мен. Так. Сокр. Но ты называешь что̀-ниб|Сокр. И одни из истечений соответствуют |read
+meno|ru|76e|mid|0|Мен. Без сомнения. Сокр. Да, Менон; это |Сокр. Может быть, оттого, что он — по тв|read
+meno|ru|77c|mid|0|Мен. Конечно нет. Сокр. Напротив, некото|Сокр. Верно потому, что одни из людей же|read
+meno|ru|77d|mid|0|Сокр. С тою ли мыслью, что человеку, кот|Мен. Чтобы приключилось; чего же более? |read
+meno|ru|78b|mid|0|Мен. Ты, должно быть, говоришь правду, С|Мен. Ты, должно быть, говоришь правду, С|known
+meno|ru|78c|mid|0|Мен. Я думаю совершенно так, как ты, Сок|Сокр. Значит, по твоему понятию, доброде|known
+meno|ru|78d|mid|-52|Сокр. Хорошо; пускай добывание золота и |Мен. Ну нет, Сократ; называл бы пороком.|known
+meno|ru|78e|mid|-51|рассудительность, либо святость, либо ка|Сокр. Следовательно добывание подобных б|known
+meno|ru|79a|mid|-33|Мен. Мне кажется, необходимо думать так,|Сокр. Так ты, Менон, шутишь надо мною? М|read
+meno|ru|79b|mid|-2|Мен. Конечно. Сокр. Но из признанных тоб|Сокр. Но из признанных тобою положений с|known
+meno|ru|81a|speech|-2|что́ исследывать. Мен. Но разве, по твое|Мен. Но разве, по твоему мнению, Сократ,|known
+meno|ru|81b|mid|0|Сокр. Говорят некоторые жрецы и жрицы, с|Сокр. Говорят некоторые жрецы и жрицы, с|known
+meno|ru|82c|mid|0|Сокр. Следовательно четвероугольное прос|Сокр. Следовательно четвероугольное прос|known
+meno|ru|82e|mid|0|Сокр. А ну-ка, попробуйся сказать мне, в|Сокр. А ну-ка, попробуйся сказать мне, в|known
+meno|ru|83b|mid|0|Мал. Да. Сокр. Проведем же от ней четыре|Сокр. А из ней, говоришь, составится вос|known
+meno|ru|84b|mid|2|Сокр. И настоящее его состояние не лучше|Сокр. Замечаешь ли опять, Менон, до како|known
+meno|ru|84e|mid|0|Мал. Вышло. Сокр. Ну что ж? Это целое пр|Сокр. Не вышло ли отсюда четырех равных |known
+meno|ru|85a|mid|0|Мал. Рассекает. Сокр. Не происходят ли о|Сокр. Вот эта линия, проведенная из одно|known
+meno|ru|85b|mid|0|Мал. Восемь. Сокр. От какой линии происх|Сокр. Значит, сколько тут будет футов? М|known
+meno|ru|85d|mid|0|Мен. Вероятно. Сокр. Поэтому будет знать|Сокр. И теперь они вдруг возбуждаются у |read
+meno|ru|87d|speech|9|Сокр. Что ж теперь? не назовем ли мы доб|Мен. Мне кажется, после этого нужно имен|known
+meno|ru|87e|mid|2|Сокр. А когда добры, то и полезны; потом|Сокр. Однакож мы добры ведь добродетелию|known
+meno|ru|88a|speech|9|Так ли бы ты сказал, или иначе? Мен. Не |Сокр. Но тому же самому иногда приписыва|known
+meno|ru|88b|mid|2|Сокр. Вникни же, которая из этих вещей к|Сокр. Рассмотрим еще и то, что есть в на|known
+meno|ru|88c|mid|7|души, под руководством разумности, оканч|Мен. Без сомнения. Сокр. Следовательно в|known
+meno|ru|89b|speech|11|добры от природы; то между нами нашлись |Сокр. Да пусть бы и это было. Если бы до|known
+meno|ru|89c|mid|9|предположения видно, Сократ, что, как ск|Сокр. Но когда добрые — добры не от прир|known
+meno|ru|89d|speech|10|тебе и заставляет не верить, что доброде|Мен. Так что ж? с какой стороны это не н|known
+meno|ru|89e|speech|10|учеников; то не хороша ли была бы догадк|Сокр. А когда напротив для вещи нет ни у|known
+meno|ru|93a|mid|0|Ан. Они, пожалуй, учились у своих предко|Сокр. Но эти хорошие и добрые стали таки|read
+meno|ru|93c|mid|8|Сокр. Значит, если кто другой мог учить |Сокр. Мне-то кажется, Анит, что здесь и |known
+meno|ru|95a|mid|9|и неудивительно; потому что во-первых по|Ан. Тебе, кажется, нетрудно, Сократ, худ|known
+meno|ru|95b|speech|10|учителей? хотят ли объявлять себя учител|Сокр. Что ж? хотят ли они выдавать себя |known
+meno|ru|95c|speech|10|ты никогда не услышишь от него подобного|Мен. Я и Горгиаса люблю особенно за то, |known
+meno|ru|95d|mid|0|Мен. В каких стихотворениях? Сокр. В эле|Сокр. А знаешь ли, что нетолько ты и дру|known
+meno|ru|97a|mid|0|Мен. Да. Сокр. И что они будут приносить|Сокр. Вот как: мы ведь правильно согласи|read
+meno|ru|99c|mid|0|Мен. Должно быть, так. Сокр. Поэтому не |Сокр. Если же не чрез знание, — то остае|read
+gorgias|en|447b|speech|-10|he forced us to spend our time in the ma|Chaer. No matter, Socrates I will take t|read
+gorgias|en|448e|speech|-19|from what he has said, that Polus has ha|Pol. How so, Socrates? Soc. Because, Pol|read
+gorgias|en|450a|mid|0|Soc. Now, does the medical art, which we|Soc. Now, does the medical art, which we|known
+gorgias|en|455a|mid|0|Gorg. Yes. Soc. And so the rhetorician’s|Soc. Thus rhetoric, it seems, is a produ|read
+gorgias|en|459a|mid|0|Gorg. Certainly I do. Soc. You were sayi|Soc. Now, do you mean, to make him carry|read
+gorgias|en|459b|mid|0|Soc. Though not himself a doctor, you ag|Gorg. Certainly. Soc. Though not himself|read
+gorgias|en|460e|mid|0|Gorg. We do. Soc. And in our first state|Soc. But now we find that this very pers|read
+gorgias|en|462c|mid|0|Pol. What thing do you mean? Soc. I mean|Soc. A thing which you say—in the treati|read
+gorgias|en|462e|mid|0|Pol. So cookery and rhetoric are the sam|Soc. Then I reply, of production of grat|read
+gorgias|en|463e|speech|-4|grasp your meaning either. Soc. And no w|Soc. And no wonder, Gorgias, for as yet |read
+gorgias|en|464a|mid|0|Gorg. Of course. Soc. And each of these |Soc. Well, I will try to express what rh|read
+gorgias|en|464b|mid|0|Gorg. Quite so. Soc. Now let me see if I|Soc. Something of this sort I say there |read
+gorgias|en|466c|mid|0|Pol. What? Are they not like the despots|Pol. What? Are they not like the despots|known
+gorgias|en|466d|mid|0|Soc. Were you not this moment saying som|Soc. Were you not this moment saying som|known
+gorgias|en|467c|mid|0|Soc. Spare your invective, peerless Polu|Soc. Spare your invective, peerless Polu|known
+gorgias|en|467d|mid|0|Pol. To be healthy, without a doubt. Soc|Pol. To be healthy, without a doubt. Soc|known
+gorgias|en|467e|mid|0|Pol. Yes. Soc. Now is there any existent|Soc. And is it not just the same in ever|known
+gorgias|en|468b|mid|0|Soc. Thus it is in pursuit of the good t|Pol. The intermediate, I presume, for th|read
+gorgias|en|468c|mid|0|Pol. Quite so. Soc. Then we do not wish |Soc. And we have admitted that when we d|read
+gorgias|en|468e|mid|0|Pol. He cannot. Soc. Then I spoke the tr|Soc. Can such a man then be said to have|read
+gorgias|en|470d|mid|0|Soc. What sort of thing do you mean? Pol|Pol. Well, to be sure, Socrates, there i|read
+gorgias|en|473c|mid|0|Pol. How do you mean? If a man be caught|Pol. How do you mean? If a man be caught|known
+gorgias|en|474e|speech|-3|of bodily beauty? Pol. I have not. Soc. |Pol. I have not. Soc. And so with all th|read
+gorgias|en|475e|mid|0|Pol. Why, I should not so choose, Socrat|Soc. Then would you rather have the evil|read
+gorgias|en|476e|mid|0|Pol. Yes. Soc. Doing what is just, or no|Soc. And he who punishes aright punishes|read
+gorgias|en|477c|mid|0|Pol. Yes. Soc. Then which of these vices|Soc. So now in property, body, and soul,|read
+gorgias|en|478e|mid|0|Pol. Clearly so. Soc. Next after him, I |Soc. Happiest therefore is he who has no|read
+gorgias|en|479d|mid|0|Pol. Yes, apparently. Soc. And further, |Soc. Then does it result that injustice |read
+gorgias|en|481c|mid|0|Soc. Callicles, if men had not certain f|Call. Upon my word, just what I want to |read
+gorgias|en|486e|speech|-6|have no need of other testing? Call. Wha|Call. What is the point of that question|read
+gorgias|en|492e|mid|0|Call. Yes, I say that. Soc. Then it is n|Soc. Far from ignoble, at any rate, Call|read
+gorgias|en|496a|mid|0|Call. Certainly. Soc. Then I presume he |Soc. Take, for instance, any part of the|read
+gorgias|en|496b|mid|0|Call. Very much so. Soc. Whereas, I take|Soc. Because, I imagine, this would be a|read
+gorgias|en|496d|mid|0|Soc. I see: but at all events hunger its|Call. Painful, I said; though eating whe|read
+gorgias|en|497a|mid|0|Call. Yes, I do. Soc. But to enjoy onese|Soc. But further, you say it is impossib|read
+gorgias|en|497d|mid|0|Call. Yes. Soc. But still he does not ce|Soc. And also ceases to feel the pains a|read
+gorgias|en|498b|mid|0|Call. Both did, I thought; or if not tha|Call. Both did, I thought; or if not tha|known
+gorgias|en|499d|speech|2|Soc. Then are the beneficial ones good, |Call. Yes. Soc. Then are the beneficial |known
+gorgias|en|499e|mid|2|Soc. And similarly in the case of pains,|Soc. Now are these the sort you mean—for|known
+gorgias|en|503a|mid|0|Call. This question of yours is not quit|Soc. Very well; but now, the rhetoric ad|read
+gorgias|en|505d|mid|0|Call. How overbearing you are, Socrates!|Soc. Why, they say one does wrong to lea|read
+gorgias|en|510b|mid|0|Soc. Then see if this next statement of |Call. Do you note, Socrates, how ready I|read
+gorgias|en|510e|mid|0|Call. Certainly. Soc. And of doing no wr|Soc. And so this man will have attained |read
+gorgias|en|515e|speech|-9|on the assumption that he was a good cit|Call. Well, what then? Soc. Nothing: but|read
+gorgias|ru|449a|mid|0|Горг. Риторики, Сократ. Сокр. Стало быть|Сокр. О, конечно; но ведь никто не спраш|read
+gorgias|ru|450a|mid|0|Сокр. Но и врачебное искусство, о которо|Сокр. Но и врачебное искусство, о которо|known
+gorgias|ru|450b|mid|0|Сокр. Да таковы ведь и все прочие искусс|Сокр. Да таковы ведь и все прочие искусс|known
+gorgias|ru|451d|speech|-7|Горг. Да и правильно сказал бы, Сократ. |Сокр. Ну, а ты, Горгиас? Ведь настоящая-|known
+gorgias|ru|451e|mid|0|Сокр. Но и это, Горгиас, подлежит спору |Сокр. Но и это, Горгиас, подлежит спору |known
+gorgias|ru|453b|mid|0|Горг. Так что же, Сократ? Сокр. Сейчас с|Сокр. Послушай же, Горгиас. Твердо знай,|read
+gorgias|ru|455a|mid|-10|Горг. Уж явно, Сократ, что то, из которо|Сокр. Стало быть, риторика, как видно, м|known
+gorgias|ru|455b|mid|-3|Горг. Конечно невозможно. Сокр. Пусть та|Сокр. Пусть так. Посмотрим, что-то мы ск|known
+gorgias|ru|458d|speech|9|многих рассуждениях; но не знаю, чувство|Калл. Да, клянусь богами, Херефон. Бывал|known
+gorgias|ru|459a|mid|0|Горг. Без сомнения. Сокр. Даже говорил, |Сокр. Ритором, который, не уча, убедит н|read
+gorgias|ru|459b|mid|0|Сокр. Не будучи однако врачом, — так ли?|Горг. Конечно. Сокр. Не будучи однако вр|read
+gorgias|ru|460c|speech|-8|Сокр. А справедливый и делает справедлив|Сокр. Стало быть, ритор необходимо справ|known
+gorgias|ru|460d|mid|-4|Горг. Конечно не согласится. Сокр. Но по|Сокр. Но помнишь ли, ты недавно сказал, |read
+gorgias|ru|460e|mid|-2|Горг. Сказано. Сокр. А теперь этот самый|Сокр. А теперь этот самый ритор, видно, |known
+gorgias|ru|461b|mid|0|Пол. Ну что же, Сократ? так ли и ты мысл|Сокр. Так вот, слыша эти слова твои, я т|read
+gorgias|ru|462c|mid|0|Пол. А ты как понимаешь это? Сокр. Я — н|Сокр. Нечто, чему ты дал имя искусства в|read
+gorgias|ru|464a|mid|0|Горг. Как не называть? Сокр. И в обоих п|Сокр. Пожалуй, попытаюсь высказать, чем |read
+gorgias|ru|466b|speech|-6|риторы, как ласкатели, считаются людьми |Сокр. Это вопрос? или начало какой-нибуд|read
+gorgias|ru|466c|mid|0|Сокр. Клянусь собакою, Полос, что я недо|Пол. Что ты? разве они, подобно тиранам,|read
+gorgias|ru|466e|mid|0|Пол. А это разве не значит — иметь велик|Сокр. Так я тебе говорю, что тут два воп|known
+gorgias|ru|467a|mid|0|Сокр. Так опровергая меня, докажешь ли, |Сокр. Так опровергая меня, докажешь ли, |known
+gorgias|ru|467b|speech|-9|Сократа и не научит, что они делают, что|Пол. Этот человек... Сокр. Я говорю, что|known
+gorgias|ru|467d|mid|0|Пол. Очевидно, — того, для чего пьют, то|Пол. Очевидно, — того, для чего пьют, то|known
+gorgias|ru|467e|mid|2|Сокр. Теперь, есть ли что-нибудь такое, |Сокр. Не то же ли и вообще? делающий что|known
+gorgias|ru|468b|mid|0|Сокр. Стало быть, и когда ходим, — мы хо|Пол. Уж вероятно среднее для добра. Сокр|read
+gorgias|ru|470d|mid|0|Пол. Уж конечно нет никакой надобности о|Пол. Уж конечно нет никакой надобности о|known
+gorgias|ru|470e|speech|8|разве иначе, сам собою, ты не знаешь, чт|Пол. Как? разве для узнания этого нужно |known
+gorgias|ru|471a|speech|6|несчастен? Сокр. Если только он несправе|Пол. Следовательно Архелай, по твоему мн|known
+gorgias|ru|473d|mid|0|Сокр. Ты опять пугаешь, а не опровергаеш|Пол. Что̀ ты говоришь? если человека, до|read
+gorgias|ru|475e|mid|0|Пол. Но тут я ничего не могу предпочесть|Сокр. Что̀ же угодно тебе предпочесть, —|read
+gorgias|ru|476c|mid|0|Пол. Да. Сокр. Следовательно ударяемое п|Сокр. И если ударяющий ударяет сильно, л|read
+gorgias|ru|476d|mid|0|Пол. Явно. Сокр. Смотри же вообще, — сог|Сокр. И если порез велик, глубок, болезн|known
+gorgias|ru|476e|mid|0|Сокр. Но правильно наказывающий по справ|Сокр. Но правильно наказывающий по справ|known
+gorgias|ru|477d|mid|0|Пол. Конечно согласились. Сокр. Самое же|Сокр. А теперь мы согласились, что дело |read
+gorgias|ru|479d|mid|0|Пол. Это-то явно. Сокр. И что принять на|Сокр. Так следует ли, что быть несправед|read
+gorgias|ru|489e|speech|-6|чтобы я не ушел от тебя. Калл. Шутишь, С|Калл. Шутишь, Сократ. Сокр. Нет, Калликл|read
+gorgias|ru|490c|speech|10|иметь часть более нашей, или как начальн|Сокр. Но, как лучший, должен ли он из эт|known
+gorgias|ru|490d|mid|14|Калл. Да. Сокр. А лучший не должен ли им|Калл. Ты говоришь о пище и питье, о врач|known
+gorgias|ru|490e|mid|0|Калл. О какой обуви болтаешь ты? Сокр. А|Сокр. Ну так явно, — обуви. То есть, име|known
+gorgias|ru|491e|mid|0|Калл. Куда ты любезен! простаков называе|Сокр. Ничего хитрого. Я говорю, как обык|read
+gorgias|ru|492e|mid|0|Калл. Я говорю так. Сокр. Следовательно |Сокр. О, да ты свою речь, Калликл, разви|read
+gorgias|ru|495d|speech|-1|отличное? Калл. Отличное, мудрейший чело|Калл. Отличное, мудрейший человек. Сокр.|read
+gorgias|ru|496b|mid|0|Калл. Да и очень. Сокр. Напротив, то и д|Сокр. Ведь это, думаю, странно и бестолк|known
+gorgias|ru|496c|speech|9|и оставляет и вместе имеет, то найденное|Сокр. Стало быть, если мы найдем что-либ|known
+gorgias|ru|496d|mid|8|нет? Калл. Тягостно. Сокр. Не так же ли |Калл. Тягостию. Но чувствуя голод, есть |known
+gorgias|ru|497a|mid|3|Сокр. А между тем согласился, что челове|Сокр. Однакож ты говорил, что человеку, |known
+gorgias|ru|497d|mid|0|Калл. Да. Сокр. Между тем ты соглашаешьс|Сокр. Не вместе ли следовательно прекращ|read
+gorgias|ru|498b|mid|0|Сокр. Какая нужда! Так радуются и трусли|Калл. Мне кажется, больше те и другие; а|known
+gorgias|ru|498c|mid|2|Сокр. Но умные то и мужественные добры, |Сокр. Итак печалятся и радуются, говориш|known
+gorgias|ru|498d|speech|8|слов. Сокр. Не понимаешь, что добрых ты |Калл. Но клянусь Зевсом, что не понимаю |known
+gorgias|ru|499e|mid|12|благодетельны, а другие зловредны? Калл.|Сокр. А допускаешь ли те, — разумею отно|known
+gorgias|ru|502c|mid|0|Калл. Это-то явно, Сократ, что она стрем|Калл. Это-то явно, Сократ, что она стрем|known
+gorgias|ru|502d|speech|-8|Сокр. Стало быть, поэзия есть некоторого|Калл. Явно. Сокр. Но ораторство есть рит|known
+gorgias|ru|503a|mid|0|Калл. Этот вопрос твой еще не прост: пот|Сокр. Пускай. Но что̀ же такое — риторик|read
+gorgias|ru|504b|speech|2|Сокр. Да то же, сказали мы, и наши тела?|Калл. Так. Сокр. Да то же, сказали мы, и|known
+gorgias|ru|504c|speech|10|благоустроенности бывает в душе? Постара|Сокр. Да. А как называется то, что̀ от п|known
+gorgias|ru|504d|speech|5|душевной название — законность и закон, |Сокр. А добропорядочности и благоустроен|known
+gorgias|ru|506b|mid|0|Сокр. Правду сказать, Горгиас, мне прият|Горг. Нет, Сократ, мне кажется, что уход|read
+gorgias|ru|510e|mid|0|Калл. Конечно. Сокр. Но удастся ли ему т|Сокр. Так ему-то удастся избежать обид и|read
+gorgias|ru|514d|mid|2|Сокр. Не так ли бывает и всё прочее, как|Сокр. А во-вторых следующее: построили л|known
+gorgias|ru|516c|mid|0|Калл. Конечно. Сокр. Но справедливые-то |Сокр. Что ж? не надлежало ли им, как мы |read
+gorgias|ru|520a|speech|-5|их, наставляющие других в добродетели? К|Калл. Слышу. Но зачем упоминать о людях |read
+gorgias|ru|522b|mid|0|Калл. Конечно. Сокр. Такое именно состоя|Сокр. И как тебе кажется, не будет ли он|read
+gorgias|ru|522c|mid|0|Калл. И тебе кажется, Сократ, что такое |Сокр. Такое именно состояние достанется,|read
+phaedrus|en|234d|speech|-7|Is it not wonderful, especially in dicti|Socrates. More than that, it is miraculo|read
+phaedrus|en|243c|speech|6|how shameless the two speeches were, bot|Socrates. Just consider, my good Phaedru|known
+phaedrus|en|257d|mid|0|Socrates. That is an absurd idea, young |Socrates. That is an absurd idea, young |known
+phaedrus|en|258a|speech|-8|Phaedrus. What do you mean? I don’t unde|Socrates. You don’t understand that the |known
+phaedrus|en|258b|speech|-19|document. Does it seem to you that a thi|Phaedrus. No, certainly not. Socrates. T|known
+phaedrus|en|258c|mid|0|Socrates. Well then, when an orator or a|Socrates. Well then, when an orator or a|known
+phaedrus|en|260a|mid|0|Phaedrus. On that point, Socrates, I hav|Phaedrus. On that point, Socrates, I hav|known
+phaedrus|en|260e|speech|9|Socrates. Yes, if the arguments that are|Phaedrus. And will she be right in sayin|known
+phaedrus|en|261c|speech|-17|when they had nothing to do at Troy, and|Phaedrus. Nor of Nestor’s either, unless|read
+phaedrus|en|262b|speech|-10|degree of likeness to that which he does|Phaedrus. It is impossible. Socrates. In|read
+phaedrus|en|263a|speech|-20|Socrates. Stop. Now we must tell what th|Phaedrus. Yes. Socrates. It is clear to |known
+phaedrus|en|263d|speech|-9|and again that he is the greatest of ble|Socrates. Excellent. But tell me this—fo|read
+phaedrus|en|264c|mid|0|Phaedrus. You flatter me in thinking tha|Phaedrus. You flatter me in thinking tha|known
+phaedrus|en|264d|speech|-19|that it is very like the inscription tha|Phaedrus. What sort of inscription is th|known
+phaedrus|en|265a|speech|-11|something which those who wish to invest|Phaedrus. What do you mean? Socrates. Th|read
+phaedrus|en|266d|speech|-10|but it seems to me that rhetoric still e|Socrates. What do you mean? Can there be|read
+phaedrus|en|267c|mid|0|Socrates. And what shall we say of Polus|Socrates. And what shall we say of Polus|known
+phaedrus|en|268c|mid|0|Phaedrus. They would say, I fancy, that |Socrates. If then he should say: No, not|read
+phaedrus|en|269e|speech|-3|Phaedrus. Where then? Socrates. I suppos|Socrates. I suppose, my friend, Pericles|known
+phaedrus|en|273d|speech|-14|But, my friend, shall we say in reply to|Phaedrus. What? Socrates. Tisias, some t|read
+phaedrus|en|277d|speech|20|and under what circumstances the profess|Socrates. How about the question whether|known
+phaedrus|ru|227b|mid|0|Сокр. Акумен говорит хорошо, друг мой. Т|Федр. От Лизиаса Кефалова, Сократ; иду п|read
+phaedrus|ru|229a|speech|-2|для чтения? Сокр. Повернем сюда и пойдем|Сокр. Повернем сюда и пойдем по берегу И|known
+phaedrus|ru|229b|speech|10|мураве мы можем сесть, а если захотим, т|Федр. Под ним есть тень и легкий ветерок|known
+phaedrus|ru|229c|speech|12|до храма Агреи. Там, кажется, есть и жер|Сокр. Не здесь, а ниже, — стадии две или|known
+phaedrus|ru|230b|speech|4|Сокр. Клянусь Ирою, прекрасное убежище! |Федр. Да, это самое. Сокр. Клянусь Ирою,|known
+phaedrus|ru|235b|speech|7|взять в расчет. Лизиас в своем предмете |Федр. Пустяки, Сократ; это-то особенно и|known
+phaedrus|ru|235c|speech|9|этого? Сокр. Вдруг теперь сказать не мог|Федр. Кто же это? где ты слышал что-нибу|known
+phaedrus|ru|236c|mid|-25|твоей любви, решился шутить над тобою; т|Федр. Что касается до этого, друг мой, т|known
+phaedrus|ru|243c|speech|9|Федр, что наши речи — моя и прочитанная |Сокр. Значит, и ты тех же мыслей, добрый|known
+phaedrus|ru|257c|mid|0|Федр. С твоею молитвою, Сократ, я соедин|Федр. С твоею молитвою, Сократ, я соедин|known
+phaedrus|ru|257d|mid|0|Сокр. Смешное дело, молодой человек. Да |Сокр. Смешное дело, молодой человек. Да |known
+phaedrus|ru|258a|speech|8|написанной политиком, первое место заним|Сокр. Ты не понимаешь, что в начале речи|known
+phaedrus|ru|258d|speech|14|Федр. Какже. Сокр. Но вот это-то уж, кон|Сокр. Ведь всякому известно, что сочинен|known
+phaedrus|ru|258e|speech|10|правду сказать, и живем мы, как не для п|Федр. Не нужно ли? спрашиваешь ты. Да дл|known
+phaedrus|ru|259e|speech|7|предположено, т. е., каким образом можно|Сокр. Стало быть, надобно исследовать, ч|known
+phaedrus|ru|261c|speech|-18|Нестора и Одиссея, которые они, от нечег|Федр. Даже и о Несторовых-то, клянусь Зе|read
+phaedrus|ru|262b|speech|-1|вещами? Федр. Невозможно. Сокр. Итак, мн|Федр. Невозможно. Сокр. Итак, мнения, не|read
+phaedrus|ru|262e|speech|9|что они будут полезны нам, если это сост|Федр. «О моих делах ты знаешь и, думаю, |known
+phaedrus|ru|263d|speech|-10|вреден для любящихся, и опять, что он — |Сокр. Превосходно сказано. Скажи же еще,|read
+phaedrus|ru|264b|speech|8|более приличны на конце. Сокр. А прочие?|Федр. Так и есть, Сократ: эти слова, дей|known
+phaedrus|ru|264c|mid|0|Сокр. Но то-то и тебе, думаю, представля|Федр. Ты любезен, если почитаешь меня сп|known
+phaedrus|ru|264d|speech|-6|сделанной, говорят, на гробнице Фригийск|Федр. Что же это за надпись, и какова он|read
+phaedrus|ru|265a|speech|-10|по-видимому, есть также нечто, достойное|Федр. Что же именно? Сокр. То, что они в|read
+phaedrus|ru|269a|speech|10|Софокл: ты знаешь нечто предшествующее т|Сокр. Стало быть, то же сказал бы своему|known
+phaedrus|ru|269e|none|0|по справедливости, совершеннее всех Пери||known
+phaedrus|ru|271b|speech|7|и душѝ, и свойства их, различит причины|Сокр. В-третьих, поставив в порядок роды|known
+phaedrus|ru|276a|speech|10|другую речь — родную сестру её, как она |Сокр. Что же теперь? не посмотреть ли на|known
+phaedrus|ru|276b|speech|16|плодов, согласится ли, не шутя, посеять |Сокр. Без сомнения. Скажи же мне: благор|known
+phaedrus|ru|279a|mid|0|Федр. А чего именно? Сокр. Судя по речам|Сокр. Исократ еще молод, Федр; впрочем, |read
+phaedrus|ru2|271b|none|0|А в-третьих, распределив по порядку роды||known
+psymposium|ru|172b|none|0|речи вели они о любви. Мне рассказывал о||known
+psymposium|ru|172c|none|0|ничего ясно, если ты представляешь это с||read
+psymposium|ru|173a|none|0|случалось, и, думая, будто что-то делаю,||read
+psymposium|ru|173b|none|0|Аристодем, Кидатинеец, человек маленький||read
+psymposium|ru|173c|none|0|теперь надобно рассказывать, то должно с||read
+psymposium|ru|173d|none|0|Может, и вы со своей стороны почитаете м||known

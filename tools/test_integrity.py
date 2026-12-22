@@ -34,12 +34,27 @@ ok('derived analyses are counted apart', c(AF={'τι': []}) == {'other analyses'
 ok('an analysis', c(P=[['p0'], ['p1'], ['pX']]) == {'analysis'}); ok('a translation', c(tr={'en': {'17a': 'Law?'}}) == {'translation en'}); ok('a sentence member', c(R='npo') == {'sentence members'})
 ok('the Greek', 'section text and borders' in c(g='τί ἐστι νόμος')); ok('review status', c(Q='iia') == {'source and review status'})
 G = os.path.join(T, 'repo'); g = lambda *x: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *x], cwd=G, capture_output=True, text=True)
-os.makedirs(os.path.join(G, 'data')); os.makedirs(os.path.join(G, 'tools/stages')); [shutil.copy(os.path.join(H, x), os.path.join(G, 'tools')) for x in ('semdiff.py', 'key_check.py', 'token_select.py')]
+os.makedirs(os.path.join(G, 'data')); os.makedirs(os.path.join(G, 'tools/stages')); [shutil.copy(os.path.join(H, x), os.path.join(G, 'tools')) for x in ('semdiff.py', 'key_check.py', 'token_select.py', 'tr_moves.py', 'tr_check.py')]
 wr = lambda f, x: open(os.path.join(G, f), 'w', encoding='utf8').write(x if isinstance(x, str) else json.dumps(x)); wr('data/demo.json', a); wr('data/nouns.json', {'νόμος': [2]}); g('init', '-q'); g('add', '-A'); g('commit', '-qm', 'x')
 run = lambda: subprocess.run([sys.executable, 'tools/semdiff.py', 'HEAD', '--strict'], cwd=G, capture_output=True, text=True).returncode
 wr('data/new.json', text()); wr('data/nouns.json', {'νόμος': [2], 'ἅψις': [3]}); ok('a new text and a new table entry → accepted', run() == 0)
 wr('data/demo.json', text(R='npo')); ok('another text changed → refused', run() == 1); wr('tools/stages/changes.tsv', 'demo|sentence members|r|d\n'); ok('… a line for the whole text allows nothing', run() == 1); wr('tools/stages/token_changes.tsv', 'demo|17.1|νόμος#1|sentence member|s|o|r|d\n'); ok('… declared for this word and value → accepted', run() == 0)
 wr('data/nouns.json', {'νόμος': [1], 'ἅψις': [3]}); ok('a shared table entry altered → refused', run() == 1)
+# --- a translation: only its cuts move, and every move is logged
+def two(a, b, g=('τί ἐστι νόμος;', 'νόμος τί;')):
+    x = text(); x['pages'] = [[17, [[1, g[0], [1, 3]], [2, g[1], [4, 5]]]]]; x['W'] = x['W'] + [['νόμος', 2, 2], ['τί', 0, 0]]
+    for k in ('R', 'Q', 'S', 'C'):
+        if isinstance(x.get(k), str): x[k] = x[k][:3] + x[k][:1] * 2
+    x['tr'] = {'en': {'17a': a, '17b': b}}; return x
+wr('data/nouns.json', {'νόμος': [2]}); wr('data/demo.json', two('Soc. What is law? Hipp. A rule.', 'Soc. Law?')); g('add', '-A'); g('commit', '-qm', 'tr'); ok('translations: nothing changed → accepted', run() == 0)
+MV = 'demo\ten\t17b now starts «Hipp. A rule.» (+3 words)\n'
+wr('data/demo.json', two('Soc. What is law?', 'Hipp. A rule. Soc. Law?')); ok('a cut moved without a line → refused', run() == 1); wr('tools/tr_section_moves.tsv', MV); ok('… with its line → accepted', run() == 0)
+wr('tools/tr_section_moves.tsv', MV.replace('A rule', 'A custom')); ok('… a line for another cut allows nothing', run() == 1); wr('tools/tr_section_moves.tsv', MV.replace('\ten\t', '\tru\t')); ok('… nor a line for another language', run() == 1); wr('tools/tr_section_moves.tsv', MV)
+for name, q in (('a word lost with the move', two('Soc. What is law?', 'Hipp. Rule. Soc. Law?')), ('a comma changed', two('Soc. What is law?', 'Hipp. A rule, Soc. Law?')), ('a speech doubled', two('Soc. What is law? Hipp. A rule.', 'Hipp. A rule. Soc. Law?')), ('two speeches exchanged', two('Soc. What is law?', 'Soc. Law? Hipp. A rule.'))):
+    wr('data/demo.json', q); ok(f'{name} → refused', run() == 1)
+wr('data/demo.json', two('Soc. What is law? Hipp. A rule.', 'Socrates. Law?')); ok('a changed word without a line → refused', run() == 1); wr('tools/tr_typos.tsv', 'demo\ten\t17b\tSoc. Law?\tSocrates. Law?\ttypo\n'); ok('… with its line in tr_typos.tsv → accepted', run() == 0)
+wr('data/demo.json', two('Socrates. What is law? Hipp. A rule.', 'Socrates. Law?')); ok('… the line covers its own section only', run() == 1)
+x = two('Soc. What is law? Hipp. A rule.', 'Soc. Law?'); x['tr'] = {}; wr('data/demo.json', x); ok('a translation removed → refused', run() == 1)
 # --- ledger
 os.environ['ANAGNOSIS_ROOT'] = T; import checks as C
 C.R = T

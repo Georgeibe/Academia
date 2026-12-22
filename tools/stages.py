@@ -374,7 +374,7 @@ def stale_tools(e, st, work):
 def read_items(work, sid): return [dict(zip(('id', 'key', 'fp', 'source', 'what'), r + [''] * 5)) for r in rows(evp(work, sid, 'items'), '\t')]
 def ref_ok(ref):
     f, _, key = ref.partition(':'); p = os.path.join(ROOT, f.strip()); key = key.strip()
-    return bool(key) and os.path.isfile(p) and os.path.realpath(p).startswith(os.path.realpath(ROOT)) and any(l.startswith(key) for l in open(p, encoding='utf8'))
+    return bool(key) and os.path.isfile(p) and os.path.realpath(p).startswith(os.path.realpath(ROOT)) and any(l.replace('\t', ' ').startswith(key.replace('\t', ' ')) for l in open(p, encoding='utf8'))
 def reports_state(work, sid, rc):
     """'ok' if every report of the recorded run is on disk, unchanged and written by that run; else what is wrong"""
     run = os.path.join(OUT, h(ROOT), work, sid, 'RUN.json')
@@ -642,7 +642,7 @@ def cmd_decide(a):
     hit = [i for i in items if (a.id and i['id'] == a.id) or (a.match and fnmatch.fnmatch(i['id'], a.match))]
     if not hit: sys.exit('no such item')
     if not a.verdict: sys.exit('refused: --verdict is needed')
-    if a.verdict == 'fixed' and not ref_ok(a.ref): sys.exit(f'refused: --ref must be FILE:KEY naming an existing line (file inside the repository, KEY = the start of the line); got {a.ref!r}')
+    if a.verdict == 'fixed' and not ref_ok(a.ref): sys.exit(f'refused: --ref must be FILE:KEY naming an existing line (file inside the repository, KEY = the start of the line, a tab written as a blank); got {a.ref!r}')
     if a.verdict == 'accepted' and not a.note.strip(): sys.exit('refused: accepted needs --note with the reason')
     valid = {r[0] for r in cur if len(r) >= 5 and any(i['id'] == r[0] and i['fp'] == r[4] for i in items)}
     dup = [i['id'] for i in hit if i['id'] in valid]

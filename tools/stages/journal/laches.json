@@ -185,14 +185,14 @@
     "stage definition": "31cfcfef12aa",
     "stages.py:burnet_tsv": "ade9d7c40a4a",
     "stages.py:mtp_diffs": "85b7c2d84430",
-    "tools/burnet_compare.py": "36bb1a984043",
+    "tools/burnet_compare.py": "766f0df9873f",
     "tools/eval/mtp_corpus_compare.py": "c465c1c543ec"
    },
    "checked": {
     "burnet": 7683,
     "mtp": 115
    },
-   "commit": "fad5ab3",
+   "commit": "f4a6f8f",
    "counts": {
     "accepted": 0,
     "fixed": 7,
@@ -200,7 +200,7 @@
     "unresolved": 0
    },
    "data": {
-    "laches.json": "a1fa57ee2b31"
+    "laches.json": "9b8f7c8dd3e5"
    },
    "date": "2026-12-22",
    "decisions_sha": "a99fef02a336",
@@ -226,7 +226,7 @@
        "sha": "5269828ae63c"
       }
      },
-     "run_id": "dae306743d3f",
+     "run_id": "72c9e0dcc4c4",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -244,14 +244,14 @@
      "found": 1,
      "name": "burnet",
      "program": "tools/burnet_compare.py",
-     "program_sha": "36bb1a984043",
+     "program_sha": "766f0df9873f",
      "reports": {
       "laches": {
        "path": "/tmp/anagnosis_stages/f21e94f41fc6/laches/A02/laches/burnet.tsv",
        "sha": "43d2f4e9795f"
       }
      },
-     "run_id": "dae306743d3f",
+     "run_id": "72c9e0dcc4c4",
      "sources": {
       "perseus_grc": {
        "sha": "4dedb283a47c"
@@ -259,8 +259,8 @@
      }
     }
    ],
-   "receipt_sha": "bdd1039afce5",
-   "reports_confirmed": "2026-12-22T13:19:25",
+   "receipt_sha": "59d2e9a9520a",
+   "reports_confirmed": "2026-12-22T14:30:35",
    "rules": {
     "tools/text_corrections.tsv": "34802e6b646f"
    },

@@ -221,18 +221,18 @@
     "stage definition": "31cfcfef12aa",
     "stages.py:burnet_tsv": "ade9d7c40a4a",
     "stages.py:mtp_diffs": "85b7c2d84430",
-    "tools/burnet_compare.py": "36bb1a984043",
+    "tools/burnet_compare.py": "766f0df9873f",
     "tools/eval/mtp_corpus_compare.py": "c465c1c543ec"
    },
    "checked": {
     "burnet": 9703,
     "mtp": 151
    },
-   "commit": "fad5ab3",
+   "commit": "f4a6f8f",
    "counts": {
-    "accepted": 2,
+    "accepted": 0,
     "fixed": 4,
-    "found": 6,
+    "found": 4,
     "unresolved": 0
    },
    "data": {
@@ -241,7 +241,7 @@
    "date": "2026-12-22",
    "decisions_sha": "a4eee6527323",
    "evidence": "tools/stages/evidence/meno/A02.decisions.tsv",
-   "items_sha": "b64201fff035",
+   "items_sha": "2a31d1f8d03c",
    "mode": "delta",
    "producers": [
     {
@@ -262,7 +262,7 @@
        "sha": "c368c6496b70"
       }
      },
-     "run_id": "1291b1c70f23",
+     "run_id": "718d0322efac",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -280,14 +280,14 @@
      "found": 1,
      "name": "burnet",
      "program": "tools/burnet_compare.py",
-     "program_sha": "36bb1a984043",
+     "program_sha": "766f0df9873f",
      "reports": {
       "meno": {
        "path": "/tmp/anagnosis_stages/f21e94f41fc6/meno/A02/meno/burnet.tsv",
        "sha": "aa7962e3c623"
       }
      },
-     "run_id": "1291b1c70f23",
+     "run_id": "718d0322efac",
      "sources": {
       "perseus_grc": {
        "sha": "709778fae0c3"
@@ -295,8 +295,8 @@
      }
     }
    ],
-   "receipt_sha": "92b7c9d8bfcf",
-   "reports_confirmed": "2026-12-22T13:19:35",
+   "receipt_sha": "503537ab7e62",
+   "reports_confirmed": "2026-12-22T14:30:43",
    "rules": {
     "tools/text_corrections.tsv": "15df449086f5"
    },
