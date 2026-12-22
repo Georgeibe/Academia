@@ -381,7 +381,7 @@
      ]
     },
     "A05": {
-     "title": "translations: complete, cut where the Greek sections are cut",
+     "title": "translations: every section read beside the Greek for its sense; complete; cut where the Greek sections are cut",
      "depends": [
       "tr",
       "sections",
@@ -394,6 +394,13 @@
        "cmd": "python3 tools/tr_align.py --greek {work}",
        "parser": "cuts"
       }
+     ],
+     "builtin": [
+      "tr_read"
+     ],
+     "tools": [
+      "tools/tr_check.py",
+      "tools/tr_read.py"
      ]
     }
    }

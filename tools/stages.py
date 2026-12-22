@@ -215,7 +215,12 @@ def chk_text_base(work):
     if works().get(work, {}).get('profile') != 'plato': return [], 0
     from base_check import origin
     return origin(work, ROOT), 1
-BUILTIN = {'text_base': chk_text_base, 'sections': chk_sections, 'glosses': chk_glosses, 'provenance': chk_prov, 'syntax': chk_syntax, 'paradigms': chk_paradigms}
+def chk_tr_read(work):
+    """every section of every translation read beside the Greek in its present state (tools/tr_read.py, the owner's rule of Dec 22, 2026)"""
+    import tr_read
+    return tr_read.check(work)
+FULL_ONLY = {'tr_read'}        # belongs to the full check of a work; in a published text not yet checked in full only the changed passages are reviewed
+BUILTIN = {'tr_read': chk_tr_read, 'text_base': chk_text_base, 'sections': chk_sections, 'glosses': chk_glosses, 'provenance': chk_prov, 'syntax': chk_syntax, 'paradigms': chk_paradigms}
 
 # ---------- external sources ----------
 def sources(): p = os.path.join(SD, 'sources.json'); return json.load(open(p, encoding='utf8')) if os.path.exists(p) else {}
@@ -428,7 +433,7 @@ def evaluate(work, sid, st, fp=None, legacy=False, strict=False):
         dec[r[0]] = r[1]
     c = {'found': len(items), 'fixed': 0, 'accepted': 0, 'unresolved': 0}
     for v in dec.values(): c[v] += 1
-    todo = [i['id'] for i in items if i['id'] not in dec]; pre = [e for b in st.get('builtin', []) for e in BUILTIN[b](work)[0]]
+    todo = [i['id'] for i in items if i['id'] not in dec]; pre = [e for b in st.get('builtin', []) if rc['mode'] == 'full' or b not in FULL_ONLY for e in BUILTIN[b](work)[0]]
     res = {'counts': c, 'undecided': len(todo), 'next': todo[:5], 'mode': rc['mode'], 'receipt_sha': fsha(rp), 'items_sha': rc['items_sha'], 'decisions_sha': fsha(evp(work, sid, 'decisions')),
            'checked': {p['name']: p['checked'] for p in rc.get('producers', [])}}
     if len(names) > 1:            # per book: found, not decided; or not run yet
