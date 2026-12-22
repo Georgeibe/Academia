@@ -76,7 +76,11 @@
    "anabasis-4": "828fc2be2050",
    "anabasis-5": "828fc2be2050",
    "anabasis-6": "828fc2be2050",
-   "anabasis-7": "828fc2be2050"
+   "anabasis-7": "828fc2be2050",
+   "memorabilia-1": "5d5a5e35f223",
+   "memorabilia-2": "5d5a5e35f223",
+   "memorabilia-3": "5d5a5e35f223",
+   "memorabilia-4": "5d5a5e35f223"
   }
  },
  "glaux_dir": {
@@ -106,30 +110,38 @@
    "theaetetus": "47794fa410b8",
    "protagoras": "c8d38c63a91a",
    "sophist": "874d600bbcd3",
-   "statesman": "a518a62f21d1"
+   "statesman": "a518a62f21d1",
+   "memorabilia-1": "f8e97fcde006",
+   "memorabilia-2": "f8e97fcde006",
+   "memorabilia-3": "f8e97fcde006",
+   "memorabilia-4": "f8e97fcde006"
   }
  },
  "morpheus": {
   "env": "MORPHEUS",
   "path": "/home/claude/morpheus",
   "probe": "bin/cruncher",
-  "about": "Morpheus built from source (perseids-tools/morpheus)",
+  "about": "Morpheus built from source (perseids-tools/morpheus). Another build has another hash even from the same source: accept it for a work with stages.py pin morpheus WORK",
   "pin": {
-   "*": "e7c5f1c318a3"
-  }
+   "*": "e7c5f1c318a3",
+   "memorabilia": "21e8405070c8"
+  },
+  "per_work": true
  },
  "lemming_db": {
   "env": "LEMDB",
   "path": "/tmp/ev/lemdb/lemmatizer.sqlite",
   "about": "Lemming lemmatizer database",
   "pin": {
-   "*": "8c2d65794591"
-  }
+   "*": "8c2d65794591",
+   "memorabilia": "8e4f7271859d"
+  },
+  "per_work": true
  },
  "print_scans": {
   "env": "ANAGNOSIS_SCANS",
   "path": "/tmp/gt/scan",
-  "about": "OCR layers (IDENTIFIER_djvu.xml) of the archive.org scans of the printed edition, several scans of the SAME printing joined by +; \"tools/print_compare.py fetch TEXT DIR\" downloads them. The only witness of Xenophon that does not depend on the Perseus typing. ID@grc is a second reading of the page images of ID with the Ancient Greek model of Tesseract (print_compare.py reread ID DIR 19 270 TESSDATA; model grc.traineddata from the npm package @tesseract.js-data/grc, 4.0.0_best_int; tesseract 5.3.4). Anabasis: Marchant t. III 1904, two scans, each read twice. Cyropaedia: t. IV 1910, one scan (the OCR of the second is unusable). Memorabilia, Oeconomicus, Symposium, Apology: t. II, 2nd edition 1921 as in Perseus, one scan (the other scans are the 1st edition of 1901: not to be mixed). One scan alone gives many more false reports",
+  "about": "OCR layers (IDENTIFIER_djvu.xml) of the archive.org scans of the printed edition, several scans of the SAME printing joined by +; \"tools/print_compare.py fetch TEXT DIR\" downloads them. The only witness of Xenophon that does not depend on the Perseus typing. ID@grc is a second reading of the page images of ID with the Ancient Greek model of Tesseract (print_compare.py reread ID DIR 19 270 TESSDATA; model grc.traineddata from the npm package @tesseract.js-data/grc, 4.0.0_best_int; tesseract 5.3.4). Anabasis: Marchant t. III 1904, two scans, each read twice. Cyropaedia: t. IV 1910, one scan (the OCR of the second is unusable). Memorabilia, Oeconomicus, Symposium, Apology: t. II, editio altera 1921 as in Perseus, two scans: xenophontisopera02xeno (its title page, leaf n6, has EDITIO ALTERA; the catalogue of archive.org wrongly gives 1901) and its reprint of 1962 xenophontisopera02xeno_0. operaomniarecogn02xenouoft is the 1st edition of 1901: not to be mixed. With one reading only, words left out, brackets and marks are reported from that reading alone, many of them wrongly: give every text two readings (a second scan, or @grc)",
   "files": {
    "anabasis-1": "xenophontisopera03xeno+operaomniarecogn03xenouoft+xenophontisopera03xeno@grc+operaomniarecogn03xenouoft@grc",
    "anabasis-2": "xenophontisopera03xeno+operaomniarecogn03xenouoft+xenophontisopera03xeno@grc+operaomniarecogn03xenouoft@grc",
@@ -138,13 +150,13 @@
    "anabasis-5": "xenophontisopera03xeno+operaomniarecogn03xenouoft+xenophontisopera03xeno@grc+operaomniarecogn03xenouoft@grc",
    "anabasis-6": "xenophontisopera03xeno+operaomniarecogn03xenouoft+xenophontisopera03xeno@grc+operaomniarecogn03xenouoft@grc",
    "anabasis-7": "xenophontisopera03xeno+operaomniarecogn03xenouoft+xenophontisopera03xeno@grc+operaomniarecogn03xenouoft@grc",
-   "xapology": "xenophontisopera02xeno_0",
-   "symposium": "xenophontisopera02xeno_0",
-   "oeconomicus": "xenophontisopera02xeno_0",
-   "memorabilia-1": "xenophontisopera02xeno_0",
-   "memorabilia-2": "xenophontisopera02xeno_0",
-   "memorabilia-3": "xenophontisopera02xeno_0",
-   "memorabilia-4": "xenophontisopera02xeno_0",
+   "xapology": "xenophontisopera02xeno_0+xenophontisopera02xeno",
+   "symposium": "xenophontisopera02xeno_0+xenophontisopera02xeno",
+   "oeconomicus": "xenophontisopera02xeno_0+xenophontisopera02xeno",
+   "memorabilia-1": "xenophontisopera02xeno_0+xenophontisopera02xeno",
+   "memorabilia-2": "xenophontisopera02xeno_0+xenophontisopera02xeno",
+   "memorabilia-3": "xenophontisopera02xeno_0+xenophontisopera02xeno",
+   "memorabilia-4": "xenophontisopera02xeno_0+xenophontisopera02xeno",
    "cyropaedia-1": "xenophontisopera04xeno",
    "cyropaedia-2": "xenophontisopera04xeno",
    "cyropaedia-3": "xenophontisopera04xeno",
@@ -162,7 +174,11 @@
    "anabasis-4": "e68cf1ab02d4",
    "anabasis-5": "e68cf1ab02d4",
    "anabasis-6": "e68cf1ab02d4",
-   "anabasis-7": "e68cf1ab02d4"
+   "anabasis-7": "e68cf1ab02d4",
+   "memorabilia-1": "23a0144a2f79",
+   "memorabilia-2": "23a0144a2f79",
+   "memorabilia-3": "23a0144a2f79",
+   "memorabilia-4": "23a0144a2f79"
   }
  }
 }

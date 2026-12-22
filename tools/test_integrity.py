@@ -55,6 +55,12 @@ for name, q in (('a word lost with the move', two('Soc. What is law?', 'Hipp. Ru
 wr('data/demo.json', two('Soc. What is law? Hipp. A rule.', 'Socrates. Law?')); ok('a changed word without a line → refused', run() == 1); wr('tools/tr_typos.tsv', 'demo\ten\t17b\tSoc. Law?\tSocrates. Law?\ttypo\n'); ok('… with its line in tr_typos.tsv → accepted', run() == 0)
 wr('data/demo.json', two('Socrates. What is law? Hipp. A rule.', 'Socrates. Law?')); ok('… the line covers its own section only', run() == 1)
 x = two('Soc. What is law? Hipp. A rule.', 'Soc. Law?'); x['tr'] = {}; wr('data/demo.json', x); ok('a translation removed → refused', run() == 1)
+# --- words of a section put in their right place (Rouse 81.11): the same words, the text unchanged
+import key_check as K
+order = lambda o, **k: text(W=[text()['W'][i] for i in o], **k); al = lambda x, y: K.align(x, y)
+ok('moved words are found again when the new order is the text', al(order([1, 2, 0]), text()) == ({0: 1, 1: 2, 2: 0}, []), al(order([1, 2, 0]), text()))
+ok('words moved out of the order of the text → lost', al(text(), order([1, 2, 0]))[1] != [])
+ok('words moved while the text changed too → lost', al(order([1, 2, 0], g='τί ἐστιν ὁ νόμος;'), text())[1] != [])
 # --- ledger
 os.environ['ANAGNOSIS_ROOT'] = T; import checks as C
 C.R = T
@@ -78,5 +84,9 @@ def chk(body, *a):
     r = subprocess.run(['bash', 'tools/check.sh', *a], cwd=S, env=dict(os.environ, PATH=os.path.join(S, 'bin') + ':' + os.environ['PATH']), capture_output=True, text=True); return r.returncode, r.stdout
 ok('check.sh: everything ran → 0', chk('exit 0')[0] == 0 and 'ALL CHECKS PASSED' in chk('exit 0')[1]); ok('check.sh: a failure → 1', chk('[[ "$1" == *test_corpus* ]] && exit 1; exit 0')[0] == 1)
 q = chk('[[ "$1" == *verbs_vs_lemming* ]] && echo "SKIPPED: no Lemming database"; exit 0'); ok('check.sh: one check could not run → 3, not a pass', q[0] == 3 and 'ALL CHECKS PASSED' not in q[1] and 'INCOMPLETE' in q[1], q)
+q = chk('if [[ "$1" == *test_ptc* ]]; then echo "SKIPPED: attestation"; seq 9; fi; exit 0'); ok('check.sh: a skipped part above the lines shown is not lost', q[0] == 3 and 'attestation' in q[1] and 'participles\tpartly run' in q[1], q)
+rep = os.path.join(T, 'rep.tsv'); os.environ['ANAGNOSIS_CHECK_REPORT'] = rep; chk('[[ "$1" == *verbs_vs* ]] && exit 2; [[ "$1" == *test_data* ]] && exit 1; exit 0'); del os.environ['ANAGNOSIS_CHECK_REPORT']; r = {l.split('\t')[0]: l.split('\t')[1] for l in open(rep)}
+q = subprocess.run([sys.executable, os.path.join(H, "check_summary.py"), rep, "1"], capture_output=True, text=True); ok("summary for GitHub: failure on top, a check that did not run is named with a warning", q.stdout.startswith("## FAILED") and "| verb tables against Lemming | **not run** |" in q.stdout and "::warning title=Check not run: verb tables against Lemming" in q.stderr, q.stdout[:300])
+ok('check.sh: the report names every check with its state', r['verb tables against Lemming'] == 'not run' and r['data structure'] == 'FAILED' and r['decisions'] == 'passed' and len(r) > 20, r)
 q = chk('[[ "$1" == *test_browser* ]] && exit 2; exit 0'); ok('check.sh: no browser → 3', q[0] == 3, q); ok('check.sh --no-browser → 3', chk('exit 0', '--no-browser')[0] == 3)
 shutil.rmtree(T); print(f'origin, other texts, ledger: FAIL {bad}'); sys.exit(1 if bad else 0)

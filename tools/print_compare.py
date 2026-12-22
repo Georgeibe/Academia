@@ -11,7 +11,8 @@ usage: print_compare.py edition TEXT PERSEUS.xml OUT_PREFIX       against the ed
        print_compare.py reread SCAN SCAN_DIR FIRST LAST TESSDATA         a second reading of the page images (Tesseract, model grc): SCAN@grc
        print_compare.py fetch TEXT SCAN_DIR                      download the OCR layers named in tools/stages/sources.json (print_scans)
 Several readings of the same printing are compared (Anabasis: two scans, each read by archive.org and again by Tesseract), each with its own
-errors; a word is confirmed by one reading that has exactly it, a report needs two readings that agree against the site. Kinds of rows:
+errors; a word is confirmed by one reading that has exactly it, a report needs two readings that agree against the site
+(where a text has only one reading, that one is enough: many false reports, but nothing passed over in silence). Kinds of rows:
   different   no reading has our letters and two have the same other letters        (a possible variant or misprint)
   accents     our letters, nowhere our accents, two readings with the same others
   accents unread  a reading has our letters, none has our accents, and no two agree with each other
@@ -105,10 +106,10 @@ def edition(text, xml, pre):
         for r in L[:1] + [[r[0], name.get(r[1], r[1]), *r[2:]] for r in L[1:]] + [['section missing on site', k, '', '', ''] for k in lost]: o.write('\t'.join(r) + '\n')
 def words(text):
     """printed words of the site's text: (word, section, number of its first token); οὔ + τε is one word"""
-    S, name, _ = site(text); out = []
+    S, name, _ = site(text); out = []; gap = None
     for w, k, n in S:
-        if not bc.norm(w): continue
-        if bc.PART.get(n) and out: out[-1][0] += w
+        if not bc.norm(w): gap = n; continue                       # […]: a token, no word; the word after it is no second half of anything
+        if bc.PART.get(n) and out and gap != n - 1: out[-1][0] += w
         else: out.append([w, name[k], n])
     return out
 def leaves(a, O):
@@ -156,7 +157,7 @@ def compare(text, d):
     rd = lambda x, i: ''.join(S[x][1][j][0] for j in S[x][2].get(i, []))
     rows, place, cnt = [], [], collections.Counter(); T = lambda i: f'{W[i][1]}\t{W[i][0]}'
     where = lambda i: ' '.join(f'{s}:n{O[M[i][0]][1]}' if i in M else f'{s}:-' for s, O, M in S)
-    strip = lambda t: re.sub(r'[\[\]⟨⟩]', '', t); X = range(len(S)); add = lambda kind, i, theirs: rows.append((kind, W[i][1], W[i][0], theirs, W[i][2], where(i)))
+    strip = lambda t: re.sub(r'[\[\]⟨⟩]', '', t); X = range(len(S)); two = min(2, len(S)); add = lambda kind, i, theirs: rows.append((kind, W[i][1], W[i][0], theirs, W[i][2], where(i)))
     def gone(x, i):
         """the scan has nothing for our word i although the words before and after it stand next to each other"""
         O, M = S[x][1:]; return i not in M and i - 1 in M and i + 1 in M and M[i + 1][0] == M[i - 1][-1] + 1
@@ -171,11 +172,11 @@ def compare(text, d):
                 t = next((t for x, t in enumerate(r) if sk[x] == me and sum(sk[y] == me and same(r[y], t) for y in X) >= 2), None)
                 if t: add('accents', i, t)
                 else: add('accents unread', i, ' / '.join(t or '-' for t in r))
-        elif sum(gone(x, i) for x in X) >= 2 and not any(sk): add('not in print', i, '')
+        elif sum(gone(x, i) for x in X) >= two and not any(sk): add('not in print', i, '')
         elif (t := next((x for x in X if sk[x] and sk.count(sk[x]) >= 2), None)) is not None: add('different', i, r[t])
         else: add('unread', i, ' / '.join(t or '-' for t in r))
         br = [''.join(re.findall(r'[\[\]⟨⟩]', rd(x, i))) for x in X]
-        if (t := next((x for x in X if br[x] and br.count(br[x]) >= 2), None)) is not None: add('bracket', i, rd(t, i))
+        if (t := next((x for x in X if br[x] and br.count(br[x]) >= two), None)) is not None: add('bracket', i, rd(t, i))
         # words the print has between ours and the next one. Only the two lines on which these stand are looked at: what is between them
         # (apparatus, page header, stray accents) is not text; a word lost at the end of a page stands at the end or the beginning of a line
         ex = []
@@ -184,9 +185,9 @@ def compare(text, d):
                 l1, l2 = O[M[i][-1]][2], O[M[i + 1][0]][2]; far = l2 - l1 > 1 and O[M[i][-1]][1] == O[M[i + 1][0]][1]
                 ex.append([O[j][0] for j in range(M[i][-1] + 1, M[i + 1][0]) if skel(O[j][0]) and (far or O[j][2] in (l1, l2))])
         ex = [e for e in ex if e]
-        if len(ex) >= 2:
+        if len(ex) >= two:
             word = lambda t: skel(t) in known or len(skel(t)) > 3 or skel(t) in ONE; alike = lambda t, u: skel(t) == skel(u) or len(skel(t)) > 2 and sim(skel(t), skel(u)) >= .6
-            both = max(([t for t in e if word(t) and any(alike(t, u) for f in ex if f is not e for u in f)] for e in ex), key=len)
+            both = max(([t for t in e if word(t) and (two == 1 or any(alike(t, u) for f in ex if f is not e for u in f))] for e in ex), key=len)
             # one reading has a word of the language there, the other something it cannot read
             if not both: both = [t for e in ex for t in e if len(skel(t)) > 1 and skel(t) in known][:1]
             if both: add('only in print', i, ' '.join(both[:12]) + (' …' if both[12:] else ''))
@@ -224,9 +225,9 @@ def punct(text, d, xml, pre):
         if C[T[i]] and C[T[i]] >= min(2, len(got)) and C[T[i]] == max(C.values()): cnt['confirmed'] += 1        # a mark is read wrongly far more often than a word: two readings, and none more often
         elif not got: cnt['word not read'] += 1; add('marks not read', i, '')  if T[i] else None
         elif (t := collections.Counter(got).most_common(1)[0])[1] >= 2: add('mark differs', i, t[0] or 'nothing')
-        elif T[i] or len(got) >= 2: add('marks not read', i, ' / '.join('?' if x is None else x or 'nothing' for x in r))
+        elif T[i] or len(got) >= min(2, len(S)): add('marks not read', i, ' / '.join('?' if x is None else x or 'nothing' for x in r))
         caps = [big(re.sub(r'^\W+', '', O[M[i][0]][0])) if i in M and skel(O[M[i][0]][0]) == a[i] else None for O, M in S]
-        if i not in names and (c := [x for x in caps if x is not None]) and c.count(True) >= 2 and c.count(True) > c.count(False):              # Marchant opens a speech (and a paragraph) with a capital; the site keeps the small letter
+        if i not in names and (c := [x for x in caps if x is not None]) and c.count(True) >= min(2, len(S)) and c.count(True) > c.count(False):              # Marchant opens a speech (and a paragraph) with a capital; the site keeps the small letter
             first = not i or W[i][1] != W[i - 1][1]; speech.append((W[i][1], W[i][2], W[i][0], T[i - 1] if i else ''))
             if i and not first and not T[i - 1]: add('speech opens without a mark', i - 1, f'{W[i][0]} has a capital in the print')
     # against the edition as typed by Perseus

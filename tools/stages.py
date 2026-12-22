@@ -115,6 +115,7 @@ def baseline(work, reg):
     """fingerprints of a legacy text as it was at the cutoff commit (content, not mere existence); None if it was not there"""
     c = reg.get('legacy_cutoff'); cache = os.path.join(OUT, 'baseline', f'{h(ROOT)}_{c}_{work}_v2.json')
     if os.path.exists(cache): return json.load(open(cache))
+    if git('cat-file', '-e', f'{c}^{{commit}}').returncode: sys.exit(f'the cutoff commit {c} is not in this clone (a shallow clone?): git fetch --depth=1000 origin main')
     names = [n for n in git('ls-tree', '--name-only', c, 'data/').stdout.split() if re.fullmatch(rf'data/{work}(-\d+)?\.json', n)]
     if not names: return None
     names.sort(key=lambda n: int(re.search(r'-(\d+)\.json$', n).group(1)) if '-' in os.path.basename(n) else 0)
@@ -214,7 +215,12 @@ def chk_text_base(work):
     if works().get(work, {}).get('profile') != 'plato': return [], 0
     from base_check import origin
     return origin(work, ROOT), 1
-BUILTIN = {'text_base': chk_text_base, 'sections': chk_sections, 'glosses': chk_glosses, 'provenance': chk_prov, 'syntax': chk_syntax, 'paradigms': chk_paradigms}
+def chk_tr_read(work):
+    """every section of every translation read beside the Greek in its present state (tools/tr_read.py, the owner's rule of Dec 22, 2026)"""
+    import tr_read
+    return tr_read.check(work)
+FULL_ONLY = {'tr_read'}        # belongs to the full check of a work; in a published text not yet checked in full only the changed passages are reviewed
+BUILTIN = {'tr_read': chk_tr_read, 'text_base': chk_text_base, 'sections': chk_sections, 'glosses': chk_glosses, 'provenance': chk_prov, 'syntax': chk_syntax, 'paradigms': chk_paradigms}
 
 # ---------- external sources ----------
 def sources(): p = os.path.join(SD, 'sources.json'); return json.load(open(p, encoding='utf8')) if os.path.exists(p) else {}
@@ -227,6 +233,10 @@ def src_path(name, work):
         f = s_.get('files', {}).get(work)
         if not f: return None
         t = t.replace('{f}', f)
+    elif '{f}' in s_.get('path', ''):                     # the environment names only the folder: the file of this text in it
+        f = s_.get('files', {}).get(work)
+        if not f: return None
+        t = os.path.join(t, f)
     if s_.get('suffix'):       # a folder with the files of several texts: all files named for this one must be there
         return t if s_.get('files', {}).get(work) and all(os.path.exists(os.path.join(t, x + s_['suffix'])) for x in s_['files'][work].split('+')) else None
     p = os.path.join(t, s_['probe']) if s_.get('probe') else t
@@ -237,9 +247,13 @@ def src_sha(name, work):
     if name == 'glaux_dir' and glaux_of(work): return fsha(os.path.join(p, glaux_of(work)[0] + '.xml'))    # the one file this text is read from
     if s_.get('suffix'): return h('+'.join(fsha(os.path.join(p, x + s_['suffix'])) for x in s_['files'][work].split('+')))
     return fsha(os.path.join(p, s_['probe']) if s_.get('probe') else p)
-def pin_of(name, work): p = sources().get(name, {}).get('pin', {}); return p.get(work, p.get('*'))
+def pin_of(name, work):
+    """the version (hash) checks of this text are made with: its own, its work's (anabasis for anabasis-3), or the common one"""
+    p = sources().get(name, {}).get('pin', {}); return p.get(work) or p.get(re.sub(r'-\d+$', '', work)) or p.get('*')
 def set_pin(name, work, sha):
-    S = sources(); S[name].setdefault('pin', {})['*' if '{f}' not in S[name].get('path', '') and name != 'glaux_dir' and not S[name].get('suffix') else work] = sha
+    # per_work: a program built from source or a database (Morpheus, Lemming). That another build gives the same reports on some works
+    # proves nothing for other words, so a build is accepted for the works it is run on, and the records of the others stay with theirs.
+    S = sources(); S[name].setdefault('pin', {})['*' if not (S[name].get('per_work') and work != '*') and '{f}' not in S[name].get('path', '') and name != 'glaux_dir' and not S[name].get('suffix') else work] = sha
     open(os.path.join(SD, 'sources.json'), 'w', encoding='utf8').write(json.dumps(S, ensure_ascii=False, indent=1) + '\n')
 
 # ---------- producers: the programs whose reports are the item lists ----------
@@ -309,9 +323,9 @@ def nth(it):
 def par_edition(X, log):
     """burnet_compare.py for an edition in books, chapters and sections (Marchant's Xenophon as typed by Perseus)"""
     it = [(f'edition:{X.name}:{r[1]}:{r[0].replace(" ", "_")}:{h("|".join(r[2:4]))[:6]}', f'sec:{X.pre}{r[1]}', f'{r[0]}: site «{r[2]}» / Perseus «{r[3]}»') for r in rows(os.path.join(X.out, 'edition.tsv'), '\t')[1:]]
-    return nth(it), *count_words(X, log)
-def count_words(X, log):
-    m = re.search(r'(\d+) site tokens', log) or re.search(r', (\d+) looked up', log); return int(m.group(1)) if m else 0, sum(len([t for t in s_[1].split() if re.search(r'\w', t)]) for p in X.d['pages'] for s_ in p[1])
+    return nth(it), *count_words(X, log, True)
+def count_words(X, log, gaps=False):
+    m = re.search(r'(\d+) site tokens', log) or re.search(r', (\d+) looked up', log); return int(m.group(1)) if m else 0, sum(len([t for t in s_[1].split() if re.search(r'\w|…\]' if gaps else r'\w', t)]) for p in X.d['pages'] for s_ in p[1])      # […] = a gap: burnet_compare.py counts the token, print_compare.py only words
 def par_print(X, log):
     it = [(f'print:{X.name}:{r[1]}:{r[0].replace(" ", "_")}:{h("|".join(r[2:4]))[:6]}', f'sec:{X.pre}{r[1]}', f'{r[0]}: site «{r[2]}» / print (OCR) «{r[3]}» · word {r[4]} · {r[5]}') for r in rows(os.path.join(X.out, 'print.tsv'), '\t')[1:]]
     return nth(it), *count_words(X, log)
@@ -367,7 +381,8 @@ def stale_tools(e, st, work):
     if ch: return "this text's lines in the rule files changed: " + ', '.join(ch)
     for p in e.get('producers', []):
         for n, s in p.get('sources', {}).items():
-            if pin_of(n, work) and pin_of(n, work) != s['sha']: return f'external source {n} was run in another version than the one pinned in sources.json'
+            n, _, f = n.partition(':'); f = f or work             # a work in several files: SOURCE:FILE
+            if pin_of(n, f) and pin_of(n, f) != s['sha']: return f'external source {n} was run in another version than the one pinned in sources.json'
     return ''
 
 # ---------- evaluation of a reviewed stage, from the evidence only ----------
@@ -418,7 +433,7 @@ def evaluate(work, sid, st, fp=None, legacy=False, strict=False):
         dec[r[0]] = r[1]
     c = {'found': len(items), 'fixed': 0, 'accepted': 0, 'unresolved': 0}
     for v in dec.values(): c[v] += 1
-    todo = [i['id'] for i in items if i['id'] not in dec]; pre = [e for b in st.get('builtin', []) for e in BUILTIN[b](work)[0]]
+    todo = [i['id'] for i in items if i['id'] not in dec]; pre = [e for b in st.get('builtin', []) if rc['mode'] == 'full' or b not in FULL_ONLY for e in BUILTIN[b](work)[0]]
     res = {'counts': c, 'undecided': len(todo), 'next': todo[:5], 'mode': rc['mode'], 'receipt_sha': fsha(rp), 'items_sha': rc['items_sha'], 'decisions_sha': fsha(evp(work, sid, 'decisions')),
            'checked': {p['name']: p['checked'] for p in rc.get('producers', [])}}
     if len(names) > 1:            # per book: found, not decided; or not run yet
@@ -554,6 +569,8 @@ def cmd_exec(a):
     out = os.path.join(OUT, h(ROOT), a.work, a.stage); os.makedirs(out, exist_ok=True); os.makedirs(os.path.dirname(evp(a.work, a.stage, 'items')), exist_ok=True)
     fp = fingerprints(a.work); items = []; prods = []; rp = evp(a.work, a.stage, 'receipt.json'); run_id = os.urandom(6).hex()
     def block(why):
+        if a.stage in journal(a.work)['stages'] and verify(a.work, a.stage, reg, journal(a.work), fp, wk['state'] == 'legacy')[0] == 'PASS':      # nothing it covers changed: the evidence of the recorded run stays
+            print(f'{a.work} {a.stage}: BLOCKED, not run again — {why}. The recorded PASS stands: nothing it covers has changed.'); return 1
         json.dump({'blocked': why, 'date': datetime.date.today().isoformat()}, open(rp, 'w'), indent=1); print(f'{a.work} {a.stage}: BLOCKED — {why}'); return 1
     if not st.get('producers'): return block('the stage names no program')
     P = parts(a.work); only = set((getattr(a, 'book', None) or '').split(',')) - {''}; prev = read_items(a.work, a.stage)
@@ -580,7 +597,6 @@ def cmd_exec(a):
                 if not path or (sn == 'glaux_dir' and not src_sha(sn, name)): return block(f'source {sn} is not available for {name} (tools/stages/sources.json; ${sources().get(sn, {}).get("env", "?")})')
                 sha = src_sha(sn, name)
                 if pin_of(sn, name) and pin_of(sn, name) != sha: return block(f'source {sn} is not the pinned version for {name} ({sha} ≠ {pin_of(sn, name)}); accept it deliberately with "stages.py pin {sn} {name}"')
-                if not pin_of(sn, name): set_pin(sn, name, sha)
                 src[sn] = path; agg['sources'][f'{sn}:{name}' if len(P) > 1 else sn] = {'sha': sha}
             rep = os.path.join(X.out, {'align_glaux': 'align.tsv', 'new_lemmas': 'new_lemmas.tsv'}[p['builtin']] if p.get('builtin') else (p['report'].replace('{out}/', '') if p.get('report') else p['name'] + '.log'))
             if os.path.exists(rep): os.remove(rep)                                  # an old report is never evidence of this run
@@ -596,6 +612,9 @@ def cmd_exec(a):
                     it, n, exp = PARSERS[p['parser']](X, log) if code == 0 else ([], 0, None)
             except Exception as ex: it, n, exp, code, log = [], 0, None, 99, f'{type(ex).__name__}: {ex}'
             if code == 0 and not os.path.exists(rep): code, log = 98, f'the program wrote no report ({rep})'
+            if code == 0:                                       # a version is pinned by a run that worked, never by one that failed
+                for sn in src:
+                    if not pin_of(sn, name): set_pin(sn, name, src_sha(sn, name))
             lg = os.path.join(X.out, p['name'] + '.log')
             if p.get('program'): agg['parts'][name] = {'key': run_key(p, name, a.work, reg), 'exit': code, 'checked': n, 'expected': exp, 'log_sha': fsha(lg), 'date': datetime.date.today().isoformat(), 'cmd': cmd}
             agg['cmd'].append(cmd); agg['exit'] = agg['exit'] or code; agg['checked'] += n; agg['expected'] = (agg['expected'] + exp) if exp is not None and agg['expected'] is not None else None
@@ -666,7 +685,8 @@ def cmd_pin(a):
     name, work = a.work, a.stage or '*'                                       # argparse: pin SOURCE [WORK]
     sha = src_sha(name, work)
     if not sha: sys.exit('source not available')
-    set_pin(name, work, sha); print(f'{name}: pinned {sha}'); return 0
+    if sources()[name].get('per_work') and work == '*': sys.exit(f'refused: name the work (stages.py pin {name} WORK). A build is accepted for one work at a time; the others keep the version their records were made with')
+    set_pin(name, work, sha); print(f'{name}: pinned {sha}' + (f' for {work}' if work != '*' else '')); return 0
 def cmd_na(a):
     reg = registry(); prof = works()[a.work]['profile']
     if a.stage not in reg['profiles'][prof].get('na_allowed', []) or not a.reason.strip(): sys.exit(f'refused: {a.stage} cannot be "not applicable" for profile {prof} (or no reason given)')

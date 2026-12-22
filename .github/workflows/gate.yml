@@ -1,4 +1,4 @@
-# Runs the stage gate and the offline tests on every push and pull request to main.
+# Runs the stage gate and tools/check.sh on every push and pull request to main.
 # It only REPORTS (green or red mark on the commit). It does not stop a push and does not publish:
 # GitHub Pages still serves the branch main as it is. To make the check mandatory the owner has to
 # change the repository settings: see tools/stages/github-actions-gate.yml.example, points 2a / 2b.
@@ -9,14 +9,33 @@ on:
 permissions: { contents: read }
 jobs:
   gate:
+    # GitHub has neither the Lemming database (6 GB), nor Morpheus, nor the private MTP text: the run is never complete here. The summary
+    # page of the run lists every check with its result, and each one that did not run has a warning of its own.
+    name: gate (without the sources GitHub does not have)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }        # the gate reads the baseline commit of legacy texts from the history
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: python3 tools/test_stages.py
-      - run: python3 tools/test_fixes.py
-      - run: python3 tools/test_alt_forms.py
-      - run: python3 tools/test_data.py
-      - run: python3 tools/stages.py gate
+      - name: Packages
+        run: pip install -q -r tools/requirements.txt && (python3 -m playwright install --with-deps chromium || echo "no browser")
+      - name: Checks
+        id: checks
+        run: |
+          code=0; ANAGNOSIS_CHECK_REPORT=/tmp/checks.tsv bash tools/check.sh || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Which checks ran and which did not
+        if: always()
+        run: |
+          python3 tools/check_summary.py /tmp/checks.tsv "${{ steps.checks.outputs.code }}" > /tmp/summary.md 2> /tmp/warnings
+          cat /tmp/summary.md >> "$GITHUB_STEP_SUMMARY"; cat /tmp/summary.md /tmp/warnings
+      - name: Stage gate
+        if: always()
+        run: |
+          { echo; echo "## Stage gate"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          set -o pipefail; code=0; python3 tools/stages.py gate | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; exit $code
+      - name: Result of the checks (red only for a failure; incomplete is said on the summary page)
+        if: always()
+        run: test "${{ steps.checks.outputs.code }}" = 0 -o "${{ steps.checks.outputs.code }}" = 3

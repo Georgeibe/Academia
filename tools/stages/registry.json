@@ -17,7 +17,13 @@
   "tools/test_stages.py",
   "tools/test_alt_forms.py",
   "tools/test_fixes.py",
-  "tools/test_xenophon.py"
+  "tools/test_xenophon.py",
+  "tools/test_text_tokens.py",
+  "tools/sources.py env",
+  "tools/test_sources.py",
+  "tools/test_integrity.py",
+  "tools/checks.py --check",
+  "tools/print_register.py --check"
  ],
  "stages": {
   "A01": {
@@ -375,7 +381,7 @@
      ]
     },
     "A05": {
-     "title": "translations: complete, cut where the Greek sections are cut",
+     "title": "translations: every section read beside the Greek for its sense; complete; cut where the Greek sections are cut",
      "depends": [
       "tr",
       "sections",
@@ -388,6 +394,13 @@
        "cmd": "python3 tools/tr_align.py --greek {work}",
        "parser": "cuts"
       }
+     ],
+     "builtin": [
+      "tr_read"
+     ],
+     "tools": [
+      "tools/tr_check.py",
+      "tools/tr_read.py"
      ]
     }
    }

@@ -7,3 +7,7 @@ Procedure: DEVELOPMENT.md → "Folders" (Lemming/Morpheus check), "Token-level c
 5. Then `apply_glosses.py` → `provenance.py` → `alt_forms.py` → `ptc_occ.py`.
 A whole-text reading of every card is recorded in `tools/review_log.tsv` (procedure `ai`), never as human.
 Do not "correct" a possible construction because it is rarer than the pattern: hyperbaton, ellipsis and the author's usage come first.
+- Morpheus and Lemming cannot show a nominative / accusative (masculine / neuter) mix-up in forms spelt alike, nor an adverb parsed as adjective (ἧττον, βέλτιον): such a
+  card stands in the list only when its lemma differs too. Do not report "case checked" for the rest of the text.
+- A rebuilt Morpheus or a newer Lemming database has another hash than the pinned one. Accept it for the work in hand: `stages.py pin morpheus WORK`, `stages.py pin lemming_db WORK`, then
+  `exec`. Equal results on other works (`sources.py compare`) prove nothing for this one.

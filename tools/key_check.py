@@ -52,6 +52,12 @@ def align(a, b):
                 for z in range(i - i0): m.setdefault(x - 1 + i0 + z, u - 1 + j0 + z)
             for z in range(n): m[x - 1 + i + z] = u - 1 + j + z
             i0, j0 = i + n, j + n
+        # words put in their right place (Rouse 81.11): the text and the words of the section are the same, the new order spells
+        # the text, the old one did not; each moved word is still compared tie by tie
+        gone = [i for i in range(x - 1, y) if i not in m]; got = set(m.values()); free = [j for j in range(u - 1, v) if j not in got]
+        spell = lambda d, p, q: ''.join(c for w in d['W'][p - 1:q] for c in nfc(w[0]).lower() if c.isalpha()); txt = ''.join(c for c in nfc(B[k][1]).lower() if c.isalpha())
+        if gone and nfc(s[1]) == nfc(B[k][1]) and sorted(nfc(a['W'][i][0]) for i in gone) == sorted(nfc(b['W'][j][0]) for j in free) and spell(b, u, v) == txt != spell(a, x, y):
+            for i in gone: j = next(j for j in free if nfc(b['W'][j][0]) == nfc(a['W'][i][0])); m[i] = j; free.remove(j)
         lost += [i for i in range(x - 1, y) if i not in m]
     return m, lost
 def decisions(txt, t, d):

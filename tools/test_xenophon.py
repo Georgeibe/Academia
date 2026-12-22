@@ -77,6 +77,19 @@ r = new(sub('δύο,', 'δύο')); ok('Q2 the print has no comma', [x[:3] for x 
 r = new(sub('τελευτὴν', 'τελευτὴν,')); ok('Q3 the print has a comma more', r == [('mark differs', '1.2', 'τελευτὴν', ',')], r)
 r = new(sub('βίου,', 'βίου'), P); ok('Q4 the readings disagree: to be looked at, not passed over', [x[0] for x in r] == ['marks not read'], r)
 r = new(P, site=dict(S, **{'1.2': S['1.2'].replace('βίου, ', 'βίου, (')})); ok('Q5 a parenthesis that is not closed', any(x[0] == 'pair not closed' for x in r), r)
+# a text with one reading only (Cyropaedia): what it has against the site is reported, not passed over
+def one(f, *x, **k):
+    real = pc.compare if f is printed else pc.punct
+    def alone(*a): pc.scans = lambda t: ['a']; return real(*a)
+    setattr(pc, real.__name__, alone)
+    try: return f(*x, **k)
+    finally: setattr(pc, real.__name__, real)
+r, _ = one(printed, P); ok('R1 one reading, the same page: nothing reported', r == [], r)
+r, _ = one(printed, sub('Δαρεῖος καὶ', 'Δαρεῖος')); ok('R2 one reading: a word the print does not have', short(r) == [('not in print', '1.2', 'καὶ', '')], r)
+r, _ = one(printed, sub('παρὼν', 'παρὼν δὲ')); ok('R3 one reading: a word only the print has', short(r) == [('only in print', '2.1', 'παρὼν', 'δὲ')], r)
+r, _ = one(printed, sub('ἐτύγχανε', '[ἐτύγχανε]')); ok('R4 one reading: a bracket', any(x[0] == 'bracket' for x in r) or 'ἐτύγχανε' not in ' '.join(P), r)
+b1 = one(marks, P); r = [x for x in one(marks, sub('τελευτὴν', 'τελευτὴν,')) if x not in b1]; ok('R5 one reading: a comma the site does not have', len(r) == 1 and r[0][1:3] == ('1.2', 'τελευτὴν'), r)
+D['demo-1'] = dict(text({'1.1': 'δεῖν ἡμᾶς […]· εἰ δὲ σύ πως'})); D['demo-1']['W'][2][0] = '[…]'; ok('R6 a gap […] is no word, and the word after it is one of its own', [x[0] for x in pc.words('demo-1')] == ['δεῖν', 'ἡμᾶς', 'εἰ', 'δὲ', 'σύ', 'πως'], pc.words('demo-1'))
 # ---------- cuts of the translations, on the real Anabasis I ----------
 os.environ.pop('ANAGNOSIS_ROOT', None); B = ta.books('anabasis-1'); d = B['anabasis-1']; G = ta.greek(d); random.seed(5)
 out, n = ta.cuts('anabasis-1', D=B); ok('T1 every section of every translation looked at', n == len(G) * len(d['tr']), n)

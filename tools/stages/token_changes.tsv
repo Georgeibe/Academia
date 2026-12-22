@@ -148,3 +148,15 @@ anabasis-7|6.10|ὅ#1|sentence member|o|t|article of ὅ γε πρῶτος λέ
 anabasis-7|6.20|ὅσῳ#1|role_fixes.tsv||d¦dative of measure with μᾶλλον (… τοσούτῳ μᾶλλον); the object of συμφέροιμι is τὴν πενίαν|dative of measure with μᾶλλον; the object of συμφέροιμι is τὴν πενίαν|2026-12-22
 anabasis-7|6.20|ὅσῳ#1|sentence member|o|d|dative of measure with μᾶλλον; the object of συμφέροιμι is τὴν πενίαν|2026-12-22
 rouse|-|lemma:ἄνοδος|entry|[["ἄνοδος, ἡ", "noun", "way up, ascent", "подъём", "აღმართი; გაუვალი"]]|[["ἄνοδος, ἡ", "noun", "way up, ascent; march inland", "подъём; поход вглубь страны", "აღმართი; ლაშქრობა ქვეყნის სიღრმეში"]]|the Georgian card had the meaning of the adjective ἄνοδος, ον (impassable); the sense "march inland" (An. 2.1.1) added in the three languages|2026-12-22
+# Printed text against the digital transcription, 2026-12-22
+memorabilia-2|2.1|ἀχαρίστους#2|analysis|adjective: genitive singular neuter|adjective: accusative plural masculine|the card follows the corrected form: predicate accusative with καλοῦσιν|2026-12-22
+memorabilia-2|2.1|ἀχαρίστους#2|form|ἀχαρίστου|ἀχαρίστους|digital transcription error; Marchant prints ἀχαρίστους (t. II, ed. altera, n62, line 6)|2026-12-22
+memorabilia-2|2.1|ἀχαρίστους#2|review status|m|i|the card is now the token’s own correction (AI), no longer the one of the treebank|2026-12-22
+memorabilia-2|2.1|ἀχαρίστους#2|role_fixes.tsv||n¦τοὺς εὖ παθόντας … ἀχαρίστους καλοῦσιν: predicate accusative with καλοῦσιν, as in the tree of GLAUx (OCOMP); the word is not found there since its form was corrected (GLAUx ἀχαρίστου), Claude (AI) 2026-12-22|the member stays n; GLAUx has the uncorrected form, so the word is not found in its tree|2026-12-22
+memorabilia-2|2.1|ἀχαρίστους#2|source|p|-|GLAUx has the uncorrected form ἀχαρίστου, so the card cannot be compared with it|2026-12-22
+memorabilia-2|2.1|ἀχαρίστους#2|token_fixes.tsv||ἀχάριστος¦adjective: accusative plural masculine|card of the corrected form|2026-12-22
+# Rouse 81.11: the words added on 2026-12-13 stood after the first ἵππιος instead of the second
+rouse|81.11|διαθεόντων#1|syntax marks|gen_abs(+2;+20)|gen_abs(+2;-2)|governor read by hand: ὁ δ’ ἵππιος διπλοῦς ἐστι δίαυλος, διαθεόντων τῶν δρομέων; before, the parse of the mixed word order gave χρῶνται, two sentences later|2026-12-22
+rouse|81.11|πρός#1|preposition mark|none|a|πρός τε τὴν βαλβῖδα: accusative; not found while the words stood in another order than the text|2026-12-22
+rouse|81.11|τὸ#3|analysis|definite article: accusative singular neuter|definite article: nominative singular neuter|τὸ δ’ ἵππιος σημαίνει …: subject (the word ἵππιος)|2026-12-22
+rouse|81.11|τὸ#3|token_fixes.tsv||ὁ¦definite article: nominative singular neuter|τὸ δ’ ἵππιος σημαίνει …: subject; the line for τὸ (μῆκος) is now τὸ#4|2026-12-22
