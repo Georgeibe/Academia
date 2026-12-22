@@ -6,7 +6,7 @@ rc=0
 # a check that could not run is not a pass: every line "SKIP…" makes the run incomplete (exit 3), and publish.sh refuses it
 LOG=$(mktemp); trap 'rm -f "$LOG"' EXIT
 main() {
-echo "== tools the checks need"; python3 tools/test_env.py || rc=1
+echo "== tools the checks need"; python3 tools/sources.py env || rc=1
 echo "== data structure";   python3 tools/test_data.py     || rc=1
 echo "== section text against word list"; python3 tools/test_text_tokens.py || rc=1
 echo "== word cards";       python3 tools/test_corpus.py   || rc=1
