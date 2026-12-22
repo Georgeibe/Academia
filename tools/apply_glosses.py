@@ -1095,6 +1095,27 @@ print('common-gender nouns given the gender of their context', _cg)
 # ---------- individual decisions take priority over the site-wide rules above (tools/token_select.py: equivalent) ----------
 _apply_token_fixes(final=True)
 
+# ---------- meanings that hold for one text only (tools/text_glosses.tsv: text|lemma|en|ru|ka) ----------
+# The same word can be a technical term in one dialogue (Prm.: οὐσία 'being', ἄπειρος 'unlimited'); the entry of the
+# other texts and of the lexicon stays as it is.
+_tg = {}
+for line in open(os.path.join(here, 'text_glosses.tsv'), encoding='utf-8'):
+    if line.startswith('#') or not line.strip(): continue
+    c = [unicodedata.normalize('NFC', x) for x in line.rstrip('\n').split('|')]
+    _tg.setdefault(c[0], {})[c[1]] = c[2:5]
+for t, g in _tg.items():
+    f = os.path.join(here, '..', 'data', t + '.json')
+    if not os.path.exists(f): continue
+    d = json.load(open(f, encoding='utf-8')); hit = set()
+    for l in d['L']:
+        if l[0] in g:
+            l[3], l[4] = g[l[0]][0], g[l[0]][1]; hit.add(l[0])
+            if len(l) > 6: l[6] = g[l[0]][2]
+            else: l.append(g[l[0]][2])
+    for k in set(g) - hit: print('text gloss: no such lemma', t, k)
+    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('text glosses', t, len(hit))
+
 # syntax marks for the study texts (no treebank): rule-based, rebuilt after every change
 import constructions_rules
 for _t in constructions_rules.TEXTS:

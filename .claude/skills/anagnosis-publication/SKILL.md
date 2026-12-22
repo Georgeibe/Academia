@@ -96,6 +96,10 @@ slices (`cut -f1,5 … | head`), never the whole list into the conversation. Pro
 - The Greek is changed only on textual grounds, recorded in `tools/text_corrections.tsv`; the print decides, not the
   majority of digital sources. If only an OCR of the print was read, say so in the note; a contradiction between the
   OCR and the digital texts is `unresolved` until the page image is seen.
+- Burnet's [ ] and ⟨ ⟩ words are part of the text (EDITORIAL.md §12). The base of a new Plato text is the MTP text
+  (`tools/mtp_base.py`), never the GLAUx text compared with it afterwards.
+- Meanings of technical terms that hold for one work: `tools/text_glosses.tsv`; a philosophical work gets a trilingual
+  glossary in `tools/plato_tr_notes/` BEFORE its cards are glossed and before it is translated.
 - Historical translators' words are never changed; only section cuts move, and each move is logged.
 - MTP terms (DEVELOPMENT.md, "Modern Translation Project corpus"): Greek text only; no modern translations, no
   Sanskrit material, source archives never published whole; attribution kept.

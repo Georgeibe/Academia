@@ -28,6 +28,7 @@ def toks(text, mtp):
     """[(word, punctuation after it, flag)] flag: '' / 'del' (inside ⟦⟧) / 'add' (inside ⟨⟩) / '†'"""
     text = nfc(text).replace('\n', ' ')
     out, mode = [], ''
+    text = text.replace('[', '⟦').replace(']', '⟧')      # the site shows Burnet's ⟦ ⟧ as [ ]
     for m in re.finditer(r'[⟦⟧⟨⟩†]|[^\s⟦⟧⟨⟩†' + re.escape(PUN) + r']+|[' + re.escape(PUN) + ']', text):
         t = m.group()
         if t == '⟦': mode = 'del'
@@ -40,9 +41,13 @@ def toks(text, mtp):
             if out: out[-1][1] += t
         else: out.append([t, '', mode])
     return out
+def fold(w):
+    """lower case; Burnet's capital with iota adscript (Ἧι, Ὧι) = ᾗ, ᾧ"""
+    d = U.normalize('NFD', w.lower())
+    return U.normalize('NFC', d[:-1] + IOTA) if len(U.normalize('NFC', w)) == 2 and w[:1].isupper() and d[0] in 'ηωα' and d.endswith('ι') and len(d) > 2 else w.lower()
 def kind(a, b):
     if a == b: return None
-    if a.lower() == b.lower(): return 'case'
+    if fold(a) == fold(b): return 'case'
     if strip(a, ACC) == strip(b, ACC): return 'accent'
     if strip(a, BR) == strip(b, BR) or strip(a, BR | ACC) == strip(b, BR | ACC) and strip(a, ACC) != strip(b, ACC): return 'breathing'
     if strip(a, {IOTA}) == strip(b, {IOTA}) or strip(a, {IOTA} | ACC) == strip(b, {IOTA} | ACC): return 'iota_subscript'
@@ -76,14 +81,16 @@ def compare(text, M, rows, cnt, speakers=None):
         # critical signs
         for w in A:
             if '†' in w[2]: rows.append([text, k, 'crux', w[0] + ' †', '', '']); cnt[text]['crux'] += 1
-        Aw = [w for w in A if w[2] != 'del']
-        dele = [w for w in A if w[2] == 'del']
+        Aw = A                       # the words Burnet brackets stand on the site too, in [ ] (EDITORIAL.md)
         bw = [w[0] for w in B]
-        sm = difflib.SequenceMatcher(None, [w[0] for w in Aw], bw, autojunk=False)
+        sm = difflib.SequenceMatcher(None, [fold(w[0]) for w in Aw], [fold(w) for w in bw], autojunk=False)
         for op, i1, i2, j1, j2 in sm.get_opcodes():
             ctx = ' '.join(w[0] for w in Aw[max(0, i1 - 4):i2 + 4])
             if op == 'equal':
                 for x, y in zip(Aw[i1:i2], B[j1:j2]):
+                    if x[0] != y[0]: cnt[text]['case'] += 1       # Burnet capitalises the first word of a speech: counted only
+                    if x[2].rstrip('†') != y[2].rstrip('†'):
+                        cnt[text]['sign'] += 1; rows.append([text, k, 'sign', {'del': f'[{x[0]}]', 'add': f'⟨{x[0]}⟩'}.get(x[2].rstrip('†'), x[0]), {'del': f'[{y[0]}]', 'add': f'⟨{y[0]}⟩'}.get(y[2].rstrip('†'), y[0]), ctx])
                     if x[1].replace('—', '').replace('“', '').replace('”', '') != y[1].replace('—', '').replace('“', '').replace('”', '').replace('«', '').replace('»', ''):
                         cnt[text]['punctuation'] += 1; rows.append([text, k, 'punctuation', x[0] + x[1], y[0] + y[1], ctx])
                     if x[2] == 'add': pass
@@ -91,9 +98,9 @@ def compare(text, M, rows, cnt, speakers=None):
             a = [w[0] for w in Aw[i1:i2]]; b = bw[j1:j2]
             if op == 'delete' and all(re.fullmatch(r'\d+', x) for x in a): cat = 'mtp_stray'   # a digit in the MTP text (note number?)
             elif op == 'delete':
-                cat = 'critical_added' if all(w[2] == 'add' for w in Aw[i1:i2]) else 'omission'
+                cat = 'critical_added' if all(w[2] == 'add' for w in Aw[i1:i2]) else 'critical_deleted' if all(w[2] == 'del' for w in Aw[i1:i2]) else 'omission'
             elif op == 'insert':
-                cat = 'critical_deleted' if any(nfc(x) in [w[0] for w in dele] for x in b) else 'addition'
+                cat = 'addition'
             elif len(a) == len(b):
                 for x, y in zip(a, b):
                     c = kind(x, y)
@@ -104,7 +111,7 @@ def compare(text, M, rows, cnt, speakers=None):
             else: cat = 'variant'
             cnt[text][cat] += 1; rows.append([text, k, cat, ' '.join(a), ' '.join(b), ctx])
         # boundary: the first MTP word of the section is not the first of ours
-        if Aw and B and nfc(Aw[0][0]).lower() != nfc(B[0][0]).lower() and strip(Aw[0][0], ACC).lower() != strip(B[0][0], ACC).lower():
+        if Aw and B and fold(nfc(Aw[0][0])) != fold(nfc(B[0][0])) and strip(Aw[0][0], ACC).lower() != strip(B[0][0], ACC).lower():
             nxt = toks(secs[keys[i - 1]], False)[-3:] if i else []
             rows.append([text, k, 'boundary', ' '.join(w[0] for w in Aw[:3]), ' '.join(w[0] for w in B[:3]), '']); cnt[text]['boundary'] += 1
 

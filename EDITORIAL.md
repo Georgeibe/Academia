@@ -144,3 +144,28 @@ is published only after these warnings are cleared.
 - Where the dictionary entry itself has the wrong part of speech, the entry is corrected (πρέσβυς, pl. πρέσβεις "envoys": noun; ἀγνώς, αἴθων: adjectives), not the single cards.
 - Single-token decisions (tools/token_fixes.tsv) state noun or adjective explicitly; the check (tools/token_select.py) never treats the two as the same.
 - Nouns of both genders (ὁ/ἡ αἴξ, βοῦς, ἔλαφος, κύων, ὄνος, παῖς, ὄρνις: "mf" in data/nouns.json) take the gender shown by their context (article, agreeing adjective or participle); none is assumed where the context shows none.
+
+## 12. Burnet's critical signs (decided by the owner on 22 December 2026)
+- Every word Burnet prints in square brackets (words he deletes) stands on the site in square brackets [ ], also when
+  GLAUx or another digital text leaves it out. This replaces the earlier rule "deleted words absent from our text stay absent".
+- Every such word is restored only after the printed page has been seen (`tools/stages/print_checks.tsv`), and it has a
+  full card: lemma, morphology, meaning in three languages, sentence member where the word has one in the sentence as
+  printed, and its review status. It has no treebank source, so its source is "-".
+- The words Burnet adds are shown in angle brackets ⟨ ⟩ at the exact place: where the same words occur twice in a section,
+  `tools/critical_signs.tsv` names the occurrence ("after τοῦ#2").
+- Both experimental translations of a new dialogue translate the bracketed words, in [ ].
+- The dialogues published before this decision are not changed in bulk. What they lack is listed in
+  `tools/stages/missing_signs.tsv` (made from the MTP text by `tools/eval/missing_signs.py`; not yet seen on the page).
+- Speeches run on: where Burnet separates the speeches of a dialogue by dashes and the speakers are not named (Parmenides
+  from 137c), the site shows " — " before every speech, also where Burnet starts a new paragraph. A speech opening is not
+  capitalised on the site.
+
+## 13. The Greek text of a new Plato dialogue
+- The base is the text of the Modern Translation Project (DEVELOPMENT.md, "Adding a text", 5), put under the tokens by
+  `tools/mtp_base.py`; GLAUx gives the tokens and the first version of the cards, not the text. Burnet's printed page decides.
+- ᾗ, ᾧ printed as capitals with iota adscript (Ἧι, Ὧι) are ᾗ, ᾧ on the site.
+
+## 14. Meanings in a philosophical text
+- A word that is a term in one dialogue gets its meaning for that text in `tools/text_glosses.tsv` (Prm.: οὐσία "being",
+  not "property"; ἄπειρος "unlimited", not "inexperienced"). The terms of the Parmenides are fixed for the cards and for both
+  translations in `tools/plato_tr_notes/glossary_parmenides.md`.
