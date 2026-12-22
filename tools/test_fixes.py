@@ -70,6 +70,10 @@ try:
         return subprocess.run([sys.executable, os.path.join(T, 'tools', 'speaker_align.py'), 'crito', os.path.join(T, 'spk.json')], capture_output=True, text=True).stdout.replace('CHECKED\t2\n', '')
     ok('F14 the cut at the speech → nothing', cut('Soc. It would be absurd if at my age I minded.', 'Crito. Other men mind.') == ''); o = cut('Soc. It would be absurd', 'if at my age I minded. Crito. Other men mind.'); ok('F14 the cut before the speech → found, with the words to move', 'crito\ten\t1b\tspeech\t-6' in o, o)
     o = cut('Soc. It would be absurd if at my age I minded. Crito. Other', 'men mind.'); ok('F14 the cut after the beginning of the speech → found', 'crito\ten\t1b\tspeech\t2' in o, o)
+    def inner(a, b):      # the Greek section begins INSIDE Crito's speech
+        w('data/crito.json', dict(D, W=GW, pages=[['1', [[1, 'α β γ δ', [1, 4]], [2, 'ε ζ η θ', [5, 8]]]]], tr={'en': {'1a': a, '1b': b}})); w('spk.json', {'1a': [['ΣΩ.', 1], ['ΚΡ.', 3]], '1b': []})
+        return subprocess.run([sys.executable, os.path.join(T, 'tools', 'speaker_align.py'), 'crito', os.path.join(T, 'spk.json')], capture_output=True, text=True).stdout.replace('CHECKED\t2\n', '')
+    ok('F14 a section beginning inside a speech, cut inside it → nothing', inner('Soc. Law? Crito. Other men', 'mind it too.') == ''); o = inner('Soc. Law', 'is what? Crito. Other men mind it too.'); ok('F14 … cut in the speech before → found', 'crito\ten\t1b' in o, o)
     # tr_align.py --greek: a sentence moved over a border without any speaker's name (real text, moved on purpose)
     TA_ = importlib.util.spec_from_file_location('tr_align', os.path.join(here, 'tr_align.py')); TA = importlib.util.module_from_spec(TA_); TA_.loader.exec_module(TA)
     env = os.environ.pop('ANAGNOSIS_ROOT', None); BK = TA.books('apology'); BK['apology'] = json.loads(json.dumps(BK['apology'])); TT = BK['apology']['tr']['en']; kk = [k for k, _ in TA.greek(BK['apology'])]; mv = []

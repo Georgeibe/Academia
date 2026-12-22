@@ -220,6 +220,9 @@ def chk_tr_read(work):
     """every section of every translation read beside the Greek in its present state (tools/tr_read.py, the owner's rule of Dec 22, 2026)"""
     import tr_read
     return tr_read.check(work)
+def sense_errors(work):
+    import tr_read
+    return tr_read.open_errors(work)
 def sense_debt(work):
     import tr_read
     return tr_read.debt(work)
@@ -229,11 +232,14 @@ def chk_cuts_read(work):
     (en, ru) must have been read against the Greek, and the ledger (checks.tsv, object "section cuts LANG") must say by whom. The site's
     own translations (ru2, ka) are written section by section; a legacy text is asked for the sections that changed, one by one"""
     if works().get(work, {}).get('state') == 'legacy': return [], 0
-    led = rows(os.path.join(SD, 'checks.tsv')); err = []; n = 0
+    import tr_read
+    cut_state = tr_read.survey(work, 'cut'); led = rows(os.path.join(SD, 'checks.tsv')); err = []; n = 0
     for pre, name, d in parts(work):
         c = sum(len(p[1]) for p in d['pages']) - 1
         for lang in (l for l in ('en', 'ru') if (d.get('tr') or {}).get(l)):
             n += 1
+            unread = [k for x, l, q in cut_state if (x, l) == (name, lang) for k, v in q.items() if v != 'read']
+            if unread: err.append(f'{name} {lang}: {len(unread)} of {c} cuts have no valid reading (tr_read.py, scope cut): {", ".join(unread[:4])}')
             if not any(len(r) == 7 and r[:2] == [name, f'section cuts {lang}'] and r[2] in ('agents-full', 'main-full', 'human') and r[3] == r[4] == str(c) for r in led): err.append(f'{name}: no line in tools/stages/checks.tsv says that all {c} section cuts of the translation {lang} were read against the Greek')
     return err, n
 BUILTIN = {'tr_read': chk_tr_read, 'cuts_read': chk_cuts_read, 'text_base': chk_text_base, 'sections': chk_sections, 'glosses': chk_glosses, 'provenance': chk_prov, 'syntax': chk_syntax, 'paradigms': chk_paradigms}
@@ -453,6 +459,7 @@ def evaluate(work, sid, st, fp=None, legacy=False, strict=False):
     c = {'found': len(items), 'fixed': 0, 'accepted': 0, 'unresolved': 0}
     for v in dec.values(): c[v] += 1
     todo = [i['id'] for i in items if i['id'] not in dec]; pre = [e for b in st.get('builtin', []) if rc['mode'] == 'full' or b not in FULL_ONLY for e in BUILTIN[b](work)[0]]
+    if rc['mode'] != 'full' and 'tr_read' in st.get('builtin', []): pre += sense_errors(work)
     res = {'counts': c, 'undecided': len(todo), 'next': todo[:5], 'mode': rc['mode'], 'receipt_sha': fsha(rp), 'items_sha': rc['items_sha'], 'decisions_sha': fsha(evp(work, sid, 'decisions')),
            'checked': {p['name']: p['checked'] for p in rc.get('producers', [])}}
     if len(names) > 1:            # per book: found, not decided; or not run yet
@@ -466,7 +473,7 @@ def evaluate(work, sid, st, fp=None, legacy=False, strict=False):
     elif todo: res.update(status='IN_PROGRESS', why=f'{len(todo)} of {len(items)} items not decided' + (f' ({old} earlier decisions no longer apply: the passage changed)' if old else '') + f'; next: {", ".join(todo[:3])}')
     elif c['unresolved']: res.update(status='FAIL', why=f'{c["unresolved"]} unresolved')
     else:
-        res['status'] = 'PASS'; owed = sense_debt(work) if rc['mode'] == 'full' and 'tr_read' in st.get('builtin', []) else ''
+        res['status'] = 'PASS'; owed = sense_debt(work) if 'tr_read' in st.get('builtin', []) else ''        # in both modes: reviewing the changes of a published text is no reading of the rest
         if owed: res.update(status='PARTIAL', why=owed)          # a work published before the rule: everything else is proved, the reading for the sense is not complete
     assert c['found'] == c['fixed'] + c['accepted'] + c['unresolved'] + len(todo)
     return res
@@ -536,8 +543,8 @@ def cmd_run(a):
     for b in st.get('builtin', []):
         err, n = BUILTIN[b](a.work); out.append(f'== builtin {b}: {"ok" if not err else "FAIL"} ({n} objects)'); out += err; ok &= not err; checked[b] = n; exits[b] = 1 if err else 0
     for c in st.get('commands', []):
-        p = subprocess.run(c.replace('{work}', a.work), shell=True, cwd=ROOT, capture_output=True, text=True)
-        out.append(f'== {c}: exit {p.returncode}'); out.append((p.stdout + p.stderr)[-3000:]); ok &= p.returncode == 0; exits[c] = p.returncode; checked[c] = 'whole corpus'
+        p = subprocess.run(c.replace('{work}', a.work), shell=True, cwd=ROOT, capture_output=True, text=True); code = p.returncode or (2 if re.search(r'^SKIP', p.stdout + p.stderr, re.M) else 0)       # a part that could not run is no pass
+        out.append(f'== {c}: exit {code}'); out += [l for l in (p.stdout + p.stderr).split('\n') if l.startswith('SKIP')]; out.append((p.stdout + p.stderr)[-3000:]); ok &= code == 0; exits[c] = code; checked[c] = 'whole corpus'
     lp = os.path.join(SD, 'evidence', a.work, a.stage + '.log'); os.makedirs(os.path.dirname(lp), exist_ok=True); open(lp, 'w', encoding='utf8').write('\n'.join(out) + '\n')
     j = journal(a.work); j['stages'][a.stage] = stamp(a.work, st, {'status': 'PASS' if ok else 'FAIL', 'type': 'auto', 'log_sha': fsha(lp), 'evidence': os.path.relpath(lp, ROOT), 'exits': exits, 'checked': checked,
         'why': '' if ok else '; '.join(l for l in out if not l.startswith('=='))[:300]}); save(a.work, j)
@@ -558,6 +565,7 @@ def run_key(p, name, work, reg):
         if not f.endswith('.tsv') or not os.path.exists(t): return fsha(t)
         return h(''.join(l for l in open(t, encoding='utf8') if {name, work} & set(re.split(r'[|\t]', l.rstrip('\n'))[:2])))
     data = [d for _, n, d in parts(work) if n == name or ru.get('scope') == 'work']
+    if ru.get('scope') == 'work' and works().get(work, {}).get('profile') == 'plato': data += [d for w_, v in sorted(works().items()) if v['profile'] == 'plato' and w_ != work for _, _, d in parts(w_)]      # tr_align.py learns from all of Plato
     ext = {n: src_or_pin(n, name) for n in [*p.get('sources', []), *ru.get('sources', [])]}
     if any(v is None for v in ext.values()): return None
     return jh({'program': fsha(os.path.join(ROOT, p['program'])), 'parser': h(inspect.getsource(PARSERS[p['parser']])), 'cmd': p['cmd'], 'sources': ext, 'inputs': {f: mine(f) for f in ru.get('inputs', [])},
@@ -718,7 +726,7 @@ def cmd_gate(a):
     for t in site_texts():
         if not data_files(t): continue                       # announced, not on the site yet
         if t not in wk: block.append(f'{t}: on the site but not registered in tools/stages/works.tsv'); continue
-        j = journal(t); fp = fingerprints(t); leg = wk[t]['state'] == 'legacy'
+        j = journal(t); fp = fingerprints(t); leg = wk[t]['state'] == 'legacy'; block += [f'{t} A05: {e}' for e in sense_errors(t)]
         if leg:
             b = baseline(t, reg)
             if b is None: block.append(f'{t}: listed as legacy but its data was not in the repository at the cutoff commit {reg.get("legacy_cutoff")}'); continue

@@ -211,7 +211,8 @@ def main():
     if sys.argv[1:2] == ['--move']:
         out = move([(x + ['', ''])[:3] for x in (l.rstrip('\n').split('\t') for l in open(sys.argv[2], encoding='utf8') if l.strip() and l[0] != '#')]); print(f'{len(out)} cuts moved, the whole translations unchanged'); return
     if sys.argv[1:2] != ['--greek']: return ru_ru2()
-    a = [x for x in sys.argv[2:] if x != '--dialogue']; talk = '--dialogue' in sys.argv; text = a[0]
+    import speaker_check
+    a = [x for x in sys.argv[2:] if x != '--dialogue']; text = a[0]; talk = '--dialogue' in sys.argv and text not in speaker_check.NARRATED      # nothing compares the speeches of a narrated dialogue: full sensitivity
     out, n = cuts(text, a[1:] or None, DIALOGUE_GAIN if talk else GAIN, ends=not talk)
     for r in out: print('\t'.join(map(str, (text, *r))))
     print(f'CHECKED\t{n}\tsection starts; reported {len(out)}')

@@ -7,7 +7,7 @@ Six questions, six different answers. Never report one for another ("no differen
 | 2 the translator's words, order, punctuation kept? | `tr_check.py` (fingerprint, rubbish of the import, a passage taken in twice), `tr_moves.py REF` (sha256 before and after; changed words only by `tr_typos.tsv`) | program, all texts. A NEW text: compare it once word by word with the page it came from, damaged places on the page image of the edition |
 | 3 right speaker? | `speaker_check.py` | program; nothing for a narrated text |
 | 4 cut at the right speech? | `speaker_align.py` | program; nothing for a narrated text, nothing about cuts inside a speech |
-| 5 cut at the right word? | `tr_align.py --greek` lists suspects (with `--dialogue` for Plato); then **every cut is read**; proof: `tr_read.py`, scope `cut`; ledger line, built-in `cuts_read` | only the reading. The program had seen 40 % (`--dialogue`) to 65 % of the cuts that reading moved. **Nothing about the sense** |
+| 5 cut at the right word? | `tr_align.py --greek` lists suspects (with `--dialogue` for Plato, except the narrated dialogues); then **every cut is read**; proof: `tr_read.py`, scope `cut`; ledger line, built-in `cuts_read` | only the reading. The program had seen 40 % (`--dialogue`) to 65 % of the cuts that reading moved. **Nothing about the sense** |
 | 6 does the section say what the Greek section says? | every section read beside the Greek: `tr_read.py`, scope `sense` | only the reading; by an AI = `ai`, by a person only over his own line |
 
 **Reading the cuts (question 5, not 6; the only way for narrated texts: Apology, Charmides, Parmenides, most of Phaedo, Protagoras, Symposium).**
@@ -30,5 +30,6 @@ Procedure: DEVELOPMENT.md, Plato paragraphs under "Folders" (extract_plato_tr.py
 - **Reading (owner's rule, Dec 22, 2026).** At the first full check of a work every translation is read whole beside the Greek, section by section, for its sense; programs do not replace
   it. `tools/tr_read.py todo TEXT LANG` gives the sections still to read, `record` takes one line per section (ok / error + note), `status WORK` shows what is left. Later only the
   sections that changed, and their neighbours where a Greek sentence runs over the border, ask to be read again. In force for Plato, Xenophon and other prose (`tr_read` in `registry.json`). The works on the site before the rule are named in `registry.json`, `sense_reading`: their A05 is PARTIAL until
-  the reading is complete; that does not stop a publication, an error left open does. `tr_read.py coverage`: what is left. Earlier proof: `tr_read.py import`.
+  the reading is complete, also when only their changes were reviewed; that does not stop a publication. An error left open, a section read and changed since, and a translation
+  new in the work do. `tr_read.py coverage`: what is left. Earlier proof: `tr_read.py import`.
   First compare the translation in the data with its source file (`tools/rus*_*.json`, `kat_*.json`, `eng_*.json`): a difference no log explains is an error of the data.

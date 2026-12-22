@@ -60,13 +60,20 @@ def survey(work, scope='sense'):
 WHAT = {'never': 'never read beside the Greek', 'changed': 'changed since it was read (or its context did)', 'error': 'read, with an error still open'}
 def check(work):
     """for the stage: (what is missing, how many sections there are). An error found and left open always counts"""
-    before = work in s.registry().get('sense_reading', {}).get('published_before', []); err = []; n = 0
+    old = published(work); err = open_errors(work, 'cut'); n = 0
     for name, lang, st in survey(work):
         n += len(st)
         for v, what in WHAT.items():
             c = [k for k, x in st.items() if x == v]
-            if c and not (before and v != 'error'): err.append(f'{name} {lang}: {len(c)} of {len(st)} sections {what}: {", ".join(c[:4])}{" …" if len(c) > 4 else ""}')
+            if c and not (v == 'never' and lang in old): err.append(f'{name} {lang}: {len(c)} of {len(st)} sections {what}: {", ".join(c[:4])}{" …" if len(c) > 4 else ""}')
     return err, n
+def published(work):
+    """the languages in which this work was on the site before the rule; only a section NEVER read is excused there, not one read and changed since, and no new translation"""
+    return s.registry().get('sense_reading', {}).get('published_before', {}).get(work, [])
+def open_errors(work, *scopes):
+    """errors found by a reading and not yet corrected: they stop every work, also a published one of which only the changes are reviewed"""
+    if not os.path.exists(path(work)): return []
+    return [f'{name} {lang}: {len(c)} sections read ({scope}), with an error still open: {", ".join(c[:4])}' for scope in scopes or SCOPES for name, lang, st in survey(work, scope) for c in [[k for k, x in st.items() if x == 'error']] if c]
 def debt(work):
     """a work on the site before the rule: what is still to be read for its sense, or ''. It keeps the stage at PARTIAL, never PASS"""
     n = r = 0
@@ -90,7 +97,7 @@ def norm(k, S):
 def write(work, new):
     key = {tuple(r[:4]) for r in new}; old = [r for r in s.rows(path(work), '\t') if tuple(r[:4]) not in key]
     os.makedirs(os.path.dirname(path(work)), exist_ok=True); open(path(work), 'w', encoding='utf8').write(HEAD + ''.join('\t'.join(r) + '\n' for r in old + new))
-def data(text): return next(d for _, n, d in s.parts(family(text)) if n == text)
+def data(text): return next((d for _, n, d in s.parts(family(text)) if n == text), None) or sys.exit(f'no text {text}')
 def todo(text, lang, n=10):
     d = data(text); st = next(x[2] for x in survey(family(text)) if x[:2] == (text, lang)); S = state(d, lang); G = {f'{p[0]}.{x[0]}': (x[1], tr_of(d['tr'][lang], p[0], x[0])) for p in d['pages'] for x in p[1]}
     for k in [k for k, v in st.items() if v != 'read'][:n]:
@@ -99,20 +106,26 @@ def todo(text, lang, n=10):
 def record(text, lang, file, by, scope='sense'):
     if by not in READERS and not re.fullmatch(r'human:\S.*', by): sys.exit(f'refused: --by {" | ".join(READERS)} | human:NAME')
     if scope not in SCOPES: sys.exit(f'refused: --scope {" | ".join(SCOPES)}')
-    work = family(text); S = hashes(data(text), lang, scope); new = s.rows(file, '\t'); err = []; seen = set()
+    work = family(text); S = hashes(data(text), lang, scope); text_of = {k: t for k, _, t in table(data(text), lang)}; new = s.rows(file, '\t'); err = []; seen = set()
     for r in new:
         r += [''] * (3 - len(r)); r[0] = norm(r[0], S)
         if r[0] not in S: err.append(f'{r[0]}: no such section')
         elif r[0] in seen: err.append(f'{r[0]}: twice')
         elif r[1] not in ('ok', 'error'): err.append(f'{r[0]}: verdict {r[1]!r} (ok or error)')
         elif r[1] == 'error' and not r[2].strip(): err.append(f'{r[0]}: an error needs a note')
+        elif r[1] == 'ok' and not text_of.get(r[0], '').strip(): err.append(f'{r[0]}: there is no translation to read')
         seen.add(r[0])
     if err or not new: sys.exit(f'refused, nothing written: {"; ".join(err[:5]) or "no lines"}')
     write(work, [[text, lang, r[0], scope, r[1], by, datetime.date.today().isoformat(), r[2].strip(), S[r[0]]] for r in new]); print(f'{text} {lang}: {len(new)} sections recorded as read by {by} ({scope})')
 def take_over(file, by, date, evidence, at):
     if by not in READERS + ('ai',): sys.exit('refused: earlier proof is by main-ai, agent or ai; a person signs for himself')
     if not re.fullmatch(r'\d{4}-\d\d-\d\d', date) or not os.path.exists(os.path.join(s.ROOT, evidence)): sys.exit('refused: --date YYYY-MM-DD and --evidence FILE of the repository')
-    now, then, W, no = {}, {}, {}, []; rows_ = s.rows(file, '\t')
+    git = lambda *a: subprocess.run(['git', '-C', s.ROOT, *a], capture_output=True, text=True)
+    if git('cat-file', '-e', f'{at}^{{commit}}').returncode: sys.exit(f'refused: no commit {at}')
+    if git('cat-file', '-e', f'{at}:{evidence}').returncode: sys.exit(f'refused: {evidence} did not exist at {at}: name the commit whose text was read, with its evidence')
+    if (day := git('show', '-s', '--format=%cs', at).stdout.strip()) > date: sys.exit(f'refused: {at} is of {day}, later than the reading ({date}): the text read must not be younger than its reading')
+    now, then, W, no = {}, {}, {}, []; rows_ = s.rows(file, '\t'); seen = set()
+    if any(len(r) != 4 for r in rows_): sys.exit('refused: a line needs file, language, section, cut|sense')
     def H(cache, get, t, l, sc):
         if (t, l, sc) not in cache: d = get(t); cache[t, l, sc] = hashes(d, l, sc) if d and (d.get('tr') or {}).get(l) else {}
         return cache[t, l, sc]
@@ -120,6 +133,8 @@ def take_over(file, by, date, evidence, at):
     for t, l, k, sc in rows_:
         if sc not in SCOPES: sys.exit(f'refused: scope {sc!r}')
         a, b = H(now, data, t, l, sc), H(then, old, t, l, sc); k = norm(k, a)
+        if (t, l, k, sc) in seen: continue
+        seen.add((t, l, k, sc))
         if k not in a or a[k] != b.get(k): no.append(f'{t} {l} {k}'); continue
         if (x := lines(family(t), sc).get((t, l, k)) if (family(t), sc) not in W else W[family(t), sc].get((t, l, k))) and x[8] == a[k]: continue     # already proved for this state
         W.setdefault((family(t), sc), lines(family(t), sc)); W.setdefault(('new', family(t)), []).append([t, l, k, sc, 'ok', by, date, evidence, a[k]])

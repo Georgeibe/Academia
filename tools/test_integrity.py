@@ -99,17 +99,26 @@ REGI = ST.registry()
 for (prof, sid), want in DEMAND.items():
     w0 = next(w_ for w_, v in ST.works().items() if v['profile'] == prof); st_ = ST.stage(REGI, w0, sid); have = {p['name'] for p in st_.get('producers', [])} | {'+' + b for b in st_.get('builtin', [])}
     ok(f'registry: {prof} {sid} demands {want}', set(want.split()) <= have, sorted(have))
+PB = {'apology': 'en ka ru', 'euthyphro': 'en ka ru ru2', 'crito': 'en ka ru', 'phaedo': 'en ka ru ru2', 'alcibiades': 'en ka ru ru2', 'hippiasmajor': 'en ka ru ru2', 'laches': 'en ka ru ru2', 'charmides': 'en ka ru ru2', 'ion': 'en ka ru ru2', 'protagoras': 'en ka ru ru2', 'meno': 'en ka ru ru2', 'gorgias': 'en ka ru ru2', 'phaedrus': 'en ka ru ru2', 'psymposium': 'en ka ru ru2', 'theaetetus': 'en ka ru ru2', 'sophist': 'en ka ru ru2', 'statesman': 'en ka ru ru2', 'anabasis': 'en ka ru', 'cyropaedia': 'en ka ru', 'memorabilia': 'en ka ru', 'xapology': 'en ka ru', 'symposium': 'en ka ru', 'oeconomicus': 'en ka ru', 'parmenides': 'en ka ru ru2'}
+ok('registry: the works excused from the reading for the sense may only become fewer', all(w_ in PB and set(v) <= set(PB[w_].split()) for w_, v in REGI['sense_reading']['published_before'].items()), REGI['sense_reading']['published_before'])
 ok('registry: Plato is compared with --dialogue, prose with the full sensitivity', '--dialogue' in next(p['cmd'] for p in ST.stage(REGI, 'crito', 'A05')['producers'] if p['name'] == 'cuts') and '--dialogue' not in next(p['cmd'] for p in ST.stage(REGI, 'anabasis', 'A05')['producers'] if p['name'] == 'cuts'))
 import tr_align as TA_
-full, talk = len(TA_.cuts('apology', ['en'])[0]), len(TA_.cuts('apology', ['en'], TA_.DIALOGUE_GAIN, ends=False)[0]); q = subprocess.run([sys.executable, os.path.join(H, 'tr_align.py'), '--greek', '--dialogue', 'apology', 'en'], capture_output=True, text=True).stdout
+full, talk = len(TA_.cuts('crito', ['en'])[0]), len(TA_.cuts('crito', ['en'], TA_.DIALOGUE_GAIN, ends=False)[0]); q = subprocess.run([sys.executable, os.path.join(H, 'tr_align.py'), '--greek', '--dialogue', 'crito', 'en'], capture_output=True, text=True).stdout
 ok('tr_align --dialogue is the milder setting and is what the option gives', talk < full and f'reported {talk}\n' in q, (talk, full, q[-60:]))
 keep = ST.rows; ST.rows = lambda p, sep='|': [] if p.endswith('checks.tsv') else keep(p, sep); e_ = ST.chk_cuts_read('crito')[0]; ST.rows = keep; ok('cuts_read: without its lines in the ledger a managed text is refused, with them it passes', len(e_) == 2 and not ST.chk_cuts_read('crito')[0], e_)
+q = subprocess.run([sys.executable, os.path.join(H, 'tr_align.py'), '--sheet', 'crito', 'en', '43c'], capture_output=True, text=True).stdout; c43 = json.load(open(os.path.join(H, '..', 'data', 'crito.json'), encoding='utf8'))['tr']['en']['43c']; ok('tr_align --sheet: ◆ stands where the section begins', '◆ ' + ' '.join(c43.split()[:8]) in q, q[-300:])
+class X_: name, pre, out, d = 'demo', '', T, {'pages': [['1', [[1, 'τί ἐστιν;', [1, 2]]]]]}
+for n_, P_ in (('punct', ST.par_punct), ('print', ST.par_print), ('edition', ST.par_edition)):
+    open(os.path.join(T, n_ + '.tsv'), 'w', encoding='utf8').write('kind\tsection\tsite\tprint\ttoken\tleaf\nk\t1.1\ta\tb\t1\tn1\nk\t1.1\ta\tb\t1\tn1\n'); i_ = P_(X_, '2 site tokens')[0]; ok(f'{n_}: every row of the report becomes an item of its own', len(i_) == 2 and i_[0][0] != i_[1][0], i_)
+ok('publish.sh: any exit code of check.sh but 0 stops the publication', any(l.strip().startswith('tools/check.sh || {') and 'exit 1' in l for l in open(os.path.join(H, 'publish.sh'), encoding='utf8')))
 # sections of a translation added by an AI: the table, the data and the fingerprint
 WANT = {}
 for l in open(os.path.join(H, 'tr_added.tsv'), encoding='utf8'):
     if l.strip() and l[0] != '#': r_ = l.split('|'); WANT.setdefault(r_[0], {}).setdefault(r_[1], []).append(r_[2])
 import glob
 HAVE = {os.path.basename(f)[:-5]: d_['TA'] for f in glob.glob(os.path.join(H, '..', 'data', '*.json')) for d_ in [json.load(open(f, encoding='utf8'))] if isinstance(d_, dict) and d_.get('TA')}
+for t_, v in WANT.items():
+    d_ = json.load(open(os.path.join(H, '..', 'data', t_ + '.json'), encoding='utf8')); ok(f'sections added by an AI: {t_} has them, written as the page writes its keys', all(k in d_['tr'].get(l, {}) for l, ks in v.items() for k in ks))
 ok('sections added by an AI: marked in the data as in tr_added.tsv', WANT == HAVE, (WANT, HAVE))
 x_ = two('Soc. What is law?', 'Law.'); f0 = ST.fingerprints('demo', [('', x_)], {'gov': {}, 'par': {}})['tr']; x_['TA'] = {'en': ['17b']}; f1 = ST.fingerprints('demo', [('', x_)], {'gov': {}, 'par': {}})['tr']; ok('the mark belongs to the fingerprint of its section only', f0['en:17b'] != f1['en:17b'] and f0['en:17a'] == f1['en:17a'])
 open(os.path.join(T, 'r3.tsv'), 'w').write('data\tpassed\t\nbrowser\tnot run\tno browser\n'); q = subprocess.run([sys.executable, os.path.join(H, 'check_summary.py'), os.path.join(T, 'r3.tsv'), '3'], capture_output=True, text=True); ok('summary: a check that did not run is no pass', q.stdout.startswith('## INCOMPLETE') and '1 passed' in q.stdout and '1 not run' in q.stdout, q.stdout[:200])
