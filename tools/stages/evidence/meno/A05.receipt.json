@@ -1,16 +1,16 @@
 {
- "commit": "41d9c8e3",
+ "commit": "85348d85",
  "data": {
   "meno.json": "0a444be76848"
  },
- "date": "2026-12-22",
- "items_sha": "d8e2191dd95d",
+ "date": "2026-12-23",
+ "items_sha": "b0435d358565",
  "mode": "delta",
  "producers": [
   {
    "checked": 604,
    "cmd": [
-    "python3 tools/speaker_check.py meno /tmp/anagnosis_stages/ac6a4532b802/meno/A02/meno/burnet_speakers.json"
+    "python3 tools/speaker_check.py meno /tmp/anagnosis_out/ac6a4532b802/meno/A02/meno/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -20,8 +20,8 @@
    "parts": {
     "meno": {
      "checked": 604,
-     "cmd": "python3 tools/speaker_check.py meno /tmp/anagnosis_stages/ac6a4532b802/meno/A02/meno/burnet_speakers.json",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/speaker_check.py meno /tmp/anagnosis_out/ac6a4532b802/meno/A02/meno/burnet_speakers.json",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 604,
      "key": null,
@@ -32,11 +32,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "meno": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/meno/A05/meno/speakers.log",
+     "path": "/tmp/anagnosis_out/ac6a4532b802/meno/A05/meno/speakers.log",
      "sha": "1e0db9705e97"
     }
    },
-   "run_id": "2270e58b400d",
+   "run_id": "5dcf0966de65",
    "sources": {
     "perseus_grc": {
      "sha": "709778fae0c3"
@@ -46,7 +46,7 @@
   {
    "checked": 604,
    "cmd": [
-    "python3 tools/speaker_align.py meno /tmp/anagnosis_stages/ac6a4532b802/meno/A02/meno/burnet_speakers.json"
+    "python3 tools/speaker_align.py meno /tmp/anagnosis_out/ac6a4532b802/meno/A02/meno/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -56,8 +56,8 @@
    "parts": {
     "meno": {
      "checked": 604,
-     "cmd": "python3 tools/speaker_align.py meno /tmp/anagnosis_stages/ac6a4532b802/meno/A02/meno/burnet_speakers.json",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/speaker_align.py meno /tmp/anagnosis_out/ac6a4532b802/meno/A02/meno/burnet_speakers.json",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 604,
      "key": null,
@@ -68,11 +68,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "meno": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/meno/A05/meno/speech_cuts.log",
+     "path": "/tmp/anagnosis_out/ac6a4532b802/meno/A05/meno/speech_cuts.log",
      "sha": "99dec937283c"
     }
    },
-   "run_id": "2270e58b400d",
+   "run_id": "5dcf0966de65",
    "sources": {
     "perseus_grc": {
      "sha": "709778fae0c3"
@@ -93,26 +93,26 @@
     "meno": {
      "checked": 604,
      "cmd": "python3 tools/tr_align.py --greek --dialogue meno",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 604,
-     "key": "b576a52fd136",
-     "log_sha": "c5fb73f4bd13"
+     "key": "ac83878cde6b",
+     "log_sha": "4f8145373e7b"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "meno": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/meno/A05/meno/cuts.log",
-     "sha": "c5fb73f4bd13"
+     "path": "/tmp/anagnosis_out/ac6a4532b802/meno/A05/meno/cuts.log",
+     "sha": "4f8145373e7b"
     }
    },
-   "run_id": "2270e58b400d",
+   "run_id": "5dcf0966de65",
    "sources": {}
   }
  ],
- "run_id": "2270e58b400d",
+ "run_id": "5dcf0966de65",
  "snapshot": {
   "sections": {
    "-": "40dec62bea05"

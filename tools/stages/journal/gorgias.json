@@ -481,7 +481,7 @@
     "burnet": 26280,
     "mtp": 404
    },
-   "commit": "41d9c8e3",
+   "commit": "85348d85",
    "counts": {
     "accepted": 0,
     "fixed": 16,
@@ -491,7 +491,7 @@
    "data": {
     "gorgias.json": "6d416a0173f6"
    },
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "decisions_sha": "dc78c469519f",
    "evidence": "tools/stages/evidence/gorgias/A02.decisions.tsv",
    "items_sha": "2e299153c2d8",
@@ -500,7 +500,7 @@
     {
      "checked": 404,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/gorgias/A02/gorgias/mtp gorgias"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/gorgias/A02/gorgias/mtp gorgias"
      ],
      "error": "",
      "exit": 0,
@@ -510,8 +510,8 @@
      "parts": {
       "gorgias": {
        "checked": 404,
-       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/gorgias/A02/gorgias/mtp gorgias",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/gorgias/A02/gorgias/mtp gorgias",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 404,
        "key": "fec48d1cba1e",
@@ -522,11 +522,11 @@
      "program_sha": "c465c1c543ec",
      "reports": {
       "gorgias": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/gorgias/A02/gorgias/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/gorgias/A02/gorgias/mtp/diffs.tsv",
        "sha": "a6954be98919"
       }
      },
-     "run_id": "ee5de3c79a15",
+     "run_id": "7a90c07a35a2",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -536,7 +536,7 @@
     {
      "checked": 26280,
      "cmd": [
-      "python3 tools/burnet_compare.py gorgias /tmp/gt/canonical-greekLit/data/tlg0059/tlg023/tlg0059.tlg023.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/gorgias/A02/gorgias/burnet"
+      "python3 tools/burnet_compare.py gorgias /tmp/gt/canonical-greekLit/data/tlg0059/tlg023/tlg0059.tlg023.perseus-grc2.xml /tmp/anagnosis_out/ac6a4532b802/gorgias/A02/gorgias/burnet"
      ],
      "error": "",
      "exit": 0,
@@ -546,8 +546,8 @@
      "parts": {
       "gorgias": {
        "checked": 26280,
-       "cmd": "python3 tools/burnet_compare.py gorgias /tmp/gt/canonical-greekLit/data/tlg0059/tlg023/tlg0059.tlg023.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/gorgias/A02/gorgias/burnet",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/burnet_compare.py gorgias /tmp/gt/canonical-greekLit/data/tlg0059/tlg023/tlg0059.tlg023.perseus-grc2.xml /tmp/anagnosis_out/ac6a4532b802/gorgias/A02/gorgias/burnet",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 26280,
        "key": null,
@@ -558,11 +558,11 @@
      "program_sha": "766f0df9873f",
      "reports": {
       "gorgias": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/gorgias/A02/gorgias/burnet.tsv",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/gorgias/A02/gorgias/burnet.tsv",
        "sha": "35f9d256194a"
       }
      },
-     "run_id": "ee5de3c79a15",
+     "run_id": "7a90c07a35a2",
      "sources": {
       "perseus_grc": {
        "sha": "3077dca55b53"
@@ -570,8 +570,8 @@
      }
     }
    ],
-   "receipt_sha": "31809027c40a",
-   "reports_confirmed": "2026-12-22T21:51:08",
+   "receipt_sha": "d74882f9ec8e",
+   "reports_confirmed": "2026-12-23T00:33:10",
    "rules": {
     "tools/text_corrections.tsv": "5173de25aa0a"
    },
@@ -1903,7 +1903,7 @@
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "2b033c36c57d",
+    "tools/tr_moves.py": "8aa707b03a04",
     "tools/tr_read.py": "32f5f797184e"
    },
    "checked": {
@@ -1911,26 +1911,26 @@
     "speakers": 1616,
     "speech_cuts": 1616
    },
-   "commit": "41d9c8e3",
+   "commit": "85348d85",
    "counts": {
-    "accepted": 34,
+    "accepted": 23,
     "fixed": 192,
-    "found": 226,
+    "found": 215,
     "unresolved": 0
    },
    "data": {
     "gorgias.json": "6d416a0173f6"
    },
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "decisions_sha": "88c6cde665b1",
    "evidence": "tools/stages/evidence/gorgias/A05.decisions.tsv",
-   "items_sha": "adf64cc2c9bd",
+   "items_sha": "03adea6a611f",
    "mode": "delta",
    "producers": [
     {
      "checked": 1616,
      "cmd": [
-      "python3 tools/speaker_check.py gorgias /tmp/anagnosis_stages/ac6a4532b802/gorgias/A02/gorgias/burnet_speakers.json"
+      "python3 tools/speaker_check.py gorgias /tmp/anagnosis_out/ac6a4532b802/gorgias/A02/gorgias/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1940,8 +1940,8 @@
      "parts": {
       "gorgias": {
        "checked": 1616,
-       "cmd": "python3 tools/speaker_check.py gorgias /tmp/anagnosis_stages/ac6a4532b802/gorgias/A02/gorgias/burnet_speakers.json",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/speaker_check.py gorgias /tmp/anagnosis_out/ac6a4532b802/gorgias/A02/gorgias/burnet_speakers.json",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 1616,
        "key": null,
@@ -1952,11 +1952,11 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "gorgias": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/gorgias/A05/gorgias/speakers.log",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/gorgias/A05/gorgias/speakers.log",
        "sha": "a53075480a9b"
       }
      },
-     "run_id": "3def1b27480f",
+     "run_id": "8c702b61121d",
      "sources": {
       "perseus_grc": {
        "sha": "3077dca55b53"
@@ -1966,7 +1966,7 @@
     {
      "checked": 1616,
      "cmd": [
-      "python3 tools/speaker_align.py gorgias /tmp/anagnosis_stages/ac6a4532b802/gorgias/A02/gorgias/burnet_speakers.json"
+      "python3 tools/speaker_align.py gorgias /tmp/anagnosis_out/ac6a4532b802/gorgias/A02/gorgias/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1976,8 +1976,8 @@
      "parts": {
       "gorgias": {
        "checked": 1616,
-       "cmd": "python3 tools/speaker_align.py gorgias /tmp/anagnosis_stages/ac6a4532b802/gorgias/A02/gorgias/burnet_speakers.json",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/speaker_align.py gorgias /tmp/anagnosis_out/ac6a4532b802/gorgias/A02/gorgias/burnet_speakers.json",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 1616,
        "key": null,
@@ -1988,11 +1988,11 @@
      "program_sha": "e028ff36272a",
      "reports": {
       "gorgias": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/gorgias/A05/gorgias/speech_cuts.log",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/gorgias/A05/gorgias/speech_cuts.log",
        "sha": "0901146dd8ad"
       }
      },
-     "run_id": "3def1b27480f",
+     "run_id": "8c702b61121d",
      "sources": {
       "perseus_grc": {
        "sha": "3077dca55b53"
@@ -2007,33 +2007,33 @@
      "error": "",
      "exit": 0,
      "expected": 1616,
-     "found": 293,
+     "found": 290,
      "name": "cuts",
      "parts": {
       "gorgias": {
        "checked": 1616,
        "cmd": "python3 tools/tr_align.py --greek --dialogue gorgias",
-       "date": "2026-12-22",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 1616,
-       "key": "b19e1a50b8cb",
-       "log_sha": "64ed2c875706"
+       "key": "e107a7f6130a",
+       "log_sha": "c0d20978abc0"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "gorgias": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/gorgias/A05/gorgias/cuts.log",
-       "sha": "64ed2c875706"
+       "path": "/tmp/anagnosis_out/ac6a4532b802/gorgias/A05/gorgias/cuts.log",
+       "sha": "c0d20978abc0"
       }
      },
-     "run_id": "3def1b27480f",
+     "run_id": "8c702b61121d",
      "sources": {}
     }
    ],
-   "receipt_sha": "0cff69d2ea03",
-   "reports_confirmed": "2026-12-22T21:47:19",
+   "receipt_sha": "fb751ab4def6",
+   "reports_confirmed": "2026-12-23T00:33:12",
    "rules": {
     "tools/tr_section_moves.tsv": "2307e67708fb",
     "tools/tr_typos.tsv": "1172ac5816e1"

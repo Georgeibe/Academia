@@ -20,3 +20,19 @@ one line: "first read the skill and follow it". Control sheets = the site's own 
 
 Decision: the skill is kept. It is a file of its own, not a chapter of `references/translations.md`, because the reading agents load it alone, without the publication procedure.
 Limits: planted errors are not the errors that occur; one model; three runs. The reading by agents finds about nine subtle errors of ten, not all: hence the second reader and the sample.
+
+## Trial 4 (23 December 2026): the two planted errors the sample of 22 December missed
+
+An. 5.4.20 (Georgian: a negation contained in a participle, ἀμελήσαντες, spoilt) and An. 2.2.3 (Russian: ἤδη left out, its sense seemingly carried by "at sunset"). Question: accident, or a class the skill does not
+see? New sheet of 48 sections with 20 planted errors of just these two classes (`key4.tsv`: section, right text, planted text, Greek). Two runs with the skill as it is, two with a wording made sharper for them.
+
+| | run 1 | run 2 |
+|---|---|---|
+| skill as it is | 19 of 20 | 19 of 20 |
+| sharper wording | 19 of 20 | 19 of 20 |
+
+The twentieth (An. 5.7.14 ka) is no error: a negative pronoun still carries the negation. No false alarm; about 110,000 tokens a run in all four. So: accidental misses, no systematic fault; the sharper wording gains nothing
+and was not taken over. `key1`–`key4.tsv` are the regression sheets: plant them again (right text → planted text) before any change of the skill's wording and compare with the figures above.
+
+Known limits: about one subtle error of ten is missed in a single reading, which one is chance; a planted error must be checked against the Greek first (6 of the 8 "misses" of 22 December had no counterpart there);
+planted errors are not the errors that occur; one model.

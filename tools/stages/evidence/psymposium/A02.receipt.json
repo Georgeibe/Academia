@@ -1,16 +1,16 @@
 {
- "commit": "41d9c8e3",
+ "commit": "85348d85",
  "data": {
   "psymposium.json": "ec6ddfd9dde3"
  },
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "items_sha": "f6345f3f82bc",
  "mode": "delta",
  "producers": [
   {
    "checked": 257,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/psymposium/A02/psymposium/mtp psymposium"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/psymposium/A02/psymposium/mtp psymposium"
    ],
    "error": "",
    "exit": 0,
@@ -20,8 +20,8 @@
    "parts": {
     "psymposium": {
      "checked": 257,
-     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/psymposium/A02/psymposium/mtp psymposium",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/psymposium/A02/psymposium/mtp psymposium",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 257,
      "key": "37997d1564cb",
@@ -32,11 +32,11 @@
    "program_sha": "c465c1c543ec",
    "reports": {
     "psymposium": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/psymposium/A02/psymposium/mtp/diffs.tsv",
+     "path": "/tmp/anagnosis_out/ac6a4532b802/psymposium/A02/psymposium/mtp/diffs.tsv",
      "sha": "8c17d92d6252"
     }
    },
-   "run_id": "fb03fbb0310d",
+   "run_id": "2148e7b9cc4f",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -46,7 +46,7 @@
   {
    "checked": 17351,
    "cmd": [
-    "python3 tools/burnet_compare.py psymposium /tmp/gt/canonical-greekLit/data/tlg0059/tlg011/tlg0059.tlg011.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/psymposium/A02/psymposium/burnet"
+    "python3 tools/burnet_compare.py psymposium /tmp/gt/canonical-greekLit/data/tlg0059/tlg011/tlg0059.tlg011.perseus-grc2.xml /tmp/anagnosis_out/ac6a4532b802/psymposium/A02/psymposium/burnet"
    ],
    "error": "",
    "exit": 0,
@@ -56,8 +56,8 @@
    "parts": {
     "psymposium": {
      "checked": 17351,
-     "cmd": "python3 tools/burnet_compare.py psymposium /tmp/gt/canonical-greekLit/data/tlg0059/tlg011/tlg0059.tlg011.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/psymposium/A02/psymposium/burnet",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/burnet_compare.py psymposium /tmp/gt/canonical-greekLit/data/tlg0059/tlg011/tlg0059.tlg011.perseus-grc2.xml /tmp/anagnosis_out/ac6a4532b802/psymposium/A02/psymposium/burnet",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 17351,
      "key": null,
@@ -68,11 +68,11 @@
    "program_sha": "766f0df9873f",
    "reports": {
     "psymposium": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/psymposium/A02/psymposium/burnet.tsv",
+     "path": "/tmp/anagnosis_out/ac6a4532b802/psymposium/A02/psymposium/burnet.tsv",
      "sha": "2d0444d5025b"
     }
    },
-   "run_id": "fb03fbb0310d",
+   "run_id": "2148e7b9cc4f",
    "sources": {
     "perseus_grc": {
      "sha": "02c018b6833b"
@@ -80,7 +80,7 @@
    }
   }
  ],
- "run_id": "fb03fbb0310d",
+ "run_id": "2148e7b9cc4f",
  "snapshot": {
   "greek": {
    "172.1": "10407bb63b06",

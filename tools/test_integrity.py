@@ -56,6 +56,21 @@ wr('data/demo.json', two('Soc. What is law? Hipp. A rule.', 'Socrates. Law?')); 
 y_ = two('Soc. What is law? Hipp. A rule.', 'Socrates. Law?'); y_['TA'] = {'en': ['17b']}; wr('data/demo.json', y_); wr('tools/tr_added.tsv', '# none\n'); ok('a section marked as added by an AI without a line → refused', run() == 1); wr('tools/tr_added.tsv', 'demo|en|17b|x\n'); ok('… with its line → accepted', run() == 0)
 wr('data/demo.json', two('Socrates. What is law? Hipp. A rule.', 'Socrates. Law?')); ok('… the line covers its own section only', run() == 1)
 x = two('Soc. What is law? Hipp. A rule.', 'Soc. Law?'); x['tr'] = {}; wr('data/demo.json', x); ok('a translation removed → refused', run() == 1)
+# --- the Russian Crito is what the transcription of the print of 1903 gives, on the site too
+import extract_solovyov1903 as X3
+x3 = X3.sections(); rd = lambda f: json.load(open(os.path.join(H, '..', f), encoding='utf8'))
+ok('Crito ru: transcription = tools/rus_crito.json = data/crito.json', x3 == rd('tools/rus_crito.json') == rd('data/crito.json')['tr']['ru'] and len(x3) == 59)
+ok('spelling rules: endings, ѣ і ѳ, together and apart', X3.modern('всякаго хорошія дѣла, еслибы онѣ, въ Ѳивы; разсчетъ, чужаго') == 'всякого хорошие дела, если бы они, в Фивы; расчет, чужого', X3.modern('всякаго хорошія дѣла, еслибы онѣ, въ Ѳивы; разсчетъ, чужаго'))
+ok('… words and odd commas of the print stay', X3.modern('что ты наше, порожденіе, бывши обязанъ') == 'что ты наше, порождение, бывши обязан'); ok('… чтò keeps its stress mark', X3.modern('чтò сдѣлаешь ты') == 'что\u0301 сделаешь ты')
+# --- a translation replaced as a whole (Crito, December 23, 2026: the text was not the one of the named translator)
+import hashlib
+wr('tools/tr_typos.tsv', ''); wr('tools/tr_added.tsv', '# none\n'); wr('tools/tr_section_moves.tsv', MV); N_ = two('Socr. The law, what is it?', 'Socr. A law is what?'); src = N_['tr']['en']; wr('tools/new.json', src); wr('data/demo.json', N_)
+hs = hashlib.sha256(' '.join(src.values()).encode('utf8')).hexdigest(); RP = lambda h, n=1, l='en': f'demo\t{l}\t{h}\ttools/new.json\t2026-12-23\twhy\t{n}\n'
+ok('another translation without a declaration → refused', run() == 1); wr('tools/tr_replaced.tsv', RP(hs)); ok('… declared with its hash and source → accepted; the old moves are history', run() == 0)
+wr('tools/tr_replaced.tsv', RP(hs, 0)); ok('… old moves not counted as history → refused', run() == 1); wr('tools/tr_replaced.tsv', RP(hs, 1, 'ru')); ok('… declared for another language → refused', run() == 1); wr('tools/tr_replaced.tsv', RP(hs))
+wr('data/demo.json', two('Socr. The law, what is it?', 'Socr. A law is that?')); ok('… one word other than declared → refused', run() == 1)
+wr('data/demo.json', two('Socr. The law, what is it? Socr.', 'A law is what?')); ok('… the same words, cut otherwise than in the source file → refused', run() == 1)
+wr('tools/tr_replaced.tsv', ''); wr('tools/tr_section_moves.tsv', '')
 # --- words of a section put in their right place (Rouse 81.11): the same words, the text unchanged
 import key_check as K
 order = lambda o, **k: text(W=[text()['W'][i] for i in o], **k); al = lambda x, y: K.align(x, y)

@@ -339,7 +339,7 @@
     "burnet": 16033,
     "mtp": 262
    },
-   "commit": "41d9c8e3",
+   "commit": "85348d85",
    "counts": {
     "accepted": 0,
     "fixed": 30,
@@ -349,7 +349,7 @@
    "data": {
     "sophist.json": "0ca7cf2973f4"
    },
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "decisions_sha": "30c8cc203cc7",
    "evidence": "tools/stages/evidence/sophist/A02.decisions.tsv",
    "items_sha": "9525da73e675",
@@ -358,7 +358,7 @@
     {
      "checked": 262,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/sophist/A02/sophist/mtp sophist"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/sophist/A02/sophist/mtp sophist"
      ],
      "error": "",
      "exit": 0,
@@ -368,8 +368,8 @@
      "parts": {
       "sophist": {
        "checked": 262,
-       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/sophist/A02/sophist/mtp sophist",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/sophist/A02/sophist/mtp sophist",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 262,
        "key": "315ef992508f",
@@ -380,11 +380,11 @@
      "program_sha": "c465c1c543ec",
      "reports": {
       "sophist": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/sophist/A02/sophist/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/sophist/A02/sophist/mtp/diffs.tsv",
        "sha": "d7ab20310aac"
       }
      },
-     "run_id": "116e8f6720b8",
+     "run_id": "65891a064058",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -394,7 +394,7 @@
     {
      "checked": 16033,
      "cmd": [
-      "python3 tools/burnet_compare.py sophist /tmp/gt/canonical-greekLit/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/sophist/A02/sophist/burnet"
+      "python3 tools/burnet_compare.py sophist /tmp/gt/canonical-greekLit/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml /tmp/anagnosis_out/ac6a4532b802/sophist/A02/sophist/burnet"
      ],
      "error": "",
      "exit": 0,
@@ -404,8 +404,8 @@
      "parts": {
       "sophist": {
        "checked": 16033,
-       "cmd": "python3 tools/burnet_compare.py sophist /tmp/gt/canonical-greekLit/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/sophist/A02/sophist/burnet",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/burnet_compare.py sophist /tmp/gt/canonical-greekLit/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml /tmp/anagnosis_out/ac6a4532b802/sophist/A02/sophist/burnet",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 16033,
        "key": null,
@@ -416,11 +416,11 @@
      "program_sha": "766f0df9873f",
      "reports": {
       "sophist": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/sophist/A02/sophist/burnet.tsv",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/sophist/A02/sophist/burnet.tsv",
        "sha": "810d31c5637c"
       }
      },
-     "run_id": "116e8f6720b8",
+     "run_id": "65891a064058",
      "sources": {
       "perseus_grc": {
        "sha": "83a44ba4eb09"
@@ -428,8 +428,8 @@
      }
     }
    ],
-   "receipt_sha": "66665809019f",
-   "reports_confirmed": "2026-12-22T21:51:10",
+   "receipt_sha": "56a6fd0c3893",
+   "reports_confirmed": "2026-12-23T00:34:48",
    "rules": {
     "tools/text_corrections.tsv": "2e61b04dd232"
    },
@@ -1335,7 +1335,7 @@
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "2b033c36c57d",
+    "tools/tr_moves.py": "8aa707b03a04",
     "tools/tr_read.py": "32f5f797184e"
    },
    "checked": {
@@ -1343,26 +1343,26 @@
     "speakers": 1048,
     "speech_cuts": 1048
    },
-   "commit": "41d9c8e3",
+   "commit": "85348d85",
    "counts": {
-    "accepted": 17,
+    "accepted": 15,
     "fixed": 417,
-    "found": 434,
+    "found": 432,
     "unresolved": 0
    },
    "data": {
     "sophist.json": "0ca7cf2973f4"
    },
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "decisions_sha": "447ab9ecdf7f",
    "evidence": "tools/stages/evidence/sophist/A05.decisions.tsv",
-   "items_sha": "df35976ba96e",
+   "items_sha": "99657e5a2b67",
    "mode": "delta",
    "producers": [
     {
      "checked": 1048,
      "cmd": [
-      "python3 tools/speaker_check.py sophist /tmp/anagnosis_stages/ac6a4532b802/sophist/A02/sophist/burnet_speakers.json"
+      "python3 tools/speaker_check.py sophist /tmp/anagnosis_out/ac6a4532b802/sophist/A02/sophist/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1372,8 +1372,8 @@
      "parts": {
       "sophist": {
        "checked": 1048,
-       "cmd": "python3 tools/speaker_check.py sophist /tmp/anagnosis_stages/ac6a4532b802/sophist/A02/sophist/burnet_speakers.json",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/speaker_check.py sophist /tmp/anagnosis_out/ac6a4532b802/sophist/A02/sophist/burnet_speakers.json",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 1048,
        "key": null,
@@ -1384,11 +1384,11 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "sophist": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/sophist/A05/sophist/speakers.log",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/sophist/A05/sophist/speakers.log",
        "sha": "3e7b286c04aa"
       }
      },
-     "run_id": "4d7124f1c4b5",
+     "run_id": "e36dbb37044e",
      "sources": {
       "perseus_grc": {
        "sha": "83a44ba4eb09"
@@ -1398,7 +1398,7 @@
     {
      "checked": 1048,
      "cmd": [
-      "python3 tools/speaker_align.py sophist /tmp/anagnosis_stages/ac6a4532b802/sophist/A02/sophist/burnet_speakers.json"
+      "python3 tools/speaker_align.py sophist /tmp/anagnosis_out/ac6a4532b802/sophist/A02/sophist/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1408,8 +1408,8 @@
      "parts": {
       "sophist": {
        "checked": 1048,
-       "cmd": "python3 tools/speaker_align.py sophist /tmp/anagnosis_stages/ac6a4532b802/sophist/A02/sophist/burnet_speakers.json",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/speaker_align.py sophist /tmp/anagnosis_out/ac6a4532b802/sophist/A02/sophist/burnet_speakers.json",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 1048,
        "key": null,
@@ -1420,11 +1420,11 @@
      "program_sha": "e028ff36272a",
      "reports": {
       "sophist": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/sophist/A05/sophist/speech_cuts.log",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/sophist/A05/sophist/speech_cuts.log",
        "sha": "21941b63f1b0"
       }
      },
-     "run_id": "4d7124f1c4b5",
+     "run_id": "e36dbb37044e",
      "sources": {
       "perseus_grc": {
        "sha": "83a44ba4eb09"
@@ -1445,27 +1445,27 @@
       "sophist": {
        "checked": 1048,
        "cmd": "python3 tools/tr_align.py --greek --dialogue sophist",
-       "date": "2026-12-22",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 1048,
-       "key": "10455fffaac5",
-       "log_sha": "24c4a45f5687"
+       "key": "fd9fc636e570",
+       "log_sha": "99fe88a3a9a2"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "sophist": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/sophist/A05/sophist/cuts.log",
-       "sha": "24c4a45f5687"
+       "path": "/tmp/anagnosis_out/ac6a4532b802/sophist/A05/sophist/cuts.log",
+       "sha": "99fe88a3a9a2"
       }
      },
-     "run_id": "4d7124f1c4b5",
+     "run_id": "e36dbb37044e",
      "sources": {}
     }
    ],
-   "receipt_sha": "33b44b9d7386",
-   "reports_confirmed": "2026-12-22T21:48:51",
+   "receipt_sha": "d9b8a9b3da11",
+   "reports_confirmed": "2026-12-23T00:34:49",
    "rules": {
     "tools/tr_section_moves.tsv": "a5ae4ea331fb",
     "tools/tr_typos.tsv": "b7cc82b2ee9b"

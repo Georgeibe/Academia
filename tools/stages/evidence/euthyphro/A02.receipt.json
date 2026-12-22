@@ -1,16 +1,16 @@
 {
- "commit": "41d9c8e3",
+ "commit": "85348d85",
  "data": {
   "euthyphro.json": "c812559189c1"
  },
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "items_sha": "1d752c7940c2",
  "mode": "delta",
  "producers": [
   {
    "checked": 70,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/mtp euthyphro"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/mtp euthyphro"
    ],
    "error": "",
    "exit": 0,
@@ -20,8 +20,8 @@
    "parts": {
     "euthyphro": {
      "checked": 70,
-     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/mtp euthyphro",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/mtp euthyphro",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 70,
      "key": "ea8d2b59a5c0",
@@ -32,11 +32,11 @@
    "program_sha": "c465c1c543ec",
    "reports": {
     "euthyphro": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/mtp/diffs.tsv",
+     "path": "/tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/mtp/diffs.tsv",
      "sha": "5d6d1b1297d9"
     }
    },
-   "run_id": "5106a56c78c8",
+   "run_id": "74c6530045da",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -46,7 +46,7 @@
   {
    "checked": 5170,
    "cmd": [
-    "python3 tools/burnet_compare.py euthyphro /tmp/gt/canonical-greekLit/data/tlg0059/tlg001/tlg0059.tlg001.perseus-grc1.xml /tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/burnet"
+    "python3 tools/burnet_compare.py euthyphro /tmp/gt/canonical-greekLit/data/tlg0059/tlg001/tlg0059.tlg001.perseus-grc1.xml /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet"
    ],
    "error": "",
    "exit": 0,
@@ -56,8 +56,8 @@
    "parts": {
     "euthyphro": {
      "checked": 5170,
-     "cmd": "python3 tools/burnet_compare.py euthyphro /tmp/gt/canonical-greekLit/data/tlg0059/tlg001/tlg0059.tlg001.perseus-grc1.xml /tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/burnet",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/burnet_compare.py euthyphro /tmp/gt/canonical-greekLit/data/tlg0059/tlg001/tlg0059.tlg001.perseus-grc1.xml /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 5170,
      "key": null,
@@ -68,11 +68,11 @@
    "program_sha": "766f0df9873f",
    "reports": {
     "euthyphro": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/burnet.tsv",
+     "path": "/tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet.tsv",
      "sha": "e38e90d35a2b"
     }
    },
-   "run_id": "5106a56c78c8",
+   "run_id": "74c6530045da",
    "sources": {
     "perseus_grc": {
      "sha": "45ea0a0f2951"
@@ -80,7 +80,7 @@
    }
   }
  ],
- "run_id": "5106a56c78c8",
+ "run_id": "74c6530045da",
  "snapshot": {
   "greek": {
    "10.1": "2e8fcf2790a7",

@@ -7,6 +7,9 @@ For every translation of a text that is in both states:
    (text, language, section, old, new …): the old translation with exactly these replacements must give the new one;
 2. every cut that moved has its line in tools/tr_section_moves.tsv: text, language, `142b now starts «…» (…)` with the
    words the section starts with now.
+A translation replaced as a whole by another text (the source itself was wrong) is declared in tools/tr_replaced.tsv: text, language, sha256 of the whole
+new text, the file it comes from, date, reason, number of the lines of tr_section_moves.tsv that belonged to the old text. It is accepted only if the
+data have exactly that text and exactly the sections of that file; the cuts of the new text are read anew in stage A05.
 Exit 1 if anything else changed. Used by tools/semdiff.py --strict (publish.sh)."""
 import hashlib, json, os, re, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,11 +25,16 @@ def starts(ks, T):
     for k in ks:
         o[k] = n; n += len(re.sub(r'\s', '', T.get(k, '')))
     return o
+def replaced(t, lang, new, rows=None):
+    """the line of tr_replaced.tsv whose text is exactly the one in the data (whole text by its hash, sections by its source file)"""
+    T = new['tr'].get(lang) or {}; f = lambda r: json.load(open(os.path.join(R, r[3]), encoding='utf8'))
+    return next((r for r in (read('tools/tr_replaced.tsv') if rows is None else rows) if len(r) > 6 and r[:2] == [t, lang] and hashlib.sha256(text(order(new, T), T).encode('utf8')).hexdigest() == r[2] and f(r) == T), None)
 def compare(t, lang, old, new):
     """(problems, moved sections, sha256 of the old whole text with the logged changes of words, sha256 of the new one, number of those changes)"""
     A, B = old['tr'].get(lang) or {}, new['tr'].get(lang) or {}; bad = []
     added = {f'{p[0]}.{s[0]}' for p in new['pages'] for s in p[1]} - {f'{p[0]}.{s[0]}' for p in old['pages'] for s in p[1]}; B = {k: x for k, x in B.items() if k not in added or k in A}      # sections put into the Greek itself bring their translation (key_check.py has their line)
     if set(A) != set(B): bad.append(f'sections added or removed: {sorted(set(A) ^ set(B))[:6]}')
+    if replaced(t, lang, new): return bad, [], *(hashlib.sha256(text(order(d, T), T).encode('utf8')).hexdigest() for d, T in ((old, A), (new, B))), 0
     ka, kb = order(old, A), order(new, B); a, b = dict(A), dict(B); fixes = 0
     for r in read('tools/tr_typos.tsv'):       # deliberate changes of the words, each at its own place
         if len(r) < 5 or r[0] != t or r[1] != lang or r[2] not in b: continue

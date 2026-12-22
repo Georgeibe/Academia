@@ -12,7 +12,7 @@
     "burnet": 5170,
     "mtp": 70
    },
-   "commit": "41d9c8e3",
+   "commit": "85348d85",
    "counts": {
     "accepted": 0,
     "fixed": 0,
@@ -22,7 +22,7 @@
    "data": {
     "euthyphro.json": "c812559189c1"
    },
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "decisions_sha": null,
    "evidence": "tools/stages/evidence/euthyphro/A02.decisions.tsv",
    "items_sha": "1d752c7940c2",
@@ -31,7 +31,7 @@
     {
      "checked": 70,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/mtp euthyphro"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/mtp euthyphro"
      ],
      "error": "",
      "exit": 0,
@@ -41,8 +41,8 @@
      "parts": {
       "euthyphro": {
        "checked": 70,
-       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/mtp euthyphro",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/mtp euthyphro",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 70,
        "key": "ea8d2b59a5c0",
@@ -53,11 +53,11 @@
      "program_sha": "c465c1c543ec",
      "reports": {
       "euthyphro": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/mtp/diffs.tsv",
        "sha": "5d6d1b1297d9"
       }
      },
-     "run_id": "5106a56c78c8",
+     "run_id": "74c6530045da",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -67,7 +67,7 @@
     {
      "checked": 5170,
      "cmd": [
-      "python3 tools/burnet_compare.py euthyphro /tmp/gt/canonical-greekLit/data/tlg0059/tlg001/tlg0059.tlg001.perseus-grc1.xml /tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/burnet"
+      "python3 tools/burnet_compare.py euthyphro /tmp/gt/canonical-greekLit/data/tlg0059/tlg001/tlg0059.tlg001.perseus-grc1.xml /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet"
      ],
      "error": "",
      "exit": 0,
@@ -77,8 +77,8 @@
      "parts": {
       "euthyphro": {
        "checked": 5170,
-       "cmd": "python3 tools/burnet_compare.py euthyphro /tmp/gt/canonical-greekLit/data/tlg0059/tlg001/tlg0059.tlg001.perseus-grc1.xml /tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/burnet",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/burnet_compare.py euthyphro /tmp/gt/canonical-greekLit/data/tlg0059/tlg001/tlg0059.tlg001.perseus-grc1.xml /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 5170,
        "key": null,
@@ -89,11 +89,11 @@
      "program_sha": "766f0df9873f",
      "reports": {
       "euthyphro": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/burnet.tsv",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet.tsv",
        "sha": "e38e90d35a2b"
       }
      },
-     "run_id": "5106a56c78c8",
+     "run_id": "74c6530045da",
      "sources": {
       "perseus_grc": {
        "sha": "45ea0a0f2951"
@@ -101,8 +101,8 @@
      }
     }
    ],
-   "receipt_sha": "ec0b254db2c4",
-   "reports_confirmed": "2026-12-22T21:51:05",
+   "receipt_sha": "f42ae2a3e239",
+   "reports_confirmed": "2026-12-23T00:30:24",
    "rules": {
     "tools/text_corrections.tsv": "04bf8d6ea4ae"
    },
@@ -197,7 +197,7 @@
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "2b033c36c57d",
+    "tools/tr_moves.py": "8aa707b03a04",
     "tools/tr_read.py": "32f5f797184e"
    },
    "checked": {
@@ -205,26 +205,26 @@
     "speakers": 280,
     "speech_cuts": 280
    },
-   "commit": "41d9c8e3",
+   "commit": "85348d85",
    "counts": {
-    "accepted": 14,
+    "accepted": 6,
     "fixed": 62,
-    "found": 76,
+    "found": 68,
     "unresolved": 0
    },
    "data": {
     "euthyphro.json": "c812559189c1"
    },
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "decisions_sha": "95a5da274202",
    "evidence": "tools/stages/evidence/euthyphro/A05.decisions.tsv",
-   "items_sha": "5234109722d3",
+   "items_sha": "0d7b2d04d3eb",
    "mode": "delta",
    "producers": [
     {
      "checked": 280,
      "cmd": [
-      "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json"
+      "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -234,8 +234,8 @@
      "parts": {
       "euthyphro": {
        "checked": 280,
-       "cmd": "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 280,
        "key": null,
@@ -246,11 +246,11 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "euthyphro": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/euthyphro/A05/euthyphro/speakers.log",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/euthyphro/A05/euthyphro/speakers.log",
        "sha": "b4e7d16f1ea7"
       }
      },
-     "run_id": "ba35fa31cca6",
+     "run_id": "ccf22263115b",
      "sources": {
       "perseus_grc": {
        "sha": "45ea0a0f2951"
@@ -260,7 +260,7 @@
     {
      "checked": 280,
      "cmd": [
-      "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json"
+      "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -270,8 +270,8 @@
      "parts": {
       "euthyphro": {
        "checked": 280,
-       "cmd": "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_stages/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 280,
        "key": null,
@@ -282,11 +282,11 @@
      "program_sha": "e028ff36272a",
      "reports": {
       "euthyphro": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/euthyphro/A05/euthyphro/speech_cuts.log",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/euthyphro/A05/euthyphro/speech_cuts.log",
        "sha": "bdf3d95d8361"
       }
      },
-     "run_id": "ba35fa31cca6",
+     "run_id": "ccf22263115b",
      "sources": {
       "perseus_grc": {
        "sha": "45ea0a0f2951"
@@ -307,27 +307,27 @@
       "euthyphro": {
        "checked": 280,
        "cmd": "python3 tools/tr_align.py --greek --dialogue euthyphro",
-       "date": "2026-12-22",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 280,
-       "key": "d5edf380dfa5",
-       "log_sha": "f1493811a917"
+       "key": "bb0361b5ec43",
+       "log_sha": "d5b0fa06f80c"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "euthyphro": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/euthyphro/A05/euthyphro/cuts.log",
-       "sha": "f1493811a917"
+       "path": "/tmp/anagnosis_out/ac6a4532b802/euthyphro/A05/euthyphro/cuts.log",
+       "sha": "d5b0fa06f80c"
       }
      },
-     "run_id": "ba35fa31cca6",
+     "run_id": "ccf22263115b",
      "sources": {}
     }
    ],
-   "receipt_sha": "d5ced20ba80c",
-   "reports_confirmed": "2026-12-22T21:44:47",
+   "receipt_sha": "beb4e87de3a3",
+   "reports_confirmed": "2026-12-23T00:30:25",
    "rules": {
     "tools/tr_section_moves.tsv": "3a916b2669ae",
     "tools/tr_typos.tsv": "e3b0c44298fc"

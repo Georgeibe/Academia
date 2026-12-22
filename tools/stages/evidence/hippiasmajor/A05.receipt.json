@@ -1,16 +1,16 @@
 {
- "commit": "41d9c8e3",
+ "commit": "85348d85",
  "data": {
   "hippiasmajor.json": "b315e76ff2ad"
  },
- "date": "2026-12-22",
- "items_sha": "d6ac2880f30b",
+ "date": "2026-12-23",
+ "items_sha": "b5bb7a7cd002",
  "mode": "delta",
  "producers": [
   {
    "checked": 476,
    "cmd": [
-    "python3 tools/speaker_check.py hippiasmajor /tmp/anagnosis_stages/ac6a4532b802/hippiasmajor/A02/hippiasmajor/burnet_speakers.json"
+    "python3 tools/speaker_check.py hippiasmajor /tmp/anagnosis_out/ac6a4532b802/hippiasmajor/A02/hippiasmajor/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -20,8 +20,8 @@
    "parts": {
     "hippiasmajor": {
      "checked": 476,
-     "cmd": "python3 tools/speaker_check.py hippiasmajor /tmp/anagnosis_stages/ac6a4532b802/hippiasmajor/A02/hippiasmajor/burnet_speakers.json",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/speaker_check.py hippiasmajor /tmp/anagnosis_out/ac6a4532b802/hippiasmajor/A02/hippiasmajor/burnet_speakers.json",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 476,
      "key": null,
@@ -32,11 +32,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "hippiasmajor": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/hippiasmajor/A05/hippiasmajor/speakers.log",
+     "path": "/tmp/anagnosis_out/ac6a4532b802/hippiasmajor/A05/hippiasmajor/speakers.log",
      "sha": "a26a2e6374ae"
     }
    },
-   "run_id": "fb540a61d3bc",
+   "run_id": "12e050809a61",
    "sources": {
     "perseus_grc": {
      "sha": "1bb54eee5e5b"
@@ -46,7 +46,7 @@
   {
    "checked": 476,
    "cmd": [
-    "python3 tools/speaker_align.py hippiasmajor /tmp/anagnosis_stages/ac6a4532b802/hippiasmajor/A02/hippiasmajor/burnet_speakers.json"
+    "python3 tools/speaker_align.py hippiasmajor /tmp/anagnosis_out/ac6a4532b802/hippiasmajor/A02/hippiasmajor/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -56,8 +56,8 @@
    "parts": {
     "hippiasmajor": {
      "checked": 476,
-     "cmd": "python3 tools/speaker_align.py hippiasmajor /tmp/anagnosis_stages/ac6a4532b802/hippiasmajor/A02/hippiasmajor/burnet_speakers.json",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/speaker_align.py hippiasmajor /tmp/anagnosis_out/ac6a4532b802/hippiasmajor/A02/hippiasmajor/burnet_speakers.json",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 476,
      "key": null,
@@ -68,11 +68,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "hippiasmajor": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/hippiasmajor/A05/hippiasmajor/speech_cuts.log",
+     "path": "/tmp/anagnosis_out/ac6a4532b802/hippiasmajor/A05/hippiasmajor/speech_cuts.log",
      "sha": "eea2cce9a8d2"
     }
    },
-   "run_id": "fb540a61d3bc",
+   "run_id": "12e050809a61",
    "sources": {
     "perseus_grc": {
      "sha": "1bb54eee5e5b"
@@ -93,26 +93,26 @@
     "hippiasmajor": {
      "checked": 476,
      "cmd": "python3 tools/tr_align.py --greek --dialogue hippiasmajor",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 476,
-     "key": "eb415d488449",
-     "log_sha": "6cea64a8769f"
+     "key": "be3abbae5996",
+     "log_sha": "861cd074d001"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "hippiasmajor": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/hippiasmajor/A05/hippiasmajor/cuts.log",
-     "sha": "6cea64a8769f"
+     "path": "/tmp/anagnosis_out/ac6a4532b802/hippiasmajor/A05/hippiasmajor/cuts.log",
+     "sha": "861cd074d001"
     }
    },
-   "run_id": "fb540a61d3bc",
+   "run_id": "12e050809a61",
    "sources": {}
   }
  ],
- "run_id": "fb540a61d3bc",
+ "run_id": "12e050809a61",
  "snapshot": {
   "sections": {
    "-": "af984000fc95"

@@ -31,5 +31,6 @@ for the Anabasis and the Parmenides the places with missing words, other numbers
 
 Open
 1. The Russian Crito is not the text printed in 1903 under Solovyov's name (TODO.md, row 10). Its 11 sections with misprints stay open errors: they stop a publication of that work until the owner has decided.
+   *Settled on 23 December 2026 by order of the owner:* the text of the print of 1903 took its place (`tools/tr_replaced.tsv`). Two agents typed it independently from the page images (4 differences in 5,082 words, all in accents or a damaged margin number, settled on the image); a third compared the modernised text with all 17 pages (no difference of words); a fourth read the 59 sections and 58 cuts beside the Greek: 40 ok, 19 the translator's own freedom, one cut moved (45d), one place (49d «не правильно») written apart by the modern rule. AI readings; no person has read it.
 2. An. 1.8.6-7, English: the words in [ ] are not in Brownson's printed translation; who added them to the digital copy is not known. Left as they are.
 3. Two meanings of [ ] in our own translations (TODO.md, row 11).

@@ -192,7 +192,7 @@
     "burnet": 7683,
     "mtp": 115
    },
-   "commit": "41d9c8e3",
+   "commit": "85348d85",
    "counts": {
     "accepted": 0,
     "fixed": 7,
@@ -202,7 +202,7 @@
    "data": {
     "laches.json": "0b2d05196fe0"
    },
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "decisions_sha": "a99fef02a336",
    "evidence": "tools/stages/evidence/laches/A02.decisions.tsv",
    "items_sha": "baea797b6685",
@@ -211,7 +211,7 @@
     {
      "checked": 115,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/laches/A02/laches/mtp laches"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/mtp laches"
      ],
      "error": "",
      "exit": 0,
@@ -221,8 +221,8 @@
      "parts": {
       "laches": {
        "checked": 115,
-       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/laches/A02/laches/mtp laches",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/mtp laches",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 115,
        "key": "246673105098",
@@ -233,11 +233,11 @@
      "program_sha": "c465c1c543ec",
      "reports": {
       "laches": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/laches/A02/laches/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/mtp/diffs.tsv",
        "sha": "5269828ae63c"
       }
      },
-     "run_id": "27fa87bc598e",
+     "run_id": "847901f77a99",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -247,7 +247,7 @@
     {
      "checked": 7683,
      "cmd": [
-      "python3 tools/burnet_compare.py laches /tmp/gt/canonical-greekLit/data/tlg0059/tlg019/tlg0059.tlg019.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/laches/A02/laches/burnet"
+      "python3 tools/burnet_compare.py laches /tmp/gt/canonical-greekLit/data/tlg0059/tlg019/tlg0059.tlg019.perseus-grc2.xml /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/burnet"
      ],
      "error": "",
      "exit": 0,
@@ -257,8 +257,8 @@
      "parts": {
       "laches": {
        "checked": 7683,
-       "cmd": "python3 tools/burnet_compare.py laches /tmp/gt/canonical-greekLit/data/tlg0059/tlg019/tlg0059.tlg019.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/laches/A02/laches/burnet",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/burnet_compare.py laches /tmp/gt/canonical-greekLit/data/tlg0059/tlg019/tlg0059.tlg019.perseus-grc2.xml /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/burnet",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 7683,
        "key": null,
@@ -269,11 +269,11 @@
      "program_sha": "766f0df9873f",
      "reports": {
       "laches": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/laches/A02/laches/burnet.tsv",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/burnet.tsv",
        "sha": "43d2f4e9795f"
       }
      },
-     "run_id": "27fa87bc598e",
+     "run_id": "847901f77a99",
      "sources": {
       "perseus_grc": {
        "sha": "4dedb283a47c"
@@ -281,8 +281,8 @@
      }
     }
    ],
-   "receipt_sha": "d9b4b86ddffc",
-   "reports_confirmed": "2026-12-22T21:51:07",
+   "receipt_sha": "d2df48519308",
+   "reports_confirmed": "2026-12-23T00:31:31",
    "rules": {
     "tools/text_corrections.tsv": "34802e6b646f"
    },
@@ -747,7 +747,7 @@
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "2b033c36c57d",
+    "tools/tr_moves.py": "8aa707b03a04",
     "tools/tr_read.py": "32f5f797184e"
    },
    "checked": {
@@ -755,26 +755,26 @@
     "speakers": 460,
     "speech_cuts": 460
    },
-   "commit": "41d9c8e3",
+   "commit": "85348d85",
    "counts": {
-    "accepted": 10,
+    "accepted": 8,
     "fixed": 65,
-    "found": 75,
+    "found": 73,
     "unresolved": 0
    },
    "data": {
     "laches.json": "0b2d05196fe0"
    },
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "decisions_sha": "23cb4aded249",
    "evidence": "tools/stages/evidence/laches/A05.decisions.tsv",
-   "items_sha": "3837afcd5fd2",
+   "items_sha": "c368f6b4a9a7",
    "mode": "delta",
    "producers": [
     {
      "checked": 460,
      "cmd": [
-      "python3 tools/speaker_check.py laches /tmp/anagnosis_stages/ac6a4532b802/laches/A02/laches/burnet_speakers.json"
+      "python3 tools/speaker_check.py laches /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -784,8 +784,8 @@
      "parts": {
       "laches": {
        "checked": 460,
-       "cmd": "python3 tools/speaker_check.py laches /tmp/anagnosis_stages/ac6a4532b802/laches/A02/laches/burnet_speakers.json",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/speaker_check.py laches /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/burnet_speakers.json",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 460,
        "key": null,
@@ -796,11 +796,11 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "laches": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/laches/A05/laches/speakers.log",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/laches/A05/laches/speakers.log",
        "sha": "a887467f1984"
       }
      },
-     "run_id": "7575ab6dee20",
+     "run_id": "4462e408ab83",
      "sources": {
       "perseus_grc": {
        "sha": "4dedb283a47c"
@@ -810,7 +810,7 @@
     {
      "checked": 460,
      "cmd": [
-      "python3 tools/speaker_align.py laches /tmp/anagnosis_stages/ac6a4532b802/laches/A02/laches/burnet_speakers.json"
+      "python3 tools/speaker_align.py laches /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -820,8 +820,8 @@
      "parts": {
       "laches": {
        "checked": 460,
-       "cmd": "python3 tools/speaker_align.py laches /tmp/anagnosis_stages/ac6a4532b802/laches/A02/laches/burnet_speakers.json",
-       "date": "2026-12-22",
+       "cmd": "python3 tools/speaker_align.py laches /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/burnet_speakers.json",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 460,
        "key": null,
@@ -832,11 +832,11 @@
      "program_sha": "e028ff36272a",
      "reports": {
       "laches": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/laches/A05/laches/speech_cuts.log",
+       "path": "/tmp/anagnosis_out/ac6a4532b802/laches/A05/laches/speech_cuts.log",
        "sha": "35dde55503b2"
       }
      },
-     "run_id": "7575ab6dee20",
+     "run_id": "4462e408ab83",
      "sources": {
       "perseus_grc": {
        "sha": "4dedb283a47c"
@@ -857,27 +857,27 @@
       "laches": {
        "checked": 460,
        "cmd": "python3 tools/tr_align.py --greek --dialogue laches",
-       "date": "2026-12-22",
+       "date": "2026-12-23",
        "exit": 0,
        "expected": 460,
-       "key": "a9098a5fbf23",
-       "log_sha": "cfbcece8cbe5"
+       "key": "5a8413122b0e",
+       "log_sha": "4c912b779583"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "laches": {
-       "path": "/tmp/anagnosis_stages/ac6a4532b802/laches/A05/laches/cuts.log",
-       "sha": "cfbcece8cbe5"
+       "path": "/tmp/anagnosis_out/ac6a4532b802/laches/A05/laches/cuts.log",
+       "sha": "4c912b779583"
       }
      },
-     "run_id": "7575ab6dee20",
+     "run_id": "4462e408ab83",
      "sources": {}
     }
    ],
-   "receipt_sha": "da82814d639d",
-   "reports_confirmed": "2026-12-22T21:45:53",
+   "receipt_sha": "22fba9072012",
+   "reports_confirmed": "2026-12-23T00:31:32",
    "rules": {
     "tools/tr_section_moves.tsv": "7dec1af56425",
     "tools/tr_typos.tsv": "e3b0c44298fc"

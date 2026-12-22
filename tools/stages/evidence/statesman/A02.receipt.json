@@ -1,16 +1,16 @@
 {
- "commit": "41d9c8e3",
+ "commit": "85348d85",
  "data": {
   "statesman.json": "16db90b7b381"
  },
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "items_sha": "3911a57486ef",
  "mode": "delta",
  "producers": [
   {
    "checked": 272,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/statesman/A02/statesman/mtp statesman"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/statesman/A02/statesman/mtp statesman"
    ],
    "error": "",
    "exit": 0,
@@ -20,8 +20,8 @@
    "parts": {
     "statesman": {
      "checked": 272,
-     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/statesman/A02/statesman/mtp statesman",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/statesman/A02/statesman/mtp statesman",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 272,
      "key": "b8fc40d41439",
@@ -32,11 +32,11 @@
    "program_sha": "c465c1c543ec",
    "reports": {
     "statesman": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/statesman/A02/statesman/mtp/diffs.tsv",
+     "path": "/tmp/anagnosis_out/ac6a4532b802/statesman/A02/statesman/mtp/diffs.tsv",
      "sha": "8c3e1edd8320"
     }
    },
-   "run_id": "22ebc53aec9a",
+   "run_id": "b11f00760ec9",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -46,7 +46,7 @@
   {
    "checked": 16977,
    "cmd": [
-    "python3 tools/burnet_compare.py statesman /tmp/gt/canonical-greekLit/data/tlg0059/tlg008/tlg0059.tlg008.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/statesman/A02/statesman/burnet"
+    "python3 tools/burnet_compare.py statesman /tmp/gt/canonical-greekLit/data/tlg0059/tlg008/tlg0059.tlg008.perseus-grc2.xml /tmp/anagnosis_out/ac6a4532b802/statesman/A02/statesman/burnet"
    ],
    "error": "",
    "exit": 0,
@@ -56,8 +56,8 @@
    "parts": {
     "statesman": {
      "checked": 16977,
-     "cmd": "python3 tools/burnet_compare.py statesman /tmp/gt/canonical-greekLit/data/tlg0059/tlg008/tlg0059.tlg008.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/statesman/A02/statesman/burnet",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/burnet_compare.py statesman /tmp/gt/canonical-greekLit/data/tlg0059/tlg008/tlg0059.tlg008.perseus-grc2.xml /tmp/anagnosis_out/ac6a4532b802/statesman/A02/statesman/burnet",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 16977,
      "key": null,
@@ -68,11 +68,11 @@
    "program_sha": "766f0df9873f",
    "reports": {
     "statesman": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/statesman/A02/statesman/burnet.tsv",
+     "path": "/tmp/anagnosis_out/ac6a4532b802/statesman/A02/statesman/burnet.tsv",
      "sha": "32461de75d90"
     }
    },
-   "run_id": "22ebc53aec9a",
+   "run_id": "b11f00760ec9",
    "sources": {
     "perseus_grc": {
      "sha": "87c46a79067e"
@@ -80,7 +80,7 @@
    }
   }
  ],
- "run_id": "22ebc53aec9a",
+ "run_id": "b11f00760ec9",
  "snapshot": {
   "greek": {
    "257.1": "4c64e4f6f96c",

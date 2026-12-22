@@ -5,7 +5,8 @@
   karpov   FILE.html  V. N. Karpov's Russian (1863, public domain): ru.wikisource.org, page rendered with action=render;
                       the Stephanus marks are the anchors <span id="2a">; footnotes and page numbers are left out
   lines    FILE.html  a Wikisource page whose lines start with the Stephanus page or letter
-                      (M. S. Solovyov's Crito, 1893, public domain: "43 Сократ. …", "b Сократ. …")
+                      ("43 Сократ. …", "b Сократ. …"). NOT for the Crito any more: that page is a later
+                      revision, not Solovyov's text; see tools/extract_solovyov1903.py
 usage: extract_plato_tr.py MODE FILE OUT.json
 Where the source has no mark for a section (Karpov: Charm. 153d, 155c; La. 186c, 194b, 195c; Prt. 312d, 319e, 337b, 349b, 357b, 361b; Men. 82b; Grg. 447a, 447d, 476e, 483e, 499d, 505c, 523b, 526e; Smp. 173d, 173e, 189b, 206e, 207d, 208d, 222c; Phd. 86d, 86e, 105c, 117d; Hp. Mai. 298c; Alc. 122e; Lamb: Ion 539d, Prt. 332c, Smp. 181b), the section
 was split off by hand in the JSON at the nearest sentence boundary matching the Greek.
@@ -13,6 +14,7 @@ was split off by hand in the JSON at the nearest sentence boundary matching the 
 import re, json, html, sys
 
 mode, src, out = sys.argv[1:4]
+if out.endswith('rus_crito.json'): sys.exit('the Russian Crito comes from the print of 1903: tools/extract_solovyov1903.py')
 FIX = {'12d': '102d'} if 'Федон' in src else {'366e': '526e'} if 'Горгиас' in src else \
       {f'330{x}': f'230{x}' for x in 'bcde'} if 'Федр' in src else {}   # Wikisource typos in anchors (Phaedo 102d, Gorgias 526e, Phaedrus 230b-e)
 s = open(src, encoding='utf8').read()

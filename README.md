@@ -340,7 +340,7 @@ Particular acknowledgement is due to:
 - [GLAUx](https://github.com/alekkeersmaekers/glaux), Alek Keersmaekers and KU Leuven — annotated Ancient Greek linguistic corpus.
 - [Vanessa Gorman's Greek Dependency Treebanks](https://github.com/vgorman1/Greek-Dependency-Trees) — manually annotated Greek texts.
 - [Greek Study App](https://github.com/claypotfrog/GNTSP), Jeff Jansen — lexical resources.
-- [Wikisource](https://ru.wikisource.org/) — public-domain Russian translations of Plato: V. N. Karpov (Euthyphro, Phaedo, Alcibiades I, Hippias Major, Laches, Charmides, Ion, Protagoras, Meno, Gorgias, Phaedrus, Symposium; 1863; Theaetetus, Sophist, Statesman, Parmenides; 1879) and M. S. Solovyov (Crito).
+- [Wikisource](https://ru.wikisource.org/) — public-domain Russian translations of Plato: V. N. Karpov (Euthyphro, Phaedo, Alcibiades I, Hippias Major, Laches, Charmides, Ion, Protagoras, Meno, Gorgias, Phaedrus, Symposium; 1863; Theaetetus, Sophist, Statesman, Parmenides; 1879).
 - Greek Learner Texts Project — transcription of educational Greek texts.
 - The authors and editors of classical Greek dictionaries, grammars, textbooks, translations, and commentaries.
 - Levan Berdzenishvili — permission to include his Georgian translation of Plato's Apology of Socrates.

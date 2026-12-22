@@ -54,9 +54,11 @@ def logged(root=None):
         if t not in D: f = os.path.join(root, 'data', t + '.json'); D[t] = json.load(open(f, encoding='utf8')) if os.path.exists(f) else None
         return D[t]
     read = lambda f: [l.rstrip('\n') for l in open(os.path.join(root, f), encoding='utf8') if l.strip() and l[0] != '#'] if os.path.exists(os.path.join(root, f)) else []
+    gone = {tuple(r[:2]): int(r[6]) for r in (l.split('\t') for l in read('tools/tr_replaced.tsv')) if len(r) > 6}      # moves of a translation that was replaced as a whole: its first N lines are history
     last = {}
     for l in read('tools/tr_section_moves.tsv'):
         r = l.split('\t'); m = len(r) > 2 and re.match(r'(\S+) now starts «(.*?)» \(', r[2])
+        if len(r) > 2 and gone.get((r[0], r[1]), 0) > 0: gone[r[0], r[1]] -= 1; continue
         if m: last[r[0], r[1], m[1]] = m[2].strip()
     typo = {}
     for r in (l.split('\t') for l in read('tools/tr_typos.tsv')):
