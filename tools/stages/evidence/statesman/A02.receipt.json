@@ -1,10 +1,10 @@
 {
- "commit": "fad5ab3",
+ "commit": "e22dd0a",
  "data": {
-  "statesman.json": "0857bcfd6aa5"
+  "statesman.json": "6ab1323b940b"
  },
  "date": "2026-12-22",
- "items_sha": "6efd00a43de8",
+ "items_sha": "3911a57486ef",
  "mode": "delta",
  "producers": [
   {
@@ -15,17 +15,17 @@
    "error": "",
    "exit": 0,
    "expected": 272,
-   "found": 1,
+   "found": 0,
    "name": "mtp",
    "program": "tools/eval/mtp_corpus_compare.py",
    "program_sha": "c465c1c543ec",
    "reports": {
     "statesman": {
      "path": "/tmp/anagnosis_stages/f21e94f41fc6/statesman/A02/statesman/mtp/diffs.tsv",
-     "sha": "5fd58eb84d92"
+     "sha": "8c3e1edd8320"
     }
    },
-   "run_id": "b6ef7cc0ee44",
+   "run_id": "769a2bae60e7",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -50,7 +50,7 @@
      "sha": "32461de75d90"
     }
    },
-   "run_id": "b6ef7cc0ee44",
+   "run_id": "769a2bae60e7",
    "sources": {
     "perseus_grc": {
      "sha": "87c46a79067e"
@@ -58,7 +58,7 @@
    }
   }
  ],
- "run_id": "b6ef7cc0ee44",
+ "run_id": "769a2bae60e7",
  "snapshot": {
   "greek": {
    "257.1": "4c64e4f6f96c",
@@ -158,7 +158,7 @@
    "276.1": "48d108541554",
    "276.2": "3aa154610357",
    "276.3": "7af130b11c8c",
-   "276.4": "a10c86b3d144",
+   "276.4": "4ea6b8eb35c4",
    "276.5": "a1cf09a5b3d9",
    "277.1": "52c0ce513b6c",
    "277.2": "1fb7fb1ef546",

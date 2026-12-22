@@ -1,10 +1,10 @@
 {
- "commit": "fad5ab3",
+ "commit": "e22dd0a",
  "data": {
-  "theaetetus.json": "28f305d84132"
+  "theaetetus.json": "bddde8fb187c"
  },
  "date": "2026-12-22",
- "items_sha": "3f797c079bed",
+ "items_sha": "6b7b47276090",
  "mode": "delta",
  "producers": [
   {
@@ -15,17 +15,17 @@
    "error": "",
    "exit": 0,
    "expected": 22752,
-   "found": 112,
+   "found": 114,
    "name": "align",
    "program": "tools/stages.py:align_glaux",
    "program_sha": "8870b89dcecd",
    "reports": {
     "theaetetus": {
      "path": "/tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A01/theaetetus/align.tsv",
-     "sha": "e4f7d78a6918"
+     "sha": "5a95c2d9cb1e"
     }
    },
-   "run_id": "5108ca59e213",
+   "run_id": "3e073e53ac2e",
    "sources": {
     "glaux_dir": {
      "sha": "47794fa410b8"
@@ -33,7 +33,7 @@
    }
   }
  ],
- "run_id": "5108ca59e213",
+ "run_id": "3e073e53ac2e",
  "snapshot": {
   "greek": {
    "142.1": "d68785d7f1c4",
@@ -188,7 +188,7 @@
    "172.1": "71ffe2fc82e3",
    "172.2": "eacfae5e9686",
    "172.3": "2e43f6899ab1",
-   "172.4": "3c2172078e0d",
+   "172.4": "8b016d992820",
    "172.5": "48e3b3443750",
    "173.1": "d448dce9ee80",
    "173.2": "3a22a488f7a3",
@@ -259,7 +259,7 @@
    "186.2": "35307409a720",
    "186.3": "433b3cf4e9fa",
    "186.4": "e2d489222525",
-   "186.5": "c6b02778ecd2",
+   "186.5": "d41157d4572f",
    "187.1": "b7617b23a4ca",
    "187.2": "45fd74c9f856",
    "187.3": "9b9d8f1bbb66",

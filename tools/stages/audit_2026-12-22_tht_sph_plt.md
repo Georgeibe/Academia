@@ -28,7 +28,9 @@ MTP and Perseus and corrected. They stay `glaux|earlier` in `text_base.tsv`; the
 **Result: the Greek texts are equivalent; no rebuild is needed.** All earlier corrections (token_fixes, role_fixes, text_corrections) hold in
 the reference as well: with the bracketed words restored, 55 992 tokens agree one to one, with the exceptions listed.
 
-## Proposed corrections (not applied; for the owner's decision)
+## Corrections proposed by the audit
+The owner allowed them on 2026-12-22. 1–3 are applied (276d seen on the page image, t. I n489; around † the order of the signs
+follows the print, the space beside † stays as everywhere on the site); 5 is done in the branch `translation-alignment`.
 1. Tht. 172d ἧι → ᾗ, 186e ὧι → ᾧ, Plt. 276d ἧι → ᾗ: Burnet prints the capitals Ἧι, Ὧι at the opening of a speech (page images t. I
    n316, n336 seen; 276d by the MTP text); in lower case the site writes iota subscript. Lines in `text_corrections.tsv`; cards stay.
 2. Tht. 162a φίλος ἁνήρ: the card of φίλος says "crasis of ὁ + ἀνήρ"; the crasis belongs to ἁνήρ. One line in `token_fixes.tsv`:

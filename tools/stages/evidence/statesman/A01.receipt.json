@@ -1,10 +1,10 @@
 {
- "commit": "fad5ab3",
+ "commit": "e22dd0a",
  "data": {
-  "statesman.json": "0857bcfd6aa5"
+  "statesman.json": "6ab1323b940b"
  },
  "date": "2026-12-22",
- "items_sha": "99b2f99ad48c",
+ "items_sha": "3a7037d08425",
  "mode": "delta",
  "producers": [
   {
@@ -15,17 +15,17 @@
    "error": "",
    "exit": 0,
    "expected": 17098,
-   "found": 110,
+   "found": 111,
    "name": "align",
    "program": "tools/stages.py:align_glaux",
    "program_sha": "8870b89dcecd",
    "reports": {
     "statesman": {
      "path": "/tmp/anagnosis_stages/f21e94f41fc6/statesman/A01/statesman/align.tsv",
-     "sha": "aba012d2a628"
+     "sha": "9fa59f8fbc50"
     }
    },
-   "run_id": "3559fd17f33c",
+   "run_id": "a44cf85514cf",
    "sources": {
     "glaux_dir": {
      "sha": "a518a62f21d1"
@@ -33,7 +33,7 @@
    }
   }
  ],
- "run_id": "3559fd17f33c",
+ "run_id": "a44cf85514cf",
  "snapshot": {
   "greek": {
    "257.1": "4c64e4f6f96c",
@@ -133,7 +133,7 @@
    "276.1": "48d108541554",
    "276.2": "3aa154610357",
    "276.3": "7af130b11c8c",
-   "276.4": "a10c86b3d144",
+   "276.4": "4ea6b8eb35c4",
    "276.5": "a1cf09a5b3d9",
    "277.1": "52c0ce513b6c",
    "277.2": "1fb7fb1ef546",

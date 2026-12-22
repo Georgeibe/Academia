@@ -11,20 +11,20 @@
    "checked": {
     "align": 16142
    },
-   "commit": "fad5ab3",
+   "commit": "e22dd0a",
    "counts": {
-    "accepted": 10,
-    "fixed": 55,
-    "found": 65,
+    "accepted": 2,
+    "fixed": 34,
+    "found": 36,
     "unresolved": 0
    },
    "data": {
-    "sophist.json": "2646d1923346"
+    "sophist.json": "71fc48111b67"
    },
    "date": "2026-12-22",
-   "decisions_sha": "fd94834ddcec",
+   "decisions_sha": "c67f72f2a0c3",
    "evidence": "tools/stages/evidence/sophist/A01.decisions.tsv",
-   "items_sha": "71e8096cd3d8",
+   "items_sha": "c3f0f2bffdfa",
    "mode": "delta",
    "producers": [
     {
@@ -45,7 +45,7 @@
        "sha": "813d7fbe4fb7"
       }
      },
-     "run_id": "6a07eb7554d2",
+     "run_id": "e596d4ab862e",
      "sources": {
       "glaux_dir": {
        "sha": "874d600bbcd3"
@@ -53,8 +53,8 @@
      }
     }
    ],
-   "receipt_sha": "ce6f5aaa0f6b",
-   "reports_confirmed": "2026-12-22T13:19:50",
+   "receipt_sha": "fbcf18eb4c73",
+   "reports_confirmed": "2026-12-22T14:13:04",
    "rules": {},
    "snapshot": {
     "greek": {
@@ -93,7 +93,7 @@
      "222.4": "5d0502d023f0",
      "222.5": "c6618b668a16",
      "223.1": "86769f058f8b",
-     "223.2": "02a69ec249e0",
+     "223.2": "bff5a3605b67",
      "223.3": "f9f032df56fb",
      "223.4": "3341e01a2e1d",
      "223.5": "1a0f302e5aca",
@@ -108,7 +108,7 @@
      "225.4": "f133a311a747",
      "225.5": "7f219b3166b0",
      "226.1": "24ab7d2bc8d1",
-     "226.2": "17ead8c975b0",
+     "226.2": "658c7f15a56c",
      "226.3": "a04c3287ba04",
      "226.4": "771b44ee756a",
      "226.5": "5940fb33ad17",
@@ -134,7 +134,7 @@
      "231.1": "944618517cb4",
      "231.2": "5511991c7105",
      "231.3": "89ee6bc45096",
-     "231.4": "7df0d9783840",
+     "231.4": "643bd53a0ede",
      "231.5": "10fd0c99a884",
      "232.1": "dac5449ab1f4",
      "232.2": "6f651d8284e5",
@@ -221,10 +221,10 @@
      "248.3": "bd31fa24eb2d",
      "248.4": "d23bcc081880",
      "248.5": "1244f382a207",
-     "249.1": "da4d689dccde",
+     "249.1": "d9846e710d44",
      "249.2": "84c61a53b895",
      "249.3": "f0e4cf5bc9ea",
-     "249.4": "5ea89e86fc84",
+     "249.4": "4422b3c70a7e",
      "249.5": "c63320b5ad61",
      "250.1": "5227cd38a0ad",
      "250.2": "75d5c8d17dbb",
@@ -268,7 +268,7 @@
      "257.5": "ec7073c27b6a",
      "258.1": "54942a1b9187",
      "258.2": "b90b4bdb70f6",
-     "258.3": "d6c172b32808",
+     "258.3": "ece20b96fad9",
      "258.4": "996f11364676",
      "258.5": "19b698bbd9cf",
      "259.1": "9f4381a878e9",
@@ -339,20 +339,20 @@
     "burnet": 16033,
     "mtp": 262
    },
-   "commit": "fad5ab3",
+   "commit": "e22dd0a",
    "counts": {
-    "accepted": 0,
-    "fixed": 24,
-    "found": 24,
+    "accepted": 4,
+    "fixed": 30,
+    "found": 34,
     "unresolved": 0
    },
    "data": {
-    "sophist.json": "2646d1923346"
+    "sophist.json": "71fc48111b67"
    },
    "date": "2026-12-22",
-   "decisions_sha": "fd36dba14f6b",
+   "decisions_sha": "30c8cc203cc7",
    "evidence": "tools/stages/evidence/sophist/A02.decisions.tsv",
-   "items_sha": "1edf9d15b801",
+   "items_sha": "69712491a0a1",
    "mode": "delta",
    "producers": [
     {
@@ -373,7 +373,7 @@
        "sha": "d7ab20310aac"
       }
      },
-     "run_id": "88e4b5f92652",
+     "run_id": "b58ba997127a",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -398,7 +398,7 @@
        "sha": "810d31c5637c"
       }
      },
-     "run_id": "88e4b5f92652",
+     "run_id": "b58ba997127a",
      "sources": {
       "perseus_grc": {
        "sha": "83a44ba4eb09"
@@ -406,10 +406,10 @@
      }
     }
    ],
-   "receipt_sha": "cc807c1a8dca",
-   "reports_confirmed": "2026-12-22T13:19:51",
+   "receipt_sha": "5302fc2cb401",
+   "reports_confirmed": "2026-12-22T14:13:05",
    "rules": {
-    "tools/text_corrections.tsv": "3cbbdbf8dfbf"
+    "tools/text_corrections.tsv": "2e61b04dd232"
    },
    "snapshot": {
     "greek": {
@@ -448,7 +448,7 @@
      "222.4": "5d0502d023f0",
      "222.5": "c6618b668a16",
      "223.1": "86769f058f8b",
-     "223.2": "02a69ec249e0",
+     "223.2": "bff5a3605b67",
      "223.3": "f9f032df56fb",
      "223.4": "3341e01a2e1d",
      "223.5": "1a0f302e5aca",
@@ -463,7 +463,7 @@
      "225.4": "f133a311a747",
      "225.5": "7f219b3166b0",
      "226.1": "24ab7d2bc8d1",
-     "226.2": "17ead8c975b0",
+     "226.2": "658c7f15a56c",
      "226.3": "a04c3287ba04",
      "226.4": "771b44ee756a",
      "226.5": "5940fb33ad17",
@@ -489,7 +489,7 @@
      "231.1": "944618517cb4",
      "231.2": "5511991c7105",
      "231.3": "89ee6bc45096",
-     "231.4": "7df0d9783840",
+     "231.4": "643bd53a0ede",
      "231.5": "10fd0c99a884",
      "232.1": "dac5449ab1f4",
      "232.2": "6f651d8284e5",
@@ -576,10 +576,10 @@
      "248.3": "bd31fa24eb2d",
      "248.4": "d23bcc081880",
      "248.5": "1244f382a207",
-     "249.1": "da4d689dccde",
+     "249.1": "d9846e710d44",
      "249.2": "84c61a53b895",
      "249.3": "f0e4cf5bc9ea",
-     "249.4": "5ea89e86fc84",
+     "249.4": "4422b3c70a7e",
      "249.5": "c63320b5ad61",
      "250.1": "5227cd38a0ad",
      "250.2": "75d5c8d17dbb",
@@ -623,7 +623,7 @@
      "257.5": "ec7073c27b6a",
      "258.1": "54942a1b9187",
      "258.2": "b90b4bdb70f6",
-     "258.3": "d6c172b32808",
+     "258.3": "ece20b96fad9",
      "258.4": "996f11364676",
      "258.5": "19b698bbd9cf",
      "259.1": "9f4381a878e9",
@@ -691,20 +691,20 @@
    "checked": {
     "signs": 262
    },
-   "commit": "fad5ab3",
+   "commit": "e22dd0a",
    "counts": {
-    "accepted": 0,
-    "fixed": 58,
-    "found": 58,
+    "accepted": 4,
+    "fixed": 40,
+    "found": 44,
     "unresolved": 0
    },
    "data": {
-    "sophist.json": "2646d1923346"
+    "sophist.json": "71fc48111b67"
    },
    "date": "2026-12-22",
-   "decisions_sha": "d10972066226",
+   "decisions_sha": "38b041ef5ad9",
    "evidence": "tools/stages/evidence/sophist/A03.decisions.tsv",
-   "items_sha": "d94d57ad72b5",
+   "items_sha": "99aee95bddb6",
    "mode": "delta",
    "producers": [
     {
@@ -722,10 +722,10 @@
      "reports": {
       "sophist": {
        "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A03/sophist/signs.log",
-       "sha": "3f5398c8d6e6"
+       "sha": "a154e812bb67"
       }
      },
-     "run_id": "1a78d05ddf87",
+     "run_id": "a7372451dc25",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -733,10 +733,10 @@
      }
     }
    ],
-   "receipt_sha": "7933f4567d1b",
-   "reports_confirmed": "2026-12-22T13:19:51",
+   "receipt_sha": "80c1812a01d4",
+   "reports_confirmed": "2026-12-22T14:13:05",
    "rules": {
-    "tools/critical_signs.tsv": "d7daff845ac7"
+    "tools/critical_signs.tsv": "25f829955e3e"
    },
    "snapshot": {
     "greek": {
@@ -775,7 +775,7 @@
      "222.4": "5d0502d023f0",
      "222.5": "c6618b668a16",
      "223.1": "86769f058f8b",
-     "223.2": "02a69ec249e0",
+     "223.2": "bff5a3605b67",
      "223.3": "f9f032df56fb",
      "223.4": "3341e01a2e1d",
      "223.5": "1a0f302e5aca",
@@ -790,7 +790,7 @@
      "225.4": "f133a311a747",
      "225.5": "7f219b3166b0",
      "226.1": "24ab7d2bc8d1",
-     "226.2": "17ead8c975b0",
+     "226.2": "658c7f15a56c",
      "226.3": "a04c3287ba04",
      "226.4": "771b44ee756a",
      "226.5": "5940fb33ad17",
@@ -816,7 +816,7 @@
      "231.1": "944618517cb4",
      "231.2": "5511991c7105",
      "231.3": "89ee6bc45096",
-     "231.4": "7df0d9783840",
+     "231.4": "643bd53a0ede",
      "231.5": "10fd0c99a884",
      "232.1": "dac5449ab1f4",
      "232.2": "6f651d8284e5",
@@ -903,10 +903,10 @@
      "248.3": "bd31fa24eb2d",
      "248.4": "d23bcc081880",
      "248.5": "1244f382a207",
-     "249.1": "da4d689dccde",
+     "249.1": "d9846e710d44",
      "249.2": "84c61a53b895",
      "249.3": "f0e4cf5bc9ea",
-     "249.4": "5ea89e86fc84",
+     "249.4": "4422b3c70a7e",
      "249.5": "c63320b5ad61",
      "250.1": "5227cd38a0ad",
      "250.2": "75d5c8d17dbb",
@@ -950,7 +950,7 @@
      "257.5": "ec7073c27b6a",
      "258.1": "54942a1b9187",
      "258.2": "b90b4bdb70f6",
-     "258.3": "d6c172b32808",
+     "258.3": "ece20b96fad9",
      "258.4": "996f11364676",
      "258.5": "19b698bbd9cf",
      "259.1": "9f4381a878e9",
@@ -1017,9 +1017,9 @@
    "checked": {
     "sections": 262
    },
-   "commit": "fad5ab3",
+   "commit": "e22dd0a",
    "data": {
-    "sophist.json": "2646d1923346"
+    "sophist.json": "71fc48111b67"
    },
    "date": "2026-12-22",
    "evidence": "tools/stages/evidence/sophist/A04.log",
@@ -1065,7 +1065,7 @@
      "222.4": "5d0502d023f0",
      "222.5": "c6618b668a16",
      "223.1": "86769f058f8b",
-     "223.2": "02a69ec249e0",
+     "223.2": "bff5a3605b67",
      "223.3": "f9f032df56fb",
      "223.4": "3341e01a2e1d",
      "223.5": "1a0f302e5aca",
@@ -1080,7 +1080,7 @@
      "225.4": "f133a311a747",
      "225.5": "7f219b3166b0",
      "226.1": "24ab7d2bc8d1",
-     "226.2": "17ead8c975b0",
+     "226.2": "658c7f15a56c",
      "226.3": "a04c3287ba04",
      "226.4": "771b44ee756a",
      "226.5": "5940fb33ad17",
@@ -1106,7 +1106,7 @@
      "231.1": "944618517cb4",
      "231.2": "5511991c7105",
      "231.3": "89ee6bc45096",
-     "231.4": "7df0d9783840",
+     "231.4": "643bd53a0ede",
      "231.5": "10fd0c99a884",
      "232.1": "dac5449ab1f4",
      "232.2": "6f651d8284e5",
@@ -1193,10 +1193,10 @@
      "248.3": "bd31fa24eb2d",
      "248.4": "d23bcc081880",
      "248.5": "1244f382a207",
-     "249.1": "da4d689dccde",
+     "249.1": "d9846e710d44",
      "249.2": "84c61a53b895",
      "249.3": "f0e4cf5bc9ea",
-     "249.4": "5ea89e86fc84",
+     "249.4": "4422b3c70a7e",
      "249.5": "c63320b5ad61",
      "250.1": "5227cd38a0ad",
      "250.2": "75d5c8d17dbb",
@@ -1240,7 +1240,7 @@
      "257.5": "ec7073c27b6a",
      "258.1": "54942a1b9187",
      "258.2": "b90b4bdb70f6",
-     "258.3": "d6c172b32808",
+     "258.3": "ece20b96fad9",
      "258.4": "996f11364676",
      "258.5": "19b698bbd9cf",
      "259.1": "9f4381a878e9",
@@ -1315,7 +1315,7 @@
     "lemming": 16142,
     "morpheus": 16142
    },
-   "commit": "fad5ab3",
+   "commit": "e22dd0a",
    "counts": {
     "accepted": 71,
     "fixed": 24,
@@ -1323,7 +1323,7 @@
     "unresolved": 0
    },
    "data": {
-    "sophist.json": "2646d1923346"
+    "sophist.json": "71fc48111b67"
    },
    "date": "2026-12-22",
    "decisions_sha": "dea612bbd22e",
@@ -1386,7 +1386,7 @@
     }
    ],
    "receipt_sha": "678171c9b0e0",
-   "reports_confirmed": "2026-12-22T13:19:52",
+   "reports_confirmed": "2026-12-22T14:06:38",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "c780b69bcd79"
@@ -1666,15 +1666,15 @@
    "algo": {
     "stage definition": "6e23c66e6b32",
     "tools/test_corpus.py": "53924a75da2e",
-    "tools/test_decisions.py": "661c9e06b279"
+    "tools/test_decisions.py": "439daa546e26"
    },
    "checked": {
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "fad5ab3",
+   "commit": "e22dd0a",
    "data": {
-    "sophist.json": "2646d1923346"
+    "sophist.json": "71fc48111b67"
    },
    "date": "2026-12-22",
    "evidence": "tools/stages/evidence/sophist/A07.log",
@@ -4190,11 +4190,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 18317
+    "syntax": 18319
    },
-   "commit": "fad5ab3",
+   "commit": "e22dd0a",
    "data": {
-    "sophist.json": "2646d1923346"
+    "sophist.json": "71fc48111b67"
    },
    "date": "2026-12-22",
    "evidence": "tools/stages/evidence/sophist/A10.log",
@@ -4203,7 +4203,7 @@
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
-   "log_sha": "1db43d209749",
+   "log_sha": "2098f64d6ee6",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "42f6489d4b3d",
@@ -4427,6 +4427,7 @@
      "αυταῖς": "149f60062a8f",
      "αυτοποιητικόν": "2a4556579cd1",
      "αυτοπωλικόν": "be4d50432faa",
+     "αυτουργική": "66e4ddbd51f5",
      "αυτουργῶν": "917d488e066c",
      "αυτούς": "385a2112c397",
      "αυτοῖν": "485de350d2ee",
@@ -5007,6 +5008,7 @@
      "παρῆν": "5e3838d6ad1c",
      "πατρικῷ": "b262764445f5",
      "παῖ": "e7cc0608822e",
+     "πεζοθηρίας": "0f82a43042ec",
      "πεζοθηρικόν": "f59e5f58d0dc",
      "πεζοῦ": "c1a42ece6e63",
      "πεζόν": "6c9c9329b0e9",
@@ -8007,7 +8009,7 @@
    "checked": {
     "grammar": 262
    },
-   "commit": "fad5ab3",
+   "commit": "e22dd0a",
    "counts": {
     "accepted": 0,
     "fixed": 48,
@@ -8015,7 +8017,7 @@
     "unresolved": 0
    },
    "data": {
-    "sophist.json": "2646d1923346"
+    "sophist.json": "71fc48111b67"
    },
    "date": "2026-12-22",
    "decisions_sha": "8ac812283cfa",
@@ -8046,7 +8048,7 @@
     }
    ],
    "receipt_sha": "fca736d7edd2",
-   "reports_confirmed": "2026-12-22T13:19:53",
+   "reports_confirmed": "2026-12-22T14:06:39",
    "rules": {
     "tools/token_fixes.tsv": "c780b69bcd79"
    },

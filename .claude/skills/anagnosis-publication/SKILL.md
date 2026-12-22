@@ -24,6 +24,9 @@ No source, no program, no report → BLOCKED. Say so; do not work around it.
 ```
 python3 tools/stages.py status [WORK]     # what is PASS, what is stale, what comes next
 ```
+Then read `tools/stages/completed.tsv`: finished audits and series of checks with their evidence. Do not repeat them; add a line when a
+series is finished (what, scope, result, evidence, what it does not cover).
+
 Do not rely on the chat history: the journal (`tools/stages/journal/WORK.json`) and the evidence
 (`tools/stages/evidence/WORK/`) are the memory. Work on the stage it names; read only the reference of that stage.
 
