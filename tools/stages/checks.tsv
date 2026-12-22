@@ -19,7 +19,9 @@ parmenides|section cuts of Karpov|main-full|200|200|2026-12-22|main AI read ever
 restored signs (14 dialogues)|places on the page image|main-full|197|197|2026-12-22|main AI looked at the image of every place (tools/stages/restored_signs.tsv)
 restored signs (14 dialogues)|cards of the restored words|main-full|293|293|2026-12-22|main AI gave each card in its sentence; Morpheus and Lemming differ only in the name of the lemma (5)
 restored signs (14 dialogues)|sentence members of the restored words|main-full|293|293|2026-12-22|main AI, one by one; one word left without a member (La. 188d οὗ)
-restored signs (14 dialogues)|other words of all texts keep everything tied to them|program|509159|509159|2026-12-22|tools/key_check.py
+restored signs (14 dialogues)|old words found again in all 47 texts|program|509159|509159|2026-12-22|tools/key_check.py against commit b814647; lost words: 0; inserted words: 293
+restored signs (14 dialogues)|ties of the old words that are unchanged|program|3141394|3141418|2026-12-22|a tie = one field of one word (form, lemma, analysis, member, source, status, marks, notes, single decisions); the other 24 were changed on purpose; unexplained changes: 0
+restored signs (14 dialogues)|ties changed on purpose|main-full|24|24|2026-12-22|13 words, each read in its sentence; every change with word, field, old and new value in token_changes.tsv
 theaetetus|Greek against the MTP reference|program|22752|22752|2026-12-22|audit, tools/stages/audit_2026-12-22_tht_sph_plt.md
 sophist|Greek against the MTP reference|program|16142|16142|2026-12-22|audit, the same
 statesman|Greek against the MTP reference|program|17098|17098|2026-12-22|audit, the same

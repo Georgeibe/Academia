@@ -230,16 +230,34 @@ try:
     ok('R8 a file changed while the checks ran → nothing pushed', rc == 1 and tip(rem) == 'init' and 'files changed while the checks ran' in out, out)
     rem, A, B = repo(); w('tools/hook.sh', f'#!/bin/bash\n[ -f {B}/done ] && exit 0\ntouch {B}/done; echo y > {B}/other.txt; git -C {B} add other.txt; git -C {B} commit -qm "pushed meanwhile"; git -C {B} push -q\n', A); os.chmod(os.path.join(A, 'tools/hook.sh'), 0o755)
     rc, out = pub(A); ok('R8 the remote moved while the checks ran → synchronised, checked again, then pushed', rc == 0 and 'checking again' in out and tip(rem) == 'my change' and 'pushed meanwhile' in git('log', '--format=%s', 'main', d=rem), out)
-    rem, A, B = repo(); w('data/t.json', PT('νόμος'), A); rc, out = pub(A); ok('R9 a published text changed and nobody declared it → nothing pushed', rc == 1 and tip(rem) == 'init' and 'nobody declared' in out and 'UNDECLARED t word forms' in out, out)
-    rem, A, B = repo(); w('data/t.json', PT('νόμος'), A); w('tools/stages/changes.tsv', 't|word forms|a test|2026-12-22\nt|section text and borders|a test|2026-12-22\n', A); rc, out = pub(A); ok('R9 the same change, declared → pushed', rc == 0 and tip(rem) == 'my change', out)
-    PT2 = lambda ws, c: json.dumps({'W': [[x, 0, 0, '', ''] for x in ws], 'L': [['λόγος', 'λόγος, ου, ὁ', 'noun', 'word', 'слово', 1, '']], 'P': [['noun: nominative singular masculine', '', '']], 'R': c, 'pages': [[1, [[1, ' '.join(ws), [1, len(ws)]]]]]}, ensure_ascii=False)
-    def ins(R, tf):
-        rem, A, B = repo(); w('data/t.json', PT2(['ὁ', 'λόγος', 'ὁ'], 'tst'), A); w('tools/token_fixes.tsv', 't|1.1|ὁ#2||definite article: nominative singular masculine\n', A); [w('tools/' + x, '', A) for x in ('role_fixes.tsv', 'alt_context.tsv', 'hortative.tsv', 'text_notes.tsv')]
-        w('tools/stages/changes.tsv', ''.join(f't|{k}|a test|2026-12-22\n' for k in ('word forms', 'section text and borders', 'sentence members', 'analysis', 'meanings', 'lemma, part of speech, heading')), A); git('add', '-A', d=A); git('commit', '-qm', 'init', d=A); git('push', '-q', d=A)
-        w('data/t.json', PT2(['ὁ', '[ὁ]', 'λόγος', 'ὁ'], R).replace('"[ὁ]"', '"ὁ"'), A); w('tools/token_fixes.tsv', tf, A); rc, out = pub(A); return rc, out, tip(rem)
-    keep = 't|1.1|ὁ#3||definite article: nominative singular masculine\n'
-    rc, out, tp = ins('t-st', keep); ok('R10 a word inserted, everything else moved along → pushed', rc == 0 and tp == 'my change', out)
-    rc, out, tp = ins('tst-', keep); ok('R10 a mark left on the wrong word → nothing pushed', rc == 1 and tp == 'init' and 'DIFFERENT t sentence member' in out, out)
-    rc, out, tp = ins('t-st', keep.replace('#3', '#2')); ok('R10 a decision by number now means the inserted word → nothing pushed', rc == 1 and tp == 'init' and 'DIFFERENT t token_fixes.tsv' in out, out)
+    # R9–R11: a change in a published text is allowed for one word, one field and one old → new value, never for a whole text
+    CORR = 't|1.1|λόγος|νόμος|letters|Burnet|print\n'; LED = lambda *x: '# c\n' + ''.join(l + '\n' for l in x)
+    rem, A, B = repo(); w('data/t.json', PT('νόμος'), A); rc, out = pub(A); ok('R9 a published text changed and nobody declared it → nothing pushed', rc == 1 and tip(rem) == 'init' and 'nobody declared' in out and 'UNDECLARED t 1.1' in out, out)
+    rem, A, B = repo(); w('data/t.json', PT('νόμος'), A); w('tools/text_corrections.tsv', CORR, A); w('tools/stages/token_changes.tsv', LED('t|1.1|νόμος#1|form|λόγος|νόμος|a test|d'), A); rc, out = pub(A); ok('R9 the same change, declared for this word → pushed', rc == 0 and tip(rem) == 'my change', out)
+    rem, A, B = repo(); w('data/t.json', PT('νόμος'), A); w('tools/stages/changes.tsv', 't|word forms|a test|d\nt|section text and borders|a test|d\n', A); rc, out = pub(A); ok('R9 a line for the whole text allows nothing', rc == 1 and tip(rem) == 'init', out)
+    PT2 = lambda ws, R, txt=None: json.dumps({'W': [[x, 0, 0, '', ''] for x in ws], 'L': [['λόγος', 'λόγος, ου, ὁ', 'noun', 'word', 'слово', 1, '']], 'P': [['noun: nominative singular masculine', '', '']], 'R': R, 'pages': [[1, [[1, txt or ' '.join(ws), [1, len(ws)]]]]]}, ensure_ascii=False)
+    def base(ws, R, tf=''):
+        rem, A, B = repo(); w('data/t.json', PT2(ws, R), A); w('tools/token_fixes.tsv', tf, A); git('add', '-A', d=A); git('commit', '-qm', 'init', d=A); git('push', '-q', d=A); return rem, A
+    TF = 't|1.1|ὁ#2||definite article: nominative singular masculine\n'; INS = 't|1.1|ὁ λόγος|ὁ [ὁ] λόγος|omission|Burnet|print|after ὁ#1: ὁ\n'
+    def ins(R, tf, corr=INS):
+        rem, A = base(['ὁ', 'λόγος', 'ὁ'], 'tst', TF); w('data/t.json', PT2(['ὁ', 'ὁ', 'λόγος', 'ὁ'], R, 'ὁ [ὁ] λόγος ὁ'), A); w('tools/token_fixes.tsv', tf, A); w('tools/text_corrections.tsv', corr, A); rc, out = pub(A); return rc, out, tip(rem)
+    rc, out, tp = ins('t-st', TF.replace('#2', '#3')); ok('R10 a word inserted, everything else moved along → pushed', rc == 0 and tp == 'my change' and 'changes unexplained 0; words inserted 1; words lost 0' in out, out)
+    rc, out, tp = ins('tst-', TF.replace('#2', '#3')); ok('R10 a mark left on the wrong word → nothing pushed', rc == 1 and tp == 'init' and 'sentence member' in out, out)
+    rc, out, tp = ins('t-st', TF); ok('R10 a decision by number now means the inserted word → nothing pushed', rc == 1 and tp == 'init' and 'token_fixes.tsv' in out, out)
+    rc, out, tp = ins('t-st', TF.replace('#2', '#3'), ''); ok('R10 a word inserted without a correction line → nothing pushed', rc == 1 and tp == 'init' and 'inserted words without a line' in out, out)
+    # the owner's case (22 December 2026): one change is allowed, a second one of the same kind in the same text slipped in
+    ONE = 't|1.1|λόγος#2|sentence member|s|o|the object here|d'
+    def mem(R, *led):
+        rem, A = base(['λόγος', 'καί', 'λόγος', 'καί', 'λόγος'], 'scscs'); w('data/t.json', PT2(['λόγος', 'καί', 'λόγος', 'καί', 'λόγος'], R), A); w('tools/stages/token_changes.tsv', LED(*led), A); rc, out = pub(A); return rc, out, tip(rem)
+    rc, out, tp = mem('scocs', ONE); ok('R11 the allowed change alone → pushed', rc == 0 and tp == 'my change' and 'changes meant 1; changes unexplained 0' in out, out)
+    rc, out, tp = mem('scoco', ONE); ok('R11 a second change of the same kind in the same text → nothing pushed', rc == 1 and tp == 'init' and 'UNDECLARED t 1.1 λόγος#3 sentence member s o' in out and 'λόγος#2' not in out.split('UNDECLARED')[-1], out)
+    rc, out, tp = mem('ocscs', ONE); ok('R11 the same change at another word of the same form → nothing pushed', rc == 1 and tp == 'init', out)
+    rc, out, tp = mem('scdcs', ONE); ok('R11 the allowed word, another new value → nothing pushed', rc == 1 and tp == 'init', out)
+    rc, out, tp = mem('scocs', ONE.replace('|the object here|', '||')); ok('R11 a line without a reason allows nothing', rc == 1 and tp == 'init', out)
+    # the number of the word is counted in the new text: a word of the same form inserted before it
+    def insmem(R, *led):
+        rem, A = base(['λόγος', 'καί', 'λόγος'], 'scs'); w('data/t.json', PT2(['λόγος', 'λόγος', 'καί', 'λόγος'], R, 'λόγος [λόγος] καί λόγος'), A); w('tools/text_corrections.tsv', 't|1.1|λόγος καί|λόγος [λόγος] καί|omission|Burnet|print|after λόγος#1: λόγος\n', A); w('tools/stages/token_changes.tsv', LED(*led), A); rc, out = pub(A); return rc, out, tip(rem)
+    rc, out, tp = insmem('s-co', ONE.replace('#2', '#3')); ok('R11 repeated form, a word inserted before it: the line names the third → pushed', rc == 0 and tp == 'my change', out)
+    rc, out, tp = insmem('s-co', ONE); ok('R11 … a line with the old number allows nothing', rc == 1 and tp == 'init', out)
 finally: shutil.rmtree(T, ignore_errors=True)
 print(f'stage gate: {"FAIL" if fails else "ok"} ({N[0]} cases)'); [print('  FAIL', f) for f in fails]; sys.exit(1 if fails else 0)

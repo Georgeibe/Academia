@@ -80,6 +80,7 @@ In both modes `exec` runs the stage's programs over the whole text. For a legacy
 the baseline are kept for review, but the comparison itself has run: a missing source is BLOCKED, not "no changes".
 `record` checks that the reports of that very run are still on disk with the hashes of the receipt: reports of an
 older run, or edited ones, are refused (BLOCKED if missing, FAIL if changed) — run `exec` again.
+Before opening a scan: `python3 tools/print_register.py WORK SECTION` (it may have been seen).
 A reading confirmed on the image of a printed page gets a line in `tools/stages/print_checks.tsv` (edition, scan,
 leaf, who looked); cite it with `--ref`. OCR text is not the page: it loses brackets (Crito 53c).
 `fixed` needs `FILE:KEY` naming an existing line of a file in the repository (KEY = the start of the line);
@@ -119,6 +120,8 @@ slices (`cut -f1,5 … | head`), never the whole list into the conversation. Pro
    `tools/stages/changes.tsv` with its reason; `tools/publish.sh` refuses any other.
    If words were inserted into a published text, semdiff can only say "length differs": `python3 tools/key_check.py main` proves that every
    other word kept its card, decisions, member, marks and status (also run by `publish.sh`; how to insert: DEVELOPMENT.md).
+   A change of a published word is allowed only by its own line in `tools/stages/token_changes.tsv` (word, field, old value, new value,
+   reason); there is no line for a whole text. `key_check.py main --propose` prints the missing lines; read each before giving a reason.
 3. **Who checked what.** `tools/stages/checks.tsv`, one line per object and kind: `agents-full`, `main-full`, `sample`, `program`, `human`
    (`tools/checks.py` explains them and refuses "full" for a part). Write what was done, not what was planned: work the agents read and
    the main AI did not is `agents-full` alone; corrections re-read are not the cards re-read; a number is counted, never estimated.

@@ -5,10 +5,15 @@ Texts: token forms, lemma + part of speech, heading, analysis, meanings (en ru k
 borders; every translation; sentence members, syntax marks, preposition marks, idioms; source and review status. The other
 analyses of the same form (AF, AP, PG, AC) are derived from the tables of all texts: they are counted apart.
 Shared files: tables of nouns, adjectives, pronouns, verbs, government, meanings of the lexicon: entries removed or altered.
---strict: exit 1 if a published text changed in anything but the derived analyses and the change is not declared in
-tools/stages/changes.tsv (text|field|reason|date; field as printed here; only what is declared may change)."""
+--strict: exit 1 if a published text changed in anything but the derived analyses and the change is not allowed. For the words
+of a text that is decided word by word in tools/key_check.py (token_changes.tsv: this word, this field, this old and new
+value; the Greek by its correction lines); shared entries in tools/stages/changes.tsv (file or lexicon|entry|reason|date)."""
 import collections, glob, json, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import key_check as K
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# compared word by word in tools/key_check.py; a change needs its own line in token_changes.tsv (word, field, old value, new value)
+KEYED = {'word forms', 'lemma, part of speech, heading', 'analysis', 'meanings', 'section text and borders', 'syntax marks', 'preposition marks', 'sentence members', 'idioms', 'source and review status', 'textual notes'}
 DERIVED = {'other analyses'}      # and data/ptco, data/lexex: examples picked anew from all texts
 def git(ref, f):
     r = subprocess.run(['git', 'show', f'{ref}:{f}'], capture_output=True, cwd=R); return json.loads(r.stdout) if r.returncode == 0 else None
@@ -26,7 +31,7 @@ def view(d):
     v['syntax marks'] = d.get('C'); v['preposition marks'] = d.get('PC'); v['sentence members'] = d.get('R'); v['idioms'] = d.get('I')
     v['source and review status'] = [d.get('S'), d.get('Q')]
     v['other analyses'] = [d.get(k) for k in ('AF', 'AP', 'PG', 'AC')]
-    v['other fields'] = {k: x for k, x in d.items() if k not in ('W', 'L', 'P', 'pages', 'tr', 'C', 'PC', 'R', 'I', 'S', 'Q', 'AF', 'AP', 'PG', 'AC')}
+    v['other fields'] = {k: x for k, x in d.items() if k not in ('W', 'L', 'P', 'pages', 'tr', 'C', 'PC', 'R', 'I', 'S', 'Q', 'AF', 'AP', 'PG', 'AC', 'TN')}; v['textual notes'] = d.get('TN')
     return v
 def count(a, b):
     if isinstance(a, dict) and isinstance(b, dict): return sum(a.get(k) != b.get(k) for k in set(a) | set(b))
@@ -41,7 +46,7 @@ def main():
     if subprocess.run(['git', 'rev-parse', '-q', '--verify', ref + '^{commit}'], capture_output=True, cwd=R).returncode: sys.exit(f'no commit {ref}')
     dec = set(); p = os.path.join(R, 'tools/stages/changes.tsv')
     if os.path.exists(p): dec = {tuple(l.split('|')[:2]) for l in open(p, encoding='utf8') if l.strip() and not l.startswith('#')}
-    out, bad, n, tok, same = [], [], 0, 0, 0
+    out, bad, n, tok, same = [], [], 0, 0, 0; ctx = None
     names = {os.path.relpath(f, R) for f in glob.glob(os.path.join(R, 'data/*.json')) + glob.glob(os.path.join(R, 'data/verbs/*.json'))}
     names |= set(subprocess.run(['git', 'ls-tree', '-r', '--name-only', ref, 'data'], capture_output=True, text=True, cwd=R).stdout.split('\n'))
     lex = [0, 0, 0]
@@ -54,7 +59,9 @@ def main():
             n += 1; tok += len(new['W']); r = compare(old, new)
             for k, c in r.items():
                 out.append((t, k, 'length differs' if c < 0 else c))
-                if k not in DERIVED and t not in work and (t, k) not in dec: bad.append((t, k))
+                if t not in work and k not in DERIVED and k not in KEYED: bad.append((t, k))
+            if t not in work and set(r) - {'other analyses'} | {k for k in r if k == 'other analyses' and old.get('AC') != new.get('AC')}:
+                ctx = ctx or K.Ctx(ref); q = K.compare(t, old, new, ctx); bad += [(t, *x[1:]) for x in q['bad']]     # word by word: token_changes.tsv
             if not set(r) - DERIVED: same += 1
         elif f == 'data/lexicon.json':
             A = {(h[0], h[2]): h[1:7] for h in old['h']}; B = {(h[0], h[2]): h[1:7] for h in new['h']}

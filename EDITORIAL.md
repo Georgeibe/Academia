@@ -148,7 +148,9 @@ is published only after these warnings are cleared.
 ## 12. Burnet's critical signs (decided by the owner on 22 December 2026)
 - Every word Burnet prints in square brackets (words he deletes) stands on the site in square brackets [ ], also when
   GLAUx or another digital text leaves it out. This replaces the earlier rule "deleted words absent from our text stay absent".
-- Every such word is restored only after the printed page has been seen (`tools/stages/print_checks.tsv`), and it has a
+- Every such word is restored only after the printed page has been seen. The page is recorded once, in the register of page
+  images: single places in `tools/stages/print_checks.tsv`, the series of 197 signs in `tools/stages/restored_signs.tsv`; both are read
+  together by `tools/print_register.py` (what was seen: `print_register.py TEXT SECTION`; `--check` in check.sh). The word has a
   full card: lemma, morphology, meaning in three languages, sentence member where the word has one in the sentence as
   printed, and its review status. It has no treebank source, so its source is "-".
 - The words Burnet adds are shown in angle brackets ⟨ ⟩ at the exact place: where the same words occur twice in a section,
@@ -157,7 +159,7 @@ is published only after these warnings are cleared.
   words he deletes and with those he adds, as an ordinary sentence of the language (decided by the owner on 22 December 2026;
   before that the translations of the Parmenides had copied the brackets, which broke the grammar, e.g. 162a).
 - The dialogues published before this decision lacked 197 such signs. On 22 December 2026 every place was seen on the page image and
-  the words or signs were restored; the register is `tools/stages/restored_signs.tsv` (MTP, print, image, decision, reason).
+  the words or signs were restored (`tools/stages/restored_signs.tsv`: MTP, print, image, decision, reason). This check is done and is not repeated.
   `tools/eval/missing_signs.py` must find nothing.
 - A sign may stand inside a word: Ἀγάθων⟨ος⟩ (Smp. 176b), ἂ⟨ν⟩ (Prt. 316c, Phdr. 260c). It is one word with one card.
 - Fixed expressions are recognised without the words Burnet deletes: εἴπερ τις [καὶ] ἄλλος is one, πάνυ μὲν [οὖν] οὐκ is not.

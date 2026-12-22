@@ -1,0 +1,27 @@
+# Changes of single words in published texts that were meant (tools/key_check.py). One line = one word, one field, one old value → one new value.
+# text|section|word (FORM#n in the new text; lemma:X, analysis:X for an entry shared by many words)|field|old|new|reason|date
+# In a value ¦ stands for | . Proposal of missing lines: python3 tools/key_check.py REF --propose; every line needs its reason.
+charmides|175.5|ἐπεὶ#1|sentence member|-|c|read in context: ζητητήν· ἐπεὶ τήν γε σωφροσύνην … — conjunction; the stop stuck to the word had kept it from being found in GLAUx|2026-12-22
+charmides|175.5|ἐπεὶ#1|source|-|X|read in context: ζητητήν· ἐπεὶ τήν γε σωφροσύνην … — conjunction; the stop stuck to the word had kept it from being found in GLAUx|2026-12-22
+euthyphro|6.1|ἔστιν#1|idioms|estin_hoi(+0,+1)||ἔστιν [οὗ] οὕνεκα is not ἔστιν οἵ: fixed expressions are read without the words Burnet deletes|2026-12-22
+laches|192.3|διὰ#1|preposition mark|none|g|διὰ πάντων [περὶ ἀνδρείας] πεφυκός: διά with the genitive, no longer ambiguous|2026-12-22
+phaedo|67.4|ἄνδρα#1|role_fixes.tsv||S¦accusative with the infinitive ἀγανακτεῖν (γελοῖον ἂν εἴη ἄνδρα … ἀγανακτεῖν), not the subject of εἴη; found by tools/detect_grammar.py, read by Claude (AI) 2026-12-22|read in context: γελοῖον ἂν εἴη ἄνδρα … ζῆν … ἀγανακτεῖν — subject of the infinitives, not of εἴη|2026-12-22
+phaedo|67.4|ἄνδρα#1|sentence member|s|S|read in context: γελοῖον ἂν εἴη ἄνδρα … ζῆν … ἀγανακτεῖν — subject of the infinitives, not of εἴη|2026-12-22
+protagoras|356.5|τί#2|role_fixes.tsv||s¦‘what would have saved our life?’: subject of ἔσῳζεν; the word had no member before 2026-12-22 (a semicolon stuck to it), Claude (AI)|read in context: τί ἂν ἔσῳζεν ἡμῖν τὸν βίον; — subject; a stop stuck to the word had kept it from being found in GLAUx|2026-12-22
+protagoras|356.5|τί#2|sentence member|-|s|read in context: τί ἂν ἔσῳζεν ἡμῖν τὸν βίον; — subject; a stop stuck to the word had kept it from being found in GLAUx|2026-12-22
+protagoras|356.5|τί#2|source|-|X|read in context: τί ἂν ἔσῳζεν ἡμῖν τὸν βίον; — subject; a stop stuck to the word had kept it from being found in GLAUx|2026-12-22
+psymposium|202.4|τί#1|sentence member|-|n|read in context: τί οὖν ἄν, ἔφην, εἴη ὁ Ἔρως; — predicate noun; a stop stuck to the word had kept it from being found in GLAUx|2026-12-22
+psymposium|202.4|τί#1|source|-|X|read in context: τί οὖν ἄν, ἔφην, εἴη ὁ Ἔρως; — predicate noun; a stop stuck to the word had kept it from being found in GLAUx|2026-12-22
+psymposium|218.3|τί#1|role_fixes.tsv||s¦‘what exactly (has been decided)?’: subject of δέδοκται understood; the word had no member before 2026-12-22 (a semicolon stuck to it), Claude (AI)|read in context: ἅ μοι δέδοκται; — τί μάλιστα; ἔφη — subject of δέδοκται understood; a stop stuck to the word had kept it from being found in GLAUx|2026-12-22
+psymposium|218.3|τί#1|sentence member|-|s|read in context: ἅ μοι δέδοκται; — τί μάλιστα; ἔφη — subject of δέδοκται understood; a stop stuck to the word had kept it from being found in GLAUx|2026-12-22
+psymposium|218.3|τί#1|source|-|X|read in context: ἅ μοι δέδοκται; — τί μάλιστα; ἔφη — subject of δέδοκται understood; a stop stuck to the word had kept it from being found in GLAUx|2026-12-22
+sophist|245.2|πάθος#1|role_fixes.tsv||o¦object of ἔχον (πάθος ἔχον τὸ ὂν), not the subject of ἔσται; found by tools/detect_grammar.py, read by Claude (AI) 2026-12-22|read in context: πότερον δὴ πάθος ἔχον τὸ ὂν τοῦ ἑνὸς … ἕν τε ἔσται — object of ἔχον|2026-12-22
+sophist|245.2|πάθος#1|sentence member|s|o|read in context: πότερον δὴ πάθος ἔχον τὸ ὂν τοῦ ἑνὸς … ἕν τε ἔσται — object of ἔχον|2026-12-22
+statesman|276.4|ᾗ#1|form|ἧι|ᾗ|Burnet prints Ἧι at the opening of the speech (t. I, n489); lower case with iota subscript|2026-12-22
+theaetetus|162.1|φίλος#1|analysis|crasis of ὁ + ἀνήρ · adjective: nominative singular masculine|adjective: nominative singular masculine|φίλος ἁνήρ: the crasis belongs to ἁνήρ|2026-12-22
+theaetetus|162.1|φίλος#1|review status|a|i|φίλος ἁνήρ: the crasis belongs to ἁνήρ|2026-12-22
+theaetetus|162.1|φίλος#1|token_fixes.tsv||φίλος¦adjective: nominative singular masculine|φίλος ἁνήρ: the crasis belongs to ἁνήρ|2026-12-22
+theaetetus|172.4|ᾗ#1|form|ἧι|ᾗ|Burnet prints Ἧι at the opening of the speech (t. I, n316); lower case with iota subscript|2026-12-22
+theaetetus|186.5|ᾧ#1|form|ὧι|ᾧ|Burnet prints Ὧι at the opening of the speech (t. I, n336); lower case with iota subscript|2026-12-22
+theaetetus|210.2|παντάπασι#1|sentence member|-|d|read in context: οὐκ ἄξια τροφῆς; — παντάπασι μὲν οὖν — adverb; a semicolon stuck to the word had kept it from being found in GLAUx|2026-12-22
+theaetetus|210.2|παντάπασι#1|source|-|x|read in context: οὐκ ἄξια τροφῆς; — παντάπασι μὲν οὖν — adverb; a semicolon stuck to the word had kept it from being found in GLAUx|2026-12-22
