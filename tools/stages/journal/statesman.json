@@ -349,7 +349,7 @@
     "burnet": 16977,
     "mtp": 272
    },
-   "commit": "f4a6f8f",
+   "commit": "92d796c",
    "counts": {
     "accepted": 0,
     "fixed": 19,
@@ -357,7 +357,7 @@
     "unresolved": 0
    },
    "data": {
-    "statesman.json": "fc470a4cf913"
+    "statesman.json": "37dac742de7e"
    },
    "date": "2026-12-22",
    "decisions_sha": "63babb476ea7",
@@ -368,7 +368,7 @@
     {
      "checked": 272,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/statesman/A02/statesman/mtp statesman"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/4babddc8e098/statesman/A02/statesman/mtp statesman"
      ],
      "error": "",
      "exit": 0,
@@ -379,11 +379,11 @@
      "program_sha": "c465c1c543ec",
      "reports": {
       "statesman": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/statesman/A02/statesman/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/4babddc8e098/statesman/A02/statesman/mtp/diffs.tsv",
        "sha": "8c3e1edd8320"
       }
      },
-     "run_id": "b29f9115d243",
+     "run_id": "b33c9a745a22",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -393,7 +393,7 @@
     {
      "checked": 16977,
      "cmd": [
-      "python3 tools/burnet_compare.py statesman /tmp/gt/canonical-greekLit/data/tlg0059/tlg008/tlg0059.tlg008.perseus-grc2.xml /tmp/anagnosis_stages/f21e94f41fc6/statesman/A02/statesman/burnet"
+      "python3 tools/burnet_compare.py statesman /tmp/gt/canonical-greekLit/data/tlg0059/tlg008/tlg0059.tlg008.perseus-grc2.xml /tmp/anagnosis_stages/4babddc8e098/statesman/A02/statesman/burnet"
      ],
      "error": "",
      "exit": 0,
@@ -404,11 +404,11 @@
      "program_sha": "766f0df9873f",
      "reports": {
       "statesman": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/statesman/A02/statesman/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/4babddc8e098/statesman/A02/statesman/burnet.tsv",
        "sha": "32461de75d90"
       }
      },
-     "run_id": "b29f9115d243",
+     "run_id": "b33c9a745a22",
      "sources": {
       "perseus_grc": {
        "sha": "87c46a79067e"
@@ -416,8 +416,8 @@
      }
     }
    ],
-   "receipt_sha": "a5c33cabc5f1",
-   "reports_confirmed": "2026-12-22T14:30:58",
+   "receipt_sha": "b380b0d47f14",
+   "reports_confirmed": "2026-12-22T14:58:47",
    "rules": {
     "tools/text_corrections.tsv": "2a40fc5cba41"
    },
@@ -1346,46 +1346,46 @@
     "stage definition": "f64697de1a48",
     "stages.py:speaker_lines": "64c144d1f9b7",
     "tools/speaker_check.py": "fe7cab298971",
-    "tools/tr_check.py": "5fcf507e4a10"
+    "tools/tr_check.py": "18244b73ce97"
    },
    "checked": {
     "speakers": 1088
    },
-   "commit": "f4a6f8f",
+   "commit": "92d796c",
    "counts": {
-    "accepted": 2,
-    "fixed": 178,
-    "found": 180,
+    "accepted": 0,
+    "fixed": 179,
+    "found": 179,
     "unresolved": 0
    },
    "data": {
-    "statesman.json": "fc470a4cf913"
+    "statesman.json": "37dac742de7e"
    },
    "date": "2026-12-22",
-   "decisions_sha": "2250a3148c0e",
+   "decisions_sha": "074708b6c089",
    "evidence": "tools/stages/evidence/statesman/A05.decisions.tsv",
-   "items_sha": "14805f4a209a",
+   "items_sha": "0af40eb660ae",
    "mode": "delta",
    "producers": [
     {
      "checked": 1088,
      "cmd": [
-      "python3 tools/speaker_check.py statesman /tmp/anagnosis_stages/f21e94f41fc6/statesman/A02/statesman/burnet_speakers.json"
+      "python3 tools/speaker_check.py statesman /tmp/anagnosis_stages/4babddc8e098/statesman/A02/statesman/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
      "expected": 1088,
-     "found": 2,
+     "found": 1,
      "name": "speakers",
      "program": "tools/speaker_check.py",
      "program_sha": "fe7cab298971",
      "reports": {
       "statesman": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/statesman/A05/statesman/speakers.log",
-       "sha": "b157f42a1f0a"
+       "path": "/tmp/anagnosis_stages/4babddc8e098/statesman/A05/statesman/speakers.log",
+       "sha": "205c9e7c3cc6"
       }
      },
-     "run_id": "6fc9346204f1",
+     "run_id": "3573e135e0e5",
      "sources": {
       "perseus_grc": {
        "sha": "87c46a79067e"
@@ -1393,11 +1393,11 @@
      }
     }
    ],
-   "receipt_sha": "2097574cd5cc",
-   "reports_confirmed": "2026-12-22T14:31:26",
+   "receipt_sha": "643d029bc574",
+   "reports_confirmed": "2026-12-22T14:58:48",
    "rules": {
     "tools/tr_section_moves.tsv": "677902ce38f4",
-    "tools/tr_typos.tsv": "e3b0c44298fc"
+    "tools/tr_typos.tsv": "bdf781214526"
    },
    "snapshot": {
     "sections": {
@@ -2318,7 +2318,7 @@
      "ru:276b": "ca986afc1361",
      "ru:276c": "669b6982cf1f",
      "ru:276d": "1bfade551b1f",
-     "ru:276e": "235bd6a9d86e",
+     "ru:276e": "327319f37021",
      "ru:277a": "59ada2b7786f",
      "ru:277b": "d22600b87670",
      "ru:277c": "7ef0205474d1",

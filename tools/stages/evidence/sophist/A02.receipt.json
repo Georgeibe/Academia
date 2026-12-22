@@ -1,7 +1,7 @@
 {
- "commit": "f4a6f8f",
+ "commit": "92d796c",
  "data": {
-  "sophist.json": "c5fd1619690d"
+  "sophist.json": "c0444efb45ab"
  },
  "date": "2026-12-22",
  "items_sha": "9525da73e675",
@@ -10,7 +10,7 @@
   {
    "checked": 262,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/sophist/A02/sophist/mtp sophist"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/4babddc8e098/sophist/A02/sophist/mtp sophist"
    ],
    "error": "",
    "exit": 0,
@@ -21,11 +21,11 @@
    "program_sha": "c465c1c543ec",
    "reports": {
     "sophist": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A02/sophist/mtp/diffs.tsv",
+     "path": "/tmp/anagnosis_stages/4babddc8e098/sophist/A02/sophist/mtp/diffs.tsv",
      "sha": "d7ab20310aac"
     }
    },
-   "run_id": "fe6e73afa1ec",
+   "run_id": "9b4beaebd485",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -35,7 +35,7 @@
   {
    "checked": 16033,
    "cmd": [
-    "python3 tools/burnet_compare.py sophist /tmp/gt/canonical-greekLit/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/f21e94f41fc6/sophist/A02/sophist/burnet"
+    "python3 tools/burnet_compare.py sophist /tmp/gt/canonical-greekLit/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/4babddc8e098/sophist/A02/sophist/burnet"
    ],
    "error": "",
    "exit": 0,
@@ -46,11 +46,11 @@
    "program_sha": "766f0df9873f",
    "reports": {
     "sophist": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A02/sophist/burnet.tsv",
+     "path": "/tmp/anagnosis_stages/4babddc8e098/sophist/A02/sophist/burnet.tsv",
      "sha": "810d31c5637c"
     }
    },
-   "run_id": "fe6e73afa1ec",
+   "run_id": "9b4beaebd485",
    "sources": {
     "perseus_grc": {
      "sha": "83a44ba4eb09"
@@ -58,7 +58,7 @@
    }
   }
  ],
- "run_id": "fe6e73afa1ec",
+ "run_id": "9b4beaebd485",
  "snapshot": {
   "greek": {
    "216.1": "6ddf689f4a71",

@@ -420,7 +420,7 @@
     "burnet": 22521,
     "mtp": 343
    },
-   "commit": "f4a6f8f",
+   "commit": "92d796c",
    "counts": {
     "accepted": 0,
     "fixed": 20,
@@ -428,7 +428,7 @@
     "unresolved": 0
    },
    "data": {
-    "theaetetus.json": "86667e5c4e43"
+    "theaetetus.json": "14748c437788"
    },
    "date": "2026-12-22",
    "decisions_sha": "8c154cb57881",
@@ -439,7 +439,7 @@
     {
      "checked": 343,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A02/theaetetus/mtp theaetetus"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/4babddc8e098/theaetetus/A02/theaetetus/mtp theaetetus"
      ],
      "error": "",
      "exit": 0,
@@ -450,11 +450,11 @@
      "program_sha": "c465c1c543ec",
      "reports": {
       "theaetetus": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A02/theaetetus/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/4babddc8e098/theaetetus/A02/theaetetus/mtp/diffs.tsv",
        "sha": "2ee42036b38d"
       }
      },
-     "run_id": "43592bd1d99d",
+     "run_id": "d924c3d29397",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -464,7 +464,7 @@
     {
      "checked": 22521,
      "cmd": [
-      "python3 tools/burnet_compare.py theaetetus /tmp/gt/canonical-greekLit/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A02/theaetetus/burnet"
+      "python3 tools/burnet_compare.py theaetetus /tmp/gt/canonical-greekLit/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/4babddc8e098/theaetetus/A02/theaetetus/burnet"
      ],
      "error": "",
      "exit": 0,
@@ -475,11 +475,11 @@
      "program_sha": "766f0df9873f",
      "reports": {
       "theaetetus": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A02/theaetetus/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/4babddc8e098/theaetetus/A02/theaetetus/burnet.tsv",
        "sha": "0a19cb379151"
       }
      },
-     "run_id": "43592bd1d99d",
+     "run_id": "d924c3d29397",
      "sources": {
       "perseus_grc": {
        "sha": "b1457d6fe4b3"
@@ -487,8 +487,8 @@
      }
     }
    ],
-   "receipt_sha": "c0550f303ca6",
-   "reports_confirmed": "2026-12-22T14:30:53",
+   "receipt_sha": "196953f40fc9",
+   "reports_confirmed": "2026-12-22T14:58:41",
    "rules": {
     "tools/text_corrections.tsv": "d0275a6141a7"
    },
@@ -1630,31 +1630,31 @@
     "stage definition": "f64697de1a48",
     "stages.py:speaker_lines": "64c144d1f9b7",
     "tools/speaker_check.py": "fe7cab298971",
-    "tools/tr_check.py": "5fcf507e4a10"
+    "tools/tr_check.py": "18244b73ce97"
    },
    "checked": {
     "speakers": 1372
    },
-   "commit": "f4a6f8f",
+   "commit": "92d796c",
    "counts": {
-    "accepted": 3,
-    "fixed": 242,
-    "found": 245,
+    "accepted": 0,
+    "fixed": 248,
+    "found": 248,
     "unresolved": 0
    },
    "data": {
-    "theaetetus.json": "86667e5c4e43"
+    "theaetetus.json": "14748c437788"
    },
    "date": "2026-12-22",
-   "decisions_sha": "1c62885f543f",
+   "decisions_sha": "4d7e91213617",
    "evidence": "tools/stages/evidence/theaetetus/A05.decisions.tsv",
-   "items_sha": "351619ec7929",
+   "items_sha": "6f1591d019f2",
    "mode": "delta",
    "producers": [
     {
      "checked": 1372,
      "cmd": [
-      "python3 tools/speaker_check.py theaetetus /tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A02/theaetetus/burnet_speakers.json"
+      "python3 tools/speaker_check.py theaetetus /tmp/anagnosis_stages/4babddc8e098/theaetetus/A02/theaetetus/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1665,11 +1665,11 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "theaetetus": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A05/theaetetus/speakers.log",
+       "path": "/tmp/anagnosis_stages/4babddc8e098/theaetetus/A05/theaetetus/speakers.log",
        "sha": "8bbd86a4bb72"
       }
      },
-     "run_id": "b3c25faaa866",
+     "run_id": "76e86aa1a49d",
      "sources": {
       "perseus_grc": {
        "sha": "b1457d6fe4b3"
@@ -1677,11 +1677,11 @@
      }
     }
    ],
-   "receipt_sha": "335f06210ed2",
-   "reports_confirmed": "2026-12-22T14:31:25",
+   "receipt_sha": "dd002a3f73c9",
+   "reports_confirmed": "2026-12-22T14:58:42",
    "rules": {
-    "tools/tr_section_moves.tsv": "b935c19574eb",
-    "tools/tr_typos.tsv": "e2db73776695"
+    "tools/tr_section_moves.tsv": "e9413e5b179b",
+    "tools/tr_typos.tsv": "bdd7e2e87d71"
    },
    "snapshot": {
     "sections": {
@@ -2720,8 +2720,8 @@
      "ru:142a": "428c0e1c9661",
      "ru:142b": "c6ba24fb2cc5",
      "ru:142c": "725ec3db228f",
-     "ru:142d": "200d9cfb5a61",
-     "ru:143a": "7b82c1ec0413",
+     "ru:142d": "de6135dbc2ab",
+     "ru:143a": "121daf9dfcce",
      "ru:143b": "8a2ce8083338",
      "ru:143c": "d3f13c1bb97f",
      "ru:143d": "59b016f86285",
@@ -2889,12 +2889,12 @@
      "ru:176a": "93be926c5323",
      "ru:176b": "b93beb62234b",
      "ru:176c": "61c93a3ba1f2",
-     "ru:176d": "587c6eb800e2",
-     "ru:176e": "8294ce5fd7e4",
+     "ru:176d": "bf0e52f2bbcf",
+     "ru:176e": "823ff5e1002c",
      "ru:177a": "98f7561dd06f",
-     "ru:177b": "b2a1a128e316",
+     "ru:177b": "430abd96ec97",
      "ru:177c": "11db5d65fd0e",
-     "ru:177d": "9c65f010de07",
+     "ru:177d": "51286adf9dda",
      "ru:177e": "82b2f6134ba0",
      "ru:178a": "4d0bb6192fd0",
      "ru:178b": "9b17b1fc4b64",
