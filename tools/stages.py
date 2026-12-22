@@ -242,9 +242,13 @@ def src_sha(name, work):
     if name == 'glaux_dir' and glaux_of(work): return fsha(os.path.join(p, glaux_of(work)[0] + '.xml'))    # the one file this text is read from
     if s_.get('suffix'): return h('+'.join(fsha(os.path.join(p, x + s_['suffix'])) for x in s_['files'][work].split('+')))
     return fsha(os.path.join(p, s_['probe']) if s_.get('probe') else p)
-def pin_of(name, work): p = sources().get(name, {}).get('pin', {}); return p.get(work, p.get('*'))
+def pin_of(name, work):
+    """the version (hash) checks of this text are made with: its own, its work's (anabasis for anabasis-3), or the common one"""
+    p = sources().get(name, {}).get('pin', {}); return p.get(work) or p.get(re.sub(r'-\d+$', '', work)) or p.get('*')
 def set_pin(name, work, sha):
-    S = sources(); S[name].setdefault('pin', {})['*' if '{f}' not in S[name].get('path', '') and name != 'glaux_dir' and not S[name].get('suffix') else work] = sha
+    # per_work: a program built from source or a database (Morpheus, Lemming). That another build gives the same reports on some works
+    # proves nothing for other words, so a build is accepted for the works it is run on, and the records of the others stay with theirs.
+    S = sources(); S[name].setdefault('pin', {})['*' if not (S[name].get('per_work') and work != '*') and '{f}' not in S[name].get('path', '') and name != 'glaux_dir' and not S[name].get('suffix') else work] = sha
     open(os.path.join(SD, 'sources.json'), 'w', encoding='utf8').write(json.dumps(S, ensure_ascii=False, indent=1) + '\n')
 
 # ---------- producers: the programs whose reports are the item lists ----------
@@ -560,6 +564,8 @@ def cmd_exec(a):
     out = os.path.join(OUT, h(ROOT), a.work, a.stage); os.makedirs(out, exist_ok=True); os.makedirs(os.path.dirname(evp(a.work, a.stage, 'items')), exist_ok=True)
     fp = fingerprints(a.work); items = []; prods = []; rp = evp(a.work, a.stage, 'receipt.json'); run_id = os.urandom(6).hex()
     def block(why):
+        if a.stage in journal(a.work)['stages'] and verify(a.work, a.stage, reg, journal(a.work), fp, wk['state'] == 'legacy')[0] == 'PASS':      # nothing it covers changed: the evidence of the recorded run stays
+            print(f'{a.work} {a.stage}: BLOCKED, not run again — {why}. The recorded PASS stands: nothing it covers has changed.'); return 1
         json.dump({'blocked': why, 'date': datetime.date.today().isoformat()}, open(rp, 'w'), indent=1); print(f'{a.work} {a.stage}: BLOCKED — {why}'); return 1
     if not st.get('producers'): return block('the stage names no program')
     P = parts(a.work); only = set((getattr(a, 'book', None) or '').split(',')) - {''}; prev = read_items(a.work, a.stage)
@@ -674,7 +680,8 @@ def cmd_pin(a):
     name, work = a.work, a.stage or '*'                                       # argparse: pin SOURCE [WORK]
     sha = src_sha(name, work)
     if not sha: sys.exit('source not available')
-    set_pin(name, work, sha); print(f'{name}: pinned {sha}'); return 0
+    if sources()[name].get('per_work') and work == '*': sys.exit(f'refused: name the work (stages.py pin {name} WORK). A build is accepted for one work at a time; the others keep the version their records were made with')
+    set_pin(name, work, sha); print(f'{name}: pinned {sha}' + (f' for {work}' if work != '*' else '')); return 0
 def cmd_na(a):
     reg = registry(); prof = works()[a.work]['profile']
     if a.stage not in reg['profiles'][prof].get('na_allowed', []) or not a.reason.strip(): sys.exit(f'refused: {a.stage} cannot be "not applicable" for profile {prof} (or no reason given)')

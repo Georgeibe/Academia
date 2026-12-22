@@ -113,10 +113,11 @@
   "env": "MORPHEUS",
   "path": "/home/claude/morpheus",
   "probe": "bin/cruncher",
-  "about": "Morpheus built from source (perseids-tools/morpheus)",
+  "about": "Morpheus built from source (perseids-tools/morpheus). Another build has another hash even from the same source: accept it for a work with stages.py pin morpheus WORK",
   "pin": {
    "*": "e7c5f1c318a3"
-  }
+  },
+  "per_work": true
  },
  "lemming_db": {
   "env": "LEMDB",
@@ -124,7 +125,8 @@
   "about": "Lemming lemmatizer database",
   "pin": {
    "*": "8c2d65794591"
-  }
+  },
+  "per_work": true
  },
  "print_scans": {
   "env": "ANAGNOSIS_SCANS",
