@@ -13,6 +13,7 @@ echo "== verb tables";      python3 tools/verbs/test_gen.py | tail -1; [ "${PIPE
 python3 tools/verbs/apply_hand.py --check || rc=1
 echo "== other analyses";  python3 tools/test_alt_forms.py || rc=1
 echo "== tool fixes";      python3 tools/test_fixes.py || rc=1
+echo "== Xenophon comparisons"; python3 tools/test_xenophon.py || rc=1
 echo "== stage gate";      python3 tools/test_stages.py | tail -4; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
 echo "== provenance";       python3 tools/test_provenance.py | tail -3; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
 python3 tools/eval/verbs_vs_lemming.py /tmp/verbs_vs_lemming.tsv 2>&1 | tail -1; [ "${PIPESTATUS[0]}" = 0 ] || rc=1

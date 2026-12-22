@@ -16,7 +16,8 @@
   "tools/test_browser.py",
   "tools/test_stages.py",
   "tools/test_alt_forms.py",
-  "tools/test_fixes.py"
+  "tools/test_fixes.py",
+  "tools/test_xenophon.py"
  ],
  "stages": {
   "A01": {
@@ -328,11 +329,57 @@
    "about": "Plato: base text MTP, cards GLAUx, compared with Perseus/Burnet and the scan of Burnet"
   },
   "prose": {
-   "about": "other authors with a GLAUx/Perseus text (Xenophon)",
+   "about": "other authors with a GLAUx/Perseus text (Xenophon). \"stages\" replaces parts of a stage for these texts: the text is compared with Marchant as typed by Perseus AND with the OCR of the printed book (site, GLAUx and Perseus share one typing); the translations carry no speaker names, so their cuts are compared with the Greek sections",
    "na": {
     "A03": "critical signs are taken over only for Burnet's Plato"
    },
-   "na_allowed": []
+   "na_allowed": [],
+   "stages": {
+    "A02": {
+     "title": "textual comparison with Marchant (Perseus and the printed book), every difference read on the printed page",
+     "tools": [
+      "tools/burnet_compare.py"
+     ],
+     "producers": [
+      {
+       "name": "edition",
+       "program": "tools/burnet_compare.py",
+       "cmd": "python3 tools/burnet_compare.py {work} {src:perseus_grc} {out}/edition",
+       "sources": [
+        "perseus_grc"
+       ],
+       "report": "{out}/edition.tsv",
+       "parser": "edition_tsv"
+      },
+      {
+       "name": "print",
+       "program": "tools/print_compare.py",
+       "cmd": "python3 tools/print_compare.py compare {work} {src:print_scans} {out}/print",
+       "sources": [
+        "print_scans"
+       ],
+       "report": "{out}/print.tsv",
+       "parser": "print_tsv"
+      }
+     ]
+    },
+    "A05": {
+     "title": "translations: complete, cut where the Greek sections are cut",
+     "depends": [
+      "tr",
+      "sections",
+      "greek"
+     ],
+     "producers": [
+      {
+       "name": "cuts",
+       "program": "tools/tr_align.py",
+       "cmd": "python3 tools/tr_align.py --greek {work}",
+       "parser": "cuts"
+      }
+     ]
+    }
+   }
   },
   "study": {
    "about": "study texts tagged by the site itself",
@@ -379,6 +426,62 @@
     "source": "Xenophontis opera omnia, recogn. E. C. Marchant, t. III: Expeditio Cyri, Oxonii, e typographeo Clarendoniano, 1904 (Scriptorum classicorum bibliotheca Oxoniensis; the volume has no page numbers: VI. iii. 13–19). Scan: Internet Archive, xenophontisopera03xeno. The same order with double numbering in the electronic text (GLAUx / Perseus).",
     "verified_on_print": "2026-12-21, on the page images (leaves n202 and n203 of that scan), by Claude (AI): the margin has 13, 16 (14), 17 (15), 18 (16), 14 (17), 15 (18), 19, 20 in this order, as on the site; apparatus: «sectionum ordinem turbatum restituit Rehdantz : in codd. §§ 14, 15 sequuntur κινδυνεύ(σ)ωμεν, nisi quod ταῦτ’ εἰπὼν ἡγεῖτο (§ 15) ante οἱ δὲ ἱππεῖς (§ 19) ponitur». Line: tools/stages/print_checks.tsv anabasis-6|3.13-19"
    }
+  }
+ },
+ "reuse": {
+  "_about": "What the outcome of a program depends on besides its own code, parser, command and sources: data = fields of the data file (absent = the whole file), scope work = all books, inputs = files of the repository (.tsv: only this text's lines), sources = further external sources. Only programs listed here may be taken over from an earlier run (stages.py reusable).",
+  "tools/burnet_compare.py": {
+   "data": [
+    "scheme",
+    "pages",
+    "W"
+   ]
+  },
+  "tools/print_compare.py": {
+   "data": [
+    "scheme",
+    "pages",
+    "W"
+   ],
+   "inputs": [
+    "tools/burnet_compare.py"
+   ]
+  },
+  "tools/tr_align.py": {
+   "data": [
+    "pages",
+    "W",
+    "L",
+    "tr"
+   ],
+   "scope": "work"
+  },
+  "tools/eval/mtp_corpus_compare.py": {},
+  "tools/morph_check.py": {
+   "data": [
+    "pages",
+    "W",
+    "L",
+    "P"
+   ]
+  },
+  "tools/eval/lemming_six.py": {
+   "data": [
+    "pages",
+    "W",
+    "L",
+    "P"
+   ],
+   "inputs": [
+    "tools/eval/lemming_six_flag.py",
+    "tools/morph_check.py",
+    "tools/token_select.py",
+    "tools/roles.py",
+    "tools/token_fixes.tsv"
+   ],
+   "sources": [
+    "glaux_dir"
+   ]
   }
  }
 }

@@ -12,6 +12,9 @@ No source, no program, no report = BLOCKED. Zero differences count only after a 
   stages.py run WORK STAGE                automatic stage
   stages.py exec WORK STAGE [--full]      reviewed stage: run its programs, write the item list and the receipt
                                           (a legacy text: only what changed since the baseline, unless --full)
+         [--book N[,N]] [--fresh]         a work in several files: run only these books now; the stage stays open until every book was run.
+                                          A run whose program, inputs, source and data are unchanged is taken over, not repeated
+                                          (registry.json "reuse"); --fresh runs everything again
   stages.py decide WORK STAGE (--id ID | --match GLOB) --verdict fixed|accepted|unresolved [--ref FILE:KEY] [--note …] [--replace]
   stages.py record WORK STAGE [--type ai|human]
   stages.py token WORK STAGE              the code a person puts into his own line of tools/stages/human_signoff.tsv
@@ -38,6 +41,9 @@ def rows(p, sep='|'):
     if not os.path.exists(p): return []
     return [l.rstrip('\n').split(sep) for l in open(p, encoding='utf8') if l.strip() and not l.startswith('#')]
 def registry(): return json.load(open(os.path.join(SD, 'registry.json'), encoding='utf8'))
+def stage(reg, work, sid):
+    """the stage as it applies to this text: a profile may replace programs and dependencies (registry.json profiles.PROFILE.stages)"""
+    prof = works().get(work, {}).get('profile'); return dict(reg['stages'][sid], **reg['profiles'].get(prof, {}).get('stages', {}).get(sid, {}))
 def works(): return {r[0]: {'profile': r[1], 'state': r[2]} for r in rows(os.path.join(SD, 'works.tsv'))}
 def site_texts(): return re.findall(r"^\s*\{ id: '([a-z0-9]+)'", open(os.path.join(ROOT, 'js', 'app.js'), encoding='utf8').read(), re.M)
 def data_files(work):
@@ -221,16 +227,19 @@ def src_path(name, work):
         f = s_.get('files', {}).get(work)
         if not f: return None
         t = t.replace('{f}', f)
+    if s_.get('suffix'):       # a folder with the files of several texts: all files named for this one must be there
+        return t if s_.get('files', {}).get(work) and all(os.path.exists(os.path.join(t, x + s_['suffix'])) for x in s_['files'][work].split('+')) else None
     p = os.path.join(t, s_['probe']) if s_.get('probe') else t
     return t if os.path.exists(p) else None
 def src_sha(name, work):
     p = src_path(name, work); s_ = sources().get(name, {})
     if not p: return None
     if name == 'glaux_dir' and glaux_of(work): return fsha(os.path.join(p, glaux_of(work)[0] + '.xml'))    # the one file this text is read from
+    if s_.get('suffix'): return h('+'.join(fsha(os.path.join(p, x + s_['suffix'])) for x in s_['files'][work].split('+')))
     return fsha(os.path.join(p, s_['probe']) if s_.get('probe') else p)
 def pin_of(name, work): p = sources().get(name, {}).get('pin', {}); return p.get(work, p.get('*'))
 def set_pin(name, work, sha):
-    S = sources(); S[name].setdefault('pin', {})['*' if '{f}' not in S[name].get('path', '') and name != 'glaux_dir' else work] = sha
+    S = sources(); S[name].setdefault('pin', {})['*' if '{f}' not in S[name].get('path', '') and name != 'glaux_dir' and not S[name].get('suffix') else work] = sha
     open(os.path.join(SD, 'sources.json'), 'w', encoding='utf8').write(json.dumps(S, ensure_ascii=False, indent=1) + '\n')
 
 # ---------- producers: the programs whose reports are the item lists ----------
@@ -292,6 +301,23 @@ def par_mtp(X, log):
 def par_burnet(X, log):
     it = [(f'burnet:{X.name}:{r[1]}:{r[0].replace(" ", "_")}:{h("|".join(r[2:4]))[:6]}', f'sec:{X.steph(r[1])}', f'{r[0]}: site «{r[2]}» / Burnet «{r[3]}»') for r in rows(os.path.join(X.out, 'burnet.tsv'), '\t')[1:]]
     m = re.search(r'(\d+) site tokens', log); return it, int(m.group(1)) if m else 0, sum(len([t for t in s_[1].split() if re.search(r'\w', t)]) for p in X.d['pages'] for s_ in p[1])
+def nth(it):
+    """the same difference twice in one section: number the second one, so that each place keeps a decision of its own"""
+    n = {}; out = []
+    for i, k, w_ in it: n[i] = n.get(i, 0) + 1; out.append((i if n[i] == 1 else f'{i}~{n[i]}', k, w_))
+    return out
+def par_edition(X, log):
+    """burnet_compare.py for an edition in books, chapters and sections (Marchant's Xenophon as typed by Perseus)"""
+    it = [(f'edition:{X.name}:{r[1]}:{r[0].replace(" ", "_")}:{h("|".join(r[2:4]))[:6]}', f'sec:{X.pre}{r[1]}', f'{r[0]}: site «{r[2]}» / Perseus «{r[3]}»') for r in rows(os.path.join(X.out, 'edition.tsv'), '\t')[1:]]
+    return nth(it), *count_words(X, log)
+def count_words(X, log):
+    m = re.search(r'(\d+) site tokens', log) or re.search(r', (\d+) looked up', log); return int(m.group(1)) if m else 0, sum(len([t for t in s_[1].split() if re.search(r'\w', t)]) for p in X.d['pages'] for s_ in p[1])
+def par_print(X, log):
+    it = [(f'print:{X.name}:{r[1]}:{r[0].replace(" ", "_")}:{h("|".join(r[2:4]))[:6]}', f'sec:{X.pre}{r[1]}', f'{r[0]}: site «{r[2]}» / print (OCR) «{r[3]}» · word {r[4]} · {r[5]}') for r in rows(os.path.join(X.out, 'print.tsv'), '\t')[1:]]
+    return nth(it), *count_words(X, log)
+def par_cuts(X, log):
+    it = [(f'cut:{X.name}:{r[1]}:{r[2]}:{h("|".join(r[3:]))[:6]}', f'tr:{X.pre}{r[1]}:{r[2]}', f'{r[3]} words (gain {r[4]}): {r[5]}') for r in (l.split('\t') for l in log.splitlines()) if len(r) == 6 and r[0] == X.name]
+    m = re.search(r'^CHECKED\t(\d+)', log, re.M); return it, int(m.group(1)) if m else 0, X.nsec() * len(X.d.get('tr') or {})
 def par_signs(X, log):
     it = [(f'sign:{X.name}:{r[1]}:{r[2]}:{h(r[3])[:6]}', f'sec:{X.pre}{r[1]}', f'{r[2]}: «{r[3]}» — {r[4]}') for r in rows(os.path.join(ROOT, 'tools', 'critical_signs.tsv')) if r[0] == X.name]
     m = re.search(rf'CHECKED\t{X.name}\t(\d+)', log); return it, int(m.group(1)) if m else 0, X.nsec()
@@ -313,7 +339,7 @@ def par_generic(X, log):
             i, k, w_ = (l.split('\t') + ['', ''])[1:4]; kk, _, rest = k.partition(':'); it.append((i, f'{kk}:{X.pre}{rest}' if kk in ('sec', 'lemma', 'form') else k, w_))
     m = re.search(r'^CHECKED\t(\d+)', log, re.M); return it, int(m.group(1)) if m else 0, X.nsec()
 PRODUCERS = {'align_glaux': prod_align_glaux, 'new_lemmas': prod_new_lemmas}
-PARSERS = {'mtp_diffs': par_mtp, 'burnet_tsv': par_burnet, 'critical_signs': par_signs, 'speaker_lines': par_speakers, 'morph_tsv': par_morph, 'lemming_flagged': par_lemming, 'generic': par_generic}
+PARSERS = {'mtp_diffs': par_mtp, 'burnet_tsv': par_burnet, 'critical_signs': par_signs, 'speaker_lines': par_speakers, 'morph_tsv': par_morph, 'lemming_flagged': par_lemming, 'generic': par_generic, 'edition_tsv': par_edition, 'print_tsv': par_print, 'cuts': par_cuts}
 
 def algo(st):
     """hashes of everything that decides the outcome of the stage: programs, built-in functions, the stage's own definition"""
@@ -349,10 +375,12 @@ def ref_ok(ref):
 def reports_state(work, sid, rc):
     """'ok' if every report of the recorded run is on disk, unchanged and written by that run; else what is wrong"""
     run = os.path.join(OUT, h(ROOT), work, sid, 'RUN.json')
+    if rc.get('producers') and all((p.get('parts', {}).get(n) or {}).get('confirmed') for p in rc['producers'] for n in p.get('reports', {'?': 0})): return 'ok'
     if not os.path.exists(run): return 'missing: the reports of the run are not on disk'
     if json.load(open(run)).get('run_id') != rc.get('run_id'): return 'changed: the reports on disk belong to another run than the receipt'
     for p in rc.get('producers', []):
         for name, r in p.get('reports', {}).items():
+            if (p.get('parts', {}).get(name) or {}).get('confirmed'): continue        # taken over from a recorded PASS: its report was confirmed then (see reusable)
             if not os.path.exists(r['path']): return f'missing: report of {p["name"]} ({name})'
             if fsha(r['path']) != r['sha']: return f'changed: report of {p["name"]} ({name}) is not the one the run wrote'
     return 'ok'
@@ -363,6 +391,7 @@ def evaluate(work, sid, st, fp=None, legacy=False, strict=False):
     if rc.get('blocked'): return {'status': 'BLOCKED', 'why': rc['blocked']}
     if rc.get('items_sha') != fsha(evp(work, sid, 'items')): return {'status': 'FAIL', 'why': 'the item list is not the one the programs wrote (edited or missing): run exec again'}
     want = [p['name'] for p in st.get('producers', [])]; got = {p['name']: p for p in rc.get('producers', [])}
+    names = [os.path.basename(f)[:-5] for f in data_files(work)]; norun = {n: [x for x in names if x not in got[n].get('reports', {})] for n in want if n in got}
     for n in want:          # in both modes: the comparison must have run, over the whole text
         p = got.get(n)
         if not p: return {'status': 'BLOCKED', 'why': f'program {n} was not run'}
@@ -389,7 +418,14 @@ def evaluate(work, sid, st, fp=None, legacy=False, strict=False):
     todo = [i['id'] for i in items if i['id'] not in dec]; pre = [e for b in st.get('builtin', []) for e in BUILTIN[b](work)[0]]
     res = {'counts': c, 'undecided': len(todo), 'next': todo[:5], 'mode': rc['mode'], 'receipt_sha': fsha(rp), 'items_sha': rc['items_sha'], 'decisions_sha': fsha(evp(work, sid, 'decisions')),
            'checked': {p['name']: p['checked'] for p in rc.get('producers', [])}}
+    if len(names) > 1:            # per book: found, not decided; or not run yet
+        of = lambda n: re.search(r'-(\d+)$', n).group(1); res['books'] = {of(n): 'not run' if any(n in v for v in norun.values()) else [0, 0] for n in names}
+        for i in items:
+            b = re.split(r':', i['key'] + '::')[1] if i['key'] != 'text' else ''
+            if isinstance(res['books'].get(b), list): res['books'][b][0] += 1; res['books'][b][1] += i['id'] not in dec
+    if any(norun.values()): res['not_run'] = [n for n in names if any(n in v for v in norun.values())]
     if bad or pre: res.update(status='FAIL', why='; '.join((bad + pre)[:6]) + (f' … ({len(bad + pre)} in all)' if len(bad + pre) > 6 else ''))
+    elif res.get('not_run'): res.update(status='IN_PROGRESS', why=f'not run yet for {", ".join(res["not_run"])}; of the rest {len(todo)} of {len(items)} items not decided' + (f'; next: {", ".join(todo[:3])}' if todo else ''))
     elif todo: res.update(status='IN_PROGRESS', why=f'{len(todo)} of {len(items)} items not decided' + (f' ({old} earlier decisions no longer apply: the passage changed)' if old else '') + f'; next: {", ".join(todo[:3])}')
     elif c['unresolved']: res.update(status='FAIL', why=f'{c["unresolved"]} unresolved')
     else: res['status'] = 'PASS'
@@ -402,7 +438,7 @@ def signed(work, sid, st, fp=None):
 def required(reg, prof): return [s for s in reg['stages'] if s not in reg['profiles'][prof].get('na', {})]
 def verify(work, sid, reg, j, fp=None, legacy=False):
     """(status, reason): the recorded entry checked again against evidence, data, programs and sources"""
-    st = reg['stages'][sid]; e = j['stages'].get(sid); fp = fp or fingerprints(work)
+    st = stage(reg, work, sid); e = j['stages'].get(sid); fp = fp or fingerprints(work)
     if not e:
         if st['kind'] == 'reviewed' and os.path.exists(evp(work, sid, 'receipt.json')):      # programs ran, nothing recorded yet: say how far the review is
             r = evaluate(work, sid, st, fp, legacy); return ('IN_PROGRESS' if r['status'] == 'PASS' else r['status']), (r.get('why') or 'every item decided: record the stage')
@@ -441,17 +477,20 @@ def cmd_status(a):
             b = baseline(work, reg); ch = changed(b, fp, COMPS) if b else {}; need = {c for c, v in ch.items() if v}
             print('  legacy: ' + ('unchanged since the baseline: nothing required' if not need else 'changed since the baseline: ' + ', '.join(f'{c} ×{len(ch[c])}' for c in sorted(need))))
         for sid in reg['stages']:
-            st = reg['stages'][sid]
+            st = stage(reg, work, sid)
             if sid in reg['profiles'][wk[work]['profile']].get('na', {}): print(f'  {sid} NOT_APPLICABLE  {st["title"]}: {reg["profiles"][wk[work]["profile"]]["na"][sid]}'); continue
             s, why = verify(work, sid, reg, j, fp, leg) if fp else ('PENDING', 'no data')
             req = need is None or bool(need & set(st['depends'])); e = j['stages'].get(sid, {})
             tail = f'  [{e.get("type")}, {e.get("mode", "full")}, {e.get("date")}' + (f', {json.dumps(e["counts"])}' if 'counts' in e else '') + (f', checked {json.dumps(e["checked"])}' if e.get('checked') else '') + ']' if s == 'PASS' else ''
             print(f'  {sid} {s:<14} {st["title"]}' + ('' if req else '  (not required: nothing it covers changed)') + (f' — {why}' if why and (req or s != "PENDING") else '') + tail)
+            if st['kind'] == 'reviewed' and len(data_files(work)) > 1 and os.path.exists(evp(work, sid, 'receipt.json')):
+                bk = evaluate(work, sid, st, fp, leg).get('books')
+                if bk: print('       books: ' + ', '.join(f'{b}: {v if v == "not run" else f"{v[0]} items, {v[1]} open"}' for b, v in bk.items()))
             if req and s not in ('PASS', 'NOT_APPLICABLE') and not nxt: nxt = sid
         print(f'  → next: {nxt} ({reg["stages"][nxt]["kind"]}; reference: {reg["stages"][nxt].get("ref", "")})' if nxt else '  → nothing to do: every required stage is PASS and current')
     return 0
 def cmd_run(a):
-    reg = registry(); st = reg['stages'][a.stage]
+    reg = registry(); st = stage(reg, a.work, a.stage)
     if st['kind'] != 'auto': sys.exit(f'{a.stage} is a reviewed stage: use exec / decide / record')
     out, ok, exits, checked = [], True, {}, {}
     for b in st.get('builtin', []):
@@ -469,8 +508,44 @@ def changed_keys(base, fp, comps):
     for c, ks in changed(base, fp, comps).items():
         for k in ks: out.setdefault('text' if c == 'sections' else f'{kind.get(c, "sec")}:{k}', []).append((c, fp[c].get(k, 'gone')))
     return out
+# ---------- runs that need not be repeated ----------
+def run_key(p, name, work, reg):
+    """everything the outcome of one program on one data file depends on, or None if the registry does not say what that is"""
+    ru = reg.get('reuse', {}).get(p.get('program'))
+    if ru is None: return None
+    def mine(f):         # of a table of fixes only this text's lines count
+        t = os.path.join(ROOT, f)
+        if not f.endswith('.tsv') or not os.path.exists(t): return fsha(t)
+        return h(''.join(l for l in open(t, encoding='utf8') if {name, work} & set(re.split(r'[|\t]', l.rstrip('\n'))[:2])))
+    data = [d for _, n, d in parts(work) if n == name or ru.get('scope') == 'work']
+    ext = {n: src_or_pin(n, name) for n in [*p.get('sources', []), *ru.get('sources', [])]}
+    if any(v is None for v in ext.values()): return None
+    return jh({'program': fsha(os.path.join(ROOT, p['program'])), 'parser': h(inspect.getsource(PARSERS[p['parser']])), 'cmd': p['cmd'], 'sources': ext, 'inputs': {f: mine(f) for f in ru.get('inputs', [])},
+               'data': [{k: d.get(k) for k in ru['data']} if ru.get('data') else d for d in data]})
+def src_or_pin(n, name): return pin_of(n, name) or src_sha(n, name)                # a source that is not at hand: the version pinned is the one that was used
+def reusable(p, X, work, sid, st, reg, multi):
+    """an earlier run of this program on this data file that still holds: (old producer record, 'disk' | 'confirmed'), or None.
+    disk: the reports of the last run are there, unchanged. confirmed: they are gone (another machine), but the stage was recorded as
+    PASS while they were there, and receipt and item list are still the recorded ones."""
+    rp = evp(work, sid, 'receipt.json')
+    if not os.path.exists(rp): return None
+    rc = json.load(open(rp, encoding='utf8')); old = next((q for q in rc.get('producers', []) if q['name'] == p['name']), None)
+    if rc.get('blocked') or not old or X.name not in old.get('reports', {}) or rc.get('items_sha') != fsha(evp(work, sid, 'items')): return None
+    e = journal(work)['stages'].get(sid, {}); part = old.get('parts', {}).get(X.name); key = run_key(p, X.name, work, reg)
+    if part:
+        if not key or part['key'] != key or part['exit'] or part['checked'] != part['expected']: return None
+        rep = old['reports'][X.name]; run = os.path.join(OUT, h(ROOT), work, sid, 'RUN.json'); log = os.path.join(X.out, p['name'] + '.log')
+        if not part.get('confirmed') and os.path.exists(run) and json.load(open(run)).get('run_id') == rc['run_id'] and fsha(rep['path']) == rep['sha'] and fsha(log) == part['log_sha']: return old, 'disk'
+    else:             # a receipt written before parts were kept (2026-12-22): the recorded hashes must show that nothing it depends on changed
+        ru = reg.get('reuse', {}).get(p.get('program')); al = e.get('algo', {}); f = X.name + '.json'
+        if ru is None or multi or old['exit'] or old['checked'] != old['expected'] or not key: return None
+        if old['program_sha'] != fsha(os.path.join(ROOT, p['program'])) or al.get(f'stages.py:{p["parser"]}') != h(inspect.getsource(PARSERS[p['parser']])) or al.get('stage definition') != algo(st)['stage definition']: return None
+        if any(src_or_pin(n, X.name) != old['sources'].get(n, {}).get('sha') for n in p.get('sources', [])) or rc.get('data', {}).get(f) != fsha(os.path.join(ROOT, 'data', f)): return None
+        if ru.get('sources') or (ru.get('inputs') and git('diff', '--quiet', rc.get('commit') or 'none', '--', *ru['inputs']).returncode): return None
+    if rc['mode'] == 'full' and e.get('status') == 'PASS' and e.get('reports_confirmed') and e.get('receipt_sha') == fsha(rp) and e.get('items_sha') == rc['items_sha']: return old, 'confirmed'
+    return None
 def cmd_exec(a):
-    reg = registry(); st = reg['stages'][a.stage]; wk = works()[a.work]
+    reg = registry(); st = stage(reg, a.work, a.stage); wk = works()[a.work]
     if st['kind'] != 'reviewed': sys.exit(f'{a.stage} is automatic: use run')
     mode = 'full' if a.full or wk['state'] != 'legacy' else 'delta'
     out = os.path.join(OUT, h(ROOT), a.work, a.stage); os.makedirs(out, exist_ok=True); os.makedirs(os.path.dirname(evp(a.work, a.stage, 'items')), exist_ok=True)
@@ -478,14 +553,25 @@ def cmd_exec(a):
     def block(why):
         json.dump({'blocked': why, 'date': datetime.date.today().isoformat()}, open(rp, 'w'), indent=1); print(f'{a.work} {a.stage}: BLOCKED — {why}'); return 1
     if not st.get('producers'): return block('the stage names no program')
-    P = parts(a.work)
+    P = parts(a.work); only = set((getattr(a, 'book', None) or '').split(',')) - {''}; prev = read_items(a.work, a.stage)
+    if only - {pre.rstrip(':') for pre, _, _ in P}: sys.exit(f'{a.work} has no book {", ".join(sorted(only - {pre.rstrip(":") for pre, _, _ in P}))}')
     # the programs run in both modes: a legacy text whose content changed is compared again, not only listed
     for p in st['producers']:
         if p.get('program') and not os.path.exists(os.path.join(ROOT, p['program'])): return block(f'program {p["program"]} is missing')
         agg = {'name': p['name'], 'program': p.get('program', 'tools/stages.py:' + p.get('builtin', '')), 'program_sha': fsha(os.path.join(ROOT, p['program'])) if p.get('program') else h(inspect.getsource(PRODUCERS[p['builtin']])),
-               'cmd': [], 'sources': {}, 'exit': 0, 'reports': {}, 'checked': 0, 'expected': 0, 'found': 0, 'error': '', 'run_id': run_id}
+               'cmd': [], 'sources': {}, 'exit': 0, 'reports': {}, 'checked': 0, 'expected': 0, 'found': 0, 'error': '', 'run_id': run_id, 'parts': {}}
         for pre, name, d in P:
             X = Part(pre, name, d, os.path.join(out, name)); os.makedirs(X.out, exist_ok=True); src = {}
+            old = reusable(p, X, a.work, a.stage, st, reg, len(P) > 1) if p.get('program') and not a.fresh else None
+            if old:
+                q, how = old; o = q.get('parts', {}).get(name) or {'checked': q['checked'], 'expected': q['expected'], 'exit': 0, 'date': json.load(open(rp))['date'], 'cmd': q['cmd'][0]}
+                if how == 'disk': it, n, exp = PARSERS[p['parser']](X, open(os.path.join(X.out, p['name'] + '.log'), encoding='utf8').read())
+                else: it, n, exp = [(i['id'], i['key'], i['what']) for i in prev if i['source'] == p['name'] and (not pre or i['key'].split(':', 1)[-1].startswith(pre))], o['checked'], o['expected']
+                agg['parts'][name] = dict(o, key=run_key(p, name, a.work, reg), reused=how, **({'confirmed': journal(a.work)['stages'][a.stage]['reports_confirmed']} if how == 'confirmed' else {}))
+                for sn in p.get('sources', []): agg['sources'][f'{sn}:{name}' if len(P) > 1 else sn] = {'sha': src_or_pin(sn, name)}
+                agg['cmd'].append(o.get('cmd', '')); agg['checked'] += n; agg['expected'] = None if agg['expected'] is None else agg['expected'] + exp; agg['found'] += len(it); agg['reports'][name] = q['reports'][name]
+                items += [(i, k, item_fp(fp, st, k), p['name'], w_) for i, k, w_ in it]; continue
+            if only and pre.rstrip(':') not in only: continue                          # not run now and no earlier run holds: the stage stays open
             for sn in p.get('sources', []):
                 path = src_path(sn, name)
                 if not path or (sn == 'glaux_dir' and not src_sha(sn, name)): return block(f'source {sn} is not available for {name} (tools/stages/sources.json; ${sources().get(sn, {}).get("env", "?")})')
@@ -507,6 +593,8 @@ def cmd_exec(a):
                     it, n, exp = PARSERS[p['parser']](X, log) if code == 0 else ([], 0, None)
             except Exception as ex: it, n, exp, code, log = [], 0, None, 99, f'{type(ex).__name__}: {ex}'
             if code == 0 and not os.path.exists(rep): code, log = 98, f'the program wrote no report ({rep})'
+            lg = os.path.join(X.out, p['name'] + '.log')
+            if p.get('program'): agg['parts'][name] = {'key': run_key(p, name, a.work, reg), 'exit': code, 'checked': n, 'expected': exp, 'log_sha': fsha(lg), 'date': datetime.date.today().isoformat(), 'cmd': cmd}
             agg['cmd'].append(cmd); agg['exit'] = agg['exit'] or code; agg['checked'] += n; agg['expected'] = (agg['expected'] + exp) if exp is not None and agg['expected'] is not None else None
             agg['found'] += len(it); agg['reports'][name] = {'path': rep, 'sha': fsha(rep)}; agg['error'] = agg['error'] or (log[-300:] if code else '')
             items += [(i, k, item_fp(fp, st, k), p['name'], w_) for i, k, w_ in it]
@@ -530,7 +618,7 @@ def cmd_exec(a):
     json.dump({'mode': mode, 'run_id': run_id, 'date': datetime.date.today().isoformat(), 'commit': head(), 'producers': prods, 'items_sha': fsha(evp(a.work, a.stage, 'items')), 'data': {os.path.basename(f): fsha(f) for f in data_files(a.work)},
                'snapshot': {c: fp[c] for c in st['depends']}}, open(rp, 'w', encoding='utf8'), ensure_ascii=False, indent=1, sort_keys=True)
     r = evaluate(a.work, a.stage, st, fp, wk['state'] == 'legacy', strict=True)
-    print(f'{a.work} {a.stage} [{mode}]: ' + '; '.join(f'{p["name"]} exit {p["exit"]}, checked {p["checked"]}/{p["expected"]}, found {p["found"]}' for p in prods) + f' → {len(items)} items → {r["status"]}' + (f' — {r["why"]}' if r.get('why') else ''))
+    print(f'{a.work} {a.stage} [{mode}]: ' + '; '.join(f'{p["name"]} exit {p["exit"]}, checked {p["checked"]}/{p["expected"]}, found {p["found"]}' + (f' ({r_} of {len(p["reports"])} taken over from an earlier run)' if (r_ := sum('reused' in x for x in p['parts'].values())) else '') for p in prods) + f' → {len(items)} items → {r["status"]}' + (f' — {r["why"]}' if r.get('why') else ''))
     return 0 if r['status'] in ('PASS', 'IN_PROGRESS') else 1
 def cmd_decide(a):
     items = read_items(a.work, a.stage); dp = evp(a.work, a.stage, 'decisions'); cur = rows(dp, '\t')
@@ -560,7 +648,7 @@ def cmd_decide(a):
     cur += [[i['id'], a.verdict, a.ref, a.note.replace('\t', ' '), i['fp']] for i in hit]
     open(dp, 'w', encoding='utf8').write('#id\tverdict\treference (FILE:KEY)\tnote\tfp of the passage when decided\n' + ''.join('\t'.join(r) + '\n' for r in cur)); print(f'{len(hit)} decided'); return 0
 def cmd_record(a):
-    reg = registry(); st = reg['stages'][a.stage]; leg = works()[a.work]['state'] == 'legacy'
+    reg = registry(); st = stage(reg, a.work, a.stage); leg = works()[a.work]['state'] == 'legacy'
     if st['kind'] != 'reviewed': sys.exit(f'{a.stage} is automatic: its status comes from "run", not from a person or a model')
     r = evaluate(a.work, a.stage, st, None, leg, strict=True); j = journal(a.work)        # strict: the reports of the run must be on disk and unchanged now
     if r['status'] in ('BLOCKED', 'STALE') or 'counts' not in r: print(f'{a.work} {a.stage}: {r["status"]} — {r["why"]}'); return 1
@@ -570,7 +658,7 @@ def cmd_record(a):
     j['stages'][a.stage] = stamp(a.work, st, {'status': r['status'], 'type': a.type, 'mode': r['mode'], 'counts': r['counts'], 'undecided': r['undecided'], 'checked': r['checked'], 'producers': rc.get('producers', []),
         'items_sha': r['items_sha'], 'decisions_sha': r['decisions_sha'], 'receipt_sha': r['receipt_sha'], 'why': r.get('why', ''), 'reports_confirmed': datetime.datetime.now().isoformat(timespec='seconds'), 'evidence': os.path.relpath(evp(a.work, a.stage, 'decisions'), ROOT)}); save(a.work, j)
     print(f'{a.work} {a.stage}: {r["status"]}  {json.dumps(r["counts"])}' + (f' — {r["why"]}' if r.get('why') else '')); return 0 if r['status'] == 'PASS' else 1
-def cmd_token(a): print(f'{a.work}|{a.stage}|NAME|DATE|SCOPE|{token(a.work, a.stage, registry()["stages"][a.stage])}'); return 0
+def cmd_token(a): print(f'{a.work}|{a.stage}|NAME|DATE|SCOPE|{token(a.work, a.stage, stage(registry(), a.work, a.stage))}'); return 0
 def cmd_pin(a):
     name, work = a.work, a.stage or '*'                                       # argparse: pin SOURCE [WORK]
     sha = src_sha(name, work)
@@ -594,7 +682,7 @@ def cmd_gate(a):
             nl += 1
         else: nm += 1
         for sid in required(reg, wk[t]['profile']):
-            if leg and not need & set(reg['stages'][sid]['depends']): continue
+            if leg and not need & set(stage(reg, t, sid)['depends']): continue
             s, why = verify(t, sid, reg, j, fp, leg)
             if s not in ('PASS', 'NOT_APPLICABLE'): block.append(f'{t} {sid} ({reg["stages"][sid]["title"]}): {s} — {why}' + (' [legacy text changed since the baseline]' if leg else ''))
     chk = open(os.path.join(ROOT, 'tools', 'check.sh'), encoding='utf8').read() if os.path.exists(os.path.join(ROOT, 'tools', 'check.sh')) else ''
@@ -607,7 +695,7 @@ if __name__ == '__main__':
     p = sub.add_parser('status'); p.add_argument('work', nargs='?')
     for n in ('run', 'exec', 'decide', 'record', 'token', 'na', 'pin'):
         p = sub.add_parser(n); p.add_argument('work'); p.add_argument('stage', nargs='?' if n == 'pin' else None)
-        if n == 'exec': p.add_argument('--full', action='store_true')
+        if n == 'exec': p.add_argument('--full', action='store_true'); p.add_argument('--book', help='only these books of a work in several files, e.g. 1 or 1,2'); p.add_argument('--fresh', action='store_true', help='repeat runs that could be taken over')
         if n == 'decide':
             p.add_argument('--id'); p.add_argument('--match'); p.add_argument('--file', help='TSV: id, verdict, reference, note'); p.add_argument('--verdict', default='', choices=['', 'fixed', 'accepted', 'unresolved'])
             p.add_argument('--ref', default=''); p.add_argument('--note', default=''); p.add_argument('--replace', action='store_true')

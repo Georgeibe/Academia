@@ -1,4 +1,6 @@
-"""Compare a Plato text on the site with Burnet's edition as digitised by Perseus (canonical-greekLit perseus-grc2).
+"""Compare a text on the site with its printed edition as digitised by Perseus (canonical-greekLit perseus-grc2):
+Burnet's Plato (Stephanus sections, speaker labels) or a text divided into book / chapter / section (Marchant's Xenophon;
+sections named 1.4, the book taken from the name of the data file: anabasis-5 = book 5). The site's own file says which: "scheme".
 usage: burnet_compare.py TEXT_ID PERSEUS_GRC.xml [OUT_PREFIX]
 Reports (stdout + OUT_PREFIX.tsv):
   - word differences: words missing on the site, extra words, different spellings (accents/breathing/elision ignored
@@ -36,13 +38,42 @@ def burnet(xml):
             if norm(w): toks.append((w.replace('\x03', ''), sec, 'del' if '\x03' in w else None))
     return toks
 
+def textpart(xml, book=None):
+    """the same token list for an edition divided into <div type="textpart"> books, chapters and sections: section names are
+    chapter.section, as on the site (a work without chapters is chapter 1). Titles are left out, <corr> replaces <sic>."""
+    s = open(xml, encoding='utf8').read(); s = s[s.find('<body'):]
+    s = re.sub(r'<(note|bibl|head)\b[^>]*?(?<!/)>.*?</\1>', ' ', s, flags=re.S)
+    s = re.sub(r'<choice>.*?</choice>', lambda m: re.sub(r'<sic>.*?</sic>', '', m.group(0), flags=re.S), s, flags=re.S)
+    for tag, sign in (('del', '\x03'), ('add', '\x04')):
+        s = re.sub(rf'<{tag}\b[^>]*>(.*?)</{tag}>', lambda m: ' ' + re.sub(r'(\S+)', sign + '\\1', re.sub(r'<[^>]+>', ' ', m.group(1))) + ' ', s, flags=re.S)
+    toks, bk, ch, sec = [], None, '1', None
+    for piece in re.split(r'(<div\b[^>]*>)', s):
+        if piece.startswith('<div'):
+            at = dict(re.findall(r'([\w:]+)="([^"]*)"', piece)); lv, n = at.get('subtype'), at.get('n')
+            if lv == 'book': bk = n
+            elif lv == 'chapter': ch = n
+            elif lv == 'section': sec = f'{ch}.{n}'
+            continue
+        if book is not None and bk != str(book): continue
+        for w in re.split(r'[\s—–]+', html.unescape(re.sub(r'<[^>]+>', ' ', piece))):
+            if norm(w): toks.append((w.strip('\x03\x04').replace('\x03', '').replace('\x04', ''), sec, 'del' if '\x03' in w else 'add' if '\x04' in w else None))
+    if not toks: raise SystemExit(f'{xml}: no text' + (f' for book {book}' if book else ''))
+    return toks
+
+def is_steph(d): return d.get('scheme') == 'stephanus'
+def load(text): return json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', text + '.json'), encoding='utf8'))
+def edition(text, xml, d):
+    """the edition's tokens for one data file of the site"""
+    if is_steph(d): return burnet(xml)
+    m = re.search(r'-(\d+)$', text); return textpart(xml, m.group(1) if m else None)
+
 PART = {}      # token number → True: a later part of a printed word; False: starts one; missing: not known
 def site(text):
-    d = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', text + '.json'), encoding='utf8'))
+    d = load(text)
     out = []
     for pg in d['pages']:
         for sc in pg[1]:
-            k = f"{pg[0]}{'abcde'[sc[0] - 1]}"
+            k = f"{pg[0]}{'abcde'[sc[0] - 1]}" if is_steph(d) else f'{pg[0]}.{sc[0]}'
             # is the token the first / a later part of one printed word (οὔτε = οὔ + τε), or a word of its own (εἴ τε, Prm. 135a)?
             i, e = sc[2][0] - 1, sc[2][1]; F = lambda x: norm(re.sub(r'^[^\w]+|[^\w’]+$', '', x), False)
             for w in sc[1].split():
@@ -56,7 +87,7 @@ def site(text):
 
 def main():
     text, xml = sys.argv[1], sys.argv[2]; pre = sys.argv[3] if len(sys.argv) > 3 else f'/tmp/burnet_{text}'
-    B = burnet(xml); S = site(text)
+    B = edition(text, xml, load(text)); S = site(text)
     bw = [b for b in B if b[0] != '\x02']
     # GLAUx splits οὔτε, οὐδέ, εἴτε, μηδέ … into two tokens: compare them joined (the site keeps its tokens)
     J = []

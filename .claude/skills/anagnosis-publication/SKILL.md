@@ -76,9 +76,14 @@ python3 tools/stages.py decide WORK A02 --match 'mtp:49a:*' --verdict accepted -
 python3 tools/stages.py decide WORK A06 --file DECISIONS.tsv    # many at once: id, verdict, reference, note per line; all or nothing
 python3 tools/stages.py record WORK A02
 ```
+A work in several books can be run and read book by book: `exec WORK A02 --full --book 1`; the stage stays open until every book was run and
+decided (`status` counts per book). `exec` does not repeat a run whose program, parser, inputs, source and data are unchanged: it takes the result
+over and says so ("taken over"). That needs the reports of that run on disk, unchanged, or a stage recorded as PASS while they were there; what a
+program depends on is declared in `registry.json` under `reuse`. `--fresh` repeats everything.
+
 In both modes `exec` runs the stage's programs over the whole text. For a legacy text only the passages changed since
 the baseline are kept for review, but the comparison itself has run: a missing source is BLOCKED, not "no changes".
-`record` checks that the reports of that very run are still on disk with the hashes of the receipt: reports of an
+`record` checks that the reports of that very run (except runs taken over from a recorded PASS) are still on disk with the hashes of the receipt: reports of an
 older run, or edited ones, are refused (BLOCKED if missing, FAIL if changed) — run `exec` again.
 A reading confirmed on the image of a printed page gets a line in `tools/stages/print_checks.tsv` (edition, scan,
 leaf, who looked); cite it with `--ref`. OCR text is not the page: it loses brackets (Crito 53c).

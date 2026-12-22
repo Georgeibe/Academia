@@ -11,15 +11,38 @@
  "perseus_grc": {
   "env": "ANAGNOSIS_PERSEUS",
   "path": "/tmp/gt/canonical-greekLit/data/{f}",
-  "about": "PerseusDL/canonical-greekLit (Burnet as digitised by Perseus)",
+  "about": "PerseusDL/canonical-greekLit: Burnet (Plato) and Marchant (Xenophon) as digitised by Perseus. For Xenophon it is NOT an independent witness: GLAUx and the site descend from the same digitisation (see print_scans)",
   "files": {
    "apology": "tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml",
    "crito": "tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml",
-   "parmenides": "tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml"
+   "parmenides": "tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml",
+   "xapology": "tlg0032/tlg005/tlg0032.tlg005.perseus-grc2.xml",
+   "symposium": "tlg0032/tlg004/tlg0032.tlg004.perseus-grc2.xml",
+   "oeconomicus": "tlg0032/tlg003/tlg0032.tlg003.perseus-grc2.xml",
+   "memorabilia-1": "tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml",
+   "memorabilia-2": "tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml",
+   "memorabilia-3": "tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml",
+   "memorabilia-4": "tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml",
+   "anabasis-1": "tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+   "anabasis-2": "tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+   "anabasis-3": "tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+   "anabasis-4": "tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+   "anabasis-5": "tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+   "anabasis-6": "tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+   "anabasis-7": "tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+   "cyropaedia-1": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml",
+   "cyropaedia-2": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml",
+   "cyropaedia-3": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml",
+   "cyropaedia-4": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml",
+   "cyropaedia-5": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml",
+   "cyropaedia-6": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml",
+   "cyropaedia-7": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml",
+   "cyropaedia-8": "tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml"
   },
   "pin": {
    "crito": "8083e9b4dadf",
-   "parmenides": "e0c75d9e5856"
+   "parmenides": "e0c75d9e5856",
+   "anabasis-1": "828fc2be2050"
   }
  },
  "glaux_dir": {
@@ -53,6 +76,39 @@
   "about": "Lemming lemmatizer database",
   "pin": {
    "*": "8c2d65794591"
+  }
+ },
+ "print_scans": {
+  "env": "ANAGNOSIS_SCANS",
+  "path": "/tmp/gt/scan",
+  "about": "OCR layers (IDENTIFIER_djvu.xml) of the archive.org scans of the printed edition, several scans of the SAME printing joined by +; \"tools/print_compare.py fetch TEXT DIR\" downloads them. The only witness of Xenophon that does not depend on the Perseus typing. Anabasis: Marchant t. III 1904, two scans. Cyropaedia: t. IV 1910, one scan (the OCR of the second is unusable). Memorabilia, Oeconomicus, Symposium, Apology: t. II, 2nd edition 1921 as in Perseus, one scan (the other scans are the 1st edition of 1901: not to be mixed). One scan alone gives many more false reports",
+  "files": {
+   "anabasis-1": "xenophontisopera03xeno+operaomniarecogn03xenouoft",
+   "anabasis-2": "xenophontisopera03xeno+operaomniarecogn03xenouoft",
+   "anabasis-3": "xenophontisopera03xeno+operaomniarecogn03xenouoft",
+   "anabasis-4": "xenophontisopera03xeno+operaomniarecogn03xenouoft",
+   "anabasis-5": "xenophontisopera03xeno+operaomniarecogn03xenouoft",
+   "anabasis-6": "xenophontisopera03xeno+operaomniarecogn03xenouoft",
+   "anabasis-7": "xenophontisopera03xeno+operaomniarecogn03xenouoft",
+   "xapology": "xenophontisopera02xeno_0",
+   "symposium": "xenophontisopera02xeno_0",
+   "oeconomicus": "xenophontisopera02xeno_0",
+   "memorabilia-1": "xenophontisopera02xeno_0",
+   "memorabilia-2": "xenophontisopera02xeno_0",
+   "memorabilia-3": "xenophontisopera02xeno_0",
+   "memorabilia-4": "xenophontisopera02xeno_0",
+   "cyropaedia-1": "xenophontisopera04xeno",
+   "cyropaedia-2": "xenophontisopera04xeno",
+   "cyropaedia-3": "xenophontisopera04xeno",
+   "cyropaedia-4": "xenophontisopera04xeno",
+   "cyropaedia-5": "xenophontisopera04xeno",
+   "cyropaedia-6": "xenophontisopera04xeno",
+   "cyropaedia-7": "xenophontisopera04xeno",
+   "cyropaedia-8": "xenophontisopera04xeno"
+  },
+  "suffix": "_djvu.xml",
+  "pin": {
+   "anabasis-1": "eefae5352f38"
   }
  }
 }
