@@ -1,5 +1,5 @@
 {
- "commit": "e22dd0a",
+ "commit": "c560d7a",
  "data": {
   "crito.json": "58da6ac7fc2f"
  },
@@ -10,7 +10,7 @@
   {
    "checked": 59,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/crito/A02/crito/mtp crito"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/4babddc8e098/crito/A02/crito/mtp crito"
    ],
    "error": "",
    "exit": 0,
@@ -21,11 +21,11 @@
    "program_sha": "c465c1c543ec",
    "reports": {
     "crito": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/crito/A02/crito/mtp/diffs.tsv",
+     "path": "/tmp/anagnosis_stages/4babddc8e098/crito/A02/crito/mtp/diffs.tsv",
      "sha": "7f0e5d36259a"
     }
    },
-   "run_id": "7d161b6e0853",
+   "run_id": "9292e0cf19ad",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -35,7 +35,7 @@
   {
    "checked": 4175,
    "cmd": [
-    "python3 tools/burnet_compare.py crito /tmp/gt/canonical-greekLit/data/tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml /tmp/anagnosis_stages/f21e94f41fc6/crito/A02/crito/burnet"
+    "python3 tools/burnet_compare.py crito /tmp/gt/canonical-greekLit/data/tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml /tmp/anagnosis_stages/4babddc8e098/crito/A02/crito/burnet"
    ],
    "error": "",
    "exit": 0,
@@ -46,11 +46,11 @@
    "program_sha": "36bb1a984043",
    "reports": {
     "crito": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/crito/A02/crito/burnet.tsv",
+     "path": "/tmp/anagnosis_stages/4babddc8e098/crito/A02/crito/burnet.tsv",
      "sha": "48218e6dbcc2"
     }
    },
-   "run_id": "7d161b6e0853",
+   "run_id": "9292e0cf19ad",
    "sources": {
     "perseus_grc": {
      "sha": "8083e9b4dadf"
@@ -58,7 +58,7 @@
    }
   }
  ],
- "run_id": "7d161b6e0853",
+ "run_id": "9292e0cf19ad",
  "snapshot": {
   "greek": {
    "43.1": "6ebb8546552a",

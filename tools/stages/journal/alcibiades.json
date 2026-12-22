@@ -915,26 +915,26 @@
     "lemming": 10370,
     "morpheus": 10370
    },
-   "commit": "fad5ab3",
+   "commit": "c560d7a",
    "counts": {
-    "accepted": 20,
+    "accepted": 0,
     "fixed": 7,
-    "found": 27,
+    "found": 7,
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "b589614f65e7"
+    "alcibiades.json": "18e9ba495050"
    },
    "date": "2026-12-22",
    "decisions_sha": "c914c7e3ad6e",
    "evidence": "tools/stages/evidence/alcibiades/A06.decisions.tsv",
-   "items_sha": "e65403b9df17",
+   "items_sha": "b1ee9306b0b6",
    "mode": "delta",
    "producers": [
     {
      "checked": 10370,
      "cmd": [
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/alcibiades.json /tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/morph.tsv"
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/alcibiades.json /tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/morph.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -945,11 +945,11 @@
      "program_sha": "513eea9446d2",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/morph.tsv",
+       "path": "/tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/morph.tsv",
        "sha": "08c1504a1692"
       }
      },
-     "run_id": "e90e004d1476",
+     "run_id": "97af3d1ae61c",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -959,7 +959,7 @@
     {
      "checked": 10370,
      "cmd": [
-      "LEMSIX_TEXTS=alcibiades LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/lem.tsv && LEMSIX_TEXTS=alcibiades LEMSIX_COVERAGE=/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/lem.tsv /tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/lem_flagged.tsv"
+      "LEMSIX_TEXTS=alcibiades LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/lem.tsv && LEMSIX_TEXTS=alcibiades LEMSIX_COVERAGE=/tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/lem.tsv /tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/lem_flagged.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -970,11 +970,11 @@
      "program_sha": "7cc6b6702fda",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A06/alcibiades/lem_flagged.tsv",
+       "path": "/tmp/anagnosis_stages/4babddc8e098/alcibiades/A06/alcibiades/lem_flagged.tsv",
        "sha": "3cdd3edd932b"
       }
      },
-     "run_id": "e90e004d1476",
+     "run_id": "97af3d1ae61c",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -985,8 +985,8 @@
      }
     }
    ],
-   "receipt_sha": "1c6fbc46a0c4",
-   "reports_confirmed": "2026-12-22T13:19:19",
+   "receipt_sha": "36e4bacf3950",
+   "reports_confirmed": "2026-12-22T14:21:20",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "ea51b80a6634"
@@ -4210,7 +4210,7 @@
    "checked": {
     "grammar": 162
    },
-   "commit": "fad5ab3",
+   "commit": "c560d7a",
    "counts": {
     "accepted": 0,
     "fixed": 12,
@@ -4218,7 +4218,7 @@
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "b589614f65e7"
+    "alcibiades.json": "18e9ba495050"
    },
    "date": "2026-12-22",
    "decisions_sha": "65698ea96960",
@@ -4240,16 +4240,16 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A12/alcibiades/grammar.log",
+       "path": "/tmp/anagnosis_stages/4babddc8e098/alcibiades/A12/alcibiades/grammar.log",
        "sha": "fd1b65cdc727"
       }
      },
-     "run_id": "543d40439165",
+     "run_id": "458a8c687f22",
      "sources": {}
     }
    ],
-   "receipt_sha": "443caee97935",
-   "reports_confirmed": "2026-12-22T13:19:20",
+   "receipt_sha": "95fe57b4e6c4",
+   "reports_confirmed": "2026-12-22T14:21:21",
    "rules": {
     "tools/token_fixes.tsv": "ea51b80a6634"
    },
