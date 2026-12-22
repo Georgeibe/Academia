@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Tests of the comparisons for texts in books, chapters and sections (Xenophon): burnet_compare.py (edition typed by Perseus),
-print_compare.py (OCR of the printed page), tr_align.py --greek (cuts of the translations). Made-up text and made-up page for the
+"""Tests of the comparisons for texts in books, chapters and sections (Xenophon): print_compare.py (the edition typed by
+Perseus; the OCR of the printed page), tr_align.py --greek (cuts of the translations). Made-up text and made-up page for the
 first two; for the third clauses of the real Anabasis I are moved over a boundary and must be found. usage: test_xenophon.py [-v]"""
 import json, os, random, re, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import burnet_compare as bc, print_compare as pc, tr_align as ta
+import print_compare as pc, tr_align as ta
 V = '-v' in sys.argv; fails = []; N = 0
 def ok(name, cond, out=''):
     global N; N += 1
@@ -22,7 +22,7 @@ def text(sec=S):
     return {'scheme': 'section', 'W': W, 'pages': [[c, s] for c, s in pages.items()]}
 D = {}
 def load(name): return D[name]
-bc.load = load; tmp = tempfile.mkdtemp()
+pc.load = load; tmp = tempfile.mkdtemp()
 # ---------- the edition typed by Perseus ----------
 def tei(b1, other='ἄλλο βιβλίον ἐστὶ τοῦτο.'):
     div = lambda lv, n, x: f'<div type="textpart" subtype="{lv}" n="{n}">{x}</div>'
@@ -31,8 +31,8 @@ def tei(b1, other='ἄλλο βιβλίον ἐστὶ τοῦτο.'):
         return div('book', n, '<head>Κύρου Ἀναβάσεως</head>' + ''.join(div('chapter', c, ''.join(x)) for c, x in ch.items()))
     p = os.path.join(tmp, 'e.xml'); open(p, 'w', encoding='utf8').write('<TEI><text><body><div type="edition">' + book('1', b1) + book('2', {'1.1': other}) + '</div></body></text></TEI>'); return p
 def edition(sec, name='demo-1', site=S):
-    D[name] = text(site); bc.PART.clear(); sys.argv = ['x', name, tei(sec), os.path.join(tmp, 'o')]; out = sys.stdout; sys.stdout = open(os.devnull, 'w')
-    try: bc.main()
+    D[name] = text(site); out = sys.stdout; sys.stdout = open(os.devnull, 'w')
+    try: pc.edition(name, tei(sec), os.path.join(tmp, 'o'))
     finally: sys.stdout = out
     return [l.rstrip('\n').split('\t') for l in open(os.path.join(tmp, 'o.tsv'), encoding='utf8')][1:]
 r = edition(S); ok('E1 same text, οὔτε in two tokens, title and other book left out: no difference', r == [], r)
@@ -48,7 +48,7 @@ def page(lines):
     return o + '</OBJECT>\n'
 P = ['ΞΕΝΟΦΩΝΤΟΣ 1', 'Δαρείου καὶ Παρυσάτιδος γίγνονται παῖδες δύο, πρεσβύ-', '᾿ , ἊΝ Ν ᾿Α', 'τερος μὲν ᾿Αρταξέρξης, νεώτερος δὲ Κῦρος" ἐπεὶ δὲ ἠσθένει', 'Δαρεῖος καὶ ὑπώπτευε τελευτὴν τοῦ βίου, οὔτε τὼ παῖδε', 'ἐβούλετο παρεῖναι. ὁ μὲν οὖν πρεσβύτερος παρὼν ἐτύγχανε', 'Κῦρον δὲ μεταπέμπεται ἀπὸ τῆς ἀρχῆς ἧς αὐτὸν σατράπην ἐποίησε.', '1 δύο] om. C 5 παρεῖναι] παρῆναι D']
 def printed(a, b=None, site=S):
-    D['demo-1'] = text(site); bc.PART.clear(); pc.scans = lambda t: ['a', 'b']
+    D['demo-1'] = text(site); pc.scans = lambda t: ['a', 'b']
     for n, x in (('a', a), ('b', b or a)): open(os.path.join(tmp, n + '_djvu.xml'), 'w', encoding='utf8').write(page(['vacat']) + page(x))
     W, rows, place, cnt = pc.compare('demo-1', tmp); return rows, place
 sub = lambda x, y: [l.replace(x, y) for l in P]; short = lambda r: [x[:4] for x in r]

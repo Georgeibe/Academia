@@ -343,8 +343,8 @@
      "producers": [
       {
        "name": "edition",
-       "program": "tools/burnet_compare.py",
-       "cmd": "python3 tools/burnet_compare.py {work} {src:perseus_grc} {out}/edition",
+       "program": "tools/print_compare.py",
+       "cmd": "python3 tools/print_compare.py edition {work} {src:perseus_grc} {out}/edition",
        "sources": [
         "perseus_grc"
        ],
@@ -430,13 +430,6 @@
  },
  "reuse": {
   "_about": "What the outcome of a program depends on besides its own code, parser, command and sources: data = fields of the data file (absent = the whole file), scope work = all books, inputs = files of the repository (.tsv: only this text's lines), sources = further external sources. Only programs listed here may be taken over from an earlier run (stages.py reusable).",
-  "tools/burnet_compare.py": {
-   "data": [
-    "scheme",
-    "pages",
-    "W"
-   ]
-  },
   "tools/print_compare.py": {
    "data": [
     "scheme",

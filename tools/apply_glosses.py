@@ -349,29 +349,43 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
 # ---------- Burnet's critical signs in the reading text (tools/critical_signs.tsv; from the Modern Translation Project
 # corpus, checked against our text): words the editor deletes are shown in [ ], words he adds in ⟨ ⟩. Only the section
 # text changes; the word tokens and their cards stay. Applied once (a bracketed passage is not bracketed again).
-for line in open(os.path.join(here, 'critical_signs.tsv'), encoding='utf-8'):
-    if line.startswith('#') or not line.strip(): continue
-    t, sec, sign, words, status = [unicodedata.normalize('NFC', x) for x in line.rstrip('\n').split('|')]
-    if sign not in ('deleted', 'added') or not status.startswith('in our text'): continue
-    f = os.path.join(here, '..', 'data', t + '.json')
-    if not os.path.exists(f): continue
-    d = json.load(open(f, encoding='utf-8'))
-    ch, sn = sec.split('.')
-    sc = next((sc for pg in d['pages'] if str(pg[0]) == ch for sc in pg[1] if str(sc[0]) == sn), None)
-    if sc is None: continue
-    op, cl = ('[', ']') if sign == 'deleted' else ('⟨', '⟩')
-    prev = status[len('in our text after '):] if 'after' in status else ''
-    prev, _, nth = prev.partition('#'); nth = int(nth or 1)       # "after τοῦ#2" = the 2nd place of the section with the same words
-    txt = unicodedata.normalize('NFC', sc[1])
-    _w = r'[\[⟨]?' + re.escape(words) + r'[\]⟩]?'                    # the words with or without the sign already shown
-    ms = list(re.finditer((r'(?<!\S)' + re.escape(prev) + r'\s+' if prev else r'^\s*') + r'(' + _w + r')(?![\w’])', txt))
-    if len(ms) < nth: print('critical sign: not found', t, sec, sign, words); continue
-    m = ms[nth - 1]
-    if m.group(1) == op + words + cl: continue
-    sc[1] = txt[:m.start(1)] + op + words + cl + txt[m.end(1):]
-    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# Words that a line of text_corrections.tsv puts into the text come with their sign: they are left to that line (below).
+_BROUGHT = [unicodedata.normalize('NFC', x).split('|')[:4] for x in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8') if '|after ' in x or '|at the start: ' in x]
+# Run twice: "after ὅταν#2" may count a place that only the corrections below bring into the text (Phdr. 276d).
+def _critical_signs(report):
+  for line in open(os.path.join(here, 'critical_signs.tsv'), encoding='utf-8'):
+      if line.startswith('#') or not line.strip(): continue
+      t, sec, sign, words, status = [unicodedata.normalize('NFC', x) for x in line.rstrip('\n').split('|')]
+      if sign not in ('deleted', 'added') or not status.startswith('in our text'): continue
+      f = os.path.join(here, '..', 'data', t + '.json')
+      if not os.path.exists(f): continue
+      d = json.load(open(f, encoding='utf-8'))
+      ch, sn = sec.split('.')
+      sc = next((sc for pg in d['pages'] if str(pg[0]) == ch for sc in pg[1] if str(sc[0]) == sn), None)
+      if sc is None: continue
+      op, cl = ('[', ']') if sign == 'deleted' else ('⟨', '⟩')
+      if ' within ' in status:                                        # part of a word added: Ἀγάθων⟨ος⟩ (Smp. 176b), ἂ⟨ν⟩ (Prt. 316c)
+          form, _, nth = status.split(' within ')[1].partition('#'); assert form.endswith(words)
+          ms = list(re.finditer(r'(?<![\w’])' + re.escape(form) + r'(?![\w’])', sc[1])); marked = form[:-len(words)] + op + words + cl
+          if marked in sc[1]: continue
+          if len(ms) < int(nth or 1): print('critical sign: not found', t, sec, sign, words) if report else None; continue
+          m = ms[int(nth or 1) - 1]; sc[1] = sc[1][:m.start()] + marked + sc[1][m.end():]
+          json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); continue
+      if any(x[0] == t and x[1] == sec and op + words + cl in x[3] and op + words + cl not in x[2] for x in _BROUGHT): continue
+      prev = status[len('in our text after '):] if 'after' in status else ''
+      prev, _, nth = prev.partition('#'); nth = int(nth or 1)       # "after τοῦ#2" = the 2nd place of the section with the same words
+      txt = unicodedata.normalize('NFC', sc[1])
+      _w = r'[\[⟨]?' + re.escape(words) + r'[\]⟩]?'                    # the words with or without the sign already shown
+      ms = list(re.finditer((r'(?<!\S)' + re.escape(prev) + r'\s+' if prev else r'^\s*') + r'(' + _w + r')(?![\w’])', txt))
+      if len(ms) < nth: print('critical sign: not found', t, sec, sign, words) if report else None; continue
+      m = ms[nth - 1]
+      if m.group(1) == op + words + cl: continue
+      sc[1] = txt[:m.start(1)] + op + words + cl + txt[m.end(1):]
+      json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+_critical_signs(False)
 
 # ---------- corrections of the Greek text itself (tools/text_corrections.tsv; EDITORIAL.md) ----------
+from insert_tokens import insert_tokens
 for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
     if not line.strip() or line.startswith('#'):
         continue
@@ -390,22 +404,13 @@ for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
         if ins:
             # words missing from the text get tokens of their own (their cards: tools/token_fixes.tsv);
             # every later word index (sections, PC) moves along
-            m = re.match(r'after (\S+?)(?:#(\d+))?: (.+)$', ins)
-            anc, nth, new_words = m.group(1), int(m.group(2) or 1), m.group(3).split()
-            occ = [i for i in range(a - 1, b) if unicodedata.normalize('NFC', d['W'][i][0]) == anc]
-            pos = occ[nth - 1] + 1
-            k = len(new_words)
-            for j, wf in enumerate(new_words):
-                d['W'].insert(pos + j, [wf, d['W'][pos - 1][1], d['W'][pos - 1][2], '', ''])
-            for pg in d['pages']:
-                for s2 in pg[1]:
-                    x, y = s2[2]
-                    if x - 1 >= pos:
-                        s2[2] = [x + k, y + k]
-                    elif y >= pos:
-                        s2[2] = [x, y + k]
-            if d.get('PC'):
-                d['PC'] = {str(int(i) + k if int(i) >= pos else int(i)): v for i, v in d['PC'].items()}
+            if ins.startswith('at the start: '): pos, new_words = a - 1, ins[len('at the start: '):].split()
+            else:
+                m = re.match(r'after (\S+?)(?:#(\d+))?: (.+)$', ins)
+                anc, nth, new_words = m.group(1), int(m.group(2) or 1), m.group(3).split()
+                occ = [i for i in range(a - 1, b) if unicodedata.normalize('NFC', d['W'][i][0]) == anc]
+                pos = occ[nth - 1] + 1
+            insert_tokens(d, pos, new_words, sc)
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print('text correction', t, sec, orig, '->', corr)
     elif corr not in txt:
@@ -427,6 +432,8 @@ for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
                     d['W'][i + k][0] = cw[k]
                 json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
                 break
+
+_critical_signs(True)
 
 # ---------- single-token corrections (tools/token_fixes.tsv) ----------
 _TN = dict(present='P', imperfect='I', future='F', aorist='A', perfect='X', pluperfect='Y')

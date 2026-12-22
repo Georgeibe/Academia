@@ -18,6 +18,8 @@ core = lambda w: re.sub(r'^[^\w]+|[^\w’]+$', '', w)
 # Burnet's capital with iota adscript (Ἧι, Ὧι at a speech opening) is ᾗ, ᾧ in lower case
 low = lambda w: U.normalize('NFC', re.sub(r'^([ηωα]\u0314?\u0313?[\u0300\u0301\u0342]?)ι$', '\\1\u0345', U.normalize('NFD', w[:1].lower() + w[1:]))) if len(U.normalize('NFC', w)) == 2 and w[:1] != w[:1].lower() else U.normalize('NFC', w[:1].lower() + w[1:])
 key = lambda w: nfc(core(w)).lower()
+# line numbers left in the MTP text (Tht. 180e "98") and speaker names (ΣΩ., ΘΕΑΙ., ⟨ΑΛ. Ναί.⟩) are not part of the reading text of the site
+LAB = re.compile(r'(^|(?<=[\s⟨“”—]))[ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ]{2,5}\.(?=[\s⟩]|$)')
 MAP = {'alcibiades': 'alcibiades-1', 'hippiasmajor': 'hippias-major', 'psymposium': 'symposium'}
 
 def rebuild(d, mtp, dashes=None, log=None):
@@ -39,7 +41,7 @@ def rebuild(d, mtp, dashes=None, log=None):
                     if len(got) > len(c) + 2: raise SystemExit(f'{ref}: tokens do not spell {c!r}')
                 ours.append((c, idx))
             if k != len(T): raise SystemExit(f'{ref}: {len(T) - k} tokens left over')
-            raw = nfc(mtp[ref]).replace('\n', ' ').replace('⟦', '[').replace('⟧', ']')
+            raw = re.sub(r'([⟨“])\s+', r'\1', LAB.sub('', re.sub(r'(?<!\S)\d+(?!\S)', '', nfc(mtp[ref])))).replace('\n', ' ').replace('⟦', '[').replace('⟧', ']')
             parts = re.findall(r'[^\s—]+|—', raw); M = [(i, core(p)) for i, p in enumerate(parts) if core(p)]
             sm = difflib.SequenceMatcher(None, [key(c) for _, c in M], [key(c) for c, _ in ours], autojunk=False)
             new = [None] * len(M)

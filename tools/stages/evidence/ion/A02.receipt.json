@@ -1,0 +1,127 @@
+{
+ "commit": "fad5ab3",
+ "data": {
+  "ion.json": "0954f603a339"
+ },
+ "date": "2026-12-22",
+ "items_sha": "ee52f72207e8",
+ "mode": "delta",
+ "producers": [
+  {
+   "checked": 61,
+   "cmd": [
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/f21e94f41fc6/ion/A02/ion/mtp ion"
+   ],
+   "error": "",
+   "exit": 0,
+   "expected": 61,
+   "found": 25,
+   "name": "mtp",
+   "program": "tools/eval/mtp_corpus_compare.py",
+   "program_sha": "c465c1c543ec",
+   "reports": {
+    "ion": {
+     "path": "/tmp/anagnosis_stages/f21e94f41fc6/ion/A02/ion/mtp/diffs.tsv",
+     "sha": "8ed3910da952"
+    }
+   },
+   "run_id": "ed44ead6e37c",
+   "sources": {
+    "mtp": {
+     "sha": "b20e39a70407"
+    }
+   }
+  },
+  {
+   "checked": 3851,
+   "cmd": [
+    "python3 tools/burnet_compare.py ion /tmp/gt/canonical-greekLit/data/tlg0059/tlg027/tlg0059.tlg027.perseus-grc2.xml /tmp/anagnosis_stages/f21e94f41fc6/ion/A02/ion/burnet"
+   ],
+   "error": "",
+   "exit": 0,
+   "expected": 3851,
+   "found": 6,
+   "name": "burnet",
+   "program": "tools/burnet_compare.py",
+   "program_sha": "36bb1a984043",
+   "reports": {
+    "ion": {
+     "path": "/tmp/anagnosis_stages/f21e94f41fc6/ion/A02/ion/burnet.tsv",
+     "sha": "5b4ba3d66820"
+    }
+   },
+   "run_id": "ed44ead6e37c",
+   "sources": {
+    "perseus_grc": {
+     "sha": "4af6f85d8384"
+    }
+   }
+  }
+ ],
+ "run_id": "ed44ead6e37c",
+ "snapshot": {
+  "greek": {
+   "530.1": "1ee453b3cce1",
+   "530.2": "db27abeeabb7",
+   "530.3": "d50d7468cea3",
+   "530.4": "aaed10bce910",
+   "531.1": "68a5e025fb79",
+   "531.2": "986b3e7ab91d",
+   "531.3": "31a64da2ee9e",
+   "531.4": "870f2eeb69f0",
+   "531.5": "a615e44ac4fc",
+   "532.1": "3f773b09772f",
+   "532.2": "27c7f5637cce",
+   "532.3": "554fa7f777c6",
+   "532.4": "6d981083c37f",
+   "532.5": "20cabe559893",
+   "533.1": "6a108959d8df",
+   "533.2": "2b1c74ff648b",
+   "533.3": "b043f25b9c6d",
+   "533.4": "ac2cc8263790",
+   "533.5": "b1e81d39ee12",
+   "534.1": "f9887fc7e976",
+   "534.2": "dba2808f1c59",
+   "534.3": "e043ddbf6007",
+   "534.4": "94b45fd5d60c",
+   "534.5": "141d5a7c8cff",
+   "535.1": "af5b70e95e68",
+   "535.2": "8929323fe9c0",
+   "535.3": "f8720b471908",
+   "535.4": "4047ec45e957",
+   "535.5": "5ca8d28ed983",
+   "536.1": "9da0e074bf80",
+   "536.2": "524589a63a9f",
+   "536.3": "5a1809f07173",
+   "536.4": "e957c983efdf",
+   "536.5": "9779b3c4e451",
+   "537.1": "9c25038fe2c2",
+   "537.2": "6dbc7738bea4",
+   "537.3": "e76c193f2503",
+   "537.4": "67c76a7dfc52",
+   "537.5": "f57d2034b3bc",
+   "538.1": "25450493d395",
+   "538.2": "5138c01be81e",
+   "538.3": "082526875e3d",
+   "538.4": "baf9d1a22d81",
+   "538.5": "58a8414e59d7",
+   "539.1": "39f919cc3570",
+   "539.2": "5b500b58c120",
+   "539.3": "3eafb8641c14",
+   "539.4": "d7da12c24410",
+   "539.5": "a1c36ca22814",
+   "540.1": "ada1683a89d2",
+   "540.2": "50a33f35c4b4",
+   "540.3": "8fe99295e955",
+   "540.4": "b09b83d77c7d",
+   "540.5": "aab0cede27a4",
+   "541.1": "d0a4052a9c54",
+   "541.2": "ab77bf2b62ff",
+   "541.3": "458785da783d",
+   "541.4": "3addf1a077a4",
+   "541.5": "83bf91e2fa45",
+   "542.1": "d837ea8327fc",
+   "542.2": "4e43db6b1235"
+  }
+ }
+}

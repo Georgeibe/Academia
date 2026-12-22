@@ -3,7 +3,8 @@
 Why: the digital texts of Xenophon (site, GLAUx, Perseus) go back to one typing of the book, so a typing mistake is in all of them;
 the scan is the only witness that does not depend on it. The OCR is a pointer to the page, never evidence of a reading: what this
 program reports is looked at on the image (print_compare.py show) and logged in tools/stages/print_checks.tsv.
-usage: print_compare.py compare TEXT SCAN_DIR OUT_PREFIX         report OUT_PREFIX.tsv, place of every word OUT_PREFIX.words.tsv
+usage: print_compare.py edition TEXT PERSEUS.xml OUT_PREFIX       against the edition as typed by Perseus: words, brackets, section starts
+       print_compare.py compare TEXT SCAN_DIR OUT_PREFIX         report OUT_PREFIX.tsv, place of every word OUT_PREFIX.words.tsv
        print_compare.py show TEXT PLACE SCAN_DIR OUT.png [WORDS.tsv]     PLACE = 1.4 or word number w1203: the lines of the page, cut from the scan
        print_compare.py sheet TEXT SCAN_DIR OUT_PREFIX PNG_PREFIX [KIND,… [CHAPTER,…]]     all reported places as numbered strips of the page, 24 on a sheet
        print_compare.py fetch TEXT SCAN_DIR                      download the OCR layers named in tools/stages/sources.json (print_scans)
@@ -15,7 +16,7 @@ Two scans of the same printing are read, each with its own OCR errors. Kinds of 
   bracket     both scans have the same square bracket or ⟨ ⟩ at a word
   unread      neither scan has our letters and they do not agree: the program cannot say, the page must be looked at
 Not compared: punctuation, capitals, breathings of capital letters, words added at a page break."""
-import collections, difflib, functools, json, os, re, subprocess, sys, unicodedata as U
+import collections, difflib, functools, json, os, re, subprocess, sys, tempfile, unicodedata as U
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import burnet_compare as bc
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -52,13 +53,56 @@ def ocr(path):
                 out.append([t, leaf, ln, (x0, y0, x1, y1), False])
             if out and out[-1][2] == ln and re.search(r'[-­¬]$', out[-1][0]): out[-1][4] = True
     return out
+def load(text): return json.load(open(os.path.join(os.environ.get('ANAGNOSIS_ROOT', R), 'data', text + '.json'), encoding='utf8'))
+def site(text):
+    """burnet_compare.site() for a text in chapters and sections. That program names sections 43a–e; it is given the same text with the
+    sections numbered in fives, and its names are translated back. Returns its token list and {its name: chapter.section}"""
+    d = load(text); name, pages = {}, []
+    for i, (k, s) in enumerate((f'{p[0]}.{s[0]}', s) for p in d['pages'] for s in p[1]):
+        if i % 5 == 0: pages.append([i // 5 + 1, []])
+        pages[-1][1].append([i % 5 + 1, s[1], s[2]]); name[f"{i // 5 + 1}{'abcde'[i % 5]}"] = k
+    t = tempfile.mkdtemp(); f = os.path.join(t, text); json.dump({'W': d['W'], 'pages': pages}, open(f + '.json', 'w', encoding='utf8'), ensure_ascii=False)
+    bc.PART.clear(); return bc.site(f), name, f
+def textpart(xml, book=None):
+    """the same token list for an edition divided into <div type="textpart"> books, chapters and sections: section names are
+    chapter.section, as on the site (a work without chapters is chapter 1). Titles are left out, <corr> replaces <sic>."""
+    s = open(xml, encoding='utf8').read(); s = s[s.find('<body'):]
+    s = re.sub(r'<(note|bibl|head)\b[^>]*?(?<!/)>.*?</\1>', ' ', s, flags=re.S)
+    s = re.sub(r'<choice>.*?</choice>', lambda m: re.sub(r'<sic>.*?</sic>', '', m.group(0), flags=re.S), s, flags=re.S)
+    for tag, sign in (('del', '\x03'), ('add', '\x04')):
+        s = re.sub(rf'<{tag}\b[^>]*>(.*?)</{tag}>', lambda m: ' ' + re.sub(r'(\S+)', sign + '\\1', re.sub(r'<[^>]+>', ' ', m.group(1))) + ' ', s, flags=re.S)
+    toks, bk, ch, sec = [], None, '1', None
+    for piece in re.split(r'(<div\b[^>]*>)', s):
+        if piece.startswith('<div'):
+            at = dict(re.findall(r'([\w:]+)="([^"]*)"', piece)); lv, n = at.get('subtype'), at.get('n')
+            if lv == 'book': bk = n
+            elif lv == 'chapter': ch = n
+            elif lv == 'section': sec = f'{ch}.{n}'
+            continue
+        if book is not None and bk != str(book): continue
+        for w in re.split(r'[\s—–]+', html.unescape(re.sub(r'<[^>]+>', ' ', piece))):
+            if bc.norm(w): toks.append((w.strip('\x03\x04').replace('\x03', '').replace('\x04', ''), sec, 'del' if '\x03' in w else 'add' if '\x04' in w else None))
+    if not toks: raise SystemExit(f'{xml}: no text' + (f' for book {book}' if book else ''))
+    return toks
+
+def edition(text, xml, pre):
+    """the text against its edition as typed by Perseus: the comparison itself is burnet_compare.py (words, brackets, section starts)"""
+    _, name, f = site(text); back = {v: k for k, v in name.items()}; m = re.search(r'-(\d+)$', text)
+    toks = [(w, back.get(k, k), x) for w, k, x in textpart(xml, m.group(1) if m else None)]
+    lost = sorted({k for _, k, _ in toks} - set(name)); keep, argv = bc.burnet, sys.argv
+    bc.burnet = lambda x: toks; sys.argv = ['x', f, xml, pre]
+    try: bc.main()
+    finally: bc.burnet, sys.argv = keep, argv
+    L = [l.rstrip('\n').split('\t') for l in open(pre + '.tsv', encoding='utf8')]; os.path.exists(pre + '_speakers.json') and os.remove(pre + '_speakers.json')
+    with open(pre + '.tsv', 'w', encoding='utf8') as o:
+        for r in L[:1] + [[r[0], name.get(r[1], r[1]), *r[2:]] for r in L[1:]] + [['section missing on site', k, '', '', ''] for k in lost]: o.write('\t'.join(r) + '\n')
 def words(text):
     """printed words of the site's text: (word, section, number of its first token); οὔ + τε is one word"""
-    S = bc.site(text); out = []
+    S, name, _ = site(text); out = []
     for w, k, n in S:
         if not bc.norm(w): continue
         if bc.PART.get(n) and out: out[-1][0] += w
-        else: out.append([w, k, n])
+        else: out.append([w, name[k], n])
     return out
 def leaves(a, O):
     """the pages the text stands on: where runs of four words are found"""
@@ -197,6 +241,7 @@ if __name__ == '__main__':
     if len(sys.argv) < 4: sys.exit(__doc__)
     a = sys.argv[1:]
     if a[0] == 'compare': compare_to(*a[1:4])
+    elif a[0] == 'edition': edition(*a[1:4])
     elif a[0] == 'show': show(*a[1:])
     elif a[0] == 'sheet': sheet(*a[1:])
     elif a[0] == 'fetch':
