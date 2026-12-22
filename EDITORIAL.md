@@ -156,8 +156,11 @@ is published only after these warnings are cleared.
 - The signs belong to the Greek text. The experimental translations carry none: they translate the text Burnet prints, without the
   words he deletes and with those he adds, as an ordinary sentence of the language (decided by the owner on 22 December 2026;
   before that the translations of the Parmenides had copied the brackets, which broke the grammar, e.g. 162a).
-- The dialogues published before this decision are not changed in bulk. What they lack is listed in
-  `tools/stages/missing_signs.tsv` (made from the MTP text by `tools/eval/missing_signs.py`; not yet seen on the page).
+- The dialogues published before this decision lacked 197 such signs. On 22 December 2026 every place was seen on the page image and
+  the words or signs were restored; the register is `tools/stages/restored_signs.tsv` (MTP, print, image, decision, reason).
+  `tools/eval/missing_signs.py` must find nothing.
+- A sign may stand inside a word: Ἀγάθων⟨ος⟩ (Smp. 176b), ἂ⟨ν⟩ (Prt. 316c, Phdr. 260c). It is one word with one card.
+- Fixed expressions are recognised without the words Burnet deletes: εἴπερ τις [καὶ] ἄλλος is one, πάνυ μὲν [οὖν] οὐκ is not.
 - Speeches run on: where Burnet separates the speeches of a dialogue by dashes and the speakers are not named (Parmenides
   from 137c), the site shows " — " before every speech, also where Burnet starts a new paragraph. A speech opening is not
   capitalised on the site.

@@ -165,6 +165,13 @@ async def features(b, vw, name):
         await pg.keyboard.press('Escape')
     if await pg.evaluate("document.getElementById('marks').hidden"): await pg.locator('#gear').click()
     await pg.select_option('#mgll', 'auto'); await pg.keyboard.press('Escape')
+    # Burnet's signs: Ἀγάθων⟨ος⟩ (Smp. 176b) is one word with one card; a restored word in [ ] has its own card (Phd. 57a)
+    for pg_, idx, shown, lem in (('psymposium-176', 1373, 'Ἀγάθων⟨ος⟩', 'Ἀγάθων'), ('phaedo-57', 47, 'πολιτῶν', 'πολίτης')):
+        await pg.goto(BASE + '#' + pg_); await pg.wait_for_selector(f'#text .w[data-i="{idx}"]')
+        n = await pg.evaluate("(i) => { const e = document.querySelector(`#text .w[data-i=\"${i}\"]`); e.scrollIntoView({block:'center'}); e.click(); return e.textContent }", idx); await pg.wait_for_timeout(500)
+        if n != shown: F(f'{pg_}: token {idx} is {n!r}, expected {shown!r}')
+        elif lem not in await pg.evaluate("document.body.innerText"): F(f'{pg_}: no card with {lem}')
+        await pg.keyboard.press('Escape')
     # αὐτόν, Anab. 1.2.20 (B. Crowell's example): source line, folded other analyses
     await pg.goto(BASE + '#anabasis-1-2'); await pg.wait_for_selector('#text .w')
     n = await pg.evaluate("""() => { const e = document.querySelector('#text .w[data-i="1541"]'); if (!e) return ''; e.scrollIntoView({block:'center'}); e.click(); return e.textContent }""")

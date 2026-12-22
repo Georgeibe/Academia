@@ -410,7 +410,7 @@ function sectionHTML(txt, rng) {
     const w = D.W[id - 1], f = w[0];
     if (!/[\u0370-\u03FF\u1F00-\u1FFF]/.test(f)) continue;   // stray punctuation token: plain text, no card
     let i = txt.indexOf(f, cur), shown = f;
-    if (inner) { const m = new RegExp([...f].join('[\\[\\]⟨⟩]*'), 'g'); m.lastIndex = cur; const h = m.exec(txt); if (h) { i = h.index; shown = h[0]; } }
+    if (inner) { const m = new RegExp([...f].join('[\\[\\]⟨⟩]*'), 'g'); m.lastIndex = cur; const h = m.exec(txt); if (h) { i = h.index; shown = h[0]; if (/[⟨\[][^⟩\]]*$/.test(shown) && /[⟩\]]/.test(txt[i + shown.length] || '')) shown += txt[i + shown.length]; } }
     if (i < 0) continue;
     out += esc(txt.slice(cur, i));
     let cls = 'w';

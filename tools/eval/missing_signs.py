@@ -20,7 +20,7 @@ def words(s):
     return out
 def audit(ours, theirs):
     """[(sign, words, 'absent' | 'no sign' | 'sign without support', context)] for one section"""
-    A, B = words(LAB.sub(' ', nfc(theirs))), words(nfc(ours)); at = {}
+    A, B = words(re.sub(r'(?<=⟨)[Α-Ω]{2,5}\.', ' ', LAB.sub(' ', nfc(theirs)))), words(nfc(ours)); at = {}
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, [a[0] for a in A], [b[0] for b in B], autojunk=False).get_opcodes():
         if op == 'equal':
             for k in range(i2 - i1): at[i1 + k] = j1 + k
