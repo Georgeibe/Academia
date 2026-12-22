@@ -2619,11 +2619,423 @@ anabasis-1	ka	3.13	sense	ok	agent	2026-12-22	corrected (second reader, without k
 anabasis-1	ka	4.7	sense	ok	agent	2026-12-22	corrected (second reader, without knowing which was new): ვითომ საბერძნეთში დასაბრუნებლად → საბერძნეთში დასაბრუნებლად	95ca56e79609
 anabasis-1	ka	5.5	sense	ok	agent	2026-12-22	corrected (second reader, without knowing which was new): საპალნე პირუტყვის დიდი ნაწილი → ბევრი საპალნე პირუტყვი	bed80c5ee8d7
 anabasis-1	ka	6.2	sense	ok	agent	2026-12-22	corrected (second reader, without knowing which was new): და წვას აუკრძალავდა → და წინსვლისას წვაში ხელს შეუშლიდა	8d32f750dcaf
-anabasis-1	ka	6.10	sense	error	agent	2026-12-22	ἐξῆγον αὐτὸν οἷς προσετάχθη: those who had the order led HIM out. With the aorist გაიყვანეს the nominative ისინი is the object, so the text says "then they led out those to whom it was assigned"; the subject must be ergative and αὐτόν is lost. მერე გაიყვანეს ისინი, ვისაც ეს დაევალა → მერე ის გაიყვანეს იმათ, ვისაც ეს დაევალა	ba72627b6d74
-anabasis-1	ka	8.18	sense	error	agent	2026-12-22	πάντες δὲ ἔθεον: all ran, i.e. forward at the enemy. გარბოდნენ is "were running away" (in 8.19 the same verb renders φεύγουσι of the barbarians), so the Greeks seem to flee. ყველანი გარბოდნენ → ყველანი მირბოდნენ	556f147ddf73
-anabasis-1	ka	9.1	sense	error	agent	2026-12-22	τῶν Κύρου δοκούντων ἐν πείρᾳ γενέσθαι: those who are held to have known Cyrus closely; δοκούντων has no answer, the translation states it as a fact. ვინც კიროსს ახლოს იცნობდა → ვინც, როგორც ითვლება, კიროსს ახლოს იცნობდა	f50f3596c915
-anabasis-1	ka	9.5	sense	error	agent	2026-12-22	φιλιππότατος: superlative beside αἰδημονέστατος and ἄριστα, measured against his agemates; "a great lover of horses" is weaker. ცხენების დიდი მოყვარული იყო → ცხენების ყველაზე დიდი მოყვარული იყო	4f454b8677a7
-anabasis-1	ka	9.6	sense	error	agent	2026-12-22	φιλοκινδυνότατος: the superlative is lost, only "fond of danger" (slight: დიდი of the first member can be carried over). საფრთხის მოყვარულიც → საფრთხის დიდი მოყვარულიც	4968aa0dbb86
-anabasis-1	ka	9.19	sense	error	agent	2026-12-22	ἀλλ’ ἀεὶ πλείω προσεδίδου: ἀεί "always" has no answer. არამედ კიდევ მეტს უმატებდა → არამედ მუდამ კიდევ მეტს უმატებდა	13ab56eaa419
-anabasis-1	ka	9.28	sense	error	agent	2026-12-22	εἰ δὲ δή ποτε ... πλεῖστοι: ποτε is time, not place (სადმე), and πλεῖστοι "very many, the most" is weakened to "many". თუ სადმე მიემგზავრებოდა და ბევრს უნდა ენახა → თუ ოდესმე მიემგზავრებოდა და ძალიან ბევრს უნდა ენახა	ca89b83aab91
-anabasis-1	ka	10.1	sense	error	agent	2026-12-22	ἔνθεν ὡρμῶντο: "from which they had set out"; "in the morning" is not in the Greek (true from the narrative, but added). საიდანაც დილით გამოვიდნენ → საიდანაც გამოვიდნენ	130903199db3
+anabasis-2	ru	1.2	sense	ok	agent	2026-12-22		79f60f4e7693
+anabasis-2	ru	1.3	sense	ok	agent	2026-12-22		cc9038d11221
+anabasis-2	ru	1.4	sense	ok	agent	2026-12-22		acc4a544a279
+anabasis-2	ru	1.5	sense	ok	agent	2026-12-22		d5524bebdaa7
+anabasis-2	ru	1.6	sense	ok	agent	2026-12-22		8897334a9455
+anabasis-2	ru	1.7	sense	ok	agent	2026-12-22		f63d9bc320ff
+anabasis-2	ru	1.8	sense	ok	agent	2026-12-22	small: τυγχάνει	4f9765f16031
+anabasis-2	ru	1.9	sense	ok	agent	2026-12-22		df5701df89d7
+anabasis-2	ru	1.10	sense	ok	agent	2026-12-22	small: γάρ	4116b33c67d7
+anabasis-2	ru	1.11	sense	ok	agent	2026-12-22	small: γάρ	a279b664fcf6
+anabasis-2	ru	1.12	sense	ok	agent	2026-12-22		388f2cb86ac4
+anabasis-2	ru	1.13	sense	ok	agent	2026-12-22		f04d395cb7cc
+anabasis-2	ru	1.14	sense	ok	agent	2026-12-22		0a2794fc3466
+anabasis-2	ru	1.15	sense	ok	agent	2026-12-22		361de5bd0a74
+anabasis-2	ru	1.16	sense	ok	agent	2026-12-22		67d18751ed70
+anabasis-2	ru	1.17	sense	ok	agent	2026-12-22		5aa0ff431f51
+anabasis-2	ru	1.18	sense	ok	agent	2026-12-22	misprint: эллины от этого стали бы → эллины от этого стали	1231b4d7e238
+anabasis-2	ru	1.20	sense	ok	agent	2026-12-22		9816ef07fda4
+anabasis-2	ru	1.21	sense	ok	agent	2026-12-22		dc8e80c12f14
+anabasis-2	ru	1.22	sense	ok	agent	2026-12-22		aa98dbd807aa
+anabasis-2	ru	1.23	sense	ok	agent	2026-12-22		3970b2399b03
+anabasis-2	ru	2.1	sense	ok	agent	2026-12-22		4a6cae5d7c3e
+anabasis-2	ru	2.2	sense	ok	agent	2026-12-22		5a23d1c97ce9
+anabasis-2	ru	2.3	sense	ok	agent	2026-12-22		4090263a675f
+anabasis-2	ru	2.4	sense	ok	agent	2026-12-22		604d9854c809
+anabasis-2	ru	2.5	sense	ok	agent	2026-12-22		d4962ec5dd75
+anabasis-2	ru	2.7	sense	ok	agent	2026-12-22		2408edd36819
+anabasis-2	ru	2.8	sense	ok	agent	2026-12-22		8336bdad4bc5
+anabasis-2	ru	2.9	sense	ok	agent	2026-12-22		e5e5d04f087f
+anabasis-2	ru	2.10	sense	ok	agent	2026-12-22		2059efa27b89
+anabasis-2	ru	2.11	sense	ok	agent	2026-12-22		96e907b01618
+anabasis-2	ru	2.12	sense	ok	agent	2026-12-22		1c2e39ccb7eb
+anabasis-2	ru	2.13	sense	ok	agent	2026-12-22	small: γάρ	26e091fa0758
+anabasis-2	ru	2.14	sense	ok	agent	2026-12-22	small: ἔτυχον, ἐτύγχανε	8e471ba959fb
+anabasis-2	ru	2.15	sense	ok	agent	2026-12-22		5d98bd128b5d
+anabasis-2	ru	2.16	sense	ok	agent	2026-12-22		8cd7033e696d
+anabasis-2	ru	2.17	sense	ok	agent	2026-12-22		70c1690afea4
+anabasis-2	ru	2.18	sense	ok	agent	2026-12-22		ed682e82ef8c
+anabasis-2	ru	2.19	sense	error	agent	2026-12-22	τῆς νυκτὸς ταύτης: указание «этой» пропущено; после рассказа о следующем дне (2.18) читатель не видит, что речь опять о той же ночи. когда ночь проходила → когда эта ночь проходила	fc09a17ef6e7
+anabasis-2	ru	2.20	sense	ok	agent	2026-12-22		5a8fbd078e14
+anabasis-2	ru	2.21	sense	ok	agent	2026-12-22		afa92d6d50b4
+anabasis-2	ru	3.1	sense	ok	agent	2026-12-22	small: γάρ	4ae47878cded
+anabasis-2	ru	3.2	sense	ok	agent	2026-12-22		881a9111bb9e
+anabasis-2	ru	3.3	sense	ok	agent	2026-12-22		cbaaa18f9e0d
+anabasis-2	ru	3.4	sense	ok	agent	2026-12-22		8c96a35b85fc
+anabasis-2	ru	3.5	sense	ok	agent	2026-12-22		89927f10c991
+anabasis-2	ru	3.6	sense	ok	agent	2026-12-22	small: που	f84ed1d86f77
+anabasis-2	ru	3.7	sense	ok	agent	2026-12-22		7f50a03f2d94
+anabasis-2	ru	3.8	sense	ok	agent	2026-12-22		5f92beb61f31
+anabasis-2	ru	3.9	sense	ok	agent	2026-12-22		f4409bc203e8
+anabasis-2	ru	3.10	sense	ok	agent	2026-12-22		810360b9e9c3
+anabasis-2	ru	3.11	sense	ok	agent	2026-12-22		3fd4284de6b8
+anabasis-2	ru	3.12	sense	ok	agent	2026-12-22		f1df53ce54eb
+anabasis-2	ru	3.13	sense	ok	agent	2026-12-22		23320fdb832e
+anabasis-2	ru	3.14	sense	ok	agent	2026-12-22		124a832639d0
+anabasis-2	ru	3.15	sense	ok	agent	2026-12-22		4e60d7482bf6
+anabasis-2	ru	3.16	sense	ok	agent	2026-12-22		d9e8902176b4
+anabasis-2	ru	3.17	sense	ok	agent	2026-12-22		5499e9437703
+anabasis-2	ru	3.18	sense	ok	agent	2026-12-22	small: γάρ	0d03f56ff5d0
+anabasis-2	ru	3.19	sense	ok	agent	2026-12-22		a9adc2b70fcd
+anabasis-2	ru	3.20	sense	ok	agent	2026-12-22		3aaeb2ea59fa
+anabasis-2	ru	3.21	sense	ok	agent	2026-12-22		04d14b53e641
+anabasis-2	ru	3.22	sense	ok	agent	2026-12-22		33ca98281e37
+anabasis-2	ru	3.23	sense	ok	agent	2026-12-22		234935b8f00f
+anabasis-2	ru	3.24	sense	ok	agent	2026-12-22		7608ee99d6ff
+anabasis-2	ru	3.25	sense	ok	agent	2026-12-22		24406cb21aa9
+anabasis-2	ru	3.26	sense	ok	agent	2026-12-22		3d5358509a5b
+anabasis-2	ru	3.27	sense	ok	agent	2026-12-22	small: ἦ μήν (дано словом «поклясться»)	5e395e234c48
+anabasis-2	ru	3.28	sense	ok	agent	2026-12-22		76cdf66a1366
+anabasis-2	ru	3.29	sense	ok	agent	2026-12-22		5c9771a13194
+anabasis-2	ru	4.1	sense	ok	agent	2026-12-22		910348447565
+anabasis-2	ru	4.2	sense	ok	agent	2026-12-22		4d404f7cf157
+anabasis-2	ru	4.3	sense	ok	agent	2026-12-22		f8695552e5ec
+anabasis-2	ru	4.4	sense	ok	agent	2026-12-22	small: τι	5bf9dd558c48
+anabasis-2	ru	4.5	sense	ok	agent	2026-12-22		dca18902afe4
+anabasis-2	ru	4.6	sense	ok	agent	2026-12-22	small: ἄρα	14801165dc2e
+anabasis-2	ru	4.7	sense	ok	agent	2026-12-22		facbbb30ed3d
+anabasis-2	ru	4.8	sense	ok	agent	2026-12-22		0942b0a42831
+anabasis-2	ru	4.9	sense	ok	agent	2026-12-22		ba622cde2507
+anabasis-2	ru	4.10	sense	ok	agent	2026-12-22		8a13b3c007f3
+anabasis-2	ru	4.11	sense	ok	agent	2026-12-22		6755bdb719f2
+anabasis-2	ru	4.12	sense	ok	agent	2026-12-22		3f442253475e
+anabasis-2	ru	4.13	sense	ok	agent	2026-12-22		1521fef44517
+anabasis-2	ru	4.14	sense	ok	agent	2026-12-22	small: οὖν	8f1810decdd1
+anabasis-2	ru	4.15	sense	ok	agent	2026-12-22		17f9cc7d9521
+anabasis-2	ru	4.16	sense	ok	agent	2026-12-22		f03a2b718003
+anabasis-2	ru	4.17	sense	ok	agent	2026-12-22		23abd000d1ef
+anabasis-2	ru	4.18	sense	ok	agent	2026-12-22		a62871885e7e
+anabasis-2	ru	4.19	sense	ok	agent	2026-12-22	small: οὖν	12369548f522
+anabasis-2	ru	4.20	sense	ok	agent	2026-12-22		7b149559573d
+anabasis-2	ru	4.21	sense	ok	agent	2026-12-22		3e335eca46f9
+anabasis-2	ru	4.22	sense	ok	agent	2026-12-22		b7c589614f07
+anabasis-2	ru	4.23	sense	ok	agent	2026-12-22		92e7564ad946
+anabasis-2	ru	4.24	sense	ok	agent	2026-12-22		8dfef28a7dff
+anabasis-2	ru	4.25	sense	ok	agent	2026-12-22		7d7eb75bb7ae
+anabasis-2	ru	4.26	sense	ok	agent	2026-12-22		f0f18c5671c5
+anabasis-2	ru	4.27	sense	ok	agent	2026-12-22		27a04496fc4b
+anabasis-2	ru	4.28	sense	ok	agent	2026-12-22		1dd70fa7a0c3
+anabasis-2	ru	5.1	sense	ok	agent	2026-12-22		8b164ab69d7e
+anabasis-2	ru	5.2	sense	ok	agent	2026-12-22		a1ad90377985
+anabasis-2	ru	5.3	sense	ok	agent	2026-12-22		7572c3834e21
+anabasis-2	ru	5.4	sense	ok	agent	2026-12-22		282dcfda840d
+anabasis-2	ru	5.5	sense	ok	agent	2026-12-22	small: ἤδη	86bb825f0e8c
+anabasis-2	ru	5.6	sense	ok	agent	2026-12-22	small: οὖν	f16c56209b65
+anabasis-2	ru	5.7	sense	ok	agent	2026-12-22		bb53a1d01bdd
+anabasis-2	ru	5.8	sense	ok	agent	2026-12-22		8073675fd7ca
+anabasis-2	ru	5.9	sense	ok	agent	2026-12-22		6d5e89fe84f1
+anabasis-2	ru	5.10	sense	ok	agent	2026-12-22		06117eace828
+anabasis-2	ru	5.11	sense	ok	agent	2026-12-22	small: γάρ	fdb781cdb655
+anabasis-2	ru	5.12	sense	ok	agent	2026-12-22		c4a575a7242b
+anabasis-2	ru	5.13	sense	ok	agent	2026-12-22	small: γάρ	6a245c45b438
+anabasis-2	ru	5.14	sense	ok	agent	2026-12-22	οὐκ μισθοῦ ἕνεκα … ἀλλὰ καί: «не только … но и» дано по смыслу ἀλλὰ καί (в тексте листа нет μόνον)	7e7b045fc81e
+anabasis-2	ru	5.15	sense	ok	agent	2026-12-22		88886d613fc6
+anabasis-2	ru	5.16	sense	ok	agent	2026-12-22	small: τι	2be6d036cca9
+anabasis-2	ru	5.17	sense	ok	agent	2026-12-22	small: γάρ	6a32c7a40d68
+anabasis-2	ru	5.18	sense	ok	agent	2026-12-22	фраза «Разве не столько равнин, которые …, разве вы не видите, сколько гор» не согласована (у «столько равнин» нет сказуемого); смысл виден: не столько равнин → не видите вы, сколько равнин	d2e89932e6a2
+anabasis-2	ru	5.19	sense	ok	agent	2026-12-22		38f7e6c1664a
+anabasis-2	ru	5.20	sense	ok	agent	2026-12-22	small: ἔπειτα	67dff66e7246
+anabasis-2	ru	5.21	sense	ok	agent	2026-12-22		7f0e57adfc15
+anabasis-2	ru	5.22	sense	ok	agent	2026-12-22		f5e17b52654a
+anabasis-2	ru	5.23	sense	ok	agent	2026-12-22		baab0b103ee9
+anabasis-2	ru	5.24	sense	ok	agent	2026-12-22		ec8ed2551feb
+anabasis-2	ru	5.25	sense	ok	agent	2026-12-22		ab477a492e9b
+anabasis-2	ru	5.26	sense	ok	agent	2026-12-22		3110b2bcd19b
+anabasis-2	ru	5.27	sense	ok	agent	2026-12-22		b763143276be
+anabasis-2	ru	5.28	sense	error	agent	2026-12-22	στασιάζοντα αὐτῷ: это Клеарх, а после «встречался с Тиссаферном вместе с Ариэем» слова «с ним» и «против него» читаются как о Тиссаферне или Ариэе. враждует с ним и злоумышляет против него → враждует с ним, Клеархом, и злоумышляет против него	30fa6516410d
+anabasis-2	ru	5.29	sense	ok	agent	2026-12-22		5fe7a6fad6e5
+anabasis-2	ru	5.30	sense	ok	agent	2026-12-22		ca92e4489d87
+anabasis-2	ru	5.31	sense	ok	agent	2026-12-22		332b3fd4695c
+anabasis-2	ru	5.32	sense	ok	agent	2026-12-22		1d0bbf07982a
+anabasis-2	ru	5.33	sense	ok	agent	2026-12-22		f9af64bf748b
+anabasis-2	ru	5.34	sense	ok	agent	2026-12-22		4a24a0349bbf
+anabasis-2	ru	5.35	sense	ok	agent	2026-12-22		646a9cf8532d
+anabasis-2	ru	5.36	sense	ok	agent	2026-12-22		64b755dccab4
+anabasis-2	ru	5.37	sense	ok	agent	2026-12-22		007119734fce
+anabasis-2	ru	5.38	sense	ok	agent	2026-12-22		52a08f432644
+anabasis-2	ru	5.39	sense	ok	agent	2026-12-22		dcbc75f11c56
+anabasis-2	ru	5.40	sense	ok	agent	2026-12-22		93dcd3f9095b
+anabasis-2	ru	5.41	sense	ok	agent	2026-12-22		dee0927ea863
+anabasis-2	ru	5.42	sense	ok	agent	2026-12-22		35e464db01c1
+anabasis-2	ru	6.1	sense	ok	agent	2026-12-22		29ea7ec30035
+anabasis-2	ru	6.2	sense	ok	agent	2026-12-22		db320b7351c1
+anabasis-2	ru	6.3	sense	ok	agent	2026-12-22		55a115398c3c
+anabasis-2	ru	6.4	sense	ok	agent	2026-12-22		b75ebce3d6ac
+anabasis-2	ru	6.5	sense	ok	agent	2026-12-22		c1f9b2b86538
+anabasis-2	ru	6.6	sense	ok	agent	2026-12-22		a22d532aeb9b
+anabasis-2	ru	6.7	sense	ok	agent	2026-12-22		302200b758b9
+anabasis-2	ru	6.8	sense	ok	agent	2026-12-22	small: γάρ; ὥς τις καὶ ἄλλος можно понять и слабее: «не хуже всякого другого»	4079f8b4374e
+anabasis-2	ru	6.9	sense	ok	agent	2026-12-22		8c9850dfef11
+anabasis-2	ru	6.10	sense	ok	agent	2026-12-22		dab4f6fd79a2
+anabasis-2	ru	6.11	sense	ok	agent	2026-12-22		fa1d4437b9c2
+anabasis-2	ru	6.12	sense	ok	agent	2026-12-22		6f2f1f8db937
+anabasis-2	ru	6.13	sense	ok	agent	2026-12-22		cc2e4931bea1
+anabasis-2	ru	6.14	sense	ok	agent	2026-12-22		c725b78e6cd7
+anabasis-2	ru	6.15	sense	ok	agent	2026-12-22		f0eccbb9d5ac
+anabasis-2	ru	6.16	sense	ok	agent	2026-12-22		cf103c487720
+anabasis-2	ru	6.17	sense	ok	agent	2026-12-22		c20cd6c04ed3
+anabasis-2	ru	6.18	sense	error	agent	2026-12-22	σφόδρα пропущено: сила его желания, которой противопоставлена честность, потеряна (σφόδρα можно отнести и к ἔνδηλον: «весьма ясно», но и этого в переводе нет). Желая столь многого → Сильно желая столь многого	d69be77db687
+anabasis-2	ru	6.19	sense	ok	agent	2026-12-22		8fbd620fb869
+anabasis-2	ru	6.20	sense	ok	agent	2026-12-22		033621679ea7
+anabasis-2	ru	6.21	sense	ok	agent	2026-12-22		3178aaf8ff42
+anabasis-2	ru	6.22	sense	ok	agent	2026-12-22		089be85bd772
+anabasis-2	ru	6.23	sense	ok	agent	2026-12-22		f3192475d917
+anabasis-2	ru	6.24	sense	ok	agent	2026-12-22	вторая фраза построена нескладно, смысл виден: а имущество друзей, как он полагал, он один знает, — легче всего взять неохраняемым → а что имущество друзей легче всего взять, так как его не охраняют, знал, как он полагал, он один	2a3637983989
+anabasis-2	ru	6.25	sense	ok	agent	2026-12-22		3f2effa6e700
+anabasis-2	ru	6.26	sense	ok	agent	2026-12-22		19e78007c343
+anabasis-2	ru	6.27	sense	ok	agent	2026-12-22		ec6c0177d23f
+anabasis-2	ru	6.28	sense	ok	agent	2026-12-22		77c2193b3a60
+anabasis-2	ru	6.29	sense	ok	agent	2026-12-22		eef3c6be76ea
+anabasis-2	ru	6.30	sense	error	agent	2026-12-22	οὔτ’ εἰς φιλίαν αὐτοὺς ἐμέμφετο = «и как друзей их никто не порицал»; «упрекать в дружбе» значит по-русски ставить в вину саму дружбу. никто не упрекал их в дружбе → никто не порицал их как друзей	4f81d98ffa5a
+anabasis-2	ka	1.2	sense	ok	agent	2026-12-22		7c8bc516cdb7
+anabasis-2	ka	1.3	sense	ok	agent	2026-12-22		966b50aaa924
+anabasis-2	ka	1.4	sense	ok	agent	2026-12-22		f6877a0a7828
+anabasis-2	ka	1.5	sense	ok	agent	2026-12-22		657e9211b178
+anabasis-2	ka	1.6	sense	ok	agent	2026-12-22		f8eaaf98b48c
+anabasis-2	ka	1.7	sense	ok	agent	2026-12-22		250aecf572da
+anabasis-2	ka	1.8	sense	ok	agent	2026-12-22		85f9c017ddf2
+anabasis-2	ka	1.9	sense	ok	agent	2026-12-22		9ceffb242dfa
+anabasis-2	ka	1.10	sense	ok	agent	2026-12-22		ac1e8de1420e
+anabasis-2	ka	1.11	sense	ok	agent	2026-12-22		35075ff80dc2
+anabasis-2	ka	1.12	sense	error	agent	2026-12-22	περὶ τῶν ὑμετέρων ἀγαθῶν μαχούμεθα: a threat, they will fight to get what the Persians own; «თქვენი სიკეთისთვისაც ვიბრძოლებთ» is read as "for your benefit"	3cc72dcdf1c4
+anabasis-2	ka	1.13	sense	ok	agent	2026-12-22		8000a08a0cb9
+anabasis-2	ka	1.14	sense	ok	agent	2026-12-22		745c764cff3d
+anabasis-2	ka	1.15	sense	ok	agent	2026-12-22		521d92419c13
+anabasis-2	ka	1.16	sense	ok	agent	2026-12-22		38f521afdcac
+anabasis-2	ka	1.17	sense	ok	agent	2026-12-22		1da506e339e7
+anabasis-2	ka	1.18	sense	ok	agent	2026-12-22		c90e3e112685
+anabasis-2	ka	1.20	sense	ok	agent	2026-12-22		1690750026e2
+anabasis-2	ka	1.21	sense	ok	agent	2026-12-22		8ae202f927a2
+anabasis-2	ka	1.22	sense	ok	agent	2026-12-22		00ae1e29abb5
+anabasis-2	ka	1.23	sense	ok	agent	2026-12-22		899993740e75
+anabasis-2	ka	2.1	sense	ok	agent	2026-12-22		f45837fdca98
+anabasis-2	ka	2.2	sense	ok	agent	2026-12-22		fe9e68d72451
+anabasis-2	ka	2.3	sense	ok	agent	2026-12-22		2aea4855dd89
+anabasis-2	ka	2.4	sense	ok	agent	2026-12-22		4d05ecdcbccf
+anabasis-2	ka	2.5	sense	ok	agent	2026-12-22		6a5f12dcbc2c
+anabasis-2	ka	2.7	sense	ok	agent	2026-12-22		2c3ddab27af9
+anabasis-2	ka	2.8	sense	ok	agent	2026-12-22		fff5f9bff573
+anabasis-2	ka	2.9	sense	ok	agent	2026-12-22		bdbd8ed859aa
+anabasis-2	ka	2.10	sense	ok	agent	2026-12-22		c44f745cc709
+anabasis-2	ka	2.11	sense	ok	agent	2026-12-22		f3f9a4437d77
+anabasis-2	ka	2.12	sense	ok	agent	2026-12-22		f079a321aa9f
+anabasis-2	ka	2.13	sense	ok	agent	2026-12-22		647c0d9c5b6d
+anabasis-2	ka	2.14	sense	ok	agent	2026-12-22		27055b9b6d3e
+anabasis-2	ka	2.15	sense	ok	agent	2026-12-22		d302f9a6a5d4
+anabasis-2	ka	2.16	sense	ok	agent	2026-12-22		6d7916cc8dec
+anabasis-2	ka	2.17	sense	ok	agent	2026-12-22		715a129aab9b
+anabasis-2	ka	2.18	sense	ok	agent	2026-12-22		b54916bd2c37
+anabasis-2	ka	2.19	sense	ok	agent	2026-12-22		7194ec498452
+anabasis-2	ka	2.20	sense	ok	agent	2026-12-22		bfb2c25e8e32
+anabasis-2	ka	2.21	sense	ok	agent	2026-12-22		ddf2262f9914
+anabasis-2	ka	3.1	sense	ok	agent	2026-12-22		8d616d3e53ba
+anabasis-2	ka	3.2	sense	ok	agent	2026-12-22		43f9b8080736
+anabasis-2	ka	3.3	sense	ok	agent	2026-12-22		930b7a72f3e9
+anabasis-2	ka	3.4	sense	ok	agent	2026-12-22		fcd721900ccb
+anabasis-2	ka	3.5	sense	ok	agent	2026-12-22		85a89ff723f6
+anabasis-2	ka	3.6	sense	ok	agent	2026-12-22		fa274e889b31
+anabasis-2	ka	3.7	sense	ok	agent	2026-12-22		36a7750d941b
+anabasis-2	ka	3.8	sense	ok	agent	2026-12-22		f5dcb9ef5723
+anabasis-2	ka	3.9	sense	ok	agent	2026-12-22		0dfa04700fda
+anabasis-2	ka	3.10	sense	ok	agent	2026-12-22		0c101c04778e
+anabasis-2	ka	3.11	sense	ok	agent	2026-12-22		075e90fc5142
+anabasis-2	ka	3.12	sense	ok	agent	2026-12-22		8ba07b110747
+anabasis-2	ka	3.13	sense	ok	agent	2026-12-22		464198132515
+anabasis-2	ka	3.14	sense	ok	agent	2026-12-22		f4264e1b4dd1
+anabasis-2	ka	3.15	sense	ok	agent	2026-12-22		b4e6c559e5b2
+anabasis-2	ka	3.16	sense	ok	agent	2026-12-22		5d065c79551f
+anabasis-2	ka	3.17	sense	ok	agent	2026-12-22		9d092cfecfce
+anabasis-2	ka	3.18	sense	ok	agent	2026-12-22		e8a1b2917fc3
+anabasis-2	ka	3.19	sense	ok	agent	2026-12-22		67dbca61c25c
+anabasis-2	ka	3.20	sense	ok	agent	2026-12-22		d8e2098313b4
+anabasis-2	ka	3.21	sense	ok	agent	2026-12-22		8dbd0d18d7c5
+anabasis-2	ka	3.22	sense	ok	agent	2026-12-22		fb28344f3c95
+anabasis-2	ka	3.23	sense	ok	agent	2026-12-22		bfc9afd5259a
+anabasis-2	ka	3.24	sense	ok	agent	2026-12-22		c2a238623966
+anabasis-2	ka	3.25	sense	ok	agent	2026-12-22		9ab7b88abdab
+anabasis-2	ka	3.26	sense	ok	agent	2026-12-22		c58d3966d563
+anabasis-2	ka	3.27	sense	ok	agent	2026-12-22		c69d427b8a01
+anabasis-2	ka	3.28	sense	ok	agent	2026-12-22		530ad63cdd92
+anabasis-2	ka	3.29	sense	ok	agent	2026-12-22		4fa896edf2d7
+anabasis-2	ka	4.1	sense	ok	agent	2026-12-22		2047fe9be970
+anabasis-2	ka	4.2	sense	error	agent	2026-12-22	τούτων δὲ γιγνομένων: "while this was going on" (during the visits of 4.1), not "after this". Also καὶ διὰ τοῦτο = "for this reason too": «ამიტომ» → «ამიტომაც»	ac231f3ac075
+anabasis-2	ka	4.3	sense	ok	agent	2026-12-22		b161b1e6acbf
+anabasis-2	ka	4.4	sense	ok	agent	2026-12-22		2ac446146e3d
+anabasis-2	ka	4.5	sense	ok	agent	2026-12-22		e86c2286d0aa
+anabasis-2	ka	4.6	sense	ok	agent	2026-12-22		8cf0f820fca6
+anabasis-2	ka	4.7	sense	ok	agent	2026-12-22	second reading: πολλὰ τὰ σύμμαχα (neuter) = "so many things on his side", not only allies	91c11635278c
+anabasis-2	ka	4.8	sense	ok	agent	2026-12-22	second reading: ὡς with the participle = his declared purpose ("in order to go home", cf. 3.29), «თითქოს» = only in appearance	f9bcf32ca0be
+anabasis-2	ka	4.9	sense	ok	agent	2026-12-22		d7df51c97709
+anabasis-2	ka	4.10	sense	ok	agent	2026-12-22		6893c921da2b
+anabasis-2	ka	4.11	sense	ok	agent	2026-12-22		10dcb2bf4526
+anabasis-2	ka	4.12	sense	ok	agent	2026-12-22		7ca0bbd4fb0b
+anabasis-2	ka	4.13	sense	ok	agent	2026-12-22		5a047a642217
+anabasis-2	ka	4.14	sense	ok	agent	2026-12-22		4eaf0b6c9350
+anabasis-2	ka	4.15	sense	ok	agent	2026-12-22		e07857d014e3
+anabasis-2	ka	4.16	sense	ok	agent	2026-12-22		56a51ef1556e
+anabasis-2	ka	4.17	sense	ok	agent	2026-12-22		c6cfc54754e3
+anabasis-2	ka	4.18	sense	ok	agent	2026-12-22		57e770c81516
+anabasis-2	ka	4.19	sense	ok	agent	2026-12-22		74d491dfe2cf
+anabasis-2	ka	4.20	sense	ok	agent	2026-12-22		bf35e5025295
+anabasis-2	ka	4.21	sense	ok	agent	2026-12-22		a95054853d13
+anabasis-2	ka	4.22	sense	ok	agent	2026-12-22		4cc41eda9c30
+anabasis-2	ka	4.23	sense	ok	agent	2026-12-22		f542042e2e1b
+anabasis-2	ka	4.24	sense	ok	agent	2026-12-22		f67d8d009785
+anabasis-2	ka	4.25	sense	ok	agent	2026-12-22		490eefc55411
+anabasis-2	ka	4.26	sense	ok	agent	2026-12-22		8d970725d9cb
+anabasis-2	ka	4.27	sense	ok	agent	2026-12-22		d1900641852f
+anabasis-2	ka	4.28	sense	ok	agent	2026-12-22		e183b317ba62
+anabasis-2	ka	5.1	sense	ok	agent	2026-12-22		23f0410d2e44
+anabasis-2	ka	5.2	sense	ok	agent	2026-12-22		baa42fd65fb2
+anabasis-2	ka	5.3	sense	ok	agent	2026-12-22		e4a5c258f538
+anabasis-2	ka	5.4	sense	ok	agent	2026-12-22		e55e5783457c
+anabasis-2	ka	5.5	sense	ok	agent	2026-12-22		6aefe12707b9
+anabasis-2	ka	5.6	sense	ok	agent	2026-12-22		bf5b0994d0db
+anabasis-2	ka	5.7	sense	ok	agent	2026-12-22		8ef4e57ed81e
+anabasis-2	ka	5.8	sense	ok	agent	2026-12-22		e4e21803821c
+anabasis-2	ka	5.9	sense	error	agent	2026-12-22	πᾶσα μὲν διὰ σκότους ἡ ὁδός: with the article = "the whole of our road", other than πᾶσα ὁδός "every road" before it; αὐτῆς (მის შესახებ) refers to this one road	0e1bdcd30262
+anabasis-2	ka	5.10	sense	ok	agent	2026-12-22		6f55a73c642f
+anabasis-2	ka	5.11	sense	ok	agent	2026-12-22		eaafa7f91c28
+anabasis-2	ka	5.12	sense	ok	agent	2026-12-22		ac61c82c0096
+anabasis-2	ka	5.13	sense	ok	agent	2026-12-22		16c02c34876b
+anabasis-2	ka	5.14	sense	ok	agent	2026-12-22		e18aa3504c61
+anabasis-2	ka	5.15	sense	ok	agent	2026-12-22		5964eaa603f4
+anabasis-2	ka	5.16	sense	ok	agent	2026-12-22		8faa0bb31ee6
+anabasis-2	ka	5.17	sense	ok	agent	2026-12-22		a1d3aa7b0808
+anabasis-2	ka	5.18	sense	ok	agent	2026-12-22		2db6e676ed87
+anabasis-2	ka	5.19	sense	ok	agent	2026-12-22		49112bccb5cf
+anabasis-2	ka	5.20	sense	ok	agent	2026-12-22		dbbd714e05f8
+anabasis-2	ka	5.21	sense	ok	agent	2026-12-22		160836fbae15
+anabasis-2	ka	5.22	sense	error	agent	2026-12-22	ᾧ Κῦρος ἀνέβη ξενικῷ διὰ μισθοδοσίας πιστεύων: with this force Cyrus went up, trusting it because he paid it; «რომლის ჯამაგირის იმედით» = "in the hope of its wages": the wages, not the force, become what he relied on, and the parallel "he by pay, I by kindness" is lost	29ecb9696071
+anabasis-2	ka	5.23	sense	ok	agent	2026-12-22		86ea5ac82b76
+anabasis-2	ka	5.24	sense	error	agent	2026-12-22	τοιούτων ὑπαρχόντων: "such grounds" (their kind), not "so many" (τοσούτων). Slight	8ef7fc675b2f
+anabasis-2	ka	5.25	sense	ok	agent	2026-12-22		1489d1b2a91c
+anabasis-2	ka	5.26	sense	ok	agent	2026-12-22		f74ff183af6e
+anabasis-2	ka	5.27	sense	ok	agent	2026-12-22		f2b8b5c0162c
+anabasis-2	ka	5.28	sense	ok	agent	2026-12-22	small: «მის წინააღმდეგ» (αὐτῷ = Clearchus) stands after Tissaphernes' name; the Greek has the same ambiguity	c7219f1f8c74
+anabasis-2	ka	5.29	sense	ok	agent	2026-12-22		01ba7dc27948
+anabasis-2	ka	5.30	sense	error	agent	2026-12-22	ὡς εἰς ἀγοράν: the soldiers went along to buy, ὡς gives their purpose; «ვითომ» says that it was a pretence	f87901ef09d6
+anabasis-2	ka	5.31	sense	ok	agent	2026-12-22		3b5109e4d005
+anabasis-2	ka	5.32	sense	ok	agent	2026-12-22		711e293a58f7
+anabasis-2	ka	5.33	sense	ok	agent	2026-12-22		659b6f1e9aec
+anabasis-2	ka	5.34	sense	ok	agent	2026-12-22		0ddff9bd9f14
+anabasis-2	ka	5.35	sense	ok	agent	2026-12-22		92545fafc411
+anabasis-2	ka	5.36	sense	ok	agent	2026-12-22		2e98efeb2809
+anabasis-2	ka	5.37	sense	ok	agent	2026-12-22		8604d1dff8dc
+anabasis-2	ka	5.38	sense	ok	agent	2026-12-22		538cfab10455
+anabasis-2	ka	5.39	sense	ok	agent	2026-12-22		91d31cd9ea68
+anabasis-2	ka	5.40	sense	ok	agent	2026-12-22		6e6fecaa27a1
+anabasis-2	ka	5.41	sense	ok	agent	2026-12-22		d9eea603601f
+anabasis-2	ka	5.42	sense	ok	agent	2026-12-22		95c54353316c
+anabasis-2	ka	6.1	sense	ok	agent	2026-12-22		c8d57007e465
+anabasis-2	ka	6.2	sense	ok	agent	2026-12-22		0514b69042cb
+anabasis-2	ka	6.3	sense	ok	agent	2026-12-22		9a45a24e138f
+anabasis-2	ka	6.4	sense	ok	agent	2026-12-22		89df1b2e3d67
+anabasis-2	ka	6.5	sense	ok	agent	2026-12-22		578746bab958
+anabasis-2	ka	6.6	sense	ok	agent	2026-12-22		fa0ddef29281
+anabasis-2	ka	6.7	sense	ok	agent	2026-12-22		baf65ff5aba3
+anabasis-2	ka	6.8	sense	ok	agent	2026-12-22		1be460484108
+anabasis-2	ka	6.9	sense	ok	agent	2026-12-22		2930db95188f
+anabasis-2	ka	6.10	sense	ok	agent	2026-12-22		10592f08619d
+anabasis-2	ka	6.11	sense	error	agent	2026-12-22	ἤθελον αὐτοῦ ἀκούειν: to obey him, follow his orders (cf. πειθομένοις 6.13); «მისი მოსმენა» is read as "to hear him speak"	571ee94717f0
+anabasis-2	ka	6.12	sense	ok	agent	2026-12-22		9e7f1a0282f8
+anabasis-2	ka	6.13	sense	ok	agent	2026-12-22		ee2d7ac2ac1f
+anabasis-2	ka	6.14	sense	ok	agent	2026-12-22		6f32f55b294d
+anabasis-2	ka	6.15	sense	ok	agent	2026-12-22		bb2710dcf831
+anabasis-2	ka	6.16	sense	ok	agent	2026-12-22		9aefdd54c039
+anabasis-2	ka	6.17	sense	ok	agent	2026-12-22		b435e9e7ff06
+anabasis-2	ka	6.18	sense	ok	agent	2026-12-22		a07d1b24fd9a
+anabasis-2	ka	6.19	sense	ok	agent	2026-12-22		7b1dafb2c386
+anabasis-2	ka	6.20	sense	ok	agent	2026-12-22		8de0e6bb4c8c
+anabasis-2	ka	6.21	sense	ok	agent	2026-12-22		abd3599326ad
+anabasis-2	ka	6.22	sense	ok	agent	2026-12-22		d53d6a4a355b
+anabasis-2	ka	6.23	sense	ok	agent	2026-12-22		1c029125e5ec
+anabasis-2	ka	6.24	sense	ok	agent	2026-12-22		4dae4c47aa4f
+anabasis-2	ka	6.25	sense	ok	agent	2026-12-22		f3547f22cbcc
+anabasis-2	ka	6.26	sense	error	agent	2026-12-22	τῶν ἀπαιδεύτων: "one of the uneducated"; «უზრდელად» = ill-mannered, rude	4b3ce09eb5d0
+anabasis-2	ka	6.27	sense	ok	agent	2026-12-22		a7e4f11fbd04
+anabasis-2	ka	6.28	sense	ok	agent	2026-12-22		f2fe5d2fd28b
+anabasis-2	ka	6.29	sense	ok	agent	2026-12-22		cc0d16323ba8
+anabasis-2	ka	6.30	sense	ok	agent	2026-12-22		e20f261709e0
+anabasis-1	ka	6.10	sense	ok	agent	2026-12-22	corrected (second reader, without knowing which was new): მერე გაიყვანეს ისინი, ვისაც ეს დაევალა → მერე ის გაიყვანეს იმათ, ვისაც ეს დაევალა	21227c39609a
+anabasis-1	ka	8.18	sense	ok	agent	2026-12-22	corrected (second reader, without knowing which was new): ყველანი გარბოდნენ → ყველანი მირბოდნენ	a46a0b285840
+anabasis-1	ka	9.1	sense	ok	agent	2026-12-22	corrected (second reader, without knowing which was new): ვინც კიროსს ახლოს იცნობდა → ვინც, როგორც ითვლება, კიროსს ახლოს იცნობდა	812223a9caed
+anabasis-1	ka	9.5	sense	ok	agent	2026-12-22	corrected (second reader, without knowing which was new): ცხენების დიდი მოყვარული იყო → ცხენების ყველაზე დიდი მოყვარული იყო	09faa1eb4f90
+anabasis-1	ka	9.6	sense	ok	agent	2026-12-22	corrected (second reader, without knowing which was new): საფრთხის მოყვარულიც → საფრთხის დიდი მოყვარულიც	c0a80d36e6cd
+anabasis-1	ka	9.19	sense	ok	agent	2026-12-22	corrected (second reader, without knowing which was new): არამედ კიდევ მეტს უმატებდა → არამედ მუდამ კიდევ მეტს უმატებდა	fe63ca109112
+anabasis-1	ka	9.28	sense	ok	agent	2026-12-22	corrected (second reader, without knowing which was new): თუ სადმე მიემგზავრებოდა და ბევრს უნდა ენახა → თუ ოდესმე მიემგზავრებოდა და ძალიან ბევრს უნდა ენახა	e98171576fc2
+anabasis-1	ka	10.1	sense	ok	agent	2026-12-22	corrected (second reader, without knowing which was new): საიდანაც დილით გამოვიდნენ → საიდანაც გამოვიდნენ	51136220f608
+anabasis-3	ru	3.16	sense	ok	agent	2026-12-22		15eb2a1f744a
+anabasis-3	ru	3.17	sense	ok	agent	2026-12-22	small: γάρ	dc31fb981296
+anabasis-3	ru	3.18	sense	ok	agent	2026-12-22	small: οὖν	fde2fe748341
+anabasis-3	ru	3.19	sense	ok	agent	2026-12-22	small: οὖν	054bc76c9cff
+anabasis-3	ru	3.20	sense	ok	agent	2026-12-22		55371d219638
+anabasis-3	ru	4.1	sense	ok	agent	2026-12-22		7c860f01e632
+anabasis-3	ru	4.2	sense	ok	agent	2026-12-22		64314705bb79
+anabasis-3	ru	4.3	sense	ok	agent	2026-12-22		53f7a395ec92
+anabasis-3	ru	4.4	sense	ok	agent	2026-12-22		1cedb0510c99
+anabasis-3	ru	4.5	sense	ok	agent	2026-12-22		65a6a9567572
+anabasis-3	ru	4.6	sense	ok	agent	2026-12-22	ἀσφαλῶς = "спокойно": слабее, чем "в безопасности", но смысл (без нападений) цел	15b4ad8cdd95
+anabasis-3	ru	4.7	sense	ok	agent	2026-12-22		6b22c2b38519
+anabasis-3	ru	4.8	sense	ok	agent	2026-12-22		5adebc3874e1
+anabasis-3	ru	4.9	sense	ok	agent	2026-12-22		3d2bf946fb54
+anabasis-3	ru	4.10	sense	ok	agent	2026-12-22		143cc0de1947
+anabasis-3	ru	4.11	sense	ok	agent	2026-12-22		34121c75e4d8
+anabasis-3	ru	4.12	sense	ok	agent	2026-12-22		3074939d46ff
+anabasis-3	ru	4.13	sense	ok	agent	2026-12-22	ἐφάνη без инфинитива скорее "предстало", чем "лишь казалось"; "казалось огромным" допускает оба понимания	ac35a26c3ecb
+anabasis-3	ru	4.14	sense	ok	agent	2026-12-22		0d474a1151ad
+anabasis-3	ru	4.15	sense	ok	agent	2026-12-22	small: ἀνδρός	d7a03019e478
+anabasis-3	ru	4.16	sense	ok	agent	2026-12-22	место с † : [дальше] лучников — возможное понимание	350d53382e29
+anabasis-3	ru	4.17	sense	ok	agent	2026-12-22	small: καί ("и луки у персов велики")	9000f230dc23
+anabasis-3	ru	4.18	sense	ok	agent	2026-12-22	μεῖον ἔχοντες значит "оказавшись слабее, проиграв", не обязательно с потерями; "потерпев урон" близко	de3127307e75
+anabasis-3	ru	4.19	sense	ok	agent	2026-12-22		a620d2014bbd
+anabasis-3	ru	4.20	sense	ok	agent	2026-12-22		b2bd3c308d60
+anabasis-3	ru	4.21	sense	ok	agent	2026-12-22		0cfe1472e282
+anabasis-3	ru	4.22	sense	ok	agent	2026-12-22		7ee56f879dbc
+anabasis-3	ru	4.23	sense	ok	agent	2026-12-22		73b0690874e5
+anabasis-3	ru	4.24	sense	ok	agent	2026-12-22		15d9dd42009b
+anabasis-3	ru	4.25	sense	ok	agent	2026-12-22		36754b29da2f
+anabasis-3	ru	4.26	sense	ok	agent	2026-12-22		36754b29da2f
+anabasis-3	ru	4.27	sense	ok	agent	2026-12-22		9018cb9a4489
+anabasis-3	ru	4.28	sense	ok	agent	2026-12-22		03b0b98b3aac
+anabasis-3	ru	4.29	sense	ok	agent	2026-12-22		26fe7daea41a
+anabasis-3	ru	4.30	sense	ok	agent	2026-12-22		38840699be37
+anabasis-3	ru	4.31	sense	ok	agent	2026-12-22		dd0beca711ce
+anabasis-3	ru	4.32	sense	error	agent	2026-12-22	οὗ πρῶτον εἶδον κώμην — "где только первую увидели деревню", т. е. в первой попавшейся; "впервые увидели деревню" говорит, что деревень прежде не видели, а они только что вышли из деревень	2c5d46349405
+anabasis-3	ru	4.33	sense	ok	agent	2026-12-22		d161c1cd8750
+anabasis-3	ru	4.34	sense	ok	agent	2026-12-22		4604ea0a94d1
+anabasis-3	ru	4.35	sense	ok	agent	2026-12-22		74fba95e6bbb
+anabasis-3	ru	4.36	sense	ok	agent	2026-12-22		f552930d08e1
+anabasis-3	ru	4.37	sense	ok	agent	2026-12-22		a806fa0cbea9
+anabasis-3	ru	4.38	sense	ok	agent	2026-12-22		bc24fc62bca1
+anabasis-3	ru	4.39	sense	ok	agent	2026-12-22	small: ἡμῖν	2e29b9b3c60c
+anabasis-3	ru	4.40	sense	ok	agent	2026-12-22		31d85e86755c
+anabasis-3	ru	4.41	sense	error	agent	2026-12-22	ὑπὲρ αὐτοῦ τοῦ ἑαυτῶν στρατεύματος — "прямо над их собственным войском": αὐτοῦ без ответа, а на близости вершины держится весь замысел	7c68720d8b41
+anabasis-3	ru	4.42	sense	ok	agent	2026-12-22	small: ἀλλά	3e4964023a7f
+anabasis-3	ru	4.43	sense	ok	agent	2026-12-22	подлежащее ἔλαβε может быть и Ксенофонт ("а он взял тех, что в середине"); принятое в переводе понимание возможно	757313fc6f4f
+anabasis-3	ru	4.44	sense	ok	agent	2026-12-22		98560b930f78
+anabasis-3	ru	4.45	sense	ok	agent	2026-12-22		8db20343a1af
+anabasis-3	ru	4.46	sense	error	agent	2026-12-22	ἐπὶ τὴν Ἑλλάδα … ἁμιλλᾶσθαι, πρὸς τοὺς παῖδας — направление бега наперегонки ("в Элладу, к детям и жёнам"; ср. 4.44 ἁμιλλᾶσθαι ἐπὶ τὸ ἄκρον), а не "состязаться за Элладу, за детей"	840a6f84373f
+anabasis-3	ru	4.47	sense	ok	agent	2026-12-22		a7e24871c748
+anabasis-3	ru	4.48	sense	error	agent	2026-12-22	θώρακα τὸν ἱππικόν — панцирь всадника, кавалерийский; "конский панцирь" читается как панцирь коня	81f9d63ab5cd
+anabasis-3	ru	4.49	sense	ok	agent	2026-12-22		bc39550870e3
+anabasis-3	ru	5.1	sense	ok	agent	2026-12-22		e7a3cb4cdd32
+anabasis-3	ru	5.2	sense	ok	agent	2026-12-22		a92f45b375da
+anabasis-3	ru	5.3	sense	ok	agent	2026-12-22		87174cbd61dc
+anabasis-3	ru	5.4	sense	ok	agent	2026-12-22	"вернулись с помощи" тяжело, но смысл цел	07cf60ded0a7
+anabasis-3	ru	5.5	sense	ok	agent	2026-12-22		0bc415f72264
+anabasis-3	ru	5.6	sense	ok	agent	2026-12-22		594695ae71fe
+anabasis-3	ru	5.7	sense	ok	agent	2026-12-22	small: γάρ	98a32be3182b
+anabasis-3	ru	5.8	sense	ok	agent	2026-12-22		6e993960a41c
+anabasis-3	ru	5.9	sense	ok	agent	2026-12-22		877930e69932
+anabasis-3	ru	5.10	sense	ok	agent	2026-12-22		63a425473ab4
+anabasis-3	ru	5.11	sense	ok	agent	2026-12-22	small: οὖν	e02823467d3a
+anabasis-3	ru	5.12	sense	ok	agent	2026-12-22		c53c474a43e1
+anabasis-3	ru	5.13	sense	ok	agent	2026-12-22	[ἢ πρὸς Βαβυλῶνα] — удалённое издателем, в переводе верно нет	effb5b46322d
+anabasis-3	ru	5.14	sense	error	agent	2026-12-22	τίς ἑκάστη εἴη относится к χώρα: "какова каждая (её) область"; дороги здесь в греческом нет, "куда ведёт" тоже добавлено	bd0f7791a60c
+anabasis-3	ru	5.15	sense	ok	agent	2026-12-22	δι’ ἧσπερ можно отнести и к дороге ("по которой они и пришли"), не к Мидии	f893b39a1e19
+anabasis-3	ru	5.16	sense	ok	agent	2026-12-22	small: ἀλλὰ καί	5df6afce1af7
+anabasis-3	ru	5.17	sense	ok	agent	2026-12-22		8c4820c5a535
+anabasis-3	ru	5.18	sense	ok	agent	2026-12-22	ἐπὶ τούτοις можно понять и "ради этого, с этой целью"	49ab194f63bf
