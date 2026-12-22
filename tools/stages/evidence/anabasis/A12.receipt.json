@@ -1,17 +1,17 @@
 {
- "commit": "f0238aec",
+ "commit": "02626e3f",
  "data": {
-  "anabasis-1.json": "210d6ebb146b",
-  "anabasis-2.json": "b824bd7f09bb",
-  "anabasis-3.json": "0eed50492fce",
-  "anabasis-4.json": "1c617e9fa10f",
-  "anabasis-5.json": "a889bfb24a21",
-  "anabasis-6.json": "6e52eb00fad7",
-  "anabasis-7.json": "84c5491b6169"
+  "anabasis-1.json": "6b2616cadfff",
+  "anabasis-2.json": "052a7a0bf210",
+  "anabasis-3.json": "10e5961ce71c",
+  "anabasis-4.json": "5aed33b876e3",
+  "anabasis-5.json": "9d2d697fe264",
+  "anabasis-6.json": "148a6e71b0e8",
+  "anabasis-7.json": "906ed5413957"
  },
- "date": "2026-12-22",
- "items_sha": "7ec55a417092",
- "mode": "delta",
+ "date": "2026-12-23",
+ "items_sha": "aa8432a29409",
+ "mode": "full",
  "producers": [
   {
    "checked": 1469,
@@ -33,7 +33,7 @@
     "anabasis-1": {
      "checked": 205,
      "cmd": "python3 tools/detect_grammar.py anabasis-1",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 205,
      "key": null,
@@ -42,7 +42,7 @@
     "anabasis-2": {
      "checked": 173,
      "cmd": "python3 tools/detect_grammar.py anabasis-2",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 173,
      "key": null,
@@ -51,7 +51,7 @@
     "anabasis-3": {
      "checked": 173,
      "cmd": "python3 tools/detect_grammar.py anabasis-3",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 173,
      "key": null,
@@ -60,7 +60,7 @@
     "anabasis-4": {
      "checked": 230,
      "cmd": "python3 tools/detect_grammar.py anabasis-4",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 230,
      "key": null,
@@ -69,7 +69,7 @@
     "anabasis-5": {
      "checked": 219,
      "cmd": "python3 tools/detect_grammar.py anabasis-5",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 219,
      "key": null,
@@ -78,7 +78,7 @@
     "anabasis-6": {
      "checked": 175,
      "cmd": "python3 tools/detect_grammar.py anabasis-6",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 175,
      "key": null,
@@ -87,7 +87,7 @@
     "anabasis-7": {
      "checked": 294,
      "cmd": "python3 tools/detect_grammar.py anabasis-7",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 294,
      "key": null,
@@ -98,39 +98,39 @@
    "program_sha": "2bb98408d47a",
    "reports": {
     "anabasis-1": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A12/anabasis-1/grammar.log",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A12/anabasis-1/grammar.log",
      "sha": "6cfd3b2e5606"
     },
     "anabasis-2": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A12/anabasis-2/grammar.log",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A12/anabasis-2/grammar.log",
      "sha": "2218c2cef7d2"
     },
     "anabasis-3": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A12/anabasis-3/grammar.log",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A12/anabasis-3/grammar.log",
      "sha": "d5e421b195b0"
     },
     "anabasis-4": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A12/anabasis-4/grammar.log",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A12/anabasis-4/grammar.log",
      "sha": "70e3c161d9da"
     },
     "anabasis-5": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A12/anabasis-5/grammar.log",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A12/anabasis-5/grammar.log",
      "sha": "2bfd78e49c99"
     },
     "anabasis-6": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A12/anabasis-6/grammar.log",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A12/anabasis-6/grammar.log",
      "sha": "2cc505ef9058"
     },
     "anabasis-7": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A12/anabasis-7/grammar.log",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A12/anabasis-7/grammar.log",
      "sha": "57aead4b72e1"
     }
    },
-   "run_id": "ca46998250d9",
+   "run_id": "161606bcff0d",
    "sources": {}
   }
  ],
- "run_id": "ca46998250d9",
+ "run_id": "161606bcff0d",
  "snapshot": {
   "cards": {
    "1:1.1": "d0a7ecae1a2a",

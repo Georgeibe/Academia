@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Every declined or conjugated word of a text against the table its card opens: the form must stand in the cell the card's parse names.
+Two different errors show themselves here: a wrong parse (the form is in the table, in another cell) and a wrong table (the form is nowhere in it).
+Neither Morpheus nor Lemming sees either: they do not know our tables. It lists suspects; it corrects nothing.
+usage: table_check.py TEXT [TEXT …] [--tsv FILE]      exit 1 = something listed
+kinds: CELL form stands in the table, but in other cells · ABSENT form nowhere in the table · NOTABLE no table for this lemma · DEGREE comparative or superlative (the tables hold the positive only)
+Adjectives: an adjective card names one gender; endings shared by two genders are no error, so only the named cell is asked for."""
+import json, os, re, sys, unicodedata as U
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = lambda f: json.load(open(os.path.join(R, 'data', f), encoding='utf8'))
+CASES = ['nominative', 'genitive', 'dative', 'accusative', 'vocative']; MOOD = {'indicative': 'i', 'subjunctive': 's', 'optative': 'o', 'imperative': 'm', 'infinitive': 'n', 'participle': 'p'}
+TENSE = {'present': 'p', 'imperfect': 'i', 'future': 'f', 'aorist': 'a', 'perfect': 'r', 'pluperfect': 'l', 'future perfect': 't'}
+VOICE = {'active': ['a'], 'middle': ['m', 'p'], 'passive': ['p', 'm'], 'middle/passive': ['m', 'p']}
+ENCL = {'εἰμί', 'φημί', 'σύνειμι²', 'εἰμί¹'}      # the present indicative is enclitic: its accent belongs to the sentence
+def norm(s):
+    """acute for grave; no accent thrown back by an enclitic; no movable nu, no capital, no elision mark"""
+    s = U.normalize('NFD', s.replace('\u0300', '\u0301')).replace('\u0300', '\u0301').lower().rstrip('’ʼ\'').replace('(ν)', '').replace('*', '')
+    p = [i for i, c in enumerate(s) if c in '\u0301\u0342']; s = s[:p[1]] + s[p[1] + 1:] if len(p) > 1 else s
+    return U.normalize('NFC', s)
+def same(form, cell):
+    f = norm(form); el = form[-1] in '’ʼ\''
+    for c in re.split(r'[/,]', cell):
+        c = norm(c.strip())
+        if not c: continue
+        if f == c or f == c + 'ν' or f + 'ν' == c: return True
+        if el and strip(c)[:-1] == strip(f)[:len(strip(c)) - 1] and len(strip(c)) - len(strip(f)) in (1, 2): return True
+        if el and strip(f)[-1:] in 'φθχ' and strip(c)[:-2] == strip(f)[:-1]: return True
+    return False
+def strip(s): return ''.join(c for c in U.normalize('NFD', s) if not U.combining(c))
+class Tables:
+    def __init__(t):
+        t.n, t.a, t.p = J('nouns.json'), J('adjs.json'), J('prons.json'); t.v = {}
+        for f in os.listdir(os.path.join(R, 'data/verbs')): t.v.update({k: v for k, v in J('verbs/' + f).items() if isinstance(v, dict)})
+    def cells(t, lemma, parse):
+        """(all cells as {name: forms}, the names the parse allows) or None"""
+        m = re.search(r'(nominative|genitive|dative|accusative|vocative) (singular|plural|dual)(?: (masculine|feminine|neuter))?', parse)
+        if parse.startswith('verb') and 'participle' not in parse:
+            T = t.v.get(lemma)
+            if not T: return None
+            C = {}
+            for k, x in T.items():
+                if not re.fullmatch(r'[a-z]{3}', k) or not isinstance(x, str): continue
+                if k[1] == 'n': C[k] = x
+                elif k[1] != 'p':
+                    for i, y in enumerate(x.split('|')): C[f'{k}{i}'] = y
+            q = re.match(r'verb: (future perfect|\w+)(?: ([\w/-]+))? (indicative|subjunctive|optative|imperative|infinitive)(?:, (\d)\w\w person (\w+))?', parse)
+            if not q: return None
+            want = [TENSE.get(q[1], '?') + MOOD[q[3]] + v for v in VOICE.get(q[2] or 'active', ['a', 'm', 'p'])]
+            if q[4]:
+                if q[5] == 'dual': return None
+                want = [w + str(int(q[4]) - 1 + 3 * (q[5] == 'plural')) for w in want]
+            return C, want
+        if not m or 'participle' in parse: return None
+        i = CASES.index(m[1]) + 5 * (m[2] == 'plural')
+        if parse.startswith('noun'):
+            T = t.n.get(lemma)
+            if not T: return None
+            C = {f'{CASES[j % 5][:3]}.{"sp"[j // 5]}': x for j, x in enumerate(T[3].split('|'))}
+            if len(T) > 5: C.update({f'dual{j}': x for j, x in enumerate(T[5].split('|'))})
+            return C, [f'{CASES[i % 5][:3]}.{"sp"[i // 5]}'] if m[2] != 'dual' else ['dual0', 'dual1']
+        T = t.a.get(lemma) or t.p.get(lemma)
+        if not T or m[2] == 'dual' or not m[3]: return None
+        g = ['masculine', 'feminine', 'neuter'].index(m[3]); C = {}
+        for h in range(3):
+            for j, x in enumerate((T[h] or '').split('|')): C[f'{"mfn"[h]}.{CASES[j % 5][:3]}.{"sp"[j // 5]}'] = x
+        return C, [f'{"mfn"[g]}.{CASES[i % 5][:3]}.{"sp"[i // 5]}']
+def check(text, T):
+    d = J(text + '.json'); at = {}
+    for p in d['pages']:
+        for s in p[1]:
+            for i in range(s[2][0], s[2][1] + 1): at[i] = f'{p[0]}.{s[0]}'
+    n = 0; out = []
+    for i, w in enumerate(d['W']):
+        if w[1] is None or w[2] is None: continue
+        L, P = d['L'][w[1]], d['P'][w[2]][0]
+        if not re.match(r'(noun|adjective|verb|\w+ pronoun|pronoun|numeral)\b', P) or not re.search('nominative|genitive|dative|accusative|vocative|person|infinitive', P) or 'participle' in P: continue
+        if '(comparative)' in P or '(superlative)' in P: k = 'DEGREE'; out.append((text, at.get(i + 1, '?'), i, w[0], L[0], P, k, '')); continue
+        c = T.cells(L[0], P)
+        if c is None: out.append((text, at.get(i + 1, at.get(i, '?')), i, w[0], L[0], P, 'NOTABLE', '')); continue
+        n += 1; C, want = c
+        if any(same(w[0], C.get(k, '')) or L[0] in ENCL and strip(norm(w[0])).rstrip('ν') in [strip(norm(x)).rstrip('ν') for x in re.split('[/,]', C.get(k, ''))] for k in want): continue
+        hit = [k for k, x in C.items() if x and same(w[0], x)]
+        out.append((text, at.get(i + 1, '?'), i, w[0], L[0], P, 'CELL' if hit else 'ABSENT', ' '.join(hit[:8]) or 'cell has: ' + ' / '.join(C.get(k, '') for k in want)))
+    return n, out
+if __name__ == '__main__':
+    a = sys.argv[1:]; f = a.pop(a.index('--tsv') + 1) if '--tsv' in a else None; a = [x for x in a if x != '--tsv']; T = Tables(); out = []; n = 0
+    for t in a: k, o = check(t, T); n += k; out += o
+    if f: open(f, 'w', encoding='utf8').write('\n'.join('\t'.join(map(str, r)) for r in out) + '\n')
+    c = {k: sum(r[6] == k for r in out) for k in ('CELL', 'ABSENT', 'NOTABLE', 'DEGREE')}; print(f'{n} words compared with their table;', c); sys.exit(bool(c['CELL'] + c['ABSENT']))

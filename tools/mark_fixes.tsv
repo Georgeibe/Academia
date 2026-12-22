@@ -1,0 +1,449 @@
+# Syntax marks of the Anabasis corrected by hand (tools/mark_fixes.py): two AI readers, a third where they differed, 23 December 2026.
+# text	section	add|drop	code	marked word	members	governor	reason
+anabasis-1	1.10	drop	an_inf	περιγενόμενος	ἂν#1	αἰτεῖ	ἂν goes with the participle περιγενόμενος; no infinitive, remove the mark
+anabasis-1	1.11	drop	aci	ἐλθεῖν	Σοφαίνετον τὸν#2 Στυμφάλιον Σωκράτην τὸν#3 Ἀχαιόν ἄνδρας#2	ἐκέλευσεν	aci: Σοφαίνετον τὸν Στυμφάλιον Σωκράτην τὸν Ἀχαιόν ← ἐκέλευσεν
+anabasis-1	1.11	add	aci	ἐλθεῖν	Σοφαίνετον τὸν#2 Στυμφάλιον Σωκράτην τὸν#3 Ἀχαιόν	ἐκέλευσεν	aci: Σοφαίνετον τὸν Στυμφάλιον Σωκράτην τὸν Ἀχαιόν ← ἐκέλευσεν
+anabasis-1	2.13	drop	aci	θηρεῦσαι	τὸν Σάτυρον	λέγεται	nci: Μίδας ← λέγεται
+anabasis-1	2.13	add	nci	θηρεῦσαι	Μίδας	λέγεται	nci: Μίδας ← λέγεται
+anabasis-1	2.15	drop	aci	συντάξαι	ἕκαστον τοὺς#2 ἑαυτοῦ	ἐκέλευσε	aci: ἕκαστον ← ἐκέλευσε
+anabasis-1	2.15	add	aci	συντάξαι	ἕκαστον	ἐκέλευσε	aci: ἕκαστον ← ἐκέλευσε
+anabasis-1	3.1	drop	art_inf	ἰέναι#1	τοῦ		τοῦ goes with πρόσω; no articular infinitive, remove the mark
+anabasis-1	3.6	drop	aci	εἶναι#1	ὑμᾶς πατρίδα φίλους συμμάχους	νομίζω	aci: ὑμᾶς ← νομίζω
+anabasis-1	3.6	add	aci	εἶναι#1	ὑμᾶς	νομίζω	aci: ὑμᾶς ← νομίζω
+anabasis-1	3.17	drop	pot_opt	ὀκνοίην	ἂν#1		only three ἂν with optative; remove the surplus fourth mark
+anabasis-1	3.17	drop	pot_opt	δοίη			third reader; placed by the main AI
+anabasis-1	4.10	drop	gen_abs	ἄρξαντος	τοῦ#2 Συρίας		attributive participle with Βελέσυος; no absolute, remove the mark
+anabasis-1	4.13	drop	prin	εἶναι	πρὶν ποιήσουσιν		prin: πρὶν εἶναι ← συνέλεξε
+anabasis-1	4.13	add	prin	εἶναι	πρὶν	συνέλεξε	prin: πρὶν εἶναι ← συνέλεξε
+anabasis-1	4.14	drop	prin	εἶναι	πρὶν ἀποκρινοῦνται	διαβῆναι	prin: πρὶν εἶναι ← διαβῆναι
+anabasis-1	4.14	add	prin	εἶναι	πρὶν	διαβῆναι	prin: πρὶν εἶναι ← διαβῆναι
+anabasis-1	5.10	add	hoste_inf	ἅπτεσθαι	ὡς	συνέσπων	ὡς μὴ ἅπτεσθαι, result
+anabasis-1	5.11	add	aci	ἀδικεῖν	τὸν	κρίνας	κρίνας ἀδικεῖν τὸν τοῦ Μένωνος
+anabasis-1	5.12	add	gen_abs	γενομένης	κραυγῆς		κραυγῆς γενομένης
+anabasis-1	5.14	drop	gen_abs	δεήσαντος	αὐτοῦ ὀλίγου		gen_abs: αὐτοῦ ←
+anabasis-1	5.14	add	gen_abs	δεήσαντος	αὐτοῦ		gen_abs: αὐτοῦ ←
+anabasis-1	6.1	add	nci	εἶναι	ὁ στίβος	εἰκάζετο	personal passive with nominative and infinitive
+anabasis-1	6.3	drop	aci	ὑποδέχεσθαι	αὐτὸν	ἐκέλευεν	αὐτὸν is the object of ὑποδέχεσθαι; remove the mark
+anabasis-1	6.3	add	obl_opt	ἥξοι	ὅτι	γράφει	ὅτι ἥξοι after historical present
+anabasis-1	6.4	add	aci	ἀγαγεῖν	τοὺς#1 στρατηγοὺς	ἐκέλευσεν	στρατηγοὺς ἀγαγεῖν, marked like τούτους
+anabasis-1	7.5	drop	an_inf	δύνασθαι	ἂν#2	βούλοιο	an_inf: ἂν ← φασιν
+anabasis-1	7.5	add	an_inf	δύνασθαι	ἂν#1	φασιν	an_inf: ἂν ← φασιν
+anabasis-1	7.9	add	aci	μαχεῖσθαι	τὸν#1 ἀδελφόν	οἴει	οἴει μαχεῖσθαι τὸν ἀδελφόν
+anabasis-1	7.11	add	nci	εἶναι	μυριάδες ἅρματα	ἐλέγοντο	personal passive with nominative and infinitive
+anabasis-1	7.17	drop	gen_abs	ὑποχωρούντων			ὑποχωρούντων agrees with ἵππων καὶ ἀνθρώπων, on ἴχνη; remove the mark
+anabasis-1	7.19	add	hoste_ind	ἐπορεύετο	ὥστε	ἔδοξε	ὥστε … ἐπορεύετο
+anabasis-1	8.2	drop	nci	ἐπιπεσεῖσθαι	οἱ Ἕλληνες	ἐδόκουν	ἐδόκουν "thought"; the king is understood as subject; remove the mark
+anabasis-1	8.9	add	nci	ἄρχειν	Τισσαφέρνης	ἐλέγετο	personal passive with nominative and infinitive
+anabasis-1	8.9	add	nci	εἶναι	οὗτοι#1	ἐλέγοντο	nci: οὗτοι ← ἐλέγοντο
+anabasis-1	8.19	add	prin	ἐξικνεῖσθαι	πρὶν	ἐκκλίνουσιν	prin: πρὶν ἐξικνεῖσθαι ← ἐκκλίνουσιν
+anabasis-1	8.20	add	aci	παθεῖν	τοῦτον	ἔφασαν	τοῦτον παθεῖν ἔφασαν
+anabasis-1	8.20	add	nci	τοξευθῆναί	τις	ἐλέγετο	personal passive with nominative and infinitive
+anabasis-1	8.24	add	nci	ἀποκτεῖναι	αὐτὸς	λέγεται	nominative with the infinitive, subject Cyrus understood
+anabasis-1	8.28	add	nci	περιπεσεῖν	Ἀρταπάτης	λέγεται	personal passive with nominative and infinitive
+anabasis-1	9.1	drop	gen_abs	δοκούντων	τῶν#2 Κύρου		τῶν δοκούντων belongs to παρὰ πάντων; remove the mark
+anabasis-1	9.4	add	hoste_ind	μανθάνουσιν	ὥστε	ἀκούουσι	hoste_ind: ὥστε ← ἀκούουσι
+anabasis-1	9.5	add	aci	εἶναι#2	αὐτὸν	ἔκρινον	ἔκρινον αὐτὸν … εἶναι
+anabasis-1	9.11	drop	fut_ptc	ἀλεξόμενος			ἀλεξόμενος is present; remove the mark
+anabasis-1	9.13	add	hoste_ind	ἐγένετο	ὥστ’	ἦν	hoste_ind: ὥστ’ ← ἦν
+anabasis-1	9.19	add	hoste_ind	ἐπόνουν	ὥστε	προσεδίδου	hoste_ind: ὥστε ← προσεδίδου
+anabasis-1	9.20	drop	aci	γενέσθαι	φίλους	ὁμολογεῖται	nci: κράτιστος ← ὁμολογεῖται
+anabasis-1	9.20	add	nci	γενέσθαι	κράτιστος	ὁμολογεῖται	nominative with the infinitive, subject Cyrus understood
+anabasis-1	9.21	add	final_opt	ἔχοι	ὡς	δεῖσθαι	ὡς συνεργοὺς ἔχοι, purpose in past sequence
+anabasis-1	9.23	add	pot_opt	νομίζοι	ἂν	δύναιτο	οὐκ ἂν δύναιτο
+anabasis-1	9.28	add	final_opt	δηλοίη	ὡς	ἐσπουδαιολογεῖτο	ὡς δηλοίη, purpose
+anabasis-1	9.28	add	hoste_ind	κρίνω	ὥστε		hoste_ind: ὥστε ←
+anabasis-1	9.29	drop	aci	εἶναι	ὃν πιστόν αὐτὸν	ᾤετο	aci: ὃν ← ᾤετο
+anabasis-1	9.29	add	aci	εἶναι	ὃν	ᾤετο	aci: ὃν ← ᾤετο
+anabasis-1	10.1	add	nci	εἶναι	τέτταρες παρασάγγαι	ἐλέγοντο	personal passive with nominative and infinitive
+anabasis-1	10.7	add	nci	γενέσθαι	φρόνιμος	ἐλέγετο	nominative with the infinitive, subject Cyrus understood
+anabasis-1	10.18	drop	final_opt	διαδιδοίη	ἵνα	καταλαμβάνουσι	final_opt: ἵνα ← παρεσκευάσατο
+anabasis-1	10.18	add	final_opt	διαδιδοίη	ἵνα	παρεσκευάσατο	final_opt: ἵνα ← παρεσκευάσατο
+anabasis-2	1.2	add	obl_opt	φαίνοιτο	ὅτι	ἐθαύμαζον	oblique optative φαίνοιτο after ἐθαύμαζον ὅτι
+anabasis-2	1.3	add	gen_abs	ὄντων			participle alone, subject understood
+anabasis-2	1.9	add	obl_opt	εἴη	ὅτι	εἶπεν	ὅτι … εἴη after εἶπεν
+anabasis-2	1.10	drop	obl_opt	ἀποθάνοιεν	ὅτι	ἀπεκρίνατο	pot_opt: ἂν ←
+anabasis-2	1.10	add	pot_opt	ἀποθάνοιεν	ἂν		pot_opt: ἂν ←
+anabasis-2	1.13	add	an_inf	περιγενέσθαι	ἂν	οἴει	περιγενέσθαι ἄν after οἴει
+anabasis-2	1.19	add	gen_abs	ἄκοντος	βασιλέως		third reader; placed by the main AI
+anabasis-2	1.20	drop	an_inf	πολεμεῖν#2	ἂν#2	ἔχοντες#2	an_inf: ἂν ← οἰόμεθα
+anabasis-2	1.20	add	an_inf	πολεμεῖν#2	ἂν#1	οἰόμεθα	an_inf: ἂν ← οἰόμεθα
+anabasis-2	1.21	add	obl_opt	εἴησαν	ὅτι	εἰπεῖν	obl_opt: ὅτι ← εἰπεῖν
+anabasis-2	2.3	add	gen_abs	δύνοντος	ἡλίου		ἡλίου δύνοντος
+anabasis-2	2.14	add	tygx	ἐτύγχανε	πορευόμενος	ἐτύγχανε	ἐτύγχανε πορευόμενος
+anabasis-2	2.17	add	hoste_ind	ἔφυγον	ὥστε#1	ἐποίουν	hoste_ind: ὥστε ← ἐποίουν
+anabasis-2	3.2	add	tygx	τυχὼν	ἐπισκοπῶν	τυχὼν	τυχὼν ἐπισκοπῶν
+anabasis-2	3.3	add	hoste_inf	ἔχειν	ὡς	κατέστησε	ὡς = ὥστε with ἔχειν, εἶναι
+anabasis-2	3.9	add	aci	παρέσεσθαι	φόβον	οἶμαί	φόβον παρέσεσθαι after οἶμαι
+anabasis-2	3.10	add	hoste_inf	δύνασθαι	ὡς		ὡς μὴ δύνασθαι = ὥστε
+anabasis-2	3.11	drop	ei_opt	δοκοίη	εἴ	ἔπαισεν	iter_opt: εἴ ← ἔπαισεν
+anabasis-2	3.11	add	iter_opt	δοκοίη	εἴ	ἔπαισεν	iter_opt: εἴ ← ἔπαισεν
+anabasis-2	3.13	add	final_opt	προφαίνοιτο	ἵνα	ἀφεικέναι	final_opt: ἵνα ← ἀφεικέναι
+anabasis-2	3.18	add	an_inf	ἔχειν	ἂν	οἶμαι	ἂν ἔχειν after οἶμαι
+anabasis-2	3.20	drop	aci	ἐρέσθαι	με ὑμᾶς	ἐκέλευεν	aci: με ← ἐκέλευεν
+anabasis-2	3.20	add	aci	ἐρέσθαι	με	ἐκέλευεν	aci: με ← ἐκέλευεν
+anabasis-2	3.21	drop	final_opt	λάβοι	ἵνα	οἶσθα	final_opt: ἵνα ← ηὕρισκεν
+anabasis-2	3.21	add	final_opt	λάβοι	ἵνα	ηὕρισκεν	final_opt: ἵνα ← ηὕρισκεν
+anabasis-2	3.24	drop	gen_abs	μενόντων			delete: μενόντων is imperative
+anabasis-2	3.25	add	hoste_ind	ἐφρόντιζον	ὥσθ’	ἧκεν	hoste_ind: ὥσθ’ ← ἧκεν
+anabasis-2	3.25	add	obl_opt	εἴη	ὡς	ἀντιλεγόντων	ὡς … εἴη after ἀντιλεγόντων
+anabasis-2	4.2	add	hoste_ind	ἤρεσκον	ὥστε	ἦσαν	hoste_ind: ὥστε ← ἦσαν
+anabasis-2	4.4	add	final_opt	εἴη	ὡς#1	ἀποτειχίζει	purpose clause with εἴη
+anabasis-2	4.5	add	hoste_ind	λελείψεται	ὥστε	ἀφεστήξει	hoste_ind: ὥστε ← ἀφεστήξει
+anabasis-2	4.11	add	hoste_ind	παρεῖχε	ὥστε	ἐνέτεινον	hoste_ind: ὥστε ← ἐνέτεινον
+anabasis-2	4.19	add	art_inf	ἐπιθήσεσθαι	τό		τό with ἐπιθήσεσθαι καὶ λύσειν
+anabasis-2	4.24	drop	ei_opt	διαβαίνοιεν	εἰ	ἐπεφάνη	obl_opt: εἰ ← σκοπῶν
+anabasis-2	4.24	add	obl_opt	διαβαίνοιεν	εἰ	σκοπῶν	obl_opt: εἰ ← σκοπῶν
+anabasis-2	4.26	drop	aci	ἐκπεπλῆχθαι	τὸν Πέρσην	δόξαι	delete: ἐκπεπλῆχθαι depends on ὥστε
+anabasis-2	5.5	add	prin	παθεῖν	πρὶν	φθάσαι	πρὶν παθεῖν
+anabasis-2	5.6	add	aci	παύεσθαι	ἀγνωμοσύνας	νομίζων	ἀγνωμοσύνας παύεσθαι after νομίζων
+anabasis-2	5.12	drop	aci	βουλήσεσθαι	σὲ	ἐρῶ	aci: σὲ ← ἐλπίδας
+anabasis-2	5.12	add	aci	βουλήσεσθαι	σὲ	ἐλπίδας	aci: σὲ ← ἐλπίδας
+anabasis-2	5.13	drop	aci	παρασχεῖν	οὓς	νομίζω	delete: οὓς is object of παρασχεῖν
+anabasis-2	5.13	add	an_inf	παρασχεῖν	ἂν#1	νομίζω	ἂν παρασχεῖν after νομίζω
+anabasis-2	5.13	add	an_inf	παῦσαι	ἂν#1	οἶμαι	ἂν παῦσαι after οἶμαι
+anabasis-2	5.16	add	ei_opt	βουλεύοις	εἴ		εἴ τι βουλεύοις
+anabasis-2	5.16	add	an_inf	εἶναι	ἄν	δοκεῖς	an_inf: ἄν ← δοκεῖς
+anabasis-2	5.18	drop	nci	ἐπιτίθεσθαι			third reader; placed by the main AI
+anabasis-2	5.18	add	an_inf	ἀπορεῖν	ἄν	δοκοῦμεν	an_inf: ἄν ← δοκοῦμεν
+anabasis-2	5.18	add	perc	ὄντα#2	ὄρη	ὁρᾶτε	ὁρᾶτε ὄρη ὄντα πορευτέα
+anabasis-2	5.20	drop	art_inf	πολεμεῖν	τὸ τούτων#1 μηδένα ἐπικίνδυνον		art_inf: τὸ ←
+anabasis-2	5.20	add	art_inf	πολεμεῖν	τὸ		art_inf: τὸ ←
+anabasis-2	5.22	drop	aci	ἀπολέσαι	ὑμᾶς	ἐξὸν	delete: ὑμᾶς is object of ἀπολέσαι
+anabasis-2	5.22	drop	aci	καταβῆναι	ἐμὲ#2	πιστεύων	delete: not governed by πιστεύων
+anabasis-2	5.23	add	gen_abs	παρόντων	ὑμῶν		ὑμῶν παρόντων
+anabasis-2	5.24	add	nci	λέγειν		ἔδοξε	personal ἔδοξε λέγειν
+anabasis-2	5.29	add	aci	ἔχειν	τὸ στράτευμα	ἐβούλετο	στράτευμα ἔχειν after ἐβούλετο
+anabasis-2	5.29	add	aci	εἶναι	τοὺς#1 παραλυποῦντας	ἐβούλετο	παραλυποῦντας εἶναι after ἐβούλετο
+anabasis-2	5.29	add	aci	ἰέναι	πάντας τοὺς#2 λοχαγοὺς καὶ#3 στρατηγοὺς	ἀντέλεγόν	μὴ ἰέναι πάντας after ἀντέλεγον
+anabasis-2	5.32	add	iter_opt	ἐντυγχάνοιεν	ᾧτινι		general relative with optative, past main verb
+anabasis-2	5.35	drop	aci	ὁρᾶν			third reader; placed by the main AI
+anabasis-2	5.35	drop	aci	γιγνώσκειν			third reader; placed by the main AI
+anabasis-2	6.7	add	nci	εἶναι	πολεμικὸς	ἐδόκει	πολεμικὸς ἐδόκει εἶναι
+anabasis-2	6.8	add	nci	εἶναι	ἀρχικὸς	ἐλέγετο	ἀρχικὸς ἐλέγετο εἶναι
+anabasis-2	6.9	add	hoste_inf	μεταμέλειν	ὡς	ἐκόλαζέ	ὡς = ὥστε with μεταμέλειν
+anabasis-2	6.10	add	ei_opt	μέλλοι	εἰ		εἰ μέλλοι
+anabasis-2	6.12	add	hoste_ind	διέκειντο	ὥστε	ἦν	ὥστε διέκειντο
+anabasis-2	6.13	add	iter_opt	παρείησαν	οἵτινες		οἵτινες παρείησαν … ἐχρῆτο
+anabasis-2	6.15	add	nci	ἐθέλειν		ἐλέγετο	personal ἐλέγετο ἐθέλειν
+anabasis-2	6.20	add	art_inf	εἶναι	τὸ		πρὸς τὸ εἶναι καὶ δοκεῖν
+anabasis-2	6.22	drop	aci	εἶναι#2	τὸ#3 αὐτὸ	ᾤετο	aci: τὸ ἁπλοῦν καὶ ἀληθὲς ← ᾤετο
+anabasis-2	6.22	add	aci	εἶναι#2	τὸ#1 ἁπλοῦν καὶ#3 ἀληθὲς	ᾤετο	aci: τὸ ἁπλοῦν καὶ ἀληθὲς ← ᾤετο
+anabasis-2	6.22	add	iter_opt	ἐπιθυμοίη	ὧν		ὧν ἐπιθυμοίη, past main verb
+anabasis-2	6.22	add	art_inf	ἐπιορκεῖν	τοῦ		διὰ τοῦ ἐπιορκεῖν
+anabasis-2	6.23	add	iter_opt	φαίη	ὅτῳ		ὅτῳ φαίη … ἐγίγνετο
+anabasis-2	6.25	add	iter_opt	αἰσθάνοιτο	ὅσους		ὅσους αἰσθάνοιτο … ἐφοβεῖτο
+anabasis-2	6.27	add	art_inf	παρέχεσθαι	τὸ		τὸ παρέχεσθαι, object of ἐμηχανᾶτο
+anabasis-2	6.27	add	iter_opt	ἀφίσταιτο	ὁπότε		ὁπότε ἀφίσταιτο … κατέλεγεν
+anabasis-2	6.29	add	nci	τυχεῖν		λέγεται	personal λέγεται τυχεῖν
+anabasis-3	1.2	drop	obl_opt	κατακάνοιεν	ὅτι#2	ἦν#2	ἄν + optative: potential, not oblique
+anabasis-3	1.2	add	pot_opt	λειφθείη	ἂν#1		ἄν + optative, potential
+anabasis-3	1.4	drop	aci	νομίζειν	ὃν	ἔφη	αὐτὸς is the subject of νομίζειν, ὃν object
+anabasis-3	1.7	drop	aci	εἶναι	ἰτέον τοῦτ’	κρίνας	τοῦτ’ belongs to ἐπυνθάνετο; ἰτέον εἶναι impersonal
+anabasis-3	1.7	drop	obl_opt	εἴη	ὅτι	ᾐτιᾶτο	obl_opt: πότερον ← ἠρώτα
+anabasis-3	1.7	add	obl_opt	εἴη	πότερον	ἠρώτα	obl_opt: πότερον ← ἠρώτα
+anabasis-3	1.9	add	nci	εἶναι	ὁ#1 στόλος		personal construction with infinitive
+anabasis-3	1.11	drop	nci	λάμπεσθαι			third reader; placed by the main AI
+anabasis-3	1.11	add	nci	λάμπεσθαι	πᾶσα	ἔδοξεν	third reader; placed by the main AI
+anabasis-3	1.12	add	nci	λάμπεσθαι	τὸ#1 πῦρ		personal construction with infinitive
+anabasis-3	1.13	add	art_inf	ἰδεῖν	τὸ#1		τὸ … ἰδεῖν
+anabasis-3	1.14	add	aci	πράξειν	στρατηγὸν		accusative with infinitive
+anabasis-3	1.17	add	an_inf	παθεῖν	ἂν		ἄν with the infinitive
+anabasis-3	1.18	add	final_opt	παράσχοι	ὡς		purpose clause with optative
+anabasis-3	1.20	add	iter_opt	ἐνθυμοίμην	ὁπότε		repeated action in the past
+anabasis-3	1.20	add	obl_opt	ἐνθυμοίμην	ὅτι		indirect statement with optative
+anabasis-3	1.26	drop	ei_opt	δύναιτο	εἰ	ἤρχετο	ei_opt: εἰ ← τυχεῖν
+anabasis-3	1.26	add	ei_opt	δύναιτο	εἰ	τυχεῖν	ei_opt: εἰ ← τυχεῖν
+anabasis-3	1.29	add	aci	φλυαρεῖν	τοὺς κελεύοντας		accusative with infinitive
+anabasis-3	1.32	add	iter_opt	εἴη#1	ὅπου#1		repeated action in the past
+anabasis-3	1.38	add	an_inf	ὠφελῆσαι	ἂν#1		ἄν with the infinitive
+anabasis-3	1.38	add	pot_opt	γένοιτο	ἂν#1		ἄν + optative, potential
+anabasis-3	1.39	add	an_inf	ποιῆσαι	ἂν		ἄν with the infinitive
+anabasis-3	1.43	add	perc	ἀφικνουμένους	τούτους		verb of perceiving + participle
+anabasis-3	1.45	add	aci	εἶναι#2	πλείστους τοιούτους	βουλοίμην	aci: πλείστους τοιούτους ← βουλοίμην
+anabasis-3	2.3	add	an_inf	παθεῖν	ἂν		ἄν with the infinitive
+anabasis-3	2.7	drop	ei_opt	διδοῖεν	εἴ#1	τυγχάνειν	ei_opt: εἴ ← πρέπειν
+anabasis-3	2.7	drop	tygx	τυγχάνειν	ἀξιώσαντα	τυγχάνειν	τυγχάνειν with genitive "obtain"
+anabasis-3	2.7	add	ei_opt	διδοῖεν	εἴ#1	πρέπειν	ei_opt: εἴ ← πρέπειν
+anabasis-3	2.7	add	aci	νικᾶν	κόσμον		accusative with infinitive
+anabasis-3	2.9	add	gen_abs	λεγόντων	ἡμῶν		genitive absolute
+anabasis-3	2.10	add	gen_abs	ἐχόντων			genitive absolute
+anabasis-3	2.11	add	fut_ptc	ἀφανιούντων	ὡς#1		ὡς + future participle
+anabasis-3	2.23	add	gen_abs	ἄκοντος	βασιλέως		third reader; placed by the main AI
+anabasis-3	2.27	drop	final_opt	πορευοίμεθά	ὅπως	λέγειν	indirect question with potential optative, no purpose
+anabasis-3	2.27	add	pot_opt	πορευοίμεθά	ἂν#1		ἄν + optative, potential
+anabasis-3	2.27	add	ei_opt	δέοι	εἰ		condition with optative
+anabasis-3	2.29	add	gen_abs	ἀρχόντων	τῶν		genitive absolute
+anabasis-3	2.29	add	gen_abs	πειθομένων	ἡμῶν#1		genitive absolute
+anabasis-3	2.29	add	an_inf	ἀπολέσθαι	ἂν		ἄν with the infinitive
+anabasis-3	2.35	drop	ei_opt	ἐπακολουθοῖεν	εἰ#2	φεύγουσιν	ei_opt: εἰ ← θαυμάζοιμεν
+anabasis-3	2.35	add	ei_opt	ἐπακολουθοῖεν	εἰ#1	θαυμάζοιμεν	ei_opt: εἰ ← θαυμάζοιμεν
+anabasis-3	3.1	add	iter_opt	δέοιτό	ὅτου		repeated action in the past
+anabasis-3	3.4	add	gen_abs	ἄκοντος	βασιλέως		third reader; placed by the main AI
+anabasis-3	3.7	add	hoste_inf	ἐξικνεῖσθαι	ὡς#1	ἠκόντιζον	ὡς = ὥστε with infinitive
+anabasis-3	3.10	add	iter_opt	διώξειαν	ὁπόσον		repeated action in the past
+anabasis-3	4.3	add	fut_ptc	ἐφεψομένης	ὡς		ὡς + future participle
+anabasis-3	4.5	add	final_opt	εἴη	ὡς		purpose clause with optative
+anabasis-3	4.11	add	nci	καταφυγεῖν	Μήδεια		personal construction with infinitive
+anabasis-3	4.17	add	hoste_ind	ἦν	ὥστε#1		ὥστε with indicative
+anabasis-3	4.17	add	iter_opt	ἁλίσκοιτο	ὁπόσα		repeated action in the past
+anabasis-3	4.19	add	obl_opt	εἴη	ὅτι		indirect statement with optative
+anabasis-3	4.19	add	gen_abs	ἑπομένων	πολεμίων		genitive absolute
+anabasis-3	4.19	add	gen_abs	οὔσης	ὁδοῦ		genitive absolute
+anabasis-3	4.24	add	perc	γιγνομένην	ὁδὸν		verb of perceiving + participle
+anabasis-3	4.26	add	hoste_ind	ἦσαν	ὥστε		ὥστε with indicative
+anabasis-3	4.35	add	gen_abs	ὄντος	θορύβου		genitive absolute
+anabasis-3	4.39	add	perc	ἐπιφαινόμενον	Τισσαφέρνην		verb of perceiving + participle
+anabasis-3	4.48	add	hoste_ind	ἐπιέζετο	ὥστ’		ὥστε with indicative
+anabasis-3	5.5	add	perc	ὑφιέντας			verb of perceiving + participle
+anabasis-3	5.7	add	hoste_inf	ὑπερέχειν	ὡς		ὡς = ὥστε with infinitive
+anabasis-3	5.13	add	hoste_ind	προσήλαυνον	ὥστε		ὥστε with indicative
+anabasis-3	5.15	add	nci	θερίζειν	βασιλεύς		personal construction with infinitive
+anabasis-3	5.15	add	obl_opt	ἄγοι	ὅτι#2	ἔλεγον	third reader; placed by the main AI
+anabasis-3	5.17	drop	aci	ἥξειν	τούτους	ἔφασαν#1	aci: διελθόντας ← ἔφασαν
+anabasis-3	5.17	add	aci	ἥξειν	διελθόντας	ἔφασαν#1	aci: διελθόντας ← ἔφασαν
+anabasis-4	1.9	add	iter_opt	ἐπιτυγχάνοι	ὅτῳ	ἐλάμβανεν	repeated action in the past
+anabasis-4	1.13	add	gen_abs	ὄντων	πολλῶν τῶν ἀνθρώπων		genitive absolute
+anabasis-4	1.16	add	iter_opt	ἐπικέοιντο	ὅτε	παρήγγελλεν	repeated action in the past
+anabasis-4	1.17	add	hoste_ind	ἐγίγνετο	ὥστε#1	ἦν#1	ὥστε + indicative
+anabasis-4	1.23	drop	ei_opt	εἰδεῖεν	εἴ	διαλαβόντες	obl_opt: εἴ ← ἤλεγχον
+anabasis-4	1.23	add	obl_opt	εἰδεῖεν	εἴ	ἤλεγχον	obl_opt: εἴ ← ἤλεγχον
+anabasis-4	1.24	add	tygx	ἐτύγχανε	ἐκδεδομένη	ἐτύγχανε	ἐτύγχανε + participle
+anabasis-4	1.25	drop	ei_opt	εἴη	εἰ#1	ἔφη	obl_opt: εἰ ← ἐρωτώμενος
+anabasis-4	1.25	add	obl_opt	εἴη	εἰ#1	ἐρωτώμενος	obl_opt: εἰ ← ἐρωτώμενος
+anabasis-4	1.28	add	obl_opt	ἐθέλοι	εἴ	ἐρωτῶσιν	obl_opt: εἴ ← ἐρωτῶσιν
+anabasis-4	2.2	drop	obl_opt	λάθοιεν	ὡς#2	ἡγεῖτο	ὡς belongs to μάλιστα; λάθοιεν depends on ὅπως
+anabasis-4	2.4	add	ei_opt	δύναιντο	εἰ	ἐπειρῶντο	condition with optative
+anabasis-4	2.12	drop	aci	πορεύεσθαι	ἕτερον λόφον	ἐδόκει	ἕτερον λόφον depends on ὁρῶσιν
+anabasis-4	2.12	add	perc	κατεχόμενον	ἕτερον λόφον	ὁρῶσιν	verb of perceiving + participle
+anabasis-4	2.15	add	aci	ἀπολιπεῖν	αὐτοὺς	ὑπώπτευον	accusative + infinitive
+anabasis-4	2.24	add	iter_opt	εἴη	ὅπῃ	ἐκώλυον	repeated action in the past
+anabasis-4	2.25	add	iter_opt	κωλύοιεν	ὁπότε	ἔλυε	repeated action in the past
+anabasis-4	3.4	add	nci	εἶναι	οἱ Χαλδαῖοι#2	ἐλέγοντο	personal passive + infinitive
+anabasis-4	3.7	drop	perc	κωλύσοντας			third reader; placed by the main AI
+anabasis-4	3.7	add	perc	συνειλεγμένους	τοὺς#1 Καρδούχους#1	ἑώρων	verb of perceiving + participle
+anabasis-4	3.21	add	perc	περῶντας	τοὺς#1 ἀμφὶ#1 Χειρίσοφον	ὁρῶντες#1	verb of perceiving + participle
+anabasis-4	3.21	add	perc	ὁρῶντες#2	τοὺς#1 ἀμφὶ#1 Ξενοφῶντα	ὁρῶντες#1	verb of perceiving + participle
+anabasis-4	3.24	add	fut_ptc	ἐπιθησόμενοι	ὡς		future participle of purpose
+anabasis-4	3.29	add	obl_opt	ἔσοιτο	ὅτι#1	παρήγγειλεν	indirect statement with optative
+anabasis-4	3.33	add	gen_abs	ὄντων	τῶν#1 Ἑλλήνων		genitive absolute
+anabasis-4	4.8	drop	aci	εἶναι	πολέμιον οὐδένα	ἐδόκει	object of ἑώρων, no aci
+anabasis-4	4.11	add	iter_opt	παραρρυείη	ὅτῳ	ἦν#1	general relative clause with optative
+anabasis-4	4.22	add	final_opt	γένοιτο	μή	ἐδόκει	purpose with optative
+anabasis-4	5.1	add	prin	συλλεγῆναι	πρὶν	πορευτέον	πρὶν ἤ + infinitive
+anabasis-4	5.3	add	nci	εἶναι	πηγαὶ	ἐλέγοντο	personal passive + infinitive
+anabasis-4	5.4	add	hoste_ind	ἀπώλετο	ὥστε	ἦν	ὥστε + indicative
+anabasis-4	5.9	add	iter_opt	ἐμφάγοιεν	ἐπειδὴ	ἀνίσταντο	repeated action in the past
+anabasis-4	5.17	add	final_opt	ἐπίοιεν	μὴ	φοβῆσαι	purpose with optative
+anabasis-4	5.22	add	fut_ptc	σκεψομένους		πέμπει	future participle of purpose
+anabasis-4	5.30	add	iter_opt	παρίοι	ὅπου	ἐτρέπετο	repeated action in the past
+anabasis-4	5.32	add	iter_opt	ἴδοι	ὅπου	ἐλάμβανεν	repeated action in the past
+anabasis-4	6.1	add	final_opt	ἀπίοι	ὅπως	δίδωσι	purpose with optative
+anabasis-4	6.8	drop	aci	βουλεύεσθαι	ἡμᾶς	παραγγεῖλαι	aci: ἡμᾶς ← δοκεῖ
+anabasis-4	6.8	add	aci	βουλεύεσθαι	ἡμᾶς	δοκεῖ#1	aci: ἡμᾶς ← δοκεῖ
+anabasis-4	6.11	drop	ei_opt	δυναίμεθα	εἰ	μάχεσθαι	ei_opt: εἰ ← πειρᾶσθαι
+anabasis-4	6.11	add	ei_opt	δυναίμεθα	εἰ	πειρᾶσθαι	ei_opt: εἰ ← πειρᾶσθαι
+anabasis-4	6.12	add	gen_abs	ὄντων	πολεμίων		genitive absolute
+anabasis-4	6.20	drop	iter_opt	ἔχοιεν	ὁπότε	ἐποιήσαντο	obl_opt: ὁπότε ← ἐποιήσαντο
+anabasis-4	6.20	add	obl_opt	ἔχοιεν	ὁπότε	ἐποιήσαντο	obl_opt: ὁπότε ← ἐποιήσαντο
+anabasis-4	6.21	add	final_opt	δοκοίη	ὅπως	προήγαγεν	purpose with optative
+anabasis-4	7.11	add	perc	θεώμενον	τὸ#1 στράτευμα	ὁρᾷ	verb of perceiving + participle
+anabasis-4	7.16	add	iter_opt	δύναιντο	ὧν	ἔσφαττον	repeated action in the past
+anabasis-4	7.17	add	hoste_inf	λαμβάνειν	ὥστε	ἦσαν	ὥστε + infinitive
+anabasis-4	7.22	add	aci	ἐπιτίθεσθαι	ἄλλους πολεμίους	ᾠήθησαν	accusative + infinitive
+anabasis-4	7.24	add	perc	βοώντων	τῶν στρατιωτῶν	ἀκούουσι	verb of perceiving + participle
+anabasis-4	8.11	drop	gen_abs	ἐμπεσόντων			not absolute: depends on ὑπό
+anabasis-5	1.4	add	aci	πλεῖν#2	αὐτὸν	ἐψηφίσαντο	αὐτὸν πλεῖν
+anabasis-5	1.14	add	obl_opt	δέοι	ὡς#1	ἀνέκραγον	ὡς οὐ δέοι after a past tense
+anabasis-5	1.16	add	iter_opt	λαμβάνοι	ὁπόσα	κατῆγεν	repeated action
+anabasis-5	2.4	add	hoste_ind	ἐγένοντο	ὥστε	ξυνείποντο	ὥστε ἐγένοντο, actual result
+anabasis-5	2.8	add	aci	θέσθαι	τοὺς#1 ὁπλίτας#1	ἐκέλευσε	τοὺς ὁπλίτας θέσθαι
+anabasis-5	2.8	add	obl_opt	εἴη	πότερον	ἐσκοπεῖτο	indirect question
+anabasis-5	2.11	drop	aci	ποιῆσαι	τὸν#1 λόχον ἕκαστον τῶν λοχαγῶν	ἐκέλευσε	aci: ἕκαστον τῶν λοχαγῶν ← ἐκέλευσε
+anabasis-5	2.11	add	aci	ποιῆσαι	ἕκαστον τῶν λοχαγῶν	ἐκέλευσε	aci: ἕκαστον τῶν λοχαγῶν ← ἐκέλευσε
+anabasis-5	2.12	add	acc_abs	δεῆσον			ὡς τοξεύειν δεῆσον
+anabasis-5	2.15	add	hoste_ind	ἀνέβη	ὥστε	ἔλιπον	ὥστε ἀνέβη
+anabasis-5	2.20	add	obl_opt	εἴη	εἰ	ἐσκόπουν	indirect question
+anabasis-5	3.6	add	obl_opt	οἴοιτο	ὅ τι#2	ἐπέστειλεν	optative in a clause of the reported order
+anabasis-5	4.6	drop	aci	λαβεῖν	ἡμᾶς	ἔξεστιν	ἡμᾶς is object of λαβεῖν; no aci
+anabasis-5	4.15	drop	gen_abs	ἐχούσης			attributes of τῆς πόλεως after πρό; no gen_abs
+anabasis-5	4.34	add	iter_opt	τύχοιεν		ὠρχοῦντο	ὅπου τύχοιεν with imperfect
+anabasis-5	5.2	add	aci	ὀνηθῆναί	τὴν στρατιὰν	ἔχρῃζον	τὴν στρατιὰν ὀνηθῆναι
+anabasis-5	5.3	add	obl_opt	προσίοιντο	ὅτι	ἀπεδείξαντο	ὅτι προσίοιντο after a past tense
+anabasis-5	5.14	add	iter_opt	ἡγοῖντο		ἐποιοῦμεν	repeated action with imperfect
+anabasis-5	5.17	drop	art_inf	εἶναι	τὸ λαμβάνειν		art_inf: τὸ εἶναι
+anabasis-5	5.17	add	art_inf	εἶναι	τὸ		art_inf: τὸ εἶναι
+anabasis-5	5.18	add	aci	εἶναι	Μάκρωνας φίλους	ἐνομίζομεν	Μάκρωνας φίλους εἶναι
+anabasis-5	5.22	drop	aci	ποιεῖσθαι	τὸν Παφλαγόνα	δοκῇ#2	object of ποιεῖσθαι; no aci
+anabasis-5	6.2	add	art_inf	ξυμβουλεύειν	τῷ εἶναι		τῷ εἶναι καὶ ξυμβουλεύειν
+anabasis-5	6.3	drop	aci	εἶναι	φίλους τοὺς Ἕλληνας	ἐξὸν	τοὺς Ἕλληνας is object of αἱρήσονται; no such mark
+anabasis-5	6.11	drop	obl_opt	ἐργάζοιντο	ὡς#2	λέγειν#2	final_opt: ὡς ← λέγειν
+anabasis-5	6.11	add	final_opt	ἐργάζοιντο	ὡς#1	λέγειν#1	final_opt: ὡς ← λέγειν
+anabasis-5	6.16	drop	prin	εἰπεῖν	πρίν Σιλανὸν	ἐθύετο	prin: πρίν εἰπεῖν ← ἐθύετο
+anabasis-5	6.16	add	prin	εἰπεῖν	πρίν	ἐθύετο	prin: πρίν εἰπεῖν ← ἐθύετο
+anabasis-5	6.17	add	aci	καταμεῖναι	τὴν στρατιὰν	βούλεται	τὴν στρατιὰν καταμεῖναι
+anabasis-5	6.22	add	gen_abs	ὄντων	τῶν στρατιωτῶν		τῶν στρατιωτῶν ὄντων ἐν ξυλλόγῳ
+anabasis-5	6.24	drop	art_inf	εἶναι	τὰ#1 τὸ#1 τὰ#2		art_inf: τὸ εἶναι
+anabasis-5	6.24	add	art_inf	εἶναι	τὸ#1		art_inf: τὸ εἶναι
+anabasis-5	6.25	add	gen_abs	οὔσης	χώρας πολλῆς καὶ#2 ἀφθόνου		οὔσης χώρας πολλῆς
+anabasis-5	6.27	add	hoste_ind	ἠναγκάσθη	ὥστε	ἔλεγον	ὥστε ἠναγκάσθη
+anabasis-5	6.28	drop	ei_opt	εἴη	εἰ	ἐθυόμην	obl_opt: εἰ ← ἐθυόμην
+anabasis-5	6.28	add	obl_opt	εἴη	εἰ	ἐθυόμην	obl_opt: εἰ ← ἐθυόμην
+anabasis-5	6.30	add	unreal	ἑώρων	εἰ ἂν#1		εἰ ἑώρων … ἂν ἐσκόπουν
+anabasis-5	6.30	add	hoste_inf	ὠφελῆσαί	ὥστε		third reader; placed by the main AI
+anabasis-5	6.32	add	gen_abs	γενομένης	τῆς δυνάμεως		γενομένης τῆς δυνάμεως
+anabasis-5	7.5	drop	aci	διαβάλλειν	τινὰ ἐμὲ#1	ἀκούω	aci: τινὰ ← ἀκούω
+anabasis-5	7.5	add	aci	διαβάλλειν	τινὰ	ἀκούω	aci: τινὰ ← ἀκούω
+anabasis-5	7.13	add	obl_opt	εἴη	ὅ τι#1	ἐθαύμασάν	indirect question
+anabasis-5	7.18	drop	nci	ἐλθεῖν	τί	δόξειεν	impersonal δόξειεν; no nci
+anabasis-5	7.19	add	obl_opt	ἴοιεν	ὅποι	αἰσθόμενοι	indirect question ὅποι ἴοιεν
+anabasis-5	8.3	add	aci	ἐγγίγνεσθαι	κόπον	φασιν	κόπον οὐκ ἐγγίγνεσθαι
+anabasis-5	8.12	add	obl_opt	παίσειεν	ὡς	ἀνέκραγον	ὡς παίσειεν after a past tense
+anabasis-5	8.13	add	iter_opt	δέοι			ὅπου δέοι with imperfect
+anabasis-6	1.2	add	tygx	ἐτύγχανε	ἄρχων	ἐτύγχανε	ἐτύγχανε … ἄρχων
+anabasis-6	1.11	add	aci	εἶναι	πάσας τὰς ὀρχήσεις	ἐποιοῦντο	accusative + εἶναι after δεινὰ ἐποιοῦντο
+anabasis-6	1.16	add	aci	ἔσεσθαι	μισθοφορὰν	ὑπισχνεῖτο	μισθοφορὰν ἔσεσθαι after ὑπισχνεῖτο
+anabasis-6	1.18	add	gen_abs	οὔσης	πολυαρχίας		πολυαρχίας οὔσης
+anabasis-6	1.26	add	aci	δοῦναί	τοὺς θεοὺς	εὔχομαι	τοὺς θεοὺς δοῦναι after εὔχομαι
+anabasis-6	1.27	add	aci	εἶναι	Λακεδαιμονίους	ὁμολογεῖν	Λακεδαιμονίους ἡγεμόνας εἶναι
+anabasis-6	1.29	add	gen_abs	ἄρχοντος	ἑνὸς		ἑνὸς ἄρχοντος
+anabasis-6	1.29	add	ei_opt	εὕροιτε	εἴ	θαυμάσαιμι	condition εἰ + optative with ἂν θαυμάσαιμι
+anabasis-6	2.5	add	gen_abs	καθημένων	ἡμῶν		ἡμῶν καθημένων
+anabasis-6	2.10	add	gen_abs	κατειργασμένων	σφῶν		σφῶν κατειργασμένων
+anabasis-6	2.10	add	obl_opt	εἴη	ὡς	λόγοι	ὡς … εἴη depends on λόγοι ἦσαν
+anabasis-6	2.12	add	aci	ποιεῖν	τούτους	ἐψηφίσαντο	τούτους ποιεῖν after ἐψηφίσαντο
+anabasis-6	3.11	add	obl_opt	εἶεν#1	ὅτι	ἔλεγον	ὅτι … περικεκυκλωμένοι εἶεν after ἔλεγον
+anabasis-6	3.11	add	final_opt	εἶεν#2	ὅπως	ἐφύλαττεν	purpose after a past tense
+anabasis-6	3.19	drop	nci	εἶναι	πᾶσα ἡ#2 χώρα πολὺ	ἐδόκει	nci: τὸ στράτευμα πολὺ ← ἐδόκει
+anabasis-6	3.19	add	nci	εἶναι	τὸ στράτευμα πολὺ	ἐδόκει	nci: τὸ στράτευμα πολὺ ← ἐδόκει
+anabasis-6	3.19	add	nci	εἶναι	στράτευμα		third reader; placed by the main AI
+anabasis-6	3.22	drop	tygx	ἐλάνθανον	ἔχοντες	ἐλάνθανον	tygx: γενόμενοι ← ἐλάνθανον
+anabasis-6	3.22	add	tygx	ἐλάνθανον	γενόμενοι	ἐλάνθανον	tygx: γενόμενοι ← ἐλάνθανον
+anabasis-6	3.23	add	obl_opt	εἴη	τί	θαῦμα	indirect question τί εἴη
+anabasis-6	3.25	add	obl_opt	κατασβέσειαν	τί	ἐπυνθάνοντο	indirect question with κατασβέσειαν
+anabasis-6	3.26	drop	aci	οἴχεσθαι	ὑμᾶς τὰ φοβηθέντας	ᾠόμεθα	aci: ὑμᾶς ← ᾠόμεθα
+anabasis-6	3.26	add	aci	οἴχεσθαι	ὑμᾶς	ᾠόμεθα	aci: ὑμᾶς ← ᾠόμεθα
+anabasis-6	4.2	add	nci	ὑβρίζειν		λέγονται	nci:  ← λέγονται (nci is right, but Θρᾷκες Βιθυνοί stands in the previous clause; subject unexpressed)
+anabasis-6	4.8	add	fut_ptc	ἥξοντες	ὡς		ὡς … ἥξοντες
+anabasis-6	4.17	add	gen_abs	ξυνελθόντων			genitive absolute, subject unexpressed
+anabasis-6	4.18	add	gen_abs	ἥκοντος	πλοίου		ἥκοντος πλοίου
+anabasis-6	4.22	add	acc_abs	δέον	οὐδὲν		ὡς οὐδὲν δέον: certain accusative absolute (code acc_abs is not in the list of the brief)
+anabasis-6	5.3	add	aci	ἐξιέναι	τοὺς στρατιώτας	ἐκήρυξαν	τοὺς στρατιώτας ἐξιέναι after ἐκήρυξαν
+anabasis-6	5.4	drop	aci	καταλιπεῖν	τοῦτον	ἐδόκει	remove: τοῦτον is object of καταλιπεῖν
+anabasis-6	5.7	add	iter_opt	ὁρῴη	ὅ τι	ἐλάμβανον	ὅ τι τις ὁρῴη with imperfect
+anabasis-6	5.13	add	obl_opt	εἴη#2	ὅτι	λέγει	εἴη after historical present λέγει
+anabasis-6	5.14	add	perc	προξενήσαντα	με	ἴστε	με … προξενήσαντα after ἴστε
+anabasis-6	5.19	add	aci	εἶναι	τὸ#1 νάπος	νομίζει	τὸ νάπος φοβερὸν εἶναι
+anabasis-6	5.22	drop	aci	γενέσθαι	ἁθρόον τὸ στράτευμα	ἐδόκει	nci: ἁθρόον τὸ στράτευμα ← ἐδόκει
+anabasis-6	5.22	add	nci	γενέσθαι	ἁθρόον τὸ στράτευμα	ἐδόκει	nci: ἁθρόον τὸ στράτευμα ← ἐδόκει
+anabasis-6	5.22	add	tygx	ἐτύγχανε	ὤν	ἐτύγχανε	ἐτύγχανε … ὤν
+anabasis-6	5.22	add	an_inf	γενέσθαι	ἂν	ἐδόκει	ἂν … γενέσθαι
+anabasis-6	5.30	add	final_opt	ἀναπαύσαιντο	ὡς	ἰτέον	ὡς μὴ ἀναπαύσαιντο
+anabasis-6	6.1	add	fut_ptc	ἥξοντα	ὡς		ὡς ἥξοντα
+anabasis-6	6.6	drop	aci	ἄγειν	τὸν ἁρπάζοντα	κελεύει	remove: object of ἄγειν
+anabasis-6	6.8	drop	art_inf	γενέσθαι	τὸ#2 ταῦτα		remove: τό repeats the article of δόγμα
+anabasis-6	6.15	drop	aci	εἶναι#1	ἐμέ τι αἴτιον	φήσῃ	aci: ἐμέ αἴτιον ← φήσῃ
+anabasis-6	6.15	add	aci	εἶναι#1	ἐμέ αἴτιον	φήσῃ	aci: ἐμέ αἴτιον ← φήσῃ
+anabasis-6	6.16	drop	aci	παρασχεῖν	ἑαυτὸν	χρῆναι	remove: object of παρασχεῖν
+anabasis-6	6.17	drop	perc	προδόντα	ὑμᾶς	ἐπίστασθε	perc: ὃν ← ἐπίστασθε
+anabasis-6	6.17	add	perc	προδόντα	ὃν	ἐπίστασθε	perc: ὃν ← ἐπίστασθε
+anabasis-6	6.22	add	final_opt	σῳζοίμεθα	ὡς	συλλέγειν	purpose optative after ᾐτησάμεθα
+anabasis-6	6.29	add	fut_ptc	παραιτησομένους			πέμψαι ἄνδρας παραιτησομένους
+anabasis-6	6.38	add	hoste_inf	ἐλθεῖν#1	ὥστε	ἐνέτυχον	ὥστε … ἐλθεῖν
+anabasis-7	1.12	drop	iter_opt	γένοιντο	ὁπότε	εἱστήκει	intention after ὡς … συγκλείσων, not repetition
+anabasis-7	1.16	add	obl_opt	πάσχοιεν	ὅτι	ἔλεγον	ὅτι … πάσχοιεν after ἔλεγον
+anabasis-7	1.19	add	final_opt	σῴζοιντο	ὡς#1	καθεῖλκον	purpose
+anabasis-7	1.21	add	pot_opt	βούλοιο	ἄν		ἄν … ὀνήσαις
+anabasis-7	2.3	drop	gen_abs	διατριβομένου	τοῦ χρόνου τῶν στρατιωτῶν		gen_abs: τοῦ χρόνου ← 
+anabasis-7	2.3	add	gen_abs	διατριβομένου	τοῦ χρόνου		gen_abs: τοῦ χρόνου ← 
+anabasis-7	2.22	add	nci	ἀπολέσαι	Τήρης		personal ἐλέγετο Τήρης + ἀπολέσαι, ἀφαιρεθῆναι
+anabasis-7	2.25	drop	ei_opt	εἴη	εἰ#1	ἐπήρετο	obl_opt: εἰ ← ἐπήρετο
+anabasis-7	2.25	drop	ei_opt	ἄγοιμι			third reader; placed by the main AI
+anabasis-7	2.25	add	obl_opt	εἴη	εἰ#1	ἐπήρετο	obl_opt: εἰ ← ἐπήρετο
+anabasis-7	2.25	add	obl_opt	ἄγοιμι	εἰ	ἐπήρετο	third reader; placed by the main AI
+anabasis-7	2.31	add	obl_opt	εἶεν	ὅτι#1	εἰδέναι	ὅτι συγγενεῖς εἶεν depends on εἰδέναι, past ἔφη
+anabasis-7	2.33	drop	ei_opt	δυναίμην	εἴ	ἐκβαλόντας	ei_opt: εἴ ← ποιοίην
+anabasis-7	2.33	add	ei_opt	δυναίμην	εἴ	ποιοίην	ei_opt: εἴ ← ποιοίην
+anabasis-7	3.3	drop	aci	πωλήσειν	ὑμᾶς#1	φησιν	aci: ὑμᾶς (the second, with ἐξαπατήσεσθαι) ← φησιν
+anabasis-7	3.3	drop	aci	πωλήσειν			third reader; placed by the main AI
+anabasis-7	3.3	add	aci	ἐξαπατήσεσθαι	ὑμᾶς#2	φησιν	third reader; placed by the main AI
+anabasis-7	3.7	add	final_opt	εἴποι	ὅπως	ἐκέλευσεν	purpose clause ὅπως εἴποι after past verb
+anabasis-7	3.29	drop	tygx	ἐτύγχανεν#1	τιμώμενος	ἐτύγχανεν#1	tygx: καθήμενος ← ἐτύγχανεν
+anabasis-7	3.29	add	tygx	ἐτύγχανεν#1	καθήμενος	ἐτύγχανεν#1	tygx: καθήμενος ← ἐτύγχανεν
+anabasis-7	3.29	add	tygx	ἐτύγχανεν#1	καθήμενος	ἐτύγχανεν#1	third reader; placed by the main AI
+anabasis-7	3.35	drop	hoste_inf	ληφθῆναι	ὥστε#1	φυλάξασθαι	hoste_inf: ὥστε (the second) ← παρασκευάσασθαι
+anabasis-7	3.35	add	hoste_inf	ληφθῆναι	ὥστε#1	παρασκευάσασθαι	hoste_inf: ὥστε (the second) ← παρασκευάσασθαι
+anabasis-7	3.35	add	hoste_inf	ληφθῆναι	ὥστε	παρασκευάσασθαι	third reader; placed by the main AI
+anabasis-7	4.2	add	final_opt	γένοιτο	ὅπως	διατίθεσθαι	purpose with ὅπως ἄν
+anabasis-7	4.8	drop	ei_opt	εἶεν	εἴ		obl_opt: εἴ ← σκοπῶν
+anabasis-7	4.8	add	obl_opt	εἶεν	εἴ	σκοπῶν	obl_opt: εἴ ← σκοπῶν
+anabasis-7	4.10	drop	ei_opt	παίσειεν	εἰ	ἐπήρετο	obl_opt: εἰ ← ἐπήρετο
+anabasis-7	4.10	add	obl_opt	παίσειεν	εἰ	ἐπήρετο	obl_opt: εἰ ← ἐπήρετο
+anabasis-7	4.12	add	an_inf	αὐλίζεσθαι	ἂν	ἔφη	ἂν αὐλίζεσθαι ἔφη
+anabasis-7	4.13	add	aci	πείσεσθαι	αὐτοὺς	ἠγγυᾶτο	αὐτοὺς πείσεσθαι
+anabasis-7	4.19	add	hoste_ind	συμπαρέσχε	ὥστε	ἐφθέγγετο	ὥστε … συμπαρέσχε
+anabasis-7	4.23	add	an_inf	σπείσασθαι	ἂν	ἔφη	οὐκ ἂν ἔφη σπείσασθαι
+anabasis-7	5.9	drop	obl_opt	ἀγάγοιεν	ὅτι	λέγειν	pot_opt: ἂν ← 
+anabasis-7	5.9	add	pot_opt	ἀγάγοιεν	ἂν		pot_opt: ἂν ← 
+anabasis-7	5.9	add	aci	παρέσεσθαι	μισθὸν	ὑπισχνεῖτο	μισθὸν … παρέσεσθαι
+anabasis-7	5.13	drop	prin	ὁρίσασθαι	πρὶν	ἔλεγον	prin: πρὶν ← ἀποθνῄσκειν
+anabasis-7	5.13	add	prin	ὁρίσασθαι	πρὶν	ἀποθνῄσκειν	prin: πρὶν ← ἀποθνῄσκειν
+anabasis-7	5.13	add	aci	ἀποθνῄσκειν	πολλοὺς	ἔλεγον	πολλοὺς ἀποθνῄσκειν
+anabasis-7	6.10	add	an_inf	ἔχειν	ἄν	δοκῶ	ἄν … ἔχειν
+anabasis-7	6.12	drop	ei_opt	πείσαιμι	εἰ	ἐπεχείρησα	ei_opt: εἰ ← ὑπισχνουμένου
+anabasis-7	6.12	add	ei_opt	πείσαιμι	εἰ	ὑπισχνουμένου	ei_opt: εἰ ← ὑπισχνουμένου
+anabasis-7	6.12	add	an_inf	διαβῆναι	ἂν	ᾠόμην	ἂν διαβῆναι
+anabasis-7	6.14	drop	gen_abs	ἐπιτάττοντος	Ἀριστάρχου		perc: Ἀριστάρχου ← ἀκούοντες
+anabasis-7	6.14	add	perc	ἐπιτάττοντος	Ἀριστάρχου	ἀκούοντες#1	perc: Ἀριστάρχου ← ἀκούοντες
+anabasis-7	6.20	drop	aci	ποιήσεσθαι	αὐτὸν#1	ᾤμην	αὐτὸν is object, no accusative subject
+anabasis-7	6.22	add	hoste_inf	παρασχεῖν	ὡς	φυλαξαμένους	hoste_inf: ὡς ← φυλαξαμένους
+anabasis-7	6.27	add	gen_abs	ὄντων	ὑμῶν#1		gen_abs: ὑμῶν ← 
+anabasis-7	6.30	drop	aci	ἀνεῖναι	ἐμὲ	χρῆναι	ἐμὲ is object of ἀνεῖναι
+anabasis-7	6.32	add	an_inf	εἰδέναι	ἂν	φημι	an_inf: ἂν ← φημι
+anabasis-7	6.36	add	gen_abs	ὄντων	θεῶν ἵλεων		θεῶν ἵλεων ὄντων, own subject
+anabasis-7	6.37	drop	nci	εἶναι#2	ὑμεῖς καιρὸς	δοκεῖ	nci: καιρὸς ← δοκεῖ
+anabasis-7	6.37	add	nci	εἶναι#1	καιρὸς	δοκεῖ	nci: καιρὸς ← δοκεῖ
+anabasis-7	6.43	add	obl_opt	ἀποθανοῖτο	ὡς	ἀκήκοε	ὡς ἀποθανοῖτο, indirect statement after historic present λέγει
+anabasis-7	7.5	add	prin	γενέσθαι	πρὶν	ἐπορευόμεθα	πρὶν γενέσθαι
+anabasis-7	7.5	add	iter_opt	ἐθέλοιμεν	ἣν	πορθοῦντες	iter_opt: ἣν ← πορθοῦντες
+anabasis-7	7.6	drop	ei_opt	ἔλθοιτε	εἴ	ᾖτε	iter_opt: εἴ ← ηὐλίζεσθε
+anabasis-7	7.6	add	iter_opt	θέλοιμεν	ἣν	καίοντες	iter_opt: ἣν ← καίοντες
+anabasis-7	7.6	add	iter_opt	ἔλθοιτε	εἴ	ηὐλίζεσθε	iter_opt: εἴ ← ηὐλίζεσθε
+anabasis-7	7.7	drop	gen_abs	ἐχόντων			ἐχόντων agrees with παρ’ ἡμῶν
+anabasis-7	7.8	drop	aci	ἀποπέμψασθαι	ἡμᾶς#1	ἀξιοῖς	ἡμᾶς is object, subject is Medosades
+anabasis-7	7.13	add	fut_ptc	προερῶν			future participle of purpose
+anabasis-7	7.14	add	an_inf	ἀπολαβεῖν	ἂν#1	οἴομαι	an_inf: ἂν ← οἴομαι
+anabasis-7	7.14	add	an_inf	συνέπεσθαι	ἂν#1	φασι	an_inf: ἂν ← φασι
+anabasis-7	7.19	drop	an_inf	οἴεσθαι	ἂν	ἐκέλευε	an_inf: ἂν ← οἴεσθαι
+anabasis-7	7.19	add	an_inf	οἴεσθαι	ἂν	οἴεσθαι	an_inf: ἂν ← οἴεσθαι
+anabasis-7	7.20	drop	fut_ptc	διδάξων			fut_ptc:  ← 
+anabasis-7	7.20	add	fut_ptc	διδάξων			fut_ptc:  ← 
+anabasis-7	7.29	drop	ei_opt	κατέχοι	εἰ	γίγνεσθαι	ei_opt: εἰ ← ἐπιχειροῖεν
+anabasis-7	7.29	add	ei_opt	κατέχοι	εἰ	ἐπιχειροῖεν	ei_opt: εἰ ← ἐπιχειροῖεν
+anabasis-7	7.30	add	an_inf	φοβεῖσθαί	ἂν#1	οἴει	an_inf: ἂν ← οἴει
+anabasis-7	7.30	add	ei_opt	καταδοξάσειαν	εἰ#4	οἴει	third reader; placed by the main AI
+anabasis-7	7.32	add	gen_abs	κρατουμένου	σου		gen_abs: σου ← 
+anabasis-7	7.33	add	an_inf	εἶναι	ἂν	οἴει	an_inf: ἂν ← οἴει
+anabasis-7	7.34	add	ei_opt	ὀφείλοιντο	εἰ#2	ἀναλωθείη	third reader; placed by the main AI
+anabasis-7	7.37	add	final_opt	δοκοίης	ὅπως	προυνοούμην	purpose
+anabasis-7	7.38	add	ei_opt	βουλοίμην	εἴ	γενοίμην	condition of ἂν γενοίμην
+anabasis-7	7.41	add	nci	εἶναι#1	λῆρος πάντα	δοκεῖ	nci: πάντα λῆρος ← δοκεῖ
+anabasis-7	7.41	add	art_inf	ἔχειν	τὸ		πρὸς τὸ … ἔχειν
+anabasis-7	7.45	drop	aci	αἰτιᾶσθαί	τὰ δῶρα ταῦτα αὐτοὺς	οἴει	aci: αὐτοὺς ← οἴει
+anabasis-7	7.45	add	aci	αἰτιᾶσθαί	αὐτοὺς	οἴει	aci: αὐτοὺς ← οἴει
+anabasis-7	7.46	drop	prin	ὑπηρετῆσαί	πρὶν	ἐνεπίμπλασο	prin: πρὶν ← ἐδέξω
+anabasis-7	7.46	add	prin	ὑπηρετῆσαί	πρὶν	ἐδέξω	prin: πρὶν ← ἐδέξω
+anabasis-7	7.47	add	aci	διδάξειν	τὸν χρόνον	πιστεύω	τὸν χρόνον διδάξειν
+anabasis-7	7.55	drop	fut_ptc	οἰκήσων	ὡς#2		fut_ptc:  ← 
+anabasis-7	7.55	add	fut_ptc	οἰκήσων			fut_ptc:  ← 
+anabasis-7	8.4	drop	ei_opt	θύσειεν	εἰ	ἐπήρετο	obl_opt: εἰ ← ἐπήρετο
+anabasis-7	8.4	add	obl_opt	θύσειεν	εἰ	ἐπήρετο	obl_opt: εἰ ← ἐπήρετο
+anabasis-7	8.9	drop	aci	λαβεῖν	τοῦτον αὐτόν	ἔφη	aci: αὐτόν ← ἔφη
+anabasis-7	8.9	add	aci	λαβεῖν	αὐτόν	ἔφη	aci: αὐτόν ← ἔφη
+anabasis-7	8.9	add	an_inf	λαβεῖν	ἂν	ἔφη	λαβεῖν ἄν
+anabasis-7	8.10	add	obl_opt	εἴη#1	ὅτι	εἶπεν	ὅτι … εἴη after εἶπεν
+anabasis-7	8.11	drop	final_opt	ποιήσαι	ὅπως	γεγενημένους	final_opt: ὅπως ← λαβὼν
+anabasis-7	8.11	add	final_opt	ποιήσαι	ὅπως	λαβὼν	final_opt: ὅπως ← λαβὼν
+anabasis-7	8.11	add	gen_abs	ἑτοίμων	χρημάτων		third reader; placed by the main AI
+anabasis-7	8.12	add	final_opt	λάβοιεν	ὡς	παραμελοῦντας	purpose
+anabasis-7	8.16	add	final_opt	εἴη	μὴ	προσέχοντες	final_opt: μὴ ← προσέχοντες
+anabasis-7	8.20	add	final_opt	ἔλθοι	ὅπως	ἐξάγει	purpose

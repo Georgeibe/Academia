@@ -317,6 +317,11 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
 # ---------- dictionary headings the tagger got wrong ----------
 _HEAD_FIX = {'Ἀγλαϊτάς': 'Ἀγλαϊτάδας, ου, ὁ', 'Φοῖνιξ': 'Φοῖνιξ, ικος, ὁ', 'ὀρφανία': 'ὀρφανία, ας, ἡ', 'ἄχρως': 'ἄχρως, ων', 'ἅψις': 'ἅψις, εως, ἡ', 'ἑτεροῖος': 'ἑτεροῖος, α, ον', 'δεσποτεία': 'δεσποτεία, ας, ἡ', 'ἐπιδημία': 'ἐπιδημία, ας, ἡ', 'Κλαζομεναί': 'Κλαζομεναί, ῶν, αἱ'}
 _POS_FIX = {'ἕ': 'personal pronoun', 'ἦκα': 'adverb'}
+for _l in open(os.path.join(here, 'heading_fixes.tsv'), encoding='utf-8'):   # lemma|heading|part of speech
+    if _l.strip() and _l[0] != '#':
+        _k, _h, _p = _l.rstrip('\n').split('|')
+        if _h: _HEAD_FIX[_k] = _h
+        if _p: _POS_FIX[_k] = _p
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
     ch = [l for l in d.get('L', []) if (l[0] in _HEAD_FIX and l[1] != _HEAD_FIX[l[0]]) or (l[0] in _POS_FIX and l[2] != _POS_FIX[l[0]])]
