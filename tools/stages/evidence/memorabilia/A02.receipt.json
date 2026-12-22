@@ -1,87 +1,87 @@
 {
- "commit": "41d9c8e3",
+ "commit": "746aed68",
  "data": {
-  "memorabilia-1.json": "9e9deb5a282b",
-  "memorabilia-2.json": "93ef454fc369",
-  "memorabilia-3.json": "618d948e9106",
-  "memorabilia-4.json": "803ca0970d6e"
+  "memorabilia-1.json": "d85118ea8354",
+  "memorabilia-2.json": "ecf4e2bff49d",
+  "memorabilia-3.json": "72320f784cf6",
+  "memorabilia-4.json": "ce6b4f10bb4d"
  },
- "date": "2026-12-22",
- "items_sha": "64fc7c8190df",
+ "date": "2026-12-23",
+ "items_sha": "c241214cb548",
  "mode": "delta",
  "producers": [
   {
    "checked": 35825,
    "cmd": [
-    "python3 tools/print_compare.py edition memorabilia-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-1/edition",
-    "python3 tools/print_compare.py edition memorabilia-2 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-2/edition",
-    "python3 tools/print_compare.py edition memorabilia-3 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-3/edition",
-    "python3 tools/print_compare.py edition memorabilia-4 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-4/edition"
+    "python3 tools/print_compare.py edition memorabilia-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-1/edition",
+    "python3 tools/print_compare.py edition memorabilia-2 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-2/edition",
+    "python3 tools/print_compare.py edition memorabilia-3 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-3/edition",
+    "python3 tools/print_compare.py edition memorabilia-4 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-4/edition"
    ],
    "error": "",
    "exit": 0,
    "expected": 35825,
-   "found": 3,
+   "found": 4,
    "name": "edition",
    "parts": {
     "memorabilia-1": {
      "checked": 7970,
-     "cmd": "python3 tools/print_compare.py edition memorabilia-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-1/edition",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/print_compare.py edition memorabilia-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-1/edition",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 7970,
-     "key": "fe1a70068b74",
-     "log_sha": "5581378218e6"
+     "key": "498f357a04e3",
+     "log_sha": "a4a0f429ff1f"
     },
     "memorabilia-2": {
      "checked": 9013,
-     "cmd": "python3 tools/print_compare.py edition memorabilia-2 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-2/edition",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/print_compare.py edition memorabilia-2 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-2/edition",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 9013,
-     "key": "6580276f0b47",
-     "log_sha": "82ba33413fe8"
+     "key": "0013b9abbf59",
+     "log_sha": "31ad6404e000"
     },
     "memorabilia-3": {
      "checked": 9463,
-     "cmd": "python3 tools/print_compare.py edition memorabilia-3 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-3/edition",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/print_compare.py edition memorabilia-3 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-3/edition",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 9463,
-     "key": "acf8f00ef650",
-     "log_sha": "a9fa965be6db"
+     "key": "c88edfad896d",
+     "log_sha": "1c40a71ee7c9"
     },
     "memorabilia-4": {
      "checked": 9379,
-     "cmd": "python3 tools/print_compare.py edition memorabilia-4 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-4/edition",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/print_compare.py edition memorabilia-4 /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-4/edition",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 9379,
-     "key": "3bac5a6f9ce5",
-     "log_sha": "c248e50ac0be"
+     "key": "408deb43268b",
+     "log_sha": "1e4f317e052e"
     }
    },
    "program": "tools/print_compare.py",
    "program_sha": "fdf4db5ee02a",
    "reports": {
     "memorabilia-1": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-1/edition.tsv",
-     "sha": "2b5fda695424"
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-1/edition.tsv",
+     "sha": "3cbf020a4738"
     },
     "memorabilia-2": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-2/edition.tsv",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-2/edition.tsv",
      "sha": "c693e05b09c2"
     },
     "memorabilia-3": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-3/edition.tsv",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-3/edition.tsv",
      "sha": "810d31c5637c"
     },
     "memorabilia-4": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-4/edition.tsv",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-4/edition.tsv",
      "sha": "810d31c5637c"
     }
    },
-   "run_id": "f79faf1729dc",
+   "run_id": "55ec37b1bd48",
    "sources": {
     "perseus_grc:memorabilia-1": {
      "sha": "5d5a5e35f223"
@@ -100,51 +100,51 @@
   {
    "checked": 35824,
    "cmd": [
-    "python3 tools/print_compare.py compare memorabilia-1 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-1/print",
-    "python3 tools/print_compare.py compare memorabilia-2 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-2/print",
-    "python3 tools/print_compare.py compare memorabilia-3 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-3/print",
-    "python3 tools/print_compare.py compare memorabilia-4 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-4/print"
+    "python3 tools/print_compare.py compare memorabilia-1 /tmp/gt/scan /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-1/print",
+    "python3 tools/print_compare.py compare memorabilia-2 /tmp/gt/scan /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-2/print",
+    "python3 tools/print_compare.py compare memorabilia-3 /tmp/gt/scan /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-3/print",
+    "python3 tools/print_compare.py compare memorabilia-4 /tmp/gt/scan /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-4/print"
    ],
    "error": "",
    "exit": 0,
    "expected": 35824,
-   "found": 1753,
+   "found": 1752,
    "name": "print",
    "parts": {
     "memorabilia-1": {
      "checked": 7970,
-     "cmd": "python3 tools/print_compare.py compare memorabilia-1 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-1/print",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/print_compare.py compare memorabilia-1 /tmp/gt/scan /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-1/print",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 7970,
-     "key": "4cc648945b14",
-     "log_sha": "3f9cc58c29b8"
+     "key": "3ff4c1ef22ed",
+     "log_sha": "8105021798dc"
     },
     "memorabilia-2": {
      "checked": 9012,
-     "cmd": "python3 tools/print_compare.py compare memorabilia-2 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-2/print",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/print_compare.py compare memorabilia-2 /tmp/gt/scan /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-2/print",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 9012,
-     "key": "38f66f377579",
+     "key": "b5d35b9e3398",
      "log_sha": "6c2c3c0b02bb"
     },
     "memorabilia-3": {
      "checked": 9463,
-     "cmd": "python3 tools/print_compare.py compare memorabilia-3 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-3/print",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/print_compare.py compare memorabilia-3 /tmp/gt/scan /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-3/print",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 9463,
-     "key": "df4856d9976b",
+     "key": "75649d6a084b",
      "log_sha": "da02aaf0b0c3"
     },
     "memorabilia-4": {
      "checked": 9379,
-     "cmd": "python3 tools/print_compare.py compare memorabilia-4 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-4/print",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/print_compare.py compare memorabilia-4 /tmp/gt/scan /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-4/print",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 9379,
-     "key": "c4d30717147e",
+     "key": "72c18b4d416c",
      "log_sha": "e0c521610850"
     }
    },
@@ -152,23 +152,23 @@
    "program_sha": "fdf4db5ee02a",
    "reports": {
     "memorabilia-1": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-1/print.tsv",
-     "sha": "8beac2b4701b"
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-1/print.tsv",
+     "sha": "4c1c28b32f19"
     },
     "memorabilia-2": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-2/print.tsv",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-2/print.tsv",
      "sha": "5182bc2cd48b"
     },
     "memorabilia-3": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-3/print.tsv",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-3/print.tsv",
      "sha": "b39e814baa44"
     },
     "memorabilia-4": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-4/print.tsv",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-4/print.tsv",
      "sha": "0da6ee2b4987"
     }
    },
-   "run_id": "f79faf1729dc",
+   "run_id": "55ec37b1bd48",
    "sources": {
     "print_scans:memorabilia-1": {
      "sha": "23a0144a2f79"
@@ -187,10 +187,10 @@
   {
    "checked": 35824,
    "cmd": [
-    "python3 tools/print_compare.py punct memorabilia-1 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-1/punct",
-    "python3 tools/print_compare.py punct memorabilia-2 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-2/punct",
-    "python3 tools/print_compare.py punct memorabilia-3 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-3/punct",
-    "python3 tools/print_compare.py punct memorabilia-4 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-4/punct"
+    "python3 tools/print_compare.py punct memorabilia-1 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-1/punct",
+    "python3 tools/print_compare.py punct memorabilia-2 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-2/punct",
+    "python3 tools/print_compare.py punct memorabilia-3 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-3/punct",
+    "python3 tools/print_compare.py punct memorabilia-4 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-4/punct"
    ],
    "error": "",
    "exit": 0,
@@ -200,38 +200,38 @@
    "parts": {
     "memorabilia-1": {
      "checked": 7970,
-     "cmd": "python3 tools/print_compare.py punct memorabilia-1 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-1/punct",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/print_compare.py punct memorabilia-1 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-1/punct",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 7970,
-     "key": "3e492ef254c9",
-     "log_sha": "2bfbafad024c"
+     "key": "fd6c7c36c556",
+     "log_sha": "4eb32975fd43"
     },
     "memorabilia-2": {
      "checked": 9012,
-     "cmd": "python3 tools/print_compare.py punct memorabilia-2 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-2/punct",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/print_compare.py punct memorabilia-2 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-2/punct",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 9012,
-     "key": "bf5c4e63e18c",
+     "key": "f76854accdb3",
      "log_sha": "07eacced4afa"
     },
     "memorabilia-3": {
      "checked": 9463,
-     "cmd": "python3 tools/print_compare.py punct memorabilia-3 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-3/punct",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/print_compare.py punct memorabilia-3 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-3/punct",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 9463,
-     "key": "45139ac2c498",
+     "key": "94dc580d388a",
      "log_sha": "bf25d003281b"
     },
     "memorabilia-4": {
      "checked": 9379,
-     "cmd": "python3 tools/print_compare.py punct memorabilia-4 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-4/punct",
-     "date": "2026-12-22",
+     "cmd": "python3 tools/print_compare.py punct memorabilia-4 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-4/punct",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 9379,
-     "key": "cbf89392dde0",
+     "key": "967ddd20f60d",
      "log_sha": "dd350f293357"
     }
    },
@@ -239,23 +239,23 @@
    "program_sha": "fdf4db5ee02a",
    "reports": {
     "memorabilia-1": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-1/punct.tsv",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-1/punct.tsv",
      "sha": "85ec96aa4ace"
     },
     "memorabilia-2": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-2/punct.tsv",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-2/punct.tsv",
      "sha": "cb13661cda98"
     },
     "memorabilia-3": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-3/punct.tsv",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-3/punct.tsv",
      "sha": "143ec55a6102"
     },
     "memorabilia-4": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A02/memorabilia-4/punct.tsv",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A02/memorabilia-4/punct.tsv",
      "sha": "37f1c1cdf636"
     }
    },
-   "run_id": "f79faf1729dc",
+   "run_id": "55ec37b1bd48",
    "sources": {
     "perseus_grc:memorabilia-1": {
      "sha": "5d5a5e35f223"
@@ -284,7 +284,7 @@
    }
   }
  ],
- "run_id": "f79faf1729dc",
+ "run_id": "55ec37b1bd48",
  "snapshot": {
   "greek": {
    "1:1.1": "28737358b04d",
@@ -347,7 +347,7 @@
    "1:2.43": "5ac03bd47e1c",
    "1:2.44": "40e2fb82ca0e",
    "1:2.45": "57120685e486",
-   "1:2.46": "18dab1d86d4b",
+   "1:2.46": "b8a0471f3f60",
    "1:2.47": "2fe2e7094356",
    "1:2.48": "e8a64c07a998",
    "1:2.49": "86a636f366c7",

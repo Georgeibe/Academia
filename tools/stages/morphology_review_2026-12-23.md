@@ -15,7 +15,7 @@ By AI agents, never by a person. Record: `evidence/anabasis/cards.read.tsv`, dec
 What the numbers do not say: members and marks outside the optatives were not read a second time after the sample; a rate of about 0.2 % wrong members must be expected.
 
 ## In all other texts
-Comparatives, ordinals and ταχύ in the neuter: 1,284 cards by two agents (1,261 equal, the rest by the main AI); neuters plural of the superlative by the main AI: 193 places. 792 are adverbs and were adjectives; 24 had another wrong case or gender.
+Comparatives, ordinals and ταχύ in the neuter: 1,284 cards by two agents (1,261 equal, the rest by the main AI); neuters plural of the superlative by the main AI: 193 places. 798 are adverbs and were adjectives (six ἥκιστά among them, found by the main AI); 24 had another wrong case or gender.
 
 ## Is a skill of its own needed for morphology?
 Comparative trial on two sheets of book I with 50 planted errors (key: `trial_cards/key1.json`), four agents:
@@ -26,3 +26,6 @@ Comparative trial on two sheets of book I with 50 planted errors (key: `trial_ca
 | the same with a page of guidance (classes of errors, order of checking) | 49 and 49 |
 
 The one place always missed (1.1.10 δεῖται) was a question of convention. The difference is within what two readers of the same kind differ by, so **no skill was made**; what was missing was a list of conventions, and that stands in the brief. The keys stay as control sheets: try again when a new kind of error is missed.
+
+## Open: the other works
+The changes above touch almost every text, so their stages A06, A08, A12 ask for a decision on each changed passage and on each difference of the analysers in it. The programs have run, the lists are in `evidence/WORK/`; **the decisions are not recorded**. Every changed word has its reason in `token_changes.tsv`; the unchanged words beside them (about 560) were looked through only in part, so nothing is entered as "read". Until this is done the gate refuses a publication.

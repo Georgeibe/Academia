@@ -1,13 +1,13 @@
 {
- "commit": "f0238aec",
+ "commit": "746aed68",
  "data": {
-  "memorabilia-1.json": "9e9deb5a282b",
-  "memorabilia-2.json": "93ef454fc369",
-  "memorabilia-3.json": "618d948e9106",
-  "memorabilia-4.json": "803ca0970d6e"
+  "memorabilia-1.json": "d85118ea8354",
+  "memorabilia-2.json": "ecf4e2bff49d",
+  "memorabilia-3.json": "72320f784cf6",
+  "memorabilia-4.json": "ce6b4f10bb4d"
  },
- "date": "2026-12-22",
- "items_sha": "b540e5c63f73",
+ "date": "2026-12-23",
+ "items_sha": "ec9e68b66c68",
  "mode": "delta",
  "producers": [
   {
@@ -21,30 +21,30 @@
    "error": "",
    "exit": 0,
    "expected": 36146,
-   "found": 118,
+   "found": 119,
    "name": "align",
    "parts": {},
    "program": "tools/stages.py:align_glaux",
    "program_sha": "8870b89dcecd",
    "reports": {
     "memorabilia-1": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/memorabilia/A01/memorabilia-1/align.tsv",
-     "sha": "8bc99d092663"
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A01/memorabilia-1/align.tsv",
+     "sha": "876f33c990fc"
     },
     "memorabilia-2": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/memorabilia/A01/memorabilia-2/align.tsv",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A01/memorabilia-2/align.tsv",
      "sha": "902441005383"
     },
     "memorabilia-3": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/memorabilia/A01/memorabilia-3/align.tsv",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A01/memorabilia-3/align.tsv",
      "sha": "71ba4bfb08f4"
     },
     "memorabilia-4": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/memorabilia/A01/memorabilia-4/align.tsv",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A01/memorabilia-4/align.tsv",
      "sha": "91743d0cbda3"
     }
    },
-   "run_id": "99f4bfa59537",
+   "run_id": "556f79f2023b",
    "sources": {
     "glaux_dir:memorabilia-1": {
      "sha": "f8e97fcde006"
@@ -61,7 +61,7 @@
    }
   }
  ],
- "run_id": "99f4bfa59537",
+ "run_id": "556f79f2023b",
  "snapshot": {
   "greek": {
    "1:1.1": "28737358b04d",
@@ -124,7 +124,7 @@
    "1:2.43": "5ac03bd47e1c",
    "1:2.44": "40e2fb82ca0e",
    "1:2.45": "57120685e486",
-   "1:2.46": "18dab1d86d4b",
+   "1:2.46": "b8a0471f3f60",
    "1:2.47": "2fe2e7094356",
    "1:2.48": "e8a64c07a998",
    "1:2.49": "86a636f366c7",

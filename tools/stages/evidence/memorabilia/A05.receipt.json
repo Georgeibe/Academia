@@ -1,13 +1,13 @@
 {
- "commit": "41d9c8e3",
+ "commit": "746aed68",
  "data": {
-  "memorabilia-1.json": "9e9deb5a282b",
-  "memorabilia-2.json": "93ef454fc369",
-  "memorabilia-3.json": "618d948e9106",
-  "memorabilia-4.json": "803ca0970d6e"
+  "memorabilia-1.json": "d85118ea8354",
+  "memorabilia-2.json": "ecf4e2bff49d",
+  "memorabilia-3.json": "72320f784cf6",
+  "memorabilia-4.json": "ce6b4f10bb4d"
  },
- "date": "2026-12-22",
- "items_sha": "b105c63fd494",
+ "date": "2026-12-23",
+ "items_sha": "d3b97c71e584",
  "mode": "delta",
  "producers": [
   {
@@ -21,71 +21,71 @@
    "error": "",
    "exit": 0,
    "expected": 1824,
-   "found": 216,
+   "found": 221,
    "name": "cuts",
    "parts": {
     "memorabilia-1": {
      "checked": 432,
      "cmd": "python3 tools/tr_align.py --greek memorabilia-1",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 432,
-     "key": "d5a63eb0fb00",
-     "log_sha": "d0385584c9a4"
+     "key": "54b6945edae0",
+     "log_sha": "60332a5dc3f4"
     },
     "memorabilia-2": {
      "checked": 456,
      "cmd": "python3 tools/tr_align.py --greek memorabilia-2",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 456,
-     "key": "d5a63eb0fb00",
-     "log_sha": "d4be87879ad3"
+     "key": "54b6945edae0",
+     "log_sha": "901bb41e888f"
     },
     "memorabilia-3": {
      "checked": 528,
      "cmd": "python3 tools/tr_align.py --greek memorabilia-3",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 528,
-     "key": "d5a63eb0fb00",
-     "log_sha": "833dd61e4bc7"
+     "key": "54b6945edae0",
+     "log_sha": "c1de8d1c32e4"
     },
     "memorabilia-4": {
      "checked": 408,
      "cmd": "python3 tools/tr_align.py --greek memorabilia-4",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 408,
-     "key": "d5a63eb0fb00",
-     "log_sha": "d29ddd1926bb"
+     "key": "54b6945edae0",
+     "log_sha": "827740e5becb"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "memorabilia-1": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A05/memorabilia-1/cuts.log",
-     "sha": "d0385584c9a4"
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A05/memorabilia-1/cuts.log",
+     "sha": "60332a5dc3f4"
     },
     "memorabilia-2": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A05/memorabilia-2/cuts.log",
-     "sha": "d4be87879ad3"
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A05/memorabilia-2/cuts.log",
+     "sha": "901bb41e888f"
     },
     "memorabilia-3": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A05/memorabilia-3/cuts.log",
-     "sha": "833dd61e4bc7"
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A05/memorabilia-3/cuts.log",
+     "sha": "c1de8d1c32e4"
     },
     "memorabilia-4": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/memorabilia/A05/memorabilia-4/cuts.log",
-     "sha": "d29ddd1926bb"
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/memorabilia/A05/memorabilia-4/cuts.log",
+     "sha": "827740e5becb"
     }
    },
-   "run_id": "6871c73e1727",
+   "run_id": "092ea474d2ff",
    "sources": {}
   }
  ],
- "run_id": "6871c73e1727",
+ "run_id": "092ea474d2ff",
  "snapshot": {
   "greek": {
    "1:1.1": "28737358b04d",
@@ -148,7 +148,7 @@
    "1:2.43": "5ac03bd47e1c",
    "1:2.44": "40e2fb82ca0e",
    "1:2.45": "57120685e486",
-   "1:2.46": "18dab1d86d4b",
+   "1:2.46": "b8a0471f3f60",
    "1:2.47": "2fe2e7094356",
    "1:2.48": "e8a64c07a998",
    "1:2.49": "86a636f366c7",

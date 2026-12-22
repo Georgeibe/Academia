@@ -736,17 +736,17 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "f0238aec",
+   "commit": "746aed68",
    "data": {
-    "xapology.json": "08df98f39dd3"
+    "xapology.json": "c0e8b8ac38e3"
    },
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "evidence": "tools/stages/evidence/xapology/A07.log",
    "exits": {
     "python3 tools/test_corpus.py": 0,
     "python3 tools/test_decisions.py": 0
    },
-   "log_sha": "770a008877e9",
+   "log_sha": "2356951554f6",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "30d6efb943b0"
    },
@@ -754,7 +754,7 @@
     "cards": {
      "1.1": "bce4315ff2a5",
      "1.10": "097a2b5587b2",
-     "1.11": "020b1f22fc6b",
+     "1.11": "2f368ec22c95",
      "1.12": "eff085ad89fa",
      "1.13": "3e8f82c6085f",
      "1.14": "eb1d44701c12",
@@ -767,10 +767,10 @@
      "1.20": "5d42a0c0dc1b",
      "1.21": "ad1985d04357",
      "1.22": "3b52602614a6",
-     "1.23": "9e03fbe8b731",
-     "1.24": "1e873fec5eed",
+     "1.23": "4a946f71a398",
+     "1.24": "a37c9b847db8",
      "1.25": "2a8e2029ee42",
-     "1.26": "70652d7e5f81",
+     "1.26": "f5aa07a5b6d9",
      "1.27": "7816700105f8",
      "1.28": "f444f157bcbf",
      "1.29": "aa2fdd06ec5f",
@@ -783,7 +783,7 @@
      "1.4": "c681c66541f0",
      "1.5": "31e62a8e128a",
      "1.6": "4e5b694585d5",
-     "1.7": "590ab3f42a99",
+     "1.7": "6e8125227041",
      "1.8": "dc175b8f4e67",
      "1.9": "617d2fd9ad73"
     }
@@ -803,17 +803,17 @@
     "provenance": 2029,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "e603ea49",
+   "commit": "746aed68",
    "data": {
-    "xapology.json": "08df98f39dd3"
+    "xapology.json": "c0e8b8ac38e3"
    },
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "evidence": "tools/stages/evidence/xapology/A09.log",
    "exits": {
     "provenance": 0,
     "python3 tools/test_provenance.py": 0
    },
-   "log_sha": "21146bac7c6c",
+   "log_sha": "c7ab68de4dde",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -821,7 +821,7 @@
     "cards": {
      "1.1": "bce4315ff2a5",
      "1.10": "097a2b5587b2",
-     "1.11": "020b1f22fc6b",
+     "1.11": "2f368ec22c95",
      "1.12": "eff085ad89fa",
      "1.13": "3e8f82c6085f",
      "1.14": "eb1d44701c12",
@@ -834,10 +834,10 @@
      "1.20": "5d42a0c0dc1b",
      "1.21": "ad1985d04357",
      "1.22": "3b52602614a6",
-     "1.23": "9e03fbe8b731",
-     "1.24": "1e873fec5eed",
+     "1.23": "4a946f71a398",
+     "1.24": "a37c9b847db8",
      "1.25": "2a8e2029ee42",
-     "1.26": "70652d7e5f81",
+     "1.26": "f5aa07a5b6d9",
      "1.27": "7816700105f8",
      "1.28": "f444f157bcbf",
      "1.29": "aa2fdd06ec5f",
@@ -850,14 +850,14 @@
      "1.4": "c681c66541f0",
      "1.5": "31e62a8e128a",
      "1.6": "4e5b694585d5",
-     "1.7": "590ab3f42a99",
+     "1.7": "6e8125227041",
      "1.8": "dc175b8f4e67",
      "1.9": "617d2fd9ad73"
     },
     "prov": {
      "1.1": "9090be7e73aa",
      "1.10": "e76731370dbd",
-     "1.11": "450e802dd754",
+     "1.11": "eb81d3a59efb",
      "1.12": "536af67e6bd7",
      "1.13": "1290df3de690",
      "1.14": "0bc36013b21f",
@@ -870,10 +870,10 @@
      "1.20": "b2bc100ed160",
      "1.21": "2b47b8ddef20",
      "1.22": "e99ebdc74da1",
-     "1.23": "cfeef71af38d",
-     "1.24": "ad3902014a3a",
+     "1.23": "fce969d38d96",
+     "1.24": "73affdca981f",
      "1.25": "8e148f47d877",
-     "1.26": "39855823c7f2",
+     "1.26": "4750e4c18433",
      "1.27": "32bb07ba9e6b",
      "1.28": "dcc3cbe14839",
      "1.29": "9d30bc8b410a",
@@ -886,7 +886,7 @@
      "1.4": "bdd849ed0620",
      "1.5": "87b5a16f84d3",
      "1.6": "0f10e3ee5a01",
-     "1.7": "dce25b73ca4a",
+     "1.7": "a7d390ec3fb1",
      "1.8": "f5e403eb3c17",
      "1.9": "717d7163b53e"
     }
@@ -911,20 +911,20 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 2438
+    "syntax": 2437
    },
-   "commit": "f0238aec",
+   "commit": "746aed68",
    "data": {
-    "xapology.json": "08df98f39dd3"
+    "xapology.json": "c0e8b8ac38e3"
    },
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "evidence": "tools/stages/evidence/xapology/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
-   "log_sha": "7ec7e55f3bcc",
+   "log_sha": "c1ab3d13c903",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -978,14 +978,14 @@
      "απολογήσῃ": "8bd2f61ffb09",
      "απολογίας": "1b3dd196cdf2",
      "αποφευκτικά": "5929f609f185",
-     "απόλλων": "9f93aaf7be75",
      "αττικῆς": "ffabc3ace91f",
      "αυτή": "56e1202a127d",
      "αυτοῦ": "2fac932cbac4",
      "αυτόν": "c75a7f41a9f9",
+     "αυτός": "3680e001cfb0",
      "αυτῶν": "6c8b889d8a1b",
      "αυτῷ": "5687e8070f3c",
-     "βέλτιον": "b88ed1033aaa",
+     "βέλτιον": "e4a2984e3432",
      "βραχέα": "e2145e0a561b",
      "δέ": "52bfab4af42a",
      "δή": "8d52a2a21c7a",
@@ -1024,7 +1024,7 @@
      "εμοῖς": "46e8c074508f",
      "εμοῦ": "3f521dd413d2",
      "ενός": "94a4efeabb53",
-     "επίστασθε": "efe9dd761e6d",
+     "επίστασθε": "007aef475a04",
      "επιμεληθέντων": "d7040f3003bc",
      "επιρρεόντων": "e8a479fd25ed",
      "επισκοπεῖτε": "1d5b0c82e211",
@@ -1068,8 +1068,7 @@
      "καλῶν": "32007aa83ae0",
      "καταλύσει": "593a6e9078b6",
      "καταλύω": "2578b1ffa339",
-     "κρατίστους": "08021ced3696",
-     "κρεῖττον": "efaf0ddecf9b",
+     "κρεῖττον": "a59fa7e92c38",
      "λέγουσι": "a2acc71352a9",
      "λακεδαιμονίοις": "4820dc336f3f",
      "λεγομένοις": "8c5001c139ca",
@@ -1199,8 +1198,9 @@
      "ως": "387ca9179739",
      "ό": "0ffbae4858e5",
      "όντι": "974c97f8e79f",
-     "όπερ": "502cb54027ca",
+     "όπερ": "2e8c8f38e676",
      "όπως": "8295efa82690",
+     "ός": "850daeb8cb7a",
      "όσα": "af932d6ee605",
      "όσων": "f93d21718ade",
      "ότι": "3b795c45b586",
@@ -1209,7 +1209,6 @@
      "ώστε": "121dcbb42a26",
      "ῆ": "e9d912fc7b03",
      "ῆν": "f53b97acccd5",
-     "ῆττον": "62016378dc21",
      "ῇ": "e51c4c945237",
      "ῶ": "6a7ef36d52ae",
      "ῶν": "cc6b6a6153c1",

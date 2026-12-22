@@ -1,9 +1,9 @@
 {
- "commit": "8885855",
+ "commit": "746aed68",
  "data": {
-  "crito.json": "6e828875beb0"
+  "crito.json": "a0ab9198e360"
  },
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "items_sha": "161a8eb1e980",
  "mode": "full",
  "producers": [
@@ -17,19 +17,30 @@
    "expected": 59,
    "found": 2,
    "name": "grammar",
+   "parts": {
+    "crito": {
+     "checked": 59,
+     "cmd": "python3 tools/detect_grammar.py crito",
+     "date": "2026-12-23",
+     "exit": 0,
+     "expected": 59,
+     "key": null,
+     "log_sha": "dcd813cac264"
+    }
+   },
    "program": "tools/detect_grammar.py",
    "program_sha": "2bb98408d47a",
    "reports": {
     "crito": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/crito/A12/crito/grammar.log",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/crito/A12/crito/grammar.log",
      "sha": "dcd813cac264"
     }
    },
-   "run_id": "f29002cd2f5f",
+   "run_id": "14f764c470c9",
    "sources": {}
   }
  ],
- "run_id": "f29002cd2f5f",
+ "run_id": "14f764c470c9",
  "snapshot": {
   "cards": {
    "43.1": "8f72e64150ae",
@@ -60,7 +71,7 @@
    "48.2": "6111a44db8de",
    "48.3": "0c8fd818387e",
    "48.4": "c53907e277c5",
-   "48.5": "4ad9bda34cc7",
+   "48.5": "12e87665b38e",
    "49.1": "6e6977b74588",
    "49.2": "d802c61bb6ed",
    "49.3": "4701dffc3c87",
@@ -78,7 +89,7 @@
    "51.5": "9bba4c54f19e",
    "52.1": "9d3fbd35a043",
    "52.2": "d42d32932a2d",
-   "52.3": "a2fcde03f559",
+   "52.3": "a9e49cc947c3",
    "52.4": "8d0dce48f87a",
    "52.5": "46ee5237daf5",
    "53.1": "444e8fbaeffb",

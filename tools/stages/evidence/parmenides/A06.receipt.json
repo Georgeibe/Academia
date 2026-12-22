@@ -1,31 +1,42 @@
 {
- "commit": "d5e562d",
+ "commit": "746aed68",
  "data": {
-  "parmenides.json": "1b2451ce1293"
+  "parmenides.json": "40ac22fcf11e"
  },
- "date": "2026-12-22",
- "items_sha": "0a91b8c464f1",
+ "date": "2026-12-23",
+ "items_sha": "d14c53611830",
  "mode": "full",
  "producers": [
   {
    "checked": 15698,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/parmenides.json /tmp/anagnosis_stages/4babddc8e098/parmenides/A06/parmenides/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/parmenides.json /tmp/anagnosis_stages/cd2b18b2c64d/parmenides/A06/parmenides/morph.tsv"
    ],
    "error": "",
    "exit": 0,
    "expected": 15698,
    "found": 1179,
    "name": "morpheus",
+   "parts": {
+    "parmenides": {
+     "checked": 15698,
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/parmenides.json /tmp/anagnosis_stages/cd2b18b2c64d/parmenides/A06/parmenides/morph.tsv",
+     "date": "2026-12-23",
+     "exit": 0,
+     "expected": 15698,
+     "key": "3b5a90c164c7",
+     "log_sha": "e0f983a7ac54"
+    }
+   },
    "program": "tools/morph_check.py",
    "program_sha": "513eea9446d2",
    "reports": {
     "parmenides": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/parmenides/A06/parmenides/morph.tsv",
-     "sha": "dc4acbabecf7"
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/parmenides/A06/parmenides/morph.tsv",
+     "sha": "f1a431aaba41"
     }
    },
-   "run_id": "63de0245c247",
+   "run_id": "51bc49e558db",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -35,22 +46,33 @@
   {
    "checked": 15698,
    "cmd": [
-    "LEMSIX_TEXTS=parmenides LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/4babddc8e098/parmenides/A06/parmenides/lem.tsv && LEMSIX_TEXTS=parmenides LEMSIX_COVERAGE=/tmp/anagnosis_stages/4babddc8e098/parmenides/A06/parmenides/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/4babddc8e098/parmenides/A06/parmenides/lem.tsv /tmp/anagnosis_stages/4babddc8e098/parmenides/A06/parmenides/lem_flagged.tsv"
+    "LEMSIX_TEXTS=parmenides LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/cd2b18b2c64d/parmenides/A06/parmenides/lem.tsv && LEMSIX_TEXTS=parmenides LEMSIX_COVERAGE=/tmp/anagnosis_stages/cd2b18b2c64d/parmenides/A06/parmenides/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/cd2b18b2c64d/parmenides/A06/parmenides/lem.tsv /tmp/anagnosis_stages/cd2b18b2c64d/parmenides/A06/parmenides/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
    "expected": 15698,
    "found": 512,
    "name": "lemming",
+   "parts": {
+    "parmenides": {
+     "checked": 15698,
+     "cmd": "LEMSIX_TEXTS=parmenides LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/cd2b18b2c64d/parmenides/A06/parmenides/lem.tsv && LEMSIX_TEXTS=parmenides LEMSIX_COVERAGE=/tmp/anagnosis_stages/cd2b18b2c64d/parmenides/A06/parmenides/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/cd2b18b2c64d/parmenides/A06/parmenides/lem.tsv /tmp/anagnosis_stages/cd2b18b2c64d/parmenides/A06/parmenides/lem_flagged.tsv",
+     "date": "2026-12-23",
+     "exit": 0,
+     "expected": 15698,
+     "key": "3a9da29006e1",
+     "log_sha": "7585a314dbc7"
+    }
+   },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "7cc6b6702fda",
    "reports": {
     "parmenides": {
-     "path": "/tmp/anagnosis_stages/4babddc8e098/parmenides/A06/parmenides/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/parmenides/A06/parmenides/lem_flagged.tsv",
      "sha": "849ce2586173"
     }
    },
-   "run_id": "63de0245c247",
+   "run_id": "51bc49e558db",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -61,7 +83,7 @@
    }
   }
  ],
- "run_id": "63de0245c247",
+ "run_id": "51bc49e558db",
  "snapshot": {
   "cards": {
    "126.1": "543eef71c3b4",
@@ -69,18 +91,18 @@
    "126.3": "9acdfd7f0cf7",
    "127.1": "a4370d640e16",
    "127.2": "4bd54ac9bb97",
-   "127.3": "4f060f7844f7",
+   "127.3": "4b5ce250b9cc",
    "127.4": "3e4df811f49e",
    "127.5": "82638d0433a2",
    "128.1": "f91951add88d",
    "128.2": "62f944b2b21f",
-   "128.3": "150728a903fe",
+   "128.3": "f8d3f2607658",
    "128.4": "ed0bb8a193cb",
    "128.5": "9b866b3546f2",
    "129.1": "2403b7608813",
    "129.2": "aa3f434f01ef",
    "129.3": "e370678eaf1a",
-   "129.4": "b94fbeb3a9ee",
+   "129.4": "e1eccd3f0f15",
    "129.5": "c2ec0a124a49",
    "130.1": "0c6c5b5abea1",
    "130.2": "5dec98a02448",
@@ -99,7 +121,7 @@
    "132.5": "13837034a2f0",
    "133.1": "450e8443dfef",
    "133.2": "aacfe39747ee",
-   "133.3": "8525e154f4b7",
+   "133.3": "8ce834f98193",
    "133.4": "e1049362d764",
    "133.5": "4580c34e7819",
    "134.1": "30b3a8fc185f",
@@ -118,7 +140,7 @@
    "136.4": "d2bbcccbbb76",
    "136.5": "7d81d5a131c4",
    "137.1": "6559c7da74fd",
-   "137.2": "c75850e00a54",
+   "137.2": "1fcdac4eb39e",
    "137.3": "a541fae39dce",
    "137.4": "3de33bfd77bf",
    "137.5": "252f07f471f3",
@@ -199,13 +221,13 @@
    "152.5": "2fe5acd95707",
    "153.1": "2765d622ee52",
    "153.2": "480fcaa47f9c",
-   "153.3": "5d3369cd61b5",
+   "153.3": "121c8f551aec",
    "153.4": "ea634f73745f",
    "153.5": "cb5e27aaa96c",
    "154.1": "12eabdd02e3c",
    "154.2": "7c75daee6b86",
    "154.3": "3ae66faafaf5",
-   "154.4": "5349e4264f90",
+   "154.4": "5e9f5c94012d",
    "154.5": "95214900fb4e",
    "155.1": "442659b26f47",
    "155.2": "b87dd6dbd059",
@@ -234,8 +256,8 @@
    "159.5": "f697d749c080",
    "160.1": "f6535e95bbac",
    "160.2": "8cf7b662fe6c",
-   "160.3": "13c191f993c9",
-   "160.4": "9aaceb728d27",
+   "160.3": "5dca556c2a62",
+   "160.4": "f04aa709f470",
    "160.5": "485451097078",
    "161.1": "b4a4a7165d7c",
    "161.2": "e627bd55ff5f",

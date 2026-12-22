@@ -2106,7 +2106,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "f10c8676",
+   "commit": "746aed68",
    "data": {
     "euthyphro.json": "4477eb5de22d"
    },
@@ -2114,11 +2114,11 @@
    "evidence": "tools/stages/evidence/euthyphro/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
-   "log_sha": "f5fb827c2422",
+   "log_sha": "9e113bbff88b",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -2888,9 +2888,9 @@
      "ῥῖγος": "4cfbcc0ef99f"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3488 verbs, 12064 participle paradigms; stored nominatives differing from the generated: 10\ncorpus attestation from /tmp/vb/att.json\nsite participles: 'edition': 1, 'by-form': 1} coverage 99.84% chunks changed 0\nFAIL "
+   "why": ""
   }
  },
  "work": "euthyphro"

@@ -1,31 +1,42 @@
 {
- "commit": "fad5ab3",
+ "commit": "746aed68",
  "data": {
-  "meno.json": "1c1962344eca"
+  "meno.json": "0c1d03c80c92"
  },
- "date": "2026-12-22",
- "items_sha": "1a2ad90bfbc8",
+ "date": "2026-12-23",
+ "items_sha": "176f07647b63",
  "mode": "delta",
  "producers": [
   {
    "checked": 9806,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/meno.json /tmp/anagnosis_stages/f21e94f41fc6/meno/A06/meno/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/meno.json /tmp/anagnosis_stages/cd2b18b2c64d/meno/A06/meno/morph.tsv"
    ],
    "error": "",
    "exit": 0,
    "expected": 9806,
    "found": 431,
    "name": "morpheus",
+   "parts": {
+    "meno": {
+     "checked": 9806,
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/meno.json /tmp/anagnosis_stages/cd2b18b2c64d/meno/A06/meno/morph.tsv",
+     "date": "2026-12-23",
+     "exit": 0,
+     "expected": 9806,
+     "key": "87c733e237eb",
+     "log_sha": "117e667a68bc"
+    }
+   },
    "program": "tools/morph_check.py",
    "program_sha": "513eea9446d2",
    "reports": {
     "meno": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/meno/A06/meno/morph.tsv",
-     "sha": "edf6bf6c3d6d"
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/meno/A06/meno/morph.tsv",
+     "sha": "087a2bf7e29d"
     }
    },
-   "run_id": "8fbf8bc198ac",
+   "run_id": "94c78137b9dc",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -35,22 +46,33 @@
   {
    "checked": 9806,
    "cmd": [
-    "LEMSIX_TEXTS=meno LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/f21e94f41fc6/meno/A06/meno/lem.tsv && LEMSIX_TEXTS=meno LEMSIX_COVERAGE=/tmp/anagnosis_stages/f21e94f41fc6/meno/A06/meno/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/f21e94f41fc6/meno/A06/meno/lem.tsv /tmp/anagnosis_stages/f21e94f41fc6/meno/A06/meno/lem_flagged.tsv"
+    "LEMSIX_TEXTS=meno LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/cd2b18b2c64d/meno/A06/meno/lem.tsv && LEMSIX_TEXTS=meno LEMSIX_COVERAGE=/tmp/anagnosis_stages/cd2b18b2c64d/meno/A06/meno/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/cd2b18b2c64d/meno/A06/meno/lem.tsv /tmp/anagnosis_stages/cd2b18b2c64d/meno/A06/meno/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
    "expected": 9806,
    "found": 142,
    "name": "lemming",
+   "parts": {
+    "meno": {
+     "checked": 9806,
+     "cmd": "LEMSIX_TEXTS=meno LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/cd2b18b2c64d/meno/A06/meno/lem.tsv && LEMSIX_TEXTS=meno LEMSIX_COVERAGE=/tmp/anagnosis_stages/cd2b18b2c64d/meno/A06/meno/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/cd2b18b2c64d/meno/A06/meno/lem.tsv /tmp/anagnosis_stages/cd2b18b2c64d/meno/A06/meno/lem_flagged.tsv",
+     "date": "2026-12-23",
+     "exit": 0,
+     "expected": 9806,
+     "key": "4af79ec57886",
+     "log_sha": "86c3dbfa9b55"
+    }
+   },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "7cc6b6702fda",
    "reports": {
     "meno": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/meno/A06/meno/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/meno/A06/meno/lem_flagged.tsv",
      "sha": "077f0794ff39"
     }
    },
-   "run_id": "8fbf8bc198ac",
+   "run_id": "94c78137b9dc",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -61,11 +83,11 @@
    }
   }
  ],
- "run_id": "8fbf8bc198ac",
+ "run_id": "94c78137b9dc",
  "snapshot": {
   "cards": {
    "100.1": "7a2ea6011827",
-   "100.2": "de6812525603",
+   "100.2": "c22e75c55396",
    "100.3": "8af3b21a52b6",
    "70.1": "8f84b537e47e",
    "70.2": "f57b3ffa9ca7",
@@ -74,7 +96,7 @@
    "71.2": "9e7e7ebd703f",
    "71.3": "324a9a2e7e35",
    "71.4": "afafa2e5440f",
-   "71.5": "ac91650f08ab",
+   "71.5": "f85ed96ac3ea",
    "72.1": "01038f52cfef",
    "72.2": "1c3619288610",
    "72.3": "cb68892a101d",
@@ -88,7 +110,7 @@
    "74.1": "10ea6e5f5c50",
    "74.2": "84bfd6da1b37",
    "74.3": "b62d168b22ef",
-   "74.4": "6966641d9ac4",
+   "74.4": "5fb44a70db3b",
    "74.5": "09d62190eb31",
    "75.1": "13b3cf51f7ae",
    "75.2": "1f663caa0f14",
@@ -116,7 +138,7 @@
    "79.4": "229ddb5636cb",
    "79.5": "3485dedcc7d3",
    "80.1": "e2285363be6d",
-   "80.2": "af087eea41b6",
+   "80.2": "332cf801b1f5",
    "80.3": "06deba44c490",
    "80.4": "07ee306ed786",
    "80.5": "693b8ea285e6",
@@ -124,7 +146,7 @@
    "81.2": "39df708737b7",
    "81.3": "8259dce956ef",
    "81.4": "92b528f546b0",
-   "81.5": "1efe9dc10ddf",
+   "81.5": "0aa435b091cc",
    "82.1": "51c144f47c77",
    "82.2": "e7383c21fe5f",
    "82.3": "b8857b81c3fd",
@@ -136,23 +158,23 @@
    "83.4": "3fc439f5e14b",
    "83.5": "915d7e1a3391",
    "84.1": "924c090b9ae8",
-   "84.2": "7d08364657f5",
+   "84.2": "5de5a3258a0e",
    "84.3": "aa7560fe4362",
    "84.4": "f4ead2b661db",
    "84.5": "c67a489f2f69",
    "85.1": "f2c93d99cf42",
    "85.2": "edf8b9e2934f",
-   "85.3": "19ae94367247",
+   "85.3": "d7d7cad599c7",
    "85.4": "e5a192e42ff1",
    "85.5": "e121cf9573b3",
    "86.1": "b7d51c8ad8a4",
-   "86.2": "574fea8837b6",
-   "86.3": "a57f0bc79d30",
-   "86.4": "7e15c3085a4a",
+   "86.2": "8ebd5a64bc47",
+   "86.3": "54acd3f87048",
+   "86.4": "b98dfc1c1a38",
    "86.5": "41796f020582",
    "87.1": "46962a35c4c9",
-   "87.2": "e2d74d6202b9",
-   "87.3": "90e8bc460050",
+   "87.2": "61f14e2c1e69",
+   "87.3": "b0a4e42747ff",
    "87.4": "1d616f86341b",
    "87.5": "9fa53cb87ff9",
    "88.1": "7acc7eea96f1",
@@ -165,7 +187,7 @@
    "89.3": "16fbadd54253",
    "89.4": "70dc7137ece9",
    "89.5": "8bd6db05de56",
-   "90.1": "6f61a7f7eff1",
+   "90.1": "b908652ae4f1",
    "90.2": "6cce6e2d9285",
    "90.3": "e80c183ffabf",
    "90.4": "36d99be957e1",
@@ -174,23 +196,23 @@
    "91.2": "93ce08cc77aa",
    "91.3": "1951fbc3ff11",
    "91.4": "ad5a3a75482c",
-   "91.5": "458ea67b379d",
+   "91.5": "265062d136fe",
    "92.1": "10d84467b4d6",
    "92.2": "916dda199448",
    "92.3": "a653fbffd8b5",
    "92.4": "48b6f9f04ac4",
    "92.5": "5971000c8849",
-   "93.1": "41ec391a7b67",
+   "93.1": "570d41a46ec9",
    "93.2": "122b6e634413",
    "93.3": "bbed98630209",
    "93.4": "74dd273acebf",
    "93.5": "2add0f8ec87b",
-   "94.1": "fcf017625ae2",
+   "94.1": "31a0b625afa0",
    "94.2": "6a4dc25e2832",
-   "94.3": "3ed7b29d52ee",
+   "94.3": "b7341b130d8e",
    "94.4": "d92c46939ec6",
    "94.5": "6ae6c4fdf126",
-   "95.1": "97f825ba0fac",
+   "95.1": "7e1cef34ba5b",
    "95.2": "dca53b29a39e",
    "95.3": "ca2549450209",
    "95.4": "ef221b48e599",
@@ -202,12 +224,12 @@
    "96.5": "90a90ea673f1",
    "97.1": "a148f4198341",
    "97.2": "22348911ffc0",
-   "97.3": "91f1b406ecf4",
+   "97.3": "1ccb1c7818c7",
    "97.4": "c94c7f55c092",
    "97.5": "b3f014b4e362",
-   "98.1": "13ada7488cec",
-   "98.2": "f24918087bee",
-   "98.3": "fda0e52b0e59",
+   "98.1": "8021581d8e88",
+   "98.2": "6a59433d29f8",
+   "98.3": "440fb78e6a86",
    "98.4": "7318c8e87b1e",
    "98.5": "831a6f67d3d3",
    "99.1": "724f74be1f0e",
