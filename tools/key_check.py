@@ -35,6 +35,8 @@ def align(a, b):
             if i > i0 and j > j0:
                 for p, q, r in difflib.SequenceMatcher(None, [w for w, _ in f[i0:i]], [w for w, _ in g[j0:j]], autojunk=False).get_matching_blocks():
                     for z in range(r): m[x - 1 + i0 + p + z] = u - 1 + j0 + q + z
+            if i - i0 == j - j0:                          # as many words as before: a corrected spelling (ἧι → ᾗ) is the same word
+                for z in range(i - i0): m.setdefault(x - 1 + i0 + z, u - 1 + j0 + z)
             for z in range(n): m[x - 1 + i + z] = u - 1 + j + z
             i0, j0 = i + n, j + n
         lost += [i for i in range(x - 1, y) if i not in m]
