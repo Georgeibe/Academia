@@ -1,5 +1,5 @@
 {
- "commit": "e603ea49",
+ "commit": "41d9c8e3",
  "data": {
   "psymposium.json": "ec6ddfd9dde3"
  },
@@ -10,7 +10,7 @@
   {
    "checked": 1028,
    "cmd": [
-    "python3 tools/speaker_check.py psymposium /tmp/anagnosis_stages/d28e54fc6eb3/psymposium/A02/psymposium/burnet_speakers.json"
+    "python3 tools/speaker_check.py psymposium /tmp/anagnosis_stages/ac6a4532b802/psymposium/A02/psymposium/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -20,7 +20,7 @@
    "parts": {
     "psymposium": {
      "checked": 1028,
-     "cmd": "python3 tools/speaker_check.py psymposium /tmp/anagnosis_stages/d28e54fc6eb3/psymposium/A02/psymposium/burnet_speakers.json",
+     "cmd": "python3 tools/speaker_check.py psymposium /tmp/anagnosis_stages/ac6a4532b802/psymposium/A02/psymposium/burnet_speakers.json",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 1028,
@@ -32,11 +32,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "psymposium": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/psymposium/A05/psymposium/speakers.log",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/psymposium/A05/psymposium/speakers.log",
      "sha": "ab1200dfb1a3"
     }
    },
-   "run_id": "5f9205de8b13",
+   "run_id": "987fdd9f21f9",
    "sources": {
     "perseus_grc": {
      "sha": "02c018b6833b"
@@ -46,7 +46,7 @@
   {
    "checked": 1028,
    "cmd": [
-    "python3 tools/speaker_align.py psymposium /tmp/anagnosis_stages/d28e54fc6eb3/psymposium/A02/psymposium/burnet_speakers.json"
+    "python3 tools/speaker_align.py psymposium /tmp/anagnosis_stages/ac6a4532b802/psymposium/A02/psymposium/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -56,7 +56,7 @@
    "parts": {
     "psymposium": {
      "checked": 1028,
-     "cmd": "python3 tools/speaker_align.py psymposium /tmp/anagnosis_stages/d28e54fc6eb3/psymposium/A02/psymposium/burnet_speakers.json",
+     "cmd": "python3 tools/speaker_align.py psymposium /tmp/anagnosis_stages/ac6a4532b802/psymposium/A02/psymposium/burnet_speakers.json",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 1028,
@@ -68,11 +68,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "psymposium": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/psymposium/A05/psymposium/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/psymposium/A05/psymposium/speech_cuts.log",
      "sha": "c864ac2bbe1f"
     }
    },
-   "run_id": "5f9205de8b13",
+   "run_id": "987fdd9f21f9",
    "sources": {
     "perseus_grc": {
      "sha": "02c018b6833b"
@@ -96,24 +96,23 @@
      "date": "2026-12-22",
      "exit": 0,
      "expected": 1028,
-     "key": "6ddd403d3ecd",
-     "log_sha": "b5f4d36c947f",
-     "reused": "disk"
+     "key": "f302ab662843",
+     "log_sha": "1deaa1be6da0"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "psymposium": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/psymposium/A05/psymposium/cuts.log",
-     "sha": "b5f4d36c947f"
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/psymposium/A05/psymposium/cuts.log",
+     "sha": "1deaa1be6da0"
     }
    },
-   "run_id": "5f9205de8b13",
+   "run_id": "987fdd9f21f9",
    "sources": {}
   }
  ],
- "run_id": "5f9205de8b13",
+ "run_id": "987fdd9f21f9",
  "snapshot": {
   "sections": {
    "-": "74c7200d841e"

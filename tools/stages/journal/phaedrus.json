@@ -338,7 +338,7 @@
     "burnet": 16621,
     "mtp": 261
    },
-   "commit": "f57112dd",
+   "commit": "41d9c8e3",
    "counts": {
     "accepted": 0,
     "fixed": 13,
@@ -357,7 +357,7 @@
     {
      "checked": 261,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/mtp phaedrus"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/mtp phaedrus"
      ],
      "error": "",
      "exit": 0,
@@ -367,7 +367,7 @@
      "parts": {
       "phaedrus": {
        "checked": 261,
-       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/mtp phaedrus",
+       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/mtp phaedrus",
        "date": "2026-12-22",
        "exit": 0,
        "expected": 261,
@@ -379,11 +379,11 @@
      "program_sha": "c465c1c543ec",
      "reports": {
       "phaedrus": {
-       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/mtp/diffs.tsv",
        "sha": "7e82c48e3b7c"
       }
      },
-     "run_id": "b8bd5e7a24c2",
+     "run_id": "8b6e4beb0963",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -393,7 +393,7 @@
     {
      "checked": 16621,
      "cmd": [
-      "python3 tools/burnet_compare.py phaedrus /tmp/gt/canonical-greekLit/data/tlg0059/tlg012/tlg0059.tlg012.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/burnet"
+      "python3 tools/burnet_compare.py phaedrus /tmp/gt/canonical-greekLit/data/tlg0059/tlg012/tlg0059.tlg012.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/burnet"
      ],
      "error": "",
      "exit": 0,
@@ -403,7 +403,7 @@
      "parts": {
       "phaedrus": {
        "checked": 16621,
-       "cmd": "python3 tools/burnet_compare.py phaedrus /tmp/gt/canonical-greekLit/data/tlg0059/tlg012/tlg0059.tlg012.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/burnet",
+       "cmd": "python3 tools/burnet_compare.py phaedrus /tmp/gt/canonical-greekLit/data/tlg0059/tlg012/tlg0059.tlg012.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/burnet",
        "date": "2026-12-22",
        "exit": 0,
        "expected": 16621,
@@ -415,11 +415,11 @@
      "program_sha": "766f0df9873f",
      "reports": {
       "phaedrus": {
-       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/burnet.tsv",
        "sha": "92ff74741b70"
       }
      },
-     "run_id": "b8bd5e7a24c2",
+     "run_id": "8b6e4beb0963",
      "sources": {
       "perseus_grc": {
        "sha": "88adfe015464"
@@ -427,8 +427,8 @@
      }
     }
    ],
-   "receipt_sha": "0b24029eb0b5",
-   "reports_confirmed": "2026-12-22T18:51:33",
+   "receipt_sha": "de6fb9fa016a",
+   "reports_confirmed": "2026-12-22T21:51:09",
    "rules": {
     "tools/text_corrections.tsv": "7b56f41f83a0"
    },
@@ -1332,14 +1332,14 @@
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
     "tools/tr_moves.py": "2b033c36c57d",
-    "tools/tr_read.py": "03fb6f8eeb52"
+    "tools/tr_read.py": "32f5f797184e"
    },
    "checked": {
     "cuts": 1044,
     "speakers": 1044,
     "speech_cuts": 1044
    },
-   "commit": "e603ea49",
+   "commit": "41d9c8e3",
    "counts": {
     "accepted": 14,
     "fixed": 115,
@@ -1358,7 +1358,7 @@
     {
      "checked": 1044,
      "cmd": [
-      "python3 tools/speaker_check.py phaedrus /tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/burnet_speakers.json"
+      "python3 tools/speaker_check.py phaedrus /tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1368,7 +1368,7 @@
      "parts": {
       "phaedrus": {
        "checked": 1044,
-       "cmd": "python3 tools/speaker_check.py phaedrus /tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/burnet_speakers.json",
+       "cmd": "python3 tools/speaker_check.py phaedrus /tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/burnet_speakers.json",
        "date": "2026-12-22",
        "exit": 0,
        "expected": 1044,
@@ -1380,11 +1380,11 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "phaedrus": {
-       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A05/phaedrus/speakers.log",
+       "path": "/tmp/anagnosis_stages/ac6a4532b802/phaedrus/A05/phaedrus/speakers.log",
        "sha": "92e021570f5a"
       }
      },
-     "run_id": "7e699a61aa65",
+     "run_id": "f6415d6b1cbc",
      "sources": {
       "perseus_grc": {
        "sha": "88adfe015464"
@@ -1394,7 +1394,7 @@
     {
      "checked": 1044,
      "cmd": [
-      "python3 tools/speaker_align.py phaedrus /tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/burnet_speakers.json"
+      "python3 tools/speaker_align.py phaedrus /tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1404,7 +1404,7 @@
      "parts": {
       "phaedrus": {
        "checked": 1044,
-       "cmd": "python3 tools/speaker_align.py phaedrus /tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/burnet_speakers.json",
+       "cmd": "python3 tools/speaker_align.py phaedrus /tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/burnet_speakers.json",
        "date": "2026-12-22",
        "exit": 0,
        "expected": 1044,
@@ -1416,11 +1416,11 @@
      "program_sha": "e028ff36272a",
      "reports": {
       "phaedrus": {
-       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A05/phaedrus/speech_cuts.log",
+       "path": "/tmp/anagnosis_stages/ac6a4532b802/phaedrus/A05/phaedrus/speech_cuts.log",
        "sha": "dd9a51a4af52"
       }
      },
-     "run_id": "7e699a61aa65",
+     "run_id": "f6415d6b1cbc",
      "sources": {
       "perseus_grc": {
        "sha": "88adfe015464"
@@ -1444,25 +1444,24 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 1044,
-       "key": "6168b903b9fe",
-       "log_sha": "09e6b6a3a515",
-       "reused": "disk"
+       "key": "dbb216263916",
+       "log_sha": "09e6b6a3a515"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "phaedrus": {
-       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A05/phaedrus/cuts.log",
+       "path": "/tmp/anagnosis_stages/ac6a4532b802/phaedrus/A05/phaedrus/cuts.log",
        "sha": "09e6b6a3a515"
       }
      },
-     "run_id": "7e699a61aa65",
+     "run_id": "f6415d6b1cbc",
      "sources": {}
     }
    ],
-   "receipt_sha": "982734cd095b",
-   "reports_confirmed": "2026-12-22T20:01:00",
+   "receipt_sha": "d55c5ca1f029",
+   "reports_confirmed": "2026-12-22T21:47:41",
    "rules": {
     "tools/tr_section_moves.tsv": "184afae8ca9f",
     "tools/tr_typos.tsv": "e25cca3ff8c9"

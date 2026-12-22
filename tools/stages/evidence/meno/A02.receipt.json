@@ -1,5 +1,5 @@
 {
- "commit": "f57112dd",
+ "commit": "41d9c8e3",
  "data": {
   "meno.json": "0a444be76848"
  },
@@ -10,7 +10,7 @@
   {
    "checked": 151,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/mtp meno"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/meno/A02/meno/mtp meno"
    ],
    "error": "",
    "exit": 0,
@@ -20,7 +20,7 @@
    "parts": {
     "meno": {
      "checked": 151,
-     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/mtp meno",
+     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/meno/A02/meno/mtp meno",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 151,
@@ -32,11 +32,11 @@
    "program_sha": "c465c1c543ec",
    "reports": {
     "meno": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/mtp/diffs.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/meno/A02/meno/mtp/diffs.tsv",
      "sha": "c368c6496b70"
     }
    },
-   "run_id": "ea3f931151e6",
+   "run_id": "0cf3594cffc7",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -46,7 +46,7 @@
   {
    "checked": 9703,
    "cmd": [
-    "python3 tools/burnet_compare.py meno /tmp/gt/canonical-greekLit/data/tlg0059/tlg024/tlg0059.tlg024.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/burnet"
+    "python3 tools/burnet_compare.py meno /tmp/gt/canonical-greekLit/data/tlg0059/tlg024/tlg0059.tlg024.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/meno/A02/meno/burnet"
    ],
    "error": "",
    "exit": 0,
@@ -56,7 +56,7 @@
    "parts": {
     "meno": {
      "checked": 9703,
-     "cmd": "python3 tools/burnet_compare.py meno /tmp/gt/canonical-greekLit/data/tlg0059/tlg024/tlg0059.tlg024.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/burnet",
+     "cmd": "python3 tools/burnet_compare.py meno /tmp/gt/canonical-greekLit/data/tlg0059/tlg024/tlg0059.tlg024.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/meno/A02/meno/burnet",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 9703,
@@ -68,11 +68,11 @@
    "program_sha": "766f0df9873f",
    "reports": {
     "meno": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/meno/A02/meno/burnet.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/meno/A02/meno/burnet.tsv",
      "sha": "aa7962e3c623"
     }
    },
-   "run_id": "ea3f931151e6",
+   "run_id": "0cf3594cffc7",
    "sources": {
     "perseus_grc": {
      "sha": "709778fae0c3"
@@ -80,7 +80,7 @@
    }
   }
  ],
- "run_id": "ea3f931151e6",
+ "run_id": "0cf3594cffc7",
  "snapshot": {
   "greek": {
    "100.1": "8449bdbadcc4",

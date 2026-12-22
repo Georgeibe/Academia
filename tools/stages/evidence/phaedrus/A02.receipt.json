@@ -1,5 +1,5 @@
 {
- "commit": "f57112dd",
+ "commit": "41d9c8e3",
  "data": {
   "phaedrus.json": "996fc8b31fa0"
  },
@@ -10,7 +10,7 @@
   {
    "checked": 261,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/mtp phaedrus"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/mtp phaedrus"
    ],
    "error": "",
    "exit": 0,
@@ -20,7 +20,7 @@
    "parts": {
     "phaedrus": {
      "checked": 261,
-     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/mtp phaedrus",
+     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/mtp phaedrus",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 261,
@@ -32,11 +32,11 @@
    "program_sha": "c465c1c543ec",
    "reports": {
     "phaedrus": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/mtp/diffs.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/mtp/diffs.tsv",
      "sha": "7e82c48e3b7c"
     }
    },
-   "run_id": "b8bd5e7a24c2",
+   "run_id": "8b6e4beb0963",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -46,7 +46,7 @@
   {
    "checked": 16621,
    "cmd": [
-    "python3 tools/burnet_compare.py phaedrus /tmp/gt/canonical-greekLit/data/tlg0059/tlg012/tlg0059.tlg012.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/burnet"
+    "python3 tools/burnet_compare.py phaedrus /tmp/gt/canonical-greekLit/data/tlg0059/tlg012/tlg0059.tlg012.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/burnet"
    ],
    "error": "",
    "exit": 0,
@@ -56,7 +56,7 @@
    "parts": {
     "phaedrus": {
      "checked": 16621,
-     "cmd": "python3 tools/burnet_compare.py phaedrus /tmp/gt/canonical-greekLit/data/tlg0059/tlg012/tlg0059.tlg012.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/burnet",
+     "cmd": "python3 tools/burnet_compare.py phaedrus /tmp/gt/canonical-greekLit/data/tlg0059/tlg012/tlg0059.tlg012.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/burnet",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 16621,
@@ -68,11 +68,11 @@
    "program_sha": "766f0df9873f",
    "reports": {
     "phaedrus": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A02/phaedrus/burnet.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/phaedrus/A02/phaedrus/burnet.tsv",
      "sha": "92ff74741b70"
     }
    },
-   "run_id": "b8bd5e7a24c2",
+   "run_id": "8b6e4beb0963",
    "sources": {
     "perseus_grc": {
      "sha": "88adfe015464"
@@ -80,7 +80,7 @@
    }
   }
  ],
- "run_id": "b8bd5e7a24c2",
+ "run_id": "8b6e4beb0963",
  "snapshot": {
   "greek": {
    "227.1": "f03f5310f17e",

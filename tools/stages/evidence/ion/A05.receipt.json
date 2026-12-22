@@ -1,5 +1,5 @@
 {
- "commit": "e603ea49",
+ "commit": "41d9c8e3",
  "data": {
   "ion.json": "d86dc42ee363"
  },
@@ -10,7 +10,7 @@
   {
    "checked": 244,
    "cmd": [
-    "python3 tools/speaker_check.py ion /tmp/anagnosis_stages/d28e54fc6eb3/ion/A02/ion/burnet_speakers.json"
+    "python3 tools/speaker_check.py ion /tmp/anagnosis_stages/ac6a4532b802/ion/A02/ion/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -20,7 +20,7 @@
    "parts": {
     "ion": {
      "checked": 244,
-     "cmd": "python3 tools/speaker_check.py ion /tmp/anagnosis_stages/d28e54fc6eb3/ion/A02/ion/burnet_speakers.json",
+     "cmd": "python3 tools/speaker_check.py ion /tmp/anagnosis_stages/ac6a4532b802/ion/A02/ion/burnet_speakers.json",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 244,
@@ -32,11 +32,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "ion": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/ion/A05/ion/speakers.log",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/ion/A05/ion/speakers.log",
      "sha": "8290136d2162"
     }
    },
-   "run_id": "e36411c4723e",
+   "run_id": "e73eb51d20a9",
    "sources": {
     "perseus_grc": {
      "sha": "4af6f85d8384"
@@ -46,7 +46,7 @@
   {
    "checked": 244,
    "cmd": [
-    "python3 tools/speaker_align.py ion /tmp/anagnosis_stages/d28e54fc6eb3/ion/A02/ion/burnet_speakers.json"
+    "python3 tools/speaker_align.py ion /tmp/anagnosis_stages/ac6a4532b802/ion/A02/ion/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -56,7 +56,7 @@
    "parts": {
     "ion": {
      "checked": 244,
-     "cmd": "python3 tools/speaker_align.py ion /tmp/anagnosis_stages/d28e54fc6eb3/ion/A02/ion/burnet_speakers.json",
+     "cmd": "python3 tools/speaker_align.py ion /tmp/anagnosis_stages/ac6a4532b802/ion/A02/ion/burnet_speakers.json",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 244,
@@ -68,11 +68,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "ion": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/ion/A05/ion/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/ion/A05/ion/speech_cuts.log",
      "sha": "e6cc9914c8dd"
     }
    },
-   "run_id": "e36411c4723e",
+   "run_id": "e73eb51d20a9",
    "sources": {
     "perseus_grc": {
      "sha": "4af6f85d8384"
@@ -96,24 +96,23 @@
      "date": "2026-12-22",
      "exit": 0,
      "expected": 244,
-     "key": "507a23c64ab6",
-     "log_sha": "bf473c1fb71e",
-     "reused": "disk"
+     "key": "ed716b18edc8",
+     "log_sha": "bf473c1fb71e"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "ion": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/ion/A05/ion/cuts.log",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/ion/A05/ion/cuts.log",
      "sha": "bf473c1fb71e"
     }
    },
-   "run_id": "e36411c4723e",
+   "run_id": "e73eb51d20a9",
    "sources": {}
   }
  ],
- "run_id": "e36411c4723e",
+ "run_id": "e73eb51d20a9",
  "snapshot": {
   "sections": {
    "-": "063b5b7cd873"

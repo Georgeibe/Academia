@@ -1,5 +1,5 @@
 {
- "commit": "e603ea49",
+ "commit": "41d9c8e3",
  "data": {
   "gorgias.json": "6d416a0173f6"
  },
@@ -10,7 +10,7 @@
   {
    "checked": 1616,
    "cmd": [
-    "python3 tools/speaker_check.py gorgias /tmp/anagnosis_stages/d28e54fc6eb3/gorgias/A02/gorgias/burnet_speakers.json"
+    "python3 tools/speaker_check.py gorgias /tmp/anagnosis_stages/ac6a4532b802/gorgias/A02/gorgias/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -20,7 +20,7 @@
    "parts": {
     "gorgias": {
      "checked": 1616,
-     "cmd": "python3 tools/speaker_check.py gorgias /tmp/anagnosis_stages/d28e54fc6eb3/gorgias/A02/gorgias/burnet_speakers.json",
+     "cmd": "python3 tools/speaker_check.py gorgias /tmp/anagnosis_stages/ac6a4532b802/gorgias/A02/gorgias/burnet_speakers.json",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 1616,
@@ -32,11 +32,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "gorgias": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/gorgias/A05/gorgias/speakers.log",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/gorgias/A05/gorgias/speakers.log",
      "sha": "a53075480a9b"
     }
    },
-   "run_id": "7dc2617eb980",
+   "run_id": "3def1b27480f",
    "sources": {
     "perseus_grc": {
      "sha": "3077dca55b53"
@@ -46,7 +46,7 @@
   {
    "checked": 1616,
    "cmd": [
-    "python3 tools/speaker_align.py gorgias /tmp/anagnosis_stages/d28e54fc6eb3/gorgias/A02/gorgias/burnet_speakers.json"
+    "python3 tools/speaker_align.py gorgias /tmp/anagnosis_stages/ac6a4532b802/gorgias/A02/gorgias/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -56,7 +56,7 @@
    "parts": {
     "gorgias": {
      "checked": 1616,
-     "cmd": "python3 tools/speaker_align.py gorgias /tmp/anagnosis_stages/d28e54fc6eb3/gorgias/A02/gorgias/burnet_speakers.json",
+     "cmd": "python3 tools/speaker_align.py gorgias /tmp/anagnosis_stages/ac6a4532b802/gorgias/A02/gorgias/burnet_speakers.json",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 1616,
@@ -68,11 +68,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "gorgias": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/gorgias/A05/gorgias/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/gorgias/A05/gorgias/speech_cuts.log",
      "sha": "0901146dd8ad"
     }
    },
-   "run_id": "7dc2617eb980",
+   "run_id": "3def1b27480f",
    "sources": {
     "perseus_grc": {
      "sha": "3077dca55b53"
@@ -96,24 +96,23 @@
      "date": "2026-12-22",
      "exit": 0,
      "expected": 1616,
-     "key": "c2a2ce5b4830",
-     "log_sha": "608f84f40d31",
-     "reused": "disk"
+     "key": "b19e1a50b8cb",
+     "log_sha": "64ed2c875706"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "gorgias": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/gorgias/A05/gorgias/cuts.log",
-     "sha": "608f84f40d31"
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/gorgias/A05/gorgias/cuts.log",
+     "sha": "64ed2c875706"
     }
    },
-   "run_id": "7dc2617eb980",
+   "run_id": "3def1b27480f",
    "sources": {}
   }
  ],
- "run_id": "7dc2617eb980",
+ "run_id": "3def1b27480f",
  "snapshot": {
   "sections": {
    "-": "0714727543f7"

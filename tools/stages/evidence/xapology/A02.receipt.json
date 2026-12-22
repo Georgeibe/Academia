@@ -1,5 +1,5 @@
 {
- "commit": "f0238aec",
+ "commit": "41d9c8e3",
  "data": {
   "xapology.json": "08df98f39dd3"
  },
@@ -10,7 +10,7 @@
   {
    "checked": 2000,
    "cmd": [
-    "python3 tools/print_compare.py edition xapology /tmp/gt/canonical-greekLit/data/tlg0032/tlg005/tlg0032.tlg005.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/xapology/A02/xapology/edition"
+    "python3 tools/print_compare.py edition xapology /tmp/gt/canonical-greekLit/data/tlg0032/tlg005/tlg0032.tlg005.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/xapology/A02/xapology/edition"
    ],
    "error": "",
    "exit": 0,
@@ -20,23 +20,23 @@
    "parts": {
     "xapology": {
      "checked": 2000,
-     "cmd": "python3 tools/print_compare.py edition xapology /tmp/gt/canonical-greekLit/data/tlg0032/tlg005/tlg0032.tlg005.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/xapology/A02/xapology/edition",
+     "cmd": "python3 tools/print_compare.py edition xapology /tmp/gt/canonical-greekLit/data/tlg0032/tlg005/tlg0032.tlg005.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/xapology/A02/xapology/edition",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 2000,
      "key": "78b553bb23b0",
-     "log_sha": "6a6f3127e5ed"
+     "log_sha": "ee540f135147"
     }
    },
    "program": "tools/print_compare.py",
    "program_sha": "fdf4db5ee02a",
    "reports": {
     "xapology": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/xapology/A02/xapology/edition.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/xapology/A02/xapology/edition.tsv",
      "sha": "810d31c5637c"
     }
    },
-   "run_id": "069bb3dbdb78",
+   "run_id": "592c05415882",
    "sources": {
     "perseus_grc": {
      "sha": "f806649ec629"
@@ -46,7 +46,7 @@
   {
    "checked": 2000,
    "cmd": [
-    "python3 tools/print_compare.py compare xapology /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/xapology/A02/xapology/print"
+    "python3 tools/print_compare.py compare xapology /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/xapology/A02/xapology/print"
    ],
    "error": "",
    "exit": 0,
@@ -56,7 +56,7 @@
    "parts": {
     "xapology": {
      "checked": 2000,
-     "cmd": "python3 tools/print_compare.py compare xapology /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/xapology/A02/xapology/print",
+     "cmd": "python3 tools/print_compare.py compare xapology /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/xapology/A02/xapology/print",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 2000,
@@ -68,11 +68,11 @@
    "program_sha": "fdf4db5ee02a",
    "reports": {
     "xapology": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/xapology/A02/xapology/print.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/xapology/A02/xapology/print.tsv",
      "sha": "3987162b0fb5"
     }
    },
-   "run_id": "069bb3dbdb78",
+   "run_id": "592c05415882",
    "sources": {
     "print_scans": {
      "sha": "23a0144a2f79"
@@ -82,7 +82,7 @@
   {
    "checked": 2000,
    "cmd": [
-    "python3 tools/print_compare.py punct xapology /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg005/tlg0032.tlg005.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/xapology/A02/xapology/punct"
+    "python3 tools/print_compare.py punct xapology /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg005/tlg0032.tlg005.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/xapology/A02/xapology/punct"
    ],
    "error": "",
    "exit": 0,
@@ -92,7 +92,7 @@
    "parts": {
     "xapology": {
      "checked": 2000,
-     "cmd": "python3 tools/print_compare.py punct xapology /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg005/tlg0032.tlg005.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/xapology/A02/xapology/punct",
+     "cmd": "python3 tools/print_compare.py punct xapology /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg005/tlg0032.tlg005.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/xapology/A02/xapology/punct",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 2000,
@@ -104,11 +104,11 @@
    "program_sha": "fdf4db5ee02a",
    "reports": {
     "xapology": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/xapology/A02/xapology/punct.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/xapology/A02/xapology/punct.tsv",
      "sha": "0bdcaf6eb162"
     }
    },
-   "run_id": "069bb3dbdb78",
+   "run_id": "592c05415882",
    "sources": {
     "perseus_grc": {
      "sha": "f806649ec629"
@@ -119,7 +119,7 @@
    }
   }
  ],
- "run_id": "069bb3dbdb78",
+ "run_id": "592c05415882",
  "snapshot": {
   "greek": {
    "1.1": "21e8353b7a24",

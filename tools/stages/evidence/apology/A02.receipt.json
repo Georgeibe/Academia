@@ -1,5 +1,5 @@
 {
- "commit": "f57112dd",
+ "commit": "41d9c8e3",
  "data": {
   "apology.json": "f0b9d978000f"
  },
@@ -10,7 +10,7 @@
   {
    "checked": 125,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/apology/A02/apology/mtp apology"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/apology/A02/apology/mtp apology"
    ],
    "error": "",
    "exit": 0,
@@ -20,7 +20,7 @@
    "parts": {
     "apology": {
      "checked": 125,
-     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/apology/A02/apology/mtp apology",
+     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/apology/A02/apology/mtp apology",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 125,
@@ -32,11 +32,11 @@
    "program_sha": "c465c1c543ec",
    "reports": {
     "apology": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/apology/A02/apology/mtp/diffs.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/apology/A02/apology/mtp/diffs.tsv",
      "sha": "a0008b6aeb77"
     }
    },
-   "run_id": "6a90a3c524ce",
+   "run_id": "4bb7d05648aa",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -46,7 +46,7 @@
   {
    "checked": 8749,
    "cmd": [
-    "python3 tools/burnet_compare.py apology /tmp/gt/canonical-greekLit/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/apology/A02/apology/burnet"
+    "python3 tools/burnet_compare.py apology /tmp/gt/canonical-greekLit/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/apology/A02/apology/burnet"
    ],
    "error": "",
    "exit": 0,
@@ -56,7 +56,7 @@
    "parts": {
     "apology": {
      "checked": 8749,
-     "cmd": "python3 tools/burnet_compare.py apology /tmp/gt/canonical-greekLit/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/apology/A02/apology/burnet",
+     "cmd": "python3 tools/burnet_compare.py apology /tmp/gt/canonical-greekLit/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/apology/A02/apology/burnet",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 8749,
@@ -68,11 +68,11 @@
    "program_sha": "766f0df9873f",
    "reports": {
     "apology": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/apology/A02/apology/burnet.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/apology/A02/apology/burnet.tsv",
      "sha": "bb4d22c54cda"
     }
    },
-   "run_id": "6a90a3c524ce",
+   "run_id": "4bb7d05648aa",
    "sources": {
     "perseus_grc": {
      "sha": "ca0a81e96e86"
@@ -80,7 +80,7 @@
    }
   }
  ],
- "run_id": "6a90a3c524ce",
+ "run_id": "4bb7d05648aa",
  "snapshot": {
   "greek": {
    "17.1": "8f4a243027ba",

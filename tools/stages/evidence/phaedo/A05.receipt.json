@@ -1,5 +1,5 @@
 {
- "commit": "e603ea49",
+ "commit": "41d9c8e3",
  "data": {
   "phaedo.json": "8964f887d0cb"
  },
@@ -10,7 +10,7 @@
   {
    "checked": 1212,
    "cmd": [
-    "python3 tools/speaker_check.py phaedo /tmp/anagnosis_stages/d28e54fc6eb3/phaedo/A02/phaedo/burnet_speakers.json"
+    "python3 tools/speaker_check.py phaedo /tmp/anagnosis_stages/ac6a4532b802/phaedo/A02/phaedo/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -20,7 +20,7 @@
    "parts": {
     "phaedo": {
      "checked": 1212,
-     "cmd": "python3 tools/speaker_check.py phaedo /tmp/anagnosis_stages/d28e54fc6eb3/phaedo/A02/phaedo/burnet_speakers.json",
+     "cmd": "python3 tools/speaker_check.py phaedo /tmp/anagnosis_stages/ac6a4532b802/phaedo/A02/phaedo/burnet_speakers.json",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 1212,
@@ -32,11 +32,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "phaedo": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/phaedo/A05/phaedo/speakers.log",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/phaedo/A05/phaedo/speakers.log",
      "sha": "29b9ac2f21ee"
     }
    },
-   "run_id": "fcc2487ac791",
+   "run_id": "16a73047b42d",
    "sources": {
     "perseus_grc": {
      "sha": "f7e26d7d4126"
@@ -46,7 +46,7 @@
   {
    "checked": 1212,
    "cmd": [
-    "python3 tools/speaker_align.py phaedo /tmp/anagnosis_stages/d28e54fc6eb3/phaedo/A02/phaedo/burnet_speakers.json"
+    "python3 tools/speaker_align.py phaedo /tmp/anagnosis_stages/ac6a4532b802/phaedo/A02/phaedo/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -56,7 +56,7 @@
    "parts": {
     "phaedo": {
      "checked": 1212,
-     "cmd": "python3 tools/speaker_align.py phaedo /tmp/anagnosis_stages/d28e54fc6eb3/phaedo/A02/phaedo/burnet_speakers.json",
+     "cmd": "python3 tools/speaker_align.py phaedo /tmp/anagnosis_stages/ac6a4532b802/phaedo/A02/phaedo/burnet_speakers.json",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 1212,
@@ -68,11 +68,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "phaedo": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/phaedo/A05/phaedo/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/phaedo/A05/phaedo/speech_cuts.log",
      "sha": "9c4a432ba034"
     }
    },
-   "run_id": "fcc2487ac791",
+   "run_id": "16a73047b42d",
    "sources": {
     "perseus_grc": {
      "sha": "f7e26d7d4126"
@@ -96,24 +96,23 @@
      "date": "2026-12-22",
      "exit": 0,
      "expected": 1212,
-     "key": "388256ed3310",
-     "log_sha": "ffd51ea97b67",
-     "reused": "disk"
+     "key": "8c673a61ce48",
+     "log_sha": "9fb41f6f694c"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "phaedo": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/phaedo/A05/phaedo/cuts.log",
-     "sha": "ffd51ea97b67"
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/phaedo/A05/phaedo/cuts.log",
+     "sha": "9fb41f6f694c"
     }
    },
-   "run_id": "fcc2487ac791",
+   "run_id": "16a73047b42d",
    "sources": {}
   }
  ],
- "run_id": "fcc2487ac791",
+ "run_id": "16a73047b42d",
  "snapshot": {
   "sections": {
    "-": "5a03f0db0afb"
