@@ -437,7 +437,7 @@ function vocabHTML(p) {
 
 // copy button next to every section number: copies the Greek of the whole section
 // a section of a translation added later by an AI (tools/tr_added.tsv → D.TA): said under the section, never credited to the translator named in the selector
-const TADD = { en: 'Translation of this section added by an AI; not by the translator of the rest.', ru: 'Перевод этого раздела добавлен искусственным интеллектом и не принадлежит переводчику остального текста.', ka: 'ამ მონაკვეთის თარგმანი დამატებულია ხელოვნური ინტელექტის მიერ და არ ეკუთვნის დანარჩენი ტექსტის მთარგმნელს.' };
+const TADD = { en: 'Translation of this section added later by an AI.', ru: 'Перевод этого раздела добавлен позже искусственным интеллектом.', ka: 'ამ მონაკვეთის თარგმანი მოგვიანებით დაამატა ხელოვნურმა ინტელექტმა.' };
 const CPY = { en: ['Copy the Greek text', 'Copied'], ru: ['Копировать греческий текст', 'Скопировано'], ka: ['ბერძნული ტექსტის კოპირება', 'დაკოპირდა'] };
 const CPY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg>';
 function copyText(s) {
