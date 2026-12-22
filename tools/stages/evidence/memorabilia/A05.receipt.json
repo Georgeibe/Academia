@@ -1,5 +1,5 @@
 {
- "commit": "f57112dd",
+ "commit": "e603ea49",
  "data": {
   "memorabilia-1.json": "9e9deb5a282b",
   "memorabilia-2.json": "93ef454fc369",
@@ -31,7 +31,8 @@
      "exit": 0,
      "expected": 432,
      "key": "d5a63eb0fb00",
-     "log_sha": "d0385584c9a4"
+     "log_sha": "d0385584c9a4",
+     "reused": "disk"
     },
     "memorabilia-2": {
      "checked": 456,
@@ -40,7 +41,8 @@
      "exit": 0,
      "expected": 456,
      "key": "d5a63eb0fb00",
-     "log_sha": "d4be87879ad3"
+     "log_sha": "d4be87879ad3",
+     "reused": "disk"
     },
     "memorabilia-3": {
      "checked": 528,
@@ -49,7 +51,8 @@
      "exit": 0,
      "expected": 528,
      "key": "d5a63eb0fb00",
-     "log_sha": "833dd61e4bc7"
+     "log_sha": "833dd61e4bc7",
+     "reused": "disk"
     },
     "memorabilia-4": {
      "checked": 408,
@@ -58,7 +61,8 @@
      "exit": 0,
      "expected": 408,
      "key": "d5a63eb0fb00",
-     "log_sha": "d29ddd1926bb"
+     "log_sha": "d29ddd1926bb",
+     "reused": "disk"
     }
    },
    "program": "tools/tr_align.py",
@@ -81,11 +85,11 @@
      "sha": "d29ddd1926bb"
     }
    },
-   "run_id": "46d308142f46",
+   "run_id": "0c540f016a08",
    "sources": {}
   }
  ],
- "run_id": "46d308142f46",
+ "run_id": "0c540f016a08",
  "snapshot": {
   "greek": {
    "1:1.1": "28737358b04d",

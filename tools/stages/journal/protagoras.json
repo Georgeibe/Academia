@@ -1348,14 +1348,14 @@
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
     "tools/tr_moves.py": "2b033c36c57d",
-    "tools/tr_read.py": "fa428f623e25"
+    "tools/tr_read.py": "03fb6f8eeb52"
    },
    "checked": {
     "cuts": 1060,
     "speakers": 1060,
     "speech_cuts": 1060
    },
-   "commit": "f57112dd",
+   "commit": "e603ea49",
    "counts": {
     "accepted": 0,
     "fixed": 3,
@@ -1400,7 +1400,7 @@
        "sha": "faf05f9065ce"
       }
      },
-     "run_id": "e36f7928a084",
+     "run_id": "0ca7f7a48d6b",
      "sources": {
       "perseus_grc": {
        "sha": "1ff1780c6c39"
@@ -1436,7 +1436,7 @@
        "sha": "bd215acd63b3"
       }
      },
-     "run_id": "e36f7928a084",
+     "run_id": "0ca7f7a48d6b",
      "sources": {
       "perseus_grc": {
        "sha": "1ff1780c6c39"
@@ -1461,7 +1461,8 @@
        "exit": 0,
        "expected": 1060,
        "key": "3ee8f5e221ea",
-       "log_sha": "0bda4244a213"
+       "log_sha": "0bda4244a213",
+       "reused": "disk"
       }
      },
      "program": "tools/tr_align.py",
@@ -1472,12 +1473,12 @@
        "sha": "0bda4244a213"
       }
      },
-     "run_id": "e36f7928a084",
+     "run_id": "0ca7f7a48d6b",
      "sources": {}
     }
    ],
-   "receipt_sha": "882f36eabfc0",
-   "reports_confirmed": "2026-12-22T18:51:04",
+   "receipt_sha": "bfdea0dec92f",
+   "reports_confirmed": "2026-12-22T20:00:48",
    "rules": {
     "tools/tr_section_moves.tsv": "26730d85f727",
     "tools/tr_typos.tsv": "5f3f6792a450"
@@ -2552,7 +2553,7 @@
    "status": "PARTIAL",
    "type": "ai",
    "undecided": 0,
-   "why": "sense read beside the Greek: 0 of 1060 sections; the rest is still to be read (tr_read.py coverage protagoras)"
+   "why": "sense read beside the Greek: 2 of 1060 sections; the rest is still to be read (tr_read.py coverage protagoras)"
   },
   "A06": {
    "algo": {
@@ -4991,14 +4992,14 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "6469abd2451e",
+    "tools/provenance.py": "2bfe24f49b84",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 17687,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "56bce37b",
+   "commit": "e603ea49",
    "data": {
     "protagoras.json": "51df9a2d3cad"
    },

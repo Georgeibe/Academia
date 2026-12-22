@@ -936,14 +936,14 @@
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
     "tools/tr_moves.py": "2b033c36c57d",
-    "tools/tr_read.py": "fa428f623e25"
+    "tools/tr_read.py": "03fb6f8eeb52"
    },
    "checked": {
     "cuts": 648,
     "speakers": 648,
     "speech_cuts": 648
    },
-   "commit": "f57112dd",
+   "commit": "e603ea49",
    "counts": {
     "accepted": 17,
     "fixed": 145,
@@ -988,7 +988,7 @@
        "sha": "f78c09960350"
       }
      },
-     "run_id": "51d23b656a19",
+     "run_id": "6e665739e553",
      "sources": {
       "perseus_grc": {
        "sha": "a859e51b5494"
@@ -1024,7 +1024,7 @@
        "sha": "e6b0cce7d375"
       }
      },
-     "run_id": "51d23b656a19",
+     "run_id": "6e665739e553",
      "sources": {
       "perseus_grc": {
        "sha": "a859e51b5494"
@@ -1049,7 +1049,8 @@
        "exit": 0,
        "expected": 648,
        "key": "b1d5d754edfa",
-       "log_sha": "aa4ee1c958f0"
+       "log_sha": "aa4ee1c958f0",
+       "reused": "disk"
       }
      },
      "program": "tools/tr_align.py",
@@ -1060,12 +1061,12 @@
        "sha": "aa4ee1c958f0"
       }
      },
-     "run_id": "51d23b656a19",
+     "run_id": "6e665739e553",
      "sources": {}
     }
    ],
-   "receipt_sha": "5884303fdb6f",
-   "reports_confirmed": "2026-12-22T18:51:02",
+   "receipt_sha": "87e82577a2fb",
+   "reports_confirmed": "2026-12-22T20:00:33",
    "rules": {
     "tools/tr_section_moves.tsv": "6b8bdc688cfa",
     "tools/tr_typos.tsv": "be99e2090d64"
@@ -1728,7 +1729,7 @@
    "status": "PARTIAL",
    "type": "ai",
    "undecided": 0,
-   "why": "sense read beside the Greek: 0 of 648 sections; the rest is still to be read (tr_read.py coverage alcibiades)"
+   "why": "sense read beside the Greek: 1 of 648 sections; the rest is still to be read (tr_read.py coverage alcibiades)"
   },
   "A06": {
    "algo": {
@@ -3359,14 +3360,14 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "6469abd2451e",
+    "tools/provenance.py": "2bfe24f49b84",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 10370,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "56bce37b",
+   "commit": "e603ea49",
    "data": {
     "alcibiades.json": "28a956abbb84"
    },

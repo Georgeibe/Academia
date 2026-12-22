@@ -1500,14 +1500,14 @@
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
     "tools/tr_moves.py": "2b033c36c57d",
-    "tools/tr_read.py": "fa428f623e25"
+    "tools/tr_read.py": "03fb6f8eeb52"
    },
    "checked": {
     "cuts": 1212,
     "speakers": 1212,
     "speech_cuts": 1212
    },
-   "commit": "f57112dd",
+   "commit": "e603ea49",
    "counts": {
     "accepted": 1,
     "fixed": 15,
@@ -1552,7 +1552,7 @@
        "sha": "29b9ac2f21ee"
       }
      },
-     "run_id": "bf9a2af2fa76",
+     "run_id": "fcc2487ac791",
      "sources": {
       "perseus_grc": {
        "sha": "f7e26d7d4126"
@@ -1588,7 +1588,7 @@
        "sha": "9c4a432ba034"
       }
      },
-     "run_id": "bf9a2af2fa76",
+     "run_id": "fcc2487ac791",
      "sources": {
       "perseus_grc": {
        "sha": "f7e26d7d4126"
@@ -1613,7 +1613,8 @@
        "exit": 0,
        "expected": 1212,
        "key": "388256ed3310",
-       "log_sha": "ffd51ea97b67"
+       "log_sha": "ffd51ea97b67",
+       "reused": "disk"
       }
      },
      "program": "tools/tr_align.py",
@@ -1624,12 +1625,12 @@
        "sha": "ffd51ea97b67"
       }
      },
-     "run_id": "bf9a2af2fa76",
+     "run_id": "fcc2487ac791",
      "sources": {}
     }
    ],
-   "receipt_sha": "910c7780fa68",
-   "reports_confirmed": "2026-12-22T18:51:01",
+   "receipt_sha": "8b468483801b",
+   "reports_confirmed": "2026-12-22T20:00:29",
    "rules": {
     "tools/tr_section_moves.tsv": "60b348237335",
     "tools/tr_typos.tsv": "2f45e399f846"
@@ -5583,14 +5584,14 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "6469abd2451e",
+    "tools/provenance.py": "2bfe24f49b84",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 22511,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "56bce37b",
+   "commit": "e603ea49",
    "data": {
     "phaedo.json": "8964f887d0cb"
    },

@@ -5083,31 +5083,31 @@
     "stages.py:tr_read": "4321d8ec0baf",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_read.py": "fa428f623e25"
+    "tools/tr_read.py": "03fb6f8eeb52"
    },
    "checked": {
     "cuts": 4407
    },
-   "commit": "f57112dd",
+   "commit": "e603ea49",
    "counts": {
-    "accepted": 219,
+    "accepted": 221,
     "fixed": 0,
-    "found": 219,
+    "found": 221,
     "unresolved": 0
    },
    "data": {
-    "anabasis-1.json": "210d6ebb146b",
+    "anabasis-1.json": "faf710bd051f",
     "anabasis-2.json": "b824bd7f09bb",
     "anabasis-3.json": "0eed50492fce",
     "anabasis-4.json": "1c617e9fa10f",
     "anabasis-5.json": "a889bfb24a21",
-    "anabasis-6.json": "6e52eb00fad7",
+    "anabasis-6.json": "f3362a2cff1b",
     "anabasis-7.json": "84c5491b6169"
    },
    "date": "2026-12-22",
-   "decisions_sha": "beee2180b624",
+   "decisions_sha": "1cb1fb32eb15",
    "evidence": "tools/stages/evidence/anabasis/A05.decisions.tsv",
-   "items_sha": "bba7475cc8e9",
+   "items_sha": "27484bf2f53b",
    "mode": "delta",
    "producers": [
     {
@@ -5133,7 +5133,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 615,
-       "key": "c5b3fd44dd84",
+       "key": "9ade599528ce",
        "log_sha": "45c2d91aa7af"
       },
       "anabasis-2": {
@@ -5142,7 +5142,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 519,
-       "key": "c5b3fd44dd84",
+       "key": "9ade599528ce",
        "log_sha": "d2da31099817"
       },
       "anabasis-3": {
@@ -5151,7 +5151,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 519,
-       "key": "c5b3fd44dd84",
+       "key": "9ade599528ce",
        "log_sha": "5b1358cd1a3a"
       },
       "anabasis-4": {
@@ -5160,7 +5160,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 690,
-       "key": "c5b3fd44dd84",
+       "key": "9ade599528ce",
        "log_sha": "f4055649698e"
       },
       "anabasis-5": {
@@ -5169,7 +5169,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 657,
-       "key": "c5b3fd44dd84",
+       "key": "9ade599528ce",
        "log_sha": "65d697c51edf"
       },
       "anabasis-6": {
@@ -5178,7 +5178,7 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 525,
-       "key": "c5b3fd44dd84",
+       "key": "9ade599528ce",
        "log_sha": "3777035846ea"
       },
       "anabasis-7": {
@@ -5187,8 +5187,8 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 882,
-       "key": "c5b3fd44dd84",
-       "log_sha": "1c0475d505c7"
+       "key": "9ade599528ce",
+       "log_sha": "f36aec611631"
       }
      },
      "program": "tools/tr_align.py",
@@ -5220,18 +5220,18 @@
       },
       "anabasis-7": {
        "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A05/anabasis-7/cuts.log",
-       "sha": "1c0475d505c7"
+       "sha": "f36aec611631"
       }
      },
-     "run_id": "3c3d8af123ae",
+     "run_id": "2be7548fd2cf",
      "sources": {}
     }
    ],
-   "receipt_sha": "a59e7fad853e",
-   "reports_confirmed": "2026-12-22T18:51:10",
+   "receipt_sha": "f4968b8a056b",
+   "reports_confirmed": "2026-12-22T20:05:08",
    "rules": {
     "tools/tr_section_moves.tsv": "8308ce54df8d",
-    "tools/tr_typos.tsv": "1983c33d8727"
+    "tools/tr_typos.tsv": "91b77b29bc65"
    },
    "snapshot": {
     "greek": {
@@ -7135,7 +7135,7 @@
      "1:ru:1.6": "b37807ce8d83",
      "1:ru:1.7": "85d614d45fed",
      "1:ru:1.8": "b594f8c522b8",
-     "1:ru:1.9": "154e796c4e52",
+     "1:ru:1.9": "68902fa4c2a7",
      "1:ru:10.1": "0b08305d0dae",
      "1:ru:10.10": "be46772f7ffe",
      "1:ru:10.11": "c6b321b3dfb3",
@@ -10047,7 +10047,7 @@
      "6:ka:6.25": "7f6ad477150f",
      "6:ka:6.26": "d9f150bf5f5b",
      "6:ka:6.27": "ba6efe2f6bd4",
-     "6:ka:6.28": "615805e6af1d",
+     "6:ka:6.28": "1c3132bf3147",
      "6:ka:6.29": "f4ce6a6a8d53",
      "6:ka:6.3": "99d836d1322e",
      "6:ka:6.30": "74e07fa4e10f",
@@ -10222,7 +10222,7 @@
      "6:ru:6.25": "8ad1776a105d",
      "6:ru:6.26": "cb6dbfc4e75f",
      "6:ru:6.27": "1e689c29bcc1",
-     "6:ru:6.28": "c50a37ac6e37",
+     "6:ru:6.28": "4b7a955a462b",
      "6:ru:6.29": "6559607adbf3",
      "6:ru:6.3": "803db4b25d24",
      "6:ru:6.30": "e46d5691a635",
@@ -11127,7 +11127,7 @@
    "status": "PARTIAL",
    "type": "ai",
    "undecided": 0,
-   "why": "sense read beside the Greek: 24 of 4407 sections; the rest is still to be read (tr_read.py coverage anabasis)"
+   "why": "sense read beside the Greek: 38 of 4407 sections; the rest is still to be read (tr_read.py coverage anabasis)"
   },
   "A06": {
    "algo": {
@@ -23633,21 +23633,21 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "6469abd2451e",
+    "tools/provenance.py": "2bfe24f49b84",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 57465,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "f0238aec",
+   "commit": "e603ea49",
    "data": {
-    "anabasis-1.json": "210d6ebb146b",
+    "anabasis-1.json": "faf710bd051f",
     "anabasis-2.json": "b824bd7f09bb",
     "anabasis-3.json": "0eed50492fce",
     "anabasis-4.json": "1c617e9fa10f",
     "anabasis-5.json": "a889bfb24a21",
-    "anabasis-6.json": "6e52eb00fad7",
+    "anabasis-6.json": "f3362a2cff1b",
     "anabasis-7.json": "84c5491b6169"
    },
    "date": "2026-12-22",

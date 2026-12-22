@@ -706,6 +706,8 @@ def cmd_record(a):
     if r['status'] in ('BLOCKED', 'STALE') or 'counts' not in r: print(f'{a.work} {a.stage}: {r["status"]} — {r["why"]}'); return 1
     if a.type == 'human' and not signed(a.work, a.stage, st):
         sys.exit(f'refused: "human" needs the person\'s own line in tools/stages/human_signoff.tsv for exactly this version:\n  {a.work}|{a.stage}|NAME|DATE|SCOPE|{token(a.work, a.stage, st)}\nA check by Claude is recorded as ai; Claude does not write that line.')
+    if r['status'] not in GOOD and r['mode'] == 'delta' and j['stages'].get(a.stage, {}).get('status') in GOOD:      # the good record says since when changes are asked for
+        print(f'{a.work} {a.stage}: {r["status"]} — {r.get("why", "")}. Not recorded: the earlier record stays until this review is finished'); return 1
     rc = json.load(open(evp(a.work, a.stage, 'receipt.json'), encoding='utf8'))
     j['stages'][a.stage] = stamp(a.work, st, {'status': r['status'], 'type': a.type, 'mode': r['mode'], 'counts': r['counts'], 'undecided': r['undecided'], 'checked': r['checked'], 'producers': rc.get('producers', []),
         'items_sha': r['items_sha'], 'decisions_sha': r['decisions_sha'], 'receipt_sha': r['receipt_sha'], 'why': r.get('why', ''), 'reports_confirmed': datetime.datetime.now().isoformat(timespec='seconds'), 'evidence': os.path.relpath(evp(a.work, a.stage, 'decisions'), ROOT)}); save(a.work, j)

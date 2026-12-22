@@ -253,14 +253,14 @@
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
     "tools/tr_moves.py": "2b033c36c57d",
-    "tools/tr_read.py": "fa428f623e25"
+    "tools/tr_read.py": "03fb6f8eeb52"
    },
    "checked": {
     "cuts": 375,
     "speakers": 375,
     "speech_cuts": 375
    },
-   "commit": "f57112dd",
+   "commit": "e603ea49",
    "counts": {
     "accepted": 12,
     "fixed": 212,
@@ -305,7 +305,7 @@
        "sha": "e2433c19c3ed"
       }
      },
-     "run_id": "72fcde8f3098",
+     "run_id": "1e76a0e44357",
      "sources": {
       "perseus_grc": {
        "sha": "ca0a81e96e86"
@@ -341,7 +341,7 @@
        "sha": "ddaf73c6600c"
       }
      },
-     "run_id": "72fcde8f3098",
+     "run_id": "1e76a0e44357",
      "sources": {
       "perseus_grc": {
        "sha": "ca0a81e96e86"
@@ -366,7 +366,8 @@
        "exit": 0,
        "expected": 375,
        "key": "f297951a7ed5",
-       "log_sha": "56556fcfb811"
+       "log_sha": "56556fcfb811",
+       "reused": "disk"
       }
      },
      "program": "tools/tr_align.py",
@@ -377,12 +378,12 @@
        "sha": "56556fcfb811"
       }
      },
-     "run_id": "72fcde8f3098",
+     "run_id": "1e76a0e44357",
      "sources": {}
     }
    ],
-   "receipt_sha": "80088977ff26",
-   "reports_confirmed": "2026-12-22T18:50:59",
+   "receipt_sha": "8dbe9d3af8ef",
+   "reports_confirmed": "2026-12-22T20:00:23",
    "rules": {
     "tools/tr_section_moves.tsv": "926311aabfe6",
     "tools/tr_typos.tsv": "e3b0c44298fc"

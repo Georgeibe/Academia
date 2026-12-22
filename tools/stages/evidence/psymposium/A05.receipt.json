@@ -1,5 +1,5 @@
 {
- "commit": "f57112dd",
+ "commit": "e603ea49",
  "data": {
   "psymposium.json": "ec6ddfd9dde3"
  },
@@ -36,7 +36,7 @@
      "sha": "ab1200dfb1a3"
     }
    },
-   "run_id": "8b61cc2884c2",
+   "run_id": "5f9205de8b13",
    "sources": {
     "perseus_grc": {
      "sha": "02c018b6833b"
@@ -72,7 +72,7 @@
      "sha": "c864ac2bbe1f"
     }
    },
-   "run_id": "8b61cc2884c2",
+   "run_id": "5f9205de8b13",
    "sources": {
     "perseus_grc": {
      "sha": "02c018b6833b"
@@ -97,7 +97,8 @@
      "exit": 0,
      "expected": 1028,
      "key": "6ddd403d3ecd",
-     "log_sha": "b5f4d36c947f"
+     "log_sha": "b5f4d36c947f",
+     "reused": "disk"
     }
    },
    "program": "tools/tr_align.py",
@@ -108,11 +109,11 @@
      "sha": "b5f4d36c947f"
     }
    },
-   "run_id": "8b61cc2884c2",
+   "run_id": "5f9205de8b13",
    "sources": {}
   }
  ],
- "run_id": "8b61cc2884c2",
+ "run_id": "5f9205de8b13",
  "snapshot": {
   "sections": {
    "-": "74c7200d841e"

@@ -1,5 +1,5 @@
 {
- "commit": "f57112dd",
+ "commit": "e603ea49",
  "data": {
   "alcibiades.json": "28a956abbb84"
  },
@@ -36,7 +36,7 @@
      "sha": "f78c09960350"
     }
    },
-   "run_id": "51d23b656a19",
+   "run_id": "6e665739e553",
    "sources": {
     "perseus_grc": {
      "sha": "a859e51b5494"
@@ -72,7 +72,7 @@
      "sha": "e6b0cce7d375"
     }
    },
-   "run_id": "51d23b656a19",
+   "run_id": "6e665739e553",
    "sources": {
     "perseus_grc": {
      "sha": "a859e51b5494"
@@ -97,7 +97,8 @@
      "exit": 0,
      "expected": 648,
      "key": "b1d5d754edfa",
-     "log_sha": "aa4ee1c958f0"
+     "log_sha": "aa4ee1c958f0",
+     "reused": "disk"
     }
    },
    "program": "tools/tr_align.py",
@@ -108,11 +109,11 @@
      "sha": "aa4ee1c958f0"
     }
    },
-   "run_id": "51d23b656a19",
+   "run_id": "6e665739e553",
    "sources": {}
   }
  ],
- "run_id": "51d23b656a19",
+ "run_id": "6e665739e553",
  "snapshot": {
   "sections": {
    "-": "050527e4ab87"

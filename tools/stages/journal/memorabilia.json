@@ -2281,12 +2281,12 @@
     "stages.py:tr_read": "4321d8ec0baf",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_read.py": "fa428f623e25"
+    "tools/tr_read.py": "03fb6f8eeb52"
    },
    "checked": {
     "cuts": 1824
    },
-   "commit": "f57112dd",
+   "commit": "e603ea49",
    "counts": {
     "accepted": 9,
     "fixed": 0,
@@ -2326,7 +2326,8 @@
        "exit": 0,
        "expected": 432,
        "key": "d5a63eb0fb00",
-       "log_sha": "d0385584c9a4"
+       "log_sha": "d0385584c9a4",
+       "reused": "disk"
       },
       "memorabilia-2": {
        "checked": 456,
@@ -2335,7 +2336,8 @@
        "exit": 0,
        "expected": 456,
        "key": "d5a63eb0fb00",
-       "log_sha": "d4be87879ad3"
+       "log_sha": "d4be87879ad3",
+       "reused": "disk"
       },
       "memorabilia-3": {
        "checked": 528,
@@ -2344,7 +2346,8 @@
        "exit": 0,
        "expected": 528,
        "key": "d5a63eb0fb00",
-       "log_sha": "833dd61e4bc7"
+       "log_sha": "833dd61e4bc7",
+       "reused": "disk"
       },
       "memorabilia-4": {
        "checked": 408,
@@ -2353,7 +2356,8 @@
        "exit": 0,
        "expected": 408,
        "key": "d5a63eb0fb00",
-       "log_sha": "d29ddd1926bb"
+       "log_sha": "d29ddd1926bb",
+       "reused": "disk"
       }
      },
      "program": "tools/tr_align.py",
@@ -2376,12 +2380,12 @@
        "sha": "d29ddd1926bb"
       }
      },
-     "run_id": "46d308142f46",
+     "run_id": "0c540f016a08",
      "sources": {}
     }
    ],
-   "receipt_sha": "995124860536",
-   "reports_confirmed": "2026-12-22T18:51:10",
+   "receipt_sha": "fb30d30d349a",
+   "reports_confirmed": "2026-12-22T20:01:53",
    "rules": {
     "tools/tr_section_moves.tsv": "e3b0c44298fc",
     "tools/tr_typos.tsv": "e3b0c44298fc"
@@ -11531,14 +11535,14 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "6469abd2451e",
+    "tools/provenance.py": "2bfe24f49b84",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 36147,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "f0238aec",
+   "commit": "e603ea49",
    "data": {
     "memorabilia-1.json": "9e9deb5a282b",
     "memorabilia-2.json": "93ef454fc369",
