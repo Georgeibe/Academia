@@ -8,6 +8,7 @@ LOG=$(mktemp); trap 'rm -f "$LOG"' EXIT
 main() {
 echo "== tools the checks need"; python3 tools/test_env.py || rc=1
 echo "== data structure";   python3 tools/test_data.py     || rc=1
+echo "== section text against word list"; python3 tools/test_text_tokens.py || rc=1
 echo "== word cards";       python3 tools/test_corpus.py   || rc=1
 echo "== translations";     python3 tools/tr_check.py | tail -12; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
 echo "== morphology check"; python3 tools/test_lemming_six.py | tail -6; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
