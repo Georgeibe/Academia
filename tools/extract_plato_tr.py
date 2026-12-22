@@ -45,6 +45,7 @@ if mode == 'perseus':
 elif mode == 'karpov':
     t = s[s.find('prp-pages-output'):]
     t = re.sub(r'<sup[^>]*class="reference".*?</sup>', '', t, flags=re.S)                     # footnote marks
+    t = re.sub(r'<span class="errortiptext">.*?</span>', '', t, flags=re.S)                        # note of Wikisource "Исправлена опечатка: …" (it ran into 8 sections of the Theaetetus and the Sophist)
     t = re.sub(r'<span[^>]*pagenumber.*?</span>', '', t, flags=re.S)                              # [355]
     t = re.sub(r'<span id="(\d+[a-e])">', r'@@SEC \1@@', t)
     t = re.sub(r'<span style="float:right[^>]*>[^<]*</span>', '', t)                              # margin "2." "B."
@@ -69,6 +70,8 @@ elif mode == 'karpov':
     for i in range(1, len(parts), 2):
         k = parts[i]
         k = FIX.get(k, k)
+        if i > 1 and int(k[:-1]) > int(parts[i - 2][:-1]) + 1 or k in [FIX.get(x, x) for x in parts[i + 2::2]]:   # Plt. 275e is marked 276e: its text had been joined to the real 276e
+            print(f'WARNING: mark {k} after {parts[i - 2] if i > 1 else "-"} is repeated later or leaps: check it on the page', file=sys.stderr)
         if k in sec and i > 1:   # a repeated anchor is a typo for the next letter (Grg. 499d "499a", Prt. 312d "312a", Phd. 89e, Alc. 118b)
             pk = FIX.get(parts[i - 2], parts[i - 2]); k = pk[:-1] + 'abcde'['abcde'.index(pk[-1]) + 1]
         sec[k] = clean((sec.get(k, '') + ' ' + (lead if i == 1 else '') + ' ' + parts[i + 1]).replace('¶', ' '))

@@ -28,9 +28,10 @@ def compare(t, lang, old, new):
     if set(A) != set(B): bad.append(f'sections added or removed: {sorted(set(A) ^ set(B))[:6]}')
     ka, kb = order(old, A), order(new, B); a, b = dict(A), dict(B); fixes = 0
     for r in read('tools/tr_typos.tsv'):       # deliberate changes of the words, each at its own place
-        if len(r) < 5 or r[0] != t or r[1] != lang or r[2] not in a: continue
-        o, n, x, y = norm(r[3]), norm(r[4]), norm(a[r[2]]), norm(b.get(r[2], ''))
-        if x != y and x.count(o) == 1 and (y.count(n) == 1 and n not in x): a[r[2]] = x.replace(o, n); fixes += 1
+        if len(r) < 5 or r[0] != t or r[1] != lang or r[2] not in b: continue
+        o, n = norm(r[3]), norm(r[4]); at = [k for k in ka if o and o in norm(a[k])]        # the section may have been cut elsewhere before: there must be one such place in the whole text
+        if len(at) != 1 or norm(a[at[0]]).count(o) != 1 or norm(b[r[2]]).count(o) > (norm(b[r[2]]).count(n) * n.count(o) if n else 0) or not (at[0] == r[2] or n and n in norm(b[r[2]])): continue
+        a[at[0]] = norm(norm(a[at[0]]).replace(o, n)); fixes += 1
     ta, tb = text(ka, a), text(kb, b); h = lambda s: hashlib.sha256(s.encode('utf8')).hexdigest()
     if ta != tb:
         i = next((i for i, (p, q) in enumerate(zip(ta, tb)) if p != q), min(len(ta), len(tb))); bad.append(f'the words changed: «{ta[max(0, i - 25):i + 25]}» → «{tb[max(0, i - 25):i + 25]}»')
