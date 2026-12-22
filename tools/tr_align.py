@@ -8,7 +8,8 @@ usage: tr_align.py TEXT [CUTS.json]        an old Russian translation (ru) again
                                            profile "prose"). Which translation words go with which Greek lemma is learned from the
                                            whole work (all its books) and from the meanings on the cards; for each boundary the words
                                            on both sides are weighed: do they belong to the Greek before or after the cut? Reported:
-                                           boundaries where another cut fits clearly better, empty sections, keys without a Greek section.
+                                           boundaries where another cut fits clearly better, sections whose Greek ends a sentence and whose
+                                           translation does not (or the reverse), empty sections, keys without a Greek section.
                                            It sees displaced clauses with content words, not a wrong conjunction (see test_xenophon.py)."""
 import collections, glob, json, math, os, re, sys, unicodedata as U
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -130,10 +131,16 @@ def cut(W, A, B, ta, tb):
     total = acc[-1]; now = len(wa); val = lambda c: 2 * acc[c] - total - (0 if c == now or re.search(r'[.!?;·:,»”")—]$', w[c - 1]) else .5)
     c = max(range(1, len(w)), key=lambda c: (val(c), -abs(c - now))) if len(w) > 1 else now
     return val(c) - val(now), c, now, w
-GAIN, WORDS = 0.75, 3                                 # reported from this gain and this shift in words on
+GR_END, TR_END = re.compile(r'[.;][\]⟩†)]*$'), re.compile(r'[.!?;:…][»”"’\')\]]*$')
+def stops(greek_text, tr_text):
+    """does the translation of a section end where its Greek ends: at the end of a sentence or within one"""
+    g, t = greek_text.strip(), tr_text.rstrip(' ')
+    if GR_END.search(g) and not TR_END.search(t): return 'the Greek sentence ends here, the translation runs on'
+    if not re.search(r'[.;·:][\]⟩†)]*$', g) and re.search(r'[.!?][»”"\')\]]*$', t): return 'the Greek sentence runs on, the translation ends here'
+GAIN, WORDS = 0.5, 3                                 # reported from this gain and this shift in words on
 def cuts(text, langs=None, gain=GAIN, D=None):
     """rows (lang, section, shift in words, gain, context); and how many section starts were looked at"""
-    D = D or books(text); d = D[text]; G = greek(d); out, n = [], 0
+    D = D or books(text); d = D[text]; G = greek(d); GT = {f'{p[0]}.{s[0]}': s[1] for p in d['pages'] for s in p[1]}; out, n = [], 0
     for lang in langs or sorted(d.get('tr') or {}):
         T = d['tr'][lang]; W = Weigher(D, lang); keys = [k for k, _ in G]
         out += [(lang, k, 0, 0, 'no translation of this section') for k in keys if not str(T.get(k, '')).strip()]
@@ -141,7 +148,8 @@ def cuts(text, langs=None, gain=GAIN, D=None):
         for (ka, A), (kb, B) in zip(G, G[1:]):
             ta, tb = str(T.get(ka, '')), str(T.get(kb, ''))
             if not ta.strip() or not tb.strip(): continue
-            g, c, now, w = cut(W, A, B, ta, tb)
+            g, c, now, w = cut(W, A, B, ta, tb); e = stops(GT[ka], ta)
+            if e: out.append((lang, kb, 0, 0, f'{e}: {ka} «… {ta[-60:]}» ‖ {kb} «{tb[:60]} …»'))
             if g >= gain and abs(c - now) >= WORDS:
                 lo, hi = min(c, now), max(c, now); mid = ' '.join(w[lo:hi]); mid = mid if len(mid) < 160 else mid[:75] + ' … ' + mid[-75:]
                 out.append((lang, kb, c - now, round(g, 2), (f'these words of {ka} seem to belong to {kb}' if c < now else f'these words of {kb} seem to belong to {ka}') + f': «{mid}»'))

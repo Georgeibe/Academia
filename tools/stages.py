@@ -315,6 +315,9 @@ def count_words(X, log):
 def par_print(X, log):
     it = [(f'print:{X.name}:{r[1]}:{r[0].replace(" ", "_")}:{h("|".join(r[2:4]))[:6]}', f'sec:{X.pre}{r[1]}', f'{r[0]}: site «{r[2]}» / print (OCR) «{r[3]}» · word {r[4]} · {r[5]}') for r in rows(os.path.join(X.out, 'print.tsv'), '\t')[1:]]
     return nth(it), *count_words(X, log)
+def par_punct(X, log):
+    it = [(f'mark:{X.name}:{r[1]}:{re.sub(r"[ ?]", "_", r[0])}:{h("|".join(r[2:4]))[:6]}', f'sec:{X.pre}{r[1]}', f'{r[0]}: site «{r[2]}» / print (OCR) «{r[3]}» · word {r[4]} · {r[5]}') for r in rows(os.path.join(X.out, 'punct.tsv'), '\t')[1:]]
+    return nth(it), *count_words(X, log)
 def par_cuts(X, log):
     it = [(f'cut:{X.name}:{r[1]}:{r[2]}:{h("|".join(r[3:]))[:6]}', f'tr:{X.pre}{r[1]}:{r[2]}', f'{r[3]} words (gain {r[4]}): {r[5]}') for r in (l.split('\t') for l in log.splitlines()) if len(r) == 6 and r[0] == X.name]
     m = re.search(r'^CHECKED\t(\d+)', log, re.M); return it, int(m.group(1)) if m else 0, X.nsec() * len(X.d.get('tr') or {})
@@ -339,7 +342,7 @@ def par_generic(X, log):
             i, k, w_ = (l.split('\t') + ['', ''])[1:4]; kk, _, rest = k.partition(':'); it.append((i, f'{kk}:{X.pre}{rest}' if kk in ('sec', 'lemma', 'form') else k, w_))
     m = re.search(r'^CHECKED\t(\d+)', log, re.M); return it, int(m.group(1)) if m else 0, X.nsec()
 PRODUCERS = {'align_glaux': prod_align_glaux, 'new_lemmas': prod_new_lemmas}
-PARSERS = {'mtp_diffs': par_mtp, 'burnet_tsv': par_burnet, 'critical_signs': par_signs, 'speaker_lines': par_speakers, 'morph_tsv': par_morph, 'lemming_flagged': par_lemming, 'generic': par_generic, 'edition_tsv': par_edition, 'print_tsv': par_print, 'cuts': par_cuts}
+PARSERS = {'mtp_diffs': par_mtp, 'burnet_tsv': par_burnet, 'critical_signs': par_signs, 'speaker_lines': par_speakers, 'morph_tsv': par_morph, 'lemming_flagged': par_lemming, 'generic': par_generic, 'edition_tsv': par_edition, 'print_tsv': par_print, 'punct_tsv': par_punct, 'cuts': par_cuts}
 
 def algo(st):
     """hashes of everything that decides the outcome of the stage: programs, built-in functions, the stage's own definition"""

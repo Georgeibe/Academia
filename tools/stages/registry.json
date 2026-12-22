@@ -336,7 +336,7 @@
    "na_allowed": [],
    "stages": {
     "A02": {
-     "title": "textual comparison with Marchant (Perseus and the printed book), every difference read on the printed page",
+     "title": "textual comparison with Marchant (Perseus and the printed book: words, brackets, punctuation), every difference read on the printed page",
      "tools": [
       "tools/burnet_compare.py"
      ],
@@ -360,6 +360,17 @@
        ],
        "report": "{out}/print.tsv",
        "parser": "print_tsv"
+      },
+      {
+       "name": "punct",
+       "program": "tools/print_compare.py",
+       "cmd": "python3 tools/print_compare.py punct {work} {src:print_scans} {src:perseus_grc} {out}/punct",
+       "sources": [
+        "print_scans",
+        "perseus_grc"
+       ],
+       "report": "{out}/punct.tsv",
+       "parser": "punct_tsv"
       }
      ]
     },

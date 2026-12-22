@@ -62,10 +62,25 @@ r, _ = printed(sub('ἧς', 'ἦς'), sub('ἧς', 'ἣς')); ok('P7 accents the
 r, _ = printed(sub('Δαρεῖος καὶ', 'Δαρεῖος')); ok('P8 a word the print does not have', short(r) == [('not in print', '1.2', 'καὶ', '')], r)
 r, _ = printed(sub('παρὼν', 'παρὼν [καὶ ὁ ἀδελφὸς]')); ok('P9 words only the print has', any(x[0] == 'only in print' and x[2] == 'παρὼν' for x in r), r)
 r, _ = printed(sub('ὁ μὲν οὖν', 'Ὁ μὲν οὖν')); ok('P10 a capital at the beginning of a paragraph is no difference', r == [], r)
+r, _ = printed(P, sub('Δαρεῖος καὶ', 'Δαρεῖος')); ok('P11 one reading lost a word: no report', r == [], r)
+r, _ = printed(sub('παρὼν', 'παρὼν δὲ'), sub('παρὼν', 'παρὼν ὐῃ')); ok('P12 a word only the print has, read by one scan, something unreadable in the other', short(r)[:1] == [('only in print', '2.1', 'παρὼν', 'δὲ')], r)
+def marks(a, b=None, site=S):
+    D['demo-1'] = text(site); pc.scans = lambda t: ['a', 'b']
+    for n, x in (('a', a), ('b', b or a)): open(os.path.join(tmp, n + '_djvu.xml'), 'w', encoding='utf8').write(page(['vacat']) + page(x))
+    out = sys.stdout; sys.stdout = open(os.devnull, 'w')
+    try: pc.punct('demo-1', tmp, '-', os.path.join(tmp, 'm'))
+    finally: sys.stdout = out
+    return [tuple(l.rstrip('\n').split('\t')[:4]) for l in open(os.path.join(tmp, 'm.tsv'), encoding='utf8')][1:]
+base = marks(P); ok('Q1 the raised point read as a quotation mark is no difference', not [x for x in base if x[2].startswith('Κῦρος')], base)
+new = lambda *x, **k: [r for r in marks(*x, **k) if r not in base]
+r = new(sub('δύο,', 'δύο')); ok('Q2 the print has no comma', [x[:3] for x in r] == [('mark differs', '1.1', 'δύο,')], r)
+r = new(sub('τελευτὴν', 'τελευτὴν,')); ok('Q3 the print has a comma more', r == [('mark differs', '1.2', 'τελευτὴν', ',')], r)
+r = new(sub('βίου,', 'βίου'), P); ok('Q4 the readings disagree: to be looked at, not passed over', [x[0] for x in r] == ['marks not read'], r)
+r = new(P, site=dict(S, **{'1.2': S['1.2'].replace('βίου, ', 'βίου, (')})); ok('Q5 a parenthesis that is not closed', any(x[0] == 'pair not closed' for x in r), r)
 # ---------- cuts of the translations, on the real Anabasis I ----------
 os.environ.pop('ANAGNOSIS_ROOT', None); B = ta.books('anabasis-1'); d = B['anabasis-1']; G = ta.greek(d); random.seed(5)
 out, n = ta.cuts('anabasis-1', D=B); ok('T1 every section of every translation looked at', n == len(G) * len(d['tr']), n)
-ok('T2 few alarms on the published text (each was read on Dec 22, 2026: false)', len(out) <= 25, len(out))
+ok('T2 few alarms on the published text (each was read on Dec 22, 2026: false)', len(out) <= 40, len(out))
 found = tot = 0
 for lang in ('en', 'ru', 'ka'):
     T = d['tr'][lang]; W = ta.Weigher(B, lang)
@@ -76,5 +91,7 @@ for lang in ('en', 'ru', 'ka'):
 ok('T3 a clause of six or more words moved over the boundary is found in at least 80 %', found >= .8 * tot, f'{found}/{tot}')
 E1 = json.loads(json.dumps(B, ensure_ascii=False)); T = E1['anabasis-1']['tr']['ru']; T['1.3'] = ' '; T['99.1'] = 'x'; out, _ = ta.cuts('anabasis-1', ['ru'], D=E1)
 ok('T4 an empty section and a key without Greek are reported', {('1.3', 'no translation of this section'), ('99.1', 'the Greek has no such section')} <= {(r[1], r[4]) for r in out})
+E2 = json.loads(json.dumps(B, ensure_ascii=False)); T = E2['anabasis-1']['tr']['en']; a, b = next((a, b) for (a, _), (b, _) in zip(G, G[1:]) if re.search(r', (\S+ ){2,4}\S+\.$', T[a])); i = T[a].rindex(', ') + 1
+T[a], T[b] = T[a][:i], T[a][i + 1:] + ' ' + T[b]; ok('T5 a few words moved over the end of a sentence are seen by the stop', any(r[1] == b and 'runs on' in r[4] for r in ta.cuts('anabasis-1', ['en'], D=E2)[0]), (a, b))
 import shutil; shutil.rmtree(tmp, ignore_errors=True)
 print(f'Xenophon comparisons: {"FAIL" if fails else "ok"} ({N} cases; moved clauses found {found}/{tot})'); [print('  FAIL', f) for f in fails]; sys.exit(1 if fails else 0)
