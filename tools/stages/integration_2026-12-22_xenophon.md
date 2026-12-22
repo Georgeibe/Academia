@@ -1,5 +1,7 @@
 # Предложение по объединению: `skills-audit` и `xenophon-infrastructure`
 
+**Выполнено 22 декабря 2026:** см. `integration_2026-12-22_report.md`. Ниже – исходное предложение.
+
 22 декабря 2026. Составил Claude (ИИ); человек не проверял. Ничего не опубликовано, `main` и `xenophon-infrastructure` не изменены.
 Основа: `xenophon-infrastructure` на `53a347af`. Сверху неё 17 коммитов и этот отчёт; все они лежат в ветке `skills-audit`.
 

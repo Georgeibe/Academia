@@ -21,7 +21,7 @@ new about its review status. One work at a time; nothing is marked in bulk.
 | A01 alignment with GLAUx | ran, 56 884 / 56 884 words | 78 differences (mostly crases; τὰ / τυ in 6.2.4; stray tokens `g`) |
 | A02 textual comparison | **PASS**, all seven books, 2026-12-22 | see "A02 and A05" below |
 | A04 sections | automatic | VI.3 order confirmed on Marchant's page images (`print_checks.tsv`) |
-| A05 translations | **PASS**, all seven books, 2026-12-22 | see "A02 and A05" below |
+| A05 translations | **PARTIAL**, 2026-12-22: cuts proved, sense read in 24 of 4,407 sections | see "A02 and A05" below |
 | A06 morphology | ran | 2 940 differences (2 082 Morpheus, 858 Lemming) |
 | A07 known error classes | automatic | — |
 | A08 new lemmas | ran | 683 lemmas found in no other work (mostly names) |
@@ -30,7 +30,7 @@ new about its review status. One work at a time; nothing is marked in bulk.
 
 ## Anabasis: steps
 
-1. **A02, A05** are done (full). After a change of the text or a translation `exec` repeats only what changed.
+1. **A02** is done (full); **A05** lacks the reading for the sense (`tr_read.py coverage anabasis`). After a change of the text or a translation `exec` repeats only what changed.
 2. Next: A06–A12 for the whole text (so far only the passages changed on 2026-12-22 were read).
 3. **Book I as the pilot**: A01 → A12 for the whole work are run by the programs, but the items are read book by
    book (item ids carry the book). After book I: count how many of the A06 items fall into classes already settled in

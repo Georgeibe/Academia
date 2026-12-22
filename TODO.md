@@ -12,3 +12,4 @@ One list for all sessions. Nothing here is begun without the owner's word. "Done
 | 6 | Anabasis: A06, A08, A12 for the whole text (now: the changed passages) | plan with numbers: `tools/stages/AUDIT_PLAN.md` | about 2,900 differences of the analysers, 683 lemmas |
 | 7 | Marchant's signs in the smaller works of Xenophon | seen: X. Ap. 21 ⟨ὅτι⟩, 26 [γάρ]; Mem. 2.1.23 [ἐπὶ], 2.9.4 ⟨ἂν⟩ | X. Ap., Smp., Oec., Mem., Cyr. compared with the print (A02) |
 | 8 | Russian and Georgian translations of the Anabasis: the cuts nobody read | 266 and 248 of 1,462 | 1,196 and 1,214 |
+| 9 | Small: Prt. 356.5 «εἴη ;τί» has its space on the wrong side of the question mark | found by program | Burnet's page, then one line |
