@@ -733,8 +733,8 @@ def cmd_gate(a):
             elif s not in ('PASS', 'NOT_APPLICABLE'): block.append(f'{t} {sid} ({reg["stages"][sid]["title"]}): {s} — {why}' + (' [legacy text changed since the baseline]' if leg else ''))
     chk = open(os.path.join(ROOT, 'tools', 'check.sh'), encoding='utf8').read() if os.path.exists(os.path.join(ROOT, 'tools', 'check.sh')) else ''
     block += [f'tools/check.sh no longer runs {c}' for c in reg.get('required_checks', []) if c not in chk]
-    if block: print('PUBLICATION BLOCKED by the stage gate:'); print('\n'.join('  ' + b for b in block)); return 1
     if part: print('not complete, published before the rule and allowed to be finished step by step (registry.json, sense_reading):\n' + '\n'.join('  ' + x for x in part))
+    if block: print('PUBLICATION BLOCKED by the stage gate:'); print('\n'.join('  ' + b for b in block)); return 1
     print(f'stage gate: ok ({nm - len({x.split()[0] for x in part if wk[x.split()[0]]["state"] == "managed"})} managed text{"s" if nm != 1 else ""} fully checked{f", {len(part)} text{'s' if len(part) != 1 else ''} not complete (above)" if part else ""}; {nl} changed legacy text{"s" if nl != 1 else ""} with every change reviewed; unchanged legacy texts carry no stage credit)'); return 0
 
 if __name__ == '__main__':

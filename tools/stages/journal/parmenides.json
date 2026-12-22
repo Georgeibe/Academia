@@ -2527,7 +2527,7 @@
    "checked": {
     "new_lemmas": 765
    },
-   "commit": "d5e562d",
+   "commit": "7b709825",
    "counts": {
     "accepted": 24,
     "fixed": 0,
@@ -2535,7 +2535,7 @@
     "unresolved": 0
    },
    "data": {
-    "parmenides.json": "1b2451ce1293"
+    "parmenides.json": "ff31747cc98f"
    },
    "date": "2026-12-22",
    "decisions_sha": "e985fec05ce7",
@@ -2553,20 +2553,21 @@
      "expected": 765,
      "found": 24,
      "name": "new_lemmas",
+     "parts": {},
      "program": "tools/stages.py:new_lemmas",
      "program_sha": "7d199232473b",
      "reports": {
       "parmenides": {
-       "path": "/tmp/anagnosis_stages/4babddc8e098/parmenides/A08/parmenides/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/parmenides/A08/parmenides/new_lemmas.tsv",
        "sha": "d32570b77222"
       }
      },
-     "run_id": "f2ac7c731381",
+     "run_id": "9423d20561ef",
      "sources": {}
     }
    ],
-   "receipt_sha": "a324929f90ff",
-   "reports_confirmed": "2026-12-22T12:02:58",
+   "receipt_sha": "8e791dc4dd9d",
+   "reports_confirmed": "2026-12-22T18:29:36",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -3338,7 +3339,7 @@
      "ὅτε": "c998f072997a",
      "ὅτι": "2c5bdfad5860",
      "ὑπάρχω": "2a627257fe55",
-     "ὑπέρ": "7d39e7e9017e",
+     "ὑπέρ": "1e18ca354f62",
      "ὑπερέχω": "6e60d4a5ca10",
      "ὑπερβαίνω": "624a3c825856",
      "ὑποθέω": "de8e8e5ce6a2",

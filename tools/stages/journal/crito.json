@@ -1048,7 +1048,7 @@
    "checked": {
     "new_lemmas": 674
    },
-   "commit": "8885855",
+   "commit": "7b709825",
    "counts": {
     "accepted": 26,
     "fixed": 3,
@@ -1056,9 +1056,9 @@
     "unresolved": 0
    },
    "data": {
-    "crito.json": "6e828875beb0"
+    "crito.json": "d7336008fb60"
    },
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "decisions_sha": "dd312910def9",
    "evidence": "tools/stages/evidence/crito/A08.decisions.tsv",
    "items_sha": "d85b73c02d1a",
@@ -1074,20 +1074,21 @@
      "expected": 674,
      "found": 29,
      "name": "new_lemmas",
+     "parts": {},
      "program": "tools/stages.py:new_lemmas",
      "program_sha": "7d199232473b",
      "reports": {
       "crito": {
-       "path": "/tmp/anagnosis_stages/4babddc8e098/crito/A08/crito/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/crito/A08/crito/new_lemmas.tsv",
        "sha": "0a5e54203345"
       }
      },
-     "run_id": "3f7437a04a51",
+     "run_id": "c7cffc59965b",
      "sources": {}
     }
    ],
-   "receipt_sha": "a0c4675b2913",
-   "reports_confirmed": "2026-12-21T12:00:13",
+   "receipt_sha": "0eb53c2231eb",
+   "reports_confirmed": "2026-12-22T18:29:35",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -1758,7 +1759,7 @@
      "ὅτι": "2c5bdfad5860",
      "ὑγιεινός": "64a2e2e0c728",
      "ὑπάρχω": "2a627257fe55",
-     "ὑπέρ": "7d39e7e9017e",
+     "ὑπέρ": "1e18ca354f62",
      "ὑπέρχομαι": "e84fc40ba004",
      "ὑπακούω": "881dce4ea082",
      "ὑπείκω": "6a5c47399add",

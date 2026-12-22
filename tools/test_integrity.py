@@ -53,6 +53,7 @@ wr('tools/tr_section_moves.tsv', MV.replace('A rule', 'A custom')); ok('… a li
 for name, q in (('a word lost with the move', two('Soc. What is law?', 'Hipp. Rule. Soc. Law?')), ('a comma changed', two('Soc. What is law?', 'Hipp. A rule, Soc. Law?')), ('a speech doubled', two('Soc. What is law? Hipp. A rule.', 'Hipp. A rule. Soc. Law?')), ('two speeches exchanged', two('Soc. What is law?', 'Soc. Law? Hipp. A rule.'))):
     wr('data/demo.json', q); ok(f'{name} → refused', run() == 1)
 wr('data/demo.json', two('Soc. What is law? Hipp. A rule.', 'Socrates. Law?')); ok('a changed word without a line → refused', run() == 1); wr('tools/tr_typos.tsv', 'demo\ten\t17b\tSoc. Law?\tSocrates. Law?\ttypo\n'); ok('… the move is still logged, but the cut fell back → refused', run() == 1); wr('tools/tr_section_moves.tsv', ''); ok('… with its line in tr_typos.tsv → accepted', run() == 0)
+y_ = two('Soc. What is law? Hipp. A rule.', 'Socrates. Law?'); y_['TA'] = {'en': ['17b']}; wr('data/demo.json', y_); wr('tools/tr_added.tsv', '# none\n'); ok('a section marked as added by an AI without a line → refused', run() == 1); wr('tools/tr_added.tsv', 'demo|en|17b|x\n'); ok('… with its line → accepted', run() == 0)
 wr('data/demo.json', two('Socrates. What is law? Hipp. A rule.', 'Socrates. Law?')); ok('… the line covers its own section only', run() == 1)
 x = two('Soc. What is law? Hipp. A rule.', 'Soc. Law?'); x['tr'] = {}; wr('data/demo.json', x); ok('a translation removed → refused', run() == 1)
 # --- words of a section put in their right place (Rouse 81.11): the same words, the text unchanged
@@ -89,6 +90,29 @@ rep = os.path.join(T, 'rep.tsv'); os.environ['ANAGNOSIS_CHECK_REPORT'] = rep; ch
 q = subprocess.run([sys.executable, os.path.join(H, "check_summary.py"), rep, "1"], capture_output=True, text=True); ok("summary for GitHub: failure on top, a check that did not run is named with a warning", q.stdout.startswith("## FAILED") and "| verb tables against Lemming | **not run** |" in q.stdout and "::warning title=Check not run: verb tables against Lemming" in q.stderr, q.stdout[:300])
 ok('check.sh: the report names every check with its state', r['verb tables against Lemming'] == 'not run' and r['data structure'] == 'FAILED' and r['decisions'] == 'passed' and len(r) > 20, r)
 q = chk('[[ "$1" == *test_browser* ]] && exit 2; exit 0'); ok('check.sh: no browser → 3', q[0] == 3, q); ok('check.sh --no-browser → 3', chk('exit 0', '--no-browser')[0] == 3)
+# what the gate demands: a producer, a built-in check or a tool taken out of the registry must be taken out here too, on purpose
+import stages as ST
+ST.ROOT = os.path.dirname(H); ST.SD = os.path.join(ST.ROOT, 'tools', 'stages'); os.environ.pop('ANAGNOSIS_ROOT', None)       # the real site, not the demo above
+DEMAND = {('plato', 'A02'): 'mtp burnet', ('plato', 'A03'): 'signs', ('plato', 'A05'): 'speakers speech_cuts cuts +cuts_read +tr_read', ('prose', 'A02'): 'edition print punct', ('prose', 'A05'): 'cuts +tr_read',
+          ('plato', 'A06'): 'morpheus lemming', ('prose', 'A06'): 'morpheus lemming', ('plato', 'A01'): 'align', ('prose', 'A01'): 'align', ('plato', 'A08'): 'new_lemmas +glosses', ('prose', 'A08'): 'new_lemmas +glosses', ('plato', 'A12'): 'grammar', ('prose', 'A12'): 'grammar'}
+REGI = ST.registry()
+for (prof, sid), want in DEMAND.items():
+    w0 = next(w_ for w_, v in ST.works().items() if v['profile'] == prof); st_ = ST.stage(REGI, w0, sid); have = {p['name'] for p in st_.get('producers', [])} | {'+' + b for b in st_.get('builtin', [])}
+    ok(f'registry: {prof} {sid} demands {want}', set(want.split()) <= have, sorted(have))
+ok('registry: Plato is compared with --dialogue, prose with the full sensitivity', '--dialogue' in next(p['cmd'] for p in ST.stage(REGI, 'crito', 'A05')['producers'] if p['name'] == 'cuts') and '--dialogue' not in next(p['cmd'] for p in ST.stage(REGI, 'anabasis', 'A05')['producers'] if p['name'] == 'cuts'))
+import tr_align as TA_
+full, talk = len(TA_.cuts('apology', ['en'])[0]), len(TA_.cuts('apology', ['en'], TA_.DIALOGUE_GAIN, ends=False)[0]); q = subprocess.run([sys.executable, os.path.join(H, 'tr_align.py'), '--greek', '--dialogue', 'apology', 'en'], capture_output=True, text=True).stdout
+ok('tr_align --dialogue is the milder setting and is what the option gives', talk < full and f'reported {talk}\n' in q, (talk, full, q[-60:]))
+keep = ST.rows; ST.rows = lambda p, sep='|': [] if p.endswith('checks.tsv') else keep(p, sep); e_ = ST.chk_cuts_read('crito')[0]; ST.rows = keep; ok('cuts_read: without its lines in the ledger a managed text is refused, with them it passes', len(e_) == 2 and not ST.chk_cuts_read('crito')[0], e_)
+# sections of a translation added by an AI: the table, the data and the fingerprint
+WANT = {}
+for l in open(os.path.join(H, 'tr_added.tsv'), encoding='utf8'):
+    if l.strip() and l[0] != '#': r_ = l.split('|'); WANT.setdefault(r_[0], {}).setdefault(r_[1], []).append(r_[2])
+import glob
+HAVE = {os.path.basename(f)[:-5]: d_['TA'] for f in glob.glob(os.path.join(H, '..', 'data', '*.json')) for d_ in [json.load(open(f, encoding='utf8'))] if isinstance(d_, dict) and d_.get('TA')}
+ok('sections added by an AI: marked in the data as in tr_added.tsv', WANT == HAVE, (WANT, HAVE))
+x_ = two('Soc. What is law?', 'Law.'); f0 = ST.fingerprints('demo', [('', x_)], {'gov': {}, 'par': {}})['tr']; x_['TA'] = {'en': ['17b']}; f1 = ST.fingerprints('demo', [('', x_)], {'gov': {}, 'par': {}})['tr']; ok('the mark belongs to the fingerprint of its section only', f0['en:17b'] != f1['en:17b'] and f0['en:17a'] == f1['en:17a'])
+open(os.path.join(T, 'r3.tsv'), 'w').write('data\tpassed\t\nbrowser\tnot run\tno browser\n'); q = subprocess.run([sys.executable, os.path.join(H, 'check_summary.py'), os.path.join(T, 'r3.tsv'), '3'], capture_output=True, text=True); ok('summary: a check that did not run is no pass', q.stdout.startswith('## INCOMPLETE') and '1 passed' in q.stdout and '1 not run' in q.stdout, q.stdout[:200])
 # logged corrections must be in the data: a merge that falls back to main looks like "no change" to a comparison with main
 Z = os.path.join(T, 'log'); LG = lambda greek, tr: (w('log/data/demo.json', json.dumps({'pages': [['1', [[1, 'α', [1, 1]], [2, greek, [2, 3]]]]], 'tr': {'en': {'1.1': 'a', '1.2': tr}}})), D.logged(Z))[1]
 w('log/tools/tr_section_moves.tsv', 'demo\ten\t1.2 now starts «old» (+1 words)\ndemo\ten\t1.2 now starts «right words» (-2 words)\n'); w('log/tools/text_corrections.tsv', 'demo|1.2|x|τὸν βίον|k|s|r\ndemo|1.2|βίον|βίον [ὅλον]|k|s|r\n')
