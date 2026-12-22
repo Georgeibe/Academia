@@ -361,13 +361,14 @@ for line in open(os.path.join(here, 'critical_signs.tsv'), encoding='utf-8'):
     if sc is None: continue
     op, cl = ('[', ']') if sign == 'deleted' else ('⟨', '⟩')
     prev = status[len('in our text after '):] if 'after' in status else ''
+    prev, _, nth = prev.partition('#'); nth = int(nth or 1)       # "after τοῦ#2" = the 2nd place of the section with the same words
     txt = unicodedata.normalize('NFC', sc[1])
-    pat = (re.escape(prev) + r'(\s+)' if prev else r'^(\s*)') + re.escape(words)
-    if re.search((re.escape(prev) + r'\s+' if prev else r'^\s*') + re.escape(op + words), txt): continue
-    m = re.search(pat, txt)
-    if not m: print('critical sign: not found', t, sec, sign, words); continue
-    i = m.end() - len(words)
-    sc[1] = txt[:i] + op + words + cl + txt[m.end():]
+    _w = r'[\[⟨]?' + re.escape(words) + r'[\]⟩]?'                    # the words with or without the sign already shown
+    ms = list(re.finditer((r'(?<!\S)' + re.escape(prev) + r'\s+' if prev else r'^\s*') + r'(' + _w + r')(?![\w’])', txt))
+    if len(ms) < nth: print('critical sign: not found', t, sec, sign, words); continue
+    m = ms[nth - 1]
+    if m.group(1) == op + words + cl: continue
+    sc[1] = txt[:m.start(1)] + op + words + cl + txt[m.end(1):]
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 # ---------- corrections of the Greek text itself (tools/text_corrections.tsv; EDITORIAL.md) ----------

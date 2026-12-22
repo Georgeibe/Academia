@@ -21,7 +21,7 @@ for t in PLATO:
             txt = LAB.sub(' ', nfc(s['text']))
             # MTP tokens with their sign, aligned with our words: a deleted/added word that aligns with one of ours is in our text
             A = []   # (plain word, sign, group id)
-            g = 0; mode = ''
+            g = 0; mode = ''; tail = {}
             for m in re.finditer(r'[⟦⟧⟨⟩†]|[^\s⟦⟧⟨⟩†]+', txt):
                 x = m.group()
                 if x in '⟦⟨': mode = 'deleted' if x == '⟦' else 'added'; g += 1; continue
@@ -29,7 +29,7 @@ for t in PLATO:
                 if x == '†':
                     if A: A[-1] = (A[-1][0], A[-1][1] or 'crux', A[-1][2] if A[-1][1] else -1)
                     continue
-                for w in plain(x): A.append((w, mode, g if mode else 0))
+                for w in plain(x): A.append((w, mode, g if mode else 0)); tail[len(A) - 1] = bool(re.search(r'[^\w’]$', x))   # does the sign enclose the punctuation after the word?
             # brackets our text already shows (an earlier run) are not part of the words: without this a second run reads '[λόγους]' as the word and the brackets are doubled
             ow = [w for w in re.findall(r'\S+', re.sub(r'[\[\]⟨⟩]', '', ours))]
             B = [(plain(w)[0] if plain(w) else '', w) for w in ow]
@@ -50,7 +50,12 @@ for t in PLATO:
                     js = [where[i] for i in idx]
                     if js == list(range(js[0], js[0] + len(js))):
                         prev = B[js[0] - 1][1] if js[0] else ''
-                        rows.append([t, ref, sg, ' '.join(B[j][1] for j in js), 'in our text' + (f' after {prev}' if prev else ' at the start')]); continue
+                        ws = ' '.join(B[j][1] for j in js)
+                        if not tail.get(idx[-1]): ws = re.sub(r'[^\w’]+$', '', ws)
+                        # "after τοῦ#2": the words follow the 2nd of several identical places of the section (Prm. 162a: τοῦ μὴ occurs twice)
+                        same = [j for j in range(len(B)) if j + len(js) <= len(B) and [x[0] for x in B[j:j + len(js)]] == [B[x][0] for x in js] and (B[j - 1][1] if j else '') == prev]
+                        nth = f'#{same.index(js[0]) + 1}' if len(same) > 1 else ''
+                        rows.append([t, ref, sg, ws, 'in our text' + (f' after {prev}{nth}' if prev else ' at the start')]); continue
                 rows.append([t, ref, sg, words, 'not in our text' if not any(i in where for i in idx) else 'partly in our text'])
 # texts already in the file keep their lines: once the brackets are shown in our text, a new run would misread them
 CS = os.path.join(ROOT, 'tools', 'critical_signs.tsv')
