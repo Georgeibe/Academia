@@ -1,10 +1,10 @@
 {
- "commit": "fad5ab3",
+ "commit": "56bce37b",
  "data": {
-  "phaedrus.json": "91e069691332"
+  "phaedrus.json": "996fc8b31fa0"
  },
  "date": "2026-12-22",
- "items_sha": "6c7473b348a1",
+ "items_sha": "69ebc8b2a6cd",
  "mode": "delta",
  "producers": [
   {
@@ -17,19 +17,20 @@
    "expected": 2191,
    "found": 300,
    "name": "new_lemmas",
+   "parts": {},
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "phaedrus": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/phaedrus/A08/phaedrus/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/phaedrus/A08/phaedrus/new_lemmas.tsv",
      "sha": "214cfdaa8da0"
     }
    },
-   "run_id": "324808c3f565",
+   "run_id": "355b792facdf",
    "sources": {}
   }
  ],
- "run_id": "324808c3f565",
+ "run_id": "355b792facdf",
  "snapshot": {
   "lemmas": {
    "Αἰγύπτιος": "b3b2d7f14151",
@@ -2219,7 +2220,7 @@
    "ὑδάτιον": "f19096f5defb",
    "ὑμνέω": "130df8fa2609",
    "ὑπάρχω": "2a627257fe55",
-   "ὑπέρ": "7d39e7e9017e",
+   "ὑπέρ": "1e18ca354f62",
    "ὑπέρτερος": "9b20376ed749",
    "ὑπέρχομαι": "e84fc40ba004",
    "ὑπείκω": "6a5c47399add",

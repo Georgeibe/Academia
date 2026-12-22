@@ -1,10 +1,10 @@
 {
- "commit": "fad5ab3",
+ "commit": "56bce37b",
  "data": {
-  "theaetetus.json": "28f305d84132"
+  "theaetetus.json": "d1626165e3ad"
  },
  "date": "2026-12-22",
- "items_sha": "811e8f972b8a",
+ "items_sha": "11f9efa3aad4",
  "mode": "delta",
  "producers": [
   {
@@ -17,19 +17,20 @@
    "expected": 1987,
    "found": 235,
    "name": "new_lemmas",
+   "parts": {},
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "theaetetus": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A08/theaetetus/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/theaetetus/A08/theaetetus/new_lemmas.tsv",
      "sha": "5a014d6e4a1d"
     }
    },
-   "run_id": "ec0a489ad6a8",
+   "run_id": "0e0ca718daed",
    "sources": {}
   }
  ],
- "run_id": "ec0a489ad6a8",
+ "run_id": "0e0ca718daed",
  "snapshot": {
   "lemmas": {
    "Εὐκλείδης": "ad57e2fe337d",
@@ -2013,7 +2014,7 @@
    "ὑμνέω": "130df8fa2609",
    "ὑπάρχω": "2a627257fe55",
    "ὑπένερθε": "da1d1a9d1d7d",
-   "ὑπέρ": "7d39e7e9017e",
+   "ὑπέρ": "1e18ca354f62",
    "ὑπέρευ": "6585c7db4524",
    "ὑπέρχομαι": "e84fc40ba004",
    "ὑπέχω": "c9d21d6dc186",

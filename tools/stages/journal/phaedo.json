@@ -3547,20 +3547,20 @@
    "checked": {
     "new_lemmas": 1884
    },
-   "commit": "fad5ab3",
+   "commit": "56bce37b",
    "counts": {
-    "accepted": 3,
+    "accepted": 4,
     "fixed": 0,
-    "found": 3,
+    "found": 4,
     "unresolved": 0
    },
    "data": {
-    "phaedo.json": "162bbde2d9f1"
+    "phaedo.json": "8964f887d0cb"
    },
    "date": "2026-12-22",
-   "decisions_sha": "cc5b551ae450",
+   "decisions_sha": "d2f50217da2f",
    "evidence": "tools/stages/evidence/phaedo/A08.decisions.tsv",
-   "items_sha": "8a6eec355448",
+   "items_sha": "c4bb8934f58a",
    "mode": "delta",
    "producers": [
     {
@@ -3573,20 +3573,21 @@
      "expected": 1884,
      "found": 177,
      "name": "new_lemmas",
+     "parts": {},
      "program": "tools/stages.py:new_lemmas",
      "program_sha": "7d199232473b",
      "reports": {
       "phaedo": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/phaedo/A08/phaedo/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/phaedo/A08/phaedo/new_lemmas.tsv",
        "sha": "5a1b1540998b"
       }
      },
-     "run_id": "8c7180aefa34",
+     "run_id": "41089002452a",
      "sources": {}
     }
    ],
-   "receipt_sha": "d07a9ed881d9",
-   "reports_confirmed": "2026-12-22T13:19:17",
+   "receipt_sha": "8ed59a9f0e6c",
+   "reports_confirmed": "2026-12-22T18:28:42",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -5458,7 +5459,7 @@
      "ὑγρός": "12a42bbbf9e4",
      "ὑπάρχω": "2a627257fe55",
      "ὑπέξειμι (εἶμι)": "a6021f9d5dc3",
-     "ὑπέρ": "7d39e7e9017e",
+     "ὑπέρ": "1e18ca354f62",
      "ὑπέχω": "c9d21d6dc186",
      "ὑπακούω": "881dce4ea082",
      "ὑπεκτρέπω": "84eaf0cc57ef",
@@ -5525,16 +5526,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "5de158e07070",
+    "tools/provenance.py": "6469abd2451e",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 22511,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "fad5ab3",
+   "commit": "56bce37b",
    "data": {
-    "phaedo.json": "162bbde2d9f1"
+    "phaedo.json": "8964f887d0cb"
    },
    "date": "2026-12-22",
    "evidence": "tools/stages/evidence/phaedo/A09.log",
@@ -5542,7 +5543,7 @@
     "provenance": 0,
     "python3 tools/test_provenance.py": 0
    },
-   "log_sha": "a6e4914b792b",
+   "log_sha": "e28cf8e3ec69",
    "rules": {
     "tools/review_log.tsv": "5560ee7c7946"
    },

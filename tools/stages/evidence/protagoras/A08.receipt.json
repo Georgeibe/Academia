@@ -1,10 +1,10 @@
 {
- "commit": "fad5ab3",
+ "commit": "56bce37b",
  "data": {
-  "protagoras.json": "014443377f30"
+  "protagoras.json": "51df9a2d3cad"
  },
  "date": "2026-12-22",
- "items_sha": "1d752c7940c2",
+ "items_sha": "a3203ff6e989",
  "mode": "delta",
  "producers": [
   {
@@ -17,23 +17,24 @@
    "expected": 1661,
    "found": 125,
    "name": "new_lemmas",
+   "parts": {},
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "protagoras": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/protagoras/A08/protagoras/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/protagoras/A08/protagoras/new_lemmas.tsv",
      "sha": "88a006f58636"
     }
    },
-   "run_id": "343cb905090b",
+   "run_id": "ed7f5fca226e",
    "sources": {}
   }
  ],
- "run_id": "343cb905090b",
+ "run_id": "ed7f5fca226e",
  "snapshot": {
   "lemmas": {
    ";τίς": "00159f478914",
-   "G": "1c1a2ac68058",
+   "G": "a5c48b47bedd",
    "Gv": "f7ea3b1285c4",
    "Βίας": "0d1bb78699cf",
    "Γιγνώσκων": "2ec69760cfdc",
@@ -1518,7 +1519,7 @@
    "ἔνδον": "4684ad7dc61c",
    "ἔνειμι": "65a8ab32b42a",
    "ἔνθα": "b6ed52a03a0d",
-   "ἔνθεν": "d886b9502874",
+   "ἔνθεν": "952a6f32265c",
    "ἔνιοι": "c91300dec963",
    "ἔντεχνος": "d1ae31ba824f",
    "ἔξαρνος": "8f5db8f14de4",
@@ -1689,7 +1690,7 @@
    "ὑμέτερος": "72abc52f65c3",
    "ὑμνέω": "130df8fa2609",
    "ὑπάρχω": "2a627257fe55",
-   "ὑπέρ": "7d39e7e9017e",
+   "ὑπέρ": "1e18ca354f62",
    "ὑπέχω": "c9d21d6dc186",
    "ὑπακούω": "881dce4ea082",
    "ὑπερβάλλω": "045f1c1520ff",

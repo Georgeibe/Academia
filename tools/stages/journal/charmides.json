@@ -1697,20 +1697,20 @@
    "checked": {
     "new_lemmas": 877
    },
-   "commit": "e62112b",
+   "commit": "56bce37b",
    "counts": {
-    "accepted": 1,
+    "accepted": 2,
     "fixed": 1,
-    "found": 2,
+    "found": 3,
     "unresolved": 0
    },
    "data": {
-    "charmides.json": "59a1a653d58d"
+    "charmides.json": "37a5ac47cbf0"
    },
    "date": "2026-12-22",
-   "decisions_sha": "b97ddf81a9d6",
+   "decisions_sha": "a8dde9388f22",
    "evidence": "tools/stages/evidence/charmides/A08.decisions.tsv",
-   "items_sha": "4ff71831e96c",
+   "items_sha": "a18ed1330ce3",
    "mode": "delta",
    "producers": [
     {
@@ -1723,20 +1723,21 @@
      "expected": 877,
      "found": 35,
      "name": "new_lemmas",
+     "parts": {},
      "program": "tools/stages.py:new_lemmas",
      "program_sha": "7d199232473b",
      "reports": {
       "charmides": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/charmides/A08/charmides/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/charmides/A08/charmides/new_lemmas.tsv",
        "sha": "c6b04ab7c3d0"
       }
      },
-     "run_id": "562acae3a705",
+     "run_id": "eb3580fe4cfb",
      "sources": {}
     }
    ],
-   "receipt_sha": "4831b9c467d4",
-   "reports_confirmed": "2026-12-22T15:38:22",
+   "receipt_sha": "545688a1c3f1",
+   "reports_confirmed": "2026-12-22T18:28:44",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -2621,7 +2622,7 @@
      "ὑγιεινός": "64a2e2e0c728",
      "ὑμέτερος": "72abc52f65c3",
      "ὑπάρχω": "2a627257fe55",
-     "ὑπέρ": "7d39e7e9017e",
+     "ὑπέρ": "1e18ca354f62",
      "ὑπέχω": "c9d21d6dc186",
      "ὑπερφυής": "864743c4e8dc",
      "ὑποβαίνω": "d68cde84be42",
@@ -2663,16 +2664,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "5de158e07070",
+    "tools/provenance.py": "6469abd2451e",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 8397,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "fad5ab3",
+   "commit": "56bce37b",
    "data": {
-    "charmides.json": "1139cf1470dd"
+    "charmides.json": "37a5ac47cbf0"
    },
    "date": "2026-12-22",
    "evidence": "tools/stages/evidence/charmides/A09.log",
@@ -2680,7 +2681,7 @@
     "provenance": 0,
     "python3 tools/test_provenance.py": 0
    },
-   "log_sha": "1c70446f3443",
+   "log_sha": "5368753875ba",
    "rules": {
     "tools/review_log.tsv": "334be9380521"
    },

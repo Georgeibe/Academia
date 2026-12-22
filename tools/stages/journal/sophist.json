@@ -3137,20 +3137,20 @@
    "checked": {
     "new_lemmas": 1551
    },
-   "commit": "e62112b",
+   "commit": "56bce37b",
    "counts": {
-    "accepted": 3,
+    "accepted": 5,
     "fixed": 3,
-    "found": 6,
+    "found": 8,
     "unresolved": 0
    },
    "data": {
-    "sophist.json": "ff8c9d834c65"
+    "sophist.json": "0ca7cf2973f4"
    },
    "date": "2026-12-22",
-   "decisions_sha": "85e1931cc72f",
+   "decisions_sha": "6a698ccc3ecd",
    "evidence": "tools/stages/evidence/sophist/A08.decisions.tsv",
-   "items_sha": "b1781f1038a6",
+   "items_sha": "6c16bf426140",
    "mode": "delta",
    "producers": [
     {
@@ -3163,20 +3163,21 @@
      "expected": 1551,
      "found": 193,
      "name": "new_lemmas",
+     "parts": {},
      "program": "tools/stages.py:new_lemmas",
      "program_sha": "7d199232473b",
      "reports": {
       "sophist": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A08/sophist/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/sophist/A08/sophist/new_lemmas.tsv",
        "sha": "6c3e433f957d"
       }
      },
-     "run_id": "5f449e0168bb",
+     "run_id": "c608b1b9c3f4",
      "sources": {}
     }
    ],
-   "receipt_sha": "dd9a771709bf",
-   "reports_confirmed": "2026-12-22T15:38:24",
+   "receipt_sha": "a53b4adf60ac",
+   "reports_confirmed": "2026-12-22T18:28:49",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -4597,7 +4598,7 @@
      "ἔμψυχος": "554677e75b5c",
      "ἔνδοξος": "cf3d5b30e70b",
      "ἔνειμι": "65a8ab32b42a",
-     "ἔνθεν": "d886b9502874",
+     "ἔνθεν": "952a6f32265c",
      "ἔνιοι": "c91300dec963",
      "ἔνοχος": "894fb73fd74e",
      "ἔντεχνος": "d1ae31ba824f",
@@ -4738,7 +4739,7 @@
      "ὑγιής": "d24c9d73a356",
      "ὑγρός": "12a42bbbf9e4",
      "ὑπάρχω": "2a627257fe55",
-     "ὑπέρ": "7d39e7e9017e",
+     "ὑπέρ": "1e18ca354f62",
      "ὑπακουστέον": "b10c88898267",
      "ὑπακουστέος": "2c4e8b20e003",
      "ὑπακούω": "881dce4ea082",
@@ -4791,16 +4792,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "5de158e07070",
+    "tools/provenance.py": "6469abd2451e",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 16142,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "fad5ab3",
+   "commit": "56bce37b",
    "data": {
-    "sophist.json": "2646d1923346"
+    "sophist.json": "0ca7cf2973f4"
    },
    "date": "2026-12-22",
    "evidence": "tools/stages/evidence/sophist/A09.log",
@@ -4808,7 +4809,7 @@
     "provenance": 0,
     "python3 tools/test_provenance.py": 0
    },
-   "log_sha": "bd674696b540",
+   "log_sha": "1a56baf8372f",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },

@@ -1667,20 +1667,20 @@
    "checked": {
     "new_lemmas": 906
    },
-   "commit": "fad5ab3",
+   "commit": "56bce37b",
    "counts": {
-    "accepted": 2,
+    "accepted": 3,
     "fixed": 0,
-    "found": 2,
+    "found": 3,
     "unresolved": 0
    },
    "data": {
-    "laches.json": "a1fa57ee2b31"
+    "laches.json": "0b2d05196fe0"
    },
    "date": "2026-12-22",
-   "decisions_sha": "dce271aff778",
+   "decisions_sha": "5b7a08161ea2",
    "evidence": "tools/stages/evidence/laches/A08.decisions.tsv",
-   "items_sha": "f58b7e1735c6",
+   "items_sha": "111be1957925",
    "mode": "delta",
    "producers": [
     {
@@ -1693,20 +1693,21 @@
      "expected": 906,
      "found": 32,
      "name": "new_lemmas",
+     "parts": {},
      "program": "tools/stages.py:new_lemmas",
      "program_sha": "7d199232473b",
      "reports": {
       "laches": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/laches/A08/laches/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/laches/A08/laches/new_lemmas.tsv",
        "sha": "0b23e81e807c"
       }
      },
-     "run_id": "477778b1e3f6",
+     "run_id": "8ad9d95ccffc",
      "sources": {}
     }
    ],
-   "receipt_sha": "7feaa2af13f6",
-   "reports_confirmed": "2026-12-22T13:19:26",
+   "receipt_sha": "0d9637629cb7",
+   "reports_confirmed": "2026-12-22T18:28:43",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -2613,7 +2614,7 @@
      "ὑγιεινός": "64a2e2e0c728",
      "ὑμέτερος": "72abc52f65c3",
      "ὑπάρχω": "2a627257fe55",
-     "ὑπέρ": "7d39e7e9017e",
+     "ὑπέρ": "1e18ca354f62",
      "ὑπαισχύνομαι": "bb3b738f5f30",
      "ὑπακούω": "881dce4ea082",
      "ὑπαλείφω": "7fbf6ae544e5",
@@ -2646,16 +2647,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "5de158e07070",
+    "tools/provenance.py": "6469abd2451e",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 7738,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "fad5ab3",
+   "commit": "56bce37b",
    "data": {
-    "laches.json": "a1fa57ee2b31"
+    "laches.json": "0b2d05196fe0"
    },
    "date": "2026-12-22",
    "evidence": "tools/stages/evidence/laches/A09.log",
@@ -2663,7 +2664,7 @@
     "provenance": 0,
     "python3 tools/test_provenance.py": 0
    },
-   "log_sha": "5289b1db0986",
+   "log_sha": "e7ad6f10fa30",
    "rules": {
     "tools/review_log.tsv": "3980bd61ca86"
    },

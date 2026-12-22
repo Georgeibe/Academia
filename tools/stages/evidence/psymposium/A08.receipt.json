@@ -1,10 +1,10 @@
 {
- "commit": "fad5ab3",
+ "commit": "56bce37b",
  "data": {
-  "psymposium.json": "249a7c69603f"
+  "psymposium.json": "ec6ddfd9dde3"
  },
  "date": "2026-12-22",
- "items_sha": "1d752c7940c2",
+ "items_sha": "3b5b12095052",
  "mode": "delta",
  "producers": [
   {
@@ -17,23 +17,24 @@
    "expected": 1883,
    "found": 167,
    "name": "new_lemmas",
+   "parts": {},
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "psymposium": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/psymposium/A08/psymposium/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/psymposium/A08/psymposium/new_lemmas.tsv",
      "sha": "61eb152ee11d"
     }
    },
-   "run_id": "a7e47f95cbe9",
+   "run_id": "8e42cba2fe14",
    "sources": {}
   }
  ],
- "run_id": "a7e47f95cbe9",
+ "run_id": "8e42cba2fe14",
  "snapshot": {
   "lemmas": {
    ";τίς": "00159f478914",
-   "G": "1c1a2ac68058",
+   "G": "a5c48b47bedd",
    "Gv": "f7ea3b1285c4",
    "Αἰσχύλος": "14bd765c7670",
    "Αἴας": "6fea302a18d9",
@@ -1914,7 +1915,7 @@
    "ὑμέτερος": "72abc52f65c3",
    "ὑμνέω": "130df8fa2609",
    "ὑπάρχω": "2a627257fe55",
-   "ὑπέρ": "7d39e7e9017e",
+   "ὑπέρ": "1e18ca354f62",
    "ὑπαίθριος": "361ee994d111",
    "ὑπακούω": "881dce4ea082",
    "ὑπεκρέω": "0c118e74d52a",

@@ -1,10 +1,10 @@
 {
- "commit": "fad5ab3",
+ "commit": "56bce37b",
  "data": {
-  "phaedo.json": "162bbde2d9f1"
+  "phaedo.json": "8964f887d0cb"
  },
  "date": "2026-12-22",
- "items_sha": "8a6eec355448",
+ "items_sha": "c4bb8934f58a",
  "mode": "delta",
  "producers": [
   {
@@ -17,19 +17,20 @@
    "expected": 1884,
    "found": 177,
    "name": "new_lemmas",
+   "parts": {},
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "phaedo": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/phaedo/A08/phaedo/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/phaedo/A08/phaedo/new_lemmas.tsv",
      "sha": "5a1b1540998b"
     }
    },
-   "run_id": "8c7180aefa34",
+   "run_id": "41089002452a",
    "sources": {}
   }
  ],
- "run_id": "8c7180aefa34",
+ "run_id": "41089002452a",
  "snapshot": {
   "lemmas": {
    "g": "71d6882d71e4",
@@ -1900,7 +1901,7 @@
    "ὑγρός": "12a42bbbf9e4",
    "ὑπάρχω": "2a627257fe55",
    "ὑπέξειμι (εἶμι)": "a6021f9d5dc3",
-   "ὑπέρ": "7d39e7e9017e",
+   "ὑπέρ": "1e18ca354f62",
    "ὑπέχω": "c9d21d6dc186",
    "ὑπακούω": "881dce4ea082",
    "ὑπεκτρέπω": "84eaf0cc57ef",

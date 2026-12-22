@@ -3947,20 +3947,20 @@
    "checked": {
     "new_lemmas": 1987
    },
-   "commit": "fad5ab3",
+   "commit": "56bce37b",
    "counts": {
-    "accepted": 1,
+    "accepted": 2,
     "fixed": 0,
-    "found": 1,
+    "found": 2,
     "unresolved": 0
    },
    "data": {
-    "theaetetus.json": "28f305d84132"
+    "theaetetus.json": "d1626165e3ad"
    },
    "date": "2026-12-22",
-   "decisions_sha": "0734239df0da",
+   "decisions_sha": "c44b0060e1fb",
    "evidence": "tools/stages/evidence/theaetetus/A08.decisions.tsv",
-   "items_sha": "811e8f972b8a",
+   "items_sha": "11f9efa3aad4",
    "mode": "delta",
    "producers": [
     {
@@ -3973,20 +3973,21 @@
      "expected": 1987,
      "found": 235,
      "name": "new_lemmas",
+     "parts": {},
      "program": "tools/stages.py:new_lemmas",
      "program_sha": "7d199232473b",
      "reports": {
       "theaetetus": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A08/theaetetus/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/theaetetus/A08/theaetetus/new_lemmas.tsv",
        "sha": "5a014d6e4a1d"
       }
      },
-     "run_id": "ec0a489ad6a8",
+     "run_id": "0e0ca718daed",
      "sources": {}
     }
    ],
-   "receipt_sha": "c221b8ea0198",
-   "reports_confirmed": "2026-12-22T13:19:49",
+   "receipt_sha": "4883167fd19d",
+   "reports_confirmed": "2026-12-22T18:28:48",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -5971,7 +5972,7 @@
      "ὑμνέω": "130df8fa2609",
      "ὑπάρχω": "2a627257fe55",
      "ὑπένερθε": "da1d1a9d1d7d",
-     "ὑπέρ": "7d39e7e9017e",
+     "ὑπέρ": "1e18ca354f62",
      "ὑπέρευ": "6585c7db4524",
      "ὑπέρχομαι": "e84fc40ba004",
      "ὑπέχω": "c9d21d6dc186",
@@ -6054,16 +6055,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "5de158e07070",
+    "tools/provenance.py": "6469abd2451e",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 22752,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "e22dd0a",
+   "commit": "56bce37b",
    "data": {
-    "theaetetus.json": "bddde8fb187c"
+    "theaetetus.json": "d1626165e3ad"
    },
    "date": "2026-12-22",
    "evidence": "tools/stages/evidence/theaetetus/A09.log",
@@ -6071,7 +6072,7 @@
     "provenance": 0,
     "python3 tools/test_provenance.py": 0
    },
-   "log_sha": "2b34a6a3d5c4",
+   "log_sha": "8c056e95ed3f",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },

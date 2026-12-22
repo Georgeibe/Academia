@@ -2027,20 +2027,20 @@
    "checked": {
     "new_lemmas": 903
    },
-   "commit": "fad5ab3",
+   "commit": "56bce37b",
    "counts": {
-    "accepted": 0,
+    "accepted": 1,
     "fixed": 0,
-    "found": 0,
+    "found": 1,
     "unresolved": 0
    },
    "data": {
-    "meno.json": "1c1962344eca"
+    "meno.json": "0a444be76848"
    },
    "date": "2026-12-22",
-   "decisions_sha": null,
+   "decisions_sha": "4856064a1896",
    "evidence": "tools/stages/evidence/meno/A08.decisions.tsv",
-   "items_sha": "1d752c7940c2",
+   "items_sha": "a7c64a58b90f",
    "mode": "delta",
    "producers": [
     {
@@ -2053,20 +2053,21 @@
      "expected": 903,
      "found": 47,
      "name": "new_lemmas",
+     "parts": {},
      "program": "tools/stages.py:new_lemmas",
      "program_sha": "7d199232473b",
      "reports": {
       "meno": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/meno/A08/meno/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/meno/A08/meno/new_lemmas.tsv",
        "sha": "6d6ccb867d5c"
       }
      },
-     "run_id": "66fcbe2e1708",
+     "run_id": "f8ab61d193c5",
      "sources": {}
     }
    ],
-   "receipt_sha": "9ea98084ddb6",
-   "reports_confirmed": "2026-12-22T13:19:36",
+   "receipt_sha": "fdad566a460b",
+   "reports_confirmed": "2026-12-22T18:28:45",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -2970,7 +2971,7 @@
      "ὑγίεια": "e7b90c4dba5e",
      "ὑγιής": "d24c9d73a356",
      "ὑπάρχω": "2a627257fe55",
-     "ὑπέρ": "7d39e7e9017e",
+     "ὑπέρ": "1e18ca354f62",
      "ὑπερήφανος": "650539bc32b6",
      "ὑπισχνέομαι": "9007c630304f",
      "ὑποδέχομαι": "951a74c7c02d",
@@ -3006,16 +3007,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "5de158e07070",
+    "tools/provenance.py": "6469abd2451e",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 9806,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "fad5ab3",
+   "commit": "56bce37b",
    "data": {
-    "meno.json": "1c1962344eca"
+    "meno.json": "0a444be76848"
    },
    "date": "2026-12-22",
    "evidence": "tools/stages/evidence/meno/A09.log",
@@ -3023,7 +3024,7 @@
     "provenance": 0,
     "python3 tools/test_provenance.py": 0
    },
-   "log_sha": "eed4a88a8ac6",
+   "log_sha": "fcc9c347023b",
    "rules": {
     "tools/review_log.tsv": "e10ddcf2c6f8"
    },

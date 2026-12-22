@@ -1,10 +1,10 @@
 {
- "commit": "e62112b",
+ "commit": "56bce37b",
  "data": {
-  "sophist.json": "ff8c9d834c65"
+  "sophist.json": "0ca7cf2973f4"
  },
  "date": "2026-12-22",
- "items_sha": "b1781f1038a6",
+ "items_sha": "6c16bf426140",
  "mode": "delta",
  "producers": [
   {
@@ -17,19 +17,20 @@
    "expected": 1551,
    "found": 193,
    "name": "new_lemmas",
+   "parts": {},
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "sophist": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A08/sophist/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/sophist/A08/sophist/new_lemmas.tsv",
      "sha": "6c3e433f957d"
     }
    },
-   "run_id": "5f449e0168bb",
+   "run_id": "c608b1b9c3f4",
    "sources": {}
   }
  ],
- "run_id": "5f449e0168bb",
+ "run_id": "c608b1b9c3f4",
  "snapshot": {
   "lemmas": {
    "Δίκη": "07b1e2d8b96d",
@@ -1449,7 +1450,7 @@
    "ἔμψυχος": "554677e75b5c",
    "ἔνδοξος": "cf3d5b30e70b",
    "ἔνειμι": "65a8ab32b42a",
-   "ἔνθεν": "d886b9502874",
+   "ἔνθεν": "952a6f32265c",
    "ἔνιοι": "c91300dec963",
    "ἔνοχος": "894fb73fd74e",
    "ἔντεχνος": "d1ae31ba824f",
@@ -1590,7 +1591,7 @@
    "ὑγιής": "d24c9d73a356",
    "ὑγρός": "12a42bbbf9e4",
    "ὑπάρχω": "2a627257fe55",
-   "ὑπέρ": "7d39e7e9017e",
+   "ὑπέρ": "1e18ca354f62",
    "ὑπακουστέον": "b10c88898267",
    "ὑπακουστέος": "2c4e8b20e003",
    "ὑπακούω": "881dce4ea082",
