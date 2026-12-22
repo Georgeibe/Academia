@@ -278,7 +278,7 @@
     "burnet": 15261,
     "mtp": 201
    },
-   "commit": "f57112dd",
+   "commit": "9c3f0b90",
    "counts": {
     "accepted": 1,
     "fixed": 0,
@@ -286,7 +286,7 @@
     "unresolved": 0
    },
    "data": {
-    "parmenides.json": "ff31747cc98f"
+    "parmenides.json": "410e47a13417"
    },
    "date": "2026-12-22",
    "decisions_sha": "ddb81df562bb",
@@ -297,7 +297,7 @@
     {
      "checked": 201,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/parmenides/A02/parmenides/mtp parmenides"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/parmenides/A02/parmenides/mtp parmenides"
      ],
      "error": "",
      "exit": 0,
@@ -307,11 +307,11 @@
      "parts": {
       "parmenides": {
        "checked": 201,
-       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/parmenides/A02/parmenides/mtp parmenides",
+       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/parmenides/A02/parmenides/mtp parmenides",
        "date": "2026-12-22",
        "exit": 0,
        "expected": 201,
-       "key": "b7f5d454e3e0",
+       "key": "3e4b5ac3a40a",
        "log_sha": "131230c57fad"
       }
      },
@@ -319,11 +319,11 @@
      "program_sha": "c465c1c543ec",
      "reports": {
       "parmenides": {
-       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/parmenides/A02/parmenides/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/ac6a4532b802/parmenides/A02/parmenides/mtp/diffs.tsv",
        "sha": "8c3e1edd8320"
       }
      },
-     "run_id": "df74218d3f65",
+     "run_id": "9aca200f25b6",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -333,7 +333,7 @@
     {
      "checked": 15261,
      "cmd": [
-      "python3 tools/burnet_compare.py parmenides /tmp/gt/canonical-greekLit/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/parmenides/A02/parmenides/burnet"
+      "python3 tools/burnet_compare.py parmenides /tmp/gt/canonical-greekLit/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/parmenides/A02/parmenides/burnet"
      ],
      "error": "",
      "exit": 0,
@@ -343,7 +343,7 @@
      "parts": {
       "parmenides": {
        "checked": 15261,
-       "cmd": "python3 tools/burnet_compare.py parmenides /tmp/gt/canonical-greekLit/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/parmenides/A02/parmenides/burnet",
+       "cmd": "python3 tools/burnet_compare.py parmenides /tmp/gt/canonical-greekLit/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/parmenides/A02/parmenides/burnet",
        "date": "2026-12-22",
        "exit": 0,
        "expected": 15261,
@@ -355,11 +355,11 @@
      "program_sha": "766f0df9873f",
      "reports": {
       "parmenides": {
-       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/parmenides/A02/parmenides/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/ac6a4532b802/parmenides/A02/parmenides/burnet.tsv",
        "sha": "f5069e029825"
       }
      },
-     "run_id": "df74218d3f65",
+     "run_id": "9aca200f25b6",
      "sources": {
       "perseus_grc": {
        "sha": "e0c75d9e5856"
@@ -367,8 +367,8 @@
      }
     }
    ],
-   "receipt_sha": "f33faea3085b",
-   "reports_confirmed": "2026-12-22T18:51:35",
+   "receipt_sha": "2867a55e8d2a",
+   "reports_confirmed": "2026-12-22T21:37:25",
    "rules": {
     "tools/text_corrections.tsv": "2c42086ca31b"
    },
@@ -1092,33 +1092,33 @@
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
     "tools/tr_moves.py": "2b033c36c57d",
-    "tools/tr_read.py": "03fb6f8eeb52"
+    "tools/tr_read.py": "32f5f797184e"
    },
    "checked": {
     "cuts": 804,
     "speakers": 804,
     "speech_cuts": 804
    },
-   "commit": "e603ea49",
+   "commit": "9c3f0b90",
    "counts": {
-    "accepted": 173,
+    "accepted": 171,
     "fixed": 0,
-    "found": 173,
+    "found": 171,
     "unresolved": 0
    },
    "data": {
-    "parmenides.json": "ff31747cc98f"
+    "parmenides.json": "410e47a13417"
    },
    "date": "2026-12-22",
-   "decisions_sha": "e0d3021ec3db",
+   "decisions_sha": "bf857010837d",
    "evidence": "tools/stages/evidence/parmenides/A05.decisions.tsv",
-   "items_sha": "70180736e9b5",
+   "items_sha": "4c0bb8dcaac9",
    "mode": "full",
    "producers": [
     {
      "checked": 804,
      "cmd": [
-      "python3 tools/speaker_check.py parmenides /tmp/anagnosis_stages/d28e54fc6eb3/parmenides/A02/parmenides/burnet_speakers.json"
+      "python3 tools/speaker_check.py parmenides /tmp/anagnosis_stages/ac6a4532b802/parmenides/A02/parmenides/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1128,7 +1128,7 @@
      "parts": {
       "parmenides": {
        "checked": 804,
-       "cmd": "python3 tools/speaker_check.py parmenides /tmp/anagnosis_stages/d28e54fc6eb3/parmenides/A02/parmenides/burnet_speakers.json",
+       "cmd": "python3 tools/speaker_check.py parmenides /tmp/anagnosis_stages/ac6a4532b802/parmenides/A02/parmenides/burnet_speakers.json",
        "date": "2026-12-22",
        "exit": 0,
        "expected": 804,
@@ -1140,11 +1140,11 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "parmenides": {
-       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/parmenides/A05/parmenides/speakers.log",
+       "path": "/tmp/anagnosis_stages/ac6a4532b802/parmenides/A05/parmenides/speakers.log",
        "sha": "360f35b0e6da"
       }
      },
-     "run_id": "f79d83a938f2",
+     "run_id": "706c8f4cb000",
      "sources": {
       "perseus_grc": {
        "sha": "e0c75d9e5856"
@@ -1154,7 +1154,7 @@
     {
      "checked": 804,
      "cmd": [
-      "python3 tools/speaker_align.py parmenides /tmp/anagnosis_stages/d28e54fc6eb3/parmenides/A02/parmenides/burnet_speakers.json"
+      "python3 tools/speaker_align.py parmenides /tmp/anagnosis_stages/ac6a4532b802/parmenides/A02/parmenides/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1164,7 +1164,7 @@
      "parts": {
       "parmenides": {
        "checked": 804,
-       "cmd": "python3 tools/speaker_align.py parmenides /tmp/anagnosis_stages/d28e54fc6eb3/parmenides/A02/parmenides/burnet_speakers.json",
+       "cmd": "python3 tools/speaker_align.py parmenides /tmp/anagnosis_stages/ac6a4532b802/parmenides/A02/parmenides/burnet_speakers.json",
        "date": "2026-12-22",
        "exit": 0,
        "expected": 804,
@@ -1176,11 +1176,11 @@
      "program_sha": "e028ff36272a",
      "reports": {
       "parmenides": {
-       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/parmenides/A05/parmenides/speech_cuts.log",
+       "path": "/tmp/anagnosis_stages/ac6a4532b802/parmenides/A05/parmenides/speech_cuts.log",
        "sha": "2739b9c98f4a"
       }
      },
-     "run_id": "f79d83a938f2",
+     "run_id": "706c8f4cb000",
      "sources": {
       "perseus_grc": {
        "sha": "e0c75d9e5856"
@@ -1195,7 +1195,7 @@
      "error": "",
      "exit": 0,
      "expected": 804,
-     "found": 173,
+     "found": 171,
      "name": "cuts",
      "parts": {
       "parmenides": {
@@ -1204,40 +1204,39 @@
        "date": "2026-12-22",
        "exit": 0,
        "expected": 804,
-       "key": "06c20abf7d3d",
-       "log_sha": "64dfc9811ca4",
-       "reused": "disk"
+       "key": "5e70aacae2e1",
+       "log_sha": "25faa15e88e7"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "parmenides": {
-       "path": "/tmp/anagnosis_stages/d28e54fc6eb3/parmenides/A05/parmenides/cuts.log",
-       "sha": "64dfc9811ca4"
+       "path": "/tmp/anagnosis_stages/ac6a4532b802/parmenides/A05/parmenides/cuts.log",
+       "sha": "25faa15e88e7"
       }
      },
-     "run_id": "f79d83a938f2",
+     "run_id": "706c8f4cb000",
      "sources": {}
     }
    ],
-   "receipt_sha": "5fc25bbe473a",
-   "reports_confirmed": "2026-12-22T20:00:19",
+   "receipt_sha": "1fffcc1801e7",
+   "reports_confirmed": "2026-12-22T21:36:44",
    "rules": {
-    "tools/tr_section_moves.tsv": "6b7f13733ff1",
-    "tools/tr_typos.tsv": "e3b0c44298fc"
+    "tools/tr_section_moves.tsv": "b3977396a8b9",
+    "tools/tr_typos.tsv": "0cd1a9ac8cfe"
    },
    "snapshot": {
     "sections": {
      "-": "0d82245fc40f"
     },
     "tr": {
-     "en:126a": "5ca1725f6bba",
-     "en:126b": "b501098ab22f",
-     "en:126c": "0153c0dee09f",
-     "en:127a": "4a7aafa15637",
+     "en:126a": "683705db8c9e",
+     "en:126b": "3cfb63ba91d2",
+     "en:126c": "2d7aac8db3d3",
+     "en:127a": "46ca9e8ea1ba",
      "en:127b": "6c18459f6f01",
-     "en:127c": "36fbc5d7b687",
+     "en:127c": "5acf1d052dd8",
      "en:127d": "14fe433c3b78",
      "en:127e": "558255602668",
      "en:128a": "7201a631dcfe",
@@ -1247,31 +1246,31 @@
      "en:128e": "4865de773851",
      "en:129a": "f5cead0bb7b0",
      "en:129b": "ecfd5cc7656d",
-     "en:129c": "91e0b53e37ea",
-     "en:129d": "8832068b81fc",
+     "en:129c": "d0648c6f66b3",
+     "en:129d": "fa756ce9e439",
      "en:129e": "e28278b867ab",
      "en:130a": "9cbc3716ac76",
      "en:130b": "39b29fdb3a5e",
      "en:130c": "8de0ffe334d3",
      "en:130d": "b4e3aacad0bb",
-     "en:130e": "4567dd8a6f59",
+     "en:130e": "41c2693708b4",
      "en:131a": "850ca06b2546",
-     "en:131b": "071960843bf6",
+     "en:131b": "d0138ab4055a",
      "en:131c": "48ae86c6f576",
      "en:131d": "c4bbea65c5e3",
      "en:131e": "f802d533587f",
      "en:132a": "60f6065489b1",
-     "en:132b": "d8c113e42a21",
+     "en:132b": "ac54c8a329b7",
      "en:132c": "8e46a312b2ac",
      "en:132d": "ca672019e218",
      "en:132e": "342c5e6c9e93",
-     "en:133a": "83c8f7bb97c7",
-     "en:133b": "1f1414965278",
+     "en:133a": "e71bb71c1169",
+     "en:133b": "13faede3e60c",
      "en:133c": "96fedbe20e19",
-     "en:133d": "f78b0d5cad9f",
-     "en:133e": "d58979c211c7",
+     "en:133d": "27b87fde541a",
+     "en:133e": "2821c9ea3637",
      "en:134a": "adf2ee551d70",
-     "en:134b": "50175abb6fad",
+     "en:134b": "99b7d6e1d08f",
      "en:134c": "bf4de986d44b",
      "en:134d": "3ac96ac9ebd1",
      "en:134e": "080a577b157b",
@@ -1280,13 +1279,13 @@
      "en:135c": "0300a5eda354",
      "en:135d": "7a9f068c8456",
      "en:135e": "60aa02b0168b",
-     "en:136a": "ff7abe8e7ced",
+     "en:136a": "661d725ec08f",
      "en:136b": "72e5632d6018",
      "en:136c": "fc80a2cbbe43",
      "en:136d": "cb5d6e3157f4",
      "en:136e": "4822b47b18f2",
      "en:137a": "59636537feea",
-     "en:137b": "0d7214d9564c",
+     "en:137b": "9296154ed1ff",
      "en:137c": "1e1c9063febe",
      "en:137d": "eacea7f7557d",
      "en:137e": "bc0eed764bb3",
@@ -1302,17 +1301,17 @@
      "en:139e": "7b09ea2e64c5",
      "en:140a": "b9e882d867c4",
      "en:140b": "0204c6a892a3",
-     "en:140c": "4307e1ca8257",
+     "en:140c": "f489b85c6b4d",
      "en:140d": "35f0d51ef6e4",
      "en:140e": "b901a45fd576",
      "en:141a": "fb13c9c3d4c2",
-     "en:141b": "8f9b45f7f137",
+     "en:141b": "46b19fcb1f81",
      "en:141c": "28ca7678be3c",
      "en:141d": "efe3a23619c2",
      "en:141e": "7d29f23d6d77",
      "en:142a": "caff03bd29fa",
      "en:142b": "04d8dd46d443",
-     "en:142c": "1826fa2f1801",
+     "en:142c": "cf018bf10bf7",
      "en:142d": "ff023019a69d",
      "en:142e": "a1f4b9fd467c",
      "en:143a": "c458ff2c3b86",
@@ -1321,15 +1320,15 @@
      "en:143d": "1039e92310e4",
      "en:143e": "79d6f5f41cb5",
      "en:144a": "215b2f5bc7fc",
-     "en:144b": "fdc008d00ebe",
+     "en:144b": "4a433dd3c106",
      "en:144c": "6456b86349f1",
-     "en:144d": "6c6747a6f68a",
-     "en:144e": "2ae04fec1d5b",
+     "en:144d": "1f08fa490b5a",
+     "en:144e": "3cbf357bb5fb",
      "en:145a": "dfcfac57eae6",
-     "en:145b": "210c722c5a70",
+     "en:145b": "70f488cdfb93",
      "en:145c": "7697319ae4cb",
      "en:145d": "5f191d01aa17",
-     "en:145e": "9a58c6e4f29a",
+     "en:145e": "a350d8f83c67",
      "en:146a": "23acedeafada",
      "en:146b": "b59331f8cc64",
      "en:146c": "8cc66d86e3a0",
@@ -1342,14 +1341,14 @@
      "en:147e": "201f46a7e6a6",
      "en:148a": "aeae1b404365",
      "en:148b": "4b2d238aa08d",
-     "en:148c": "ac54854d1126",
+     "en:148c": "50d7adfd7e7c",
      "en:148d": "8efd6b028f1d",
      "en:148e": "9b072030d72c",
      "en:149a": "0b492f86e992",
      "en:149b": "bbaa704039bb",
      "en:149c": "170a2a580c27",
      "en:149d": "014743879aee",
-     "en:149e": "d7a55be85afe",
+     "en:149e": "4b9040c8cf20",
      "en:150a": "37b0646a76c0",
      "en:150b": "578cad4482a8",
      "en:150c": "81f30351bd95",
@@ -1358,18 +1357,18 @@
      "en:151a": "7ef9561fe92e",
      "en:151b": "83cc17e76edc",
      "en:151c": "1ff83488852d",
-     "en:151d": "93ef8ba105d7",
-     "en:151e": "73d2493029f2",
+     "en:151d": "6a4b7c3a96e7",
+     "en:151e": "0450a4feca6c",
      "en:152a": "de922ef129a6",
      "en:152b": "f710f48ce0f9",
      "en:152c": "fca35bff261c",
      "en:152d": "0de31c124e3f",
      "en:152e": "2d26c72f72c5",
-     "en:153a": "60f4518e654f",
-     "en:153b": "a6dc8247a16f",
+     "en:153a": "b51b1f85c9ff",
+     "en:153b": "3c3f47da3fdb",
      "en:153c": "5fb29d503c1b",
      "en:153d": "db95a58c836e",
-     "en:153e": "054d98a4597b",
+     "en:153e": "29a1c3ac7edc",
      "en:154a": "8b50eacc6c61",
      "en:154b": "65572aa1536d",
      "en:154c": "1eec0710aeaa",
@@ -1386,26 +1385,26 @@
      "en:156d": "84accc4462d7",
      "en:156e": "54b9948b3eb8",
      "en:157a": "24e3a0f66d64",
-     "en:157b": "7ff05abeaddc",
-     "en:157c": "4466a3366d7a",
+     "en:157b": "f063bc711a51",
+     "en:157c": "38d4b75a18fe",
      "en:157d": "58a8ca4da01c",
-     "en:157e": "5f5cee0613f3",
+     "en:157e": "8f3633a24254",
      "en:158a": "5da8b0670504",
      "en:158b": "f3a7ed2edff4",
      "en:158c": "43aabd53efe8",
-     "en:158d": "806a30c45c01",
+     "en:158d": "b52ad9068bb3",
      "en:158e": "861cd3eb29c6",
      "en:159a": "64a90890a980",
      "en:159b": "a134479af2cc",
      "en:159c": "f467fc67c93d",
      "en:159d": "4e0360e3fb63",
      "en:159e": "cc195bb90098",
-     "en:160a": "c7a7be59aef6",
+     "en:160a": "5be37a979718",
      "en:160b": "9766d0f4e56a",
      "en:160c": "8c2465728dd4",
      "en:160d": "e51c5e179423",
      "en:160e": "b82762eca153",
-     "en:161a": "3f67957f0192",
+     "en:161a": "d288c46540f9",
      "en:161b": "6f63afa4c9ac",
      "en:161c": "4c3f57f9ac14",
      "en:161d": "22bc85cf39d2",
@@ -1413,25 +1412,25 @@
      "en:162a": "11a58b7ec491",
      "en:162b": "ad728adfb424",
      "en:162c": "851b77d8fc2c",
-     "en:162d": "6107b8caf094",
-     "en:162e": "32ca073b1c01",
+     "en:162d": "2891255155c9",
+     "en:162e": "2347f50d9c0f",
      "en:163a": "34d1d0e7dfd1",
-     "en:163b": "50285b8f07ed",
+     "en:163b": "502e75649481",
      "en:163c": "e00bf3272cc8",
-     "en:163d": "60edb922bf48",
-     "en:163e": "699cf0657c08",
+     "en:163d": "cf259e3b862b",
+     "en:163e": "8edec8450249",
      "en:164a": "776b3e02bf00",
      "en:164b": "ed4196a4bab4",
      "en:164c": "5729b9d45b78",
-     "en:164d": "a15f0b7d28bf",
-     "en:164e": "235bec57ece8",
-     "en:165a": "9f97850d9347",
+     "en:164d": "5923ae00df1a",
+     "en:164e": "0ad7c0d53b63",
+     "en:165a": "b16df0c6a117",
      "en:165b": "61864ef46d1e",
      "en:165c": "73a212a70ebb",
      "en:165d": "55d32eb72816",
-     "en:165e": "459dea51e4d6",
+     "en:165e": "43ab865717b0",
      "en:166a": "92b3dd12450a",
-     "en:166b": "4797c6a56360",
+     "en:166b": "31b2df60ee1e",
      "en:166c": "092cd8c31066",
      "ka:126a": "30a403feea25",
      "ka:126b": "4e60501835fd",
@@ -1501,7 +1500,7 @@
      "ka:139c": "1dbc43125537",
      "ka:139d": "0ff631817ff0",
      "ka:139e": "b9435f8edce0",
-     "ka:140a": "cbce56bec896",
+     "ka:140a": "13c79e4d5751",
      "ka:140b": "c52fd277d704",
      "ka:140c": "6deba4bc8b75",
      "ka:140d": "e4bfcc5086eb",
@@ -1591,10 +1590,10 @@
      "ka:157c": "cb1d75192faf",
      "ka:157d": "2b798ff05854",
      "ka:157e": "ea75d20ebc7a",
-     "ka:158a": "b48c81ec56b2",
+     "ka:158a": "70e98df4a5ee",
      "ka:158b": "16738ca72d09",
      "ka:158c": "b05e945da799",
-     "ka:158d": "d639cdee00b7",
+     "ka:158d": "0d20c28e843b",
      "ka:158e": "7f16439bc38e",
      "ka:159a": "100da5938a32",
      "ka:159b": "95e0a0775a07",
@@ -1626,7 +1625,7 @@
      "ka:164c": "b03e37702fea",
      "ka:164d": "c597d12cb423",
      "ka:164e": "245d15c1ce59",
-     "ka:165a": "5e5abea6106f",
+     "ka:165a": "c617df027734",
      "ka:165b": "84ff4d27fa84",
      "ka:165c": "9fed507728f3",
      "ka:165d": "e690a60ed619",
@@ -1854,7 +1853,7 @@
      "ru:129d": "06fdb5d7160b",
      "ru:129e": "140e2ec74163",
      "ru:130a": "ff6657d4f02e",
-     "ru:130b": "10dae2847276",
+     "ru:130b": "359ea3ca697c",
      "ru:130c": "b1d423f1c919",
      "ru:130d": "01f030998312",
      "ru:130e": "35aae9322303",
@@ -1882,7 +1881,7 @@
      "ru:135b": "4c89f2411306",
      "ru:135c": "e83dc6b6a1d1",
      "ru:135d": "46eee298cc8a",
-     "ru:135e": "cd7dd8992f55",
+     "ru:135e": "c8942c2a8be9",
      "ru:136a": "af959d27936f",
      "ru:136b": "42ef4efc5907",
      "ru:136c": "7756f552fc56",
@@ -1892,7 +1891,7 @@
      "ru:137b": "833d0b84abbc",
      "ru:137c": "87dfced1ac92",
      "ru:137d": "5c3cac3421ed",
-     "ru:137e": "ff47cbcfadca",
+     "ru:137e": "9e7407bd5297",
      "ru:138a": "271a5b256628",
      "ru:138b": "d43ed1b517ee",
      "ru:138c": "0ee8bb15acc8",
@@ -1919,7 +1918,7 @@
      "ru:142d": "28241a0285c1",
      "ru:142e": "ba088546ff71",
      "ru:143a": "bc2bdfe03804",
-     "ru:143b": "84c1eaa64dab",
+     "ru:143b": "65106b9d781c",
      "ru:143c": "278279361e01",
      "ru:143d": "628d155533cd",
      "ru:143e": "0bec007bef48",
@@ -1931,9 +1930,9 @@
      "ru:145a": "e47296c4dfa7",
      "ru:145b": "ea7ff26d2825",
      "ru:145c": "507ca483f289",
-     "ru:145d": "98b6784abd54",
+     "ru:145d": "c23e35f6cc5b",
      "ru:145e": "8e2602c9fd65",
-     "ru:146a": "8d710ea4b730",
+     "ru:146a": "06ba4a1a79c9",
      "ru:146b": "e09162884ab9",
      "ru:146c": "e2a3f7ebd80c",
      "ru:146d": "d656d3657bdd",
@@ -1959,17 +1958,17 @@
      "ru:150d": "6a811e13f7b9",
      "ru:150e": "e22ba418eee8",
      "ru:151a": "89c554d5ba9a",
-     "ru:151b": "02a18e11cb9f",
+     "ru:151b": "a49a88c23b20",
      "ru:151c": "da4cf26f3d4a",
      "ru:151d": "382dbda4639a",
-     "ru:151e": "8db5e0b88c19",
+     "ru:151e": "7b42447d4042",
      "ru:152a": "a707461cea02",
      "ru:152b": "cd1d469fce90",
      "ru:152c": "e12c25c64947",
      "ru:152d": "ca901e069b3a",
      "ru:152e": "1f90f536acdb",
      "ru:153a": "22a2eba454a6",
-     "ru:153b": "dfb499474b4e",
+     "ru:153b": "27e7d33c6c2f",
      "ru:153c": "8a569ccfb24d",
      "ru:153d": "c80c39f00347",
      "ru:153e": "d5225865e3f6",
@@ -1999,7 +1998,7 @@
      "ru:158d": "bed31f15774e",
      "ru:158e": "51352b953be7",
      "ru:159a": "6a5fd923850b",
-     "ru:159b": "a927dae490a7",
+     "ru:159b": "c3b2f5994901",
      "ru:159c": "355785c1f264",
      "ru:159d": "148534c5c6d9",
      "ru:159e": "546fc7b9b6a0",
@@ -2007,10 +2006,10 @@
      "ru:160b": "83274201bdd2",
      "ru:160c": "76c209269516",
      "ru:160d": "efbfec95950f",
-     "ru:160e": "97351ff37e38",
+     "ru:160e": "f3dc596d796a",
      "ru:161a": "228f8f2bcec8",
      "ru:161b": "998f53d47859",
-     "ru:161c": "75a6476c611b",
+     "ru:161c": "e9b85bdb0ab6",
      "ru:161d": "6403dcc54b61",
      "ru:161e": "8f5047e3697c",
      "ru:162a": "1d6965681527",
@@ -2034,14 +2033,14 @@
      "ru:165d": "6a088b52afa5",
      "ru:165e": "b94ac55c0f90",
      "ru:166a": "ed62a5ac85c9",
-     "ru:166b": "477a1f3b1112",
+     "ru:166b": "7ce57cc25005",
      "ru:166c": "dbf950b6c827"
     }
    },
-   "status": "PARTIAL",
+   "status": "PASS",
    "type": "ai",
    "undecided": 0,
-   "why": "sense read beside the Greek: 201 of 804 sections; the rest is still to be read (tr_read.py coverage parmenides)"
+   "why": ""
   },
   "A06": {
    "algo": {
@@ -3437,9 +3436,9 @@
     "provenance": 15698,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "e603ea49",
+   "commit": "9c3f0b90",
    "data": {
-    "parmenides.json": "ff31747cc98f"
+    "parmenides.json": "410e47a13417"
    },
    "date": "2026-12-22",
    "evidence": "tools/stages/evidence/parmenides/A09.log",

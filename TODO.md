@@ -1,6 +1,6 @@
 # Work agreed or proposed, not started
 
-One list for all sessions. Nothing here is begun without the owner's word. "Done" says what must not be repeated (evidence: `tools/stages/completed.tsv`).
+One list for all sessions. Nothing here is begun without the owner's word ("check the next work" is that word for the queue below). "Done" says what must not be repeated (evidence: `tools/stages/completed.tsv`).
 
 | # | work | done already | left |
 |---|---|---|---|
@@ -11,7 +11,7 @@ One list for all sessions. Nothing here is begun without the owner's word. "Done
 | 5 | Import of new works | - | nothing chosen |
 | 6 | Anabasis: A06, A08, A12 for the whole text (now: the changed passages) | plan with numbers: `tools/stages/AUDIT_PLAN.md` | about 2,900 differences of the analysers, 683 lemmas |
 | 7 | Marchant's signs in the smaller works of Xenophon | seen: X. Ap. 21 ⟨ὅτι⟩, 26 [γάρ]; Mem. 2.1.23 [ἐπὶ], 2.9.4 ⟨ἂν⟩ | X. Ap., Smp., Oec., Mem., Cyr. compared with the print (A02) |
-| 8 | Russian and Georgian translations of the Anabasis: cuts (scope `cut`) | the sense of every section was read on Dec 22, clause by clause: a displaced clause would have been seen there; the scope `cut` itself is not recorded | only if the owner wants the separate proof |
+| 8 | Russian and Georgian translations of the Anabasis: cuts (scope `cut`) | the sense of every section was read on Dec 22, clause by clause: a displaced clause would have been seen there; the scope `cut` is not recorded and is asked for only where a cut that had proof changes | only if the owner wants the separate proof |
 | 10 | **Owner's decision:** which text is the Russian Crito? | the site calls it M. S. Solovyov, public domain. The printed Творения Платона II (1903) has other words in many places (44a-b, 47a …): the site's text (Russian Wikisource, "Версия 2", from az.lib.ru) is a later revision, its edition not identified, its rights not clear. 11 sections with misprints stand as open errors and are not corrected (they stop a publication of the Crito) | identify the edition, or put the 1903 text in its place (scan: archive.org `2-1903`), or mark the source on the site |
 | 11 | [ ] in our Russian and Georgian translations mean two things: the editor's deletion and a word added by the translator («[враги]», «[строя]») | noticed in An. 3.3.5, 3.3.7, 4.2.19 | a rule for EDITORIAL.md, then one form for the added words |
 | 9 | Small: Prt. 356.5 «εἴη ;τί» has its space on the wrong side of the question mark | found by program | Burnet's page, then one line |

@@ -1,5 +1,7 @@
 # Re-checking the texts published before the stage journal (plan, 2026-12-21)
 
+**22 December 2026, evening: the order of the works stands in `TODO.md` (queue) and replaces the order given here; A05 of the Anabasis, the Crito and the Parmenides has been read in full (`translation_review_2026-12-22.md`). The numbers for A06, A08, A12 below stay valid.**
+
 Rule: a legacy text gets no stage credit. It becomes `managed` only when every stage of its profile is PASS after
 `stages.py exec WORK STAGE --full`, with every item decided. Until then it stays `legacy` and the site says nothing
 new about its review status. One work at a time; nothing is marked in bulk.

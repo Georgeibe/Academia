@@ -7,8 +7,10 @@ write to the repository, and what they report is not the owner's word.
 
 ## Order
 1. **Look** (SKILL.md, "No repeated work"): `git fetch`, `git branch -r`, `TODO.md`, `completed.tsv`, `stages.py status`, `tr_read.py coverage`. A branch with unfinished work on the same text is continued, not begun again.
-2. **Choose.** "Next" = the first work in the queue of `TODO.md` that is not finished. Say in one line which work, what is proved already and what is left. Nothing left: say so, take the next one.
-3. **Working branch** in its own worktree (superpowers:using-git-worktrees), from the published `main`. Never on `main`.
+2. **Choose.** "Next" = the first work in the queue of `TODO.md` that is not finished; the owner's sentence is his word to begin it. Finished = every stage of its profile PASS over the whole text (`--full`, not `delta`), or
+   what is left waits only for the owner or is BLOCKED. A stage that is only STALE through corrections is brought up to date on the way and is no reason to choose the work. Say in one line which work, what is proved, what is left.
+3. **Working branch** in its own worktree (superpowers:using-git-worktrees), never on `main`. A branch of unpublished checks (`git branch -r --no-merged origin/main`; now `translation-review`) is continued also for the next work, until the
+   owner has published it; otherwise a new one from the published `main`.
 4. **Stages A01–A12** by SKILL.md, in order; what is proved for the present state is taken over. A missing source = BLOCKED, named in the report; the other stages go on.
 5. **Translations** (A05, sense): skill `anagnosis-translation-review`. Every translation of the work.
 6. **Independent check**: every correction of content, and the sample of what was found right.
@@ -19,13 +21,17 @@ write to the repository, and what they report is not the owner's word.
 - Independent packages go to agents by themselves, without asking the owner: four to six at once, no more than the machine carries (heavy programs: one per core). No two agents on the same sheet, except when a second reading is meant.
 - A brief holds: the one task, the files to read, the output file and its form, what must not be done, "No repeated work" if the agent looks for anything itself. No history of the conversation, no expected result.
 - What an agent delivers is taken over by a program that refuses an incomplete answer; look at a few lines yourself before relying on it.
+- Size: translations 80-100 sections; cards, lemmas, suspects (A06, A08, A12) 100-150 rows with their sentences, one book or part of a work to an agent, answer = the lines of `stages.py decide --file` (id, verdict, reference, note).
+  A class of like rows is decided by one agent, and the second reader gets every row of it that changes something, and 5 % of the rest.
+- A very large work (Anabasis A06: about 2,900 rows): one book as a pilot, its result and price reported, then the rest without asking.
 - **After each package**: record, commit, push the working branch. The journal in the repository is the memory. A new session continues from `tr_read.py coverage` and `stages.py status`, not from the chat.
 
-## Four kinds of check, never one for another
+## Kinds of check, never one for another
 | kind | recorded as | says |
 |---|---|---|
 | program | receipt, `programs` in `checks.tsv` | only what the program compares |
 | read by an AI | `main-ai`, `agent` | an AI has read this state |
+| sample of what was found right, read by a fresh AI among planted errors | line in `checks.tsv` (`agents-sample`), numbers in the report | how much the first reading missed |
 | read a second time by another AI that did not know the first verdict | second line or note "second reader" | independent, still AI |
 | read by a person | only that person's own line in `human_signoff.tsv` | human |
 

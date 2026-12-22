@@ -1,7 +1,7 @@
 {
- "commit": "f57112dd",
+ "commit": "9c3f0b90",
  "data": {
-  "crito.json": "d7336008fb60"
+  "crito.json": "f20bc4560c08"
  },
  "date": "2026-12-22",
  "items_sha": "79242d01d28f",
@@ -10,7 +10,7 @@
   {
    "checked": 59,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/crito/A02/crito/mtp crito"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/crito/A02/crito/mtp crito"
    ],
    "error": "",
    "exit": 0,
@@ -20,11 +20,11 @@
    "parts": {
     "crito": {
      "checked": 59,
-     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/d28e54fc6eb3/crito/A02/crito/mtp crito",
+     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/ac6a4532b802/crito/A02/crito/mtp crito",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 59,
-     "key": "82ce960a66b5",
+     "key": "6ea62a76e7f4",
      "log_sha": "fa2ece0e203d"
     }
    },
@@ -32,11 +32,11 @@
    "program_sha": "c465c1c543ec",
    "reports": {
     "crito": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/crito/A02/crito/mtp/diffs.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/crito/A02/crito/mtp/diffs.tsv",
      "sha": "7f0e5d36259a"
     }
    },
-   "run_id": "a463ec4afcc5",
+   "run_id": "069fa5d83376",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -46,7 +46,7 @@
   {
    "checked": 4175,
    "cmd": [
-    "python3 tools/burnet_compare.py crito /tmp/gt/canonical-greekLit/data/tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/crito/A02/crito/burnet"
+    "python3 tools/burnet_compare.py crito /tmp/gt/canonical-greekLit/data/tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/crito/A02/crito/burnet"
    ],
    "error": "",
    "exit": 0,
@@ -56,7 +56,7 @@
    "parts": {
     "crito": {
      "checked": 4175,
-     "cmd": "python3 tools/burnet_compare.py crito /tmp/gt/canonical-greekLit/data/tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/crito/A02/crito/burnet",
+     "cmd": "python3 tools/burnet_compare.py crito /tmp/gt/canonical-greekLit/data/tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/crito/A02/crito/burnet",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 4175,
@@ -68,11 +68,11 @@
    "program_sha": "766f0df9873f",
    "reports": {
     "crito": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/crito/A02/crito/burnet.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/crito/A02/crito/burnet.tsv",
      "sha": "48218e6dbcc2"
     }
    },
-   "run_id": "a463ec4afcc5",
+   "run_id": "069fa5d83376",
    "sources": {
     "perseus_grc": {
      "sha": "8083e9b4dadf"
@@ -80,7 +80,7 @@
    }
   }
  ],
- "run_id": "a463ec4afcc5",
+ "run_id": "069fa5d83376",
  "snapshot": {
   "greek": {
    "43.1": "6ebb8546552a",

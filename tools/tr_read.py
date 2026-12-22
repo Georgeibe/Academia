@@ -3,9 +3,9 @@
 The owner's rule (Dec 22, 2026): every translation (Plato, Xenophon, other prose) is read whole, section by section, for its sense. Later only what
 changed, what was never read well enough, and the context that depends on it. Programs (cuts, speakers, counts) do not replace it.
 Two scopes, never one for the other:
-  sense   the section says what the Greek section says (answers question 5 of references/translations.md)
-  cut     only that the section BEGINS at the right word (question 4). It says nothing about the sense of what follows
-Completeness, the translator's words and the speakers (questions 1-3) are the business of programs and are not recorded here.
+  sense   the section says what the Greek section says (answers question 6 of references/translations.md)
+  cut     only that the section BEGINS at the right word (question 5). It says nothing about the sense of what follows
+Completeness, the translator's words and the speakers (questions 1-4) are the business of programs and are not recorded here.
 
 One line per section and scope in tools/stages/evidence/WORK/A05.read.tsv: file, language, section, scope, verdict, reader, date, note, hash of what
 was read. sense: the Greek and the translation of the section and, where a Greek sentence runs over a border, the neighbour on the other side of it.

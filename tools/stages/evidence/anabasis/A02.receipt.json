@@ -1,13 +1,13 @@
 {
- "commit": "f0238aec",
+ "commit": "9c3f0b90",
  "data": {
-  "anabasis-1.json": "210d6ebb146b",
-  "anabasis-2.json": "b824bd7f09bb",
-  "anabasis-3.json": "0eed50492fce",
-  "anabasis-4.json": "1c617e9fa10f",
-  "anabasis-5.json": "a889bfb24a21",
-  "anabasis-6.json": "6e52eb00fad7",
-  "anabasis-7.json": "84c5491b6169"
+  "anabasis-1.json": "6b2616cadfff",
+  "anabasis-2.json": "052a7a0bf210",
+  "anabasis-3.json": "10e5961ce71c",
+  "anabasis-4.json": "5aed33b876e3",
+  "anabasis-5.json": "9d2d697fe264",
+  "anabasis-6.json": "148a6e71b0e8",
+  "anabasis-7.json": "906ed5413957"
  },
  "date": "2026-12-22",
  "items_sha": "88d2eb7a44e9",
@@ -16,13 +16,13 @@
   {
    "checked": 57176,
    "cmd": [
-    "python3 tools/print_compare.py edition anabasis-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-1/edition",
-    "python3 tools/print_compare.py edition anabasis-2 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-2/edition",
-    "python3 tools/print_compare.py edition anabasis-3 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-3/edition",
-    "python3 tools/print_compare.py edition anabasis-4 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-4/edition",
-    "python3 tools/print_compare.py edition anabasis-5 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-5/edition",
-    "python3 tools/print_compare.py edition anabasis-6 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-6/edition",
-    "python3 tools/print_compare.py edition anabasis-7 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-7/edition"
+    "python3 tools/print_compare.py edition anabasis-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-1/edition",
+    "python3 tools/print_compare.py edition anabasis-2 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-2/edition",
+    "python3 tools/print_compare.py edition anabasis-3 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-3/edition",
+    "python3 tools/print_compare.py edition anabasis-4 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-4/edition",
+    "python3 tools/print_compare.py edition anabasis-5 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-5/edition",
+    "python3 tools/print_compare.py edition anabasis-6 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-6/edition",
+    "python3 tools/print_compare.py edition anabasis-7 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-7/edition"
    ],
    "error": "",
    "exit": 0,
@@ -32,108 +32,101 @@
    "parts": {
     "anabasis-1": {
      "checked": 9322,
-     "cmd": "python3 tools/print_compare.py edition anabasis-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-1/edition",
+     "cmd": "python3 tools/print_compare.py edition anabasis-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-1/edition",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 9322,
      "key": "34efc98524ca",
-     "log_sha": "460f80136234",
-     "reused": "disk"
+     "log_sha": "5179f1f88f4b"
     },
     "anabasis-2": {
      "checked": 6744,
-     "cmd": "python3 tools/print_compare.py edition anabasis-2 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-2/edition",
+     "cmd": "python3 tools/print_compare.py edition anabasis-2 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-2/edition",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 6744,
      "key": "1f63cc290b67",
-     "log_sha": "534a54a6e4d9",
-     "reused": "disk"
+     "log_sha": "a294ceb8d829"
     },
     "anabasis-3": {
      "checked": 6938,
-     "cmd": "python3 tools/print_compare.py edition anabasis-3 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-3/edition",
+     "cmd": "python3 tools/print_compare.py edition anabasis-3 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-3/edition",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 6938,
      "key": "c78afc4828b8",
-     "log_sha": "0e1b0b195738",
-     "reused": "disk"
+     "log_sha": "1535ecc307c0"
     },
     "anabasis-4": {
      "checked": 8237,
-     "cmd": "python3 tools/print_compare.py edition anabasis-4 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-4/edition",
+     "cmd": "python3 tools/print_compare.py edition anabasis-4 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-4/edition",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 8237,
      "key": "ba983b0d5c60",
-     "log_sha": "c5f15f26dd23",
-     "reused": "disk"
+     "log_sha": "02e77716cab8"
     },
     "anabasis-5": {
      "checked": 8155,
-     "cmd": "python3 tools/print_compare.py edition anabasis-5 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-5/edition",
+     "cmd": "python3 tools/print_compare.py edition anabasis-5 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-5/edition",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 8155,
      "key": "543fcdb1b0e5",
-     "log_sha": "de6ebc2cd7ef",
-     "reused": "disk"
+     "log_sha": "7e43cc8758bc"
     },
     "anabasis-6": {
      "checked": 6782,
-     "cmd": "python3 tools/print_compare.py edition anabasis-6 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-6/edition",
+     "cmd": "python3 tools/print_compare.py edition anabasis-6 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-6/edition",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 6782,
      "key": "6f34b7f282f5",
-     "log_sha": "91a885139daf",
-     "reused": "disk"
+     "log_sha": "ed9dbe1ad807"
     },
     "anabasis-7": {
      "checked": 10998,
-     "cmd": "python3 tools/print_compare.py edition anabasis-7 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-7/edition",
+     "cmd": "python3 tools/print_compare.py edition anabasis-7 /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-7/edition",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 10998,
      "key": "dbfc331e8a47",
-     "log_sha": "4b31513dd4eb",
-     "reused": "disk"
+     "log_sha": "c60eb9e02e72"
     }
    },
    "program": "tools/print_compare.py",
    "program_sha": "fdf4db5ee02a",
    "reports": {
     "anabasis-1": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-1/edition.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-1/edition.tsv",
      "sha": "d02d4957b9fb"
     },
     "anabasis-2": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-2/edition.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-2/edition.tsv",
      "sha": "c36383900417"
     },
     "anabasis-3": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-3/edition.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-3/edition.tsv",
      "sha": "810d31c5637c"
     },
     "anabasis-4": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-4/edition.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-4/edition.tsv",
      "sha": "810d31c5637c"
     },
     "anabasis-5": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-5/edition.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-5/edition.tsv",
      "sha": "ca8e74b650f7"
     },
     "anabasis-6": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-6/edition.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-6/edition.tsv",
      "sha": "ce0c8fbe830e"
     },
     "anabasis-7": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-7/edition.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-7/edition.tsv",
      "sha": "b9b1fc321109"
     }
    },
-   "run_id": "fda95069d512",
+   "run_id": "a92d0dc52c83",
    "sources": {
     "perseus_grc:anabasis-1": {
      "sha": "828fc2be2050"
@@ -161,13 +154,13 @@
   {
    "checked": 57173,
    "cmd": [
-    "python3 tools/print_compare.py compare anabasis-1 /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-1/print",
-    "python3 tools/print_compare.py compare anabasis-2 /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-2/print",
-    "python3 tools/print_compare.py compare anabasis-3 /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-3/print",
-    "python3 tools/print_compare.py compare anabasis-4 /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-4/print",
-    "python3 tools/print_compare.py compare anabasis-5 /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-5/print",
-    "python3 tools/print_compare.py compare anabasis-6 /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-6/print",
-    "python3 tools/print_compare.py compare anabasis-7 /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-7/print"
+    "python3 tools/print_compare.py compare anabasis-1 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-1/print",
+    "python3 tools/print_compare.py compare anabasis-2 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-2/print",
+    "python3 tools/print_compare.py compare anabasis-3 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-3/print",
+    "python3 tools/print_compare.py compare anabasis-4 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-4/print",
+    "python3 tools/print_compare.py compare anabasis-5 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-5/print",
+    "python3 tools/print_compare.py compare anabasis-6 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-6/print",
+    "python3 tools/print_compare.py compare anabasis-7 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-7/print"
    ],
    "error": "",
    "exit": 0,
@@ -177,108 +170,101 @@
    "parts": {
     "anabasis-1": {
      "checked": 9322,
-     "cmd": "python3 tools/print_compare.py compare anabasis-1 /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-1/print",
+     "cmd": "python3 tools/print_compare.py compare anabasis-1 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-1/print",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 9322,
      "key": "1d666aba8749",
-     "log_sha": "fb56b79648a5",
-     "reused": "disk"
+     "log_sha": "fb56b79648a5"
     },
     "anabasis-2": {
      "checked": 6744,
-     "cmd": "python3 tools/print_compare.py compare anabasis-2 /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-2/print",
+     "cmd": "python3 tools/print_compare.py compare anabasis-2 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-2/print",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 6744,
      "key": "1cb51570f6ef",
-     "log_sha": "ae186b43cc91",
-     "reused": "disk"
+     "log_sha": "ae186b43cc91"
     },
     "anabasis-3": {
      "checked": 6938,
-     "cmd": "python3 tools/print_compare.py compare anabasis-3 /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-3/print",
+     "cmd": "python3 tools/print_compare.py compare anabasis-3 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-3/print",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 6938,
      "key": "5eb378fe4359",
-     "log_sha": "1995f382e0d7",
-     "reused": "disk"
+     "log_sha": "1995f382e0d7"
     },
     "anabasis-4": {
      "checked": 8237,
-     "cmd": "python3 tools/print_compare.py compare anabasis-4 /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-4/print",
+     "cmd": "python3 tools/print_compare.py compare anabasis-4 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-4/print",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 8237,
      "key": "f1e094be27d8",
-     "log_sha": "9db8d290acb3",
-     "reused": "disk"
+     "log_sha": "9db8d290acb3"
     },
     "anabasis-5": {
      "checked": 8154,
-     "cmd": "python3 tools/print_compare.py compare anabasis-5 /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-5/print",
+     "cmd": "python3 tools/print_compare.py compare anabasis-5 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-5/print",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 8154,
      "key": "f28b59d42d8b",
-     "log_sha": "759a21b22709",
-     "reused": "disk"
+     "log_sha": "759a21b22709"
     },
     "anabasis-6": {
      "checked": 6781,
-     "cmd": "python3 tools/print_compare.py compare anabasis-6 /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-6/print",
+     "cmd": "python3 tools/print_compare.py compare anabasis-6 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-6/print",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 6781,
      "key": "f2dcd23e5204",
-     "log_sha": "87884877efc3",
-     "reused": "disk"
+     "log_sha": "87884877efc3"
     },
     "anabasis-7": {
      "checked": 10997,
-     "cmd": "python3 tools/print_compare.py compare anabasis-7 /tmp/gt/scan /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-7/print",
+     "cmd": "python3 tools/print_compare.py compare anabasis-7 /tmp/gt/scan /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-7/print",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 10997,
      "key": "d769b1a4349c",
-     "log_sha": "3c7eee3ac0c8",
-     "reused": "disk"
+     "log_sha": "3c7eee3ac0c8"
     }
    },
    "program": "tools/print_compare.py",
    "program_sha": "fdf4db5ee02a",
    "reports": {
     "anabasis-1": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-1/print.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-1/print.tsv",
      "sha": "cfeff44b9993"
     },
     "anabasis-2": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-2/print.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-2/print.tsv",
      "sha": "a9838556c243"
     },
     "anabasis-3": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-3/print.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-3/print.tsv",
      "sha": "7d9421160fd1"
     },
     "anabasis-4": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-4/print.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-4/print.tsv",
      "sha": "f80b856932ef"
     },
     "anabasis-5": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-5/print.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-5/print.tsv",
      "sha": "096bfd29b8f1"
     },
     "anabasis-6": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-6/print.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-6/print.tsv",
      "sha": "3da1f1b87116"
     },
     "anabasis-7": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-7/print.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-7/print.tsv",
      "sha": "eedb0bf7ae10"
     }
    },
-   "run_id": "fda95069d512",
+   "run_id": "a92d0dc52c83",
    "sources": {
     "print_scans:anabasis-1": {
      "sha": "e68cf1ab02d4"
@@ -306,13 +292,13 @@
   {
    "checked": 57173,
    "cmd": [
-    "python3 tools/print_compare.py punct anabasis-1 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-1/punct",
-    "python3 tools/print_compare.py punct anabasis-2 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-2/punct",
-    "python3 tools/print_compare.py punct anabasis-3 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-3/punct",
-    "python3 tools/print_compare.py punct anabasis-4 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-4/punct",
-    "python3 tools/print_compare.py punct anabasis-5 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-5/punct",
-    "python3 tools/print_compare.py punct anabasis-6 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-6/punct",
-    "python3 tools/print_compare.py punct anabasis-7 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-7/punct"
+    "python3 tools/print_compare.py punct anabasis-1 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-1/punct",
+    "python3 tools/print_compare.py punct anabasis-2 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-2/punct",
+    "python3 tools/print_compare.py punct anabasis-3 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-3/punct",
+    "python3 tools/print_compare.py punct anabasis-4 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-4/punct",
+    "python3 tools/print_compare.py punct anabasis-5 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-5/punct",
+    "python3 tools/print_compare.py punct anabasis-6 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-6/punct",
+    "python3 tools/print_compare.py punct anabasis-7 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-7/punct"
    ],
    "error": "",
    "exit": 0,
@@ -322,108 +308,101 @@
    "parts": {
     "anabasis-1": {
      "checked": 9322,
-     "cmd": "python3 tools/print_compare.py punct anabasis-1 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-1/punct",
+     "cmd": "python3 tools/print_compare.py punct anabasis-1 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-1/punct",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 9322,
      "key": "fde00a218d38",
-     "log_sha": "931ba9a47222",
-     "reused": "disk"
+     "log_sha": "931ba9a47222"
     },
     "anabasis-2": {
      "checked": 6744,
-     "cmd": "python3 tools/print_compare.py punct anabasis-2 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-2/punct",
+     "cmd": "python3 tools/print_compare.py punct anabasis-2 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-2/punct",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 6744,
      "key": "4fa4f3df83c3",
-     "log_sha": "4721639d5601",
-     "reused": "disk"
+     "log_sha": "4721639d5601"
     },
     "anabasis-3": {
      "checked": 6938,
-     "cmd": "python3 tools/print_compare.py punct anabasis-3 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-3/punct",
+     "cmd": "python3 tools/print_compare.py punct anabasis-3 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-3/punct",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 6938,
      "key": "ee874d203bf3",
-     "log_sha": "4b65a60e5f73",
-     "reused": "disk"
+     "log_sha": "4b65a60e5f73"
     },
     "anabasis-4": {
      "checked": 8237,
-     "cmd": "python3 tools/print_compare.py punct anabasis-4 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-4/punct",
+     "cmd": "python3 tools/print_compare.py punct anabasis-4 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-4/punct",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 8237,
      "key": "428bfaa795cb",
-     "log_sha": "9316c815dd0e",
-     "reused": "disk"
+     "log_sha": "9316c815dd0e"
     },
     "anabasis-5": {
      "checked": 8154,
-     "cmd": "python3 tools/print_compare.py punct anabasis-5 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-5/punct",
+     "cmd": "python3 tools/print_compare.py punct anabasis-5 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-5/punct",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 8154,
      "key": "a984521330a3",
-     "log_sha": "df1e648a1e20",
-     "reused": "disk"
+     "log_sha": "df1e648a1e20"
     },
     "anabasis-6": {
      "checked": 6781,
-     "cmd": "python3 tools/print_compare.py punct anabasis-6 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-6/punct",
+     "cmd": "python3 tools/print_compare.py punct anabasis-6 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-6/punct",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 6781,
      "key": "ccac136faca2",
-     "log_sha": "78758ffd2ea0",
-     "reused": "disk"
+     "log_sha": "78758ffd2ea0"
     },
     "anabasis-7": {
      "checked": 10997,
-     "cmd": "python3 tools/print_compare.py punct anabasis-7 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-7/punct",
+     "cmd": "python3 tools/print_compare.py punct anabasis-7 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-7/punct",
      "date": "2026-12-22",
      "exit": 0,
      "expected": 10997,
      "key": "7ba5d6e77398",
-     "log_sha": "9f059e8a9340",
-     "reused": "disk"
+     "log_sha": "9f059e8a9340"
     }
    },
    "program": "tools/print_compare.py",
    "program_sha": "fdf4db5ee02a",
    "reports": {
     "anabasis-1": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-1/punct.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-1/punct.tsv",
      "sha": "88adebc5e752"
     },
     "anabasis-2": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-2/punct.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-2/punct.tsv",
      "sha": "9b3dd653082a"
     },
     "anabasis-3": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-3/punct.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-3/punct.tsv",
      "sha": "1af894558721"
     },
     "anabasis-4": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-4/punct.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-4/punct.tsv",
      "sha": "4b1d89082d19"
     },
     "anabasis-5": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-5/punct.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-5/punct.tsv",
      "sha": "253ead55bfe3"
     },
     "anabasis-6": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-6/punct.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-6/punct.tsv",
      "sha": "c02eba2c957b"
     },
     "anabasis-7": {
-     "path": "/tmp/anagnosis_stages/d28e54fc6eb3/anabasis/A02/anabasis-7/punct.tsv",
+     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A02/anabasis-7/punct.tsv",
      "sha": "e652cc4addf0"
     }
    },
-   "run_id": "fda95069d512",
+   "run_id": "a92d0dc52c83",
    "sources": {
     "perseus_grc:anabasis-1": {
      "sha": "828fc2be2050"
@@ -470,7 +449,7 @@
    }
   }
  ],
- "run_id": "fda95069d512",
+ "run_id": "a92d0dc52c83",
  "snapshot": {
   "greek": {
    "1:1.1": "cac18b1ffeaa",
