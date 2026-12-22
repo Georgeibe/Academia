@@ -116,7 +116,7 @@
    "rules": []
   },
   "A05": {
-   "title": "translations and speakers",
+   "title": "translations: complete, words preserved, speakers, cuts at the speeches, cuts by the sense",
    "kind": "reviewed",
    "depends": [
     "tr",
@@ -124,7 +124,8 @@
    ],
    "ref": "references/translations.md",
    "tools": [
-    "tools/tr_check.py"
+    "tools/tr_check.py",
+    "tools/tr_moves.py"
    ],
    "producers": [
     {
@@ -135,11 +136,29 @@
       "perseus_grc"
      ],
      "parser": "speaker_lines"
+    },
+    {
+     "name": "speech_cuts",
+     "program": "tools/speaker_align.py",
+     "cmd": "python3 tools/speaker_align.py {work} {out:A02}/burnet_speakers.json",
+     "sources": [
+      "perseus_grc"
+     ],
+     "parser": "speech_cuts"
+    },
+    {
+     "name": "cuts",
+     "program": "tools/tr_align.py",
+     "cmd": "python3 tools/tr_align.py --greek {work}",
+     "parser": "cuts"
     }
    ],
    "rules": [
     "tools/tr_section_moves.tsv",
     "tools/tr_typos.tsv"
+   ],
+   "builtin": [
+    "cuts_read"
    ]
   },
   "A06": {

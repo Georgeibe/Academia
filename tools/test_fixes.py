@@ -67,9 +67,27 @@ try:
     shutil.copy(os.path.join(here, 'speaker_align.py'), os.path.join(T, 'tools')); GW = [[x, 0, 0] for x in 'α β γ δ ε ζ η θ'.split()]
     def cut(a, b):
         w('data/crito.json', dict(D, W=GW, pages=[['1', [[1, 'α β γ δ', [1, 4]], [2, 'ε ζ η θ', [5, 8]]]]], tr={'en': {'1a': a, '1b': b}})); w('spk.json', {'1a': [['ΣΩ.', 1]], '1b': [['ΚΡ.', 5]]})
-        return subprocess.run([sys.executable, os.path.join(T, 'tools', 'speaker_align.py'), 'crito', os.path.join(T, 'spk.json')], capture_output=True, text=True).stdout
+        return subprocess.run([sys.executable, os.path.join(T, 'tools', 'speaker_align.py'), 'crito', os.path.join(T, 'spk.json')], capture_output=True, text=True).stdout.replace('CHECKED\t2\n', '')
     ok('F14 the cut at the speech → nothing', cut('Soc. It would be absurd if at my age I minded.', 'Crito. Other men mind.') == ''); o = cut('Soc. It would be absurd', 'if at my age I minded. Crito. Other men mind.'); ok('F14 the cut before the speech → found, with the words to move', 'crito\ten\t1b\tspeech\t-6' in o, o)
     o = cut('Soc. It would be absurd if at my age I minded. Crito. Other', 'men mind.'); ok('F14 the cut after the beginning of the speech → found', 'crito\ten\t1b\tspeech\t2' in o, o)
+    # tr_align.py --greek: a sentence moved over a border without any speaker's name (real text, moved on purpose)
+    TA_ = importlib.util.spec_from_file_location('tr_align', os.path.join(here, 'tr_align.py')); TA = importlib.util.module_from_spec(TA_); TA_.loader.exec_module(TA)
+    env = os.environ.pop('ANAGNOSIS_ROOT', None); BK = TA.books('apology'); BK['apology'] = json.loads(json.dumps(BK['apology'])); TT = BK['apology']['tr']['en']; kk = [k for k, _ in TA.greek(BK['apology'])]; mv = []
+    was = {x[1] for x in TA.cuts('apology', ['en'], D=BK)[0]}
+    for a, b in zip(kk[10::4], kk[11::4]):
+        w_ = TT[b].split(); c_ = next((n for n, x in enumerate(w_[:45]) if n > 6 and x[-1] in '.;?'), None)
+        if c_ and b not in was: TT[a] += ' ' + ' '.join(w_[:c_ + 1]); TT[b] = ' '.join(w_[c_ + 1:]); mv.append(b)
+    now_ = {x[1] for x in TA.cuts('apology', ['en'], D=BK)[0]}; hit = sum(b in now_ for b in mv); ok(f'F15 tr_align.py --greek finds at least a third of the clauses moved on purpose in a text without speakers ({hit} of {len(mv)})', len(mv) >= 12 and hit * 3 >= len(mv), (hit, len(mv)))
+    os.environ['ANAGNOSIS_ROOT'] = T; D4 = dict(D, W=GW, scheme='stephanus', pages=[['1', [[1, 'α β γ δ', [1, 4]], [2, 'ε ζ η θ', [5, 8]]]]], tr={'en': {'1a': 'One two. Three', '1b': 'four. Five six.'}}); w('data/crito.json', D4); lg_ = os.path.join(T, 'mv.tsv'); rd = lambda: json.load(open(os.path.join(T, 'data', 'crito.json'), encoding='utf8'))['tr']['en']
+    o = TA.move([('crito|en|1b', 'MOVE', 'Three four.')], lg_); ok('F16 a cut is moved to the words named, with its line in the log', rd() == {'1a': 'One two.', '1b': 'Three four. Five six.'} and 'crito\ten\t1b now starts «Three four. Five six.» (+1 words)' in open(lg_, encoding='utf8').read(), (rd(), o))
+    def stops(rows):
+        b_ = rd()
+        try: TA.move(rows, lg_)
+        except SystemExit: return rd() == b_
+        return False
+    ok('F16 words that are not there, an undecided place, an empty section → nothing written', stops([('crito|en|1b', 'MOVE', 'Seven')]) and stops([('crito|en|1b', 'UNSURE', '')]) and stops([('crito|en|1b', 'MOVE', 'One two.')])); TA.move([('crito|en|1b', 'KEEP', '')], lg_)
+    os.environ.pop('ANAGNOSIS_ROOT')
+    if env: os.environ['ANAGNOSIS_ROOT'] = env
     pl = [l.split('|')[0] for l in open(os.path.join(here, 'stages', 'works.tsv'), encoding='utf8') if l.strip() and l[0] != '#' and l.split('|')[1] == 'plato']
     ok('F13 every dialogue of Plato on the site has its speakers in the table or is named as narrated', pl and all(x in SC.SPEAKERS or x in SC.NARRATED for x in pl), [x for x in pl if x not in SC.SPEAKERS and x not in SC.NARRATED])
     adjs = json.load(open(os.path.join(os.path.dirname(here), 'data', 'adjs.json'), encoding='utf8'))

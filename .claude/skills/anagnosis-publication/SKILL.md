@@ -57,7 +57,7 @@ A change of design or code touches no stage.
 | A02 | textual comparison; every difference read on the printed page | reviewed | `mtp_corpus_compare.py`, `burnet_compare.py` |
 | A03 | Burnet's critical signs | reviewed | `mtp_critical_signs.py` |
 | A04 | sections / Stephanus pagination | automatic | built-in |
-| A05 | translations and speakers | reviewed | `speaker_check.py` (after A02) |
+| A05 | translations: complete, words kept, speakers, cuts at the speeches, cuts by the sense (every cut read) | reviewed | `speaker_check.py`, `speaker_align.py`, `tr_align.py --greek` (after A02), built-in `cuts_read` |
 | A06 | morphology: every difference from Morpheus and Lemming | reviewed | `morph_check.py`, `lemming_six.py` + `lemming_six_flag.py` |
 | A07 | known error classes | automatic | `test_corpus.py`, `test_decisions.py` |
 | A08 | new lemmas: headword, three languages, tables | reviewed | built-in list of lemmas found in no other text |

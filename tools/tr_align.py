@@ -9,7 +9,12 @@ usage: tr_align.py TEXT [CUTS.json]        an old Russian translation (ru) again
                                            whole work (all its books) and from the meanings on the cards; for each boundary the words
                                            on both sides are weighed: do they belong to the Greek before or after the cut? Reported:
                                            boundaries where another cut fits clearly better, empty sections, keys without a Greek section.
-                                           It sees displaced clauses with content words, not a wrong conjunction (see test_xenophon.py)."""
+                                           It sees displaced clauses with content words, not a wrong conjunction (see test_xenophon.py).
+                                           Suspects, not a check: of the cuts of Plato that reading moved by 4 words or more it had seen 40 %.
+       tr_align.py --sheet TEXT LANG [SECTION …]   the sheet to READ: for every section start the Greek round the border, the site's own Russian
+                                           version (if any) and the translation with ◆ where it is cut now
+       tr_align.py --move DECISIONS.tsv    what the reading decided: `TEXT|LANG|SECTION<TAB>KEEP` or `…<TAB>MOVE<TAB>first words after the right cut`.
+                                           Moves the cuts, proves that the whole translation is the same text, logs every move."""
 import collections, glob, json, math, os, re, sys, unicodedata as U
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def ru_ru2():
@@ -151,7 +156,48 @@ def cuts(text, langs=None, gain=GAIN, D=None):
                 lo, hi = min(c, now), max(c, now); mid = ' '.join(w[lo:hi]); mid = mid if len(mid) < 160 else mid[:75] + ' … ' + mid[-75:]
                 out.append((lang, kb, c - now, round(g, 2), (f'these words of {ka} seem to belong to {kb}' if c < now else f'these words of {kb} seem to belong to {ka}') + f': «{mid}»'))
     return out, n
+# ---------- reading the cuts, and moving them ----------
+def whole(d, lang):
+    """the translation as one text, and where each section starts in it"""
+    st, txt = {}, ''
+    for k, _ in greek(d):
+        x = ' '.join(str(d['tr'][lang].get(k, '')).split()); txt += ' ' if txt and x else ''; st[k] = len(txt); txt += x
+    return txt, st
+def data(text): return os.path.join(os.environ.get('ANAGNOSIS_ROOT', R), 'data', text + '.json')
+def sheet(text, lang, only=(), n=45):
+    d = json.load(open(data(text), encoding='utf8')); ks = [k for k, _ in greek(d)]; gr = dict(zip(ks, (s[1] for p in d['pages'] for s in p[1]))); own = d['tr'].get('ru2') or {}
+    txt, st = whole(d, lang); end = lambda x, m: ' '.join(x.split()[-m:]); beg = lambda x, m: ' '.join(x.split()[:m])
+    for a, k in zip(ks, ks[1:]):
+        if only and k not in only: continue
+        print(f'### {text}|{lang}|{k}\nGREEK: … {end(gr[a], 22)} ‖ {beg(gr[k], 22)} …')
+        if own and lang != 'ru2': print(f'OWN RUSSIAN: … {end(own.get(a, ""), 22)} ‖ {beg(own.get(k, ""), 22)} …')
+        print(f'TRANSLATION: … {end(txt[:st[k]], n)} ◆ {beg(txt[st[k]:], n)} …\n')
+def move(rows, log=None):
+    """rows [(text|lang|section, KEEP or MOVE, words)] → list of moves; nothing is written unless every one of them can be done"""
+    todo, out, files = {}, [], {}
+    for i, v, ph in rows:
+        t, l, k = i.split('|')
+        if v == 'KEEP': continue
+        if v != 'MOVE': sys.exit(f'{i}: {v}: undecided, nothing written')
+        if t not in files: raw = open(data(t), encoding='utf8').read(); files[t] = [raw, json.loads(raw)]
+        txt, st = whole(files[t][1], l); ph = ' '.join(ph.split()); at = [m.start() for m in re.finditer(r'(?<!\S)' + re.escape(ph), txt)]
+        if not at or k not in st: sys.exit(f'{i}: «{ph}» is not in the translation (whole words, as printed), nothing written')
+        todo.setdefault((t, l), {})[k] = min(at, key=lambda x: abs(x - st[k]))
+    for (t, l), m in todo.items():
+        d = files[t][1]; txt, st = whole(d, l); new = dict(st, **m); ks = [k for k, _ in greek(d)]; o = [new[k] for k in ks]
+        if any(a >= b for a, b in zip(o, o[1:])): sys.exit(f'{t} {l}: a section would be empty or two cuts cross at {[k for a, b, k in zip(o, o[1:], ks[1:]) if a >= b]}, nothing written')
+        sec = {k: txt[a:b].strip() for k, a, b in zip(ks, o, o[1:] + [len(txt)])}
+        if ' '.join(sec[k] for k in ks) != txt: sys.exit(f'{t} {l}: the text would change, nothing written')
+        d['tr'][l].update(sec)
+        for k in ks:
+            if new[k] != st[k]: a, b = sorted((new[k], st[k])); out.append((t, l, k, ' '.join(sec[k].split()[:6]), len(txt[a:b].split()) * (1 if new[k] < st[k] else -1)))
+    for t, (raw, d) in files.items(): open(data(t), 'w', encoding='utf8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ('\n' if raw.endswith('\n') else ''))
+    lp = log or os.path.join(os.environ.get('ANAGNOSIS_ROOT', R), 'tools', 'tr_section_moves.tsv'); old = open(lp, encoding='utf8').read() if os.path.exists(lp) else ''
+    open(lp, 'a', encoding='utf8').write(('' if not old or old.endswith('\n') else '\n') + ''.join(f'{t}\t{l}\t{k} now starts «{x}» ({w:+d} words)\n' for t, l, k, x, w in out)); return out
 def main():
+    if sys.argv[1:2] == ['--sheet']: return sheet(sys.argv[2], sys.argv[3], sys.argv[4:])
+    if sys.argv[1:2] == ['--move']:
+        out = move([(x + ['', ''])[:3] for x in (l.rstrip('\n').split('\t') for l in open(sys.argv[2], encoding='utf8') if l.strip() and l[0] != '#')]); print(f'{len(out)} cuts moved, the whole translations unchanged'); return
     if sys.argv[1:2] != ['--greek']: return ru_ru2()
     text = sys.argv[2]; out, n = cuts(text, sys.argv[3:] or None)
     for r in out: print('\t'.join(map(str, (text, *r))))
