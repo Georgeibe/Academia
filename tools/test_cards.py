@@ -6,7 +6,7 @@
 3 hidden long vowels in the verb tables (verbs/long_vowels.py), 4 hand corrections of tables and marks applied (table_fix.py, mark_fixes.py)
 6 uninflected words that have one class on the site (tools/word_class.tsv) under another class: the planted errors a reading missed on December 23, 2026 (ὡς, μέντοι) were of this kind
 5 the reading tool itself (card_read.py): test_card_read.py"""
-import glob, json, os, re, subprocess, sys, tempfile
+import glob, json, os, re, subprocess, sys, tempfile, unicodedata
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'tools'), os.path.join(R, 'tools', 'verbs')]
 import card_read as C, long_vowels as V, table_check as T
 bad = n = 0
@@ -14,22 +14,33 @@ def ok(name, x):
     global bad, n; n += 1
     if not x: bad += 1; print('FAIL', name)
 SG = set('πρῶτον δεύτερον τρίτον ὕστερον πρότερον ταχύ ταχὺ θᾶττον ἧττον πλέον πλεῖον μεῖον μεῖζον ἔλαττον βέλτιον ἄμεινον κάλλιον κρεῖττον χεῖρον ῥᾷον ἥδιον ἀσφαλέστερον'.split())
+bare = lambda w: ''.join(x for x in unicodedata.normalize('NFD', w.lower()) if not unicodedata.combining(x)).strip('’')     # ῥᾷόν τι, πρῶτόν γε: a second accent hid them
 PL = set('ἥκιστα ἥκιστά τάχιστα κάλλιστα ἄριστα ἥδιστα ῥᾷστα πλεῖστα ἐλάχιστα χείριστα βέλτιστα μέγιστα ὕστατα πρῶτα ἔσχατα ἀσφαλέστατα'.split())
+NEUT = {bare(w) for w in SG | PL}
+def members(d):
+    """the member against the case: a nominative, or a participle in the genitive or dative, marked object. Not a fault: Parmenides 143.3, words quoted as such (τὸ λέγεσθαι «οὐσία»)"""
+    for k, _, a, b in C.sections(d):
+        cs = C.cards(d, a, b)
+        for i, c in enumerate(cs):
+            m = re.search(r'(nominative|genitive|dative)', c[2])
+            if c[3] == 'o' and m and not re.search('accusative', c[2]) and (m[1] == 'nominative' or 'participle' in c[2]): yield k, C.nth(cs, i), m[1]
 def adverbial(d):
     """neuters filed as adjectives although the member says adverbial"""
     for k, _, a, b in C.sections(d):
         cs = C.cards(d, a, b)
         for i, c in enumerate(cs):
-            if c[0].lower() in SG | PL and c[2].startswith('adjective') and 'neuter' in c[2] and c[3] == 'd': yield k, C.nth(cs, i), ' '.join(x[0] for x in cs[max(0, i - 4):i + 4])
-F = os.path.join(R, 'tools', 'stages', 'adverbial_neuters.tsv'); KEPT = {tuple(l.rstrip('\n').split('|')[:3]) for l in open(F, encoding='utf8') if l.strip() and l[0] != '#'} if os.path.exists(F) else set(); seen = []
+            if bare(c[0]) in NEUT and c[2].startswith('adjective') and 'neuter' in c[2] and c[3] == 'd': yield k, C.nth(cs, i), ' '.join(x[0] for x in cs[max(0, i - 4):i + 4])
+F = os.path.join(R, 'tools', 'stages', 'adverbial_neuters.tsv'); KEPT = {tuple(l.rstrip('\n').split('|')[:3]) for l in open(F, encoding='utf8') if l.strip() and l[0] != '#'} if os.path.exists(F) else set(); seen, odd = [], []
 for f in sorted(glob.glob(os.path.join(R, 'data', '*.json'))):
     d = json.load(open(f, encoding='utf8')); t = os.path.basename(f)[:-5]
     if isinstance(d, dict) and 'W' in d and 'pages' in d and d.get('R'):
         for k, w, ctx in adverbial(d): seen.append((t, k, w, ctx))
+        odd += [(t, *x) for x in members(d) if (t, x[0]) != ('parmenides', '143.3')]
 new = [x for x in seen if x[:3] not in KEPT]
 if '--list' in sys.argv: print('\n'.join('|'.join(x) for x in new)); sys.exit()
 for x in new[:20]: print('  adverbial neuter carded as an adjective, not read yet:', *x)
-ok('adverbial neuters', not new); ok('the list of kept neuters is up to date', not KEPT - {x[:3] for x in seen})
+for x in odd[:20]: print('object in another case:', *x)
+ok('no nominative and no genitive or dative participle is an object', not odd); ok('adverbial neuters', not new); ok('the list of kept neuters is up to date', not KEPT - {x[:3] for x in seen})
 fake = {'pages': [['1', [['1', 'πρῶτον μὲν ἦλθε', [1, 3]]]]], 'W': [['πρῶτον', 0, 0], ['μὲν', 1, 1], ['ἦλθε', 1, 1]], 'L': [['πρῶτος'], ['x']], 'P': [['adjective: accusative singular neuter'], ['particle']], 'R': 'd--'}
 ok('detector sees πρῶτον', len(list(adverbial(fake))) == 1); fake['R'] = 'a--'; ok('an attribute is no suspect', not list(adverbial(fake)))
 # 2

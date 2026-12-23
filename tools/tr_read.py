@@ -122,6 +122,7 @@ def kind_of(note): m = re.search(r'\bkind: (\w+)', note); return m[1] if m and m
 def page_ok(note, lang):
     """the page seen, in a form that names an existing scan: page: SCAN nLEAF"""
     m = re.search(r'\bpage: ([^;]+)', note); v = m[1].strip() if m else ''; root = lambda f, sep: s.rows(os.path.join(s.SD, f), sep)
+    if re.fullmatch(r"translator's own file § \S+", v): return any(len(r) > 2 and lang in r[0].split() and r[2] == "translator's own file" for r in root('tr_scans.tsv', '|'))     # a living translator's file takes the place of the print
     if v.startswith('print_checks.tsv:'): return any('|'.join(r[:2]) == v[17:] for r in root('print_checks.tsv', '|'))
     m = re.fullmatch(r'(.*\S) n\d+[ab]?', v); names = (m[1], re.sub(r'^Том \d+', 'Том N', m[1])) if m and len(m[1]) > 5 and re.search(r'\d', m[1]) else ()
     return any(len(r) > 2 and lang in r[0].split() and re.search(r'(?<![\w-])' + re.escape(x) + r'(?![\w-])', r[2]) for x in names for r in root('tr_scans.tsv', '|'))
