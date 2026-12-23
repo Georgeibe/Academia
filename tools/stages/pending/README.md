@@ -1,0 +1,6 @@
+# Results of agents, not entered yet (23 December 2026)
+Kept apart until the integration of that day is published. Nothing here has changed the site. Every reading is by an AI.
+- `signs_*.tsv`: every critical sign and every differing word of Marchant's print (OCT II, IV) in the Apology, Symposium, Oeconomicus, Memorabilia, Cyropaedia; one agent per work, all pages seen as images (task: `BRIEF_signs.md`; columns: work, section, kind, print, site, leaf, apparatus, effect on the translations, sure).
+- `print_second_reading.tsv`: eleven places read a second time by another agent who did not know the first reading: all agree. Words of the site to correct: Oec. 9.15 παρούσας → παρούσης; Cyr. 3.1.42 δίῃ → δέῃ; Cyr. 5.5.6 αὐτῷ → αὑτῷ. Missing: Symp. 4.26, a sentence in [ ]; gaps at Symp. 2.5 and Cyr. 4.4.2 (there § 3 begins at ὁ δὲ διήκουέ τε). To judge: Cyr. 8.2.22 ὑπερληροῦντα (print) / ὑπερπληροῦντα (site). Accepted variants named by the apparatus or the addenda: Mem. 1.6.10, 1.2.48.
+- `cards_xapology/`: every card of the Apology read by two agents (A, B), the 42 differences by a third (`third.tsv`).
+Next: enter the signs (as `tools/critical_signs.tsv` for Plato), the words by `text_corrections.tsv` with their stage A02, the cards by `token_fixes.tsv`.
