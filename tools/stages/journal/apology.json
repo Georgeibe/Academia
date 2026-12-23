@@ -810,7 +810,7 @@
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "e8f69e8e9c44",
+    "tools/tr_moves.py": "c052ecf2103a",
     "tools/tr_read.py": "b297a6e6369d"
    },
    "checked": {
@@ -818,11 +818,11 @@
     "speakers": 375,
     "speech_cuts": 375
    },
-   "commit": "ca730cbd",
+   "commit": "8f22a842",
    "counts": {
-    "accepted": 166,
+    "accepted": 159,
     "fixed": 336,
-    "found": 502,
+    "found": 495,
     "unresolved": 0
    },
    "data": {
@@ -832,13 +832,13 @@
    "decisions_sha": "439b755a3619",
    "evidence": "tools/stages/evidence/apology/A05.decisions.tsv",
    "imports": {},
-   "items_sha": "a32972648103",
+   "items_sha": "67be5605911f",
    "mode": "delta",
    "producers": [
     {
      "checked": 375,
      "cmd": [
-      "python3 tools/speaker_check.py apology /tmp/anagnosis_stages/eaf8ba94502a/apology/A02/apology/burnet_speakers.json"
+      "python3 tools/speaker_check.py apology /tmp/anagnosis_stages/9f95c8a6faec/apology/A02/apology/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -851,7 +851,7 @@
      "parts": {
       "apology": {
        "checked": 375,
-       "cmd": "python3 tools/speaker_check.py apology /tmp/anagnosis_stages/eaf8ba94502a/apology/A02/apology/burnet_speakers.json",
+       "cmd": "python3 tools/speaker_check.py apology /tmp/anagnosis_stages/9f95c8a6faec/apology/A02/apology/burnet_speakers.json",
        "date": "2026-12-23",
        "exit": 0,
        "expected": 375,
@@ -863,11 +863,11 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "apology": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/apology/A05/apology/speakers.log",
+       "path": "/tmp/anagnosis_stages/9f95c8a6faec/apology/A05/apology/speakers.log",
        "sha": "e2433c19c3ed"
       }
      },
-     "run_id": "ed3528ef0b0b",
+     "run_id": "1079564ac816",
      "sources": {
       "perseus_grc": {
        "sha": "ca0a81e96e86"
@@ -877,7 +877,7 @@
     {
      "checked": 375,
      "cmd": [
-      "python3 tools/speaker_align.py apology /tmp/anagnosis_stages/eaf8ba94502a/apology/A02/apology/burnet_speakers.json"
+      "python3 tools/speaker_align.py apology /tmp/anagnosis_stages/9f95c8a6faec/apology/A02/apology/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -891,7 +891,7 @@
      "parts": {
       "apology": {
        "checked": 375,
-       "cmd": "python3 tools/speaker_align.py apology /tmp/anagnosis_stages/eaf8ba94502a/apology/A02/apology/burnet_speakers.json",
+       "cmd": "python3 tools/speaker_align.py apology /tmp/anagnosis_stages/9f95c8a6faec/apology/A02/apology/burnet_speakers.json",
        "date": "2026-12-23",
        "exit": 0,
        "expected": 375,
@@ -903,11 +903,11 @@
      "program_sha": "e028ff36272a",
      "reports": {
       "apology": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/apology/A05/apology/speech_cuts.log",
+       "path": "/tmp/anagnosis_stages/9f95c8a6faec/apology/A05/apology/speech_cuts.log",
        "sha": "ddaf73c6600c"
       }
      },
-     "run_id": "ed3528ef0b0b",
+     "run_id": "1079564ac816",
      "sources": {
       "perseus_grc": {
        "sha": "ca0a81e96e86"
@@ -922,7 +922,7 @@
      "error": "",
      "exit": 0,
      "expected": 375,
-     "found": 81,
+     "found": 82,
      "imports": {
       "tools/speaker_check.py": "fe7cab298971",
       "tools/tr_align.py": "1cd68bf9783c"
@@ -935,24 +935,25 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 375,
-       "key": "cddcec61ba0c",
-       "log_sha": "1a5d1c03ffc8"
+       "key": "904c11515249",
+       "log_sha": "0bc45b09990b",
+       "reused": "disk"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "apology": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/apology/A05/apology/cuts.log",
-       "sha": "1a5d1c03ffc8"
+       "path": "/tmp/anagnosis_stages/9f95c8a6faec/apology/A05/apology/cuts.log",
+       "sha": "0bc45b09990b"
       }
      },
-     "run_id": "ed3528ef0b0b",
+     "run_id": "1079564ac816",
      "sources": {}
     }
    ],
-   "receipt_sha": "01da56e8ed87",
-   "reports_confirmed": "2026-12-23T21:51:31",
+   "receipt_sha": "056ea2fef141",
+   "reports_confirmed": "2026-12-23T23:16:52",
    "rules": {
     "tools/tr_section_moves.tsv": "e0f0db0a41d2",
     "tools/tr_typos.tsv": "e3b0c44298fc"

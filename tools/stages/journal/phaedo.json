@@ -1506,7 +1506,7 @@
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "e8f69e8e9c44",
+    "tools/tr_moves.py": "c052ecf2103a",
     "tools/tr_read.py": "b297a6e6369d"
    },
    "checked": {
@@ -1514,7 +1514,7 @@
     "speakers": 1212,
     "speech_cuts": 1212
    },
-   "commit": "ca730cbd",
+   "commit": "8f22a842",
    "counts": {
     "accepted": 46,
     "fixed": 15,
@@ -1534,7 +1534,7 @@
     {
      "checked": 1212,
      "cmd": [
-      "python3 tools/speaker_check.py phaedo /tmp/anagnosis_stages/eaf8ba94502a/phaedo/A02/phaedo/burnet_speakers.json"
+      "python3 tools/speaker_check.py phaedo /tmp/anagnosis_stages/9f95c8a6faec/phaedo/A02/phaedo/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1547,7 +1547,7 @@
      "parts": {
       "phaedo": {
        "checked": 1212,
-       "cmd": "python3 tools/speaker_check.py phaedo /tmp/anagnosis_stages/eaf8ba94502a/phaedo/A02/phaedo/burnet_speakers.json",
+       "cmd": "python3 tools/speaker_check.py phaedo /tmp/anagnosis_stages/9f95c8a6faec/phaedo/A02/phaedo/burnet_speakers.json",
        "date": "2026-12-23",
        "exit": 0,
        "expected": 1212,
@@ -1559,11 +1559,11 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "phaedo": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/phaedo/A05/phaedo/speakers.log",
+       "path": "/tmp/anagnosis_stages/9f95c8a6faec/phaedo/A05/phaedo/speakers.log",
        "sha": "29b9ac2f21ee"
       }
      },
-     "run_id": "148dfc8b1204",
+     "run_id": "9ca2271c1a1c",
      "sources": {
       "perseus_grc": {
        "sha": "f7e26d7d4126"
@@ -1573,7 +1573,7 @@
     {
      "checked": 1212,
      "cmd": [
-      "python3 tools/speaker_align.py phaedo /tmp/anagnosis_stages/eaf8ba94502a/phaedo/A02/phaedo/burnet_speakers.json"
+      "python3 tools/speaker_align.py phaedo /tmp/anagnosis_stages/9f95c8a6faec/phaedo/A02/phaedo/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1587,7 +1587,7 @@
      "parts": {
       "phaedo": {
        "checked": 1212,
-       "cmd": "python3 tools/speaker_align.py phaedo /tmp/anagnosis_stages/eaf8ba94502a/phaedo/A02/phaedo/burnet_speakers.json",
+       "cmd": "python3 tools/speaker_align.py phaedo /tmp/anagnosis_stages/9f95c8a6faec/phaedo/A02/phaedo/burnet_speakers.json",
        "date": "2026-12-23",
        "exit": 0,
        "expected": 1212,
@@ -1599,11 +1599,11 @@
      "program_sha": "e028ff36272a",
      "reports": {
       "phaedo": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/phaedo/A05/phaedo/speech_cuts.log",
+       "path": "/tmp/anagnosis_stages/9f95c8a6faec/phaedo/A05/phaedo/speech_cuts.log",
        "sha": "9c4a432ba034"
       }
      },
-     "run_id": "148dfc8b1204",
+     "run_id": "9ca2271c1a1c",
      "sources": {
       "perseus_grc": {
        "sha": "f7e26d7d4126"
@@ -1618,7 +1618,7 @@
      "error": "",
      "exit": 0,
      "expected": 1212,
-     "found": 210,
+     "found": 214,
      "imports": {
       "tools/speaker_check.py": "fe7cab298971",
       "tools/tr_align.py": "1cd68bf9783c"
@@ -1631,24 +1631,24 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 1212,
-       "key": "8b0b48f7124b",
-       "log_sha": "963fef30c11c"
+       "key": "14d21ebe469b",
+       "log_sha": "847dd2f86d13"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "phaedo": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/phaedo/A05/phaedo/cuts.log",
-       "sha": "963fef30c11c"
+       "path": "/tmp/anagnosis_stages/9f95c8a6faec/phaedo/A05/phaedo/cuts.log",
+       "sha": "847dd2f86d13"
       }
      },
-     "run_id": "148dfc8b1204",
+     "run_id": "9ca2271c1a1c",
      "sources": {}
     }
    ],
-   "receipt_sha": "cd1e0ce586ae",
-   "reports_confirmed": "2026-12-23T21:51:42",
+   "receipt_sha": "16f6ccf6f00f",
+   "reports_confirmed": "2026-12-23T23:16:57",
    "rules": {
     "tools/tr_section_moves.tsv": "60b348237335",
     "tools/tr_typos.tsv": "b3fad64a9358"
