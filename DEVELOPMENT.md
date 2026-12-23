@@ -81,7 +81,7 @@ The project sent its corrected Greek texts of Plato (JSON) and a breathing check
 - Georgian translation: Levan Berdzenishvili, used with the translator's written permission (26 November 2026). This translation is **not** covered by the site's open licences; please ask the translator before reusing it. The notes and part headings are not included.
 - English meanings: partly from the dictionary of the [Greek Study App](https://github.com/claypotfrog/GNTSP) by Jeff Jansen (GPL-3.0), partly written for this site.
 - Russian meanings: written for this site.
-- Code and data of this site: GPL-3.0 (see `LICENSE`). CC BY-SA 4.0 material can be included in GPL-3.0 works.
+- Code of this site (js, css, tools): GPL-3.0 (see `LICENSE`), the code only. Every text, translation, dictionary and annotation keeps its own licence: `DATA_SOURCES.md` and the public page `#sources` (`data/sources.json`), linked at the foot of every page. A new source gets its entry there in the three languages before it is published.
 
 Corrections and suggestions are welcome as issues or pull requests.
 

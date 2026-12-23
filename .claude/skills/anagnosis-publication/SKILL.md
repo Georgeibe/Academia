@@ -155,6 +155,8 @@ slices (`cut -f1,5 … | head`), never the whole list into the conversation. Pro
 
 ## Saving tokens without skipping checks
 
+Waiting: `tools/wait_for.sh`, never a fixed `sleep` of minutes; do independent work meanwhile (`references/coordination.md`, "Waiting").
+
 Programs first: comparisons, hashes and tests produce lists; the model reads only the rows of those lists, with the
 sentence around them. Never print a data JSON or a whole diff file into the conversation: write to a file, look at
 counts, then at slices. Cheaper models may do mechanical rows (quotation vs. corpus, references); philological

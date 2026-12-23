@@ -105,7 +105,7 @@ def main():
                 if t in work or k not in DERIVED and only_new(old, new, k): continue
                 if k.startswith('translation '):       # the words the same, every moved cut logged (tools/tr_moves.py)
                     l = k.split(' ', 1)[1]; had, has = bool((old.get('tr') or {}).get(l)), bool((new.get('tr') or {}).get(l))
-                    bad += [(t, k, x) for x in (M_.compare(t, l, old, new)[0] if had and has else ['translation removed'] if had else ['new translation'])]
+                    bad += [(t, k, x) for x in (M_.compare(t, l, old, new)[0] if had and has else ([] if M_.withdrawn(t, l) else ['translation removed']) if had else ['new translation'])]
                 elif k == 'notes under a translation':     # declared in tools/tr_notes.tsv
                     from provenance_tables import under
                     if (new.get('TX') or {}) != under(t): bad.append((t, k))

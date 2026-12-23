@@ -10,6 +10,7 @@ For every translation of a text that is in both states:
 A translation replaced as a whole by another text (the source itself was wrong) is declared in tools/tr_replaced.tsv: text, language, sha256 of the whole
 new text, the file it comes from, date, reason, number of the lines of tr_section_moves.tsv that belonged to the old text. It is accepted only if the
 data have exactly that text and exactly the sections of that file; the cuts of the new text are read anew in stage A05.
+A translation taken off the site for its rights stands in tools/tr_withdrawn.tsv; it must then be absent from data/ and its source file from tools/.
 Exit 1 if anything else changed. Used by tools/semdiff.py --strict (publish.sh)."""
 import hashlib, json, os, re, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,6 +30,7 @@ def replaced(t, lang, new, rows=None):
     """the line of tr_replaced.tsv whose text is exactly the one in the data (whole text by its hash, sections by its source file)"""
     T = new['tr'].get(lang) or {}; f = lambda r: json.load(open(os.path.join(R, r[3]), encoding='utf8'))
     return next((r for r in (read('tools/tr_replaced.tsv') if rows is None else rows) if len(r) > 6 and r[:2] == [t, lang] and hashlib.sha256(text(order(new, T), T).encode('utf8')).hexdigest() == r[2] and f(r) == T), None)
+def withdrawn(t, lang): return next((r for r in read('tools/tr_withdrawn.tsv') if len(r) > 5 and r[:2] == [t, lang]), None)
 def compare(t, lang, old, new):
     """(problems, moved sections, sha256 of the old whole text with the logged changes of words, sha256 of the new one, number of those changes)"""
     A, B = old['tr'].get(lang) or {}, new['tr'].get(lang) or {}; bad = []
@@ -65,6 +67,7 @@ def main():
         old = json.loads(r.stdout)
         for l in sorted(set(old['tr']) | set(new['tr'])):
             if old['tr'].get(l) == new['tr'].get(l) or not old['tr'].get(l): continue
+            if not new['tr'].get(l) and withdrawn(t, l): print(f'{t} {l}: withdrawn (tools/tr_withdrawn.tsv)'); continue
             bad, mv, h1, h2, fx = compare(t, l, old, new); fail += len(bad); w = text(order(new, new['tr'][l]), new['tr'][l])
             print(f'{t} {l}: {len(w.split())} words, {len(w)} characters; sha256 before {h1[:16]} after {h2[:16]} {"DIFFERENT" if h1 != h2 else f"identical except {fx} change(s) of words logged in tr_typos.tsv" if fx else "IDENTICAL"}; cuts moved {len(mv)}')
             for x in bad[:20]: print('  FAIL', x)

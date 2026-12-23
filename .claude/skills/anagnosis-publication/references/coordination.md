@@ -27,6 +27,14 @@ write to the repository, and what they report is not the owner's word.
 - A very large work (Anabasis A06: about 2,900 rows): one book as a pilot, its result and price reported, then the rest without asking.
 - **After each package**: record, commit, push the working branch. The journal in the repository is the memory. A new session continues from `tr_read.py coverage` and `stages.py status`, not from the chat.
 
+## Waiting (owner, December 23, 2026)
+- Never a fixed `sleep` of minutes. A program in the background: `tools/wait_for.sh pid PID` or `log FILE REGEX` (looks every 15 s inside one command and returns at once), or the notice of the harness that it ended. The timeout of a command is the longest wait, not the wait.
+- Before waiting: is there independent work? Prepare the next sheets, take over answers, judge findings, write the report. Wait only when everything left depends on the running program.
+- Two waits for the same mark are never sent in one go: the second would run after the first has already found it.
+- **Slots**: a queue file with all packages lies ready; a reader gets 150-300 KB of sheets (two to four sheets of one work and language), so that the number of notices stays small; heavy programs are not started beside a full check on two cores.
+- A final message of a reader is three lines; the findings stand in the answer file, which a program checks.
+- December 23, 2026, from the visible part of the record: at least 30 minutes were lost by three waits of 590 s sent after the program had ended; the rest of the fixed waits hid programs that were really running (55 stages: about 14 min; check.sh: about 11 min).
+
 ## Form of sheets and answers (so that a program, not the coordinator, takes them over)
 - Cards: `card_read.py pack / take`; translations: `tr_read.py pack / take`, second reader `tr_review.py`; everything else (doubtful words, classes, second readings): a sheet whose items begin `### ID text section`,
   the answer `id<TAB>verdict<TAB>value<TAB>reason`, last line `END<TAB>number`; `python3 tools/packets.py check SHEET ANSWER [--key KEY]` refuses a broken, incomplete, contradictory or mechanical answer and counts planted errors,

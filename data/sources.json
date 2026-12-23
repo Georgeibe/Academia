@@ -1,0 +1,1634 @@
+[
+ {
+  "kind": "greek",
+  "title": {
+   "en": "Plato, ed. John Burnet",
+   "ru": "Платон, изд. Джона Бёрнета",
+   "ka": "პლატონი, ჯონ ბერნეტის გამოცემა"
+  },
+  "edition": {
+   "en": "Platonis Opera, recogn. Ioannes Burnet, Oxford, Clarendon Press. vol. I (1900): Euthyphro, Apology of Socrates, Crito, Phaedo, Theaetetus, Sophist, Statesman; vol. II (1901): Parmenides, Symposium, Phaedrus, Alcibiades I; vol. III (1903): Charmides, Laches, Protagoras, Gorgias, Meno, Hippias Major, Ion.",
+   "ru": "Platonis Opera, recogn. Ioannes Burnet, Oxford, Clarendon Press. т. I (1900): Евтифрон, Апология Сократа, Критон, Федон, Теэтет, Софист, Политик; т. II (1901): Парменид, Пир, Федр, Алкивиад I; т. III (1903): Хармид, Лахет, Протагор, Горгий, Менон, Гиппий больший, Ион.",
+   "ka": "Platonis Opera, recogn. Ioannes Burnet, Oxford, Clarendon Press. ტ. I (1900): ევთიფრონი, სოკრატეს აპოლოგია, კრიტონი, ფედონი, თეეტეტი, სოფისტი, პოლიტიკოსი; ტ. II (1901): პარმენიდე, ნადიმი, ფედროსი, ალკიბიადე I; ტ. III (1903): ქარმიდე, ლაქესი, პროტაგორა, გორგია, მენონი, ჰიპიასი დიდი, იონი."
+  },
+  "sources": [
+   {
+    "name": "Perseus Digital Library",
+    "url": "https://www.perseus.tufts.edu/"
+   },
+   {
+    "name": "PerseusDL/canonical-greekLit",
+    "url": "https://github.com/PerseusDL/canonical-greekLit"
+   },
+   {
+    "name": "GLAUx (Alek Keersmaekers, KU Leuven)",
+    "url": "https://github.com/alekkeersmaekers/glaux"
+   },
+   {
+    "name": "Euthyphro (tlg0059.tlg001)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg001/tlg0059.tlg001.perseus-grc1.xml"
+   },
+   {
+    "name": "Apology of Socrates (tlg0059.tlg002)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml"
+   },
+   {
+    "name": "Crito (tlg0059.tlg003)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml"
+   },
+   {
+    "name": "Phaedo (tlg0059.tlg004)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg004/tlg0059.tlg004.perseus-grc2.xml"
+   },
+   {
+    "name": "Theaetetus (tlg0059.tlg006)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml"
+   },
+   {
+    "name": "Sophist (tlg0059.tlg007)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml"
+   },
+   {
+    "name": "Statesman (tlg0059.tlg008)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg008/tlg0059.tlg008.perseus-grc2.xml"
+   },
+   {
+    "name": "Parmenides (tlg0059.tlg009)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml"
+   },
+   {
+    "name": "Symposium (tlg0059.tlg011)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg011/tlg0059.tlg011.perseus-grc2.xml"
+   },
+   {
+    "name": "Phaedrus (tlg0059.tlg012)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg012/tlg0059.tlg012.perseus-grc2.xml"
+   },
+   {
+    "name": "Alcibiades I (tlg0059.tlg013)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg013/tlg0059.tlg013.perseus-grc2.xml"
+   },
+   {
+    "name": "Charmides (tlg0059.tlg018)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg018/tlg0059.tlg018.perseus-grc2.xml"
+   },
+   {
+    "name": "Laches (tlg0059.tlg019)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg019/tlg0059.tlg019.perseus-grc2.xml"
+   },
+   {
+    "name": "Protagoras (tlg0059.tlg022)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg022/tlg0059.tlg022.perseus-grc2.xml"
+   },
+   {
+    "name": "Gorgias (tlg0059.tlg023)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg023/tlg0059.tlg023.perseus-grc2.xml"
+   },
+   {
+    "name": "Meno (tlg0059.tlg024)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg024/tlg0059.tlg024.perseus-grc2.xml"
+   },
+   {
+    "name": "Hippias Major (tlg0059.tlg025)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg025/tlg0059.tlg025.perseus-grc2.xml"
+   },
+   {
+    "name": "Ion (tlg0059.tlg027)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg027/tlg0059.tlg027.perseus-grc2.xml"
+   }
+  ],
+  "licence": {
+   "en": "CC BY-SA 4.0",
+   "ru": "CC BY-SA 4.0",
+   "ka": "CC BY-SA 4.0"
+  },
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": {
+   "en": "297 corrections of the Greek after the printed page or a rule of spelling. The editor’s critical signs are shown in 331 places (219 deletions, 96 additions, 16 corrupt places). In the Parmenides the reading text was replaced as a whole by that of the Modern Translation Project (see below).",
+   "ru": "297 исправлений греческого текста по печатной странице или по правилу орфографии. Критические знаки издателя показаны в 331 месте (219 исключений, 96 дополнений, 16 испорченных мест). В «Пармениде» текст для чтения целиком заменён текстом Modern Translation Project (см. ниже).",
+   "ka": "ბერძნული ტექსტის 297 შესწორება ნაბეჭდი გვერდის ან მართლწერის წესის მიხედვით. გამომცემლის კრიტიკული ნიშნები ნაჩვენებია 331 ადგილას (219 ამოღება, 96 დამატება, 16 დაზიანებული ადგილი). „პარმენიდეში“ საკითხავი ტექსტი მთლიანად შეცვლილია Modern Translation Project-ის ტექსტით (იხ. ქვემოთ)."
+  },
+  "works": [
+   "euthyphro",
+   "apology",
+   "crito",
+   "phaedo",
+   "theaetetus",
+   "sophist",
+   "statesman",
+   "parmenides",
+   "psymposium",
+   "phaedrus",
+   "alcibiades",
+   "charmides",
+   "laches",
+   "protagoras",
+   "gorgias",
+   "meno",
+   "hippiasmajor",
+   "ion"
+  ]
+ },
+ {
+  "kind": "greek",
+  "title": {
+   "en": "Modern Translation Project",
+   "ru": "Modern Translation Project",
+   "ka": "Modern Translation Project"
+  },
+  "edition": {
+   "en": "Burnet’s Oxford text, checked by the project against the print",
+   "ru": "Оксфордский текст Бёрнета, сверенный проектом с печатным изданием",
+   "ka": "ბერნეტის ოქსფორდული ტექსტი, რომელიც პროექტმა ნაბეჭდ გამოცემას შეადარა"
+  },
+  "sources": [
+   {
+    "name": "Modern Translation Project: Plato",
+    "url": "https://moderntranslationproject.com/plato/"
+   }
+  ],
+  "licence": {
+   "en": "Greek text provided by the Modern Translation Project and used with permission.",
+   "ru": "Греческий текст предоставлен Modern Translation Project и используется с разрешения: “Greek text provided by the Modern Translation Project and used with permission.”",
+   "ka": "ბერძნული ტექსტი მოგვაწოდა Modern Translation Project-მა და გამოიყენება ნებართვით: “Greek text provided by the Modern Translation Project and used with permission.”"
+  },
+  "licence_url": "https://moderntranslationproject.com/copyright/",
+  "changes": {
+   "en": "Reading text of the Parmenides, aligned with the words of GLAUx. For the other 17 dialogues it served to find differences, which were then checked on the printed page.",
+   "ru": "Текст для чтения в «Пармениде», совмещённый со словами GLAUx. В остальных 17 диалогах он помог найти расхождения, которые затем проверялись по печатной странице.",
+   "ka": "„პარმენიდეს“ საკითხავი ტექსტი, შეთავსებული GLAUx-ის სიტყვებთან. დანარჩენ 17 დიალოგში მისი მეშვეობით მოიძებნა განსხვავებები, რომლებიც შემდეგ ნაბეჭდ გვერდზე შემოწმდა."
+  },
+  "works": [
+   "euthyphro",
+   "apology",
+   "crito",
+   "phaedo",
+   "theaetetus",
+   "sophist",
+   "statesman",
+   "parmenides",
+   "psymposium",
+   "phaedrus",
+   "alcibiades",
+   "charmides",
+   "laches",
+   "protagoras",
+   "gorgias",
+   "meno",
+   "hippiasmajor",
+   "ion"
+  ]
+ },
+ {
+  "kind": "greek",
+  "title": {
+   "en": "Xenophon, ed. E. C. Marchant",
+   "ru": "Ксенофонт, изд. Э. К. Марчанта",
+   "ka": "ქსენოფონტი, ე. კ. მარჩანტის გამოცემა"
+  },
+  "edition": {
+   "en": "Xenophontis opera omnia, recogn. E. C. Marchant, Oxford. vol. II, 2nd ed. (1921): Memorabilia, Oeconomicus, Symposium, Apology of Socrates; vol. III (1904): Anabasis; vol. IV (1910): Cyropaedia.",
+   "ru": "Xenophontis opera omnia, recogn. E. C. Marchant, Oxford. т. II, 2-е изд. (1921): Воспоминания о Сократе, Домострой, Пир, Апология Сократа; т. III (1904): Анабасис; т. IV (1910): Киропедия.",
+   "ka": "Xenophontis opera omnia, recogn. E. C. Marchant, Oxford. ტ. II, მე-2 გამოც. (1921): მოგონებანი სოკრატეზე, ოიკონომიკოსი, ნადიმი, სოკრატეს აპოლოგია; ტ. III (1904): ანაბასისი; ტ. IV (1910): კიროპედია."
+  },
+  "sources": [
+   {
+    "name": "Perseus Digital Library",
+    "url": "https://www.perseus.tufts.edu/"
+   },
+   {
+    "name": "PerseusDL/canonical-greekLit",
+    "url": "https://github.com/PerseusDL/canonical-greekLit"
+   },
+   {
+    "name": "GLAUx (Alek Keersmaekers, KU Leuven)",
+    "url": "https://github.com/alekkeersmaekers/glaux"
+   },
+   {
+    "name": "Memorabilia (tlg0032.tlg002)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0032/tlg002/tlg0032.tlg002.perseus-grc2.xml"
+   },
+   {
+    "name": "Oeconomicus (tlg0032.tlg003)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0032/tlg003/tlg0032.tlg003.perseus-grc2.xml"
+   },
+   {
+    "name": "Symposium (tlg0032.tlg004)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0032/tlg004/tlg0032.tlg004.perseus-grc2.xml"
+   },
+   {
+    "name": "Apology of Socrates (tlg0032.tlg005)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0032/tlg005/tlg0032.tlg005.perseus-grc2.xml"
+   },
+   {
+    "name": "Anabasis (tlg0032.tlg006)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml"
+   },
+   {
+    "name": "Cyropaedia (tlg0032.tlg007)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml"
+   }
+  ],
+  "licence": {
+   "en": "CC BY-SA 4.0",
+   "ru": "CC BY-SA 4.0",
+   "ka": "CC BY-SA 4.0"
+  },
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": {
+   "en": "113 corrections of the Greek after the printed page or a rule of spelling. The editor’s critical signs are shown in 236 places (142 deletions, 94 additions).",
+   "ru": "113 исправлений греческого текста по печатной странице или по правилу орфографии. Критические знаки издателя показаны в 236 местах (142 исключения, 94 дополнения).",
+   "ka": "ბერძნული ტექსტის 113 შესწორება ნაბეჭდი გვერდის ან მართლწერის წესის მიხედვით. გამომცემლის კრიტიკული ნიშნები ნაჩვენებია 236 ადგილას (142 ამოღება, 94 დამატება)."
+  },
+  "works": [
+   "memorabilia",
+   "oeconomicus",
+   "symposium",
+   "xapology",
+   "anabasis",
+   "cyropaedia"
+  ]
+ },
+ {
+  "kind": "treebank",
+  "title": {
+   "en": "GLAUx: lemmas, word analysis and syntax",
+   "ru": "GLAUx: леммы, разбор слов и синтаксис",
+   "ka": "GLAUx: ლემები, სიტყვების ანალიზი და სინტაქსი"
+  },
+  "edition": {
+   "en": "Version of February 19, 2026. A. Keersmaekers, 2021, doi:10.18653/v1/2021.lchange-1.6",
+   "ru": "Версия от 19 февраля 2026 г. A. Keersmaekers, 2021, doi:10.18653/v1/2021.lchange-1.6",
+   "ka": "2026 წლის 19 თებერვლის ვერსია. A. Keersmaekers, 2021, doi:10.18653/v1/2021.lchange-1.6"
+  },
+  "sources": [
+   {
+    "name": "GLAUx (Alek Keersmaekers, KU Leuven)",
+    "url": "https://github.com/alekkeersmaekers/glaux"
+   }
+  ],
+  "licence": {
+   "en": "CC BY-SA 4.0; the hand annotation taken from other projects keeps the licences named below",
+   "ru": "CC BY-SA 4.0; для ручной разметки других проектов действуют их лицензии, указанные ниже",
+   "ka": "CC BY-SA 4.0; სხვა პროექტების ხელით შესრულებულ ანოტაციაზე მოქმედებს ქვემოთ მითითებული ლიცენზიები"
+  },
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": {
+   "en": "362,259 words were analysed by a program, 75,853 by hand in the projects named below. In our list of corrections 11,371 entries change the lemma or the analysis of single words; corrections by rule for the whole site come on top.",
+   "ru": "362 259 слов разобраны программой, 75 853 — вручную в проектах, названных ниже. В нашем списке исправлений 11 371 запись меняет лемму или разбор отдельных слов; к ним добавляются исправления по правилам для всего сайта.",
+   "ka": "362 259 სიტყვა პროგრამითაა გაანალიზებული, 75 853 — ხელით, ქვემოთ დასახელებულ პროექტებში. ჩვენი შესწორებების სიაში 11 371 ჩანაწერი ცვლის ცალკეული სიტყვის ლემას ან ანალიზს; ამას ემატება წესებით შესრულებული შესწორებები მთელი საიტისთვის."
+  },
+  "works": [
+   "euthyphro",
+   "apology",
+   "crito",
+   "phaedo",
+   "theaetetus",
+   "sophist",
+   "statesman",
+   "parmenides",
+   "psymposium",
+   "phaedrus",
+   "alcibiades",
+   "charmides",
+   "laches",
+   "protagoras",
+   "gorgias",
+   "meno",
+   "hippiasmajor",
+   "ion",
+   "memorabilia",
+   "oeconomicus",
+   "symposium",
+   "xapology",
+   "anabasis",
+   "cyropaedia"
+  ]
+ },
+ {
+  "kind": "treebank",
+  "title": {
+   "en": "Ancient Greek Dependency Treebank (AGDT) 2.1: Giuseppe G. A. Celano, Perseus",
+   "ru": "Ancient Greek Dependency Treebank (AGDT) 2.1: Джузеппе Дж. А. Челано, Perseus",
+   "ka": "Ancient Greek Dependency Treebank (AGDT) 2.1: ჯუზეპე ჯ. ა. ჩელანო, Perseus"
+  },
+  "edition": "",
+  "sources": [
+   {
+    "name": "PerseusDL/treebank_data",
+    "url": "https://github.com/PerseusDL/treebank_data"
+   },
+   {
+    "name": "Perseus Digital Library",
+    "url": "https://www.perseus.tufts.edu/"
+   },
+   {
+    "name": "GLAUx (Alek Keersmaekers, KU Leuven)",
+    "url": "https://github.com/alekkeersmaekers/glaux"
+   }
+  ],
+  "licence": {
+   "en": "CC BY-SA 3.0 United States",
+   "ru": "CC BY-SA 3.0 United States",
+   "ka": "CC BY-SA 3.0 United States"
+  },
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/us/",
+  "changes": {
+   "en": "Hand annotation of 5,170 words, taken through GLAUx; after our corrections 89 word cards differ from it.",
+   "ru": "Ручная разметка 5170 слов, взятая через GLAUx; после наших исправлений от неё отличаются 89 карточек слов.",
+   "ka": "5170 სიტყვის ხელით შესრულებული ანოტაცია, აღებული GLAUx-იდან; ჩვენი შესწორებების შემდეგ მისგან 89 სიტყვის ბარათი განსხვავდება."
+  },
+  "works": [
+   "euthyphro"
+  ]
+ },
+ {
+  "kind": "treebank",
+  "title": {
+   "en": "Pedalion trees: Yoran Joosten, Alek Keersmaekers, Toon Van Hal (KU Leuven)",
+   "ru": "Деревья Pedalion: Йоран Йостен, Алек Керсмакерс, Тон Ван Хал (KU Leuven)",
+   "ka": "Pedalion-ის სინტაქსური ხეები: Yoran Joosten, Alek Keersmaekers, Toon Van Hal (KU Leuven)"
+  },
+  "edition": "",
+  "sources": [
+   {
+    "name": "perseids-publications/pedalion-trees",
+    "url": "https://github.com/perseids-publications/pedalion-trees"
+   },
+   {
+    "name": "GLAUx (Alek Keersmaekers, KU Leuven)",
+    "url": "https://github.com/alekkeersmaekers/glaux"
+   }
+  ],
+  "licence": {
+   "en": "CC BY-SA 4.0",
+   "ru": "CC BY-SA 4.0",
+   "ka": "CC BY-SA 4.0"
+  },
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": {
+   "en": "Hand annotation of 27,536 words (Crito; Memorabilia I, II and part of III), taken through GLAUx; our corrections of single words are counted under GLAUx.",
+   "ru": "Ручная разметка 27 536 слов («Критон»; «Воспоминания о Сократе» I, II и часть III), взятая через GLAUx; наши исправления отдельных слов учтены в записи о GLAUx.",
+   "ka": "27 536 სიტყვის ხელით შესრულებული ანოტაცია („კრიტონი“; „მოგონებანი სოკრატეზე“ I, II და III-ის ნაწილი), აღებული GLAUx-იდან; ცალკეული სიტყვების ჩვენი შესწორებები GLAUx-ის ჩანაწერშია დათვლილი."
+  },
+  "works": [
+   "crito",
+   "memorabilia"
+  ]
+ },
+ {
+  "kind": "treebank",
+  "title": {
+   "en": "Greek Dependency Trees: Vanessa B. Gorman (University of Nebraska–Lincoln)",
+   "ru": "Greek Dependency Trees: Ванесса Б. Горман (University of Nebraska–Lincoln)",
+   "ka": "Greek Dependency Trees: ვანესა ბ. გორმანი (University of Nebraska–Lincoln)"
+  },
+  "edition": {
+   "en": "Copy of August 15, 2022 for Anabasis I and III; the rest through GLAUx",
+   "ru": "Копия от 15 августа 2022 г. для «Анабасиса» I и III; остальное — через GLAUx",
+   "ka": "2022 წლის 15 აგვისტოს ასლი „ანაბასისის“ I და III წიგნებისთვის; დანარჩენი — GLAUx-იდან"
+  },
+  "sources": [
+   {
+    "name": "vgorman1/Greek-Dependency-Trees",
+    "url": "https://github.com/vgorman1/Greek-Dependency-Trees"
+   },
+   {
+    "name": "GLAUx (Alek Keersmaekers, KU Leuven)",
+    "url": "https://github.com/alekkeersmaekers/glaux"
+   }
+  ],
+  "licence": {
+   "en": "CC BY-NC-SA 4.0 now. We took the trees while the licence file said CC BY-SA 4.0 (until December 21, 2026) and the README said CC BY-NC-SA 4.0. Please reuse this part only non-commercially.",
+   "ru": "Сейчас CC BY-NC-SA 4.0. Мы взяли деревья, когда в файле лицензии стояла CC BY-SA 4.0 (до 21 декабря 2026 г.), а в README — CC BY-NC-SA 4.0. Эту часть просим использовать только в некоммерческих целях.",
+   "ka": "ამჟამად CC BY-NC-SA 4.0. ეს მასალა მაშინ ავიღეთ, როცა ლიცენზიის ფაილში CC BY-SA 4.0 ეწერა (2026 წლის 21 დეკემბრამდე), README-ში კი — CC BY-NC-SA 4.0. გთხოვთ, ეს ნაწილი მხოლოდ არაკომერციული მიზნით გამოიყენოთ."
+  },
+  "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "changes": {
+   "en": "Hand annotation of 43,147 words: Apology of Socrates (Plato), Anabasis I and III, Cyropaedia I, part of Xenophon’s Symposium. Corrected lemmas and analyses are marked on the word cards. Some examples in the syntax handouts also rest on it.",
+   "ru": "Ручная разметка 43 147 слов: «Апология Сократа» Платона, «Анабасис» I и III, «Киропедия» I, часть «Пира» Ксенофонта. Исправленные леммы и разборы отмечены на карточках слов. На ней основана и часть примеров в пособиях по синтаксису.",
+   "ka": "43 147 სიტყვის ხელით შესრულებული ანოტაცია: პლატონის „სოკრატეს აპოლოგია“, „ანაბასისი“ I და III, „კიროპედია“ I, ქსენოფონტის „ნადიმის“ ნაწილი. შესწორებული ლემები და ანალიზი სიტყვის ბარათებზეა მონიშნული. მას ეყრდნობა სინტაქსის სახელმძღვანელოების მაგალითების ნაწილიც."
+  },
+  "works": [
+   "apology",
+   "symposium",
+   "anabasis",
+   "cyropaedia"
+  ]
+ },
+ {
+  "kind": "treebank",
+  "title": {
+   "en": "PROIEL Treebank: Herodotus in the syntax handouts",
+   "ru": "PROIEL Treebank: Геродот в пособиях по синтаксису",
+   "ka": "PROIEL Treebank: ჰეროდოტე სინტაქსის სახელმძღვანელოებში"
+  },
+  "edition": "",
+  "sources": [
+   {
+    "name": "PROIEL Treebank, GLAUx",
+    "url": "https://github.com/alekkeersmaekers/glaux"
+   }
+  ],
+  "licence": {
+   "en": "CC BY-NC-SA 3.0 United States (non-commercial use only)",
+   "ru": "CC BY-NC-SA 3.0 United States (только некоммерческое использование)",
+   "ka": "CC BY-NC-SA 3.0 United States (მხოლოდ არაკომერციული გამოყენება)"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "28 examples from Herodotus, taken through GLAUx; how many of them rest on the hand annotation of PROIEL has not been counted.",
+   "ru": "28 примеров из Геродота, взятых через GLAUx; сколько из них опирается на ручную разметку PROIEL, не подсчитано.",
+   "ka": "28 მაგალითი ჰეროდოტედან, აღებული GLAUx-იდან; რამდენი მათგანი ეყრდნობა PROIEL-ის ხელით შესრულებულ ანოტაციას, დათვლილი არ არის."
+  },
+  "works": []
+ },
+ {
+  "kind": "treebank",
+  "title": {
+   "en": "Greek examples in the syntax handouts",
+   "ru": "Греческие примеры в пособиях по синтаксису",
+   "ka": "ბერძნული მაგალითები სინტაქსის სახელმძღვანელოებში"
+  },
+  "edition": "",
+  "sources": [
+   {
+    "name": "GLAUx (Alek Keersmaekers, KU Leuven)",
+    "url": "https://github.com/alekkeersmaekers/glaux"
+   }
+  ],
+  "licence": {
+   "en": "CC BY-SA 4.0; for the parts of V. Gorman and PROIEL see their entries",
+   "ru": "CC BY-SA 4.0; о частях В. Горман и PROIEL см. их записи",
+   "ka": "CC BY-SA 4.0; ვ. გორმანისა და PROIEL-ის ნაწილების შესახებ იხ. მათი ჩანაწერები"
+  },
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": {
+   "en": "1,340 example sentences from Greek authors in 67 handouts; lemmas and analyses were checked and corrected.",
+   "ru": "1340 примеров из греческих авторов в 67 пособиях; леммы и разборы проверены и исправлены.",
+   "ka": "1340 მაგალითი ბერძენი ავტორებიდან 67 სახელმძღვანელოში; ლემები და ანალიზი შემოწმებული და შესწორებულია."
+  },
+  "works": []
+ },
+ {
+  "kind": "treebank",
+  "title": {
+   "en": "Tables of forms: verbs, nouns, adjectives, pronouns, participles",
+   "ru": "Таблицы форм: глаголы, существительные, прилагательные, местоимения, причастия",
+   "ka": "ფორმათა ცხრილები: ზმნები, არსებითი სახელები, ზედსართავები, ნაცვალსახელები, მიმღეობები"
+  },
+  "edition": "",
+  "sources": [
+   {
+    "name": "GLAUx (Alek Keersmaekers, KU Leuven)",
+    "url": "https://github.com/alekkeersmaekers/glaux"
+   },
+   {
+    "name": "Anagnosis",
+    "url": "https://github.com/Georgeibe/Academia"
+   }
+  ],
+  "licence": {
+   "en": "CC BY-SA 4.0",
+   "ru": "CC BY-SA 4.0",
+   "ka": "CC BY-SA 4.0"
+  },
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": {
+   "en": "The site generates the paradigms itself; GLAUx (without Herodotus) only shows which forms are attested. Used in all texts.",
+   "ru": "Парадигмы строит сам сайт; GLAUx (без Геродота) показывает лишь, какие формы засвидетельствованы. Используется во всех текстах.",
+   "ka": "პარადიგმებს თავად საიტი ქმნის; GLAUx (ჰეროდოტეს გარეშე) მხოლოდ იმას აჩვენებს, რომელი ფორმებია დადასტურებული. გამოიყენება ყველა ტექსტში."
+  },
+  "works": []
+ },
+ {
+  "kind": "translation",
+  "title": {
+   "en": "English: Harold North Fowler (1859–1955), Plato",
+   "ru": "Английский: Гарольд Норт Фаулер (1859–1955), Платон",
+   "ka": "ინგლისური: ჰაროლდ ნორთ ფაულერი (1859–1955), პლატონი"
+  },
+  "edition": {
+   "en": "Plato, Loeb Classical Library, London, Heinemann / New York, Putnam. vol. I (1914): Euthyphro, Apology of Socrates, Crito, Phaedo, Phaedrus; vol. II, now VII (1921): Theaetetus, Sophist; vol. III, now VIII (1925): Statesman; vol. VI, now IV (1926): Parmenides, Hippias Major.",
+   "ru": "Plato, Loeb Classical Library, London, Heinemann / New York, Putnam. т. I (1914): Евтифрон, Апология Сократа, Критон, Федон, Федр; т. II, ныне VII (1921): Теэтет, Софист; т. III, ныне VIII (1925): Политик; т. VI, ныне IV (1926): Парменид, Гиппий больший.",
+   "ka": "Plato, Loeb Classical Library, London, Heinemann / New York, Putnam. ტ. I (1914): ევთიფრონი, სოკრატეს აპოლოგია, კრიტონი, ფედონი, ფედროსი; ტ. II, ახლა VII (1921): თეეტეტი, სოფისტი; ტ. III, ახლა VIII (1925): პოლიტიკოსი; ტ. VI, ახლა IV (1926): პარმენიდე, ჰიპიასი დიდი."
+  },
+  "sources": [
+   {
+    "name": "Perseus Digital Library",
+    "url": "https://www.perseus.tufts.edu/"
+   },
+   {
+    "name": "PerseusDL/canonical-greekLit",
+    "url": "https://github.com/PerseusDL/canonical-greekLit"
+   },
+   {
+    "name": "Euthyphro (tlg0059.tlg001)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg001/tlg0059.tlg001.perseus-eng2.xml"
+   },
+   {
+    "name": "Apology of Socrates (tlg0059.tlg002)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg002/tlg0059.tlg002.perseus-eng2.xml"
+   },
+   {
+    "name": "Crito (tlg0059.tlg003)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg003/tlg0059.tlg003.perseus-eng2.xml"
+   },
+   {
+    "name": "Phaedo (tlg0059.tlg004)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg004/tlg0059.tlg004.perseus-eng2.xml"
+   },
+   {
+    "name": "Phaedrus (tlg0059.tlg012)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg012/tlg0059.tlg012.perseus-eng2.xml"
+   },
+   {
+    "name": "Theaetetus (tlg0059.tlg006)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg006/tlg0059.tlg006.perseus-eng2.xml"
+   },
+   {
+    "name": "Sophist (tlg0059.tlg007)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg007/tlg0059.tlg007.perseus-eng2.xml"
+   },
+   {
+    "name": "Statesman (tlg0059.tlg008)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg008/tlg0059.tlg008.perseus-eng2.xml"
+   },
+   {
+    "name": "Parmenides (tlg0059.tlg009)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg009/tlg0059.tlg009.perseus-eng2.xml"
+   },
+   {
+    "name": "Hippias Major (tlg0059.tlg025)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg025/tlg0059.tlg025.perseus-eng2.xml"
+   }
+  ],
+  "licence": {
+   "en": "CC BY-SA 4.0 (digital edition of Perseus); the printed translation is in the public domain",
+   "ru": "CC BY-SA 4.0 (цифровое издание Perseus); сам печатный перевод — общественное достояние",
+   "ka": "CC BY-SA 4.0 (Perseus-ის ციფრული გამოცემა); თავად ნაბეჭდი თარგმანი საზოგადოებრივი საკუთრებაა"
+  },
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": {
+   "en": "65 places corrected or restored after the printed page (Crito 8, Parmenides 57); section boundaries moved to follow the Greek (595 entries in our log). Speakers’ names are shown, references of quotations stand in square brackets, the notes of the edition are left out.",
+   "ru": "65 мест исправлены или восстановлены по печатной странице («Критон» — 8, «Парменид» — 57); границы разделов сдвинуты вслед за греческим текстом (595 записей в нашем журнале). Имена говорящих показаны, ссылки на источники цитат стоят в квадратных скобках, примечания издания опущены.",
+   "ka": "65 ადგილი შესწორებული ან აღდგენილია ნაბეჭდი გვერდის მიხედვით („კრიტონი“ — 8, „პარმენიდე“ — 57); მონაკვეთების საზღვრები ბერძნულ ტექსტს მიესადაგა (595 ჩანაწერი ჩვენს ჟურნალში). მოსაუბრეთა სახელები ნაჩვენებია, ციტატების წყაროები კვადრატულ ფრჩხილებშია, გამოცემის შენიშვნები გამოტოვებულია."
+  },
+  "works": [
+   "euthyphro",
+   "apology",
+   "crito",
+   "phaedo",
+   "phaedrus",
+   "theaetetus",
+   "sophist",
+   "statesman",
+   "parmenides",
+   "hippiasmajor"
+  ]
+ },
+ {
+  "kind": "translation",
+  "title": {
+   "en": "English: Carleton Lewis Brownson (1866–1948), Xenophon’s Anabasis",
+   "ru": "Английский: Карлтон Льюис Браунсон (1866–1948), «Анабасис» Ксенофонта",
+   "ka": "ინგლისური: კარლტონ ლუის ბრაუნსონი (1866–1948), ქსენოფონტის „ანაბასისი“"
+  },
+  "edition": {
+   "en": "Xenophon, Loeb Classical Library, vol. II–III, London, Heinemann / New York, Putnam, 1921–1922",
+   "ru": "Xenophon, Loeb Classical Library, vol. II–III, London, Heinemann / New York, Putnam, 1921–1922",
+   "ka": "Xenophon, Loeb Classical Library, vol. II–III, London, Heinemann / New York, Putnam, 1921–1922"
+  },
+  "sources": [
+   {
+    "name": "Perseus Digital Library",
+    "url": "https://www.perseus.tufts.edu/"
+   },
+   {
+    "name": "PerseusDL/canonical-greekLit",
+    "url": "https://github.com/PerseusDL/canonical-greekLit"
+   },
+   {
+    "name": "Anabasis (tlg0032.tlg006)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0032/tlg006/tlg0032.tlg006.perseus-eng2.xml"
+   }
+  ],
+  "licence": {
+   "en": "CC BY-SA 4.0 (digital edition of Perseus); the printed translation is in the public domain",
+   "ru": "CC BY-SA 4.0 (цифровое издание Perseus); сам печатный перевод — общественное достояние",
+   "ka": "CC BY-SA 4.0 (Perseus-ის ციფრული გამოცემა); თავად ნაბეჭდი თარგმანი საზოგადოებრივი საკუთრებაა"
+  },
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": {
+   "en": "31 places corrected or restored after the printed page and 1 other correction; section boundaries moved (39 entries in our log); the notes of the edition are left out.",
+   "ru": "31 место исправлено или восстановлено по печатной странице, ещё 1 исправление; границы разделов сдвинуты (39 записей в нашем журнале); примечания издания опущены.",
+   "ka": "31 ადგილი შესწორებული ან აღდგენილია ნაბეჭდი გვერდის მიხედვით, კიდევ 1 სხვა შესწორება; მონაკვეთების საზღვრები გადაადგილებულია (39 ჩანაწერი ჩვენს ჟურნალში); გამოცემის შენიშვნები გამოტოვებულია."
+  },
+  "works": [
+   "anabasis"
+  ]
+ },
+ {
+  "kind": "translation",
+  "title": {
+   "en": "English: Walter Miller (1864–1949), Xenophon’s Cyropaedia",
+   "ru": "Английский: Уолтер Миллер (1864–1949), «Киропедия» Ксенофонта",
+   "ka": "ინგლისური: უოლტერ მილერი (1864–1949), ქსენოფონტის „კიროპედია“"
+  },
+  "edition": {
+   "en": "Xenophon, Cyropaedia, vol. I–II, Loeb Classical Library, London, Heinemann / New York, Macmillan, 1914",
+   "ru": "Xenophon, Cyropaedia, vol. I–II, Loeb Classical Library, London, Heinemann / New York, Macmillan, 1914",
+   "ka": "Xenophon, Cyropaedia, vol. I–II, Loeb Classical Library, London, Heinemann / New York, Macmillan, 1914"
+  },
+  "sources": [
+   {
+    "name": "Perseus Digital Library",
+    "url": "https://www.perseus.tufts.edu/"
+   },
+   {
+    "name": "PerseusDL/canonical-greekLit",
+    "url": "https://github.com/PerseusDL/canonical-greekLit"
+   },
+   {
+    "name": "Cyropaedia (tlg0032.tlg007)",
+    "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0032/tlg007/tlg0032.tlg007.perseus-eng2.xml"
+   }
+  ],
+  "licence": {
+   "en": "CC BY-SA 4.0 (digital edition of Perseus); the printed translation is in the public domain",
+   "ru": "CC BY-SA 4.0 (цифровое издание Perseus); сам печатный перевод — общественное достояние",
+   "ka": "CC BY-SA 4.0 (Perseus-ის ციფრული გამოცემა); თავად ნაბეჭდი თარგმანი საზოგადოებრივი საკუთრებაა"
+  },
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": {
+   "en": "87 places corrected or restored after the printed page; the notes of the edition are left out.",
+   "ru": "87 мест исправлены или восстановлены по печатной странице; примечания издания опущены.",
+   "ka": "87 ადგილი შესწორებული ან აღდგენილია ნაბეჭდი გვერდის მიხედვით; გამოცემის შენიშვნები გამოტოვებულია."
+  },
+  "works": [
+   "cyropaedia"
+  ]
+ },
+ {
+  "kind": "translation",
+  "title": {
+   "en": "Russian: Vasily Nikolaevich Karpov (1798–1867), Plato",
+   "ru": "Русский: Василий Николаевич Карпов (1798–1867), Платон",
+   "ka": "რუსული: ვასილი კარპოვი (1798–1867), პლატონი"
+  },
+  "edition": {
+   "en": "Сочинения Платона, переведённые с греческого В. Н. Карповым, Санкт-Петербург. part 1 (1863): Euthyphro, Charmides, Laches, Protagoras; part 2 (1863): Phaedo, Alcibiades I, Gorgias, Meno; part 4 (1863): Symposium, Phaedrus, Hippias Major, Ion; part 5 (1879): Theaetetus, Sophist; part 6 (1879): Statesman, Parmenides.",
+   "ru": "Сочинения Платона, переведённые с греческого В. Н. Карповым, Санкт-Петербург. ч. 1 (1863): Евтифрон, Хармид, Лахет, Протагор; ч. 2 (1863): Федон, Алкивиад I, Горгий, Менон; ч. 4 (1863): Пир, Федр, Гиппий больший, Ион; ч. 5 (1879): Теэтет, Софист; ч. 6 (1879): Политик, Парменид.",
+   "ka": "Сочинения Платона, переведённые с греческого В. Н. Карповым, Санкт-Петербург. ნაწ. 1 (1863): ევთიფრონი, ქარმიდე, ლაქესი, პროტაგორა; ნაწ. 2 (1863): ფედონი, ალკიბიადე I, გორგია, მენონი; ნაწ. 4 (1863): ნადიმი, ფედროსი, ჰიპიასი დიდი, იონი; ნაწ. 5 (1879): თეეტეტი, სოფისტი; ნაწ. 6 (1879): პოლიტიკოსი, პარმენიდე."
+  },
+  "sources": [
+   {
+    "name": "Викитека — Евтифрон",
+    "url": "https://ru.wikisource.org/wiki/Эвтифрон_(Платон;_Карпов)"
+   },
+   {
+    "name": "Викитека — Хармид",
+    "url": "https://ru.wikisource.org/wiki/Хармид_(Платон;_Карпов)"
+   },
+   {
+    "name": "Викитека — Лахет",
+    "url": "https://ru.wikisource.org/wiki/Лахес_(Платон;_Карпов)"
+   },
+   {
+    "name": "Викитека — Протагор",
+    "url": "https://ru.wikisource.org/wiki/Протагор_(Платон;_Карпов)"
+   },
+   {
+    "name": "Викитека — Федон",
+    "url": "https://ru.wikisource.org/wiki/Федон_(Платон;_Карпов)"
+   },
+   {
+    "name": "Викитека — Алкивиад I",
+    "url": "https://ru.wikisource.org/wiki/Алкивиад_Первый_(Платон;_Карпов)"
+   },
+   {
+    "name": "Викитека — Горгий",
+    "url": "https://ru.wikisource.org/wiki/Горгиас_(Платон;_Карпов)"
+   },
+   {
+    "name": "Викитека — Менон",
+    "url": "https://ru.wikisource.org/wiki/Менон_(Платон;_Карпов)"
+   },
+   {
+    "name": "Викитека — Пир",
+    "url": "https://ru.wikisource.org/wiki/Пир_(Платон;_Карпов)"
+   },
+   {
+    "name": "Викитека — Федр",
+    "url": "https://ru.wikisource.org/wiki/Федр_(Платон;_Карпов)"
+   },
+   {
+    "name": "Викитека — Гиппий больший",
+    "url": "https://ru.wikisource.org/wiki/Иппиас_больший_(Платон;_Карпов)"
+   },
+   {
+    "name": "Викитека — Ион",
+    "url": "https://ru.wikisource.org/wiki/Ион_(Платон;_Карпов)"
+   },
+   {
+    "name": "Викитека — Теэтет",
+    "url": "https://ru.wikisource.org/wiki/Теэтет_(Платон;_Карпов)"
+   },
+   {
+    "name": "Викитека — Софист",
+    "url": "https://ru.wikisource.org/wiki/Софист_(Платон;_Карпов)"
+   },
+   {
+    "name": "Викитека — Политик",
+    "url": "https://ru.wikisource.org/wiki/Политик_(Платон;_Карпов)"
+   },
+   {
+    "name": "Викитека — Парменид",
+    "url": "https://ru.wikisource.org/wiki/Парменид_(Платон;_Карпов)"
+   }
+  ],
+  "licence": {
+   "en": "public domain (the translation); the pages of Russian Wikisource: CC BY-SA 4.0",
+   "ru": "общественное достояние (перевод); страницы Викитеки: CC BY-SA 4.0",
+   "ka": "საზოგადოებრივი საკუთრება (თარგმანი); რუსული Wikisource-ის გვერდები: CC BY-SA 4.0"
+  },
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": {
+   "en": "37 faults of transcription corrected; section boundaries moved to follow the Greek (1,479 entries in our log). The modern spelling is that of Wikisource; notes and page numbers of the edition are left out.",
+   "ru": "Исправлено 37 ошибок набора; границы разделов сдвинуты вслед за греческим текстом (1479 записей в нашем журнале). Современная орфография — по Викитеке; примечания и номера страниц издания опущены.",
+   "ka": "შესწორებულია აკრეფის 37 შეცდომა; მონაკვეთების საზღვრები ბერძნულ ტექსტს მიესადაგა (1479 ჩანაწერი ჩვენს ჟურნალში). თანამედროვე მართლწერა Wikisource-ისაა; გამოცემის შენიშვნები და გვერდების ნომრები გამოტოვებულია."
+  },
+  "works": [
+   "euthyphro",
+   "charmides",
+   "laches",
+   "protagoras",
+   "phaedo",
+   "alcibiades",
+   "gorgias",
+   "meno",
+   "psymposium",
+   "phaedrus",
+   "hippiasmajor",
+   "ion",
+   "theaetetus",
+   "sophist",
+   "statesman",
+   "parmenides"
+  ]
+ },
+ {
+  "kind": "translation",
+  "title": {
+   "en": "Russian: Mikhail Sergeevich Solovyov (1862–1903), Plato",
+   "ru": "Русский: Михаил Сергеевич Соловьёв (1862–1903), Платон",
+   "ka": "რუსული: მიხაილ სოლოვიოვი (1862–1903), პლატონი"
+  },
+  "edition": {
+   "en": "Творения Платона, vol. II, Moscow, K. T. Soldatenkov, 1903: Apology of Socrates, pp. 291–323; Crito, pp. 343–359",
+   "ru": "Творения Платона, т. II, Москва, изд. К. Т. Солдатенкова, 1903: «Апология Сократа», с. 291–323; «Критон», с. 343–359",
+   "ka": "Творения Платона, ტ. II, მოსკოვი, კ. სოლდატენკოვის გამოცემა, 1903: „სოკრატეს აპოლოგია“, გვ. 291–323; „კრიტონი“, გვ. 343–359"
+  },
+  "sources": [
+   {
+    "name": "archive.org: Творения Платона, т. II (1903)",
+    "url": "https://archive.org/details/2-1903"
+   }
+  ],
+  "licence": {
+   "en": "public domain",
+   "ru": "общественное достояние",
+   "ka": "საზოგადოებრივი საკუთრება"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "Old spelling made modern by rule; a few plain misprints and 1 more place corrected; the text divided to follow the Greek (127 entries in our log, some of them about an earlier version of the page). Footnotes and part headings are left out.",
+   "ru": "Старая орфография заменена современной по правилам; исправлены несколько явных опечаток и ещё 1 место; текст разделён вслед за греческим (127 записей в нашем журнале, часть из них — о прежнем тексте страницы). Сноски и заголовки частей опущены.",
+   "ka": "ძველი მართლწერა წესების მიხედვით გათანამედროვდა; შესწორდა რამდენიმე აშკარა ბეჭდვითი შეცდომა და კიდევ 1 ადგილი; ტექსტი ბერძნულის მიხედვით დაიყო (127 ჩანაწერი ჩვენს ჟურნალში, ნაწილი — გვერდის ადრინდელ ტექსტზე). სქოლიოები და ნაწილების სათაურები გამოტოვებულია."
+  },
+  "works": [
+   "apology",
+   "crito"
+  ]
+ },
+ {
+  "kind": "translation",
+  "title": {
+   "en": "Russian: Grigory Andreevich Yanchevetsky (1846–1903), Xenophon’s Cyropaedia",
+   "ru": "Русский: Григорий Андреевич Янчевецкий (1846–1903), «Киропедия» Ксенофонта",
+   "ka": "რუსული: გრიგორი იანჩევეცკი (1846–1903), ქსენოფონტის „კიროპედია“"
+  },
+  "edition": {
+   "en": "Сочинения Ксенофонта, вып. 3: Киропедия, Киев, 1878",
+   "ru": "Сочинения Ксенофонта, вып. 3: Киропедия, Киев, 1878",
+   "ka": "Сочинения Ксенофонта, вып. 3: Киропедия, Киев, 1878"
+  },
+  "sources": [
+   {
+    "name": "archive.org: Сочинения Ксенофонта, вып. 3 (1878)",
+    "url": "https://archive.org/details/sochinenijaksenofontavyp3kiropedija69"
+   }
+  ],
+  "licence": {
+   "en": "public domain",
+   "ru": "общественное достояние",
+   "ka": "საზოგადოებრივი საკუთრება"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "Spelling made modern; 2 corrections after the printed page; notes left out.",
+   "ru": "Орфография современная; 2 исправления по печатной странице; примечания опущены.",
+   "ka": "მართლწერა გათანამედროვებულია; 2 შესწორება ნაბეჭდი გვერდის მიხედვით; შენიშვნები გამოტოვებულია."
+  },
+  "works": [
+   "cyropaedia"
+  ]
+ },
+ {
+  "kind": "translation",
+  "title": {
+   "en": "Georgian: Levan Berdzenishvili, Apology of Socrates",
+   "ru": "Грузинский: Леван Бердзенишвили, «Апология Сократа»",
+   "ka": "ქართული: ლევან ბერძენიშვილი, „სოკრატეს აპოლოგია“"
+  },
+  "edition": "",
+  "sources": [
+   {
+    "name": "ლევან ბერძენიშვილი (Levan Berdzenishvili)",
+    "url": ""
+   }
+  ],
+  "licence": {
+   "en": "used by permission of the translator; all rights remain with him",
+   "ru": "публикуется с разрешения переводчика; все права принадлежат ему",
+   "ka": "ქვეყნდება მთარგმნელის ნებართვით; ყველა უფლება მას ეკუთვნის"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "No word was changed. Notes and part headings are left out; section boundaries moved to follow the Greek (92 entries in our log).",
+   "ru": "Ни одно слово не изменено. Примечания и заголовки частей опущены; границы разделов сдвинуты вслед за греческим текстом (92 записи в нашем журнале).",
+   "ka": "არც ერთი სიტყვა არ შეცვლილა. შენიშვნები და ნაწილების სათაურები გამოტოვებულია; მონაკვეთების საზღვრები ბერძნულ ტექსტს მიესადაგა (92 ჩანაწერი ჩვენს ჟურნალში)."
+  },
+  "works": [
+   "apology"
+  ]
+ },
+ {
+  "kind": "translation",
+  "title": {
+   "en": "Russian: experimental translations of this site",
+   "ru": "Русский: экспериментальные переводы этого сайта",
+   "ka": "რუსული: ამ საიტის ექსპერიმენტული თარგმანები"
+  },
+  "edition": {
+   "en": "Anagnosis, 2026",
+   "ru": "Anagnosis, 2026",
+   "ka": "Anagnosis, 2026"
+  },
+  "sources": [
+   {
+    "name": "Anagnosis",
+    "url": "https://github.com/Georgeibe/Academia"
+   }
+  ],
+  "licence": {
+   "en": "made for this site; terms for reuse are not decided yet: please ask",
+   "ru": "сделано для этого сайта; условия повторного использования ещё не определены: пожалуйста, спросите нас",
+   "ka": "შექმნილია ამ საიტისთვის; ხელახალი გამოყენების პირობები ჯერ არ არის განსაზღვრული: გთხოვთ, გვკითხოთ"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "21 translations made for this site with an AI from the Greek; 347 later corrections. 10 sections of the Anabasis were added on December 22, 2026 and are marked on the page.",
+   "ru": "21 перевод; сделаны для этого сайта с помощью ИИ с греческого; 347 последующих исправлений. 10 разделов «Анабасиса» добавлены 22 декабря 2026 г. и отмечены на странице.",
+   "ka": "21 თარგმანი, შესრულებული ამ საიტისთვის ბერძნულიდან ხელოვნური ინტელექტის დახმარებით; 347 შემდგომი შესწორება. „ანაბასისის“ 10 მონაკვეთი დაემატა 2026 წლის 22 დეკემბერს და გვერდზე მონიშნულია."
+  },
+  "works": [
+   "euthyphro",
+   "phaedo",
+   "theaetetus",
+   "sophist",
+   "statesman",
+   "parmenides",
+   "psymposium",
+   "phaedrus",
+   "alcibiades",
+   "charmides",
+   "laches",
+   "protagoras",
+   "gorgias",
+   "meno",
+   "hippiasmajor",
+   "ion",
+   "memorabilia",
+   "oeconomicus",
+   "symposium",
+   "xapology",
+   "anabasis"
+  ]
+ },
+ {
+  "kind": "translation",
+  "title": {
+   "en": "Georgian: experimental translations of this site",
+   "ru": "Грузинский: экспериментальные переводы этого сайта",
+   "ka": "ქართული: ამ საიტის ექსპერიმენტული თარგმანები"
+  },
+  "edition": {
+   "en": "Anagnosis, 2026",
+   "ru": "Anagnosis, 2026",
+   "ka": "Anagnosis, 2026"
+  },
+  "sources": [
+   {
+    "name": "Anagnosis",
+    "url": "https://github.com/Georgeibe/Academia"
+   }
+  ],
+  "licence": {
+   "en": "made for this site; terms for reuse are not decided yet: please ask",
+   "ru": "сделано для этого сайта; условия повторного использования ещё не определены: пожалуйста, спросите нас",
+   "ka": "შექმნილია ამ საიტისთვის; ხელახალი გამოყენების პირობები ჯერ არ არის განსაზღვრული: გთხოვთ, გვკითხოთ"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "23 translations made for this site with an AI from the Greek; 582 later corrections. 10 sections of the Anabasis were added on December 22, 2026 and are marked on the page.",
+   "ru": "23 перевода; сделаны для этого сайта с помощью ИИ с греческого; 582 последующих исправления. 10 разделов «Анабасиса» добавлены 22 декабря 2026 г. и отмечены на странице.",
+   "ka": "23 თარგმანი, შესრულებული ამ საიტისთვის ბერძნულიდან ხელოვნური ინტელექტის დახმარებით; 582 შემდგომი შესწორება. „ანაბასისის“ 10 მონაკვეთი დაემატა 2026 წლის 22 დეკემბერს და გვერდზე მონიშნულია."
+  },
+  "works": [
+   "euthyphro",
+   "crito",
+   "phaedo",
+   "theaetetus",
+   "sophist",
+   "statesman",
+   "parmenides",
+   "psymposium",
+   "phaedrus",
+   "alcibiades",
+   "charmides",
+   "laches",
+   "protagoras",
+   "gorgias",
+   "meno",
+   "hippiasmajor",
+   "ion",
+   "memorabilia",
+   "oeconomicus",
+   "symposium",
+   "xapology",
+   "anabasis",
+   "cyropaedia"
+  ]
+ },
+ {
+  "kind": "dictionary",
+  "title": {
+   "en": "Liddell–Scott–Jones, A Greek-English Lexicon",
+   "ru": "Лидделл — Скотт — Джонс, A Greek-English Lexicon",
+   "ka": "ლიდელი — სკოტი — ჯონსი, A Greek-English Lexicon"
+  },
+  "edition": {
+   "en": "9th ed., Oxford, 1940",
+   "ru": "9-е изд., Оксфорд, 1940",
+   "ka": "მე-9 გამოცემა, ოქსფორდი, 1940"
+  },
+  "sources": [
+   {
+    "name": "PerseusDL/lexica",
+    "url": "https://github.com/PerseusDL/lexica"
+   },
+   {
+    "name": "Perseus Digital Library",
+    "url": "https://www.perseus.tufts.edu/"
+   }
+  ],
+  "licence": {
+   "en": "CC BY-SA 4.0",
+   "ru": "CC BY-SA 4.0",
+   "ka": "CC BY-SA 4.0"
+  },
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": {
+   "en": "Strongly shortened: 6,204 entries keep only the English meanings that open each sense; quotations and examples are left out. Used in the word cards of all texts.",
+   "ru": "Сильно сокращён: в 6204 статьях оставлены только английские значения в начале каждого раздела; цитаты и примеры опущены. Используется в карточках слов всех текстов.",
+   "ka": "მნიშვნელოვნად შემოკლებულია: 6204 სტატიაში დარჩენილია მხოლოდ ინგლისური მნიშვნელობები ყოველი განყოფილების დასაწყისში; ციტატები და მაგალითები გამოტოვებულია. გამოიყენება ყველა ტექსტის სიტყვის ბარათებში."
+  },
+  "works": []
+ },
+ {
+  "kind": "dictionary",
+  "title": {
+   "en": "A. D. Weisman, Greek–Russian Dictionary",
+   "ru": "А. Д. Вейсман, Греческо-русский словарь",
+   "ka": "ა. ვეისმანი, ბერძნულ-რუსული ლექსიკონი"
+  },
+  "edition": {
+   "en": "5th ed., St Petersburg, 1899",
+   "ru": "5-е изд., Санкт-Петербург, 1899",
+   "ka": "მე-5 გამოცემა, სანქტ-პეტერბურგი, 1899"
+  },
+  "sources": [
+   {
+    "name": "BHTA Dictionary (Yuri Shakhov)",
+    "url": "https://apps.apple.com/app/bhta-dictionary/id6753145531"
+   }
+  ],
+  "licence": {
+   "en": "public domain (the printed dictionary); about 3,000 typed entries were given to the project by the author of the BHTA app",
+   "ru": "общественное достояние (печатный словарь); около 3000 набранных статей передал проекту автор приложения BHTA",
+   "ka": "საზოგადოებრივი საკუთრება (ნაბეჭდი ლექსიკონი); აკრეფილი დაახლოებით 3000 სტატია პროექტს გადასცა BHTA აპლიკაციის ავტორმა"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "13,503 entries matched to the words of the site; the rest of the text was read by a program from a scan or retyped. Spelling made modern, reading faults corrected. Used in the word cards of all texts.",
+   "ru": "13 503 статьи соотнесены со словами сайта; остальной текст распознан программой по скану или набран заново. Орфография современная, ошибки распознавания исправлены. Используется в карточках слов всех текстов.",
+   "ka": "13 503 სტატია დაუკავშირდა საიტის სიტყვებს; დანარჩენი ტექსტი სკანიდან პროგრამით ამოვიკითხეთ ან ხელახლა ავკრიფეთ. მართლწერა გათანამედროვებულია, ამოცნობის შეცდომები შესწორებულია. გამოიყენება ყველა ტექსტის სიტყვის ბარათებში."
+  },
+  "works": []
+ },
+ {
+  "kind": "dictionary",
+  "title": {
+   "en": "V. Krause, Homeric Dictionary (Greek–Russian)",
+   "ru": "В. Краузе, Гомеровский словарь",
+   "ka": "ვ. კრაუზე, ჰომეროსის ლექსიკონი (ბერძნულ-რუსული)"
+  },
+  "edition": {
+   "en": "St Petersburg, A. S. Suvorin, 1880",
+   "ru": "Санкт-Петербург, изд. А. С. Суворина, 1880",
+   "ka": "სანქტ-პეტერბურგი, ა. სუვორინის გამოცემა, 1880"
+  },
+  "sources": [
+   {
+    "name": "BHTA Dictionary (Yuri Shakhov)",
+    "url": "https://apps.apple.com/app/bhta-dictionary/id6753145531"
+   }
+  ],
+  "licence": {
+   "en": "public domain (the printed dictionary); the typed text and the pictures were given to the project by the author of the BHTA app",
+   "ru": "общественное достояние (печатный словарь); набранный текст и рисунки передал проекту автор приложения BHTA",
+   "ka": "საზოგადოებრივი საკუთრება (ნაბეჭდი ლექსიკონი); აკრეფილი ტექსტი და სურათები პროექტს გადასცა BHTA აპლიკაციის ავტორმა"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "1,861 entries and 48 pictures matched to the words of the site; spelling made modern, proper names left out. Used in the word cards of all texts.",
+   "ru": "1861 статья и 48 рисунков соотнесены со словами сайта; орфография современная, собственные имена опущены. Используется в карточках слов всех текстов.",
+   "ka": "1861 სტატია და 48 სურათი დაუკავშირდა საიტის სიტყვებს; მართლწერა გათანამედროვებულია, საკუთარი სახელები გამოტოვებულია. გამოიყენება ყველა ტექსტის სიტყვის ბარათებში."
+  },
+  "works": []
+ },
+ {
+  "kind": "dictionary",
+  "title": {
+   "en": "E. Cherny, Greek–Russian vocabulary",
+   "ru": "Э. Черный, греческо-русский словарь",
+   "ka": "ე. ჩერნი, ბერძნულ-რუსული ლექსიკონი"
+  },
+  "edition": {
+   "en": "Книга упражнений в греческой этимологии, 6th ed.; reprint of 1998",
+   "ru": "Книга упражнений в греческой этимологии, 6-е изд.; переиздание 1998 г.",
+   "ka": "Книга упражнений в греческой этимологии, მე-6 გამოცემა; 1998 წლის ხელახალი გამოცემა"
+  },
+  "sources": [
+   {
+    "name": "Э. Черный, Книга упражнений в греческой этимологии (1998)",
+    "url": ""
+   }
+  ],
+  "licence": {
+   "en": "public domain (book of the 19th century); our text comes from a reprint of 1998, whose editor’s share has not been established",
+   "ru": "общественное достояние (книга XIX века); наш текст взят из переиздания 1998 г., доля его редактора не установлена",
+   "ka": "საზოგადოებრივი საკუთრება (XIX საუკუნის წიგნი); ჩვენი ტექსტი 1998 წლის ხელახალი გამოცემიდანაა, მისი რედაქტორის წვლილი დადგენილი არ არის"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "2,578 headwords matched to the words of the site; references to his syntax are cut, spelling made modern. Used in the word cards of all texts.",
+   "ru": "2578 заглавных слов соотнесены со словами сайта; ссылки на его синтаксис убраны, орфография современная. Используется в карточках слов всех текстов.",
+   "ka": "2578 სათაური სიტყვა დაუკავშირდა საიტის სიტყვებს; მითითებები მის სინტაქსზე ამოღებულია, მართლწერა გათანამედროვებულია. გამოიყენება ყველა ტექსტის სიტყვის ბარათებში."
+  },
+  "works": []
+ },
+ {
+  "kind": "dictionary",
+  "title": {
+   "en": "English meanings of the Greek Study App: Jeff Jansen",
+   "ru": "Английские значения из Greek Study App: Джефф Янсен",
+   "ka": "ინგლისური მნიშვნელობები Greek Study App-იდან: ჯეფ იანსენი"
+  },
+  "edition": {
+   "en": "Database of version 2.x",
+   "ru": "База данных версии 2.x",
+   "ka": "2.x ვერსიის მონაცემთა ბაზა"
+  },
+  "sources": [
+   {
+    "name": "claypotfrog/GNTSP",
+    "url": "https://github.com/claypotfrog/GNTSP"
+   }
+  ],
+  "licence": {
+   "en": "GPL-3.0 (versions 1.x and 2.x); MIT (from version 3.0). Copyright (c) 2026 Jeff Jansen",
+   "ru": "GPL-3.0 (версии 1.x и 2.x); MIT (с версии 3.0). Copyright (c) 2026 Jeff Jansen",
+   "ka": "GPL-3.0 (1.x და 2.x ვერსიები); MIT (3.0 ვერსიიდან). Copyright (c) 2026 Jeff Jansen"
+  },
+  "licence_url": "https://github.com/claypotfrog/GNTSP/blob/master/LICENSE",
+  "changes": {
+   "en": "The first layer of the English meanings in all texts; many were corrected or written anew.",
+   "ru": "Первый слой английских значений во всех текстах; многие исправлены или написаны заново.",
+   "ka": "ინგლისური მნიშვნელობების პირველი ფენა ყველა ტექსტში; ბევრი მათგანი შესწორდა ან ხელახლა დაიწერა."
+  },
+  "works": []
+ },
+ {
+  "kind": "dictionary",
+  "title": {
+   "en": "Our own meanings (English, Russian, Georgian), verb government, idioms",
+   "ru": "Наши значения слов (английские, русские, грузинские), управление глаголов, идиомы",
+   "ka": "ჩვენი მნიშვნელობები (ინგლისური, რუსული, ქართული), ზმნის მართვა, იდიომები"
+  },
+  "edition": {
+   "en": "Anagnosis, 2026",
+   "ru": "Anagnosis, 2026",
+   "ka": "Anagnosis, 2026"
+  },
+  "sources": [
+   {
+    "name": "Anagnosis",
+    "url": "https://github.com/Georgeibe/Academia"
+   }
+  ],
+  "licence": {
+   "en": "made for this site; terms for reuse are not decided yet: please ask",
+   "ru": "сделано для этого сайта; условия повторного использования ещё не определены: пожалуйста, спросите нас",
+   "ka": "შექმნილია ამ საიტისთვის; ხელახალი გამოყენების პირობები ჯერ არ არის განსაზღვრული: გთხოვთ, გვკითხოთ"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "Made for this site with the help of an AI; used in all texts.",
+   "ru": "Сделано для этого сайта с помощью ИИ; используется во всех текстах.",
+   "ka": "შექმნილია ამ საიტისთვის ხელოვნური ინტელექტის დახმარებით; გამოიყენება ყველა ტექსტში."
+  },
+  "works": []
+ },
+ {
+  "kind": "notes",
+  "title": {
+   "en": "W. W. Goodwin and J. W. White, notes to Anabasis I–IV",
+   "ru": "У. У. Гудвин и Дж. У. Уайт, комментарий к «Анабасису» I–IV",
+   "ka": "უ. უ. გუდვინი და ჯ. უ. უაიტი, „ანაბასისის“ I–IV წიგნების კომენტარი"
+  },
+  "edition": {
+   "en": "The First Four Books of Xenophon’s Anabasis, revised ed., Boston, Ginn, 1894",
+   "ru": "The First Four Books of Xenophon’s Anabasis, revised ed., Boston, Ginn, 1894",
+   "ka": "The First Four Books of Xenophon’s Anabasis, revised ed., Boston, Ginn, 1894"
+  },
+  "sources": [
+   {
+    "name": "archive.org: firstfourbooksof0000unse",
+    "url": "https://archive.org/details/firstfourbooksof0000unse"
+   }
+  ],
+  "licence": {
+   "en": "public domain",
+   "ru": "общественное достояние",
+   "ka": "საზოგადოებრივი საკუთრება"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "3,146 notes. Most grammar references, the study questions and references to the introduction are removed; the Greek is corrected.",
+   "ru": "3146 примечаний. Убраны большинство ссылок на грамматики, учебные вопросы и ссылки на введение; греческий текст исправлен.",
+   "ka": "3146 შენიშვნა. ამოღებულია გრამატიკებზე მითითებების უმეტესობა, სასწავლო კითხვები და შესავალზე მითითებები; ბერძნული ტექსტი შესწორებულია."
+  },
+  "works": [
+   "anabasis"
+  ]
+ },
+ {
+  "kind": "notes",
+  "title": {
+   "en": "James Robinson Boise (1815–1895), notes to Anabasis V–VII",
+   "ru": "Джеймс Робинсон Бойз (1815–1895), комментарий к «Анабасису» V–VII",
+   "ka": "ჯეიმზ რობინსონ ბოიზი (1815–1895), „ანაბასისის“ V–VII წიგნების კომენტარი"
+  },
+  "edition": {
+   "en": "Xenophon’s Anabasis, with explanatory notes, New York, Appleton, 1860",
+   "ru": "Xenophon’s Anabasis, with explanatory notes, New York, Appleton, 1860",
+   "ka": "Xenophon’s Anabasis, with explanatory notes, New York, Appleton, 1860"
+  },
+  "sources": [
+   {
+    "name": "archive.org: xenophonsanab00xeno",
+    "url": "https://archive.org/details/xenophonsanab00xeno"
+   }
+  ],
+  "licence": {
+   "en": "public domain",
+   "ru": "общественное достояние",
+   "ka": "საზოგადოებრივი საკუთრება"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "1,252 notes; grammar references are removed.",
+   "ru": "1252 примечания; ссылки на грамматики убраны.",
+   "ka": "1252 შენიშვნა; გრამატიკებზე მითითებები ამოღებულია."
+  },
+  "works": [
+   "anabasis"
+  ]
+ },
+ {
+  "kind": "notes",
+  "title": {
+   "en": "Our own notes to the Russian Anabasis",
+   "ru": "Наши примечания к русскому «Анабасису»",
+   "ka": "ჩვენი შენიშვნები რუსულ „ანაბასისზე“"
+  },
+  "edition": {
+   "en": "Anagnosis, 2026",
+   "ru": "Anagnosis, 2026",
+   "ka": "Anagnosis, 2026"
+  },
+  "sources": [
+   {
+    "name": "Anagnosis",
+    "url": "https://github.com/Georgeibe/Academia"
+   }
+  ],
+  "licence": {
+   "en": "made for this site; terms for reuse are not decided yet: please ask",
+   "ru": "сделано для этого сайта; условия повторного использования ещё не определены: пожалуйста, спросите нас",
+   "ka": "შექმნილია ამ საიტისთვის; ხელახალი გამოყენების პირობები ჯერ არ არის განსაზღვრული: გთხოვთ, გვკითხოთ"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "Written for this site (Books II and IV–VII); older translators, commentaries and dictionaries are cited in single phrases.",
+   "ru": "Написаны для этого сайта (книги II и IV–VII); прежние переводчики, комментарии и словари цитируются отдельными фразами.",
+   "ka": "დაწერილია ამ საიტისთვის (II და IV–VII წიგნები); ადრინდელი მთარგმნელები, კომენტარები და ლექსიკონები ცალკეული ფრაზებითაა ციტირებული."
+  },
+  "works": [
+   "anabasis"
+  ]
+ },
+ {
+  "kind": "textbook",
+  "title": {
+   "en": "E. Cherny, Book of Exercises in Greek Etymology",
+   "ru": "Э. Черный, Книга упражнений в греческой этимологии",
+   "ka": "ე. ჩერნი, სავარჯიშოების წიგნი ბერძნულ ეტიმოლოგიაში"
+  },
+  "edition": {
+   "en": "Книга упражнений в греческой этимологии, 6th ed.; reprint of 1998",
+   "ru": "Книга упражнений в греческой этимологии, 6-е изд.; переиздание 1998 г.",
+   "ka": "Книга упражнений в греческой этимологии, მე-6 გამოცემა; 1998 წლის ხელახალი გამოცემა"
+  },
+  "sources": [
+   {
+    "name": "Э. Черный, Книга упражнений в греческой этимологии (1998)",
+    "url": ""
+   }
+  ],
+  "licence": {
+   "en": "public domain (book of the 19th century); our text comes from a reprint of 1998, whose editor’s share has not been established",
+   "ru": "общественное достояние (книга XIX века); наш текст взят из переиздания 1998 г., доля его редактора не установлена",
+   "ka": "საზოგადოებრივი საკუთრება (XIX საუკუნის წიგნი); ჩვენი ტექსტი 1998 წლის ხელახალი გამოცემიდანაა, მისი რედაქტორის წვლილი დადგენილი არ არის"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "25 corrections of the Greek. The Russian exercises of Part I have keys made by this site; the preface of 1998 and the dictionaries are left out.",
+   "ru": "25 исправлений греческого текста. К русским упражнениям части I сайт добавил ключи; предисловие 1998 г. и словари опущены.",
+   "ka": "ბერძნული ტექსტის 25 შესწორება. პირველი ნაწილის რუსულ სავარჯიშოებს საიტმა პასუხები დაურთო; 1998 წლის წინასიტყვაობა და ლექსიკონები გამოტოვებულია."
+  },
+  "works": [
+   "cherny"
+  ]
+ },
+ {
+  "kind": "textbook",
+  "title": {
+   "en": "Raphael Kühner, A New Greek Delectus",
+   "ru": "Рафаэль Кюнер, A New Greek Delectus",
+   "ka": "რაფაელ კიუნერი, A New Greek Delectus"
+  },
+  "edition": {
+   "en": "Translated by Alexander Allen, London, 1839",
+   "ru": "Перевод Александра Аллена, Лондон, 1839",
+   "ka": "ალექსანდერ ალენის თარგმანი, ლონდონი, 1839"
+  },
+  "sources": [
+   {
+    "name": "R. Kühner, A New Greek Delectus (1839)",
+    "url": ""
+   }
+  ],
+  "licence": {
+   "en": "public domain",
+   "ru": "общественное достояние",
+   "ka": "საზოგადოებრივი საკუთრება"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "Only the 1,116 Greek sentences of 74 exercises, read from a scan and proofread. Misprints of the book are corrected without a list; 5 later corrections are in our log.",
+   "ru": "Только 1116 греческих предложений из 74 упражнений, распознанные по скану и вычитанные. Опечатки книги исправлены без списка; ещё 5 поздних исправлений записаны в нашем журнале.",
+   "ka": "მხოლოდ 74 სავარჯიშოს 1116 ბერძნული წინადადება, სკანიდან ამოკითხული და გასწორებული. წიგნის ბეჭდვითი შეცდომები სიის გარეშეა შესწორებული; კიდევ 5 გვიანდელი შესწორება ჩვენს ჟურნალშია."
+  },
+  "works": [
+   "kuehner"
+  ]
+ },
+ {
+  "kind": "textbook",
+  "title": {
+   "en": "John Williams White, The First Greek Book",
+   "ru": "Джон Уильямс Уайт, The First Greek Book",
+   "ka": "ჯონ უილიამს უაიტი, The First Greek Book"
+  },
+  "edition": {
+   "en": "Boston, Ginn, 1896",
+   "ru": "Бостон, Ginn, 1896",
+   "ka": "ბოსტონი, Ginn, 1896"
+  },
+  "sources": [
+   {
+    "name": "J. W. White, The First Greek Book (1896)",
+    "url": ""
+   }
+  ],
+  "licence": {
+   "en": "public domain",
+   "ru": "общественное достояние",
+   "ka": "საზოგადოებრივი საკუთრება"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "Only the Greek of lessons 3–80 (1,067 sentences), read from a scan and proofread.",
+   "ru": "Только греческий текст уроков 3–80 (1067 предложений), распознанный по скану и вычитанный.",
+   "ka": "მხოლოდ 3–80 გაკვეთილების ბერძნული ტექსტი (1067 წინადადება), სკანიდან ამოკითხული და გასწორებული."
+  },
+  "works": [
+   "white"
+  ]
+ },
+ {
+  "kind": "textbook",
+  "title": {
+   "en": "W. H. D. Rouse (1863–1950), A Greek Boy at Home",
+   "ru": "У. Г. Д. Рауз (1863–1950), A Greek Boy at Home",
+   "ka": "უ. ჰ. დ. რაუზი (1863–1950), A Greek Boy at Home"
+  },
+  "edition": {
+   "en": "London, Blackie, 1909; transcription by Dave Maddock, Fletcher Hardison and others",
+   "ru": "Лондон, Blackie, 1909; набор текста: Дейв Мэддок, Флетчер Хардисон и другие",
+   "ka": "ლონდონი, Blackie, 1909; ტექსტი აკრიფეს დეივ მედოკმა, ფლეტჩერ ჰარდისონმა და სხვებმა"
+  },
+  "sources": [
+   {
+    "name": "fhardison/rouse-a-greek-boy-at-home",
+    "url": "https://github.com/fhardison/rouse-a-greek-boy-at-home"
+   }
+  ],
+  "licence": {
+   "en": "public domain (the book); the repository of the transcription states no licence",
+   "ru": "общественное достояние (книга); в репозитории набранного текста лицензия не указана",
+   "ka": "საზოგადოებრივი საკუთრება (წიგნი); აკრეფილი ტექსტის რეპოზიტორიაში ლიცენზია მითითებული არ არის"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "96 corrections, 6 of them misprints of the book itself; preface and vocabulary are left out.",
+   "ru": "96 исправлений, из них 6 — опечатки самой книги; предисловие и словарь опущены.",
+   "ka": "96 შესწორება, მათგან 6 თავად წიგნის ბეჭდვითი შეცდომაა; წინასიტყვაობა და ლექსიკონი გამოტოვებულია."
+  },
+  "works": [
+   "rouse"
+  ]
+ },
+ {
+  "kind": "textbook",
+  "title": {
+   "en": "Phrases for the lessons of E. V. Yanzina’s textbook",
+   "ru": "Фразы к урокам учебника Э. В. Янзиной",
+   "ka": "ფრაზები ე. იანზინას სახელმძღვანელოს გაკვეთილებისთვის"
+  },
+  "edition": {
+   "en": "213 phrases of ancient authors in the order of the textbook (part II); the source stands under each phrase",
+   "ru": "213 фраз древних авторов в порядке учебника (часть II); источник указан под каждой фразой",
+   "ka": "ანტიკური ავტორების 213 ფრაზა სახელმძღვანელოს (ნაწილი II) თანმიმდევრობით; წყარო ყოველი ფრაზის ქვეშაა"
+  },
+  "sources": [
+   {
+    "name": "OpenGreekAndLatin/First1KGreek",
+    "url": "https://github.com/OpenGreekAndLatin/First1KGreek"
+   },
+   {
+    "name": "Perseus Digital Library",
+    "url": "https://www.perseus.tufts.edu/"
+   },
+   {
+    "name": "PerseusDL/canonical-greekLit",
+    "url": "https://github.com/PerseusDL/canonical-greekLit"
+   },
+   {
+    "name": "GLAUx (Alek Keersmaekers, KU Leuven)",
+    "url": "https://github.com/alekkeersmaekers/glaux"
+   }
+  ],
+  "licence": {
+   "en": "CC BY-SA 4.0 (texts of Perseus, First1KGreek and GLAUx); public domain (old printed collections). For 21 phrases of the Seven Sages the licence of the web source used by GLAUx is not known; 7 phrases follow the modern textbook, which is protected by copyright.",
+   "ru": "CC BY-SA 4.0 (тексты Perseus, First1KGreek и GLAUx); общественное достояние (старые печатные собрания). Для 21 фразы Семи мудрецов лицензия веб-источника, которым пользуется GLAUx, неизвестна; 7 фраз следуют современному учебнику, который охраняется авторским правом.",
+   "ka": "CC BY-SA 4.0 (Perseus-ის, First1KGreek-ისა და GLAUx-ის ტექსტები); საზოგადოებრივი საკუთრება (ძველი ნაბეჭდი კრებულები). შვიდი ბრძენის 21 ფრაზისთვის GLAUx-ის ვებწყაროს ლიცენზია უცნობია; 7 ფრაზა მიჰყვება თანამედროვე სახელმძღვანელოს, რომელიც საავტორო უფლებითაა დაცული."
+  },
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": {
+   "en": "Where the textbook shortens or rewrites a sentence, the wording of the ancient author is given; the 7 phrases taken from the textbook are marked.",
+   "ru": "Там, где учебник сокращает или меняет предложение, дан текст древнего автора; 7 фраз, взятых из учебника, отмечены.",
+   "ka": "სადაც სახელმძღვანელო წინადადებას ამოკლებს ან ცვლის, მოცემულია ანტიკური ავტორის ტექსტი; სახელმძღვანელოდან აღებული 7 ფრაზა მონიშნულია."
+  },
+  "works": [
+   "yanzina"
+  ]
+ },
+ {
+  "kind": "textbook",
+  "title": {
+   "en": "W. W. Goodwin, Greek Grammar",
+   "ru": "У. У. Гудвин, Greek Grammar",
+   "ka": "უ. უ. გუდვინი, Greek Grammar"
+  },
+  "edition": {
+   "en": "Revised ed., 1879",
+   "ru": "Исправленное изд., 1879",
+   "ka": "შესწორებული გამოცემა, 1879"
+  },
+  "sources": [
+   {
+    "name": "W. W. Goodwin, Greek Grammar (1879)",
+    "url": ""
+   }
+  ],
+  "licence": {
+   "en": "public domain",
+   "ru": "общественное достояние",
+   "ka": "საზოგადოებრივი საკუთრება"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "440 pages shown as images; we added only an index of section numbers. The notes to the Anabasis lead to it.",
+   "ru": "440 страниц показаны изображениями; мы добавили только указатель номеров параграфов. На неё ведут ссылки из комментария к «Анабасису».",
+   "ka": "440 გვერდი სურათების სახითაა ნაჩვენები; ჩვენ მხოლოდ პარაგრაფების ნომრების საძიებელი დავამატეთ. მასზე „ანაბასისის“ კომენტარიდან გადადის ბმულები."
+  },
+  "works": [
+   "anabasis"
+  ]
+ },
+ {
+  "kind": "textbook",
+  "title": {
+   "en": "Syntax handouts of this site",
+   "ru": "Пособия по синтаксису этого сайта",
+   "ka": "ამ საიტის სინტაქსის სახელმძღვანელოები"
+  },
+  "edition": {
+   "en": "Anagnosis, 2026",
+   "ru": "Anagnosis, 2026",
+   "ka": "Anagnosis, 2026"
+  },
+  "sources": [
+   {
+    "name": "Anagnosis",
+    "url": "https://github.com/Georgeibe/Academia"
+   }
+  ],
+  "licence": {
+   "en": "made for this site; terms for reuse are not decided yet: please ask",
+   "ru": "сделано для этого сайта; условия повторного использования ещё не определены: пожалуйста, спросите нас",
+   "ka": "შექმნილია ამ საიტისთვის; ხელახალი გამოყენების პირობები ჯერ არ არის განსაზღვრული: გთხოვთ, გვკითხოთ"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "67 handouts: explanations and translations made for this site with the help of an AI. For the Greek examples see “Word analysis and syntax”.",
+   "ru": "67 пособий: объяснения и переводы сделаны для этого сайта с помощью ИИ. О греческих примерах см. раздел «Разбор слов и синтаксис».",
+   "ka": "67 სახელმძღვანელო: განმარტებები და თარგმანები შექმნილია ამ საიტისთვის ხელოვნური ინტელექტის დახმარებით. ბერძნული მაგალითების შესახებ იხ. განყოფილება „სიტყვების ანალიზი და სინტაქსი“."
+  },
+  "works": []
+ },
+ {
+  "kind": "font",
+  "title": {
+   "en": "Gentium Book Plus",
+   "ru": "Gentium Book Plus",
+   "ka": "Gentium Book Plus"
+  },
+  "edition": {
+   "en": "Copyright (c) 2003–2022 SIL International",
+   "ru": "Copyright (c) 2003–2022 SIL International",
+   "ka": "Copyright (c) 2003–2022 SIL International"
+  },
+  "sources": [
+   {
+    "name": "Google Fonts: Gentium Book Plus",
+    "url": "https://fonts.google.com/specimen/Gentium+Book+Plus"
+   }
+  ],
+  "licence": {
+   "en": "SIL Open Font License 1.1",
+   "ru": "SIL Open Font License 1.1",
+   "ka": "SIL Open Font License 1.1"
+  },
+  "licence_url": "https://openfontlicense.org/",
+  "changes": {
+   "en": "None; the font is loaded from Google Fonts.",
+   "ru": "Нет; шрифт загружается с Google Fonts.",
+   "ka": "არაფერი; შრიფტი Google Fonts-იდან იტვირთება."
+  },
+  "works": []
+ },
+ {
+  "kind": "font",
+  "title": {
+   "en": "Inter",
+   "ru": "Inter",
+   "ka": "Inter"
+  },
+  "edition": {
+   "en": "Copyright 2020 The Inter Project Authors",
+   "ru": "Copyright 2020 The Inter Project Authors",
+   "ka": "Copyright 2020 The Inter Project Authors"
+  },
+  "sources": [
+   {
+    "name": "rsms/inter",
+    "url": "https://github.com/rsms/inter"
+   }
+  ],
+  "licence": {
+   "en": "SIL Open Font License 1.1",
+   "ru": "SIL Open Font License 1.1",
+   "ka": "SIL Open Font License 1.1"
+  },
+  "licence_url": "https://openfontlicense.org/",
+  "changes": {
+   "en": "None; the font is loaded from Google Fonts.",
+   "ru": "Нет; шрифт загружается с Google Fonts.",
+   "ka": "არაფერი; შრიფტი Google Fonts-იდან იტვირთება."
+  },
+  "works": []
+ },
+ {
+  "kind": "software",
+  "title": {
+   "en": "Programs of this site",
+   "ru": "Программы этого сайта",
+   "ka": "ამ საიტის პროგრამები"
+  },
+  "edition": "",
+  "sources": [
+   {
+    "name": "Anagnosis",
+    "url": "https://github.com/Georgeibe/Academia"
+   }
+  ],
+  "licence": {
+   "en": "GNU GPL 3.0",
+   "ru": "GNU GPL 3.0",
+   "ka": "GNU GPL 3.0"
+  },
+  "licence_url": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "changes": {
+   "en": "Our own code; no JavaScript or CSS library of others is used.",
+   "ru": "Собственный код; чужие библиотеки JavaScript и CSS не используются.",
+   "ka": "საკუთარი კოდი; სხვისი JavaScript და CSS ბიბლიოთეკები არ გამოიყენება."
+  },
+  "works": []
+ },
+ {
+  "kind": "other",
+  "title": {
+   "en": "Pictures in the margins of the reading pages",
+   "ru": "Рисунки на полях страниц для чтения",
+   "ka": "ნახატები საკითხავი გვერდების მინდვრებზე"
+  },
+  "edition": {
+   "en": "Anagnosis, 2026",
+   "ru": "Anagnosis, 2026",
+   "ka": "Anagnosis, 2026"
+  },
+  "sources": [
+   {
+    "name": "Anagnosis",
+    "url": "https://github.com/Georgeibe/Academia"
+   }
+  ],
+  "licence": {
+   "en": "made for this site; terms for reuse are not decided yet: please ask",
+   "ru": "сделано для этого сайта; условия повторного использования ещё не определены: пожалуйста, спросите нас",
+   "ka": "შექმნილია ამ საიტისთვის; ხელახალი გამოყენების პირობები ჯერ არ არის განსაზღვრული: გთხოვთ, გვკითხოთ"
+  },
+  "licence_url": "",
+  "changes": {
+   "en": "4 pictures made with an AI for this site.",
+   "ru": "4 рисунка, созданные с помощью ИИ для этого сайта.",
+   "ka": "4 ნახატი, შექმნილი ამ საიტისთვის ხელოვნური ინტელექტით."
+  },
+  "works": []
+ }
+]

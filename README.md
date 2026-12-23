@@ -144,7 +144,7 @@ Topics include:
 - Agreement by sense.
 - Other constructions characteristic of classical Greek prose.
 
-The collection currently holds 66 handouts with 1,320 analysed examples.
+The collection currently holds 67 handouts with 1,340 analysed examples.
 
 Each handout combines grammatical theory with authentic examples from classical authors, detailed linguistic explanations, morphological word cards, literal and literary translations, and references to related constructions.
 
@@ -336,7 +336,7 @@ Anagnosis builds upon the valuable work of the international classical scholarsh
 Particular acknowledgement is due to:
 
 - [Modern Translation Project](https://moderntranslationproject.com/plato/) — Greek text provided by the Modern Translation Project and used with permission (https://moderntranslationproject.com/plato/); Modern Translation Project materials are not covered by this project's GPL-3.0 licence.
-- [Perseus Digital Library](https://www.perseus.tufts.edu/) — classical texts, translations, and dictionaries (English translations of Plato by H. N. Fowler and W. R. M. Lamb, CC BY-SA; Burnet's Greek text used to check the GLAUx text).
+- [Perseus Digital Library](https://www.perseus.tufts.edu/) — classical texts, translations, and dictionaries (English translations of Plato by H. N. Fowler, of Xenophon by C. L. Brownson and W. Miller, CC BY-SA 4.0; Burnet's Greek text used to check the GLAUx text). All sources and licences: https://anagnosis.uk/#sources.
 - [GLAUx](https://github.com/alekkeersmaekers/glaux), Alek Keersmaekers and KU Leuven — annotated Ancient Greek linguistic corpus.
 - [Vanessa Gorman's Greek Dependency Treebanks](https://github.com/vgorman1/Greek-Dependency-Trees) — manually annotated Greek texts.
 - [Greek Study App](https://github.com/claypotfrog/GNTSP), Jeff Jansen — lexical resources.

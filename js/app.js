@@ -19,7 +19,7 @@ const TEXTS = [
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'alcibiades', enLabel: { en: 'English — W. R. M. Lamb (1927)', ru: 'Английский — У. Р. М. Лэм (1927)', ka: 'ინგლისური — უ. რ. მ. ლემი (1927)' }, file: 'data/alcibiades.json', gr: 'Ἀλκιβιάδης α', title: { en: 'Alcibiades I', ru: 'Алкивиад I', ka: 'ალკიბიადე I' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'alcibiades', file: 'data/alcibiades.json', gr: 'Ἀλκιβιάδης α', title: { en: 'Alcibiades I', ru: 'Алкивиад I', ka: 'ალკიბიადე I' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
@@ -29,32 +29,32 @@ const TEXTS = [
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'laches', enLabel: { en: 'English — W. R. M. Lamb (1924)', ru: 'Английский — У. Р. М. Лэм (1924)', ka: 'ინგლისური — უ. რ. მ. ლემი (1924)' }, file: 'data/laches.json', gr: 'Λάχης', title: { en: 'Laches', ru: 'Лахет', ka: 'ლაქესი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'laches', file: 'data/laches.json', gr: 'Λάχης', title: { en: 'Laches', ru: 'Лахет', ka: 'ლაქესი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'charmides', enLabel: { en: 'English — W. R. M. Lamb (1927)', ru: 'Английский — У. Р. М. Лэм (1927)', ka: 'ინგლისური — უ. რ. მ. ლემი (1927)' }, file: 'data/charmides.json', gr: 'Χαρμίδης', title: { en: 'Charmides', ru: 'Хармид', ka: 'ქარმიდე' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'charmides', file: 'data/charmides.json', gr: 'Χαρμίδης', title: { en: 'Charmides', ru: 'Хармид', ka: 'ქარმიდე' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'ion', enLabel: { en: 'English — W. R. M. Lamb (1925)', ru: 'Английский — У. Р. М. Лэм (1925)', ka: 'ინგლისური — უ. რ. მ. ლემი (1925)' }, file: 'data/ion.json', gr: 'Ἴων', title: { en: 'Ion', ru: 'Ион', ka: 'იონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'ion', file: 'data/ion.json', gr: 'Ἴων', title: { en: 'Ion', ru: 'Ион', ka: 'იონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'protagoras', enLabel: { en: 'English — W. R. M. Lamb (1924)', ru: 'Английский — У. Р. М. Лэм (1924)', ka: 'ინგლისური — უ. რ. მ. ლემი (1924)' }, file: 'data/protagoras.json', gr: 'Πρωταγόρας', title: { en: 'Protagoras', ru: 'Протагор', ka: 'პროტაგორა' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'protagoras', file: 'data/protagoras.json', gr: 'Πρωταγόρας', title: { en: 'Protagoras', ru: 'Протагор', ka: 'პროტაგორა' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'meno', enLabel: { en: 'English — W. R. M. Lamb (1924)', ru: 'Английский — У. Р. М. Лэм (1924)', ka: 'ინგლისური — უ. რ. მ. ლემი (1924)' }, file: 'data/meno.json', gr: 'Μένων', title: { en: 'Meno', ru: 'Менон', ka: 'მენონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'meno', file: 'data/meno.json', gr: 'Μένων', title: { en: 'Meno', ru: 'Менон', ka: 'მენონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'gorgias', enLabel: { en: 'English — W. R. M. Lamb (1925)', ru: 'Английский — У. Р. М. Лэм (1925)', ka: 'ინგლისური — უ. რ. მ. ლემი (1925)' }, file: 'data/gorgias.json', gr: 'Γοργίας', title: { en: 'Gorgias', ru: 'Горгий', ka: 'გორგია' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'gorgias', file: 'data/gorgias.json', gr: 'Γοργίας', title: { en: 'Gorgias', ru: 'Горгий', ka: 'გორგია' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
@@ -64,7 +64,7 @@ const TEXTS = [
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'psymposium', enLabel: { en: 'English — W. R. M. Lamb (1925)', ru: 'Английский — У. Р. М. Лэм (1925)', ka: 'ინგლისური — უ. რ. მ. ლემი (1925)' }, file: 'data/psymposium.json', gr: 'Συμπόσιον', title: { en: 'Symposium', ru: 'Пир', ka: 'ნადიმი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'psymposium', file: 'data/psymposium.json', gr: 'Συμπόσιον', title: { en: 'Symposium', ru: 'Пир', ka: 'ნადიმი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
@@ -99,18 +99,18 @@ const TEXTS = [
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' }, title: { en: 'Cyropaedia', ru: 'Киропедия', ka: 'კიროპედია' },
     author: { en: 'Xenophon', ru: 'Ксенофонт', ka: 'ქსენოფონტი' }, unit: { en: 'Chapter', ru: 'Глава', ka: 'თავი' },
     books: { 1: 'data/cyropaedia-1.json', 2: 'data/cyropaedia-2.json', 3: 'data/cyropaedia-3.json', 4: 'data/cyropaedia-4.json', 5: 'data/cyropaedia-5.json', 6: 'data/cyropaedia-6.json', 7: 'data/cyropaedia-7.json', 8: 'data/cyropaedia-8.json' }, nbooks: 8 },
-  { id: 'memorabilia', enLabel: { en: 'English — E. C. Marchant (1923)', ru: 'Английский — Э. К. Маршант (1923)', ka: 'ინგლისური — ე. კ. მარშანტი (1923)' }, gr: 'Ἀπομνημονεύματα', title: { en: 'Memorabilia', ru: 'Воспоминания о Сократе', ka: 'მოგონებანი სოკრატეზე' },
+  { id: 'memorabilia', gr: 'Ἀπομνημονεύματα', title: { en: 'Memorabilia', ru: 'Воспоминания о Сократе', ka: 'მოგონებანი სოკრატეზე' },
     author: { en: 'Xenophon', ru: 'Ксенофонт', ka: 'ქსენოფონტი' }, unit: { en: 'Chapter', ru: 'Глава', ka: 'თავი' },
     books: { 1: 'data/memorabilia-1.json', 2: 'data/memorabilia-2.json', 3: 'data/memorabilia-3.json', 4: 'data/memorabilia-4.json' }, nbooks: 4 },
-  { id: 'xapology', enLabel: { en: 'English — O. J. Todd (1922)', ru: 'Английский — О. Дж. Тодд (1922)', ka: 'ინგლისური — ო. ჯ. ტოდი (1922)' }, file: 'data/xapology.json', gr: 'Ἀπολογία Σωκράτους [πρὸς τοὺς δικαστάς]',
+  { id: 'xapology', file: 'data/xapology.json', gr: 'Ἀπολογία Σωκράτους [πρὸς τοὺς δικαστάς]',
     title: { en: 'Apology of Socrates', ru: 'Апология Сократа', ka: 'სოკრატეს აპოლოგია' }, author: { en: 'Xenophon', ru: 'Ксенофонт', ka: 'ქსენოფონტი' },
     ruLabel: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' }, unit: { en: 'Section', ru: 'Параграф', ka: 'პარაგრაფი' } },
-  { id: 'symposium', enLabel: { en: 'English — O. J. Todd (1922)', ru: 'Английский — О. Дж. Тодд (1922)', ka: 'ინგლისური — ო. ჯ. ტოდი (1922)' }, file: 'data/symposium.json', gr: 'Συμπόσιον',
+  { id: 'symposium', file: 'data/symposium.json', gr: 'Συμπόσιον',
     title: { en: 'Symposium', ru: 'Пир', ka: 'ნადიმი' }, author: { en: 'Xenophon', ru: 'Ксенофонт', ka: 'ქსენოფონტი' },
     ruLabel: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' }, unit: { en: 'Chapter', ru: 'Глава', ka: 'თავი' } },
-  { id: 'oeconomicus', enLabel: { en: 'English — E. C. Marchant (1923)', ru: 'Английский — Э. К. Маршант (1923)', ka: 'ინგლისური — ე. კ. მარშანტი (1923)' }, file: 'data/oeconomicus.json', gr: 'Οἰκονομικός',
+  { id: 'oeconomicus', file: 'data/oeconomicus.json', gr: 'Οἰκονομικός',
     title: { en: 'Oeconomicus', ru: 'Домострой', ka: 'ოიკონომიკოსი' }, author: { en: 'Xenophon', ru: 'Ксенофонт', ka: 'ქსენოფონტი' },
     ruLabel: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' }, unit: { en: 'Chapter', ru: 'Глава', ka: 'თავი' } },
@@ -124,13 +124,13 @@ const TEXTS = [
     note: { en: 'Greek sentences for translation, 74 exercises (transl. A. Allen, London 1839). No translation; automatic parsing.', ru: 'Греческие предложения для перевода, 74 упражнения (пер. А. Аллена, Лондон 1839). Без перевода; разбор автоматический.', ka: 'ბერძნული წინადადებები სათარგმნად, 74 სავარჯიშო (ა. ალენის თარგმ., ლონდონი 1839). თარგმანის გარეშე; ავტომატური ანალიზი.' } },
   { id: 'rouse', study: true, file: 'data/rouse.json', gr: 'Παιδίον Ἑλληνικόν', title: { en: 'A Greek Boy at Home', ru: 'Греческий мальчик дома', ka: 'ბერძენი ბიჭი შინ' },
     author: { en: 'W. H. D. Rouse', ru: 'У. Х. Д. Рауз', ka: 'უ. ჰ. დ. რაუზი' }, unit: { en: 'Chapter', ru: 'Глава', ka: 'თავი' },
-    note: { en: 'A story written in Greek for beginners (London 1909): the life of Thrasymachus, a boy in Attica. Text: transcription by the Greek Learner Texts Project (CC BY-SA 4.0). No translation; automatic parsing.', ru: 'Рассказ на греческом для начинающих (Лондон, 1909): жизнь Фрасимаха, мальчика из Аттики. Текст: расшифровка проекта Greek Learner Texts (CC BY-SA 4.0). Без перевода; разбор автоматический.', ka: 'ბერძნულად დაწერილი მოთხრობა დამწყებთათვის (ლონდონი, 1909): ატიკელი ბიჭის, თრასიმაქოსის ცხოვრება. ტექსტი: Greek Learner Texts-ის პროექტის გადანაწერი (CC BY-SA 4.0). თარგმანის გარეშე; ავტომატური ანალიზი.' } },
+    note: { en: 'A story written in Greek for beginners (London 1909): the life of Thrasymachus, a boy in Attica. Text: transcription from github.com/fhardison (no licence is stated there; the book itself is in the public domain). No translation; automatic parsing.', ru: 'Рассказ на греческом для начинающих (Лондон, 1909): жизнь Фрасимаха, мальчика из Аттики. Текст: набор с github.com/fhardison (лицензия там не указана; сама книга — общественное достояние). Без перевода; разбор автоматический.', ka: 'ბერძნულად დაწერილი მოთხრობა დამწყებთათვის (ლონდონი, 1909): ატიკელი ბიჭის, თრასიმაქოსის ცხოვრება. ტექსტი: github.com/fhardison-ის გადანაწერი (ლიცენზია იქ მითითებული არ არის; თვით წიგნი საჯარო საკუთრებაა). თარგმანის გარეშე; ავტომატური ანალიზი.' } },
   { id: 'white', study: true, file: 'data/white.json', gr: 'Πρῶτον βιβλίον Ἑλληνικόν', title: { en: 'First Greek Book', ru: 'Первая греческая книга', ka: 'პირველი ბერძნული წიგნი' },
     author: { en: 'J. W. White', ru: 'Дж. У. Уайт', ka: 'ჯ. უ. უაითი' }, unit: { en: 'Lesson', ru: 'Урок', ka: 'გაკვეთილი' },
     note: { en: 'Greek exercises and Anabasis reading lessons, lessons 3–80 (Boston 1896). No translation; automatic parsing.', ru: 'Греческие упражнения и чтения из «Анабасиса», уроки 3–80 (Бостон, 1896). Без перевода; разбор автоматический.', ka: 'ბერძნული სავარჯიშოები და საკითხავი «ანაბასისიდან», გაკვეთილები 3–80 (ბოსტონი, 1896). თარგმანის გარეშე; ავტომატური ანალიზი.' } },
   { id: 'yanzina', study: true, file: 'data/yanzina.json', gr: 'Ῥήσεις', title: { en: 'Phrases for the lessons of E. V. Yanzina’s textbook', ru: 'Фразы к урокам учебника Э. В. Янзиной', ka: 'ფრაზები ე. იანზინას სახელმძღვანელოს გაკვეთილებისთვის' },
     author: { en: 'Original authors', ru: 'Античные авторы', ka: 'ანტიკური ავტორები' }, unit: { en: 'Lesson', ru: 'Урок', ka: 'გაკვეთილი' },
-    note: { en: 'The textbook (Moscow University) is used only as an index; the Greek comes from public-domain editions (Perseus, First1K). Lessons 2–10 so far. No translation; parsing checked by AI review.', ru: 'Фразы к урокам учебника Э. В. Янзиной (тексты — по изданиям общественного достояния). Учебник служит только указателем. Пока уроки 2–10. Без перевода; разбор проверен ИИ.', ka: 'სახელმძღვანელო მხოლოდ მაჩვენებელია; ბერძნული ტექსტი — საჯარო საკუთრების გამოცემებიდან (Perseus, First1K). ჯერჯერობით 2–10 გაკვეთილი. თარგმანის გარეშე; ანალიზი შემოწმებულია ხელოვნური ინტელექტით.' } }
+    note: { en: 'The textbook (Moscow University) is used only as an index; the Greek comes from old editions (digital texts: Perseus, First1KGreek, GLAUx, CC BY-SA 4.0); 7 phrases follow the textbook. Lessons 2–10 so far. No translation; parsing checked by AI review.', ru: 'Фразы к урокам учебника Э. В. Янзиной (тексты — по старым изданиям; цифровые тексты Perseus, First1KGreek и GLAUx: CC BY-SA 4.0; 7 фраз следуют учебнику). Учебник служит только указателем. Пока уроки 2–10. Без перевода; разбор проверен ИИ.', ka: 'სახელმძღვანელო მხოლოდ მაჩვენებელია; ბერძნული ტექსტი — ძველი გამოცემებიდან (ციფრული ტექსტები: Perseus, First1KGreek, GLAUx, CC BY-SA 4.0); 7 ფრაზა სახელმძღვანელოს მიჰყვება. ჯერჯერობით 2–10 გაკვეთილი. თარგმანის გარეშე; ანალიზი შემოწმებულია ხელოვნური ინტელექტით.' } }
 ];
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 
@@ -145,7 +145,7 @@ const T = {
     fs: 'Text size', fsDn: 'Smaller text', fsUp: 'Larger text',
     marks: 'Marking of participles and infinitives', ptc: 'Participles', inf: 'Infinitives', sty: { bi: 'bold italic', it: 'italic', dot: 'dotted underline', dash: 'dashed underline', wavy: 'wavy underline', dbl: 'double underline', over: 'line above', box: 'frame', strike: 'strikethrough' },
     bm: 'Bookmark', bm_set: w => `Bookmark saved: ${w}`, bm_del: 'Bookmark removed', bm_cont: 'Continue reading', back: '← Library', tense: { P: 'Present', I: 'Imperfect', F: 'Future', A: 'Aorist', X: 'Perfect', Y: 'Pluperfect' },
-    trans: 'Translation', none: 'None', en: 'English', ru: 'Russian', ka: 'Georgian', ru_soon: 'Russian (coming soon)',
+    trans: 'Translation', none: 'None', en: 'English', ru: 'Russian', ka: 'Georgian', ru_soon: 'Russian (coming soon)', en_soon: 'English (being prepared)',
     vocab: 'Page vocabulary', vocab_h: p => `Words on this page (${p})`,
     times: n => `${n}× in this text`, same: 'Mark all forms on this page', unsame: 'Clear marks',
     prev: '←', next: '→', loading: 'Loading the text…', failed: 'The text could not be loaded.',
@@ -156,11 +156,11 @@ const T = {
       crito: 'Russian translation: M. S. Solovyov, in “Tvoreniya Platona” (Plato’s Works), vol. II, Moscow, K. T. Soldatenkov, 1903, pp. 343–359; public domain. Typed from the images of the printed pages; the words, their order and the punctuation are those of the book, only the old spelling is made modern and a few plain misprints are corrected.',
       apology: 'Text, lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), based on the Perseus Digital Library. English translation: H. N. Fowler (1914), Perseus, CC BY-SA. Russian translation: M. S. Solovyov, in “Tvoreniya Platona” (Plato’s Works), vol. II, Moscow, K. T. Soldatenkov, 1903, pp. 291–323; public domain. Typed from the images of the printed pages; the words, their order and the punctuation are those of the book, only the old spelling is made modern and a few plain misprints are corrected. Georgian translation: Levan Berdzenishvili, used with the translator’s permission. Meanings: Greek Study App dictionary (J. Jansen) and written for this site.',
       anabasis: 'Text: Perseus Digital Library. Lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), corrected with V. Gorman\'s hand-checked treebank. English translation: C. L. Brownson (1921–1922), Perseus, CC BY-SA. Russian translation: experimental, made for this site directly from the Greek; it may contain errors. Meanings: Greek Study App dictionary (J. Jansen) and written for this site. Georgian translation: experimental, made for this site directly from the Greek; it may contain errors.',
-      cyropaedia: 'Text: Perseus Digital Library. Lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), produced automatically and not checked by hand, so occasional errors are possible. English translation: Walter Miller (1914), Perseus, CC BY-SA. Russian translation: G. A. Yanchevetsky (Kiev, 1878; public domain), transcribed from the scan on the Internet Archive in modern spelling, without his notes. Georgian translation: experimental, made for this site directly from the Greek. Meanings: Greek Study App dictionary (J. Jansen) and written for this site.',
-      memorabilia: 'Text: Perseus Digital Library. Lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), annotated by hand in GLAUx. English translation: E. C. Marchant (1923), Perseus, CC BY-SA. Russian and Georgian translations: experimental, made for this site directly from the Greek; they may contain errors. Meanings: Greek Study App dictionary (J. Jansen) and written for this site.',
-      xapology: "Text: Perseus Digital Library. Lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), produced automatically and checked section by section for this site. English translation: O. J. Todd (1922), Perseus, CC BY-SA. Russian and Georgian translations: experimental, made for this site directly from the Greek; they may contain errors. Meanings: Greek Study App dictionary (J. Jansen) and written for this site.",
-      symposium: "Text: Perseus Digital Library. Lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), from V. Gorman's hand-made treebank. English translation: O. J. Todd (1922), Perseus, CC BY-SA. Russian and Georgian translations: experimental, made for this site directly from the Greek; they may contain errors. Meanings: Greek Study App dictionary (J. Jansen) and written for this site.",
-      oeconomicus: "Text: Perseus Digital Library. Lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), produced automatically and checked section by section for this site. English translation: E. C. Marchant (1923), Perseus, CC BY-SA. Russian and Georgian translations: experimental, made for this site directly from the Greek; they may contain errors. Meanings: Greek Study App dictionary (J. Jansen) and written for this site.",
+      cyropaedia: 'Text: Perseus Digital Library. Lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0): Book I after the hand annotation of Vanessa B. Gorman, the other books produced automatically and not checked by hand, so occasional errors are possible. English translation: Walter Miller (1914), Perseus, CC BY-SA. Russian translation: G. A. Yanchevetsky (Kiev, 1878; public domain), transcribed from the scan on the Internet Archive in modern spelling, without his notes. Georgian translation: experimental, made for this site directly from the Greek. Meanings: Greek Study App dictionary (J. Jansen) and written for this site.',
+      memorabilia: 'Text: Perseus Digital Library. Lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), annotated by hand in GLAUx. Russian and Georgian translations: experimental, made for this site directly from the Greek; they may contain errors. Meanings: Greek Study App dictionary (J. Jansen) and written for this site.',
+      xapology: "Text: Perseus Digital Library. Lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), produced automatically and checked section by section for this site. Russian and Georgian translations: experimental, made for this site directly from the Greek; they may contain errors. Meanings: Greek Study App dictionary (J. Jansen) and written for this site.",
+      symposium: "Text: Perseus Digital Library. Lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), from V. Gorman's hand-made treebank. Russian and Georgian translations: experimental, made for this site directly from the Greek; they may contain errors. Meanings: Greek Study App dictionary (J. Jansen) and written for this site.",
+      oeconomicus: "Text: Perseus Digital Library. Lemmas and parsing: GLAUx corpus (A. Keersmaekers, CC BY-SA 4.0), produced automatically and checked section by section for this site. Russian and Georgian translations: experimental, made for this site directly from the Greek; they may contain errors. Meanings: Greek Study App dictionary (J. Jansen) and written for this site.",
     },
     foot: 'Open project. Corrections are welcome on GitHub.',
   },
@@ -173,7 +173,7 @@ const T = {
     fs: 'Размер шрифта', fsDn: 'Мельче', fsUp: 'Крупнее',
     marks: 'Обозначение причастий и инфинитивов', ptc: 'Причастия', inf: 'Инфинитивы', sty: { bi: 'жирный курсив', it: 'курсив', dot: 'пунктир снизу', dash: 'штрихи снизу', wavy: 'волна снизу', dbl: 'двойная линия', over: 'линия сверху', box: 'рамка', strike: 'зачёркивание' },
     bm: 'Закладка', bm_set: w => `Закладка сохранена: ${w}`, bm_del: 'Закладка убрана', bm_cont: 'Продолжить чтение', back: '← Библиотека', tense: { P: 'Настоящее', I: 'Имперфект', F: 'Будущее', A: 'Аорист', X: 'Перфект', Y: 'Плюсквамперфект' },
-    trans: 'Перевод', none: 'Нет', en: 'Английский', ru: 'Русский', ka: 'Грузинский', ru_soon: 'Русский (скоро)',
+    trans: 'Перевод', none: 'Нет', en: 'Английский', ru: 'Русский', ka: 'Грузинский', ru_soon: 'Русский (скоро)', en_soon: 'Английский (готовится)',
     vocab: 'Слова страницы', vocab_h: p => `Слова на этой странице (${p})`,
     times: n => `${n}× в этом тексте`, same: 'Отметить все формы на странице', unsame: 'Снять отметки',
     prev: '←', next: '→', loading: 'Загрузка текста…', failed: 'Не удалось загрузить текст.',
@@ -184,11 +184,11 @@ const T = {
       crito: 'Русский перевод: М. С. Соловьёв. Творения Платона, т. II. Москва, издание К. Т. Солдатенкова, 1903, с. 343–359; общественное достояние. Набран по изображениям печатных страниц: слова, их порядок и пунктуация сохранены, осовременена только орфография и исправлено несколько явных опечаток.',
       apology: 'Текст, леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0) на основе Perseus Digital Library. Английский перевод: H. N. Fowler (1914), Perseus, CC BY-SA. Русский перевод: М. С. Соловьёв. Творения Платона, т. II. Москва, издание К. Т. Солдатенкова, 1903, с. 291–323; общественное достояние. Набран по изображениям печатных страниц: слова, их порядок и пунктуация сохранены, осовременена только орфография и исправлено несколько явных опечаток. Грузинский перевод: Леван Бердзенишвили, публикуется с разрешения переводчика. Значения: словарь Greek Study App (J. Jansen) и составленные для этого сайта.',
       anabasis: 'Текст: Perseus Digital Library. Леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0), исправленный по размеченному вручную корпусу В. Горман. Английский перевод: C. L. Brownson (1921–1922), Perseus, CC BY-SA. Русский перевод: экспериментальный, выполнен для этого сайта непосредственно с греческого; возможны ошибки. Значения: словарь Greek Study App (J. Jansen) и составленные для этого сайта. Грузинский перевод: экспериментальный, сделан для этого сайта прямо с греческого; возможны ошибки.',
-      cyropaedia: 'Текст: Perseus Digital Library. Леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0); разметка автоматическая и вручную не проверялась, поэтому возможны отдельные ошибки. Английский перевод: Walter Miller (1914), Perseus, CC BY-SA. Русский перевод: Г. А. Янчевецкий (Киев, 1878; общественное достояние), переписан со скана Internet Archive в современной орфографии, без примечаний переводчика. Грузинский перевод: экспериментальный, сделан для этого сайта прямо с греческого. Значения слов: словарь Greek Study App (J. Jansen) и написанные для этого сайта.',
-      memorabilia: 'Текст: Perseus Digital Library. Леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0), размечено вручную. Английский перевод: E. C. Marchant (1923), Perseus, CC BY-SA. Русский и грузинский переводы: экспериментальные, сделаны для этого сайта прямо с греческого; возможны ошибки. Значения слов: словарь Greek Study App (J. Jansen) и написанные для этого сайта.',
-      xapology: "Текст: Perseus Digital Library. Леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0), разметка автоматическая, проверена для этого сайта по параграфам. Английский перевод: O. J. Todd (1922), Perseus, CC BY-SA. Русский и грузинский переводы: экспериментальные, сделаны для этого сайта прямо с греческого; возможны ошибки. Значения слов: словарь Greek Study App (J. Jansen) и написанные для этого сайта.",
-      symposium: "Текст: Perseus Digital Library. Леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0), по размеченному вручную трибанку В. Горман. Английский перевод: O. J. Todd (1922), Perseus, CC BY-SA. Русский и грузинский переводы: экспериментальные, сделаны для этого сайта прямо с греческого; возможны ошибки. Значения слов: словарь Greek Study App (J. Jansen) и написанные для этого сайта.",
-      oeconomicus: "Текст: Perseus Digital Library. Леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0), разметка автоматическая, проверена для этого сайта по параграфам. Английский перевод: E. C. Marchant (1923), Perseus, CC BY-SA. Русский и грузинский переводы: экспериментальные, сделаны для этого сайта прямо с греческого; возможны ошибки. Значения слов: словарь Greek Study App (J. Jansen) и написанные для этого сайта.",
+      cyropaedia: 'Текст: Perseus Digital Library. Леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0); книга I — по ручной разметке Ванессы Б. Горман, остальные размечены автоматически и вручную не проверялись, поэтому возможны отдельные ошибки. Английский перевод: Walter Miller (1914), Perseus, CC BY-SA. Русский перевод: Г. А. Янчевецкий (Киев, 1878; общественное достояние), переписан со скана Internet Archive в современной орфографии, без примечаний переводчика. Грузинский перевод: экспериментальный, сделан для этого сайта прямо с греческого. Значения слов: словарь Greek Study App (J. Jansen) и написанные для этого сайта.',
+      memorabilia: 'Текст: Perseus Digital Library. Леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0), размечено вручную. Русский и грузинский переводы: экспериментальные, сделаны для этого сайта прямо с греческого; возможны ошибки. Значения слов: словарь Greek Study App (J. Jansen) и написанные для этого сайта.',
+      xapology: "Текст: Perseus Digital Library. Леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0), разметка автоматическая, проверена для этого сайта по параграфам. Русский и грузинский переводы: экспериментальные, сделаны для этого сайта прямо с греческого; возможны ошибки. Значения слов: словарь Greek Study App (J. Jansen) и написанные для этого сайта.",
+      symposium: "Текст: Perseus Digital Library. Леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0), по размеченному вручную трибанку В. Горман. Русский и грузинский переводы: экспериментальные, сделаны для этого сайта прямо с греческого; возможны ошибки. Значения слов: словарь Greek Study App (J. Jansen) и написанные для этого сайта.",
+      oeconomicus: "Текст: Perseus Digital Library. Леммы и разбор: корпус GLAUx (A. Keersmaekers, CC BY-SA 4.0), разметка автоматическая, проверена для этого сайта по параграфам. Русский и грузинский переводы: экспериментальные, сделаны для этого сайта прямо с греческого; возможны ошибки. Значения слов: словарь Greek Study App (J. Jansen) и написанные для этого сайта.",
     },
     foot: 'Открытый проект. Исправления приветствуются на GitHub.',
   },
@@ -201,7 +201,7 @@ const T = {
     fs: 'შრიფტის ზომა', fsDn: 'უფრო პატარა', fsUp: 'უფრო დიდი',
     marks: 'მიმღეობებისა და ინფინიტივების აღნიშვნა', ptc: 'მიმღეობები', inf: 'ინფინიტივები', sty: { bi: 'მუქი დახრილი', it: 'დახრილი', dot: 'წერტილოვანი ხაზი', dash: 'წყვეტილი ხაზი', wavy: 'ტალღოვანი ხაზი', dbl: 'ორმაგი ხაზი', over: 'ხაზი ზემოთ', box: 'ჩარჩო', strike: 'გადახაზვა' },
     bm: 'სანიშნე', bm_set: w => `სანიშნე შენახულია: ${w}`, bm_del: 'სანიშნე წაშლილია', bm_cont: 'კითხვის გაგრძელება', back: '← ბიბლიოთეკა', tense: { P: 'აწმყო', I: 'იმპერფექტი', F: 'მყოფადი', A: 'აორისტი', X: 'პერფექტი', Y: 'პლუსკვამპერფექტი' },
-    trans: 'თარგმანი', none: 'არა', en: 'ინგლისური', ru: 'რუსული', ka: 'ქართული', ru_soon: 'რუსული (მალე)',
+    trans: 'თარგმანი', none: 'არა', en: 'ინგლისური', ru: 'რუსული', ka: 'ქართული', ru_soon: 'რუსული (მალე)', en_soon: 'ინგლისური (მზადდება)',
     vocab: 'გვერდის ლექსიკა', vocab_h: p => `ამ გვერდის სიტყვები (${p})`,
     times: n => `${n}-ჯერ ამ ტექსტში`, same: 'ამ გვერდზე ყველა ფორმის მონიშვნა', unsame: 'მონიშვნის მოხსნა',
     prev: '←', next: '→', loading: 'ტექსტი იტვირთება…', failed: 'ტექსტის ჩატვირთვა ვერ მოხერხდა.',
@@ -212,11 +212,11 @@ const T = {
       crito: 'რუსული თარგმანი: მ. სოლოვიოვი, „Творения Платона“ (პლატონის თხზულებანი), ტ. II, მოსკოვი, კ. სოლდატენკოვის გამოცემა, 1903, გვ. 343–359; საზოგადოებრივი საკუთრება. აკრეფილია ნაბეჭდი გვერდების გამოსახულებებიდან: სიტყვები, მათი რიგი და პუნქტუაცია დაცულია, გათანამედროვებულია მხოლოდ მართლწერა და გასწორებულია რამდენიმე აშკარა ბეჭდვითი შეცდომა.',
       apology: 'ტექსტი, ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0), Perseus Digital Library-ის საფუძველზე. ინგლისური თარგმანი: H. N. Fowler (1914), Perseus, CC BY-SA. რუსული თარგმანი: მ. სოლოვიოვი, „Творения Платона“ (პლატონის თხზულებანი), ტ. II, მოსკოვი, კ. სოლდატენკოვის გამოცემა, 1903, გვ. 291–323; საზოგადოებრივი საკუთრება. აკრეფილია ნაბეჭდი გვერდების გამოსახულებებიდან: სიტყვები, მათი რიგი და პუნქტუაცია დაცულია, გათანამედროვებულია მხოლოდ მართლწერა და გასწორებულია რამდენიმე აშკარა ბეჭდვითი შეცდომა. ქართული თარგმანი: ლევან ბერძენიშვილი, ქვეყნდება მთარგმნელის ნებართვით. მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის შედგენილი.',
       anabasis: 'ტექსტი: Perseus Digital Library. ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0), შესწორებული ვ. გორმანის ხელით შემოწმებული კორპუსით. ინგლისური თარგმანი: C. L. Brownson (1921–1922), Perseus, CC BY-SA. რუსული თარგმანი: ექსპერიმენტული, შესრულებულია ამ საიტისთვის უშუალოდ ბერძნულიდან; შესაძლოა შეიცავდეს შეცდომებს. მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის შედგენილი. ქართული თარგმანი: ექსპერიმენტული, ამ საიტისთვის პირდაპირ ბერძნულიდან შესრულებული; შესაძლებელია შეცდომები.',
-      cyropaedia: 'ტექსტი: Perseus Digital Library. ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0); ანალიზი ავტომატურია და ხელით არ შემოწმებულა, ამიტომ შესაძლებელია ცალკეული შეცდომები. ინგლისური თარგმანი: Walter Miller (1914), Perseus, CC BY-SA. რუსული თარგმანი: გ. ა. იანჩევეცკი (კიევი, 1878; საზოგადოებრივი საკუთრება), Internet Archive-ის სკანიდან გადაწერილი თანამედროვე ორთოგრაფიით, მთარგმნელის შენიშვნების გარეშე. ქართული თარგმანი: ექსპერიმენტული, ამ საიტისთვის შესრულებული პირდაპირ ბერძნულიდან. სიტყვების მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის დაწერილი.',
-      memorabilia: 'ტექსტი: Perseus Digital Library. ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0), ხელით მონიშნული. ინგლისური თარგმანი: E. C. Marchant (1923), Perseus, CC BY-SA. რუსული და ქართული თარგმანები: ექსპერიმენტული, ამ საიტისთვის შესრულებული პირდაპირ ბერძნულიდან; შესაძლებელია შეცდომები. სიტყვების მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის დაწერილი.',
-      xapology: "ტექსტი: Perseus Digital Library. ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0), ავტომატური, ამ საიტისთვის პარაგრაფების მიხედვით შემოწმებული. ინგლისური თარგმანი: O. J. Todd (1922), Perseus, CC BY-SA. რუსული და ქართული თარგმანები: ექსპერიმენტული, ამ საიტისთვის შესრულებული პირდაპირ ბერძნულიდან; შესაძლებელია შეცდომები. სიტყვების მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის დაწერილი.",
-      symposium: "ტექსტი: Perseus Digital Library. ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0), ვ. გორმანის ხელით მონიშნული ტრიბანკის მიხედვით. ინგლისური თარგმანი: O. J. Todd (1922), Perseus, CC BY-SA. რუსული და ქართული თარგმანები: ექსპერიმენტული, ამ საიტისთვის შესრულებული პირდაპირ ბერძნულიდან; შესაძლებელია შეცდომები. სიტყვების მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის დაწერილი.",
-      oeconomicus: "ტექსტი: Perseus Digital Library. ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0), ავტომატური, ამ საიტისთვის პარაგრაფების მიხედვით შემოწმებული. ინგლისური თარგმანი: E. C. Marchant (1923), Perseus, CC BY-SA. რუსული და ქართული თარგმანები: ექსპერიმენტული, ამ საიტისთვის შესრულებული პირდაპირ ბერძნულიდან; შესაძლებელია შეცდომები. სიტყვების მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის დაწერილი.",
+      cyropaedia: 'ტექსტი: Perseus Digital Library. ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0); I წიგნი — ვანესა ბ. გორმანის ხელით შესრულებული ანალიზის მიხედვით, დანარჩენი ავტომატურია და ხელით არ შემოწმებულა, ამიტომ შესაძლებელია ცალკეული შეცდომები. ინგლისური თარგმანი: Walter Miller (1914), Perseus, CC BY-SA. რუსული თარგმანი: გ. ა. იანჩევეცკი (კიევი, 1878; საზოგადოებრივი საკუთრება), Internet Archive-ის სკანიდან გადაწერილი თანამედროვე ორთოგრაფიით, მთარგმნელის შენიშვნების გარეშე. ქართული თარგმანი: ექსპერიმენტული, ამ საიტისთვის შესრულებული პირდაპირ ბერძნულიდან. სიტყვების მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის დაწერილი.',
+      memorabilia: 'ტექსტი: Perseus Digital Library. ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0), ხელით მონიშნული. რუსული და ქართული თარგმანები: ექსპერიმენტული, ამ საიტისთვის შესრულებული პირდაპირ ბერძნულიდან; შესაძლებელია შეცდომები. სიტყვების მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის დაწერილი.',
+      xapology: "ტექსტი: Perseus Digital Library. ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0), ავტომატური, ამ საიტისთვის პარაგრაფების მიხედვით შემოწმებული. რუსული და ქართული თარგმანები: ექსპერიმენტული, ამ საიტისთვის შესრულებული პირდაპირ ბერძნულიდან; შესაძლებელია შეცდომები. სიტყვების მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის დაწერილი.",
+      symposium: "ტექსტი: Perseus Digital Library. ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0), ვ. გორმანის ხელით მონიშნული ტრიბანკის მიხედვით. რუსული და ქართული თარგმანები: ექსპერიმენტული, ამ საიტისთვის შესრულებული პირდაპირ ბერძნულიდან; შესაძლებელია შეცდომები. სიტყვების მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის დაწერილი.",
+      oeconomicus: "ტექსტი: Perseus Digital Library. ლემები და ანალიზი: კორპუსი GLAUx (A. Keersmaekers, CC BY-SA 4.0), ავტომატური, ამ საიტისთვის პარაგრაფების მიხედვით შემოწმებული. რუსული და ქართული თარგმანები: ექსპერიმენტული, ამ საიტისთვის შესრულებული პირდაპირ ბერძნულიდან; შესაძლებელია შეცდომები. სიტყვების მნიშვნელობები: Greek Study App-ის ლექსიკონი (J. Jansen) და ამ საიტისთვის დაწერილი.",
     },
     foot: 'ღია პროექტი. შესწორებებს სიამოვნებით მივიღებთ GitHub-ზე.',
   },
@@ -258,7 +258,7 @@ function setLang(l) {
   document.documentElement.lang = l;
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   $('tagline').textContent = t().tagline;
-  $('foot').textContent = t().foot;
+  $('foot').innerHTML = `${esc(t().foot)} <a href="#sources">${esc((SRCP[S.lang] || SRCP.en).h)}</a>`;
   hide(); route();
 }
 
@@ -340,7 +340,7 @@ async function reader(id, b, pg) {
         <div class="key" role="group">${TENSES.map(k => `<button class="T${k}" data-t="${k}" aria-pressed="${!!S.on[k]}"><i></i>${esc(t().tense[k])}</button>`).join('')}${D.R ? rlLegend() : ''}<span class="gearw"><button class="gear" id="gear" aria-expanded="false" title="${esc(t().marks)}" aria-label="${esc(t().marks)}">⚙</button><div class="marks" id="marks" hidden><div><span class="fsl">${esc(t().fs)}</span><div class="fsrow"><button id="fsdn" aria-label="${esc(t().fsDn)}" title="${esc(t().fsDn)}"><small>A</small>−</button><span id="fsv">${Math.round(S.fs * 100)}%</span><button id="fsup" aria-label="${esc(t().fsUp)}" title="${esc(t().fsUp)}">A+</button></div></div><div><label for="mptc">${esc(t().ptc)}</label><select id="mptc">${STY.map(k => `<option value="${k}" ${S.ptc === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div><div><label for="minf">${esc(t().inf)}</label><select id="minf">${STY.map(k => `<option value="${k}" ${S.inf === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div><div><label for="mgll">${esc(ux().gll)}</label><select id="mgll">${[['auto', ux().auto], ['en', 'English'], ['ru', 'Русский'], ['ka', 'ქართული']].map(([k, n]) => `<option value="${k}" ${(S.gll || 'auto') === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div><div><label class="dck"><input type="checkbox" id="mcol" ${S.nocol ? '' : 'checked'}> ${esc(ux().col)}</label></div><div class="ornset"><label class="dck"><input type="checkbox" id="morn" ${S.ornOff ? '' : 'checked'}> ${esc(ux().orn)}</label><label class="dck"><input type="checkbox" id="morm" ${S.ornStill ? '' : 'checked'}${S.ornOff ? ' disabled' : ''}> ${esc(ux().ornm)}</label></div></div></span></div>
         <div class="opts">
           <label for="tr" ${x.study ? 'hidden' : ''}>${esc(t().trans)}</label>
-          <select id="tr" ${x.study ? 'hidden' : ''}><option value="none">${esc(t().none)}</option><option value="en" ${hasEn ? '' : 'disabled'}>${esc(x.enLabel ? x.enLabel[S.lang] : t().en)}</option>
+          <select id="tr" ${x.study ? 'hidden' : ''}><option value="none">${esc(t().none)}</option><option value="en" ${hasEn ? '' : 'disabled'}>${esc(!hasEn && !x.study ? t().en_soon : x.enLabel ? x.enLabel[S.lang] : t().en)}</option>
             <option value="ru" ${hasRu ? '' : 'disabled'}>${esc(hasRu ? (x.ruLabel ? x.ruLabel[S.lang] : t().ru) : t().ru_soon)}</option>${hasRu2 ? `<option value="ru2">${esc(x.ru2Label ? x.ru2Label[S.lang] : t().ru)}</option>` : ''}${hasKa ? `<option value="ka">${esc(x.kaLabel ? x.kaLabel[S.lang] : t().ka)}</option>` : ''}</select>
           <button class="btn" id="vb" aria-pressed="${S.vocab}">${esc(t().vocab)}</button>
           <button class="btn" id="sxb" aria-pressed="${!!S.syn}" title="${esc((SXL[S.lang] || SXL.en).tip)}">${esc((SXL[S.lang] || SXL.en).btn)}</button>${D.R ? `<button class="btn" id="rlb" aria-pressed="${!!S.rl}" title="${esc((RLB[S.lang] || RLB.en).tip)}">${esc((RLB[S.lang] || RLB.en).btn)}</button>` : ''}
@@ -1578,6 +1578,7 @@ $('app').addEventListener('click', e => {
 // ---------- routing ----------
 function route() {
   if (location.hash === '#luo') return paradigm();
+  if (location.hash === '#sources') return sources();
   const sx = location.hash.match(/^#syntax(?:\/([a-z_]+))?$/);
   if (sx) return syntax(sx[1] || '');
   const lx = location.hash.match(/^#lexicon(?:\/(.*))?$/);
@@ -1591,6 +1592,32 @@ function route() {
 }
 
 
+
+// ---------- sources and licences (data/sources.json; the links to sources and licences stand on this page only) ----------
+const SRCP = {
+  en: { h: 'Sources and licences', back: '← Library', lic: 'Licence', src: 'Source', ed: 'Edition', ch: 'Changes made here', works: 'Used for', pd: 'public domain',
+    p: ['The programs of this site (js, css, tools) are under the GNU GPL 3.0. That licence covers our own code only.', 'Every text, translation, dictionary and annotation below keeps its own licence. Material under CC BY-SA may be passed on, also as changed here, under the same licence, with the names given below.', 'Neither Perseus nor any other source named here has reviewed or approved this site.'],
+    kind: { greek: 'Greek texts', treebank: 'Word analysis and syntax', translation: 'Translations', dictionary: 'Dictionaries', notes: 'Notes', textbook: 'Study books', font: 'Fonts', software: 'Programs', other: 'Other' } },
+  ru: { h: 'Источники и лицензии', back: '← Библиотека', lic: 'Лицензия', src: 'Источник', ed: 'Издание', ch: 'Что изменено здесь', works: 'Где используется', pd: 'общественное достояние',
+    p: ['Программы сайта (js, css, tools) распространяются под GNU GPL 3.0. Эта лицензия относится только к нашему коду.', 'Каждый текст, перевод, словарь и разбор ниже сохраняет собственную лицензию. Материалы под CC BY-SA, в том числе изменённые здесь, можно распространять под той же лицензией с указанием названных ниже имён.', 'Ни Perseus, ни другие названные здесь источники сайт не проверяли и не одобряли.'],
+    kind: { greek: 'Греческие тексты', treebank: 'Разбор слов и синтаксис', translation: 'Переводы', dictionary: 'Словари', notes: 'Комментарии', textbook: 'Учебные книги', font: 'Шрифты', software: 'Программы', other: 'Прочее' } },
+  ka: { h: 'წყაროები და ლიცენზიები', back: '← ბიბლიოთეკა', lic: 'ლიცენზია', src: 'წყარო', ed: 'გამოცემა', ch: 'რა შეიცვალა აქ', works: 'სად გამოიყენება', pd: 'საზოგადოებრივი საკუთრება',
+    p: ['საიტის პროგრამები (js, css, tools) ვრცელდება GNU GPL 3.0 ლიცენზიით. ეს ლიცენზია მხოლოდ ჩვენს კოდს ეხება.', 'ქვემოთ ჩამოთვლილი ყოველი ტექსტი, თარგმანი, ლექსიკონი და ანალიზი საკუთარ ლიცენზიას ინარჩუნებს. CC BY-SA ლიცენზიის მასალა, მათ შორის აქ შეცვლილი, შეიძლება გავრცელდეს იმავე ლიცენზიით, ქვემოთ დასახელებული სახელების მითითებით.', 'არც Perseus-ს და არც აქ დასახელებულ სხვა წყაროს ეს საიტი არ შეუმოწმებია და არ მოუწონებია.'],
+    kind: { greek: 'ბერძნული ტექსტები', treebank: 'სიტყვების ანალიზი და სინტაქსი', translation: 'თარგმანები', dictionary: 'ლექსიკონები', notes: 'კომენტარები', textbook: 'სასწავლო წიგნები', font: 'შრიფტები', software: 'პროგრამები', other: 'სხვა' } },
+};
+async function sources() {
+  D = null; text = null; bmButton(); const X = SRCP[S.lang] || SRCP.en, L = v => v && typeof v === 'object' ? v[S.lang] || v.en : v || '';
+  document.title = `${X.h} · Anagnosis`; $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
+  let A; try { A = await (await fetch('data/sources.json?v=c1797972333')).json(); } catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
+  if (location.hash !== '#sources') return;
+  const link = (u, x) => /^https:\/\//.test(u || '') ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x)}</a>` : esc(x);
+  const work = w => { const m = w.match(/^([a-z]+)(?:-\d+)?$/), x = m && TEXTS.find(y => y.id === m[1]); return x ? x.title[S.lang] : w; };
+  const row = r => `<article class="srce"><h3>${esc(L(r.title))}</h3>${r.edition ? `<p><b>${esc(X.ed)}:</b> ${esc(L(r.edition))}</p>` : ''}
+    <p><b>${esc(X.src)}:</b> ${(r.sources || []).map(q => link(q.url, L(q.name))).join('; ')}</p>
+    <p><b>${esc(X.lic)}:</b> ${link(r.licence_url, L(r.licence) || X.pd)}</p>${L(r.changes) ? `<p><b>${esc(X.ch)}:</b> ${esc(L(r.changes))}</p>` : ''}${(r.works || []).length ? `<p><b>${esc(X.works)}:</b> ${esc([...new Set(r.works.map(work))].join(', '))}</p>` : ''}</article>`;
+  $('app').innerHTML = `<div class="wrap srcp"><p><a href="#">${esc(X.back)}</a></p><h1>${esc(X.h)}</h1>${X.p.map(p => `<p>${esc(p)}</p>`).join('')}
+    ${Object.keys(X.kind).map(k => { const Z = A.filter(r => r.kind === k); return Z.length ? `<section><h2>${esc(X.kind[k])}</h2>${Z.map(row).join('')}</section>` : ''; }).join('')}</div>`;
+}
 
 // ---------- conjugation of λύω (study material: one page, the layout of the classic paradigm sheet) ----------
 const PART = {
