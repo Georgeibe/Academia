@@ -130,7 +130,7 @@ slices (`cut -f1,5 … | head`), never the whole list into the conversation. Pro
   Sanskrit material, source archives never published whole; attribution kept.
 - Not applicable is decided by the profile in `registry.json`, with its reason. Do not invent it for a single text.
 - A new version of an external source is accepted deliberately (`stages.py pin SOURCE [WORK]`); the stages that used
-  the old one go stale. Do not edit `sources.json`, the journal, receipts or item lists by hand.
+  the old one go stale. A version is the hash of the whole content (`versions` in `sources.json`; `stages.py rehash` reads it again). Do not edit `sources.json`, the journal, receipts or item lists by hand.
 
 ## Three guards for every new dialogue
 

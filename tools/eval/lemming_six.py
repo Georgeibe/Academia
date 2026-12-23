@@ -1,7 +1,8 @@
 """Lemming/Morpheus comparison of every word card of the six newer Plato dialogues (Laches, Charmides, Ion, Protagoras,
 Meno, Gorgias), Dec 2026: every site token (also those GLAUx alignment misses: g_lem/g_tag empty, no_glaux=1) is checked
 independently against Lemming and Morpheus. Candidates are looked up once per form (cache: $LEMCACHE, default
-/tmp/ev/lemming_six_cache.json) and written out in full (no truncation). The strict comparison (part of speech, degree,
+/tmp/ev/lemming_six_cache.json; several processes may write it; it carries the versions of Morpheus and Lemming it was made with, and one
+made with others, or spoiled, is put aside and looked up again) and written out in full (no truncation). The strict comparison (part of speech, degree,
 every feature, explicit lemma conventions) is in lemming_six_flag.py.
 Based on: Pilot comparison (Dec 2026) of the site's word cards with other analysers on 1000 Plato/Xenophon tokens.
 Sources per token: Academia (data/<text>.json, current card) · GLAUx (original lemma/postag, and whether the sentence is
@@ -10,10 +11,11 @@ form, no context) · Lemming database (table `blt` of lemmatizer.sqlite: all lem
 NOT the Lemming program, which could not be run here).
 usage: pilot.py OUT.tsv   (needs /tmp/gt/glaux/xml, MORPHEUS=/home/claude/morpheus, LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite)
 Writes one row per token with normalised features and agreement flags; tools/eval/README.md explains the columns."""
-import sys, os, re, json, random, sqlite3, subprocess, collections, unicodedata as U
+import sys, os, re, json, random, sqlite3, subprocess, collections, time, urllib.parse, unicodedata as U
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-GX = '/tmp/gt/glaux/xml/'
+import safe_store as store
+GX = os.path.join(os.environ.get('ANAGNOSIS_GLAUX_DIR') or '/tmp/gt/glaux/xml', '')
 MORPH = os.environ.get('MORPHEUS', '/home/claude/morpheus')
 LEMDB = os.environ.get('LEMDB', '/tmp/ev/lemdb/lemmatizer.sqlite')
 OUT = sys.argv[1]
@@ -129,18 +131,33 @@ MARK = {'̓': ')', '̔': '(', '́': '/', '̀': '/', '͂': '=', 'ͅ': '|', '̈': 
 UNB = {v: k for k, v in BETA.items() if k != 'ς'}
 def beta(w): return ''.join(BETA.get(c, MARK.get(c, '')) for c in U.normalize('NFD', w.lower())) + ("'" if w.endswith(('’', '᾽', 'ʼ')) else '')
 CACHE = os.environ.get('LEMCACHE', '/tmp/ev/lemming_six_cache.json')
-cache = json.load(open(CACHE, encoding='utf8')) if os.path.exists(CACHE) else {}
+VERSION = {'morpheus': store.content([[x, os.path.join(MORPH, x)] for x in ('bin/cruncher', 'stemlib')]), 'lemming_db': store.content(LEMDB)}      # kept under the key '' (no form is empty)
+def read_cache():
+    """(entries, why the file cannot be used)"""
+    if not os.path.exists(CACHE): return {}, ''
+    try: C = json.load(open(CACHE, encoding='utf8'))
+    except ValueError as e: return {}, f'not readable ({e})'
+    if not isinstance(C, dict) or not all(isinstance(v, dict) and all(isinstance(v.get(k), list) and all(len(x) == 2 for x in v[k]) for k in 'ml') for f, v in C.items() if f): return {}, 'not of the form of this cache'
+    if C.get('') != VERSION: return {}, 'made with another version of Morpheus or Lemming, or before the versions were kept'
+    return C, ''
+cache, spoiled = read_cache()
+if spoiled:
+    with store.lock(CACHE, beside=True):
+        cache, spoiled = read_cache()                # another process may have put it right meanwhile
+        if spoiled: aside = f'{CACHE}.aside-{time.time_ns()}'; os.replace(CACHE, aside); print(f'the cache is not used, its forms are looked up again: {spoiled}; kept as {aside}')
 forms = sorted({r['form'] for r in samp} - set(cache))
 MA = collections.defaultdict(list)
 if forms:
-    out = subprocess.run([os.path.join(MORPH, 'bin/cruncher'), '-d'], input='\n'.join(beta(f) for f in forms) + '\n', capture_output=True, text=True,
-                         env={**os.environ, 'MORPHLIB': os.path.join(MORPH, 'stemlib')}).stdout
+    run = subprocess.run([os.path.join(MORPH, 'bin/cruncher'), '-d'], input='\n'.join(beta(f) for f in forms) + '\n', capture_output=True, text=True,
+                         env={**os.environ, 'MORPHLIB': os.path.join(MORPH, 'stemlib')}); out = run.stdout
+    seen = {l[5:].strip() for l in out.split('\n') if l.startswith(':raw ')} | {l.strip() for l in run.stderr.split('\n')}; lost = [f for f in forms if beta(f) and beta(f) not in seen]      # an unknown word stands in stderr
+    if run.returncode or lost: sys.exit(f'Morpheus broke off (exit code {run.returncode}): no answer about {len(lost)} forms ({", ".join(lost[:5])}); nothing was put into the cache')
     cur = lem = None
     for ln in out.split('\n'):
         if ln.startswith(':raw '): cur = ln[5:].strip(); continue
         if ln.startswith(':lem '): lem = ''.join(UNB.get(c, '') for c in re.sub(r'\d', '', ln[5:].strip().split(',')[0].lower())); continue
         if ln.startswith(':end ') and cur: MA[cur].append((lem, re.sub(r'\s+', ' ', ln[5:]).strip()))
-db = sqlite3.connect(LEMDB)
+db = sqlite3.connect(f'file:{urllib.parse.quote(LEMDB)}?mode=ro', uri=True)
 def acute(f): return nfc(U.normalize('NFD', f).replace('\u0300', '\u0301'))
 def lemming(f):
     f = acute(f)
@@ -151,7 +168,8 @@ def lemming(f):
         r = db.execute('select lemma,pos from common_parses where form=?', (nfc(f),)).fetchall()
     return r
 for f in forms: cache[f] = {'m': sorted(set(map(tuple, MA.get(beta(f), [])))), 'l': sorted(set(map(tuple, lemming(f))))}
-if forms: json.dump(cache, open(CACHE, 'w', encoding='utf8'), ensure_ascii=False)
+if forms:
+    with store.lock(CACHE, beside=True): store.put(CACHE, json.dumps({**read_cache()[0], **{f: cache[f] for f in forms}, '': VERSION}, ensure_ascii=False))      # what others added meanwhile stays
 print('forms looked up now', len(forms), 'from cache', len({r['form'] for r in samp}) - len(forms))
 
 cols = ['set', 'text', 'i', 'sec', 'form', 'a_lem', 'a_parse', 'g_lem', 'g_tag', 'manual', 'no_glaux', 'morpheus', 'lemming',

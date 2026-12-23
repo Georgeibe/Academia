@@ -42,7 +42,7 @@ def take(d, text, rid='r1', role='first', *opt):
 def states():
     r = run('coverage', 'demo', '--list'); m = {l.split('\t')[1]: l.split('\t')[2] for l in r.stdout.split('\n') if l.startswith('demo\t')}; return [m.get(f'1.{i}', 'confirmed') for i in (1, 2, 3)]
 def L(*x): return '\t'.join(x)
-for f in ('stages.py', 'table_check.py'): put('tools/' + f, open(os.path.join(HERE, f), encoding='utf8').read())
+for f in ('stages.py', 'safe_store.py', 'table_check.py'): put('tools/' + f, open(os.path.join(HERE, f), encoding='utf8').read())
 put('tools/card_read.py', open(TOOL, encoding='utf8').read()); put('tools/stages/works.tsv', 'demo|plato|managed|\n'); put('js/app.js', open(os.path.join(HERE, '..', 'js', 'app.js'), encoding='utf8').read())
 for f in ('nouns', 'adjs', 'prons', 'gov'): put(f'data/{f}.json', {})
 put('data/verbs/a.json', {}); put('tools/stages/registry.json', '{}')

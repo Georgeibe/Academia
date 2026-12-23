@@ -19,11 +19,17 @@ No source, no program, no report = BLOCKED. Zero differences count only after a 
   stages.py record WORK STAGE [--type ai|human]
   stages.py token WORK STAGE              the code a person puts into his own line of tools/stages/human_signoff.tsv
   stages.py pin SOURCE [WORK]             accept the present version of an external source (stales the stages that used the old one)
+  stages.py rehash [--migrate]            read the large sources again byte by byte and compare them with what is recorded for the pinned versions
+                                          (every publication); --migrate records the full hash of a pin made with the old, partial one
   stages.py na WORK STAGE --reason …      only where the profile allows it
-  stages.py gate                          exit 1 if anything blocks publication (called by tools/publish.sh)
+  stages.py gate [--checks REPORT [--commit SHA] [--allow-not-run]]   exit 1 if anything blocks publication (called by tools/publish.sh).
+                                          REPORT is what tools/check.sh wrote: every required test ran and passed on this very state of the
+                                          files. Without it the gate says that the tests are not proved. --allow-not-run: GitHub, no sources
+  stages.py state                         the state of all files (git tree) check.sh and the gate compare
 Reports of the programs stay outside the repository ($ANAGNOSIS_OUT, default /tmp/anagnosis_stages): they may quote
 sources that must not be published; the repository keeps ids, our own readings and hashes."""
-import argparse, datetime, fnmatch, glob, hashlib, inspect, json, os, re, subprocess, sys, unicodedata
+import argparse, ast, datetime, fnmatch, glob, hashlib, inspect, json, os, re, subprocess, sys, tempfile, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import safe_store as store
 
 ROOT = os.environ.get('ANAGNOSIS_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SD = os.path.join(ROOT, 'tools', 'stages'); OUT = os.environ.get('ANAGNOSIS_OUT', '/tmp/anagnosis_stages')
@@ -31,12 +37,9 @@ COMPS = ('greek', 'sections', 'tr', 'cards', 'lemmas', 'prov', 'syntax', 'roles'
 h = lambda s: hashlib.sha256(s.encode('utf8') if isinstance(s, str) else s).hexdigest()[:12]
 jh = lambda o: h(json.dumps(o, ensure_ascii=False, sort_keys=True))
 def fsha(p):
+    """hash of the whole content; a large file or a folder through the memory of safe_store.py"""
     if not os.path.exists(p): return None
-    if os.path.isdir(p): return h('\n'.join(f'{f}:{os.path.getsize(os.path.join(p, f))}' for f in sorted(os.listdir(p))))
-    n = os.path.getsize(p)
-    if n < 200 << 20: return h(open(p, 'rb').read())
-    with open(p, 'rb') as f:                                   # very large file (a database): size + both ends
-        a = f.read(1 << 20); f.seek(n - (1 << 20)); return h(str(n).encode() + a + f.read())
+    return store.content(p)[:12] if os.path.isdir(p) or os.path.getsize(p) >= store.BIG else h(open(p, 'rb').read())
 def rows(p, sep='|'):
     if not os.path.exists(p): return []
     return [l.rstrip('\n').split(sep) for l in open(p, encoding='utf8') if l.strip() and not l.startswith('#')]
@@ -53,8 +56,10 @@ def jpath(work): return os.path.join(SD, 'journal', work + '.json')
 def journal(work): return json.load(open(jpath(work), encoding='utf8')) if os.path.exists(jpath(work)) else {'work': work, 'stages': {}}
 GOOD = ('PASS', 'PARTIAL')          # PARTIAL = proved except the reading for the sense, in a work that was on the site before that rule; it is never shown or counted as PASS
 def save(work, j):
-    os.makedirs(os.path.dirname(jpath(work)), exist_ok=True)
-    open(jpath(work), 'w', encoding='utf8').write(json.dumps(j, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
+    store.put(jpath(work), json.dumps(j, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
+def enter(work, sid, e):
+    """one stage into the journal as it is now: another process may have entered another stage meanwhile"""
+    with store.lock(jpath(work)): j = journal(work); j['stages'][sid] = e; save(work, j)
 def evp(work, stage, kind): return os.path.join(SD, 'evidence', work, f'{stage}.{kind}' + ('' if '.' in kind else '.tsv'))
 def git(*a): return subprocess.run(['git', '-C', ROOT, *a], capture_output=True, text=True)
 def head(): return git('rev-parse', '--short', 'HEAD').stdout.strip() or None
@@ -263,20 +268,31 @@ def src_path(name, work):
         return t if s_.get('files', {}).get(work) and all(os.path.exists(os.path.join(t, x + s_['suffix'])) for x in s_['files'][work].split('+')) else None
     p = os.path.join(t, s_['probe']) if s_.get('probe') else t
     return t if os.path.exists(p) else None
-def src_sha(name, work):
+def src_parts(name, p):
+    """what of a source has to be hashed in full, through the memory: a large file, a folder, or the parts named under "content"; None = a small file"""
+    s_ = sources().get(name, {}); q = os.path.join(p, s_['probe']) if s_.get('probe') else p
+    return [[x, os.path.join(p, x)] for x in s_['content']] if s_.get('content') else q if os.path.isdir(q) or os.path.getsize(q) >= store.BIG else None
+def src_sha(name, work, fresh=False):
     p = src_path(name, work); s_ = sources().get(name, {})
     if not p: return None
     if name == 'glaux_dir' and glaux_of(work): return fsha(os.path.join(p, glaux_of(work)[0] + '.xml'))    # the one file this text is read from
     if s_.get('suffix'): return h('+'.join(fsha(os.path.join(p, x + s_['suffix'])) for x in s_['files'][work].split('+')))
-    return fsha(os.path.join(p, s_['probe']) if s_.get('probe') else p)
+    q = src_parts(name, p)
+    if not q: return fsha(os.path.join(p, s_['probe']) if s_.get('probe') else p)
+    full = store.content(q, fresh)          # a version pinned by the old partial hash keeps that name as long as the whole content is the one recorded for it
+    return full and next((i for i, v in s_.get('versions', {}).items() if v['full'] == full), full[:12])
 def pin_of(name, work):
     """the version (hash) checks of this text are made with: its own, its work's (anabasis for anabasis-3), or the common one"""
     p = sources().get(name, {}).get('pin', {}); return p.get(work) or p.get(re.sub(r'-\d+$', '', work)) or p.get('*')
 def set_pin(name, work, sha):
     # per_work: a program built from source or a database (Morpheus, Lemming). That another build gives the same reports on some works
     # proves nothing for other words, so a build is accepted for the works it is run on, and the records of the others stay with theirs.
-    S = sources(); S[name].setdefault('pin', {})['*' if not (S[name].get('per_work') and work != '*') and '{f}' not in S[name].get('path', '') and name != 'glaux_dir' and not S[name].get('suffix') else work] = sha
-    open(os.path.join(SD, 'sources.json'), 'w', encoding='utf8').write(json.dumps(S, ensure_ascii=False, indent=1) + '\n')
+    p = src_path(name, work); q = p and src_parts(name, p); full = q and store.content(q)
+    with store.lock(os.path.join(SD, 'sources.json')):
+        S = sources(); S[name].setdefault('pin', {})['*' if not (S[name].get('per_work') and work != '*') and '{f}' not in S[name].get('path', '') and name != 'glaux_dir' and not S[name].get('suffix') else work] = sha
+        if full and sha not in S[name].get('versions', {}): S[name].setdefault('versions', {})[sha] = {'full': full, 'date': datetime.date.today().isoformat(), 'how': 'whole content read when it was pinned'}
+        save_sources(S)
+def save_sources(S): store.put(os.path.join(SD, 'sources.json'), json.dumps(S, ensure_ascii=False, indent=1) + '\n')
 
 # ---------- producers: the programs whose reports are the item lists ----------
 # A producer runs once per data file of the work (a work in several books = several runs). X = the file being checked:
@@ -392,6 +408,33 @@ def algo(st):
             if p.get(k): a[f'stages.py:{p[k]}'] = h(inspect.getsource(tab[p[k]]))
     for b in st.get('builtin', []): a[f'stages.py:{b}'] = h(inspect.getsource(BUILTIN[b]))
     a['stage definition'] = jh({k: v for k, v in st.items() if k not in ('title', 'ref')}); return a
+_IMP = {}
+def imported(prog):
+    """the program and every module of tools/ it imports, directly or not"""
+    if prog not in _IMP:
+        seen, todo = set(), [prog]
+        while todo:
+            r = todo.pop(); p = os.path.join(ROOT, r)
+            if r in seen or not os.path.isfile(p): continue
+            seen.add(r)
+            try: T_ = ast.parse(open(p, encoding='utf8').read())
+            except SyntaxError: continue
+            names = {a.name.split('.')[0] for n in ast.walk(T_) if isinstance(n, ast.Import) for a in n.names} | {n.module.split('.')[0] for n in ast.walk(T_) if isinstance(n, ast.ImportFrom) and n.module}
+            todo += [f'{d}/{x}.py' for x in names for d in {os.path.dirname(r), 'tools', 'tools/eval', 'tools/verbs'}]
+        _IMP[prog] = sorted(seen)
+    return _IMP[prog]
+def imports(st, progs=None):
+    """hashes of the modules the programs of a stage import and that algo() does not name: another version of them is another check. stages.py is left out: what of it decides is hashed function by function"""
+    progs = progs or [p['program'] for p in st.get('producers', []) if p.get('program')] + [x for c in st.get('commands', []) for x in c.split() if x.endswith('.py')]; named = set() if st is None else set(st.get('tools', [])) | {p.get('program') for p in st.get('producers', [])}
+    return {m: fsha(os.path.join(ROOT, m)) for p in progs for m in imported(p) if m not in named and m != 'tools/stages.py'}
+_SAME = {}
+def imports_changed(rec, commit, now):
+    """modules that are not the ones of the recorded run. A record made before they were kept (Dec 23, 2026) names its commit: the history tells"""
+    if rec is not None: return sorted(k for k in set(now) | set(rec) if now.get(k) != rec.get(k))
+    def same(f):
+        if (commit, f) not in _SAME: _SAME[commit, f] = not git('diff', '--quiet', commit or 'none', '--', f).returncode
+        return _SAME[commit, f]
+    return sorted(f for f in now if not same(f))
 def rules(st, work):
     """the lines of the stage's rule files that belong to this text (a fix in another text does not touch this one)"""
     out = {}
@@ -401,6 +444,7 @@ def rules(st, work):
     return out
 def stale_tools(e, st, work):
     now = algo(st); ch = [k for k in set(now) | set(e.get('algo', {})) if now.get(k) != e.get('algo', {}).get(k)]
+    ch = ch or imports_changed(e.get('imports'), e.get('commit'), imports(st))
     if ch: return 'the check itself changed since it was run: ' + ', '.join(sorted(ch))
     rn = rules(st, work); ch = [k for k in rn if rn[k] != e.get('rules', {}).get(k)]
     if ch: return "this text's lines in the rule files changed: " + ', '.join(ch)
@@ -412,6 +456,10 @@ def stale_tools(e, st, work):
 
 # ---------- evaluation of a reviewed stage, from the evidence only ----------
 def read_items(work, sid): return [dict(zip(('id', 'key', 'fp', 'source', 'what'), r + [''] * 5)) for r in rows(evp(work, sid, 'items'), '\t')]
+def what_sha(i):
+    """what the program reported about an item, without what may move by itself (number of the word and leaves of the scans, a note that it was corrected); the reason of a chg: item is in its id"""
+    return h('' if i['source'] == 'change' else re.sub(r' · word \d+.*$', '', i['what'].replace('no longer reported after the correction: ', '')))
+DEC_HEAD = '#id\tverdict\treference (FILE:KEY)\tnote\tfp of the passage when decided\twhat the program reported then (hash)\n'
 def ref_ok(ref):
     f, _, key = ref.partition(':'); p = os.path.join(ROOT, f.strip()); key = key.strip()
     return bool(key) and os.path.isfile(p) and os.path.realpath(p).startswith(os.path.realpath(ROOT)) and any(l.replace('\t', ' ').startswith(key.replace('\t', ' ')) for l in open(p, encoding='utf8'))
@@ -450,7 +498,7 @@ def evaluate(work, sid, st, fp=None, legacy=False, strict=False):
     for r in rows(evp(work, sid, 'decisions'), '\t'):
         r += [''] * (5 - len(r)); i = byid.get(r[0])
         if not i: continue                                          # decision about an item that no longer exists: ignored
-        if r[4] != i['fp']: old += 1; continue                      # made for an earlier state of the passage: does not count
+        if r[4] != i['fp'] or (len(r) > 5 and r[5] and r[5] != what_sha(i)): old += 1; continue        # made for an earlier state of the passage, or about another report of the program: does not count
         if r[0] in dec: bad.append(f'{r[0]}: more than one decision' + ('' if dec[r[0]] == r[1] else f' ({dec[r[0]]} and {r[1]})')); continue
         if r[1] not in ('fixed', 'accepted', 'unresolved'): bad.append(f'{r[0]}: verdict {r[1]!r}'); continue
         if r[1] == 'fixed' and not ref_ok(r[2]): bad.append(f'{r[0]}: "fixed" needs FILE:KEY naming an existing line of a file in the repository, got {r[2]!r}')
@@ -470,7 +518,7 @@ def evaluate(work, sid, st, fp=None, legacy=False, strict=False):
     if any(norun.values()): res['not_run'] = [n for n in names if any(n in v for v in norun.values())]
     if bad or pre: res.update(status='FAIL', why='; '.join((bad + pre)[:6]) + (f' … ({len(bad + pre)} in all)' if len(bad + pre) > 6 else ''))
     elif res.get('not_run'): res.update(status='IN_PROGRESS', why=f'not run yet for {", ".join(res["not_run"])}; of the rest {len(todo)} of {len(items)} items not decided' + (f'; next: {", ".join(todo[:3])}' if todo else ''))
-    elif todo: res.update(status='IN_PROGRESS', why=f'{len(todo)} of {len(items)} items not decided' + (f' ({old} earlier decisions no longer apply: the passage changed)' if old else '') + f'; next: {", ".join(todo[:3])}')
+    elif todo: res.update(status='IN_PROGRESS', why=f'{len(todo)} of {len(items)} items not decided' + (f' ({old} earlier decisions no longer apply: the passage or the report of the program changed)' if old else '') + f'; next: {", ".join(todo[:3])}')
     elif c['unresolved']: res.update(status='FAIL', why=f'{c["unresolved"]} unresolved')
     else:
         res['status'] = 'PASS'; owed = sense_debt(work) if 'tr_read' in st.get('builtin', []) else ''        # in both modes: reviewing the changes of a published text is no reading of the rest
@@ -509,7 +557,7 @@ def verify(work, sid, reg, j, fp=None, legacy=False):
     return ('PARTIAL', r['why']) if st['kind'] == 'reviewed' and r['status'] == 'PARTIAL' else ('PASS', '')
 def stamp(work, st, extra):
     fp = fingerprints(work)
-    return dict(extra, date=datetime.date.today().isoformat(), commit=head(), data={os.path.basename(f): fsha(f) for f in data_files(work)}, algo=algo(st), rules=rules(st, work), snapshot={c: fp[c] for c in st['depends']})
+    return dict(extra, date=datetime.date.today().isoformat(), commit=head(), data={os.path.basename(f): fsha(f) for f in data_files(work)}, algo=algo(st), imports=imports(st), rules=rules(st, work), snapshot={c: fp[c] for c in st['depends']})
 
 # ---------- commands ----------
 def cmd_status(a):
@@ -545,9 +593,13 @@ def corpus_state():
             q = os.path.join(d, f)
             if f == '.git' or not os.path.isfile(q): continue
             L.append((os.path.relpath(q, ROOT), fsha(q)))
-            if f.endswith('.py'): outside |= set(re.findall(r"""['"](/tmp/[^'"{}*\n]+)['"]""", open(q, encoding='utf8', errors='replace').read()))
-    L += [(q, (lambda s: [s.st_size, s.st_mtime_ns])(os.stat(q)) if os.path.isfile(q) else os.path.isdir(q)) for q in outside]
-    return jh([sorted(L, key=lambda x: x[0]), sys.version, sorted((k, v) for k, v in os.environ.items() if k.startswith(('ANAGNOSIS', 'MTP')))])
+            if f.endswith('.py'): outside |= set(re.findall(r"""['"](/(?:tmp|home|mnt)/[^'"{}*\n]+)['"]""", open(q, encoding='utf8', errors='replace').read()))
+    def out_(q):          # outside: a small file by its content; a large one, and every file in a folder, by size, dates (ctime cannot be set back) and inode
+        if os.path.isfile(q): return h(open(q, 'rb').read()) if os.path.getsize(q) < 20 << 20 else store.stat_key(q)
+        return os.path.isdir(q) and jh(sorted([os.path.join(d, f), store.stat_key(os.path.join(d, f))] for d, dirs, files in os.walk(q) if not own(d, dirs) for f in files if os.path.isfile(os.path.join(d, f))))
+    def own(d, dirs): r = os.path.realpath(d); dirs[:] = [x for x in dirs if x != '.git']; return (r + '/').startswith((os.path.realpath(OUT) + '/', os.path.realpath(ROOT) + '/'))
+    L += [(q, out_(q)) for q in outside]
+    return jh([sorted(L, key=lambda x: x[0]), sys.version, sorted((k, v) for k, v in os.environ.items() if k.startswith(('ANAGNOSIS', 'MTP', 'LEM', 'MORPH')) and k != 'ANAGNOSIS_CHECK_REPORT')])
 def whole_corpus(c):
     """a command that tests all texts at once gives the same answer for each work as long as no file changes: it runs once and its passed run is shown to the other works. A failed or incomplete run is never remembered"""
     prog = next((x for x in c.split() if x.endswith('.py')), ''); src = open(os.path.join(ROOT, prog), encoding='utf8').read() if prog and os.path.isfile(os.path.join(ROOT, prog)) else 'evidence'
@@ -566,8 +618,8 @@ def cmd_run(a):
         code, text, when = whole_corpus(c.replace('{work}', a.work) if '{work}' in c else c)
         out.append(f'== {c}: exit {code}{when}'); out += [l for l in text.split('\n') if l.startswith('SKIP')]; out.append(text[-3000:]); ok &= code == 0; exits[c] = code; checked[c] = 'whole corpus'
     lp = os.path.join(SD, 'evidence', a.work, a.stage + '.log'); os.makedirs(os.path.dirname(lp), exist_ok=True); open(lp, 'w', encoding='utf8').write('\n'.join(out) + '\n')
-    j = journal(a.work); j['stages'][a.stage] = stamp(a.work, st, {'status': 'PASS' if ok else 'FAIL', 'type': 'auto', 'log_sha': fsha(lp), 'evidence': os.path.relpath(lp, ROOT), 'exits': exits, 'checked': checked,
-        'why': '' if ok else '; '.join(l for l in out if not l.startswith('=='))[:300]}); save(a.work, j)
+    enter(a.work, a.stage, stamp(a.work, st, {'status': 'PASS' if ok else 'FAIL', 'type': 'auto', 'log_sha': fsha(lp), 'evidence': os.path.relpath(lp, ROOT), 'exits': exits, 'checked': checked,
+        'why': '' if ok else '; '.join(l for l in out if not l.startswith('=='))[:300]}))
     print(f'{a.work} {a.stage}: {"PASS" if ok else "FAIL"}' + ('' if ok else '\n' + '\n'.join(out[:15]))); return 0 if ok else 1
 def changed_keys(base, fp, comps):
     """item keys of everything that differs between two fingerprints"""
@@ -600,6 +652,7 @@ def reusable(p, X, work, sid, st, reg, multi):
     rc = json.load(open(rp, encoding='utf8')); old = next((q for q in rc.get('producers', []) if q['name'] == p['name']), None)
     if rc.get('blocked') or not old or X.name not in old.get('reports', {}) or rc.get('items_sha') != fsha(evp(work, sid, 'items')): return None
     e = journal(work)['stages'].get(sid, {}); part = old.get('parts', {}).get(X.name); key = run_key(p, X.name, work, reg)
+    if imports_changed(old.get('imports'), rc.get('commit'), imports(None, [p['program']])): return None
     if part:
         if not key or part['key'] != key or part['exit'] or part['checked'] != part['expected']: return None
         rep = old['reports'][X.name]; run = os.path.join(OUT, h(ROOT), work, sid, 'RUN.json'); log = os.path.join(X.out, p['name'] + '.log')
@@ -629,7 +682,7 @@ def cmd_exec(a):
     for p in st['producers']:
         if p.get('program') and not os.path.exists(os.path.join(ROOT, p['program'])): return block(f'program {p["program"]} is missing')
         agg = {'name': p['name'], 'program': p.get('program', 'tools/stages.py:' + p.get('builtin', '')), 'program_sha': fsha(os.path.join(ROOT, p['program'])) if p.get('program') else h(inspect.getsource(PRODUCERS[p['builtin']])),
-               'cmd': [], 'sources': {}, 'exit': 0, 'reports': {}, 'checked': 0, 'expected': 0, 'found': 0, 'error': '', 'run_id': run_id, 'parts': {}}
+               'cmd': [], 'sources': {}, 'exit': 0, 'reports': {}, 'checked': 0, 'expected': 0, 'found': 0, 'error': '', 'run_id': run_id, 'parts': {}, **({'imports': imports(None, [p['program']])} if p.get('program') else {})}
         for pre, name, d in P:
             X = Part(pre, name, d, os.path.join(out, name)); os.makedirs(X.out, exist_ok=True); src = {}
             old = reusable(p, X, a.work, a.stage, st, reg, len(P) > 1) if p.get('program') and not a.fresh else None
@@ -662,6 +715,8 @@ def cmd_exec(a):
                     it, n, exp = PARSERS[p['parser']](X, log) if code == 0 else ([], 0, None)
             except Exception as ex: it, n, exp, code, log = [], 0, None, 99, f'{type(ex).__name__}: {ex}'
             if code == 0 and not os.path.exists(rep): code, log = 98, f'the program wrote no report ({rep})'
+            moved = [sn for sn in src if src_sha(sn, name) != agg['sources'][f'{sn}:{name}' if len(P) > 1 else sn]['sha']]
+            if code == 0 and moved: code, log = 97, f'source {", ".join(moved)} changed while the program ran'
             if code == 0:                                       # a version is pinned by a run that worked, never by one that failed
                 for sn in src:
                     if not pin_of(sn, name): set_pin(sn, name, src_sha(sn, name))
@@ -678,25 +733,41 @@ def cmd_exec(a):
         if base is None: return block('no baseline: the text was not in the repository at the cutoff commit')
         ck = changed_keys(base, fp, st['depends']); keep = {d_[0] for d_ in rows(evp(a.work, a.stage, 'decisions'), '\t')}
         new = [i for i in items if i[1] in ck or (i[1] == 'text' and ck)]                                    # what the programs report in the changed passages
-        old = [(i['id'], i['key'], i['fp'], i['source'], i['what']) for i in read_items(a.work, a.stage) if i['id'] in keep and (i['id'].startswith('chg:') or i['id'] in {x[0] for x in items})]   # earlier, decided changes stay on record
+        nid = {i[0] for i in new}; old = [(i['id'], i['key'], i['fp'], i['source'], i['what']) for i in read_items(a.work, a.stage) if i['id'] in keep - nid and (i['id'].startswith('chg:') or i['id'] in {x[0] for x in items})]   # earlier, decided changes stay on record
         items = old + new + [(f'chg:{c}:{k.split(":", 1)[-1]}:{nh}', k, item_fp(fp, st, k), 'change', f'{c} changed since {since}') for k, v in ck.items() for c, nh in v]
     else:      # a difference that was corrected is no longer reported: it stays on record as fixed, so that found = fixed + accepted + unresolved holds over the whole life of the stage
         got = {i[0] for i in items}; was = {i['id']: i for i in read_items(a.work, a.stage)}
         for r in rows(evp(a.work, a.stage, 'decisions'), '\t'):
             if len(r) >= 5 and r[1] == 'fixed' and r[0] not in got and r[0] in was and ref_ok(r[2]):
                 items.append((r[0], was[r[0]]['key'], r[4], 'fixed earlier', 'no longer reported after the correction: ' + was[r[0]]['what'].replace('no longer reported after the correction: ', ''))); got.add(r[0])
-    seen = set(); items = [i for i in items if not (i[0] in seen or seen.add(i[0]))]
-    open(evp(a.work, a.stage, 'items'), 'w', encoding='utf8').write('#id\tkey\tfp\tsource\twhat\n' + ''.join('\t'.join(map(str, i)) + '\n' for i in items))
-    json.dump({'mode': mode, 'run_id': run_id, 'date': datetime.date.today().isoformat(), 'commit': head(), 'producers': prods, 'items_sha': fsha(evp(a.work, a.stage, 'items')), 'data': {os.path.basename(f): fsha(f) for f in data_files(a.work)},
-               'snapshot': {c: fp[c] for c in st['depends']}}, open(rp, 'w', encoding='utf8'), ensure_ascii=False, indent=1, sort_keys=True)
+    seen = {}; out_ = []
+    for i in items:      # the same line twice is one item; two different findings under one id are two, and the second needs a decision of its own
+        x, n_, sig = i[0], 1, (i[1], str(i[4]))
+        while x in seen and seen[x] != sig: n_ += 1; x = f'{i[0]}~~{n_}'
+        if x not in seen: seen[x] = sig; out_.append((x, *i[1:]))
+    items = out_; bind(a.work, a.stage)
+    store.put(evp(a.work, a.stage, 'items'), '#id\tkey\tfp\tsource\twhat\n' + ''.join('\t'.join(map(str, i)) + '\n' for i in items))
+    store.put(rp, json.dumps({'mode': mode, 'run_id': run_id, 'date': datetime.date.today().isoformat(), 'commit': head(), 'producers': prods, 'items_sha': fsha(evp(a.work, a.stage, 'items')), 'data': {os.path.basename(f): fsha(f) for f in data_files(a.work)},
+               'snapshot': {c: fp[c] for c in st['depends']}}, ensure_ascii=False, indent=1, sort_keys=True))
     r = evaluate(a.work, a.stage, st, fp, wk['state'] == 'legacy', strict=True)
     print(f'{a.work} {a.stage} [{mode}]: ' + '; '.join(f'{p["name"]} exit {p["exit"]}, checked {p["checked"]}/{p["expected"]}, found {p["found"]}' + (f' ({r_} of {len(p["reports"])} taken over from an earlier run)' if (r_ := sum('reused' in x for x in p['parts'].values())) else '') for p in prods) + f' → {len(items)} items → {r["status"]}' + (f' — {r["why"]}' if r.get('why') else ''))
     return 0 if r['status'] in (*GOOD, 'IN_PROGRESS') else 1
+def bind(work, sid):
+    """decisions written before Dec 23, 2026 do not say what the program had reported. Before a new item list replaces the one they were made for, that is added"""
+    rp = evp(work, sid, 'receipt.json'); dp = evp(work, sid, 'decisions')
+    if not os.path.exists(rp) or json.load(open(rp, encoding='utf8')).get('items_sha') != fsha(evp(work, sid, 'items')): return
+    by = {i['id']: i for i in read_items(work, sid)}
+    with store.lock(dp):
+        cur = rows(dp, '\t'); new = [r + [what_sha(by[r[0]])] if len(r) == 5 and r[0] in by and by[r[0]]['fp'] == r[4] else r for r in cur]
+        if new != cur: store.put(dp, DEC_HEAD + ''.join('\t'.join(r) + '\n' for r in new))
 def cmd_decide(a):
-    items = read_items(a.work, a.stage); dp = evp(a.work, a.stage, 'decisions'); cur = rows(dp, '\t')
+    with store.lock(evp(a.work, a.stage, 'decisions')): return decide(a)          # two agents may decide items of one stage at the same time
+def decide(a):
+    items = read_items(a.work, a.stage); dp = evp(a.work, a.stage, 'decisions'); cur = rows(dp, '\t'); a.note, a.ref = (re.sub(r'\s*[\t\r\n]\s*', ' ', x) for x in (a.note, a.ref))
+    holds = lambda r, i: len(r) >= 5 and r[4] == i['fp'] and (len(r) == 5 or not r[5] or r[5] == what_sha(i))
     if getattr(a, 'file', None):          # many decisions, each with its own reason: ID, verdict, reference, note per line; all or nothing, same rules as one by one
         by = {i['id']: i for i in items}; new = [r + [''] * (4 - len(r)) for r in rows(a.file, '\t')]; err = []
-        valid = {r[0] for r in cur if len(r) >= 5 and r[0] in by and by[r[0]]['fp'] == r[4]}; seen = set()
+        valid = {r[0] for r in cur if r[0] in by and holds(r, by[r[0]])}; seen = set()
         for i, v, ref, note in (r[:4] for r in new):
             if i not in by: err.append(f'no such item {i}')
             elif i in seen: err.append(f'twice in the file: {i}')
@@ -706,19 +777,19 @@ def cmd_decide(a):
             elif not note.strip(): err.append(f'{i}: no reason')
             seen.add(i)
         if err: sys.exit(f'refused, nothing written ({len(err)}): ' + '; '.join(err[:5]))
-        cur = [r for r in cur if r[0] not in seen] + [[i, v, ref, note, by[i]['fp']] for i, v, ref, note in (r[:4] for r in new)]
-        open(dp, 'w', encoding='utf8').write('#id\tverdict\treference (FILE:KEY)\tnote\tfp of the passage when decided\n' + ''.join('\t'.join(r) + '\n' for r in cur)); print(f'{len(seen)} decided'); return 0
+        cur = [r for r in cur if r[0] not in seen] + [[i, v, ref, note, by[i]['fp'], what_sha(by[i])] for i, v, ref, note in (r[:4] for r in new)]
+        store.put(dp, DEC_HEAD + ''.join('\t'.join(r) + '\n' for r in cur)); print(f'{len(seen)} decided'); return 0
     hit = [i for i in items if (a.id and i['id'] == a.id) or (a.match and fnmatch.fnmatch(i['id'], a.match))]
     if not hit: sys.exit('no such item')
     if not a.verdict: sys.exit('refused: --verdict is needed')
     if a.verdict == 'fixed' and not ref_ok(a.ref): sys.exit(f'refused: --ref must be FILE:KEY naming an existing line (file inside the repository, KEY = the start of the line, a tab written as a blank); got {a.ref!r}')
     if a.verdict == 'accepted' and not a.note.strip(): sys.exit('refused: accepted needs --note with the reason')
-    valid = {r[0] for r in cur if len(r) >= 5 and any(i['id'] == r[0] and i['fp'] == r[4] for i in items)}
+    by = {i['id']: i for i in items}; valid = {r[0] for r in cur if r[0] in by and holds(r, by[r[0]])}
     dup = [i['id'] for i in hit if i['id'] in valid]
     if dup and not a.replace: sys.exit(f'refused: already decided ({", ".join(dup[:3])}); use --replace to change a decision')
     ids = {i['id'] for i in hit}; cur = [r for r in cur if not (r[0] in ids and (a.replace or r[0] not in valid))]
-    cur += [[i['id'], a.verdict, a.ref, a.note.replace('\t', ' '), i['fp']] for i in hit]
-    open(dp, 'w', encoding='utf8').write('#id\tverdict\treference (FILE:KEY)\tnote\tfp of the passage when decided\n' + ''.join('\t'.join(r) + '\n' for r in cur)); print(f'{len(hit)} decided'); return 0
+    cur += [[i['id'], a.verdict, a.ref, a.note, i['fp'], what_sha(i)] for i in hit]
+    store.put(dp, DEC_HEAD + ''.join('\t'.join(r) + '\n' for r in cur)); print(f'{len(hit)} decided'); return 0
 def cmd_record(a):
     reg = registry(); st = stage(reg, a.work, a.stage); leg = works()[a.work]['state'] == 'legacy'
     if st['kind'] != 'reviewed': sys.exit(f'{a.stage} is automatic: its status comes from "run", not from a person or a model')
@@ -729,20 +800,74 @@ def cmd_record(a):
     if r['status'] not in GOOD and r['mode'] == 'delta' and j['stages'].get(a.stage, {}).get('status') in GOOD:      # the good record says since when changes are asked for
         print(f'{a.work} {a.stage}: {r["status"]} — {r.get("why", "")}. Not recorded: the earlier record stays until this review is finished'); return 1
     rc = json.load(open(evp(a.work, a.stage, 'receipt.json'), encoding='utf8'))
-    j['stages'][a.stage] = stamp(a.work, st, {'status': r['status'], 'type': a.type, 'mode': r['mode'], 'counts': r['counts'], 'undecided': r['undecided'], 'checked': r['checked'], 'producers': rc.get('producers', []),
-        'items_sha': r['items_sha'], 'decisions_sha': r['decisions_sha'], 'receipt_sha': r['receipt_sha'], 'why': r.get('why', ''), 'reports_confirmed': datetime.datetime.now().isoformat(timespec='seconds'), 'evidence': os.path.relpath(evp(a.work, a.stage, 'decisions'), ROOT)}); save(a.work, j)
+    enter(a.work, a.stage, stamp(a.work, st, {'status': r['status'], 'type': a.type, 'mode': r['mode'], 'counts': r['counts'], 'undecided': r['undecided'], 'checked': r['checked'], 'producers': rc.get('producers', []),
+        'items_sha': r['items_sha'], 'decisions_sha': r['decisions_sha'], 'receipt_sha': r['receipt_sha'], 'why': r.get('why', ''), 'reports_confirmed': datetime.datetime.now().isoformat(timespec='seconds'), 'evidence': os.path.relpath(evp(a.work, a.stage, 'decisions'), ROOT)}))
     print(f'{a.work} {a.stage}: {r["status"]}  {json.dumps(r["counts"])}' + (f' — {r["why"]}' if r.get('why') else '')); return 0 if r['status'] in GOOD else 1
 def cmd_token(a): print(f'{a.work}|{a.stage}|NAME|DATE|SCOPE|{token(a.work, a.stage, stage(registry(), a.work, a.stage))}'); return 0
 def cmd_pin(a):
     name, work = a.work, a.stage or '*'                                       # argparse: pin SOURCE [WORK]
-    sha = src_sha(name, work)
+    sha = src_sha(name, work, fresh=True)                                     # a version is accepted by its whole content, read now
     if not sha: sys.exit('source not available')
     if sources()[name].get('per_work') and work == '*': sys.exit(f'refused: name the work (stages.py pin {name} WORK). A build is accepted for one work at a time; the others keep the version their records were made with')
     set_pin(name, work, sha); print(f'{name}: pinned {sha}' + (f' for {work}' if work != '*' else '')); return 0
+def cmd_rehash(a):
+    """the sources of which a run only looks at size and dates (large files, folders): all bytes read again. What is pinned under a hash of the whole content must have it"""
+    bad = 0; S = sources()
+    for name, e in S.items():
+        if name.startswith('_') or '{f}' in e.get('path', '') or e.get('suffix') or name == 'glaux_dir': continue      # small files: hashed whole at every use
+        p = src_path(name, '*'); q = p and src_parts(name, p)
+        if not p: print(f'{name}: not at hand, nothing compared'); continue
+        if not q: continue
+        t = datetime.datetime.now(); n0 = len(store.ALTERED); full = store.content(q, fresh=True); pins = set(e.get('pin', {}).values()); V = e.get('versions', {}); part = os.path.join(p, e['probe']) if e.get('probe') else p
+        took = f'{(datetime.datetime.now() - t).total_seconds():.0f} s'; hit = [i for i, v in V.items() if v['full'] == full]; old = store.weak(part) if os.path.isfile(part) else None
+        if full is None: print(f'{name}: a part named under "content" is missing'); bad = 1; continue
+        if len(store.ALTERED) > n0: print(f'{name}: CHANGED while size, dates and inode stayed the same: the disk or a program altered it'); bad = 1
+        if hit: print(f'{name}: {hit[0]}, whole content as recorded ({took})' + ('' if set(hit) & pins else '; not the version pinned')); continue
+        if old in pins and old in V: print(f'{name}: CHANGED INSIDE: the old partial hash {old} still fits, the whole content is not the one recorded ({V[old]["full"][:12]} ≠ {full[:12]})'); bad = 1
+        elif old in pins and a.migrate:
+            with store.lock(os.path.join(SD, 'sources.json')):
+                S2 = sources(); S2[name].setdefault('versions', {})[old] = {'full': full, 'date': datetime.date.today().isoformat(), 'how': 'pinned by a partial hash (large file: size and both ends; folder: one program). That hash still fitted on this day; the whole content was read only then. Records made before rest on the partial hash'}; save_sources(S2)
+            print(f'{name}: {old}: the old partial hash fits, whole content recorded ({took})')
+        elif old in pins: print(f'{name}: {old} is a partial hash and fits; the whole content was never recorded: stages.py rehash --migrate'); bad = 1
+        else: print(f'{name}: another version than the pinned one ({full[:12]}, pinned {", ".join(sorted(pins)) or "nothing"}): the recorded stages keep theirs')
+    return bad
+def tree_state():
+    """the git tree of all files as they are now (tracked and new, without the ignored ones); flags like assume-unchanged hide nothing. Nothing is written into the repository"""
+    ob = git('rev-parse', '--path-format=absolute', '--git-path', 'objects').stdout.strip()
+    if not ob: return None
+    with tempfile.TemporaryDirectory(prefix='state_') as d:
+        env = dict(os.environ, GIT_INDEX_FILE=os.path.join(d, 'index'), GIT_OBJECT_DIRECTORY=os.path.join(d, 'objects'), GIT_ALTERNATE_OBJECT_DIRECTORIES=ob); os.mkdir(os.path.join(d, 'objects'))
+        for c in (['read-tree', 'HEAD'], ['add', '-A'], ['write-tree']):
+            r = subprocess.run(['git', '-C', ROOT, *c], env=env, capture_output=True, text=True)
+            if r.returncode: return None
+        return r.stdout.strip()
+def cmd_state(a): t = tree_state(); print(t or ''); return 0 if t else 1
+def required_tests(reg):
+    """the list of the registry and every test file that exists: a new test is demanded without being entered anywhere"""
+    L = list(reg.get('required_checks', [])); have = {c.split()[0] for c in L}
+    return L + [f for f in (os.path.relpath(p, ROOT) for p in sorted(glob.glob(os.path.join(ROOT, 'tools', '**', 'test_*.py'), recursive=True))) if f not in have and '__pycache__' not in f]
+def runs(cmd, c): return re.search(r'(^|[\s;&|])python3 ' + re.escape(c) + r'(?![\w./-])', cmd)
+def check_proof(reg, path, commit=None, allow=False):
+    """(what blocks, what is not proved) from the report of tools/check.sh: did every required test run and pass, on this state of the files?"""
+    if not path: return [], ['no report of tools/check.sh was given']
+    if not os.path.exists(path): return [f'tests: no report {path}'], []
+    R = [l.rstrip('\n').split('\t') + [''] * 7 for l in open(path, encoding='utf8') if l.strip()]; end = [r for r in R if r[0] == '#state']; bad, soft = [], []; now = tree_state()
+    if len(end) != 1 or R[-1][0] != '#state': bad.append('tests: the report is not complete (tools/check.sh did not come to its end)')
+    else:
+        _, a, b = end[0][:3]; want = git('rev-parse', f'{commit}^{{tree}}').stdout.strip() if commit else now
+        if not a or a != b: bad.append('tests: files changed while the checks ran, or their state is not known')
+        elif not want or not a == want == now: bad.append(f'tests: they ran on another state of the files ({a[:10]}) than the one to be published ({(want or "?")[:10]}, files now {(now or "?")[:10]})')
+    for c in required_tests(reg):
+        r = [x for x in R if x[0][0] != '#' and runs(x[3], c)]
+        if not r: bad.append(f'tests: {c} was not run')
+        for x in r:
+            if x[1] == 'FAILED' or x[1] == 'passed' and x[4] != '0' or x[1] not in ('passed', 'not run', 'partly run'): bad.append(f'tests: {c}: {x[1]} (exit code {x[4]})')
+            elif x[1] != 'passed': (soft if allow else bad).append(f'tests: {c}: {x[1]}: {x[2]}')
+    return bad, soft
 def cmd_na(a):
     reg = registry(); prof = works()[a.work]['profile']
     if a.stage not in reg['profiles'][prof].get('na_allowed', []) or not a.reason.strip(): sys.exit(f'refused: {a.stage} cannot be "not applicable" for profile {prof} (or no reason given)')
-    j = journal(a.work); j['stages'][a.stage] = {'status': 'NOT_APPLICABLE', 'reason': a.reason, 'date': datetime.date.today().isoformat(), 'type': 'ai'}; save(a.work, j); return 0
+    enter(a.work, a.stage, {'status': 'NOT_APPLICABLE', 'reason': a.reason, 'date': datetime.date.today().isoformat(), 'type': 'ai'}); return 0
 def cmd_gate(a):
     reg, wk = registry(), works(); block = []; part = []; nm = nl = 0
     for t in site_texts():
@@ -762,7 +887,10 @@ def cmd_gate(a):
             if s == 'PARTIAL': part.append(f'{t} {sid}: {why}')
             elif s not in ('PASS', 'NOT_APPLICABLE'): block.append(f'{t} {sid} ({reg["stages"][sid]["title"]}): {s} — {why}' + (' [legacy text changed since the baseline]' if leg else ''))
     chk = open(os.path.join(ROOT, 'tools', 'check.sh'), encoding='utf8').read() if os.path.exists(os.path.join(ROOT, 'tools', 'check.sh')) else ''
-    block += [f'tools/check.sh no longer runs {c}' for c in reg.get('required_checks', []) if c not in chk]
+    chk = [l for l in chk.split('\n') if not l.lstrip().startswith('#')]; block += [f'tools/check.sh no longer runs {c}' for c in required_tests(reg) if not any(runs(l, c) for l in chk)]
+    bad, soft = check_proof(reg, a.checks, a.commit, a.allow_not_run); block += bad
+    if soft: print('THE TESTS ARE NOT PROVED to have run on this state' + (' (this gate looked at the stages only):' if not a.checks else ' in full:')); print('\n'.join('  ' + x for x in soft))
+    elif not bad: print(f'tests: all {len(required_tests(reg))} required checks ran and passed on this very state of the files')
     if part: print('not complete, published before the rule and allowed to be finished step by step (registry.json, sense_reading):\n' + '\n'.join('  ' + x for x in part))
     if block: print('PUBLICATION BLOCKED by the stage gate:'); print('\n'.join('  ' + b for b in block)); return 1
     print(f'stage gate: ok ({nm - len({x.split()[0] for x in part if wk[x.split()[0]]["state"] == "managed"})} managed text{"s" if nm != 1 else ""} fully checked{f", {len(part)} text{'s' if len(part) != 1 else ''} not complete (above)" if part else ""}; {nl} changed legacy text{"s" if nl != 1 else ""} with every change reviewed; unchanged legacy texts carry no stage credit)'); return 0
@@ -778,5 +906,6 @@ if __name__ == '__main__':
             p.add_argument('--ref', default=''); p.add_argument('--note', default=''); p.add_argument('--replace', action='store_true')
         if n == 'record': p.add_argument('--type', choices=['ai', 'human'], default='ai')
         if n == 'na': p.add_argument('--reason', required=True)
-    sub.add_parser('gate')
+    p = sub.add_parser('gate'); p.add_argument('--checks', help='the report of tools/check.sh (ANAGNOSIS_CHECK_REPORT)'); p.add_argument('--commit', help='the commit to be published'); p.add_argument('--allow-not-run', action='store_true')
+    p = sub.add_parser('rehash'); p.add_argument('--migrate', action='store_true'); sub.add_parser('state')
     a = ap.parse_args(); sys.exit(globals()['cmd_' + a.cmd](a))
