@@ -175,7 +175,17 @@ try:
         try: TS.write_all({P[0]: {'a': 1}, P[1]: {'a': {1}}}); r = 0
         except TypeError: r = 1
         ok('F23 write_all: an object that cannot be written → no file changed, no rest', r and was == [open(p).read() for p in P] and not [x for x in os.listdir(os.path.join(T, 'data')) if x.endswith('.tmp')])
+        # a real failure while the second file is written (a limit for the size of files, like a full disk), however write_all writes
+        r = subprocess.run([sys.executable, '-c', 'import resource, sys; sys.path.insert(0, sys.argv[1]); import token_select as t; resource.setrlimit(resource.RLIMIT_FSIZE, (5000, 5000)); t.write_all({sys.argv[2]: {"a": 1}, sys.argv[3]: {"a": "x" * 50000}})', here, *P], capture_output=True, text=True)
+        ok('F23 write_all: the second file cannot be written to its end → both are as they were, no rest', r.returncode == 1 and 'File too large' in r.stderr and was == [open(p).read() for p in P] and not [x for x in os.listdir(os.path.join(T, 'data')) if x.endswith('.tmp')], r.stderr)
     else: ok('F23 write_all exists', False)
+    # check.sh: "not run" is what a program says itself, not the exit code 2 python gives for a script that is missing
+    CS = os.path.join(T, 'chk'); os.makedirs(os.path.join(CS, 'tools')); os.makedirs(os.path.join(CS, 'bin')); shutil.copy(os.path.join(here, 'check.sh'), os.path.join(CS, 'tools')); RP = os.path.join(CS, 'rep.tsv')
+    def chk(body):
+        p = os.path.join(CS, 'bin', 'python3'); open(p, 'w').write('#!/bin/bash\n' + body + '\nexit 0\n'); os.chmod(p, 0o755)
+        r = subprocess.run(['bash', 'tools/check.sh'], cwd=CS, env=dict(os.environ, PATH=os.path.join(CS, 'bin') + ':' + os.environ['PATH'], ANAGNOSIS_CHECK_REPORT=RP), capture_output=True, text=True); return r.returncode, r.stdout, {l.split('\t')[0]: l.split('\t')[1:3] for l in open(RP, encoding='utf8')}
+    rc, out, r = chk(f'[[ "$1" == *test_ptc* ]] && exec {sys.executable} tools/test_ptc.py'); ok('M2 check.sh: a script that is not there (exit 2, no SKIP line) → FAILED', rc == 1 and r['participles'][0] == 'FAILED' and 'exit code 2' in r['participles'][1] and 'CHECKS FAILED' in out, (rc, r.get('participles')))
+    rc, out, r = chk('[[ "$1" == *test_ptc* ]] && { echo "SKIPPED: no corpus"; exit 2; }'); ok('M2 … exit 2 with a SKIP line → not run, with its reason', rc == 3 and r['participles'] == ['not run', 'no corpus'], (rc, r.get('participles')))
     # the sister tools
     d = text([], 'α β α')
     def hits(form):

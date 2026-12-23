@@ -7,13 +7,14 @@
 cd "$(dirname "$0")/.." || exit 1
 TMP=$(mktemp); REP=${ANAGNOSIS_CHECK_REPORT:-$(mktemp)}; : > "$REP"; rc=0; skipped=0; STATE=$(python3 tools/stages.py state 2> /dev/null | tail -1)
 trap 'rm -f "$TMP"; [ -n "$ANAGNOSIS_CHECK_REPORT" ] || rm -f "$REP"' EXIT
-# t NAME LINES COMMAND…: run, show the last LINES of the output (0 = all). A check that could not run is not a pass: exit code 2, or any
-# line "SKIP…" anywhere in the output (also above the lines shown), makes the whole run incomplete, and publish.sh refuses it.
+# t NAME LINES COMMAND…: run, show the last LINES of the output (0 = all). A check that could not run is not a pass: a line "SKIP…"
+# anywhere in the output (also above the lines shown) makes the whole run incomplete, and publish.sh refuses it. Exit code 2 without such a line is a
+# failure: python gives it for a script that is not there.
 t() {
   local name=$1 n=$2; shift 2; echo "== $name"; local at=$(date '+%F %T') s0=$SECONDS; env -u ANAGNOSIS_CHECK_REPORT "$@" > "$TMP" 2>&1; local c=$? skip; skip=$(grep '^SKIP' "$TMP")
   if [ "$n" = 0 ]; then cat "$TMP"; else [ -n "$skip" ] && ! tail -"$n" "$TMP" | grep -q '^SKIP' && echo "$skip"; tail -"$n" "$TMP"; fi
   local s=passed why=
-  if [ $c = 2 ]; then s='not run'; why=${skip:-exit code 2}; skipped=1
+  if [ $c = 2 ] && [ -n "$skip" ]; then s='not run'; why=$skip; skipped=1
   elif [ $c != 0 ]; then s=FAILED; why="exit code $c"; rc=1
   elif [ -n "$skip" ]; then s='partly run'; why=$skip; skipped=1; fi
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$s" "$(echo "$why" | sed 's/^SKIP[A-Z]*: *//' | tr '\t\n' ' ;' | sed 's/;$//')" "$*" "$c" "$at" "$((SECONDS - s0))" >> "$REP"

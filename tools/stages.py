@@ -459,10 +459,50 @@ def read_items(work, sid): return [dict(zip(('id', 'key', 'fp', 'source', 'what'
 def what_sha(i):
     """what the program reported about an item, without what may move by itself (number of the word and leaves of the scans, a note that it was corrected); the reason of a chg: item is in its id"""
     return h('' if i['source'] == 'change' else re.sub(r' · word \d+.*$', '', i['what'].replace('no longer reported after the correction: ', '')))
-DEC_HEAD = '#id\tverdict\treference (FILE:KEY)\tnote\tfp of the passage when decided\twhat the program reported then (hash)\n'
-def ref_ok(ref):
-    f, _, key = ref.partition(':'); p = os.path.join(ROOT, f.strip()); key = key.strip()
-    return bool(key) and os.path.isfile(p) and os.path.realpath(p).startswith(os.path.realpath(ROOT)) and any(l.replace('\t', ' ').startswith(key.replace('\t', ' ')) for l in open(p, encoding='utf8'))
+DEC_HEAD = '#id\tverdict\treference (FILE:KEY)\tnote\tfp of the passage when decided\twhat the program reported then (hash)\trun after which it was decided\n'
+LISTS = ('signs', 'new_lemmas')          # programs that list what is there; the others report what is different
+_LINES, _SECS = {}, {}
+def lines_of(p):
+    k = (p, os.stat(p).st_mtime_ns)
+    if k not in _LINES: _LINES[k] = open(p, encoding='utf8').read().split('\n')
+    return _LINES[k]
+def secs_of(work):
+    """file name → {section 'page.section': (the next one, [(form, lemma)])}, and the languages of the translations"""
+    k = (work, *(os.stat(f).st_mtime_ns for f in data_files(work)))
+    if k not in _SECS:
+        _SECS[k] = out, langs = {}, set()
+        for f, (_, d) in zip(data_files(work), load(work)):
+            L = [(f'{p}.{s[0]}', s[2]) for p, ss in d['pages'] for s in ss]; langs |= set(d.get('tr') or {})
+            out[os.path.basename(f)[:-5]] = {q: (nx, [(letters(x[0]), letters(d['L'][x[1]][0])) for x in d['W'][r[0] - 1:r[1]]]) for (q, r), nx in zip(L, [q for q, _ in L[1:]] + [''])}
+    return _SECS[k]
+def words(s): return {letters(x) for x in re.findall(r"[^\W\d_]+", unicodedata.normalize('NFC', s))}
+def ref_bad(ref, work, item):
+    """'' if FILE:KEY names a line that is about this item, else what is wrong. The line names the text and the section (and the language of a translation), or, in a table of a
+    whole class (lemma_merge.json, word_class.tsv, glosses, verbs/ …), the lemma or word of the item. A line '# …' that stands once in the file stands for the lines below it."""
+    f, _, key = ref.partition(':'); f = f.strip(); p = os.path.realpath(os.path.join(ROOT, f)); key = key.strip().replace('\t', ' '); one = lambda s: getattr(re.search(r'\w[\w.’-]*', s), 'group', str)()
+    if not os.path.isfile(p) or not p.startswith(os.path.realpath(ROOT) + os.sep): return 'no such file in the repository'
+    if p.startswith(os.path.join(os.path.realpath(ROOT), 'data') + os.sep): return 'the data show the result; name the line of the table that made the correction'
+    A = lines_of(p); hit = [n for n, l in enumerate(A) if key and l.strip().replace('\t', ' ').startswith(key)]
+    if not hit: return 'names no existing line'
+    hit = [n for n in hit if one(key) and one(A[n]) == one(key)]
+    if not hit: return 'the key holds no whole word'
+    if key[0] == '#':
+        if len(hit) > 1: return 'the heading stands more than once'
+        e = hit[0] + 1
+        while e < len(A) and A[e][:1] != '#': e += 1
+        hit = range(hit[0] + 1, e)
+    kind, _, rest = item['key'].partition(':'); m = re.match(r'(\d+):(.+)', rest); out, langs = secs_of(work); text = f'{work}-{m.group(1)}' if m and f'{work}-{m.group(1)}' in out else work; rest = m.group(2) if text != work else rest
+    lang, sec = rest.split(':', 1) if kind == 'tr' and ':' in rest else ('', rest); steph = lambda q: re.sub(r'^(\d+)([a-e])$', lambda x: f'{x[1]}.{"abcde".index(x[2]) + 1}', q); sec = steph(sec); nx, toks = out.get(text, {}).get(sec, ('', []))
+    want = {sec, nx} if f.endswith('tr_section_moves.tsv') else {sec}          # the end of a section moves with the beginning of the next one
+    known = works(); said = words(item['id'] + ' ' + item['what']); W = {letters(re.sub(r'[¹²³⁴]', '', rest))} if kind in ('lemma', 'form') else {x for t in [t for t in toks if said & set(t)] or toks for x in t} if kind == 'sec' else set()
+    for n in hit:
+        F = [x[:200] for x in re.split(r'[\t|]', A[n].strip())[:4]]; place = re.sub(r'-\d+$', '', F[0]) in known; w = words(' '.join(F[:3] if key[0] == '#' or not place else F))
+        if W & w and (not place or kind in ('lemma', 'form') and F[0] in (text, work)): return ''
+        if text not in F or kind in ('lemma', 'form'): continue
+        ls = set(F[1].split()) if len(F) > 1 else set()
+        if lang and ls and ls <= langs and lang not in ls: continue
+        if kind == 'text' or lang and f.endswith('tr_replaced.tsv') or want & {steph(q) for x in F[1:] for q in re.findall(r'\d+(?:[a-e](?![a-z])|(?:\.\d+)+)', x)}: return ''
+    return f'its line names neither this place ({text} {rest}) nor the lemma or word of the item'
 def reports_state(work, sid, rc):
     """'ok' if every report of the recorded run is on disk, unchanged and written by that run; else what is wrong"""
     run = os.path.join(OUT, h(ROOT), work, sid, 'RUN.json')
@@ -494,14 +534,17 @@ def evaluate(work, sid, st, fp=None, legacy=False, strict=False):
     if rs.startswith('changed') or (strict and rs != 'ok'): return {'status': 'BLOCKED' if rs.startswith('missing') else 'FAIL', 'why': f'reports {rs}: run exec again (an old or altered report is not evidence)'}
     fp = fp or fingerprints(work)
     if any(changed(rc['snapshot'], fp).values()): return {'status': 'STALE', 'why': 'the data changed after the programs ran: run exec again (decisions for unchanged passages stay valid)'}
-    items = read_items(work, sid); byid = {i['id']: i for i in items}; dec = {}; bad = []; old = 0
+    items = read_items(work, sid); byid = {i['id']: i for i in items}; dec = {}; bad = []; still = []; old = 0
     for r in rows(evp(work, sid, 'decisions'), '\t'):
         r += [''] * (5 - len(r)); i = byid.get(r[0])
         if not i: continue                                          # decision about an item that no longer exists: ignored
         if r[4] != i['fp'] or (len(r) > 5 and r[5] and r[5] != what_sha(i)): old += 1; continue        # made for an earlier state of the passage, or about another report of the program: does not count
         if r[0] in dec: bad.append(f'{r[0]}: more than one decision' + ('' if dec[r[0]] == r[1] else f' ({dec[r[0]]} and {r[1]})')); continue
         if r[1] not in ('fixed', 'accepted', 'unresolved'): bad.append(f'{r[0]}: verdict {r[1]!r}'); continue
-        if r[1] == 'fixed' and not ref_ok(r[2]): bad.append(f'{r[0]}: "fixed" needs FILE:KEY naming an existing line of a file in the repository, got {r[2]!r}')
+        if r[1] == 'fixed' and (x := ref_bad(r[2], work, i)): bad.append(f'{r[0]}: "fixed" needs FILE:KEY naming the line that corrected this item, got {r[2]!r}: {x}')
+        if r[1] == 'fixed' and i['source'] not in ('change', 'fixed earlier', *LISTS):          # reported now, with the passage as it was when it was decided
+            if len(r) < 7: still.append(r[0])          # decided before December 23, 2026: only said
+            elif r[6] != rc['run_id']: bad.append(f'{r[0]}: decided "fixed" after an earlier run, and the program still reports it, the passage unchanged: correct it, or decide "accepted" with the reason (--replace)')
         if r[1] == 'accepted' and not r[3].strip(): bad.append(f'{r[0]}: accepted without a reason')
         dec[r[0]] = r[1]
     c = {'found': len(items), 'fixed': 0, 'accepted': 0, 'unresolved': 0}
@@ -510,6 +553,7 @@ def evaluate(work, sid, st, fp=None, legacy=False, strict=False):
     if 'tr_read' in st.get('builtin', []): pre += [e for e in sense_errors(work) if e not in pre]       # whatever the mode, and also in a work published before the rule
     res = {'counts': c, 'undecided': len(todo), 'next': todo[:5], 'mode': rc['mode'], 'receipt_sha': fsha(rp), 'items_sha': rc['items_sha'], 'decisions_sha': fsha(evp(work, sid, 'decisions')),
            'checked': {p['name']: p['checked'] for p in rc.get('producers', [])}}
+    if still: res['still'] = f'{len(still)} decided "fixed" and still reported, the passage unchanged (say "accepted" where the difference is to remain): {", ".join(still[:3])}'
     if len(names) > 1:            # per book: found, not decided; or not run yet
         of = lambda n: re.search(r'-(\d+)$', n).group(1); res['books'] = {of(n): 'not run' if any(n in v for v in norun.values()) else [0, 0] for n in names}
         for i in items:
@@ -537,6 +581,8 @@ def verify(work, sid, reg, j, fp=None, legacy=False):
         if st['kind'] == 'reviewed' and os.path.exists(evp(work, sid, 'receipt.json')):      # programs ran, nothing recorded yet: say how far the review is
             r = evaluate(work, sid, st, fp, legacy); return ('IN_PROGRESS' if r['status'] in GOOD else r['status']), (r.get('why') or 'every item decided: record the stage')
         return 'PENDING', 'not done'
+    kinds = ('ai',) if e.get('status') == 'NOT_APPLICABLE' else ('ai', 'human') if st['kind'] == 'reviewed' else ('auto',)
+    if e.get('type') not in kinds: return 'FAIL', f'checked by {e.get("type")!r}: unknown, only {" or ".join(kinds)} counts here (a person: "human", with his line in human_signoff.tsv)'
     if e.get('status') == 'NOT_APPLICABLE':
         prof = works()[work]['profile']
         return ('NOT_APPLICABLE', e.get('reason', '')) if sid in reg['profiles'][prof].get('na_allowed', []) and e.get('reason', '').strip() else ('FAIL', 'not applicable is not allowed for this stage and profile, or has no reason')
@@ -578,8 +624,9 @@ def cmd_status(a):
             tail = f'  [{e.get("type")}, {e.get("mode", "full")}, {e.get("date")}' + (f', {json.dumps(e["counts"])}' if 'counts' in e else '') + (f', checked {json.dumps(e["checked"])}' if e.get('checked') else '') + ']' if s in GOOD else ''
             print(f'  {sid} {s:<14} {st["title"]}' + ('' if req else '  (not required: nothing it covers changed)') + (f' — {why}' if why and (req or s != "PENDING") else '') + tail)
             if s == 'PARTIAL': part.append(sid)
-            if st['kind'] == 'reviewed' and len(data_files(work)) > 1 and os.path.exists(evp(work, sid, 'receipt.json')):
-                bk = evaluate(work, sid, st, fp, leg).get('books')
+            if st['kind'] == 'reviewed' and os.path.exists(evp(work, sid, 'receipt.json')):
+                v_ = evaluate(work, sid, st, fp, leg); bk = v_.get('books')
+                if v_.get('still'): print('       ' + v_['still'])
                 if bk: print('       books: ' + ', '.join(f'{b}: {v if v == "not run" else f"{v[0]} items, {v[1]} open"}' for b, v in bk.items()))
             if req and s not in (*GOOD, 'NOT_APPLICABLE') and not nxt: nxt = sid
         print(f'  → next: {nxt} ({reg["stages"][nxt]["kind"]}; reference: {reg["stages"][nxt].get("ref", "")})' if nxt else '  → nothing to do: every required stage is PASS and current' if not part else f'  → every required stage is current; NOT COMPLETE (published before the rule, to be finished step by step): {", ".join(part)}')
@@ -738,7 +785,7 @@ def cmd_exec(a):
     else:      # a difference that was corrected is no longer reported: it stays on record as fixed, so that found = fixed + accepted + unresolved holds over the whole life of the stage
         got = {i[0] for i in items}; was = {i['id']: i for i in read_items(a.work, a.stage)}
         for r in rows(evp(a.work, a.stage, 'decisions'), '\t'):
-            if len(r) >= 5 and r[1] == 'fixed' and r[0] not in got and r[0] in was and ref_ok(r[2]):
+            if len(r) >= 5 and r[1] == 'fixed' and r[0] not in got and r[0] in was and not ref_bad(r[2], a.work, was[r[0]]):
                 items.append((r[0], was[r[0]]['key'], r[4], 'fixed earlier', 'no longer reported after the correction: ' + was[r[0]]['what'].replace('no longer reported after the correction: ', ''))); got.add(r[0])
     seen = {}; out_ = []
     for i in items:      # the same line twice is one item; two different findings under one id are two, and the second needs a decision of its own
@@ -750,7 +797,7 @@ def cmd_exec(a):
     store.put(rp, json.dumps({'mode': mode, 'run_id': run_id, 'date': datetime.date.today().isoformat(), 'commit': head(), 'producers': prods, 'items_sha': fsha(evp(a.work, a.stage, 'items')), 'data': {os.path.basename(f): fsha(f) for f in data_files(a.work)},
                'snapshot': {c: fp[c] for c in st['depends']}}, ensure_ascii=False, indent=1, sort_keys=True))
     r = evaluate(a.work, a.stage, st, fp, wk['state'] == 'legacy', strict=True)
-    print(f'{a.work} {a.stage} [{mode}]: ' + '; '.join(f'{p["name"]} exit {p["exit"]}, checked {p["checked"]}/{p["expected"]}, found {p["found"]}' + (f' ({r_} of {len(p["reports"])} taken over from an earlier run)' if (r_ := sum('reused' in x for x in p['parts'].values())) else '') for p in prods) + f' → {len(items)} items → {r["status"]}' + (f' — {r["why"]}' if r.get('why') else ''))
+    print(f'{a.work} {a.stage} [{mode}]: ' + '; '.join(f'{p["name"]} exit {p["exit"]}, checked {p["checked"]}/{p["expected"]}, found {p["found"]}' + (f' ({r_} of {len(p["reports"])} taken over from an earlier run)' if (r_ := sum('reused' in x for x in p['parts'].values())) else '') for p in prods) + f' → {len(items)} items → {r["status"]}' + (f' — {r["why"]}' if r.get('why') else '') + (f'\n  {r["still"]}' if r.get('still') else ''))
     return 0 if r['status'] in (*GOOD, 'IN_PROGRESS') else 1
 def bind(work, sid):
     """decisions written before Dec 23, 2026 do not say what the program had reported. Before a new item list replaces the one they were made for, that is added"""
@@ -764,6 +811,7 @@ def cmd_decide(a):
     with store.lock(evp(a.work, a.stage, 'decisions')): return decide(a)          # two agents may decide items of one stage at the same time
 def decide(a):
     items = read_items(a.work, a.stage); dp = evp(a.work, a.stage, 'decisions'); cur = rows(dp, '\t'); a.note, a.ref = (re.sub(r'\s*[\t\r\n]\s*', ' ', x) for x in (a.note, a.ref))
+    run = json.load(open(evp(a.work, a.stage, 'receipt.json'), encoding='utf8')).get('run_id', '') if items else ''
     holds = lambda r, i: len(r) >= 5 and r[4] == i['fp'] and (len(r) == 5 or not r[5] or r[5] == what_sha(i))
     if getattr(a, 'file', None):          # many decisions, each with its own reason: ID, verdict, reference, note per line; all or nothing, same rules as one by one
         by = {i['id']: i for i in items}; new = [r + [''] * (4 - len(r)) for r in rows(a.file, '\t')]; err = []
@@ -773,22 +821,23 @@ def decide(a):
             elif i in seen: err.append(f'twice in the file: {i}')
             elif i in valid and not a.replace: err.append(f'already decided: {i}')
             elif v not in ('fixed', 'accepted', 'unresolved'): err.append(f'{i}: verdict {v!r}')
-            elif v == 'fixed' and not ref_ok(ref): err.append(f'{i}: reference {ref!r}')
+            elif v == 'fixed' and (x := ref_bad(ref, a.work, by[i])): err.append(f'{i}: reference {ref!r}: {x}')
             elif not note.strip(): err.append(f'{i}: no reason')
             seen.add(i)
         if err: sys.exit(f'refused, nothing written ({len(err)}): ' + '; '.join(err[:5]))
-        cur = [r for r in cur if r[0] not in seen] + [[i, v, ref, note, by[i]['fp'], what_sha(by[i])] for i, v, ref, note in (r[:4] for r in new)]
+        cur = [r for r in cur if r[0] not in seen] + [[i, v, ref, note, by[i]['fp'], what_sha(by[i]), run] for i, v, ref, note in (r[:4] for r in new)]
         store.put(dp, DEC_HEAD + ''.join('\t'.join(r) + '\n' for r in cur)); print(f'{len(seen)} decided'); return 0
     hit = [i for i in items if (a.id and i['id'] == a.id) or (a.match and fnmatch.fnmatch(i['id'], a.match))]
     if not hit: sys.exit('no such item')
     if not a.verdict: sys.exit('refused: --verdict is needed')
-    if a.verdict == 'fixed' and not ref_ok(a.ref): sys.exit(f'refused: --ref must be FILE:KEY naming an existing line (file inside the repository, KEY = the start of the line, a tab written as a blank); got {a.ref!r}')
+    for i in hit if a.verdict == 'fixed' else ():
+        if x := ref_bad(a.ref, a.work, i): sys.exit(f'refused: --ref must be FILE:KEY naming the line that corrected {i["id"]} (file inside the repository, KEY = the start of the line, a tab written as a blank); got {a.ref!r}: {x}')
     if a.verdict == 'accepted' and not a.note.strip(): sys.exit('refused: accepted needs --note with the reason')
     by = {i['id']: i for i in items}; valid = {r[0] for r in cur if r[0] in by and holds(r, by[r[0]])}
     dup = [i['id'] for i in hit if i['id'] in valid]
     if dup and not a.replace: sys.exit(f'refused: already decided ({", ".join(dup[:3])}); use --replace to change a decision')
     ids = {i['id'] for i in hit}; cur = [r for r in cur if not (r[0] in ids and (a.replace or r[0] not in valid))]
-    cur += [[i['id'], a.verdict, a.ref, a.note, i['fp'], what_sha(i)] for i in hit]
+    cur += [[i['id'], a.verdict, a.ref, a.note, i['fp'], what_sha(i), run] for i in hit]
     store.put(dp, DEC_HEAD + ''.join('\t'.join(r) + '\n' for r in cur)); print(f'{len(hit)} decided'); return 0
 def cmd_record(a):
     reg = registry(); st = stage(reg, a.work, a.stage); leg = works()[a.work]['state'] == 'legacy'
