@@ -10,7 +10,7 @@ One list for all sessions. Nothing here is begun without the owner's word ("chec
 | 4 | Likely misprints of the old translations (Karpov and others) | about 60 noted in `tools/stages/tr_oddities_2026-12-22.tsv`; Karpov compared with Wikisource word by word, 14 dialogues, nothing missing | each on the page image of the edition; Wikisource itself against the print |
 | 5 | Import of new works | - | nothing chosen |
 | 6 | Every card read in its sentence (`card_read.py`): the other works | Anabasis I–VII complete (A06, A08, A12 full; branch `anabasis-morphology`, not published) | the works in the order of the queue; ids of A05 contain the program's number "gain" and make earlier decisions void when it changes: better without it |
-| 7 | Marchant's signs in the smaller works of Xenophon | seen: X. Ap. 21 ⟨ὅτι⟩, 26 [γάρ]; Mem. 2.1.23 [ἐπὶ], 2.9.4 ⟨ἂν⟩ | X. Ap., Smp., Oec., Mem., Cyr. compared with the print (A02) |
+| 7 | Our translations of the places Marchant deletes in the smaller works of Xenophon (EDITORIAL.md §12: they leave these words out) | the signs are entered (`tools/stages/restored_signs_marchant_2_4.tsv`) | 116 places, 89 Georgian and 27 Russian, listed in `tools/stages/pending/translations_deleted_words.tsv`: read, correct, second reader |
 | 8 | Russian and Georgian translations of the Anabasis: cuts (scope `cut`) | the sense of every section was read on Dec 22, clause by clause: a displaced clause would have been seen there; the scope `cut` is not recorded and is asked for only where a cut that had proof changes | only if the owner wants the separate proof |
 | 11 | [ ] in our Russian and Georgian translations mean two things: the editor's deletion and a word added by the translator («[враги]», «[строя]») | noticed in An. 3.3.5, 3.3.7, 4.2.19 | a rule for EDITORIAL.md, then one form for the added words |
 | 9 | Small: Prt. 356.5 «εἴη ;τί» has its space on the wrong side of the question mark | found by program | Burnet's page, then one line |
@@ -21,7 +21,6 @@ One list for all sessions. Nothing here is begun without the owner's word ("chec
 | 18 | Headword of ὅπερ: ὅς (413) or ὅσπερ (13, Anabasis) | counted | one form, a rule in EDITORIAL.md |
 | 19 | `lemming_six.py` writes one cache for all works: two at the same time spoil it | `stages_exec.sh` runs them one at a time | write it atomically |
 | 20 | Branch `plato-translations`: our Georgian and Russian translations of 15 dialogues read whole beside the Greek, over 400 corrections, each confirmed by a second reader; findings in the Georgian Apology of L. Berdzenishvili (`tools/stages/pending/apology_ka_findings.tsv`), nothing changed there | first and second reading | join it after this branch; the English translations and Karpov beside the Greek |
-| 21 | Branch `xenophon-print`: signs of Marchant in the five smaller works, passages for the text (Oec. 9.15, Cyr. 3.1.42, 5.5.6, Smp. 4.26, 2.5, Cyr. 4.4.2, 8.2.22), cards of the Apology of Xenophon by three readers | results in `tools/stages/pending/` | enter them, then the stages |
 
 ## Queue of the full check ("the next work": the first that is not finished; what is proved: `tr_read.py coverage`, `stages.py status`)
 

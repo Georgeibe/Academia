@@ -102,7 +102,7 @@ const TEXTS = [
   { id: 'memorabilia', enLabel: { en: 'English — E. C. Marchant (1923)', ru: 'Английский — Э. К. Маршант (1923)', ka: 'ინგლისური — ე. კ. მარშანტი (1923)' }, gr: 'Ἀπομνημονεύματα', title: { en: 'Memorabilia', ru: 'Воспоминания о Сократе', ka: 'მოგონებანი სოკრატეზე' },
     author: { en: 'Xenophon', ru: 'Ксенофонт', ka: 'ქსენოფონტი' }, unit: { en: 'Chapter', ru: 'Глава', ka: 'თავი' },
     books: { 1: 'data/memorabilia-1.json', 2: 'data/memorabilia-2.json', 3: 'data/memorabilia-3.json', 4: 'data/memorabilia-4.json' }, nbooks: 4 },
-  { id: 'xapology', enLabel: { en: 'English — O. J. Todd (1922)', ru: 'Английский — О. Дж. Тодд (1922)', ka: 'ინგლისური — ო. ჯ. ტოდი (1922)' }, file: 'data/xapology.json', gr: 'Ἀπολογία Σωκράτους πρὸς τοὺς δικαστάς',
+  { id: 'xapology', enLabel: { en: 'English — O. J. Todd (1922)', ru: 'Английский — О. Дж. Тодд (1922)', ka: 'ინგლისური — ო. ჯ. ტოდი (1922)' }, file: 'data/xapology.json', gr: 'Ἀπολογία Σωκράτους [πρὸς τοὺς δικαστάς]',
     title: { en: 'Apology of Socrates', ru: 'Апология Сократа', ka: 'სოკრატეს აპოლოგია' }, author: { en: 'Xenophon', ru: 'Ксенофонт', ka: 'ქსენოფონტი' },
     ruLabel: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' }, unit: { en: 'Section', ru: 'Параграф', ka: 'პარაგრაფი' } },
@@ -409,12 +409,13 @@ function bmToggle() {
 
 function sectionHTML(txt, rng) {
   let out = '', cur = 0;
-  const inner = /[\u0370-\u03FF\u1F00-\u1FFF][⟨\[][\u0370-\u03FF\u1F00-\u1FFF]/.test(txt);   // letters added inside a word: Ἀγάθων⟨ος⟩ is one word with one card
+  const inner = /[\u0370-\u03FF\u1F00-\u1FFF][⟨\[⟩\]][\u0370-\u03FF\u1F00-\u1FFF]/.test(txt);   // letters added inside a word: Ἀγάθων⟨ος⟩, ⟨κατα⟩καινόντων are one word with one card
   for (let id = rng[0]; id <= rng[1]; id++) {
     const w = D.W[id - 1], f = w[0];
     if (f !== '[…]' && !/[\u0370-\u03FF\u1F00-\u1FFF]/.test(f)) continue;   // stray punctuation token: plain text, no card; the gap sign has one that explains it
     let i = txt.indexOf(f, cur), shown = f;
-    if (inner) { const m = new RegExp([...f].join('[\\[\\]⟨⟩]*'), 'g'); m.lastIndex = cur; const h = m.exec(txt); if (h) { i = h.index; shown = h[0]; if (/[⟨\[][^⟩\]]*$/.test(shown) && /[⟩\]]/.test(txt[i + shown.length] || '')) shown += txt[i + shown.length]; } }
+    if (inner) { const m = new RegExp([...f].join('[\\[\\]⟨⟩]*'), 'g'); m.lastIndex = cur; const h = m.exec(txt); if (h) { i = h.index; shown = h[0]; if (/[⟨\[][^⟩\]]*$/.test(shown) && /[⟩\]]/.test(txt[i + shown.length] || '')) shown += txt[i + shown.length]; if (/^[^⟨]*⟩/.test(shown) && txt[i - 1] === '⟨') { i--; shown = '⟨' + shown; } } }
+    if (i < 0 && inner) { const g = f.normalize('NFD').replace(/[\u0313\u0314]/, '').normalize('NFC'), j = txt.indexOf(']' + g, cur); if (j >= 0) { i = j + 1; shown = g; } }   // [παρ]έχοιμι: the card is that of ἔχοιμι
     if (i < 0) continue;
     out += esc(txt.slice(cur, i));
     let cls = 'w';

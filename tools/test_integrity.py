@@ -34,7 +34,7 @@ ok('derived analyses are counted apart', c(AF={'τι': []}) == {'other analyses'
 ok('an analysis', c(P=[['p0'], ['p1'], ['pX']]) == {'analysis'}); ok('a translation', c(tr={'en': {'17a': 'Law?'}}) == {'translation en'}); ok('a sentence member', c(R='npo') == {'sentence members'})
 ok('the Greek', 'section text and borders' in c(g='τί ἐστι νόμος')); ok('review status', c(Q='iia') == {'source and review status'})
 G = os.path.join(T, 'repo'); g = lambda *x: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *x], cwd=G, capture_output=True, text=True)
-os.makedirs(os.path.join(G, 'data')); os.makedirs(os.path.join(G, 'tools/stages')); [shutil.copy(os.path.join(H, x), os.path.join(G, 'tools')) for x in ('semdiff.py', 'provenance_tables.py', 'key_check.py', 'token_select.py', 'tr_moves.py', 'tr_check.py')]
+os.makedirs(os.path.join(G, 'data')); os.makedirs(os.path.join(G, 'tools/stages')); [shutil.copy(os.path.join(H, x), os.path.join(G, 'tools')) for x in ('semdiff.py', 'provenance_tables.py', 'key_check.py', 'insert_tokens.py', 'token_select.py', 'tr_moves.py', 'tr_check.py')]
 wr = lambda f, x: open(os.path.join(G, f), 'w', encoding='utf8').write(x if isinstance(x, str) else json.dumps(x)); wr('data/demo.json', a); wr('data/nouns.json', {'νόμος': [2]}); g('init', '-q'); g('add', '-A'); g('commit', '-qm', 'x')
 run = lambda: subprocess.run([sys.executable, 'tools/semdiff.py', 'HEAD', '--strict'], cwd=G, capture_output=True, text=True).returncode
 wr('data/new.json', text()); wr('data/nouns.json', {'νόμος': [2], 'ἅψις': [3]}); ok('a new text and a new table entry → accepted', run() == 0)

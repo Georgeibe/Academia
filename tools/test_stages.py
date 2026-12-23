@@ -323,7 +323,7 @@ try:
     def repo():
         d = tempfile.mkdtemp(prefix='pub_', dir=T); rem, A, B = (os.path.join(d, x) for x in ('remote.git', 'A', 'B')); subprocess.run(['git', 'init', '-q', '--bare', '-b', 'main', rem], env=ENV); subprocess.run(['git', 'clone', '-q', rem, A], env=ENV, capture_output=True)
         w('tools/check.sh', '#!/bin/bash\n[ -x tools/hook.sh ] && tools/hook.sh\n! test -f BROKEN\n', A); w('tools/stages.py', 'import sys; sys.exit(0)\n', A); w('index.html', '<script src="js/app.js?v=c1"></script><link href="css/style.css?v=s1">', A); w('js/app.js', '', A)
-        w('data/t.json', PT('λόγος'), A); w('.gitignore', '__pycache__/\n', A); [shutil.copy(os.path.join(here, x), os.path.join(A, 'tools', x)) for x in ('publish.sh', 'semdiff.py', 'key_check.py', 'token_select.py', 'tr_moves.py', 'tr_check.py')]; [os.chmod(os.path.join(A, 'tools', f), 0o755) for f in ('check.sh', 'publish.sh')]
+        w('data/t.json', PT('λόγος'), A); w('.gitignore', '__pycache__/\n', A); [shutil.copy(os.path.join(here, x), os.path.join(A, 'tools', x)) for x in ('publish.sh', 'semdiff.py', 'key_check.py', 'insert_tokens.py', 'token_select.py', 'tr_moves.py', 'tr_check.py')]; [os.chmod(os.path.join(A, 'tools', f), 0o755) for f in ('check.sh', 'publish.sh')]
         git('checkout', '-q', '-B', 'main', d=A); git('add', '-A', d=A); git('commit', '-qm', 'init', d=A); git('push', '-q', '-u', 'origin', 'main', d=A); subprocess.run(['git', 'clone', '-q', rem, B], env=ENV, capture_output=True); return rem, A, B
     def pub(A): w('note.txt', 'x', A); p = subprocess.run(['bash', 'tools/publish.sh', 'my change'], cwd=A, env=ENV, capture_output=True, text=True); return p.returncode, p.stdout + p.stderr
     tip = lambda rem: git('log', '-1', '--format=%s', 'main', d=rem)
