@@ -25,10 +25,12 @@ A file, one line per finding, fields separated by TAB, nothing else:
 `section<TAB>word<TAB>FIX<TAB>right lemma<TAB>right parse<TAB>right member or case<TAB>reason in a few words, naming the words of the sentence that prove it`
 - A program takes the answer and refuses the whole of it if one line is not of this form: always 7 fields (F-lines 3), a section and a word of the sheet, a reason, at least one value that differs from the card shown, one line for a word.
 - Leave empty what is right already. word = as in the sheet; if it stands more than once in the section add #1, #2 … (the n-th of exactly this spelling); without it the line is refused. Member = one of the letters above (`-` = none); after a preposition a, g or d = its case.
-- Parse in full English words as on the site: `verb: aorist active subjunctive, 3rd person singular` · `verb: present middle/passive participle, accusative singular masculine` · `noun: accusative plural neuter` · `adjective: nominative singular neuter (comparative)` · `adverb (comparative)` · `relative pronoun: …`.
+- Parse in full English words as on the site (a word that no parse of the site has is refused; ἀλλήλων is "personal pronoun" there): `verb: aorist active subjunctive, 3rd person singular` · `verb: present middle/passive participle, accusative singular masculine` · `noun: accusative plural neuter` · `adjective: nominative singular neuter (comparative)` · `adverb (comparative)` · `relative pronoun: …`.
 - ALT instead of FIX: the card is defensible, but another analysis is equally good (say which). ASK: something is wrong or doubtful, but you cannot decide.
 - MEANING instead of FIX: the lemma is the wrong word for this sense (homonym).
 - For every F-number of the sheet: `F12<TAB>OK<TAB>reason` or `F12<TAB>FIX<TAB>reason` (and with FIX also the FIX line). Reasons may be two or three words.
+  OK = what the item asks about stays as it is; FIX = your FIX line changes just that. A program asks about lemma and parse (`case_role`: case and member), `readers differ` about the fields or the mark named there. So if only the member is wrong and the program asked about
+  the parse: `OK`, and a FIX line for the member. OK with a FIX line on what was asked, or FIX without one, is refused.
 - Last line: `END<TAB>number of sections read`.
 Do not report cards that are right. Do not report spelling of lemmas by convention. Write the answer sheet by sheet as you go. In your final message: only the number of lines and what was unclear in the brief.
 
