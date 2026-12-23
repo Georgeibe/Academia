@@ -38,6 +38,7 @@ keys, chunks = parts[1::2], parts[2::2]
 SENT = re.compile(r'[.!?;](?:\s|$)')
 for i in range(1, len(chunks)):
     prev, cur = chunks[i - 1], chunks[i]
+    if re.search(r'[.!?;:][»“”")]*\s*$', prev): continue      # his mark stands at the end of a sentence already: it stays (7 cuts were drawn back wrongly until December 23, 2026)
     m = SENT.search(cur)
     if m and m.end() <= 80:
         chunks[i - 1] = prev + ' ' + cur[:m.end()].strip()
