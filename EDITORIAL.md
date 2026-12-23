@@ -199,10 +199,11 @@ The rules of §12 hold for Marchant's edition too (Anabasis: t. III, Oxford 1904
 
 ## A historical translation in modern spelling
 
-Used for the Russian Crito and Apology (M. S. Solovyov, 1903; `tools/extract_solovyov1903.py`). The old print is typed letter for letter and kept in the repository; the site shows it in modern spelling.
+Used for the Russian Crito and Apology (M. S. Solovyov, 1903; `tools/extract_solovyov1903.py`) and Cyropaedia (G. A. Yanchevetsky, 1878; every doubtful place read on the page, `tools/stages/evidence/cyropaedia/print_1878`). The old print is typed letter for letter and kept in the repository; the site shows it in modern spelling.
 1. Only the spelling changes, by written rules in the program: the abolished letters, the endings -аго / -ыя / -ія, з before a voiceless letter in prefixes, words written together, apart or with a hyphen.
 2. The words, their forms (*бывши*, *мыслию*, *научай*), their order and the punctuation stay as printed, odd commas too. No word is replaced by a modern one, even if the sentence would read more easily.
 3. A misprint of the book is corrected only where what is printed is no word or no sentence, or one of a pair of quotation marks is missing; each is listed in the program (`MISPRINTS`).
 4. A rule of spelling must not turn the sense round: 49d «ни в каком случае не правильно» is written apart, as the modern rule asks after «ни в каком случае»; written together it would say the opposite of the Greek.
 5. A stress mark that tells two words apart (*что́*) is kept.
-6. The page of the site names the edition, its pages and the scan. A text whose edition is not known is not shown under a translator's name.
+6. Names keep the translator's form (*Зевес*, *Артаваз* beside *Артабаз*, ѳ = ф: *Мифридат*); what is clearly printed stays even where the sense asks for another word (Cyr. 7.5.84 «возможна удача»), and is noted.
+7. The page of the site names the edition, its pages and the scan. A text whose edition is not known is not shown under a translator's name.
