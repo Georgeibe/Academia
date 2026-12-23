@@ -3,8 +3,11 @@
 usage: tr_review.py found OUT.tsv ANSWER.tsv …        the errors of the first readers as a list: text|lang|section, old words, new words, reason. What cannot be read as old → new is printed: by hand
        tr_review.py pairs LIST.tsv PREFIX             PREFIX.txt for the second reader: each place in two versions [1] [2] in random order; PREFIX.key says which is new. The reader never gets the key or the reason
        tr_review.py result PREFIX FIX.tsv             PREFIX.out.tsv (number, 1|2|=|0, why, own text) against the key: what he chose goes to FIX.tsv (for tr_fix.py), the rest is printed: the main AI decides beside the Greek
-       tr_review.py settle FIX.tsv NOTE --by READER   after tr_fix.py: the corrected sections, and the neighbours whose proof they touched, are recorded as read.
-                                                      Only where nothing else changed: with the corrections taken back, the text must be the one that was read; the rest is printed, to be read again
+       tr_review.py settle FIX.tsv NOTE --by READER [--settled 'TEXT|LANG|SECTION …']   after tr_fix.py: the corrected sections, and the neighbours whose proof they touched, are recorded as read.
+                                                      Only where nothing else changed: with the corrections taken back, the text must be the one that was read; the rest is printed, to be read again.
+                                                      A finding does not vanish: a section with an open finding is recorded only if its note holds nothing but these corrections
+                                                      (old → new, Greek words beside them), or if it is named in --settled: somebody looked at the rest of the note and it is settled.
+                                                      The former note is kept in the new one
        tr_review.py sample DIR KEY WORK … [--share 5] [--planted 27] [--seed N]   sheets of about 90: a random share of the sections read as ok among sections with planted errors (KEY). Look at the planted ones: some change nothing the Greek says
        tr_review.py score KEY ANSWER.tsv …            planted errors found and missed; new findings in the sample
        tr_review.py cuts WORK OUT.txt                 cuts whose proof is out of date, words before ‖ after, Greek and translation (then tr_read.py record … --scope cut)
@@ -42,9 +45,16 @@ def result(pre, fix):
             if a[1] == k[2]: o.write('\t'.join((k[1], *k[3:6])) + '\n'); n += 1
             else: print(f'NOT CONFIRMED {k[1]} [{ {"=": "equal", "0": "neither", "no answer": "no answer"}.get(a[1], "the old text") }] {k[3]} → {k[4]} | {" | ".join(a[2:])}')
     print(f'{n} of {len(K)} confirmed'); return 0 if len(A) >= len(K) else 1
-def settle(fix, note, by):
-    M = collections.defaultdict(list); left = []
-    for r in read(fix): t, g, k = r[0].split('|'); M[t, g].append((k, r[1], r[2]))
+def covers(note, pairs):
+    """the note holds these corrections, old → new, and no other word of a finding (Greek words name the place)"""
+    for a, b in pairs:
+        if (x := re.sub(r'(?<!\w)["«„“]?' + re.escape(a) + r'["»“”]? → ["«„“]?' + re.escape(b) + r'["»“”]?(?!\w)', '', note)) == note: return False
+        note = x
+    return not re.search(r'[^\W\u0370-\u03ff\u1f00-\u1fff]|→', note)
+def settle(fix, note, by, settled=()):
+    M = collections.defaultdict(list); left = []; rows = read(fix)
+    if same := [r[0] for r in rows if r[1] == r[2]]: sys.exit(f'refused, nothing written: old words = new words, no correction: {", ".join(same)}')
+    for r in rows: t, g, k = r[0].split('|'); M[t, g].append((k, r[1], r[2]))
     for (t, g), v in M.items():
         st = next(x[2] for x in R.survey(R.family(t)) if x[:2] == (t, g)); prev = R.lines(R.family(t)); L = {}; F = collections.defaultdict(list); [F[k].append((a, b)) for k, a, b in v]
         dep = R.state(R.data(t), g, R.beside(t, g)); then = undone(t, g, F)
@@ -52,7 +62,9 @@ def settle(fix, note, by):
             p = prev.get((t, g, k)); hit = k in F or bool(set(dep[k][1]) & set(F))
             if not hit or st[k] == 'read': continue
             if not p or p[8] not in then(k): left.append(f'{t}|{g}|{k}: ' + ('never read as a whole' if not p else 'changed by more than these corrections since it was read')); continue
-            L[k] = ('ok', f'corrected ({note}): ' + '; '.join(f'{a} → {b}' for a, b in F[k])) if k in F else (p[4], p[7] if p[4] != 'ok' or p[7] else 'neighbour of a corrected section, its own words unchanged')
+            if f := R.flaw(p): left.append(f'{t}|{g}|{k}: {R.WHAT[f]}: no reading that a correction could carry on'); continue
+            if k in F and p[4] != 'ok' and not covers(p[7], F[k]) and f'{t}|{g}|{k}' not in settled: left.append(f'{t}|{g}|{k}: the correction does not cover the {p[4]} noted there: {p[7]}'); continue
+            L[k] = ('ok', f'corrected ({note}): ' + '; '.join(f'{a} → {b}' for a, b in F[k]) + (f'; was {p[4]}: {p[7]}' if p[7] else '')) if k in F else (p[4], p[7] if p[4] != 'ok' or p[7] else 'neighbour of a corrected section, its own words unchanged')
         if L:
             with tempfile.NamedTemporaryFile('w', suffix='.tsv', encoding='utf8') as f: f.write(''.join(f'{k}\t{a}\t{b}\n' for k, (a, b) in L.items())); f.flush(); R.record(t, g, f.name, by)
     if left: print(f'{len(left)} NOT recorded, to be read again (tr_read.py pack):'); print('\n'.join('  ' + x for x in left)); return 1
@@ -100,7 +112,7 @@ if __name__ == '__main__':
     if c == 'found' and len(a) > 2: found(a[1], a[2:])
     elif c == 'pairs' and len(a) == 3: sys.exit(pairs(a[1], a[2]))
     elif c == 'result' and len(a) == 3: sys.exit(result(a[1], a[2]))
-    elif c == 'settle' and len(a) == 3 and set(opt) == {'by'}: sys.exit(settle(a[1], a[2], opt['by']))
+    elif c == 'settle' and len(a) == 3 and 'by' in opt and not set(opt) - {'by', 'settled'}: sys.exit(settle(a[1], a[2], opt['by'], opt.get('settled', '').split()))
     elif c == 'sample' and len(a) > 3: sample(a[1], a[2], a[3:], float(opt.get('share', 5)), int(opt.get('planted', 27)), opt.get('seed', '1'))
     elif c == 'score' and len(a) > 2: score(a[1], a[2:])
     elif c == 'cuts' and len(a) == 3: cuts(a[1], a[2])
