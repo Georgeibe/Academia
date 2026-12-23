@@ -1,10 +1,10 @@
 {
- "commit": "d961cd12",
+ "commit": "ca730cbd",
  "data": {
-  "oeconomicus.json": "ed489d2f3493"
+  "oeconomicus.json": "cb78c6ef1289"
  },
  "date": "2026-12-23",
- "items_sha": "f21b5aafc091",
+ "items_sha": "12b52d954390",
  "mode": "delta",
  "producers": [
   {
@@ -27,7 +27,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 17949,
-     "key": "597b8a34509c",
+     "key": "c9a3c9820165",
      "log_sha": "66c2a1652f93"
     }
    },
@@ -36,10 +36,10 @@
    "reports": {
     "oeconomicus": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/morph.tsv",
-     "sha": "2b5c8531b759"
+     "sha": "3273d2868532"
     }
    },
-   "run_id": "fb97d9a49534",
+   "run_id": "78e270798335",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -54,7 +54,7 @@
    "error": "",
    "exit": 0,
    "expected": 17949,
-   "found": 318,
+   "found": 317,
    "imports": {
     "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/safe_store.py": "41f46c54b504"
@@ -67,8 +67,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 17949,
-     "key": "3167e4ea3354",
-     "log_sha": "9c580c78fd78"
+     "key": "658ab03f9304",
+     "log_sha": "526a315808c3"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -76,10 +76,10 @@
    "reports": {
     "oeconomicus": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/lem_flagged.tsv",
-     "sha": "a6e85c2a36be"
+     "sha": "6e66f75241b9"
     }
    },
-   "run_id": "fb97d9a49534",
+   "run_id": "78e270798335",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -90,7 +90,7 @@
    }
   }
  ],
- "run_id": "fb97d9a49534",
+ "run_id": "78e270798335",
  "snapshot": {
   "cards": {
    "1.1": "75e7efd3a421",
@@ -258,7 +258,7 @@
    "19.15": "0f41cc3eb304",
    "19.16": "7759f2683f3b",
    "19.17": "eadbfae63fea",
-   "19.18": "1bd4589d8fa0",
+   "19.18": "6ef432fc5295",
    "19.19": "e1d8945b50c2",
    "19.2": "4e3412d55ee6",
    "19.3": "a10764df0ed8",

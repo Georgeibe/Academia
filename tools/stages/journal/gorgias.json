@@ -481,7 +481,7 @@
     "burnet": 26280,
     "mtp": 404
    },
-   "commit": "d961cd12",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 0,
     "fixed": 16,
@@ -489,7 +489,7 @@
     "unresolved": 0
    },
    "data": {
-    "gorgias.json": "fd35463cfb49"
+    "gorgias.json": "4f327f2dfd4f"
    },
    "date": "2026-12-23",
    "decisions_sha": "ad1ad667026a",
@@ -578,7 +578,7 @@
     }
    ],
    "receipt_sha": "db171214ba36",
-   "reports_confirmed": "2026-12-23T18:10:13",
+   "reports_confirmed": "2026-12-23T21:52:09",
    "rules": {
     "tools/text_corrections.tsv": "5173de25aa0a"
    },
@@ -1911,14 +1911,14 @@
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
     "tools/tr_moves.py": "e8f69e8e9c44",
-    "tools/tr_read.py": "897a994a104d"
+    "tools/tr_read.py": "b297a6e6369d"
    },
    "checked": {
     "cuts": 1616,
     "speakers": 1616,
     "speech_cuts": 1616
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 70,
     "fixed": 192,
@@ -1926,7 +1926,7 @@
     "unresolved": 0
    },
    "data": {
-    "gorgias.json": "75636f72b3b3"
+    "gorgias.json": "4f327f2dfd4f"
    },
    "date": "2026-12-23",
    "decisions_sha": "8a58d6e1e51a",
@@ -1967,7 +1967,7 @@
        "sha": "a53075480a9b"
       }
      },
-     "run_id": "41f47bd06c9f",
+     "run_id": "ad16eb85fc65",
      "sources": {
       "perseus_grc": {
        "sha": "3077dca55b53"
@@ -2007,7 +2007,7 @@
        "sha": "0901146dd8ad"
       }
      },
-     "run_id": "41f47bd06c9f",
+     "run_id": "ad16eb85fc65",
      "sources": {
       "perseus_grc": {
        "sha": "3077dca55b53"
@@ -2035,9 +2035,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 1616,
-       "key": "be02af2e70c4",
-       "log_sha": "91133473a9c5",
-       "reused": "disk"
+       "key": "fcefd228e367",
+       "log_sha": "0e59a15eb2fd"
       }
      },
      "program": "tools/tr_align.py",
@@ -2045,15 +2044,15 @@
      "reports": {
       "gorgias": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/gorgias/A05/gorgias/cuts.log",
-       "sha": "91133473a9c5"
+       "sha": "0e59a15eb2fd"
       }
      },
-     "run_id": "41f47bd06c9f",
+     "run_id": "ad16eb85fc65",
      "sources": {}
     }
    ],
-   "receipt_sha": "3e3da90390a3",
-   "reports_confirmed": "2026-12-23T19:32:52",
+   "receipt_sha": "863eaebd3d2c",
+   "reports_confirmed": "2026-12-23T21:52:14",
    "rules": {
     "tools/tr_section_moves.tsv": "2307e67708fb",
     "tools/tr_typos.tsv": "99a3da9eacc5"
@@ -3700,7 +3699,7 @@
     "lemming": 26476,
     "morpheus": 26476
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 297,
     "fixed": 16,
@@ -3708,7 +3707,7 @@
     "unresolved": 0
    },
    "data": {
-    "gorgias.json": "75636f72b3b3"
+    "gorgias.json": "4f327f2dfd4f"
    },
    "date": "2026-12-23",
    "decisions_sha": "4beb081cd72c",
@@ -3803,7 +3802,7 @@
     }
    ],
    "receipt_sha": "67a2e64da7d4",
-   "reports_confirmed": "2026-12-23T19:32:52",
+   "reports_confirmed": "2026-12-23T21:52:15",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "918deed588c9"
@@ -4669,7 +4668,7 @@
    "checked": {
     "new_lemmas": 1828
    },
-   "commit": "330b2acc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 132,
     "fixed": 0,
@@ -4677,11 +4676,12 @@
     "unresolved": 0
    },
    "data": {
-    "gorgias.json": "4b7a8d4ef2a2"
+    "gorgias.json": "4f327f2dfd4f"
    },
    "date": "2026-12-23",
    "decisions_sha": "46171f58cac5",
    "evidence": "tools/stages/evidence/gorgias/A08.decisions.tsv",
+   "imports": {},
    "items_sha": "18f9c6b0372b",
    "mode": "delta",
    "producers": [
@@ -4709,7 +4709,7 @@
     }
    ],
    "receipt_sha": "d1bb7b8dd66e",
-   "reports_confirmed": "2026-12-23T10:56:19",
+   "reports_confirmed": "2026-12-23T21:52:16",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -7484,9 +7484,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 29546
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "data": {
-    "gorgias.json": "75636f72b3b3"
+    "gorgias.json": "4f327f2dfd4f"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/gorgias/A10.log",
@@ -7500,12 +7500,12 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "6d130a0a33ee",
+   "log_sha": "1091f1762d0a",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "3460e19bb674",
     "tools/prep_case_fixes.tsv": "e3b0c44298fc",
-    "tools/role_fixes.tsv": "a457ba2a9aea",
+    "tools/role_fixes.tsv": "3365dca477d1",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -9561,7 +9561,7 @@
      "457.3": "73c2615a40ad",
      "457.4": "c42a013f2c51",
      "457.5": "2159f45e1dd9",
-     "458.1": "c286502b854f",
+     "458.1": "dd2e88026afc",
      "458.2": "06e25bb28723",
      "458.3": "0a3df134dbc3",
      "458.4": "e5295e79e6e5",
@@ -12501,21 +12501,21 @@
    "checked": {
     "grammar": 404
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
-    "accepted": 129,
+    "accepted": 130,
     "fixed": 32,
-    "found": 161,
+    "found": 162,
     "unresolved": 0
    },
    "data": {
-    "gorgias.json": "75636f72b3b3"
+    "gorgias.json": "4f327f2dfd4f"
    },
    "date": "2026-12-23",
-   "decisions_sha": "af7ad28dc588",
+   "decisions_sha": "b401b2be0534",
    "evidence": "tools/stages/evidence/gorgias/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "21af3df6c542",
+   "items_sha": "983b00b8361d",
    "mode": "delta",
    "producers": [
     {
@@ -12550,12 +12550,12 @@
        "sha": "de320c2441dd"
       }
      },
-     "run_id": "b158d23484e6",
+     "run_id": "09b03d61a5dc",
      "sources": {}
     }
    ],
-   "receipt_sha": "3ce80e82e558",
-   "reports_confirmed": "2026-12-23T19:32:53",
+   "receipt_sha": "4b21608f3dc1",
+   "reports_confirmed": "2026-12-23T21:52:16",
    "rules": {
     "tools/token_fixes.tsv": "918deed588c9"
    },
@@ -13021,7 +13021,7 @@
      "457.3": "73c2615a40ad",
      "457.4": "c42a013f2c51",
      "457.5": "2159f45e1dd9",
-     "458.1": "c286502b854f",
+     "458.1": "dd2e88026afc",
      "458.2": "06e25bb28723",
      "458.3": "0a3df134dbc3",
      "458.4": "e5295e79e6e5",

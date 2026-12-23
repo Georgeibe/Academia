@@ -11,7 +11,7 @@
    "checked": {
     "align": 36146
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 67,
     "fixed": 5,
@@ -21,8 +21,8 @@
    "data": {
     "memorabilia-1.json": "41d42596e8c7",
     "memorabilia-2.json": "4109392ec852",
-    "memorabilia-3.json": "3c49df5be494",
-    "memorabilia-4.json": "70a23699821e"
+    "memorabilia-3.json": "bb1b3c164106",
+    "memorabilia-4.json": "694801ff7378"
    },
    "date": "2026-12-23",
    "decisions_sha": "f5fc104ca10b",
@@ -83,7 +83,7 @@
     }
    ],
    "receipt_sha": "374fafaf549d",
-   "reports_confirmed": "2026-12-23T19:33:40",
+   "reports_confirmed": "2026-12-23T21:53:06",
    "rules": {},
    "snapshot": {
     "greek": {
@@ -716,7 +716,7 @@
     "print": 35824,
     "punct": 35824
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 387,
     "fixed": 4,
@@ -726,8 +726,8 @@
    "data": {
     "memorabilia-1.json": "41d42596e8c7",
     "memorabilia-2.json": "4109392ec852",
-    "memorabilia-3.json": "3c49df5be494",
-    "memorabilia-4.json": "70a23699821e"
+    "memorabilia-3.json": "bb1b3c164106",
+    "memorabilia-4.json": "694801ff7378"
    },
    "date": "2026-12-23",
    "decisions_sha": "9abcba956a65",
@@ -1029,7 +1029,7 @@
     }
    ],
    "receipt_sha": "3f82bc0cbf98",
-   "reports_confirmed": "2026-12-23T19:33:40",
+   "reports_confirmed": "2026-12-23T21:53:07",
    "rules": {
     "tools/text_corrections.tsv": "a7520a2a30aa"
    },
@@ -2302,12 +2302,12 @@
     "stages.py:tr_read": "4321d8ec0baf",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_read.py": "897a994a104d"
+    "tools/tr_read.py": "b297a6e6369d"
    },
    "checked": {
     "cuts": 1824
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 276,
     "fixed": 1,
@@ -2317,8 +2317,8 @@
    "data": {
     "memorabilia-1.json": "41d42596e8c7",
     "memorabilia-2.json": "4109392ec852",
-    "memorabilia-3.json": "3c49df5be494",
-    "memorabilia-4.json": "70a23699821e"
+    "memorabilia-3.json": "bb1b3c164106",
+    "memorabilia-4.json": "694801ff7378"
    },
    "date": "2026-12-23",
    "decisions_sha": "004d8c869c95",
@@ -2353,7 +2353,7 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 432,
-       "key": "d4fed1d62e9b",
+       "key": "88abb1e0d9bb",
        "log_sha": "dbe748bfa879"
       },
       "memorabilia-2": {
@@ -2362,7 +2362,7 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 456,
-       "key": "d4fed1d62e9b",
+       "key": "88abb1e0d9bb",
        "log_sha": "15c7e7979976"
       },
       "memorabilia-3": {
@@ -2371,7 +2371,7 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 528,
-       "key": "d4fed1d62e9b",
+       "key": "88abb1e0d9bb",
        "log_sha": "fd81b83752e2"
       },
       "memorabilia-4": {
@@ -2380,7 +2380,7 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 408,
-       "key": "d4fed1d62e9b",
+       "key": "88abb1e0d9bb",
        "log_sha": "6bc5267d67dd"
       }
      },
@@ -2404,12 +2404,12 @@
        "sha": "6bc5267d67dd"
       }
      },
-     "run_id": "9d164cf5a86d",
+     "run_id": "4e0048ad1e4f",
      "sources": {}
     }
    ],
-   "receipt_sha": "f96042b30b06",
-   "reports_confirmed": "2026-12-23T19:33:44",
+   "receipt_sha": "8feeef7091c9",
+   "reports_confirmed": "2026-12-23T21:53:11",
    "rules": {
     "tools/tr_section_moves.tsv": "e3b0c44298fc",
     "tools/tr_typos.tsv": "c32c4ccfb83c"
@@ -4877,26 +4877,26 @@
     "lemming": 36147,
     "morpheus": 36147
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
-    "accepted": 341,
+    "accepted": 348,
     "fixed": 1,
-    "found": 342,
+    "found": 349,
     "unresolved": 0
    },
    "data": {
     "memorabilia-1.json": "41d42596e8c7",
     "memorabilia-2.json": "4109392ec852",
-    "memorabilia-3.json": "3c49df5be494",
-    "memorabilia-4.json": "70a23699821e"
+    "memorabilia-3.json": "bb1b3c164106",
+    "memorabilia-4.json": "694801ff7378"
    },
    "date": "2026-12-23",
-   "decisions_sha": "3b5e57fea9c2",
+   "decisions_sha": "8cdb5c5d80e0",
    "evidence": "tools/stages/evidence/memorabilia/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "b77f5f8e9d6d",
+   "items_sha": "3ad77c2398f3",
    "mode": "delta",
    "producers": [
     {
@@ -4923,7 +4923,8 @@
        "exit": 0,
        "expected": 8062,
        "key": "bd243bfef13b",
-       "log_sha": "1f41d39796f0"
+       "log_sha": "1f41d39796f0",
+       "reused": "disk"
       },
       "memorabilia-2": {
        "checked": 9096,
@@ -4942,7 +4943,8 @@
        "exit": 0,
        "expected": 9551,
        "key": "088e8b8989c8",
-       "log_sha": "86c4b110f01b"
+       "log_sha": "86c4b110f01b",
+       "reused": "disk"
       },
       "memorabilia-4": {
        "checked": 9438,
@@ -4950,9 +4952,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 9438,
-       "key": "df7a71829789",
-       "log_sha": "0e638a1cf99a",
-       "reused": "disk"
+       "key": "86baf30e953f",
+       "log_sha": "0e638a1cf99a"
       }
      },
      "program": "tools/morph_check.py",
@@ -4972,10 +4973,10 @@
       },
       "memorabilia-4": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/memorabilia/A06/memorabilia-4/morph.tsv",
-       "sha": "ffa4821806f7"
+       "sha": "0dcb8a80160a"
       }
      },
-     "run_id": "7b19384be51b",
+     "run_id": "97a7aa89c262",
      "sources": {
       "morpheus:memorabilia-1": {
        "sha": "e7c5f1c318a3"
@@ -5016,7 +5017,8 @@
        "exit": 0,
        "expected": 8062,
        "key": "19265ed51a57",
-       "log_sha": "5432e94646f5"
+       "log_sha": "5432e94646f5",
+       "reused": "disk"
       },
       "memorabilia-2": {
        "checked": 9096,
@@ -5035,7 +5037,8 @@
        "exit": 0,
        "expected": 9551,
        "key": "8694a32ffec1",
-       "log_sha": "6347a0f3252b"
+       "log_sha": "6347a0f3252b",
+       "reused": "disk"
       },
       "memorabilia-4": {
        "checked": 9438,
@@ -5043,9 +5046,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 9438,
-       "key": "567b9465e2c2",
-       "log_sha": "bb2892675736",
-       "reused": "disk"
+       "key": "7de8da262d5a",
+       "log_sha": "c1add3ba6e01"
       }
      },
      "program": "tools/eval/lemming_six.py",
@@ -5068,7 +5070,7 @@
        "sha": "5a0e2f61aa21"
       }
      },
-     "run_id": "7b19384be51b",
+     "run_id": "97a7aa89c262",
      "sources": {
       "lemming_db:memorabilia-1": {
        "sha": "8c2d65794591"
@@ -5097,11 +5099,11 @@
      }
     }
    ],
-   "receipt_sha": "ac50f0ca0233",
-   "reports_confirmed": "2026-12-23T19:33:44",
+   "receipt_sha": "b6c2e34a5169",
+   "reports_confirmed": "2026-12-23T21:53:11",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "e9c446bfa7ce"
+    "tools/token_fixes.tsv": "4c2c6e2582a9"
    },
    "snapshot": {
     "cards": {
@@ -5623,7 +5625,7 @@
      "4:2.8": "624d6deb4d6f",
      "4:2.9": "e18716f663f9",
      "4:3.1": "86eda8122198",
-     "4:3.10": "9c56e59f16d7",
+     "4:3.10": "e3f3038abf30",
      "4:3.11": "d468c59d3168",
      "4:3.12": "30a0dfbf3def",
      "4:3.13": "b12045133c8a",
@@ -5730,12 +5732,12 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "data": {
     "memorabilia-1.json": "41d42596e8c7",
     "memorabilia-2.json": "4109392ec852",
-    "memorabilia-3.json": "3c49df5be494",
-    "memorabilia-4.json": "70a23699821e"
+    "memorabilia-3.json": "bb1b3c164106",
+    "memorabilia-4.json": "694801ff7378"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/memorabilia/A07.log",
@@ -5746,7 +5748,7 @@
    "imports": {
     "tools/lemma_entries.py": "e1324e9f83f2"
    },
-   "log_sha": "ab4333a79a66",
+   "log_sha": "5a4110cb189b",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "e3b0c44298fc"
    },
@@ -6270,7 +6272,7 @@
      "4:2.8": "624d6deb4d6f",
      "4:2.9": "e18716f663f9",
      "4:3.1": "86eda8122198",
-     "4:3.10": "9c56e59f16d7",
+     "4:3.10": "e3f3038abf30",
      "4:3.11": "d468c59d3168",
      "4:3.12": "30a0dfbf3def",
      "4:3.13": "b12045133c8a",
@@ -6375,7 +6377,7 @@
    "checked": {
     "new_lemmas": 5047
    },
-   "commit": "330b2acc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 380,
     "fixed": 0,
@@ -6383,14 +6385,15 @@
     "unresolved": 0
    },
    "data": {
-    "memorabilia-1.json": "709a1ac9dfef",
-    "memorabilia-2.json": "e4af1a311d57",
-    "memorabilia-3.json": "4d07fe0dc8de",
-    "memorabilia-4.json": "37a1a3753dce"
+    "memorabilia-1.json": "41d42596e8c7",
+    "memorabilia-2.json": "4109392ec852",
+    "memorabilia-3.json": "bb1b3c164106",
+    "memorabilia-4.json": "694801ff7378"
    },
    "date": "2026-12-23",
    "decisions_sha": "0467cc35f6be",
    "evidence": "tools/stages/evidence/memorabilia/A08.decisions.tsv",
+   "imports": {},
    "items_sha": "26fbba12f0b2",
    "mode": "delta",
    "producers": [
@@ -6433,7 +6436,7 @@
     }
    ],
    "receipt_sha": "9f0f5184b631",
-   "reports_confirmed": "2026-12-23T10:56:31",
+   "reports_confirmed": "2026-12-23T21:53:12",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -11586,12 +11589,12 @@
     "provenance": 36147,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "data": {
     "memorabilia-1.json": "41d42596e8c7",
     "memorabilia-2.json": "4109392ec852",
-    "memorabilia-3.json": "3c49df5be494",
-    "memorabilia-4.json": "70a23699821e"
+    "memorabilia-3.json": "bb1b3c164106",
+    "memorabilia-4.json": "694801ff7378"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/memorabilia/A09.log",
@@ -11602,7 +11605,7 @@
    "imports": {
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "89382c698ca4",
+   "log_sha": "072a632c7a14",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -12126,7 +12129,7 @@
      "4:2.8": "624d6deb4d6f",
      "4:2.9": "e18716f663f9",
      "4:3.1": "86eda8122198",
-     "4:3.10": "9c56e59f16d7",
+     "4:3.10": "e3f3038abf30",
      "4:3.11": "d468c59d3168",
      "4:3.12": "30a0dfbf3def",
      "4:3.13": "b12045133c8a",
@@ -12736,7 +12739,7 @@
      "4:2.8": "0d9721a98922",
      "4:2.9": "bcb58f7f78e9",
      "4:3.1": "9bb91c85e06b",
-     "4:3.10": "551eef4e939a",
+     "4:3.10": "190349b49299",
      "4:3.11": "eb002a7145ef",
      "4:3.12": "a5947b1b4128",
      "4:3.13": "ec99cf81647b",
@@ -12850,12 +12853,12 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 41905
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "data": {
     "memorabilia-1.json": "41d42596e8c7",
     "memorabilia-2.json": "4109392ec852",
-    "memorabilia-3.json": "3c49df5be494",
-    "memorabilia-4.json": "70a23699821e"
+    "memorabilia-3.json": "bb1b3c164106",
+    "memorabilia-4.json": "694801ff7378"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/memorabilia/A10.log",
@@ -12869,12 +12872,12 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "c8819b6e747f",
+   "log_sha": "183696aebe1f",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "1d229c02e22a",
     "tools/prep_case_fixes.tsv": "77176f967fb8",
-    "tools/role_fixes.tsv": "09f69e8921af",
+    "tools/role_fixes.tsv": "b3c021906673",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -17162,7 +17165,7 @@
      "3:5.16": "eb3033f1459a",
      "3:5.17": "cd6e73a886da",
      "3:5.18": "ad8688b4d3c8",
-     "3:5.19": "e733d678902c",
+     "3:5.19": "d16c399dbd4b",
      "3:5.2": "8da38cafa418",
      "3:5.20": "f88260afca97",
      "3:5.21": "2f381ec234a5",
@@ -17219,7 +17222,7 @@
      "3:8.9": "61a450cf92ce",
      "3:9.1": "53d08cdf7acc",
      "3:9.10": "24d8fcfc1079",
-     "3:9.11": "3c343e6fea80",
+     "3:9.11": "eef7b845f035",
      "3:9.12": "e6bcdcc883f5",
      "3:9.13": "6bfb709d5fc3",
      "3:9.14": "75df9c252e4a",
@@ -17278,7 +17281,7 @@
      "4:2.8": "100f20f595bb",
      "4:2.9": "9fcc9166d2dd",
      "4:3.1": "46f271ac86ae",
-     "4:3.10": "c701448337e6",
+     "4:3.10": "3e463a51c5fd",
      "4:3.11": "b805b7436833",
      "4:3.12": "ab742d5e466f",
      "4:3.13": "43339000f38d",
@@ -24313,24 +24316,24 @@
    "checked": {
     "grammar": 608
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
-    "accepted": 176,
+    "accepted": 179,
     "fixed": 0,
-    "found": 176,
+    "found": 179,
     "unresolved": 0
    },
    "data": {
     "memorabilia-1.json": "41d42596e8c7",
     "memorabilia-2.json": "4109392ec852",
-    "memorabilia-3.json": "3c49df5be494",
-    "memorabilia-4.json": "70a23699821e"
+    "memorabilia-3.json": "bb1b3c164106",
+    "memorabilia-4.json": "694801ff7378"
    },
    "date": "2026-12-23",
-   "decisions_sha": "554d9ee3acea",
+   "decisions_sha": "8312fb6d4e9e",
    "evidence": "tools/stages/evidence/memorabilia/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "99823115782b",
+   "items_sha": "0689ea1a87b0",
    "mode": "delta",
    "producers": [
     {
@@ -24344,7 +24347,7 @@
      "error": "",
      "exit": 0,
      "expected": 608,
-     "found": 65,
+     "found": 64,
      "imports": {
       "tools/detect_grammar.py": "2bb98408d47a"
      },
@@ -24384,7 +24387,7 @@
        "exit": 0,
        "expected": 136,
        "key": null,
-       "log_sha": "d8cdda31921d"
+       "log_sha": "08ae77a31ea7"
       }
      },
      "program": "tools/detect_grammar.py",
@@ -24404,17 +24407,17 @@
       },
       "memorabilia-4": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/memorabilia/A12/memorabilia-4/grammar.log",
-       "sha": "d8cdda31921d"
+       "sha": "08ae77a31ea7"
       }
      },
-     "run_id": "a0f28766800d",
+     "run_id": "bf7958829c42",
      "sources": {}
     }
    ],
-   "receipt_sha": "dd627784f01e",
-   "reports_confirmed": "2026-12-23T19:33:45",
+   "receipt_sha": "880c03f00dc1",
+   "reports_confirmed": "2026-12-23T21:53:13",
    "rules": {
-    "tools/token_fixes.tsv": "e9c446bfa7ce"
+    "tools/token_fixes.tsv": "4c2c6e2582a9"
    },
    "snapshot": {
     "cards": {
@@ -24936,7 +24939,7 @@
      "4:2.8": "624d6deb4d6f",
      "4:2.9": "e18716f663f9",
      "4:3.1": "86eda8122198",
-     "4:3.10": "9c56e59f16d7",
+     "4:3.10": "e3f3038abf30",
      "4:3.11": "d468c59d3168",
      "4:3.12": "30a0dfbf3def",
      "4:3.13": "b12045133c8a",
@@ -25430,7 +25433,7 @@
      "3:5.16": "eb3033f1459a",
      "3:5.17": "cd6e73a886da",
      "3:5.18": "ad8688b4d3c8",
-     "3:5.19": "e733d678902c",
+     "3:5.19": "d16c399dbd4b",
      "3:5.2": "8da38cafa418",
      "3:5.20": "f88260afca97",
      "3:5.21": "2f381ec234a5",
@@ -25487,7 +25490,7 @@
      "3:8.9": "61a450cf92ce",
      "3:9.1": "53d08cdf7acc",
      "3:9.10": "24d8fcfc1079",
-     "3:9.11": "3c343e6fea80",
+     "3:9.11": "eef7b845f035",
      "3:9.12": "e6bcdcc883f5",
      "3:9.13": "6bfb709d5fc3",
      "3:9.14": "75df9c252e4a",
@@ -25546,7 +25549,7 @@
      "4:2.8": "100f20f595bb",
      "4:2.9": "9fcc9166d2dd",
      "4:3.1": "46f271ac86ae",
-     "4:3.10": "c701448337e6",
+     "4:3.10": "3e463a51c5fd",
      "4:3.11": "b805b7436833",
      "4:3.12": "ab742d5e466f",
      "4:3.13": "43339000f38d",

@@ -1,5 +1,5 @@
 {
- "commit": "d961cd12",
+ "commit": "ca730cbd",
  "data": {
   "alcibiades.json": "1e0f759cb41b"
  },
@@ -28,7 +28,8 @@
      "exit": 0,
      "expected": 10370,
      "key": "f4680f40ff36",
-     "log_sha": "319cc58498da"
+     "log_sha": "319cc58498da",
+     "reused": "disk"
     }
    },
    "program": "tools/morph_check.py",
@@ -39,7 +40,7 @@
      "sha": "0c45b0273b84"
     }
    },
-   "run_id": "738100127b82",
+   "run_id": "63433e3bcf44",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -68,7 +69,8 @@
      "exit": 0,
      "expected": 10370,
      "key": "bb7aa6a4a186",
-     "log_sha": "a9e95c4c231a"
+     "log_sha": "a9e95c4c231a",
+     "reused": "disk"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -79,7 +81,7 @@
      "sha": "9b8dde227f79"
     }
    },
-   "run_id": "738100127b82",
+   "run_id": "63433e3bcf44",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -90,7 +92,7 @@
    }
   }
  ],
- "run_id": "738100127b82",
+ "run_id": "63433e3bcf44",
  "snapshot": {
   "cards": {
    "103.1": "62e1f8b2c9ea",

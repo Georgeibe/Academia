@@ -11,7 +11,7 @@
    "checked": {
     "align": 9577
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 16,
     "fixed": 0,
@@ -56,7 +56,7 @@
     }
    ],
    "receipt_sha": "edcc870b69e4",
-   "reports_confirmed": "2026-12-23T19:33:48",
+   "reports_confirmed": "2026-12-23T21:53:15",
    "rules": {},
    "snapshot": {
     "greek": {
@@ -277,7 +277,7 @@
     "print": 9536,
     "punct": 9536
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 106,
     "fixed": 0,
@@ -419,7 +419,7 @@
     }
    ],
    "receipt_sha": "272c603bd01e",
-   "reports_confirmed": "2026-12-23T19:33:49",
+   "reports_confirmed": "2026-12-23T21:53:16",
    "rules": {
     "tools/text_corrections.tsv": "7757cde822a2"
    },
@@ -862,12 +862,12 @@
     "stages.py:tr_read": "4321d8ec0baf",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_read.py": "897a994a104d"
+    "tools/tr_read.py": "b297a6e6369d"
    },
    "checked": {
     "cuts": 588
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 62,
     "fixed": 0,
@@ -908,7 +908,8 @@
        "exit": 0,
        "expected": 588,
        "key": "fca2e5c85c72",
-       "log_sha": "842859bc806b"
+       "log_sha": "842859bc806b",
+       "reused": "disk"
       }
      },
      "program": "tools/tr_align.py",
@@ -919,12 +920,12 @@
        "sha": "842859bc806b"
       }
      },
-     "run_id": "ccfc9ac6a2aa",
+     "run_id": "7c7f1cb9745b",
      "sources": {}
     }
    ],
-   "receipt_sha": "29e59e418678",
-   "reports_confirmed": "2026-12-23T19:33:50",
+   "receipt_sha": "23b36440be75",
+   "reports_confirmed": "2026-12-23T21:53:17",
    "rules": {
     "tools/tr_section_moves.tsv": "e3b0c44298fc",
     "tools/tr_typos.tsv": "0b88f998cbeb"
@@ -1741,7 +1742,7 @@
     "lemming": 9578,
     "morpheus": 9578
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 144,
     "fixed": 0,
@@ -1844,7 +1845,7 @@
     }
    ],
    "receipt_sha": "ccb2f1ea7cf2",
-   "reports_confirmed": "2026-12-23T19:33:50",
+   "reports_confirmed": "2026-12-23T21:53:17",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "cd2cafc4fbef"
@@ -2294,7 +2295,7 @@
    "checked": {
     "new_lemmas": 1476
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 112,
     "fixed": 0,
@@ -2335,7 +2336,7 @@
     }
    ],
    "receipt_sha": "f0bf81e80ad2",
-   "reports_confirmed": "2026-12-23T19:33:51",
+   "reports_confirmed": "2026-12-23T21:53:18",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -7635,7 +7636,7 @@
    "checked": {
     "grammar": 196
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 123,
     "fixed": 0,
@@ -7689,7 +7690,7 @@
     }
    ],
    "receipt_sha": "e3eb8794ac30",
-   "reports_confirmed": "2026-12-23T19:33:51",
+   "reports_confirmed": "2026-12-23T21:53:18",
    "rules": {
     "tools/token_fixes.tsv": "cd2cafc4fbef"
    },

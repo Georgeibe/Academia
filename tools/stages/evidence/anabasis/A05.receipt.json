@@ -1,13 +1,13 @@
 {
- "commit": "6c2f33aa",
+ "commit": "ca730cbd",
  "data": {
-  "anabasis-1.json": "2d2ccfd076b9",
-  "anabasis-2.json": "2c6f8959cbe6",
-  "anabasis-3.json": "bc8752a7f76d",
+  "anabasis-1.json": "0b5db28b837c",
+  "anabasis-2.json": "4fe41795ed3f",
+  "anabasis-3.json": "1b2f912c587a",
   "anabasis-4.json": "cfe8955e24a7",
-  "anabasis-5.json": "e431bf6cbc35",
+  "anabasis-5.json": "ee4c974212a0",
   "anabasis-6.json": "6674edb37953",
-  "anabasis-7.json": "39b327d1f878"
+  "anabasis-7.json": "75a78ebd8616"
  },
  "date": "2026-12-23",
  "items_sha": "497e4d7ac584",
@@ -41,7 +41,8 @@
      "exit": 0,
      "expected": 615,
      "key": "975fcc6a197d",
-     "log_sha": "fb8cf822ffc6"
+     "log_sha": "fb8cf822ffc6",
+     "reused": "disk"
     },
     "anabasis-2": {
      "checked": 519,
@@ -50,7 +51,8 @@
      "exit": 0,
      "expected": 519,
      "key": "975fcc6a197d",
-     "log_sha": "dd988e7ba4b8"
+     "log_sha": "dd988e7ba4b8",
+     "reused": "disk"
     },
     "anabasis-3": {
      "checked": 519,
@@ -59,7 +61,8 @@
      "exit": 0,
      "expected": 519,
      "key": "975fcc6a197d",
-     "log_sha": "a79dff3960be"
+     "log_sha": "a79dff3960be",
+     "reused": "disk"
     },
     "anabasis-4": {
      "checked": 690,
@@ -68,7 +71,8 @@
      "exit": 0,
      "expected": 690,
      "key": "975fcc6a197d",
-     "log_sha": "96ef3dfd711a"
+     "log_sha": "96ef3dfd711a",
+     "reused": "disk"
     },
     "anabasis-5": {
      "checked": 657,
@@ -77,7 +81,8 @@
      "exit": 0,
      "expected": 657,
      "key": "975fcc6a197d",
-     "log_sha": "0c9a96fc0251"
+     "log_sha": "0c9a96fc0251",
+     "reused": "disk"
     },
     "anabasis-6": {
      "checked": 525,
@@ -86,7 +91,8 @@
      "exit": 0,
      "expected": 525,
      "key": "975fcc6a197d",
-     "log_sha": "6df010f268d6"
+     "log_sha": "6df010f268d6",
+     "reused": "disk"
     },
     "anabasis-7": {
      "checked": 882,
@@ -95,7 +101,8 @@
      "exit": 0,
      "expected": 882,
      "key": "975fcc6a197d",
-     "log_sha": "98b9356e6b56"
+     "log_sha": "98b9356e6b56",
+     "reused": "disk"
     }
    },
    "program": "tools/tr_align.py",
@@ -130,11 +137,11 @@
      "sha": "98b9356e6b56"
     }
    },
-   "run_id": "3ce1c19947fc",
+   "run_id": "b16df9aeb348",
    "sources": {}
   }
  ],
- "run_id": "3ce1c19947fc",
+ "run_id": "b16df9aeb348",
  "snapshot": {
   "greek": {
    "1:1.1": "cac18b1ffeaa",

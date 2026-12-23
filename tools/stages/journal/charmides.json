@@ -195,7 +195,7 @@
     "burnet": 8322,
     "mtp": 118
    },
-   "commit": "d961cd12",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 0,
     "fixed": 14,
@@ -292,7 +292,7 @@
     }
    ],
    "receipt_sha": "38a1a6498561",
-   "reports_confirmed": "2026-12-23T18:09:49",
+   "reports_confirmed": "2026-12-23T21:51:55",
    "rules": {
     "tools/text_corrections.tsv": "f0a73cc105d3"
    },
@@ -767,14 +767,14 @@
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
     "tools/tr_moves.py": "e8f69e8e9c44",
-    "tools/tr_read.py": "897a994a104d"
+    "tools/tr_read.py": "b297a6e6369d"
    },
    "checked": {
     "cuts": 472,
     "speakers": 472,
     "speech_cuts": 472
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 43,
     "fixed": 204,
@@ -823,7 +823,7 @@
        "sha": "321757243afe"
       }
      },
-     "run_id": "17b9db63a2ef",
+     "run_id": "20fae24eac11",
      "sources": {
       "perseus_grc": {
        "sha": "3cb4c59674f6"
@@ -863,7 +863,7 @@
        "sha": "fb3271dc8195"
       }
      },
-     "run_id": "17b9db63a2ef",
+     "run_id": "20fae24eac11",
      "sources": {
       "perseus_grc": {
        "sha": "3cb4c59674f6"
@@ -891,9 +891,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 472,
-       "key": "6bf09051d7a9",
-       "log_sha": "db5288885182",
-       "reused": "disk"
+       "key": "94b0924e2449",
+       "log_sha": "db5288885182"
       }
      },
      "program": "tools/tr_align.py",
@@ -904,12 +903,12 @@
        "sha": "db5288885182"
       }
      },
-     "run_id": "17b9db63a2ef",
+     "run_id": "20fae24eac11",
      "sources": {}
     }
    ],
-   "receipt_sha": "efc6e611d713",
-   "reports_confirmed": "2026-12-23T19:32:37",
+   "receipt_sha": "78221f64e3ba",
+   "reports_confirmed": "2026-12-23T21:51:56",
    "rules": {
     "tools/tr_section_moves.tsv": "8211ea2fb5e9",
     "tools/tr_typos.tsv": "4ee8e8b7d0e6"
@@ -1412,7 +1411,7 @@
     "lemming": 8397,
     "morpheus": 8397
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 227,
     "fixed": 14,
@@ -1515,7 +1514,7 @@
     }
    ],
    "receipt_sha": "e157d80fea7b",
-   "reports_confirmed": "2026-12-23T19:32:38",
+   "reports_confirmed": "2026-12-23T21:51:57",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "e078c3f444bf"
@@ -1809,7 +1808,7 @@
    "checked": {
     "new_lemmas": 877
    },
-   "commit": "330b2acc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 82,
     "fixed": 1,
@@ -1817,11 +1816,12 @@
     "unresolved": 0
    },
    "data": {
-    "charmides.json": "fcfa77e44bc8"
+    "charmides.json": "c8174a36b49a"
    },
    "date": "2026-12-23",
    "decisions_sha": "f011bcad20ed",
    "evidence": "tools/stages/evidence/charmides/A08.decisions.tsv",
+   "imports": {},
    "items_sha": "8d49f34524af",
    "mode": "delta",
    "producers": [
@@ -1849,7 +1849,7 @@
     }
    ],
    "receipt_sha": "0365d9c9e5a1",
-   "reports_confirmed": "2026-12-23T10:56:14",
+   "reports_confirmed": "2026-12-23T21:51:57",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -5173,7 +5173,7 @@
    "checked": {
     "grammar": 118
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 50,
     "fixed": 28,
@@ -5227,7 +5227,7 @@
     }
    ],
    "receipt_sha": "c4c87b192be1",
-   "reports_confirmed": "2026-12-23T19:32:39",
+   "reports_confirmed": "2026-12-23T21:51:58",
    "rules": {
     "tools/token_fixes.tsv": "e078c3f444bf"
    },

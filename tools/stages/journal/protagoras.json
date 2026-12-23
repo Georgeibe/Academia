@@ -342,7 +342,7 @@
     "burnet": 17553,
     "mtp": 265
    },
-   "commit": "d961cd12",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 0,
     "fixed": 9,
@@ -439,7 +439,7 @@
     }
    ],
    "receipt_sha": "288dac18d934",
-   "reports_confirmed": "2026-12-23T18:09:59",
+   "reports_confirmed": "2026-12-23T21:52:01",
    "rules": {
     "tools/text_corrections.tsv": "d443b96cc0ca"
    },
@@ -1355,14 +1355,14 @@
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
     "tools/tr_moves.py": "e8f69e8e9c44",
-    "tools/tr_read.py": "897a994a104d"
+    "tools/tr_read.py": "b297a6e6369d"
    },
    "checked": {
     "cuts": 1060,
     "speakers": 1060,
     "speech_cuts": 1060
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 35,
     "fixed": 3,
@@ -1411,7 +1411,7 @@
        "sha": "faf05f9065ce"
       }
      },
-     "run_id": "cbc7f1d1fcd9",
+     "run_id": "c9c65567a356",
      "sources": {
       "perseus_grc": {
        "sha": "1ff1780c6c39"
@@ -1451,7 +1451,7 @@
        "sha": "bd215acd63b3"
       }
      },
-     "run_id": "cbc7f1d1fcd9",
+     "run_id": "c9c65567a356",
      "sources": {
       "perseus_grc": {
        "sha": "1ff1780c6c39"
@@ -1479,9 +1479,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 1060,
-       "key": "004a126d14c6",
-       "log_sha": "c3b134f96828",
-       "reused": "disk"
+       "key": "e3593e8903fc",
+       "log_sha": "7d423f17f637"
       }
      },
      "program": "tools/tr_align.py",
@@ -1489,15 +1488,15 @@
      "reports": {
       "protagoras": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/protagoras/A05/protagoras/cuts.log",
-       "sha": "c3b134f96828"
+       "sha": "7d423f17f637"
       }
      },
-     "run_id": "cbc7f1d1fcd9",
+     "run_id": "c9c65567a356",
      "sources": {}
     }
    ],
-   "receipt_sha": "36e6b552f747",
-   "reports_confirmed": "2026-12-23T19:32:43",
+   "receipt_sha": "c2ae0674eeb0",
+   "reports_confirmed": "2026-12-23T21:52:04",
    "rules": {
     "tools/tr_section_moves.tsv": "26730d85f727",
     "tools/tr_typos.tsv": "d0c9998d90f8"
@@ -2588,7 +2587,7 @@
     "lemming": 17687,
     "morpheus": 17687
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 235,
     "fixed": 8,
@@ -2691,7 +2690,7 @@
     }
    ],
    "receipt_sha": "4d5bb399befc",
-   "reports_confirmed": "2026-12-23T19:32:44",
+   "reports_confirmed": "2026-12-23T21:52:04",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "b8e92a1702ca"
@@ -3279,7 +3278,7 @@
    "checked": {
     "new_lemmas": 1660
    },
-   "commit": "330b2acc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 113,
     "fixed": 0,
@@ -3287,11 +3286,12 @@
     "unresolved": 0
    },
    "data": {
-    "protagoras.json": "47f6052e9967"
+    "protagoras.json": "5d7a523e0dce"
    },
    "date": "2026-12-23",
    "decisions_sha": "4f9944f252cf",
    "evidence": "tools/stages/evidence/protagoras/A08.decisions.tsv",
+   "imports": {},
    "items_sha": "ddc33dc5f434",
    "mode": "delta",
    "producers": [
@@ -3319,7 +3319,7 @@
     }
    ],
    "receipt_sha": "a340b0d5081d",
-   "reports_confirmed": "2026-12-23T10:56:16",
+   "reports_confirmed": "2026-12-23T21:52:05",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -9604,7 +9604,7 @@
    "checked": {
     "grammar": 265
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 84,
     "fixed": 17,
@@ -9658,7 +9658,7 @@
     }
    ],
    "receipt_sha": "f6c3e2d0d7a6",
-   "reports_confirmed": "2026-12-23T19:32:44",
+   "reports_confirmed": "2026-12-23T21:52:05",
    "rules": {
     "tools/token_fixes.tsv": "b8e92a1702ca"
    },

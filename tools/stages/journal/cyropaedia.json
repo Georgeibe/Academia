@@ -11,17 +11,17 @@
    "checked": {
     "align": 79754
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
-    "accepted": 140,
+    "accepted": 141,
     "fixed": 0,
-    "found": 140,
+    "found": 141,
     "unresolved": 0
    },
    "data": {
     "cyropaedia-1.json": "ad0d526464d3",
     "cyropaedia-2.json": "ea072f95ba8b",
-    "cyropaedia-3.json": "5a1525f1ee24",
+    "cyropaedia-3.json": "4489455c2de7",
     "cyropaedia-4.json": "2a00fc7ffb3a",
     "cyropaedia-5.json": "98912900e16c",
     "cyropaedia-6.json": "aa590b2659a1",
@@ -29,10 +29,10 @@
     "cyropaedia-8.json": "7657ae750e1d"
    },
    "date": "2026-12-23",
-   "decisions_sha": "e0df079642f0",
+   "decisions_sha": "0344f56c35f9",
    "evidence": "tools/stages/evidence/cyropaedia/A01.decisions.tsv",
    "imports": {},
-   "items_sha": "3208b469f2ab",
+   "items_sha": "f60fe91a4af2",
    "mode": "delta",
    "producers": [
     {
@@ -89,7 +89,7 @@
        "sha": "da14e4829a49"
       }
      },
-     "run_id": "6ffa333b0acb",
+     "run_id": "5419828b4609",
      "sources": {
       "glaux_dir:cyropaedia-1": {
        "sha": "7a8721b5366f"
@@ -118,8 +118,8 @@
      }
     }
    ],
-   "receipt_sha": "5355445e0df9",
-   "reports_confirmed": "2026-12-23T19:33:25",
+   "receipt_sha": "8db5160bbe8b",
+   "reports_confirmed": "2026-12-23T21:52:52",
    "rules": {},
    "snapshot": {
     "greek": {
@@ -405,7 +405,7 @@
      "3:1.4": "ecbeb7681c1c",
      "3:1.40": "9f24b0f16be6",
      "3:1.41": "1caf1e512d8b",
-     "3:1.42": "cdee2a53b0f2",
+     "3:1.42": "7723c9bbb388",
      "3:1.43": "7ef92fb9b3ae",
      "3:1.5": "76bd7dd49ed7",
      "3:1.6": "70816f55f1d2",
@@ -1553,17 +1553,17 @@
     "print": 79286,
     "punct": 79286
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
-    "accepted": 721,
+    "accepted": 724,
     "fixed": 0,
-    "found": 721,
+    "found": 724,
     "unresolved": 0
    },
    "data": {
     "cyropaedia-1.json": "ad0d526464d3",
     "cyropaedia-2.json": "ea072f95ba8b",
-    "cyropaedia-3.json": "5a1525f1ee24",
+    "cyropaedia-3.json": "4489455c2de7",
     "cyropaedia-4.json": "2a00fc7ffb3a",
     "cyropaedia-5.json": "98912900e16c",
     "cyropaedia-6.json": "aa590b2659a1",
@@ -1571,10 +1571,10 @@
     "cyropaedia-8.json": "7657ae750e1d"
    },
    "date": "2026-12-23",
-   "decisions_sha": "7d556bd223fa",
+   "decisions_sha": "ec3669a7ba56",
    "evidence": "tools/stages/evidence/cyropaedia/A02.decisions.tsv",
    "imports": {},
-   "items_sha": "259cb03268ba",
+   "items_sha": "f7f3c9f224c8",
    "mode": "delta",
    "producers": [
     {
@@ -1625,8 +1625,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 8268,
-       "key": "ac450f522efe",
-       "log_sha": "05b4774e385f"
+       "key": "cd3de748a999",
+       "log_sha": "6c74896d1b4d"
       },
       "cyropaedia-4": {
        "checked": 8750,
@@ -1645,7 +1645,8 @@
        "exit": 0,
        "expected": 11434,
        "key": "3d3e0dac4eb7",
-       "log_sha": "3b3270ef5f61"
+       "log_sha": "3b3270ef5f61",
+       "reused": "disk"
       },
       "cyropaedia-6": {
        "checked": 7590,
@@ -1664,7 +1665,8 @@
        "exit": 0,
        "expected": 9329,
        "key": "eef96ad3e577",
-       "log_sha": "cc41726127a0"
+       "log_sha": "cc41726127a0",
+       "reused": "disk"
       },
       "cyropaedia-8": {
        "checked": 13853,
@@ -1713,7 +1715,7 @@
        "sha": "491ba19c356c"
       }
      },
-     "run_id": "500acb64faff",
+     "run_id": "a089d0dd5d98",
      "sources": {
       "perseus_grc:cyropaedia-1": {
        "sha": "2bb8735ec3cc"
@@ -1789,7 +1791,7 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 8267,
-       "key": "492425e12eb3",
+       "key": "a46ceef66a43",
        "log_sha": "d4ced7b07b08"
       },
       "cyropaedia-4": {
@@ -1809,7 +1811,8 @@
        "exit": 0,
        "expected": 11434,
        "key": "32d7c7761f07",
-       "log_sha": "732a397b3de4"
+       "log_sha": "732a397b3de4",
+       "reused": "disk"
       },
       "cyropaedia-6": {
        "checked": 7589,
@@ -1828,7 +1831,8 @@
        "exit": 0,
        "expected": 9329,
        "key": "cd69afb93a28",
-       "log_sha": "66d50abad79d"
+       "log_sha": "66d50abad79d",
+       "reused": "disk"
       },
       "cyropaedia-8": {
        "checked": 13852,
@@ -1877,7 +1881,7 @@
        "sha": "55ba44f1a9c0"
       }
      },
-     "run_id": "500acb64faff",
+     "run_id": "a089d0dd5d98",
      "sources": {
       "print_scans:cyropaedia-1": {
        "sha": "a2b2772ae716"
@@ -1920,7 +1924,7 @@
      "error": "",
      "exit": 0,
      "expected": 79286,
-     "found": 394,
+     "found": 396,
      "imports": {
       "tools/burnet_compare.py": "766f0df9873f",
       "tools/print_compare.py": "fdf4db5ee02a"
@@ -1953,8 +1957,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 8267,
-       "key": "14591498d76d",
-       "log_sha": "1c09da27365d"
+       "key": "3a4a872f47a7",
+       "log_sha": "5e5acee826cc"
       },
       "cyropaedia-4": {
        "checked": 8749,
@@ -1973,7 +1977,8 @@
        "exit": 0,
        "expected": 11434,
        "key": "e6857b2bec49",
-       "log_sha": "201dbe2f6222"
+       "log_sha": "201dbe2f6222",
+       "reused": "disk"
       },
       "cyropaedia-6": {
        "checked": 7589,
@@ -1992,7 +1997,8 @@
        "exit": 0,
        "expected": 9329,
        "key": "619832bfd322",
-       "log_sha": "6f098c68cdac"
+       "log_sha": "6f098c68cdac",
+       "reused": "disk"
       },
       "cyropaedia-8": {
        "checked": 13852,
@@ -2018,7 +2024,7 @@
       },
       "cyropaedia-3": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-3/punct.tsv",
-       "sha": "7166d0c66aa8"
+       "sha": "73257bc0c416"
       },
       "cyropaedia-4": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-4/punct.tsv",
@@ -2041,7 +2047,7 @@
        "sha": "07d376bf1991"
       }
      },
-     "run_id": "500acb64faff",
+     "run_id": "a089d0dd5d98",
      "sources": {
       "perseus_grc:cyropaedia-1": {
        "sha": "2bb8735ec3cc"
@@ -2094,10 +2100,10 @@
      }
     }
    ],
-   "receipt_sha": "9f67cfd62d75",
-   "reports_confirmed": "2026-12-23T19:33:26",
+   "receipt_sha": "b5615cdb01a8",
+   "reports_confirmed": "2026-12-23T21:52:53",
    "rules": {
-    "tools/text_corrections.tsv": "dbd6a6eb9552"
+    "tools/text_corrections.tsv": "9e5653514bc0"
    },
    "snapshot": {
     "greek": {
@@ -2383,7 +2389,7 @@
      "3:1.4": "ecbeb7681c1c",
      "3:1.40": "9f24b0f16be6",
      "3:1.41": "1caf1e512d8b",
-     "3:1.42": "cdee2a53b0f2",
+     "3:1.42": "7723c9bbb388",
      "3:1.43": "7ef92fb9b3ae",
      "3:1.5": "76bd7dd49ed7",
      "3:1.6": "70816f55f1d2",
@@ -3525,11 +3531,11 @@
    "checked": {
     "sections": 1409
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "data": {
     "cyropaedia-1.json": "ad0d526464d3",
     "cyropaedia-2.json": "ea072f95ba8b",
-    "cyropaedia-3.json": "5a1525f1ee24",
+    "cyropaedia-3.json": "4489455c2de7",
     "cyropaedia-4.json": "2a00fc7ffb3a",
     "cyropaedia-5.json": "98912900e16c",
     "cyropaedia-6.json": "aa590b2659a1",
@@ -3828,7 +3834,7 @@
      "3:1.4": "ecbeb7681c1c",
      "3:1.40": "9f24b0f16be6",
      "3:1.41": "1caf1e512d8b",
-     "3:1.42": "cdee2a53b0f2",
+     "3:1.42": "7723c9bbb388",
      "3:1.43": "7ef92fb9b3ae",
      "3:1.5": "76bd7dd49ed7",
      "3:1.6": "70816f55f1d2",
@@ -4978,22 +4984,22 @@
     "stages.py:tr_read": "4321d8ec0baf",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_read.py": "897a994a104d"
+    "tools/tr_read.py": "b297a6e6369d"
    },
    "checked": {
     "cuts": 4227
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
-    "accepted": 1120,
+    "accepted": 1121,
     "fixed": 0,
-    "found": 1120,
+    "found": 1121,
     "unresolved": 0
    },
    "data": {
     "cyropaedia-1.json": "ad0d526464d3",
     "cyropaedia-2.json": "ea072f95ba8b",
-    "cyropaedia-3.json": "5a1525f1ee24",
+    "cyropaedia-3.json": "4489455c2de7",
     "cyropaedia-4.json": "2a00fc7ffb3a",
     "cyropaedia-5.json": "98912900e16c",
     "cyropaedia-6.json": "aa590b2659a1",
@@ -5001,12 +5007,12 @@
     "cyropaedia-8.json": "7657ae750e1d"
    },
    "date": "2026-12-23",
-   "decisions_sha": "8885d22de67a",
+   "decisions_sha": "fac2f56b7179",
    "evidence": "tools/stages/evidence/cyropaedia/A05.decisions.tsv",
    "imports": {
     "tools/speaker_check.py": "fe7cab298971"
    },
-   "items_sha": "5d7ab938e774",
+   "items_sha": "fb6b64b10911",
    "mode": "delta",
    "producers": [
     {
@@ -5037,9 +5043,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 384,
-       "key": "ceb20bb0c6b3",
-       "log_sha": "f118921f8e41",
-       "reused": "disk"
+       "key": "b89e78b687b9",
+       "log_sha": "f118921f8e41"
       },
       "cyropaedia-2": {
        "checked": 354,
@@ -5047,9 +5052,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 354,
-       "key": "ceb20bb0c6b3",
-       "log_sha": "1f019c50c2b4",
-       "reused": "disk"
+       "key": "b89e78b687b9",
+       "log_sha": "1f019c50c2b4"
       },
       "cyropaedia-3": {
        "checked": 432,
@@ -5057,9 +5061,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 432,
-       "key": "ceb20bb0c6b3",
-       "log_sha": "309583901fac",
-       "reused": "disk"
+       "key": "b89e78b687b9",
+       "log_sha": "309583901fac"
       },
       "cyropaedia-4": {
        "checked": 531,
@@ -5067,9 +5070,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 531,
-       "key": "ceb20bb0c6b3",
-       "log_sha": "bb58bc0b5c05",
-       "reused": "disk"
+       "key": "b89e78b687b9",
+       "log_sha": "bb58bc0b5c05"
       },
       "cyropaedia-5": {
        "checked": 675,
@@ -5077,9 +5079,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 675,
-       "key": "ceb20bb0c6b3",
-       "log_sha": "97c98a79eb1f",
-       "reused": "disk"
+       "key": "b89e78b687b9",
+       "log_sha": "97c98a79eb1f"
       },
       "cyropaedia-6": {
        "checked": 459,
@@ -5087,9 +5088,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 459,
-       "key": "ceb20bb0c6b3",
-       "log_sha": "d1897b08d7d8",
-       "reused": "disk"
+       "key": "b89e78b687b9",
+       "log_sha": "d1897b08d7d8"
       },
       "cyropaedia-7": {
        "checked": 588,
@@ -5097,9 +5097,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 588,
-       "key": "ceb20bb0c6b3",
-       "log_sha": "dfffa39e0358",
-       "reused": "disk"
+       "key": "b89e78b687b9",
+       "log_sha": "dfffa39e0358"
       },
       "cyropaedia-8": {
        "checked": 804,
@@ -5107,9 +5106,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 804,
-       "key": "ceb20bb0c6b3",
-       "log_sha": "e7700dae524a",
-       "reused": "disk"
+       "key": "b89e78b687b9",
+       "log_sha": "e7700dae524a"
       }
      },
      "program": "tools/tr_align.py",
@@ -5148,12 +5146,12 @@
        "sha": "e7700dae524a"
       }
      },
-     "run_id": "0f4e0fa22e31",
+     "run_id": "27905278068f",
      "sources": {}
     }
    ],
-   "receipt_sha": "97e48457aa84",
-   "reports_confirmed": "2026-12-23T19:33:35",
+   "receipt_sha": "298a50bcb940",
+   "reports_confirmed": "2026-12-23T21:53:02",
    "rules": {
     "tools/tr_section_moves.tsv": "f32baeac96e3",
     "tools/tr_typos.tsv": "14d034fe4209"
@@ -5442,7 +5440,7 @@
      "3:1.4": "ecbeb7681c1c",
      "3:1.40": "9f24b0f16be6",
      "3:1.41": "1caf1e512d8b",
-     "3:1.42": "cdee2a53b0f2",
+     "3:1.42": "7723c9bbb388",
      "3:1.43": "7ef92fb9b3ae",
      "3:1.5": "76bd7dd49ed7",
      "3:1.6": "70816f55f1d2",
@@ -10829,7 +10827,7 @@
     "lemming": 79759,
     "morpheus": 79759
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 992,
     "fixed": 4,
@@ -10839,7 +10837,7 @@
    "data": {
     "cyropaedia-1.json": "ad0d526464d3",
     "cyropaedia-2.json": "ea072f95ba8b",
-    "cyropaedia-3.json": "5a1525f1ee24",
+    "cyropaedia-3.json": "4489455c2de7",
     "cyropaedia-4.json": "2a00fc7ffb3a",
     "cyropaedia-5.json": "98912900e16c",
     "cyropaedia-6.json": "aa590b2659a1",
@@ -11208,7 +11206,7 @@
     }
    ],
    "receipt_sha": "e2a978e487b3",
-   "reports_confirmed": "2026-12-23T19:33:36",
+   "reports_confirmed": "2026-12-23T21:53:03",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "89e357e713e6"
@@ -14091,7 +14089,7 @@
    "checked": {
     "new_lemmas": 10744
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 940,
     "fixed": 0,
@@ -14101,7 +14099,7 @@
    "data": {
     "cyropaedia-1.json": "ad0d526464d3",
     "cyropaedia-2.json": "ea072f95ba8b",
-    "cyropaedia-3.json": "5a1525f1ee24",
+    "cyropaedia-3.json": "4489455c2de7",
     "cyropaedia-4.json": "2a00fc7ffb3a",
     "cyropaedia-5.json": "98912900e16c",
     "cyropaedia-6.json": "aa590b2659a1",
@@ -14174,7 +14172,7 @@
     }
    ],
    "receipt_sha": "b57bf41c6945",
-   "reports_confirmed": "2026-12-23T19:33:38",
+   "reports_confirmed": "2026-12-23T21:53:04",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -53163,7 +53161,7 @@
    "checked": {
     "grammar": 1409
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 398,
     "fixed": 4,
@@ -53173,7 +53171,7 @@
    "data": {
     "cyropaedia-1.json": "ad0d526464d3",
     "cyropaedia-2.json": "ea072f95ba8b",
-    "cyropaedia-3.json": "5a1525f1ee24",
+    "cyropaedia-3.json": "4489455c2de7",
     "cyropaedia-4.json": "2a00fc7ffb3a",
     "cyropaedia-5.json": "98912900e16c",
     "cyropaedia-6.json": "aa590b2659a1",
@@ -53181,7 +53179,7 @@
     "cyropaedia-8.json": "7657ae750e1d"
    },
    "date": "2026-12-23",
-   "decisions_sha": "cf3ed0d0c737",
+   "decisions_sha": "3433a220a0cf",
    "evidence": "tools/stages/evidence/cyropaedia/A12.decisions.tsv",
    "imports": {},
    "items_sha": "f445087116d7",
@@ -53322,7 +53320,7 @@
     }
    ],
    "receipt_sha": "cd6960dfdfab",
-   "reports_confirmed": "2026-12-23T19:33:39",
+   "reports_confirmed": "2026-12-23T21:53:05",
    "rules": {
     "tools/token_fixes.tsv": "89e357e713e6"
    },

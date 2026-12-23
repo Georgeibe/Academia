@@ -11,7 +11,7 @@
    "checked": {
     "align": 17948
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 49,
     "fixed": 0,
@@ -19,7 +19,7 @@
     "unresolved": 0
    },
    "data": {
-    "oeconomicus.json": "7d81ff6c7419"
+    "oeconomicus.json": "cb78c6ef1289"
    },
    "date": "2026-12-23",
    "decisions_sha": "7d6f45f21964",
@@ -56,7 +56,7 @@
     }
    ],
    "receipt_sha": "eec10f3c9e0a",
-   "reports_confirmed": "2026-12-23T19:33:52",
+   "reports_confirmed": "2026-12-23T21:53:18",
    "rules": {},
    "snapshot": {
     "greek": {
@@ -478,7 +478,7 @@
     "print": 17819,
     "punct": 17819
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 290,
     "fixed": 0,
@@ -486,7 +486,7 @@
     "unresolved": 0
    },
    "data": {
-    "oeconomicus.json": "7d81ff6c7419"
+    "oeconomicus.json": "cb78c6ef1289"
    },
    "date": "2026-12-23",
    "decisions_sha": "2b6a71b1dac6",
@@ -620,7 +620,7 @@
     }
    ],
    "receipt_sha": "f8de0393e8ce",
-   "reports_confirmed": "2026-12-23T19:33:52",
+   "reports_confirmed": "2026-12-23T21:53:19",
    "rules": {
     "tools/text_corrections.tsv": "5224d07cdb16"
    },
@@ -1465,12 +1465,12 @@
     "stages.py:tr_read": "4321d8ec0baf",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_read.py": "897a994a104d"
+    "tools/tr_read.py": "b297a6e6369d"
    },
    "checked": {
     "cuts": 1191
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 164,
     "fixed": 0,
@@ -1478,7 +1478,7 @@
     "unresolved": 0
    },
    "data": {
-    "oeconomicus.json": "7d81ff6c7419"
+    "oeconomicus.json": "cb78c6ef1289"
    },
    "date": "2026-12-23",
    "decisions_sha": "6bc20095cc76",
@@ -1510,7 +1510,7 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 1191,
-       "key": "06008828b474",
+       "key": "e44f0be77a72",
        "log_sha": "c2695a840f38"
       }
      },
@@ -1522,12 +1522,12 @@
        "sha": "c2695a840f38"
       }
      },
-     "run_id": "e74159d5c6af",
+     "run_id": "a0f098514802",
      "sources": {}
     }
    ],
-   "receipt_sha": "9f3903b27a98",
-   "reports_confirmed": "2026-12-23T19:33:56",
+   "receipt_sha": "3232479dbd10",
+   "reports_confirmed": "2026-12-23T21:53:22",
    "rules": {
     "tools/tr_section_moves.tsv": "e3b0c44298fc",
     "tools/tr_typos.tsv": "d82ec77a8bf8"
@@ -3148,7 +3148,7 @@
     "lemming": 17949,
     "morpheus": 17949
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 329,
     "fixed": 0,
@@ -3156,15 +3156,15 @@
     "unresolved": 0
    },
    "data": {
-    "oeconomicus.json": "7d81ff6c7419"
+    "oeconomicus.json": "cb78c6ef1289"
    },
    "date": "2026-12-23",
-   "decisions_sha": "3d9f061f36eb",
+   "decisions_sha": "4af88303f228",
    "evidence": "tools/stages/evidence/oeconomicus/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "f21b5aafc091",
+   "items_sha": "12b52d954390",
    "mode": "delta",
    "producers": [
     {
@@ -3187,7 +3187,7 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 17949,
-       "key": "597b8a34509c",
+       "key": "c9a3c9820165",
        "log_sha": "66c2a1652f93"
       }
      },
@@ -3196,10 +3196,10 @@
      "reports": {
       "oeconomicus": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/morph.tsv",
-       "sha": "2b5c8531b759"
+       "sha": "3273d2868532"
       }
      },
-     "run_id": "fb97d9a49534",
+     "run_id": "78e270798335",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -3214,7 +3214,7 @@
      "error": "",
      "exit": 0,
      "expected": 17949,
-     "found": 318,
+     "found": 317,
      "imports": {
       "tools/eval/lemming_six.py": "4cfdb9b700de",
       "tools/safe_store.py": "41f46c54b504"
@@ -3227,8 +3227,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 17949,
-       "key": "3167e4ea3354",
-       "log_sha": "9c580c78fd78"
+       "key": "658ab03f9304",
+       "log_sha": "526a315808c3"
       }
      },
      "program": "tools/eval/lemming_six.py",
@@ -3236,10 +3236,10 @@
      "reports": {
       "oeconomicus": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/lem_flagged.tsv",
-       "sha": "a6e85c2a36be"
+       "sha": "6e66f75241b9"
       }
      },
-     "run_id": "fb97d9a49534",
+     "run_id": "78e270798335",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -3250,11 +3250,11 @@
      }
     }
    ],
-   "receipt_sha": "144e62509f27",
-   "reports_confirmed": "2026-12-23T19:33:56",
+   "receipt_sha": "114e69ff9276",
+   "reports_confirmed": "2026-12-23T21:53:22",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "5986eb627348"
+    "tools/token_fixes.tsv": "9bc3bd065975"
    },
    "snapshot": {
     "cards": {
@@ -3423,7 +3423,7 @@
      "19.15": "0f41cc3eb304",
      "19.16": "7759f2683f3b",
      "19.17": "eadbfae63fea",
-     "19.18": "1bd4589d8fa0",
+     "19.18": "6ef432fc5295",
      "19.19": "e1d8945b50c2",
      "19.2": "4e3412d55ee6",
      "19.3": "a10764df0ed8",
@@ -3672,9 +3672,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "d961cd12",
+   "commit": "ca730cbd",
    "data": {
-    "oeconomicus.json": "ed489d2f3493"
+    "oeconomicus.json": "cb78c6ef1289"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/oeconomicus/A07.log",
@@ -3685,7 +3685,7 @@
    "imports": {
     "tools/lemma_entries.py": "e1324e9f83f2"
    },
-   "log_sha": "5a4110cb189b",
+   "log_sha": "5f0f10251aef",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "f50d38e09d3f"
    },
@@ -3856,7 +3856,7 @@
      "19.15": "0f41cc3eb304",
      "19.16": "7759f2683f3b",
      "19.17": "eadbfae63fea",
-     "19.18": "1bd4589d8fa0",
+     "19.18": "6ef432fc5295",
      "19.19": "e1d8945b50c2",
      "19.2": "4e3412d55ee6",
      "19.3": "a10764df0ed8",
@@ -4103,7 +4103,7 @@
    "checked": {
     "new_lemmas": 1893
    },
-   "commit": "330b2acc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 134,
     "fixed": 0,
@@ -4111,11 +4111,12 @@
     "unresolved": 0
    },
    "data": {
-    "oeconomicus.json": "250ddd6a8572"
+    "oeconomicus.json": "cb78c6ef1289"
    },
    "date": "2026-12-23",
    "decisions_sha": "77695c3eef47",
    "evidence": "tools/stages/evidence/oeconomicus/A08.decisions.tsv",
+   "imports": {},
    "items_sha": "9cbe322bc4ab",
    "mode": "delta",
    "producers": [
@@ -4143,7 +4144,7 @@
     }
    ],
    "receipt_sha": "d268c9f14f0c",
-   "reports_confirmed": "2026-12-23T10:56:36",
+   "reports_confirmed": "2026-12-23T21:53:23",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -6103,9 +6104,9 @@
     "provenance": 17949,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "d961cd12",
+   "commit": "ca730cbd",
    "data": {
-    "oeconomicus.json": "ed489d2f3493"
+    "oeconomicus.json": "cb78c6ef1289"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/oeconomicus/A09.log",
@@ -6116,7 +6117,7 @@
    "imports": {
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "9301b36d07ab",
+   "log_sha": "ab1b31ffa1a8",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -6287,7 +6288,7 @@
      "19.15": "0f41cc3eb304",
      "19.16": "7759f2683f3b",
      "19.17": "eadbfae63fea",
-     "19.18": "1bd4589d8fa0",
+     "19.18": "6ef432fc5295",
      "19.19": "e1d8945b50c2",
      "19.2": "4e3412d55ee6",
      "19.3": "a10764df0ed8",
@@ -6686,7 +6687,7 @@
      "19.15": "9defc4a2b0d3",
      "19.16": "cca197ebe634",
      "19.17": "fbef02ecca23",
-     "19.18": "7c709b901b21",
+     "19.18": "82ff336bb3cc",
      "19.19": "b080a38548e6",
      "19.2": "974163f15c6e",
      "19.3": "5d8aba181855",
@@ -6940,11 +6941,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 20188
+    "syntax": 20187
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "data": {
-    "oeconomicus.json": "7d81ff6c7419"
+    "oeconomicus.json": "cb78c6ef1289"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/oeconomicus/A10.log",
@@ -6958,12 +6959,12 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "1437bf4250f3",
+   "log_sha": "ee17d047a936",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "e3b0c44298fc",
-    "tools/role_fixes.tsv": "213fb673ecb8",
+    "tools/role_fixes.tsv": "f80c717e9017",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -7853,7 +7854,6 @@
      "πλεῖστα": "ded53006b1ef",
      "πλεῖστον": "f84e84e99422",
      "πληρεστέρας": "173ad41966ca",
-     "πλησίον": "b29d5f0e1533",
      "πλουσιώτερον": "07dbd827f1b3",
      "πλουτηρόν": "032893e542d9",
      "πλοῖα": "3c94f92f73ea",
@@ -8700,7 +8700,7 @@
      "19.15": "3fe323cf25c1",
      "19.16": "633c0b5fb7ef",
      "19.17": "cb4e66977bc5",
-     "19.18": "d750644cc5f8",
+     "19.18": "69245d06b7e5",
      "19.19": "83093fa99cbb",
      "19.2": "d7283b45d457",
      "19.3": "051c3d03f367",
@@ -11644,21 +11644,21 @@
    "checked": {
     "grammar": 397
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
-    "accepted": 149,
+    "accepted": 151,
     "fixed": 0,
-    "found": 149,
+    "found": 151,
     "unresolved": 0
    },
    "data": {
-    "oeconomicus.json": "7d81ff6c7419"
+    "oeconomicus.json": "cb78c6ef1289"
    },
    "date": "2026-12-23",
-   "decisions_sha": "a1ca333e6049",
+   "decisions_sha": "59896d02ced7",
    "evidence": "tools/stages/evidence/oeconomicus/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "7f0656697dba",
+   "items_sha": "0b0d461d5864",
    "mode": "delta",
    "producers": [
     {
@@ -11693,14 +11693,14 @@
        "sha": "ada513828018"
       }
      },
-     "run_id": "ca3c3003d179",
+     "run_id": "51c67cde8724",
      "sources": {}
     }
    ],
-   "receipt_sha": "f8c9425ec6bf",
-   "reports_confirmed": "2026-12-23T19:33:57",
+   "receipt_sha": "f3f961e1902b",
+   "reports_confirmed": "2026-12-23T21:53:23",
    "rules": {
-    "tools/token_fixes.tsv": "5986eb627348"
+    "tools/token_fixes.tsv": "9bc3bd065975"
    },
    "snapshot": {
     "cards": {
@@ -11869,7 +11869,7 @@
      "19.15": "0f41cc3eb304",
      "19.16": "7759f2683f3b",
      "19.17": "eadbfae63fea",
-     "19.18": "1bd4589d8fa0",
+     "19.18": "6ef432fc5295",
      "19.19": "e1d8945b50c2",
      "19.2": "4e3412d55ee6",
      "19.3": "a10764df0ed8",
@@ -12268,7 +12268,7 @@
      "19.15": "3fe323cf25c1",
      "19.16": "633c0b5fb7ef",
      "19.17": "cb4e66977bc5",
-     "19.18": "d750644cc5f8",
+     "19.18": "69245d06b7e5",
      "19.19": "83093fa99cbb",
      "19.2": "d7283b45d457",
      "19.3": "051c3d03f367",

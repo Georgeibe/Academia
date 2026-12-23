@@ -1,5 +1,197 @@
 {
  "stages": {
+  "A01": {
+   "algo": {
+    "stage definition": "d4e0b2cf34dc",
+    "stages.py:align_glaux": "8870b89dcecd",
+    "stages.py:text_base": "f81d180576ee",
+    "tools/build.py": "358c801b623a",
+    "tools/export_site.py": "0e39f8cc5003"
+   },
+   "checked": {
+    "align": 8872
+   },
+   "commit": "ca730cbd",
+   "counts": {
+    "accepted": 0,
+    "fixed": 0,
+    "found": 0,
+    "unresolved": 0
+   },
+   "data": {
+    "apology.json": "29d786089f23"
+   },
+   "date": "2026-12-23",
+   "decisions_sha": null,
+   "evidence": "tools/stages/evidence/apology/A01.decisions.tsv",
+   "imports": {},
+   "items_sha": "1d752c7940c2",
+   "mode": "delta",
+   "producers": [
+    {
+     "checked": 8872,
+     "cmd": [
+      "align_glaux"
+     ],
+     "error": "",
+     "exit": 0,
+     "expected": 8872,
+     "found": 37,
+     "name": "align",
+     "parts": {},
+     "program": "tools/stages.py:align_glaux",
+     "program_sha": "8870b89dcecd",
+     "reports": {
+      "apology": {
+       "path": "/tmp/anagnosis_stages/eaf8ba94502a/apology/A01/apology/align.tsv",
+       "sha": "8eff6eb1d880"
+      }
+     },
+     "run_id": "5fcc08bd2244",
+     "sources": {
+      "glaux_dir": {
+       "sha": "ba1caa194938"
+      }
+     }
+    }
+   ],
+   "receipt_sha": "36a47d0cbb4e",
+   "reports_confirmed": "2026-12-23T21:51:29",
+   "rules": {},
+   "snapshot": {
+    "greek": {
+     "17.1": "8f4a243027ba",
+     "17.2": "feb347d391ac",
+     "17.3": "16bb3f0c1f96",
+     "17.4": "39b3f98f4c09",
+     "18.1": "e9b4fa91ef5c",
+     "18.2": "57aac83fde39",
+     "18.3": "ed87466914ec",
+     "18.4": "dc6fb0e1e12f",
+     "18.5": "1b4eaa051d0d",
+     "19.1": "3daddcbad9b6",
+     "19.2": "444b6ed6ec7d",
+     "19.3": "673ff2115a44",
+     "19.4": "ebebba025203",
+     "19.5": "480097d07b84",
+     "20.1": "30b52d1be0b8",
+     "20.2": "1d960905b569",
+     "20.3": "cad893944aae",
+     "20.4": "6b30e0fd7e94",
+     "20.5": "8dedfdb06eaa",
+     "21.1": "aae8d77381c9",
+     "21.2": "d6f79ec7c599",
+     "21.3": "3f8d71267091",
+     "21.4": "efc0563ef77c",
+     "21.5": "c96f94187596",
+     "22.1": "f30fb146426d",
+     "22.2": "76396797eef3",
+     "22.3": "0b04bfb35bd1",
+     "22.4": "7925e7874189",
+     "22.5": "8ca20ed8e37b",
+     "23.1": "be2a84f33ff8",
+     "23.2": "bc4ddf8f0f4c",
+     "23.3": "23bb19b4b77e",
+     "23.4": "93ef3047b8ef",
+     "23.5": "2072930463a2",
+     "24.1": "b9e63943815d",
+     "24.2": "7a0abc1ae9bc",
+     "24.3": "b58f815f0627",
+     "24.4": "0de926f578f4",
+     "24.5": "4dfcd13de1b6",
+     "25.1": "b8b2b794c94d",
+     "25.2": "97090c98aeb7",
+     "25.3": "6d7a00f87c9c",
+     "25.4": "f700c7a63844",
+     "25.5": "e41e3eaa33f8",
+     "26.1": "0544e1196bf6",
+     "26.2": "1be1b4369f08",
+     "26.3": "2871e4bb7cfe",
+     "26.4": "ebc172124096",
+     "26.5": "a2e991be20f2",
+     "27.1": "eb3fc903d6bc",
+     "27.2": "66ea0d0277ce",
+     "27.3": "11de0b29b630",
+     "27.4": "799435e0a06b",
+     "27.5": "9031bffdb6f3",
+     "28.1": "3c159aedb376",
+     "28.2": "32877b6a4c15",
+     "28.3": "a42de6a5f6fb",
+     "28.4": "3c64bc75a106",
+     "28.5": "2718c2e3cf40",
+     "29.1": "602f577c10f9",
+     "29.2": "b6400f07ce62",
+     "29.3": "5ab5c42bf461",
+     "29.4": "c0d10206c9e0",
+     "29.5": "438ef6239567",
+     "30.1": "82d57e17fc58",
+     "30.2": "3d747f30ab69",
+     "30.3": "48c896dc6d87",
+     "30.4": "f78012a4abce",
+     "30.5": "4e6772e3fdfb",
+     "31.1": "6dcee0adb0e3",
+     "31.2": "a9bb453343b2",
+     "31.3": "cfb85717af28",
+     "31.4": "fb059ab6c35e",
+     "31.5": "8d2fefdb1d05",
+     "32.1": "fd9c9bf3bc21",
+     "32.2": "19e37e4a2416",
+     "32.3": "adb38439987c",
+     "32.4": "6c22cc90f32f",
+     "32.5": "09e858187b09",
+     "33.1": "257a35fda5aa",
+     "33.2": "e21ab17fffe2",
+     "33.3": "71cabe40f0b8",
+     "33.4": "a054eac7d61c",
+     "33.5": "1b1237957a41",
+     "34.1": "65bde40e9d4a",
+     "34.2": "39398cce3761",
+     "34.3": "5668073087e8",
+     "34.4": "8073f10d5809",
+     "34.5": "acd8d6628250",
+     "35.1": "5a214ebf941f",
+     "35.2": "7a2321c0f2bd",
+     "35.3": "abc3b9a6af53",
+     "35.4": "e0fc84540db0",
+     "35.5": "f03ba1ffb8e7",
+     "36.1": "895e42537217",
+     "36.2": "aa229e31cd5c",
+     "36.3": "83c105c3b994",
+     "36.4": "3c25ca9a87f4",
+     "36.5": "b37512fc3a70",
+     "37.1": "d37bb7a3fc31",
+     "37.2": "55e3a73cc19e",
+     "37.3": "73edf6cf5bff",
+     "37.4": "2380522fe658",
+     "37.5": "5816f9dfb39c",
+     "38.1": "9d42cb05ddc8",
+     "38.2": "48f5512b510b",
+     "38.3": "e02dc81568dc",
+     "38.4": "c7db782797e4",
+     "38.5": "c6fca78b73a6",
+     "39.1": "09d7c5667046",
+     "39.2": "cd04ff7b0bc8",
+     "39.3": "a47fb8d598a0",
+     "39.4": "84d4fa6f6b3f",
+     "39.5": "bcb6a5041e4a",
+     "40.1": "72e5c104ecc7",
+     "40.2": "d509c63ce33c",
+     "40.3": "c20a4f30d214",
+     "40.4": "1f25dbc4a24c",
+     "40.5": "51dce2208b61",
+     "41.1": "34618a6c0bf8",
+     "41.2": "2db8cc28fd25",
+     "41.3": "5e771587e30d",
+     "41.4": "9609fd826ff3",
+     "41.5": "e1011d84bb03",
+     "42.1": "cef68e4ea5b8"
+    }
+   },
+   "status": "PASS",
+   "type": "ai",
+   "undecided": 0,
+   "why": ""
+  },
   "A02": {
    "algo": {
     "stage definition": "31cfcfef12aa",
@@ -12,7 +204,7 @@
     "burnet": 8749,
     "mtp": 125
    },
-   "commit": "d961cd12",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 0,
     "fixed": 0,
@@ -109,9 +301,213 @@
     }
    ],
    "receipt_sha": "4c3d48e4af8d",
-   "reports_confirmed": "2026-12-23T18:09:21",
+   "reports_confirmed": "2026-12-23T21:51:30",
    "rules": {
     "tools/text_corrections.tsv": "1e248f12b201"
+   },
+   "snapshot": {
+    "greek": {
+     "17.1": "8f4a243027ba",
+     "17.2": "feb347d391ac",
+     "17.3": "16bb3f0c1f96",
+     "17.4": "39b3f98f4c09",
+     "18.1": "e9b4fa91ef5c",
+     "18.2": "57aac83fde39",
+     "18.3": "ed87466914ec",
+     "18.4": "dc6fb0e1e12f",
+     "18.5": "1b4eaa051d0d",
+     "19.1": "3daddcbad9b6",
+     "19.2": "444b6ed6ec7d",
+     "19.3": "673ff2115a44",
+     "19.4": "ebebba025203",
+     "19.5": "480097d07b84",
+     "20.1": "30b52d1be0b8",
+     "20.2": "1d960905b569",
+     "20.3": "cad893944aae",
+     "20.4": "6b30e0fd7e94",
+     "20.5": "8dedfdb06eaa",
+     "21.1": "aae8d77381c9",
+     "21.2": "d6f79ec7c599",
+     "21.3": "3f8d71267091",
+     "21.4": "efc0563ef77c",
+     "21.5": "c96f94187596",
+     "22.1": "f30fb146426d",
+     "22.2": "76396797eef3",
+     "22.3": "0b04bfb35bd1",
+     "22.4": "7925e7874189",
+     "22.5": "8ca20ed8e37b",
+     "23.1": "be2a84f33ff8",
+     "23.2": "bc4ddf8f0f4c",
+     "23.3": "23bb19b4b77e",
+     "23.4": "93ef3047b8ef",
+     "23.5": "2072930463a2",
+     "24.1": "b9e63943815d",
+     "24.2": "7a0abc1ae9bc",
+     "24.3": "b58f815f0627",
+     "24.4": "0de926f578f4",
+     "24.5": "4dfcd13de1b6",
+     "25.1": "b8b2b794c94d",
+     "25.2": "97090c98aeb7",
+     "25.3": "6d7a00f87c9c",
+     "25.4": "f700c7a63844",
+     "25.5": "e41e3eaa33f8",
+     "26.1": "0544e1196bf6",
+     "26.2": "1be1b4369f08",
+     "26.3": "2871e4bb7cfe",
+     "26.4": "ebc172124096",
+     "26.5": "a2e991be20f2",
+     "27.1": "eb3fc903d6bc",
+     "27.2": "66ea0d0277ce",
+     "27.3": "11de0b29b630",
+     "27.4": "799435e0a06b",
+     "27.5": "9031bffdb6f3",
+     "28.1": "3c159aedb376",
+     "28.2": "32877b6a4c15",
+     "28.3": "a42de6a5f6fb",
+     "28.4": "3c64bc75a106",
+     "28.5": "2718c2e3cf40",
+     "29.1": "602f577c10f9",
+     "29.2": "b6400f07ce62",
+     "29.3": "5ab5c42bf461",
+     "29.4": "c0d10206c9e0",
+     "29.5": "438ef6239567",
+     "30.1": "82d57e17fc58",
+     "30.2": "3d747f30ab69",
+     "30.3": "48c896dc6d87",
+     "30.4": "f78012a4abce",
+     "30.5": "4e6772e3fdfb",
+     "31.1": "6dcee0adb0e3",
+     "31.2": "a9bb453343b2",
+     "31.3": "cfb85717af28",
+     "31.4": "fb059ab6c35e",
+     "31.5": "8d2fefdb1d05",
+     "32.1": "fd9c9bf3bc21",
+     "32.2": "19e37e4a2416",
+     "32.3": "adb38439987c",
+     "32.4": "6c22cc90f32f",
+     "32.5": "09e858187b09",
+     "33.1": "257a35fda5aa",
+     "33.2": "e21ab17fffe2",
+     "33.3": "71cabe40f0b8",
+     "33.4": "a054eac7d61c",
+     "33.5": "1b1237957a41",
+     "34.1": "65bde40e9d4a",
+     "34.2": "39398cce3761",
+     "34.3": "5668073087e8",
+     "34.4": "8073f10d5809",
+     "34.5": "acd8d6628250",
+     "35.1": "5a214ebf941f",
+     "35.2": "7a2321c0f2bd",
+     "35.3": "abc3b9a6af53",
+     "35.4": "e0fc84540db0",
+     "35.5": "f03ba1ffb8e7",
+     "36.1": "895e42537217",
+     "36.2": "aa229e31cd5c",
+     "36.3": "83c105c3b994",
+     "36.4": "3c25ca9a87f4",
+     "36.5": "b37512fc3a70",
+     "37.1": "d37bb7a3fc31",
+     "37.2": "55e3a73cc19e",
+     "37.3": "73edf6cf5bff",
+     "37.4": "2380522fe658",
+     "37.5": "5816f9dfb39c",
+     "38.1": "9d42cb05ddc8",
+     "38.2": "48f5512b510b",
+     "38.3": "e02dc81568dc",
+     "38.4": "c7db782797e4",
+     "38.5": "c6fca78b73a6",
+     "39.1": "09d7c5667046",
+     "39.2": "cd04ff7b0bc8",
+     "39.3": "a47fb8d598a0",
+     "39.4": "84d4fa6f6b3f",
+     "39.5": "bcb6a5041e4a",
+     "40.1": "72e5c104ecc7",
+     "40.2": "d509c63ce33c",
+     "40.3": "c20a4f30d214",
+     "40.4": "1f25dbc4a24c",
+     "40.5": "51dce2208b61",
+     "41.1": "34618a6c0bf8",
+     "41.2": "2db8cc28fd25",
+     "41.3": "5e771587e30d",
+     "41.4": "9609fd826ff3",
+     "41.5": "e1011d84bb03",
+     "42.1": "cef68e4ea5b8"
+    }
+   },
+   "status": "PASS",
+   "type": "ai",
+   "undecided": 0,
+   "why": ""
+  },
+  "A03": {
+   "algo": {
+    "stage definition": "ad98fd296603",
+    "stages.py:critical_signs": "35ea97ef3136",
+    "tools/eval/mtp_critical_signs.py": "27e5dcae908d"
+   },
+   "checked": {
+    "signs": 125
+   },
+   "commit": "ca730cbd",
+   "counts": {
+    "accepted": 0,
+    "fixed": 0,
+    "found": 0,
+    "unresolved": 0
+   },
+   "data": {
+    "apology.json": "29d786089f23"
+   },
+   "date": "2026-12-23",
+   "decisions_sha": null,
+   "evidence": "tools/stages/evidence/apology/A03.decisions.tsv",
+   "imports": {
+    "tools/eval/mtp_corpus_compare.py": "c465c1c543ec"
+   },
+   "items_sha": "1d752c7940c2",
+   "mode": "delta",
+   "producers": [
+    {
+     "checked": 125,
+     "cmd": [
+      "python3 tools/eval/mtp_critical_signs.py /tmp/mtp2/src/plato-greek.json"
+     ],
+     "error": "",
+     "exit": 0,
+     "expected": 125,
+     "found": 7,
+     "name": "signs",
+     "parts": {
+      "apology": {
+       "checked": 125,
+       "cmd": "python3 tools/eval/mtp_critical_signs.py /tmp/mtp2/src/plato-greek.json",
+       "date": "2026-12-23",
+       "exit": 0,
+       "expected": 125,
+       "key": null,
+       "log_sha": "08bbb1442e82"
+      }
+     },
+     "program": "tools/eval/mtp_critical_signs.py",
+     "program_sha": "27e5dcae908d",
+     "reports": {
+      "apology": {
+       "path": "/tmp/anagnosis_stages/eaf8ba94502a/apology/A03/apology/signs.log",
+       "sha": "08bbb1442e82"
+      }
+     },
+     "run_id": "560a84251d32",
+     "sources": {
+      "mtp": {
+       "sha": "b20e39a70407"
+      }
+     }
+    }
+   ],
+   "receipt_sha": "e2dda3e64f51",
+   "reports_confirmed": "2026-12-23T21:51:30",
+   "rules": {
+    "tools/critical_signs.tsv": "0ff24bdf2de7"
    },
    "snapshot": {
     "greek": {
@@ -415,18 +811,18 @@
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
     "tools/tr_moves.py": "e8f69e8e9c44",
-    "tools/tr_read.py": "897a994a104d"
+    "tools/tr_read.py": "b297a6e6369d"
    },
    "checked": {
     "cuts": 375,
     "speakers": 375,
     "speech_cuts": 375
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
-    "accepted": 167,
+    "accepted": 166,
     "fixed": 336,
-    "found": 503,
+    "found": 502,
     "unresolved": 0
    },
    "data": {
@@ -436,7 +832,7 @@
    "decisions_sha": "439b755a3619",
    "evidence": "tools/stages/evidence/apology/A05.decisions.tsv",
    "imports": {},
-   "items_sha": "ba32dfadc291",
+   "items_sha": "a32972648103",
    "mode": "delta",
    "producers": [
     {
@@ -471,7 +867,7 @@
        "sha": "e2433c19c3ed"
       }
      },
-     "run_id": "3728f19a78ff",
+     "run_id": "ed3528ef0b0b",
      "sources": {
       "perseus_grc": {
        "sha": "ca0a81e96e86"
@@ -511,7 +907,7 @@
        "sha": "ddaf73c6600c"
       }
      },
-     "run_id": "3728f19a78ff",
+     "run_id": "ed3528ef0b0b",
      "sources": {
       "perseus_grc": {
        "sha": "ca0a81e96e86"
@@ -539,9 +935,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 375,
-       "key": "84710714019e",
-       "log_sha": "1d876ae5623e",
-       "reused": "disk"
+       "key": "cddcec61ba0c",
+       "log_sha": "1a5d1c03ffc8"
       }
      },
      "program": "tools/tr_align.py",
@@ -549,15 +944,15 @@
      "reports": {
       "apology": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/apology/A05/apology/cuts.log",
-       "sha": "1d876ae5623e"
+       "sha": "1a5d1c03ffc8"
       }
      },
-     "run_id": "3728f19a78ff",
+     "run_id": "ed3528ef0b0b",
      "sources": {}
     }
    ],
-   "receipt_sha": "8133e8fe7703",
-   "reports_confirmed": "2026-12-23T19:32:21",
+   "receipt_sha": "01da56e8ed87",
+   "reports_confirmed": "2026-12-23T21:51:31",
    "rules": {
     "tools/tr_section_moves.tsv": "e0f0db0a41d2",
     "tools/tr_typos.tsv": "e3b0c44298fc"
@@ -963,7 +1358,7 @@
     "lemming": 8872,
     "morpheus": 8872
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 391,
     "fixed": 0,
@@ -1066,7 +1461,7 @@
     }
    ],
    "receipt_sha": "75de8098b84b",
-   "reports_confirmed": "2026-12-23T19:32:21",
+   "reports_confirmed": "2026-12-23T21:51:32",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "a9cbb7260570"
@@ -1374,7 +1769,7 @@
    "checked": {
     "new_lemmas": 1060
    },
-   "commit": "330b2acc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 94,
     "fixed": 0,
@@ -1382,11 +1777,12 @@
     "unresolved": 0
    },
    "data": {
-    "apology.json": "156f19e89335"
+    "apology.json": "29d786089f23"
    },
    "date": "2026-12-23",
    "decisions_sha": "f5cc644ccb19",
    "evidence": "tools/stages/evidence/apology/A08.decisions.tsv",
+   "imports": {},
    "items_sha": "0ea5efb46234",
    "mode": "delta",
    "producers": [
@@ -1414,7 +1810,7 @@
     }
    ],
    "receipt_sha": "608a466dd73f",
-   "reports_confirmed": "2026-12-23T10:56:04",
+   "reports_confirmed": "2026-12-23T21:51:32",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -5364,7 +5760,7 @@
    "checked": {
     "grammar": 125
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 107,
     "fixed": 0,
@@ -5418,7 +5814,7 @@
     }
    ],
    "receipt_sha": "44941a0d9e8d",
-   "reports_confirmed": "2026-12-23T19:32:22",
+   "reports_confirmed": "2026-12-23T21:51:33",
    "rules": {
     "tools/token_fixes.tsv": "a9cbb7260570"
    },

@@ -1,10 +1,10 @@
 {
- "commit": "d961cd12",
+ "commit": "ca730cbd",
  "data": {
-  "statesman.json": "7a8ced499708"
+  "statesman.json": "a538c0e6b78b"
  },
  "date": "2026-12-23",
- "items_sha": "66945602a25c",
+ "items_sha": "1e08abf48152",
  "mode": "delta",
  "producers": [
   {
@@ -15,7 +15,7 @@
    "error": "",
    "exit": 0,
    "expected": 17098,
-   "found": 608,
+   "found": 607,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -27,8 +27,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 17098,
-     "key": "7654a9c9e11d",
-     "log_sha": "8607c39dc128"
+     "key": "1266df396e85",
+     "log_sha": "74b9db6f6c1b"
     }
    },
    "program": "tools/morph_check.py",
@@ -36,10 +36,10 @@
    "reports": {
     "statesman": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/morph.tsv",
-     "sha": "cb509380b176"
+     "sha": "9702c93ff062"
     }
    },
-   "run_id": "75f276a6b5d0",
+   "run_id": "48b130de8f30",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -54,7 +54,7 @@
    "error": "",
    "exit": 0,
    "expected": 17098,
-   "found": 208,
+   "found": 207,
    "imports": {
     "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/safe_store.py": "41f46c54b504"
@@ -67,8 +67,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 17098,
-     "key": "77f83fb18979",
-     "log_sha": "949c31e34e49"
+     "key": "008af1193c38",
+     "log_sha": "441a288e8e82"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -76,10 +76,10 @@
    "reports": {
     "statesman": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/lem_flagged.tsv",
-     "sha": "6281dd1cfd05"
+     "sha": "b5e83def1580"
     }
    },
-   "run_id": "75f276a6b5d0",
+   "run_id": "48b130de8f30",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -90,7 +90,7 @@
    }
   }
  ],
- "run_id": "75f276a6b5d0",
+ "run_id": "48b130de8f30",
  "snapshot": {
   "cards": {
    "257.1": "dc296fde34bd",
@@ -182,7 +182,7 @@
    "274.3": "a913858e341d",
    "274.4": "e314fde457c8",
    "274.5": "189a09a14e6e",
-   "275.1": "e43b27ea8393",
+   "275.1": "210c2104873b",
    "275.2": "52175d097b8d",
    "275.3": "93153c68ecb3",
    "275.4": "a9c1868b8afa",

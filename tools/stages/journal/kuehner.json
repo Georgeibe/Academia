@@ -2303,7 +2303,7 @@
    "checked": {
     "new_lemmas": 1611
    },
-   "commit": "330b2acc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 99,
     "fixed": 0,
@@ -2311,11 +2311,12 @@
     "unresolved": 0
    },
    "data": {
-    "kuehner.json": "a6fd3a018ff0"
+    "kuehner.json": "769bb6d25c47"
    },
    "date": "2026-12-23",
    "decisions_sha": "5b21125a3e6e",
    "evidence": "tools/stages/evidence/kuehner/A08.decisions.tsv",
+   "imports": {},
    "items_sha": "c26dac3df518",
    "mode": "delta",
    "producers": [
@@ -2343,7 +2344,7 @@
     }
    ],
    "receipt_sha": "052cda305fba",
-   "reports_confirmed": "2026-12-23T10:56:38",
+   "reports_confirmed": "2026-12-23T21:53:25",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -9567,7 +9568,7 @@
    "checked": {
     "grammar": 1116
    },
-   "commit": "330b2acc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 5,
     "fixed": 0,
@@ -9575,11 +9576,12 @@
     "unresolved": 0
    },
    "data": {
-    "kuehner.json": "a6fd3a018ff0"
+    "kuehner.json": "769bb6d25c47"
    },
    "date": "2026-12-23",
    "decisions_sha": "4cdece03de0e",
    "evidence": "tools/stages/evidence/kuehner/A12.decisions.tsv",
+   "imports": {},
    "items_sha": "fe766557a3a9",
    "mode": "delta",
    "producers": [
@@ -9617,7 +9619,7 @@
     }
    ],
    "receipt_sha": "610307f3b0af",
-   "reports_confirmed": "2026-12-23T10:56:38",
+   "reports_confirmed": "2026-12-23T21:53:26",
    "rules": {
     "tools/token_fixes.tsv": "e8f9a27e9a88"
    },

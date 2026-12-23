@@ -1,10 +1,10 @@
 {
- "commit": "d961cd12",
+ "commit": "ca730cbd",
  "data": {
   "apology.json": "29d786089f23"
  },
  "date": "2026-12-23",
- "items_sha": "ba32dfadc291",
+ "items_sha": "a32972648103",
  "mode": "delta",
  "producers": [
   {
@@ -39,7 +39,7 @@
      "sha": "e2433c19c3ed"
     }
    },
-   "run_id": "3728f19a78ff",
+   "run_id": "ed3528ef0b0b",
    "sources": {
     "perseus_grc": {
      "sha": "ca0a81e96e86"
@@ -79,7 +79,7 @@
      "sha": "ddaf73c6600c"
     }
    },
-   "run_id": "3728f19a78ff",
+   "run_id": "ed3528ef0b0b",
    "sources": {
     "perseus_grc": {
      "sha": "ca0a81e96e86"
@@ -107,9 +107,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 375,
-     "key": "84710714019e",
-     "log_sha": "1d876ae5623e",
-     "reused": "disk"
+     "key": "cddcec61ba0c",
+     "log_sha": "1a5d1c03ffc8"
     }
    },
    "program": "tools/tr_align.py",
@@ -117,14 +116,14 @@
    "reports": {
     "apology": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/apology/A05/apology/cuts.log",
-     "sha": "1d876ae5623e"
+     "sha": "1a5d1c03ffc8"
     }
    },
-   "run_id": "3728f19a78ff",
+   "run_id": "ed3528ef0b0b",
    "sources": {}
   }
  ],
- "run_id": "3728f19a78ff",
+ "run_id": "ed3528ef0b0b",
  "snapshot": {
   "sections": {
    "-": "8c48700f6bed"

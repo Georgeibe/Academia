@@ -349,7 +349,7 @@
     "burnet": 16977,
     "mtp": 272
    },
-   "commit": "d961cd12",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 0,
     "fixed": 19,
@@ -357,7 +357,7 @@
     "unresolved": 0
    },
    "data": {
-    "statesman.json": "7a8ced499708"
+    "statesman.json": "a538c0e6b78b"
    },
    "date": "2026-12-23",
    "decisions_sha": "0c547905e1dc",
@@ -446,7 +446,7 @@
     }
    ],
    "receipt_sha": "e89f198b6db1",
-   "reports_confirmed": "2026-12-23T18:10:52",
+   "reports_confirmed": "2026-12-23T21:52:37",
    "rules": {
     "tools/text_corrections.tsv": "2a40fc5cba41"
    },
@@ -1383,14 +1383,14 @@
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
     "tools/tr_moves.py": "e8f69e8e9c44",
-    "tools/tr_read.py": "897a994a104d"
+    "tools/tr_read.py": "b297a6e6369d"
    },
    "checked": {
     "cuts": 1088,
     "speakers": 1088,
     "speech_cuts": 1088
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
     "accepted": 72,
     "fixed": 449,
@@ -1398,7 +1398,7 @@
     "unresolved": 0
    },
    "data": {
-    "statesman.json": "91d4135f31f2"
+    "statesman.json": "a538c0e6b78b"
    },
    "date": "2026-12-23",
    "decisions_sha": "d0ef63460a75",
@@ -1439,7 +1439,7 @@
        "sha": "205c9e7c3cc6"
       }
      },
-     "run_id": "0990c0334ebb",
+     "run_id": "83c562fab4ea",
      "sources": {
       "perseus_grc": {
        "sha": "87c46a79067e"
@@ -1479,7 +1479,7 @@
        "sha": "a0fb9935de0d"
       }
      },
-     "run_id": "0990c0334ebb",
+     "run_id": "83c562fab4ea",
      "sources": {
       "perseus_grc": {
        "sha": "87c46a79067e"
@@ -1507,9 +1507,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 1088,
-       "key": "b2ab6536ec18",
-       "log_sha": "7373d28714a3",
-       "reused": "disk"
+       "key": "87d8189965c1",
+       "log_sha": "546a04fc86cc"
       }
      },
      "program": "tools/tr_align.py",
@@ -1517,15 +1516,15 @@
      "reports": {
       "statesman": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/statesman/A05/statesman/cuts.log",
-       "sha": "7373d28714a3"
+       "sha": "546a04fc86cc"
       }
      },
-     "run_id": "0990c0334ebb",
+     "run_id": "83c562fab4ea",
      "sources": {}
     }
    ],
-   "receipt_sha": "caedd3a47425",
-   "reports_confirmed": "2026-12-23T19:33:14",
+   "receipt_sha": "366a8afb97a0",
+   "reports_confirmed": "2026-12-23T21:52:39",
    "rules": {
     "tools/tr_section_moves.tsv": "9e8d7aaa3a64",
     "tools/tr_typos.tsv": "41359a961718"
@@ -2644,23 +2643,23 @@
     "lemming": 17098,
     "morpheus": 17098
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
-    "accepted": 362,
+    "accepted": 361,
     "fixed": 19,
-    "found": 381,
+    "found": 380,
     "unresolved": 0
    },
    "data": {
-    "statesman.json": "91d4135f31f2"
+    "statesman.json": "a538c0e6b78b"
    },
    "date": "2026-12-23",
-   "decisions_sha": "fe95bc6123d9",
+   "decisions_sha": "fb3e330aa777",
    "evidence": "tools/stages/evidence/statesman/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "66945602a25c",
+   "items_sha": "1e08abf48152",
    "mode": "delta",
    "producers": [
     {
@@ -2671,7 +2670,7 @@
      "error": "",
      "exit": 0,
      "expected": 17098,
-     "found": 608,
+     "found": 607,
      "imports": {
       "tools/morph_check.py": "513eea9446d2"
      },
@@ -2683,8 +2682,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 17098,
-       "key": "7654a9c9e11d",
-       "log_sha": "8607c39dc128"
+       "key": "1266df396e85",
+       "log_sha": "74b9db6f6c1b"
       }
      },
      "program": "tools/morph_check.py",
@@ -2692,10 +2691,10 @@
      "reports": {
       "statesman": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/morph.tsv",
-       "sha": "cb509380b176"
+       "sha": "9702c93ff062"
       }
      },
-     "run_id": "75f276a6b5d0",
+     "run_id": "48b130de8f30",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -2710,7 +2709,7 @@
      "error": "",
      "exit": 0,
      "expected": 17098,
-     "found": 208,
+     "found": 207,
      "imports": {
       "tools/eval/lemming_six.py": "4cfdb9b700de",
       "tools/safe_store.py": "41f46c54b504"
@@ -2723,8 +2722,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 17098,
-       "key": "77f83fb18979",
-       "log_sha": "949c31e34e49"
+       "key": "008af1193c38",
+       "log_sha": "441a288e8e82"
       }
      },
      "program": "tools/eval/lemming_six.py",
@@ -2732,10 +2731,10 @@
      "reports": {
       "statesman": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/lem_flagged.tsv",
-       "sha": "6281dd1cfd05"
+       "sha": "b5e83def1580"
       }
      },
-     "run_id": "75f276a6b5d0",
+     "run_id": "48b130de8f30",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -2746,11 +2745,11 @@
      }
     }
    ],
-   "receipt_sha": "b5e6ba62d1cd",
-   "reports_confirmed": "2026-12-23T19:33:14",
+   "receipt_sha": "41a0e421ec7c",
+   "reports_confirmed": "2026-12-23T21:52:40",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "f6b95398cce5"
+    "tools/token_fixes.tsv": "83d11b3568d7"
    },
    "snapshot": {
     "cards": {
@@ -2843,7 +2842,7 @@
      "274.3": "a913858e341d",
      "274.4": "e314fde457c8",
      "274.5": "189a09a14e6e",
-     "275.1": "e43b27ea8393",
+     "275.1": "210c2104873b",
      "275.2": "52175d097b8d",
      "275.3": "93153c68ecb3",
      "275.4": "a9c1868b8afa",
@@ -3043,9 +3042,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "d961cd12",
+   "commit": "ca730cbd",
    "data": {
-    "statesman.json": "7a8ced499708"
+    "statesman.json": "a538c0e6b78b"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/statesman/A07.log",
@@ -3056,7 +3055,7 @@
    "imports": {
     "tools/lemma_entries.py": "e1324e9f83f2"
    },
-   "log_sha": "5a4110cb189b",
+   "log_sha": "5f0f10251aef",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "6d6c4b7e7e51"
    },
@@ -3151,7 +3150,7 @@
      "274.3": "a913858e341d",
      "274.4": "e314fde457c8",
      "274.5": "189a09a14e6e",
-     "275.1": "e43b27ea8393",
+     "275.1": "210c2104873b",
      "275.2": "52175d097b8d",
      "275.3": "93153c68ecb3",
      "275.4": "a9c1868b8afa",
@@ -3347,32 +3346,33 @@
     "stages.py:new_lemmas": "7d199232473b"
    },
    "checked": {
-    "new_lemmas": 1916
+    "new_lemmas": 1917
    },
-   "commit": "330b2acc",
+   "commit": "ca730cbd",
    "counts": {
-    "accepted": 126,
+    "accepted": 127,
     "fixed": 0,
-    "found": 126,
+    "found": 127,
     "unresolved": 0
    },
    "data": {
-    "statesman.json": "f8fbdfee9914"
+    "statesman.json": "a538c0e6b78b"
    },
    "date": "2026-12-23",
-   "decisions_sha": "2e79f8634773",
+   "decisions_sha": "10e4f1244639",
    "evidence": "tools/stages/evidence/statesman/A08.decisions.tsv",
-   "items_sha": "32bf94911d08",
+   "imports": {},
+   "items_sha": "9e0c87a4d92d",
    "mode": "delta",
    "producers": [
     {
-     "checked": 1916,
+     "checked": 1917,
      "cmd": [
       "new_lemmas"
      ],
      "error": "",
      "exit": 0,
-     "expected": 1916,
+     "expected": 1917,
      "found": 282,
      "name": "new_lemmas",
      "parts": {},
@@ -3384,12 +3384,12 @@
        "sha": "02dd2a2244c8"
       }
      },
-     "run_id": "9008b8b9097e",
+     "run_id": "bbe9e4a819b2",
      "sources": {}
     }
    ],
-   "receipt_sha": "29ebd5f22040",
-   "reports_confirmed": "2026-12-23T10:56:26",
+   "receipt_sha": "0c21e2b7e0fc",
+   "reports_confirmed": "2026-12-23T21:52:40",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -3626,6 +3626,7 @@
      "διδαχή": "e0737fcb73fd",
      "διεξέρχομαι": "cdc742e3d32a",
      "διερωτάω": "14ec2500ed50",
+     "διεῖπον": "9e4f2a0834c9",
      "διιερόω": "533e2e825efb",
      "δικάζω": "4aeea86199db",
      "δικαστήριον": "cc4dd08b7cc1",
@@ -5402,9 +5403,9 @@
     "provenance": 17098,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "d961cd12",
+   "commit": "ca730cbd",
    "data": {
-    "statesman.json": "7a8ced499708"
+    "statesman.json": "a538c0e6b78b"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/statesman/A09.log",
@@ -5415,7 +5416,7 @@
    "imports": {
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "cbb67bf13c1b",
+   "log_sha": "c46876b3974a",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -5510,7 +5511,7 @@
      "274.3": "a913858e341d",
      "274.4": "e314fde457c8",
      "274.5": "189a09a14e6e",
-     "275.1": "e43b27ea8393",
+     "275.1": "210c2104873b",
      "275.2": "52175d097b8d",
      "275.3": "93153c68ecb3",
      "275.4": "a9c1868b8afa",
@@ -5784,7 +5785,7 @@
      "274.3": "d966c65e7066",
      "274.4": "c31d50ccc267",
      "274.5": "fff66dce1efa",
-     "275.1": "08dfaf39bad3",
+     "275.1": "0768a6ffa47d",
      "275.2": "ad6a7530ec63",
      "275.3": "976f551dcd6f",
      "275.4": "b8fc66ed7301",
@@ -10491,21 +10492,21 @@
    "checked": {
     "grammar": 272
    },
-   "commit": "dbb602cc",
+   "commit": "ca730cbd",
    "counts": {
-    "accepted": 176,
+    "accepted": 177,
     "fixed": 37,
-    "found": 213,
+    "found": 214,
     "unresolved": 0
    },
    "data": {
-    "statesman.json": "91d4135f31f2"
+    "statesman.json": "a538c0e6b78b"
    },
    "date": "2026-12-23",
-   "decisions_sha": "16bf7143957e",
+   "decisions_sha": "a1e192e62253",
    "evidence": "tools/stages/evidence/statesman/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "2d629faac548",
+   "items_sha": "9764d1998ec5",
    "mode": "delta",
    "producers": [
     {
@@ -10540,14 +10541,14 @@
        "sha": "3ed34bfa4de5"
       }
      },
-     "run_id": "ada0f7059f02",
+     "run_id": "ccd75b3b5b27",
      "sources": {}
     }
    ],
-   "receipt_sha": "4441e8ecdeb9",
-   "reports_confirmed": "2026-12-23T19:33:15",
+   "receipt_sha": "12493d7ebdd2",
+   "reports_confirmed": "2026-12-23T21:52:41",
    "rules": {
-    "tools/token_fixes.tsv": "f6b95398cce5"
+    "tools/token_fixes.tsv": "83d11b3568d7"
    },
    "snapshot": {
     "cards": {
@@ -10640,7 +10641,7 @@
      "274.3": "a913858e341d",
      "274.4": "e314fde457c8",
      "274.5": "189a09a14e6e",
-     "275.1": "e43b27ea8393",
+     "275.1": "210c2104873b",
      "275.2": "52175d097b8d",
      "275.3": "93153c68ecb3",
      "275.4": "a9c1868b8afa",

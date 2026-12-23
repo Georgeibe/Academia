@@ -1,13 +1,13 @@
 {
- "commit": "dbb602cc",
+ "commit": "ca730cbd",
  "data": {
   "memorabilia-1.json": "41d42596e8c7",
   "memorabilia-2.json": "4109392ec852",
-  "memorabilia-3.json": "3c49df5be494",
-  "memorabilia-4.json": "70a23699821e"
+  "memorabilia-3.json": "bb1b3c164106",
+  "memorabilia-4.json": "694801ff7378"
  },
  "date": "2026-12-23",
- "items_sha": "99823115782b",
+ "items_sha": "0689ea1a87b0",
  "mode": "delta",
  "producers": [
   {
@@ -21,7 +21,7 @@
    "error": "",
    "exit": 0,
    "expected": 608,
-   "found": 65,
+   "found": 64,
    "imports": {
     "tools/detect_grammar.py": "2bb98408d47a"
    },
@@ -61,7 +61,7 @@
      "exit": 0,
      "expected": 136,
      "key": null,
-     "log_sha": "d8cdda31921d"
+     "log_sha": "08ae77a31ea7"
     }
    },
    "program": "tools/detect_grammar.py",
@@ -81,14 +81,14 @@
     },
     "memorabilia-4": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/memorabilia/A12/memorabilia-4/grammar.log",
-     "sha": "d8cdda31921d"
+     "sha": "08ae77a31ea7"
     }
    },
-   "run_id": "a0f28766800d",
+   "run_id": "bf7958829c42",
    "sources": {}
   }
  ],
- "run_id": "a0f28766800d",
+ "run_id": "bf7958829c42",
  "snapshot": {
   "cards": {
    "1:1.1": "e073452c8c1e",
@@ -609,7 +609,7 @@
    "4:2.8": "624d6deb4d6f",
    "4:2.9": "e18716f663f9",
    "4:3.1": "86eda8122198",
-   "4:3.10": "9c56e59f16d7",
+   "4:3.10": "e3f3038abf30",
    "4:3.11": "d468c59d3168",
    "4:3.12": "30a0dfbf3def",
    "4:3.13": "b12045133c8a",
@@ -1103,7 +1103,7 @@
    "3:5.16": "eb3033f1459a",
    "3:5.17": "cd6e73a886da",
    "3:5.18": "ad8688b4d3c8",
-   "3:5.19": "e733d678902c",
+   "3:5.19": "d16c399dbd4b",
    "3:5.2": "8da38cafa418",
    "3:5.20": "f88260afca97",
    "3:5.21": "2f381ec234a5",
@@ -1160,7 +1160,7 @@
    "3:8.9": "61a450cf92ce",
    "3:9.1": "53d08cdf7acc",
    "3:9.10": "24d8fcfc1079",
-   "3:9.11": "3c343e6fea80",
+   "3:9.11": "eef7b845f035",
    "3:9.12": "e6bcdcc883f5",
    "3:9.13": "6bfb709d5fc3",
    "3:9.14": "75df9c252e4a",
@@ -1219,7 +1219,7 @@
    "4:2.8": "100f20f595bb",
    "4:2.9": "9fcc9166d2dd",
    "4:3.1": "46f271ac86ae",
-   "4:3.10": "c701448337e6",
+   "4:3.10": "3e463a51c5fd",
    "4:3.11": "b805b7436833",
    "4:3.12": "ab742d5e466f",
    "4:3.13": "43339000f38d",
