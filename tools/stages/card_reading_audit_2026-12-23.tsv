@@ -1,0 +1,25 @@
+# Audit of the evidence of the card reading of Anabasis I-VII (December 23, 2026): the findings of readers that had no recorded end. Decided by the main AI in the sentence.
+# file|section|word|what the readers proposed|decision|reason
+anabasis-1|3.10|μέγιστον|member d (four readers)|entered|τὸ μὲν μέγιστον … ἔπειτα: adverbial; lost because an error was planted on the same word
+anabasis-1|3.11|αὐτοῦ|member d (four readers)|entered|adverb of place with μένομεν; lost for the same reason
+anabasis-1|10.5|πλησιαίτατος|lemma πλησίος (two readers)|entered|dropped by a table of the program; the decision in A06 "card kept by the readers" was wrong
+anabasis-7|3.29|πλησιαιτάτῳ|lemma πλησίος (two readers, third)|entered|the same
+anabasis-5|3.2|Κολχίδι|adjective (one reader, third)|entered|attribute of χώρᾳ
+anabasis-4|5.18|μέγιστον|adverb (one reader)|entered|adverbial superlative with ἀνακραγόντες
+anabasis-1|8.21|ὣς|lemma ὥς (two readers)|kept|convention: the demonstrative ὥς stands under ὡς in all texts
+anabasis-3|2.23|ὣς|lemma ὥς (two readers)|kept|the same convention
+anabasis-6|4.22|ὣς|lemma ὥς (two readers)|kept|the same convention
+anabasis-7|7.55|ὡς#2|case + accusative (two readers)|kept|the class preposition is entered; the site shows no case beside ὡς
+anabasis-2|6.1|ὡς|case + accusative (two readers)|kept|the same
+anabasis-2|5.7|ἴσον|adverb (two readers)|kept|adverbial accusative of a positive adjective stays an adjective with member d, as πολύ, μικρόν (brief)
+anabasis-5|7.8|τοὐλάχιστον|adverb (two readers)|kept|with the article, as τὸ πρῶτον (brief)
+anabasis-6|2.15|πότερα|member d (one reader)|kept|particle of the double question: member c in all texts
+anabasis-1|9.22|πάντων|masculine as well possible (sample)|kept|both possible; the neuter "above all" stays
+anabasis-5|6.26|καθάπερ|lemma καθάπερ (sample)|kept|all 62 καθάπερ of the site stand under καθά
+anabasis-4|1.22|ἡμᾶς|member S as well possible (sample)|kept|object of ἐποίησε
+anabasis-5|2.30|ἱκανὸν|adverbial as well possible (sample)|kept|both possible
+anabasis-5|3.6|χαριεῖσθαι|lemma χαρίζομαι (sample)|kept|convention: middle headwords under the active
+anabasis-1|1.10|δεῖται|planted error not seen by four readers; the true card was never shown|read now, right|δεῖται αὐτοῦ μὴ … καταλῦσαι "asks him": δέω (need, ask)
+anabasis-2|2.17|ἔφυγον|mark hoste_ind lost its governor|restored|a later line of mark_fixes.tsv had overwritten the first
+anabasis-4|1.17|ἐγίγνετο|mark hoste_ind lost its governor|restored|the same
+anabasis-6|3.19|εἶναι|mark nci lost members and governor|restored|the same
