@@ -125,7 +125,8 @@ if hasattr(R, 'complete'):
     ok('site: no translation read whole is still excused (tr_read.py excuses --apply yes)', not R.complete(), R.complete())
     ok('site: every line of evidence_map.tsv quotes words of its file', all(len(m) == 7 and m[5] in R.body_of(m[0]) for m in R.s.rows(os.path.join(R.s.SD, 'evidence_map.tsv'), '\t')))
     ok('site: "every one of the 1462 cuts" of the English Anabasis is the number there is', sum(len(R.edges(d, 'en')) for _, _, d in R.s.parts('anabasis')) == 1462)
-    D = {n: d for t in R.s.works() for _, n, d in R.s.parts(t)}; bad = [r[0] for r in R.s.rows(os.path.join(R.s.SD, 'tr_scans.tsv')) for x, l in [r[0].rsplit(' ', 1)] if not all(any(t in (n, R.family(n)) and l in d['tr'] for n, d in D.items()) for t in x.split(', '))]; ok('site: the first column of tr_scans.tsv names texts of the site and one language', not bad, bad)
+    GONE = {tuple(r[:2]) for r in R.s.rows(os.path.join(R.s.ROOT, 'tools', 'tr_withdrawn.tsv'), '\t')}       # translations taken off the site: their scans stay, the older readings name them
+    D = {n: d for t in R.s.works() for _, n, d in R.s.parts(t)}; bad = [r[0] for r in R.s.rows(os.path.join(R.s.SD, 'tr_scans.tsv')) for x, l in [r[0].rsplit(' ', 1)] if not all(any(t in (n, R.family(n)) and (l in d['tr'] or (n, l) in GONE) for n, d in D.items()) for t in x.split(', '))]; ok('site: the first column of tr_scans.tsv names texts of the site and one language', not bad, bad)
     bad = [r[:3] for t in R.s.works() for r in R.lines(t).values() if r[4] == 'translator' and re.search(r'\bkind: \w+; page: ', r[7]) and not R.page_ok(r[7], r[0], r[2], r[1])]; ok('site: every page named in a verdict "translator" is of a scan of that text', not bad, bad)
 else: ok('site: tr_read.py complete()', False)
 print(f'{"FAILED: " + str(len(BAD)) if BAD else "reading of translations: all tests passed"}'); sys.exit(1 if BAD else 0)
