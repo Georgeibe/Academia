@@ -1,17 +1,17 @@
 {
- "commit": "d961cd12",
+ "commit": "dbb602cc",
  "data": {
-  "cyropaedia-1.json": "c7ee323e1bf9",
-  "cyropaedia-2.json": "ffc59956c08b",
-  "cyropaedia-3.json": "b4c2ee2a8537",
-  "cyropaedia-4.json": "5f2f80ad451b",
-  "cyropaedia-5.json": "0985d1935440",
+  "cyropaedia-1.json": "ad0d526464d3",
+  "cyropaedia-2.json": "ea072f95ba8b",
+  "cyropaedia-3.json": "5a1525f1ee24",
+  "cyropaedia-4.json": "2a00fc7ffb3a",
+  "cyropaedia-5.json": "98912900e16c",
   "cyropaedia-6.json": "aa590b2659a1",
-  "cyropaedia-7.json": "244f5f745382",
-  "cyropaedia-8.json": "3bd809945626"
+  "cyropaedia-7.json": "1fa8e1099451",
+  "cyropaedia-8.json": "7657ae750e1d"
  },
  "date": "2026-12-23",
- "items_sha": "b2786787eb31",
+ "items_sha": "5d7ab938e774",
  "mode": "delta",
  "producers": [
   {
@@ -29,7 +29,7 @@
    "error": "",
    "exit": 0,
    "expected": 4227,
-   "found": 412,
+   "found": 409,
    "imports": {
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c"
@@ -42,8 +42,9 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 384,
-     "key": "857940a735f9",
-     "log_sha": "4a70080a588c"
+     "key": "ceb20bb0c6b3",
+     "log_sha": "f118921f8e41",
+     "reused": "disk"
     },
     "cyropaedia-2": {
      "checked": 354,
@@ -51,8 +52,9 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 354,
-     "key": "857940a735f9",
-     "log_sha": "33b5612c45ee"
+     "key": "ceb20bb0c6b3",
+     "log_sha": "1f019c50c2b4",
+     "reused": "disk"
     },
     "cyropaedia-3": {
      "checked": 432,
@@ -60,8 +62,9 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 432,
-     "key": "857940a735f9",
-     "log_sha": "309583901fac"
+     "key": "ceb20bb0c6b3",
+     "log_sha": "309583901fac",
+     "reused": "disk"
     },
     "cyropaedia-4": {
      "checked": 531,
@@ -69,8 +72,9 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 531,
-     "key": "857940a735f9",
-     "log_sha": "c1d436d72ec8"
+     "key": "ceb20bb0c6b3",
+     "log_sha": "bb58bc0b5c05",
+     "reused": "disk"
     },
     "cyropaedia-5": {
      "checked": 675,
@@ -78,8 +82,9 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 675,
-     "key": "857940a735f9",
-     "log_sha": "d1e25893df5d"
+     "key": "ceb20bb0c6b3",
+     "log_sha": "97c98a79eb1f",
+     "reused": "disk"
     },
     "cyropaedia-6": {
      "checked": 459,
@@ -87,8 +92,9 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 459,
-     "key": "857940a735f9",
-     "log_sha": "d1897b08d7d8"
+     "key": "ceb20bb0c6b3",
+     "log_sha": "d1897b08d7d8",
+     "reused": "disk"
     },
     "cyropaedia-7": {
      "checked": 588,
@@ -96,8 +102,9 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 588,
-     "key": "857940a735f9",
-     "log_sha": "51995dad78b5"
+     "key": "ceb20bb0c6b3",
+     "log_sha": "dfffa39e0358",
+     "reused": "disk"
     },
     "cyropaedia-8": {
      "checked": 804,
@@ -105,8 +112,9 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 804,
-     "key": "857940a735f9",
-     "log_sha": "3885eb971573"
+     "key": "ceb20bb0c6b3",
+     "log_sha": "e7700dae524a",
+     "reused": "disk"
     }
    },
    "program": "tools/tr_align.py",
@@ -114,11 +122,11 @@
    "reports": {
     "cyropaedia-1": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A05/cyropaedia-1/cuts.log",
-     "sha": "4a70080a588c"
+     "sha": "f118921f8e41"
     },
     "cyropaedia-2": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A05/cyropaedia-2/cuts.log",
-     "sha": "33b5612c45ee"
+     "sha": "1f019c50c2b4"
     },
     "cyropaedia-3": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A05/cyropaedia-3/cuts.log",
@@ -126,11 +134,11 @@
     },
     "cyropaedia-4": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A05/cyropaedia-4/cuts.log",
-     "sha": "c1d436d72ec8"
+     "sha": "bb58bc0b5c05"
     },
     "cyropaedia-5": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A05/cyropaedia-5/cuts.log",
-     "sha": "d1e25893df5d"
+     "sha": "97c98a79eb1f"
     },
     "cyropaedia-6": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A05/cyropaedia-6/cuts.log",
@@ -138,18 +146,18 @@
     },
     "cyropaedia-7": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A05/cyropaedia-7/cuts.log",
-     "sha": "51995dad78b5"
+     "sha": "dfffa39e0358"
     },
     "cyropaedia-8": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A05/cyropaedia-8/cuts.log",
-     "sha": "3885eb971573"
+     "sha": "e7700dae524a"
     }
    },
-   "run_id": "99616db389de",
+   "run_id": "0f4e0fa22e31",
    "sources": {}
   }
  ],
- "run_id": "99616db389de",
+ "run_id": "0f4e0fa22e31",
  "snapshot": {
   "greek": {
    "1:1.1": "9163af6db714",
@@ -429,7 +437,7 @@
    "3:1.35": "7c4b88285bdc",
    "3:1.36": "ea4972195a53",
    "3:1.37": "a431c8176deb",
-   "3:1.38": "69736f3c55ed",
+   "3:1.38": "14ffa4c2b279",
    "3:1.39": "2296b241ef62",
    "3:1.4": "ecbeb7681c1c",
    "3:1.40": "9f24b0f16be6",
@@ -747,7 +755,7 @@
    "5:1.5": "6be24f234c00",
    "5:1.6": "5e549bdb4801",
    "5:1.7": "04589ae17890",
-   "5:1.8": "14df047fa861",
+   "5:1.8": "02b59c3cf190",
    "5:1.9": "0cedda63f34a",
    "5:2.1": "78ea51023d55",
    "5:2.10": "7ccb4ceef113",
@@ -1239,7 +1247,7 @@
    "7:5.36": "aac7847984ab",
    "7:5.37": "c6196ba9065c",
    "7:5.38": "a8c6d13623be",
-   "7:5.39": "3264389e1180",
+   "7:5.39": "7a5e787d45ae",
    "7:5.4": "c6c233a47e03",
    "7:5.40": "87acb1db1545",
    "7:5.41": "9f68144cb7d5",
@@ -1849,8 +1857,8 @@
    "1:ru:2.5": "d8294dc6acd5",
    "1:ru:2.6": "e64d23369f0d",
    "1:ru:2.7": "7541a17b9f2f",
-   "1:ru:2.8": "cfa4cc11529b",
-   "1:ru:2.9": "12e256e101d3",
+   "1:ru:2.8": "d73d5246c029",
+   "1:ru:2.9": "559cfb1c0d1e",
    "1:ru:3.1": "ef3eefb13f35",
    "1:ru:3.10": "cfddee0cde56",
    "1:ru:3.11": "484cc0e28a2c",
@@ -3205,7 +3213,7 @@
    "4:ru:4.8": "8c0c6042ed7d",
    "4:ru:4.9": "68a869c01f43",
    "4:ru:5.1": "b64ea05d3caa",
-   "4:ru:5.10": "062c359b5e59",
+   "4:ru:5.10": "a61b36219296",
    "4:ru:5.11": "aeb09b1db69a",
    "4:ru:5.12": "3ca4fd3bdf6d",
    "4:ru:5.13": "0a3199e4b99d",
@@ -3236,9 +3244,9 @@
    "4:ru:5.36": "978686a34a2c",
    "4:ru:5.37": "da865192fdd2",
    "4:ru:5.38": "f43bf09520ba",
-   "4:ru:5.39": "5eaa07c3ee66",
+   "4:ru:5.39": "6be6e9b3d104",
    "4:ru:5.4": "bd5686c682f4",
-   "4:ru:5.40": "d5b9c8f18d8f",
+   "4:ru:5.40": "7824e54dccbb",
    "4:ru:5.41": "87d4af5b8778",
    "4:ru:5.42": "fd70a2657c38",
    "4:ru:5.43": "13f0e1b93a00",
@@ -3261,7 +3269,7 @@
    "4:ru:5.6": "a3b789bfcf2d",
    "4:ru:5.7": "adafec31c5c9",
    "4:ru:5.8": "9592fd491cb6",
-   "4:ru:5.9": "5ea1be707b13",
+   "4:ru:5.9": "cdb7e55db78c",
    "4:ru:6.1": "9ea7d03b2c51",
    "4:ru:6.10": "7bd0e63b7c2d",
    "4:ru:6.11": "98347374f450",
@@ -3751,8 +3759,8 @@
    "5:ru:1.4": "99d4a58a4a52",
    "5:ru:1.5": "81cd98ec1c5a",
    "5:ru:1.6": "4414f78a6073",
-   "5:ru:1.7": "570e1bf41076",
-   "5:ru:1.8": "b1bcaecaa63c",
+   "5:ru:1.7": "385e670fc255",
+   "5:ru:1.8": "6d333e1175bb",
    "5:ru:1.9": "5bc1aae62cbd",
    "5:ru:2.1": "bd0ff33325c6",
    "5:ru:2.10": "cfed9a344f88",
@@ -4800,7 +4808,7 @@
    "7:ka:5.85": "e9be8d0a826a",
    "7:ka:5.86": "c94fe5713696",
    "7:ka:5.9": "c55335fcd0d5",
-   "7:ru:1.1": "fb8f5de6e5da",
+   "7:ru:1.1": "61b16f1a5b46",
    "7:ru:1.10": "aec0a1ca8150",
    "7:ru:1.11": "0c1e316be3e0",
    "7:ru:1.12": "ff29b4bd86ee",
@@ -4811,7 +4819,7 @@
    "7:ru:1.17": "2ee77f19866e",
    "7:ru:1.18": "e4b6591c863b",
    "7:ru:1.19": "8999cab17c86",
-   "7:ru:1.2": "dcde276aaa32",
+   "7:ru:1.2": "cd35304f3234",
    "7:ru:1.20": "d2244c29350b",
    "7:ru:1.21": "a9c255e3b4b8",
    "7:ru:1.22": "4289d4e3365a",
@@ -5798,8 +5806,8 @@
    "8:ru:8.5": "088495407210",
    "8:ru:8.6": "2d80ed254b56",
    "8:ru:8.7": "666db8323b7b",
-   "8:ru:8.8": "381302393c55",
-   "8:ru:8.9": "fd018c896a10"
+   "8:ru:8.8": "d3331eeeffc9",
+   "8:ru:8.9": "c6959252836d"
   }
  }
 }

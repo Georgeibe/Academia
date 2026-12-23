@@ -414,28 +414,29 @@
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "8aa707b03a04",
-    "tools/tr_read.py": "32f5f797184e"
+    "tools/tr_moves.py": "e8f69e8e9c44",
+    "tools/tr_read.py": "897a994a104d"
    },
    "checked": {
     "cuts": 375,
     "speakers": 375,
     "speech_cuts": 375
    },
-   "commit": "330b2acc",
+   "commit": "dbb602cc",
    "counts": {
-    "accepted": 34,
+    "accepted": 167,
     "fixed": 336,
-    "found": 370,
+    "found": 503,
     "unresolved": 0
    },
    "data": {
-    "apology.json": "043429a1a13a"
+    "apology.json": "29d786089f23"
    },
    "date": "2026-12-23",
-   "decisions_sha": "50b93066db4e",
+   "decisions_sha": "439b755a3619",
    "evidence": "tools/stages/evidence/apology/A05.decisions.tsv",
-   "items_sha": "05afafb0af4e",
+   "imports": {},
+   "items_sha": "ba32dfadc291",
    "mode": "delta",
    "producers": [
     {
@@ -447,6 +448,9 @@
      "exit": 0,
      "expected": 375,
      "found": 0,
+     "imports": {
+      "tools/speaker_check.py": "fe7cab298971"
+     },
      "name": "speakers",
      "parts": {
       "apology": {
@@ -467,7 +471,7 @@
        "sha": "e2433c19c3ed"
       }
      },
-     "run_id": "f1a2a53909aa",
+     "run_id": "3728f19a78ff",
      "sources": {
       "perseus_grc": {
        "sha": "ca0a81e96e86"
@@ -483,6 +487,10 @@
      "exit": 0,
      "expected": 375,
      "found": 0,
+     "imports": {
+      "tools/speaker_align.py": "e028ff36272a",
+      "tools/speaker_check.py": "fe7cab298971"
+     },
      "name": "speech_cuts",
      "parts": {
       "apology": {
@@ -503,7 +511,7 @@
        "sha": "ddaf73c6600c"
       }
      },
-     "run_id": "f1a2a53909aa",
+     "run_id": "3728f19a78ff",
      "sources": {
       "perseus_grc": {
        "sha": "ca0a81e96e86"
@@ -518,7 +526,11 @@
      "error": "",
      "exit": 0,
      "expected": 375,
-     "found": 170,
+     "found": 81,
+     "imports": {
+      "tools/speaker_check.py": "fe7cab298971",
+      "tools/tr_align.py": "1cd68bf9783c"
+     },
      "name": "cuts",
      "parts": {
       "apology": {
@@ -527,8 +539,8 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 375,
-       "key": "9203bf6cb2ec",
-       "log_sha": "026c970a42a0",
+       "key": "84710714019e",
+       "log_sha": "1d876ae5623e",
        "reused": "disk"
       }
      },
@@ -537,17 +549,17 @@
      "reports": {
       "apology": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/apology/A05/apology/cuts.log",
-       "sha": "026c970a42a0"
+       "sha": "1d876ae5623e"
       }
      },
-     "run_id": "f1a2a53909aa",
+     "run_id": "3728f19a78ff",
      "sources": {}
     }
    ],
-   "receipt_sha": "186d543c6b4a",
-   "reports_confirmed": "2026-12-23T09:42:08",
+   "receipt_sha": "8133e8fe7703",
+   "reports_confirmed": "2026-12-23T19:32:21",
    "rules": {
-    "tools/tr_section_moves.tsv": "926311aabfe6",
+    "tools/tr_section_moves.tsv": "e0f0db0a41d2",
     "tools/tr_typos.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -680,131 +692,131 @@
      "en:41d": "59ae9c0c3c93",
      "en:41e": "f4a8485eef79",
      "en:42a": "1c448cb6e730",
-     "ka:17a": "86d4ba369f46",
-     "ka:17b": "e8145cf4d409",
-     "ka:17c": "0ae526eda13c",
-     "ka:17d": "78e681cf3ce0",
-     "ka:18a": "c25aad9df744",
-     "ka:18b": "a14710808b48",
-     "ka:18c": "c728b6467a65",
-     "ka:18d": "bf56ca277858",
-     "ka:18e": "4c6d02345d8d",
-     "ka:19a": "7d7a3a654b1c",
-     "ka:19b": "8035b018ee24",
-     "ka:19c": "93122f2bf5cd",
-     "ka:19d": "134daf4e289e",
-     "ka:19e": "1aab083ab0f8",
-     "ka:20a": "5c911d9df0c0",
-     "ka:20b": "715e99dbf27c",
-     "ka:20c": "3c0666cd5c19",
-     "ka:20d": "675deb753a0e",
-     "ka:20e": "9ea969df7e9b",
-     "ka:21a": "1f6ac1a24286",
-     "ka:21b": "d6bf0e1149a7",
-     "ka:21c": "f025443d5d8a",
-     "ka:21d": "f97cb7cc8d05",
-     "ka:21e": "5b8c5fab789c",
-     "ka:22a": "69dd95db698c",
-     "ka:22b": "708f78e02542",
-     "ka:22c": "26fdf2483d01",
-     "ka:22d": "338363690cbd",
-     "ka:22e": "b8ff3228e0a0",
-     "ka:23a": "0062d60b2359",
-     "ka:23b": "0a26e16b18d0",
-     "ka:23c": "7295707eea7b",
-     "ka:23d": "f294be656e32",
-     "ka:23e": "2178fc035d30",
-     "ka:24a": "315a3d8043c7",
-     "ka:24b": "ac82166dc6a4",
-     "ka:24c": "939425f15e47",
-     "ka:24d": "683aa75732cc",
-     "ka:24e": "784be4bf5aa9",
-     "ka:25a": "7aa62955d5a7",
-     "ka:25b": "93da77d37915",
-     "ka:25c": "fb8bf2b9b004",
-     "ka:25d": "756078cee6f0",
-     "ka:25e": "0a72358d1786",
-     "ka:26a": "5a94abfbc26b",
-     "ka:26b": "36985d2025eb",
-     "ka:26c": "e0041dfbbb28",
-     "ka:26d": "2be066c2f1cc",
+     "ka:17a": "827c2fc929a3",
+     "ka:17b": "162ef07f437d",
+     "ka:17c": "c4a17c088f60",
+     "ka:17d": "f091bdf50465",
+     "ka:18a": "5765f94ee2f9",
+     "ka:18b": "f9fa9d55cecb",
+     "ka:18c": "2e6faf3e96f2",
+     "ka:18d": "0497e1f65ff2",
+     "ka:18e": "df758def74d0",
+     "ka:19a": "7c78b2ce0c1c",
+     "ka:19b": "e3d2af91b2e7",
+     "ka:19c": "1ff582d8f2bf",
+     "ka:19d": "aee8412858a8",
+     "ka:19e": "0fd7d6a2abdc",
+     "ka:20a": "c208089ee66c",
+     "ka:20b": "a0e9acd4e382",
+     "ka:20c": "fbba41b083a2",
+     "ka:20d": "712d3fec72f2",
+     "ka:20e": "d4cd2c5c8cf7",
+     "ka:21a": "a70d50307821",
+     "ka:21b": "826510253c51",
+     "ka:21c": "04bc03da1207",
+     "ka:21d": "b0202b2ec515",
+     "ka:21e": "8015ab68ca4d",
+     "ka:22a": "029950534e32",
+     "ka:22b": "6d8f44369f35",
+     "ka:22c": "375725f083df",
+     "ka:22d": "deb5d196896c",
+     "ka:22e": "0dcc023a7c1c",
+     "ka:23a": "c5058dc864b7",
+     "ka:23b": "ac133975b599",
+     "ka:23c": "6525a39ac5ed",
+     "ka:23d": "f9673fa68502",
+     "ka:23e": "57da1e82cf21",
+     "ka:24a": "dd26760c2df0",
+     "ka:24b": "5dd26f403050",
+     "ka:24c": "3445b9628806",
+     "ka:24d": "03ea05336f84",
+     "ka:24e": "ba284f453dcb",
+     "ka:25a": "7d81987c2b83",
+     "ka:25b": "000b42ab2efd",
+     "ka:25c": "75b643830955",
+     "ka:25d": "fa18761e23c0",
+     "ka:25e": "dcf89296d180",
+     "ka:26a": "bb98c8a0798e",
+     "ka:26b": "7e79181ad26b",
+     "ka:26c": "59e5eb88a601",
+     "ka:26d": "926c364d2e08",
      "ka:26e": "81903b883355",
-     "ka:27a": "f383b1573c32",
-     "ka:27b": "701857aa2627",
-     "ka:27c": "83566a77d42e",
-     "ka:27d": "31ea067fe9fe",
-     "ka:27e": "c37e80345edd",
-     "ka:28a": "100d042cca7d",
-     "ka:28b": "feeb7cf2b4e8",
+     "ka:27a": "a861b012b839",
+     "ka:27b": "8cf498badb72",
+     "ka:27c": "8c3312f84be1",
+     "ka:27d": "1cd63799818b",
+     "ka:27e": "6b71cbe3c22a",
+     "ka:28a": "0d5d89756cd8",
+     "ka:28b": "32f35bc57925",
      "ka:28c": "fafc99b78518",
-     "ka:28d": "9afb5978803b",
-     "ka:28e": "656518ca0ead",
-     "ka:29a": "905858a537f3",
-     "ka:29b": "a907b5a557e6",
-     "ka:29c": "8d33c0cd979b",
+     "ka:28d": "43f4f60c8bcd",
+     "ka:28e": "14a81ca8a948",
+     "ka:29a": "e8ab426729d7",
+     "ka:29b": "0301cd102884",
+     "ka:29c": "3bf166ba83f5",
      "ka:29d": "652949f32926",
      "ka:29e": "18498f72508f",
      "ka:30a": "cc6a2c18b911",
      "ka:30b": "033154574d94",
-     "ka:30c": "092d8c5cfcd1",
-     "ka:30d": "c136d03cf7f7",
-     "ka:30e": "8f94030fb8de",
-     "ka:31a": "95a448e1f53f",
-     "ka:31b": "26810bc11178",
-     "ka:31c": "e37774b52edb",
-     "ka:31d": "c76bff6ac912",
-     "ka:31e": "cc9f109f3c89",
-     "ka:32a": "d0abad2ad889",
-     "ka:32b": "7f89e37046b8",
-     "ka:32c": "ef330f416acf",
-     "ka:32d": "942a1a2fcea3",
-     "ka:32e": "83bde6b663c7",
-     "ka:33a": "6a4fde24e385",
-     "ka:33b": "19d867167eae",
-     "ka:33c": "8de1f48fc3f0",
-     "ka:33d": "d53c38ee5105",
-     "ka:33e": "0c729268ef9b",
-     "ka:34a": "65ab8b7e0556",
-     "ka:34b": "99c58752dbf7",
-     "ka:34c": "0391e43e05f2",
-     "ka:34d": "c051d1994dfe",
-     "ka:34e": "00bfb7369004",
-     "ka:35a": "b27873d63202",
-     "ka:35b": "338e55f6ec79",
-     "ka:35c": "4cc813491a64",
+     "ka:30c": "d3c4fea764c1",
+     "ka:30d": "073adb6e676d",
+     "ka:30e": "4addf93364fe",
+     "ka:31a": "422ed1cd9404",
+     "ka:31b": "3f53abdd1c7d",
+     "ka:31c": "4077c90ef854",
+     "ka:31d": "785adfa4cdd5",
+     "ka:31e": "9a65904d9372",
+     "ka:32a": "c9fc1e23c7cc",
+     "ka:32b": "3e1078d84985",
+     "ka:32c": "1bd1b518e080",
+     "ka:32d": "d36522327627",
+     "ka:32e": "f071ba7cb356",
+     "ka:33a": "85765565c58d",
+     "ka:33b": "e5684b2d5693",
+     "ka:33c": "e46f8058c6c9",
+     "ka:33d": "66168dd76e01",
+     "ka:33e": "88d0e4eede61",
+     "ka:34a": "2c513eddd63a",
+     "ka:34b": "c00dda20d5f9",
+     "ka:34c": "dc3dbc5c417c",
+     "ka:34d": "e26c71552628",
+     "ka:34e": "ed507a055bda",
+     "ka:35a": "6bb3fcfac517",
+     "ka:35b": "e9bc3b4f1e7c",
+     "ka:35c": "4cef08124dc5",
      "ka:35d": "48c7e70a96fc",
      "ka:35e": "46112a1a83ce",
      "ka:36a": "58c94f387775",
-     "ka:36b": "c1e96c1f9dcc",
-     "ka:36c": "b9c3312c0aac",
-     "ka:36d": "ec730fca22be",
-     "ka:36e": "f3f86038b438",
-     "ka:37a": "0940ef180fff",
-     "ka:37b": "8f41524a8847",
-     "ka:37c": "2f37431ccb3e",
-     "ka:37d": "661c2d7badad",
-     "ka:37e": "ebfee1b83ff9",
-     "ka:38a": "fa108b6f2845",
-     "ka:38b": "a0cf8e328116",
-     "ka:38c": "bcfd8259e569",
-     "ka:38d": "0f8e9c7be1b6",
-     "ka:38e": "48cc3771934a",
-     "ka:39a": "f631fe924240",
-     "ka:39b": "f9e97fbb0145",
+     "ka:36b": "927bbd90e59a",
+     "ka:36c": "c82790c3f53e",
+     "ka:36d": "819cad0e5525",
+     "ka:36e": "3ccb0aa5ec08",
+     "ka:37a": "cb3310bf4b63",
+     "ka:37b": "cd96c45cb6c2",
+     "ka:37c": "cb9e76637520",
+     "ka:37d": "5213d2375803",
+     "ka:37e": "316a0fc76ac3",
+     "ka:38a": "0222892cdc53",
+     "ka:38b": "92f8e459cd4b",
+     "ka:38c": "cc421b79c3fa",
+     "ka:38d": "83221bf61007",
+     "ka:38e": "5a454f59ac58",
+     "ka:39a": "ed98c009296b",
+     "ka:39b": "5b73ba9f9cd2",
      "ka:39c": "649b49ce9308",
      "ka:39d": "3cc43cc2d1f7",
-     "ka:39e": "ec1f790985c9",
-     "ka:40a": "ec21967a8aff",
-     "ka:40b": "40141317163e",
-     "ka:40c": "1238e3a71113",
-     "ka:40d": "08730dffe32e",
-     "ka:40e": "08e5d343b87c",
-     "ka:41a": "cdedff43cc8e",
-     "ka:41b": "3e2972c71bf1",
+     "ka:39e": "cf0efcb0a891",
+     "ka:40a": "8c2c07dadb48",
+     "ka:40b": "dee4957c70fe",
+     "ka:40c": "47bfd136f5a5",
+     "ka:40d": "36c56dbd798b",
+     "ka:40e": "3089e0dbbddb",
+     "ka:41a": "7363684aa349",
+     "ka:41b": "598c630453e9",
      "ka:41c": "1c559f0693e4",
-     "ka:41d": "e812d56cf6b8",
-     "ka:41e": "6d06177b8b5c",
-     "ka:42a": "290827e09393",
+     "ka:41d": "5a9eb43632ed",
+     "ka:41e": "2ebae81e0e9f",
+     "ka:42a": "fb08ac6cf408",
      "ru:17a": "c33362996795",
      "ru:17b": "91263fb7776e",
      "ru:17c": "ae6380a4941e",
@@ -935,36 +947,39 @@
    "status": "PARTIAL",
    "type": "ai",
    "undecided": 0,
-   "why": "sense read beside the Greek: 125 of 375 sections; the rest is still to be read (tr_read.py coverage apology)"
+   "why": "sense read beside the Greek: 250 of 375 sections; the rest is still to be read (tr_read.py coverage apology)"
   },
   "A06": {
    "algo": {
     "stage definition": "f8c60085f417",
     "stages.py:lemming_flagged": "dc95dad46601",
     "stages.py:morph_tsv": "0e57e59e854a",
-    "tools/eval/lemming_six.py": "7cc6b6702fda",
+    "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/eval/lemming_six_flag.py": "e48ece1d3076",
     "tools/morph_check.py": "513eea9446d2",
-    "tools/token_select.py": "db7f30166508"
+    "tools/token_select.py": "7a4419426021"
    },
    "checked": {
     "lemming": 8872,
     "morpheus": 8872
    },
-   "commit": "330b2acc",
+   "commit": "dbb602cc",
    "counts": {
-    "accepted": 385,
+    "accepted": 391,
     "fixed": 0,
-    "found": 385,
+    "found": 391,
     "unresolved": 0
    },
    "data": {
-    "apology.json": "156f19e89335"
+    "apology.json": "29d786089f23"
    },
    "date": "2026-12-23",
-   "decisions_sha": "c1340303916e",
+   "decisions_sha": "24b4e91d80a0",
    "evidence": "tools/stages/evidence/apology/A06.decisions.tsv",
-   "items_sha": "3399b380d06d",
+   "imports": {
+    "tools/safe_store.py": "41f46c54b504"
+   },
+   "items_sha": "17bb075c9e68",
    "mode": "delta",
    "producers": [
     {
@@ -976,6 +991,9 @@
      "exit": 0,
      "expected": 8872,
      "found": 440,
+     "imports": {
+      "tools/morph_check.py": "513eea9446d2"
+     },
      "name": "morpheus",
      "parts": {
       "apology": {
@@ -984,7 +1002,7 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 8872,
-       "key": "844432118536",
+       "key": "fc7f1084c7ac",
        "log_sha": "cc7547b4f434"
       }
      },
@@ -996,7 +1014,7 @@
        "sha": "f5457d164097"
       }
      },
-     "run_id": "459f7ce97cd6",
+     "run_id": "1b2e1f47d265",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -1012,6 +1030,10 @@
      "exit": 0,
      "expected": 8872,
      "found": 166,
+     "imports": {
+      "tools/eval/lemming_six.py": "4cfdb9b700de",
+      "tools/safe_store.py": "41f46c54b504"
+     },
      "name": "lemming",
      "parts": {
       "apology": {
@@ -1020,19 +1042,19 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 8872,
-       "key": "a8d16f636d7c",
-       "log_sha": "bb54f68a5915"
+       "key": "1dd5d205429e",
+       "log_sha": "255e69443dda"
       }
      },
      "program": "tools/eval/lemming_six.py",
-     "program_sha": "7cc6b6702fda",
+     "program_sha": "4cfdb9b700de",
      "reports": {
       "apology": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/apology/A06/apology/lem_flagged.tsv",
        "sha": "b281d5bb14e5"
       }
      },
-     "run_id": "459f7ce97cd6",
+     "run_id": "1b2e1f47d265",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -1043,11 +1065,11 @@
      }
     }
    ],
-   "receipt_sha": "93a2510fcc21",
-   "reports_confirmed": "2026-12-23T10:56:04",
+   "receipt_sha": "75de8098b84b",
+   "reports_confirmed": "2026-12-23T19:32:21",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "408e6efec233"
+    "tools/token_fixes.tsv": "a9cbb7260570"
    },
    "snapshot": {
     "cards": {
@@ -1059,7 +1081,7 @@
      "18.2": "4b780845093d",
      "18.3": "de8347eac64f",
      "18.4": "422e27f4f841",
-     "18.5": "25d5bb163127",
+     "18.5": "8d42141880c0",
      "19.1": "21a347e97672",
      "19.2": "0163c98ad24e",
      "19.3": "074817ea0333",
@@ -1119,7 +1141,7 @@
      "30.2": "370c3ec50128",
      "30.3": "a74dae97cad6",
      "30.4": "428a2a3e2a8d",
-     "30.5": "800cbc5c93c0",
+     "30.5": "073a959739af",
      "31.1": "e904cdefa78c",
      "31.2": "644dfed05ba7",
      "31.3": "bc09bebbcb82",
@@ -5342,20 +5364,21 @@
    "checked": {
     "grammar": 125
    },
-   "commit": "330b2acc",
+   "commit": "dbb602cc",
    "counts": {
-    "accepted": 78,
+    "accepted": 107,
     "fixed": 0,
-    "found": 78,
+    "found": 107,
     "unresolved": 0
    },
    "data": {
-    "apology.json": "156f19e89335"
+    "apology.json": "29d786089f23"
    },
    "date": "2026-12-23",
-   "decisions_sha": "411e009da3c8",
+   "decisions_sha": "911f4b29c1fe",
    "evidence": "tools/stages/evidence/apology/A12.decisions.tsv",
-   "items_sha": "b62540f256d5",
+   "imports": {},
+   "items_sha": "20ca1117def9",
    "mode": "delta",
    "producers": [
     {
@@ -5367,6 +5390,9 @@
      "exit": 0,
      "expected": 125,
      "found": 13,
+     "imports": {
+      "tools/detect_grammar.py": "2bb98408d47a"
+     },
      "name": "grammar",
      "parts": {
       "apology": {
@@ -5387,14 +5413,14 @@
        "sha": "c9db14c9c54b"
       }
      },
-     "run_id": "ec6c7ca8da2a",
+     "run_id": "7c8b94899f9f",
      "sources": {}
     }
    ],
-   "receipt_sha": "92269e630d17",
-   "reports_confirmed": "2026-12-23T10:56:05",
+   "receipt_sha": "44941a0d9e8d",
+   "reports_confirmed": "2026-12-23T19:32:22",
    "rules": {
-    "tools/token_fixes.tsv": "408e6efec233"
+    "tools/token_fixes.tsv": "a9cbb7260570"
    },
    "snapshot": {
     "cards": {
@@ -5406,7 +5432,7 @@
      "18.2": "4b780845093d",
      "18.3": "de8347eac64f",
      "18.4": "422e27f4f841",
-     "18.5": "25d5bb163127",
+     "18.5": "8d42141880c0",
      "19.1": "21a347e97672",
      "19.2": "0163c98ad24e",
      "19.3": "074817ea0333",
@@ -5466,7 +5492,7 @@
      "30.2": "370c3ec50128",
      "30.3": "a74dae97cad6",
      "30.4": "428a2a3e2a8d",
-     "30.5": "800cbc5c93c0",
+     "30.5": "073a959739af",
      "31.1": "e904cdefa78c",
      "31.2": "644dfed05ba7",
      "31.3": "bc09bebbcb82",
@@ -5533,11 +5559,11 @@
      "18.2": "2ade3ecab3f0",
      "18.3": "2547a642a0a8",
      "18.4": "8aea8524ffe9",
-     "18.5": "ee344ff2339e",
+     "18.5": "3fb8b413d7d4",
      "19.1": "34807711c15d",
      "19.2": "e2e53c58f9ff",
      "19.3": "9b5050afa793",
-     "19.4": "f5b7987237d9",
+     "19.4": "65ab34b46465",
      "19.5": "6f47026ae90d",
      "20.1": "906b00cadb47",
      "20.2": "ddec669b9ed9",
@@ -5545,18 +5571,18 @@
      "20.4": "02f1c362031f",
      "20.5": "4c6b3754e1f0",
      "21.1": "062ca35bfb81",
-     "21.2": "fa6062a361a0",
+     "21.2": "505df849f403",
      "21.3": "4cfcd0a09eda",
      "21.4": "436964785dfb",
      "21.5": "e75d2d3058aa",
      "22.1": "79f74de63e3d",
-     "22.2": "282573573dc7",
-     "22.3": "876d94c6ff7c",
-     "22.4": "08b7b35b481d",
+     "22.2": "3fe24e06d24d",
+     "22.3": "543cfa8e79aa",
+     "22.4": "20879c2e2c48",
      "22.5": "4d7ac0a9faaa",
      "23.1": "c32d5f4c6504",
      "23.2": "e710c39cf3e2",
-     "23.3": "f7f35645900e",
+     "23.3": "10444a9f555a",
      "23.4": "01f97edd9365",
      "23.5": "a231b7e80460",
      "24.1": "d26baf4b28fb",
@@ -5567,22 +5593,22 @@
      "25.1": "e7038dbd90af",
      "25.2": "647800f0b622",
      "25.3": "e1c763e68563",
-     "25.4": "f098a1064f59",
+     "25.4": "2784ee8705c1",
      "25.5": "a8b9c7380322",
      "26.1": "4fd10717a1a7",
      "26.2": "afb787a2e9cf",
      "26.3": "9a1ff3d6fa36",
      "26.4": "062fd0b2476f",
      "26.5": "14ba8356ffe5",
-     "27.1": "4d3c6414cb2a",
+     "27.1": "ab401ba2ad42",
      "27.2": "f381761f8ba6",
-     "27.3": "1b9efac8b1fe",
+     "27.3": "e3428814444a",
      "27.4": "73e22a928259",
      "27.5": "b67000fe2406",
      "28.1": "3e8ab6fa72da",
      "28.2": "c75264bbe28a",
      "28.3": "83d7b6f238e9",
-     "28.4": "dc9e81bd3199",
+     "28.4": "e6d128ba08ba",
      "28.5": "8508c7625494",
      "29.1": "a9464f54e056",
      "29.2": "75a5294fb9a4",
@@ -5590,13 +5616,13 @@
      "29.4": "df09a1f049aa",
      "29.5": "5a9dbe85d5a5",
      "30.1": "0faed4be2625",
-     "30.2": "f702161ba248",
+     "30.2": "1d139c959abb",
      "30.3": "f4de0e773e65",
      "30.4": "de9ee0fbe73a",
      "30.5": "c77fa0ffb29a",
      "31.1": "89c02a20f284",
-     "31.2": "a2853650bdc9",
-     "31.3": "55654f979ff8",
+     "31.2": "f52289201f35",
+     "31.3": "94877f3c1f7e",
      "31.4": "a88737ce1679",
      "31.5": "b4f23f2db367",
      "32.1": "2064a804dd89",
@@ -5604,18 +5630,18 @@
      "32.3": "3f79be6e566c",
      "32.4": "f3737de5252a",
      "32.5": "0561dc2144b7",
-     "33.1": "ce013d8c28a2",
+     "33.1": "ec30b44208cc",
      "33.2": "1b4ebdd52c5a",
-     "33.3": "41a87aa25b30",
+     "33.3": "3e0c7bbdb3fe",
      "33.4": "e801d549f33a",
      "33.5": "32f26f4949b9",
      "34.1": "2e74a5636706",
-     "34.2": "afd101d2aeb9",
+     "34.2": "af12781dd28c",
      "34.3": "f6d227f190c5",
      "34.4": "3354ab92b0e5",
-     "34.5": "855e0c070db1",
+     "34.5": "b96881e0b9a0",
      "35.1": "ac6236040951",
-     "35.2": "ee66f94a2f8f",
+     "35.2": "ca6e9ccd89af",
      "35.3": "29d38c635632",
      "35.4": "8d8e6ef8044b",
      "35.5": "0e9283375fa6",
@@ -5627,18 +5653,18 @@
      "37.1": "d27afbe4a94a",
      "37.2": "ae10ea5337da",
      "37.3": "6581b914c329",
-     "37.4": "60ffa9ae1a2b",
+     "37.4": "d71fa98e775c",
      "37.5": "6d2ec7c0c9ac",
-     "38.1": "df33d24f7a11",
+     "38.1": "fc0cab7b20a2",
      "38.2": "0b9818d2a3ac",
-     "38.3": "1d3c9a8021a3",
-     "38.4": "b7bff45158d8",
-     "38.5": "2aa157d1da27",
+     "38.3": "743b52f09aaf",
+     "38.4": "45c5842e5322",
+     "38.5": "9b82caddda32",
      "39.1": "ba33f0c47b2e",
      "39.2": "ff3a6497c2b7",
      "39.3": "4dfa2c41ee23",
      "39.4": "55c66c3f4fa3",
-     "39.5": "c17c934d1b25",
+     "39.5": "e7ab8d54d9f6",
      "40.1": "a5627322f8c5",
      "40.2": "4a3d184b8c67",
      "40.3": "24dc3b132de9",
@@ -5647,9 +5673,9 @@
      "41.1": "205de3df02c0",
      "41.2": "6b18c417c6b3",
      "41.3": "78f4648766f4",
-     "41.4": "03c01ec3e812",
+     "41.4": "85988402c0c2",
      "41.5": "6a4e58155e98",
-     "42.1": "ca648b79bb7a"
+     "42.1": "0e5cbf55b8ba"
     }
    },
    "status": "PASS",

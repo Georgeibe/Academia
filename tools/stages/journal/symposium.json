@@ -1,5 +1,633 @@
 {
  "stages": {
+  "A01": {
+   "algo": {
+    "stage definition": "d4e0b2cf34dc",
+    "stages.py:align_glaux": "8870b89dcecd",
+    "stages.py:text_base": "f81d180576ee",
+    "tools/build.py": "358c801b623a",
+    "tools/export_site.py": "0e39f8cc5003"
+   },
+   "checked": {
+    "align": 9577
+   },
+   "commit": "dbb602cc",
+   "counts": {
+    "accepted": 16,
+    "fixed": 0,
+    "found": 16,
+    "unresolved": 0
+   },
+   "data": {
+    "symposium.json": "20186c7eb4cf"
+   },
+   "date": "2026-12-23",
+   "decisions_sha": "a9eed229f130",
+   "evidence": "tools/stages/evidence/symposium/A01.decisions.tsv",
+   "imports": {},
+   "items_sha": "fcf520b96349",
+   "mode": "delta",
+   "producers": [
+    {
+     "checked": 9577,
+     "cmd": [
+      "align_glaux"
+     ],
+     "error": "",
+     "exit": 0,
+     "expected": 9577,
+     "found": 28,
+     "name": "align",
+     "parts": {},
+     "program": "tools/stages.py:align_glaux",
+     "program_sha": "8870b89dcecd",
+     "reports": {
+      "symposium": {
+       "path": "/tmp/anagnosis_stages/eaf8ba94502a/symposium/A01/symposium/align.tsv",
+       "sha": "61fde4dde97f"
+      }
+     },
+     "run_id": "cc8a0da353e8",
+     "sources": {
+      "glaux_dir": {
+       "sha": "1ae79f32567f"
+      }
+     }
+    }
+   ],
+   "receipt_sha": "edcc870b69e4",
+   "reports_confirmed": "2026-12-23T19:33:48",
+   "rules": {},
+   "snapshot": {
+    "greek": {
+     "1.1": "5acd88e15743",
+     "1.10": "2946a992319e",
+     "1.11": "c1449fcbf8ef",
+     "1.12": "4f438bf07173",
+     "1.13": "5d799934c893",
+     "1.14": "b9179e4055a4",
+     "1.15": "9d017ee08c77",
+     "1.16": "10ed5a40a484",
+     "1.2": "5fa53d03c078",
+     "1.3": "0be670a60384",
+     "1.4": "4b5131a6d341",
+     "1.5": "e9e44217b1b3",
+     "1.6": "eda504a85a69",
+     "1.7": "327c8893b9b9",
+     "1.8": "c2e17e6d9770",
+     "1.9": "e2e351d9b655",
+     "2.1": "030c610f4c69",
+     "2.10": "2d1b516e5a7a",
+     "2.11": "6fdfdf76328e",
+     "2.12": "0a6a89c46017",
+     "2.13": "ab0718251676",
+     "2.14": "2587eb8edbe7",
+     "2.15": "7b79b4da2e7b",
+     "2.16": "d48e5f761979",
+     "2.17": "955913e6b17c",
+     "2.18": "3c59d4d007c0",
+     "2.19": "a6468cddb61f",
+     "2.2": "193649046721",
+     "2.20": "5c17e037a2a1",
+     "2.21": "9169c298857e",
+     "2.22": "b5784c8bc284",
+     "2.23": "e2ee4d1b1b59",
+     "2.24": "7010699970fa",
+     "2.25": "aa2e8dedc96a",
+     "2.26": "faed07dcd128",
+     "2.27": "9355b5e38a74",
+     "2.3": "106af0e4d486",
+     "2.4": "19e9e350c883",
+     "2.5": "cf20f73973c2",
+     "2.6": "534825eed6bc",
+     "2.7": "796e0a81c2a8",
+     "2.8": "1d2455f0d63b",
+     "2.9": "179671f16183",
+     "3.1": "fa069fda63e7",
+     "3.10": "63bd79c260d1",
+     "3.11": "16f64c49ff66",
+     "3.12": "dc1c3431032c",
+     "3.13": "096956e34c0c",
+     "3.14": "2f379ed26c30",
+     "3.2": "abfce6b1502f",
+     "3.3": "704d12a50225",
+     "3.4": "65539be50a38",
+     "3.5": "e9c7d62704cd",
+     "3.6": "6ad719dc497d",
+     "3.7": "1de5b2af196e",
+     "3.8": "00a8c2342435",
+     "3.9": "ee40b2cd50d4",
+     "4.1": "5f9de37475b3",
+     "4.10": "fabf7bdea309",
+     "4.11": "9c98c7e86677",
+     "4.12": "23682b20fdf3",
+     "4.13": "35901b7f2b46",
+     "4.14": "7c502de6428a",
+     "4.15": "652c22cdd090",
+     "4.16": "5850558b5a3b",
+     "4.17": "f93035e4bfd8",
+     "4.18": "b33202ac5893",
+     "4.19": "b912447acbf6",
+     "4.2": "c466587f0056",
+     "4.20": "ed7c75186a49",
+     "4.21": "185db74bde3c",
+     "4.22": "434d00888f84",
+     "4.23": "612f7f8eac2f",
+     "4.24": "897992537198",
+     "4.25": "5f76cb724a8d",
+     "4.26": "12f2d51d885d",
+     "4.27": "9c0f79a4b71c",
+     "4.28": "17c59fce8333",
+     "4.29": "a2eec2c3b38e",
+     "4.3": "0c63f7536b1c",
+     "4.30": "2842f1d4ac66",
+     "4.31": "026cc5b09ff6",
+     "4.32": "9b3114b591e9",
+     "4.33": "81c48938ccd5",
+     "4.34": "e38528b1c1cf",
+     "4.35": "c6a3c8be369e",
+     "4.36": "2ebcae9b4dfd",
+     "4.37": "5fcacf61edcd",
+     "4.38": "e438fafe4056",
+     "4.39": "4af79eb7ea50",
+     "4.4": "bfbe747c646c",
+     "4.40": "30b209334329",
+     "4.41": "d3c4344569cf",
+     "4.42": "7076f2577f92",
+     "4.43": "161ce5582360",
+     "4.44": "c141e52727fd",
+     "4.45": "db17b80b22c8",
+     "4.46": "a7ff73248c60",
+     "4.47": "d7aabcbf0c9b",
+     "4.48": "e9613a6456fa",
+     "4.49": "2cf49361317b",
+     "4.5": "2b26be77de3a",
+     "4.50": "fb71fcae2692",
+     "4.51": "7e6a1eb8b634",
+     "4.52": "7fa83968fe3f",
+     "4.53": "eb7e65e17808",
+     "4.54": "0fec22bb09d9",
+     "4.55": "b23847abcf9c",
+     "4.56": "0acc5f8de61a",
+     "4.57": "5641bf67d60c",
+     "4.58": "7f8c683f9ae4",
+     "4.59": "97ce4f28fa9b",
+     "4.6": "a09d8e852c16",
+     "4.60": "97da7c378d05",
+     "4.61": "c789239a6e5d",
+     "4.62": "19f33bad7d37",
+     "4.63": "56485033ee5f",
+     "4.64": "1ee8ce7359b9",
+     "4.7": "0e7f9428b46d",
+     "4.8": "c468f1f69eff",
+     "4.9": "7dd0c3d56bc7",
+     "5.1": "3bb00c0bd31c",
+     "5.10": "0126202fd6b5",
+     "5.2": "4635226f6fce",
+     "5.3": "6916da6c1cd1",
+     "5.4": "f4754b3e5200",
+     "5.5": "29e0ed1e3986",
+     "5.6": "34a36a350971",
+     "5.7": "4136cccbf2f0",
+     "5.8": "013b71f16051",
+     "5.9": "e4599b9501da",
+     "6.1": "5900f844f275",
+     "6.10": "3675a71008b6",
+     "6.2": "697974284074",
+     "6.3": "d6e529b5963f",
+     "6.4": "d79bdf31e7eb",
+     "6.5": "053171e94707",
+     "6.6": "664c994e6e09",
+     "6.7": "49a7fef6a1e5",
+     "6.8": "cb508231f52f",
+     "6.9": "21d53d888da6",
+     "7.1": "9896048d99c9",
+     "7.2": "c6618ff4ead3",
+     "7.3": "26a8b31857fd",
+     "7.4": "90abce784fdd",
+     "7.5": "28c4dfd12d37",
+     "8.1": "4ea3f962d3de",
+     "8.10": "db934174997c",
+     "8.11": "663709698be8",
+     "8.12": "518705badde8",
+     "8.13": "552ced97f523",
+     "8.14": "133a7e017a7d",
+     "8.15": "045150726159",
+     "8.16": "ad8677fbe0c4",
+     "8.17": "93e6c9579d02",
+     "8.18": "f643f7c6c1bb",
+     "8.19": "b3b14c1f4880",
+     "8.2": "ae405b267a18",
+     "8.20": "f2fee93e152b",
+     "8.21": "4fdb8b70ecce",
+     "8.22": "adba257192f6",
+     "8.23": "26ec8a646dd1",
+     "8.24": "36128b3d1292",
+     "8.25": "6f00b05178ff",
+     "8.26": "6aff5eb8b795",
+     "8.27": "103edd94f131",
+     "8.28": "0cb8fe315ad2",
+     "8.29": "f9e23b32fc05",
+     "8.3": "32f6667f88c9",
+     "8.30": "b802a807d086",
+     "8.31": "61ec1f2f2f14",
+     "8.32": "3d1eb3c3377d",
+     "8.33": "5620d8bb5111",
+     "8.34": "04839675d058",
+     "8.35": "0df03941945a",
+     "8.36": "3edd17821616",
+     "8.37": "b36dc63e3d62",
+     "8.38": "13e5e2a37e81",
+     "8.39": "058f9c058a56",
+     "8.4": "82496f623000",
+     "8.40": "6416ecf3ce0f",
+     "8.41": "443926146559",
+     "8.42": "cbadb423a069",
+     "8.43": "5db603898c38",
+     "8.5": "ab2380003edf",
+     "8.6": "b3d4f0cef607",
+     "8.7": "dc8640615742",
+     "8.8": "a35809dea6a1",
+     "8.9": "ad6a18c68f48",
+     "9.1": "bb97be6eec87",
+     "9.2": "fc5fe65ee885",
+     "9.3": "1ae8822331a0",
+     "9.4": "0f9d5608272c",
+     "9.5": "1fb3ea2eb004",
+     "9.6": "93f170ccf889",
+     "9.7": "055a0d1ab1de"
+    }
+   },
+   "status": "PASS",
+   "type": "ai",
+   "undecided": 0,
+   "why": ""
+  },
+  "A02": {
+   "algo": {
+    "stage definition": "98fbb4aa5829",
+    "stages.py:edition_tsv": "f98385911a29",
+    "stages.py:print_tsv": "dd7abd14eedd",
+    "stages.py:punct_tsv": "8ff30cc84ffa",
+    "tools/burnet_compare.py": "766f0df9873f",
+    "tools/print_compare.py": "fdf4db5ee02a"
+   },
+   "checked": {
+    "edition": 9537,
+    "print": 9536,
+    "punct": 9536
+   },
+   "commit": "dbb602cc",
+   "counts": {
+    "accepted": 106,
+    "fixed": 0,
+    "found": 106,
+    "unresolved": 0
+   },
+   "data": {
+    "symposium.json": "20186c7eb4cf"
+   },
+   "date": "2026-12-23",
+   "decisions_sha": "c8b2de3ee99c",
+   "evidence": "tools/stages/evidence/symposium/A02.decisions.tsv",
+   "imports": {},
+   "items_sha": "62276965f2df",
+   "mode": "delta",
+   "producers": [
+    {
+     "checked": 9537,
+     "cmd": [
+      "python3 tools/print_compare.py edition symposium /tmp/gt/canonical-greekLit/data/tlg0032/tlg004/tlg0032.tlg004.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/edition"
+     ],
+     "error": "",
+     "exit": 0,
+     "expected": 9537,
+     "found": 3,
+     "imports": {
+      "tools/burnet_compare.py": "766f0df9873f",
+      "tools/print_compare.py": "fdf4db5ee02a"
+     },
+     "name": "edition",
+     "parts": {
+      "symposium": {
+       "checked": 9537,
+       "cmd": "python3 tools/print_compare.py edition symposium /tmp/gt/canonical-greekLit/data/tlg0032/tlg004/tlg0032.tlg004.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/edition",
+       "date": "2026-12-23",
+       "exit": 0,
+       "expected": 9537,
+       "key": "a17ebee2ae20",
+       "log_sha": "d562b5cc993f"
+      }
+     },
+     "program": "tools/print_compare.py",
+     "program_sha": "fdf4db5ee02a",
+     "reports": {
+      "symposium": {
+       "path": "/tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/edition.tsv",
+       "sha": "7a28bad27742"
+      }
+     },
+     "run_id": "815aa5a23a17",
+     "sources": {
+      "perseus_grc": {
+       "sha": "2d2e0c55fb42"
+      }
+     }
+    },
+    {
+     "checked": 9536,
+     "cmd": [
+      "python3 tools/print_compare.py compare symposium /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/print"
+     ],
+     "error": "",
+     "exit": 0,
+     "expected": 9536,
+     "found": 551,
+     "imports": {
+      "tools/burnet_compare.py": "766f0df9873f",
+      "tools/print_compare.py": "fdf4db5ee02a"
+     },
+     "name": "print",
+     "parts": {
+      "symposium": {
+       "checked": 9536,
+       "cmd": "python3 tools/print_compare.py compare symposium /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/print",
+       "date": "2026-12-23",
+       "exit": 0,
+       "expected": 9536,
+       "key": "4ffe4a341ea1",
+       "log_sha": "bfd3e07e9261"
+      }
+     },
+     "program": "tools/print_compare.py",
+     "program_sha": "fdf4db5ee02a",
+     "reports": {
+      "symposium": {
+       "path": "/tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/print.tsv",
+       "sha": "762d8cb7536d"
+      }
+     },
+     "run_id": "815aa5a23a17",
+     "sources": {
+      "print_scans": {
+       "sha": "23a0144a2f79"
+      }
+     }
+    },
+    {
+     "checked": 9536,
+     "cmd": [
+      "python3 tools/print_compare.py punct symposium /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg004/tlg0032.tlg004.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/punct"
+     ],
+     "error": "",
+     "exit": 0,
+     "expected": 9536,
+     "found": 439,
+     "imports": {
+      "tools/burnet_compare.py": "766f0df9873f",
+      "tools/print_compare.py": "fdf4db5ee02a"
+     },
+     "name": "punct",
+     "parts": {
+      "symposium": {
+       "checked": 9536,
+       "cmd": "python3 tools/print_compare.py punct symposium /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg004/tlg0032.tlg004.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/punct",
+       "date": "2026-12-23",
+       "exit": 0,
+       "expected": 9536,
+       "key": "6d0442a124ef",
+       "log_sha": "0dc8d98502f9"
+      }
+     },
+     "program": "tools/print_compare.py",
+     "program_sha": "fdf4db5ee02a",
+     "reports": {
+      "symposium": {
+       "path": "/tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/punct.tsv",
+       "sha": "6442125e8439"
+      }
+     },
+     "run_id": "815aa5a23a17",
+     "sources": {
+      "perseus_grc": {
+       "sha": "2d2e0c55fb42"
+      },
+      "print_scans": {
+       "sha": "23a0144a2f79"
+      }
+     }
+    }
+   ],
+   "receipt_sha": "272c603bd01e",
+   "reports_confirmed": "2026-12-23T19:33:49",
+   "rules": {
+    "tools/text_corrections.tsv": "7757cde822a2"
+   },
+   "snapshot": {
+    "greek": {
+     "1.1": "5acd88e15743",
+     "1.10": "2946a992319e",
+     "1.11": "c1449fcbf8ef",
+     "1.12": "4f438bf07173",
+     "1.13": "5d799934c893",
+     "1.14": "b9179e4055a4",
+     "1.15": "9d017ee08c77",
+     "1.16": "10ed5a40a484",
+     "1.2": "5fa53d03c078",
+     "1.3": "0be670a60384",
+     "1.4": "4b5131a6d341",
+     "1.5": "e9e44217b1b3",
+     "1.6": "eda504a85a69",
+     "1.7": "327c8893b9b9",
+     "1.8": "c2e17e6d9770",
+     "1.9": "e2e351d9b655",
+     "2.1": "030c610f4c69",
+     "2.10": "2d1b516e5a7a",
+     "2.11": "6fdfdf76328e",
+     "2.12": "0a6a89c46017",
+     "2.13": "ab0718251676",
+     "2.14": "2587eb8edbe7",
+     "2.15": "7b79b4da2e7b",
+     "2.16": "d48e5f761979",
+     "2.17": "955913e6b17c",
+     "2.18": "3c59d4d007c0",
+     "2.19": "a6468cddb61f",
+     "2.2": "193649046721",
+     "2.20": "5c17e037a2a1",
+     "2.21": "9169c298857e",
+     "2.22": "b5784c8bc284",
+     "2.23": "e2ee4d1b1b59",
+     "2.24": "7010699970fa",
+     "2.25": "aa2e8dedc96a",
+     "2.26": "faed07dcd128",
+     "2.27": "9355b5e38a74",
+     "2.3": "106af0e4d486",
+     "2.4": "19e9e350c883",
+     "2.5": "cf20f73973c2",
+     "2.6": "534825eed6bc",
+     "2.7": "796e0a81c2a8",
+     "2.8": "1d2455f0d63b",
+     "2.9": "179671f16183",
+     "3.1": "fa069fda63e7",
+     "3.10": "63bd79c260d1",
+     "3.11": "16f64c49ff66",
+     "3.12": "dc1c3431032c",
+     "3.13": "096956e34c0c",
+     "3.14": "2f379ed26c30",
+     "3.2": "abfce6b1502f",
+     "3.3": "704d12a50225",
+     "3.4": "65539be50a38",
+     "3.5": "e9c7d62704cd",
+     "3.6": "6ad719dc497d",
+     "3.7": "1de5b2af196e",
+     "3.8": "00a8c2342435",
+     "3.9": "ee40b2cd50d4",
+     "4.1": "5f9de37475b3",
+     "4.10": "fabf7bdea309",
+     "4.11": "9c98c7e86677",
+     "4.12": "23682b20fdf3",
+     "4.13": "35901b7f2b46",
+     "4.14": "7c502de6428a",
+     "4.15": "652c22cdd090",
+     "4.16": "5850558b5a3b",
+     "4.17": "f93035e4bfd8",
+     "4.18": "b33202ac5893",
+     "4.19": "b912447acbf6",
+     "4.2": "c466587f0056",
+     "4.20": "ed7c75186a49",
+     "4.21": "185db74bde3c",
+     "4.22": "434d00888f84",
+     "4.23": "612f7f8eac2f",
+     "4.24": "897992537198",
+     "4.25": "5f76cb724a8d",
+     "4.26": "12f2d51d885d",
+     "4.27": "9c0f79a4b71c",
+     "4.28": "17c59fce8333",
+     "4.29": "a2eec2c3b38e",
+     "4.3": "0c63f7536b1c",
+     "4.30": "2842f1d4ac66",
+     "4.31": "026cc5b09ff6",
+     "4.32": "9b3114b591e9",
+     "4.33": "81c48938ccd5",
+     "4.34": "e38528b1c1cf",
+     "4.35": "c6a3c8be369e",
+     "4.36": "2ebcae9b4dfd",
+     "4.37": "5fcacf61edcd",
+     "4.38": "e438fafe4056",
+     "4.39": "4af79eb7ea50",
+     "4.4": "bfbe747c646c",
+     "4.40": "30b209334329",
+     "4.41": "d3c4344569cf",
+     "4.42": "7076f2577f92",
+     "4.43": "161ce5582360",
+     "4.44": "c141e52727fd",
+     "4.45": "db17b80b22c8",
+     "4.46": "a7ff73248c60",
+     "4.47": "d7aabcbf0c9b",
+     "4.48": "e9613a6456fa",
+     "4.49": "2cf49361317b",
+     "4.5": "2b26be77de3a",
+     "4.50": "fb71fcae2692",
+     "4.51": "7e6a1eb8b634",
+     "4.52": "7fa83968fe3f",
+     "4.53": "eb7e65e17808",
+     "4.54": "0fec22bb09d9",
+     "4.55": "b23847abcf9c",
+     "4.56": "0acc5f8de61a",
+     "4.57": "5641bf67d60c",
+     "4.58": "7f8c683f9ae4",
+     "4.59": "97ce4f28fa9b",
+     "4.6": "a09d8e852c16",
+     "4.60": "97da7c378d05",
+     "4.61": "c789239a6e5d",
+     "4.62": "19f33bad7d37",
+     "4.63": "56485033ee5f",
+     "4.64": "1ee8ce7359b9",
+     "4.7": "0e7f9428b46d",
+     "4.8": "c468f1f69eff",
+     "4.9": "7dd0c3d56bc7",
+     "5.1": "3bb00c0bd31c",
+     "5.10": "0126202fd6b5",
+     "5.2": "4635226f6fce",
+     "5.3": "6916da6c1cd1",
+     "5.4": "f4754b3e5200",
+     "5.5": "29e0ed1e3986",
+     "5.6": "34a36a350971",
+     "5.7": "4136cccbf2f0",
+     "5.8": "013b71f16051",
+     "5.9": "e4599b9501da",
+     "6.1": "5900f844f275",
+     "6.10": "3675a71008b6",
+     "6.2": "697974284074",
+     "6.3": "d6e529b5963f",
+     "6.4": "d79bdf31e7eb",
+     "6.5": "053171e94707",
+     "6.6": "664c994e6e09",
+     "6.7": "49a7fef6a1e5",
+     "6.8": "cb508231f52f",
+     "6.9": "21d53d888da6",
+     "7.1": "9896048d99c9",
+     "7.2": "c6618ff4ead3",
+     "7.3": "26a8b31857fd",
+     "7.4": "90abce784fdd",
+     "7.5": "28c4dfd12d37",
+     "8.1": "4ea3f962d3de",
+     "8.10": "db934174997c",
+     "8.11": "663709698be8",
+     "8.12": "518705badde8",
+     "8.13": "552ced97f523",
+     "8.14": "133a7e017a7d",
+     "8.15": "045150726159",
+     "8.16": "ad8677fbe0c4",
+     "8.17": "93e6c9579d02",
+     "8.18": "f643f7c6c1bb",
+     "8.19": "b3b14c1f4880",
+     "8.2": "ae405b267a18",
+     "8.20": "f2fee93e152b",
+     "8.21": "4fdb8b70ecce",
+     "8.22": "adba257192f6",
+     "8.23": "26ec8a646dd1",
+     "8.24": "36128b3d1292",
+     "8.25": "6f00b05178ff",
+     "8.26": "6aff5eb8b795",
+     "8.27": "103edd94f131",
+     "8.28": "0cb8fe315ad2",
+     "8.29": "f9e23b32fc05",
+     "8.3": "32f6667f88c9",
+     "8.30": "b802a807d086",
+     "8.31": "61ec1f2f2f14",
+     "8.32": "3d1eb3c3377d",
+     "8.33": "5620d8bb5111",
+     "8.34": "04839675d058",
+     "8.35": "0df03941945a",
+     "8.36": "3edd17821616",
+     "8.37": "b36dc63e3d62",
+     "8.38": "13e5e2a37e81",
+     "8.39": "058f9c058a56",
+     "8.4": "82496f623000",
+     "8.40": "6416ecf3ce0f",
+     "8.41": "443926146559",
+     "8.42": "cbadb423a069",
+     "8.43": "5db603898c38",
+     "8.5": "ab2380003edf",
+     "8.6": "b3d4f0cef607",
+     "8.7": "dc8640615742",
+     "8.8": "a35809dea6a1",
+     "8.9": "ad6a18c68f48",
+     "9.1": "bb97be6eec87",
+     "9.2": "fc5fe65ee885",
+     "9.3": "1ae8822331a0",
+     "9.4": "0f9d5608272c",
+     "9.5": "1fb3ea2eb004",
+     "9.6": "93f170ccf889",
+     "9.7": "055a0d1ab1de"
+    }
+   },
+   "status": "PASS",
+   "type": "ai",
+   "undecided": 0,
+   "why": ""
+  },
   "A04": {
    "algo": {
     "stage definition": "f64639eaff38",
@@ -234,26 +862,29 @@
     "stages.py:tr_read": "4321d8ec0baf",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_read.py": "32f5f797184e"
+    "tools/tr_read.py": "897a994a104d"
    },
    "checked": {
     "cuts": 588
    },
-   "commit": "02626e3f",
+   "commit": "dbb602cc",
    "counts": {
-    "accepted": 50,
+    "accepted": 62,
     "fixed": 0,
-    "found": 50,
+    "found": 62,
     "unresolved": 0
    },
    "data": {
-    "symposium.json": "131361354763"
+    "symposium.json": "20186c7eb4cf"
    },
    "date": "2026-12-23",
-   "decisions_sha": "d2983838c796",
+   "decisions_sha": "c53d2e991c54",
    "evidence": "tools/stages/evidence/symposium/A05.decisions.tsv",
-   "items_sha": "f8de4c9ee17e",
-   "mode": "full",
+   "imports": {
+    "tools/speaker_check.py": "fe7cab298971"
+   },
+   "items_sha": "67f5fd2081a1",
+   "mode": "delta",
    "producers": [
     {
      "checked": 588,
@@ -263,7 +894,11 @@
      "error": "",
      "exit": 0,
      "expected": 588,
-     "found": 50,
+     "found": 52,
+     "imports": {
+      "tools/speaker_check.py": "fe7cab298971",
+      "tools/tr_align.py": "1cd68bf9783c"
+     },
      "name": "cuts",
      "parts": {
       "symposium": {
@@ -272,27 +907,27 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 588,
-       "key": "7870f6ca9178",
-       "log_sha": "0f14558b2cf7"
+       "key": "fca2e5c85c72",
+       "log_sha": "842859bc806b"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "symposium": {
-       "path": "/tmp/anagnosis_stages/bd3dc79f882f/symposium/A05/symposium/cuts.log",
-       "sha": "0f14558b2cf7"
+       "path": "/tmp/anagnosis_stages/eaf8ba94502a/symposium/A05/symposium/cuts.log",
+       "sha": "842859bc806b"
       }
      },
-     "run_id": "aedf13dc8cc2",
+     "run_id": "ccfc9ac6a2aa",
      "sources": {}
     }
    ],
-   "receipt_sha": "3d5679b6fe3b",
-   "reports_confirmed": "2026-12-23T01:49:39",
+   "receipt_sha": "29e59e418678",
+   "reports_confirmed": "2026-12-23T19:33:50",
    "rules": {
     "tools/tr_section_moves.tsv": "e3b0c44298fc",
-    "tools/tr_typos.tsv": "ccfcd86d81f3"
+    "tools/tr_typos.tsv": "0b88f998cbeb"
    },
    "snapshot": {
     "greek": {
@@ -318,7 +953,7 @@
      "2.12": "0a6a89c46017",
      "2.13": "ab0718251676",
      "2.14": "2587eb8edbe7",
-     "2.15": "fbcbe31b21a9",
+     "2.15": "7b79b4da2e7b",
      "2.16": "d48e5f761979",
      "2.17": "955913e6b17c",
      "2.18": "3c59d4d007c0",
@@ -334,15 +969,15 @@
      "2.27": "9355b5e38a74",
      "2.3": "106af0e4d486",
      "2.4": "19e9e350c883",
-     "2.5": "bd583d95bc0b",
+     "2.5": "cf20f73973c2",
      "2.6": "534825eed6bc",
      "2.7": "796e0a81c2a8",
      "2.8": "1d2455f0d63b",
      "2.9": "179671f16183",
      "3.1": "fa069fda63e7",
      "3.10": "63bd79c260d1",
-     "3.11": "31cbf8e3d9ff",
-     "3.12": "737aaaad4dd3",
+     "3.11": "16f64c49ff66",
+     "3.12": "dc1c3431032c",
      "3.13": "096956e34c0c",
      "3.14": "2f379ed26c30",
      "3.2": "abfce6b1502f",
@@ -363,19 +998,19 @@
      "4.16": "5850558b5a3b",
      "4.17": "f93035e4bfd8",
      "4.18": "b33202ac5893",
-     "4.19": "1e6555bff7a2",
+     "4.19": "b912447acbf6",
      "4.2": "c466587f0056",
      "4.20": "ed7c75186a49",
      "4.21": "185db74bde3c",
      "4.22": "434d00888f84",
      "4.23": "612f7f8eac2f",
-     "4.24": "d27b6659f756",
+     "4.24": "897992537198",
      "4.25": "5f76cb724a8d",
-     "4.26": "e38e13589655",
+     "4.26": "12f2d51d885d",
      "4.27": "9c0f79a4b71c",
-     "4.28": "646bbfafec58",
+     "4.28": "17c59fce8333",
      "4.29": "a2eec2c3b38e",
-     "4.3": "8c92fc8ff215",
+     "4.3": "0c63f7536b1c",
      "4.30": "2842f1d4ac66",
      "4.31": "026cc5b09ff6",
      "4.32": "9b3114b591e9",
@@ -383,7 +1018,7 @@
      "4.34": "e38528b1c1cf",
      "4.35": "c6a3c8be369e",
      "4.36": "2ebcae9b4dfd",
-     "4.37": "ae62593303ae",
+     "4.37": "5fcacf61edcd",
      "4.38": "e438fafe4056",
      "4.39": "4af79eb7ea50",
      "4.4": "bfbe747c646c",
@@ -442,7 +1077,7 @@
      "7.3": "26a8b31857fd",
      "7.4": "90abce784fdd",
      "7.5": "28c4dfd12d37",
-     "8.1": "b84d9be698d8",
+     "8.1": "4ea3f962d3de",
      "8.10": "db934174997c",
      "8.11": "663709698be8",
      "8.12": "518705badde8",
@@ -470,7 +1105,7 @@
      "8.32": "3d1eb3c3377d",
      "8.33": "5620d8bb5111",
      "8.34": "04839675d058",
-     "8.35": "54c0b25739e5",
+     "8.35": "0df03941945a",
      "8.36": "3edd17821616",
      "8.37": "b36dc63e3d62",
      "8.38": "13e5e2a37e81",
@@ -490,7 +1125,7 @@
      "9.3": "1ae8822331a0",
      "9.4": "0f9d5608272c",
      "9.5": "1fb3ea2eb004",
-     "9.6": "8f2d485989a3",
+     "9.6": "93f170ccf889",
      "9.7": "055a0d1ab1de"
     },
     "sections": {
@@ -639,7 +1274,7 @@
      "en:6.8": "45fe19bb60b7",
      "en:6.9": "313be0c6e7db",
      "en:7.1": "bd37bf131610",
-     "en:7.2": "e2da0f2b87e3",
+     "en:7.2": "9664d207928e",
      "en:7.3": "f44938eb76ee",
      "en:7.4": "ef299813a137",
      "en:7.5": "89f68eebd03a",
@@ -715,7 +1350,7 @@
      "ka:2.12": "26c018e2b6f6",
      "ka:2.13": "28fbee318954",
      "ka:2.14": "a07184aab76c",
-     "ka:2.15": "46c9030e1096",
+     "ka:2.15": "0207ead86026",
      "ka:2.16": "9500367ed4a0",
      "ka:2.17": "d366a99023da",
      "ka:2.18": "e06d9cc85018",
@@ -760,17 +1395,17 @@
      "ka:4.16": "6971626202e6",
      "ka:4.17": "1b22dade9e3c",
      "ka:4.18": "0a49a096de71",
-     "ka:4.19": "88e04666a8bd",
+     "ka:4.19": "2b6408e8c166",
      "ka:4.2": "98f88863ca27",
      "ka:4.20": "e40ac5efdb3c",
      "ka:4.21": "a66d3e3eb8e9",
      "ka:4.22": "10d1f915d5ef",
      "ka:4.23": "5b77b80d3b7f",
-     "ka:4.24": "df0fa35dda11",
+     "ka:4.24": "b61635fd1acf",
      "ka:4.25": "e0b40f63d791",
      "ka:4.26": "ebd03b20b64a",
      "ka:4.27": "64fbd355c541",
-     "ka:4.28": "6dfbc010511f",
+     "ka:4.28": "a63d956b91ac",
      "ka:4.29": "2d9eb0ad8a55",
      "ka:4.3": "d410d79cde5d",
      "ka:4.30": "24674cae66cd",
@@ -956,17 +1591,17 @@
      "ru:4.16": "036639a0a7c3",
      "ru:4.17": "47c7766a9749",
      "ru:4.18": "2b74baecb318",
-     "ru:4.19": "369d6f3bc7d0",
+     "ru:4.19": "5f0b968ed10d",
      "ru:4.2": "190d6056aeec",
      "ru:4.20": "fd2fba012568",
      "ru:4.21": "6a856eb62606",
      "ru:4.22": "76da93a40bb6",
      "ru:4.23": "85d2bae825ff",
-     "ru:4.24": "d2fde95f301d",
+     "ru:4.24": "1a632b87ebd7",
      "ru:4.25": "9634ced98b11",
      "ru:4.26": "e86426118b65",
      "ru:4.27": "820eeaad5251",
-     "ru:4.28": "c4e80494e64d",
+     "ru:4.28": "93ecb088302a",
      "ru:4.29": "3b7771c000e9",
      "ru:4.3": "3cc88828aff1",
      "ru:4.30": "298cd563ab62",
@@ -976,7 +1611,7 @@
      "ru:4.34": "3e3181a21055",
      "ru:4.35": "c7662b489c6d",
      "ru:4.36": "24464fcca90d",
-     "ru:4.37": "076f74973497",
+     "ru:4.37": "887120d79518",
      "ru:4.38": "e00c86571c55",
      "ru:4.39": "3abd7e868580",
      "ru:4.4": "aa45231085ef",
@@ -1097,50 +1732,56 @@
     "stage definition": "f8c60085f417",
     "stages.py:lemming_flagged": "dc95dad46601",
     "stages.py:morph_tsv": "0e57e59e854a",
-    "tools/eval/lemming_six.py": "7cc6b6702fda",
+    "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/eval/lemming_six_flag.py": "e48ece1d3076",
     "tools/morph_check.py": "513eea9446d2",
-    "tools/token_select.py": "db7f30166508"
+    "tools/token_select.py": "7a4419426021"
    },
    "checked": {
-    "lemming": 9557,
-    "morpheus": 9557
+    "lemming": 9578,
+    "morpheus": 9578
    },
-   "commit": "330b2acc",
+   "commit": "dbb602cc",
    "counts": {
-    "accepted": 337,
+    "accepted": 144,
     "fixed": 0,
-    "found": 337,
+    "found": 144,
     "unresolved": 0
    },
    "data": {
-    "symposium.json": "cd7d0a626257"
+    "symposium.json": "20186c7eb4cf"
    },
    "date": "2026-12-23",
-   "decisions_sha": "f352482a2ad0",
+   "decisions_sha": "e8d0ebb3bbc7",
    "evidence": "tools/stages/evidence/symposium/A06.decisions.tsv",
-   "items_sha": "dee4ce7d9569",
+   "imports": {
+    "tools/safe_store.py": "41f46c54b504"
+   },
+   "items_sha": "465e529c7d30",
    "mode": "delta",
    "producers": [
     {
-     "checked": 9557,
+     "checked": 9578,
      "cmd": [
       "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/symposium.json /tmp/anagnosis_stages/eaf8ba94502a/symposium/A06/symposium/morph.tsv"
      ],
      "error": "",
      "exit": 0,
-     "expected": 9557,
+     "expected": 9578,
      "found": 405,
+     "imports": {
+      "tools/morph_check.py": "513eea9446d2"
+     },
      "name": "morpheus",
      "parts": {
       "symposium": {
-       "checked": 9557,
+       "checked": 9578,
        "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/symposium.json /tmp/anagnosis_stages/eaf8ba94502a/symposium/A06/symposium/morph.tsv",
        "date": "2026-12-23",
        "exit": 0,
-       "expected": 9557,
-       "key": "cde76b2e5aba",
-       "log_sha": "5f805b9673e5"
+       "expected": 9578,
+       "key": "bbd196403935",
+       "log_sha": "ecfdc4587adb"
       }
      },
      "program": "tools/morph_check.py",
@@ -1148,10 +1789,10 @@
      "reports": {
       "symposium": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/symposium/A06/symposium/morph.tsv",
-       "sha": "d161c1d1b96f"
+       "sha": "d177394ac652"
       }
      },
-     "run_id": "97192f1d91c6",
+     "run_id": "39c1d03f2417",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -1159,35 +1800,39 @@
      }
     },
     {
-     "checked": 9557,
+     "checked": 9578,
      "cmd": [
       "LEMSIX_TEXTS=symposium LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/symposium/A06/symposium/lem.tsv && LEMSIX_TEXTS=symposium LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/symposium/A06/symposium/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/symposium/A06/symposium/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/symposium/A06/symposium/lem_flagged.tsv"
      ],
      "error": "",
      "exit": 0,
-     "expected": 9557,
+     "expected": 9578,
      "found": 189,
+     "imports": {
+      "tools/eval/lemming_six.py": "4cfdb9b700de",
+      "tools/safe_store.py": "41f46c54b504"
+     },
      "name": "lemming",
      "parts": {
       "symposium": {
-       "checked": 9557,
+       "checked": 9578,
        "cmd": "LEMSIX_TEXTS=symposium LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/symposium/A06/symposium/lem.tsv && LEMSIX_TEXTS=symposium LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/symposium/A06/symposium/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/symposium/A06/symposium/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/symposium/A06/symposium/lem_flagged.tsv",
        "date": "2026-12-23",
        "exit": 0,
-       "expected": 9557,
-       "key": "22df5806199d",
-       "log_sha": "2d4c417ef43e"
+       "expected": 9578,
+       "key": "2e3cb2c42fdc",
+       "log_sha": "789fae0b2074"
       }
      },
      "program": "tools/eval/lemming_six.py",
-     "program_sha": "7cc6b6702fda",
+     "program_sha": "4cfdb9b700de",
      "reports": {
       "symposium": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/symposium/A06/symposium/lem_flagged.tsv",
-       "sha": "ade0c02d99dc"
+       "sha": "d881ca2ea3f7"
       }
      },
-     "run_id": "97192f1d91c6",
+     "run_id": "39c1d03f2417",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -1198,16 +1843,16 @@
      }
     }
    ],
-   "receipt_sha": "ee800684693f",
-   "reports_confirmed": "2026-12-23T10:56:34",
+   "receipt_sha": "ccb2f1ea7cf2",
+   "reports_confirmed": "2026-12-23T19:33:50",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "e435a8684428"
+    "tools/token_fixes.tsv": "cd2cafc4fbef"
    },
    "snapshot": {
     "cards": {
-     "1.1": "bbfaf911991a",
-     "1.10": "4df395f69d0f",
+     "1.1": "4109dc1a4a25",
+     "1.10": "7030dee0a9ed",
      "1.11": "c0aed9924957",
      "1.12": "9a63f54bbd3b",
      "1.13": "52be808aabc7",
@@ -1233,7 +1878,7 @@
      "2.17": "033ce216da29",
      "2.18": "9377251ed4a8",
      "2.19": "85ff23eccf2e",
-     "2.2": "59fe4a41940c",
+     "2.2": "4c0ddc084623",
      "2.20": "2a4a194cbbf9",
      "2.21": "24fc91588492",
      "2.22": "11085bda1668",
@@ -1244,7 +1889,7 @@
      "2.27": "98b64f723df4",
      "2.3": "2a44af978946",
      "2.4": "d8cbecae7b24",
-     "2.5": "6e5e94e01a90",
+     "2.5": "6eddc96bf1e5",
      "2.6": "ae83df21fdcb",
      "2.7": "1ff48789bacb",
      "2.8": "0cf53a1a5c70",
@@ -1276,12 +1921,12 @@
      "4.19": "5ff2f274055a",
      "4.2": "8a9e4de506ce",
      "4.20": "ae8a0bf16c55",
-     "4.21": "3d8a80c61b18",
+     "4.21": "fbeaebdac99c",
      "4.22": "034fcf9c5635",
      "4.23": "a1808a989e65",
      "4.24": "8ca470d9dba0",
      "4.25": "faafc92dda32",
-     "4.26": "2e64c533fbf4",
+     "4.26": "84e9a41b890f",
      "4.27": "1e6adc9c3bb0",
      "4.28": "929165210e5a",
      "4.29": "c93d20a91a09",
@@ -1328,7 +1973,7 @@
      "4.8": "f0f47b4201be",
      "4.9": "3221d2c94883",
      "5.1": "910a703a69ec",
-     "5.10": "f6174835c7a1",
+     "5.10": "37b893b311a9",
      "5.2": "05d7b69d9d16",
      "5.3": "4ad7b35e94b3",
      "5.4": "e3ca7a1fd76c",
@@ -1368,7 +2013,7 @@
      "8.21": "2b3f6fb0bc0e",
      "8.22": "73287759ccca",
      "8.23": "d9882a4ce4de",
-     "8.24": "0fbe2038b444",
+     "8.24": "f6f46ef74119",
      "8.25": "e616b5ec8912",
      "8.26": "1bc40e79059f",
      "8.27": "ce6f37e5715c",
@@ -1376,7 +2021,7 @@
      "8.29": "75b72ff2c60e",
      "8.3": "d8c77de8ad8c",
      "8.30": "60e69d4a3ce5",
-     "8.31": "c6b81bb082b1",
+     "8.31": "2ceb36f5df37",
      "8.32": "2c4060d81417",
      "8.33": "b9071f551b7c",
      "8.34": "6b6dcfcf85ae",
@@ -1398,7 +2043,7 @@
      "9.1": "49fcd3715233",
      "9.2": "bc4f652cc1ed",
      "9.3": "2c4d7b402ba5",
-     "9.4": "54fe78c4772a",
+     "9.4": "fc3d41e5d6da",
      "9.5": "f39f96f71196",
      "9.6": "b231380378a2",
      "9.7": "326ec7f2b6c6"
@@ -1647,33 +2292,34 @@
     "stages.py:new_lemmas": "7d199232473b"
    },
    "checked": {
-    "new_lemmas": 1472
+    "new_lemmas": 1476
    },
-   "commit": "330b2acc",
+   "commit": "dbb602cc",
    "counts": {
-    "accepted": 107,
+    "accepted": 112,
     "fixed": 0,
-    "found": 107,
+    "found": 112,
     "unresolved": 0
    },
    "data": {
-    "symposium.json": "cd7d0a626257"
+    "symposium.json": "20186c7eb4cf"
    },
    "date": "2026-12-23",
-   "decisions_sha": "cb4165374863",
+   "decisions_sha": "7e06c12882d8",
    "evidence": "tools/stages/evidence/symposium/A08.decisions.tsv",
-   "items_sha": "bd64af8994c3",
+   "imports": {},
+   "items_sha": "07a655fe0af3",
    "mode": "delta",
    "producers": [
     {
-     "checked": 1472,
+     "checked": 1476,
      "cmd": [
       "new_lemmas"
      ],
      "error": "",
      "exit": 0,
-     "expected": 1472,
-     "found": 124,
+     "expected": 1476,
+     "found": 125,
      "name": "new_lemmas",
      "parts": {},
      "program": "tools/stages.py:new_lemmas",
@@ -1681,18 +2327,19 @@
      "reports": {
       "symposium": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/symposium/A08/symposium/new_lemmas.tsv",
-       "sha": "f032559e4f81"
+       "sha": "64a3708fd790"
       }
      },
-     "run_id": "07962dd953fb",
+     "run_id": "07d3504dd161",
      "sources": {}
     }
    ],
-   "receipt_sha": "26b72211fdb2",
-   "reports_confirmed": "2026-12-23T10:56:34",
+   "receipt_sha": "f0bf81e80ad2",
+   "reports_confirmed": "2026-12-23T19:33:51",
    "rules": {},
    "snapshot": {
     "lemmas": {
+     "G": "a5c48b47bedd",
      "Αἰσχύλος": "14bd765c7670",
      "Αἴας": "6fea302a18d9",
      "Αὐτόλυκος": "814e94d1ee0c",
@@ -2438,6 +3085,7 @@
      "συμπότης": "fbbe4fc95dd0",
      "συμφέρω": "6e756b9a11fe",
      "συμφοιτάω": "7da7ca7a2df5",
+     "συμψαύω": "6ad9cc4a86a8",
      "συνάγω": "653e535d3393",
      "συνάχθομαι": "855a0ad7b7b1",
      "συνέξειμι (εἶμι)": "edf5b9608658",
@@ -2996,6 +3644,7 @@
      "ἔνθα": "b6ed52a03a0d",
      "ἔνθεος": "d735ce556635",
      "ἔνιοι": "c91300dec963",
+     "ἔντιμος": "bfcc2dde7017",
      "ἔξεστι": "8fd2592bb5c8",
      "ἔξω": "7f0f007644b1",
      "ἔοικα": "149f839f9bfc",
@@ -3111,6 +3760,7 @@
      "ὁμοῦ": "d7d70274b139",
      "ὁμόλογος": "7a2722074395",
      "ὁμόσε": "50c50c17ef09",
+     "ὁμώνυμος": "74e99f3c90f7",
      "ὁποῖος": "5664ee132c19",
      "ὁπόσος": "c1221f27e958",
      "ὁπότε": "e5961e76177d",
@@ -6985,20 +7635,21 @@
    "checked": {
     "grammar": 196
    },
-   "commit": "330b2acc",
+   "commit": "dbb602cc",
    "counts": {
-    "accepted": 83,
+    "accepted": 123,
     "fixed": 0,
-    "found": 83,
+    "found": 123,
     "unresolved": 0
    },
    "data": {
-    "symposium.json": "cd7d0a626257"
+    "symposium.json": "20186c7eb4cf"
    },
    "date": "2026-12-23",
-   "decisions_sha": "3fdc09955b84",
+   "decisions_sha": "1109e4ccd9ae",
    "evidence": "tools/stages/evidence/symposium/A12.decisions.tsv",
-   "items_sha": "188b56572d80",
+   "imports": {},
+   "items_sha": "19b67e17b5ab",
    "mode": "delta",
    "producers": [
     {
@@ -7010,6 +7661,9 @@
      "exit": 0,
      "expected": 196,
      "found": 19,
+     "imports": {
+      "tools/detect_grammar.py": "2bb98408d47a"
+     },
      "name": "grammar",
      "parts": {
       "symposium": {
@@ -7019,7 +7673,7 @@
        "exit": 0,
        "expected": 196,
        "key": null,
-       "log_sha": "7343ced13c0b"
+       "log_sha": "4edd30bd5103"
       }
      },
      "program": "tools/detect_grammar.py",
@@ -7027,22 +7681,22 @@
      "reports": {
       "symposium": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/symposium/A12/symposium/grammar.log",
-       "sha": "7343ced13c0b"
+       "sha": "4edd30bd5103"
       }
      },
-     "run_id": "18ef305afab1",
+     "run_id": "c39fabbea7f1",
      "sources": {}
     }
    ],
-   "receipt_sha": "cbabf666d169",
-   "reports_confirmed": "2026-12-23T10:56:35",
+   "receipt_sha": "e3eb8794ac30",
+   "reports_confirmed": "2026-12-23T19:33:51",
    "rules": {
-    "tools/token_fixes.tsv": "e435a8684428"
+    "tools/token_fixes.tsv": "cd2cafc4fbef"
    },
    "snapshot": {
     "cards": {
-     "1.1": "bbfaf911991a",
-     "1.10": "4df395f69d0f",
+     "1.1": "4109dc1a4a25",
+     "1.10": "7030dee0a9ed",
      "1.11": "c0aed9924957",
      "1.12": "9a63f54bbd3b",
      "1.13": "52be808aabc7",
@@ -7068,7 +7722,7 @@
      "2.17": "033ce216da29",
      "2.18": "9377251ed4a8",
      "2.19": "85ff23eccf2e",
-     "2.2": "59fe4a41940c",
+     "2.2": "4c0ddc084623",
      "2.20": "2a4a194cbbf9",
      "2.21": "24fc91588492",
      "2.22": "11085bda1668",
@@ -7079,7 +7733,7 @@
      "2.27": "98b64f723df4",
      "2.3": "2a44af978946",
      "2.4": "d8cbecae7b24",
-     "2.5": "6e5e94e01a90",
+     "2.5": "6eddc96bf1e5",
      "2.6": "ae83df21fdcb",
      "2.7": "1ff48789bacb",
      "2.8": "0cf53a1a5c70",
@@ -7111,12 +7765,12 @@
      "4.19": "5ff2f274055a",
      "4.2": "8a9e4de506ce",
      "4.20": "ae8a0bf16c55",
-     "4.21": "3d8a80c61b18",
+     "4.21": "fbeaebdac99c",
      "4.22": "034fcf9c5635",
      "4.23": "a1808a989e65",
      "4.24": "8ca470d9dba0",
      "4.25": "faafc92dda32",
-     "4.26": "2e64c533fbf4",
+     "4.26": "84e9a41b890f",
      "4.27": "1e6adc9c3bb0",
      "4.28": "929165210e5a",
      "4.29": "c93d20a91a09",
@@ -7163,7 +7817,7 @@
      "4.8": "f0f47b4201be",
      "4.9": "3221d2c94883",
      "5.1": "910a703a69ec",
-     "5.10": "f6174835c7a1",
+     "5.10": "37b893b311a9",
      "5.2": "05d7b69d9d16",
      "5.3": "4ad7b35e94b3",
      "5.4": "e3ca7a1fd76c",
@@ -7203,7 +7857,7 @@
      "8.21": "2b3f6fb0bc0e",
      "8.22": "73287759ccca",
      "8.23": "d9882a4ce4de",
-     "8.24": "0fbe2038b444",
+     "8.24": "f6f46ef74119",
      "8.25": "e616b5ec8912",
      "8.26": "1bc40e79059f",
      "8.27": "ce6f37e5715c",
@@ -7211,7 +7865,7 @@
      "8.29": "75b72ff2c60e",
      "8.3": "d8c77de8ad8c",
      "8.30": "60e69d4a3ce5",
-     "8.31": "c6b81bb082b1",
+     "8.31": "2ceb36f5df37",
      "8.32": "2c4060d81417",
      "8.33": "b9071f551b7c",
      "8.34": "6b6dcfcf85ae",
@@ -7233,15 +7887,15 @@
      "9.1": "49fcd3715233",
      "9.2": "bc4f652cc1ed",
      "9.3": "2c4d7b402ba5",
-     "9.4": "54fe78c4772a",
+     "9.4": "fc3d41e5d6da",
      "9.5": "f39f96f71196",
      "9.6": "b231380378a2",
      "9.7": "326ec7f2b6c6"
     },
     "roles": {
-     "1.1": "56b8159b8c3e",
+     "1.1": "a3f8da5283e1",
      "1.10": "a89e278cbd12",
-     "1.11": "081cce2af285",
+     "1.11": "2a38259189d7",
      "1.12": "03e37e0b27d6",
      "1.13": "5e25b2b154c4",
      "1.14": "234777fcfe4e",
@@ -7256,17 +7910,17 @@
      "1.8": "24a73faba719",
      "1.9": "02a23288a73e",
      "2.1": "e95201666984",
-     "2.10": "849f05ee3557",
+     "2.10": "2e70c531d21a",
      "2.11": "d7005b537b37",
      "2.12": "e8e8903d359e",
      "2.13": "730a07d5eda3",
      "2.14": "e4d154515062",
-     "2.15": "ec3d3af3a851",
+     "2.15": "813acb3b9933",
      "2.16": "01f001f3178c",
      "2.17": "245e922b93df",
      "2.18": "bacd1c44b228",
      "2.19": "54e08ce1e96b",
-     "2.2": "4d8be344eb95",
+     "2.2": "31e32151aee5",
      "2.20": "7f344be12157",
      "2.21": "7f1ab981c372",
      "2.22": "12f3cc0f3750",
@@ -7275,9 +7929,9 @@
      "2.25": "beb1c3b5a4d1",
      "2.26": "81bba03d8940",
      "2.27": "8ff3c08eab59",
-     "2.3": "046e384ec5f0",
+     "2.3": "2392f8d138e2",
      "2.4": "ab9e181cc0fc",
-     "2.5": "531dede8e160",
+     "2.5": "2bc03cc94166",
      "2.6": "393211817e22",
      "2.7": "ca83f0d3d0cd",
      "2.8": "969ca97e3a9c",
@@ -7286,7 +7940,7 @@
      "3.10": "e868bf3d9687",
      "3.11": "bdf049550fd1",
      "3.12": "5483b98335eb",
-     "3.13": "27b984963fe0",
+     "3.13": "18be2bee84ef",
      "3.14": "773725fd8a9b",
      "3.2": "0912688d0d5e",
      "3.3": "4b835bbd08c7",
@@ -7296,7 +7950,7 @@
      "3.7": "6fffaa8306c2",
      "3.8": "6478766de617",
      "3.9": "c27f4ffd9ac5",
-     "4.1": "8143235cf656",
+     "4.1": "17ae127be8bf",
      "4.10": "953360b3050f",
      "4.11": "e26d33c593cc",
      "4.12": "ca01d2c81794",
@@ -7314,17 +7968,17 @@
      "4.23": "1bb4b66776b7",
      "4.24": "b96963992086",
      "4.25": "15bc8a008142",
-     "4.26": "cb243fc8542c",
-     "4.27": "58c1de67af9e",
+     "4.26": "109833b143a6",
+     "4.27": "3d2648b294d5",
      "4.28": "52002ff8ba5a",
      "4.29": "541b0012cb19",
      "4.3": "5d67e8f0b021",
-     "4.30": "64b3a91fec16",
+     "4.30": "9aeda7d9d1c5",
      "4.31": "8338cf8b4676",
      "4.32": "caeef04c59eb",
      "4.33": "b177564d7c9e",
      "4.34": "1f7ea34d7eaa",
-     "4.35": "8ca8c472a81d",
+     "4.35": "87a607175d81",
      "4.36": "26820e764f2e",
      "4.37": "b22426e0b845",
      "4.38": "8b353bedcbf7",
@@ -7333,7 +7987,7 @@
      "4.40": "2d82858735f6",
      "4.41": "4842c4e25d20",
      "4.42": "1a85d593bfc3",
-     "4.43": "159393a15f60",
+     "4.43": "38fd5fe7b032",
      "4.44": "c4d5c4d7792d",
      "4.45": "9ec040cf39c5",
      "4.46": "216255be4172",
@@ -7353,21 +8007,21 @@
      "4.59": "b49853387ca6",
      "4.6": "abe3f5aa9d94",
      "4.60": "d96591039752",
-     "4.61": "436271bf4b56",
-     "4.62": "199e8558a11f",
+     "4.61": "d02ce0d44721",
+     "4.62": "894b7d2e9dec",
      "4.63": "a53913e04fc9",
      "4.64": "be17e23e32eb",
      "4.7": "f3ee91f2279a",
      "4.8": "87f36ed789b3",
      "4.9": "a5613444d581",
      "5.1": "b9269a86c8ea",
-     "5.10": "9bc906b0d7eb",
+     "5.10": "02ee1926c5a4",
      "5.2": "94fe7773020b",
      "5.3": "38537d989025",
      "5.4": "b54ba6c08983",
      "5.5": "e4af546d8556",
      "5.6": "a5c4333a54b1",
-     "5.7": "98fef0536786",
+     "5.7": "f729a5ff9dae",
      "5.8": "09510144dd64",
      "5.9": "125c4f19152d",
      "6.1": "6b10e7da89ab",
@@ -7375,11 +8029,11 @@
      "6.2": "32e9909689de",
      "6.3": "bf663f757fb4",
      "6.4": "ed12a1c543b3",
-     "6.5": "9df246e5ac26",
+     "6.5": "848395b53667",
      "6.6": "ae9a69073d75",
      "6.7": "1bf4c5ac8342",
-     "6.8": "389d0eb42dfb",
-     "6.9": "41b85317a978",
+     "6.8": "16e924a80478",
+     "6.9": "710e93b6eb9a",
      "7.1": "211dec922015",
      "7.2": "922f6026aacf",
      "7.3": "a25093e6cbf5",
@@ -7389,7 +8043,7 @@
      "8.10": "c5d140f2bbc3",
      "8.11": "efb8447e2742",
      "8.12": "9ed0faf62af5",
-     "8.13": "7cfc9ee9f938",
+     "8.13": "d92532d007ac",
      "8.14": "7b490299bf5e",
      "8.15": "06d9bb4a5f08",
      "8.16": "9af36af0afb8",
@@ -7401,18 +8055,18 @@
      "8.21": "9824edc541d9",
      "8.22": "0cc5f911bc43",
      "8.23": "da2007d68a15",
-     "8.24": "8819a471f97b",
-     "8.25": "d3ba569291ef",
+     "8.24": "0bb86cc27152",
+     "8.25": "c23dcfc507a4",
      "8.26": "62a750317825",
-     "8.27": "d7d3ddb395b4",
+     "8.27": "a23372b54b2e",
      "8.28": "f4d431eaa7ae",
      "8.29": "0233c25b543f",
-     "8.3": "bc97efb88d56",
+     "8.3": "7a219e5e1453",
      "8.30": "9847a44e7692",
      "8.31": "982f3a704bec",
-     "8.32": "cd8883301f69",
+     "8.32": "2565f4638454",
      "8.33": "a73dadfeaa31",
-     "8.34": "57e7f02bbf3c",
+     "8.34": "7756290f20f6",
      "8.35": "94d82c7c3852",
      "8.36": "2e65bdfe560e",
      "8.37": "e6b21e4a7dd0",
@@ -7422,7 +8076,7 @@
      "8.40": "059a2539ceb8",
      "8.41": "1593ccaa8abe",
      "8.42": "b32a07082b55",
-     "8.43": "2d71bd73453c",
+     "8.43": "fd6ba7f253d4",
      "8.5": "3fd9ea4c6c46",
      "8.6": "7a65a1c99d2a",
      "8.7": "d8ed6f5061b7",
@@ -7431,9 +8085,9 @@
      "9.1": "4cb09e694ee3",
      "9.2": "9bc4ca86c175",
      "9.3": "c6a391d67e6f",
-     "9.4": "a0689189ab6f",
-     "9.5": "a963492adaf4",
-     "9.6": "24f63df80748",
+     "9.4": "320a847f17ff",
+     "9.5": "e27e9e79ea69",
+     "9.6": "4aeba658f1e0",
      "9.7": "063e733ddc0b"
     }
    },

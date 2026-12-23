@@ -1,17 +1,17 @@
 {
- "commit": "d961cd12",
+ "commit": "dbb602cc",
  "data": {
-  "cyropaedia-1.json": "c7ee323e1bf9",
-  "cyropaedia-2.json": "ffc59956c08b",
-  "cyropaedia-3.json": "b4c2ee2a8537",
-  "cyropaedia-4.json": "5f2f80ad451b",
-  "cyropaedia-5.json": "0985d1935440",
+  "cyropaedia-1.json": "ad0d526464d3",
+  "cyropaedia-2.json": "ea072f95ba8b",
+  "cyropaedia-3.json": "5a1525f1ee24",
+  "cyropaedia-4.json": "2a00fc7ffb3a",
+  "cyropaedia-5.json": "98912900e16c",
   "cyropaedia-6.json": "aa590b2659a1",
-  "cyropaedia-7.json": "244f5f745382",
-  "cyropaedia-8.json": "3bd809945626"
+  "cyropaedia-7.json": "1fa8e1099451",
+  "cyropaedia-8.json": "7657ae750e1d"
  },
  "date": "2026-12-23",
- "items_sha": "7e4ae190effa",
+ "items_sha": "05e7b1b1b8e4",
  "mode": "delta",
  "producers": [
   {
@@ -42,7 +42,8 @@
      "exit": 0,
      "expected": 12197,
      "key": "be327719dd86",
-     "log_sha": "f264838d102c"
+     "log_sha": "f264838d102c",
+     "reused": "disk"
     },
     "cyropaedia-2": {
      "checked": 7975,
@@ -51,7 +52,8 @@
      "exit": 0,
      "expected": 7975,
      "key": "75036fe83431",
-     "log_sha": "b1ff3b2b56a9"
+     "log_sha": "b1ff3b2b56a9",
+     "reused": "disk"
     },
     "cyropaedia-3": {
      "checked": 8310,
@@ -59,7 +61,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 8310,
-     "key": "5b2b4c2321cc",
+     "key": "88cb9c549ddd",
      "log_sha": "e10e32631429"
     },
     "cyropaedia-4": {
@@ -69,7 +71,8 @@
      "exit": 0,
      "expected": 8819,
      "key": "b7d9cb581613",
-     "log_sha": "ec44c78bfa47"
+     "log_sha": "ec44c78bfa47",
+     "reused": "disk"
     },
     "cyropaedia-5": {
      "checked": 11508,
@@ -77,8 +80,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 11508,
-     "key": "a6e25e4a6c7f",
-     "log_sha": "5531db06d18e"
+     "key": "28a3a9f48728",
+     "log_sha": "b8cf5433b8e5"
     },
     "cyropaedia-6": {
      "checked": 7617,
@@ -87,7 +90,8 @@
      "exit": 0,
      "expected": 7617,
      "key": "e76cbe8d6fb9",
-     "log_sha": "b6f81df8c334"
+     "log_sha": "b6f81df8c334",
+     "reused": "disk"
     },
     "cyropaedia-7": {
      "checked": 9371,
@@ -95,7 +99,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 9371,
-     "key": "12655c1df8b6",
+     "key": "0448b290af51",
      "log_sha": "a799736010d0"
     },
     "cyropaedia-8": {
@@ -105,7 +109,8 @@
      "exit": 0,
      "expected": 13962,
      "key": "a27d4a6ad6d9",
-     "log_sha": "62a1ba5a2b7e"
+     "log_sha": "62a1ba5a2b7e",
+     "reused": "disk"
     }
    },
    "program": "tools/morph_check.py",
@@ -129,7 +134,7 @@
     },
     "cyropaedia-5": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A06/cyropaedia-5/morph.tsv",
-     "sha": "7114d59a482b"
+     "sha": "72d549c69d42"
     },
     "cyropaedia-6": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A06/cyropaedia-6/morph.tsv",
@@ -144,7 +149,7 @@
      "sha": "cabb18018bdc"
     }
    },
-   "run_id": "a737bd4f1522",
+   "run_id": "2436b30f51fb",
    "sources": {
     "morpheus:cyropaedia-1": {
      "sha": "e7c5f1c318a3"
@@ -187,7 +192,7 @@
    "error": "",
    "exit": 0,
    "expected": 79759,
-   "found": 1256,
+   "found": 1255,
    "imports": {
     "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/safe_store.py": "41f46c54b504"
@@ -201,7 +206,8 @@
      "exit": 0,
      "expected": 12197,
      "key": "63ea65dffa79",
-     "log_sha": "a5eb6d5e5aed"
+     "log_sha": "a5eb6d5e5aed",
+     "reused": "disk"
     },
     "cyropaedia-2": {
      "checked": 7975,
@@ -210,7 +216,8 @@
      "exit": 0,
      "expected": 7975,
      "key": "ddfc27637756",
-     "log_sha": "7cc73717f905"
+     "log_sha": "7cc73717f905",
+     "reused": "disk"
     },
     "cyropaedia-3": {
      "checked": 8310,
@@ -218,8 +225,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 8310,
-     "key": "8c57c07cf74f",
-     "log_sha": "9854cf89a9e2"
+     "key": "3c612ef65a9a",
+     "log_sha": "0c5e3917b06b"
     },
     "cyropaedia-4": {
      "checked": 8819,
@@ -228,7 +235,8 @@
      "exit": 0,
      "expected": 8819,
      "key": "0679ad6ade8c",
-     "log_sha": "28660634b2b1"
+     "log_sha": "28660634b2b1",
+     "reused": "disk"
     },
     "cyropaedia-5": {
      "checked": 11508,
@@ -236,8 +244,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 11508,
-     "key": "7a3c371dd194",
-     "log_sha": "451c25644270"
+     "key": "d47068481795",
+     "log_sha": "4cbb4d265632"
     },
     "cyropaedia-6": {
      "checked": 7617,
@@ -246,7 +254,8 @@
      "exit": 0,
      "expected": 7617,
      "key": "8020ac255db1",
-     "log_sha": "53e4a89d38f4"
+     "log_sha": "53e4a89d38f4",
+     "reused": "disk"
     },
     "cyropaedia-7": {
      "checked": 9371,
@@ -254,8 +263,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 9371,
-     "key": "ae941c90771f",
-     "log_sha": "ffa210126fa1"
+     "key": "b68f28737929",
+     "log_sha": "878b2cf32ae0"
     },
     "cyropaedia-8": {
      "checked": 13962,
@@ -264,7 +273,8 @@
      "exit": 0,
      "expected": 13962,
      "key": "8501c120fc9d",
-     "log_sha": "dee2480f38f7"
+     "log_sha": "dee2480f38f7",
+     "reused": "disk"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -288,7 +298,7 @@
     },
     "cyropaedia-5": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A06/cyropaedia-5/lem_flagged.tsv",
-     "sha": "edd1c6f19d6a"
+     "sha": "ff6c0ca1cf76"
     },
     "cyropaedia-6": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A06/cyropaedia-6/lem_flagged.tsv",
@@ -303,7 +313,7 @@
      "sha": "72e3a5d12384"
     }
    },
-   "run_id": "a737bd4f1522",
+   "run_id": "2436b30f51fb",
    "sources": {
     "lemming_db:cyropaedia-1": {
      "sha": "8c2d65794591"
@@ -356,7 +366,7 @@
    }
   }
  ],
- "run_id": "a737bd4f1522",
+ "run_id": "2436b30f51fb",
  "snapshot": {
   "cards": {
    "1:1.1": "194b48ab87a4",
@@ -954,7 +964,7 @@
    "5:1.5": "79f8283c768a",
    "5:1.6": "277a4a447939",
    "5:1.7": "844825b417b5",
-   "5:1.8": "beb97ac14789",
+   "5:1.8": "6e09fc4397e3",
    "5:1.9": "e82d48f9d51f",
    "5:2.1": "fdfe7dc647cc",
    "5:2.10": "e9f0942a8fbf",

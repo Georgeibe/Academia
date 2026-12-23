@@ -1,13 +1,13 @@
 {
- "commit": "d961cd12",
+ "commit": "dbb602cc",
  "data": {
-  "memorabilia-1.json": "3d2ea48ceb4e",
+  "memorabilia-1.json": "41d42596e8c7",
   "memorabilia-2.json": "4109392ec852",
-  "memorabilia-3.json": "04acee0fa28b",
+  "memorabilia-3.json": "3c49df5be494",
   "memorabilia-4.json": "70a23699821e"
  },
  "date": "2026-12-23",
- "items_sha": "b2947d5f7210",
+ "items_sha": "7a74d7e4f479",
  "mode": "delta",
  "producers": [
   {
@@ -34,8 +34,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 7970,
-     "key": "35fa2c045e0b",
-     "log_sha": "db327e9de950"
+     "key": "58b116ae8a2c",
+     "log_sha": "436268461fbd"
     },
     "memorabilia-2": {
      "checked": 9013,
@@ -44,7 +44,8 @@
      "exit": 0,
      "expected": 9013,
      "key": "48b18290480b",
-     "log_sha": "6b8b48dafc5c"
+     "log_sha": "6b8b48dafc5c",
+     "reused": "disk"
     },
     "memorabilia-3": {
      "checked": 9463,
@@ -52,8 +53,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 9463,
-     "key": "4643d155edca",
-     "log_sha": "7b4758f6d6e8"
+     "key": "3becc8289555",
+     "log_sha": "013a35173feb"
     },
     "memorabilia-4": {
      "checked": 9379,
@@ -62,7 +63,8 @@
      "exit": 0,
      "expected": 9379,
      "key": "ea779ec64b34",
-     "log_sha": "8f040fb388f6"
+     "log_sha": "8f040fb388f6",
+     "reused": "disk"
     }
    },
    "program": "tools/print_compare.py",
@@ -85,7 +87,7 @@
      "sha": "810d31c5637c"
     }
    },
-   "run_id": "ae69681286f7",
+   "run_id": "9f48cbf85e30",
    "sources": {
     "perseus_grc:memorabilia-1": {
      "sha": "5d5a5e35f223"
@@ -125,7 +127,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 7970,
-     "key": "303b0ae159f1",
+     "key": "f7ed67141647",
      "log_sha": "8105021798dc"
     },
     "memorabilia-2": {
@@ -135,7 +137,8 @@
      "exit": 0,
      "expected": 9012,
      "key": "89fe774a60dc",
-     "log_sha": "6c2c3c0b02bb"
+     "log_sha": "6c2c3c0b02bb",
+     "reused": "disk"
     },
     "memorabilia-3": {
      "checked": 9463,
@@ -143,7 +146,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 9463,
-     "key": "0a107aa2c692",
+     "key": "c858b69d0cc2",
      "log_sha": "da02aaf0b0c3"
     },
     "memorabilia-4": {
@@ -153,7 +156,8 @@
      "exit": 0,
      "expected": 9379,
      "key": "fd3e9d60b27e",
-     "log_sha": "e0c521610850"
+     "log_sha": "e0c521610850",
+     "reused": "disk"
     }
    },
    "program": "tools/print_compare.py",
@@ -176,7 +180,7 @@
      "sha": "0da6ee2b4987"
     }
    },
-   "run_id": "ae69681286f7",
+   "run_id": "9f48cbf85e30",
    "sources": {
     "print_scans:memorabilia-1": {
      "sha": "23a0144a2f79"
@@ -216,8 +220,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 7970,
-     "key": "adebd57799d7",
-     "log_sha": "bf3630104865"
+     "key": "ea4c7bd32741",
+     "log_sha": "8a1d899f8a92"
     },
     "memorabilia-2": {
      "checked": 9012,
@@ -226,7 +230,8 @@
      "exit": 0,
      "expected": 9012,
      "key": "fcb22dcce4bf",
-     "log_sha": "6921e49dc3e2"
+     "log_sha": "6921e49dc3e2",
+     "reused": "disk"
     },
     "memorabilia-3": {
      "checked": 9463,
@@ -234,7 +239,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 9463,
-     "key": "838282aee795",
+     "key": "5e48a377c2ba",
      "log_sha": "bf73e0d29f98"
     },
     "memorabilia-4": {
@@ -244,7 +249,8 @@
      "exit": 0,
      "expected": 9379,
      "key": "31c4e2d4a715",
-     "log_sha": "83ae051e53fb"
+     "log_sha": "83ae051e53fb",
+     "reused": "disk"
     }
    },
    "program": "tools/print_compare.py",
@@ -252,7 +258,7 @@
    "reports": {
     "memorabilia-1": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/memorabilia/A02/memorabilia-1/punct.tsv",
-     "sha": "9a4c1b6e0114"
+     "sha": "02c1b9280e28"
     },
     "memorabilia-2": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/memorabilia/A02/memorabilia-2/punct.tsv",
@@ -267,7 +273,7 @@
      "sha": "27954e394c5b"
     }
    },
-   "run_id": "ae69681286f7",
+   "run_id": "9f48cbf85e30",
    "sources": {
     "perseus_grc:memorabilia-1": {
      "sha": "5d5a5e35f223"
@@ -296,7 +302,7 @@
    }
   }
  ],
- "run_id": "ae69681286f7",
+ "run_id": "9f48cbf85e30",
  "snapshot": {
   "greek": {
    "1:1.1": "28737358b04d",
@@ -387,7 +393,7 @@
    "1:3.10": "f955bc953d9e",
    "1:3.11": "16343d4c17d7",
    "1:3.12": "c95452e1691f",
-   "1:3.13": "7a0b92d275de",
+   "1:3.13": "5cbdb993384b",
    "1:3.14": "8fba323ecbaf",
    "1:3.15": "b795fd303c9a",
    "1:3.2": "3caca41f882f",

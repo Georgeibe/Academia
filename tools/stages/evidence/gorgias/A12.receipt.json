@@ -1,10 +1,10 @@
 {
- "commit": "d961cd12",
+ "commit": "dbb602cc",
  "data": {
-  "gorgias.json": "fd35463cfb49"
+  "gorgias.json": "75636f72b3b3"
  },
  "date": "2026-12-23",
- "items_sha": "82eced3f47dd",
+ "items_sha": "21af3df6c542",
  "mode": "delta",
  "producers": [
   {
@@ -15,7 +15,7 @@
    "error": "",
    "exit": 0,
    "expected": 404,
-   "found": 27,
+   "found": 24,
    "imports": {
     "tools/detect_grammar.py": "2bb98408d47a"
    },
@@ -28,7 +28,7 @@
      "exit": 0,
      "expected": 404,
      "key": null,
-     "log_sha": "cc32bbc235cb"
+     "log_sha": "de320c2441dd"
     }
    },
    "program": "tools/detect_grammar.py",
@@ -36,14 +36,14 @@
    "reports": {
     "gorgias": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/gorgias/A12/gorgias/grammar.log",
-     "sha": "cc32bbc235cb"
+     "sha": "de320c2441dd"
     }
    },
-   "run_id": "362a38f12321",
+   "run_id": "b158d23484e6",
    "sources": {}
   }
  ],
- "run_id": "362a38f12321",
+ "run_id": "b158d23484e6",
  "snapshot": {
   "cards": {
    "447.1": "bebbf872e005",
@@ -401,7 +401,7 @@
    "517.4": "a0ad867d25fe",
    "517.5": "55bd8d40d637",
    "518.1": "5c0bd6cf4cf2",
-   "518.2": "b6b5948ab38f",
+   "518.2": "fe356584b05e",
    "518.3": "3617ef7438f7",
    "518.4": "f3549f2a0f88",
    "518.5": "529256d9e5c3",
@@ -599,7 +599,7 @@
    "476.1": "97e5541f8157",
    "476.2": "59d0597291b9",
    "476.3": "1265013e8fc0",
-   "476.4": "9f6c3b3f6ce1",
+   "476.4": "05e6f46b3fa9",
    "476.5": "ea26bd8c11a7",
    "477.1": "a14dfc320860",
    "477.2": "cfe546c22948",
@@ -670,7 +670,7 @@
    "490.2": "5321c5b02ee6",
    "490.3": "4930eed8cc97",
    "490.4": "9168ac5dc384",
-   "490.5": "ba16e416ab3a",
+   "490.5": "26e288e02ac4",
    "491.1": "72bbf6e32e40",
    "491.2": "2634186879c9",
    "491.3": "375bb0b201fa",

@@ -1,10 +1,10 @@
 {
- "commit": "d961cd12",
+ "commit": "dbb602cc",
  "data": {
-  "laches.json": "1f512440392d"
+  "laches.json": "9028b9329ec9"
  },
  "date": "2026-12-23",
- "items_sha": "ee40d19df8ab",
+ "items_sha": "22b9c4cef56a",
  "mode": "delta",
  "producers": [
   {
@@ -15,7 +15,7 @@
    "error": "",
    "exit": 0,
    "expected": 115,
-   "found": 4,
+   "found": 3,
    "imports": {
     "tools/detect_grammar.py": "2bb98408d47a"
    },
@@ -28,7 +28,7 @@
      "exit": 0,
      "expected": 115,
      "key": null,
-     "log_sha": "e74b979149c6"
+     "log_sha": "d70a5a943c7b"
     }
    },
    "program": "tools/detect_grammar.py",
@@ -36,14 +36,14 @@
    "reports": {
     "laches": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/laches/A12/laches/grammar.log",
-     "sha": "e74b979149c6"
+     "sha": "d70a5a943c7b"
     }
    },
-   "run_id": "2fb368c3c92d",
+   "run_id": "8b06629df6f4",
    "sources": {}
   }
  ],
- "run_id": "2fb368c3c92d",
+ "run_id": "8b06629df6f4",
  "snapshot": {
   "cards": {
    "178.1": "731bc789896b",
@@ -261,7 +261,7 @@
    "197.4": "e9e9f54ddab8",
    "197.5": "97b5d1d5d449",
    "198.1": "da33649c3c56",
-   "198.2": "198b8e745518",
+   "198.2": "89e5443618fc",
    "198.3": "8284220dc21c",
    "198.4": "d5a00a594fcf",
    "198.5": "cff4a91eca95",

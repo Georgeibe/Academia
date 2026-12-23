@@ -1,13 +1,13 @@
 {
- "commit": "d961cd12",
+ "commit": "dbb602cc",
  "data": {
-  "memorabilia-1.json": "3d2ea48ceb4e",
+  "memorabilia-1.json": "41d42596e8c7",
   "memorabilia-2.json": "4109392ec852",
-  "memorabilia-3.json": "04acee0fa28b",
+  "memorabilia-3.json": "3c49df5be494",
   "memorabilia-4.json": "70a23699821e"
  },
  "date": "2026-12-23",
- "items_sha": "714e1272453f",
+ "items_sha": "b77f5f8e9d6d",
  "mode": "delta",
  "producers": [
   {
@@ -33,7 +33,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 8062,
-     "key": "f41f1a200e51",
+     "key": "bd243bfef13b",
      "log_sha": "1f41d39796f0"
     },
     "memorabilia-2": {
@@ -43,7 +43,8 @@
      "exit": 0,
      "expected": 9096,
      "key": "8b11545af178",
-     "log_sha": "c19b33fb28a5"
+     "log_sha": "c19b33fb28a5",
+     "reused": "disk"
     },
     "memorabilia-3": {
      "checked": 9551,
@@ -51,7 +52,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 9551,
-     "key": "d4984d9fba63",
+     "key": "088e8b8989c8",
      "log_sha": "86c4b110f01b"
     },
     "memorabilia-4": {
@@ -61,7 +62,8 @@
      "exit": 0,
      "expected": 9438,
      "key": "df7a71829789",
-     "log_sha": "0e638a1cf99a"
+     "log_sha": "0e638a1cf99a",
+     "reused": "disk"
     }
    },
    "program": "tools/morph_check.py",
@@ -84,7 +86,7 @@
      "sha": "ffa4821806f7"
     }
    },
-   "run_id": "5c2e27b22f1e",
+   "run_id": "7b19384be51b",
    "sources": {
     "morpheus:memorabilia-1": {
      "sha": "e7c5f1c318a3"
@@ -124,8 +126,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 8062,
-     "key": "4bb45799f1f1",
-     "log_sha": "3fd50b78b530"
+     "key": "19265ed51a57",
+     "log_sha": "5432e94646f5"
     },
     "memorabilia-2": {
      "checked": 9096,
@@ -134,7 +136,8 @@
      "exit": 0,
      "expected": 9096,
      "key": "cf6a4746b444",
-     "log_sha": "bb2f0905edcd"
+     "log_sha": "bb2f0905edcd",
+     "reused": "disk"
     },
     "memorabilia-3": {
      "checked": 9551,
@@ -142,8 +145,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 9551,
-     "key": "77c11d1f18de",
-     "log_sha": "2ed9456fb4fe"
+     "key": "8694a32ffec1",
+     "log_sha": "6347a0f3252b"
     },
     "memorabilia-4": {
      "checked": 9438,
@@ -152,7 +155,8 @@
      "exit": 0,
      "expected": 9438,
      "key": "567b9465e2c2",
-     "log_sha": "bb2892675736"
+     "log_sha": "bb2892675736",
+     "reused": "disk"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -175,7 +179,7 @@
      "sha": "5a0e2f61aa21"
     }
    },
-   "run_id": "5c2e27b22f1e",
+   "run_id": "7b19384be51b",
    "sources": {
     "lemming_db:memorabilia-1": {
      "sha": "8c2d65794591"
@@ -204,7 +208,7 @@
    }
   }
  ],
- "run_id": "5c2e27b22f1e",
+ "run_id": "7b19384be51b",
  "snapshot": {
   "cards": {
    "1:1.1": "e073452c8c1e",
@@ -589,7 +593,7 @@
    "3:3.9": "4f9bad54f29d",
    "3:4.1": "6cefd7a7b493",
    "3:4.10": "dcb1510d8e42",
-   "3:4.11": "a540a8174ebd",
+   "3:4.11": "54221e6114d5",
    "3:4.12": "af2fa77352ee",
    "3:4.2": "f2e3990ec807",
    "3:4.3": "7d12e7f76b12",

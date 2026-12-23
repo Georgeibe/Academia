@@ -1,13 +1,13 @@
 {
- "commit": "d961cd12",
+ "commit": "dbb602cc",
  "data": {
-  "memorabilia-1.json": "3d2ea48ceb4e",
+  "memorabilia-1.json": "41d42596e8c7",
   "memorabilia-2.json": "4109392ec852",
-  "memorabilia-3.json": "04acee0fa28b",
+  "memorabilia-3.json": "3c49df5be494",
   "memorabilia-4.json": "70a23699821e"
  },
  "date": "2026-12-23",
- "items_sha": "348a7da723a3",
+ "items_sha": "99823115782b",
  "mode": "delta",
  "producers": [
   {
@@ -21,7 +21,7 @@
    "error": "",
    "exit": 0,
    "expected": 608,
-   "found": 71,
+   "found": 65,
    "imports": {
     "tools/detect_grammar.py": "2bb98408d47a"
    },
@@ -34,7 +34,7 @@
      "exit": 0,
      "expected": 144,
      "key": null,
-     "log_sha": "0dc8fa12a174"
+     "log_sha": "7dc5c1c457dc"
     },
     "memorabilia-2": {
      "checked": 152,
@@ -52,7 +52,7 @@
      "exit": 0,
      "expected": 176,
      "key": null,
-     "log_sha": "2e419bbe7d71"
+     "log_sha": "3c55ed0ccf44"
     },
     "memorabilia-4": {
      "checked": 136,
@@ -69,7 +69,7 @@
    "reports": {
     "memorabilia-1": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/memorabilia/A12/memorabilia-1/grammar.log",
-     "sha": "0dc8fa12a174"
+     "sha": "7dc5c1c457dc"
     },
     "memorabilia-2": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/memorabilia/A12/memorabilia-2/grammar.log",
@@ -77,18 +77,18 @@
     },
     "memorabilia-3": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/memorabilia/A12/memorabilia-3/grammar.log",
-     "sha": "2e419bbe7d71"
+     "sha": "3c55ed0ccf44"
     },
     "memorabilia-4": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/memorabilia/A12/memorabilia-4/grammar.log",
      "sha": "d8cdda31921d"
     }
    },
-   "run_id": "51cedd74bf54",
+   "run_id": "a0f28766800d",
    "sources": {}
   }
  ],
- "run_id": "51cedd74bf54",
+ "run_id": "a0f28766800d",
  "snapshot": {
   "cards": {
    "1:1.1": "e073452c8c1e",
@@ -473,7 +473,7 @@
    "3:3.9": "4f9bad54f29d",
    "3:4.1": "6cefd7a7b493",
    "3:4.10": "dcb1510d8e42",
-   "3:4.11": "a540a8174ebd",
+   "3:4.11": "54221e6114d5",
    "3:4.12": "af2fa77352ee",
    "3:4.2": "f2e3990ec807",
    "3:4.3": "7d12e7f76b12",
@@ -726,10 +726,10 @@
    "1:2.11": "410780220056",
    "1:2.12": "33af161bb2b2",
    "1:2.13": "3aedcc5317d2",
-   "1:2.14": "37f78d0b78c6",
+   "1:2.14": "a6abee3424d2",
    "1:2.15": "215fc54ce128",
    "1:2.16": "55fbcaa172df",
-   "1:2.17": "fa11ed5528ac",
+   "1:2.17": "c25d6a04e79c",
    "1:2.18": "a58fd60d0b9a",
    "1:2.19": "6143add589a8",
    "1:2.2": "0de954237bdc",
@@ -800,7 +800,7 @@
    "1:3.7": "b51384adfcc7",
    "1:3.8": "8ad8aaac2872",
    "1:3.9": "b670ee99167e",
-   "1:4.1": "e80b93b63094",
+   "1:4.1": "1e3815de1f22",
    "1:4.10": "e9f34299ce9e",
    "1:4.11": "4755af3d2744",
    "1:4.12": "14492c587698",
@@ -1103,7 +1103,7 @@
    "3:5.16": "eb3033f1459a",
    "3:5.17": "cd6e73a886da",
    "3:5.18": "ad8688b4d3c8",
-   "3:5.19": "9d9500492cc8",
+   "3:5.19": "e733d678902c",
    "3:5.2": "8da38cafa418",
    "3:5.20": "f88260afca97",
    "3:5.21": "2f381ec234a5",
@@ -1160,7 +1160,7 @@
    "3:8.9": "61a450cf92ce",
    "3:9.1": "53d08cdf7acc",
    "3:9.10": "24d8fcfc1079",
-   "3:9.11": "4628bf9fb520",
+   "3:9.11": "3c343e6fea80",
    "3:9.12": "e6bcdcc883f5",
    "3:9.13": "6bfb709d5fc3",
    "3:9.14": "75df9c252e4a",

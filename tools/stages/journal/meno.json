@@ -898,44 +898,48 @@
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "8aa707b03a04",
-    "tools/tr_read.py": "32f5f797184e"
+    "tools/tr_moves.py": "e8f69e8e9c44",
+    "tools/tr_read.py": "897a994a104d"
    },
    "checked": {
     "cuts": 604,
     "speakers": 604,
     "speech_cuts": 604
    },
-   "commit": "85348d85",
+   "commit": "dbb602cc",
    "counts": {
-    "accepted": 22,
+    "accepted": 31,
     "fixed": 103,
-    "found": 125,
+    "found": 134,
     "unresolved": 0
    },
    "data": {
-    "meno.json": "0a444be76848"
+    "meno.json": "29277a5213be"
    },
    "date": "2026-12-23",
-   "decisions_sha": "610e1a046261",
+   "decisions_sha": "9c6e25692e13",
    "evidence": "tools/stages/evidence/meno/A05.decisions.tsv",
-   "items_sha": "b0435d358565",
+   "imports": {},
+   "items_sha": "bb4143ef766d",
    "mode": "delta",
    "producers": [
     {
      "checked": 604,
      "cmd": [
-      "python3 tools/speaker_check.py meno /tmp/anagnosis_out/ac6a4532b802/meno/A02/meno/burnet_speakers.json"
+      "python3 tools/speaker_check.py meno /tmp/anagnosis_stages/eaf8ba94502a/meno/A02/meno/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
      "expected": 604,
      "found": 7,
+     "imports": {
+      "tools/speaker_check.py": "fe7cab298971"
+     },
      "name": "speakers",
      "parts": {
       "meno": {
        "checked": 604,
-       "cmd": "python3 tools/speaker_check.py meno /tmp/anagnosis_out/ac6a4532b802/meno/A02/meno/burnet_speakers.json",
+       "cmd": "python3 tools/speaker_check.py meno /tmp/anagnosis_stages/eaf8ba94502a/meno/A02/meno/burnet_speakers.json",
        "date": "2026-12-23",
        "exit": 0,
        "expected": 604,
@@ -947,11 +951,11 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "meno": {
-       "path": "/tmp/anagnosis_out/ac6a4532b802/meno/A05/meno/speakers.log",
+       "path": "/tmp/anagnosis_stages/eaf8ba94502a/meno/A05/meno/speakers.log",
        "sha": "1e0db9705e97"
       }
      },
-     "run_id": "5dcf0966de65",
+     "run_id": "ab76eef5ee95",
      "sources": {
       "perseus_grc": {
        "sha": "709778fae0c3"
@@ -961,17 +965,21 @@
     {
      "checked": 604,
      "cmd": [
-      "python3 tools/speaker_align.py meno /tmp/anagnosis_out/ac6a4532b802/meno/A02/meno/burnet_speakers.json"
+      "python3 tools/speaker_align.py meno /tmp/anagnosis_stages/eaf8ba94502a/meno/A02/meno/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
      "expected": 604,
      "found": 9,
+     "imports": {
+      "tools/speaker_align.py": "e028ff36272a",
+      "tools/speaker_check.py": "fe7cab298971"
+     },
      "name": "speech_cuts",
      "parts": {
       "meno": {
        "checked": 604,
-       "cmd": "python3 tools/speaker_align.py meno /tmp/anagnosis_out/ac6a4532b802/meno/A02/meno/burnet_speakers.json",
+       "cmd": "python3 tools/speaker_align.py meno /tmp/anagnosis_stages/eaf8ba94502a/meno/A02/meno/burnet_speakers.json",
        "date": "2026-12-23",
        "exit": 0,
        "expected": 604,
@@ -983,11 +991,11 @@
      "program_sha": "e028ff36272a",
      "reports": {
       "meno": {
-       "path": "/tmp/anagnosis_out/ac6a4532b802/meno/A05/meno/speech_cuts.log",
+       "path": "/tmp/anagnosis_stages/eaf8ba94502a/meno/A05/meno/speech_cuts.log",
        "sha": "99dec937283c"
       }
      },
-     "run_id": "5dcf0966de65",
+     "run_id": "ab76eef5ee95",
      "sources": {
       "perseus_grc": {
        "sha": "709778fae0c3"
@@ -1003,6 +1011,10 @@
      "exit": 0,
      "expected": 604,
      "found": 88,
+     "imports": {
+      "tools/speaker_check.py": "fe7cab298971",
+      "tools/tr_align.py": "1cd68bf9783c"
+     },
      "name": "cuts",
      "parts": {
       "meno": {
@@ -1011,27 +1023,28 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 604,
-       "key": "ac83878cde6b",
-       "log_sha": "4f8145373e7b"
+       "key": "25ad6bf31449",
+       "log_sha": "ff94ee0d3278",
+       "reused": "disk"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "meno": {
-       "path": "/tmp/anagnosis_out/ac6a4532b802/meno/A05/meno/cuts.log",
-       "sha": "4f8145373e7b"
+       "path": "/tmp/anagnosis_stages/eaf8ba94502a/meno/A05/meno/cuts.log",
+       "sha": "ff94ee0d3278"
       }
      },
-     "run_id": "5dcf0966de65",
+     "run_id": "ab76eef5ee95",
      "sources": {}
     }
    ],
-   "receipt_sha": "b0a15ac9fc2b",
-   "reports_confirmed": "2026-12-23T00:32:42",
+   "receipt_sha": "1a22e007be64",
+   "reports_confirmed": "2026-12-23T19:32:45",
    "rules": {
     "tools/tr_section_moves.tsv": "d7256151520d",
-    "tools/tr_typos.tsv": "9cfe9fdf2a4f"
+    "tools/tr_typos.tsv": "7af2568c7f81"
    },
    "snapshot": {
     "sections": {
@@ -1191,16 +1204,16 @@
      "en:99e": "07aca4132abb",
      "ka:100a": "aa5df4905c5e",
      "ka:100b": "8b7ffc85d725",
-     "ka:100c": "a8c908da33dd",
+     "ka:100c": "5e398ea51b0b",
      "ka:70a": "426b63a3fd57",
-     "ka:70b": "63cd5b2dc5ce",
+     "ka:70b": "1ff66ccbf34a",
      "ka:70c": "3c8b52caf275",
      "ka:71a": "0adc95d7c16a",
      "ka:71b": "d178e81d1283",
-     "ka:71c": "b9e9bd7d656b",
+     "ka:71c": "6a7bd4d7f498",
      "ka:71d": "a9d81709aa88",
      "ka:71e": "79bd854791e1",
-     "ka:72a": "2a093a235512",
+     "ka:72a": "7ba3f33f3323",
      "ka:72b": "6dd351011671",
      "ka:72c": "c6125726ca89",
      "ka:72d": "cfc4013f2bc3",
@@ -1210,20 +1223,20 @@
      "ka:73c": "be12e8419cc3",
      "ka:73d": "f3b8c9500f74",
      "ka:73e": "e79bde806153",
-     "ka:74a": "4f53bf12e01a",
+     "ka:74a": "43b7aefd9be5",
      "ka:74b": "fa8031028bb0",
      "ka:74c": "d97f7a3de6a8",
      "ka:74d": "00159dec13e0",
-     "ka:74e": "a544494fde1f",
+     "ka:74e": "0f7e5cdf20ad",
      "ka:75a": "c62d36cf714c",
      "ka:75b": "e56522405144",
      "ka:75c": "fc70d0ef4753",
      "ka:75d": "deae1c8b16c1",
      "ka:75e": "8b614f6a56cc",
-     "ka:76a": "c1b72a17891b",
+     "ka:76a": "3e004e34c8a5",
      "ka:76b": "3be1fd0102be",
      "ka:76c": "d635aa181b38",
-     "ka:76d": "268a317e4839",
+     "ka:76d": "35e2c7f1b110",
      "ka:76e": "9449b2bc1fe6",
      "ka:77a": "051c5c9bad80",
      "ka:77b": "5ca0d37d726a",
@@ -1240,12 +1253,12 @@
      "ka:79c": "dc7e4686187e",
      "ka:79d": "aadae18e8da2",
      "ka:79e": "4fc66fdda107",
-     "ka:80a": "a3885bacf1af",
-     "ka:80b": "d5ee10d706c4",
+     "ka:80a": "70995b7a4738",
+     "ka:80b": "c211bb2c50c3",
      "ka:80c": "93f7dece6189",
      "ka:80d": "0aba25680aa5",
      "ka:80e": "dd9d33bd2d28",
-     "ka:81a": "3d13af8885f3",
+     "ka:81a": "7a5e7eac54a9",
      "ka:81b": "e98d17fa71b7",
      "ka:81c": "6e8821d00a91",
      "ka:81d": "e8f841ad85b9",
@@ -1258,7 +1271,7 @@
      "ka:83a": "4020c1125d65",
      "ka:83b": "23b584d66430",
      "ka:83c": "b0b4bc221b1b",
-     "ka:83d": "17582c74a0ff",
+     "ka:83d": "1bfb9414c594",
      "ka:83e": "9363771f0424",
      "ka:84a": "45b1da8724bd",
      "ka:84b": "2b41a49b2665",
@@ -1270,7 +1283,7 @@
      "ka:85c": "6b63b6dbc1fe",
      "ka:85d": "91fdaaa37841",
      "ka:85e": "3f0e041e0fdd",
-     "ka:86a": "6ef12d85134d",
+     "ka:86a": "ce261c64bae3",
      "ka:86b": "acfcc89aaf6e",
      "ka:86c": "ef58d5e7fcde",
      "ka:86d": "0cd2da656e92",
@@ -1297,11 +1310,11 @@
      "ka:90e": "298d0b01c33a",
      "ka:91a": "eb05e9deb018",
      "ka:91b": "bdd590d6378d",
-     "ka:91c": "0db013db2e21",
+     "ka:91c": "d06d32b775c8",
      "ka:91d": "83e84632d857",
      "ka:91e": "85e2c7824f1d",
      "ka:92a": "24e6a2da9ebb",
-     "ka:92b": "9b0b7308abdc",
+     "ka:92b": "d5583d089626",
      "ka:92c": "160427344412",
      "ka:92d": "72cf4477f692",
      "ka:92e": "9e17690164bd",
@@ -1321,7 +1334,7 @@
      "ka:95d": "035a87ee1f42",
      "ka:95e": "67fbdfff2477",
      "ka:96a": "e48b232c5891",
-     "ka:96b": "158bb7214c05",
+     "ka:96b": "5f9ae50be361",
      "ka:96c": "d5ad1fba4377",
      "ka:96d": "7b152a7ada31",
      "ka:96e": "1a1c12d80bd6",
@@ -1381,7 +1394,7 @@
      "ru2:77c": "e10ec572e313",
      "ru2:77d": "20d5903a3ad7",
      "ru2:77e": "89b1471b3d0d",
-     "ru2:78a": "6384c8d8a469",
+     "ru2:78a": "8e99898ea8e4",
      "ru2:78b": "c2ff7115f94c",
      "ru2:78c": "4d898e40a76e",
      "ru2:78d": "1801d22d452f",
@@ -1429,7 +1442,7 @@
      "ru2:87a": "f2a1bfcc147b",
      "ru2:87b": "b95f77d4d04a",
      "ru2:87c": "ee0d0bb554a2",
-     "ru2:87d": "5ed417abf582",
+     "ru2:87d": "ce7ab54b8e49",
      "ru2:87e": "03ece23c809d",
      "ru2:88a": "dcadb0fa5fde",
      "ru2:88b": "9a732b9bfefd",
@@ -1452,7 +1465,7 @@
      "ru2:91d": "a1d0a9bb1c3d",
      "ru2:91e": "35d6c0163805",
      "ru2:92a": "765aabc5cc1b",
-     "ru2:92b": "42bc66c7e43c",
+     "ru2:92b": "74c3a5f73e3a",
      "ru2:92c": "7716ddfa254c",
      "ru2:92d": "aecc01058df3",
      "ru2:92e": "a3f760c4d8af",
@@ -1647,36 +1660,39 @@
    "status": "PARTIAL",
    "type": "ai",
    "undecided": 0,
-   "why": "sense read beside the Greek: 0 of 604 sections; the rest is still to be read (tr_read.py coverage meno)"
+   "why": "sense read beside the Greek: 302 of 604 sections; the rest is still to be read (tr_read.py coverage meno)"
   },
   "A06": {
    "algo": {
     "stage definition": "f8c60085f417",
     "stages.py:lemming_flagged": "dc95dad46601",
     "stages.py:morph_tsv": "0e57e59e854a",
-    "tools/eval/lemming_six.py": "7cc6b6702fda",
+    "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/eval/lemming_six_flag.py": "e48ece1d3076",
     "tools/morph_check.py": "513eea9446d2",
-    "tools/token_select.py": "db7f30166508"
+    "tools/token_select.py": "7a4419426021"
    },
    "checked": {
     "lemming": 9806,
     "morpheus": 9806
    },
-   "commit": "330b2acc",
+   "commit": "dbb602cc",
    "counts": {
-    "accepted": 135,
+    "accepted": 146,
     "fixed": 3,
-    "found": 138,
+    "found": 149,
     "unresolved": 0
    },
    "data": {
-    "meno.json": "324a64d04197"
+    "meno.json": "29277a5213be"
    },
    "date": "2026-12-23",
-   "decisions_sha": "a3faa3ce0079",
+   "decisions_sha": "f456bfc5350f",
    "evidence": "tools/stages/evidence/meno/A06.decisions.tsv",
-   "items_sha": "506434338740",
+   "imports": {
+    "tools/safe_store.py": "41f46c54b504"
+   },
+   "items_sha": "e8187fcf5563",
    "mode": "delta",
    "producers": [
     {
@@ -1688,6 +1704,9 @@
      "exit": 0,
      "expected": 9806,
      "found": 431,
+     "imports": {
+      "tools/morph_check.py": "513eea9446d2"
+     },
      "name": "morpheus",
      "parts": {
       "meno": {
@@ -1696,7 +1715,7 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 9806,
-       "key": "39956545a68a",
+       "key": "df8c874ac903",
        "log_sha": "117e667a68bc"
       }
      },
@@ -1705,10 +1724,10 @@
      "reports": {
       "meno": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/meno/A06/meno/morph.tsv",
-       "sha": "087a2bf7e29d"
+       "sha": "39d2587af8d1"
       }
      },
-     "run_id": "6f3d6082c68b",
+     "run_id": "4e2ed920b73a",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -1724,6 +1743,10 @@
      "exit": 0,
      "expected": 9806,
      "found": 142,
+     "imports": {
+      "tools/eval/lemming_six.py": "4cfdb9b700de",
+      "tools/safe_store.py": "41f46c54b504"
+     },
      "name": "lemming",
      "parts": {
       "meno": {
@@ -1732,19 +1755,19 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 9806,
-       "key": "a7e6cdb4bf90",
-       "log_sha": "6c47ff906883"
+       "key": "28480982241c",
+       "log_sha": "532f75376b68"
       }
      },
      "program": "tools/eval/lemming_six.py",
-     "program_sha": "7cc6b6702fda",
+     "program_sha": "4cfdb9b700de",
      "reports": {
       "meno": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/meno/A06/meno/lem_flagged.tsv",
        "sha": "077f0794ff39"
       }
      },
-     "run_id": "6f3d6082c68b",
+     "run_id": "4e2ed920b73a",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -1755,11 +1778,11 @@
      }
     }
    ],
-   "receipt_sha": "7f60fae9568b",
-   "reports_confirmed": "2026-12-23T10:56:17",
+   "receipt_sha": "7c9499ec93a6",
+   "reports_confirmed": "2026-12-23T19:32:46",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "90590edd7fd1"
+    "tools/token_fixes.tsv": "928467724e23"
    },
    "snapshot": {
     "cards": {
@@ -1792,12 +1815,12 @@
      "75.1": "13b3cf51f7ae",
      "75.2": "1f663caa0f14",
      "75.3": "fef8f18e5f3e",
-     "75.4": "e4a0ad6532da",
+     "75.4": "aa6c45cbc55f",
      "75.5": "84e85e44df5f",
      "76.1": "31b187506954",
      "76.2": "fd00808a1067",
      "76.3": "6d33bc5dfdbe",
-     "76.4": "bc875ce2b4a5",
+     "76.4": "f79049071f74",
      "76.5": "130deedcbebb",
      "77.1": "1eb0c77267e8",
      "77.2": "b2020a5b7b23",
@@ -1820,7 +1843,7 @@
      "80.4": "07ee306ed786",
      "80.5": "693b8ea285e6",
      "81.1": "05470c9af1ca",
-     "81.2": "39df708737b7",
+     "81.2": "e87c770044ca",
      "81.3": "8259dce956ef",
      "81.4": "92b528f546b0",
      "81.5": "0aa435b091cc",
@@ -5725,20 +5748,21 @@
    "checked": {
     "grammar": 151
    },
-   "commit": "330b2acc",
+   "commit": "dbb602cc",
    "counts": {
-    "accepted": 33,
+    "accepted": 53,
     "fixed": 6,
-    "found": 39,
+    "found": 59,
     "unresolved": 0
    },
    "data": {
-    "meno.json": "324a64d04197"
+    "meno.json": "29277a5213be"
    },
    "date": "2026-12-23",
-   "decisions_sha": "7a172abafe45",
+   "decisions_sha": "db6c66564151",
    "evidence": "tools/stages/evidence/meno/A12.decisions.tsv",
-   "items_sha": "daf872a98a0f",
+   "imports": {},
+   "items_sha": "d0b63f91d325",
    "mode": "delta",
    "producers": [
     {
@@ -5749,7 +5773,10 @@
      "error": "",
      "exit": 0,
      "expected": 151,
-     "found": 17,
+     "found": 15,
+     "imports": {
+      "tools/detect_grammar.py": "2bb98408d47a"
+     },
      "name": "grammar",
      "parts": {
       "meno": {
@@ -5759,7 +5786,7 @@
        "exit": 0,
        "expected": 151,
        "key": null,
-       "log_sha": "0ec6fd4304be"
+       "log_sha": "3b9152fa7984"
       }
      },
      "program": "tools/detect_grammar.py",
@@ -5767,17 +5794,17 @@
      "reports": {
       "meno": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/meno/A12/meno/grammar.log",
-       "sha": "0ec6fd4304be"
+       "sha": "3b9152fa7984"
       }
      },
-     "run_id": "57c6eb719de8",
+     "run_id": "1411fb93b500",
      "sources": {}
     }
    ],
-   "receipt_sha": "de388aeb9c4b",
-   "reports_confirmed": "2026-12-23T10:56:18",
+   "receipt_sha": "ac30dfd851f1",
+   "reports_confirmed": "2026-12-23T19:32:46",
    "rules": {
-    "tools/token_fixes.tsv": "90590edd7fd1"
+    "tools/token_fixes.tsv": "928467724e23"
    },
    "snapshot": {
     "cards": {
@@ -5810,12 +5837,12 @@
      "75.1": "13b3cf51f7ae",
      "75.2": "1f663caa0f14",
      "75.3": "fef8f18e5f3e",
-     "75.4": "e4a0ad6532da",
+     "75.4": "aa6c45cbc55f",
      "75.5": "84e85e44df5f",
      "76.1": "31b187506954",
      "76.2": "fd00808a1067",
      "76.3": "6d33bc5dfdbe",
-     "76.4": "bc875ce2b4a5",
+     "76.4": "f79049071f74",
      "76.5": "130deedcbebb",
      "77.1": "1eb0c77267e8",
      "77.2": "b2020a5b7b23",
@@ -5838,7 +5865,7 @@
      "80.4": "07ee306ed786",
      "80.5": "693b8ea285e6",
      "81.1": "05470c9af1ca",
-     "81.2": "39df708737b7",
+     "81.2": "e87c770044ca",
      "81.3": "8259dce956ef",
      "81.4": "92b528f546b0",
      "81.5": "0aa435b091cc",
@@ -5939,15 +5966,15 @@
      "100.3": "844187bcbd9e",
      "70.1": "e25aca09db05",
      "70.2": "2a54e0b12338",
-     "70.3": "d304198b4321",
+     "70.3": "7a18a33d2cce",
      "71.1": "edd7d26c5d35",
-     "71.2": "7e9b55ae57de",
+     "71.2": "1335ab2641bf",
      "71.3": "c08c82ff3276",
      "71.4": "d053f0cfb91c",
      "71.5": "94349994e245",
      "72.1": "6d6b25185ba4",
      "72.2": "11b1727ce3df",
-     "72.3": "688fc34a01c4",
+     "72.3": "08431350e6e6",
      "72.4": "365445a789bf",
      "72.5": "cbd7abba86e5",
      "73.1": "1f1a0304d21c",
@@ -5956,11 +5983,11 @@
      "73.4": "0b443fd4cb9d",
      "73.5": "39275ff89e75",
      "74.1": "6ef44d9ec717",
-     "74.2": "389b1ca1721a",
-     "74.3": "8308b0a13ce9",
-     "74.4": "46708ad62b94",
-     "74.5": "fc3a80543dae",
-     "75.1": "5d182bc88dbd",
+     "74.2": "ef85664e48aa",
+     "74.3": "5315820428b5",
+     "74.4": "4055bb7d8060",
+     "74.5": "f0f9e774ac0d",
+     "75.1": "784973050b6b",
      "75.2": "9fbe02f9a6fb",
      "75.3": "8fb8a2174a79",
      "75.4": "0d976955dea3",
@@ -5996,8 +6023,8 @@
      "81.4": "a767b9764235",
      "81.5": "11eaa44d7b21",
      "82.1": "00f8ebe7df77",
-     "82.2": "23cc9c2ff5e6",
-     "82.3": "ca7545fc9eeb",
+     "82.2": "2a3a36f1ba55",
+     "82.3": "26befc2cb8be",
      "82.4": "ed2825f3ab70",
      "82.5": "bd2279a334df",
      "83.1": "56f79f2110d3",
@@ -6050,7 +6077,7 @@
      "92.3": "addafe897c17",
      "92.4": "965aeb57d6e4",
      "92.5": "e9b4b08a6b02",
-     "93.1": "f01ca82b7b62",
+     "93.1": "21e79bdd2b0a",
      "93.2": "a9fd1fb685ea",
      "93.3": "04ac07867b20",
      "93.4": "6847b4b09dbd",
@@ -6064,18 +6091,18 @@
      "95.2": "86e1f989e4bf",
      "95.3": "93e441bc70e5",
      "95.4": "33dac4a772e0",
-     "95.5": "117244ce1704",
+     "95.5": "3cbb8b07334e",
      "96.1": "5b65d3db32f0",
      "96.2": "e8dbc1f6fec1",
      "96.3": "7aa4446d978d",
      "96.4": "08ae76dbd100",
      "96.5": "6c5d2e435ccb",
      "97.1": "89ae83ced08c",
-     "97.2": "9219f4c07d26",
+     "97.2": "ea3a6f951cbd",
      "97.3": "c04cf54b1800",
      "97.4": "cd61ffa75cc0",
-     "97.5": "58280fde4c0c",
-     "98.1": "aa92b0d6ad48",
+     "97.5": "876c0b4d9ca5",
+     "98.1": "f4daf9595b1d",
      "98.2": "fa6ed6471014",
      "98.3": "ada3da82aceb",
      "98.4": "471019a31a36",

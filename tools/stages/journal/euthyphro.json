@@ -304,44 +304,48 @@
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "8aa707b03a04",
-    "tools/tr_read.py": "32f5f797184e"
+    "tools/tr_moves.py": "e8f69e8e9c44",
+    "tools/tr_read.py": "897a994a104d"
    },
    "checked": {
     "cuts": 280,
     "speakers": 280,
     "speech_cuts": 280
    },
-   "commit": "85348d85",
+   "commit": "dbb602cc",
    "counts": {
-    "accepted": 6,
+    "accepted": 14,
     "fixed": 62,
-    "found": 68,
+    "found": 76,
     "unresolved": 0
    },
    "data": {
-    "euthyphro.json": "c812559189c1"
+    "euthyphro.json": "d320f3b523bf"
    },
    "date": "2026-12-23",
-   "decisions_sha": "95a5da274202",
+   "decisions_sha": "c76c9351885d",
    "evidence": "tools/stages/evidence/euthyphro/A05.decisions.tsv",
-   "items_sha": "0d7b2d04d3eb",
+   "imports": {},
+   "items_sha": "a9141978ab98",
    "mode": "delta",
    "producers": [
     {
      "checked": 280,
      "cmd": [
-      "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json"
+      "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A02/euthyphro/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
      "expected": 280,
      "found": 0,
+     "imports": {
+      "tools/speaker_check.py": "fe7cab298971"
+     },
      "name": "speakers",
      "parts": {
       "euthyphro": {
        "checked": 280,
-       "cmd": "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json",
+       "cmd": "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A02/euthyphro/burnet_speakers.json",
        "date": "2026-12-23",
        "exit": 0,
        "expected": 280,
@@ -353,11 +357,11 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "euthyphro": {
-       "path": "/tmp/anagnosis_out/ac6a4532b802/euthyphro/A05/euthyphro/speakers.log",
+       "path": "/tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A05/euthyphro/speakers.log",
        "sha": "b4e7d16f1ea7"
       }
      },
-     "run_id": "ccf22263115b",
+     "run_id": "b64b21360549",
      "sources": {
       "perseus_grc": {
        "sha": "45ea0a0f2951"
@@ -367,17 +371,21 @@
     {
      "checked": 280,
      "cmd": [
-      "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json"
+      "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A02/euthyphro/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
      "expected": 280,
      "found": 1,
+     "imports": {
+      "tools/speaker_align.py": "e028ff36272a",
+      "tools/speaker_check.py": "fe7cab298971"
+     },
      "name": "speech_cuts",
      "parts": {
       "euthyphro": {
        "checked": 280,
-       "cmd": "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json",
+       "cmd": "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A02/euthyphro/burnet_speakers.json",
        "date": "2026-12-23",
        "exit": 0,
        "expected": 280,
@@ -389,11 +397,11 @@
      "program_sha": "e028ff36272a",
      "reports": {
       "euthyphro": {
-       "path": "/tmp/anagnosis_out/ac6a4532b802/euthyphro/A05/euthyphro/speech_cuts.log",
+       "path": "/tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A05/euthyphro/speech_cuts.log",
        "sha": "bdf3d95d8361"
       }
      },
-     "run_id": "ccf22263115b",
+     "run_id": "b64b21360549",
      "sources": {
       "perseus_grc": {
        "sha": "45ea0a0f2951"
@@ -409,6 +417,10 @@
      "exit": 0,
      "expected": 280,
      "found": 56,
+     "imports": {
+      "tools/speaker_check.py": "fe7cab298971",
+      "tools/tr_align.py": "1cd68bf9783c"
+     },
      "name": "cuts",
      "parts": {
       "euthyphro": {
@@ -417,27 +429,28 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 280,
-       "key": "bb0361b5ec43",
-       "log_sha": "d5b0fa06f80c"
+       "key": "86652cb50abc",
+       "log_sha": "3f23b0149fe9",
+       "reused": "disk"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "euthyphro": {
-       "path": "/tmp/anagnosis_out/ac6a4532b802/euthyphro/A05/euthyphro/cuts.log",
-       "sha": "d5b0fa06f80c"
+       "path": "/tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A05/euthyphro/cuts.log",
+       "sha": "3f23b0149fe9"
       }
      },
-     "run_id": "ccf22263115b",
+     "run_id": "b64b21360549",
      "sources": {}
     }
    ],
-   "receipt_sha": "beb4e87de3a3",
-   "reports_confirmed": "2026-12-23T00:30:25",
+   "receipt_sha": "e2aabc9649e2",
+   "reports_confirmed": "2026-12-23T19:32:22",
    "rules": {
     "tools/tr_section_moves.tsv": "3a916b2669ae",
-    "tools/tr_typos.tsv": "e3b0c44298fc"
+    "tools/tr_typos.tsv": "3203510642aa"
    },
    "snapshot": {
     "sections": {
@@ -516,7 +529,7 @@
      "en:9e": "56dadcbee819",
      "ka:10a": "5754e74b3d47",
      "ka:10b": "c06cbc07e02f",
-     "ka:10c": "4d8f6fc452ba",
+     "ka:10c": "fb8f3c0df004",
      "ka:10d": "a111df2288a2",
      "ka:10e": "c70d1a23de40",
      "ka:11a": "a153775c7094",
@@ -556,7 +569,7 @@
      "ka:3e": "e2d811f86db9",
      "ka:4a": "50927ead4779",
      "ka:4b": "4ab695d03a3b",
-     "ka:4c": "89f1e723858b",
+     "ka:4c": "e151025a67a5",
      "ka:4d": "fd9401ecd834",
      "ka:4e": "b0057eaebd0c",
      "ka:5a": "e7b113d1a6dc",
@@ -564,7 +577,7 @@
      "ka:5c": "58fbad6d4c85",
      "ka:5d": "2e74768acc20",
      "ka:5e": "0a9159b6b4fb",
-     "ka:6a": "6edd56970c01",
+     "ka:6a": "71cd40594b12",
      "ka:6b": "01bb978c253b",
      "ka:6c": "e77c35396560",
      "ka:6d": "e8941a07c4ee",
@@ -602,12 +615,12 @@
      "ru2:13a": "98cbc45e48f4",
      "ru2:13b": "5e904342da07",
      "ru2:13c": "f25667d9f1a5",
-     "ru2:13d": "7c7e39ff9ac4",
+     "ru2:13d": "9cf216656bc4",
      "ru2:13e": "bf5912918bc5",
      "ru2:14a": "2384dd085c60",
-     "ru2:14b": "5f605fdf15e1",
+     "ru2:14b": "59c46846ec00",
      "ru2:14c": "20871d193847",
-     "ru2:14d": "c689cd93b32d",
+     "ru2:14d": "00e1f5fcba9e",
      "ru2:14e": "769595445bba",
      "ru2:15a": "f5b1c1360e1e",
      "ru2:15b": "69a366c6d1a5",
@@ -619,11 +632,11 @@
      "ru2:2b": "8159b63f976b",
      "ru2:2c": "70114307d77d",
      "ru2:2d": "13a8dd9cce1e",
-     "ru2:3a": "792744df75d0",
+     "ru2:3a": "8d0574586f84",
      "ru2:3b": "33a153d4dad7",
      "ru2:3c": "9cbf4529fdea",
      "ru2:3d": "9357acc85b66",
-     "ru2:3e": "f11f01aeaa51",
+     "ru2:3e": "c424d3eed9e6",
      "ru2:4a": "891bf11148e4",
      "ru2:4b": "24b9fb9abb8b",
      "ru2:4c": "66b2c9c00975",
@@ -729,36 +742,39 @@
    "status": "PARTIAL",
    "type": "ai",
    "undecided": 0,
-   "why": "sense read beside the Greek: 0 of 280 sections; the rest is still to be read (tr_read.py coverage euthyphro)"
+   "why": "sense read beside the Greek: 140 of 280 sections; the rest is still to be read (tr_read.py coverage euthyphro)"
   },
   "A06": {
    "algo": {
     "stage definition": "f8c60085f417",
     "stages.py:lemming_flagged": "dc95dad46601",
     "stages.py:morph_tsv": "0e57e59e854a",
-    "tools/eval/lemming_six.py": "7cc6b6702fda",
+    "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/eval/lemming_six_flag.py": "e48ece1d3076",
     "tools/morph_check.py": "513eea9446d2",
-    "tools/token_select.py": "db7f30166508"
+    "tools/token_select.py": "7a4419426021"
    },
    "checked": {
     "lemming": 5201,
     "morpheus": 5201
    },
-   "commit": "330b2acc",
+   "commit": "dbb602cc",
    "counts": {
-    "accepted": 246,
+    "accepted": 248,
     "fixed": 0,
-    "found": 246,
+    "found": 248,
     "unresolved": 0
    },
    "data": {
-    "euthyphro.json": "2335bdaa7833"
+    "euthyphro.json": "d320f3b523bf"
    },
    "date": "2026-12-23",
-   "decisions_sha": "76d1d8b3c4d3",
+   "decisions_sha": "cd4342356f77",
    "evidence": "tools/stages/evidence/euthyphro/A06.decisions.tsv",
-   "items_sha": "3c689a03b105",
+   "imports": {
+    "tools/safe_store.py": "41f46c54b504"
+   },
+   "items_sha": "154cf0aa092b",
    "mode": "delta",
    "producers": [
     {
@@ -770,6 +786,9 @@
      "exit": 0,
      "expected": 5201,
      "found": 199,
+     "imports": {
+      "tools/morph_check.py": "513eea9446d2"
+     },
      "name": "morpheus",
      "parts": {
       "euthyphro": {
@@ -778,7 +797,7 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 5201,
-       "key": "fa28fe93b115",
+       "key": "eeae09606cdc",
        "log_sha": "6bb8051ffc4e"
       }
      },
@@ -790,7 +809,7 @@
        "sha": "022db532a35e"
       }
      },
-     "run_id": "f76cdb9125ed",
+     "run_id": "adf370bdbcd2",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -806,6 +825,10 @@
      "exit": 0,
      "expected": 5201,
      "found": 56,
+     "imports": {
+      "tools/eval/lemming_six.py": "4cfdb9b700de",
+      "tools/safe_store.py": "41f46c54b504"
+     },
      "name": "lemming",
      "parts": {
       "euthyphro": {
@@ -814,19 +837,19 @@
        "date": "2026-12-23",
        "exit": 0,
        "expected": 5201,
-       "key": "5e88198cf90a",
-       "log_sha": "d87fc051b1a2"
+       "key": "c1e3551e2311",
+       "log_sha": "db97f99b92d0"
       }
      },
      "program": "tools/eval/lemming_six.py",
-     "program_sha": "7cc6b6702fda",
+     "program_sha": "4cfdb9b700de",
      "reports": {
       "euthyphro": {
        "path": "/tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A06/euthyphro/lem_flagged.tsv",
        "sha": "bb22c964e03c"
       }
      },
-     "run_id": "f76cdb9125ed",
+     "run_id": "adf370bdbcd2",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -837,15 +860,15 @@
      }
     }
    ],
-   "receipt_sha": "02d82d85cd21",
-   "reports_confirmed": "2026-12-23T10:56:05",
+   "receipt_sha": "abfef8e84813",
+   "reports_confirmed": "2026-12-23T19:32:23",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "000e91915dba"
+    "tools/token_fixes.tsv": "83a9e49df3c2"
    },
    "snapshot": {
     "cards": {
-     "10.1": "97f98009982d",
+     "10.1": "2480fdcb1634",
      "10.2": "067b631e2895",
      "10.3": "36edc1cf7438",
      "10.4": "31d58ed4fee7",
@@ -898,7 +921,7 @@
      "6.1": "85495941cb2b",
      "6.2": "03bac39b4dc5",
      "6.3": "a1774a737ee3",
-     "6.4": "10beaf92806f",
+     "6.4": "6672c30ec3b9",
      "6.5": "c443694d5670",
      "7.1": "995492572976",
      "7.2": "01fc97fb2f3d",
@@ -3471,20 +3494,21 @@
    "checked": {
     "grammar": 70
    },
-   "commit": "330b2acc",
+   "commit": "dbb602cc",
    "counts": {
-    "accepted": 62,
+    "accepted": 73,
     "fixed": 0,
-    "found": 62,
+    "found": 73,
     "unresolved": 0
    },
    "data": {
-    "euthyphro.json": "2335bdaa7833"
+    "euthyphro.json": "d320f3b523bf"
    },
    "date": "2026-12-23",
-   "decisions_sha": "379c1d28eab0",
+   "decisions_sha": "dd6d2c1b12af",
    "evidence": "tools/stages/evidence/euthyphro/A12.decisions.tsv",
-   "items_sha": "3bcb6dd417b1",
+   "imports": {},
+   "items_sha": "75ffe20f1b7b",
    "mode": "delta",
    "producers": [
     {
@@ -3496,6 +3520,9 @@
      "exit": 0,
      "expected": 70,
      "found": 6,
+     "imports": {
+      "tools/detect_grammar.py": "2bb98408d47a"
+     },
      "name": "grammar",
      "parts": {
       "euthyphro": {
@@ -3516,18 +3543,18 @@
        "sha": "57ec96d29a71"
       }
      },
-     "run_id": "adbf602a037d",
+     "run_id": "d3e6ff82445a",
      "sources": {}
     }
    ],
-   "receipt_sha": "218eb430106f",
-   "reports_confirmed": "2026-12-23T10:56:06",
+   "receipt_sha": "39dfba00e955",
+   "reports_confirmed": "2026-12-23T19:32:23",
    "rules": {
-    "tools/token_fixes.tsv": "000e91915dba"
+    "tools/token_fixes.tsv": "83a9e49df3c2"
    },
    "snapshot": {
     "cards": {
-     "10.1": "97f98009982d",
+     "10.1": "2480fdcb1634",
      "10.2": "067b631e2895",
      "10.3": "36edc1cf7438",
      "10.4": "31d58ed4fee7",
@@ -3580,7 +3607,7 @@
      "6.1": "85495941cb2b",
      "6.2": "03bac39b4dc5",
      "6.3": "a1774a737ee3",
-     "6.4": "10beaf92806f",
+     "6.4": "6672c30ec3b9",
      "6.5": "c443694d5670",
      "7.1": "995492572976",
      "7.2": "01fc97fb2f3d",
@@ -3609,7 +3636,7 @@
      "11.3": "1290c4066542",
      "11.4": "76c8ab1d7f81",
      "11.5": "86da435b2819",
-     "12.1": "86ba9d56dc36",
+     "12.1": "2f414fe48115",
      "12.2": "19af6f78dba0",
      "12.3": "6d31cb56c491",
      "12.4": "42ab6a6ef16e",
@@ -3621,7 +3648,7 @@
      "13.5": "ec74028fa4e3",
      "14.1": "9979585ba1e0",
      "14.2": "7d152f4f39ef",
-     "14.3": "57795a955ff3",
+     "14.3": "f4ecd17ac529",
      "14.4": "bff7cfe0afce",
      "14.5": "19d4eb71ad81",
      "15.1": "2e9e28063534",
@@ -3642,13 +3669,13 @@
      "4.1": "6328f1fe3a70",
      "4.2": "7d081149fe94",
      "4.3": "8375acffb15a",
-     "4.4": "a3d39b7793b7",
+     "4.4": "ea08749a0054",
      "4.5": "1ce507e1cc31",
      "5.1": "a4bbf60bfa7e",
      "5.2": "60b6cab4c088",
      "5.3": "923066b7d081",
-     "5.4": "d373c550f160",
-     "5.5": "2e79a92f7adc",
+     "5.4": "11f2d7e10678",
+     "5.5": "cd9a72aa2420",
      "6.1": "0bc2f2a2ac26",
      "6.2": "b6043f010e70",
      "6.3": "a66bef5fd8cc",
@@ -3661,11 +3688,11 @@
      "7.5": "ff4e27caf214",
      "8.1": "213952facfc8",
      "8.2": "f8898d7ab4c0",
-     "8.3": "f82b4ca4b3bc",
+     "8.3": "615d2829b9c4",
      "8.4": "4c0477550bd6",
-     "8.5": "0cb32edeeda0",
-     "9.1": "b96a38d7ec21",
-     "9.2": "01f4e7588014",
+     "8.5": "4a37b95d3a79",
+     "9.1": "b76c33849725",
+     "9.2": "df5ad111570b",
      "9.3": "2e11733074ec",
      "9.4": "ecb7774645a9",
      "9.5": "80f90599dac3"

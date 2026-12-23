@@ -1,10 +1,10 @@
 {
- "commit": "d961cd12",
+ "commit": "dbb602cc",
  "data": {
-  "oeconomicus.json": "ed489d2f3493"
+  "oeconomicus.json": "7d81ff6c7419"
  },
  "date": "2026-12-23",
- "items_sha": "665ba2a3a686",
+ "items_sha": "7f0656697dba",
  "mode": "delta",
  "producers": [
   {
@@ -15,7 +15,7 @@
    "error": "",
    "exit": 0,
    "expected": 397,
-   "found": 23,
+   "found": 20,
    "imports": {
     "tools/detect_grammar.py": "2bb98408d47a"
    },
@@ -28,7 +28,7 @@
      "exit": 0,
      "expected": 397,
      "key": null,
-     "log_sha": "e271e84353bc"
+     "log_sha": "ada513828018"
     }
    },
    "program": "tools/detect_grammar.py",
@@ -36,14 +36,14 @@
    "reports": {
     "oeconomicus": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A12/oeconomicus/grammar.log",
-     "sha": "e271e84353bc"
+     "sha": "ada513828018"
     }
    },
-   "run_id": "1762dedbed48",
+   "run_id": "ca3c3003d179",
    "sources": {}
   }
  ],
- "run_id": "1762dedbed48",
+ "run_id": "ca3c3003d179",
  "snapshot": {
   "cards": {
    "1.1": "75e7efd3a421",
@@ -446,12 +446,12 @@
   },
   "roles": {
    "1.1": "51602ed365d8",
-   "1.10": "dc8cafa12e25",
-   "1.11": "e7df11bf985f",
+   "1.10": "80f25645614e",
+   "1.11": "74b48e3d0a15",
    "1.12": "cc00c57804b5",
    "1.13": "6342ecef48e7",
    "1.14": "d6f2408bd902",
-   "1.15": "3de9f74890d8",
+   "1.15": "b8af8bd80486",
    "1.16": "7c45ad48d9bb",
    "1.17": "c83029469149",
    "1.18": "c94877cd23be",

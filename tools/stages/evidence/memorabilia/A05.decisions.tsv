@@ -10,7 +10,6 @@ chg:greek:2:7.9:2141622e68ec	accepted		only stops, daggers or spaces of the Gree
 chg:greek:2:9.5:e4ba52bca542	accepted		only stops, daggers or spaces of the Greek changed (T1–T11): the translations are cut and worded as before	a94e5337a75b
 cut:memorabilia-1:en:1.9:549e91	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2a4d11055366
 cut:memorabilia-1:en:1.11:638efb	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0935df627db6	349f0b58331d
-cut:memorabilia-1:en:1.18:8108eb	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2a4b067a0332	ff2e276e3e21
 cut:memorabilia-1:en:2.16:96444e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2c9ff394a4c3	a5d4c959e45b
 cut:memorabilia-1:en:2.19:0aaabc	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a33b5cb13c27	676cc04c805a
 cut:memorabilia-1:en:2.28:72676d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d358176c15dc	b37ea3be6f7f
@@ -71,8 +70,6 @@ cut:memorabilia-2:ka:1.20:140a13	accepted		cut read beside the Greek by an AI ag
 cut:memorabilia-2:ka:1.28:05815a	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0b2e117a6998	d871c5e567a0
 cut:memorabilia-2:ka:2.2:6f2d4f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2ee4d16a8281	83a7a71af710
 cut:memorabilia-2:ka:2.5:9c3ac1	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	ba04adc484fc	f0f07d5887a5
-cut:memorabilia-2:ka:2.8:243e80	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9af7e5af0984	ca1fb4dcc383
-cut:memorabilia-2:ka:2.8:450faf	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9af7e5af0984	e7cb5ebf36e2
 cut:memorabilia-2:ka:2.10:90c1ae	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	110e3ef99ad5	1572c6701d0a
 cut:memorabilia-2:ka:2.10:78e3a5	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	110e3ef99ad5	655457781af5
 cut:memorabilia-2:ka:2.12:281dcf	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	92bbd8608be5	8181d88a8191
@@ -223,3 +220,94 @@ cut:memorabilia-4:ru:6.4:c5ac39	accepted		cut read beside the Greek by an AI age
 cut:memorabilia-4:ru:8.6:8dd864	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f88bca880cf8	2f36b8587dcc
 chg:greek:1:2.46:b8a0471f3f60	fixed	tools/text_corrections.tsv:memorabilia-1|2.46|	page image of Marchant II, leaf n33 (xenophontisopera02xeno), looked at by the main AI on 2026-12-23: τηλικοῦτοι ὄντες δεινοὶ τὰ τοιαῦτα ἦμεν·	a0cc800a63f2	e3b0c44298fc
 chg:greek:3:5.4:bcafed35d3e9	accepted		one letter of the Greek (ὁρῷς → ὁρᾷς after the page); the translations "you see", «ты видишь», «ხედავ» already said so	67cd19ba1480	e3b0c44298fc
+cut:memorabilia-1:en:1.18:8108eb	accepted		border read by an AI agent on 2026-12-23 (evidence/pages_2026-12-23): stays; ἐνεθυμήθησαν ‖ βουλεύσας γάρ ποτε = matters of common knowledge ‖ For instance, when he was on the Council	5697179f426a	ff2e276e3e21	9d164cf5a86d
+cut:memorabilia-2:en:7.11:635846	accepted		border read by an AI agent on 2026-12-23 (evidence/pages_2026-12-23): stays; λυσιτελήσει κἀκείναις ‖ καί, ὡς εἰκός, ἡδέως ὑπακούσονται = to you and to them, ‖ and probably they will welcome	f31a3dc7fb6d	58d10f89b4ca	9d164cf5a86d
+cut:memorabilia-2:ka:2.8:243e80	accepted		border read by an AI agent on 2026-12-23 (evidence/pages_2026-12-23): stays; πολλοὶ ἔπαθον ‖ ἀλλὰ νὴ Δία, ἔφη = ბევრს დამართნია ‖ მაგრამ, ზევსს ვფიცავ, — თქვა მან; same border as the item before	4b178506195a	ca1fb4dcc383	9d164cf5a86d
+cut:memorabilia-2:ka:2.8:450faf	accepted		border read by an AI agent on 2026-12-23 (evidence/pages_2026-12-23): stays; πολλοὶ ἔπαθον ‖ ἀλλὰ νὴ Δία, ἔφη = ბევრს დამართნია ‖ მაგრამ, ზევსს ვფიცავ, — თქვა მან; same border as the item before	4b178506195a	e7cb5ebf36e2	9d164cf5a86d
+cut:memorabilia-3:en:6.3:3b7d73	accepted		border read by an AI agent on 2026-12-23 (evidence/pages_2026-12-23): stays; ἐν τοῖς βαρβάροις ‖ ὅπου δ’ ἂν ᾖς = in foreign lands as well; ‖ wherever you go	fc0ea59b5f8f	9dda7c60c56c	9d164cf5a86d
+chg:tr:1:en:1.18:5697179f426a	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	5697179f426a	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:en:1.6:9659c483fcf3	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	9659c483fcf3	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:en:1.8:d1a408fd06ea	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	d1a408fd06ea	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:en:2.12:4810c37fd123	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	4810c37fd123	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:en:2.30:0ab4239fd6a4	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	0ab4239fd6a4	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:en:2.53:96e4e95d878f	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	96e4e95d878f	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:en:2.58:86d6f5fe3a1c	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	86d6f5fe3a1c	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:en:2.62:3c2856ccc785	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	3c2856ccc785	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:ka:1.18:dfc9d2f623ff	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	dfc9d2f623ff	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:ka:2.24:b8fe530c7a6f	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	b8fe530c7a6f	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:ka:2.35:ed5be67ea704	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	ed5be67ea704	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:ka:3.13:56f7096cbc04	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	56f7096cbc04	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:ka:4.6:f8591291267b	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	f8591291267b	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:ka:6.13:b3eaa4d5260d	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	b3eaa4d5260d	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:ru:1.18:5b8b5fe11403	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	5b8b5fe11403	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:ru:2.24:f790ceebb02e	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	f790ceebb02e	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:ru:2.35:1a0f122dc81b	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	1a0f122dc81b	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:ru:3.13:ba10d8a25eb1	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	ba10d8a25eb1	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:ru:4.6:3aacb2f85be2	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	3aacb2f85be2	e3b0c44298fc	9d164cf5a86d
+chg:tr:1:ru:6.13:8d86817bebf9	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	8d86817bebf9	e3b0c44298fc	9d164cf5a86d
+chg:tr:2:en:7.10:dc8ad2bf8e89	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	dc8ad2bf8e89	e3b0c44298fc	9d164cf5a86d
+chg:tr:2:en:7.11:f31a3dc7fb6d	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	f31a3dc7fb6d	e3b0c44298fc	9d164cf5a86d
+chg:tr:2:ka:1.30:2577809aa27d	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	2577809aa27d	e3b0c44298fc	9d164cf5a86d
+chg:tr:2:ka:2.8:4b178506195a	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	4b178506195a	e3b0c44298fc	9d164cf5a86d
+chg:tr:2:ru:1.20:bf50d72cbf90	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	bf50d72cbf90	e3b0c44298fc	9d164cf5a86d
+chg:tr:2:ru:1.30:63f137edd1f9	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	63f137edd1f9	e3b0c44298fc	9d164cf5a86d
+chg:tr:2:ru:2.8:325a81391513	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	325a81391513	e3b0c44298fc	9d164cf5a86d
+chg:tr:3:en:5.24:960f518ee582	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	960f518ee582	e3b0c44298fc	9d164cf5a86d
+chg:tr:3:en:5.25:04f05b72271c	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	04f05b72271c	e3b0c44298fc	9d164cf5a86d
+chg:tr:3:en:6.2:b818d69ef567	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	b818d69ef567	e3b0c44298fc	9d164cf5a86d
+chg:tr:3:en:6.3:fc0ea59b5f8f	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	fc0ea59b5f8f	e3b0c44298fc	9d164cf5a86d
+chg:tr:3:ka:13.6:2c361144ded1	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	2c361144ded1	e3b0c44298fc	9d164cf5a86d
+chg:tr:3:ka:5.4:45595d0ce018	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	45595d0ce018	e3b0c44298fc	9d164cf5a86d
+chg:tr:3:ka:9.5:c703333dd595	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	c703333dd595	e3b0c44298fc	9d164cf5a86d
+chg:tr:3:ru:5.4:45e0c6f2ee6e	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	45e0c6f2ee6e	e3b0c44298fc	9d164cf5a86d
+chg:tr:3:ru:9.5:71057f0d5dee	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	71057f0d5dee	e3b0c44298fc	9d164cf5a86d
+chg:tr:4:en:3.17:0be57c4165f1	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	0be57c4165f1	e3b0c44298fc	9d164cf5a86d
+chg:tr:4:en:6.14:8c4499bd52a5	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	8c4499bd52a5	e3b0c44298fc	9d164cf5a86d
+chg:tr:4:ka:3.10:705fcd102324	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	705fcd102324	e3b0c44298fc	9d164cf5a86d
+chg:tr:4:ka:4.5:bc69bb284cf1	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	bc69bb284cf1	e3b0c44298fc	9d164cf5a86d
+chg:tr:4:ka:6.5:6294928f5ff7	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	6294928f5ff7	e3b0c44298fc	9d164cf5a86d
+chg:tr:4:ka:7.9:357647ff2eb0	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	357647ff2eb0	e3b0c44298fc	9d164cf5a86d
+chg:tr:4:ru:1.1:f72f66266b5b	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	f72f66266b5b	e3b0c44298fc	9d164cf5a86d
+chg:tr:4:ru:4.5:a578047495c4	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	a578047495c4	e3b0c44298fc	9d164cf5a86d
+chg:tr:4:ru:6.5:3e9d35e7f405	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	3e9d35e7f405	e3b0c44298fc	9d164cf5a86d
+chg:tr:4:ru:7.9:bff9daaa61e2	accepted		the section read beside the Greek in its present state (A05.read.tsv, scope sense)	bff9daaa61e2	e3b0c44298fc	9d164cf5a86d
+chg:greek:1:1.18:b8ec14413921	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n23, n24; evidence/pages_2026-12-23): the site has what the print has	a8c36cbe2770	e3b0c44298fc	9d164cf5a86d
+chg:greek:1:2.24:741c6493b6ef	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n28, n29; evidence/pages_2026-12-23): the site has what the print has	923ba70d7976	e3b0c44298fc	9d164cf5a86d
+chg:greek:1:2.34:c18b346c1117	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n30, n31; evidence/pages_2026-12-23): the site has what the print has	0d355376aba0	e3b0c44298fc	9d164cf5a86d
+chg:greek:1:2.35:504ca30cb284	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n31; evidence/pages_2026-12-23): the site has what the print has	b37aec7e9ba1	e3b0c44298fc	9d164cf5a86d
+chg:greek:1:2.53:5b08b5bb6789	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n34; evidence/pages_2026-12-23): the site has what the print has	de4dc0946621	e3b0c44298fc	9d164cf5a86d
+chg:greek:1:2.6:ee2df2f5a5cb	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n25; evidence/pages_2026-12-23): the site has what the print has	61877d81bb5f	e3b0c44298fc	9d164cf5a86d
+chg:greek:1:3.13:5cbdb993384b	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n40; evidence/pages_2026-12-23): one difference, corrected or judged: site «ὁρᾷς·» print «ὁρᾷς;»	2e61f841e21c	e3b0c44298fc	9d164cf5a86d
+chg:greek:1:4.10:c32f4444d22c	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n43; evidence/pages_2026-12-23): the site has what the print has	f9778ef16f1d	e3b0c44298fc	9d164cf5a86d
+chg:greek:1:4.17:485fadda437a	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n44; evidence/pages_2026-12-23): the site has what the print has	a15740e4b7bf	e3b0c44298fc	9d164cf5a86d
+chg:greek:1:4.18:a370e1c25b72	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n44, n45; evidence/pages_2026-12-23): the site has what the print has	06a41b9a2857	e3b0c44298fc	9d164cf5a86d
+chg:greek:1:4.6:57cbc67532b6	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n41, n42; evidence/pages_2026-12-23): the site has what the print has	0d0c16d5a4ce	e3b0c44298fc	9d164cf5a86d
+chg:greek:1:5.1:7be205b4be2d	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n45; evidence/pages_2026-12-23): the site has what the print has	a406699dfaf0	e3b0c44298fc	9d164cf5a86d
+chg:greek:1:6.13:3f1c8150ac9e	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n48, n49; evidence/pages_2026-12-23): the site has what the print has	c69ecd43e5d4	e3b0c44298fc	9d164cf5a86d
+chg:greek:1:7.1:3d20f7fedbc6	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n49; evidence/pages_2026-12-23): the site has what the print has	f8b0a0dad292	e3b0c44298fc	9d164cf5a86d
+chg:greek:2:1.20:5f048fe9e8e0	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n57; evidence/pages_2026-12-23): the site has what the print has	838badca7cb8	e3b0c44298fc	9d164cf5a86d
+chg:greek:2:1.23:4a80c923df99	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n58; evidence/pages_2026-12-23): the site has what the print has	cd52bd821593	e3b0c44298fc	9d164cf5a86d
+chg:greek:2:1.30:1094a0e6b2db	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n60; evidence/pages_2026-12-23): the site has what the print has	87a07b6e108c	e3b0c44298fc	9d164cf5a86d
+chg:greek:2:2.8:bf9f8c8fe895	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n63; evidence/pages_2026-12-23): the site has what the print has	21502c13b80b	e3b0c44298fc	9d164cf5a86d
+chg:greek:2:4.7:27e52b206c58	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n70; evidence/pages_2026-12-23): the site has what the print has	eae4927a94d4	e3b0c44298fc	9d164cf5a86d
+chg:greek:2:6.17:e26cbe179617	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n74; evidence/pages_2026-12-23): the site has what the print has	b6de8aacb50f	e3b0c44298fc	9d164cf5a86d
+chg:greek:2:6.9:e0ba8f8f0395	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n72, n73; evidence/pages_2026-12-23): the site has what the print has	3a0bf84dd8b6	e3b0c44298fc	9d164cf5a86d
+chg:greek:2:9.4:d6bf83f61328	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n84; evidence/pages_2026-12-23): the site has what the print has	b8a2cbb6e463	e3b0c44298fc	9d164cf5a86d
+chg:greek:3:11.14:b4772fd8e760	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n118; evidence/pages_2026-12-23): the site has what the print has	d0dfae1d60f2	e3b0c44298fc	9d164cf5a86d
+chg:greek:3:11.5:58334a0df9b1	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n116; evidence/pages_2026-12-23): the site has what the print has	4d2b75dbcc40	e3b0c44298fc	9d164cf5a86d
+chg:greek:3:12.7:d0ae6cc46538	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n120; evidence/pages_2026-12-23): the site has what the print has	c4c10144d668	e3b0c44298fc	9d164cf5a86d
+chg:greek:3:13.6:5934df21ee25	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n122; evidence/pages_2026-12-23): the site has what the print has	85206286f28a	e3b0c44298fc	9d164cf5a86d
+chg:greek:3:14.1:1e4c90c26b56	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n122; evidence/pages_2026-12-23): the site has what the print has	9560eff26e45	e3b0c44298fc	9d164cf5a86d
+chg:greek:3:3.12:c6abcde39b1e	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n93; evidence/pages_2026-12-23): the site has what the print has	f68dfa1c604f	e3b0c44298fc	9d164cf5a86d
+chg:greek:3:4.12:7e6c0a2841b9	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n96; evidence/pages_2026-12-23): the site has what the print has	cf09cf2accf8	e3b0c44298fc	9d164cf5a86d
+chg:greek:3:5.4:ef9c9acf9c4a	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n97; evidence/pages_2026-12-23): the site has what the print has	4fafa838befd	e3b0c44298fc	9d164cf5a86d
+chg:greek:3:9.5:1d3df7358c6e	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n109, n110; evidence/pages_2026-12-23): one difference, corrected or judged: site «τά τε γὰρ δίκαια» print «τά τε γάρ δίκαια»	1ac8a1545192	e3b0c44298fc	9d164cf5a86d
+chg:greek:4:1.1:519393942305	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n124; evidence/pages_2026-12-23): the site has what the print has	7a7a0c5bf5ba	e3b0c44298fc	9d164cf5a86d
+chg:greek:4:1.2:c31e0557a111	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n124; evidence/pages_2026-12-23): the site has what the print has	eea9e16ba5ad	e3b0c44298fc	9d164cf5a86d
+chg:greek:4:1.5:e410dce0d93b	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n125, n126; evidence/pages_2026-12-23): the site has what the print has	e000c9da5c2d	e3b0c44298fc	9d164cf5a86d
+chg:greek:4:2.38:f402db7f4f07	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n136; evidence/pages_2026-12-23): the site has what the print has	696d4cc119aa	e3b0c44298fc	9d164cf5a86d
+chg:greek:4:3.10:afe21f1bb14d	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n138, n139; evidence/pages_2026-12-23): the site has what the print has	6e5a95c82700	e3b0c44298fc	9d164cf5a86d
+chg:greek:4:3.8:505d0221beeb	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n138; evidence/pages_2026-12-23): the site has what the print has	d11cea359dc8	e3b0c44298fc	9d164cf5a86d
+chg:greek:4:4.5:8f3e18d0aa67	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n141, n142; evidence/pages_2026-12-23): the site has what the print has	262b1e67b0af	e3b0c44298fc	9d164cf5a86d
+chg:greek:4:6.5:182547ffea77	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n151; evidence/pages_2026-12-23): the site has what the print has	8d17ced36fd6	e3b0c44298fc	9d164cf5a86d
+chg:greek:4:7.9:1275a56c4f24	accepted		the whole section read on the page image by an AI agent on 2026-12-23 (n156; evidence/pages_2026-12-23): the site has what the print has	037598745445	e3b0c44298fc	9d164cf5a86d

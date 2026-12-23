@@ -1,10 +1,10 @@
 {
- "commit": "d961cd12",
+ "commit": "dbb602cc",
  "data": {
-  "sophist.json": "deced979672d"
+  "sophist.json": "5fd1134d6cb5"
  },
  "date": "2026-12-23",
- "items_sha": "6ada4284893d",
+ "items_sha": "7028fd4afc82",
  "mode": "delta",
  "producers": [
   {
@@ -15,7 +15,7 @@
    "error": "",
    "exit": 0,
    "expected": 262,
-   "found": 16,
+   "found": 12,
    "imports": {
     "tools/detect_grammar.py": "2bb98408d47a"
    },
@@ -28,7 +28,7 @@
      "exit": 0,
      "expected": 262,
      "key": null,
-     "log_sha": "174c53bee50b"
+     "log_sha": "7b807a987f22"
     }
    },
    "program": "tools/detect_grammar.py",
@@ -36,14 +36,14 @@
    "reports": {
     "sophist": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/sophist/A12/sophist/grammar.log",
-     "sha": "174c53bee50b"
+     "sha": "7b807a987f22"
     }
    },
-   "run_id": "a3804150486c",
+   "run_id": "aa8ce0303ad8",
    "sources": {}
   }
  ],
- "run_id": "a3804150486c",
+ "run_id": "aa8ce0303ad8",
  "snapshot": {
   "cards": {
    "216.1": "5bc74801ca6b",
@@ -372,7 +372,7 @@
    "228.2": "b886fae2c49c",
    "228.3": "da0b86e4007c",
    "228.4": "4058200d2433",
-   "228.5": "fe049eeb7408",
+   "228.5": "46768924ac08",
    "229.1": "dcb3bf76b706",
    "229.2": "4327f034d042",
    "229.3": "8d2906409e53",
@@ -471,7 +471,7 @@
    "248.1": "f96c8fd8b25f",
    "248.2": "e96ce53e9ecb",
    "248.3": "9d6852bcdfd8",
-   "248.4": "9568a9450029",
+   "248.4": "efff54d3fe75",
    "248.5": "0457df834fca",
    "249.1": "f46725baeb49",
    "249.2": "9add789657ad",
@@ -531,7 +531,7 @@
    "260.1": "71c55ce40134",
    "260.2": "615c41056b43",
    "260.3": "9fa97ac9ed1a",
-   "260.4": "6e673cbde702",
+   "260.4": "0fab3f2dd919",
    "260.5": "62c21b3b1e32",
    "261.1": "2ad23c7aca07",
    "261.2": "e0ecc955d066",

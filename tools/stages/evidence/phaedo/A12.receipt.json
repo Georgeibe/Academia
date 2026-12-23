@@ -1,10 +1,10 @@
 {
- "commit": "d961cd12",
+ "commit": "dbb602cc",
  "data": {
-  "phaedo.json": "f6bc1d5206af"
+  "phaedo.json": "3f49ab844e08"
  },
  "date": "2026-12-23",
- "items_sha": "34d2db3ef765",
+ "items_sha": "8f4c9641a2d6",
  "mode": "delta",
  "producers": [
   {
@@ -15,7 +15,7 @@
    "error": "",
    "exit": 0,
    "expected": 303,
-   "found": 23,
+   "found": 22,
    "imports": {
     "tools/detect_grammar.py": "2bb98408d47a"
    },
@@ -28,7 +28,7 @@
      "exit": 0,
      "expected": 303,
      "key": null,
-     "log_sha": "15ac1b8b1695"
+     "log_sha": "bd2a8c2d10f9"
     }
    },
    "program": "tools/detect_grammar.py",
@@ -36,14 +36,14 @@
    "reports": {
     "phaedo": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/phaedo/A12/phaedo/grammar.log",
-     "sha": "15ac1b8b1695"
+     "sha": "bd2a8c2d10f9"
     }
    },
-   "run_id": "f79c243d8a52",
+   "run_id": "1adf204049a4",
    "sources": {}
   }
  ],
- "run_id": "f79c243d8a52",
+ "run_id": "1adf204049a4",
  "snapshot": {
   "cards": {
    "100.1": "e9e9b3cfa19f",
@@ -282,7 +282,7 @@
    "86.1": "d89835e41282",
    "86.2": "0020bd042857",
    "86.3": "52a4964065ac",
-   "86.4": "d47997f88511",
+   "86.4": "4b9b46fffffe",
    "86.5": "89d286ede403",
    "87.1": "6161241f6f22",
    "87.2": "47b4ac96a580",
