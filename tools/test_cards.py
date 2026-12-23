@@ -4,6 +4,7 @@
   tools/stages/adverbial_neuters.tsv (read and kept: θεῖόν τι … ἐπὶ τὸ βέλτιον); --update adds nothing by itself, a new place is read first
 2 a form that stands in its own inflection table, but in another cell than the card says (table_check.py, kind CELL): Anabasis, 0 allowed but the listed ones
 3 hidden long vowels in the verb tables (verbs/long_vowels.py), 4 hand corrections of tables and marks applied (table_fix.py, mark_fixes.py)
+6 uninflected words that have one class on the site (tools/word_class.tsv) under another class: the planted errors a reading missed on December 23, 2026 (ὡς, μέντοι) were of this kind
 5 the reading tool itself (card_read.py): an answer without its END line, or with a planted error missed, is seen"""
 import glob, json, os, re, subprocess, sys, tempfile
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'tools'), os.path.join(R, 'tools', 'verbs')]
@@ -43,4 +44,21 @@ for g, a, b in (('ppa', '*κατακλίνων,*κατακλίνουσα,*κατ
     ok(f'long vowel {a} → {b}', V.cell(g, a) == b)
 for prog in ('verbs/long_vowels.py', 'table_fix.py', 'mark_fixes.py'):
     r = subprocess.run([sys.executable, os.path.join(R, 'tools', prog), '--check'], capture_output=True, text=True); ok(prog + ' --check: ' + r.stdout.strip()[-200:], r.returncode == 0)
+# 6
+from word_class import wrong
+wc = [(os.path.basename(f)[:-5], d['W'][i][0], i, d['P'][d['W'][i][2]][0], c) for f in sorted(glob.glob(os.path.join(R, 'data', '*.json'))) for d in [json.load(open(f, encoding='utf8'))] if isinstance(d, dict) and 'W' in d for i, c in wrong(d)]
+for x in wc[:20]: print('  word of another class (tools/word_class.tsv):', *x)
+ok('uninflected words have their class', not wc)
+fake = {'P': [['conjunction'], ['particle'], ['adverb']], 'W': [['μέντοι', 0, 0], ['τε', 0, 1], ['τὲ', 0, 2], ['ὡς', 0, 1], ['Γε,', 0, 2]]}
+ok('class detector: μέντοι, τέ, γε found; τε as a particle (οἷός τε) and ὡς left to the reader', [i for i, _ in wrong(fake)] == [0, 2, 4])
+def pl(d):   # πλήν is a preposition only with a genitive: before another case, a clause, an infinitive or a preposition it is a conjunction
+    for i, w in enumerate(d['W'][:-1]):
+        if w[0].lower() in ('πλὴν', 'πλήν') and w[2] is not None and d['P'][w[2]][0] == 'preposition':
+            q = next((d['P'][x[2]][0] for x in d['W'][i + 1:i + 5] if x[2] is not None and x[0].strip(',') not in ('γε', 'γ’', 'δὴ', 'ἴσως', 'ὦ', 'πάνυ')), '')
+            if 'genitive' not in q: yield i
+pp = [(os.path.basename(f)[:-5], i, ' '.join(x[0] for x in d['W'][i:i + 5])) for f in sorted(glob.glob(os.path.join(R, 'data', '*.json'))) for d in [json.load(open(f, encoding='utf8'))] if isinstance(d, dict) and 'W' in d for i in pl(d)]
+for x in pp[:20]: print('  πλήν without a genitive carded as a preposition:', *x)
+ok('πλήν', not pp)
+# 5b: on a reading sheet a frequent word goes without its class only when the class is the usual one
+ok('sheet hides nothing: a wrong class of a frequent word is shown', C.show(('εἰ', 'εἰ', 'adverb', 'c', '')) != C.show(('εἰ', 'εἰ', 'conjunction', 'c', '')) and C.show(('εἰ', 'εἰ', 'conjunction', 'c', '')) == 'εἰ')
 print(f'cards: {n} cases, {len(seen)} neuters read and kept as adjectives; FAIL: {bad}'); sys.exit(1 if bad else 0)

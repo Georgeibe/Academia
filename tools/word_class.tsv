@@ -1,0 +1,13 @@
+# Uninflected words that have ONE class on this site, whatever the treebank of a text calls them (apply_glosses.py, before token_fixes.tsv; test_cards.py class 6).
+# word (all accents and elisions)|class|classes that are replaced|why
+# Not here, because the sentence decides: ὡς, ὅπως, ἵνα, πρίν, πλήν, πρός, σύν, μέχρι, ἅμα, ἦ, ἤ, καί, δέ, ἄν, οἷον, πότερον, ὅτι with a superlative, τε in οἷός τε (particle).
+γε γέ γ’|particle|adverb|Gorman's trees and AGDT call it an adverb, the other texts a particle; EDITORIAL: particle
+τε τέ τ’ θ’|conjunction|adverb|joins words or clauses; in οἷός τε it stays a particle
+μέντοι|particle|conjunction|never joins grammatically: it stands beside ἀλλά, καί, οὐ
+μήν δῆτα ἆρα ἆρ’ τοίνυν ἤτοι μέν|particle|adverb|the same words are particles in all other places
+οὐ οὐκ οὐχ οὔ|adverb|particle|the negation is an adverb on the site (3,800 places)
+ὥστε ὥστ’ ὥσθ’|conjunction|particle adverb|also at the beginning of a sentence ("and so")
+ὥσπερ|conjunction|particle adverb|also with a participle or a noun alone
+ναί|interjection|particle adverb|
+που πού πω πως πάνυ ἴσως ποτέ ποτ’ ποτε ἅτε|adverb|particle|
+ἀλλά ἀλλ’|conjunction|adverb|

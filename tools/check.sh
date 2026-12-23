@@ -26,6 +26,7 @@ t "ledger of checks" 8                  python3 tools/checks.py --check
 t "text base, other texts" 6            python3 tools/test_integrity.py
 t "register of printed pages" 6         python3 tools/print_register.py --check
 t "cards: classes of the full reading" 0 python3 tools/test_cards.py
+t "answers of agents: form and completeness" 0 python3 tools/test_packets.py
 t "decisions" 8                         python3 tools/test_decisions.py
 t "verb tables: generator" 1            python3 tools/verbs/test_gen.py
 t "verb tables: hand corrections" 0     python3 tools/verbs/apply_hand.py --check

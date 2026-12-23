@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import stages as
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); HEAD = '#file\tsection\twords\tcorrections\tread by\tdate\thash of the cards\n'; READERS = ('main-ai', 'agent')
 nfc = lambda x: unicodedata.normalize('NFC', x); family = lambda t: re.sub(r'-\d+$', '', t); ledger = lambda t: s.evp(family(t), 'cards', 'read')
 load = lambda t: json.load(open(os.path.join(R, 'data', t + '.json'), encoding='utf8'))
-BARE = {'καὶ', 'καί', 'δὲ', 'δ’', 'δέ', 'μὲν', 'μέν', 'γὰρ', 'γάρ', 'τε', 'τ’', 'οὖν', 'ἀλλὰ', 'ἀλλ’', 'δὴ', 'δή', 'οὐ', 'οὐκ', 'οὐχ', 'μὴ', 'οὔτε', 'μήτε', 'οὐδὲ', 'οὐδ’', 'γε', 'ἐν', 'εἰς', 'ἐκ', 'ἐξ', 'σὺν', 'ἀπὸ', 'ὅτι', 'εἰ', 'ἂν', 'ἄν', 'ἐπεὶ', 'οὕτως', 'ἐνταῦθα'}
+BARE = {'μὴ': 'adverb', 'οὐ': 'adverb', 'οὐδὲ': 'adverb', 'οὐδ’': 'adverb', 'οὐκ': 'adverb', 'οὐχ': 'adverb', 'οὕτως': 'adverb', 'ἐνταῦθα': 'adverb', 'δέ': 'conjunction', 'δὲ': 'conjunction', 'δ’': 'conjunction', 'εἰ': 'conjunction', 'καί': 'conjunction', 'καὶ': 'conjunction', 'μήτε': 'conjunction', 'οὔτε': 'conjunction', 'τε': 'conjunction', 'τ’': 'conjunction', 'ἀλλὰ': 'conjunction', 'ἀλλ’': 'conjunction', 'ἐπεὶ': 'conjunction', 'ὅτι': 'conjunction', 'γάρ': 'particle', 'γε': 'particle', 'γὰρ': 'particle', 'δή': 'particle', 'δὴ': 'particle', 'μέν': 'particle', 'μὲν': 'particle', 'οὖν': 'particle', 'ἂν': 'particle', 'ἄν': 'particle', 'εἰς': 'preposition', 'σὺν': 'preposition', 'ἀπὸ': 'preposition', 'ἐκ': 'preposition', 'ἐν': 'preposition', 'ἐξ': 'preposition'}   # shown without a class only when the class is this one: before December 23, 2026 the sheet showed them bare always, and no reader could see a wrong one
 SHORT = [(' pronoun: ', '.pron '), ('nominative', 'nom'), ('genitive', 'gen'), ('dative', 'dat'), ('accusative', 'acc'), ('vocative', 'voc'), ('singular', 'sg'), ('plural', 'pl'), ('dual (dualis)', 'du'), ('masculine', 'm'), ('feminine', 'f'), ('neuter', 'n'), ('present', 'pres'), ('imperfect', 'impf'), ('aorist', 'aor'), ('pluperfect', 'plpf'), ('perfect', 'pf'), ('future', 'fut'),
          ('active', 'act'), ('middle/passive', 'm/p'), ('middle', 'mid'), ('passive', 'pass'), ('indicative', 'ind'), ('subjunctive', 'subj'), ('optative', 'opt'), ('imperative', 'imp'), ('infinitive', 'inf'), ('participle', 'ptc'), (' person', ''), ('3rd ', '3'), ('2nd ', '2'), ('1st ', '1'), ('verb: ', 'V '), ('noun: ', 'N '), ('adjective: ', 'A '), ('definite article: ', ''), ('comparative', 'comp'), ('superlative', 'sup'), ('conjunction', 'conj'), ('particle', 'part'), ('preposition', 'prep'), ('adverb', 'adv')]
 def short(p):
@@ -31,7 +31,7 @@ def valid(t): H = hashed(load(t)); return {r[1] for r in s.rows(ledger(t), '\t')
 def nth(C, i): return f'{C[i][0]}#{sum(c[0] == C[i][0] for c in C[:i + 1])}' if sum(c[0] == C[i][0] for c in C) > 1 else C[i][0]
 def show(c):
     f, l, p, r, pc = c; art = p.startswith('definite article'); q = short(p); m = f'/{r}' if r not in '-ct' else ''
-    if f in BARE and not re.search('noun|verb:|adj|pron', p): return f + (f'‹+{pc}›' if pc else '')
+    if BARE.get(f) == p: return f + (f'‹+{pc}›' if pc else '')
     if art: return f'{f}‹{q}›'
     return f'{f}‹{"" if nfc(l) == nfc(f) else l + " "}{q}{m}{" +" + pc if pc else ""}›'
 def alternatives(d):

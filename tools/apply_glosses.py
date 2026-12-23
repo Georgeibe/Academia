@@ -555,6 +555,15 @@ def _apply_token_fixes(final=False):
       json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
       print(t, 'token fixes' + (' restored (final pass)' if final else ''), n)
 
+# ---------- uninflected words with one class on the site (tools/word_class.tsv) ----------
+from word_class import RULES as _WC, wrong as _wc_wrong
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if not isinstance(d, dict) or 'W' not in d: continue
+    hits = list(_wc_wrong(d))
+    for i, cls in hits: d['W'][i][2] = _pidx(d, cls)
+    if hits: json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print(os.path.basename(f), 'word classes', len(hits))
+
 _apply_token_fixes()
 
 # ---------- οὔτε / μήτε / οὐδέ / μηδέ split into two tokens by the tagger ----------
