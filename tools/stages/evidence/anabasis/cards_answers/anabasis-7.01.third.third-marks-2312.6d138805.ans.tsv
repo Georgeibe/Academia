@@ -1,0 +1,33 @@
+F1	OK	= ὁπόταν γένωνται in his intention, after εἱστήκει; one occasion
+F2	OK	τῶν στρατιωτῶν belongs to πολλοί
+F3	OK	indirect question after ἐπήρετο
+F4	OK	condition inside the purpose clause: εἴ τι δυναίμην κακὸν ποιοίην
+F5	OK	the second ὑμᾶς is the subject of ἐξαπατήσεσθαι
+F6	OK	ἐτύγχανεν … καθήμενος; ὡς τιμώμενος is circumstantial
+F7	OK	παρασκευάσασθαι ὥστε ἀμύνασθαι
+F8	OK	indirect question after σκοπῶν
+F9	OK	indirect question after ἐπήρετο
+F10	OK	οὐδὲν ἂν ἧττον ἀγάγοιεν: potential
+F11	OK	πρὶν ὁρίσασθαι limits ἀποθνῄσκειν
+F12	OK	condition of the promise in ὑπισχνουμένου
+F13	OK	ἀκούοντες + genitive + participle
+F14	OK	καιρός goes with εἶναι; ὑμεῖς has no part in it
+F15	FIX	a condition with εἰ, not a temporal or relative clause: ei_opt covers repeated action too
+F16	FIX	ἄν belongs to πεῖσαι, not to οἴεσθαι: he thought they would persuade
+F17	OK	πάρειμι … ἀλλὰ διδάξων: purpose
+F18	OK	apodosis is ἐπιχειροῖεν ἄν
+F19	OK	ἢ εἰ, second alternative to εἰ ὁρῷεν, under οἴει ἂν φοβεῖσθαι
+F20	OK	ποτέρως ἂν ἀναλωθείη … ἢ εἰ
+F21	OK	coordinated with ὀφείλοιντο under the same εἰ
+F22	OK	αὐτούς is the subject; τὰ δῶρα is the object of ἔχειν
+F23	OK	πρὶν μὲν ὑπηρετῆσαι … ἐδέξω
+F24	OK	οἴχοιτο … οἰκήσων: purpose
+F25	OK	indirect question after ἐπήρετο
+F26	OK	αὐτόν (Xenophon) is the subject, τοῦτον the object
+F27	OK	purpose of taking the captains along; γεγενημένους does not govern it
+6.14	mark+ perc: Σεύθου ἀκούοντες#2 πείθοντος	FIX				ἀκούοντες Σεύθου πείθοντος, as Ἀριστάρχου ἐπιτάττοντος
+7.6	mark iter_opt: εἴ ← ηὐλίζεσθε @ ἔλθοιτε	FIX				εἴ ποτε ἔλθοιτε is a condition (repeated); iter_opt is for temporal and relative clauses
+7.6	mark+ ei_opt: εἴ ηὐλίζεσθε ἔλθοιτε	FIX				εἴ ποτε ἔλθοιτε … ηὐλίζεσθε: repeated condition in the past
+7.19	mark an_inf: ἂν ← οἴεσθαι	FIX				the marked word must be πεῖσαι: ἄν goes with it
+7.19	mark+ an_inf: ἂν οἴεσθαι πεῖσαι	FIX				οἴεσθαι ἂν Σεύθην πεῖσαι = πείσειαν ἄν
+END	26	ccd56c

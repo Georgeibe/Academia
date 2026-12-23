@@ -28,7 +28,7 @@ No source, no program, no report = BLOCKED. Zero differences count only after a 
   stages.py state                         the state of all files (git tree) check.sh and the gate compare
 Reports of the programs stay outside the repository ($ANAGNOSIS_OUT, default /tmp/anagnosis_stages): they may quote
 sources that must not be published; the repository keeps ids, our own readings and hashes."""
-import argparse, ast, datetime, fnmatch, glob, hashlib, inspect, json, os, re, subprocess, sys, tempfile, unicodedata
+import argparse, ast, datetime, fnmatch, functools, glob, hashlib, inspect, json, os, re, subprocess, sys, tempfile, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import safe_store as store
 
 ROOT = os.environ.get('ANAGNOSIS_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -515,6 +515,10 @@ def reports_state(work, sid, rc):
             if not os.path.exists(r['path']): return f'missing: report of {p["name"]} ({name})'
             if fsha(r['path']) != r['sha']: return f'changed: report of {p["name"]} ({name}) is not the one the run wrote'
     return 'ok'
+@functools.lru_cache(None)
+def fixed_before():
+    """decisions "fixed" from before December 23, 2026 on items still reported: WORK|STAGE|item|state of the passage. No line is ever added"""
+    p = os.path.join(SD, 'fixed_before_2026-12-23.tsv'); return {l.rstrip('\n') for l in open(p, encoding='utf8') if l[0] != '#'} if os.path.exists(p) else set()
 def evaluate(work, sid, st, fp=None, legacy=False, strict=False):
     rp = evp(work, sid, 'receipt.json')
     if not os.path.exists(rp): return {'status': 'BLOCKED', 'why': f'no receipt: run "stages.py exec {work} {sid}" (its programs must run; a hand-made list does not count)'}
@@ -543,8 +547,8 @@ def evaluate(work, sid, st, fp=None, legacy=False, strict=False):
         if r[1] not in ('fixed', 'accepted', 'unresolved'): bad.append(f'{r[0]}: verdict {r[1]!r}'); continue
         if r[1] == 'fixed' and (x := ref_bad(r[2], work, i)): bad.append(f'{r[0]}: "fixed" needs FILE:KEY naming the line that corrected this item, got {r[2]!r}: {x}')
         if r[1] == 'fixed' and i['source'] not in ('change', 'fixed earlier', *LISTS):          # reported now, with the passage as it was when it was decided
-            if len(r) < 7: still.append(r[0])          # decided before December 23, 2026: only said
-            elif r[6] != rc['run_id']: bad.append(f'{r[0]}: decided "fixed" after an earlier run, and the program still reports it, the passage unchanged: correct it, or decide "accepted" with the reason (--replace)')
+            if len(r) < 7 and '|'.join((work, sid, r[0], r[4])) in fixed_before(): still.append(r[0])          # decided before December 23, 2026 (closed list): only said
+            else: bad.append(f'{r[0]}: decided "fixed", and the program still reports it, the passage unchanged: correct it and run exec again, or decide "accepted" with the reason (--replace)')
         if r[1] == 'accepted' and not r[3].strip(): bad.append(f'{r[0]}: accepted without a reason')
         dec[r[0]] = r[1]
     c = {'found': len(items), 'fixed': 0, 'accepted': 0, 'unresolved': 0}
@@ -595,7 +599,7 @@ def verify(work, sid, reg, j, fp=None, legacy=False):
     else:
         if e.get('status') != 'PASS': return 'FAIL', e.get('why', 'check failed')
         if e.get('log_sha') != fsha(os.path.join(SD, 'evidence', work, sid + '.log')): return 'STALE', 'the log of the automatic check is missing or changed: run it again'
-        if any(x != 0 for x in e.get('exits', {}).values()) or not e.get('checked'): return 'FAIL', 'the recorded run did not succeed or checked nothing'
+        if any(x != 0 for x in e.get('exits', {}).values()) or not e.get('exits') or not e.get('checked'): return 'FAIL', 'the recorded run did not succeed or checked nothing'
     ch = changed(e.get('snapshot', {}), fp)
     if any(ch.values()) or set(e.get('snapshot', {})) != set(st['depends']): return 'STALE', 'data changed after the check: ' + ', '.join(f'{c} ×{len(v)}' for c, v in ch.items() if v)
     s = stale_tools(e, st, work)            # also for a changed legacy text: its review was made with these programs and rules
@@ -895,7 +899,8 @@ def required_tests(reg):
     """the list of the registry and every test file that exists: a new test is demanded without being entered anywhere"""
     L = list(reg.get('required_checks', [])); have = {c.split()[0] for c in L}
     return L + [f for f in (os.path.relpath(p, ROOT) for p in sorted(glob.glob(os.path.join(ROOT, 'tools', '**', 'test_*.py'), recursive=True))) if f not in have and '__pycache__' not in f]
-def runs(cmd, c): return re.search(r'(^|[\s;&|])python3 ' + re.escape(c) + r'(?![\w./-])', cmd)
+def runs(cmd, c): return re.search(r'(^|[\s;&|])python3 ' + re.escape(c) + r'(?![\w./-])', cmd)          # a line of check.sh
+def ran(cmd, c): return re.match(r'(env( -u \w+| \w+=\S*)* )?python3 ' + re.escape(c) + r'(?![\w./-])', cmd.strip())          # the command of a report: this program itself, not "true python3 …"
 def check_proof(reg, path, commit=None, allow=False):
     """(what blocks, what is not proved) from the report of tools/check.sh: did every required test run and pass, on this state of the files?"""
     if not path: return [], ['no report of tools/check.sh was given']
@@ -907,7 +912,7 @@ def check_proof(reg, path, commit=None, allow=False):
         if not a or a != b: bad.append('tests: files changed while the checks ran, or their state is not known')
         elif not want or not a == want == now: bad.append(f'tests: they ran on another state of the files ({a[:10]}) than the one to be published ({(want or "?")[:10]}, files now {(now or "?")[:10]})')
     for c in required_tests(reg):
-        r = [x for x in R if x[0][0] != '#' and runs(x[3], c)]
+        r = [x for x in R if x[0][0] != '#' and ran(x[3], c)]
         if not r: bad.append(f'tests: {c} was not run')
         for x in r:
             if x[1] == 'FAILED' or x[1] == 'passed' and x[4] != '0' or x[1] not in ('passed', 'not run', 'partly run'): bad.append(f'tests: {c}: {x[1]} (exit code {x[4]})')

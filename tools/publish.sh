@@ -8,7 +8,7 @@
 cd "$(dirname "$0")/.." || exit 1
 new_files=(); others=(); all=
 while [ "$1" = --with ] || [ "$1" = --all ]; do
-  if [ "$1" = --all ]; then all=1; shift; else new_files+=("$2"); others+=(":(exclude,literal)$2"); shift 2 || exit 1; fi
+  if [ "$1" = --all ]; then all=1; shift; else [ -n "$2" ] && [ ! -d "$2" ] || { echo "Not published: --with needs the name of one file, not ${2:-nothing}"; exit 1; }; new_files+=("$2"); others+=(":(exclude,literal)$2"); shift 2 || exit 1; fi
 done
 [ -n "$1" ] && [ $# = 1 ] || { echo 'usage: tools/publish.sh [--all] [--with FILE]… "message"'; exit 1; }
 stop() { echo "Not published: $1"; exit 1; }

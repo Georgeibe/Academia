@@ -26,7 +26,7 @@ Record: tools/stages/evidence/WORK/cards.read.tsv, one line per section, role an
 are kept in tools/stages/evidence/WORK/cards_answers/. Lines of 7 columns are older: a hash of the cards only, no answer: shown apart as "old proof" and never counted as read.
 States: open = without a third reader's decision: an ASK, a proposal on which two readers differ, a card or mark changed since otherwise than any reader proposed, or a new item of a program · read = answer taken, proposals not yet entered in the data · corrected = every
 proposal is entered or decided (or there was none) · confirmed = the same, and two independent readers (or the third where they differ) hold the cards as they are now. No one types a state."""
-import collections, datetime, functools, glob, gzip, hashlib, json, lzma, os, re, sys, unicodedata
+import collections, datetime, functools, glob, gzip, hashlib, json, lzma, os, re, secrets, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import stages as s, safe_store as store
 R = s.ROOT; READERS = ('main-ai', 'agent'); ROLES = ('first', 'second', 'third'); STATES = ('confirmed', 'corrected', 'read', 'open', 'old proof', 'changed since', 'not read')
 HEAD = '#file\tsection\twords\tcorrections\tread by\tdate\thash of the cards\trole\treader\thash of all shown (Greek, cards, marks, context; w: = words without punctuation)\thash of the open items shown\tanswer (cards_answers/)\thash of the answer\n'
@@ -117,6 +117,7 @@ def pack(d_, t, size, key=None, role='first', trial=False, old=False, pending=Fa
             for r in F[k]:
                 nf += 1; m['flags'][f'F{nf}'] = [k, *r]; out.append(f'  F{nf} {word(x, r[1] - x["start"])}: {r[2]}')
             m['sections'][k] = {'cards': s.h(json.dumps(x['cards'], ensure_ascii=False)), 'state': shash(x), 'items': s.h(json.dumps(F[k], ensure_ascii=False))}
+        m['code'] = secrets.token_hex(3); out.append(f'\nCODE of this sheet: {m["code"]}')
         open(f + '.txt', 'w', encoding='utf8').write('\n'.join(out) + '\n'); m['sheet'] = sha(f + '.txt'); m['seal'] = seal(m); json.dump(m, open(f + '.meta.json', 'w', encoding='utf8'), ensure_ascii=False)
         print(f'{f}.txt: {len(part)} sections, {sum(x[3] - x[2] for x in part)} words, {nf} open items; {m["kind"]}' + (f', {len(pl)} planted' if pl else ''))
 CONV = set('οὔτε μήτε οὐδέ μηδέ ὅστις ὅσπερ ὅσοσπερ λέγω ὁράω καθοράω συνοράω προοράω περιοράω ἐφοράω ἐνοράω ἐπειδή μάλα πολύς καταλείπω ἀπολείπω κρατύς ἀγαθός ἐλαχύς αὐτός συλλέγω ἐκπίπτω ἐμπίπτω συμπίπτω προσπίπτω '
@@ -169,7 +170,9 @@ def split_parse(p): return [w for w in re.split(r'[\s,:;()+·]+', nfc(p)) if w]
 def value(c, lem, par, mem):
     """the card as the reader wants it: empty = as it is. Two spellings of the same thing are one (article: = definite article:, medio-passive, dual; the member by its name)"""
     new = [nfc(x) for x in c]; par = re.sub(r'^article:', 'definite article:', re.sub(r'\s+', ' ', nfc(par.strip()))); par = re.sub(r'\bdual\b(?! \(dualis\))', 'dual (dualis)', re.sub('medio-passive|middle-passive', 'middle/passive', par)); mem = mem.strip()
-    if lem.strip(): new[1] = nfc(lem.strip())
+    if lem.strip():
+        if not re.fullmatch(r"[Ͱ-Ͽἀ-῿̀-ͯ’'ʼ\-]+[²³]?(?: [Ͱ-Ͽἀ-῿̀-ͯ’'ʼ\-]+[²³]?)*(?: \([^()]+\))?", nfc(lem.strip())): raise ValueError(f'lemma not understood: {lem!r}')
+        new[1] = nfc(lem.strip())
     if par:
         no = [w for w in split_parse(par) if w not in parse_words() and not ('crasis' in par and re.match('[Ͱ-Ͽἀ-῿]', w))]      # a crasis names its Greek words
         if no or not split_parse(par): raise ValueError(f'parse not understood: {par!r}: no parse of the site has {", ".join(map(repr, no))}')
@@ -233,7 +236,8 @@ def judge(m, planted, text):
     elif ends[0] != len(L) - 1: E.append((L[ends[0]][0], None, 'END', 'lines after END'))
     for n in ends:
         i, r = L[n]
-        if len(r) != 2 or r[1].strip() != str(len(S)): E.append((i, None, '\t'.join(r), f'END must have the number of sections, {len(S)}'))
+        if len(r) != 2 + ('code' in m) or r[1].strip() != str(len(S)): E.append((i, None, '\t'.join(r), f'END must have the number of sections, {len(S)}' + ', and the code of the sheet' * ('code' in m)))
+        elif 'code' in m and r[2].strip() != m['code']: E.append((i, None, '\t'.join(r), 'END has the code of another sheet: this is not an answer to this one'))
     for n, (i, r) in enumerate(L):
         if n in ends: continue
         k, line = r[0].strip(), '\t'.join(r)
@@ -343,10 +347,10 @@ def explains(t, c, x):
     """does the entered proposal t account for the change c"""
     if t == c: return True
     if t[0] == 'r': return any(explains(('m', json.dumps(y)), c, x) for y in json.loads(t[1]))
-    if c[0] != '+' or t[0] not in 'mpq': return False
+    if c[0] != '+' or t[0] not in 'pq': return False                   # a mark taken away explains no new mark: that one nobody has read
     y, o = json.loads(c[1]), json.loads(t[1]); T = {y[0], *y[2], *y[3]}
     if t[0] == 'q': return y[1] == o[0] and set(o[1]) <= forms(x, y)
-    return y[1] == o[0] and set(o[1]) <= T if t[0] == 'p' else y[0] == o[0] or y[1] == o[1] and bool(T & {o[0], *o[2], *o[3]})
+    return y[1] == o[0] and set(o[1]) <= T
 def settle(now, rd, new=()):
     """the state of one section. rd: [{role, id, sha, form, x (the section as shown), props, asked: {target: [values]}}], new: open items of the programs that no reader was given"""
     same = lambda r: ([c[0] for c in r['x']['cards']] == [c[0] for c in now['cards']]) and (r['form'] != 2 or all(r['x'][y] == now[y] for y in ('greek', 'before', 'after'))); ex = lambda t, c: explains(t, c, now)
@@ -418,6 +422,7 @@ def record(m, planted, j, ans, role, by, rid, name, note=''):
 def record_locked(m, planted, j, ans, role, by, rid, name, note):
     t = m['text']; p = ledger(t); H = sha(ans)[:12]; good = list(m['S']) if m.get('lenient') and j['whole'] else j['good']; old = [r for r in s.rows(p, '\t')]; mine = [r for r in old if len(r) == 13 and r[0] == t and r[1] in good]
     if any(r[12] == H for r in mine): sys.exit('this very answer is in the ledger already')
+    if 'code' in m and any(json.loads(gzip.open(g, 'rb').read()).get('code') == m['code'] for r in {x[11] for x in mine} for g in [os.path.join(folder(t), r + '.sheet.json.gz')] if os.path.exists(g)): sys.exit('this sheet has been answered already: another reader needs a sheet of his own (pack --role second); a copy is no second reading')
     if any(r[8].casefold() == rid.casefold() and r[7] != role for r in mine): sys.exit(f'{rid} has read these sections in another role: not an independent reading')
     no = [k for k in good if role != 'first' and not any(r[1] == k and r[7] == 'first' for r in mine)]; good = [k for k in good if k not in no]
     if no: print(f'  {len(no)} sections have no first reading: a {role} one is not recorded for them')
@@ -440,9 +445,12 @@ def take(d_, sheet, ans, by, role, rid, key=None):
     if m.get('form') != 2: sys.exit('a sheet of the older form: card_read.py replay')
     if sha(f + '.txt') != m['sheet'] or any(shash(m['S'][k]) != h['state'] for k, h in m['sections'].items()): sys.exit('the sheet or its .meta.json was changed after it was made')
     if flaw(m, role): sys.exit(flaw(m, role))
+    if not m.get('seal') or not m.get('code'): sys.exit('a sheet without seal or code (made before the review of December 23, 2026, or changed): pack it again')
     t = m['text']; trial = m['kind'] == 'trial'; X = {} if trial else state(load(t)); bad = [] if trial else [k for k, h in m['sections'].items() if k not in X or shash(X[k]) != h['state']]
     if bad: sys.exit(f'text, cards or marks changed since the sheet was made: {bad[:5]}')
-    P = key_of(m, d_, key); j = judge(m, P, open(ans, encoding='utf8').read()); report(sheet, j)
+    try: text = open(ans, encoding='utf8').read()
+    except UnicodeDecodeError: sys.exit('refused: the answer is not UTF-8')
+    P = key_of(m, d_, key); j = judge(m, P, text); report(sheet, j)
     if len(P) != m['planted']: sys.exit('the key does not have the planted errors of the sheet')
     print(f'{sheet} ({m["kind"]}): {len(m["S"])} sections; planted {j["planted"]}, found {j["planted"] - len(j["missed"])}; findings {dict(collections.Counter(p["verdict"] for p in j["props"]))}; open items {len(j["flags"])} of {len(m["flags"])}; lines refused {len(j["problems"])}')
     if trial: print('trial: nothing recorded'); sys.exit(1 if j['problems'] else 0)

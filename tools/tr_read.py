@@ -22,7 +22,7 @@ usage: tr_read.py coverage [WORK]                    all works: cuts and section
                                                       LINES: section<TAB>ok|translator|error<TAB>note. READER = main-ai, agent, human:NAME
        tr_read.py pack DIR TEXT LANG [TEXT LANG …] [--size 80] [--only changed]     changed: only what stops a publication, not the rest of an unread translation
                                                       sheets for agents (skill anagnosis-translation-review): only sections without valid proof, Greek and translation, neighbours as context
-       tr_read.py take SHEET ANSWER.tsv --by READER   the agent's answer to a sheet: text|language|section, verdict, small words, finding. Taken only whole and only if the text is still the sheet's
+       tr_read.py take SHEET ANSWER.tsv --by READER   the agent's answer to a sheet: text|language|section, verdict, small words, finding; and one line CODE, the code of the sheet. Taken only whole and only if the text is still the sheet's
        tr_read.py import LINES.tsv --by READER --date DATE --evidence FILE --at COMMIT
                                                       earlier proof kept in another journal. LINES: file<TAB>language<TAB>section<TAB>cut|sense. A line is taken
                                                       over only if the text read (the state of COMMIT) is the text of now, and only if FILE says of this very section that it was read and right: in a line text,
@@ -35,7 +35,7 @@ names the Greek words and its kind, "kind: omission" (words left out), "kind: ad
 A line is written for each section named, never for "all". "error" and "translator" need a note; "error" keeps the stage open until the section is corrected and
 read again. A "human" line counts only with that person's own line in tools/stages/human_signoff.tsv: TEXT|A05.read|NAME|DATE|LANG SCOPE|CODES, one code for each
 section (text, verdict, note, name and what was read). Neither Claude nor a program writes that line."""
-import collections, datetime, difflib, functools, json, os, re, subprocess, sys
+import collections, datetime, difflib, functools, json, os, re, secrets, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import stages as s
 READERS = ('main-ai', 'agent'); HUMAN = r'human:[^|\t]*[^|\t\s]'; SCOPES = ('sense', 'cut'); HISTORICAL = collections.defaultdict(lambda: ('en', 'ru'), apology=('en', 'ru', 'ka'), anabasis=('en',), memorabilia=('en',), xapology=('en',), symposium=('en',), oeconomicus=('en',)); EDGE = 15; HEAD = '#file\tlanguage\tsection\tscope\tverdict\tread by\tdate\tnote\thash of what was read\n'
 def path(work): return s.evp(work, 'A05', 'read')
@@ -296,11 +296,15 @@ def pack(out, pairs, size=80, changed=False):
                 if i - 1 not in part and (r := S[i - 1] if i else nb(-1)): L.append(ctx(r))
                 L.append(item(text, lang, *S[i]))
                 if i + 1 not in part and (r := S[i + 1] if i + 1 < len(S) else nb(1)): L.append(ctx(r))
-            f = os.path.join(out, f'{text}.{lang}.{a // size + 1:02d}.txt'); open(f, 'w', encoding='utf8').write('\n'.join(L)); n += 1; print(f'{f}: {len(part)} sections, {S[part[0]][0]}-{S[part[-1]][0]}')
+            f = os.path.join(out, f'{text}.{lang}.{a // size + 1:02d}.txt'); open(f, 'w', encoding='utf8').write('\n'.join(L) + f'\nCODE of this sheet: {secrets.token_hex(3)}\n'); n += 1; print(f'{f}: {len(part)} sections, {S[part[0]][0]}-{S[part[-1]][0]}')
     print(f'{n} sheets')
 def take(sheet, answer, by):
     """an answer counts for what the sheet showed: the hash of each section is made from the sheet, neighbours included, and must be the hash of now"""
     body = open(sheet, encoding='utf8').read(); got = [l.rstrip('\n').split('\t') for l in open(answer, encoding='utf8') if l.strip()]
+    c = re.findall(r'^CODE of this sheet: (\w+)$', body, re.M); own_code = [r for r in got if r[0] == 'CODE']; got = [r for r in got if r[0] != 'CODE']
+    if len(c) != 1: sys.exit('refused: the sheet has no code (made before December 23, 2026): pack it again')
+    if [r[1:] for r in own_code] != [c]: sys.exit('refused, nothing written: the answer needs one line CODE<TAB>code of the sheet, and this very code: it is not proved to be the answer to this sheet')
+    if long := [r[0] for r in got if len(r) > 4 and any(x.strip() for x in r[4:]) and r[1:2] != ['error']]: sys.exit(f'refused, nothing written: more than 4 fields (old and new words belong to an error only): {", ".join(long[:6])}')
     E = [m.groups() for m in re.finditer(r'^(###|CONTEXT) (\S+)(?: \(not judged\))?\nGREEK: (.*)\nTRANSLATION: (.*)$', body, re.M)]; want = {}
     for i, (mark, name, g, x) in enumerate(E):
         side = lambda j: (E[j][1].split('|')[-1] if E[j][0] == '###' else E[j][1], *E[j][2:]) if 0 <= j < len(E) else None
@@ -314,6 +318,7 @@ def take(sheet, answer, by):
     if err or not want: sys.exit(f'refused, nothing written: {len(err)}: {"; ".join(err[:6]) or "no sections in the sheet"}')
     new = [(q, checked(*q, [[k[2], r[1], r[3] if len(r) > 3 else ''] for k, r in zip(keys, got) if k[:2] == q], by)) for q in pairs]
     for q, L in new: keep(*q, by, 'sense', L)
+    if noted := [r for r in got if r[1] == 'ok' and len(r) > 3 and r[3].strip()]: print(f'{len(noted)} ok with a note: look at them, a finding is no ok:'); print('\n'.join(f'  {r[0]}: {r[3][:200]}' for r in noted))
 def take_over(file, by, date, evidence, at):
     if by not in READERS + ('ai',): sys.exit('refused: earlier proof is by main-ai, agent or ai; a person signs for himself')
     if not re.fullmatch(r'\d{4}-\d\d-\d\d', date) or not os.path.exists(os.path.join(s.ROOT, evidence)): sys.exit('refused: --date YYYY-MM-DD and --evidence FILE of the repository')

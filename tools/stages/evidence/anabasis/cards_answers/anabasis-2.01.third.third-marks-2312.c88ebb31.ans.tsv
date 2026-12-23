@@ -1,0 +1,16 @@
+F1	OK	πρόσθεν ἂν ἀποθάνοιεν: ἄν makes it potential, not an oblique optative
+F2	OK	ἄμεινον ἂν πολεμεῖν = ἂν πολεμοῖμεν, after οἰόμεθα
+F3	FIX	a condition with εἰ, not a temporal or relative clause: ei_opt covers repeated action too
+F4	OK	με is the subject of ἐρέσθαι, ὑμᾶς its object
+F5	OK	purpose after ηὕρισκεν
+F6	OK	purpose after ηὕρισκεν, coordinated with λάβοι
+F7	OK	indirect question: σκοπῶν εἰ
+F8	OK	ὥστε … δόξαι … καὶ τὸν Πέρσην ἐκπεπλῆχθαι
+F9	OK	ἐλπίδας ἔχω σὲ βουλήσεσθαι
+F10	OK	πρὸς τὸ ὑμῖν πολεμεῖν; μηδένα goes with ἔχοντες
+F11	OK	the same τό governs γενέσθαι καὶ … ἐμὲ καταβῆναι
+F12	OK	τὸ ἁπλοῦν καὶ ἀληθές is the subject, τὸ αὐτό the predicate
+1.20	mark+ an_inf: ἂν#1 οἰόμεθα εἶναι#2	FIX				πλείονος ἂν ἄξιοι εἶναι = ἂν εἶμεν, as ἂν πολεμεῖν beside it
+3.11	mark iter_opt: εἴ ← ἔπαισεν @ δοκοίη	FIX				εἴ τις δοκοίη is a condition (repeated); iter_opt is for temporal and relative clauses
+3.11	mark+ ei_opt: εἴ ἔπαισεν δοκοίη	FIX				εἴ τις δοκοίη … ἔπαισεν ἄν: repeated condition in the past, as 4.5.13, 6.3.19
+END	11	ebced2

@@ -37,8 +37,10 @@ def sheet(*opt, key=None):
     global num; num += 1; d = os.path.join(T, f'd{num}'); os.makedirs(d, exist_ok=True); o = list(opt)
     if key is not None: p = os.path.join(d, 'KEY.json'); json.dump({'demo|' + q: v for q, v in key.items()}, open(p, 'w', encoding='utf8'), ensure_ascii=False); o += ['--key', p]
     r = run('pack', d, 'demo', *o); return d, r
+def code_of(d, n='demo.01'): p = os.path.join(d, n + '.meta.json'); return json.load(open(p, encoding='utf8')).get('code') if os.path.exists(p) else None
+def coded(d, text): c = code_of(d); return re.sub(r'(?m)^(END\t\w+)$', r'\1\t' + c, text) if c else text          # an honest reader copies the code of his sheet
 def take(d, text, rid='r1', role='first', *opt):
-    a = os.path.join(d, rid + '.ans.tsv'); open(a, 'w', encoding='utf8').write(text); return run('take', d, 'demo.01', a, '--by', 'agent', '--id', rid, '--role', role, *opt)
+    a = os.path.join(d, rid + '.ans.tsv'); open(a, 'w', encoding='utf8').write(coded(d, text)); return run('take', d, 'demo.01', a, '--by', 'agent', '--id', rid, '--role', role, *opt)
 def states():
     r = run('coverage', 'demo', '--list'); m = {l.split('\t')[1]: l.split('\t')[2] for l in r.stdout.split('\n') if l.startswith('demo\t')}; return [m.get(f'1.{i}', 'confirmed') for i in (1, 2, 3)]
 def L(*x): return '\t'.join(x)
@@ -73,25 +75,39 @@ for name, text, say in (
 a = os.path.join(d, 'x.ans.tsv'); open(a, 'w', encoding='utf8').write(GOOD); r = run('take', d, 'demo.01', a, '--by', 'agent'); ok('without the reader\'s name: refused', r.returncode and not get(LEDGER))
 r = take(d, GOOD.replace(END, L('1.2', 'mark+ aci: πλοῖα ← ἔχοιεν', 'FIX', '', '', '', 'x') + '\n' + L('1.2', 'mark pot_opt: ἂν', 'FIX', '', '', '', 'x') + '\n' + L('1.1', 'ὁ #2', 'ALT', '', 'demonstrative pronoun: nominative singular masculine', '', 'x') + '\n' + END), 'r0')
 ok('a good answer with every kind of line is taken: ' + r.out[:200], r.returncode == 0 and len(get(LEDGER).splitlines()) == 4)
-one = [l.split('\t') for l in get(LEDGER).splitlines()[1:]]; ok('its lines name role, reader, hashes and the kept answer', all(len(x) == 13 and x[7:9] == ['first', 'r0'] for x in one) and get(f'tools/stages/evidence/demo/cards_answers/{one[0][11]}.ans.tsv').endswith(END))
-refused('the same answer again', open(os.path.join(d, 'r0.ans.tsv'), encoding='utf8').read(), 'already', rid='r0')
+one = [l.split('\t') for l in get(LEDGER).splitlines()[1:]]; ok('its lines name role, reader, hashes and the kept answer', all(len(x) == 13 and x[7:9] == ['first', 'r0'] for x in one) and get(f'tools/stages/evidence/demo/cards_answers/{one[0][11]}.ans.tsv').endswith(coded(d, END)))
+refused('the same answer again', GOOD, 'already', rid='r0')
 fresh(); d, _ = sheet(); r = take(d, FIX.replace('noun: accusative plural neuter', '') + '\n' + NONE); ok('F OK beside a correction of the member only: the parse that was asked stays: ' + r.out[-200:], r.returncode == 0)
 fresh(); d, _ = sheet(); r = take(d, L('1.1', 'παῖς', 'FIX', '', 'crasis of ὁ + παῖς · noun: nominative singular masculine', '', 'x') + '\n' + GOOD); ok('a crasis of words no text has yet: taken', r.returncode == 0)
 fresh(); put('tools/stages/evidence/demo/A12.items.tsv', FLAG.split('\n')[0] + '\ngram:case_role:demo:1.2:12:πλοῖα\tsec:1.2\tx\tgrammar\tcase_role: πλοῖα: sentence member = subject\n'); put('tools/stages/evidence/demo/A06.items.tsv', ''); d, _ = sheet(); M1 = FIX.replace('noun: accusative plural neuter', '') + '\n'
 refused('an item about the member: OK, and a FIX of the member', M1 + NONE, 'OK, but', d=d); r = take(d, M1 + F1 + '\n' + END); ok('… FIX with it: taken: ' + r.out[-200:], r.returncode == 0)
 
 # ---------- the sheet as it was made, and its neighbours
-fresh(); d, _ = sheet('--words', '5'); X12 = lambda **g: data([(k, g.get('s' + k, t), C) for k, t, C in TEXT]); a = os.path.join(d, 'n.ans.tsv'); open(a, 'w', encoding='utf8').write(L('F1', 'OK', 'x') + '\nEND\t1\n'); n2 = lambda: run('take', d, 'demo.02', a, '--by', 'agent', '--id', 'n')
+fresh(); d, _ = sheet('--words', '5'); X12 = lambda **g: data([(k, g.get('s' + k, t), C) for k, t, C in TEXT]); a = os.path.join(d, 'n.ans.tsv'); open(a, 'w', encoding='utf8').write(L('F1', 'OK', 'x') + f'\nEND\t1\t{code_of(d, "demo.02")}\n'); n2 = lambda: run('take', d, 'demo.02', a, '--by', 'agent', '--id', 'n')
 for name, x in (('before', X12(s1='ὁ παῖς ὁρᾷ τὸν ἵππον, καὶ ὁ ἵππος τρέχει;')), ('after', X12(s3='ταῦτα, εἶπον.'))): put('data/demo.json', x); r = n2(); ok(f'only the section {name} it changed: refused: {r.out[-150:]}', r.returncode and 'changed since the sheet was made' in r.out and not get(LEDGER))
 put('data/demo.json', data()); ok('… and as it was: taken', n2().returncode == 0 and len(get(LEDGER).splitlines()) == 2)
 def edit(d, **v): p = os.path.join(d, 'demo.01.meta.json'); m = json.load(open(p, encoding='utf8')); m.update(v); [m.pop(k) for k in v if v[k] is None]; json.dump(m, open(p, 'w', encoding='utf8'), ensure_ascii=False)
 fresh(); d, _ = sheet('--trial'); edit(d, kind='plain'); refused('a trial edited to a plain sheet', GOOD, 'changed after it was made', d=d); os.rename(os.path.join(d, 'r1.ans.tsv'), os.path.join(d, 'demo.01.ans.tsv')); r = run('replay', d, '--record', 'first'); ok('… nor through replay', 'changed after it was made' in r.out and not get(LEDGER))
 for v in ({'role': 'second'}, {'planted': 1}, {'commit': 'x'}, {'flags': {}}): fresh(); d, _ = sheet(); edit(d, **v); refused(f'.meta.json with another {list(v)[0]}', GOOD, 'changed after it was made', d=d, role=v.get('role', 'first'))
-fresh(); d, _ = sheet(); edit(d, seal=None, role=None); ok('a sheet from before the seal is taken as until now', take(d, GOOD).returncode == 0)
+fresh(); d, _ = sheet(); edit(d, seal=None, role=None); refused('a sheet whose seal was taken away', GOOD, 'without seal', d=d)
+
+# ---------- an answer belongs to one sheet and one reader (review of December 23, 2026)
+fresh(); d, _ = sheet(); d2, _ = sheet(); raw_ = lambda d, t, rid, role='first': (open(os.path.join(d, 'raw.tsv'), 'w', encoding='utf8', newline='').write(t), run('take', d, 'demo.01', os.path.join(d, 'raw.tsv'), '--by', 'agent', '--id', rid, '--role', role))[1]
+r = raw_(d2, coded(d, GOOD), 'r1'); ok('the answer to another sheet of the same sections: refused', r.returncode and 'another sheet' in r.out and not get(LEDGER)); r = raw_(d2, GOOD, 'r1'); ok('an answer without the code: refused', r.returncode and 'the code of the sheet' in r.out and not get(LEDGER))
+r = raw_(d, coded(d, GOOD), 'r1'); was = get(LEDGER); ok('the answer with the code of its sheet: taken', r.returncode == 0 and was)
+for nm, t in (('with a blank line', '\n' + coded(d, GOOD)), ('with other line ends', coded(d, GOOD).replace('\n', '\r\n'))): r = raw_(d, t, 'r2'); ok(f'a copy {nm} under another name: refused: {r.out[-120:]}', r.returncode and 'answered already' in r.out and get(LEDGER) == was)
+e, _ = sheet('--role', 'second'); r = raw_(e, coded(d, GOOD), 'r2', 'second'); ok('… nor as the answer to the sheet of the second reader', r.returncode and get(LEDGER) == was); r = raw_(e, coded(e, GOOD), 'r2', 'second'); ok('two readers with the same findings, each with his own sheet: both count', r.returncode == 0 and len(get(LEDGER).splitlines()) == 7)
+a = os.path.join(d, 'u16.tsv'); open(a, 'w', encoding='utf16').write(GOOD); r = run('take', d, 'demo.01', a, '--by', 'agent', '--id', 'u'); ok('an answer that is not UTF-8: refused without a traceback', r.returncode and 'Traceback' not in r.out and 'UTF-8' in r.out)
+fresh(); d, _ = sheet(); refused('a lemma that is none', L('1.1', 'παῖς', 'FIX', 'blah 123', '', '', 'x') + '\n' + GOOD, 'lemma not understood', d=d)
+# a kept sheet changed by hand proves nothing
+fresh(); d, _ = sheet(); take(d, GOOD); import gzip, glob as G_; g_ = G_.glob(os.path.join(ROOT, 'tools/stages/evidence/demo/cards_answers/*.sheet.json.gz'))[0]; m_ = json.loads(gzip.open(g_).read()); m_['commit'] = 'x'; open(g_, 'wb').write(gzip.compress(json.dumps(m_, ensure_ascii=False).encode())); ok('a kept sheet changed by hand: its reading no longer counts', states() == ['changed since'] * 3)
+# a mark nobody proposed is not explained by a mark taken away
+fresh(); d, _ = sheet(); NOPOT = GOOD.replace(END, L('1.2', 'mark pot_opt: ἂν', 'FIX', '', '', '', 'x') + '\n' + END); take(d, NOPOT); e, _ = sheet('--role', 'second'); take(e, NOPOT.replace('object of', 'the object of'), 'r2', 'second')
+put('data/demo.json', data(change('2', 2, parse='noun: accusative plural neuter', member='o'), marks=((10, 'ei_opt', [9], [13]),))); s1 = states(); put('data/demo.json', data(change('2', 2, parse='noun: accusative plural neuter', member='o'), marks=((10, 'ei_opt', [9], [13]), (13, 'aci', [12], [])))); ok(f'the mark is taken away as both ask: {s1}; another one is put there that nobody read: open: {states()}', s1[1] == 'confirmed' and states()[1] == 'open')
 
 # ---------- several at once
-fresh(); d, _ = sheet(); P_ = []
-for i in range(8): a = os.path.join(d, f'c{i}.ans.tsv'); open(a, 'w', encoding='utf8').write(GOOD.replace('object of', f'{min(i, 6)}: object of')); P_.append(['take', d, 'demo.01', a, '--by', 'agent', '--id', f'c{i}'])
+fresh(); P_ = []; D_ = [sheet()[0] for i in range(7)]
+for i in range(8): d = D_[min(i, 6)]; a = os.path.join(d, f'c{i}.ans.tsv'); open(a, 'w', encoding='utf8').write(coded(d, GOOD.replace('object of', f'{min(i, 6)}: object of'))); P_.append(['take', d, 'demo.01', a, '--by', 'agent', '--id', f'c{i}'])
 P_ = [subprocess.Popen([sys.executable, os.path.join(ROOT, 'tools', 'card_read.py'), *a], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=dict(os.environ, ANAGNOSIS_ROOT=ROOT, ANAGNOSIS_OUT=os.path.join(T, 'out'))) for a in P_]; o = [p.communicate()[0] for p in P_]
 x = [l.split('\t') for l in get(LEDGER).splitlines()[1:]]; ok(f'eight takes at once, two of them the same answer: seven recorded, no line lost ({len(x)} of 21)', len(x) == 21 and len({r[12] for r in x}) == 7 and sum(p.returncode == 0 for p in P_) == 7 and sum('in the ledger already' in y for y in o) == 1)
 

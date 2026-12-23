@@ -4,7 +4,7 @@ Groups: B basic scenarios of the first specification · R1–R8 the defects of t
 (each reproduced on the first version by tools/stages/repro_fbbd1b6.py) · H the audit of Dec 23, 2026: whole content of large
 sources, what a decision was made about, imported modules, two writers, proof that the tests ran; R12 publish.sh; I5, I7, M3 the independent
 review of the same day: who checked, what "fixed" proves, which changed files are committed."""
-import datetime, json, os, shutil, subprocess, sys, tempfile
+import datetime, json, os, re, shutil, subprocess, sys, tempfile
 here = os.path.dirname(os.path.abspath(__file__)); fails = []; N = [0]; T = tempfile.mkdtemp(prefix='stages_'); V = '-v' in sys.argv
 ENV = dict(os.environ, ANAGNOSIS_ROOT=T, ANAGNOSIS_OUT=os.path.join(T, '_out'), GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t')
 def w(rel, s, root=None):
@@ -61,8 +61,8 @@ def setup(state='managed'):
     w('tools/stages/sources.json', json.dumps({'print': {'path': os.path.join(T, 'src/print.txt')}})); w('tools/stages/works.tsv', f'demo|plato|{state}|\n'); w('tools/stages/human_signoff.tsv', '')
     data(); source(); REG(git('rev-parse', 'HEAD') if state == 'legacy' else None)
 FIX = ['--verdict', 'fixed', '--ref', 'tools/text_corrections.tsv:demo|17.1|ἐστιν']; ACC = ['--verdict', 'accepted', '--note', 'the print has the neuter here; our reading is the manuscript reading (p. 18)']
-def a02(one=FIX): return [run('exec', 'demo', 'A02'), run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *one), run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC), run('record', 'demo', 'A02')]
-def all_pass(state='managed', one=FIX):          # one=ACC where the programs run again: a difference that is still reported was not fixed
+def a02(one=ACC): return [run('exec', 'demo', 'A02'), run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *one), run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC), run('record', 'demo', 'A02')]
+def all_pass(state="managed", one=ACC):          # one=ACC where the programs run again: a difference that is still reported was not fixed
     setup(state); r = a02(one); r += [run('run', 'demo', 'A04'), run('exec', 'demo', 'A05'), run('record', 'demo', 'A05'), run('run', 'demo', 'A07'), run('exec', 'demo', 'A08'),
         run('decide', 'demo', 'A08', '--match', 'lemma:*', '--verdict', 'accepted', '--note', 'headword and meanings read against LSJ'), run('record', 'demo', 'A08'), run('run', 'demo', 'A09'), run('run', 'demo', 'A10'), run('run', 'demo', 'A11')]; return r
 def J(): return json.load(open(os.path.join(T, 'tools/stages/journal/demo.json')))
@@ -115,9 +115,10 @@ try:
     ok('I7 … a letter, a bracket, another section, another text, a word that is not there → refused', all(x is False for x in r_.values()), r_)
     r_ = [refd('A08', 'lemma:' + a_, b_) for a_, b_ in (('καλός', 'tools/lemma_merge.json:"καλός"'), ('τίς', 'tools/word_class.tsv:τίς'), ('νόμος', "tools/verbs/hand.py:'νόμος'"), ('καλός', 'tools/lemma_merge.json:"λύω"'), ('καλός', 'tools/word_class.tsv:τίς'), ('καλός', TC_ + 'other|18.1|καλός'), ('καλός', TC_ + 'demo|18.1|'))]; ok('I7 a lemma: its line in the table of its class; no line of another lemma or text', r_ == [True] * 3 + [False] * 4, r_)
     w('list.tsv', f'diff:demo:18.1\tfixed\t{TC_}demo|17.1|\tn\n'); r1 = run('decide', 'demo', 'A02', '--file', os.path.join(T, 'list.tsv'), '--replace'); ok('I7 … the same rule for a list', r1[0] != 0 and 'refused' in r1[1], r1[1]); [rm(x) for x in ('list.tsv', 'data/other-1.json', 'tools/lemma_merge.json', 'tools/word_class.tsv', 'tools/verbs/hand.py')]
-    setup(); a02(); edit_ = open(dp, encoding='utf8').read(); w('tools/stages/evidence/demo/A02.decisions.tsv', edit_.replace('demo|17.1|ἐστιν', 'other')); r1 = run('record', 'demo', 'A02'); ok('I7 … and a decision that stands there already is judged by it', r1[0] == 1 and 'FAIL' in r1[1] and 'names neither' in r1[1], r1[1])
+    setup(); a02(FIX); edit_ = open(dp, encoding='utf8').read(); w('tools/stages/evidence/demo/A02.decisions.tsv', edit_.replace('demo|17.1|ἐστιν', 'other')); r1 = run('record', 'demo', 'A02'); ok('I7 … and a decision that stands there already is judged by it', r1[0] == 1 and 'FAIL' in r1[1] and 'names neither' in r1[1], r1[1])
     setup(); ex(); run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *FIX, '--note', 'x'); run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC); r1 = ex(); r2 = run('record', 'demo', 'A02'); ok('I7 decided "fixed", the next run reports it still, the passage is unchanged → FAIL', r1[0] == r2[0] == 1 and all('diff:demo:17.1' in x[1] and 'still reports' in x[1] for x in (r1, r2)), r1[1] + r2[1])
-    five(); r1 = ex(); r2 = run('record', 'demo', 'A02'); ok('I7 … a decision made before this rule: said, not refused', r2[0] == 0 and all('still reported' in x and 'diff:demo:17.1' in x for x in (r1[1], run('status', 'demo')[1])), r1[1] + r2[1])
+    setup(); a02(FIX); r2 = run('record', 'demo', 'A02'); ok('I7 decided "fixed" in the very run that reports it, nothing corrected → FAIL', r2[0] == 1 and 'still reports' in r2[1], r2[1])
+    five(); r1 = ex(); r2 = run('record', 'demo', 'A02'); ok('I7 … without a run and not in the closed list of older decisions → FAIL', r2[0] == 1 and 'still reports' in r2[1], r2[1]); fp_ = next(l.split('\t')[4] for l in open(dp, encoding='utf8') if l.startswith('diff:demo:17.1')); w('tools/stages/fixed_before_2026-12-23.tsv', f'demo|A02|diff:demo:17.1|{fp_}\n'); r1 = ex(); r2 = run('record', 'demo', 'A02'); ok('I7 … a decision made before this rule: said, not refused', r2[0] == 0 and all('still reported' in x and 'diff:demo:17.1' in x for x in (r1[1], run('status', 'demo')[1])), r1[1] + r2[1]); rm('tools/stages/fixed_before_2026-12-23.tsv')
     setup(); ex(); run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *FIX); run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC); data(g1='τί ἐστιν νόμος;'); r1 = ex(); r2 = run('record', 'demo', 'A02'); ok('I7 … corrected indeed: it stays on record as fixed', r2[0] == 0 and '"fixed": 1' in r2[1] and 'fixed earlier' in str(items()), r1[1] + r2[1])
     data(); r1 = ex(); r2 = run('record', 'demo', 'A02'); ok('I7 … and the error come back is reported again', r2[0] == 1 and 'diff:demo:17.1' in r2[1] and 'still reports' in r2[1], r1[1] + r2[1])
     # two writers
@@ -138,6 +139,7 @@ try:
     GOOD_ = ('data', 'passed', '', 'python3 tools/test_data.py', '0', 'now', '1'); NOTRUN = ('data', 'not run', 'no source', 'python3 tools/test_data.py', '2', 'now', '1'); r1 = run('state'); rc, out = run('gate')
     ok('H12 the state is the tree of the commit; the gate alone says that the tests are not proved', r1[1].strip() == HEADT and rc == 0 and 'NOT PROVED' in out, r1[1] + out); rc, out = proof(GOOD_); ok('H12 every required test ran on this state → ok', rc == 0 and 'all 1 required checks ran and passed' in out, out)
     ok('H12 a test missing in the report, failed, not run, an unfinished report, no report → blocked', all(x[0] == 1 and 'tests:' in x[1] for x in (proof(), proof(GOOD_[:1] + ('FAILED', '', GOOD_[3], '1')), proof(NOTRUN), proof(GOOD_, end=False), run('gate', '--checks', rep + 'x'))))
+    ok('H12 a command that only names the test (true python3 …, echo …) → not run', all('was not run' in proof((*GOOD_[:3], p_ + GOOD_[3], *GOOD_[4:]))[1] for p_ in ('true ', 'echo ', ': ; ')))
     rc, out = proof(NOTRUN, extra=['--allow-not-run']); ok('H12 GitHub: not run for want of a source is named, not blocked; a failure still is', rc == 0 and 'NOT PROVED' in out and 'no source' in out and proof(GOOD_[:1] + ('FAILED', '', GOOD_[3], '1'), extra=['--allow-not-run'])[0] == 1, out)
     ok('H13 run on another state, or files changed meanwhile → blocked', 'another state' in proof(GOOD_, state=('a' * 40, 'a' * 40))[1] and 'files changed' in proof(GOOD_, state=(HEADT, 'a' * 40))[1]); w('css/x.css', 'x'); r1 = proof(GOOD_); rm('css/x.css'); ok('H13 a file added since → blocked', r1[0] == 1 and 'another state' in r1[1], r1[1])
     w('js/app.js', open(os.path.join(T, 'js/app.js')).read() + '// x\n'); git('update-index', '--assume-unchanged', 'js/app.js'); r1 = proof(GOOD_); git('update-index', '--no-assume-unchanged', 'js/app.js'); git('checkout', 'js/app.js'); ok('H13 a changed file hidden from git status → blocked', r1[0] == 1 and 'another state' in r1[1], r1[1])
@@ -154,7 +156,7 @@ try:
         # ---------- B: basic scenarios ----------
         rc, out = run('gate'); ok('B1 nothing done → blocked (A02 pending)', rc == 1 and 'demo A02' in out and 'PENDING' in out, out)
         res = all_pass(); ok('B0 a fully checked text passes every stage', all(r[0] == 0 for r in res), res); rc, out = run('gate'); ok('B0 gate passes', rc == 0, out)
-        c = J()['stages']['A02']['counts']; ok('B0 found = fixed + accepted + unresolved', c == {'found': 2, 'fixed': 1, 'accepted': 1, 'unresolved': 0}, c)
+        c = J()['stages']['A02']['counts']; ok('B0 found = fixed + accepted + unresolved', c == {'found': 2, 'fixed': 0, 'accepted': 2, 'unresolved': 0}, c)
         run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', '--verdict', 'unresolved', '--note', 'scan unreadable', '--replace'); rc, out = run('record', 'demo', 'A02')
         ok('B2 unresolved difference → FAIL, gate blocked', rc == 1 and 'FAIL' in out and run('gate')[0] == 1, out)
         all_pass(); d = json.load(open(os.path.join(T, 'data/demo.json'))); d['L'][2][0] = 'νομός'; data(L=d['L']); rc, out = run('gate')
@@ -178,7 +180,7 @@ try:
         rc, out = run('record', 'demo', 'A07'); ok('B10 automatic stage cannot be recorded by hand', rc != 0 and 'automatic' in out, out)
         edit_journal(lambda j: j['stages']['A07'].update(status='PASS')); rc, out = run('gate'); ok('B10 PASS typed into the journal → blocked', rc == 1 and 'A07' in out, out)
         all_pass(); w('tools/check.sh', '# tests removed\n'); rc, out = run('gate'); ok('B10 a test removed from check.sh → blocked', rc == 1 and 'no longer runs' in out, out)
-        setup(); run('exec', 'demo', 'A02'); run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *FIX); rc, out = run('record', 'demo', 'A02'); rc2, out2 = run('status', 'demo')
+        setup(); run('exec', 'demo', 'A02'); run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *ACC); rc, out = run('record', 'demo', 'A02'); rc2, out2 = run('status', 'demo')
         ok('B11 interrupted: IN_PROGRESS, status names the next item', 'IN_PROGRESS' in out and 'diff:demo:18.1' in out2 and '→ next: A02' in out2, out + out2)
         run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC); rc, out = run('record', 'demo', 'A02'); ok('B11 resumed → PASS', rc == 0, out)
         rc, out = run('na', 'demo', 'A02', '--reason', 'x'); ok('B12 "not applicable" refused where the profile does not allow it', rc != 0 and 'refused' in out, out)
@@ -201,7 +203,7 @@ try:
         all_pass(); w('tools/stages/evidence/demo/A02.items.tsv', '#id\n'); rc, out = run('record', 'demo', 'A02'); ok('R1 item list emptied after the run → FAIL', rc == 1 and 'not the one the programs wrote' in out, out)
         # ---------- R1b (review 2): the report of the run must be on disk, unchanged, and written by that run ----------
         OUTD = os.path.join(T, '_out'); repf = lambda: J_rc()['producers'][0]['reports']['demo']['path']; J_rc = lambda: json.load(open(os.path.join(T, 'tools/stages/evidence/demo/A02.receipt.json')))
-        setup(); run('exec', 'demo', 'A02'); run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *FIX); run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC); old_report = open(repf()).read()
+        setup(); run('exec', 'demo', 'A02'); run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *ACC); run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC); old_report = open(repf()).read()
         open(repf(), 'w').write('CHECKED\t2\n'); rc, out = run('record', 'demo', 'A02'); ok('R1b report altered after the run → FAIL', rc == 1 and 'not the one the run wrote' in out, out)
         open(repf(), 'w').write(old_report); ok('R1b … and with the untouched report → PASS', run('record', 'demo', 'A02')[0] == 0)
         os.remove(repf()); rc, out = run('record', 'demo', 'A02'); ok('R1b report missing when the result is confirmed → BLOCKED', rc == 1 and 'BLOCKED' in out and 'missing' in out, out)
@@ -218,7 +220,7 @@ try:
         fp = [l.split('\t')[2] for l in open(os.path.join(T, 'tools/stages/evidence/demo/A02.items.tsv')) if l.startswith('diff:demo:18.1')][0]
         open(os.path.join(T, 'tools/stages/evidence/demo/A02.decisions.tsv'), 'a').write(f'diff:demo:18.1\tfixed\ttools/nothing.tsv:x\t\t{fp}\n'); rc, out = run('record', 'demo', 'A02')
         ok('R2 hand-written second, contradicting decision → FAIL', rc == 1 and 'more than one decision' in out, out)
-        all_pass(); data(g1='τί ἐστιν νόμος;', W=[['τί', 0, 0], ['ἐστιν', 1, 1], ['νόμος', 2, 2], ['καλός', 3, 3]]); rc, out = run('exec', 'demo', 'A02'); rc2, out2 = run('record', 'demo', 'A02')
+        all_pass(one=FIX); data(g1='τί ἐστιν νόμος;', W=[['τί', 0, 0], ['ἐστιν', 1, 1], ['νόμος', 2, 2], ['καλός', 3, 3]]); rc, out = run('exec', 'demo', 'A02'); rc2, out2 = run('record', 'demo', 'A02')
         ok('R2 a corrected difference disappears from the report but stays counted as fixed', rc2 == 0 and J()['stages']['A02']['counts'] == {'found': 2, 'fixed': 1, 'accepted': 1, 'unresolved': 0} and 'found 1' in out, out + out2)
         rc, out = run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *ACC); ok('R2 deciding an item twice → refused without --replace', rc != 0 and 'already decided' in out, out)
         tsv = os.path.join(T, 'dec.tsv'); wt = lambda t: open(tsv, 'w', encoding='utf8').write(t)
@@ -309,7 +311,7 @@ try:
         # packages for agents: a sheet holds only what is not proved; an answer is taken only whole, and only for the text the sheet shows
         reading(); rd('17.1\tok\n'); sh = os.path.join(T, 'src/sheets'); r1 = tread('pack', sh, 'demo', 'en', '--size', '1'); F = sorted(os.listdir(sh)) if os.path.isdir(sh) else []; tx = open(os.path.join(sh, F[0]), encoding='utf8').read() if F else ''
         ok('T30 pack: only the section without proof, its neighbour as context', r1[0] == 0 and len(F) == 1 and tx.count('### ') == 1 and '### demo|en|18.1' in tx and 'CONTEXT 17.1' in tx, r1[1] + tx)
-        tk = lambda x: (w('src/a.tsv', x), tread('take', os.path.join(sh, F[0]) if F else sh, os.path.join(T, 'src/a.tsv'), '--by', 'agent'))[1]
+        tk = lambda x: (w('src/a.tsv', x + 'CODE\t' + re.search(r'^CODE of this sheet: (\w+)', open(os.path.join(sh, F[0]), encoding='utf8').read(), re.M)[1] + '\n' if F else x), tread('take', os.path.join(sh, F[0]) if F else sh, os.path.join(T, 'src/a.tsv'), '--by', 'agent'))[1]
         r1 = tk(''); r2 = tk('demo|en|17.1\tok\tnone\t\n'); r3 = tk('demo|en|18.1\tok\tnone\t\ndemo|en|18.1\tok\tnone\t\n'); r4 = tk('demo|en|18.1\tok\n'); ok('T31 an answer with a section missing, foreign, twice, or without the small words → refused, nothing written', r1[0] and r2[0] and r3[0] and r4[0] and '1 of 2 sections never read' in run('exec', 'demo', 'A05')[1], r1[1] + r2[1] + r3[1] + r4[1])
         data(tr={'en': {'17a': 'What is law?', '18a': 'Beautiful.'}}); r1 = tk('demo|en|18.1\tok\tnone\t\n'); ok('T32 the text changed after the sheet was written → refused', r1[0] != 0 and 'changed' in r1[1], r1[1])
         data(tr=TR); r1 = tk('demo|en|18.1\terror\tnone\tκαλόν: "fine" is too weak\n'); rc, out = run('exec', 'demo', 'A05'); ok('T33 a finding is taken as an open error', r1[0] == 0 and rc == 1 and 'error still open' in out, r1[1] + out); r1 = tk('demo|en|18.1\tok\tnone\t\n'); rc, out = run('exec', 'demo', 'A05'); ok('T33 … and read again as right → complete', r1[0] == 0 and rc == 0, r1[1] + out)
@@ -423,6 +425,8 @@ try:
     rc, out = pub(A); ok('R8 the remote moved while the checks ran → synchronised, checked again, then pushed', rc == 0 and 'checking again' in out and tip(rem) == 'my change' and 'pushed meanwhile' in git('log', '--format=%s', 'main', d=rem), out)
     # ---------- R12: the audit of Dec 23, 2026 ----------
     rem, A, B = repo(); w('someone_elses.txt', 'x', A); i0 = open(os.path.join(A, 'index.html')).read(); rc, out = pub(A, False); ok('R12 a new file nobody named → nothing committed, nothing changed, nothing pushed', rc == 1 and tip(rem) == 'init' == git('log', '-1', '--format=%s', d=A) and 'someone_elses.txt' in out and open(os.path.join(A, 'index.html')).read() == i0, out)
+    for x_ in ('.', '', 'js', './'):
+        rem, A, B = repo(); w('js/app.js', 'stranger', A); w('someone_elses.txt', 'x', A); rc, out = pub(A, ['--with', x_]); ok(f'M3 --with {x_!r} is no name of a file → stops, nothing committed', rc == 1 and tip(rem) == 'init' == git('log', '-1', '--format=%s', d=A) and 'needs the name of one file' in out, out)
     N_ = ['--with', 'note.txt']; rem, A, B = repo(); w('old.txt', 'x', A); git('add', 'old.txt', d=A); git('commit', '-qm', 'init', d=A); git('push', '-q', d=A); w('js/app.js', 'mine', A); w('data/ὅρος.txt', 'x', A); git('add', 'data', d=A); os.remove(os.path.join(A, 'old.txt')); i0 = open(os.path.join(A, 'index.html')).read(); rc, out = pub(A, N_)
     ok('M3 tracked files changed, one deleted, one added with git add, not named → each is named, nothing committed, nothing changed', rc == 1 and tip(rem) == 'init' == git('log', '-1', '--format=%s', d=A) and all(x in out for x in ('js/app.js', 'data/ὅρος.txt', 'old.txt')) and 'note.txt' not in out and open(os.path.join(A, 'index.html')).read() == i0, out)
     rc, out = pub(A, [*N_, '--with', 'js/app.js', '--with', 'old.txt']); ok('M3 … one of them left unnamed → still stops', rc == 1 and tip(rem) == 'init' and 'data/ὅρος.txt' in out and 'js/app.js' not in out, out); rc, out = pub(A, [*N_, '--with', 'js/app.js', '--with', 'old.txt', '--with', 'data/ὅρος.txt']); ok('M3 … all named → pushed', rc == 0 and tip(rem) == 'my change' and git('show', 'main:js/app.js', d=rem) == 'mine', out)

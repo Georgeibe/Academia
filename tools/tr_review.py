@@ -38,13 +38,15 @@ def pairs(lst, pre):
         o.append(f'### {len(o) + 1} {r[0]}\nGREEK: {T[i - 1][1][-160:] if i else ""} ‖ {g} ‖ {T[i + 1][1][:160] if i + 1 < len(T) else ""}\n[1] …{v[0]}…\n[2] …{v[1]}…\n'); key.append('\t'.join((str(len(o)), r[0], str(new), *r[1:4])))
     open(pre + '.txt', 'w', encoding='utf8').write('\n'.join(o)); open(pre + '.key', 'w', encoding='utf8').write('\n'.join(key) + '\n'); print(len(o), 'places'); return bad
 def result(pre, fix):
-    A = {r[0]: r for r in read(pre + '.out.tsv')}; K = read(pre + '.key'); n = 0
+    Q = read(pre + '.out.tsv'); A = {r[0]: r for r in Q}; K = read(pre + '.key'); n = 0; ids = [k[0] for k in K]
+    bad = [f'{r[0]}: ' + ('not on the sheet' if r[0] not in ids else 'fewer than 2 fields' if len(r) < 2 else f'{r[1]!r} is no answer (1, 2, = or 0)') for r in Q if r[0] not in ids or len(r) < 2 or r[1] not in ('1', '2', '=', '0')] + [f'{i}: answered {c} times' for i, c in collections.Counter(r[0] for r in Q).items() if c > 1] + [f'{i}: no answer' for i in ids if i not in A]
+    if bad: sys.exit(f'refused, nothing written: {len(bad)}: {"; ".join(bad[:8])}')
     with open(fix, 'w', encoding='utf8') as o:
         for k in K:
-            a = A.get(k[0], ['', 'no answer'])
+            a = A[k[0]]
             if a[1] == k[2]: o.write('\t'.join((k[1], *k[3:6])) + '\n'); n += 1
-            else: print(f'NOT CONFIRMED {k[1]} [{ {"=": "equal", "0": "neither", "no answer": "no answer"}.get(a[1], "the old text") }] {k[3]} → {k[4]} | {" | ".join(a[2:])}')
-    print(f'{n} of {len(K)} confirmed'); return 0 if len(A) >= len(K) else 1
+            else: print(f'NOT CONFIRMED {k[1]} [{ {"=": "equal", "0": "neither"}.get(a[1], "the old text") }] {k[3]} → {k[4]} | {" | ".join(a[2:])}')
+    print(f'{n} of {len(K)} confirmed'); return 0
 def covers(note, pairs):
     """the note holds these corrections, old → new, and no other word of a finding (Greek words name the place)"""
     for a, b in pairs:
@@ -53,10 +55,13 @@ def covers(note, pairs):
     return not re.search(r'[^\W\u0370-\u03ff\u1f00-\u1fff]|→', note)
 def settle(fix, note, by, settled=()):
     M = collections.defaultdict(list); left = []; rows = read(fix)
+    if short := [r[0] for r in rows if len(r) < 3 or r[0].count('|') != 2]: sys.exit(f'refused, nothing written: a line needs text|lang|section, old words, new words: {", ".join(short[:5])}')
     if same := [r[0] for r in rows if r[1] == r[2]]: sys.exit(f'refused, nothing written: old words = new words, no correction: {", ".join(same)}')
     for r in rows: t, g, k = r[0].split('|'); M[t, g].append((k, r[1], r[2]))
     for (t, g), v in M.items():
-        st = next(x[2] for x in R.survey(R.family(t)) if x[:2] == (t, g)); prev = R.lines(R.family(t)); L = {}; F = collections.defaultdict(list); [F[k].append((a, b)) for k, a, b in v]
+        st = next((x[2] for x in R.survey(R.family(t)) if x[:2] == (t, g)), {})
+        if no := [k for k, _, _ in v if k not in st]: sys.exit(f'refused: {t}|{g} has no section {", ".join(no[:5])}')
+        prev = R.lines(R.family(t)); L = {}; F = collections.defaultdict(list); [F[k].append((a, b)) for k, a, b in v]
         dep = R.state(R.data(t), g, R.beside(t, g)); then = undone(t, g, F)
         for k in st:
             p = prev.get((t, g, k)); hit = k in F or bool(set(dep[k][1]) & set(F))

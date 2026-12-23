@@ -31,7 +31,7 @@ A file, one line per finding, fields separated by TAB, nothing else:
 - For every F-number of the sheet: `F12<TAB>OK<TAB>reason` or `F12<TAB>FIX<TAB>reason` (and with FIX also the FIX line). Reasons may be two or three words.
   OK = what the item asks about stays as it is; FIX = your FIX line changes just that. A program asks about lemma and parse (`case_role`: case and member), `readers differ` about the fields or the mark named there. So if only the member is wrong and the program asked about
   the parse: `OK`, and a FIX line for the member. OK with a FIX line on what was asked, or FIX without one, is refused.
-- Last line: `END<TAB>number of sections read`.
+- Last line: `END<TAB>number of sections read<TAB>CODE of this sheet` (it stands at the end of the sheet). It ties the answer to this one sheet; every reader has a sheet of his own.
 Do not report cards that are right. Do not report spelling of lemmas by convention. Write the answer sheet by sheet as you go. In your final message: only the number of lines and what was unclear in the brief.
 
 ## Answers to questions of earlier readers
