@@ -20,7 +20,7 @@ usage: tr_read.py coverage [WORK]                    all works: cuts and section
        tr_read.py todo TEXT LANG [N]                  the next N sections to read: Greek and translation side by side, with their context
        tr_read.py record TEXT LANG LINES.tsv --by READER [--scope cut]
                                                       LINES: section<TAB>ok|translator|error<TAB>note. READER = main-ai, agent, human:NAME
-       tr_read.py pack DIR TEXT LANG [TEXT LANG …] [--size 80]
+       tr_read.py pack DIR TEXT LANG [TEXT LANG …] [--size 80] [--only changed]     changed: only what stops a publication, not the rest of an unread translation
                                                       sheets for agents (skill anagnosis-translation-review): only sections without valid proof, Greek and translation, neighbours as context
        tr_read.py take SHEET ANSWER.tsv --by READER   the agent's answer to a sheet: text|language|section, verdict, small words, finding. Taken only whole and only if the text is still the sheet's
        tr_read.py import LINES.tsv --by READER --date DATE --evidence FILE --at COMMIT
@@ -273,11 +273,11 @@ def checked(text, lang, new, by, scope='sense'):
     if by.startswith('human:') and (c := [code(r) for r in out if not signed(r)]): sys.exit(f'refused, nothing written: {len(c)} of {len(out)} sections without the line of the person himself in tools/stages/human_signoff.tsv for exactly this reading:\n  {text}|A05.read|{by[6:]}|DATE|{lang} {scope}|{" ".join(c)}\nA reading by Claude is main-ai or agent; neither Claude nor a program writes that line.')
     return out
 def item(text, lang, k, g, x, mark='###'): return f'{mark} {text}|{lang}|{k}\nGREEK: {g}\nTRANSLATION: {x}\n'
-def pack(out, pairs, size=80):
-    os.makedirs(out, exist_ok=True); n = 0
+def pack(out, pairs, size=80, changed=False):
+    os.makedirs(out, exist_ok=True); n = 0; new = {(n_, l): c for w in ({family(x) for x, _ in pairs} if changed else ()) for n_, l, c, _ in since_published(w)}
     ctx = lambda r: f'CONTEXT {r[0]} (not judged)\nGREEK: {r[1]}\nTRANSLATION: {r[2]}\n'
     for text, lang in pairs:
-        S = table(data(text), lang); nb = beside(text, lang); st = next((x[2] for x in survey(family(text)) if x[:2] == (text, lang)), None) or sys.exit(f'no translation {lang} of {text}'); open_ = [i for i, r in enumerate(S) if st[r[0]] != 'read']
+        S = table(data(text), lang); nb = beside(text, lang); st = next((x[2] for x in survey(family(text)) if x[:2] == (text, lang)), None) or sys.exit(f'no translation {lang} of {text}'); open_ = [i for i, r in enumerate(S) if st[r[0]] != 'read' and (not changed or st[r[0]] not in ('never', 'unlisted') or (c := new.get((text, lang), ())) is None or r[0] in c)]
         for a in range(0, len(open_), size):
             part = open_[a:a + size]; L = []
             for i in part:
@@ -338,7 +338,7 @@ if __name__ == '__main__':
     elif a[:1] == ['translator']: translator(a[1] if len(a) > 1 else None)
     elif a == ['excuses'] and opt in ({}, {'apply': 'yes'}): excuses(bool(opt))
     elif a[:1] == ['todo'] and len(a) > 2: todo(a[1], a[2], int(a[3]) if len(a) > 3 else 10)
-    elif a[:1] == ['pack'] and len(a) > 3 and len(a) % 2 == 0 and not set(opt) - {'size'}: pack(a[1], list(zip(a[2::2], a[3::2])), int(opt.get('size', 80)))
+    elif a[:1] == ['pack'] and len(a) > 3 and len(a) % 2 == 0 and not set(opt) - {'size', 'only'} and opt.get('only', 'changed') == 'changed': pack(a[1], list(zip(a[2::2], a[3::2])), int(opt.get('size', 80)), 'only' in opt)
     elif a[:1] == ['take'] and len(a) == 3 and set(opt) == {'by'}: take(a[1], a[2], opt['by'])
     elif a[:1] == ['record'] and len(a) == 4 and 'by' in opt and not set(opt) - {'by', 'scope'}: record(a[1], a[2], a[3], opt['by'], opt.get('scope', 'sense'))
     elif a[:1] == ['import'] and len(a) == 2 and set(opt) == {'by', 'date', 'evidence', 'at'}: take_over(a[1], opt['by'], opt['date'], opt['evidence'], opt['at'])
