@@ -199,7 +199,7 @@ The rules of §12 hold for Marchant's edition too (Anabasis: t. III, Oxford 1904
 
 ## A historical translation in modern spelling
 
-Used for the Russian Crito (M. S. Solovyov, 1903; `tools/extract_solovyov1903.py`). The old print is typed letter for letter and kept in the repository; the site shows it in modern spelling.
+Used for the Russian Crito and Apology (M. S. Solovyov, 1903; `tools/extract_solovyov1903.py`). The old print is typed letter for letter and kept in the repository; the site shows it in modern spelling.
 1. Only the spelling changes, by written rules in the program: the abolished letters, the endings -аго / -ыя / -ія, з before a voiceless letter in prefixes, words written together, apart or with a hyphen.
 2. The words, their forms (*бывши*, *мыслию*, *научай*), their order and the punctuation stay as printed, odd commas too. No word is replaced by a modern one, even if the sentence would read more easily.
 3. A misprint of the book is corrected only where what is printed is no word or no sentence, or one of a pair of quotation marks is missing; each is listed in the program (`MISPRINTS`).
