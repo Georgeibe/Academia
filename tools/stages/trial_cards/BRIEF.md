@@ -7,7 +7,8 @@ nothing: a form that can be two things is often filed as the wrong one. Judge by
 Parse short: nom gen dat acc voc · sg pl du · m f n · pres impf fut aor pf plpf · act mid pass m/p · ind subj opt imp inf ptc · comp sup · N noun, A adjective, V verb. The article has no letter: ‹nom sg m›.
 Member after `/`: s subject · p finite verb · n predicate noun/adjective/participle · o object in the accusative · i object or complement in the genitive or dative, also after a preposition · a attribute, apposition · d adverbial · S subject of an infinitive or
 participle · P infinitive or participle as verbal core. These come from an automatic parse. Report a member only if it is plainly wrong between: s, S, o, n, p, i (subject for object, object for predicate, dative for subject …). Leave a / d / i / P questions of taste.
-`mark CODE: words` = a syntax mark: aci accusative + infinitive, nci, gen_abs, acc_abs, ei_opt, obl_opt, pot_opt, iter_opt, final_opt, fut_ptc, tygx (τυγχάνω/λανθάνω/φθάνω + ptc), art_inf, an_inf, perc, hoste_inf, hoste_ind, prin … Report a mark that is wrong.
+`Greek:` the same text with its punctuation; `before:` / `after:` the words around it, where the neighbouring section is not on the sheet: context only, nothing to report there.
+`mark CODE: words ← governing words @ marked verb` = a syntax mark: aci accusative + infinitive, nci, gen_abs, acc_abs, ei_opt, obl_opt, pot_opt, iter_opt, final_opt, fut_ptc, tygx (τυγχάνω/λανθάνω/φθάνω + ptc), art_inf, an_inf, perc, hoste_inf, hoste_ind, prin … Report a mark that is wrong.
 `F12 word: …` = an open question of a program (Morpheus, Lemming, our inflection tables): decide it. The programs are often wrong: Morpheus knows few names and writes its analyses roughly.
 
 ## Conventions of the site, not errors
@@ -22,7 +23,8 @@ participle · P infinitive or participle as verbal core. These come from an auto
 ## Answer
 A file, one line per finding, fields separated by TAB, nothing else:
 `section<TAB>word<TAB>FIX<TAB>right lemma<TAB>right parse<TAB>right member or case<TAB>reason in a few words, naming the words of the sentence that prove it`
-- Leave empty what is right already. word = as in the sheet; if it stands more than once in the section add #1, #2 … (the n-th of exactly this spelling).
+- A program takes the answer and refuses the whole of it if one line is not of this form: always 7 fields (F-lines 3), a section and a word of the sheet, a reason, at least one value that differs from the card shown, one line for a word.
+- Leave empty what is right already. word = as in the sheet; if it stands more than once in the section add #1, #2 … (the n-th of exactly this spelling); without it the line is refused. Member = one of the letters above (`-` = none); after a preposition a, g or d = its case.
 - Parse in full English words as on the site: `verb: aorist active subjunctive, 3rd person singular` · `verb: present middle/passive participle, accusative singular masculine` · `noun: accusative plural neuter` · `adjective: nominative singular neuter (comparative)` · `adverb (comparative)` · `relative pronoun: …`.
 - ALT instead of FIX: the card is defensible, but another analysis is equally good (say which). ASK: something is wrong or doubtful, but you cannot decide.
 - MEANING instead of FIX: the lemma is the wrong word for this sense (homonym).
@@ -31,5 +33,5 @@ A file, one line per finding, fields separated by TAB, nothing else:
 Do not report cards that are right. Do not report spelling of lemmas by convention. Write the answer sheet by sheet as you go. In your final message: only the number of lines and what was unclear in the brief.
 
 ## Answers to questions of earlier readers
-- δέω = need, ask, δεῖ, δέομαι; δέω² = bind. Wrong syntax mark: word field `mark CODE: words` (as in the sheet), FIX, reason; missing mark: `mark+ CODE: words`. Adverbial πρῶτον, ὕστερον, πρότερον, δεύτερον, ταχύ and adverbial comparatives / superlatives: adverb. Adverbial πολύ, μικρόν, ὀλίγον, τὸ πρῶτον: leave.
+- δέω = need, ask, δεῖ, δέομαι; δέω² = bind. Wrong syntax mark: word field `mark CODE: words` (as in the sheet), FIX, reason; missing mark: `mark+ CODE: words` (never the code alone; words of this section, with #n where a word stands more than once). If the cards are right and only the mark is wrong, write the mark line alone. Adverbial πρῶτον, ὕστερον, πρότερον, δεύτερον, ταχύ and adverbial comparatives / superlatives: adverb. Adverbial πολύ, μικρόν, ὀλίγον, τὸ πρῶτον: leave.
 - ὡς "about" with numerals: adverb. μύριοι 10,000: lemma μύριοι, numeral (declined). ἄν = ἐάν without brackets: report it. Object or subject filed as `a`: report it when it is plain. Accusative of respect or time: d. σταθμούς, παρασάγγας: leave.
