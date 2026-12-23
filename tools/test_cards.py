@@ -5,7 +5,7 @@
 2 a form that stands in its own inflection table, but in another cell than the card says (table_check.py, kind CELL): Anabasis, 0 allowed but the listed ones
 3 hidden long vowels in the verb tables (verbs/long_vowels.py), 4 hand corrections of tables and marks applied (table_fix.py, mark_fixes.py)
 6 uninflected words that have one class on the site (tools/word_class.tsv) under another class: the planted errors a reading missed on December 23, 2026 (ὡς, μέντοι) were of this kind
-5 the reading tool itself (card_read.py): an answer without its END line, or with a planted error missed, is seen"""
+5 the reading tool itself (card_read.py): test_card_read.py"""
 import glob, json, os, re, subprocess, sys, tempfile
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'tools'), os.path.join(R, 'tools', 'verbs')]
 import card_read as C, long_vowels as V, table_check as T
@@ -68,6 +68,4 @@ def pl(d):   # πλήν is a preposition only with a genitive: before another ca
 pp = [(os.path.basename(f)[:-5], i, ' '.join(x[0] for x in d['W'][i:i + 5])) for f in sorted(glob.glob(os.path.join(R, 'data', '*.json'))) for d in [json.load(open(f, encoding='utf8'))] if isinstance(d, dict) and 'W' in d for i in pl(d)]
 for x in pp[:20]: print('  πλήν without a genitive carded as a preposition:', *x)
 ok('πλήν', not pp)
-# 5b: on a reading sheet a frequent word goes without its class only when the class is the usual one
-ok('sheet hides nothing: a wrong class of a frequent word is shown', C.show(('εἰ', 'εἰ', 'adverb', 'c', '')) != C.show(('εἰ', 'εἰ', 'conjunction', 'c', '')) and C.show(('εἰ', 'εἰ', 'conjunction', 'c', '')) == 'εἰ')
 print(f'cards: {n} cases, {len(seen)} neuters read and kept as adjectives; FAIL: {bad}'); sys.exit(1 if bad else 0)
