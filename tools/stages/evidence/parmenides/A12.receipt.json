@@ -1,7 +1,7 @@
 {
- "commit": "330b2acc",
+ "commit": "d961cd12",
  "data": {
-  "parmenides.json": "11bc2a287044"
+  "parmenides.json": "20bd254c1a23"
  },
  "date": "2026-12-23",
  "items_sha": "afb8b8c03029",
@@ -16,6 +16,9 @@
    "exit": 0,
    "expected": 201,
    "found": 8,
+   "imports": {
+    "tools/detect_grammar.py": "2bb98408d47a"
+   },
    "name": "grammar",
    "parts": {
     "parmenides": {
@@ -36,11 +39,11 @@
      "sha": "a75a27bba2c5"
     }
    },
-   "run_id": "3e70eba53161",
+   "run_id": "5c099458b67d",
    "sources": {}
   }
  ],
- "run_id": "3e70eba53161",
+ "run_id": "5c099458b67d",
  "snapshot": {
   "cards": {
    "126.1": "543eef71c3b4",
@@ -228,13 +231,13 @@
    "162.5": "ff21ffb2e167",
    "163.1": "890880e6699e",
    "163.2": "e7a456b7f0d1",
-   "163.3": "2eeb125c1026",
+   "163.3": "898420dcf1d1",
    "163.4": "d4bf18069c46",
    "163.5": "ff7b89fb171d",
    "164.1": "64cb61a3878d",
    "164.2": "0719af4edc38",
    "164.3": "2451d2f3fd68",
-   "164.4": "05916d2a0cc8",
+   "164.4": "e250e246f298",
    "164.5": "8e8bf00eef35",
    "165.1": "7b0fc3e45b7a",
    "165.2": "11a36511709f",

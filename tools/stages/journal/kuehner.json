@@ -4001,16 +4001,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "2bfe24f49b84",
+    "tools/provenance.py": "c5767dd5038a",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 7287,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "330b2acc",
+   "commit": "d961cd12",
    "data": {
-    "kuehner.json": "16f0fa81be44"
+    "kuehner.json": "769bb6d25c47"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/kuehner/A09.log",
@@ -4018,7 +4018,10 @@
     "provenance": 0,
     "python3 tools/test_provenance.py": 0
    },
-   "log_sha": "511752def4b6",
+   "imports": {
+    "tools/token_select.py": "7a4419426021"
+   },
+   "log_sha": "42347311c18e",
    "rules": {
     "tools/review_log.tsv": "9450c8db8d89"
    },
@@ -6270,21 +6273,21 @@
     "stages.py:syntax": "1986796dd725",
     "tools/alt_forms.py": "5d884c5d53ff",
     "tools/constructions.py": "ad227ae7b02d",
-    "tools/constructions_rules.py": "66029503ea20",
-    "tools/hortative.py": "83523fadb4a0",
+    "tools/constructions_rules.py": "9cbe472535ca",
+    "tools/hortative.py": "b8f053886fc4",
     "tools/idioms.py": "fcdc10b42194",
-    "tools/prep_cases.py": "0d4f3e2bd1e3",
-    "tools/roles.py": "4bdee0f9335d",
+    "tools/prep_cases.py": "b666e560ed55",
+    "tools/roles.py": "404e63e25d6c",
     "tools/test_data.py": "ac752a85c5c3"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 1190
+    "syntax": 1189
    },
-   "commit": "330b2acc",
+   "commit": "d961cd12",
    "data": {
-    "kuehner.json": "a6fd3a018ff0"
+    "kuehner.json": "769bb6d25c47"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/kuehner/A10.log",
@@ -6293,7 +6296,12 @@
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
-   "log_sha": "855a23cc5dea",
+   "imports": {
+    "tools/mixed_script.py": "c517bc520d0b",
+    "tools/test_alt_forms.py": "00bdde4a6ab5",
+    "tools/token_select.py": "7a4419426021"
+   },
+   "log_sha": "7a0fa4e8fcea",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -7065,7 +7073,6 @@
      "ρόπαλον": "dcded1686dfd",
      "ρᾴδια": "3741e9b2ac7f",
      "ρᾴδιον": "e5350c500c5b",
-     "ρᾷόν": "1226c66fae7e",
      "ρῆμα": "d6d1c292aa02",
      "ρῖγος": "ad6f413ab471",
      "σάμιοι": "f18d72a0d567",

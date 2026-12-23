@@ -1,18 +1,18 @@
-#id	verdict	reference (FILE:KEY)	note	fp of the passage when decided
+#id	verdict	reference (FILE:KEY)	note	fp of the passage when decided	what the program reported then (hash)	run after which it was decided
 cut:crito:en:49e:8e15e2	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	4413f56b643c
 cut:crito:ru:46b:19bfa6	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	0075a00c149a
 cut:crito:ru:50b:d5530a	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	a139aac37553
 speech:crito:ru:48a:ee2da9	accepted		the Greek border falls beside the edge of the speech and the word order of the translation leaves no better place; read 2026-12-22	fba9ebec5294
-cut:crito:en:44a:60c8a5	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	8e89a1adbd36
-cut:crito:en:44e:84e96f	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	e8b898c458ed
-cut:crito:en:49c:6721d6	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	c1e5a4b13b85
-cut:crito:en:49e:c9d7b7	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	4413f56b643c
-cut:crito:en:50a:72fb77	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	bb8f1a06bdc0
-cut:crito:en:51c:c8d0cb	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	f445ed7a9d82
-cut:crito:en:53d:ad4998	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	21ae461dccf7
-cut:crito:en:54b:1fbc6b	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	ebbca765cb77
-cut:crito:ka:48d:f1efb6	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	f87c401eb5a7
-cut:crito:ka:54d:4f9d2a	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	0b54c9685d6b
+cut:crito:en:44a:60c8a5	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	8e89a1adbd36	0e8c04336670
+cut:crito:en:44e:84e96f	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	e8b898c458ed	2bf83b9992d9
+cut:crito:en:49c:6721d6	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	c1e5a4b13b85	2234954ced79
+cut:crito:en:49e:c9d7b7	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	4413f56b643c	c76855b3d654
+cut:crito:en:50a:72fb77	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	bb8f1a06bdc0	37df05d5885c
+cut:crito:en:51c:c8d0cb	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	f445ed7a9d82	792cfa4d15f4
+cut:crito:en:53d:ad4998	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	21ae461dccf7	02b8c5d2e5c0
+cut:crito:en:54b:1fbc6b	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	ebbca765cb77	88480fef48ec
+cut:crito:ka:48d:f1efb6	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	f87c401eb5a7	23cb3279363b
+cut:crito:ka:54d:4f9d2a	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	0b54c9685d6b	ff7687812e35
 cut:crito:ru:44a:c84416	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	310b0dcfab1e
 cut:crito:ru:44d:b30ad0	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	22665a0071d9
 cut:crito:ru:46b:108602	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	0075a00c149a
@@ -24,15 +24,15 @@ cut:crito:ru:50b:64e812	accepted		the cut was read against the Greek on 2026-12-
 cut:crito:ru:50c:3c60d8	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	c2ebe7be669d
 cut:crito:ru:52d:72b5f2	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	369736b31830
 cut:crito:ru:53e:0d3898	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	7cd1a9822e7e
-cut:crito:en:43c:243e53	accepted		reported by the program only; the cut was read by its sense and stands where it is (A05.read.tsv, scope cut; the sections themselves were read whole on 22 December 2026)	26d31c2ea14c
-cut:crito:en:45d:4d9629	accepted		reported by the program only; the cut was read by its sense and stands where it is (A05.read.tsv, scope cut; the sections themselves were read whole on 22 December 2026)	3399d773dc00
-cut:crito:en:45e:addb0b	accepted		reported by the program only; the cut was read by its sense and stands where it is (A05.read.tsv, scope cut; the sections themselves were read whole on 22 December 2026)	dca079b3bf7f
-cut:crito:en:47c:c195f5	accepted		reported by the program only; the cut was read by its sense and stands where it is (A05.read.tsv, scope cut; the sections themselves were read whole on 22 December 2026)	8e7df296dd40
-cut:crito:ru:44d:c328ac	accepted		44d begins with Crito's reply ἀλλ’ ὁρᾷς δὴ: «Но ведь ты уже видишь»; the words named render ὥσπερ ἂν πραχθῇ (44c)	f9c14ff1ed36
-cut:crito:ru:45a:bcc1db	accepted		the Greek is cut inside εἰ γάρ τι || τοιοῦτον φοβῇ, the Russian likewise: «чего-нибудь || такого»	c42d6457d7c6
-cut:crito:ru:46b:79d220	accepted		46b begins with Socrates' speech ὦ φίλε Κρίτων; the words named render ἀλλὰ παντὶ τρόπῳ … μηδαμῶς ἄλλως ποίει (46a)	89e62642ea8e
-cut:crito:ru:47c:02ad24	accepted		47c begins with εἶεν (Socrates); «Это верно» = ἔστι ταῦτα (47b)	c51a8232fa3b
-cut:crito:ru:48a:9e2d80	accepted		περὶ ὃ ἥ τε ἀδικία καὶ ἡ δικαιοσύνη ἐστίν stands in 48a: «к чему относятся…»; the order of the clauses is crossed in the Russian	7d4af9714c30
-cut:crito:ru:50a:c5529e	accepted		50a begins with πείσαντες τὴν πόλιν (after ἀπιόντες ἐνθένδε ἡμεῖς μὴ): «без согласия города» after «уходя отсюда»	420ea2911233
-cut:crito:ru:50c:b29980	accepted		50c begins with ἢ ἐροῦμεν πρὸς αὐτούς: «Или может быть мы возразим»	4edd7781f043
-cut:crito:ru:53e:1aa5fe	accepted		53e begins with εἰκός, ἐτόλμησας: «решился»; «по всей вероятности» (ὡς τὸ εἰκός) stands before λοιποῦ ὄντος in the Russian, one phrase	e819e7be1350
+cut:crito:en:43c:243e53	accepted		reported by the program only; the cut was read by its sense and stands where it is (A05.read.tsv, scope cut; the sections themselves were read whole on 22 December 2026)	26d31c2ea14c	b408cc8ea700
+cut:crito:en:45d:4d9629	accepted		reported by the program only; the cut was read by its sense and stands where it is (A05.read.tsv, scope cut; the sections themselves were read whole on 22 December 2026)	3399d773dc00	55dd6ad72b7a
+cut:crito:en:45e:addb0b	accepted		reported by the program only; the cut was read by its sense and stands where it is (A05.read.tsv, scope cut; the sections themselves were read whole on 22 December 2026)	dca079b3bf7f	e266daa9b862
+cut:crito:en:47c:c195f5	accepted		reported by the program only; the cut was read by its sense and stands where it is (A05.read.tsv, scope cut; the sections themselves were read whole on 22 December 2026)	8e7df296dd40	2d2eaafad9da
+cut:crito:ru:44d:c328ac	accepted		44d begins with Crito's reply ἀλλ’ ὁρᾷς δὴ: «Но ведь ты уже видишь»; the words named render ὥσπερ ἂν πραχθῇ (44c)	f9c14ff1ed36	a0b0726833ae
+cut:crito:ru:45a:bcc1db	accepted		the Greek is cut inside εἰ γάρ τι || τοιοῦτον φοβῇ, the Russian likewise: «чего-нибудь || такого»	c42d6457d7c6	70a9282ddd55
+cut:crito:ru:46b:79d220	accepted		46b begins with Socrates' speech ὦ φίλε Κρίτων; the words named render ἀλλὰ παντὶ τρόπῳ … μηδαμῶς ἄλλως ποίει (46a)	89e62642ea8e	65e7a9efb07d
+cut:crito:ru:47c:02ad24	accepted		47c begins with εἶεν (Socrates); «Это верно» = ἔστι ταῦτα (47b)	c51a8232fa3b	2d5dee6c491a
+cut:crito:ru:48a:9e2d80	accepted		περὶ ὃ ἥ τε ἀδικία καὶ ἡ δικαιοσύνη ἐστίν stands in 48a: «к чему относятся…»; the order of the clauses is crossed in the Russian	7d4af9714c30	0ef8c7c3de93
+cut:crito:ru:50a:c5529e	accepted		50a begins with πείσαντες τὴν πόλιν (after ἀπιόντες ἐνθένδε ἡμεῖς μὴ): «без согласия города» after «уходя отсюда»	420ea2911233	ed29452e761f
+cut:crito:ru:50c:b29980	accepted		50c begins with ἢ ἐροῦμεν πρὸς αὐτούς: «Или может быть мы возразим»	4edd7781f043	e37af9a53b47
+cut:crito:ru:53e:1aa5fe	accepted		53e begins with εἰκός, ἐτόλμησας: «решился»; «по всей вероятности» (ὡς τὸ εἰκός) stands before λοιποῦ ὄντος in the Russian, one phrase	e819e7be1350	c6e007cd370d

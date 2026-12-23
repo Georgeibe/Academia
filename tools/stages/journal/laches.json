@@ -192,7 +192,7 @@
     "burnet": 7683,
     "mtp": 115
    },
-   "commit": "85348d85",
+   "commit": "d961cd12",
    "counts": {
     "accepted": 0,
     "fixed": 7,
@@ -200,32 +200,36 @@
     "unresolved": 0
    },
    "data": {
-    "laches.json": "0b2d05196fe0"
+    "laches.json": "1f512440392d"
    },
    "date": "2026-12-23",
-   "decisions_sha": "a99fef02a336",
+   "decisions_sha": "d921b1762d9d",
    "evidence": "tools/stages/evidence/laches/A02.decisions.tsv",
+   "imports": {},
    "items_sha": "baea797b6685",
    "mode": "delta",
    "producers": [
     {
      "checked": 115,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/mtp laches"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/mtp laches"
      ],
      "error": "",
      "exit": 0,
      "expected": 115,
      "found": 2,
+     "imports": {
+      "tools/eval/mtp_corpus_compare.py": "c465c1c543ec"
+     },
      "name": "mtp",
      "parts": {
       "laches": {
        "checked": 115,
-       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/mtp laches",
+       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/mtp laches",
        "date": "2026-12-23",
        "exit": 0,
        "expected": 115,
-       "key": "246673105098",
+       "key": "479eeaa9a3dc",
        "log_sha": "b05dac7b1818"
       }
      },
@@ -233,11 +237,11 @@
      "program_sha": "c465c1c543ec",
      "reports": {
       "laches": {
-       "path": "/tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/mtp/diffs.tsv",
        "sha": "5269828ae63c"
       }
      },
-     "run_id": "847901f77a99",
+     "run_id": "8de36bfed36a",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -247,17 +251,20 @@
     {
      "checked": 7683,
      "cmd": [
-      "python3 tools/burnet_compare.py laches /tmp/gt/canonical-greekLit/data/tlg0059/tlg019/tlg0059.tlg019.perseus-grc2.xml /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/burnet"
+      "python3 tools/burnet_compare.py laches /tmp/gt/canonical-greekLit/data/tlg0059/tlg019/tlg0059.tlg019.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/burnet"
      ],
      "error": "",
      "exit": 0,
      "expected": 7683,
      "found": 1,
+     "imports": {
+      "tools/burnet_compare.py": "766f0df9873f"
+     },
      "name": "burnet",
      "parts": {
       "laches": {
        "checked": 7683,
-       "cmd": "python3 tools/burnet_compare.py laches /tmp/gt/canonical-greekLit/data/tlg0059/tlg019/tlg0059.tlg019.perseus-grc2.xml /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/burnet",
+       "cmd": "python3 tools/burnet_compare.py laches /tmp/gt/canonical-greekLit/data/tlg0059/tlg019/tlg0059.tlg019.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/burnet",
        "date": "2026-12-23",
        "exit": 0,
        "expected": 7683,
@@ -269,11 +276,11 @@
      "program_sha": "766f0df9873f",
      "reports": {
       "laches": {
-       "path": "/tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/burnet.tsv",
        "sha": "43d2f4e9795f"
       }
      },
-     "run_id": "847901f77a99",
+     "run_id": "8de36bfed36a",
      "sources": {
       "perseus_grc": {
        "sha": "4dedb283a47c"
@@ -281,8 +288,8 @@
      }
     }
    ],
-   "receipt_sha": "d2df48519308",
-   "reports_confirmed": "2026-12-23T00:31:31",
+   "receipt_sha": "264f19fbe909",
+   "reports_confirmed": "2026-12-23T18:09:44",
    "rules": {
     "tools/text_corrections.tsv": "34802e6b646f"
    },
@@ -1600,9 +1607,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "330b2acc",
+   "commit": "d961cd12",
    "data": {
-    "laches.json": "90b97adacedb"
+    "laches.json": "1f512440392d"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/laches/A07.log",
@@ -1610,7 +1617,10 @@
     "python3 tools/test_corpus.py": 0,
     "python3 tools/test_decisions.py": 0
    },
-   "log_sha": "a19efd71c374",
+   "imports": {
+    "tools/lemma_entries.py": "e1324e9f83f2"
+   },
+   "log_sha": "5a4110cb189b",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "ee6230777975"
    },
@@ -1705,7 +1715,7 @@
      "195.5": "ee10c8fef31c",
      "196.1": "0012da2b5308",
      "196.2": "e49e4102d369",
-     "196.3": "6e5585ab4d41",
+     "196.3": "fbf49f128393",
      "196.4": "8d683f13de26",
      "196.5": "33dfd87d3a8c",
      "197.1": "e089e356f0c1",
@@ -1729,7 +1739,7 @@
      "200.4": "b425178fc4fd",
      "200.5": "102534eadfc1",
      "201.1": "15a2418dd172",
-     "201.2": "6386caf4cf25",
+     "201.2": "fe1941ae4dac",
      "201.3": "02f239250a3a"
     }
    },
@@ -2726,16 +2736,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "2bfe24f49b84",
+    "tools/provenance.py": "c5767dd5038a",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 7738,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "330b2acc",
+   "commit": "d961cd12",
    "data": {
-    "laches.json": "90b97adacedb"
+    "laches.json": "1f512440392d"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/laches/A09.log",
@@ -2743,7 +2753,10 @@
     "provenance": 0,
     "python3 tools/test_provenance.py": 0
    },
-   "log_sha": "93c7f0588409",
+   "imports": {
+    "tools/token_select.py": "7a4419426021"
+   },
+   "log_sha": "d6aa1e18e7e6",
    "rules": {
     "tools/review_log.tsv": "3980bd61ca86"
    },
@@ -2838,7 +2851,7 @@
      "195.5": "ee10c8fef31c",
      "196.1": "0012da2b5308",
      "196.2": "e49e4102d369",
-     "196.3": "6e5585ab4d41",
+     "196.3": "fbf49f128393",
      "196.4": "8d683f13de26",
      "196.5": "33dfd87d3a8c",
      "197.1": "e089e356f0c1",
@@ -2862,7 +2875,7 @@
      "200.4": "b425178fc4fd",
      "200.5": "102534eadfc1",
      "201.1": "15a2418dd172",
-     "201.2": "6386caf4cf25",
+     "201.2": "fe1941ae4dac",
      "201.3": "02f239250a3a"
     },
     "prov": {
@@ -2993,21 +3006,21 @@
     "stages.py:syntax": "1986796dd725",
     "tools/alt_forms.py": "5d884c5d53ff",
     "tools/constructions.py": "ad227ae7b02d",
-    "tools/constructions_rules.py": "66029503ea20",
-    "tools/hortative.py": "83523fadb4a0",
+    "tools/constructions_rules.py": "9cbe472535ca",
+    "tools/hortative.py": "b8f053886fc4",
     "tools/idioms.py": "fcdc10b42194",
-    "tools/prep_cases.py": "0d4f3e2bd1e3",
-    "tools/roles.py": "4bdee0f9335d",
+    "tools/prep_cases.py": "b666e560ed55",
+    "tools/roles.py": "404e63e25d6c",
     "tools/test_data.py": "ac752a85c5c3"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 8909
+    "syntax": 8908
    },
-   "commit": "330b2acc",
+   "commit": "d961cd12",
    "data": {
-    "laches.json": "f207a87a6091"
+    "laches.json": "1f512440392d"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/laches/A10.log",
@@ -3016,12 +3029,17 @@
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
-   "log_sha": "aea2ec89c520",
+   "imports": {
+    "tools/mixed_script.py": "c517bc520d0b",
+    "tools/test_alt_forms.py": "00bdde4a6ab5",
+    "tools/token_select.py": "7a4419426021"
+   },
+   "log_sha": "234e2eb6a234",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "7545b9968d60",
     "tools/prep_case_fixes.tsv": "2f4030b61fb5",
-    "tools/role_fixes.tsv": "3f863234d67d",
+    "tools/role_fixes.tsv": "9c586c244c69",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -3081,7 +3099,7 @@
      "έως": "f92697e6b0e0",
      "ή": "25d168c6f837",
      "ήδιστα": "479364b357a4",
-     "ήδιστ’": "87f6899fd6af",
+     "ήδιστ’": "7c4f7bf1f623",
      "ήθελον": "49ffdb9e80ef",
      "ήν": "9197fe80a7da",
      "ήπερ": "21513c24d2d0",
@@ -3315,7 +3333,6 @@
      "ιππικῷ": "eb43975baddd",
      "κάλλιον": "ce3e605ed1df",
      "κάλλιστα": "984e57a51594",
-     "κάλλιστ’": "a203230c7bd2",
      "κάν": "bee9322d5be8",
      "καί": "573820fce5c6",
      "καγαθόν": "9ad8cc47c49a",
@@ -3514,7 +3531,7 @@
      "πᾶσιν": "202e0725166f",
      "ρᾷον": "4850b34075fe",
      "σά": "52cad18c3b44",
-     "σαφέστερον": "96e791392059",
+     "σαφέστερον": "4ece4a6a836b",
      "σημεῖα": "319f941190a4",
      "σκέψασθε": "9489ecfe8856",
      "σκεπτέον": "c38c58fc341a",
@@ -3838,7 +3855,7 @@
     "roles": {
      "178.1": "461d29d88dd6",
      "178.2": "141e39dbeb58",
-     "179.1": "2a55a3828abb",
+     "179.1": "d308a156bf94",
      "179.2": "48e00eb92aa2",
      "179.3": "0082f66f90c6",
      "179.4": "32331d329518",
@@ -3847,7 +3864,7 @@
      "180.2": "f95d7d0f919d",
      "180.3": "6fd85005d2da",
      "180.4": "0a5d3375cc8a",
-     "180.5": "c292cd8d256c",
+     "180.5": "cfe512865042",
      "181.1": "7838d1082441",
      "181.2": "070b75d0a23e",
      "181.3": "80f04edb09bb",
@@ -3855,20 +3872,20 @@
      "181.5": "ada63dd7e12f",
      "182.1": "217f6a4b27f4",
      "182.2": "719fa7c506a3",
-     "182.3": "bc0667de4ac5",
+     "182.3": "95817ed7bc55",
      "182.4": "70ea6cb3f9bd",
      "182.5": "97aeab412ee4",
      "183.1": "07572c30f514",
      "183.2": "2e8d9ab8c0b1",
      "183.3": "29cc2ae642db",
-     "183.4": "db10b62d7afa",
+     "183.4": "993cefb8f089",
      "183.5": "d6c39724f033",
      "184.1": "02ddf62b7b18",
      "184.2": "df517c2a7590",
      "184.3": "81b734cdd053",
-     "184.4": "9a610579fad7",
+     "184.4": "cdb213578e6b",
      "184.5": "aadee9a89539",
-     "185.1": "8483f3066f56",
+     "185.1": "14924e4c5d56",
      "185.2": "811d48330f2b",
      "185.3": "1ea94b23f104",
      "185.4": "81fd2d96887f",
@@ -3877,15 +3894,15 @@
      "186.2": "1905fb52cbef",
      "186.3": "c9740d804029",
      "186.4": "03a9a74f8580",
-     "186.5": "acf203271ec1",
+     "186.5": "1c609198caba",
      "187.1": "1df656faea1f",
      "187.2": "2c86c394bb51",
      "187.3": "e73b42f8356c",
      "187.4": "947eb90f614f",
-     "187.5": "f789f3ce1af9",
+     "187.5": "3d7807db94b6",
      "188.1": "986bf832bec2",
      "188.2": "8c4225909212",
-     "188.3": "4224c0329641",
+     "188.3": "2748464bcaa8",
      "188.4": "c19ff4ead2db",
      "188.5": "ba279c6cc4be",
      "189.1": "d123f38a0254",
@@ -3907,7 +3924,7 @@
      "192.2": "ae00877d6e05",
      "192.3": "561b4f6d576a",
      "192.4": "071c3088bf8a",
-     "192.5": "9708a2a50303",
+     "192.5": "695e503aa6ea",
      "193.1": "b4dc89012085",
      "193.2": "455553a3f01b",
      "193.3": "d655b8d555d5",
@@ -3915,32 +3932,32 @@
      "193.5": "ddd51a4bd560",
      "194.1": "51bef8441d88",
      "194.2": "88b84200d01e",
-     "194.3": "03ad51dbc38a",
+     "194.3": "ce541a2d192e",
      "194.4": "cc82e277c095",
      "194.5": "56c563982aaa",
      "195.1": "5c3c848d321a",
      "195.2": "0e5311ae0c95",
-     "195.3": "95f4cac6f2a5",
+     "195.3": "ee3e00b7fa86",
      "195.4": "c77337c6f61d",
      "195.5": "ff63602c817c",
      "196.1": "76e6db6db7d2",
      "196.2": "08b662902486",
      "196.3": "253bed3e6dde",
      "196.4": "6f1ace4bf5db",
-     "196.5": "6df339fc434f",
+     "196.5": "6f911eacf4cd",
      "197.1": "c8dbe1256649",
      "197.2": "57c6f4781cc3",
      "197.3": "6a4825afb12e",
      "197.4": "e9e9f54ddab8",
      "197.5": "97b5d1d5d449",
      "198.1": "da33649c3c56",
-     "198.2": "6a038d6baac9",
+     "198.2": "198b8e745518",
      "198.3": "8284220dc21c",
      "198.4": "d5a00a594fcf",
      "198.5": "cff4a91eca95",
      "199.1": "f9e584f7d2e7",
-     "199.2": "4e88b80a1673",
-     "199.3": "9403e8207e13",
+     "199.2": "9245e402f1fb",
+     "199.3": "ae850f434811",
      "199.4": "d385ccb6aec2",
      "199.5": "fe97101a74da",
      "200.1": "946e032b8496",

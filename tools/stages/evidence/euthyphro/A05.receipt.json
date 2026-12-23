@@ -1,26 +1,29 @@
 {
- "commit": "85348d85",
+ "commit": "d961cd12",
  "data": {
-  "euthyphro.json": "c812559189c1"
+  "euthyphro.json": "d320f3b523bf"
  },
  "date": "2026-12-23",
- "items_sha": "0d7b2d04d3eb",
+ "items_sha": "a9141978ab98",
  "mode": "delta",
  "producers": [
   {
    "checked": 280,
    "cmd": [
-    "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json"
+    "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A02/euthyphro/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
    "expected": 280,
    "found": 0,
+   "imports": {
+    "tools/speaker_check.py": "fe7cab298971"
+   },
    "name": "speakers",
    "parts": {
     "euthyphro": {
      "checked": 280,
-     "cmd": "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json",
+     "cmd": "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A02/euthyphro/burnet_speakers.json",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 280,
@@ -32,11 +35,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "euthyphro": {
-     "path": "/tmp/anagnosis_out/ac6a4532b802/euthyphro/A05/euthyphro/speakers.log",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A05/euthyphro/speakers.log",
      "sha": "b4e7d16f1ea7"
     }
    },
-   "run_id": "ccf22263115b",
+   "run_id": "b64b21360549",
    "sources": {
     "perseus_grc": {
      "sha": "45ea0a0f2951"
@@ -46,17 +49,21 @@
   {
    "checked": 280,
    "cmd": [
-    "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json"
+    "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A02/euthyphro/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
    "expected": 280,
    "found": 1,
+   "imports": {
+    "tools/speaker_align.py": "e028ff36272a",
+    "tools/speaker_check.py": "fe7cab298971"
+   },
    "name": "speech_cuts",
    "parts": {
     "euthyphro": {
      "checked": 280,
-     "cmd": "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_out/ac6a4532b802/euthyphro/A02/euthyphro/burnet_speakers.json",
+     "cmd": "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A02/euthyphro/burnet_speakers.json",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 280,
@@ -68,11 +75,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "euthyphro": {
-     "path": "/tmp/anagnosis_out/ac6a4532b802/euthyphro/A05/euthyphro/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A05/euthyphro/speech_cuts.log",
      "sha": "bdf3d95d8361"
     }
    },
-   "run_id": "ccf22263115b",
+   "run_id": "b64b21360549",
    "sources": {
     "perseus_grc": {
      "sha": "45ea0a0f2951"
@@ -88,6 +95,10 @@
    "exit": 0,
    "expected": 280,
    "found": 56,
+   "imports": {
+    "tools/speaker_check.py": "fe7cab298971",
+    "tools/tr_align.py": "1cd68bf9783c"
+   },
    "name": "cuts",
    "parts": {
     "euthyphro": {
@@ -96,23 +107,24 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 280,
-     "key": "bb0361b5ec43",
-     "log_sha": "d5b0fa06f80c"
+     "key": "86652cb50abc",
+     "log_sha": "3f23b0149fe9",
+     "reused": "disk"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "euthyphro": {
-     "path": "/tmp/anagnosis_out/ac6a4532b802/euthyphro/A05/euthyphro/cuts.log",
-     "sha": "d5b0fa06f80c"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A05/euthyphro/cuts.log",
+     "sha": "3f23b0149fe9"
     }
    },
-   "run_id": "ccf22263115b",
+   "run_id": "b64b21360549",
    "sources": {}
   }
  ],
- "run_id": "ccf22263115b",
+ "run_id": "b64b21360549",
  "snapshot": {
   "sections": {
    "-": "e274a87385fb"
@@ -190,7 +202,7 @@
    "en:9e": "56dadcbee819",
    "ka:10a": "5754e74b3d47",
    "ka:10b": "c06cbc07e02f",
-   "ka:10c": "4d8f6fc452ba",
+   "ka:10c": "fb8f3c0df004",
    "ka:10d": "a111df2288a2",
    "ka:10e": "c70d1a23de40",
    "ka:11a": "a153775c7094",
@@ -230,7 +242,7 @@
    "ka:3e": "e2d811f86db9",
    "ka:4a": "50927ead4779",
    "ka:4b": "4ab695d03a3b",
-   "ka:4c": "89f1e723858b",
+   "ka:4c": "e151025a67a5",
    "ka:4d": "fd9401ecd834",
    "ka:4e": "b0057eaebd0c",
    "ka:5a": "e7b113d1a6dc",
@@ -238,7 +250,7 @@
    "ka:5c": "58fbad6d4c85",
    "ka:5d": "2e74768acc20",
    "ka:5e": "0a9159b6b4fb",
-   "ka:6a": "6edd56970c01",
+   "ka:6a": "71cd40594b12",
    "ka:6b": "01bb978c253b",
    "ka:6c": "e77c35396560",
    "ka:6d": "e8941a07c4ee",
@@ -276,12 +288,12 @@
    "ru2:13a": "98cbc45e48f4",
    "ru2:13b": "5e904342da07",
    "ru2:13c": "f25667d9f1a5",
-   "ru2:13d": "7c7e39ff9ac4",
+   "ru2:13d": "9cf216656bc4",
    "ru2:13e": "bf5912918bc5",
    "ru2:14a": "2384dd085c60",
-   "ru2:14b": "5f605fdf15e1",
+   "ru2:14b": "59c46846ec00",
    "ru2:14c": "20871d193847",
-   "ru2:14d": "c689cd93b32d",
+   "ru2:14d": "00e1f5fcba9e",
    "ru2:14e": "769595445bba",
    "ru2:15a": "f5b1c1360e1e",
    "ru2:15b": "69a366c6d1a5",
@@ -293,11 +305,11 @@
    "ru2:2b": "8159b63f976b",
    "ru2:2c": "70114307d77d",
    "ru2:2d": "13a8dd9cce1e",
-   "ru2:3a": "792744df75d0",
+   "ru2:3a": "8d0574586f84",
    "ru2:3b": "33a153d4dad7",
    "ru2:3c": "9cbf4529fdea",
    "ru2:3d": "9357acc85b66",
-   "ru2:3e": "f11f01aeaa51",
+   "ru2:3e": "c424d3eed9e6",
    "ru2:4a": "891bf11148e4",
    "ru2:4b": "24b9fb9abb8b",
    "ru2:4c": "66b2c9c00975",

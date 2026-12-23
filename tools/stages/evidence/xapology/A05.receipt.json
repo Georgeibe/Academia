@@ -1,11 +1,11 @@
 {
- "commit": "02626e3f",
+ "commit": "d961cd12",
  "data": {
-  "xapology.json": "b3118ef0f591"
+  "xapology.json": "b9ea03131ec7"
  },
  "date": "2026-12-23",
- "items_sha": "92618b022902",
- "mode": "full",
+ "items_sha": "83f80ea75bcc",
+ "mode": "delta",
  "producers": [
   {
    "checked": 102,
@@ -16,6 +16,10 @@
    "exit": 0,
    "expected": 102,
    "found": 12,
+   "imports": {
+    "tools/speaker_check.py": "fe7cab298971",
+    "tools/tr_align.py": "1cd68bf9783c"
+   },
    "name": "cuts",
    "parts": {
     "xapology": {
@@ -24,28 +28,27 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 102,
-     "key": "4e8518ef4236",
-     "log_sha": "fc76164ad5a9",
-     "reused": "disk"
+     "key": "a436ee788a48",
+     "log_sha": "97f8d70131ae"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "xapology": {
-     "path": "/tmp/anagnosis_stages/bd3dc79f882f/xapology/A05/xapology/cuts.log",
-     "sha": "fc76164ad5a9"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/xapology/A05/xapology/cuts.log",
+     "sha": "97f8d70131ae"
     }
    },
-   "run_id": "224267c386e4",
+   "run_id": "aa4f45b00fe8",
    "sources": {}
   }
  ],
- "run_id": "224267c386e4",
+ "run_id": "aa4f45b00fe8",
  "snapshot": {
   "greek": {
    "1.1": "21e8353b7a24",
-   "1.10": "43a137a2bf5b",
+   "1.10": "c5ce026ad4ab",
    "1.11": "6839dd33c3ec",
    "1.12": "595bcba18513",
    "1.13": "1b6f2f33c9ad",
@@ -54,15 +57,15 @@
    "1.16": "88f2ed00ca00",
    "1.17": "87276fbe7fa9",
    "1.18": "903e255adc12",
-   "1.19": "1299d05e7bf9",
+   "1.19": "3a3ea0c90ca1",
    "1.2": "caddbfd98a81",
    "1.20": "1bdac8e6643f",
-   "1.21": "2e10290ed976",
+   "1.21": "6feb498342dc",
    "1.22": "f24bf2ea58bf",
    "1.23": "102e5a93de60",
    "1.24": "ca54ba1808c3",
    "1.25": "ae9641c7a1fe",
-   "1.26": "210acdd99703",
+   "1.26": "17b0e72138a0",
    "1.27": "19fb13e60536",
    "1.28": "39c47f2acba3",
    "1.29": "399eaea12697",
@@ -73,9 +76,9 @@
    "1.33": "6e753d027057",
    "1.34": "c7f4ab1b2307",
    "1.4": "876a41aa149a",
-   "1.5": "cfa116a0623c",
+   "1.5": "776f227ec932",
    "1.6": "d166cea5df9c",
-   "1.7": "e85964cf67dc",
+   "1.7": "c9e29e389c56",
    "1.8": "17f24281f6ab",
    "1.9": "9ac22b14a9b7"
   },
@@ -146,7 +149,7 @@
    "ka:1.33": "e10efb073e3c",
    "ka:1.34": "fd7caf3d9f80",
    "ka:1.4": "8cb1703157f1",
-   "ka:1.5": "2b7f62ccf589",
+   "ka:1.5": "34c4bcbca141",
    "ka:1.6": "8b0f16d8e404",
    "ka:1.7": "31cf3151a520",
    "ka:1.8": "d14e05aae2ed",
@@ -182,7 +185,7 @@
    "ru:1.4": "b2358006a6b3",
    "ru:1.5": "f6642e08f5f1",
    "ru:1.6": "5a5345e55320",
-   "ru:1.7": "474d2192f5a0",
+   "ru:1.7": "9ac3f7ac1f89",
    "ru:1.8": "509ffa5a0413",
    "ru:1.9": "ef3dd973245d"
   }

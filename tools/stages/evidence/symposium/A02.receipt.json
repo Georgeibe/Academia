@@ -1,31 +1,35 @@
 {
- "commit": "330b2acc",
+ "commit": "d961cd12",
  "data": {
-  "symposium.json": "bde4128b69ad"
+  "symposium.json": "20186c7eb4cf"
  },
  "date": "2026-12-23",
- "items_sha": "1d752c7940c2",
+ "items_sha": "62276965f2df",
  "mode": "delta",
  "producers": [
   {
-   "checked": 9516,
+   "checked": 9537,
    "cmd": [
     "python3 tools/print_compare.py edition symposium /tmp/gt/canonical-greekLit/data/tlg0032/tlg004/tlg0032.tlg004.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/edition"
    ],
    "error": "",
    "exit": 0,
-   "expected": 9516,
-   "found": 4,
+   "expected": 9537,
+   "found": 3,
+   "imports": {
+    "tools/burnet_compare.py": "766f0df9873f",
+    "tools/print_compare.py": "fdf4db5ee02a"
+   },
    "name": "edition",
    "parts": {
     "symposium": {
-     "checked": 9516,
+     "checked": 9537,
      "cmd": "python3 tools/print_compare.py edition symposium /tmp/gt/canonical-greekLit/data/tlg0032/tlg004/tlg0032.tlg004.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/edition",
      "date": "2026-12-23",
      "exit": 0,
-     "expected": 9516,
-     "key": "0ee362962dd3",
-     "log_sha": "749347ea9df3"
+     "expected": 9537,
+     "key": "a17ebee2ae20",
+     "log_sha": "d562b5cc993f"
     }
    },
    "program": "tools/print_compare.py",
@@ -33,10 +37,10 @@
    "reports": {
     "symposium": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/edition.tsv",
-     "sha": "fc339b3e9965"
+     "sha": "7a28bad27742"
     }
    },
-   "run_id": "4d42f1cfbf64",
+   "run_id": "815aa5a23a17",
    "sources": {
     "perseus_grc": {
      "sha": "2d2e0c55fb42"
@@ -44,24 +48,28 @@
    }
   },
   {
-   "checked": 9516,
+   "checked": 9536,
    "cmd": [
     "python3 tools/print_compare.py compare symposium /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/print"
    ],
    "error": "",
    "exit": 0,
-   "expected": 9516,
-   "found": 552,
+   "expected": 9536,
+   "found": 551,
+   "imports": {
+    "tools/burnet_compare.py": "766f0df9873f",
+    "tools/print_compare.py": "fdf4db5ee02a"
+   },
    "name": "print",
    "parts": {
     "symposium": {
-     "checked": 9516,
+     "checked": 9536,
      "cmd": "python3 tools/print_compare.py compare symposium /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/print",
      "date": "2026-12-23",
      "exit": 0,
-     "expected": 9516,
-     "key": "7a45dcc3a1d8",
-     "log_sha": "c94aa53f3932"
+     "expected": 9536,
+     "key": "4ffe4a341ea1",
+     "log_sha": "bfd3e07e9261"
     }
    },
    "program": "tools/print_compare.py",
@@ -69,10 +77,10 @@
    "reports": {
     "symposium": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/print.tsv",
-     "sha": "06cffd86d683"
+     "sha": "762d8cb7536d"
     }
    },
-   "run_id": "4d42f1cfbf64",
+   "run_id": "815aa5a23a17",
    "sources": {
     "print_scans": {
      "sha": "23a0144a2f79"
@@ -80,24 +88,28 @@
    }
   },
   {
-   "checked": 9516,
+   "checked": 9536,
    "cmd": [
     "python3 tools/print_compare.py punct symposium /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg004/tlg0032.tlg004.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/punct"
    ],
    "error": "",
    "exit": 0,
-   "expected": 9516,
-   "found": 444,
+   "expected": 9536,
+   "found": 439,
+   "imports": {
+    "tools/burnet_compare.py": "766f0df9873f",
+    "tools/print_compare.py": "fdf4db5ee02a"
+   },
    "name": "punct",
    "parts": {
     "symposium": {
-     "checked": 9516,
+     "checked": 9536,
      "cmd": "python3 tools/print_compare.py punct symposium /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg004/tlg0032.tlg004.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/punct",
      "date": "2026-12-23",
      "exit": 0,
-     "expected": 9516,
-     "key": "3fb54806d2c4",
-     "log_sha": "ce1952777f2a"
+     "expected": 9536,
+     "key": "6d0442a124ef",
+     "log_sha": "0dc8d98502f9"
     }
    },
    "program": "tools/print_compare.py",
@@ -105,10 +117,10 @@
    "reports": {
     "symposium": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/symposium/A02/symposium/punct.tsv",
-     "sha": "8df169496d92"
+     "sha": "6442125e8439"
     }
    },
-   "run_id": "4d42f1cfbf64",
+   "run_id": "815aa5a23a17",
    "sources": {
     "perseus_grc": {
      "sha": "2d2e0c55fb42"
@@ -119,7 +131,7 @@
    }
   }
  ],
- "run_id": "4d42f1cfbf64",
+ "run_id": "815aa5a23a17",
  "snapshot": {
   "greek": {
    "1.1": "5acd88e15743",
@@ -144,7 +156,7 @@
    "2.12": "0a6a89c46017",
    "2.13": "ab0718251676",
    "2.14": "2587eb8edbe7",
-   "2.15": "fbcbe31b21a9",
+   "2.15": "7b79b4da2e7b",
    "2.16": "d48e5f761979",
    "2.17": "955913e6b17c",
    "2.18": "3c59d4d007c0",
@@ -160,15 +172,15 @@
    "2.27": "9355b5e38a74",
    "2.3": "106af0e4d486",
    "2.4": "19e9e350c883",
-   "2.5": "bd583d95bc0b",
+   "2.5": "cf20f73973c2",
    "2.6": "534825eed6bc",
    "2.7": "796e0a81c2a8",
    "2.8": "1d2455f0d63b",
    "2.9": "179671f16183",
    "3.1": "fa069fda63e7",
    "3.10": "63bd79c260d1",
-   "3.11": "31cbf8e3d9ff",
-   "3.12": "737aaaad4dd3",
+   "3.11": "16f64c49ff66",
+   "3.12": "dc1c3431032c",
    "3.13": "096956e34c0c",
    "3.14": "2f379ed26c30",
    "3.2": "abfce6b1502f",
@@ -189,19 +201,19 @@
    "4.16": "5850558b5a3b",
    "4.17": "f93035e4bfd8",
    "4.18": "b33202ac5893",
-   "4.19": "1e6555bff7a2",
+   "4.19": "b912447acbf6",
    "4.2": "c466587f0056",
    "4.20": "ed7c75186a49",
    "4.21": "185db74bde3c",
    "4.22": "434d00888f84",
    "4.23": "612f7f8eac2f",
-   "4.24": "d27b6659f756",
+   "4.24": "897992537198",
    "4.25": "5f76cb724a8d",
-   "4.26": "e38e13589655",
+   "4.26": "12f2d51d885d",
    "4.27": "9c0f79a4b71c",
-   "4.28": "646bbfafec58",
+   "4.28": "17c59fce8333",
    "4.29": "a2eec2c3b38e",
-   "4.3": "8c92fc8ff215",
+   "4.3": "0c63f7536b1c",
    "4.30": "2842f1d4ac66",
    "4.31": "026cc5b09ff6",
    "4.32": "9b3114b591e9",
@@ -209,7 +221,7 @@
    "4.34": "e38528b1c1cf",
    "4.35": "c6a3c8be369e",
    "4.36": "2ebcae9b4dfd",
-   "4.37": "ae62593303ae",
+   "4.37": "5fcacf61edcd",
    "4.38": "e438fafe4056",
    "4.39": "4af79eb7ea50",
    "4.4": "bfbe747c646c",
@@ -268,7 +280,7 @@
    "7.3": "26a8b31857fd",
    "7.4": "90abce784fdd",
    "7.5": "28c4dfd12d37",
-   "8.1": "b84d9be698d8",
+   "8.1": "4ea3f962d3de",
    "8.10": "db934174997c",
    "8.11": "663709698be8",
    "8.12": "518705badde8",
@@ -296,7 +308,7 @@
    "8.32": "3d1eb3c3377d",
    "8.33": "5620d8bb5111",
    "8.34": "04839675d058",
-   "8.35": "54c0b25739e5",
+   "8.35": "0df03941945a",
    "8.36": "3edd17821616",
    "8.37": "b36dc63e3d62",
    "8.38": "13e5e2a37e81",
@@ -316,7 +328,7 @@
    "9.3": "1ae8822331a0",
    "9.4": "0f9d5608272c",
    "9.5": "1fb3ea2eb004",
-   "9.6": "8f2d485989a3",
+   "9.6": "93f170ccf889",
    "9.7": "055a0d1ab1de"
   }
  }

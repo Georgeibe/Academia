@@ -1,16 +1,16 @@
 {
- "commit": "9c3f0b90",
+ "commit": "d961cd12",
  "data": {
-  "anabasis-1.json": "6b2616cadfff",
-  "anabasis-2.json": "052a7a0bf210",
-  "anabasis-3.json": "10e5961ce71c",
-  "anabasis-4.json": "5aed33b876e3",
-  "anabasis-5.json": "9d2d697fe264",
-  "anabasis-6.json": "148a6e71b0e8",
-  "anabasis-7.json": "906ed5413957"
+  "anabasis-1.json": "2d2ccfd076b9",
+  "anabasis-2.json": "2c6f8959cbe6",
+  "anabasis-3.json": "bc8752a7f76d",
+  "anabasis-4.json": "cfe8955e24a7",
+  "anabasis-5.json": "e431bf6cbc35",
+  "anabasis-6.json": "6674edb37953",
+  "anabasis-7.json": "39b327d1f878"
  },
- "date": "2026-12-22",
- "items_sha": "81b8ff7a6c1c",
+ "date": "2026-12-23",
+ "items_sha": "497e4d7ac584",
  "mode": "delta",
  "producers": [
   {
@@ -27,117 +27,114 @@
    "error": "",
    "exit": 0,
    "expected": 4407,
-   "found": 196,
+   "found": 193,
+   "imports": {
+    "tools/speaker_check.py": "fe7cab298971",
+    "tools/tr_align.py": "1cd68bf9783c"
+   },
    "name": "cuts",
    "parts": {
     "anabasis-1": {
      "checked": 615,
      "cmd": "python3 tools/tr_align.py --greek anabasis-1",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 615,
-     "key": "d335650f82ac",
-     "log_sha": "a0c2a21d4a73",
-     "reused": "disk"
+     "key": "975fcc6a197d",
+     "log_sha": "fb8cf822ffc6"
     },
     "anabasis-2": {
      "checked": 519,
      "cmd": "python3 tools/tr_align.py --greek anabasis-2",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 519,
-     "key": "d335650f82ac",
-     "log_sha": "cd4ed6c966f4",
-     "reused": "disk"
+     "key": "975fcc6a197d",
+     "log_sha": "dd988e7ba4b8"
     },
     "anabasis-3": {
      "checked": 519,
      "cmd": "python3 tools/tr_align.py --greek anabasis-3",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 519,
-     "key": "d335650f82ac",
-     "log_sha": "5f711d65c2bf",
-     "reused": "disk"
+     "key": "975fcc6a197d",
+     "log_sha": "a79dff3960be"
     },
     "anabasis-4": {
      "checked": 690,
      "cmd": "python3 tools/tr_align.py --greek anabasis-4",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 690,
-     "key": "d335650f82ac",
-     "log_sha": "1e419c7f19b0",
-     "reused": "disk"
+     "key": "975fcc6a197d",
+     "log_sha": "96ef3dfd711a"
     },
     "anabasis-5": {
      "checked": 657,
      "cmd": "python3 tools/tr_align.py --greek anabasis-5",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 657,
-     "key": "d335650f82ac",
-     "log_sha": "c126755e845d",
-     "reused": "disk"
+     "key": "975fcc6a197d",
+     "log_sha": "0c9a96fc0251"
     },
     "anabasis-6": {
      "checked": 525,
      "cmd": "python3 tools/tr_align.py --greek anabasis-6",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 525,
-     "key": "d335650f82ac",
-     "log_sha": "1d5035e4acff",
-     "reused": "disk"
+     "key": "975fcc6a197d",
+     "log_sha": "6df010f268d6"
     },
     "anabasis-7": {
      "checked": 882,
      "cmd": "python3 tools/tr_align.py --greek anabasis-7",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "exit": 0,
      "expected": 882,
-     "key": "d335650f82ac",
-     "log_sha": "08cbf75328f7",
-     "reused": "disk"
+     "key": "975fcc6a197d",
+     "log_sha": "98b9356e6b56"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "anabasis-1": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A05/anabasis-1/cuts.log",
-     "sha": "a0c2a21d4a73"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A05/anabasis-1/cuts.log",
+     "sha": "fb8cf822ffc6"
     },
     "anabasis-2": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A05/anabasis-2/cuts.log",
-     "sha": "cd4ed6c966f4"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A05/anabasis-2/cuts.log",
+     "sha": "dd988e7ba4b8"
     },
     "anabasis-3": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A05/anabasis-3/cuts.log",
-     "sha": "5f711d65c2bf"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A05/anabasis-3/cuts.log",
+     "sha": "a79dff3960be"
     },
     "anabasis-4": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A05/anabasis-4/cuts.log",
-     "sha": "1e419c7f19b0"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A05/anabasis-4/cuts.log",
+     "sha": "96ef3dfd711a"
     },
     "anabasis-5": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A05/anabasis-5/cuts.log",
-     "sha": "c126755e845d"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A05/anabasis-5/cuts.log",
+     "sha": "0c9a96fc0251"
     },
     "anabasis-6": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A05/anabasis-6/cuts.log",
-     "sha": "1d5035e4acff"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A05/anabasis-6/cuts.log",
+     "sha": "6df010f268d6"
     },
     "anabasis-7": {
-     "path": "/tmp/anagnosis_stages/ac6a4532b802/anabasis/A05/anabasis-7/cuts.log",
-     "sha": "08cbf75328f7"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A05/anabasis-7/cuts.log",
+     "sha": "98b9356e6b56"
     }
    },
-   "run_id": "f120b2373026",
+   "run_id": "812518fdd62d",
    "sources": {}
   }
  ],
- "run_id": "f120b2373026",
+ "run_id": "812518fdd62d",
  "snapshot": {
   "greek": {
    "1:1.1": "cac18b1ffeaa",
@@ -2093,7 +2090,7 @@
    "1:ru:3.12": "5f51c5e74291",
    "1:ru:3.13": "c5e729204cad",
    "1:ru:3.14": "4489290a9bdb",
-   "1:ru:3.15": "54ef2f85f739",
+   "1:ru:3.15": "6ef0a8faaf61",
    "1:ru:3.16": "c110ed5a6e4c",
    "1:ru:3.17": "be7567a0a27d",
    "1:ru:3.18": "ddff8acc0114",
@@ -2171,7 +2168,7 @@
    "1:ru:7.3": "74f8dec81c55",
    "1:ru:7.4": "09de82782391",
    "1:ru:7.5": "c578fe0a9031",
-   "1:ru:7.6": "17e5af64d41e",
+   "1:ru:7.6": "778fe1884187",
    "1:ru:7.7": "8c91acd767c0",
    "1:ru:7.8": "47669089ec23",
    "1:ru:7.9": "4b414b2d7a5a",
@@ -2581,7 +2578,7 @@
    "2:ka:6.7": "92b3db01a232",
    "2:ka:6.8": "c3aa4900a762",
    "2:ka:6.9": "8b0e16c25318",
-   "2:ru:1.1": "9c1ccdbbf0a6",
+   "2:ru:1.1": "0dbd54d90f51",
    "2:ru:1.10": "b815a899b586",
    "2:ru:1.11": "d27b48b71d66",
    "2:ru:1.12": "338d04e5e3d0",
@@ -5724,8 +5721,8 @@
    "7:ka:8.22": "e65e690792ef",
    "7:ka:8.23": "9a9714b52d56",
    "7:ka:8.24": "72c85d33b220",
-   "7:ka:8.25": "27f9829dfe9b",
-   "7:ka:8.26": "d1ec20751a4e",
+   "7:ka:8.25": "cb68984ed3a6",
+   "7:ka:8.26": "6ce0566345c2",
    "7:ka:8.3": "5d4cbda39ca6",
    "7:ka:8.4": "9b7156479202",
    "7:ka:8.5": "974a804bb57d",
@@ -6018,8 +6015,8 @@
    "7:ru:8.22": "bf871c81b7ec",
    "7:ru:8.23": "61fc0d1d4eee",
    "7:ru:8.24": "cd0c0ed0060b",
-   "7:ru:8.25": "0d9de45d1183",
-   "7:ru:8.26": "09574d5b18ad",
+   "7:ru:8.25": "1097d5b3e8f8",
+   "7:ru:8.26": "5edbc2cd741b",
    "7:ru:8.3": "d0d5f752e974",
    "7:ru:8.4": "ff22508912ef",
    "7:ru:8.5": "1b55558e579b",

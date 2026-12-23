@@ -1,26 +1,29 @@
 {
- "commit": "85348d85",
+ "commit": "d961cd12",
  "data": {
-  "hippiasmajor.json": "b315e76ff2ad"
+  "hippiasmajor.json": "3c1616477083"
  },
  "date": "2026-12-23",
- "items_sha": "b5bb7a7cd002",
+ "items_sha": "3705603ffeaa",
  "mode": "delta",
  "producers": [
   {
    "checked": 476,
    "cmd": [
-    "python3 tools/speaker_check.py hippiasmajor /tmp/anagnosis_out/ac6a4532b802/hippiasmajor/A02/hippiasmajor/burnet_speakers.json"
+    "python3 tools/speaker_check.py hippiasmajor /tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A02/hippiasmajor/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
    "expected": 476,
    "found": 6,
+   "imports": {
+    "tools/speaker_check.py": "fe7cab298971"
+   },
    "name": "speakers",
    "parts": {
     "hippiasmajor": {
      "checked": 476,
-     "cmd": "python3 tools/speaker_check.py hippiasmajor /tmp/anagnosis_out/ac6a4532b802/hippiasmajor/A02/hippiasmajor/burnet_speakers.json",
+     "cmd": "python3 tools/speaker_check.py hippiasmajor /tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A02/hippiasmajor/burnet_speakers.json",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 476,
@@ -32,11 +35,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "hippiasmajor": {
-     "path": "/tmp/anagnosis_out/ac6a4532b802/hippiasmajor/A05/hippiasmajor/speakers.log",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A05/hippiasmajor/speakers.log",
      "sha": "a26a2e6374ae"
     }
    },
-   "run_id": "12e050809a61",
+   "run_id": "cdb86191971d",
    "sources": {
     "perseus_grc": {
      "sha": "1bb54eee5e5b"
@@ -46,17 +49,21 @@
   {
    "checked": 476,
    "cmd": [
-    "python3 tools/speaker_align.py hippiasmajor /tmp/anagnosis_out/ac6a4532b802/hippiasmajor/A02/hippiasmajor/burnet_speakers.json"
+    "python3 tools/speaker_align.py hippiasmajor /tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A02/hippiasmajor/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
    "expected": 476,
    "found": 5,
+   "imports": {
+    "tools/speaker_align.py": "e028ff36272a",
+    "tools/speaker_check.py": "fe7cab298971"
+   },
    "name": "speech_cuts",
    "parts": {
     "hippiasmajor": {
      "checked": 476,
-     "cmd": "python3 tools/speaker_align.py hippiasmajor /tmp/anagnosis_out/ac6a4532b802/hippiasmajor/A02/hippiasmajor/burnet_speakers.json",
+     "cmd": "python3 tools/speaker_align.py hippiasmajor /tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A02/hippiasmajor/burnet_speakers.json",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 476,
@@ -68,11 +75,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "hippiasmajor": {
-     "path": "/tmp/anagnosis_out/ac6a4532b802/hippiasmajor/A05/hippiasmajor/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A05/hippiasmajor/speech_cuts.log",
      "sha": "eea2cce9a8d2"
     }
    },
-   "run_id": "12e050809a61",
+   "run_id": "cdb86191971d",
    "sources": {
     "perseus_grc": {
      "sha": "1bb54eee5e5b"
@@ -87,7 +94,11 @@
    "error": "",
    "exit": 0,
    "expected": 476,
-   "found": 88,
+   "found": 90,
+   "imports": {
+    "tools/speaker_check.py": "fe7cab298971",
+    "tools/tr_align.py": "1cd68bf9783c"
+   },
    "name": "cuts",
    "parts": {
     "hippiasmajor": {
@@ -96,23 +107,24 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 476,
-     "key": "be3abbae5996",
-     "log_sha": "861cd074d001"
+     "key": "103e0f6da397",
+     "log_sha": "8fa321ae1b70",
+     "reused": "disk"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "hippiasmajor": {
-     "path": "/tmp/anagnosis_out/ac6a4532b802/hippiasmajor/A05/hippiasmajor/cuts.log",
-     "sha": "861cd074d001"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A05/hippiasmajor/cuts.log",
+     "sha": "8fa321ae1b70"
     }
    },
-   "run_id": "12e050809a61",
+   "run_id": "cdb86191971d",
    "sources": {}
   }
  ],
- "run_id": "12e050809a61",
+ "run_id": "cdb86191971d",
  "snapshot": {
   "sections": {
    "-": "af984000fc95"
@@ -239,14 +251,14 @@
    "en:304e": "de6ed9b40002",
    "ka:281a": "13c931f32440",
    "ka:281b": "2c9d599de3f3",
-   "ka:281c": "d693ffcd662c",
+   "ka:281c": "4f68fbc72c46",
    "ka:281d": "2343fb801fcd",
    "ka:282a": "a85bca2cf1aa",
    "ka:282b": "99cd10e40bda",
    "ka:282c": "55072e30d731",
    "ka:282d": "f53ad09b9705",
-   "ka:282e": "b44672e30bb2",
-   "ka:283a": "2369cbde21b4",
+   "ka:282e": "5b2ac9517f86",
+   "ka:283a": "b460286a1fe9",
    "ka:283b": "0c40dc2c8486",
    "ka:283c": "e5359bb9f5f9",
    "ka:283d": "e537643b375e",
@@ -260,9 +272,9 @@
    "ka:285b": "2d88e991844f",
    "ka:285c": "c8bf1303127b",
    "ka:285d": "bfa4a178f768",
-   "ka:285e": "444b4b56bd85",
+   "ka:285e": "11cca6b29704",
    "ka:286a": "243fb7b34ce7",
-   "ka:286b": "1b908946eaab",
+   "ka:286b": "54dbc98a456f",
    "ka:286c": "1e14376366b4",
    "ka:286d": "e6c99dca569b",
    "ka:286e": "b9a1a488b625",
@@ -278,7 +290,7 @@
    "ka:288e": "97e247b7e348",
    "ka:289a": "798b7ab8dd95",
    "ka:289b": "a818d99b6527",
-   "ka:289c": "d22f68edb8dd",
+   "ka:289c": "1a57777620ed",
    "ka:289d": "fd3c7dd197fe",
    "ka:289e": "b1ed5cca3354",
    "ka:290a": "fd1e2b2fc2db",
@@ -290,7 +302,7 @@
    "ka:291b": "5d85b0d2c636",
    "ka:291c": "a15a1c02b410",
    "ka:291d": "fd4c4bb21f4b",
-   "ka:291e": "bf13eb98e1d6",
+   "ka:291e": "b2d3fcb5b8b4",
    "ka:292a": "cfdea4b633ba",
    "ka:292b": "c6c8827b58c4",
    "ka:292c": "4ee6ac44c7a5",
@@ -306,8 +318,8 @@
    "ka:294c": "110624929fe3",
    "ka:294d": "d16ec8161bc8",
    "ka:294e": "4aca32f4b1db",
-   "ka:295a": "7cb9b34835e0",
-   "ka:295b": "76bc81a6692e",
+   "ka:295a": "80dfae7d4d77",
+   "ka:295b": "efc0db005f0b",
    "ka:295c": "c6c900b2c946",
    "ka:295d": "4a4ffc31b3de",
    "ka:295e": "1bc95801d440",
@@ -317,13 +329,13 @@
    "ka:296d": "e0ad4ca564da",
    "ka:296e": "9098ca3718ec",
    "ka:297a": "eced91c9b8df",
-   "ka:297b": "ae116275c696",
+   "ka:297b": "c1d2f2306738",
    "ka:297c": "5c3b182e2794",
-   "ka:297d": "56937ffc6049",
+   "ka:297d": "59a6f593a93f",
    "ka:297e": "86abb79916b8",
    "ka:298a": "cebe4f870a41",
    "ka:298b": "a9c8840bcf4c",
-   "ka:298c": "9fb3f349c9b1",
+   "ka:298c": "61788f6271f9",
    "ka:298d": "f0ccb932f6a1",
    "ka:298e": "fa0fbd009252",
    "ka:299a": "741f08f8e634",
@@ -341,9 +353,9 @@
    "ka:301c": "5a8b28744630",
    "ka:301d": "9c621a3cf7dd",
    "ka:301e": "44b8f4ec8ca9",
-   "ka:302a": "1b32bc135116",
-   "ka:302b": "542adfd0f7c3",
-   "ka:302c": "535755affa08",
+   "ka:302a": "3edd7e9f1a9e",
+   "ka:302b": "1694e1380820",
+   "ka:302c": "c4fa0202151a",
    "ka:302d": "13de99284cda",
    "ka:302e": "ce515ffb52bf",
    "ka:303a": "92b9c81e0c79",
@@ -355,7 +367,7 @@
    "ka:304b": "068218e010ee",
    "ka:304c": "e277f2da9ad8",
    "ka:304d": "41d1f420f110",
-   "ka:304e": "06ffd8d275b7",
+   "ka:304e": "d17a1562a488",
    "ru2:281a": "ccc60502764c",
    "ru2:281b": "79d065f302c0",
    "ru2:281c": "225cf75ad85c",
@@ -412,8 +424,8 @@
    "ru2:291e": "976fe4e63086",
    "ru2:292a": "d81563ea3f45",
    "ru2:292b": "950b0f948509",
-   "ru2:292c": "a7549c336939",
-   "ru2:292d": "f55ccd88786a",
+   "ru2:292c": "0cf0e7ba90f9",
+   "ru2:292d": "ec0f97b5c87c",
    "ru2:292e": "537dea4bfe07",
    "ru2:293a": "3c03e0579bd7",
    "ru2:293b": "40a0d704a0c4",
@@ -448,12 +460,12 @@
    "ru2:299a": "153bc10036b9",
    "ru2:299b": "1891b13a6135",
    "ru2:299c": "910eb67e4669",
-   "ru2:299d": "79878f49b73e",
+   "ru2:299d": "fe2694decab7",
    "ru2:299e": "abfe3f90dbdb",
    "ru2:300a": "0a726fdd4ec0",
    "ru2:300b": "4166e8d3c18b",
    "ru2:300c": "a39cbda196b8",
-   "ru2:300d": "988e91d85b3f",
+   "ru2:300d": "975e1230e3ae",
    "ru2:300e": "2e4d24ed995c",
    "ru2:301a": "50a51b1e786a",
    "ru2:301b": "647c43ceceaa",
@@ -461,8 +473,8 @@
    "ru2:301d": "be1cd46937ed",
    "ru2:301e": "e465e6a9c8c3",
    "ru2:302a": "5547829aa188",
-   "ru2:302b": "0dccddad8010",
-   "ru2:302c": "11a1bfb240b6",
+   "ru2:302b": "487cba1c0313",
+   "ru2:302c": "191bf4399cb5",
    "ru2:302d": "53ab3beaf5c2",
    "ru2:302e": "b3ce1c8a15da",
    "ru2:303a": "4c6e369a1782",

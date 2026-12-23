@@ -1,0 +1,6 @@
+# Borders between sections of a translation
+Each item: a program suspects that the border ‖ between two sections of the translation does not stand where the border ‖ of the Greek sections stands. Judge by the words: does the translation of the SECOND section begin with what answers the first Greek words after ‖, and the first end with what answers the last Greek words before ‖?
+- Word order of the language is no fault: a word or two that must stand on the other side for the grammar stay (`stays`). A whole clause, sentence, speech or speaker's change on the wrong side = `moves`: give the exact first six words with which the second section should begin.
+- Georgian Apology (cut:apology:ka): the translator's own marks: always `stays` with the remark "translator's own mark", unless a whole sentence is on the wrong side: then `stays` with the remark which one.
+- The program is mostly wrong (it counts lengths).
+Answer, TAB-separated, one line per item in order: `ID<TAB>stays | moves<TAB>first words of the second section as they should be (only for moves)<TAB>reason: the Greek words and their answer`. Last line `END<TAB>number`. Read only the sheet. Final message: counts and every `moves`. Short.

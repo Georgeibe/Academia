@@ -1,17 +1,17 @@
 {
- "commit": "330b2acc",
+ "commit": "d961cd12",
  "data": {
-  "cyropaedia-1.json": "9c008ec72374",
-  "cyropaedia-2.json": "78e3ddce4507",
-  "cyropaedia-3.json": "70feae14a0cc",
-  "cyropaedia-4.json": "55470c9fc404",
-  "cyropaedia-5.json": "9c7b707882a6",
-  "cyropaedia-6.json": "a2307f7c56f2",
-  "cyropaedia-7.json": "f77a01ebddb5",
-  "cyropaedia-8.json": "76524d256d28"
+  "cyropaedia-1.json": "c7ee323e1bf9",
+  "cyropaedia-2.json": "ffc59956c08b",
+  "cyropaedia-3.json": "b4c2ee2a8537",
+  "cyropaedia-4.json": "5f2f80ad451b",
+  "cyropaedia-5.json": "0985d1935440",
+  "cyropaedia-6.json": "aa590b2659a1",
+  "cyropaedia-7.json": "244f5f745382",
+  "cyropaedia-8.json": "3bd809945626"
  },
  "date": "2026-12-23",
- "items_sha": "f915379cb4b7",
+ "items_sha": "ce1c32ea7621",
  "mode": "delta",
  "producers": [
   {
@@ -29,7 +29,7 @@
    "error": "",
    "exit": 0,
    "expected": 10744,
-   "found": 748,
+   "found": 747,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
@@ -41,7 +41,7 @@
     },
     "cyropaedia-2": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A08/cyropaedia-2/new_lemmas.tsv",
-     "sha": "14b3d96634ff"
+     "sha": "b0bdb23833f7"
     },
     "cyropaedia-3": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A08/cyropaedia-3/new_lemmas.tsv",
@@ -61,18 +61,18 @@
     },
     "cyropaedia-7": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A08/cyropaedia-7/new_lemmas.tsv",
-     "sha": "56f458e0370e"
+     "sha": "f25b4f40abd3"
     },
     "cyropaedia-8": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A08/cyropaedia-8/new_lemmas.tsv",
      "sha": "2346307b3404"
     }
    },
-   "run_id": "409c2ec749e1",
+   "run_id": "285fb62e1fdc",
    "sources": {}
   }
  ],
- "run_id": "409c2ec749e1",
+ "run_id": "285fb62e1fdc",
  "snapshot": {
   "lemmas": {
    "1:G": "a5c48b47bedd",
@@ -2588,6 +2588,7 @@
    "2:ἅτε": "31e57e4f7b97",
    "2:ἆθλον": "8b34947f1aa1",
    "2:ἆρα": "a61af767889c",
+   "2:Ἀγλαϊτάδας": "89c448671106",
    "2:Ἀγλαϊτάς": "d545a84f7f52",
    "2:Ἀράβιος": "8c826bc95577",
    "2:Ἀρίβαιος": "22a6f78ff6cf",
@@ -4055,6 +4056,7 @@
    "3:ῥίπτω": "fd3cda17e96f",
    "3:ῥώμη": "ad3f0f182835",
    "3:ῥᾴδιος": "76e0cd5e5fd3",
+   "4:G": "a5c48b47bedd",
    "4:Βάκτριος": "dd648c25aae4",
    "4:Γωβρύας": "e45978bae6ee",
    "4:Ζεύς": "aba573f4a0ad",

@@ -1,10 +1,10 @@
 {
- "commit": "330b2acc",
+ "commit": "d961cd12",
  "data": {
-  "laches.json": "90b97adacedb"
+  "laches.json": "1f512440392d"
  },
  "date": "2026-12-23",
- "items_sha": "4fa5c7b6e35f",
+ "items_sha": "ed65d256e71a",
  "mode": "delta",
  "producers": [
   {
@@ -16,6 +16,9 @@
    "exit": 0,
    "expected": 7738,
    "found": 304,
+   "imports": {
+    "tools/morph_check.py": "513eea9446d2"
+   },
    "name": "morpheus",
    "parts": {
     "laches": {
@@ -24,7 +27,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 7738,
-     "key": "196f9e1ba5ff",
+     "key": "9c76d2e829be",
      "log_sha": "e252a66a11cc"
     }
    },
@@ -36,7 +39,7 @@
      "sha": "d759951b9551"
     }
    },
-   "run_id": "f5a92ad16456",
+   "run_id": "dfe8f8439aaf",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -52,6 +55,10 @@
    "exit": 0,
    "expected": 7738,
    "found": 113,
+   "imports": {
+    "tools/eval/lemming_six.py": "4cfdb9b700de",
+    "tools/safe_store.py": "41f46c54b504"
+   },
    "name": "lemming",
    "parts": {
     "laches": {
@@ -60,19 +67,19 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 7738,
-     "key": "397e86a0f448",
-     "log_sha": "18e36bf04c48"
+     "key": "cb7bcd6a6fe2",
+     "log_sha": "4a766694922f"
     }
    },
    "program": "tools/eval/lemming_six.py",
-   "program_sha": "7cc6b6702fda",
+   "program_sha": "4cfdb9b700de",
    "reports": {
     "laches": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/laches/A06/laches/lem_flagged.tsv",
      "sha": "a907706347d1"
     }
    },
-   "run_id": "f5a92ad16456",
+   "run_id": "dfe8f8439aaf",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -83,7 +90,7 @@
    }
   }
  ],
- "run_id": "f5a92ad16456",
+ "run_id": "dfe8f8439aaf",
  "snapshot": {
   "cards": {
    "178.1": "731bc789896b",
@@ -175,7 +182,7 @@
    "195.5": "ee10c8fef31c",
    "196.1": "0012da2b5308",
    "196.2": "e49e4102d369",
-   "196.3": "6e5585ab4d41",
+   "196.3": "fbf49f128393",
    "196.4": "8d683f13de26",
    "196.5": "33dfd87d3a8c",
    "197.1": "e089e356f0c1",
@@ -199,7 +206,7 @@
    "200.4": "b425178fc4fd",
    "200.5": "102534eadfc1",
    "201.1": "15a2418dd172",
-   "201.2": "6386caf4cf25",
+   "201.2": "fe1941ae4dac",
    "201.3": "02f239250a3a"
   }
  }

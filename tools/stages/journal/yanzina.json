@@ -1332,16 +1332,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "2bfe24f49b84",
+    "tools/provenance.py": "c5767dd5038a",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 2016,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "330b2acc",
+   "commit": "d961cd12",
    "data": {
-    "yanzina.json": "0641405b0be1"
+    "yanzina.json": "114acb2dc916"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/yanzina/A09.log",
@@ -1349,7 +1349,10 @@
     "provenance": 0,
     "python3 tools/test_provenance.py": 0
    },
-   "log_sha": "eca92c060976",
+   "imports": {
+    "tools/token_select.py": "7a4419426021"
+   },
+   "log_sha": "58dbbbb71618",
    "rules": {
     "tools/review_log.tsv": "2fdbf0b17f33"
    },
@@ -1795,11 +1798,11 @@
     "stages.py:syntax": "1986796dd725",
     "tools/alt_forms.py": "5d884c5d53ff",
     "tools/constructions.py": "ad227ae7b02d",
-    "tools/constructions_rules.py": "66029503ea20",
-    "tools/hortative.py": "83523fadb4a0",
+    "tools/constructions_rules.py": "9cbe472535ca",
+    "tools/hortative.py": "b8f053886fc4",
     "tools/idioms.py": "fcdc10b42194",
-    "tools/prep_cases.py": "0d4f3e2bd1e3",
-    "tools/roles.py": "4bdee0f9335d",
+    "tools/prep_cases.py": "b666e560ed55",
+    "tools/roles.py": "404e63e25d6c",
     "tools/test_data.py": "ac752a85c5c3"
    },
    "checked": {
@@ -1807,7 +1810,7 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 447
    },
-   "commit": "330b2acc",
+   "commit": "d961cd12",
    "data": {
     "yanzina.json": "114acb2dc916"
    },
@@ -1818,7 +1821,12 @@
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
-   "log_sha": "c1286ee9b0a8",
+   "imports": {
+    "tools/mixed_script.py": "c517bc520d0b",
+    "tools/test_alt_forms.py": "00bdde4a6ab5",
+    "tools/token_select.py": "7a4419426021"
+   },
+   "log_sha": "396f0e47cfe3",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",

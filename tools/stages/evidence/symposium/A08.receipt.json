@@ -1,21 +1,21 @@
 {
- "commit": "330b2acc",
+ "commit": "d961cd12",
  "data": {
-  "symposium.json": "bde4128b69ad"
+  "symposium.json": "20186c7eb4cf"
  },
  "date": "2026-12-23",
- "items_sha": "bd64af8994c3",
+ "items_sha": "07a655fe0af3",
  "mode": "delta",
  "producers": [
   {
-   "checked": 1472,
+   "checked": 1476,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 1472,
-   "found": 124,
+   "expected": 1476,
+   "found": 125,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
@@ -23,16 +23,17 @@
    "reports": {
     "symposium": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/symposium/A08/symposium/new_lemmas.tsv",
-     "sha": "f032559e4f81"
+     "sha": "64a3708fd790"
     }
    },
-   "run_id": "07962dd953fb",
+   "run_id": "07d3504dd161",
    "sources": {}
   }
  ],
- "run_id": "07962dd953fb",
+ "run_id": "07d3504dd161",
  "snapshot": {
   "lemmas": {
+   "G": "a5c48b47bedd",
    "Αἰσχύλος": "14bd765c7670",
    "Αἴας": "6fea302a18d9",
    "Αὐτόλυκος": "814e94d1ee0c",
@@ -778,6 +779,7 @@
    "συμπότης": "fbbe4fc95dd0",
    "συμφέρω": "6e756b9a11fe",
    "συμφοιτάω": "7da7ca7a2df5",
+   "συμψαύω": "6ad9cc4a86a8",
    "συνάγω": "653e535d3393",
    "συνάχθομαι": "855a0ad7b7b1",
    "συνέξειμι (εἶμι)": "edf5b9608658",
@@ -1336,6 +1338,7 @@
    "ἔνθα": "b6ed52a03a0d",
    "ἔνθεος": "d735ce556635",
    "ἔνιοι": "c91300dec963",
+   "ἔντιμος": "bfcc2dde7017",
    "ἔξεστι": "8fd2592bb5c8",
    "ἔξω": "7f0f007644b1",
    "ἔοικα": "149f839f9bfc",
@@ -1451,6 +1454,7 @@
    "ὁμοῦ": "d7d70274b139",
    "ὁμόλογος": "7a2722074395",
    "ὁμόσε": "50c50c17ef09",
+   "ὁμώνυμος": "74e99f3c90f7",
    "ὁποῖος": "5664ee132c19",
    "ὁπόσος": "c1221f27e958",
    "ὁπότε": "e5961e76177d",

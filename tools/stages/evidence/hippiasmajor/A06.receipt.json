@@ -1,10 +1,10 @@
 {
- "commit": "330b2acc",
+ "commit": "d961cd12",
  "data": {
-  "hippiasmajor.json": "f0ed22d0a6d3"
+  "hippiasmajor.json": "3c1616477083"
  },
  "date": "2026-12-23",
- "items_sha": "b444de26cc5e",
+ "items_sha": "fd8b5b06bc44",
  "mode": "delta",
  "producers": [
   {
@@ -16,6 +16,9 @@
    "exit": 0,
    "expected": 8500,
    "found": 286,
+   "imports": {
+    "tools/morph_check.py": "513eea9446d2"
+   },
    "name": "morpheus",
    "parts": {
     "hippiasmajor": {
@@ -24,7 +27,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 8500,
-     "key": "6dd770468dcb",
+     "key": "3d8e562b7540",
      "log_sha": "0eac7e76ec28"
     }
    },
@@ -33,10 +36,10 @@
    "reports": {
     "hippiasmajor": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A06/hippiasmajor/morph.tsv",
-     "sha": "6cd56ffb427e"
+     "sha": "f888daf5f53f"
     }
    },
-   "run_id": "92a667612db4",
+   "run_id": "134f1d895823",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -51,7 +54,11 @@
    "error": "",
    "exit": 0,
    "expected": 8500,
-   "found": 100,
+   "found": 98,
+   "imports": {
+    "tools/eval/lemming_six.py": "4cfdb9b700de",
+    "tools/safe_store.py": "41f46c54b504"
+   },
    "name": "lemming",
    "parts": {
     "hippiasmajor": {
@@ -60,19 +67,19 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 8500,
-     "key": "6666e6e78e34",
-     "log_sha": "217250389c48"
+     "key": "f4f9e5ba420d",
+     "log_sha": "13e9a83ee594"
     }
    },
    "program": "tools/eval/lemming_six.py",
-   "program_sha": "7cc6b6702fda",
+   "program_sha": "4cfdb9b700de",
    "reports": {
     "hippiasmajor": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A06/hippiasmajor/lem_flagged.tsv",
-     "sha": "8435a7bc6dfe"
+     "sha": "9fe05d15525a"
     }
    },
-   "run_id": "92a667612db4",
+   "run_id": "134f1d895823",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -83,7 +90,7 @@
    }
   }
  ],
- "run_id": "92a667612db4",
+ "run_id": "134f1d895823",
  "snapshot": {
   "cards": {
    "281.1": "83a61a999d4b",
@@ -100,14 +107,14 @@
    "283.3": "1cbd3d72000d",
    "283.4": "5879fe87e45a",
    "283.5": "5c28abd6e58b",
-   "284.1": "4f4bf7f999ae",
+   "284.1": "5d9b0e0ef6d0",
    "284.2": "ebdaa7e2f6d7",
    "284.3": "7010db3eaa1f",
    "284.4": "6e6981d921d9",
    "284.5": "a8bcdfd9d970",
    "285.1": "be52fd4a4a14",
    "285.2": "1c03bf2e456d",
-   "285.3": "717d3b766920",
+   "285.3": "d42cd5c1a52c",
    "285.4": "e05b396e8aa2",
    "285.5": "8cbf41282099",
    "286.1": "7e6c01bbf38c",
@@ -115,7 +122,7 @@
    "286.3": "8a23ed2143e9",
    "286.4": "f9baca0a7e73",
    "286.5": "6eb1aa65c8e2",
-   "287.1": "d663981a2df3",
+   "287.1": "8a1f18de8944",
    "287.2": "7dbd358f786a",
    "287.3": "8bd47fba9a01",
    "287.4": "5af3584830eb",
@@ -139,7 +146,7 @@
    "291.2": "ef39e9721b24",
    "291.3": "d40729672053",
    "291.4": "244c6b713c7b",
-   "291.5": "b0d018e8740f",
+   "291.5": "fea42c62ebf6",
    "292.1": "3598f9c68385",
    "292.2": "91c72b8a3755",
    "292.3": "dbfbd457f86e",
@@ -155,7 +162,7 @@
    "294.3": "a4870ef35e19",
    "294.4": "3580acf17229",
    "294.5": "fefee404d607",
-   "295.1": "2e67e84575eb",
+   "295.1": "3314c4631d56",
    "295.2": "19ee9e0cb902",
    "295.3": "0d7d18b23e3e",
    "295.4": "c7b9ee179d03",
@@ -178,13 +185,13 @@
    "299.1": "73679432f42f",
    "299.2": "a7129b8f83d2",
    "299.3": "dc197c7e6179",
-   "299.4": "f6b28091ea3c",
+   "299.4": "8e2900f11133",
    "299.5": "46af29c33738",
    "300.1": "b14922d0511d",
    "300.2": "a7f035f08d4c",
    "300.3": "aa94e0e4e69b",
    "300.4": "3a2ff5e6c9b2",
-   "300.5": "7c26701dc840",
+   "300.5": "bad81daab561",
    "301.1": "7220ae66316f",
    "301.2": "4cd99e5aecd0",
    "301.3": "c722678e8742",

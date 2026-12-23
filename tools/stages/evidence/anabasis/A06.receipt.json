@@ -1,16 +1,16 @@
 {
- "commit": "330b2acc",
+ "commit": "d961cd12",
  "data": {
-  "anabasis-1.json": "483b2385985f",
-  "anabasis-2.json": "0e81f990d86b",
-  "anabasis-3.json": "981593d546d2",
-  "anabasis-4.json": "7f8600a35050",
-  "anabasis-5.json": "34ccdfc21d2b",
-  "anabasis-6.json": "48b790f1a81f",
-  "anabasis-7.json": "7aa68e15eb33"
+  "anabasis-1.json": "2d2ccfd076b9",
+  "anabasis-2.json": "2c6f8959cbe6",
+  "anabasis-3.json": "bc8752a7f76d",
+  "anabasis-4.json": "cfe8955e24a7",
+  "anabasis-5.json": "e431bf6cbc35",
+  "anabasis-6.json": "6674edb37953",
+  "anabasis-7.json": "39b327d1f878"
  },
  "date": "2026-12-23",
- "items_sha": "b9ffc865fc6e",
+ "items_sha": "44fc700abdd4",
  "mode": "delta",
  "producers": [
   {
@@ -27,7 +27,10 @@
    "error": "",
    "exit": 0,
    "expected": 57465,
-   "found": 2143,
+   "found": 2141,
+   "imports": {
+    "tools/morph_check.py": "513eea9446d2"
+   },
    "name": "morpheus",
    "parts": {
     "anabasis-1": {
@@ -36,8 +39,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 9362,
-     "key": "23e7d920114e",
-     "log_sha": "9a69f7e9b99d"
+     "key": "a9d756dea780",
+     "log_sha": "b32ce19e25db"
     },
     "anabasis-2": {
      "checked": 6792,
@@ -45,7 +48,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 6792,
-     "key": "e8482d74225b",
+     "key": "b8a5877d3f0e",
      "log_sha": "cea534176489"
     },
     "anabasis-3": {
@@ -54,7 +57,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 6985,
-     "key": "ced0f2073723",
+     "key": "94d83d3ba10b",
      "log_sha": "c324de5dc188"
     },
     "anabasis-4": {
@@ -63,7 +66,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 8260,
-     "key": "8215d17aea48",
+     "key": "dcf1f7fb61a3",
      "log_sha": "c64423560973"
     },
     "anabasis-5": {
@@ -72,7 +75,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 8187,
-     "key": "021fef925b0e",
+     "key": "e9d35bf369c1",
      "log_sha": "a0d4aefb8538"
     },
     "anabasis-6": {
@@ -91,8 +94,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 11060,
-     "key": "591255660cc4",
-     "log_sha": "63b691791a9e"
+     "key": "ccc2144c7500",
+     "log_sha": "2dd1b5b8dd21"
     }
    },
    "program": "tools/morph_check.py",
@@ -100,7 +103,7 @@
    "reports": {
     "anabasis-1": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A06/anabasis-1/morph.tsv",
-     "sha": "ac2fb8e2921c"
+     "sha": "89a99e6c002f"
     },
     "anabasis-2": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A06/anabasis-2/morph.tsv",
@@ -124,10 +127,10 @@
     },
     "anabasis-7": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A06/anabasis-7/morph.tsv",
-     "sha": "6551a0dcb5cc"
+     "sha": "8a856bc72bac"
     }
    },
-   "run_id": "e00b95188053",
+   "run_id": "9cf012991dde",
    "sources": {
     "morpheus:anabasis-1": {
      "sha": "e7c5f1c318a3"
@@ -166,7 +169,11 @@
    "error": "",
    "exit": 0,
    "expected": 57465,
-   "found": 830,
+   "found": 828,
+   "imports": {
+    "tools/eval/lemming_six.py": "4cfdb9b700de",
+    "tools/safe_store.py": "41f46c54b504"
+   },
    "name": "lemming",
    "parts": {
     "anabasis-1": {
@@ -175,8 +182,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 9362,
-     "key": "85e7bdae5b59",
-     "log_sha": "e1ff68d08d1a"
+     "key": "a7555d4d3b6d",
+     "log_sha": "8811980fe3c5"
     },
     "anabasis-2": {
      "checked": 6792,
@@ -184,8 +191,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 6792,
-     "key": "c04e0b90aab4",
-     "log_sha": "51e6a6483193"
+     "key": "14d352967d98",
+     "log_sha": "2da97ec6837d"
     },
     "anabasis-3": {
      "checked": 6985,
@@ -193,8 +200,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 6985,
-     "key": "221eeb875ad4",
-     "log_sha": "b7dabb7cd9d9"
+     "key": "d3402940bcb1",
+     "log_sha": "990dab20ba11"
     },
     "anabasis-4": {
      "checked": 8260,
@@ -202,8 +209,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 8260,
-     "key": "8af666a97cc9",
-     "log_sha": "bf9ce628f371"
+     "key": "8044cc04178e",
+     "log_sha": "61776c726013"
     },
     "anabasis-5": {
      "checked": 8187,
@@ -211,8 +218,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 8187,
-     "key": "72a5aa831f19",
-     "log_sha": "408cbd1f9ec6"
+     "key": "c434b2558990",
+     "log_sha": "782dce855766"
     },
     "anabasis-6": {
      "checked": 6819,
@@ -220,9 +227,8 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 6819,
-     "key": "7b43c6d1986f",
-     "log_sha": "599eed842cf5",
-     "reused": "disk"
+     "key": "1afe4e1ea14b",
+     "log_sha": "954201a63604"
     },
     "anabasis-7": {
      "checked": 11060,
@@ -230,16 +236,16 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 11060,
-     "key": "9e9766649676",
-     "log_sha": "37af3fa4a7e9"
+     "key": "a5139b9afbc9",
+     "log_sha": "673e66a86a76"
     }
    },
    "program": "tools/eval/lemming_six.py",
-   "program_sha": "7cc6b6702fda",
+   "program_sha": "4cfdb9b700de",
    "reports": {
     "anabasis-1": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A06/anabasis-1/lem_flagged.tsv",
-     "sha": "7da57bc85241"
+     "sha": "fc77b9e8e232"
     },
     "anabasis-2": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A06/anabasis-2/lem_flagged.tsv",
@@ -263,10 +269,10 @@
     },
     "anabasis-7": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A06/anabasis-7/lem_flagged.tsv",
-     "sha": "7a8a3cf0c448"
+     "sha": "76bc30dc9993"
     }
    },
-   "run_id": "e00b95188053",
+   "run_id": "9cf012991dde",
    "sources": {
     "lemming_db:anabasis-1": {
      "sha": "8c2d65794591"
@@ -313,7 +319,7 @@
    }
   }
  ],
- "run_id": "e00b95188053",
+ "run_id": "9cf012991dde",
  "snapshot": {
   "cards": {
    "1:1.1": "d0a7ecae1a2a",
@@ -341,7 +347,7 @@
    "1:10.2": "92b61ec67976",
    "1:10.3": "98c9c0aa6f46",
    "1:10.4": "0b67a0798c9e",
-   "1:10.5": "faa6a49dc6ea",
+   "1:10.5": "7e4fbc365dd1",
    "1:10.6": "fb81823ba37a",
    "1:10.7": "75ae84f6b065",
    "1:10.8": "dd19889f03a9",
@@ -390,7 +396,7 @@
    "1:3.3": "0bd38559f22b",
    "1:3.4": "f11dbba0fd5f",
    "1:3.5": "4179b75d8d5c",
-   "1:3.6": "0e1877a81f89",
+   "1:3.6": "c478eda52ce2",
    "1:3.7": "3037828b360a",
    "1:3.8": "d0ae676823fb",
    "1:3.9": "25ac43caea96",
@@ -504,7 +510,7 @@
    "1:9.2": "f90ef06d24ff",
    "1:9.20": "f3d08c8b5122",
    "1:9.21": "1314642bc5cc",
-   "1:9.22": "c8799eeaa1f9",
+   "1:9.22": "590dad5aa1bb",
    "1:9.23": "5a60b7724f5f",
    "1:9.24": "b3880785faf0",
    "1:9.25": "23c316f760a1",
@@ -569,7 +575,7 @@
    "2:3.10": "437b4621c405",
    "2:3.11": "39e37f11cb02",
    "2:3.12": "3cb55df7fc2c",
-   "2:3.13": "307a4b2f842e",
+   "2:3.13": "56f7be3c77a2",
    "2:3.14": "035d96b5987d",
    "2:3.15": "bd05dfe72fea",
    "2:3.16": "80b0ac588707",
@@ -735,7 +741,7 @@
    "3:1.44": "85334d109ee3",
    "3:1.45": "83b76746cc97",
    "3:1.46": "622f3af79eed",
-   "3:1.47": "a6bbc4c993f0",
+   "3:1.47": "64fe545da30d",
    "3:1.5": "e1718644e85d",
    "3:1.6": "cf8b707ea971",
    "3:1.7": "81ca11905135",
@@ -988,7 +994,7 @@
    "4:5.15": "4e7ead2e9115",
    "4:5.16": "9f58cd0c0559",
    "4:5.17": "3c76dce0e93b",
-   "4:5.18": "388b33032850",
+   "4:5.18": "63bb9205fbe7",
    "4:5.19": "704326b9eb4a",
    "4:5.2": "166b00b45e06",
    "4:5.20": "79911b907da2",
@@ -1084,7 +1090,7 @@
    "4:8.20": "1980c020a4fe",
    "4:8.21": "e8a36f0cf397",
    "4:8.22": "8a16ba02c835",
-   "4:8.23": "621a738b0c83",
+   "4:8.23": "e2a9c68dd60c",
    "4:8.24": "13187b83bd78",
    "4:8.25": "0af804ddec7c",
    "4:8.26": "61305460281d",
@@ -1151,7 +1157,7 @@
    "5:3.11": "c3c9ad5cbd9b",
    "5:3.12": "039012f6bfa0",
    "5:3.13": "320cf5c8b7a2",
-   "5:3.2": "96d929851333",
+   "5:3.2": "34321049143a",
    "5:3.3": "00ccc7687b54",
    "5:3.4": "fbb2196831d6",
    "5:3.5": "537e99fb24e5",
@@ -1591,7 +1597,7 @@
    "7:3.26": "9b5f15cdd99b",
    "7:3.27": "efedcc4fc85d",
    "7:3.28": "958d9157f892",
-   "7:3.29": "c1dbd23f8667",
+   "7:3.29": "37108e0618e1",
    "7:3.3": "9af928aa45ab",
    "7:3.30": "c728c528c3a8",
    "7:3.31": "bd072206d138",
@@ -1766,7 +1772,7 @@
    "7:8.13": "5650acc778c8",
    "7:8.14": "7f0af7461adb",
    "7:8.15": "f8b4e5e6ab95",
-   "7:8.16": "347aad696ed5",
+   "7:8.16": "20108a7f7435",
    "7:8.17": "7f0a5f92b201",
    "7:8.18": "656eb41caefa",
    "7:8.19": "d26cc227387c",
@@ -1776,7 +1782,7 @@
    "7:8.22": "8fea3d93bb31",
    "7:8.23": "ed4061c22e82",
    "7:8.24": "2054f31c10a3",
-   "7:8.25": "cd497fa91a87",
+   "7:8.25": "1c0bc1a6e670",
    "7:8.26": "5a40a327c893",
    "7:8.3": "7fb6aa226b21",
    "7:8.4": "ced7b09e7e72",

@@ -1,10 +1,10 @@
 {
- "commit": "330b2acc",
+ "commit": "d961cd12",
  "data": {
-  "euthyphro.json": "10973810c1e8"
+  "euthyphro.json": "d320f3b523bf"
  },
  "date": "2026-12-23",
- "items_sha": "3c689a03b105",
+ "items_sha": "154cf0aa092b",
  "mode": "delta",
  "producers": [
   {
@@ -16,6 +16,9 @@
    "exit": 0,
    "expected": 5201,
    "found": 199,
+   "imports": {
+    "tools/morph_check.py": "513eea9446d2"
+   },
    "name": "morpheus",
    "parts": {
     "euthyphro": {
@@ -24,7 +27,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 5201,
-     "key": "fa28fe93b115",
+     "key": "eeae09606cdc",
      "log_sha": "6bb8051ffc4e"
     }
    },
@@ -36,7 +39,7 @@
      "sha": "022db532a35e"
     }
    },
-   "run_id": "f76cdb9125ed",
+   "run_id": "adf370bdbcd2",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -52,6 +55,10 @@
    "exit": 0,
    "expected": 5201,
    "found": 56,
+   "imports": {
+    "tools/eval/lemming_six.py": "4cfdb9b700de",
+    "tools/safe_store.py": "41f46c54b504"
+   },
    "name": "lemming",
    "parts": {
     "euthyphro": {
@@ -60,19 +67,19 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 5201,
-     "key": "5e88198cf90a",
-     "log_sha": "d87fc051b1a2"
+     "key": "c1e3551e2311",
+     "log_sha": "db97f99b92d0"
     }
    },
    "program": "tools/eval/lemming_six.py",
-   "program_sha": "7cc6b6702fda",
+   "program_sha": "4cfdb9b700de",
    "reports": {
     "euthyphro": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/euthyphro/A06/euthyphro/lem_flagged.tsv",
      "sha": "bb22c964e03c"
     }
    },
-   "run_id": "f76cdb9125ed",
+   "run_id": "adf370bdbcd2",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -83,10 +90,10 @@
    }
   }
  ],
- "run_id": "f76cdb9125ed",
+ "run_id": "adf370bdbcd2",
  "snapshot": {
   "cards": {
-   "10.1": "97f98009982d",
+   "10.1": "2480fdcb1634",
    "10.2": "067b631e2895",
    "10.3": "36edc1cf7438",
    "10.4": "31d58ed4fee7",
@@ -139,7 +146,7 @@
    "6.1": "85495941cb2b",
    "6.2": "03bac39b4dc5",
    "6.3": "a1774a737ee3",
-   "6.4": "10beaf92806f",
+   "6.4": "6672c30ec3b9",
    "6.5": "c443694d5670",
    "7.1": "995492572976",
    "7.2": "01fc97fb2f3d",

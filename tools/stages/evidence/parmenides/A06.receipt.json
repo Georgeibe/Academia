@@ -1,10 +1,10 @@
 {
- "commit": "330b2acc",
+ "commit": "d961cd12",
  "data": {
-  "parmenides.json": "11bc2a287044"
+  "parmenides.json": "20bd254c1a23"
  },
  "date": "2026-12-23",
- "items_sha": "1118139323f0",
+ "items_sha": "a1d48385095f",
  "mode": "full",
  "producers": [
   {
@@ -16,6 +16,9 @@
    "exit": 0,
    "expected": 15698,
    "found": 1179,
+   "imports": {
+    "tools/morph_check.py": "513eea9446d2"
+   },
    "name": "morpheus",
    "parts": {
     "parmenides": {
@@ -24,7 +27,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 15698,
-     "key": "30f28cfe2de0",
+     "key": "717f894c9348",
      "log_sha": "e0f983a7ac54"
     }
    },
@@ -36,7 +39,7 @@
      "sha": "f1a431aaba41"
     }
    },
-   "run_id": "a0922846e712",
+   "run_id": "b8ff49240175",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -52,6 +55,10 @@
    "exit": 0,
    "expected": 15698,
    "found": 512,
+   "imports": {
+    "tools/eval/lemming_six.py": "4cfdb9b700de",
+    "tools/safe_store.py": "41f46c54b504"
+   },
    "name": "lemming",
    "parts": {
     "parmenides": {
@@ -60,19 +67,19 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 15698,
-     "key": "2b08f1daf8c3",
-     "log_sha": "4439b33d429d"
+     "key": "16b27c7d9620",
+     "log_sha": "9fac49c865bd"
     }
    },
    "program": "tools/eval/lemming_six.py",
-   "program_sha": "7cc6b6702fda",
+   "program_sha": "4cfdb9b700de",
    "reports": {
     "parmenides": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/parmenides/A06/parmenides/lem_flagged.tsv",
      "sha": "849ce2586173"
     }
    },
-   "run_id": "a0922846e712",
+   "run_id": "b8ff49240175",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -83,7 +90,7 @@
    }
   }
  ],
- "run_id": "a0922846e712",
+ "run_id": "b8ff49240175",
  "snapshot": {
   "cards": {
    "126.1": "543eef71c3b4",
@@ -271,13 +278,13 @@
    "162.5": "ff21ffb2e167",
    "163.1": "890880e6699e",
    "163.2": "e7a456b7f0d1",
-   "163.3": "2eeb125c1026",
+   "163.3": "898420dcf1d1",
    "163.4": "d4bf18069c46",
    "163.5": "ff7b89fb171d",
    "164.1": "64cb61a3878d",
    "164.2": "0719af4edc38",
    "164.3": "2451d2f3fd68",
-   "164.4": "05916d2a0cc8",
+   "164.4": "e250e246f298",
    "164.5": "8e8bf00eef35",
    "165.1": "7b0fc3e45b7a",
    "165.2": "11a36511709f",

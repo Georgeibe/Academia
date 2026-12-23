@@ -1,7 +1,7 @@
 {
- "commit": "85348d85",
+ "commit": "d961cd12",
  "data": {
-  "laches.json": "0b2d05196fe0"
+  "laches.json": "1f512440392d"
  },
  "date": "2026-12-23",
  "items_sha": "baea797b6685",
@@ -10,21 +10,24 @@
   {
    "checked": 115,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/mtp laches"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/mtp laches"
    ],
    "error": "",
    "exit": 0,
    "expected": 115,
    "found": 2,
+   "imports": {
+    "tools/eval/mtp_corpus_compare.py": "c465c1c543ec"
+   },
    "name": "mtp",
    "parts": {
     "laches": {
      "checked": 115,
-     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/mtp laches",
+     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/mtp laches",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 115,
-     "key": "246673105098",
+     "key": "479eeaa9a3dc",
      "log_sha": "b05dac7b1818"
     }
    },
@@ -32,11 +35,11 @@
    "program_sha": "c465c1c543ec",
    "reports": {
     "laches": {
-     "path": "/tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/mtp/diffs.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/mtp/diffs.tsv",
      "sha": "5269828ae63c"
     }
    },
-   "run_id": "847901f77a99",
+   "run_id": "8de36bfed36a",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -46,17 +49,20 @@
   {
    "checked": 7683,
    "cmd": [
-    "python3 tools/burnet_compare.py laches /tmp/gt/canonical-greekLit/data/tlg0059/tlg019/tlg0059.tlg019.perseus-grc2.xml /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/burnet"
+    "python3 tools/burnet_compare.py laches /tmp/gt/canonical-greekLit/data/tlg0059/tlg019/tlg0059.tlg019.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/burnet"
    ],
    "error": "",
    "exit": 0,
    "expected": 7683,
    "found": 1,
+   "imports": {
+    "tools/burnet_compare.py": "766f0df9873f"
+   },
    "name": "burnet",
    "parts": {
     "laches": {
      "checked": 7683,
-     "cmd": "python3 tools/burnet_compare.py laches /tmp/gt/canonical-greekLit/data/tlg0059/tlg019/tlg0059.tlg019.perseus-grc2.xml /tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/burnet",
+     "cmd": "python3 tools/burnet_compare.py laches /tmp/gt/canonical-greekLit/data/tlg0059/tlg019/tlg0059.tlg019.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/burnet",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 7683,
@@ -68,11 +74,11 @@
    "program_sha": "766f0df9873f",
    "reports": {
     "laches": {
-     "path": "/tmp/anagnosis_out/ac6a4532b802/laches/A02/laches/burnet.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/burnet.tsv",
      "sha": "43d2f4e9795f"
     }
    },
-   "run_id": "847901f77a99",
+   "run_id": "8de36bfed36a",
    "sources": {
     "perseus_grc": {
      "sha": "4dedb283a47c"
@@ -80,7 +86,7 @@
    }
   }
  ],
- "run_id": "847901f77a99",
+ "run_id": "8de36bfed36a",
  "snapshot": {
   "greek": {
    "178.1": "46b284b9ec72",

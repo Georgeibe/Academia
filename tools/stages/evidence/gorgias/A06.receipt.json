@@ -1,10 +1,10 @@
 {
- "commit": "330b2acc",
+ "commit": "d961cd12",
  "data": {
-  "gorgias.json": "24f596d2369b"
+  "gorgias.json": "fd35463cfb49"
  },
  "date": "2026-12-23",
- "items_sha": "d8da86abe433",
+ "items_sha": "f74162f87d19",
  "mode": "delta",
  "producers": [
   {
@@ -16,6 +16,9 @@
    "exit": 0,
    "expected": 26476,
    "found": 1021,
+   "imports": {
+    "tools/morph_check.py": "513eea9446d2"
+   },
    "name": "morpheus",
    "parts": {
     "gorgias": {
@@ -24,7 +27,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 26476,
-     "key": "515232ee305b",
+     "key": "8ee43e98b644",
      "log_sha": "ec562a3d8f1d"
     }
    },
@@ -33,10 +36,10 @@
    "reports": {
     "gorgias": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/gorgias/A06/gorgias/morph.tsv",
-     "sha": "ed3f22e5c91a"
+     "sha": "72dee1d04d19"
     }
    },
-   "run_id": "f5b87b7bc368",
+   "run_id": "575211a3c49e",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -52,6 +55,10 @@
    "exit": 0,
    "expected": 26476,
    "found": 323,
+   "imports": {
+    "tools/eval/lemming_six.py": "4cfdb9b700de",
+    "tools/safe_store.py": "41f46c54b504"
+   },
    "name": "lemming",
    "parts": {
     "gorgias": {
@@ -60,19 +67,19 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 26476,
-     "key": "dee8dbb259f4",
-     "log_sha": "b4edd3c90b71"
+     "key": "b7701b193c03",
+     "log_sha": "c4f68117d199"
     }
    },
    "program": "tools/eval/lemming_six.py",
-   "program_sha": "7cc6b6702fda",
+   "program_sha": "4cfdb9b700de",
    "reports": {
     "gorgias": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/gorgias/A06/gorgias/lem_flagged.tsv",
      "sha": "5cd282bf40fb"
     }
    },
-   "run_id": "f5b87b7bc368",
+   "run_id": "575211a3c49e",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -83,7 +90,7 @@
    }
   }
  ],
- "run_id": "f5b87b7bc368",
+ "run_id": "575211a3c49e",
  "snapshot": {
   "cards": {
    "447.1": "bebbf872e005",
@@ -102,7 +109,7 @@
    "449.5": "fde9e69cc3d2",
    "450.1": "1f516fb61d10",
    "450.2": "fbe6754b3c38",
-   "450.3": "cf106a0bcaf0",
+   "450.3": "737ea4dafed0",
    "450.4": "863930a52d41",
    "450.5": "c59edc871f43",
    "451.1": "cb4443b95fa7",
@@ -138,9 +145,9 @@
    "457.1": "f05ef54bba70",
    "457.2": "467374a52f7e",
    "457.3": "6b93019dfc44",
-   "457.4": "f66734bb43fd",
+   "457.4": "2478a625ef7a",
    "457.5": "5da53ff63549",
-   "458.1": "3fce8d2c7a20",
+   "458.1": "f944a8382002",
    "458.2": "5739cdff3cc3",
    "458.3": "70989b1cbffa",
    "458.4": "b29cfb10dec4",
@@ -171,7 +178,7 @@
    "463.4": "6d7f7baf137a",
    "463.5": "d4b05abcfe1b",
    "464.1": "e35aa1e34dfa",
-   "464.2": "cf237ab8b2a2",
+   "464.2": "f73d1504fc04",
    "464.3": "622e8d39c602",
    "464.4": "e8184cdf8289",
    "464.5": "ce235cf567e5",
@@ -244,7 +251,7 @@
    "478.2": "c8a18cc900dc",
    "478.3": "80b060ba9418",
    "478.4": "7ff76b53560f",
-   "478.5": "e47e4832cbaa",
+   "478.5": "e72705a139fe",
    "479.1": "2337bf299172",
    "479.2": "f7b6c358ea06",
    "479.3": "90ce6d4d0d25",
@@ -298,7 +305,7 @@
    "489.1": "a9bd6dc7f588",
    "489.2": "8c3f766c8cb5",
    "489.3": "2be58d532297",
-   "489.4": "29fcf2b9a044",
+   "489.4": "f7e8e7d42caa",
    "489.5": "faa6c6e701a9",
    "490.1": "6d7407154dfe",
    "490.2": "8f193dfa835b",
@@ -318,10 +325,10 @@
    "493.1": "424014985839",
    "493.2": "aba6b0a058e5",
    "493.3": "787020f4dd09",
-   "493.4": "0d743df1072e",
+   "493.4": "644ec4eec4a2",
    "493.5": "12345d8701ef",
    "494.1": "1c5369c693a6",
-   "494.2": "ffc463379a30",
+   "494.2": "48dbbcfddbe7",
    "494.3": "524d8253342b",
    "494.4": "2c1cb1428c18",
    "494.5": "7a2cd8e2e753",
@@ -353,7 +360,7 @@
    "500.1": "6428c2b4b4e5",
    "500.2": "083a02db65b6",
    "500.3": "f56d3c42a294",
-   "500.4": "e8c59305f289",
+   "500.4": "3f61849ce19b",
    "500.5": "69bb8ae5bcf2",
    "501.1": "478f3079c3bd",
    "501.2": "e940b9bcda8b",
@@ -370,7 +377,7 @@
    "503.3": "d5def005ef07",
    "503.4": "b503861707df",
    "503.5": "d7a10688b881",
-   "504.1": "4fb0421611ba",
+   "504.1": "47cf63b4c262",
    "504.2": "437a92c69031",
    "504.3": "5c30b28be006",
    "504.4": "486fe677daef",

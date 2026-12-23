@@ -1,7 +1,7 @@
-#id	verdict	reference (FILE:KEY)	note	fp of the passage when decided
+#id	verdict	reference (FILE:KEY)	note	fp of the passage when decided	what the program reported then (hash)	run after which it was decided
 mtp:meno:83c:speaker:88724b	accepted		the last or first speaker's name of the section stands at another side of the section border in Perseus; the site names no speakers in the Greek, the words are the same	9a99a506699b
 mtp:meno:83c:critical_added:3f9574	accepted		the words stand on the site in ⟨ ⟩ as printed; what the program counts as missing is the speaker's name inside the sign, which the site does not show	9a99a506699b
-chg:greek:80.1:3c4b5cb58bc0	fixed	tools/text_corrections.tsv:meno|80.1|πεποιηκέναι,· ἀληθῶς|	1 place(s) of Burnet's [ ] restored in this section, every one seen on the page image; nothing else in the section changed	bc5946c68944
-chg:greek:83.3:07917095d854	fixed	tools/critical_signs.tsv:meno|83.3|added|ναί.|	only Burnet's sign ⟨ ⟩ added to words that were there; page image seen	9a99a506699b
-chg:greek:85.1:123518390ee7	fixed	tools/text_corrections.tsv:meno|85.1|τέμνουσα δίχα|	1 place(s) of Burnet's [ ] restored in this section, every one seen on the page image; nothing else in the section changed	3ec30f1caa55
-chg:greek:97.1:15997459bff7	fixed	tools/text_corrections.tsv:meno|97.1|δὴ λέγεις;|	1 place(s) of Burnet's [ ] restored in this section, every one seen on the page image; nothing else in the section changed	c79fabd4e920
+chg:greek:80.1:3c4b5cb58bc0	fixed	tools/text_corrections.tsv:meno|80.1|πεποιηκέναι,· ἀληθῶς|	1 place(s) of Burnet's [ ] restored in this section, every one seen on the page image; nothing else in the section changed	bc5946c68944	e3b0c44298fc
+chg:greek:83.3:07917095d854	fixed	tools/critical_signs.tsv:meno|83.3|added|ναί.|	only Burnet's sign ⟨ ⟩ added to words that were there; page image seen	9a99a506699b	e3b0c44298fc
+chg:greek:85.1:123518390ee7	fixed	tools/text_corrections.tsv:meno|85.1|τέμνουσα δίχα|	1 place(s) of Burnet's [ ] restored in this section, every one seen on the page image; nothing else in the section changed	3ec30f1caa55	e3b0c44298fc
+chg:greek:97.1:15997459bff7	fixed	tools/text_corrections.tsv:meno|97.1|δὴ λέγεις;|	1 place(s) of Burnet's [ ] restored in this section, every one seen on the page image; nothing else in the section changed	c79fabd4e920	e3b0c44298fc

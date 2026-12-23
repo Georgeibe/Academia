@@ -1,7 +1,7 @@
 {
- "commit": "330b2acc",
+ "commit": "d961cd12",
  "data": {
-  "apology.json": "043429a1a13a"
+  "apology.json": "29d786089f23"
  },
  "date": "2026-12-23",
  "items_sha": "1d752c7940c2",
@@ -16,6 +16,9 @@
    "exit": 0,
    "expected": 125,
    "found": 11,
+   "imports": {
+    "tools/eval/mtp_corpus_compare.py": "c465c1c543ec"
+   },
    "name": "mtp",
    "parts": {
     "apology": {
@@ -24,7 +27,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 125,
-     "key": "0c0c1ad5439f",
+     "key": "81a625a9ca95",
      "log_sha": "36de9d6b81fe"
     }
    },
@@ -36,7 +39,7 @@
      "sha": "a0008b6aeb77"
     }
    },
-   "run_id": "f789f26f262e",
+   "run_id": "92c056a269d0",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -52,6 +55,9 @@
    "exit": 0,
    "expected": 8749,
    "found": 5,
+   "imports": {
+    "tools/burnet_compare.py": "766f0df9873f"
+   },
    "name": "burnet",
    "parts": {
     "apology": {
@@ -72,7 +78,7 @@
      "sha": "bb4d22c54cda"
     }
    },
-   "run_id": "f789f26f262e",
+   "run_id": "92c056a269d0",
    "sources": {
     "perseus_grc": {
      "sha": "ca0a81e96e86"
@@ -80,7 +86,7 @@
    }
   }
  ],
- "run_id": "f789f26f262e",
+ "run_id": "92c056a269d0",
  "snapshot": {
   "greek": {
    "17.1": "8f4a243027ba",

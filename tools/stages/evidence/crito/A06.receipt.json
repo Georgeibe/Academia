@@ -1,7 +1,7 @@
 {
- "commit": "330b2acc",
+ "commit": "d961cd12",
  "data": {
-  "crito.json": "41660615e43b"
+  "crito.json": "8c6efb6008b0"
  },
  "date": "2026-12-23",
  "items_sha": "775984c60ef1",
@@ -16,6 +16,9 @@
    "exit": 0,
    "expected": 4243,
    "found": 202,
+   "imports": {
+    "tools/morph_check.py": "513eea9446d2"
+   },
    "name": "morpheus",
    "parts": {
     "crito": {
@@ -25,7 +28,8 @@
      "exit": 0,
      "expected": 4243,
      "key": "202cbe482fda",
-     "log_sha": "e9d7b08cf99f"
+     "log_sha": "e9d7b08cf99f",
+     "reused": "disk"
     }
    },
    "program": "tools/morph_check.py",
@@ -36,7 +40,7 @@
      "sha": "fad48caa86d6"
     }
    },
-   "run_id": "41bf570baef5",
+   "run_id": "6e0867ac29f8",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -52,6 +56,10 @@
    "exit": 0,
    "expected": 4243,
    "found": 104,
+   "imports": {
+    "tools/eval/lemming_six.py": "4cfdb9b700de",
+    "tools/safe_store.py": "41f46c54b504"
+   },
    "name": "lemming",
    "parts": {
     "crito": {
@@ -60,19 +68,19 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 4243,
-     "key": "d352ae49a8c6",
-     "log_sha": "aee4b44a289a"
+     "key": "05461cd8d59b",
+     "log_sha": "2c15fdae2425"
     }
    },
    "program": "tools/eval/lemming_six.py",
-   "program_sha": "7cc6b6702fda",
+   "program_sha": "4cfdb9b700de",
    "reports": {
     "crito": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/crito/A06/crito/lem_flagged.tsv",
      "sha": "7be0cd9e05c0"
     }
    },
-   "run_id": "41bf570baef5",
+   "run_id": "6e0867ac29f8",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -83,7 +91,7 @@
    }
   }
  ],
- "run_id": "41bf570baef5",
+ "run_id": "6e0867ac29f8",
  "snapshot": {
   "cards": {
    "43.1": "8f72e64150ae",

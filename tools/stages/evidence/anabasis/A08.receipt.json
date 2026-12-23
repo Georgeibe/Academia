@@ -1,20 +1,20 @@
 {
- "commit": "f10c8676",
+ "commit": "d961cd12",
  "data": {
-  "anabasis-1.json": "7ca6ba1ae051",
-  "anabasis-2.json": "b1f09f158ae2",
-  "anabasis-3.json": "3b696f6f0c68",
-  "anabasis-4.json": "27399fb1eb99",
-  "anabasis-5.json": "bcd039923491",
-  "anabasis-6.json": "62c31e5da141",
-  "anabasis-7.json": "43ce202cd237"
+  "anabasis-1.json": "2d2ccfd076b9",
+  "anabasis-2.json": "2c6f8959cbe6",
+  "anabasis-3.json": "bc8752a7f76d",
+  "anabasis-4.json": "cfe8955e24a7",
+  "anabasis-5.json": "e431bf6cbc35",
+  "anabasis-6.json": "6674edb37953",
+  "anabasis-7.json": "39b327d1f878"
  },
  "date": "2026-12-23",
- "items_sha": "a9d263734dd3",
- "mode": "full",
+ "items_sha": "eb6ba804b13c",
+ "mode": "delta",
  "producers": [
   {
-   "checked": 8921,
+   "checked": 8925,
    "cmd": [
     "new_lemmas",
     "new_lemmas",
@@ -26,47 +26,47 @@
    ],
    "error": "",
    "exit": 0,
-   "expected": 8921,
-   "found": 675,
+   "expected": 8925,
+   "found": 676,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "anabasis-1": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A08/anabasis-1/new_lemmas.tsv",
-     "sha": "ecbc83d6e2c5"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A08/anabasis-1/new_lemmas.tsv",
+     "sha": "e86de19fd34d"
     },
     "anabasis-2": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A08/anabasis-2/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A08/anabasis-2/new_lemmas.tsv",
      "sha": "109dee5c22b0"
     },
     "anabasis-3": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A08/anabasis-3/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A08/anabasis-3/new_lemmas.tsv",
      "sha": "7418a4de0ab9"
     },
     "anabasis-4": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A08/anabasis-4/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A08/anabasis-4/new_lemmas.tsv",
      "sha": "48ff78eca64f"
     },
     "anabasis-5": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A08/anabasis-5/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A08/anabasis-5/new_lemmas.tsv",
      "sha": "f5b2eaafd6bd"
     },
     "anabasis-6": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A08/anabasis-6/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A08/anabasis-6/new_lemmas.tsv",
      "sha": "d5d5060a42d3"
     },
     "anabasis-7": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A08/anabasis-7/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A08/anabasis-7/new_lemmas.tsv",
      "sha": "92764b8cb1c1"
     }
    },
-   "run_id": "4a3e7109365c",
+   "run_id": "182af09a4df3",
    "sources": {}
   }
  ],
- "run_id": "4a3e7109365c",
+ "run_id": "182af09a4df3",
  "snapshot": {
   "lemmas": {
    "1:Αἰγύπτιος": "b3b2d7f14151",
@@ -688,6 +688,7 @@
    "1:πλεθριαῖος": "9e1615aadcad",
    "1:πληγή": "3fb19297fabe",
    "1:πλησίον": "e1d62a666221",
+   "1:πλησίος": "20bfd34ba488",
    "1:πλησιάζω": "014090189611",
    "1:πλουτέω": "bf3ff7f183cf",
    "1:πλούσιος": "e5922d1fec1f",
@@ -3511,6 +3512,7 @@
    "3:ἄριστος": "75e0a46befbc",
    "3:ἄρκτος": "b3e2c63be416",
    "3:ἄρχω": "009b1ed48339",
+   "3:ἄρχων": "db64a0bcf861",
    "3:ἄσμενος": "032d59279603",
    "3:ἄτακτος": "b9af374afac9",
    "3:ἄφθονος": "767a41301ba3",
@@ -3846,7 +3848,7 @@
    "4:Κηφισοφῶν": "c853763e28e2",
    "4:Κηφισόδωρος": "7c971426fbbe",
    "4:Κλεάνωρ": "e9efd90df012",
-   "4:Κολχίς": "b6e1f971ef73",
+   "4:Κολχίς": "03c08c0f8ae3",
    "4:Κρής": "ee29d5a2d213",
    "4:Κόλχος": "2dea670c5f42",
    "4:Κῦρος": "a1558570824c",
@@ -5199,7 +5201,7 @@
    "5:Κλέαρχος": "7307d55a65ac",
    "5:Κλεάρετος": "c8c67b6d2f00",
    "5:Κλεαίνετος": "716749ad7bca",
-   "5:Κολχίς": "b6e1f971ef73",
+   "5:Κολχίς": "03c08c0f8ae3",
    "5:Κορύλας": "e92c183bf82b",
    "5:Κοτυωρίτης": "2e309c0bee8e",
    "5:Κοτύωρα": "069f3f9f9ee2",
@@ -8361,6 +8363,7 @@
    "7:πλαίσιον": "e93a472ff7e8",
    "7:πλανάω": "921f6df16906",
    "7:πλησίον": "e1d62a666221",
+   "7:πλησίος": "20bfd34ba488",
    "7:πλουτέω": "bf3ff7f183cf",
    "7:πλουτίζω": "b74bad1bf346",
    "7:πλούσιος": "e5922d1fec1f",
@@ -8867,6 +8870,7 @@
    "7:ἄρτι": "a4af5eb31110",
    "7:ἄρτος": "3a0c311053e7",
    "7:ἄρχω": "009b1ed48339",
+   "7:ἄρχων": "db64a0bcf861",
    "7:ἄσμενος": "032d59279603",
    "7:ἄτιμος": "701910bdbfb1",
    "7:ἄφθονος": "767a41301ba3",

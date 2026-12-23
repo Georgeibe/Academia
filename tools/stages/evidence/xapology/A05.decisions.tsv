@@ -1,15 +1,15 @@
-#id	verdict	reference (FILE:KEY)	note	fp of the passage when decided
+#id	verdict	reference (FILE:KEY)	note	fp of the passage when decided	what the program reported then (hash)	run after which it was decided
 chg:greek:1.13:1b6f2f33c9ad	accepted		only stops, daggers or spaces of the Greek changed (T1–T11): the translations are cut and worded as before	df9556b106a5
 chg:greek:1.21:2e10290ed976	accepted		only stops, daggers or spaces of the Greek changed (T1–T11): the translations are cut and worded as before	5fe88853010a
-cut:xapology:en:1.2:566c0a	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	60c1fd8366da
-cut:xapology:en:1.7:7f77cd	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	af1bf8a2f656
-cut:xapology:en:1.13:5b448d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	3c295d0723cd
-cut:xapology:ka:1.3:65e2e6	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8fc7458ebb5f
-cut:xapology:ka:1.7:93e54d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	31cf3151a520
-cut:xapology:ka:1.13:02645c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	78a5de4b3068
-cut:xapology:ka:1.24:12ebac	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	4be17e073a3c
-cut:xapology:ka:1.28:8c524e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d540a692e25c
-cut:xapology:ka:1.29:deba6c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	fe268ab78ee8
-cut:xapology:ka:1.30:76b8ae	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	42d02e9eee8f
-cut:xapology:ru:1.7:d68303	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	474d2192f5a0
-cut:xapology:ru:1.10:e28346	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	4d008e483118
+cut:xapology:en:1.2:566c0a	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	60c1fd8366da	1352aa952298
+cut:xapology:en:1.7:7f77cd	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	af1bf8a2f656	716be52aac0c
+cut:xapology:en:1.13:5b448d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	3c295d0723cd	d08f01ea8ae0
+cut:xapology:ka:1.3:65e2e6	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8fc7458ebb5f	434549de849a
+cut:xapology:ka:1.7:93e54d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	31cf3151a520	bca7975bc21e
+cut:xapology:ka:1.13:02645c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	78a5de4b3068	122f322f6653
+cut:xapology:ka:1.24:12ebac	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	4be17e073a3c	b06714b7172e
+cut:xapology:ka:1.28:8c524e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d540a692e25c	94ab6295dedf
+cut:xapology:ka:1.29:deba6c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	fe268ab78ee8	468c014b84e8
+cut:xapology:ka:1.30:76b8ae	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	42d02e9eee8f	6ee77456ca80
+cut:xapology:ru:1.7:d68303	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	474d2192f5a0	bb9550195aaf
+cut:xapology:ru:1.10:e28346	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	4d008e483118	98acaa7dea28

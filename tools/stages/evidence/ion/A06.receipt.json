@@ -1,10 +1,10 @@
 {
- "commit": "330b2acc",
+ "commit": "d961cd12",
  "data": {
-  "ion.json": "572e646e18c8"
+  "ion.json": "a39e32e2888d"
  },
  "date": "2026-12-23",
- "items_sha": "5d78c21c689e",
+ "items_sha": "a979f62d3226",
  "mode": "delta",
  "producers": [
   {
@@ -16,6 +16,9 @@
    "exit": 0,
    "expected": 3881,
    "found": 165,
+   "imports": {
+    "tools/morph_check.py": "513eea9446d2"
+   },
    "name": "morpheus",
    "parts": {
     "ion": {
@@ -24,7 +27,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 3881,
-     "key": "68ba7569bbc2",
+     "key": "221a2a8bd0bd",
      "log_sha": "0750c5a4636f"
     }
    },
@@ -36,7 +39,7 @@
      "sha": "c16b9276e20d"
     }
    },
-   "run_id": "fdbe83436a12",
+   "run_id": "43c28d4a1bc3",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -52,6 +55,10 @@
    "exit": 0,
    "expected": 3881,
    "found": 53,
+   "imports": {
+    "tools/eval/lemming_six.py": "4cfdb9b700de",
+    "tools/safe_store.py": "41f46c54b504"
+   },
    "name": "lemming",
    "parts": {
     "ion": {
@@ -60,19 +67,19 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 3881,
-     "key": "4ae37163742c",
-     "log_sha": "de987cd9cd40"
+     "key": "a6fd5c240110",
+     "log_sha": "d78180fe3383"
     }
    },
    "program": "tools/eval/lemming_six.py",
-   "program_sha": "7cc6b6702fda",
+   "program_sha": "4cfdb9b700de",
    "reports": {
     "ion": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/ion/A06/ion/lem_flagged.tsv",
      "sha": "9293c213f290"
     }
    },
-   "run_id": "fdbe83436a12",
+   "run_id": "43c28d4a1bc3",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -83,7 +90,7 @@
    }
   }
  ],
- "run_id": "fdbe83436a12",
+ "run_id": "43c28d4a1bc3",
  "snapshot": {
   "cards": {
    "530.1": "fa3d4c3ec1c7",
@@ -94,7 +101,7 @@
    "531.2": "88399e7c41c8",
    "531.3": "22534fc64cbd",
    "531.4": "c0d84e49a250",
-   "531.5": "1a3dfcbe51b4",
+   "531.5": "9a998a13c098",
    "532.1": "5b2cb9a3a9e9",
    "532.2": "6bd8f3a9d2a0",
    "532.3": "8f3adc08f7a2",

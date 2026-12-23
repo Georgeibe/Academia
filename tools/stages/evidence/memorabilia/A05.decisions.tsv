@@ -1,4 +1,4 @@
-#id	verdict	reference (FILE:KEY)	note	fp of the passage when decided
+#id	verdict	reference (FILE:KEY)	note	fp of the passage when decided	what the program reported then (hash)	run after which it was decided
 chg:greek:2:2.1:4272cfa53993	accepted		2.2.1 read beside the English, Russian and Georgian: all three already say of many people that they are called ungrateful (those who do not show the gratitude; неблагодарными называют тех; უმადურს უწოდებენ მათ), as with ἀχαρίστους; cuts unchanged	8a5757391189
 chg:greek:2:1.1:c36de4934264	accepted		only stops, daggers or spaces of the Greek changed (T1–T11): the translations are cut and worded as before	15beb11ec2a8
 chg:greek:2:1.17:3c4f2f970e64	accepted		only stops, daggers or spaces of the Greek changed (T1–T11): the translations are cut and worded as before	45143bfe409a
@@ -9,217 +9,217 @@ chg:greek:2:6.39:3bf295e07b1d	accepted		only stops, daggers or spaces of the Gre
 chg:greek:2:7.9:2141622e68ec	accepted		only stops, daggers or spaces of the Greek changed (T1–T11): the translations are cut and worded as before	628b10bbf5e8
 chg:greek:2:9.5:e4ba52bca542	accepted		only stops, daggers or spaces of the Greek changed (T1–T11): the translations are cut and worded as before	a94e5337a75b
 cut:memorabilia-1:en:1.9:549e91	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2a4d11055366
-cut:memorabilia-1:en:1.11:638efb	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0935df627db6
-cut:memorabilia-1:en:1.18:8108eb	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2a4b067a0332
-cut:memorabilia-1:en:2.16:96444e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2c9ff394a4c3
-cut:memorabilia-1:en:2.19:0aaabc	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a33b5cb13c27
-cut:memorabilia-1:en:2.28:72676d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d358176c15dc
-cut:memorabilia-1:en:2.38:b58f0b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	860e45998030
-cut:memorabilia-1:en:2.60:a7bb28	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	73a6f85ccec0
-cut:memorabilia-1:en:2.64:8d1bec	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	399ed0947da5
-cut:memorabilia-1:en:3.11:d76137	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	3cb04b39ee29
-cut:memorabilia-1:en:4.4:3b5f64	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	64103b697674
-cut:memorabilia-1:en:4.17:0903f8	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	51756f03f124
-cut:memorabilia-1:ka:1.9:1f062b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	505f5c71a720
-cut:memorabilia-1:ka:1.17:10905e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	ee1f0f43145e
-cut:memorabilia-1:ka:2.16:dbcea5	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	078fbbd81ddd
-cut:memorabilia-1:ka:2.46:a8e8ce	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	206dc77a0b73
-cut:memorabilia-1:ka:2.47:0baf3e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d774511afd4d
-cut:memorabilia-1:ka:3.9:a1b2e2	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	167393df0ba0
-cut:memorabilia-1:ka:3.12:b7ae7a	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0e1402ff916c
-cut:memorabilia-1:ka:4.7:c73469	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	ff165f003da3
-cut:memorabilia-1:ka:4.9:b439b0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f959c1b49cb5
-cut:memorabilia-1:ka:4.15:9f39a1	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	42d6a3cf509d
-cut:memorabilia-1:ka:6.2:ef00ea	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	36cff1773cba
-cut:memorabilia-1:ka:7.1:808e1c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7e80fbc5aced
-cut:memorabilia-1:ru:1.16:fac1f9	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7426fc509b62
-cut:memorabilia-1:ru:2.1:b01b11	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0e867c38e581
-cut:memorabilia-1:ru:2.12:d19388	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	cf2f2a27d1e0
-cut:memorabilia-1:ru:2.18:9dba16	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	bd07518ed9a3
-cut:memorabilia-1:ru:2.54:7b0616	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	339aebf188d1
-cut:memorabilia-1:ru:2.60:3e0ae0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5a568afa8bfe
-cut:memorabilia-1:ru:2.64:be09c3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f7ac858541ac
-cut:memorabilia-1:ru:3.6:197624	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	55d7d5d5bd6c
-cut:memorabilia-1:ru:5.1:0822f3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	1cbd75dd197c
-cut:memorabilia-1:ru:7.4:9ac9d5	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	abf3ae95fd52
+cut:memorabilia-1:en:1.11:638efb	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0935df627db6	349f0b58331d
+cut:memorabilia-1:en:1.18:8108eb	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2a4b067a0332	ff2e276e3e21
+cut:memorabilia-1:en:2.16:96444e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2c9ff394a4c3	a5d4c959e45b
+cut:memorabilia-1:en:2.19:0aaabc	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a33b5cb13c27	676cc04c805a
+cut:memorabilia-1:en:2.28:72676d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d358176c15dc	b37ea3be6f7f
+cut:memorabilia-1:en:2.38:b58f0b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	860e45998030	7ccd3d5269a0
+cut:memorabilia-1:en:2.60:a7bb28	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	73a6f85ccec0	87f36e861b24
+cut:memorabilia-1:en:2.64:8d1bec	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	399ed0947da5	160cb0f71bf2
+cut:memorabilia-1:en:3.11:d76137	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	3cb04b39ee29	78211d26b166
+cut:memorabilia-1:en:4.4:3b5f64	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	64103b697674	aa994829faca
+cut:memorabilia-1:en:4.17:0903f8	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	51756f03f124	be00c72ab397
+cut:memorabilia-1:ka:1.9:1f062b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	505f5c71a720	6870e1a757ff
+cut:memorabilia-1:ka:1.17:10905e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	ee1f0f43145e	5b56c26c94dc
+cut:memorabilia-1:ka:2.16:dbcea5	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	078fbbd81ddd	5cc430424953
+cut:memorabilia-1:ka:2.46:a8e8ce	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	206dc77a0b73	cd5b4cf7e916
+cut:memorabilia-1:ka:2.47:0baf3e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d774511afd4d	7785d5492a95
+cut:memorabilia-1:ka:3.9:a1b2e2	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	167393df0ba0	d6cc38894947
+cut:memorabilia-1:ka:3.12:b7ae7a	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0e1402ff916c	4ab21c8748ff
+cut:memorabilia-1:ka:4.7:c73469	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	ff165f003da3	7eaf2faaaedc
+cut:memorabilia-1:ka:4.9:b439b0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f959c1b49cb5	a95bb4f931bd
+cut:memorabilia-1:ka:4.15:9f39a1	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	42d6a3cf509d	8de06311b0cb
+cut:memorabilia-1:ka:6.2:ef00ea	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	36cff1773cba	9aa432d16a2b
+cut:memorabilia-1:ka:7.1:808e1c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7e80fbc5aced	137b2e26b022
+cut:memorabilia-1:ru:1.16:fac1f9	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7426fc509b62	a259d6c729f0
+cut:memorabilia-1:ru:2.1:b01b11	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0e867c38e581	574e5cffde81
+cut:memorabilia-1:ru:2.12:d19388	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	cf2f2a27d1e0	c6fb37e86abd
+cut:memorabilia-1:ru:2.18:9dba16	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	bd07518ed9a3	56d72865badf
+cut:memorabilia-1:ru:2.54:7b0616	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	339aebf188d1	3351f9f3c616
+cut:memorabilia-1:ru:2.60:3e0ae0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5a568afa8bfe	af4aa1bab307
+cut:memorabilia-1:ru:2.64:be09c3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f7ac858541ac	291009a95a21
+cut:memorabilia-1:ru:3.6:197624	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	55d7d5d5bd6c	a7a5d5a8d748
+cut:memorabilia-1:ru:5.1:0822f3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	1cbd75dd197c	92048afbb593
+cut:memorabilia-1:ru:7.4:9ac9d5	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	abf3ae95fd52	d8e8ec611f7c
 cut:memorabilia-2:en:1.25:cfacc0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9f1faa0fdf7b
-cut:memorabilia-2:en:2.5:1452ef	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f76019d1c87a
+cut:memorabilia-2:en:2.5:1452ef	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f76019d1c87a	052cbb2bc54e
 cut:memorabilia-2:en:2.10:6adbb2	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	b691f8abf8b6
-cut:memorabilia-2:en:3.2:f08357	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	53f8fc6b2fb3
-cut:memorabilia-2:en:3.8:9b36d8	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5f8679f4c405
-cut:memorabilia-2:en:3.15:834b6c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	4526c261977a
-cut:memorabilia-2:en:3.17:36a1b3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	451f08b84ad2
-cut:memorabilia-2:en:5.4:be0ffd	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8cfd0f8c215a
-cut:memorabilia-2:en:5.5:b42713	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	74ad17da915b
-cut:memorabilia-2:en:6.5:5aa1b6	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	c26f33b26bd0
-cut:memorabilia-2:en:6.6:4270d3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	49fe74c05fb1
-cut:memorabilia-2:en:6.29:e9d0e0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8260fcee4d3d
-cut:memorabilia-2:en:7.1:92e7e0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8c525b016530
-cut:memorabilia-2:en:7.2:cd8e87	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5714651a4672
-cut:memorabilia-2:en:7.6:87859c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a60fc70edb0b
-cut:memorabilia-2:en:7.11:5439c5	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	3d061f9f4f74
-cut:memorabilia-2:en:8.1:5d21f5	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d305d39fbe55
-cut:memorabilia-2:en:9.4:ddd1ea	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8cc60451cd91
-cut:memorabilia-2:en:10.2:da3067	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f4d708c864fc
-cut:memorabilia-2:en:10.6:e84ec4	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2913959849d1
-cut:memorabilia-2:ka:1.6:4f9c4c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f782fe1ecdcf
-cut:memorabilia-2:ka:1.7:7632d8	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	bf1b1b05568f
-cut:memorabilia-2:ka:1.8:7198a9	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	e47d27ce62d3
-cut:memorabilia-2:ka:1.11:faa734	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	fb131e28687c
-cut:memorabilia-2:ka:1.17:127a8a	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5667ca3552d4
-cut:memorabilia-2:ka:1.20:140a13	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d8f1de0fff55
-cut:memorabilia-2:ka:1.28:05815a	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0b2e117a6998
-cut:memorabilia-2:ka:2.2:6f2d4f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2ee4d16a8281
-cut:memorabilia-2:ka:2.5:9c3ac1	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	ba04adc484fc
-cut:memorabilia-2:ka:2.8:243e80	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9af7e5af0984
-cut:memorabilia-2:ka:2.8:450faf	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9af7e5af0984
-cut:memorabilia-2:ka:2.10:90c1ae	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	110e3ef99ad5
-cut:memorabilia-2:ka:2.10:78e3a5	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	110e3ef99ad5
-cut:memorabilia-2:ka:2.12:281dcf	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	92bbd8608be5
-cut:memorabilia-2:ka:2.13:bf582e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a8390aeb73a2
-cut:memorabilia-2:ka:3.6:01d624	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	84dcc8b28ebd
-cut:memorabilia-2:ka:3.8:1c2af3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	e8ab1e4b2121
-cut:memorabilia-2:ka:3.8:9bee7c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	e8ab1e4b2121
-cut:memorabilia-2:ka:3.11:5c8b6b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	39b7239bff27
-cut:memorabilia-2:ka:6.2:d3ae60	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	48a135c65df1
-cut:memorabilia-2:ka:6.5:a7f72b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	24391f1c086a
-cut:memorabilia-2:ka:6.9:6a2523	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a1d744fe4788
-cut:memorabilia-2:ka:6.12:7cc106	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	008190c40b56
-cut:memorabilia-2:ka:6.13:7ddada	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	cd56442fb28e
-cut:memorabilia-2:ka:6.15:917109	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9a367d1f9629
-cut:memorabilia-2:ka:6.21:421954	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	335bebb3061a
-cut:memorabilia-2:ka:6.29:a4cb67	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	e3ec15c5e528
-cut:memorabilia-2:ka:7.8:19c98e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9b283eff5a79
-cut:memorabilia-2:ka:7.12:d3fae0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5e3d3c6fe691
-cut:memorabilia-2:ka:8.4:832abc	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	677368893afd
-cut:memorabilia-2:ka:8.6:633b51	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	c988a36c1455
-cut:memorabilia-2:ka:9.3:78c9b6	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9f386392af0a
-cut:memorabilia-2:ka:10.2:c85e1d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	e08edf247f0b
+cut:memorabilia-2:en:3.2:f08357	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	53f8fc6b2fb3	7c7330f3d307
+cut:memorabilia-2:en:3.8:9b36d8	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5f8679f4c405	e7b7b57c027e
+cut:memorabilia-2:en:3.15:834b6c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	4526c261977a	fecd37a3f85d
+cut:memorabilia-2:en:3.17:36a1b3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	451f08b84ad2	20e4bd09fe4f
+cut:memorabilia-2:en:5.4:be0ffd	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8cfd0f8c215a	7bda64c17d90
+cut:memorabilia-2:en:5.5:b42713	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	74ad17da915b	f1b473ec0178
+cut:memorabilia-2:en:6.5:5aa1b6	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	c26f33b26bd0	d2f0f47a92f9
+cut:memorabilia-2:en:6.6:4270d3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	49fe74c05fb1	751006f715bb
+cut:memorabilia-2:en:6.29:e9d0e0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8260fcee4d3d	c2e148d6b0ba
+cut:memorabilia-2:en:7.1:92e7e0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8c525b016530	e33bea026b33
+cut:memorabilia-2:en:7.2:cd8e87	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5714651a4672	7dc51bb6cdef
+cut:memorabilia-2:en:7.6:87859c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a60fc70edb0b	1b54e4b090e5
+cut:memorabilia-2:en:7.11:5439c5	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	3d061f9f4f74	4a3dbeda286a
+cut:memorabilia-2:en:8.1:5d21f5	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d305d39fbe55	2a5bbef28a34
+cut:memorabilia-2:en:9.4:ddd1ea	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8cc60451cd91	42d1458a94da
+cut:memorabilia-2:en:10.2:da3067	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f4d708c864fc	b5d946583dfc
+cut:memorabilia-2:en:10.6:e84ec4	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2913959849d1	301a4885d9d9
+cut:memorabilia-2:ka:1.6:4f9c4c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f782fe1ecdcf	aa6748f23483
+cut:memorabilia-2:ka:1.7:7632d8	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	bf1b1b05568f	c3c593d898bb
+cut:memorabilia-2:ka:1.8:7198a9	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	e47d27ce62d3	0975172302b9
+cut:memorabilia-2:ka:1.11:faa734	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	fb131e28687c	2ac9cb0de49e
+cut:memorabilia-2:ka:1.17:127a8a	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5667ca3552d4	e70a1bc638e9
+cut:memorabilia-2:ka:1.20:140a13	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d8f1de0fff55	19b263f6e2de
+cut:memorabilia-2:ka:1.28:05815a	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0b2e117a6998	d871c5e567a0
+cut:memorabilia-2:ka:2.2:6f2d4f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2ee4d16a8281	83a7a71af710
+cut:memorabilia-2:ka:2.5:9c3ac1	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	ba04adc484fc	f0f07d5887a5
+cut:memorabilia-2:ka:2.8:243e80	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9af7e5af0984	ca1fb4dcc383
+cut:memorabilia-2:ka:2.8:450faf	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9af7e5af0984	e7cb5ebf36e2
+cut:memorabilia-2:ka:2.10:90c1ae	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	110e3ef99ad5	1572c6701d0a
+cut:memorabilia-2:ka:2.10:78e3a5	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	110e3ef99ad5	655457781af5
+cut:memorabilia-2:ka:2.12:281dcf	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	92bbd8608be5	8181d88a8191
+cut:memorabilia-2:ka:2.13:bf582e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a8390aeb73a2	31a4cebf4dbc
+cut:memorabilia-2:ka:3.6:01d624	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	84dcc8b28ebd	0562d3f766ca
+cut:memorabilia-2:ka:3.8:1c2af3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	e8ab1e4b2121	73c7e586039c
+cut:memorabilia-2:ka:3.8:9bee7c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	e8ab1e4b2121	3d0227dace2a
+cut:memorabilia-2:ka:3.11:5c8b6b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	39b7239bff27	f21ee3d8b007
+cut:memorabilia-2:ka:6.2:d3ae60	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	48a135c65df1	8373ba6bc443
+cut:memorabilia-2:ka:6.5:a7f72b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	24391f1c086a	ca68f986e07d
+cut:memorabilia-2:ka:6.9:6a2523	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a1d744fe4788	dbcc4e7e3c60
+cut:memorabilia-2:ka:6.12:7cc106	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	008190c40b56	0a43a36faf31
+cut:memorabilia-2:ka:6.13:7ddada	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	cd56442fb28e	b27e77e60ab2
+cut:memorabilia-2:ka:6.15:917109	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9a367d1f9629	cc94958fc0c0
+cut:memorabilia-2:ka:6.21:421954	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	335bebb3061a	54f561dd4f87
+cut:memorabilia-2:ka:6.29:a4cb67	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	e3ec15c5e528	46ccf2171301
+cut:memorabilia-2:ka:7.8:19c98e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9b283eff5a79	0097a9b63481
+cut:memorabilia-2:ka:7.12:d3fae0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5e3d3c6fe691	cac18f182bdd
+cut:memorabilia-2:ka:8.4:832abc	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	677368893afd	aec9ea29a64c
+cut:memorabilia-2:ka:8.6:633b51	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	c988a36c1455	a09484d44556
+cut:memorabilia-2:ka:9.3:78c9b6	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9f386392af0a	ea06b5a568a8
+cut:memorabilia-2:ka:10.2:c85e1d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	e08edf247f0b	7588fb14be22
 cut:memorabilia-2:ru:1.18:30359d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	e19524c525fb
-cut:memorabilia-2:ru:2.2:a2df6b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	e163910b6fef
-cut:memorabilia-2:ru:2.5:86dee0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	cfe9e0ede490
-cut:memorabilia-2:ru:2.11:f7aaa7	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	56bf9239985c
-cut:memorabilia-2:ru:2.13:ad2705	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	c9fc8398867e
-cut:memorabilia-2:ru:6.9:d7308d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	be702cc27a81
-cut:memorabilia-2:ru:6.14:4e17ed	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	73ed846b8cbd
-cut:memorabilia-2:ru:6.25:d191ac	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d38d818a0a86
-cut:memorabilia-2:ru:6.31:b34e38	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	ccda6c962f57
-cut:memorabilia-2:ru:7.4:683cc7	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7b2fa8e73a43
-cut:memorabilia-2:ru:7.6:0a9c07	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	91ac89cd0a32
-cut:memorabilia-3:en:1.5:977781	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	89758034335a
-cut:memorabilia-3:en:2.2:115d9b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5a1a830ac8c6
-cut:memorabilia-3:en:2.3:faea26	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	96cb258672c1
-cut:memorabilia-3:en:3.5:8738dd	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7084a74ec73e
-cut:memorabilia-3:en:3.10:bbd5de	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	81080ca3af2c
+cut:memorabilia-2:ru:2.2:a2df6b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	e163910b6fef	a0075039755d
+cut:memorabilia-2:ru:2.5:86dee0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	cfe9e0ede490	a0523faeee9e
+cut:memorabilia-2:ru:2.11:f7aaa7	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	56bf9239985c	e8c04945e054
+cut:memorabilia-2:ru:2.13:ad2705	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	c9fc8398867e	0c569fb3c52d
+cut:memorabilia-2:ru:6.9:d7308d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	be702cc27a81	7f88268c5d83
+cut:memorabilia-2:ru:6.14:4e17ed	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	73ed846b8cbd	15bf69ac2989
+cut:memorabilia-2:ru:6.25:d191ac	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d38d818a0a86	3b3751fc04c7
+cut:memorabilia-2:ru:6.31:b34e38	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	ccda6c962f57	320c3506dd1e
+cut:memorabilia-2:ru:7.4:683cc7	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7b2fa8e73a43	49ae4dd9308b
+cut:memorabilia-2:ru:7.6:0a9c07	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	91ac89cd0a32	256cd42b0a13
+cut:memorabilia-3:en:1.5:977781	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	89758034335a	9152723c9012
+cut:memorabilia-3:en:2.2:115d9b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5a1a830ac8c6	5fcadfde2f9c
+cut:memorabilia-3:en:2.3:faea26	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	96cb258672c1	1b1bf2365459
+cut:memorabilia-3:en:3.5:8738dd	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7084a74ec73e	a24cd83fd93d
+cut:memorabilia-3:en:3.10:bbd5de	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	81080ca3af2c	c03d1b0cf339
 cut:memorabilia-3:en:4.2:787477	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8c8f6a6f89e1
-cut:memorabilia-3:en:4.4:70516c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	76e839efd216
-cut:memorabilia-3:en:4.12:0882fb	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	040cba88a0a0
-cut:memorabilia-3:en:5.12:a3ef50	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a632423b3b50
-cut:memorabilia-3:en:5.23:553529	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	782b4553e0b4
-cut:memorabilia-3:en:6.3:be0aa3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	31173b72a9d3
-cut:memorabilia-3:en:10.10:5a304d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2848377294c3
+cut:memorabilia-3:en:4.4:70516c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	76e839efd216	c23ef06b6c27
+cut:memorabilia-3:en:4.12:0882fb	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	040cba88a0a0	f72776c39480
+cut:memorabilia-3:en:5.12:a3ef50	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a632423b3b50	a7f5ada90167
+cut:memorabilia-3:en:5.23:553529	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	782b4553e0b4	39c5f7945f5c
+cut:memorabilia-3:en:6.3:be0aa3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	31173b72a9d3	9a93c52f378b
+cut:memorabilia-3:en:10.10:5a304d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2848377294c3	36b307279c75
 cut:memorabilia-3:en:10.14:4a8f47	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d0215ca21551
-cut:memorabilia-3:en:11.3:ca7edf	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d8aec1da160d
-cut:memorabilia-3:en:11.6:b9ff33	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	e53536de7fcc
-cut:memorabilia-3:en:13.2:714ecb	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a76b4e017d8e
-cut:memorabilia-3:ka:3.7:4a1d79	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	11ad2cf83ffb
-cut:memorabilia-3:ka:3.9:eefe18	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	594f308d6605
-cut:memorabilia-3:ka:3.13:ae46d7	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	42254d916e13
-cut:memorabilia-3:ka:3.15:2af4b8	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	c636e40ba4fd
-cut:memorabilia-3:ka:4.2:d29591	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7537fc12b6e5
-cut:memorabilia-3:ka:4.5:76225b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8cb372fc05e5
+cut:memorabilia-3:en:11.3:ca7edf	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d8aec1da160d	e1081c963897
+cut:memorabilia-3:en:11.6:b9ff33	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	e53536de7fcc	9c9859969d23
+cut:memorabilia-3:en:13.2:714ecb	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a76b4e017d8e	4b3d03afcc31
+cut:memorabilia-3:ka:3.7:4a1d79	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	11ad2cf83ffb	f449ea54e070
+cut:memorabilia-3:ka:3.9:eefe18	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	594f308d6605	12ebbef5814d
+cut:memorabilia-3:ka:3.13:ae46d7	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	42254d916e13	a6c52a64f043
+cut:memorabilia-3:ka:3.15:2af4b8	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	c636e40ba4fd	4f3c84e05645
+cut:memorabilia-3:ka:4.2:d29591	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7537fc12b6e5	b53a80e53bb5
+cut:memorabilia-3:ka:4.5:76225b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8cb372fc05e5	63543248d547
 cut:memorabilia-3:ka:4.5:4cd6e6	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8cb372fc05e5
-cut:memorabilia-3:ka:4.8:94ab9e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5a9e58508bfe
-cut:memorabilia-3:ka:4.10:ae821a	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	1b1b1114b3fc
-cut:memorabilia-3:ka:4.11:cd42af	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	902f873ec6b6
-cut:memorabilia-3:ka:5.2:ef4ee5	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d1219c16a132
-cut:memorabilia-3:ka:5.19:7b1493	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7f8f9bb00e13
-cut:memorabilia-3:ka:6.5:4e9571	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	216420bccd43
-cut:memorabilia-3:ka:6.7:58bc9f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7ad857fe95af
-cut:memorabilia-3:ka:6.12:934d85	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0549e3784ad5
-cut:memorabilia-3:ka:6.15:596e55	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	17d5f2959ba5
-cut:memorabilia-3:ka:7.5:50632d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	b65fc8346a3f
-cut:memorabilia-3:ka:7.9:5ecbb6	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d5e17024126a
-cut:memorabilia-3:ka:8.7:bc99dc	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	4892b5c498d2
-cut:memorabilia-3:ka:8.9:52f530	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	cb102fc3a50b
-cut:memorabilia-3:ka:9.14:fa8087	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	ad48a6eb8b84
-cut:memorabilia-3:ka:10.4:6fc806	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a995ca9e4608
-cut:memorabilia-3:ka:10.5:76c9e1	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d3fecd68c362
-cut:memorabilia-3:ka:10.7:1fa02c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	361d47c344ee
-cut:memorabilia-3:ka:10.8:283b30	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7b7309c5c615
-cut:memorabilia-3:ka:11.2:6fd443	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2676f4e87948
-cut:memorabilia-3:ka:11.3:917af0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	03f12b6cc26e
-cut:memorabilia-3:ka:11.6:f2af1b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d97a5b585c0d
-cut:memorabilia-3:ka:13.5:78516b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	810916fd49df
-cut:memorabilia-3:ka:14.1:611381	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	fcd02333f797
-cut:memorabilia-3:ru:1.9:088e2b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5c8b063ac4dd
-cut:memorabilia-3:ru:3.12:f87f93	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f270950af568
-cut:memorabilia-3:ru:4.2:9127ec	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5f8047a90596
-cut:memorabilia-3:ru:4.4:8c6157	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2026408f12a1
-cut:memorabilia-3:ru:4.10:5a5500	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f91b2b03c182
-cut:memorabilia-3:ru:7.2:d2e689	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8d57459b7fc4
-cut:memorabilia-3:ru:7.5:e473ad	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	322ce3f25b20
-cut:memorabilia-3:ru:10.2:b0e5d3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8c07afe581c3
+cut:memorabilia-3:ka:4.8:94ab9e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5a9e58508bfe	c2317c629ec2
+cut:memorabilia-3:ka:4.10:ae821a	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	1b1b1114b3fc	1a354552cb1d
+cut:memorabilia-3:ka:4.11:cd42af	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	902f873ec6b6	a825459aa6e5
+cut:memorabilia-3:ka:5.2:ef4ee5	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d1219c16a132	524f6ec79036
+cut:memorabilia-3:ka:5.19:7b1493	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7f8f9bb00e13	d2fc17ef7ae4
+cut:memorabilia-3:ka:6.5:4e9571	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	216420bccd43	66117c5f1769
+cut:memorabilia-3:ka:6.7:58bc9f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7ad857fe95af	f1b309c10961
+cut:memorabilia-3:ka:6.12:934d85	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0549e3784ad5	2d532a4c3949
+cut:memorabilia-3:ka:6.15:596e55	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	17d5f2959ba5	4c7a1205fe0b
+cut:memorabilia-3:ka:7.5:50632d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	b65fc8346a3f	7016344d5aa3
+cut:memorabilia-3:ka:7.9:5ecbb6	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d5e17024126a	8f46b7163fa7
+cut:memorabilia-3:ka:8.7:bc99dc	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	4892b5c498d2	a9fbc7a4706a
+cut:memorabilia-3:ka:8.9:52f530	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	cb102fc3a50b	b7bef5133f60
+cut:memorabilia-3:ka:9.14:fa8087	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	ad48a6eb8b84	35465762ff93
+cut:memorabilia-3:ka:10.4:6fc806	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a995ca9e4608	d697165e2f5c
+cut:memorabilia-3:ka:10.5:76c9e1	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d3fecd68c362	f2b66cfa5083
+cut:memorabilia-3:ka:10.7:1fa02c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	361d47c344ee	c29eee42ce03
+cut:memorabilia-3:ka:10.8:283b30	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7b7309c5c615	e4a6d3a8b97e
+cut:memorabilia-3:ka:11.2:6fd443	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2676f4e87948	ae9cdfb62b2a
+cut:memorabilia-3:ka:11.3:917af0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	03f12b6cc26e	cd9629a91c64
+cut:memorabilia-3:ka:11.6:f2af1b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d97a5b585c0d	51d0c7baa87e
+cut:memorabilia-3:ka:13.5:78516b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	810916fd49df	4bdd1ea3f58d
+cut:memorabilia-3:ka:14.1:611381	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	fcd02333f797	cdbabb8b44f9
+cut:memorabilia-3:ru:1.9:088e2b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5c8b063ac4dd	58626d811801
+cut:memorabilia-3:ru:3.12:f87f93	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f270950af568	9c6e058da78f
+cut:memorabilia-3:ru:4.2:9127ec	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5f8047a90596	8042c9c0f156
+cut:memorabilia-3:ru:4.4:8c6157	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2026408f12a1	b8ac0c707c8c
+cut:memorabilia-3:ru:4.10:5a5500	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f91b2b03c182	0976da398336
+cut:memorabilia-3:ru:7.2:d2e689	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8d57459b7fc4	231cf4bd5597
+cut:memorabilia-3:ru:7.5:e473ad	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	322ce3f25b20	0ffc0982f4e6
+cut:memorabilia-3:ru:10.2:b0e5d3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8c07afe581c3	df4750efa8c7
 cut:memorabilia-3:ru:10.8:62c95c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	919f0a3e76ce
-cut:memorabilia-3:ru:11.2:cf2e3c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	61e9a1d4cca3
-cut:memorabilia-3:ru:11.8:462b92	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	b3f447d18715
-cut:memorabilia-3:ru:11.12:471041	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	c726f2f4eaa7
+cut:memorabilia-3:ru:11.2:cf2e3c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	61e9a1d4cca3	b8825af3e571
+cut:memorabilia-3:ru:11.8:462b92	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	b3f447d18715	c931ccbb23e6
+cut:memorabilia-3:ru:11.12:471041	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	c726f2f4eaa7	93a980ab6f3d
 cut:memorabilia-3:ru:11.14:653845	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	7ec4caf4a8b4
-cut:memorabilia-3:ru:11.16:569dc1	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	86aba4f64d71
-cut:memorabilia-3:ru:12.6:f293a2	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9eaea5fc2051
-cut:memorabilia-4:en:1.4:47aa3e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	94410d528d9d
-cut:memorabilia-4:en:2.1:72b787	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	6a55907d6c02
+cut:memorabilia-3:ru:11.16:569dc1	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	86aba4f64d71	91f40b270e3f
+cut:memorabilia-3:ru:12.6:f293a2	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9eaea5fc2051	46f29bcc2a45
+cut:memorabilia-4:en:1.4:47aa3e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	94410d528d9d	3faaf32fdc7f
+cut:memorabilia-4:en:2.1:72b787	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	6a55907d6c02	f08f766eaebc
 cut:memorabilia-4:en:2.5:689b1e	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	b25a38a1e8b7
-cut:memorabilia-4:en:2.11:ed450d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	29639bbf4b74
-cut:memorabilia-4:en:2.16:7cb9d0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	eedfd88ac5c1
-cut:memorabilia-4:en:2.19:2bb068	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5c52fb733526
-cut:memorabilia-4:en:2.32:cdb14f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	424b7c244433
+cut:memorabilia-4:en:2.11:ed450d	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	29639bbf4b74	c44449110313
+cut:memorabilia-4:en:2.16:7cb9d0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	eedfd88ac5c1	cdedd7ee56ff
+cut:memorabilia-4:en:2.19:2bb068	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5c52fb733526	4ee0d4a45458
+cut:memorabilia-4:en:2.32:cdb14f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	424b7c244433	3df057415662
 cut:memorabilia-4:en:2.38:b43310	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9ac72fdee251
-cut:memorabilia-4:en:3.10:b0eb8f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	b5479d0caa05
-cut:memorabilia-4:en:3.13:6cd1c5	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a5cb6b1301a8
-cut:memorabilia-4:en:3.14:8e2317	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	de4c533340de
-cut:memorabilia-4:en:4.2:dea5a0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9ee0776ac07d
+cut:memorabilia-4:en:3.10:b0eb8f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	b5479d0caa05	9f32d63157ce
+cut:memorabilia-4:en:3.13:6cd1c5	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a5cb6b1301a8	85d85237d86a
+cut:memorabilia-4:en:3.14:8e2317	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	de4c533340de	bf1669907c37
+cut:memorabilia-4:en:4.2:dea5a0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9ee0776ac07d	e4fc7bbf7084
 cut:memorabilia-4:en:4.23:4bfb6c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8d6338ba5361
-cut:memorabilia-4:en:5.1:951a2f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5af0ebe29594
-cut:memorabilia-4:en:6.3:4e72e1	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	59c11a5a7364
-cut:memorabilia-4:en:6.4:7b5755	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	3973094895da
-cut:memorabilia-4:en:6.9:2a9a63	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0577ab537861
-cut:memorabilia-4:en:6.15:7f2761	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	49f5780e29d0
-cut:memorabilia-4:ka:1.3:4670b3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a39915f71aa1
-cut:memorabilia-4:ka:2.2:9db049	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	99cbd2d25c0e
-cut:memorabilia-4:ka:2.3:246375	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	6a7d3e06cc1b
-cut:memorabilia-4:ka:2.14:f5407f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0d6d4eaf7b20
-cut:memorabilia-4:ka:2.15:e80611	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	14b6621169c7
-cut:memorabilia-4:ka:2.16:174dc0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	da0e2a7cb782
-cut:memorabilia-4:ka:2.17:04315f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	63f8ed67a294
-cut:memorabilia-4:ka:2.23:3b4bb4	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0c1f2ecbc2a2
-cut:memorabilia-4:ka:2.24:7d810a	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2ad197594886
-cut:memorabilia-4:ka:2.25:6280d9	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d99c13490d07
-cut:memorabilia-4:ka:2.34:0e312b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	488e1c27305d
-cut:memorabilia-4:ka:2.35:d9d383	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8c2b18449926
-cut:memorabilia-4:ka:3.6:be92fd	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9f0b9ec9edc2
-cut:memorabilia-4:ka:3.18:cd89b1	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a77634c36715
-cut:memorabilia-4:ka:4.13:7b391c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9b9369303617
-cut:memorabilia-4:ka:4.13:991982	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9b9369303617
-cut:memorabilia-4:ka:4.21:8b17b0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	1afd923c0a8f
-cut:memorabilia-4:ka:4.23:5a24e4	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	87098c79dd0e
-cut:memorabilia-4:ka:4.25:64bf58	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5bd8ddd8e9e9
-cut:memorabilia-4:ka:5.4:586a3f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	88b391348a72
-cut:memorabilia-4:ka:5.6:cd27b2	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	3cb76e32b9ff
-cut:memorabilia-4:ka:5.8:003c1c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	23db76137360
-cut:memorabilia-4:ka:5.9:885e53	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	ac431af0d048
-cut:memorabilia-4:ka:5.11:1ff8d4	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2761c892eab4
-cut:memorabilia-4:ka:6.4:68fe13	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	c9f1efdc7f93
-cut:memorabilia-4:ka:6.4:69386a	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	c9f1efdc7f93
-cut:memorabilia-4:ka:6.6:cfd5c8	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	257e1e8af4ce
-cut:memorabilia-4:ka:6.11:82df31	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	da738b5b630b
-cut:memorabilia-4:ru:1.3:d2e3c7	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	ad10ef687d90
-cut:memorabilia-4:ru:2.16:b1baf0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5b65a9b2ed34
-cut:memorabilia-4:ru:3.9:c02484	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	52a2e7f53812
-cut:memorabilia-4:ru:4.12:e0f96c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	dc45b0a71aa0
-cut:memorabilia-4:ru:4.13:f23dd9	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	411e9c1c8ab6
-cut:memorabilia-4:ru:4.21:741192	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	81c92dcf7dd0
-cut:memorabilia-4:ru:6.4:c5ac39	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	4f10773f60b7
-cut:memorabilia-4:ru:8.6:8dd864	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f88bca880cf8
-chg:greek:1:2.46:b8a0471f3f60	fixed	tools/text_corrections.tsv:memorabilia-1|2.46|	page image of Marchant II, leaf n33 (xenophontisopera02xeno), looked at by the main AI on 2026-12-23: τηλικοῦτοι ὄντες δεινοὶ τὰ τοιαῦτα ἦμεν·	a0cc800a63f2
-chg:greek:3:5.4:bcafed35d3e9	accepted		one letter of the Greek (ὁρῷς → ὁρᾷς after the page); the translations "you see", «ты видишь», «ხედავ» already said so	67cd19ba1480
+cut:memorabilia-4:en:5.1:951a2f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5af0ebe29594	b50744c08a53
+cut:memorabilia-4:en:6.3:4e72e1	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	59c11a5a7364	6e7f55e90918
+cut:memorabilia-4:en:6.4:7b5755	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	3973094895da	7fcece7baac3
+cut:memorabilia-4:en:6.9:2a9a63	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0577ab537861	52845c339c72
+cut:memorabilia-4:en:6.15:7f2761	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	49f5780e29d0	63e0834eda49
+cut:memorabilia-4:ka:1.3:4670b3	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a39915f71aa1	5b2a414ae734
+cut:memorabilia-4:ka:2.2:9db049	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	99cbd2d25c0e	3394c0357c09
+cut:memorabilia-4:ka:2.3:246375	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	6a7d3e06cc1b	b80c81611d5d
+cut:memorabilia-4:ka:2.14:f5407f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0d6d4eaf7b20	694c8f160938
+cut:memorabilia-4:ka:2.15:e80611	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	14b6621169c7	1d06c25ae286
+cut:memorabilia-4:ka:2.16:174dc0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	da0e2a7cb782	9d2a7d62105b
+cut:memorabilia-4:ka:2.17:04315f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	63f8ed67a294	47672b455f2d
+cut:memorabilia-4:ka:2.23:3b4bb4	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	0c1f2ecbc2a2	ab140f13eee8
+cut:memorabilia-4:ka:2.24:7d810a	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2ad197594886	cd1307266c13
+cut:memorabilia-4:ka:2.25:6280d9	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	d99c13490d07	abc7011e4bb1
+cut:memorabilia-4:ka:2.34:0e312b	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	488e1c27305d	e6e05beb6be2
+cut:memorabilia-4:ka:2.35:d9d383	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	8c2b18449926	da3ae7f90a5b
+cut:memorabilia-4:ka:3.6:be92fd	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9f0b9ec9edc2	5f5e87c1df69
+cut:memorabilia-4:ka:3.18:cd89b1	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	a77634c36715	e5025851c72e
+cut:memorabilia-4:ka:4.13:7b391c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9b9369303617	0333d7a2675a
+cut:memorabilia-4:ka:4.13:991982	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	9b9369303617	87d018fd017e
+cut:memorabilia-4:ka:4.21:8b17b0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	1afd923c0a8f	d878bea8ee22
+cut:memorabilia-4:ka:4.23:5a24e4	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	87098c79dd0e	d0b9de3f0075
+cut:memorabilia-4:ka:4.25:64bf58	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5bd8ddd8e9e9	4367976f3108
+cut:memorabilia-4:ka:5.4:586a3f	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	88b391348a72	d0e16352935d
+cut:memorabilia-4:ka:5.6:cd27b2	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	3cb76e32b9ff	1acc0566ef4c
+cut:memorabilia-4:ka:5.8:003c1c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	23db76137360	8ece2b82b937
+cut:memorabilia-4:ka:5.9:885e53	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	ac431af0d048	fac79314f632
+cut:memorabilia-4:ka:5.11:1ff8d4	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	2761c892eab4	9ab38749a8e4
+cut:memorabilia-4:ka:6.4:68fe13	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	c9f1efdc7f93	9476fad0daa2
+cut:memorabilia-4:ka:6.4:69386a	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	c9f1efdc7f93	68da2b9b03fd
+cut:memorabilia-4:ka:6.6:cfd5c8	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	257e1e8af4ce	ef514ac1e9c3
+cut:memorabilia-4:ka:6.11:82df31	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	da738b5b630b	37ed926f4872
+cut:memorabilia-4:ru:1.3:d2e3c7	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	ad10ef687d90	d1464746f417
+cut:memorabilia-4:ru:2.16:b1baf0	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	5b65a9b2ed34	cfc6d24a6411
+cut:memorabilia-4:ru:3.9:c02484	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	52a2e7f53812	2f102aab38ae
+cut:memorabilia-4:ru:4.12:e0f96c	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	dc45b0a71aa0	9e2053795aa9
+cut:memorabilia-4:ru:4.13:f23dd9	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	411e9c1c8ab6	63510c8ff1e8
+cut:memorabilia-4:ru:4.21:741192	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	81c92dcf7dd0	d6583e7c0d6a
+cut:memorabilia-4:ru:6.4:c5ac39	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	4f10773f60b7	591683acd36b
+cut:memorabilia-4:ru:8.6:8dd864	accepted		cut read beside the Greek by an AI agent on 2026-12-23: it stands at the right word (A05.read.tsv, scope cut)	f88bca880cf8	2f36b8587dcc
+chg:greek:1:2.46:b8a0471f3f60	fixed	tools/text_corrections.tsv:memorabilia-1|2.46|	page image of Marchant II, leaf n33 (xenophontisopera02xeno), looked at by the main AI on 2026-12-23: τηλικοῦτοι ὄντες δεινοὶ τὰ τοιαῦτα ἦμεν·	a0cc800a63f2	e3b0c44298fc
+chg:greek:3:5.4:bcafed35d3e9	accepted		one letter of the Greek (ὁρῷς → ὁρᾷς after the page); the translations "you see", «ты видишь», «ხედავ» already said so	67cd19ba1480	e3b0c44298fc

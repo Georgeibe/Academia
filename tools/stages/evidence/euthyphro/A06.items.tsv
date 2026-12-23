@@ -43,9 +43,6 @@ morph:euthyphro:1543:Εὐθύφρων	sec:6.3	518b12a9cde6	morpheus	PARSE: Ε�
 morph:euthyphro:1550:ὅπερ	sec:6.3	518b12a9cde6	morpheus	LEMMA: ὅς · relative pronoun: accusative singular neuter
 morph:euthyphro:1552:εἶπον	sec:6.3	518b12a9cde6	morpheus	LEMMA: λέγω · verb: aorist active indicative, 1st person singular
 morph:euthyphro:1585:ὅπερ	sec:6.3	518b12a9cde6	morpheus	LEMMA: ὅς · relative pronoun: accusative singular neuter
-morph:euthyphro:1591:εἰπεῖν	sec:6.4	2897966cc8e5	morpheus	LEMMA: λέγω · verb: aorist active infinitive
-morph:euthyphro:1609:εἶπες	sec:6.4	2897966cc8e5	morpheus	LEMMA: λέγω · verb: aorist active indicative, 2nd person singular
-morph:euthyphro:1633:Εὐθύφρων	sec:6.4	2897966cc8e5	morpheus	PARSE: Εὐθύφρων · noun: vocative singular masculine
 morph:euthyphro:1709:τοιοῦτον	sec:6.5	722c491bec09	morpheus	PARSE: τοιοῦτος · demonstrative pronoun: nominative singular neuter
 morph:euthyphro:1719:φῶ	sec:6.5	722c491bec09	morpheus	PARSE: φημί · verb: present active subjunctive, 1st person singular
 morph:euthyphro:1726:τοιοῦτον	sec:6.5	722c491bec09	morpheus	PARSE: τοιοῦτος · demonstrative pronoun: nominative singular neuter
@@ -83,7 +80,6 @@ morph:euthyphro:2458:Εὐθύφρων	sec:8.5	cca39d8db892	morpheus	PARSE: Ε�
 morph:euthyphro:2564:μᾶλλον	sec:9.2	5654db579262	morpheus	LEMMA: μάλα · adverb (comparative)
 morph:euthyphro:2573:κἄν	sec:9.2	5654db579262	morpheus	LEMMA: ἐάν · crasis of καί + ἐάν · conjunction
 morph:euthyphro:2783:Εὐθύφρων	sec:9.4	3705be4428fd	morpheus	PARSE: Εὐθύφρων · noun: vocative singular masculine
-morph:euthyphro:2867:βέλτιον	sec:10.1	bf6c94cfdbb1	morpheus	LEMMA: ἀγαθός · adverb (comparative)
 morph:euthyphro:2989:οὐ	sec:10.2	dc6516b4c2b7	morpheus	LEMMA: οὐδέ · adverb
 morph:euthyphro:2990:δὲ	sec:10.2	dc6516b4c2b7	morpheus	LEMMA: οὐδέ · adverb
 morph:euthyphro:3003:οὐ	sec:10.2	dc6516b4c2b7	morpheus	LEMMA: οὐδέ · adverb
@@ -165,7 +161,6 @@ lem:euthyphro:5.3:1125:πρότερον	sec:5.3	4c59540f53be	lemming	pos: πρό
 lem:euthyphro:5.3:1161:δὲ	sec:5.3	4c59540f53be	lemming	lemma: οὐδέ · adverb
 lem:euthyphro:6.1:1401:οὕνεκα	sec:6.1	409f0f6626e1	lemming	pos: οὕνεκα · preposition
 lem:euthyphro:6.3:1545:μόνον	sec:6.3	518b12a9cde6	lemming	pos: μόνος · adverb
-lem:euthyphro:6.4:1598:πρότερον	sec:6.4	2897966cc8e5	lemming	pos: πρότερος · adverb (comparative)
 lem:euthyphro:6.5:1719:φῶ	sec:6.5	722c491bec09	lemming	morph: φημί · verb: present active subjunctive, 1st person singular
 lem:euthyphro:6.5:1728:φῶ	sec:6.5	722c491bec09	lemming	morph: φημί · verb: present active subjunctive, 1st person singular
 lem:euthyphro:7.3:1912:ἐλάττονος	sec:7.3	a60a7885f274	lemming	morph: ἐλαχύς · adjective: genitive singular neuter (comparative)
@@ -245,3 +240,10 @@ chg:cards:8.4:051ace212b96	sec:8.4	7a1a841bac48	change	cards changed since the b
 chg:cards:8.5:8e1b0cc13f72	sec:8.5	cca39d8db892	change	cards changed since the baseline
 chg:cards:9.2:2365c6ec89e7	sec:9.2	5654db579262	change	cards changed since the baseline
 chg:cards:9.4:20f29cbfabf3	sec:9.4	3705be4428fd	change	cards changed since the baseline
+morph:euthyphro:1591:εἰπεῖν	sec:6.4	1ff315d25575	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:euthyphro:1609:εἶπες	sec:6.4	1ff315d25575	morpheus	LEMMA: λέγω · verb: aorist active indicative, 2nd person singular
+morph:euthyphro:1633:Εὐθύφρων	sec:6.4	1ff315d25575	morpheus	PARSE: Εὐθύφρων · noun: vocative singular masculine
+morph:euthyphro:2867:βέλτιον	sec:10.1	7693084acc1e	morpheus	LEMMA: ἀγαθός · adverb (comparative)
+lem:euthyphro:6.4:1598:πρότερον	sec:6.4	1ff315d25575	lemming	pos: πρότερος · adverb (comparative)
+chg:cards:10.1:2480fdcb1634	sec:10.1	7693084acc1e	change	cards changed since the last check
+chg:cards:6.4:6672c30ec3b9	sec:6.4	1ff315d25575	change	cards changed since the last check

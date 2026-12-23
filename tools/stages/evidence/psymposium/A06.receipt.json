@@ -1,10 +1,10 @@
 {
- "commit": "330b2acc",
+ "commit": "d961cd12",
  "data": {
-  "psymposium.json": "262ad808f75d"
+  "psymposium.json": "057bb3ef2ed9"
  },
  "date": "2026-12-23",
- "items_sha": "cb6b3a08a93f",
+ "items_sha": "d86d19cfde27",
  "mode": "delta",
  "producers": [
   {
@@ -16,6 +16,9 @@
    "exit": 0,
    "expected": 17498,
    "found": 812,
+   "imports": {
+    "tools/morph_check.py": "513eea9446d2"
+   },
    "name": "morpheus",
    "parts": {
     "psymposium": {
@@ -24,7 +27,7 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 17498,
-     "key": "22ac28e2bdcf",
+     "key": "b3691c6f11b3",
      "log_sha": "137d851d0673"
     }
    },
@@ -36,7 +39,7 @@
      "sha": "4d5f0eb58e52"
     }
    },
-   "run_id": "1954e343263c",
+   "run_id": "fcd33ce405bc",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -52,6 +55,10 @@
    "exit": 0,
    "expected": 17498,
    "found": 234,
+   "imports": {
+    "tools/eval/lemming_six.py": "4cfdb9b700de",
+    "tools/safe_store.py": "41f46c54b504"
+   },
    "name": "lemming",
    "parts": {
     "psymposium": {
@@ -60,19 +67,19 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 17498,
-     "key": "2d4ad7ac9f2b",
-     "log_sha": "84d6f7b8186c"
+     "key": "37ca31db42e7",
+     "log_sha": "04aebfbf4493"
     }
    },
    "program": "tools/eval/lemming_six.py",
-   "program_sha": "7cc6b6702fda",
+   "program_sha": "4cfdb9b700de",
    "reports": {
     "psymposium": {
      "path": "/tmp/anagnosis_stages/eaf8ba94502a/psymposium/A06/psymposium/lem_flagged.tsv",
      "sha": "0c416cb7e29e"
     }
    },
-   "run_id": "1954e343263c",
+   "run_id": "fcd33ce405bc",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -83,7 +90,7 @@
    }
   }
  ],
- "run_id": "1954e343263c",
+ "run_id": "fcd33ce405bc",
  "snapshot": {
   "cards": {
    "172.1": "3087ee1e7453",
@@ -148,7 +155,7 @@
    "184.2": "977b87997c33",
    "184.3": "eecc1d30e088",
    "184.4": "7122cda82351",
-   "184.5": "26ff47b2c1bf",
+   "184.5": "91d8f1036e50",
    "185.1": "2d76c8a98d54",
    "185.2": "a082d8842d37",
    "185.3": "dfa110168b25",
@@ -161,7 +168,7 @@
    "186.5": "0a999ae57890",
    "187.1": "601fef0610f2",
    "187.2": "d21773d26488",
-   "187.3": "7e4d694e26d7",
+   "187.3": "6dc67f48a9c3",
    "187.4": "1c0208f150e8",
    "187.5": "546fd45ae5f7",
    "188.1": "b565cdf295f4",
@@ -248,7 +255,7 @@
    "204.2": "46a20c2c98a7",
    "204.3": "b65034fb9f47",
    "204.4": "d4b13bd94355",
-   "204.5": "03d1e0e143ec",
+   "204.5": "afe682685444",
    "205.1": "b0e94b9de042",
    "205.2": "20723acc70bf",
    "205.3": "1d4b23c28cb2",
@@ -256,7 +263,7 @@
    "205.5": "a89c6e0f010c",
    "206.1": "70744e8a82b3",
    "206.2": "1596107f4f4e",
-   "206.3": "c979ae4b3f21",
+   "206.3": "d854e1cd2563",
    "206.4": "c26acf89cc45",
    "206.5": "bbe06f2d61ff",
    "207.1": "ca0932306717",
@@ -314,14 +321,14 @@
    "217.3": "82a3091578bb",
    "217.4": "6f100e2d4951",
    "217.5": "3756881cba28",
-   "218.1": "c38c42cd8103",
+   "218.1": "01d69221e781",
    "218.2": "ff500313a7ed",
    "218.3": "3b1cbb1effb2",
    "218.4": "99cf27112109",
    "218.5": "80e85b7a4218",
    "219.1": "79b3288c98b4",
    "219.2": "6de9e500b22a",
-   "219.3": "d348b26ce072",
+   "219.3": "a8017992e11d",
    "219.4": "d682f59b2cc3",
    "219.5": "2cc0bf56d398",
    "220.1": "4a3c67b33ae2",

@@ -2,9 +2,9 @@
 == python3 tools/test_ptc.py: exit 0
 reference: 48 participles, 1728 cells
 control sequences: 26 forms
-dictionary base: 3488 verbs, 12064 participle paradigms; stored nominatives differing from the generated: 10
+dictionary base: 3488 verbs, 12065 participle paradigms; stored nominatives differing from the generated: 10
 corpus attestation from /tmp/vb/att.json
-site participles: 'edition': 1, 'by-form': 1} coverage 99.84% chunks changed 0
+site participles: 'dialect': 5, 'by-form': 1} coverage 99.84% chunks changed 0
 participles: all passed
 
 == python3 tools/verbs/test_gen.py: exit 0

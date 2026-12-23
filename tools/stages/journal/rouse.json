@@ -4443,16 +4443,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "2bfe24f49b84",
+    "tools/provenance.py": "c5767dd5038a",
     "tools/test_provenance.py": "204b2ffe4b70"
    },
    "checked": {
     "provenance": 30605,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "330b2acc",
+   "commit": "d961cd12",
    "data": {
-    "rouse.json": "0dcb53f659a9"
+    "rouse.json": "cece368a154f"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/rouse/A09.log",
@@ -4460,7 +4460,10 @@
     "provenance": 0,
     "python3 tools/test_provenance.py": 0
    },
-   "log_sha": "2affab364502",
+   "imports": {
+    "tools/token_select.py": "7a4419426021"
+   },
+   "log_sha": "4ea4a081ffcd",
    "rules": {
     "tools/review_log.tsv": "b6a89a08d808"
    },
@@ -5558,11 +5561,11 @@
     "stages.py:syntax": "1986796dd725",
     "tools/alt_forms.py": "5d884c5d53ff",
     "tools/constructions.py": "ad227ae7b02d",
-    "tools/constructions_rules.py": "66029503ea20",
-    "tools/hortative.py": "83523fadb4a0",
+    "tools/constructions_rules.py": "9cbe472535ca",
+    "tools/hortative.py": "b8f053886fc4",
     "tools/idioms.py": "fcdc10b42194",
-    "tools/prep_cases.py": "0d4f3e2bd1e3",
-    "tools/roles.py": "4bdee0f9335d",
+    "tools/prep_cases.py": "b666e560ed55",
+    "tools/roles.py": "404e63e25d6c",
     "tools/test_data.py": "ac752a85c5c3"
    },
    "checked": {
@@ -5570,9 +5573,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 3339
    },
-   "commit": "330b2acc",
+   "commit": "d961cd12",
    "data": {
-    "rouse.json": "fa9da328572c"
+    "rouse.json": "cece368a154f"
    },
    "date": "2026-12-23",
    "evidence": "tools/stages/evidence/rouse/A10.log",
@@ -5581,7 +5584,12 @@
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
-   "log_sha": "3e367f7fa66e",
+   "imports": {
+    "tools/mixed_script.py": "c517bc520d0b",
+    "tools/test_alt_forms.py": "00bdde4a6ab5",
+    "tools/token_select.py": "7a4419426021"
+   },
+   "log_sha": "35528e0a5868",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -6325,7 +6333,7 @@
      "ενακοσιοστή": "2c276cefc0a0",
      "ενακόσιοι": "22c087888f58",
      "εναντίας": "ab5a79a15985",
-     "εναντίον": "85d5d4e7ef73",
+     "εναντίον": "cd1fadab5ab1",
      "εναντίου": "c71027eda636",
      "εναυμάχουν": "67687f85f338",
      "ενδεκάτη": "caddcfcb7cdb",
@@ -7343,7 +7351,7 @@
      "σάρδεις": "2a170d03ec25",
      "σέλινα": "fa8e1adb81d4",
      "σαρκία": "2238d50eb723",
-     "σαφέστερον": "96e791392059",
+     "σαφέστερον": "4ece4a6a836b",
      "σαφῆ": "fac6831aaa57",
      "σαῦλα": "cb7eb330f773",
      "σειραφόρους": "181f1b42fcf7",
