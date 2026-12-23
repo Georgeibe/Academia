@@ -766,39 +766,39 @@
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "e8f69e8e9c44",
+    "tools/tr_moves.py": "c052ecf2103a",
     "tools/tr_read.py": "b297a6e6369d"
    },
    "checked": {
-    "cuts": 472,
-    "speakers": 472,
-    "speech_cuts": 472
+    "cuts": 354,
+    "speakers": 354,
+    "speech_cuts": 354
    },
-   "commit": "ca730cbd",
+   "commit": "aa0f09ab",
    "counts": {
-    "accepted": 43,
+    "accepted": 154,
     "fixed": 204,
-    "found": 247,
+    "found": 358,
     "unresolved": 0
    },
    "data": {
-    "charmides.json": "c8174a36b49a"
+    "charmides.json": "b3066236aaf3"
    },
    "date": "2026-12-23",
-   "decisions_sha": "5d6a17a0d769",
+   "decisions_sha": "16bb185c00ca",
    "evidence": "tools/stages/evidence/charmides/A05.decisions.tsv",
    "imports": {},
-   "items_sha": "2d0c7502d303",
+   "items_sha": "93dac0e73f76",
    "mode": "delta",
    "producers": [
     {
-     "checked": 472,
+     "checked": 354,
      "cmd": [
-      "python3 tools/speaker_check.py charmides /tmp/anagnosis_stages/eaf8ba94502a/charmides/A02/charmides/burnet_speakers.json"
+      "python3 tools/speaker_check.py charmides /tmp/anagnosis_stages/9f95c8a6faec/charmides/A02/charmides/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
-     "expected": 472,
+     "expected": 354,
      "found": 0,
      "imports": {
       "tools/speaker_check.py": "fe7cab298971"
@@ -806,24 +806,24 @@
      "name": "speakers",
      "parts": {
       "charmides": {
-       "checked": 472,
-       "cmd": "python3 tools/speaker_check.py charmides /tmp/anagnosis_stages/eaf8ba94502a/charmides/A02/charmides/burnet_speakers.json",
+       "checked": 354,
+       "cmd": "python3 tools/speaker_check.py charmides /tmp/anagnosis_stages/9f95c8a6faec/charmides/A02/charmides/burnet_speakers.json",
        "date": "2026-12-23",
        "exit": 0,
-       "expected": 472,
+       "expected": 354,
        "key": null,
-       "log_sha": "321757243afe"
+       "log_sha": "51915e1c975c"
       }
      },
      "program": "tools/speaker_check.py",
      "program_sha": "fe7cab298971",
      "reports": {
       "charmides": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/charmides/A05/charmides/speakers.log",
-       "sha": "321757243afe"
+       "path": "/tmp/anagnosis_stages/9f95c8a6faec/charmides/A05/charmides/speakers.log",
+       "sha": "51915e1c975c"
       }
      },
-     "run_id": "20fae24eac11",
+     "run_id": "0b036864b75f",
      "sources": {
       "perseus_grc": {
        "sha": "3cb4c59674f6"
@@ -831,13 +831,13 @@
      }
     },
     {
-     "checked": 472,
+     "checked": 354,
      "cmd": [
-      "python3 tools/speaker_align.py charmides /tmp/anagnosis_stages/eaf8ba94502a/charmides/A02/charmides/burnet_speakers.json"
+      "python3 tools/speaker_align.py charmides /tmp/anagnosis_stages/9f95c8a6faec/charmides/A02/charmides/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
-     "expected": 472,
+     "expected": 354,
      "found": 0,
      "imports": {
       "tools/speaker_align.py": "e028ff36272a",
@@ -846,24 +846,24 @@
      "name": "speech_cuts",
      "parts": {
       "charmides": {
-       "checked": 472,
-       "cmd": "python3 tools/speaker_align.py charmides /tmp/anagnosis_stages/eaf8ba94502a/charmides/A02/charmides/burnet_speakers.json",
+       "checked": 354,
+       "cmd": "python3 tools/speaker_align.py charmides /tmp/anagnosis_stages/9f95c8a6faec/charmides/A02/charmides/burnet_speakers.json",
        "date": "2026-12-23",
        "exit": 0,
-       "expected": 472,
+       "expected": 354,
        "key": null,
-       "log_sha": "fb3271dc8195"
+       "log_sha": "033b08e0b3b5"
       }
      },
      "program": "tools/speaker_align.py",
      "program_sha": "e028ff36272a",
      "reports": {
       "charmides": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/charmides/A05/charmides/speech_cuts.log",
-       "sha": "fb3271dc8195"
+       "path": "/tmp/anagnosis_stages/9f95c8a6faec/charmides/A05/charmides/speech_cuts.log",
+       "sha": "033b08e0b3b5"
       }
      },
-     "run_id": "20fae24eac11",
+     "run_id": "0b036864b75f",
      "sources": {
       "perseus_grc": {
        "sha": "3cb4c59674f6"
@@ -871,14 +871,14 @@
      }
     },
     {
-     "checked": 472,
+     "checked": 354,
      "cmd": [
       "python3 tools/tr_align.py --greek --dialogue charmides"
      ],
      "error": "",
      "exit": 0,
-     "expected": 472,
-     "found": 88,
+     "expected": 354,
+     "found": 60,
      "imports": {
       "tools/speaker_check.py": "fe7cab298971",
       "tools/tr_align.py": "1cd68bf9783c"
@@ -886,29 +886,29 @@
      "name": "cuts",
      "parts": {
       "charmides": {
-       "checked": 472,
+       "checked": 354,
        "cmd": "python3 tools/tr_align.py --greek --dialogue charmides",
        "date": "2026-12-23",
        "exit": 0,
-       "expected": 472,
-       "key": "94b0924e2449",
-       "log_sha": "db5288885182"
+       "expected": 354,
+       "key": "c0b95faa0ef8",
+       "log_sha": "7a40c2b0a930"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "charmides": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/charmides/A05/charmides/cuts.log",
-       "sha": "db5288885182"
+       "path": "/tmp/anagnosis_stages/9f95c8a6faec/charmides/A05/charmides/cuts.log",
+       "sha": "7a40c2b0a930"
       }
      },
-     "run_id": "20fae24eac11",
+     "run_id": "0b036864b75f",
      "sources": {}
     }
    ],
-   "receipt_sha": "78221f64e3ba",
-   "reports_confirmed": "2026-12-23T21:51:56",
+   "receipt_sha": "7a2aced1858a",
+   "reports_confirmed": "2026-12-23T23:11:07",
    "rules": {
     "tools/tr_section_moves.tsv": "8211ea2fb5e9",
     "tools/tr_typos.tsv": "4ee8e8b7d0e6"
@@ -918,124 +918,6 @@
      "-": "9661c346bb7c"
     },
     "tr": {
-     "en:153a": "794ad34cff57",
-     "en:153b": "7a32bcaf97f6",
-     "en:153c": "224bda3bd292",
-     "en:153d": "ffc8d3cdc603",
-     "en:154a": "402429f3d858",
-     "en:154b": "3ce65f20a852",
-     "en:154c": "6de1a8ebc276",
-     "en:154d": "daf40e8adbf4",
-     "en:154e": "b3930fa6c570",
-     "en:155a": "34b1cc68872f",
-     "en:155b": "8c2a3aae1fdd",
-     "en:155c": "b9f87c1ab677",
-     "en:155d": "d92cd9844688",
-     "en:155e": "4d47c29c9dfe",
-     "en:156a": "f3fa64e0cc02",
-     "en:156b": "21e8c0bcb8cc",
-     "en:156c": "d34967ced5b0",
-     "en:156d": "1cf63c46875b",
-     "en:156e": "32211977437c",
-     "en:157a": "0a927515c152",
-     "en:157b": "227b7fe91a23",
-     "en:157c": "fd7ebb5e372b",
-     "en:157d": "0a6c7891011f",
-     "en:157e": "703084843a6c",
-     "en:158a": "482bd3e5f85e",
-     "en:158b": "514837be7046",
-     "en:158c": "805df50f194f",
-     "en:158d": "9081930a22a1",
-     "en:158e": "249072ae227e",
-     "en:159a": "a4aa38a34705",
-     "en:159b": "2d7486f3e361",
-     "en:159c": "1195e75a337a",
-     "en:159d": "47df798a1e47",
-     "en:159e": "861b2c79db4b",
-     "en:160a": "24ca652f6264",
-     "en:160b": "e773a92bf129",
-     "en:160c": "0f3d4e88443f",
-     "en:160d": "5349f9c3aaae",
-     "en:160e": "ab89e698d582",
-     "en:161a": "572afa3f8243",
-     "en:161b": "be988c11f803",
-     "en:161c": "f5881708b68e",
-     "en:161d": "cbb8b2ca6e7f",
-     "en:161e": "52aa0610850d",
-     "en:162a": "feaf994f00cc",
-     "en:162b": "037f8a8f56bb",
-     "en:162c": "a70e6eeb25d1",
-     "en:162d": "c76cd355cda2",
-     "en:162e": "e5d5c2fdc776",
-     "en:163a": "e45ae5a8e685",
-     "en:163b": "533e635cd3e5",
-     "en:163c": "ce56961e2e7f",
-     "en:163d": "99cef5246fc1",
-     "en:163e": "b1a124833a02",
-     "en:164a": "e23859da2db6",
-     "en:164b": "eb1902042c04",
-     "en:164c": "5e42e93873d0",
-     "en:164d": "c3f7a1956386",
-     "en:164e": "7d9e82eb4492",
-     "en:165a": "fc214d21c7f7",
-     "en:165b": "35c6d5bda709",
-     "en:165c": "502aed96e859",
-     "en:165d": "40356a659294",
-     "en:165e": "87181263e8ab",
-     "en:166a": "d8e4d533f7a2",
-     "en:166b": "7210bcb275bc",
-     "en:166c": "8f09255716d8",
-     "en:166d": "0f0fe80ea623",
-     "en:166e": "e1f23cb768d8",
-     "en:167a": "459b16fc580f",
-     "en:167b": "a7f5f16d9c22",
-     "en:167c": "1bc879a58fad",
-     "en:167d": "8340a8470ac3",
-     "en:167e": "d607f519ab66",
-     "en:168a": "0959bc25963d",
-     "en:168b": "1b5716dc809a",
-     "en:168c": "410f41b6d686",
-     "en:168d": "00a7fb40e19c",
-     "en:168e": "be610e37e9d6",
-     "en:169a": "d02f59ff6d3f",
-     "en:169b": "26a6f8739ca5",
-     "en:169c": "9e92ce347b19",
-     "en:169d": "45c8b84f2062",
-     "en:169e": "fb52f03b3c85",
-     "en:170a": "03fa968cf0cf",
-     "en:170b": "d30136a9007e",
-     "en:170c": "40f7d27aca6d",
-     "en:170d": "e8fffef68071",
-     "en:170e": "fb4dc232fe79",
-     "en:171a": "49739a9fb0bc",
-     "en:171b": "d0f8ec9c777e",
-     "en:171c": "b8421b65016e",
-     "en:171d": "7b94273a5183",
-     "en:171e": "fb5625115fab",
-     "en:172a": "a27544fab5ac",
-     "en:172b": "8eae008a9bc5",
-     "en:172c": "dc39e7b92459",
-     "en:172d": "02828aba834f",
-     "en:172e": "a49a5ffea63b",
-     "en:173a": "fd393818dd5f",
-     "en:173b": "857f37c04ef3",
-     "en:173c": "5c37550a5561",
-     "en:173d": "830c83ac1f8a",
-     "en:173e": "25f464852426",
-     "en:174a": "bad55cc6d89f",
-     "en:174b": "c27d5103625b",
-     "en:174c": "12a4a0109d75",
-     "en:174d": "b368edc470d4",
-     "en:174e": "9cbd456d6957",
-     "en:175a": "597decc38440",
-     "en:175b": "a1b9fbc5934b",
-     "en:175c": "2060aa6608e9",
-     "en:175d": "96d28eed0b59",
-     "en:175e": "71ac7944a7ba",
-     "en:176a": "d6f3bf862dc2",
-     "en:176b": "e777ccbec0a3",
-     "en:176c": "a3c26d0f2836",
-     "en:176d": "931b7df21119",
      "ka:153a": "355dc22f5850",
      "ka:153b": "fb279162319f",
      "ka:153c": "11148353b56f",
@@ -1395,7 +1277,7 @@
    "status": "PARTIAL",
    "type": "ai",
    "undecided": 0,
-   "why": "sense read beside the Greek: 236 of 472 sections; the rest is still to be read (tr_read.py coverage charmides)"
+   "why": "sense read beside the Greek: 236 of 354 sections; the rest is still to be read (tr_read.py coverage charmides)"
   },
   "A06": {
    "algo": {

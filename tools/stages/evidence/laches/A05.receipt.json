@@ -1,20 +1,20 @@
 {
- "commit": "ca730cbd",
+ "commit": "aa0f09ab",
  "data": {
-  "laches.json": "0e599f8368a3"
+  "laches.json": "456ae83dcc05"
  },
  "date": "2026-12-23",
- "items_sha": "3daad4d8bec3",
+ "items_sha": "cc6084915484",
  "mode": "delta",
  "producers": [
   {
-   "checked": 460,
+   "checked": 345,
    "cmd": [
-    "python3 tools/speaker_check.py laches /tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/burnet_speakers.json"
+    "python3 tools/speaker_check.py laches /tmp/anagnosis_stages/9f95c8a6faec/laches/A02/laches/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
-   "expected": 460,
+   "expected": 345,
    "found": 0,
    "imports": {
     "tools/speaker_check.py": "fe7cab298971"
@@ -22,24 +22,24 @@
    "name": "speakers",
    "parts": {
     "laches": {
-     "checked": 460,
-     "cmd": "python3 tools/speaker_check.py laches /tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/burnet_speakers.json",
+     "checked": 345,
+     "cmd": "python3 tools/speaker_check.py laches /tmp/anagnosis_stages/9f95c8a6faec/laches/A02/laches/burnet_speakers.json",
      "date": "2026-12-23",
      "exit": 0,
-     "expected": 460,
+     "expected": 345,
      "key": null,
-     "log_sha": "a887467f1984"
+     "log_sha": "c219e014f433"
     }
    },
    "program": "tools/speaker_check.py",
    "program_sha": "fe7cab298971",
    "reports": {
     "laches": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/laches/A05/laches/speakers.log",
-     "sha": "a887467f1984"
+     "path": "/tmp/anagnosis_stages/9f95c8a6faec/laches/A05/laches/speakers.log",
+     "sha": "c219e014f433"
     }
    },
-   "run_id": "9fd174a0caad",
+   "run_id": "aa3314cdb6f1",
    "sources": {
     "perseus_grc": {
      "sha": "4dedb283a47c"
@@ -47,13 +47,13 @@
    }
   },
   {
-   "checked": 460,
+   "checked": 345,
    "cmd": [
-    "python3 tools/speaker_align.py laches /tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/burnet_speakers.json"
+    "python3 tools/speaker_align.py laches /tmp/anagnosis_stages/9f95c8a6faec/laches/A02/laches/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
-   "expected": 460,
+   "expected": 345,
    "found": 1,
    "imports": {
     "tools/speaker_align.py": "e028ff36272a",
@@ -62,24 +62,24 @@
    "name": "speech_cuts",
    "parts": {
     "laches": {
-     "checked": 460,
-     "cmd": "python3 tools/speaker_align.py laches /tmp/anagnosis_stages/eaf8ba94502a/laches/A02/laches/burnet_speakers.json",
+     "checked": 345,
+     "cmd": "python3 tools/speaker_align.py laches /tmp/anagnosis_stages/9f95c8a6faec/laches/A02/laches/burnet_speakers.json",
      "date": "2026-12-23",
      "exit": 0,
-     "expected": 460,
+     "expected": 345,
      "key": null,
-     "log_sha": "35dde55503b2"
+     "log_sha": "7053f7d6d9c8"
     }
    },
    "program": "tools/speaker_align.py",
    "program_sha": "e028ff36272a",
    "reports": {
     "laches": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/laches/A05/laches/speech_cuts.log",
-     "sha": "35dde55503b2"
+     "path": "/tmp/anagnosis_stages/9f95c8a6faec/laches/A05/laches/speech_cuts.log",
+     "sha": "7053f7d6d9c8"
     }
    },
-   "run_id": "9fd174a0caad",
+   "run_id": "aa3314cdb6f1",
    "sources": {
     "perseus_grc": {
      "sha": "4dedb283a47c"
@@ -87,14 +87,14 @@
    }
   },
   {
-   "checked": 460,
+   "checked": 345,
    "cmd": [
     "python3 tools/tr_align.py --greek --dialogue laches"
    ],
    "error": "",
    "exit": 0,
-   "expected": 460,
-   "found": 72,
+   "expected": 345,
+   "found": 48,
    "imports": {
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c"
@@ -102,148 +102,34 @@
    "name": "cuts",
    "parts": {
     "laches": {
-     "checked": 460,
+     "checked": 345,
      "cmd": "python3 tools/tr_align.py --greek --dialogue laches",
      "date": "2026-12-23",
      "exit": 0,
-     "expected": 460,
-     "key": "01ab13f6faf7",
-     "log_sha": "ff318c14a625"
+     "expected": 345,
+     "key": "b38e182ddcb0",
+     "log_sha": "29520ad9a87f",
+     "reused": "disk"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "laches": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/laches/A05/laches/cuts.log",
-     "sha": "ff318c14a625"
+     "path": "/tmp/anagnosis_stages/9f95c8a6faec/laches/A05/laches/cuts.log",
+     "sha": "29520ad9a87f"
     }
    },
-   "run_id": "9fd174a0caad",
+   "run_id": "aa3314cdb6f1",
    "sources": {}
   }
  ],
- "run_id": "9fd174a0caad",
+ "run_id": "aa3314cdb6f1",
  "snapshot": {
   "sections": {
    "-": "012194331254"
   },
   "tr": {
-   "en:178a": "4241c8cb336c",
-   "en:178b": "c2d91d387c8a",
-   "en:179a": "62bfff2a5688",
-   "en:179b": "bfb0ce427fa2",
-   "en:179c": "6a5476bdfb2a",
-   "en:179d": "bbb23add768b",
-   "en:179e": "3a894c22266c",
-   "en:180a": "6cdebcfa9623",
-   "en:180b": "411cd1b8053d",
-   "en:180c": "14e23ff9e384",
-   "en:180d": "578b6835a158",
-   "en:180e": "9c8b347c6da0",
-   "en:181a": "11987beef27d",
-   "en:181b": "4355cb64f280",
-   "en:181c": "84a418e26d2b",
-   "en:181d": "ef046c34ad9d",
-   "en:181e": "7b0914b8b0fe",
-   "en:182a": "f38c940c13a9",
-   "en:182b": "b57109ffc246",
-   "en:182c": "e420cfe205dc",
-   "en:182d": "3316e08a5ff7",
-   "en:182e": "2976aa53da52",
-   "en:183a": "1bc8c6f21817",
-   "en:183b": "7ac983cd1adc",
-   "en:183c": "d280a06b161a",
-   "en:183d": "3cb557227832",
-   "en:183e": "360719be81fd",
-   "en:184a": "0daaaf6e663f",
-   "en:184b": "08110a42b449",
-   "en:184c": "f42d6489e513",
-   "en:184d": "a34264300728",
-   "en:184e": "c99d8ed823b9",
-   "en:185a": "095eba47732a",
-   "en:185b": "3a4e1cfe5a62",
-   "en:185c": "7654fe3d21e2",
-   "en:185d": "b305bb80d5eb",
-   "en:185e": "d68507815f1d",
-   "en:186a": "91a4ffd76636",
-   "en:186b": "ace52e3af38b",
-   "en:186c": "1ea94d035040",
-   "en:186d": "a733d937dad5",
-   "en:186e": "9f26e81eca46",
-   "en:187a": "6fcbbe9ad49f",
-   "en:187b": "bdca41a74f81",
-   "en:187c": "7c1620139aed",
-   "en:187d": "3def0a1c36b3",
-   "en:187e": "a39cc4d6d324",
-   "en:188a": "a3512523aa33",
-   "en:188b": "ebe8e1a54a81",
-   "en:188c": "bf723a69f907",
-   "en:188d": "a69de5f37d6a",
-   "en:188e": "9d067b680fdb",
-   "en:189a": "a5880b21bba4",
-   "en:189b": "274155f16ab5",
-   "en:189c": "a9119828cbda",
-   "en:189d": "0763c59f2adb",
-   "en:189e": "986381e5a0e7",
-   "en:190a": "c8e832d2a5ec",
-   "en:190b": "6782b6b2a21a",
-   "en:190c": "e1e0cdf7d5f8",
-   "en:190d": "1064407d0b15",
-   "en:190e": "a8e2ff0ab660",
-   "en:191a": "714016e90feb",
-   "en:191b": "8f1d5e2a8b21",
-   "en:191c": "9e48d616e2be",
-   "en:191d": "e2fea628922d",
-   "en:191e": "cd9745fcd76d",
-   "en:192a": "d818ad007a92",
-   "en:192b": "c8b728034fc8",
-   "en:192c": "0be38dae0ff8",
-   "en:192d": "0af49fd8d36b",
-   "en:192e": "7e86872533ad",
-   "en:193a": "bbda5b69f2b6",
-   "en:193b": "39aee4539a8b",
-   "en:193c": "ecf15ad0abb8",
-   "en:193d": "744cdd994d38",
-   "en:193e": "1c241b4f9ed9",
-   "en:194a": "c01d0234e0b7",
-   "en:194b": "54889b3d5af9",
-   "en:194c": "01df66e4aabe",
-   "en:194d": "317741b12a4e",
-   "en:194e": "f2f6a6ae9a49",
-   "en:195a": "c7c3a32530ed",
-   "en:195b": "2d1fb0c6f747",
-   "en:195c": "81e99a745e66",
-   "en:195d": "150fd410576e",
-   "en:195e": "891405f72e7e",
-   "en:196a": "4db73e8413db",
-   "en:196b": "eed3f9142d19",
-   "en:196c": "346f7cb5f405",
-   "en:196d": "807c5e8ff8e9",
-   "en:196e": "c8c04c0c1871",
-   "en:197a": "f3179d3a96a6",
-   "en:197b": "ccee22fac9e6",
-   "en:197c": "fc7effdbef94",
-   "en:197d": "0d4c0aee4455",
-   "en:197e": "cff679c3d9fa",
-   "en:198a": "a92926427f7c",
-   "en:198b": "5751568a9c33",
-   "en:198c": "3f5bc00b6b0c",
-   "en:198d": "058bbe04f5ea",
-   "en:198e": "1fdc24d5f128",
-   "en:199a": "463f181dd7b1",
-   "en:199b": "7dde95e63804",
-   "en:199c": "b866175748a3",
-   "en:199d": "4b731958685d",
-   "en:199e": "bb4533c40742",
-   "en:200a": "4adff0b00809",
-   "en:200b": "d075fa6678c2",
-   "en:200c": "c2f94ea89673",
-   "en:200d": "894faa607d6a",
-   "en:200e": "aee67a8f7012",
-   "en:201a": "8f51f31dbfb4",
-   "en:201b": "81f986bfe033",
-   "en:201c": "e3ae4b3a5a89",
    "ka:178a": "77f13debde67",
    "ka:178b": "ca332ac469e4",
    "ka:179a": "dce2888d6d44",

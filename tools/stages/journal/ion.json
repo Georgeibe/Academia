@@ -538,39 +538,39 @@
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c",
     "tools/tr_check.py": "18244b73ce97",
-    "tools/tr_moves.py": "e8f69e8e9c44",
+    "tools/tr_moves.py": "c052ecf2103a",
     "tools/tr_read.py": "b297a6e6369d"
    },
    "checked": {
-    "cuts": 244,
-    "speakers": 244,
-    "speech_cuts": 244
+    "cuts": 183,
+    "speakers": 183,
+    "speech_cuts": 183
    },
-   "commit": "ca730cbd",
+   "commit": "aa0f09ab",
    "counts": {
-    "accepted": 5,
+    "accepted": 65,
     "fixed": 34,
-    "found": 39,
+    "found": 99,
     "unresolved": 0
    },
    "data": {
-    "ion.json": "a39e32e2888d"
+    "ion.json": "1bfc5425c1cf"
    },
    "date": "2026-12-23",
-   "decisions_sha": "0a66a1fc0a1a",
+   "decisions_sha": "353bbb92ca26",
    "evidence": "tools/stages/evidence/ion/A05.decisions.tsv",
    "imports": {},
-   "items_sha": "851b5bba2fd2",
+   "items_sha": "f88c77bf5e72",
    "mode": "delta",
    "producers": [
     {
-     "checked": 244,
+     "checked": 183,
      "cmd": [
-      "python3 tools/speaker_check.py ion /tmp/anagnosis_stages/eaf8ba94502a/ion/A02/ion/burnet_speakers.json"
+      "python3 tools/speaker_check.py ion /tmp/anagnosis_stages/9f95c8a6faec/ion/A02/ion/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
-     "expected": 244,
+     "expected": 183,
      "found": 0,
      "imports": {
       "tools/speaker_check.py": "fe7cab298971"
@@ -578,24 +578,24 @@
      "name": "speakers",
      "parts": {
       "ion": {
-       "checked": 244,
-       "cmd": "python3 tools/speaker_check.py ion /tmp/anagnosis_stages/eaf8ba94502a/ion/A02/ion/burnet_speakers.json",
+       "checked": 183,
+       "cmd": "python3 tools/speaker_check.py ion /tmp/anagnosis_stages/9f95c8a6faec/ion/A02/ion/burnet_speakers.json",
        "date": "2026-12-23",
        "exit": 0,
-       "expected": 244,
+       "expected": 183,
        "key": null,
-       "log_sha": "8290136d2162"
+       "log_sha": "6c767d70aaef"
       }
      },
      "program": "tools/speaker_check.py",
      "program_sha": "fe7cab298971",
      "reports": {
       "ion": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/ion/A05/ion/speakers.log",
-       "sha": "8290136d2162"
+       "path": "/tmp/anagnosis_stages/9f95c8a6faec/ion/A05/ion/speakers.log",
+       "sha": "6c767d70aaef"
       }
      },
-     "run_id": "51a7b1ddcbc7",
+     "run_id": "f8a255a59cc0",
      "sources": {
       "perseus_grc": {
        "sha": "4af6f85d8384"
@@ -603,14 +603,14 @@
      }
     },
     {
-     "checked": 244,
+     "checked": 183,
      "cmd": [
-      "python3 tools/speaker_align.py ion /tmp/anagnosis_stages/eaf8ba94502a/ion/A02/ion/burnet_speakers.json"
+      "python3 tools/speaker_align.py ion /tmp/anagnosis_stages/9f95c8a6faec/ion/A02/ion/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
-     "expected": 244,
-     "found": 3,
+     "expected": 183,
+     "found": 1,
      "imports": {
       "tools/speaker_align.py": "e028ff36272a",
       "tools/speaker_check.py": "fe7cab298971"
@@ -618,24 +618,24 @@
      "name": "speech_cuts",
      "parts": {
       "ion": {
-       "checked": 244,
-       "cmd": "python3 tools/speaker_align.py ion /tmp/anagnosis_stages/eaf8ba94502a/ion/A02/ion/burnet_speakers.json",
+       "checked": 183,
+       "cmd": "python3 tools/speaker_align.py ion /tmp/anagnosis_stages/9f95c8a6faec/ion/A02/ion/burnet_speakers.json",
        "date": "2026-12-23",
        "exit": 0,
-       "expected": 244,
+       "expected": 183,
        "key": null,
-       "log_sha": "e6cc9914c8dd"
+       "log_sha": "1c876a795365"
       }
      },
      "program": "tools/speaker_align.py",
      "program_sha": "e028ff36272a",
      "reports": {
       "ion": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/ion/A05/ion/speech_cuts.log",
-       "sha": "e6cc9914c8dd"
+       "path": "/tmp/anagnosis_stages/9f95c8a6faec/ion/A05/ion/speech_cuts.log",
+       "sha": "1c876a795365"
       }
      },
-     "run_id": "51a7b1ddcbc7",
+     "run_id": "f8a255a59cc0",
      "sources": {
       "perseus_grc": {
        "sha": "4af6f85d8384"
@@ -643,14 +643,14 @@
      }
     },
     {
-     "checked": 244,
+     "checked": 183,
      "cmd": [
       "python3 tools/tr_align.py --greek --dialogue ion"
      ],
      "error": "",
      "exit": 0,
-     "expected": 244,
-     "found": 37,
+     "expected": 183,
+     "found": 20,
      "imports": {
       "tools/speaker_check.py": "fe7cab298971",
       "tools/tr_align.py": "1cd68bf9783c"
@@ -658,29 +658,30 @@
      "name": "cuts",
      "parts": {
       "ion": {
-       "checked": 244,
+       "checked": 183,
        "cmd": "python3 tools/tr_align.py --greek --dialogue ion",
        "date": "2026-12-23",
        "exit": 0,
-       "expected": 244,
-       "key": "88fd3233ceb8",
-       "log_sha": "4900afd08ce6"
+       "expected": 183,
+       "key": "b4e092dd5029",
+       "log_sha": "63841ddab08e",
+       "reused": "disk"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "ion": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/ion/A05/ion/cuts.log",
-       "sha": "4900afd08ce6"
+       "path": "/tmp/anagnosis_stages/9f95c8a6faec/ion/A05/ion/cuts.log",
+       "sha": "63841ddab08e"
       }
      },
-     "run_id": "51a7b1ddcbc7",
+     "run_id": "f8a255a59cc0",
      "sources": {}
     }
    ],
-   "receipt_sha": "db9b5d62cd03",
-   "reports_confirmed": "2026-12-23T21:51:59",
+   "receipt_sha": "abe257eaeb9e",
+   "reports_confirmed": "2026-12-23T23:11:08",
    "rules": {
     "tools/tr_section_moves.tsv": "731f56890d90",
     "tools/tr_typos.tsv": "e7c93e1ecfb8"
@@ -690,67 +691,6 @@
      "-": "063b5b7cd873"
     },
     "tr": {
-     "en:530a": "614f3eecbca5",
-     "en:530b": "251e767d5de0",
-     "en:530c": "251ef9d97d9b",
-     "en:530d": "929baf00eebf",
-     "en:531a": "21df7a4bfc46",
-     "en:531b": "555cbfab6e73",
-     "en:531c": "88f595a889d8",
-     "en:531d": "0f3dfdf955c7",
-     "en:531e": "7ab93f017cac",
-     "en:532a": "3e7893e3718f",
-     "en:532b": "8fb24346461f",
-     "en:532c": "37af79649976",
-     "en:532d": "4872932e3d36",
-     "en:532e": "7f3de0611a2f",
-     "en:533a": "b1160623cb95",
-     "en:533b": "eaf44cc4a0cd",
-     "en:533c": "30944ba49e47",
-     "en:533d": "0e216dc2dc92",
-     "en:533e": "03e44bae6dfe",
-     "en:534a": "310aae3a6696",
-     "en:534b": "292c6302c615",
-     "en:534c": "8176cc561593",
-     "en:534d": "bdef55e21765",
-     "en:534e": "79ea4174ab94",
-     "en:535a": "21d1b79ec393",
-     "en:535b": "095384bd3275",
-     "en:535c": "a47ba98cae18",
-     "en:535d": "6c0a971d8585",
-     "en:535e": "6eddd53682a5",
-     "en:536a": "a8c7d052da77",
-     "en:536b": "d5b06685ba63",
-     "en:536c": "eeff4b34de2c",
-     "en:536d": "4ce9fdb9972b",
-     "en:536e": "e236e4e8d177",
-     "en:537a": "d93c31a36949",
-     "en:537b": "90b73f892e3e",
-     "en:537c": "22ce25bfee05",
-     "en:537d": "5936b8b6ccdd",
-     "en:537e": "9ebaa6c0abe1",
-     "en:538a": "819030e99f7d",
-     "en:538b": "37c42834bf8c",
-     "en:538c": "9580080ba4aa",
-     "en:538d": "639f32d49d6e",
-     "en:538e": "59967127e1a4",
-     "en:539a": "60872cb633c5",
-     "en:539b": "57f97fa837a6",
-     "en:539c": "f3ed79c348e6",
-     "en:539d": "38b1796a2890",
-     "en:539e": "23b67bb7a236",
-     "en:540a": "863e51c87da5",
-     "en:540b": "c70f67d70887",
-     "en:540c": "016cfcc9a0ef",
-     "en:540d": "5a3b70ae2b17",
-     "en:540e": "24295a4500de",
-     "en:541a": "4e5956c2a90d",
-     "en:541b": "1b0ecc34d542",
-     "en:541c": "fa48614fe962",
-     "en:541d": "5205f88c9b85",
-     "en:541e": "321093b619cf",
-     "en:542a": "96c49c30875f",
-     "en:542b": "edd03dd5ea1c",
      "ka:530a": "eb8f015c5400",
      "ka:530b": "c111e03c1ea8",
      "ka:530c": "26a32059f9e5",
@@ -939,7 +879,7 @@
    "status": "PARTIAL",
    "type": "ai",
    "undecided": 0,
-   "why": "sense read beside the Greek: 122 of 244 sections; the rest is still to be read (tr_read.py coverage ion)"
+   "why": "sense read beside the Greek: 122 of 183 sections; the rest is still to be read (tr_read.py coverage ion)"
   },
   "A06": {
    "algo": {
