@@ -9,7 +9,8 @@ usage: card_read.py pack DIR TEXT [--role first|second|third] [--words 1900] [--
                  --trial: every section, whether read or not; the answers are scored and never enter the ledger
        card_read.py take DIR SHEET ANSWER --by main-ai|agent --id READER [--role first|second|third] [--key KEY.json]
                  the whole answer is refused, with the reason for each line, and nothing is written, unless all of it is understood (BRIEF.md is the rule), complete, free of contradictions, and about
-                 the cards as they are now. The key must be the one the sheet was made with (path and hash stand in the .meta.json; --key only if the file was moved)
+                 the cards as they are now. --role must be the one the sheet was packed for (a sheet for a third reader shows the earlier proposals), here and in replay. The seal in the .meta.json covers all that
+                 stands there (kind, key, role …): it stops accidents, not forgers. The key must be the one the sheet was made with (path and hash stand in the .meta.json; --key only if the file was moved)
        card_read.py coverage [WORK] [--list]         the state of every section, counted from the kept answers and the data; --list: one line per section that is not confirmed, with the reason
        card_read.py replay DIR|ANSWER… [--sheets DIR[,DIR]] [--at COMMIT] [--key KEY.json] [--record first|second|third [--partly] [--by main-ai|agent] [--id READER]]
                  kept answers (*.ans.tsv) once more through the receiver, against the data the sheet was made from: the .meta.json has them, for sheets made before December 23, 2026 (hashes only) they come
@@ -26,7 +27,7 @@ are kept in tools/stages/evidence/WORK/cards_answers/. Lines of 7 columns are ol
 States: open = without a third reader's decision: an ASK, a proposal on which two readers differ, a card or mark changed since otherwise than any reader proposed, or a new item of a program · read = answer taken, proposals not yet entered in the data · corrected = every
 proposal is entered or decided (or there was none) · confirmed = the same, and two independent readers (or the third where they differ) hold the cards as they are now. No one types a state."""
 import collections, datetime, functools, glob, gzip, hashlib, json, lzma, os, re, sys, unicodedata
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import stages as s
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import stages as s, safe_store as store
 R = s.ROOT; READERS = ('main-ai', 'agent'); ROLES = ('first', 'second', 'third'); STATES = ('confirmed', 'corrected', 'read', 'open', 'old proof', 'changed since', 'not read')
 HEAD = '#file\tsection\twords\tcorrections\tread by\tdate\thash of the cards\trole\treader\thash of all shown (Greek, cards, marks, context; w: = words without punctuation)\thash of the open items shown\tanswer (cards_answers/)\thash of the answer\n'
 nfc = lambda x: unicodedata.normalize('NFC', x); family = lambda t: re.sub(r'-\d+$', '', t); ledger = lambda t: s.evp(family(t), 'cards', 'read')
@@ -69,6 +70,11 @@ def word(x, i, n=True): return x['outside'].get(str(i), '?') if not 0 <= i < len
 def show_mark(x, m, form=2):
     """form 1 (sheets before December 23, 2026): without #n and without the marked word, so two marks could look the same"""
     w = lambda I: ' '.join(word(x, i, form == 2) for i in I); return f'  mark {m[1]}: {w(m[2])}' + (' ← ' + w(m[3]) if m[3] else '') + (' @ ' + word(x, m[0]) if form == 2 and m[0] not in m[2] + m[3] else '')
+def seal(m): return s.h(json.dumps({k: v for k, v in m.items() if k not in ('seal', 'key_cards', 'lenient', 'doubts')}, ensure_ascii=False, sort_keys=True))
+def flaw(m, role=None):
+    """why this sheet proves nothing, or nothing in this role; sheets from before the review of December 23, 2026 have no seal, those of the older form no role either"""
+    if m.get('seal') and m['seal'] != seal(m): return 'the sheet or its .meta.json was changed after it was made'
+    return f'the sheet was packed for a {m["role"]} reading, not for a {role} one' if role and m.get('role', role) != role else ''
 def raw(p): return lzma.open(p).read() if p.endswith('.xz') else open(p, 'rb').read()
 def sha(p): return hashlib.sha256(raw(p)).hexdigest()       # of the content, also of a packed file
 def read_key(p, t, X):
@@ -111,7 +117,7 @@ def pack(d_, t, size, key=None, role='first', trial=False, old=False, pending=Fa
             for r in F[k]:
                 nf += 1; m['flags'][f'F{nf}'] = [k, *r]; out.append(f'  F{nf} {word(x, r[1] - x["start"])}: {r[2]}')
             m['sections'][k] = {'cards': s.h(json.dumps(x['cards'], ensure_ascii=False)), 'state': shash(x), 'items': s.h(json.dumps(F[k], ensure_ascii=False))}
-        open(f + '.txt', 'w', encoding='utf8').write('\n'.join(out) + '\n'); m['sheet'] = sha(f + '.txt'); json.dump(m, open(f + '.meta.json', 'w', encoding='utf8'), ensure_ascii=False)
+        open(f + '.txt', 'w', encoding='utf8').write('\n'.join(out) + '\n'); m['sheet'] = sha(f + '.txt'); m['seal'] = seal(m); json.dump(m, open(f + '.meta.json', 'w', encoding='utf8'), ensure_ascii=False)
         print(f'{f}.txt: {len(part)} sections, {sum(x[3] - x[2] for x in part)} words, {nf} open items; {m["kind"]}' + (f', {len(pl)} planted' if pl else ''))
 CONV = set('οὔτε μήτε οὐδέ μηδέ ὅστις ὅσπερ ὅσοσπερ λέγω ὁράω καθοράω συνοράω προοράω περιοράω ἐφοράω ἐνοράω ἐπειδή μάλα πολύς καταλείπω ἀπολείπω κρατύς ἀγαθός ἐλαχύς αὐτός συλλέγω ἐκπίπτω ἐμπίπτω συμπίπτω προσπίπτω '
            'ἐάν σκοπέω σεαυτοῦ συμμείγνυμι ἐπιμείγνυμι ἀναμείγνυμι καταμείγνυμι τοιγαροῦν οἰκτίρω ἐμπίμπλημι κάθημαι ἀπαγορεύω ἀναγορεύω προσαναγορεύω τρισκαίδεκα διανοέω ἐχθρός ἔρχομαι ἐπικουρέω ἀνίσχω'.split())
@@ -155,11 +161,19 @@ CASE = {'accusative': 'a', 'genitive': 'g', 'dative': 'd', **{x: x for x in 'agd
 def codes():
     """the codes of the syntax marks the site has (js/app.js SXF: each has its colour and its text there)"""
     m = re.search(r'const SXF = \{(.*?)\};', open(os.path.join(R, 'js', 'app.js'), encoding='utf8').read(), re.S); return set(re.findall(r'(\w+): *\'', m[1]))
+@functools.lru_cache(None)
+def parse_words():
+    """the words the parses of the texts are made of"""
+    D = [x for f in glob.glob(os.path.join(R, 'data', '*.json')) for x in [json.load(open(f, encoding='utf8'))] if isinstance(x, dict) and 'W' in x]; return {w for x in D for p in x['P'] + (x.get('AP') or []) for w in split_parse(p[0])}
+def split_parse(p): return [w for w in re.split(r'[\s,:;()+·]+', nfc(p)) if w]
 def value(c, lem, par, mem):
     """the card as the reader wants it: empty = as it is. Two spellings of the same thing are one (article: = definite article:, medio-passive, dual; the member by its name)"""
     new = [nfc(x) for x in c]; par = re.sub(r'^article:', 'definite article:', re.sub(r'\s+', ' ', nfc(par.strip()))); par = re.sub(r'\bdual\b(?! \(dualis\))', 'dual (dualis)', re.sub('medio-passive|middle-passive', 'middle/passive', par)); mem = mem.strip()
     if lem.strip(): new[1] = nfc(lem.strip())
-    if par: new[2] = par
+    if par:
+        no = [w for w in split_parse(par) if w not in parse_words() and not ('crasis' in par and re.match('[Ͱ-Ͽἀ-῿]', w))]      # a crasis names its Greek words
+        if no or not split_parse(par): raise ValueError(f'parse not understood: {par!r}: no parse of the site has {", ".join(map(repr, no))}')
+        new[2] = par
     if mem:
         prep = new[2] == 'preposition'; T = CASE if prep else MEMBER; x = re.fullmatch(r'(.+?) \(([spnoiadSP])\)', mem); v = T.get(mem.lstrip('+ ') if prep else mem)
         if v is None and x and not prep and T.get(x[1]) == x[2]: v = x[2]
@@ -198,6 +212,18 @@ def loose(x, field):
     if m[3]: c = c[int(m[3]) - 1:int(m[3])]
     c = [y for y in c if set(f) <= forms(x, y)] or c; return ('r', json.dumps(c)) if c else None
 def forms(x, y): return {form_of(word(x, i, False)) for i in (y[0], *y[2], *y[3])}
+def asked_by(f, w):
+    """what an open item asks about: the points in which readers differ; a program (Morpheus, Lemming, the tables, the grammar check) asks about lemma and parse, case_role about case and member"""
+    return [tuple(g) for g, _ in f[4]] if len(f) > 4 else [('w', w, j) for j in ((2, 3) if f[1].startswith('gram:case_role:') else (1, 2))]
+def marks_in(t):
+    """[(code, words)] of a target that is about marks; words None: not known by number"""
+    y = json.loads(t[1]); return [(y[0], None if t[0] == 'q' else set(y[1]))] if t[0] in 'pq' else [(z[1], {z[0], *z[2], *z[3]}) for z in (y if t[0] == 'r' else [y])]
+def touches(g, t, w, stays):
+    """does the correction t change what the open item g on the word w asks about; stays: does it contradict the answer that this stays as it is (another mark on the same word does not)"""
+    if g[0] == 'l': return not stays                                           # a question about a whole line: any correction in the section answers it
+    if g[0] == 'w' or t[0] == 'w': return t == g
+    if not stays: return any(w in I for _, I in marks_in(t))
+    return not (g[0] in 'pq' and t[0] == 'm') and any(c == e and (I is None or I <= J or J <= I) for c, I in marks_in(g) for e, J in marks_in(t))
 def judge(m, planted, text):
     """the answer to a sheet, read by the rules of BRIEF.md → problems [(line, section or None, line text, why)], proposals [{k, verdict, why, word|mark|mark+ …}], open items answered, planted errors found and missed. Uses only the sheet's own record"""
     E, props, left, F, seen, on = [], [], [], {}, {}, {}; L = [(i, l.rstrip('\r').split('\t')) for i, l in enumerate(text.lstrip('\ufeff').split('\n'), 1) if l.strip()]; K = codes(); S = m['S']; got = {}
@@ -225,12 +251,12 @@ def judge(m, planted, text):
             x = S[k]; p = {'k': k, 'line': i, 'verdict': r[2], 'why': r[6], 'was': None}
             if r[1].startswith('mark'):
                 if r[2] == 'MEANING': raise ValueError('MEANING is for a word')
-                t = find_mark(x, r[1], K); p['mark' if t[0] == 'mark' else 'mark+'] = t[1] if t[0] == 'mark' else list(t[1:]); key = (k, json.dumps(t)); val = r[3:6]; touch = {t[1][0], *t[1][2], *t[1][3]} if t[0] == 'mark' else set(t[2])
+                t = find_mark(x, r[1], K); p['mark' if t[0] == 'mark' else 'mark+'] = t[1] if t[0] == 'mark' else list(t[1:]); key = (k, json.dumps(t)); val = r[3:6]
             else:
-                w = find(x, r[1]); q = f'{k}|{w}'; c = [nfc(y) for y in planted.get(q, x['cards'][w])]; new = value(c, *r[3:6]); key = (k, w); val = new; touch = {w}; p.update(word=w, was=c, new=new)
+                w = find(x, r[1]); q = f'{k}|{w}'; c = [nfc(y) for y in planted.get(q, x['cards'][w])]; new = value(c, *r[3:6]); key = (k, w); val = new; p.update(word=w, was=c, new=new)
                 if r[2] in ('FIX', 'MEANING') and new == c:
                     if w not in x.get('hidden', []) or not any(y.strip() for y in r[3:6]): raise ValueError('changes nothing against the card shown')
-                    on[k, w] = i; continue                                     # the sheet showed no card, the reader named the one that is there: he agrees
+                    on[k] = on.get(k, []) + [('w', w, j) for j in range(1, 5) if [*r[3:5], r[5], r[5]][j - 1].strip()]; continue                                     # the sheet showed no card, the reader named the one that is there: he agrees
             fix = r[2] in ('FIX', 'MEANING')
             if key in seen:
                 o = seen[key]
@@ -238,15 +264,17 @@ def judge(m, planted, text):
                 elif o['verdict'] != r[2] or o['val'] != val: raise ValueError(f'contradicts line {o["line"]} on the same word or mark')
                 continue
             p.update(fix=fix, val=val); seen[key] = p; props.append(p)
-            if fix:
-                for y in touch: on[k, y] = i
         except ValueError as e:
             E.append((i, k, line, str(e))); t = loose(S[k], r[1]) if len(r) > 2 and r[2] == 'FIX' else None
             if t or 'changes nothing' not in str(e) or not any(y.strip() for y in r[3:6]): left.append({'k': k, 'verdict': 'FIX' if t else 'ASK', 'fix': bool(t), 'why': line, 'text': line, 'target': t or ('l', line)})
-    for f, (k, _, tok, what, *a) in m['flags'].items():
-        line = any(t[0] == 'l' for t, _ in a[0]) if a else False                 # a question about a whole line: any correction in the section answers it
-        if f not in F: E.append((0, k, f, f'the open item {f} has no answer')); left.append({'k': k, 'verdict': 'ASK', 'fix': False, 'why': what, 'text': what, 'target': ('l', f'{f} {what}')})
-        elif F[f][1] == 'FIX' and (k, tok - S[k]['start']) not in on and not (line and any(q[0] == k for q in on)): E.append((F[f][0], k, F[f][2], f'FIX without a FIX line for the word {word(S[k], tok - S[k]["start"])}'))
+    for f, q in m['flags'].items():
+        k, _, tok, what = q[:4]; w = tok - S[k]['start']; G = asked_by(q, w); said = F[f][1] if f in F else None; T = [t for p in seen.values() if p['fix'] and p['k'] == k for t, _ in targets(p)]; why = ''
+        names = ', '.join(dict.fromkeys(FIELDS[g[2]] if g[0] == 'w' else 'line' if g[0] == 'l' else 'mark' for g in G))
+        if not said: E.append((0, k, f, f'the open item {f} has no answer'))
+        elif said == 'OK' and any(touches(g, t, w, True) for g in G for t in T): why = f'OK, but a FIX line changes what was asked ({names}) for the word {word(S[k], w)}'
+        elif said == 'FIX' and not any(touches(g, t, w, False) for g in G for t in T + on.get(k, [])): why = f'FIX without a FIX line that changes what was asked ({names}) for the word {word(S[k], w)}'
+        if why: E.append((F[f][0], k, F[f][2], why))
+        if not said or why and len(q) > 4: left.append({'k': k, 'verdict': 'ASK', 'fix': False, 'why': what, 'text': what, 'target': ('l', f'{f} {what}')})      # what readers differ about is not decided by a contradiction
     miss = []
     for q, v in planted.items():
         k, i = q.split('|'); i = int(i); true = [nfc(y) for y in S[k]['cards'][i]]; p = seen.get((k, i)); false = [j for j in range(1, 5) if nfc(v[j]) != true[j]]
@@ -289,7 +317,9 @@ def kept(p):
     """a kept answer with its sheet, read again by the receiver"""
     a = p + '.ans.tsv'; g = p + '.sheet.json.gz'
     if not (os.path.exists(a) and os.path.exists(g)): return None
-    m = json.loads(gzip.open(g, 'rb').read()); t = open(a, encoding='utf8').read(); j = judge_third(m, t) if 'third' in m else judge(m, m['key_cards'], t)
+    m = json.loads(gzip.open(g, 'rb').read())
+    if flaw(m): return None
+    t = open(a, encoding='utf8').read(); j = judge_third(m, t) if 'third' in m else judge(m, m['key_cards'], t)
     if m.get('lenient') and j['whole']: j['props'] += j['left']; j['good'] = list(m['S'])
     return m, j
 def targets(p):
@@ -336,7 +366,7 @@ def settle(now, rd, new=()):
             (ask if v is None else pend).append((t, v))
         ask += [(t, 'now') for t in r['asked'] if decided[t] is r and t in r['ch'] and t not in done[id(r)]]                                          # decided "stays" or another value, but it was changed
     own = lambda r: all(any(ex(t, c) for t in done[id(r)]) or ok3(c) for c in r['ch'])
-    two = any(a['role'] == 'first' and b['role'] == 'second' and a['id'] != b['id'] and a['sha'] != b['sha'] and own(a) and own(b) for a in R12 for b in R12)
+    two = any(a['role'] == 'first' and b['role'] == 'second' and a['id'].casefold() != b['id'].casefold() and a['sha'] != b['sha'] and own(a) and own(b) for a in R12 for b in R12)
     differ = [(c, 'now') for r in R12 for c in r['ch'] if len({o['role'] for o in R12}) > 1 and not ok3(c) and not any(ex(t, c) for t in done[id(r)])]  # entered, but another reader did not ask for it
     name = lambda t: f'{word(now, t[1])} {FIELDS[t[2]]}' if t[0] == 'w' else {'m': 'mark ', 'p': 'mark+ ', '+': 'new mark ', 'q': 'mark+ ', 'r': 'mark ', 'l': 'line '}[t[0]] + t[1]
     why = [f'{name(t)}: ' + ('question' if v is None else 'changed otherwise than proposed' if v == 'now' else f'proposed {v}') for t, v in dict.fromkeys(ask + pend)] + [f'new item of a program: {i}' for i in new]
@@ -347,7 +377,7 @@ def evaluate(t, d, pending=False):
     for r in rows:
         if len(r) != 13: continue
         p = os.path.join(folder(t), r[11]); K = kept(p); k = r[1]
-        if not K or sha(p + '.ans.tsv')[:12] != r[12] or k not in K[1]['good'] or not K[1]['whole'] or K[0]['kind'] == 'trial' or shash(K[0]['S'][k], K[0]['form']) != r[9]: bad[k].append(f'line without its proof: {r[11]}'); continue
+        if not K or sha(p + '.ans.tsv')[:12] != r[12] or k not in K[1]['good'] or not K[1]['whole'] or K[0]['kind'] == 'trial' or K[0].get('role', r[7]) != r[7] or shash(K[0]['S'][k], K[0]['form']) != r[9]: bad[k].append(f'line without its proof: {r[11]}'); continue
         m, j = K; asked = collections.defaultdict(list)
         for f in m['flags'].values():
             if f[0] != k: continue
@@ -383,17 +413,19 @@ def report(name, j, all_=False):
     for q, w in j['missed']: print(f'  planted error missed: {q}: {w}')
 def record(m, planted, j, ans, role, by, rid, name, note=''):
     """the answer and its sheet into the evidence, a line for each section it proves; refuses a second reading that is not independent"""
-    t = m['text']; p = ledger(t); H = sha(ans)[:12]; good = list(m['S']) if m.get('lenient') and j['whole'] else j['good']; old = [r for r in s.rows(p, '\t')]; mine = [r for r in old if len(r) == 13 and r[0] == t and r[1] in good]
     if by not in READERS or role not in ROLES or not re.fullmatch(r'[\w:-]+', rid or ''): sys.exit(f'needed: --by {"|".join(READERS)}, --role {"|".join(ROLES)}, --id NAME (letters, digits, -)')
+    with store.lock(ledger(m['text'])): return record_locked(m, planted, j, ans, role, by, rid, name, note)       # several readers finish at once: what is there is read, judged and written by one at a time
+def record_locked(m, planted, j, ans, role, by, rid, name, note):
+    t = m['text']; p = ledger(t); H = sha(ans)[:12]; good = list(m['S']) if m.get('lenient') and j['whole'] else j['good']; old = [r for r in s.rows(p, '\t')]; mine = [r for r in old if len(r) == 13 and r[0] == t and r[1] in good]
     if any(r[12] == H for r in mine): sys.exit('this very answer is in the ledger already')
-    if any(r[8] == rid and r[7] != role for r in mine): sys.exit(f'{rid} has read these sections in another role: not an independent reading')
+    if any(r[8].casefold() == rid.casefold() and r[7] != role for r in mine): sys.exit(f'{rid} has read these sections in another role: not an independent reading')
     no = [k for k in good if role != 'first' and not any(r[1] == k and r[7] == 'first' for r in mine)]; good = [k for k in good if k not in no]
     if no: print(f'  {len(no)} sections have no first reading: a {role} one is not recorded for them')
     if not good: sys.exit('no section to credit')
     n = f'{name}.{role}.{rid.replace(":", "-")}.{H[:8]}'; f = os.path.join(folder(t), n); os.makedirs(folder(t), exist_ok=True); c = collections.Counter(x['k'] for x in j['props'] if x['fix']); day = datetime.date.today().isoformat()
     open(f + '.ans.tsv', 'wb').write(raw(ans)); open(f + '.sheet.json.gz', 'wb').write(gzip.compress(json.dumps(dict(m, key_cards=planted), ensure_ascii=False).encode(), mtime=0))
     new = [[t, k, str(len(m['S'][k]['cards'])), str(c[k]), by, day, m['sections'][k]['cards'], role, rid, m['sections'][k]['state'], m['sections'][k]['items'], n, H] for k in good]
-    open(p + '.new', 'w', encoding='utf8').write(HEAD + ''.join(dict.fromkeys(l + '\n' for l in [*(open(p, encoding='utf8').read().split('\n') if os.path.exists(p) else []), note] if l.startswith('#') and not l.startswith('#file\t'))) + ''.join('\t'.join(r) + '\n' for r in old + new)); os.replace(p + '.new', p); return len(new)
+    store.put(p, HEAD + ''.join(dict.fromkeys(l + '\n' for l in [*(open(p, encoding='utf8').read().split('\n') if os.path.exists(p) else []), note] if l.startswith('#') and not l.startswith('#file\t'))) + ''.join('\t'.join(r) + '\n' for r in old + new)); return len(new)
 def key_of(m, d_, path=None):
     """the planted errors the sheet was made with, from the file it was made with"""
     if not m['key']:
@@ -407,6 +439,7 @@ def take(d_, sheet, ans, by, role, rid, key=None):
     f = os.path.join(d_, sheet); m = json.load(open(f + '.meta.json', encoding='utf8'))
     if m.get('form') != 2: sys.exit('a sheet of the older form: card_read.py replay')
     if sha(f + '.txt') != m['sheet'] or any(shash(m['S'][k]) != h['state'] for k, h in m['sections'].items()): sys.exit('the sheet or its .meta.json was changed after it was made')
+    if flaw(m, role): sys.exit(flaw(m, role))
     t = m['text']; trial = m['kind'] == 'trial'; X = {} if trial else state(load(t)); bad = [] if trial else [k for k, h in m['sections'].items() if k not in X or shash(X[k]) != h['state']]
     if bad: sys.exit(f'text, cards or marks changed since the sheet was made: {bad[:5]}')
     P = key_of(m, d_, key); j = judge(m, P, open(ans, encoding='utf8').read()); report(sheet, j)
@@ -452,6 +485,7 @@ def replay(paths, sheets, at, key, role, partly, by, rid):
             f = mm[0][:-10]; m = json.load(open(mm[0], encoding='utf8')); t = m['text']; c = at or (m.get('commit') if m.get('form') == 2 else None)
             if m.get('form') == 2:
                 if sha(f + '.txt') != m['sheet'] or any(shash(m['S'][k]) != h['state'] for k, h in m['sections'].items()): raise ValueError('the sheet or its .meta.json was changed after it was made')
+                if flaw(m, role): raise ValueError(flaw(m, role))
                 P = key_of(m, here, key)
             else:
                 if not at: raise ValueError('a sheet of the older form needs --at COMMIT')

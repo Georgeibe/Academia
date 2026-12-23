@@ -45,6 +45,7 @@ def L(*x): return '\t'.join(x)
 for f in ('stages.py', 'safe_store.py', 'table_check.py'): put('tools/' + f, open(os.path.join(HERE, f), encoding='utf8').read())
 put('tools/card_read.py', open(TOOL, encoding='utf8').read()); put('tools/stages/works.tsv', 'demo|plato|managed|\n'); put('js/app.js', open(os.path.join(HERE, '..', 'js', 'app.js'), encoding='utf8').read())
 for f in ('nouns', 'adjs', 'prons', 'gov'): put(f'data/{f}.json', {})
+put('data/words.json', {'W': [], 'P': [[p] for p in (NOM, 'definite article: accusative plural feminine', 'verb: aorist active optative, 3rd person plural', 'relative pronoun: vocative dual neuter', 'demonstrative pronoun: dative', 'crasis of ὁ + ἀνήρ · adjective: subjunctive passive')]})   # the parses other texts have
 put('data/verbs/a.json', {}); put('tools/stages/registry.json', '{}')
 FIX = L('1.2', 'πλοῖα', 'FIX', '', 'noun: accusative plural neuter', 'o', 'object of ἔχοιεν'); F1 = L('F1', 'FIX', 'object'); END = 'END\t3\n'; GOOD = FIX + '\n' + F1 + '\n' + END; NONE = L('F1', 'OK', 'nominative') + '\n' + END
 
@@ -63,6 +64,8 @@ for name, text, say in (
     ('F answered twice', GOOD.replace(F1, F1 + '\n' + F1), 'answered twice'), ('F not on the sheet', extra('F7', 'OK', 'x'), 'not on the sheet'), ('F without an answer', GOOD.replace(F1 + '\n', ''), 'has no answer'), ('F with ALT', GOOD.replace('F1\tFIX', 'F1\tALT'), 'only OK or FIX'), ('F without a reason', GOOD.replace('F1\tFIX\tobject', 'F1\tFIX\t'), 'no reason'),
     ('F FIX without its line', L('1.1', 'παῖς', 'FIX', '', '', 'n', 'x') + '\n' + F1 + '\n' + END, 'without a FIX line'), ('F FIX with only an ALT', GOOD.replace('πλοῖα\tFIX', 'πλοῖα\tALT'), 'without a FIX line'),
     ('FIX that changes nothing', extra('1.1', 'παῖς', 'FIX', 'παῖς', NOM, 's', 'x'), 'changes nothing'), ('FIX with nothing to put', extra('1.1', 'παῖς', 'FIX', '', '', '', 'x'), 'changes nothing'), ('two lines that contradict', extra('1.2', 'πλοῖα', 'FIX', '', 'noun: vocative plural neuter', '', 'x'), 'contradicts'), ('FIX and ASK on one word', extra('1.2', 'πλοῖα', 'ASK', '', '', '', 'x'), 'contradicts'),
+    ('F OK, and a FIX of what was asked', GOOD.replace('F1\tFIX', 'F1\tOK'), 'OK, but'), ('F FIX, and only another field changed', GOOD.replace('noun: accusative plural neuter', ''), 'what was asked (lemma, parse)'), ('F FIX, and only a mark of the word changed', L('1.2', 'mark+ aci: πλοῖα ← ἔχοιεν', 'FIX', '', '', '', 'x') + '\n' + F1 + '\n' + END, 'what was asked'),
+    ('a parse of words no parse has', extra('1.1', 'παῖς', 'FIX', '', 'blah blah', '', 'x'), 'parse not understood'), ('a parse with one such word', extra('1.1', 'παῖς', 'FIX', '', 'noun: nominativ singular masculine', '', 'x'), "'nominativ'"), ('a Greek word for a parse', extra('1.1', 'παῖς', 'FIX', '', 'ἵππος', '', 'x'), 'parse not understood'),
     ('unknown member', extra('1.1', 'παῖς', 'FIX', '', '', 'q', 'x'), 'not understood'),
     ('mark without words', extra('1.2', 'mark pot_opt', 'FIX', '', '', '', 'x'), 'not of the form'), ('mark with an unknown code', extra('1.2', 'mark pot: ἂν', 'FIX', '', '', '', 'x'), 'no mark'), ('mark that is not there', extra('1.2', 'mark aci: πλοῖα', 'FIX', '', '', '', 'x'), 'no marks aci'),
     ('mark with a word that is not there', extra('1.2', 'mark pot_opt: ἵππος', 'FIX', '', '', '', 'x'), 'have these words'), ('mark+ with an unknown code', extra('1.2', 'mark+ nonsense: πλοῖα', 'FIX', '', '', '', 'x'), 'no mark'), ('mark+ with a word that is not there', extra('1.2', 'mark+ aci: ἵππον', 'FIX', '', '', '', 'x'), 'does not stand'),
@@ -72,6 +75,25 @@ r = take(d, GOOD.replace(END, L('1.2', 'mark+ aci: πλοῖα ← ἔχοιεν
 ok('a good answer with every kind of line is taken: ' + r.out[:200], r.returncode == 0 and len(get(LEDGER).splitlines()) == 4)
 one = [l.split('\t') for l in get(LEDGER).splitlines()[1:]]; ok('its lines name role, reader, hashes and the kept answer', all(len(x) == 13 and x[7:9] == ['first', 'r0'] for x in one) and get(f'tools/stages/evidence/demo/cards_answers/{one[0][11]}.ans.tsv').endswith(END))
 refused('the same answer again', open(os.path.join(d, 'r0.ans.tsv'), encoding='utf8').read(), 'already', rid='r0')
+fresh(); d, _ = sheet(); r = take(d, FIX.replace('noun: accusative plural neuter', '') + '\n' + NONE); ok('F OK beside a correction of the member only: the parse that was asked stays: ' + r.out[-200:], r.returncode == 0)
+fresh(); d, _ = sheet(); r = take(d, L('1.1', 'παῖς', 'FIX', '', 'crasis of ὁ + παῖς · noun: nominative singular masculine', '', 'x') + '\n' + GOOD); ok('a crasis of words no text has yet: taken', r.returncode == 0)
+fresh(); put('tools/stages/evidence/demo/A12.items.tsv', FLAG.split('\n')[0] + '\ngram:case_role:demo:1.2:12:πλοῖα\tsec:1.2\tx\tgrammar\tcase_role: πλοῖα: sentence member = subject\n'); put('tools/stages/evidence/demo/A06.items.tsv', ''); d, _ = sheet(); M1 = FIX.replace('noun: accusative plural neuter', '') + '\n'
+refused('an item about the member: OK, and a FIX of the member', M1 + NONE, 'OK, but', d=d); r = take(d, M1 + F1 + '\n' + END); ok('… FIX with it: taken: ' + r.out[-200:], r.returncode == 0)
+
+# ---------- the sheet as it was made, and its neighbours
+fresh(); d, _ = sheet('--words', '5'); X12 = lambda **g: data([(k, g.get('s' + k, t), C) for k, t, C in TEXT]); a = os.path.join(d, 'n.ans.tsv'); open(a, 'w', encoding='utf8').write(L('F1', 'OK', 'x') + '\nEND\t1\n'); n2 = lambda: run('take', d, 'demo.02', a, '--by', 'agent', '--id', 'n')
+for name, x in (('before', X12(s1='ὁ παῖς ὁρᾷ τὸν ἵππον, καὶ ὁ ἵππος τρέχει;')), ('after', X12(s3='ταῦτα, εἶπον.'))): put('data/demo.json', x); r = n2(); ok(f'only the section {name} it changed: refused: {r.out[-150:]}', r.returncode and 'changed since the sheet was made' in r.out and not get(LEDGER))
+put('data/demo.json', data()); ok('… and as it was: taken', n2().returncode == 0 and len(get(LEDGER).splitlines()) == 2)
+def edit(d, **v): p = os.path.join(d, 'demo.01.meta.json'); m = json.load(open(p, encoding='utf8')); m.update(v); [m.pop(k) for k in v if v[k] is None]; json.dump(m, open(p, 'w', encoding='utf8'), ensure_ascii=False)
+fresh(); d, _ = sheet('--trial'); edit(d, kind='plain'); refused('a trial edited to a plain sheet', GOOD, 'changed after it was made', d=d); os.rename(os.path.join(d, 'r1.ans.tsv'), os.path.join(d, 'demo.01.ans.tsv')); r = run('replay', d, '--record', 'first'); ok('… nor through replay', 'changed after it was made' in r.out and not get(LEDGER))
+for v in ({'role': 'second'}, {'planted': 1}, {'commit': 'x'}, {'flags': {}}): fresh(); d, _ = sheet(); edit(d, **v); refused(f'.meta.json with another {list(v)[0]}', GOOD, 'changed after it was made', d=d, role=v.get('role', 'first'))
+fresh(); d, _ = sheet(); edit(d, seal=None, role=None); ok('a sheet from before the seal is taken as until now', take(d, GOOD).returncode == 0)
+
+# ---------- several at once
+fresh(); d, _ = sheet(); P_ = []
+for i in range(8): a = os.path.join(d, f'c{i}.ans.tsv'); open(a, 'w', encoding='utf8').write(GOOD.replace('object of', f'{min(i, 6)}: object of')); P_.append(['take', d, 'demo.01', a, '--by', 'agent', '--id', f'c{i}'])
+P_ = [subprocess.Popen([sys.executable, os.path.join(ROOT, 'tools', 'card_read.py'), *a], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=dict(os.environ, ANAGNOSIS_ROOT=ROOT, ANAGNOSIS_OUT=os.path.join(T, 'out'))) for a in P_]; o = [p.communicate()[0] for p in P_]
+x = [l.split('\t') for l in get(LEDGER).splitlines()[1:]]; ok(f'eight takes at once, two of them the same answer: seven recorded, no line lost ({len(x)} of 21)', len(x) == 21 and len({r[12] for r in x}) == 7 and sum(p.returncode == 0 for p in P_) == 7 and sum('in the ledger already' in y for y in o) == 1)
 
 # ---------- states
 fresh(); d, _ = sheet(); ok('not read', states() == ['not read'] * 3); take(d, GOOD); ok('read: the proposal is not entered; without a proposal nothing is left to do', states() == ['corrected', 'read', 'corrected'])
@@ -79,20 +101,28 @@ DONE = data(change('2', 2, parse='noun: accusative plural neuter', member='o'));
 put('data/demo.json', data(change('2', 2, parse='noun: vocative plural neuter', member='o'))); ok('entered otherwise than proposed: open', states()[1] == 'open'); put('data/demo.json', DONE)
 refused('the sheet of an older state', GOOD.replace('object of', 'the object of'), 'changed since the sheet was made', rid='r9')
 e, r = sheet('--role', 'second'); ok('second: every section with a first reading', '3 sections' in r.stdout); was = get(LEDGER); refused('the first reader as the second', NONE, 'not an independent', d=e, rid='r1', role='second')
+refused('the first reader as the second, in capitals', NONE, 'not an independent', d=e, rid='R1', role='second'); refused('a sheet for the second reader as a first reading', NONE, 'packed for a second reading', d=e, rid='r2')
 r = take(e, NONE.replace('nominative', 'accusative'), 'r2', 'second'); ok('the second reading is added, the first one stays', get(LEDGER).startswith(was) and len(get(LEDGER).splitlines()) == 7); ok('confirmed: two readers, nothing left', states() == ['confirmed'] * 3)
 for name, x, want, st in (('a syntax mark', data(change('2', 2, parse='noun: accusative plural neuter', member='o'), ((10, 'ei_opt', [9], [13]),)), 1, 'open'), ('the punctuation', data([(k, g.replace('ταῦτα εἶπον.', 'ταῦτα, εἶπον.'), C) for k, g, C in change('2', 2, parse='noun: accusative plural neuter', member='o')]), 2, 'changed since')):
     put('data/demo.json', x); ok(f'{name} changed: no longer read', states()[want] == st)
-put('data/demo.json', DONE); p = get(LEDGER).splitlines()[1].split('\t')[-2]; f = f'tools/stages/evidence/demo/cards_answers/{p}.ans.tsv'; x = get(f); put(f, NONE); ok('an answer altered afterwards proves nothing', states()[0] != 'confirmed'); put(f, x)
+put('data/demo.json', DONE); x = get(LEDGER); put(LEDGER, x.replace('\tr2\t', '\tR1\t')); ok('r1 and R1 in the ledger are one reader', states()[0] == 'corrected'); put(LEDGER, x.replace('\tsecond\tr2', '\tthird\tr2')); ok('a line in another role than its sheet proves nothing', 'line without its proof' in run('coverage', 'demo', '--list').stdout); put(LEDGER, x)
+p = get(LEDGER).splitlines()[1].split('\t')[-2]; f = f'tools/stages/evidence/demo/cards_answers/{p}.ans.tsv'; x = get(f); put(f, NONE); ok('an answer altered afterwards proves nothing', states()[0] != 'confirmed'); put(f, x)
 put('tools/stages/evidence/demo/A06.items.tsv', FLAG + 'morph:demo:2:παῖς\tsec:1.1\tx\tmorpheus\tPARSE: παῖς · vocative\n'); ok('a program has a new question about a section: open', states() == ['open', 'confirmed', 'confirmed'])
 # two readers differ, one asks → the third decides
 fresh(); d, _ = sheet(); take(d, GOOD.replace(FIX, FIX + '\n' + L('1.3', 'εἶπον', 'ASK', '', '', '', '1st singular or 3rd plural?')), 'r1'); ok('ASK: open', states() == ['corrected', 'read', 'open'])
-r = take(d, NONE, 'r2', 'second'); ok('two readers differ: open', states() == ['confirmed', 'open', 'open'])
+e, _ = sheet('--role', 'second'); r = take(e, NONE, 'r2', 'second'); ok('two readers differ: open', states() == ['confirmed', 'open', 'open'])
 e, r = sheet('--role', 'third'); x = open(os.path.join(e, 'demo.01.txt'), encoding='utf8').read(); ok('the third gets only what is open, as F-items', '## 1.1' not in x and 'F1 πλοῖα: readers differ' in x and 'F2 εἶπον: readers differ or ask: question' in x)
+T3 = L('F1', 'OK', 'x') + '\n' + L('F2', 'OK', 'x') + '\n'; refused('the third: OK, and a FIX of what the readers differ about', FIX + '\n' + T3 + 'END\t2\n', 'OK, but', d=e, rid='r3', role='third'); refused('the third: FIX, and a line on a mark', L('1.2', 'mark+ aci: πλοῖα ← ἔχοιεν', 'FIX', '', '', '', 'x') + '\n' + T3.replace('F1\tOK', 'F1\tFIX') + 'END\t2\n', 'what was asked', d=e, rid='r3', role='third')
 r = take(e, L('F1', 'OK', 'x') + '\n' + L('1.3', 'εἶπον', 'FIX', '', 'verb: aorist active indicative, 3rd person plural', '', 'they') + '\n' + L('F2', 'FIX', 'they') + '\nEND\t2\n', 'r3', 'third'); ok('decided: the card stays = confirmed; to be entered = read', states() == ['confirmed', 'confirmed', 'read'])
 q_, _ = sheet('--role', 'third'); ok('a proposal not entered is not asked again by itself', not os.path.exists(os.path.join(q_, 'demo.01.txt'))); q_, _ = sheet('--role', 'third', '--pending'); x = open(os.path.join(q_, 'demo.01.txt'), encoding='utf8').read(); ok('--pending: the proposal nobody entered, as a question', '## 1.3' in x and '## 1.1' not in x and 'F1 εἶπον' in x)
+refused('a sheet with the earlier proposals as a second, blind reading', L('F1', 'OK', 'x') + '\nEND\t1\n', 'packed for a third reading', d=q_, rid='r4', role='second'); os.rename(os.path.join(q_, 'r4.ans.tsv'), os.path.join(q_, 'demo.01.ans.tsv')); r = run('replay', q_, '--record', 'second', '--id', 'r4'); ok('… nor through replay: ' + r.out[:200], 'packed for a third reading' in r.out)
 KEEP_ = get(LEDGER); r = take(q_, L('F1', 'OK', 'the card stays: 1st singular') + '\nEND\t1\n', 'r4', 'third'); ok('… refused by the last reader: nothing is left to enter', r.returncode == 0 and states() == ['confirmed'] * 3); put(LEDGER, KEEP_)
 put('data/demo.json', data(change('3', 1, parse='verb: aorist active indicative, 3rd person plural'))); ok('entered: confirmed by arbitration', states() == ['confirmed'] * 3)
 put('data/demo.json', data(change('2', 2, parse='noun: accusative plural neuter', member='o'))); ok('entered against the decision: open', states()[1] == 'open')
+# a question about a syntax mark
+fresh(); d, _ = sheet(); take(d, GOOD.replace(END, L('1.2', 'mark pot_opt: ἂν', 'FIX', '', '', '', 'x') + '\n' + END)); e, _ = sheet('--role', 'second'); take(e, GOOD.replace('object of', 'it is the object of'), 'r2', 'second'); e, _ = sheet('--role', 'third'); Q = L('1.2', 'mark pot_opt: ἂν', 'FIX', '', '', '', 'x') + '\n'; Z = 'END\t1\n'
+ok('the readers differ about the mark only', 'F1 ἔχοιεν: readers differ' in open(os.path.join(e, 'demo.01.txt'), encoding='utf8').read()); refused('the mark stays, and a FIX of it', Q + L('F1', 'OK', 'x') + '\n' + Z, 'OK, but', d=e, rid='r3', role='third'); refused('the mark is wrong, and only the card changed', L('1.2', 'ἔχοιεν', 'FIX', '', '', 'n', 'x') + '\n' + L('F1', 'FIX', 'x') + '\n' + Z, 'what was asked', d=e, rid='r3', role='third')
+r = take(e, L('1.2', 'mark+ aci: πλοῖα ← ἔχοιεν', 'FIX', '', '', '', 'x') + '\n' + L('F1', 'OK', 'x') + '\n' + Z, 'r3', 'third'); ok('the mark stays, and another one is missing: no contradiction: ' + r.out[-200:], r.returncode == 0)
 # lines of the first form
 fresh(); C = data(); sys.path.insert(0, HERE)
 import card_read as M
