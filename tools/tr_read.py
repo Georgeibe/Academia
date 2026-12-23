@@ -8,10 +8,13 @@ Two scopes, never one for the other:
 Completeness, the translator's words and the speakers (questions 1-4) are the business of programs and are not recorded here.
 
 One line per section and scope in tools/stages/evidence/WORK/A05.read.tsv: file, language, section, scope, verdict, reader, date, note, hash of what
-was read. sense: the Greek and the translation of the section and, where a Greek sentence runs over a border, the neighbour on the other side of it.
-cut: the last and first 15 words on both sides of the border, Greek and translation. If the text behind the hash changes, this line no longer
+was read. sense: the Greek and the translation of the section and, where a Greek sentence runs over a border, the neighbour on the other side of it, also
+in the next file of a work in several books. What the hash covers must have been shown: take compares the sheet's own hash, context included, with the text of now.
+cut: the last and first 15 words on both sides of the border, Greek and translation (the beginning of a book is a heading in print, no cut). If the text behind the hash changes, this line no longer
 counts, and no other.
 usage: tr_read.py coverage [WORK]                    all works: cuts and sections with valid proof, by language: what is left
+       tr_read.py translator [WORK]                  the verdicts "translator" by work, language and kind (a guess where the line does not say it): how many name the page seen
+       tr_read.py excuses [--apply yes]              languages in registry.json (sense_reading.published_before) whose reading is complete; with --apply they are taken off, so that a later hole blocks
        tr_read.py status WORK [LANG]                 sense: read / to read again (changed) / never read, per file and language
        tr_read.py changes [WORK]                      what stops a publication: changed words, moved cuts, new translations not read; old proof; open errors
        tr_read.py todo TEXT LANG [N]                  the next N sections to read: Greek and translation side by side, with their context
@@ -22,12 +25,16 @@ usage: tr_read.py coverage [WORK]                    all works: cuts and section
        tr_read.py take SHEET ANSWER.tsv --by READER   the agent's answer to a sheet: text|language|section, verdict, small words, finding. Taken only whole and only if the text is still the sheet's
        tr_read.py import LINES.tsv --by READER --date DATE --evidence FILE --at COMMIT
                                                       earlier proof kept in another journal. LINES: file<TAB>language<TAB>section<TAB>cut|sense. A line is taken
-                                                      over only if the text read (the state of COMMIT) is the text of now; READER may be "ai" (which: see FILE)
+                                                      over only if the text read (the state of COMMIT) is the text of now, and only if FILE names this very section: in a line text, language, section
+                                                      [, scope], or by a line of tools/stages/evidence_map.tsv that quotes the words of FILE; READER may be "ai" (which: see FILE)
+Weaker than a reading, never counted as one: "taken over without a section list" (FILE does not name the section); "no signature" (human:NAME without his own line).
 Verdicts. ok: the section says what the Greek says. translator: a HISTORICAL translator left out, added or understood something otherwise himself; the note
-names the Greek words; nothing is changed. If words are missing, the page of his edition must have been seen (note: "print seen"), otherwise it may be a loss
-of the digital copy. error: a fault of this site (its own translation) or of the digital copy, still to be corrected.
+names the Greek words and its kind, "kind: omission" (words left out), "kind: addition", "kind: altered" (another word, perhaps a misprint of the copy) or
+"kind: understanding"; nothing is changed. For the first three the page of his edition must have been seen, otherwise it may be a fault of the digital copy:
+"page: SCAN nLEAF", SCAN as in the third column of tools/stages/tr_scans.tsv (or "page: print_checks.tsv:TEXT|PLACE"). Older lines without it are shown as "page not named". error: a fault of this site (its own translation) or of the digital copy, still to be corrected.
 A line is written for each section named, never for "all". "error" and "translator" need a note; "error" keeps the stage open until the section is corrected and
-read again. A "human" line only from that person's own words; Claude does not write one for him."""
+read again. A "human" line counts only with that person's own line in tools/stages/human_signoff.tsv: TEXT|A05.read|NAME|DATE|LANG SCOPE|CODES, one code for each
+section (text, verdict, note, name and what was read). Neither Claude nor a program writes that line."""
 import collections, datetime, difflib, functools, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import stages as s
 READERS = ('main-ai', 'agent'); SCOPES = ('sense', 'cut'); HISTORICAL = collections.defaultdict(lambda: ('en', 'ru'), apology=('en', 'ru', 'ka'), anabasis=('en',), memorabilia=('en',), xapology=('en',), symposium=('en',), oeconomicus=('en',)); EDGE = 15; HEAD = '#file\tlanguage\tsection\tscope\tverdict\tread by\tdate\tnote\thash of what was read\n'
@@ -42,29 +49,100 @@ def edges(d, lang):
     """{section: hash of the words round its beginning}; the first section has no cut"""
     S = table(d, lang); last, first = lambda t: ' '.join(t.split()[-EDGE:]), lambda t: ' '.join(t.split()[:EDGE])
     return {k: s.h('\x1f'.join((last(g0), last(t0), first(g), first(t)))) for (_, g0, t0), (k, g, t) in zip(S, S[1:])}
-def hashes(d, lang, scope): return edges(d, lang) if scope == 'cut' else {k: v[0] for k, v in state(d, lang).items()}
-def state(d, lang):
+def hashes(d, lang, scope, near=None): return edges(d, lang) if scope == 'cut' else {k: v[0] for k, v in state(d, lang, near).items()}
+def ends(g): return bool(re.search(r'[.;!·:][\s\]⟩†”"»)]*$', g))                    # the Greek sentence (or colon) ends with the section
+def covered(prev, cur, after): return ([prev] if prev and not ends(prev[1]) else []) + [cur] + ([after] if after and not ends(cur[1]) else [])
+def sig(dep): return s.h('\x1f'.join(g + '\x1e' + t for _, g, t in dep))
+def near(P, i, lang):
+    """the section before (-1) or after (1) file i of a work, in the file beside it: (TEXT|section, Greek, translation) or None"""
+    def get(step):
+        j = i + step; S = table(P[j][2], lang) if 0 <= j < len(P) and (P[j][2].get('tr') or {}).get(lang) else None
+        return (f'{P[j][1]}|{S[0 if step > 0 else -1][0]}', *S[0 if step > 0 else -1][1:]) if S else None
+    return get
+def state(d, lang, near=None): return state_of(table(d, lang), near)
+def state_of(S, near=None):
     """{section: (hash, [sections the hash covers])} of one translation"""
-    S = table(d, lang); out = {}
-    ends = lambda g: bool(re.search(r'[.;!·:][\s\]⟩†”"»)]*$', g))                    # the Greek sentence (or colon) ends with the section
-    for i, (k, g, t) in enumerate(S):
-        dep = ([i - 1] if i and not ends(S[i - 1][1]) else []) + [i] + ([i + 1] if i + 1 < len(S) and not ends(g) else [])
-        out[k] = (s.h('\x1f'.join(S[j][1] + '\x1e' + S[j][2] for j in dep)), [S[j][0] for j in dep])
-    return out
+    at = lambda j: S[j] if 0 <= j < len(S) else near(-1 if j < 0 else 1) if near else None
+    D = {S[i][0]: covered(at(i - 1), S[i], at(i + 1)) for i in range(len(S))}; return {k: (sig(v), [x[0] for x in v]) for k, v in D.items()}
+def place(text): P = s.parts(family(text)); return P, next((i for i, x in enumerate(P) if x[1] == text), None)
+def beside(text, lang): P, i = place(text); return near(P, i, lang)
 def lines(work, scope='sense'):
     """the last line of each (file, language, section) for this scope"""
     return {tuple(r[:3]): r for r in s.rows(path(work), '\t') if len(r) == 9 and r[3] == scope}
 def survey(work, scope='sense'):
-    """[(file, language, {section: 'read' | 'error' | 'changed' | 'never'})]"""
-    L = lines(work, scope); out = []
-    for _, name, d in s.parts(work):
+    """[(file, language, {section: 'read' | 'error' | 'changed' | 'never' | 'unlisted' | 'unsigned'})]"""
+    L = lines(work, scope); out = []; P = s.parts(work)
+    for i, (_, name, d) in enumerate(P):
         for lang in (l for l, t in (d.get('tr') or {}).items() if t):
-            st = {}
-            for k, hash_ in hashes(d, lang, scope).items():
-                r = L.get((name, lang, k)); st[k] = 'never' if not r else 'changed' if r[8] != hash_ else 'read' if r[4] in ('ok', 'translator') else 'error'
-            out.append((name, lang, st))
+            out.append((name, lang, {k: standing(L.get((name, lang, k)), hash_) for k, hash_ in hashes(d, lang, scope, near(P, i, lang)).items()}))
     return out
-WHAT = {'never': 'never read beside the Greek', 'changed': 'changed since it was read (or its context did)', 'error': 'read, with an error still open'}
+def standing(r, hash_):
+    if not r: return 'never'
+    if r[8] != hash_: return 'changed'
+    if r[4] not in ('ok', 'translator'): return 'error'
+    if r[5].startswith('human:') and not signed(r): return 'unsigned'
+    return 'unlisted' if (r[5] == 'ai' or re.fullmatch(r'tools/\S+\.\w+', r[7])) and not supported(r[7], *r[:4]) else 'read'
+def code(r): return s.h('\x1f'.join((*r[:6], r[7], r[8])))
+def signed(r):
+    """the person's own line for exactly this reading (tools/stages/human_signoff.tsv); a line for another state, verdict or name does not serve"""
+    return any(len(x) >= 6 and x[:3] == [r[0], 'A05.read', r[5][6:]] and x[3].strip() and x[4].split() == [r[1], r[3]] and code(r) in x[5].split() for x in s.rows(os.path.join(s.SD, 'human_signoff.tsv')))
+@functools.lru_cache(None)
+def body_of(evidence): p = os.path.join(s.ROOT, evidence); return open(p, encoding='utf8').read() if os.path.isfile(p) else ''
+@functools.lru_cache(None)
+def named(body):
+    """{(text, language, section): scope or ''}: the sections an evidence file lists itself, one line for each: text, language, section[, scope], or an item id of the stages, cut:TEXT:LANG:SECTION:…"""
+    out = {}
+    for l in body.split('\n'):
+        c = re.split(r'[\t|]', l)
+        if l.startswith('#') or 'unresolved' in c: continue
+        if m := re.match(r'(cut|sense):([^:]+):(\w+):([\d.]+[a-e]?)(?::|$)', c[0]): out[m[2], m[3], norm(m[4], ())] = m[1]
+        elif len(c) > 2 and re.fullmatch(r'\d+(\.\d+|[a-e])', c[2].strip()): out[c[0], c[1], norm(c[2].strip(), ())] = c[3].strip() if len(c) > 3 and c[3].strip() in SCOPES else ''
+    return out
+def supported(evidence, t, l, k, scope, body=None):
+    """does the evidence file say that THIS section was read in this scope? By its own list, or by a line of evidence_map.tsv whose quoted words stand in the file"""
+    body = body_of(evidence) if body is None else body; own = named(body).get((t, l, k := norm(k, ())))
+    if own == scope: return True
+    for m in s.rows(os.path.join(s.SD, 'evidence_map.tsv'), '\t'):
+        if len(m) != 7 or m[0] != evidence or m[4] != scope or len(m[5]) < 20 or m[5] not in body: continue
+        if m[3] == 'rows': yes = own == '' and m[1] in ('*', t) and m[2] in ('*', l)
+        else: yes = m[1:3] == [t, l] and (m[3] == 'all' or within(t, k, m[3]))
+        if yes: return True
+    return False
+@functools.lru_cache(None)
+def order(text): return [f'{p[0]}.{x[0]}' for p in data(text)['pages'] for x in p[1]]
+def within(text, k, spec):
+    """spec: sections and ranges a-b, with commas"""
+    O = order(text)
+    for part in spec.split(','):
+        e = [norm(x.strip(), ()) for x in part.split('-')]
+        if k in O and all(x in O for x in e) and O.index(e[0]) <= O.index(k) <= O.index(e[-1]): return True
+    return False
+KINDS = ('omission', 'addition', 'altered', 'understanding')
+def kind_of(note): m = re.search(r'\bkind: (\w+)', note); return m[1] if m and m[1] in KINDS else None
+def page_ok(note, lang):
+    """the page seen, in a form that names an existing scan: page: SCAN nLEAF"""
+    m = re.search(r'\bpage: ([^;]+)', note); v = m[1].strip() if m else ''; root = lambda f, sep: s.rows(os.path.join(s.SD, f), sep)
+    if v.startswith('print_checks.tsv:'): return any('|'.join(r[:2]) == v[17:] for r in root('print_checks.tsv', '|'))
+    m = re.fullmatch(r'(.*\S) n\d+[ab]?', v); names = (m[1], re.sub(r'^Том \d+', 'Том N', m[1])) if m and len(m[1]) > 5 and re.search(r'\d', m[1]) else ()
+    return any(len(r) > 2 and lang in r[0].split() and re.search(r'(?<![\w-])' + re.escape(x) + r'(?![\w-])', r[2]) for x in names for r in root('tr_scans.tsv', '|'))
+def page_named(note, lang):
+    """also the older ways of naming ONE page: "print seen: Brownson …, p. 315", "so in the print, leaf 159", "(168b)". A range for a whole text is no page"""
+    return page_ok(note, lang) or bool(re.search(r'\bprint(ed)?\b', note) and re.search(r'(?<!\w)(p\.|leaf) n?\d|\bprint[^;.]*?\b\d{3}[ab]\b', note) and not re.search(r'not seen the (printed )?page', note))
+def guess(note):
+    """a guess of a program at the kind of an older line, never written into it"""
+    return 'omission' if re.search(r'left out|omit|leaves out|not (rendered|translated|said|in the Russian)|without (an )?answer|no answer|has no|is lost|are lost|is missing|lost in|пропущ|опущ|нет ', note) else 'addition' if re.search(r'\badd(ed|s|ition)\b|not in the Greek|добав', note) else 'understanding'
+def translators(work):
+    """[(line, kind or None, page named)] of the verdicts "translator" in force"""
+    return [(r, kind_of(r[7]), page_named(r[7], r[1])) for r in lines(work).values() if r[4] == 'translator']
+def translator(only=None):
+    C = collections.Counter()
+    for w in ([only] if only else s.works()):
+        for r, k, p in translators(w): C[w, r[1], k or guess(r[7]) + ' (guess)', p] += 1
+    print(f'{"work":<14}{"lang":<6}{"kind":<24}{"page named":>11}{"page not named":>16}')
+    for w, l, k in dict.fromkeys(x[:3] for x in C): print(f'{w:<14}{l:<6}{k:<24}{C[w, l, k, True]:>11}{C[w, l, k, False]:>16}')
+    print(f'{"all":<44}{sum(c for x, c in C.items() if x[3]):>11}{sum(c for x, c in C.items() if not x[3]):>16}')
+WHAT = {'never': 'never read beside the Greek', 'changed': 'changed since it was read (or its context did)', 'error': 'read, with an error still open',
+        'unlisted': 'taken over without a section list: the evidence file does not name them', 'unsigned': 'recorded as read by a person who has not signed (human_signoff.tsv)'}
 def check(work):
     """for the stage: (what is missing, how many sections there are). An error found and left open always counts"""
     old = published(work); err = open_errors(work, 'cut'); n = 0
@@ -72,7 +150,7 @@ def check(work):
         n += len(st)
         for v, what in WHAT.items():
             c = [k for k, x in st.items() if x == v]
-            if c and not (v == 'never' and lang in old): err.append(f'{name} {lang}: {len(c)} of {len(st)} sections {what}: {", ".join(c[:4])}{" …" if len(c) > 4 else ""}')
+            if c and not (v in ('never', 'unlisted') and lang in old): err.append(f'{name} {lang}: {len(c)} of {len(st)} sections {what}: {", ".join(c[:4])}{" …" if len(c) > 4 else ""}')
     return err, n
 def published(work):
     """the languages in which this work was on the site before the rule; only a section NEVER read is excused there, not one read and changed since, and no new translation"""
@@ -109,16 +187,36 @@ def since_published(work):
     return out
 def blocking(work):
     """what stops a publication in every work, also one published before the rule of which only the changes are reviewed:
-    an error left open; proof that no longer fits the text; a new translation or changed words not read for their sense; a moved cut nobody read"""
+    an error left open; proof that no longer fits the text; a new translation or changed words not read for their sense; a moved cut nobody read;
+    a reading in the name of a person without his signature; a hole in a translation not (or no longer) excused in registry.json"""
     err = open_errors(work); st = {(n, l, sc): q for sc in SCOPES for n, l, q in survey(work, sc)}
     say = lambda n, l, c, what: err.append(f'{n} {l}: {len(c)} {what}: {", ".join(c[:6])}{" …" if len(c) > 6 else ""}') if c else None
-    for (n, l, sc), q in st.items(): say(n, l, [k for k, v in q.items() if v == 'changed'], f'sections changed since they were read ({sc}): the proof is out of date')
+    for (n, l, sc), q in st.items():
+        say(n, l, [k for k, v in q.items() if v == 'changed'], f'sections changed since they were read ({sc}): the proof is out of date')
+        say(n, l, [k for k, v in q.items() if v == 'unsigned'], f'sections {WHAT["unsigned"]} ({sc})')
+    told = {}; old = published(work) if 'published_before' in s.registry().get('sense_reading', {}) else None
     for n, l, touched, moved in since_published(work):
-        se, cu = st[n, l, 'sense'], st[n, l, 'cut']
+        told[n, l] = touched; se, cu = st[n, l, 'sense'], st[n, l, 'cut']
         if touched is None: say(n, l, [k for k, v in se.items() if v != 'read'], 'sections of a new translation not read for their sense'); continue
-        say(n, l, [k for k in se if k in touched and se[k] == 'never'], 'sections with changed words not read for their sense')
-        say(n, l, [k for k in cu if k in moved and cu[k] == 'never' and se.get(k) != 'read'], 'cuts moved and not read (scope cut)')
+        say(n, l, [k for k in se if k in touched and se[k] in ('never', 'unlisted')], 'sections with changed words not read for their sense')
+        say(n, l, [k for k in cu if k in moved and cu[k] in ('never', 'unlisted') and se.get(k) != 'read'], 'cuts moved and not read (scope cut)')
+    for (n, l, sc), q in st.items():
+        if old is not None and sc == 'sense' and l not in old and told.get((n, l), ()) is not None: say(n, l, [k for k, v in q.items() if v in ('never', 'unlisted') and k not in told.get((n, l), ())], 'sections not read for their sense, in a translation that is not excused (registry.json, sense_reading)')
     return err
+def complete():
+    """{work: [languages]}: excused in registry.json although every section is read and no error, of the sense or of a cut, is open"""
+    out = {}
+    for w, langs in s.registry().get('sense_reading', {}).get('published_before', {}).items():
+        se = survey(w); bad = {l for _, l, q in se if any(v != 'read' for v in q.values())} | {l for _, l, q in survey(w, 'cut') if 'error' in q.values()}; c = [l for l in langs if l not in bad and any(l == x[1] for x in se)]
+        if c: out[w] = c
+    return out
+def excuses(apply=False):
+    C = complete(); print('\n'.join(f'{w}: {", ".join(c)}' for w, c in C.items()) or 'none complete'); print(f'{sum(map(len, C.values()))} translations complete but still excused' + (': taken off the list' if apply and C else ''))
+    if apply and C:
+        p = os.path.join(s.SD, 'registry.json'); raw = open(p, encoding='utf8').read(); reg = json.loads(raw); old = reg['sense_reading']['published_before']; new = {w: [l for l in v if l not in C.get(w, ())] for w, v in old.items()}; new = {w: v for w, v in new.items() if v}
+        text = re.sub(r'"published_before": *\{[^{}]*\}', lambda m: '"published_before": ' + json.dumps(new, ensure_ascii=False), raw); reg['sense_reading']['published_before'] = new
+        if json.loads(text) != reg: sys.exit('refused: registry.json has another form than expected')
+        open(p, 'w', encoding='utf8').write(text)
 def debt(work):
     """a work on the site before the rule: what is still to be read for its sense, or ''. It keeps the stage at PARTIAL, never PASS"""
     n = r = 0
@@ -127,15 +225,18 @@ def debt(work):
 def coverage(only=None):
     print(f'{"work":<14}{"lang":<6}{"cuts read":>16}{"sense read":>18}   (valid proof for the text as it is now; programs are not counted)'); T = [0] * 4
     for work in ([only] if only else s.works()):
-        agg = {}
+        agg = {}; weak = collections.Counter()
         for scope, at in (('cut', 0), ('sense', 2)):
-            for _, lang, st in survey(work, scope): a = agg.setdefault(lang, [0] * 4); a[at] += sum(v == 'read' for v in st.values()); a[at + 1] += len(st)
-        for lang, a in agg.items(): print(f'{work:<14}{lang:<6}{a[0]:>8} of {a[1]:<5}{a[2]:>8} of {a[3]:<5}'); T = [x + y for x, y in zip(T, a)]
+            for _, lang, st in survey(work, scope):
+                a = agg.setdefault(lang, [0] * 4); a[at] += sum(v == 'read' for v in st.values()); a[at + 1] += len(st)
+                for v in ('unlisted', 'unsigned'): weak[lang, scope, v] += sum(x == v for x in st.values())
+        TR = collections.Counter(r[1] for r, k, p in translators(work) if not p and k != 'understanding')
+        for lang, a in agg.items(): print(f'{work:<14}{lang:<6}{a[0]:>8} of {a[1]:<5}{a[2]:>8} of {a[3]:<5}' + '; '.join([f'translator, page not named: {TR[lang]}'] * bool(TR[lang]) + [f'{c} {sc}: {WHAT[v]}' for (l, sc, v), c in weak.items() if l == lang and c])); T = [x + y for x, y in zip(T, a)]
     print(f'{"all":<20}{T[0]:>8} of {T[1]:<5}{T[2]:>8} of {T[3]:<5}')
 def status(work, only=None):
     for name, lang, st in survey(work):
         if only and lang != only: continue
-        c = lambda v: sum(x == v for x in st.values()); print(f'{name:<16}{lang:<5}{c("read"):>5} read  {c("changed"):>4} to read again  {c("never"):>4} never read  {c("error"):>3} with an open error   of {len(st)}')
+        c = lambda v: sum(x == v for x in st.values()); print(f'{name:<16}{lang:<5}{c("read"):>5} read  {c("changed"):>4} to read again  {c("never"):>4} never read  {c("error"):>3} with an open error   of {len(st)}' + ''.join(f'; {c(v)} {WHAT[v]}' for v in ('unlisted', 'unsigned') if c(v)))
 def norm(k, S):
     """107b and 107.2 are the same section"""
     m = re.fullmatch(r'(\d+)([a-e])', k); return f'{m[1]}.{"abcde".index(m[2]) + 1}' if m and k not in S else k
@@ -144,48 +245,63 @@ def write(work, new):
     os.makedirs(os.path.dirname(path(work)), exist_ok=True); open(path(work), 'w', encoding='utf8').write(HEAD + ''.join('\t'.join(r) + '\n' for r in old + new))
 def data(text): return next((d for _, n, d in s.parts(family(text)) if n == text), None) or sys.exit(f'no text {text}')
 def todo(text, lang, n=10):
-    d = data(text); st = next(x[2] for x in survey(family(text)) if x[:2] == (text, lang)); S = state(d, lang); G = {f'{p[0]}.{x[0]}': (x[1], tr_of(d['tr'][lang], p[0], x[0])) for p in d['pages'] for x in p[1]}
+    d = data(text); st = next(x[2] for x in survey(family(text)) if x[:2] == (text, lang)); nb = beside(text, lang); S = state(d, lang, nb); G = {r[0]: r[1:] for r in (*table(d, lang), nb(-1), nb(1)) if r}
     for k in [k for k, v in st.items() if v != 'read'][:n]:
         print(f'=== {k}  ({st[k]})')
         for j in S[k][1]: print(('' if j == k else f'  [context {j}] ') + G[j][0] + '\n' + ('' if j == k else '    ') + G[j][1])
-def record(text, lang, file, by, scope='sense'):
-    if by not in READERS and not re.fullmatch(r'human:\S.*', by): sys.exit(f'refused: --by {" | ".join(READERS)} | human:NAME')
+def record(text, lang, file, by, scope='sense'): keep(text, lang, by, scope, checked(text, lang, s.rows(file, '\t'), by, scope))
+def keep(text, lang, by, scope, new): write(family(text), new); print(f'{text} {lang}: {len(new)} sections recorded as read by {by} ({scope})')
+def checked(text, lang, new, by, scope='sense'):
+    """the lines to be written for [(section, verdict, note)], or the end of the program: nothing is written if one of them is wrong"""
+    if by not in READERS and not re.fullmatch(r'human:[^|\t]*[^|\t\s]', by): sys.exit(f'refused: --by {" | ".join(READERS)} | human:NAME')
     if scope not in SCOPES: sys.exit(f'refused: --scope {" | ".join(SCOPES)}')
-    work = family(text); S = hashes(data(text), lang, scope); text_of = {k: t for k, _, t in table(data(text), lang)}; new = s.rows(file, '\t'); err = []; seen = set()
+    work = family(text); S = hashes(data(text), lang, scope, beside(text, lang)); text_of = {k: t for k, _, t in table(data(text), lang)}; err = []; seen = set(); before = lines(work, scope)
     for r in new:
-        r += [''] * (3 - len(r)); r[0] = norm(r[0], S)
+        r += [''] * (3 - len(r)); r[0] = norm(r[0], S); r[2] = r[2].strip(); p = before.get((text, lang, r[0]))
         if r[0] not in S: err.append(f'{r[0]}: no such section')
         elif r[0] in seen: err.append(f'{r[0]}: twice')
         elif r[1] not in ('ok', 'translator', 'error'): err.append(f'{r[0]}: verdict {r[1]!r} (ok, translator or error)')
-        elif r[1] != 'ok' and not r[2].strip(): err.append(f'{r[0]}: {r[1]} needs a note')
+        elif r[1] != 'ok' and not r[2]: err.append(f'{r[0]}: {r[1]} needs a note')
         elif r[1] == 'translator' and lang not in HISTORICAL[work]: err.append(f'{r[0]}: {lang} of {work} is a translation of this site: a deviation there is an error')
-        elif r[1] != 'error' and not text_of.get(r[0], '').strip(): err.append(f'{r[0]}: there is no translation to read')
+        elif not text_of.get(r[0], '').strip() and r[1] != 'error': err.append(f'{r[0]}: there is no translation to read')
+        elif r[1] == 'translator' and not (p and (p[4], p[7]) == (r[1], r[2])):         # a finding recorded before this rule is carried over as it stands (coverage: "page not named")
+            if not kind_of(r[2]): err.append(f'{r[0]}: translator needs its kind in the note: kind: {" | ".join(KINDS)}')
+            elif kind_of(r[2]) != 'understanding' and not page_ok(r[2], lang): err.append(f'{r[0]}: {kind_of(r[2])} without the page of the edition seen (page: SCAN nLEAF, a scan of this language in tools/stages/tr_scans.tsv): it may be a fault of the digital copy; until the page is seen the verdict is "error"')
         seen.add(r[0])
     if err or not new: sys.exit(f'refused, nothing written: {"; ".join(err[:5]) or "no lines"}')
-    write(work, [[text, lang, r[0], scope, r[1], by, datetime.date.today().isoformat(), r[2].strip(), S[r[0]]] for r in new]); print(f'{text} {lang}: {len(new)} sections recorded as read by {by} ({scope})')
+    out = [[text, lang, r[0], scope, r[1], by, datetime.date.today().isoformat(), r[2], S[r[0]]] for r in new]
+    if by.startswith('human:') and (c := [code(r) for r in out if not signed(r)]): sys.exit(f'refused, nothing written: {len(c)} of {len(out)} sections without the line of the person himself in tools/stages/human_signoff.tsv for exactly this reading:\n  {text}|A05.read|{by[6:]}|DATE|{lang} {scope}|{" ".join(c)}\nA reading by Claude is main-ai or agent; neither Claude nor a program writes that line.')
+    return out
 def item(text, lang, k, g, x, mark='###'): return f'{mark} {text}|{lang}|{k}\nGREEK: {g}\nTRANSLATION: {x}\n'
 def pack(out, pairs, size=80):
     os.makedirs(out, exist_ok=True); n = 0
+    ctx = lambda r: f'CONTEXT {r[0]} (not judged)\nGREEK: {r[1]}\nTRANSLATION: {r[2]}\n'
     for text, lang in pairs:
-        S = table(data(text), lang); st = next((x[2] for x in survey(family(text)) if x[:2] == (text, lang)), None) or sys.exit(f'no translation {lang} of {text}'); open_ = [i for i, r in enumerate(S) if st[r[0]] != 'read']
+        S = table(data(text), lang); nb = beside(text, lang); st = next((x[2] for x in survey(family(text)) if x[:2] == (text, lang)), None) or sys.exit(f'no translation {lang} of {text}'); open_ = [i for i, r in enumerate(S) if st[r[0]] != 'read']
         for a in range(0, len(open_), size):
             part = open_[a:a + size]; L = []
             for i in part:
-                if i and i - 1 not in part: L.append(f'CONTEXT {S[i - 1][0]} (not judged)\nGREEK: {S[i - 1][1]}\nTRANSLATION: {S[i - 1][2]}\n')
+                if i - 1 not in part and (r := S[i - 1] if i else nb(-1)): L.append(ctx(r))
                 L.append(item(text, lang, *S[i]))
-                if i + 1 < len(S) and i + 1 not in part: L.append(f'CONTEXT {S[i + 1][0]} (not judged)\nGREEK: {S[i + 1][1]}\nTRANSLATION: {S[i + 1][2]}\n')
+                if i + 1 not in part and (r := S[i + 1] if i + 1 < len(S) else nb(1)): L.append(ctx(r))
             f = os.path.join(out, f'{text}.{lang}.{a // size + 1:02d}.txt'); open(f, 'w', encoding='utf8').write('\n'.join(L)); n += 1; print(f'{f}: {len(part)} sections, {S[part[0]][0]}-{S[part[-1]][0]}')
     print(f'{n} sheets')
 def take(sheet, answer, by):
-    want = {}; body = open(sheet, encoding='utf8').read(); got = [l.rstrip('\n').split('\t') for l in open(answer, encoding='utf8') if l.strip()]
-    for m in re.finditer(r'^### (\S+?)\|(\w+)\|(\S+)\n(GREEK: .*\nTRANSLATION: .*)$', body, re.M): want[m[1], m[2], m[3]] = m[4]
+    """an answer counts for what the sheet showed: the hash of each section is made from the sheet, neighbours included, and must be the hash of now"""
+    body = open(sheet, encoding='utf8').read(); got = [l.rstrip('\n').split('\t') for l in open(answer, encoding='utf8') if l.strip()]
+    E = [m.groups() for m in re.finditer(r'^(###|CONTEXT) (\S+)(?: \(not judged\))?\nGREEK: (.*)\nTRANSLATION: (.*)$', body, re.M)]; want = {}
+    for i, (mark, name, g, x) in enumerate(E):
+        side = lambda j: (E[j][1].split('|')[-1] if E[j][0] == '###' else E[j][1], *E[j][2:]) if 0 <= j < len(E) else None
+        if mark == '###': want[tuple(name.split('|'))] = covered(side(i - 1), side(i), side(i + 1))
     keys = [tuple(r[0].split('|')) for r in got]; err = [f'{"|".join(k)}: no answer' for k in want if k not in keys] + [f'{"|".join(k)}: not in the sheet' for k in keys if k not in want] + [f'{"|".join(k)}: twice' for k, c in collections.Counter(keys).items() if c > 1] + [f'{r[0]}: the small words are not filled in' for r in got if len(r) < 3 or not r[2].strip()]
-    now = {(t, l): {k: (g, x) for k, g, x in table(data(t), l)} for t, l in {k[:2] for k in want}}
-    err += [f'{"|".join(k)}: the text changed since the sheet was written' for k, v in want.items() if 'GREEK: {}\nTRANSLATION: {}'.format(*now[k[:2]].get(k[2], ('', ''))) != v]
+    pairs = list(dict.fromkeys(k[:2] for k in want)); T = {q: {r[0]: r for r in table(data(q[0]), q[1])} for q in pairs}; now = {q: state(data(q[0]), q[1], beside(*q)) for q in pairs}
+    for (t, l, k), dep in want.items():
+        own = next(x for x in dep if x[0] == k); h, names = now[t, l].get(k, ('', []))
+        if T[t, l].get(k) != own: err.append(f'{t}|{l}|{k}: the text changed since the sheet was written')
+        elif (sig(dep), [x[0] for x in dep]) != (h, names): err.append(f'{t}|{l}|{k}: its context ({", ".join(n for n in dict.fromkeys(names + [x[0] for x in dep]) if n != k)}) changed since the sheet was written, or the sheet does not show it: the Greek sentence runs over the border')
     if err or not want: sys.exit(f'refused, nothing written: {len(err)}: {"; ".join(err[:6]) or "no sections in the sheet"}')
-    import tempfile
-    for t, l in dict.fromkeys(k[:2] for k in want):
-        with tempfile.NamedTemporaryFile('w', suffix='.tsv', encoding='utf8') as f: f.write(''.join(f'{k[2]}\t{r[1]}\t{r[3] if len(r) > 3 else ""}\n' for k, r in zip(keys, got) if k[:2] == (t, l))); f.flush(); record(t, l, f.name, by)
+    new = [(q, checked(*q, [[k[2], r[1], r[3] if len(r) > 3 else ''] for k, r in zip(keys, got) if k[:2] == q], by)) for q in pairs]
+    for q, L in new: keep(*q, by, 'sense', L)
 def take_over(file, by, date, evidence, at):
     if by not in READERS + ('ai',): sys.exit('refused: earlier proof is by main-ai, agent or ai; a person signs for himself')
     if not re.fullmatch(r'\d{4}-\d\d-\d\d', date) or not os.path.exists(os.path.join(s.ROOT, evidence)): sys.exit('refused: --date YYYY-MM-DD and --evidence FILE of the repository')
@@ -193,20 +309,22 @@ def take_over(file, by, date, evidence, at):
     if git('cat-file', '-e', f'{at}^{{commit}}').returncode: sys.exit(f'refused: no commit {at}')
     if git('cat-file', '-e', f'{at}:{evidence}').returncode: sys.exit(f'refused: {evidence} did not exist at {at}: name the commit whose text was read, with its evidence')
     if (day := git('show', '-s', '--format=%cs', at).stdout.strip()) > date: sys.exit(f'refused: {at} is of {day}, later than the reading ({date}): the text read must not be younger than its reading')
-    now, then, W, no = {}, {}, {}, []; rows_ = s.rows(file, '\t'); seen = set()
+    proof = git('show', f'{at}:{evidence}').stdout; now, then, W, no, dumb = {}, {}, {}, [], []; rows_ = s.rows(file, '\t'); seen = set()
     if any(len(r) != 4 for r in rows_): sys.exit('refused: a line needs file, language, section, cut|sense')
     def H(cache, get, t, l, sc):
-        if (t, l, sc) not in cache: d = get(t); cache[t, l, sc] = hashes(d, l, sc) if d and (d.get('tr') or {}).get(l) else {}
+        if (t, l, sc) not in cache: P = get(family(t)); i = next((i for i, x in enumerate(P) if x[1] == t), None); d = P[i][2] if i is not None else None; cache[t, l, sc] = hashes(d, l, sc, near(P, i, l)) if d and (d.get('tr') or {}).get(l) else {}
         return cache[t, l, sc]
-    def old(t): r = subprocess.run(['git', '-C', s.ROOT, 'show', f'{at}:data/{t}.json'], capture_output=True); return json.loads(r.stdout) if r.returncode == 0 else None
+    old = functools.lru_cache(None)(lambda w: [('', n, d) for _, n, _ in s.parts(w) if (d := base_file(at, n))])
     for t, l, k, sc in rows_:
         if sc not in SCOPES: sys.exit(f'refused: scope {sc!r}')
-        a, b = H(now, data, t, l, sc), H(then, old, t, l, sc); k = norm(k, a)
+        a, b = H(now, s.parts, t, l, sc), H(then, old, t, l, sc); k = norm(k, a)
         if (t, l, k, sc) in seen: continue
         seen.add((t, l, k, sc))
         if k not in a or a[k] != b.get(k): no.append(f'{t} {l} {k}'); continue
-        if (x := lines(family(t), sc).get((t, l, k)) if (family(t), sc) not in W else W[family(t), sc].get((t, l, k))) and x[8] == a[k]: continue     # already proved for this state
+        if (x := lines(family(t), sc).get((t, l, k)) if (family(t), sc) not in W else W[family(t), sc].get((t, l, k))) and x[8] == a[k] and standing(x, a[k]) != 'unlisted': continue     # already proved for this state
+        if not supported(evidence, t, l, k, sc, proof): dumb.append(f'{t} {l} {k}'); continue
         W.setdefault((family(t), sc), lines(family(t), sc)); W.setdefault(('new', family(t)), []).append([t, l, k, sc, 'ok', by, date, evidence, a[k]])
+    if dumb: sys.exit(f'refused, nothing written: {evidence} does not name {len(dumb)} of these sections as read (language and scope as given): {", ".join(dumb[:6])}. That the file exists proves nothing: it must list text, language, section, scope, or a line of tools/stages/evidence_map.tsv must quote its words')
     n = 0
     for k, v in W.items():
         if k[0] == 'new': write(k[1], v); n += len(v)
@@ -217,6 +335,8 @@ if __name__ == '__main__':
     if a[:1] == ['status'] and len(a) > 1: status(a[1], a[2] if len(a) > 2 else None)
     elif a[:1] == ['changes']: E = [x for w in (a[1:] or s.works()) for x in blocking(w)]; print('\n'.join(E) or 'nothing'); sys.exit(1 if E else 0)
     elif a[:1] == ['coverage']: coverage(a[1] if len(a) > 1 else None)
+    elif a[:1] == ['translator']: translator(a[1] if len(a) > 1 else None)
+    elif a == ['excuses'] and opt in ({}, {'apply': 'yes'}): excuses(bool(opt))
     elif a[:1] == ['todo'] and len(a) > 2: todo(a[1], a[2], int(a[3]) if len(a) > 3 else 10)
     elif a[:1] == ['pack'] and len(a) > 3 and len(a) % 2 == 0 and not set(opt) - {'size'}: pack(a[1], list(zip(a[2::2], a[3::2])), int(opt.get('size', 80)))
     elif a[:1] == ['take'] and len(a) == 3 and set(opt) == {'by'}: take(a[1], a[2], opt['by'])
