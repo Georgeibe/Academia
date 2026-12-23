@@ -1,42 +1,42 @@
 {
- "commit": "746aed68",
+ "commit": "330b2acc",
  "data": {
-  "statesman.json": "8142bf1afced"
+  "statesman.json": "4cc67f9ca492"
  },
  "date": "2026-12-23",
- "items_sha": "ab86416bf8ea",
+ "items_sha": "03e125300abc",
  "mode": "delta",
  "producers": [
   {
    "checked": 17098,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/statesman.json /tmp/anagnosis_stages/cd2b18b2c64d/statesman/A06/statesman/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/statesman.json /tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/morph.tsv"
    ],
    "error": "",
    "exit": 0,
    "expected": 17098,
-   "found": 607,
+   "found": 608,
    "name": "morpheus",
    "parts": {
     "statesman": {
      "checked": 17098,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/statesman.json /tmp/anagnosis_stages/cd2b18b2c64d/statesman/A06/statesman/morph.tsv",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/statesman.json /tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/morph.tsv",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 17098,
-     "key": "d3a40b71f474",
-     "log_sha": "74b9db6f6c1b"
+     "key": "b4fbc977cb75",
+     "log_sha": "8607c39dc128"
     }
    },
    "program": "tools/morph_check.py",
    "program_sha": "513eea9446d2",
    "reports": {
     "statesman": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/statesman/A06/statesman/morph.tsv",
-     "sha": "15be04e97361"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/morph.tsv",
+     "sha": "1c613320144a"
     }
    },
-   "run_id": "a0cfd6d9dc06",
+   "run_id": "ccc71958ccb7",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -46,33 +46,33 @@
   {
    "checked": 17098,
    "cmd": [
-    "LEMSIX_TEXTS=statesman LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/cd2b18b2c64d/statesman/A06/statesman/lem.tsv && LEMSIX_TEXTS=statesman LEMSIX_COVERAGE=/tmp/anagnosis_stages/cd2b18b2c64d/statesman/A06/statesman/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/cd2b18b2c64d/statesman/A06/statesman/lem.tsv /tmp/anagnosis_stages/cd2b18b2c64d/statesman/A06/statesman/lem_flagged.tsv"
+    "LEMSIX_TEXTS=statesman LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/lem.tsv && LEMSIX_TEXTS=statesman LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
    "expected": 17098,
-   "found": 221,
+   "found": 215,
    "name": "lemming",
    "parts": {
     "statesman": {
      "checked": 17098,
-     "cmd": "LEMSIX_TEXTS=statesman LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/cd2b18b2c64d/statesman/A06/statesman/lem.tsv && LEMSIX_TEXTS=statesman LEMSIX_COVERAGE=/tmp/anagnosis_stages/cd2b18b2c64d/statesman/A06/statesman/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/cd2b18b2c64d/statesman/A06/statesman/lem.tsv /tmp/anagnosis_stages/cd2b18b2c64d/statesman/A06/statesman/lem_flagged.tsv",
+     "cmd": "LEMSIX_TEXTS=statesman LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/lem.tsv && LEMSIX_TEXTS=statesman LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/lem_flagged.tsv",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 17098,
-     "key": "80095ef112c6",
-     "log_sha": "f4f512df9bb4"
+     "key": "b7cdd808cd90",
+     "log_sha": "94d25384d3a3"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "7cc6b6702fda",
    "reports": {
     "statesman": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/statesman/A06/statesman/lem_flagged.tsv",
-     "sha": "dfa7bb8acfb4"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/statesman/A06/statesman/lem_flagged.tsv",
+     "sha": "f58279686b57"
     }
    },
-   "run_id": "a0cfd6d9dc06",
+   "run_id": "ccc71958ccb7",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -83,7 +83,7 @@
    }
   }
  ],
- "run_id": "a0cfd6d9dc06",
+ "run_id": "ccc71958ccb7",
  "snapshot": {
   "cards": {
    "257.1": "dc296fde34bd",
@@ -118,7 +118,7 @@
    "263.1": "368794b11716",
    "263.2": "cae93e1126ef",
    "263.3": "5ff4b25d19e2",
-   "263.4": "153a7a2df836",
+   "263.4": "efb096ed0894",
    "263.5": "a5a8f0590381",
    "264.1": "b2213b5846a2",
    "264.2": "bdc8d91b1f98",
@@ -149,7 +149,7 @@
    "269.2": "9d4142987a0b",
    "269.3": "c1d685de85d0",
    "269.4": "6692c6e3f0b1",
-   "269.5": "5aa7d79058e7",
+   "269.5": "8aab52a45298",
    "270.1": "5b8046685ef9",
    "270.2": "28e140d060c1",
    "270.3": "f5ce55871cca",
@@ -167,17 +167,17 @@
    "272.5": "cd33725fafd2",
    "273.1": "b482c18219e3",
    "273.2": "46b5a822cd73",
-   "273.3": "45cd9b254b64",
+   "273.3": "c46f92f2f69c",
    "273.4": "d8dc10f64aa7",
    "273.5": "80f3e11b219c",
-   "274.1": "16bc0012674b",
+   "274.1": "66ab50e58a4e",
    "274.2": "c5477dc3102d",
    "274.3": "a913858e341d",
    "274.4": "e314fde457c8",
    "274.5": "189a09a14e6e",
    "275.1": "cfbdf019f877",
    "275.2": "1cd71926b6a5",
-   "275.3": "e1003954f7b5",
+   "275.3": "93153c68ecb3",
    "275.4": "a9c1868b8afa",
    "275.5": "95e51bb38e54",
    "276.1": "d7e6023de6e6",
@@ -194,13 +194,13 @@
    "278.2": "842129b88ab4",
    "278.3": "9604098f0325",
    "278.4": "ed3fccd12780",
-   "278.5": "f6f928fbb072",
+   "278.5": "bf6dc8d8fccb",
    "279.1": "2be35b64450b",
    "279.2": "364214b34764",
-   "279.3": "88c35929506e",
+   "279.3": "af199a184322",
    "279.4": "5094863fb2f7",
    "279.5": "32f29b1d644d",
-   "280.1": "b547c167c9ba",
+   "280.1": "96bda23c0dba",
    "280.2": "2d1fbb2a7cd9",
    "280.3": "66bfce8b22c4",
    "280.4": "0b633622b93c",
@@ -233,7 +233,7 @@
    "286.1": "dd62e6212404",
    "286.2": "3428b4c177f0",
    "286.3": "818cc67a1448",
-   "286.4": "d8bbe2b1798a",
+   "286.4": "59d084fd02ec",
    "286.5": "7bf8eb882198",
    "287.1": "54a6e8729952",
    "287.2": "dcfb6bddb869",
@@ -282,14 +282,14 @@
    "295.5": "905c822ebe5b",
    "296.1": "7b996e4aad58",
    "296.2": "60dbfb49cdaf",
-   "296.3": "8a40cff09ddb",
-   "296.4": "cf78c80fc131",
+   "296.3": "d8270e8067c6",
+   "296.4": "5fd161e8885c",
    "296.5": "7c78610513b1",
    "297.1": "3923a4aad2e9",
-   "297.2": "1c4ccdebc858",
+   "297.2": "37a22b0da410",
    "297.3": "1ccde6064a55",
    "297.4": "b513509dba47",
-   "297.5": "cd46d01023e6",
+   "297.5": "93ddafd455bc",
    "298.1": "b62099d5f86f",
    "298.2": "437f7019d183",
    "298.3": "3817f1f55473",
@@ -312,7 +312,7 @@
    "301.5": "715cce1b6655",
    "302.1": "c02cfa526eba",
    "302.2": "85a96c061079",
-   "302.3": "a75899bd80bf",
+   "302.3": "ca6eed576166",
    "302.4": "65c12c917bfb",
    "302.5": "5eb633c16c65",
    "303.1": "8e88ae3c7c5e",
@@ -323,9 +323,9 @@
    "304.1": "4e3b862bdf0e",
    "304.2": "563e6280cdad",
    "304.3": "4b41e42117d7",
-   "304.4": "76cd16776177",
+   "304.4": "896c2c28f75e",
    "304.5": "6cf787e9afa9",
-   "305.1": "15e526c82380",
+   "305.1": "6193068bad18",
    "305.2": "9b0ed428773a",
    "305.3": "5e99fa689e79",
    "305.4": "25d7acb08a8a",

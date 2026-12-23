@@ -1,14 +1,14 @@
 {
- "commit": "6cc34aa1",
+ "commit": "330b2acc",
  "data": {
-  "memorabilia-1.json": "f5b49cb694de",
-  "memorabilia-2.json": "61189e221cae",
-  "memorabilia-3.json": "789d9da2f577",
-  "memorabilia-4.json": "bfbc0a4ff45e"
+  "memorabilia-1.json": "709a1ac9dfef",
+  "memorabilia-2.json": "e4af1a311d57",
+  "memorabilia-3.json": "4d07fe0dc8de",
+  "memorabilia-4.json": "37a1a3753dce"
  },
  "date": "2026-12-23",
- "items_sha": "838d0e67e107",
- "mode": "full",
+ "items_sha": "5f6a47dfe962",
+ "mode": "delta",
  "producers": [
   {
    "checked": 1824,
@@ -21,7 +21,7 @@
    "error": "",
    "exit": 0,
    "expected": 1824,
-   "found": 213,
+   "found": 218,
    "name": "cuts",
    "parts": {
     "memorabilia-1": {
@@ -30,8 +30,9 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 432,
-     "key": "062792aef4cd",
-     "log_sha": "07586d0ad06a"
+     "key": "1430da6b7b0b",
+     "log_sha": "c2811288b54e",
+     "reused": "disk"
     },
     "memorabilia-2": {
      "checked": 456,
@@ -39,8 +40,9 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 456,
-     "key": "062792aef4cd",
-     "log_sha": "bf633b10f792"
+     "key": "1430da6b7b0b",
+     "log_sha": "8a648fbdbec3",
+     "reused": "disk"
     },
     "memorabilia-3": {
      "checked": 528,
@@ -48,8 +50,9 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 528,
-     "key": "062792aef4cd",
-     "log_sha": "fe9201dae94a"
+     "key": "1430da6b7b0b",
+     "log_sha": "43ef590bbd35",
+     "reused": "disk"
     },
     "memorabilia-4": {
      "checked": 408,
@@ -57,35 +60,36 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 408,
-     "key": "062792aef4cd",
-     "log_sha": "467198756ce7"
+     "key": "1430da6b7b0b",
+     "log_sha": "68de2deed63f",
+     "reused": "disk"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "memorabilia-1": {
-     "path": "/tmp/anagnosis_stages/bd3dc79f882f/memorabilia/A05/memorabilia-1/cuts.log",
-     "sha": "07586d0ad06a"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/memorabilia/A05/memorabilia-1/cuts.log",
+     "sha": "c2811288b54e"
     },
     "memorabilia-2": {
-     "path": "/tmp/anagnosis_stages/bd3dc79f882f/memorabilia/A05/memorabilia-2/cuts.log",
-     "sha": "bf633b10f792"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/memorabilia/A05/memorabilia-2/cuts.log",
+     "sha": "8a648fbdbec3"
     },
     "memorabilia-3": {
-     "path": "/tmp/anagnosis_stages/bd3dc79f882f/memorabilia/A05/memorabilia-3/cuts.log",
-     "sha": "fe9201dae94a"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/memorabilia/A05/memorabilia-3/cuts.log",
+     "sha": "43ef590bbd35"
     },
     "memorabilia-4": {
-     "path": "/tmp/anagnosis_stages/bd3dc79f882f/memorabilia/A05/memorabilia-4/cuts.log",
-     "sha": "467198756ce7"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/memorabilia/A05/memorabilia-4/cuts.log",
+     "sha": "68de2deed63f"
     }
    },
-   "run_id": "bba83ca205e2",
+   "run_id": "eaa04448ddc3",
    "sources": {}
   }
  ],
- "run_id": "bba83ca205e2",
+ "run_id": "eaa04448ddc3",
  "snapshot": {
   "greek": {
    "1:1.1": "28737358b04d",
@@ -148,7 +152,7 @@
    "1:2.43": "5ac03bd47e1c",
    "1:2.44": "40e2fb82ca0e",
    "1:2.45": "57120685e486",
-   "1:2.46": "18dab1d86d4b",
+   "1:2.46": "b8a0471f3f60",
    "1:2.47": "2fe2e7094356",
    "1:2.48": "e8a64c07a998",
    "1:2.49": "86a636f366c7",
@@ -502,7 +506,7 @@
    "3:5.27": "e65d4113ca6a",
    "3:5.28": "97d8874f1cba",
    "3:5.3": "82e501696ce1",
-   "3:5.4": "fe4f1834fd6c",
+   "3:5.4": "bcafed35d3e9",
    "3:5.5": "35b6f0ee493f",
    "3:5.6": "c6196e310510",
    "3:5.7": "319ed9df5307",

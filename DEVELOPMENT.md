@@ -73,7 +73,7 @@ The project sent its corrected Greek texts of Plato (JSON) and a breathing check
 
 ## Sources and licences
 - Greek text, lemmas and parsing: [GLAUx](https://github.com/alekkeersmaekers/glaux) (A. Keersmaekers, KU Leuven), CC BY-SA 4.0. It is based on the [Perseus Digital Library](http://www.perseus.tufts.edu/). For the Apology, the annotation comes from Vanessa Gorman's hand-made treebank.
-- Anabasis: Greek text from Perseus; parsing from GLAUx, corrected with [Vanessa Gorman's treebank](https://github.com/vgorman1/Greek-Dependency-Trees). English translation: C. L. Brownson (1922), Perseus, CC BY-SA.
+- Anabasis: Greek text from Perseus; parsing from GLAUx, corrected with [Vanessa Gorman's treebank](https://github.com/vgorman1/Greek-Dependency-Trees). English translation: C. L. Brownson (1921–1922), Perseus, CC BY-SA.
 - English translation of the Apology: H. N. Fowler, *Plato in Twelve Volumes* (1914), from [Perseus](https://github.com/PerseusDL/canonical-greekLit), CC BY-SA.
 - Russian translation: M. S. Solovyov, *Творения Платона*, vol. II (Moscow: K. T. Soldatenkov, 1903), pp. 291–323, public domain; typed from the page images (`tools/solovyov1903_apology.txt`), set by `tools/extract_solovyov1903.py apology --data`. The sections begin where the Greek of Burnet begins, placed by reading. Until December 23, 2026 the site had the text of the reprint of «Мысль» (1990, via plato.today, `tools/extract_solovyov.py`), a revision with other wording.
 - Georgian translation: Levan Berdzenishvili, used with the translator's written permission (26 November 2026). This translation is **not** covered by the site's open licences; please ask the translator before reusing it. The notes and part headings are not included.

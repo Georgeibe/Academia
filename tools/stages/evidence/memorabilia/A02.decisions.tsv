@@ -69,3 +69,26 @@ chg:greek:2:6.27:917179dafd01	accepted		corrected after the page (text_correctio
 chg:greek:2:6.39:3bf295e07b1d	accepted		corrected after the page (text_corrections.tsv, T1–T11); the whole section read on the page image afterwards (print_checks.tsv)	df97ae0f6aa9
 chg:greek:2:7.9:2141622e68ec	accepted		corrected after the page (text_corrections.tsv, T1–T11); the whole section read on the page image afterwards (print_checks.tsv)	628b10bbf5e8
 chg:greek:2:9.5:e4ba52bca542	accepted		corrected after the page (text_corrections.tsv, T1–T11); the whole section read on the page image afterwards (print_checks.tsv)	a94e5337a75b
+edition:memorabilia-1:2.46:spelling:f1a99a	fixed	tools/text_corrections.tsv:memorabilia-1|2.46|	page image of Marchant II, leaf n33 (xenophontisopera02xeno), looked at by the main AI on 2026-12-23: τηλικοῦτοι ὄντες δεινοὶ τὰ τοιαῦτα ἦμεν·	a0cc800a63f2
+mark:memorabilia-1:2.46:marks_not_read:321938	accepted		page image of Marchant II, leaf n33 (xenophontisopera02xeno), looked at by the main AI on 2026-12-23: τηλικοῦτοι ὄντες δεινοὶ τὰ τοιαῦτα ἦμεν· – the high point is printed, the OCR lost it	a0cc800a63f2
+chg:greek:1:2.46:b8a0471f3f60	fixed	tools/text_corrections.tsv:memorabilia-1|2.46|	page image of Marchant II, leaf n33 (xenophontisopera02xeno), looked at by the main AI on 2026-12-23: τηλικοῦτοι ὄντες δεινοὶ τὰ τοιαῦτα ἦμεν·	a0cc800a63f2
+edition:memorabilia-3:5.4:spelling:16f13a	fixed	tools/text_corrections.tsv:memorabilia-3|5.4|	the page (n97) prints ὁρᾷς; the digital texts have ὁρῷς	67cd19ba1480
+print:memorabilia-3:5.4:unread:12b28a	fixed	tools/text_corrections.tsv:memorabilia-3|5.4|	the page (n97) prints ὁρᾷς; the digital texts have ὁρῷς	67cd19ba1480
+print:memorabilia-3:5.4:accents_unread:06ff68	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (οὗ); fault of the OCR	67cd19ba1480
+print:memorabilia-3:5.4:accents_unread:e2bc13	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (ἥ); fault of the OCR	67cd19ba1480
+print:memorabilia-3:5.4:accents_unread:2841cc	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (ἡ); fault of the OCR	67cd19ba1480
+print:memorabilia-3:5.4:unread:786181	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (Ἱπποκράτους); fault of the OCR	67cd19ba1480
+print:memorabilia-3:5.4:accents_unread:01631c	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (ἡ); fault of the OCR	67cd19ba1480
+print:memorabilia-3:5.4:unread:0e5ccf	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (Ἀθηναίων); fault of the OCR	67cd19ba1480
+print:memorabilia-3:5.4:accents_unread:43c7b4	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (οἱ); fault of the OCR	67cd19ba1480
+print:memorabilia-3:5.4:accents_unread:bcb2c6	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (αὐτοὶ); fault of the OCR	67cd19ba1480
+print:memorabilia-3:5.4:accents_unread:e5220d	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (εἰς); fault of the OCR	67cd19ba1480
+print:memorabilia-3:5.4:accents:b47802	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (δῃώσωσι); fault of the OCR	67cd19ba1480
+mark:memorabilia-3:5.4:marks_not_read:e4b288	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (ὁρᾷς,); fault of the OCR	67cd19ba1480
+mark:memorabilia-3:5.4:marks_not_read:d7f09b	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (ἀφ’); fault of the OCR	67cd19ba1480
+mark:memorabilia-3:5.4:marks_not_read:f0bac5	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (μεθ’); fault of the OCR	67cd19ba1480
+mark:memorabilia-3:5.4:marks_not_read:97c482	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (Ἀθηναίους·); fault of the OCR	67cd19ba1480
+mark:memorabilia-3:5.4:marks_not_read:c96bbc	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (οὐδ’); fault of the OCR	67cd19ba1480
+mark:memorabilia-3:5.4:marks_not_read:843f7d	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (καθ’); fault of the OCR	67cd19ba1480
+mark:memorabilia-3:5.4:marks_not_read:3fef1e	accepted	tools/stages/print_checks.tsv:memorabilia-3|5.4|	page image n97 read: it prints what the site has (Ἀττικήν.); fault of the OCR	67cd19ba1480
+chg:greek:3:5.4:bcafed35d3e9	fixed	tools/text_corrections.tsv:memorabilia-3|5.4|	the page (n97) prints ὁρᾷς; the digital texts have ὁρῷς	67cd19ba1480

@@ -1,17 +1,17 @@
 {
- "commit": "f10c8676",
+ "commit": "330b2acc",
  "data": {
-  "anabasis-1.json": "7ca6ba1ae051",
-  "anabasis-2.json": "b1f09f158ae2",
-  "anabasis-3.json": "3b696f6f0c68",
-  "anabasis-4.json": "27399fb1eb99",
-  "anabasis-5.json": "bcd039923491",
-  "anabasis-6.json": "62c31e5da141",
-  "anabasis-7.json": "43ce202cd237"
+  "anabasis-1.json": "483b2385985f",
+  "anabasis-2.json": "0e81f990d86b",
+  "anabasis-3.json": "981593d546d2",
+  "anabasis-4.json": "7f8600a35050",
+  "anabasis-5.json": "34ccdfc21d2b",
+  "anabasis-6.json": "48b790f1a81f",
+  "anabasis-7.json": "7aa68e15eb33"
  },
  "date": "2026-12-23",
- "items_sha": "886a76cb6b3e",
- "mode": "full",
+ "items_sha": "279a0722da14",
+ "mode": "delta",
  "producers": [
   {
    "checked": 1469,
@@ -98,39 +98,39 @@
    "program_sha": "2bb98408d47a",
    "reports": {
     "anabasis-1": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A12/anabasis-1/grammar.log",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A12/anabasis-1/grammar.log",
      "sha": "3100273602e2"
     },
     "anabasis-2": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A12/anabasis-2/grammar.log",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A12/anabasis-2/grammar.log",
      "sha": "c1b2dbf29519"
     },
     "anabasis-3": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A12/anabasis-3/grammar.log",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A12/anabasis-3/grammar.log",
      "sha": "74e45ca27e44"
     },
     "anabasis-4": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A12/anabasis-4/grammar.log",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A12/anabasis-4/grammar.log",
      "sha": "307ebd4111f2"
     },
     "anabasis-5": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A12/anabasis-5/grammar.log",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A12/anabasis-5/grammar.log",
      "sha": "8e4414ef2a3c"
     },
     "anabasis-6": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A12/anabasis-6/grammar.log",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A12/anabasis-6/grammar.log",
      "sha": "a8b258851606"
     },
     "anabasis-7": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/anabasis/A12/anabasis-7/grammar.log",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A12/anabasis-7/grammar.log",
      "sha": "fd7c8531186e"
     }
    },
-   "run_id": "644ef0914a88",
+   "run_id": "ccb8bc1f2c98",
    "sources": {}
   }
  ],
- "run_id": "644ef0914a88",
+ "run_id": "ccb8bc1f2c98",
  "snapshot": {
   "cards": {
    "1:1.1": "d0a7ecae1a2a",
@@ -427,7 +427,7 @@
    "2:4.21": "8285553de8c3",
    "2:4.22": "1402ad627f49",
    "2:4.23": "109dcecf4a30",
-   "2:4.24": "1ff05f0f8eb7",
+   "2:4.24": "af20a7cd68d3",
    "2:4.25": "ad58f35a6ffc",
    "2:4.26": "d22934258556",
    "2:4.27": "1dee732aaefd",
@@ -489,7 +489,7 @@
    "2:6.14": "ee83e4a31242",
    "2:6.15": "3683366f4dd2",
    "2:6.16": "e55a4b9d22f1",
-   "2:6.17": "f5c83fc4fc49",
+   "2:6.17": "08aabbfeafa1",
    "2:6.18": "d1445c4d1cfe",
    "2:6.19": "34a03ca1cf40",
    "2:6.2": "5c8aec632e0e",
@@ -943,7 +943,7 @@
    "5:2.18": "988d20c4935b",
    "5:2.19": "85527179390d",
    "5:2.2": "8b155fa7ecfd",
-   "5:2.20": "46b3d478bcbe",
+   "5:2.20": "c41de2a7cd58",
    "5:2.21": "52434b8f7b86",
    "5:2.22": "f52babc90975",
    "5:2.23": "4adc445864ad",
@@ -987,7 +987,7 @@
    "5:4.17": "72b4097f6dde",
    "5:4.18": "df8b925963cb",
    "5:4.19": "8c2c8d18647f",
-   "5:4.2": "1234e0ab5aed",
+   "5:4.2": "0122c69abbab",
    "5:4.20": "a4e60ac5e8f6",
    "5:4.21": "2d1716ecb105",
    "5:4.22": "0f1e0e1147f0",
@@ -1301,7 +1301,7 @@
    "6:6.35": "380ce8d87696",
    "6:6.36": "f1331e50a467",
    "6:6.37": "a8d3d5bf811c",
-   "6:6.38": "e97e0ca73616",
+   "6:6.38": "4fe4a88609f7",
    "6:6.4": "37362c715af4",
    "6:6.5": "39059da0065b",
    "6:6.6": "da67e1fe83db",
@@ -1391,7 +1391,7 @@
    "7:3.10": "40c2b75391c6",
    "7:3.11": "0ffab0edf495",
    "7:3.12": "84318aaaa08b",
-   "7:3.13": "668b084493dc",
+   "7:3.13": "42d72953010c",
    "7:3.14": "f8451afde036",
    "7:3.15": "decf3df7a114",
    "7:3.16": "0cd256315da5",
@@ -1571,7 +1571,7 @@
    "7:7.54": "bd64c8b35799",
    "7:7.55": "05db0610349d",
    "7:7.56": "794d43536007",
-   "7:7.57": "f33c39492c19",
+   "7:7.57": "e5d1df46e957",
    "7:7.6": "cd61a65faf87",
    "7:7.7": "2e660dec1a23",
    "7:7.8": "18cd148d90fe",
@@ -2458,7 +2458,7 @@
    "5:4.17": "43a0198b4e5f",
    "5:4.18": "57e64b199962",
    "5:4.19": "b68063aa7b36",
-   "5:4.2": "eb2ee0f80a61",
+   "5:4.2": "edb379704d93",
    "5:4.20": "3ec9f4c342da",
    "5:4.21": "b277059e9cf4",
    "5:4.22": "e9d15b70c6ce",

@@ -1,16 +1,16 @@
 {
- "commit": "746aed68",
+ "commit": "330b2acc",
  "data": {
-  "alcibiades.json": "31a8915498cb"
+  "alcibiades.json": "9b6939d98c3f"
  },
  "date": "2026-12-23",
- "items_sha": "bb71e14a821c",
+ "items_sha": "02622c7dda12",
  "mode": "delta",
  "producers": [
   {
    "checked": 10370,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/alcibiades.json /tmp/anagnosis_stages/cd2b18b2c64d/alcibiades/A06/alcibiades/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/alcibiades.json /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A06/alcibiades/morph.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -20,11 +20,11 @@
    "parts": {
     "alcibiades": {
      "checked": 10370,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/alcibiades.json /tmp/anagnosis_stages/cd2b18b2c64d/alcibiades/A06/alcibiades/morph.tsv",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/alcibiades.json /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A06/alcibiades/morph.tsv",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 10370,
-     "key": "4cd2b07e0c82",
+     "key": "a733deb084ce",
      "log_sha": "319cc58498da"
     }
    },
@@ -32,11 +32,11 @@
    "program_sha": "513eea9446d2",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/alcibiades/A06/alcibiades/morph.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A06/alcibiades/morph.tsv",
      "sha": "0c45b0273b84"
     }
    },
-   "run_id": "d7d5c80261fd",
+   "run_id": "988004f463f4",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -46,7 +46,7 @@
   {
    "checked": 10370,
    "cmd": [
-    "LEMSIX_TEXTS=alcibiades LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/cd2b18b2c64d/alcibiades/A06/alcibiades/lem.tsv && LEMSIX_TEXTS=alcibiades LEMSIX_COVERAGE=/tmp/anagnosis_stages/cd2b18b2c64d/alcibiades/A06/alcibiades/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/cd2b18b2c64d/alcibiades/A06/alcibiades/lem.tsv /tmp/anagnosis_stages/cd2b18b2c64d/alcibiades/A06/alcibiades/lem_flagged.tsv"
+    "LEMSIX_TEXTS=alcibiades LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A06/alcibiades/lem.tsv && LEMSIX_TEXTS=alcibiades LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A06/alcibiades/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A06/alcibiades/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A06/alcibiades/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -56,23 +56,23 @@
    "parts": {
     "alcibiades": {
      "checked": 10370,
-     "cmd": "LEMSIX_TEXTS=alcibiades LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/cd2b18b2c64d/alcibiades/A06/alcibiades/lem.tsv && LEMSIX_TEXTS=alcibiades LEMSIX_COVERAGE=/tmp/anagnosis_stages/cd2b18b2c64d/alcibiades/A06/alcibiades/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/cd2b18b2c64d/alcibiades/A06/alcibiades/lem.tsv /tmp/anagnosis_stages/cd2b18b2c64d/alcibiades/A06/alcibiades/lem_flagged.tsv",
+     "cmd": "LEMSIX_TEXTS=alcibiades LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A06/alcibiades/lem.tsv && LEMSIX_TEXTS=alcibiades LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A06/alcibiades/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A06/alcibiades/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A06/alcibiades/lem_flagged.tsv",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 10370,
-     "key": "f270e57d93c1",
-     "log_sha": "011fced66a5e"
+     "key": "54a5e624e519",
+     "log_sha": "e5bd6ae7cc83"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "7cc6b6702fda",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/alcibiades/A06/alcibiades/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A06/alcibiades/lem_flagged.tsv",
      "sha": "3cdd3edd932b"
     }
    },
-   "run_id": "d7d5c80261fd",
+   "run_id": "988004f463f4",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -83,7 +83,7 @@
    }
   }
  ],
- "run_id": "d7d5c80261fd",
+ "run_id": "988004f463f4",
  "snapshot": {
   "cards": {
    "103.1": "62e1f8b2c9ea",
@@ -99,7 +99,7 @@
    "105.4": "df28cbd2aae8",
    "105.5": "4c1e0619fc64",
    "106.1": "b69730adc0ba",
-   "106.2": "d3e7ccc41817",
+   "106.2": "486120957c3c",
    "106.3": "434382929525",
    "106.4": "23715bb31327",
    "106.5": "92905e5f2cf5",
@@ -122,7 +122,7 @@
    "110.2": "cf623e6c0d31",
    "110.3": "5c4a44984a44",
    "110.4": "0fcbd59bf97a",
-   "110.5": "1e044cb5e147",
+   "110.5": "a9da3cdbc135",
    "111.1": "a5c43955f3f5",
    "111.2": "07cf20793f09",
    "111.3": "bf1f1974f669",
@@ -139,7 +139,7 @@
    "113.4": "64ef9c5e205f",
    "113.5": "54b4dee95846",
    "114.1": "3fd0c0e0465e",
-   "114.2": "57095a5a30e7",
+   "114.2": "e61b003b558d",
    "114.3": "129d619f7781",
    "114.4": "3b5454b1d987",
    "114.5": "f86581dcad52",
@@ -161,7 +161,7 @@
    "118.1": "814bbdd6357d",
    "118.2": "b9f204ea0af1",
    "118.3": "6eecf91f29d8",
-   "118.4": "b28d9d4dc121",
+   "118.4": "6839f5a82b2a",
    "118.5": "36435a14ebcf",
    "119.1": "62538b125b92",
    "119.2": "c302b22458bf",
@@ -186,17 +186,17 @@
    "123.1": "4481cd0605ee",
    "123.2": "c0cbb5d8c7c7",
    "123.3": "4c85b99fd788",
-   "123.4": "7d1110506edc",
+   "123.4": "e164013814ab",
    "123.5": "5ab405cdb2a8",
    "124.1": "4c8d18840cfe",
    "124.2": "bff5c1d4e870",
-   "124.3": "8f9b5bdcf4c7",
+   "124.3": "338e2a86c7a4",
    "124.4": "9d55d3176856",
    "124.5": "476483879958",
    "125.1": "a0ce40484ffa",
    "125.2": "04403f30ac43",
    "125.3": "ceb565bd4b80",
-   "125.4": "f7e805e16f28",
+   "125.4": "ece3bb3e3f94",
    "125.5": "508c1dd3eede",
    "126.1": "79d14eff579c",
    "126.2": "fbf4c9d46a45",
@@ -205,7 +205,7 @@
    "126.5": "4771a704adf6",
    "127.1": "c9bf945ac257",
    "127.2": "18a0b5445b6c",
-   "127.3": "61273efa9fe2",
+   "127.3": "f1d45ffc9e63",
    "127.4": "8779e9dd6a49",
    "127.5": "31cb2efd9819",
    "128.1": "643643d88112",
@@ -233,7 +233,7 @@
    "132.3": "77be3165dade",
    "132.4": "789948fba124",
    "132.5": "67f6e6399415",
-   "133.1": "94833f64ac85",
+   "133.1": "fd21521675b9",
    "133.2": "93140797e746",
    "133.3": "c747c42e6c5e",
    "133.4": "6033cf108316",

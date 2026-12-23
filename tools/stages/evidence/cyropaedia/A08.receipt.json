@@ -1,21 +1,21 @@
 {
- "commit": "746aed68",
+ "commit": "330b2acc",
  "data": {
-  "cyropaedia-1.json": "cc9c2b753b7c",
-  "cyropaedia-2.json": "c04b414e18a6",
-  "cyropaedia-3.json": "fd8aeeef803b",
-  "cyropaedia-4.json": "b31abeba2cbd",
-  "cyropaedia-5.json": "1f0e8f9b0818",
-  "cyropaedia-6.json": "ca224165e7e0",
-  "cyropaedia-7.json": "6038f92a622f",
-  "cyropaedia-8.json": "4873ec44e15e"
+  "cyropaedia-1.json": "9c008ec72374",
+  "cyropaedia-2.json": "78e3ddce4507",
+  "cyropaedia-3.json": "70feae14a0cc",
+  "cyropaedia-4.json": "55470c9fc404",
+  "cyropaedia-5.json": "9c7b707882a6",
+  "cyropaedia-6.json": "a2307f7c56f2",
+  "cyropaedia-7.json": "f77a01ebddb5",
+  "cyropaedia-8.json": "76524d256d28"
  },
  "date": "2026-12-23",
- "items_sha": "efc1510c9b2b",
+ "items_sha": "f915379cb4b7",
  "mode": "delta",
  "producers": [
   {
-   "checked": 10743,
+   "checked": 10744,
    "cmd": [
     "new_lemmas",
     "new_lemmas",
@@ -28,7 +28,7 @@
    ],
    "error": "",
    "exit": 0,
-   "expected": 10743,
+   "expected": 10744,
    "found": 748,
    "name": "new_lemmas",
    "parts": {},
@@ -36,43 +36,43 @@
    "program_sha": "7d199232473b",
    "reports": {
     "cyropaedia-1": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/cyropaedia/A08/cyropaedia-1/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A08/cyropaedia-1/new_lemmas.tsv",
      "sha": "06f9e969b46c"
     },
     "cyropaedia-2": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/cyropaedia/A08/cyropaedia-2/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A08/cyropaedia-2/new_lemmas.tsv",
      "sha": "14b3d96634ff"
     },
     "cyropaedia-3": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/cyropaedia/A08/cyropaedia-3/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A08/cyropaedia-3/new_lemmas.tsv",
      "sha": "78e872f274d9"
     },
     "cyropaedia-4": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/cyropaedia/A08/cyropaedia-4/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A08/cyropaedia-4/new_lemmas.tsv",
      "sha": "73b91afc158e"
     },
     "cyropaedia-5": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/cyropaedia/A08/cyropaedia-5/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A08/cyropaedia-5/new_lemmas.tsv",
      "sha": "39394a9fcd12"
     },
     "cyropaedia-6": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/cyropaedia/A08/cyropaedia-6/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A08/cyropaedia-6/new_lemmas.tsv",
      "sha": "aa64c2c8e8dc"
     },
     "cyropaedia-7": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/cyropaedia/A08/cyropaedia-7/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A08/cyropaedia-7/new_lemmas.tsv",
      "sha": "56f458e0370e"
     },
     "cyropaedia-8": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/cyropaedia/A08/cyropaedia-8/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A08/cyropaedia-8/new_lemmas.tsv",
      "sha": "2346307b3404"
     }
    },
-   "run_id": "d0f19433ee94",
+   "run_id": "409c2ec749e1",
    "sources": {}
   }
  ],
- "run_id": "d0f19433ee94",
+ "run_id": "409c2ec749e1",
  "snapshot": {
   "lemmas": {
    "1:G": "a5c48b47bedd",
@@ -595,6 +595,7 @@
    "1:οὐδείς": "73841ef32fe8",
    "1:οὐκέτι": "54b5b8c3b7d3",
    "1:οὐκοῦν": "c2e3dcf290bb",
+   "1:οὐπώποτε": "f348f00cc0b4",
    "1:οὐράνιος": "b1fbb0495c77",
    "1:οὐρέω": "16e5c358518d",
    "1:οὐρανός": "6263830d0f68",

@@ -24,4 +24,8 @@ ok('one reason for all is no reading', p.read(big, w('b.tsv', ''.join(f'Y-{i}\tO
 A = p.read(sheet, w('a.tsv', good))[0]; B = p.read(sheet, w('c.tsv', good.replace('X-1\tOK\t', 'X-1\tFIX\tparticle')))[0]
 ok('two readers compared', p.differ(A, B) == ['X-1'] and p.differ(A, A) == [])
 ok('planted errors counted: found and missed', p.score(A, ['X-1', 'X-2']) == (['X-2'], ['X-1']))
+ok('two readers who name different values differ, also under ALT', p.differ(A, p.read(sheet, w('d.tsv', good.replace('ALT\tconjunction', 'ALT\tadverb')))[0]) == ['X-3'])
+ok('a sheet with one id twice is refused', p.read(w('e.txt', '### X-1 a 1\nq\n\n### X-1 a 2\nr\n'), w('e.tsv', 'X-1\tOK\t\tr\nEND\t1\n'))[1])
+ok('an empty sheet is refused', p.read(w('f.txt', ''), w('f.tsv', 'END\t0\n'))[1])
+ok('a key of another sheet is refused, most planted errors missed too', p.judge(A, ['Q-1'], p.items(sheet)) and p.judge({'X-1': ('OK', '', 'r'), 'X-2': ('OK', '', 'r')}, ['X-1', 'X-2'], p.items(sheet)) and not p.judge(A, ['X-2', 'X-3'], p.items(sheet)))
 print(f'packets: {n - bad} of {n} passed'); sys.exit(bool(bad))

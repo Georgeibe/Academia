@@ -27,5 +27,19 @@ Comparative trial on two sheets of book I with 50 planted errors (key: `trial_ca
 
 The one place always missed (1.1.10 δεῖται) was a question of convention. The difference is within what two readers of the same kind differ by, so **no skill was made**; what was missing was a list of conventions, and that stands in the brief. The keys stay as control sheets: try again when a new kind of error is missed.
 
-## Open: the other works
-The changes above touch almost every text, so their stages A06, A08, A12 ask for a decision on each changed passage and on each difference of the analysers in it. The programs have run, the lists are in `evidence/WORK/`; **the decisions are not recorded**. Every changed word has its reason in `token_changes.tsv`; the unchanged words beside them (about 560) were looked through only in part, so nothing is entered as "read". Until this is done the gate refuses a publication.
+## The words beside the changes, in the other works (December 23, 2026, second part)
+| step | read | result |
+|---|---|---|
+| unchanged words on which an analyser differs, inside changed passages | 514 words, 24 planted errors, three agents | 23 of 24 planted errors found; 30 corrections proposed, 28 confirmed by a second reader who did not know the proposal, 2 refused (Tht. 154.5, Sph. 263.3) |
+| the same after the corrections of this day | 448 words, 24 planted errors, four agents, taken over by the main AI | 23 of 24 found (missed: a headword convention, ὅσπερ / ὅς); 43 words corrected, mostly the subject of an infinitive marked as the subject of the clause |
+| the last ones, beside τε of οἷός τε and the corrections above | 79 words, the main AI | 11 corrected, among them ἦ "I was" three times under ἠμί "I say" (Tht. 142a, 155c), missed by every earlier reading of single words: a program looks for it now (`test_cards.py`) |
+| **adverbial neuters again**: the sentence without its card, to agents who did not know what stands on the site | 873 changed forms and 222 left as adjectives | 859 + 202 as on the site; both readings possible in 27; wrong: 1 change (Mem. 3.1.9 πρῶτον is an adjective) and 6 of those left (Oec. 21.10 twice, Hp.Ma. 281.2, Phd. 85.4, 107.4, Cyr. 8.8.14 are adverbs); all corrected. Adjectives, substantivised neuters and real accusatives stay: 217 places in `adverbial_neuters.tsv`, each with its reason |
+| uninflected words with a class of their own in one text | 47 texts by program, 232 that need the sentence by an agent and the main AI | 383 cards by the rule `word_class.tsv`, 77 by reading, 39 πλήν before no genitive, 151 τε of οἷός τε (particle everywhere now; four places where τε joins were read and stay) |
+| gender of pronouns in the genitive and dative | 1,128 of the Anabasis, 45 planted errors, three agents | 45 of 45 found; 2 real errors (2.6.17 τούτων feminine, 6.6.38 οὐδενί neuter) |
+
+## The four planted errors that the sample of the Anabasis missed
+- ὡς (twice) and μέντοι: **a fault of the method.** The reader took another class of an uninflected word for a convention, and the sheet itself did not show the class of 30 frequent words. Mended: the sheet shows it when it is not the usual one; `word_class.tsv` and a test hold the words that have one class; the rest are named in `references/morphology.md`.
+- οἷς masculine or neuter: **chance.** The test above, made for this only, found all 45.
+
+## What is not proved
+Members of the clause and syntax marks in the works other than the Anabasis were not read as a whole: what was read are the changed passages and the differences of the analysers. The rate of wrong members beside the changes was high (about 30 of 448 read), so the full reading of the other works (TODO.md, row 6) will find more. ὅπερ is filed under ὅς 413 times and under ὅσπερ 13 times (Anabasis): not unified, TODO.md.

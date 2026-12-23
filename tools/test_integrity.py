@@ -60,6 +60,7 @@ x = two('Soc. What is law? Hipp. A rule.', 'Soc. Law?'); x['tr'] = {}; wr('data/
 import extract_solovyov1903 as X3
 x3 = X3.sections(); rd = lambda f: json.load(open(os.path.join(H, '..', f), encoding='utf8'))
 ok('Crito ru: transcription = tools/rus_crito.json = data/crito.json', x3 == rd('tools/rus_crito.json') == rd('data/crito.json')['tr']['ru'] and len(x3) == 59)
+x4 = X3.apology(); ok('Apology ru: transcription = tools/rus_solovyov_apology.json = data/apology.json, 125 sections', x4 == rd('tools/rus_solovyov_apology.json') == rd('data/apology.json')['tr']['ru'] and len(x4) == 125, len(x4))
 ok('spelling rules: endings, ѣ і ѳ, together and apart', X3.modern('всякаго хорошія дѣла, еслибы онѣ, въ Ѳивы; разсчетъ, чужаго') == 'всякого хорошие дела, если бы они, в Фивы; расчет, чужого', X3.modern('всякаго хорошія дѣла, еслибы онѣ, въ Ѳивы; разсчетъ, чужаго'))
 ok('… words and odd commas of the print stay', X3.modern('что ты наше, порожденіе, бывши обязанъ') == 'что ты наше, порождение, бывши обязан'); ok('… чтò keeps its stress mark', X3.modern('чтò сдѣлаешь ты') == 'что\u0301 сделаешь ты')
 # --- a translation replaced as a whole (Crito, December 23, 2026: the text was not the one of the named translator)

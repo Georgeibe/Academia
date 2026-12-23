@@ -49,8 +49,17 @@ from word_class import wrong
 wc = [(os.path.basename(f)[:-5], d['W'][i][0], i, d['P'][d['W'][i][2]][0], c) for f in sorted(glob.glob(os.path.join(R, 'data', '*.json'))) for d in [json.load(open(f, encoding='utf8'))] if isinstance(d, dict) and 'W' in d for i, c in wrong(d)]
 for x in wc[:20]: print('  word of another class (tools/word_class.tsv):', *x)
 ok('uninflected words have their class', not wc)
-fake = {'P': [['conjunction'], ['particle'], ['adverb']], 'W': [['μέντοι', 0, 0], ['τε', 0, 1], ['τὲ', 0, 2], ['ὡς', 0, 1], ['Γε,', 0, 2]]}
+fake = {'L': [['x'], ['οἷος']], 'P': [['conjunction'], ['particle'], ['adverb']], 'W': [['μέντοι', 0, 0], ['τε', 0, 1], ['τὲ', 0, 2], ['ὡς', 0, 1], ['Γε,', 0, 2]]}
 ok('class detector: μέντοι, τέ, γε found; τε as a particle (οἷός τε) and ὡς left to the reader', [i for i, _ in wrong(fake)] == [0, 2, 4])
+fake = {'L': [['x'], ['οἷος']], 'P': [['conjunction'], ['particle']], 'W': [['οἷός', 1, 1], ['τ’', 0, 0], ['ὤν', 0, 1], ['οἷοί', 1, 1], ['τε', 0, 0], ['ὑμεῖς', 0, 1], ['οἵ', 0, 1], ['τε', 0, 0]]}
+ok('οἷός τε "able": τε is a particle; where it joins (listed) and elsewhere it is a conjunction', list(wrong(fake)) == [(1, 'particle')])
+def said(d):   # ἠμί "I say" lives only in ἦ δ’ ὅς, ἦν δ’ ἐγώ: ἦ without δέ is εἰμί (οἷός τ’ ἦ, Theaetetus 142a, 155c, found on December 23, 2026)
+    for i, w in enumerate(d['W'][:-1]):
+        if w[1] is not None and d['L'][w[1]][0] == 'ἠμί' and w[0].lower() in ('ἦ', 'ἦν') and not d['W'][i + 1][0].startswith('δ'): yield i
+hm = [(os.path.basename(f)[:-5], i) for f in sorted(glob.glob(os.path.join(R, 'data', '*.json'))) for d in [json.load(open(f, encoding='utf8'))] if isinstance(d, dict) and 'W' in d for i in said(d)]
+for x in hm[:20]: print('  ἦ of ἠμί without δέ:', *x)
+ok('ἦ δ’ ὅς only: no other ἦ under ἠμί', not hm)
+ok('detector: ἦ before εὑρεῖν found, ἦ δ’ ὅς not', list(said({'L': [['ἠμί'], ['x']], 'W': [['ἦ', 0, 0], ['εὑρεῖν', 1, 0], ['ἦ', 0, 0], ['δ’', 1, 0], ['ὅς', 1, 0]]})) == [0])
 def pl(d):   # πλήν is a preposition only with a genitive: before another case, a clause, an infinitive or a preposition it is a conjunction
     for i, w in enumerate(d['W'][:-1]):
         if w[0].lower() in ('πλὴν', 'πλήν') and w[2] is not None and d['P'][w[2]][0] == 'preposition':

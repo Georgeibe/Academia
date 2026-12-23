@@ -1,7 +1,7 @@
 {
- "commit": "746aed68",
+ "commit": "330b2acc",
  "data": {
-  "xapology.json": "c0e8b8ac38e3"
+  "xapology.json": "30fd86972efb"
  },
  "date": "2026-12-23",
  "items_sha": "beda5b45b33f",
@@ -10,7 +10,7 @@
   {
    "checked": 2029,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/xapology.json /tmp/anagnosis_stages/cd2b18b2c64d/xapology/A06/xapology/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/xapology.json /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/morph.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -20,7 +20,7 @@
    "parts": {
     "xapology": {
      "checked": 2029,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/xapology.json /tmp/anagnosis_stages/cd2b18b2c64d/xapology/A06/xapology/morph.tsv",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/xapology.json /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/morph.tsv",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 2029,
@@ -32,11 +32,11 @@
    "program_sha": "513eea9446d2",
    "reports": {
     "xapology": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/xapology/A06/xapology/morph.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/morph.tsv",
      "sha": "89dc02385ae5"
     }
    },
-   "run_id": "d83111230729",
+   "run_id": "976ab52bc4b2",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -46,7 +46,7 @@
   {
    "checked": 2029,
    "cmd": [
-    "LEMSIX_TEXTS=xapology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/cd2b18b2c64d/xapology/A06/xapology/lem.tsv && LEMSIX_TEXTS=xapology LEMSIX_COVERAGE=/tmp/anagnosis_stages/cd2b18b2c64d/xapology/A06/xapology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/cd2b18b2c64d/xapology/A06/xapology/lem.tsv /tmp/anagnosis_stages/cd2b18b2c64d/xapology/A06/xapology/lem_flagged.tsv"
+    "LEMSIX_TEXTS=xapology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem.tsv && LEMSIX_TEXTS=xapology LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -56,7 +56,7 @@
    "parts": {
     "xapology": {
      "checked": 2029,
-     "cmd": "LEMSIX_TEXTS=xapology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/cd2b18b2c64d/xapology/A06/xapology/lem.tsv && LEMSIX_TEXTS=xapology LEMSIX_COVERAGE=/tmp/anagnosis_stages/cd2b18b2c64d/xapology/A06/xapology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/cd2b18b2c64d/xapology/A06/xapology/lem.tsv /tmp/anagnosis_stages/cd2b18b2c64d/xapology/A06/xapology/lem_flagged.tsv",
+     "cmd": "LEMSIX_TEXTS=xapology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem.tsv && LEMSIX_TEXTS=xapology LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem_flagged.tsv",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 2029,
@@ -68,11 +68,11 @@
    "program_sha": "7cc6b6702fda",
    "reports": {
     "xapology": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/xapology/A06/xapology/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem_flagged.tsv",
      "sha": "3115dff7db7e"
     }
    },
-   "run_id": "d83111230729",
+   "run_id": "976ab52bc4b2",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -83,7 +83,7 @@
    }
   }
  ],
- "run_id": "d83111230729",
+ "run_id": "976ab52bc4b2",
  "snapshot": {
   "cards": {
    "1.1": "bce4315ff2a5",

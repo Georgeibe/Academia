@@ -536,6 +536,26 @@ def cmd_status(a):
             if req and s not in (*GOOD, 'NOT_APPLICABLE') and not nxt: nxt = sid
         print(f'  → next: {nxt} ({reg["stages"][nxt]["kind"]}; reference: {reg["stages"][nxt].get("ref", "")})' if nxt else '  → nothing to do: every required stage is PASS and current' if not part else f'  → every required stage is current; NOT COMPLETE (published before the rule, to be finished step by step): {", ".join(part)}')
     return 0
+def corpus_state():
+    """hash of everything a test of the whole corpus can read: every file of the repository, the files outside it that a program names (/tmp/vb/att.json), the settings. Left out: the journal and the evidence (they grow while the stages run), so a program that reads them is never remembered"""
+    L, outside = [], set(); skip = {os.path.join(ROOT, 'tools/stages/journal'), os.path.join(ROOT, 'tools/stages/evidence'), os.path.realpath(OUT), os.path.abspath(OUT)}
+    for d, dirs, files in os.walk(ROOT):
+        dirs[:] = [x for x in dirs if x not in ('.git', '__pycache__', 'node_modules') and os.path.join(d, x) not in skip]
+        for f in files:
+            q = os.path.join(d, f)
+            if f == '.git' or not os.path.isfile(q): continue
+            L.append((os.path.relpath(q, ROOT), fsha(q)))
+            if f.endswith('.py'): outside |= set(re.findall(r"""['"](/tmp/[^'"{}*\n]+)['"]""", open(q, encoding='utf8', errors='replace').read()))
+    L += [(q, (lambda s: [s.st_size, s.st_mtime_ns])(os.stat(q)) if os.path.isfile(q) else os.path.isdir(q)) for q in outside]
+    return jh([sorted(L, key=lambda x: x[0]), sys.version, sorted((k, v) for k, v in os.environ.items() if k.startswith(('ANAGNOSIS', 'MTP')))])
+def whole_corpus(c):
+    """a command that tests all texts at once gives the same answer for each work as long as no file changes: it runs once and its passed run is shown to the other works. A failed or incomplete run is never remembered"""
+    prog = next((x for x in c.split() if x.endswith('.py')), ''); src = open(os.path.join(ROOT, prog), encoding='utf8').read() if prog and os.path.isfile(os.path.join(ROOT, prog)) else 'evidence'
+    state = None if '{work}' in c or re.search('evidence|journal', src) else corpus_state(); f = state and os.path.join(OUT, 'corpus', jh([ROOT, c, state]) + '.json')
+    if f and os.path.exists(f): r = json.load(open(f, encoding='utf8')); return r['code'], r['text'], f' (run of {r["at"]}, no file changed since)'
+    p = subprocess.run(c, shell=True, cwd=ROOT, capture_output=True, text=True); text = p.stdout + p.stderr; code = p.returncode or (2 if re.search(r'^SKIP', text, re.M) else 0)       # a part that could not run is no pass
+    if f and code == 0 and corpus_state() == state: os.makedirs(os.path.dirname(f), exist_ok=True); json.dump({'code': 0, 'text': text, 'at': datetime.datetime.now().isoformat(' ', 'seconds')}, open(f + f'.{os.getpid()}', 'w', encoding='utf8'), ensure_ascii=False); os.replace(f + f'.{os.getpid()}', f)
+    return code, text, ''
 def cmd_run(a):
     reg = registry(); st = stage(reg, a.work, a.stage)
     if st['kind'] != 'auto': sys.exit(f'{a.stage} is a reviewed stage: use exec / decide / record')
@@ -543,8 +563,8 @@ def cmd_run(a):
     for b in st.get('builtin', []):
         err, n = BUILTIN[b](a.work); out.append(f'== builtin {b}: {"ok" if not err else "FAIL"} ({n} objects)'); out += err; ok &= not err; checked[b] = n; exits[b] = 1 if err else 0
     for c in st.get('commands', []):
-        p = subprocess.run(c.replace('{work}', a.work), shell=True, cwd=ROOT, capture_output=True, text=True); code = p.returncode or (2 if re.search(r'^SKIP', p.stdout + p.stderr, re.M) else 0)       # a part that could not run is no pass
-        out.append(f'== {c}: exit {code}'); out += [l for l in (p.stdout + p.stderr).split('\n') if l.startswith('SKIP')]; out.append((p.stdout + p.stderr)[-3000:]); ok &= code == 0; exits[c] = code; checked[c] = 'whole corpus'
+        code, text, when = whole_corpus(c.replace('{work}', a.work) if '{work}' in c else c)
+        out.append(f'== {c}: exit {code}{when}'); out += [l for l in text.split('\n') if l.startswith('SKIP')]; out.append(text[-3000:]); ok &= code == 0; exits[c] = code; checked[c] = 'whole corpus'
     lp = os.path.join(SD, 'evidence', a.work, a.stage + '.log'); os.makedirs(os.path.dirname(lp), exist_ok=True); open(lp, 'w', encoding='utf8').write('\n'.join(out) + '\n')
     j = journal(a.work); j['stages'][a.stage] = stamp(a.work, st, {'status': 'PASS' if ok else 'FAIL', 'type': 'auto', 'log_sha': fsha(lp), 'evidence': os.path.relpath(lp, ROOT), 'exits': exits, 'checked': checked,
         'why': '' if ok else '; '.join(l for l in out if not l.startswith('=='))[:300]}); save(a.work, j)

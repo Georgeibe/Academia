@@ -1,16 +1,16 @@
 {
- "commit": "746aed68",
+ "commit": "330b2acc",
  "data": {
-  "gorgias.json": "0f2041eff0a7"
+  "gorgias.json": "24f596d2369b"
  },
  "date": "2026-12-23",
- "items_sha": "7972212ec5e0",
+ "items_sha": "d8da86abe433",
  "mode": "delta",
  "producers": [
   {
    "checked": 26476,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/gorgias.json /tmp/anagnosis_stages/cd2b18b2c64d/gorgias/A06/gorgias/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/gorgias.json /tmp/anagnosis_stages/eaf8ba94502a/gorgias/A06/gorgias/morph.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -20,11 +20,11 @@
    "parts": {
     "gorgias": {
      "checked": 26476,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/gorgias.json /tmp/anagnosis_stages/cd2b18b2c64d/gorgias/A06/gorgias/morph.tsv",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/gorgias.json /tmp/anagnosis_stages/eaf8ba94502a/gorgias/A06/gorgias/morph.tsv",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 26476,
-     "key": "c660d9dd5dc5",
+     "key": "515232ee305b",
      "log_sha": "ec562a3d8f1d"
     }
    },
@@ -32,11 +32,11 @@
    "program_sha": "513eea9446d2",
    "reports": {
     "gorgias": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/gorgias/A06/gorgias/morph.tsv",
-     "sha": "fb9a18cfb934"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/gorgias/A06/gorgias/morph.tsv",
+     "sha": "ed3f22e5c91a"
     }
    },
-   "run_id": "2ac6b3e20bf0",
+   "run_id": "f5b87b7bc368",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -46,7 +46,7 @@
   {
    "checked": 26476,
    "cmd": [
-    "LEMSIX_TEXTS=gorgias LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/cd2b18b2c64d/gorgias/A06/gorgias/lem.tsv && LEMSIX_TEXTS=gorgias LEMSIX_COVERAGE=/tmp/anagnosis_stages/cd2b18b2c64d/gorgias/A06/gorgias/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/cd2b18b2c64d/gorgias/A06/gorgias/lem.tsv /tmp/anagnosis_stages/cd2b18b2c64d/gorgias/A06/gorgias/lem_flagged.tsv"
+    "LEMSIX_TEXTS=gorgias LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/gorgias/A06/gorgias/lem.tsv && LEMSIX_TEXTS=gorgias LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/gorgias/A06/gorgias/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/gorgias/A06/gorgias/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/gorgias/A06/gorgias/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -56,23 +56,23 @@
    "parts": {
     "gorgias": {
      "checked": 26476,
-     "cmd": "LEMSIX_TEXTS=gorgias LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/cd2b18b2c64d/gorgias/A06/gorgias/lem.tsv && LEMSIX_TEXTS=gorgias LEMSIX_COVERAGE=/tmp/anagnosis_stages/cd2b18b2c64d/gorgias/A06/gorgias/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/cd2b18b2c64d/gorgias/A06/gorgias/lem.tsv /tmp/anagnosis_stages/cd2b18b2c64d/gorgias/A06/gorgias/lem_flagged.tsv",
+     "cmd": "LEMSIX_TEXTS=gorgias LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/gorgias/A06/gorgias/lem.tsv && LEMSIX_TEXTS=gorgias LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/gorgias/A06/gorgias/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/gorgias/A06/gorgias/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/gorgias/A06/gorgias/lem_flagged.tsv",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 26476,
-     "key": "c2eecb194dfc",
-     "log_sha": "630581c1b2ac"
+     "key": "dee8dbb259f4",
+     "log_sha": "b4edd3c90b71"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "7cc6b6702fda",
    "reports": {
     "gorgias": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/gorgias/A06/gorgias/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/gorgias/A06/gorgias/lem_flagged.tsv",
      "sha": "5cd282bf40fb"
     }
    },
-   "run_id": "2ac6b3e20bf0",
+   "run_id": "f5b87b7bc368",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -83,7 +83,7 @@
    }
   }
  ],
- "run_id": "2ac6b3e20bf0",
+ "run_id": "f5b87b7bc368",
  "snapshot": {
   "cards": {
    "447.1": "bebbf872e005",
@@ -98,7 +98,7 @@
    "449.1": "fb8da06fc56d",
    "449.2": "583992ae7ed5",
    "449.3": "6a4b14fc24a7",
-   "449.4": "b2b127cb6d87",
+   "449.4": "370fe2e00622",
    "449.5": "fde9e69cc3d2",
    "450.1": "1f516fb61d10",
    "450.2": "fbe6754b3c38",
@@ -114,7 +114,7 @@
    "452.2": "ae574afad1a6",
    "452.3": "0f3f1bfdf255",
    "452.4": "9e5e86ea30cd",
-   "452.5": "09a17e606c90",
+   "452.5": "2cd493c349dc",
    "453.1": "200f5effd6ab",
    "453.2": "065bfb666260",
    "453.3": "ae21f00ff26b",
@@ -128,7 +128,7 @@
    "455.1": "0648c86b377f",
    "455.2": "c316c4e76595",
    "455.3": "48fc41075cac",
-   "455.4": "2c47583e7ef6",
+   "455.4": "a2e26d727797",
    "455.5": "f7f6deec7719",
    "456.1": "75ff2104893a",
    "456.2": "bc7ad1a906fe",
@@ -162,7 +162,7 @@
    "461.5": "19e8bce3605a",
    "462.1": "742cf2389e85",
    "462.2": "4edbb0e93f63",
-   "462.3": "cd645b549cb4",
+   "462.3": "db432bd2529c",
    "462.4": "0e6f080cec3f",
    "462.5": "12690a25c7fe",
    "463.1": "2ef328057f92",
@@ -179,7 +179,7 @@
    "465.2": "8d36a2340dfd",
    "465.3": "ec7b138331ed",
    "465.4": "17516e7dcd73",
-   "465.5": "1d219d5e9835",
+   "465.5": "ed1b36614285",
    "466.1": "715c8cf88305",
    "466.2": "875edae95c1a",
    "466.3": "9e6877c0d451",
@@ -196,7 +196,7 @@
    "468.4": "4a57c26afe7f",
    "468.5": "60bfe5c66870",
    "469.1": "33d06e7818c2",
-   "469.2": "fb163dbb1839",
+   "469.2": "78c574643c61",
    "469.3": "68f592b99243",
    "469.4": "a018d2b2b255",
    "469.5": "3cb45c473145",
@@ -213,7 +213,7 @@
    "472.1": "9ec51ec07cc0",
    "472.2": "e142a0e4fc76",
    "472.3": "9f29e38d6720",
-   "472.4": "7d38f0e0e82c",
+   "472.4": "365ec70c578e",
    "472.5": "ebc8ac339cb8",
    "473.1": "64e84968473f",
    "473.2": "e9a652fcbd78",
@@ -222,7 +222,7 @@
    "473.5": "3b56d207226b",
    "474.1": "cb21747d6156",
    "474.2": "e3acac3c3eda",
-   "474.3": "b76cb11b4b47",
+   "474.3": "fb4ad24d7ce8",
    "474.4": "3da934d46b6d",
    "474.5": "5781bde2a30b",
    "475.1": "cd1e6305cddf",
@@ -231,7 +231,7 @@
    "475.4": "d60258e24b45",
    "475.5": "0a2c2b5e0dfe",
    "476.1": "044fdc1dff8a",
-   "476.2": "ba8303074276",
+   "476.2": "184d974dbaab",
    "476.3": "d03b94e61c4b",
    "476.4": "2575b2648c4e",
    "476.5": "cfebab1cce69",
@@ -254,7 +254,7 @@
    "480.2": "82c0d441f764",
    "480.3": "aa77aa85f482",
    "480.4": "696cec9555c6",
-   "480.5": "5166e83bccc1",
+   "480.5": "2d3f779b2275",
    "481.1": "a4bd0725ea2d",
    "481.2": "b48fcf68712c",
    "481.3": "aed27700b53e",
@@ -292,12 +292,12 @@
    "487.5": "ed8f7133aed2",
    "488.1": "8f23007ce660",
    "488.2": "d2a907fc1fb6",
-   "488.3": "35deb2fc0bb5",
+   "488.3": "09de1356527a",
    "488.4": "77e24e6f929c",
    "488.5": "0d6602e27acc",
    "489.1": "a9bd6dc7f588",
    "489.2": "8c3f766c8cb5",
-   "489.3": "e27ebe5ca4b3",
+   "489.3": "2be58d532297",
    "489.4": "29fcf2b9a044",
    "489.5": "faa6c6e701a9",
    "490.1": "6d7407154dfe",
@@ -317,7 +317,7 @@
    "492.5": "cd700bc739c4",
    "493.1": "424014985839",
    "493.2": "aba6b0a058e5",
-   "493.3": "f44ce6850615",
+   "493.3": "787020f4dd09",
    "493.4": "0d743df1072e",
    "493.5": "12345d8701ef",
    "494.1": "1c5369c693a6",
@@ -330,7 +330,7 @@
    "495.3": "33002390a9cb",
    "495.4": "7293e1614d21",
    "495.5": "458b61a91ebe",
-   "496.1": "27318721c0a2",
+   "496.1": "ab9678760a8e",
    "496.2": "54b1bb35f02d",
    "496.3": "8fed81f169f0",
    "496.4": "54be1de87242",
@@ -404,7 +404,7 @@
    "510.2": "51cbb230b8f7",
    "510.3": "0afdfe57cbc2",
    "510.4": "2ee6e211c650",
-   "510.5": "c06eb3319852",
+   "510.5": "587248a47725",
    "511.1": "e9d6b8686d96",
    "511.2": "a502fbfae927",
    "511.3": "156fa553c7da",

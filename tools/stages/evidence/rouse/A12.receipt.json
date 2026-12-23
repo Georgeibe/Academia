@@ -1,10 +1,10 @@
 {
- "commit": "746aed68",
+ "commit": "330b2acc",
  "data": {
-  "rouse.json": "1fb749412e81"
+  "rouse.json": "0dcb53f659a9"
  },
  "date": "2026-12-23",
- "items_sha": "157c7afab346",
+ "items_sha": "218267a8c2bc",
  "mode": "delta",
  "producers": [
   {
@@ -15,7 +15,7 @@
    "error": "",
    "exit": 0,
    "expected": 539,
-   "found": 45,
+   "found": 44,
    "name": "grammar",
    "parts": {
     "rouse": {
@@ -25,22 +25,22 @@
      "exit": 0,
      "expected": 539,
      "key": null,
-     "log_sha": "724042a300bc"
+     "log_sha": "8e56e2d0a526"
     }
    },
    "program": "tools/detect_grammar.py",
    "program_sha": "2bb98408d47a",
    "reports": {
     "rouse": {
-     "path": "/tmp/anagnosis_stages/cd2b18b2c64d/rouse/A12/rouse/grammar.log",
-     "sha": "724042a300bc"
+     "path": "/tmp/anagnosis_stages/eaf8ba94502a/rouse/A12/rouse/grammar.log",
+     "sha": "8e56e2d0a526"
     }
    },
-   "run_id": "8165cbdae8ef",
+   "run_id": "3e5054bb5c05",
    "sources": {}
   }
  ],
- "run_id": "8165cbdae8ef",
+ "run_id": "3e5054bb5c05",
  "snapshot": {
   "cards": {
    "1.1": "f5c1d5acb36f",
@@ -138,7 +138,7 @@
    "24.8": "958029c89aec",
    "24.9": "eb196e2fa548",
    "25.1": "3bc46613fa89",
-   "25.2": "d6238d3cd4db",
+   "25.2": "00094d96c9da",
    "26.1": "cb89a2e9bf54",
    "26.2": "1ff098467b18",
    "27.1": "4d7450e94768",
@@ -159,13 +159,13 @@
    "30.1": "f90a1549a657",
    "31.1": "b64ba9ea38b2",
    "32.1": "8ba223e94e5d",
-   "33.1": "1e016c154eba",
+   "33.1": "d5d250e1ace1",
    "34.1": "38e748921923",
    "35.1": "02a105978e24",
    "36.1": "1028cbc919d0",
    "37.1": "285ca8be7300",
    "38.1": "09532ba0fbb3",
-   "39.1": "46e275598f04",
+   "39.1": "0d18030e85a1",
    "4.1": "87d3a6ed7622",
    "4.2": "52608f985d1d",
    "40.1": "03762e6a0b1b",
@@ -460,7 +460,7 @@
    "84.12": "28ac42e3f1ad",
    "84.2": "5cadca29b486",
    "84.3": "1168e1d0f574",
-   "84.4": "a44a215a6d2f",
+   "84.4": "929d22244940",
    "84.5": "97d428180fc5",
    "84.6": "ac50ae447536",
    "84.7": "3e7b3d89c42e",

@@ -2,7 +2,7 @@
 # word (all accents and elisions)|class|classes that are replaced|why
 # Not here, because the sentence decides: ὡς, ὅπως, ἵνα, πρίν, πλήν, πρός, σύν, μέχρι, ἅμα, ἦ, ἤ, καί, δέ, ἄν, οἷον, πότερον, ὅτι with a superlative, τε in οἷός τε (particle).
 γε γέ γ’|particle|adverb|Gorman's trees and AGDT call it an adverb, the other texts a particle; EDITORIAL: particle
-τε τέ τ’ θ’|conjunction|adverb|joins words or clauses; in οἷός τε it stays a particle
+τε τέ τ’ θ’|conjunction|adverb|joins words or clauses; in οἷός τε "able, possible" it is a particle (word_class.py, able), except in the places below
 μέντοι|particle|conjunction|never joins grammatically: it stands beside ἀλλά, καί, οὐ
 μήν δῆτα ἆρα ἆρ’ τοίνυν ἤτοι μέν|particle|adverb|the same words are particles in all other places
 οὐ οὐκ οὐχ οὔ|adverb|particle|the negation is an adverb on the site (3,800 places)
@@ -11,3 +11,8 @@
 ναί|interjection|particle adverb|
 που πού πω πως πάνυ ἴσως ποτέ ποτ’ ποτε ἅτε|adverb|particle|
 ἀλλά ἀλλ’|conjunction|adverb|
+# οἷος + τε where τε joins ("of what kind both … and …"): read in the sentence on December 23, 2026
+=οἷοί τε ὑμεῖς|Anabasis 7.7.4: οἷοί τε ὑμεῖς ἐστε καὶ οἷοι ἡμεῖς
+=οἷά τε πάσχουσιν|Cyropaedia 4.2.3
+=οἵαν τε οἱ|Cyropaedia 7.1.14
+=οἵαν τε καὶ|Phaedrus 239c: οἵαν τε καὶ ὡς θεραπεύσει

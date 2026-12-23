@@ -1,6 +1,5 @@
 #id	verdict	reference (FILE:KEY)	note	fp of the passage when decided
 cut:apology:ru:32b:f59f78	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	477ade4ab749
-cut:apology:ru:32c:d485e4	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	b45ebb94e0b0
 cut:apology:ru:40b:9b9475	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	1b27785285ca
 cut:apology:en:30b:10aa25	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	e992261e30a4
 cut:apology:en:33d:f5a02f	accepted		the cut was read against the Greek on 2026-12-22 (tools/stages/checks.tsv) and stands at the best place the free word order allows	0ea47a5f4594
@@ -226,3 +225,152 @@ chg:tr:ru:41a:9a6d220608c2	fixed	tools/tr_section_moves.tsv:apology ru 41b now s
 chg:tr:ru:41b:2bf5e5284da7	fixed	tools/tr_section_moves.tsv:apology ru 41b now starts	its beginning moved to the place of the Greek section; read against the Greek by Claude (AI); the words are the same (tools/tr_moves.py)	2bf5e5284da7
 chg:tr:ru:41c:76d7490e9f33	fixed	tools/tr_section_moves.tsv:apology ru 41d now starts	only its end moved to the place of the Greek section; read against the Greek by Claude (AI); the words are the same (tools/tr_moves.py)	76d7490e9f33
 chg:tr:ru:41d:4549bdd098d4	fixed	tools/tr_section_moves.tsv:apology ru 41d now starts	its beginning moved to the place of the Greek section; read against the Greek by Claude (AI); the words are the same (tools/tr_moves.py)	4549bdd098d4
+cut:apology:ru:32c:d485e4	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (μετὰ τοῦ νόμου is governed by ᾤμην: «в то время я думал»). ἀναπλῆσαι αἰτιῶν «запятнать виною» = «отыскать виновных». misprint: за одно → заодно (print apart)	7510d544bd35
+cut:apology:ru:17c:ddd6a6	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok: κεκοσμημένους = украшенной; ὥσπερ οἱ τούτων (17.2) stands inside this section («как у этих людей»), the Russian order mixes it, no better place	ae6380a4941e
+cut:apology:ru:18b:7b844e	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (ὑστέρους = теперешних обвинителей; ποιῶν of 18.3 is contained in «выдает»). τὸν ἥττω λόγον κρείττω ποιῶν «делает слабейший довод сильнейшим» = «выдает ложь за правду»; παραλαμβάνοντες not rendered	40056099030d
+cut:apology:ru:18c:6ac1b5	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (ποιῶν is carried by «выдает» in 18.2; οὗτοι = Вот эти-то люди). small: ἄν	ef10fdd9ea40
+cut:apology:ru:19e:35ae46	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (πράττομαι = зарабатываю, with χρήματα). οἷός τ’ ἐστίν after ἕκαστος not rendered: «разъезжают … и убеждают»	6bdb21a97f0a
+cut:apology:ru:24b:2efed9	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok: ταῦτά ἐστιν belongs in Russian to the clause of 24.1 («таковы именно ее причины»), «И когда бы вы» = καὶ ἐάντε	b80de2d00850
+cut:apology:ru:26c:97e5b0	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (τουτοισί = этих вот, before the border by the Russian order)	fc5d963a8a1d
+cut:apology:ru:27d:09a05b	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok. misprint: в роде как → вроде как (print въ родѣ)	5b03db19ec19
+cut:apology:ru:27e:b99929	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok. ὁμοίως ἂν ἄτοπον εἴη ὥσπερ ἂν εἰ: comparison «так же … как если бы», not «также». The print has the old spelling «также нелѣпо» (leaf 164a), which modern spelling writes apart	edb2330efb7e
+cut:apology:ru:31e:b1926e	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut: ok at «И вы на меня не сердитесь» (καί μοι μὴ ἄχθεσθε); the words before it, οὐδὲν οὔτ’ ἂν ἐμαυτόν = «ни себе», cannot be parted from «ни вам» in 31.4	def8f4b1c8ef
+cut:apology:ru:33a:3f8dd8	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok: ἀνθρώπων οὐδείς is contained in «никому другому» of 32.5; «А я» = ἀλλ’ ἐγώ	073884e54ba7
+cut:apology:ru:33b:5dcafe	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (μὴ λαμβάνων δὲ οὔ = «а не получая»). ἀποκρινόμενος ἀκούειν: «отвечать мне и слушать»; πώποτε beside παρ’ ἐμοῦ not given	ea92f9358feb
+cut:apology:ru:33c:fc769a	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (χρόνον διατρίβοντες already in «подолгу бывать» of 33.2; ἀκηκόατε = «Слышали вы это»). small: τῶν νέων τοὺς μέν = «одних юношей»	983d1ea39aed
+cut:apology:ru:34d:0f5f76	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut: should begin at «свой голос в сердцах» — the section begins ὀργῆς τὴν ψῆφον, and only θεῖτο ἂν μετ’ («подаст») stands before the border; the Russian order (ψῆφον before ὀργῆς) mixes it: «подаст / свой голос в сердцах» keeps both words of 34.4 together, the present cut leaves ψῆφον in 34.3. οὐκ ἀξιῶ μὲν γὰρ ἔγωγε (I do not expect it) = «я этого не утверждаю»; ὥστε not given	dfd16b17f4c3
+cut:apology:ru:35a:929941	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (γέ ἐστί τῳ Σωκράτη διαφέρειν = «что Сократ отличается кое-чем»)	707ed449b2c5
+cut:apology:ru:35d:c3381e	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (δίκαια = «правильным»). νὴ Δία omitted	e7efb6dcdf83
+cut:apology:ru:35e:4dd015	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok; the Russian order mixes the border: «Многое … не позволяет» answers ἄλλα τέ μοι πολλὰ συμβάλλεται of 36.1, but it cannot be parted; ἐπὶ τούτῳ = «тем», so «тем, / что сейчас случилось» is the best place	8c173f58e3a6
+cut:apology:ru:36a:82c427	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (τῷ γεγονότι = «что сейчас случилось»). τριάκοντα μόναι: he has «тридцать один», his own conjecture (μία for μόναι), defended in his note 23 (169b): no slip of the copy. «я думал, что буду осужден» repeated	ba20fd699ec8
+cut:apology:ru:36e:3b45eb	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (εἶναι = «чтобы вы были счастливыми», δοκεῖν εἶναι stands in 36.4; τούτου = «вот я что себе»)	9334ed85be65
+cut:apology:ru:38b:cc82cb	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok; κακοῦ / οὐδενός is one phrase in Russian («чего-нибудь дурного»), «Будь у меня деньги» = εἰ μὲν γὰρ ἦν μοι χρήματα is the best place. ὅσα ἔμελλον ἐκτείσειν = «сколько полагается»	6afe620c3a85
+cut:apology:ru:39c:5953e9	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (τὸ δὲ δὴ μετὰ τοῦτο = «А теперь … после этого»). ὦ καταψηφισάμενοί μου (who condemned me) = «о мои обвинители», so in the print (172a); νὴ Δία omitted	d04201d8a912
+cut:apology:ru:39d:44b81c	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (οἱ ἐλέγχοντες = «обличителей»). ἐπισχήσειν τοῦ ὀνειδίζειν τινά: «удержите их»; ἀπαλλαγή = «способ самозащиты»	d9e5ddf7ee42
+cut:apology:ru:40b:f3a740	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (οὔτε ἐξιόντι … τὸ τοῦ θεοῦ σημεῖον = «божественное знамение … ни утром»). ἐν ἄλλοις λόγοις = «прежде-то, когда я что-нибудь говорил»; τί αἴτιον εἶναι ὑπολαμβάνω = «Как же мне это понимать»	9618878a59b9
+cut:apology:ru:41c:176ae6	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (τὴν πολλὴν στρατιάν = «великую рать»); «под Трою» = ἐπὶ Τροίαν of 41.2 stands after it in Russian, not to be parted. ἄν τις εἴποι omitted; εὐέλπιδας εἶναι = «не ожидать ничего дурного»	80406becd2dc
+cut:apology:ru:42a:457f6c	accepted		the cut was read beside the Greek by two agents on 2026-12-23 (one set it, one read the text): cut ok (ταῦτα ποιῆτε = «делая это»). δίκαια πεπονθὼς ἐγὼ ἔσομαι ὑφ’ ὑμῶν (I shall have been treated justly by you, I and my sons) = «вы накажете по справедливости не только моих сыновей, но и меня самого»; so in the print (173b)	a7033e94162f
+chg:tr:ru:17a:c33362996795	fixed	tools/tr_replaced.tsv:apology	ru	c33362996795
+chg:tr:ru:17b:91263fb7776e	fixed	tools/tr_replaced.tsv:apology	ru	91263fb7776e
+chg:tr:ru:17c:ae6380a4941e	fixed	tools/tr_replaced.tsv:apology	ru	ae6380a4941e
+chg:tr:ru:17d:f91269c49c60	fixed	tools/tr_replaced.tsv:apology	ru	f91269c49c60
+chg:tr:ru:18a:82fe6857997b	fixed	tools/tr_replaced.tsv:apology	ru	82fe6857997b
+chg:tr:ru:18b:40056099030d	fixed	tools/tr_replaced.tsv:apology	ru	40056099030d
+chg:tr:ru:18c:ef10fdd9ea40	fixed	tools/tr_replaced.tsv:apology	ru	ef10fdd9ea40
+chg:tr:ru:18d:32eb59fb3c9e	fixed	tools/tr_replaced.tsv:apology	ru	32eb59fb3c9e
+chg:tr:ru:18e:5f7d8b5434b8	fixed	tools/tr_replaced.tsv:apology	ru	5f7d8b5434b8
+chg:tr:ru:19a:6bb4ed9ca30f	fixed	tools/tr_replaced.tsv:apology	ru	6bb4ed9ca30f
+chg:tr:ru:19b:b61646aec42d	fixed	tools/tr_replaced.tsv:apology	ru	b61646aec42d
+chg:tr:ru:19c:e0d094b23c81	fixed	tools/tr_replaced.tsv:apology	ru	e0d094b23c81
+chg:tr:ru:19d:ec3bfb935d14	fixed	tools/tr_replaced.tsv:apology	ru	ec3bfb935d14
+chg:tr:ru:19e:6bdb21a97f0a	fixed	tools/tr_replaced.tsv:apology	ru	6bdb21a97f0a
+chg:tr:ru:20a:23da12243278	fixed	tools/tr_replaced.tsv:apology	ru	23da12243278
+chg:tr:ru:20b:089b41fa4c30	fixed	tools/tr_replaced.tsv:apology	ru	089b41fa4c30
+chg:tr:ru:20c:2bdd3728d1a8	fixed	tools/tr_replaced.tsv:apology	ru	2bdd3728d1a8
+chg:tr:ru:20d:a6a5b6a54548	fixed	tools/tr_replaced.tsv:apology	ru	a6a5b6a54548
+chg:tr:ru:20e:00c43e49a468	fixed	tools/tr_replaced.tsv:apology	ru	00c43e49a468
+chg:tr:ru:21a:33592fbbe1d0	fixed	tools/tr_replaced.tsv:apology	ru	33592fbbe1d0
+chg:tr:ru:21b:158a5ac0eb6e	fixed	tools/tr_replaced.tsv:apology	ru	158a5ac0eb6e
+chg:tr:ru:21c:3c462b956358	fixed	tools/tr_replaced.tsv:apology	ru	3c462b956358
+chg:tr:ru:21d:d17a5ddd5494	fixed	tools/tr_replaced.tsv:apology	ru	d17a5ddd5494
+chg:tr:ru:21e:e9084e61547b	fixed	tools/tr_replaced.tsv:apology	ru	e9084e61547b
+chg:tr:ru:22a:214ecefbef0b	fixed	tools/tr_replaced.tsv:apology	ru	214ecefbef0b
+chg:tr:ru:22b:713d2d922af8	fixed	tools/tr_replaced.tsv:apology	ru	713d2d922af8
+chg:tr:ru:22c:30be21f65303	fixed	tools/tr_replaced.tsv:apology	ru	30be21f65303
+chg:tr:ru:22d:b935f77ab994	fixed	tools/tr_replaced.tsv:apology	ru	b935f77ab994
+chg:tr:ru:22e:13f7cee28488	fixed	tools/tr_replaced.tsv:apology	ru	13f7cee28488
+chg:tr:ru:23a:fa3564202013	fixed	tools/tr_replaced.tsv:apology	ru	fa3564202013
+chg:tr:ru:23b:e31323bdf736	fixed	tools/tr_replaced.tsv:apology	ru	e31323bdf736
+chg:tr:ru:23c:3d6a39f41efa	fixed	tools/tr_replaced.tsv:apology	ru	3d6a39f41efa
+chg:tr:ru:23d:0fd3b3e0d0e7	fixed	tools/tr_replaced.tsv:apology	ru	0fd3b3e0d0e7
+chg:tr:ru:23e:19096c66800e	fixed	tools/tr_replaced.tsv:apology	ru	19096c66800e
+chg:tr:ru:24a:f9efa94b73e4	fixed	tools/tr_replaced.tsv:apology	ru	f9efa94b73e4
+chg:tr:ru:24b:b80de2d00850	fixed	tools/tr_replaced.tsv:apology	ru	b80de2d00850
+chg:tr:ru:24c:070c42e4b62a	fixed	tools/tr_replaced.tsv:apology	ru	070c42e4b62a
+chg:tr:ru:24d:7d7d03aa51ba	fixed	tools/tr_replaced.tsv:apology	ru	7d7d03aa51ba
+chg:tr:ru:24e:79177d862277	fixed	tools/tr_replaced.tsv:apology	ru	79177d862277
+chg:tr:ru:25a:54d7e48a1d70	fixed	tools/tr_replaced.tsv:apology	ru	54d7e48a1d70
+chg:tr:ru:25b:6d0400b32462	fixed	tools/tr_replaced.tsv:apology	ru	6d0400b32462
+chg:tr:ru:25c:ee90e93ac256	fixed	tools/tr_replaced.tsv:apology	ru	ee90e93ac256
+chg:tr:ru:25d:7b887d2e92f0	fixed	tools/tr_replaced.tsv:apology	ru	7b887d2e92f0
+chg:tr:ru:25e:31d5a8e0ff48	fixed	tools/tr_replaced.tsv:apology	ru	31d5a8e0ff48
+chg:tr:ru:26a:a32a1a432496	fixed	tools/tr_replaced.tsv:apology	ru	a32a1a432496
+chg:tr:ru:26b:17db1806ef41	fixed	tools/tr_replaced.tsv:apology	ru	17db1806ef41
+chg:tr:ru:26c:fc5d963a8a1d	fixed	tools/tr_replaced.tsv:apology	ru	fc5d963a8a1d
+chg:tr:ru:26d:fc63bc53390d	fixed	tools/tr_replaced.tsv:apology	ru	fc63bc53390d
+chg:tr:ru:26e:96e40f000c77	fixed	tools/tr_replaced.tsv:apology	ru	96e40f000c77
+chg:tr:ru:27a:94ee33b38033	fixed	tools/tr_replaced.tsv:apology	ru	94ee33b38033
+chg:tr:ru:27b:dc3c1a9dc843	fixed	tools/tr_replaced.tsv:apology	ru	dc3c1a9dc843
+chg:tr:ru:27c:c85395d02646	fixed	tools/tr_replaced.tsv:apology	ru	c85395d02646
+chg:tr:ru:27d:5b03db19ec19	fixed	tools/tr_replaced.tsv:apology	ru	5b03db19ec19
+chg:tr:ru:27e:edb2330efb7e	fixed	tools/tr_replaced.tsv:apology	ru	edb2330efb7e
+chg:tr:ru:28a:25a6c40bf3cd	fixed	tools/tr_replaced.tsv:apology	ru	25a6c40bf3cd
+chg:tr:ru:28b:cbb7ad82f383	fixed	tools/tr_replaced.tsv:apology	ru	cbb7ad82f383
+chg:tr:ru:28c:7bed58fc8c10	fixed	tools/tr_replaced.tsv:apology	ru	7bed58fc8c10
+chg:tr:ru:28d:3a1cc5652782	fixed	tools/tr_replaced.tsv:apology	ru	3a1cc5652782
+chg:tr:ru:28e:a3a4f626ee70	fixed	tools/tr_replaced.tsv:apology	ru	a3a4f626ee70
+chg:tr:ru:29a:ed585b2c044a	fixed	tools/tr_replaced.tsv:apology	ru	ed585b2c044a
+chg:tr:ru:29b:4e4888e23a0c	fixed	tools/tr_replaced.tsv:apology	ru	4e4888e23a0c
+chg:tr:ru:29c:52f8a4b1d071	fixed	tools/tr_replaced.tsv:apology	ru	52f8a4b1d071
+chg:tr:ru:29d:deebe9dc4972	fixed	tools/tr_replaced.tsv:apology	ru	deebe9dc4972
+chg:tr:ru:29e:09230eaf4665	fixed	tools/tr_replaced.tsv:apology	ru	09230eaf4665
+chg:tr:ru:30b:5500f6839e61	fixed	tools/tr_replaced.tsv:apology	ru	5500f6839e61
+chg:tr:ru:30c:b10b15441b8a	fixed	tools/tr_replaced.tsv:apology	ru	b10b15441b8a
+chg:tr:ru:30d:c4435bae3fc5	fixed	tools/tr_replaced.tsv:apology	ru	c4435bae3fc5
+chg:tr:ru:30e:436526387f2e	fixed	tools/tr_replaced.tsv:apology	ru	436526387f2e
+chg:tr:ru:31a:8c6b805b841b	fixed	tools/tr_replaced.tsv:apology	ru	8c6b805b841b
+chg:tr:ru:31b:788747e5deeb	fixed	tools/tr_replaced.tsv:apology	ru	788747e5deeb
+chg:tr:ru:31c:d48136fe8f03	fixed	tools/tr_replaced.tsv:apology	ru	d48136fe8f03
+chg:tr:ru:31d:478cb19385c2	fixed	tools/tr_replaced.tsv:apology	ru	478cb19385c2
+chg:tr:ru:31e:def8f4b1c8ef	fixed	tools/tr_replaced.tsv:apology	ru	def8f4b1c8ef
+chg:tr:ru:32a:e98d105edf0d	fixed	tools/tr_replaced.tsv:apology	ru	e98d105edf0d
+chg:tr:ru:32b:093914bfda3e	fixed	tools/tr_replaced.tsv:apology	ru	093914bfda3e
+chg:tr:ru:32c:7510d544bd35	fixed	tools/tr_replaced.tsv:apology	ru	7510d544bd35
+chg:tr:ru:32d:42f3aa85e8a2	fixed	tools/tr_replaced.tsv:apology	ru	42f3aa85e8a2
+chg:tr:ru:32e:7ca270f5b4e6	fixed	tools/tr_replaced.tsv:apology	ru	7ca270f5b4e6
+chg:tr:ru:33a:073884e54ba7	fixed	tools/tr_replaced.tsv:apology	ru	073884e54ba7
+chg:tr:ru:33b:ea92f9358feb	fixed	tools/tr_replaced.tsv:apology	ru	ea92f9358feb
+chg:tr:ru:33c:983d1ea39aed	fixed	tools/tr_replaced.tsv:apology	ru	983d1ea39aed
+chg:tr:ru:33d:5349f820fbf3	fixed	tools/tr_replaced.tsv:apology	ru	5349f820fbf3
+chg:tr:ru:33e:a32b84d27fd8	fixed	tools/tr_replaced.tsv:apology	ru	a32b84d27fd8
+chg:tr:ru:34a:8b85848e9909	fixed	tools/tr_replaced.tsv:apology	ru	8b85848e9909
+chg:tr:ru:34b:112002235fb2	fixed	tools/tr_replaced.tsv:apology	ru	112002235fb2
+chg:tr:ru:34c:f0af9c92f8f6	fixed	tools/tr_replaced.tsv:apology	ru	f0af9c92f8f6
+chg:tr:ru:34d:dfd16b17f4c3	fixed	tools/tr_replaced.tsv:apology	ru	dfd16b17f4c3
+chg:tr:ru:34e:bde90531ca8f	fixed	tools/tr_replaced.tsv:apology	ru	bde90531ca8f
+chg:tr:ru:35a:707ed449b2c5	fixed	tools/tr_replaced.tsv:apology	ru	707ed449b2c5
+chg:tr:ru:35b:4384df685355	fixed	tools/tr_replaced.tsv:apology	ru	4384df685355
+chg:tr:ru:35c:3b48a3c4504d	fixed	tools/tr_replaced.tsv:apology	ru	3b48a3c4504d
+chg:tr:ru:35d:e7efb6dcdf83	fixed	tools/tr_replaced.tsv:apology	ru	e7efb6dcdf83
+chg:tr:ru:35e:8c173f58e3a6	fixed	tools/tr_replaced.tsv:apology	ru	8c173f58e3a6
+chg:tr:ru:36a:ba20fd699ec8	fixed	tools/tr_replaced.tsv:apology	ru	ba20fd699ec8
+chg:tr:ru:36b:9a216eab7998	fixed	tools/tr_replaced.tsv:apology	ru	9a216eab7998
+chg:tr:ru:36c:b737428fb5d3	fixed	tools/tr_replaced.tsv:apology	ru	b737428fb5d3
+chg:tr:ru:36d:20edf6ff90c5	fixed	tools/tr_replaced.tsv:apology	ru	20edf6ff90c5
+chg:tr:ru:36e:9334ed85be65	fixed	tools/tr_replaced.tsv:apology	ru	9334ed85be65
+chg:tr:ru:37a:bf8fd126282b	fixed	tools/tr_replaced.tsv:apology	ru	bf8fd126282b
+chg:tr:ru:37b:bca5da08f50a	fixed	tools/tr_replaced.tsv:apology	ru	bca5da08f50a
+chg:tr:ru:37c:3b1c72481b23	fixed	tools/tr_replaced.tsv:apology	ru	3b1c72481b23
+chg:tr:ru:37d:1aecf2d4d306	fixed	tools/tr_replaced.tsv:apology	ru	1aecf2d4d306
+chg:tr:ru:37e:36d57b8edd42	fixed	tools/tr_replaced.tsv:apology	ru	36d57b8edd42
+chg:tr:ru:38a:d3248851a609	fixed	tools/tr_replaced.tsv:apology	ru	d3248851a609
+chg:tr:ru:38b:6afe620c3a85	fixed	tools/tr_replaced.tsv:apology	ru	6afe620c3a85
+chg:tr:ru:38c:32f88e751a79	fixed	tools/tr_replaced.tsv:apology	ru	32f88e751a79
+chg:tr:ru:38d:dad76c28949d	fixed	tools/tr_replaced.tsv:apology	ru	dad76c28949d
+chg:tr:ru:38e:71fb6bf9f249	fixed	tools/tr_replaced.tsv:apology	ru	71fb6bf9f249
+chg:tr:ru:39a:3e41a955a2ec	fixed	tools/tr_replaced.tsv:apology	ru	3e41a955a2ec
+chg:tr:ru:39b:5d37d7b3a98d	fixed	tools/tr_replaced.tsv:apology	ru	5d37d7b3a98d
+chg:tr:ru:39c:d04201d8a912	fixed	tools/tr_replaced.tsv:apology	ru	d04201d8a912
+chg:tr:ru:39d:d9e5ddf7ee42	fixed	tools/tr_replaced.tsv:apology	ru	d9e5ddf7ee42
+chg:tr:ru:39e:5330fd746286	fixed	tools/tr_replaced.tsv:apology	ru	5330fd746286
+chg:tr:ru:40a:dccfc6b77f6a	fixed	tools/tr_replaced.tsv:apology	ru	dccfc6b77f6a
+chg:tr:ru:40b:9618878a59b9	fixed	tools/tr_replaced.tsv:apology	ru	9618878a59b9
+chg:tr:ru:40c:7cfb508eb1f3	fixed	tools/tr_replaced.tsv:apology	ru	7cfb508eb1f3
+chg:tr:ru:40d:c667b7def701	fixed	tools/tr_replaced.tsv:apology	ru	c667b7def701
+chg:tr:ru:40e:bdc65831cb83	fixed	tools/tr_replaced.tsv:apology	ru	bdc65831cb83
+chg:tr:ru:41a:492148cce091	fixed	tools/tr_replaced.tsv:apology	ru	492148cce091
+chg:tr:ru:41b:44cca6d7c8e9	fixed	tools/tr_replaced.tsv:apology	ru	44cca6d7c8e9
+chg:tr:ru:41c:80406becd2dc	fixed	tools/tr_replaced.tsv:apology	ru	80406becd2dc
+chg:tr:ru:41d:759ab328b500	fixed	tools/tr_replaced.tsv:apology	ru	759ab328b500
+chg:tr:ru:41e:9d6e31b059a7	fixed	tools/tr_replaced.tsv:apology	ru	9d6e31b059a7
+chg:tr:ru:42a:a7033e94162f	fixed	tools/tr_replaced.tsv:apology	ru	a7033e94162f
