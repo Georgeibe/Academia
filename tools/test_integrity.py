@@ -104,10 +104,10 @@ def chk(body, *a):
 ok('check.sh: everything ran → 0', chk('exit 0')[0] == 0 and 'ALL CHECKS PASSED' in chk('exit 0')[1]); ok('check.sh: a failure → 1', chk('[[ "$1" == *test_corpus* ]] && exit 1; exit 0')[0] == 1)
 q = chk('[[ "$1" == *verbs_vs_lemming* ]] && echo "SKIPPED: no Lemming database"; exit 0'); ok('check.sh: one check could not run → 3, not a pass', q[0] == 3 and 'ALL CHECKS PASSED' not in q[1] and 'INCOMPLETE' in q[1], q)
 q = chk('if [[ "$1" == *test_ptc* ]]; then echo "SKIPPED: attestation"; seq 9; fi; exit 0'); ok('check.sh: a skipped part above the lines shown is not lost', q[0] == 3 and 'attestation' in q[1] and 'participles\tpartly run' in q[1], q)
-rep = os.path.join(T, 'rep.tsv'); os.environ['ANAGNOSIS_CHECK_REPORT'] = rep; chk('[[ "$1" == *verbs_vs* ]] && exit 2; [[ "$1" == *test_data* ]] && exit 1; exit 0'); del os.environ['ANAGNOSIS_CHECK_REPORT']; r = {l.split('\t')[0]: l.split('\t')[1] for l in open(rep)}
+rep = os.path.join(T, 'rep.tsv'); os.environ['ANAGNOSIS_CHECK_REPORT'] = rep; chk('[[ "$1" == *verbs_vs* ]] && { echo "SKIP: no database"; exit 2; }; [[ "$1" == *test_data* ]] && exit 1; exit 0'); del os.environ['ANAGNOSIS_CHECK_REPORT']; r = {l.split('\t')[0]: l.split('\t')[1] for l in open(rep)}
 q = subprocess.run([sys.executable, os.path.join(H, "check_summary.py"), rep, "1"], capture_output=True, text=True); ok("summary for GitHub: failure on top, a check that did not run is named with a warning", q.stdout.startswith("## FAILED") and "| verb tables against Lemming | **not run** |" in q.stdout and "::warning title=Check not run: verb tables against Lemming" in q.stderr, q.stdout[:300])
 ok('check.sh: the report names every check with its state', r['verb tables against Lemming'] == 'not run' and r['data structure'] == 'FAILED' and r['decisions'] == 'passed' and len(r) > 20, r)
-q = chk('[[ "$1" == *test_browser* ]] && exit 2; exit 0'); ok('check.sh: no browser → 3', q[0] == 3, q); ok('check.sh --no-browser → 3', chk('exit 0', '--no-browser')[0] == 3)
+q = chk('[[ "$1" == *test_browser* ]] && { echo "SKIP: no browser"; exit 2; }; exit 0'); ok('check.sh: no browser → 3', q[0] == 3, q); ok('check.sh --no-browser → 3', chk('exit 0', '--no-browser')[0] == 3)
 # what the gate demands: a producer, a built-in check or a tool taken out of the registry must be taken out here too, on purpose
 import stages as ST
 ST.ROOT = os.path.dirname(H); ST.SD = os.path.join(ST.ROOT, 'tools', 'stages'); os.environ.pop('ANAGNOSIS_ROOT', None)       # the real site, not the demo above
