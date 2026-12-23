@@ -1,8 +1,11 @@
 # PUBLISH
-Only when the owner says so in the conversation. `tools/publish.sh [--with NEW_FILE]… "message"` (a new file git does not know stops it, unless named):
+Only when the owner says so in the conversation. The normal call: `git status`, see that every changed file belongs to this publication, then `tools/publish.sh --all "message"`.
+`--all` takes every changed file git knows and prints the list. Without it the script prints the list, changes nothing and stops, unless each file is named:
+`tools/publish.sh --with FILE [--with FILE]… "message"` (use this when somebody else's edits are in the folder: put those aside first, they stop it). A new file git does not
+know always needs `--with NEW_FILE`, also beside `--all`. Then:
 1. version bump, commit, fetch, rebase — everything that changes the published files comes first; the SHA to be published is fixed;
 2. `tools/check.sh` — all regression tests (list: DEVELOPMENT.md → "Tests"). It writes a report; the gate takes only that as proof that every required test
-   ran and passed on this very state. Required: `required_checks` of `registry.json` and every file `tools/**/test_*.py` that exists;
+   ran and passed on this very state ("not run" only if the test says so in a line SKIP…; a script that is missing is a failure). Required: `required_checks` of `registry.json` and every file `tools/**/test_*.py` that exists;
    then `stages.py rehash`: the large sources are read again whole (Lemming, 7.9 GB: about a minute);
 3. `python3 tools/stages.py gate --checks REPORT --commit SHA` — managed texts: every required stage PASS and current; legacy texts: every change since the baseline reviewed; every text on the site registered;
 4. HEAD, index and files must be unchanged; the remote is asked again (no answer = stop); if it moved, steps 1–3 run again; then exactly the checked SHA is pushed.

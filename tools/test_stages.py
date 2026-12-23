@@ -2,7 +2,8 @@
 temporary git repository. The site data are not touched. usage: python3 tools/test_stages.py [-v] [--new: only group H and publish.sh]
 Groups: B basic scenarios of the first specification · R1–R8 the defects of the code review of Dec 21, 2026
 (each reproduced on the first version by tools/stages/repro_fbbd1b6.py) · H the audit of Dec 23, 2026: whole content of large
-sources, what a decision was made about, imported modules, two writers, proof that the tests ran; R12 publish.sh."""
+sources, what a decision was made about, imported modules, two writers, proof that the tests ran; R12 publish.sh; I5, I7, M3 the independent
+review of the same day: who checked, what "fixed" proves, which changed files are committed."""
 import datetime, json, os, shutil, subprocess, sys, tempfile
 here = os.path.dirname(os.path.abspath(__file__)); fails = []; N = [0]; T = tempfile.mkdtemp(prefix='stages_'); V = '-v' in sys.argv
 ENV = dict(os.environ, ANAGNOSIS_ROOT=T, ANAGNOSIS_OUT=os.path.join(T, '_out'), GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t')
@@ -60,9 +61,9 @@ def setup(state='managed'):
     w('tools/stages/sources.json', json.dumps({'print': {'path': os.path.join(T, 'src/print.txt')}})); w('tools/stages/works.tsv', f'demo|plato|{state}|\n'); w('tools/stages/human_signoff.tsv', '')
     data(); source(); REG(git('rev-parse', 'HEAD') if state == 'legacy' else None)
 FIX = ['--verdict', 'fixed', '--ref', 'tools/text_corrections.tsv:demo|17.1|ἐστιν']; ACC = ['--verdict', 'accepted', '--note', 'the print has the neuter here; our reading is the manuscript reading (p. 18)']
-def a02(): return [run('exec', 'demo', 'A02'), run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *FIX), run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC), run('record', 'demo', 'A02')]
-def all_pass(state='managed'):
-    setup(state); r = a02(); r += [run('run', 'demo', 'A04'), run('exec', 'demo', 'A05'), run('record', 'demo', 'A05'), run('run', 'demo', 'A07'), run('exec', 'demo', 'A08'),
+def a02(one=FIX): return [run('exec', 'demo', 'A02'), run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *one), run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC), run('record', 'demo', 'A02')]
+def all_pass(state='managed', one=FIX):          # one=ACC where the programs run again: a difference that is still reported was not fixed
+    setup(state); r = a02(one); r += [run('run', 'demo', 'A04'), run('exec', 'demo', 'A05'), run('record', 'demo', 'A05'), run('run', 'demo', 'A07'), run('exec', 'demo', 'A08'),
         run('decide', 'demo', 'A08', '--match', 'lemma:*', '--verdict', 'accepted', '--note', 'headword and meanings read against LSJ'), run('record', 'demo', 'A08'), run('run', 'demo', 'A09'), run('run', 'demo', 'A10'), run('run', 'demo', 'A11')]; return r
 def J(): return json.load(open(os.path.join(T, 'tools/stages/journal/demo.json')))
 def edit_journal(f): j = J(); f(j); json.dump(j, open(os.path.join(T, 'tools/stages/journal/demo.json'), 'w'))
@@ -84,7 +85,7 @@ try:
     w('src/prog/bin/x', 'x'); w('src/prog/lib/words', 'one'); with_source(os.path.join(T, 'src/prog'), probe='bin/x', content=['bin/x', 'lib']); r1 = ex(); w('src/prog/lib/words', 'two'); r2 = ex('--fresh'); ok('H3 a program: its dictionaries count, not only the binary', r1[0] == 0 and r2[0] == 1 and 'not the pinned version' in r2[1], r2[1])
     setup(); w('tools/cmp.py', CMP + "open(sys.argv[1], 'a').write('19.1\\tx\\n')\n"); r1 = ex(); ok('H4 a source changed while the program ran → no evidence', r1[0] == 1 and 'changed while the program ran' in r1[1], r1[1])
     # what a decision was made about
-    a02_ = lambda: (setup(), a02()); a02_(); source(s2='κακόν.'); run('pin', 'print'); r1 = ex(); r2 = run('record', 'demo', 'A02'); ok('H5 the same item, the program now reports something else → the old decision does not count', 'IN_PROGRESS' in r2[1] and '1 of 2 items not decided' in r2[1] and 'diff:demo:18.1' in r2[1], r1[1] + r2[1])
+    a02_ = lambda: (setup(), a02(ACC)); a02_(); source(s2='κακόν.'); run('pin', 'print'); r1 = ex(); r2 = run('record', 'demo', 'A02'); ok('H5 the same item, the program now reports something else → the old decision does not count', 'IN_PROGRESS' in r2[1] and '1 of 2 items not decided' in r2[1] and 'diff:demo:18.1' in r2[1], r1[1] + r2[1])
     dp = os.path.join(T, 'tools/stages/evidence/demo/A02.decisions.tsv'); five = lambda: open(dp, 'r+', encoding='utf8') and w('tools/stages/evidence/demo/A02.decisions.tsv', ''.join('\t'.join(l.rstrip('\n').split('\t')[:5]) + '\n' for l in open(dp, encoding='utf8').read().splitlines()))
     a02_(); five(); r1 = ex('--fresh'); r2 = run('record', 'demo', 'A02'); ok('H5 decisions of the old form stand while the report is the same', r2[0] == 0, r1[1] + r2[1])
     a02_(); five(); source(s2='κακόν.'); run('pin', 'print'); ex(); r2 = run('record', 'demo', 'A02'); ok('H5 … and are bound to what was reported before the list is replaced', '1 of 2 items not decided' in r2[1], r2[1])
@@ -97,10 +98,28 @@ try:
     setup('legacy'); w('tools/cmp.py', CMP.replace('site «{t}» / ', '')); data(g2='καλή.'); ex(); run('decide', 'demo', 'A02', '--match', '*', *ACC); r1 = run('record', 'demo', 'A02'); data(g2='καλαί.'); ex(); n_ = [i for i in items() if i[0] == 'diff:demo:18.1']; r2 = run('record', 'demo', 'A02')
     ok('H8 only changes reviewed, the passage changed again, the program reports the same: the difference is open again', r1[0] == 0 and len(n_) == 1 and '2 of 3 items not decided' in r2[1], r1[1] + str(items()) + r2[1])
     # modules a program imports
-    imp_ = lambda v: w('tools/helper_of_cmp.py', f'V = {v}\n'); setup(); imp_(1); w('tools/cmp.py', 'import helper_of_cmp\n' + CMP); r = REG(); r['reuse'] = {'tools/cmp.py': {}}; w('tools/stages/registry.json', json.dumps(r)); a02(); t1 = ex()[1]; run('record', 'demo', 'A02'); imp_(2); g1 = run('status', 'demo')[1]; t2 = ex()[1]
+    imp_ = lambda v: w('tools/helper_of_cmp.py', f'V = {v}\n'); setup(); imp_(1); w('tools/cmp.py', 'import helper_of_cmp\n' + CMP); r = REG(); r['reuse'] = {'tools/cmp.py': {}}; w('tools/stages/registry.json', json.dumps(r)); a02(ACC); t1 = ex()[1]; run('record', 'demo', 'A02'); imp_(2); g1 = run('status', 'demo')[1]; t2 = ex()[1]
     ok('H9 a module the program imports changed → stale, and the run is not taken over', 'taken over' in t1 and 'A02 STALE' in g1 and 'helper_of_cmp.py' in g1 and 'taken over' not in t2, t1 + g1 + t2)
     git('add', '-A'); git('commit', '-qm', 'with a helper'); ex(); run('record', 'demo', 'A02'); edit_journal(lambda j: j['stages']['A02'].pop('imports', 0)); g1 = run('status', 'demo')[1]; imp_(3); g2 = run('status', 'demo')[1]
     ok('H9 a record without them: the history of its commit tells', 'A02 PASS' in g1 and 'A02 STALE' in g2, g1 + g2); git('rm', '-qf', 'tools/helper_of_cmp.py'); setup(); git('add', '-A'); git('commit', '-qm', 'without')
+    # the independent review of Dec 23, 2026: who checked, and what a reference proves
+    all_pass(); was_ = json.dumps(J()); tp_ = {}
+    for sid_, t_ in (('A02', 'Human'), ('A02', 'person: N. N.'), ('A02', 'auto'), ('A02', None), ('A04', 'human'), ('A04', 'George')): edit_journal(lambda j: j['stages'][sid_].update(type=t_)); tp_[sid_, t_] = run('gate'); w('tools/stages/journal/demo.json', was_)
+    ok('I5 a stage checked by "Human", "person: N. N.", nobody, or an automatic one by a person → unknown, blocked', all(x[0] == 1 and f'demo {k_[0]}' in x[1] and 'unknown' in x[1] for k_, x in tp_.items()) and run('gate')[0] == 0, tp_)
+    def refd(stage_, id_, ref_): rc, out = run('decide', 'demo', stage_, '--id', id_, '--verdict', 'fixed', '--ref', ref_, '--note', 'n', '--replace'); return rc == 0 or 'refused' not in out and out
+    setup(); ex(); run('exec', 'demo', 'A08'); w('data/other-1.json', '{}'); TC_ = 'tools/text_corrections.tsv:'
+    w('tools/text_corrections.tsv', 'demo|17.1|ἐστιν|ἐστι|letters|print|ν movable\ndemo|17.10|α|β\nother|18.1|καλός|κακός\nohne|1.1|α\n# words restored in 18\ndemo|18.1|α|β\n# words restored in 17\ndemo|17.1|α|β\n# twice\ndemo|18.1|α|β\n# twice\n'); w('tools/stages/works.tsv', 'demo|plato|managed|\nother|plato|managed|\n')
+    w('tools/lemma_merge.json', '{\n"καλός": "κᾱλός",\n"λύω": "λύω"\n}\n'); w('tools/word_class.tsv', '# word|class\nτίς τί|pronoun|x|why καλός\nλύω|verb||why\n'); w('tools/verbs/hand.py', "RULE = {\n    'νόμος': two('νόμος'),\n}\n")
+    r_ = {x: refd('A02', 'diff:demo:18.1', x) for x in (TC_ + 'demo|18.1|', TC_ + 'demo', TC_ + '# words restored in 18', 'tools/lemma_merge.json:"καλός"')}; ok('I7 "fixed": the line names the text and section, stands under the heading named, or is of the class of a word there → taken', all(x is True for x in r_.values()), r_)
+    r_ = {x: refd('A02', 'diff:demo:18.1', x) for x in (TC_ + 'o', TC_ + 'd', TC_ + '#', TC_ + '|', TC_ + 'demo|17.1|ἐστιν', TC_ + 'demo|17.10', TC_ + 'other|18.1|', TC_ + '# words restored in 17', TC_ + '# twice', 'data/demo.json:{', 'data/demo.json:{"id"', 'tools/lemma_merge.json:{', 'tools/lemma_merge.json:"λύω"', 'tools/word_class.tsv:λύω', 'tools/word_class.tsv:τίς')}
+    ok('I7 … a letter, a bracket, another section, another text, a word that is not there → refused', all(x is False for x in r_.values()), r_)
+    r_ = [refd('A08', 'lemma:' + a_, b_) for a_, b_ in (('καλός', 'tools/lemma_merge.json:"καλός"'), ('τίς', 'tools/word_class.tsv:τίς'), ('νόμος', "tools/verbs/hand.py:'νόμος'"), ('καλός', 'tools/lemma_merge.json:"λύω"'), ('καλός', 'tools/word_class.tsv:τίς'), ('καλός', TC_ + 'other|18.1|καλός'), ('καλός', TC_ + 'demo|18.1|'))]; ok('I7 a lemma: its line in the table of its class; no line of another lemma or text', r_ == [True] * 3 + [False] * 4, r_)
+    w('list.tsv', f'diff:demo:18.1\tfixed\t{TC_}demo|17.1|\tn\n'); r1 = run('decide', 'demo', 'A02', '--file', os.path.join(T, 'list.tsv'), '--replace'); ok('I7 … the same rule for a list', r1[0] != 0 and 'refused' in r1[1], r1[1]); [rm(x) for x in ('list.tsv', 'data/other-1.json', 'tools/lemma_merge.json', 'tools/word_class.tsv', 'tools/verbs/hand.py')]
+    setup(); a02(); edit_ = open(dp, encoding='utf8').read(); w('tools/stages/evidence/demo/A02.decisions.tsv', edit_.replace('demo|17.1|ἐστιν', 'other')); r1 = run('record', 'demo', 'A02'); ok('I7 … and a decision that stands there already is judged by it', r1[0] == 1 and 'FAIL' in r1[1] and 'names neither' in r1[1], r1[1])
+    setup(); ex(); run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *FIX, '--note', 'x'); run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC); r1 = ex(); r2 = run('record', 'demo', 'A02'); ok('I7 decided "fixed", the next run reports it still, the passage is unchanged → FAIL', r1[0] == r2[0] == 1 and all('diff:demo:17.1' in x[1] and 'still reports' in x[1] for x in (r1, r2)), r1[1] + r2[1])
+    five(); r1 = ex(); r2 = run('record', 'demo', 'A02'); ok('I7 … a decision made before this rule: said, not refused', r2[0] == 0 and all('still reported' in x and 'diff:demo:17.1' in x for x in (r1[1], run('status', 'demo')[1])), r1[1] + r2[1])
+    setup(); ex(); run('decide', 'demo', 'A02', '--id', 'diff:demo:17.1', *FIX); run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC); data(g1='τί ἐστιν νόμος;'); r1 = ex(); r2 = run('record', 'demo', 'A02'); ok('I7 … corrected indeed: it stays on record as fixed', r2[0] == 0 and '"fixed": 1' in r2[1] and 'fixed earlier' in str(items()), r1[1] + r2[1])
+    data(); r1 = ex(); r2 = run('record', 'demo', 'A02'); ok('I7 … and the error come back is reported again', r2[0] == 1 and 'diff:demo:17.1' in r2[1] and 'still reports' in r2[1], r1[1] + r2[1])
     # two writers
     par = lambda L: [p.wait() for p in [subprocess.Popen([sys.executable, os.path.join(here, 'stages.py'), *a], env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for a in L]]
     setup(); run('exec', 'demo', 'A08'); LM = ['τίς', 'εἰμί', 'νόμος', 'καλός']; lost = 0
@@ -190,7 +209,7 @@ try:
         data(g2='καλὸς.'); run('exec', 'demo', 'A02'); w('tools/stages/evidence/demo/A02.receipt.json', keep[0]); w('tools/stages/evidence/demo/A02.items.tsv', keep[1]); data(); rc, out = run('record', 'demo', 'A02')
         ok('R1b receipt of an earlier run put back over a newer run → refused', rc == 1 and 'another run' in out, out)
         # ---------- R2: old decisions do not cover new data ----------
-        all_pass(); data(g2='καλὸς.'); rc, out = run('record', 'demo', 'A02'); ok('R2 data changed, record again with the old evidence → refused (STALE)', rc == 1 and 'STALE' in out, out)
+        all_pass(one=ACC); data(g2='καλὸς.'); rc, out = run('record', 'demo', 'A02'); ok('R2 data changed, record again with the old evidence → refused (STALE)', rc == 1 and 'STALE' in out, out)
         rc, out = run('exec', 'demo', 'A02'); rc2, out2 = run('record', 'demo', 'A02')
         ok('R2 after a new run: the decision for the unchanged section stands, the changed one is open', 'IN_PROGRESS' in out2 and '1 of 2' in out2 and 'diff:demo:18.1' in out2 and 'no longer apply' in out2, out + out2)
         run('decide', 'demo', 'A02', '--id', 'diff:demo:18.1', *ACC); rc, out = run('record', 'demo', 'A02'); ok('R2 … and one new decision completes it (incremental)', rc == 0, out)
@@ -391,7 +410,7 @@ try:
         w('data/t.json', PT('λόγος'), A); w('.gitignore', '__pycache__/\n', A); [shutil.copy(os.path.join(here, x), os.path.join(A, 'tools', x)) for x in ('publish.sh', 'semdiff.py', 'key_check.py', 'insert_tokens.py', 'token_select.py', 'tr_moves.py', 'tr_check.py')]; [os.chmod(os.path.join(A, 'tools', f), 0o755) for f in ('check.sh', 'publish.sh')]
         git('checkout', '-q', '-B', 'main', d=A); git('add', '-A', d=A); git('commit', '-qm', 'init', d=A); git('push', '-q', '-u', 'origin', 'main', d=A); subprocess.run(['git', 'clone', '-q', rem, B], env=ENV, capture_output=True); return rem, A, B
     def pub(A, name=True):
-        w('note.txt', 'x', A); new = [x for f in git('ls-files', '-o', '--exclude-standard', d=A).split('\n') for x in ('--with', f)] if name else []
+        w('note.txt', 'x', A); new = ['--all', *(x for f in git('ls-files', '-o', '--exclude-standard', d=A).split('\n') for x in ('--with', f))] if name is True else name or []
         p = subprocess.run(['bash', 'tools/publish.sh', *new, 'my change'], cwd=A, env=dict(ENV, ANAGNOSIS_ROOT=A), capture_output=True, text=True); return p.returncode, p.stdout + p.stderr
     hook = lambda A, x: (w('tools/hook.sh', '#!/bin/bash\n' + x + '\n', A), os.chmod(os.path.join(A, 'tools/hook.sh'), 0o755))
     tip = lambda rem: git('log', '-1', '--format=%s', 'main', d=rem)
@@ -404,6 +423,10 @@ try:
     rc, out = pub(A); ok('R8 the remote moved while the checks ran → synchronised, checked again, then pushed', rc == 0 and 'checking again' in out and tip(rem) == 'my change' and 'pushed meanwhile' in git('log', '--format=%s', 'main', d=rem), out)
     # ---------- R12: the audit of Dec 23, 2026 ----------
     rem, A, B = repo(); w('someone_elses.txt', 'x', A); i0 = open(os.path.join(A, 'index.html')).read(); rc, out = pub(A, False); ok('R12 a new file nobody named → nothing committed, nothing changed, nothing pushed', rc == 1 and tip(rem) == 'init' == git('log', '-1', '--format=%s', d=A) and 'someone_elses.txt' in out and open(os.path.join(A, 'index.html')).read() == i0, out)
+    N_ = ['--with', 'note.txt']; rem, A, B = repo(); w('old.txt', 'x', A); git('add', 'old.txt', d=A); git('commit', '-qm', 'init', d=A); git('push', '-q', d=A); w('js/app.js', 'mine', A); w('data/ὅρος.txt', 'x', A); git('add', 'data', d=A); os.remove(os.path.join(A, 'old.txt')); i0 = open(os.path.join(A, 'index.html')).read(); rc, out = pub(A, N_)
+    ok('M3 tracked files changed, one deleted, one added with git add, not named → each is named, nothing committed, nothing changed', rc == 1 and tip(rem) == 'init' == git('log', '-1', '--format=%s', d=A) and all(x in out for x in ('js/app.js', 'data/ὅρος.txt', 'old.txt')) and 'note.txt' not in out and open(os.path.join(A, 'index.html')).read() == i0, out)
+    rc, out = pub(A, [*N_, '--with', 'js/app.js', '--with', 'old.txt']); ok('M3 … one of them left unnamed → still stops', rc == 1 and tip(rem) == 'init' and 'data/ὅρος.txt' in out and 'js/app.js' not in out, out); rc, out = pub(A, [*N_, '--with', 'js/app.js', '--with', 'old.txt', '--with', 'data/ὅρος.txt']); ok('M3 … all named → pushed', rc == 0 and tip(rem) == 'my change' and git('show', 'main:js/app.js', d=rem) == 'mine', out)
+    rem, A, B = repo(); w('js/app.js', 'mine', A); w('other.txt', 'x', A); rc, out = pub(A, ['--all', *N_]); ok('M3 --all does not cover a file git does not know', rc == 1 and tip(rem) == 'init' and 'other.txt' in out, out); os.remove(os.path.join(A, 'other.txt')); rc, out = pub(A, [*N_, '--all']); ok('M3 --all: published, and the list is printed', rc == 0 and tip(rem) == 'my change' and 'js/app.js' in out, out)
     rem, A, B = repo(); hook(A, 'echo z > slipped.txt; git add slipped.txt; git commit -qm "slipped in"'); rc, out = pub(A); ok('R12 a commit made while the checks ran → not pushed', rc == 1 and tip(rem) == 'init' and 'HEAD moved' in out, out)
     rem, A, B = repo(); hook(A, 'echo z >> js/app.js; git add js/app.js'); rc, out = pub(A); ok('R12 the index changed while the checks ran → not pushed', rc == 1 and tip(rem) == 'init' and 'files changed' in out, out)
     rem, A, B = repo(); git('config', 'remote.origin.pushurl', rem, d=A); hook(A, 'git config remote.origin.url /nowhere/at/all'); rc, out = pub(A); ok('R12 the remote cannot be asked before the push → stop, although pushing would work', rc == 1 and tip(rem) == 'init' and 'could not be fetched' in out, out)

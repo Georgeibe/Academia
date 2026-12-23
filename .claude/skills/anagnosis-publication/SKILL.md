@@ -106,7 +106,10 @@ older run, or edited ones, are refused (BLOCKED if missing, FAIL if changed) —
 Before opening a scan: `python3 tools/print_register.py WORK SECTION` (it may have been seen).
 A reading confirmed on the image of a printed page gets a line in `tools/stages/print_checks.tsv` (edition, scan,
 leaf, who looked); cite it with `--ref`. OCR text is not the page: it loses brackets (Crito 53c).
-`fixed` needs `FILE:KEY` naming an existing line of a file in the repository (KEY = the start of the line);
+`fixed` needs `FILE:KEY` (KEY = the start of the line, at least its first word) naming the line that made the correction: it names this text and section, or,
+in a table of a class (`lemma_merge.json`, `word_class.tsv`, `heading_fixes.tsv`, glosses, `verbs/`), the lemma or word of the item; a heading `# …` that stands
+once in the file stands for the lines below it. If the next run still reports the item in the unchanged passage, it was not fixed: FAIL. A difference that is to
+remain (GLAUx lacks a restored word) is `accepted`;
 `accepted` needs the reason; one decision per item (`--replace` to change it). An unreadable scan or an open question
 is `unresolved`: it blocks, and that is correct. Never mark it accepted to get past the gate. Read the items in
 slices (`cut -f1,5 … | head`), never the whole list into the conversation. Program reports stay outside the repository

@@ -3,18 +3,24 @@
 # FIRST; then the commit to be published is fixed by its SHA, the comparison with the published state, the regression tests and the
 # stage gate run on it, and exactly this SHA is pushed. If the remote moved while the checks ran, all is done again. If HEAD, the index
 # or a file changed meanwhile, or the remote cannot be asked, it stops. Nothing unchecked is ever pushed.
-# usage: tools/publish.sh [--with FILE]… "commit message"      only files git knows are committed; a new file must be named with --with (or
-#                                                             added with git add), any other new file stops the publication
+# usage: tools/publish.sh [--all] [--with FILE]… "commit message"      every file that differs from HEAD is listed and must be named with --with;
+#                     --all names all the changed files git knows. A new file must be named with --with (or added with git add). Any other stops it
 cd "$(dirname "$0")/.." || exit 1
-new_files=(); others=()
-while [ "$1" = --with ]; do new_files+=("$2"); others+=(":(exclude,literal)$2"); shift 2 || exit 1; done
-[ -n "$1" ] && [ $# = 1 ] || { echo 'usage: tools/publish.sh [--with FILE]… "message"'; exit 1; }
+new_files=(); others=(); all=
+while [ "$1" = --with ] || [ "$1" = --all ]; do
+  if [ "$1" = --all ]; then all=1; shift; else new_files+=("$2"); others+=(":(exclude,literal)$2"); shift 2 || exit 1; fi
+done
+[ -n "$1" ] && [ $# = 1 ] || { echo 'usage: tools/publish.sh [--all] [--with FILE]… "message"'; exit 1; }
 stop() { echo "Not published: $1"; exit 1; }
 branch=$(git symbolic-ref -q --short HEAD) || stop "no branch is checked out."
 remote=$(git config "branch.$branch.remote" || echo origin); published=refs/anagnosis/published
 foreign=$(git ls-files --others --exclude-standard -- . "${others[@]}") || stop "git ls-files failed."
 [ -z "$foreign" ] || stop "new files nobody named (--with FILE, or remove them):
 $(echo "$foreign" | head -20)"
+changed=$(git -c core.quotepath=off diff --name-only --no-renames HEAD -- . "${others[@]}") || stop "git diff failed."
+[ -z "$changed" ] || echo "changed files not named with --with:
+$changed"
+[ -z "$changed" ] || [ -n "$all" ] || stop "name each of them (--with FILE), or give --all if all of them belong to this publication."
 for f in "${new_files[@]}"; do git add -- ":(literal)$f" || stop "$f cannot be added."; done
 old=$(grep -o 'app.js?v=[^"]*' index.html | head -1 | cut -d= -f2)
 new="c$(date +%s)"
