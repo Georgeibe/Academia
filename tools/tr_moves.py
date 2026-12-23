@@ -40,6 +40,7 @@ def compare(t, lang, old, new):
         if len(r) < 5 or r[0] != t or r[1] != lang or r[2] not in b: continue
         o, n = norm(r[3]), norm(r[4]); at = [k for k in ka if o and o in norm(a[k])]        # the section may have been cut elsewhere before: there must be one such place in the whole text
         if len(at) != 1 or norm(a[at[0]]).count(o) != 1 or norm(b[r[2]]).count(o) > (norm(b[r[2]]).count(n) * n.count(o) if n else 0) or not (at[0] == r[2] or n and n in norm(b[r[2]])): continue
+        if o in n and norm(a[at[0]]).count(n) >= norm(b[r[2]]).count(n): continue        # words were only added and the published text has them already: an old line, not to be applied twice
         a[at[0]] = norm(norm(a[at[0]]).replace(o, n)); fixes += 1
     ta, tb = text(ka, a), text(kb, b); h = lambda s: hashlib.sha256(s.encode('utf8')).hexdigest()
     if ta != tb:
