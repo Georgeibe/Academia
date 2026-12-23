@@ -3,12 +3,13 @@
 usage: tr_review.py found OUT.tsv ANSWER.tsv …        the errors of the first readers as a list: text|lang|section, old words, new words, reason. What cannot be read as old → new is printed: by hand
        tr_review.py pairs LIST.tsv PREFIX             PREFIX.txt for the second reader: each place in two versions [1] [2] in random order; PREFIX.key says which is new. The reader never gets the key or the reason
        tr_review.py result PREFIX FIX.tsv             PREFIX.out.tsv (number, 1|2|=|0, why, own text) against the key: what he chose goes to FIX.tsv (for tr_fix.py), the rest is printed: the main AI decides beside the Greek
-       tr_review.py settle FIX.tsv NOTE --by READER   after tr_fix.py: the corrected sections, and the neighbours whose proof they touched, are recorded as read
+       tr_review.py settle FIX.tsv NOTE --by READER   after tr_fix.py: the corrected sections, and the neighbours whose proof they touched, are recorded as read.
+                                                      Only where nothing else changed: with the corrections taken back, the text must be the one that was read; the rest is printed, to be read again
        tr_review.py sample DIR KEY WORK … [--share 5] [--planted 27] [--seed N]   sheets of about 90: a random share of the sections read as ok among sections with planted errors (KEY). Look at the planted ones: some change nothing the Greek says
        tr_review.py score KEY ANSWER.tsv …            planted errors found and missed; new findings in the sample
        tr_review.py cuts WORK OUT.txt                 cuts whose proof is out of date, words before ‖ after, Greek and translation (then tr_read.py record … --scope cut)
 Tried on December 22, 2026: tools/stages/translation_review_2026-12-22.md."""
-import collections, os, random, re, sys, tempfile
+import collections, itertools, os, random, re, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tr_read as R
 read = lambda f: [l.rstrip('\n').split('\t') for l in open(f, encoding='utf8') if l.strip() and l[0] != '#']
 CACHE = {}
@@ -42,17 +43,30 @@ def result(pre, fix):
             else: print(f'NOT CONFIRMED {k[1]} [{ {"=": "equal", "0": "neither", "no answer": "no answer"}.get(a[1], "the old text") }] {k[3]} → {k[4]} | {" | ".join(a[2:])}')
     print(f'{n} of {len(K)} confirmed'); return 0 if len(A) >= len(K) else 1
 def settle(fix, note, by):
-    M = collections.defaultdict(list)
+    M = collections.defaultdict(list); left = []
     for r in read(fix): t, g, k = r[0].split('|'); M[t, g].append((k, r[1], r[2]))
     for (t, g), v in M.items():
-        st = next(x[2] for x in R.survey(R.family(t)) if x[:2] == (t, g)); prev = R.lines(R.family(t)); L = {}
-        for k, s in st.items():
-            p = prev.get((t, g, k)); fixed = {x[0] for x in v}
-            if s != 'read' and p and (k in fixed or touches(t, g, k, fixed)): L[k] = (p[4], p[7] if p[4] != 'ok' or p[7] else 'neighbour of a corrected section, its own words unchanged')
-        done = collections.defaultdict(list); [done[k].append(f'{a} → {b}') for k, a, b in v]
-        for k, c in done.items(): L[k] = ('ok', f'corrected ({note}): ' + '; '.join(c))
-        with tempfile.NamedTemporaryFile('w', suffix='.tsv', encoding='utf8') as f: f.write(''.join(f'{k}\t{a}\t{b}\n' for k, (a, b) in L.items())); f.flush(); R.record(t, g, f.name, by)
-def touches(t, g, k, fixed): return bool(set(R.state(R.data(t), g)[k][1]) & fixed)
+        st = next(x[2] for x in R.survey(R.family(t)) if x[:2] == (t, g)); prev = R.lines(R.family(t)); L = {}; F = collections.defaultdict(list); [F[k].append((a, b)) for k, a, b in v]
+        dep = R.state(R.data(t), g, R.beside(t, g)); then = undone(t, g, F)
+        for k in st:
+            p = prev.get((t, g, k)); hit = k in F or bool(set(dep[k][1]) & set(F))
+            if not hit or st[k] == 'read': continue
+            if not p or p[8] not in then(k): left.append(f'{t}|{g}|{k}: ' + ('never read as a whole' if not p else 'changed by more than these corrections since it was read')); continue
+            L[k] = ('ok', f'corrected ({note}): ' + '; '.join(f'{a} → {b}' for a, b in F[k])) if k in F else (p[4], p[7] if p[4] != 'ok' or p[7] else 'neighbour of a corrected section, its own words unchanged')
+        if L:
+            with tempfile.NamedTemporaryFile('w', suffix='.tsv', encoding='utf8') as f: f.write(''.join(f'{k}\t{a}\t{b}\n' for k, (a, b) in L.items())); f.flush(); R.record(t, g, f.name, by)
+    if left: print(f'{len(left)} NOT recorded, to be read again (tr_read.py pack):'); print('\n'.join('  ' + x for x in left)); return 1
+def undone(t, g, F, most=4000):
+    """for a section: the hashes its proof can have had before the corrections F {section: [(old, new)]}. Where the new words stand more than once every place is tried"""
+    S = R.table(R.data(t), g); near = R.beside(t, g); ix = {r[0]: i for i, r in enumerate(S)}; V = {}
+    for k, c in F.items():
+        X = {S[ix[k]][2]}
+        for a, b in reversed(c): X = set(list(dict.fromkeys(x[:i] + a + x[i + len(b):] for x in X for i in range(len(x) - len(b) + 1) if x.startswith(b, i)))[:most])
+        V[k] = {x.strip() for x in X}
+    def then(k):
+        i = ix[k]; at = lambda j: S[j] if 0 <= j < len(S) else near(-1 if j < 0 else 1); D = R.covered(at(i - 1), S[i], at(i + 1))
+        return {R.sig([(n, gr, y) for (n, gr, _), y in zip(D, c)]) for c in itertools.islice(itertools.product(*[sorted(V[n]) if n in V else [x] for n, _, x in D]), most * 10)}
+    return then
 PLANT = {'ru': [(r' не (?=\w)', ' '), (r'\bнекоторые\b', 'многие'), (r'\bвсе\b', 'многие'), (r'\bпочти ', ''), (r'\bуже ', ''), (r'\bдва\b', 'три'), (r'\bещё ', ''), (r'\bсразу ', '')],
          'ka': [(r' არ (?=\w)', ' '), (r'\bყველა\b', 'ბევრი'), (r'\bთითქმის ', ''), (r'\bუკვე ', ''), (r'\bორი\b', 'სამი'), (r'\bზოგი\b', 'ყველა'), (r'\bმაშინვე ', '')],
          'en': [(r' not (?=\w)', ' '), (r'\balmost ', ''), (r'\ball the\b', 'some of the'), (r'\btwo\b', 'three'), (r'\bsome\b', 'many'), (r'\bat once ', '')]}
@@ -86,7 +100,7 @@ if __name__ == '__main__':
     if c == 'found' and len(a) > 2: found(a[1], a[2:])
     elif c == 'pairs' and len(a) == 3: sys.exit(pairs(a[1], a[2]))
     elif c == 'result' and len(a) == 3: sys.exit(result(a[1], a[2]))
-    elif c == 'settle' and len(a) == 3 and set(opt) == {'by'}: settle(a[1], a[2], opt['by'])
+    elif c == 'settle' and len(a) == 3 and set(opt) == {'by'}: sys.exit(settle(a[1], a[2], opt['by']))
     elif c == 'sample' and len(a) > 3: sample(a[1], a[2], a[3:], float(opt.get('share', 5)), int(opt.get('planted', 27)), opt.get('seed', '1'))
     elif c == 'score' and len(a) > 2: score(a[1], a[2:])
     elif c == 'cuts' and len(a) == 3: cuts(a[1], a[2])

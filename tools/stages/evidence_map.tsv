@@ -1,0 +1,17 @@
+# What an evidence file says was READ, where it does not list text, language, section and scope line by line itself (tools/tr_read.py, import and coverage).
+# A line counts only while the quoted words stand in the evidence file, exactly. Quote what the file says; never write here what it does not say.
+# sections: all | sections and ranges with commas (17.1-18.3,20b) | rows = the sections the file lists itself, whose scope only its heading names (text and language may be *)
+# evidence file	text	language	sections	scope	words of the evidence file	who made this line, date
+tools/stages/cuts_read_2026-12-22.tsv	*	*	rows	cut	Decision for every single section cut of the translations of Plato that was read against the Greek on 2026-12-22	Claude (AI), 2026-12-23
+tools/stages/checks.tsv	anabasis-1	en	all	cut	anabasis|cuts of the English translation|agents-full|1462|1462|2026-12-22|AI readers, every cut against the Greek	Claude (AI), 2026-12-23
+tools/stages/checks.tsv	anabasis-2	en	all	cut	anabasis|cuts of the English translation|agents-full|1462|1462|2026-12-22|AI readers, every cut against the Greek	Claude (AI), 2026-12-23
+tools/stages/checks.tsv	anabasis-3	en	all	cut	anabasis|cuts of the English translation|agents-full|1462|1462|2026-12-22|AI readers, every cut against the Greek	Claude (AI), 2026-12-23
+tools/stages/checks.tsv	anabasis-4	en	all	cut	anabasis|cuts of the English translation|agents-full|1462|1462|2026-12-22|AI readers, every cut against the Greek	Claude (AI), 2026-12-23
+tools/stages/checks.tsv	anabasis-5	en	all	cut	anabasis|cuts of the English translation|agents-full|1462|1462|2026-12-22|AI readers, every cut against the Greek	Claude (AI), 2026-12-23
+tools/stages/checks.tsv	anabasis-6	en	all	cut	anabasis|cuts of the English translation|agents-full|1462|1462|2026-12-22|AI readers, every cut against the Greek	Claude (AI), 2026-12-23
+tools/stages/checks.tsv	anabasis-7	en	all	cut	anabasis|cuts of the English translation|agents-full|1462|1462|2026-12-22|AI readers, every cut against the Greek	Claude (AI), 2026-12-23
+tools/stages/checks.tsv	anabasis-5	ru	all	cut	anabasis|cuts of the Russian and Georgian translations|sample|513|2924|2026-12-22|AI readers: the reported cuts of all books and every cut of book V	Claude (AI), 2026-12-23
+tools/stages/checks.tsv	anabasis-5	ka	all	cut	anabasis|cuts of the Russian and Georgian translations|sample|513|2924|2026-12-22|AI readers: the reported cuts of all books and every cut of book V	Claude (AI), 2026-12-23
+tools/plato_tr_notes/notes_parmenides_review.md	parmenides	ru2	all	sense	Русский перевод (ru2) прочитан основным ИИ целиком, раздел за разделом, рядом с греческим текстом	Claude (AI), 2026-12-23
+tools/tr_section_moves.tsv	statesman	en	263.2	cut	Theaetetus, Sophist, Statesman (Dec 22, 2026): cuts of Fowler and Karpov listed in tools/stages/audit_2026-12-22_tr_cuts.tsv, each read by Claude (AI) against the Greek	Claude (AI), 2026-12-23
+tools/tr_section_moves.tsv	statesman	ru	263.3	cut	Theaetetus, Sophist, Statesman (Dec 22, 2026): cuts of Fowler and Karpov listed in tools/stages/audit_2026-12-22_tr_cuts.tsv, each read by Claude (AI) against the Greek	Claude (AI), 2026-12-23
