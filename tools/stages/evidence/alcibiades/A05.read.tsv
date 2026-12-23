@@ -106,3 +106,327 @@ alcibiades	ru	135.2	cut	ok	ai	2026-12-22	tools/stages/cuts_read_2026-12-22.tsv	e
 alcibiades	ru	135.3	cut	ok	ai	2026-12-22	tools/stages/cuts_read_2026-12-22.tsv	4bc792608272
 alcibiades	ru	135.4	cut	ok	ai	2026-12-22	tools/stages/cuts_read_2026-12-22.tsv	4ecdbf2f0c00
 alcibiades	ru	130.5	sense	ok	main-ai	2026-12-22	words joined or a stray sign removed (tr_typos.tsv); whole section read	16046e9fdaa4
+alcibiades	ka	103.1	sense	ok	agent	2026-12-23		155bee1df41e
+alcibiades	ka	103.2	sense	ok	agent	2026-12-23		155bee1df41e
+alcibiades	ka	104.1	sense	error	agent	2026-12-23	ἐν τῇ σεαυτοῦ πόλει, οὔσῃ μεγίστῃ τῶν Ἑλληνίδων, καὶ: the translation breaks off after "შენსავე"; "city, which is the greatest of the Greek ones, and" is lost and does not stand in 104.2 either. Proposed: შენსავე ქალაქში, რომელიც ელინურ ქალაქთაგან უდიდესია, და	661b094b83d2
+alcibiades	ka	104.2	sense	error	agent	2026-12-23	εἴ τι δέοι ("if you needed anything", "if need were"): დასჭირდებოდა is third person, "if he needed anything, they would serve you"; the need is Alcibiades'. Proposed: დაგჭირდებოდა. Also misprint: ის კი არა მარტო ... შეუძლია → მას კი არა მარტო ... შეუძლია	4fcbcd130a33
+alcibiades	ka	104.3	sense	ok	agent	2026-12-23		4ac9ff6cfb57
+alcibiades	ka	104.4	sense	ok	agent	2026-12-23		517ebad4bc0c
+alcibiades	ka	104.5	sense	ok	agent	2026-12-23	small: ἄν (λεκτέον ἂν εἴη)	4078fe997e92
+alcibiades	ka	105.1	sense	ok	agent	2026-12-23	small: αὖ is "in turn", პირიქით somewhat strong	f38b8f7e202a
+alcibiades	ka	105.2	sense	ok	agent	2026-12-23		b1dfc09c79e4
+alcibiades	ka	105.3	sense	ok	agent	2026-12-23		cc436a6bddfb
+alcibiades	ka	105.4	sense	ok	agent	2026-12-23	the bracketed clause ὃν ἔφησθα ἐρεῖν ... ἀπαλλάττῃ is not translated, in keeping with the brackets	574ba8189d25
+alcibiades	ka	105.5	sense	ok	agent	2026-12-23		656a357b10f1
+alcibiades	ka	106.1	sense	ok	agent	2026-12-23	small: εἰ ὅτι μάλιστα is "however much it may be so"; ყველაზე მეტად gives it word for word	f545e8115c93
+alcibiades	ka	106.2	sense	ok	agent	2026-12-23	small: οἷός τ’ (ability only in the conditional); misprint: როგორსაც მოსმენას → როგორების მოსმენას	8290c4c3ce24
+alcibiades	ka	106.3	sense	ok	agent	2026-12-23		8290c4c3ce24
+alcibiades	ka	106.4	sense	ok	agent	2026-12-23		1988bd1beacd
+alcibiades	ka	106.5	sense	ok	agent	2026-12-23		42c27e934df4
+alcibiades	ka	107.1	sense	ok	agent	2026-12-23		3c62fd4dd832
+alcibiades	ka	107.2	sense	ok	agent	2026-12-23		7f7d6525d290
+alcibiades	ka	107.3	sense	ok	agent	2026-12-23		7f7d6525d290
+alcibiades	ka	107.4	sense	ok	agent	2026-12-23	small: the second χρή, understood from the line before; misprint: იმათ, ვისთანაც → იმათთან, ვისთანაც	87841c0c7daf
+alcibiades	ka	107.5	sense	ok	agent	2026-12-23		3f6d63ace03b
+alcibiades	ka	108.1	sense	ok	agent	2026-12-23		03aa8803040c
+alcibiades	ka	108.2	sense	ok	agent	2026-12-23	τὸ διὰ παντὸς ὀρθῶς ἔχον: "what is right throughout"; the other reading is "what is right in every case", as the content of the answer (პასუხად ის დავასახელე, რაც ყოველთვის სწორია)	03aa8803040c
+alcibiades	ka	108.3	sense	ok	agent	2026-12-23		cfea4d338cfe
+alcibiades	ka	108.4	sense	ok	agent	2026-12-23		e7349ccee424
+alcibiades	ka	108.5	sense	ok	agent	2026-12-23		bb36d953f9ff
+alcibiades	ka	109.1	sense	ok	agent	2026-12-23		1785cd36476a
+alcibiades	ka	109.2	sense	ok	agent	2026-12-23		ff3e3da0007d
+alcibiades	ka	109.3	sense	ok	agent	2026-12-23		179c8d1040f3
+alcibiades	ka	109.4	sense	ok	agent	2026-12-23		e2684f1cfa56
+alcibiades	ka	109.5	sense	ok	agent	2026-12-23		09aaf279ba41
+alcibiades	ka	110.1	sense	ok	agent	2026-12-23	small: τοίνυν	09aaf279ba41
+alcibiades	ka	110.2	sense	ok	agent	2026-12-23		efa05ca3717b
+alcibiades	ka	110.3	sense	ok	agent	2026-12-23		ed6260bbb6fc
+alcibiades	ka	110.4	sense	ok	agent	2026-12-23		08ab5a20be67
+alcibiades	ka	110.5	sense	ok	agent	2026-12-23		32cb3529acaf
+alcibiades	ka	111.1	sense	ok	agent	2026-12-23		7c868823bce1
+alcibiades	ka	111.2	sense	ok	agent	2026-12-23		cae4580ee0db
+alcibiades	ka	111.3	sense	ok	agent	2026-12-23		7ede14287be5
+alcibiades	ka	111.4	sense	error	agent	2026-12-23	πέμποιμεν εἰς διδασκαλίαν τούτων τῶν πολλῶν: he is sent to be taught by the many; "ამ მრავალთა სასწავლებლად" reads as "in order to teach these many", teacher and pupil change places. Proposed: ამ მრავალთან სასწავლად	4b7f17db66eb
+alcibiades	ka	111.5	sense	ok	agent	2026-12-23		ab27ef96bb6d
+alcibiades	ka	112.1	sense	ok	agent	2026-12-23		575c574890f6
+alcibiades	ka	112.2	sense	ok	agent	2026-12-23		673ea971bc2e
+alcibiades	ka	112.3	sense	ok	agent	2026-12-23	the bracketed Κλεινίας is not translated, in keeping with the brackets	1c68c106200a
+alcibiades	ka	112.4	sense	ok	agent	2026-12-23		1c68c106200a
+alcibiades	ka	112.5	sense	ok	agent	2026-12-23		a65cc278e9ce
+alcibiades	ka	113.1	sense	ok	agent	2026-12-23		0892eda7b1a0
+alcibiades	ka	113.2	sense	ok	agent	2026-12-23		f454b059708b
+alcibiades	ka	113.3	sense	ok	agent	2026-12-23		dd2a477c5d9e
+alcibiades	ka	113.4	sense	ok	agent	2026-12-23	small: εἰ ὅτι μάλιστα is "however much it may be so"; given word for word	b3e9df249801
+alcibiades	ka	113.5	sense	ok	agent	2026-12-23		ebcb3d27e52b
+alcibiades	ka	114.1	sense	ok	agent	2026-12-23	small: αὖ	cba5669bb411
+alcibiades	ka	114.2	sense	ok	agent	2026-12-23		733d5cb44a32
+alcibiades	ka	114.3	sense	ok	agent	2026-12-23		f690f08988c5
+alcibiades	ka	114.4	sense	ok	agent	2026-12-23		99555c8361ca
+alcibiades	ka	114.5	sense	ok	agent	2026-12-23		35ac12afa891
+alcibiades	ka	115.1	sense	ok	agent	2026-12-23		247d914fbbf3
+alcibiades	ka	115.2	sense	ok	agent	2026-12-23		cb5806dc56c6
+alcibiades	ka	115.3	sense	ok	agent	2026-12-23		d52d25f9f66e
+alcibiades	ka	115.4	sense	ok	agent	2026-12-23		3cebb68ce08d
+alcibiades	ka	115.5	sense	error	agent	2026-12-23	κάκιστα, κἀν τοῖς κακίστοις: superlatives, "worst", set against ἄριστα; უარესი is the comparative "worse", so the pair best / worst is weakened, twice. Proposed: ყველაზე უარესად; ყველაზე უარესთა	341a1bdb9dde
+alcibiades	ka	116.1	sense	ok	agent	2026-12-23		341a1bdb9dde
+alcibiades	ka	116.2	sense	ok	agent	2026-12-23	οὐ φαίνεται assents to a negative statement ("apparently not"); ასე ჩანს assents too, the sense is the same (elsewhere on the sheet: ასე არ ჩანს)	30c6508f1592
+alcibiades	ka	116.3	sense	ok	agent	2026-12-23		7d6a3b923e8a
+alcibiades	ka	116.4	sense	ok	agent	2026-12-23		8e19d6e844ba
+alcibiades	ka	116.5	sense	ok	agent	2026-12-23		8e19d6e844ba
+alcibiades	ka	117.1	sense	ok	agent	2026-12-23		7eb110c4c1f0
+alcibiades	ka	117.2	sense	ok	agent	2026-12-23		617970fae147
+alcibiades	ka	117.3	sense	ok	agent	2026-12-23		856381c95b8a
+alcibiades	ka	117.4	sense	ok	agent	2026-12-23		856381c95b8a
+alcibiades	ka	117.5	sense	ok	agent	2026-12-23		d17e94b21f6d
+alcibiades	ka	118.1	sense	ok	agent	2026-12-23		20bd36e65903
+alcibiades	ka	118.2	sense	ok	agent	2026-12-23		5312c836bc52
+alcibiades	ka	118.3	sense	ok	agent	2026-12-23		c91e000785cf
+alcibiades	ka	118.4	sense	ok	agent	2026-12-23		29702f564f2e
+alcibiades	ka	118.5	sense	ok	agent	2026-12-23		9debc3a8a295
+alcibiades	ka	119.1	sense	ok	agent	2026-12-23		33d71d8da9e7
+alcibiades	ka	119.2	sense	ok	agent	2026-12-23	small: που	b7c614ff446e
+alcibiades	ka	119.3	sense	ok	agent	2026-12-23	small: πάνυ	b7c614ff446e
+alcibiades	ka	119.4	sense	ok	agent	2026-12-23		9f6da29be39b
+alcibiades	ka	119.5	sense	ok	agent	2026-12-23		9f6da29be39b
+alcibiades	ka	120.1	sense	ok	agent	2026-12-23		ee13366072af
+alcibiades	ka	120.2	sense	ok	agent	2026-12-23		032478b038e3
+alcibiades	ka	120.3	sense	ok	agent	2026-12-23	small: ταύτην	0125dfb77d3d
+alcibiades	ka	120.4	sense	ok	agent	2026-12-23		a9255358d05b
+alcibiades	ka	120.5	sense	ok	agent	2026-12-23		4745a8a1cfd7
+alcibiades	ka	121.1	sense	ok	agent	2026-12-23		9a7bba5267ae
+alcibiades	ka	121.2	sense	ok	agent	2026-12-23		ed8c5a88b0ef
+alcibiades	ka	121.3	sense	ok	agent	2026-12-23		bde16b62a276
+alcibiades	ka	121.4	sense	error	agent	2026-12-23	οὐδ’ οἱ γείτονες σφόδρα τι αἰσθάνονται: "do not even much notice it"; the translation has "notice nothing at all", σφόδρα τι is lost. Proposed: დიდად ვერაფერს ამჩნევენ	df90ecf5f6a1
+alcibiades	ka	121.5	sense	ok	agent	2026-12-23		bf48f1506ef2
+alcibiades	ka	122.1	sense	ok	agent	2026-12-23		374c52071391
+alcibiades	ka	122.2	sense	ok	agent	2026-12-23	small: τυγχάνει	f9f7f9ecdf02
+alcibiades	ka	122.3	sense	ok	agent	2026-12-23	εὐχέρειαν=მოხერხებულობას ("dexterity") is one sense of the word; beside εὐκολία the other, "easy temper", is also possible	339f86e6f883
+alcibiades	ka	122.4	sense	ok	agent	2026-12-23	small: τι (προσέχεις)	b65019002308
+alcibiades	ka	122.5	sense	ok	agent	2026-12-23		3b2d9207b0fd
+alcibiades	ka	123.1	sense	ok	agent	2026-12-23		f393ceaadc72
+alcibiades	ka	123.2	sense	ok	agent	2026-12-23		8ddca3d96db8
+alcibiades	ka	123.3	sense	ok	agent	2026-12-23		edca1a95b559
+alcibiades	ka	123.4	sense	ok	agent	2026-12-23		12101fd0a7b8
+alcibiades	ka	123.5	sense	ok	agent	2026-12-23		475688d6b029
+alcibiades	ka	124.1	sense	ok	agent	2026-12-23		a82c38cb3712
+alcibiades	ka	124.2	sense	ok	agent	2026-12-23		cf1168cb2578
+alcibiades	ka	124.3	sense	ok	agent	2026-12-23		c761cb0ed041
+alcibiades	ka	124.4	sense	ok	agent	2026-12-23	μᾶλλον μὲν πάντες=ყველას მეტ-ნაკლებად ("all more or less"): the Greek has only μᾶλλον, "rather all men, but we two very much"; the contrast with καὶ μάλα σφόδρα is kept; doubtful, not proposed for change	f2cf7af3adab
+alcibiades	ka	124.5	sense	ok	agent	2026-12-23		b2b28f7072ee
+alcibiades	ka	125.1	sense	ok	agent	2026-12-23		58d25687c6d2
+alcibiades	ka	125.2	sense	ok	agent	2026-12-23		236fdeb12935
+alcibiades	ka	125.3	sense	ok	agent	2026-12-23	small: οὐκοῦν (1st)	90537bb63c62
+alcibiades	ka	125.4	sense	ok	agent	2026-12-23		90537bb63c62
+alcibiades	ka	125.5	sense	ok	agent	2026-12-23		1d9837803df4
+alcibiades	ka	126.1	sense	ok	agent	2026-12-23		ab1654ba58ff
+alcibiades	ka	126.2	sense	ok	agent	2026-12-23		8f64698129f1
+alcibiades	ka	126.3	sense	ok	agent	2026-12-23	small: οὖν (2nd)	1f3da26c7fb7
+alcibiades	ka	126.4	sense	ok	agent	2026-12-23		822b5e7bf9f0
+alcibiades	ka	126.5	sense	ok	agent	2026-12-23	μάθημα ("thing learnt, study")=საქმე, a wider word; the sense is whole	8c271379c4ba
+alcibiades	ka	127.1	sense	ok	agent	2026-12-23	μαθήματα=საქმეები, as in 126.5	b81c364bbfeb
+alcibiades	ka	127.2	sense	ok	agent	2026-12-23		1f0ff19c7be4
+alcibiades	ka	127.3	sense	ok	agent	2026-12-23		f790dfcda5a0
+alcibiades	ka	127.4	sense	ok	agent	2026-12-23		eae3e506903d
+alcibiades	ka	127.5	sense	error	agent	2026-12-23	μὴ πολλάκις λάθωμεν: after μή, εἰ, ἐάν πολλάκις = "perchance, perhaps" ("lest perhaps we be unaware that we do not care for ourselves"), not "often". Proposed: ვაითუ, which runs on into 128.1 (ვაითუ შეუმჩნევლად არ ვზრუნავდეთ ჩვენს თავზე)	70237926d5c4
+alcibiades	ka	128.1	sense	ok	agent	2026-12-23	ποτε=როდის reads πότε ("when"), which ἆρ’ ὅταν supports and the accent ἅνθρωπος (not ἅνθρωπός ποτε) suggests; the enclitic would be "ever"; small: ἄρα	0eec954494de
+alcibiades	ka	128.2	sense	ok	agent	2026-12-23		296df30abbd0
+alcibiades	ka	128.3	sense	ok	agent	2026-12-23		f489d4c15172
+alcibiades	ka	128.4	sense	ok	agent	2026-12-23		f489d4c15172
+alcibiades	ka	128.5	sense	ok	agent	2026-12-23		c5dbd9605a24
+alcibiades	ka	129.1	sense	ok	agent	2026-12-23	small: τυγχάνει	1399e7f598d0
+alcibiades	ka	129.2	sense	ok	agent	2026-12-23		3f7f41e78178
+alcibiades	ka	129.3	sense	error	agent	2026-12-23	σμίλῃ: the shoemaker's knife, a cutting tool (τέμνει); სადგისი is an awl, it pierces and does not cut. Proposed: დანით	f1fae3347d77
+alcibiades	ka	129.4	sense	ok	agent	2026-12-23		20a4d7afbac3
+alcibiades	ka	129.5	sense	ok	agent	2026-12-23		20a4d7afbac3
+alcibiades	ka	130.1	sense	ok	agent	2026-12-23		a5551aaf90aa
+alcibiades	ka	130.2	sense	ok	agent	2026-12-23	small: που	892145886db8
+alcibiades	ka	130.3	sense	ok	agent	2026-12-23		163836c3b5d9
+alcibiades	ka	130.4	sense	ok	agent	2026-12-23		163836c3b5d9
+alcibiades	ka	130.5	sense	ok	agent	2026-12-23		a22e2515db68
+alcibiades	ka	131.1	sense	ok	agent	2026-12-23		0488d53f5c91
+alcibiades	ka	131.2	sense	ok	agent	2026-12-23		fbe43529c550
+alcibiades	ka	131.3	sense	ok	agent	2026-12-23		5d8baf063efa
+alcibiades	ka	131.4	sense	ok	agent	2026-12-23		48a70100b95a
+alcibiades	ka	131.5	sense	ok	agent	2026-12-23		d8d911625a60
+alcibiades	ka	132.1	sense	ok	agent	2026-12-23	small: ἡμῖν	077d62b50492
+alcibiades	ka	132.2	sense	ok	agent	2026-12-23	ἀλεξιφάρμακα ("antidotes")=წამალი, a wider word; the sense is whole	5b417db34a75
+alcibiades	ka	132.3	sense	ok	agent	2026-12-23		77f89698548b
+alcibiades	ka	132.4	sense	ok	agent	2026-12-23		9a1c12ad7577
+alcibiades	ka	132.5	sense	ok	agent	2026-12-23		e9c20dd68cba
+alcibiades	ka	133.1	sense	ok	agent	2026-12-23	small: τυγχάνει	a4a974316bf3
+alcibiades	ka	133.2	sense	ok	agent	2026-12-23	small: τυγχάνει	add1caf742f3
+alcibiades	ka	133.3	sense	ok	agent	2026-12-23	small: τυγχάνει	e874b8132ae3
+alcibiades	ka	133.4	sense	ok	agent	2026-12-23		000069815d43
+alcibiades	ka	133.5	sense	ok	agent	2026-12-23		000069815d43
+alcibiades	ka	134.1	sense	ok	agent	2026-12-23		7d0b21ce0990
+alcibiades	ka	134.2	sense	ok	agent	2026-12-23	small: οὐδ’ (ὁ πλουτήσας)	a58e8888c391
+alcibiades	ka	134.3	sense	ok	agent	2026-12-23		a58e8888c391
+alcibiades	ka	134.4	sense	ok	agent	2026-12-23		3d0ff25ceae6
+alcibiades	ka	134.5	sense	ok	agent	2026-12-23		93b8d2307476
+alcibiades	ka	135.1	sense	ok	agent	2026-12-23		06911170d47b
+alcibiades	ka	135.2	sense	error	agent	2026-12-23	πρὶν δέ γε ἀρετὴν ἔχειν: "before he has virtue"; სანამ … ექნება without a negation reads "as long as he will have virtue", the opposite. Proposed: სანამ … არ ექნება. Also: უკეთესის მიერ მართვა სჯობს, ვიდრე მართვა does not mark ἄρχεσθαι as passive beyond მიერ	0c73cdf85132
+alcibiades	ka	135.3	sense	ok	agent	2026-12-23		245499dbda9c
+alcibiades	ka	135.4	sense	ok	agent	2026-12-23		245499dbda9c
+alcibiades	ka	135.5	sense	ok	agent	2026-12-23	misprint: ჩემცა → მეც	127bcf58c6e4
+alcibiades	ru2	103.1	sense	ok	agent	2026-12-23		091f3e2838bd
+alcibiades	ru2	103.2	sense	ok	agent	2026-12-23	small: γάρ	091f3e2838bd
+alcibiades	ru2	104.1	sense	error	agent	2026-12-23	ἐν τῇ σεαυτοῦ πόλει, οὔσῃ μεγίστῃ τῶν Ἑλληνίδων, καὶ: the end of the section is lost, the sentence breaks off at «в своём», and 104.2 begins with «здесь»; proposed: «в своём городе, величайшем из эллинских, и»	42a6564df964
+alcibiades	ru2	104.2	sense	ok	agent	2026-12-23		b4a6276a7100
+alcibiades	ru2	104.3	sense	ok	agent	2026-12-23		a67ab4924424
+alcibiades	ru2	104.4	sense	ok	agent	2026-12-23		959793e52957
+alcibiades	ru2	104.5	sense	ok	agent	2026-12-23		3753e8e1ad27
+alcibiades	ru2	105.1	sense	ok	agent	2026-12-23	Two readings: ἐὰν θᾶττον can also be «как только»	1b8d4719b112
+alcibiades	ru2	105.2	sense	ok	agent	2026-12-23		4bc0be93ba12
+alcibiades	ru2	105.3	sense	ok	agent	2026-12-23		a26c4041d20d
+alcibiades	ru2	105.4	sense	error	agent	2026-12-23	πάλαι οἴομαί με τὸν θεὸν οὐκ ἐᾶν διαλέγεσθαί σοι: πάλαι belongs to the not allowing (or to οἴομαι), in the translation «давно» falls to «беседовать»; proposed: «бог давно и не позволял мне беседовать»	ff8d0b33dc13
+alcibiades	ru2	105.5	sense	ok	agent	2026-12-23		35aeac9d34d7
+alcibiades	ru2	106.1	sense	ok	agent	2026-12-23	small: αὖ	49440b980c64
+alcibiades	ru2	106.2	sense	ok	agent	2026-12-23	small: γάρ	487e5839bae8
+alcibiades	ru2	106.3	sense	ok	agent	2026-12-23		487e5839bae8
+alcibiades	ru2	106.4	sense	ok	agent	2026-12-23		98f1c40050ad
+alcibiades	ru2	106.5	sense	ok	agent	2026-12-23	small: που	c6e1e6b9a0ff
+alcibiades	ru2	107.1	sense	ok	agent	2026-12-23	small: ἄν	4183d505d3a4
+alcibiades	ru2	107.2	sense	ok	agent	2026-12-23		375e2442d307
+alcibiades	ru2	107.3	sense	ok	agent	2026-12-23		375e2442d307
+alcibiades	ru2	107.4	sense	ok	agent	2026-12-23		2a3f255d45e5
+alcibiades	ru2	107.5	sense	ok	agent	2026-12-23		bac21ff5e7b8
+alcibiades	ru2	108.1	sense	ok	agent	2026-12-23		031cffacbd79
+alcibiades	ru2	108.2	sense	ok	agent	2026-12-23		031cffacbd79
+alcibiades	ru2	108.3	sense	ok	agent	2026-12-23		6a1470f22ea7
+alcibiades	ru2	108.4	sense	ok	agent	2026-12-23		7b98a30acefb
+alcibiades	ru2	108.5	sense	ok	agent	2026-12-23		e350cbd839e3
+alcibiades	ru2	109.1	sense	ok	agent	2026-12-23		ce8dffca144e
+alcibiades	ru2	109.2	sense	ok	agent	2026-12-23		b795f41b674f
+alcibiades	ru2	109.3	sense	ok	agent	2026-12-23		a55081c87a3f
+alcibiades	ru2	109.4	sense	ok	agent	2026-12-23		4de9dfd53c8f
+alcibiades	ru2	109.5	sense	ok	agent	2026-12-23		15713591563a
+alcibiades	ru2	110.1	sense	ok	agent	2026-12-23		15713591563a
+alcibiades	ru2	110.2	sense	error	agent	2026-12-23	ἄδικος=«обманщик»: the Greek has the very word under discussion (τὰ δίκαια καὶ ἄδικα), deceit is not said; proposed: «несправедливый человек»	986b43d3eac0
+alcibiades	ru2	110.3	sense	ok	agent	2026-12-23		c867b68b0e44
+alcibiades	ru2	110.4	sense	ok	agent	2026-12-23		e03aede987f7
+alcibiades	ru2	110.5	sense	ok	agent	2026-12-23		fe6624262dee
+alcibiades	ru2	111.1	sense	ok	agent	2026-12-23		1b3b2d293b9e
+alcibiades	ru2	111.2	sense	ok	agent	2026-12-23		ccd841e894c4
+alcibiades	ru2	111.3	sense	ok	agent	2026-12-23		e805e5061c98
+alcibiades	ru2	111.4	sense	ok	agent	2026-12-23		fe232304ce57
+alcibiades	ru2	111.5	sense	ok	agent	2026-12-23		aab620c96cae
+alcibiades	ru2	112.1	sense	ok	agent	2026-12-23		08a6c3cf2150
+alcibiades	ru2	112.2	sense	ok	agent	2026-12-23		39a0ce78aa86
+alcibiades	ru2	112.3	sense	ok	agent	2026-12-23		a54934439634
+alcibiades	ru2	112.4	sense	ok	agent	2026-12-23		a54934439634
+alcibiades	ru2	112.5	sense	ok	agent	2026-12-23		3dcd56f760b2
+alcibiades	ru2	113.1	sense	ok	agent	2026-12-23		229a2d10df61
+alcibiades	ru2	113.2	sense	ok	agent	2026-12-23		8955648d14b6
+alcibiades	ru2	113.3	sense	ok	agent	2026-12-23		673649ed7ec6
+alcibiades	ru2	113.4	sense	ok	agent	2026-12-23		09ff5999f898
+alcibiades	ru2	113.5	sense	ok	agent	2026-12-23	small: γάρ	a4cfbd326742
+alcibiades	ru2	114.1	sense	ok	agent	2026-12-23	small: αὖ	bfe3327eb459
+alcibiades	ru2	114.2	sense	ok	agent	2026-12-23		696ea8e82e4e
+alcibiades	ru2	114.3	sense	ok	agent	2026-12-23		f227caf64422
+alcibiades	ru2	114.4	sense	ok	agent	2026-12-23		a3e2ee375fe7
+alcibiades	ru2	114.5	sense	ok	agent	2026-12-23		ee1b04d77187
+alcibiades	ru2	115.1	sense	ok	agent	2026-12-23		460f8af06bb2
+alcibiades	ru2	115.2	sense	ok	agent	2026-12-23		eef667c570a8
+alcibiades	ru2	115.3	sense	ok	agent	2026-12-23		eed0bd2a5dec
+alcibiades	ru2	115.4	sense	ok	agent	2026-12-23		4b5aefa1508b
+alcibiades	ru2	115.5	sense	ok	agent	2026-12-23		7643e82059ca
+alcibiades	ru2	116.1	sense	ok	agent	2026-12-23		7643e82059ca
+alcibiades	ru2	116.2	sense	ok	agent	2026-12-23		83902e78f729
+alcibiades	ru2	116.3	sense	ok	agent	2026-12-23		ad7c433bb245
+alcibiades	ru2	116.4	sense	ok	agent	2026-12-23		1eb928a911a3
+alcibiades	ru2	116.5	sense	ok	agent	2026-12-23		1eb928a911a3
+alcibiades	ru2	117.1	sense	ok	agent	2026-12-23		a3504cf45830
+alcibiades	ru2	117.2	sense	ok	agent	2026-12-23		ab3efb600000
+alcibiades	ru2	117.3	sense	ok	agent	2026-12-23		30c86692efb9
+alcibiades	ru2	117.4	sense	ok	agent	2026-12-23		30c86692efb9
+alcibiades	ru2	117.5	sense	ok	agent	2026-12-23	οὐ γάρ που οἵ γε εἰδότες: «не знающие» can be read as «незнающие», the opposite; clearer «не те, кто знает»	773afd5706ba
+alcibiades	ru2	118.1	sense	ok	agent	2026-12-23		fa583c9783c9
+alcibiades	ru2	118.2	sense	ok	agent	2026-12-23	small: γάρ	58407326ec5d
+alcibiades	ru2	118.3	sense	ok	agent	2026-12-23		bde15eb1f7de
+alcibiades	ru2	118.4	sense	ok	agent	2026-12-23		1378fd722381
+alcibiades	ru2	118.5	sense	ok	agent	2026-12-23	small: ἄν	566fd7eab814
+alcibiades	ru2	119.1	sense	ok	agent	2026-12-23		faecefecfe74
+alcibiades	ru2	119.2	sense	ok	agent	2026-12-23	small: που	198518313527
+alcibiades	ru2	119.3	sense	ok	agent	2026-12-23		198518313527
+alcibiades	ru2	119.4	sense	ok	agent	2026-12-23		6d8c912f3f10
+alcibiades	ru2	119.5	sense	ok	agent	2026-12-23		6d8c912f3f10
+alcibiades	ru2	120.1	sense	ok	agent	2026-12-23		0976e6c5bf46
+alcibiades	ru2	120.2	sense	ok	agent	2026-12-23		2cdf8c955ab6
+alcibiades	ru2	120.3	sense	ok	agent	2026-12-23		9f436dcba372
+alcibiades	ru2	120.4	sense	ok	agent	2026-12-23		efbc66bd99cf
+alcibiades	ru2	120.5	sense	ok	agent	2026-12-23		97394669ef95
+alcibiades	ru2	121.1	sense	ok	agent	2026-12-23		9393340c8e81
+alcibiades	ru2	121.2	sense	ok	agent	2026-12-23	small: δημοσίᾳ (публично, от государства) = всенародно; два понимания: на виду у всех / по решению государства	71d57c94cc74
+alcibiades	ru2	121.3	sense	ok	agent	2026-12-23	small: ὧν ἂν ἄρχῃ, точнее «которыми он правит»; смысл (все его подданные) тот же	0c1358135831
+alcibiades	ru2	121.4	sense	ok	agent	2026-12-23		1bed88004ee3
+alcibiades	ru2	121.5	sense	ok	agent	2026-12-23		d850e6df0006
+alcibiades	ru2	122.1	sense	ok	agent	2026-12-23		bf1bc6de14d4
+alcibiades	ru2	122.2	sense	ok	agent	2026-12-23		1d1137d73dfb
+alcibiades	ru2	122.3	sense	ok	agent	2026-12-23		e1866dadadcc
+alcibiades	ru2	122.4	sense	ok	agent	2026-12-23		a45c6b7d6165
+alcibiades	ru2	122.5	sense	ok	agent	2026-12-23		03a789197ded
+alcibiades	ru2	123.1	sense	ok	agent	2026-12-23		af704aa74d9c
+alcibiades	ru2	123.2	sense	ok	agent	2026-12-23		9531c8af905b
+alcibiades	ru2	123.3	sense	ok	agent	2026-12-23		5c75427d546e
+alcibiades	ru2	123.4	sense	ok	agent	2026-12-23		f0b520fb6bd5
+alcibiades	ru2	123.5	sense	ok	agent	2026-12-23		ab041a940b88
+alcibiades	ru2	124.1	sense	ok	agent	2026-12-23		03777f02a7be
+alcibiades	ru2	124.2	sense	ok	agent	2026-12-23		44897247e94f
+alcibiades	ru2	124.3	sense	ok	agent	2026-12-23		0ea6b02cb6a7
+alcibiades	ru2	124.4	sense	ok	agent	2026-12-23		0afe425f47d2
+alcibiades	ru2	124.5	sense	ok	agent	2026-12-23		326475cf1685
+alcibiades	ru2	125.1	sense	ok	agent	2026-12-23		b43d30c9150d
+alcibiades	ru2	125.2	sense	ok	agent	2026-12-23		6e30f2d6871f
+alcibiades	ru2	125.3	sense	error	agent	2026-12-23	ἀνθρώποις ἡγουμένων ᾠδῆς: дательный «ведущими людям песню», а «людьми» делает из него приложение к флейтистам; предложение продолжается в 125.4	b763456dae08
+alcibiades	ru2	125.4	sense	ok	agent	2026-12-23		b763456dae08
+alcibiades	ru2	125.5	sense	ok	agent	2026-12-23		f8c05006addb
+alcibiades	ru2	126.1	sense	ok	agent	2026-12-23		b347b1da3160
+alcibiades	ru2	126.2	sense	ok	agent	2026-12-23		b1e6adc7665a
+alcibiades	ru2	126.3	sense	ok	agent	2026-12-23		93f2744e2827
+alcibiades	ru2	126.4	sense	ok	agent	2026-12-23		f4cc95f6d3ff
+alcibiades	ru2	126.5	sense	ok	agent	2026-12-23		c5d5cbf413b3
+alcibiades	ru2	127.1	sense	ok	agent	2026-12-23		f30d45aedf0d
+alcibiades	ru2	127.2	sense	ok	agent	2026-12-23		d62de0f6a4c5
+alcibiades	ru2	127.3	sense	ok	agent	2026-12-23		34bf5deb1480
+alcibiades	ru2	127.4	sense	ok	agent	2026-12-23		5aa420bd626d
+alcibiades	ru2	127.5	sense	error	agent	2026-12-23	μὴ πολλάκις λάθωμεν: после μή πολλάκις значит «может быть, чего доброго», а не «часто»; предложение продолжается в 128.1	4dc5864ac082
+alcibiades	ru2	128.1	sense	ok	agent	2026-12-23	ποδῶν ποτε: переведено как πότε «когда»; другое чтение ποτε «когда-нибудь»; отрицание οὐχ ἡμῶν αὐτῶν передано	b35f39046ff8
+alcibiades	ru2	128.2	sense	ok	agent	2026-12-23		ec2611f8930f
+alcibiades	ru2	128.3	sense	ok	agent	2026-12-23		ac4ae4a53649
+alcibiades	ru2	128.4	sense	ok	agent	2026-12-23		ac4ae4a53649
+alcibiades	ru2	128.5	sense	ok	agent	2026-12-23		c310acf7a69d
+alcibiades	ru2	129.1	sense	ok	agent	2026-12-23		675214e5a1f8
+alcibiades	ru2	129.2	sense	ok	agent	2026-12-23		e6493225d19a
+alcibiades	ru2	129.3	sense	ok	agent	2026-12-23		f139c5e7132e
+alcibiades	ru2	129.4	sense	ok	agent	2026-12-23		551c4d1e21d3
+alcibiades	ru2	129.5	sense	ok	agent	2026-12-23		551c4d1e21d3
+alcibiades	ru2	130.1	sense	ok	agent	2026-12-23		86d5ea8c7791
+alcibiades	ru2	130.2	sense	ok	agent	2026-12-23	small: που	b0e69473644e
+alcibiades	ru2	130.3	sense	ok	agent	2026-12-23		c7121cbe9983
+alcibiades	ru2	130.4	sense	ok	agent	2026-12-23		c7121cbe9983
+alcibiades	ru2	130.5	sense	ok	agent	2026-12-23		220a6a55f2e6
+alcibiades	ru2	131.1	sense	ok	agent	2026-12-23		d5df202c7abd
+alcibiades	ru2	131.2	sense	ok	agent	2026-12-23		b95ac61b633b
+alcibiades	ru2	131.3	sense	ok	agent	2026-12-23		135666e61fac
+alcibiades	ru2	131.4	sense	ok	agent	2026-12-23	small: μηδὲ ἀπέλθοις (пожелание «и не уходи») усилено словом «никогда»	1a33108bb946
+alcibiades	ru2	131.5	sense	ok	agent	2026-12-23		3b950449a7ee
+alcibiades	ru2	132.1	sense	ok	agent	2026-12-23	small: αἰσχίων = хуже; возможно и «безобразнее» (рядом речь о цветении)	760b7accbe71
+alcibiades	ru2	132.2	sense	ok	agent	2026-12-23		15866ed4c8cf
+alcibiades	ru2	132.3	sense	ok	agent	2026-12-23		26928267a167
+alcibiades	ru2	132.4	sense	ok	agent	2026-12-23	ἐκεῖνο=его: это сам предмет, на который глядят (или глаз); оба понимания возможны	06e28d34a22e
+alcibiades	ru2	132.5	sense	ok	agent	2026-12-23		3ccc0c53ce5d
+alcibiades	ru2	133.1	sense	ok	agent	2026-12-23	ᾧ τοῦτο τυγχάνει ὅμοιον: τοῦτο понято как глаз; возможно и «чему подобно это (наилучшее в глазу)», как в 133.2	4ebe3692b879
+alcibiades	ru2	133.2	sense	ok	agent	2026-12-23		1d15cae25885
+alcibiades	ru2	133.3	sense	ok	agent	2026-12-23	small: ἐνόπτρου = отражения (ниже ἐνόπτρῳ = зеркалом)	434f850e37d8
+alcibiades	ru2	133.4	sense	ok	agent	2026-12-23	οὐ πάνυ τι: возможно и «вовсе не»	074c5c2d8843
+alcibiades	ru2	133.5	sense	ok	agent	2026-12-23		074c5c2d8843
+alcibiades	ru2	134.1	sense	ok	agent	2026-12-23		ca15500cac3c
+alcibiades	ru2	134.2	sense	ok	agent	2026-12-23		fc5124e958a9
+alcibiades	ru2	134.3	sense	ok	agent	2026-12-23		fc5124e958a9
+alcibiades	ru2	134.4	sense	ok	agent	2026-12-23		227fe0ab89be
+alcibiades	ru2	134.5	sense	ok	agent	2026-12-23	small: γάρ (ἀσφαλὴς γὰρ εἶ)	0a6d971f2d62
+alcibiades	ru2	135.1	sense	ok	agent	2026-12-23		05c442be55f6
+alcibiades	ru2	135.2	sense	error	agent	2026-12-23	τὸ δὲ κάλλιον: сравнительная степень потеряна, «прекрасное» вместо «более прекрасное»; кроме того, «у тебя» при πρὶν ἀρετὴν ἔχειν добавлено (в греческом общее суждение, ἀνδρί)	16be1ec6a6df
+alcibiades	ru2	135.3	sense	ok	agent	2026-12-23		61a774191b36
+alcibiades	ru2	135.4	sense	ok	agent	2026-12-23		61a774191b36
+alcibiades	ru2	135.5	sense	ok	agent	2026-12-23		ca4db3fe3991
