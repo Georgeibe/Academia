@@ -433,8 +433,6 @@ statesman	ru	311.3	cut	ok	ai	2026-12-22	tools/stages/cuts_read_2026-12-22.tsv	07
 statesman	en	263.2	cut	ok	main-ai	2026-12-22	tools/tr_section_moves.tsv	277d38986079
 statesman	ru	263.3	cut	ok	main-ai	2026-12-22	tools/tr_section_moves.tsv	e6f05092d820
 statesman	ka	257.1	sense	ok	agent	2026-12-23		53ed1254c9c1
-statesman	ka	257.2	sense	error	agent	2026-12-23	σὲ … ἀντὶ τούτων εἰς αὖθις μέτειμι: "I shall call you to account for this another time". მოგიკითხავ is "I shall greet you, ask after you, visit you"; the threat of paying back is lost. Proposed: პასუხს მოგთხოვ	97c59d0ce6d5
-statesman	ka	257.3	sense	ok	agent	2026-12-23		97c59d0ce6d5
 statesman	ka	257.4	sense	ok	agent	2026-12-23		33b80146cbb8
 statesman	ka	258.1	sense	ok	agent	2026-12-23		33b80146cbb8
 statesman	ka	258.2	sense	ok	agent	2026-12-23		01dcdc444d6a
@@ -458,14 +456,8 @@ statesman	ka	261.4	sense	ok	agent	2026-12-23		c8293c9d75b0
 statesman	ka	261.5	sense	ok	agent	2026-12-23		ed674be7de90
 statesman	ka	262.1	sense	ok	agent	2026-12-23		9924440e9c8b
 statesman	ka	262.2	sense	ok	agent	2026-12-23		fff257cf7c6a
-statesman	ka	262.3	sense	ok	agent	2026-12-23		15110f0d4102
-statesman	ka	262.4	sense	error	agent	2026-12-23	οἱ πολλοὶ τῶν ἐνθάδε, with the article: "most of the people here", not "many of them". Proposed: უმეტესნი	7741d49a7232
-statesman	ka	262.5	sense	ok	agent	2026-12-23		e515d7d99b90
 statesman	ka	263.1	sense	ok	agent	2026-12-23		77fc77fa5f7c
 statesman	ka	263.2	sense	ok	agent	2026-12-23		8ce999c7e77d
-statesman	ka	263.3	sense	error	agent	2026-12-23	οἶμαι μὲν γὰρ μάλιστα: superlative, "chiefly, mostly from there"; უფრო მეტად is the comparative "more". Proposed: უმეტესად	931d22148812
-statesman	ka	263.4	sense	ok	agent	2026-12-23		931d22148812
-statesman	ka	263.5	sense	error	agent	2026-12-23	ἡμαρτάνετο ταύτῃ: impersonal passive, "the mistake was made in this way" (by us). შეცდა is "he (she) went wrong", a third person who is nowhere in the text. Proposed: ხდებოდა შეცდომა	566574adc5e3
 statesman	ka	264.1	sense	ok	agent	2026-12-23	small: γάρ	7f567e123447
 statesman	ka	264.2	sense	ok	agent	2026-12-23	small: ἄρα	7aafbc45cf09
 statesman	ka	264.3	sense	ok	agent	2026-12-23		9bd4d8945cc2
@@ -477,23 +469,15 @@ statesman	ka	265.3	sense	ok	agent	2026-12-23		7d32d33acfb7
 statesman	ka	265.4	sense	ok	agent	2026-12-23		49c3eb01054d
 statesman	ka	265.5	sense	ok	agent	2026-12-23		31e2dbaf81f8
 statesman	ka	266.1	sense	ok	agent	2026-12-23		3f39505b3161
-statesman	ka	266.2	sense	ok	agent	2026-12-23		1ebf0bca2074
-statesman	ka	266.3	sense	error	agent	2026-12-23	τῶν πρὸς γέλωτα εὐδοκιμησάντων ἄν (begins in 266.2): the participle has ἄν, "one of the things that WOULD win fame for raising a laugh". სახელგანთქმულს makes it already famous. Proposed: რომ გაითქვამდა სახელს	9b1d14a027de
-statesman	ka	266.4	sense	error	agent	2026-12-23	τὸν σμικρότερον: comparative, "the smaller", set against τοῦ μείζονος (უფრო დიდის); უმცირესი is the superlative "smallest". Proposed: უფრო მცირე	4260f549423f
-statesman	ka	266.5	sense	ok	agent	2026-12-23		66426d624472
 statesman	ka	267.1	sense	ok	agent	2026-12-23		554c1f69cc49
 statesman	ka	267.2	sense	ok	agent	2026-12-23		554c1f69cc49
 statesman	ka	267.3	sense	ok	agent	2026-12-23		631d166b6133
 statesman	ka	267.4	sense	ok	agent	2026-12-23		631d166b6133
-statesman	ka	267.5	sense	error	agent	2026-12-23	κοινῇ … σύντροφος: "jointly, in common with one of them". საერთოდ is "in general, at all" (so 271.5 for τὸ παράπαν). Proposed: ერთობლივად. Also: πάντες belongs to all three trades ("merchants, farmers and bakers, all of them"), the translation gives ყველა to the bakers alone	eabb4d06acf2
-statesman	ka	268.1	sense	ok	agent	2026-12-23		b9ce37ac1e75
 statesman	ka	268.2	sense	ok	agent	2026-12-23		f41c4b75822a
 statesman	ka	268.3	sense	ok	agent	2026-12-23		afdd38cbc8da
 statesman	ka	268.4	sense	ok	agent	2026-12-23		a13ea2a26d61
 statesman	ka	268.5	sense	ok	agent	2026-12-23		a13ea2a26d61
 statesman	ka	269.1	sense	ok	agent	2026-12-23		449a7515919d
-statesman	ka	269.2	sense	error	agent	2026-12-23	πλείστων μὲν οὖν corrects πολλῶν (269.1, ბევრისგან): "nay, from very many". The translation repeats the same degree, ბევრისგან, and სრულიად does not raise it. Proposed: ძალიან ბევრისგანაც	f93411f6858e
-statesman	ka	269.3	sense	ok	agent	2026-12-23		695642761b45
 statesman	ka	269.4	sense	ok	agent	2026-12-23		be8a1efc38e5
 statesman	ka	269.5	sense	ok	agent	2026-12-23	two readings: διὰ παντός "wholly" (as translated) or "for ever"	2c16527bb272
 statesman	ka	270.1	sense	ok	agent	2026-12-23		d2c5dc48f0b8
@@ -507,16 +491,10 @@ statesman	ka	271.3	sense	ok	agent	2026-12-23		32b940766e2b
 statesman	ka	271.4	sense	ok	agent	2026-12-23		3fbba8e1e384
 statesman	ka	271.5	sense	ok	agent	2026-12-23		7a9e3238f5e6
 statesman	ka	272.1	sense	ok	agent	2026-12-23		97cbd65c42bc
-statesman	ka	272.2	sense	ok	agent	2026-12-23		011116c9d3c2
-statesman	ka	272.3	sense	error	agent	2026-12-23	τῶν νῦν οἱ τότε μυρίῳ πρὸς εὐδαιμονίαν διέφερον: διαφέρω with the genitive and μυρίῳ is "surpassed": the answer to "which life is happier". განსხვავდებოდნენ says only that they differed, not which were happier. Proposed: აღემატებოდნენ	cf17037d7aa4
-statesman	ka	272.4	sense	ok	agent	2026-12-23	small: γάρ	c50223e436b3
 statesman	ka	272.5	sense	ok	agent	2026-12-23		b1ba52c1b9f9
 statesman	ka	273.1	sense	ok	agent	2026-12-23		fa664fe95439
 statesman	ka	273.2	sense	ok	agent	2026-12-23		6c3244763257
 statesman	ka	273.3	sense	ok	agent	2026-12-23	small: ἐν οὐρανῷ = ცის ქვეშ ("in the heaven", the universe); μᾶλλον can go with ἐγγιγνομένης (more forgetfulness) or with δυναστεύει, as here	ba55f1c59eeb
-statesman	ka	273.4	sense	ok	agent	2026-12-23		891e286c40dd
-statesman	ka	273.5	sense	error	agent	2026-12-23	ἐπανορθῶν is active, of the god: "setting it right he makes it immortal". გამოსწორებული is passive and in the nominative, so it is the god who has been corrected. Also: τἀναντία … τοῖς τότε is usually "the opposite of what was then"; the translation takes τοῖς τότε as "to those of that time" (two readings possible); small: γάρ	49c2d480b93a
-statesman	ka	274.1	sense	ok	agent	2026-12-23		7c956a22b210
 statesman	ka	274.2	sense	ok	agent	2026-12-23		fa55f17110fb
 statesman	ka	274.3	sense	ok	agent	2026-12-23		b0de4b634989
 statesman	ka	274.4	sense	ok	agent	2026-12-23		ad09d1019a9d
@@ -531,8 +509,6 @@ statesman	ka	276.2	sense	ok	agent	2026-12-23		14c70b0e7599
 statesman	ka	276.3	sense	ok	agent	2026-12-23	small: ἆρα is a neutral question, ნუთუ sounds surprised	6379702ef58a
 statesman	ka	276.4	sense	ok	agent	2026-12-23		6a8c49d43948
 statesman	ka	276.5	sense	ok	agent	2026-12-23		5ffa78db4ea8
-statesman	ka	277.1	sense	error	agent	2026-12-23	κοινῇ μετὰ σοῦ συνδοκεῖν: "jointly with you". საერთოდ is read as "in general, at all", a different sense. Proposed: ერთობლივად (so κοινῇ in 275.4). Small: φαίνεται is carried by ჩემი აზრით	bf00c1db700f
-statesman	ka	277.2	sense	ok	agent	2026-12-23		8e5bebbf7243
 statesman	ka	277.3	sense	ok	agent	2026-12-23		388412f5e7d8
 statesman	ka	277.4	sense	ok	agent	2026-12-23		bf150b293c2d
 statesman	ka	277.5	sense	ok	agent	2026-12-23		d08d255dc9ea
@@ -567,19 +543,9 @@ statesman	ka	283.3	sense	ok	agent	2026-12-23		ed98798e31ba
 statesman	ka	283.4	sense	ok	agent	2026-12-23		59806f6c468e
 statesman	ka	283.5	sense	ok	agent	2026-12-23	misprint: ვისურვებდით გაგება → ვისურვებდით გაგებას; small: ἆρα is a neutral question, ნუთუ sounds surprised	5c03c00aecd3
 statesman	ka	284.1	sense	ok	agent	2026-12-23	small: που	7623756b4c36
-statesman	ka	284.2	sense	ok	agent	2026-12-23		08ae766b893c
-statesman	ka	284.3	sense	error	agent	2026-12-23	πλέον ἔτι τοῦτο τὸ ἔργον ἢ ’κεῖνο: "even greater than that one"; ἔτι has no answer (275.2 ἔτι μεῖζον = კიდევ უფრო დიდი)	5652873c4056
 statesman	ka	284.4	sense	ok	agent	2026-12-23		462dc1576cf4
 statesman	ka	284.5	sense	ok	agent	2026-12-23		0aa6ae5667eb
 statesman	ka	285.1	sense	ok	agent	2026-12-23		46cf91dd20a6
-statesman	ka	285.2	sense	ok	agent	2026-12-23		a73bab446405
-statesman	ka	285.3	sense	error	agent	2026-12-23	ἅ φαμεν αὔτ’ εἶναι μεμνώμεθα: "let us remember WHAT we say they are". The translation says "let us remember that we are saying what they are": the thing to remember has become our saying. Also misprint: ასოებს დაუფლების → ასოების დაუფლების	6610103671c3
-statesman	ka	285.4	sense	ok	agent	2026-12-23	small: the second μᾶλλον, carried by the question with თუ	5134c436b64a
-statesman	ka	285.5	sense	error	agent	2026-12-23	αἰσθηταί τινες ὁμοιότητες: "certain perceptible likenesses"; τινες has no answer. Proposed: რაღაც	b5bd099bd4ea
-statesman	ka	286.1	sense	ok	agent	2026-12-23		76ba1ea231c5
-statesman	ka	286.2	sense	error	agent	2026-12-23	οὐχ ἥκιστα is "not least", that is "above all"; არანაკლებ is "no less" (οὐχ ἧττον, so in 287.3), a comparative without anything compared, and weaker. Proposed: უპირველესად	72d2f2f17eba
-statesman	ka	286.3	sense	error	agent	2026-12-23	τούτων ἕνεκα πάντων τὰ πρόσθε νῷν εἰρῆσθαι: πάντων belongs to τούτων ("for all these reasons"), not to τὰ πρόσθε; νῷν is the agent of the perfect passive ("said by us two"), while ჩვენ ორს ითქვა is "was said to us two" (cf. 286.2 ἡμῖν ἐρρήθη = ითქვა ჩვენ მიერ)	c46125530c26
-statesman	ka	286.4	sense	ok	agent	2026-12-23	small: πολύ	8069b06b07d1
 statesman	ka	286.5	sense	ok	agent	2026-12-23	small: [πάνυ], bracketed in the Greek	595dc8ba69c1
 statesman	ka	287.1	sense	ok	agent	2026-12-23		208ee20eeb74
 statesman	ka	287.2	sense	ok	agent	2026-12-23	small: οὖν	d71b868b743f
@@ -587,7 +553,6 @@ statesman	ka	287.3	sense	ok	agent	2026-12-23		d6545d9fc222
 statesman	ka	287.4	sense	ok	agent	2026-12-23		8c7d06c7c51d
 statesman	ka	287.5	sense	ok	agent	2026-12-23	Two readings: ἐμπύροις καὶ ἀπύροις, parallel to ξηροῖς καὶ ὑγροῖς, can also be the contents or use of the vessels ("for things dry and wet, prepared with fire and without"); the translation takes it of the way the vessels are made	197dd048fc6c
 statesman	ka	288.1	sense	ok	agent	2026-12-23		013fe4383e06
-statesman	ka	288.2	sense	error	agent	2026-12-23	τῶν ὅπλων τὸ πολύ with the article is "the greater part of the arms", not "a large part"	40ab5f7112c6
 statesman	ka	288.3	sense	ok	agent	2026-12-23	small: τι	fb2b6f6036ea
 statesman	ka	288.4	sense	ok	agent	2026-12-23		23a98a37ec9c
 statesman	ka	288.5	sense	ok	agent	2026-12-23		72ea1c416921
@@ -599,29 +564,18 @@ statesman	ka	289.5	sense	ok	agent	2026-12-23		bc898413b8a0
 statesman	ka	290.1	sense	ok	agent	2026-12-23	small: γάρ	0759a90ff747
 statesman	ka	290.2	sense	ok	agent	2026-12-23		37a07cf1ab7c
 statesman	ka	290.3	sense	ok	agent	2026-12-23		29287750f9b1
-statesman	ka	290.4	sense	ok	agent	2026-12-23	οὐδ’ ἔξεστι is "it is not even allowed"; შეუძლია covers it	53de135a10ef
-statesman	ka	290.5	sense	error	agent	2026-12-23	οὐχ ἥκιστα is "not least, above all": with you it is especially clear (the archon king). არანაკლებ "no less" is οὐχ ἧττον, a weaker word; in 293.2 the same οὐχ ἥκιστα is განსაკუთრებით. Proposed: განსაკუთრებით	4c2a485bf332
 statesman	ka	291.1	sense	ok	agent	2026-12-23		dde8e56f553b
 statesman	ka	291.2	sense	ok	agent	2026-12-23		98176aadfe49
 statesman	ka	291.3	sense	ok	agent	2026-12-23		1e927ec6a9a6
 statesman	ka	291.4	sense	ok	agent	2026-12-23		cbdf26844abe
-statesman	ka	291.5	sense	ok	agent	2026-12-23		6815744c31a7
-statesman	ka	292.1	sense	error	agent	2026-12-23	πάντως: "in any case, whichever of these is so, nobody is wont to change its name". როგორმე is "somehow", another word: the inference "in every case" is lost. Proposed: ყოველ შემთხვევაში at the head of the clause	6815744c31a7
 statesman	ka	292.2	sense	ok	agent	2026-12-23		f8361c2ee368
 statesman	ka	292.3	sense	ok	agent	2026-12-23		f8361c2ee368
 statesman	ka	292.4	sense	ok	agent	2026-12-23		e6da3b9aedb6
-statesman	ka	292.5	sense	ok	agent	2026-12-23		301797a72981
-statesman	ka	293.1	sense	error	agent	2026-12-23	καλῶς ἀπεμνημόνευσας: "you have remembered it well" (Young Socrates has just repeated the earlier argument). გამახსენე is "you reminded me", a sense ἀπομνημονεύω does not have. Proposed: დაგიმახსოვრებია	375cbd28487a
-statesman	ka	293.2	sense	ok	agent	2026-12-23		5dab95968a72
 statesman	ka	293.3	sense	ok	agent	2026-12-23		33530ba6f2c2
 statesman	ka	293.4	sense	ok	agent	2026-12-23		e5e7e6088543
 statesman	ka	293.5	sense	ok	agent	2026-12-23		0942f9501d99
 statesman	ka	294.1	sense	ok	agent	2026-12-23		0b85e650cdd7
 statesman	ka	294.2	sense	ok	agent	2026-12-23		76d7be59bb4a
-statesman	ka	294.3	sense	ok	agent	2026-12-23		2cc92d11d1a6
-statesman	ka	294.4	sense	error	agent	2026-12-23	λεπτουργεῖν: "to do fine work, go into detail" for each one. დაჩეჩქვა is "to crush, pound": the sentence says that the trainers cannot crush each man finely. Proposed: წვრილმანებში ჩასვლა. small: τινες	32543bbbf5e2
-statesman	ka	294.5	sense	error	agent	2026-12-23	νῦν ("as they now do") has no answer; καταπαύουσι is "make them stop", while ასრულებინებენ is as easily "make them perform". Proposed: ახლა, აწყვეტინებენ	8eb545d668cc
-statesman	ka	295.1	sense	ok	agent	2026-12-23		53d5db3a74b1
 statesman	ka	295.2	sense	ok	agent	2026-12-23		1773d216e539
 statesman	ka	295.3	sense	ok	agent	2026-12-23		77f2c33dc45a
 statesman	ka	295.4	sense	ok	agent	2026-12-23		4a8da5c4d2e4
@@ -638,9 +592,6 @@ statesman	ka	297.4	sense	ok	agent	2026-12-23		36c71b348d1a
 statesman	ka	297.5	sense	ok	agent	2026-12-23		06ea1c986436
 statesman	ka	298.1	sense	ok	agent	2026-12-23		3907512fda2c
 statesman	ka	298.2	sense	ok	agent	2026-12-23		28c277037a15
-statesman	ka	298.3	sense	ok	agent	2026-12-23		62d9eedf2061
-statesman	ka	298.4	sense	error	agent	2026-12-23	εἴτε τινῶν ἰατρῶν καὶ κυβερνητῶν: "whether SOME physicians and helmsmen gave advice or others, laymen". τινῶν has no answer: the translation speaks of the physicians and helmsmen as a whole. Proposed: ზოგიერთი	a4581f06bbb5
-statesman	ka	298.5	sense	ok	agent	2026-12-23	small: γάρ	9d9b49385af3
 statesman	ka	299.1	sense	ok	agent	2026-12-23		fddb8e7d47be
 statesman	ka	299.2	sense	ok	agent	2026-12-23		f602d04da652
 statesman	ka	299.3	sense	ok	agent	2026-12-23		d6ef65a3c4b0
@@ -652,9 +603,6 @@ statesman	ka	300.3	sense	ok	agent	2026-12-23	δεύτερος πλοῦς (prove
 statesman	ka	300.4	sense	ok	agent	2026-12-23		5d67db206c32
 statesman	ka	300.5	sense	ok	agent	2026-12-23		7b02251ad1a1
 statesman	ka	301.1	sense	ok	agent	2026-12-23		37e3aadb313f
-statesman	ka	301.2	sense	ok	agent	2026-12-23		35f32d9fb159
-statesman	ka	301.3	sense	error	agent	2026-12-23	προσποιῆται: "pretends", he makes the same claim as the man who knows. თავს იჩენს is "comes to light, shows itself": the pretence is lost. Proposed: იჩემებს, რომ	ddb8e9bb5907
-statesman	ka	301.4	sense	ok	agent	2026-12-23		a5e2d0401bcb
 statesman	ka	301.5	sense	ok	agent	2026-12-23		2d18e05dbaa2
 statesman	ka	302.1	sense	ok	agent	2026-12-23		7bc46db9b93d
 statesman	ka	302.2	sense	ok	agent	2026-12-23		d9ba5f3d4440
@@ -676,9 +624,6 @@ statesman	ka	305.2	sense	ok	agent	2026-12-23		cc37d812b6fb
 statesman	ka	305.3	sense	ok	agent	2026-12-23		cc37d812b6fb
 statesman	ka	305.4	sense	ok	agent	2026-12-23		3ae79d156b16
 statesman	ka	305.5	sense	ok	agent	2026-12-23		869b5387c642
-statesman	ka	306.1	sense	ok	agent	2026-12-23		0e47446dec7a
-statesman	ka	306.2	sense	error	agent	2026-12-23	πάντα γὰρ οὖν δὴ ἀλλήλοις τά γε τῆς ἀρετῆς μόρια … φίλια (the sentence runs into 306.3): "ALL the parts of virtue are said to be friendly to one another". ყოველ შემთხვევაში "in any case" is not πάντα: "all" is lost. Proposed: ყველა	bf491c0951b1
-statesman	ka	306.3	sense	ok	agent	2026-12-23	πάντα of 306.2 belongs to μόρια here: see 306.2	05a6a1956081
 statesman	ka	306.4	sense	ok	agent	2026-12-23		71e887127009
 statesman	ka	306.5	sense	ok	agent	2026-12-23		64308cf04dab
 statesman	ka	307.1	sense	ok	agent	2026-12-23	small: που	53aa5b9eac07
@@ -723,16 +668,10 @@ statesman	ru2	260.2	sense	ok	agent	2026-12-23		0be410c941cf
 statesman	ru2	260.3	sense	ok	agent	2026-12-23		c6a6ea5e64a1
 statesman	ru2	260.4	sense	ok	agent	2026-12-23		25f5c4eb15dc
 statesman	ru2	260.5	sense	ok	agent	2026-12-23	ἕτερον stands once and is given twice («кому-нибудь другому», «иное имя»); the sense is whole	15c497c117ab
-statesman	ru2	261.1	sense	ok	agent	2026-12-23		75f4634bf200
-statesman	ru2	261.2	sense	error	agent	2026-12-23	οὐ παντάπασι χαλεπόν = "not altogether difficult": the negation limits παντάπασι; «совсем не трудно» says "not difficult at all", a greater strength	54495727f52c
-statesman	ru2	261.3	sense	ok	agent	2026-12-23		ad8a9919c769
 statesman	ru2	261.4	sense	ok	agent	2026-12-23		ca867b80dd47
 statesman	ru2	261.5	sense	ok	agent	2026-12-23		a5c072b18f1e
 statesman	ru2	262.1	sense	ok	agent	2026-12-23		31f1721326b7
 statesman	ru2	262.2	sense	ok	agent	2026-12-23		76fd96d5cad0
-statesman	ru2	262.3	sense	ok	agent	2026-12-23		c412ba569fe2
-statesman	ru2	262.4	sense	error	agent	2026-12-23	οἱ πολλοὶ τῶν ἐνθάδε, with the article, = the majority of the people here; «многие здешние» = πολλοί	07bd63975d62
-statesman	ru2	262.5	sense	ok	agent	2026-12-23		5d9aa09f30bf
 statesman	ru2	263.1	sense	ok	agent	2026-12-23		43aa86ac8f46
 statesman	ru2	263.2	sense	ok	agent	2026-12-23		88f7a29cfddb
 statesman	ru2	263.3	sense	ok	agent	2026-12-23		de80a8335fa5
@@ -751,8 +690,6 @@ statesman	ru2	265.5	sense	ok	agent	2026-12-23		0dd72253a48a
 statesman	ru2	266.1	sense	ok	agent	2026-12-23		49a74bff1920
 statesman	ru2	266.2	sense	ok	agent	2026-12-23		012b3d62f22c
 statesman	ru2	266.3	sense	ok	agent	2026-12-23		b4c1b86f4128
-statesman	ru2	266.4	sense	ok	agent	2026-12-23		f298c901b596
-statesman	ru2	266.5	sense	error	agent	2026-12-23	ἔτι in τἀνθρώπινον ἔτι μόνῳ τῷ πτηνῷ συνειληχός has no answer: man is STILL joined with the winged alone, after the four-footed are taken away	4dadfab6f142
 statesman	ru2	267.1	sense	ok	agent	2026-12-23		1ad85690175e
 statesman	ru2	267.2	sense	ok	agent	2026-12-23		1ad85690175e
 statesman	ru2	267.3	sense	ok	agent	2026-12-23		493fe844bc65
@@ -767,22 +704,10 @@ statesman	ru2	269.1	sense	ok	agent	2026-12-23		a0cdc7e51c50
 statesman	ru2	269.2	sense	ok	agent	2026-12-23		f34ed38f93f5
 statesman	ru2	269.3	sense	ok	agent	2026-12-23		7e193732ccd0
 statesman	ru2	269.4	sense	ok	agent	2026-12-23		c7baf575f120
-statesman	ru2	269.5	sense	ok	agent	2026-12-23	διὰ παντός may also be "for all time"	1d989632e2a6
-statesman	ru2	270.1	sense	error	agent	2026-12-23	πολλὰς περιόδων μυριάδας = many tens of thousands of circuits; «много тысяч» is a smaller number (262.4 has μυριάδα = десять тысяч)	368bab89b5b5
 statesman	ru2	270.2	sense	ok	agent	2026-12-23		36b17eb01d93
 statesman	ru2	270.3	sense	ok	agent	2026-12-23		6af41008eaa2
-statesman	ru2	270.4	sense	ok	agent	2026-12-23		fd0b15147228
-statesman	ru2	270.5	sense	error	agent	2026-12-23	διὰ τάχους (genitive, runs into 271.1) = "quickly", not a cause: «из-за быстроты» would be διά with the accusative. To be corrected only together with 271.1	849855a6151c
-statesman	ru2	271.1	sense	error	agent	2026-12-23	διὰ τάχους (begins in 270.5) = "quickly": the body quickly and without trace perished in a few days; not «из-за быстроты». To be corrected only together with 270.5	3939650dfb74
-statesman	ru2	271.2	sense	error	agent	2026-12-23	τελευτώσῃ τῇ προτέρᾳ περιφορᾷ (dative) goes with ἐγειτόνουν, τὸν ἑξῆς χρόνον is the time during which: in the time that followed they bordered on the end of the former revolution. The translation puts them at the end of the former one, as neighbours of the following time. With 271.1 the corrected text reads «которые к концу прежнего кругового движения примыкали в последующее время»	f64a1ba22aad
-statesman	ru2	271.3	sense	ok	agent	2026-12-23		41ca0cd915db
-statesman	ru2	271.4	sense	error	agent	2026-12-23	ὅλης is feminine and belongs to τῆς κυκλήσεως: the god ruled the rotation, caring for it as a whole; «заботясь о целом» makes it the universe	86d2c0803b8b
-statesman	ru2	271.5	sense	ok	agent	2026-12-23		a64d03374bf6
 statesman	ru2	272.1	sense	ok	agent	2026-12-23		730af9be0fa1
 statesman	ru2	272.2	sense	ok	agent	2026-12-23		8e63109f78b6
-statesman	ru2	272.3	sense	ok	agent	2026-12-23	small: τινά with δύναμιν	f336159d6f7d
-statesman	ru2	272.4	sense	error	agent	2026-12-23	ποτέρως = in which of the two ways (for philosophy or for idle tales); «каким образом» = πῶς, the choice between two is lost	1735e46461e1
-statesman	ru2	272.5	sense	ok	agent	2026-12-23		b0bf22b31cb1
 statesman	ru2	273.1	sense	ok	agent	2026-12-23	ἀρχῆς τε καὶ τελευτῆς ἐναντίαν ὁρμήν: another reading "the opposed impulse of beginning and end"	3629678b9a7f
 statesman	ru2	273.2	sense	ok	agent	2026-12-23		f21125830619
 statesman	ru2	273.3	sense	ok	agent	2026-12-23		69703d34fe7b
@@ -791,9 +716,6 @@ statesman	ru2	273.5	sense	ok	agent	2026-12-23		6bbaa4efa9b4
 statesman	ru2	274.1	sense	ok	agent	2026-12-23		c03319b9ee04
 statesman	ru2	274.2	sense	ok	agent	2026-12-23		887db5119df5
 statesman	ru2	274.3	sense	ok	agent	2026-12-23		405bb6377af0
-statesman	ru2	274.4	sense	ok	agent	2026-12-23		0500436c273f
-statesman	ru2	274.5	sense	error	agent	2026-12-23	πλέον ἢ τότε: сравнительная степень передана превосходной, «обширнейшая, чем» не согласуется; предлагается «более обширная»	5ec182e49f32
-statesman	ru2	275.1	sense	ok	agent	2026-12-23		ea73d19fd060
 statesman	ru2	275.2	sense	ok	agent	2026-12-23		0fae0e49a046
 statesman	ru2	275.3	sense	ok	agent	2026-12-23		8a6f23626fb9
 statesman	ru2	275.4	sense	ok	agent	2026-12-23		ec0aa0defc22
@@ -822,9 +744,6 @@ statesman	ru2	280.1	sense	ok	agent	2026-12-23		d0e68500b1b7
 statesman	ru2	280.2	sense	ok	agent	2026-12-23		4849124df56a
 statesman	ru2	280.3	sense	ok	agent	2026-12-23		a94f15933317
 statesman	ru2	280.4	sense	ok	agent	2026-12-23		a94f15933317
-statesman	ru2	280.5	sense	ok	agent	2026-12-23		012e5a4d1736
-statesman	ru2	281.1	sense	error	agent	2026-12-23	τοὐναντίον ὑφῇ δρᾶν: ὑφῇ — дательный при τοὐναντίον («противоположное ткани/тканью-процессу»), а «делает противоположное тканью» читается как творительный орудия; дальше в секции τῆς ὑφῆς = «к ткани»	0c7bfd20b5c3
-statesman	ru2	281.2	sense	ok	agent	2026-12-23		414809e6874a
 statesman	ru2	281.3	sense	ok	agent	2026-12-23		e189f6cb3d03
 statesman	ru2	281.4	sense	ok	agent	2026-12-23		e189f6cb3d03
 statesman	ru2	281.5	sense	ok	agent	2026-12-23		95ea8691af30
@@ -850,15 +769,9 @@ statesman	ru2	285.4	sense	ok	agent	2026-12-23		5d32dde54df0
 statesman	ru2	285.5	sense	ok	agent	2026-12-23		9fbfa0cd76c6
 statesman	ru2	286.1	sense	ok	agent	2026-12-23		d3c58d2e3c2c
 statesman	ru2	286.2	sense	ok	agent	2026-12-23	small: περὶ τούτων («об этом») не передано, смысл цел	99b43a19e6a9
-statesman	ru2	286.3	sense	ok	agent	2026-12-23		c187bfb55159
-statesman	ru2	286.4	sense	error	agent	2026-12-23	ὡς ἂν ῥᾷστα καὶ τάχιστα εὕροιμεν: превосходная степень передана сравнительной; предлагается «легче всего и быстрее всего»	64345a0f754a
-statesman	ru2	286.5	sense	ok	agent	2026-12-23		321708456f65
 statesman	ru2	287.1	sense	ok	agent	2026-12-23		259c2d50ad7b
 statesman	ru2	287.2	sense	ok	agent	2026-12-23		c207a345edb9
 statesman	ru2	287.3	sense	ok	agent	2026-12-23		be37f3c2b314
-statesman	ru2	287.4	sense	ok	agent	2026-12-23		6d3fd659e1f0
-statesman	ru2	287.5	sense	error	agent	2026-12-23	ἐμπύροις καὶ ἀπύροις — дательные множественного в одном ряду с ξηροῖς καὶ ὑγροῖς (для чего изготовлен сосуд: для того, что на огне и без огня), а не определение к εἶδος ἀγγεῖον; «обжигаемый» прибавлено, «обжигаемый без огня» бессмысленно	2b0dd014078f
-statesman	ru2	288.1	sense	ok	agent	2026-12-23		757130f6a6b4
 statesman	ru2	288.2	sense	ok	agent	2026-12-23		0d9b1e91b5a6
 statesman	ru2	288.3	sense	ok	agent	2026-12-23		782f1e526407
 statesman	ru2	288.4	sense	ok	agent	2026-12-23		11f71d1ad99e
@@ -893,12 +806,6 @@ statesman	ru2	294.2	sense	ok	agent	2026-12-23		12256e2edfdc
 statesman	ru2	294.3	sense	ok	agent	2026-12-23		59f28b0885cf
 statesman	ru2	294.4	sense	ok	agent	2026-12-23	small: τινες	41818dabd2e9
 statesman	ru2	294.5	sense	ok	agent	2026-12-23		aef95541a354
-statesman	ru2	295.1	sense	ok	agent	2026-12-23		710a80b9f469
-statesman	ru2	295.2	sense	error	agent	2026-12-23	τοὺς λεχθέντας τούτους νόμους: аорист λεχθέντας — «эти упомянутые (о которых была речь) законы», а не λεγομένους «так называемые»; предлагается: эти упомянутые законы	d8fa283982dc
-statesman	ru2	295.3	sense	ok	agent	2026-12-23		42bbe8f78d86
-statesman	ru2	295.4	sense	ok	agent	2026-12-23		2c85a20f9839
-statesman	ru2	295.5	sense	error	agent	2026-12-23	γέλως … τῶν τοιούτων νομοθετημάτων: родительный объекта — смех над такими узаконениями; «посмешищем для таких узаконений» делает узаконения теми, кто смеётся; предлагается: величайшей насмешкой над такими узаконениями	bca56053d088
-statesman	ru2	296.1	sense	ok	agent	2026-12-23	возможно и иное чтение: ἕκαστον — подлежащее («каждый должен законодательствовать, убедив свой город»)	a1c44b22da1c
 statesman	ru2	296.2	sense	ok	agent	2026-12-23		1846011ba2f6
 statesman	ru2	296.3	sense	ok	agent	2026-12-23		56aba5eb6479
 statesman	ru2	296.4	sense	ok	agent	2026-12-23		54648737d59b
@@ -943,15 +850,9 @@ statesman	ru2	304.2	sense	ok	agent	2026-12-23		19735bb4ca0d
 statesman	ru2	304.3	sense	ok	agent	2026-12-23		80625dfaf37b
 statesman	ru2	304.4	sense	ok	agent	2026-12-23		ce3441db02eb
 statesman	ru2	304.5	sense	ok	agent	2026-12-23	small: ἑκάστοις	b1b2734dc318
-statesman	ru2	305.1	sense	error	agent	2026-12-23	οὐκ εἰκός: Сократ Младший соглашается («да, это было бы неправдоподобно» — признать его политическим); одно «Неправдоподобно» после «мы не признаем» читается как возражение; предлагается: Да, это было бы неправдоподобно.	4825bbc05940
-statesman	ru2	305.2	sense	ok	agent	2026-12-23		6135aa8453a7
-statesman	ru2	305.3	sense	error	agent	2026-12-23	ὑπηρέτιν ἐκείνης: ἐκείνης — женский род, относится к βασιλικήν (царская сила); «того» не к чему отнести, кроме законодателя; предлагается: служанкой той	6135aa8453a7
 statesman	ru2	305.4	sense	ok	agent	2026-12-23		665628df7320
 statesman	ru2	305.5	sense	ok	agent	2026-12-23		76a80faf1b11
 statesman	ru2	306.1	sense	ok	agent	2026-12-23		d8db71f96360
-statesman	ru2	306.2	sense	ok	agent	2026-12-23		8c8a0616fef3
-statesman	ru2	306.3	sense	error	agent	2026-12-23	παντὸς μᾶλλον — «несомненно, вернее всего прочего»; русское «скорее всего» значит «вероятно», то есть другую степень уверенности; предлагается: или они несомненно в чём-то отличаются	b1bab5381172
-statesman	ru2	306.4	sense	ok	agent	2026-12-23		c14ed74e8453
 statesman	ru2	306.5	sense	ok	agent	2026-12-23		e0b864fb4a6b
 statesman	ru2	307.1	sense	ok	agent	2026-12-23		7f3b42e4cba0
 statesman	ru2	307.2	sense	ok	agent	2026-12-23		ec5d73a3f0c7
@@ -960,7 +861,6 @@ statesman	ru2	307.4	sense	ok	agent	2026-12-23		ab3d017de0e3
 statesman	ru2	307.5	sense	ok	agent	2026-12-23		909ee1eedfcd
 statesman	ru2	308.1	sense	ok	agent	2026-12-23		909ee1eedfcd
 statesman	ru2	308.2	sense	ok	agent	2026-12-23		c56e53dcd86a
-statesman	ru2	308.3	sense	error	agent	2026-12-23	εἴ τίς που … ἢ πᾶσα …: косвенный вопрос при λάβωμεν («составляет ли какое-нибудь … или же всякое …»), а не условие; «Если» оставляет условие без ответа; предлагается вопрос с «ли»	df817f5998d9
 statesman	ru2	308.4	sense	ok	agent	2026-12-23		fb539b9c44a4
 statesman	ru2	308.5	sense	ok	agent	2026-12-23		c3120e50d459
 statesman	ru2	309.1	sense	ok	agent	2026-12-23		3fedebbe5f6c
@@ -976,3 +876,103 @@ statesman	ru2	310.5	sense	ok	agent	2026-12-23		28e206214579
 statesman	ru2	311.1	sense	ok	agent	2026-12-23		557319f3e8aa
 statesman	ru2	311.2	sense	ok	agent	2026-12-23		434cf5298cfe
 statesman	ru2	311.3	sense	ok	agent	2026-12-23	[ὥστ’ εἶναι κοινόν] в скобках, не переведено — верно	434cf5298cfe
+statesman	ka	257.2	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): მოგიკითხავ → პასუხს მოგთხოვ	fc18f8dac0e2
+statesman	ka	257.3	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	fc18f8dac0e2
+statesman	ka	262.3	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	4efc643f56e2
+statesman	ka	262.4	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): მრავალნი → უმეტესნი	9372ad4d9caf
+statesman	ka	262.5	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	922d502a60cf
+statesman	ka	263.3	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): უფრო მეტად → უმეტესად	4fb2ac2a1b90
+statesman	ka	263.4	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	4fb2ac2a1b90
+statesman	ka	263.5	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): შეცდა → ხდებოდა შეცდომა	2df52215057d
+statesman	ka	266.2	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	c54c4152ffbf
+statesman	ka	266.3	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): სახელგანთქმულს → რომ გაითქვამდა სახელს	511ab897394c
+statesman	ka	266.4	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): უმცირესი → უფრო მცირე	f74bbfd9d12f
+statesman	ka	266.5	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	9b5ae1584259
+statesman	ka	267.5	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): საერთოდ → ერთობლივად	86107e4cfd0d
+statesman	ka	268.1	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	dc60ba088187
+statesman	ka	269.2	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): სრულიად ბევრისგან → ძალიან ბევრისგანაც	db7607737c9a
+statesman	ka	269.3	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	c042d1ffa203
+statesman	ka	272.2	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	c0b9c1b2f274
+statesman	ka	272.3	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): ახლანდელთაგან ათასგზის განსხვავდებოდნენ ბედნიერებით → ახლანდელთ ათასგზის აღემატებოდნენ ბედნიერებით	dc593aa1677e
+statesman	ka	272.4	sense	ok	agent	2026-12-23	small: γάρ	ad0d53081e55
+statesman	ka	273.4	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	94eca49e5a52
+statesman	ka	273.5	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): აწესრიგებს და, გამოსწორებული, უკვდავად → აწესრიგებს და, გამოასწორებს რა, უკვდავად	01aac1946872
+statesman	ka	274.1	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	1c59b17c06cc
+statesman	ka	277.1	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): შენთან ერთად საერთოდ უნდა → შენთან ერთად, ერთობლივად, უნდა	e53e2b1df294
+statesman	ka	277.2	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	5c74f1864dc5
+statesman	ka	284.2	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	e73634924e04
+statesman	ka	284.3	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): იმაზე უფრო დიდია → იმაზე კიდევ უფრო დიდია	54af57c807c1
+statesman	ka	285.2	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	bcd2ebcf9484
+statesman	ka	285.3	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): გვახსოვდეს, რომ ვამბობთ, თუ რანი არიან ისინი → გვახსოვდეს, რანი არიან ისინი, როგორც ვამბობთ	93b15329c5b3
+statesman	ka	285.4	sense	ok	agent	2026-12-23	small: the second μᾶλλον, carried by the question with თუ	d98d2308994f
+statesman	ka	285.5	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): შესაცნობი შეგრძნებადი → შესაცნობი რაღაც შეგრძნებადი	b8522fd495e9
+statesman	ka	286.1	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	03dd73684c57
+statesman	ka	286.2	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): არანაკლებ სწორედ → უპირველესად სწორედ	68b24409d069
+statesman	ka	286.3	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): წინანდელი ყველაფერი ჩვენ ორს ამის გამო ითქვა → წინანდელი ჩვენ ორის მიერ ყველა ამის გამო ითქვა	e28edca62826
+statesman	ka	286.4	sense	ok	agent	2026-12-23	small: πολύ	3738a8c1f269
+statesman	ka	288.2	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): იარაღის დიდი ნაწილი → იარაღის უმეტესი ნაწილი	f7c9d213ed55
+statesman	ka	290.4	sense	ok	agent	2026-12-23	οὐδ’ ἔξεστι is "it is not even allowed"; შეუძლია covers it	03a56fd356b2
+statesman	ka	290.5	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): არანაკლებ ცხადია → განსაკუთრებით ცხადია	ae03ebf6dea5
+statesman	ka	291.5	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	b18eb2351443
+statesman	ka	292.1	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): მის სახელს არავინ არის ჩვეული, რომ როგორმე შეცვალოს → ყოველ შემთხვევაში, მის სახელს არავინ არის ჩვეული, რომ შეცვალოს	b18eb2351443
+statesman	ka	292.5	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	584838486b81
+statesman	ka	293.1	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): კარგად გამახსენე → კარგად დაგიმახსოვრებია	7350e2de825c
+statesman	ka	293.2	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	46a7558a898c
+statesman	ka	294.3	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	1f11e6416ecf
+statesman	ka	294.4	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): წვრილად დაჩეჩქვა → წვრილმანებში ჩასვლა	214ee12f7b6b
+statesman	ka	294.5	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): ტოლ შრომას აძლევენ და ერთდროულად აწყებინებენ და ერთდროულად ასრულებინებენ → ახლა ტოლ შრომას აძლევენ, ერთდროულად აწყებინებენ და ერთდროულად აწყვეტინებენ	b086e0c1973a
+statesman	ka	295.1	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	06345386750e
+statesman	ka	298.3	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	41388055c0b2
+statesman	ka	298.4	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): ექიმები და მესაჭეები ურჩევდნენ → ზოგიერთი ექიმი და მესაჭე ურჩევდა	3c663732d06a
+statesman	ka	298.5	sense	ok	agent	2026-12-23	small: γάρ	186666835471
+statesman	ka	301.2	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	b1b962ab151a
+statesman	ka	301.3	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): მცოდნესავით თავს იჩენს, თითქოს → მცოდნესავით იჩემებს, რომ	12935284a010
+statesman	ka	301.4	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	f9c804faccb0
+statesman	ka	306.1	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	680d79820888
+statesman	ka	306.2	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): რადგან ყოველ შემთხვევაში → რადგან ყველა	5768678f38a4
+statesman	ka	306.3	sense	ok	agent	2026-12-23	πάντα of 306.2 belongs to μόρια here: see 306.2	38b20f760dd3
+statesman	ru2	261.1	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	eb7e78d6b57c
+statesman	ru2	261.2	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): совсем не трудно → не так уж трудно	f199e78c2cf8
+statesman	ru2	261.3	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	255add836491
+statesman	ru2	262.3	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	a50ee9b2522d
+statesman	ru2	262.4	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): распределяют многие здешние → распределяет большинство здешних	67501574c127
+statesman	ru2	262.5	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	a54bf49d0076
+statesman	ru2	266.4	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	319be4b9553f
+statesman	ru2	266.5	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): человеческое оказалось → человеческое всё ещё оказывается	3cc7642ec20d
+statesman	ru2	269.5	sense	ok	agent	2026-12-23	διὰ παντός may also be "for all time"	9a65c5bd3d38
+statesman	ru2	270.1	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): много тысяч круговоротов → много десятков тысяч круговоротов	b4bd34336069
+statesman	ru2	270.4	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	362bf9698ff2
+statesman	ru2	270.5	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): претерпевания, из-за → претерпевания,	6b645d873d44
+statesman	ru2	271.1	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): быстроты незаметно → быстро и незаметно	d2ad3154ab06
+statesman	ru2	271.2	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): соседствовали с последующим временем → примыкали в последующее время	2f79be320802
+statesman	ru2	271.3	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	e1c1d40f874e
+statesman	ru2	271.4	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): заботясь о целом, правил прежде всего самим круговращением → правил прежде всего самим круговращением, заботясь о нём целиком	18d28ac75b80
+statesman	ru2	271.5	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	5098063f7fc6
+statesman	ru2	272.3	sense	ok	agent	2026-12-23	small: τινά with δύναμιν	d1092c2fb2ef
+statesman	ru2	272.4	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): каким образом тогдашние → каким из двух образов тогдашние	f5cd8364cb4e
+statesman	ru2	272.5	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	a75045e077cb
+statesman	ru2	274.4	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	af096b661a31
+statesman	ru2	274.5	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): обширнейшая, чем → более обширная, чем	03b10cbe8d6e
+statesman	ru2	275.1	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	6be6d7d34c09
+statesman	ru2	280.5	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	1f4bb6506289
+statesman	ru2	281.1	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): тканью. → ткани.	58d0a8e3ae4b
+statesman	ru2	281.2	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	53fc05a1ee34
+statesman	ru2	286.3	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	3e694babe07f
+statesman	ru2	286.4	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): легче и быстрее его найти → легче всего и быстрее всего его найти	5dbc1640b633
+statesman	ru2	286.5	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	2af222ac8df5
+statesman	ru2	287.4	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	c41027929b44
+statesman	ru2	287.5	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): обжигаемый на огне и без огня → для того, что на огне и что без огня	d882003cf3e8
+statesman	ru2	288.1	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	a8671b50b37d
+statesman	ru2	295.1	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	8f5ca58cd0f5
+statesman	ru2	295.2	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): эти так называемые законы → эти упомянутые законы	f7bdbb0d94ad
+statesman	ru2	295.3	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	add6a0e2ab89
+statesman	ru2	295.4	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	f15223b675e4
+statesman	ru2	295.5	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): величайшим посмешищем для таких узаконений → величайшей насмешкой над такими узаконениями	779b8650065d
+statesman	ru2	296.1	sense	ok	agent	2026-12-23	возможно и иное чтение: ἕκαστον — подлежащее («каждый должен законодательствовать, убедив свой город»)	bc47f969cce1
+statesman	ru2	305.1	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): Неправдоподобно. → Да, это было бы неправдоподобно.	849aff189022
+statesman	ru2	305.2	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	c2facf2c85d4
+statesman	ru2	305.3	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): служанкой того → служанкой той	c2facf2c85d4
+statesman	ru2	306.2	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	a944ff73d1fe
+statesman	ru2	306.3	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): или скорее всего они в чём-то отличаются → или они несомненно в чём-то отличаются	d36c3bba8fbd
+statesman	ru2	306.4	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	6536744ebe7b
+statesman	ru2	308.3	sense	ok	agent	2026-12-23	corrected (corrected after the first reader, second reader agent agrees): Если какое-нибудь из соединяющих знаний что бы то ни было из своих произведений, хотя бы самое пустячное, добровольно составляет → Составляет ли какое-нибудь из соединяющих знаний добровольно что бы то ни было из своих произведений, хотя бы самое пустячное,	2a96ea5ff414
