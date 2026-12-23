@@ -10,10 +10,13 @@ Rule: the case of the word the preposition governs, not of the first word with a
   * postpositive particles (δέ, μέν, γάρ ...) are skipped; punctuation, a finite verb or another preposition end the search;
   * anastrophe (τούτων πέρι), numerals and adverbs right after the preposition also need a decision.
 Reviewed decisions: tools/prep_case_fixes.tsv. Undecided ambiguous places get no mark.
+A reviewed line whose word is not in the section stops the run; nothing is written.
 """
-import json, glob, os, re, unicodedata
+import json, glob, os, re, sys, unicodedata
 
 here = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, here)
+from token_select import number, write_all
 N = lambda s: unicodedata.normalize('NFC', s)
 PR = json.load(open(os.path.join(here, '..', 'data', 'preps.json'), encoding='utf-8'))
 MC = {k: ''.join(c for c in 'gda' if v.get(c)) for k, v in PR.items()}
@@ -28,8 +31,10 @@ FX = {}
 for line in open(os.path.join(here, 'prep_case_fixes.tsv'), encoding='utf-8'):
     if line.strip() and not line.startswith('#'):
         t, sec, form, v = [N(x) for x in line.rstrip('\n').split('|')]
-        f, n = form.rsplit('#', 1)
-        FX[(t, sec, f, int(n))] = '' if v == '-' else v
+        try: f, n = number(form)
+        except ValueError as e: sys.exit(f'prep_case_fixes.tsv: {line.strip()}: {e}')
+        if not n or (t, sec, f, n) in FX: sys.exit(f'prep_case_fixes.tsv: {line.strip()}: ' + ('a second line for this word' if n else 'the word needs its number, FORM#n'))
+        FX[(t, sec, f, n)] = '' if v == '-' else v
 
 
 def case(p):
@@ -84,7 +89,7 @@ def auto(d, i, lem, pa):
 
 
 def run():
-    tot = fx = 0
+    tot = fx = 0; new = {}; there = set(); used = set(); texts = set()
     for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         try:
             d = json.load(open(f, encoding='utf-8'))
@@ -94,6 +99,7 @@ def run():
             continue
         t = os.path.basename(f)[:-5]
         W = d['W']
+        texts.add(t)
         pa = [''] * len(W)
         loc = {}
         for pg in d['pages']:
@@ -108,6 +114,7 @@ def run():
                     pos = k + len(fm)
                     seen[fm] = seen.get(fm, 0) + 1
                     loc[i] = (f'{pg[0]}.{sc[0]}', fm, seen[fm])
+                    there.add((t, *loc[i]))
                 pa[b - 1] = txt[pos:] + '¶'
         pc = {}
         for i, w in enumerate(W):
@@ -117,14 +124,19 @@ def run():
             sec, fm, n = loc.get(i, ('', N(w[0]), 0))
             k = (t, sec, fm, n)
             if k in FX:
-                c = FX[k]; fx += 1
+                c = FX[k]; fx += 1; used.add(k)
             else:
                 c = auto(d, i, lem, pa) or ''
             pc[str(i)] = c
             tot += 1
         if d.get('PC') != pc:
             d['PC'] = pc
-            json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+            new[f] = d
+    lost = [k for k in FX if k[0] in texts and k not in there]
+    if lost: sys.exit(f'prep_case_fixes.tsv: no such word, nothing written: {lost}')
+    write_all(new)
+    for k in FX:
+        if k[0] in texts and k not in used: print('  reviewed line without effect (no longer a preposition of several cases):', *k)
     print('preposition cases', tot, 'reviewed', fx, 'of', len(FX))
 
 

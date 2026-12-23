@@ -11,6 +11,9 @@ here = os.path.dirname(os.path.abspath(__file__))
 ka = json.load(open(os.path.join(here, 'gloss_ka.json'), encoding='utf-8'))
 import sys as _sys; _sys.path.insert(0, here)
 from lemma_entries import EIMI_HOMOGRAPH as _EIMI_HOMOGRAPH
+from token_select import number
+for _l in open(os.path.join(here, 'token_fixes.tsv'), encoding='utf-8'):      # a number that is none (#0, #-1) stops the run before anything is written
+    if _l.strip() and _l[0] != '#': number(_l.split('|')[2])
 _NEWKA = json.load(open(os.path.join(here, 'lemma_new.json'), encoding='utf-8'))
 ru = json.load(open(os.path.join(here, 'gloss_ru_fixes.json'), encoding='utf-8'))
 en = json.load(open(os.path.join(here, 'gloss_en_fixes.json'), encoding='utf-8'))
@@ -370,7 +373,7 @@ def _critical_signs(report):
       if sc is None: continue
       op, cl = ('[', ']') if sign == 'deleted' else ('⟨', '⟩')
       if ' within ' in status:                                        # part of a word added: Ἀγάθων⟨ος⟩ (Smp. 176b), ἂ⟨ν⟩ (Prt. 316c)
-          form, _, nth = status.split(' within ')[1].partition('#'); assert form.endswith(words)
+          form, nth = number(status.split(' within ')[1]); assert form.endswith(words)
           ms = list(re.finditer(r'(?<![\w’])' + re.escape(form) + r'(?![\w’])', sc[1])); marked = form[:-len(words)] + op + words + cl
           if marked in sc[1]: continue
           if len(ms) < int(nth or 1): print('critical sign: not found', t, sec, sign, words) if report else None; continue
@@ -378,7 +381,7 @@ def _critical_signs(report):
           json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); continue
       if any(x[0] == t and x[1] == sec and op + words + cl in x[3] and op + words + cl not in x[2] for x in _BROUGHT): continue
       prev = status[len('in our text after '):] if 'after' in status else ''
-      prev, _, nth = prev.partition('#'); nth = int(nth or 1)       # "after τοῦ#2" = the 2nd place of the section with the same words
+      prev, nth = number(prev) if prev else ('', 1); nth = nth or 1       # "after τοῦ#2" = the 2nd place of the section with the same words
       txt = unicodedata.normalize('NFC', sc[1])
       _w = r'[\[⟨]?' + re.escape(words) + r'[\]⟩]?'                    # the words with or without the sign already shown
       ms = list(re.finditer((r'(?<!\S)' + re.escape(prev) + r'\s+' if prev else r'^\s*') + r'(' + _w + r')(?![\w’])', txt))
@@ -390,7 +393,7 @@ def _critical_signs(report):
 _critical_signs(False)
 
 # ---------- corrections of the Greek text itself (tools/text_corrections.tsv; EDITORIAL.md) ----------
-from insert_tokens import insert_tokens, insert_section, add_marks
+from insert_tokens import insert_tokens, insert_section, add_marks, place
 for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
     if not line.strip() or line.startswith('#'):
         continue
@@ -414,12 +417,7 @@ for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
         if ins:
             # words missing from the text get tokens of their own (their cards: tools/token_fixes.tsv);
             # every later word index (sections, PC) moves along
-            if ins.startswith('at the start: '): pos, new_words = a - 1, ins[len('at the start: '):].split()
-            else:
-                m = re.match(r'after (\S+?)(?:#(\d+))?: (.+)$', ins)
-                anc, nth, new_words = m.group(1), int(m.group(2) or 1), m.group(3).split()
-                occ = [i for i in range(a - 1, b) if unicodedata.normalize('NFC', d['W'][i][0]) == anc]
-                pos = occ[nth - 1] + 1
+            pos, new_words = place(d, sc, ins)      # a repeated form needs #n
             insert_tokens(d, pos, new_words, sc)
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print('text correction', t, sec, orig, '->', corr)

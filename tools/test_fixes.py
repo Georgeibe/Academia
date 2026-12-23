@@ -2,7 +2,7 @@
 """Regression tests for single fixes of the tools (each case names the defect it guards against).
 The stage journal has its own tests (test_stages.py), alt_forms.py its own (test_alt_forms.py)."""
 import importlib.util, json, os, shutil, subprocess, sys, tempfile
-here = os.path.dirname(os.path.abspath(__file__)); fails = []; N = [0]
+here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); fails = []; N = [0]
 def ok(name, cond, out=''):
     N[0] += 1
     if not cond: fails.append(f'{name}  {str(out)[-300:]}')
@@ -119,5 +119,98 @@ try:
     ok('F8 Ἧι = ᾗ', cmp('ᾗ ἄρα', 'Ἧι ἄρα') == [])
     MS = mod('ms', os.path.join(here, 'eval', 'missing_signs.py')); ok('F9 missing_signs.py lists absent bracketed words and displaced signs', [x[2] for x in MS.audit('α β ⟨γ⟩ δ', 'α ⟦κ⟧ β γ ⟨δ⟩')] == ['absent', 'no sign', 'sign at another place'], MS.audit('α β ⟨γ⟩ δ', 'α ⟦κ⟧ β γ ⟨δ⟩'))
     ag = open(os.path.join(here, 'apply_glosses.py'), encoding='utf8').read(); ok('F5 heading of ὀρφανία has its genitive', "'ὀρφανία': 'ὀρφανία, ας, ἡ'" in ag)
+    # mark_fixes.py and every tool that resolves FORM#n (audit of December 23, 2026, finding 10): a line means one word or nothing is written
+    [shutil.copy(os.path.join(here, x), os.path.join(T, 'tools', x)) for x in ('mark_fixes.py', 'token_select.py', 'hortative.py', 'provenance.py', 'insert_tokens.py', 'constructions_rules.py', 'constructions.py', 'prep_cases.py', 'word_class.py', 'provenance_tables.py')]
+    def text(C, s='α β α γ ἂν β', **k): f = s.split(); return dict({'W': [[x, 0, 0, '', ''] for x in f], 'L': [['x', 'x', 'verb', '', '', 1, '']], 'P': [['x', 'x', 'x']], 'pages': [['1', [[1, s, [1, len(f)]]]]], 'C': C}, **k)
+    def tool(prog, *a): r = subprocess.run([sys.executable, os.path.join(T, 'tools', prog), *a], capture_output=True, text=True); return r.returncode, r.stdout + r.stderr
+    raw = lambda t: open(os.path.join(T, f'data/{t}.json'), encoding='utf8').read()
+    def marks(C, *lines, other=None):
+        """one run over two texts: demo with these marks and lines, zeta with `other`; → code, output, marks of demo, was anything written"""
+        w('data/demo.json', text(C)); w('data/alpha.json', text([])); w('data/zeta.json', text([])); was = raw('demo'), raw('alpha'), raw('zeta')
+        w('tools/mark_fixes.tsv', '# c\n' + ''.join('\t'.join(('demo', '1.1') + l) + '\n' for l in lines) + (other or '')); rc, out = tool('mark_fixes.py')
+        return rc, out, json.loads(raw('demo'))['C'], was != (raw('demo'), raw('alpha'), raw('zeta'))
+    M = lambda *a: (*a, *[''] * (5 - len(a)), 'a reason'); K = [0, 'aci', [1], [3]]; LF = os.listdir(os.path.join(T, 'data'))
+    rc, out, C, ch = marks([], M('add', 'aci', 'γ', 'α#2', 'β#1')); ok('F20 a line with numbers: the mark stands on that word', rc == 0 and C == [[3, 'aci', [2], [1]]], (out, C))
+    for name, l in (('the marked word', M('add', 'aci', 'α', 'γ')), ('a member', M('add', 'aci', 'γ', 'α')), ('the governor', M('add', 'aci', 'γ', '', 'β'))):
+        rc, out, C, ch = marks([], l); ok(f'F20 {name} stands twice in the section and has no #n → refused, nothing written (ὥστε, An. 2.2.17, 4.1.17: the wrong one was taken)', rc == 1 and not ch and '#n' in out, (out, C))
+    for bad in ('α#0', 'α#-1', 'α#+1', 'α#1x', 'α#', 'α#01', 'α#1#2', 'α#²'):
+        rc, out, C, ch = marks([], M('add', 'aci', bad)); ok(f'F20 {bad}: no such number (js[-1] was the last word)', rc == 1 and not ch and 'Traceback' not in out, (out, C))
+    rc, out, C, ch = marks([], M('add', 'aci', 'α#3')); ok('F20 a number beyond the last word', rc == 1 and not ch, out)
+    rc, out, C, ch = marks([K], M('add', 'aci', 'α#1', 'γ')); ok('F21 add on a word that has another mark of this code → refused (ἂν λειφθείη, An. 3.1.2, lost its own ἄν)', rc == 1 and not ch and 'drop' in out, (out, C))
+    rc, out, C, ch = marks([K], M('drop', 'aci', 'α#1', 'β#1', 'γ'), M('add', 'aci', 'α#1', 'γ')); ok('F21 drop + add replaces', rc == 0 and C == [[0, 'aci', [3], []]], (out, C))
+    rc, out = tool('mark_fixes.py'); rc2, o2 = tool('mark_fixes.py', '--check'); ok('F21 … and a second run changes nothing', rc == rc2 == 0 and json.loads(raw('demo'))['C'] == [[0, 'aci', [3], []]], out + o2)
+    rc, out, C, ch = marks([], M('add', 'aci', 'α#1', 'γ'), M('add', 'aci', 'α#1', 'β#2')); ok('F21 two add lines for one word and code → refused (the later one won in silence, An. 6.3.19)', rc == 1 and not ch, (out, C))
+    rc, out, C, ch = marks([], M('add', 'aci', 'α#1', 'γ'), M('also', 'aci', 'α#1', 'β#2')); rc2, o2 = tool('mark_fixes.py', '--check'); ok('F21 "also": two constructions of one word and code, on purpose', rc == rc2 == 0 and C == [[0, 'aci', [3], []], [0, 'aci', [5], []]], (out, o2, C))
+    rc, out, C, ch = marks([K], M('also', 'aci', 'α#1', 'β#2')); ok('F21 "also" keeps the mark of the tree', rc == 0 and len(C) == 2 and K in C, (out, C))
+    rc, out, C, ch = marks([], M('add', 'aci', 'α#1', 'γ'), M('add', 'aci', 'α#1', 'γ')); ok('F21 the same line twice → refused', rc == 1 and not ch, out)
+    K2 = [0, 'aci', [1], [4]]
+    rc, out, C, ch = marks([K, K2], M('drop', 'aci', 'α#1', 'β#1', 'ἂν')); ok('F22 drop looks at the governor', rc == 0 and C == [K], (out, C))
+    rc, out, C, ch = marks([K, K2], M('drop', 'aci', 'α#1')); ok('F22 drop that would hit two marks → refused', rc == 1 and not ch, (out, C))
+    rc, out, C, ch = marks([K], M('drop', 'aci', 'α#1', 'β#1', 'ἂν')); ok('F22 drop naming another governor than the mark has → refused, not passed over', rc == 1 and not ch, (out, C))
+    rc, out, C, ch = marks([K], M('drop', 'aci', 'α#1', '-')); ok('F22 "-" = a mark without members', rc == 1 and not ch, (out, C))
+    rc, out, C, ch = marks([K], M('drop', 'aci', 'α#1')); ok('F22 drop without members, one mark', rc == 0 and C == [], (out, C))
+    good = lambda t: '\t'.join((t, '1.1') + M('add', 'aci', 'γ', 'α#1')) + '\n'
+    for name, bad in (('a wrong word', M('add', 'aci', 'ζ')), ('an unknown code', M('add', 'acii', 'γ')), ('an unknown action', M('put', 'aci', 'γ')), ('no reason', ('add', 'aci', 'γ', '', '', ''))):
+        rc, out, C, ch = marks([], bad, other=good('alpha') + good('zeta')); ok(f'F23 {name} in one text → no text is written', rc == 1 and not ch, out)
+    rc, out, C, ch = marks([], M('add', 'aci', 'γ'), other=good('alpha') + good('nosuch')); ok('F23 a text that does not exist → said so, no text is written', rc == 1 and not ch and 'Traceback' not in out, out)
+    ok('F23 no temporary file is left in data/', set(os.listdir(os.path.join(T, 'data'))) - set(LF) <= {'alpha.json', 'zeta.json'}, os.listdir(os.path.join(T, 'data')))
+    import token_select as TS
+    if hasattr(TS, 'write_all'):
+        P = [os.path.join(T, f'data/{t}.json') for t in ('alpha', 'zeta')]; was = [open(p).read() for p in P]
+        try: TS.write_all({P[0]: {'a': 1}, P[1]: {'a': {1}}}); r = 0
+        except TypeError: r = 1
+        ok('F23 write_all: an object that cannot be written → no file changed, no rest', r and was == [open(p).read() for p in P] and not [x for x in os.listdir(os.path.join(T, 'data')) if x.endswith('.tmp')])
+    else: ok('F23 write_all exists', False)
+    # the sister tools
+    d = text([], 'α β α')
+    def hits(form):
+        try: return TS.token_hits(d, '1.1', form)
+        except ValueError: return 'refused'
+    ok('F24 token_select: #0, #-1 are no words (#-1 was the last but one)', [hits(x) for x in ('α#1', 'α#2', 'α#3', 'α#0', 'α#-1', 'α#x')] == [[0], [2], [], 'refused', 'refused', 'refused'], [hits(x) for x in ('α#1', 'α#2', 'α#3', 'α#0', 'α#-1', 'α#x')])
+    ok('F24 token_select: "the word after X" does not take the last word of the text for the word before the first', hits('α α') == [], hits('α α'))
+    w('data/demo.json', D); was = raw('demo')
+    for f in ('μέρος#0', 'μέρος#-1'):
+        w('data/demo.json', D); w('tools/role_fixes.tsv', f'demo|1.1|{f}|d|x\n'); rc, out, R = roles(); ok(f'F24 roles.py: {f} stops the run', rc != 0 and raw('demo') == was, out)
+    D4 = json.loads(json.dumps(D)); D4['W'][1][0] = 'μέρος'; w('data/demo.json', D4); w('tools/role_fixes.tsv', 'demo|1.1|μέρος|d|x\n'); rc, out, R = roles(); ok('F24 roles.py: a repeated word without #n stops the run', rc != 0 and '#n' in out, out)
+    w('data/demo.json', D); w('data/demo2.json', D); was = raw('demo'); s2 = src.replace("'demo': ('9999-001', None), ", "'demo': ('9999-001', None), 'demo2': ('9999-001', None), "); open(os.path.join(T, 'tools', 'roles.py'), 'w', encoding='utf8').write(s2)
+    w('tools/role_fixes.tsv', 'demo|1.1|μέρος|d|x\ndemo2|1.1|ζ|d|x\n'); rc, out = tool('roles.py', 'demo', 'demo2'); ok('F24 roles.py: a wrong line of the second text → the first is not written either', rc != 0 and raw('demo') == was, out)
+    H = 'τί οὐ λέγει τί οὐ λέγει'
+    for name, tsv in (('#0', 'demo|1.1|λέγει#0\n'), ('#-1', 'demo|1.1|λέγει#-1\n'), ('no #n', 'demo|1.1|λέγει\n'), ('a wrong line beside a right one', 'demo|1.1|λέγει#1\ndemo|1.1|ζ\n')):
+        w('data/demo.json', text([], H)); was = raw('demo'); w('tools/hortative.tsv', tsv); rc, out = tool('hortative.py'); ok(f'F24 hortative.py: {name} → nothing written', rc == 1 and raw('demo') == was and 'Traceback' not in out, out)
+    w('data/demo.json', text([], H)); w('tools/hortative.tsv', 'demo|1.1|λέγει#2\n'); rc, out = tool('hortative.py'); ok('F24 hortative.py: λέγει#2', rc == 0 and json.loads(raw('demo'))['C'] == [[5, 'hort_q', [3, 4], []]], out)
+    psrc = open(os.path.join(here, 'provenance.py'), encoding='utf8').read(); mk = "STUDY = ['cherny-1',"; assert mk in psrc; open(os.path.join(T, 'tools', 'provenance.py'), 'w', encoding='utf8').write(psrc.replace(mk, "STUDY = ['demo', 'cherny-1',"))
+    pt = open(os.path.join(T, 'tools', 'roles.py'), encoding='utf8').read(); [w('tools/' + f, '# none\n') for f in ('alt_context.tsv', 'text_notes.tsv', 'review_log.tsv', 'token_fixes.tsv')]; w('tools/role_fixes.tsv', '# none\n')
+    ps = importlib.util.spec_from_file_location('prov_t', os.path.join(T, 'tools', 'provenance.py')); av = sys.argv; sys.argv = ['provenance.py', 'demo']; w('data/demo.json', text([], 'α β α'))
+    import contextlib, io
+    PV = importlib.util.module_from_spec(ps)
+    with contextlib.redirect_stdout(io.StringIO()): ps.loader.exec_module(PV)
+    sys.argv = av
+    if hasattr(PV, 'named'):
+        for name, tab, row in (('alternative reading', 'alt_context.tsv', 'demo|1.1|{}|x|y|z'), ('textual note', 'text_notes.tsv', 'demo|1.1|{}|x|y|z'), ('"checked by a person"', 'review_human.tsv', 'demo|1.1|{}')):
+            for form in ('α', 'α#0', 'α#-1', 'ζ'):
+                w('data/demo.json', text([], 'α β α')); was = raw('demo'); w('tools/' + tab, row.format(form) + '\n'); rc, out = tool('provenance.py', 'demo'); ok(f'F24 provenance.py, {name}: {form} names no single word → stops, nothing written', rc != 0 and raw('demo') == was and 'Traceback' not in out, out)
+            w('tools/' + tab, '# none\n')
+    else: ok('F24 provenance.py resolves its tables in one place', False)
+    import insert_tokens as IT2
+    def place(s, ins):
+        d = text([], s)
+        try: return IT2.place(d, d['pages'][0][1][0], ins)
+        except ValueError: return 'refused'
+    ok('F25 text_corrections "after FORM#n: words": #0 is not the last word, a repeated FORM needs #n', hasattr(IT2, 'place') and [place('α β α', x) for x in ('after α#2: γ δ', 'after β: γ', 'at the start: γ', 'after α: γ', 'after α#0: γ', 'after ζ: γ', 'after β γ')] == [(3, ['γ', 'δ']), (2, ['γ']), (0, ['γ']), 'refused', 'refused', 'refused', 'refused'])
+    def add_marks(line, C=()):
+        w('tools/syntax_marks.tsv', line + '\n'); d = text(list(C), 'α β α γ'); r = subprocess.run([sys.executable, '-c', f'import json, sys; sys.path.insert(0, {os.path.join(T, "tools")!r}); import insert_tokens as I; d = json.loads(sys.stdin.read()); I.add_marks("demo", d); print(json.dumps(d["C"]))'], input=json.dumps(d), capture_output=True, text=True); return r.returncode, r.stdout
+    ok('F25 syntax_marks.tsv: a mark counted from its head', add_marks('demo|1.1|β|aci|-1|+2|r') == (0, '[[1, "aci", [0], [3]]]\n'), add_marks('demo|1.1|β|aci|-1|+2|r'))
+    ok('F25 syntax_marks.tsv: a member before the text (β -2 = the last word) or a head standing twice → stops', add_marks('demo|1.1|β|aci|-2||r')[0] != 0 and add_marks('demo|1.1|β|aci|+3||r')[0] != 0 and add_marks('demo|1.1|α|aci|||r')[0] != 0)
+    CR_ = importlib.util.spec_from_file_location('cr', os.path.join(T, 'tools', 'constructions_rules.py')); CR = importlib.util.module_from_spec(CR_); CR_.loader.exec_module(CR)
+    def rev(*lines, C=()):
+        w('tools/syntax_review.tsv', ''.join(l + '\n' for l in lines)); d = text([], 'α β α γ')
+        try: return CR.review(d, 'demo', [list(c) for c in C])
+        except (ValueError, SystemExit): return 'refused'
+    ok('F25 syntax_review.tsv: fix and add', rev('demo|1.1|β#1|aci\tadd\tr\tα#2', 'demo|1.1|γ#1|aci\tfix\tr\tα#1,β#1', C=[[3, 'aci', [2], []]]) == [[3, 'aci', [0, 1], []], [1, 'aci', [2], []]], rev('demo|1.1|β#1|aci\tadd\tr\tα#2'))
+    ok('F25 syntax_review.tsv: a member that is not there was left out in silence', [rev(f'demo|1.1|β#1|aci\tadd\tr\t{m}') for m in ('ζ#1', 'α#3', 'α#0')] == ['refused'] * 3)
+    ok('F25 syntax_review.tsv: two lines for one word and code → refused (the later one won)', rev('demo|1.1|β#1|aci\tadd\tr\tα#2', 'demo|1.1|β#1|aci\tadd\tr\tα#1') == 'refused')
+    w('data/preps.json', {'ἐπί': {'g': 1, 'd': 1, 'a': 1}})
+    for name, tsv in (('#0', 'demo|1.1|ἐπὶ#0|g\n'), ('#-1', 'demo|1.1|ἐπὶ#-1|g\n'), ('a number too high', 'demo|1.1|ἐπὶ#2|g\n'), ('two lines for one word', 'demo|1.1|ἐπὶ#1|g\ndemo|1.1|ἐπὶ#1|a\n')):
+        w('data/demo.json', text([], 'ἐπὶ β')); was = raw('demo'); w('tools/prep_case_fixes.tsv', tsv); rc, out = tool('prep_cases.py'); ok(f'F25 prep_cases.py: {name} → stops, nothing written', rc != 0 and raw('demo') == was and 'Traceback' not in out, out)
 finally: shutil.rmtree(T, ignore_errors=True)
 print(f'tool fixes: {"FAIL" if fails else "ok"} ({N[0]} cases)'); [print('  FAIL', f) for f in fails]; sys.exit(1 if fails else 0)

@@ -17,7 +17,7 @@ corrections there show as G.
 usage: provenance.py [text …]   (needs /tmp/gt/glaux/xml; rerun after apply_glosses.py)"""
 import sys, os, re, json, unicodedata as U
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from token_select import token_hits, equivalent, last_fixes
+from token_select import one_in, equivalent, last_fixes
 from insert_tokens import restored
 from provenance_tables import added, under
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -109,6 +109,13 @@ _hp = os.path.join(ROOT, 'tools/review_human.tsv')
 if os.path.exists(_hp):
     for l in open(_hp, encoding='utf8'):
         if l.strip() and not l.startswith('#'): x = l.rstrip('\n').split('|'); HUMAN.add((x[0], x[1], x[2]))
+def named(text, d):
+    """[(token, line)] of alt_context, review_human and text_notes: each line means one word (a repeated form needs #n), else the run stops"""
+    out = []
+    for f, rows in (('alt_context', ALT.get(text, [])), ('review_human', [x for x in sorted(HUMAN) if x[0] == text]), ('text_notes', TNOTE.get(text, []))):
+        try: out.append([(one_in(d, x[1], x[2]), x) for x in rows])
+        except ValueError as e: sys.exit(f'{f}.tsv, {text}: {e}; nothing written')
+    return out
 
 def gorman(text, d, S, Q):
     """Anabasis I and III: compare each card with Gorman's original tree (tokens Gorman covers; 1.10 is not in her files)."""
@@ -184,26 +191,14 @@ def run(text):
             for i in range(s_[2][0] - 1, s_[2][1]): sec.setdefault(f'{p}.{s_[0]}', []).append(i)
     status(text, d, sec, S, Q)
     AC = {}
-    for x in ALT.get(text, []):
-        idx = [i for i in sec.get(x[1], []) if nfc(W[i][0]) == nfc(x[2].split('#')[0])]
-        n = int(x[2].split('#')[1]) if '#' in x[2] else 1
-        if len(idx) >= n:
-            i = idx[n - 1]; AC.setdefault(str(i + 1), []).append([x[3], x[4], x[5] if len(x) > 5 else ''] + (x[6:10] if len(x) >= 10 else [])); Q[i] = 'd'
-        else: print(text, 'alt_context: not found', x[1], x[2])
-    for (t_, sc, fm) in HUMAN:
-        if t_ != text: continue
-        idx = [i for i in sec.get(sc, []) if nfc(W[i][0]) == nfc(fm.split('#')[0])]
-        n = int(fm.split('#')[1]) if '#' in fm else 1
-        if len(idx) >= n and Q[idx[n - 1]] != 'd': Q[idx[n - 1]] = 'h'
+    alt, human, notes = named(text, d)
+    for i, x in alt: AC.setdefault(str(i + 1), []).append([x[3], x[4], x[5] if len(x) > 5 else ''] + (x[6:10] if len(x) >= 10 else [])); Q[i] = 'd'
+    for i, _ in human:
+        if Q[i] != 'd': Q[i] = 'h'
     d['S'] = ''.join(S); d['Q'] = ''.join(Q)
     if AC: d['AC'] = AC
     else: d.pop('AC', None)
-    TN = {}
-    for x in TNOTE.get(text, []):
-        idx = [i for i in sec.get(x[1], []) if nfc(W[i][0]) == nfc(x[2].split('#')[0])]
-        n = int(x[2].split('#')[1]) if '#' in x[2] else 1
-        if len(idx) >= n: TN[str(idx[n - 1] + 1)] = x[3:6]
-        else: print(text, 'text_notes: not found', x[1], x[2])
+    TN = {str(i + 1): x[3:6] for i, x in notes}
     if TN: d['TN'] = TN
     else: d.pop('TN', None)
     TA = added(text)
@@ -216,4 +211,7 @@ def run(text):
     import collections
     print(text, dict(collections.Counter(S)), dict(collections.Counter(Q)), 'alternatives', len(AC))
 
+for t in (sys.argv[1:] or list(TEXTS) + STUDY):      # the hand tables of all texts first: a wrong line stops the run before anything is written
+    f = os.path.join(ROOT, 'data', t + '.json')
+    if os.path.exists(f): named(t, json.load(open(f, encoding='utf8')))
 for t in (sys.argv[1:] or list(TEXTS) + STUDY): run_study(t) if t in STUDY else run(t)
