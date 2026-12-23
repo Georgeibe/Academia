@@ -494,6 +494,7 @@ def replay(paths, sheets, at, key, role, partly, by, rid):
             if m.get('form') == 2:
                 if sha(f + '.txt') != m['sheet'] or any(shash(m['S'][k]) != h['state'] for k, h in m['sections'].items()): raise ValueError('the sheet or its .meta.json was changed after it was made')
                 if flaw(m, role): raise ValueError(flaw(m, role))
+                if role and not (m.get('seal') and m.get('code')): raise ValueError('a sheet without seal or code (made before the review of December 23, 2026, or changed) is not recorded: pack it again')
                 P = key_of(m, here, key)
             else:
                 if not at: raise ValueError('a sheet of the older form needs --at COMMIT')
