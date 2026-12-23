@@ -42,12 +42,14 @@ anabasis-1	6.2	add	pot_opt	κωλύσειε	ἂν#2		two readers agree: ἄν fr
 anabasis-1	6.2	add	pot_opt	ποιήσειεν	ἂν#2		two readers agree: ἄν from ἕλοι
 anabasis-1	6.3	drop	aci	ὑποδέχεσθαι	αὐτὸν	ἐκέλευεν	αὐτὸν is the object of ὑποδέχεσθαι; remove the mark
 anabasis-1	6.3	add	obl_opt	ἥξοι	ὅτι	γράφει	ὅτι ἥξοι after historical present
-anabasis-1	6.4	add	aci	ἀγαγεῖν	τοὺς#1 στρατηγοὺς	ἐκέλευσεν	στρατηγοὺς ἀγαγεῖν, marked like τούτους
-anabasis-1	7.5	drop	an_inf	δύνασθαι	ἂν#2	βούλοιο	an_inf: ἂν ← φασιν
-anabasis-1	7.5	add	an_inf	δύνασθαι	ἂν#1	φασιν	an_inf: ἂν ← φασιν
+anabasis-1	6.4	drop	aci	ἀγαγεῖν			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-1	6.4	add	aci	ἀγαγεῖν	τοὺς#2 στρατηγοὺς	ἐκέλευσεν	στρατηγοὺς ἀγαγεῖν, marked like τούτους; the number named another word of the same form (found 23 December 2026, AI)
+anabasis-1	7.5	drop	an_inf	δύνασθαι			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-1	7.5	add	an_inf	δύνασθαι	ἂν#2	φασιν	an_inf: ἂν ← φασιν; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-1	7.5	add	ei_opt	βούλοιο	εἰ	δύνασθαι	two readers agree: coordinated with μεμνῇο
 anabasis-1	7.7	add	hoste_ind	δέδοικα	ὥστε		ὥστε with the indicative had no mark; read by the main AI
-anabasis-1	7.9	add	aci	μαχεῖσθαι	τὸν#1 ἀδελφόν	οἴει	οἴει μαχεῖσθαι τὸν ἀδελφόν
+anabasis-1	7.9	drop	aci	μαχεῖσθαι			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-1	7.9	add	aci	μαχεῖσθαι	τὸν#2 ἀδελφόν	οἴει	οἴει μαχεῖσθαι τὸν ἀδελφόν; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-1	7.11	add	nci	εἶναι	μυριάδες ἅρματα	ἐλέγοντο	personal passive with nominative and infinitive
 anabasis-1	7.17	drop	gen_abs	ὑποχωρούντων			ὑποχωρούντων agrees with ἵππων καὶ ἀνθρώπων, on ἴχνη; remove the mark
 anabasis-1	7.19	add	hoste_ind	ἐπορεύετο	ὥστε	ἔδοξε	ὥστε … ἐπορεύετο
@@ -120,16 +122,17 @@ anabasis-2	1.10	add	pot_opt	παραδοίησαν	ἂν		two readers agree: ἄ
 anabasis-2	1.13	add	an_inf	περιγενέσθαι	ἂν	οἴει	περιγενέσθαι ἄν after οἴει
 anabasis-2	1.15	add	ei_opt	εἶεν	εἰ	ἠρώτησεν	two readers agree: whether
 anabasis-2	1.19	add	gen_abs	ἄκοντος	βασιλέως		third reader; placed by the main AI
-anabasis-2	1.20	drop	an_inf	πολεμεῖν#2	ἂν#2	ἔχοντες#2	an_inf: ἂν ← οἰόμεθα
-anabasis-2	1.20	add	an_inf	πολεμεῖν#2	ἂν#1	οἰόμεθα	an_inf: ἂν ← οἰόμεθα
+anabasis-2	1.20	drop	an_inf	πολεμεῖν#2			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-2	1.20	add	an_inf	πολεμεῖν#2	ἂν#2	οἰόμεθα	an_inf: ἂν ← οἰόμεθα; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-2	1.21	add	obl_opt	εἴησαν	ὅτι	εἰπεῖν	obl_opt: ὅτι ← εἰπεῖν
 anabasis-2	1.23	add	obl_opt	ποιήσοι	ὅ τι	διεσήμηνε	two readers agree: indirect question, future optative
-anabasis-2	2.2	add	obl_opt	ποιήσοι	ὅ τι#1	εἶπε	two readers agree: indirect question, future optative [OPEN: τι#1 belongs to ὁποῖον ἄν τι; meant is τι#2]
+anabasis-2	2.2	drop	obl_opt	ποιήσοι			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-2	2.2	add	obl_opt	ποιήσοι	ὅ τι#2	εἶπε	two readers agree: indirect question, future optative; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-2	2.3	add	gen_abs	δύνοντος	ἡλίου		ἡλίου δύνοντος
 anabasis-2	2.14	add	tygx	ἐτύγχανε	πορευόμενος	ἐτύγχανε	ἐτύγχανε πορευόμενος
 anabasis-2	2.16	add	final_opt	δοκοίη	μὴ	φυλαττόμενος	two readers agree: caution
-anabasis-2	2.17	drop	hoste_ind	ἔφυγον			the incomplete mark that a second line had put here
-anabasis-2	2.17	add	hoste_ind	ἔφυγον	ὥστε#1	ἐποίουν	ὥστε with the indicative; the tree had no mark. Two lines joined [OPEN: the ὥστε of ἔφυγον is ὥστε#2]
+anabasis-2	2.17	drop	hoste_ind	ἔφυγον			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-2	2.17	add	hoste_ind	ἔφυγον	ὥστε#2	ἐποίουν	ὥστε with the indicative; the tree had no mark. Two lines joined; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-2	3.2	add	tygx	τυχὼν	ἐπισκοπῶν	τυχὼν	τυχὼν ἐπισκοπῶν
 anabasis-2	3.3	add	hoste_inf	ἔχειν	ὡς	κατέστησε	ὡς = ὥστε with ἔχειν, εἶναι
 anabasis-2	3.4	add	obl_opt	βούλοιντο	τί	ἀνηρώτα	two readers agree: indirect question
@@ -172,7 +175,8 @@ anabasis-2	5.12	drop	aci	βουλήσεσθαι	σὲ	ἐρῶ	aci: σὲ ← �
 anabasis-2	5.12	add	aci	βουλήσεσθαι	σὲ	ἐλπίδας	aci: σὲ ← ἐλπίδας
 anabasis-2	5.13	drop	aci	παρασχεῖν	οὓς	νομίζω	delete: οὓς is object of παρασχεῖν
 anabasis-2	5.13	add	an_inf	παρασχεῖν	ἂν#1	νομίζω	ἂν παρασχεῖν after νομίζω
-anabasis-2	5.13	add	an_inf	παῦσαι	ἂν#1	οἶμαι	ἂν παῦσαι after οἶμαι
+anabasis-2	5.13	drop	an_inf	παῦσαι			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-2	5.13	add	an_inf	παῦσαι	ἂν#2	οἶμαι	ἂν παῦσαι after οἶμαι; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-2	5.16	add	ei_opt	βουλεύοις	εἴ		εἴ τι βουλεύοις
 anabasis-2	5.16	add	an_inf	εἶναι	ἄν	δοκεῖς	an_inf: ἄν ← δοκεῖς
 anabasis-2	5.18	drop	nci	ἐπιτίθεσθαι			third reader; placed by the main AI
@@ -199,8 +203,8 @@ anabasis-2	6.12	add	iter_opt	ἐξείη	ὅτε		two readers agree: coordinated
 anabasis-2	6.13	add	iter_opt	παρείησαν	οἵτινες		οἵτινες παρείησαν … ἐχρῆτο
 anabasis-2	6.15	add	nci	ἐθέλειν		ἐλέγετο	personal ἐλέγετο ἐθέλειν
 anabasis-2	6.20	add	art_inf	εἶναι	τὸ		πρὸς τὸ εἶναι καὶ δοκεῖν
-anabasis-2	6.22	drop	aci	εἶναι#2	τὸ#3 αὐτὸ	ᾤετο	aci: τὸ ἁπλοῦν καὶ ἀληθὲς ← ᾤετο
-anabasis-2	6.22	add	aci	εἶναι#2	τὸ#1 ἁπλοῦν καὶ#3 ἀληθὲς	ᾤετο	aci: τὸ ἁπλοῦν καὶ ἀληθὲς ← ᾤετο
+anabasis-2	6.22	drop	aci	εἶναι#2			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-2	6.22	add	aci	εἶναι#2	τὸ#2 ἁπλοῦν καὶ#3 ἀληθὲς	ᾤετο	aci: τὸ ἁπλοῦν καὶ ἀληθὲς ← ᾤετο; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-2	6.22	add	iter_opt	ἐπιθυμοίη	ὧν		ὧν ἐπιθυμοίη, past main verb
 anabasis-2	6.22	add	art_inf	ἐπιορκεῖν	τοῦ		διὰ τοῦ ἐπιορκεῖν
 anabasis-2	6.23	add	iter_opt	φαίη	ὅτῳ		ὅτῳ φαίη … ἐγίγνετο
@@ -210,8 +214,8 @@ anabasis-2	6.27	add	iter_opt	ἀφίσταιτο	ὁπότε		ὁπότε ἀφ�
 anabasis-2	6.27	add	pot_opt	δύναιτο	ἂν		readers differ in one point, decided by the main AI: that he had the power; ἄν goes with ἐθέλοι (pot_opt possible)
 anabasis-2	6.29	add	nci	τυχεῖν		λέγεται	personal λέγεται τυχεῖν
 anabasis-3	1.2	drop	obl_opt	κατακάνοιεν	ὅτι#2	ἦν#2	ἄν + optative: potential, not oblique
-anabasis-3	1.2	drop	pot_opt	λειφθείη	ἂν#2		the mark of the tree that the next line replaces (it was overwritten in silence)
-anabasis-3	1.2	add	pot_opt	λειφθείη	ἂν#1		ἄν + optative, potential
+anabasis-3	1.2	drop	pot_opt	λειφθείη			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-3	1.2	add	pot_opt	λειφθείη	ἂν#2		ἄν + optative, potential; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-3	1.2	add	pot_opt	κατακάνοιεν	ἂν#1		two readers agree: potential after ὅτι
 anabasis-3	1.4	drop	aci	νομίζειν	ὃν	ἔφη	αὐτὸς is the subject of νομίζειν, ὃν object
 anabasis-3	1.5	add	final_opt	εἴη	μή	ὑποπτεύσας	two readers agree: fear, suspicion
@@ -219,10 +223,12 @@ anabasis-3	1.6	add	pot_opt	σωθείη	ἂν		two readers agree: ἄν from ἔ
 anabasis-3	1.7	drop	aci	εἶναι	ἰτέον τοῦτ’	κρίνας	τοῦτ’ belongs to ἐπυνθάνετο; ἰτέον εἶναι impersonal
 anabasis-3	1.7	drop	obl_opt	εἴη	ὅτι	ᾐτιᾶτο	obl_opt: πότερον ← ἠρώτα
 anabasis-3	1.7	add	obl_opt	εἴη	πότερον	ἠρώτα	obl_opt: πότερον ← ἠρώτα
-anabasis-3	1.9	add	nci	εἶναι	ὁ#1 στόλος		personal construction with infinitive
+anabasis-3	1.9	drop	nci	εἶναι			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-3	1.9	add	nci	εἶναι	ὁ#2 στόλος		personal construction with infinitive; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-3	1.11	drop	nci	λάμπεσθαι			third reader; placed by the main AI
 anabasis-3	1.11	add	nci	λάμπεσθαι	πᾶσα	ἔδοξεν	third reader; placed by the main AI
-anabasis-3	1.12	add	nci	λάμπεσθαι	τὸ#1 πῦρ		personal construction with infinitive
+anabasis-3	1.12	drop	nci	λάμπεσθαι			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-3	1.12	add	nci	λάμπεσθαι	τὸ#3 πῦρ		personal construction with infinitive; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-3	1.12	add	final_opt	δύναιτο	μὴ	ἐφοβεῖτο	two readers agree: fear
 anabasis-3	1.12	add	final_opt	εἴργοιτο	μὴ	ἐφοβεῖτο	two readers agree: fear, coordinated
 anabasis-3	1.13	add	art_inf	ἰδεῖν	τὸ#1		τὸ … ἰδεῖν
@@ -242,7 +248,8 @@ anabasis-3	1.32	add	iter_opt	οἴχοιτο	ὁπόθεν		two readers agree: w
 anabasis-3	1.32	add	iter_opt	εἴη#2	ὅπου#2		two readers agree: wherever
 anabasis-3	1.34	add	ei_opt	δυναίμεθα	εἴ	βουλευσαίμεθα	two readers agree: if (whether) we could
 anabasis-3	1.38	add	an_inf	ὠφελῆσαι	ἂν#1		ἄν with the infinitive
-anabasis-3	1.38	add	pot_opt	γένοιτο	ἂν#1		ἄν + optative, potential
+anabasis-3	1.38	drop	pot_opt	γένοιτο			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-3	1.38	add	pot_opt	γένοιτο	ἂν#2		ἄν + optative, potential; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-3	1.39	add	an_inf	ποιῆσαι	ἂν		ἄν with the infinitive
 anabasis-3	1.40	add	hoste_ind	οἶδα	ὥστε		ὥστε with the indicative had no mark; read by the main AI
 anabasis-3	1.43	add	perc	ἀφικνουμένους	τούτους		verb of perceiving + participle
@@ -257,7 +264,8 @@ anabasis-3	2.7	add	ei_opt	διδοῖεν	εἴ#1	πρέπειν	ei_opt: εἴ �
 anabasis-3	2.7	add	aci	νικᾶν	κόσμον		accusative with infinitive
 anabasis-3	2.9	add	gen_abs	λεγόντων	ἡμῶν		genitive absolute
 anabasis-3	2.10	add	gen_abs	ἐχόντων			genitive absolute
-anabasis-3	2.11	add	fut_ptc	ἀφανιούντων	ὡς#1		ὡς + future participle
+anabasis-3	2.11	drop	fut_ptc	ἀφανιούντων			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-3	2.11	add	fut_ptc	ἀφανιούντων	ὡς#2		ὡς + future participle; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-3	2.12	add	obl_opt	κατακάνοιεν	ὁπόσους	εὐξάμενοι	two readers agree: relative clause inside a reported vow
 anabasis-3	2.23	add	gen_abs	ἄκοντος	βασιλέως#1		third reader; placed by the main AI
 anabasis-3	2.24	add	pot_opt	δοίη	ἂν#2		two readers agree: potential after ὅτι
@@ -266,10 +274,11 @@ anabasis-3	2.27	add	pot_opt	πορευοίμεθά	ἂν#1		ἄν + optative, po
 anabasis-3	2.27	add	ei_opt	δέοι	εἰ		condition with optative
 anabasis-3	2.27	add	pot_opt	μαχοίμεθα	ἂν#1		two readers agree: ἄν from πορευοίμεθα
 anabasis-3	2.29	add	gen_abs	ἀρχόντων	τῶν		genitive absolute
-anabasis-3	2.29	add	gen_abs	πειθομένων	ἡμῶν#1		genitive absolute
+anabasis-3	2.29	drop	gen_abs	πειθομένων			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-3	2.29	add	gen_abs	πειθομένων	ἡμῶν#2		genitive absolute; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-3	2.29	add	an_inf	ἀπολέσθαι	ἂν		ἄν with the infinitive
-anabasis-3	2.35	drop	ei_opt	ἐπακολουθοῖεν	εἰ#2	φεύγουσιν	ei_opt: εἰ ← θαυμάζοιμεν
-anabasis-3	2.35	add	ei_opt	ἐπακολουθοῖεν	εἰ#1	θαυμάζοιμεν	ei_opt: εἰ ← θαυμάζοιμεν
+anabasis-3	2.35	drop	ei_opt	ἐπακολουθοῖεν			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-3	2.35	add	ei_opt	ἐπακολουθοῖεν	εἰ#2	θαυμάζοιμεν	ei_opt: εἰ ← θαυμάζοιμεν; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-3	2.36	add	pot_opt	δέοι	ἂν#1		two readers agree: οὐκ ἂν ... δέοι
 anabasis-3	2.37	add	wish_opt	ἡγοῖτο			two readers agree: proposal as a wish, no ἄν
 anabasis-3	2.37	add	wish_opt	ἐπιμελοίσθην			two readers agree: proposal as a wish
@@ -277,7 +286,8 @@ anabasis-3	2.37	add	wish_opt	ὀπισθοφυλακοῖμεν			two readers ag
 anabasis-3	3.1	add	iter_opt	δέοιτό	ὅτου		repeated action in the past
 anabasis-3	3.4	add	gen_abs	ἄκοντος	βασιλέως		third reader; placed by the main AI
 anabasis-3	3.5	add	obl_opt	εἶεν	ἔστ’	ἐδόκει	two readers agree: as-long-as clause inside a past resolution
-anabasis-3	3.7	add	hoste_inf	ἐξικνεῖσθαι	ὡς#1	ἠκόντιζον	ὡς = ὥστε with infinitive
+anabasis-3	3.7	drop	hoste_inf	ἐξικνεῖσθαι			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-3	3.7	add	hoste_inf	ἐξικνεῖσθαι	ὡς#2	ἠκόντιζον	ὡς = ὥστε with infinitive; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-3	3.10	add	iter_opt	διώξειαν	ὁπόσον		repeated action in the past
 anabasis-3	3.11	add	hoste_ind	διῆλθον	ὥστε		ὥστε with the indicative had no mark; read by the main AI
 anabasis-3	3.12	add	obl_opt	μαρτυροίη	ὅτι	ἔλεγεν	two readers agree: coordinated reported statement
@@ -325,8 +335,8 @@ anabasis-4	1.9	add	iter_opt	ἐπιτυγχάνοι	ὅτῳ	ἐλάμβανεν
 anabasis-4	1.13	add	gen_abs	ὄντων	πολλῶν τῶν ἀνθρώπων		genitive absolute
 anabasis-4	1.16	add	iter_opt	ἐπικέοιντο	ὅτε	παρήγγελλεν	repeated action in the past
 anabasis-4	1.16	add	hoste_ind	ἠναγκάζοντο	ὥστε		optatives read by two agents, or sample control; read by the main AI
-anabasis-4	1.17	drop	hoste_ind	ἐγίγνετο			the incomplete mark that a second line had put here
-anabasis-4	1.17	add	hoste_ind	ἐγίγνετο	ὥστε#1	ἦν#1	ὥστε with the indicative; the tree had no mark. Two lines joined [OPEN: the ὥστε of ἐγίγνετο is ὥστε#2, after οὐκ ἦν#2]
+anabasis-4	1.17	drop	hoste_ind	ἐγίγνετο			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-4	1.17	add	hoste_ind	ἐγίγνετο	ὥστε#2	ἦν#2	ὥστε with the indicative; the tree had no mark. Two lines joined; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-4	1.23	drop	ei_opt	εἰδεῖεν	εἴ	διαλαβόντες	obl_opt: εἴ ← ἤλεγχον
 anabasis-4	1.23	add	obl_opt	εἰδεῖεν	εἴ	ἤλεγχον	obl_opt: εἴ ← ἤλεγχον
 anabasis-4	1.24	add	tygx	ἐτύγχανε	ἐκδεδομένη	ἐτύγχανε	ἐτύγχανε + participle
@@ -351,14 +361,18 @@ anabasis-4	3.11	add	obl_opt	κατίδοιεν	ὅτι	ἔλεγον	two readers
 anabasis-4	3.14	add	final_opt	νικῷεν	ὅπως	ἐβουλεύοντο	two readers agree: as διαβαῖεν; with ἄν, so pot_opt possible (3:2.27 has pot_opt)
 anabasis-4	3.14	add	final_opt	πάσχοιεν	ὅπως	ἐβουλεύοντο	two readers agree: as διαβαῖεν; with ἄν, so pot_opt possible
 anabasis-4	3.21	add	perc	περῶντας	τοὺς#1 ἀμφὶ#1 Χειρίσοφον	ὁρῶντες#1	verb of perceiving + participle
-anabasis-4	3.21	add	perc	ὁρῶντες#2	τοὺς#1 ἀμφὶ#1 Ξενοφῶντα	ὁρῶντες#1	verb of perceiving + participle
+anabasis-4	3.21	drop	perc	ὁρῶντες#2			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-4	3.21	add	perc	θέοντας	τοὺς#2 ἀμφὶ#2 Ξενοφῶντα	ὁρῶντες#2	the number named another word of the same form (found 23 December 2026, AI)
 anabasis-4	3.21	add	final_opt	ἀποληφθείησαν	μὴ	δείσαντες	two readers agree: fear
 anabasis-4	3.24	add	fut_ptc	ἐπιθησόμενοι	ὡς		future participle of purpose
-anabasis-4	3.29	add	obl_opt	ἔσοιτο	ὅτι#1	παρήγγειλεν	indirect statement with optative
-anabasis-4	3.33	add	gen_abs	ὄντων	τῶν#1 Ἑλλήνων		genitive absolute
+anabasis-4	3.29	drop	obl_opt	ἔσοιτο			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-4	3.29	add	obl_opt	ἔσοιτο	ὅτι#2	παρήγγειλεν	indirect statement with optative; the number named another word of the same form (found 23 December 2026, AI)
+anabasis-4	3.33	drop	gen_abs	ὄντων			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-4	3.33	add	gen_abs	ὄντων	τῶν#2 Ἑλλήνων		genitive absolute; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-4	4.6	add	obl_opt	δέοιντο	ὅσων	εἶπεν	two readers agree: relative clause inside reported terms
 anabasis-4	4.8	drop	aci	εἶναι	πολέμιον οὐδένα	ἐδόκει	object of ἑώρων, no aci
-anabasis-4	4.11	add	iter_opt	παραρρυείη	ὅτῳ	ἦν#1	general relative clause with optative
+anabasis-4	4.11	drop	iter_opt	παραρρυείη			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-4	4.11	add	iter_opt	παραρρυείη	ὅτῳ	ἦν#2	general relative clause with optative; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-4	4.17	add	obl_opt	εἴη#1	ποδαπὸς	ἐρωτώμενος	two readers agree: indirect question
 anabasis-4	4.17	add	obl_opt	εἴη#2	ὁπόσον	ἠρώτων	two readers agree: indirect question
 anabasis-4	4.18	add	obl_opt	εἴη#2	ᾗπερ	ἔφη	two readers agree: relative clause inside reported speech
@@ -435,7 +449,8 @@ anabasis-5	6.2	add	art_inf	ξυμβουλεύειν	τῷ εἶναι		τῷ ε�
 anabasis-5	6.3	drop	aci	εἶναι	φίλους τοὺς Ἕλληνας	ἐξὸν	τοὺς Ἕλληνας is object of αἱρήσονται; no such mark
 anabasis-5	6.4	add	wish_opt	γένοιτο			two readers agree: wish
 anabasis-5	6.11	drop	obl_opt	ἐργάζοιντο	ὡς#2	λέγειν#2	final_opt: ὡς ← λέγειν
-anabasis-5	6.11	add	final_opt	ἐργάζοιντο	ὡς#1	λέγειν#1	final_opt: ὡς ← λέγειν
+anabasis-5	6.11	drop	final_opt	ἐργάζοιντο			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-5	6.11	add	final_opt	ἐργάζοιντο	ὡς#2	λέγειν#2	final_opt: ὡς ← λέγειν; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-5	6.16	drop	prin	εἰπεῖν	πρίν Σιλανὸν	ἐθύετο	prin: πρίν εἰπεῖν ← ἐθύετο
 anabasis-5	6.16	add	prin	εἰπεῖν	πρίν	ἐθύετο	prin: πρίν εἰπεῖν ← ἐθύετο
 anabasis-5	6.17	add	aci	καταμεῖναι	τὴν στρατιὰν	βούλεται	τὴν στρατιὰν καταμεῖναι
@@ -549,7 +564,8 @@ anabasis-7	1.14	add	obl_opt	δέοι	πότερα#2	ἐπυνθάνοντο	two 
 anabasis-7	1.16	add	obl_opt	πάσχοιεν	ὅτι	ἔλεγον	ὅτι … πάσχοιεν after ἔλεγον
 anabasis-7	1.18	add	final_opt	τράποιτο	μὴ	δείσας	two readers agree: fear
 anabasis-7	1.18	add	final_opt	γένοιτο	μὴ	δείσας	two readers agree: fear, coordinated
-anabasis-7	1.19	add	final_opt	σῴζοιντο	ὡς#1	καθεῖλκον	purpose
+anabasis-7	1.19	drop	final_opt	σῴζοιντο			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-7	1.19	add	final_opt	σῴζοιντο	ὡς#2	καθεῖλκον	purpose; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-7	1.21	drop	pot_opt	βούλοιο			optatives read by two agents, or sample control; read by the main AI
 anabasis-7	1.21	add	pot_opt	ὀνήσαις	ἄν		two readers agree: potential
 anabasis-7	1.21	add	pot_opt	ποιήσαιμεν	ἄν		two readers agree: ἄν from ὀνήσαις
@@ -567,10 +583,11 @@ anabasis-7	2.23	add	obl_opt	βούλοιτο	οὓς	ἐκέλευσεν	two rea
 anabasis-7	2.25	drop	ei_opt	εἴη	εἰ#1	ἐπήρετο	obl_opt: εἰ ← ἐπήρετο
 anabasis-7	2.25	drop	ei_opt	ἄγοιμι			third reader; placed by the main AI
 anabasis-7	2.25	add	obl_opt	εἴη	εἰ#1	ἐπήρετο	obl_opt: εἰ ← ἐπήρετο
-anabasis-7	2.25	add	obl_opt	ἄγοιμι	εἰ#1	ἐπήρετο	third reader; placed by the main AI [OPEN: its εἰ is εἰ#2, after ὑπισχνούμενος]
+anabasis-7	2.25	add	obl_opt	ἄγοιμι	εἰ#2	ὑπισχνούμενος	ὑπισχνούμενος, εἰ ἄγοιμι: ἐάν with subjunctive of the promise, in the optative after a past tense (main AI)
 anabasis-7	2.27	add	obl_opt	δέοι	ὅτι	ἀπεκρίνω	two readers agree: coordinated reported statement
 anabasis-7	2.27	add	obl_opt	διαβαίης	ἐπεὶ	ἔφησθα	two readers agree: temporal clause inside reported speech
-anabasis-7	2.31	add	obl_opt	εἶεν	ὅτι#1	εἰδέναι	ὅτι συγγενεῖς εἶεν depends on εἰδέναι, past ἔφη
+anabasis-7	2.31	drop	obl_opt	εἶεν			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-7	2.31	add	obl_opt	εἶεν	ὅτι#2	εἰδέναι	ὅτι συγγενεῖς εἶεν depends on εἰδέναι, past ἔφη; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-7	2.31	add	obl_opt	δέοιτο	ὅ τι	ἐπήρετο	two readers agree: indirect question
 anabasis-7	2.33	drop	ei_opt	δυναίμην	εἴ	ἐκβαλόντας	ei_opt: εἴ ← ποιοίην
 anabasis-7	2.33	add	ei_opt	δυναίμην	εἴ	ποιοίην	ei_opt: εἴ ← ποιοίην
@@ -586,8 +603,10 @@ anabasis-7	3.16	add	obl_opt	ἔσοιτο	ὅτι	ἔλεγεν	two readers agre
 anabasis-7	3.18	add	iter_opt	καλέσαι	ὁπότε		readers differ in one point, decided by the main AI: whenever he invited; stands in reported speech (obl_opt possible)
 anabasis-7	3.29	drop	tygx	ἐτύγχανεν#1	τιμώμενος	ἐτύγχανεν#1	tygx: καθήμενος ← ἐτύγχανεν
 anabasis-7	3.29	add	tygx	ἐτύγχανεν#1	καθήμενος	ἐτύγχανεν#1	third reader; placed by the main AI
-anabasis-7	3.35	drop	hoste_inf	ληφθῆναι	ὥστε#1	φυλάξασθαι	hoste_inf: ὥστε (the second) ← παρασκευάσασθαι
-anabasis-7	3.35	add	hoste_inf	ληφθῆναι	ὥστε#1	παρασκευάσασθαι	hoste_inf: ὥστε (the second) ← παρασκευάσασθαι
+anabasis-7	3.35	drop	hoste_inf	ληφθῆναι			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-7	3.35	add	hoste_inf	ληφθῆναι	ὥστε#1	φυλάξασθαι	hoste_inf: ὥστε (the second) ← παρασκευάσασθαι; the number named another word of the same form (found 23 December 2026, AI)
+anabasis-7	3.35	drop	hoste_inf	ἀμύνασθαι			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-7	3.35	add	hoste_inf	ἀμύνασθαι	ὥστε#2	παρασκευάσασθαι	the number named another word of the same form (found 23 December 2026, AI)
 anabasis-7	3.42	add	ei_opt	εἴη	εἰ	ἐσκέψατο	two readers agree: whether
 anabasis-7	4.2	add	final_opt	γένοιτο	ὅπως	διατίθεσθαι	purpose with ὅπως ἄν
 anabasis-7	4.8	drop	ei_opt	εἶεν	εἴ		obl_opt: εἴ ← σκοπῶν
@@ -627,7 +646,8 @@ anabasis-7	6.30	drop	aci	ἀνεῖναι	ἐμὲ	χρῆναι	ἐμὲ is obj
 anabasis-7	6.32	add	an_inf	εἰδέναι	ἂν	φημι	an_inf: ἂν ← φημι
 anabasis-7	6.36	add	gen_abs	ὄντων	θεῶν ἵλεων		θεῶν ἵλεων ὄντων, own subject
 anabasis-7	6.37	drop	nci	εἶναι#2	ὑμεῖς καιρὸς	δοκεῖ	nci: καιρὸς ← δοκεῖ
-anabasis-7	6.37	add	nci	εἶναι#1	καιρὸς	δοκεῖ	nci: καιρὸς ← δοκεῖ
+anabasis-7	6.37	drop	nci	εἶναι#1			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-7	6.37	add	nci	εἶναι#2	καιρὸς	δοκεῖ	the number named another word of the same form (found 23 December 2026, AI)
 anabasis-7	6.38	add	hoste_ind	δοκεῖτε	ὥστε		ὥστε with the indicative had no mark; read by the main AI
 anabasis-7	6.39	add	obl_opt	εἴη	τίς	ἐρωτῶντος	two readers agree: indirect question
 anabasis-7	6.43	add	obl_opt	ἀποθανοῖτο	ὡς	ἀκήκοε	ὡς ἀποθανοῖτο, indirect statement after historic present λέγει
@@ -642,7 +662,8 @@ anabasis-7	7.7	drop	gen_abs	ἐχόντων			ἐχόντων agrees with παρ
 anabasis-7	7.8	drop	aci	ἀποπέμψασθαι	ἡμᾶς#1	ἀξιοῖς	ἡμᾶς is object, subject is Medosades
 anabasis-7	7.13	add	fut_ptc	προερῶν			future participle of purpose
 anabasis-7	7.14	add	an_inf	ἀπολαβεῖν	ἂν#1	οἴομαι	an_inf: ἂν ← οἴομαι
-anabasis-7	7.14	add	an_inf	συνέπεσθαι	ἂν#1	φασι	an_inf: ἂν ← φασι
+anabasis-7	7.14	drop	an_inf	συνέπεσθαι			the number named another word of the same form (found 23 December 2026, AI)
+anabasis-7	7.14	add	an_inf	συνέπεσθαι	ἂν#2	φασι	an_inf: ἂν ← φασι; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-7	7.19	drop	an_inf	οἴεσθαι	ἂν	ἐκέλευε	an_inf: ἂν ← οἴεσθαι
 anabasis-7	7.19	add	an_inf	οἴεσθαι	ἂν	οἴεσθαι	an_inf: ἂν ← οἴεσθαι
 anabasis-7	7.20	drop	fut_ptc	διδάξων			fut_ptc:  ← 

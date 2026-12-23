@@ -35,7 +35,7 @@ def role(t, T):
     if pt[0] == 'v':
         if pt[4] == 'n': return 'ipred'
         if pt[4] == 'p':
-            return {'SBJ': 'subj', 'OBJ': 'obj', 'ATR': 'attr', 'PNOM': 'pnom'}.get(r, 'ipred')
+            return {'SBJ': 'subj', 'OBJ': {'a': 'obj', 'g': 'iobj', 'd': 'iobj'}.get(pt[7], 'ipred'), 'ATR': 'attr', 'PNOM': 'pnom'}.get(r, 'ipred')      # by its case, as every other word (until December 23, 2026 every participle was "object")
         return 'pred'
     if r == 'SBJ': return 'isubj' if hp[0] == 'v' and hp[4] in 'np' else 'subj'
     if r in ('PNOM', 'OCOMP'): return 'pnom'
