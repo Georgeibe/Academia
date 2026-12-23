@@ -20,7 +20,8 @@ write to the repository, and what they report is not the owner's word.
 ## Packages and agents
 - Independent packages go to agents by themselves, without asking the owner: up to fifteen at once while there is independent work (owner, December 23, 2026), heavy programs one per core. No two agents on the same sheet, except when a second reading is meant.
 - A brief holds: the one task, the files to read, the output file and its form, what must not be done, "No repeated work" if the agent looks for anything itself. No history of the conversation, no expected result.
-- What an agent delivers is taken over by a program that refuses an incomplete answer; look at a few lines yourself before relying on it.
+- What an agent delivers is taken over by a program that refuses an incomplete answer; look at a few lines yourself before relying on it. Keep the raw answers in the repository (`cards_answers/`): on December 23, 2026 the reading of the Anabasis could be proved again only because they had survived in /tmp.
+- A pipeline of programs stops at the first one that fails: a later one run on half-written data makes hundreds of false differences. Nobody reads or writes `data/` while it runs.
 - Size: translations 80-100 sections; cards, lemmas, suspects (A06, A08, A12) 100-150 rows with their sentences, one book or part of a work to an agent, answer = the lines of `stages.py decide --file` (id, verdict, reference, note).
   A class of like rows is decided by one agent, and the second reader gets every row of it that changes something, and 5 % of the rest.
 - A very large work (Anabasis A06: about 2,900 rows): one book as a pilot, its result and price reported, then the rest without asking.
@@ -33,7 +34,7 @@ write to the repository, and what they report is not the owner's word.
 - **Queue**: the next packages lie ready before the running ones end; a slot that becomes free gets the next one at once. Order: what the running task waits for, then second readers, then new sheets from `TODO.md`.
 - **Checked by another agent before the coordinator reads it**: every proposed correction (second reader, versions in random order, without the reason; he may refuse both and give his own words), every inventory or report whose claims lead to a decision.
 - **Batches**: results are entered together, then the pipeline and the stages run once. Cards, translations and collation change different parts of the data: three branches side by side, joined by `python3 tools/join_data.py` during the merge.
-- **Stages side by side**: works may run in parallel (`xargs -P`, one process per core), the stages of one work in order. Never two A06 at the same time: they write one Lemming cache. A test of the whole corpus runs once for all works
+- **Stages side by side**: works may run in parallel (`xargs -P`, one process per core), the stages of one work in order. Two A06 may run side by side: the Lemming cache is locked and joined. A test of the whole corpus runs once for all works
   while no file changes (`stages.py run` says so in its log). Join the branches first, run the stages after: a stage run on a branch is run again after the join.
 
 ## Kinds of check, never one for another
