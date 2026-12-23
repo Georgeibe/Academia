@@ -34,21 +34,10 @@ text = re.sub(r'\s+', ' ', text)
 parts = re.split(r'\s*\[(\d+[a-e])\]\s*', text)
 keys, chunks = parts[1::2], parts[2::2]
 
-# move a break to the nearest sentence end if one is close by
-SENT = re.compile(r'[.!?;](?:\s|$)')
+# every section begins where the translator himself set his mark [21b], also inside a sentence (until December 23, 2026 the import drew 87 cuts to the
+# nearest stop, some of them by a whole sentence). Only a dash that opens the next speech goes over the border with it
 for i in range(1, len(chunks)):
-    prev, cur = chunks[i - 1], chunks[i]
-    if re.search(r'[.!?;:][»“”")]*\s*$', prev): continue      # his mark stands at the end of a sentence already: it stays (7 cuts were drawn back wrongly until December 23, 2026)
-    m = SENT.search(cur)
-    if m and m.end() <= 80:
-        chunks[i - 1] = prev + ' ' + cur[:m.end()].strip()
-        chunks[i] = cur[m.end():].strip()
-        continue
-    ends = list(SENT.finditer(prev))
-    if ends and len(prev) - ends[-1].end() <= 80 and ends[-1].end() > 0:
-        tail = prev[ends[-1].end():].strip()
-        chunks[i - 1] = prev[:ends[-1].end()].strip()
-        chunks[i] = (tail + ' ' + cur).strip()
+    if chunks[i - 1].endswith('—'): chunks[i - 1], chunks[i] = chunks[i - 1][:-1].strip(), '— ' + chunks[i]
 
 res = {k: c.strip() for k, c in zip(keys, chunks)}
 json.dump(res, open(out, 'w', encoding='utf8'), ensure_ascii=False, indent=0)

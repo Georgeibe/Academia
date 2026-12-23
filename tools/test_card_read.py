@@ -89,6 +89,8 @@ fresh(); d, _ = sheet(); take(d, GOOD.replace(FIX, FIX + '\n' + L('1.3', 'εἶ�
 r = take(d, NONE, 'r2', 'second'); ok('two readers differ: open', states() == ['confirmed', 'open', 'open'])
 e, r = sheet('--role', 'third'); x = open(os.path.join(e, 'demo.01.txt'), encoding='utf8').read(); ok('the third gets only what is open, as F-items', '## 1.1' not in x and 'F1 πλοῖα: readers differ' in x and 'F2 εἶπον: readers differ or ask: question' in x)
 r = take(e, L('F1', 'OK', 'x') + '\n' + L('1.3', 'εἶπον', 'FIX', '', 'verb: aorist active indicative, 3rd person plural', '', 'they') + '\n' + L('F2', 'FIX', 'they') + '\nEND\t2\n', 'r3', 'third'); ok('decided: the card stays = confirmed; to be entered = read', states() == ['confirmed', 'confirmed', 'read'])
+q_, _ = sheet('--role', 'third'); ok('a proposal not entered is not asked again by itself', not os.path.exists(os.path.join(q_, 'demo.01.txt'))); q_, _ = sheet('--role', 'third', '--pending'); x = open(os.path.join(q_, 'demo.01.txt'), encoding='utf8').read(); ok('--pending: the proposal nobody entered, as a question', '## 1.3' in x and '## 1.1' not in x and 'F1 εἶπον' in x)
+KEEP_ = get(LEDGER); r = take(q_, L('F1', 'OK', 'the card stays: 1st singular') + '\nEND\t1\n', 'r4', 'third'); ok('… refused by the last reader: nothing is left to enter', r.returncode == 0 and states() == ['confirmed'] * 3); put(LEDGER, KEEP_)
 put('data/demo.json', data(change('3', 1, parse='verb: aorist active indicative, 3rd person plural'))); ok('entered: confirmed by arbitration', states() == ['confirmed'] * 3)
 put('data/demo.json', data(change('2', 2, parse='noun: accusative plural neuter', member='o'))); ok('entered against the decision: open', states()[1] == 'open')
 # lines of the first form

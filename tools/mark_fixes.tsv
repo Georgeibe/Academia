@@ -100,13 +100,9 @@ anabasis-1	9.28	add	ei_opt	μέλλοιεν	εἰ	ἐσπουδαιολογεῖ
 anabasis-1	9.29	drop	aci	εἶναι	ὃν πιστόν αὐτὸν	ᾤετο	aci: ὃν ← ᾤετο
 anabasis-1	9.29	add	aci	εἶναι	ὃν	ᾤετο	aci: ὃν ← ᾤετο
 anabasis-1	10.1	add	nci	εἶναι	τέτταρες παρασάγγαι	ἐλέγοντο	personal passive with nominative and infinitive
-anabasis-1	10.5	add	ei_opt	πέμποιέν	εἰ	ἐβουλεύετο	two readers agree: whether, deliberative
-anabasis-1	10.5	add	ei_opt	ἴοιεν	εἰ	ἐβουλεύετο	two readers agree: whether ... or
 anabasis-1	10.7	add	nci	γενέσθαι	φρόνιμος	ἐλέγετο	nominative with the infinitive, subject Cyrus understood
 anabasis-1	10.9	add	final_opt	προσάγοιεν	μὴ	ἔδεισαν	two readers agree: fear
 anabasis-1	10.9	add	final_opt	κατακόψειαν	μὴ	ἔδεισαν	two readers agree: fear, coordinated
-anabasis-1	10.17	add	ei_opt	ἄγοιντο	εἰ	ἐβουλεύοντο	two readers agree: whether, deliberative
-anabasis-1	10.17	add	ei_opt	ἀπίοιεν	εἰ	ἐβουλεύοντο	two readers agree: whether ... or
 anabasis-1	10.18	drop	final_opt	διαδιδοίη	ἵνα	καταλαμβάνουσι	final_opt: ἵνα ← παρεσκευάσατο
 anabasis-1	10.18	add	final_opt	διαδιδοίη	ἵνα	παρεσκευάσατο	final_opt: ἵνα ← παρεσκευάσατο
 anabasis-1	10.19	add	hoste_ind	ἦσαν#1	ὥστε		ὥστε with the indicative had no mark; read by the main AI
@@ -120,7 +116,6 @@ anabasis-2	1.10	drop	obl_opt	ἀποθάνοιεν	ὅτι	ἀπεκρίνατο
 anabasis-2	1.10	add	pot_opt	ἀποθάνοιεν	ἂν		pot_opt: ἂν ←
 anabasis-2	1.10	add	pot_opt	παραδοίησαν	ἂν		two readers agree: ἄν from ἀποθάνοιεν
 anabasis-2	1.13	add	an_inf	περιγενέσθαι	ἂν	οἴει	περιγενέσθαι ἄν after οἴει
-anabasis-2	1.15	add	ei_opt	εἶεν	εἰ	ἠρώτησεν	two readers agree: whether
 anabasis-2	1.19	add	gen_abs	ἄκοντος	βασιλέως		third reader; placed by the main AI
 anabasis-2	1.20	drop	an_inf	πολεμεῖν#2			the number named another word of the same form (found 23 December 2026, AI)
 anabasis-2	1.20	add	an_inf	πολεμεῖν#2	ἂν#2	οἰόμεθα	an_inf: ἂν ← οἰόμεθα; the number named another word of the same form (found 23 December 2026, AI)
@@ -137,8 +132,6 @@ anabasis-2	3.2	add	tygx	τυχὼν	ἐπισκοπῶν	τυχὼν	τυχὼν
 anabasis-2	3.3	add	hoste_inf	ἔχειν	ὡς	κατέστησε	ὡς = ὥστε with ἔχειν, εἶναι
 anabasis-2	3.4	add	obl_opt	βούλοιντο	τί	ἀνηρώτα	two readers agree: indirect question
 anabasis-2	3.6	add	obl_opt	ἥκοιεν	ὅτι#2	ἔλεγον	two readers agree: coordinated reported statement
-anabasis-2	3.7	add	ei_opt	σπένδοιτο	εἰ	ἠρώτα	two readers agree: whether
-anabasis-2	3.7	add	ei_opt	ἔσοιντο	εἰ	ἠρώτα	two readers agree: whether ... or
 anabasis-2	3.9	add	aci	παρέσεσθαι	φόβον	οἶμαί	φόβον παρέσεσθαι after οἶμαι
 anabasis-2	3.10	add	hoste_inf	δύνασθαι	ὡς		ὡς μὴ δύνασθαι = ὥστε
 anabasis-2	3.11	drop	ei_opt	δοκοίη	εἴ	ἔπαισεν	iter_opt: εἴ ← ἔπαισεν
@@ -601,14 +594,12 @@ anabasis-7	3.7	add	final_opt	εἴποι	ὅπως	ἐκέλευσεν	purpose c
 anabasis-7	3.13	add	obl_opt	εἴη#1	ὅτι	ἔλεγον	two readers agree: reported statement continued with γάρ
 anabasis-7	3.13	add	obl_opt	εἴη#2	ὅτι	ἔλεγον	two readers agree: reported statement continued with γάρ
 anabasis-7	3.16	add	obl_opt	ἔσοιτο	ὅτι	ἔλεγεν	two readers agree: coordinated reported statement, future optative
-anabasis-7	3.18	add	iter_opt	καλέσαι	ὁπότε		readers differ in one point, decided by the main AI: whenever he invited; stands in reported speech (obl_opt possible)
 anabasis-7	3.29	drop	tygx	ἐτύγχανεν#1	τιμώμενος	ἐτύγχανεν#1	tygx: καθήμενος ← ἐτύγχανεν
 anabasis-7	3.29	add	tygx	ἐτύγχανεν#1	καθήμενος	ἐτύγχανεν#1	third reader; placed by the main AI
 anabasis-7	3.35	drop	hoste_inf	ληφθῆναι			the number named another word of the same form (found 23 December 2026, AI)
 anabasis-7	3.35	add	hoste_inf	ληφθῆναι	ὥστε#1	φυλάξασθαι	hoste_inf: ὥστε (the second) ← παρασκευάσασθαι; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-7	3.35	drop	hoste_inf	ἀμύνασθαι			the number named another word of the same form (found 23 December 2026, AI)
 anabasis-7	3.35	add	hoste_inf	ἀμύνασθαι	ὥστε#2	παρασκευάσασθαι	the number named another word of the same form (found 23 December 2026, AI)
-anabasis-7	3.42	add	ei_opt	εἴη	εἰ	ἐσκέψατο	two readers agree: whether
 anabasis-7	4.2	add	final_opt	γένοιτο	ὅπως	διατίθεσθαι	purpose with ὅπως ἄν
 anabasis-7	4.8	drop	ei_opt	εἶεν	εἴ		obl_opt: εἴ ← σκοπῶν
 anabasis-7	4.8	add	obl_opt	εἶεν	εἴ	σκοπῶν	obl_opt: εἴ ← σκοπῶν
@@ -737,3 +728,106 @@ xapology	1.29	add	nci	εἰπεῖν	ἰδὼν	λέγεται	personal λέγε
 xapology	1.29	add	perc	ἀξιούμενον	αὐτὸν	ὁρῶν	αὐτὸν … ὁρῶν ἀξιούμενον (two AI readers)
 xapology	1.30	add	nci	εἶναι	ἄρρωστος	ἔδοξέ	ἔδοξέ μοι οὐκ ἄρρωστος εἶναι (two AI readers)
 xapology	1.34	drop	gen_abs	ἐφιεμένων			no absolute: τῶν ἀρετῆς ἐφιεμένων is partitive with τις (two AI readers)
+anabasis-1	1.8	add	tygx	ἐτύγχανεν	ἔχων	ἐτύγχανεν	ἐτύγχανεν ἔχων (third reader)
+anabasis-1	1.8	add	aci	δοθῆναι	ταύτας τὰς πόλεις	ἠξίου	ἠξίου δοθῆναι οἷ ταύτας τὰς πόλεις (third reader)
+anabasis-1	1.8	add	aci	ἄρχειν	Τισσαφέρνην	ἠξίου	ἠξίου ... μᾶλλον ἢ Τισσαφέρνην ἄρχειν (third reader)
+anabasis-1	1.8	add	hoste_ind	ἐνόμιζε	ὥστε#1		second verb of the same ὥστε: οὐκ ᾐσθάνετο, ἐνόμιζε δέ (third reader)
+anabasis-1	1.10	add	tygx	ἐλάνθανεν	τρεφόμενον	ἐλάνθανεν	ἐλάνθανεν τρεφόμενον, as in 1.9 (third reader)
+anabasis-1	2.14	add	nci	δεηθῆναι	ἡ Κίλισσα	λέγεται	λέγεται δεηθῆναι ἡ Κίλισσα (third reader)
+anabasis-1	2.22	add	gen_abs	κωλύοντος	οὐδενὸς		οὐδενὸς κωλύοντος (third reader)
+anabasis-1	3.6	add	an_inf	εἶναι#2	ἂν#2	οἶμαι#1	ἂν οἶμαι εἶναι τίμιος = εἴην ἄν (third reader)
+anabasis-1	3.6	add	an_inf	εἶναι#3	ἂν#4	οἶμαι#2	οὐκ ἂν ἱκανὸς οἶμαι εἶναι = οὐκ ἂν εἴην (third reader)
+anabasis-1	3.14	add	fut_ptc	προκαταληψομένους			πέμψαι προκαταληψομένους, purpose (third reader)
+anabasis-1	4.5	add	aci	ποιήσειν	τὸν Ἀβροκόμαν	ᾤετο	ᾤετο ποιήσειν τὸν Ἀβροκόμαν (third reader)
+anabasis-1	4.7	add	aci	ἔχειν	τὸν Κλέαρχον#2	εἴα	εἴα τὸν Κλέαρχον ἔχειν (third reader)
+anabasis-1	4.18	add	aci	ὑποχωρῆσαι	τὸν ποταμὸν	ἐδόκει	ἐδόκει ὑποχωρῆσαι τὸν ποταμὸν (third reader)
+anabasis-1	4.18	add	fut_ptc	βασιλεύσοντι	ὡς		ὡς βασιλεύσοντι, future participle with ὡς (third reader)
+anabasis-1	5.9	add	aci	συναγείρεσθαι	στράτευμα	νομίζων	νομίζων συναγείρεσθαι στράτευμα (third reader)
+anabasis-1	8.16	add	perc	ἰόντος	θορύβου	ἤκουσε	θορύβου ἤκουσε ... ἰόντος: participle with a verb of hearing, as 8.13 ἀκούων ... ὄντα (third reader)
+anabasis-1	9.21	add	perc	ἐπιθυμοῦντα	ἕκαστον	αἰσθάνοιτο	αἰσθάνοιτο ἕκαστον ἐπιθυμοῦντα: participle with a verb of perceiving (third reader)
+anabasis-1	9.22	add	perc	δεόμενον	ἕκαστον	ὁρῴη	ὁρῴη ἕκαστον δεόμενον: participle with a verb of seeing, as 9.19 ὁρῴη ... ὄντα (third reader)
+anabasis-2	1.15	drop	ei_opt	εἶεν	εἰ	ἠρώτησεν	indirect question after ἠρώτησεν, not a condition: take away, see mark+ obl_opt (third reader)
+anabasis-2	1.15	add	obl_opt	εἶεν	εἰ	ἠρώτησεν	εἰ = whether after past ἠρώτησεν; same construction as 4.24 εἰ ← σκοπῶν (third reader)
+anabasis-2	3.7	drop	ei_opt	σπένδοιτο	εἰ	ἠρώτα	indirect question after ἠρώτα, not a condition: take away, see mark+ obl_opt (third reader)
+anabasis-2	3.7	add	obl_opt	σπένδοιτο	εἰ	ἠρώτα	εἰ = whether after past ἠρώτα (third reader)
+anabasis-2	3.7	drop	ei_opt	ἔσοιντο	εἰ	ἠρώτα	second half of the same indirect question (ἢ καὶ): take away, see mark+ obl_opt (third reader)
+anabasis-2	3.7	add	obl_opt	ἔσοιντο	εἰ	ἠρώτα	indirect question, future optative after past ἠρώτα (third reader)
+anabasis-2	4.1	add	aci	μνησικακήσειν	βασιλέα	ἔφερον	δεξιὰς ἔφερον = brought pledges that the king would not bear a grudge (third reader)
+anabasis-2	4.24	add	gen_abs	διαβαινόντων#1			subject understood; ἐπιθήσεσθαι takes the dative, so the genitive is absolute (third reader)
+anabasis-2	4.26	add	hoste_inf	ἐκπεπλῆχθαι	ὥστε τὸν Πέρσην		second infinitive of the same ὥστε, joined by καί to δόξαι (third reader)
+anabasis-2	5.11	add	perc	ἔχοντα	σὲ	ὁρῶ	I see you having: participle with ὁρῶ, as 5.18 ὁρᾶτε (third reader)
+anabasis-2	5.11	add	perc	σῴζοντα	σὲ	ὁρῶ	second participle with σὲ ὁρῶ (third reader)
+anabasis-2	5.11	add	perc	οὖσαν	ταύτην	ὁρῶ	δύναμιν ... ταύτην ξύμμαχον οὖσαν depends on ὁρῶ (third reader)
+anabasis-2	5.18	drop	ei_opt	διαπορεύοιμεν	εἰ	εἰσὶ#2	apodosis is ἂν διαβαίητε, not εἰσί: take away, see mark+ ei_opt (third reader)
+anabasis-2	5.18	add	ei_opt	διαπορεύοιμεν	εἰ	διαβαίητε	you could not cross, if we did not carry you over (third reader)
+anabasis-2	5.22	add	art_inf	καταβῆναι	τὸ ἐμὲ#2		second infinitive under the same τό, joined by καί to γενέσθαι (third reader)
+anabasis-2	6.1	add	nci	γενέσθαι	ἀνὴρ	δόξας	personal δόξας with nominative ἀνὴρ and infinitive (third reader)
+anabasis-2	6.6	drop	hoste_inf	πολεμεῖν#2	ὥστε	ῥᾳθυμεῖν	ὥστε depends on πονεῖν, not on ῥᾳθυμεῖν: take away, see mark+ hoste_inf (third reader)
+anabasis-2	6.6	add	hoste_inf	πολεμεῖν#2	ὥστε	πονεῖν	βούλεται πονεῖν ὥστε πολεμεῖν (third reader)
+anabasis-2	6.17	add	nci	εἶναι	ἱκανὸς	νομίσας	subject of νομίσας and εἶναι the same: nominative ἱκανὸς with the infinitive (third reader)
+anabasis-3	2.36	drop	aci	ἡγεῖσθαι	τίνας#1 τοῦ πλαισίου	χρὴ	the same mark without the genitive, only τίνας#1: τοῦ πλαισίου is governed by ἡγεῖσθαι (third reader)
+anabasis-3	2.36	add	aci	ἡγεῖσθαι	τίνας#1	χρὴ	the same mark without the genitive, only τίνας#1: τοῦ πλαισίου is governed by ἡγεῖσθαι (third reader)
+anabasis-3	4.13	drop	hoste_ind	ἐφάνη	ὥστε	ἔδωκεν	the result follows from the main clause ἐπεφάνη, not from the relative clause ὅσους ἔδωκεν (third reader)
+anabasis-3	4.13	add	hoste_ind	ἐφάνη	ὥστε	ἐπεφάνη	the same mark with the right governing verb (third reader)
+anabasis-3	2.10	add	aci	εἶναι	τοὺς#3 θεούς	εἰκὸς	εἰκὸς + accusative τοὺς θεούς ἐναντίους εἶναι (third reader)
+anabasis-3	2.24	add	perc	κατασκευαζομένους	ἡμᾶς#2	ἑώρα	ἑώρα ἡμᾶς κατασκευαζομένους, as ἑώρων ἡμᾶς πάσχοντας in 3.12 (third reader)
+anabasis-3	3.5	add	aci	εἶναι#2	τὸν πόλεμον ἀκήρυκτον	δόγμα	content of δόγμα ποιήσασθαι: that the war be without heralds (third reader)
+anabasis-3	3.16	add	aci	φέρεσθαι	τὸ βέλος	φασιν	καὶ continues φασιν: τὸ βέλος φέρεσθαι (third reader)
+anabasis-3	5.16	add	aci	ἐμβαλεῖν	βασιλικὴν στρατιὰν	ἔφασαν	reported after ἔφασαν: στρατιὰν ἐμβαλεῖν (third reader)
+anabasis-3	5.16	add	aci	ἀπονοστῆσαι	οὐδέν’	ἔφασαν	reported after ἔφασαν: οὐδέν’ ἀπονοστῆσαι (third reader)
+anabasis-4	3.11	add	perc	κατατιθεμένους	γέροντά γυναῖκα παιδίσκας	κατίδοιεν	they saw them putting down: participle after κατίδοιεν (third reader)
+anabasis-4	5.1	add	prin	καταλαβεῖν	πρὶν	πορευτέον	καταλαβεῖν is joined by καὶ to συλλεγῆναι after πρὶν ἢ (third reader)
+anabasis-4	5.22	add	prin	διεληλυθέναι	πρὶν	ἦσαν	πρὶν + infinitive διεληλυθέναι, main verb ἦσαν (third reader)
+anabasis-5	1.11	add	perc	παραπλέοντα	πλοῖα#1	ὁρῶ	ὁρῶ πλοῖα παραπλέοντα, participle after a verb of seeing (third reader)
+anabasis-5	2.20	add	nci	εἶναι#2	ἀνάλωτον τὸ χωρίον	ἔδοξε	ἔδοξε ἀνάλωτον εἶναι τὸ χωρίον, personal δοκέω (third reader)
+anabasis-5	4.20	add	nci	εἶναι	ἱκανοὶ	ἡγησάμενοι	ἱκανοὶ ἡγησάμενοι εἶναι, nominative with the infinitive (third reader)
+anabasis-5	6.4	drop	nci	εἶναι#2	αὐτὴ ἡ ἱερὰ ξυμβουλὴ	δοκεῖ#2	εἶναι depends on λεγομένη (said to be sacred), δοκεῖ governs παρεῖναι (third reader)
+anabasis-5	6.4	add	nci	εἶναι#2	ἡ ἱερὰ ξυμβουλὴ	λεγομένη	ἡ ἱερὰ ξυμβουλὴ λεγομένη εἶναι: which is said to be sacred (third reader)
+anabasis-5	6.4	drop	nci	παρεῖναι	αὐτὴ ἡ ἱερὰ	δοκεῖ#2	the subject lacks its noun ξυμβουλὴ (third reader)
+anabasis-5	6.4	add	nci	παρεῖναι	αὐτὴ ἡ ἱερὰ ξυμβουλὴ	δοκεῖ#2	αὐτὴ ἡ ξυμβουλὴ δοκεῖ μοι παρεῖναι (third reader)
+anabasis-5	6.29	add	aci	εἶναι	τὰ ἱερὰ	ἀπεκρίνατο	ἀπεκρίνατο τὰ ἱερὰ καλὰ εἶναι (third reader)
+anabasis-5	6.29	add	perc	ὄντα	ἐμὲ	ᾔδει	ᾔδει ἐμὲ οὐκ ἄπειρον ὄντα, participle after οἶδα (third reader)
+anabasis-5	7.18	add	aci	ἥδεσθαί	αὐτοὺς#1	ἔφασαν	ἔφασαν ἥδεσθαί τε αὐτοὺς (third reader)
+anabasis-5	7.18	add	aci	μέλλειν	αὐτοὺς#1	ἔφασαν	ἔφασαν αὐτοὺς καὶ μέλλειν πλεῖν (third reader)
+anabasis-5	7.18	add	aci	θάπτειν	αὐτοὺς#2	κελεύειν	κελεύειν αὐτοὺς θάπτειν λαβόντας (third reader)
+anabasis-6	1.23	add	aci	ἐπιτίθεσθαι	ὄρνεα	ἔλεγεν	report of ἔλεγεν goes on in the infinitive, ὄρνεα its subject (third reader)
+anabasis-6	1.23	add	aci	εἶναι	οἰωνόν	ἔλεγεν	report of ἔλεγεν goes on, τὸν οἰωνόν subject of εἶναι (third reader)
+anabasis-6	1.23	add	aci	λαμβάνειν	αἰετὸν#2	ἔλεγεν	report of ἔλεγεν goes on, αἰετὸν πετόμενον subject of λαμβάνειν (third reader)
+anabasis-6	4.23	add	aci	ἰέναι	βουλόμενον	ἐκήρυξε	ἐκήρυξε τὸν βουλόμενον ἰέναι, accusative subject of the infinitive (third reader)
+anabasis-6	5.25	add	aci	διώκειν	μηδένα	παρήγγελτο	παρήγγελτο … μηδένα διώκειν, accusative subject of the infinitive (third reader)
+anabasis-6	6.27	add	aci	εἶναι	ληφθέντα	δόγμα	δόγμα ἦν … δημόσια εἶναι τὰ ληφθέντα, accusative subject of the infinitive (third reader)
+anabasis-7	3.18	drop	iter_opt	καλέσαι	ὁπότε		optative from reported speech: νομίζεται ὁπόταν καλέσῃ, a present custom, as ἐπεὶ διαβαίης 2.27 (third reader)
+anabasis-7	3.18	add	obl_opt	καλέσαι	ὁπότε	ἔλεγεν	optative from reported speech: νομίζεται ὁπόταν καλέσῃ, a present custom, as ἐπεὶ διαβαίης 2.27 (third reader)
+anabasis-7	3.42	drop	ei_opt	εἴη	εἰ	ἐσκέψατο	indirect question «whether», as εἰ ἀληθῆ εἴη 2.25: obl_opt (third reader)
+anabasis-7	3.42	add	obl_opt	εἴη	εἰ	ἐσκέψατο	indirect question «whether», as εἰ ἀληθῆ εἴη 2.25: obl_opt (third reader)
+anabasis-7	2.15	drop	ei_opt	παρεῖεν	εἰ	ἐθύετο	indirect question to the gods, as ἐθύετο πότερα εἴη 6.44 (third reader)
+anabasis-7	2.15	add	obl_opt	παρεῖεν	εἰ	ἐθύετο	indirect question to the gods, as ἐθύετο πότερα εἴη 6.44 (third reader)
+anabasis-7	3.13	drop	ei_opt	δέοι	εἰ#1		condition inside the speech reported by ἔλεγον, as εἰ ἄγοιμι 2.25 (third reader)
+anabasis-7	3.13	add	obl_opt	δέοι	εἰ#1	ἔλεγον	condition inside the speech reported by ἔλεγον, as εἰ ἄγοιμι 2.25 (third reader)
+anabasis-7	3.13	drop	ei_opt	προσλήψοιντο	εἰ#2	ἐδόκει	future optative stands only for a reported future (third reader)
+anabasis-7	3.13	add	obl_opt	προσλήψοιντο	εἰ#2	ἐδόκει	future optative stands only for a reported future (third reader)
+anabasis-7	1.30	add	aci	γενέσθαι	ἐμέ	εὔχομαι	accusative subject of the infinitive (third reader)
+anabasis-7	2.15	add	aci	γενέσθαι	στράτευμα#2	ἐβούλετο	accusative subject of the infinitive, other than that of ἐβούλετο (third reader)
+anabasis-7	2.15	add	perc	ὂν	διαβαίνειν	ἑώρα	participle after ἑώρα (third reader)
+anabasis-7	2.23	add	aci	εἰσελθεῖν	Ξενοφῶντα	ἐκέλευσεν	accusative subject of the infinitive (third reader)
+anabasis-7	2.25	add	aci	ἔσεσθαι	χωρία	ὑπισχνούμενος	accusative subject of the infinitive, second member of the promise (third reader)
+anabasis-7	3.16	add	aci	ἔχειν	οὕστινας	ᾤετο	accusative subject of the infinitive (third reader)
+anabasis-7	3.18	add	aci	δωρεῖσθαι	κληθέντας	νομίζοιτο	accusative subject of the infinitive (third reader)
+anabasis-7	3.29	add	aci	ὀρέξαι	οἰνοχόον	ἐκέλευεν	accusative subject of the infinitive (third reader)
+anabasis-7	6.20	add	perc	πράττοντα	αὐτὸν#2	ὁρῶ	participle after ὁρῶ (third reader)
+anabasis-1	9.13	add	aci	καταγελᾶν	κακούργους ἀδίκους	εἴα	εἴα τοὺς κακούργους καὶ ἀδίκους καταγελᾶν: as with ἐάω elsewhere (third reader asked, main AI)
+anabasis-1	10.5	drop	ei_opt	πέμποιέν	εἰ	ἐβουλεύετο	indirect question ("whether"), as 2.4.24, 7.3.42: obl_opt, no condition (main AI, after the third readers)
+anabasis-1	10.5	add	obl_opt	πέμποιέν	εἰ	ἐβουλεύετο	indirect question ("whether"), as 2.4.24, 7.3.42: obl_opt, no condition (main AI, after the third readers)
+anabasis-1	10.5	drop	ei_opt	ἴοιεν	εἰ	ἐβουλεύετο	indirect question ("whether"), as 2.4.24, 7.3.42: obl_opt, no condition (main AI, after the third readers)
+anabasis-1	10.5	add	obl_opt	ἴοιεν	εἰ	ἐβουλεύετο	indirect question ("whether"), as 2.4.24, 7.3.42: obl_opt, no condition (main AI, after the third readers)
+anabasis-1	10.17	drop	ei_opt	ἄγοιντο	εἰ	ἐβουλεύοντο	indirect question ("whether"), as 2.4.24, 7.3.42: obl_opt, no condition (main AI, after the third readers)
+anabasis-1	10.17	add	obl_opt	ἄγοιντο	εἰ	ἐβουλεύοντο	indirect question ("whether"), as 2.4.24, 7.3.42: obl_opt, no condition (main AI, after the third readers)
+anabasis-1	10.17	drop	ei_opt	ἀπίοιεν	εἰ	ἐβουλεύοντο	indirect question ("whether"), as 2.4.24, 7.3.42: obl_opt, no condition (main AI, after the third readers)
+anabasis-1	10.17	add	obl_opt	ἀπίοιεν	εἰ	ἐβουλεύοντο	indirect question ("whether"), as 2.4.24, 7.3.42: obl_opt, no condition (main AI, after the third readers)
+anabasis-5	8.5	drop	ei_opt	ὁπλιτεύοι	εἰ#1	ἐπήρετο	indirect question ("whether"), as 2.4.24, 7.3.42: obl_opt, no condition (main AI, after the third readers)
+anabasis-5	8.5	add	obl_opt	ὁπλιτεύοι	εἰ#1	ἐπήρετο	indirect question ("whether"), as 2.4.24, 7.3.42: obl_opt, no condition (main AI, after the third readers)
+anabasis-6	1.31	drop	ei_opt	εἴη	εἰ	ἐθυόμην	indirect question ("whether"), as 2.4.24, 7.3.42: obl_opt, no condition (main AI, after the third readers)
+anabasis-6	1.31	add	obl_opt	εἴη	εἰ	ἐθυόμην	indirect question ("whether"), as 2.4.24, 7.3.42: obl_opt, no condition (main AI, after the third readers)
+anabasis-6	5.12	drop	ei_opt	εἴη	εἰ	ἀγνοοῦντες	indirect question ("whether"), as 2.4.24, 7.3.42: obl_opt, no condition (main AI, after the third readers)
+anabasis-6	5.12	add	obl_opt	εἴη	εἰ	ἀγνοοῦντες	indirect question ("whether"), as 2.4.24, 7.3.42: obl_opt, no condition (main AI, after the third readers)
+anabasis-1	4.14	add	aci	ἕπεσθαι	τοὺς Ἕλληνας	δεῖται	δεῖται Κῦρος ἕπεσθαι τοὺς Ἕλληνας (third reader, main AI)

@@ -2,9 +2,9 @@
 """Which word cards of a text were READ in their sentence (lemma, part of speech, parse, case after a preposition, sentence member, syntax marks), in the state they are in now.
 Programs (stage A06, A12, tools/table_check.py) see only where they differ from something; where all agree they may all be wrong. This is the reading they
 do not replace, and it carries their open items along, so nobody reads a sentence twice.
-usage: card_read.py pack DIR TEXT [--role first|second|third] [--words 1900] [--key KEY.json] [--trial] [--old]
+usage: card_read.py pack DIR TEXT [--role first|second|third] [--words 1900] [--key KEY.json] [--trial] [--old] [--pending]
                  sheets for agents (their task: tools/stages/trial_cards/BRIEF.md). first: sections nobody has read as they are now; second: those with a first reading only; third: those where readers
-                 differ or ask, with these questions as F-items (OK = the card as it is now stays). --old: also sections that have only an old proof (see below). KEY.json: wrong cards to show in their place, {text|section|word index: [form,
+                 differ or ask, with these questions as F-items (OK = the card as it is now stays). --pending (third): also proposals that were not entered in the data, for the last word on them (OK = refused, with the reason). --old: also sections that have only an old proof (see below). KEY.json: wrong cards to show in their place, {text|section|word index: [form,
                  lemma, parse, member, case]}; never shown to the reader. The .meta.json beside the sheet holds what the sheet was made from: give the reader the .txt alone.
                  --trial: every section, whether read or not; the answers are scored and never enter the ledger
        card_read.py take DIR SHEET ANSWER --by main-ai|agent --id READER [--role first|second|third] [--key KEY.json]
@@ -82,8 +82,8 @@ def read_key(p, t, X):
         if show(v) == show(c): sys.exit(f'key: {q}: the sheet would show no difference')
         out[f'{k}|{i}'] = list(v)
     return out
-def pack(d_, t, size, key=None, role='first', trial=False, old=False):
-    os.makedirs(d_, exist_ok=True); d = load(t); X = state(d); F = collections.defaultdict(list); E = evaluate(t, d) if not trial else {}
+def pack(d_, t, size, key=None, role='first', trial=False, old=False, pending=False):
+    os.makedirs(d_, exist_ok=True); d = load(t); X = state(d); F = collections.defaultdict(list); E = evaluate(t, d, pending) if not trial else {}
     if glob.glob(os.path.join(glob.escape(d_), t + '.[0-9][0-9].*')): sys.exit(f'{d_} already holds sheets of {t}: take another folder')
     for r in flags(t, d): F[r[0]].append(list(r[1:4]))
     has = lambda k, *ro: any(r['role'] in ro for r in E[k]['readings'])
@@ -340,8 +340,8 @@ def settle(now, rd, new=()):
     differ = [(c, 'now') for r in R12 for c in r['ch'] if len({o['role'] for o in R12}) > 1 and not ok3(c) and not any(ex(t, c) for t in done[id(r)])]  # entered, but another reader did not ask for it
     name = lambda t: f'{word(now, t[1])} {FIELDS[t[2]]}' if t[0] == 'w' else {'m': 'mark ', 'p': 'mark+ ', '+': 'new mark ', 'q': 'mark+ ', 'r': 'mark ', 'l': 'line '}[t[0]] + t[1]
     why = [f'{name(t)}: ' + ('question' if v is None else 'changed otherwise than proposed' if v == 'now' else f'proposed {v}') for t, v in dict.fromkeys(ask + pend)] + [f'new item of a program: {i}' for i in new]
-    return {'state': 'open' if ask or new else 'read' if pend else 'confirmed' if two else 'corrected', 'why': why, 'ask': list(dict.fromkeys(ask + differ)), 'readings': rd}
-def evaluate(t, d):
+    return {'state': 'open' if ask or new else 'read' if pend else 'confirmed' if two else 'corrected', 'why': why, 'ask': list(dict.fromkeys(ask + differ)), 'pend': list(dict.fromkeys(pend)), 'readings': rd}
+def evaluate(t, d, pending=False):
     """{section: state, reasons, readings that still hold, questions for a third reader}"""
     X = state(d); rd, given, bad = collections.defaultdict(list), collections.defaultdict(set), collections.defaultdict(list); old = old_proof(t, d); rows = [r for r in s.rows(ledger(t), '\t') if r[0] == t]; was = {r[1] for r in rows}
     for r in rows:
@@ -361,7 +361,7 @@ def evaluate(t, d):
         for f in flags(t, d): fl[f[0]].append(f[1])
     out = {}
     for k, x in X.items():
-        new = [i for i in fl[k] if i not in given[k]]; e = settle(x, rd[k], new) if rd[k] else {'state': None, 'why': [], 'ask': [], 'readings': []}; e['new'] = new; e['why'] += bad[k]
+        new = [i for i in fl[k] if i not in given[k]]; e = settle(x, rd[k], new) if rd[k] else {'state': None, 'why': [], 'ask': [], 'readings': []}; e['new'] = new; e['why'] += bad[k]; e['ask'] = e['ask'] + (e.get('pend', []) if pending else [])
         if not e['state']: e['state'] = 'old proof' if k in old else 'changed since' if k in was else 'not read'
         by = {}; A = []
         for g, v in e['ask']: by.setdefault(g[1] if g[0] == 'w' else g, []).append((g, v))
@@ -518,7 +518,7 @@ if __name__ == '__main__':
     if '--role' in a and opt('--role') not in ROLES or '--record' in a and opt('--record') not in ROLES: sys.exit('role: ' + ', '.join(ROLES))
     if '--key' in a and not os.path.exists(opt('--key') or ''): sys.exit(f'no such key: {opt("--key")}')
     if a[0] == 'coverage': coverage(free[1:] or list(s.works()), '--list' in a)
-    elif a[0] == 'pack': reports(free[2]); pack(free[1], free[2], int(opt('--words', 1900)), opt('--key'), opt('--role', 'first'), '--trial' in a, '--old' in a)
+    elif a[0] == 'pack': reports(free[2]); pack(free[1], free[2], int(opt('--words', 1900)), opt('--key'), opt('--role', 'first'), '--trial' in a, '--old' in a, '--pending' in a)
     elif a[0] == 'take': take(free[1], free[2], free[3], opt('--by'), opt('--role', 'first'), opt('--id'), opt('--key'))
     elif a[0] == 'replay': replay(free[1:], [x for x in (opt('--sheets') or '').split(',') if x], opt('--at'), opt('--key'), opt('--record'), '--partly' in a, opt('--by', 'agent'), opt('--id'))
     elif a[0] == 'import' and opt('--at'): import_(free[1], opt('--at'), opt('--doubts'))

@@ -5,7 +5,7 @@
   "_about": "The owner's rule of Dec 22, 2026: every section of every translation of Plato, Xenophon and other prose is read beside the Greek for its sense (tools/tr_read.py). A work added later needs the whole reading for A05 PASS. The works named here were on the site before: until their reading is complete A05 is PARTIAL (shown with the number of sections left, never counted as PASS) and does not stop a publication. Only sections never read are excused, in the languages named; a section read and changed since, a new translation and an error left open are not. When the reading of a language is complete it is taken off this list (tr_read.py excuses --apply yes; test_tr_read.py finds one left on it): from then on every hole in it stops a publication. Never add one (test_integrity.py).",
   "since": "2026-12-22",
   "published_at": "3f6d3486",
-  "published_before": {"apology": ["en", "ka"], "euthyphro": ["en", "ru"], "phaedo": ["en", "ru"], "alcibiades": ["en", "ru"], "hippiasmajor": ["en", "ru"], "laches": ["en", "ru"], "charmides": ["en", "ru"], "ion": ["en", "ru"], "protagoras": ["en", "ru"], "meno": ["en", "ru"], "gorgias": ["en", "ru"], "phaedrus": ["en", "ru"], "psymposium": ["en", "ru"], "theaetetus": ["en", "ru"], "sophist": ["en", "ru"], "statesman": ["en", "ru"], "cyropaedia": ["en", "ka", "ru"]}
+  "published_before": {"apology": ["en"], "euthyphro": ["en", "ru"], "phaedo": ["en", "ru"], "alcibiades": ["en", "ru"], "hippiasmajor": ["en", "ru"], "laches": ["en", "ru"], "charmides": ["en", "ru"], "ion": ["en", "ru"], "protagoras": ["en", "ru"], "meno": ["en", "ru"], "gorgias": ["en", "ru"], "phaedrus": ["en", "ru"], "psymposium": ["en", "ru"], "theaetetus": ["en", "ru"], "sophist": ["en", "ru"], "statesman": ["en", "ru"], "cyropaedia": ["en", "ka", "ru"]}
  },
  "required_checks": [
   "tools/test_data.py",
@@ -30,7 +30,7 @@
   "tools/test_integrity.py",
   "tools/checks.py --check",
   "tools/print_register.py --check",
-  "tools/test_cards.py",
+  "tools/test_cards.py", "tools/test_card_read.py", "tools/test_tr_read.py",
   "tools/test_packets.py",
   "tools/join_data.py --test"
  ],
