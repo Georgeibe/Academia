@@ -30,11 +30,11 @@ jobs:
         run: |
           python3 tools/check_summary.py /tmp/checks.tsv "${{ steps.checks.outputs.code }}" > /tmp/summary.md 2> /tmp/warnings
           cat /tmp/summary.md >> "$GITHUB_STEP_SUMMARY"; cat /tmp/summary.md /tmp/warnings
-      - name: Stage gate
+      - name: Stage gate (a check that could not run here is named as not proved; a missing or failed one is an error)
         if: always()
         run: |
           { echo; echo "## Stage gate"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          set -o pipefail; code=0; python3 tools/stages.py gate | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          set -o pipefail; code=0; python3 tools/stages.py gate --checks /tmp/checks.tsv --allow-not-run | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"; exit $code
       - name: Result of the checks (red only for a failure; incomplete is said on the summary page)
         if: always()

@@ -29,7 +29,10 @@
   "tools/test_sources.py",
   "tools/test_integrity.py",
   "tools/checks.py --check",
-  "tools/print_register.py --check"
+  "tools/print_register.py --check",
+  "tools/test_cards.py",
+  "tools/test_packets.py",
+  "tools/join_data.py --test"
  ],
  "stages": {
   "A01": {
