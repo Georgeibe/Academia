@@ -1,21 +1,21 @@
 {
- "commit": "d961cd12",
+ "commit": "356204b4",
  "data": {
-  "hippiasmajor.json": "3c1616477083"
+  "hippiasmajor.json": "317545d3535e"
  },
- "date": "2026-12-23",
- "items_sha": "fd8b5b06bc44",
- "mode": "delta",
+ "date": "2026-12-24",
+ "items_sha": "38851aab17bf",
+ "mode": "full",
  "producers": [
   {
    "checked": 8500,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/hippiasmajor.json /tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A06/hippiasmajor/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/hippiasmajor.json /tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/morph.tsv"
    ],
    "error": "",
    "exit": 0,
    "expected": 8500,
-   "found": 286,
+   "found": 291,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -23,23 +23,23 @@
    "parts": {
     "hippiasmajor": {
      "checked": 8500,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/hippiasmajor.json /tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A06/hippiasmajor/morph.tsv",
-     "date": "2026-12-23",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/hippiasmajor.json /tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/morph.tsv",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 8500,
-     "key": "3d8e562b7540",
-     "log_sha": "0eac7e76ec28"
+     "key": "bafd817de205",
+     "log_sha": "ca6189e47f28"
     }
    },
    "program": "tools/morph_check.py",
    "program_sha": "513eea9446d2",
    "reports": {
     "hippiasmajor": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A06/hippiasmajor/morph.tsv",
-     "sha": "f888daf5f53f"
+     "path": "/tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/morph.tsv",
+     "sha": "2e13d84529a6"
     }
    },
-   "run_id": "134f1d895823",
+   "run_id": "f2b7ac36e68d",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -49,7 +49,7 @@
   {
    "checked": 8500,
    "cmd": [
-    "LEMSIX_TEXTS=hippiasmajor LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A06/hippiasmajor/lem.tsv && LEMSIX_TEXTS=hippiasmajor LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A06/hippiasmajor/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A06/hippiasmajor/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A06/hippiasmajor/lem_flagged.tsv"
+    "LEMSIX_TEXTS=hippiasmajor LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/lem.tsv && LEMSIX_TEXTS=hippiasmajor LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/lem.tsv /tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -63,23 +63,23 @@
    "parts": {
     "hippiasmajor": {
      "checked": 8500,
-     "cmd": "LEMSIX_TEXTS=hippiasmajor LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A06/hippiasmajor/lem.tsv && LEMSIX_TEXTS=hippiasmajor LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A06/hippiasmajor/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A06/hippiasmajor/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A06/hippiasmajor/lem_flagged.tsv",
-     "date": "2026-12-23",
+     "cmd": "LEMSIX_TEXTS=hippiasmajor LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/lem.tsv && LEMSIX_TEXTS=hippiasmajor LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/lem.tsv /tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/lem_flagged.tsv",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 8500,
-     "key": "f4f9e5ba420d",
-     "log_sha": "13e9a83ee594"
+     "key": "6cbb65e2107e",
+     "log_sha": "84b804df6ec0"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "4cfdb9b700de",
    "reports": {
     "hippiasmajor": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A06/hippiasmajor/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/lem_flagged.tsv",
      "sha": "9fe05d15525a"
     }
    },
-   "run_id": "134f1d895823",
+   "run_id": "f2b7ac36e68d",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -90,16 +90,16 @@
    }
   }
  ],
- "run_id": "134f1d895823",
+ "run_id": "f2b7ac36e68d",
  "snapshot": {
   "cards": {
    "281.1": "83a61a999d4b",
-   "281.2": "df6367c8fac3",
-   "281.3": "d29e2f652ece",
+   "281.2": "a50310efd208",
+   "281.3": "b44f1b55bd81",
    "281.4": "206def0f2f55",
    "282.1": "4edd644119af",
-   "282.2": "f1ef1f77f543",
-   "282.3": "d289d59fa840",
+   "282.2": "f6786f398bb6",
+   "282.3": "f0b2cfdc5e0c",
    "282.4": "7715b5c3b668",
    "282.5": "113986a2dcaf",
    "283.1": "0775588669b3",
@@ -160,8 +160,8 @@
    "294.1": "07ce55f73f61",
    "294.2": "2791bed59395",
    "294.3": "a4870ef35e19",
-   "294.4": "3580acf17229",
-   "294.5": "fefee404d607",
+   "294.4": "67bdbda3173e",
+   "294.5": "2dfeeca25a58",
    "295.1": "3314c4631d56",
    "295.2": "19ee9e0cb902",
    "295.3": "0d7d18b23e3e",
@@ -187,8 +187,8 @@
    "299.3": "dc197c7e6179",
    "299.4": "8e2900f11133",
    "299.5": "46af29c33738",
-   "300.1": "b14922d0511d",
-   "300.2": "a7f035f08d4c",
+   "300.1": "463be06946f8",
+   "300.2": "0dc3be0966c1",
    "300.3": "aa94e0e4e69b",
    "300.4": "3a2ff5e6c9b2",
    "300.5": "bad81daab561",

@@ -1,0 +1,40 @@
+F1	FIX	οὐ γὰρ ἂν ἔτι ἐξενεχθῆναι after δοκεῖτε: infinitive with ἄν
+F2	FIX	repeated past action: one mark with F3, without the main verb ἐδόκει
+F3	FIX	ἐπεὶ ἔχοιεν …, ἐδόκει: repeated in the past, "whenever they reached"
+F4	FIX	nominative subject of the participle ὤν
+F5	FIX	ἀνάγκη [ἐστίν] + infinitive: predicate, as ἀνάγκη#1
+F6	FIX	ἀνάγκη [ἐστίν] + infinitive: predicate
+F7	FIX	ἀνάγκη [ἐστίν] χρῆσθαι: predicate
+F8	OK	the infinitive with πρίν is already marked prin; its accusative subject takes no second mark (only the member of ὄρνιθας#2 is wrong)
+F9	FIX	οὐκ οἴει ἂν … ἐλάσαι: infinitive with ἄν
+F10	FIX	ἐπεπαίδευντο ὥστε ὑπηρετεῖν: one mark with F11
+F11	FIX	ὥστε … ὑπηρετεῖν: infinitive of result
+F12	FIX	ἐνήδρευες, ὥστε ὁρᾶν: one mark with F13
+F13	FIX	ὥστε ὁρᾶν μέν: infinitive of result
+F14	FIX	condition with the optative: one mark with F15, without the potential λείποιο
+F15	FIX	εἰ ἐθελήσαις …, λείποιο ἄν: optative in the condition
+F16	FIX	ταῦτα πάντα: object of λέγοιμι
+F17	FIX	ὁποῖον ἂν δοκῇ συμφέρειν: subject of δοκῇ
+F18	FIX	ἔσται αὐτοῖς τὰ ἀγαθά: dative of possession
+F19	FIX	ἀνάγκη αὐτοῖς ἐστιν: dative with εἰμί
+6.34	mark+ an_inf: ἂν ἐξενεχθῆναι	FIX				ἂν ἐξενεχθῆναι δοκεῖτε
+6.34	mark+ iter_opt: ἐπεὶ ἔχοιεν	FIX				ἐπεὶ ἔχοιεν … ἐδόκει
+6.35	αὐτὸς#1	FIX			s	ἀφανὴς αὐτὸς ὤν: nominative
+6.36	ὑμᾶς#1	FIX			S	ἀνάγκη ὑμᾶς παρασχεῖν: subject of the infinitive
+6.36	πολεμίους#2	FIX			S	ἀνάγκη τοὺς πολεμίους παρασχεῖν: subject of the infinitive
+6.36	mark+ aci: ὑμᾶς#1 πολεμίους#2 παρασχεῖν	FIX				ἀνάγκη ἐστὶ ὑμᾶς καὶ τοὺς πολεμίους παρασχεῖν
+6.36	ἀνάγκη#2	FIX			n	σιτοποιεῖσθαι ἀνάγκη: predicate
+6.36	ἀνάγκη#3	FIX			n	κοιμᾶσθαι ἀνάγκη: predicate
+6.36	ἕωθεν	FIX			d	adverb of time
+6.36	ἀνάγκη#4	FIX			n	ἀνάγκη χρῆσθαι: predicate
+6.39	ὄρνιθας#2	FIX			S	πρὶν κινεῖσθαι τὰς ὄρνιθας: "before the birds stirred"
+6.39	mark+ an_inf: ἄν ἐλάσαι	FIX				οὐκ οἴει ἂν … ἐλάσαι
+6.39	mark+ hoste_inf: ἐπεπαίδευντό ὥστε#1 ὑπηρετεῖν	FIX				ἐπεπαίδευντο ὥστε … ὑπηρετεῖν
+6.39	mark+ hoste_inf: ἐνήδρευες ὥστε#2 ὁρᾶν	FIX				ἐνήδρευες, ὥστε ὁρᾶν
+6.41	mark+ ei_opt: εἰ ἐθελήσαις	FIX				εἰ τοιαῦτα ἐθελήσαις
+6.43	ταῦτα	FIX			o	ταῦτα πάντα … λέγοιμι
+6.43	ὁποῖον	FIX		relative pronoun: nominative singular neuter		subject of δοκῇ
+6.43	mark final_opt: ὅπως#13 @ εἰδεῖεν	FIX				no purpose: indirect question "how", ἄν goes on from ὅπως … ἄν τις αἰσθάνοιτο
+6.44	αὐτοῖς	FIX			i	ἔσται αὐτοῖς
+6.46	αὐτοῖς	FIX			i	ἀνάγκη αὐτοῖς ἐστιν
+END	8	d98bf1

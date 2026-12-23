@@ -200,6 +200,22 @@ The rules of §12 hold for Marchant's edition too (Anabasis: t. III, Oxford 1904
   not "property"; ἄπειρος "unlimited", not "inexperienced"). The terms of the Parmenides are fixed for the cards and for both
   translations in `tools/plato_tr_notes/glossary_parmenides.md`.
 
+## 15. One class for one use: adverb, form and function (decided by the owner on 23 December 2026)
+
+Three things are kept apart: the morphological form, a lexicalised adverb, the function in the sentence (member). Judge each place in its sentence; never by the spelling alone.
+1. ἰδίᾳ, δημοσίᾳ, κοινῇ, πεζῇ standing alone as "privately, publicly, in common, on foot": **adverb**, member d. With a noun they agree with (κοινῇ γνώμῃ, δημοσίᾳ δαπάνῃ, δύναμις πεζή, also a noun understood from the context): **adjective**, member a (or its own).
+2. τὸ πρῶτον, τὸ πρότερον, τὸ δεύτερον, τὸ ὕστερον, τὸ τρίτον, τὸ τελευταῖον, τὸ λοιπόν, τὸ παλαιόν as an adverbial expression: the article stays; the word keeps its form, **adjective: accusative singular neuter** (with its degree); member **d**. With a noun, or as "the first thing" (subject, object, predicate): adjective with that member. Without the article πρῶτον, πρότερον … "first, earlier" are adverbs (not in the lists).
+3. Comparative -τερον and superlative -τατα saying HOW something is said, known, done (ὀρθότατα λέγεις, σαφέστερον λέγει, σαφέστατα ᾔδει): **adverb (comparative / superlative)**, member d. With a noun, or as predicate (σαφέστερόν ἐστι), or as a neuter object "clearer things": adjective.
+4. ἀληθέστατα with a verb of saying and no other object: "you say what is most true", as ἀληθῆ λέγεις: **adjective: accusative plural neuter (superlative)**, member o. With another object, with another kind of verb, or as "really, in very truth": adverb (superlative), d. As a bare answer (Ἀληθέστατα.): the verb λέγεις is understood: adjective, o. Where both are open: the rule for the frequent case, and `both`.
+5. μόνον: "only" limiting a verb, a clause, or another word (οὐ μόνον, τοσοῦτον μόνον, τοῦτο μόνον = only this much): **adverb**, d. "Alone, single" agreeing with a neuter noun or pronoun (μόνον τοῦτο ἀγαθόν ἐστιν "this alone is good"; ἓν μόνον "one single"), as subject, attribute or predicate: **adjective** with case and number, member as with every other form of μόνος: d where it stands predicatively beside its word (αὐτὸν μόνον "him alone"), a inside the noun phrase, n as predicate.
+6. εὐθύ with a genitive (straight for) or alone: adverb; after a preposition or article, or "straight" of a line: adjective. 7. μακράν without a noun: adverb; with ὁδόν (also understood beside a verb of going): adjective. 8. βραχύ alone "for a short way, a little": adverb; after κατά, ἐπί, μετά: adjective.
+9. πότερον, πότερα opening a question of two members or "whether": **particle**, member c. "Which of the two" as a real pronoun: interrogative pronoun: case number gender, with its member (πότερα as "which of two" = nominative/accusative plural neuter). πότερα never nom./acc. plural when it means "whether".
+10. πολύ, μέγιστον, μέγιστα as accusative of extent or degree (πολὺ μᾶλλον, πολὺ διαφέρει, μέγιστον δύνασθαι, μέγιστα ὠφελεῖν): the form stays **adjective** (accusative neuter), member **d**; an inner object (μέγιστα ἀδικεῖν "do the greatest wrongs") o; with a noun a; predicate n. 11. προῖκα "for nothing": adverb, d; "dowry": noun.
+Parses in full: `adverb`, `adverb (comparative)`, `adverb (superlative)`, `particle`, `adjective: accusative singular neuter (superlative)`, `interrogative pronoun: nominative singular neuter` … Members: s subject, S subject of an infinitive or participle, n predicate, o object, a attribute, d adverbial, i dative or genitive complement, c conjunction, - none.
+
+The headwords ἰδίᾳ, δημοσίᾳ, κοινῇ, πεζῇ, προῖκα, μακράν name the case they come from in their heading ("adv., dat. of ἴδιος"); the card says no more.
+Every place of these expressions was read on December 23, 2026 (1,435 places, two AI readers for each change, 72 controls); `tools/test_cards.py` watches what a program can see. Nothing is changed by the spelling alone.
+
 ## A historical translation in modern spelling
 
 Used for the Russian Crito and Apology (M. S. Solovyov, 1903; `tools/extract_solovyov1903.py`) and Cyropaedia (G. A. Yanchevetsky, 1878; every doubtful place read on the page, `tools/stages/evidence/cyropaedia/print_1878`). The old print is typed letter for letter and kept in the repository; the site shows it in modern spelling.

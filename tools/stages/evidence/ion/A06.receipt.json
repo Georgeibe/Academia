@@ -1,16 +1,16 @@
 {
- "commit": "d961cd12",
+ "commit": "356204b4",
  "data": {
-  "ion.json": "a39e32e2888d"
+  "ion.json": "a3aa1172fb68"
  },
- "date": "2026-12-23",
- "items_sha": "a979f62d3226",
- "mode": "delta",
+ "date": "2026-12-24",
+ "items_sha": "6c0d721b50c6",
+ "mode": "full",
  "producers": [
   {
    "checked": 3881,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/ion.json /tmp/anagnosis_stages/eaf8ba94502a/ion/A06/ion/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/ion.json /tmp/anagnosis_stages/371493dc878c/ion/A06/ion/morph.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -23,11 +23,11 @@
    "parts": {
     "ion": {
      "checked": 3881,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/ion.json /tmp/anagnosis_stages/eaf8ba94502a/ion/A06/ion/morph.tsv",
-     "date": "2026-12-23",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/ion.json /tmp/anagnosis_stages/371493dc878c/ion/A06/ion/morph.tsv",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 3881,
-     "key": "221a2a8bd0bd",
+     "key": "003a796bf1de",
      "log_sha": "0750c5a4636f"
     }
    },
@@ -35,11 +35,11 @@
    "program_sha": "513eea9446d2",
    "reports": {
     "ion": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/ion/A06/ion/morph.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/ion/A06/ion/morph.tsv",
      "sha": "c16b9276e20d"
     }
    },
-   "run_id": "43c28d4a1bc3",
+   "run_id": "93c416cc3903",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -49,7 +49,7 @@
   {
    "checked": 3881,
    "cmd": [
-    "LEMSIX_TEXTS=ion LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/ion/A06/ion/lem.tsv && LEMSIX_TEXTS=ion LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/ion/A06/ion/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/ion/A06/ion/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/ion/A06/ion/lem_flagged.tsv"
+    "LEMSIX_TEXTS=ion LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/ion/A06/ion/lem.tsv && LEMSIX_TEXTS=ion LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/ion/A06/ion/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/ion/A06/ion/lem.tsv /tmp/anagnosis_stages/371493dc878c/ion/A06/ion/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -63,23 +63,23 @@
    "parts": {
     "ion": {
      "checked": 3881,
-     "cmd": "LEMSIX_TEXTS=ion LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/ion/A06/ion/lem.tsv && LEMSIX_TEXTS=ion LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/ion/A06/ion/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/ion/A06/ion/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/ion/A06/ion/lem_flagged.tsv",
-     "date": "2026-12-23",
+     "cmd": "LEMSIX_TEXTS=ion LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/ion/A06/ion/lem.tsv && LEMSIX_TEXTS=ion LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/ion/A06/ion/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/ion/A06/ion/lem.tsv /tmp/anagnosis_stages/371493dc878c/ion/A06/ion/lem_flagged.tsv",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 3881,
-     "key": "a6fd5c240110",
-     "log_sha": "d78180fe3383"
+     "key": "8afebbf95664",
+     "log_sha": "31152fbe4f05"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "4cfdb9b700de",
    "reports": {
     "ion": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/ion/A06/ion/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/ion/A06/ion/lem_flagged.tsv",
      "sha": "9293c213f290"
     }
    },
-   "run_id": "43c28d4a1bc3",
+   "run_id": "93c416cc3903",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -90,7 +90,7 @@
    }
   }
  ],
- "run_id": "43c28d4a1bc3",
+ "run_id": "93c416cc3903",
  "snapshot": {
   "cards": {
    "530.1": "fa3d4c3ec1c7",
@@ -152,7 +152,7 @@
    "541.3": "1e4e43e7745e",
    "541.4": "05cecd757941",
    "541.5": "1115cb45ae85",
-   "542.1": "e4341e102ccd",
+   "542.1": "49f62d68255f",
    "542.2": "5fc3d6cea6b3"
   }
  }

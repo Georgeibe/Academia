@@ -466,7 +466,7 @@ def _ru_verb(en):
     m = re.match(r'verb: (future perfect|\w+) (active|middle|passive) infinitive$', en)
     if m:
         return f'глагол: инфинитив {_RTG[m.group(1)]} {_RVG[m.group(2)]}'
-    m = re.match(r'verb: (future perfect|\w+) (active|middle|passive|middle/passive) participle, (\w+) (singular|plural|dual) (masculine|feminine|neuter)$', en)
+    m = re.match(r'verb: (future perfect|\w+) (active|middle|passive|middle/passive) participle, (\w+) (singular|plural|dual \(dualis\)|dual) (masculine|feminine|neuter)$', en)
     if m:
         t, v, c, n, g = m.groups()
         vg = 'средне-страд. залога' if v == 'middle/passive' else _RVG[v]
@@ -476,7 +476,7 @@ def _ru_verb(en):
     for k, v in ((' (superlative)', ' (превосходная степень)'), (' (comparative)', ' (сравнительная степень)')):
         if en.endswith(k):
             return _ru_verb(en[:-len(k)]) + v
-    m = re.match(r'([a-z ]+): (nominative|genitive|dative|accusative|vocative) (singular|plural|dual) (masculine|feminine|neuter)$', en)
+    m = re.match(r'([a-z ]+): (nominative|genitive|dative|accusative|vocative) (singular|plural|dual \(dualis\)|dual) (masculine|feminine|neuter)$', en)
     if m:
         pos, c, n, g = m.groups()
         ps = next((v.split(':')[0] for k, v in _PRU.items() if k.startswith(pos + ': ')), None)

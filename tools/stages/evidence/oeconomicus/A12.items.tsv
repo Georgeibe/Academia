@@ -1,152 +1,21 @@
 #id	key	fp	source	what
+gram:neut_pl:oeconomicus:1.12:524:χρήματα	sec:1.12	eacf918aafc1	grammar	neut_pl: χρήματα (neuter plural subject) near the plural verb εἰσι | … οὐ δὲ πωλούμενοί εἰσι χρήματα κατά γε τὸν σὸν λόγον …
+gram:neut_pl:oeconomicus:1.16:781:χρήματά	sec:1.16	3d6900bf5a8b	grammar	neut_pl: χρήματά (neuter plural subject) near the plural verb εἰσιν | … οὔ τε αἱ ἐπιστῆμαι χρήματά εἰσιν οὔ τε τὰ κτήματα …
+gram:neut_pl:oeconomicus:1.16:786:κτήματα	sec:1.16	3d6900bf5a8b	grammar	neut_pl: κτήματα (neuter plural subject) near the plural verb εἰσιν | … εἰσιν οὔ τε τὰ κτήματα περὶ δούλων μοι ἔφη ὁ …
+gram:ean_mood:oeconomicus:3.4:2273:ἔφη	sec:3.4	d39bb306dc6a	grammar	ean_mood: ἔφη after ἄν is parsed "verb: imperfect active indicative, 3rd person singular" | … τί οὖν ἄν σοι ἔφη καὶ οἰκέτας αὖ ἐπιδεικνύω ἔνθα …
+gram:ean_mood:oeconomicus:5.5:4276:παρέχει	sec:5.5	60bfa20f263c	grammar	ean_mood: παρέχει after ἄν is parsed "verb: present active indicative, 3rd person singular" | … πεζῇ σφοδρὸν τὸ σῶμα παρέχει θήραις τε ἐπιφιλοπονεῖσθαι συνεπαίρει τι …
+gram:impf_aor:oeconomicus:7.3:5671:ἐπήρου	sec:7.3	ce8b8c1643c1	grammar	impf_aor: ἐπήρου (ἐπέρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 2nd person singular" | … ὦ Σώκρατες ὅ με ἐπήρου οὐδαμῶς ἔνδον διατρίβω καὶ γὰρ …
+gram:impf_aor:oeconomicus:7.10:5933:ἠρόμην	sec:7.10	9d6e6480823f	grammar	impf_aor: ἠρόμην (ἔρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 1st person singular" | … καὶ ἐτετιθάσευτο ὥστε διαλέγεσθαι ἠρόμην αὐτὴν ὧδέ πως εἰπέ μοι …
+gram:impf_aor:oeconomicus:8.15:8052:ἠρόμην	sec:8.15	81099bedb391	grammar	impf_aor: ἠρόμην (ἔρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 1st person singular" | … ἔφη τὴν ἐπίσκεψιν αὐτοῦ ἠρόμην τί πράττοι ὁ δ’ εἶπεν …
+gram:impf_aor:oeconomicus:11.4:10064:ἠρόμην	sec:11.4	af0cb389f1b5	grammar	impf_aor: ἠρόμην (ἔρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 1st person singular" | … αὐτοῦ ἤκουον καὶ δῆτα ἠρόμην προσελθὼν τὸν ἱπποκόμον εἰ πολλὰ …
+gram:neut_pl:oeconomicus:11.8:10193:ταῦτα	sec:11.8	d2f496b91fb5	grammar	neut_pl: ταῦτα (neuter plural subject) near the plural verb ἐποίησαν | … ποιεῖν καὶ ἐπιμελεῖσθαι ὅπως ταῦτα περαίνηται οὐ θεμιτὸν ἐποίησαν εὖ …
+gram:ean_mood:oeconomicus:11.16:10632:γίγνεται	sec:11.16	a23c63c6d5df	grammar	ean_mood: γίγνεται after ἄν is parsed "verb: present middle/passive indicative, 3rd person singular" | … ταῦτα ἐπισκεψάμενος ὅπως ἕκαστα γίγνεται μεταρρυθμίζω ἐὰν ἔχω τι βέλτιον …
+gram:neut_pl:oeconomicus:12.8:11382:ταῦτα	sec:12.8	260847b5a484	grammar	neut_pl: ταῦτα (neuter plural subject) near the plural verb βούλονται | … ἐπιμελεῖσθαι ὅπως αὐτοῖς ἔσται ταῦτα ἃ βούλονται εἶναί σφισι τὰ …
+gram:neut_pl:oeconomicus:12.8:11383:ἃ	sec:12.8	260847b5a484	grammar	neut_pl: ἃ (neuter plural subject) near the plural verb βούλονται | … ὅπως αὐτοῖς ἔσται ταῦτα ἃ βούλονται εἶναί σφισι τὰ ἀγαθά …
+gram:ean_mood:oeconomicus:12.16:11695:πειρῶμαι	sec:12.16	c4a1fa27ed11	grammar	ean_mood: πειρῶμαι after ὅταν is parsed "verb: present middle/passive indicative, 1st person singular" | … δὲ ἀμελοῦντας λέγειν τε πειρῶμαι καὶ ποιεῖν ὁποῖα δήξεται αὐτούς …
+gram:impf_aor:oeconomicus:12.20:11847:ἤρετο	sec:12.20	2ca5731edc50	grammar	impf_aor: ἤρετο (ἔρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 3rd person singular" | … αὐτὸν ὡς τάχιστα βουλόμενος ἤρετο τῶν δεινῶν τινα ἀμφ’ ἵππους …
+gram:ean_mood:oeconomicus:14.1:12405:ἔφην	sec:14.1	7a7e49ec5ed7	grammar	ean_mood: ἔφην after ὅταν is parsed "verb: imperfect active indicative, 1st person singular" | … ὅταν δέ ὦ Ἰσχόμαχε ἔφην ἐγώ καὶ ἄρχειν ἤδη ἱκανός …
+gram:ean_mood:oeconomicus:18.7:14957:ἔφη	sec:18.7	a7fdf383378d	grammar	ean_mood: ἔφη after ἂν is parsed "verb: imperfect active indicative, 3rd person singular" | … ἅλω ἂν δέ τις ἔφη λικμᾷ ἐκ τοῦ ὑπηνέμου ἀρχόμενος …
+gram:impf_aor:oeconomicus:19.14:15804:ἤρου	sec:19.14	dd7c628daf64	grammar	impf_aor: ἤρου (ἔρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 2nd person singular" | … τί ποτε ὅτε πάλαι ἤρου με συλλήβδην εἰ ἐπίσταμαι φυτεύειν …
 gram:impf_aor:oeconomicus:20.3:16163:ἔσπειρεν	sec:20.3	b942184580fb	grammar	impf_aor: ἔσπειρεν (σπείρω) is imperfect and aorist in the paradigm (aia, iia); the card says "verb: aorist active indicative, 3rd person singular" | … οὐχ ὁμαλῶς ὁ σπορεὺς ἔσπειρεν οὐ δ’ ὅτι οὐκ ὀρθῶς …
-chg:cards:1.23:e5be7d73efb2	sec:1.23	dd87229e11e3	change	cards changed since the baseline
-chg:cards:10.1:cfe90fa32fec	sec:10.1	8ad51981516d	change	cards changed since the baseline
-chg:cards:10.10:6310b44b36b0	sec:10.10	fac03b74bfcf	change	cards changed since the baseline
-chg:cards:10.11:f1cf78fdda7a	sec:10.11	05fe8bef3d29	change	cards changed since the baseline
-chg:cards:10.6:75bdb4fd2784	sec:10.6	e9a493363a40	change	cards changed since the baseline
-chg:cards:11.12:4de35011778a	sec:11.12	b43b5debff7b	change	cards changed since the baseline
-chg:roles:11.12:1c5180fe21d5	sec:11.12	b43b5debff7b	change	roles changed since the baseline
-chg:cards:11.15:dc8319e200aa	sec:11.15	a25a0f9612b1	change	cards changed since the baseline
-chg:cards:12.10:b6049e182c68	sec:12.10	080ade755354	change	cards changed since the baseline
-chg:cards:12.11:7f599227f610	sec:12.11	d2591ce98814	change	cards changed since the baseline
-chg:cards:12.5:e20d8af3994b	sec:12.5	f7ee282d1574	change	cards changed since the baseline
-chg:roles:12.5:0a72389bc791	sec:12.5	f7ee282d1574	change	roles changed since the baseline
-chg:cards:13.9:3919bc6dddec	sec:13.9	de83f51c48d9	change	cards changed since the baseline
-chg:cards:16.1:324e9d9a13aa	sec:16.1	ce092852117d	change	cards changed since the baseline
-chg:cards:16.2:fd2001b7d887	sec:16.2	f781b2998d18	change	cards changed since the baseline
-chg:cards:16.9:4e159bb04b03	sec:16.9	0fb3d3969a08	change	cards changed since the baseline
-chg:cards:17.3:352a5c0023ba	sec:17.3	bbe05c1f411f	change	cards changed since the baseline
-chg:cards:17.7:f1e95fb0e74c	sec:17.7	181271863968	change	cards changed since the baseline
-chg:cards:18.5:9a02aa0df672	sec:18.5	e75317fd1cb1	change	cards changed since the baseline
-chg:cards:18.9:a9337a273c16	sec:18.9	1cdc805cf9c9	change	cards changed since the baseline
-chg:cards:19.10:91391022a45e	sec:19.10	f4ccce0ba24b	change	cards changed since the baseline
-chg:cards:19.3:a10764df0ed8	sec:19.3	3258cb5ec4cd	change	cards changed since the baseline
-chg:roles:19.3:051c3d03f367	sec:19.3	3258cb5ec4cd	change	roles changed since the baseline
-chg:cards:19.8:a5e9f1049b6a	sec:19.8	dc92f81227f5	change	cards changed since the baseline
-chg:cards:2.14:cc8fe308c292	sec:2.14	fd213416f6f1	change	cards changed since the baseline
-chg:cards:2.18:18a5b0d624de	sec:2.18	0d02ae575c29	change	cards changed since the baseline
-chg:cards:2.5:6c71dc060c31	sec:2.5	4ab3b8eb9d55	change	cards changed since the baseline
-chg:cards:2.6:bb6c6cedac06	sec:2.6	a5e7b66667fa	change	cards changed since the baseline
-chg:cards:20.14:558863432a5d	sec:20.14	dc3fa06039a3	change	cards changed since the baseline
-chg:cards:20.27:6e2b5909b01e	sec:20.27	42313685a9aa	change	cards changed since the baseline
-chg:cards:20.29:8ef70a48dda0	sec:20.29	0513649d705e	change	cards changed since the baseline
-chg:cards:20.3:58e2ef6176d1	sec:20.3	b942184580fb	change	cards changed since the baseline
-chg:cards:20.7:c64d384bdaf0	sec:20.7	e48a4f54b6d9	change	cards changed since the baseline
-chg:cards:21.10:97b3399d0e9c	sec:21.10	ea11c768810a	change	cards changed since the baseline
-chg:cards:21.3:f697b0e636b0	sec:21.3	d9b83c9c2491	change	cards changed since the baseline
-chg:cards:21.7:3e097f02b58f	sec:21.7	e42ed836d243	change	cards changed since the baseline
-chg:roles:21.7:1937962096b4	sec:21.7	e42ed836d243	change	roles changed since the baseline
-chg:cards:3.1:536ec2c05b40	sec:3.1	3c903da35ec3	change	cards changed since the baseline
-chg:cards:4.1:b7db70107e9b	sec:4.1	3b99adf12c56	change	cards changed since the baseline
-chg:cards:4.12:e3d8f6edd76b	sec:4.12	7809468aeea9	change	cards changed since the baseline
-chg:cards:4.14:63fa0f0d1882	sec:4.14	822d26dc67c6	change	cards changed since the baseline
-chg:cards:4.15:b7e8f66c6f63	sec:4.15	363b836c20d0	change	cards changed since the baseline
-chg:cards:4.17:53c9f106c461	sec:4.17	f6219db49766	change	cards changed since the baseline
-chg:cards:4.6:9c2a07ed8809	sec:4.6	a77f1f5170c4	change	cards changed since the baseline
-chg:cards:4.9:709f68f36fb9	sec:4.9	ba642a2ffb85	change	cards changed since the baseline
-chg:cards:5.12:82fea95e0d2d	sec:5.12	6d633e9f4e33	change	cards changed since the baseline
-chg:cards:5.16:a2c0f3e91835	sec:5.16	f961b1b80400	change	cards changed since the baseline
-chg:cards:5.18:cdfac532fc96	sec:5.18	f616eeacefdd	change	cards changed since the baseline
-chg:roles:5.18:ef06a8af36ba	sec:5.18	f616eeacefdd	change	roles changed since the baseline
-chg:cards:5.2:47e2495138a6	sec:5.2	36acb1610d02	change	cards changed since the baseline
-chg:cards:5.20:66d312492193	sec:5.20	8c96e5fd68bd	change	cards changed since the baseline
-chg:cards:5.8:acea740bdff6	sec:5.8	b2e3f09256ac	change	cards changed since the baseline
-chg:cards:6.1:2c6aefa7d50f	sec:6.1	79600d51da85	change	cards changed since the baseline
-chg:cards:6.15:cd399afe71b8	sec:6.15	3b0cee74e6c8	change	cards changed since the baseline
-chg:cards:6.2:dbd6788cc736	sec:6.2	4e2c3361e130	change	cards changed since the baseline
-chg:cards:6.5:7e8a0bf37c73	sec:6.5	358fa23433f0	change	cards changed since the baseline
-chg:cards:7.12:ee01837cea7d	sec:7.12	fc9f605d9a8b	change	cards changed since the baseline
-chg:cards:7.15:010fc4822430	sec:7.15	d3057def1cc5	change	cards changed since the baseline
-chg:cards:7.19:54542f166ffa	sec:7.19	296e97931227	change	cards changed since the baseline
-chg:cards:7.23:467fdcb3553e	sec:7.23	81376eebef06	change	cards changed since the baseline
-chg:cards:7.29:9b220908a0de	sec:7.29	525d2ceca588	change	cards changed since the baseline
-chg:cards:7.9:1aa989915769	sec:7.9	e6799d8bb28b	change	cards changed since the baseline
-chg:cards:8.10:4ec55420addb	sec:8.10	bc0fbd90f20d	change	cards changed since the baseline
-chg:cards:8.13:b80c7e3531d0	sec:8.13	9da104a9accf	change	cards changed since the baseline
-chg:cards:8.14:60922f7a726b	sec:8.14	caa0c525d565	change	cards changed since the baseline
-chg:cards:8.8:f1cf74ba805b	sec:8.8	64749865ff3a	change	cards changed since the baseline
-chg:cards:9.1:61b830d4c125	sec:9.1	6976c7d41319	change	cards changed since the baseline
-chg:cards:9.2:e278086b94d0	sec:9.2	57f1b2f482b6	change	cards changed since the baseline
-chg:cards:9.6:35e804d574b2	sec:9.6	b4657e072097	change	cards changed since the baseline
-chg:roles:9.6:adb8bb4f2a85	sec:9.6	b4657e072097	change	roles changed since the baseline
-chg:cards:9.8:f852f0261b2c	sec:9.8	6ddfe12c9dfa	change	cards changed since the baseline
-chg:cards:1.13:3dc2b8e2f547	sec:1.13	51fd33fde532	change	cards changed since the last check
-chg:cards:1.15:5fa63acea316	sec:1.15	7f1d38e8a8f3	change	cards changed since the last check
-chg:roles:1.15:b8af8bd80486	sec:1.15	7f1d38e8a8f3	change	roles changed since the last check
-chg:cards:1.7:2fb4f6a1a3aa	sec:1.7	cfa09d172262	change	cards changed since the last check
-chg:cards:17.4:fdcbbffe5fb0	sec:17.4	573451953cd6	change	cards changed since the last check
-chg:roles:17.4:18cd59c5fe0d	sec:17.4	573451953cd6	change	roles changed since the last check
-chg:cards:19.18:1bd4589d8fa0	sec:19.18	1150ad3ce1c3	change	cards changed since the last check
-chg:cards:19.5:e160e9a91bf7	sec:19.5	f6fa3ec72ef7	change	cards changed since the last check
-chg:roles:19.5:0a7246d745ef	sec:19.5	f6fa3ec72ef7	change	roles changed since the last check
-chg:cards:2.18:f151466e21fb	sec:2.18	b6a2463f9291	change	cards changed since the last check
-chg:cards:21.7:b0094543818e	sec:21.7	93ab9c0cbec2	change	cards changed since the last check
-chg:cards:3.10:ab415f0e31e5	sec:3.10	63bc7a97b173	change	cards changed since the last check
-chg:cards:3.14:1265a5ea5d25	sec:3.14	ed98efd14804	change	cards changed since the last check
-chg:cards:5.18:ee4d68bfff5f	sec:5.18	726d3dc8c897	change	cards changed since the last check
-chg:cards:5.19:ba835087369f	sec:5.19	b4ecb3c59086	change	cards changed since the last check
-chg:cards:5.4:ff0170d77cd0	sec:5.4	b9076497c96d	change	cards changed since the last check
-chg:roles:5.4:441ded90cbd2	sec:5.4	b9076497c96d	change	roles changed since the last check
-chg:cards:5.9:50d500c9cce3	sec:5.9	08e9b316cdf2	change	cards changed since the last check
-chg:roles:5.9:b738791b9bed	sec:5.9	08e9b316cdf2	change	roles changed since the last check
-chg:cards:7.16:aead7091252d	sec:7.16	3fc1b2f0407a	change	cards changed since the last check
-chg:roles:7.16:266093649a9a	sec:7.16	3fc1b2f0407a	change	roles changed since the last check
-chg:cards:7.9:caff529cd1aa	sec:7.9	467092241fce	change	cards changed since the last check
-chg:cards:9.13:e230e35d25ec	sec:9.13	eded9f3f2ac3	change	cards changed since the last check
-chg:roles:9.13:273e2901a584	sec:9.13	eded9f3f2ac3	change	roles changed since the last check
-chg:cards:9.15:ffabee44d114	sec:9.15	a9b8f10e7080	change	cards changed since the last check
-chg:roles:1.10:80f25645614e	sec:1.10	76187d2cbe16	change	roles changed since the last check
-chg:roles:1.11:74b48e3d0a15	sec:1.11	624a271a6468	change	roles changed since the last check
-chg:roles:1.4:ae5ca4af231e	sec:1.4	2c1f208e23f6	change	roles changed since the last check
-chg:roles:1.5:e46d81a7dbcb	sec:1.5	da1e8fae9508	change	roles changed since the last check
-chg:roles:10.2:57e74c6b47c6	sec:10.2	6cd2a74c45c7	change	roles changed since the last check
-chg:roles:10.5:b717e39c7069	sec:10.5	b34b553f3914	change	roles changed since the last check
-chg:roles:10.7:73465f28e66c	sec:10.7	d4ac480490a2	change	roles changed since the last check
-chg:roles:11.19:170009a7a62d	sec:11.19	ca8676003062	change	roles changed since the last check
-chg:roles:12.19:eacffe4d8a56	sec:12.19	7c0b831edbe7	change	roles changed since the last check
-chg:roles:12.5:b1925713805a	sec:12.5	3f159decafdc	change	roles changed since the last check
-chg:roles:13.1:177da4b896ab	sec:13.1	bd606b3d34b5	change	roles changed since the last check
-chg:roles:13.2:aa74a7ae3568	sec:13.2	bf96c72bc2b3	change	roles changed since the last check
-chg:roles:13.3:7e0268197450	sec:13.3	76244abe3e0e	change	roles changed since the last check
-chg:roles:14.8:4f99eeb96bb0	sec:14.8	f7432b71807a	change	roles changed since the last check
-chg:roles:15.9:8dc14ab5e961	sec:15.9	cb6a8cf7b50c	change	roles changed since the last check
-chg:roles:16.4:62e82b025b44	sec:16.4	52865204a305	change	roles changed since the last check
-chg:roles:17.13:224cdab2bad6	sec:17.13	1289d737dc37	change	roles changed since the last check
-chg:roles:17.6:1d5b19cc85d5	sec:17.6	5951869b2aec	change	roles changed since the last check
-chg:roles:18.1:7a6d1b0c8802	sec:18.1	e22c2ee60814	change	roles changed since the last check
-chg:roles:18.9:29e251831e16	sec:18.9	a9ebed753905	change	roles changed since the last check
-chg:roles:19.9:4335658b5f44	sec:19.9	2866718c2439	change	roles changed since the last check
-chg:roles:2.12:68632d51e268	sec:2.12	4d045a794229	change	roles changed since the last check
-chg:roles:2.4:afa0fa613157	sec:2.4	3a5379eee5d9	change	roles changed since the last check
-chg:roles:2.9:0af7dce0b3a4	sec:2.9	0e8d76a22c9e	change	roles changed since the last check
-chg:roles:20.27:e8471a0d5fed	sec:20.27	ee1b87458244	change	roles changed since the last check
-chg:roles:21.11:6592a2907821	sec:21.11	384a2522477d	change	roles changed since the last check
-chg:roles:21.12:7cebc076eb3c	sec:21.12	544cb31d0905	change	roles changed since the last check
-chg:roles:21.6:de29a9ada02b	sec:21.6	d699911d2b7d	change	roles changed since the last check
-chg:roles:3.11:8f463b13b69d	sec:3.11	c0056a1a9321	change	roles changed since the last check
-chg:roles:3.2:9209980cdb98	sec:3.2	95c526590bf4	change	roles changed since the last check
-chg:roles:4.14:abb3aa8281e4	sec:4.14	eccd67f91d0a	change	roles changed since the last check
-chg:roles:4.16:710b1035703e	sec:4.16	6075176ec5a6	change	roles changed since the last check
-chg:roles:4.19:7db8bde82120	sec:4.19	a6d78d059e3b	change	roles changed since the last check
-chg:roles:4.3:439b48ffecd7	sec:4.3	f343e3d3456e	change	roles changed since the last check
-chg:roles:4.5:7dbdee83b279	sec:4.5	4d513cf9e04f	change	roles changed since the last check
-chg:roles:4.8:d0dc58e47d5b	sec:4.8	ad355e514963	change	roles changed since the last check
-chg:roles:4.9:2ce7b7e62e54	sec:4.9	878319df9185	change	roles changed since the last check
-chg:roles:5.11:40625060733a	sec:5.11	9a254b5dd11a	change	roles changed since the last check
-chg:roles:5.13:c15a6cab523b	sec:5.13	8f83f293cc17	change	roles changed since the last check
-chg:roles:5.15:3cb879148cd6	sec:5.15	c64d1f70eafa	change	roles changed since the last check
-chg:roles:5.7:6c9a73a47ab7	sec:5.7	ffbe4fe251c3	change	roles changed since the last check
-chg:roles:5.8:ded2a90a6d69	sec:5.8	2d238830d7d6	change	roles changed since the last check
-chg:roles:6.11:e8f3452c613f	sec:6.11	0de12cf23ff2	change	roles changed since the last check
-chg:roles:6.4:91b917eefb8c	sec:6.4	35bc83ad34ed	change	roles changed since the last check
-chg:roles:6.6:cd682aaf6b7b	sec:6.6	da4293db47be	change	roles changed since the last check
-chg:roles:7.13:a50b066d9f1e	sec:7.13	bef9e68da1d6	change	roles changed since the last check
-chg:roles:7.8:a2647e449d1c	sec:7.8	c43b3f7ca900	change	roles changed since the last check
-chg:roles:8.10:33902e480f86	sec:8.10	90fdedf54e2a	change	roles changed since the last check
-chg:roles:8.17:8de2cbc6b4b0	sec:8.17	7072eb79a40f	change	roles changed since the last check
-chg:roles:9.18:e4e037020b47	sec:9.18	3933e4f7265f	change	roles changed since the last check
-chg:roles:9.3:ce924396506b	sec:9.3	ff7d9a89e099	change	roles changed since the last check
-chg:roles:9.9:eb533bc9fc01	sec:9.9	707b5bd8cfcf	change	roles changed since the last check
-chg:cards:19.18:6ef432fc5295	sec:19.18	cc83919c9442	change	cards changed since the last check
-chg:roles:19.18:69245d06b7e5	sec:19.18	cc83919c9442	change	roles changed since the last check
+gram:impf_aor:oeconomicus:20.26:17169:ἠρόμην	sec:20.26	b29d96ace7b1	grammar	impf_aor: ἠρόμην (ἔρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 1st person singular" | … ἐγὼ μέντοι ἀκούσας τοῦτο ἠρόμην αὐτόν πότερα δέ ὦ Ἰσχόμαχε …

@@ -19,7 +19,7 @@ usage: card_read.py pack DIR TEXT [--role first|second|third] [--words 1900] [--
        card_read.py import INDEX.tsv --at COMMIT [--doubts FILE]
                  links the answers of the reading of December 23, 2026 (list with sha256 and role of each file; answers, sheets and decisions of the third readers beside it) like replay --partly. Every file must have
                  the hash of the list. --doubts: file, section, words, state, …, what to look at (last column): sections of the state CHECK or RECOVERED get that as an open question
-Planted errors on a production sheet are allowed: they measure the very reading that is credited, not another one. A planted error is found only by a FIX or MEANING that restores the falsified value. More than
+Planted errors on a production sheet are allowed: they measure the very reading that is credited, not another one. A planted error is found only by a FIX or MEANING that restores the falsified value (of two falsified fields: one is restored and none left as it was; another value for the second is a finding about the true card). More than
 one in four missed (so also: the only one): the answer is refused. Of a missed one the reader never saw the true card, nor missed
 nothing: that word stays an open question of its section. What he says about other fields of a word with a planted error counts as said of the true card.
 Record: tools/stages/evidence/WORK/cards.read.tsv, one line per section, role and answer; lines are added, never replaced. The answer, and the sheet with the cards, marks and Greek it showed (.sheet.json.gz),
@@ -283,7 +283,7 @@ def judge(m, planted, text):
     for q, v in planted.items():
         k, i = q.split('|'); i = int(i); true = [nfc(y) for y in S[k]['cards'][i]]; p = seen.get((k, i)); false = [j for j in range(1, 5) if nfc(v[j]) != true[j]]
         if p: props.remove(p)
-        if not p or not p['fix'] or any(p['new'][j] != true[j] for j in false):
+        if not p or not p['fix'] or any(p['new'][j] == nfc(v[j]) for j in false) or all(p['new'][j] != true[j] for j in false):       # nothing false may stay and a true value must be named
             miss.append((q, 'not reported' if not p else 'reported, but the right value was not named')); props.append({'k': k, 'line': 0, 'word': i, 'was': true, 'new': true, 'verdict': 'ASK', 'fix': False, 'why': 'a wrong card was shown here in its place and not recognised: nobody has judged the true one', 'val': []})
         if p and p['verdict'] != 'ASK':                                       # what he says beyond the planted error is about the real card
             new = [true[j] if j in false and p['new'][j] in (true[j], nfc(v[j])) or p['new'][j] == nfc(v[j]) else p['new'][j] for j in range(5)]

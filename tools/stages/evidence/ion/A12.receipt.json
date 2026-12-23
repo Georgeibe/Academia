@@ -1,11 +1,11 @@
 {
- "commit": "d961cd12",
+ "commit": "356204b4",
  "data": {
-  "ion.json": "a39e32e2888d"
+  "ion.json": "a3aa1172fb68"
  },
- "date": "2026-12-23",
- "items_sha": "fc2ad4be2c50",
- "mode": "delta",
+ "date": "2026-12-24",
+ "items_sha": "cb67b8014a92",
+ "mode": "full",
  "producers": [
   {
    "checked": 61,
@@ -24,7 +24,7 @@
     "ion": {
      "checked": 61,
      "cmd": "python3 tools/detect_grammar.py ion",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 61,
      "key": null,
@@ -35,15 +35,15 @@
    "program_sha": "2bb98408d47a",
    "reports": {
     "ion": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/ion/A12/ion/grammar.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/ion/A12/ion/grammar.log",
      "sha": "10f28874d344"
     }
    },
-   "run_id": "412db373c782",
+   "run_id": "232e83c913f3",
    "sources": {}
   }
  ],
- "run_id": "412db373c782",
+ "run_id": "232e83c913f3",
  "snapshot": {
   "cards": {
    "530.1": "fa3d4c3ec1c7",
@@ -105,7 +105,7 @@
    "541.3": "1e4e43e7745e",
    "541.4": "05cecd757941",
    "541.5": "1115cb45ae85",
-   "542.1": "e4341e102ccd",
+   "542.1": "49f62d68255f",
    "542.2": "5fc3d6cea6b3"
   },
   "roles": {

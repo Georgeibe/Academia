@@ -1,0 +1,70 @@
+F1	FIX	the construction is there; one mark for both, the words of F2
+F2	FIX	personal λέγονται: Πέρσαι ... εἶναι
+F3	FIX	οἳ ἂν μὴ διαγένωνται: subject
+F4	FIX	οἳ ἂν διαγένωνται ἀνεπίληπτοι: subject
+F5	FIX	διαγένωνται ἀνεπίληπτοι: predicate adjective
+F6	FIX	οἳ ἂν παιδευθῶσι: subject
+F7	FIX	οἳ ἂν διατελέσωσι: subject
+F8	FIX	διὰ τὸ χαλεπὸν εἶναι
+F9	FIX	βουλόμενος τὸν παῖδα δειπνεῖν
+F10	FIX	δοκεῖ εἶναι κάλλιον τόδε τὸ δεῖπνον: nominative with δοκεῖ
+F11	FIX	ἐνδοῖεν εὐληπτότατα: adverb of manner
+F12	FIX	the construction is there; one mark for both, the words of F13
+F13	FIX	κατέμαθον αὐτὸν ἐγχέαντα
+F14	FIX	the construction is there; one mark for both, the words of F15
+F15	FIX	εἰ σπουδάζοι ... εἴποιμ’ ἄν: condition with the optative
+F16	FIX	the construction is there; one mark for both, the words of F17
+F17	FIX	ἀπεκρίνατο ὅτι βούλοιτο: past main verb
+F18	FIX	διηρώτα πότερον βούλοιτο: indirect question after a past verb
+F19	FIX	the construction is there; one mark for both, the words of F18
+F20	FIX	τοῦτο εὖ ἴσθι: object of ἴσθι, taken up by ὅτι
+F21	FIX	πότερα τὸ ... ἔχειν ἢ τὸ ... κεκτῆσθαι
+F22	FIX	τοῦ ἁρμόττοντος κριτής: genitive depending on κριτής
+F23	FIX	εἴην κριτής: predicate noun
+F24	FIX	the article belongs to ἴσον: τὸ ἴσον ἔχειν "to have the equal share"; the mark is not a clear case
+F25	FIX	ἐν ᾧ ἐστι τὸ ... οἴεσθαι χρῆναι; πλέον without article is object of ἔχειν
+F26	FIX	article of the infinitive οἴεσθαι, subject of ἐστι: nominative
+F27	OK	αὐτοῦ is governed by ἐδεῖτο ("begged him, although he scolded", as ἐδεῖτο αὐτῆς 3.13); no clear genitive absolute
+F28	OK	genitive with ἐδεῖτο; i stays, see F27
+F29	FIX	ποίει ὅπως βούλει "as you wish": relative adverb of manner
+F30	FIX	the construction is there; one mark for both, the words of F31
+F31	FIX	ἀνάγκη ἔσται δεῖσθαι ἡμᾶς
+F32	FIX	ὥρα ἂν εἴη σοὶ παρασκευάζεσθαι: dative of the person, not a predicate
+F33	FIX	διαγωνίζεσθαι ὅπως ἂν ἕκαστος κράτιστα δύναιτο: "in the way each best could"
+F34	FIX	τὸν δέ τινα ἐπαινοῦντα: object of ἐπαινοῦντα
+F35	FIX	the construction is there; one mark for both, the words of F36
+F36	FIX	εἶδον πολλοὺς ἀνθρώπους συντεταγμένους
+2.15	mark+ nci: Πέρσαι ← λέγονται @ εἶναι#1	FIX				λέγονται Πέρσαι εἶναι
+2.15	οἳ#1	FIX			s	οἳ παιδευθῶσι
+2.15	οἳ#2	FIX			s	οἳ διατελέσωσι
+2.15	οἳ#3	FIX			s	οἳ μὴ διαγένωνται
+2.15	οἳ#4	FIX			s	οἳ διαγένωνται ἀνεπίληπτοι
+2.15	ἀνεπίληπτοι	FIX			n	with διαγένωνται
+3.3	mark+ art_inf: τὸ εἶναι	FIX				διὰ τὸ χαλεπὸν εἶναι
+3.4	mark+ aci: τὸν#1 παῖδα δειπνεῖν	FIX				βουλόμενος τὸν παῖδα δειπνεῖν
+3.4	mark+ nci: τόδε τὸ#1 δεῖπνον κάλλιον εἶναι	FIX				δοκεῖ εἶναι κάλλιον τόδε τὸ δεῖπνον
+3.4	δεῖπνον	FIX			s	nominative subject with δοκεῖ
+3.8	εὐληπτότατα	FIX			d	adverb with ἐνδοῖεν
+3.10	mark+ perc: αὐτὸν ← κατέμαθον#1 @ ἐγχέαντα	FIX				κατέμαθον αὐτὸν ἐγχέαντα
+3.11	mark+ ei_opt: εἰ σπουδάζοι	FIX				εἰ σπουδάζοι, εἴποιμ’ ἄν
+3.13	mark+ obl_opt: ὅτι ← ἀπεκρίνατο @ βούλοιτο	FIX				ἀπεκρίνατο ὅτι βούλοιτο
+3.15	mark+ obl_opt: πότερον ← διηρώτα @ βούλοιτο#1	FIX				διηρώτα πότερον βούλοιτο
+3.15	τοῦτο	FIX		demonstrative pronoun: accusative singular neuter	o	τοῦτο εὖ ἴσθι
+3.17	mark+ art_inf: τὸ#1 ἔχειν#2	FIX				τὸ βίᾳ ἀφελόμενον ἔχειν
+3.17	mark+ art_inf: τὸ#2 κεκτῆσθαι	FIX				τὸ ποιησάμενον ἢ πριάμενον κεκτῆσθαι
+3.17	ἁρμόττοντος	FIX			a	genitive with κριτής
+3.17	κριτής	FIX			n	εἴην κριτής
+3.17	ἄνομον	FIX			S	τὸ ἄνομον βίαιον (εἶναι), as νόμιμον
+3.18	mark art_inf: τὸ#1 @ ἔχειν#1	FIX				τὸ ἴσον is the object of ἔχειν
+3.18	mark+ art_inf: τὸ#3 οἴεσθαι	FIX				τὸ ... οἴεσθαι χρῆναι is the subject of ἐστι
+3.18	τὸ#3	FIX		definite article: nominative singular neuter		with οἴεσθαι, subject of ἐστι
+4.9	ὅπως	FIX		adverb	d	ὅπως βούλει, manner
+4.12	mark art_inf: τὸ#2 ἡμᾶς @ δεῖσθαι	FIX				τὸ ἐπὶ σέ "as far as you are concerned"; δεῖσθαι has no article, it depends on ἀνάγκη
+4.12	mark+ aci: ἡμᾶς ← ἀνάγκη @ δεῖσθαι	FIX				ἀνάγκη ἔσται δεῖσθαι ἡμᾶς
+4.12	τὸ#2	FIX		definite article: accusative singular neuter		τὸ ἐπὶ σέ, adverbial accusative
+4.13	σοὶ	FIX			i	ὥρα σοὶ
+4.14	ὅπως	FIX		adverb	d	ὅπως ἂν δύναιτο, manner
+4.15	τινα	FIX			o	object of ἐπαινοῦντα
+4.18	mark+ perc: πολλοὺς ἀνθρώπους ← εἶδον @ συντεταγμένους	FIX				εἶδον πολλοὺς ἀνθρώπους συντεταγμένους
+4.18	mark+ perc: τοὺς#1 ἱππέας ἔχοντας	FIX				εἶδον ... τοὺς ἱππέας ἡσυχίαν ἔχοντας
+END	16	bf9380

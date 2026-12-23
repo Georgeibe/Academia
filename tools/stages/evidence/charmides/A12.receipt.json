@@ -1,11 +1,11 @@
 {
- "commit": "d961cd12",
+ "commit": "356204b4",
  "data": {
-  "charmides.json": "c8174a36b49a"
+  "charmides.json": "43bd0966dda8"
  },
- "date": "2026-12-23",
- "items_sha": "2ddb33a9b704",
- "mode": "delta",
+ "date": "2026-12-24",
+ "items_sha": "b3509d542970",
+ "mode": "full",
  "producers": [
   {
    "checked": 118,
@@ -24,7 +24,7 @@
     "charmides": {
      "checked": 118,
      "cmd": "python3 tools/detect_grammar.py charmides",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 118,
      "key": null,
@@ -35,15 +35,15 @@
    "program_sha": "2bb98408d47a",
    "reports": {
     "charmides": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/charmides/A12/charmides/grammar.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/charmides/A12/charmides/grammar.log",
      "sha": "0230c8912565"
     }
    },
-   "run_id": "91325cbf57d1",
+   "run_id": "f0ed59e71c5a",
    "sources": {}
   }
  ],
- "run_id": "91325cbf57d1",
+ "run_id": "f0ed59e71c5a",
  "snapshot": {
   "cards": {
    "153.1": "bf944990b521",
@@ -87,7 +87,7 @@
    "160.5": "5d032555ea2d",
    "161.1": "404ef6789cfd",
    "161.2": "abf206596c27",
-   "161.3": "f4a8155dec70",
+   "161.3": "66b6c0a339f4",
    "161.4": "e45a93cdeff2",
    "161.5": "c187ec4d476b",
    "162.1": "acf520bcfbfc",
@@ -226,7 +226,7 @@
    "164.4": "11452b7f794e",
    "164.5": "c06e88c0cffd",
    "165.1": "d63410ef2843",
-   "165.2": "73e53fa2ea4c",
+   "165.2": "49aaea3f4557",
    "165.3": "25d8b8527385",
    "165.4": "e578240be267",
    "165.5": "1c652b274580",

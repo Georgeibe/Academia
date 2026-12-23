@@ -9,10 +9,10 @@ morph:crito:311:τινος	sec:44.1	5b85e0a25730	morpheus	PARSE: τις · indef
 morph:crito:348:εἰπεῖν	sec:44.2	de1f20e4a18c	morpheus	LEMMA: λέγω · verb: aorist active infinitive
 morph:crito:442:πλείονος	sec:44.3	f153da993f93	morpheus	LEMMA: πολύς · adjective: genitive singular neuter (comparative)
 morph:crito:476:μᾶλλον	sec:44.3	f153da993f93	morpheus	LEMMA: μάλα · adverb (comparative)
-morph:crito:558:οὔ	sec:44.4	c439698909cc	morpheus	LEMMA: οὔτε · conjunction
-morph:crito:559:τε	sec:44.4	c439698909cc	morpheus	LEMMA: οὔτε · conjunction
-morph:crito:562:οὔ	sec:44.4	c439698909cc	morpheus	LEMMA: οὔτε · conjunction
-morph:crito:563:τε	sec:44.4	c439698909cc	morpheus	LEMMA: οὔτε · conjunction
+morph:crito:558:οὔ	sec:44.4	0003f8559b50	morpheus	LEMMA: οὔτε · conjunction
+morph:crito:559:τε	sec:44.4	0003f8559b50	morpheus	LEMMA: οὔτε · conjunction
+morph:crito:562:οὔ	sec:44.4	0003f8559b50	morpheus	LEMMA: οὔτε · conjunction
+morph:crito:563:τε	sec:44.4	0003f8559b50	morpheus	LEMMA: οὔτε · conjunction
 morph:crito:582:εἰπέ	sec:44.5	9c0d079f7e1a	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
 morph:crito:628:τοιοῦτον	sec:45.1	ac7c80bce60e	morpheus	PARSE: τοιοῦτος · demonstrative pronoun: accusative singular neuter
 morph:crito:665:μή	sec:45.1	ac7c80bce60e	morpheus	LEMMA: μήτε · conjunction
@@ -56,8 +56,8 @@ morph:crito:1485:μᾶλλον	sec:47.2	55ba14684c62	morpheus	LEMMA: μάλα ·
 morph:crito:1605:μᾶλλον	sec:47.4	f76fae8ed0c4	morpheus	LEMMA: μάλα · adverb (comparative)
 morph:crito:1622:βέλτιον	sec:47.4	f76fae8ed0c4	morpheus	LEMMA: ἀγαθός · adjective: nominative singular neuter (comparative)
 morph:crito:1644:βέλτιον	sec:47.4	f76fae8ed0c4	morpheus	LEMMA: ἀγαθός · adjective: accusative singular neuter (comparative)
-morph:crito:1728:βέλτιστε	sec:48.1	014e4adb1fa9	morpheus	LEMMA: ἀγαθός · adjective: vocative singular masculine (superlative)
-morph:crito:1734:ἐροῦσιν	sec:48.1	014e4adb1fa9	morpheus	LEMMA: λέγω · verb: future active indicative, 3rd person plural
+morph:crito:1728:βέλτιστε	sec:48.1	a434b84faf89	morpheus	LEMMA: ἀγαθός · adjective: vocative singular masculine (superlative)
+morph:crito:1734:ἐροῦσιν	sec:48.1	a434b84faf89	morpheus	LEMMA: λέγω · verb: future active indicative, 3rd person plural
 morph:crito:1835:πλείστου	sec:48.2	9f5a322085c7	morpheus	LEMMA: πολύς · adjective: genitive singular neuter (superlative)
 morph:crito:1851:ταὐτόν	sec:48.2	9f5a322085c7	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: nominative singular neuter
 morph:crito:1920:οὐδενὶ	sec:48.3	e658f4b5fcf0	morpheus	PARSE: οὐδείς · adjective: dative singular masculine
@@ -206,8 +206,8 @@ lem:crito:43.2:94:ἥδιστα	sec:43.2	b1c9515d7ff3	lemming	pos: ἡδύς · 
 lem:crito:43.2:102:πρότερον	sec:43.2	b1c9515d7ff3	lemming	pos: πρότερος · adverb (comparative)
 lem:crito:43.3:196:βαρύτατ’	sec:43.3	252f18ff7abe	lemming	pos: βαρύς · adverb (superlative)
 lem:crito:44.1:316:πρότερον	sec:44.1	5b85e0a25730	lemming	pos: πρότερος · adverb (comparative)
-lem:crito:44.4:559:τε	sec:44.4	c439698909cc	lemming	lemma: οὔτε · conjunction
-lem:crito:44.4:563:τε	sec:44.4	c439698909cc	lemming	lemma: οὔτε · conjunction
+lem:crito:44.4:559:τε	sec:44.4	0003f8559b50	lemming	lemma: οὔτε · conjunction
+lem:crito:44.4:563:τε	sec:44.4	0003f8559b50	lemming	lemma: οὔτε · conjunction
 lem:crito:45.1:666:τε	sec:45.1	ac7c80bce60e	lemming	lemma: μήτε · conjunction
 lem:crito:45.1:673:δὲ	sec:45.1	ac7c80bce60e	lemming	lemma: οὐδέ · adverb
 lem:crito:45.2:753:τε	sec:45.2	784fe23ff4c5	lemming	lemma: μήτε · conjunction
@@ -233,8 +233,7 @@ lem:crito:47.1:1370:δὲ	sec:47.1	f33cc4b89541	lemming	lemma: οὐδέ · adve
 lem:crito:47.2:1421:πότερον	sec:47.2	55ba14684c62	lemming	pos: πότερος · particle
 lem:crito:47.3:1493:εἶεν	sec:47.3	2b384e515ebe	lemming	pos: εἶεν · interjection
 lem:crito:47.3:1580:πότερον	sec:47.3	2b384e515ebe	lemming	pos: πότερος · particle
-lem:crito:48.1:1723:πολύ	sec:48.1	014e4adb1fa9	lemming	pos: πολύς · adverb
-lem:crito:48.1:1754:πρῶτον	sec:48.1	014e4adb1fa9	lemming	pos: πρῶτος · adverb (superlative)
+lem:crito:48.1:1754:πρῶτον	sec:48.1	a434b84faf89	lemming	pos: πρῶτος · adverb (superlative)
 lem:crito:48.2:1818:πρότερον	sec:48.2	9f5a322085c7	lemming	pos: πρότερος · adverb (comparative)
 lem:crito:48.2:1864:πότερον	sec:48.2	9f5a322085c7	lemming	pos: πότερος · particle
 lem:crito:48.3:1942:πότερον	sec:48.3	e658f4b5fcf0	lemming	pos: πότερος · particle

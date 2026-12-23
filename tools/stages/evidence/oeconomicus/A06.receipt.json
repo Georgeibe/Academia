@@ -1,21 +1,21 @@
 {
- "commit": "ca730cbd",
+ "commit": "356204b4",
  "data": {
-  "oeconomicus.json": "cb78c6ef1289"
+  "oeconomicus.json": "7711d62d52c5"
  },
  "date": "2026-12-23",
- "items_sha": "12b52d954390",
- "mode": "delta",
+ "items_sha": "3153dd0031d8",
+ "mode": "full",
  "producers": [
   {
    "checked": 17949,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/oeconomicus.json /tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/oeconomicus.json /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/morph.tsv"
    ],
    "error": "",
    "exit": 0,
    "expected": 17949,
-   "found": 724,
+   "found": 726,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -23,23 +23,23 @@
    "parts": {
     "oeconomicus": {
      "checked": 17949,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/oeconomicus.json /tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/morph.tsv",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/oeconomicus.json /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/morph.tsv",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 17949,
-     "key": "c9a3c9820165",
-     "log_sha": "66c2a1652f93"
+     "key": "d10509a1915b",
+     "log_sha": "f48060b1e4fa"
     }
    },
    "program": "tools/morph_check.py",
    "program_sha": "513eea9446d2",
    "reports": {
     "oeconomicus": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/morph.tsv",
-     "sha": "3273d2868532"
+     "path": "/tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/morph.tsv",
+     "sha": "f68444f802a1"
     }
    },
-   "run_id": "78e270798335",
+   "run_id": "a0ab27f26108",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -49,7 +49,7 @@
   {
    "checked": 17949,
    "cmd": [
-    "LEMSIX_TEXTS=oeconomicus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/lem.tsv && LEMSIX_TEXTS=oeconomicus LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/lem_flagged.tsv"
+    "LEMSIX_TEXTS=oeconomicus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem.tsv && LEMSIX_TEXTS=oeconomicus LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem.tsv /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -63,23 +63,23 @@
    "parts": {
     "oeconomicus": {
      "checked": 17949,
-     "cmd": "LEMSIX_TEXTS=oeconomicus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/lem.tsv && LEMSIX_TEXTS=oeconomicus LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/lem_flagged.tsv",
+     "cmd": "LEMSIX_TEXTS=oeconomicus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem.tsv && LEMSIX_TEXTS=oeconomicus LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem.tsv /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem_flagged.tsv",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 17949,
-     "key": "658ab03f9304",
-     "log_sha": "526a315808c3"
+     "key": "2fdb798cfc08",
+     "log_sha": "35edf64551ed"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "4cfdb9b700de",
    "reports": {
     "oeconomicus": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/oeconomicus/A06/oeconomicus/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem_flagged.tsv",
      "sha": "6e66f75241b9"
     }
    },
-   "run_id": "78e270798335",
+   "run_id": "a0ab27f26108",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -90,7 +90,7 @@
    }
   }
  ],
- "run_id": "78e270798335",
+ "run_id": "a0ab27f26108",
  "snapshot": {
   "cards": {
    "1.1": "75e7efd3a421",
@@ -143,7 +143,7 @@
    "11.2": "b0762082ccac",
    "11.20": "e285767b5134",
    "11.21": "2e8f0e2713bf",
-   "11.22": "c9f8a64e93ad",
+   "11.22": "50779f07fb44",
    "11.23": "dd40153ca97d",
    "11.24": "1fb9148c57b3",
    "11.25": "222f301ab00c",
@@ -167,7 +167,7 @@
    "12.19": "543be673782a",
    "12.2": "24625a521465",
    "12.20": "5446b4bb3925",
-   "12.3": "5f000948a93d",
+   "12.3": "7c8a2637d432",
    "12.4": "61738ced2d9b",
    "12.5": "e20d8af3994b",
    "12.6": "5e030efc83ca",
@@ -243,7 +243,7 @@
    "18.10": "16934ad75de9",
    "18.2": "b1291e2f930e",
    "18.3": "6112b49f3062",
-   "18.4": "93a71596790a",
+   "18.4": "016c9523503d",
    "18.5": "9a02aa0df672",
    "18.6": "6a9adfbd5d1c",
    "18.7": "0cba96b02dd3",
@@ -265,9 +265,9 @@
    "19.4": "eccee66da57c",
    "19.5": "e160e9a91bf7",
    "19.6": "824256d000f9",
-   "19.7": "925a170a1ccb",
+   "19.7": "ed99d4f18bf1",
    "19.8": "a5e9f1049b6a",
-   "19.9": "b83958899ec1",
+   "19.9": "a01de3f701cb",
    "2.1": "be913acbac62",
    "2.10": "8e0a2f0386bc",
    "2.11": "8873a79ad632",
@@ -304,7 +304,7 @@
    "20.23": "1d1268e543c3",
    "20.24": "548c64ffff0d",
    "20.25": "111773d57cb6",
-   "20.26": "64cef5fc0c8b",
+   "20.26": "d85fa04cf35d",
    "20.27": "6e2b5909b01e",
    "20.28": "4d12321f76cb",
    "20.29": "8ef70a48dda0",
@@ -316,7 +316,7 @@
    "20.8": "c30ca42bb7f7",
    "20.9": "3fa9e3f6248a",
    "21.1": "9b73416027db",
-   "21.10": "97b3399d0e9c",
+   "21.10": "44d66b291a46",
    "21.11": "b28ccb52952e",
    "21.12": "a98f91029584",
    "21.2": "8cd42776f405",
@@ -329,7 +329,7 @@
    "21.9": "c6250b105d36",
    "3.1": "536ec2c05b40",
    "3.10": "ab415f0e31e5",
-   "3.11": "68b02637219b",
+   "3.11": "d4815341a8d3",
    "3.12": "e73e8405c418",
    "3.13": "5d7d87ad22b8",
    "3.14": "1265a5ea5d25",
@@ -383,7 +383,7 @@
    "5.20": "66d312492193",
    "5.3": "fae22e1f5165",
    "5.4": "ff0170d77cd0",
-   "5.5": "069e71500e7b",
+   "5.5": "21521299b654",
    "5.6": "f157d7e1d78f",
    "5.7": "9bdcfb5be9b9",
    "5.8": "acea740bdff6",
@@ -423,7 +423,7 @@
    "7.23": "467fdcb3553e",
    "7.24": "c502c2e067bb",
    "7.25": "be74794821b7",
-   "7.26": "1fd1ee249ed3",
+   "7.26": "cd5cf00f5489",
    "7.27": "8204264a007c",
    "7.28": "5ccc0992460b",
    "7.29": "9b220908a0de",
@@ -438,7 +438,7 @@
    "7.37": "7b9a515846e0",
    "7.38": "d46a29f06e4d",
    "7.39": "12ab774168f7",
-   "7.4": "49dc021122c3",
+   "7.4": "8c4a9bd1261e",
    "7.40": "48a15cc86c10",
    "7.41": "ae6321ff040f",
    "7.42": "8159606e67ef",

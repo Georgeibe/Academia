@@ -165,7 +165,6 @@ statesman	en	299.5	cut	ok	ai	2026-12-22	tools/stages/cuts_read_2026-12-22.tsv	31
 statesman	en	300.1	cut	ok	ai	2026-12-22	tools/stages/cuts_read_2026-12-22.tsv	6b00d44e3a35
 statesman	en	300.3	cut	ok	ai	2026-12-22	tools/stages/cuts_read_2026-12-22.tsv	465c8bd63d40
 statesman	en	300.4	cut	ok	ai	2026-12-22	tools/stages/cuts_read_2026-12-22.tsv	89b29fc1800a
-statesman	en	300.5	cut	ok	ai	2026-12-22	tools/stages/cuts_read_2026-12-22.tsv	432f25bdcb32
 statesman	en	301.1	cut	ok	ai	2026-12-22	tools/stages/cuts_read_2026-12-22.tsv	592d50a2288b
 statesman	en	301.2	cut	ok	ai	2026-12-22	tools/stages/cuts_read_2026-12-22.tsv	c575ea9c3790
 statesman	en	301.3	cut	ok	ai	2026-12-22	tools/stages/cuts_read_2026-12-22.tsv	9e530f222bc7
@@ -976,3 +975,548 @@ statesman	ru2	308.3	sense	ok	agent	2026-12-23	corrected (corrected after the fir
 statesman	ru2	271.3	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	30c9cd5b07e5
 statesman	ru2	271.4	sense	ok	agent	2026-12-23	corrected (stray comma removed (main AI)): бог, правил → бог правил	ec5bf4408db9
 statesman	ru2	271.5	sense	ok	agent	2026-12-23	neighbour of a corrected section, its own words unchanged	e68d257866fc
+statesman	en	257.1	sense	ok	agent	2026-12-23		91dce45ab767
+statesman	en	257.2	sense	ok	agent	2026-12-23	misprint: right in, finding → right in finding	beca6f24da35
+statesman	en	257.3	sense	ok	agent	2026-12-23		beca6f24da35
+statesman	en	257.4	sense	ok	agent	2026-12-23	misprint: a second "Soc." stands in the middle of his own speech ("after a fashion; Soc. one of them")	4e53356eb522
+statesman	en	258.1	sense	ok	agent	2026-12-23		4e53356eb522
+statesman	en	258.2	sense	ok	agent	2026-12-23		8909a07ebef7
+statesman	en	258.3	sense	ok	agent	2026-12-23		f068e4e84d00
+statesman	en	258.4	sense	ok	agent	2026-12-23		6441f2ef487a
+statesman	en	258.5	sense	ok	agent	2026-12-23		6441f2ef487a
+statesman	en	259.1	sense	ok	agent	2026-12-23		a32e4be4545b
+statesman	en	259.2	sense	ok	agent	2026-12-23	small: πάντως (in any case) is carried by "whether … or"	4dd2240bc68a
+statesman	en	259.3	sense	ok	agent	2026-12-23		9676b17c0109
+statesman	en	259.4	sense	ok	agent	2026-12-23		9676b17c0109
+statesman	en	259.5	sense	ok	agent	2026-12-23	small: που	1996b040726e
+statesman	en	260.1	sense	ok	agent	2026-12-23		d793863c30cc
+statesman	en	260.2	sense	ok	agent	2026-12-23		d793863c30cc
+statesman	en	260.3	sense	ok	agent	2026-12-23		9ac142a23b08
+statesman	en	260.4	sense	ok	agent	2026-12-23		cdef8b514dfc
+statesman	en	260.5	sense	ok	agent	2026-12-23		765b473bfd4a
+statesman	en	261.1	sense	ok	agent	2026-12-23		368fe9c9626f
+statesman	en	261.2	sense	ok	agent	2026-12-23	small: που; οὐ παντάπασι χαλεπόν can be "not altogether hard" as well as "not at all difficult"	f40788b5f582
+statesman	en	261.3	sense	ok	agent	2026-12-23		b59902007548
+statesman	en	261.4	sense	ok	agent	2026-12-23	small: ἀεί (always) with κεκτημένον left out, the present "exercises" carries it	fdbc66ddc85c
+statesman	en	261.5	sense	ok	agent	2026-12-23		1d7fa36b9c60
+statesman	en	262.1	sense	ok	agent	2026-12-23		eb363791a147
+statesman	en	262.2	sense	ok	agent	2026-12-23		c7e78915113f
+statesman	en	262.3	sense	ok	agent	2026-12-23		35357c1ededf
+statesman	en	262.4	sense	ok	agent	2026-12-23		c06f1ce78cd8
+statesman	en	262.5	sense	ok	agent	2026-12-23	small: που	7ae3d20f889b
+statesman	en	263.1	sense	ok	agent	2026-12-23		d793b6cc757c
+statesman	en	263.2	sense	ok	agent	2026-12-23		0335ea9b1a3d
+statesman	en	263.3	sense	ok	agent	2026-12-23	small: μάλιστα	2b0bd1cf2dba
+statesman	en	263.4	sense	ok	agent	2026-12-23		2b0bd1cf2dba
+statesman	en	263.5	sense	ok	agent	2026-12-23	small: ἧττον (less) is given as plain "avoid"	f6bab5957f5e
+statesman	en	264.1	sense	ok	agent	2026-12-23		7f2e28cf2dc8
+statesman	en	264.2	sense	ok	agent	2026-12-23	misprint: Stranger Str. → Stranger. Str.	b28676e0715b
+statesman	en	264.3	sense	ok	agent	2026-12-23		d4b7fd8e0c36
+statesman	en	264.4	sense	ok	agent	2026-12-23		5339fae4d6cd
+statesman	en	264.5	sense	translator	agent	2026-12-23	kind: understanding; καθάπερ ἄρτι τὸν ἀριθμόν (as we just now divided number, 262e); he has "like an even number", as if ἄρτιον stood there	5339fae4d6cd
+statesman	en	265.1	sense	ok	agent	2026-12-23		68e061852519
+statesman	en	265.2	sense	ok	agent	2026-12-23		dcccbfd138c0
+statesman	en	265.3	sense	ok	agent	2026-12-23		d901fff0a723
+statesman	en	265.4	sense	ok	agent	2026-12-23	small: που	1b08db617646
+statesman	en	265.5	sense	ok	agent	2026-12-23		afa27a84eb7a
+statesman	en	266.1	sense	ok	agent	2026-12-23	small: σχεδόν belongs to πᾶν (nearly all, except two kinds), he puts it to "about two species"	74c91a70d488
+statesman	en	266.2	sense	ok	agent	2026-12-23		63d6f0008ef0
+statesman	en	266.3	sense	ok	agent	2026-12-23		3e0132a78a9b
+statesman	en	266.5	sense	ok	agent	2026-12-23		0135cc27c171
+statesman	en	267.1	sense	ok	agent	2026-12-23		ca7c9d787177
+statesman	en	267.2	sense	ok	agent	2026-12-23	small: μάλιστα	ca7c9d787177
+statesman	en	267.4	sense	ok	agent	2026-12-23		2de45031b2c4
+statesman	en	267.5	sense	ok	agent	2026-12-23		babbadcef3c2
+statesman	en	268.1	sense	ok	agent	2026-12-23		fb87906261d2
+statesman	en	268.2	sense	ok	agent	2026-12-23		5dddec21f82e
+statesman	en	268.3	sense	ok	agent	2026-12-23		ea76eab42ae8
+statesman	en	268.4	sense	ok	agent	2026-12-23	misprint: sarting-point → starting-point	ecb9ae62c2e9
+statesman	en	268.5	sense	ok	agent	2026-12-23		ecb9ae62c2e9
+statesman	en	269.1	sense	ok	agent	2026-12-23		9e030b838d35
+statesman	en	269.3	sense	ok	agent	2026-12-23		4113a0ddf99d
+statesman	en	269.4	sense	ok	agent	2026-12-23		0ef81a7862bc
+statesman	en	269.5	sense	ok	agent	2026-12-23	misprint: "Str." stands in the middle of the Stranger's own speech ("Str. As the result of all this"); small: ὅλον	8daa4f016974
+statesman	en	270.1	sense	ok	agent	2026-12-23		be533ab6b405
+statesman	en	270.2	sense	ok	agent	2026-12-23		15d81d51af4b
+statesman	en	270.3	sense	ok	agent	2026-12-23		6ae294b33fa1
+statesman	en	270.4	sense	ok	agent	2026-12-23		375740a7cb2f
+statesman	en	270.5	sense	ok	agent	2026-12-23		9a3b71c3a8e4
+statesman	en	271.1	sense	ok	agent	2026-12-23		909276b6b031
+statesman	en	271.2	sense	ok	agent	2026-12-23	small: "with no interval between" only opens out ἑξῆς … ἐγειτόνουν	e1ab5ba53fac
+statesman	en	271.3	sense	ok	agent	2026-12-23		14e50b193603
+statesman	en	271.4	sense	ok	agent	2026-12-23		847b992a2564
+statesman	en	271.5	sense	ok	agent	2026-12-23	misprint: "Str." stands in the middle of the Stranger's own speech ("Str. God himself")	6d3b101289cb
+statesman	en	272.1	sense	ok	agent	2026-12-23		fac91ea1fa44
+statesman	en	272.2	sense	ok	agent	2026-12-23		cc924f5302db
+statesman	en	272.3	sense	ok	agent	2026-12-23		d13a80f910ec
+statesman	en	273.2	sense	ok	agent	2026-12-23		5e8cf97a093f
+statesman	en	273.3	sense	ok	agent	2026-12-23		9cb49d08e9cf
+statesman	en	273.4	sense	ok	agent	2026-12-23		321a60d1b84b
+statesman	en	273.5	sense	ok	agent	2026-12-23	misprint: "Str." stands in the middle of the Stranger's own speech ("Str. And all other things changed")	8340e2cab57e
+statesman	en	274.1	sense	ok	agent	2026-12-23		fc6a5b464c67
+statesman	en	274.2	sense	ok	agent	2026-12-23		52edd4e16460
+statesman	en	274.3	sense	ok	agent	2026-12-23		bb2bd8c72fd1
+statesman	en	274.4	sense	ok	agent	2026-12-23		fd90a3e3e163
+statesman	en	274.5	sense	ok	agent	2026-12-23		f02887f5fcbc
+statesman	en	275.1	sense	ok	agent	2026-12-23		4f2d0bf1c240
+statesman	en	275.2	sense	ok	agent	2026-12-23	small: ἔτι with μεῖζον	5da032423fbc
+statesman	en	275.3	sense	ok	agent	2026-12-23		d41a2acd4b5a
+statesman	en	275.4	sense	ok	agent	2026-12-23	small: που	6007b3db4e7d
+statesman	en	275.5	sense	ok	agent	2026-12-23		a1c703219ae8
+statesman	en	276.1	sense	ok	agent	2026-12-23	misprint: It Is → It is	bc8c335248d7
+statesman	en	276.2	sense	ok	agent	2026-12-23		035e083cc6d3
+statesman	en	276.3	sense	ok	agent	2026-12-23		90495ce437f5
+statesman	en	276.4	sense	ok	agent	2026-12-23		5293633d9b13
+statesman	en	276.5	sense	ok	agent	2026-12-23		52ab2a09bd7a
+statesman	en	277.1	sense	ok	agent	2026-12-23		29a5c457f91a
+statesman	en	277.2	sense	ok	agent	2026-12-23	small: νῦν=at this time	572d73b816c7
+statesman	en	277.3	sense	ok	agent	2026-12-23		6a9265b02060
+statesman	en	277.4	sense	ok	agent	2026-12-23	small: ἱκανῶς with ἐνδείκνυσθαι	e0e51d317c52
+statesman	en	277.5	sense	ok	agent	2026-12-23	small: βραχυτάταις καὶ ῥᾴσταις (shortest and easiest) are "short and easy"	a5131cfcf180
+statesman	en	278.1	sense	ok	agent	2026-12-23		9d8ef9155cca
+statesman	en	278.2	sense	ok	agent	2026-12-23		b07ea837a707
+statesman	en	278.3	sense	ok	agent	2026-12-23		7a2dafe08212
+statesman	en	278.4	sense	ok	agent	2026-12-23		e4ea6319c2c8
+statesman	en	278.5	sense	ok	agent	2026-12-23	small: ποθεν	19c47054deb3
+statesman	en	279.1	sense	ok	agent	2026-12-23		4f413cd68fe7
+statesman	en	279.2	sense	ok	agent	2026-12-23		9293f4580985
+statesman	en	279.3	sense	ok	agent	2026-12-23	misprint: Excellent Str. → Excellent. Str.	4b44c15d4e23
+statesman	en	279.4	sense	ok	agent	2026-12-23		b259cde581bb
+statesman	en	279.5	sense	ok	agent	2026-12-23	small: μάλιστα (the art that has most to do with clothes) is not in his "concerned with clothes" of the next section	8633b3724f0f
+statesman	en	280.1	sense	ok	agent	2026-12-23	small: τότε is carried by the past tense	dc33dd53fec7
+statesman	en	280.2	sense	ok	agent	2026-12-23		9e9f54e27ed3
+statesman	en	280.3	sense	ok	agent	2026-12-23		0cf743f85015
+statesman	en	280.4	sense	ok	agent	2026-12-23		0cf743f85015
+statesman	en	280.5	sense	ok	agent	2026-12-23		62ea76cd91ba
+statesman	en	281.1	sense	ok	agent	2026-12-23		7ec8ffe492ae
+statesman	en	281.2	sense	translator	agent	2026-12-23	kind: understanding; μεγάλα δὲ καὶ σφίσιν αὐταῖς ἀπονέμουσαι (but claim large parts for themselves as well); he has "of some importance, too"	d297a6afe286
+statesman	en	281.3	sense	ok	agent	2026-12-23		687de15179f4
+statesman	en	281.4	sense	ok	agent	2026-12-23		687de15179f4
+statesman	en	281.5	sense	ok	agent	2026-12-23		5b07ebd3ae00
+statesman	en	282.1	sense	ok	agent	2026-12-23		0583b244b663
+statesman	en	282.2	sense	ok	agent	2026-12-23	small: που	0ebb4ceda527
+statesman	en	282.3	sense	ok	agent	2026-12-23		c8d85d92ee23
+statesman	en	282.4	sense	ok	agent	2026-12-23		f1da448d759d
+statesman	en	282.5	sense	ok	agent	2026-12-23	misprint: at this junction → at this juncture (?)	76fbfb19acf3
+statesman	en	283.2	sense	ok	agent	2026-12-23	two readings: ἂν ἄρα πολλάκις can be "if perchance" as well as "frequently"	0773d2ebd51b
+statesman	en	283.3	sense	ok	agent	2026-12-23		a53f8d00e853
+statesman	en	283.4	sense	ok	agent	2026-12-23		370fcf55dba6
+statesman	en	283.5	sense	ok	agent	2026-12-23		6511c1424eb2
+statesman	en	284.1	sense	ok	agent	2026-12-23		d1115325d580
+statesman	en	284.2	sense	ok	agent	2026-12-23		fbb98eea1a30
+statesman	en	284.3	sense	ok	agent	2026-12-23		70e3094cded1
+statesman	en	284.4	sense	ok	agent	2026-12-23		903cd208a1c4
+statesman	en	285.1	sense	ok	agent	2026-12-23		521fc3903576
+statesman	en	285.2	sense	ok	agent	2026-12-23	misprint: until has gathered → until he has gathered	69117d86e7ab
+statesman	en	285.3	sense	ok	agent	2026-12-23	misprint: some word or other composed → some word or other is composed	d4536a740b34
+statesman	en	285.4	sense	ok	agent	2026-12-23		0a17021700ed
+statesman	en	285.5	sense	ok	agent	2026-12-23	small: τινες	f17f2cf44802
+statesman	en	286.1	sense	ok	agent	2026-12-23	misprint: "Str." stands in the middle of the Stranger's own speech ("Str. We must therefore"); small: ἱκανῶς	37fde6d3f7a6
+statesman	en	286.2	sense	ok	agent	2026-12-23		bfbaf465a8fe
+statesman	en	286.3	sense	ok	agent	2026-12-23		29984f95f3f9
+statesman	en	286.4	sense	ok	agent	2026-12-23		344c7e6ac32a
+statesman	en	286.5	sense	ok	agent	2026-12-23		dcbdcc38ebab
+statesman	en	287.1	sense	ok	agent	2026-12-23		d5cd8f1db54a
+statesman	en	287.2	sense	ok	agent	2026-12-23		fd4cf9dee805
+statesman	en	287.3	sense	translator	agent	2026-12-23	kind: understanding; οὐκοῦν χρὴ δρᾶν οὕτως (then we must do so); he has "Then we had better divide in another way"	27a4ea415999
+statesman	en	287.4	sense	ok	agent	2026-12-23		e75c1f3851a9
+statesman	en	287.5	sense	ok	agent	2026-12-23		ebcaf5e8d854
+statesman	en	288.1	sense	ok	agent	2026-12-23	small: που	3b201385d95b
+statesman	en	288.2	sense	ok	agent	2026-12-23		eae302fbfd4c
+statesman	en	288.3	sense	ok	agent	2026-12-23		faf063787b4a
+statesman	en	288.4	sense	ok	agent	2026-12-23		fd8f6e564003
+statesman	en	288.5	sense	ok	agent	2026-12-23		aba79cfd546d
+statesman	en	289.1	sense	ok	agent	2026-12-23		a52d4d612aac
+statesman	en	289.2	sense	ok	agent	2026-12-23	small: παντός	4d8a90305f74
+statesman	en	289.3	sense	ok	agent	2026-12-23	misprint: Yes quite true → Yes, quite true	bcae34404fd4
+statesman	en	289.4	sense	ok	agent	2026-12-23		132e26ec446e
+statesman	en	289.5	sense	ok	agent	2026-12-23		c0d2f383e47b
+statesman	en	290.1	sense	ok	agent	2026-12-23	misprint: statesmanship Str. → statesmanship. Str.; small: ἑκάστοτε	d823493394e5
+statesman	en	290.2	sense	ok	agent	2026-12-23		32a5e815366c
+statesman	en	290.3	sense	ok	agent	2026-12-23		d1689fd1dd70
+statesman	en	290.4	sense	ok	agent	2026-12-23		5918c35eca48
+statesman	en	290.5	sense	ok	agent	2026-12-23		d28480356f80
+statesman	en	291.1	sense	ok	agent	2026-12-23	misprint: a stop is missing before "at least"; free: κληρωτούς (chosen by lot) is "elected"	3ba4e6fa5d50
+statesman	en	291.2	sense	ok	agent	2026-12-23		2a63108fbdfc
+statesman	en	291.3	sense	ok	agent	2026-12-23		f5b063a7a6d4
+statesman	en	291.4	sense	ok	agent	2026-12-23		2e60bd5d08bf
+statesman	en	291.5	sense	ok	agent	2026-12-23		077712e778a4
+statesman	en	292.1	sense	ok	agent	2026-12-23	small: πάντως	077712e778a4
+statesman	en	292.2	sense	ok	agent	2026-12-23	free: τούτων οὐχ ἁπασῶν (and not of all of them) is "not only a science"	d7918f6ae249
+statesman	en	292.3	sense	ok	agent	2026-12-23		d7918f6ae249
+statesman	en	292.4	sense	ok	agent	2026-12-23		a799d3edca04
+statesman	en	292.5	sense	ok	agent	2026-12-23		201b42029cc2
+statesman	en	293.1	sense	ok	agent	2026-12-23	small: ὅμως is carried by "whether he rule or not"	3ae2872154e8
+statesman	en	293.2	sense	ok	agent	2026-12-23		589719e5aa6d
+statesman	en	293.3	sense	ok	agent	2026-12-23		262195928264
+statesman	en	293.4	sense	ok	agent	2026-12-23		efd36997fe37
+statesman	en	293.5	sense	ok	agent	2026-12-23		e3660e7bd5c1
+statesman	en	294.1	sense	ok	agent	2026-12-23		7637bdbee737
+statesman	en	294.2	sense	ok	agent	2026-12-23		4001d68c8ebc
+statesman	en	294.3	sense	ok	agent	2026-12-23		55c7924ae0d5
+statesman	en	294.4	sense	ok	agent	2026-12-23		0a4a916377ed
+statesman	en	294.5	sense	ok	agent	2026-12-23		8a663de315ff
+statesman	en	295.1	sense	ok	agent	2026-12-23		c2691b014bf9
+statesman	en	295.2	sense	ok	agent	2026-12-23		6440fd533c18
+statesman	en	295.3	sense	ok	agent	2026-12-23		861e1362cef9
+statesman	en	295.4	sense	ok	agent	2026-12-23	small: ποτε	0a7c7677b9c0
+statesman	en	295.5	sense	ok	agent	2026-12-23		f2e059fe6a6c
+statesman	en	296.1	sense	ok	agent	2026-12-23		85b34374a5b0
+statesman	en	296.2	sense	ok	agent	2026-12-23		0ee5d13fd0da
+statesman	en	296.3	sense	ok	agent	2026-12-23		d31d0f8f20ce
+statesman	en	296.4	sense	ok	agent	2026-12-23		5acb91f669a0
+statesman	en	296.5	sense	ok	agent	2026-12-23	misprint: "Str." stands in the middle of the Stranger's own speech ("Str. Just as the captain")	e28f3e37b9d4
+statesman	en	297.1	sense	ok	agent	2026-12-23		e8c38003690b
+statesman	en	297.2	sense	ok	agent	2026-12-23		c4326bc47673
+statesman	en	297.3	sense	ok	agent	2026-12-23		0c3f0f33bafa
+statesman	en	297.4	sense	ok	agent	2026-12-23		bf10633db1ab
+statesman	en	297.5	sense	ok	agent	2026-12-23	small: πᾶσι	da49b628386a
+statesman	en	298.1	sense	ok	agent	2026-12-23		ed14fad81d64
+statesman	en	298.2	sense	ok	agent	2026-12-23	misprint: misdeeds they make plots → misdeeds; they make plots	def7037d0e9d
+statesman	en	298.3	sense	ok	agent	2026-12-23		b7505b3e41cc
+statesman	en	298.4	sense	ok	agent	2026-12-23		e71e5a0534e2
+statesman	en	298.5	sense	ok	agent	2026-12-23	small: τισι	3aecb0160929
+statesman	en	299.1	sense	ok	agent	2026-12-23		e7d07d13b3a2
+statesman	en	299.2	sense	ok	agent	2026-12-23		db403c31eb4e
+statesman	en	299.3	sense	ok	agent	2026-12-23		ad192b004e32
+statesman	en	299.4	sense	ok	agent	2026-12-23		1c510b0516f4
+statesman	en	299.5	sense	ok	agent	2026-12-23		a7307f8976bd
+statesman	en	300.1	sense	ok	agent	2026-12-23		688442b06d86
+statesman	en	300.2	sense	ok	agent	2026-12-23		21bb86aebce4
+statesman	en	301.1	sense	ok	agent	2026-12-23		344453161d0a
+statesman	en	301.2	sense	ok	agent	2026-12-23		99b690c3c2ed
+statesman	en	301.3	sense	ok	agent	2026-12-23	small: τότε	4c5cbcba177b
+statesman	en	301.4	sense	ok	agent	2026-12-23		100f26d52347
+statesman	en	301.5	sense	ok	agent	2026-12-23		f0adb9e4a083
+statesman	en	302.1	sense	ok	agent	2026-12-23	small: ἐνίοτε	f35f191082d7
+statesman	en	302.2	sense	ok	agent	2026-12-23		7379ac826ba9
+statesman	en	302.3	sense	ok	agent	2026-12-23		2fb0df674b9d
+statesman	en	302.4	sense	ok	agent	2026-12-23		7f8471e49eab
+statesman	en	302.5	sense	ok	agent	2026-12-23	misprint: at the time but now → at the time; but now; free: ἀναγκαίας is "the only available"	7f8471e49eab
+statesman	en	303.1	sense	ok	agent	2026-12-23		201f37723e4c
+statesman	en	303.2	sense	ok	agent	2026-12-23		e9c797fe6009
+statesman	en	303.3	sense	ok	agent	2026-12-23	misprint: a stop is missing after "partisans"	46c96d023a85
+statesman	en	303.4	sense	ok	agent	2026-12-23		24ffdeecf2ff
+statesman	en	303.5	sense	ok	agent	2026-12-23		5fc5acb89d8e
+statesman	en	304.1	sense	ok	agent	2026-12-23		78cda92ffda0
+statesman	en	304.2	sense	ok	agent	2026-12-23	misprint: any one of then → any one of them	7fa5bc2a7f97
+statesman	en	304.3	sense	ok	agent	2026-12-23		c12b9bb95ede
+statesman	en	304.4	sense	ok	agent	2026-12-23		583b95943455
+statesman	en	304.5	sense	ok	agent	2026-12-23		30049a7e4d1e
+statesman	en	305.1	sense	ok	agent	2026-12-23		d93abf5dca16
+statesman	en	305.2	sense	ok	agent	2026-12-23	small: πάντα with the laws	4ad998bbc847
+statesman	en	305.3	sense	ok	agent	2026-12-23	small: τινὸς ἄλλης	4ad998bbc847
+statesman	en	305.4	sense	ok	agent	2026-12-23		4e744bac9d0c
+statesman	en	305.5	sense	ok	agent	2026-12-23		f910b3240dc2
+statesman	en	306.1	sense	ok	agent	2026-12-23		bd9884af089d
+statesman	en	306.2	sense	ok	agent	2026-12-23		8aa6b65c1b2a
+statesman	en	306.3	sense	translator	agent	2026-12-23	kind: understanding; ἐν τοῖς σύμπασι χρὴ ζητεῖν (we must look among all things at large: the examples are quickness of body, soul, voice, also in music and painting); he has "Among all the parts", as if only of virtue	fca074baa66f
+statesman	en	306.4	sense	ok	agent	2026-12-23		f3dbdd4fe305
+statesman	en	306.5	sense	ok	agent	2026-12-23		73685d579ea6
+statesman	en	307.1	sense	ok	agent	2026-12-23	small: πολλάκις	beef55329912
+statesman	en	307.2	sense	ok	agent	2026-12-23		f529e0e3fe5f
+statesman	en	307.3	sense	ok	agent	2026-12-23		b0b9bd0b0d4b
+statesman	en	307.4	sense	ok	agent	2026-12-23	misprint: child’s play but → child’s play, but	fa9411db54d5
+statesman	en	307.5	sense	ok	agent	2026-12-23		7beba1b9852b
+statesman	en	308.1	sense	ok	agent	2026-12-23	small: μᾶλλον	7beba1b9852b
+statesman	en	308.2	sense	ok	agent	2026-12-23		917bd2a9d89f
+statesman	en	308.3	sense	ok	agent	2026-12-23		60aa31f7c0d0
+statesman	en	308.4	sense	ok	agent	2026-12-23		08a331aef1a3
+statesman	en	308.5	sense	ok	agent	2026-12-23	small: πᾶσι	98a0626e3397
+statesman	en	309.1	sense	ok	agent	2026-12-23	small: πολλῇ	34fc4f61f30c
+statesman	en	309.2	sense	ok	agent	2026-12-23		8d5079378a44
+statesman	en	309.3	sense	ok	agent	2026-12-23	misprint: Again I ask What → Again I ask, what	b4e061f795ce
+statesman	en	309.4	sense	ok	agent	2026-12-23		3da35e95260c
+statesman	en	309.5	sense	ok	agent	2026-12-23		3da35e95260c
+statesman	en	310.1	sense	ok	agent	2026-12-23		25cfe65b9d41
+statesman	en	310.2	sense	ok	agent	2026-12-23		0d11ef2e43ae
+statesman	en	310.3	sense	ok	agent	2026-12-23	small: που	8cc38c3b156f
+statesman	en	310.4	sense	ok	agent	2026-12-23		515b780ce2c8
+statesman	en	310.5	sense	ok	agent	2026-12-23		5a2b34b85402
+statesman	en	311.1	sense	ok	agent	2026-12-23	misprint: a hoard is desired → a board is desired	e4cc695d9f25
+statesman	en	311.2	sense	ok	agent	2026-12-23		131119075aea
+statesman	en	311.3	sense	ok	agent	2026-12-23		131119075aea
+statesman	ru	257.1	sense	ok	agent	2026-12-23		69994007f4f1
+statesman	ru	257.2	sense	translator	agent	2026-12-23	kind: understanding; πάνυ μὲν οὖν μνημονικῶς (with a very good memory, remembering it well); Karpov has «очень злопамятно» (rancorously)	6e5889c90683
+statesman	ru	257.3	sense	ok	agent	2026-12-23		6e5889c90683
+statesman	ru	257.4	sense	ok	agent	2026-12-23	small: ποθέν	c09acc0c13b3
+statesman	ru	258.2	sense	translator	agent	2026-12-23	kind: understanding; τάχ’ ἄν (perhaps so); Karpov has «Нужно бы»	f04c7f3a9e7b
+statesman	ru	258.3	sense	ok	agent	2026-12-23		f2cc3288b209
+statesman	ru	258.4	sense	translator	agent	2026-12-23	kind: understanding; ὅταν ἐμφανὲς ἡμῖν γένηται (when it has become clear to us); Karpov has «если нужно нам ясное о нём понятие»	06d7be86bfdd
+statesman	ru	258.5	sense	ok	agent	2026-12-23	misprint: γνοστικὴ → γνωστικὴ	06d7be86bfdd
+statesman	ru	259.1	sense	ok	agent	2026-12-23		857db617962c
+statesman	ru	259.2	sense	ok	agent	2026-12-23		311780b83e42
+statesman	ru	259.3	sense	ok	agent	2026-12-23		620114d66f3f
+statesman	ru	259.4	sense	ok	agent	2026-12-23		620114d66f3f
+statesman	ru	259.5	sense	ok	agent	2026-12-23		60700a1f0ce0
+statesman	ru	260.1	sense	ok	agent	2026-12-23		68f866d07752
+statesman	ru	260.2	sense	ok	agent	2026-12-23		68f866d07752
+statesman	ru	260.3	sense	translator	agent	2026-12-23	kind: understanding; τῶν αὐτοπωλῶν (those who sell their own products); Karpov has «оптовых продавцов» (wholesalers)	5d23f8edf494
+statesman	ru	260.4	sense	ok	agent	2026-12-23		dee8fbd885d1
+statesman	ru	260.5	sense	ok	agent	2026-12-23		9814777c2a95
+statesman	ru	261.1	sense	ok	agent	2026-12-23		311fcfe2685e
+statesman	ru	261.2	sense	ok	agent	2026-12-23		93a131acd456
+statesman	ru	261.3	sense	ok	agent	2026-12-23	small: ἤδη (οὕτως ἤδη = таким образом)	8c0035f4feee
+statesman	ru	261.4	sense	ok	agent	2026-12-23		313618af226a
+statesman	ru	261.5	sense	ok	agent	2026-12-23		92776dd6f9a4
+statesman	ru	262.1	sense	ok	agent	2026-12-23		67f42663f825
+statesman	ru	262.2	sense	ok	agent	2026-12-23		aa4168feba2f
+statesman	ru	262.3	sense	translator	agent	2026-12-23	kind: understanding; εὐνοίᾳ τῆς σῆς φύσεως (out of goodwill to your nature) and ἐν τῷ παρεστηκότι τὰ νῦν (in the present circumstances); Karpov has «Снисходя к твоим способностям» and «Из того, что изложено»	fa1577052b15
+statesman	ru	262.4	sense	ok	agent	2026-12-23		938cb6f648c4
+statesman	ru	262.5	sense	ok	agent	2026-12-23		9c3eae0c89d6
+statesman	ru	263.1	sense	ok	agent	2026-12-23		11410a73a222
+statesman	ru	263.3	sense	ok	agent	2026-12-23		020b1d6f391d
+statesman	ru	263.4	sense	ok	agent	2026-12-23		020b1d6f391d
+statesman	ru	263.5	sense	ok	agent	2026-12-23	«чтобы не впасть» for ἵνα ἧττον πάσχωμεν (be less exposed to): the same advice	9ac80a0897ee
+statesman	ru	264.1	sense	ok	agent	2026-12-23		ea7c3cec5455
+statesman	ru	264.2	sense	ok	agent	2026-12-23		4e0a82441692
+statesman	ru	264.3	sense	ok	agent	2026-12-23		3f0ea14c61a7
+statesman	ru	264.4	sense	ok	agent	2026-12-23		678fa3fc744f
+statesman	ru	264.5	sense	translator	agent	2026-12-23	kind: understanding; τὸ πολιτικὸν ἦ περὶ τὸ πεζὸν ζητητέον; (is the political to be sought in the pedestrian part?); Karpov has «Нужно ли раскрывать, что дело политическое в объеме пешеходства?»	678fa3fc744f
+statesman	ru	265.1	sense	ok	agent	2026-12-23		1c7fd6a7371c
+statesman	ru	265.2	sense	ok	agent	2026-12-23		2dc827eb8e27
+statesman	ru	265.3	sense	ok	agent	2026-12-23		52e1a158fe4d
+statesman	ru	265.4	sense	ok	agent	2026-12-23		87bc96ff8a42
+statesman	ru	265.5	sense	ok	agent	2026-12-23		e1eff92dae55
+statesman	ru	266.2	sense	ok	agent	2026-12-23		01efedd284ad
+statesman	ru	266.3	sense	ok	agent	2026-12-23		507d081d6bd2
+statesman	ru	266.4	sense	ok	agent	2026-12-23		083279cbd5fe
+statesman	ru	266.5	sense	ok	agent	2026-12-23		8ddbba97eb17
+statesman	ru	267.1	sense	ok	agent	2026-12-23		cb9b60f0e140
+statesman	ru	267.2	sense	translator	agent	2026-12-23	kind: understanding; τὸ μέρος οὐκ ἔλαττον τριπλοῦν συμπλέκειν ἀναγκαῖον (its part has to be woven together as not less than threefold); Karpov has «не малая часть этой природы необходимо слагается из трех видов»	cb9b60f0e140
+statesman	ru	267.3	sense	ok	agent	2026-12-23		edfda119528b
+statesman	ru	267.4	sense	ok	agent	2026-12-23		edfda119528b
+statesman	ru	267.5	sense	ok	agent	2026-12-23		5bb127ccaf33
+statesman	ru	268.1	sense	ok	agent	2026-12-23		9e20264a52c4
+statesman	ru	268.2	sense	ok	agent	2026-12-23		95cbcdcb7dd2
+statesman	ru	268.3	sense	ok	agent	2026-12-23		864564a82d92
+statesman	ru	268.4	sense	ok	agent	2026-12-23		c2da68486e3e
+statesman	ru	268.5	sense	ok	agent	2026-12-23		c2da68486e3e
+statesman	ru	269.1	sense	ok	agent	2026-12-23		b37baddb3c92
+statesman	ru	269.2	sense	translator	agent	2026-12-23	kind: understanding; ἐκ ταὐτοῦ πάθους (from the same event, thing that befell the world); Karpov has «из одного свойства» (property)	2928936e10ba
+statesman	ru	269.3	sense	translator	agent	2026-12-23	kind: understanding; τὸ πάθος (the event that is the cause of all these stories); Karpov has «О свойстве»	ba8c62a7cc2e
+statesman	ru	269.4	sense	ok	agent	2026-12-23		2baccacef364
+statesman	ru	269.5	sense	translator	agent	2026-12-23	kind: understanding; κινεῖν δὲ τούτῳ τοτὲ μὲν ἄλλως, αὖθις δὲ ἐναντίως οὐ θέμις (to set it moving now one way, now the opposite is not lawful for him); Karpov has «А вождю двигаться то так, то вдруг напротив — не свойственно» (that he himself moves)	d533617520d9
+statesman	ru	270.1	sense	translator	agent	2026-12-23	kind: understanding; ἐπὶ μικροτάτου βαῖνον ποδός (going on the smallest foot, i.e. pivot); Karpov has «движется шагом самым медленным»	e8ee3ab73c4e
+statesman	ru	270.2	sense	ok	agent	2026-12-23		cd81b3c2bf10
+statesman	ru	270.3	sense	ok	agent	2026-12-23		39a365b78cec
+statesman	ru	270.4	sense	translator	agent	2026-12-23	kind: understanding; τὸ τῶν ἀνθρώπων γένος ὀλίγον τι περιλείπεται (only a small part of mankind is left alive); Karpov has «который в этом случае не далеко отстает от них»	d96535a66d78
+statesman	ru	270.5	sense	ok	agent	2026-12-23		f2fc21f1a481
+statesman	ru	271.1	sense	ok	agent	2026-12-23		57019c1418e3
+statesman	ru	271.2	sense	ok	agent	2026-12-23		7db994bb15cf
+statesman	ru	271.3	sense	ok	agent	2026-12-23		fa4789057894
+statesman	ru	271.4	sense	ok	agent	2026-12-23	«как теперь они начальствуют по местам» follows another reading (ὡς νῦν κατὰ τόπους)	9e398fad579c
+statesman	ru	271.5	sense	ok	agent	2026-12-23		a8c26da7e6c5
+statesman	ru	272.1	sense	ok	agent	2026-12-23		cc46c625dff6
+statesman	ru	272.2	sense	ok	agent	2026-12-23		a22a18c550fd
+statesman	ru	272.3	sense	ok	agent	2026-12-23		f7d8ded0e8c3
+statesman	ru	272.4	sense	ok	agent	2026-12-23		8b8d9b9d5663
+statesman	ru	272.5	sense	ok	agent	2026-12-23	small: πάντες (θεοί)	c1796161996b
+statesman	ru	273.1	sense	ok	agent	2026-12-23		26f4a1dc9632
+statesman	ru	273.2	sense	ok	agent	2026-12-23		dcb29954b892
+statesman	ru	273.3	sense	ok	agent	2026-12-23		52f2ede7d000
+statesman	ru	273.4	sense	translator	agent	2026-12-23	kind: understanding; ἐξανθεῖ τοῦ χρόνου (the old discord bursts into flower as the time ends); Karpov has «он отцветает» (the world fades). «беспредельное место» follows the reading τόπον, not πόντον	351c0f6b4e82
+statesman	ru	273.5	sense	ok	agent	2026-12-23		32279a31494b
+statesman	ru	274.2	sense	ok	agent	2026-12-23		af313104b89d
+statesman	ru	274.3	sense	ok	agent	2026-12-23		93fa2b00653f
+statesman	ru	274.4	sense	ok	agent	2026-12-23		c7dc0b538a6e
+statesman	ru	274.5	sense	ok	agent	2026-12-23		554b4b5fa079
+statesman	ru	275.1	sense	ok	agent	2026-12-23		72fdd39e4ec5
+statesman	ru	275.2	sense	ok	agent	2026-12-23		7ae477810ef2
+statesman	ru	275.3	sense	ok	agent	2026-12-23		40e5b73981aa
+statesman	ru	275.4	sense	ok	agent	2026-12-23		392af23fe29c
+statesman	ru	275.5	sense	ok	agent	2026-12-23		9b4376326031
+statesman	ru	276.1	sense	ok	agent	2026-12-23		ee9597bbf945
+statesman	ru	276.2	sense	ok	agent	2026-12-23		c6e3219206a1
+statesman	ru	276.4	sense	ok	agent	2026-12-23		d19a102bee3c
+statesman	ru	276.5	sense	ok	agent	2026-12-23		c2c99069c49c
+statesman	ru	277.1	sense	ok	agent	2026-12-23		6a4be2fb025e
+statesman	ru	277.2	sense	ok	agent	2026-12-23		bee1e3915604
+statesman	ru	277.3	sense	ok	agent	2026-12-23	«(не умеющим)» is a gloss of the translator	97e83b165399
+statesman	ru	277.4	sense	ok	agent	2026-12-23		c764216a75a1
+statesman	ru	277.5	sense	ok	agent	2026-12-23		6603a0972322
+statesman	ru	278.1	sense	ok	agent	2026-12-23		7f00bfb7efad
+statesman	ru	278.2	sense	ok	agent	2026-12-23		17887c14684e
+statesman	ru	278.3	sense	ok	agent	2026-12-23		c4738394d2e5
+statesman	ru	278.4	sense	ok	agent	2026-12-23		fc88d90e46b8
+statesman	ru	278.5	sense	ok	agent	2026-12-23		13f5cdb06078
+statesman	ru	279.1	sense	ok	agent	2026-12-23		792cefd8f705
+statesman	ru	279.2	sense	ok	agent	2026-12-23		4bc844a7a3f1
+statesman	ru	279.3	sense	ok	agent	2026-12-23		297b2775d659
+statesman	ru	279.4	sense	ok	agent	2026-12-23		20a39af06dd4
+statesman	ru	279.5	sense	ok	agent	2026-12-23		7c44fe63b441
+statesman	ru	280.1	sense	ok	agent	2026-12-23		907ade3cf684
+statesman	ru	280.2	sense	ok	agent	2026-12-23		5c81f1332f36
+statesman	ru	280.3	sense	translator	agent	2026-12-23	kind: understanding; τὴν τρήσει καὶ ῥαφῇ χρωμένην σύνθεσιν (joining by piercing and sewing); Karpov has «посредством вязанья и шитья»	4df37e3ea01a
+statesman	ru	280.4	sense	translator	agent	2026-12-23	kind: understanding; περὶ γένεσιν ἐπιθηματουργίας (making of lids, covers); Karpov has «приготовлением охранительных средств»	4df37e3ea01a
+statesman	ru	280.5	sense	ok	agent	2026-12-23		f60003f33bb5
+statesman	ru	281.1	sense	ok	agent	2026-12-23		1174f2c936b0
+statesman	ru	281.2	sense	ok	agent	2026-12-23		4808ae7489e1
+statesman	ru	281.3	sense	ok	agent	2026-12-23		954c51b3b9b4
+statesman	ru	281.4	sense	ok	agent	2026-12-23		954c51b3b9b4
+statesman	ru	281.5	sense	ok	agent	2026-12-23		d3e82f5688d5
+statesman	ru	282.1	sense	ok	agent	2026-12-23		4daccd070942
+statesman	ru	282.2	sense	ok	agent	2026-12-23	small: που	01da06a4b95b
+statesman	ru	282.4	sense	ok	agent	2026-12-23		e67bce58bbf4
+statesman	ru	282.5	sense	ok	agent	2026-12-23		188f8ca814e8
+statesman	ru	283.1	sense	ok	agent	2026-12-23		188f8ca814e8
+statesman	ru	283.2	sense	ok	agent	2026-12-23		291cd74d351d
+statesman	ru	283.3	sense	ok	agent	2026-12-23		0448a88d7e1a
+statesman	ru	283.4	sense	ok	agent	2026-12-23		c9639e157c17
+statesman	ru	283.5	sense	ok	agent	2026-12-23		7f1530e5c53b
+statesman	ru	284.1	sense	ok	agent	2026-12-23		c5541741b7cb
+statesman	ru	284.2	sense	translator	agent	2026-12-23	kind: understanding; ἐπειδὴ κατὰ τοῦτο διέφυγεν ἡμᾶς ὁ λόγος (since at that point the argument escaped us); Karpov has «поколику к этому идти принудило нас рассуждение»	2ed874de4895
+statesman	ru	284.3	sense	ok	agent	2026-12-23		9f4b106c1d5c
+statesman	ru	284.4	sense	ok	agent	2026-12-23		40cf9a4aca1f
+statesman	ru	284.5	sense	ok	agent	2026-12-23	«плотности» follows the reading παχυτῆτας, not ταχυτῆτας	afa075938677
+statesman	ru	285.2	sense	ok	agent	2026-12-23		ea09afed8377
+statesman	ru	285.3	sense	translator	agent	2026-12-23	kind: understanding; τίνων ἐστὶ γραμμάτων (of what letters it consists); Karpov has «вопрос о числе букв»	bb83974f777e
+statesman	ru	285.4	sense	ok	agent	2026-12-23		e418e7f9d27d
+statesman	ru	285.5	sense	ok	agent	2026-12-23		34f0069870a3
+statesman	ru	286.1	sense	ok	agent	2026-12-23		748da0a17f93
+statesman	ru	286.2	sense	ok	agent	2026-12-23		93e99298f90e
+statesman	ru	286.3	sense	ok	agent	2026-12-23		e8b40b437f10
+statesman	ru	286.4	sense	ok	agent	2026-12-23		31c419bd11c6
+statesman	ru	286.5	sense	ok	agent	2026-12-23		dd95494e8bba
+statesman	ru	287.1	sense	ok	agent	2026-12-23		59d3389ee2b7
+statesman	ru	287.2	sense	translator	agent	2026-12-23	kind: understanding; μᾶλλον δὲ ἀπὸ πασῶν (or rather, from all); Karpov has «особенно же от всех»	8dd3f1d61b81
+statesman	ru	287.3	sense	ok	agent	2026-12-23		17db7ecfacc8
+statesman	ru	287.4	sense	translator	agent	2026-12-23	kind: understanding; τούτων δ’ αὖ βασιλικῆς ἔργον τέχνης οὐδὲν θήσομεν (none of these shall we count a work of the royal art); Karpov has «мы никак не припишем им создание искусства царского»	604223898fc6
+statesman	ru	287.5	sense	translator	agent	2026-12-23	kind: understanding; ξηροῖς καὶ ὑγροῖς καὶ ἐμπύροις καὶ ἀπύροις (a vessel made for dry and wet things, those treated with fire and without it); Karpov has «составленный из начал сухого и влажного, огнистого и огню не причастного»	4fcc63c7225d
+statesman	ru	288.1	sense	ok	agent	2026-12-23		79cd4b87880f
+statesman	ru	288.2	sense	ok	agent	2026-12-23		a2946df79d1a
+statesman	ru	288.3	sense	ok	agent	2026-12-23		a8abb6be848b
+statesman	ru	288.4	sense	ok	agent	2026-12-23		d0cdf9377e36
+statesman	ru	288.5	sense	ok	agent	2026-12-23		21e47eca1e40
+statesman	ru	289.1	sense	ok	agent	2026-12-23		a3f8b452aecc
+statesman	ru	289.2	sense	ok	agent	2026-12-23	small: πάντως	43c1d43114bc
+statesman	ru	289.3	sense	ok	agent	2026-12-23		475f9f4e9845
+statesman	ru	289.4	sense	ok	agent	2026-12-23		c47b4b5cf780
+statesman	ru	289.5	sense	ok	agent	2026-12-23		165cc4eeb8f0
+statesman	ru	290.1	sense	ok	agent	2026-12-23		e4ab0f5956c2
+statesman	ru	290.2	sense	ok	agent	2026-12-23		b8e3cafa8af3
+statesman	ru	290.3	sense	ok	agent	2026-12-23		c5893f999ed4
+statesman	ru	290.4	sense	ok	agent	2026-12-23	small: ὥστε (a new sentence «В Египте»)	93f8df5f5bd4
+statesman	ru	290.5	sense	ok	agent	2026-12-23		5091b43c161f
+statesman	ru	291.1	sense	ok	agent	2026-12-23		3a3eaf1a7ce0
+statesman	ru	291.2	sense	ok	agent	2026-12-23		1d8aa913e239
+statesman	ru	291.3	sense	ok	agent	2026-12-23	«от дел существенно политических и царских»: the genitive read as neuter; as masculine it is the real statesmen and kings	5000b7233a3c
+statesman	ru	291.4	sense	ok	agent	2026-12-23		e6ddddcfef18
+statesman	ru	291.5	sense	ok	agent	2026-12-23		c041fa7dfa61
+statesman	ru	292.1	sense	ok	agent	2026-12-23		c041fa7dfa61
+statesman	ru	292.2	sense	ok	agent	2026-12-23		b24898178157
+statesman	ru	292.3	sense	ok	agent	2026-12-23		b24898178157
+statesman	ru	292.4	sense	ok	agent	2026-12-23	the last sentence is given to young Socrates, as another division of the speakers has it	bf6eab826733
+statesman	ru	293.1	sense	translator	agent	2026-12-23	kind: understanding; παντάπασιν ὀλίγους (altogether few, a very few); Karpov has «во всяком случае, у немногих»	153f86557850
+statesman	ru	293.4	sense	ok	agent	2026-12-23		1448cba77513
+statesman	ru	293.5	sense	ok	agent	2026-12-23		934a94c07431
+statesman	ru	294.1	sense	ok	agent	2026-12-23		7761d091f381
+statesman	ru	294.2	sense	ok	agent	2026-12-23		c8434f1021be
+statesman	ru	294.3	sense	ok	agent	2026-12-23		a294e6905f36
+statesman	ru	294.4	sense	ok	agent	2026-12-23		6a36999d5003
+statesman	ru	294.5	sense	ok	agent	2026-12-23		3f4d4807764b
+statesman	ru	295.1	sense	ok	agent	2026-12-23		ff259925f413
+statesman	ru	295.2	sense	ok	agent	2026-12-23		a0fd92bc9356
+statesman	ru	295.3	sense	ok	agent	2026-12-23		a5625f33586c
+statesman	ru	295.4	sense	ok	agent	2026-12-23		9711ffc3edaf
+statesman	ru	295.5	sense	ok	agent	2026-12-23		9a6edb851831
+statesman	ru	296.1	sense	translator	agent	2026-12-23	kind: understanding; καὶ μὴν εὐπρεπής (and yet it sounds fair, it is specious); Karpov has «А между тем ее сто̀ит привесть»	c03b351603e0
+statesman	ru	296.2	sense	ok	agent	2026-12-23		4f323026c394
+statesman	ru	296.3	sense	ok	agent	2026-12-23		ff80f6c069aa
+statesman	ru	296.4	sense	ok	agent	2026-12-23		cd420f7ef918
+statesman	ru	296.5	sense	ok	agent	2026-12-23		9e956ff1499b
+statesman	ru	297.1	sense	ok	agent	2026-12-23		d011ec12bce6
+statesman	ru	297.2	sense	ok	agent	2026-12-23		4ad814c0ee6f
+statesman	ru	297.3	sense	translator	agent	2026-12-23	kind: understanding; οὐ φαῦλόν γε, ἂν … καταβάλῃ (it is no light matter, if one stirs this question and then drops it); Karpov has «не худо было бы, если бы кто, тронув этот вопрос, тут его и оставил»	9df429adba40
+statesman	ru	297.4	sense	ok	agent	2026-12-23		9b9f86be1764
+statesman	ru	297.5	sense	ok	agent	2026-12-23		258d4050aad9
+statesman	ru	298.1	sense	ok	agent	2026-12-23		8369e5ea87eb
+statesman	ru	298.2	sense	ok	agent	2026-12-23		93f556efbf5c
+statesman	ru	298.3	sense	ok	agent	2026-12-23		cd0c0440096f
+statesman	ru	298.4	sense	ok	agent	2026-12-23	small: που; τινῶν	cf458d234e04
+statesman	ru	299.1	sense	ok	agent	2026-12-23		61ac84731800
+statesman	ru	299.2	sense	ok	agent	2026-12-23		085199def762
+statesman	ru	299.3	sense	ok	agent	2026-12-23		7d5afa9c13cc
+statesman	ru	299.5	sense	ok	agent	2026-12-23	«к твердым телам» follows the reading πάχεσιν, not τάχεσιν	7b8110e9dbb0
+statesman	ru	300.1	sense	ok	agent	2026-12-23		f630b0ad7120
+statesman	ru	300.2	sense	ok	agent	2026-12-23		f2c02686825d
+statesman	ru	300.3	sense	ok	agent	2026-12-23		eafa19bf75e9
+statesman	ru	300.4	sense	ok	agent	2026-12-23		a1a0112edba1
+statesman	ru	300.5	sense	ok	agent	2026-12-23		43e4ce8fb631
+statesman	ru	301.1	sense	ok	agent	2026-12-23		80d23fa44e65
+statesman	ru	301.2	sense	ok	agent	2026-12-23		105edca898d6
+statesman	ru	301.3	sense	ok	agent	2026-12-23		72291bf9d179
+statesman	ru	301.4	sense	ok	agent	2026-12-23		1e67c2135e1d
+statesman	ru	301.5	sense	ok	agent	2026-12-23		66cddf7904dd
+statesman	ru	302.1	sense	translator	agent	2026-12-23	kind: understanding; ᾗ ἑτέρα προσχρωμένη παντὶ κατάδηλος ὡς πάντ’ ἂν διολέσειε (any other art that used such a foundation would plainly to everyone ruin all its work); Karpov has «Обратный образ правления, всем располагающий произвольно, очевидно, погубил бы всё»	298d5fe014c9
+statesman	ru	302.2	sense	ok	agent	2026-12-23		8599a01f4db8
+statesman	ru	302.3	sense	ok	agent	2026-12-23		a7d16bb8e0d5
+statesman	ru	302.4	sense	ok	agent	2026-12-23		72486ce245d8
+statesman	ru	302.5	sense	translator	agent	2026-12-23	kind: understanding; οὐδ’ εἰ τοὔνομα ἤδη διπλοῦν ἐστι ταύτης (not even if its name is already double); Karpov has the contrary, «хотя она и не получила еще двух наименований»	72486ce245d8
+statesman	ru	303.1	sense	ok	agent	2026-12-23		276633354a6b
+statesman	ru	303.2	sense	ok	agent	2026-12-23		5421643f16cb
+statesman	ru	303.3	sense	ok	agent	2026-12-23		7d67ced63ec8
+statesman	ru	303.4	sense	ok	agent	2026-12-23		14b5a3809ba5
+statesman	ru	303.5	sense	ok	agent	2026-12-23		2a8c644c37a2
+statesman	ru	304.1	sense	ok	agent	2026-12-23		66320a9c5e2a
+statesman	ru	304.2	sense	ok	agent	2026-12-23		b7333b651a1b
+statesman	ru	304.3	sense	ok	agent	2026-12-23		02d8b25eab91
+statesman	ru	304.4	sense	translator	agent	2026-12-23	kind: understanding; διὰ μυθολογίας (by telling stories); Karpov has «простою речью»	a542d9c7c031
+statesman	ru	304.5	sense	ok	agent	2026-12-23		a176926bc32e
+statesman	ru	305.1	sense	translator	agent	2026-12-23	kind: understanding; οὐκ ἄρα πολιτικὴν θήσομεν, ὑπηρετικήν γε οὖσαν, τὴν τῶν στρατηγῶν ἐπιστήμην (we shall not count the generals’ science political, since it is a serving one); Karpov has it turned round, «политического-то искусства мы не призна̀ем, в качестве служебного, наукою военачальников»	9312d59196ad
+statesman	ru	305.2	sense	ok	agent	2026-12-23		4fe18cc1258d
+statesman	ru	305.3	sense	ok	agent	2026-12-23		4fe18cc1258d
+statesman	ru	305.4	sense	ok	agent	2026-12-23		bcc44aa63cb2
+statesman	ru	305.5	sense	ok	agent	2026-12-23		c2e850fd0ecd
+statesman	ru	306.1	sense	ok	agent	2026-12-23		9b6a50905b4d
+statesman	ru	306.2	sense	ok	agent	2026-12-23		24fb55f5ae09
+statesman	ru	306.3	sense	ok	agent	2026-12-23		35af4ee40eaf
+statesman	ru	306.4	sense	ok	agent	2026-12-23		87b7120b4654
+statesman	ru	306.5	sense	ok	agent	2026-12-23		aa63392de590
+statesman	ru	307.1	sense	ok	agent	2026-12-23		6894bcd7e638
+statesman	ru	307.2	sense	ok	agent	2026-12-23		7d59d2186bb2
+statesman	ru	307.5	sense	ok	agent	2026-12-23		68106d029927
+statesman	ru	308.1	sense	ok	agent	2026-12-23		68106d029927
+statesman	ru	308.2	sense	ok	agent	2026-12-23		23618313a20e
+statesman	ru	308.3	sense	ok	agent	2026-12-23		2df4cd83ee28
+statesman	ru	308.4	sense	ok	agent	2026-12-23		9c4fe4241c3a
+statesman	ru	308.5	sense	ok	agent	2026-12-23		e9ac168eebdd
+statesman	ru	309.1	sense	ok	agent	2026-12-23		c41c0acedc44
+statesman	ru	309.2	sense	ok	agent	2026-12-23		013af14b5060
+statesman	ru	309.3	sense	ok	agent	2026-12-23		44b14a595eb7
+statesman	ru	309.4	sense	ok	agent	2026-12-23		cafeeab346cc
+statesman	ru	309.5	sense	ok	agent	2026-12-23		cafeeab346cc
+statesman	ru	310.2	sense	ok	agent	2026-12-23		978ccc3e5b88
+statesman	ru	310.3	sense	ok	agent	2026-12-23		e5a7634ad8c0
+statesman	ru	310.4	sense	ok	agent	2026-12-23		f5c3df537dfe
+statesman	ru	310.5	sense	ok	agent	2026-12-23		a2be228b4b1b
+statesman	ru	311.1	sense	ok	agent	2026-12-23		76e4664f2ec2
+statesman	ru	311.3	sense	ok	agent	2026-12-23		b90c893ee474
+statesman	ru	258.1	sense	translator	agent	2026-12-23	kind: omission; page: archive.org 6_20200404_20200404_0912 n71; Greek words ἀεί; «мы должны стараться узнать поближе», без «всегда»	c09acc0c13b3
+statesman	ru	263.2	sense	translator	agent	2026-12-23	kind: omission; page: archive.org 6_20200404_20200404_0912 n81; Greek words ἀεί; «Лучше это приписывай мне, Сократ, чем то», без «всегда»	c97b9561fb54
+statesman	ru	266.1	sense	translator	agent	2026-12-23	kind: omission; page: archive.org 6_20200404_20200404_0912 n86; Greek words σχεδόν; «кроме двух родов, уже все разобраны», без «почти»	068dfa235ac8
+statesman	ru	274.1	sense	translator	agent	2026-12-23	kind: omission; page: archive.org 6_20200404_20200404_0912 n100; Greek words αὐτοῖς δι’ αὑτῶν; «таким же образом и выращать, и рождать, и питать», без «сами собою»	65100625fd15
+statesman	ru	276.3	sense	translator	agent	2026-12-23	kind: omission; page: archive.org 6_20200404_20200404_0912 n104; Greek words συχνόν; «всё же вышла у нас опять ошибка», без «немалая»	8ee278bdfe97
+statesman	ru	282.3	sense	translator	agent	2026-12-23	kind: altered; page: archive.org 6_20200404_20200404_0912 n113; Greek words κερκίδι; «посредством утока» вместо «челнока»	d3f704726019
+statesman	ru	285.1	sense	translator	agent	2026-12-23	kind: omission; page: archive.org 6_20200404_20200404_0912 n118; Greek words εὐθύς; «приводят эти столь различные вещи к тожеству», без «сразу»	a4257b950c1e
+statesman	ru	292.5	sense	translator	agent	2026-12-23	kind: omission; page: archive.org 6_20200404_20200404_0912 n131; Greek words ἄκροι; «столько и игроков в кости», без «отличных»	473a1f2aec6a
+statesman	ru	293.2	sense	translator	agent	2026-12-23	kind: omission; page: archive.org 6_20200404_20200404_0912 n131; Greek words οὐχ ἥκιστα; «Врачей установили же мы», без «особенно» (в его примечании эти греческие слова приведены)	d4119d5239c9
+statesman	ru	293.3	sense	translator	agent	2026-12-23	kind: omission; page: archive.org 6_20200404_20200404_0912 n132; Greek words καὶ μόνην; «необходимо будет правильным особенно то правительство», без «и единственным»	329f50c5d216
+statesman	ru	298.5	sense	translator	agent	2026-12-23	kind: omission; page: archive.org 6_20200404_20200404_0912 n141; Greek words ἐκ προκρίσεως; «избранные по жребию или из богатых, или из всего народа», предварительного выбора нет	372b3989fe92
+statesman	ru	299.4	sense	translator	agent	2026-12-23	kind: altered; page: archive.org 6_20200404_20200404_0912 n142; Greek words συνόλης ὁποιασοῦν σκευουργίας; «и со счетным» вместо изготовления утвари	076c1334e233
+statesman	ru	307.3	sense	translator	agent	2026-12-23	kind: omission; page: archive.org 6_20200404_20200404_0912 n155; Greek words βαρύτερα; «а что медленнее и нежнее», первого из трех слов нет	f5ff2588b4bc
+statesman	ru	307.4	sense	translator	agent	2026-12-23	kind: omission; page: archive.org 6_20200404_20200404_0912 n155; Greek words πολλήν; «становятся во враждебное между собою отношение», без «сильную»	8a672241b595
+statesman	ru	310.1	sense	translator	agent	2026-12-23	kind: omission; page: archive.org 6_20200404_20200404_0912 n159; Greek words σχεδόν; «понять вовсе не трудно», без «почти»	4dc7626e365b
+statesman	ru	311.2	sense	translator	agent	2026-12-23	kind: omission; page: archive.org 6_20200404_20200404_0912 n161; Greek words ἰταμόν; «отличаются преимущественно в действии», о смелости ничего	b90c893ee474
+statesman	en	266.4	sense	translator	agent	2026-12-23	kind: altered; page: archive.org bwb_C0-AUM-870_3 n64; Greek words τὸ ῥηθὲν τότ’ ἐν τῇ περὶ τὸν σοφιστὴν ζητήσει; what he has: "that which we said yesterday in our search for the sophist"	63330fdd6732
+statesman	en	267.3	sense	translator	agent	2026-12-23	kind: omission; page: archive.org bwb_C0-AUM-870_3 n68; Greek words ἐπὶ ποίμνῃ δίποδι; what he has: "the art of herding human beings", without the two-footed flock	2de45031b2c4
+statesman	en	269.2	sense	translator	agent	2026-12-23	kind: omission; page: archive.org bwb_C0-AUM-870_3 n74; Greek words ἕτερα μυρία; what he has: "others still more remarkable", without "countless"	f47bf0d7e520
+statesman	en	272.5	sense	translator	agent	2026-12-23	kind: altered; page: archive.org bwb_C0-AUM-870_3 n86; Greek words τὸν δὲ δὴ κόσμον πάλιν ἀνέστρεφεν; what he has: "made the earth turn backwards"; his Greek (n85) has κόσμον	f5175e793935
+statesman	en	283.1	sense	translator	agent	2026-12-23	kind: altered; page: archive.org bwb_C0-AUM-870_3 n122; Greek words συγκριτικῆς τῆς ἐν ταλασιουργίᾳ μόριον; what he has: "that part of the art of composition which is included in the art of weaving"; his Greek (n121) has ταλασιουργίᾳ	76fbfb19acf3
+statesman	en	284.5	sense	translator	agent	2026-12-23	kind: altered; page: archive.org bwb_C0-AUM-870_3 n128; Greek words ταχυτῆτας; what he has: "thickness"; his Greek (n127) is another: παχύτητας, with the note "παχύτητας B : ταχυτῆτας T et al."	4a476f26b1e2
+statesman	en	300.4	sense	ok	agent	2026-12-23	the copy corrected after the page, archive.org bwb_C0-AUM-870_3 n180, n182 (tr_typos.tsv)	a0eabee4cb73
+statesman	en	272.4	sense	ok	main-ai	2026-12-23	neighbour of a corrected section, its own words unchanged	43ecf3638f6c
+statesman	en	273.1	sense	ok	main-ai	2026-12-23	neighbour of a corrected section, its own words unchanged	c5e40419ba59
+statesman	en	300.3	sense	ok	main-ai	2026-12-23	small: μηδέποτε	56adcfab3cd4
+statesman	en	300.5	sense	ok	main-ai	2026-12-23	neighbour of a corrected section, its own words unchanged	3f39325efafa
+statesman	en	300.5	cut	ok	agent	2026-12-23	μέντοι παγκάκως = badly in every case border inside a sentence; only the postpositive μέντοι (however) stands before the border, as English word order puts it inside the clause 'they would, however, imitate' = μιμοῖντ’ ἂν	164887b943a8
