@@ -393,7 +393,7 @@ def _critical_signs(report):
 _critical_signs(False)
 
 # ---------- corrections of the Greek text itself (tools/text_corrections.tsv; EDITORIAL.md) ----------
-from insert_tokens import insert_tokens, insert_section, add_marks, place
+from insert_tokens import insert_tokens, insert_section, add_marks, place, strip_signs, move_border
 for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
     if not line.strip() or line.startswith('#'):
         continue
@@ -408,6 +408,9 @@ for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
         bef, _, ws = ins[len('new section before '):].partition(': ')
         if sc is None: insert_section(d, int(ch), int(sn), corr, ws.split(), bef); json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print('new section', t, sec)
         elif corr not in sc[1]: print('text correction: not found', t, sec, orig)
+        continue
+    if ins.startswith('border: '):                               # "border: the first 1 words of 4.3 belong here"
+        if move_border(d, [t, sec, orig, corr] + parts[4:7] + [ins]): json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print('section border', t, sec)
         continue
     txt = unicodedata.normalize('NFC', sc[1])
     if orig in txt and not (orig in corr and corr in txt):   # applied once: a correction that extends its own text is not repeated
@@ -430,7 +433,7 @@ for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
             w[0] = w[0][1:]
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     # the word tokens follow the corrected spelling (καί τοι → καίτοι: the tokens καί + τοι stay, inside the one word)
-    _st = lambda w: re.sub(r'\[[\w’]+\](?=[\w’])', '', w).strip('«»“”.,·;:!?()—[]⟨⟩')       # [ἀνα]λεγόμενον (An. 2.1.17): the word is λεγόμενον
+    _st = strip_signs
     ow, cw = [_st(x) for x in orig.split()], [_st(x) for x in corr.split()]
     if not ins and len(ow) == len(cw) and ow != cw:
         a, b = sc[2]

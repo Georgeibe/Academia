@@ -45,7 +45,7 @@ def only_new(a, b, k):
     if not k.startswith('translation '): return False
     x, y = ((d.get('tr') or {}).get(k.split()[1]) or {} for d in (a, b)); had = {f'{p[0]}.{s[0]}' for p in a['pages'] for s in p[1]}; has = {f'{p[0]}.{s[0]}' for p in b['pages'] for s in p[1]}
     return all(q in has - had for q in set(x) | set(y) if x.get(q) != y.get(q))
-LEDGERS = ('tools/tr_section_moves.tsv', 'tools/stages/completed.tsv', 'tools/stages/human_signoff.tsv', 'tools/stages/restored_signs.tsv', 'tools/stages/restored_signs_marchant.tsv')
+LEDGERS = ('tools/tr_section_moves.tsv', 'tools/stages/completed.tsv', 'tools/stages/human_signoff.tsv', 'tools/stages/restored_signs.tsv', 'tools/stages/restored_signs_marchant.tsv', 'tools/stages/restored_signs_marchant_2_4.tsv')
 def logged(root=None):
     """logged corrections that are not in the data any more. A merge that falls back to the state of main looks like "no change" to every
     comparison with main; the logs still say what the data must be: the last move of a cut, and the corrected Greek (or what a later line made of it)"""

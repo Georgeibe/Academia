@@ -13,9 +13,10 @@ commit: they are applied to the old section and must give the new one letter by 
 usage: key_check.py REF [--propose] [TEXT …]     --propose prints the missing lines with an empty reason (they are not valid
        until a reason is written)
 exit 1 = a word lost, a word inserted without a line, or a change nobody allowed"""
-import collections, difflib, glob, json, os, re, subprocess, sys
+import collections, copy, difflib, glob, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from token_select import number, token_hits, nfc
+from insert_tokens import move_border
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ('token_fixes.tsv', 'role_fixes.tsv', 'alt_context.tsv', 'hortative.tsv', 'text_notes.tsv')
 LEDGER = 'tools/stages/token_changes.tsv'
@@ -95,7 +96,7 @@ def entries(d):
 
 def replay(t, sec, txt, corr, signs):
     """the old section after the new lines of text_corrections.tsv and critical_signs.tsv; and the words these lines insert"""
-    left = [c for c in corr if c[0] == t and c[1] == sec]; words = []; txt = nfc(txt); again = True
+    left = [c for c in corr if c[0] == t and c[1] == sec and not (len(c) > 7 and c[7].startswith('border: '))]; words = []; txt = nfc(txt); again = True
     while again:
         again = False
         for c in list(left):
@@ -131,6 +132,8 @@ class Ctx:
 
 def compare(t, a, b, ctx):
     """dict: words, same (unchanged ties), meant [..], bad [..] (as ledger tuples), inserted, lost"""
+    for c in ctx.corr:                                        # a section border put where the print has it, by its own line
+        if c[0] == t and len(c) > 7 and c[7].startswith('border: '): a = copy.deepcopy(a); move_border(a, c)
     m, lost = align(a, b); inv = set(m.values()); new = [i for i in range(len(b['W'])) if i not in inv]
     r = dict(words=len(a['W']), same=0, meant=[], bad=[], inserted=len(new), lost=len(lost), new=[b['W'][i][0] for i in new])
     where = {}

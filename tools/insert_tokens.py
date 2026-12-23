@@ -37,6 +37,24 @@ def insert_section(d, page, sec, text, words, before):
     pg, i = next((pg, i) for pg in d['pages'] for i, s in enumerate(pg[1]) if f'{pg[0]}.{s[0]}' == before); assert pg[0] == page
     pos = pg[1][i][2][0] - 1; insert_tokens(d, pos, words); pg[1].insert(i, [sec, text, [pos + 1, pos + len(words)]])
 
+def strip_signs(w):
+    """the word the editor reads in a printed form with signs: [ἀνα]λεγόμενον → λεγόμενον (An. 2.1.17), ⟨κατα⟩καινόντων → κατακαινόντων (Cyr. 4.2.24),
+    [παρ]έχοιμι → ἔχοιμι (Cyr. 6.1.39: the prefix is gone, the word begins with a vowel and takes its smooth breathing)"""
+    import re, unicodedata as U
+    x = re.sub(r'\[[\w’]+\](?=[\w’])', '', w); y = re.sub(r'(?<=\w)[⟨⟩](?=\w)|(?<!\w)⟨(?=\w+⟩\w)', '', x).strip('«»“”.,·;:!?()—[]⟨⟩')
+    if x != w and U.normalize('NFD', y[:1])[:1].lower() in tuple('αεηιουω') and not re.search('[\u0313\u0314]', U.normalize('NFD', y)): q = U.normalize('NFD', y); y = U.normalize('NFC', q[0] + '\u0313' + q[1:])
+    return y
+
+def move_border(d, c):
+    """section border as printed (Cyr. 4.4.3): a line of text_corrections.tsv ending in "border: the first N words of SECTION belong here" gives the first N
+    words of the next section to this one. No token moves. True if the border was moved now, None if it stands there already"""
+    import re, unicodedata as U
+    n, nxt = re.fullmatch(r'border: the first (\d+) words? of (\S+) belong here', c[7]).groups(); n = int(n); S = {f'{pg[0]}.{s[0]}': s for pg in d['pages'] for s in pg[1]}; a, b = S[c[1]], S[nxt]; g = b[1].split(' ')
+    words = U.normalize('NFC', c[3])[len(U.normalize('NFC', c[2])):].split()
+    if [U.normalize('NFC', x) for x in g[:n]] != words: return None
+    assert a[1].endswith(c[2]) and a[2][1] + 1 == b[2][0] and [strip_signs(x) for x in g[:n]] == [w[0] for w in d['W'][b[2][0] - 1:b[2][0] - 1 + n]], c[:2]
+    a[1] += ' ' + ' '.join(g[:n]); b[1] = ' '.join(g[n:]); a[2] = [a[2][0], a[2][1] + n]; b[2] = [b[2][0] + n, b[2][1]]; return True
+
 def add_marks(text, d):
     """syntax marks of restored words (tools/syntax_marks.tsv): the treebank does not have them, constructions.py cannot find them.
     text|section|head FORM#n|code|members: +1 -2 …|governor: -3|reason — numbers count words from the head. A head that is not one word, or a number outside the text, stops the run (ValueError)"""

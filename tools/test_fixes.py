@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regression tests for single fixes of the tools (each case names the defect it guards against).
 The stage journal has its own tests (test_stages.py), alt_forms.py its own (test_alt_forms.py)."""
-import importlib.util, json, os, shutil, subprocess, sys, tempfile
+import importlib.util, json, os, re, shutil, subprocess, sys, tempfile
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); fails = []; N = [0]
 def ok(name, cond, out=''):
     N[0] += 1
@@ -43,6 +43,21 @@ try:
     IT.insert_tokens(d, 2, ['y', 'z'], d['pages'][0][1][1])
     ok('F10 insert_tokens at the start of a section', [x[0] for x in d['W']] == list('abyzcd') and [q[2] for q in d['pages'][0][1]] == [[1, 2], [3, 6]] and d['R'] == 'so--pd' and d['S'] == 'xX--xx' and d['Q'] == 'ia--ia' and d['C'] == [[4, 'k', [5], [1]]] and d['I'] == [[[1, 4], 'e']] and d['PC'] == {'4': 'g'} and d['AC'] == {'5': 1} and d['TN'] == {'1': 2}, d)
     IT.insert_tokens(d, 2, ['q'], d['pages'][0][1][0]); ok('F10 insert_tokens at the end of a section', [q[2] for q in d['pages'][0][1]] == [[1, 3], [4, 7]] and d['R'] == 'so---pd', d)
+    # signs inside a word, and a section border put where the print has it (Cyr. 4.2.24, 6.1.39, 4.4.3)
+    ok('F11 strip_signs: the word the editor reads', [IT.strip_signs(x) for x in ('[ἀνα]λεγόμενον,', '⟨κατα⟩καινόντων·', '[παρ]έχοιμι.', 'Ἀγάθων⟨ος⟩', '[καὶ]', 'ἄρα[,', 'ὁρᾷς;')] == ['λεγόμενον', 'κατακαινόντων', 'ἔχοιμι', 'Ἀγάθωνος', 'καὶ', 'ἄρα', 'ὁρᾷς'])
+    bl = ['demo', '4.2', 'καλὰ', 'καλὰ ἔλεγον.', 'section border', 's', 'r', 'border: the first 1 word of 4.3 belong here']; B0 = lambda: {'W': [[x, 0, 0, '', ''] for x in ('τὰ', 'καλὰ', 'ἔλεγον', 'ὁ', 'δὲ')], 'L': [['x', 'x', 'noun', '', '', 5, '']], 'P': [['p']], 'pages': [[4, [[2, 'τὰ καλὰ', [1, 2]], [3, 'ἔλεγον. ὁ δὲ', [3, 5]]]]]}
+    d = B0(); first = IT.move_border(d, bl); again = IT.move_border(d, bl)
+    ok('F11 move_border: once, text and numbers together', first is True and again is None and d['pages'][0][1] == [[2, 'τὰ καλὰ ἔλεγον.', [1, 3]], [3, 'ὁ δὲ', [4, 5]]] and [x[0] for x in d['W']] == [x[0] for x in B0()['W']], d)
+    import collections, key_check as KC
+    ctx = type('X', (), dict(corr=[bl], signs=[], allow={}, used=set(), old=collections.defaultdict(str), new=collections.defaultdict(str))); none = type('Y', (ctx,), dict(corr=[]))
+    ok('F11 key_check: a moved border with its line → accepted, without it → refused', KC.compare('demo', B0(), d, ctx)['bad'] == [] and KC.compare('demo', B0(), d, none)['bad'] != [], KC.compare('demo', B0(), d, ctx))
+    if shutil.which('node'):
+        js = open(os.path.join(here, '..', 'js', 'app.js'), encoding='utf8').read(); fn = js[js.index('function sectionHTML('):js.index('function vocabHTML(')]
+        def spans(txt, words):
+            r = subprocess.run(['node', '-e', f"const S={{on:{{}}}},esc=x=>x;let sameLem=null;const D={{W:{json.dumps([[x, 0, 0, '', ''] for x in words], ensure_ascii=False)}}};{fn};console.log(sectionHTML({json.dumps(txt, ensure_ascii=False)},[1,{len(words)}]))"], capture_output=True, text=True); return re.findall(r'<span[^>]*>(.*?)</span>', r.stdout), re.sub('<[^>]*>', '', r.stdout.rstrip('\n')), r.stderr
+        for txt, words, want in (('οὗτοι δὲ ⟨κατα⟩καινόντων· τοῦτο', ['οὗτοι', 'δὲ', 'κατακαινόντων', 'τοῦτο'], ['οὗτοι', 'δὲ', '⟨κατα⟩καινόντων', 'τοῦτο']), ('λόγον ἂν [παρ]έχοιμι.', ['λόγον', 'ἂν', 'ἔχοιμι'], ['λόγον', 'ἂν', 'έχοιμι']),
+                                 ('χρόνον [ἀνα]λεγόμενον', ['χρόνον', 'λεγόμενον'], ['χρόνον', 'λεγόμενον']), ('ὁ Ἀγάθων⟨ος⟩. ταῦτ’ ἄρα[, ἔφη,] ἐγὼ', ['ὁ', 'Ἀγάθωνος', 'ταῦτ’', 'ἄρα', 'ἔφη', 'ἐγὼ'], ['ὁ', 'Ἀγάθων⟨ος⟩', 'ταῦτ’', 'ἄρα', 'ἔφη', 'ἐγὼ'])):
+            g = spans(txt, words); ok(f'F11 app.js: every word with a sign inside keeps its card ({txt[-14:]})', g[0] == want and g[1] == txt, g)
     D3 = json.loads(json.dumps(D)); D3['W'].insert(2, ['τὸ', 0, 0, '', '']); D3['pages'] = [['1', [[1, 'ἑβδομήκοντα ἔτη [τὸ] τὸ μέρος', [1, 5]]]]]; w('data/demo.json', D3)
     w('tools/role_fixes.tsv', "demo|1.1|τὸ#1|t|word in Burnet's [ ] restored 2026-12-22\n"); rc, out, R = roles(); ok('F10 roles.py: a restored word does not take the place of the word GLAUx has', rc == 0 and len(R) == 5 and R[3] == 't' and R[4] == 's' and 'aligned 4 of 4' in out, (out, R))
     w('data/demo.json', D)

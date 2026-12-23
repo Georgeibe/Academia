@@ -181,11 +181,14 @@ The rules of §12 hold for Marchant's edition too (Anabasis: t. III, Oxford 1904
 - A bracket that runs over several sections (4.1.1–4, 7.8.25–26) is one pair in the print; on the site **each section has its own pair**,
   because each is shown and linked by itself.
 - A sign inside a word: [ἀνα]λεγόμενον (2.1.17). The card is that of the word the editor reads (λεγόμενον); a textual note gives the other.
+  So too [παρ]έχοιμι (Cyr. 6.1.39, card ἔχοιμι), [ἐπι]πρέπειν (7.5.83), ⟨κατα⟩καινόντων (4.2.24, card κατακαινόντων), ⟨δια⟩λαβεῖν (4.5.55).
+- A section begins where the number stands in the print; a border typed at another word is moved (Cyr. 4.4.3), and the cut of our translation with it.
 - Punctuation stands inside or outside the bracket as printed, also where the print is odd (1.7.15 γέφυραι, δ’ ἔπεισιν).
 - **Translations.** Words deleted inside a section are not translated (§12). A section that is bracketed as a whole would be empty: its
   translation on this site renders it and stands in [ ] as a whole; the Russian and Georgian of these ten sections were added by an AI and are marked so under the
   section (`tools/tr_added.tsv`), never credited to the translator of the rest. Historical translations keep the translator's own words and brackets.
-- Register of the pages: `tools/stages/restored_signs_marchant.tsv` (81 lines, all seen on the page; not repeated without a reason).
+- Register of the pages: `tools/stages/restored_signs_marchant.tsv` (Anabasis, 81 lines), `tools/stages/restored_signs_marchant_2_4.tsv` (Apology, Symposium, Oeconomicus,
+  Memorabilia, Cyropaedia: signs, differing words and the editor's addenda, 449 lines); all seen on the page; not repeated without a reason.
 
 ## 13. The Greek text of a new Plato dialogue
 - The base is the text of the Modern Translation Project (DEVELOPMENT.md, "Adding a text", 5), put under the tokens by
