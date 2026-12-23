@@ -20,7 +20,7 @@ One list for all sessions. Nothing here is begun without the owner's word ("chec
 | 17 | Russian Anabasis (our own): 8 runs of 12–18 words equal to M. I. Maksimova (1951) | found by program | word them anew |
 | 18 | Headword of ὅπερ: ὅς (413) or ὅσπερ (13, Anabasis) | counted | one form, a rule in EDITORIAL.md |
 | 19 | `lemming_six.py` writes one cache for all works: two at the same time spoil it | `stages_exec.sh` runs them one at a time | write it atomically |
-| 20 | Branch `plato-translations`: our Georgian and Russian translations of 16 dialogues read whole beside the Greek (all but Crito and Parmenides, which were read before), over 400 corrections, each confirmed by a second reader; findings in the Georgian Apology of L. Berdzenishvili (`tools/stages/pending/apology_ka_findings.tsv`), nothing changed there | first and second reading | join it after this branch; the English translations and Karpov beside the Greek |
+| 20 | Branch `plato-translations`: our Georgian and Russian translations of 15 dialogues read whole beside the Greek, over 400 corrections, each confirmed by a second reader; findings in the Georgian Apology of L. Berdzenishvili (`tools/stages/pending/apology_ka_findings.tsv`), nothing changed there | first and second reading | join it after this branch; the English translations and Karpov beside the Greek |
 | 21 | Branch `xenophon-print`: signs of Marchant in the five smaller works, passages for the text (Oec. 9.15, Cyr. 3.1.42, 5.5.6, Smp. 4.26, 2.5, Cyr. 4.4.2, 8.2.22), cards of the Apology of Xenophon by three readers | results in `tools/stages/pending/` | enter them, then the stages |
 
 ## Queue of the full check ("the next work": the first that is not finished; what is proved: `tr_read.py coverage`, `stages.py status`)
