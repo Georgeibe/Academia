@@ -20,6 +20,8 @@ A section whose words changed since the parse is skipped until it is parsed agai
 Writes data['C'] = [[head, code, [members], []], ...] and data['Csrc'] = 'rules'.
 usage: constructions_rules.py data/rouse.json [...]   (apply_glosses.py runs it on the study texts)"""
 import sys, json, re, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from token_select import number, one
 
 TEXTS = ['cherny-1', 'cherny-2', 'cherny-3', 'kuehner', 'white', 'rouse', 'yanzina']
 PUNCT = re.compile(r'[,.;·:!?«»“”"()\[\]—]')
@@ -213,25 +215,23 @@ def review(d, stem, C):
     """apply tools/syntax_review.tsv (hand review of every mark).
     line: text|ch.sec|headform#n|code <TAB> ok|drop|recode:CODE|fix|add <TAB> reason [<TAB> members]
     members = form#n,form#n (n-th occurrence of the form in the same section) replaces the marked words;
-    'add' creates a mark the rules missed."""
+    'add' creates a mark the rules missed. A word that is not there, or two lines for one mark, stop the run."""
     f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'syntax_review.tsv')
     if not os.path.exists(f): return C
     V = {}
     for line in open(f, encoding='utf-8'):
         if line.strip() and not line.startswith('#'):
-            x = line.rstrip('\n').split('\t'); V[x[0]] = (x[1], x[3] if len(x) > 3 else '')
+            x = line.rstrip('\n').split('\t')
+            if x[0] in V: raise ValueError(f'syntax_review.tsv: two lines for {x[0]}')
+            V[x[0]] = (x[1], x[3] if len(x) > 3 else '')
     W = d['W']; sec = {}; secs_by = {}
     for p, secs in d['pages']:
         for v, _t, (a, b) in secs:
             secs_by[f'{p}.{v}'] = (a - 1, b)
             for i in range(a - 1, b): sec[i] = (f'{p}.{v}', a - 1)
     def find(key, fn):
-        a, b = secs_by[key]; form, n = fn.rsplit('#', 1); n = int(n)
-        for i in range(a, b):
-            if W[i][0] == form:
-                n -= 1
-                if not n: return i
-        return None
+        try: return one(W, *secs_by[key], fn)
+        except ValueError as e: raise ValueError(f'syntax_review.tsv: {stem} {key} {fn}: {e}')
     out = []
     for c in C:
         key, a = sec[c[0]]
@@ -240,15 +240,13 @@ def review(d, stem, C):
         if v == 'drop': continue
         c = list(c)
         if v.startswith('recode:'): c[1] = v[7:]
-        if mem: c[2] = [i for i in (find(key, m) for m in mem.split(',')) if i is not None]
+        if mem: c[2] = [find(key, m) for m in mem.split(',')]
         out.append(c)
     for k, (v, mem) in V.items():
         if v != 'add' or not k.startswith(stem + '|'): continue
         _s, key, hf, code = k.split('|')
         if key not in secs_by: continue
-        h = find(key, hf)
-        if h is None: continue
-        out.append([h, code, [i for i in (find(key, m) for m in mem.split(',')) if i is not None] if mem else [], []])
+        out.append([find(key, hf), code, [find(key, m) for m in mem.split(',')] if mem else [], []])
     return out
 
 
@@ -278,10 +276,10 @@ def audit():
             if k not in V: unreviewed.append(k)
         for k, v in V.items():   # an added mark counts as found when its head word is still there
             if v == 'add' and k.startswith(stem + '|'):
-                _s, key, hf, _c = k.split('|'); form, n = hf.rsplit('#', 1)
+                _s, key, hf, _c = k.split('|'); form, n = number(hf)
                 for p, secs in d['pages']:
                     for vv, _t, (a, b) in secs:
-                        if f'{p}.{vv}' == key and sum(1 for i in range(a - 1, b) if W[i][0] == form) >= int(n): seen.add(k)
+                        if f'{p}.{vv}' == key and sum(1 for i in range(a - 1, b) if W[i][0] == form) >= (n or 1): seen.add(k)
     stale = [k for k in V if k not in seen]
     return unreviewed, stale, unparsed
 

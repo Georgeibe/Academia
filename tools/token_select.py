@@ -1,15 +1,44 @@
-"""Which tokens a line of tools/token_fixes.tsv means (shared by apply_glosses.py and provenance.py).
-form: 'ἅρματα' = every match in the section; 'ἅρματα#1' = only the 1st; 'ἐστιν τὸ' = the τὸ right after ἐστιν."""
-import unicodedata
+"""Which tokens a line of a hand table means, for every tool that reads FORM or FORM#n (n = 1, 2 …, counted in the section).
+token_hits: tools/token_fixes.tsv (apply_glosses.py, provenance.py). 'ἅρματα' = every match in the section; 'ἅρματα#1' = only
+            the 1st; 'ἐστιν τὸ' = the τὸ right after ἐστιν.
+one:        the tables whose line means ONE word (mark_fixes, role_fixes, hortative, alt_context, text_notes, review_human,
+            text_corrections "after …"): a form the section has more than once is refused without #n.
+A number that is none (#0, #-1, #x) is refused everywhere: ValueError. write_all: files are written all or none."""
+import json, os, re, unicodedata
 nfc = lambda s: unicodedata.normalize('NFC', s)
+def number(form):
+    """'ὡς#2' → ('ὡς', 2), 'ὡς' → ('ὡς', None)"""
+    f, sep, n = nfc(form).partition('#')
+    if not f or sep and not re.fullmatch('[1-9][0-9]*', n): raise ValueError(f'{form!r}: a word is written FORM or FORM#n, n = 1, 2 …')
+    return f, int(n) if sep else None
+def one(W, a, b, form):
+    """the token (0-based) that form means among W[a:b]"""
+    f, n = number(form); js = [j for j in range(a, b) if nfc(W[j][0]) == f]
+    if not n and len(js) > 1: raise ValueError(f'{f} stands {len(js)} times in the section: say which one, {f}#n')
+    if len(js) < (n or 1): raise ValueError(f'no such word: {form}')
+    return js[(n or 1) - 1]
+def one_in(d, sec, form):
+    """the same for a section 'page.section' of a text"""
+    x = next((s[2] for p in d['pages'] for s in p[1] if f'{p[0]}.{s[0]}' == sec), None)
+    if x is None: raise ValueError(f'no such section: {sec}')
+    return one(d['W'], x[0] - 1, x[1], form)
+def write_all(new):
+    """{path: data} → JSON files. Each is written beside its place first; they are put in place only when all are ready"""
+    tmp = {p: os.path.join(os.path.dirname(p), f'.{os.path.basename(p)}.{os.getpid()}.tmp') for p in new}
+    try:
+        for p, d in new.items():
+            with open(tmp[p], 'w', encoding='utf8') as f: json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
+        for p in new: os.replace(tmp[p], p)
+    finally:
+        for q in tmp.values():
+            if os.path.exists(q): os.remove(q)
 def token_hits(d, sec, form):
     ch, sn = sec.split('.')
     rng = next((sc[2] for pg in d['pages'] if str(pg[0]) == ch for sc in pg[1] if str(sc[0]) == sn), None)
     if rng is None: return []
-    form = nfc(form); nth = None
-    if '#' in form: form, nth = form.split('#'); nth = int(nth)
+    form, nth = number(form)
     prev, _, form1 = form.rpartition(' ')
-    hits = [i for i in range(rng[0] - 1, rng[1]) if nfc(d['W'][i][0]) == form1 and (not prev or nfc(d['W'][i - 1][0]) == prev)]
+    hits = [i for i in range(rng[0] - 1, rng[1]) if nfc(d['W'][i][0]) == form1 and (not prev or i and nfc(d['W'][i - 1][0]) == prev)]
     return hits[nth - 1:nth] if nth else hits
 
 # ---------- an individual decision and the final card: documented admissible transformations ----------

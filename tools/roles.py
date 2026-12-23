@@ -7,6 +7,7 @@ usage: roles.py [text ...]   (default: all texts in TEXTS; needs the GLAUx clone
 import sys, os, re, json, collections, unicodedata as U
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from insert_tokens import restored
+from token_select import one_in, write_all
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GX = '/tmp/gt/glaux/xml/'
 TEXTS = {'apology': ('0059-002', None), 'euthyphro': ('0059-001', None), 'crito': ('0059-003', None), 'phaedo': ('0059-004', None), 'alcibiades': ('0059-013', None), 'hippiasmajor': ('0059-025', None), 'laches': ('0059-019', None), 'charmides': ('0059-018', None), 'ion': ('0059-027', None), 'protagoras': ('0059-022', None), 'meno': ('0059-024', None), 'gorgias': ('0059-023', None), 'phaedrus': ('0059-012', None), 'psymposium': ('0059-011', None), 'theaetetus': ('0059-006', None), 'sophist': ('0059-007', None), 'statesman': ('0059-008', None), 'parmenides': ('0059-009', None),
@@ -44,6 +45,18 @@ def role(t, T):
     if r == 'PRED': return 'pred'
     return None
 
+def fixes(text, d):
+    """hand corrections of the text: [(token, code)]; tools/role_fixes.tsv: text|page.section|form or form#n|code|reason. A wrong line stops the run"""
+    out = []; fx = os.path.join(ROOT, 'tools', 'role_fixes.tsv')
+    for ln in (open(fx, encoding='utf8') if os.path.exists(fx) else ()):
+        c = ln.rstrip('\n').split('|')
+        if ln.startswith('#') or len(c) < 5 or c[0] != text: continue
+        try: i = one_in(d, c[1], c[2])
+        except ValueError as e: sys.exit(f'role_fixes.tsv: no such word or code: {ln.strip()[:80]} — {e}')
+        if c[3] not in set(CODE.values()) | {'-'}: sys.exit(f'role_fixes.tsv: no such word or code: {ln.strip()[:80]}')
+        out.append((i, c[3]))
+    return out
+
 def run(text):
     xf, book = TEXTS[text]; xmlf = GX + xf + '.xml'; dataf = os.path.join(ROOT, 'data', text + '.json')
     if not os.path.exists(xmlf):
@@ -76,23 +89,16 @@ def run(text):
         if t['id'] not in idx: continue
         r = role(t, T)
         if r: R[idx[t['id']]] = CODE[r]; st[r] += 1
-    fx = os.path.join(ROOT, 'tools', 'role_fixes.tsv'); nfx = 0      # hand corrections: text|page.section|form#n|code|reason
-    for ln in (open(fx, encoding='utf8') if os.path.exists(fx) else ()):
-        c = ln.rstrip('\n').split('|')
-        if ln.startswith('#') or len(c) < 5 or c[0] != text: continue
-        fm, _, n = c[2].partition('#'); n = int(n or 1); hit = None
-        for pg in d['pages']:
-            for sc in pg[1]:
-                if f'{pg[0]}.{sc[0]}' == c[1]:
-                    js = [j for j in range(sc[2][0] - 1, sc[2][1]) if nfc(W[j][0]) == nfc(fm)]
-                    if len(js) >= n: hit = js[n - 1]
-        if hit is None or c[3] not in set(CODE.values()) | {'-'}: sys.exit(f'role_fixes.tsv: no such word or code: {ln.strip()[:80]}')
-        R[hit] = c[3]; nfx += 1
+    nfx = 0
+    for i, c in fixes(text, d): R[i] = c; nfx += 1
     sids = {t['sid'] for t in words}
     m = sum(1 for s in sids if man.get(s)) / max(1, len(sids))
     d['R'] = ''.join(R); d['Rsrc'] = 'manual' if m > .95 else 'auto' if m < .05 else 'mixed'
-    json.dump(d, open(dataf, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    write_all({dataf: d})
     print(text, 'aligned', len(idx), 'of', len(words), 'tokens', len(W), d['Rsrc'], dict(st), 'hand corrections:', nfx)
 
+for t in (sys.argv[1:] or TEXTS):      # all corrections of all texts first: a wrong line of the last text must not leave the others written
+    f = os.path.join(ROOT, 'data', t + '.json')
+    if os.path.exists(f): fixes(t, json.load(open(f, encoding='utf8')))
 for t in (sys.argv[1:] or TEXTS):
     run(t)

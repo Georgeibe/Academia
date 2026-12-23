@@ -15,7 +15,7 @@ usage: key_check.py REF [--propose] [TEXT …]     --propose prints the missing 
 exit 1 = a word lost, a word inserted without a line, or a change nobody allowed"""
 import collections, difflib, glob, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from token_select import token_hits, nfc
+from token_select import number, token_hits, nfc
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ('token_fixes.tsv', 'role_fixes.tsv', 'alt_context.tsv', 'hortative.tsv', 'text_notes.tsv')
 LEDGER = 'tools/stages/token_changes.tsv'
@@ -107,11 +107,11 @@ def replay(t, sec, txt, corr, signs):
         if c[0] != t or c[1] != sec or not c[4].startswith('in our text') or c[2] not in ('deleted', 'added'): continue
         op, cl = '[]' if c[2] == 'deleted' else '⟨⟩'; w = nfc(c[3])
         if ' within ' in c[4]:
-            form, _, n = nfc(c[4].split(' within ')[1]).partition('#'); ms = list(re.finditer(r'(?<![\w’])' + re.escape(form) + r'(?![\w’])', txt)); n = int(n or 1)
+            form, n = number(c[4].split(' within ')[1]); ms = list(re.finditer(r'(?<![\w’])' + re.escape(form) + r'(?![\w’])', txt)); n = n or 1
             if form[:-len(w)] + op + w + cl not in txt and len(ms) >= n: m = ms[n - 1]; txt = txt[:m.start()] + form[:-len(w)] + op + w + cl + txt[m.end():]
             continue
         if op + w + cl in txt: continue
-        prev, _, n = (nfc(c[4].split('in our text after ')[1]) if ' after ' in c[4] else '').partition('#'); n = int(n or 1)
+        prev, n = number(c[4].split('in our text after ')[1]) if ' after ' in c[4] else ('', 1); n = n or 1
         ms = list(re.finditer((r'(?<!\S)' + re.escape(prev) + r'\s+' if prev else r'^\s*') + '(' + re.escape(w) + r')(?![\w’])', txt))
         if len(ms) >= n: m = ms[n - 1]; txt = txt[:m.start(1)] + op + w + cl + txt[m.end(1):]
     return txt, words

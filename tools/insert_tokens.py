@@ -24,6 +24,14 @@ def insert_tokens(d, pos, words, sc=None):
     for key in ('R', 'S', 'Q'):
         if isinstance(d.get(key), str) and len(d[key]) == len(W) - k: d[key] = d[key][:pos] + '-' * k + d[key][pos:]
 
+def place(d, sc, ins):
+    """(0-based place, words) of "after FORM[#n]: words" / "at the start: words" (last column of text_corrections.tsv) in the section sc"""
+    import re
+    from token_select import one
+    a, b = sc[2]; m = re.fullmatch(r'(?:after (\S+)|at the start): (.+)', ins)
+    if not m: raise ValueError(f'"after FORM#n: words" or "at the start: words", not {ins!r}')
+    return one(d['W'], a - 1, b, m[1]) + 1 if m[1] else a - 1, m[2].split()
+
 def insert_section(d, page, sec, text, words, before):
     """a whole section the site lacks (Marchant brackets An. 4.1.1–4), put before the section `before` ("1.5"); its words like insert_tokens"""
     pg, i = next((pg, i) for pg in d['pages'] for i, s in enumerate(pg[1]) if f'{pg[0]}.{s[0]}' == before); assert pg[0] == page
@@ -31,16 +39,16 @@ def insert_section(d, page, sec, text, words, before):
 
 def add_marks(text, d):
     """syntax marks of restored words (tools/syntax_marks.tsv): the treebank does not have them, constructions.py cannot find them.
-    text|section|head FORM#n|code|members: +1 -2 …|governor: -3|reason — numbers count words from the head"""
+    text|section|head FORM#n|code|members: +1 -2 …|governor: -3|reason — numbers count words from the head. A head that is not one word, or a number outside the text, stops the run (ValueError)"""
     import os
-    from token_select import token_hits
+    from token_select import one_in
     f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'syntax_marks.tsv'); n = 0; num = lambda x, h: [h + int(k) for k in x.split()]
     for l in open(f, encoding='utf8') if os.path.exists(f) else []:
         c = l.rstrip('\n').split('|')
         if c[0] != text or len(c) < 7: continue
-        h = token_hits(d, c[1], c[2])
-        if len(h) != 1: print('syntax mark: not found', *c[:3]); continue
-        d['C'] = sorted([x for x in d.get('C', []) if not (x[0] == h[0] and x[1] == c[3])] + [[h[0], c[3], num(c[4], h[0]), num(c[5], h[0])]]); n += 1
+        h = one_in(d, c[1], c[2]); m = [h, c[3], num(c[4], h), num(c[5], h)]
+        if any(not 0 <= i < len(d['W']) for i in m[2] + m[3]): raise ValueError(f'syntax_marks.tsv: a number outside the text: {l.strip()[:80]}')
+        d['C'] = sorted([x for x in d.get('C', []) if x[:2] != m[:2]] + [m]); n += 1
     return n
 
 def restored(text, d):
