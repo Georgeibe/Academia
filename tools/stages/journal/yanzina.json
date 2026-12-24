@@ -253,9 +253,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "15259474",
+   "commit": "6a1ee981",
    "data": {
-    "yanzina.json": "cd5e6c4a0823"
+    "yanzina.json": "89770b76b3eb"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/yanzina/A07.log",
@@ -266,7 +266,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "7189ad3c416f",
+   "log_sha": "e41e3aa06110",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "a07ff96f91a3"
    },
@@ -447,7 +447,7 @@
      "8.16": "20030e87c766",
      "8.17": "8231eefd536a",
      "8.18": "17e241166afd",
-     "8.19": "4a83cb7a5bdb",
+     "8.19": "1a3a1e8497dc",
      "8.2": "5568b3ff9a14",
      "8.20": "0dabaacde736",
      "8.21": "62db690255e9",
@@ -500,21 +500,21 @@
    "checked": {
     "new_lemmas": 777
    },
-   "commit": "49532016",
+   "commit": "6a1ee981",
    "counts": {
-    "accepted": 59,
+    "accepted": 60,
     "fixed": 0,
-    "found": 59,
+    "found": 60,
     "unresolved": 0
    },
    "data": {
-    "yanzina.json": "f1b62391d123"
+    "yanzina.json": "89770b76b3eb"
    },
    "date": "2026-12-24",
-   "decisions_sha": "aafb6e0f8deb",
+   "decisions_sha": "567c502564e6",
    "evidence": "tools/stages/evidence/yanzina/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "bef364ec8777",
+   "items_sha": "86c4210a1eae",
    "mode": "delta",
    "producers": [
     {
@@ -536,12 +536,12 @@
        "sha": "b5456e9e127b"
       }
      },
-     "run_id": "6013d4ff610c",
+     "run_id": "1cb6beaacc76",
      "sources": {}
     }
    ],
-   "receipt_sha": "973b2c95e175",
-   "reports_confirmed": "2026-12-24T15:39:10",
+   "receipt_sha": "5bfa5d156ab7",
+   "reports_confirmed": "2026-12-24T17:46:24",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -1261,6 +1261,7 @@
      "ἡμέτερος": "89ae7cb61c1a",
      "ἤ": "d42b1f1b3f4e",
      "ἥδομαι": "27bcb6c90135",
+     "ἥκω": "1c098ec3b704",
      "ἥλιος": "ed4683737312",
      "ἥμερος": "639d13575d45",
      "ἥμισυς": "95d1a75793e0",
@@ -1343,9 +1344,9 @@
     "provenance": 2016,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "a652a303",
+   "commit": "6a1ee981",
    "data": {
-    "yanzina.json": "285c6757f8d9"
+    "yanzina.json": "89770b76b3eb"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/yanzina/A09.log",
@@ -1360,11 +1361,11 @@
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/safe_store.py": "41f46c54b504",
-    "tools/table_check.py": "d7849d0d5c54",
+    "tools/table_check.py": "849d178e7589",
     "tools/token_select.py": "7a4419426021",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "e43356817dac",
+   "log_sha": "90d6f95c28fe",
    "rules": {
     "tools/review_log.tsv": "2fdbf0b17f33"
    },
@@ -1545,7 +1546,7 @@
      "8.16": "20030e87c766",
      "8.17": "8231eefd536a",
      "8.18": "17e241166afd",
-     "8.19": "4a83cb7a5bdb",
+     "8.19": "1a3a1e8497dc",
      "8.2": "5568b3ff9a14",
      "8.20": "0dabaacde736",
      "8.21": "62db690255e9",
@@ -1820,11 +1821,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 447
+    "syntax": 448
    },
-   "commit": "a652a303",
+   "commit": "6a1ee981",
    "data": {
-    "yanzina.json": "285c6757f8d9"
+    "yanzina.json": "89770b76b3eb"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/yanzina/A10.log",
@@ -1838,7 +1839,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "50740ff5cb4f",
+   "log_sha": "a64986b822de",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -2223,7 +2224,7 @@
      "όσα": "af932d6ee605",
      "ότι": "293665b3657e",
      "ῄσχυνε": "9f864bca427a",
-     "ῆκε": "53555fc3ec8a",
+     "ῆκε": "7e23b0152b6e",
      "ῆμαρ": "2853fc0d3e6d",
      "ῆν": "f53b97acccd5",
      "ῇ": "a50ed2dc080c",
@@ -2291,7 +2292,8 @@
      "5.24": "d699511dbe5b",
      "6.1": "993cb721578c",
      "7.18": "aa833827d8ee",
-     "8.15": "cfc28eecab10"
+     "8.15": "cfc28eecab10",
+     "8.19": "07412c026373"
     }
    },
    "status": "PASS",
@@ -2304,18 +2306,18 @@
     "stages.py:paradigms": "43bd868304bd",
     "tools/gov_build.py": "252f55f14613",
     "tools/test_ptc.py": "64837ac2ada0",
-    "tools/verbs/apply_hand.py": "67338415eee8",
+    "tools/verbs/apply_hand.py": "746baf8a0600",
     "tools/verbs/test_gen.py": "220c6a69a368"
    },
    "checked": {
-    "paradigms": 724,
+    "paradigms": 723,
     "python3 tools/test_ptc.py": "whole corpus",
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "d8b8bba4",
+   "commit": "6a1ee981",
    "data": {
-    "yanzina.json": "285c6757f8d9"
+    "yanzina.json": "89770b76b3eb"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/yanzina/A11.log",
@@ -2335,7 +2337,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "f323794b94c9",
+   "log_sha": "7bdf4cc567e9",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -2529,10 +2531,10 @@
      "ἔχω": "1cda048a5f59",
      "ἕτερος": "1597ba7d06ee",
      "ἥδομαι": "4f69b0c98838",
+     "ἥκω": "d551c933cecc",
      "ἥμισυς": "385612372a61",
      "ἱκανός": "8b456463d9f0",
      "ἴδιος": "2bdb6226917a",
-     "ἵημι": "14a68b97bc82",
      "ὀνομάζω": "d6dcc58b162e",
      "ὀργίζω": "b0d9b6c672df",
      "ὀρύσσω": "efee19822226",
@@ -2651,7 +2653,7 @@
      "εἰκάζω": "df2d1ef31040",
      "εἰμί": "da32e1e3d41f",
      "εἰσάγω": "4911c453e604",
-     "εἰσοράω": "fa08965e97da",
+     "εἰσοράω": "9dfa3d551338",
      "εἶδος": "0a0d783d17f2",
      "εἷς": "cf311642f895",
      "εὐδαιμονία": "5b40856cf6df",
@@ -2927,7 +2929,7 @@
      "φαίνω": "1bf0c9c9f8d3",
      "φείδομαι": "c94debc36371",
      "φεύγω": "1081d13e3332",
-     "φημί": "e7c75e865430",
+     "φημί": "558bbb3242b5",
      "φιλία": "f1bb58428638",
      "φοῖνιξ": "3b2dad8ebe3d",
      "φρέαρ": "ea10c98fa332",
@@ -2947,7 +2949,7 @@
      "χερσαῖος": "dd574331bcdf",
      "χορευτής": "e3a4d1426bc0",
      "χορηγία": "9fcd569e6250",
-     "χράω": "c7b5edcf70ba",
+     "χράω": "d1c93048d3d0",
      "χρήσιμος": "7f41d81b0547",
      "χρηστός": "9c3baf743de7",
      "χρηστότης": "79c4f92c4fc4",
@@ -2993,7 +2995,7 @@
      "ἀποκρίνω": "b6cb5ff7700a",
      "ἀποκτείνω": "fa5a1ca6b628",
      "ἀπορέω": "0e422d82aabc",
-     "ἀπόλλυμι": "1a1264ea20ce",
+     "ἀπόλλυμι": "ab952971b06e",
      "ἀργός": "27c16e34c797",
      "ἀρετή": "89590fadc39c",
      "ἀριθμός": "ef613f79a6a7",
@@ -3043,7 +3045,7 @@
      "ἐλεύθερος": "dcab1284ed7f",
      "ἐλπίζω": "024a957ed1d7",
      "ἐμαυτοῦ": "f9c01cdb8c37",
-     "ἐμβάλλω": "ef4f149e5701",
+     "ἐμβάλλω": "0dd3db0374bd",
      "ἐμβαίνω": "871799d176be",
      "ἐμπειρία": "c52e74217baf",
      "ἐμποδίζω": "f99accf8b61f",
@@ -3057,7 +3059,7 @@
      "ἐπαινέω": "edbc93409d7a",
      "ἐπανορθόω": "0d5726b483b2",
      "ἐπιγράφω": "4ecb80d769e8",
-     "ἐπιδείκνυμι": "f12d36ecd7eb",
+     "ἐπιδείκνυμι": "d6b49f626305",
      "ἐπιμέλεια": "54159e568af2",
      "ἐπιστήμη": "9076cdbb3f87",
      "ἐπιτήδειος": "3ca7fcbdabc3",
@@ -3096,6 +3098,7 @@
      "ἡμέρα": "06bf8e331b61",
      "ἡμέτερος": "37dcce081e82",
      "ἥδομαι": "7985fc9e00b9",
+     "ἥκω": "4358dda117c0",
      "ἥλιος": "e9c5b45ac83c",
      "ἥμερος": "cc463568bc96",
      "ἥμισυς": "32cb63ba5eb0",
@@ -3105,7 +3108,6 @@
      "ἱκανός": "ef855db09f7f",
      "ἱμάτιον": "08940bc051e2",
      "ἴδιος": "da588de6a0c2",
-     "ἵημι": "b5b9346808fd",
      "ἵλεως": "b7b761ed1e65",
      "ἵππος": "7370768cc9a2",
      "Ἰνδός": "2dad7c8977e6",
@@ -3160,21 +3162,21 @@
    "checked": {
     "grammar": 213
    },
-   "commit": "ca730cbd",
+   "commit": "6a1ee981",
    "counts": {
-    "accepted": 7,
+    "accepted": 8,
     "fixed": 0,
-    "found": 7,
+    "found": 8,
     "unresolved": 0
    },
    "data": {
-    "yanzina.json": "114acb2dc916"
+    "yanzina.json": "89770b76b3eb"
    },
-   "date": "2026-12-23",
-   "decisions_sha": "ea9ea5fd6b74",
+   "date": "2026-12-24",
+   "decisions_sha": "6528172d73dc",
    "evidence": "tools/stages/evidence/yanzina/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "5e5ae23705d9",
+   "items_sha": "46c83b2d82cd",
    "mode": "delta",
    "producers": [
     {
@@ -3186,12 +3188,15 @@
      "exit": 0,
      "expected": 213,
      "found": 3,
+     "imports": {
+      "tools/detect_grammar.py": "2bb98408d47a"
+     },
      "name": "grammar",
      "parts": {
       "yanzina": {
        "checked": 213,
        "cmd": "python3 tools/detect_grammar.py yanzina",
-       "date": "2026-12-23",
+       "date": "2026-12-24",
        "exit": 0,
        "expected": 213,
        "key": null,
@@ -3202,18 +3207,18 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "yanzina": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/yanzina/A12/yanzina/grammar.log",
+       "path": "/tmp/anagnosis_stages/371493dc878c/yanzina/A12/yanzina/grammar.log",
        "sha": "4fb44408c67d"
       }
      },
-     "run_id": "28210b34062f",
+     "run_id": "b992609d3901",
      "sources": {}
     }
    ],
-   "receipt_sha": "7c5c737c344f",
-   "reports_confirmed": "2026-12-23T21:53:29",
+   "receipt_sha": "0fe406892baf",
+   "reports_confirmed": "2026-12-24T17:49:21",
    "rules": {
-    "tools/token_fixes.tsv": "775b8d052bcc"
+    "tools/token_fixes.tsv": "34eacb450556"
    },
    "snapshot": {
     "cards": {
@@ -3392,7 +3397,7 @@
      "8.16": "20030e87c766",
      "8.17": "8231eefd536a",
      "8.18": "17e241166afd",
-     "8.19": "4a83cb7a5bdb",
+     "8.19": "1a3a1e8497dc",
      "8.2": "5568b3ff9a14",
      "8.20": "0dabaacde736",
      "8.21": "62db690255e9",

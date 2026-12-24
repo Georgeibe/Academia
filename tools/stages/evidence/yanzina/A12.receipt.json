@@ -1,10 +1,10 @@
 {
- "commit": "330b2acc",
+ "commit": "6a1ee981",
  "data": {
-  "yanzina.json": "0641405b0be1"
+  "yanzina.json": "89770b76b3eb"
  },
- "date": "2026-12-23",
- "items_sha": "5e5ae23705d9",
+ "date": "2026-12-24",
+ "items_sha": "46c83b2d82cd",
  "mode": "delta",
  "producers": [
   {
@@ -16,12 +16,15 @@
    "exit": 0,
    "expected": 213,
    "found": 3,
+   "imports": {
+    "tools/detect_grammar.py": "2bb98408d47a"
+   },
    "name": "grammar",
    "parts": {
     "yanzina": {
      "checked": 213,
      "cmd": "python3 tools/detect_grammar.py yanzina",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 213,
      "key": null,
@@ -32,15 +35,15 @@
    "program_sha": "2bb98408d47a",
    "reports": {
     "yanzina": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/yanzina/A12/yanzina/grammar.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/yanzina/A12/yanzina/grammar.log",
      "sha": "4fb44408c67d"
     }
    },
-   "run_id": "28210b34062f",
+   "run_id": "b992609d3901",
    "sources": {}
   }
  ],
- "run_id": "28210b34062f",
+ "run_id": "b992609d3901",
  "snapshot": {
   "cards": {
    "10.1": "afba58eab20a",
@@ -218,7 +221,7 @@
    "8.16": "20030e87c766",
    "8.17": "8231eefd536a",
    "8.18": "17e241166afd",
-   "8.19": "4a83cb7a5bdb",
+   "8.19": "1a3a1e8497dc",
    "8.2": "5568b3ff9a14",
    "8.20": "0dabaacde736",
    "8.21": "62db690255e9",
