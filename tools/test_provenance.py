@@ -81,6 +81,11 @@ for name, q, ar, bad in (('r with its section', 'rra', [[1, 2]], False), ('r out
     _s.load = lambda w, d_={'W': [0] * 3, 'S': 'xxx', 'Q': q, 'AR': ar}: [('', d_)]
     if bool(_s.chk_prov('crito')[0]) != bad: fails.append(f'self-test of the stage: {name}: {_s.chk_prov("crito")[0]}')
 _s.load = _load
+import key_check as _k, types as _t
+_ctx = lambda: _t.SimpleNamespace(corr=[], signs=[], allow={}, used=set(), old={f: '' for f in _k.FILES}, new={f: '' for f in _k.FILES})
+_txt = lambda q, ar: {'W': [['α', 0, 0], ['β', 0, 0]], 'L': [['α', 'α', 'particle', 'x', 'x', 2, 'x']], 'P': [['particle', '', '']], 'pages': [[1, [[1, 'α β', [1, 2]]]]], 'S': 'xx', 'Q': q, 'R': '--', **({'AR': ar} if ar else {})}
+for name, q, ar, n_ in (('r of a read section needs no line', 'rr', [[1, 2]], 0), ('r outside is an undeclared change', 'rr', [[1, 1]], 1), ('h is one everywhere', 'hr', [[1, 2]], 1)):
+    if len(_k.compare('t', _txt('aa', None), _txt(q, ar), _ctx())['bad']) != n_: fails.append(f'self-test of key_check: {name}')
 print(f'{nread} words read in their sentence by two AI readers (proof kept, cards unchanged since)')
 # 5. nouns of both genders: the gender in the card agrees with the article right before it (Rouse 63.14 τῶν αἰγῶν)
 NG = json.load(open(os.path.join(here, '..', 'data', 'nouns.json'), encoding='utf8')); _g = lambda p: _re.search(r'\b(masculine|feminine)\b', p)

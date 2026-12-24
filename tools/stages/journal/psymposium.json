@@ -4944,13 +4944,13 @@
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
     "tools/provenance.py": "4a753586e69b",
-    "tools/test_provenance.py": "3c0eb5638162"
+    "tools/test_provenance.py": "5dad2eaf4761"
    },
    "checked": {
     "provenance": 17498,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "e53cb6f0",
+   "commit": "9bf54b27",
    "data": {
     "psymposium.json": "aeafbd7685b3"
    },
@@ -4963,13 +4963,15 @@
    "imports": {
     "tools/base_check.py": "e1323646e655",
     "tools/card_read.py": "a578e526e8d5",
+    "tools/insert_tokens.py": "f03cc900394e",
+    "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/safe_store.py": "41f46c54b504",
     "tools/table_check.py": "27c212a21150",
     "tools/token_select.py": "7a4419426021",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "68fcbc155e5f",
+   "log_sha": "68dae4b160cd",
    "rules": {
     "tools/review_log.tsv": "0ec7c6e71e10"
    },

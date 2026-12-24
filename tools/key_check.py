@@ -192,6 +192,6 @@ def main():
     for x in sorted(meant): print('  meant:', *x[:3], '|', x[3], '|', x[4][:60] or '(nothing)', '→', x[5][:60] or '(nothing)')
     for x in ctx.bad_lines: print('  LEDGER LINE NOT VALID (8 columns, a reason):', x)
     for x in sorted(bad)[:60]: print('  UNEXPLAINED', *x[:3], '|', x[3], '|', x[4][:80] or '(nothing)', '→', x[5][:80] or '(nothing)')
-    print(f"compared with {ref}: old words {T['words']}; ties unchanged {T['same']}; changes meant {len(meant)}; read by AI now (a → r) {T['derived']}; changes unexplained {len(bad)}; words inserted {T['inserted']}; words lost {T['lost']}")
+    print(f"compared with {ref}: old words {T['words']}; ties unchanged {T['same']}; changes meant {len(meant)}; changes unexplained {len(bad)}; words inserted {T['inserted']}; words lost {T['lost']}; read by AI, counted from the answers (a ↔ r) {T['derived']}")
     return 1 if bad or ctx.bad_lines else 0
 if __name__ == '__main__': sys.exit(main())
