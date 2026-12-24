@@ -1,44 +1,232 @@
 #id	key	fp	source	what
-morph:meno:3211:τοιοῦτόν	sec:80.1	a577c745e6b0	morpheus	PARSE: τοιοῦτος · demonstrative pronoun: accusative singular neuter
-morph:meno:4827:δύο	sec:85.1	7cad6fae9bfa	morpheus	PARSE: δύο · numeral: nominative dual
-morph:meno:8697:ἐρῶ	sec:97.1	f2c7c4286ab6	morpheus	LEMMA: λέγω · verb: future active indicative, 1st person singular
-morph:meno:8708:ἄλλοσε	sec:97.1	f2c7c4286ab6	morpheus	LEMMA: ἄλλοσε · adverb
-lem:meno:80.1:3211:τοιοῦτόν	sec:80.1	a577c745e6b0	lemming	morph: τοιοῦτος · demonstrative pronoun: accusative singular neuter
-lem:meno:85.1:4827:δύο	sec:85.1	7cad6fae9bfa	lemming	morph: δύο · numeral: nominative dual
-lem:meno:85.1:4832:δυοῖν	sec:85.1	7cad6fae9bfa	lemming	morph: δύο · numeral: genitive dual
-chg:cards:80.1:e2285363be6d	sec:80.1	a577c745e6b0	change	cards changed since the baseline
-chg:cards:85.1:f2c93d99cf42	sec:85.1	7cad6fae9bfa	change	cards changed since the baseline
-chg:cards:97.1:a148f4198341	sec:97.1	f2c7c4286ab6	change	cards changed since the baseline
+morph:meno:3:εἰπεῖν	sec:70.1	bd1c44c9218b	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:16:οὔ	sec:70.1	bd1c44c9218b	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:17:τε	sec:70.1	bd1c44c9218b	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:19:οὔ	sec:70.1	bd1c44c9218b	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:20:τε	sec:70.1	bd1c44c9218b	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:32:Μένων	sec:70.1	bd1c44c9218b	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:59:ἥκιστα	sec:70.2	c2a58185e926	morpheus	LEMMA: ἦκα · adverb (superlative)
+morph:meno:132:οὐδενὶ	sec:70.3	3e3c14722a8d	morpheus	PARSE: οὐδείς · adjective: dative singular masculine
+morph:meno:140:Μένων	sec:70.3	3e3c14722a8d	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:174:ἐρεῖ	sec:71.1	7376127b6b39	morpheus	LEMMA: λέγω · verb: future active indicative, 3rd person singular
+morph:meno:196:τοσοῦτον	sec:71.1	7376127b6b39	morpheus	PARSE: τοσοῦτος · demonstrative pronoun: accusative singular neuter
+morph:meno:207:οὐ	sec:71.1	7376127b6b39	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:208:δὲ	sec:71.1	7376127b6b39	morpheus	LEMMA: οὐδέ · adverb
 morph:meno:223:Μένων	sec:71.2	30c90ca1e01c	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:298:οὐ	sec:71.3	b4a725b3c7cb	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:319:οὐ	sec:71.3	b4a725b3c7cb	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:347:Μένων	sec:71.3	b4a725b3c7cb	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:351:εἰπεῖν	sec:71.3	b4a725b3c7cb	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:378:εἰπέ	sec:71.4	69dd546cf9f0	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:390:ἐπειδὴ	sec:71.4	69dd546cf9f0	morpheus	LEMMA: ἐπειδή · conjunction
+morph:meno:399:Μένων	sec:71.4	69dd546cf9f0	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:404:εἶπον	sec:71.4	69dd546cf9f0	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:422:εἰρηκὼς	sec:71.4	69dd546cf9f0	morpheus	LEMMA: λέγω · verb: perfect active participle, nominative singular masculine
+morph:meno:423:μηδενὶ	sec:71.4	69dd546cf9f0	morpheus	PARSE: μηδείς · adjective: dative singular masculine
 morph:meno:432:εἰπεῖν	sec:71.5	72e37e19fbbb	morpheus	LEMMA: λέγω · verb: aorist active infinitive
 morph:meno:466:τοιοῦτον	sec:71.5	72e37e19fbbb	morpheus	PARSE: τοιοῦτος · demonstrative pronoun: accusative singular neuter
 morph:meno:500:ἄρρενος	sec:71.5	72e37e19fbbb	morpheus	PARSE: ἄρσην · adjective: genitive singular masculine
+morph:meno:520:εἰπεῖν	sec:72.1	beadfc641fb9	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:556:Μένων	sec:72.1	beadfc641fb9	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:570:Μένων	sec:72.1	beadfc641fb9	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:632:εἰπέ	sec:72.2	6875f5a17055	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:652:εἶπον	sec:72.3	42b168632eac	morpheus	LEMMA: λέγω · verb: aorist active indicative, 1st person singular
+morph:meno:659:εἰπέ	sec:72.3	42b168632eac	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:661:Μένων	sec:72.3	42b168632eac	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:666:ταὐτόν	sec:72.3	42b168632eac	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: nominative singular neuter
+morph:meno:678:εἰπεῖν	sec:72.3	42b168632eac	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:686:κἂν	sec:72.3	42b168632eac	morpheus	LEMMA: ἄν · crasis of καί + ἄν · particle
+morph:meno:696:ταὐτὸν	sec:72.3	42b168632eac	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: accusative singular neuter
+morph:meno:746:Μένων	sec:72.4	8793e94b33f6	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:779:ταὐτὸν	sec:72.4	8793e94b33f6	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: nominative singular neuter
+morph:meno:794:ὁτῳοῦν	sec:72.5	58b419223ca2	morpheus	LEMMA: ὁστισοῦν · relative pronoun: dative singular masculine
+morph:meno:919:ὁτιοῦν	sec:73.1	eb269864a64a	morpheus	LEMMA PARSE: ὁστισοῦν · relative pronoun: accusative singular neuter
 morph:meno:1012:ἐπειδὴ	sec:73.3	a460b5d0b55a	morpheus	LEMMA: ἐπειδή · conjunction
 morph:meno:1020:εἰπεῖν	sec:73.3	a460b5d0b55a	morpheus	LEMMA: λέγω · verb: aorist active infinitive
 morph:meno:1061:Μένων	sec:73.4	cf3e17d542ca	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
 morph:meno:1089:ἄριστε	sec:73.4	cf3e17d542ca	morpheus	LEMMA: ἀγαθός · adjective: vocative singular masculine (superlative)
+morph:meno:1120:Μένων	sec:73.5	60185b0c1fdb	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:1130:ὁτουοῦν	sec:73.5	60185b0c1fdb	morpheus	LEMMA: ὁστισοῦν · relative pronoun: genitive singular neuter
+morph:meno:1153:εἴποιμι	sec:73.5	60185b0c1fdb	morpheus	LEMMA: λέγω · verb: aorist active optative, 1st person singular
+morph:meno:1177:εἰπέ	sec:74.1	202e07409598	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:1182:εἴποιμι	sec:74.1	202e07409598	morpheus	LEMMA: λέγω · verb: aorist active optative, 1st person singular
+morph:meno:1194:εἰπὲ	sec:74.1	202e07409598	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:1215:Μένων	sec:74.1	202e07409598	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:1216:ταὐτὸν	sec:74.1	202e07409598	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: accusative singular neuter
+morph:meno:1227:νυνδή	sec:74.1	202e07409598	morpheus	LEMMA: νυνδή · adverb
+morph:meno:1233:πάντων	sec:74.1	202e07409598	morpheus	PARSE: πᾶς · adjective: genitive plural feminine
+morph:meno:1272:οὑτωσὶ	sec:74.2	afa65981a2dd	morpheus	LEMMA: οὕτως · adverb
+morph:meno:1282:νυνδὴ	sec:74.2	afa65981a2dd	morpheus	LEMMA: νυνδή · adverb
+morph:meno:1289:Μένων	sec:74.2	afa65981a2dd	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:1292:εἶπες	sec:74.2	afa65981a2dd	morpheus	LEMMA: λέγω · verb: aorist active indicative, 2nd person singular
+morph:meno:1297:εἶπεν	sec:74.2	afa65981a2dd	morpheus	LEMMA: λέγω · verb: aorist active indicative, 3rd person singular
+morph:meno:1308:εἶπες	sec:74.2	afa65981a2dd	morpheus	LEMMA: λέγω · verb: aorist active indicative, 2nd person singular
+morph:meno:1344:εἰπόντος	sec:74.3	f9c15ee06eae	morpheus	LEMMA: λέγω · verb: aorist active participle, genitive singular masculine
+morph:meno:1362:εἶπες	sec:74.3	f9c15ee06eae	morpheus	LEMMA: λέγω · verb: aorist active indicative, 2nd person singular
 morph:meno:1412:ἐπειδὴ	sec:74.4	66b7cb237518	morpheus	LEMMA: ἐπειδή · conjunction
 morph:meno:1417:τινι	sec:74.4	66b7cb237518	morpheus	PARSE: τις · indefinite pronoun: dative singular neuter
+morph:meno:1452:μᾶλλον	sec:74.5	e64fc7151405	morpheus	LEMMA: μάλα · adverb (comparative)
+morph:meno:1473:μᾶλλον	sec:74.5	e64fc7151405	morpheus	LEMMA: μάλα · adverb (comparative)
+morph:meno:1481:οὐ	sec:74.5	e64fc7151405	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:1482:δὲ	sec:74.5	e64fc7151405	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:1497:μᾶλλον	sec:74.5	e64fc7151405	morpheus	LEMMA: μάλα · adverb (comparative)
+morph:meno:1504:οὐ	sec:74.5	e64fc7151405	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:1505:δὲ	sec:74.5	e64fc7151405	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:1534:εἶπες	sec:75.1	781d2678899f	morpheus	LEMMA: λέγω · verb: aorist active indicative, 2nd person singular
+morph:meno:1537:οὐ	sec:75.1	781d2678899f	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:1538:δὲ	sec:75.1	781d2678899f	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:1545:οὐ	sec:75.1	781d2678899f	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:1546:δὲ	sec:75.1	781d2678899f	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:1554:εἶπεν	sec:75.1	781d2678899f	morpheus	LEMMA: λέγω · verb: aorist active indicative, 3rd person singular
+morph:meno:1563:ταὐτόν	sec:75.1	781d2678899f	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: accusative singular neuter
+morph:meno:1565:οὐ	sec:75.1	781d2678899f	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:1566:δὲ	sec:75.1	781d2678899f	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:1570:Μένων	sec:75.1	781d2678899f	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:1573:εἰπεῖν	sec:75.1	781d2678899f	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:1593:ταὐτὸν	sec:75.1	781d2678899f	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: nominative singular neuter
+morph:meno:1597:εἰπεῖν	sec:75.1	781d2678899f	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:1614:εἰπέ	sec:75.2	05dfe8e0de32	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:1625:εἰπεῖν	sec:75.2	05dfe8e0de32	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:1641:εἰπεῖν	sec:75.2	05dfe8e0de32	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:1674:κἂν	sec:75.2	05dfe8e0de32	morpheus	LEMMA: ἄν · crasis of καί + ἄν · particle
+morph:meno:1680:εἴποις	sec:75.3	3e3d11e14af2	morpheus	LEMMA: λέγω · verb: aorist active optative, 2nd person singular
+morph:meno:1746:εἴρηται	sec:75.4	00c214700180	morpheus	LEMMA: λέγω · verb: perfect middle/passive indicative, 3rd person singular
+morph:meno:1803:εἰπεῖν	sec:75.4	00c214700180	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:1818:ταὐτόν	sec:75.5	d5750a742cb7	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: accusative singular neuter
+morph:meno:1837:τοιοῦτον	sec:75.5	d5750a742cb7	morpheus	PARSE: τοιοῦτος · demonstrative pronoun: accusative singular neuter
+morph:meno:1890:ὅπερ	sec:76.1	0d17564b4ddd	morpheus	LEMMA: ὅς · relative pronoun: accusative singular neuter
+morph:meno:1893:εἴποιμι	sec:76.1	0d17564b4ddd	morpheus	LEMMA: λέγω · verb: aorist active optative, 1st person singular
+morph:meno:1909:Μένων	sec:76.1	0d17564b4ddd	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:1920:εἰπεῖν	sec:76.2	f846f4078b83	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:1932:εἴπῃς	sec:76.2	f846f4078b83	morpheus	LEMMA: λέγω · verb: aorist active subjunctive, 2nd person singular
+morph:meno:1935:ἐρῶ	sec:76.2	f846f4078b83	morpheus	LEMMA: λέγω · verb: future active indicative, 1st person singular
+morph:meno:1937:κἂν	sec:76.2	f846f4078b83	morpheus	LEMMA: ἄν · crasis of καί + ἄν · particle
+morph:meno:1942:Μένων	sec:76.2	f846f4078b83	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:1963:ὅπερ	sec:76.2	f846f4078b83	morpheus	LEMMA: ὅς · relative pronoun: accusative singular neuter
+morph:meno:2002:μάλιστα	sec:76.3	6eb37c3c9774	morpheus	LEMMA: μάλα · adverb (superlative)
+morph:meno:2041:ἐλάττους	sec:76.4	ad2b7db6db98	morpheus	LEMMA: ἐλαχύς · adjective: accusative plural feminine (comparative)
+morph:meno:2071:ἄριστά	sec:76.4	ad2b7db6db98	morpheus	LEMMA: ἀγαθός · adverb (superlative)
+morph:meno:2079:εἰρηκέναι	sec:76.4	ad2b7db6db98	morpheus	LEMMA: λέγω · verb: perfect active infinitive
+morph:meno:2085:εἴρηται	sec:76.4	ad2b7db6db98	morpheus	LEMMA: λέγω · verb: perfect middle/passive indicative, 3rd person singular
+morph:meno:2095:εἰπεῖν	sec:76.4	ad2b7db6db98	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:2114:Μένων	sec:76.5	ffb0ab16415a	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:2120:μᾶλλον	sec:76.5	ffb0ab16415a	morpheus	LEMMA: μάλα · adverb (comparative)
+morph:meno:2139:βελτίων	sec:76.5	ffb0ab16415a	morpheus	LEMMA: ἀγαθός · adjective: nominative singular feminine (comparative)
+morph:meno:2142:οὐ	sec:76.5	ffb0ab16415a	morpheus	LEMMA: οὐδέ · adverb
 morph:meno:2179:ἀπολείψω	sec:77.1	5d5bbf352e9f	morpheus	LEMMA: ἀπολείπω · verb: future active indicative, 1st person singular
 morph:meno:2209:εἰπὼν	sec:77.1	5d5bbf352e9f	morpheus	LEMMA: λέγω · verb: aorist active participle, nominative singular masculine
 morph:meno:2221:ὅπερ	sec:77.1	5d5bbf352e9f	morpheus	LEMMA: ὅς · relative pronoun: accusative singular neuter
 morph:meno:2234:εἰπὲ	sec:77.1	5d5bbf352e9f	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:2281:μάλιστά	sec:77.2	69258f6707e5	morpheus	LEMMA: μάλα · adverb (superlative)
+morph:meno:2298:ὤριστε	sec:77.3	2cc6b5d61fb8	morpheus	LEMMA: ἀγαθός · crasis of ὦ + ἀγαθός · adjective: vocative singular masculine (superlative)
+morph:meno:2335:Μένων	sec:77.3	2cc6b5d61fb8	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:2345:μάλιστα	sec:77.3	2cc6b5d61fb8	morpheus	LEMMA: μάλα · adverb (superlative)
+morph:meno:2514:Μένων	sec:78.1	2f7c2ad8a7c6	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:2547:νυνδὴ	sec:78.2	094aa8a1639e	morpheus	LEMMA: νυνδή · adverb
+morph:meno:2558:εἶπον	sec:78.2	094aa8a1639e	morpheus	LEMMA: λέγω · verb: aorist active indicative, 1st person singular
+morph:meno:2576:βελτίων	sec:78.2	094aa8a1639e	morpheus	LEMMA: ἀγαθός · adjective: nominative singular masculine (comparative)
+morph:meno:2583:βελτίων	sec:78.2	094aa8a1639e	morpheus	LEMMA: ἀγαθός · adjective: nominative singular masculine (comparative)
+morph:meno:2591:ἀμείνων	sec:78.2	094aa8a1639e	morpheus	LEMMA: ἀγαθός · adjective: nominative singular masculine (comparative)
 morph:meno:2619:ἴδωμεν	sec:78.3	243a376cadca	morpheus	LEMMA: ὁράω · verb: aorist active subjunctive, 1st person plural
 morph:meno:2663:ἄττα	sec:78.3	243a376cadca	morpheus	LEMMA PARSE: τις · indefinite pronoun: accusative plural neuter
+morph:meno:2686:Μένων	sec:78.4	4df2c0cf9d19	morpheus	LEMMA: Μένων · noun: nominative singular masculine
+morph:meno:2699:Μένων	sec:78.4	4df2c0cf9d19	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:2709:κἂν	sec:78.4	4df2c0cf9d19	morpheus	LEMMA: ἐάν · crasis of καί + ἐάν · conjunction
+morph:meno:2738:ὁσιότητα	sec:78.5	a1a5d1742e4c	morpheus	PARSE: ὁσιότης · noun: accusative singular feminine
+morph:meno:2772:μή	sec:78.5	a1a5d1742e4c	morpheus	LEMMA: μήτε · conjunction
+morph:meno:2773:τε	sec:78.5	a1a5d1742e4c	morpheus	LEMMA: μήτε · conjunction
+morph:meno:2775:μή	sec:78.5	a1a5d1742e4c	morpheus	LEMMA: μήτε · conjunction
+morph:meno:2776:τε	sec:78.5	a1a5d1742e4c	morpheus	LEMMA: μήτε · conjunction
+morph:meno:2788:μᾶλλον	sec:78.5	a1a5d1742e4c	morpheus	LEMMA: μάλα · adverb (comparative)
+morph:meno:2845:Μένων	sec:79.1	39f2e4a6f3f7	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:2861:δὲ	sec:79.1	39f2e4a6f3f7	morpheus	LEMMA: μηδέ · adverb
+morph:meno:2931:εἰπεῖν	sec:79.2	441e1ab6eabb	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:2938:εἰπεῖν	sec:79.2	441e1ab6eabb	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:2953:εἰρηκὼς	sec:79.3	618585bf165f	morpheus	LEMMA: λέγω · verb: perfect active participle, nominative singular masculine
+morph:meno:2984:Μένων	sec:79.3	618585bf165f	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:3071:ἄριστε	sec:79.4	65a4cf16c8f2	morpheus	LEMMA: ἀγαθός · adjective: vocative singular masculine (superlative)
+morph:meno:3073:δὲ	sec:79.4	65a4cf16c8f2	morpheus	LEMMA: μηδέ · adverb
+morph:meno:3089:ὁτῳοῦν	sec:79.4	65a4cf16c8f2	morpheus	LEMMA: ὁστισοῦν · relative pronoun: dative singular masculine
+morph:meno:3092:ὁτιοῦν	sec:79.4	65a4cf16c8f2	morpheus	LEMMA PARSE: ὁστισοῦν · relative pronoun: accusative singular neuter
+morph:meno:3211:τοιοῦτόν	sec:80.1	a577c745e6b0	morpheus	PARSE: τοιοῦτος · demonstrative pronoun: accusative singular neuter
 morph:meno:3238:εἴρηκα	sec:80.2	c459a685f13f	morpheus	LEMMA: λέγω · verb: perfect active indicative, 1st person singular
 morph:meno:3251:οὐ	sec:80.2	c459a685f13f	morpheus	LEMMA: οὐδέ · adverb
 morph:meno:3258:εἰπεῖν	sec:80.2	c459a685f13f	morpheus	LEMMA: λέγω · verb: aorist active infinitive
 morph:meno:3267:οὐ	sec:80.2	c459a685f13f	morpheus	LEMMA: οὐδέ · adverb
 morph:meno:3286:Μένων	sec:80.2	c459a685f13f	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
 morph:meno:3292:μάλιστα	sec:80.2	c459a685f13f	morpheus	LEMMA: μάλα · adverb (superlative)
+morph:meno:3300:τίνος	sec:80.3	bb34bd9e09d7	morpheus	PARSE: τίς · interrogative pronoun: genitive singular neuter
+morph:meno:3362:μᾶλλον	sec:80.3	bb34bd9e09d7	morpheus	LEMMA: μάλα · adverb (comparative)
+morph:meno:3386:ᾔδησθα	sec:80.4	fd2e1b86ad70	morpheus	PARSE: οἶδα · verb: pluperfect active indicative, 2nd person singular
+morph:meno:3401:σκέψασθαι	sec:80.4	fd2e1b86ad70	morpheus	LEMMA: σκοπέω · verb: aorist middle infinitive
+morph:meno:3432:μάλιστα	sec:80.4	fd2e1b86ad70	morpheus	LEMMA: μάλα · adverb (superlative)
+morph:meno:3443:ᾔδησθα	sec:80.4	fd2e1b86ad70	morpheus	PARSE: οἶδα · verb: pluperfect active indicative, 2nd person singular
+morph:meno:3449:Μένων	sec:80.5	3b8ffe8fda2a	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:3462:οὔ	sec:80.5	3b8ffe8fda2a	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:3463:τε	sec:80.5	3b8ffe8fda2a	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:3466:οὔ	sec:80.5	3b8ffe8fda2a	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:3467:τε	sec:80.5	3b8ffe8fda2a	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:3471:οὔ	sec:80.5	3b8ffe8fda2a	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:3472:τε	sec:80.5	3b8ffe8fda2a	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:3488:οὔ	sec:80.5	3b8ffe8fda2a	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:3489:τε	sec:80.5	3b8ffe8fda2a	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:3493:οὐ	sec:80.5	3b8ffe8fda2a	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:3494:δὲ	sec:80.5	3b8ffe8fda2a	morpheus	LEMMA: οὐδέ · adverb
 morph:meno:3812:εἶπον	sec:81.5	c5cf93947ef6	morpheus	LEMMA: λέγω · verb: aorist active indicative, 1st person singular
 morph:meno:3814:Μένων	sec:81.5	c5cf93947ef6	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:3843:Δία	sec:82.1	cc9e77979b5e	morpheus	LEMMA PARSE: Ζεύς · noun: accusative singular masculine
+morph:meno:3850:εἶπον	sec:82.1	cc9e77979b5e	morpheus	LEMMA: λέγω · verb: aorist active indicative, 1st person singular
+morph:meno:3885:σαυτοῦ	sec:82.2	ed13ae2090c2	morpheus	LEMMA: σεαυτοῦ · personal pronoun: genitive singular masculine
+morph:meno:3924:εἰπὲ	sec:82.2	ed13ae2090c2	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:3933:τοιοῦτόν	sec:82.2	ed13ae2090c2	morpheus	PARSE: τοιοῦτος · demonstrative pronoun: nominative singular neuter
+morph:meno:3963:τοιοῦτον	sec:82.3	30f5d734a266	morpheus	PARSE: τοιοῦτος · demonstrative pronoun: nominative singular neuter
+morph:meno:3968:ἔλαττον	sec:82.3	30f5d734a266	morpheus	LEMMA: ἐλαχύς · adjective: nominative singular neuter (comparative)
+morph:meno:4011:ἐπειδὴ	sec:82.4	56fdf5418565	morpheus	LEMMA: ἐπειδή · conjunction
+morph:meno:4038:εἰπέ	sec:82.4	56fdf5418565	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:4050:τοιοῦτον	sec:82.4	56fdf5418565	morpheus	PARSE: τοιοῦτος · demonstrative pronoun: nominative singular neuter
+morph:meno:4069:εἰπεῖν	sec:82.4	56fdf5418565	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:4097:Μένων	sec:82.5	e785e0b1d83d	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:4116:ὀκτώπουν	sec:82.5	e785e0b1d83d	morpheus	PARSE: ὀκτώπους · adjective: nominative singular neuter
+morph:meno:4174:ὀκτώπουν	sec:83.1	8a8ef2ccd79c	morpheus	PARSE: ὀκτώπους · adjective: nominative singular neuter
+morph:meno:4204:ὀκτώπουν	sec:83.1	8a8ef2ccd79c	morpheus	PARSE: ὀκτώπους · adjective: nominative singular neuter
+morph:meno:4226:ὀκτώπουν	sec:83.2	a7e4d4b5fdd3	morpheus	PARSE: ὀκτώπους · adjective: accusative singular neuter
+morph:meno:4249:τοσοῦτον	sec:83.2	a7e4d4b5fdd3	morpheus	PARSE: τοσοῦτος · demonstrative pronoun: nominative singular neuter
+morph:meno:4258:τοσοῦτον	sec:83.2	a7e4d4b5fdd3	morpheus	PARSE: τοσοῦτος · demonstrative pronoun: nominative singular neuter
+morph:meno:4261:Δία	sec:83.2	a7e4d4b5fdd3	morpheus	LEMMA PARSE: Ζεύς · noun: accusative singular masculine
+morph:meno:4286:ὀκτώπουν	sec:83.3	adfd47de37b0	morpheus	PARSE: ὀκτώπους · adjective: nominative singular neuter
+morph:meno:4297:τετράπουν	sec:83.3	adfd47de37b0	morpheus	PARSE: τετράπους · adjective: nominative singular neuter
+morph:meno:4301:ἡμισέας	sec:83.3	adfd47de37b0	morpheus	PARSE: ἥμισυς · adjective: genitive singular feminine
+morph:meno:4308:ὀκτώπουν	sec:83.3	adfd47de37b0	morpheus	PARSE: ὀκτώπους · adjective: nominative singular neuter
+morph:meno:4321:μείζονος	sec:83.3	adfd47de37b0	morpheus	PARSE: μέγας · adjective: genitive singular feminine (comparative)
+morph:meno:4327:ἐλάττονος	sec:83.3	adfd47de37b0	morpheus	LEMMA PARSE: ἐλαχύς · adjective: genitive singular feminine (comparative)
+morph:meno:4369:ἐλάττω	sec:83.4	fd8f6ee2f0c9	morpheus	LEMMA: ἐλαχύς · adjective: accusative singular feminine (comparative)
+morph:meno:4449:οὐ	sec:83.5	098cdc769706	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:4457:ὀκτώπουν	sec:83.5	098cdc769706	morpheus	PARSE: ὀκτώπους · adjective: nominative singular neuter
+morph:meno:4467:εἰπεῖν	sec:83.5	098cdc769706	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:4481:Δία	sec:84.1	a52f1943b909	morpheus	LEMMA PARSE: Ζεύς · noun: accusative singular masculine
+morph:meno:4490:Μένων	sec:84.1	a52f1943b909	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:4502:ᾔδει	sec:84.1	a52f1943b909	morpheus	PARSE: οἶδα · verb: pluperfect active indicative, 3rd person singular
+morph:meno:4513:οὐ	sec:84.1	a52f1943b909	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:4514:δὲ	sec:84.1	a52f1943b909	morpheus	LEMMA: οὐδέ · adverb
 morph:meno:4543:οὐ	sec:84.2	2d4a0247d855	morpheus	LEMMA: οὐδέ · adverb
 morph:meno:4551:βέλτιον	sec:84.2	2d4a0247d855	morpheus	LEMMA: ἀγαθός · adverb (comparative)
 morph:meno:4558:ᾔδει	sec:84.2	2d4a0247d855	morpheus	PARSE: οἶδα · verb: pluperfect active indicative, 3rd person singular
 morph:meno:4578:προὔργου	sec:84.2	2d4a0247d855	morpheus	LEMMA PARSE: ἔργον · crasis of πρό + ἔργον · noun: genitive singular neuter
+morph:meno:4659:σκέψαι	sec:84.3	c922d2bcb9b6	morpheus	LEMMA: σκοπέω · verb: aorist middle imperative, 2nd person singular
+morph:meno:4702:τετράπουν	sec:84.4	2b63a2fc90d9	morpheus	PARSE: τετράπους · adjective: nominative singular neuter
+morph:meno:4827:δύο	sec:85.1	7cad6fae9bfa	morpheus	PARSE: δύο · numeral: nominative dual
+morph:meno:4838:ποσάπουν	sec:85.2	e82ad4a6dd3c	morpheus	PARSE: ποσάπους · adjective: nominative singular neuter
+morph:meno:4840:ὀκτώπουν	sec:85.2	e82ad4a6dd3c	morpheus	PARSE: ὀκτώπους · adjective: nominative singular neuter
+morph:meno:4860:διάμετρον	sec:85.2	e82ad4a6dd3c	morpheus	PARSE: διάμετρος · noun: accusative singular feminine
+morph:meno:4866:διάμετρος	sec:85.2	e82ad4a6dd3c	morpheus	PARSE: διάμετρος · noun: nominative singular feminine
+morph:meno:4870:διαμέτρου	sec:85.2	e82ad4a6dd3c	morpheus	PARSE: διάμετρος · noun: genitive singular feminine
+morph:meno:4892:Μένων	sec:85.2	e82ad4a6dd3c	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
 morph:meno:4906:ᾔδει	sec:85.3	978f63ab3e41	morpheus	PARSE: οἶδα · verb: pluperfect active indicative, 3rd person singular
 morph:meno:4968:οὐδενὸς	sec:85.3	978f63ab3e41	morpheus	PARSE: οὐδείς · adjective: genitive singular masculine
+morph:meno:4976:οὐδενὸς	sec:85.4	3078be7041c0	morpheus	PARSE: οὐδείς · adjective: genitive singular masculine
+morph:meno:5049:ταὐτὰ	sec:85.5	3b385efd17fa	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: accusative plural neuter
+morph:meno:5069:ἐπειδὴ	sec:85.5	3b385efd17fa	morpheus	LEMMA: ἐπειδή · conjunction
+morph:meno:5114:ἐμεμαθήκει	sec:86.1	0d6f2bf00254	morpheus	PARSE: μανθάνω · verb: pluperfect active indicative, 3rd person singular
 morph:meno:5220:Μένων	sec:86.2	99e825cc2b1a	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
 morph:meno:5242:βελτίους	sec:86.2	99e825cc2b1a	morpheus	LEMMA: ἀγαθός · adjective: nominative plural masculine (comparative)
 morph:meno:5257:δὲ	sec:86.2	99e825cc2b1a	morpheus	LEMMA: μηδέ · adverb
@@ -51,6 +239,10 @@ morph:meno:5361:ἐσκεψάμεθα	sec:86.4	b02b2ab98221	morpheus	LEMMA: σκ
 morph:meno:5378:ἐπειδὴ	sec:86.4	b02b2ab98221	morpheus	LEMMA: ἐπειδή · conjunction
 morph:meno:5381:σαυτοῦ	sec:86.4	b02b2ab98221	morpheus	LEMMA: σεαυτοῦ · personal pronoun: genitive singular masculine
 morph:meno:5383:οὐ	sec:86.4	b02b2ab98221	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:5470:εἴποι	sec:87.1	410929fa7a0a	morpheus	LEMMA: λέγω · verb: aorist active optative, 3rd person singular
+morph:meno:5479:τοιοῦτον	sec:87.1	410929fa7a0a	morpheus	PARSE: τοιοῦτος · demonstrative pronoun: nominative singular neuter
+morph:meno:5485:προὔργου	sec:87.1	410929fa7a0a	morpheus	LEMMA PARSE: ἔργον · crasis of πρό + ἔργον · noun: genitive singular neuter
+morph:meno:5498:τοιοῦτον	sec:87.1	410929fa7a0a	morpheus	PARSE: τοιοῦτος · demonstrative pronoun: nominative singular neuter
 morph:meno:5531:εἰπεῖν	sec:87.2	7c12d9a0a3c3	morpheus	LEMMA: λέγω · verb: aorist active infinitive
 morph:meno:5554:ἐπειδὴ	sec:87.2	7c12d9a0a3c3	morpheus	LEMMA: ἐπειδή · conjunction
 morph:meno:5557:οὔ	sec:87.2	7c12d9a0a3c3	morpheus	LEMMA: οὔτε · conjunction
@@ -58,19 +250,142 @@ morph:meno:5561:οὔ	sec:87.2	7c12d9a0a3c3	morpheus	LEMMA: οὔτε · conjunc
 morph:meno:5609:νυνδὴ	sec:87.2	7c12d9a0a3c3	morpheus	LEMMA: νυνδή · adverb
 morph:meno:5658:ἀπηλλάγμεθα	sec:87.3	d599f30d5be0	morpheus	LEMMA: ἀπαλλάσσω · verb: perfect middle/passive indicative, 1st person plural
 morph:meno:5676:σκέψασθαι	sec:87.3	d599f30d5be0	morpheus	LEMMA: σκοπέω · verb: aorist middle infinitive
+morph:meno:5780:σκεψώμεθα	sec:87.5	7b1d59f7f2b2	morpheus	LEMMA: σκοπέω · verb: aorist middle subjunctive, 1st person plural
+morph:meno:5807:ταὐτὰ	sec:88.1	47393042c836	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: accusative plural neuter
+morph:meno:5856:σκεψώμεθα	sec:88.1	47393042c836	morpheus	LEMMA: σκοπέω · verb: aorist middle subjunctive, 1st person plural
+morph:meno:5865:εὐμαθίαν	sec:88.1	47393042c836	morpheus	LEMMA: εὐμαθία · noun: accusative singular feminine
+morph:meno:5926:εὐμαθία	sec:88.2	70e74235052f	morpheus	LEMMA: εὐμαθία · noun: nominative singular feminine
+morph:meno:5979:ἐπειδήπερ	sec:88.3	e81ef5f4e71a	morpheus	LEMMA: ἐπειδή · conjunction
+morph:meno:5989:οὔ	sec:88.3	e81ef5f4e71a	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:5990:τε	sec:88.3	e81ef5f4e71a	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:5992:οὔ	sec:88.3	e81ef5f4e71a	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:5993:τε	sec:88.3	e81ef5f4e71a	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:6028:νυνδὴ	sec:88.4	012d226a63fb	morpheus	LEMMA: νυνδή · adverb
+morph:meno:6097:εἰπεῖν	sec:88.5	9aa053416f3f	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:6205:μᾶλλον	sec:89.2	d148636e4972	morpheus	LEMMA: μάλα · adverb (comparative)
+morph:meno:6214:ἐπειδὴ	sec:89.2	d148636e4972	morpheus	LEMMA: ἐπειδή · conjunction
+morph:meno:6230:ἐπειδὴ	sec:89.2	d148636e4972	morpheus	LEMMA: ἐπειδή · conjunction
+morph:meno:6260:Δία	sec:89.3	9d06354f1ca7	morpheus	LEMMA PARSE: Ζεύς · noun: accusative singular masculine
+morph:meno:6319:ἐρῶ	sec:89.4	660f6e3a8f16	morpheus	LEMMA: λέγω · verb: future active indicative, 1st person singular
+morph:meno:6321:Μένων	sec:89.4	660f6e3a8f16	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:6342:σκέψαι	sec:89.4	660f6e3a8f16	morpheus	LEMMA: σκοπέω · verb: aorist middle imperative, 2nd person singular
+morph:meno:6351:εἰπέ	sec:89.4	660f6e3a8f16	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:6355:ὁτιοῦν	sec:89.4	660f6e3a8f16	morpheus	LEMMA PARSE: ὁστισοῦν · relative pronoun: nominative singular neuter
+morph:meno:6374:μή	sec:89.5	779b1d927b35	morpheus	LEMMA: μήτε · conjunction
+morph:meno:6375:τε	sec:89.5	779b1d927b35	morpheus	LEMMA: μήτε · conjunction
+morph:meno:6377:μή	sec:89.5	779b1d927b35	morpheus	LEMMA: μήτε · conjunction
+morph:meno:6378:τε	sec:89.5	779b1d927b35	morpheus	LEMMA: μήτε · conjunction
+morph:meno:6418:μάλιστα	sec:89.5	779b1d927b35	morpheus	LEMMA: μάλα · adverb (superlative)
+morph:meno:6431:Μένων	sec:89.5	779b1d927b35	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
 morph:meno:6465:οὐ	sec:90.1	e816042dffe8	morpheus	LEMMA: οὐδέ · adverb
 morph:meno:6466:δὲ	sec:90.1	e816042dffe8	morpheus	LEMMA: οὐδέ · adverb
 morph:meno:6475:Πολυκράτους	sec:90.1	e816042dffe8	morpheus	LEMMA PARSE: Πολυκράτης · noun: genitive singular masculine
 morph:meno:6496:οὐ	sec:90.1	e816042dffe8	morpheus	LEMMA: οὐδέ · adverb
 morph:meno:6497:δὲ	sec:90.1	e816042dffe8	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:6545:Ἄνυτε	sec:90.2	e4a4805e887f	morpheus	LEMMA PARSE: Ἄνυτος · noun: vocative singular masculine
+morph:meno:6551:σαυτοῦ	sec:90.2	e4a4805e887f	morpheus	LEMMA: σεαυτοῦ · personal pronoun: genitive singular masculine
+morph:meno:6565:σκέψαι	sec:90.2	e4a4805e887f	morpheus	LEMMA: σκοπέω · verb: aorist middle imperative, 2nd person singular
+morph:meno:6611:εἰπέ	sec:90.3	0b300e8e8d80	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:6642:μᾶλλον	sec:90.4	d5d3f1152d59	morpheus	LEMMA: μάλα · adverb (comparative)
+morph:meno:6711:μή	sec:90.5	b36a247e2423	morpheus	LEMMA: μήτε · conjunction
+morph:meno:6712:τε	sec:90.5	b36a247e2423	morpheus	LEMMA: μήτε · conjunction
+morph:meno:6716:μή	sec:90.5	b36a247e2423	morpheus	LEMMA: μήτε · conjunction
+morph:meno:6742:Δία	sec:90.5	b36a247e2423	morpheus	LEMMA PARSE: Ζεύς · noun: accusative singular masculine
+morph:meno:6766:Ἄνυτε	sec:91.1	190ec2ebdaaf	morpheus	LEMMA PARSE: Ἄνυτος · noun: vocative singular masculine
+morph:meno:6875:μή	sec:91.3	e1fd4e21ed3a	morpheus	LEMMA: μήτε · conjunction
+morph:meno:6876:τε	sec:91.3	e1fd4e21ed3a	morpheus	LEMMA: μήτε · conjunction
+morph:meno:6878:μή	sec:91.3	e1fd4e21ed3a	morpheus	LEMMA: μήτε · conjunction
+morph:meno:6879:τε	sec:91.3	e1fd4e21ed3a	morpheus	LEMMA: μήτε · conjunction
+morph:meno:6881:μή	sec:91.3	e1fd4e21ed3a	morpheus	LEMMA: μήτε · conjunction
+morph:meno:6882:τε	sec:91.3	e1fd4e21ed3a	morpheus	LEMMA: μήτε · conjunction
+morph:meno:6884:μή	sec:91.3	e1fd4e21ed3a	morpheus	LEMMA: μήτε · conjunction
+morph:meno:6885:τε	sec:91.3	e1fd4e21ed3a	morpheus	LEMMA: μήτε · conjunction
+morph:meno:6909:Ἄνυτε	sec:91.3	e1fd4e21ed3a	morpheus	LEMMA PARSE: Ἄνυτος · noun: vocative singular masculine
+morph:meno:6918:τοσοῦτον	sec:91.3	e1fd4e21ed3a	morpheus	PARSE: τοσοῦτος · demonstrative pronoun: accusative singular neuter
+morph:meno:6959:πλείω	sec:91.4	a38a43cc43d5	morpheus	LEMMA: πολύς · adjective: accusative plural neuter (comparative)
 morph:meno:7034:πλέον	sec:91.5	5c61791bb3d3	morpheus	LEMMA: πολύς · adverb (comparative)
+morph:meno:7089:φῶμεν	sec:92.1	ad645c2027fa	morpheus	PARSE: φημί · verb: present active subjunctive, 1st person plural
+morph:meno:7124:μᾶλλον	sec:92.1	ad645c2027fa	morpheus	LEMMA: μάλα · adverb (comparative)
+morph:meno:7134:μᾶλλον	sec:92.2	5b355fe73474	morpheus	LEMMA: μάλα · adverb (comparative)
+morph:meno:7142:μάλιστα	sec:92.2	5b355fe73474	morpheus	LEMMA: μάλα · adverb (superlative)
+morph:meno:7157:τοιοῦτόν	sec:92.2	5b355fe73474	morpheus	PARSE: τοιοῦτος · demonstrative pronoun: accusative singular neuter
+morph:meno:7166:Ἄνυτε	sec:92.2	5b355fe73474	morpheus	LEMMA PARSE: Ἄνυτος · noun: vocative singular masculine
+morph:meno:7178:οὐ	sec:92.2	5b355fe73474	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:7179:δὲ	sec:92.2	5b355fe73474	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:7181:Δία	sec:92.2	5b355fe73474	morpheus	LEMMA PARSE: Ζεύς · noun: accusative singular masculine
+morph:meno:7186:οὐδενί	sec:92.2	5b355fe73474	morpheus	PARSE: οὐδείς · adjective: dative singular masculine
+morph:meno:7187:οὐ	sec:92.2	5b355fe73474	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:7247:Ἄνυτε	sec:92.3	8ac8fd9f491d	morpheus	LEMMA PARSE: Ἄνυτος · noun: vocative singular masculine
+morph:meno:7271:Μένων	sec:92.4	42915d531331	morpheus	LEMMA: Μένων · noun: nominative singular masculine
+morph:meno:7287:εἰπὲ	sec:92.4	42915d531331	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:7306:νυνδὴ	sec:92.4	42915d531331	morpheus	LEMMA: νυνδή · adverb
+morph:meno:7327:εἶπον	sec:92.4	42915d531331	morpheus	LEMMA: λέγω · verb: aorist active indicative, 1st person singular
+morph:meno:7346:εἰπὲ	sec:92.5	d2c4b41f0243	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:7351:εἰπὲ	sec:92.5	d2c4b41f0243	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:7374:βελτίω	sec:92.5	d2c4b41f0243	morpheus	LEMMA: ἀγαθός · adjective: accusative singular masculine (comparative)
+morph:meno:7395:οὐδενὸς	sec:92.5	d2c4b41f0243	morpheus	PARSE: οὐδείς · adjective: genitive singular masculine
 morph:meno:7435:Ἄνυτε	sec:93.1	ddb9659c7841	morpheus	LEMMA PARSE: Ἄνυτος · noun: vocative singular masculine
 morph:meno:7477:οὐ	sec:93.1	ddb9659c7841	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:7522:οὐ	sec:93.2	6043ab721f2c	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:7523:δὲ	sec:93.2	6043ab721f2c	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:7536:Μένων	sec:93.2	6043ab721f2c	morpheus	LEMMA: Μένων · noun: nominative singular masculine
+morph:meno:7542:σαυτοῦ	sec:93.2	6043ab721f2c	morpheus	LEMMA: σεαυτοῦ · personal pronoun: genitive singular masculine
+morph:meno:7554:μάλιστα	sec:93.3	d452c4f65496	morpheus	LEMMA: μάλα · adverb (superlative)
+morph:meno:7585:μάλιστα	sec:93.3	d452c4f65496	morpheus	LEMMA: μάλα · adverb (superlative)
+morph:meno:7718:βελτίω	sec:93.5	a4f194f8cae7	morpheus	LEMMA: ἀγαθός · adjective: accusative singular masculine (comparative)
+morph:meno:7743:ἄριστον	sec:93.5	a4f194f8cae7	morpheus	LEMMA: ἀγαθός · adjective: accusative singular masculine (superlative)
 morph:meno:7750:σκεψώμεθα	sec:94.1	93dc4c72e4cc	morpheus	LEMMA: σκοπέω · verb: aorist middle subjunctive, 1st person plural
 morph:meno:7780:βελτίω	sec:94.1	93dc4c72e4cc	morpheus	LEMMA: ἀγαθός · adjective: accusative singular masculine (comparative)
 morph:meno:7783:ὁτουοῦν	sec:94.1	93dc4c72e4cc	morpheus	LEMMA: ὁστισοῦν · relative pronoun: genitive singular masculine
+morph:meno:7820:οὐδενὸς	sec:94.2	1e6a34171727	morpheus	PARSE: οὐδείς · adjective: genitive singular masculine
+morph:meno:7821:χείρους	sec:94.2	1e6a34171727	morpheus	LEMMA: κακός · adjective: accusative plural masculine (comparative)
+morph:meno:7833:οὐδενὸς	sec:94.2	1e6a34171727	morpheus	PARSE: οὐδείς · adjective: genitive singular masculine
+morph:meno:7834:χείρους	sec:94.2	1e6a34171727	morpheus	LEMMA: κακός · adjective: accusative plural masculine (comparative)
+morph:meno:7951:πλεῖστοι	sec:94.4	45cc1418e877	morpheus	LEMMA: πολύς · adjective: nominative plural masculine (superlative)
+morph:meno:8006:Ἄνυτε	sec:94.5	de090fa70fca	morpheus	LEMMA PARSE: Ἄνυτος · noun: vocative singular masculine
 morph:meno:8057:Μένων	sec:95.1	83aefd7bb37f	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
 morph:meno:8101:εἰπέ	sec:95.1	83aefd7bb37f	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:8132:Δία	sec:95.2	5801a1e9412e	morpheus	LEMMA PARSE: Ζεύς · noun: accusative singular masculine
+morph:meno:8147:φῶμεν	sec:95.2	5801a1e9412e	morpheus	PARSE: φημί · verb: present active subjunctive, 1st person plural
+morph:meno:8157:δὲ	sec:95.2	5801a1e9412e	morpheus	LEMMA: μηδέ · adverb
+morph:meno:8182:μάλιστα	sec:95.3	e0b02f0bbda0	morpheus	LEMMA: μάλα · adverb (superlative)
+morph:meno:8209:οὐ	sec:95.3	e0b02f0bbda0	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:8226:ὅπερ	sec:95.3	e0b02f0bbda0	morpheus	LEMMA: ὅς · relative pronoun: accusative singular neuter
+morph:meno:8265:ταὐτὰ	sec:95.4	c56ecbe49baa	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: accusative plural neuter
+morph:meno:8301:συμμίσγῃς	sec:95.5	fa6b9f63eaed	morpheus	LEMMA: συμμείγνυμι · verb: present active subjunctive, 2nd person singular
+morph:meno:8313:διδακτοῦ	sec:95.5	fa6b9f63eaed	morpheus	PARSE: διδακτός · adjective: genitive singular feminine
+morph:meno:8359:σαόφροσιν	sec:96.1	11dc86fb9887	morpheus	PARSE: σώφρων · adjective: dative plural masculine
+morph:meno:8382:εἰπεῖν	sec:96.1	11dc86fb9887	morpheus	LEMMA: λέγω · verb: aorist active infinitive
+morph:meno:8384:ὁτουοῦν	sec:96.1	11dc86fb9887	morpheus	LEMMA: ὁστισοῦν · relative pronoun: genitive singular neuter
+morph:meno:8398:οὐ	sec:96.1	11dc86fb9887	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:8399:δὲ	sec:96.1	11dc86fb9887	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:8434:ὁτουοῦν	sec:96.2	7392bf9f2645	morpheus	LEMMA: ὁστισοῦν · relative pronoun: genitive singular neuter
+morph:meno:8447:μή	sec:96.2	7392bf9f2645	morpheus	LEMMA: μήτε · conjunction
+morph:meno:8448:τε	sec:96.2	7392bf9f2645	morpheus	LEMMA: μήτε · conjunction
+morph:meno:8451:μή	sec:96.2	7392bf9f2645	morpheus	LEMMA: μήτε · conjunction
+morph:meno:8452:τε	sec:96.2	7392bf9f2645	morpheus	LEMMA: μήτε · conjunction
+morph:meno:8476:οὐ	sec:96.3	375156fc5485	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:8477:δὲ	sec:96.3	375156fc5485	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:8489:μή	sec:96.3	375156fc5485	morpheus	LEMMA: μήτε · conjunction
+morph:meno:8490:τε	sec:96.3	375156fc5485	morpheus	LEMMA: μήτε · conjunction
+morph:meno:8492:μή	sec:96.3	375156fc5485	morpheus	LEMMA: μήτε · conjunction
+morph:meno:8493:τε	sec:96.3	375156fc5485	morpheus	LEMMA: μήτε · conjunction
+morph:meno:8498:δὲ	sec:96.3	375156fc5485	morpheus	LEMMA: μηδέ · adverb
+morph:meno:8514:οὐ	sec:96.3	375156fc5485	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:8515:δὲ	sec:96.3	375156fc5485	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:8530:ἐσκέμμεθα	sec:96.4	ca22aa78bb37	morpheus	LEMMA: σκοπέω · verb: perfect middle/passive indicative, 1st person plural
+morph:meno:8539:οὐ	sec:96.4	ca22aa78bb37	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:8556:Μένων	sec:96.4	ca22aa78bb37	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:8576:μᾶλλον	sec:96.4	ca22aa78bb37	morpheus	LEMMA: μάλα · adverb (comparative)
+morph:meno:8591:βελτίους	sec:96.4	ca22aa78bb37	morpheus	LEMMA: ἀγαθός · adjective: accusative plural masculine (comparative)
+morph:meno:8697:ἐρῶ	sec:97.1	f2c7c4286ab6	morpheus	LEMMA: λέγω · verb: future active indicative, 1st person singular
+morph:meno:8708:ἄλλοσε	sec:97.1	f2c7c4286ab6	morpheus	LEMMA: ἄλλοσε · adverb
+morph:meno:8761:χείρων	sec:97.2	49e41123a66b	morpheus	LEMMA: κακός · adjective: nominative singular masculine (comparative)
+morph:meno:8782:χείρων	sec:97.2	49e41123a66b	morpheus	LEMMA: κακός · adjective: nominative singular masculine (comparative)
+morph:meno:8789:νυνδὴ	sec:97.2	49e41123a66b	morpheus	LEMMA: νυνδή · adverb
+morph:meno:8903:εἴπω	sec:97.4	fe797e2aa909	morpheus	LEMMA: λέγω · verb: aorist active subjunctive, 1st person singular
+morph:meno:8906:εἰπέ	sec:97.4	fe797e2aa909	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:meno:8917:οὐ	sec:97.4	fe797e2aa909	morpheus	LEMMA: οὐδέ · adverb
 morph:meno:9032:Μένων	sec:98.1	baa8b69b7211	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
 morph:meno:9067:Δία	sec:98.1	baa8b69b7211	morpheus	LEMMA PARSE: Ζεύς · noun: accusative singular masculine
 morph:meno:9140:χεῖρον	sec:98.2	a4c979f3b74f	morpheus	LEMMA: κακός · adverb (comparative)
@@ -81,14 +396,107 @@ morph:meno:9164:οὐ	sec:98.3	11406d1d0430	morpheus	LEMMA: οὐδέ · adverb
 morph:meno:9165:δὲ	sec:98.3	11406d1d0430	morpheus	LEMMA: οὐδέ · adverb
 morph:meno:9187:ἐπειδὴ	sec:98.3	11406d1d0430	morpheus	LEMMA: ἐπειδή · conjunction
 morph:meno:9208:τούτοιν	sec:98.3	11406d1d0430	morpheus	PARSE: οὗτος · demonstrative pronoun: genitive dual feminine
+morph:meno:9215:οὔ	sec:98.4	60637f97f3f0	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:9216:τε	sec:98.4	60637f97f3f0	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:9218:οὔ	sec:98.4	60637f97f3f0	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:9219:τε	sec:98.4	60637f97f3f0	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:9222:οὔ	sec:98.4	60637f97f3f0	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:9230:αὐτοῖν	sec:98.4	60637f97f3f0	morpheus	PARSE: αὐτός · personal pronoun: genitive dual feminine
+morph:meno:9235:ἐπειδὴ	sec:98.4	60637f97f3f0	morpheus	LEMMA: ἐπειδή · conjunction
+morph:meno:9238:οὐ	sec:98.4	60637f97f3f0	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:9239:δὲ	sec:98.4	60637f97f3f0	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:9247:ἐπειδὴ	sec:98.4	60637f97f3f0	morpheus	LEMMA: ἐπειδή · conjunction
+morph:meno:9269:κἂν	sec:98.4	60637f97f3f0	morpheus	LEMMA: ἄν · crasis of καί + ἄν · particle
+morph:meno:9305:μή	sec:98.5	883f8ddf290f	morpheus	LEMMA: μήτε · conjunction
+morph:meno:9306:τε	sec:98.5	883f8ddf290f	morpheus	LEMMA: μήτε · conjunction
+morph:meno:9309:μή	sec:98.5	883f8ddf290f	morpheus	LEMMA: μήτε · conjunction
+morph:meno:9310:τε	sec:98.5	883f8ddf290f	morpheus	LEMMA: μήτε · conjunction
+morph:meno:9380:ἐπειδὴ	sec:99.1	a15e9e24268c	morpheus	LEMMA: ἐπειδή · conjunction
+morph:meno:9384:οὐ	sec:99.1	a15e9e24268c	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:9420:οὐ	sec:99.2	bcb18bf68f9f	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:9421:δὲ	sec:99.2	bcb18bf68f9f	morpheus	LEMMA: οὐδέ · adverb
+morph:meno:9494:θεομάντεις	sec:99.3	dabec548c52b	morpheus	PARSE: θεόμαντις · noun: nominative plural masculine
+morph:meno:9514:Μένων	sec:99.3	dabec548c52b	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:9542:νυνδὴ	sec:99.3	dabec548c52b	morpheus	LEMMA: νυνδή · adverb
+morph:meno:9555:ἥκιστα	sec:99.4	f78998b0d8b9	morpheus	LEMMA: ἦκα · adverb (superlative)
+morph:meno:9564:ἐπίπνους	sec:99.4	f78998b0d8b9	morpheus	PARSE: ἐπίπνους · adjective: accusative plural masculine
+morph:meno:9590:Μένων	sec:99.4	f78998b0d8b9	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:9628:Μένων	sec:99.5	3aee35d3d79f	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
+morph:meno:9649:οὔ	sec:99.5	3aee35d3d79f	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:9650:τε	sec:99.5	3aee35d3d79f	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:9652:οὔ	sec:99.5	3aee35d3d79f	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:9653:τε	sec:99.5	3aee35d3d79f	morpheus	LEMMA: οὔτε · conjunction
+morph:meno:9711:ταὐτὸν	sec:100.1	6e5940f60a49	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: nominative singular neuter
 morph:meno:9739:Μένων	sec:100.2	38868730a65f	morpheus	LEMMA PARSE: Μένων · noun: vocative singular masculine
 morph:meno:9784:ταὐτὰ	sec:100.2	38868730a65f	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: accusative plural neuter
 morph:meno:9794:Ἄνυτον	sec:100.2	38868730a65f	morpheus	LEMMA PARSE: Ἄνυτος · noun: accusative singular masculine
+lem:meno:70.1:17:τε	sec:70.1	bd1c44c9218b	lemming	lemma: οὔτε · conjunction
+lem:meno:70.1:20:τε	sec:70.1	bd1c44c9218b	lemming	lemma: οὔτε · conjunction
+lem:meno:70.2:59:ἥκιστα	sec:70.2	c2a58185e926	lemming	pos: ἦκα · adverb (superlative)
+lem:meno:71.1:208:δὲ	sec:71.1	7376127b6b39	lemming	lemma: οὐδέ · adverb
+lem:meno:71.3:299:δ’	sec:71.3	b4a725b3c7cb	lemming	lemma: οὐδέ · adverb
+lem:meno:71.3:312:μόνον	sec:71.3	b4a725b3c7cb	lemming	pos: μόνος · adverb
+lem:meno:71.3:320:δ’	sec:71.3	b4a725b3c7cb	lemming	lemma: οὐδέ · adverb
 lem:meno:71.5:500:ἄρρενος	sec:71.5	72e37e19fbbb	lemming	morph: ἄρσην · adjective: genitive singular masculine
+lem:meno:72.4:737:πότερον	sec:72.4	8793e94b33f6	lemming	pos: πότερος · particle
+lem:meno:72.4:741:μόνον	sec:72.4	8793e94b33f6	lemming	pos: μόνος · adverb
+lem:meno:73.1:919:ὁτιοῦν	sec:73.1	eb269864a64a	lemming	pos: ὁστισοῦν · relative pronoun: accusative singular neuter
+lem:meno:73.5:1117:πότερον	sec:73.5	60185b0c1fdb	lemming	pos: πότερος · particle
+lem:meno:73.5:1168:μόνον	sec:73.5	60185b0c1fdb	lemming	pos: μόνος · adverb
+lem:meno:74.2:1300:πότερον	sec:74.2	afa65981a2dd	lemming	pos: πότερος · particle
+lem:meno:74.3:1354:πότερον	sec:74.3	f9c15ee06eae	lemming	pos: πότερος · particle
+lem:meno:74.5:1482:δὲ	sec:74.5	e64fc7151405	lemming	lemma: οὐδέ · adverb
+lem:meno:74.5:1505:δὲ	sec:74.5	e64fc7151405	lemming	lemma: οὐδέ · adverb
+lem:meno:75.1:1538:δὲ	sec:75.1	781d2678899f	lemming	lemma: οὐδέ · adverb
+lem:meno:75.1:1546:δὲ	sec:75.1	781d2678899f	lemming	lemma: οὐδέ · adverb
+lem:meno:75.1:1566:δὲ	sec:75.1	781d2678899f	lemming	lemma: οὐδέ · adverb
+lem:meno:75.3:1701:εἶεν	sec:75.3	3e3d11e14af2	lemming	pos: εἶεν · interjection
+lem:meno:75.4:1784:μόνον	sec:75.4	00c214700180	lemming	pos: μόνος · adverb
+lem:meno:76.5:2143:δ’	sec:76.5	ffb0ab16415a	lemming	lemma: οὐδέ · adverb
+lem:meno:77.4:2356:πότερον	sec:77.4	ec8484baf94f	lemming	pos: πότερος · particle
 lem:meno:78.3:2663:ἄττα	sec:78.3	243a376cadca	lemming	lemma: τις · indefinite pronoun: accusative plural neuter
+lem:meno:78.4:2675:εἶεν	sec:78.4	4df2c0cf9d19	lemming	pos: εἶεν · interjection
+lem:meno:78.4:2693:πότερον	sec:78.4	4df2c0cf9d19	lemming	pos: πότερος · particle
+lem:meno:78.5:2773:τε	sec:78.5	a1a5d1742e4c	lemming	lemma: μήτε · conjunction
+lem:meno:78.5:2776:τε	sec:78.5	a1a5d1742e4c	lemming	lemma: μήτε · conjunction
+lem:meno:79.1:2829:πρότερον	sec:79.1	39f2e4a6f3f7	lemming	pos: πρότερος · adverb (comparative)
+lem:meno:79.1:2861:δὲ	sec:79.1	39f2e4a6f3f7	lemming	lemma: μηδέ · adverb
+lem:meno:79.4:3073:δὲ	sec:79.4	65a4cf16c8f2	lemming	lemma: μηδέ · adverb
+lem:meno:79.4:3092:ὁτιοῦν	sec:79.4	65a4cf16c8f2	lemming	pos: ὁστισοῦν · relative pronoun: accusative singular neuter
+lem:meno:80.1:3211:τοιοῦτόν	sec:80.1	a577c745e6b0	lemming	morph: τοιοῦτος · demonstrative pronoun: accusative singular neuter
 lem:meno:80.2:3252:δ’	sec:80.2	c459a685f13f	lemming	lemma: οὐδέ · adverb
 lem:meno:80.2:3268:δ’	sec:80.2	c459a685f13f	lemming	lemma: οὐδέ · adverb
+lem:meno:80.4:3384:πρότερον	sec:80.4	fd2e1b86ad70	lemming	pos: πρότερος · adverb (comparative)
+lem:meno:80.5:3463:τε	sec:80.5	3b8ffe8fda2a	lemming	lemma: οὔτε · conjunction
+lem:meno:80.5:3467:τε	sec:80.5	3b8ffe8fda2a	lemming	lemma: οὔτε · conjunction
+lem:meno:80.5:3472:τε	sec:80.5	3b8ffe8fda2a	lemming	lemma: οὔτε · conjunction
+lem:meno:80.5:3489:τε	sec:80.5	3b8ffe8fda2a	lemming	lemma: οὔτε · conjunction
+lem:meno:80.5:3494:δὲ	sec:80.5	3b8ffe8fda2a	lemming	lemma: οὐδέ · adverb
+lem:meno:81.3:3700:πρότερον	sec:81.3	913f9c09747e	lemming	pos: πρότερος · adverb (comparative)
+lem:meno:82.2:3933:τοιοῦτόν	sec:82.2	ed13ae2090c2	lemming	morph: τοιοῦτος · demonstrative pronoun: nominative singular neuter
+lem:meno:82.3:3977:δυοῖν	sec:82.3	30f5d734a266	lemming	morph: δύο · numeral: genitive dual
+lem:meno:82.3:3981:δυοῖν	sec:82.3	30f5d734a266	lemming	morph: δύο · numeral: genitive dual
+lem:meno:82.3:3994:δυοῖν	sec:82.3	30f5d734a266	lemming	morph: δύο · numeral: genitive dual
+lem:meno:82.3:4000:μόνον	sec:82.3	30f5d734a266	lemming	pos: μόνος · adverb
+lem:meno:82.3:4006:δυοῖν	sec:82.3	30f5d734a266	lemming	morph: δύο · numeral: genitive dual
+lem:meno:82.4:4013:δυοῖν	sec:82.4	56fdf5418565	lemming	morph: δύο · numeral: genitive dual
+lem:meno:82.4:4021:δυοῖν	sec:82.4	56fdf5418565	lemming	morph: δύο · numeral: genitive dual
+lem:meno:82.4:4024:δυοῖν	sec:82.4	56fdf5418565	lemming	morph: δύο · numeral: genitive dual
+lem:meno:82.5:4081:δυοῖν	sec:82.5	e785e0b1d83d	lemming	morph: δύο · numeral: genitive dual
+lem:meno:83.3:4297:τετράπουν	sec:83.3	adfd47de37b0	lemming	morph: τετράπους · adjective: nominative singular neuter
+lem:meno:83.3:4305:εἶεν	sec:83.3	adfd47de37b0	lemming	pos: εἶεν · interjection
+lem:meno:83.4:4349:δυοῖν	sec:83.4	fd8f6ee2f0c9	lemming	morph: δύο · numeral: genitive dual
+lem:meno:83.5:4450:δ’	sec:83.5	098cdc769706	lemming	lemma: οὐδέ · adverb
+lem:meno:84.1:4514:δὲ	sec:84.1	a52f1943b909	lemming	lemma: οὐδέ · adverb
+lem:meno:84.1:4526:θαρραλέως	sec:84.1	a52f1943b909	lemming	pos: θαρσαλέος · adverb
 lem:meno:84.2:4544:δ’	sec:84.2	2d4a0247d855	lemming	lemma: οὐδέ · adverb
+lem:meno:84.3:4627:πρότερον	sec:84.3	c922d2bcb9b6	lemming	pos: πρότερος · adverb (comparative)
+lem:meno:84.4:4702:τετράπουν	sec:84.4	2b63a2fc90d9	lemming	morph: τετράπους · adjective: nominative singular neuter
+lem:meno:85.1:4827:δύο	sec:85.1	7cad6fae9bfa	lemming	morph: δύο · numeral: nominative dual
+lem:meno:85.1:4832:δυοῖν	sec:85.1	7cad6fae9bfa	lemming	morph: δύο · numeral: genitive dual
+lem:meno:85.2:4860:διάμετρον	sec:85.2	e82ad4a6dd3c	lemming	morph: διάμετρος · noun: accusative singular feminine
+lem:meno:85.2:4866:διάμετρος	sec:85.2	e82ad4a6dd3c	lemming	morph: διάμετρος · noun: nominative singular feminine
+lem:meno:85.2:4870:διαμέτρου	sec:85.2	e82ad4a6dd3c	lemming	morph: διάμετρος · noun: genitive singular feminine
 lem:meno:85.3:4911:πρότερον	sec:85.3	978f63ab3e41	lemming	pos: πρότερος · adverb (comparative)
 lem:meno:86.2:5257:δὲ	sec:86.2	99e825cc2b1a	lemming	lemma: μηδέ · adverb
 lem:meno:86.3:5262:δὲ	sec:86.3	90652f345600	lemming	lemma: μηδέ · adverb
@@ -96,55 +504,73 @@ lem:meno:86.3:5326:πότερον	sec:86.3	90652f345600	lemming	pos: πότερ�
 lem:meno:86.4:5354:μόνον	sec:86.4	b02b2ab98221	lemming	pos: μόνος · adverb
 lem:meno:86.4:5362:πρότερον	sec:86.4	b02b2ab98221	lemming	pos: πρότερος · adverb (comparative)
 lem:meno:86.4:5384:δ’	sec:86.4	b02b2ab98221	lemming	lemma: οὐδέ · adverb
+lem:meno:87.1:5485:προὔργου	sec:87.1	410929fa7a0a	lemming	lemma: ἔργον · crasis of πρό + ἔργον · noun: genitive singular neuter
 lem:meno:87.3:5677:πότερόν	sec:87.3	d599f30d5be0	lemming	pos: πότερος · particle
+lem:meno:88.3:5990:τε	sec:88.3	e81ef5f4e71a	lemming	lemma: οὔτε · conjunction
+lem:meno:88.3:5993:τε	sec:88.3	e81ef5f4e71a	lemming	lemma: οὔτε · conjunction
+lem:meno:89.3:6259:νὴ	sec:89.3	9d06354f1ca7	lemming	pos: νή · particle
+lem:meno:89.3:6280:μόνον	sec:89.3	9d06354f1ca7	lemming	pos: μόνος · adverb
+lem:meno:89.4:6355:ὁτιοῦν	sec:89.4	660f6e3a8f16	lemming	pos: ὁστισοῦν · relative pronoun: nominative singular neuter
+lem:meno:89.4:6358:μόνον	sec:89.4	660f6e3a8f16	lemming	pos: μόνος · adverb
+lem:meno:89.5:6375:τε	sec:89.5	779b1d927b35	lemming	lemma: μήτε · conjunction
+lem:meno:89.5:6378:τε	sec:89.5	779b1d927b35	lemming	lemma: μήτε · conjunction
 lem:meno:90.1:6466:δὲ	sec:90.1	e816042dffe8	lemming	lemma: οὐδέ · adverb
 lem:meno:90.1:6475:Πολυκράτους	sec:90.1	e816042dffe8	lemming	lemma: Πολυκράτης · noun: genitive singular masculine
 lem:meno:90.1:6497:δὲ	sec:90.1	e816042dffe8	lemming	lemma: οὐδέ · adverb
+lem:meno:90.5:6712:τε	sec:90.5	b36a247e2423	lemming	lemma: μήτε · conjunction
+lem:meno:90.5:6717:τ’	sec:90.5	b36a247e2423	lemming	lemma: μήτε · conjunction
+lem:meno:91.3:6867:Ἡράκλεις	sec:91.3	e1fd4e21ed3a	lemming	lemma: Ἡρακλῆς · noun: vocative singular masculine
+lem:meno:91.3:6876:τε	sec:91.3	e1fd4e21ed3a	lemming	lemma: μήτε · conjunction
+lem:meno:91.3:6879:τε	sec:91.3	e1fd4e21ed3a	lemming	lemma: μήτε · conjunction
+lem:meno:91.3:6882:τε	sec:91.3	e1fd4e21ed3a	lemming	lemma: μήτε · conjunction
+lem:meno:91.3:6885:τε	sec:91.3	e1fd4e21ed3a	lemming	lemma: μήτε · conjunction
+lem:meno:91.3:6924:μόνον	sec:91.3	e1fd4e21ed3a	lemming	pos: μόνος · adverb
 lem:meno:91.5:7069:μόνον	sec:91.5	5c61791bb3d3	lemming	pos: μόνος · adverb
+lem:meno:92.1:7077:πρότερον	sec:92.1	ad645c2027fa	lemming	pos: πρότερος · adverb (comparative)
+lem:meno:92.1:7086:πότερον	sec:92.1	ad645c2027fa	lemming	pos: πότερος · particle
+lem:meno:92.2:7157:τοιοῦτόν	sec:92.2	5b355fe73474	lemming	morph: τοιοῦτος · demonstrative pronoun: accusative singular neuter
+lem:meno:92.2:7163:πότερον	sec:92.2	5b355fe73474	lemming	pos: πότερος · particle
+lem:meno:92.2:7179:δὲ	sec:92.2	5b355fe73474	lemming	lemma: οὐδέ · adverb
+lem:meno:92.2:7188:δ’	sec:92.2	5b355fe73474	lemming	lemma: οὐδέ · adverb
+lem:meno:92.5:7383:πότερον	sec:92.5	d2c4b41f0243	lemming	pos: πότερος · particle
 lem:meno:93.1:7478:δ’	sec:93.1	ddb9659c7841	lemming	lemma: οὐδέ · adverb
+lem:meno:93.2:7523:δὲ	sec:93.2	6043ab721f2c	lemming	lemma: οὐδέ · adverb
+lem:meno:93.5:7728:Δί’	sec:93.5	a4f194f8cae7	lemming	lemma: Ζεύς · noun: accusative singular masculine
+lem:meno:95.2:8157:δὲ	sec:95.2	5801a1e9412e	lemming	lemma: μηδέ · adverb
+lem:meno:95.3:8210:δ’	sec:95.3	e0b02f0bbda0	lemming	lemma: οὐδέ · adverb
+lem:meno:95.3:8241:μόνον	sec:95.3	e0b02f0bbda0	lemming	pos: μόνος · adverb
+lem:meno:96.1:8399:δὲ	sec:96.1	11dc86fb9887	lemming	lemma: οὐδέ · adverb
+lem:meno:96.2:8442:Δί’	sec:96.2	7392bf9f2645	lemming	lemma: Ζεύς · noun: accusative singular masculine
+lem:meno:96.2:8448:τε	sec:96.2	7392bf9f2645	lemming	lemma: μήτε · conjunction
+lem:meno:96.2:8452:τε	sec:96.2	7392bf9f2645	lemming	lemma: μήτε · conjunction
+lem:meno:96.3:8477:δὲ	sec:96.3	375156fc5485	lemming	lemma: οὐδέ · adverb
+lem:meno:96.3:8490:τε	sec:96.3	375156fc5485	lemming	lemma: μήτε · conjunction
+lem:meno:96.3:8493:τε	sec:96.3	375156fc5485	lemming	lemma: μήτε · conjunction
+lem:meno:96.3:8498:δὲ	sec:96.3	375156fc5485	lemming	lemma: μηδέ · adverb
+lem:meno:96.3:8515:δὲ	sec:96.3	375156fc5485	lemming	lemma: οὐδέ · adverb
+lem:meno:96.4:8537:πότερόν	sec:96.4	ca22aa78bb37	lemming	pos: πότερος · particle
+lem:meno:96.4:8540:δ’	sec:96.4	ca22aa78bb37	lemming	lemma: οὐδέ · adverb
+lem:meno:96.5:8607:μόνον	sec:96.5	40c728842f43	lemming	pos: μόνος · adverb
+lem:meno:97.2:8737:δ’	sec:97.2	49e41123a66b	lemming	lemma: μηδέ · adverb
 lem:meno:97.3:8803:μόνον	sec:97.3	0dd5b55028d1	lemming	pos: μόνος · adverb
+lem:meno:97.4:8918:δ’	sec:97.4	fe797e2aa909	lemming	lemma: οὐδέ · adverb
 lem:meno:98.1:9065:νὴ	sec:98.1	baa8b69b7211	lemming	pos: νή · particle
 lem:meno:98.3:9157:δὲ	sec:98.3	11406d1d0430	lemming	lemma: οὐδέ · adverb
 lem:meno:98.3:9165:δὲ	sec:98.3	11406d1d0430	lemming	lemma: οὐδέ · adverb
 lem:meno:98.3:9190:μόνον	sec:98.3	11406d1d0430	lemming	pos: μόνος · adverb
+lem:meno:98.4:9216:τε	sec:98.4	60637f97f3f0	lemming	lemma: οὔτε · conjunction
+lem:meno:98.4:9219:τε	sec:98.4	60637f97f3f0	lemming	lemma: οὔτε · conjunction
+lem:meno:98.4:9223:τ’	sec:98.4	60637f97f3f0	lemming	lemma: οὔτε · conjunction
+lem:meno:98.4:9239:δὲ	sec:98.4	60637f97f3f0	lemming	lemma: οὐδέ · adverb
+lem:meno:98.5:9306:τε	sec:98.5	883f8ddf290f	lemming	lemma: μήτε · conjunction
+lem:meno:98.5:9310:τε	sec:98.5	883f8ddf290f	lemming	lemma: μήτε · conjunction
+lem:meno:99.1:9385:δ’	sec:99.1	a15e9e24268c	lemming	lemma: οὐδέ · adverb
+lem:meno:99.2:9394:δυοῖν	sec:99.2	bcb18bf68f9f	lemming	morph: δύο · numeral: genitive dual
+lem:meno:99.2:9421:δὲ	sec:99.2	bcb18bf68f9f	lemming	lemma: οὐδέ · adverb
+lem:meno:99.4:9555:ἥκιστα	sec:99.4	f78998b0d8b9	lemming	pos: ἦκα · adverb (superlative)
+lem:meno:99.5:9650:τε	sec:99.5	3aee35d3d79f	lemming	lemma: οὔτε · conjunction
+lem:meno:99.5:9653:τε	sec:99.5	3aee35d3d79f	lemming	lemma: οὔτε · conjunction
 lem:meno:100.2:9765:πρότερον	sec:100.2	38868730a65f	lemming	pos: πρότερος · adverb (comparative)
-chg:cards:100.2:c22e75c55396	sec:100.2	38868730a65f	change	cards changed since the last check
-chg:cards:71.2:d635123a6658	sec:71.2	30c90ca1e01c	change	cards changed since the last check
-chg:cards:71.5:f85ed96ac3ea	sec:71.5	72e37e19fbbb	change	cards changed since the last check
-chg:cards:73.3:b0e0d038e37d	sec:73.3	a460b5d0b55a	change	cards changed since the last check
-chg:cards:73.4:5360eadb1e88	sec:73.4	cf3e17d542ca	change	cards changed since the last check
-chg:cards:74.4:5fb44a70db3b	sec:74.4	66b7cb237518	change	cards changed since the last check
-chg:cards:77.1:1eb0c77267e8	sec:77.1	5d5bbf352e9f	change	cards changed since the last check
-chg:cards:78.3:00c1925d22bb	sec:78.3	243a376cadca	change	cards changed since the last check
-chg:cards:80.2:332cf801b1f5	sec:80.2	c459a685f13f	change	cards changed since the last check
-chg:cards:81.1:05470c9af1ca	sec:81.1	2aa84aab3a84	change	cards changed since the last check
-chg:cards:81.5:0aa435b091cc	sec:81.5	c5cf93947ef6	change	cards changed since the last check
-chg:cards:84.2:5de5a3258a0e	sec:84.2	2d4a0247d855	change	cards changed since the last check
-chg:cards:85.3:d7d7cad599c7	sec:85.3	978f63ab3e41	change	cards changed since the last check
-chg:cards:86.2:8ebd5a64bc47	sec:86.2	99e825cc2b1a	change	cards changed since the last check
-chg:cards:86.3:7780ac26ab48	sec:86.3	90652f345600	change	cards changed since the last check
-chg:cards:86.4:b98dfc1c1a38	sec:86.4	b02b2ab98221	change	cards changed since the last check
-chg:cards:86.5:13b31e8aadd4	sec:86.5	db8469808815	change	cards changed since the last check
-chg:cards:87.2:61f14e2c1e69	sec:87.2	7c12d9a0a3c3	change	cards changed since the last check
-chg:cards:87.3:b0a4e42747ff	sec:87.3	d599f30d5be0	change	cards changed since the last check
-chg:cards:90.1:b908652ae4f1	sec:90.1	e816042dffe8	change	cards changed since the last check
-chg:cards:91.5:265062d136fe	sec:91.5	5c61791bb3d3	change	cards changed since the last check
-chg:cards:93.1:570d41a46ec9	sec:93.1	ddb9659c7841	change	cards changed since the last check
-chg:cards:94.1:31a0b625afa0	sec:94.1	93dc4c72e4cc	change	cards changed since the last check
-chg:cards:94.3:b7341b130d8e	sec:94.3	70b08b8bf23c	change	cards changed since the last check
-chg:cards:95.1:7e1cef34ba5b	sec:95.1	83aefd7bb37f	change	cards changed since the last check
-chg:cards:97.3:1ccb1c7818c7	sec:97.3	0dd5b55028d1	change	cards changed since the last check
-chg:cards:98.1:8021581d8e88	sec:98.1	baa8b69b7211	change	cards changed since the last check
-chg:cards:98.2:6a59433d29f8	sec:98.2	a4c979f3b74f	change	cards changed since the last check
-chg:cards:98.3:440fb78e6a86	sec:98.3	11406d1d0430	change	cards changed since the last check
-morph:meno:1746:εἴρηται	sec:75.4	00c214700180	morpheus	LEMMA: λέγω · verb: perfect middle/passive indicative, 3rd person singular
-morph:meno:1803:εἰπεῖν	sec:75.4	00c214700180	morpheus	LEMMA: λέγω · verb: aorist active infinitive
-morph:meno:2041:ἐλάττους	sec:76.4	ad2b7db6db98	morpheus	LEMMA: ἐλαχύς · adjective: accusative plural feminine (comparative)
-morph:meno:2071:ἄριστά	sec:76.4	ad2b7db6db98	morpheus	LEMMA: ἀγαθός · adverb (superlative)
-morph:meno:2079:εἰρηκέναι	sec:76.4	ad2b7db6db98	morpheus	LEMMA: λέγω · verb: perfect active infinitive
-morph:meno:2085:εἴρηται	sec:76.4	ad2b7db6db98	morpheus	LEMMA: λέγω · verb: perfect middle/passive indicative, 3rd person singular
-morph:meno:2095:εἰπεῖν	sec:76.4	ad2b7db6db98	morpheus	LEMMA: λέγω · verb: aorist active infinitive
-lem:meno:75.4:1784:μόνον	sec:75.4	00c214700180	lemming	pos: μόνος · adverb
-chg:cards:75.4:aa6c45cbc55f	sec:75.4	00c214700180	change	cards changed since the last check
-chg:cards:76.4:f79049071f74	sec:76.4	ad2b7db6db98	change	cards changed since the last check
-chg:cards:81.2:e87c770044ca	sec:81.2	b5c89a35f760	change	cards changed since the last check
+chg:cards:80.1:e2285363be6d	sec:80.1	a577c745e6b0	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:cards:85.1:f2c93d99cf42	sec:85.1	7cad6fae9bfa	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:cards:97.1:a148f4198341	sec:97.1	f2c7c4286ab6	fixed earlier	no longer reported after the correction: cards changed since the baseline

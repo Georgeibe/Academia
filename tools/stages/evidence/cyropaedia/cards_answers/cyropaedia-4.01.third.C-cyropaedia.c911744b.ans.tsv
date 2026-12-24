@@ -1,0 +1,155 @@
+F1	FIX	θεοὺς ἵλεως ἡγεῖσθαι after ἐπηύξατο
+2.12	mark+ aci: ἐπηύξατο θεοὺς ἵλεως ἡγεῖσθαι	FIX				ἐπηύξατο θεοὺς ... ἡγεῖσθαι
+2.12	θεοὺς	FIX			S	subject of ἡγεῖσθαι
+2.12	τινάς	FIX			S	subject of παρελαύνειν
+F2	FIX	εἶναι depends on οὕτω ... ὡς, not on δοκοῦμεν
+2.13	mark nci: ἱκανοὶ ← δοκοῦμεν @ εἶναι	FIX				εἶναι stands in the ὡς clause of result
+2.13	mark+ nci: δοκοῦμεν παρεσκευάσθαι	FIX				the infinitive with δοκοῦμεν is παρεσκευάσθαι
+F3	FIX	οὕτω ... ὡς = ὥστε
+2.13	mark+ hoste_inf: ὡς#1 εἶναι	FIX				οὕτω παρεσκευάσθαι ὡς ... ἱκανοὶ εἶναι
+F4	FIX	οὕτω ... ὡς = ὥστε
+2.13	mark+ hoste_inf: ὡς#2 ἔσεσθαι	FIX				οὕτω ἔχειν ὡς οὐχ ἡμᾶς ἐφ’ ὑμῖν ἔσεσθαι
+F5	FIX	object of εὖ ποιεῖν; the subject has the nominative ἱκανοί
+2.13	ἡμᾶς#1	FIX			o	object of εὖ ποιεῖν
+F6	FIX	καὶ οἵ "and they", as καὶ ὅς
+2.13	οἳ	FIX		demonstrative pronoun: nominative plural masculine	s	καὶ οἳ ἠρώτων "and they asked"
+2.13	mark+ aci: τὸν ἀποκρίνασθαι	FIX				καὶ τὸν ἀποκρίνασθαι λέγεται
+F7	FIX	subject of ἐγγίγνεσθαι
+2.15	φρίκην	FIX			S	ὥστε φρίκην ἐγγίγνεσθαι
+F8	FIX	subject of ἐγγίγνεσθαι
+2.15	θάρρος	FIX			S	as φρίκην
+F9	FIX	the governing verb is ὄψεσθε, not ηὑρημένων
+2.21	mark perc: τοὺς#4 ← ηὑρημένων @ δυναμένους	FIX				governed by ὄψεσθε
+F10	FIX	ὄψεσθε τοὺς δ’ ... δυναμένους
+2.21	mark+ perc: ὄψεσθε τοὺς#4 δυναμένους	FIX				ὄψεσθε + accusative + participle
+F11	FIX	γέρρα ... πληγὰς ἥκειν under νομιζόντων
+2.22	mark+ aci: γέρρα κοπίδας σαγάρεις πληγὰς ἥκειν	FIX				subjects of ἥκειν
+F12	FIX	same mark as F11
+2.22	γέρρα	FIX			S	subject of ἥκειν
+2.22	κοπίδας	FIX			S	subject of ἥκειν
+2.22	σαγάρεις	FIX			S	subject of ἥκειν
+2.22	πληγὰς	FIX			S	subject of ἥκειν
+2.22	mark art_inf: τὸ @ βιοτεύειν	FIX				τὸ ἀπὸ τοῦδε "from now on" is one adverbial expression; βιοτεύειν depends on βουλόμεθα
+2.22	ἀγαθὸν	FIX			o	object of παρασκευάσασθαι
+2.22	μηδέν	FIX			a	with ἀγαθόν
+F13	FIX	same mark as F14
+F14	FIX	genitive absolute
+2.23	mark+ gen_abs: τῶν#1 ὅπλων ὁρωμένων	FIX				τῶν ὑμετέρων ὅπλων ὁρωμένων
+F15	OK	(ἐκέλευεν ἕκαστον) κελεύειν τοὺς δεκαδάρχους ἕκαστον τῇ δεκάδι παραγγέλλειν: subject and governing verb are right
+2.27	ἑκάστους	FIX			o	object of ἀπέπεμπεν
+F16	FIX	same mark as F17
+F17	FIX	οἴεσθαι δεῖ αὐτοὺς ποιεῖν
+2.28	mark+ aci: οἴεσθαι ποιεῖν αὐτούς	FIX				οἴεσθαι + accusative and infinitive
+2.28	αὐτούς	FIX			S	subject of ποιεῖν
+F18	FIX	condition of the proclamation, future optative after ἐκήρυξεν
+2.32	mark+ obl_opt: ἐκήρυξεν ὅστις ποιήσοι	FIX				ὅστις μὴ ποιήσοι, στερήσεσθαι
+2.32	ἱππέας	FIX			S	subject of περιελαύνειν under ἐκέλευε
+2.32	mark+ aci: ἱππέας περιελαύνειν	FIX				ἐκέλευε τοὺς ἱππέας περιελαύνειν
+2.32	περιέστασαν	FIX		verb: pluperfect active indicative, 3rd person plural		"stood round": ἕστασαν; the aorist is περιέστησαν
+F19	FIX	τοὺς ἐπιτρόπους παρεῖναι after ἐκήρυξε
+2.35	mark+ aci: ἐκήρυξε παρεῖναι ἐπιτρόπους	FIX				ἐκήρυξε παρεῖναι τοὺς ἐπιτρόπους
+2.35	πρεσβύτατον	FIX			S	subject of παρεῖναι understood
+2.35	ἐπίτροπος	FIX			s	"if there was no steward": subject of εἴη
+F20	FIX	ἂν belongs to ὠφελῆσαι
+2.38	mark+ an_inf: ἂν#1 ὠφελῆσαι	FIX				δοκεῖ ἂν ὠφελῆσαι
+F21	FIX	with σίτοις, neuter plural
+2.38	ἐσπουδασμένοις	FIX		verb: perfect middle/passive participle, dative plural neuter		with σίτοις καὶ ποτοῖς
+F22	FIX	the plural of σῖτος is σῖτα
+2.38	σίτοις	FIX		noun: dative plural neuter		σῖτος has the neuter plural σῖτα
+2.38	τοῖς	FIX		article: dative plural neuter		with σίτοις καὶ ποτοῖς
+F23	FIX	extent with ἰσχυροτέρους
+2.38	τοσοῦτον	FIX			d	τοσοῦτον ... ὅσον "so much"; the object is ἡμᾶς understood
+2.38	ἀρίστου	FIX			i	genitive with τυχεῖν
+2.38	mark+ nci: εὐωχία ποιῆσαι	FIX				οὐδ’ (δοκεῖ) ἂν αὕτη ἡ εὐωχία ποιῆσαι
+F24	FIX	τὸ ... χαρίσασθαι
+2.39	mark+ art_inf: τὸ#2 χαρίσασθαι	FIX				τὸ παραχρῆμα τῇ γαστρὶ χαρίσασθαι, parallel to τὸ ἐπιμεληθῆναι
+F25	FIX	same mark as F26
+F26	FIX	the infinitive of ὥστε is φαίνεσθαι
+2.39	mark+ hoste_inf: ἀμελεῖν ὥστε φαίνεσθαι	FIX				οὕτως ἀμελεῖν ὥστε ... ἠριστηκότες φαίνεσθαι
+2.39	mark hoste_inf: ὥστε ← ἀμελεῖν @ εἰδέναι	FIX				εἰδέναι belongs to πρίν
+F27	FIX	πρὶν εἰδέναι
+2.39	mark+ prin: πρὶν εἰδέναι	FIX				πρὶν εἰδέναι πῶς πράττουσιν
+F28	FIX	with αὐτά, the subject
+2.40	πάντα	FIX			a	αὐτὰ πάντα ἀκμάζει
+F29	FIX	object of ἔχομεν
+2.40	τούτους	FIX			o	ἔχομεν πολεμίους ... καὶ τούτους λελυμένους
+2.40	ἄπεισι	FIX	ἄπειμι			"are away": third plural of ἄπειμι (εἰμί); of εἶμι it is ἀπίασι
+F30	FIX	τὸ ... κτήσασθαι
+2.44	mark+ art_inf: τὸ#2 κτήσασθαι	FIX				τὸ ἐκεῖνα κτήσασθαι, taken up by τοῦτο
+2.44	ὄλβον	FIX			o	object of παρέχειν
+F31	FIX	ἂν belongs to ποιεῖν
+2.46	mark+ an_inf: ἂν ποιεῖν	FIX				οὐκ ἂν δοκοῦμεν πρέποντα ποιεῖν
+F32	FIX	subject of γενέσθαι under ποιησαίμεθα
+2.46	τι#2	FIX			S	ποιησαίμεθά τι ἐμποδὼν γενέσθαι
+F33	FIX	object of ποιεῖν
+2.46	πρέποντα	FIX			o	πρέποντα ποιεῖν "to do what is fitting"
+2.46	ἃ	FIX			s	subject of ἄρχει and πείθεται
+F34	FIX	the subject of ὑπομένειν is αὐτοί, not οἱ ἄλλοι
+3.3	mark nci: οἱ#1 ἄλλοι ← ἐδόκουν @ ὑπομένειν	FIX				its subject is αὐτοί
+3.3	mark+ nci: αὐτοὶ ὑπομένειν	FIX				αὐτοὶ δὲ (ἐδόκουν) ὑπομένειν
+F35	FIX	subject, opposed to οἱ ἄλλοι
+3.3	αὐτοὶ	FIX			s	αὐτοὶ δὲ ... ὑπομένειν
+F36	FIX	attribute of ἱππικόν
+3.4	οἰκεῖον	FIX			a	"if the Persians have no cavalry of their own"
+3.4	ἱππικὸν	FIX			s	subject of ἔσται
+3.4	Πέρσαις#2	FIX			i	dative of the possessor with ἔσται
+F37	FIX	ἂν belongs to τρέπεσθαι
+3.5	mark+ an_inf: ἂν#1 τρέπεσθαι	FIX				δοκοῦμεν ἂν τρέπεσθαι
+3.5	ἡμᾶς	FIX			o	object of φοβοῖντο
+F38	FIX	same mark as F39
+F39	FIX	condition with the optative
+3.8	mark+ ei_opt: εἰ βουλοίμεθα	FIX				"if we should wish to set up a cavalry"
+3.8	mark art_inf: τὸ @ διαφέρειν	FIX				τὸ belongs to πᾶν: τὸ πᾶν διαφέρειν "make all the difference"; the infinitive has μὴ οὐχί without article
+3.8	ἱππικόν#1	FIX			S	subject of γενέσθαι
+3.8	οἰκεῖον	FIX			a	attribute of ἱππικόν
+F40	FIX	subject; the predicate is ἡδίων
+3.13	ἱππικὴ	FIX			s	ἱππικὴ ... ἡδίων (ἐστίν)
+F41	FIX	object of συμφέρειν
+3.13	τοῦτο	FIX			o	takes up ὅ τι ὅπλον, object of συμφέρειν
+F42	FIX	predicate; the infinitives are the subject
+3.13	ταὐτό	FIX			n	ταὐτό ἐστιν ἔχειν τε καὶ φέρειν
+3.13	mark art_inf: τὸ @ φέρειν#1	FIX				φέρειν depends on δέῃ; the article belongs to συμφέρειν
+3.13	mark+ art_inf: τὸ συμφέρειν	FIX				τὸ ... τὸν ἵππον τοῦτο συμφέρειν
+3.13	εἴ#1	FIX	εἴτε			split εἴτε ... εἴτε
+3.13	εἴ#2	FIX	εἴτε			split εἴτε ... εἴτε
+F43	FIX	genitive with πλησίον
+3.16	ἀλλήλων	FIX			i	πλησίον ἀλλήλων
+F44	FIX	partitive genitive with πολλῶν
+3.19	ἡδέων	FIX			a	πολλῶν τῶν ... ἡδέων "many of the pleasures"
+3.19	mark gen_abs: πολλῶν ἡδέων @ πεφυκότων	FIX				the genitive depends on ἀπορεῖν / ἀπολαύειν, no absolute construction
+3.19	πολλῶν	FIX			i	genitive with ἀπορεῖν / ἀπολαύειν
+3.19	πεφυκότων	FIX			a	attribute: τῶν ἵπποις πεφυκότων ἡδέων, as τῶν ηὑρημένων ἀγαθῶν
+3.19	mark+ aci: ἱπποκενταύρους ἀπορεῖν	FIX				οἶμαι τοὺς ἱπποκενταύρους ἀπορεῖν
+F45	FIX	predicate of γίγνομαι
+3.20	τί	FIX		interrogative pronoun: nominative singular neuter	n	τί ἄλλο ἢ ἱπποκένταυρος γίγνομαι
+F46	OK	nominative, with the predicate τί
+3.20	ἱπποκένταυρος	FIX			n	predicate of γίγνομαι; the subject is "I"
+3.20	ἀμφιέσομαι	FIX	ἀμφιέννυμι			future middle of ἀμφιέννυμι
+F47	FIX	same mark as F48
+F48	FIX	φασὶν ἵππον δηλοῦν
+3.21	mark+ aci: φασι ἵππον δηλοῦν	FIX				φασι + accusative and infinitive
+3.21	ἵππον	FIX			S	subject of δηλοῦν
+3.21	πολλὰ#1	FIX			o	object of δηλοῦν
+F49	FIX	ὥστε + indicative
+3.23	mark+ hoste_ind: ὥστ’ χρῶνται	FIX				ὥστ’ ἔτι καὶ νῦν χρῶνται
+F50	FIX	same mark as F51
+F51	FIX	indirect question after ἐπυνθάνετο
+4.2	mark+ obl_opt: ἐπυνθάνετο εἰ εἶεν	FIX				ἐπυνθάνετο εἰ σῶοι εἶεν
+F52	FIX	indirect question after ἐπυνθάνετο
+4.4	mark+ obl_opt: ἐπυνθάνετο εἰ οἰκοῖτο#1	FIX				ἐπυνθάνετο εἰ οἰκοῖτο
+F53	FIX	same mark as F52
+F54	FIX	ἰδόντες + accusative + participle
+4.8	mark+ perc: τούτους ζῶντας	FIX				τούτους ζῶντας ἰδόντες
+4.8	mark+ perc: τούτους ἀφεθέντας	FIX				ἰδόντες ... καὶ ἀφεθέντας
+F55	FIX	genitive with ἄρχωσιν
+4.13	ἐκείνων	FIX			i	ὑμεῖς ἐκείνων (ἄρχητε)
+F56	FIX	predicate: hunger is the relish
+5.4	ὄψον#2	FIX			n	ὄψον (εἶναι) τὸν λιμόν
+5.4	λιμόν	FIX			S	subject of (εἶναι)
+5.4	ὄψον#1	FIX			o	object of ἔπεμπον
+F57	FIX	same mark as F58
+F58	FIX	νομίζων ἁλώσεσθαι αὐτόν
+5.5	mark+ aci: νομίζων ἁλώσεσθαι αὐτόν	FIX				νομίζων + accusative and infinitive
+5.5	αὐτόν	FIX			S	subject of ἁλώσεσθαι
+5.5	πολλοὺς	FIX			o	object of διέπεμψε
+END	31	37d515

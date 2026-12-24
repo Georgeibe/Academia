@@ -5,6 +5,7 @@
 2 a form that stands in its own inflection table, but in another cell than the card says (table_check.py, kind CELL): Anabasis, 0 allowed but the listed ones
 3 hidden long vowels in the verb tables (verbs/long_vowels.py), 4 hand corrections of tables and marks applied (table_fix.py, mark_fixes.py)
 6 uninflected words that have one class on the site (tools/word_class.tsv) under another class: the planted errors a reading missed on December 23, 2026 (ὡς, μέντοι) were of this kind
+7 one class for one use (EDITORIAL.md 15): ἰδίᾳ …, τὸ πρῶτον …, προῖκα, πότερον, as far as a program sees it; places read and right all the same: tools/stages/one_class_read.tsv
 5 the reading tool itself (card_read.py): test_card_read.py"""
 import glob, json, os, re, subprocess, sys, tempfile, unicodedata
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'tools'), os.path.join(R, 'tools', 'verbs')]
@@ -17,6 +18,8 @@ SG = set('πρῶτον δεύτερον τρίτον ὕστερον πρότε
 bare = lambda w: ''.join(x for x in unicodedata.normalize('NFD', w.lower()) if not unicodedata.combining(x)).strip('’')     # ῥᾷόν τι, πρῶτόν γε: a second accent hid them
 PL = set('ἥκιστα ἥκιστά τάχιστα κάλλιστα ἄριστα ἥδιστα ῥᾷστα πλεῖστα ἐλάχιστα χείριστα βέλτιστα μέγιστα ὕστατα πρῶτα ἔσχατα ἀσφαλέστατα'.split())
 NEUT = {bare(w) for w in SG | PL}
+EXTENT = {bare(w) for w in 'μέγιστον μέγιστα πλεῖστον πλεῖστα'.split()}
+art = lambda cs, i: bool(i and (cs[i - 1][0] in ('τὸ', 'Τὸ', 'τό', 'τὰ') or i > 1 and cs[i - 1][0] in ('δὲ', 'μὲν', 'γε', 'γὰρ', 'δ’') and cs[i - 2][0] in ('τὸ', 'Τὸ', 'τὰ')))       # the article, also with a particle between
 def members(d):
     """the member against the case: a nominative, or a participle in the genitive or dative, marked object. Not a fault: Parmenides 143.3, words quoted as such (τὸ λέγεσθαι «οὐσία»)"""
     for k, _, a, b in C.sections(d):
@@ -29,6 +32,7 @@ def adverbial(d):
     for k, _, a, b in C.sections(d):
         cs = C.cards(d, a, b)
         for i, c in enumerate(cs):
+            if bare(c[0]) in EXTENT or art(cs, i): continue           # EDITORIAL.md 15, rules 2 and 10: with the article, or as a measure, the neuter stays an adjective, member d
             if bare(c[0]) in NEUT and c[2].startswith('adjective') and 'neuter' in c[2] and c[3] == 'd': yield k, C.nth(cs, i), ' '.join(x[0] for x in cs[max(0, i - 4):i + 4])
 F = os.path.join(R, 'tools', 'stages', 'adverbial_neuters.tsv'); KEPT = {tuple(l.rstrip('\n').split('|')[:3]) for l in open(F, encoding='utf8') if l.strip() and l[0] != '#'} if os.path.exists(F) else set(); seen, odd = [], []
 for f in sorted(glob.glob(os.path.join(R, 'data', '*.json'))):
@@ -55,6 +59,26 @@ for g, a, b in (('ppa', '*κατακλίνων,*κατακλίνουσα,*κατ
     ok(f'long vowel {a} → {b}', V.cell(g, a) == b)
 for prog in ('verbs/long_vowels.py', 'table_fix.py', 'mark_fixes.py'):
     r = subprocess.run([sys.executable, os.path.join(R, 'tools', prog), '--check'], capture_output=True, text=True); ok(prog + ' --check: ' + r.stdout.strip()[-200:], r.returncode == 0)
+# 7 one class for one use (EDITORIAL.md 15): what a program can see of it
+DAT = {bare(w) for w in 'ἰδίᾳ δημοσίᾳ κοινῇ πεζῇ'.split()}
+ORD = {bare(w) for w in 'πρῶτον πρότερον δεύτερον τρίτον ὕστερον'.split()}
+def onecls(d):
+    for k, _, a, b in C.sections(d):
+        cs = C.cards(d, a, b)
+        for i, c in enumerate(cs):
+            w = bare(c[0].rstrip(',.;·'))
+            if w in DAT and c[2].startswith('adjective') and c[3] == 'd': yield k, C.nth(cs, i), 'alone it is an adverb (rule 1)'
+            if w in ORD and art(cs, i) and 'τὰ' not in (cs[i - 1][0], cs[i - 2][0]) and c[2].startswith('adverb') and i + 1 < len(cs) and not re.search('infinitive|participle', ' '.join(x[2] for x in cs[i + 1:i + 5])): yield k, C.nth(cs, i), 'with the article it is an adjective, member d (rule 2)'
+            if w == bare('προῖκα') and c[2].startswith('noun') and c[3] == 'd': yield k, C.nth(cs, i), '"for nothing" is an adverb (rule 11)'
+            if w in (bare('πότερον'), bare('πότερα')) and c[2].startswith('adverb'): yield k, C.nth(cs, i), 'a question word is a particle, "which of two" a pronoun (rule 9)'
+READ7 = {tuple(l.rstrip('\n').split('|')[:3]) for l in open(os.path.join(R, 'tools', 'stages', 'one_class_read.tsv'), encoding='utf8') if l.strip() and l[0] != '#'}
+o7 = [(t, *x) for f in sorted(glob.glob(os.path.join(R, 'data', '*.json'))) for t in [os.path.basename(f)[:-5]] for d in [json.load(open(f, encoding='utf8'))] if isinstance(d, dict) and 'W' in d and 'pages' in d and d.get('R') for x in onecls(d)]
+for x in [x for x in o7 if x[:3] not in READ7][:20]: print('  one class for one use:', *x)
+ok('one class for one use', not [x for x in o7 if x[:3] not in READ7]); ok('the list of places read is up to date', not READ7 - {x[:3] for x in o7})
+P7 = ['definite article: accusative singular neuter', 'adjective: accusative singular neuter', 'adverb', 'adjective: dative singular feminine', 'adjective: accusative singular neuter (comparative)', 'verb: present active infinitive']
+mk = lambda W, r: {'pages': [['1', [['1', ' '.join(w[0] for w in W), [1, len(W)]]]]], 'W': [[w, 0, p] for w, p in W], 'L': [['x']], 'P': [[p] for p in P7], 'R': r}
+for W, r, want in (([('τὸ', 0), ('πρῶτον', 1), ('ἦν', 5)], '-d-', 0), ([('τὸ', 0), ('πρῶτον', 2), ('καὶ', 2)], '-d-', 1), ([('ἰδίᾳ', 3)], 'd', 1), ([('ἰδίᾳ', 2)], 'd', 0), ([('ἰδίᾳ', 3)], 'a', 0), ([('πότερα', 2)], 'd', 1)): ok(f'one class: {W} {r}', len(list(onecls(mk(W, r)))) == want)
+ok('τὸ πρότερον, member d, is no adverbial neuter to be read', not list(adverbial(mk([('τὸ', 0), ('πρότερον', 4)], '-d')))); ok('πρότερον without the article is', len(list(adverbial(mk([('πρότερον', 4)], 'd')))) == 1)
 # 6
 from word_class import wrong
 wc = [(os.path.basename(f)[:-5], d['W'][i][0], i, d['P'][d['W'][i][2]][0], c) for f in sorted(glob.glob(os.path.join(R, 'data', '*.json'))) for d in [json.load(open(f, encoding='utf8'))] if isinstance(d, dict) and 'W' in d for i, c in wrong(d)]

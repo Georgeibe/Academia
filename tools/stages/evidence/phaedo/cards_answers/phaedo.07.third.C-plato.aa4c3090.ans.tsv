@@ -1,0 +1,128 @@
+F1	FIX	εἰ δέ τις λέγοι ..., ἀληθῆ ἂν λέγοι
+99.1	mark+ ei_opt: εἰ#2 ← λέγοι#2 @ λέγοι#1	FIX				εἰ δέ τις λέγοι ... ἀληθῆ ἂν λέγοι
+99.1	mark+ art_inf: τοῦ#2 @ φεύγειν	FIX				πρὸ τοῦ φεύγειν τε καὶ ἀποδιδράσκειν
+F2	FIX	exclamation τὸ μὴ οἷόν τ’ εἶναι διελέσθαι: τὸ goes with εἶναι
+99.2	mark+ art_inf: τὸ#1 οἷόν @ εἶναι	FIX				τὸ γὰρ μὴ διελέσθαι οἷόν τ’ εἶναι
+99.2	mark art_inf: τὸ#1 @ διελέσθαι	FIX				διελέσθαι depends on οἷόν τ’ εἶναι; the infinitive with the article is εἶναι
+F3	FIX	τὸ αἴτιον is the subject, ἄλλο τι the predicate
+99.2	τί	FIX			n	ἄλλο μέν τί ἐστι τὸ αἴτιον "the cause is one thing"
+F4	FIX	τοῦ ... αὐτὰ τεθῆναι; τὴν belongs to δύναμιν, κεῖσθαι is another infinitive
+99.3	mark art_inf: τὴν τοῦ αὐτὰ κεῖσθαι @ τεθῆναι	FIX				right: τοῦ αὐτὰ @ τεθῆναι
+99.3	mark+ art_inf: τοῦ αὐτὰ ← δύναμιν @ τεθῆναι	FIX				τοῦ ὡς οἷόν τε βέλτιστα αὐτὰ τεθῆναι
+F5	FIX	ταύτην οὔτε ζητοῦσιν
+99.3	ταύτην	FIX			o	τὴν ... δύναμιν ..., ταύτην οὔτε ζητοῦσιν: object
+F6	FIX	μαθητὴς ἂν γενοίμην
+99.3	μαθητὴς	FIX			n	μαθητὴς ... ἂν γενοίμην: predicate
+F7	FIX	headword ὁστισοῦν; genitive with μαθητὴς
+99.3	ὁτουοῦν	FIX	ὁστισοῦν		a	μαθητὴς ὁτουοῦν "pupil of anyone"
+F8	FIX	τὴν ... δύναμιν ..., ταύτην ζητοῦσιν
+99.3	δύναμιν	FIX			o	object put first and taken up by ταύτην
+99.3	mark aci: τούτου Ἄτλαντα ← ἡγοῦνται @ ἐξευρεῖν	FIX				Ἄτλαντα is the object: "they think they would find an Atlas"; no accusative subject
+99.3	mark+ an_inf: ἄν ← ἡγοῦνται @ ἐξευρεῖν	FIX				ἡγοῦνται ... ἄν ποτε ... ἐξευρεῖν
+99.3	Ἄτλαντα	FIX			o	ἡγοῦνται Ἄτλαντα ἄν ποτε ἰσχυρότερον ἐξευρεῖν: object of ἐξευρεῖν
+F9	FIX	"lest" after εὐλαβηθῆναι
+99.4	μὴ#1	FIX		conjunction		εὐλαβηθῆναι μὴ πάθοιμι: "lest"
+F10	FIX	accusative of respect with the passive
+99.4	ὄμματα	FIX			d	διαφθείρονται ... τὰ ὄμματα "are ruined in their eyes"
+F11	FIX	"how I have busied myself"
+99.4	ᾗ	FIX			d	ᾗ πεπραγμάτευμαι "in what way": adverbial dative
+F12	FIX	"lest" after ἔδεισα
+99.5	μὴ	FIX		conjunction		ἔδεισα μὴ ... τυφλωθείην: "lest"
+F13	FIX	accusative of respect with the passive
+99.5	ψυχὴν	FIX			d	τὴν ψυχὴν τυφλωθείην "be blinded in my soul"
+F14	FIX	subject of εἶναι
+100.1	ὃν	FIX			S	ὃν ἂν κρίνω ἐρρωμενέστατον εἶναι
+100.1	mark+ aci: ὃν ἐρρωμενέστατον ← κρίνω @ εἶναι	FIX				ὃν ἂν κρίνω ἐρρωμενέστατον εἶναι
+100.1	mark+ aci: τὸν#1 σκοπούμενον ← συγχωρῶ @ σκοπεῖν	FIX				οὐ συγχωρῶ τὸν ἐν λόγοις σκοπούμενον ... σκοπεῖν
+100.1	σκοπούμενον	FIX			S	συγχωρῶ τὸν σκοπούμενον ... σκοπεῖν: accusative subject of the infinitive
+F15	FIX	"I have not stopped at all"
+100.2	οὐδὲν#2	FIX			d	οὐδὲν πέπαυμαι λέγων: adverbial
+F16	FIX	ὡς διδόντος σοι "as I grant it": the subject ἐμοῦ is understood
+100.3	mark+ gen_abs: διδόντος	FIX				ὡς διδόντος (ἐμοῦ) σοι
+F17	FIX	εἴτε ... εἴτε ... εἴτε
+100.4	εἴ#1	FIX	εἴτε		-	εἴτε παρουσία εἴτε κοινωνία: one word
+F18	FIX	εἴτε ... εἴτε ... εἴτε
+100.4	εἴ#2	FIX	εἴτε		-	εἴτε παρουσία εἴτε κοινωνία: one word
+F19	FIX	εἴτε ... εἴτε ... εἴτε
+100.4	εἴ#3	FIX	εἴτε		-	εἴτε ὅπῃ δὴ καὶ ὅπως: one word
+F20	FIX	beside ὅπῃ "in whatever way"
+100.4	ὅπως	FIX		adverb	d	ὅπῃ δὴ καὶ ὅπως: "in whatever way and manner"
+F21	FIX	αἰτίαν ... τοῦ δύο γενέσθαι
+101.3	mark+ art_inf: τοῦ#1 @ γενέσθαι#1	FIX				αἰτίαν τοῦ δύο γενέσθαι
+101.3	mark+ art_inf: τοῦ#2 @ γενέσθαι#2	FIX				αἰτίαν τοῦ δύο γενέσθαι
+101.3	δύο#2	FIX			n	τοῦ δύο γενέσθαι: predicate, as the first
+F22	FIX	οὐκ ἂν φύροιο ..., εἴπερ βούλοιό
+101.5	mark+ ei_opt: εἴπερ#1 ← φύροιο @ βούλοιό	FIX				οὐκ ἂν φύροιο ..., εἴπερ βούλοιό τι εὑρεῖν
+F23	FIX	personal φαίνεται: nominative
+102.4	αὐτὸ	FIX		personal pronoun: nominative singular neuter		φαίνεται αὐτὸ τὸ μέγεθος οὐδέποτ’ ἐθέλειν
+F24	FIX	personal φαίνεται: nominative
+102.4	τὸ#2	FIX		definite article: nominative singular neuter		φαίνεται αὐτὸ τὸ μέγεθος οὐδέποτ’ ἐθέλειν
+F25	FIX	nominative subject of personal φαίνεται, so s
+102.4	μέγεθος#2	FIX		noun: nominative singular neuter	s	φαίνεται αὐτὸ τὸ μέγεθος οὐδέποτ’ ἐθέλειν
+F26	FIX	predicate of the nominative τὸ μέγεθος
+102.4	μέγα	FIX		adjective: nominative singular neuter		ἐθέλειν ἅμα μέγα καὶ σμικρὸν εἶναι
+F27	FIX	predicate of the nominative τὸ μέγεθος
+102.4	σμικρὸν#1	FIX		adjective: nominative singular neuter		ἐθέλειν ἅμα μέγα καὶ σμικρὸν εἶναι
+F28	FIX	still subject of φαίνεται
+102.4	τὸ#3	FIX		definite article: nominative singular neuter		ἀλλὰ καὶ τὸ ἐν ἡμῖν μέγεθος οὐδέποτε προσδέχεσθαι
+F29	FIX	nominative subject of personal φαίνεται, so s
+102.4	μέγεθος#3	FIX		noun: nominative singular neuter	s	ἀλλὰ καὶ τὸ ἐν ἡμῖν μέγεθος οὐδέποτε προσδέχεσθαι
+102.4	mark+ nci: αὐτὸ τὸ#2 μέγεθος#2 ← φαίνεται @ ἐθέλειν#1	FIX				ἐμοὶ φαίνεται αὐτὸ τὸ μέγεθος οὐδέποτ’ ἐθέλειν
+F30	FIX	goes with τὸ μέγεθος, subject of φαίνεται (102.4)
+102.5	δεξάμενον	FIX		verb: aorist middle participle, nominative singular neuter		(φαίνεται τὸ μέγεθος) δεξάμενον τὴν σμικρότητα οὐκ ἐθέλειν
+F31	FIX	predicate of the nominative τὸ μέγεθος
+102.5	ἕτερον	FIX		adjective: nominative singular neuter	n	οὐκ ἐθέλειν εἶναι ἕτερον ἢ ὅπερ ἦν: predicate
+F32	FIX	ὡς δ’ αὕτως = ὡσαύτως δέ
+102.5	ὡς	FIX		adverb	d	ὡς δ’ αὕτως "in the same way"
+F33	FIX	ἐθέλει ... τοὐναντίον γίγνεσθαι: predicate of nominative οὐδὲν
+102.5	τοὐναντίον	FIX		crasis of ὁ + ἐναντίος · adjective: nominative singular neuter	n	οὐδ’ ἄλλο οὐδὲν (ἐθέλει) ἅμα τοὐναντίον γίγνεσθαί τε καὶ εἶναι
+F34	FIX	goes with τὸ μέγεθος, subject of φαίνεται (102.4)
+102.5	ὑπομένον	FIX		verb: present active participle, nominative singular neuter		(φαίνεται τὸ μέγεθος) ὑπομένον ... οὐκ ἐθέλειν
+F35	FIX	the nominatives of this infinitive are αὕτη and ἡ γένεσις
+103.1	mark nci: αὐτὸ τὸ#1 ἐναντίον γένεσις ← ὡμολογεῖτο @ εἶναι#2	FIX				right: αὕτη ἡ γένεσις ← ὡμολογεῖτο @ εἶναι#2
+103.1	mark+ nci: αὕτη ἡ γένεσις ← ὡμολογεῖτο @ εἶναι#2	FIX				ὡμολογεῖτο ... αὕτη εἶναι ἡ γένεσις τοῖς ἐναντίοις
+103.1	αὕτη	FIX			s	nominative subject of an infinitive
+F36	FIX	dative with εἶναι: the opposites have this origin
+103.1	ἐναντίοις	FIX			i	αὕτη εἶναι ἡ γένεσις τοῖς ἐναντίοις: dative with εἶναι
+F37	FIX	ὧν ἐνόντων "through whose presence"
+103.2	mark+ gen_abs: ὧν @ ἐνόντων	FIX				ὧν ἐνόντων ἔχει τὴν ἐπωνυμίαν τὰ ὀνομαζόμενα
+F38	FIX	τόδε only announces the clause; the subject of ἔσεσθαι is χιόνα, accusative
+103.4	mark nci: τόδε ← δοκεῖ @ ἔσεσθαι	FIX				right: aci χιόνα ← δοκεῖ @ ἔσεσθαι
+103.4	mark+ aci: χιόνα#1 ← δοκεῖ @ ἔσεσθαι	FIX				δοκεῖ σοι, οὐδέποτε χιόνα ... ἔτι ἔσεσθαι ὅπερ ἦν
+103.4	mark+ gen_abs: τοῦ#2 ψυχροῦ @ προσιόντος#2	FIX				τὸ πῦρ προσιόντος τοῦ ψυχροῦ
+F39	FIX	ὄντος belongs to τοῦ περιττοῦ; τῆς τριάδος is what it is compared with, drawn into the genitive
+104.1	τριάδος#2	FIX			n	τοῦ περιττοῦ, ὄντος οὐχ ὅπερ τῆς τριάδος: on the predicate side
+104.1	mark gen_abs: τῆς#2 τριάδος#2 @ ὄντος	FIX				ὄντος agrees with τῷ (ὀνόματι) τοῦ περιττοῦ: attributive, not absolute
+F40	FIX	φήσομεν τὰ τρία καὶ ἀπολεῖσθαι
+104.3	mark+ aci: τρία#1 ← φήσομεν @ ἀπολεῖσθαι	FIX				οὐ φήσομεν τὰ τρία καὶ ἀπολεῖσθαι
+104.3	τρία#1	FIX			S	subject of ἀπολεῖσθαι
+104.3	mark prin: πρὶν ← φήσομεν @ ὑπομεῖναι	FIX				ἀπολεῖσθαι πρότερον ..., πρὶν ὑπομεῖναι: governed by ἀπολεῖσθαι
+104.3	mark+ prin: πρὶν ← ἀπολεῖσθαι @ ὑπομεῖναι	FIX				ἀπολεῖσθαι πρότερον ..., πρὶν ὑπομεῖναι
+F41	FIX	εἰ γὰρ ἔροιό με
+105.2	mark+ ei_opt: εἰ @ ἔροιό	FIX				εἰ γὰρ ἔροιό με ..., ἐρῶ
+105.2	ἔροιό	FIX		verb: aorist middle optative, 2nd person singular		ἔροιο belongs to the aorist ἠρόμην
+F42	FIX	ἔστι τι ζωῇ ἐναντίον ἢ οὐδέν: parallel to τι
+105.4	οὐδέν	FIX			s	πότερον ἔστι τι ... ἢ οὐδέν (ἔστιν): subject, as τι
+F43	FIX	answer to τί ὠνομάζομεν;
+105.4	ἀνάρτιον	FIX		adjective: accusative singular neuter		τί ὠνομάζομεν; ἀνάρτιον: predicate accusative
+F44	FIX	answer: ὀνομάζομεν ἄμουσον
+105.5	ἄμουσον	FIX		adjective: accusative singular neuter		(ὀνομάζομεν) ἄμουσον: predicate accusative
+F45	FIX	answer to τί καλοῦμεν;
+105.5	ἀθάνατον#1	FIX		adjective: accusative singular neuter		τί καλοῦμεν; ἀθάνατον: predicate accusative
+F46	FIX	τὸ δὲ (ὀνομάζομεν) ἄδικον
+105.5	τὸ	FIX		definite article: accusative singular neuter		τὸ δὲ "the other": object of the understood ὀνομάζομεν
+F47	FIX	τὸ δὲ (ὀνομάζομεν) ἄδικον
+105.5	ἄδικον	FIX		adjective: accusative singular neuter	n	τὸ δὲ ἄδικον: predicate accusative, as ἄμουσον
+105.5	mark+ aci: τοῦτο ← φῶμεν @ ἀποδεδεῖχθαι	FIX				τοῦτο ἀποδεδεῖχθαι φῶμεν
+105.5	τοῦτο	FIX			S	τοῦτο ἀποδεδεῖχθαι φῶμεν: subject of the passive infinitive
+F48	FIX	"brought something hot against snow"
+106.1	θερμὸν	FIX			o	τις ἐπὶ χιόνα θερμὸν ἐπάγοι: object
+F49	FIX	ὣς δ’ αὔτως = ὡσαύτως δέ
+106.1	ὣς	FIX		adverb	d	ὣς δ’ αὔτως "in the same way"
+F50	OK	noun after a preposition filed o: a class that is left
+F51	FIX	ἐν Ἅιδου is no predicate noun: genitive after a preposition
+107.1	Ἅιδου	FIX			i	ἔσονται ... ἐν Ἅιδου: genitive after ἐν, as in εἰς Ἅιδου
+F52	FIX	ἁπλῆν οἶμον: feminine, subject of φέρειν
+108.1	οἶμόν	FIX		noun: accusative singular feminine	S	ἁπλῆν οἶμόν φησιν ... φέρειν: feminine by ἁπλῆν, subject of the infinitive
+108.1	mark+ aci: ἁπλῆν οἶμόν ← φησιν @ φέρειν	FIX				ἁπλῆν οἶμόν φησιν εἰς Ἅιδου φέρειν
+END	24	f9f0f1

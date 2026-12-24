@@ -1,163 +1,57 @@
 #id	key	fp	source	what
+gram:ean_mood:gorgias:448.2:292:βούλει	sec:448.2	c454f2ff85c8	grammar	ean_mood: βούλει after ἐὰν is parsed "verb: present middle/passive indicative, 2nd person singular" | … οὐδέν ἀλλ’ ἐπειδὴ σὺ βούλει ἀποκρίνου ἐρώτα ἐρωτῶ δή εἰ …
+gram:impf_aor:gorgias:451.1:1214:ἠρόμην	sec:451.1	a74b34abc063	grammar	impf_aor: ἠρόμην (ἔρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 1st person singular" | … σὺ τὴν ἀπόκρισιν ἣν ἠρόμην διαπέρανον ἐπεὶ γὰρ ῥητορικὴ τυγχάνει …
+gram:impf_aor:gorgias:453.3:2147:ἠρόμην	sec:453.3	d1dd1b83df27	grammar	impf_aor: ἠρόμην (ἔρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 1st person singular" | … οὐκ ἂν δικαίως σε ἠρόμην ὁ τὰ ποῖα τῶν ζῴων …
+gram:ean_mood:gorgias:457.2:3374:οἶμαι	sec:457.2	90bb4955feec	grammar	ean_mood: οἶμαι after ἐὰν is parsed "verb: present middle/passive indicative, 1st person singular" | … τῇ ἀγωνίᾳ ἐὰν δὲ οἶμαι ῥητορικὸς γενόμενός τις κᾆτα ταύτῃ …
+gram:impf_aor:gorgias:465.4:5926:ἔκρινε	sec:465.4	dc63ea5937f2	grammar	impf_aor: ἔκρινε (κρίνω) is imperfect and aorist in the paradigm (aia, iia); the card says "verb: imperfect active indicative, 3rd person singular" | … ἀλλ’ αὐτὸ τὸ σῶμα ἔκρινε σταθμώμενον ταῖς χάρισι ταῖς πρὸς …
 gram:neut_pl:gorgias:467.2:6462:ἃ	sec:467.2	95c6a3572ab2	grammar	neut_pl: ἃ (neuter plural subject) near the plural verb βούλονται | … βούλονται οὔ φημι ποιοῦντες ἃ δοκεῖ αὐτοῖς φημί σχέτλιά γε …
-chg:cards:451.2:31bf79000f2d	sec:451.2	baabec921e44	change	cards changed since the baseline
-chg:roles:451.2:55431df642b8	sec:451.2	baabec921e44	change	roles changed since the baseline
-chg:cards:467.2:33fe2adab6c6	sec:467.2	95c6a3572ab2	change	cards changed since the baseline
-chg:roles:467.2:3ce75e67801e	sec:467.2	95c6a3572ab2	change	roles changed since the baseline
-chg:cards:470.1:d47695eb08fe	sec:470.1	adc232863826	change	cards changed since the baseline
-chg:roles:470.1:ba660e7ff6a0	sec:470.1	adc232863826	change	roles changed since the baseline
-chg:cards:470.2:aa4f81f0979f	sec:470.2	cbada5ee6a10	change	cards changed since the baseline
-chg:roles:470.2:a8b7bf412651	sec:470.2	cbada5ee6a10	change	roles changed since the baseline
-chg:cards:478.2:c8a18cc900dc	sec:478.2	990718f99d9e	change	cards changed since the baseline
-chg:roles:478.2:df4a7783515d	sec:478.2	990718f99d9e	change	roles changed since the baseline
-chg:cards:478.5:e47e4832cbaa	sec:478.5	7c9fd54c3483	change	cards changed since the baseline
-chg:roles:478.5:2eac159a3613	sec:478.5	7c9fd54c3483	change	roles changed since the baseline
-chg:cards:481.3:aed27700b53e	sec:481.3	6857eac5e8ee	change	cards changed since the baseline
-chg:roles:481.3:0dab298abaff	sec:481.3	6857eac5e8ee	change	roles changed since the baseline
-chg:cards:491.5:9ed379bc2c8c	sec:491.5	1b3832858fce	change	cards changed since the baseline
-chg:roles:491.5:d17b620dc8c1	sec:491.5	1b3832858fce	change	roles changed since the baseline
-chg:cards:497.1:c8bc5d60db5f	sec:497.1	f3cc085cf252	change	cards changed since the baseline
-chg:roles:497.1:40a1164f4149	sec:497.1	f3cc085cf252	change	roles changed since the baseline
-chg:cards:498.2:d1b4843f4789	sec:498.2	e8575878dd5a	change	cards changed since the baseline
-chg:roles:498.2:55668669fffb	sec:498.2	e8575878dd5a	change	roles changed since the baseline
-chg:cards:498.3:28e5fcb781c4	sec:498.3	b3a6afd6f4f5	change	cards changed since the baseline
-chg:roles:498.3:540e92c7d783	sec:498.3	b3a6afd6f4f5	change	roles changed since the baseline
-chg:cards:500.3:f56d3c42a294	sec:500.3	a977969e2ef0	change	cards changed since the baseline
-chg:roles:500.3:19845c2b8cd6	sec:500.3	a977969e2ef0	change	roles changed since the baseline
-chg:cards:503.4:b503861707df	sec:503.4	eadc59009261	change	cards changed since the baseline
-chg:roles:503.4:0650aa128653	sec:503.4	eadc59009261	change	roles changed since the baseline
-chg:cards:503.5:d7a10688b881	sec:503.5	577dd0e6a46f	change	cards changed since the baseline
-chg:roles:503.5:1112e423e46c	sec:503.5	577dd0e6a46f	change	roles changed since the baseline
-chg:cards:513.3:8f907edb5578	sec:513.3	b16f21474004	change	cards changed since the baseline
-chg:roles:513.3:945d2dc5aaad	sec:513.3	b16f21474004	change	roles changed since the baseline
-chg:cards:519.3:fd56bae6d996	sec:519.3	754e34730e9c	change	cards changed since the baseline
-chg:roles:519.3:080fa7cb8c0b	sec:519.3	754e34730e9c	change	roles changed since the baseline
-chg:cards:448.1:cb265b308c5a	sec:448.1	bcfb1e3477cf	change	cards changed since the last check
-chg:cards:448.4:fd3b0f939eb6	sec:448.4	dc7914333331	change	cards changed since the last check
-chg:roles:448.4:ea228738208e	sec:448.4	dc7914333331	change	roles changed since the last check
-chg:cards:449.4:370fe2e00622	sec:449.4	079d74d5a839	change	cards changed since the last check
-chg:cards:451.5:786edab9ffa7	sec:451.5	dd750569e82a	change	cards changed since the last check
-chg:cards:452.1:c4cb0413c6de	sec:452.1	5a660c990fca	change	cards changed since the last check
-chg:cards:452.5:2cd493c349dc	sec:452.5	355d1ba31c2a	change	cards changed since the last check
-chg:cards:453.2:065bfb666260	sec:453.2	222e81852bc7	change	cards changed since the last check
-chg:cards:455.4:a2e26d727797	sec:455.4	42edb9fa62bb	change	cards changed since the last check
-chg:cards:462.3:db432bd2529c	sec:462.3	fe3b4418c3d5	change	cards changed since the last check
-chg:cards:463.3:a8f9f2644dc7	sec:463.3	17c24abe5d85	change	cards changed since the last check
-chg:cards:465.5:ed1b36614285	sec:465.5	0cc3ed9d2f99	change	cards changed since the last check
-chg:cards:469.2:78c574643c61	sec:469.2	d8bc970335d4	change	cards changed since the last check
-chg:cards:471.2:57c0809ca7ec	sec:471.2	074ec72d8e6f	change	cards changed since the last check
-chg:cards:472.4:365ec70c578e	sec:472.4	c01c6bf18e6b	change	cards changed since the last check
-chg:cards:472.5:ebc8ac339cb8	sec:472.5	78ca1317ade3	change	cards changed since the last check
-chg:cards:473.2:e9a652fcbd78	sec:473.2	6ab004f9810a	change	cards changed since the last check
-chg:cards:474.3:fb4ad24d7ce8	sec:474.3	39e3a5cc3dd4	change	cards changed since the last check
-chg:cards:474.4:3da934d46b6d	sec:474.4	b26b45b6d66b	change	cards changed since the last check
-chg:cards:475.2:a2d7b7e3dfca	sec:475.2	73633a21d5a1	change	cards changed since the last check
-chg:cards:475.4:d60258e24b45	sec:475.4	1b507c68b032	change	cards changed since the last check
-chg:cards:476.2:184d974dbaab	sec:476.2	aee4e53c7768	change	cards changed since the last check
-chg:roles:476.2:26a2e9a9d909	sec:476.2	aee4e53c7768	change	roles changed since the last check
-chg:cards:480.1:a1edcebeb78b	sec:480.1	e304ea2a356d	change	cards changed since the last check
-chg:cards:480.4:696cec9555c6	sec:480.4	dbb48aa31eb4	change	cards changed since the last check
-chg:cards:480.5:2d3f779b2275	sec:480.5	70db164aa9a7	change	cards changed since the last check
-chg:cards:482.1:890672273a59	sec:482.1	1b24cbaaf254	change	cards changed since the last check
-chg:cards:488.3:09de1356527a	sec:488.3	e7ba08833e6c	change	cards changed since the last check
-chg:cards:489.3:2be58d532297	sec:489.3	582fb3144ec4	change	cards changed since the last check
-chg:cards:491.1:d2fdd6e128f9	sec:491.1	1b4339f90a21	change	cards changed since the last check
-chg:cards:493.3:787020f4dd09	sec:493.3	ecddd9c98ff6	change	cards changed since the last check
-chg:cards:494.3:524d8253342b	sec:494.3	3fd94c3d5a87	change	cards changed since the last check
-chg:cards:496.1:ab9678760a8e	sec:496.1	9286b6a7bde9	change	cards changed since the last check
-chg:cards:498.5:7fa3f78f3d98	sec:498.5	930cae928430	change	cards changed since the last check
-chg:cards:499.2:491b5f921a58	sec:499.2	b9d2b500dfca	change	cards changed since the last check
-chg:cards:500.4:e8c59305f289	sec:500.4	a00a498674c3	change	cards changed since the last check
-chg:cards:501.2:e940b9bcda8b	sec:501.2	468e5541127b	change	cards changed since the last check
-chg:cards:501.5:2e88839f851c	sec:501.5	c14f3bf533a1	change	cards changed since the last check
-chg:cards:504.5:eec3418e5993	sec:504.5	a7654764e785	change	cards changed since the last check
-chg:cards:506.4:238335b83c16	sec:506.4	2c1c95a17d96	change	cards changed since the last check
-chg:cards:510.5:587248a47725	sec:510.5	1b22600f8f07	change	cards changed since the last check
-chg:cards:512.3:6e1c70037675	sec:512.3	b4209ae51b6b	change	cards changed since the last check
-chg:cards:512.5:42d61d05c1be	sec:512.5	fdf25193c3f1	change	cards changed since the last check
-chg:cards:513.3:64e8a81bd9d1	sec:513.3	3f0aac73dc59	change	cards changed since the last check
-chg:cards:514.2:b1c0f9355a3a	sec:514.2	43c9cfd3cf07	change	cards changed since the last check
-chg:cards:515.5:69c6583001d0	sec:515.5	5d33c4a5cd8d	change	cards changed since the last check
-chg:cards:517.4:a0ad867d25fe	sec:517.4	3c5a623f48cd	change	cards changed since the last check
-chg:cards:520.5:8c155903c8bf	sec:520.5	015d9401047e	change	cards changed since the last check
-chg:cards:523.4:675877bd2754	sec:523.4	46ac2d85d0d8	change	cards changed since the last check
-chg:cards:524.2:5c3acd255f6a	sec:524.2	65983c1797dc	change	cards changed since the last check
-chg:cards:527.1:826ce88988d7	sec:527.1	94f48336fe95	change	cards changed since the last check
+gram:ean_mood:gorgias:469.4:7293:ἔσται	sec:469.4	67e43abd5b01	grammar	ean_mood: ἔσται after κἂν is parsed "verb: future middle indicative, 3rd person singular" | … κἂν θοιμάτιον διεσχίσθαι διεσχισμένον ἔσται οὕτω μέγα ἐγὼ δύναμαι ἐν …
 gram:ean_mood:gorgias:470.1:7411:δοκεῖ	sec:470.1	bffb96716ecf	grammar	ean_mood: δοκεῖ after ἐὰν is parsed "verb: present active indicative, 3rd person singular" | … ἐὰν μὲν πράττοντι ἃ δοκεῖ ἕπηται τὸ ὠφελίμως πράττειν ἀγαθόν …
+gram:neut_pl:gorgias:470.4:7594:ταῦτα	sec:470.4	c03fe48d4973	grammar	neut_pl: ταῦτα (neuter plural subject) near the plural verb εἰσιν | … εὐδαίμονές εἰσιν τὰ ποῖα ταῦτα Ἀρχέλαον δήπου τοῦτον τὸν Περδίκκου …
+gram:ean_mood:gorgias:473.4:8616:εἶπες	sec:473.4	a200e44234a8	grammar	ean_mood: εἶπες after ἐὰν is parsed "verb: aorist active indicative, 2nd person singular" | … ἐὰν ἀδίκως ἐπιβουλεύων τυραννίδι εἶπες ἔγωγε εὐδαιμονέστερος μὲν τοίνυν οὐδέποτε …
+gram:ean_mood:gorgias:484.1:11966:οἶμαι	sec:484.1	bc84d9312c7f	grammar	ean_mood: οἶμαι after ἐὰν is parsed "verb: present middle/passive indicative, 1st person singular" | … δίκαιον ἐὰν δέ γε οἶμαι φύσιν ἱκανὴν γένηται ἔχων ἀνήρ …
+gram:case_role:gorgias:484.3:12074:βοῦς	sec:484.3	3d6d0211e7e4	grammar	case_role: βοῦς: sentence member = subject of a finite verb, card says "noun: accusative plural common" | … τοῦ δικαίου φύσει καὶ βοῦς καὶ τἆλλα κτήματα εἶναι πάντα …
+gram:case_role:gorgias:484.3:12077:κτήματα	sec:484.3	3d6d0211e7e4	grammar	case_role: κτήματα: sentence member = subject of a finite verb, card says "noun: accusative plural neuter" | … καὶ βοῦς καὶ τἆλλα κτήματα εἶναι πάντα τοῦ βελτίονός τε …
+gram:case_role:gorgias:492.4:14826:ἐπιθυμίας	sec:492.4	f6e3f931d579	grammar	case_role: ἐπιθυμίας: sentence member = subject of a finite verb, card says "noun: accusative plural feminine" | … μοι λέγε τὰς μὲν ἐπιθυμίας φῂς οὐ κολαστέον εἰ μέλλει …
+gram:ean_mood:gorgias:494.5:15515:ἐρωτᾷ	sec:494.5	fdf81a09537b	grammar	ean_mood: ἐρωτᾷ after ἐάν is parsed "verb: present active indicative, 3rd person singular" | … ἐχόμενα τούτοις ἐφεξῆς ἅπαντα ἐρωτᾷ καὶ τούτων τοιούτων ὄντων κεφάλαιον …
 gram:ean_mood:gorgias:502.2:18005:δοκεῖ	sec:502.2	f1cee2c1cc46	grammar	ean_mood: δοκεῖ after ἐάν is parsed "verb: present active indicative, 3rd person singular" | … τε μή ποτέρως σοι δοκεῖ παρεσκευάσθαι ἡ τῶν τραγῳδιῶν ποίησις …
-chg:cards:450.3:737ea4dafed0	sec:450.3	dd2aabd5a8a3	change	cards changed since the last check
-chg:cards:457.4:2478a625ef7a	sec:457.4	d1657de9674f	change	cards changed since the last check
-chg:cards:458.1:f944a8382002	sec:458.1	c658ef33fd6b	change	cards changed since the last check
-chg:cards:464.2:f73d1504fc04	sec:464.2	daf9b8010650	change	cards changed since the last check
-chg:roles:464.2:a546ac90390f	sec:464.2	daf9b8010650	change	roles changed since the last check
-chg:cards:478.5:e72705a139fe	sec:478.5	7b9e3dc78659	change	cards changed since the last check
-chg:cards:489.4:f7e8e7d42caa	sec:489.4	d541046ccab3	change	cards changed since the last check
-chg:cards:493.4:644ec4eec4a2	sec:493.4	69021521d7f7	change	cards changed since the last check
-chg:roles:493.4:a8f3c9655b90	sec:493.4	69021521d7f7	change	roles changed since the last check
-chg:cards:494.2:48dbbcfddbe7	sec:494.2	81bce297db8f	change	cards changed since the last check
-chg:cards:500.4:3f61849ce19b	sec:500.4	3278b7089066	change	cards changed since the last check
-chg:cards:504.1:47cf63b4c262	sec:504.1	ad3c495fd872	change	cards changed since the last check
-chg:roles:504.1:2a1232e566e4	sec:504.1	ad3c495fd872	change	roles changed since the last check
-chg:cards:518.2:fe356584b05e	sec:518.2	c65e479e1aad	change	cards changed since the last check
-chg:roles:518.2:22f26a57d70b	sec:518.2	c65e479e1aad	change	roles changed since the last check
-chg:roles:452.1:857bec10ef06	sec:452.1	4a1ab821b683	change	roles changed since the last check
-chg:roles:453.1:5a7c2f1a87e9	sec:453.1	0c0df32ea07d	change	roles changed since the last check
-chg:roles:456.2:ba9929442e3b	sec:456.2	9d73eae0fc1a	change	roles changed since the last check
-chg:roles:458.2:06e25bb28723	sec:458.2	d90acb269f74	change	roles changed since the last check
-chg:roles:458.4:e5295e79e6e5	sec:458.4	401d614ea41e	change	roles changed since the last check
-chg:roles:459.2:16f43b74a99d	sec:459.2	c07440b3dbf8	change	roles changed since the last check
-chg:roles:459.3:974888b20ad1	sec:459.3	f5ea24ea5d95	change	roles changed since the last check
-chg:roles:460.4:82723b44611f	sec:460.4	be5b8efc8c3f	change	roles changed since the last check
-chg:roles:464.5:11fd53f4d899	sec:464.5	c9200382c1b6	change	roles changed since the last check
-chg:roles:467.1:911afa490d7d	sec:467.1	986f7b9f08ae	change	roles changed since the last check
-chg:roles:468.4:16a631c49678	sec:468.4	d53b0ab46b1e	change	roles changed since the last check
-chg:roles:468.5:1c70a6905124	sec:468.5	d94a3069ce18	change	roles changed since the last check
-chg:roles:469.5:89ec98f77ca5	sec:469.5	cf29e39b93c8	change	roles changed since the last check
-chg:roles:470.1:5fca656b6ef1	sec:470.1	bffb96716ecf	change	roles changed since the last check
-chg:roles:472.1:87c872ed9285	sec:472.1	14f2dad1788b	change	roles changed since the last check
-chg:roles:476.2:59d0597291b9	sec:476.2	40cc5252f5f7	change	roles changed since the last check
-chg:roles:476.3:1265013e8fc0	sec:476.3	ed2c42423263	change	roles changed since the last check
-chg:roles:476.4:05e6f46b3fa9	sec:476.4	fe27e26421e3	change	roles changed since the last check
-chg:roles:480.4:0250c5858f0a	sec:480.4	b63be1e02b60	change	roles changed since the last check
-chg:roles:481.2:ebea9e28c404	sec:481.2	63ffae1bf8e1	change	roles changed since the last check
-chg:roles:481.4:c6875b58fde0	sec:481.4	113739f0e08e	change	roles changed since the last check
-chg:roles:482.2:ef9e4b01eb28	sec:482.2	d067bd0304b9	change	roles changed since the last check
-chg:roles:482.5:acda870ce610	sec:482.5	91b6b0de6f8d	change	roles changed since the last check
-chg:roles:484.5:1d9b16969399	sec:484.5	855f8fed6dd8	change	roles changed since the last check
-chg:roles:485.3:8014bec2bab4	sec:485.3	59184fa9e311	change	roles changed since the last check
-chg:roles:485.5:f6733d152f08	sec:485.5	4b5056529339	change	roles changed since the last check
-chg:roles:487.4:2e5f386f22a7	sec:487.4	14aa765f6200	change	roles changed since the last check
-chg:roles:488.5:1be1672a1985	sec:488.5	dc524adefd78	change	roles changed since the last check
-chg:roles:489.1:60eb42922ed8	sec:489.1	a20041b74804	change	roles changed since the last check
-chg:roles:490.1:51b76f847074	sec:490.1	fe054b253b22	change	roles changed since the last check
-chg:roles:490.2:5321c5b02ee6	sec:490.2	b7df0dbeb593	change	roles changed since the last check
-chg:roles:490.5:26e288e02ac4	sec:490.5	938efe67bcb9	change	roles changed since the last check
-chg:roles:492.2:edf6220e5d41	sec:492.2	6442ee15389b	change	roles changed since the last check
-chg:roles:493.1:634f1921fe38	sec:493.1	ebbc1f775ea2	change	roles changed since the last check
-chg:roles:493.3:ad35ed43c0b4	sec:493.3	c3b07ee15d2c	change	roles changed since the last check
-chg:roles:493.5:061debd10e3c	sec:493.5	b18bc1924033	change	roles changed since the last check
-chg:roles:494.1:84e200e11c4c	sec:494.1	2c328bac33e9	change	roles changed since the last check
-chg:roles:495.2:5396c5b7962c	sec:495.2	0013c29d3525	change	roles changed since the last check
-chg:roles:495.5:b0ac2d8efc1b	sec:495.5	8a5aebe0a40e	change	roles changed since the last check
-chg:roles:496.3:f9c76eaa517f	sec:496.3	149eadacf5ef	change	roles changed since the last check
-chg:roles:498.4:328b9e150321	sec:498.4	13f241f00ac2	change	roles changed since the last check
-chg:roles:499.5:ad7e9e26ccd3	sec:499.5	1c1687d9827f	change	roles changed since the last check
-chg:roles:502.2:4b6540dc6170	sec:502.2	f1cee2c1cc46	change	roles changed since the last check
-chg:roles:503.5:792d2224ea7a	sec:503.5	9ee6a420c997	change	roles changed since the last check
-chg:roles:504.3:fc7ea742db35	sec:504.3	911516afaa64	change	roles changed since the last check
-chg:roles:508.4:0340f49e02d2	sec:508.4	c08e2a1c42f3	change	roles changed since the last check
-chg:roles:508.5:827f8b7faf2a	sec:508.5	b3871116db37	change	roles changed since the last check
-chg:roles:514.4:e722f7e1a5c4	sec:514.4	b49a6b194d70	change	roles changed since the last check
-chg:roles:515.5:79461577e6b0	sec:515.5	11d0df3180d3	change	roles changed since the last check
-chg:roles:516.2:fc84bf9be5f1	sec:516.2	5fa04a3362d6	change	roles changed since the last check
-chg:roles:519.3:7ef7db73383b	sec:519.3	0a423dab80b1	change	roles changed since the last check
-chg:roles:520.4:1acbee5622bf	sec:520.4	65f48ad27ac3	change	roles changed since the last check
-chg:roles:521.3:1cda40daa9b1	sec:521.3	983016c581f9	change	roles changed since the last check
-chg:roles:524.1:491e436252d9	sec:524.1	f536a35cfb1a	change	roles changed since the last check
-chg:roles:524.4:3252adf0cf68	sec:524.4	46ac58945aa2	change	roles changed since the last check
-chg:roles:525.1:da2c4726ed4d	sec:525.1	736463bf9045	change	roles changed since the last check
-chg:roles:525.2:3121edb72a75	sec:525.2	a3f9bfaf73b3	change	roles changed since the last check
-chg:roles:526.4:3824152fb81e	sec:526.4	9effd26a59de	change	roles changed since the last check
-chg:roles:527.1:dcbc3c64fd9a	sec:527.1	c37f061d3f1e	change	roles changed since the last check
-chg:roles:527.2:1f99b65b3c6d	sec:527.2	af7caf6f4db4	change	roles changed since the last check
-chg:roles:458.1:dd2e88026afc	sec:458.1	ccab93634d93	change	roles changed since the last check
+gram:neut_pl:gorgias:504.4:18762:ταῦτα	sec:504.4	0edf9fd724dd	grammar	neut_pl: ταῦτα (neuter plural subject) near the plural verb γίγνονται | … νόμιμοι γίγνονται καὶ κόσμιοι ταῦτα δ’ ἔστιν δικαιοσύνη τε καὶ …
+gram:impf_aor:gorgias:508.2:20005:ἤρου	sec:508.2	4b77d23c33f0	grammar	impf_aor: ἤρου (ἔρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 2nd person singular" | … ἐφ’ οἷς σύ με ἤρου εἰ σπουδάζων λέγοιμι λέγοντα ὅτι …
+gram:ean_mood:gorgias:511.5:21196:ἔλεγον	sec:511.5	79d72abcc098	grammar	ean_mood: ἔλεγον after ἐὰν is parsed "verb: imperfect active indicative, 1st person singular" | … εὐεργεσίας σώσασα ἃ νυνδὴ ἔλεγον καὶ αὐτὸν καὶ παῖδας καὶ …
+gram:case_role:gorgias:512.2:21378:πόλεις	sec:512.2	6251e89ffbff	grammar	case_role: πόλεις: sentence member = subject of a finite verb, card says "noun: accusative plural feminine" | … ἐλάττω ἐνίοτε δύναται σῴζειν πόλεις γὰρ ἔστιν ὅτε ὅλας σῴζει …
+gram:neut_pl:gorgias:516.5:22890:ταῦτ’	sec:516.5	aae78f1fa288	grammar	neut_pl: ταῦτ’ (neuter plural subject) near the plural verb ἐκπίπτουσιν | … τότ’ ἐκπίπτουσιν οὐκ ἔστι ταῦτ’ οὔ τ’ ἐν ἡνιοχείᾳ οὔ …
+gram:case_role:gorgias:523.5:25171:Μίνω	sec:523.5	049b34797b94	grammar	case_role: Μίνω: sentence member = subject of a finite verb, card says "noun: accusative singular masculine" | … μὲν ἐκ τῆς Ἀσίας Μίνω τε καὶ Ῥαδάμανθυν ἕνα δὲ …
+gram:case_role:gorgias:523.5:25174:Ῥαδάμανθυν	sec:523.5	049b34797b94	grammar	case_role: Ῥαδάμανθυν: sentence member = subject of a finite verb, card says "noun: accusative singular masculine" | … Ἀσίας Μίνω τε καὶ Ῥαδάμανθυν ἕνα δὲ ἐκ τῆς Εὐρώπης …
+gram:neut_pl:gorgias:525.3:25662:παραδείγματα	sec:525.3	b6044ee643eb	grammar	neut_pl: παραδείγματα (neuter plural subject) near the plural verb γένωνται | … γένωνται ἐκ τούτων τὰ παραδείγματα γίγνεται καὶ οὗτοι αὐτοὶ μὲν …
+chg:cards:451.2:31bf79000f2d	sec:451.2	baabec921e44	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:451.2:55431df642b8	sec:451.2	baabec921e44	fixed earlier	no longer reported after the correction: roles changed since the baseline
+chg:cards:467.2:33fe2adab6c6	sec:467.2	95c6a3572ab2	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:467.2:3ce75e67801e	sec:467.2	95c6a3572ab2	fixed earlier	no longer reported after the correction: roles changed since the baseline
+chg:cards:470.1:d47695eb08fe	sec:470.1	adc232863826	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:470.1:ba660e7ff6a0	sec:470.1	adc232863826	fixed earlier	no longer reported after the correction: roles changed since the baseline
+chg:cards:470.2:aa4f81f0979f	sec:470.2	cbada5ee6a10	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:470.2:a8b7bf412651	sec:470.2	cbada5ee6a10	fixed earlier	no longer reported after the correction: roles changed since the baseline
+chg:cards:478.2:c8a18cc900dc	sec:478.2	990718f99d9e	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:478.2:df4a7783515d	sec:478.2	990718f99d9e	fixed earlier	no longer reported after the correction: roles changed since the baseline
+chg:cards:478.5:e47e4832cbaa	sec:478.5	7c9fd54c3483	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:478.5:2eac159a3613	sec:478.5	7c9fd54c3483	fixed earlier	no longer reported after the correction: roles changed since the baseline
+chg:cards:481.3:aed27700b53e	sec:481.3	6857eac5e8ee	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:481.3:0dab298abaff	sec:481.3	6857eac5e8ee	fixed earlier	no longer reported after the correction: roles changed since the baseline
+chg:cards:491.5:9ed379bc2c8c	sec:491.5	1b3832858fce	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:491.5:d17b620dc8c1	sec:491.5	1b3832858fce	fixed earlier	no longer reported after the correction: roles changed since the baseline
+chg:cards:497.1:c8bc5d60db5f	sec:497.1	f3cc085cf252	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:497.1:40a1164f4149	sec:497.1	f3cc085cf252	fixed earlier	no longer reported after the correction: roles changed since the baseline
+chg:cards:498.2:d1b4843f4789	sec:498.2	e8575878dd5a	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:498.2:55668669fffb	sec:498.2	e8575878dd5a	fixed earlier	no longer reported after the correction: roles changed since the baseline
+chg:cards:498.3:28e5fcb781c4	sec:498.3	b3a6afd6f4f5	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:498.3:540e92c7d783	sec:498.3	b3a6afd6f4f5	fixed earlier	no longer reported after the correction: roles changed since the baseline
+chg:cards:500.3:f56d3c42a294	sec:500.3	a977969e2ef0	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:500.3:19845c2b8cd6	sec:500.3	a977969e2ef0	fixed earlier	no longer reported after the correction: roles changed since the baseline
+chg:cards:503.4:b503861707df	sec:503.4	eadc59009261	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:503.4:0650aa128653	sec:503.4	eadc59009261	fixed earlier	no longer reported after the correction: roles changed since the baseline
+chg:cards:503.5:d7a10688b881	sec:503.5	577dd0e6a46f	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:503.5:1112e423e46c	sec:503.5	577dd0e6a46f	fixed earlier	no longer reported after the correction: roles changed since the baseline
+chg:cards:513.3:8f907edb5578	sec:513.3	b16f21474004	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:513.3:945d2dc5aaad	sec:513.3	b16f21474004	fixed earlier	no longer reported after the correction: roles changed since the baseline
+chg:cards:519.3:fd56bae6d996	sec:519.3	754e34730e9c	fixed earlier	no longer reported after the correction: cards changed since the baseline
+chg:roles:519.3:080fa7cb8c0b	sec:519.3	754e34730e9c	fixed earlier	no longer reported after the correction: roles changed since the baseline

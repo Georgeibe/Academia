@@ -1,11 +1,11 @@
 {
- "commit": "d961cd12",
+ "commit": "82b81444",
  "data": {
-  "meno.json": "29277a5213be"
+  "meno.json": "8866cedb4cef"
  },
- "date": "2026-12-23",
- "items_sha": "d0b63f91d325",
- "mode": "delta",
+ "date": "2026-12-24",
+ "items_sha": "9ec8f70ee51d",
+ "mode": "full",
  "producers": [
   {
    "checked": 151,
@@ -24,7 +24,7 @@
     "meno": {
      "checked": 151,
      "cmd": "python3 tools/detect_grammar.py meno",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 151,
      "key": null,
@@ -35,15 +35,15 @@
    "program_sha": "2bb98408d47a",
    "reports": {
     "meno": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/meno/A12/meno/grammar.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/meno/A12/meno/grammar.log",
      "sha": "3b9152fa7984"
     }
    },
-   "run_id": "1411fb93b500",
+   "run_id": "5c3ba585aea3",
    "sources": {}
   }
  ],
- "run_id": "1411fb93b500",
+ "run_id": "5c3ba585aea3",
  "snapshot": {
   "cards": {
    "100.1": "7a2ea6011827",
@@ -105,7 +105,7 @@
    "81.1": "05470c9af1ca",
    "81.2": "e87c770044ca",
    "81.3": "8259dce956ef",
-   "81.4": "92b528f546b0",
+   "81.4": "8ade735b14db",
    "81.5": "0aa435b091cc",
    "82.1": "51c144f47c77",
    "82.2": "e7383c21fe5f",

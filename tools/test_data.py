@@ -163,6 +163,19 @@ if _un: warn(f'syntax: {len(_un)} marks not reviewed yet, e.g. {", ".join(_un[:3
 if _stale: warn(f'syntax: {len(_stale)} review lines match no mark (text changed?), e.g. {", ".join(_stale[:3])}')
 if _unp: warn(f'syntax: {len(_unp)} sections without a current parse (no aci / gen_abs there; run tools/parse_texts.py), e.g. {", ".join(_unp[:3])}')
 
+# syntax marks left behind when words were inserted: on December 24, 2026 the marks of four dialogues stood 3, 6, 9 and 11 words too early
+# (gaps filled before tools/insert_tokens.py moved them). A mark names the form it needs; ten in a row on other forms are a shift, not single errors
+FORM_OF_MARK = {'gen_abs': 'participle', 'tygx': 'participle', 'art_inf': 'infinitive', 'aci': 'infinitive', 'nci': 'infinitive', 'hoste_inf': 'infinitive', 'an_inf': 'infinitive', 'pot_opt': 'optative', 'ei_opt': 'optative'}
+def shifted(d, run=10):
+    """first token of the first ten such marks of which seven or more do not stand on their form (nothing → None)"""
+    m = [(c[0], FORM_OF_MARK[c[1]] in d['P'][d['W'][c[0]][2]][0]) for c in sorted(d.get('C') or [], key=lambda c: c[0]) if c[1] in FORM_OF_MARK and d['W'][c[0]][2] is not None]
+    return next((m[i][0] for i in range(len(m) - run + 1) if sum(not ok for _, ok in m[i:i + run]) >= 7), None)
+_t = {'P': [['verb: present active infinitive'], ['particle']], 'W': [['α', 0, i % 3 and 1] for i in range(90)], 'C': [[i, 'aci', [], []] for i in range(0, 60, 3)]}
+if shifted(_t) is not None or shifted({**_t, 'C': [[c[0] + 1, *c[1:]] for c in _t['C']]}) is None: fail('self-test: shifted()')
+for _f in sorted(_g.glob(os.path.join(ROOT, 'data', '*.json'))):
+    _d = json.load(open(_f, encoding='utf8'))
+    if isinstance(_d, dict) and 'W' in _d and 'C' in _d and (_i := shifted(_d)) is not None: fail(f'{os.path.basename(_f)[:-5]}: syntax marks shifted from word {_i} ({_d["W"][_i][0]}) on: constructions.py on the present text shows the right places')
+
 for m in warns[:15]:
     print('WARN', m)
 if len(warns) > 15:

@@ -1,0 +1,162 @@
+F1	FIX	ἂν οἰηθῆναι after οἶμαι
+130.1	mark+ an_inf: ἂν οἰηθῆναι	FIX				οἶμαι οὐδένα ἂν ἄλλως οἰηθῆναι
+F2	FIX	(τὸν ἄνθρωπον εἶναι) ψυχὴν ἢ σῶμα: predicate
+130.1	ψυχὴν	FIX			n	explains τριῶν ἕν τι εἶναι τὸν ἄνθρωπον: predicate
+F3	FIX	as ψυχὴν
+130.1	σῶμα	FIX			n	explains τριῶν ἕν τι εἶναι τὸν ἄνθρωπον: predicate
+F4	FIX	as ψυχὴν
+130.1	συναμφότερον	FIX			n	explains τριῶν ἕν τι εἶναι τὸν ἄνθρωπον: predicate
+130.1	ἄρχον	FIX			S	τὸ τοῦ σώματος ἄρχον ... εἶναι: subject of the infinitive
+130.1	ἄνθρωπον#2	FIX			n	τὸ ἄρχον ὡμολογήσαμεν ἄνθρωπον εἶναι: predicate
+F5	FIX	οὐδεμία μηχανὴ τὸ συναμφότερον ἄρχειν
+130.2	mark+ aci: συναμφότερον#2 ← μηχανὴ @ ἄρχειν	FIX				οὐδεμία μηχανὴ τὸ συναμφότερον ἄρχειν
+130.2	συναμφότερον#2	FIX			S	subject of ἄρχειν
+F6	FIX	see F5
+F7	FIX	μὴ συνάρχοντος τοῦ ἑτέρου
+130.2	mark+ gen_abs: ἑτέρου συνάρχοντος	FIX				μὴ γὰρ συνάρχοντος τοῦ ἑτέρου
+F8	FIX	see F7
+F9	FIX	the one of the two is the body
+130.2	συνάρχοντος	FIX		verb: present active participle, genitive singular neuter		τοῦ ἑτέρου: one of the two parts, τὸ σῶμα
+F10	FIX	with ἑτέρου
+130.2	τοῦ#2	FIX		definite article: genitive singular neuter		τοῦ ἑτέρου: τὸ σῶμα
+F11	FIX	one part of the συναμφότερον: the body
+130.2	ἑτέρου	FIX		adjective: genitive singular neuter		τὸ ἕτερον of soul and body, i.e. σῶμα
+130.2	τοῦτο	FIX			s	ἔστι τοῦτο ἄνθρωπος: subject
+130.2	ἄνθρωπος	FIX			n	ἔστι τοῦτο ἄνθρωπος: predicate
+F12	FIX	οἶμαι is parenthetic; the infinitive depends on λείπεται
+130.3	mark aci: μηδὲν#1 αὔτ’ ← οἶμαι @ εἶναι	FIX				governed by λείπεται, not by the parenthetic οἶμαι
+F13	FIX	wrong governor: see F12
+F14	FIX	λείπεται αὐτὸ μηδὲν εἶναι
+130.3	mark+ aci: αὔτ’ μηδὲν#1 ← λείπεται @ εἶναι	FIX				λείπεται ἢ μηδὲν αὔτ’ εἶναι
+130.3	μηδὲν#1	FIX			n	μηδὲν αὔτ’ εἶναι "that it is nothing": predicate
+F15	FIX	λείπεται τὸν ἄνθρωπον μηδὲν ἄλλο συμβαίνειν
+130.3	mark+ aci: ἄνθρωπον μηδὲν#2 ← λείπεται @ συμβαίνειν	FIX				λείπεται ... μηδὲν ἄλλο τὸν ἄνθρωπον συμβαίνειν ἢ ψυχήν
+130.3	ἄνθρωπον	FIX			S	subject of συμβαίνειν
+130.3	μηδὲν#2	FIX			n	μηδὲν ἄλλο συμβαίνειν ἢ ψυχήν "turn out to be nothing but soul": predicate
+130.3	ψυχήν	FIX			n	μηδὲν ἄλλο ἢ ψυχήν: predicate
+F16	FIX	see F15
+130.3	τί	FIX			n	εἴπερ τί ἐστι "if it is anything": predicate
+130.3	ἄνθρωπος#1	FIX			n	οὔτε σῶμα οὔτε τὸ συναμφότερόν ἐστιν ἄνθρωπος: predicate
+F17	FIX	"what it is"
+130.4	ὅτι#2	FIX			n	αὐτὸ ἕκαστον ἐσκέμμεθα ὅ τι ἐστί: predicate
+130.4	αὐτό	FIX			o	σκεπτέον αὐτὸ τὸ αὐτό: object of the verbal adjective
+F18	FIX	τοῦτο is the subject
+130.5	ψυχή	FIX			n	τοῦτο δέ ἐστιν ἡ ψυχή: "this is the soul"
+F19	FIX	split οὔτε ... οὔτε
+131.2	θ’	FIX	οὔτε	conjunction		οὔθ’ ἑαυτὸν οὔτε τὰ ἑαυτοῦ
+131.2	οὔ#2	FIX	οὔτε	conjunction		οὔθ’ ἑαυτὸν οὔτε τὰ ἑαυτοῦ
+131.2	μαθήματα	FIX			n	δοκοῦσιν εἶναι ... οὐκ ἀνδρὸς ἀγαθοῦ μαθήματα: predicate of αὗται αἱ τέχναι
+F20	FIX	ὁ ... ἐρῶν: subject of οἴχεται
+131.3	ἐρῶν	FIX			s	ὁ μὲν τοῦ σώματός σου ἐρῶν ... οἴχεται
+F21	FIX	ὁ ... ἐρῶν: subject of ἄπεισιν
+131.4	ἐρῶν	FIX			s	ὁ δὲ τῆς ψυχῆς ἐρῶν οὐκ ἄπεισιν
+F22	FIX	"of what is yours"
+131.5	τῶν	FIX		definite article: genitive plural neuter		οἱ δ’ ἄλλοι τῶν σῶν (ἐρασταί), taken up by τὰ δὲ σὰ λήγει
+F23	FIX	"of what is yours", not of you
+131.5	σῶν	FIX		adjective: genitive plural neuter		μόνος ἐραστὴς σός, οἱ δ’ ἄλλοι τῶν σῶν· τὰ δὲ σὰ λήγει
+131.5	ὥρας	FIX			i	λήγει ὥρας: genitive governed by λήγω
+F24	FIX	αὐτὸν is the object of θεάσασθαι
+132.1	mark aci: αὐτὸν ← χρὴ @ θεάσασθαι	FIX				αὐτὸν = ὁ δῆμος, whom one must see stripped: object
+132.1	αὐτὸν	FIX			o	ἀποδύντα χρὴ αὐτὸν θεάσασθαι: the δῆμος is looked at
+F25	FIX	wrong: see F24
+F26	FIX	the participle with λάθωμεν is ἐπιμελόμενοι
+132.2	mark tygx: σφαλέντες ← λάθωμεν	FIX				σφαλέντες is circumstantial ("having missed this"); λάθωμεν goes with ἐπιμελόμενοι
+F27	FIX	wrong: see F26
+F28	FIX	λάθωμεν ἑτέρου τινὸς ἐπιμελόμενοι
+132.2	mark+ tygx: ἐπιμελόμενοι ← λάθωμεν	FIX				λάθωμεν ἑτέρου τινὸς ἐπιμελόμενοι
+F29	FIX	see F28
+F30	FIX	ἐπιμελέομαι governs the genitive
+132.2	ἡμῶν#1	FIX			i	ἐπιμεληθεῖμεν ἡμῶν αὐτῶν
+F31	FIX	"something else"
+132.2	ἑτέρου	FIX		adjective: genitive singular neuter		ἑτέρου τινὸς ἐπιμελόμενοι ἀλλ’ οὐχ ἡμῶν: some other thing, opposed to τούτου
+132.2	ὃ	FIX			n	ὃ γὰρ ἐσμέν "what we are": predicate
+F32	FIX	verbal adjective with ἐστί understood
+132.3	βλεπτέον	FIX			n	εἰς τοῦτο βλεπτέον (ἐστίν): predicate
+F33	FIX	verbal adjective with ἐστί understood, no finite verb
+132.3	παραδοτέον	FIX			n	τὴν ἐπιμέλειαν παραδοτέον (ἐστίν): predicate
+F34	FIX	verbal adjective with ἐστί understood
+132.3	ἐπιμελητέον	FIX			n	ψυχῆς ἐπιμελητέον (ἐστίν): predicate
+F35	FIX	see F36
+F36	FIX	ὑποπτεύω τοῦτο τὸ γράμμα λέγειν
+132.4	mark+ aci: γράμμα ← ὑποπτεύω @ λέγειν	FIX				ὅ γε ὑποπτεύω λέγειν ἡμῖν τοῦτο τὸ γράμμα
+132.4	mark+ aci: γράμμα συμβουλεύειν	FIX				ὑποπτεύω ... καὶ συμβουλεύειν ἡμῖν τοῦτο τὸ γράμμα
+132.4	γράμμα	FIX			S	subject of λέγειν and συμβουλεύειν; ὅ is the object
+F37	FIX	"an example of it seems to exist in few places"
+132.4	παράδειγμα	FIX			s	κινδυνεύει οὐδὲ πολλαχοῦ εἶναι παράδειγμα αὐτοῦ: subject
+F38	FIX	εἰ βλέποι, οὐκ ὄψεται
+133.1	mark+ ei_opt: εἰ βλέποι	FIX				εἰ δέ γ’ εἰς ἄλλο βλέποι ..., οὐκ ὄψεται
+F39	FIX	see F38
+F40	FIX	τυγχάνει ἐγγιγνομένη
+133.2	mark+ tygx: ἐγγιγνομένη ← τυγχάνει#1	FIX				ἐν ᾧ τυγχάνει ἡ ὀφθαλμοῦ ἀρετὴ ἐγγιγνομένη
+F41	FIX	see F40
+F42	FIX	verbal adjective with ἐστί understood, no finite verb
+133.2	βλεπτέον#1	FIX			n	εἰς ὀφθαλμὸν αὐτῷ βλεπτέον (ἐστίν): predicate
+F43	FIX	verbal adjective with ἐστί understood, no finite verb
+133.2	βλεπτέον#2	FIX			n	εἰς ψυχὴν αὐτῇ βλεπτέον (ἐστίν): predicate
+133.2	τοῦτό	FIX			s	ἔστι δὲ τοῦτό που ὄψις: subject
+133.2	ὄψις	FIX			n	ἔστι δὲ τοῦτό που ὄψις: predicate
+F44	FIX	τὸ εἰδέναι τε καὶ φρονεῖν
+133.3	mark+ art_inf: τὸ#1 εἰδέναι#1	FIX				περὶ ὃ τὸ εἰδέναι τε καὶ φρονεῖν ἐστιν
+133.3	mark+ art_inf: τὸ#1 φρονεῖν	FIX				τὸ εἰδέναι τε καὶ φρονεῖν: second infinitive
+F45	FIX	"what is more divine": subject of ἐστί
+133.3	ὅτι	FIX			s	ὅ τι ἐστὶ τῆς ψυχῆς θειότερον: subject, predicate θειότερον
+F46	FIX	χράομαι governs the dative
+133.3	ἐνόπτρῳ	FIX			i	ἐκείνῳ καλλίστῳ ἐνόπτρῳ χρῴμεθ’ ἂν
+133.3	ἐκείνῳ	FIX		demonstrative pronoun: dative singular masculine	i	takes up εἰς τὸν θεὸν: "use him as the finest mirror"
+133.3	mark+ pot_opt: ἂν#3 γιγνώσκοιμεν	FIX				οὕτως ἂν μάλιστα ὁρῷμεν καὶ γιγνώσκοιμεν
+133.3	mark art_inf: τὸ#3 αὑτὸν @ γιγνώσκειν	FIX				αὑτὸν is the object, not the subject; right words: τὸ#3 @ γιγνώσκειν
+133.3	αὑτὸν	FIX			o	τὸ γιγνώσκειν αὑτὸν "knowing oneself": object
+F47	FIX	Ἀλκιβιάδην is the object of γιγνώσκοντα, τὰ Ἀλκιβιάδου of γιγνώσκειν
+133.4	mark aci: Ἀλκιβιάδην τὰ#1 Ἀλκιβιάδου#1 ← φαίνεται#1 @ γιγνώσκειν	FIX				both are objects; the subject is μὴ γιγνώσκοντα "one who does not know Alcibiades"
+F48	FIX	μὴ γιγνώσκοντα ... γιγνώσκειν
+133.4	mark+ aci: γιγνώσκοντα γιγνώσκειν	FIX				ἀδύνατον μὴ γιγνώσκοντα Ἀλκιβιάδην τὰ Ἀλκιβιάδου γιγνώσκειν
+F49	FIX	object of γιγνώσκοντα
+133.4	Ἀλκιβιάδην	FIX			o	μὴ γιγνώσκοντα Ἀλκιβιάδην "not knowing Alcibiades"
+133.4	ἡμέτερα#1	FIX			o	οὐδ’ ἄρα τὰ ἡμέτερα (γιγνώσκειν): object
+133.4	ἡμέτερα#3	FIX			o	εἰ μηδὲ τὰ ἡμέτερα (γιγνώσκομεν): object
+F50	FIX	εἴσεται ὅ τι πράττει
+134.1	ὅτι	FIX			o	object of πράττει
+134.1	σώφρων	FIX			n	ἐὰν μή τις σώφρων ᾖ: predicate
+134.1	ἀγαθὸς	FIX			n	ἐὰν μή τις ... ἀγαθὸς ᾖ: predicate
+F51	FIX	ἄν belongs to δύναιτο
+134.3	mark pot_opt: ἄν @ ἔχοι	FIX				ὃ μὴ ἔχοι: relative clause without ἄν, optative beside δύναιτο ἄν
+F52	FIX	wrong: see F51
+F53	FIX	verbal adjective with ἐστί understood, no finite verb
+134.3	κτητέον	FIX			n	σοὶ κτητέον (ἐστὶν) ἀρετήν: predicate
+F54	FIX	verbal adjective with ἐστί understood, no finite verb
+134.3	μεταδοτέον	FIX			n	ἀρετῆς σοι μεταδοτέον (ἐστίν): predicate
+F55	FIX	τῶν τῆς πόλεως: possessive
+134.3	πόλεως#2	FIX			a	τῶν τῆς πόλεως "the things of the city": attribute of τῶν, as αὑτοῦ in τῶν αὑτοῦ
+F56	FIX	verbal adjective with ἐστί understood, no finite verb
+134.3	παρασκευαστέον	FIX			n	ἐξουσίαν παρασκευαστέον (ἐστίν): predicate
+F57	FIX	ἐγγυήσασθαι ὑμᾶς εὐδαιμονήσειν
+134.5	mark+ aci: ὑμᾶς#1 εὐδαιμονήσειν	FIX				ὑμᾶς ἐθέλω ἐγγυήσασθαι ἦ μὴν εὐδαιμονήσειν
+F58	FIX	ἐξουσίας οὔσης δρᾶν
+134.5	mark+ gen_abs: ἐξουσίας οὔσης	FIX				νοσοῦντι ἐξουσίας οὔσης δρᾶν ὃ βούλεται
+F59	FIX	see F58
+F60	FIX	ὡς τὰ εἰκότα (ἐστίν), as ὡς τὸ εἰκός in 135.1
+134.5	τὰ	FIX		definite article: nominative plural neuter		ὡς τὰ εἰκότα "as is likely": nominative like ὡς τὸ εἰκός
+F61	FIX	the case is wrong, the member s stays
+134.5	εἰκότα	FIX		verb: perfect active participle, nominative plural neuter		ὡς τὰ εἰκότα (ἐστίν): nominative like ὡς τὸ εἰκός
+F62	FIX	ᾧ ἂν ἐξουσία ᾖ: possessor
+134.5	ὧι	FIX			i	ᾧ ἐξουσία ᾖ: dative with εἶναι
+134.5	ὅμοια	FIX			o	ὅμοια τούτοις πράξετε: object
+134.5	ἐγγυητής	FIX			n	ἀσφαλὴς γὰρ εἶ ἐγγυητής: predicate
+F63	FIX	διαφθαρῆναι τὸ σῶμα
+135.1	mark+ aci: σῶμα διαφθαρῆναι	FIX				(τὸ συμβησόμενον) διαφθαρῆναι τὸ σῶμα
+135.1	σῶμα	FIX			S	subject of the passive διαφθαρῆναι
+F64	FIX	εἴ τῳ ἐξουσία εἴη: possessor
+135.1	τῳ	FIX			i	εἴ τῳ ἐξουσία εἴη: dative with εἶναι
+F65	FIX	split οὔτε ... οὔτε
+135.2	θ’	FIX	οὔτε	conjunction		οὔθ’ αὑτῷ οὔτε τῇ πόλει
+135.2	οὔ#1	FIX	οὔτε	conjunction		οὔθ’ αὑτῷ οὔτε τῇ πόλει
+F66	FIX	as ἀνδρί
+135.2	παιδί	FIX			i	ἄμεινον ἀνδρί, οὐ μόνον παιδί: same dative as ἀνδρί
+135.2	ἄμεινον#2	FIX			s	τό γ’ ἄμεινον καὶ κάλλιον; "the better is also finer": subject
+135.2	κάλλιον#2	FIX			s	τὸ δὲ κάλλιον πρεπωδέστερον: subject
+F67	FIX	βουλοίμην ἄν σε διατελέσαι
+135.5	mark+ aci: σε ← βουλοίμην @ διατελέσαι	FIX				βουλοίμην ἄν σε καὶ διατελέσαι
+F68	FIX	see F67
+F69	FIX	ἀπιστέω governs the dative
+135.5	φύσει	FIX			i	τῇ σῇ φύσει ἀπιστῶν
+END	23	5b575e
