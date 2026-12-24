@@ -51,11 +51,6 @@ morph:statesman:6102:τίνι	sec:276.4	1abdcaccff71	morpheus	PARSE: τίς · i
 morph:statesman:6279:μείζονι	sec:277.2	6c2c3aece40b	morpheus	PARSE: μέγας · adjective: dative singular neuter (comparative)
 morph:statesman:6464:ταὐτὰ	sec:278.1	6f41353cc9b5	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: accusative plural neuter
 morph:statesman:6500:ταὐτὰ	sec:278.1	6f41353cc9b5	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: accusative plural neuter
-morph:statesman:6704:ἰδεῖν	sec:278.5	7e18c2fac68f	morpheus	LEMMA: ὁράω · verb: aorist active infinitive
-morph:statesman:6723:ταὐτὸν	sec:278.5	7e18c2fac68f	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: accusative singular neuter
-morph:statesman:6726:ἐλαττόνων	sec:278.5	7e18c2fac68f	morpheus	LEMMA PARSE: ἐλαχύς · adjective: genitive plural neuter (comparative)
-morph:statesman:6741:ὕπαρ	sec:278.5	7e18c2fac68f	morpheus	PARSE: ὕπαρ · noun: nominative singular neuter
-morph:statesman:6743:ὀνείρατος	sec:278.5	7e18c2fac68f	morpheus	LEMMA: ὄναρ · noun: genitive singular neuter
 morph:statesman:6870:ταὐτὸν	sec:279.3	c46e166f5e91	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: accusative singular neuter
 morph:statesman:6877:μάλιστα	sec:279.3	c46e166f5e91	morpheus	LEMMA: μάλα · adverb (superlative)
 morph:statesman:6898:εἶπες	sec:279.3	c46e166f5e91	morpheus	LEMMA: λέγω · verb: aorist active indicative, 2nd person singular
@@ -152,7 +147,6 @@ lem:statesman:270.4:4113:γεραίτερον	sec:270.4	04eaa86c320b	lemming	mor
 lem:statesman:275.1:5595:δὲ	sec:275.1	1c50ca67807d	lemming	lemma: οὐδέ · adverb
 lem:statesman:276.3:6028:διενοήθημεν	sec:276.3	e7f7600f1b6c	lemming	lemma: διανοέω · verb: aorist passive indicative, 1st person plural
 lem:statesman:278.1:6484:ῥᾷστον	sec:278.1	6f41353cc9b5	lemming	degree: ῥᾴδιος · adjective: nominative singular neuter (superlative)
-lem:statesman:278.5:6726:ἐλαττόνων	sec:278.5	7e18c2fac68f	lemming	morph: ἐλαχύς · adjective: genitive plural neuter (comparative)
 lem:statesman:280.1:7054:προσείπωμεν	sec:280.1	23e4443ed0ef	lemming	lemma: προσλέγω · verb: aorist active subjunctive, 1st person plural
 lem:statesman:281.3:7463:πότερον	sec:281.3	45cf45fb8256	lemming	pos: πότερος · particle
 lem:statesman:281.3:7476:διωρισμένος	sec:281.3	45cf45fb8256	lemming	lemma: διορίζω · verb: perfect middle/passive participle, nominative singular masculine
@@ -659,3 +653,9 @@ lem:statesman:306.3:15422:πότερον	sec:306.3	cf98c12af572	lemming	pos: π�
 lem:statesman:307.3:15765:τ’	sec:307.3	700fdad003d9	lemming	lemma: οὔτε · conjunction
 chg:cards:261.5:67d9c43e1264	sec:261.5	4b01876cbaaf	change	cards changed since the last check
 chg:cards:288.2:58bb0b15aa7c	sec:288.2	d615af43c4ca	change	cards changed since the last check
+morph:statesman:6704:ἰδεῖν	sec:278.5	81c50ff33c85	morpheus	LEMMA: ὁράω · verb: aorist active infinitive
+morph:statesman:6723:ταὐτὸν	sec:278.5	81c50ff33c85	morpheus	LEMMA: αὐτός · crasis of ὁ + αὐτός · personal pronoun: accusative singular neuter
+morph:statesman:6726:ἐλαττόνων	sec:278.5	81c50ff33c85	morpheus	LEMMA PARSE: ἐλαχύς · adjective: genitive plural neuter (comparative)
+morph:statesman:6741:ὕπαρ	sec:278.5	81c50ff33c85	morpheus	PARSE: ὕπαρ · noun: nominative singular neuter
+lem:statesman:278.5:6726:ἐλαττόνων	sec:278.5	81c50ff33c85	lemming	morph: ἐλαχύς · adjective: genitive plural neuter (comparative)
+chg:cards:278.5:1b0008256c70	sec:278.5	81c50ff33c85	change	cards changed since the last check

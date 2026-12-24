@@ -39,6 +39,7 @@ def kind(form, cells, k):
 def decided():
     """tools/nominal_variants.tsv: (lemma, form, parse) → kind. A form that is right though its cell does not have it (epic, Doric, crasis, the accent of an edition …). Kind OPEN is no decision: the form stays in the list of suspects"""
     p = os.path.join(R, 'tools/nominal_variants.tsv'); return {tuple(l.split('\t')[:3]): l.split('\t')[3] for l in open(p, encoding='utf8') if l.strip() and l[0] != '#'} if os.path.exists(p) else {}
+SEEN = set()      # every (lemma, form, parse) that its table does not have, decided or not
 def survey(texts):
     V = {k: v for k, v in decided().items() if v != 'OPEN'}; T = Tables(); n = collections.Counter(); out = {}; none = collections.Counter()
     for t in texts:
@@ -48,6 +49,7 @@ def survey(texts):
             if r[6] in ('NOTABLE', 'DEGREE'): n[r[6]] += 1; none[r[5].split(':')[0].split(' (')[0], r[4]] += r[6] == 'NOTABLE'; continue
             cells = r[7][len('cell has: '):] if r[6] == 'ABSENT' else ''; e = explained(r[3], r[4], cells) if cells else None
             if e: n['explained: ' + e] += 1; continue
+            SEEN.add((r[4], norm(r[3]), r[5]))
             if (r[4], norm(r[3]), r[5]) in V: n['variant: ' + V[r[4], norm(r[3]), r[5]]] += 1; continue
             c = kind(r[3], cells, r[6]); n[c] += 1; x = out.setdefault((c, r[4], norm(r[3]), r[5]), [0, f'{t} {r[1]}', cells or r[7]]); x[0] += 1
     return n, out, none
@@ -61,7 +63,7 @@ HEAD = '# Nouns, adjectives and pronouns whose form their table does not have in
 if __name__ == '__main__':
     a = sys.argv[1:]; n, out, none = survey(list(texts()))
     if '--list' in a: [print(*k, *v, sep=' | ') for k, v in out.items() if k[1] == a[-1]]; sys.exit(0)
-    if '--check' in a: ok = os.path.exists(OUT) and open(OUT, encoding='utf8').read() == HEAD + body(out); print('nominal suspects:', len(out), 'as listed' if ok else 'FAIL: not the list in tools/stages/pending/nominal_forms.tsv (run nominal_forms.py)'); sys.exit(not ok)
+    if '--check' in a: ok = os.path.exists(OUT) and open(OUT, encoding='utf8').read() == HEAD + body(out); stale = sorted(set(decided()) - SEEN); print('nominal suspects:', len(out), 'as listed' if ok else 'FAIL: not the list in tools/stages/pending/nominal_forms.tsv (run nominal_forms.py)'); print('variants that no card needs any more:', len(stale), stale[:5], 'FAIL' if stale else ''); sys.exit(not ok or bool(stale))
     open(OUT, 'w', encoding='utf8').write(HEAD + body(out))
     print(', '.join(f'{k} {v}' for k, v in sorted(n.items(), key=lambda x: -x[1]))); print(f'suspects: {len(out)} forms, {sum(v[0] for v in out.values())} words, {len({k[1] for k in out})} lemmas')
     P = collections.Counter(); 

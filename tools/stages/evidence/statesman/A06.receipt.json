@@ -1,10 +1,10 @@
 {
- "commit": "15259474",
+ "commit": "ffaa306e",
  "data": {
-  "statesman.json": "f8a1141cb1fd"
+  "statesman.json": "8617df6c085c"
  },
- "date": "2026-12-24",
- "items_sha": "5d420465b685",
+ "date": "2026-12-25",
+ "items_sha": "49e746ac8f1e",
  "mode": "delta",
  "producers": [
   {
@@ -15,7 +15,7 @@
    "error": "",
    "exit": 0,
    "expected": 17098,
-   "found": 691,
+   "found": 690,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -27,8 +27,9 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 17098,
-     "key": "685c89d50929",
-     "log_sha": "77962b4fe257"
+     "key": "d6ba4b3ebf84",
+     "log_sha": "cbe4601d4ee1",
+     "reused": "disk"
     }
    },
    "program": "tools/morph_check.py",
@@ -36,10 +37,10 @@
    "reports": {
     "statesman": {
      "path": "/tmp/anagnosis_stages/371493dc878c/statesman/A06/statesman/morph.tsv",
-     "sha": "4724209dcb14"
+     "sha": "f7e0748f37bf"
     }
    },
-   "run_id": "edd99f89c2e2",
+   "run_id": "c6936af366bb",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -64,11 +65,11 @@
     "statesman": {
      "checked": 17098,
      "cmd": "LEMSIX_TEXTS=statesman LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/statesman/A06/statesman/lem.tsv && LEMSIX_TEXTS=statesman LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/statesman/A06/statesman/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/statesman/A06/statesman/lem.tsv /tmp/anagnosis_stages/371493dc878c/statesman/A06/statesman/lem_flagged.tsv",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 17098,
-     "key": "1729e8a945ac",
-     "log_sha": "a207faa01067"
+     "key": "2ae4eec7161e",
+     "log_sha": "0852ee4b5244"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -79,7 +80,7 @@
      "sha": "ea33147a9509"
     }
    },
-   "run_id": "edd99f89c2e2",
+   "run_id": "c6936af366bb",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -90,7 +91,7 @@
    }
   }
  ],
- "run_id": "edd99f89c2e2",
+ "run_id": "c6936af366bb",
  "snapshot": {
   "cards": {
    "257.1": "dc296fde34bd",
@@ -201,7 +202,7 @@
    "278.2": "842129b88ab4",
    "278.3": "9604098f0325",
    "278.4": "ed3fccd12780",
-   "278.5": "bf6dc8d8fccb",
+   "278.5": "1b0008256c70",
    "279.1": "2be35b64450b",
    "279.2": "364214b34764",
    "279.3": "af199a184322",

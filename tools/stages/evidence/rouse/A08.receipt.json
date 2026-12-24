@@ -1,21 +1,21 @@
 {
- "commit": "6a9b5fb7",
+ "commit": "ffaa306e",
  "data": {
-  "rouse.json": "322d3835c9a6"
+  "rouse.json": "d3953ce47387"
  },
  "date": "2026-12-24",
- "items_sha": "3fb47cec1476",
+ "items_sha": "1b78069b9dc5",
  "mode": "delta",
  "producers": [
   {
-   "checked": 3181,
+   "checked": 3183,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 3181,
-   "found": 718,
+   "expected": 3183,
+   "found": 719,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
@@ -23,14 +23,14 @@
    "reports": {
     "rouse": {
      "path": "/tmp/anagnosis_stages/371493dc878c/rouse/A08/rouse/new_lemmas.tsv",
-     "sha": "c30d0e5ea420"
+     "sha": "b56dcecc96ac"
     }
    },
-   "run_id": "2f72effab880",
+   "run_id": "24ec710cf42d",
    "sources": {}
   }
  ],
- "run_id": "2f72effab880",
+ "run_id": "24ec710cf42d",
  "snapshot": {
   "lemmas": {
    "Αἰγίνη": "9e8e0b485e2a",
@@ -48,6 +48,7 @@
    "Βυζάντιος": "a31656e041bf",
    "Γαμηλιών": "69fae28cf232",
    "Γόριλλαι": "9d2441830884",
+   "Γόριλλας": "b77ef87938f7",
    "Γῆ": "d61a9ed30b9b",
    "Δάφνις": "1aa53ca4f98a",
    "Δαρεῖος": "472294ae3a0c",
@@ -1109,6 +1110,7 @@
    "μόριον": "a3a2bc69fa16",
    "μόσχος": "dfc39db74565",
    "μύλη": "1c15c5b60efd",
+   "μύριοι": "78beca2e1d4c",
    "μύρμηξ": "5d98a05e0bb3",
    "μύρτος": "dc6610a88428",
    "μύσος": "1388aa3fdef7",
@@ -1385,6 +1387,7 @@
    "πεντάκις": "97e17f63f415",
    "πεντάλιθα": "2704e91b61c5",
    "πεντήκοντα": "12c13e1b3580",
+   "πενταθλητής": "8d35b19696a0",
    "πεντακοσιοστός": "18a4564ea760",
    "πεντακόσιοι": "8ad33a4cdfdb",
    "πεντακότυλος": "826592724bcc",

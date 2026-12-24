@@ -1,16 +1,16 @@
 {
- "commit": "0a04120a",
+ "commit": "ffaa306e",
  "data": {
-  "anabasis-1.json": "38946414980f",
-  "anabasis-2.json": "900765499108",
-  "anabasis-3.json": "1f3421fb2fcb",
-  "anabasis-4.json": "29904bbf64f3",
-  "anabasis-5.json": "dff233690927",
-  "anabasis-6.json": "52939c403187",
-  "anabasis-7.json": "77ce00654af0"
+  "anabasis-1.json": "614610f25c92",
+  "anabasis-2.json": "5e522511d415",
+  "anabasis-3.json": "14ebd6ef5e58",
+  "anabasis-4.json": "40535ab4c174",
+  "anabasis-5.json": "0cb123c1c8de",
+  "anabasis-6.json": "37fb1b3dd414",
+  "anabasis-7.json": "ded400bf9bb0"
  },
  "date": "2026-12-24",
- "items_sha": "33b3c0a076a8",
+ "items_sha": "20721410bab9",
  "mode": "full",
  "producers": [
   {
@@ -27,7 +27,7 @@
    "error": "",
    "exit": 0,
    "expected": 57465,
-   "found": 2161,
+   "found": 2162,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -39,9 +39,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 9362,
-     "key": "6bdc59f14268",
-     "log_sha": "9a69f7e9b99d",
-     "reused": "disk"
+     "key": "69b8b61ef2c3",
+     "log_sha": "9a69f7e9b99d"
     },
     "anabasis-2": {
      "checked": 6792,
@@ -49,9 +48,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 6792,
-     "key": "8eaa68c3c71d",
-     "log_sha": "cea534176489",
-     "reused": "disk"
+     "key": "28b642abb61a",
+     "log_sha": "cea534176489"
     },
     "anabasis-3": {
      "checked": 6985,
@@ -59,9 +57,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 6985,
-     "key": "0cec814c4406",
-     "log_sha": "22b8fcc400a3",
-     "reused": "disk"
+     "key": "0124c14491b7",
+     "log_sha": "22b8fcc400a3"
     },
     "anabasis-4": {
      "checked": 8260,
@@ -69,9 +66,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 8260,
-     "key": "95c9fae82dba",
-     "log_sha": "c64423560973",
-     "reused": "disk"
+     "key": "32804e26661a",
+     "log_sha": "c64423560973"
     },
     "anabasis-5": {
      "checked": 8187,
@@ -79,9 +75,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 8187,
-     "key": "0891e7d9f7fb",
-     "log_sha": "b151de9b63bc",
-     "reused": "disk"
+     "key": "7a0ea39d6b62",
+     "log_sha": "b151de9b63bc"
     },
     "anabasis-6": {
      "checked": 6819,
@@ -89,9 +84,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 6819,
-     "key": "dde71190616e",
-     "log_sha": "822942ebf7d7",
-     "reused": "disk"
+     "key": "a6c567788e48",
+     "log_sha": "822942ebf7d7"
     },
     "anabasis-7": {
      "checked": 11060,
@@ -99,9 +93,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 11060,
-     "key": "c22364d09505",
-     "log_sha": "650496332103",
-     "reused": "disk"
+     "key": "34526f883fca",
+     "log_sha": "81d73c45986b"
     }
    },
    "program": "tools/morph_check.py",
@@ -133,10 +126,10 @@
     },
     "anabasis-7": {
      "path": "/tmp/anagnosis_stages/371493dc878c/anabasis/A06/anabasis-7/morph.tsv",
-     "sha": "c1470549b62c"
+     "sha": "25d11b333cf0"
     }
    },
-   "run_id": "be37ab033c47",
+   "run_id": "c678992f5832",
    "sources": {
     "morpheus:anabasis-1": {
      "sha": "e7c5f1c318a3"
@@ -188,9 +181,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 9362,
-     "key": "c21020ac00af",
-     "log_sha": "1e252132be05",
-     "reused": "disk"
+     "key": "c6af62990ada",
+     "log_sha": "1e252132be05"
     },
     "anabasis-2": {
      "checked": 6792,
@@ -198,9 +190,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 6792,
-     "key": "08756d139382",
-     "log_sha": "30ded1b8e069",
-     "reused": "disk"
+     "key": "0c57c5fc7b86",
+     "log_sha": "30ded1b8e069"
     },
     "anabasis-3": {
      "checked": 6985,
@@ -208,9 +199,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 6985,
-     "key": "ac0d6b3cdfb8",
-     "log_sha": "65ac709efdc4",
-     "reused": "disk"
+     "key": "257ea5bdaed0",
+     "log_sha": "65ac709efdc4"
     },
     "anabasis-4": {
      "checked": 8260,
@@ -218,9 +208,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 8260,
-     "key": "082a8c40c645",
-     "log_sha": "b1244e8ffaf2",
-     "reused": "disk"
+     "key": "af9544c6c015",
+     "log_sha": "b1244e8ffaf2"
     },
     "anabasis-5": {
      "checked": 8187,
@@ -228,9 +217,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 8187,
-     "key": "a5af96884260",
-     "log_sha": "20c1741fbccd",
-     "reused": "disk"
+     "key": "8e4af3917253",
+     "log_sha": "20c1741fbccd"
     },
     "anabasis-6": {
      "checked": 6819,
@@ -238,9 +226,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 6819,
-     "key": "ed2c7ec637fa",
-     "log_sha": "c28d357677c3",
-     "reused": "disk"
+     "key": "0d1487c16906",
+     "log_sha": "c28d357677c3"
     },
     "anabasis-7": {
      "checked": 11060,
@@ -248,9 +235,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 11060,
-     "key": "9e557edcfb19",
-     "log_sha": "a1dbd1ce9732",
-     "reused": "disk"
+     "key": "4bb647fac8f2",
+     "log_sha": "8390daf769d7"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -285,7 +271,7 @@
      "sha": "76bc30dc9993"
     }
    },
-   "run_id": "be37ab033c47",
+   "run_id": "c678992f5832",
    "sources": {
     "lemming_db:anabasis-1": {
      "sha": "8c2d65794591"
@@ -332,7 +318,7 @@
    }
   }
  ],
- "run_id": "be37ab033c47",
+ "run_id": "c678992f5832",
  "snapshot": {
   "cards": {
    "1:1.1": "d0a7ecae1a2a",
@@ -1696,7 +1682,7 @@
    "7:6.24": "eb08f3cd1bea",
    "7:6.25": "89f949335430",
    "7:6.26": "be4700ef410d",
-   "7:6.27": "76ec367e5b95",
+   "7:6.27": "a93f3909918b",
    "7:6.28": "0109e9a4d70f",
    "7:6.29": "489bab825983",
    "7:6.3": "b41b50bed7ef",

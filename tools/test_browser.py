@@ -282,6 +282,14 @@ async def features(b, vw, name):
         if not me or any(not x.endswith('ἄλλο') for x in me) or any(re.search('ἄλλον.*ἄλλην.*ἄλλον', x, re.S) for x in rows): F(f'ἄλλο: table {me} {rows[:5]}')
         await pg.screenshot(path=f'/tmp/w4/allos_{vw[0]}.png') if os.environ.get('SHOT') else None
         await pg.keyboard.press('Escape')
+    # whole declension tables (tools/nominal_tables.tsv): contracted, once empty, Attic declension, three stems; the form of the card is marked in its cell
+    for route, word, need, no in (('#laches-188', 'ἁπλοῦν', ['ἁπλῆν', 'ἁπλᾶ'], ['ἁπλόον', 'ἁπλόος']), ('#rouse-5', 'συκῆ', ['συκῶν', 'συκᾶ'], ['—']), ('#anabasis-2-2', 'σῷοι', ['σῶς', 'σῶν'], []), ('#apology-20', 'ὑεῖ', ['υἱέος', 'υἱῷ'], [])):
+        await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
+        if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
+        await pg.locator('#par').click(); await pg.wait_for_timeout(700); me = await pg.locator('#pd .me').all_inner_texts(); box = ' '.join(await pg.locator('#pd table').all_inner_texts())
+        if not any(word in x for x in me) or any(x not in box for x in need) or any(x in box for x in no): F(f'{word}: marked {me}, in the table {[x for x in need if x not in box]} missing, {[x for x in no if x in box]} wrong')
+        if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the table makes the page wider than the screen')
+        await pg.keyboard.press('Escape')
     # εἶμι supplies the present of ἀπέρχομαι: the card of ἄπιμεν opens that verb in the active, with the table of ἄπειμι and never that of ἄπειμι "be away"; λέγω shows both aorists
     for route, word, need, no in (('#anabasis-1-3', 'ἄπιμεν', ['ἀπίασι', 'supplied by εἶμι'], ['ἄπεστι', 'ἄπεσμεν']), ('#anabasis-1-2', 'ἐπῇσαν', ['ἐπῄεσαν', 'ἐπίασι'], ['ἐπῆσαν']), ('#anabasis-1-3', 'ἔλεξε', ['εἶπεν', 'λέξω'], [])):
         await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')

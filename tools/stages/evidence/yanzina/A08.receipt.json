@@ -1,21 +1,21 @@
 {
- "commit": "6a1ee981",
+ "commit": "ffaa306e",
  "data": {
-  "yanzina.json": "89770b76b3eb"
+  "yanzina.json": "4fd6135da380"
  },
  "date": "2026-12-24",
- "items_sha": "86c4210a1eae",
+ "items_sha": "7c4e694466da",
  "mode": "delta",
  "producers": [
   {
-   "checked": 777,
+   "checked": 778,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 777,
-   "found": 87,
+   "expected": 778,
+   "found": 88,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
@@ -23,14 +23,14 @@
    "reports": {
     "yanzina": {
      "path": "/tmp/anagnosis_stages/371493dc878c/yanzina/A08/yanzina/new_lemmas.tsv",
-     "sha": "b5456e9e127b"
+     "sha": "abd5e366fae5"
     }
    },
-   "run_id": "1cb6beaacc76",
+   "run_id": "c7ed59f9efdd",
    "sources": {}
   }
  ],
- "run_id": "1cb6beaacc76",
+ "run_id": "c7ed59f9efdd",
  "snapshot": {
   "lemmas": {
    "Αἰθαλία": "3ff7ba35c4e5",
@@ -555,6 +555,7 @@
    "χρήσιμος": "3cac9435943e",
    "χρηστός": "a141619f3270",
    "χρηστότης": "2b6b4db7736c",
+   "χρόνιος": "2474a89c4bbe",
    "χρόνος": "9d6b16d0191e",
    "χρύσεος": "becf05c215f8",
    "χρῆμα": "3e1450d4ce50",

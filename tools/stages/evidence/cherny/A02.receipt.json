@@ -1,12 +1,12 @@
 {
- "commit": "35651e99",
+ "commit": "ffaa306e",
  "data": {
-  "cherny-1.json": "3732f2e58649",
-  "cherny-2.json": "93595339b7a7",
-  "cherny-3.json": "0665b589c889"
+  "cherny-1.json": "2c345831b1e6",
+  "cherny-2.json": "8dc572488ab1",
+  "cherny-3.json": "86e3c903a5d0"
  },
  "date": "2026-12-24",
- "items_sha": "c7aeae7f3a7f",
+ "items_sha": "66d1c3b93137",
  "mode": "delta",
  "producers": [
   {
@@ -19,7 +19,7 @@
    "error": "",
    "exit": 0,
    "expected": 17020,
-   "found": 2,
+   "found": 4,
    "name": "print",
    "parts": {},
    "program": "tools/stages.py:study_print",
@@ -27,7 +27,7 @@
    "reports": {
     "cherny-1": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A02/cherny-1/study_print.tsv",
-     "sha": "e3b0c44298fc"
+     "sha": "89d36a334f42"
     },
     "cherny-2": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A02/cherny-2/study_print.tsv",
@@ -38,11 +38,11 @@
      "sha": "50d29a3038dd"
     }
    },
-   "run_id": "26375ce07335",
+   "run_id": "782e2558b11c",
    "sources": {}
   }
  ],
- "run_id": "26375ce07335",
+ "run_id": "782e2558b11c",
  "snapshot": {
   "greek": {
    "1:1.1": "8af446386a5f",
@@ -468,7 +468,7 @@
    "1:40.4": "41f2348f4a5b",
    "1:40.5": "0a8d77d9fbe8",
    "1:40.6": "ae2798681a2b",
-   "1:40.7": "32d19f154582",
+   "1:40.7": "1322ca84ab79",
    "1:40.8": "424a804dc358",
    "1:40.9": "67a01e259275",
    "1:41.1": "58bb909d89af",
@@ -526,7 +526,7 @@
    "1:45.3": "eea07cf9d6fd",
    "1:45.4": "f73eab457abc",
    "1:45.5": "cf2332dc4d27",
-   "1:45.6": "4e9ff4d60efc",
+   "1:45.6": "13fefbbb0666",
    "1:45.7": "1d51dabf811b",
    "1:45.8": "d638f38f7791",
    "1:45.9": "94adce783e50",

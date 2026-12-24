@@ -1,40 +1,36 @@
 {
- "commit": "330b2acc",
+ "commit": "ffaa306e",
  "data": {
-  "rouse.json": "ae85b8c30d64"
+  "rouse.json": "d3953ce47387"
  },
- "date": "2026-12-23",
- "items_sha": "1d752c7940c2",
+ "date": "2026-12-24",
+ "items_sha": "3ebe84dc5fc0",
  "mode": "delta",
  "producers": [
   {
-   "checked": 0,
+   "checked": 30605,
    "cmd": [
-    "align_glaux"
+    "study_base"
    ],
-   "error": "RuntimeError: rouse: no GLAUx file in tools/roles.py TEXTS",
-   "exit": 99,
-   "expected": null,
-   "found": 0,
-   "name": "align",
+   "error": "",
+   "exit": 0,
+   "expected": 30605,
+   "found": 3,
+   "name": "base",
    "parts": {},
-   "program": "tools/stages.py:align_glaux",
-   "program_sha": "8870b89dcecd",
+   "program": "tools/stages.py:study_base",
+   "program_sha": "efca0ce4c22d",
    "reports": {
     "rouse": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/rouse/A01/rouse/align.tsv",
-     "sha": null
+     "path": "/tmp/anagnosis_stages/371493dc878c/rouse/A01/rouse/study_base.tsv",
+     "sha": "ba8b6dadace8"
     }
    },
-   "run_id": "194fda034014",
-   "sources": {
-    "glaux_dir": {
-     "sha": "d6c862660e8b"
-    }
-   }
+   "run_id": "40319ebd9eb6",
+   "sources": {}
   }
  ],
- "run_id": "194fda034014",
+ "run_id": "40319ebd9eb6",
  "snapshot": {
   "greek": {
    "1.1": "5ba35ecd9ea3",
@@ -271,9 +267,9 @@
    "63.8": "2908a17a4829",
    "63.9": "f7be0d0baf17",
    "64.1": "60b7450e9125",
-   "65.1": "974c9dbd37de",
+   "65.1": "bd4ac8aaa841",
    "66.1": "02fc0fd70faf",
-   "67.1": "37fd7389c1eb",
+   "67.1": "552a2002ba64",
    "67.2": "08bd69a7c856",
    "67.3": "1b70e628104b",
    "68.1": "bdccb3f5e83d",
@@ -338,7 +334,7 @@
    "79.12": "e2b040e18b1b",
    "79.13": "025294d22a56",
    "79.14": "a72e8d0fda6b",
-   "79.15": "988036632870",
+   "79.15": "794aa744cf78",
    "79.16": "5f511acf291e",
    "79.17": "3da89292d784",
    "79.18": "798f962f8c00",

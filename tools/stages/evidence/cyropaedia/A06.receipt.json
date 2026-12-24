@@ -1,17 +1,17 @@
 {
- "commit": "6a9b5fb7",
+ "commit": "ffaa306e",
  "data": {
-  "cyropaedia-1.json": "bae990b68beb",
-  "cyropaedia-2.json": "50fd280dc420",
-  "cyropaedia-3.json": "d4459da2728b",
-  "cyropaedia-4.json": "0c22452c67fb",
-  "cyropaedia-5.json": "31bee581871e",
-  "cyropaedia-6.json": "6eef28618972",
-  "cyropaedia-7.json": "af47548f0ded",
-  "cyropaedia-8.json": "3fa7c78cb6c1"
+  "cyropaedia-1.json": "3aac8680c003",
+  "cyropaedia-2.json": "b3a0e8ce5162",
+  "cyropaedia-3.json": "37521370a468",
+  "cyropaedia-4.json": "d1728c50697c",
+  "cyropaedia-5.json": "3585c8063d0d",
+  "cyropaedia-6.json": "bbba61f963ea",
+  "cyropaedia-7.json": "6c07f200492e",
+  "cyropaedia-8.json": "d5a855a3e5a5"
  },
  "date": "2026-12-24",
- "items_sha": "aaefeace2c71",
+ "items_sha": "bac0255d5a3d",
  "mode": "delta",
  "producers": [
   {
@@ -29,7 +29,7 @@
    "error": "",
    "exit": 0,
    "expected": 79759,
-   "found": 3908,
+   "found": 3909,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -42,7 +42,8 @@
      "exit": 0,
      "expected": 12197,
      "key": "54999d2d1df8",
-     "log_sha": "82daada4c7bf"
+     "log_sha": "82daada4c7bf",
+     "reused": "disk"
     },
     "cyropaedia-2": {
      "checked": 7975,
@@ -110,8 +111,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 13962,
-     "key": "2b86ec713068",
-     "log_sha": "7257ff700ae1"
+     "key": "9f46fefe7646",
+     "log_sha": "8ce40f4670db"
     }
    },
    "program": "tools/morph_check.py",
@@ -147,10 +148,10 @@
     },
     "cyropaedia-8": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-8/morph.tsv",
-     "sha": "037a8a780f11"
+     "sha": "f386abae2edc"
     }
    },
-   "run_id": "1ae50b78dc7e",
+   "run_id": "fe6dab6fc5ea",
    "sources": {
     "morpheus:cyropaedia-1": {
      "sha": "e7c5f1c318a3"
@@ -207,7 +208,8 @@
      "exit": 0,
      "expected": 12197,
      "key": "e23d8afc4d1d",
-     "log_sha": "ab70a9e63892"
+     "log_sha": "ab70a9e63892",
+     "reused": "disk"
     },
     "cyropaedia-2": {
      "checked": 7975,
@@ -275,8 +277,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 13962,
-     "key": "2313b318227b",
-     "log_sha": "53aea021f623"
+     "key": "ada8bd977520",
+     "log_sha": "fe18ecb582c8"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -315,7 +317,7 @@
      "sha": "bcc249f8598a"
     }
    },
-   "run_id": "1ae50b78dc7e",
+   "run_id": "fe6dab6fc5ea",
    "sources": {
     "lemming_db:cyropaedia-1": {
      "sha": "8c2d65794591"
@@ -368,7 +370,7 @@
    }
   }
  ],
- "run_id": "1ae50b78dc7e",
+ "run_id": "fe6dab6fc5ea",
  "snapshot": {
   "cards": {
    "1:1.1": "922d94d3982a",
@@ -1581,7 +1583,7 @@
    "8:2.26": "07e97347eff9",
    "8:2.27": "371fd1634067",
    "8:2.28": "52c162905700",
-   "8:2.3": "e25ea291a2dd",
+   "8:2.3": "f8a355d28006",
    "8:2.4": "72e43742af02",
    "8:2.5": "19a4563bf5e6",
    "8:2.6": "2d9efbde95c3",
