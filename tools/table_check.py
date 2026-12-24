@@ -12,7 +12,7 @@ TENSE = {'present': 'p', 'imperfect': 'i', 'future': 'f', 'aorist': 'a', 'perfec
 def voices(tense, voice):
     """the voice groups of a table where a form of this tense and voice may stand. One set of forms serves the middle and the passive in the present, imperfect, perfect and pluperfect (Smyth 356);
     in the aorist and the future they are two: ἐλύσατο is no passive, ἐλύθη no middle. A card that says middle/passive leaves the choice open; a card without a voice, all three."""
-    if voice == 'middle/passive' or voice in ('middle', 'passive') and tense in ('present', 'imperfect', 'perfect', 'pluperfect'): return ['m', 'p']
+    if voice == 'middle/passive' or voice in ('middle', 'passive') and tense in ('present', 'imperfect', 'perfect', 'pluperfect', 'future perfect'): return ['m', 'p']      # the future perfect middle and passive are one set, like the perfect (Smyth 580–581)
     return {'active': ['a'], 'middle': ['m'], 'passive': ['p']}.get(voice, ['a', 'm', 'p'])
 ENCL = {'εἰμί', 'φημί', 'σύνειμι²', 'εἰμί¹'}      # the present indicative is enclitic: its accent belongs to the sentence
 def norm(s):
