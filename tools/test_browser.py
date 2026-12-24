@@ -96,6 +96,15 @@ async def run(b, vw, name):
         await pg.locator('#lvb [data-pv=sum]').click(); await pg.wait_for_timeout(400)
         if await pg.locator('#lvb table.psum').count() != 1: fails.append(f'{name} lexicon Participia missing')
     else: fails.append(f'{name} lexicon λύω: no Participia tab')
+    # the participle of the future perfect has its row in Participia and its declension (Dec 24, 2026)
+    for lem, form in (('μιμνῄσκω', 'μεμνησόμενος'), ('θνῄσκω', 'τεθνήξων')):
+        await pg.goto(BASE + '#lexicon/' + lem); await pg.wait_for_timeout(1500)
+        if not await pg.locator('#lvb [data-pv=sum]').count(): fails.append(f'{name} lexicon {lem}: no Participia tab'); continue
+        await pg.locator('#lvb [data-pv=sum]').click(); await pg.wait_for_timeout(400)
+        b = pg.locator('#lvb table.psum .pbtn', has_text=form)
+        if await b.count() < 1 or 'Futurum exactum' not in (await pg.locator('#lvb table.psum').inner_text()): fails.append(f'{name} lexicon {lem}: no {form} under Futurum exactum'); continue
+        await b.first.click(); await pg.wait_for_timeout(600)
+        if await pg.locator('#lvb table.ptct').count() != 1 or 'μένου' not in (await pg.locator('#lvb table.ptct').inner_text()) and 'ξοντος' not in (await pg.locator('#lvb table.ptct').inner_text()): fails.append(f'{name} {form}: no declension')
     # handouts
     await pg.goto(BASE + '#syntax'); await pg.wait_for_selector('#synq')
     total = await pg.locator('.syn .book').count()

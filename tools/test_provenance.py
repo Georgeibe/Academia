@@ -112,6 +112,21 @@ for args, want in [(('', 'verb: present middle indicative, 3rd person plural', '
                    (('ὅς', 'relative pronoun: nominative singular neuter', 'ὅστις', 'relative pronoun', 'relative pronoun: nominative singular neuter', 'ὅ', ('', 'καί')), False),
                    (('πείθω', 'verb: present active indicative, 1st person singular', 'πειθώ', 'noun', 'verb: present active indicative, 1st person singular', 'πείθω', ('', '')), False)]:
     if E(*args) != want: fails.append(f'convention case {args[0] or args[2]} {args[1]!r} vs {args[4]!r}: expected {want}')
+# 5. a missing source is BLOCKED: said for each text, exit code 3, nothing written (Dec 24, 2026: a text without its GLAUx file was passed over and kept old statuses)
+import subprocess, tempfile, hashlib
+with tempfile.TemporaryDirectory() as T_:
+    dg = lambda t: hashlib.sha256(open(os.path.join(here, '..', 'data', t + '.json'), 'rb').read()).hexdigest()
+    def pv(*a, **e): p = subprocess.run([sys.executable, os.path.join(here, 'provenance.py'), *a], capture_output=True, text=True, env=dict(os.environ, **e)); return p.returncode, p.stdout + p.stderr
+    os.makedirs(os.path.join(T_, 'glaux')); os.makedirs(os.path.join(T_, 'gorman')); was = {t: dg(t) for t in ('crito', 'anabasis-3', 'cherny-1')}
+    for what, args, names in (('no GLAUx file', ('crito',), ('crito',)), ('a study text asked for with one that has no source', ('cherny-1', 'crito'), ('crito',)), ('GLAUx and Gorman missing', ('anabasis-3',), ('anabasis-3',)), ('all texts', (), ('crito', 'anabasis-3'))):
+        rc, out = pv(*args, ANAGNOSIS_GLAUX=os.path.join(T_, 'glaux'), ANAGNOSIS_GORMAN=os.path.join(T_, 'gorman'))
+        if rc != 3 or not all(f'BLOCKED {n}:' in out for n in names) or 'skipped' in out: fails.append(f'missing source, {what}: exit code {rc}, {out[-200:]!r}')
+    open(os.path.join(T_, 'glaux', '0032-006.xml'), 'w').close()
+    rc, out = pv('anabasis-3', ANAGNOSIS_GLAUX=os.path.join(T_, 'glaux'), ANAGNOSIS_GORMAN=os.path.join(T_, 'gorman'))
+    if rc != 3 or 'Xen_Anab_book_3.xml' not in out: fails.append(f'missing Gorman file alone: exit code {rc}, {out[-200:]!r}')
+    rc, out = pv('nosuchtext')
+    if rc != 3 or 'unknown text' not in out: fails.append(f'unknown text: exit code {rc}')
+    if {t: dg(t) for t in was} != was: fails.append('missing source: a data file was changed')
 for f in fails: print('FAIL', f)
 print(f'provenance: selector cases and {n2} token_fixes lines with #n / previous word; FAIL: {len(fails)}')
 sys.exit(1 if fails else 0)

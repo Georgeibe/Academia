@@ -107,6 +107,19 @@ for l, k, want in (('θνῄσκω', 'asa3s', 'θάνῃ'), ('ἐφοράω', 'i
     c_ = V[l].get(k[:3], '').split('|'); x = c_[0] if len(k) == 3 else c_[['1s', '2s', '3s', '1p', '2p', '3p'].index(k[3:])]; ok(f'{l} {k}: {x}, expected {want}', x.replace('*', '') == want)
 for l, k, want in (('ἄγαμαι', 'pim3s', 'ἄγαται'), ('ἀναβαίνω', 'asa3p', 'ἀναβῶσι'), ('προσέρχομαι', 'aia2s', 'προσῆλθες'), ('παρέχω', 'aom3p', 'παράσχοιντο'), ('πάσχω', 'lia1p', 'ἐπεπόνθεμεν'), ('τάσσω', 'pia2p', 'τάττετε/*τάσσετε'), ('συμμείγνυμι', 'iia1s', '*συνεμείγνυν')):      # a form of the texts is not grey because it is written there with ν, elided or before an enclitic
     x = V[l][k[:3]].split('|')[['1s', '2s', '3s', '1p', '2p', '3p'].index(k[3:])]; ok(f'{l} {k}: {x}, expected {want}', x == want)
+# control of the fourth audit (Dec 24, 2026)
+for l, w in (('κεράννυμι', 'κέκρανται'), ('κλαίω', 'κέκλαυνται')): x = V[l]['rim'].replace('*', '').split('|')[5].split('/'); ok(f'{l}: a vowel stem has the simple 3rd plural of the perfect: {x}', w in x and w[:2] + 'κρα' + 'μένοι εἰσί' not in x and 'κεκλαυμένοι εἰσί' not in x)
+ok('ἔοικα: no dual ἔοικτον (in no text, no grammar)', 'ἔοικτον' not in json.dumps(V['ἔοικα'], ensure_ascii=False) and 'ἐοίκατον' in V['ἔοικα']['riad'])
+red = [(l, g) for l in ('μιμνῄσκω', 'πιπράσκω') for g in ('fim', 'fom', 'fnm', 'fpm') if g in V[l]]; ok(f'a reduplicated future is a future perfect, not a future: {red}', not red and all(g in V[l] for l in ('μιμνῄσκω', 'πιπράσκω') for g in ('tim', 'tom', 'tnm')))
+fpp = {(l, g) for l, X in V.items() for g in X if g in ('tpa', 'tpm')}; ok(f'future perfect participles: only those found in a text: {sorted(fpp)}', fpp == {('θνῄσκω', 'tpa'), ('δέω²', 'tpm'), ('μιμνῄσκω', 'tpm')})
+src = [x.rstrip('\n').split('\t') for x in open(os.path.join(H, 'verbs', 'hand_groups.tsv'), encoding='utf8') if x.strip() and x[0] != '#']; bad_ = [x[0] for x in src if len(x) > 3 and re.search(r'LSJ s\.v\. (διαβουλεύομαι|παρασκηνέω|περισκέπτομαι|προσάρχω|χαρίζομαι|ἀντιπαρατάσσω|ἐγκοιμάω|ἐμπίπλημι|ἐπᾴδω|ὑπανίστημι)(?!\w)|Veitch', x[3])]; ok(f'no reference to an entry that LSJ has not, none to Veitch (not seen): {bad_}', not bad_)
+add = [x.rstrip('\n').split('\t') for x in open(os.path.join(H, 'verbs', 'added_forms.tsv'), encoding='utf8') if x.strip() and x[0] != '#']
+gone, plain_ = [], []
+for l, g, f, kind, *_ in add:
+    x = [y for c_ in V.get(l, {}).get(g, '').replace(',', '|').split('|') for y in c_.split('/')]
+    if f not in x and '*' + f not in x: gone.append((l, g, f))
+    elif kind == 'model' and f in x and not any(y[:3] == [l, g, f] and y[3] != 'model' for y in add): plain_.append((l, g, f))      # one spelling of two persons, one of them found
+ok(f'added_forms.tsv: every form is in its group: {gone[:5]}', not gone); ok(f'a form made by the model is shown grey: {plain_[:5]}', not plain_)
 # a compound's augment never stands before the preverb, and the accent never before the augment
 PRE = {'κατα': 'κατ', 'παρα': 'παρ', 'απο': 'απ', 'περι': 'περι', 'προσ': 'προσ', 'υπο': 'υπ', 'επι': 'επ', 'μετα': 'μετ', 'αντι': 'αντ', 'υπερ': 'υπερ'}; bare = lambda s: v.strip(s).lower().lstrip('*'); wrong = []
 for l, X in V.items():

@@ -25,12 +25,12 @@ from token_select import one_in, equivalent, last_fixes
 from insert_tokens import restored
 from provenance_tables import added, under
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GX = '/tmp/gt/glaux/xml/'
+GX = os.environ.get('ANAGNOSIS_GLAUX', '/tmp/gt/glaux/xml/').rstrip('/') + '/'
 src = open(os.path.join(ROOT, 'tools/roles.py'), encoding='utf8').read()
 TEXTS = eval(re.search(r'TEXTS = (\{.*?\})\n', src, re.S).group(1))
 for line in re.findall(r'TEXTS\.update\((.*)\)\n', src): TEXTS.update(eval(line))
 TREEBANK = {'0059-001': 'a', '0059-003': 'p', '0032-002': 'p', '0059-002': 'g', '0032-004': 'g', '0032-007': 'g'}   # GLAUx metadata.txt
-GORMAN = '/tmp/gt/Greek-Dependency-Trees/xml versions/'
+GORMAN = os.environ.get('ANAGNOSIS_GORMAN', '/tmp/gt/Greek-Dependency-Trees/xml versions/').rstrip('/') + '/'
 GORMAN_FILES = {'anabasis-1': ['Xen_Anab_book_1.1-5.xml', 'Xen_Anab_book_1.6-9.xml'], 'anabasis-3': ['Xen_Anab_book_3.xml']}
 def nfc(s): return U.normalize('NFC', s)
 G2W = {'ηι': 'η', 'ωι': 'ω'}      # as in tools/constructions.py: GLAUx keeps the iota adscript of capitals
@@ -178,7 +178,6 @@ STUDY = ['cherny-1', 'cherny-2', 'cherny-3', 'kuehner', 'rouse', 'white', 'yanzi
 
 def run(text):
     xf, book = TEXTS[text]; xmlf = GX + xf + '.xml'; dataf = os.path.join(ROOT, 'data', text + '.json')
-    if not os.path.exists(xmlf): print(text, 'skipped: no', xmlf); return
     toks = []; man = {}; sid = 0
     for m in re.finditer(r'<sentence ([^>]*)>|<word ([^>]*)/>', open(xmlf, encoding='utf8').read()):
         if m.group(2) is None: sid += 1; man[sid] = 'analysis="manual"' in m.group(1); continue
@@ -231,7 +230,13 @@ def run(text):
     import collections
     print(text, dict(collections.Counter(S)), dict(collections.Counter(Q)), 'alternatives', len(AC))
 
-for t in (sys.argv[1:] or list(TEXTS) + STUDY):      # the hand tables of all texts first: a wrong line stops the run before anything is written
+ALL = sys.argv[1:] or list(TEXTS) + STUDY
+# The sources of all texts asked for are looked for first. A missing one is BLOCKED (exit code 3) and nothing is written for any text: a text passed over in silence would keep the statuses of an older state of its cards.
+BLOCK = [(t, f) for t in ALL if t not in STUDY for f in ([GX + TEXTS[t][0] + '.xml'] if t in TEXTS else ['(unknown text)']) + [GORMAN + g for g in GORMAN_FILES.get(t, [])] if not os.path.isfile(f)]
+if BLOCK:
+    for t, f in BLOCK: print(f'BLOCKED {t}: no source {f}')
+    print(f'provenance: BLOCKED, {len({t for t, _ in BLOCK})} of {len(ALL)} texts without their source; nothing written, the statuses in data/ are those of the last run. Get the sources (DATA_SOURCES.md), or name the texts that have theirs.'); sys.exit(3)
+for t in ALL:      # the hand tables of all texts first: a wrong line stops the run before anything is written
     f = os.path.join(ROOT, 'data', t + '.json')
     if os.path.exists(f): named(t, json.load(open(f, encoding='utf8')))
-for t in (sys.argv[1:] or list(TEXTS) + STUDY): run_study(t) if t in STUDY else run(t)
+for t in ALL: run_study(t) if t in STUDY else run(t)

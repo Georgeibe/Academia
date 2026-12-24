@@ -4,7 +4,7 @@
 Writes data/ptco/<n>.json (n = the same hash of the lemma as data/verbs, so a verb's chunk is fetched only when
 its participle table is opened):
   {lemma: {key: {cell: [count, [[hash, label, before, form, after, ref], …]]}}}
-key = tense + 'p' + voice as in data/verbs (ppa, ppm, apa, apm, app, fpa, fpm, fpp, rpa, rpm);
+key = tense + 'p' + voice as in data/verbs (ppa, ppm, apa, apm, app, fpa, fpm, fpp, rpa, rpm, tpa, tpm);
 cell = 0…35 (m, f, n × sg N G D A V, pl N G D A V, du NAV GD), from the token's own parse, not from its spelling.
 At most MAX examples with context per cell; the count is complete. ref = the section key of the text's
 translation (D.tr[lang][ref]), so the page can show the translation of an example on demand.
@@ -27,7 +27,7 @@ TEXTS += [(f'cherny-{b}', 'cherny', b, 'Cherny ' + 'I' * b) for b in range(1, 4)
 TEXTS += [('kuehner', 'kuehner', None, 'Kühner'), ('white', 'white', None, 'White'), ('rouse', 'rouse', None, 'Rouse'), ('yanzina', 'yanzina', None, 'Yanzina')]
 MAX, CROP = 4, 60
 EIMI_TAG = ' (εἶμι)'
-TENSE = {'present': 'p', 'aorist': 'a', 'future': 'f', 'perfect': 'r'}
+TENSE = {'present': 'p', 'aorist': 'a', 'future': 'f', 'perfect': 'r', 'future perfect': 't'}
 CASE = {'nominative': 0, 'genitive': 1, 'dative': 2, 'accusative': 3, 'vocative': 4}
 
 
@@ -40,7 +40,7 @@ def vb_hash(s):  # = vbHash in js/app.js
 def parse_key(p):
     """'verb: aorist passive participle, genitive plural feminine' → ('app', cell) or None"""
     p = p.split(' · ')[-1]
-    m = re.match(r'verb: (present|aorist|future|perfect) (active|middle/passive|middle|passive) participle, (\w+) (singular|plural|dual) (masculine|feminine|neuter)', p)
+    m = re.match(r'verb: (present|aorist|future perfect|future|perfect) (active|middle/passive|middle|passive) participle, (\w+) (singular|plural|dual) (masculine|feminine|neuter)', p)
     if not m: return None
     t, v, c, n, g = m.groups()
     v = 'a' if v == 'active' else 'p' if (v == 'passive' and t in 'af' or v == 'passive' and t in ('aorist', 'future')) else 'm'

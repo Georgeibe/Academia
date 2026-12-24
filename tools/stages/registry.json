@@ -465,7 +465,7 @@
      "builtin": []
     },
     "A02": {
-     "title": "textual comparison with the printed book: every word changed since the base needs its correction line (tools/text_corrections.tsv) and the printed page seen (tools/stages/print_checks.tsv)",
+     "title": "textual comparison with the printed book: every word changed since the base needs its correction line (tools/text_corrections.tsv) and the image of the printed page seen, the same word at the same place of the same edition (tools/stages/study_prints.tsv, study_editions.json)",
      "depends": [
       "greek"
      ],
