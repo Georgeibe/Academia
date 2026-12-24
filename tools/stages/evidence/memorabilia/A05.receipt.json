@@ -1,13 +1,13 @@
 {
- "commit": "aa0f09ab",
+ "commit": "47aa6d44",
  "data": {
-  "memorabilia-1.json": "4c5f1ead7026",
-  "memorabilia-2.json": "451380747dcc",
-  "memorabilia-3.json": "87befdbdd3c8",
-  "memorabilia-4.json": "c76bba33ac97"
+  "memorabilia-1.json": "9c501f7cd63e",
+  "memorabilia-2.json": "846e27de624a",
+  "memorabilia-3.json": "03ee2af6f862",
+  "memorabilia-4.json": "4f4205cf45ae"
  },
- "date": "2026-12-23",
- "items_sha": "43fc54eaf8a1",
+ "date": "2026-12-24",
+ "items_sha": "8e847e229180",
  "mode": "delta",
  "producers": [
   {
@@ -21,7 +21,7 @@
    "error": "",
    "exit": 0,
    "expected": 1216,
-   "found": 150,
+   "found": 151,
    "imports": {
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c"
@@ -31,69 +31,65 @@
     "memorabilia-1": {
      "checked": 288,
      "cmd": "python3 tools/tr_align.py --greek memorabilia-1",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 288,
-     "key": "59171f2530cc",
-     "log_sha": "9bc9fd947c63",
-     "reused": "disk"
+     "key": "4bb8d9b83b1f",
+     "log_sha": "2685a1fd698b"
     },
     "memorabilia-2": {
      "checked": 304,
      "cmd": "python3 tools/tr_align.py --greek memorabilia-2",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 304,
-     "key": "59171f2530cc",
-     "log_sha": "a1d5439cc71f",
-     "reused": "disk"
+     "key": "4bb8d9b83b1f",
+     "log_sha": "a1d5439cc71f"
     },
     "memorabilia-3": {
      "checked": 352,
      "cmd": "python3 tools/tr_align.py --greek memorabilia-3",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 352,
-     "key": "59171f2530cc",
-     "log_sha": "1db119364f1c",
-     "reused": "disk"
+     "key": "4bb8d9b83b1f",
+     "log_sha": "e7602dd234bf"
     },
     "memorabilia-4": {
      "checked": 272,
      "cmd": "python3 tools/tr_align.py --greek memorabilia-4",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 272,
-     "key": "59171f2530cc",
-     "log_sha": "2670cbcb331b",
-     "reused": "disk"
+     "key": "4bb8d9b83b1f",
+     "log_sha": "d71785a03a17"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "memorabilia-1": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/memorabilia/A05/memorabilia-1/cuts.log",
-     "sha": "9bc9fd947c63"
+     "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A05/memorabilia-1/cuts.log",
+     "sha": "2685a1fd698b"
     },
     "memorabilia-2": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/memorabilia/A05/memorabilia-2/cuts.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A05/memorabilia-2/cuts.log",
      "sha": "a1d5439cc71f"
     },
     "memorabilia-3": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/memorabilia/A05/memorabilia-3/cuts.log",
-     "sha": "1db119364f1c"
+     "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A05/memorabilia-3/cuts.log",
+     "sha": "e7602dd234bf"
     },
     "memorabilia-4": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/memorabilia/A05/memorabilia-4/cuts.log",
-     "sha": "2670cbcb331b"
+     "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A05/memorabilia-4/cuts.log",
+     "sha": "d71785a03a17"
     }
    },
-   "run_id": "96093ecfd3fa",
+   "run_id": "cff1b32107f4",
    "sources": {}
   }
  ],
- "run_id": "96093ecfd3fa",
+ "run_id": "cff1b32107f4",
  "snapshot": {
   "greek": {
    "1:1.1": "28737358b04d",
@@ -539,7 +535,7 @@
    "3:7.3": "094eb50c165a",
    "3:7.4": "d61d0e339aa7",
    "3:7.5": "0525599cb234",
-   "3:7.6": "4696c65a5192",
+   "3:7.6": "93a004f385bc",
    "3:7.7": "4e5aa5895a4b",
    "3:7.8": "92de6646d1f3",
    "3:7.9": "b3131e96e4a1",
@@ -1181,7 +1177,7 @@
    "2:ru:1.33": "0959c93503c9",
    "2:ru:1.34": "5157cda0d15c",
    "2:ru:1.4": "99093153de34",
-   "2:ru:1.5": "06672492567b",
+   "2:ru:1.5": "aaf1de52a9de",
    "2:ru:1.6": "088cca7352dd",
    "2:ru:1.7": "131ca20553a8",
    "2:ru:1.8": "7b6ae43839ea",

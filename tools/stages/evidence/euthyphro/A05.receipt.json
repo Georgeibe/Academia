@@ -1,16 +1,16 @@
 {
- "commit": "aa0f09ab",
+ "commit": "47aa6d44",
  "data": {
-  "euthyphro.json": "d320f3b523bf"
+  "euthyphro.json": "560805100e3b"
  },
- "date": "2026-12-23",
- "items_sha": "3d8186e69e3e",
+ "date": "2026-12-24",
+ "items_sha": "47722c4b8669",
  "mode": "delta",
  "producers": [
   {
    "checked": 280,
    "cmd": [
-    "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_stages/9f95c8a6faec/euthyphro/A02/euthyphro/burnet_speakers.json"
+    "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_stages/371493dc878c/euthyphro/A02/euthyphro/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -23,8 +23,8 @@
    "parts": {
     "euthyphro": {
      "checked": 280,
-     "cmd": "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_stages/9f95c8a6faec/euthyphro/A02/euthyphro/burnet_speakers.json",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/speaker_check.py euthyphro /tmp/anagnosis_stages/371493dc878c/euthyphro/A02/euthyphro/burnet_speakers.json",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 280,
      "key": null,
@@ -35,11 +35,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "euthyphro": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/euthyphro/A05/euthyphro/speakers.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/euthyphro/A05/euthyphro/speakers.log",
      "sha": "b4e7d16f1ea7"
     }
    },
-   "run_id": "0bb844ca2829",
+   "run_id": "3ca46c9321c1",
    "sources": {
     "perseus_grc": {
      "sha": "45ea0a0f2951"
@@ -49,7 +49,7 @@
   {
    "checked": 280,
    "cmd": [
-    "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_stages/9f95c8a6faec/euthyphro/A02/euthyphro/burnet_speakers.json"
+    "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_stages/371493dc878c/euthyphro/A02/euthyphro/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -63,8 +63,8 @@
    "parts": {
     "euthyphro": {
      "checked": 280,
-     "cmd": "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_stages/9f95c8a6faec/euthyphro/A02/euthyphro/burnet_speakers.json",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/speaker_align.py euthyphro /tmp/anagnosis_stages/371493dc878c/euthyphro/A02/euthyphro/burnet_speakers.json",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 280,
      "key": null,
@@ -75,11 +75,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "euthyphro": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/euthyphro/A05/euthyphro/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/euthyphro/A05/euthyphro/speech_cuts.log",
      "sha": "bdf3d95d8361"
     }
    },
-   "run_id": "0bb844ca2829",
+   "run_id": "3ca46c9321c1",
    "sources": {
     "perseus_grc": {
      "sha": "45ea0a0f2951"
@@ -104,26 +104,26 @@
     "euthyphro": {
      "checked": 280,
      "cmd": "python3 tools/tr_align.py --greek --dialogue euthyphro",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 280,
-     "key": "83d57b615549",
-     "log_sha": "5faaf9ade601"
+     "key": "ac71370f92e3",
+     "log_sha": "de22b1d1ad21"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "euthyphro": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/euthyphro/A05/euthyphro/cuts.log",
-     "sha": "5faaf9ade601"
+     "path": "/tmp/anagnosis_stages/371493dc878c/euthyphro/A05/euthyphro/cuts.log",
+     "sha": "de22b1d1ad21"
     }
    },
-   "run_id": "0bb844ca2829",
+   "run_id": "3ca46c9321c1",
    "sources": {}
   }
  ],
- "run_id": "0bb844ca2829",
+ "run_id": "3ca46c9321c1",
  "snapshot": {
   "sections": {
    "-": "e274a87385fb"
@@ -132,11 +132,11 @@
    "en:10a": "09929551f467",
    "en:10b": "36d70b4df0f3",
    "en:10c": "1b64e58fb914",
-   "en:10d": "5e0cb1365165",
+   "en:10d": "1aae7fb1953b",
    "en:10e": "51c55dc4a3cb",
-   "en:11a": "5fdb9e223385",
+   "en:11a": "cc402ab4e7f9",
    "en:11b": "677e15911239",
-   "en:11c": "662d5e4fc13d",
+   "en:11c": "1a2137d1deea",
    "en:11d": "9d06921eb936",
    "en:11e": "369bbe222912",
    "en:12a": "5aff0b0ba515",
@@ -187,7 +187,7 @@
    "en:7a": "478655f4a803",
    "en:7b": "e9d94e7b74a8",
    "en:7c": "dc1f8dc5a31c",
-   "en:7d": "c259688ca8ee",
+   "en:7d": "3db838b81d17",
    "en:7e": "53609796c827",
    "en:8a": "db29edc5b467",
    "en:8b": "b7c4c15c5009",

@@ -1,35 +1,35 @@
 {
- "commit": "ca730cbd",
+ "commit": "47aa6d44",
  "data": {
-  "cyropaedia-1.json": "ad0d526464d3",
-  "cyropaedia-2.json": "ea072f95ba8b",
-  "cyropaedia-3.json": "4489455c2de7",
-  "cyropaedia-4.json": "2a00fc7ffb3a",
-  "cyropaedia-5.json": "98912900e16c",
-  "cyropaedia-6.json": "aa590b2659a1",
-  "cyropaedia-7.json": "1fa8e1099451",
-  "cyropaedia-8.json": "7657ae750e1d"
+  "cyropaedia-1.json": "31e598585431",
+  "cyropaedia-2.json": "d6c89f1f5327",
+  "cyropaedia-3.json": "18e36773cb66",
+  "cyropaedia-4.json": "d4cc7b016990",
+  "cyropaedia-5.json": "7d960f44ff87",
+  "cyropaedia-6.json": "fcc06494e756",
+  "cyropaedia-7.json": "fa8deda26b83",
+  "cyropaedia-8.json": "bfd35ddedf62"
  },
- "date": "2026-12-23",
- "items_sha": "f7f3c9f224c8",
+ "date": "2026-12-24",
+ "items_sha": "ea4e96edb130",
  "mode": "delta",
  "producers": [
   {
    "checked": 79291,
    "cmd": [
-    "python3 tools/print_compare.py edition cyropaedia-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-1/edition",
-    "python3 tools/print_compare.py edition cyropaedia-2 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-2/edition",
-    "python3 tools/print_compare.py edition cyropaedia-3 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-3/edition",
-    "python3 tools/print_compare.py edition cyropaedia-4 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-4/edition",
-    "python3 tools/print_compare.py edition cyropaedia-5 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-5/edition",
-    "python3 tools/print_compare.py edition cyropaedia-6 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-6/edition",
-    "python3 tools/print_compare.py edition cyropaedia-7 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-7/edition",
-    "python3 tools/print_compare.py edition cyropaedia-8 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-8/edition"
+    "python3 tools/print_compare.py edition cyropaedia-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-1/edition",
+    "python3 tools/print_compare.py edition cyropaedia-2 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-2/edition",
+    "python3 tools/print_compare.py edition cyropaedia-3 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-3/edition",
+    "python3 tools/print_compare.py edition cyropaedia-4 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-4/edition",
+    "python3 tools/print_compare.py edition cyropaedia-5 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-5/edition",
+    "python3 tools/print_compare.py edition cyropaedia-6 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-6/edition",
+    "python3 tools/print_compare.py edition cyropaedia-7 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-7/edition",
+    "python3 tools/print_compare.py edition cyropaedia-8 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-8/edition"
    ],
    "error": "",
    "exit": 0,
    "expected": 79291,
-   "found": 39,
+   "found": 40,
    "imports": {
     "tools/burnet_compare.py": "766f0df9873f",
     "tools/print_compare.py": "fdf4db5ee02a"
@@ -38,121 +38,114 @@
    "parts": {
     "cyropaedia-1": {
      "checked": 12141,
-     "cmd": "python3 tools/print_compare.py edition cyropaedia-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-1/edition",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py edition cyropaedia-1 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-1/edition",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 12141,
-     "key": "4c69f74e81b9",
-     "log_sha": "7880a81b0d94",
-     "reused": "disk"
+     "key": "287231b0110e",
+     "log_sha": "6ff02a243387"
     },
     "cyropaedia-2": {
      "checked": 7926,
-     "cmd": "python3 tools/print_compare.py edition cyropaedia-2 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-2/edition",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py edition cyropaedia-2 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-2/edition",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 7926,
-     "key": "a958606a838d",
-     "log_sha": "99e1e2e235d7",
-     "reused": "disk"
+     "key": "fd3d198d4d64",
+     "log_sha": "55f473b0c817"
     },
     "cyropaedia-3": {
      "checked": 8268,
-     "cmd": "python3 tools/print_compare.py edition cyropaedia-3 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-3/edition",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py edition cyropaedia-3 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-3/edition",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 8268,
-     "key": "cd3de748a999",
-     "log_sha": "6c74896d1b4d"
+     "key": "9fe7228d2faf",
+     "log_sha": "88a19b9f6535"
     },
     "cyropaedia-4": {
      "checked": 8750,
-     "cmd": "python3 tools/print_compare.py edition cyropaedia-4 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-4/edition",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py edition cyropaedia-4 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-4/edition",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 8750,
-     "key": "b76212ce751e",
-     "log_sha": "616a04a0d8f2",
-     "reused": "disk"
+     "key": "62ea0ef2d192",
+     "log_sha": "045c643cacce"
     },
     "cyropaedia-5": {
      "checked": 11434,
-     "cmd": "python3 tools/print_compare.py edition cyropaedia-5 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-5/edition",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py edition cyropaedia-5 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-5/edition",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 11434,
-     "key": "3d3e0dac4eb7",
-     "log_sha": "3b3270ef5f61",
-     "reused": "disk"
+     "key": "6112b0f91776",
+     "log_sha": "81495d8d6efb"
     },
     "cyropaedia-6": {
      "checked": 7590,
-     "cmd": "python3 tools/print_compare.py edition cyropaedia-6 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-6/edition",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py edition cyropaedia-6 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-6/edition",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 7590,
-     "key": "951dd6e77532",
-     "log_sha": "c02cce119d27",
-     "reused": "disk"
+     "key": "29149170da90",
+     "log_sha": "14a09bad427a"
     },
     "cyropaedia-7": {
      "checked": 9329,
-     "cmd": "python3 tools/print_compare.py edition cyropaedia-7 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-7/edition",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py edition cyropaedia-7 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-7/edition",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 9329,
-     "key": "eef96ad3e577",
-     "log_sha": "cc41726127a0",
-     "reused": "disk"
+     "key": "4f60315b68f9",
+     "log_sha": "03322aa86c5a"
     },
     "cyropaedia-8": {
      "checked": 13853,
-     "cmd": "python3 tools/print_compare.py edition cyropaedia-8 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-8/edition",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py edition cyropaedia-8 /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-8/edition",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 13853,
-     "key": "74a33d3b049b",
-     "log_sha": "84ccd233ff6c",
-     "reused": "disk"
+     "key": "66282162938d",
+     "log_sha": "678678b3d03e"
     }
    },
    "program": "tools/print_compare.py",
    "program_sha": "fdf4db5ee02a",
    "reports": {
     "cyropaedia-1": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-1/edition.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-1/edition.tsv",
      "sha": "c8909fe938ec"
     },
     "cyropaedia-2": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-2/edition.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-2/edition.tsv",
      "sha": "91da34c181b0"
     },
     "cyropaedia-3": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-3/edition.tsv",
-     "sha": "c6b7656062d9"
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-3/edition.tsv",
+     "sha": "77e7c6eb6bfb"
     },
     "cyropaedia-4": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-4/edition.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-4/edition.tsv",
      "sha": "16157e179e24"
     },
     "cyropaedia-5": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-5/edition.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-5/edition.tsv",
      "sha": "5d83cad61024"
     },
     "cyropaedia-6": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-6/edition.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-6/edition.tsv",
      "sha": "d417d74a6131"
     },
     "cyropaedia-7": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-7/edition.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-7/edition.tsv",
      "sha": "de3614471c75"
     },
     "cyropaedia-8": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-8/edition.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-8/edition.tsv",
      "sha": "491ba19c356c"
     }
    },
-   "run_id": "a089d0dd5d98",
+   "run_id": "d8f8b471b7d8",
    "sources": {
     "perseus_grc:cyropaedia-1": {
      "sha": "2bb8735ec3cc"
@@ -183,19 +176,19 @@
   {
    "checked": 79286,
    "cmd": [
-    "python3 tools/print_compare.py compare cyropaedia-1 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-1/print",
-    "python3 tools/print_compare.py compare cyropaedia-2 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-2/print",
-    "python3 tools/print_compare.py compare cyropaedia-3 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-3/print",
-    "python3 tools/print_compare.py compare cyropaedia-4 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-4/print",
-    "python3 tools/print_compare.py compare cyropaedia-5 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-5/print",
-    "python3 tools/print_compare.py compare cyropaedia-6 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-6/print",
-    "python3 tools/print_compare.py compare cyropaedia-7 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-7/print",
-    "python3 tools/print_compare.py compare cyropaedia-8 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-8/print"
+    "python3 tools/print_compare.py compare cyropaedia-1 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-1/print",
+    "python3 tools/print_compare.py compare cyropaedia-2 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-2/print",
+    "python3 tools/print_compare.py compare cyropaedia-3 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-3/print",
+    "python3 tools/print_compare.py compare cyropaedia-4 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-4/print",
+    "python3 tools/print_compare.py compare cyropaedia-5 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-5/print",
+    "python3 tools/print_compare.py compare cyropaedia-6 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-6/print",
+    "python3 tools/print_compare.py compare cyropaedia-7 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-7/print",
+    "python3 tools/print_compare.py compare cyropaedia-8 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-8/print"
    ],
    "error": "",
    "exit": 0,
    "expected": 79286,
-   "found": 3759,
+   "found": 3760,
    "imports": {
     "tools/burnet_compare.py": "766f0df9873f",
     "tools/print_compare.py": "fdf4db5ee02a"
@@ -204,121 +197,114 @@
    "parts": {
     "cyropaedia-1": {
      "checked": 12140,
-     "cmd": "python3 tools/print_compare.py compare cyropaedia-1 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-1/print",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py compare cyropaedia-1 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-1/print",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 12140,
-     "key": "e3e25491bf55",
-     "log_sha": "373e29a7cd62",
-     "reused": "disk"
+     "key": "3a0baec876f7",
+     "log_sha": "373e29a7cd62"
     },
     "cyropaedia-2": {
      "checked": 7926,
-     "cmd": "python3 tools/print_compare.py compare cyropaedia-2 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-2/print",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py compare cyropaedia-2 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-2/print",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 7926,
-     "key": "dc430a3c16bd",
-     "log_sha": "5c551bf63dfa",
-     "reused": "disk"
+     "key": "d7ca5a53adc3",
+     "log_sha": "5c551bf63dfa"
     },
     "cyropaedia-3": {
      "checked": 8267,
-     "cmd": "python3 tools/print_compare.py compare cyropaedia-3 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-3/print",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py compare cyropaedia-3 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-3/print",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 8267,
-     "key": "a46ceef66a43",
-     "log_sha": "d4ced7b07b08"
+     "key": "6fb43eac7217",
+     "log_sha": "1e7ce5a42cd7"
     },
     "cyropaedia-4": {
      "checked": 8749,
-     "cmd": "python3 tools/print_compare.py compare cyropaedia-4 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-4/print",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py compare cyropaedia-4 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-4/print",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 8749,
-     "key": "3c8e08407f7c",
-     "log_sha": "ac74f110a0b7",
-     "reused": "disk"
+     "key": "d4b05b9d232b",
+     "log_sha": "ac74f110a0b7"
     },
     "cyropaedia-5": {
      "checked": 11434,
-     "cmd": "python3 tools/print_compare.py compare cyropaedia-5 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-5/print",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py compare cyropaedia-5 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-5/print",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 11434,
-     "key": "32d7c7761f07",
-     "log_sha": "732a397b3de4",
-     "reused": "disk"
+     "key": "874f757a946f",
+     "log_sha": "732a397b3de4"
     },
     "cyropaedia-6": {
      "checked": 7589,
-     "cmd": "python3 tools/print_compare.py compare cyropaedia-6 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-6/print",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py compare cyropaedia-6 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-6/print",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 7589,
-     "key": "67f4dc4b565c",
-     "log_sha": "61402d3323c2",
-     "reused": "disk"
+     "key": "b2bffbf01a1c",
+     "log_sha": "61402d3323c2"
     },
     "cyropaedia-7": {
      "checked": 9329,
-     "cmd": "python3 tools/print_compare.py compare cyropaedia-7 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-7/print",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py compare cyropaedia-7 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-7/print",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 9329,
-     "key": "cd69afb93a28",
-     "log_sha": "66d50abad79d",
-     "reused": "disk"
+     "key": "44250e45f264",
+     "log_sha": "66d50abad79d"
     },
     "cyropaedia-8": {
      "checked": 13852,
-     "cmd": "python3 tools/print_compare.py compare cyropaedia-8 /tmp/gt/scan /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-8/print",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py compare cyropaedia-8 /tmp/gt/scan /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-8/print",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 13852,
-     "key": "86e16297fe8f",
-     "log_sha": "ddf3c5a0101f",
-     "reused": "disk"
+     "key": "bd1896679371",
+     "log_sha": "ddf3c5a0101f"
     }
    },
    "program": "tools/print_compare.py",
    "program_sha": "fdf4db5ee02a",
    "reports": {
     "cyropaedia-1": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-1/print.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-1/print.tsv",
      "sha": "7075475d70a6"
     },
     "cyropaedia-2": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-2/print.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-2/print.tsv",
      "sha": "a8a73285d127"
     },
     "cyropaedia-3": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-3/print.tsv",
-     "sha": "7b5209103471"
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-3/print.tsv",
+     "sha": "779ed30c4efa"
     },
     "cyropaedia-4": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-4/print.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-4/print.tsv",
      "sha": "f3bf361102ca"
     },
     "cyropaedia-5": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-5/print.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-5/print.tsv",
      "sha": "b6e395539265"
     },
     "cyropaedia-6": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-6/print.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-6/print.tsv",
      "sha": "86e8caaab715"
     },
     "cyropaedia-7": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-7/print.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-7/print.tsv",
      "sha": "87efa034e02b"
     },
     "cyropaedia-8": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-8/print.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-8/print.tsv",
      "sha": "55ba44f1a9c0"
     }
    },
-   "run_id": "a089d0dd5d98",
+   "run_id": "d8f8b471b7d8",
    "sources": {
     "print_scans:cyropaedia-1": {
      "sha": "a2b2772ae716"
@@ -349,14 +335,14 @@
   {
    "checked": 79286,
    "cmd": [
-    "python3 tools/print_compare.py punct cyropaedia-1 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-1/punct",
-    "python3 tools/print_compare.py punct cyropaedia-2 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-2/punct",
-    "python3 tools/print_compare.py punct cyropaedia-3 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-3/punct",
-    "python3 tools/print_compare.py punct cyropaedia-4 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-4/punct",
-    "python3 tools/print_compare.py punct cyropaedia-5 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-5/punct",
-    "python3 tools/print_compare.py punct cyropaedia-6 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-6/punct",
-    "python3 tools/print_compare.py punct cyropaedia-7 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-7/punct",
-    "python3 tools/print_compare.py punct cyropaedia-8 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-8/punct"
+    "python3 tools/print_compare.py punct cyropaedia-1 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-1/punct",
+    "python3 tools/print_compare.py punct cyropaedia-2 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-2/punct",
+    "python3 tools/print_compare.py punct cyropaedia-3 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-3/punct",
+    "python3 tools/print_compare.py punct cyropaedia-4 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-4/punct",
+    "python3 tools/print_compare.py punct cyropaedia-5 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-5/punct",
+    "python3 tools/print_compare.py punct cyropaedia-6 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-6/punct",
+    "python3 tools/print_compare.py punct cyropaedia-7 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-7/punct",
+    "python3 tools/print_compare.py punct cyropaedia-8 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-8/punct"
    ],
    "error": "",
    "exit": 0,
@@ -370,121 +356,114 @@
    "parts": {
     "cyropaedia-1": {
      "checked": 12140,
-     "cmd": "python3 tools/print_compare.py punct cyropaedia-1 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-1/punct",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py punct cyropaedia-1 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-1/punct",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 12140,
-     "key": "aeefa011b3ba",
-     "log_sha": "2767a7c4b30f",
-     "reused": "disk"
+     "key": "a79f55532ac9",
+     "log_sha": "2767a7c4b30f"
     },
     "cyropaedia-2": {
      "checked": 7926,
-     "cmd": "python3 tools/print_compare.py punct cyropaedia-2 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-2/punct",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py punct cyropaedia-2 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-2/punct",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 7926,
-     "key": "8e29e0399a1d",
-     "log_sha": "54d5c282318e",
-     "reused": "disk"
+     "key": "145bade43710",
+     "log_sha": "54d5c282318e"
     },
     "cyropaedia-3": {
      "checked": 8267,
-     "cmd": "python3 tools/print_compare.py punct cyropaedia-3 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-3/punct",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py punct cyropaedia-3 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-3/punct",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 8267,
-     "key": "3a4a872f47a7",
+     "key": "6024853e32ab",
      "log_sha": "5e5acee826cc"
     },
     "cyropaedia-4": {
      "checked": 8749,
-     "cmd": "python3 tools/print_compare.py punct cyropaedia-4 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-4/punct",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py punct cyropaedia-4 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-4/punct",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 8749,
-     "key": "cc80a49dc24e",
-     "log_sha": "fb953fd8e2ce",
-     "reused": "disk"
+     "key": "7cf66ce8bff1",
+     "log_sha": "fb953fd8e2ce"
     },
     "cyropaedia-5": {
      "checked": 11434,
-     "cmd": "python3 tools/print_compare.py punct cyropaedia-5 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-5/punct",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py punct cyropaedia-5 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-5/punct",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 11434,
-     "key": "e6857b2bec49",
-     "log_sha": "201dbe2f6222",
-     "reused": "disk"
+     "key": "7f31d65ecc62",
+     "log_sha": "201dbe2f6222"
     },
     "cyropaedia-6": {
      "checked": 7589,
-     "cmd": "python3 tools/print_compare.py punct cyropaedia-6 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-6/punct",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py punct cyropaedia-6 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-6/punct",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 7589,
-     "key": "6f2cd68a2fd1",
-     "log_sha": "334630536f9c",
-     "reused": "disk"
+     "key": "6c8a9e77f634",
+     "log_sha": "334630536f9c"
     },
     "cyropaedia-7": {
      "checked": 9329,
-     "cmd": "python3 tools/print_compare.py punct cyropaedia-7 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-7/punct",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py punct cyropaedia-7 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-7/punct",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 9329,
-     "key": "619832bfd322",
-     "log_sha": "6f098c68cdac",
-     "reused": "disk"
+     "key": "c008dd2c6094",
+     "log_sha": "6f098c68cdac"
     },
     "cyropaedia-8": {
      "checked": 13852,
-     "cmd": "python3 tools/print_compare.py punct cyropaedia-8 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-8/punct",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/print_compare.py punct cyropaedia-8 /tmp/gt/scan /tmp/gt/canonical-greekLit/data/tlg0032/tlg007/tlg0032.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-8/punct",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 13852,
-     "key": "66ceba030f5c",
-     "log_sha": "9802019fb303",
-     "reused": "disk"
+     "key": "9667fff5e44d",
+     "log_sha": "9802019fb303"
     }
    },
    "program": "tools/print_compare.py",
    "program_sha": "fdf4db5ee02a",
    "reports": {
     "cyropaedia-1": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-1/punct.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-1/punct.tsv",
      "sha": "5777d6545105"
     },
     "cyropaedia-2": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-2/punct.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-2/punct.tsv",
      "sha": "8ab3efc0b9f6"
     },
     "cyropaedia-3": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-3/punct.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-3/punct.tsv",
      "sha": "73257bc0c416"
     },
     "cyropaedia-4": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-4/punct.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-4/punct.tsv",
      "sha": "0a280bd849e2"
     },
     "cyropaedia-5": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-5/punct.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-5/punct.tsv",
      "sha": "e761c53d67bb"
     },
     "cyropaedia-6": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-6/punct.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-6/punct.tsv",
      "sha": "69fbe209425e"
     },
     "cyropaedia-7": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-7/punct.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-7/punct.tsv",
      "sha": "58e6f3832675"
     },
     "cyropaedia-8": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cyropaedia/A02/cyropaedia-8/punct.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A02/cyropaedia-8/punct.tsv",
      "sha": "07d376bf1991"
     }
    },
-   "run_id": "a089d0dd5d98",
+   "run_id": "d8f8b471b7d8",
    "sources": {
     "perseus_grc:cyropaedia-1": {
      "sha": "2bb8735ec3cc"
@@ -537,7 +516,7 @@
    }
   }
  ],
- "run_id": "a089d0dd5d98",
+ "run_id": "d8f8b471b7d8",
  "snapshot": {
   "greek": {
    "1:1.1": "9163af6db714",
@@ -881,7 +860,7 @@
    "3:3.26": "337aef577b3d",
    "3:3.27": "78042ba0c183",
    "3:3.28": "5a805a2f919f",
-   "3:3.29": "366dd0a396e8",
+   "3:3.29": "403ff2d291e1",
    "3:3.3": "b15fe5d9f670",
    "3:3.30": "39a97ae3bedf",
    "3:3.31": "4589179c5fab",

@@ -1,16 +1,16 @@
 {
- "commit": "aa0f09ab",
+ "commit": "47aa6d44",
  "data": {
-  "phaedrus.json": "c3f8cf7ec704"
+  "phaedrus.json": "28d289933df8"
  },
- "date": "2026-12-23",
- "items_sha": "a97210ef7004",
+ "date": "2026-12-24",
+ "items_sha": "ee742458dc97",
  "mode": "delta",
  "producers": [
   {
    "checked": 1044,
    "cmd": [
-    "python3 tools/speaker_check.py phaedrus /tmp/anagnosis_stages/9f95c8a6faec/phaedrus/A02/phaedrus/burnet_speakers.json"
+    "python3 tools/speaker_check.py phaedrus /tmp/anagnosis_stages/371493dc878c/phaedrus/A02/phaedrus/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -23,8 +23,8 @@
    "parts": {
     "phaedrus": {
      "checked": 1044,
-     "cmd": "python3 tools/speaker_check.py phaedrus /tmp/anagnosis_stages/9f95c8a6faec/phaedrus/A02/phaedrus/burnet_speakers.json",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/speaker_check.py phaedrus /tmp/anagnosis_stages/371493dc878c/phaedrus/A02/phaedrus/burnet_speakers.json",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 1044,
      "key": null,
@@ -35,11 +35,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "phaedrus": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/phaedrus/A05/phaedrus/speakers.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/phaedrus/A05/phaedrus/speakers.log",
      "sha": "92e021570f5a"
     }
    },
-   "run_id": "2cc1bced0274",
+   "run_id": "1d77cafa39f6",
    "sources": {
     "perseus_grc": {
      "sha": "88adfe015464"
@@ -49,7 +49,7 @@
   {
    "checked": 1044,
    "cmd": [
-    "python3 tools/speaker_align.py phaedrus /tmp/anagnosis_stages/9f95c8a6faec/phaedrus/A02/phaedrus/burnet_speakers.json"
+    "python3 tools/speaker_align.py phaedrus /tmp/anagnosis_stages/371493dc878c/phaedrus/A02/phaedrus/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -63,8 +63,8 @@
    "parts": {
     "phaedrus": {
      "checked": 1044,
-     "cmd": "python3 tools/speaker_align.py phaedrus /tmp/anagnosis_stages/9f95c8a6faec/phaedrus/A02/phaedrus/burnet_speakers.json",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/speaker_align.py phaedrus /tmp/anagnosis_stages/371493dc878c/phaedrus/A02/phaedrus/burnet_speakers.json",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 1044,
      "key": null,
@@ -75,11 +75,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "phaedrus": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/phaedrus/A05/phaedrus/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/phaedrus/A05/phaedrus/speech_cuts.log",
      "sha": "dd9a51a4af52"
     }
    },
-   "run_id": "2cc1bced0274",
+   "run_id": "1d77cafa39f6",
    "sources": {
     "perseus_grc": {
      "sha": "88adfe015464"
@@ -94,7 +94,7 @@
    "error": "",
    "exit": 0,
    "expected": 1044,
-   "found": 158,
+   "found": 159,
    "imports": {
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c"
@@ -104,26 +104,26 @@
     "phaedrus": {
      "checked": 1044,
      "cmd": "python3 tools/tr_align.py --greek --dialogue phaedrus",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 1044,
-     "key": "9256e5e416d0",
-     "log_sha": "0f2bc9647988"
+     "key": "6f5fd974e162",
+     "log_sha": "f5f6b062ec67"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "phaedrus": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/phaedrus/A05/phaedrus/cuts.log",
-     "sha": "0f2bc9647988"
+     "path": "/tmp/anagnosis_stages/371493dc878c/phaedrus/A05/phaedrus/cuts.log",
+     "sha": "f5f6b062ec67"
     }
    },
-   "run_id": "2cc1bced0274",
+   "run_id": "1d77cafa39f6",
    "sources": {}
   }
  ],
- "run_id": "2cc1bced0274",
+ "run_id": "1d77cafa39f6",
  "snapshot": {
   "sections": {
    "-": "37eabe61a002"
@@ -149,7 +149,7 @@
    "en:230d": "7f17ec6fa9c5",
    "en:230e": "0b728ed24d13",
    "en:231a": "12ae00d457bb",
-   "en:231b": "140e61e3334b",
+   "en:231b": "944b8c714abd",
    "en:231c": "900f984c348a",
    "en:231d": "8fb81cf2d9a8",
    "en:231e": "5b199ea3a4da",
@@ -162,7 +162,7 @@
    "en:233b": "b45b4f82bf6f",
    "en:233c": "c937cd1defac",
    "en:233d": "12e5e5a4b3b9",
-   "en:233e": "5c4c4a465f9f",
+   "en:233e": "063a09c797df",
    "en:234a": "fc58177218cb",
    "en:234b": "64382b4b23de",
    "en:234c": "c6ba9ca34abf",
@@ -324,7 +324,7 @@
    "en:265d": "5c5d43ca5a99",
    "en:265e": "ef33b9afe3b9",
    "en:266a": "c9e00666238a",
-   "en:266b": "187235989650",
+   "en:266b": "bfda276b5359",
    "en:266c": "aa68f1f034c6",
    "en:266d": "2911fa6f14db",
    "en:266e": "3cff8acb1261",
@@ -614,7 +614,7 @@
    "ka:271d": "36d6ccf0784b",
    "ka:271e": "884b2f17005c",
    "ka:272a": "e74398e3350e",
-   "ka:272b": "d972e5b9adbd",
+   "ka:272b": "927832e8ad45",
    "ka:272c": "f1883be96758",
    "ka:272d": "518be09faf9b",
    "ka:272e": "1568d903e20a",
@@ -875,7 +875,7 @@
    "ru2:271d": "5a1ce99936b3",
    "ru2:271e": "6d2249ba15ed",
    "ru2:272a": "c163dac5dadc",
-   "ru2:272b": "b731ca84d4b2",
+   "ru2:272b": "5d67166e3e88",
    "ru2:272c": "825704a21947",
    "ru2:272d": "4cf10775b037",
    "ru2:272e": "99e3e07c7637",

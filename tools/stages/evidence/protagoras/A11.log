@@ -1,15 +1,16 @@
-== builtin paradigms: ok (1616 objects)
-== python3 tools/test_ptc.py: exit 0
+== builtin paradigms: ok (1611 objects)
+== python3 tools/test_ptc.py: exit 1
 reference: 48 participles, 1728 cells
 control sequences: 26 forms
-dictionary base: 3488 verbs, 12064 participle paradigms; stored nominatives differing from the generated: 10
+dictionary base: 3488 verbs, 12065 participle paradigms; stored nominatives differing from the generated: 10
 corpus attestation from /tmp/vb/att.json
-site participles: 'edition': 1, 'by-form': 1} coverage 99.84% chunks changed 0
-participles: all passed
+site participles: 'dialect': 4, 'by-form': 1} coverage 99.80% chunks changed 0
+FAIL data/verbs is not up to date: run tools/verbs/ptc_att.py
+participles: FAIL 1
 
-== python3 tools/verbs/test_gen.py: exit 0
+== python3 tools/verbs/test_gen.py: exit 0 (run of 2026-12-24 10:23:45, no file changed since)
 31/31 generator cases pass
 
-== python3 tools/verbs/apply_hand.py --check: exit 0
+== python3 tools/verbs/apply_hand.py --check: exit 0 (run of 2026-12-24 10:23:47, no file changed since)
 198 hand groups checked ; problems: 0
 

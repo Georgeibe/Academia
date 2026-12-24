@@ -735,20 +735,20 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "d961cd12",
+   "commit": "47aa6d44",
    "data": {
-    "xapology.json": "b9ea03131ec7"
+    "xapology.json": "5a8b0bce88ae"
    },
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "evidence": "tools/stages/evidence/xapology/A07.log",
    "exits": {
-    "python3 tools/test_corpus.py": 0,
+    "python3 tools/test_corpus.py": 1,
     "python3 tools/test_decisions.py": 0
    },
    "imports": {
-    "tools/lemma_entries.py": "e1324e9f83f2"
+    "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "5a4110cb189b",
+   "log_sha": "4c1a304f0bbd",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "30d6efb943b0"
    },
@@ -760,7 +760,7 @@
      "1.12": "eff085ad89fa",
      "1.13": "3e8f82c6085f",
      "1.14": "eb1d44701c12",
-     "1.15": "67a92e19c3aa",
+     "1.15": "668c202531f1",
      "1.16": "c09d28b56cc9",
      "1.17": "8060b96b2590",
      "1.18": "de81ab75505d",
@@ -772,7 +772,7 @@
      "1.23": "4a946f71a398",
      "1.24": "a37c9b847db8",
      "1.25": "2a8e2029ee42",
-     "1.26": "15e342e9bbcf",
+     "1.26": "ffc81014e1ba",
      "1.27": "d11c03fd4a10",
      "1.28": "21425317e23d",
      "1.29": "012cee630668",
@@ -790,9 +790,9 @@
      "1.9": "617d2fd9ad73"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "SUSPECT adv_ws           3  (not yet reviewed: 0)\nSUSPECT art_case         116  (not yet reviewed: 3)\n    new: anabasis-2 6464 τοῖς (dative) + μέγιστα (accusative)\n    new: oeconomicus 14921 τὰ (accusative) + ἄχυρα (nominative)\n    new: statesman 9685 τὸ (accusative) + πλεῖστον (nominative)\nSUSPECT "
   },
   "A08": {
    "algo": {
@@ -1415,20 +1415,20 @@
     "provenance": 2029,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "d961cd12",
+   "commit": "47aa6d44",
    "data": {
-    "xapology.json": "b9ea03131ec7"
+    "xapology.json": "5a8b0bce88ae"
    },
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "evidence": "tools/stages/evidence/xapology/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "cf7d856002c3",
+   "log_sha": "c210d8870417",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -1440,7 +1440,7 @@
      "1.12": "eff085ad89fa",
      "1.13": "3e8f82c6085f",
      "1.14": "eb1d44701c12",
-     "1.15": "67a92e19c3aa",
+     "1.15": "668c202531f1",
      "1.16": "c09d28b56cc9",
      "1.17": "8060b96b2590",
      "1.18": "de81ab75505d",
@@ -1452,7 +1452,7 @@
      "1.23": "4a946f71a398",
      "1.24": "a37c9b847db8",
      "1.25": "2a8e2029ee42",
-     "1.26": "15e342e9bbcf",
+     "1.26": "ffc81014e1ba",
      "1.27": "d11c03fd4a10",
      "1.28": "21425317e23d",
      "1.29": "012cee630668",
@@ -1476,7 +1476,7 @@
      "1.12": "536af67e6bd7",
      "1.13": "1290df3de690",
      "1.14": "0bc36013b21f",
-     "1.15": "43a639a74e78",
+     "1.15": "2ec0fff0f944",
      "1.16": "a96547103bd0",
      "1.17": "863dee08524a",
      "1.18": "770acaa7680f",
@@ -1488,7 +1488,7 @@
      "1.23": "fce969d38d96",
      "1.24": "73affdca981f",
      "1.25": "8e148f47d877",
-     "1.26": "45020683a7a6",
+     "1.26": "8ce0a9a40792",
      "1.27": "e2a0cd32531c",
      "1.28": "186633190baa",
      "1.29": "0e5a47375e43",
@@ -1506,9 +1506,9 @@
      "1.9": "717d7163b53e"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "r line (stale)\nFAIL token_fixes cyropaedia-6 1.38 ὅ τι: overridden in full by a later line (stale)\nFAIL token_fixes cyropaedia-8 2.3 σίτοις τούτοις: overridden in full by a later line (stale)\nFAIL token_fixes memorabilia-3 3.4 δυνατὸν: overridden in full by a later line (stale)\nFAIL token_fixes anab"
   },
   "A10": {
    "algo": {
@@ -1521,18 +1521,18 @@
     "tools/idioms.py": "fcdc10b42194",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "ac752a85c5c3"
+    "tools/test_data.py": "f7986d43aa3c"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 2445
+    "syntax": 2448
    },
-   "commit": "d961cd12",
+   "commit": "47aa6d44",
    "data": {
-    "xapology.json": "b9ea03131ec7"
+    "xapology.json": "5a8b0bce88ae"
    },
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "evidence": "tools/stages/evidence/xapology/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -1544,12 +1544,12 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "1b1ff73ac535",
+   "log_sha": "b0d0041c6349",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "3c6da6b322ac",
-    "tools/role_fixes.tsv": "97cc14703032",
+    "tools/role_fixes.tsv": "518e923d2dc4",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -1561,7 +1561,7 @@
      "άλλοι": "100c471e0326",
      "άλλως": "db025a620812",
      "άν": "08e10ea6a9c4",
-     "άνδρες": "bc820f57b8b5",
+     "άνδρες": "5f24383a3c86",
      "άνθρωποι": "79c7e1025c00",
      "άξιον": "b4c35f39b651",
      "άπαντα": "49df9fc7ccef",
@@ -1576,10 +1576,9 @@
      "έτερα": "5d34c87790b3",
      "έτυχον": "6891d1b829f6",
      "έχω": "d1fe61706489",
-     "ή": "25d168c6f837",
+     "ή": "8e202c123b8d",
      "ήν": "9197fe80a7da",
      "ήνπερ": "b18d1bfb4450",
-     "ίσασιν": "83d4cd550c0b",
      "ίστε": "9b811e3fae2e",
      "αίτιον": "fcb8900689c4",
      "αγαθοῦ": "542c78831031",
@@ -1587,6 +1586,7 @@
      "αγαθῶν": "a38758843870",
      "αθηναίων": "d0eb49253416",
      "αθηναῖοι": "4e8524e06a0a",
+     "αιρετώτερον": "f4b60da4fc71",
      "αιρεῖσθε": "6c2b9c874d21",
      "αισχρόν": "b1242cda6c4f",
      "αλλοτρίων": "2e66bacf5145",
@@ -1627,7 +1627,7 @@
      "δῆλον": "e5c19983047a",
      "δῶρα": "007030ff8eac",
      "δ’": "436d56b28c8e",
-     "είη": "e7911f8d6ebd",
+     "εί": "39ac5b344b4d",
      "είρηκα": "5fd2d24b03f8",
      "εαυτοῖς": "706994cfbd65",
      "εαυτοῦ": "a313420c5e57",
@@ -1638,7 +1638,7 @@
      "εκείνου": "51ff235d5e92",
      "εκείνων": "80ec70e092ba",
      "ελευθεριώτερον": "46c4062fbf56",
-     "εμοί": "127a8df93224",
+     "εμοί": "207be76459b7",
      "εμοῖς": "46e8c074508f",
      "εμοῦ": "3f521dd413d2",
      "ενός": "94a4efeabb53",
@@ -1656,7 +1656,7 @@
      "εύνοις": "f9b2be6f5fc6",
      "εώρων": "f1eeb119c4b9",
      "ζημία": "2d925c9812da",
-     "ζητητέα": "266693eb10ea",
+     "ζητητέα": "83a36c8d6725",
      "ηλικία": "c8ea9b176b19",
      "ηλικίας": "d1413bf29330",
      "ημέρας": "1ed1028c2468",
@@ -1667,7 +1667,7 @@
      "θαυμάζω": "60a805fa1604",
      "θαυμαστά": "cefd0db38b4e",
      "θαυμαστόν": "5e58c9daaecb",
-     "θεοί": "2ac3c191be9b",
+     "θεοί": "0dc9f0465df9",
      "θεοῦ": "65763eda469c",
      "θεόν": "1c8d99b78723",
      "θεός": "bf5d64954502",
@@ -1693,7 +1693,7 @@
      "λεγόμενα": "204bbf321582",
      "μάντεις": "8dda4cfb6412",
      "μέγα": "fd78ceb750d7",
-     "μέγιστον": "c9d50d37c854",
+     "μέγιστον": "e4f602d59734",
      "μέλητος": "7b5ecda6dc45",
      "μέλλον": "34e6c15ba3f3",
      "μέλλοντα": "29de3080a66d",
@@ -1729,7 +1729,7 @@
      "οῖς": "9fdbaf08615a",
      "πάντα": "02514c1abee4",
      "πάντες": "8a8197b1b2ab",
-     "πάντων": "842707c14800",
+     "πάντων": "99900db7da4f",
      "παιδείας": "92ada53d4904",
      "παντός": "71451b6a0410",
      "παρεληλυθότος": "a953714a7f3f",
@@ -1750,7 +1750,7 @@
      "προῖκα": "4269a5b67033",
      "πρῶτον": "209e0b631bb9",
      "πόλει": "12e3b673cb9a",
-     "πότερα": "c7c5f150f9c0",
+     "πότερα": "3bdfced829eb",
      "πᾶσιν": "202e0725166f",
      "σοί": "345b98999d69",
      "σοφόν": "da4b78837927",
@@ -1761,16 +1761,16 @@
      "σωφρονέστερον": "2d521a4d8d69",
      "σώφρονος": "e01a986b978f",
      "σῶμα": "fe2588b71390",
-     "τά": "f562f4eab29f",
+     "τά": "2a96695ffe22",
      "τάδε": "c1835323f762",
      "τέλος": "c6c42640818a",
-     "τί": "4dde8e160275",
+     "τί": "f1523191d6f4",
      "τίνα": "6973320b95bc",
      "ταγαθά": "b48a58134792",
      "ταυτά": "b4f67eeb93d4",
      "ταῦτα": "318b1b89752e",
      "ταῦτ’": "9345623baaa3",
-     "τε": "af10ac7c0766",
+     "τε": "57d6feaea270",
      "τεκμήρια": "3862e16fb8b7",
      "τεκμήριον": "0c46492d6dfa",
      "τελευτώντων": "a9b3c81d574a",
@@ -1779,6 +1779,7 @@
      "τινα": "ca82f9f04a63",
      "τινι": "db849a78c297",
      "τινων": "5a70a7877de2",
+     "τις": "988e21e66226",
      "τισί": "8f6dbe862fd3",
      "τοι": "98bc6ff7065d",
      "τοιαῦτα": "ad4d3589c4af",
@@ -1819,8 +1820,9 @@
      "ός": "850daeb8cb7a",
      "όσα": "af932d6ee605",
      "όσων": "f93d21718ade",
-     "ότι": "3b795c45b586",
+     "ότι": "293665b3657e",
      "ότῳ": "a6fec8f78b22",
+     "ώς": "ad06874435f3",
      "ῆ": "e9d912fc7b03",
      "ῆν": "f53b97acccd5",
      "ῇ": "e51c4c945237",
@@ -1872,21 +1874,21 @@
      "1.12": "14a0aaad4501",
      "1.13": "755266f8dca9",
      "1.14": "c1d6a87f7951",
-     "1.15": "d94c61698382",
+     "1.15": "fe7f08760591",
      "1.16": "46e7b6dffc21",
      "1.17": "7e5053da8f7f",
      "1.18": "2f14bcf68af4",
      "1.19": "abccf68c1e48",
      "1.2": "61ed1205e19f",
-     "1.20": "4f284d4ef822",
+     "1.20": "8e69c1090a66",
      "1.21": "416f66e42cc7",
      "1.22": "4d384cde2d1c",
      "1.23": "74ef1ff1dbfa",
      "1.24": "fcfebdf0f406",
      "1.25": "43c8aa872125",
      "1.26": "ff3eb2f86f67",
-     "1.27": "f7d54fcc3098",
-     "1.28": "fa19a54203b9",
+     "1.27": "60c3554f0c7e",
+     "1.28": "a5eba4104342",
      "1.29": "1e95dba9287e",
      "1.3": "c0a8f3ba85d6",
      "1.30": "2c0b6cd301bb",
@@ -1897,7 +1899,7 @@
      "1.4": "6734a37ab06d",
      "1.5": "30fb084b2b3c",
      "1.6": "83e16f858c23",
-     "1.7": "b1214a220d07",
+     "1.7": "bbca30882144",
      "1.8": "d0547e43773e",
      "1.9": "7d5bde09d8ef"
     },
@@ -1923,9 +1925,9 @@
      "1.28": "3418275242b3",
      "1.29": "b7da9a86b4a0",
      "1.3": "11b2c142d5ba",
-     "1.30": "e832eeddd77e",
-     "1.32": "e08adb110696",
-     "1.33": "c77f8cb33122",
+     "1.30": "82c8c6a8f834",
+     "1.32": "1e2704cfd507",
+     "1.33": "c0bdd158da3f",
      "1.4": "3cadcc99ca21",
      "1.5": "287013ddf64c",
      "1.6": "e02e561f6951",
@@ -1948,20 +1950,20 @@
     "tools/verbs/test_gen.py": "8337fe865367"
    },
    "checked": {
-    "paradigms": 552,
+    "paradigms": 551,
     "python3 tools/test_ptc.py": "whole corpus",
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "d961cd12",
+   "commit": "47aa6d44",
    "data": {
-    "xapology.json": "b9ea03131ec7"
+    "xapology.json": "5a8b0bce88ae"
    },
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "evidence": "tools/stages/evidence/xapology/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 0,
+    "python3 tools/test_ptc.py": 1,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -1972,7 +1974,7 @@
     "tools/verbs/ptc_att.py": "42843cb1530e",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "6c82860fa8de",
+   "log_sha": "5c45458e44e2",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -2396,7 +2398,6 @@
      "πορίζω": "5b7b29e31500",
      "πράσσω": "a56eba3f536b",
      "πρέπω": "85f7bb369f2d",
-     "προίξ": "19c0cfa87b99",
      "προαιρέω": "4f6e0cb1c847",
      "προαπόλλυμι": "d4b53f79b3d1",
      "προβαίνω": "bbd0733d2370",
@@ -2639,9 +2640,9 @@
      "ῥᾴδιος": "9fb5d0c979fa"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3488 verbs, 12065 participle paradigms; stored nominatives differing from the generated: 10\ncorpus attestation from /tmp/vb/att.json\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.80% chunks changed 0\nFAIL "
   },
   "A12": {
    "algo": {

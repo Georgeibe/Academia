@@ -1,36 +1,36 @@
 {
- "commit": "330b2acc",
+ "commit": "47aa6d44",
  "data": {
-  "hippiasmajor.json": "0c816eaca070"
+  "hippiasmajor.json": "6bbd0e0b3e4a"
  },
- "date": "2026-12-23",
- "items_sha": "c30e3f51c952",
+ "date": "2026-12-24",
+ "items_sha": "95637dc239ca",
  "mode": "delta",
  "producers": [
   {
-   "checked": 902,
+   "checked": 905,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 902,
-   "found": 41,
+   "expected": 905,
+   "found": 42,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "hippiasmajor": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/hippiasmajor/A08/hippiasmajor/new_lemmas.tsv",
-     "sha": "9815592d5f2b"
+     "path": "/tmp/anagnosis_stages/371493dc878c/hippiasmajor/A08/hippiasmajor/new_lemmas.tsv",
+     "sha": "23e035e95e6a"
     }
    },
-   "run_id": "c1e288fc4223",
+   "run_id": "0428332cfd81",
    "sources": {}
   }
  ],
- "run_id": "c1e288fc4223",
+ "run_id": "0428332cfd81",
  "snapshot": {
   "lemmas": {
    "Αἰακός": "5b3a085cc7ab",
@@ -118,7 +118,7 @@
    "δεύτερος": "07838f3ec501",
    "δεῦρο": "55325a67e505",
    "δημιουργός": "dc82834c3e59",
-   "δημοσίᾳ": "43d8ffbdade3",
+   "δημοσίᾳ": "642e95438632",
    "δημόσιος": "228707b5b962",
    "διά": "df1dc69aa18f",
    "διάκειμαι": "a38664f51ea0",
@@ -162,6 +162,7 @@
    "εἰσέρχομαι": "22a928e0722b",
    "εἴκοσι": "a76db74b8bca",
    "εἴπερ": "c84ee6a3904e",
+   "εἴτε": "403bdaf28e8e",
    "εἴωθα": "644c4efd8b28",
    "εἶδος": "aac135b6ecb9",
    "εἶεν": "87a1b93db89d",
@@ -235,6 +236,7 @@
    "κινδυνεύω": "afcb7678cb47",
    "κνῆσμα": "38a4ee980bb1",
    "κοινός": "2d9ee8f556c7",
+   "κοινῇ": "3e89ca505d7c",
    "κομψός": "6357e17b6169",
    "κοσμέω": "2a07846b659c",
    "κρίνω": "6dccf5eeb244",
@@ -277,6 +279,7 @@
    "μήτε": "d6cca75e9b3e",
    "μήτι": "26d79e15e81a",
    "μακάριος": "1ef8f6a0014b",
+   "μακαρία": "d45d255b6ad0",
    "μανθάνω": "97d0e0e5cb42",
    "μαντεύομαι": "fe4648f65f90",
    "μαρτυρέω": "b8fd13ead51d",
@@ -872,6 +875,7 @@
    "Ἥρα": "b7ccf3d3f2f4",
    "Ἦλις": "b19f667c2b79",
    "ἰδέα": "425148aebc0a",
+   "ἰδίᾳ": "367cf87e4f49",
    "ἰδιωτικός": "7d1352b0904a",
    "ἰού": "b10e097cf068",
    "ἰσχυρός": "c33ce2add22a",

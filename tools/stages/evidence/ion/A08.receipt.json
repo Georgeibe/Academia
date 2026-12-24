@@ -1,10 +1,10 @@
 {
- "commit": "330b2acc",
+ "commit": "47aa6d44",
  "data": {
-  "ion.json": "10049fde8b2a"
+  "ion.json": "687a14e03511"
  },
- "date": "2026-12-23",
- "items_sha": "fedaf9f02382",
+ "date": "2026-12-24",
+ "items_sha": "49359a84ccde",
  "mode": "delta",
  "producers": [
   {
@@ -15,22 +15,22 @@
    "error": "",
    "exit": 0,
    "expected": 687,
-   "found": 69,
+   "found": 70,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "ion": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/ion/A08/ion/new_lemmas.tsv",
-     "sha": "1813c816dfad"
+     "path": "/tmp/anagnosis_stages/371493dc878c/ion/A08/ion/new_lemmas.tsv",
+     "sha": "d06f83fbd6e4"
     }
    },
-   "run_id": "352c35da02d1",
+   "run_id": "9f0ab876ea5e",
    "sources": {}
   }
  ],
- "run_id": "352c35da02d1",
+ "run_id": "9f0ab876ea5e",
  "snapshot": {
   "lemmas": {
    "Βακχεύω": "8f2ce56fdade",
@@ -152,6 +152,7 @@
    "εἴδωλον": "4571a60101b5",
    "εἴκω": "ce6e5dfcc141",
    "εἴπερ": "c84ee6a3904e",
+   "εἴτε": "403bdaf28e8e",
    "εἶμι": "e38428a49cfa",
    "εἷς": "05b50a448c50",
    "εὐθύς": "fb2c71219354",
@@ -320,6 +321,7 @@
    "περιέρχομαι": "e7bcf5b2b144",
    "πηδάω": "9a3f4a80db72",
    "πλάγιον": "35bc8d303a96",
+   "πλάγιος": "49cd2fca80e8",
    "πλέως": "6cb27fca5726",
    "πλήμνη": "795eb0b3f4f1",
    "πλήν": "4df666435658",
@@ -337,6 +339,7 @@
    "πολύς": "81bf47f85e79",
    "ποτέ": "41c2a686a62b",
    "ποταμός": "520a2990e0aa",
+   "ποτόν": "9992e5eb6c53",
    "ποτός": "14ad7f89e2bc",
    "που": "129d8a68cf66",
    "πούς": "bfd7771945b0",
@@ -535,6 +538,7 @@
    "Ἀντίλοχος": "2726dd602955",
    "Ἀπολλόδωρος": "e9119b61b4a7",
    "Ἀρχίλοχος": "08464cb55505",
+   "Ἀσκληπίεια": "bd8d99c278a6",
    "Ἀσκληπιεῖον": "6bebf1ba32ca",
    "Ἀχιλλεύς": "62dfe88f18e7",
    "Ἄνδριος": "3eef702d02ff",

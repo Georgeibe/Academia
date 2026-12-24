@@ -1,10 +1,4 @@
 #id	key	fp	source	what
-gram:neut_pl:charmides:156.3:1123:ταῦτα	sec:156.3	6aaf024ab474	grammar	neut_pl: ταῦτα (neuter plural subject) near the plural verb λέγουσίν | … ἢ οὐκ ᾔσθησαι ὅτι ταῦτα οὕτως λέγουσίν τε καὶ ἔχει …
-gram:ean_mood:charmides:158.4:1876:ἦ	sec:158.4	1c6af0368d9e	grammar	ean_mood: ἦ after ἐὰν is parsed "verb: imperfect active indicative, 3rd person singular" | … ἐρωτώμενα ἐὰν μὲν γάρ ἦ δ’ ὅς μὴ φῶ εἶναι …
-gram:ean_mood:charmides:164.2:3931:ἰᾶται	sec:164.2	df1085c81025	grammar	ean_mood: ἰᾶται after ὅταν is parsed "verb: present middle/passive indicative, 3rd person singular" | … ἰατρῷ ὅταν τε ὠφελίμως ἰᾶται καὶ ὅταν μή καὶ ἑκάστῳ …
-gram:ean_mood:charmides:164.2:3956:ἦν	sec:164.2	df1085c81025	grammar	ean_mood: ἦν after ὅταν is parsed "verb: imperfect active indicative, 1st person singular" | … ἴσως οὔ ἐνίοτε ἄρα ἦν δ’ ἐγώ ὠφελίμως πράξας ἢ …
-gram:case_role:charmides:165.4:4432:οἰκήσεις	sec:165.4	5d9dae0632f7	grammar	case_role: οἰκήσεις: sentence member = subject of a finite verb, card says "noun: accusative plural feminine" | … ἀπεργάζεσθαι εἴποιμ’ ἂν ὅτι οἰκήσεις ὡσαύτως δὲ καὶ τῶν ἄλλων …
-gram:neut_pl:charmides:172.2:6887:τοιαῦτα	sec:172.2	9364ec79f80a	grammar	neut_pl: τοιαῦτα (neuter plural subject) near the plural verb δράσουσιν | … δράσουσιν ἆρ’ ὦ φίλε τοιαῦτα ἄττα ἐστὶν ἃ ἀπολαυσόμεθα τῆς …
 chg:cards:156.4:51084c9dd82e	sec:156.4	b34ed3ef75d9	fixed earlier	no longer reported after the correction: cards changed since the baseline
 chg:roles:156.4:9f8ad19d9b79	sec:156.4	b34ed3ef75d9	fixed earlier	no longer reported after the correction: roles changed since the baseline
 chg:cards:159.4:c9c7223ff892	sec:159.4	3588f1c27dd7	fixed earlier	no longer reported after the correction: cards changed since the baseline
@@ -33,3 +27,160 @@ chg:cards:174.4:329e35f61db9	sec:174.4	78505b0f9609	fixed earlier	no longer repo
 chg:roles:174.4:032c6f005511	sec:174.4	78505b0f9609	fixed earlier	no longer reported after the correction: roles changed since the baseline
 chg:cards:175.5:df54d64ea69a	sec:175.5	4a91fce039bc	fixed earlier	no longer reported after the correction: cards changed since the baseline
 chg:roles:175.5:61db495cf0ce	sec:175.5	4a91fce039bc	fixed earlier	no longer reported after the correction: roles changed since the baseline
+gram:ean_mood:charmides:158.4:1876:ἦ	sec:158.4	6453030d2e80	grammar	ean_mood: ἦ after ἐὰν is parsed "verb: imperfect active indicative, 3rd person singular" | … ἐρωτώμενα ἐὰν μὲν γάρ ἦ δ’ ὅς μὴ φῶ εἶναι …
+gram:ean_mood:charmides:164.2:3956:ἦν	sec:164.2	30d0b7975a47	grammar	ean_mood: ἦν after ὅταν is parsed "verb: imperfect active indicative, 1st person singular" | … ἴσως οὔ ἐνίοτε ἄρα ἦν δ’ ἐγώ ὠφελίμως πράξας ἢ …
+gram:neut_pl:charmides:172.2:6887:τοιαῦτα	sec:172.2	33035767c586	grammar	neut_pl: τοιαῦτα (neuter plural subject) near the plural verb δράσουσιν | … δράσουσιν ἆρ’ ὦ φίλε τοιαῦτα ἄττα ἐστὶν ἃ ἀπολαυσόμεθα τῆς …
+chg:cards:153.1:1a2381446430	sec:153.1	b7850a30511f	change	cards changed since the last check
+chg:cards:153.2:ad796e944960	sec:153.2	7520b71b13d1	change	cards changed since the last check
+chg:roles:153.2:bee1eb2cc74d	sec:153.2	7520b71b13d1	change	roles changed since the last check
+chg:cards:153.3:72cd02ab1945	sec:153.3	df85bf2b68f3	change	cards changed since the last check
+chg:roles:153.3:57dcfa21a32a	sec:153.3	df85bf2b68f3	change	roles changed since the last check
+chg:cards:154.1:5265e2ddb03b	sec:154.1	ff99f060a6c3	change	cards changed since the last check
+chg:roles:154.1:4ed00013c4b2	sec:154.1	ff99f060a6c3	change	roles changed since the last check
+chg:cards:154.4:94ccd47a307c	sec:154.4	447cc4b2f89c	change	cards changed since the last check
+chg:roles:154.4:08602d51acac	sec:154.4	447cc4b2f89c	change	roles changed since the last check
+chg:cards:155.2:cfb16376dc61	sec:155.2	a46649088dc7	change	cards changed since the last check
+chg:roles:155.2:699fe20da7cf	sec:155.2	a46649088dc7	change	roles changed since the last check
+chg:cards:155.4:0a86c64d09a2	sec:155.4	ad13b009f227	change	cards changed since the last check
+chg:roles:155.4:203fe2647fc5	sec:155.4	ad13b009f227	change	roles changed since the last check
+chg:cards:155.5:b6e75207024c	sec:155.5	7b237c0f3e51	change	cards changed since the last check
+chg:roles:155.5:9352b7168bb2	sec:155.5	7b237c0f3e51	change	roles changed since the last check
+chg:cards:156.1:8ea851f669ae	sec:156.1	b4db1b419a45	change	cards changed since the last check
+chg:cards:156.3:33c2d19f9391	sec:156.3	79e7bbe30a2b	change	cards changed since the last check
+chg:roles:156.3:751f8654b9f6	sec:156.3	79e7bbe30a2b	change	roles changed since the last check
+chg:cards:157.1:d5cd70d4c1a4	sec:157.1	648bf3b66e1a	change	cards changed since the last check
+chg:roles:157.1:7a8ca4a33069	sec:157.1	648bf3b66e1a	change	roles changed since the last check
+chg:cards:158.1:1f5bdc6f4757	sec:158.1	f7e1db99a262	change	cards changed since the last check
+chg:roles:158.1:238e3d0293ad	sec:158.1	f7e1db99a262	change	roles changed since the last check
+chg:cards:158.3:9fbdcd9cefc2	sec:158.3	11033d97bc5e	change	cards changed since the last check
+chg:roles:158.3:0fa7cc1cb218	sec:158.3	11033d97bc5e	change	roles changed since the last check
+chg:cards:158.4:5115c960504a	sec:158.4	6453030d2e80	change	cards changed since the last check
+chg:roles:158.4:760686a02a4d	sec:158.4	6453030d2e80	change	roles changed since the last check
+chg:cards:158.5:26adc8600747	sec:158.5	1bdca446686f	change	cards changed since the last check
+chg:roles:158.5:db5baf03c6ef	sec:158.5	1bdca446686f	change	roles changed since the last check
+chg:cards:159.1:3bdfcaad1460	sec:159.1	44a9d8394d04	change	cards changed since the last check
+chg:roles:159.1:3f06d416a32b	sec:159.1	44a9d8394d04	change	roles changed since the last check
+chg:cards:159.2:1b0201a0adf6	sec:159.2	c25dc7492e70	change	cards changed since the last check
+chg:roles:159.2:16f21af52dd1	sec:159.2	c25dc7492e70	change	roles changed since the last check
+chg:cards:159.3:41249b153dd0	sec:159.3	d2eb39bba562	change	cards changed since the last check
+chg:roles:159.3:68bd77dc83e7	sec:159.3	d2eb39bba562	change	roles changed since the last check
+chg:cards:160.3:64c38ad03744	sec:160.3	437d28d453be	change	cards changed since the last check
+chg:cards:160.5:500b26ac8f46	sec:160.5	7f4f9f199266	change	cards changed since the last check
+chg:roles:160.5:343cf4fc744d	sec:160.5	7f4f9f199266	change	roles changed since the last check
+chg:cards:161.3:ccb9cb921c95	sec:161.3	da22a0f8bfca	change	cards changed since the last check
+chg:roles:161.3:6068a1ab7dba	sec:161.3	da22a0f8bfca	change	roles changed since the last check
+chg:cards:161.5:8af077240753	sec:161.5	bc6a715cfe1f	change	cards changed since the last check
+chg:roles:161.5:bd3586b1602d	sec:161.5	bc6a715cfe1f	change	roles changed since the last check
+chg:cards:162.1:776b1fac54dd	sec:162.1	70c7ac422722	change	cards changed since the last check
+chg:roles:162.1:53768d29ad7e	sec:162.1	70c7ac422722	change	roles changed since the last check
+chg:cards:162.2:76bf9f4716c1	sec:162.2	5e7195304c94	change	cards changed since the last check
+chg:roles:162.2:2e6afc68aa55	sec:162.2	5e7195304c94	change	roles changed since the last check
+chg:cards:162.3:2e92dcc4674d	sec:162.3	92c5e73eb575	change	cards changed since the last check
+chg:roles:162.3:3bb74d81921e	sec:162.3	92c5e73eb575	change	roles changed since the last check
+chg:cards:162.4:3685e8133da1	sec:162.4	0f0fc54e3006	change	cards changed since the last check
+chg:roles:162.4:a822b97b538c	sec:162.4	0f0fc54e3006	change	roles changed since the last check
+chg:cards:162.5:2f25f553907e	sec:162.5	fd16fec124cf	change	cards changed since the last check
+chg:roles:162.5:6d752acb961f	sec:162.5	fd16fec124cf	change	roles changed since the last check
+chg:cards:163.1:279b6ed9d26e	sec:163.1	d96e95ebfc94	change	cards changed since the last check
+chg:roles:163.1:e4ba580d970c	sec:163.1	d96e95ebfc94	change	roles changed since the last check
+chg:cards:163.5:beb58aa4ece1	sec:163.5	69039493d627	change	cards changed since the last check
+chg:roles:163.5:001a93c4dd03	sec:163.5	69039493d627	change	roles changed since the last check
+chg:cards:164.2:5258d26633cb	sec:164.2	30d0b7975a47	change	cards changed since the last check
+chg:roles:164.2:15289383411d	sec:164.2	30d0b7975a47	change	roles changed since the last check
+chg:cards:165.3:dec561061b82	sec:165.3	a06ad491d44d	change	cards changed since the last check
+chg:roles:165.3:444eea3fadd8	sec:165.3	a06ad491d44d	change	roles changed since the last check
+chg:cards:166.4:0e6172e4bb3b	sec:166.4	f131957bbf99	change	cards changed since the last check
+chg:roles:166.4:2d5434058d17	sec:166.4	f131957bbf99	change	roles changed since the last check
+chg:cards:166.5:6f08e9995e43	sec:166.5	c927fb97efda	change	cards changed since the last check
+chg:roles:166.5:09d9e0bb9fce	sec:166.5	c927fb97efda	change	roles changed since the last check
+chg:cards:167.2:f285ac003c7b	sec:167.2	8a7bdfadd6b1	change	cards changed since the last check
+chg:roles:167.2:17782b52f224	sec:167.2	8a7bdfadd6b1	change	roles changed since the last check
+chg:cards:167.3:9dbb19c4a150	sec:167.3	9915d6bb11b3	change	cards changed since the last check
+chg:roles:167.3:5b26665e480e	sec:167.3	9915d6bb11b3	change	roles changed since the last check
+chg:cards:168.2:330cac445fc4	sec:168.2	6e4e65a94928	change	cards changed since the last check
+chg:roles:168.2:fd83f0d2f7b6	sec:168.2	6e4e65a94928	change	roles changed since the last check
+chg:cards:169.4:68b63e989209	sec:169.4	2fee79010047	change	cards changed since the last check
+chg:roles:169.4:b68f026d72ae	sec:169.4	2fee79010047	change	roles changed since the last check
+chg:cards:172.1:5f8126f26178	sec:172.1	008a1b78fdec	change	cards changed since the last check
+chg:roles:172.1:a6b984169824	sec:172.1	008a1b78fdec	change	roles changed since the last check
+chg:cards:172.2:28fa2635c253	sec:172.2	33035767c586	change	cards changed since the last check
+chg:roles:172.2:64b1a61b75da	sec:172.2	33035767c586	change	roles changed since the last check
+chg:cards:172.4:277847d7e503	sec:172.4	8e38afb925d9	change	cards changed since the last check
+chg:roles:172.4:21551a08e1f2	sec:172.4	8e38afb925d9	change	roles changed since the last check
+chg:cards:172.5:98e0cf8d7c58	sec:172.5	fc341846beb2	change	cards changed since the last check
+chg:roles:172.5:01696338a428	sec:172.5	fc341846beb2	change	roles changed since the last check
+chg:cards:173.1:f99e75b6c76e	sec:173.1	33eecee54f16	change	cards changed since the last check
+chg:roles:173.1:d04f06b90172	sec:173.1	33eecee54f16	change	roles changed since the last check
+chg:cards:173.3:39eb39078321	sec:173.3	557b61d7ca67	change	cards changed since the last check
+chg:roles:173.3:7c3db9adf5d0	sec:173.3	557b61d7ca67	change	roles changed since the last check
+chg:cards:173.4:d58f014c4e96	sec:173.4	e6e14d38a2f1	change	cards changed since the last check
+chg:roles:173.4:9ed8ab4a0c41	sec:173.4	e6e14d38a2f1	change	roles changed since the last check
+chg:cards:174.2:dab05f6b1591	sec:174.2	3b53f1b53dd0	change	cards changed since the last check
+chg:roles:174.2:f857ea907e4a	sec:174.2	3b53f1b53dd0	change	roles changed since the last check
+chg:cards:174.4:f9619fe83fb8	sec:174.4	96b9d25e4fde	change	cards changed since the last check
+chg:roles:174.4:15ed3f34b214	sec:174.4	96b9d25e4fde	change	roles changed since the last check
+chg:cards:176.1:3af852c36ebb	sec:176.1	41fc0e20da16	change	cards changed since the last check
+chg:roles:176.1:b3cb5904692d	sec:176.1	41fc0e20da16	change	roles changed since the last check
+chg:cards:176.4:069305cac234	sec:176.4	f970b9e41b8f	change	cards changed since the last check
+chg:roles:154.2:54108432274a	sec:154.2	2f4f52ef1b0c	change	roles changed since the last check
+chg:roles:154.5:23efb1f3168a	sec:154.5	e8d65de0ef68	change	roles changed since the last check
+chg:roles:155.1:9caec149b39a	sec:155.1	6812107481dc	change	roles changed since the last check
+chg:roles:155.3:412c9f07f3eb	sec:155.3	a80801d3dbc3	change	roles changed since the last check
+chg:roles:156.2:9703184b0f50	sec:156.2	8b4fd8f6cf89	change	roles changed since the last check
+chg:roles:156.5:92f1648e1f10	sec:156.5	a14cc02f824a	change	roles changed since the last check
+chg:roles:157.2:19c23a178f13	sec:157.2	574b2ca4465f	change	roles changed since the last check
+chg:roles:157.3:75a07354ac44	sec:157.3	c0e74598fe1b	change	roles changed since the last check
+chg:roles:157.4:c896ae7e0317	sec:157.4	1bb62ccff0d1	change	roles changed since the last check
+chg:roles:157.5:a2bcbf8aa346	sec:157.5	2ae2ce7d7a78	change	roles changed since the last check
+chg:roles:158.2:c113759997e9	sec:158.2	7352b5c1176c	change	roles changed since the last check
+chg:roles:159.4:b90a21556d92	sec:159.4	f02ece2c59eb	change	roles changed since the last check
+chg:roles:159.5:30ae91de3ae9	sec:159.5	d8227ce1a6e1	change	roles changed since the last check
+chg:roles:160.2:0ba1e022b67c	sec:160.2	3841b8cee118	change	roles changed since the last check
+chg:roles:160.4:ea12414405fb	sec:160.4	8b11ffa7d87d	change	roles changed since the last check
+chg:roles:161.1:38ab95fdcad4	sec:161.1	c9b154f4e3e9	change	roles changed since the last check
+chg:roles:161.2:a8945873add2	sec:161.2	31a2a641c764	change	roles changed since the last check
+chg:roles:161.4:9ab290fb0a7c	sec:161.4	2ff9932d5b99	change	roles changed since the last check
+chg:roles:163.2:9d6a5d3e65c9	sec:163.2	b65213141877	change	roles changed since the last check
+chg:roles:163.3:d049b572b518	sec:163.3	57b637997b7c	change	roles changed since the last check
+chg:roles:163.4:622fb775fc39	sec:163.4	a9c3c5f5ab2f	change	roles changed since the last check
+chg:roles:164.1:76c0d2062d7b	sec:164.1	359a5037d92e	change	roles changed since the last check
+chg:roles:164.3:c1b5886507a0	sec:164.3	f4f1dd2a24c6	change	roles changed since the last check
+chg:roles:164.4:2422269c32e5	sec:164.4	3b8bd1752c1b	change	roles changed since the last check
+chg:roles:164.5:917cc24c6253	sec:164.5	120d8773bd67	change	roles changed since the last check
+chg:roles:165.1:5606a5770473	sec:165.1	45180b45901d	change	roles changed since the last check
+chg:roles:165.2:6c9e772d0b0f	sec:165.2	857e5140857e	change	roles changed since the last check
+chg:roles:165.4:d707df817a4d	sec:165.4	661fba9c7a96	change	roles changed since the last check
+chg:roles:166.1:72d9b4c36b2e	sec:166.1	0e262bf55b98	change	roles changed since the last check
+chg:roles:166.2:b0c334228015	sec:166.2	a0511b01980f	change	roles changed since the last check
+chg:roles:166.3:d4399ad18ecf	sec:166.3	1ad92f237baf	change	roles changed since the last check
+chg:roles:167.1:60f8e56a6732	sec:167.1	8db1b0d00c2e	change	roles changed since the last check
+chg:roles:167.4:863864d5751b	sec:167.4	a4e0002cc1a1	change	roles changed since the last check
+chg:roles:167.5:9486635f5a43	sec:167.5	18ccac4fa07f	change	roles changed since the last check
+chg:roles:168.1:b4dec1ce8995	sec:168.1	9426b31fd2cc	change	roles changed since the last check
+chg:roles:168.4:e835847d2e84	sec:168.4	a0d0b8e1b5ae	change	roles changed since the last check
+chg:roles:168.5:2d17a6f45e12	sec:168.5	81bd6b6d6e75	change	roles changed since the last check
+chg:roles:169.1:41f44ee73751	sec:169.1	3a76bb81234d	change	roles changed since the last check
+chg:roles:169.2:d7090515c108	sec:169.2	f4114dfd1ef0	change	roles changed since the last check
+chg:roles:169.3:0a34d95ea021	sec:169.3	1783c3e1a6a0	change	roles changed since the last check
+chg:roles:169.5:79469d1696a7	sec:169.5	7d0760a82c35	change	roles changed since the last check
+chg:roles:170.1:ce271ce5c050	sec:170.1	d703bd661707	change	roles changed since the last check
+chg:roles:170.2:314b2d89e1f2	sec:170.2	efb5dc1742d7	change	roles changed since the last check
+chg:roles:170.3:9bedf5b5684e	sec:170.3	20af5ead466a	change	roles changed since the last check
+chg:roles:170.4:b0d4f06527cc	sec:170.4	e4144f7ebfc6	change	roles changed since the last check
+chg:roles:170.5:c6f4c26443bc	sec:170.5	707e0776d754	change	roles changed since the last check
+chg:roles:171.1:aab63a97963e	sec:171.1	cf53eab94168	change	roles changed since the last check
+chg:roles:171.2:b659beafd32d	sec:171.2	42d1cf77a2e3	change	roles changed since the last check
+chg:roles:171.3:f511895c2ef0	sec:171.3	9227ebe6db1e	change	roles changed since the last check
+chg:roles:171.4:819476a0133c	sec:171.4	b59bc4e9bd86	change	roles changed since the last check
+chg:roles:171.5:036677bc4804	sec:171.5	e01df3571d8f	change	roles changed since the last check
+chg:roles:172.3:dabdd6876273	sec:172.3	4fe9619ab5f4	change	roles changed since the last check
+chg:roles:173.2:4dfd7c3d8a0a	sec:173.2	3695def17fa2	change	roles changed since the last check
+chg:roles:173.5:e267a666a399	sec:173.5	c3dbf1c8e6c8	change	roles changed since the last check
+chg:roles:174.1:6fbbdf5ba715	sec:174.1	ce56dca3a899	change	roles changed since the last check
+chg:roles:174.3:fabf01e83177	sec:174.3	d32420e61626	change	roles changed since the last check
+chg:roles:174.5:35036c23e7d5	sec:174.5	ea0ef5d531fb	change	roles changed since the last check
+chg:roles:175.1:4c69b7c03655	sec:175.1	41977a00b660	change	roles changed since the last check
+chg:roles:175.3:6f2a30e3e2af	sec:175.3	833a5622a0ee	change	roles changed since the last check
+chg:roles:175.4:e42f5298844e	sec:175.4	6045465ac512	change	roles changed since the last check
+chg:roles:175.5:88d02991b743	sec:175.5	9e038ab994cd	change	roles changed since the last check
+chg:roles:176.2:f6f803274a3e	sec:176.2	d2ea999f3902	change	roles changed since the last check

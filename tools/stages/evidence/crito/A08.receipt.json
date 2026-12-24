@@ -1,36 +1,36 @@
 {
- "commit": "330b2acc",
+ "commit": "47aa6d44",
  "data": {
-  "crito.json": "41660615e43b"
+  "crito.json": "89a407c61523"
  },
- "date": "2026-12-23",
- "items_sha": "d85b73c02d1a",
+ "date": "2026-12-24",
+ "items_sha": "62af6646cbf8",
  "mode": "full",
  "producers": [
   {
-   "checked": 674,
+   "checked": 676,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 674,
-   "found": 29,
+   "expected": 676,
+   "found": 28,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "crito": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/crito/A08/crito/new_lemmas.tsv",
-     "sha": "0a5e54203345"
+     "path": "/tmp/anagnosis_stages/371493dc878c/crito/A08/crito/new_lemmas.tsv",
+     "sha": "5d9992cdbb72"
     }
    },
-   "run_id": "1219477ed33b",
+   "run_id": "67dbf0cbfe29",
    "sources": {}
   }
  ],
- "run_id": "1219477ed33b",
+ "run_id": "67dbf0cbfe29",
  "snapshot": {
   "lemmas": {
    "Δῆλος": "f9c95b698379",
@@ -139,6 +139,7 @@
    "εἰστερέω": "420c3744dfbf",
    "εἴπερ": "c84ee6a3904e",
    "εἴσοδος": "1b54ca08c41f",
+   "εἴτε": "403bdaf28e8e",
    "εἴωθα": "644c4efd8b28",
    "εἶεν": "87a1b93db89d",
    "εἶμι": "e38428a49cfa",
@@ -186,7 +187,7 @@
    "κινδυνεύω": "afcb7678cb47",
    "κοινωνέω": "479e25893990",
    "κοινός": "2d9ee8f556c7",
-   "κοινῇ": "d9911521194e",
+   "κοινῇ": "3e89ca505d7c",
    "κομίζω": "30a78a007269",
    "κορυβαντιάω": "4ebadc4c49ff",
    "κρίνω": "6dccf5eeb244",
@@ -548,6 +549,7 @@
    "ἄρα": "b914ad45cbf6",
    "ἄρτι": "a4af5eb31110",
    "ἄρχω": "009b1ed48339",
+   "ἄρχων": "db64a0bcf861",
    "ἄτοπος": "6fbb6b69be21",
    "ἄφρων": "835c219958f9",
    "ἅγιος": "b7ea61694a9a",

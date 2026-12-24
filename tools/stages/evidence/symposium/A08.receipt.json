@@ -1,36 +1,36 @@
 {
- "commit": "d961cd12",
+ "commit": "47aa6d44",
  "data": {
-  "symposium.json": "20186c7eb4cf"
+  "symposium.json": "e5dc322a539b"
  },
- "date": "2026-12-23",
- "items_sha": "07a655fe0af3",
+ "date": "2026-12-24",
+ "items_sha": "d8d8cb003b60",
  "mode": "delta",
  "producers": [
   {
-   "checked": 1476,
+   "checked": 1475,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 1476,
-   "found": 125,
+   "expected": 1475,
+   "found": 126,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "symposium": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/symposium/A08/symposium/new_lemmas.tsv",
-     "sha": "64a3708fd790"
+     "path": "/tmp/anagnosis_stages/371493dc878c/symposium/A08/symposium/new_lemmas.tsv",
+     "sha": "46634632e113"
     }
    },
-   "run_id": "07d3504dd161",
+   "run_id": "1cca077bce56",
    "sources": {}
   }
  ],
- "run_id": "07d3504dd161",
+ "run_id": "1cca077bce56",
  "snapshot": {
   "lemmas": {
    "G": "a5c48b47bedd",
@@ -371,7 +371,7 @@
    "κοιμίζω": "0aad7b025142",
    "κοινωνέω": "479e25893990",
    "κοινός": "2d9ee8f556c7",
-   "κοινῇ": "d9911521194e",
+   "κοινῇ": "3e89ca505d7c",
    "κολάζω": "ab3a1c89059f",
    "κομάω": "832a99e03a30",
    "κομέω": "5f4eb14c07f9",
@@ -749,6 +749,7 @@
    "σπουδή": "4023f9140429",
    "σπουδαιολογέω": "9b3413ce8936",
    "σπουδαρχία": "3746e4ff41f4",
+   "σπουδαρχίας": "4d0f7d2b7acf",
    "σπουδαῖος": "bd971ebe03fd",
    "στέγη": "2dc9f5cbc779",
    "στέργω": "c4779ff1374b",
@@ -977,6 +978,7 @@
    "ἀθρητέον": "52f611da8d7f",
    "ἀθρόος": "6bc5ca03f6a3",
    "ἀκίνδυνος": "fe3b55bb26be",
+   "ἀκουστέος": "0966c75e33fc",
    "ἀκούω": "a2a7dc2510a2",
    "ἀκρασία": "b4801b8bcc40",
    "ἀκροάομαι": "4fc37c6e9ec5",
@@ -1203,6 +1205,7 @@
    "ἐγκαλινδέομαι": "d16c6f813e27",
    "ἐγκλίνω": "fd37c527d2bd",
    "ἐγκονίζω": "257746ab8d69",
+   "ἐγκονίομαι": "2fc273c5866e",
    "ἐγκρατής": "7b69804ea4dd",
    "ἐγχέω": "8a3173200826",
    "ἐγώ": "fd3102b99bed",

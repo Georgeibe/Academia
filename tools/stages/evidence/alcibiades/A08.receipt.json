@@ -1,10 +1,10 @@
 {
- "commit": "330b2acc",
+ "commit": "47aa6d44",
  "data": {
-  "alcibiades.json": "147760447f97"
+  "alcibiades.json": "5dec8a5d98d5"
  },
- "date": "2026-12-23",
- "items_sha": "8373c2f23999",
+ "date": "2026-12-24",
+ "items_sha": "20507a326570",
  "mode": "delta",
  "producers": [
   {
@@ -15,22 +15,22 @@
    "error": "",
    "exit": 0,
    "expected": 1084,
-   "found": 70,
+   "found": 68,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A08/alcibiades/new_lemmas.tsv",
-     "sha": "4aa8b90c9602"
+     "path": "/tmp/anagnosis_stages/371493dc878c/alcibiades/A08/alcibiades/new_lemmas.tsv",
+     "sha": "c9ec964fe611"
     }
    },
-   "run_id": "57b18eff08f1",
+   "run_id": "7e7da745fce8",
    "sources": {}
   }
  ],
- "run_id": "57b18eff08f1",
+ "run_id": "7e7da745fce8",
  "snapshot": {
   "lemmas": {
    "SPEAKER=Σωκράτης": "d447a81fde03",
@@ -166,7 +166,7 @@
    "δηλόω": "df63a8b72bae",
    "δημεραστής": "845fe664bd32",
    "δημιουργός": "dc82834c3e59",
-   "δημοσίᾳ": "43d8ffbdade3",
+   "δημοσίᾳ": "642e95438632",
    "δημόσιος": "228707b5b962",
    "διά": "df1dc69aa18f",
    "διάλογος": "42af96b8d799",
@@ -221,6 +221,7 @@
    "εἴπερ": "c84ee6a3904e",
    "εἴσειμι (εἶμι)": "2c8f93380a1b",
    "εἴσω": "635ea5afa6bb",
+   "εἴτε": "403bdaf28e8e",
    "εἴωθα": "644c4efd8b28",
    "εἶεν": "87a1b93db89d",
    "εἶμι": "e38428a49cfa",
@@ -299,7 +300,7 @@
    "κλητέος": "9d0550e56438",
    "κοινωνέω": "479e25893990",
    "κοινός": "2d9ee8f556c7",
-   "κοινῇ": "d9911521194e",
+   "κοινῇ": "3e89ca505d7c",
    "κολακεύω": "abfc4bb54c4c",
    "κομιδῇ": "f572b011b2ab",
    "κοσμιότης": "1be5ff86f5a5",
@@ -1042,6 +1043,7 @@
    "ἰατρικός": "60287927cb01",
    "ἰατρός": "ff4d03986019",
    "ἰδέα": "425148aebc0a",
+   "ἰδίᾳ": "367cf87e4f49",
    "ἰδιωτικός": "7d1352b0904a",
    "ἰδιώτης": "8ffced3e6262",
    "ἱκανός": "4a38bd0e8a42",

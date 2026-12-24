@@ -1,16 +1,16 @@
 {
- "commit": "aa0f09ab",
+ "commit": "47aa6d44",
  "data": {
-  "statesman.json": "a538c0e6b78b"
+  "statesman.json": "c00e759f5a4f"
  },
- "date": "2026-12-23",
- "items_sha": "2b8a218c810e",
+ "date": "2026-12-24",
+ "items_sha": "b4e7eb98fc7a",
  "mode": "delta",
  "producers": [
   {
    "checked": 1088,
    "cmd": [
-    "python3 tools/speaker_check.py statesman /tmp/anagnosis_stages/9f95c8a6faec/statesman/A02/statesman/burnet_speakers.json"
+    "python3 tools/speaker_check.py statesman /tmp/anagnosis_stages/371493dc878c/statesman/A02/statesman/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -23,8 +23,8 @@
    "parts": {
     "statesman": {
      "checked": 1088,
-     "cmd": "python3 tools/speaker_check.py statesman /tmp/anagnosis_stages/9f95c8a6faec/statesman/A02/statesman/burnet_speakers.json",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/speaker_check.py statesman /tmp/anagnosis_stages/371493dc878c/statesman/A02/statesman/burnet_speakers.json",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 1088,
      "key": null,
@@ -35,11 +35,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "statesman": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/statesman/A05/statesman/speakers.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/statesman/A05/statesman/speakers.log",
      "sha": "205c9e7c3cc6"
     }
    },
-   "run_id": "539b8172ddcb",
+   "run_id": "12a3fbb281bb",
    "sources": {
     "perseus_grc": {
      "sha": "87c46a79067e"
@@ -49,7 +49,7 @@
   {
    "checked": 1088,
    "cmd": [
-    "python3 tools/speaker_align.py statesman /tmp/anagnosis_stages/9f95c8a6faec/statesman/A02/statesman/burnet_speakers.json"
+    "python3 tools/speaker_align.py statesman /tmp/anagnosis_stages/371493dc878c/statesman/A02/statesman/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -63,8 +63,8 @@
    "parts": {
     "statesman": {
      "checked": 1088,
-     "cmd": "python3 tools/speaker_align.py statesman /tmp/anagnosis_stages/9f95c8a6faec/statesman/A02/statesman/burnet_speakers.json",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/speaker_align.py statesman /tmp/anagnosis_stages/371493dc878c/statesman/A02/statesman/burnet_speakers.json",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 1088,
      "key": null,
@@ -75,11 +75,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "statesman": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/statesman/A05/statesman/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/statesman/A05/statesman/speech_cuts.log",
      "sha": "a0fb9935de0d"
     }
    },
-   "run_id": "539b8172ddcb",
+   "run_id": "12a3fbb281bb",
    "sources": {
     "perseus_grc": {
      "sha": "87c46a79067e"
@@ -94,7 +94,7 @@
    "error": "",
    "exit": 0,
    "expected": 1088,
-   "found": 97,
+   "found": 96,
    "imports": {
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c"
@@ -104,26 +104,26 @@
     "statesman": {
      "checked": 1088,
      "cmd": "python3 tools/tr_align.py --greek --dialogue statesman",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 1088,
-     "key": "a3bc13e67e2c",
-     "log_sha": "9df9ac8cef35"
+     "key": "ab815c78e7e5",
+     "log_sha": "2d6bf2135b99"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "statesman": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/statesman/A05/statesman/cuts.log",
-     "sha": "9df9ac8cef35"
+     "path": "/tmp/anagnosis_stages/371493dc878c/statesman/A05/statesman/cuts.log",
+     "sha": "2d6bf2135b99"
     }
    },
-   "run_id": "539b8172ddcb",
+   "run_id": "12a3fbb281bb",
    "sources": {}
   }
  ],
- "run_id": "539b8172ddcb",
+ "run_id": "12a3fbb281bb",
  "snapshot": {
   "sections": {
    "-": "49c1cf4c1ad0"
@@ -207,7 +207,7 @@
    "en:272b": "c96aa693f194",
    "en:272c": "7c442b02600f",
    "en:272d": "e1fdd48856c9",
-   "en:272e": "24021357d086",
+   "en:272e": "87430feaa358",
    "en:273a": "a78e40dd8815",
    "en:273b": "057daea00ac2",
    "en:273c": "a6a9dcddb39b",
@@ -346,7 +346,7 @@
    "en:300a": "9944eb28b7f2",
    "en:300b": "62081be94e07",
    "en:300c": "c9c92bf9ac64",
-   "en:300d": "351901a4e0a0",
+   "en:300d": "d986e79c4a7f",
    "en:300e": "f4c00d531665",
    "en:301a": "255164fdcbbf",
    "en:301b": "4acdde35c716",
@@ -596,7 +596,7 @@
    "ka:295d": "ce2fb138a1bc",
    "ka:295e": "3258086d37c0",
    "ka:296a": "83a69f354bd6",
-   "ka:296b": "e0996d3397b4",
+   "ka:296b": "973bb7d82ecd",
    "ka:296c": "4a179f926aa5",
    "ka:296d": "e46e3dc7fc60",
    "ka:296e": "9e5c23c2c8c3",
@@ -851,7 +851,7 @@
    "ru2:292b": "fa196d0a4ba7",
    "ru2:292c": "66a9438bf6d5",
    "ru2:292d": "a7fbb4bc69b3",
-   "ru2:292e": "e810fdc2ad59",
+   "ru2:292e": "4c35d6673349",
    "ru2:293a": "065e67030cfb",
    "ru2:293b": "4ca54f56fc5c",
    "ru2:293c": "a83f277c58dd",

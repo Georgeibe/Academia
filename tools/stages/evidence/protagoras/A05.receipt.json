@@ -1,16 +1,16 @@
 {
- "commit": "aa0f09ab",
+ "commit": "47aa6d44",
  "data": {
-  "protagoras.json": "5a3e5d84dc2f"
+  "protagoras.json": "900885972911"
  },
- "date": "2026-12-23",
- "items_sha": "1de693de81a1",
+ "date": "2026-12-24",
+ "items_sha": "0b49fecd398b",
  "mode": "delta",
  "producers": [
   {
    "checked": 795,
    "cmd": [
-    "python3 tools/speaker_check.py protagoras /tmp/anagnosis_stages/9f95c8a6faec/protagoras/A02/protagoras/burnet_speakers.json"
+    "python3 tools/speaker_check.py protagoras /tmp/anagnosis_stages/371493dc878c/protagoras/A02/protagoras/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -23,8 +23,8 @@
    "parts": {
     "protagoras": {
      "checked": 795,
-     "cmd": "python3 tools/speaker_check.py protagoras /tmp/anagnosis_stages/9f95c8a6faec/protagoras/A02/protagoras/burnet_speakers.json",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/speaker_check.py protagoras /tmp/anagnosis_stages/371493dc878c/protagoras/A02/protagoras/burnet_speakers.json",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 795,
      "key": null,
@@ -35,11 +35,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "protagoras": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/protagoras/A05/protagoras/speakers.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/protagoras/A05/protagoras/speakers.log",
      "sha": "f6a4ecb8b721"
     }
    },
-   "run_id": "e6e2ec7fb389",
+   "run_id": "7b783839c11b",
    "sources": {
     "perseus_grc": {
      "sha": "1ff1780c6c39"
@@ -49,7 +49,7 @@
   {
    "checked": 795,
    "cmd": [
-    "python3 tools/speaker_align.py protagoras /tmp/anagnosis_stages/9f95c8a6faec/protagoras/A02/protagoras/burnet_speakers.json"
+    "python3 tools/speaker_align.py protagoras /tmp/anagnosis_stages/371493dc878c/protagoras/A02/protagoras/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -63,8 +63,8 @@
    "parts": {
     "protagoras": {
      "checked": 795,
-     "cmd": "python3 tools/speaker_align.py protagoras /tmp/anagnosis_stages/9f95c8a6faec/protagoras/A02/protagoras/burnet_speakers.json",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/speaker_align.py protagoras /tmp/anagnosis_stages/371493dc878c/protagoras/A02/protagoras/burnet_speakers.json",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 795,
      "key": null,
@@ -75,11 +75,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "protagoras": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/protagoras/A05/protagoras/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/protagoras/A05/protagoras/speech_cuts.log",
      "sha": "113e2961eae8"
     }
    },
-   "run_id": "e6e2ec7fb389",
+   "run_id": "7b783839c11b",
    "sources": {
     "perseus_grc": {
      "sha": "1ff1780c6c39"
@@ -94,7 +94,7 @@
    "error": "",
    "exit": 0,
    "expected": 795,
-   "found": 120,
+   "found": 119,
    "imports": {
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c"
@@ -104,26 +104,26 @@
     "protagoras": {
      "checked": 795,
      "cmd": "python3 tools/tr_align.py --greek --dialogue protagoras",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 795,
-     "key": "79d55dc7a2a4",
-     "log_sha": "b506ec7bf733"
+     "key": "c7ec194e85c4",
+     "log_sha": "ba2e9a8cd2e9"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "protagoras": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/protagoras/A05/protagoras/cuts.log",
-     "sha": "b506ec7bf733"
+     "path": "/tmp/anagnosis_stages/371493dc878c/protagoras/A05/protagoras/cuts.log",
+     "sha": "ba2e9a8cd2e9"
     }
    },
-   "run_id": "e6e2ec7fb389",
+   "run_id": "7b783839c11b",
    "sources": {}
   }
  ],
- "run_id": "e6e2ec7fb389",
+ "run_id": "7b783839c11b",
  "snapshot": {
   "sections": {
    "-": "ff85dd09fa0a"
@@ -795,7 +795,7 @@
    "ru:335e": "6ed5663c3578",
    "ru:336a": "2ad8dce86ad3",
    "ru:336b": "9abb14c11a31",
-   "ru:336c": "b5e59917b7f6",
+   "ru:336c": "c4ad01dfee1e",
    "ru:336d": "a201697f3eb5",
    "ru:336e": "c8c305c5b917",
    "ru:337a": "bf1f4caabefc",

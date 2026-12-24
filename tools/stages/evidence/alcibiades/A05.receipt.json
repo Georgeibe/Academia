@@ -1,16 +1,16 @@
 {
- "commit": "aa0f09ab",
+ "commit": "47aa6d44",
  "data": {
-  "alcibiades.json": "032450fda48b"
+  "alcibiades.json": "5dec8a5d98d5"
  },
- "date": "2026-12-23",
- "items_sha": "8f72e764d937",
+ "date": "2026-12-24",
+ "items_sha": "6a4367abbb74",
  "mode": "delta",
  "producers": [
   {
    "checked": 486,
    "cmd": [
-    "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/9f95c8a6faec/alcibiades/A02/alcibiades/burnet_speakers.json"
+    "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/371493dc878c/alcibiades/A02/alcibiades/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -23,8 +23,8 @@
    "parts": {
     "alcibiades": {
      "checked": 486,
-     "cmd": "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/9f95c8a6faec/alcibiades/A02/alcibiades/burnet_speakers.json",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/371493dc878c/alcibiades/A02/alcibiades/burnet_speakers.json",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 486,
      "key": null,
@@ -35,11 +35,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/alcibiades/A05/alcibiades/speakers.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/alcibiades/A05/alcibiades/speakers.log",
      "sha": "b1959d41f40a"
     }
    },
-   "run_id": "0f26e1bd2702",
+   "run_id": "24cc35db1e0a",
    "sources": {
     "perseus_grc": {
      "sha": "a859e51b5494"
@@ -49,7 +49,7 @@
   {
    "checked": 486,
    "cmd": [
-    "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/9f95c8a6faec/alcibiades/A02/alcibiades/burnet_speakers.json"
+    "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/371493dc878c/alcibiades/A02/alcibiades/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -63,8 +63,8 @@
    "parts": {
     "alcibiades": {
      "checked": 486,
-     "cmd": "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/9f95c8a6faec/alcibiades/A02/alcibiades/burnet_speakers.json",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/371493dc878c/alcibiades/A02/alcibiades/burnet_speakers.json",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 486,
      "key": null,
@@ -75,11 +75,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/alcibiades/A05/alcibiades/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/alcibiades/A05/alcibiades/speech_cuts.log",
      "sha": "a29664cd64f8"
     }
    },
-   "run_id": "0f26e1bd2702",
+   "run_id": "24cc35db1e0a",
    "sources": {
     "perseus_grc": {
      "sha": "a859e51b5494"
@@ -104,26 +104,26 @@
     "alcibiades": {
      "checked": 486,
      "cmd": "python3 tools/tr_align.py --greek --dialogue alcibiades",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 486,
-     "key": "17ab692567ee",
-     "log_sha": "d1093dad4c9d"
+     "key": "45093a35edcf",
+     "log_sha": "149ebcec640c"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/alcibiades/A05/alcibiades/cuts.log",
-     "sha": "d1093dad4c9d"
+     "path": "/tmp/anagnosis_stages/371493dc878c/alcibiades/A05/alcibiades/cuts.log",
+     "sha": "149ebcec640c"
     }
    },
-   "run_id": "0f26e1bd2702",
+   "run_id": "24cc35db1e0a",
    "sources": {}
   }
  ],
- "run_id": "0f26e1bd2702",
+ "run_id": "24cc35db1e0a",
  "snapshot": {
   "sections": {
    "-": "050527e4ab87"
@@ -487,7 +487,7 @@
    "ru:109e": "0919aba00971",
    "ru:110a": "5321fc294cd2",
    "ru:110b": "b9ba7eec75bb",
-   "ru:110c": "168274858529",
+   "ru:110c": "f76f1530ff64",
    "ru:110d": "a000ac780083",
    "ru:110e": "f23850b28b1d",
    "ru:111a": "c0db8b0dff41",
@@ -604,7 +604,7 @@
    "ru:133b": "05200c565e82",
    "ru:133c": "090aa6cc0368",
    "ru:133d": "9c8f948c0471",
-   "ru:133e": "f7e5ed41a920",
+   "ru:133e": "b6ecf60308b4",
    "ru:134a": "0921aaf3a511",
    "ru:134b": "053c5145923c",
    "ru:134c": "45f77a5dc833",

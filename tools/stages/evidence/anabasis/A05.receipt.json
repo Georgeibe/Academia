@@ -1,16 +1,16 @@
 {
- "commit": "ca730cbd",
+ "commit": "47aa6d44",
  "data": {
-  "anabasis-1.json": "0b5db28b837c",
-  "anabasis-2.json": "4fe41795ed3f",
-  "anabasis-3.json": "1b2f912c587a",
-  "anabasis-4.json": "cfe8955e24a7",
-  "anabasis-5.json": "ee4c974212a0",
-  "anabasis-6.json": "6674edb37953",
-  "anabasis-7.json": "75a78ebd8616"
+  "anabasis-1.json": "38946414980f",
+  "anabasis-2.json": "900765499108",
+  "anabasis-3.json": "1f3421fb2fcb",
+  "anabasis-4.json": "29904bbf64f3",
+  "anabasis-5.json": "dff233690927",
+  "anabasis-6.json": "666a0f699409",
+  "anabasis-7.json": "77ce00654af0"
  },
- "date": "2026-12-23",
- "items_sha": "497e4d7ac584",
+ "date": "2026-12-24",
+ "items_sha": "2d8b75308320",
  "mode": "delta",
  "producers": [
   {
@@ -37,111 +37,104 @@
     "anabasis-1": {
      "checked": 615,
      "cmd": "python3 tools/tr_align.py --greek anabasis-1",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 615,
-     "key": "975fcc6a197d",
-     "log_sha": "fb8cf822ffc6",
-     "reused": "disk"
+     "key": "501036492e0e",
+     "log_sha": "a702f6420dc3"
     },
     "anabasis-2": {
      "checked": 519,
      "cmd": "python3 tools/tr_align.py --greek anabasis-2",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 519,
-     "key": "975fcc6a197d",
-     "log_sha": "dd988e7ba4b8",
-     "reused": "disk"
+     "key": "501036492e0e",
+     "log_sha": "0144d5a31282"
     },
     "anabasis-3": {
      "checked": 519,
      "cmd": "python3 tools/tr_align.py --greek anabasis-3",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 519,
-     "key": "975fcc6a197d",
-     "log_sha": "a79dff3960be",
-     "reused": "disk"
+     "key": "501036492e0e",
+     "log_sha": "de89c6ecee1f"
     },
     "anabasis-4": {
      "checked": 690,
      "cmd": "python3 tools/tr_align.py --greek anabasis-4",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 690,
-     "key": "975fcc6a197d",
-     "log_sha": "96ef3dfd711a",
-     "reused": "disk"
+     "key": "501036492e0e",
+     "log_sha": "fb8d7df13d3d"
     },
     "anabasis-5": {
      "checked": 657,
      "cmd": "python3 tools/tr_align.py --greek anabasis-5",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 657,
-     "key": "975fcc6a197d",
-     "log_sha": "0c9a96fc0251",
-     "reused": "disk"
+     "key": "501036492e0e",
+     "log_sha": "0c9a96fc0251"
     },
     "anabasis-6": {
      "checked": 525,
      "cmd": "python3 tools/tr_align.py --greek anabasis-6",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 525,
-     "key": "975fcc6a197d",
-     "log_sha": "6df010f268d6",
-     "reused": "disk"
+     "key": "501036492e0e",
+     "log_sha": "6df010f268d6"
     },
     "anabasis-7": {
      "checked": 882,
      "cmd": "python3 tools/tr_align.py --greek anabasis-7",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 882,
-     "key": "975fcc6a197d",
-     "log_sha": "98b9356e6b56",
-     "reused": "disk"
+     "key": "501036492e0e",
+     "log_sha": "80b4f3fa9ece"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "anabasis-1": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A05/anabasis-1/cuts.log",
-     "sha": "fb8cf822ffc6"
+     "path": "/tmp/anagnosis_stages/371493dc878c/anabasis/A05/anabasis-1/cuts.log",
+     "sha": "a702f6420dc3"
     },
     "anabasis-2": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A05/anabasis-2/cuts.log",
-     "sha": "dd988e7ba4b8"
+     "path": "/tmp/anagnosis_stages/371493dc878c/anabasis/A05/anabasis-2/cuts.log",
+     "sha": "0144d5a31282"
     },
     "anabasis-3": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A05/anabasis-3/cuts.log",
-     "sha": "a79dff3960be"
+     "path": "/tmp/anagnosis_stages/371493dc878c/anabasis/A05/anabasis-3/cuts.log",
+     "sha": "de89c6ecee1f"
     },
     "anabasis-4": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A05/anabasis-4/cuts.log",
-     "sha": "96ef3dfd711a"
+     "path": "/tmp/anagnosis_stages/371493dc878c/anabasis/A05/anabasis-4/cuts.log",
+     "sha": "fb8d7df13d3d"
     },
     "anabasis-5": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A05/anabasis-5/cuts.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/anabasis/A05/anabasis-5/cuts.log",
      "sha": "0c9a96fc0251"
     },
     "anabasis-6": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A05/anabasis-6/cuts.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/anabasis/A05/anabasis-6/cuts.log",
      "sha": "6df010f268d6"
     },
     "anabasis-7": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A05/anabasis-7/cuts.log",
-     "sha": "98b9356e6b56"
+     "path": "/tmp/anagnosis_stages/371493dc878c/anabasis/A05/anabasis-7/cuts.log",
+     "sha": "80b4f3fa9ece"
     }
    },
-   "run_id": "b16df9aeb348",
+   "run_id": "51eca1da6e7d",
    "sources": {}
   }
  ],
- "run_id": "b16df9aeb348",
+ "run_id": "51eca1da6e7d",
  "snapshot": {
   "greek": {
    "1:1.1": "cac18b1ffeaa",
@@ -2048,7 +2041,7 @@
    "1:ru:10.1": "0b08305d0dae",
    "1:ru:10.10": "be46772f7ffe",
    "1:ru:10.11": "c6b321b3dfb3",
-   "1:ru:10.12": "b3bf1ea16e4a",
+   "1:ru:10.12": "2f8893d63c85",
    "1:ru:10.13": "3f5ae798ebf3",
    "1:ru:10.14": "8ef223c641e5",
    "1:ru:10.15": "99540a43d849",
@@ -2068,7 +2061,7 @@
    "1:ru:2.10": "933832f79983",
    "1:ru:2.11": "87ce2b9924bd",
    "1:ru:2.12": "ff88e9ef7711",
-   "1:ru:2.13": "9da29f2f235d",
+   "1:ru:2.13": "7cd6b7653d9d",
    "1:ru:2.14": "2790c75d195a",
    "1:ru:2.15": "de8b92187047",
    "1:ru:2.16": "e5091d5f18db",
@@ -2132,7 +2125,7 @@
    "1:ru:4.8": "bd8f4bc68a2b",
    "1:ru:4.9": "a2049c35ca33",
    "1:ru:5.1": "37fc7103f6e2",
-   "1:ru:5.10": "2aeb8a2e53a1",
+   "1:ru:5.10": "c98173f582ec",
    "1:ru:5.11": "dd3623c6a7d4",
    "1:ru:5.12": "e026f58140df",
    "1:ru:5.13": "e2d284d5ecda",
@@ -2587,7 +2580,7 @@
    "2:ka:6.9": "8b0e16c25318",
    "2:ru:1.1": "0dbd54d90f51",
    "2:ru:1.10": "b815a899b586",
-   "2:ru:1.11": "d27b48b71d66",
+   "2:ru:1.11": "5f6a81a7a1bd",
    "2:ru:1.12": "338d04e5e3d0",
    "2:ru:1.13": "6b5b0d2c3778",
    "2:ru:1.14": "9506e7a71c1a",
@@ -2625,7 +2618,7 @@
    "2:ru:2.3": "d8397d4d2939",
    "2:ru:2.4": "95b0e814fe6f",
    "2:ru:2.5": "e2162753791a",
-   "2:ru:2.6": "d2287c3d6f27",
+   "2:ru:2.6": "7197c60415a4",
    "2:ru:2.7": "44d25ea4b706",
    "2:ru:2.8": "e454e09cf4e6",
    "2:ru:2.9": "a4c09eb24188",
@@ -2637,7 +2630,7 @@
    "2:ru:3.14": "209026ad742b",
    "2:ru:3.15": "c9efee4b2f01",
    "2:ru:3.16": "febd6791edb3",
-   "2:ru:3.17": "3fc0c18fa30f",
+   "2:ru:3.17": "2baabee4ae15",
    "2:ru:3.18": "9f8a19035af8",
    "2:ru:3.19": "87ac4f382f23",
    "2:ru:3.2": "540ce8667996",
@@ -2659,7 +2652,7 @@
    "2:ru:3.8": "73ff33c1ae6a",
    "2:ru:3.9": "21d4c5b7b1c0",
    "2:ru:4.1": "677521a59810",
-   "2:ru:4.10": "888019e418da",
+   "2:ru:4.10": "ddcf9641f4b1",
    "2:ru:4.11": "972a2ed9bf05",
    "2:ru:4.12": "1dc222d2d4e4",
    "2:ru:4.13": "53b3bb13a284",
@@ -2677,7 +2670,7 @@
    "2:ru:4.24": "ede8497f2479",
    "2:ru:4.25": "a2b218708318",
    "2:ru:4.26": "4c192c3320c4",
-   "2:ru:4.27": "0fd3398f8355",
+   "2:ru:4.27": "67ad71cbb5fb",
    "2:ru:4.28": "d5b7397730c4",
    "2:ru:4.3": "826351535fee",
    "2:ru:4.4": "bd1701524d0d",
@@ -3146,7 +3139,7 @@
    "3:ru:1.45": "e80c0866b5c8",
    "3:ru:1.46": "d53837433483",
    "3:ru:1.47": "79ae4866f1f1",
-   "3:ru:1.5": "60ff62e9468d",
+   "3:ru:1.5": "28e53d2434e0",
    "3:ru:1.6": "1e275eee5608",
    "3:ru:1.7": "1960204e8f5f",
    "3:ru:1.8": "1bbe7ab621dd",
@@ -3154,7 +3147,7 @@
    "3:ru:2.1": "d3cb30ab6db7",
    "3:ru:2.10": "894f398a1dfa",
    "3:ru:2.11": "071f7d57560e",
-   "3:ru:2.12": "af376dec9bec",
+   "3:ru:2.12": "23514e588a32",
    "3:ru:2.13": "4aba9b0a4592",
    "3:ru:2.14": "6febb5801729",
    "3:ru:2.15": "59b3d31ed68f",
@@ -3175,7 +3168,7 @@
    "3:ru:2.29": "93faa2204b6c",
    "3:ru:2.3": "7a409fc782a5",
    "3:ru:2.30": "802ae76006bc",
-   "3:ru:2.31": "7f34596a2b22",
+   "3:ru:2.31": "d9c749f58ccb",
    "3:ru:2.32": "983fdc8a958a",
    "3:ru:2.33": "de38749c0d69",
    "3:ru:2.34": "7d2967ea18a9",
@@ -3266,7 +3259,7 @@
    "3:ru:5.13": "e7a048765bef",
    "3:ru:5.14": "511dcc14a66c",
    "3:ru:5.15": "b9482fc28547",
-   "3:ru:5.16": "dd04dbbdab6c",
+   "3:ru:5.16": "bf41673c11d4",
    "3:ru:5.17": "7809bf40c7c7",
    "3:ru:5.18": "5dd86e8a5964",
    "3:ru:5.2": "9c38adbb2bc0",
@@ -3739,7 +3732,7 @@
    "4:ka:8.9": "e479b941822d",
    "4:ru:1.1": "59d18f388850",
    "4:ru:1.10": "20d6e8618779",
-   "4:ru:1.11": "b7768d050d24",
+   "4:ru:1.11": "7376a1e54480",
    "4:ru:1.12": "8afa3ecd7e86",
    "4:ru:1.13": "6301146e02ed",
    "4:ru:1.14": "00505a526734",
@@ -4462,8 +4455,8 @@
    "5:ru:3.2": "0643b0686fa1",
    "5:ru:3.3": "10e9153c8f19",
    "5:ru:3.4": "5f6f64939f0f",
-   "5:ru:3.5": "b6d152193f93",
-   "5:ru:3.6": "82edd644e6db",
+   "5:ru:3.5": "4d5bb068fbc8",
+   "5:ru:3.6": "6598ce0120b3",
    "5:ru:3.7": "95f710ad08cc",
    "5:ru:3.8": "4a61eadb8f69",
    "5:ru:3.9": "4f641b659d07",
@@ -5111,7 +5104,7 @@
    "6:ru:5.7": "f15e7a5b6f78",
    "6:ru:5.8": "af79d27da6a7",
    "6:ru:5.9": "aa5c51a1e6d4",
-   "6:ru:6.1": "5a5ba8851973",
+   "6:ru:6.1": "aba90812385a",
    "6:ru:6.10": "cc2db95a35c7",
    "6:ru:6.11": "046086bd979d",
    "6:ru:6.12": "4cb70095ca69",
@@ -5138,7 +5131,7 @@
    "6:ru:6.31": "e1036db49d0a",
    "6:ru:6.32": "c9765e763157",
    "6:ru:6.33": "6ff2575df928",
-   "6:ru:6.34": "559cada940d4",
+   "6:ru:6.34": "0f04dfad84f1",
    "6:ru:6.35": "fc7734b76bc5",
    "6:ru:6.36": "744756f908d9",
    "6:ru:6.37": "819b622c2064",
@@ -5793,7 +5786,7 @@
    "7:ru:2.20": "ad604e31ebd3",
    "7:ru:2.21": "345294f87e0a",
    "7:ru:2.22": "8525b791837d",
-   "7:ru:2.23": "3270a5bde869",
+   "7:ru:2.23": "d881acf0e9a7",
    "7:ru:2.24": "157849d0a620",
    "7:ru:2.25": "2c795201a375",
    "7:ru:2.26": "41134c9ac21b",
@@ -5803,7 +5796,7 @@
    "7:ru:2.3": "2c1c9ffffe1b",
    "7:ru:2.30": "7c8cf0c525e2",
    "7:ru:2.31": "0f107bbb9559",
-   "7:ru:2.32": "222aa090344f",
+   "7:ru:2.32": "f339f891da42",
    "7:ru:2.33": "e79cf619c542",
    "7:ru:2.34": "582f789d544c",
    "7:ru:2.35": "cff1c20d5bc7",
@@ -5844,7 +5837,7 @@
    "7:ru:3.32": "284ac7b65e29",
    "7:ru:3.33": "d385aa9b2c34",
    "7:ru:3.34": "936beaf9e36b",
-   "7:ru:3.35": "2706314db5f0",
+   "7:ru:3.35": "31ce19deab06",
    "7:ru:3.36": "bd936c72860e",
    "7:ru:3.37": "9744abf0b8c0",
    "7:ru:3.38": "8b9c88032f56",

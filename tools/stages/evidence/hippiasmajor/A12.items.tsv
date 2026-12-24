@@ -1,13 +1,4 @@
 #id	key	fp	source	what
-gram:case_role:hippiasmajor:282.5:563:πολίτας	sec:282.5	3f6ce2c74c37	grammar	case_role: πολίτας: sentence member = subject of a finite verb, card says "noun: accusative plural masculine" | … ἐκεῖνον καὶ τοὺς ἄλλους πολίτας θαυμάζειν τε καὶ ἐκπεπλῆχθαι καὶ …
-gram:impf_aor:hippiasmajor:289.3:2761:ἠρόμην	sec:289.3	064d937b9924	grammar	impf_aor: ἠρόμην (ἔρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 1st person singular" | … ἐρεῖ εἰ δέ σε ἠρόμην φήσει ἐξ ἀρχῆς τί ἐστι …
-gram:ean_mood:hippiasmajor:290.3:3103:ὁμολογῶ	sec:290.3	745204aa64a2	grammar	ean_mood: ὁμολογῶ after ὅταν is parsed "verb: present active indicative, 1st person singular" | … δὲ μὴ πρέπων αἰσχρόν ὁμολογῶ ἢ μή ὁμολόγει ὅταν γε …
-gram:ean_mood:hippiasmajor:290.4:3135:ἐσόμεθα	sec:290.4	3bcc4302978e	grammar	ean_mood: ἐσόμεθα after ὅταν is parsed "verb: future middle indicative, 1st person plural" | … δὲ μή αἰσχρά ἔξαρνοι ἐσόμεθα ἢ ὁμολογήσομεν αὐτῷ ὀρθῶς λέγειν …
-gram:ean_mood:hippiasmajor:290.4:3164:ἐλέγομεν	sec:290.4	3bcc4302978e	grammar	ean_mood: ἐλέγομεν after ὅταν is parsed "verb: imperfect active indicative, 1st person plural" | … τὴν χύτραν ἣν ἄρτι ἐλέγομεν τὴν καλήν ἕψῃ ἔτνους καλοῦ …
-gram:ean_mood:hippiasmajor:294.2:4486:εἴη	sec:294.2	c9bc34758fd4	grammar	ean_mood: εἴη after ἄντε is parsed "verb: present active optative, 3rd person singular" | … ἄντε μή τί ἂν εἴη τὸ μὲν γὰρ πρέπον οὐκ …
-gram:ean_mood:hippiasmajor:294.3:4527:ἐστι	sec:294.3	00ae88f693cf	grammar	ean_mood: ἐστι after ἐάν is parsed "verb: present active indicative, 3rd person singular" | … μή πειρατέον λέγειν τί ἐστι τοῦτο γὰρ ζητοῦμεν εἴπερ τὸ …
-gram:neut_pl:hippiasmajor:296.3:5300:ταῦτα	sec:296.3	0b08ebff609c	grammar	neut_pl: ταῦτα (neuter plural subject) near the plural verb ἐξαμαρτάνουσιν | … καὶ ἐξαμαρτάνουσιν ἄκοντες ἔστι ταῦτα τί οὖν ταύτην τὴν δύναμιν …
-gram:ean_mood:hippiasmajor:304.3:8329:λέγω	sec:304.3	15121b565ad1	grammar	ean_mood: λέγω after ἐπειδὰν is parsed "verb: present active indicative, 1st person singular" | … αὖ ἀναπεισθεὶς ὑπὸ ὑμῶν λέγω ἅπερ ὑμεῖς ὡς πολὺ κράτιστόν …
 chg:cards:284.5:a8bcdfd9d970	sec:284.5	0f3531700c08	fixed earlier	no longer reported after the correction: cards changed since the baseline
 chg:cards:283.1:0775588669b3	sec:283.1	aa2b094d49db	fixed earlier	no longer reported after the correction: cards changed since the last check
 chg:roles:283.1:aed2247f3faf	sec:283.1	aa2b094d49db	fixed earlier	no longer reported after the correction: roles changed since the last check
@@ -17,3 +8,153 @@ chg:cards:294.1:07ce55f73f61	sec:294.1	a1a278248479	fixed earlier	no longer repo
 chg:roles:294.1:8ad75ff097ba	sec:294.1	a1a278248479	fixed earlier	no longer reported after the correction: roles changed since the last check
 chg:cards:294.5:fefee404d607	sec:294.5	97a28a089b7a	fixed earlier	no longer reported after the correction: cards changed since the last check
 chg:roles:294.5:ef67e987208a	sec:294.5	97a28a089b7a	fixed earlier	no longer reported after the correction: roles changed since the last check
+gram:impf_aor:hippiasmajor:289.3:2761:ἠρόμην	sec:289.3	9c3c06d471a5	grammar	impf_aor: ἠρόμην (ἔρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 1st person singular" | … ἐρεῖ εἰ δέ σε ἠρόμην φήσει ἐξ ἀρχῆς τί ἐστι …
+gram:ean_mood:hippiasmajor:290.4:3135:ἐσόμεθα	sec:290.4	e57de4359597	grammar	ean_mood: ἐσόμεθα after ὅταν is parsed "verb: future middle indicative, 1st person plural" | … δὲ μή αἰσχρά ἔξαρνοι ἐσόμεθα ἢ ὁμολογήσομεν αὐτῷ ὀρθῶς λέγειν …
+gram:ean_mood:hippiasmajor:290.4:3164:ἐλέγομεν	sec:290.4	e57de4359597	grammar	ean_mood: ἐλέγομεν after ὅταν is parsed "verb: imperfect active indicative, 1st person plural" | … τὴν χύτραν ἣν ἄρτι ἐλέγομεν τὴν καλήν ἕψῃ ἔτνους καλοῦ …
+gram:ean_mood:hippiasmajor:294.2:4486:εἴη	sec:294.2	8c3d5228e979	grammar	ean_mood: εἴη after ἄντε is parsed "verb: present active optative, 3rd person singular" | … ἄντε μή τί ἂν εἴη τὸ μὲν γὰρ πρέπον οὐκ …
+gram:ean_mood:hippiasmajor:294.3:4527:ἐστι	sec:294.3	5428ab4f3920	grammar	ean_mood: ἐστι after ἐάν is parsed "verb: present active indicative, 3rd person singular" | … μή πειρατέον λέγειν τί ἐστι τοῦτο γὰρ ζητοῦμεν εἴπερ τὸ …
+gram:neut_pl:hippiasmajor:296.3:5300:ταῦτα	sec:296.3	f988608ead64	grammar	neut_pl: ταῦτα (neuter plural subject) near the plural verb ἐξαμαρτάνουσιν | … καὶ ἐξαμαρτάνουσιν ἄκοντες ἔστι ταῦτα τί οὖν ταύτην τὴν δύναμιν …
+chg:cards:281.1:0a967af8397a	sec:281.1	ea9078c1fadf	change	cards changed since the last check
+chg:roles:281.1:fd64c6a50abe	sec:281.1	ea9078c1fadf	change	roles changed since the last check
+chg:cards:281.2:a50310efd208	sec:281.2	a7d91ce89ef7	change	cards changed since the last check
+chg:roles:281.2:acb42a4c877f	sec:281.2	a7d91ce89ef7	change	roles changed since the last check
+chg:cards:281.3:b44f1b55bd81	sec:281.3	bc5e59429613	change	cards changed since the last check
+chg:roles:281.3:8ceade7aee6c	sec:281.3	bc5e59429613	change	roles changed since the last check
+chg:cards:282.1:958dc351a72f	sec:282.1	9d5c5dd29c08	change	cards changed since the last check
+chg:roles:282.1:26739b3bd596	sec:282.1	9d5c5dd29c08	change	roles changed since the last check
+chg:cards:282.2:f6786f398bb6	sec:282.2	8d230e5790e2	change	cards changed since the last check
+chg:cards:282.3:f0b2cfdc5e0c	sec:282.3	065ddda74b91	change	cards changed since the last check
+chg:cards:285.4:c5bc0b200dcc	sec:285.4	8cfc2494db3b	change	cards changed since the last check
+chg:roles:285.4:15e187797b3a	sec:285.4	8cfc2494db3b	change	roles changed since the last check
+chg:cards:286.1:c357945dd915	sec:286.1	981d0ad94d53	change	cards changed since the last check
+chg:roles:286.1:458cd0de7f04	sec:286.1	981d0ad94d53	change	roles changed since the last check
+chg:cards:287.2:c2a19dee1377	sec:287.2	9454c3a8b8eb	change	cards changed since the last check
+chg:roles:287.2:c1cbdad5cbaa	sec:287.2	9454c3a8b8eb	change	roles changed since the last check
+chg:cards:287.4:7563e4762fbf	sec:287.4	14c4c49d3ce1	change	cards changed since the last check
+chg:roles:287.4:2d93bc11e313	sec:287.4	14c4c49d3ce1	change	roles changed since the last check
+chg:cards:288.1:ff5912ea290e	sec:288.1	c29a9d38a72d	change	cards changed since the last check
+chg:roles:288.1:4c34e15dfd5a	sec:288.1	c29a9d38a72d	change	roles changed since the last check
+chg:cards:288.2:08d10b239aad	sec:288.2	e78b85d3fe8e	change	cards changed since the last check
+chg:roles:288.2:4251dbb55598	sec:288.2	e78b85d3fe8e	change	roles changed since the last check
+chg:cards:288.4:7d371b4754f1	sec:288.4	23190dabbbe0	change	cards changed since the last check
+chg:roles:288.4:976912f137d2	sec:288.4	23190dabbbe0	change	roles changed since the last check
+chg:cards:289.2:5c5ef4becee3	sec:289.2	f1c7a987e3e5	change	cards changed since the last check
+chg:roles:289.2:8da4b9b726a8	sec:289.2	f1c7a987e3e5	change	roles changed since the last check
+chg:cards:289.5:2a8f528352d4	sec:289.5	ba2cd3d22571	change	cards changed since the last check
+chg:roles:289.5:aef8a65071e6	sec:289.5	ba2cd3d22571	change	roles changed since the last check
+chg:cards:290.3:b2554d2b1b79	sec:290.3	dcc16b94af26	change	cards changed since the last check
+chg:roles:290.3:333791cc64e6	sec:290.3	dcc16b94af26	change	roles changed since the last check
+chg:cards:290.4:b64e69de8f03	sec:290.4	e57de4359597	change	cards changed since the last check
+chg:roles:290.4:2f2f09fa52a3	sec:290.4	e57de4359597	change	roles changed since the last check
+chg:cards:290.5:191db38737ce	sec:290.5	ef890d452226	change	cards changed since the last check
+chg:roles:290.5:9d4e0cadd10a	sec:290.5	ef890d452226	change	roles changed since the last check
+chg:cards:291.2:8d0678eb9f85	sec:291.2	5a8bbf47977e	change	cards changed since the last check
+chg:roles:291.2:6ad3f963164c	sec:291.2	5a8bbf47977e	change	roles changed since the last check
+chg:cards:291.3:96932b6362be	sec:291.3	2fd8634deaab	change	cards changed since the last check
+chg:roles:291.3:b1cb119bc188	sec:291.3	2fd8634deaab	change	roles changed since the last check
+chg:cards:292.2:d0c7b4d5d4bc	sec:292.2	0be30b9f2707	change	cards changed since the last check
+chg:roles:292.2:cfc226eb1bb2	sec:292.2	0be30b9f2707	change	roles changed since the last check
+chg:cards:292.3:e4a139eb9c28	sec:292.3	f0c648d7e6cd	change	cards changed since the last check
+chg:roles:292.3:af1900941b80	sec:292.3	f0c648d7e6cd	change	roles changed since the last check
+chg:cards:293.1:c1c13b255c39	sec:293.1	96a490b3d058	change	cards changed since the last check
+chg:roles:293.1:617d96443ec9	sec:293.1	96a490b3d058	change	roles changed since the last check
+chg:cards:293.5:4c53f8d83884	sec:293.5	f3c7d633a4f9	change	cards changed since the last check
+chg:roles:293.5:f183948c9e30	sec:293.5	f3c7d633a4f9	change	roles changed since the last check
+chg:cards:294.4:67bdbda3173e	sec:294.4	3c7398e6c004	change	cards changed since the last check
+chg:roles:294.4:9a86220c6eba	sec:294.4	3c7398e6c004	change	roles changed since the last check
+chg:cards:294.5:2dfeeca25a58	sec:294.5	fe018c91e09a	change	cards changed since the last check
+chg:roles:294.5:a444fc30d742	sec:294.5	fe018c91e09a	change	roles changed since the last check
+chg:cards:296.1:83a7065934ad	sec:296.1	58f46fdec994	change	cards changed since the last check
+chg:cards:296.5:0ddbf5fa6bf7	sec:296.5	7912b59b2f34	change	cards changed since the last check
+chg:roles:296.5:7babe00a110f	sec:296.5	7912b59b2f34	change	roles changed since the last check
+chg:cards:297.2:d613928c0939	sec:297.2	ffe437abda3b	change	cards changed since the last check
+chg:roles:297.2:1b52a376dd2e	sec:297.2	ffe437abda3b	change	roles changed since the last check
+chg:cards:297.3:c6b931b448cd	sec:297.3	736e27eb181e	change	cards changed since the last check
+chg:roles:297.3:71b8a9143821	sec:297.3	736e27eb181e	change	roles changed since the last check
+chg:cards:298.4:0604c6f683d4	sec:298.4	5cdd63ca6360	change	cards changed since the last check
+chg:roles:298.4:6b4ffb281a94	sec:298.4	5cdd63ca6360	change	roles changed since the last check
+chg:cards:299.4:a0f50ab4e722	sec:299.4	78cd22cf6eb3	change	cards changed since the last check
+chg:roles:299.4:d0f77daf1bcd	sec:299.4	78cd22cf6eb3	change	roles changed since the last check
+chg:cards:300.1:463be06946f8	sec:300.1	b17a260ca82a	change	cards changed since the last check
+chg:roles:300.1:eaa6f6cc7b80	sec:300.1	b17a260ca82a	change	roles changed since the last check
+chg:cards:300.2:0dc3be0966c1	sec:300.2	c1c2eeb01f65	change	cards changed since the last check
+chg:roles:300.2:1d21e8506702	sec:300.2	c1c2eeb01f65	change	roles changed since the last check
+chg:cards:300.4:026baf1a8198	sec:300.4	8b42eb979253	change	cards changed since the last check
+chg:cards:301.3:4b2a4da72d10	sec:301.3	fd60e408e624	change	cards changed since the last check
+chg:roles:301.3:68e5b7c2fdcb	sec:301.3	fd60e408e624	change	roles changed since the last check
+chg:cards:303.1:ef70ce604686	sec:303.1	8ae60b4a0db7	change	cards changed since the last check
+chg:roles:303.1:48570817c438	sec:303.1	8ae60b4a0db7	change	roles changed since the last check
+chg:cards:303.2:510ce82ae1e0	sec:303.2	8d83cbbf1d05	change	cards changed since the last check
+chg:roles:303.2:9a005a83ac96	sec:303.2	8d83cbbf1d05	change	roles changed since the last check
+chg:cards:303.3:0facf766ed3c	sec:303.3	72db6da8eae3	change	cards changed since the last check
+chg:roles:303.3:c7e7842813e5	sec:303.3	72db6da8eae3	change	roles changed since the last check
+chg:cards:304.1:4c4708f83213	sec:304.1	da006a29ad54	change	cards changed since the last check
+chg:roles:304.1:452db3e3ed4c	sec:304.1	da006a29ad54	change	roles changed since the last check
+chg:cards:304.3:42cc7c0622af	sec:304.3	9bb26bfbc6f7	change	cards changed since the last check
+chg:roles:304.3:41b109844d10	sec:304.3	9bb26bfbc6f7	change	roles changed since the last check
+chg:cards:304.4:4fc630c0eba2	sec:304.4	68bd4da60e2f	change	cards changed since the last check
+chg:roles:304.4:f79ceaaa838f	sec:304.4	68bd4da60e2f	change	roles changed since the last check
+chg:cards:304.5:bbb429dae951	sec:304.5	a72d5c3d3aa4	change	cards changed since the last check
+chg:roles:304.5:0b71b440ccb9	sec:304.5	a72d5c3d3aa4	change	roles changed since the last check
+chg:roles:281.4:7749ccb413db	sec:281.4	9cdd88610caa	change	roles changed since the last check
+chg:roles:282.5:a3c714b9154f	sec:282.5	181e1c512cc6	change	roles changed since the last check
+chg:roles:283.1:f9c4ac821251	sec:283.1	644b434ab766	change	roles changed since the last check
+chg:roles:283.2:0fe34b290c21	sec:283.2	fd7cc42c695b	change	roles changed since the last check
+chg:roles:283.3:0e12b0332d74	sec:283.3	0cde9f9c257d	change	roles changed since the last check
+chg:roles:283.4:2d9d12dfa685	sec:283.4	f6063bd71d3c	change	roles changed since the last check
+chg:roles:283.5:25532a668b6d	sec:283.5	07b241a7352f	change	roles changed since the last check
+chg:roles:284.1:78fdf4b76ad9	sec:284.1	c707b61d6d00	change	roles changed since the last check
+chg:roles:284.4:08044a096b96	sec:284.4	1ef274fc81b8	change	roles changed since the last check
+chg:roles:284.5:f05e6ed2a5c6	sec:284.5	fcb1a73d1fd8	change	roles changed since the last check
+chg:roles:285.2:cc50e5635958	sec:285.2	38c2915c39eb	change	roles changed since the last check
+chg:roles:286.3:fd9738422e07	sec:286.3	24a1c58a4825	change	roles changed since the last check
+chg:roles:286.4:285611a80808	sec:286.4	be8599e81c30	change	roles changed since the last check
+chg:roles:287.3:a7a47ad332bf	sec:287.3	9ca629ff2c53	change	roles changed since the last check
+chg:roles:287.5:19efc79cd457	sec:287.5	c0a01a961f5f	change	roles changed since the last check
+chg:roles:288.3:c7d08a235573	sec:288.3	3b9f70dcd9b2	change	roles changed since the last check
+chg:roles:288.5:3f65c6e7d099	sec:288.5	8bc8276ec063	change	roles changed since the last check
+chg:roles:289.1:9fd4bda1fc58	sec:289.1	c7b5f5814a4f	change	roles changed since the last check
+chg:roles:289.3:09400fd47ad6	sec:289.3	9c3c06d471a5	change	roles changed since the last check
+chg:roles:289.4:f165daac17be	sec:289.4	5c512ddeeaf8	change	roles changed since the last check
+chg:roles:290.1:651c08b5cf98	sec:290.1	58c1ffe5886c	change	roles changed since the last check
+chg:roles:290.2:69f5b873cca7	sec:290.2	7ae16a075291	change	roles changed since the last check
+chg:roles:291.1:0dd98f7419eb	sec:291.1	541251173ea6	change	roles changed since the last check
+chg:roles:291.5:b3710f515820	sec:291.5	c697ca48c1b9	change	roles changed since the last check
+chg:roles:292.4:f0022c285fa8	sec:292.4	d476ee5e9b4f	change	roles changed since the last check
+chg:roles:292.5:a12b35a0d72f	sec:292.5	2bc781852a8f	change	roles changed since the last check
+chg:roles:293.2:9f9082312065	sec:293.2	a04d45cc1f68	change	roles changed since the last check
+chg:roles:293.3:86fd6c94e1ff	sec:293.3	2a6e808ae9ae	change	roles changed since the last check
+chg:roles:293.4:ef7495d39b66	sec:293.4	e2c7a9e006f3	change	roles changed since the last check
+chg:roles:294.1:9f7283e05b6d	sec:294.1	f6292ed002e3	change	roles changed since the last check
+chg:roles:294.2:601047b47092	sec:294.2	8c3d5228e979	change	roles changed since the last check
+chg:roles:294.3:a368778623b9	sec:294.3	5428ab4f3920	change	roles changed since the last check
+chg:roles:295.1:617d5461c006	sec:295.1	826a7bc227a3	change	roles changed since the last check
+chg:roles:295.2:76897aaa335c	sec:295.2	9521318761a2	change	roles changed since the last check
+chg:roles:295.4:6afea3a3056b	sec:295.4	ff4736d14a63	change	roles changed since the last check
+chg:roles:295.5:8d50082ddb5e	sec:295.5	16af6fcd2b3b	change	roles changed since the last check
+chg:roles:296.2:072789fb5036	sec:296.2	21902cd0f563	change	roles changed since the last check
+chg:roles:296.3:2a2fe62c306e	sec:296.3	f988608ead64	change	roles changed since the last check
+chg:roles:296.4:8dab19df9f2e	sec:296.4	52b9134a6443	change	roles changed since the last check
+chg:roles:297.1:0e8c3b8a7262	sec:297.1	5ef47159e452	change	roles changed since the last check
+chg:roles:297.4:ceb631d0e0d7	sec:297.4	9a857dcad229	change	roles changed since the last check
+chg:roles:297.5:d13713b5665d	sec:297.5	7b80cc195c7d	change	roles changed since the last check
+chg:roles:298.2:c73b5ac29fc8	sec:298.2	25c3f1655907	change	roles changed since the last check
+chg:roles:298.3:2ed3df413661	sec:298.3	95a846bb25a3	change	roles changed since the last check
+chg:roles:298.5:2d488af150b9	sec:298.5	e612f05ede56	change	roles changed since the last check
+chg:roles:299.1:00426284b2f8	sec:299.1	b222381723ee	change	roles changed since the last check
+chg:roles:299.2:e5a146c9a43c	sec:299.2	d07ead3b293d	change	roles changed since the last check
+chg:roles:299.3:01a060a7eed4	sec:299.3	083157668f9d	change	roles changed since the last check
+chg:roles:299.5:5b4bd9468f43	sec:299.5	3cb928394a83	change	roles changed since the last check
+chg:roles:300.5:d2f3aeb572e3	sec:300.5	17b568fad988	change	roles changed since the last check
+chg:roles:301.1:338e1476b319	sec:301.1	acedd1385703	change	roles changed since the last check
+chg:roles:301.2:3aafaf7995ee	sec:301.2	2466be3134e1	change	roles changed since the last check
+chg:roles:301.4:3ed026f1aa70	sec:301.4	ff2113c97bc6	change	roles changed since the last check
+chg:roles:301.5:c32d0e5b3bc4	sec:301.5	bfe9118fb94d	change	roles changed since the last check
+chg:roles:302.1:3dee8b4f18ec	sec:302.1	b6f3f984a6f5	change	roles changed since the last check
+chg:roles:302.2:93bac33f92d3	sec:302.2	3f094493647b	change	roles changed since the last check
+chg:roles:302.3:4498dc2abc5c	sec:302.3	b453b07eea14	change	roles changed since the last check
+chg:roles:302.4:fb4264e28d15	sec:302.4	1d94620aabcf	change	roles changed since the last check
+chg:roles:302.5:bdc6952d1743	sec:302.5	adb9211e90d3	change	roles changed since the last check
+chg:roles:303.4:759cbce26b88	sec:303.4	98f9deb4e137	change	roles changed since the last check
+chg:roles:303.5:4d234a57f172	sec:303.5	c7b16abbd158	change	roles changed since the last check
+chg:roles:304.2:f883b0ccc17f	sec:304.2	d38f8016ac23	change	roles changed since the last check

@@ -1,16 +1,16 @@
 {
- "commit": "aa0f09ab",
+ "commit": "47aa6d44",
  "data": {
-  "psymposium.json": "792e150cf5da"
+  "psymposium.json": "02fc366af8f4"
  },
- "date": "2026-12-23",
- "items_sha": "501497e4ae29",
+ "date": "2026-12-24",
+ "items_sha": "ec5c9328e360",
  "mode": "delta",
  "producers": [
   {
    "checked": 771,
    "cmd": [
-    "python3 tools/speaker_check.py psymposium /tmp/anagnosis_stages/9f95c8a6faec/psymposium/A02/psymposium/burnet_speakers.json"
+    "python3 tools/speaker_check.py psymposium /tmp/anagnosis_stages/371493dc878c/psymposium/A02/psymposium/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -23,8 +23,8 @@
    "parts": {
     "psymposium": {
      "checked": 771,
-     "cmd": "python3 tools/speaker_check.py psymposium /tmp/anagnosis_stages/9f95c8a6faec/psymposium/A02/psymposium/burnet_speakers.json",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/speaker_check.py psymposium /tmp/anagnosis_stages/371493dc878c/psymposium/A02/psymposium/burnet_speakers.json",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 771,
      "key": null,
@@ -35,11 +35,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "psymposium": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/psymposium/A05/psymposium/speakers.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/psymposium/A05/psymposium/speakers.log",
      "sha": "2c22d9a4543e"
     }
    },
-   "run_id": "cb0053dda0d9",
+   "run_id": "3cb17a12aba7",
    "sources": {
     "perseus_grc": {
      "sha": "02c018b6833b"
@@ -49,7 +49,7 @@
   {
    "checked": 771,
    "cmd": [
-    "python3 tools/speaker_align.py psymposium /tmp/anagnosis_stages/9f95c8a6faec/psymposium/A02/psymposium/burnet_speakers.json"
+    "python3 tools/speaker_align.py psymposium /tmp/anagnosis_stages/371493dc878c/psymposium/A02/psymposium/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -63,8 +63,8 @@
    "parts": {
     "psymposium": {
      "checked": 771,
-     "cmd": "python3 tools/speaker_align.py psymposium /tmp/anagnosis_stages/9f95c8a6faec/psymposium/A02/psymposium/burnet_speakers.json",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/speaker_align.py psymposium /tmp/anagnosis_stages/371493dc878c/psymposium/A02/psymposium/burnet_speakers.json",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 771,
      "key": null,
@@ -75,11 +75,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "psymposium": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/psymposium/A05/psymposium/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/psymposium/A05/psymposium/speech_cuts.log",
      "sha": "464135744cd5"
     }
    },
-   "run_id": "cb0053dda0d9",
+   "run_id": "3cb17a12aba7",
    "sources": {
     "perseus_grc": {
      "sha": "02c018b6833b"
@@ -104,26 +104,26 @@
     "psymposium": {
      "checked": 771,
      "cmd": "python3 tools/tr_align.py --greek --dialogue psymposium",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 771,
-     "key": "c5e232e9ff40",
-     "log_sha": "f5f5140186aa"
+     "key": "b4426907eb90",
+     "log_sha": "820180d236b1"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "psymposium": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/psymposium/A05/psymposium/cuts.log",
-     "sha": "f5f5140186aa"
+     "path": "/tmp/anagnosis_stages/371493dc878c/psymposium/A05/psymposium/cuts.log",
+     "sha": "820180d236b1"
     }
    },
-   "run_id": "cb0053dda0d9",
+   "run_id": "3cb17a12aba7",
    "sources": {}
   }
  ],
- "run_id": "cb0053dda0d9",
+ "run_id": "3cb17a12aba7",
  "snapshot": {
   "sections": {
    "-": "74c7200d841e"
@@ -577,7 +577,7 @@
    "ru2:210a": "e0e8fd089e5e",
    "ru2:210b": "ba39dcad1c0b",
    "ru2:210c": "c8a019af69d4",
-   "ru2:210d": "1bd8fec90c34",
+   "ru2:210d": "5b2319da350c",
    "ru2:210e": "4ca2ee062b5f",
    "ru2:211a": "cc54da974266",
    "ru2:211b": "c12d6d3b31c2",
@@ -590,17 +590,17 @@
    "ru2:212d": "df1e5816d70e",
    "ru2:212e": "7426263b6838",
    "ru2:213a": "4c0ca0040fa7",
-   "ru2:213b": "8fadf7cecf57",
+   "ru2:213b": "20fddd1a5712",
    "ru2:213c": "5f32eab11226",
    "ru2:213d": "078e6fba3c30",
    "ru2:213e": "12789360f9d0",
-   "ru2:214a": "3a944070aeea",
+   "ru2:214a": "a50385dce8c3",
    "ru2:214b": "2b252f410df9",
    "ru2:214c": "fbfa0a12cee9",
-   "ru2:214d": "0ee26511cc54",
+   "ru2:214d": "1e98e28a5d90",
    "ru2:214e": "3539bfd6d4d6",
    "ru2:215a": "6fdedc223c9d",
-   "ru2:215b": "2c22fee9748b",
+   "ru2:215b": "0e7e4e190341",
    "ru2:215c": "0d6ada393762",
    "ru2:215d": "572e8b1fa645",
    "ru2:215e": "f6de61272c12",
@@ -608,7 +608,7 @@
    "ru2:216b": "c13b2d10ed1c",
    "ru2:216c": "dc7269a93a8d",
    "ru2:216d": "0bef4a9162c6",
-   "ru2:216e": "da4f537a2226",
+   "ru2:216e": "2c9971c45268",
    "ru2:217a": "6d244c489d82",
    "ru2:217b": "fe00e77540ec",
    "ru2:217c": "af6d808a42f8",
@@ -632,13 +632,13 @@
    "ru2:221a": "dca5a2e87472",
    "ru2:221b": "e7c30ba29026",
    "ru2:221c": "508d54c3f34d",
-   "ru2:221d": "3a0575f12b7e",
+   "ru2:221d": "93238dc32f2d",
    "ru2:221e": "9a684e972d5d",
    "ru2:222a": "c13394a648c7",
    "ru2:222b": "8fd74f632beb",
    "ru2:222c": "2d6a272c25b3",
    "ru2:222d": "607227d5986c",
-   "ru2:222e": "a5e5d98c6c4f",
+   "ru2:222e": "a64b422da4ca",
    "ru2:223a": "24d90322f717",
    "ru2:223b": "ddb911569773",
    "ru2:223c": "19097c85b600",
@@ -756,7 +756,7 @@
    "ru:194c": "5bb4a90a9668",
    "ru:194d": "7aa97f2950f0",
    "ru:194e": "d5f275dcc284",
-   "ru:195a": "72fba8f3441e",
+   "ru:195a": "49fcb69120e0",
    "ru:195b": "30640b63f584",
    "ru:195c": "792cf96d43c8",
    "ru:195d": "b63419be2252",

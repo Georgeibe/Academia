@@ -1,5 +1,5 @@
 #id	verdict	reference (FILE:KEY)	note	fp of the passage when decided	what the program reported then (hash)	run after which it was decided
-gram:neut_pl:theaetetus:153.3:3621:ἕτερα	accepted		read in the sentence: the detector joins words of two clauses; the card is right	4561cfb4d349
+gram:neut_pl:theaetetus:153.3:3621:ἕτερα	accepted		read in the sentence: the detector joins words of two clauses; the card is right	4561cfb4d349	4102a3025ae7
 chg:cards:147.4:9b41a5952c34	fixed	tools/token_fixes.tsv:# cards of the words in Burnet's [ ] restored 2026-12-22	cards of the restored words, one by one in context; every other card of the section is the same (tools/key_check.py)	0b2207cc3680	e3b0c44298fc
 chg:roles:147.4:91b6414c95de	fixed	tools/role_fixes.tsv:# sentence members of the words in Burnet's [ ] restored 2026-12-22	members of the restored words, one by one; every other member of the section is the same (tools/key_check.py)	0b2207cc3680	e3b0c44298fc
 chg:cards:153.3:3d1bb214e871	fixed	tools/token_fixes.tsv:# cards of the words in Burnet's [ ] restored 2026-12-22	cards of the restored words, one by one in context; every other card of the section is the same (tools/key_check.py)	4561cfb4d349	e3b0c44298fc

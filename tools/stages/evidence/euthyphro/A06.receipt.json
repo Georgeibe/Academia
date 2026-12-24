@@ -1,11 +1,11 @@
 {
- "commit": "356204b4",
+ "commit": "47aa6d44",
  "data": {
-  "euthyphro.json": "7865e0c141cd"
+  "euthyphro.json": "560805100e3b"
  },
  "date": "2026-12-24",
- "items_sha": "87663c57cad4",
- "mode": "full",
+ "items_sha": "7b3d00dc0fd6",
+ "mode": "delta",
  "producers": [
   {
    "checked": 5201,
@@ -15,7 +15,7 @@
    "error": "",
    "exit": 0,
    "expected": 5201,
-   "found": 199,
+   "found": 211,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -27,8 +27,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 5201,
-     "key": "e999a854fea9",
-     "log_sha": "6bb8051ffc4e"
+     "key": "b55f71a221c8",
+     "log_sha": "cd1db524acf7"
     }
    },
    "program": "tools/morph_check.py",
@@ -36,10 +36,10 @@
    "reports": {
     "euthyphro": {
      "path": "/tmp/anagnosis_stages/371493dc878c/euthyphro/A06/euthyphro/morph.tsv",
-     "sha": "022db532a35e"
+     "sha": "b92394f42037"
     }
    },
-   "run_id": "607bc2348f6f",
+   "run_id": "09a68469e5b3",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -54,7 +54,7 @@
    "error": "",
    "exit": 0,
    "expected": 5201,
-   "found": 55,
+   "found": 53,
    "imports": {
     "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/safe_store.py": "41f46c54b504"
@@ -67,8 +67,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 5201,
-     "key": "24df72dda248",
-     "log_sha": "99a347ce807d"
+     "key": "795e371c90c7",
+     "log_sha": "03b2b946f2e8"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -76,10 +76,10 @@
    "reports": {
     "euthyphro": {
      "path": "/tmp/anagnosis_stages/371493dc878c/euthyphro/A06/euthyphro/lem_flagged.tsv",
-     "sha": "2e6698fbba56"
+     "sha": "ad60f71b7a73"
     }
    },
-   "run_id": "607bc2348f6f",
+   "run_id": "09a68469e5b3",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -90,24 +90,24 @@
    }
   }
  ],
- "run_id": "607bc2348f6f",
+ "run_id": "09a68469e5b3",
  "snapshot": {
   "cards": {
    "10.1": "2480fdcb1634",
-   "10.2": "067b631e2895",
+   "10.2": "327f91f24ec9",
    "10.3": "36edc1cf7438",
    "10.4": "31d58ed4fee7",
    "10.5": "7f617c74307b",
    "11.1": "6838adf68c9c",
-   "11.2": "6815dbf30a2c",
-   "11.3": "875061a2d649",
-   "11.4": "f8541793be5a",
+   "11.2": "2f3b5d4acded",
+   "11.3": "1a191aea9235",
+   "11.4": "cb21dde1aa56",
    "11.5": "e818cba7d8c4",
    "12.1": "2d78475132df",
    "12.2": "46ff51dd4819",
    "12.3": "fd0da17a73d8",
    "12.4": "6b4a842fc9a3",
-   "12.5": "40a2e32fe838",
+   "12.5": "2593daf3b30f",
    "13.1": "e42fd0f23d28",
    "13.2": "b41007406bc1",
    "13.3": "bb9cb6def929",
@@ -126,41 +126,41 @@
    "16.1": "946445a8abe6",
    "2.1": "33d75e3eafce",
    "2.2": "534ad0f6b26b",
-   "2.3": "56ddae7e0a8a",
+   "2.3": "b7062d89ec21",
    "2.4": "efe78ae56046",
    "3.1": "35b1dd37370a",
    "3.2": "a37cce5e4688",
-   "3.3": "21eb76c8cdac",
-   "3.4": "7424fb0cb9d6",
-   "3.5": "97f611109d81",
+   "3.3": "c0bad451d082",
+   "3.4": "0603185d8f79",
+   "3.5": "6fd42c4f4d75",
    "4.1": "c9af9a4c291d",
-   "4.2": "05cd0b18f2af",
+   "4.2": "9987e921e5eb",
    "4.3": "24ec38aef78d",
    "4.4": "8861f34d0740",
    "4.5": "d5f97c8b6ef2",
    "5.1": "cb7056cf653a",
    "5.2": "0ae0610019df",
-   "5.3": "f7df90a27d21",
-   "5.4": "65415a54a7b9",
-   "5.5": "0cc5a0b15eff",
+   "5.3": "c9be94a4a791",
+   "5.4": "802a09c5dcbb",
+   "5.5": "f45461776dec",
    "6.1": "85495941cb2b",
    "6.2": "03bac39b4dc5",
    "6.3": "a1774a737ee3",
    "6.4": "a9f6b0d19d4c",
    "6.5": "c443694d5670",
-   "7.1": "995492572976",
-   "7.2": "01fc97fb2f3d",
+   "7.1": "fcb14655ea36",
+   "7.2": "6bd43fe400e8",
    "7.3": "28d845af74d8",
    "7.4": "24aad9449171",
    "7.5": "fa141db95d23",
    "8.1": "4415c6637e06",
-   "8.2": "9f2d7bf58caf",
+   "8.2": "f782140e7779",
    "8.3": "c38a6039ae09",
-   "8.4": "051ace212b96",
-   "8.5": "8e1b0cc13f72",
+   "8.4": "20b4a2b9b3cc",
+   "8.5": "96b0176bb695",
    "9.1": "3671f015d3f8",
-   "9.2": "2365c6ec89e7",
-   "9.3": "93fed91dcc81",
+   "9.2": "c271a36e9914",
+   "9.3": "1bcc709ec0fb",
    "9.4": "20f29cbfabf3",
    "9.5": "d3e038f937e6"
   }

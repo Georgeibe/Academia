@@ -1,20 +1,20 @@
 {
- "commit": "6c2f33aa",
+ "commit": "47aa6d44",
  "data": {
-  "anabasis-1.json": "2d2ccfd076b9",
-  "anabasis-2.json": "2c6f8959cbe6",
-  "anabasis-3.json": "bc8752a7f76d",
-  "anabasis-4.json": "cfe8955e24a7",
-  "anabasis-5.json": "e431bf6cbc35",
-  "anabasis-6.json": "6674edb37953",
-  "anabasis-7.json": "39b327d1f878"
+  "anabasis-1.json": "38946414980f",
+  "anabasis-2.json": "900765499108",
+  "anabasis-3.json": "1f3421fb2fcb",
+  "anabasis-4.json": "29904bbf64f3",
+  "anabasis-5.json": "dff233690927",
+  "anabasis-6.json": "666a0f699409",
+  "anabasis-7.json": "77ce00654af0"
  },
- "date": "2026-12-23",
- "items_sha": "eb6ba804b13c",
+ "date": "2026-12-24",
+ "items_sha": "41ee0640f412",
  "mode": "delta",
  "producers": [
   {
-   "checked": 8925,
+   "checked": 8932,
    "cmd": [
     "new_lemmas",
     "new_lemmas",
@@ -26,47 +26,47 @@
    ],
    "error": "",
    "exit": 0,
-   "expected": 8925,
-   "found": 676,
+   "expected": 8932,
+   "found": 673,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "anabasis-1": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A08/anabasis-1/new_lemmas.tsv",
-     "sha": "e86de19fd34d"
+     "path": "/tmp/anagnosis_stages/371493dc878c/anabasis/A08/anabasis-1/new_lemmas.tsv",
+     "sha": "2960d42a2d87"
     },
     "anabasis-2": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A08/anabasis-2/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/anabasis/A08/anabasis-2/new_lemmas.tsv",
      "sha": "109dee5c22b0"
     },
     "anabasis-3": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A08/anabasis-3/new_lemmas.tsv",
-     "sha": "7418a4de0ab9"
+     "path": "/tmp/anagnosis_stages/371493dc878c/anabasis/A08/anabasis-3/new_lemmas.tsv",
+     "sha": "1fac5998b885"
     },
     "anabasis-4": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A08/anabasis-4/new_lemmas.tsv",
-     "sha": "48ff78eca64f"
+     "path": "/tmp/anagnosis_stages/371493dc878c/anabasis/A08/anabasis-4/new_lemmas.tsv",
+     "sha": "c564db367701"
     },
     "anabasis-5": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A08/anabasis-5/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/anabasis/A08/anabasis-5/new_lemmas.tsv",
      "sha": "f5b2eaafd6bd"
     },
     "anabasis-6": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A08/anabasis-6/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/anabasis/A08/anabasis-6/new_lemmas.tsv",
      "sha": "d5d5060a42d3"
     },
     "anabasis-7": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/anabasis/A08/anabasis-7/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/371493dc878c/anabasis/A08/anabasis-7/new_lemmas.tsv",
      "sha": "92764b8cb1c1"
     }
    },
-   "run_id": "efc84849bdbc",
+   "run_id": "3b67ea579bde",
    "sources": {}
   }
  ],
- "run_id": "efc84849bdbc",
+ "run_id": "3b67ea579bde",
  "snapshot": {
   "lemmas": {
    "1:Αἰγύπτιος": "b3b2d7f14151",
@@ -650,6 +650,7 @@
    "1:πείθω": "7c2cbf182a04",
    "1:πεδίον": "9ebc24b70609",
    "1:πεζός": "b88479ecef1b",
+   "1:πεζῇ": "d1d5f88a48b8",
    "1:πειθαρχέω": "04a2ce81441b",
    "1:πεινάω": "58cb70ace670",
    "1:πειράω": "00404f943c47",
@@ -2901,7 +2902,7 @@
    "3:κινδυνεύω": "afcb7678cb47",
    "3:κογχυλιάτης": "fa44bbad8712",
    "3:κοινός": "2d9ee8f556c7",
-   "3:κοινῇ": "d9911521194e",
+   "3:κοινῇ": "3e89ca505d7c",
    "3:κολάζω": "ab3a1c89059f",
    "3:κομίζω": "30a78a007269",
    "3:κορυφή": "201fdf390324",
@@ -2964,7 +2965,7 @@
    "3:μήπω": "c92e15b5ea00",
    "3:μήτε": "d6cca75e9b3e",
    "3:μακαρίζω": "9944415e2c72",
-   "3:μακράν": "70e4bd684f14",
+   "3:μακράν": "9945a33adec6",
    "3:μακρός": "38d834e2b451",
    "3:μανθάνω": "97d0e0e5cb42",
    "3:μαντεία": "6434c97152ec",
@@ -3087,6 +3088,7 @@
    "3:πείθω": "7c2cbf182a04",
    "3:πεδίον": "9ebc24b70609",
    "3:πεζός": "b88479ecef1b",
+   "3:πεζῇ": "d1d5f88a48b8",
    "3:πειράω": "00404f943c47",
    "3:πελταστής": "9112ccbdf758",
    "3:πεντήκοντα": "12c13e1b3580",
@@ -4015,6 +4017,7 @@
    "4:διαπράσσω": "f35d45b852df",
    "4:διασκηνέω": "c6e3bfcef583",
    "4:διασκηνητέον": "af7ad1dff9db",
+   "4:διασκηνητέος": "9c9bf48d6424",
    "4:διασκηνόω": "96f6b6a5f456",
    "4:διασπάω": "af2f49efaa3c",
    "4:διασφενδονάω": "bdb722ea719b",
@@ -4159,7 +4162,7 @@
    "4:κνημίς": "8fd2f832d24f",
    "4:κοιμάω": "6a7aa5b567d9",
    "4:κοινός": "2d9ee8f556c7",
-   "4:κοινῇ": "d9911521194e",
+   "4:κοινῇ": "3e89ca505d7c",
    "4:κολωνός": "50018db7eda4",
    "4:κομίζω": "30a78a007269",
    "4:κονιατός": "cc29c399ebef",
@@ -5411,6 +5414,7 @@
    "5:εἴκοσι": "a76db74b8bca",
    "5:εἴπερ": "c84ee6a3904e",
    "5:εἴσω": "635ea5afa6bb",
+   "5:εἴτε": "403bdaf28e8e",
    "5:εἶμι": "e38428a49cfa",
    "5:εἶτα": "95abe960ad34",
    "5:εἷς": "05b50a448c50",
@@ -5521,7 +5525,7 @@
    "5:κνημίς": "8fd2f832d24f",
    "5:κοινός": "2d9ee8f556c7",
    "5:κοινόω": "1bb3cd5a4b44",
-   "5:κοινῇ": "d9911521194e",
+   "5:κοινῇ": "3e89ca505d7c",
    "5:κολάζω": "ab3a1c89059f",
    "5:κομίζω": "30a78a007269",
    "5:κομιδή": "1826e99e3a82",
@@ -5723,6 +5727,7 @@
    "5:πεδινός": "6985f43703c0",
    "5:πεζεύω": "ae856b5a31b5",
    "5:πεζός": "b88479ecef1b",
+   "5:πεζῇ": "d1d5f88a48b8",
    "5:πειράω": "00404f943c47",
    "5:πελτάζω": "432681799c31",
    "5:πελταστής": "9112ccbdf758",
@@ -6420,6 +6425,7 @@
    "5:Ἡράκλεια": "aa89449111f3",
    "5:Ἡρακλεώτης": "033d98ac5ddb",
    "5:ἰατρός": "ff4d03986019",
+   "5:ἰδίᾳ": "367cf87e4f49",
    "5:ἰδιώτης": "8ffced3e6262",
    "5:ἰσχυρός": "c33ce2add22a",
    "5:ἰσχύς": "7b0138bda2a3",
@@ -6820,7 +6826,7 @@
    "6:κλωπεύω": "c39e263106e0",
    "6:κοιμάω": "6a7aa5b567d9",
    "6:κοινόω": "1bb3cd5a4b44",
-   "6:κοινῇ": "d9911521194e",
+   "6:κοινῇ": "3e89ca505d7c",
    "6:κοῦφος": "984db9d72771",
    "6:κρήνη": "f1682c17cc07",
    "6:κρίνω": "6dccf5eeb244",
@@ -6984,6 +6990,7 @@
    "6:πείθω": "7c2cbf182a04",
    "6:πεδίον": "9ebc24b70609",
    "6:πεζός": "b88479ecef1b",
+   "6:πεζῇ": "d1d5f88a48b8",
    "6:πειράω": "00404f943c47",
    "6:πειστέος": "b6d6b672d95c",
    "6:πελταστής": "9112ccbdf758",
@@ -7593,6 +7600,7 @@
    "6:Ἡρακλεώτης": "033d98ac5ddb",
    "6:Ἡρακλεῶτις": "d3508aac8eb7",
    "6:Ἡρακλῆς": "3003f20ed8bb",
+   "6:ἰδίᾳ": "367cf87e4f49",
    "6:ἰδιωτικός": "7d1352b0904a",
    "6:ἰδιώτης": "8ffced3e6262",
    "6:ἰσχυρός": "c33ce2add22a",
@@ -8332,6 +8340,7 @@
    "7:πεδίον": "9ebc24b70609",
    "7:πεδινός": "6985f43703c0",
    "7:πεζός": "b88479ecef1b",
+   "7:πεζῇ": "d1d5f88a48b8",
    "7:πειράω": "00404f943c47",
    "7:πελταστής": "9112ccbdf758",
    "7:πελταστικός": "e4d158987481",
@@ -9104,6 +9113,7 @@
    "7:ἦκα": "a0417cf37efe",
    "7:Ἠλεῖος": "e8ea94fb35a2",
    "7:Ἡρακλείδης": "cc347a2063fd",
+   "7:ἰδίᾳ": "367cf87e4f49",
    "7:ἰδιώτης": "8ffced3e6262",
    "7:ἱερά": "c531495c5499",
    "7:ἱερεῖον": "25252c302f4c",

@@ -1,14 +1,74 @@
 #id	key	fp	source	what
-gram:ean_mood:ion:531.5:576:ἐστιν	sec:531.5	ee9c056fb01f	grammar	ean_mood: ἐστιν after ὅταν is parsed "verb: present active indicative, 3rd person singular" | … περὶ ὑγιεινῶν σιτίων ὁποῖά ἐστιν εἷς τις ἄριστα λέγῃ πότερον …
-gram:impf_aor:ion:532.5:928:ἠρόμην	sec:532.5	ca4995a668c0	grammar	impf_aor: ἠρόμην (ἔρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 1st person singular" | … περὶ τούτου οὗ νῦν ἠρόμην σε θέασαι ὡς φαῦλον καὶ …
-gram:ean_mood:ion:533.1:1028:βούλει	sec:533.1	86cd1f1b9f46	grammar	ean_mood: βούλει after ἐπειδὰν is parsed "verb: present middle/passive indicative, 2nd person singular" | … Πολυγνώτου ἢ ἄλλου ὅτου βούλει τῶν γραφέων ἑνὸς μόνου δέῃ …
-gram:ean_mood:ion:535.3:1884:λέγω	sec:535.3	d194d2da87f5	grammar	ean_mood: λέγω after ὅταν is parsed "verb: present active indicative, 1st person singular" | … γὰρ ὅταν ἐλεινόν τι λέγω δακρύων ἐμπίμπλανταί μου οἱ ὀφθαλμοί …
-gram:ean_mood:ion:535.3:1898:ἵστανται	sec:535.3	d194d2da87f5	grammar	ean_mood: ἵστανται after ὅταν is parsed "verb: present middle/passive indicative, 3rd person plural" | … δεινόν ὀρθαὶ αἱ τρίχες ἵστανται ὑπὸ φόβου καὶ ἡ καρδία …
 gram:ean_mood:ion:535.5:2015:κλαύσομαι	sec:535.5	62a5daba2ac5	grammar	ean_mood: κλαύσομαι after ἐὰν is parsed "verb: future middle indicative, 1st person singular" | … ἐὰν δὲ γελῶντας αὐτὸς κλαύσομαι ἀργύριον ἀπολλύς οἶσθα οὖν ὅτι …
-gram:case_role:ion:538.3:2827:κρόμυον	sec:538.3	0569d61a0c39	grammar	case_role: κρόμυον: sentence member = subject of a finite verb, card says "noun: accusative singular neuter" | … κνήστι χαλκείῃ παρὰ δὲ κρόμυον ποτῷ ὄψον ταῦτα εἴ τε …
-gram:neut_pl:ion:539.1:2983:πρόσωπά	sec:539.1	b217af73c09f	grammar	neut_pl: πρόσωπά (neuter plural subject) near the plural verb εἰλύαται | … ὑμέων εἰλύαται κεφαλαί τε πρόσωπά τε νέρθε τε γυῖα οἰμωγὴ …
-gram:neut_pl:ion:539.1:2987:γυῖα	sec:539.1	b217af73c09f	grammar	neut_pl: γυῖα (neuter plural subject) near the plural verb δεδάκρυνται | … πρόσωπά τε νέρθε τε γυῖα οἰμωγὴ δὲ δέδηε δεδάκρυνται δὲ …
-gram:impf_aor:ion:540.5:3411:ἠρόμην	sec:540.5	c9b9a4176622	grammar	impf_aor: ἠρόμην (ἔρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 1st person singular" | … ἀλλ’ εἴ σ’ ἐγὼ ἠρόμην ποτέρᾳ δὴ τέχνῃ ὦ Ἴων …
-gram:case_role:ion:542.1:3798:σοφίαν	sec:542.1	69a9cd5ec7f4	grammar	case_role: σοφίαν: sentence member = subject of a finite verb, card says "noun: accusative singular feminine" | … εἶ τὴν περὶ Ὁμήρου σοφίαν εἰ μὲν οὖν τεχνικὸς ὤν …
 chg:cards:533.3:c74d3616b3ea	sec:533.3	0339f3fe6b8a	fixed earlier	no longer reported after the correction: cards changed since the baseline
 chg:roles:533.3:18703f6f680d	sec:533.3	0339f3fe6b8a	fixed earlier	no longer reported after the correction: roles changed since the baseline
+gram:ean_mood:ion:531.5:576:ἐστιν	sec:531.5	a218ab2febba	grammar	ean_mood: ἐστιν after ὅταν is parsed "verb: present active indicative, 3rd person singular" | … περὶ ὑγιεινῶν σιτίων ὁποῖά ἐστιν εἷς τις ἄριστα λέγῃ πότερον …
+gram:impf_aor:ion:532.5:928:ἠρόμην	sec:532.5	6c6ca6417ce9	grammar	impf_aor: ἠρόμην (ἔρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 1st person singular" | … περὶ τούτου οὗ νῦν ἠρόμην σε θέασαι ὡς φαῦλον καὶ …
+gram:ean_mood:ion:535.3:1898:ἵστανται	sec:535.3	3869b9763dca	grammar	ean_mood: ἵστανται after ὅταν is parsed "verb: present middle/passive indicative, 3rd person plural" | … δεινόν ὀρθαὶ αἱ τρίχες ἵστανται ὑπὸ φόβου καὶ ἡ καρδία …
+gram:neut_pl:ion:539.1:2983:πρόσωπά	sec:539.1	8557c8e912eb	grammar	neut_pl: πρόσωπά (neuter plural subject) near the plural verb εἰλύαται | … ὑμέων εἰλύαται κεφαλαί τε πρόσωπά τε νέρθε τε γυῖα οἰμωγὴ …
+gram:neut_pl:ion:539.1:2987:γυῖα	sec:539.1	8557c8e912eb	grammar	neut_pl: γυῖα (neuter plural subject) near the plural verb δεδάκρυνται | … πρόσωπά τε νέρθε τε γυῖα οἰμωγὴ δὲ δέδηε δεδάκρυνται δὲ …
+gram:impf_aor:ion:540.5:3411:ἠρόμην	sec:540.5	e9320f0b32d8	grammar	impf_aor: ἠρόμην (ἔρομαι) is imperfect and aorist in the paradigm (aim, iim); the card says "verb: aorist middle indicative, 1st person singular" | … ἀλλ’ εἴ σ’ ἐγὼ ἠρόμην ποτέρᾳ δὴ τέχνῃ ὦ Ἴων …
+chg:cards:530.1:480f920d1cbd	sec:530.1	7eeae25c2258	change	cards changed since the last check
+chg:cards:530.3:1d5d60cf1efe	sec:530.3	99c94d75181d	change	cards changed since the last check
+chg:roles:530.3:53a2537ca5db	sec:530.3	99c94d75181d	change	roles changed since the last check
+chg:cards:530.4:f825b385b1df	sec:530.4	be7552ec539f	change	cards changed since the last check
+chg:roles:530.4:bce37a5b1bdd	sec:530.4	be7552ec539f	change	roles changed since the last check
+chg:cards:531.4:267e6cfebf1f	sec:531.4	4c589292adca	change	cards changed since the last check
+chg:roles:531.4:68bd1345b2ec	sec:531.4	4c589292adca	change	roles changed since the last check
+chg:cards:531.5:6a22b2200d5d	sec:531.5	a218ab2febba	change	cards changed since the last check
+chg:roles:531.5:b704473a9b60	sec:531.5	a218ab2febba	change	roles changed since the last check
+chg:cards:532.3:03fdc5008897	sec:532.3	b913860e00cc	change	cards changed since the last check
+chg:roles:532.3:88c74bce70ab	sec:532.3	b913860e00cc	change	roles changed since the last check
+chg:cards:532.4:cebe857b76c3	sec:532.4	b4499e7c6930	change	cards changed since the last check
+chg:cards:532.5:a408b4467338	sec:532.5	6c6ca6417ce9	change	cards changed since the last check
+chg:roles:532.5:bfe51494ac95	sec:532.5	6c6ca6417ce9	change	roles changed since the last check
+chg:cards:535.1:1a2d80460ed6	sec:535.1	0156ce02efe2	change	cards changed since the last check
+chg:roles:535.1:2a7c143491d1	sec:535.1	0156ce02efe2	change	roles changed since the last check
+chg:cards:535.3:105cf1ad2061	sec:535.3	3869b9763dca	change	cards changed since the last check
+chg:roles:535.3:ecb703c78866	sec:535.3	3869b9763dca	change	roles changed since the last check
+chg:cards:536.1:23f0f7c15d4c	sec:536.1	a691b8e01835	change	cards changed since the last check
+chg:roles:536.1:8b7dd16ab63d	sec:536.1	a691b8e01835	change	roles changed since the last check
+chg:cards:537.2:b83a57c5c336	sec:537.2	d101ec354079	change	cards changed since the last check
+chg:cards:537.3:8dfa74a11c44	sec:537.3	d8db15727af7	change	cards changed since the last check
+chg:roles:537.3:bab884524dd0	sec:537.3	d8db15727af7	change	roles changed since the last check
+chg:cards:538.2:36a24dbe8a56	sec:538.2	3bfd6cc6fd07	change	cards changed since the last check
+chg:roles:538.2:accc6229c880	sec:538.2	3bfd6cc6fd07	change	roles changed since the last check
+chg:cards:538.3:498a8db3bbee	sec:538.3	45ce32070d07	change	cards changed since the last check
+chg:roles:538.3:c45b935f1e64	sec:538.3	45ce32070d07	change	roles changed since the last check
+chg:cards:538.4:1b60ff197db3	sec:538.4	b49d02f182f0	change	cards changed since the last check
+chg:cards:538.5:edc07b9ca78d	sec:538.5	b3e1fd7e9a02	change	cards changed since the last check
+chg:roles:538.5:7173d2c50d10	sec:538.5	b3e1fd7e9a02	change	roles changed since the last check
+chg:cards:540.2:92f5b164a8cd	sec:540.2	c21f343dd7a0	change	cards changed since the last check
+chg:roles:540.2:866979d15da4	sec:540.2	c21f343dd7a0	change	roles changed since the last check
+chg:cards:540.3:b26c5bc24da2	sec:540.3	70b3361c6404	change	cards changed since the last check
+chg:roles:540.3:c162501aa07a	sec:540.3	70b3361c6404	change	roles changed since the last check
+chg:cards:540.5:4f6a34e667ff	sec:540.5	e9320f0b32d8	change	cards changed since the last check
+chg:roles:540.5:6bba8c908b7e	sec:540.5	e9320f0b32d8	change	roles changed since the last check
+chg:cards:542.1:49f62d68255f	sec:542.1	7170f3bd3ab5	change	cards changed since the last check
+chg:roles:542.1:29f4c51b5908	sec:542.1	7170f3bd3ab5	change	roles changed since the last check
+chg:cards:542.2:9694856c5819	sec:542.2	a6685b38cc73	change	cards changed since the last check
+chg:roles:542.2:8a62a077c6a5	sec:542.2	a6685b38cc73	change	roles changed since the last check
+chg:roles:530.2:e510523896e1	sec:530.2	4c8069b73363	change	roles changed since the last check
+chg:roles:531.1:b5754e4cea73	sec:531.1	84c923a5cf8d	change	roles changed since the last check
+chg:roles:531.3:1138f3afec04	sec:531.3	2c7196323b26	change	roles changed since the last check
+chg:roles:532.2:173a9e8eb330	sec:532.2	f4e87ab4931f	change	roles changed since the last check
+chg:roles:533.3:dc3278528d3e	sec:533.3	b0b507f73df8	change	roles changed since the last check
+chg:roles:533.4:5768f6abd8a1	sec:533.4	f203ee850ddb	change	roles changed since the last check
+chg:roles:534.2:a9532095596d	sec:534.2	f195aaf1dbb2	change	roles changed since the last check
+chg:roles:534.5:4369a4bb04e9	sec:534.5	c519d56de11c	change	roles changed since the last check
+chg:roles:535.2:a00768b69772	sec:535.2	1e30906ca211	change	roles changed since the last check
+chg:roles:536.3:bd0410a73fef	sec:536.3	47cd358cd1dd	change	roles changed since the last check
+chg:roles:536.4:8a50154b55da	sec:536.4	db59d96d2695	change	roles changed since the last check
+chg:roles:537.1:599974b72bcf	sec:537.1	828b0b59bd8a	change	roles changed since the last check
+chg:roles:537.4:806406a69b01	sec:537.4	9df180f45ebc	change	roles changed since the last check
+chg:roles:537.5:af9ad8022c2f	sec:537.5	2cef0879d6f2	change	roles changed since the last check
+chg:roles:538.1:fd68bc94b4cd	sec:538.1	41e19aadd2c5	change	roles changed since the last check
+chg:roles:539.1:2f6f4c098ebd	sec:539.1	8557c8e912eb	change	roles changed since the last check
+chg:roles:539.3:b5d7eefaa61a	sec:539.3	9d9b96e1acd0	change	roles changed since the last check
+chg:roles:539.5:efc20d18146d	sec:539.5	b4e1e27d791f	change	roles changed since the last check
+chg:roles:540.4:dabdb0d26373	sec:540.4	578d4e7c1d38	change	roles changed since the last check
+chg:roles:541.1:c0d8cc0ba395	sec:541.1	f966995b6dd8	change	roles changed since the last check
+chg:roles:541.2:899c53bd9860	sec:541.2	5792ec8d5c38	change	roles changed since the last check
+chg:roles:541.3:90885f2bd9cf	sec:541.3	3718e8987714	change	roles changed since the last check
+chg:roles:541.4:6dd9d7a9b766	sec:541.4	08885938af00	change	roles changed since the last check
+chg:roles:541.5:e493e5cd4ff7	sec:541.5	2cbc204d0aca	change	roles changed since the last check
