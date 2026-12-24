@@ -1,6 +1,9 @@
-#id	verdict	reference (FILE:KEY)	note	fp of the passage when decided
-chg:cards:49.2:0b84921ceb50	accepted		changed on 2026-12-23, each word declared in token_changes.tsv: ταχύ#1: δουλοῦται ταχύ (two AI readers)	185a77a772dd
-chg:cards:52.6:02c9d2693900	accepted		changed on 2026-12-23, each word declared in token_changes.tsv: ἄριστα#1: adverbial neuter plural of the superlative ("best", "most quickly"), no noun and no object in the sentence; read by the main AI (two AI readers)	ddb3b89a979f
-chg:cards:59.21:67d4e5649f26	accepted		changed on 2026-12-23, each word declared in token_changes.tsv: ταχὺ#1: ταχὺ γένῃ (two AI readers)	d8523d266667
-chg:cards:60.17:32820b4427a6	accepted		changed on 2026-12-23, each word declared in token_changes.tsv: ταχὺ#1: ταχὺ ἔλεξεν (two AI readers)	bf177f9f8677
-chg:cards:72.21:683abcd63fb8	accepted		changed on 2026-12-23, each word declared in token_changes.tsv: πρῶτον#1: πρῶτον μέν, whole clause (two AI readers); ὡς#1: class of the word: conjunction; παρεσκευάζετο, ὡς ἀπιοῦσα: with the participle ἀπιοῦσα (an AI reader, checked by the main AI)	d49e0dc2557d
+#id	verdict	reference (FILE:KEY)	note	fp of the passage when decided	what the program reported then (hash)	run after which it was decided
+chg:cards:49.2:0b84921ceb50	accepted		changed on 2026-12-23, each word declared in token_changes.tsv: ταχύ#1: δουλοῦται ταχύ (two AI readers)	185a77a772dd	e3b0c44298fc
+chg:cards:52.6:02c9d2693900	accepted		changed on 2026-12-23, each word declared in token_changes.tsv: ἄριστα#1: adverbial neuter plural of the superlative ("best", "most quickly"), no noun and no object in the sentence; read by the main AI (two AI readers)	ddb3b89a979f	e3b0c44298fc
+chg:cards:59.21:67d4e5649f26	accepted		changed on 2026-12-23, each word declared in token_changes.tsv: ταχὺ#1: ταχὺ γένῃ (two AI readers)	d8523d266667	e3b0c44298fc
+chg:cards:60.17:32820b4427a6	accepted		changed on 2026-12-23, each word declared in token_changes.tsv: ταχὺ#1: ταχὺ ἔλεξεν (two AI readers)	bf177f9f8677	e3b0c44298fc
+chg:cards:72.21:683abcd63fb8	accepted		changed on 2026-12-23, each word declared in token_changes.tsv: πρῶτον#1: πρῶτον μέν, whole clause (two AI readers); ὡς#1: class of the word: conjunction; παρεσκευάζετο, ὡς ἀπιοῦσα: with the participle ἀπιοῦσα (an AI reader, checked by the main AI)	d49e0dc2557d	e3b0c44298fc
+chg:cards:34.7:c49740ff0f3f	accepted		the parse names the crasis of ταὐτό, as everywhere on the site (EDITORIAL.md 15a); nothing else changed	fa893551f288	e3b0c44298fc	0b4d23123f34
+chg:cards:34.8:fd4d2b755f2d	accepted		the parse names the crasis of ταὐτό, as everywhere on the site (EDITORIAL.md 15a); nothing else changed	ecbb4460ec48	e3b0c44298fc	0b4d23123f34
+chg:cards:58.25:82060f61d680	accepted		the parse names the crasis of ταὐτό, as everywhere on the site (EDITORIAL.md 15a); nothing else changed	b35b980bf95a	e3b0c44298fc	0b4d23123f34

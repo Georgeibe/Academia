@@ -574,34 +574,34 @@
     "lemming": 2029,
     "morpheus": 2029
    },
-   "commit": "ca730cbd",
+   "commit": "15259474",
    "counts": {
-    "accepted": 121,
+    "accepted": 192,
     "fixed": 0,
-    "found": 121,
+    "found": 192,
     "unresolved": 0
    },
    "data": {
-    "xapology.json": "b9ea03131ec7"
+    "xapology.json": "5a8b0bce88ae"
    },
-   "date": "2026-12-23",
-   "decisions_sha": "616e7fc86e9e",
+   "date": "2026-12-24",
+   "decisions_sha": "1018743512d8",
    "evidence": "tools/stages/evidence/xapology/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "afeb1fe21e23",
+   "items_sha": "631a0f2b02c3",
    "mode": "delta",
    "producers": [
     {
      "checked": 2029,
      "cmd": [
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/xapology.json /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/morph.tsv"
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/xapology.json /tmp/anagnosis_stages/371493dc878c/xapology/A06/xapology/morph.tsv"
      ],
      "error": "",
      "exit": 0,
      "expected": 2029,
-     "found": 139,
+     "found": 140,
      "imports": {
       "tools/morph_check.py": "513eea9446d2"
      },
@@ -609,23 +609,23 @@
      "parts": {
       "xapology": {
        "checked": 2029,
-       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/xapology.json /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/morph.tsv",
-       "date": "2026-12-23",
+       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/xapology.json /tmp/anagnosis_stages/371493dc878c/xapology/A06/xapology/morph.tsv",
+       "date": "2026-12-24",
        "exit": 0,
        "expected": 2029,
-       "key": "437e3e266c3e",
-       "log_sha": "fcce455ef2b9"
+       "key": "bd3acddc89c3",
+       "log_sha": "1c3b6eef70e3"
       }
      },
      "program": "tools/morph_check.py",
      "program_sha": "513eea9446d2",
      "reports": {
       "xapology": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/morph.tsv",
-       "sha": "400ad2c5dbb1"
+       "path": "/tmp/anagnosis_stages/371493dc878c/xapology/A06/xapology/morph.tsv",
+       "sha": "b14ba914a104"
       }
      },
-     "run_id": "17345f425806",
+     "run_id": "b9eb1b02d845",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -635,7 +635,7 @@
     {
      "checked": 2029,
      "cmd": [
-      "LEMSIX_TEXTS=xapology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem.tsv && LEMSIX_TEXTS=xapology LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem_flagged.tsv"
+      "LEMSIX_TEXTS=xapology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/xapology/A06/xapology/lem.tsv && LEMSIX_TEXTS=xapology LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/xapology/A06/xapology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/xapology/A06/xapology/lem.tsv /tmp/anagnosis_stages/371493dc878c/xapology/A06/xapology/lem_flagged.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -649,23 +649,23 @@
      "parts": {
       "xapology": {
        "checked": 2029,
-       "cmd": "LEMSIX_TEXTS=xapology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem.tsv && LEMSIX_TEXTS=xapology LEMSIX_COVERAGE=/tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem.tsv /tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem_flagged.tsv",
-       "date": "2026-12-23",
+       "cmd": "LEMSIX_TEXTS=xapology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/xapology/A06/xapology/lem.tsv && LEMSIX_TEXTS=xapology LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/xapology/A06/xapology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/xapology/A06/xapology/lem.tsv /tmp/anagnosis_stages/371493dc878c/xapology/A06/xapology/lem_flagged.tsv",
+       "date": "2026-12-24",
        "exit": 0,
        "expected": 2029,
-       "key": "f3a9a922662a",
-       "log_sha": "bf0cd1eaa8fc"
+       "key": "8ec29ca3230a",
+       "log_sha": "5953fa2da329"
       }
      },
      "program": "tools/eval/lemming_six.py",
      "program_sha": "4cfdb9b700de",
      "reports": {
       "xapology": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/xapology/A06/xapology/lem_flagged.tsv",
+       "path": "/tmp/anagnosis_stages/371493dc878c/xapology/A06/xapology/lem_flagged.tsv",
        "sha": "8fceeee8f186"
       }
      },
-     "run_id": "17345f425806",
+     "run_id": "b9eb1b02d845",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -676,11 +676,11 @@
      }
     }
    ],
-   "receipt_sha": "7b256b41db80",
-   "reports_confirmed": "2026-12-23T21:53:14",
+   "receipt_sha": "68bdd6bd07ff",
+   "reports_confirmed": "2026-12-24T11:56:08",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "6682c9128dbc"
+    "tools/token_fixes.tsv": "3e5be6c8e006"
    },
    "snapshot": {
     "cards": {
@@ -690,7 +690,7 @@
      "1.12": "eff085ad89fa",
      "1.13": "3e8f82c6085f",
      "1.14": "eb1d44701c12",
-     "1.15": "67a92e19c3aa",
+     "1.15": "668c202531f1",
      "1.16": "c09d28b56cc9",
      "1.17": "8060b96b2590",
      "1.18": "de81ab75505d",
@@ -702,7 +702,7 @@
      "1.23": "4a946f71a398",
      "1.24": "a37c9b847db8",
      "1.25": "2a8e2029ee42",
-     "1.26": "15e342e9bbcf",
+     "1.26": "ffc81014e1ba",
      "1.27": "d11c03fd4a10",
      "1.28": "21425317e23d",
      "1.29": "012cee630668",
@@ -735,20 +735,20 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "47aa6d44",
+   "commit": "15259474",
    "data": {
     "xapology.json": "5a8b0bce88ae"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/xapology/A07.log",
    "exits": {
-    "python3 tools/test_corpus.py": 1,
+    "python3 tools/test_corpus.py": 0,
     "python3 tools/test_decisions.py": 0
    },
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "4c1a304f0bbd",
+   "log_sha": "7189ad3c416f",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "30d6efb943b0"
    },
@@ -790,9 +790,9 @@
      "1.9": "617d2fd9ad73"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "SUSPECT adv_ws           3  (not yet reviewed: 0)\nSUSPECT art_case         116  (not yet reviewed: 3)\n    new: anabasis-2 6464 τοῖς (dative) + μέγιστα (accusative)\n    new: oeconomicus 14921 τὰ (accusative) + ἄχυρα (nominative)\n    new: statesman 9685 τὸ (accusative) + πλεῖστον (nominative)\nSUSPECT "
+   "why": ""
   },
   "A08": {
    "algo": {
@@ -803,21 +803,21 @@
    "checked": {
     "new_lemmas": 540
    },
-   "commit": "ca730cbd",
+   "commit": "15259474",
    "counts": {
-    "accepted": 51,
+    "accepted": 52,
     "fixed": 0,
-    "found": 51,
+    "found": 52,
     "unresolved": 0
    },
    "data": {
-    "xapology.json": "b9ea03131ec7"
+    "xapology.json": "5a8b0bce88ae"
    },
-   "date": "2026-12-23",
-   "decisions_sha": "e2d4fa00b57c",
+   "date": "2026-12-24",
+   "decisions_sha": "ecb7139fe5f4",
    "evidence": "tools/stages/evidence/xapology/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "e702d9b848d1",
+   "items_sha": "12b995e1afce",
    "mode": "delta",
    "producers": [
     {
@@ -835,16 +835,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "xapology": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/xapology/A08/xapology/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/371493dc878c/xapology/A08/xapology/new_lemmas.tsv",
        "sha": "be7e3bb8fad0"
       }
      },
-     "run_id": "7a0125eda411",
+     "run_id": "d8ccaa01d1f3",
      "sources": {}
     }
    ],
-   "receipt_sha": "51603d911599",
-   "reports_confirmed": "2026-12-23T21:53:15",
+   "receipt_sha": "3dabbebdcc68",
+   "reports_confirmed": "2026-12-24T11:09:20",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -1121,6 +1121,7 @@
      "προσλέγω": "1719df62377e",
      "προσπίπτω": "ca780672556f",
      "προτιμάω": "ac982733fbca",
+     "προῖκα": "89e2c8f9e756",
      "πρό": "d19aa91908d1",
      "πρόοιδα": "ce7b80a66eb9",
      "πρός": "96d23e27d763",
@@ -1415,7 +1416,7 @@
     "provenance": 2029,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "47aa6d44",
+   "commit": "15259474",
    "data": {
     "xapology.json": "5a8b0bce88ae"
    },
@@ -1423,12 +1424,12 @@
    "evidence": "tools/stages/evidence/xapology/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "c210d8870417",
+   "log_sha": "f6a5c076ea7d",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -1506,9 +1507,9 @@
      "1.9": "717d7163b53e"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "r line (stale)\nFAIL token_fixes cyropaedia-6 1.38 ὅ τι: overridden in full by a later line (stale)\nFAIL token_fixes cyropaedia-8 2.3 σίτοις τούτοις: overridden in full by a later line (stale)\nFAIL token_fixes memorabilia-3 3.4 δυνατὸν: overridden in full by a later line (stale)\nFAIL token_fixes anab"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -1945,7 +1946,7 @@
     "stage definition": "09fb8a90e3c4",
     "stages.py:paradigms": "43bd868304bd",
     "tools/gov_build.py": "252f55f14613",
-    "tools/test_ptc.py": "91998c1dfd72",
+    "tools/test_ptc.py": "64837ac2ada0",
     "tools/verbs/apply_hand.py": "ae24543f417e",
     "tools/verbs/test_gen.py": "8337fe865367"
    },
@@ -1955,7 +1956,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "47aa6d44",
+   "commit": "15259474",
    "data": {
     "xapology.json": "5a8b0bce88ae"
    },
@@ -1963,7 +1964,7 @@
    "evidence": "tools/stages/evidence/xapology/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -1971,10 +1972,10 @@
     "tools/gen.py": "2abcdff460a2",
     "tools/ptc_occ.py": "a907cced6963",
     "tools/verbs/gen.py": "9e069be4ab0d",
-    "tools/verbs/ptc_att.py": "42843cb1530e",
+    "tools/verbs/ptc_att.py": "73eddbbd9686",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "5c45458e44e2",
+   "log_sha": "99c9ca629ce9",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -2640,9 +2641,9 @@
      "ῥᾴδιος": "9fb5d0c979fa"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3488 verbs, 12065 participle paradigms; stored nominatives differing from the generated: 10\ncorpus attestation from /tmp/vb/att.json\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.80% chunks changed 0\nFAIL "
+   "why": ""
   },
   "A12": {
    "algo": {
@@ -2653,21 +2654,21 @@
    "checked": {
     "grammar": 34
    },
-   "commit": "ca730cbd",
+   "commit": "15259474",
    "counts": {
-    "accepted": 46,
+    "accepted": 7,
     "fixed": 0,
-    "found": 46,
+    "found": 7,
     "unresolved": 0
    },
    "data": {
-    "xapology.json": "b9ea03131ec7"
+    "xapology.json": "5a8b0bce88ae"
    },
-   "date": "2026-12-23",
-   "decisions_sha": "9daff36e6e33",
+   "date": "2026-12-24",
+   "decisions_sha": "f27eb2033853",
    "evidence": "tools/stages/evidence/xapology/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "9fcb9afe84b2",
+   "items_sha": "42bf5b2cf144",
    "mode": "delta",
    "producers": [
     {
@@ -2687,7 +2688,7 @@
       "xapology": {
        "checked": 34,
        "cmd": "python3 tools/detect_grammar.py xapology",
-       "date": "2026-12-23",
+       "date": "2026-12-24",
        "exit": 0,
        "expected": 34,
        "key": null,
@@ -2698,18 +2699,18 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "xapology": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/xapology/A12/xapology/grammar.log",
+       "path": "/tmp/anagnosis_stages/371493dc878c/xapology/A12/xapology/grammar.log",
        "sha": "a29d8cd16bf3"
       }
      },
-     "run_id": "576ff03a3f67",
+     "run_id": "cbcced7c3799",
      "sources": {}
     }
    ],
-   "receipt_sha": "c560e67f2e19",
-   "reports_confirmed": "2026-12-23T21:53:15",
+   "receipt_sha": "2c1b7101e893",
+   "reports_confirmed": "2026-12-24T11:56:08",
    "rules": {
-    "tools/token_fixes.tsv": "6682c9128dbc"
+    "tools/token_fixes.tsv": "3e5be6c8e006"
    },
    "snapshot": {
     "cards": {
@@ -2719,7 +2720,7 @@
      "1.12": "eff085ad89fa",
      "1.13": "3e8f82c6085f",
      "1.14": "eb1d44701c12",
-     "1.15": "67a92e19c3aa",
+     "1.15": "668c202531f1",
      "1.16": "c09d28b56cc9",
      "1.17": "8060b96b2590",
      "1.18": "de81ab75505d",
@@ -2731,7 +2732,7 @@
      "1.23": "4a946f71a398",
      "1.24": "a37c9b847db8",
      "1.25": "2a8e2029ee42",
-     "1.26": "15e342e9bbcf",
+     "1.26": "ffc81014e1ba",
      "1.27": "d11c03fd4a10",
      "1.28": "21425317e23d",
      "1.29": "012cee630668",
@@ -2755,21 +2756,21 @@
      "1.12": "14a0aaad4501",
      "1.13": "755266f8dca9",
      "1.14": "c1d6a87f7951",
-     "1.15": "d94c61698382",
+     "1.15": "fe7f08760591",
      "1.16": "46e7b6dffc21",
      "1.17": "7e5053da8f7f",
      "1.18": "2f14bcf68af4",
      "1.19": "abccf68c1e48",
      "1.2": "61ed1205e19f",
-     "1.20": "4f284d4ef822",
+     "1.20": "8e69c1090a66",
      "1.21": "416f66e42cc7",
      "1.22": "4d384cde2d1c",
      "1.23": "74ef1ff1dbfa",
      "1.24": "fcfebdf0f406",
      "1.25": "43c8aa872125",
      "1.26": "ff3eb2f86f67",
-     "1.27": "f7d54fcc3098",
-     "1.28": "fa19a54203b9",
+     "1.27": "60c3554f0c7e",
+     "1.28": "a5eba4104342",
      "1.29": "1e95dba9287e",
      "1.3": "c0a8f3ba85d6",
      "1.30": "2c0b6cd301bb",
@@ -2780,7 +2781,7 @@
      "1.4": "6734a37ab06d",
      "1.5": "30fb084b2b3c",
      "1.6": "83e16f858c23",
-     "1.7": "b1214a220d07",
+     "1.7": "bbca30882144",
      "1.8": "d0547e43773e",
      "1.9": "7d5bde09d8ef"
     }

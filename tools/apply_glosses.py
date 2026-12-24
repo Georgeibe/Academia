@@ -1065,7 +1065,6 @@ import lemma_entries
 _ALLE = {}
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
-    if not isinstance(d, dict): continue   # data/sources.json is a list
     if isinstance(d, dict):
         for l in d.get('L', []):
             k = unicodedata.normalize('NFC', l[0])

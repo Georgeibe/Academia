@@ -1,10 +1,10 @@
 {
- "commit": "330b2acc",
+ "commit": "15259474",
  "data": {
-  "white.json": "8090a5f6b50d"
+  "white.json": "922f26d0c622"
  },
- "date": "2026-12-23",
- "items_sha": "c315abfcee7e",
+ "date": "2026-12-24",
+ "items_sha": "becaebb3e997",
  "mode": "delta",
  "producers": [
   {
@@ -16,12 +16,15 @@
    "exit": 0,
    "expected": 1067,
    "found": 13,
+   "imports": {
+    "tools/detect_grammar.py": "2bb98408d47a"
+   },
    "name": "grammar",
    "parts": {
     "white": {
      "checked": 1067,
      "cmd": "python3 tools/detect_grammar.py white",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 1067,
      "key": null,
@@ -32,15 +35,15 @@
    "program_sha": "2bb98408d47a",
    "reports": {
     "white": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/white/A12/white/grammar.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/white/A12/white/grammar.log",
      "sha": "ec40b06dfdb1"
     }
    },
-   "run_id": "be0b2b1eded6",
+   "run_id": "b65b0cc1f0f6",
    "sources": {}
   }
  ],
- "run_id": "be0b2b1eded6",
+ "run_id": "b65b0cc1f0f6",
  "snapshot": {
   "cards": {
    "10.1": "73c2d133c382",
@@ -730,7 +733,7 @@
    "57.10": "40686f184213",
    "57.11": "326bdea93ed1",
    "57.12": "13747fb810b5",
-   "57.13": "489bd160e7d0",
+   "57.13": "4223ebee63b8",
    "57.2": "f92d5914c966",
    "57.3": "4e47e0bcba7a",
    "57.4": "261d6cfcffe3",

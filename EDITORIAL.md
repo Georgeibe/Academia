@@ -213,6 +213,13 @@ Three things are kept apart: the morphological form, a lexicalised adverb, the f
 10. πολύ, μέγιστον, μέγιστα as accusative of extent or degree (πολὺ μᾶλλον, πολὺ διαφέρει, μέγιστον δύνασθαι, μέγιστα ὠφελεῖν): the form stays **adjective** (accusative neuter), member **d**; an inner object (μέγιστα ἀδικεῖν "do the greatest wrongs") o; with a noun a; predicate n. 11. προῖκα "for nothing": adverb, d; "dowry": noun.
 Parses in full: `adverb`, `adverb (comparative)`, `adverb (superlative)`, `particle`, `adjective: accusative singular neuter (superlative)`, `interrogative pronoun: nominative singular neuter` … Members: s subject, S subject of an infinitive or participle, n predicate, o object, a attribute, d adverbial, i dative or genitive complement, c conjunction, - none.
 
+**15a. Settled by the reading of every card of Plato and Xenophon (two AI readers, a third where they differed; 24 December 2026).**
+- Words printed apart: εἴ τε, οὔ τε / οὔ θ’, μή τε / μή θ’ carry the headword of the whole word (εἴτε, οὔτε, μήτε) on both parts, parse conjunction; ἐάν τε stays ἐάν + τε. οἵ τινες, ὅ τι: ὅστις on both parts. ὁστισοῦν, ὁτιοῦν: headword ὁστισοῦν. ταὐτό, ταὐτόν, ταὐτά: "crasis of ὁ + αὐτός · …" always named.
+- καὶ ὅς, ἦ δ’ ὅς "and he, said he": demonstrative pronoun. ὡς or ὅπως exclamatory "how": adverb. ὡς "to" a person: preposition (one case only, so no case is shown). μή "lest": conjunction. εἶεν "well then": interjection.
+- Verbal adjectives: headword in -τέος, adjective. κεῖμαι, κάθημαι and compounds: present. προσεῖπον, προσερῶ, προσερρήθην: headword προσλέγω, as λέγω for εἶπον. μεταμέλει: headword μεταμέλει.
+- Members: the accusative subject of an infinitive is S (also after κελεύω), its predicate n; the nominative subject of an infinitive or participle s; the predicate accusative beside an object ("call it good") n; the dative of the possessor i.
+- Marks: a mark holds the infinitive or participle with its own subject and predicate, not its objects or genitives. unreal stands on the main verb with ἄν, its words are ἄν and εἰ. iter_opt, pot_opt, ei_opt, obl_opt stand on every optative of their kind, also on the second of two under one ἄν or εἰ. A governing word in another section is left out.
+
 The headwords ἰδίᾳ, δημοσίᾳ, κοινῇ, πεζῇ, προῖκα, μακράν name the case they come from in their heading ("adv., dat. of ἴδιος"); the card says no more.
 Every place of these expressions was read on December 23, 2026 (1,435 places, two AI readers for each change, 72 controls); `tools/test_cards.py` watches what a program can see. Nothing is changed by the spelling alone.
 

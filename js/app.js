@@ -1197,7 +1197,7 @@ function ptcVars(V, lem, k) {
   const val = V[k]; if (!val || typeof PTCD === 'undefined') return [];
   const hints = Object.keys(V).filter(kk => kk.length === 3 && kk[0] === k[0]).flatMap(kk => V[kk].split(/[|,]/)).flatMap(x => x.split('/')).filter(Boolean);
   let [ms, fs, ns] = (val.split(',').concat(['', ''])).slice(0, 3).map(x => x.split('/'));
-  const imp = (V[k + '!'] || '') === 'imp'; if (!ms.some(Boolean) && ns[0]) ms = [ns[0].replace(/όν$/, 'ών').replace(/ός$/, 'ώς')];
+  const imp = (V[k + '!'] || '') === 'imp'; if (!ms.some(Boolean) && ns[0]) ms = [ns[0].replace(/όν$/, 'ών').replace(/ον$/, 'ων').replace(/ός$/, 'ώς')];
   const masks = (V[k + '~'] || '').split('/'), notes = (V[k + '!'] || '').split('/');
   const out = [];
   ms.forEach((m, i) => {

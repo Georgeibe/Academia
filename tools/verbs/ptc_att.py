@@ -168,7 +168,7 @@ def derive(D, A):
         if lem not in have:
             p = os.path.join(ROOT, 'data/verbs', f'{vb_hash(lem)}.json'); D[p][lem] = have[lem] = {}
         V = have[lem]
-        if lem in IMPERSONAL: V[k] = ',,' + re.sub('ών$', 'όν', keep[0]); V[k + '!'] = 'imp'
+        if lem in IMPERSONAL: V[k] = ',,' + re.sub('ων$', 'ον', re.sub('ών$', 'όν', keep[0])); V[k + '!'] = 'imp'
         else:
             V[k] = '/'.join(keep)
             # ἰών, ἀπιών: the present participle of ἔρχομαι is supplied by εἶμι (EDITORIAL.md)
@@ -202,7 +202,7 @@ def main(check=False):
                 hints = [x for kk, s in V.items() if kk[0] == k[0] and len(kk) == 3 for y in re.split('[|,]', s) for x in y.split('/') if x]
                 ms, fs, ns = [x.split('/') for x in (val.split(',') + ['', ''])[:3]]
                 if not any(ms) and ns and ns[0]:   # impersonal: only the neuter (ἐξόν)
-                    ms = [re.sub('ός$', 'ώς', re.sub('όν$', 'ών', ns[0]))]
+                    ms = [re.sub('ός$', 'ώς', re.sub('ον$', 'ων', re.sub('όν$', 'ών', ns[0])))]
                 for i, m in enumerate(ms):
                     if not m: continue
                     f = fs[i] if i < len(fs) else ''

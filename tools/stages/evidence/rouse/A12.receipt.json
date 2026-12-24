@@ -1,10 +1,10 @@
 {
- "commit": "330b2acc",
+ "commit": "15259474",
  "data": {
-  "rouse.json": "0dcb53f659a9"
+  "rouse.json": "6ad86a0147a7"
  },
- "date": "2026-12-23",
- "items_sha": "218267a8c2bc",
+ "date": "2026-12-24",
+ "items_sha": "67919405e0fe",
  "mode": "delta",
  "producers": [
   {
@@ -16,12 +16,15 @@
    "exit": 0,
    "expected": 539,
    "found": 44,
+   "imports": {
+    "tools/detect_grammar.py": "2bb98408d47a"
+   },
    "name": "grammar",
    "parts": {
     "rouse": {
      "checked": 539,
      "cmd": "python3 tools/detect_grammar.py rouse",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 539,
      "key": null,
@@ -32,15 +35,15 @@
    "program_sha": "2bb98408d47a",
    "reports": {
     "rouse": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/rouse/A12/rouse/grammar.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/rouse/A12/rouse/grammar.log",
      "sha": "8e56e2d0a526"
     }
    },
-   "run_id": "3e5054bb5c05",
+   "run_id": "6975e9f94602",
    "sources": {}
   }
  ],
- "run_id": "3e5054bb5c05",
+ "run_id": "6975e9f94602",
  "snapshot": {
   "cards": {
    "1.1": "f5c1d5acb36f",
@@ -171,7 +174,7 @@
    "40.1": "03762e6a0b1b",
    "41.1": "8e45921fd86c",
    "42.1": "342197114555",
-   "42.2": "7a37886582cf",
+   "42.2": "60e6b8c59f64",
    "42.3": "e53acce38837",
    "43.1": "ecb5bd62599c",
    "44.1": "1caca377d4b0",
@@ -266,7 +269,7 @@
    "63.10": "367f0335e083",
    "63.11": "81172eb1fd41",
    "63.12": "255b1a738801",
-   "63.13": "1fe8289bfceb",
+   "63.13": "99b965a8439c",
    "63.14": "e8299faa5c52",
    "63.2": "afff8ee7aefb",
    "63.3": "732ca0e4aac0",
@@ -453,7 +456,7 @@
    "83.1": "47065802b51a",
    "83.2": "79b80bb05f57",
    "83.3": "68ea344b0cb5",
-   "83.4": "35724a325c02",
+   "83.4": "427bd8f5e964",
    "84.1": "08c238ba1c62",
    "84.10": "a4c86121f62f",
    "84.11": "2745e427a987",

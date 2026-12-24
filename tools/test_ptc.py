@@ -64,7 +64,7 @@ for lem, V in D.items():
         if len(k) != 3 or k[1] != 'p': continue
         hints = [x for kk, s in V.items() if kk[0] == k[0] and len(kk) == 3 for y in re.split('[|,]', s) for x in y.split('/') if x]
         ms, fs, ns = [x.split('/') for x in (val.split(',') + ['', ''])[:3]]
-        if not any(ms) and ns[0]: ms = [re.sub('ός$', 'ώς', re.sub('όν$', 'ών', ns[0]))]
+        if not any(ms) and ns[0]: ms = [re.sub('ός$', 'ώς', re.sub('ον$', 'ων', re.sub('όν$', 'ών', ns[0])))]
         masks = V.get(k + '~', '').split('/')
         if len(masks) != len([m for m in ms if m]): fails.append(f'{lem} {k}: {len(masks)} masks for {len(ms)} variants')
         if any(not re.fullmatch('[0-9a-f]+', x) or int(x, 16) >= 1 << 36 for x in masks): fails.append(f'{lem} {k}~: bad mask {masks}')

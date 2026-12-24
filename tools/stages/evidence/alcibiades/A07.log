@@ -1,17 +1,7 @@
-== python3 tools/test_corpus.py: exit 1
+== python3 tools/test_corpus.py: exit 0
 SUSPECT adv_ws           3  (not yet reviewed: 0)
-SUSPECT art_case         116  (not yet reviewed: 3)
-    new: anabasis-2 6464 τοῖς (dative) + μέγιστα (accusative)
-    new: oeconomicus 14921 τὰ (accusative) + ἄχυρα (nominative)
-    new: statesman 9685 τὸ (accusative) + πλεῖστον (nominative)
-SUSPECT art_gender       31  (not yet reviewed: 7)
-    new: cyropaedia-2 3594 τὸν (masculine) + πλεῖστα (neuter)
-    new: cyropaedia-3 1503 τῷ (masculine) + ἰσχυροτάτῳ (neuter)
-    new: memorabilia-1 672 τοὺς (masculine) + μέγιστον (neuter)
-    new: memorabilia-1 7984 τὸ (neuter) + πλούσιον (masculine)
-    new: memorabilia-1 7987 τὸ (neuter) + ἀνδρεῖον (masculine)
-    new: statesman 1312 τῶν (masculine) + συμπόλλων (neuter)
-    new: theaetetus 10187 τοῦ (neuter) + προκειμένου (masculine)
+SUSPECT art_case         114  (not yet reviewed: 0)
+SUSPECT art_gender       28  (not yet reviewed: 0)
 SUSPECT art_pron         44  (not yet reviewed: 0)
 
 == python3 tools/test_decisions.py: exit 0

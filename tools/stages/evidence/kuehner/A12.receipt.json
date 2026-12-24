@@ -1,10 +1,10 @@
 {
- "commit": "330b2acc",
+ "commit": "15259474",
  "data": {
-  "kuehner.json": "16f0fa81be44"
+  "kuehner.json": "c65ce0909a4e"
  },
- "date": "2026-12-23",
- "items_sha": "fe766557a3a9",
+ "date": "2026-12-24",
+ "items_sha": "6d299b3a41df",
  "mode": "delta",
  "producers": [
   {
@@ -16,12 +16,15 @@
    "exit": 0,
    "expected": 1116,
    "found": 13,
+   "imports": {
+    "tools/detect_grammar.py": "2bb98408d47a"
+   },
    "name": "grammar",
    "parts": {
     "kuehner": {
      "checked": 1116,
      "cmd": "python3 tools/detect_grammar.py kuehner",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 1116,
      "key": null,
@@ -32,15 +35,15 @@
    "program_sha": "2bb98408d47a",
    "reports": {
     "kuehner": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/kuehner/A12/kuehner/grammar.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/kuehner/A12/kuehner/grammar.log",
      "sha": "cb579fe3f545"
     }
    },
-   "run_id": "df4914d555a7",
+   "run_id": "0b4d23123f34",
    "sources": {}
   }
  ],
- "run_id": "df4914d555a7",
+ "run_id": "0b4d23123f34",
  "snapshot": {
   "cards": {
    "1.1": "433a85b90fef",
@@ -451,8 +454,8 @@
    "34.4": "9fcf6451284b",
    "34.5": "a2117b2c4202",
    "34.6": "cc1f7508e6d8",
-   "34.7": "aec477362698",
-   "34.8": "8e49c370b6e2",
+   "34.7": "c49740ff0f3f",
+   "34.8": "fd4d2b755f2d",
    "34.9": "5b8b1693c585",
    "35.1": "eb0f187c4487",
    "35.10": "ecbe50461298",
@@ -838,7 +841,7 @@
    "58.22": "eba7b013ed74",
    "58.23": "fbc7649699d6",
    "58.24": "26ce840c2bae",
-   "58.25": "501e5f8ff00a",
+   "58.25": "82060f61d680",
    "58.26": "d77785803529",
    "58.27": "e245a196fadc",
    "58.3": "dc86a60dbd86",

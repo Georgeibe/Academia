@@ -579,20 +579,20 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "47aa6d44",
+   "commit": "15259474",
    "data": {
-    "rouse.json": "008f31fb4178"
+    "rouse.json": "6ad86a0147a7"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/rouse/A07.log",
    "exits": {
-    "python3 tools/test_corpus.py": 1,
+    "python3 tools/test_corpus.py": 0,
     "python3 tools/test_decisions.py": 0
    },
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "4c1a304f0bbd",
+   "log_sha": "7189ad3c416f",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "6a065a4a2a6f"
    },
@@ -726,7 +726,7 @@
      "40.1": "03762e6a0b1b",
      "41.1": "8e45921fd86c",
      "42.1": "342197114555",
-     "42.2": "7a37886582cf",
+     "42.2": "60e6b8c59f64",
      "42.3": "e53acce38837",
      "43.1": "ecb5bd62599c",
      "44.1": "1caca377d4b0",
@@ -821,7 +821,7 @@
      "63.10": "367f0335e083",
      "63.11": "81172eb1fd41",
      "63.12": "255b1a738801",
-     "63.13": "1fe8289bfceb",
+     "63.13": "99b965a8439c",
      "63.14": "e8299faa5c52",
      "63.2": "afff8ee7aefb",
      "63.3": "732ca0e4aac0",
@@ -1008,7 +1008,7 @@
      "83.1": "47065802b51a",
      "83.2": "79b80bb05f57",
      "83.3": "68ea344b0cb5",
-     "83.4": "35724a325c02",
+     "83.4": "427bd8f5e964",
      "84.1": "08c238ba1c62",
      "84.10": "a4c86121f62f",
      "84.11": "2745e427a987",
@@ -1139,9 +1139,9 @@
      "99.7": "b652f919976d"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "SUSPECT adv_ws           3  (not yet reviewed: 0)\nSUSPECT art_case         116  (not yet reviewed: 3)\n    new: anabasis-2 6464 τοῖς (dative) + μέγιστα (accusative)\n    new: oeconomicus 14921 τὰ (accusative) + ἄχυρα (nominative)\n    new: statesman 9685 τὸ (accusative) + πλεῖστον (nominative)\nSUSPECT "
+   "why": ""
   },
   "A08": {
    "algo": {
@@ -4454,11 +4454,11 @@
     "provenance": 30605,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "d961cd12",
+   "commit": "15259474",
    "data": {
-    "rouse.json": "cece368a154f"
+    "rouse.json": "6ad86a0147a7"
    },
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "evidence": "tools/stages/evidence/rouse/A09.log",
    "exits": {
     "provenance": 0,
@@ -4467,7 +4467,7 @@
    "imports": {
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "4ea4a081ffcd",
+   "log_sha": "633a8cdb35c7",
    "rules": {
     "tools/review_log.tsv": "b6a89a08d808"
    },
@@ -4601,7 +4601,7 @@
      "40.1": "03762e6a0b1b",
      "41.1": "8e45921fd86c",
      "42.1": "342197114555",
-     "42.2": "7a37886582cf",
+     "42.2": "60e6b8c59f64",
      "42.3": "e53acce38837",
      "43.1": "ecb5bd62599c",
      "44.1": "1caca377d4b0",
@@ -4696,7 +4696,7 @@
      "63.10": "367f0335e083",
      "63.11": "81172eb1fd41",
      "63.12": "255b1a738801",
-     "63.13": "1fe8289bfceb",
+     "63.13": "99b965a8439c",
      "63.14": "e8299faa5c52",
      "63.2": "afff8ee7aefb",
      "63.3": "732ca0e4aac0",
@@ -4883,7 +4883,7 @@
      "83.1": "47065802b51a",
      "83.2": "79b80bb05f57",
      "83.3": "68ea344b0cb5",
-     "83.4": "35724a325c02",
+     "83.4": "427bd8f5e964",
      "84.1": "08c238ba1c62",
      "84.10": "a4c86121f62f",
      "84.11": "2745e427a987",
@@ -8306,7 +8306,7 @@
     "stage definition": "09fb8a90e3c4",
     "stages.py:paradigms": "43bd868304bd",
     "tools/gov_build.py": "252f55f14613",
-    "tools/test_ptc.py": "91998c1dfd72",
+    "tools/test_ptc.py": "64837ac2ada0",
     "tools/verbs/apply_hand.py": "ae24543f417e",
     "tools/verbs/test_gen.py": "8337fe865367"
    },
@@ -8316,11 +8316,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "330b2acc",
+   "commit": "15259474",
    "data": {
-    "rouse.json": "ae85b8c30d64"
+    "rouse.json": "6ad86a0147a7"
    },
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "evidence": "tools/stages/evidence/rouse/A11.log",
    "exits": {
     "paradigms": 0,
@@ -8328,7 +8328,14 @@
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
-   "log_sha": "c278b7a374ec",
+   "imports": {
+    "tools/gen.py": "2abcdff460a2",
+    "tools/ptc_occ.py": "a907cced6963",
+    "tools/verbs/gen.py": "9e069be4ab0d",
+    "tools/verbs/ptc_att.py": "73eddbbd9686",
+    "tools/verbs/wseeds.py": "f4df50315875"
+   },
+   "log_sha": "766984a407b7",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -11494,7 +11501,7 @@
      "ἐπιμελής": "f237b86340ce",
      "ἐπινέφελος": "f6b2840779a4",
      "ἐπινίκιος": "2f233138b9d2",
-     "ἐπιπέτομαι": "113eee9f2e27",
+     "ἐπιπέτομαι": "c7875a043113",
      "ἐπιπολή": "56e930fd4adf",
      "ἐπισκευάζω": "6fdb93517a8d",
      "ἐπισκοπέω": "5f3483c37122",
@@ -11530,7 +11537,7 @@
      "ἐρώτημα": "b0c7df139680",
      "ἐρῆμος": "614ab72880fa",
      "ἐσθής": "ad6eddc1250c",
-     "ἐσθίω": "d9dfaa50e9b9",
+     "ἐσθίω": "1461a5aeb03f",
      "ἐτησίαι": "36a5c38a5020",
      "ἐφάλλομαι": "aa7f49c1ac3d",
      "ἐφάπτω": "a72217784199",
@@ -11928,21 +11935,21 @@
    "checked": {
     "grammar": 539
    },
-   "commit": "ca730cbd",
+   "commit": "15259474",
    "counts": {
-    "accepted": 58,
+    "accepted": 61,
     "fixed": 0,
-    "found": 58,
+    "found": 61,
     "unresolved": 0
    },
    "data": {
-    "rouse.json": "5d4718e79369"
+    "rouse.json": "6ad86a0147a7"
    },
-   "date": "2026-12-23",
-   "decisions_sha": "13216d9a13ee",
+   "date": "2026-12-24",
+   "decisions_sha": "5203e016baaf",
    "evidence": "tools/stages/evidence/rouse/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "218267a8c2bc",
+   "items_sha": "67919405e0fe",
    "mode": "delta",
    "producers": [
     {
@@ -11954,12 +11961,15 @@
      "exit": 0,
      "expected": 539,
      "found": 44,
+     "imports": {
+      "tools/detect_grammar.py": "2bb98408d47a"
+     },
      "name": "grammar",
      "parts": {
       "rouse": {
        "checked": 539,
        "cmd": "python3 tools/detect_grammar.py rouse",
-       "date": "2026-12-23",
+       "date": "2026-12-24",
        "exit": 0,
        "expected": 539,
        "key": null,
@@ -11970,18 +11980,18 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "rouse": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/rouse/A12/rouse/grammar.log",
+       "path": "/tmp/anagnosis_stages/371493dc878c/rouse/A12/rouse/grammar.log",
        "sha": "8e56e2d0a526"
       }
      },
-     "run_id": "3e5054bb5c05",
+     "run_id": "6975e9f94602",
      "sources": {}
     }
    ],
-   "receipt_sha": "0c3543d6c20c",
-   "reports_confirmed": "2026-12-23T21:53:27",
+   "receipt_sha": "c6727f9ab960",
+   "reports_confirmed": "2026-12-24T11:09:11",
    "rules": {
-    "tools/token_fixes.tsv": "34a3e93412eb"
+    "tools/token_fixes.tsv": "2553bebbb419"
    },
    "snapshot": {
     "cards": {
@@ -12113,7 +12123,7 @@
      "40.1": "03762e6a0b1b",
      "41.1": "8e45921fd86c",
      "42.1": "342197114555",
-     "42.2": "7a37886582cf",
+     "42.2": "60e6b8c59f64",
      "42.3": "e53acce38837",
      "43.1": "ecb5bd62599c",
      "44.1": "1caca377d4b0",
@@ -12208,7 +12218,7 @@
      "63.10": "367f0335e083",
      "63.11": "81172eb1fd41",
      "63.12": "255b1a738801",
-     "63.13": "1fe8289bfceb",
+     "63.13": "99b965a8439c",
      "63.14": "e8299faa5c52",
      "63.2": "afff8ee7aefb",
      "63.3": "732ca0e4aac0",
@@ -12395,7 +12405,7 @@
      "83.1": "47065802b51a",
      "83.2": "79b80bb05f57",
      "83.3": "68ea344b0cb5",
-     "83.4": "35724a325c02",
+     "83.4": "427bd8f5e964",
      "84.1": "08c238ba1c62",
      "84.10": "a4c86121f62f",
      "84.11": "2745e427a987",

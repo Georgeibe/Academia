@@ -253,20 +253,20 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "47aa6d44",
+   "commit": "15259474",
    "data": {
     "yanzina.json": "cd5e6c4a0823"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/yanzina/A07.log",
    "exits": {
-    "python3 tools/test_corpus.py": 1,
+    "python3 tools/test_corpus.py": 0,
     "python3 tools/test_decisions.py": 0
    },
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "4c1a304f0bbd",
+   "log_sha": "7189ad3c416f",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "a07ff96f91a3"
    },
@@ -487,9 +487,9 @@
      "9.9": "d2a8a57eaf6e"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "SUSPECT adv_ws           3  (not yet reviewed: 0)\nSUSPECT art_case         116  (not yet reviewed: 3)\n    new: anabasis-2 6464 τοῖς (dative) + μέγιστα (accusative)\n    new: oeconomicus 14921 τὰ (accusative) + ἄχυρα (nominative)\n    new: statesman 9685 τὸ (accusative) + πλεῖστον (nominative)\nSUSPECT "
+   "why": ""
   },
   "A08": {
    "algo": {
@@ -2295,7 +2295,7 @@
     "stage definition": "09fb8a90e3c4",
     "stages.py:paradigms": "43bd868304bd",
     "tools/gov_build.py": "252f55f14613",
-    "tools/test_ptc.py": "91998c1dfd72",
+    "tools/test_ptc.py": "64837ac2ada0",
     "tools/verbs/apply_hand.py": "ae24543f417e",
     "tools/verbs/test_gen.py": "8337fe865367"
    },
@@ -2305,11 +2305,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "330b2acc",
+   "commit": "15259474",
    "data": {
-    "yanzina.json": "0641405b0be1"
+    "yanzina.json": "cd5e6c4a0823"
    },
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "evidence": "tools/stages/evidence/yanzina/A11.log",
    "exits": {
     "paradigms": 0,
@@ -2317,7 +2317,14 @@
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
-   "log_sha": "3011874fe6f9",
+   "imports": {
+    "tools/gen.py": "2abcdff460a2",
+    "tools/ptc_occ.py": "a907cced6963",
+    "tools/verbs/gen.py": "9e069be4ab0d",
+    "tools/verbs/ptc_att.py": "73eddbbd9686",
+    "tools/verbs/wseeds.py": "f4df50315875"
+   },
+   "log_sha": "b16fed4cded7",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -3048,7 +3055,7 @@
      "ἐραστής": "31c0e34d415d",
      "ἐργάζομαι": "c851342cf5ba",
      "ἐρωτάω": "2fbc6117d651",
-     "ἐσθίω": "d9dfaa50e9b9",
+     "ἐσθίω": "1461a5aeb03f",
      "ἐσθλός": "a8f7de7d6eec",
      "ἐσοπτρίζομαι": "f68896201c9f",
      "ἐφόδιον": "ff10dbd2cbbe",
