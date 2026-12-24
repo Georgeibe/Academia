@@ -1,4 +1,4 @@
-# Paradigms, fourth audit: control (24 December 2026, branch `paradigms-audit-4`, not published)
+# Paradigms, fourth audit: control (24 December 2026, branch `paradigms-audit-4`)
 
 By programs and AI (Claude) only; no human check is claimed. Made on a machine that has Lemming, Morpheus, GLAUx, Gorman, the Perseus texts and the MTP Greek
 (the audit itself had none of them: `paradigms_audit_4_2026-12-24.md`). The added forms were not all read again: they were compared by program, and the groups where the analysers disagree were read.
@@ -61,4 +61,4 @@ A text whose GLAUx or Gorman file is missing, empty or cut off is BLOCKED: every
 ## V. Checks
 On commit 7786b026 (the whole branch; after it only this sentence was changed): `tools/check.sh` 29 of 29 passed, none left out; stage gate ok with the report of that very run; `semdiff` and `key_check` against `main` (the published third audit): 0 undeclared.
 Memorabilia A06 run again with Morpheus and Lemming over 36,147 words: PASS; Mem. 1.2.58 ἧσο (Il. 2.200) decided: Morpheus has the same person and mood of ἧμαι and names the tense perfect, which is the convention for this verb's stem; the card (present imperative) stays.
-Not published: the owner has not given the word for this branch.
+The owner allowed the publication on 24 December 2026 after the strict criterion for the added forms and the rule on sources (EDITORIAL.md §16); the checks of that state are those of `tools/publish.sh`.
