@@ -71,6 +71,15 @@ g['CUR'][0] = 'y'; g['att_cell'] = lambda *a: C({'πλάττομεν': 50}); g['
 c, out = v.survey(S); K = v.known(); new = [k for k in out if k not in K]; gone = [k for k in K if k not in out]
 ok(f'{len(new)} forms are not in their paradigm and not in form_known.tsv: {new[:6]}', not new); ok(f'{len(gone)} lines of form_known.tsv are no longer true (verb_forms.py --update): {gone[:6]}', not gone)
 ok('no finite form of ἀποκτείνω is left on the list', not any(k[0] in ('ἀποκτείνω', 'ἀποκτείνυμι') for k in K))
+# 24 December 2026: 49 words stood in another cell of their table; each was read, and since then none may (a wrong parse, a table under the wrong heading, or the comparison itself)
+other = [k for k in out if k[3] == 'other cell']; ok(f'{len(other)} words stand in another cell of their table: read the sentence, then correct the card or the table, or enter an exception for this parse: {other[:4]}', not other)
+for f, l, p, want in (('αἴσθηται', 'αἰσθάνομαι', 'aorist middle subjunctive, 3rd person singular', None), ('αἴσθηται', 'αἰσθάνομαι', 'present middle/passive subjunctive, 3rd person singular', 'other cell'), ('αἰσθάνηται', 'αἰσθάνομαι', 'present middle/passive subjunctive, 3rd person singular', None),
+                      ('ἐσπείσαμεν', 'σπένδω', 'aorist middle indicative, 1st person plural', 'other cell'), ('ἄπεισιν', 'ἄπειμι', 'present active indicative, 3rd person singular', 'other cell'), ('ἄπεισιν', 'ἄπειμι', 'present active indicative, 3rd person plural', None),
+                      ('συνίσασι', 'σύνοιδα', 'perfect active indicative, 3rd person plural', None), ('συνέφασαν', 'σύμφημι', 'imperfect active indicative, 3rd person plural', None), ('ἄγασαι', 'ἄγαμαι', 'present middle/passive indicative, 2nd person singular', None), ('ὑπόσχες', 'ὑπέχω', 'aorist active imperative, 2nd person singular', None),
+                      ('ὑπόσχες', 'ὑπέχω', 'aorist active indicative, 2nd person singular', 'other cell'), ('ἔοικ’', 'ἔοικα', 'perfect active indicative, 3rd person singular', None), ('ἔοικ’', 'ἔοικα', 'perfect active indicative, 1st person singular', None)):
+    r = v.judge(f, l, 'verb: ' + p, S); ok(f'{l}: {f} as {p} → {r}, expected {want}', (r and r[0]) == want)
+CARD = {(t, d['L'][w[1]][0], w[0]): d['P'][w[2]][0] for t, d in v.texts() if t in ('rouse', 'yanzina') for w in d['W'] if w[1] is not None and w[0] in ('αἴσθηται', 'ἐσπείσαμεν', 'ἧκε')}
+ok(f'cards: {CARD}', CARD.get(('rouse', 'αἰσθάνομαι', 'αἴσθηται'), '').startswith('verb: aorist middle subj') and CARD.get(('rouse', 'σπένδω', 'ἐσπείσαμεν'), '').startswith('verb: aorist active') and ('yanzina', 'ἵημι', 'ἧκε') not in CARD)
 for k, x in v.exceptions().items(): ok(f'form_exceptions.tsv: {k} has no reason or no parse', x.strip() and re.match('[a-z]', k[2]))
 for f in fails: print('FAIL', f)
 print(f'verb forms: {n} cases; {c["tokens"]} forms compared, {c["in their cell"]} in their cell, {sum(x[0] for x in out.values())} known differences; FAIL: {len(fails)}'); sys.exit(1 if fails else 0)

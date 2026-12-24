@@ -32,6 +32,7 @@ def same(form, cell, key=''):
         c = norm(c.strip())
         if not c: continue
         if f == c or f == c + 'ν' and movable(c, key) or f + 'ν' == c and movable(f, key): return True
+        if el and movable(c[:-1], key) and c.endswith('ν'): c = c[:-1]          # ἔοικ’ beside a cell written ἔοικεν
         if el and strip(c)[:-1] == strip(f)[:len(strip(c)) - 1] and len(strip(c)) - len(strip(f)) in (1, 2): return True
         if el and strip(f)[-1:] in 'φθχ' and strip(c)[:-2] == strip(f)[:-1]: return True
     return False

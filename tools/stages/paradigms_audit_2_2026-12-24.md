@@ -15,7 +15,10 @@ All checks are by programs and AI (Claude); no human check is claimed. Sources: 
 
 In all, wrong forms are gone from 224 cells of finite forms (129 list: 19; -μι: 48; the rest: 157, nearly all grey). `*` still separates made from found.
 
-Finite forms of the texts that are not in their table: 2,870 words before, **1,346** now (752 verbs): whole tense missing 661, other form 331, no table 184, empty cell 95, other cell 49, accent 26; 176 duals are not compared.
+Finite forms of the texts that are not in their table: 2,870 words before, **1,296** now (733 verbs): whole tense missing 660, other form 331, no table 184, empty cell 96, accent 25; 176 duals are not compared, 10 words are documented exceptions.
+
+### The 49 words that stood in another cell of their table
+Each was read in its sentence. **Card wrong 4:** Rouse 73.4 αἴσθηται (second aorist middle, not present), 74.4 ἄπεισιν (plural), 82.2 ἐσπείσαμεν (active), Yanzina 8.19 ἧκε (ἥκω, not ἵημι). **Table wrong or without the cell 32** (συνίσασι and συνέφασαν under the wrong tense, γαμεῖ, τελοῦσιν, ἐμβαλεῖν …). **Comparison wrong 3:** an elided form beside a cell written with movable ν (ἔοικ’). **Allowed variety 10**, each an exception for one parse with its source (εἰρήσεται, κεκράξεται, δέξεται in Pindar, διασκεδάννυται …). None is left, and `test_verb_forms.py` fails if one appears.
 
 ## Three faults of the check, all confirmed
 1. Middle and passive stood for each other in every tense. Now only in the present, imperfect, perfect and pluperfect. 40 aorist and future middles came to light whose verbs have no such tense in the table (ἐτραπόμεθα, προσδεήσεται …).
@@ -33,6 +36,6 @@ In full 1, in part 0.5, missed 0; 75 % are needed from now on. The kept answers 
 | 210 accepted | 1,078 | 924 / 117 / 37 | 91.1 % | 1,070: 1,021 / 23 / 26 | 96.5 % | 12, with the key checked 2 |
 | 11 refused | 53 | 30 / 5 / 18 | 61.3 % | 47: 37 / 0 / 10 | 78.7 % | 10, with the key checked 4 |
 
-**The key was wrong in 128 places** (114 and 14), mostly the sentence member, taken from cards that were corrected later; in 14 of them the "error" was the right card. "Checked" means: against the card as it stands today, after the third readings. That is not a judge from outside: some of those corrections began with these very readers. The earlier report spoke of eight refused sheets; eleven answers were found that the rule of their day refuses.
+**The key was wrong in 128 places** (114 and 14), mostly the sentence member, taken from cards that were corrected later; in 14 of them the "error" was the right card. "Checked" means: against the card as it stands today, after the third readings. **96.5 % is no independent measure of the accuracy of the cards**: some of those corrections began with these very readers, and the errors were planted by us in a few kinds of fields. The score by the key as it was, 91.1 %, is the only one fixed beforehand; it too measures how well readers find planted errors, not how many errors are left. The earlier report spoke of eight refused sheets; eleven answers were found that the rule of their day refuses.
 
 The 39 sheets with low detection in full were not read again. The places of both groups where reader and card still differ were: 11 differ only in o or d after a preposition of direction (no rule yet, row 35 of TODO.md); 44 were read by a fresh AI that did not know which card was ours: ours 22, ours the better of two 12, the other the better of two 6, the other 4. These four cards are corrected (Cyr. 5.5.26 ταῦτα, Phdr. 273.2 ἄλλο, Tht. 156.5 χρῆμα, 159.2 τοῦτ’). The six defensible ones stay.

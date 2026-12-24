@@ -77,10 +77,13 @@ for lem, g, c, *_ in rows:
 PN = {'1s': 0, '2s': 1, '3s': 2, '1p': 3, '2p': 4, '3p': 5}; fixes = lines('cell_fixes.tsv')
 for lem, cell, c, _, ref in fixes:
     lem, g, pn = nfc(lem), cell[:3], cell[3:]; x = cells(lem, g)
+    if x is None and lem in table(lem) and ref: x = '' if g[1] == 'n' else '|||||'      # a tense or mood the table did not have: only the cells decided here, nothing made beside them
     if x is None or not ref or pn and pn not in PN or g[1] == 'p': print('cell fix not valid:', lem, cell); bad += 1; continue
     if pn: x = x.split('|'); x[PN[pn]] = star(nfc(c), verb=under(lem, g)); x = '|'.join(x)
     else: x = star(nfc(c), verb=under(lem, g))
     NOW[lem, g] = x
+for k, x in NOW.items():
+    if x is not None and not x.strip('|'): NOW[k] = None      # nothing left in the group
 # the second endings of the optative (variants.py), where the verb has them in this very cell
 second = 0
 for V in [table_ for p in sorted(glob.glob(os.path.join(ROOT, 'data/verbs/*.json'))) for table_ in [json.load(open(p, encoding='utf8'))]]:
