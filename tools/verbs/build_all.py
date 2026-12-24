@@ -31,20 +31,15 @@ def other_tense(v,form,t):
     for tag,c in v.att.items():
         if tag[3]!=t and form in c: n=max(n,c[form])
     return n
-def other_present(gen,top):
-    """top belongs to another present stem than the table: ἀποκτείνυμεν (ἀποκτείνυμι) is no form of ἀποκτείνω. GLAUx counts both under one lemma.
-    By-forms have a table of their own (byforms.tsv)."""
-    ny=lambda w: bool(re.search('νυ(μι|ς|σι|σιν|μεν|τε|ασι|ασιν|ν|σαν|ναι|τω|ντων)?$',bare(w)))
-    return ny(top) and not ny(gen)
+CUR=[None]; UNDECIDED=[]
+DECIDED={tuple(l.split('\t')[:2]) for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cell_fixes.tsv'),encoding='utf8') if l[0]!='#'}
 def choose(v,key,gen,pn=None,gc=('m','n'),tg=False):
     a=att_cell(v,key,pn,gc)
     if gen:
         if a.get(gen,0) or a.get(gen+'ν',0): return gen,'a'
-        if a:
+        if a:   # another form of the corpus never replaces the rule by its number (πλάττομεν stood under πλήσσω, δύνησθε under δύω): it is listed, and decided in cell_fixes.tsv
             top,n=a.most_common(1)[0]
-            r=difflib.SequenceMatcher(None,bare(top),bare(gen)).ratio()
-            same=plain(top)[:2]==plain(gen)[:2] or (key[1]=='i' and key[0] in 'ial' and r>=0.75)
-            if same and not (key[0] in 'pi' and other_present(gen,top)) and ((n>=2 and r>=0.6 and other_tense(v,top,key[0])<n) or n>=20): return top,'a'
+            if n>=2 and (CUR[0],key+(pn or '')) not in DECIDED: UNDECIDED.append((CUR[0],key+(pn or ''),gen,top,n))
         return gen,'g'
     if not a: return None,None
     top,n=a.most_common(1)[0]
@@ -59,7 +54,7 @@ WS=json.load(open(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspat
 OUT={}; st=collections.Counter()
 for h in L:
     if h[2]!='verb': continue
-    lem=h[0]
+    lem=CUR[0]=h[0]
     v=Verb(lem,A.get(lem,{}),VS,wseeds(lem,WS.get(lem,''))); o=v.build(); o.pop('_err',None)
     res={}
     dep=strip(lem).endswith('μαι')
@@ -107,6 +102,7 @@ for h in L:
                 for z in y.split(','):
                     if z: st['g' if z.startswith('*') else 'a']+=1
 print(st)
+print('undecided cells (the corpus has more often another form): %d'%len(UNDECIDED)); [print('  ',*u,sep='\t') for u in UNDECIDED]
 OUTF=sys.argv[1] if len(sys.argv)>1 else '/tmp/vb/verbs.json'
 json.dump(OUT,open(OUTF,'w'),ensure_ascii=False)
 print(OUTF, os.path.getsize(OUTF))

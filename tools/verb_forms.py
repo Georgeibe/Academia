@@ -13,21 +13,35 @@ tools/verbs/form_exceptions.tsv: decided, the paradigm is right without the form
 usage: verb_forms.py            compare with the known list; exit 1 = a mismatch that is not in it, or a line that is no longer true
        verb_forms.py --update   write the known list anew (then read the difference: git diff)
        verb_forms.py --list LEMMA"""
-import collections, glob, json, os, re, sys
+import collections, glob, json, os, re, sys, unicodedata as U
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from table_check import Tables, same, unaccented, norm, strip, ENCL, R
+from table_check import Tables, movable, same, unaccented, norm, strip, ENCL, R
 KNOWN, EXC = os.path.join(R, 'tools/verbs/form_known.tsv'), os.path.join(R, 'tools/verbs/form_exceptions.tsv')
 CLASSES = ('no table', 'no group', 'empty cell', 'other form', 'accent', 'other cell')
-# spelling, not another form: old Attic ξυν-, ἐς-; ττ/σσ, ρρ/ρσ; 2nd singular middle -ει/-ῃ (Smyth 628); pluperfect -ειν/-η, -ει (Smyth 701); augment ηυ/ευ, ει (Smyth 435); κάω, κλάω (Smyth 396); θέλω beside ἐθέλω
-SPELL = [(r'^ξυ', 'συ'), (r'^ες(?=[βπτκφ])', 'εις'), ('ττ', 'σσ'), ('ρρ', 'ρσ'), (r'ῃ$', 'ει'), (r'ειν$', 'η'), (r'(?<=[κλ])α(?=[ωοει])', 'αι'), ('^ηυ', 'ευ'), ('^θελ', 'εθελ')]
-def soft(s):
-    """without accents, one spelling for each pair of SPELL"""
-    s = ''.join(c for c in __import__('unicodedata').normalize('NFD', norm(s)) if c == '\u0345' or not __import__('unicodedata').combining(c)).replace('η\u0345', 'ῃ').replace('\u0345', '')
-    for a, b in SPELL: s = re.sub(a, b, s)
+# spelling, not another form: (what, on which letters, instead of them, in which cells and verbs it can only be spelling). An ending is a spelling only where the two endings mean the same:
+# λύει for λύῃ is one form in the 2nd singular middle of the indicative and two in the subjunctive; ᾔδειν for ᾔδη in the pluperfect, never λύειν
+SPELL = [('old Attic ξυν- and ἐς (Smyth 1686, 1696)', '^ξυ', 'συ', None, None), ('ἐς- in a compound of εἰς', '^ε[σς]', 'εισ', None, '^εισ'), ('ττ and σσ (Smyth 78)', 'ττ', 'σσ', None, None), ('ρρ and ρσ (Smyth 79)', 'ρρ', 'ρσ', None, None),
+         ('2nd singular middle -ῃ, -ει (Smyth 628)', 'ῃ$', 'ει', r'[pft]i[mp]1', None), ('pluperfect -ειν, -εις and -η, -ης (Smyth 701)', r'ειν$', 'η', r'lia0', None), ('', r'εις$', 'ης', r'lia1', None),
+         ('κάω, κλάω (Smyth 396)', '(?<=[κλ])α(?=[ωοε])', 'αι', None, 'κλ?αιω$'), ('augment ηυ-, ευ- (Smyth 435)', '^ηυ', 'ευ', r'[ialrt].+', None), ('θέλω beside ἐθέλω', '^θελ', 'εθελ', None, '^εθελω$')]
+MARK = '\u0301\u0342'; SUB = '\u0345'
+def letters(s):
+    """(letters with ι subscript, no accent, breathing or diaeresis; the accent: its kind and its vowel counted from the end)"""
+    s = U.normalize('NFD', norm(s)); l = ''.join(c for c in s if c == SUB or not U.combining(c)); l = l.replace('η' + SUB, 'ῃ').replace(SUB, '')
+    p = [i for i, c in enumerate(s) if c in MARK]
+    return l, (s[p[0]], len(re.findall('[αεο]υ|[αεου]ι|ηυ|[αεηιουω]', ''.join(c for c in s[p[0]:] if not U.combining(c))))) if p else None
+def soft(form, lemma='', cell=''):
+    """the letters of a form, one spelling for each pair of SPELL that is only spelling in this cell of this verb"""
+    s = letters(form)[0]; l = letters(lemma)[0]
+    for _, a, b, where, verb in SPELL:
+        if (where is None or re.fullmatch(where, cell)) and (verb is None or re.search(verb, l)): s = re.sub(a, b, s)
     return s
-def spelled(form, cell):
-    """the accent must be right except where the spelling itself moves it"""
-    return any(c and soft(c) == soft(form) and strip(norm(c)).rstrip('ν') != strip(norm(form)).rstrip('ν') for c in re.split('[/,]', cell))
+def spelled(form, cell, lemma='', key=''):
+    """another spelling of a form of this cell; the accent must stand where it stood, whatever the spelling (θέλε has no syllable for that of ἔθελε)"""
+    for c in re.split('[/,]', cell):
+        if not c: continue
+        for x in (c, c + 'ν') if movable(norm(c), key) else (c,):
+            if (letters(form)[1] == letters(x)[1] or lemma == 'ἐθέλω') and soft(form, lemma, key) == soft(x, lemma, key): return True
+    return False
 def encl(form, cell, key=''):
     """the accent left out (enclitics); ἔστ’ and ἔσθ’ for ἐστί(ν)"""
     f = strip(norm(form)); el = form[-1] in '’ʼ\''; C = [strip(norm(c)) for c in re.split('[/,]', cell) if c]
@@ -38,7 +52,7 @@ def judge(form, lemma, parse, T):
     c = T.cells(lemma, parse)
     if c is None: return 'no table', ''
     C, want = c; cell = ' / '.join(filter(None, (C.get(k, '') for k in want)))
-    if any(same(form, C.get(k, ''), k) or spelled(form, C.get(k, '')) or lemma in ENCL and encl(form, C.get(k, ''), k) for k in want): return None
+    if any(same(form, C.get(k, ''), k) or spelled(form, C.get(k, ''), lemma, k) or lemma in ENCL and encl(form, C.get(k, ''), k) for k in want): return None
     hit = [k for k, x in C.items() if x and same(form, x, k)]
     if hit: return 'other cell', ' '.join(hit[:6])
     if any(encl(form, C.get(k, ''), k) for k in want): return 'accent', cell
@@ -48,7 +62,9 @@ def texts():
     for f in sorted(glob.glob(os.path.join(R, 'data/*.json'))):
         d = json.load(open(f, encoding='utf8'))
         if isinstance(d, dict) and 'W' in d and 'pages' in d: yield os.path.basename(f)[:-5], d
-def exceptions(): return {tuple(l.split('\t')[:2]): l.rstrip('\n').split('\t')[2] for l in open(EXC, encoding='utf8') if l.strip() and l[0] != '#'}
+def exceptions():
+    """{(lemma, form, parse): reason}: an exception is made for one parse; the same letters in another cell are looked at again"""
+    return {tuple(c[:3]): c[3] for c in (l.rstrip('\n').split('\t') for l in open(EXC, encoding='utf8') if l.strip() and l[0] != '#')}
 def survey(T=None, src=None):
     T = T or Tables(); E = exceptions(); n = collections.Counter(); out = {}
     for t, d in src or texts():
@@ -60,7 +76,7 @@ def survey(T=None, src=None):
             r = judge(w[0], L, P, T); n['tokens'] += 1
             if r is None: n['in their cell'] += 1
             elif r[0] == 'dual': n['dual, not compared'] += 1
-            elif (L, norm(w[0])) in E: n['documented exceptions'] += 1
+            elif (L, norm(w[0]), P[6:]) in E: n['documented exceptions'] += 1
             else: n[r[0]] += 1; k = (L, norm(w[0]), P[6:], r[0]); x = out.setdefault(k, [0, f'{t} {at.get(i, "?")}', r[1]]); x[0] += 1
     return n, out
 def known(): return {tuple(c[:4]): c[4:] for c in (l.rstrip('\n').split('\t') for l in open(KNOWN, encoding='utf8') if l.strip() and l[0] != '#')} if os.path.exists(KNOWN) else {}

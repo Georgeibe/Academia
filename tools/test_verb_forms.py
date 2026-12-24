@@ -24,6 +24,22 @@ for name, a, want in (
     ('another stem', ('λυνύασι', 'λύω', P3), 'other form'), ('no such person', ('ἔλυσαν', 'λύω', 'verb: aorist active indicative, 3rd person plural'), 'empty cell'),
     ('no such tense', ('λέλυκα', 'λύω', 'verb: perfect active indicative, 1st person singular'), 'no group'), ('no paradigm', ('φέρει', 'φέρω', 'verb: present active indicative, 3rd person singular'), 'no table')):
     r = v.judge(*a, B); ok(f'{name}: {a[0]} → {r}, expected {want}', (r and r[0]) == want)
+# what is spelling in one cell is another form in another cell, or in another verb
+B2 = T({'λύω': {'psa': 'λύω|λύῃς|λύῃ|λύωμεν|λύητε|λύωσι', 'psm': 'λύωμαι|λύῃ|λύηται|||', 'pim': 'λύομαι|λύῃ|λύεται|||', 'fim': 'λύσομαι|λύσῃ|λύσεται|||', 'pia': 'λύω|λύεις|λύει|||', 'lia': 'ἐλελύκη|ἐλελύκης|ἐλελύκει|||', 'aim': 'ἐλυσάμην|ἐλύσω|ἐλύσατο|||', 'aip': 'ἐλύθην|ἐλύθης|ἐλύθη|||', 'asp': 'λυθῶ|λυθῇς|λυθῇ|||', 'rim': 'λέλυμαι||λέλυται|||', 'iim': 'ἐλυόμην||ἐλύετο|||'},
+        'καίω': {'pna': 'καίειν'}, 'λαλέω': {'pna': 'λαιλεῖν'}, 'εἰσάγω': {'pia': 'εἰσάγω|||||', 'iia': 'εἰσῆγον|||||'}, 'ἐσθίω': {'pia': 'εἰσθίω|||||'}, 'ἐθέλω': {'pia': 'ἐθέλω|||||', 'pma': '|ἔθελε||||'}, 'εὑρίσκω': {'aia': 'εὗρον|||||', 'pia': 'εὑρίσκω|||||'}, 'φιλέω': {'psa': '||φιλῇ|||', 'pim': '|φιλῇ||||'}, 'ἀΐω': {'pia': 'ἀίω|||||'}})
+for f, l, p, want in (('λύει', 'λύω', 'present middle/passive indicative, 2nd person singular', None), ('λύσει', 'λύω', 'future middle indicative, 2nd person singular', None), ('φιλεῖ', 'φιλέω', 'present middle/passive indicative, 2nd person singular', None),
+                      ('λύει', 'λύω', 'present active subjunctive, 3rd person singular', 'other cell'), ('λύει', 'λύω', 'present middle/passive subjunctive, 2nd person singular', 'other cell'), ('φιλεῖ', 'φιλέω', 'present active subjunctive, 3rd person singular', 'other form'), ('λυθεῖ', 'λύω', 'aorist passive subjunctive, 3rd person singular', 'other form'),
+                      ('ἐλελύκειν', 'λύω', 'pluperfect active indicative, 1st person singular', None), ('ἐλελύκεις', 'λύω', 'pluperfect active indicative, 2nd person singular', None), ('ἐλύθειν', 'λύω', 'aorist passive indicative, 3rd person singular', 'other form'), ('λυθεῖς', 'λύω', 'aorist passive subjunctive, 2nd person singular', 'other form'),
+                      ('κάειν', 'καίω', 'present active infinitive', None), ('λαλεῖν', 'λαλέω', 'present active infinitive', 'other form'), ('ἐσάγω', 'εἰσάγω', 'present active indicative, 1st person singular', None), ('ἐσῆγον', 'εἰσάγω', 'imperfect active indicative, 1st person singular', None), ('ἐσθίω', 'ἐσθίω', 'present active indicative, 1st person singular', 'other form'),
+                      ('θέλω', 'ἐθέλω', 'present active indicative, 1st person singular', None), ('θέλε', 'ἐθέλω', 'present active imperative, 2nd person singular', None), ('ηὗρον', 'εὑρίσκω', 'aorist active indicative, 1st person singular', None), ('ηὑρίσκω', 'εὑρίσκω', 'present active indicative, 1st person singular', 'other form'), ('ἀΐω', 'ἀΐω', 'present active indicative, 1st person singular', None),
+                      # the voices: one set of forms in the present, imperfect, perfect, pluperfect; two in the aorist and the future
+                      ('λύεται', 'λύω', 'present passive indicative, 3rd person singular', None), ('ἐλύετο', 'λύω', 'imperfect middle indicative, 3rd person singular', None), ('λέλυται', 'λύω', 'perfect passive indicative, 3rd person singular', None), ('ἐλύσατο', 'λύω', 'aorist middle/passive indicative, 3rd person singular', None),
+                      ('ἐλύσατο', 'λύω', 'aorist passive indicative, 3rd person singular', 'other cell'), ('ἐλύθη', 'λύω', 'aorist middle indicative, 3rd person singular', 'other cell'), ('λύσεται', 'λύω', 'future passive indicative, 3rd person singular', 'other cell'), ('λυθῇ', 'λύω', 'aorist middle subjunctive, 3rd person singular', 'other cell')):
+    r = v.judge(f, l, 'verb: ' + p, B2); ok(f'{l}: {f} as {p} → {r}, expected {want}', (r and r[0]) == want)
+# an exception holds for its own parse
+E0 = v.exceptions; v.exceptions = lambda: {('λύω', 'λυνύασι', 'present active indicative, 3rd person plural'): 'made up'}
+D = [('x', {'pages': [], 'W': [['λυνύασι', 0, 0], ['λυνύασι', 0, 1]], 'L': [['λύω']], 'P': [[P3], ['verb: present active subjunctive, 3rd person plural']]})]; c, o = v.survey(B, D)
+ok(f'an exception made for one parse does not cover another: {dict(c)}', c['documented exceptions'] == 1 and len(o) == 1); v.exceptions = E0
 # a by-form counts for its verb and only for it
 S = v.Tables(); J = lambda f, l, p: v.judge(f, l, 'verb: ' + p, S)
 for f, p in (('ἀποκτιννύασι', 'present active indicative, 3rd person plural'), ('ἀποκτεινύασιν', 'present active indicative, 3rd person plural'), ('ἀπεκτίννυσαν', 'imperfect active indicative, 3rd person plural'), ('ἀποκτείνυμεν', 'present active indicative, 1st person plural'),
@@ -34,16 +50,27 @@ ok('a form nobody has is found', J('ἀποκτείνυομεν', 'ἀποκτε
 V = {k: x for f in os.listdir(os.path.join(v.R, 'data/verbs')) for k, x in json.load(open(os.path.join(v.R, 'data/verbs', f), encoding='utf8')).items()}
 A = V['ἀποκτείνω']; N = V['ἀποκτείνυμι']; ok('the by-form has a table of its own, named by the verb', A['+'] == 'ἀποκτείνυμι' and N['#'] == 'ἀποκτείνυμι, ἀποκτίννυμι')
 ok('the paradigm of ἀποκτείνω has -ομεν, and no -νυ- outside the participle', A['pia'].split('|')[3] == '*ἀποκτείνομεν' and not any(re.search('νυ|νύ', x) for k, x in A.items() if len(k) == 3 and k[1] != 'p'))
+# εἶμι and its compounds: Smyth 773-775, never the forms of εἰμί
+sys.path.insert(0, os.path.join(H, 'verbs')); import eimi; R = {(b, g): c for _, b, _, g, c, _ in eimi.rows()}
+for b, g, i, want in (('εἶμι', 'pia', 2, 'εἶσι'), ('εἶμι', 'iia', 5, 'ᾖσαν/ᾔεσαν'), ('ἄπειμι (εἶμι)', 'pia', 2, 'ἄπεισι'), ('ἄπειμι (εἶμι)', 'pia', 5, 'ἀπίασι'), ('ἄπειμι (εἶμι)', 'iia', 2, 'ἀπῄειν/ἀπῄει'), ('ἄπειμι (εἶμι)', 'pma', 1, 'ἄπιθι'), ('ἄπειμι (εἶμι)', 'poa', 0, 'ἀπίοιμι/ἀπιοίην'),
+                      ('ἄπειμι (εἶμι)', 'pna', 0, 'ἀπιέναι'), ('πρόειμι (εἶμι)', 'pna', 0, 'προϊέναι'), ('εἴσειμι (εἶμι)', 'pia', 3, 'εἴσιμεν'), ('διέξειμι (εἶμι)', 'pia', 0, 'διέξειμι'), ('διέξειμι (εἶμι)', 'psa', 3, 'διεξίωμεν'), ('ἐπάνειμι (εἶμι)', 'pma', 5, 'ἐπανιόντων')):
+    ok(f'{b} {g}{i}: {R[b, g].split("|")[i]}, expected {want}', R[b, g].split('|')[i] == want)
+ok('εἶμι has no form of εἰμί, and εἰμί none of εἶμι', not {f.lstrip('*') for g in ('psa', 'poa', 'iia') for x in V['ἄπειμι (εἶμι)'][g].split('|') for f in x.split('/')} & {f.lstrip('*') for g in ('psa', 'poa', 'iia') for x in V['ἄπειμι'][g].split('|') for f in x.split('/')})
+ok('the ἔρχομαι verbs lead to them', all(eimi.TAG in V[m].get('+', '') or m == 'ἔρχομαι' and V[m]['+'] == 'εἶμι' for m in eimi.MAIN.values() if m))
+from variants import alternatives as alt
+for f, g, l, want in (('ἀκούσειας', 'aoa', '', ['ἀκούσαις']), ('λύσειε', 'aoa', '', ['λύσαι']), ('λύσειαν', 'aoa', '', ['λύσαιεν']), ('ποιοίη', 'poa', '', ['ποιοῖ']), ('τιμῴην', 'poa', '', ['τιμῷμι']), ('φανεῖμεν', 'aop', '', ['φανείημεν']), ('διδοῖμεν', 'poa', 'δίδωμι', ['διδοίημεν']),
+                      ('διδοίη', 'poa', 'δίδωμι', []), ('λύοι', 'poa', '', []), ('λάβοι', 'aoa', '', []), ('φανείη', 'aop', '', []), ('ἀκούσειας', 'psa', '', [])): ok(f'second ending of the optative: {f} → {alt(f, g, l)}', alt(f, g, l) == want)
 ok('no grey form of the by-form is shown as found', '*ἀποκτείνυμι/*ἀποκτίννυμι' in N['pia'] and N['pma'].split('|')[5] == '*ἀποκτεινύντων/*ἀποκτιννύντων')
-# the cause: the generator took a -νυ- form of the corpus for the cell of an -ω verb
-src = open(os.path.join(H, 'verbs/build_all.py'), encoding='utf8').read(); g = {}
-exec('import re, unicodedata as U\nbare = lambda w: "".join(c for c in U.normalize("NFD", w) if not U.combining(c)).lower()\n' + re.search(r'def other_present.*?(?=\ndef )', src, re.S)[0], g)
-for a, b, w in (('ἀποκτείνομεν', 'ἀποκτείνυμεν', True), ('ἀπέκτεινον', 'ἀπεκτίννυσαν', True), ('δείκνυμεν', 'δείκνυμεν', False), ('αὐξάνει', 'αὔξει', False), ('ἔσεται', 'ἔσται', False), ('ἐλαύνομεν', 'ἐλαύνομεν', False)): ok(f'generator: {b} for {a}', g['other_present'](a, b) is w)
-ok('the generator asks this question', 'not (key[0] in \'pi\' and other_present(gen,top))' in src)
-# the whole site
+# the cause: the generator took a commoner form of the corpus for the cell (ἀποκτείνυμεν for ἀποκτείνομεν, πλάττομεν under πλήσσω, δύνησθε under δύω)
+src = open(os.path.join(H, 'verbs/build_all.py'), encoding='utf8').read(); g = {'collections': __import__('collections'), 'CUR': ['x'], 'UNDECIDED': [], 'DECIDED': {('y', 'pia1p')}}
+exec(re.search(r'def choose.*?(?=\nfrom wseeds)', src, re.S)[0], g); C = __import__('collections').Counter
+for name, corpus, gen, want in (('a commoner form of another verb', {'πλάττομεν': 50}, 'πλήσσομεν', ('πλήσσομεν', 'g')), ('its own form, rarer', {'πλάττομεν': 50, 'πλήσσομεν': 1}, 'πλήσσομεν', ('πλήσσομεν', 'a')), ('with ν', {'λύουσιν': 3}, 'λύουσι', ('λύουσι', 'a'))):
+    g['att_cell'] = lambda *a, c=corpus: C(c); r = g['choose'](None, 'pia', gen, '1p'); ok(f'choose(): {name}: {r}', r == want)
+ok('the form it did not take is listed for a decision', g['UNDECIDED'] == [('x', 'pia1p', 'πλήσσομεν', 'πλάττομεν', 50)])
+g['CUR'][0] = 'y'; g['att_cell'] = lambda *a: C({'πλάττομεν': 50}); g['choose'](None, 'pia', 'πλήσσομεν', '1p'); ok('a decided cell is not listed again', len(g['UNDECIDED']) == 1)
 c, out = v.survey(S); K = v.known(); new = [k for k in out if k not in K]; gone = [k for k in K if k not in out]
 ok(f'{len(new)} forms are not in their paradigm and not in form_known.tsv: {new[:6]}', not new); ok(f'{len(gone)} lines of form_known.tsv are no longer true (verb_forms.py --update): {gone[:6]}', not gone)
 ok('no finite form of ἀποκτείνω is left on the list', not any(k[0] in ('ἀποκτείνω', 'ἀποκτείνυμι') for k in K))
-for l, f in v.exceptions(): ok(f'form_exceptions.tsv: {l} {f} has no reason', v.exceptions()[l, f].strip())
+for k, x in v.exceptions().items(): ok(f'form_exceptions.tsv: {k} has no reason or no parse', x.strip() and re.match('[a-z]', k[2]))
 for f in fails: print('FAIL', f)
 print(f'verb forms: {n} cases; {c["tokens"]} forms compared, {c["in their cell"]} in their cell, {sum(x[0] for x in out.values())} known differences; FAIL: {len(fails)}'); sys.exit(1 if fails else 0)

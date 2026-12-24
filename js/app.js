@@ -729,7 +729,7 @@ function show(id, count = true) {
   CSEQ++;
   const w = D.W[id - 1], L = D.L[w[1]], P = D.P[w[2]];
   // L[7]: main dictionary entry of a morphological lemma (εἶμι forms → ἔρχομαι verbs; EDITORIAL.md)
-  const dk = dictKey(L), vk = L[7] || dk;
+  const dk = dictKey(L), vk = L[7] || L[0];
   $('lem').textContent = L[1]; $('lem').dataset.l = dk; $('lem').dataset.v = vk;
   $('lem').dataset.lsj = L[7] && dk !== L[0] ? L[7] : dk;   // LSJ merges the εἰμί/εἶμι homonyms: show the main entry
   if (count) { VIEWS[L[0]] = (VIEWS[L[0]] || 0) + 1; try { localStorage.setItem('anagnosis_views', JSON.stringify(VIEWS)); } catch (e) {} }
@@ -1079,6 +1079,7 @@ function vbSel(V, parse) {
   const t = /pluperfect/.test(p) ? 'l' : /future perfect/.test(p) ? 'r' : /perfect/.test(p) ? 'r' : /imperfect/.test(p) ? 'i' : /future/.test(p) ? 'f' : /aorist/.test(p) ? 'a' : /present/.test(p) ? 'p' : null;
   const T = vbTenses(V), tt = T.includes(t) ? t : T[0];
   const vv = /passive/.test(p) && !/middle/.test(p) ? 'p' : /middle/.test(p) ? 'm' : /active/.test(p) ? 'a' : null;
+  if (vv && (VBY.get(V) || []).some(B => Object.keys(B).some(k => k.length === 3 && k[0] === t && k[2] === vv))) return { t: tt, v: vv };   // the by-form has this tense in this voice: εἶμι under ἀπέρχομαι
   const Vs = vbVoices(V, tt);
   return { t: tt, v: Vs.includes(vv) ? vv : (vv === 'm' && Vs.includes('p') && 'af'.includes(tt)) ? 'p' : Vs[0] };
 }
@@ -1087,7 +1088,7 @@ const VMOOD = [['i', 'Ὁριστική', 'pifarl'], ['s', 'Ὑποτακτικ�
 const VMN = { en: { i: 'indicative', s: 'subjunctive', o: 'optative', m: 'imperative', n: 'infinitive', p: 'participle', mp: 'middle/passive' },
   ru: { i: 'изъявительное', s: 'сослагательное', o: 'желательное', m: 'повелительное', n: 'инфинитив', p: 'причастие', mp: 'средне-страд.' },
   ka: { i: 'თხრობითი', s: 'კავშირებითი', o: 'ნატვრითი', m: 'ბრძანებითი', n: 'ინფინიტივი', p: 'მიმღეობა', mp: 'საშუალ-ვნებ.' } };
-function vbAllVoices(V) { return [...'amp'].filter(v => Object.keys(V).some(k => k[2] === v)); }
+function vbAllVoices(V) { return [...'amp'].filter(v => [V, ...(VBY.get(V) || [])].some(X => Object.keys(X).some(k => k.length === 3 && k[2] === v))); }
 function verbParHTML(id) {
   const S0 = VST[id]; if (!S0) return '';
   const { V, form } = S0, X = VPL[S.lang] || VPL.en, MN = VMN[S.lang] || VMN.en, me = form ? plainAcc(form) : null;
@@ -1120,14 +1121,15 @@ function verbParHTML(id) {
     }
     if (blocks) h += `<div class="cjm"><span lang="grc">${gr}</span> <small>${esc(MN[m])}</small></div><div class="cjg">${blocks}</div>`;
   }
-  for (const B of VBY.get(V) || []) {   // the by-form: its own present and imperfect
+  for (const [bi, B] of (VBY.get(V) || []).entries()) {   // the by-form: its own present and imperfect
+    const bn = (V['+'] || '').split('|')[bi] || '', eimi = bn === 'εἶμι' || bn.endsWith(EIMI_TAG);
     let b = '';
     for (const [m, gr, ts] of VMOOD) for (const t of ts) {
       const g = B[t + m + v]; if (!g) continue;
       const rows = m === 'n' ? `<div>${fm(g)}</div>` : g.split('|').map((w, i) => w ? `<div><span class="pr">${esc(X.pn[i])}</span> ${fm(w)}</div>` : '').join('');
       b += `<div class="cjt"><div class="cjh">${esc(X.t[t])}<small>${esc(MN[m])}</small></div>${rows}</div>`;
     }
-    if (b) h += `<div class="cjm byf"><span lang="grc">${esc(B['#'])}</span> <small>${esc(PX().nt.byf)}</small></div><div class="cjg">${b}</div>`;
+    if (b) h += `<div class="cjm byf"><span lang="grc">${esc(B['#'])}</span> <small>${esc(PX().nt[eimi ? 'eimi' : 'byf'])}</small></div><div class="cjg">${b}</div>`;
   }
   if (gen) h += `<p class="note">${esc(X.note)}</p>`;
   if (S0.alsoPtc && S0.alsoPtc.length && id === 'pd') {

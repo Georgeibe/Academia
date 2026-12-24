@@ -44,6 +44,9 @@ CASES = [
  ('καίνω', 'aia2p', '-', 'no ἐχάνετε (aor. ἔκανον, poetic)'),
  ('τυραννεύω', 'poa3s', 'τυραννεύοι', 'not τυραννέω'),
  ('ζέω', 'psm1s', 'ζέωμαι', 'disyllabic -έω: only ει contracts'),
+ ('σημαίνω', 'rim3s', 'σεσήμανται', 'stem in ν: only -σμ- has σ (Smyth 407)'), ('σημαίνω', 'rim2p', 'σεσήμανθε', 'as above'), ('σημαίνω', 'rim1p', 'σεσημάσμεθα', 'as above'), ('σημαίνω', 'rnm', 'σεσημάνθαι', 'as above'),
+ ('ἐλέγχω', 'rim3s', 'ἐλήλεγκται', 'the nasal stays except before μ (Smyth 407)'), ('ἐλέγχω', 'rim2s', 'ἐλήλεγξαι', 'as above'), ('ἐλέγχω', 'rim1s', 'ἐλήλεγμαι', 'as above'),
+ ('πείθω', 'rim3s', 'πέπεισται', 'a dental stem is not touched by it'), ('πράσσω', 'rim3s', 'πέπρακται', 'nor a velar one'),
 ]
 fails = 0; cache = {}
 for lem, cell, want, why in CASES:

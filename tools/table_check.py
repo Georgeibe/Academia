@@ -9,7 +9,11 @@ import json, os, re, sys, unicodedata as U
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = lambda f: json.load(open(os.path.join(R, 'data', f), encoding='utf8'))
 CASES = ['nominative', 'genitive', 'dative', 'accusative', 'vocative']; MOOD = {'indicative': 'i', 'subjunctive': 's', 'optative': 'o', 'imperative': 'm', 'infinitive': 'n', 'participle': 'p'}
 TENSE = {'present': 'p', 'imperfect': 'i', 'future': 'f', 'aorist': 'a', 'perfect': 'r', 'pluperfect': 'l', 'future perfect': 't'}
-VOICE = {'active': ['a'], 'middle': ['m', 'p'], 'passive': ['p', 'm'], 'middle/passive': ['m', 'p']}
+def voices(tense, voice):
+    """the voice groups of a table where a form of this tense and voice may stand. One set of forms serves the middle and the passive in the present, imperfect, perfect and pluperfect (Smyth 356);
+    in the aorist and the future they are two: ἐλύσατο is no passive, ἐλύθη no middle. A card that says middle/passive leaves the choice open; a card without a voice, all three."""
+    if voice == 'middle/passive' or voice in ('middle', 'passive') and tense in ('present', 'imperfect', 'perfect', 'pluperfect'): return ['m', 'p']
+    return {'active': ['a'], 'middle': ['m'], 'passive': ['p']}.get(voice, ['a', 'm', 'p'])
 ENCL = {'εἰμί', 'φημί', 'σύνειμι²', 'εἰμί¹'}      # the present indicative is enclitic: its accent belongs to the sentence
 def norm(s):
     """acute for grave; no accent thrown back by an enclitic; no movable nu, no capital, no elision mark"""
@@ -55,7 +59,7 @@ class Tables:
                     for i, y in enumerate(x.split('|')): C[f'{k}{i}'] = y
             q = re.match(r'verb: (future perfect|\w+)(?: ([\w/-]+))? (indicative|subjunctive|optative|imperative|infinitive)(?:, (\d)\w\w person (\w+))?', parse)
             if not q: return None
-            want = [TENSE.get(q[1], '?') + MOOD[q[3]] + v for v in VOICE.get(q[2] or 'active', ['a', 'm', 'p'])]
+            want = [TENSE.get(q[1], '?') + MOOD[q[3]] + v for v in voices(q[1], q[2] or 'active')]
             if q[4]:
                 if q[5] == 'dual': return None
                 want = [w + str(int(q[4]) - 1 + 3 * (q[5] == 'plural')) for w in want]

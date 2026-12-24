@@ -1,57 +1,119 @@
 """Apply tools/verbs/hand_groups.tsv to data/verbs (run after build_all.py / merge.py; --check only verifies).
 A hand form found in the site's texts is written without '*', any other with '*' (generated = not attested).
-Then the by-forms (byforms.tsv): a table of their own under the name of the by-form ("#" = heading), named by the verb under "+"."""
-import gzip, os, sys, json, glob, unicodedata as U
+After them the single cells of cell_fixes.tsv, and the second endings of the optative (variants.py) where the verb has them.
+Then the by-forms (byforms.tsv; εἶμι and its compounds: eimi.py): a table of their own under the name of the by-form ("#" = heading), named by the verb under "+"."""
+import gzip, os, re, sys, json, glob, unicodedata as U
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def h(s):
     x = 5381
     for c in s: x = (x * 33 + ord(c)) & 0xffffffff
     return x % 64
 nfc = lambda s: U.normalize('NFC', s)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from variants import PAIRS, alternatives
+from eimi import rows as eimi_rows
 ATT = set()
 for f in glob.glob(os.path.join(ROOT, 'data', '*.json')):
     try: d = json.load(open(f, encoding='utf8'))
     except Exception: continue
     if isinstance(d, dict) and 'W' in d: ATT.update(nfc(U.normalize('NFD', w[0]).replace('̀', '́')) for w in d['W'])
-def star(cells, more=None):
-    """more: the forms the corpus has in this very tense and mood (by-forms); else any word of the site's texts"""
-    def one(v): return v if not v or (v in ATT if more is None else v in more or v + 'ν' in more) else '*' + v
+def star(cells, more=None, verb=()):
+    """more: the forms the corpus has in this very tense and mood (by-forms); else any word of the site's texts, or one the corpus has under the verb in this tense and mood"""
+    def one(v): return v if not v or (v in ATT or v in verb or v + 'ν' in verb if more is None else v in more or v + 'ν' in more) else '*' + v
     return '|'.join(','.join('/'.join(one(v) for v in c.split('/')) for c in cell.split(',')) for cell in cells.split('|'))
-rows = [l.rstrip('\n').split('\t') for l in open(os.path.join(ROOT, 'tools/verbs/hand_groups.tsv'), encoding='utf8') if l.strip() and not l.startswith('#')]
-files = {}; bad = 0
-for lem, g, cells, *_ in rows:
-    lem = nfc(lem); p = os.path.join(ROOT, 'data/verbs/%d.json' % h(lem))
-    if p not in files: files[p] = json.load(open(p, encoding='utf8'))
-    V = files[p].get(lem)
-    if V is None: print('no table for', lem); bad += 1; continue
-    want = None if cells == '-' else star(nfc(cells))
-    if V.get(g) != want:
-        if '--check' in sys.argv: print('hand group not applied:', lem, g); bad += 1
-        elif want is None: V.pop(g, None)
-        else: V[g] = want
-BY = {}      # verb → by-form → {"#": heading, group: cells}
-for l in open(os.path.join(ROOT, 'tools/verbs/byforms.tsv'), encoding='utf8'):
-    if not l.strip() or l.startswith('#'): continue
-    lem, by, head, g, cells, ref = map(nfc, l.rstrip('\n').split('\t'))
-    if g in ('+', '#') or len(g) != 3 or g[1] == 'p' or not ref: print('by-form line not valid:', lem, by, g); bad += 1; continue
-    BY.setdefault(lem, {}).setdefault(by, {'#': head})[g] = cells
-corpus = json.load(gzip.open(os.path.join(ROOT, 'tools/verbs/att.json.gz'), 'rt', encoding='utf8')) if BY else {}
+lines = lambda f: [l.rstrip('\n').split('\t') for l in open(os.path.join(ROOT, 'tools/verbs', f), encoding='utf8') if l.strip() and not l.startswith('#')]
+CHECK = '--check' in sys.argv; files = {}; bad = 0
 def table(l):
     p = os.path.join(ROOT, 'data/verbs/%d.json' % h(l))
     if p not in files: files[p] = json.load(open(p, encoding='utf8'))
     return files[p]
+corpus = json.load(gzip.open(os.path.join(ROOT, 'tools/verbs/att.json.gz'), 'rt', encoding='utf8'))
+NOW = {}     # (verb, group) → its cells as decided here
+def under(lem, g): return {nfc(f) for tag, f in (x.split('|') for x in corpus.get(lem, {})) if tag[3:5] == g[:2]}
+def cells(lem, g): return NOW[lem, g] if (lem, g) in NOW else table(lem).get(lem, {}).get(g)
+def SITE():
+    """the finite forms of the site's cards: (lemma, cell) → forms, by the card's own lemma and parse"""
+    M = {'indicative': 'i', 'subjunctive': 's', 'optative': 'o', 'imperative': 'm', 'infinitive': 'n'}; T = {'present': 'p', 'imperfect': 'i', 'future': 'f', 'aorist': 'a', 'perfect': 'r', 'pluperfect': 'l'}
+    O = {}
+    for f in glob.glob(os.path.join(ROOT, 'data', '*.json')):
+        d = json.load(open(f, encoding='utf8'))
+        if not (isinstance(d, dict) and 'W' in d and 'P' in d): continue
+        K = {}
+        for i, p in enumerate(d['P']):
+            q = re.match(r'verb: (\w+) (active|middle|passive|middle/passive) (indicative|subjunctive|optative|imperative|infinitive)(?:, (\d)\w\w person (singular|plural))?$', p[0])
+            if q and q[1] in T: K[i] = [T[q[1]] + M[q[3]] + v + (str(int(q[4]) - 1 + 3 * (q[5] == 'plural')) if q[4] else '') for v in {'active': 'a', 'middle': 'm', 'passive': 'p' if q[1] in ('future', 'aorist') else 'm', 'middle/passive': 'm'}[q[2]]]
+        for w in d['W']:
+            if w[1] is not None and w[2] in K and w[0][-1] not in '’ʼ':
+                for k in K[w[2]]: O.setdefault((d['L'][w[1]][0], k), set()).add(form(w[0]))
+    return O
+def form(x):
+    x = U.normalize('NFD', x.replace('(ν)', '')).replace('\u0300', '\u0301'); p = [i for i, c in enumerate(x) if c in '\u0301\u0342']
+    return nfc(x[:p[1]] + x[p[1] + 1:] if len(p) > 1 else x).lower()
+rows = lines('hand_groups.tsv')
+for lem, g, c, *_ in rows:
+    lem = nfc(lem)
+    if lem not in table(lem): print('no table for', lem); bad += 1; continue
+    NOW[lem, g] = None if c == '-' else star(nfc(c), verb=under(lem, g))
+# single cells (cell_fixes.tsv)
+PN = {'1s': 0, '2s': 1, '3s': 2, '1p': 3, '2p': 4, '3p': 5}; fixes = lines('cell_fixes.tsv')
+for lem, cell, c, _, ref in fixes:
+    lem, g, pn = nfc(lem), cell[:3], cell[3:]; x = cells(lem, g)
+    if x is None or not ref or pn and pn not in PN or g[1] == 'p': print('cell fix not valid:', lem, cell); bad += 1; continue
+    if pn: x = x.split('|'); x[PN[pn]] = star(nfc(c), verb=under(lem, g)); x = '|'.join(x)
+    else: x = star(nfc(c), verb=under(lem, g))
+    NOW[lem, g] = x
+# the second endings of the optative (variants.py), where the verb has them in this very cell
+cards = SITE()
+def shown(lem, g, i): return cards.get((lem, f'{g}{i}'), set()) | {nfc(f) for tag, f in (x.split('|') for x in corpus.get(lem, {})) if tag[3:5] == g[:2] and tag[1] + tag[2] == '123123'[i] + 'sssppp'[i] and tag[5] in {'a': 'a', 'p': 'p', 'm': 'mp'}[g[2]]}
+second = 0
+for V in [table_ for p in sorted(glob.glob(os.path.join(ROOT, 'data/verbs/*.json'))) for table_ in [json.load(open(p, encoding='utf8'))]]:
+    for lem in V:
+        for g in PAIRS:
+            x = cells(lem, g) if g in V[lem] or (lem, g) in NOW else None
+            if not x: continue
+            y = x.split('|')
+            for i, c in enumerate(y):
+                have = [f.lstrip('*') for f in c.split('/')]; seen = None
+                for f in list(have):
+                    for o in alternatives(f, g, lem) if f else ():
+                        if o in have: continue
+                        seen = shown(lem, g, i) if seen is None else seen
+                        if o in seen or o + 'ν' in seen: have.append(o); y[i] += '/' + o; second += 1
+            y = '|'.join(y)
+            if y != x: NOW[lem, g] = y
+for (lem, g), want in NOW.items():
+    V = table(lem)[lem]
+    if V.get(g) == want: continue
+    if CHECK: print('decided cells not applied:', lem, g); bad += 1
+    elif want is None: V.pop(g, None)
+    else: V[g] = want
+BY = {}      # verb → by-form → {"#": heading, group: cells}
+ALONE = {}   # a table of its own, no verb of the lexicon leads to it
+for l in lines('byforms.tsv') + list(eimi_rows()):
+    lem, by, head, g, c, ref = map(nfc, l)
+    if g in ('+', '#') or len(g) != 3 or g[1] == 'p' or not ref: print('by-form line not valid:', lem, by, g); bad += 1; continue
+    if lem == '-': ALONE.setdefault(by, {})[g] = c
+    else: BY.setdefault(lem, {}).setdefault(by, {'#': head})[g] = c
+def found(lem, by, g):
+    """the forms of a by-form the corpus has under the verb (or the by-form's own name, never a homonym's: ἄπειμι is also "be away"), or a card of the site under it"""
+    return {nfc(f) for l in (lem, by) for tag, f in (x.split('|') for x in corpus.get(l, {})) if tag[3:5] == g[:2]} | {f for (l, k), F in cards.items() if l in (lem, by) and k[:3] == g for f in F}
 for lem, forms in BY.items():
-    V = table(lem).get(lem); more = lambda g: {nfc(f) for tag, f in (x.split('|') for x in corpus.get(lem, {})) if tag[3:5] == g[:2]}
+    V = table(lem).get(lem)
     if V is None: print('no table for', lem); bad += 1; continue
-    want = {by: {k: v if k == '#' else star(v, more(k)) for k, v in t.items()} for by, t in forms.items()}
+    want = {by: {k: v if k == '#' else star(v, found(lem, by, k)) for k, v in t.items()} for by, t in forms.items()}
     for by, t in [*want.items(), (None, '|'.join(want))]:
         now = table(by).get(by) if by else V.get('+')
         if now == t: continue
-        if '--check' in sys.argv: print('by-form not applied:', lem, by or '+'); bad += 1
+        if CHECK: print('by-form not applied:', lem, by or '+'); bad += 1
         elif by: table(by)[by] = t
         else: V['+'] = t
-rows += [(l, b) for l, f in BY.items() for b in f]
-if '--check' not in sys.argv:
+for by, t in ALONE.items():
+    want = {g: star(c, found(by, by, g)) for g, c in t.items()}
+    if table(by).get(by) == want: continue
+    if CHECK: print('table not applied:', by); bad += 1
+    else: table(by)[by] = want
+n = len(rows), len(fixes), second, sum(map(len, BY.values())) + len(ALONE)
+if not CHECK:
     for p, d in files.items(): json.dump(d, open(p, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-print(len(rows), 'hand groups', 'checked' if '--check' in sys.argv else 'applied', '; problems:', bad)
+print('%d hand groups, %d single cells, %d second optative endings, %d by-forms' % n, 'checked' if CHECK else 'applied', '; problems:', bad)
 sys.exit(1 if bad else 0)
