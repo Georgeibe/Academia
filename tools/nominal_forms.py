@@ -18,11 +18,12 @@ SP = [('ττ', 'σσ'), ('ρρ', 'ρσ'), ('^σμικρ', 'μικρ'), ('^ξυ',
 def bare(s):
     for a, b in SP: s = re.sub(a, b, s)
     return s
-EXPLAINED = ('-περ', 'deictic -ί', 'ὅ τι written apart', 'crasis', 'enclitic accent', 'spelling')
+EXPLAINED = ('-περ', '-γε', 'deictic -ί', 'ὅ τι written apart', 'crasis', 'enclitic accent', 'spelling')
 def explained(form, lemma, cells):
     """the rule by which this form is a form of the cell, or None"""
     f = plain(norm(form)); C = [plain(norm(c)) for c in re.split('[/,]| / ', cells) if c.strip()]; has = lambda x: any(x in (c, c + 'ν') or bare(x) == bare(c) or bare(x) == bare(c) + 'ν' and c.endswith('ι') for c in C)
     if f.endswith('περ') and has(f[:-3]): return '-περ'
+    if lemma in ('ἐγώ', 'σύ') and re.fullmatch('(ἐγω|ἐμοι|ἐμου|ἐμε|συ)γε?', f) and has(re.sub('γε?$', '', f)): return '-γε'      # ἔγωγε, ἔμοιγε, σύγε: Smyth 186 a, 325 b
     if lemma in ('οὗτος', 'ὅδε', 'ἐκεῖνος', 'τοιοῦτος', 'τοσοῦτος') and f.endswith('ι') and any(f[:-1] in (c, c[:-1]) for c in C): return 'deictic -ί'
     if lemma == 'ὅστις' and f in ('ὁ', 'τι') and any(c in ('ὁτι', 'ὁ τι') for c in C): return 'ὅ τι written apart'
     if lemma in ('τις', 'τίς') and has(f): return 'enclitic accent'
