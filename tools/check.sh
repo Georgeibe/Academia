@@ -37,6 +37,7 @@ t "decisions" 8                         python3 tools/test_decisions.py
 t "verb tables: generator" 1            python3 tools/verbs/test_gen.py
 t "verb tables: hand corrections" 0     python3 tools/verbs/apply_hand.py --check
 t "verb tables against Lemming" 1       python3 tools/eval/verbs_vs_lemming.py /tmp/verbs_vs_lemming.tsv
+t "verb forms of the texts against their paradigms" 0 python3 tools/test_verb_forms.py
 t "other analyses" 0                    python3 tools/test_alt_forms.py
 t "tool fixes" 0                        python3 tools/test_fixes.py
 t "comparisons for Xenophon" 0          python3 tools/test_xenophon.py

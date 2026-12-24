@@ -170,8 +170,10 @@ def chk_prov(work):
     for pre, d in load(work):
         n = len(d['W']); tot += n; S, Q = d.get('S', ''), d.get('Q', ''); name = work + '-' + pre.rstrip(':') if pre else work
         if len(S) != n or len(Q) != n: err.append(f'{pre}S/Q do not cover every word ({len(S)}/{len(Q)}/{n})'); continue
-        bad = set(Q) - set('miahd-')
+        bad = set(Q) - set('miahdr-'); AR = {i for a, b in d.get('AR', []) for i in range(a - 1, b)}
         if bad: err.append(f'{pre}unknown review status {sorted(bad)}')
+        if AR != {i for i in AR if i < n} or any(q == 'r' and i not in AR for i, q in enumerate(Q)): err.append(f'{pre}cards marked "read by AI" outside the sections that count as read')
+        if AR and not os.path.exists(evp(work, 'cards', 'read')): err.append(f'{pre}cards marked "read by AI" without a ledger of readings')          # that each section is proved: tools/test_provenance.py (this stage runs it)
         if 'h' in Q and not ({work, name} & human): err.append(f'{pre}{Q.count("h")} cards marked "checked by a person" but tools/review_human.tsv has no line for this text')
         if Q and Q.count('i') > 0.9 * n and not ({work, name} & whole): err.append(f'{pre}whole text marked AI-reviewed without a line in tools/review_log.tsv')
     return err, tot

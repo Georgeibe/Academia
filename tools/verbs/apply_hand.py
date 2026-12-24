@@ -13,8 +13,9 @@ for f in glob.glob(os.path.join(ROOT, 'data', '*.json')):
     try: d = json.load(open(f, encoding='utf8'))
     except Exception: continue
     if isinstance(d, dict) and 'W' in d: ATT.update(nfc(U.normalize('NFD', w[0]).replace('̀', '́')) for w in d['W'])
-def star(cells, more=()):
-    def one(v): return v if not v or v in ATT or v in more or v + 'ν' in ATT or v + 'ν' in more else '*' + v
+def star(cells, more=None):
+    """more: the forms the corpus has in this very tense and mood (by-forms); else any word of the site's texts"""
+    def one(v): return v if not v or (v in ATT if more is None else v in more or v + 'ν' in more) else '*' + v
     return '|'.join(','.join('/'.join(one(v) for v in c.split('/')) for c in cell.split(',')) for cell in cells.split('|'))
 rows = [l.rstrip('\n').split('\t') for l in open(os.path.join(ROOT, 'tools/verbs/hand_groups.tsv'), encoding='utf8') if l.strip() and not l.startswith('#')]
 files = {}; bad = 0
@@ -40,9 +41,9 @@ def table(l):
     if p not in files: files[p] = json.load(open(p, encoding='utf8'))
     return files[p]
 for lem, forms in BY.items():
-    V = table(lem).get(lem); more = {nfc(x.split('|')[1]) for x in corpus.get(lem, {})}
+    V = table(lem).get(lem); more = lambda g: {nfc(f) for tag, f in (x.split('|') for x in corpus.get(lem, {})) if tag[3:5] == g[:2]}
     if V is None: print('no table for', lem); bad += 1; continue
-    want = {by: {k: v if k == '#' else star(v, more) for k, v in t.items()} for by, t in forms.items()}
+    want = {by: {k: v if k == '#' else star(v, more(k)) for k, v in t.items()} for by, t in forms.items()}
     for by, t in [*want.items(), (None, '|'.join(want))]:
         now = table(by).get(by) if by else V.get('+')
         if now == t: continue

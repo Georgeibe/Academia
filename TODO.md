@@ -20,6 +20,10 @@ One list for all sessions. Nothing here is begun without the owner's word ("chec
 | 30 | Six small points of the review of the tools of December 23, 2026 (nothing wrong is let through by them) | the one important finding (`card_read.py replay --record` took a sheet without seal or code) is repaired, with a test | `publish.sh --with DIR` where every file of DIR is deleted: refuse; `tr_review.py settle`: check all groups before the first is written; `tr_read.py take`: a space after the code; `card_read.py take`: a clearer message to a reader who takes his own sheet twice; `tr_review.py score`: skip the line CODE; tests for five lines without one (code missing beside a valid seal, both refusals of `settle`, short rows of the closed list, empty `exits`) |
 | 18 | Headword of ὅπερ: ὅς (413) or ὅσπερ (13, Anabasis) | counted | one form, a rule in EDITORIAL.md |
 | 31 | Bare answer Ἀληθῆ, Ἀληθέστατα ("true"): nominative on the cards | rule 4 of EDITORIAL.md 15 gives the accusative (ἀληθῆ λέγεις) with a verb of saying | decide the class for the answer without a verb |
+| 32 | **Neuter of ἄλλος is ἄλλον in data/adjs.json, must be ἄλλο** (found on December 24, on the site) | 597 words open this table | one cell group; then the other pronominal adjectives; `table_check.py` takes a final ν for movable after any vowel and hid it: correct that too (new questions for the card readers appear then) |
+| 33 | Finite forms of the texts that are not in their paradigm: 1,675 forms, 2,883 words, 898 verbs | grouped, `tools/verbs/form_known.tsv`, `tools/stages/verb_paradigms_2026-12-24.md`; ἀποκτείνω done | in the order given there: εἶμι and compounds, λέγω (ἔλεξα), optatives, verbs in -μι, the rest |
+| 34 | Cells where the generator put another form of the corpus: 129, of them 15 that look like another verb or tense | listed, `tools/stages/pending/verb_cells_from_corpus.tsv` | look up the 15 first (πλήσσω, ἀποδείκνυμι, δύω …) |
+| 35 | Planted errors found in part: 39 sheets of second readers have less than three quarters found in full | counted (`card_read.py planted`); almost always the parse was right and the member named otherwise | the owner decides whether "in part" should count against the acceptance of a sheet |
 
 ## Queue of the full check ("the next work": the first that is not finished; what is proved: `tr_read.py coverage`, `stages.py status`)
 
@@ -28,7 +32,7 @@ One list for all sessions. Nothing here is begun without the owner's word ("chec
 | 1 | Crito | translations and every card read; Russian text replaced by the print of 1903 and read again (23 December 2026); nothing open |
 | 2 | Parmenides | translations and every card read |
 | 3 | Anabasis I–VII | `managed` since December 24: every stage done in full (`stages.py status anabasis`), translations, borders and every card read (AI). Left: missing syntax marks (rows 3, 27) |
-| 4 | the smaller works of Xenophon: Apology, Symposium, Oeconomicus, Memorabilia, Cyropaedia | signs and words of Marchant's print entered; translations and every card read (branch `philology-2026-12-24`); waits for the owner's word to publish |
+| 4 | the smaller works of Xenophon: Apology, Symposium, Oeconomicus, Memorabilia, Cyropaedia | signs and words of Marchant's print entered; translations and every card read (branch `philology-2026-12-24`); published December 24 |
 | 5 | the other dialogues of Plato in the order of the site | translations and every card read (same branch). Left: section cuts and misprints (rows 2, 4) |
 
 1–4 in this order by the owner's instruction of 22 December 2026; 5 is a proposal.

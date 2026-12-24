@@ -15,11 +15,18 @@ usage: verb_forms.py            compare with the known list; exit 1 = a mismatch
        verb_forms.py --list LEMMA"""
 import collections, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from table_check import Tables, same, norm, strip, ENCL, R
+from table_check import Tables, same as _same, norm, strip, ENCL, R
 KNOWN, EXC = os.path.join(R, 'tools/verbs/form_known.tsv'), os.path.join(R, 'tools/verbs/form_exceptions.tsv')
 CLASSES = ('no table', 'no group', 'empty cell', 'other form', 'accent', 'other cell')
 # spelling, not another form: old Attic ξυν-, ἐς-; ττ/σσ, ρρ/ρσ; 2nd singular middle -ει/-ῃ (Smyth 628); pluperfect -ειν/-η, -ει (Smyth 701); augment ηυ/ευ, ει (Smyth 435); κάω, κλάω (Smyth 396); θέλω beside ἐθέλω
 SPELL = [(r'^ξυ', 'συ'), (r'^ες(?=[βπτκφ])', 'εις'), ('ττ', 'σσ'), ('ρρ', 'ρσ'), (r'ῃ$', 'ει'), (r'ειν$', 'η'), (r'(?<=[κλ])α(?=[ωοει])', 'αι'), ('^ηυ', 'ευ'), ('^θελ', 'εθελ')]
+def same(form, cell):
+    """table_check.same, but ν is movable only after ε, ι (and η: ᾔδη, ᾔδην): ἔλυσαν is not the 1st person ἔλυσα"""
+    f = norm(form)
+    for c in re.split('[/,]', cell):
+        n = norm(c); a, b = sorted((f, n), key=len)
+        if c and _same(form, c) and not (a + 'ν' == b and strip(a)[-1:] not in ('ε', 'ι', 'η')): return True
+    return False
 def soft(s):
     """without accents, one spelling for each pair of SPELL"""
     s = ''.join(c for c in __import__('unicodedata').normalize('NFD', norm(s)) if c == '\u0345' or not __import__('unicodedata').combining(c)).replace('η\u0345', 'ῃ').replace('\u0345', '')

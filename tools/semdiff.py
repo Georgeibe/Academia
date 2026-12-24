@@ -32,7 +32,7 @@ def view(d):
     v['syntax marks'] = d.get('C'); v['preposition marks'] = d.get('PC'); v['sentence members'] = d.get('R'); v['idioms'] = d.get('I')
     v['source and review status'] = [d.get('S'), d.get('Q')]
     v['other analyses'] = [d.get(k) for k in ('AF', 'AP', 'PG', 'AC')]
-    v['other fields'] = {k: x for k, x in d.items() if k not in ('W', 'L', 'P', 'pages', 'tr', 'C', 'PC', 'R', 'I', 'S', 'Q', 'AF', 'AP', 'PG', 'AC', 'TN', 'TA', 'TX')}; v['textual notes'] = d.get('TN'); v['sections translated by an AI'] = d.get('TA'); v['notes under a translation'] = d.get('TX')
+    v['other fields'] = {k: x for k, x in d.items() if k not in ('W', 'L', 'P', 'pages', 'tr', 'C', 'PC', 'R', 'I', 'S', 'Q', 'AF', 'AP', 'PG', 'AC', 'TN', 'TA', 'TX', 'AR')}; v['textual notes'] = d.get('TN'); v['sections translated by an AI'] = d.get('TA'); v['notes under a translation'] = d.get('TX')
     return v
 def count(a, b):
     if isinstance(a, dict) and isinstance(b, dict): return sum(a.get(k) != b.get(k) for k in set(a) | set(b))

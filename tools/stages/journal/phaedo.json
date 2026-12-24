@@ -3658,21 +3658,21 @@
    "checked": {
     "new_lemmas": 1886
    },
-   "commit": "15259474",
+   "commit": "e53cb6f0",
    "counts": {
-    "accepted": 143,
+    "accepted": 144,
     "fixed": 0,
-    "found": 143,
+    "found": 144,
     "unresolved": 0
    },
    "data": {
-    "phaedo.json": "07723db3d9f0"
+    "phaedo.json": "1972ce2552bb"
    },
    "date": "2026-12-24",
-   "decisions_sha": "a043d2a9547f",
+   "decisions_sha": "c1469febd9dd",
    "evidence": "tools/stages/evidence/phaedo/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "83c3fccbc523",
+   "items_sha": "5ea26acfc234",
    "mode": "delta",
    "producers": [
     {
@@ -3694,12 +3694,12 @@
        "sha": "3e6807bb5202"
       }
      },
-     "run_id": "771c94f7c8b9",
+     "run_id": "3b9a6d26b76f",
      "sources": {}
     }
    ],
-   "receipt_sha": "5ff6d429f720",
-   "reports_confirmed": "2026-12-24T11:09:06",
+   "receipt_sha": "c0d33b0a04ae",
+   "reports_confirmed": "2026-12-24T13:37:17",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -5069,7 +5069,7 @@
      "ἀποκλαίω": "320d21d152a4",
      "ἀποκνέω": "4e39bde3f270",
      "ἀποκρίνω": "b5cb59ab7fd2",
-     "ἀποκτείνω": "3b493fb35daf",
+     "ἀποκτείνω": "93fd18000d04",
      "ἀπολέγω": "5ebeb6dfca2e",
      "ἀπολαμβάνω": "9b2ed003d4cd",
      "ἀπολείπω": "f594c6381dcd",
@@ -5644,17 +5644,17 @@
   "A09": {
    "algo": {
     "stage definition": "b2f93f8eabdb",
-    "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "c5767dd5038a",
-    "tools/test_provenance.py": "204b2ffe4b70"
+    "stages.py:provenance": "9a6f8045a80a",
+    "tools/provenance.py": "4a753586e69b",
+    "tools/test_provenance.py": "3c0eb5638162"
    },
    "checked": {
     "provenance": 22511,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "15259474",
+   "commit": "e53cb6f0",
    "data": {
-    "phaedo.json": "07723db3d9f0"
+    "phaedo.json": "1972ce2552bb"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/phaedo/A09.log",
@@ -5663,9 +5663,15 @@
     "python3 tools/test_provenance.py": 0
    },
    "imports": {
-    "tools/token_select.py": "7a4419426021"
+    "tools/base_check.py": "e1323646e655",
+    "tools/card_read.py": "a578e526e8d5",
+    "tools/mtp_base.py": "5aed395ba545",
+    "tools/safe_store.py": "41f46c54b504",
+    "tools/table_check.py": "27c212a21150",
+    "tools/token_select.py": "7a4419426021",
+    "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "cfc3cf0858c9",
+   "log_sha": "3d14047772c9",
    "rules": {
     "tools/review_log.tsv": "5560ee7c7946"
    },
@@ -6289,23 +6295,23 @@
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "5d884c5d53ff",
+    "tools/alt_forms.py": "aa9169b38b95",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
     "tools/idioms.py": "fcdc10b42194",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "f7986d43aa3c"
+    "tools/test_data.py": "319b0a87ca73"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 25239
    },
-   "commit": "47aa6d44",
+   "commit": "e53cb6f0",
    "data": {
-    "phaedo.json": "07723db3d9f0"
+    "phaedo.json": "1972ce2552bb"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/phaedo/A10.log",
@@ -6319,7 +6325,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "0728d2e03c78",
+   "log_sha": "3f9b34046839",
    "rules": {
     "tools/alt_context.tsv": "0079e4ba62a6",
     "tools/hortative.tsv": "f4fc30090901",
@@ -8628,7 +8634,7 @@
     "stages.py:paradigms": "43bd868304bd",
     "tools/gov_build.py": "252f55f14613",
     "tools/test_ptc.py": "64837ac2ada0",
-    "tools/verbs/apply_hand.py": "ae24543f417e",
+    "tools/verbs/apply_hand.py": "4134e2ee8474",
     "tools/verbs/test_gen.py": "8337fe865367"
    },
    "checked": {
@@ -8637,9 +8643,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "15259474",
+   "commit": "e53cb6f0",
    "data": {
-    "phaedo.json": "07723db3d9f0"
+    "phaedo.json": "1972ce2552bb"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/phaedo/A11.log",
@@ -8656,7 +8662,7 @@
     "tools/verbs/ptc_att.py": "73eddbbd9686",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "46220f10928f",
+   "log_sha": "292f99dcaa8f",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -10485,7 +10491,7 @@
      "ἀποκλαίω": "355bc78e505d",
      "ἀποκνέω": "aee70a69022c",
      "ἀποκρίνω": "b6cb5ff7700a",
-     "ἀποκτείνω": "70c1e452adc9",
+     "ἀποκτείνω": "f8e1df699801",
      "ἀπολαμβάνω": "9c3bcc42284c",
      "ἀπολείπω": "adc5283ea9df",
      "ἀπολογέομαι": "8ef613af8d45",

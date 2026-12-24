@@ -803,21 +803,21 @@
    "checked": {
     "new_lemmas": 540
    },
-   "commit": "15259474",
+   "commit": "e53cb6f0",
    "counts": {
-    "accepted": 52,
+    "accepted": 53,
     "fixed": 0,
-    "found": 52,
+    "found": 53,
     "unresolved": 0
    },
    "data": {
-    "xapology.json": "5a8b0bce88ae"
+    "xapology.json": "8d755c8b34ae"
    },
    "date": "2026-12-24",
-   "decisions_sha": "ecb7139fe5f4",
+   "decisions_sha": "2a597d79f6fa",
    "evidence": "tools/stages/evidence/xapology/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "12b995e1afce",
+   "items_sha": "2eb195e11829",
    "mode": "delta",
    "producers": [
     {
@@ -839,12 +839,12 @@
        "sha": "be7e3bb8fad0"
       }
      },
-     "run_id": "d8ccaa01d1f3",
+     "run_id": "4eb2e63ceae0",
      "sources": {}
     }
    ],
-   "receipt_sha": "3dabbebdcc68",
-   "reports_confirmed": "2026-12-24T11:09:20",
+   "receipt_sha": "459453ce1e90",
+   "reports_confirmed": "2026-12-24T13:37:19",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -1235,7 +1235,7 @@
      "ἀπιστέω": "66a59965cbc9",
      "ἀποθνῄσκω": "6eb069001c8d",
      "ἀποκρίνω": "b5cb59ab7fd2",
-     "ἀποκτείνω": "3b493fb35daf",
+     "ἀποκτείνω": "93fd18000d04",
      "ἀπολείπω": "f594c6381dcd",
      "ἀπολογέομαι": "82396c7d8dd9",
      "ἀπολογία": "9d2a373d6a79",
@@ -1408,17 +1408,17 @@
   "A09": {
    "algo": {
     "stage definition": "b2f93f8eabdb",
-    "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "c5767dd5038a",
-    "tools/test_provenance.py": "204b2ffe4b70"
+    "stages.py:provenance": "9a6f8045a80a",
+    "tools/provenance.py": "4a753586e69b",
+    "tools/test_provenance.py": "3c0eb5638162"
    },
    "checked": {
     "provenance": 2029,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "15259474",
+   "commit": "e53cb6f0",
    "data": {
-    "xapology.json": "5a8b0bce88ae"
+    "xapology.json": "8d755c8b34ae"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/xapology/A09.log",
@@ -1427,9 +1427,15 @@
     "python3 tools/test_provenance.py": 0
    },
    "imports": {
-    "tools/token_select.py": "7a4419426021"
+    "tools/base_check.py": "e1323646e655",
+    "tools/card_read.py": "a578e526e8d5",
+    "tools/mtp_base.py": "5aed395ba545",
+    "tools/safe_store.py": "41f46c54b504",
+    "tools/table_check.py": "27c212a21150",
+    "tools/token_select.py": "7a4419426021",
+    "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "f6a5c076ea7d",
+   "log_sha": "3fcc58dda18b",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -1471,40 +1477,40 @@
      "1.9": "617d2fd9ad73"
     },
     "prov": {
-     "1.1": "c3b4d4c3adc5",
-     "1.10": "e76731370dbd",
-     "1.11": "c02a1733a308",
-     "1.12": "536af67e6bd7",
-     "1.13": "1290df3de690",
-     "1.14": "0bc36013b21f",
-     "1.15": "2ec0fff0f944",
-     "1.16": "a96547103bd0",
-     "1.17": "863dee08524a",
-     "1.18": "770acaa7680f",
-     "1.19": "78e1fc270480",
-     "1.2": "9bb91c85e06b",
-     "1.20": "b2bc100ed160",
-     "1.21": "2b47b8ddef20",
-     "1.22": "e99ebdc74da1",
-     "1.23": "fce969d38d96",
-     "1.24": "73affdca981f",
-     "1.25": "8e148f47d877",
-     "1.26": "8ce0a9a40792",
-     "1.27": "e2a0cd32531c",
-     "1.28": "186633190baa",
-     "1.29": "0e5a47375e43",
-     "1.3": "396ae73950b3",
-     "1.30": "3a26fa0b8ef9",
-     "1.31": "182325d3e9f1",
-     "1.32": "14dedf306117",
-     "1.33": "5e36a4a8522f",
-     "1.34": "513de606e179",
-     "1.4": "bdd849ed0620",
-     "1.5": "87b5a16f84d3",
-     "1.6": "caaedc99c958",
-     "1.7": "2cacd4220605",
-     "1.8": "24a9130a8eaa",
-     "1.9": "717d7163b53e"
+     "1.1": "7f4c2bcdbbc2",
+     "1.10": "fbf4fafbf3d1",
+     "1.11": "a7554c48c0fa",
+     "1.12": "6772bac779e0",
+     "1.13": "3486eba3e2bc",
+     "1.14": "5b457a48ab17",
+     "1.15": "ae56fb5b413d",
+     "1.16": "406da44afa0f",
+     "1.17": "11b3428e1716",
+     "1.18": "76cbbba6e6b7",
+     "1.19": "31e836f758ef",
+     "1.2": "b411d6d96d2a",
+     "1.20": "ba1cd076045c",
+     "1.21": "adcdf3c785ab",
+     "1.22": "232dcab0092e",
+     "1.23": "9735f73b6b55",
+     "1.24": "c6f394c874e1",
+     "1.25": "33c549deb399",
+     "1.26": "165a3e71d540",
+     "1.27": "1886526ff869",
+     "1.28": "dbfe6f4772dc",
+     "1.29": "84e1b0c2adf4",
+     "1.3": "eecb089fdbde",
+     "1.30": "ef13fdac4a6e",
+     "1.31": "5b2fccb8c68e",
+     "1.32": "e36d59e52871",
+     "1.33": "368efffa21b6",
+     "1.34": "00891d2fdc7e",
+     "1.4": "17c6b66c5edf",
+     "1.5": "fa91dc76ddf0",
+     "1.6": "0c481d169925",
+     "1.7": "67637afc99af",
+     "1.8": "dda35982468d",
+     "1.9": "96a378fd9099"
     }
    },
    "status": "PASS",
@@ -1515,23 +1521,23 @@
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "5d884c5d53ff",
+    "tools/alt_forms.py": "aa9169b38b95",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
     "tools/idioms.py": "fcdc10b42194",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "f7986d43aa3c"
+    "tools/test_data.py": "319b0a87ca73"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 2448
    },
-   "commit": "47aa6d44",
+   "commit": "e53cb6f0",
    "data": {
-    "xapology.json": "5a8b0bce88ae"
+    "xapology.json": "8d755c8b34ae"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/xapology/A10.log",
@@ -1545,7 +1551,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "b0d0041c6349",
+   "log_sha": "c4170b853798",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -1947,7 +1953,7 @@
     "stages.py:paradigms": "43bd868304bd",
     "tools/gov_build.py": "252f55f14613",
     "tools/test_ptc.py": "64837ac2ada0",
-    "tools/verbs/apply_hand.py": "ae24543f417e",
+    "tools/verbs/apply_hand.py": "4134e2ee8474",
     "tools/verbs/test_gen.py": "8337fe865367"
    },
    "checked": {
@@ -1956,9 +1962,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "15259474",
+   "commit": "e53cb6f0",
    "data": {
-    "xapology.json": "5a8b0bce88ae"
+    "xapology.json": "8d755c8b34ae"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/xapology/A11.log",
@@ -1975,7 +1981,7 @@
     "tools/verbs/ptc_att.py": "73eddbbd9686",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "99c9ca629ce9",
+   "log_sha": "526c8bb9d52f",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -2517,7 +2523,7 @@
      "ἀπιστέω": "cb365197d77c",
      "ἀποθνῄσκω": "0fff67bb05c3",
      "ἀποκρίνω": "b6cb5ff7700a",
-     "ἀποκτείνω": "70c1e452adc9",
+     "ἀποκτείνω": "f8e1df699801",
      "ἀπολείπω": "adc5283ea9df",
      "ἀπολογέομαι": "8ef613af8d45",
      "ἀπολογία": "d7dac5bccf69",

@@ -1,10 +1,10 @@
 {
- "commit": "330b2acc",
+ "commit": "e53cb6f0",
  "data": {
-  "kuehner.json": "16f0fa81be44"
+  "kuehner.json": "c910bc089b69"
  },
- "date": "2026-12-23",
- "items_sha": "c26dac3df518",
+ "date": "2026-12-24",
+ "items_sha": "d3f978171f31",
  "mode": "delta",
  "producers": [
   {
@@ -15,22 +15,22 @@
    "error": "",
    "exit": 0,
    "expected": 1611,
-   "found": 153,
+   "found": 152,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "kuehner": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/kuehner/A08/kuehner/new_lemmas.tsv",
-     "sha": "227fe7bcda28"
+     "path": "/tmp/anagnosis_stages/371493dc878c/kuehner/A08/kuehner/new_lemmas.tsv",
+     "sha": "d38631aa351a"
     }
    },
-   "run_id": "980d3be6a143",
+   "run_id": "6292089abe5e",
    "sources": {}
   }
  ],
- "run_id": "980d3be6a143",
+ "run_id": "6292089abe5e",
  "snapshot": {
   "lemmas": {
    "Αἰακός": "5b3a085cc7ab",
@@ -1239,7 +1239,7 @@
    "ἀποθνῄσκω": "6eb069001c8d",
    "ἀποκηρύσσω": "ab851fe37278",
    "ἀποκρύπτω": "37663c7c9ab0",
-   "ἀποκτείνω": "3b493fb35daf",
+   "ἀποκτείνω": "93fd18000d04",
    "ἀπολύω": "8f80657dfd9a",
    "ἀποπαύω": "111e631eebb3",
    "ἀπορρέω": "27845392376a",

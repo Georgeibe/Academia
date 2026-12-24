@@ -7,6 +7,7 @@ and the decision in force for it in token_fixes, role_fixes, alt_context, hortat
 or its change must be allowed in tools/stages/token_changes.tsv FOR THIS WORD, THIS FIELD AND THIS OLD AND NEW VALUE:
    text|section|word|field|old|new|reason|date
    word = FORM#n, the n-th such form of the section in the NEW text; lemma:X or analysis:X for an entry shared by many words
+The status r (read by AI) needs no line: provenance.py counts it from the kept answers, test_provenance.py proves it.
 One line allows one change. A second change of the same kind in the same text is not covered by it. There is no line for a whole text.
 The Greek of a section may differ only by the lines of text_corrections.tsv and critical_signs.tsv that are new since the
 commit: they are applied to the old section and must give the new one letter by letter; inserted words must be those of the lines.
@@ -158,12 +159,13 @@ def compare(t, a, b, ctx):
         if txt != nfc(B[k][1]): r['bad'].append((t, sec, '-', 'section text not explained by text_corrections/critical_signs', '', ''))
         if sorted(words) != sorted(byk.get(sec, [])): r['bad'].append((t, sec, '-', 'inserted words without a line in text_corrections', '', ' '.join(byk.get(sec, []))))
         if B[k][2][1] - B[k][2][0] - (s[2][1] - s[2][0]) != len(byk.get(sec, [])): r['bad'].append((t, sec, '-', 'borders of the section', '', ''))
-    x, y = ties(a, ctx.old, t, m), ties(b, ctx.new, t)
+    x, y = ties(a, ctx.old, t, m), ties(b, ctx.new, t); proved = {i for p, q in b.get('AR', []) for i in range(p - 1, q)}
     for f in x:
         for i in set(x[f]) | {j for j in y[f] if j in inv}:
             if not isinstance(i, int): continue
             o, v = x[f].get(i, ''), y[f].get(i, '')
             if o == v: r['same'] += bool(o)
+            elif f == 'review status' and {o, v} == {'a', 'r'} and (v == 'a' or i in proved): r['derived'] = r.get('derived', 0) + 1      # not typed by anybody: counted from the answers of the readers (provenance.py; proof: test_provenance.py)
             else: note(*where[i], f, o, v)
     x, y = entries(a), entries(b)
     for e in x:
@@ -182,7 +184,7 @@ def main():
         s = old(ref, f'data/{t}.json')
         if not s: continue
         r = compare(t, json.loads(s), b, ctx); meant += r['meant']; bad += r['bad']
-        for k in ('words', 'same', 'inserted', 'lost'): T[k] += r[k]
+        for k in ('words', 'same', 'inserted', 'lost', 'derived'): T[k] += r.get(k, 0)
         if r['inserted'] and not prop: print(f"{t}: {r['words']} words, {r['inserted']} inserted: " + ' '.join(r['new'][:8]) + (' …' if len(r['new']) > 8 else ''))
     if prop:
         for x in sorted(bad): print('|'.join(x) + '||')
@@ -190,6 +192,6 @@ def main():
     for x in sorted(meant): print('  meant:', *x[:3], '|', x[3], '|', x[4][:60] or '(nothing)', '→', x[5][:60] or '(nothing)')
     for x in ctx.bad_lines: print('  LEDGER LINE NOT VALID (8 columns, a reason):', x)
     for x in sorted(bad)[:60]: print('  UNEXPLAINED', *x[:3], '|', x[3], '|', x[4][:80] or '(nothing)', '→', x[5][:80] or '(nothing)')
-    print(f"compared with {ref}: old words {T['words']}; ties unchanged {T['same']}; changes meant {len(meant)}; changes unexplained {len(bad)}; words inserted {T['inserted']}; words lost {T['lost']}")
+    print(f"compared with {ref}: old words {T['words']}; ties unchanged {T['same']}; changes meant {len(meant)}; read by AI now (a → r) {T['derived']}; changes unexplained {len(bad)}; words inserted {T['inserted']}; words lost {T['lost']}")
     return 1 if bad or ctx.bad_lines else 0
 if __name__ == '__main__': sys.exit(main())

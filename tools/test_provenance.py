@@ -76,6 +76,11 @@ for t in sorted(REQ):
     if bad: fails.append(f'{t}: status and reading contradict each other at word {bad[:5]}')
 _D = json.loads(json.dumps(allc['crito'])); _x = _D['pages'][0][1][0][2]; _i = next(i for i in range(_x[0] - 1, _x[1]) if _D['W'][i][2] is not None); _D['W'][_i][2] = (_D['W'][_i][2] + 1) % len(_D['P'])
 if _conf('crito', allc['crito']) >= set(range(_x[0] - 1, _x[1])) and _conf('crito', _D) & set(range(_x[0] - 1, _x[1])): fails.append('self-test: a card changed after the reading still counts as read')
+import stages as _s; _load = _s.load
+for name, q, ar, bad in (('r with its section', 'rra', [[1, 2]], False), ('r outside', 'rrr', [[1, 2]], True), ('r without any section', 'raa', [], True), ('no r', 'aaa', [], False)):
+    _s.load = lambda w, d_={'W': [0] * 3, 'S': 'xxx', 'Q': q, 'AR': ar}: [('', d_)]
+    if bool(_s.chk_prov('crito')[0]) != bad: fails.append(f'self-test of the stage: {name}: {_s.chk_prov("crito")[0]}')
+_s.load = _load
 print(f'{nread} words read in their sentence by two AI readers (proof kept, cards unchanged since)')
 # 5. nouns of both genders: the gender in the card agrees with the article right before it (Rouse 63.14 τῶν αἰγῶν)
 NG = json.load(open(os.path.join(here, '..', 'data', 'nouns.json'), encoding='utf8')); _g = lambda p: _re.search(r'\b(masculine|feminine)\b', p)

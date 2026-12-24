@@ -236,6 +236,23 @@ async def features(b, vw, name):
     for r in ('#laches-178', '#memorabilia-1-1'):
         await pg.goto(BASE + r); await pg.wait_for_selector('#text .w'); o = pg.locator('#tr option[value=en]')
         if not await o.is_disabled() or re.search('Lamb|Marchant|Todd', await o.inner_text()) or re.search('Lamb|Todd|translation: E. C. Marchant', await pg.content()): F(f'{r}: the withdrawn English translation is still offered')
+    # a by-form: An. 6.3.5 ἀποκτιννύασι stands in the paradigm of ἀποκτείνω, in its own block, and is the form marked; the card names its source and the reading by AI apart
+    await pg.goto(BASE + '#anabasis-6-3'); await pg.wait_for_selector('#text .w')
+    if not await click_word(pg, 'ἀποκτιννύασι'): F('An. 6.3.5: ἀποκτιννύασι not found')
+    else:
+        prov = await pg.locator('#prov').inner_text(); lem = await pg.locator('#card').inner_text()
+        if 'GLAUx (automatic)' not in prov or 'two AI readers' not in prov or 'by a person' in prov or 'not further checked' in prov: F(f'ἀποκτιννύασι: source and check {prov!r}')
+        if 'ἀποκτίννυμι' not in lem or 'ἀποκτέννω' in lem: F('ἀποκτιννύασι: the heading does not name the by-form')
+        await pg.locator('#par').click(); await pg.wait_for_timeout(700); me = await pg.locator('#pd .cjt .me').all_inner_texts(); box = await pg.locator('#pd').inner_text()
+        if me != ['ἀποκτιννύασι'] or 'ἀποκτείνομεν' not in box or 'ἀποκτείνυμεν' not in box or '*' in box: F(f'ἀποκτιννύασι: marked {me}')
+        if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F('the by-form makes the page wider than the screen')
+        await pg.screenshot(path=f'/tmp/w4/byform_{vw[0]}.png') if os.environ.get('SHOT') else None
+        await pg.keyboard.press('Escape')
+    # a hand annotation that was also read by AI shows both, and stays a hand annotation
+    await pg.goto(BASE + '#crito'); await pg.wait_for_selector('#text .w'); D_ = json.load(open(os.path.join(ROOT, 'data/crito.json'), encoding='utf8')); i_ = D_['Q'].index('m')
+    await pg.evaluate("i => { const e = document.querySelector(`#text .w[data-i='${i}']`); e.scrollIntoView({block: 'center'}); e.click(); }", i_ + 1); await pg.wait_for_timeout(500); prov = await pg.locator('#prov').inner_text()
+    if 'hand annotation' not in prov or 'two AI readers' not in prov: F(f'Crito: hand annotation and reading by AI: {prov!r}')
+    await pg.keyboard.press('Escape')
     # drag bar: the card moves right, stays there for the next card, double-tap brings it back
     await pg.goto(BASE + '#anabasis-1'); await pg.wait_for_selector('#text .w'); await click_word(pg, 'παῖδες')
     x1 = (await pg.locator('#card').bounding_box())['x']; gb = await pg.locator('#grip').bounding_box()

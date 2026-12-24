@@ -2969,17 +2969,17 @@
   "A09": {
    "algo": {
     "stage definition": "b2f93f8eabdb",
-    "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "c5767dd5038a",
-    "tools/test_provenance.py": "204b2ffe4b70"
+    "stages.py:provenance": "9a6f8045a80a",
+    "tools/provenance.py": "4a753586e69b",
+    "tools/test_provenance.py": "3c0eb5638162"
    },
    "checked": {
     "provenance": 9806,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "15259474",
+   "commit": "e53cb6f0",
    "data": {
-    "meno.json": "22c3b21a7c4d"
+    "meno.json": "fbd3ffd3f0e4"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/meno/A09.log",
@@ -2988,9 +2988,15 @@
     "python3 tools/test_provenance.py": 0
    },
    "imports": {
-    "tools/token_select.py": "7a4419426021"
+    "tools/base_check.py": "e1323646e655",
+    "tools/card_read.py": "a578e526e8d5",
+    "tools/mtp_base.py": "5aed395ba545",
+    "tools/safe_store.py": "41f46c54b504",
+    "tools/table_check.py": "27c212a21150",
+    "tools/token_select.py": "7a4419426021",
+    "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "c0b9ce89f4ff",
+   "log_sha": "5a75863d7dd7",
    "rules": {
     "tools/review_log.tsv": "e10ddcf2c6f8"
    },
@@ -3310,23 +3316,23 @@
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "5d884c5d53ff",
+    "tools/alt_forms.py": "aa9169b38b95",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
     "tools/idioms.py": "fcdc10b42194",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "f7986d43aa3c"
+    "tools/test_data.py": "319b0a87ca73"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 11121
    },
-   "commit": "47aa6d44",
+   "commit": "e53cb6f0",
    "data": {
-    "meno.json": "22c3b21a7c4d"
+    "meno.json": "fbd3ffd3f0e4"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/meno/A10.log",
@@ -3340,7 +3346,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "e2c30c921b7a",
+   "log_sha": "3b2b3f3aabe3",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "c0ffe67e42e3",
@@ -4514,7 +4520,7 @@
     "stages.py:paradigms": "43bd868304bd",
     "tools/gov_build.py": "252f55f14613",
     "tools/test_ptc.py": "64837ac2ada0",
-    "tools/verbs/apply_hand.py": "ae24543f417e",
+    "tools/verbs/apply_hand.py": "4134e2ee8474",
     "tools/verbs/test_gen.py": "8337fe865367"
    },
    "checked": {
@@ -4523,9 +4529,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "15259474",
+   "commit": "e53cb6f0",
    "data": {
-    "meno.json": "22c3b21a7c4d"
+    "meno.json": "fbd3ffd3f0e4"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/meno/A11.log",
@@ -4542,7 +4548,7 @@
     "tools/verbs/ptc_att.py": "73eddbbd9686",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "8f8674b28b1b",
+   "log_sha": "141139e75a3c",
    "rules": {},
    "snapshot": {
     "gov": {

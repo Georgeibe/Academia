@@ -1159,7 +1159,7 @@
    "checked": {
     "new_lemmas": 676
    },
-   "commit": "15259474",
+   "commit": "e53cb6f0",
    "counts": {
     "accepted": 25,
     "fixed": 3,
@@ -1167,7 +1167,7 @@
     "unresolved": 0
    },
    "data": {
-    "crito.json": "89a407c61523"
+    "crito.json": "19b4f49ca246"
    },
    "date": "2026-12-24",
    "decisions_sha": "f815596a4e12",
@@ -1195,12 +1195,12 @@
        "sha": "5d9992cdbb72"
       }
      },
-     "run_id": "c155ee58bbec",
+     "run_id": "76d73481d9b4",
      "sources": {}
     }
    ],
-   "receipt_sha": "8d119d8bd061",
-   "reports_confirmed": "2026-12-24T11:56:03",
+   "receipt_sha": "5f184097ab44",
+   "reports_confirmed": "2026-12-24T13:42:16",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -1683,7 +1683,7 @@
      "ἀποικία": "d874496588e3",
      "ἀποκάμνω": "6c01e307f1bf",
      "ἀποκρίνω": "b5cb59ab7fd2",
-     "ἀποκτείνω": "3b493fb35daf",
+     "ἀποκτείνω": "93fd18000d04",
      "ἀπολαύω": "d642b9261f76",
      "ἀπολογέομαι": "82396c7d8dd9",
      "ἀπό": "68aa722d42ff",
@@ -1906,17 +1906,17 @@
   "A09": {
    "algo": {
     "stage definition": "b2f93f8eabdb",
-    "stages.py:provenance": "0f382f15000f",
-    "tools/provenance.py": "c5767dd5038a",
-    "tools/test_provenance.py": "204b2ffe4b70"
+    "stages.py:provenance": "9a6f8045a80a",
+    "tools/provenance.py": "4a753586e69b",
+    "tools/test_provenance.py": "3c0eb5638162"
    },
    "checked": {
     "provenance": 4243,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "15259474",
+   "commit": "e53cb6f0",
    "data": {
-    "crito.json": "89a407c61523"
+    "crito.json": "19b4f49ca246"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/crito/A09.log",
@@ -1925,9 +1925,15 @@
     "python3 tools/test_provenance.py": 0
    },
    "imports": {
-    "tools/token_select.py": "7a4419426021"
+    "tools/base_check.py": "e1323646e655",
+    "tools/card_read.py": "a578e526e8d5",
+    "tools/mtp_base.py": "5aed395ba545",
+    "tools/safe_store.py": "41f46c54b504",
+    "tools/table_check.py": "27c212a21150",
+    "tools/token_select.py": "7a4419426021",
+    "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "d32ca695b539",
+   "log_sha": "bb3a5d7fb98b",
    "rules": {
     "tools/review_log.tsv": "30465cb9fc59"
    },
@@ -2063,23 +2069,23 @@
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "5d884c5d53ff",
+    "tools/alt_forms.py": "aa9169b38b95",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
     "tools/idioms.py": "fcdc10b42194",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "f7986d43aa3c"
+    "tools/test_data.py": "319b0a87ca73"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 4938
+    "syntax": 4939
    },
-   "commit": "47aa6d44",
+   "commit": "e53cb6f0",
    "data": {
-    "crito.json": "89a407c61523"
+    "crito.json": "19b4f49ca246"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/crito/A10.log",
@@ -2093,7 +2099,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "7c04691ada23",
+   "log_sha": "790f42868d27",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -2181,6 +2187,7 @@
      "αξία": "1cfdea02243d",
      "απάντων": "83ffa8692b0b",
      "αποβαλεῖν": "b5a1116fbdb4",
+     "αποκτεινύντων": "6ec1afc2f027",
      "αργύριον": "379844e3fc03",
      "αρετή": "a0944502659f",
      "αταξία": "76c3caa523ca",
@@ -2762,7 +2769,7 @@
     "stages.py:paradigms": "43bd868304bd",
     "tools/gov_build.py": "252f55f14613",
     "tools/test_ptc.py": "64837ac2ada0",
-    "tools/verbs/apply_hand.py": "ae24543f417e",
+    "tools/verbs/apply_hand.py": "4134e2ee8474",
     "tools/verbs/test_gen.py": "8337fe865367"
    },
    "checked": {
@@ -2771,9 +2778,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "15259474",
+   "commit": "e53cb6f0",
    "data": {
-    "crito.json": "89a407c61523"
+    "crito.json": "19b4f49ca246"
    },
    "date": "2026-12-24",
    "evidence": "tools/stages/evidence/crito/A11.log",
@@ -2790,7 +2797,7 @@
     "tools/verbs/ptc_att.py": "73eddbbd9686",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "75814a449ac2",
+   "log_sha": "6b193448da9f",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -3433,7 +3440,7 @@
      "ἀποικία": "53e94a9e74d5",
      "ἀποκάμνω": "233cb471689a",
      "ἀποκρίνω": "b6cb5ff7700a",
-     "ἀποκτείνω": "70c1e452adc9",
+     "ἀποκτείνω": "f8e1df699801",
      "ἀπολαύω": "6d40b9b9aea4",
      "ἀπολογέομαι": "8ef613af8d45",
      "ἀπόλλυμι": "ee9e6048af8d",

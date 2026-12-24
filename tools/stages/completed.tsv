@@ -46,3 +46,7 @@
 2026-12-24|Section borders of the Anabasis ru, ka|every border|read by AI agents|A05.read.tsv (scope cut)|-
 2026-12-24|Runs of 8–11 words shared with Maksimova (1951)|94 runs|20 worded anew, the others follow from the Greek|translation_sources_2026-12-23.tsv|where our wording came from cannot be proved
 2026-12-24|evidence_map.tsv looked at a second time|29 lines|every line names what was read|evidence_map.tsv|-
+2026-12-24|ἀποκτείνω with its by-form ἀποκτείνυμι, ἀποκτίννυμι: heading, tables, generator|all finite forms of the texts|every one in its cell; the generator changed one cell only|verb_paradigms_2026-12-24.md, verbs/byforms.tsv, test_verb_forms.py|middle and passive (late, grey)
+2026-12-24|Finite verb forms of all texts compared with the paradigms by program|85,882 words|2,883 not in their table, grouped|verbs/form_known.tsv; verb_paradigms_2026-12-24.md|nothing of it is judged (TODO.md, rows 33, 34)
+2026-12-24|Status of the reading by AI on the cards|442,539 words|shown from the ledger of card_read.py, counted anew by test_provenance.py|provenance.py, test_provenance.py|-
+2026-12-24|Planted errors of the kept answers counted in full, in part, missed|210 sheets, 1,078 errors|924, 117, 37|card_read.py planted; verb_paradigms_2026-12-24.md|the eight refused sheets (not kept)
