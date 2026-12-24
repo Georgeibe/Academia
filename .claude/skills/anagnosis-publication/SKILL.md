@@ -117,6 +117,8 @@ slices (`cut -f1,5 … | head`), never the whole list into the conversation. Pro
 
 ## Rules that are not negotiable
 
+- **No reference from memory** (EDITORIAL.md §16). Cite a paragraph, entry, page or place only after opening it and reading the form or rule there; else write «not accessible» or «not opened». Never supply a number by guess.
+  Keep apart: attested in a text (same cell) · given by a dictionary · made by a confirmed model · known to an analyser · unconfirmed AI proposal. Put this rule into the brief of every agent, and check a sample of the references it returns.
 - A check by Claude is `ai`. `human` exists only with the person's own line in `tools/stages/human_signoff.tsv`
   carrying the version code printed by `stages.py token WORK STAGE`; it stops being valid when the data or the
   decisions change. Claude never writes that line, nor `tools/review_human.tsv`. Never give a neighbouring or

@@ -114,12 +114,14 @@ red = [(l, g) for l in ('μιμνῄσκω', 'πιπράσκω') for g in ('fim'
 fpp = {(l, g) for l, X in V.items() for g in X if g in ('tpa', 'tpm')}; ok(f'future perfect participles: only those found in a text: {sorted(fpp)}', fpp == {('θνῄσκω', 'tpa'), ('δέω²', 'tpm'), ('μιμνῄσκω', 'tpm')})
 src = [x.rstrip('\n').split('\t') for x in open(os.path.join(H, 'verbs', 'hand_groups.tsv'), encoding='utf8') if x.strip() and x[0] != '#']; bad_ = [x[0] for x in src if len(x) > 3 and re.search(r'LSJ s\.v\. (διαβουλεύομαι|παρασκηνέω|περισκέπτομαι|προσάρχω|χαρίζομαι|ἀντιπαρατάσσω|ἐγκοιμάω|ἐμπίπλημι|ἐπᾴδω|ὑπανίστημι)(?!\w)|Veitch', x[3])]; ok(f'no reference to an entry that LSJ has not, none to Veitch (not seen): {bad_}', not bad_)
 add = [x.rstrip('\n').split('\t') for x in open(os.path.join(H, 'verbs', 'added_forms.tsv'), encoding='utf8') if x.strip() and x[0] != '#']
-gone, plain_ = [], []
-for l, g, f, kind, *_ in add:
-    x = [y for c_ in V.get(l, {}).get(g, '').replace(',', '|').split('|') for y in c_.split('/')]
-    if f not in x and '*' + f not in x: gone.append((l, g, f))
-    elif kind == 'model' and f in x and not any(y[:3] == [l, g, f] and y[3] != 'model' for y in add): plain_.append((l, g, f))      # one spelling of two persons, one of them found
-ok(f'added_forms.tsv: every form is in its group: {gone[:5]}', not gone); ok(f'a form made by the model is shown grey: {plain_[:5]}', not plain_)
+gone, plain_ = [], []; PL = dict(zip('1s 2s 3s 1p 2p 3p 1d 2d 3d m f n'.split(), [0, 1, 2, 3, 4, 5, 0, 1, 2, 0, 1, 2]))
+for l, g, p_, f, kind, *_ in add:
+    x = V.get(l, {}).get(g, ''); x = (x.split(',') if g[1] == 'p' else x.split('|')); x = x[PL.get(p_, 0)].split('/') if len(x) > PL.get(p_, 0) else []
+    if f not in x and '*' + f not in x: gone.append((l, g, p_, f))
+    elif (kind == 'corpus') != (f in x): plain_.append((l, g, p_, f, kind))
+for l, g, i_, f, star_ in (('κατακρύπτω', 'aoa', 2, 'κατακρύψαι', True), ('ἕπομαι', 'pimd', 1, 'ἕπεσθον', True), ('ὁρμέω', 'iia', 0, 'ὥρμουν', True), ('δέω²', 'anp', 0, 'δεθῆναι', False), ('θνῄσκω', 'riad', 2, 'τέθνατον', False)):
+    x = V[l][g].split('|')[i_].split('/'); ok(f'{l} {g}: {f} {"grey, only another cell or word has it" if star_ else "plain, this cell is attested"}: {x}', ('*' if star_ else '') + f in x)
+ok(f'added_forms.tsv: every form is in its group: {gone[:5]}', not gone); ok(f'shown plain exactly when this very cell is attested: {plain_[:5]}', not plain_)
 # a compound's augment never stands before the preverb, and the accent never before the augment
 PRE = {'κατα': 'κατ', 'παρα': 'παρ', 'απο': 'απ', 'περι': 'περι', 'προσ': 'προσ', 'υπο': 'υπ', 'επι': 'επ', 'μετα': 'μετ', 'αντι': 'αντ', 'υπερ': 'υπερ'}; bare = lambda s: v.strip(s).lower().lstrip('*'); wrong = []
 for l, X in V.items():

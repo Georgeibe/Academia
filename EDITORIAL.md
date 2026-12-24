@@ -232,6 +232,25 @@ Every place of these expressions was read on December 23, 2026 (1,435 places, tw
 - The preposition alone decides nothing, nor does the verb alone: each place is read in its sentence. No program may set these members by rule.
 - State on 24 December 2026: the texts have o in 1,207 places and d in 453. They have **not** been read again under this rule; that is a task of its own (TODO.md, row 35).
 
+## 16. Sources: what counts as proof (decided by the owner on 24 December 2026; for every future work and publication)
+**A reference recalled by an AI from memory is not a verified scholarly source.** A reference is verified only when the source was opened and the very paragraph or dictionary entry was read for the very form or rule.
+Why: in the fourth audit of the paradigms 50 of 109 references to Smyth and 80 to LSJ, written from memory, were wrong or did not say what they were cited for.
+
+Kept apart, and named by its own word in every table of evidence and report; the lower never stands for the higher:
+
+| class | what it needs |
+|---|---|
+| attested in a text | author, work, place; the same verb or noun in the same cell (tense, mood, voice, person, number; case, gender). The same spelling in another cell or of another word proves nothing: κατακρύψαι is an infinitive and an optative |
+| given by a dictionary or grammar | the entry or paragraph opened, and the form stands in it. An entry that has only the stem supports the model, not the form |
+| made by a confirmed model | the model (paragraph read) and the principal part with its own proof; shown grey |
+| known to a morphological analyser | Morpheus, Lemming: a program that makes forms by rule. It supports a form, it does not attest it; its silence is no proof of an error |
+| unconfirmed proposal of an AI | said so; never entered as a decision with a source |
+
+- A source that cannot be opened is reported as not accessible; the question stays open or BLOCKED. No paragraph number, page or entry is ever supplied by guess.
+- A line that cites a source not opened says so («not opened»), or does not cite it.
+- An OCR text of a page is read for finding, not for proof (§4, `references/textual-criticism.md`).
+- Older references are not all looked up again for this rule; one that is used for a new decision is.
+
 ## A historical translation in modern spelling
 
 Used for the Russian Crito and Apology (M. S. Solovyov, 1903; `tools/extract_solovyov1903.py`) and Cyropaedia (G. A. Yanchevetsky, 1878; every doubtful place read on the page, `tools/stages/evidence/cyropaedia/print_1878`). The old print is typed letter for letter and kept in the repository; the site shows it in modern spelling.

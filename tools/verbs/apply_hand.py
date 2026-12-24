@@ -1,5 +1,6 @@
 """Apply tools/verbs/hand_groups.tsv to data/verbs (run after build_all.py / merge.py; --check only verifies).
-A hand form found in the site's texts is written without '*', any other with '*' (generated = not attested).
+A hand form is written without '*' only if it is found in its own cell: a card of the site, or the corpus (att.json.gz) under this verb, with this tense, mood, voice, person and number (participle: nominative
+singular of this gender). Any other has '*' (made by the model): the same spelling in another cell or of another verb is no proof (κατακρύψαι: infinitive, optative).
 After them the single cells of cell_fixes.tsv, and the second endings of the optative (variants.py) where the verb has them.
 Then the by-forms (byforms.tsv; εἶμι and its compounds: eimi.py): a table of their own under the name of the by-form ("#" = heading), named by the verb under "+".
 Verbs without a paradigm (attested_tables.tsv): a table with "=", only of the cells whose forms stand in the site's texts. No other form is ever made for them, no second ending, no model."""
@@ -14,16 +15,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from variants import PAIRS, alternatives
 from eimi import rows as eimi_rows
 import mi
-ATT = set()
-for f in glob.glob(os.path.join(ROOT, 'data', '*.json')):
-    try: d = json.load(open(f, encoding='utf8'))
-    except Exception: continue
-    if isinstance(d, dict) and 'W' in d: ATT.update(nfc(U.normalize('NFD', w[0]).replace('̀', '́')) for w in d['W'])
-def star(cells, more=None, verb=(), at=None):
-    """more: the forms the corpus has in this very tense and mood (by-forms); else any word of the site's texts, or one the corpus has under the verb in this tense and mood;
-    at = (verb, group[, person]): a card of the site has the form in this very cell, be it with ν, elided, or with a second accent before an enclitic"""
-    def one(v, i): return v if not v or (v in ATT or v in verb or v + 'ν' in verb or at and seen(v, at[0], at[1], at[2] if len(at) > 2 else i) if more is None else v in more or v + 'ν' in more) else '*' + v
-    return '|'.join(','.join('/'.join(one(v, i) for v in c.split('/')) for c in cell.split(',')) for i, cell in enumerate(cells.split('|')))
+def star(cells, more=None, at=None):
+    """more: the forms the corpus has in this very tense and mood (by-forms); at = (verb, group[, person]): the forms found in this very cell (found_in), be it with ν, elided, or with a second accent before an enclitic"""
+    ok = (lambda v, i, j: v in more or v + 'ν' in more) if more is not None else (lambda v, i, j: found_in(v, at[0], at[1], at[2] if len(at) > 2 else i, j))
+    return '|'.join(','.join('/'.join(v if not v or ok(v, i, j) else '*' + v for v in c.split('/')) for j, c in enumerate(cell.split(','))) for i, cell in enumerate(cells.split('|')))
 lines = lambda f: [l.rstrip('\n').split('\t') for l in open(os.path.join(ROOT, 'tools/verbs', f), encoding='utf8') if l.strip() and not l.startswith('#')]
 CHECK = '--check' in sys.argv; files = {}; bad = 0
 def table(l):
@@ -35,7 +30,6 @@ plain = lambda s: ''.join(c for c in U.normalize('NFD', s) if not U.combining(c)
 for lem, rx, *_ in lines('att_exclude.tsv'):      # forms the corpus gives to the wrong verb, or with a wrong accent: no proof here either (gen.py leaves them out too)
     if lem in corpus: corpus[lem] = {k: n for k, n in corpus[lem].items() if not re.search(rx, plain(k.split('|')[1]))}
 NOW = {}     # (verb, group) → its cells as decided here
-def under(lem, g): return {nfc(f) for tag, f in (x.split('|') for x in corpus.get(lem, {})) if tag[3:5] == g[:2]}
 def cells(lem, g): return NOW[lem, g] if (lem, g) in NOW else table(lem).get(lem, {}).get(g)
 CUT = {}     # the same for elided forms, without their last vowel
 def seen(v, lem, g, i):
@@ -49,8 +43,10 @@ def SITE():
         if not (isinstance(d, dict) and 'W' in d and 'P' in d): continue
         K = {}
         for i, p in enumerate(d['P']):
-            q = re.match(r'verb: (future perfect|\w+) (active|middle|passive|middle/passive) (indicative|subjunctive|optative|imperative|infinitive)(?:, (\d)\w\w person (singular|plural|dual))?$', p[0])
+            q = re.match(r'verb: (future perfect|\w+) (active|middle|passive|middle/passive) (indicative|subjunctive|optative|imperative|infinitive)(?:, (\d)\w\w person (singular|plural|dual)(?: \(dualis\))?)?$', p[0])
             if q and q[1] in T: K[i] = [T[q[1]] + M[q[3]] + v + (('d' + str(int(q[4]) - 1)) if q[5] == 'dual' else str(int(q[4]) - 1 + 3 * (q[5] == 'plural')) if q[4] else '') for v in {'active': 'a', 'middle': 'm', 'passive': 'p' if q[1] in ('future', 'aorist') else 'm', 'middle/passive': 'm'}[q[2]]]
+            q = re.match(r'verb: (future perfect|\w+) (active|middle|passive|middle/passive) participle, (nominative|accusative) singular (.+)$', p[0])
+            if q and q[1] in T: K[i] = [T[q[1]] + 'p' + v + str(j) for j, x in ((0, 'masculine'), (1, 'feminine'), (2, 'neuter')) if x in q[4] and (q[3] == 'nominative' or j == 2) for v in {'active': 'a', 'middle': 'm', 'passive': 'p' if q[1] in ('future', 'aorist') else 'm', 'middle/passive': 'm'}[q[2]]]
         for w in d['W']:
             if w[1] is not None and w[2] in K:
                 x = re.sub("^[’ʼ'](?=.)", 'ἐ', w[0])      # ’πεπόνθεμεν: the lost ε (Smyth 76)
@@ -60,6 +56,16 @@ def form(x):
     x = U.normalize('NFD', x.replace('(ν)', '')).replace('\u0300', '\u0301'); p = [i for i, c in enumerate(x) if c in '\u0301\u0342']
     return nfc(x[:p[1]] + x[p[1] + 1:] if len(p) > 1 else x).lower()
 cards = SITE()
+def found_in(v, lem, g, i, j):
+    """does the form stand in this very cell, on a card of the site or in the corpus? i = person (in a dual group 0-2), j = gender of a participle"""
+    b = lem.rstrip('¹²³⁴')
+    if b != lem and b in corpus:      # the corpus does not number homonyms (δέω² "bind" stands under δέω): its form counts if no other homonym has it in this group
+        if not any(v in re.split(r'[|,/]', (table(o).get(o, {}).get(g[:3]) or '').replace('*', '')) for o in {b, *(b + n for n in '¹²³⁴')} - {lem}) and _in(v.lower(), corpus[b], g, i, j): return True
+    v = v.lower()
+    return _in(v, corpus.get(lem, {}), g, i, j) or (v in cards.get((lem, f'{g[:3]}{j}'), ()) if g[1] == 'p' else seen(v, lem, g, i))
+def _in(v, C, g, i, j):
+    p = g[1] == 'p'; C = {nfc(f).lower() for tag, f in (x.split('|') for x in C) if tag[3:5] == g[:2] and tag[5] in {'a': 'a', 'p': 'p', 'm': 'mp'}[g[2]] and (g[1] == 'n' or (tag[2] == 's' and tag[6] == 'mfn'[j] and (tag[7] == 'n' or j == 2 and tag[7] == 'a')) if p or g[1] == 'n' else tag[1:3] == ('123'[i] + 'd' if len(g) == 4 else '123123'[i] + 'sssppp'[i]))}
+    return v in C or not p and v + 'ν' in C
 def shown(lem, g, i):   # the forms this very cell has in the site's cards or in the corpus
     return cards.get((lem, g if g[1] == 'n' else f'{g}{i}'), set()) | {nfc(f) for tag, f in (x.split('|') for x in corpus.get(lem, {})) if tag[3:5] == g[:2] and (g[1] == 'n' or tag[1] + tag[2] == '123123'[i] + 'sssppp'[i]) and tag[5] in {'a': 'a', 'p': 'p', 'm': 'mp'}[g[2]]}
 # verbs without a paradigm: only their attested cells ("="); built anew each time, left alone by everything below
@@ -98,7 +104,7 @@ rows = lines('hand_groups.tsv')
 for lem, g, c, *_ in rows:
     lem = nfc(lem)
     if lem not in table(lem) or lem in ONLY: print('no table for', lem); bad += 1; continue
-    NOW[lem, g] = None if c == '-' else star(nfc(c), verb=under(lem, g), at=(lem, g))
+    NOW[lem, g] = None if c == '-' else star(nfc(c), at=(lem, g))
 # single cells (cell_fixes.tsv)
 PN = {'1s': 0, '2s': 1, '3s': 2, '1p': 3, '2p': 4, '3p': 5}; fixes = lines('cell_fixes.tsv')
 for lem, cell, c, _, ref in fixes:
@@ -106,8 +112,8 @@ for lem, cell, c, _, ref in fixes:
     if lem in ONLY: ref = ''
     if x is None and lem in table(lem) and ref: x = '' if g[1] == 'n' else '|||||'      # a tense or mood the table did not have: only the cells decided here, nothing made beside them
     if x is None or not ref or pn and pn not in PN or g[1] == 'p': print('cell fix not valid:', lem, cell); bad += 1; continue
-    if pn: x = x.split('|'); x[PN[pn]] = star(nfc(c), verb=under(lem, g), at=(lem, g, PN[pn])); x = '|'.join(x)
-    else: x = star(nfc(c), verb=under(lem, g), at=(lem, g))
+    if pn: x = x.split('|'); x[PN[pn]] = star(nfc(c), at=(lem, g, PN[pn])); x = '|'.join(x)
+    else: x = star(nfc(c), at=(lem, g))
     NOW[lem, g] = x
 for k, x in NOW.items():
     if x is not None and not x.strip('|'): NOW[k] = None      # nothing left in the group

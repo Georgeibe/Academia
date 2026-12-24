@@ -22,3 +22,6 @@ Do not "correct" a possible construction because it is rarer than the pattern: h
   πρός, πλήν (preposition only with a genitive, else conjunction: tested), εἴτε (conjunction in both halves). The sheet shows the class of a frequent word whenever it is not the usual one.
 - **Comparatives, superlatives, ordinals in the neuter** are never reclassified by form. Way that was checked: the sentence without its card to a second reader, ADV / ADJ / BOTH with the deciding words; 873 changed places read again so: 1 wrong, 13 open both ways, and 6 of 222 kept adjectives were adverbs.
 - **Gender of pronouns in the genitive and dative** (οἷς, ὧν, τούτων): 1,128 of the Anabasis read by itself for this: 2 wrong; 45 of 45 planted errors found. The one missed before was chance, not a blind spot.
+
+## Forms of the tables: what is proof
+EDITORIAL.md §16. A cell is plain only when the form stands in that very cell (`found_in` in `tools/verbs/apply_hand.py`); the same spelling elsewhere leaves it grey. Morpheus and Lemming support a form, they do not attest it.

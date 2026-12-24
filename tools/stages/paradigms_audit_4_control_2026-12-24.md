@@ -13,15 +13,18 @@ Morpheus and the Lemming database: whole content as recorded in `sources.json`.
 | 4,873 cells after the corrections | |
 |---|---|
 | in a text of the site in this very cell | 631 |
-| in GLAUx, same verb, tense and mood | 130 |
-| the spelling stands in the site's corpus list, in another cell of the verb or for another word | 42 |
+| in the Attic prose of GLAUx in this very cell (tense, mood, voice, person, number) | 104 |
 | named by a scholarly source (ἔντραγε) | 1 |
-| **made by the model, shown grey** | **4,069** |
+| **made by the model, shown grey** | **4,137** |
 
-The 4,069 forms of the model: the very cell known to both Morpheus and Lemming 2,379; to one of them 1,435; to neither 255 (81 groups, 47 verbs). Of the same 4,069, 51 stand in GLAUx with the same verb, tense and mood
-(mostly Herodotus, who is not in the Attic list the colour is made from) and the spelling of 1,260 more occurs somewhere in Perseus or First1K, its analysis not checked; 2,758 were found nowhere. All stay grey.
+Of the 4,137, weak support, which proves nothing for the cell: 33 stand in GLAUx in another cell of the same verb (2nd for 3rd person of a dual, 2nd singular -ει read as 3rd singular active), 45 in GLAUx outside the Attic list (mostly Herodotus) or in another cell,
+1,301 only as a spelling (another cell or word of our texts, or Perseus and First1K without a check of the analysis); 2,758 were found nowhere. Known to both Morpheus and Lemming, to one, to neither: counts in the evidence file; an analyser makes forms by rule and attests none.
+
+**The criterion was made strict after the first count of the same day** (631, 130, 42, 4,069): a form was plain when its spelling stood anywhere in our texts, or in GLAUx with the same verb, tense and mood. κατακρύψαι (infinitive or optative), ἕπεσθον, ἐρῶν showed that this proves nothing.
+Now `found_in` of `tools/verbs/apply_hand.py` asks for the cell itself, for every hand-made group and single cell, the older ones too: 120 forms turned grey, among them 41 of the 42 homographs and 33 of the 130 from GLAUx; ἐπισκήψεται was found in its cell (elided, ἐπισκήψετ’); seven forms, six of them of δέω² "bind", turned plain, because GLAUx has them under δέω.
+`added_forms.tsv` has one line for each cell now, with the person.
 - **Stem.** Verb + tense stem + voice make 525 systems; each of the 525 has a form that stands in a text of the site. No group rests on a stem that is only supposed.
-- **Neither analyser (255).** All read. They are conventions of the headword (καταγορεύω, συναγορεύω with the aorist εἶπον; θνῄσκω, παρακάθημαι), regular forms the programs do not make (future perfect, periphrastic 3rd plural, duals), and the errors below. The absence of a form in an analyser was never taken as proof of an error.
+- **Neither analyser (255 of the model forms of the first count).** All read. They are conventions of the headword (καταγορεύω, συναγορεύω with the aorist εἶπον; θνῄσκω, παρακάθημαι), regular forms the programs do not make (future perfect, periphrastic 3rd plural, duals), and the errors below. The absence of a form in an analyser was never taken as proof of an error.
 
 ### Errors found and corrected
 | verb | was | now | ground |

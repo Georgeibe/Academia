@@ -44,6 +44,7 @@ Stops: `punct` compares them with the scans and with Perseus. The OCR reads a st
 a correction.
 
 ## What the report must say
+- **No reference from memory** (EDITORIAL.md §16): apparatus, page, paragraph, entry only as read now in the source; what could not be opened is named as not accessible.
 
 Which witness each statement rests on; that accents and stops of the print were read by an AI once, if so; how many places were seen of how many reported. "Agrees with
 Perseus" is not a check of the text.

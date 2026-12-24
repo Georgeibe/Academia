@@ -19,6 +19,9 @@ The site is plain HTML, CSS and JavaScript with no build step. To try it on your
 ## Editorial rules
 Lemmatization (morphological lemma vs. main dictionary entry: εἶμι / ἔρχομαι, εἶπον / λέγω, ἱερός / ἱερόν / ἱερά), corrections of the Greek text and their record: see [EDITORIAL.md](EDITORIAL.md).
 
+## Sources (permanent rule of the owner, Dec 24, 2026)
+A reference recalled by an AI from memory is not a verified source: the source is opened and the paragraph or entry read, or it is reported as not accessible. Evidence is counted in five separate classes (attested in a text, given by a dictionary, made by a confirmed model, known to an analyser, unconfirmed proposal): EDITORIAL.md §16. It binds every agent, report, decision table and publication.
+
 ## Tests (run before every publish)
 `tools/check.sh` runs all regression tests; `tools/publish.sh "message"` runs them and publishes only if they pass. Exit 0 = everything ran and passed, 1 = a failure, 3 = something could not run (`python3 tools/sources.py env` lists what the checks need, `tools/sources.py fetch` gets what is public, `tools/requirements.txt` has the Python packages): incomplete is not a pass and is not published. On GitHub the summary page of the run lists every check with its result (`tools/check_summary.py`).
 - `tools/key_check.py REF` — every word of the published texts keeps its form, card, member, marks, status and single decisions; a change is allowed only by its own line in `tools/stages/token_changes.tsv` (word, field, old value, new value). `tools/print_register.py --check` — one register of page images.

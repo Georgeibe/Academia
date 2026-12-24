@@ -27,6 +27,7 @@ A reader who asks "does this sound like the Greek?" finds lost negations, wrong 
 - *finding* (error, translator): the Greek words, what is wrong, the proposed text, for our own translations only. Two readings of the Greek possible = `ok`, with the other one named.
 
 ## Rules for the reader
+- **No reference from memory** (EDITORIAL.md §16): a grammar paragraph, LSJ entry or parallel place is cited only when it was opened; otherwise write that it is your own judgement.
 Read only the sheet; no program decides; nothing is changed in the repository. Write the answer in portions of about 30 lines. The same number of lines as `###` in the sheet, in its order, and at the end one line `CODE<TAB>code` with the code that stands at the end of the sheet; CONTEXT is read, not judged. Report the counts of the verdicts and what is doubtful.
 
 ## Around the reading (main AI)
