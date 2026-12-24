@@ -22,11 +22,12 @@ CLASSES = ('no table', 'no group', 'empty cell', 'other form', 'accent', 'other 
 # λύει for λύῃ is one form in the 2nd singular middle of the indicative and two in the subjunctive; ᾔδειν for ᾔδη in the pluperfect, never λύειν
 SPELL = [('old Attic ξυν- and ἐς (Smyth 1686, 1696)', '^ξυ', 'συ', None, None), ('ἐς- in a compound of εἰς', '^ε[σς]', 'εισ', None, '^εισ'), ('ττ and σσ (Smyth 78)', 'ττ', 'σσ', None, None), ('ρρ and ρσ (Smyth 79)', 'ρρ', 'ρσ', None, None),
          ('2nd singular middle -ῃ, -ει (Smyth 628)', 'ῃ$', 'ει', r'[pft]i[mp]1', None), ('pluperfect -ειν, -εις and -η, -ης (Smyth 701)', r'ειν$', 'η', r'lia0', None), ('', r'εις$', 'ης', r'lia1', None),
-         ('κάω, κλάω (Smyth 396)', '(?<=[κλ])α(?=[ωοε])', 'αι', None, 'κλ?αιω$'), ('augment ηυ-, ευ- (Smyth 435)', '^ηυ', 'ευ', r'[ialrt].+', None), ('θέλω beside ἐθέλω', '^θελ', 'εθελ', None, '^εθελω$')]
+         ('σώζω beside σῴζω (LSJ s.v.)', 'σῳζ', 'σωζ', None, 'σῳζω$'),
+         ('κάω, κλάω (Smyth 396)', '(?<=[κλ])α(?=[ωῳοεηῃ])', 'αι', None, 'κλ?αιω$'), ('augment ηυ-, ευ- (Smyth 435)', '^ηυ', 'ευ', r'[ialrt].+', None), ('θέλω beside ἐθέλω', '^θελ', 'εθελ', None, '^εθελω$')]
 MARK = '\u0301\u0342'; SUB = '\u0345'
 def letters(s):
     """(letters with ι subscript, no accent, breathing or diaeresis; the accent: its kind and its vowel counted from the end)"""
-    s = U.normalize('NFD', norm(s)); l = ''.join(c for c in s if c == SUB or not U.combining(c)); l = l.replace('η' + SUB, 'ῃ').replace(SUB, '')
+    s = U.normalize('NFD', norm(s)); l = ''.join(c for c in s if c == SUB or not U.combining(c)); l = l.replace('η' + SUB, 'ῃ').replace('ω' + SUB, 'ῳ').replace('α' + SUB, 'ᾳ').replace(SUB, '')
     p = [i for i, c in enumerate(s) if c in MARK]
     return l, (s[p[0]], len(re.findall('[αεο]υ|[αεου]ι|ηυ|[αεηιουω]', ''.join(c for c in s[p[0]:] if not U.combining(c))))) if p else None
 def soft(form, lemma='', cell=''):
@@ -37,6 +38,7 @@ def soft(form, lemma='', cell=''):
     return s
 def spelled(form, cell, lemma='', key=''):
     """another spelling of a form of this cell; the accent must stand where it stood, whatever the spelling (θέλε has no syllable for that of ἔθελε)"""
+    if form[-1] in '’ʼ\'': return any(spelled(form[:-1] + e, cell, lemma, key) for e in ('α', 'ε', 'ι', 'ο', 'αι'))      # elision: the vowel put back must give a form of the cell (ἡττῴμεθ’, τάττετ’)
     for c in re.split('[/,]', cell):
         if not c: continue
         for x in (c, c + 'ν') if movable(norm(c), key) else (c,):

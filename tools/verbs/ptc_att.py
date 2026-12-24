@@ -148,7 +148,7 @@ def derive(D, A):
             ci = cell_of(tag)
             if ci is None: continue
             groups[(lem, tag[3] + 'p' + v)][(ci, one_accent(norm(form)))] += cnt
-    miss = [(lk, c) for lk, c in groups.items() if lk[1] not in have.get(lk[0], {}) and (lk[0] in have or lk in site)]
+    miss = [(lk, c) for lk, c in groups.items() if lk[1] not in have.get(lk[0], {}) and (lk[0] in have and '=' not in have[lk[0]] or lk in site)]
     if not miss: return
     jobs = [[l, k, [[ci, f, n, (l, k, ci, f) in sitef] for (ci, f), n in c.items()]] for (l, k), c in miss]
     r = subprocess.run(['node', os.path.join(ROOT, 'tools/ptc_derive.js')], input=json.dumps(jobs, ensure_ascii=False),

@@ -1063,13 +1063,13 @@ const VBY = new Map();
 const VPL = {
   en: { t: { p: 'Present', i: 'Imperfect', f: 'Future', a: 'Aorist', r: 'Perfect', l: 'Pluperfect' }, v: { a: 'Active', m: 'Middle', p: 'Passive', mp: 'Middle/Passive' },
         m: { i: 'Ind.', s: 'Subj.', o: 'Opt.', m: 'Imp.' }, pn: ['1 sg.', '2 sg.', '3 sg.', '1 pl.', '2 pl.', '3 pl.'], inf: 'Infinitive', ptc: 'Participle',
-        note: 'Grey forms are not found in the corpus (Attic prose: Thucydides, Lysias, Isocrates, Plato, Xenophon, Demosthenes) and are generated from the attested stems or from the principal parts in Weisman’s dictionary. The dual is not shown.', h: 'Conjugation' },
+        note: 'Grey forms are not found in the corpus (Attic prose: Thucydides, Lysias, Isocrates, Plato, Xenophon, Demosthenes) and are generated from the attested stems or from the principal parts in Weisman’s dictionary. The dual is not shown.', only: 'Only the finite forms and infinitives that stand in the texts of this site; there is no full paradigm of this verb here.', h: 'Conjugation' },
   ru: { t: { p: 'Настоящее', i: 'Имперфект', f: 'Будущее', a: 'Аорист', r: 'Перфект', l: 'Плюсквамперфект' }, v: { a: 'Действ.', m: 'Средний', p: 'Страдат.', mp: 'Средне-страд.' },
         m: { i: 'Изъяв.', s: 'Сосл.', o: 'Желат.', m: 'Повел.' }, pn: ['1 ед.', '2 ед.', '3 ед.', '1 мн.', '2 мн.', '3 мн.'], inf: 'Инфинитив', ptc: 'Причастие',
-        note: 'Серым — формы, которых нет в корпусе (аттическая проза: Фукидид, Лисий, Исократ, Платон, Ксенофонт, Демосфен); они образованы от засвидетельствованных основ или от основных форм, приведённых у Вейсмана. Двойственное число не показано.', h: 'Спряжение' },
+        note: 'Серым — формы, которых нет в корпусе (аттическая проза: Фукидид, Лисий, Исократ, Платон, Ксенофонт, Демосфен); они образованы от засвидетельствованных основ или от основных форм, приведённых у Вейсмана. Двойственное число не показано.', only: 'Показаны только личные формы и инфинитивы, которые встречаются в текстах сайта; полной таблицы этого глагола нет.', h: 'Спряжение' },
   ka: { t: { p: 'აწმყო', i: 'იმპერფექტი', f: 'მყოფადი', a: 'აორისტი', r: 'პერფექტი', l: 'პლუსკვამპერფექტი' }, v: { a: 'მოქმ.', m: 'საშუალი', p: 'ვნებ.', mp: 'საშუალ-ვნებ.' },
         m: { i: 'თხრობ.', s: 'კავშ.', o: 'ნატვრ.', m: 'ბრძან.' }, pn: ['1 მხ.', '2 მხ.', '3 მხ.', '1 მრ.', '2 მრ.', '3 მრ.'], inf: 'ინფინიტივი', ptc: 'მიმღეობა',
-        note: 'ნაცრისფრად — კორპუსში დაუდასტურებელი ფორმები, ნაწარმოები დადასტურებული ფუძეებიდან ან ვეისმანის ლექსიკონის ძირითადი ფორმებიდან. ორობითი რიცხვი არ არის ნაჩვენები.', h: 'უღლება' } };
+        note: 'ნაცრისფრად — კორპუსში დაუდასტურებელი ფორმები, ნაწარმოები დადასტურებული ფუძეებიდან ან ვეისმანის ლექსიკონის ძირითადი ფორმებიდან. ორობითი რიცხვი არ არის ნაჩვენები.', only: 'ნაჩვენებია მხოლოდ ის პირიანი ფორმები და ინფინიტივები, რომლებიც საიტის ტექსტებში გვხვდება; ამ ზმნის სრული ცხრილი არ არის.', h: 'უღლება' } };
 const VTENSE = 'pifarl';
 function vbTenses(V) { return [...VTENSE].filter(t => Object.keys(V).some(k => k[0] === t)); }
 function vbVoices(V, t) { return [...'amp'].filter(v => Object.keys(V).some(k => k[0] === t && k[2] === v)); }
@@ -1132,6 +1132,7 @@ function verbParHTML(id) {
     if (b) h += `<div class="cjm byf"><span lang="grc">${esc(B['#'])}</span> <small>${esc(PX().nt[eimi ? 'eimi' : 'byf'])}</small></div><div class="cjg">${b}</div>`;
   }
   if (gen) h += `<p class="note">${esc(X.note)}</p>`;
+  if (V['=']) h += `<p class="note">${esc(X.only)}</p>`;
   if (S0.alsoPtc && S0.alsoPtc.length && id === 'pd') {
     const grp = new Map();   // one button per participle and case/number; the genders that share the form together
     for (const [k, c] of S0.alsoPtc) { const key = k + '|' + (c % 12); if (!grp.has(key)) grp.set(key, [k, c, []]); grp.get(key)[2].push('mfn'[Math.floor(c / 12)]); }
@@ -1144,7 +1145,7 @@ function verbParHTML(id) {
 let curVerb = null;
 function verbInfo(lem, form, parse) {
   const c0 = CSEQ; loadVerb(lem).then(V => { if (stale(c0)) return;
-    if (!V || !$('card').classList.contains('on') || $('lem').dataset.v !== lem) return;
+    if (!V || V['='] && ptcParse(parse) || !$('card').classList.contains('on') || $('lem').dataset.v !== lem) return;
     const L0 = D && sel ? D.L[D.W[+sel.dataset.i - 1][1]] : null;
     VST.pd = { V, form, lem, morph: L0 ? L0[0] : lem, gl: $('gl').textContent, ...vbSel(V, parse) }; curVerb = true; curNoun = null; curAdj = null;
     const pp = ptcParse(parse);

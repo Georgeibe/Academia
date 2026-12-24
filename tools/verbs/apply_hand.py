@@ -1,7 +1,8 @@
 """Apply tools/verbs/hand_groups.tsv to data/verbs (run after build_all.py / merge.py; --check only verifies).
 A hand form found in the site's texts is written without '*', any other with '*' (generated = not attested).
 After them the single cells of cell_fixes.tsv, and the second endings of the optative (variants.py) where the verb has them.
-Then the by-forms (byforms.tsv; εἶμι and its compounds: eimi.py): a table of their own under the name of the by-form ("#" = heading), named by the verb under "+"."""
+Then the by-forms (byforms.tsv; εἶμι and its compounds: eimi.py): a table of their own under the name of the by-form ("#" = heading), named by the verb under "+".
+Verbs without a paradigm (attested_tables.tsv): a table with "=", only of the cells whose forms stand in the site's texts. No other form is ever made for them, no second ending, no model."""
 import gzip, os, re, sys, json, glob, unicodedata as U
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def h(s):
@@ -56,9 +57,29 @@ def form(x):
 cards = SITE()
 def shown(lem, g, i):   # the forms this very cell has in the site's cards or in the corpus
     return cards.get((lem, g if g[1] == 'n' else f'{g}{i}'), set()) | {nfc(f) for tag, f in (x.split('|') for x in corpus.get(lem, {})) if tag[3:5] == g[:2] and (g[1] == 'n' or tag[1] + tag[2] == '123123'[i] + 'sssppp'[i]) and tag[5] in {'a': 'a', 'p': 'p', 'm': 'mp'}[g[2]]}
+# verbs without a paradigm: only their attested cells ("="); built anew each time, left alone by everything below
+ONLY = {}; ORDER = {'1s': 0, '2s': 1, '3s': 2, '1p': 3, '2p': 4, '3p': 5}
+for lem, cell, c, ref in lines('attested_tables.tsv'):
+    lem, c, g, pn = nfc(lem), nfc(c), cell[:3], cell[3:]; T = ONLY.setdefault(lem, {'=': '1'})
+    k = (lem, g if g[1] == 'n' else f'{g}{ORDER.get(pn, "?")}')
+    if not ref or g[1] == 'p' or (g[1] == 'n') != (not pn) or pn and pn not in ORDER: print('attested cell not valid:', lem, cell); bad += 1; continue
+    if '=' not in table(lem).get(lem, {'=': 1}): print('this verb has a paradigm (cell_fixes.tsv is the place):', lem); bad += 1; continue
+    here = cards.get(k, set())
+    for f in c.split('/'):
+        if f not in here and f + 'ν' not in here: print('not a form of the texts in this cell:', lem, cell, f); bad += 1
+    if pn: x = T.get(g, '|||||').split('|'); x[ORDER[pn]] = c; T[g] = '|'.join(x)
+    else: T[g] = c
+for p in glob.glob(os.path.join(ROOT, 'data/verbs/*.json')):      # one that is no longer on the list goes
+    for lem in [l for l, v in json.load(open(p, encoding='utf8')).items() if '=' in v and l not in ONLY]:
+        if CHECK: print('table no longer on the list:', lem); bad += 1
+        else: table(lem).pop(lem)
+for lem, T in ONLY.items():
+    if table(lem).get(lem) == T: continue
+    if CHECK: print('attested table not applied:', lem); bad += 1
+    else: table(lem)[lem] = T
 # verbs in -μι (mi.py): the paradigm of the model, a second form ("?") only where the verb has it; hand_groups.tsv after it
 models = 0
-for lem in sorted({l for p in glob.glob(os.path.join(ROOT, 'data/verbs/*.json')) for l in json.load(open(p, encoding='utf8'))}):
+for lem in sorted({l for p in glob.glob(os.path.join(ROOT, 'data/verbs/*.json')) for l in json.load(open(p, encoding='utf8'))} - set(ONLY)):
     m = mi.table(lem, table(lem)[lem]) if not lem.endswith('(εἶμι)') and lem not in ('εἰμί', 'εἶμι', 'ἔξεστι') and '#' not in table(lem)[lem] else None
     if not m: continue
     models += 1
@@ -71,12 +92,13 @@ for lem in sorted({l for p in glob.glob(os.path.join(ROOT, 'data/verbs/*.json'))
 rows = lines('hand_groups.tsv')
 for lem, g, c, *_ in rows:
     lem = nfc(lem)
-    if lem not in table(lem): print('no table for', lem); bad += 1; continue
+    if lem not in table(lem) or lem in ONLY: print('no table for', lem); bad += 1; continue
     NOW[lem, g] = None if c == '-' else star(nfc(c), verb=under(lem, g))
 # single cells (cell_fixes.tsv)
 PN = {'1s': 0, '2s': 1, '3s': 2, '1p': 3, '2p': 4, '3p': 5}; fixes = lines('cell_fixes.tsv')
 for lem, cell, c, _, ref in fixes:
-    lem, g, pn = nfc(lem), cell[:3], cell[3:]; x = cells(lem, g)
+    lem, g, pn = nfc(lem), cell[:3], cell[3:]; x = cells(lem, g) if lem not in ONLY else None
+    if lem in ONLY: ref = ''
     if x is None and lem in table(lem) and ref: x = '' if g[1] == 'n' else '|||||'      # a tense or mood the table did not have: only the cells decided here, nothing made beside them
     if x is None or not ref or pn and pn not in PN or g[1] == 'p': print('cell fix not valid:', lem, cell); bad += 1; continue
     if pn: x = x.split('|'); x[PN[pn]] = star(nfc(c), verb=under(lem, g)); x = '|'.join(x)
@@ -88,6 +110,7 @@ for k, x in NOW.items():
 second = 0
 for V in [table_ for p in sorted(glob.glob(os.path.join(ROOT, 'data/verbs/*.json'))) for table_ in [json.load(open(p, encoding='utf8'))]]:
     for lem in V:
+        if lem in ONLY: continue
         for g in PAIRS:
             x = cells(lem, g) if g in V[lem] or (lem, g) in NOW else None
             if not x: continue
@@ -132,8 +155,8 @@ for by, t in ALONE.items():
     if table(by).get(by) == want: continue
     if CHECK: print('table not applied:', by); bad += 1
     else: table(by)[by] = want
-n = len(rows), len(fixes), second, sum(map(len, BY.values())) + len(ALONE)
+n = len(rows), len(fixes), second, sum(map(len, BY.values())) + len(ALONE), len(ONLY)
 if not CHECK:
     for p, d in files.items(): json.dump(d, open(p, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-print('%d verbs in -μι by their model,' % models, '%d hand groups, %d single cells, %d second optative endings, %d by-forms' % n, 'checked' if CHECK else 'applied', '; problems:', bad)
+print('%d verbs in -μι by their model,' % models, '%d hand groups, %d single cells, %d second optative endings, %d by-forms, %d tables of attested cells only' % n, 'checked' if CHECK else 'applied', '; problems:', bad)
 sys.exit(1 if bad else 0)

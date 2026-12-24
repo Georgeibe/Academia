@@ -33,6 +33,8 @@ CASES = [
  ('ἀναρρίπτω', 'iim1p', 'ἀνερριπτόμεθα', 'ρρ after augment, not ρρρ'),
  ('συσκευάζω', 'lim2s', 'συνεσκεύασο', 'pluperfect of a συν- compound'),
  ('φράζω', 'aip1s', '-', 'no ἐφράχθην: that is φράσσω (dental stem φράζω)'),
+ ('ἀποκαθαίρω', 'iia1p', 'ἀπεκαθαίρομεν', 'ἀπο- + καθαίρω: αἴρω with ἀπο- and κατα- it is not (ἀποκαθῄρομεν)'), ('ἀνακαθίζω', 'iia1p', 'ἀνεκαθίζομεν', 'as above'), ('συγκαθεύδω', 'iia1p', 'συνεκαθεύδομεν', 'as above'),
+ ('διαπορέω', 'iia1p', 'διηποροῦμεν', 'δι- + ἀπορέω, no compound of ῥέω (it had διαπερρέομεν)'), ('διαπορέω', 'pia1p', 'διαποροῦμεν', 'contracts throughout'),
  ('παρατείνω', 'lim1p', 'παρετετάμεθα', 'pluperfect keeps the augment after παρ-'),
  ('πηδάω', 'fim2p', 'πηδήσεσθε', 'Weisman ending ήσομαι replaces the stem vowel'),
  ('ἐνοχλέω', 'iim1s', 'ἠνωχλούμην', 'double augment (Smyth 451)'),

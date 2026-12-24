@@ -322,7 +322,7 @@ def split_preverbs(L, verbset):
                 if _simplex_known(rest, verbset):
                     cand = (2, len(chain) + 1, chain + [pv])
                     if best is None or cand[:2] > best[:2]: best = cand
-                if _simplex_known(rest, verbset): rec_(rest, chain + [pv])   # a double compound only through a known compound
+                if _simplex_known(rest, verbset) and drop_breath(bare(rest)) not in PV_EXCEPT: rec_(rest, chain + [pv])   # a double compound only through a known compound
                 if not chain and best is None and (pv not in PV_ELIDED and pv not in PV_ASP) and _starts_well(rest) and len(plain(rest)) >= 4:
                     cand = (1, 1, [pv])
                     if best is None: best = cand

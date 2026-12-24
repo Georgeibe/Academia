@@ -36,6 +36,16 @@ for f, l, p, want in (('λύει', 'λύω', 'present middle/passive indicative,
                       ('λύεται', 'λύω', 'present passive indicative, 3rd person singular', None), ('ἐλύετο', 'λύω', 'imperfect middle indicative, 3rd person singular', None), ('λέλυται', 'λύω', 'perfect passive indicative, 3rd person singular', None), ('ἐλύσατο', 'λύω', 'aorist middle/passive indicative, 3rd person singular', None),
                       ('ἐλύσατο', 'λύω', 'aorist passive indicative, 3rd person singular', 'other cell'), ('ἐλύθη', 'λύω', 'aorist middle indicative, 3rd person singular', 'other cell'), ('λύσεται', 'λύω', 'future passive indicative, 3rd person singular', 'other cell'), ('λυθῇ', 'λύω', 'aorist middle subjunctive, 3rd person singular', 'other cell')):
     r = v.judge(f, l, 'verb: ' + p, B2); ok(f'{l}: {f} as {p} → {r}, expected {want}', (r and r[0]) == want)
+# 24 December 2026, the 636 places of the classes other form, empty cell, accent, no table: spelling that is not another form …
+B3 = T({'ἐθέλω': {'pia': 'ἐθέλω|ἐθέλεις|ἐθέλει|||', 'pna': 'ἐθέλειν'}, 'πάσχω': {'lia': '|||ἐπεπόνθεμεν||', 'ria': '|||πεπόνθαμεν||'}, 'οἴομαι': {'iim': 'ᾤμην|ᾤου||||'}, 'ἡσσάομαι': {'pom': '|||ἡσσῴμεθα||', 'psm': '|||ἡσσώμεθα||'},
+        'αὐξάνω': {'ppa': 'x'}, 'καίω': {'psa': '||καίῃ|||', 'pia': '|καίεις||||'}, 'λαίω': {'psa': '||λαίῃ|||'}, 'ἀίσσω': {'pia': 'ἀίσσω|||||'}, 'φυλάσσω': {'pia': '||||φυλάσσετε|'}, 'ᾄδω': {'pia': 'ᾄδω|||||'}})
+for f, l, p, want in (('’θέλεις', 'ἐθέλω', 'present active indicative, 2nd person singular', None), ('’θέλειν', 'ἐθέλω', 'present active infinitive', None), ('’θέλει', 'ἐθέλω', 'present active indicative, 2nd person singular', 'other cell'),
+                      ('’πεπόνθεμεν', 'πάσχω', 'pluperfect active indicative, 1st person plural', None), ('’πεπόνθαμεν', 'πάσχω', 'perfect active indicative, 1st person plural', 'other form'),      # aphaeresis takes ε, and only ε (Smyth 76)
+                      ('ὤιμην', 'οἴομαι', 'imperfect middle/passive indicative, 1st person singular', None), ('ὤιου', 'οἴομαι', 'imperfect middle/passive indicative, 2nd person singular', None), ('ὤιου', 'οἴομαι', 'imperfect middle/passive indicative, 1st person singular', 'other cell'),
+                      ('ἄιδω', 'ᾄδω', 'present active indicative, 1st person singular', None), ('ἀίσσω', 'ἀίσσω', 'present active indicative, 1st person singular', None), ('ᾄσσω', 'ἀίσσω', 'present active indicative, 1st person singular', 'other form'),      # ι adscript, but two vowels stay two
+                      ('ἡττῴμεθ’', 'ἡσσάομαι', 'present middle/passive optative, 1st person plural', None), ('ἡττώμεθ’', 'ἡσσάομαι', 'present middle/passive optative, 1st person plural', 'other form'), ('φυλάττετ’', 'φυλάσσω', 'present active indicative, 2nd person plural', None),      # ττ and elision together
+                      ('κάῃ', 'καίω', 'present active subjunctive, 3rd person singular', None), ('λάῃ', 'λαίω', 'present active subjunctive, 3rd person singular', 'other form')):
+    r = v.judge(f, l, 'verb: ' + p, B3); ok(f'{l}: {f} as {p} → {r}, expected {want}', (r and r[0]) == want)
 # an exception holds for its own parse
 E0 = v.exceptions; v.exceptions = lambda: {('λύω', 'λυνύασι', 'present active indicative, 3rd person plural'): 'made up'}
 D = [('x', {'pages': [], 'W': [['λυνύασι', 0, 0], ['λυνύασι', 0, 1]], 'L': [['λύω']], 'P': [[P3], ['verb: present active subjunctive, 3rd person plural']]})]; c, o = v.survey(B, D)
@@ -80,6 +90,25 @@ for f, l, p, want in (('αἴσθηται', 'αἰσθάνομαι', 'aorist mid
     r = v.judge(f, l, 'verb: ' + p, S); ok(f'{l}: {f} as {p} → {r}, expected {want}', (r and r[0]) == want)
 CARD = {(t, d['L'][w[1]][0], w[0]): d['P'][w[2]][0] for t, d in v.texts() if t in ('rouse', 'yanzina') for w in d['W'] if w[1] is not None and w[0] in ('αἴσθηται', 'ἐσπείσαμεν', 'ἧκε')}
 ok(f'cards: {CARD}', CARD.get(('rouse', 'αἰσθάνομαι', 'αἴσθηται'), '').startswith('verb: aorist middle subj') and CARD.get(('rouse', 'σπένδω', 'ἐσπείσαμεν'), '').startswith('verb: aorist active') and ('yanzina', 'ἵημι', 'ἧκε') not in CARD)
+# 24 December 2026: the 636 places of the classes other form, empty cell, accent, no table, each read in its sentence (tools/stages/paradigms_audit_3_2026-12-24.md)
+left = {k: [x for x in out if x[3] == k] for k in ('other form', 'empty cell', 'accent', 'no table')}
+ok(f'these classes hold only the places whose text is not certain: {left}', sorted((x[0], x[1]) for l in left.values() for x in l) == [('τελέω', 'τελέοις'), ('ἵστημι', 'ἐστήκει'), ('ὑπανίημι', 'ὑπανεῖτε')])
+for l, k, want in (('θνῄσκω', 'asa3s', 'θάνῃ'), ('ἐφοράω', 'iia3s', 'ἐφεώρα'), ('ἐχθαίρω', 'iia3p', 'ἤχθαιρον'), ('κλαίω', 'fim1s', 'κλαύσομαι'), ('κλέπτω', 'aip3s', 'ἐκλάπη'), ('σφάζω', 'aip3s', 'ἐσφάγη'), ('κλίνω', 'anp', 'κλιθῆναι'), ('ὑπεροράω', 'fim3s', 'ὑπερόψεται'), ('προσκνάομαι', 'pnm', 'προσκνῆσθαι'),
+                   ('συνάγω', 'ria2s', 'συνῆχας'), ('συγκαθείργω', 'aia1s', 'συγκατεῖρξα'), ('ὕω', 'iia3s', 'ὗε'), ('διακονέω', 'iia3s', 'ἐδιακόνει'), ('ἐκπληρόω', 'aia3p', 'ἐξεπλήρωσαν'), ('διαπορέω', 'psm1s', 'διαπορῶμαι'), ('διαπορέω', 'iia1p', 'διηποροῦμεν'), ('συνδέω', 'pim3p', 'συνδοῦνται'), ('χρίω', 'lim3s', 'ἐκέχριτο'),
+                   ('δηϊόω', 'pia1p', 'δῃοῦμεν'), ('ληΐζομαι', 'pom3s', 'λῄζοιτο'), ('λούω', 'pim3s', 'λοῦται'), ('ὁράω', 'lia3s', 'ἑωράκει'), ('ἔξεστι', 'psa3s', 'ἐξῇ'), ('ἔξεστι', 'psa1p', ''), ('καταψάω', 'iia3s', 'κατέψη'), ('τίνω', 'aia1s', 'ἔτεισα'), ('ἀποκαθαίρω', 'iia1p', 'ἀπεκαθαίρομεν'), ('διατάττω', 'iia3s', 'διέταττε'), ('ἀμφιίσχω', 'pia1s', 'ἀμπίσχω')):
+    c_ = V[l].get(k[:3], '').split('|'); x = c_[0] if len(k) == 3 else c_[['1s', '2s', '3s', '1p', '2p', '3p'].index(k[3:])]; ok(f'{l} {k}: {x}, expected {want}', x.replace('*', '') == want)
+# a compound's augment never stands before the preverb, and the accent never before the augment
+PRE = {'κατα': 'κατ', 'παρα': 'παρ', 'απο': 'απ', 'περι': 'περι', 'προσ': 'προσ', 'υπο': 'υπ', 'επι': 'επ', 'μετα': 'μετ', 'αντι': 'αντ', 'υπερ': 'υπερ'}; bare = lambda s: v.strip(s).lower().lstrip('*'); wrong = []
+for l, X in V.items():
+    pv = next((p for p in PRE if bare(l).startswith(p)), None)
+    if pv and l not in ('μεταλλεύω', 'περισσεύω'): wrong += [(l, f) for g, x in X.items() if g in ('iia', 'iim', 'aia', 'aim', 'aip') for c_ in x.split('|') for f in c_.split('/') if re.match('ε' + pv, bare(f))]
+ok(f'augment before the preverb: {wrong[:5]}', not wrong)
+# a verb without a paradigm shows the cells its forms have in the texts, and nothing made: no star, no second ending, never beside a real paradigm
+part = {l: X for l, X in V.items() if '=' in X}; ok(f'{len(part)} tables of attested cells only', len(part) > 140)
+ok('nothing made in them', not [l for l, X in part.items() if '*' in ''.join(X.values()) or [k for k in X if k != '=' and not re.fullmatch('[pifarl][isomn][amp]', k)]])
+hand = {x.split('\t')[0] for f in ('hand_groups.tsv', 'cell_fixes.tsv', 'byforms.tsv') for x in open(os.path.join(H, 'verbs', f), encoding='utf8') if x.strip() and x[0] != '#'}; ok(f'and none of them is decided elsewhere: {sorted(hand & set(part))}', not hand & set(part))
+ok('ἀνέλκω: ἀνέλκουσι and ἀνελκύσαι, no other cell', part.get('ἀνέλκω') == {'=': '1', 'pia': '|||||ἀνέλκουσι', 'ana': 'ἀνελκύσαι'}); ok('another person of such a verb is not taken for right', J('ἀνέλκει', 'ἀνέλκω', 'present active indicative, 3rd person singular'))
+js = open(os.path.join(v.R, 'js/app.js'), encoding='utf8').read(); ok('the card says that it is not the whole paradigm', js.count("only: '") == 3 and "if (V['=']) h +=" in js)
 for k, x in v.exceptions().items(): ok(f'form_exceptions.tsv: {k} has no reason or no parse', x.strip() and re.match('[a-z]', k[2]))
 for f in fails: print('FAIL', f)
 print(f'verb forms: {n} cases; {c["tokens"]} forms compared, {c["in their cell"]} in their cell, {sum(x[0] for x in out.values())} known differences; FAIL: {len(fails)}'); sys.exit(1 if fails else 0)

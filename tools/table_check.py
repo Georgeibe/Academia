@@ -16,8 +16,11 @@ def voices(tense, voice):
     return {'active': ['a'], 'middle': ['m'], 'passive': ['p']}.get(voice, ['a', 'm', 'p'])
 ENCL = {'εἰμί', 'φημί', 'σύνειμι²', 'εἰμί¹'}      # the present indicative is enclitic: its accent belongs to the sentence
 def norm(s):
-    """acute for grave; no accent thrown back by an enclitic; no movable nu, no capital, no elision mark"""
+    """acute for grave; no accent thrown back by an enclitic; no movable nu, no capital, no elision mark; an apostrophe before the word is a lost ε (’θέλω, Smyth 76);
+    a bare ι after a first vowel that carries the breathing is ι adscript (Ὤιμην at the beginning of a sentence = ᾠ-, Smyth 5)"""
+    s = re.sub("^[’ʼ'](?=.)", 'ἐ', s)
     s = U.normalize('NFD', s.replace('\u0300', '\u0301')).replace('\u0300', '\u0301').lower().rstrip('’ʼ\'').replace('(ν)', '').replace('*', '')
+    s = re.sub('^([αηω][\u0313\u0314][\u0301\u0342]?)ι(?![\u0300-\u036f])', '\\1\u0345', s)
     p = [i for i, c in enumerate(s) if c in '\u0301\u0342']; s = s[:p[1]] + s[p[1] + 1:] if len(p) > 1 else s
     return U.normalize('NFC', s)
 def movable(short, key):

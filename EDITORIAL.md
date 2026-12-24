@@ -223,6 +223,15 @@ Parses in full: `adverb`, `adverb (comparative)`, `adverb (superlative)`, `parti
 The headwords ἰδίᾳ, δημοσίᾳ, κοινῇ, πεζῇ, προῖκα, μακράν name the case they come from in their heading ("adv., dat. of ἴδιος"); the card says no more.
 Every place of these expressions was read on December 23, 2026 (1,435 places, two AI readers for each change, 72 controls); `tools/test_cards.py` watches what a program can see. Nothing is changed by the spelling alone.
 
+### 15b. Accusative with εἰς, πρός, ἐπί: adverbial or object (decided by the owner on 24 December 2026)
+
+«Винительный с предлогами εἰς, πρός, ἐπί при выражении пространственного направления — обстоятельство. При выражении объекта, адресата или другого объектного отношения — дополнение. Решение зависит от контекста.»
+
+- Direction in space (where to, towards what place): member **d** (made-up examples: εἰς τὴν πόλιν ἦλθεν, ἐπὶ τὸν ποταμὸν ἐπορεύοντο).
+- The object, the person addressed or another relation of an object: member **o** (made-up example: πρὸς τὸν Σωκράτη ἔφη).
+- The preposition alone decides nothing, nor does the verb alone: each place is read in its sentence. No program may set these members by rule.
+- State on 24 December 2026: the texts have o in 1,207 places and d in 453. They have **not** been read again under this rule; that is a task of its own (TODO.md, row 35).
+
 ## A historical translation in modern spelling
 
 Used for the Russian Crito and Apology (M. S. Solovyov, 1903; `tools/extract_solovyov1903.py`) and Cyropaedia (G. A. Yanchevetsky, 1878; every doubtful place read on the page, `tools/stages/evidence/cyropaedia/print_1878`). The old print is typed letter for letter and kept in the repository; the site shows it in modern spelling.

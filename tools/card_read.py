@@ -437,7 +437,8 @@ def recount(m, j, now):
         out[q] = (None if not real else 1 if len(right) == len(real) else .5 if right else 0, [f for f in F if new[f] != key[f]])
     return out
 def planted(work=None, each=False):
-    """the planted errors of the kept answers, judged once more; nothing is read again and nothing written. Accepted sheets (cards_answers/) and refused ones (cards_refused/) apart; first by the key as it was, then with the key checked (recount)"""
+    """the planted errors of the kept answers, judged once more; nothing is read again and nothing written. Accepted sheets (cards_answers/) and refused ones (cards_refused/) apart; first by the key as it was made before the reading: only this score is independent;
+    then by the key revised since (recount): some of the corrections go back to these very readers, so this one is not. Neither is the accuracy of the corpus. Both keys, error by error: tools/stages/evidence/control_keys_2026-12-24.tsv"""
     D = {}
     def now(t):
         if t not in D: d = load(t); D[t] = {k: cards(d, a, b) for k, _, a, b in sections(d)}
@@ -459,7 +460,7 @@ def planted(work=None, each=False):
         if not n['sheets with planted errors']: print(f'== {kind} sheets: none kept'); continue
         print(f'== {kind} sheets: {n["sheets with planted errors"]} with planted errors, {n["sheets without planted errors"]} without')
         order = lambda k: (k == 'all', k.startswith('role'), k)
-        for k in sorted(A, key=order): pt, t = score(A[k]); b = B[k]; t2 = b['full'] + b['part'] + b['missed']; print(f'{k:16} {tally(A[k])}, score {100 * pt / t:.1f} %; key checked: {t2} errors, {b["full"]}/{b["part"]}/{b["missed"]}, score {100 * (b["full"] + b["part"] / 2) / max(t2, 1):.1f} % (key wrong in {b["key wrong"]} places, {b["no error"]} of them no error at all)')
+        for k in sorted(A, key=order): pt, t = score(A[k]); b = B[k]; t2 = b['full'] + b['part'] + b['missed']; print(f'{k:16} {tally(A[k])}, score {100 * pt / t:.1f} % by the original key (independent); NOT independent, by the key revised after the readings: {t2} errors, {b["full"]}/{b["part"]}/{b["missed"]}, score {100 * (b["full"] + b["part"] / 2) / max(t2, 1):.1f} % (key wrong in {b["key wrong"]} places, {b["no error"]} of them no error at all)')
         print(f'fields in which the key was wrong: {dict(fld)}; sheets under {ACCEPT} %: {low0} by the key as it was, {len(low)} with the key checked')
         for name, a, b, Q, j in low:
             print(f'  {name}: {a:g} of {b}')
