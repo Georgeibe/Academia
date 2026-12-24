@@ -1017,9 +1017,9 @@ function prepInfo(lem, i) {
   });
 }
 let NOUNS = null, parOpen = false, curNoun = null, ADJS = null, curAdj = null;
-const loadAdjs = () => ADJS || (ADJS = fetch('data/adjs.json?v=a1796990000').then(r => r.json()).catch(() => ({})));
+const loadAdjs = () => ADJS || (ADJS = fetch('data/adjs.json?v=c1798139126').then(r => r.json()).catch(() => ({})));
 // pronoun paradigms (tools/pronouns.py): same format, a[6] = 0 three genders, 1 m./f. + n., 2 no gender; no article
-let PRONS = null; const loadProns = () => PRONS || (PRONS = fetch('data/prons.json?v=p1').then(r => r.json()).catch(() => ({})));
+let PRONS = null; const loadProns = () => PRONS || (PRONS = fetch('data/prons.json?v=c1798139126').then(r => r.json()).catch(() => ({})));
 const GSH = { en: { m: 'm.', f: 'f.', n: 'n.', mf: 'm./f.' }, ru: { m: 'м.', f: 'ж.', n: 'ср.', mf: 'м./ж.' }, ka: { m: 'მამრ.', f: 'მდედრ.', n: 'საშ.', mf: 'მამრ./მდედრ.' } };
 // adjective paradigm: data/adjs.json = {lemma: [m, f, n (10 forms each, '|'), m/f/n status ('a' attested in the corpus, 'g' generated), two-ending]}
 function adjInfo(lem, form, pron) {
