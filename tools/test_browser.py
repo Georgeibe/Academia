@@ -236,6 +236,23 @@ async def features(b, vw, name):
     for r in ('#laches-178', '#memorabilia-1-1'):
         await pg.goto(BASE + r); await pg.wait_for_selector('#text .w'); o = pg.locator('#tr option[value=en]')
         if not await o.is_disabled() or re.search('Lamb|Marchant|Todd', await o.inner_text()) or re.search('Lamb|Todd|translation: E. C. Marchant', await pg.content()): F(f'{r}: the withdrawn English translation is still offered')
+    # articles in the declension tables (24 December 2026): gender, number and case; grave before the noun; the dual τὼ, τοῖν; ὦ marked as the interjection;
+    # nouns of two genders, adjectives of two endings; no article in an empty cell or with a pronoun. The dual and the future perfect in the verb tables
+    R_ = await pg.evaluate("""() => { const arts = h => { const d = document.createElement('div'); d.innerHTML = h;
+        return [...d.querySelectorAll('td')].map(td => { const a = td.querySelector('.art'); return (a ? a.textContent + (a.classList.contains('voc') ? '!' : '') : '-'); }); };
+      const N = (g, f, du) => arts(paradigmHTML([2, '', g, f, 'aaaaaaaaaa', ...(du ? [du, 'aa'] : [])], ''));
+      return { m: N('m', 'λόγος|λόγου|λόγῳ|λόγον|λόγε|λόγοι|λόγων|λόγοις|λόγους|λόγοι'), n: N('n', 'δῶρον|δώρου|δώρῳ|δῶρον|δῶρον|δῶρα|δώρων|δώροις|δῶρα|δῶρα', 'δώρω|δώροιν'),
+        mf: N('mf', 'θεός|θεοῦ|θεῷ|θεόν|θεέ|θεοί|θεῶν|θεοῖς|θεούς|θεοί'), empty: N('f', 'χώρα||χώρᾳ|χώραν|χώρα|χῶραι|χωρῶν|χώραις|χώρας|'),
+        adj2: arts(adjParHTML(['ἄδικος|ἀδίκου|ἀδίκῳ|ἄδικον|ἄδικε|ἄδικοι|ἀδίκων|ἀδίκοις|ἀδίκους|ἄδικοι', '', 'ἄδικον|ἀδίκου|ἀδίκῳ|ἄδικον|ἄδικον|ἄδικα|ἀδίκων|ἀδίκοις|ἄδικα|ἄδικα', 'aaaaaaaaaa', '', 'aaaaaaaaaa', 1], '')),
+        pron: arts(adjParHTML(['οὗτος|τούτου|τούτῳ|τοῦτον||οὗτοι|τούτων|τούτοις|τούτους|', 'αὕτη|ταύτης|ταύτῃ|ταύτην||αὗται|τούτων|ταύταις|ταύτας|', 'τοῦτο|τούτου|τούτῳ|τοῦτο||ταῦτα|τούτων|τούτοις|ταῦτα|', 'aaaa-aaaa-', 'aaaa-aaaa-', 'aaaa-aaaa-', 0], '', true)),
+      }; }""")
+    want_ = {'m': ['ὁ', 'οἱ', 'τοῦ', 'τῶν', 'τῷ', 'τοῖς', 'τὸν', 'τοὺς', 'ὦ!', 'ὦ!'], 'n': ['τὸ', 'τὰ', 'τὼ', 'τοῦ', 'τῶν', 'τοῖν', 'τῷ', 'τοῖς', 'τοῖν', 'τὸ', 'τὰ', 'τὼ', 'ὦ!', 'ὦ!', 'ὦ!'],
+             'mf': ['ὁ/ἡ', 'οἱ/αἱ', 'τοῦ/τῆς', 'τῶν', 'τῷ/τῇ', 'τοῖς/ταῖς', 'τὸν/τὴν', 'τοὺς/τὰς', 'ὦ!', 'ὦ!'], 'empty': ['ἡ', 'αἱ', '-', 'τῶν', 'τῇ', 'ταῖς', 'τὴν', 'τὰς', 'ὦ!', '-']}
+    for k_, v_ in want_.items():
+        if R_[k_] != v_: F(f'articles of the {k_} noun table: {R_[k_]}')
+    if R_['adj2'][:4] != ['ὁ, ἡ', 'τὸ', 'τοῦ, τῆς', 'τοῦ'] or 'ὦ!' not in R_['adj2']: F(f'articles of an adjective of two endings: {R_["adj2"][:6]}')
+    if any(x not in ('-',) for x in R_['pron']): F(f'a pronoun table has articles: {R_["pron"]}')
+    if not re.search(r"const PDU = \['τὼ', 'τοῖν'\]", open(os.path.join(ROOT, 'js/app.js'), encoding='utf8').read()): F('the dual article of the participle tables is not τὼ, τοῖν')
     # a by-form: An. 6.3.5 ἀποκτιννύασι stands in the paradigm of ἀποκτείνω, in its own block, and is the form marked; the card names its source and the reading by AI apart
     await pg.goto(BASE + '#anabasis-6-3'); await pg.wait_for_selector('#text .w')
     if not await click_word(pg, 'ἀποκτιννύασι'): F('An. 6.3.5: ἀποκτιννύασι not found')

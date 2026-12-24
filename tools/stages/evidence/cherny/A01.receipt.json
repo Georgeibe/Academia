@@ -1,58 +1,48 @@
 {
- "commit": "6a9b5fb7",
+ "commit": "69f10c8a",
  "data": {
   "cherny-1.json": "1b97909df90c",
-  "cherny-2.json": "8410462e1eea",
-  "cherny-3.json": "6e43447281fc"
+  "cherny-2.json": "f7d4cc7bb0b3",
+  "cherny-3.json": "b14fb111d2e7"
  },
  "date": "2026-12-24",
- "items_sha": "46f0db7bdc7d",
+ "items_sha": "7caee0ebd0dc",
  "mode": "delta",
  "producers": [
   {
-   "checked": 0,
+   "checked": 17020,
    "cmd": [
-    "align_glaux",
-    "align_glaux",
-    "align_glaux"
+    "study_base",
+    "study_base",
+    "study_base"
    ],
-   "error": "RuntimeError: cherny-1: no GLAUx file in tools/roles.py TEXTS",
-   "exit": 99,
-   "expected": null,
-   "found": 0,
-   "name": "align",
+   "error": "",
+   "exit": 0,
+   "expected": 17020,
+   "found": 2,
+   "name": "base",
    "parts": {},
-   "program": "tools/stages.py:align_glaux",
-   "program_sha": "8870b89dcecd",
+   "program": "tools/stages.py:study_base",
+   "program_sha": "0054d77ee3a8",
    "reports": {
     "cherny-1": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A01/cherny-1/align.tsv",
-     "sha": null
+     "path": "/tmp/anag_out/4babddc8e098/cherny/A01/cherny-1/study_base.tsv",
+     "sha": "e3b0c44298fc"
     },
     "cherny-2": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A01/cherny-2/align.tsv",
-     "sha": null
+     "path": "/tmp/anag_out/4babddc8e098/cherny/A01/cherny-2/study_base.tsv",
+     "sha": "dd3488ac5f3c"
     },
     "cherny-3": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A01/cherny-3/align.tsv",
-     "sha": null
+     "path": "/tmp/anag_out/4babddc8e098/cherny/A01/cherny-3/study_base.tsv",
+     "sha": "89f19f610522"
     }
    },
-   "run_id": "4f3ac23134fd",
-   "sources": {
-    "glaux_dir:cherny-1": {
-     "sha": "df3ebcc32cfb"
-    },
-    "glaux_dir:cherny-2": {
-     "sha": "df3ebcc32cfb"
-    },
-    "glaux_dir:cherny-3": {
-     "sha": "df3ebcc32cfb"
-    }
-   }
+   "run_id": "e39b601245d7",
+   "sources": {}
   }
  ],
- "run_id": "4f3ac23134fd",
+ "run_id": "e39b601245d7",
  "snapshot": {
   "greek": {
    "1:1.1": "8af446386a5f",

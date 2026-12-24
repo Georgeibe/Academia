@@ -398,7 +398,51 @@ def par_generic(X, log):
         if l.startswith('ITEM\t'):
             i, k, w_ = (l.split('\t') + ['', ''])[1:4]; kk, _, rest = k.partition(':'); it.append((i, f'{kk}:{X.pre}{rest}' if kk in ('sec', 'lemma', 'form') else k, w_))
     m = re.search(r'^CHECKED\t(\d+)', log, re.M); return it, int(m.group(1)) if m else 0, X.nsec()
-PRODUCERS = {'align_glaux': prod_align_glaux, 'new_lemmas': prod_new_lemmas}
+def study_diff(X):
+    """a study text (profile study: our own transcription of a printed book, in neither GLAUx nor Perseus) against its declared base, the transcription as it was at the
+    legacy cutoff commit (registry.json legacy_cutoff): every word that differs, compared exactly (accents, breathings, iota subscript), with its section"""
+    import difflib
+    c = registry().get('legacy_cutoff'); r = git('show', f'{c}:data/{X.name}.json')
+    if r.returncode: raise FileNotFoundError(f'data/{X.name}.json at the cutoff commit {c} (a shallow clone? git fetch --depth=1000 origin main)')
+    old = [unicodedata.normalize('NFC', w[0]) for w in json.loads(r.stdout)['W']]; now = [unicodedata.normalize('NFC', w[0]) for w in X.d['W']]; sec = X.sec_of(); out = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, old, now, autojunk=False).get_opcodes():
+        if op == 'equal': continue
+        at = min(j1, len(now) - 1); out.append((sec.get(at, '?'), ' '.join(old[i1:i2]), ' '.join(now[j1:j2]), at + 1))
+    return out, len(now)
+def study_evidence(name, key, new):
+    """(the line of text_corrections.tsv, the line of print_checks.tsv) that prove a change of the Greek of a study text, or None for each:
+    the correction must name this text, section, the old and the new reading; the page must be seen for this text and section and show the new reading"""
+    k = key.split(':')[-1]; nn = unicodedata.normalize('NFC', new)
+    tc = next((r for r in rows(os.path.join(ROOT, 'tools', 'text_corrections.tsv')) if len(r) >= 6 and r[0] == name and r[1] == k and nn in unicodedata.normalize('NFC', r[3]) and r[5].strip()), None)
+    pc = next((r for r in rows(os.path.join(SD, 'print_checks.tsv')) if len(r) >= 5 and r[0] == name and r[1] == k and nn in unicodedata.normalize('NFC', r[2]) and r[3].strip() and r[4].strip()), None)
+    return tc, pc
+def prod_study_base(X, src):
+    """A01 of a study text: every word that differs from the base transcription (study_diff)"""
+    D, n = study_diff(X)
+    items = [(f'base:{X.name}:{k}:{at}:{h(a + "|" + b)[:6]}', f'sec:{k}', f'base «{a}» / now «{b}»') for k, a, b, at in D]
+    open(os.path.join(X.out, 'study_base.tsv'), 'w', encoding='utf8').write(''.join('\t'.join(i) + '\n' for i in items)); return items, n, n
+def prod_study_print(X, src):
+    """A02 of a study text: every word that differs from the base, with the proof the stage asks for: a line of text_corrections.tsv (original, corrected, kind, edition)
+    and a reading of the printed page in print_checks.tsv (edition, scan and leaf, who looked). What lacks either is said in the item: it is decided unresolved, never accepted"""
+    D, n = study_diff(X); items = []
+    for k, a, b, at in D:
+        tc, pc = study_evidence(X.name, k, b)
+        what = f'base «{a}» / now «{b}» · correction: ' + ('|'.join(tc[:4]) if tc else 'NONE') + ' · page: ' + (pc[3] if pc else 'NOT SEEN')
+        items.append((f'print:{X.name}:{k}:{at}:{h(a + "|" + b)[:6]}', f'sec:{k}', what))
+    open(os.path.join(X.out, 'study_print.tsv'), 'w', encoding='utf8').write(''.join('\t'.join(i) + '\n' for i in items)); return items, n, n
+def chk_study_print(work):
+    """a study text: no word differs from the base transcription without its correction line and the printed page seen (study_evidence); errors, words compared"""
+    if works().get(work, {}).get('profile') != 'study': return [], 0
+    err = []; n = 0
+    for pre, name, d in parts(work):
+        D, m = study_diff(Part(pre, name, d, '')); n += m
+        for k, a, b, at in D:
+            tc, pc = study_evidence(name, k, b)
+            if not tc: err.append(f'{name} {k} word {at}: «{a}» → «{b}» without a line in tools/text_corrections.tsv (original, corrected, kind, edition, reason)')
+            if not pc: err.append(f'{name} {k} word {at}: «{b}» without the printed page in tools/stages/print_checks.tsv (edition, scan and leaf, who looked)')
+    return err[:40], n
+BUILTIN['study_print'] = chk_study_print
+PRODUCERS = {'align_glaux': prod_align_glaux, 'new_lemmas': prod_new_lemmas, 'study_base': prod_study_base, 'study_print': prod_study_print}
 PARSERS = {'mtp_diffs': par_mtp, 'burnet_tsv': par_burnet, 'critical_signs': par_signs, 'speaker_lines': par_speakers, 'morph_tsv': par_morph, 'lemming_flagged': par_lemming, 'generic': par_generic, 'edition_tsv': par_edition, 'print_tsv': par_print, 'punct_tsv': par_punct, 'cuts': par_cuts, 'speech_cuts': par_speech_cuts}
 
 def algo(st):
@@ -754,7 +798,7 @@ def cmd_exec(a):
                 sha = src_sha(sn, name)
                 if pin_of(sn, name) and pin_of(sn, name) != sha: return block(f'source {sn} is not the pinned version for {name} ({sha} ≠ {pin_of(sn, name)}); accept it deliberately with "stages.py pin {sn} {name}"')
                 src[sn] = path; agg['sources'][f'{sn}:{name}' if len(P) > 1 else sn] = {'sha': sha}
-            rep = os.path.join(X.out, {'align_glaux': 'align.tsv', 'new_lemmas': 'new_lemmas.tsv'}[p['builtin']] if p.get('builtin') else (p['report'].replace('{out}/', '') if p.get('report') else p['name'] + '.log'))
+            rep = os.path.join(X.out, {'align_glaux': 'align.tsv', 'new_lemmas': 'new_lemmas.tsv', 'study_base': 'study_base.tsv', 'study_print': 'study_print.tsv'}[p['builtin']] if p.get('builtin') else (p['report'].replace('{out}/', '') if p.get('report') else p['name'] + '.log'))
             if os.path.exists(rep): os.remove(rep)                                  # an old report is never evidence of this run
             log, code, cmd = '', 0, p.get('builtin', '')
             try:

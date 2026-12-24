@@ -273,6 +273,7 @@ table.vbt th{white-space:nowrap;padding-right:10px}
 #card .pd table.vbt{font-size:15px}
 #card .pd table.vbt td{padding-right:10px}
 table.vbt .art,.adjt .art{opacity:.6;font-style:normal}
+#card .art.voc,.art.voc{font-style:italic}
 .lexnoun .adjt .art,.lexnoun table.vbt .art{opacity:1;color:var(--mute)}
 .dicts{min-width:210px;gap:8px}
 .dicts .dck{display:flex;align-items:center;gap:8px;font-size:15px;color:inherit;cursor:pointer}
@@ -292,6 +293,8 @@ table.vbt .art,.adjt .art{opacity:.6;font-style:normal}
 .pd .cjh,.lexverb .cjh{font:600 13px/1.25 system-ui,sans-serif;margin-bottom:3px}
 .pd .cjh small,.lexverb .cjh small{display:block;font-weight:400;font-size:11px;opacity:.6}
 .pd .cjt .pr,.lexverb .cjt .pr{font:11px system-ui,sans-serif;opacity:.5;display:inline-block;min-width:3.2em}
+.pd .cjt .du,.lexverb .cjt .du{border-top:1px dotted rgba(128,128,128,.35)}
+.pd .cjt .du~.du,.lexverb .cjt .du~.du{border-top:0}
 .pd .cjt .rc,.lexverb .cjt .rc{opacity:.5;font-style:italic}
 .pd .cjt .me,.lexverb .cjt .me{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em;font-weight:700}
 /* syntax handouts */

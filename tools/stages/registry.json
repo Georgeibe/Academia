@@ -32,7 +32,9 @@
   "tools/test_integrity.py",
   "tools/checks.py --check",
   "tools/print_register.py --check",
-  "tools/test_cards.py", "tools/test_card_read.py", "tools/test_tr_read.py",
+  "tools/test_cards.py",
+  "tools/test_card_read.py",
+  "tools/test_tr_read.py",
   "tools/test_packets.py",
   "tools/join_data.py --test"
  ],
@@ -438,14 +440,48 @@
    }
   },
   "study": {
-   "about": "study texts tagged by the site itself",
+   "about": "study texts tagged by the site itself; their Greek has no GLAUx or Perseus text: A01 and A02 compare it with the base transcription and ask for the printed page of every change (references/textual-criticism.md, \"Study texts\")",
    "na": {
     "A03": "no critical edition with signs",
     "A06": "no GLAUx/Lemming base: every card is read in A07/whole-text review recorded in tools/review_log.tsv"
    },
    "na_allowed": [
     "A05"
-   ]
+   ],
+   "stages": {
+    "A01": {
+     "title": "import: the words of the study text against its base transcription (the text at the legacy cutoff), word by word, accents and iota subscript included",
+     "depends": [
+      "greek"
+     ],
+     "tools": [],
+     "producers": [
+      {
+       "name": "base",
+       "builtin": "study_base",
+       "sources": []
+      }
+     ],
+     "builtin": []
+    },
+    "A02": {
+     "title": "textual comparison with the printed book: every word changed since the base needs its correction line (tools/text_corrections.tsv) and the printed page seen (tools/stages/print_checks.tsv)",
+     "depends": [
+      "greek"
+     ],
+     "tools": [],
+     "producers": [
+      {
+       "name": "print",
+       "builtin": "study_print",
+       "sources": []
+      }
+     ],
+     "builtin": [
+      "study_print"
+     ]
+    }
+   }
   }
  },
  "section_order_allowed": {

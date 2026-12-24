@@ -42,15 +42,15 @@ def seen(v, lem, g, i):
     k = (lem, g if g[1] == 'n' else f'{g}{i}'); v = v.lower(); return bool({v, v + 'ν'} & cards.get(k, set()) or {v[:-1], v[:-2] if v.endswith('αι') else v} & CUT.get(k, set()))
 def SITE():
     """the finite forms of the site's cards: (lemma, cell) → forms, by the card's own lemma and parse"""
-    M = {'indicative': 'i', 'subjunctive': 's', 'optative': 'o', 'imperative': 'm', 'infinitive': 'n'}; T = {'present': 'p', 'imperfect': 'i', 'future': 'f', 'aorist': 'a', 'perfect': 'r', 'pluperfect': 'l'}
+    M = {'indicative': 'i', 'subjunctive': 's', 'optative': 'o', 'imperative': 'm', 'infinitive': 'n'}; T = {'present': 'p', 'imperfect': 'i', 'future': 'f', 'aorist': 'a', 'perfect': 'r', 'pluperfect': 'l', 'future perfect': 't'}
     O = {}
     for f in glob.glob(os.path.join(ROOT, 'data', '*.json')):
         d = json.load(open(f, encoding='utf8'))
         if not (isinstance(d, dict) and 'W' in d and 'P' in d): continue
         K = {}
         for i, p in enumerate(d['P']):
-            q = re.match(r'verb: (\w+) (active|middle|passive|middle/passive) (indicative|subjunctive|optative|imperative|infinitive)(?:, (\d)\w\w person (singular|plural))?$', p[0])
-            if q and q[1] in T: K[i] = [T[q[1]] + M[q[3]] + v + (str(int(q[4]) - 1 + 3 * (q[5] == 'plural')) if q[4] else '') for v in {'active': 'a', 'middle': 'm', 'passive': 'p' if q[1] in ('future', 'aorist') else 'm', 'middle/passive': 'm'}[q[2]]]
+            q = re.match(r'verb: (future perfect|\w+) (active|middle|passive|middle/passive) (indicative|subjunctive|optative|imperative|infinitive)(?:, (\d)\w\w person (singular|plural|dual))?$', p[0])
+            if q and q[1] in T: K[i] = [T[q[1]] + M[q[3]] + v + (('d' + str(int(q[4]) - 1)) if q[5] == 'dual' else str(int(q[4]) - 1 + 3 * (q[5] == 'plural')) if q[4] else '') for v in {'active': 'a', 'middle': 'm', 'passive': 'p' if q[1] in ('future', 'aorist') else 'm', 'middle/passive': 'm'}[q[2]]]
         for w in d['W']:
             if w[1] is not None and w[2] in K:
                 x = re.sub("^[’ʼ'](?=.)", 'ἐ', w[0])      # ’πεπόνθεμεν: the lost ε (Smyth 76)

@@ -61,11 +61,16 @@ class Tables:
                 if k[1] == 'n': C[k] = x
                 elif k[1] != 'p':
                     for i, y in enumerate(x.split('|')): C[f'{k}{i}'] = y
+            for k, x in T.items():          # the dual, only where a table has it: group + 'd', cells 1st|2nd|3rd person (tools/verbs/hand_groups.tsv)
+                if re.fullmatch(r'[a-z]{3}d', k) and isinstance(x, str) and k[1] not in 'np':
+                    for i, y in enumerate(x.split('|')): C[f'{k}{i}'] = y
             q = re.match(r'verb: (future perfect|\w+)(?: ([\w/-]+))? (indicative|subjunctive|optative|imperative|infinitive)(?:, (\d)\w\w person (\w+))?', parse)
             if not q: return None
             want = [TENSE.get(q[1], '?') + MOOD[q[3]] + v for v in voices(q[1], q[2] or 'active')]
             if q[4]:
-                if q[5] == 'dual': return None
+                if q[5] == 'dual':
+                    if not any(k[:3] + 'd' in T for k in want): return None      # no dual in this table: not compared
+                    return C, [w + 'd' + str(int(q[4]) - 1) for w in want]
                 want = [w + str(int(q[4]) - 1 + 3 * (q[5] == 'plural')) for w in want]
             return C, want
         if not m or 'participle' in parse: return None

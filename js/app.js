@@ -1036,7 +1036,7 @@ function adjParHTML(a, form, pron) {
   const me = form ? plainAcc(form) : null, G = GSH[S.lang] || GSH.en;
   const F = [0, 1, 2].map(i => a[i].split('|')), St = [a[3], a[4], a[5]];
   const cols = (a[6] === 2 ? [['x', 0]] : a[6] ? [['mf', 0], ['n', 2]] : [['m', 0], ['f', 1], ['n', 2]]).filter(([, g]) => F[g].some(Boolean));
-  const art = (c, i) => { if (pron) return ''; const m = ART.m[i], f = ART.f[i], x = c === 'mf' ? (m === f ? m : `${m}, ${f}`) : ART[c][i]; return `<span class="art">${x}</span> `; };
+  const art = (c, i) => { if (pron) return ''; const m = ART.m[i], f = ART.f[i], x = c === 'mf' ? (m === f ? m : `${m}, ${f}`) : ART[c][i]; return artSpan(x); };
   const cell = (g, i, c) => { const w = F[g][i]; if (!w) return '<td>—</td>';
     return `<td class="${St[g][i] === 'g' ? 'rc' : ''}${w.split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${art(c, i)}${esc(w)}</td>`; };
   let h = '';
@@ -1061,22 +1061,22 @@ const loadVb = lem => { const k = vbHash(lem); return (VBK[k] = VBK[k] || fetch(
 const loadVerb = lem => loadVb(lem).then(V => V && V['+'] ? Promise.all(V['+'].split('|').map(loadVb)).then(B => { VBY.set(V, B.filter(Boolean)); return V; }) : V);
 const VBY = new Map();
 const VPL = {
-  en: { t: { p: 'Present', i: 'Imperfect', f: 'Future', a: 'Aorist', r: 'Perfect', l: 'Pluperfect' }, v: { a: 'Active', m: 'Middle', p: 'Passive', mp: 'Middle/Passive' },
-        m: { i: 'Ind.', s: 'Subj.', o: 'Opt.', m: 'Imp.' }, pn: ['1 sg.', '2 sg.', '3 sg.', '1 pl.', '2 pl.', '3 pl.'], inf: 'Infinitive', ptc: 'Participle',
-        note: 'Grey forms are not found in the corpus (Attic prose: Thucydides, Lysias, Isocrates, Plato, Xenophon, Demosthenes) and are generated from the attested stems or from the principal parts in Weisman’s dictionary. The dual is not shown.', only: 'Only the finite forms and infinitives that stand in the texts of this site; there is no full paradigm of this verb here.', h: 'Conjugation' },
-  ru: { t: { p: 'Настоящее', i: 'Имперфект', f: 'Будущее', a: 'Аорист', r: 'Перфект', l: 'Плюсквамперфект' }, v: { a: 'Действ.', m: 'Средний', p: 'Страдат.', mp: 'Средне-страд.' },
-        m: { i: 'Изъяв.', s: 'Сосл.', o: 'Желат.', m: 'Повел.' }, pn: ['1 ед.', '2 ед.', '3 ед.', '1 мн.', '2 мн.', '3 мн.'], inf: 'Инфинитив', ptc: 'Причастие',
-        note: 'Серым — формы, которых нет в корпусе (аттическая проза: Фукидид, Лисий, Исократ, Платон, Ксенофонт, Демосфен); они образованы от засвидетельствованных основ или от основных форм, приведённых у Вейсмана. Двойственное число не показано.', only: 'Показаны только личные формы и инфинитивы, которые встречаются в текстах сайта; полной таблицы этого глагола нет.', h: 'Спряжение' },
-  ka: { t: { p: 'აწმყო', i: 'იმპერფექტი', f: 'მყოფადი', a: 'აორისტი', r: 'პერფექტი', l: 'პლუსკვამპერფექტი' }, v: { a: 'მოქმ.', m: 'საშუალი', p: 'ვნებ.', mp: 'საშუალ-ვნებ.' },
-        m: { i: 'თხრობ.', s: 'კავშ.', o: 'ნატვრ.', m: 'ბრძან.' }, pn: ['1 მხ.', '2 მხ.', '3 მხ.', '1 მრ.', '2 მრ.', '3 მრ.'], inf: 'ინფინიტივი', ptc: 'მიმღეობა',
-        note: 'ნაცრისფრად — კორპუსში დაუდასტურებელი ფორმები, ნაწარმოები დადასტურებული ფუძეებიდან ან ვეისმანის ლექსიკონის ძირითადი ფორმებიდან. ორობითი რიცხვი არ არის ნაჩვენები.', only: 'ნაჩვენებია მხოლოდ ის პირიანი ფორმები და ინფინიტივები, რომლებიც საიტის ტექსტებში გვხვდება; ამ ზმნის სრული ცხრილი არ არის.', h: 'უღლება' } };
-const VTENSE = 'pifarl';
+  en: { t: { p: 'Present', i: 'Imperfect', f: 'Future', a: 'Aorist', r: 'Perfect', l: 'Pluperfect', t: 'Future perfect' }, v: { a: 'Active', m: 'Middle', p: 'Passive', mp: 'Middle/Passive' },
+        m: { i: 'Ind.', s: 'Subj.', o: 'Opt.', m: 'Imp.' }, pn: ['1 sg.', '2 sg.', '3 sg.', '1 pl.', '2 pl.', '3 pl.'], du: ['1 du.', '2 du.', '3 du.'], inf: 'Infinitive', ptc: 'Participle',
+        note: 'Grey forms are not found in the corpus (Attic prose: Thucydides, Lysias, Isocrates, Plato, Xenophon, Demosthenes) and are generated from the attested stems or from the principal parts in Weisman’s dictionary. The dual is shown only where a text of the site has it.', only: 'Only the finite forms and infinitives that stand in the texts of this site; there is no full paradigm of this verb here.', h: 'Conjugation' },
+  ru: { t: { p: 'Настоящее', i: 'Имперфект', f: 'Будущее', a: 'Аорист', r: 'Перфект', l: 'Плюсквамперфект', t: 'Будущее совершенное' }, v: { a: 'Действ.', m: 'Средний', p: 'Страдат.', mp: 'Средне-страд.' },
+        m: { i: 'Изъяв.', s: 'Сосл.', o: 'Желат.', m: 'Повел.' }, pn: ['1 ед.', '2 ед.', '3 ед.', '1 мн.', '2 мн.', '3 мн.'], du: ['1 дв.', '2 дв.', '3 дв.'], inf: 'Инфинитив', ptc: 'Причастие',
+        note: 'Серым — формы, которых нет в корпусе (аттическая проза: Фукидид, Лисий, Исократ, Платон, Ксенофонт, Демосфен); они образованы от засвидетельствованных основ или от основных форм, приведённых у Вейсмана. Двойственное число показано только там, где оно встречается в текстах сайта.', only: 'Показаны только личные формы и инфинитивы, которые встречаются в текстах сайта; полной таблицы этого глагола нет.', h: 'Спряжение' },
+  ka: { t: { p: 'აწმყო', i: 'იმპერფექტი', f: 'მყოფადი', a: 'აორისტი', r: 'პერფექტი', l: 'პლუსკვამპერფექტი', t: 'futurum exactum' }, v: { a: 'მოქმ.', m: 'საშუალი', p: 'ვნებ.', mp: 'საშუალ-ვნებ.' },
+        m: { i: 'თხრობ.', s: 'კავშ.', o: 'ნატვრ.', m: 'ბრძან.' }, pn: ['1 მხ.', '2 მხ.', '3 მხ.', '1 მრ.', '2 მრ.', '3 მრ.'], du: ['1 ორ.', '2 ორ.', '3 ორ.'], inf: 'ინფინიტივი', ptc: 'მიმღეობა',
+        note: 'ნაცრისფრად — კორპუსში დაუდასტურებელი ფორმები, ნაწარმოები დადასტურებული ფუძეებიდან ან ვეისმანის ლექსიკონის ძირითადი ფორმებიდან. ორობითი რიცხვი ნაჩვენებია მხოლოდ იქ, სადაც ის საიტის ტექსტებში გვხვდება.', only: 'ნაჩვენებია მხოლოდ ის პირიანი ფორმები და ინფინიტივები, რომლებიც საიტის ტექსტებში გვხვდება; ამ ზმნის სრული ცხრილი არ არის.', h: 'უღლება' } };
+const VTENSE = 'pifarlt';
 function vbTenses(V) { return [...VTENSE].filter(t => Object.keys(V).some(k => k[0] === t)); }
 function vbVoices(V, t) { return [...'amp'].filter(v => Object.keys(V).some(k => k[0] === t && k[2] === v)); }
 // tense and voice of a parsed form ("verb: aorist passive participle …")
 function vbSel(V, parse) {
   const p = parse || '';
-  const t = /pluperfect/.test(p) ? 'l' : /future perfect/.test(p) ? 'r' : /perfect/.test(p) ? 'r' : /imperfect/.test(p) ? 'i' : /future/.test(p) ? 'f' : /aorist/.test(p) ? 'a' : /present/.test(p) ? 'p' : null;
+  const t = /pluperfect/.test(p) ? 'l' : /future perfect/.test(p) ? 't' : /perfect/.test(p) ? 'r' : /imperfect/.test(p) ? 'i' : /future/.test(p) ? 'f' : /aorist/.test(p) ? 'a' : /present/.test(p) ? 'p' : null;
   const T = vbTenses(V), tt = T.includes(t) ? t : T[0];
   const vv = /passive/.test(p) && !/middle/.test(p) ? 'p' : /middle/.test(p) ? 'm' : /active/.test(p) ? 'a' : null;
   if (vv && (VBY.get(V) || []).some(B => Object.keys(B).some(k => k.length === 3 && k[0] === t && k[2] === vv))) return { t: tt, v: vv };   // the by-form has this tense in this voice: εἶμι under ἀπέρχομαι
@@ -1084,7 +1084,7 @@ function vbSel(V, parse) {
   return { t: tt, v: Vs.includes(vv) ? vv : (vv === 'm' && Vs.includes('p') && 'af'.includes(tt)) ? 'p' : Vs[0] };
 }
 // layout after the usual conjugators: one voice at a time, all moods in order, each tense as a block
-const VMOOD = [['i', 'Ὁριστική', 'pifarl'], ['s', 'Ὑποτακτική', 'par'], ['o', 'Εὐκτική', 'pfar'], ['m', 'Προστακτική', 'par'], ['n', 'Ἀπαρέμφατον', 'pfar'], ['p', 'Μετοχή', 'pfar']];
+const VMOOD = [['i', 'Ὁριστική', 'pifarlt'], ['s', 'Ὑποτακτική', 'par'], ['o', 'Εὐκτική', 'pfart'], ['m', 'Προστακτική', 'par'], ['n', 'Ἀπαρέμφατον', 'pfart'], ['p', 'Μετοχή', 'pfar']];
 const VMN = { en: { i: 'indicative', s: 'subjunctive', o: 'optative', m: 'imperative', n: 'infinitive', p: 'participle', mp: 'middle/passive' },
   ru: { i: 'изъявительное', s: 'сослагательное', o: 'желательное', m: 'повелительное', n: 'инфинитив', p: 'причастие', mp: 'средне-страд.' },
   ka: { i: 'თხრობითი', s: 'კავშირებითი', o: 'ნატვრითი', m: 'ბრძანებითი', n: 'ინფინიტივი', p: 'მიმღეობა', mp: 'საშუალ-ვნებ.' } };
@@ -1096,7 +1096,8 @@ function verbParHTML(id) {
   const v = Vs.includes(S0.v) ? S0.v : Vs[0];
   const hasP = Vs.includes('p');
   // for the passive, present/imperfect/perfect/pluperfect share the middle forms
-  const grp = (t, m) => V[t + m + v] ? [V[t + m + v], false] : (v === 'p' && 'pirl'.includes(t) && V[t + m + 'm']) ? [V[t + m + 'm'], true] : [null, false];
+  const grp = (t, m) => V[t + m + v] ? [V[t + m + v], false] : (v === 'p' && 'pirlt'.includes(t) && V[t + m + 'm']) ? [V[t + m + 'm'], true] : [null, false];
+  const dual = (t, m, shared) => V[t + m + (shared ? 'm' : v) + 'd'] || '';   // the dual of a group, only where the table has it: 1st|2nd|3rd person
   const vlab = x => x === 'm' && !hasP ? X.v.mp : X.v[x];
   let gen = false;
   const fm = w => w.split('/').map(y => { const g = y[0] === '*'; if (g) gen = true; const f = g ? y.slice(1) : y;
@@ -1115,7 +1116,8 @@ function verbParHTML(id) {
           ['m', 'f', 'n'].filter(g2 => !(x.imp && g2 !== 'n')).map((g2, j) => `<span class="${x.att['mfn'.indexOf(g2) * 12] ? '' : 'rc'}${plainAcc(x.R[g2].sg[0]) === me ? ' me' : ''}">${esc(x.R[g2].sg[0])}</span>`).join(', ') + '</button></div>').join('');
         if (rows.includes(' rc')) gen = true;
       }
-      else rows = g.split('|').map((w, i) => w ? `<div><span class="pr">${esc(X.pn[i])}</span> ${fm(w)}</div>` : '').join('');
+      else rows = g.split('|').map((w, i) => w ? `<div><span class="pr">${esc(X.pn[i])}</span> ${fm(w)}</div>` : '').join('') +
+        dual(t, m, shared).split('|').map((w, i) => w ? `<div class="du"><span class="pr">${esc(X.du[i])}</span> ${fm(w)}</div>` : '').join('');
       if (!rows.replace(/<[^>]+>/g, '').trim()) continue;
       blocks += `<div class="cjt"><div class="cjh">${esc(X.t[t])}${shared ? `<small>= ${esc(MN.mp)}</small>` : ''}</div>${rows}</div>`;
     }
@@ -1205,7 +1207,7 @@ const PX = () => PTX[S.lang] || PTX.en;
 // the card's table button: a finite verb opens its conjugation, a participle (or a noun, adjective) its declension
 const PARV = { en: 'Conjugation table', ru: 'Парадигма', ka: 'პარადიგმა' };
 const parLabel = () => curVerb && !(VST.pd && VST.pd.pv) ? (PARV[S.lang] || PARV.en) : t().par;
-const PDU = ['τώ', 'τοῖν'];   // the Attic dual article, one form for the three genders
+const PDU = ['τὼ', 'τοῖν'];   // the Attic dual article, one form for the three genders (grave: a word follows it)
 // the variants of one participle key: [{R (declension), att (36 booleans), note, m}]
 const PVC = new Map();
 function ptcVars(V, lem, k) {
@@ -1311,7 +1313,7 @@ function ptcDeclHTML(id) {
       const n = occ[c] ? occ[c][0] : 0, att = x.att[c] || n > 0, d = R.doubt[`${g}.${nm}.${r}`];
       if (!att) grey = true; if (d) dbt = true;
       const art = nm === 'du' ? PDU[r] : ART[g][base + r];
-      h += `<td class="${att ? '' : 'rc'}${c === P0.cell ? ' me' : ''}${n ? ' pocc' : ''}"${n ? ` data-vp="${id}" data-pc="${c}"` : ''}${d ? ` title="${esc(X.dbt)}"` : ''}><span class="art">${art}</span> <span lang="grc">${esc(PTCD.show(w))}</span>${d ? '<sup>?</sup>' : ''}${n ? `<sup class="pn">${n}</sup>` : ''}</td>`;
+      h += `<td class="${att ? '' : 'rc'}${c === P0.cell ? ' me' : ''}${n ? ' pocc' : ''}"${n ? ` data-vp="${id}" data-pc="${c}"` : ''}${d ? ` title="${esc(X.dbt)}"` : ''}>${artSpan(art)}<span lang="grc">${esc(PTCD.show(w))}</span>${d ? '<sup>?</sup>' : ''}${n ? `<sup class="pn">${n}</sup>` : ''}</td>`;
     }
     h += '</tr>';
   }
@@ -1401,6 +1403,9 @@ function nounInfo(lem, form) {
   });
 }
 // article by gender: sg N G D A V, pl N G D A V (vocative with ὦ)
+// ὦ before a vocative is the interjection (a particle), not a form of the article: marked so, and named in its title
+const VOC = { en: 'ὦ: interjection before the vocative, not a form of the article', ru: 'ὦ — междометие при звательном падеже, а не форма артикля', ka: 'ὦ — შორისდებული წოდებითთან, არა არტიკლის ფორმა' };
+const artSpan = x => x === 'ὦ' ? `<span class="art voc" title="${esc(VOC[S.lang] || VOC.en)}">ὦ</span> ` : `<span class="art">${x}</span> `;
 const ART = {
   m: ['ὁ', 'τοῦ', 'τῷ', 'τὸν', 'ὦ', 'οἱ', 'τῶν', 'τοῖς', 'τοὺς', 'ὦ'],
   f: ['ἡ', 'τῆς', 'τῇ', 'τὴν', 'ὦ', 'αἱ', 'τῶν', 'ταῖς', 'τὰς', 'ὦ'],
@@ -1409,10 +1414,10 @@ const ART = {
 function paradigmHTML(n0, form0) {
   const { n, form } = n0 ? { n: n0, form: form0 } : curNoun; const F = n[3].split('|'), st = n[4], me = form ? plainAcc(form) : null;
   const hasPl = F.slice(5).some(Boolean);
-  const A = n[2] === 'mf' ? ART.m.map((x, i) => x === ART.f[i] ? x : `${x}/${ART.f[i]}`) : ART[n[2]], art = i => A ? `<span class="art">${A[i]}</span> ` : '';
+  const A = n[2] === 'mf' ? ART.m.map((x, i) => x === ART.f[i] ? x : `${x}/${ART.f[i]}`) : ART[n[2]], art = i => A ? artSpan(A[i]) : '';
   const cell = i => F[i] ? `<td class="${st[i] === 'g' || st[i] === 'd' ? 'rc' : ''}${F[i].split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${art(i)}${esc(F[i])}</td>` : '<td>—</td>';
   const DU = n[5] ? n[5].split('|') : null, ds = n[6] || '', dI = [0, 1, 1, 0, 0];
-  const dcell = c => { const w = DU[dI[c]]; return w ? `<td class="${ds[dI[c]] === 'g' ? 'rc' : ''}${plainAcc(w) === me ? ' me' : ''}"><span class="art">${c === 4 ? 'ὦ' : dI[c] ? 'τοῖν' : 'τὼ'}</span> ${esc(w)}</td>` : '<td>—</td>'; };
+  const dcell = c => { const w = DU[dI[c]]; return w ? `<td class="${ds[dI[c]] === 'g' ? 'rc' : ''}${plainAcc(w) === me ? ' me' : ''}">${artSpan(c === 4 ? 'ὦ' : dI[c] ? 'τοῖν' : 'τὼ')}${esc(w)}</td>` : '<td>—</td>'; };
   let h = `<table><tr><th></th><th>${esc(t().sg)}</th>${hasPl ? `<th>${esc(t().pl)}</th>` : ''}${DU ? `<th>${esc(t().du)}</th>` : ''}</tr>`;
   for (let c = 0; c < 5; c++) h += `<tr><th>${esc(t().cases[c])}</th>${cell(c)}${hasPl ? cell(c + 5) : ''}${DU ? dcell(c) : ''}</tr>`;
   h += '</table>';

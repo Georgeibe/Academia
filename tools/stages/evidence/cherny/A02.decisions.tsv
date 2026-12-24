@@ -1,0 +1,5 @@
+#id	verdict	reference (FILE:KEY)	note	fp of the passage when decided	what the program reported then (hash)	run after which it was decided
+print:cherny-2:2:120.1:5551:d387f7	accepted	tools/text_corrections.tsv:cherny-2|120.1|ἀπήει πάλιν	ι subscript restored after the printed page (print_checks.tsv cherny-2 120.1, p. 154); our OCR had lost it	fe61078769f1	ac558ec5dcb7	b2ad2894295e
+print:cherny-3:3:16.1:932:51d5b5	accepted	tools/text_corrections.tsv:cherny-3|16.1|πρέσβεις ἐξήτουν	ι subscript restored after the printed page (print_checks.tsv cherny-3 16.1, p. 186); our OCR had lost it	f6a90108d036	10a914b4f0c3	b2ad2894295e
+chg:greek:2:120.1:d7d02a470e95	accepted	tools/text_corrections.tsv:cherny-2|120.1|ἀπήει πάλιν	the one change of this section: ἀπήει → ἀπῄει, proved on the page	fe61078769f1	e3b0c44298fc	b2ad2894295e
+chg:greek:3:16.1:bc1574622097	accepted	tools/text_corrections.tsv:cherny-3|16.1|πρέσβεις ἐξήτουν	the one change of this section: ἐξήτουν → ἐξῄτουν, proved on the page	f6a90108d036	e3b0c44298fc	b2ad2894295e

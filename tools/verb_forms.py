@@ -3,7 +3,7 @@
 (tools/table_check.py makes the comparison; participles: tools/ptc_occ.py). It decides nothing: the table can be wrong, or incomplete, or the card.
 Never add a form to a table because it was found here; look it up first.
 Counted as the same form: grave for acute, the accent an enclitic throws back, movable ν (only where Smyth 134 allows it: table_check.movable), elision, the by-forms of tools/verbs/byforms.tsv, and
-the spellings of SPELL below (documented, no second paradigm). Not compared: the dual (the tables do not show it).
+the spellings of SPELL below (documented, no second paradigm). The dual is compared where the table has the dual of that group (key + 'd'); elsewhere it is counted apart, not compared.
 The rest is grouped (class = what is missing, not who is wrong):
   no table        the verb has no paradigm            no group     the whole tense and mood is missing from it
   empty cell      the tense is there, not this person  other form   the cell has another form (second stem, dialect, wrong table or wrong card)
@@ -50,8 +50,8 @@ def encl(form, cell, key=''):
     return unaccented(form, cell, key) or any(el and len(f) > 1 and re.sub('[ιεαο]ν?$', '', c) in (f, re.sub('θ$', 'τ', f), re.sub('φ$', 'π', f)) for c in C)
 def judge(form, lemma, parse, T):
     """None = in its cell; 'dual' = not compared; else (class, cells beside it)"""
-    if ' dual' in parse: return 'dual', ''
     c = T.cells(lemma, parse)
+    if ' dual' in parse and c is None: return 'dual', ''          # compared only where the table has the dual of that group
     if c is None: return 'no table', ''
     C, want = c; cell = ' / '.join(filter(None, (C.get(k, '') for k in want)))
     if any(same(form, C.get(k, ''), k) or spelled(form, C.get(k, ''), lemma, k) or lemma in ENCL and encl(form, C.get(k, ''), k) for k in want): return None

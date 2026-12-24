@@ -466,5 +466,24 @@ try:
         rem, A = base(['λόγος', 'καί', 'λόγος'], 'scs'); w('data/t.json', PT2(['λόγος', 'λόγος', 'καί', 'λόγος'], R, 'λόγος [λόγος] καί λόγος'), A); w('tools/text_corrections.tsv', 't|1.1|λόγος καί|λόγος [λόγος] καί|omission|Burnet|print|after λόγος#1: λόγος\n', A); w('tools/stages/token_changes.tsv', LED(*led), A); rc, out = pub(A); return rc, out, tip(rem)
     rc, out, tp = insmem('s-co', ONE.replace('#2', '#3')); ok('R11 repeated form, a word inserted before it: the line names the third → pushed', rc == 0 and tp == 'my change', out)
     rc, out, tp = insmem('s-co', ONE); ok('R11 … a line with the old number allows nothing', rc == 1 and tp == 'init', out)
+    # S study texts (Dec 24, 2026): their Greek is in neither GLAUx nor Perseus; A01 and A02 compare it with the base transcription (the text at the
+    # legacy cutoff) and every word that differs needs a line of text_corrections.tsv and the printed page in print_checks.tsv. Read-only on the site's data.
+    if '--new' not in sys.argv:
+        os.environ.pop('ANAGNOSIS_ROOT', None); sys.path.insert(0, here); import importlib; ST = importlib.import_module('stages')
+        if ST.git('cat-file', '-e', f"{ST.registry().get('legacy_cutoff')}^{{commit}}").returncode: print('SKIP group S: the cutoff commit is not in this clone')
+        else:
+            tc, pc = ST.study_evidence('cherny-2', '2:120.1', 'ἀπῄει'); ok('S a change proved by its correction line and the printed page', bool(tc and pc), (tc, pc))
+            tc, pc = ST.study_evidence('cherny-2', '2:120.1', 'ἀπήεις'); ok('S another reading than the correction and the page give: no proof', not tc and not pc)
+            tc, pc = ST.study_evidence('cherny-2', '2:121.1', 'ἀπῄει'); ok('S the same reading in another section: no proof', not tc and not pc)
+            d = json.load(open(os.path.join(here, '..', 'data', 'cherny-2.json'), encoding='utf8')); X = ST.Part('2:', 'cherny-2', d, '')
+            D, n = ST.study_diff(X); ok('S the iota subscript is a difference of its own (ἀπήει → ἀπῄει found)', any(a == 'ἀπήει' and b == 'ἀπῄει' for _, a, b, _ in D) and n == len(d['W']), D)
+            i = next(k for k, x in enumerate(d['W']) if x[0] == 'πάλιν'); d['W'][i][0] = 'πάλιν·'; d['W'][i + 6][0] = d['W'][i + 6][0] + 'ς'
+            D2, _ = ST.study_diff(X); ok('S two words changed without proof are both found', len(D2) == len(D) + 2, D2)
+            old = ST.parts; ST.parts = lambda w_: [('2:', 'cherny-2', d)]
+            try: err, m = ST.chk_study_print('cherny')
+            finally: ST.parts = old
+            ok('S the gate check refuses a change without correction line and page, and only that', len(err) == 4 and all('ἀπῄει' not in e for e in err), err)
+            err, m = ST.chk_study_print('cherny'); ok('S the corrections of Cherny II 120.1 and III 16.1 pass the gate check', not err and m > 0, err)
+            ok('S a text of another profile is not asked', ST.chk_study_print('anabasis') == ([], 0))
 finally: shutil.rmtree(T, ignore_errors=True)
 print(f'stage gate: {"FAIL" if fails else "ok"} ({N[0]} cases)'); [print('  FAIL', f) for f in fails]; sys.exit(1 if fails else 0)
