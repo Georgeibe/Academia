@@ -137,6 +137,7 @@ _NEW = json.load(open(os.path.join(here, 'lemma_new.json'), encoding='utf-8'))
 _ALL = {}
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
+    if not isinstance(d, dict): continue   # data/sources.json is a list
     for l in d.get('L', []):
         _ALL.setdefault(unicodedata.normalize('NFC', l[0]), l)
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
@@ -327,6 +328,7 @@ for _l in open(os.path.join(here, 'heading_fixes.tsv'), encoding='utf-8'):   # l
         if _p: _POS_FIX[_k] = _p
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
+    if not isinstance(d, dict): continue   # data/sources.json is a list
     ch = [l for l in d.get('L', []) if (l[0] in _HEAD_FIX and l[1] != _HEAD_FIX[l[0]]) or (l[0] in _POS_FIX and l[2] != _POS_FIX[l[0]])]
     for l in ch:
         l[1] = _HEAD_FIX.get(l[0], l[1]); l[2] = _POS_FIX.get(l[0], l[2])
@@ -673,6 +675,7 @@ _MG = {unicodedata.normalize('NFC', k): unicodedata.normalize('NFC', v) for k, v
 _ALL = {}
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
+    if not isinstance(d, dict): continue   # data/sources.json is a list
     for l in d.get('L', []):
         if l[5]:
             _ALL.setdefault(unicodedata.normalize('NFC', l[0]), l)
@@ -1062,6 +1065,7 @@ import lemma_entries
 _ALLE = {}
 for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
+    if not isinstance(d, dict): continue   # data/sources.json is a list
     if isinstance(d, dict):
         for l in d.get('L', []):
             k = unicodedata.normalize('NFC', l[0])
