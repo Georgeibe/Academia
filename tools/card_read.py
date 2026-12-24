@@ -146,10 +146,11 @@ def flags(t, d):
             else: continue
             if convention(d, tok, q[0], i['what']): continue
             out.append((at.get(tok, '?'), i['id'], tok, WHY.get((t, q[0], tok), i['what'].split(' | ')[0])))
-    import table_check as T
+    import table_check as T, nominal_forms as NF
+    V = NF.decided()
     global TB; TB = globals().get('TB') or T.Tables()
     for r in T.check(t, TB)[1]:
-        if r[6] in ('CELL', 'ABSENT'): out.append((at.get(r[2], '?'), f'table:{t}:{r[2] + 1}:{r[3]}', r[2], f'table of {r[4]}: ' + ('form stands in other cells: ' + r[7] if r[6] == 'CELL' else 'form not in the table; ' + r[7])))
+        if r[6] in ('CELL', 'ABSENT') and not NF.settled(r, V): out.append((at.get(r[2], '?'), f'table:{t}:{r[2] + 1}:{r[3]}', r[2], f'table of {r[4]}: ' + ('form stands in other cells: ' + r[7] if r[6] == 'CELL' else 'form not in the table; ' + r[7])))
     return sorted(out, key=lambda r: r[2])
 WHY = {}
 def reports(t):

@@ -1,10 +1,10 @@
 {
- "commit": "47aa6d44",
+ "commit": "75c9e88f",
  "data": {
-  "parmenides.json": "d0a3617ddef3"
+  "parmenides.json": "9b44fcca3f32"
  },
- "date": "2026-12-24",
- "items_sha": "c5a4cf9eb1eb",
+ "date": "2026-12-25",
+ "items_sha": "0c9d84203f2c",
  "mode": "full",
  "producers": [
   {
@@ -24,10 +24,10 @@
     "parmenides": {
      "checked": 15698,
      "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/parmenides.json /tmp/anagnosis_stages/371493dc878c/parmenides/A06/parmenides/morph.tsv",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 15698,
-     "key": "3603d33479d3",
+     "key": "6de786aa4536",
      "log_sha": "467342034747"
     }
    },
@@ -39,7 +39,7 @@
      "sha": "e80cd1182116"
     }
    },
-   "run_id": "21936c5bfc5e",
+   "run_id": "13a2572c0eab",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -64,11 +64,11 @@
     "parmenides": {
      "checked": 15698,
      "cmd": "LEMSIX_TEXTS=parmenides LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/parmenides/A06/parmenides/lem.tsv && LEMSIX_TEXTS=parmenides LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/parmenides/A06/parmenides/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/parmenides/A06/parmenides/lem.tsv /tmp/anagnosis_stages/371493dc878c/parmenides/A06/parmenides/lem_flagged.tsv",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 15698,
-     "key": "b050367af92f",
-     "log_sha": "0a1163984062"
+     "key": "3abe613a2cd7",
+     "log_sha": "5760976b95a8"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -79,7 +79,7 @@
      "sha": "da6c3dafd916"
     }
    },
-   "run_id": "21936c5bfc5e",
+   "run_id": "13a2572c0eab",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -90,7 +90,7 @@
    }
   }
  ],
- "run_id": "21936c5bfc5e",
+ "run_id": "13a2572c0eab",
  "snapshot": {
   "cards": {
    "126.1": "0bdc53192b31",
@@ -136,7 +136,7 @@
    "134.3": "2c2269d7b3a8",
    "134.4": "c5c451608102",
    "134.5": "19797ee5252f",
-   "135.1": "02f15629296a",
+   "135.1": "fcf28f7f5c84",
    "135.2": "29272128dec3",
    "135.3": "dd27bc40aca6",
    "135.4": "203c189cd842",

@@ -41,6 +41,11 @@ def decided():
     """tools/nominal_variants.tsv: (lemma, form, parse) → kind. A form that is right though its cell does not have it (epic, Doric, crasis, the accent of an edition …). Kind OPEN is no decision: the form stays in the list of suspects"""
     p = os.path.join(R, 'tools/nominal_variants.tsv'); return {tuple(l.split('\t')[:3]): l.split('\t')[3] for l in open(p, encoding='utf8') if l.strip() and l[0] != '#'} if os.path.exists(p) else {}
 SEEN = set()      # every (lemma, form, parse) that its table does not have, decided or not
+def settled(r, V=None):
+    """a row of table_check.check whose form is right though its cell does not have it: by a rule (explained) or by a decision (nominal_variants.tsv). For card_read.py: no question for a reader"""
+    if r[5].startswith('verb') or r[6] not in ('CELL', 'ABSENT'): return False
+    V = decided() if V is None else V; cells = r[7][len('cell has: '):] if r[6] == 'ABSENT' else ''
+    return bool(cells and explained(r[3], r[4], cells)) or V.get((r[4], norm(r[3]), r[5]), 'OPEN') != 'OPEN'
 def survey(texts):
     V = {k: v for k, v in decided().items() if v != 'OPEN'}; T = Tables(); n = collections.Counter(); out = {}; none = collections.Counter()
     for t in texts:
