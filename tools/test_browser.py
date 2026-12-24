@@ -256,6 +256,16 @@ async def features(b, vw, name):
         if not me or any(not x.endswith('ἄλλο') for x in me) or any(re.search('ἄλλον.*ἄλλην.*ἄλλον', x, re.S) for x in rows): F(f'ἄλλο: table {me} {rows[:5]}')
         await pg.screenshot(path=f'/tmp/w4/allos_{vw[0]}.png') if os.environ.get('SHOT') else None
         await pg.keyboard.press('Escape')
+    # εἶμι supplies the present of ἀπέρχομαι: the card of ἄπιμεν opens that verb in the active, with the table of ἄπειμι and never that of ἄπειμι "be away"; λέγω shows both aorists
+    for route, word, need, no in (('#anabasis-1-3', 'ἄπιμεν', ['ἀπίασι', 'supplied by εἶμι'], ['ἄπεστι', 'ἄπεσμεν']), ('#anabasis-1-2', 'ἐπῇσαν', ['ἐπῄεσαν', 'ἐπίασι'], ['ἐπῆσαν']), ('#anabasis-1-3', 'ἔλεξε', ['εἶπεν', 'λέξω'], [])):
+        await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
+        if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
+        await pg.locator('#par').click(); await pg.wait_for_timeout(700); me = await pg.locator('#pd .cjt .me').all_inner_texts(); box = await pg.locator('#pd').inner_text()
+        if word not in me or any(x not in box for x in need) or any(x in box for x in no) or '*' in box: F(f'{word}: marked {me}, in the box {[x for x in need if x not in box]} missing, {[x for x in no if x in box]} wrong')
+        if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the paradigm is wider than the screen')
+        await pg.screenshot(path=f'/tmp/w4/eimi_{vw[0]}_{word}.png') if os.environ.get('SHOT') else None
+        await pg.keyboard.press('Escape')
+    await pg.goto(BASE + '#anabasis-1-1'); await pg.wait_for_selector('#text .w')      # the text remembers its page: back to the first
     # a hand annotation that was also read by AI shows both, and stays a hand annotation
     await pg.goto(BASE + '#crito'); await pg.wait_for_selector('#text .w'); D_ = json.load(open(os.path.join(ROOT, 'data/crito.json'), encoding='utf8')); i_ = D_['Q'].index('m')
     await pg.evaluate("i => { const e = document.querySelector(`#text .w[data-i='${i}']`); e.scrollIntoView({block: 'center'}); e.click(); }", i_ + 1); await pg.wait_for_timeout(500); prov = await pg.locator('#prov').inner_text()

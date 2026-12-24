@@ -39,7 +39,7 @@ All finite forms of ἀποκτείνω in the texts now stand in their cells.
 
 Suggested order: εἶμι and its compounds (one table, four fifths of the words without a table); λέγω with ἔλεξα; the optatives (one rule); verbs in -μι (the generator makes no present for them); then the rest, the places where the form differs before those where a cell is empty.
 
-Beside these, 129 cells where the generator put a form of the corpus in place of its own (`pending/verb_cells_from_corpus.tsv`); 15 look like another verb, tense or voice (πλήσσω with forms of πλάττω, ἀποδείκνυμι with forms of ἀποδέχομαι, δύω with δύνησθε). Not touched.
+Beside these, 129 cells where the generator put a form of the corpus in place of its own (`pending/verb_cells_from_corpus.tsv`, decided since: `tools/verbs/cell_fixes.tsv`); 15 look like another verb, tense or voice (πλήσσω with forms of πλάττω, ἀποδείκνυμι with forms of ἀποδέχομαι, δύω with δύνησθε). Not touched.
 
 ## Corrected before publication (owner's instruction of 24 December, 15:07)
 - **ἄλλος**: the generator (`tools/adj/gen.py`) took it for an adjective in -ος, -η, -ον. It is declined like αὐτός: ἄλλο, "never ἄλλον" (Smyth 335), and has no vocative in the masculine singular (Smyth 327). Written in `tools/adj/manual.py`; `tools/adj/build.py --only LEMMA` makes a table anew, `--check` (in `test_table_check.py`) proves that the tables written by hand are in the data. 607 words open this table. Its forms were grey, because GLAUx calls ἄλλος a pronoun; now they are marked as found.
