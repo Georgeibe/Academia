@@ -56,6 +56,6 @@ Tests: group S of `test_stages.py`, 55 cases (wrong old reading, part of a word,
 A text whose GLAUx or Gorman file is missing, empty or cut off is BLOCKED: every one is named, exit code 3, nothing is written for any text. Before, it was passed over and kept old statuses. Tests in `test_provenance.py`.
 
 ## V. Checks
-On commit c8088cd4: `tools/check.sh` 29 of 29 passed, none left out; stage gate ok with the report of that very run; `semdiff` and `key_check` against `main` (the published third audit): 0 undeclared.
+On commit 7786b026 (the whole branch; after it only this sentence was changed): `tools/check.sh` 29 of 29 passed, none left out; stage gate ok with the report of that very run; `semdiff` and `key_check` against `main` (the published third audit): 0 undeclared.
 Memorabilia A06 run again with Morpheus and Lemming over 36,147 words: PASS; Mem. 1.2.58 ἧσο (Il. 2.200) decided: Morpheus has the same person and mood of ἧμαι and names the tense perfect, which is the convention for this verb's stem; the card (present imperative) stays.
 Not published: the owner has not given the word for this branch.
