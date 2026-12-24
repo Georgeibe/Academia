@@ -16,15 +16,24 @@ def norm(s):
     s = U.normalize('NFD', s.replace('\u0300', '\u0301')).replace('\u0300', '\u0301').lower().rstrip('’ʼ\'').replace('(ν)', '').replace('*', '')
     p = [i for i, c in enumerate(s) if c in '\u0301\u0342']; s = s[:p[1]] + s[p[1] + 1:] if len(p) > 1 else s
     return U.normalize('NFC', s)
-def same(form, cell):
+def movable(short, key):
+    """may ν be added to this form (Smyth 134)? key = the cell: pia2 (3rd singular), dat.p, m.dat.p …; '' = unknown, then no.
+    -σι: 3rd singular and plural of a verb, dative plural; -ε: 3rd singular; ἐστί; ᾔει, and -ει of the pluperfect. Never: ἔλυσα(ν), ἐποίει (134 b), ἀρετή(ν), ἄλλο(ν)"""
+    s = strip(short); v = re.fullmatch(r'([a-z])([a-z])[a-z](\d)', key)
+    if v: return v[3] in '25' and s.endswith(('σι', 'ξι', 'ψι')) or v[3] == '2' and (s.endswith(('ε', 'εστι', 'ηει', 'ηιει')) or v[1] == 'l' and s.endswith('ει'))
+    return bool(re.search(r'(^|\.)dat\.p$', key)) and s.endswith(('σι', 'ξι', 'ψι'))
+def same(form, cell, key=''):
     f = norm(form); el = form[-1] in '’ʼ\''
     for c in re.split(r'[/,]', cell):
         c = norm(c.strip())
         if not c: continue
-        if f == c or f == c + 'ν' or f + 'ν' == c: return True
+        if f == c or f == c + 'ν' and movable(c, key) or f + 'ν' == c and movable(f, key): return True
         if el and strip(c)[:-1] == strip(f)[:len(strip(c)) - 1] and len(strip(c)) - len(strip(f)) in (1, 2): return True
         if el and strip(f)[-1:] in 'φθχ' and strip(c)[:-2] == strip(f)[:-1]: return True
     return False
+def unaccented(form, cell, key):
+    """an enclitic without its accent: the same letters, ν only where it is movable"""
+    f = strip(norm(form)); return any(f == c or f == c + 'ν' and movable(c, key) or f + 'ν' == c and movable(f, key) for c in (strip(norm(x)) for x in re.split('[/,]', cell) if x))
 def strip(s): return ''.join(c for c in U.normalize('NFD', s) if not U.combining(c))
 class Tables:
     def __init__(t):
@@ -79,8 +88,8 @@ def check(text, T):
         c = T.cells(L[0], P)
         if c is None: out.append((text, at.get(i + 1, at.get(i, '?')), i, w[0], L[0], P, 'NOTABLE', '')); continue
         n += 1; C, want = c
-        if any(same(w[0], C.get(k, '')) or L[0] in ENCL and strip(norm(w[0])).rstrip('ν') in [strip(norm(x)).rstrip('ν') for x in re.split('[/,]', C.get(k, ''))] for k in want): continue
-        hit = [k for k, x in C.items() if x and same(w[0], x)]
+        if any(same(w[0], C.get(k, ''), k) or L[0] in ENCL and unaccented(w[0], C.get(k, ''), k) for k in want): continue
+        hit = [k for k, x in C.items() if x and same(w[0], x, k)]
         out.append((text, at.get(i + 1, '?'), i, w[0], L[0], P, 'CELL' if hit else 'ABSENT', ' '.join(hit[:8]) or 'cell has: ' + ' / '.join(C.get(k, '') for k in want)))
     return n, out
 if __name__ == '__main__':

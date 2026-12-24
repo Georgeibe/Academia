@@ -248,6 +248,14 @@ async def features(b, vw, name):
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F('the by-form makes the page wider than the screen')
         await pg.screenshot(path=f'/tmp/w4/byform_{vw[0]}.png') if os.environ.get('SHOT') else None
         await pg.keyboard.press('Escape')
+    # ἄλλος: the neuter is ἄλλο, in the table the card opens
+    await pg.goto(BASE + '#anabasis-1'); await pg.wait_for_selector('#text .w')
+    if not await click_word(pg, 'ἄλλο'): F('Anab. I: ἄλλο not found')
+    else:
+        await pg.locator('#par').click(); await pg.wait_for_timeout(700); me = await pg.locator('#pd .me').all_inner_texts(); rows = await pg.locator('#pd tr').all_inner_texts()
+        if not me or any(not x.endswith('ἄλλο') for x in me) or any(re.search('ἄλλον.*ἄλλην.*ἄλλον', x, re.S) for x in rows): F(f'ἄλλο: table {me} {rows[:5]}')
+        await pg.screenshot(path=f'/tmp/w4/allos_{vw[0]}.png') if os.environ.get('SHOT') else None
+        await pg.keyboard.press('Escape')
     # a hand annotation that was also read by AI shows both, and stays a hand annotation
     await pg.goto(BASE + '#crito'); await pg.wait_for_selector('#text .w'); D_ = json.load(open(os.path.join(ROOT, 'data/crito.json'), encoding='utf8')); i_ = D_['Q'].index('m')
     await pg.evaluate("i => { const e = document.querySelector(`#text .w[data-i='${i}']`); e.scrollIntoView({block: 'center'}); e.click(); }", i_ + 1); await pg.wait_for_timeout(500); prov = await pg.locator('#prov').inner_text()

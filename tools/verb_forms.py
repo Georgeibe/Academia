@@ -2,7 +2,7 @@
 """Every finite verb form and infinitive of the texts against the paradigm its card opens: the form must stand in the cell the card's parse names
 (tools/table_check.py makes the comparison; participles: tools/ptc_occ.py). It decides nothing: the table can be wrong, or incomplete, or the card.
 Never add a form to a table because it was found here; look it up first.
-Counted as the same form: grave for acute, the accent an enclitic throws back, movable ν, elision, the by-forms of tools/verbs/byforms.tsv, and
+Counted as the same form: grave for acute, the accent an enclitic throws back, movable ν (only where Smyth 134 allows it: table_check.movable), elision, the by-forms of tools/verbs/byforms.tsv, and
 the spellings of SPELL below (documented, no second paradigm). Not compared: the dual (the tables do not show it).
 The rest is grouped (class = what is missing, not who is wrong):
   no table        the verb has no paradigm            no group     the whole tense and mood is missing from it
@@ -15,18 +15,11 @@ usage: verb_forms.py            compare with the known list; exit 1 = a mismatch
        verb_forms.py --list LEMMA"""
 import collections, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from table_check import Tables, same as _same, norm, strip, ENCL, R
+from table_check import Tables, same, unaccented, norm, strip, ENCL, R
 KNOWN, EXC = os.path.join(R, 'tools/verbs/form_known.tsv'), os.path.join(R, 'tools/verbs/form_exceptions.tsv')
 CLASSES = ('no table', 'no group', 'empty cell', 'other form', 'accent', 'other cell')
 # spelling, not another form: old Attic ξυν-, ἐς-; ττ/σσ, ρρ/ρσ; 2nd singular middle -ει/-ῃ (Smyth 628); pluperfect -ειν/-η, -ει (Smyth 701); augment ηυ/ευ, ει (Smyth 435); κάω, κλάω (Smyth 396); θέλω beside ἐθέλω
 SPELL = [(r'^ξυ', 'συ'), (r'^ες(?=[βπτκφ])', 'εις'), ('ττ', 'σσ'), ('ρρ', 'ρσ'), (r'ῃ$', 'ει'), (r'ειν$', 'η'), (r'(?<=[κλ])α(?=[ωοει])', 'αι'), ('^ηυ', 'ευ'), ('^θελ', 'εθελ')]
-def same(form, cell):
-    """table_check.same, but ν is movable only after ε, ι (and η: ᾔδη, ᾔδην): ἔλυσαν is not the 1st person ἔλυσα"""
-    f = norm(form)
-    for c in re.split('[/,]', cell):
-        n = norm(c); a, b = sorted((f, n), key=len)
-        if c and _same(form, c) and not (a + 'ν' == b and strip(a)[-1:] not in ('ε', 'ι', 'η')): return True
-    return False
 def soft(s):
     """without accents, one spelling for each pair of SPELL"""
     s = ''.join(c for c in __import__('unicodedata').normalize('NFD', norm(s)) if c == '\u0345' or not __import__('unicodedata').combining(c)).replace('η\u0345', 'ῃ').replace('\u0345', '')
@@ -35,20 +28,20 @@ def soft(s):
 def spelled(form, cell):
     """the accent must be right except where the spelling itself moves it"""
     return any(c and soft(c) == soft(form) and strip(norm(c)).rstrip('ν') != strip(norm(form)).rstrip('ν') for c in re.split('[/,]', cell))
-def encl(form, cell):
+def encl(form, cell, key=''):
     """the accent left out (enclitics); ἔστ’ and ἔσθ’ for ἐστί(ν)"""
     f = strip(norm(form)); el = form[-1] in '’ʼ\''; C = [strip(norm(c)) for c in re.split('[/,]', cell) if c]
-    return any(c.rstrip('ν') == f.rstrip('ν') or el and len(f) > 1 and re.sub('[ιεαο]ν?$', '', c) in (f, re.sub('θ$', 'τ', f), re.sub('φ$', 'π', f)) for c in C)
+    return unaccented(form, cell, key) or any(el and len(f) > 1 and re.sub('[ιεαο]ν?$', '', c) in (f, re.sub('θ$', 'τ', f), re.sub('φ$', 'π', f)) for c in C)
 def judge(form, lemma, parse, T):
     """None = in its cell; 'dual' = not compared; else (class, cells beside it)"""
     if ' dual' in parse: return 'dual', ''
     c = T.cells(lemma, parse)
     if c is None: return 'no table', ''
     C, want = c; cell = ' / '.join(filter(None, (C.get(k, '') for k in want)))
-    if any(same(form, C.get(k, '')) or spelled(form, C.get(k, '')) or lemma in ENCL and encl(form, C.get(k, '')) for k in want): return None
-    hit = [k for k, x in C.items() if x and same(form, x)]
+    if any(same(form, C.get(k, ''), k) or spelled(form, C.get(k, '')) or lemma in ENCL and encl(form, C.get(k, ''), k) for k in want): return None
+    hit = [k for k, x in C.items() if x and same(form, x, k)]
     if hit: return 'other cell', ' '.join(hit[:6])
-    if any(encl(form, C.get(k, '')) for k in want): return 'accent', cell
+    if any(encl(form, C.get(k, ''), k) for k in want): return 'accent', cell
     if cell: return 'other form', cell
     return ('empty cell' if any(k[:3] == w[:3] for k, x in C.items() if x for w in want) else 'no group'), ''
 def texts():

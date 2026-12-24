@@ -21,7 +21,7 @@ LSJ: ἀποκτείνυμι or ἀποκτίννυμι ("the former is the more
 All finite forms of ἀποκτείνω in the texts now stand in their cells.
 
 ## Forms of the texts against the paradigms
-`tools/verb_forms.py`, `tools/test_verb_forms.py` (in `check.sh`). 85,882 finite forms and infinitives; 82,823 in their cell; 176 duals not compared; **2,883 words = 1,675 forms of 898 verbs** are not in their table. This is no count of errors: most tables are incomplete, not wrong. The list is `tools/verbs/form_known.tsv`; a new difference stops the check.
+`tools/verb_forms.py`, `tools/test_verb_forms.py` (in `check.sh`). 85,882 finite forms and infinitives; 82,823 in their cell; 176 duals not compared; **2,883 words = 1,675 forms of 898 verbs** (after the corrections below: 2,870, 1,672, 898) are not in their table. This is no count of errors: most tables are incomplete, not wrong. The list is `tools/verbs/form_known.tsv`; a new difference stops the check.
 
 | class | forms | words | verbs | examples |
 |---|---|---|---|---|
@@ -41,8 +41,9 @@ Suggested order: εἶμι and its compounds (one table, four fifths of the word
 
 Beside these, 129 cells where the generator put a form of the corpus in place of its own (`pending/verb_cells_from_corpus.tsv`); 15 look like another verb, tense or voice (πλήσσω with forms of πλάττω, ἀποδείκνυμι with forms of ἀποδέχομαι, δύω with δύνησθε). Not touched.
 
-## Found on the way, not touched
-- **The neuter of ἄλλος is ἄλλον in `data/adjs.json`; it must be ἄλλο.** 597 words open this table. `table_check.py` did not see it, because it takes a final ν for movable after any vowel (`verb_forms.py` does not).
+## Corrected before publication (owner's instruction of 24 December, 15:07)
+- **ἄλλος**: the generator (`tools/adj/gen.py`) took it for an adjective in -ος, -η, -ον. It is declined like αὐτός: ἄλλο, "never ἄλλον" (Smyth 335), and has no vocative in the masculine singular (Smyth 327). Written in `tools/adj/manual.py`; `tools/adj/build.py --only LEMMA` makes a table anew, `--check` (in `test_table_check.py`) proves that the tables written by hand are in the data. 607 words open this table. Its forms were grey, because GLAUx calls ἄλλος a pronoun; now they are marked as found.
+- **Movable ν** (`table_check.movable`): only -σι of the 3rd person and the dative plural, -ε of the 3rd singular, ἐστί, ᾔει and -ει of the pluperfect (Smyth 134), by the cell the card names. The old rule took any final ν for movable and hid, besides ἄλλο: ἦν δ’ ἐγώ (ἠμί had ἦ for "said I" and "said he", 135 words), ἦ "I was", ἃν = ἃ ἄν (Cyr. 2.1.27), the accusatives Ἀντισθένην, Παλαμήδην, Γανυμήδην. Corrected with their sections of Smyth.
 
 ## Status on the cards
 `provenance.py` did not know the ledger of `card_read.py`: it gave "checked by AI" only for a word's own line in `token_fixes.tsv` or a text of `review_log.tsv`. A card two readers had read and left as it was kept "automatic, not further checked". Now it takes the sections that `card_read.py` counts as confirmed from the kept answers for the cards as they are now: new status `r`, and `AR` (the words read), shown beside a hand annotation or a correction. The source (S) is untouched, "checked by a person" (h) still needs a line of `review_human.tsv`. `test_provenance.py` counts anew and fails if a word has the status without the proof, or a changed card keeps it.

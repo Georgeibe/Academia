@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""tools/table_check.py (form of a card against the cell of its table): cases that must pass and cases that must be found."""
+import json, os, subprocess, sys
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import table_check as t
+fails = []; n = 0
+def ok(name, x):
+    global n; n += 1
+    if not x: fails.append(name)
+# movable ν: after the endings of Smyth 134 only
+for f, c, k, want in (('λύουσιν', 'λύουσι', 'pia5', 1), ('τίθησιν', 'τίθησι', 'pia2', 1), ('ἔλυσεν', 'ἔλυσε', 'aia2', 1), ('λέλυκεν', 'λέλυκε', 'ria2', 1), ('ἐστὶν', 'ἐστί', 'pia2', 1), ('ἐστὶ', 'ἐστίν', 'pia2', 1), ('ᾔειν', 'ᾔει', 'iia2', 1), ('ᾔδειν', 'ᾔδει', 'lia2', 1),
+                      ('λύσειεν', 'λύσειε', 'aoa2', 1), ('πᾶσιν', 'πᾶσι', 'm.dat.p', 1), ('φύλαξιν', 'φύλαξι', 'dat.p', 1), ('Ἀθήνησιν', 'Ἀθήνησι', 'dat.p', 1),
+                      ('ἔλυσαν', 'ἔλυσα', 'aia0', 0), ('ἔλυσα', 'ἔλυσαν', 'aia5', 0), ('ἐποίειν', 'ἐποίει', 'iia2', 0), ('λύειν', 'λύει', 'pia2', 0), ('ἦν', 'ἦ', 'iia0', 0), ('λύοιμεν', 'λύοιμε', 'poa3', 0), ('ἔλυεν', 'ἔλυε', 'iia4', 0), ('λύουσιν', 'λύουσι', 'pia4', 0),
+                      ('ἀρετήν', 'ἀρετή', 'nom.s', 0), ('ἀρετή', 'ἀρετήν', 'acc.s', 0), ('ἄλλο', 'ἄλλον', 'n.acc.s', 0), ('ἄλλον', 'ἄλλο', 'n.nom.s', 0), ('πόλιν', 'πόλι', 'voc.s', 0), ('τισὶν', 'τισί', 'm.dat.p', 1), ('πᾶσιν', 'πᾶσι', 'm.acc.p', 0), ('πᾶσιν', 'πᾶσι', '', 0)):
+    ok(f'ν: {f} in a cell with {c} ({k or "cell unknown"})', t.same(f, c, k) == bool(want))
+for f, c, k, want in (('εἰσιν', 'εἰσί', 'pia5', 1), ('φησιν', 'φησί', 'pia2', 1), ('ἦν', 'ἦ', 'iia0', 0)): ok(f'enclitic {f} / {c}', t.unaccented(f, c, k) == bool(want))
+# the tables themselves
+T = t.Tables(); c = lambda l, p: T.cells(l, p)
+for form, l, p, want in (('ἄλλο', 'ἄλλος', 'adjective: nominative singular neuter', 1), ('ἄλλο', 'ἄλλος', 'adjective: accusative singular neuter', 1), ('ἄλλο', 'ἄλλος', 'adjective: vocative singular neuter', 1), ('ἄλλον', 'ἄλλος', 'adjective: accusative singular neuter', 0), ('ἄλλον', 'ἄλλος', 'adjective: nominative singular neuter', 0),
+                         ('ἄλλον', 'ἄλλος', 'adjective: accusative singular masculine', 1), ('ἄλλοι', 'ἄλλος', 'adjective: vocative plural masculine', 1), ('ἄλλε', 'ἄλλος', 'adjective: vocative singular masculine', 0), ('ἕτερον', 'ἕτερος', 'adjective: nominative singular neuter', 1),
+                         ('ἦν', 'ἠμί', 'verb: imperfect active indicative, 1st person singular', 1), ('ἦ', 'ἠμί', 'verb: imperfect active indicative, 3rd person singular', 1), ('ἦ', 'ἠμί', 'verb: imperfect active indicative, 1st person singular', 0), ('ἦ', 'εἰμί', 'verb: imperfect active indicative, 1st person singular', 1), ('ἦν', 'εἰμί', 'verb: imperfect active indicative, 1st person singular', 1), ('ἦ', 'εἰμί', 'verb: imperfect active indicative, 3rd person singular', 0),
+                         ('ἴσθι', 'εἰμί', 'verb: present active imperative, 2nd person singular', 1)):
+    C, w = c(l, p); ok(f'{l}, {p}: {form}', any(t.same(form, C.get(k, ''), k) for k in w) == bool(want))
+A = T.a['ἄλλος']; ok('ἄλλος: found forms are not grey', A[3][0] == 'a' and A[5][0] == 'a' and A[5][3] == 'a')
+ok('ἄλλον stands nowhere in the neuter of ἄλλος', 'ἄλλον' not in A[2].split('|'))
+r = subprocess.run([sys.executable, os.path.join(H, 'adj', 'build.py'), '--check'], capture_output=True, text=True); ok('tables written by hand (adj/manual.py) are in data/adjs.json: ' + r.stdout[-200:], r.returncode == 0)
+for f in fails: print('FAIL', f)
+print(f'tables against cards: {n} cases; FAIL: {len(fails)}'); sys.exit(1 if fails else 0)
