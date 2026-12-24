@@ -1,17 +1,17 @@
 {
- "commit": "ffaa306e",
+ "commit": "bf7f128a",
  "data": {
-  "cyropaedia-1.json": "3aac8680c003",
-  "cyropaedia-2.json": "b3a0e8ce5162",
-  "cyropaedia-3.json": "37521370a468",
-  "cyropaedia-4.json": "d1728c50697c",
-  "cyropaedia-5.json": "3585c8063d0d",
-  "cyropaedia-6.json": "bbba61f963ea",
-  "cyropaedia-7.json": "6c07f200492e",
-  "cyropaedia-8.json": "d5a855a3e5a5"
+  "cyropaedia-1.json": "d110acd28c08",
+  "cyropaedia-2.json": "85b2f1d4e9a1",
+  "cyropaedia-3.json": "c0486f1ee6f0",
+  "cyropaedia-4.json": "d625ea9beee7",
+  "cyropaedia-5.json": "8c684150834c",
+  "cyropaedia-6.json": "e1a97660a4bb",
+  "cyropaedia-7.json": "04574b2e987e",
+  "cyropaedia-8.json": "48e263eb7d58"
  },
- "date": "2026-12-24",
- "items_sha": "a3233fe6baaa",
+ "date": "2026-12-25",
+ "items_sha": "b56f625d7565",
  "mode": "delta",
  "producers": [
   {
@@ -38,7 +38,7 @@
     "cyropaedia-1": {
      "checked": 128,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-1",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 128,
      "key": null,
@@ -47,7 +47,7 @@
     "cyropaedia-2": {
      "checked": 118,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-2",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 118,
      "key": null,
@@ -56,7 +56,7 @@
     "cyropaedia-3": {
      "checked": 144,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-3",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 144,
      "key": null,
@@ -65,7 +65,7 @@
     "cyropaedia-4": {
      "checked": 177,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-4",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 177,
      "key": null,
@@ -74,7 +74,7 @@
     "cyropaedia-5": {
      "checked": 225,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-5",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 225,
      "key": null,
@@ -83,7 +83,7 @@
     "cyropaedia-6": {
      "checked": 153,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-6",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 153,
      "key": null,
@@ -92,7 +92,7 @@
     "cyropaedia-7": {
      "checked": 196,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-7",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 196,
      "key": null,
@@ -101,7 +101,7 @@
     "cyropaedia-8": {
      "checked": 268,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-8",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 268,
      "key": null,
@@ -144,11 +144,11 @@
      "sha": "435f98004952"
     }
    },
-   "run_id": "b3c71dbed752",
+   "run_id": "7619e3b0c02a",
    "sources": {}
   }
  ],
- "run_id": "b3c71dbed752",
+ "run_id": "7619e3b0c02a",
  "snapshot": {
   "cards": {
    "1:1.1": "922d94d3982a",
@@ -1489,7 +1489,7 @@
    "8:6.13": "59b9851cbca7",
    "8:6.14": "37ccdcc23d0c",
    "8:6.15": "9ace588cf023",
-   "8:6.16": "4c06a5a05599",
+   "8:6.16": "8180e60bdb6f",
    "8:6.17": "3bb513095ce7",
    "8:6.18": "31d2b4d9a93a",
    "8:6.19": "ef648adda1b8",

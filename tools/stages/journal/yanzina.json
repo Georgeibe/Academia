@@ -500,21 +500,21 @@
    "checked": {
     "new_lemmas": 778
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "counts": {
-    "accepted": 62,
+    "accepted": 63,
     "fixed": 0,
-    "found": 62,
+    "found": 63,
     "unresolved": 0
    },
    "data": {
-    "yanzina.json": "4fd6135da380"
+    "yanzina.json": "1004e2117064"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "1739241742a9",
+   "date": "2026-12-25",
+   "decisions_sha": "0f05a250c9a4",
    "evidence": "tools/stages/evidence/yanzina/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "7c4e694466da",
+   "items_sha": "1fe8a88a0755",
    "mode": "delta",
    "producers": [
     {
@@ -536,12 +536,12 @@
        "sha": "abd5e366fae5"
       }
      },
-     "run_id": "c7ed59f9efdd",
+     "run_id": "b38e27eaa2a2",
      "sources": {}
     }
    ],
-   "receipt_sha": "88081c735ac6",
-   "reports_confirmed": "2026-12-24T23:42:50",
+   "receipt_sha": "8f5bcc5a16b0",
+   "reports_confirmed": "2026-12-25T00:59:15",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -773,7 +773,7 @@
      "λανθάνω": "b5657ca20992",
      "λεύσσω": "95c40fa5ad82",
      "λιβόνοτος": "0c3ec896c056",
-     "λιμός": "c054efdb6283",
+     "λιμός": "634cceab7c04",
      "λοιδορέω": "328ad75cf648",
      "λοιδορία": "eff0389b025a",
      "λοιπός": "604d8c820015",
@@ -1824,11 +1824,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 452
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "yanzina.json": "4fd6135da380"
+    "yanzina.json": "1004e2117064"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/yanzina/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -1840,7 +1840,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "1bc0f5f0815b",
+   "log_sha": "1c264d03ef66",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -2098,7 +2098,7 @@
      "πάντα": "f462cfa17d40",
      "πάντων": "99900db7da4f",
      "πάρεργον": "4f5606a17e32",
-     "πέρδιξ": "ce9ff1d6526b",
+     "πέρδιξ": "51c9edd6700f",
      "πέρσαι": "1d0a29e37c3e",
      "παιδεία": "b1e55cd7693b",
      "παιδεύετε": "228248c9804b",
@@ -2320,11 +2320,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "yanzina.json": "4fd6135da380"
+    "yanzina.json": "1004e2117064"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/yanzina/A11.log",
    "exits": {
     "paradigms": 0,
@@ -2342,7 +2342,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "08c5ac74671c",
+   "log_sha": "d4bcc518b0b9",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -2806,7 +2806,7 @@
      "πέμπτος": "86987d6de86b",
      "πέμπω": "c3899b853e51",
      "πέρας": "fd542d3b0c57",
-     "πέρδιξ": "4b49c6d69e15",
+     "πέρδιξ": "862da25fe838",
      "πέτομαι": "8f384cf16d9f",
      "πίνω": "c6ceff9973e0",
      "πίστις": "df5af956b4fa",
@@ -2884,7 +2884,7 @@
      "στρατεύω": "161c47cd0a55",
      "στρατηγός": "2d10882ff934",
      "στρατός": "ea9b83b5afde",
-     "στρουθός": "e3956ac736e2",
+     "στρουθός": "0e59f70d9390",
      "συγχέω": "8edf8021f15c",
      "συμβαίνω": "45b2573f9b89",
      "συμβουλεύω": "f578cc471399",
@@ -3177,7 +3177,7 @@
    "checked": {
     "grammar": 213
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "counts": {
     "accepted": 12,
     "fixed": 0,
@@ -3185,9 +3185,9 @@
     "unresolved": 0
    },
    "data": {
-    "yanzina.json": "4fd6135da380"
+    "yanzina.json": "1004e2117064"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "decisions_sha": "cfcb2fcee4c2",
    "evidence": "tools/stages/evidence/yanzina/A12.decisions.tsv",
    "imports": {},
@@ -3231,7 +3231,7 @@
     }
    ],
    "receipt_sha": "cb4983c6b91d",
-   "reports_confirmed": "2026-12-24T23:46:51",
+   "reports_confirmed": "2026-12-25T01:01:21",
    "rules": {
     "tools/token_fixes.tsv": "394a62eb05e8"
    },

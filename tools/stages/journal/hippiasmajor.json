@@ -1818,21 +1818,21 @@
    "checked": {
     "new_lemmas": 905
    },
-   "commit": "49532016",
+   "commit": "bf7f128a",
    "counts": {
-    "accepted": 69,
+    "accepted": 72,
     "fixed": 0,
-    "found": 69,
+    "found": 72,
     "unresolved": 0
    },
    "data": {
-    "hippiasmajor.json": "59802a45d3d7"
+    "hippiasmajor.json": "c9d282f8a002"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "7e313700741c",
+   "date": "2026-12-25",
+   "decisions_sha": "1ea558249caf",
    "evidence": "tools/stages/evidence/hippiasmajor/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "9304f99ba045",
+   "items_sha": "54f7d0dc3b08",
    "mode": "delta",
    "producers": [
     {
@@ -1854,12 +1854,12 @@
        "sha": "23e035e95e6a"
       }
      },
-     "run_id": "add3e6e91458",
+     "run_id": "f1ed838ba0ab",
      "sources": {}
     }
    ],
-   "receipt_sha": "71bae9421a14",
-   "reports_confirmed": "2026-12-24T15:39:06",
+   "receipt_sha": "640ff49f5cff",
+   "reports_confirmed": "2026-12-25T00:59:08",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -1873,7 +1873,7 @@
      "Ζῆθος": "5fc1458ae5e0",
      "Θαλῆς": "eaa75a66fde1",
      "Θεσσαλία": "607fea81f3b5",
-     "Κέως": "cb209259f906",
+     "Κέως": "8f7280facd52",
      "Λάκων": "087f91e879b2",
      "Λακεδαίμων": "9be1a0f70cd9",
      "Λακεδαιμόνιος": "e8c39bc8a055",
@@ -2745,7 +2745,7 @@
      "ὄζω": "4829b5490e37",
      "ὄνομα": "a759bbc86778",
      "ὄργανον": "a065c54aaa44",
-     "ὄρτυξ": "2fa9350c0dcc",
+     "ὄρτυξ": "010d31fd99f1",
      "ὄχημα": "9fe55fe51d54",
      "ὄψις": "f18296551e3c",
      "ὄψον": "96c26765396e",
@@ -2776,7 +2776,7 @@
      "ὑπόδημα": "a7639f004116",
      "ὑπόθεσις": "bd5512bcaace",
      "ὕστερος": "39ab66431d36",
-     "ὗς": "f7de1120f80b",
+     "ὗς": "5c7261f86aec",
      "ὠφέλεια": "662728acbe86",
      "ὠφέλιμος": "bb4d41efd22c",
      "ὠφελέω": "12b968701f0d",
@@ -3099,13 +3099,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 9703
+    "syntax": 9702
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "hippiasmajor.json": "c3e4fb6ef7f1"
+    "hippiasmajor.json": "c9d282f8a002"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/hippiasmajor/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3117,7 +3117,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "d256349cd958",
+   "log_sha": "8b34412864a6",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -3536,9 +3536,9 @@
      "οχήματα": "5b1baf800c42",
      "ού": "5746bec693cf",
      "οῖα": "8a0de5c0a4e6",
-     "οῖν": "d41837561ca8",
+     "οῖν": "293e0893546c",
      "οῖον": "713f1b384d4e",
-     "οῖς": "9fdbaf08615a",
+     "οῖς": "4891ab0adbc1",
      "οῖόν": "7689e5660aa5",
      "οῦ": "4ac46be0abf6",
      "οῦσι": "b686eb09f629",
@@ -3735,7 +3735,7 @@
      "υπερέχῃ": "ac7b67370ade",
      "υποδήματα": "3a1a6575f634",
      "υστέρῳ": "6b10b7459c8f",
-     "υός": "a87c3bc012ce",
+     "υός": "8f03cb4d664e",
      "φέροντα": "f1ef92918b9c",
      "φήσω": "743947ce28ca",
      "φίλων": "7f0415a5bb0d",
@@ -3782,7 +3782,6 @@
      "όπερ": "2e8c8f38e676",
      "όργανα": "1dd6012d86cf",
      "όρος": "56bbeadedb66",
-     "όρτυγα": "820d8cec79f0",
      "ός": "850daeb8cb7a",
      "όσα": "af932d6ee605",
      "όσον": "8716bef06f0f",
@@ -4195,11 +4194,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "hippiasmajor.json": "c3e4fb6ef7f1"
+    "hippiasmajor.json": "c9d282f8a002"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/hippiasmajor/A11.log",
    "exits": {
     "paradigms": 0,
@@ -4217,7 +4216,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "fa10e0230d7b",
+   "log_sha": "950834d221c4",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5251,7 +5250,7 @@
      "ὄζω": "4cbc07445b69",
      "ὄνομα": "1acba783ec9c",
      "ὄργανον": "691b61c7a31d",
-     "ὄρτυξ": "7dc9c3acec66",
+     "ὄρτυξ": "d8999660eed9",
      "ὄχημα": "30a4997d57c3",
      "ὄψις": "2286da407a4a",
      "ὄψον": "87b6b217c414",

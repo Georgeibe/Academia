@@ -4058,21 +4058,21 @@
    "checked": {
     "new_lemmas": 1989
    },
-   "commit": "49532016",
+   "commit": "bf7f128a",
    "counts": {
-    "accepted": 140,
+    "accepted": 142,
     "fixed": 0,
-    "found": 140,
+    "found": 142,
     "unresolved": 0
    },
    "data": {
-    "theaetetus.json": "1e20e702163e"
+    "theaetetus.json": "12901ef6f9e4"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "43fd5334f64a",
+   "date": "2026-12-25",
+   "decisions_sha": "23020194301e",
    "evidence": "tools/stages/evidence/theaetetus/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "6979506af3c6",
+   "items_sha": "e0e94dd11b1f",
    "mode": "delta",
    "producers": [
     {
@@ -4094,12 +4094,12 @@
        "sha": "b990af68f2f4"
       }
      },
-     "run_id": "a7710151fe1e",
+     "run_id": "3765f5d9d4f0",
      "sources": {}
     }
    ],
-   "receipt_sha": "95ff60fd5095",
-   "reports_confirmed": "2026-12-24T15:39:10",
+   "receipt_sha": "854545a11a2d",
+   "reports_confirmed": "2026-12-25T00:59:14",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -4115,7 +4115,7 @@
      "Θρᾷσσα": "3f3ef2d3d17a",
      "Καλλίας": "7f4244285c98",
      "Κυρήνη": "22eadb3fcb31",
-     "Κόρινθος": "fd3a2bc00492",
+     "Κόρινθος": "e67a4eb17807",
      "Λακεδαίμων": "9be1a0f70cd9",
      "Λακεδαιμόνιος": "e8c39bc8a055",
      "Λυσίμαχος": "0ded38bdc99a",
@@ -6131,7 +6131,7 @@
      "ὕπερον": "5a4966735f8e",
      "ὕπνος": "f140d077a36c",
      "ὕστερος": "39ab66431d36",
-     "ὗς": "f7de1120f80b",
+     "ὗς": "5c7261f86aec",
      "ὠδίνω": "818862c5f52a",
      "ὠδίς": "4c4c16c032c5",
      "ὠφέλεια": "662728acbe86",
@@ -6918,13 +6918,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 25591
+    "syntax": 25592
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "theaetetus.json": "db6a4f28a7a6"
+    "theaetetus.json": "12901ef6f9e4"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/theaetetus/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -6936,7 +6936,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "23e0f12142e7",
+   "log_sha": "9c66804ac943",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -7319,6 +7319,7 @@
      "γένος": "14e726f2360a",
      "γέροντες": "0f3a63acfa9a",
      "γίγνῃ": "20f52ce4e37f",
+     "γείτων": "ffac3a16bf09",
      "γεγονός": "eae325cedc1a",
      "γεγονότα": "d769ac1029d1",
      "γεγονότος": "b54d97763ac6",
@@ -7759,7 +7760,7 @@
      "κοινῶν": "333ec359a3d6",
      "κομψότατον": "92735e467260",
      "κοπρῶδες": "f7a2cf3a574a",
-     "κορίνθου": "30113844d77c",
+     "κορίνθου": "de55cf81fc66",
      "κορυφαίων": "49ff7f66cd7c",
      "κούφων": "70b1afffbea4",
      "κοῦφα": "773e057761a5",
@@ -7968,7 +7969,7 @@
      "οῖα": "8a0de5c0a4e6",
      "οῖον": "713f1b384d4e",
      "οῖος": "f434c64cd956",
-     "οῖς": "9fdbaf08615a",
+     "οῖς": "4891ab0adbc1",
      "οῖσπερ": "a7c81f5d0b7f",
      "οῖόν": "7689e5660aa5",
      "οῦ": "4ac46be0abf6",
@@ -8378,7 +8379,7 @@
      "υστέρων": "aa32b28ed1eb",
      "υφαιρῇ": "a44c00d5c115",
      "υψηλοῦ": "1590318b4080",
-     "υός": "a87c3bc012ce",
+     "υός": "8f03cb4d664e",
      "φάσματα": "a0d9a8913208",
      "φάτταν": "66a7eaa05710",
      "φήσω": "743947ce28ca",
@@ -8504,7 +8505,7 @@
      "ῇα": "f48946d15ae2",
      "ῇπερ": "5862ebedd726",
      "ῖριν": "848b4dd3cbb4",
-     "ῦς": "745991e5989c",
+     "ῦς": "7cfc1f4eecd8",
      "ῶ": "6a7ef36d52ae",
      "ῶν": "cc6b6a6153c1",
      "ῶνπερ": "644e83b69dea",
@@ -9511,11 +9512,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "theaetetus.json": "db6a4f28a7a6"
+    "theaetetus.json": "12901ef6f9e4"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/theaetetus/A11.log",
    "exits": {
     "paradigms": 0,
@@ -9533,7 +9534,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "7873de3059bc",
+   "log_sha": "ca55e4c69181",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -10233,7 +10234,7 @@
      "γέρων": "9348655637d8",
      "γίγνομαι": "eb9bf8210fc3",
      "γαλήνη": "c7f7d806cf41",
-     "γείτων": "f3d8d9657a20",
+     "γείτων": "1fbff5457b06",
      "γελάω": "78234c01d16e",
      "γενεαλογέω": "ab4007446578",
      "γεννάω": "3679ec66c720",
@@ -11855,7 +11856,7 @@
      "ὕπερον": "e91a2361257b",
      "ὕπνος": "a64221fda5d7",
      "ὕστερος": "4a52de217c1c",
-     "ὗς": "5b75970df3f9",
+     "ὗς": "63f200d4c586",
      "ὠδίνω": "ac5a02812d8a",
      "ὠδίς": "75630ce9531d",
      "ὠφέλεια": "62b8ac6e99a7",

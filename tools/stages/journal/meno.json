@@ -1988,21 +1988,21 @@
    "checked": {
     "new_lemmas": 904
    },
-   "commit": "49532016",
+   "commit": "bf7f128a",
    "counts": {
-    "accepted": 76,
+    "accepted": 77,
     "fixed": 0,
-    "found": 76,
+    "found": 77,
     "unresolved": 0
    },
    "data": {
-    "meno.json": "889ce0371fc9"
+    "meno.json": "74b9a81aa1d3"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "7313b47ae585",
+   "date": "2026-12-25",
+   "decisions_sha": "664e5c86ee18",
    "evidence": "tools/stages/evidence/meno/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "8c5be7f1fdde",
+   "items_sha": "c3a31b331e79",
    "mode": "delta",
    "producers": [
     {
@@ -2024,12 +2024,12 @@
        "sha": "6d6ccb867d5c"
       }
      },
-     "run_id": "0b2419c88b42",
+     "run_id": "d0252d41e3d4",
      "sources": {}
     }
    ],
-   "receipt_sha": "77aed429589b",
-   "reports_confirmed": "2026-12-24T15:39:07",
+   "receipt_sha": "785cc218fe0e",
+   "reports_confirmed": "2026-12-25T00:59:10",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -2254,7 +2254,7 @@
      "λαμβάνω": "b015554e39d1",
      "λανθάνω": "b5657ca20992",
      "λευκός": "6a6f6b9363ca",
-     "λιμός": "c054efdb6283",
+     "λιμός": "634cceab7c04",
      "λογίζομαι": "151590d6f219",
      "λογισμός": "0c0d43044f2b",
      "λοιπός": "604d8c820015",
@@ -3330,13 +3330,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 11129
+    "syntax": 11130
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "meno.json": "16eee891876a"
+    "meno.json": "74b9a81aa1d3"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/meno/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3348,7 +3348,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "7703c5542ed3",
+   "log_sha": "0d3e269d2aa3",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "c0ffe67e42e3",
@@ -3511,6 +3511,7 @@
      "βλαβερά": "24bc3b660c28",
      "βραχύ": "fd12c6eea7ab",
      "γεγονότα": "d769ac1029d1",
+     "γειτόνων": "de26a648cb38",
      "γεωμέτραι": "570aa669bf43",
      "γεωμετρίας": "684aad1f63a7",
      "γιγνομένων": "c249615654d9",
@@ -3787,7 +3788,7 @@
      "ού": "5746bec693cf",
      "οῖον": "713f1b384d4e",
      "οῖος": "f434c64cd956",
-     "οῖς": "9fdbaf08615a",
+     "οῖς": "4891ab0adbc1",
      "οῖόν": "7689e5660aa5",
      "οῦ": "4ac46be0abf6",
      "πάντα": "f462cfa17d40",
@@ -4539,11 +4540,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "meno.json": "16eee891876a"
+    "meno.json": "74b9a81aa1d3"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/meno/A11.log",
    "exits": {
     "paradigms": 0,
@@ -4561,7 +4562,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "95c13a7fc785",
+   "log_sha": "ccf516f6bb8c",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -4938,7 +4939,7 @@
      "βραχύς": "12a6dc1cf3b3",
      "γένεσις": "df7e87217974",
      "γίγνομαι": "eb9bf8210fc3",
-     "γείτων": "f3d8d9657a20",
+     "γείτων": "1fbff5457b06",
      "γελάω": "78234c01d16e",
      "γενναῖος": "964ae3fada9a",
      "γεωμέτρης": "045d06a4ab63",

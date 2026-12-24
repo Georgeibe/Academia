@@ -1,0 +1,50 @@
+# Decisions for tools/noun_gender.py (25 December 2026): where card, table, headword and meaning of a noun rightly differ, each with its ground. Opened for this list: LSJ (Perseus digitisation), Weisman and Cherny (data/weisman.json, data/chdict.json); a place = read in its sentence. AI.
+# lemma<TAB>class<TAB>what<TAB>places (* = all)<TAB>kind<TAB>ground
+στάδιον	card	m	*	heteroclite	plural στάδιοι beside στάδια: LSJ s.v. στάδιον
+σκότος	card	n	*	by-form	σκότος, ους, τό beside σκότος, ου, ὁ: LSJ s.v. σκότος
+σκότος	entry	mn	*	by-form	the headword names both words; the table has the forms of both
+σῖτος	card	n	*	heteroclite	plural σῖτα, τά: LSJ s.v. σῖτος
+δεσμός	card	n	*	heteroclite	plural δεσμά: LSJ s.v. δεσμός, citing Pl. Euthphr. 9a
+θεός	card	f	*	common gender	ἡ θεός, the goddess: read in its places (τῇ θεῷ, Artemis)
+ὄνειρος	card	n	*	heteroclite	ὀνείρατος, ὀνείρατα: LSJ s.v. ὄνειρος
+ὄνειρος	entry	mn	*	heteroclite	the headword names both words
+ἡγεμών	card	f	*	common gender	ὁ, also ἡ: LSJ s.v. ἡγεμών
+ἵππος	card	f	*	common gender	ἡ mare, cavalry: LSJ s.v. ἵππος
+λίθος	card	f	*	common gender	ἡ of a special stone (magnet, touchstone): LSJ s.v. λίθος; ἡ λίθος Pl. Ion 533d
+φύλαξ	card	f	*	common gender	ὁ, also ἡ: LSJ s.v. φύλαξ
+ἡνία	card	n	*	by-form	epic ἡνία, ων, τά: LSJ s.v. ἡνία (A); a verse of the Iliad
+σκύλαξ	card	f	*	common gender	ὁ and ἡ: LSJ s.v. σκύλαξ; αἱ Λάκαιναι σκύλακες
+οἶμος	card	f	*	common gender	ὁ, also ἡ: LSJ s.v. οἶμος; ἁπλῆν οἶμον
+Πάνδημος	card	m	*	common gender	epithet of Eros here, of Aphrodite elsewhere: Ἔρωτα … Πάνδημον
+φθοΐς	card	m	*	by-form	τοὺς φθοῖς, from φθόις, ὁ: LSJ s.v. φθόις, citing Ar. Pl. 677
+φθοΐς	entry	fm	*	by-form	the headword names both words
+Ἀμοργός	card	f	*	text	τῆς Ἀμοργοῦ is what Rouse 74.3 has; LSJ s.v. has ὁ
+Φοῖνιξ	card	f	*	common gender	ὁ, ἡ: LSJ s.v. Φοῖνιξ; γυνὴ Φοῖνιξ
+ἀλώπηξ	card	m	*	text	πρᾶον … ἀλώπεκ’ ἄλλον: masculine by agreement in the verse of Rouse 92.5; LSJ has only ἡ
+ἀρήν	card	f	*	common gender	τῆς χρυσῆς ἀρνός Pl. Plt. 268e
+σύντεχνος	card	f	*	common gender	ὁ, ἡ: LSJ s.v. σύντεχνος, citing this place
+κέγχρος	card	f	*	common gender	παρὰ τὴν κέγχρον Yanzina 7.13; in 4.18 nothing shows the gender; ὁ, also ἡ: LSJ s.v. κέγχρος
+Μυρίανδος	card	m	*	OPEN	nothing in Xenophon or White shows the gender; no dictionary at hand has the name
+Γάνος	entry	f	*	OPEN	nothing in X. An. 7.5.8 shows the gender; the card has the masculine, the headword the feminine; no dictionary at hand has the name
+νόος	headword	νοῦς	*	spelling	Attic contracted form
+πλόος	headword	πλοῦς	*	spelling	Attic contracted form
+Κάϋστρος	headword	Καΰστρου πεδίον	*	spelling	the name stands in our texts only in this phrase
+Ταρσός	headword	Ταρσοί	*	spelling	only the plural in our texts
+Ἰσσός	headword	Ἰσσοί	*	spelling	plural in Xenophon
+ἰχθῦς	headword	ἰχθύς	*	spelling	accent of the usual headword
+τᾶν	headword	ὦ τᾶν	*	spelling	only in this address
+Κόρα	headword	Κόρη	*	spelling	Attic form
+κάσας	headword	κασᾶς	*	spelling	the key is only a key; accent as in the table
+ξενοδοχία	headword	ξενοδοκία	*	spelling	both spellings named
+ἀλοατός	headword	ἁλοητός	*	spelling	both spellings named
+κυανός	headword	κύανος	*	spelling	both accents named
+εὐθύνη	headword	εὔθυνα	*	spelling	both forms named
+Ναίς	headword	Ναΐς	*	spelling	the key is only a key; diaeresis as in the table
+Ὑστάσπης	headword	Ὑστάσπας	*	spelling	form of Xenophon
+Ἀράσπης	headword	Ἀράσπας	*	spelling	form of Xenophon
+Ἀσιαδάτης	headword	Ἀσιαδάτας	*	spelling	form of Xenophon
+Ἀρταβάτης	headword	Ἀρταβάτας	*	spelling	form of Xenophon
+Ἀρβάκης	headword	Ἀρβάκας	*	spelling	form of Xenophon
+Λακεδαίμων	name	two genders in the dictionary	*	one word	Weisman’s ὁ Λ. is Λακεδαιμόνιος, not a second Λακεδαίμων
+Θεσσαλία	name	two genders in the dictionary	*	one word	Weisman’s ὁ Θ. is Θεσσαλός
+Αἴγυπτος	name	two genders in the dictionary	*	one word here	all places read are the country (ἡ); the king and the river (ὁ, Weisman) do not occur in our texts

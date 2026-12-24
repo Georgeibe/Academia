@@ -3347,33 +3347,33 @@
     "stages.py:new_lemmas": "7d199232473b"
    },
    "checked": {
-    "new_lemmas": 1919
+    "new_lemmas": 1920
    },
-   "commit": "49532016",
+   "commit": "bf7f128a",
    "counts": {
-    "accepted": 135,
+    "accepted": 138,
     "fixed": 0,
-    "found": 135,
+    "found": 138,
     "unresolved": 0
    },
    "data": {
-    "statesman.json": "a8ee2f2ea64e"
+    "statesman.json": "118a18283997"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "7999514c7cec",
+   "date": "2026-12-25",
+   "decisions_sha": "19ef7530713a",
    "evidence": "tools/stages/evidence/statesman/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "9683eba6a4e4",
+   "items_sha": "8f9d9cf5f015",
    "mode": "delta",
    "producers": [
     {
-     "checked": 1919,
+     "checked": 1920,
      "cmd": [
       "new_lemmas"
      ],
      "error": "",
      "exit": 0,
-     "expected": 1919,
+     "expected": 1920,
      "found": 282,
      "name": "new_lemmas",
      "parts": {},
@@ -3385,12 +3385,12 @@
        "sha": "02dd2a2244c8"
       }
      },
-     "run_id": "35a396fd5dc5",
+     "run_id": "f52693b69676",
      "sources": {}
     }
    ],
-   "receipt_sha": "f2e96b69ca83",
-   "reports_confirmed": "2026-12-24T15:39:09",
+   "receipt_sha": "fd82f34595d7",
+   "reports_confirmed": "2026-12-25T00:59:14",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -3474,7 +3474,7 @@
      "γένεσις": "4ec8aed4575e",
      "γέννησις": "3323ae4ae378",
      "γένος": "ab3094340a97",
-     "γέρανος": "960df7e01bd7",
+     "γέρανος": "ac27147e1c83",
      "γήϊνος": "f80e9e127782",
      "γίγνομαι": "f1214891828a",
      "γαλήνη": "9aaa950210e0",
@@ -4595,7 +4595,7 @@
      "τροπή": "70e47897477b",
      "τροφή": "f1f20b94cf24",
      "τροφεύς": "ad63e6371d70",
-     "τροφός": "6a54e8116e58",
+     "τροφός": "b5ac63147be9",
      "τρόπος": "21806d10fab8",
      "τρόφιμος": "879cbe80388b",
      "τρῆσις": "d89dfcd862ba",
@@ -4974,7 +4974,7 @@
      "ἄτεχνος": "293a59a4732f",
      "ἄτιμος": "701910bdbfb1",
      "ἄτοπος": "6fbb6b69be21",
-     "ἄτρακτος": "282623bcc79e",
+     "ἄτρακτος": "623738c98135",
      "ἄτρητος": "f08388426583",
      "ἄφεσις": "039daf050b1f",
      "ἄφθονος": "767a41301ba3",
@@ -6003,13 +6003,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 19639
+    "syntax": 19640
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "statesman.json": "d43fd094a3b3"
+    "statesman.json": "118a18283997"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/statesman/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -6021,7 +6021,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "b057e1d913f7",
+   "log_sha": "17fa2a492a92",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "d009776140ca",
@@ -6292,8 +6292,6 @@
      "ασώματα": "71736a41f727",
      "ατάρ": "9e8df384bbb9",
      "αταξίας": "e9ac8b8e467a",
-     "ατράκτους": "8b9c87aec61e",
-     "ατράκτῳ": "191ba90f29d3",
      "ατρήτων": "bd17aabbe695",
      "ατόπους": "1e2c2c02901f",
      "αυθάδη": "771074c43a92",
@@ -6369,6 +6367,7 @@
      "γενόμενα": "43dcdc7e6eea",
      "γενόμενον": "3492b54ff1df",
      "γεράνους": "9e90417eade8",
+     "γεράνων": "27087b0a43ca",
      "γερανοβωτίας": "3b0d4070f669",
      "γεωμετρίας": "684aad1f63a7",
      "γεωμετρικά": "fa4c64ee5835",
@@ -6742,6 +6741,7 @@
      "κοινογενοῦς": "773a8aa7fba6",
      "κοινοῦ": "5499b447cea4",
      "κοινωνίας": "82322907b77b",
+     "κοινωνούς": "70ebe648690e",
      "κοινόν": "ace516284cc4",
      "κοινῇ": "90cf3a035d2e",
      "κοινῶν": "333ec359a3d6",
@@ -6942,7 +6942,7 @@
      "οῖα": "8a0de5c0a4e6",
      "οῖον": "713f1b384d4e",
      "οῖος": "f434c64cd956",
-     "οῖς": "9fdbaf08615a",
+     "οῖς": "4891ab0adbc1",
      "οῖόν": "7689e5660aa5",
      "οῦ": "4ac46be0abf6",
      "οῦσι": "b686eb09f629",
@@ -7308,7 +7308,8 @@
      "τριῶν": "ab9e32e2044b",
      "τροπή": "6ed3813dfee4",
      "τροφή": "570abc939cee",
-     "τροφός": "f05ad4781e54",
+     "τροφόν": "e312bd0112be",
+     "τροφός": "2248f6d7edc1",
      "τρόφιμοι": "749f6e2993b2",
      "τυγχάνῃ": "6aeb653c9085",
      "τό": "f81a34eb11eb",
@@ -8261,11 +8262,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "statesman.json": "d43fd094a3b3"
+    "statesman.json": "118a18283997"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/statesman/A11.log",
    "exits": {
     "paradigms": 0,
@@ -8283,7 +8284,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "b50b495af7c3",
+   "log_sha": "8a19b1b2dcdb",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -8903,7 +8904,7 @@
      "γένεσις": "df7e87217974",
      "γέννησις": "c0c0e20d7df8",
      "γένος": "06d037c1efb5",
-     "γέρανος": "efdd51ff0a02",
+     "γέρανος": "c64912bca662",
      "γήϊνος": "96707b0a0b6d",
      "γίγνομαι": "eb9bf8210fc3",
      "γαλήνη": "c7f7d806cf41",
@@ -8972,7 +8973,7 @@
      "δημοκρατία": "36a8fd34774a",
      "δημοσιεύω": "ceda10bea6ec",
      "διάγω": "5c5fad4e8995",
-     "διάκονος": "38282c0ee3c7",
+     "διάκονος": "7f3d76c9bcea",
      "διάμετρος": "9c1f40f9ed11",
      "διάνημα": "248986974177",
      "διάνοια": "383ef9df984b",
@@ -9231,7 +9232,7 @@
      "κοινοτροφικός": "589b003af489",
      "κοινωνέω": "d859c15efbd6",
      "κοινωνία": "dcae472d751b",
-     "κοινωνός": "b8cff4f318dc",
+     "κοινωνός": "e04c6f5a2627",
      "κοινός": "0e90f6dbee4a",
      "κοινώνησις": "29b98e3c6d20",
      "κολάζω": "7d548ffc9cfe",
@@ -9876,7 +9877,7 @@
      "τροπή": "947730b15578",
      "τροφή": "3bc2de2ced38",
      "τροφεύς": "6293e5de4915",
-     "τροφός": "29594e435cbb",
+     "τροφός": "9af166e2033a",
      "τρόπος": "c6b6d8b569c1",
      "τρόφιμος": "c0479eb38d4f",
      "τρῆσις": "e9f9caf166a1",
@@ -10210,7 +10211,7 @@
      "ἄτεχνος": "0da63df9106d",
      "ἄτιμος": "d4e261cbe393",
      "ἄτοπος": "9bddc3d91361",
-     "ἄτρακτος": "de0ba58391ab",
+     "ἄτρακτος": "7e9ba6222f3c",
      "ἄτρητος": "ba6c4ee3b9df",
      "ἄφεσις": "bb6501d29357",
      "ἄφθονος": "5e8bcd378e86",

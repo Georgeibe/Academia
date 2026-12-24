@@ -33,6 +33,19 @@ for f, l, c, want in (('ὅσπερ', 'ὅς', 'ὅς', '-περ'), ('οὕσπ�
     ok(f'{f} beside {c}: {nf.explained(f, l, c)}, expected {want}', nf.explained(f, l, c) == want)
 for f, c, k, want in (('ἁπλοῦν', 'ἁπλόον', 'ABSENT', 'contracted'), ('ἕτοιμος', 'ἑτοῖμος', 'ABSENT', 'accent'), ('συκῆ', '', 'ABSENT', 'empty table'), ('βασιλῆς', 'βασιλεῖς', 'ABSENT', 'other form'), ('ἄλλον', 'ἄλλο', 'ABSENT', 'other form'), ('πάντες', '', 'CELL', 'other cell')): ok(f'{f}: {nf.kind(f, c, k)}, expected {want}', nf.kind(f, c, k) == want)
 r = subprocess.run([sys.executable, os.path.join(H, 'adj', 'build.py'), '--check'], capture_output=True, text=True); ok('tables written by hand (adj/manual.py) are in data/adjs.json: ' + r.stdout[-200:], r.returncode == 0)
+# gender of card, table and headword; one lemma for a man and a town (tools/noun_gender.py)
+import noun_gender as ng
+C1 = {('Νίνος', 'm'): [('cherny-1', '62.13', 'Νίνος')], ('Νίνος', 'f'): [('cherny-1', '62.13', 'Νῖνον')]}; f1 = ng.findings(C1, {'Νίνος': ('Νίνος', 'Ninus (king of Assyria)')}, {'Νίνος': [2, 'λόγος', 'm']}, {'Νῖνος': 'Νίνος'})
+ok(f'the state published before December 25, 2026 (city under the lemma of the king) is found: {sorted(f1)}', ('card', 'Νίνος', 'f') in f1 and ('name', 'Νίνος', 'two genders in the dictionary') in f1 and ('name', 'Νίνος', 'joined with Νῖνος') in f1)
+f2 = ng.findings({('Νῖνος', 'm'): [('cherny-1', '62.13', 'Νῖνος')], ('Νῖνος²', 'f'): [('cherny-1', '62.13', 'Νῖνον')]}, {'Νῖνος': ('Νῖνος, ου, ὁ', 'Ninus (king of Assyria)'), 'Νῖνος²': ('Νῖνος, ου, ἡ', 'Ninus, i.e. Nineveh (the Assyrian capital)')}, {'Νῖνος': [2, '', 'm'], 'Νῖνος²': [2, '', 'f']}, {'Νίνος': 'Νῖνος'})
+ok(f'two lemmas, king and city: nothing is reported: {f2}', not f2)
+for x, want in (('γείτων, ονος, ὁ/ἡ', {'m', 'f'}), ('Δελφοί, ῶν, οἱ', {'m'}), ('ὁδός, οῦ, ἡ', {'f'}), ('ἄτρακτος, ἡ', {'f'}), ('ὗς', set()), ('σκότος, ου, ὁ (σκότος, ους, τό)', {'m', 'n'})): ok(f'articles of {x}', ng.articles(x) == want)
+for g, tb, want in (('f', 'mf', 1), ('m', 'mf', 1), ('m', 'f', 0), ('', 'f', 1), ('n', 'm', 0), ('f', '', 1)): ok(f'card {g}, table {tb}', ng.agrees(g, tb) == bool(want))
+for x, want in (('Corinth (city in the Peloponnese); also Corinthus, son of Zeus, eponym of the city', {'place', 'person'}), ('Ninus (king of Assyria)', {'person'}), ('Corinth (city in the Peloponnese)', {'place'}), ('a Phoenician', set())): ok(f'meaning {x}: {ng.referents(x)}', ng.referents(x) == want)
+ok('Κόρινθος, Νῖνος stand under two genders in the dictionaries, Σωκράτης does not', ng.entries('Κόρινθος') == {'m', 'f'} and ng.entries('Νῖνος') == {'m', 'f'} and not ng.entries('Σωκράτης'))
+r = subprocess.run([sys.executable, os.path.join(H, 'noun_gender.py'), '--check'], capture_output=True, text=True); ok(f'noun_gender.py --check: {(r.stdout + r.stderr)[-400:]}', r.returncode == 0)
+d_ = json.load(open(os.path.join(os.path.dirname(H), 'data', 'cherny-1.json'), encoding='utf8')); nin = [(w[0], d_['L'][w[1]][0], d_['L'][w[1]][3], d_['P'][w[2]][0]) for w in d_['W'] if w[0] in ('Νῖνος', 'Νῖνον', 'Νίνος')]
+ok(f'Cherny I 62.13: the king and the city: {nin}', [x[:2] for x in nin] == [('Νῖνος', 'Νῖνος'), ('Νῖνον', 'Νῖνος²')] and 'king' in nin[0][2] and 'Nineveh' in nin[1][2] and nin[0][3].endswith('masculine') and nin[1][3].endswith('feminine') and T.n['Νῖνος'][2] == 'm' and T.n['Νῖνος²'][2] == 'f' and T.n['Νῖνος²'][3].split('|')[3] == 'Νῖνον')
 # whole declension tables (nominal paradigms, first stage, Dec 24, 2026)
 import re, unicodedata as U
 run = lambda *a: subprocess.run([sys.executable, *(os.path.join(H, x) if x.endswith('.py') else x for x in a)], capture_output=True, text=True)

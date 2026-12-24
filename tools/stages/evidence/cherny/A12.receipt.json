@@ -1,12 +1,12 @@
 {
- "commit": "ffaa306e",
+ "commit": "bf7f128a",
  "data": {
-  "cherny-1.json": "2c345831b1e6",
-  "cherny-2.json": "8dc572488ab1",
-  "cherny-3.json": "86e3c903a5d0"
+  "cherny-1.json": "66ad1d72af4f",
+  "cherny-2.json": "0037135ff855",
+  "cherny-3.json": "6c8caf7d3566"
  },
- "date": "2026-12-24",
- "items_sha": "59fc60daddd4",
+ "date": "2026-12-25",
+ "items_sha": "d0250abe2f97",
  "mode": "delta",
  "producers": [
   {
@@ -28,7 +28,7 @@
     "cherny-1": {
      "checked": 1012,
      "cmd": "python3 tools/detect_grammar.py cherny-1",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 1012,
      "key": null,
@@ -37,7 +37,7 @@
     "cherny-2": {
      "checked": 515,
      "cmd": "python3 tools/detect_grammar.py cherny-2",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 515,
      "key": null,
@@ -46,7 +46,7 @@
     "cherny-3": {
      "checked": 33,
      "cmd": "python3 tools/detect_grammar.py cherny-3",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 33,
      "key": null,
@@ -69,11 +69,11 @@
      "sha": "c40eb050af8a"
     }
    },
-   "run_id": "60825799044f",
+   "run_id": "9cee25e43072",
    "sources": {}
   }
  ],
- "run_id": "60825799044f",
+ "run_id": "9cee25e43072",
  "snapshot": {
   "cards": {
    "1:1.1": "6d9e10efa8e9",
@@ -516,7 +516,7 @@
    "1:42.2": "70035ba0490c",
    "1:42.3": "3579f0323bf5",
    "1:42.4": "c3d84d27eaa4",
-   "1:42.5": "ab0bcb91ba7f",
+   "1:42.5": "514949e412ea",
    "1:42.6": "f37a5e524a5c",
    "1:42.7": "ab358bd336b8",
    "1:42.8": "22dd7090da9d",
@@ -800,7 +800,7 @@
    "1:62.10": "badc2e8ec124",
    "1:62.11": "7b0fc55bab33",
    "1:62.12": "281f55990c29",
-   "1:62.13": "e9fc2d20aa72",
+   "1:62.13": "06d37d28fa7d",
    "1:62.14": "1e3749b2757d",
    "1:62.15": "cdcab395abad",
    "1:62.2": "d7b57a120478",
@@ -1341,7 +1341,7 @@
    "2:120.3": "1ef9fc3e7afe",
    "2:120.4": "dde4ac9dfa92",
    "2:120.5": "5a662caf4a4b",
-   "2:120.6": "e7a92860d441",
+   "2:120.6": "3bb4ea6757c0",
    "2:120.7": "6fa673088d7c",
    "2:120.8": "509e3736ce1e",
    "2:120.9": "50a916bc1d6d",

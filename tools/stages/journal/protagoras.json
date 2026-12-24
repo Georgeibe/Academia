@@ -3013,21 +3013,21 @@
    "checked": {
     "new_lemmas": 1664
    },
-   "commit": "49532016",
+   "commit": "bf7f128a",
    "counts": {
-    "accepted": 128,
+    "accepted": 131,
     "fixed": 0,
-    "found": 128,
+    "found": 131,
     "unresolved": 0
    },
    "data": {
-    "protagoras.json": "78a0e885c5ce"
+    "protagoras.json": "d72ed189a0ee"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "d11d6f75695f",
+   "date": "2026-12-25",
+   "decisions_sha": "04e80b8ce344",
    "evidence": "tools/stages/evidence/protagoras/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "32d97881d02d",
+   "items_sha": "bbd9e0747dae",
    "mode": "delta",
    "producers": [
     {
@@ -3049,12 +3049,12 @@
        "sha": "519deb3b69c1"
       }
      },
-     "run_id": "5afd48c0fa33",
+     "run_id": "96e496d4db09",
      "sources": {}
     }
    ],
-   "receipt_sha": "43e0073ce4f9",
-   "reports_confirmed": "2026-12-24T15:39:08",
+   "receipt_sha": "0458c2e64254",
+   "reports_confirmed": "2026-12-25T00:59:12",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -3072,7 +3072,7 @@
      "Θεσσαλός": "935cc5203db1",
      "Θηβαῖος": "d24daf09100c",
      "Κάλλαισχρος": "56ee876e7f5d",
-     "Κέως": "e185f2954b2c",
+     "Κέως": "8f7280facd52",
      "Κήπιδος": "a0860222d01c",
      "Καλλίας": "7f4244285c98",
      "Κεραμεῖς": "c5121fa5ead4",
@@ -4019,7 +4019,7 @@
      "τρίτος": "6ada9a73df88",
      "τραχύνω": "726a8456f5ca",
      "τροφή": "f1f20b94cf24",
-     "τροφός": "6a54e8116e58",
+     "τροφός": "b5ac63147be9",
      "τρυφάω": "802fd1554276",
      "τρόπος": "21806d10fab8",
      "τυγχάνω": "ab0c40585427",
@@ -4752,7 +4752,7 @@
      "ὑφήγησις": "43b10f803e83",
      "ὕπνος": "f140d077a36c",
      "ὕστερος": "39ab66431d36",
-     "ὗς": "f7de1120f80b",
+     "ὗς": "5c7261f86aec",
      "ὠνέομαι": "503cd17725a0",
      "ὠνή": "f5de6fcaacbb",
      "ὠφέλιμος": "bb4d41efd22c",
@@ -5377,13 +5377,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 20031
+    "syntax": 20030
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "protagoras.json": "408399503214"
+    "protagoras.json": "d72ed189a0ee"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/protagoras/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -5395,7 +5395,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "6430202dd7e8",
+   "log_sha": "06621ec3d376",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "1a6637b74625",
@@ -5954,6 +5954,7 @@
      "θνητά": "5fa5beb7edf7",
      "θρασεῖς": "56b9f93ddd57",
      "θυμοί": "4937e9c3bcc4",
+     "θυρωρός": "edef8ac60ab0",
      "θύρας": "19e0d862f98d",
      "θᾶττον": "759462e77b8b",
      "θ’": "ca5dae4ae8b1",
@@ -6014,9 +6015,6 @@
      "κελευόντων": "59cbb173588b",
      "κελεύῃ": "bc748596444c",
      "κεραμεία": "d72ad1360922",
-     "κεῖοι": "34b31876a6fa",
-     "κεῖον": "ff87a4007fb7",
-     "κεῖος": "92cda0807e27",
      "κιθαρίσματα": "22745abacfd2",
      "κιθαρισταί": "af2129e4213c",
      "κοινόν": "ace516284cc4",
@@ -6183,7 +6181,7 @@
      "οφθαλμοί": "34f107dddaf6",
      "ού": "5746bec693cf",
      "οῖον": "713f1b384d4e",
-     "οῖς": "9fdbaf08615a",
+     "οῖς": "4891ab0adbc1",
      "οῖόν": "7689e5660aa5",
      "οῦ": "4ac46be0abf6",
      "οῦπερ": "13f0aad0d511",
@@ -6433,6 +6431,7 @@
      "τοῦτό": "7929f8225f25",
      "τοῦτ’": "8e6c9ca5d5de",
      "τρίτον": "2223c82fde03",
+     "τροφός": "2248f6d7edc1",
      "τρυφᾷς": "60cd37e91691",
      "τυγχάνω": "1af38959bde7",
      "τό": "f81a34eb11eb",
@@ -6457,7 +6456,7 @@
      "υποδέσεις": "cc1e0d9aa63e",
      "υπόκωφος": "8f4efbb66e73",
      "υπόλογον": "5cb72f6c9f4a",
-     "υός": "a87c3bc012ce",
+     "υός": "8f03cb4d664e",
      "φάντασμα": "35e1de0105dd",
      "φάρμακα": "b1a16819bb43",
      "φήσω": "743947ce28ca",
@@ -7376,11 +7375,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "protagoras.json": "408399503214"
+    "protagoras.json": "d72ed189a0ee"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/protagoras/A11.log",
    "exits": {
     "paradigms": 0,
@@ -7398,7 +7397,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "1a04699fe06d",
+   "log_sha": "606a0948ee00",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -8262,7 +8261,7 @@
      "θρόνος": "12c22d59781e",
      "θυμός": "e2add4b19b1b",
      "θυμόω": "1006bea43eb1",
-     "θυρωρός": "8ace029a107c",
+     "θυρωρός": "75afcb2a2167",
      "θόρυβος": "271bc6da634b",
      "θύρα": "9be6900ce3c1",
      "κάθημαι": "c85ebd34f287",
@@ -8756,7 +8755,7 @@
      "τρίτος": "779c262db795",
      "τραχύνω": "428d8f41e925",
      "τροφή": "3bc2de2ced38",
-     "τροφός": "29594e435cbb",
+     "τροφός": "9af166e2033a",
      "τρυφάω": "907c063d0249",
      "τρόπος": "c6b6d8b569c1",
      "τυγχάνω": "16adea35fd20",

@@ -2266,23 +2266,23 @@
     "lemming": 17498,
     "morpheus": 17498
    },
-   "commit": "15259474",
+   "commit": "bf7f128a",
    "counts": {
-    "accepted": 500,
+    "accepted": 507,
     "fixed": 0,
-    "found": 500,
+    "found": 507,
     "unresolved": 0
    },
    "data": {
-    "psymposium.json": "02fc366af8f4"
+    "psymposium.json": "163ddb48495e"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "388e2eef36b7",
+   "date": "2026-12-25",
+   "decisions_sha": "987133d1771a",
    "evidence": "tools/stages/evidence/psymposium/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "83baac23d2f8",
+   "items_sha": "177ecfa70702",
    "mode": "delta",
    "producers": [
     {
@@ -2302,12 +2302,11 @@
       "psymposium": {
        "checked": 17498,
        "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/psymposium.json /tmp/anagnosis_stages/371493dc878c/psymposium/A06/psymposium/morph.tsv",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 17498,
-       "key": "a302298527a5",
-       "log_sha": "32114ca24ef9",
-       "reused": "disk"
+       "key": "fae11d306f7d",
+       "log_sha": "32114ca24ef9"
       }
      },
      "program": "tools/morph_check.py",
@@ -2318,7 +2317,7 @@
        "sha": "8c58d5118725"
       }
      },
-     "run_id": "7429ebd4e957",
+     "run_id": "a9a81e4febac",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -2343,11 +2342,11 @@
       "psymposium": {
        "checked": 17498,
        "cmd": "LEMSIX_TEXTS=psymposium LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/psymposium/A06/psymposium/lem.tsv && LEMSIX_TEXTS=psymposium LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/psymposium/A06/psymposium/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/psymposium/A06/psymposium/lem.tsv /tmp/anagnosis_stages/371493dc878c/psymposium/A06/psymposium/lem_flagged.tsv",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 17498,
-       "key": "a6b3eaf323b9",
-       "log_sha": "286bd696172a"
+       "key": "bc4441dab77f",
+       "log_sha": "b8e8a5c66d52"
       }
      },
      "program": "tools/eval/lemming_six.py",
@@ -2358,7 +2357,7 @@
        "sha": "6a8fa1fdfe23"
       }
      },
-     "run_id": "7429ebd4e957",
+     "run_id": "a9a81e4febac",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -2369,19 +2368,19 @@
      }
     }
    ],
-   "receipt_sha": "ee8adb8fdeaf",
-   "reports_confirmed": "2026-12-24T11:56:09",
+   "receipt_sha": "0f6b0682cd4f",
+   "reports_confirmed": "2026-12-25T00:59:12",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "8ee48b51b184"
+    "tools/token_fixes.tsv": "3f0c065296c8"
    },
    "snapshot": {
     "cards": {
      "172.1": "dae8fd32d665",
-     "172.2": "195f1e0a852e",
+     "172.2": "84844bfc1e28",
      "172.3": "7cb47ede899b",
      "173.1": "e832196b8fe9",
-     "173.2": "fd4cfe5016d8",
+     "173.2": "8af4f63fe0f6",
      "173.3": "088ee6d28b8b",
      "173.4": "1b36f0aff856",
      "173.5": "6fbb7eeae489",
@@ -2651,11 +2650,11 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "15259474",
+   "commit": "bf7f128a",
    "data": {
-    "psymposium.json": "02fc366af8f4"
+    "psymposium.json": "163ddb48495e"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/psymposium/A07.log",
    "exits": {
     "python3 tools/test_corpus.py": 0,
@@ -2664,17 +2663,17 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "7189ad3c416f",
+   "log_sha": "dac11990d525",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "d2b1c2b47641"
    },
    "snapshot": {
     "cards": {
      "172.1": "dae8fd32d665",
-     "172.2": "195f1e0a852e",
+     "172.2": "84844bfc1e28",
      "172.3": "7cb47ede899b",
      "173.1": "e832196b8fe9",
-     "173.2": "fd4cfe5016d8",
+     "173.2": "8af4f63fe0f6",
      "173.3": "088ee6d28b8b",
      "173.4": "1b36f0aff856",
      "173.5": "6fbb7eeae489",
@@ -2942,21 +2941,21 @@
    "checked": {
     "new_lemmas": 1883
    },
-   "commit": "49532016",
+   "commit": "bf7f128a",
    "counts": {
-    "accepted": 127,
+    "accepted": 134,
     "fixed": 0,
-    "found": 127,
+    "found": 134,
     "unresolved": 0
    },
    "data": {
-    "psymposium.json": "bc64221f4d9f"
+    "psymposium.json": "163ddb48495e"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "2e2ad8e64d1b",
+   "date": "2026-12-25",
+   "decisions_sha": "c4b2cbcd6723",
    "evidence": "tools/stages/evidence/psymposium/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "0440be65e1eb",
+   "items_sha": "ab9c1931da82",
    "mode": "delta",
    "producers": [
     {
@@ -2978,12 +2977,12 @@
        "sha": "e93aed21ed8a"
       }
      },
-     "run_id": "71e5a95bb013",
+     "run_id": "4dc9bb93ed8a",
      "sources": {}
     }
    ],
-   "receipt_sha": "d5c03b99b55e",
-   "reports_confirmed": "2026-12-24T15:39:08",
+   "receipt_sha": "197ee63c5d35",
+   "reports_confirmed": "2026-12-25T00:59:13",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -3056,7 +3055,8 @@
      "Φαληρόθεν": "6a9cf1099e24",
      "Φαῖδρας": "de2b89e1d3f5",
      "Φαῖδρος": "7a34a6d43636",
-     "Φοῖνιξ": "49c61860c760",
+     "Φοῖνιξ": "10327847809a",
+     "Φοῖνιξ²": "19655b0cc2ca",
      "Χάος": "55f1702ab14b",
      "Χαρμίδης": "04ca0c6d973b",
      "αἰδοῖον": "4e42053e96fb",
@@ -3506,7 +3506,7 @@
      "λείπω": "618ddd8ff747",
      "λεαίνω": "3de19fc3ae19",
      "λεκτέος": "dac609b14e83",
-     "λιμός": "c054efdb6283",
+     "λιμός": "634cceab7c04",
      "λογισμός": "0c0d43044f2b",
      "λοιδορέω": "328ad75cf648",
      "λοιμός": "d9aeecead42e",
@@ -3514,7 +3514,7 @@
      "λούω": "7d15b90fb2ad",
      "λυπέω": "1525b23492b5",
      "λόγος": "9bf9224276b9",
-     "λύγξ": "bfb44aef8f74",
+     "λύγξ": "9a88600f59d3",
      "λύπη": "fd43d36bda01",
      "λύρα": "954295b3649a",
      "λύχνος": "9c950699b762",
@@ -4458,7 +4458,7 @@
      "ἄφθονος": "767a41301ba3",
      "ἄφρων": "835c219958f9",
      "ἄχθομαι": "e03cc16ba4d1",
-     "ἅλς": "2c7e80a7495b",
+     "ἅλς": "40c8cded802d",
      "ἅμα": "578cf5ad1dca",
      "ἅπαξ": "b866465c3ddc",
      "ἅπας": "2cfc7e2a23d7",
@@ -4901,7 +4901,7 @@
      "ὕμνος": "1ab51280bb2a",
      "ὕπνος": "f140d077a36c",
      "ὕστερος": "39ab66431d36",
-     "ὗς": "f7de1120f80b",
+     "ὗς": "5c7261f86aec",
      "Ὑπολύετος": "d5a3bfc63ed8",
      "ὠδίς": "4c4c16c032c5",
      "ὠφέλεια": "662728acbe86",
@@ -4950,11 +4950,11 @@
     "provenance": 17498,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "35651e99",
+   "commit": "bf7f128a",
    "data": {
-    "psymposium.json": "26e065b85d5e"
+    "psymposium.json": "163ddb48495e"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/psymposium/A09.log",
    "exits": {
     "provenance": 0,
@@ -4971,17 +4971,17 @@
     "tools/token_select.py": "7a4419426021",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "bb32229d3b31",
+   "log_sha": "a30e41e7982b",
    "rules": {
     "tools/review_log.tsv": "0ec7c6e71e10"
    },
    "snapshot": {
     "cards": {
      "172.1": "dae8fd32d665",
-     "172.2": "195f1e0a852e",
+     "172.2": "84844bfc1e28",
      "172.3": "7cb47ede899b",
      "173.1": "e832196b8fe9",
-     "173.2": "fd4cfe5016d8",
+     "173.2": "8af4f63fe0f6",
      "173.3": "088ee6d28b8b",
      "173.4": "1b36f0aff856",
      "173.5": "6fbb7eeae489",
@@ -5515,13 +5515,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 20026
+    "syntax": 20028
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "psymposium.json": "7227973c5b53"
+    "psymposium.json": "163ddb48495e"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/psymposium/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -5533,7 +5533,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "0862cc10b241",
+   "log_sha": "2c63c91bb047",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "dcf9214ef934",
@@ -5879,6 +5879,7 @@
      "γένος": "14e726f2360a",
      "γέρας": "8760c41974ae",
      "γεγονότων": "5d216c5d1b2c",
+     "γειτόνων": "de26a648cb38",
      "γελοίου": "ff03423e7ec3",
      "γελοῖα": "8e27bb633a55",
      "γελοῖοι": "c55ad88c9166",
@@ -6486,7 +6487,7 @@
      "οῖα": "8a0de5c0a4e6",
      "οῖον": "713f1b384d4e",
      "οῖος": "f434c64cd956",
-     "οῖς": "9fdbaf08615a",
+     "οῖς": "4891ab0adbc1",
      "οῖσπερ": "a7c81f5d0b7f",
      "οῖόν": "7689e5660aa5",
      "οῖόνπερ": "f8b493630652",
@@ -6827,7 +6828,7 @@
      "υπολειπόμενον": "b6047821a493",
      "υπολύετε": "e4ffd4e39115",
      "υποσχέσεις": "b49dcf35beae",
-     "υός": "a87c3bc012ce",
+     "υός": "8f03cb4d664e",
      "φάσμα": "c2a7b4a94fc8",
      "φέροντα": "f1ef92918b9c",
      "φίλα": "5549b39c0dd8",
@@ -6848,7 +6849,8 @@
      "φιλοσόφου": "825599846669",
      "φιλόδωρος": "5f9e5fe68e11",
      "φλυαρίας": "9275321e98db",
-     "φοίνικος": "8e11d3db87d7",
+     "φοίνικι": "5401bcf5f9c8",
+     "φοίνικος": "f659896cb442",
      "φράσαι": "3b3bb1a53da1",
      "φρήν": "b6ab8d8bad81",
      "φρονήματα": "ab6a1267d9f8",
@@ -7724,11 +7726,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "psymposium.json": "7227973c5b53"
+    "psymposium.json": "163ddb48495e"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/psymposium/A11.log",
    "exits": {
     "paradigms": 0,
@@ -7746,7 +7748,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "30d020409199",
+   "log_sha": "7d4c0b4c4304",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -8416,7 +8418,7 @@
      "Φίλιππος": "21cd4c7dceee",
      "Φαληρεύς": "56f43a674bd6",
      "Φαῖδρος": "cbe6d36f93af",
-     "Φοῖνιξ": "f63eecf4b7c9",
+     "Φοῖνιξ²": "f63eecf4b7c9",
      "Χάος": "0371ee215291",
      "Χαρμίδης": "2a415bdd645c",
      "αἰδοῖον": "a1106b00995f",
@@ -8491,7 +8493,7 @@
      "γαλήνη": "c7f7d806cf41",
      "γαργαλισμός": "27cbdccb4c09",
      "γαστήρ": "0f83817a47c1",
-     "γείτων": "f3d8d9657a20",
+     "γείτων": "1fbff5457b06",
      "γελάω": "78234c01d16e",
      "γελωτοποιέω": "c0cef977e735",
      "γενέθλιος": "b43f1f65e418",
@@ -10021,21 +10023,21 @@
    "checked": {
     "grammar": 257
    },
-   "commit": "15259474",
+   "commit": "bf7f128a",
    "counts": {
-    "accepted": 312,
+    "accepted": 314,
     "fixed": 0,
-    "found": 312,
+    "found": 314,
     "unresolved": 0
    },
    "data": {
-    "psymposium.json": "02fc366af8f4"
+    "psymposium.json": "163ddb48495e"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "bc1a57550e28",
+   "date": "2026-12-25",
+   "decisions_sha": "c94c1aa2340f",
    "evidence": "tools/stages/evidence/psymposium/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "e7b4fa1c0ef0",
+   "items_sha": "b3ce241c61ea",
    "mode": "delta",
    "producers": [
     {
@@ -10055,7 +10057,7 @@
       "psymposium": {
        "checked": 257,
        "cmd": "python3 tools/detect_grammar.py psymposium",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 257,
        "key": null,
@@ -10070,22 +10072,22 @@
        "sha": "2209e08f956f"
       }
      },
-     "run_id": "e5635d1b2e25",
+     "run_id": "4c155bf0a049",
      "sources": {}
     }
    ],
-   "receipt_sha": "94c8357fa475",
-   "reports_confirmed": "2026-12-24T11:56:16",
+   "receipt_sha": "a4c27f6b574b",
+   "reports_confirmed": "2026-12-25T00:59:13",
    "rules": {
-    "tools/token_fixes.tsv": "8ee48b51b184"
+    "tools/token_fixes.tsv": "3f0c065296c8"
    },
    "snapshot": {
     "cards": {
      "172.1": "dae8fd32d665",
-     "172.2": "195f1e0a852e",
+     "172.2": "84844bfc1e28",
      "172.3": "7cb47ede899b",
      "173.1": "e832196b8fe9",
-     "173.2": "fd4cfe5016d8",
+     "173.2": "8af4f63fe0f6",
      "173.3": "088ee6d28b8b",
      "173.4": "1b36f0aff856",
      "173.5": "6fbb7eeae489",

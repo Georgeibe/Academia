@@ -1156,11 +1156,11 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "kuehner.json": "dbbaaba1f9d1"
+    "kuehner.json": "1f2d1c210e68"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/kuehner/A07.log",
    "exits": {
     "python3 tools/test_corpus.py": 0,
@@ -1169,7 +1169,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "5b74425f7199",
+   "log_sha": "dac11990d525",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "32b0e02a5017"
    },
@@ -1229,7 +1229,7 @@
      "12.3": "de491643eef0",
      "12.4": "381c9cc1b8ce",
      "12.5": "71d2b37fe331",
-     "12.6": "b25dbbc9d2f4",
+     "12.6": "807d26494076",
      "12.7": "31660bfe6d70",
      "12.8": "39e99ea3fb3f",
      "12.9": "d1d22184e0d1",
@@ -2306,21 +2306,21 @@
    "checked": {
     "new_lemmas": 1612
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "counts": {
-    "accepted": 102,
+    "accepted": 109,
     "fixed": 0,
-    "found": 102,
+    "found": 109,
     "unresolved": 0
    },
    "data": {
-    "kuehner.json": "dbbaaba1f9d1"
+    "kuehner.json": "1f2d1c210e68"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "7dca022b24c4",
+   "date": "2026-12-25",
+   "decisions_sha": "08ec196b9f6c",
    "evidence": "tools/stages/evidence/kuehner/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "0c901484785f",
+   "items_sha": "e7d5bf3ccb80",
    "mode": "delta",
    "producers": [
     {
@@ -2342,12 +2342,12 @@
        "sha": "d38631aa351a"
       }
      },
-     "run_id": "d869b22b51da",
+     "run_id": "c61b6f4c79c1",
      "sources": {}
     }
    ],
-   "receipt_sha": "221c06993a8b",
-   "reports_confirmed": "2026-12-24T23:42:48",
+   "receipt_sha": "fca97135d1f7",
+   "reports_confirmed": "2026-12-25T00:59:09",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -2865,7 +2865,7 @@
      "λεαίνω": "3de19fc3ae19",
      "λειμών": "89c85177bea2",
      "λιμήν": "cd2ac9ad443c",
-     "λιμός": "c054efdb6283",
+     "λιμός": "634cceab7c04",
      "λογίζομαι": "151590d6f219",
      "λοιδορέω": "328ad75cf648",
      "λοιμός": "fedfef480da6",
@@ -3296,7 +3296,7 @@
      "σώφρων": "3e4f4c6558ac",
      "σῖτος": "add643799a1d",
      "σῦριγξ": "3ca0e1990b0e",
-     "σῦς": "86b1ffc37e38",
+     "σῦς": "229e570bbd75",
      "σῴζω": "c0cce0c6b511",
      "σῶμα": "dfd07213ebbc",
      "τάλαρος": "ab7065442edb",
@@ -3894,7 +3894,7 @@
      "Ἰλιάς": "93754d3bae24",
      "Ἰνδικός": "dba4dbf8baff",
      "Ἰνδός": "71f4d18a510f",
-     "Ἴκαρος": "c5d5c5b1323c",
+     "Ἴκαρος": "9abb0c48eb98",
      "ὀδούς": "50b25d9e44cf",
      "ὀδύρομαι": "72c312c8a658",
      "ὀκτακισχίλιοι": "f10351eb925c",
@@ -3938,7 +3938,7 @@
      "ὄρνις": "3ccf0a98d25a",
      "ὄρνυμι": "7fcf84d49d2e",
      "ὄρος": "6f5288f3e660",
-     "ὄρτυξ": "2fa9350c0dcc",
+     "ὄρτυξ": "010d31fd99f1",
      "ὄφις": "30e56eff0f53",
      "ὄχλος": "bbe618a971b0",
      "ὄψ": "98e097a126e3",
@@ -3986,7 +3986,7 @@
      "ῥήτωρ": "90116984bfde",
      "ῥίπτω": "fd3cda17e96f",
      "ῥίς": "f801801ac4cc",
-     "ῥίψ": "1f3278f0435b",
+     "ῥίψ": "88eb01ee07c2",
      "ῥεῦμα": "eea02452bce1",
      "ῥοδοδάκτυλος": "c12f6e2c9628",
      "ῥόδον": "5eff20778da0",
@@ -4013,11 +4013,11 @@
     "provenance": 7287,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "kuehner.json": "dbbaaba1f9d1"
+    "kuehner.json": "1f2d1c210e68"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/kuehner/A09.log",
    "exits": {
     "provenance": 0,
@@ -4034,7 +4034,7 @@
     "tools/token_select.py": "7a4419426021",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "f8a2a32edeed",
+   "log_sha": "2c42aa197822",
    "rules": {
     "tools/review_log.tsv": "9450c8db8d89"
    },
@@ -4094,7 +4094,7 @@
      "12.3": "de491643eef0",
      "12.4": "381c9cc1b8ce",
      "12.5": "71d2b37fe331",
-     "12.6": "b25dbbc9d2f4",
+     "12.6": "807d26494076",
      "12.7": "31660bfe6d70",
      "12.8": "39e99ea3fb3f",
      "12.9": "d1d22184e0d1",
@@ -6296,13 +6296,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 1213
+    "syntax": 1211
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "kuehner.json": "dbbaaba1f9d1"
+    "kuehner.json": "1f2d1c210e68"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/kuehner/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -6314,7 +6314,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "6b3c86941184",
+   "log_sha": "1e8751536f8c",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -6399,7 +6399,6 @@
      "ήν": "9197fe80a7da",
      "ήσυχος": "ed8ad6b8e4fe",
      "ήττων": "751958f728e2",
-     "ίκαρος": "51161ace5834",
      "ίλεω": "0ee3f988e887",
      "ίλεως": "1dcba1465e6b",
      "ίλεῳ": "e401bfe954d9",
@@ -6441,7 +6440,6 @@
      "αθηναῖον": "51aa5333a3af",
      "αιγῶν": "ac171f603216",
      "αιδοῦς": "c0a387d3279b",
-     "αιθέρι": "ef167a5e7cab",
      "αισχρόν": "b1242cda6c4f",
      "αιών": "9884a8d6fd2d",
      "ακρατής": "aa27bedbf1c6",
@@ -6563,6 +6561,7 @@
      "γέρα": "e491d7a280d7",
      "γέροντες": "0f3a63acfa9a",
      "γαμετή": "d9ce4c2b8643",
+     "γείτονος": "aee0d0ac1b53",
      "γεγονός": "eae325cedc1a",
      "γενναίου": "d671c8825e98",
      "γιγνώσκουσιν": "f7663cd8952c",
@@ -6757,7 +6756,6 @@
      "ιδίοις": "a5f35489b57d",
      "ιερεῖς": "b3888183f6dc",
      "ιεροί": "d0586121a06b",
-     "ικάρου": "27a8916166c2",
      "ικέται": "4922041aac66",
      "ιμάτια": "3e58364a18a4",
      "ινδική": "e0b83ceaa444",
@@ -6807,6 +6805,7 @@
      "καλόν": "52ab87e2fdbe",
      "καλώ": "4069fe5b298b",
      "καλῶν": "32007aa83ae0",
+     "καμήλων": "08544efaf934",
      "κανοῖς": "925612845ac5",
      "καρποί": "59a833219aa4",
      "καρπός": "0c993126d522",
@@ -6980,7 +6979,6 @@
      "ορμή": "711f23406b7b",
      "ορμῶμεν": "d0c5fb8a1fef",
      "ορνιθοθήρα": "239f09e42853",
-     "ορτύγων": "ef4f793dd81b",
      "ορᾷ": "9cb2a2b488f7",
      "οστᾶ": "bdb043c366da",
      "ουδέν": "77da924559a3",
@@ -6988,7 +6986,7 @@
      "ουδενός": "0ceb498bb215",
      "ού": "5746bec693cf",
      "οῖον": "713f1b384d4e",
-     "οῖς": "9fdbaf08615a",
+     "οῖς": "4891ab0adbc1",
      "πάθος": "cb84bd74120c",
      "πάντα": "f462cfa17d40",
      "πάντες": "8a8197b1b2ab",
@@ -7543,11 +7541,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "kuehner.json": "dbbaaba1f9d1"
+    "kuehner.json": "1f2d1c210e68"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/kuehner/A11.log",
    "exits": {
     "paradigms": 0,
@@ -7565,7 +7563,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "0e92479f9e57",
+   "log_sha": "59d3da92b5cb",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -8268,7 +8266,7 @@
      "γαμετή": "7f054a7d5ce8",
      "γαστήρ": "0f83817a47c1",
      "γαυρόω": "89649c15a084",
-     "γείτων": "f3d8d9657a20",
+     "γείτων": "1fbff5457b06",
      "γενναῖος": "964ae3fada9a",
      "γεραιός": "c37f48cc0aa2",
      "γεύω": "dfdbce9f1520",
@@ -8449,7 +8447,7 @@
      "κάλαμος": "ccf639cca847",
      "κάλλος": "faca94f567b9",
      "κάλως": "8f2a6615b0e7",
-     "κάμηλος": "08e0e9d904a2",
+     "κάμηλος": "3e5776c118be",
      "κάμνω": "14ee565d88a3",
      "κάνεον": "8e1d717eee9e",
      "κάπρος": "a4f6869121d6",
@@ -8958,7 +8956,7 @@
      "σώφρων": "09789f853a4b",
      "σῖτος": "acf60795abd2",
      "σῦριγξ": "b0fd1846526d",
-     "σῦς": "a524d88ac6b1",
+     "σῦς": "bb36eb811229",
      "σῴζω": "03d0393fc14f",
      "σῶμα": "3b4f60ecec1f",
      "τάλαρος": "91e25f3dee77",
@@ -9516,7 +9514,7 @@
      "Ἰλιάς": "ff5367148edd",
      "Ἰνδικός": "52dc7a1b6926",
      "Ἰνδός": "2dad7c8977e6",
-     "Ἴκαρος": "a39bcee7006d",
+     "Ἴκαρος": "68b89ca4df9d",
      "ὀδούς": "269bc3680c84",
      "ὀδύρομαι": "e152012b982f",
      "ὀκτακισχίλιοι": "d621a7f3fd0f",
@@ -9557,7 +9555,7 @@
      "ὄρνις": "9d927d820cf3",
      "ὄρνυμι": "45bea3f0ba65",
      "ὄρος": "80e14e62917e",
-     "ὄρτυξ": "7dc9c3acec66",
+     "ὄρτυξ": "d8999660eed9",
      "ὄφις": "67ff84b7102f",
      "ὄχλος": "7e23b29f097a",
      "ὄψ": "bea344117c00",
@@ -9618,21 +9616,21 @@
    "checked": {
     "grammar": 1116
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "counts": {
-    "accepted": 9,
+    "accepted": 10,
     "fixed": 0,
-    "found": 9,
+    "found": 10,
     "unresolved": 0
    },
    "data": {
-    "kuehner.json": "dbbaaba1f9d1"
+    "kuehner.json": "1f2d1c210e68"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "3c9289066055",
+   "date": "2026-12-25",
+   "decisions_sha": "11b1249baa9b",
    "evidence": "tools/stages/evidence/kuehner/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "ad632cdf8930",
+   "items_sha": "4ebabce8c227",
    "mode": "delta",
    "producers": [
     {
@@ -9652,7 +9650,7 @@
       "kuehner": {
        "checked": 1116,
        "cmd": "python3 tools/detect_grammar.py kuehner",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 1116,
        "key": null,
@@ -9667,14 +9665,14 @@
        "sha": "cb579fe3f545"
       }
      },
-     "run_id": "84ab16f46928",
+     "run_id": "a740cb685a9c",
      "sources": {}
     }
    ],
-   "receipt_sha": "71fde367b707",
-   "reports_confirmed": "2026-12-24T23:46:50",
+   "receipt_sha": "8c4674c9a79d",
+   "reports_confirmed": "2026-12-25T01:01:20",
    "rules": {
-    "tools/token_fixes.tsv": "494e67c5c4be"
+    "tools/token_fixes.tsv": "272595cae611"
    },
    "snapshot": {
     "cards": {
@@ -9732,7 +9730,7 @@
      "12.3": "de491643eef0",
      "12.4": "381c9cc1b8ce",
      "12.5": "71d2b37fe331",
-     "12.6": "b25dbbc9d2f4",
+     "12.6": "807d26494076",
      "12.7": "31660bfe6d70",
      "12.8": "39e99ea3fb3f",
      "12.9": "d1d22184e0d1",

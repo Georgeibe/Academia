@@ -1663,21 +1663,21 @@
    "checked": {
     "new_lemmas": 908
    },
-   "commit": "49532016",
+   "commit": "bf7f128a",
    "counts": {
-    "accepted": 85,
+    "accepted": 86,
     "fixed": 0,
-    "found": 85,
+    "found": 86,
     "unresolved": 0
    },
    "data": {
-    "laches.json": "620e19025e39"
+    "laches.json": "a7b428700f63"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "7e40c60a337b",
+   "date": "2026-12-25",
+   "decisions_sha": "7bb6abf269ba",
    "evidence": "tools/stages/evidence/laches/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "4317fe533210",
+   "items_sha": "7f2f1b435bd2",
    "mode": "delta",
    "producers": [
     {
@@ -1699,12 +1699,12 @@
        "sha": "0b23e81e807c"
       }
      },
-     "run_id": "79a40ec8c05e",
+     "run_id": "06106e18b195",
      "sources": {}
     }
    ],
-   "receipt_sha": "b674bde7416f",
-   "reports_confirmed": "2026-12-24T15:39:06",
+   "receipt_sha": "66358c48d82d",
+   "reports_confirmed": "2026-12-25T00:59:10",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -2625,7 +2625,7 @@
      "ὑπό": "c40b332e3233",
      "ὑπόλογος": "3f9fc320aa2e",
      "ὕστερος": "39ab66431d36",
-     "ὗς": "f7de1120f80b",
+     "ὗς": "5c7261f86aec",
      "ὠφέλεια": "662728acbe86",
      "ὠφέλιμος": "bb4d41efd22c",
      "ὡς": "3c08a887b8f4",
@@ -2934,13 +2934,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 8958
+    "syntax": 8959
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "laches.json": "e281c81ed828"
+    "laches.json": "a7b428700f63"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/laches/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -2952,7 +2952,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "5988824651da",
+   "log_sha": "86e71cadd717",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "7545b9968d60",
@@ -3290,6 +3290,7 @@
      "κιθαριστική": "4fd7535466cd",
      "κοινή": "cd30c1702d28",
      "κοινωνίας": "82322907b77b",
+     "κοινωνούς": "70ebe648690e",
      "κοινῇ": "90cf3a035d2e",
      "κραιπνά": "3dd48544bffc",
      "κρείττω": "78b5de843489",
@@ -3383,7 +3384,7 @@
      "ού": "5746bec693cf",
      "οῖον": "713f1b384d4e",
      "οῖος": "f434c64cd956",
-     "οῖς": "9fdbaf08615a",
+     "οῖς": "4891ab0adbc1",
      "οῖόν": "7689e5660aa5",
      "οῦ": "4ac46be0abf6",
      "οῦσιν": "bb30a8f043b1",
@@ -3620,7 +3621,7 @@
      "ῆν": "f53b97acccd5",
      "ῇ": "a50ed2dc080c",
      "ῦν": "8b62df4422da",
-     "ῦς": "745991e5989c",
+     "ῦς": "7cfc1f4eecd8",
      "ῶ": "6a7ef36d52ae",
      "ῶι": "57f965f50a94",
      "ῶν": "cc6b6a6153c1",
@@ -4022,11 +4023,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "laches.json": "e281c81ed828"
+    "laches.json": "a7b428700f63"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/laches/A11.log",
    "exits": {
     "paradigms": 0,
@@ -4044,7 +4045,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "3d584683cb58",
+   "log_sha": "e5df6b1dc5ea",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -4562,7 +4563,7 @@
      "κινδυνεύω": "6463c4a2731e",
      "κοινωνέω": "d859c15efbd6",
      "κοινωνία": "dcae472d751b",
-     "κοινωνός": "b8cff4f318dc",
+     "κοινωνός": "e04c6f5a2627",
      "κοινός": "0e90f6dbee4a",
      "κοινόω": "1bce0df18fab",
      "κολυμβάω": "bf3c6a080048",
@@ -5126,7 +5127,7 @@
      "ὑπομιμνῄσκω": "8fb6b90effb2",
      "ὑπόλογος": "1635d61e5bb7",
      "ὕστερος": "4a52de217c1c",
-     "ὗς": "5b75970df3f9",
+     "ὗς": "63f200d4c586",
      "ὠφέλεια": "62b8ac6e99a7",
      "ὠφέλιμος": "ba37485653a2",
      "ῥᾴδιος": "0fa7c5ef1cc9"

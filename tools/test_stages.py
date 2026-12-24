@@ -479,6 +479,8 @@ try:
             def fl(tc_=TC, pc_=PC):
                 q = os.path.join(T, 'tc.tsv'), os.path.join(T, 'pc.tsv'); [open(f, 'w', encoding='utf8').write(x + '\n') for f, x in zip(q, (tc_, pc_))]; return q
             tc, pc, why = ev(files=fl()); ok('S the same proof from files of the test', bool(tc and pc), why)
+            E12 = PC.replace('Cherny ed. 6|Chernyi', 'Cherny ed. 12 (1998)|Cherny-1998-owner'); tc, pc, why = ev(files=fl(pc_=E12)); ok('S a further edition declared under its own name (more) proves the reading', bool(tc and pc), why)
+            for what, b_ in (('the further scan called the 6th edition', PC.replace('|Chernyi|', '|Cherny-1998-owner|')), ('the scan of the 6th edition called the 12th', E12.replace('Cherny-1998-owner', 'Chernyi'))): tc, pc, why = ev(files=fl(pc_=b_)); ok(f'S {what}: refused', tc and not pc, (pc, why))
             for what, a_, b_ in (('a wrong old reading in the correction', TC.replace('ἀπήει πάλιν', 'ἀπῆει πάλιν'), PC), ('the new reading only as a part of a longer word in the correction', TC.replace('|ἀπῄει πάλιν', '|ἀπῄειν πάλιν'), PC),
                                  ('a correction that changes the next word too', TC.replace('|ἀπῄει πάλιν', '|ἀπῄει πάλι'), PC), ('a correction of another section', TC.replace('120.1', '120.2'), PC), ('a correction whose phrase is not in the text', TC.replace('ἀπήει πάλιν|ἀπῄει πάλιν', 'ἀπήει αὖθις|ἀπῄει αὖθις'), PC), ('a correction of another text', TC.replace('cherny-2', 'cherny-3'), PC)):
                 tc, pc, why = ev(files=fl(a_, b_)); ok(f'S {what}: no correction, the page alone is not enough', not tc and pc and why, (tc, why))

@@ -5,7 +5,7 @@ Not started here: the 17,773 words without a table, the 5,363 comparatives and s
 
 ## I. The list
 The list of the verb audit had 512 forms, 874 words, 311 lemmas. Made again on the published state (51610f32), after the cards
-corrected by the fourth verb audit: 504 forms, 864 words, 311 lemmas. Now: **8 forms, 8 words, 7 lemmas**, all with the reason why they are open.
+corrected by the fourth verb audit: 504 forms, 864 words, 311 lemmas. Now: **7 forms, 7 words, 6 lemmas** (8 on the 24th; Cherny I 62.13 decided on the 25th, section VII), all with the reason why they are open.
 
 | where the fault was | forms | words |
 |---|---|---|
@@ -49,8 +49,21 @@ Tests: `tools/test_table_check.py` (whole tables, duals, no form twice in a cell
 ## V. Open
 - Kühner 9.7 λαγῶς, 26.8 πρᾳέσι, 26.13 πρᾳέσιν, 53.2 οἱ: the printings of 1843 and 1848 (images seen) differ from ours, which follows 1839; that printing was not found: BLOCKED.
 - Kühner 74.13 προσθετάς: accent not decided.
-- Cherny I 62.13 νῖνον: the page is missing in the scan. Rouse 35.1 Πλαταίαις, Pl. Tht. 178c θερμή: the printed page not seen.
+- Rouse 35.1 Πλαταίαις, Pl. Tht. 178c θερμή: the printed page not seen.
 
 ## VI. Point of continuation
 Next, on the owner's word: the 17,773 words without a table (personal, interrogative and indefinite pronouns make most of them), then the 5,363 degrees of comparison.
 Order of the programs: `tools/table_fix.py`, `tools/nominal_tables.py`, then `tools/nominal_forms.py`, which writes the list.
+
+## VII. Addition of 25 December: the gender of nouns
+**Cherny I 62.13.** The owner supplied a scan of the 12th edition (Moscow 1998, «текст 6-го издания с исправлениями»); p. 63 = page 84 of the file, looked at: «Νῖνος, ὁ τῆς Ἀσσυρίας βασιλεύς, πόλιν ᾤκισε
+καὶ ἀφ’ ἑαυτοῦ Νῖνον ὠνόμασεν.» Our Νίνος was an error of the transcription, now Νῖνος. The edition is registered as a further source (`study_editions.json`, `more`), not as the 6th.
+The city stood under the lemma of the king, with his meaning and his masculine table, because `lemma_merge.json` joined Νῖνος (the city) with Νίνος (the king). Now: Νῖνος, ὁ, the king; Νῖνος², ἡ, the city (Weisman, Cherny's dictionary).
+**New check** `tools/noun_gender.py`: every noun card of the corpus against its table, headword, meaning; names joined by `lemma_merge.json`; the two dictionaries. First run: 54 lemmas (210 words) with a card of another gender than the table,
+23 headwords with another gender than the table, 4 names for a person and a place. Looked up in LSJ, Weisman, Cherny, and read in the sentence:
+- two words under one lemma, now apart: Νῖνος², Κόρινθος² (the hero), Φοῖνιξ² (the man, Smp. 172b) and Φοῖνιξ³ (the river), Φοίνισσα, ἅλς² (the sea), ἔφοδος² (the inspector, Cyr. 8.6.16);
+- gender of the table wrong: Δρῖλαι, Λάμπις, Ἀνάχαρσις, Κόρυς, Ἴκαρος, Ταρσοί, ἄτρακτος, ὄρτυξ (masculine), Ἄντανδρος, σμάραγδος (feminine); one gender for two: γείτων, στρουθός, πέρδιξ, χήν, ὄις, κοινωνός, μόσχος, κάμηλος, θυρωρός, διάκονος, σιτοποιός, σῦς, ὗς, τροφός, γέρανος, ἄγνος;
+- headword wrong: λιμός, σκότος, σύζυξ, ὁμόζυξ, ταλασιουργός, ῥίψ, ὕσπληξ, ῥάχις, λύγξ, Κέως (had the adjective Κεῖος), Παράλιος;
+- card wrong, only in study texts: Rouse 71.1, 71.5 ἀρρίχους, ἀρρίχοις; 74.6 Σολόεντα; 74.13 Γοριλλῶν; White 30.4 Ταρσοῖς, 40.12 στρουθόν, 75.2 κάνδυν; Kühner 12.6 αἰθέρι;
+- right as they are (common gender, heteroclites, second spelling): `tools/noun_genders.tsv`; open: Μυρίανδος, Γάνος, κέγχρος Yanzina 4.18 (TODO).
+Regression: `tools/test_table_check.py` (the published state of Νίνος / Νῖνον is found, the present one is not).

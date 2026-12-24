@@ -3249,21 +3249,21 @@
    "checked": {
     "new_lemmas": 1555
    },
-   "commit": "49532016",
+   "commit": "bf7f128a",
    "counts": {
-    "accepted": 115,
+    "accepted": 116,
     "fixed": 3,
-    "found": 118,
+    "found": 119,
     "unresolved": 0
    },
    "data": {
-    "sophist.json": "552a682fd9f3"
+    "sophist.json": "6bfcdb1f889e"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "4557900e5b29",
+   "date": "2026-12-25",
+   "decisions_sha": "4fa6ed2fb0d0",
    "evidence": "tools/stages/evidence/sophist/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "f7916b52de39",
+   "items_sha": "d85313402779",
    "mode": "delta",
    "producers": [
     {
@@ -3285,12 +3285,12 @@
        "sha": "6c3e433f957d"
       }
      },
-     "run_id": "a5539cde98a3",
+     "run_id": "5f76f7cc3524",
      "sources": {}
     }
    ],
-   "receipt_sha": "4412785582bc",
-   "reports_confirmed": "2026-12-24T15:39:09",
+   "receipt_sha": "37de75d6f6ff",
+   "reports_confirmed": "2026-12-25T00:59:13",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -4099,7 +4099,7 @@
      "σκοτεινός": "71556e59ddde",
      "σκοτεινότης": "77be60c63fb0",
      "σκοτοδινία": "91aa41a107da",
-     "σκότος": "1b2c50485d0e",
+     "σκότος": "603930d8b3a3",
      "σοφιστής": "e6506521ec31",
      "σοφιστικός": "7bd83e8040b5",
      "σοφός": "6040d767ae42",
@@ -5494,11 +5494,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 18468
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "sophist.json": "b18520b0b324"
+    "sophist.json": "6bfcdb1f889e"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/sophist/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -5510,7 +5510,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "73afc29bc3b4",
+   "log_sha": "866ffcb2902e",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "42f6489d4b3d",
@@ -6280,7 +6280,7 @@
      "ού": "5746bec693cf",
      "οῖα": "8a0de5c0a4e6",
      "οῖον": "713f1b384d4e",
-     "οῖς": "9fdbaf08615a",
+     "οῖς": "4891ab0adbc1",
      "οῖόν": "7689e5660aa5",
      "οῦ": "4ac46be0abf6",
      "οῦσι": "b686eb09f629",

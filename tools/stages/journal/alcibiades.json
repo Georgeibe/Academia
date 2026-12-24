@@ -2086,21 +2086,21 @@
    "checked": {
     "new_lemmas": 1084
    },
-   "commit": "49532016",
+   "commit": "bf7f128a",
    "counts": {
-    "accepted": 85,
+    "accepted": 87,
     "fixed": 0,
-    "found": 85,
+    "found": 87,
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "ad6beeefc322"
+    "alcibiades.json": "88f887272f8a"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "f2219b742f53",
+   "date": "2026-12-25",
+   "decisions_sha": "013d653349a5",
    "evidence": "tools/stages/evidence/alcibiades/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "63fe77d760fc",
+   "items_sha": "ff48c370b10c",
    "mode": "delta",
    "producers": [
     {
@@ -2122,12 +2122,12 @@
        "sha": "c9ec964fe611"
       }
      },
-     "run_id": "02aa9531acba",
+     "run_id": "f6355211a0f3",
      "sources": {}
     }
    ],
-   "receipt_sha": "2972664efbf3",
-   "reports_confirmed": "2026-12-24T15:39:04",
+   "receipt_sha": "4b6a0b13d0fc",
+   "reports_confirmed": "2026-12-25T00:59:06",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -2773,7 +2773,7 @@
      "τριήρης": "a4e38fff2bdf",
      "τριακόσιοι": "a4e165bac121",
      "τροφή": "f1f20b94cf24",
-     "τροφός": "6a54e8116e58",
+     "τροφός": "b5ac63147be9",
      "τρυφάω": "802fd1554276",
      "τρυφή": "414c47b0fbd3",
      "τρόπος": "21806d10fab8",
@@ -3226,7 +3226,7 @@
      "ὑφαντικός": "44fa00a01627",
      "ὕβρις": "f64d043e0e5f",
      "ὕστερος": "39ab66431d36",
-     "ὗς": "f7de1120f80b",
+     "ὗς": "5c7261f86aec",
      "ὡς": "3c08a887b8f4",
      "ὡσαύτως": "e254885d17ee",
      "ὥρα": "cdb9fead7396",
@@ -3636,13 +3636,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 11895
+    "syntax": 11896
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "alcibiades.json": "a6575cd809a6"
+    "alcibiades.json": "88f887272f8a"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/alcibiades/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3654,7 +3654,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "684a02f16095",
+   "log_sha": "18c06f6b496c",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "b62fd03d39db",
@@ -3861,7 +3861,7 @@
      "βῆμα": "476d3cf2e717",
      "γένεσιν": "24d0935ea96a",
      "γένος": "14e726f2360a",
-     "γείτονες": "1a6049ba439f",
+     "γείτονες": "b0aeaa7c778a",
      "γενέθλια": "e78745936d21",
      "γενναίοις": "555d36faec5c",
      "γενομένου": "2dd8b2caab24",
@@ -4166,7 +4166,7 @@
      "ουρανόν": "464020b0cbbc",
      "ού": "5746bec693cf",
      "οῖον": "713f1b384d4e",
-     "οῖς": "9fdbaf08615a",
+     "οῖς": "4891ab0adbc1",
      "οῖόν": "7689e5660aa5",
      "οῦ": "4ac46be0abf6",
      "οῦπερ": "13f0aad0d511",
@@ -4345,6 +4345,7 @@
      "τραύματα": "ff50988e9723",
      "τρεῖς": "aab56a3f8466",
      "τριῶν": "ab9e32e2044b",
+     "τροφοῦ": "a25377d7fd57",
      "τρυφᾷς": "60cd37e91691",
      "τό": "f81a34eb11eb",
      "τόδε": "cd98eb284895",
@@ -4370,7 +4371,7 @@
      "υποπτεύω": "531b56db1682",
      "υπόδημα": "7bc0fb967572",
      "υπόπτερον": "b5cf2b3ae6c7",
-     "υός": "a87c3bc012ce",
+     "υός": "8f03cb4d664e",
      "φίλιον": "464bdb55e8e2",
      "φίλοις": "c573ff758e3e",
      "φαίνῃ": "938085232b27",
@@ -4962,11 +4963,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "alcibiades.json": "a6575cd809a6"
+    "alcibiades.json": "88f887272f8a"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/alcibiades/A11.log",
    "exits": {
     "paradigms": 0,
@@ -5418,7 +5419,7 @@
      "γένεσις": "df7e87217974",
      "γένος": "06d037c1efb5",
      "γίγνομαι": "eb9bf8210fc3",
-     "γείτων": "f3d8d9657a20",
+     "γείτων": "1fbff5457b06",
      "γενέθλιος": "b43f1f65e418",
      "γενεά": "79d303fd9da8",
      "γενναῖος": "964ae3fada9a",
@@ -5861,7 +5862,7 @@
      "τριήρης": "d56b6fd51cad",
      "τριακόσιοι": "56af461199c3",
      "τροφή": "3bc2de2ced38",
-     "τροφός": "29594e435cbb",
+     "τροφός": "9af166e2033a",
      "τρυφάω": "907c063d0249",
      "τρυφή": "68b805945c03",
      "τρόπος": "c6b6d8b569c1",

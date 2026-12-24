@@ -1769,21 +1769,21 @@
    "checked": {
     "new_lemmas": 1060
    },
-   "commit": "6a9b5fb7",
+   "commit": "bf7f128a",
    "counts": {
-    "accepted": 104,
+    "accepted": 107,
     "fixed": 0,
-    "found": 104,
+    "found": 107,
     "unresolved": 0
    },
    "data": {
-    "apology.json": "7ce0b5683b6a"
+    "apology.json": "2c00499828ac"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "abc44d339d52",
+   "date": "2026-12-25",
+   "decisions_sha": "120b4edf312c",
    "evidence": "tools/stages/evidence/apology/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "6fdbad232949",
+   "items_sha": "d92a665f0da5",
    "mode": "delta",
    "producers": [
     {
@@ -1805,12 +1805,12 @@
        "sha": "5bb24c34bd27"
       }
      },
-     "run_id": "3865babc56a9",
+     "run_id": "f2ad6ecf4a4a",
      "sources": {}
     }
    ],
-   "receipt_sha": "b15bd335dbfa",
-   "reports_confirmed": "2026-12-24T18:38:40",
+   "receipt_sha": "5d99802c0f53",
+   "reports_confirmed": "2026-12-25T00:59:06",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -1829,7 +1829,7 @@
      "Θεάγης": "ea10da12b2d4",
      "Θεοζοτίδης": "18e15acfbdbe",
      "Θεόδοτος": "1921d1d54f50",
-     "Κέως": "e185f2954b2c",
+     "Κέως": "8f7280facd52",
      "Καλλίας": "7f4244285c98",
      "Καλλίης": "826bdf2d32df",
      "Κεῖος": "c9342250b446",
@@ -1849,7 +1849,7 @@
      "Πάριος": "b471e52111fd",
      "Πάτροκλος": "4277ecd5133b",
      "Παλαμήδης": "3c0ed1d51451",
-     "Παράλιος": "23db89f29e29",
+     "Παράλιος": "a90715df76ad",
      "Πλάτων": "a738aab1664a",
      "Ποτείδαια": "77ec7a59ca53",
      "Πρόδικος": "565b479f82c0",
@@ -3211,13 +3211,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 10224
+    "syntax": 10223
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "apology.json": "4eb26a6c058a"
+    "apology.json": "2c00499828ac"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/apology/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3229,7 +3229,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "098db8e5df7b",
+   "log_sha": "54f982fcf107",
    "rules": {
     "tools/alt_context.tsv": "fead3700ea10",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -3640,7 +3640,6 @@
      "κατηγορούντων": "1adb13544390",
      "κατηγόρουν": "b12765967ce1",
      "κελευόντων": "59cbb173588b",
-     "κεῖος": "92cda0807e27",
      "κινδυνεύσω": "13836642c8b3",
      "κινδυνεύω": "b15e9242e2f8",
      "κλαζομενίου": "b133df9bbbd8",
@@ -3742,7 +3741,7 @@
      "οῖα": "8a0de5c0a4e6",
      "οῖον": "713f1b384d4e",
      "οῖος": "f434c64cd956",
-     "οῖς": "9fdbaf08615a",
+     "οῖς": "4891ab0adbc1",
      "οῖσπερ": "a7c81f5d0b7f",
      "οῖόν": "7689e5660aa5",
      "οῖ’": "0239594795b6",
@@ -3945,7 +3944,7 @@
      "υπεσχόμην": "4682eaac83b6",
      "υπολαμβάνω": "19003dd8c272",
      "υστέρῳ": "6b10b7459c8f",
-     "υός": "a87c3bc012ce",
+     "υός": "8f03cb4d664e",
      "φήμη": "24a3b313e3c5",
      "φίλοις": "c573ff758e3e",
      "φίλον": "15adbf50f1c3",
@@ -4432,11 +4431,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "ffaa306e",
+   "commit": "bf7f128a",
    "data": {
-    "apology.json": "4eb26a6c058a"
+    "apology.json": "2c00499828ac"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/apology/A11.log",
    "exits": {
     "paradigms": 0,
@@ -4454,7 +4453,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "319f0b4204d4",
+   "log_sha": "c57bb8d996b5",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5185,7 +5184,7 @@
      "μοῖρα": "6b70bb2939bf",
      "μυρίος": "f38f42868b7d",
      "μόνος": "47cb5bebd269",
-     "μόσχος": "1d86c6012d74",
+     "μόσχος": "f9adbc1c3f5a",
      "μύωψ": "6b377f4be5fe",
      "νέος": "537e5a3eea2b",
      "ναυμαχία": "914f637be2d6",

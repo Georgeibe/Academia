@@ -428,7 +428,7 @@ def study_evidence(name, key, old, new, at, i, ctx, files=None):
     """(line of text_corrections.tsv, line of study_prints.tsv, what is missing) for ONE change of the Greek of a study text, as study_diff gives it: the words old of the base (the first is word i there)
     became the words new (the first is word at of the text now); numbers from 1. Words are compared whole and exactly, never as parts of words, and only at this place.
     The correction: this text, this section; its two phrases contain this change and no other, and the first stands at this very place of the base; a phrase that the section has twice proves nothing (make it longer).
-    The page: this text, section and place (n-th occurrence of the old reading in the section of the base), the same old and new reading; the edition declared for the text (study_editions.json) and one of its scans,
+    The page: this text, section and place (n-th occurrence of the old reading in the section of the base), the same old and new reading; the edition declared for the text (study_editions.json), or a further one declared there under its own name, and one of its scans,
     a page number and a leaf; the words read there are a run of the text at this place, the reading with a neighbour at least; seen on the IMAGE of the page: a reading of an OCR text is kept but is no proof.
     A correction of a misprint of the edition itself (kind 'misprint …'): the page shows the old reading."""
     base, now, ranges = ctx; k = key.split(':')[-1]; O, N = study_words(old), study_words(new); j = at - 1; i -= 1; why = []; files = files or (os.path.join(ROOT, 'tools', 'text_corrections.tsv'), os.path.join(SD, 'study_prints.tsv'))
@@ -451,8 +451,9 @@ def study_evidence(name, key, old, new, at, i, ctx, files=None):
         if study_words(o) != O: bad.append('another old reading')
         if study_words(w) != N: bad.append('another new reading')
         if m != str(n): bad.append(f'another place (occurrence {m}, not {n})')
-        if not ed or e != ed.get('edition'): bad.append('another edition than the one declared in study_editions.json' if ed else 'no edition declared for this text in study_editions.json')
-        elif scan not in ed.get('scans', []): bad.append('a scan that is not declared for this edition')
+        dec = [x for x in [ed, *ed.get('more', [])] if e and x.get('edition') == e]      # the edition of the text, or a further one declared for it under its own name ('more')
+        if not dec: bad.append('another edition than the one declared in study_editions.json' if ed else 'no edition declared for this text in study_editions.json')
+        elif scan not in dec[0].get('scans', []): bad.append('a scan that is not declared for this edition')
         if not re.fullmatch(r'[1-9][0-9]{0,3}', page) or not re.search(r'\w', leaf): bad.append('no page')
         if kind != 'image' or leaf.lower().endswith('.txt'): bad.append('only the OCR was read, not the image of the page' if kind in ('ocr', 'image') else 'how it was read is not said (image or ocr)')
         if len(S_) <= len(V) or not any(v0 - d >= 0 and T_[v0 - d:v0 - d + len(S_)] == S_ for d in range(len(S_) - len(V) + 1)): bad.append('the words read on the page are not the text at this place, the reading with its neighbours')
