@@ -22,6 +22,16 @@ for form, l, p, want in (('ἄλλο', 'ἄλλος', 'adjective: nominative sin
     C, w = c(l, p); ok(f'{l}, {p}: {form}', any(t.same(form, C.get(k, ''), k) for k in w) == bool(want))
 A = T.a['ἄλλος']; ok('ἄλλος: found forms are not grey', A[3][0] == 'a' and A[5][0] == 'a' and A[5][3] == 'a')
 ok('ἄλλον stands nowhere in the neuter of ἄλλος', 'ἄλλον' not in A[2].split('|'))
+# the voices (table_check.voices): one set of forms where the language has one, two in the aorist and the future
+for tn, vc, want in (('present', 'middle', ['m', 'p']), ('imperfect', 'passive', ['m', 'p']), ('perfect', 'middle', ['m', 'p']), ('pluperfect', 'passive', ['m', 'p']), ('aorist', 'middle', ['m']), ('aorist', 'passive', ['p']), ('future', 'middle', ['m']), ('future', 'passive', ['p']), ('aorist', 'middle/passive', ['m', 'p']), ('present', 'active', ['a'])):
+    ok(f'{tn} {vc}: {t.voices(tn, vc)}', t.voices(tn, vc) == want)
+# nouns, adjectives, pronouns: what is only a spelling, and the class of what is not (tools/nominal_forms.py)
+import nominal_forms as nf
+for f, l, c, want in (('ὅσπερ', 'ὅς', 'ὅς', '-περ'), ('οὕσπερ', 'ὅς', 'οὕς', '-περ'), ('οὑτοσὶ', 'οὗτος', 'οὗτος', 'deictic -ί'), ('τουτοισί', 'οὗτος', 'τούτοις', 'deictic -ί'), ('τι', 'ὅστις', 'ὅτι/ὅ τι', 'ὅ τι written apart'), ('τινος', 'τις', 'τινός/του', 'enclitic accent'),
+                      ('μέλιτται', 'μέλισσα', 'μέλισσαι', 'spelling'), ('θάρρος', 'θάρσος', 'θάρσος', 'spelling'), ('σμικρὸν', 'μικρός', 'μικρόν', 'spelling'), ('ὑόν', 'υἱός', 'υἱόν', 'spelling'), ('ὠγαθέ', 'ἀγαθός', 'ἀγαθέ', 'crasis'), ('τἆλλα', 'ἄλλος', 'ἄλλα', 'crasis'),
+                      ('ἄλλον', 'ἄλλος', 'ἄλλο', None), ('ἁπλοῦν', 'ἁπλόος', 'ἁπλόον', None), ('ἕτοιμος', 'ἑτοῖμος', 'ἑτοῖμος', None), ('βασιλῆς', 'βασιλεύς', 'βασιλεῖς', None), ('ἀρετή', 'ἀρετή', 'ἀρετήν', None), ('τοῦτον', 'οὗτος', 'τοῦτο', None), ('ὅς', 'ὅσπερ', 'ὅν', None)):
+    ok(f'{f} beside {c}: {nf.explained(f, l, c)}, expected {want}', nf.explained(f, l, c) == want)
+for f, c, k, want in (('ἁπλοῦν', 'ἁπλόον', 'ABSENT', 'contracted'), ('ἕτοιμος', 'ἑτοῖμος', 'ABSENT', 'accent'), ('συκῆ', '', 'ABSENT', 'empty table'), ('βασιλῆς', 'βασιλεῖς', 'ABSENT', 'other form'), ('ἄλλον', 'ἄλλο', 'ABSENT', 'other form'), ('πάντες', '', 'CELL', 'other cell')): ok(f'{f}: {nf.kind(f, c, k)}, expected {want}', nf.kind(f, c, k) == want)
 r = subprocess.run([sys.executable, os.path.join(H, 'adj', 'build.py'), '--check'], capture_output=True, text=True); ok('tables written by hand (adj/manual.py) are in data/adjs.json: ' + r.stdout[-200:], r.returncode == 0)
 for f in fails: print('FAIL', f)
 print(f'tables against cards: {n} cases; FAIL: {len(fails)}'); sys.exit(1 if fails else 0)

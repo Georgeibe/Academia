@@ -12,6 +12,7 @@ nfc = lambda s: U.normalize('NFC', s)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from variants import PAIRS, alternatives
 from eimi import rows as eimi_rows
+import mi
 ATT = set()
 for f in glob.glob(os.path.join(ROOT, 'data', '*.json')):
     try: d = json.load(open(f, encoding='utf8'))
@@ -49,6 +50,21 @@ def SITE():
 def form(x):
     x = U.normalize('NFD', x.replace('(ν)', '')).replace('\u0300', '\u0301'); p = [i for i, c in enumerate(x) if c in '\u0301\u0342']
     return nfc(x[:p[1]] + x[p[1] + 1:] if len(p) > 1 else x).lower()
+cards = SITE()
+def shown(lem, g, i):   # the forms this very cell has in the site's cards or in the corpus
+    return cards.get((lem, g if g[1] == 'n' else f'{g}{i}'), set()) | {nfc(f) for tag, f in (x.split('|') for x in corpus.get(lem, {})) if tag[3:5] == g[:2] and (g[1] == 'n' or tag[1] + tag[2] == '123123'[i] + 'sssppp'[i]) and tag[5] in {'a': 'a', 'p': 'p', 'm': 'mp'}[g[2]]}
+# verbs in -μι (mi.py): the paradigm of the model, a second form ("?") only where the verb has it; hand_groups.tsv after it
+models = 0
+for lem in sorted({l for p in glob.glob(os.path.join(ROOT, 'data/verbs/*.json')) for l in json.load(open(p, encoding='utf8'))}):
+    m = mi.table(lem, table(lem)[lem]) if not lem.endswith('(εἶμι)') and lem not in ('εἰμί', 'εἶμι', 'ἔξεστι') and '#' not in table(lem)[lem] else None
+    if not m: continue
+    models += 1
+    for g, x in m[0].items():
+        y = []
+        for i, c in enumerate(x.split('|')):
+            have = shown(lem, g, i) if c else (); in_ = lambda f: f in have or mi.nfc(f + 'ν') in have
+            y.append('/'.join(f if in_(f) else '*' + f for f in c.split('/') if f and (f[0] != '?' or in_(f[1:])) for f in [f.lstrip('?')]))
+        NOW[lem, g] = '|'.join(y)
 rows = lines('hand_groups.tsv')
 for lem, g, c, *_ in rows:
     lem = nfc(lem)
@@ -63,8 +79,6 @@ for lem, cell, c, _, ref in fixes:
     else: x = star(nfc(c), verb=under(lem, g))
     NOW[lem, g] = x
 # the second endings of the optative (variants.py), where the verb has them in this very cell
-cards = SITE()
-def shown(lem, g, i): return cards.get((lem, f'{g}{i}'), set()) | {nfc(f) for tag, f in (x.split('|') for x in corpus.get(lem, {})) if tag[3:5] == g[:2] and tag[1] + tag[2] == '123123'[i] + 'sssppp'[i] and tag[5] in {'a': 'a', 'p': 'p', 'm': 'mp'}[g[2]]}
 second = 0
 for V in [table_ for p in sorted(glob.glob(os.path.join(ROOT, 'data/verbs/*.json'))) for table_ in [json.load(open(p, encoding='utf8'))]]:
     for lem in V:
@@ -115,5 +129,5 @@ for by, t in ALONE.items():
 n = len(rows), len(fixes), second, sum(map(len, BY.values())) + len(ALONE)
 if not CHECK:
     for p, d in files.items(): json.dump(d, open(p, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-print('%d hand groups, %d single cells, %d second optative endings, %d by-forms' % n, 'checked' if CHECK else 'applied', '; problems:', bad)
+print('%d verbs in -μι by their model,' % models, '%d hand groups, %d single cells, %d second optative endings, %d by-forms' % n, 'checked' if CHECK else 'applied', '; problems:', bad)
 sys.exit(1 if bad else 0)

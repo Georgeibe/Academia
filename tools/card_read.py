@@ -7,7 +7,8 @@ usage: card_read.py pack DIR TEXT [--role first|second|third] [--words 1900] [--
                  differ or ask, with these questions as F-items (OK = the card as it is now stays). --pending (third): also proposals that were not entered in the data, for the last word on them (OK = refused, with the reason). --old: also sections that have only an old proof (see below). KEY.json: wrong cards to show in their place, {text|section|word index: [form,
                  lemma, parse, member, case]}; never shown to the reader. The .meta.json beside the sheet holds what the sheet was made from: give the reader the .txt alone.
                  --trial: every section, whether read or not; the answers are scored and never enter the ledger
-       card_read.py take DIR SHEET ANSWER --by main-ai|agent --id READER [--role first|second|third] [--key KEY.json]
+       card_read.py take DIR SHEET ANSWER --by main-ai|agent --id READER [--role first|second|third] [--key KEY.json] [--key-wrong FILE]
+                 --key-wrong: planted errors that proved to be no error, or not that one (section|index TAB reason and source); they do not count, and the list is kept with the sheet.
                  the whole answer is refused, with the reason for each line, and nothing is written, unless all of it is understood (BRIEF.md is the rule), complete, free of contradictions, and about
                  the cards as they are now. --role must be the one the sheet was packed for (a sheet for a third reader shows the earlier proposals), here and in replay. The seal in the .meta.json covers all that
                  stands there (kind, key, role …): it stops accidents, not forgers. The key must be the one the sheet was made with (path and hash stand in the .meta.json; --key only if the file was moved)
@@ -16,14 +17,14 @@ usage: card_read.py pack DIR TEXT [--role first|second|third] [--words 1900] [--
                  kept answers (*.ans.tsv) once more through the receiver, against the data the sheet was made from: the .meta.json has them, for sheets made before December 23, 2026 (hashes only) they come
                  from --at COMMIT and are compared with the hashes and with the sheet word by word. Writes nothing without --record; --partly records also an answer with refused lines: each of them
                  stays an open question of its section, for a third reader
-       card_read.py planted [WORK]                   the planted errors of all kept answers, counted anew: found in full, in part, missed (by work and by role)
+       card_read.py planted [WORK] [--each]          the planted errors of all kept answers, counted anew: found in full, in part, missed (by work and by role), accepted and refused sheets apart, by the key as it was and with the key checked against the cards of today
        card_read.py import INDEX.tsv --at COMMIT [--doubts FILE]
                  links the answers of the reading of December 23, 2026 (list with sha256 and role of each file; answers, sheets and decisions of the third readers beside it) like replay --partly. Every file must have
                  the hash of the list. --doubts: file, section, words, state, …, what to look at (last column): sections of the state CHECK or RECOVERED get that as an open question
 Planted errors on a production sheet are allowed: they measure the very reading that is credited, not another one. Each is counted as one of three: found in full = a FIX or MEANING restores every falsified field;
 found in part = at least one falsified field is restored, another is not; missed = none is. In part is never reported as found. Where a false value was left standing the word counts as missed for the acceptance of the sheet; where
-another value was given for the second field, this is a finding about the true card, for a third reader. More than
-one in four missed (so also: the only one): the answer is refused. Of a missed one the reader never saw the true card, nor missed
+another value was given for the second field, this is a finding about the true card, for a third reader.
+Acceptance: full 1, in part 0.5, missed 0; under 75 % the answer is refused, after the key itself has been looked at (--key-wrong). Sheets packed before this rule (no "accept" in their record) keep the old one: more than one in four missed. Of a missed one the reader never saw the true card, nor missed
 nothing: that word stays an open question of its section. What he says about other fields of a word with a planted error counts as said of the true card.
 Record: tools/stages/evidence/WORK/cards.read.tsv, one line per section, role and answer; lines are added, never replaced. The answer, and the sheet with the cards, marks and Greek it showed (.sheet.json.gz),
 are kept in tools/stages/evidence/WORK/cards_answers/. Lines of 7 columns are older: a hash of the cards only, no answer: shown apart as "old proof" and never counted as read.
@@ -73,7 +74,7 @@ def word(x, i, n=True): return x['outside'].get(str(i), '?') if not 0 <= i < len
 def show_mark(x, m, form=2):
     """form 1 (sheets before December 23, 2026): without #n and without the marked word, so two marks could look the same"""
     w = lambda I: ' '.join(word(x, i, form == 2) for i in I); return f'  mark {m[1]}: {w(m[2])}' + (' ← ' + w(m[3]) if m[3] else '') + (' @ ' + word(x, m[0]) if form == 2 and m[0] not in m[2] + m[3] else '')
-def seal(m): return s.h(json.dumps({k: v for k, v in m.items() if k not in ('seal', 'key_cards', 'lenient', 'doubts')}, ensure_ascii=False, sort_keys=True))
+def seal(m): return s.h(json.dumps({k: v for k, v in m.items() if k not in ('seal', 'key_cards', 'lenient', 'doubts', 'key_wrong')}, ensure_ascii=False, sort_keys=True))
 def flaw(m, role=None):
     """why this sheet proves nothing, or nothing in this role; sheets from before the review of December 23, 2026 have no seal, those of the older form no role either"""
     if m.get('seal') and m['seal'] != seal(m): return 'the sheet or its .meta.json was changed after it was made'
@@ -111,7 +112,7 @@ def pack(d_, t, size, key=None, role='first', trial=False, old=False, pending=Fa
     order = [x[0] for x in sections(d)]; at = {k: i for i, k in enumerate(order)}
     for j, part in enumerate(sh, 1):
         f = os.path.join(d_, f'{t}.{j:02d}'); here = [x[0] for x in part]; pl = {q: v for q, v in P.items() if q.split('|')[0] in here}; out, nf = [], 0
-        m = {'form': 2, 'kind': 'trial' if trial else 'with planted errors' if pl else 'plain', 'role': role, 'text': t, 'commit': s.head(), 'key': {'path': os.path.abspath(key), 'sha': sha(key)} if key else None, 'planted': len(pl), 'sections': {}, 'flags': {}, 'S': {}}
+        m = {'form': 2, 'kind': 'trial' if trial else 'with planted errors' if pl else 'plain', 'role': role, 'text': t, 'commit': s.head(), 'key': {'path': os.path.abspath(key), 'sha': sha(key)} if key else None, 'planted': len(pl), **({'accept': ACCEPT} if pl else {}), 'sections': {}, 'flags': {}, 'S': {}}
         for n, k in enumerate(here):
             x = m['S'][k] = X[k]; out.append(f'## {k}\n' + ' '.join(show(pl.get(f'{k}|{i}', c)) for i, c in enumerate(x['cards'])) + '\n  Greek: ' + x['greek'])
             if x['before'] and (not n or at[here[n - 1]] != at[k] - 1): out.append('  before: … ' + x['before'])
@@ -123,6 +124,7 @@ def pack(d_, t, size, key=None, role='first', trial=False, old=False, pending=Fa
         m['code'] = secrets.token_hex(3); out.append(f'\nCODE of this sheet: {m["code"]}')
         open(f + '.txt', 'w', encoding='utf8').write('\n'.join(out) + '\n'); m['sheet'] = sha(f + '.txt'); m['seal'] = seal(m); json.dump(m, open(f + '.meta.json', 'w', encoding='utf8'), ensure_ascii=False)
         print(f'{f}.txt: {len(part)} sections, {sum(x[3] - x[2] for x in part)} words, {nf} open items; {m["kind"]}' + (f', {len(pl)} planted' if pl else ''))
+ACCEPT = 75      # per cent a sheet must reach (found in full = 1, in part = 0.5, missed = 0); it stands in the sheet's own record. Sheets without it were judged by the rule of their day: more than one in four missed
 CONV = set('οὔτε μήτε οὐδέ μηδέ ὅστις ὅσπερ ὅσοσπερ λέγω ὁράω καθοράω συνοράω προοράω περιοράω ἐφοράω ἐνοράω ἐπειδή μάλα πολύς καταλείπω ἀπολείπω κρατύς ἀγαθός ἐλαχύς αὐτός συλλέγω ἐκπίπτω ἐμπίπτω συμπίπτω προσπίπτω '
            'ἐάν σκοπέω σεαυτοῦ συμμείγνυμι ἐπιμείγνυμι ἀναμείγνυμι καταμείγνυμι τοιγαροῦν οἰκτίρω ἐμπίμπλημι κάθημαι ἀπαγορεύω ἀναγορεύω προσαναγορεύω τρισκαίδεκα διανοέω ἐχθρός ἔρχομαι ἐπικουρέω ἀνίσχω'.split())
 def convention(d, tok, src, what):
@@ -230,6 +232,9 @@ def touches(g, t, w, stays):
     if g[0] == 'w' or t[0] == 'w': return t == g
     if not stays: return any(w in I for _, I in marks_in(t))
     return not (g[0] in 'pq' and t[0] == 'm') and any(c == e and (I is None or I <= J or J <= I) for c, I in marks_in(g) for e, J in marks_in(t))
+def score(count, keys=None):
+    """(points, number): found in full 1, in part 0.5, missed 0"""
+    Q = [(q, x) for q, x in (('full', 1), ('part', .5), ('missed', 0)) for z in count[q] if keys is None or z in keys]; return sum(x for _, x in Q), len(Q)
 def judge(m, planted, text):
     """the answer to a sheet, read by the rules of BRIEF.md → problems [(line, section or None, line text, why)], proposals [{k, verdict, why, word|mark|mark+ …}], open items answered, planted errors found and missed. Uses only the sheet's own record"""
     E, props, left, F, seen, on = [], [], [], {}, {}, {}; L = [(i, l.rstrip('\r').split('\t')) for i, l in enumerate(text.lstrip('\ufeff').split('\n'), 1) if l.strip()]; K = codes(); S = m['S']; got = {}
@@ -292,9 +297,14 @@ def judge(m, planted, text):
         if p and p['verdict'] != 'ASK':                                       # what he says beyond the planted error is about the real card
             new = [true[j] if j in false and p['new'][j] in (true[j], nfc(v[j])) or p['new'][j] == nfc(v[j]) else p['new'][j] for j in range(5)]
             if new != true: props.append(dict(p, was=true, new=new))
-    if len(miss) * 4 > len(planted): E.append((0, None, '', f'{len(miss)} of {len(planted)} planted errors missed: the reading is not taken over'))
+    wrong = m.get('key_wrong') or {}; said = {}        # places where the key itself was found wrong (take --key-wrong): no error of the reader, not counted
+    for q, v in planted.items(): p = seen.get((q.split('|')[0], int(q.split('|')[1]))); said[q] = p['new'] if p and p['fix'] else [nfc(y) for y in v]
+    pts = [score(count, [q])[0] for q in planted if q not in wrong]
+    if m.get('accept'):
+        if pts and 100 * sum(pts) < m['accept'] * len(pts): E.append((0, None, '', f'{100 * sum(pts) / len(pts):.0f} % of the planted errors ({sum(pts):g} of {len(pts)}), {m["accept"]} % are needed: the reading is not taken over. First look whether the key is right: ' + '; '.join(f'{q} (key {" · ".join(true_[1:])}, reader {" · ".join(said[q][1:])})' for q in planted if q not in wrong and score(count, [q])[0] < 1 for true_ in [S[q.split("|")[0]]["cards"][int(q.split("|")[1])]])))
+    elif len(miss) * 4 > len(planted): E.append((0, None, '', f'{len(miss)} of {len(planted)} planted errors missed: the reading is not taken over'))
     bad = {e[1] for e in E if e[1]}
-    return {'problems': E, 'props': props, 'left': left, 'flags': {f: F[f][1] for f in m['flags'] if f in F}, 'planted': len(planted), 'count': count, 'missed': miss, 'whole': not any(e[1] is None for e in E), 'good': [k for k in S if k not in bad]}
+    return {'problems': E, 'props': props, 'left': left, 'flags': {f: F[f][1] for f in m['flags'] if f in F}, 'planted': len(planted), 'count': count, 'said': said, 'missed': miss, 'whole': not any(e[1] is None for e in E), 'good': [k for k in S if k not in bad]}
 def judge_third(m, text):
     """the decisions of a third reader of December 23, 2026: D-number, YES | NO | OWN | number of the proposal taken, lemma, parse, member, reason; m['third'] = what each D-number asked"""
     A = {r[0]: r + [''] * 6 for l in text.split('\n') for r in [l.split('\t')]}; props, asked = [], collections.defaultdict(list)
@@ -417,19 +427,43 @@ def evaluate(t, d, pending=False):
     return out
 # ---------- taking over ----------
 def tally(c): return f'planted {sum(map(len, c.values()))}: found in full {len(c["full"])}, in part {len(c["part"])}, missed {len(c["missed"])}'
-def planted(work=None):
-    """the planted errors of the kept answers, judged once more; nothing is read again and nothing written"""
-    A = collections.defaultdict(lambda: {'full': [], 'part': [], 'missed': []}); n = collections.Counter(); low = 0
-    for p in sorted(glob.glob(os.path.join(s.SD, 'evidence', '*', 'cards_answers', '*.ans.tsv*'))):
-        w = p.split(os.sep)[-3]
-        if work and w != work: continue
-        K = kept(p[:p.index('.ans.tsv')])
-        if not K or not K[1].get('planted'): n['sheets without planted errors'] += 1; continue
-        n['sheets with planted errors'] += 1; c = K[1]['count']; low += 4 * len(c['full']) < 3 * K[1]['planted']
-        for k in (w, 'role ' + K[0].get('role', '?'), 'all'):
-            for x in c: A[k][x] += c[x]
-    for k in sorted(A, key=lambda k: (k == 'all', k.startswith('role'), k)): t = sum(map(len, A[k].values())); print(f'{k:16} {tally(A[k])}  ({", ".join(f"{100 * len(v) / t:.1f}%" for v in A[k].values())})')
-    print(dict(n), f'; sheets with less than three quarters found in full: {low}')
+def recount(m, j, now):
+    """the planted errors of one answer against the card as it stands now, where the word is unchanged: since the sheet was made other readers have judged these cards, and where they corrected a field the key had taken from the old card, the key was wrong, not the reader.
+    → {section|index: (points or None = the planted card was right, so there was no error; the fields in which the key was wrong)}"""
+    out = {}; plain = lambda y: re.sub(r' \((?:dualis|superlative)\)', '', y)
+    for q, v in m['key_cards'].items():
+        k, i = q.split('|'); i = int(i); key = [nfc(y) for y in m['S'][k]['cards'][i]]; c = now.get(k); new = [nfc(y) for y in c[i]] if c and len(c) == len(m['S'][k]['cards']) and nfc(c[i][0]) == key[0] else key
+        F = [f for f in range(1, 5) if nfc(v[f]) != key[f]]; real = [f for f in F if nfc(v[f]) != new[f]]; right = [f for f in real if plain(j['said'][q][f]) == plain(new[f])]
+        out[q] = (None if not real else 1 if len(right) == len(real) else .5 if right else 0, [f for f in F if new[f] != key[f]])
+    return out
+def planted(work=None, each=False):
+    """the planted errors of the kept answers, judged once more; nothing is read again and nothing written. Accepted sheets (cards_answers/) and refused ones (cards_refused/) apart; first by the key as it was, then with the key checked (recount)"""
+    D = {}
+    def now(t):
+        if t not in D: d = load(t); D[t] = {k: cards(d, a, b) for k, _, a, b in sections(d)}
+        return D[t]
+    for kind, sub in (('accepted', 'cards_answers'), ('refused', 'cards_refused')):
+        A = collections.defaultdict(lambda: {'full': [], 'part': [], 'missed': []}); n = collections.Counter(); B = collections.defaultdict(collections.Counter); fld = collections.Counter(); low = []; low0 = 0
+        for p in sorted(glob.glob(os.path.join(s.SD, 'evidence', '*', sub, '*.ans.tsv*'))):
+            w = p.split(os.sep)[-3]
+            if work and w != work: continue
+            K = kept(p[:p.index('.ans.tsv')])
+            if not K or not K[1].get('planted'): n['sheets without planted errors'] += 1; continue
+            m, j = K; n['sheets with planted errors'] += 1; R = recount(m, j, now(m['text'])); c = j['count']; low0 += 100 * score(c)[0] < ACCEPT * score(c)[1]
+            for k in (w, 'role ' + m.get('role', '?'), 'all'):
+                for x in c: A[k][x] += c[x]
+                for pt, bad in R.values(): B[k][{None: 'no error', 1: 'full', .5: 'part', 0: 'missed'}[pt]] += 1; B[k]['key wrong'] += bool(bad)
+            for pt, bad in R.values(): fld.update(FIELDS[f] for f in bad)
+            pts = [pt for pt, _ in R.values() if pt is not None]
+            if pts and 100 * sum(pts) < ACCEPT * len(pts): low.append((os.path.basename(p)[:p.index('.ans.tsv') - len(os.path.dirname(p)) - 1], sum(pts), len(pts), [(q, x) for q, x in R.items() if x[0] in (0, .5)], j))
+        if not n['sheets with planted errors']: print(f'== {kind} sheets: none kept'); continue
+        print(f'== {kind} sheets: {n["sheets with planted errors"]} with planted errors, {n["sheets without planted errors"]} without')
+        order = lambda k: (k == 'all', k.startswith('role'), k)
+        for k in sorted(A, key=order): pt, t = score(A[k]); b = B[k]; t2 = b['full'] + b['part'] + b['missed']; print(f'{k:16} {tally(A[k])}, score {100 * pt / t:.1f} %; key checked: {t2} errors, {b["full"]}/{b["part"]}/{b["missed"]}, score {100 * (b["full"] + b["part"] / 2) / max(t2, 1):.1f} % (key wrong in {b["key wrong"]} places, {b["no error"]} of them no error at all)')
+        print(f'fields in which the key was wrong: {dict(fld)}; sheets under {ACCEPT} %: {low0} by the key as it was, {len(low)} with the key checked')
+        for name, a, b, Q, j in low:
+            print(f'  {name}: {a:g} of {b}')
+            if each: [print(f'     {q}: {x[0]}: said {" · ".join(j["said"][q][1:])}') for q, x in Q]
 def report(name, j, all_=False):
     for i, k, l, w in j['problems'][:None if all_ else 40]: print(f'  REFUSED {name}' + (f' line {i}' if i else '') + (f' [{k}]' if k and not l.startswith(k) else '') + f': {w}' + (f'   {l[:150]!r}' if l else ''))
     for q, w in j['missed']: print(f'  planted error missed: {q}: {w}')
@@ -458,7 +492,7 @@ def key_of(m, d_, path=None):
     if not os.path.exists(p): sys.exit(f'the sheet was made with a key that is not there: {p} (--key PATH if it was moved)')
     if sha(p) != m['key']['sha']: sys.exit(f'{p} is not the key the sheet was made with')
     return {q: v for q, v in read_key(p, m['text'], m['S'] if m['kind'] == 'trial' else dict(state(load(m['text'])), **m['S'])).items() if q.split('|')[0] in m['S']}
-def take(d_, sheet, ans, by, role, rid, key=None):
+def take(d_, sheet, ans, by, role, rid, key=None, wrong=None):
     f = os.path.join(d_, sheet); m = json.load(open(f + '.meta.json', encoding='utf8'))
     if m.get('form') != 2: sys.exit('a sheet of the older form: card_read.py replay')
     if sha(f + '.txt') != m['sheet'] or any(shash(m['S'][k]) != h['state'] for k, h in m['sections'].items()): sys.exit('the sheet or its .meta.json was changed after it was made')
@@ -468,7 +502,12 @@ def take(d_, sheet, ans, by, role, rid, key=None):
     if bad: sys.exit(f'text, cards or marks changed since the sheet was made: {bad[:5]}')
     try: text = open(ans, encoding='utf8').read()
     except UnicodeDecodeError: sys.exit('refused: the answer is not UTF-8')
-    P = key_of(m, d_, key); j = judge(m, P, text); report(sheet, j)
+    P = key_of(m, d_, key)
+    if wrong:
+        W = {r[0]: r[1] for r in s.rows(wrong, '\t') if len(r) > 1 and r[1].strip()}
+        if not W or set(W) - set(P): sys.exit(f'--key-wrong: lines section|index TAB reason and source, for planted errors of this sheet; not so: {sorted(set(W) - set(P))[:4]}')
+        m['key_wrong'] = W
+    j = judge(m, P, text); report(sheet, j)
     if len(P) != m['planted']: sys.exit('the key does not have the planted errors of the sheet')
     print(f'{sheet} ({m["kind"]}): {len(m["S"])} sections; {tally(j["count"])}; findings {dict(collections.Counter(p["verdict"] for p in j["props"]))}; open items {len(j["flags"])} of {len(m["flags"])}; lines refused {len(j["problems"])}')
     if trial: print('trial: nothing recorded'); sys.exit(1 if j['problems'] else 0)
@@ -574,14 +613,14 @@ def coverage(works, lst=False):
         if n['old proof']: print(f'{"":14}old proof: {n["old proof"]} sections, {W["old proof"]} words: first and second reading claimed, answers not linked; the hash covers the cards only, not punctuation, marks and open items')
         if plain: print(f'{"":14}{plain} sections have a reading on a sheet of the older form (without punctuation)')
 if __name__ == '__main__':
-    a = sys.argv[1:]; opt = lambda n, v=None: a[a.index(n) + 1] if n in a[:-1] else v; free = [x for i, x in enumerate(a) if not x.startswith('--') and (not i or a[i - 1] not in ('--words', '--key', '--role', '--by', '--id', '--sheets', '--at', '--record', '--doubts'))]
+    a = sys.argv[1:]; opt = lambda n, v=None: a[a.index(n) + 1] if n in a[:-1] else v; free = [x for i, x in enumerate(a) if not x.startswith('--') and (not i or a[i - 1] not in ('--words', '--key', '--role', '--by', '--id', '--sheets', '--at', '--record', '--key-wrong', '--doubts'))]
     if not a: sys.exit(__doc__)
     if '--role' in a and opt('--role') not in ROLES or '--record' in a and opt('--record') not in ROLES: sys.exit('role: ' + ', '.join(ROLES))
     if '--key' in a and not os.path.exists(opt('--key') or ''): sys.exit(f'no such key: {opt("--key")}')
     if a[0] == 'coverage': coverage(free[1:] or list(s.works()), '--list' in a)
     elif a[0] == 'pack': reports(free[2]); pack(free[1], free[2], int(opt('--words', 1900)), opt('--key'), opt('--role', 'first'), '--trial' in a, '--old' in a, '--pending' in a)
-    elif a[0] == 'planted': planted(free[1] if len(free) > 1 else None)
-    elif a[0] == 'take': take(free[1], free[2], free[3], opt('--by'), opt('--role', 'first'), opt('--id'), opt('--key'))
+    elif a[0] == 'planted': planted(free[1] if len(free) > 1 else None, '--each' in a)
+    elif a[0] == 'take': take(free[1], free[2], free[3], opt('--by'), opt('--role', 'first'), opt('--id'), opt('--key'), opt('--key-wrong'))
     elif a[0] == 'replay': replay(free[1:], [x for x in (opt('--sheets') or '').split(',') if x], opt('--at'), opt('--key'), opt('--record'), '--partly' in a, opt('--by', 'agent'), opt('--id'))
     elif a[0] == 'import' and opt('--at'): import_(free[1], opt('--at'), opt('--doubts'))
     else: sys.exit(__doc__)
