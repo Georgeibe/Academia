@@ -1,0 +1,62 @@
+F1	OK	οὓς ἐνόμιζε ἂν παρέχειν: οὓς is the subject
+F2	FIX	ὅπερ is the subject, not the governing word: that is ἡγεῖτο
+F3	OK	ᾔδει ὅτι παρέξοι
+F4	FIX	ὅπως "how" with ἂν: potential, as σκοπῶν ὅπως ἂν γένοιτο in 1.47
+F5	FIX	ὅπως "how" with ἂν: potential, not a purpose clause
+F6	OK	νομίζων τοὺς παρόντας οὐκ ἂν ἐθέλειν
+F7	OK	οἳ μὴ παρεῖεν: indefinite relative, repeated
+F8	OK	ἃ ἔχοι beside iterative ἂν ἐδίδου
+F9	OK	ἐνόμισε ἂν ἐπαίρειν: ἂν with the infinitive
+F10	OK	ἑαυτὸν ἐπιδεικνύειν κεκοσμημένον: participle after showing
+F11	OK	αἰσθάνεσθαι ἐδόκει "he thought he saw"
+F12	OK	ἂν ἡγοῦντο ἀρέσκειν: ἂν with the infinitive
+F13	OK	ἂν ἡγεῖτο ἐμπιμπλάναι: ἂν with the infinitive
+F14	OK	ἐπιδεικνύοι ἑαυτὸν ἑλκόμενον: participle after showing
+F15	OK	same construction after ἀλλά
+F16	OK	ἂν ᾤετο ἀσκεῖσθαι: ἂν with the infinitive
+F17	OK	ἐπέγνως οὐδένα χαίροντα
+F18	OK	ἡγήσω αὐτοὺς ζῆν
+F19	OK	both participles are marked already
+F20	OK	τὸ μὴ προσίεσθαι: αὐτούς is the object
+F21	FIX	φανερὸν εἶναι ἀπιστοῦντα "openly to distrust": supplementary participle
+F22	OK	ὅσα παρατεθείη beside διεδίδου: repeated
+F23	OK	τίς ἄλλος λέγεται ποιεῖν
+F24	OK	ἐκεῖνος λέγεται κατάδηλος εἶναι
+F25	OK	πόσα ἂν οἴει εἶναι: ἂν with the infinitive
+F26	OK	λέγεται ὁ Κῦρος εἰπεῖν
+F27	OK	νομίζω τούτους θησαυροὺς καὶ φύλακας εἶναι
+F28	OK	ἡ σεμνότης δοκεῖ μία εἶναι
+F29	OK	the genitive only depends on σεμνότης
+F30	OK	ὁπότερος εἴη: indirect question
+F31	OK	προυφαίνετο is the regular imperfect with crasis
+F32	OK	οὓς ἐβούλετο θεραπεύεσθαι ὑπὸ τῶν ἀνθρώπων
+F33	FIX	headword of the site is μεταμέλω
+F34	OK	ἔδοξεν διατάξαι, personal
+F35	OK	apposition to τὸν βοῦν
+F36	OK	marked already: ὅ @ λάβοι
+F37	OK	ἀνάγκη τὸν ἔχοντα δαπανᾶν
+F38	OK	οἴομαι σε χρήσιμον ἔσεσθαι
+F39	OK	ἑώρα ... ἀντ' εὖ νοοῦντας goes on
+F40	OK	after ἑώρα: supplementary participle
+F41	OK	εἴ τι δόξειε: condition of καταδαπανᾶν
+F42	OK	οἷς τύχοι ἡσθείς: indefinite relative
+F43	OK	the condition belongs to καταδαπανᾶν
+F44	OK	"nothing to wonder at": predicate of εἶναι
+F45	OK	nominative with οὐδέν
+F46	FIX	τι ἡδύ "something pleasant", object of λαβεῖν: attribute
+F47	OK	ὅ τι γνοίη beside ἔπραττεν
+F48	OK	βουλόμενον εἰδέναι τοὺς συμμάχους: construction is there; βουλόμενον is its governing word
+F49	OK	marked already, see F47
+F50	OK	dative of the possessor with ἐστι
+F51	OK	"homewards": adverbial
+1.11	mark aci:  ← ὅπερ @ εἶναι	FIX				ὅπερ is the subject, ἡγεῖτο governs
+1.11	mark+ aci: ὅπερ ← ἡγεῖτο @ εἶναι	FIX				ὅπερ ἡγεῖτο ἐν τοῖς μεγίστοις εἶναι
+1.14	mark final_opt: ὅπως ← σκοπῶν @ ἔχοι	FIX				ὅπως ἂν ἔχοι "how it might be well": potential
+1.14	mark final_opt: ὅπως ← σκοπῶν @ γένοιτο	FIX				ὅπως ἂν γένοιτο: potential, as in 1.47
+1.14	mark+ pot_opt: ἂν @ ἔχοι	FIX				σκοπῶν ὅπως ἂν ἔχοι
+1.14	mark+ pot_opt: ἂν @ γένοιτο	FIX				σκοπῶν ὅπως ἂν γένοιτο
+1.47	ἀπιστοῦντα	FIX			P	supplementary participle with φανερὸν εἶναι
+3.32	μεταμέλειν	FIX	μεταμέλω			headword of the site for μεταμέλει
+4.6	ἡδὺ	FIX			a	attribute of τι, object of λαβεῖν
+4.6	τι#1	FIX			a	nominative beside the predicate οὐδέν, not adverbial
+END	32	ad33f8

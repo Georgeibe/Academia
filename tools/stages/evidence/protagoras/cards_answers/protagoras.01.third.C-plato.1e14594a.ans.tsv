@@ -1,0 +1,159 @@
+F1	FIX	λέγετε governs κακὸν εἶναι; its subject is αὐτὸ τὸ χαίρειν
+354.3	mark+ aci: αὐτὸ#1 χαίρειν κακὸν εἶναι#2	FIX				λέγετε αὐτὸ τὸ χαίρειν κακὸν εἶναι
+354.3	ἀγαθὰ	FIX			n	αὐτὰ ἀγαθὰ καλεῖτε: αὐτὰ object, ἀγαθὰ predicate
+354.3	κακόν#1	FIX			n	φεύγετε ὡς κακόν (ὄν), parallel to ὡς ἀγαθὸν ὄν
+354.3	ἡδονήν	FIX			S	ἀγαθὸν (εἶναι) τὴν ἡδονήν: subject of the infinitive
+F2	FIX	condition εἰ + optative, apodosis φαίην ἄν
+354.5	mark+ ei_opt: εἴ ἀνέροισθε	FIX				εἴ με ἀνέροισθε … φαίην ἄν: potential condition
+F3	FIX	the subject τῶν ἀγαθῶν is missing from the mark
+355.4	mark gen_abs: ἀξίων#1 ἀξίων#2 @ ὄντων#1	FIX				subject τῶν ἀγαθῶν left out: οὐκ ἀξίων ὄντων νικᾶν τῶν ἀγαθῶν τὰ κακά
+355.4	mark+ gen_abs: ἀγαθῶν#2 ἀξίων#1 ὄντων#1	FIX				τῶν ἀγαθῶν subject, ἀξίων predicate of ὄντων; τὰ κακά object of νικᾶν
+355.4	ἀγαθῶν#2	FIX			S	subject of the genitive absolute ἀξίων ὄντων νικᾶν τὰ κακά
+F4	FIX	οὐ δέον "though he ought not": accusative absolute of an impersonal verb
+355.4	mark+ acc_abs: δέον	FIX				οὐ δέον αὐτὸν πράττειν, impersonal, loose from πράττει τις
+355.4	αὐτὸν	FIX			S	subject of πράττειν after δέον
+F5	FIX	answer repeats the genitive absolute, τῶν ἀγαθῶν understood
+355.4	mark+ gen_abs: ἀξίων#3 ὄντων#2	FIX				ὅτι οὐκ ἀξίων ὄντων (sc. τῶν ἀγαθῶν)
+F6	OK	parse stays (member alone corrected to a), beside the noun ἀναξία; the gender "common" is the way of the site for τίς and stays
+356.1	τίς	FIX			a	τίς ἄλλη ἀναξία "what other unworthiness": attribute of ἀναξία
+356.1	ἀναξία	FIX	ἀναξία	noun: nominative singular feminine	s	τίς ἄλλη ἀναξία ἡδονῇ ἐστίν: the noun "unworthiness", explained by ὑπερβολὴ καὶ ἔλλειψις
+356.1	ἡδονῇ#1	FIX			i	possessor with ἐστίν: ἀναξία ἡδονῇ ἐστίν
+356.1	ἡδὺ	FIX			s	τὸ παραχρῆμα ἡδύ is the subject of διαφέρει
+356.1	mark+ gen_abs: ἀναξίων ὄντων	FIX				ἀναξίων ὄντων νικᾶν (sc. τῶν ἡδέων), as in 355.4
+F7	FIX	ἀγαθὸς ἱστάναι ἄνθρωπος "a man good at weighing"
+356.2	ἀγαθὸς	FIX			a	attribute of ἄνθρωπος: ὥσπερ ἀγαθὸς ἱστάναι ἄνθρωπος
+356.2	λυπηρὰ	FIX			o	object of ἱστῇς understood, as ἡδέα πρὸς ἡδέα
+356.2	ἡδέα#4	FIX			o	object of ἱστῇς understood: ἡδέα πρὸς λυπηρά
+F8	OK	stands with ἐπλάνα as its object; subject of μεταλαμβάνειν only by carrying over
+356.4	μεταμέλειν	FIX	μεταμέλω			headword of the site for μεταμέλει
+356.4	σμικρὰ	FIX			o	object of φεύγειν and πράττειν, parallel to τὰ μεγάλα μήκη
+356.4	mark+ art_inf: τῷ πράττειν#2	FIX				ἐν τῷ … καὶ πράττειν καὶ λαμβάνειν
+F9	FIX	the subject is τὴν μετρητικὴν τέχνην, ἡμᾶς is the object
+356.5	mark aci: ἡμᾶς ← ὁμολογοῖεν @ σῴζειν	FIX				the art of measuring saves us: subject τέχνην, not ἡμᾶς
+356.5	mark+ aci: τέχνην σῴζειν	FIX				ὁμολογοῖεν τὴν μετρητικὴν τέχνην σῴζειν ἂν ἡμᾶς
+356.5	mark+ an_inf: ἂν#4 σῴζειν	FIX				σῴζειν ἄν = ἔσῳζεν ἄν
+356.5	ἡμᾶς	FIX			o	object of σῴζειν
+356.5	τέχνην	FIX			S	subject of σῴζειν
+356.5	ἄλλην	FIX			S	ἢ ἄλλην (τέχνην σῴζειν ἄν)
+F10	FIX	the answer to τὴν μετρητικὴν … ἢ ἄλλην; subject of σῴζειν understood
+356.5	μετρητικήν	FIX			S	τὴν μετρητικήν (σῴζειν ἄν), ὡμολόγει
+356.5	ψυχὴν	FIX			S	subject of ἔχειν: ἐποίησεν ἡσυχίαν ἔχειν τὴν ψυχήν
+356.5	πλέον	FIX			o	object of ἑλέσθαι, as τὸ ἔλαττον
+356.5	αὐτὸ	FIX			o	accusative after ἑλέσθαι, not a subject
+356.5	εἴ#1	FIX	εἴτε			split εἴτε … εἴτε
+356.5	εἴ#2	FIX	εἴτε			split εἴτε … εἴτε
+F11	FIX	answers τί ἂν ἔσῳζεν: subject of ἔσῳζεν understood
+357.1	ἐπιστήμη	FIX			s	τί ἂν ἔσῳζεν; ἆρ’ ἂν οὐκ ἐπιστήμη (ἔσῳζεν);
+357.1	μετρητική	FIX			s	the same: ἆρ’ ἂν οὐ μετρητική τις (ἔσῳζεν);
+357.1	εἶεν	FIX	εἶεν	interjection	-	εἶεν, ὦ ἄνθρωποι "well then", no subject
+357.1	mark+ an_inf: ἂν#4 ὁμολογεῖν	FIX				they seemed likely to agree: ὁμολογεῖν ἄν takes up ὁμολογοῖεν ἄν
+F12	FIX	goes with τέχνη καὶ ἐπιστήμη; the subject is αὕτη
+357.2	ἥτις	FIX			a	ἥτις τέχνη ἐστὶν αὕτη "what art this is"
+357.2	ὑπερβολῆς	FIX			a	genitive depending on σκέψις, as ἰσότητος
+357.2	τέχνη#1	FIX			n	ἀνάγκῃ (ἐστὶ) τέχνη καὶ ἐπιστήμη: predicate of the art of measuring
+357.2	ἐπιστήμη#1	FIX			n	as τέχνη: predicate
+357.2	τοσοῦτον	FIX			s	nominative, subject of ἐξαρκεῖ
+357.2	Πρωταγόραν	FIX			S	ἐμὲ δεῖ καὶ Πρωταγόραν ἀποδεῖξαι: subject of the infinitive
+F13	FIX	second infinitive clause after ὡμολογοῦμεν
+357.3	mark+ aci: ὡμολογοῦμεν#1 τοῦτο#1 κρατεῖν#1	FIX				ὡμολογοῦμεν … τοῦτο ἀεὶ κρατεῖν ἡδονῆς
+357.3	τοῦτο#1	FIX			S	subject of κρατεῖν
+F14	FIX	ἔφατε τὴν ἡδονὴν κρατεῖν
+357.3	mark+ aci: ἔφατε ἡδονὴν κρατεῖν#2	FIX				ἔφατε τὴν ἡδονὴν πολλάκις κρατεῖν
+357.3	ἡδονὴν	FIX			S	subject of κρατεῖν
+F15	FIX	genitive governed by κρατεῖν
+357.3	ἀνθρώπου	FIX			i	κρατεῖν τοῦ εἰδότος ἀνθρώπου, as ἡδονῆς before
+357.3	τί#1	FIX			n	τί ποτ’ ἐστὶν (τοῦτο τὸ πάθημα): predicate
+357.3	τί#2	FIX			n	τί αὐτό φατε εἶναι: αὐτό subject, τί predicate
+F16	FIX	ὡμολογήκατε … ἐξαμαρτάνειν τοὺς ἐξαμαρτάνοντας
+357.4	mark+ aci: ὡμολογήκατε#1 ἐξαμαρτάνοντας ἐξαμαρτάνειν	FIX				ὡμολογήκατε ἐνδείᾳ ἐξαμαρτάνειν τοὺς ἐξαμαρτάνοντας
+F17	FIX	subject of ἐξαμαρτάνειν
+357.4	ἐξαμαρτάνοντας	FIX			S	τοὺς ἐξαμαρτάνοντας, substantive, subject of ἐξαμαρτάνειν
+357.4	ἀμαθία	FIX			n	ὅτι ἀμαθία (ἐστίν), answer to τί ποτ’ ἐστίν
+F18	OK	set off after the whole clause, explains τοῦτ’: apposition
+F19	FIX	apposition to διδασκάλους
+357.5	σοφιστὰς	FIX			a	παρὰ τοὺς διδασκάλους τούσδε, τοὺς σοφιστάς: not the object of πέμπετε
+357.5	παῖδας	FIX			o	object of πέμπετε
+357.5	Πρόδικος	FIX			s	says so too: second subject of φησίν, not predicate
+357.5	Ἱππίας	FIX			s	as Πρόδικος: subject of φησίν
+F20	FIX	ὁμολογεῖτε τὸ ἡδὺ ἀγαθὸν εἶναι, τὸ δὲ ἀνιαρὸν κακόν
+358.1	mark+ aci: ὁμολογεῖτε ἡδὺ#1 ἀγαθὸν εἶναι#2 ἀνιαρὸν κακόν	FIX				infinitive clause after ὁμολογεῖτε
+358.1	ἀνιαρὸν	FIX			S	τὸ δὲ ἀνιαρὸν κακόν (εἶναι): subject of the infinitive
+F21	FIX	personal ἐδόκει, subject τὰ εἰρημένα
+358.1	mark+ nci: ἐδόκει εἰρημένα ἀληθῆ#2 εἶναι#1	FIX				ἐδόκει ἀληθῆ εἶναι τὰ εἰρημένα
+F22	FIX	predicate of the nominative τὰ εἰρημένα
+358.1	ἀληθῆ#2	FIX		adjective: nominative plural neuter		ἐδόκει ἀληθῆ εἶναι τὰ εἰρημένα: personal construction
+F23	FIX	article of the subject of ἐδόκει
+358.1	τὰ#1	FIX		definite article: nominative plural neuter		τὰ εἰρημένα is the subject of ἐδόκει
+F24	FIX	nominative; the member s stays
+358.1	εἰρημένα	FIX		verb: perfect middle/passive participle, nominative plural neuter		subject of the personal ἐδόκει
+F25	FIX	"in whatever way", parallel to ὁπόθεν
+358.1	ὅπως	FIX		adverb	d	ὁπόθεν καὶ ὅπως χαίρεις ὀνομάζων: relative adverb of manner
+358.1	τερπνὸν	FIX			n	εἴτε ἡδὺ εἴτε τερπνὸν λέγεις: predicate as ἡδύ
+358.1	χαρτόν	FIX			n	predicate with λέγεις, as ἡδύ
+358.1	εἴ#1	FIX	εἴτε			split εἴτε
+358.1	εἴ#2	FIX	εἴτε			split εἴτε
+358.1	εἴ#3	FIX	εἴτε			split εἴτε
+358.1	εἴ#4	FIX	εἴτε			split εἴτε
+F26	FIX	οἰόμενος ἄλλα βελτίω εἶναι
+358.2	mark+ aci: οἰόμενος ἄλλα βελτίω εἶναι	FIX				ἄλλα subject, βελτίω predicate, after οἰόμενος
+358.2	ἄλλα	FIX			S	subject of εἶναι
+F27	FIX	the subject is τὸ τοιόνδε
+358.2	τί	FIX			n	τί δὲ δή … τὸ τοιόνδε; "what of this?": predicate
+358.3	βελτίω	FIX			o	ἐξὸν (ποιεῖν) τὰ βελτίω
+358.3	ἀμαθίαν	FIX			n	ἀμαθίαν τὸ τοιόνδε λέγετε: predicate
+358.3	τοιόνδε	FIX			o	object of λέγετε "call"
+F28	FIX	predicate; the subject is the relative ἅ
+358.3	κακὰ#2	FIX			n	ἃ οἴεται κακὰ εἶναι
+F29	FIX	ἐξὸν τὸ ἔλαττον "when he may take the lesser"
+358.4	mark+ acc_abs: ἐξὸν	FIX				impersonal participle, loose from αἱρήσεται
+358.4	ἐξὸν	FIX			P	accusative absolute, not an object
+358.4	ἔλαττον	FIX			o	object of αἱρεῖσθαι understood with ἐξόν
+F30	FIX	personal ἐδόκει, subject τοῦτο
+358.4	mark+ nci: ἐδόκει τοῦτο#3 δέος#3 φόβος εἶναι#2	FIX				ἐδόκει δέος τε καὶ φόβος εἶναι τοῦτο
+358.4	δέος#3	FIX			n	predicate of τοῦτο with εἶναι
+358.4	φόβος	FIX			n	predicate of τοῦτο with εἶναι
+358.4	τοῦτο#3	FIX			s	nominative subject of ἐδόκει εἶναι
+F31	FIX	predicate; the subject is the relative ἅ
+358.4	κακὰ	FIX			n	ἃ οἴεται κακὰ εἶναι
+F32	FIX	object of καλεῖτε
+358.4	τι	FIX			o	καλεῖτέ τι δέος "do you call something fear?"
+F33	FIX	predicate of τι
+358.4	δέος#1	FIX			n	καλεῖτέ τι δέος καὶ φόβον
+F34	FIX	predicate of τι
+358.4	φόβον#1	FIX			n	καλεῖτέ τι δέος καὶ φόβον
+F35	FIX	predicate of τοῦτο with λέγω
+358.4	προσδοκίαν	FIX			n	προσδοκίαν τινὰ κακοῦ λέγω τοῦτο "I call this an expectation of evil"
+F36	FIX	object of λέγω
+358.4	τοῦτο#2	FIX			o	what is called an expectation: object of λέγω
+358.4	φόβον#2	FIX			n	εἴτε φόβον εἴτε δέος καλεῖτε (τοῦτο): predicate
+358.4	δέος#2	FIX			n	εἴτε φόβον εἴτε δέος καλεῖτε (τοῦτο): predicate
+358.4	εἴ#1	FIX	εἴτε			split εἴτε
+358.4	εἴ#2	FIX	εἴτε			split εἴτε
+F37	FIX	still under ὡμολόγηται; two infinitives
+358.5	mark+ aci: ὡμολόγηται οὐδένα ἰέναι#2 λαμβάνειν	FIX				ὡμολόγηται … οὐδένα οὔτε ἰέναι οὔτε λαμβάνειν
+F38	FIX	κακὰ εἶναι after ἡγεῖσθαι, subject taken from ἃ δέδοικεν
+358.5	mark+ aci: ἡγεῖσθαι κακὰ εἶναι	FIX				ἡγεῖσθαι (ταῦτα) κακὰ εἶναι
+358.5	κακά	FIX			n	ἃ δὲ ἡγεῖται κακά: predicate of ἅ
+358.5	ἃ#4	FIX			o	object of ἡγεῖται
+358.5	Προδίκῳ	FIX			i	with ἐδόκει understood, as Πρωταγόρᾳ and Ἱππίᾳ
+358.5	δέος	FIX			n	(ἐδόκει εἶναι τοῦτο) δέος: predicate
+358.5	φόβος	FIX			n	(ἐδόκει εἶναι τοῦτο) δέος, φόβος δ’ οὔ: predicate
+F39	FIX	ἕκαστον ἔχειν still under ἔφη
+359.1	mark+ aci: ἔφη#1 ἕκαστον ἔχειν	FIX				ἔφη … ἰδίαν δὲ ἕκαστον ἔχειν δύναμιν
+359.1	ἕκαστον	FIX			S	subject of ἔχειν
+F40	FIX	"none of them": subject, τὸ ἕτερον added to it
+359.1	οὐδὲν	FIX			S	οὐδὲν (τῶν μορίων) εἶναι τὸ ἕτερον οἷον τὸ ἕτερον: the predicate is οἷον
+F41	FIX	predicate of εἶναι
+359.1	οἷον	FIX			n	εἶναι … οἷον τὸ ἕτερον "to be such as the other"
+F42	FIX	ἔφη … τὸ δὲ ἓν διαφέρειν
+359.2	mark+ aci: ἓν διαφέρειν	FIX				parallel to τὰ τέτταρα εἶναι, after ἔφη
+359.2	ἀνδρείαν	FIX			a	apposition to τὸ ἕν
+359.2	ἄλλων#1	FIX			i	διαφέρειν τῶν ἄλλων: governed by the verb
+359.2	μορίων	FIX			i	διαφέρει τῶν ἄλλων μορίων: governed by the verb
+F43	FIX	indirect question after the past ἠρόμην
+359.2	mark+ obl_opt: ἠρόμην εἰ λέγοι	FIX				ἠρόμην εἰ λέγοι "whether he calls"
+359.2	θαρραλέους	FIX			n	τοὺς ἀνδρείους object, θαρραλέους predicate of λέγοι
+F44	FIX	εὑρήσεις + accusative and participle
+359.2	mark+ perc: εὑρήσεις ἀνθρώπους ἀνοσιωτάτους ὄντας	FIX				εὑρήσεις ἀνθρώπους ἀνοσιωτάτους ὄντας
+359.2	ὄντας	FIX			P	supplementary participle after εὑρήσεις, not attribute
+END	19	e01663

@@ -1,0 +1,62 @@
+F1	OK	μοι δοκῶ … ἀκηκοέναι: personal construction
+F2	OK	neither gods nor men would put up with σε: both are the subject
+F3	OK	εἰδότι ὅ τι εἴη πλοῦτος: indirect question after ἐγέλασας
+F4	OK	the mark stands on εἴη, see F3
+F5	OK	οἴει ἐμὲ ἂν ἐπιστηθῆναι
+F6	OK	ἄξιον ἐπισκέψεως ὅ τι εἴη τοῦτο: indirect question after ἔδοξε
+F7	OK	the mark stands on εἴη, see F6
+F8	OK	λέγειν τί μοι δοκεῖς
+F9	OK	τῶν σπουδαίων with πλείω: serious matters, neuter
+F10	OK	οἶμαι … ἔχειν ἂν ἐπιδεῖξαι
+F11	OK	ἐκεῖνόν φασιν … ἐπιμελεῖσθαι
+F12	OK	(βασιλεὺς) δοκεῖ ἐπιμελεῖσθαι
+F13	OK	relative clause in reported speech after ἔφαμεν
+F14	OK	the mark stands on εἴη, see F13
+F15	OK	ᾠόμεθ’ ἂν τοὺς ἔχοντας ψηφίζεσθαι
+F16	OK	passive ἀξιοῖντο + infinitive, τοῦτ’ predicate of καλεῖσθαι
+F17	OK	καταμανθάνειν εἴ που ἴδοιμι: whether
+F18	OK	whether, not a condition: ei_opt rightly gone
+F19	OK	ἐδόκουν (ἐγὼ) καταμανθάνειν
+F20	OK	ἐπαίδευσας ὥστε εἶναι οἵαν δεῖ
+F21	OK	Attic form with ττ of νεοσσός
+F22	OK	possessor with ᾖ τὸ ἔργον
+F23	OK	πριάμενόν τί σοι: τις with the accent of the enclitic chain
+F24	OK	κελεύσῃς ὁποῖον … ἐνεγκεῖν: subject of the infinitive
+F25	OK	τῇ ταμίᾳ παρεδώκαμεν: indirect object of ἡ ταμία
+F26	OK	ἐπιγιγνώσκειν αὐτὴν ποιοῦντες
+F27	OK	ἀπέφαινον τὴν ἐπιμέλειαν προσήκουσαν
+F28	OK	supplementary participle in the accusative: o stands
+F29	OK	ζώσης … γυναικός: attribute
+F30	OK	ἐντετριμμένην governs both ὅπως-clauses
+F31	OK	a noun, ἐγχούσῃ, does not govern the clause
+F32	OK	protasis of ἂν κρίναις
+F33	OK	ἢ εἰ πειρῴμην … (καὶ) φαίην: same protasis
+F34	OK	NOT a real OK, see the ASK line: mark is wrong, κρίναις is the main verb with ἄν, not in the εἰ-clause
+F35	OK	ἀποκρυπτοίμην belongs to the other protasis
+F36	OK	ἔστι μοι: possessor
+F37	OK	protasis of ἂν δοκοίην
+F38	OK	εἴ … ἐπιδεικνύοιμί τε … καὶ συνείην
+F39	OK	NOT a real OK, see the ASK line: mark is wrong, δοκοίην is the main verb with ἄν, not in the εἰ-clause
+F40	OK	ἔσομαι belongs to the clause before
+F41	OK	τὸ ἀνδρείκελον, the pigment; instrumental dative
+F42	OK	ἡδὺ δοκεῖ … τὴν πόλιν ἀκόσμητον εἶναι
+F43	OK	genitive governed by δεῖσθαι
+F44	OK	genitive governed by τυγχάνειν
+F45	OK	δοκῶ σοι … διατελεῖν: personal construction
+F46	OK	καταμανθάνων τινὰς ἀδικοῦντας
+F47	OK	καταμανθάνων οὐδένα εὖ ποιοῦντας
+F48	OK	ἀκούσας τινὸς ἢ κατηγοροῦντος ἢ ἀπολογουμένου, as its twin
+F49	OK	πολλῶν ὄντων ἐπιμελείας δεομένων
+F50	OK	αὐτὸν ἄλλους μουσικοὺς ποιεῖν: αὐτὸν the subject
+F51	OK	ἀξιῶ τοὺς ἀμείνους τυγχάνειν
+F52	OK	τῶν ἴσων is governed by τυγχάνειν
+F53	OK	πλουσιωτέρους predicate, τοὺς δικαίους subject
+F54	OK	τῶν ἀδίκων is genitive of comparison
+F55	OK	καταμάθω οὓς … ἐπιθυμοῦντας, beside ἐπαιρομένους
+F56	OK	δοκεῖ πολλοῦ ἂν ἄξιος εἶναι
+F57	OK	κελεύεις με διδάσκειν αὐτήν
+F58	OK	νομίζεις μᾶλλον ἂν γίγνεσθαι, protasis εἰ μεταβάλοι
+10.3	mark ei_opt: εἰ @ κρίναις	ASK				meant as FIX, remove (check.py refuses a FIX here beside F32, F33 OK): ἂν κρίναις is the apodosis (pot_opt stands); the verbs of the εἰ-clause have their own marks
+10.5	mark ei_opt: εἴ#2 @ δοκοίην	ASK				meant as FIX, remove (check.py refuses a FIX here beside F37, F38 OK): ἂν δοκοίην is the apodosis (pot_opt stands); the verbs of the εἰ-clause have their own marks
+11.22	mark+ tygx: μελετῶν διατελεῖν	FIX				διατελεῖν μελετῶν "keep practising", marked elsewhere (διατελῶ ἐρῶν)
+END	39	5b0d78

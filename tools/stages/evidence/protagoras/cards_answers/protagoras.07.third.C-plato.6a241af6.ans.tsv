@@ -1,0 +1,201 @@
+F1	OK	οὐκ ἂν φαῖεν
+F2	OK	τοῦτ’ ἡγεῖσθ’ εἶναι κακόν, τὴν λύπην
+F3	OK	αὐτὸ τὸ χαίρειν
+F4	OK	δὲ is no infinitive
+F5	OK	λύπην is a noun
+F6	OK	καλεῖτε is indicative
+354.3	ἀγαθὰ	FIX			n	αὐτὰ ἀγαθὰ καλεῖτε: predicate
+354.3	κακόν#1	FIX			n	φεύγετε ὡς κακόν (ὄν), as ὡς ἀγαθὸν ὄν
+354.3	ἡδονήν	FIX			S	(ἡγεῖσθ’ εἶναι) ἀγαθὸν τὴν ἡδονήν: subject
+354.3	mark+ aci: τὸ χαίρειν κακὸν ← λέγετε @ εἶναι#2	FIX				αὐτὸ τὸ χαίρειν τότε λέγετε κακὸν εἶναι
+F7	OK	ἔχοιτε ἂν καὶ ἡμῖν εἰπεῖν
+F8	OK	περὶ αὐτοῦ τοῦ λυπεῖσθαι
+F9	OK	αὐτὸ τὸ λυπεῖσθαι ἀγαθόν
+F10	OK	ὅταν καλῆτε αὐτὸ τὸ λυπεῖσθαι
+F11	OK	αὐτὸ τὸ χαίρειν κακὸν καλεῖτε
+F12	OK	αὐτῷ is a pronoun
+F13	OK	Πρωταγόρας is a name
+F14	OK	τοῦ is the article itself, the infinitive is λυπεῖσθαι
+F15	OK	πρὸς is a preposition
+F16	OK	χαίρειν is no optative
+F17	OK	φαίην ἂν ἔγωγε
+F18	OK	ἕνεκα is a preposition
+F19	OK	νῦν is an adverb, ἀναθέσθαι has no accusative subject
+354.5	mark+ ei_opt: εἴ ← φαίην @ ἀνέροισθε	FIX				εἴ με ἀνέροισθε ..., φαίην ἂν
+F20	OK	ἀρκεῖ ὑμῖν τὸ ἡδέως καταβιῶναι
+F21	OK	μηδὲν ἄλλο φάναι εἶναι ἀγαθὸν ἢ κακὸν
+F22	OK	τούτου οὕτως ἔχοντος
+F23	OK	ἄλλο τι φάναι εἶναι τὸ ἀγαθὸν
+F24	OK	φημὶ γελοῖον τὸν λόγον γίγνεσθαι
+F25	OK	ἐξὸν μὴ πράττειν
+F26	OK	τι is a pronoun
+F27	OK	εἰ is a conjunction
+F28	OK	τὸ (μετὰ τοῦτο) is an article
+F29	OK	φημὶ governs, it is not the infinitive
+F30	OK	τὰ is an article
+355.1	τι#1	FIX			n	ἄλλο τι φάναι εἶναι τὸ ἀγαθὸν: subject is τὸ ἀγαθὸν
+355.1	κακὸν#1	FIX			S	ἢ τὸ κακὸν (φάναι εἶναι) ἄλλο τι: subject
+355.1	τι#2	FIX			n	τὸ κακὸν ἄλλο τι (εἶναι): predicate
+F31	OK	ἂν οὖν τύχῃ ὁ ἐρόμενος ὑβριστὴς ὤν
+F32	OK	τίνος is a pronoun
+355.3	ἀγαθοῦ	FIX			i	(ὑπὸ) τοῦ ἀγαθοῦ, answer to ὑπὸ τίνος
+355.3	ἄνθρωπος	FIX			s	Γιγνώσκων ὁ ἄνθρωπος ... ποιεῖ: subject
+355.3	Γιγνώσκων	FIX			P	participle with the subject ὁ ἄνθρωπος
+355.3	ὄνομα	FIX		noun: accusative singular neuter	o	(ἡ ἡδονή) ἄλλο ὄνομα μετείληφεν: has taken another name
+355.3	ἄλλο	FIX		adjective: accusative singular neuter		ἄλλο ὄνομα, object of μετείληφεν
+355.3	τὸ	FIX		definite article: accusative singular neuter		ἄλλο ὄνομα ... τὸ ἀγαθόν: article of the apposition
+355.3	ἀγαθόν	FIX		adjective: accusative singular neuter	a	ἄλλο ὄνομα ... ἀντὶ τῆς ἡδονῆς τὸ ἀγαθόν: apposition to ὄνομα
+F33	FIX	the subject is τῶν ἀγαθῶν, ἀξίων#2 only the alternative
+355.4	mark gen_abs: ἀξίων#1 ἀξίων#2 @ ὄντων#1	FIX				right words: τῶν#2 ἀγαθῶν#2 ἀξίων#1: οὐκ ἀξίων ὄντων νικᾶν ... τῶν ἀγαθῶν τὰ κακά
+355.4	mark+ gen_abs: τῶν#2 ἀγαθῶν#2 ἀξίων#1 @ ὄντων#1	FIX				οὐκ ἀξίων ὄντων νικᾶν ἐν ὑμῖν τῶν ἀγαθῶν τὰ κακά
+355.4	ἀγαθῶν#2	FIX			S	οὐκ ἀξίων ὄντων ... τῶν ἀγαθῶν: subject of the absolute genitive
+F34	OK	ὅν φαμεν ἥττω εἶναι
+F35	OK	πράττειν is an infinitive
+F36	OK	ἀξίων is an adjective
+355.4	mark+ gen_abs: ἀξίων#3 @ ὄντων#2	FIX				ὅτι οὐκ ἀξίων ὄντων (τῶν ἀγαθῶν)
+355.4	mark+ acc_abs:  @ δέον	FIX				οὐ δέον αὐτὸν πράττειν: impersonal
+355.4	αὐτὸν	FIX			S	οὐ δέον αὐτὸν πράττειν: subject of the infinitive
+F37	OK	τὸ ἡττᾶσθαι τοῦτο λέγετε
+F38	OK	εἰπεῖν has no article
+F39	OK	εἰ γάρ τις λέγοι
+F40	OK	φαίην ἂν ἔγωγε
+F41	OK	καὶ is a conjunction
+F42	OK	ὕστερον is an adjective
+356.1	mark+ gen_abs: ἀναξίων @ ὄντων	FIX				δῆλον ὅτι ἀναξίων ὄντων νικᾶν, subject τῶν ἡδέων understood
+356.1	ἡδὺ	FIX			s	διαφέρει ... τὸ παραχρῆμα ἡδὺ: subject
+F43	OK	φαίην ἄν
+F44	OK	οὐκ ἂν ἔχοιεν ἄλλως λέγειν
+F45	OK	φαῖεν ἄν
+F46	OK	the mark with ἄν stands
+F47	OK	ὑπὸ is a preposition
+F48	OK	φωναὶ is a noun
+F49	OK	ἄν is no infinitive
+F50	OK	εἰ (356.3) ... ἦν ..., τίς ἂν ἡμῖν σωτηρία ἐφάνη
+F51	OK	τὸ εὖ πράττειν
+F52	OK	καὶ is a conjunction
+356.4	mark+ art_inf: τῷ @ πράττειν#2	FIX				ἐν τῷ τὰ μὲν μεγάλα μήκη καὶ πράττειν
+356.4	σμικρὰ	FIX			o	τὰ δὲ σμικρὰ καὶ φεύγειν: object
+356.4	μεταμέλειν	FIX	μεταμέλω			impersonal active: ἐποίει ... μεταμέλειν
+F53	OK	ἆρ’ ἂν ὁμολογοῖεν
+F54	FIX	ἡμᾶς is saved, the subject is the art of measuring
+356.5	mark aci: ἡμᾶς ← ὁμολογοῖεν @ σῴζειν	FIX				ἡμᾶς is the object of σῴζειν; right words: τὴν#2 μετρητικὴν τέχνην
+356.5	mark+ aci: τὴν#2 μετρητικὴν τέχνην ← ὁμολογοῖεν @ σῴζειν	FIX				ἡμᾶς τὴν μετρητικὴν σῴζειν ἂν τέχνην
+356.5	mark+ an_inf: ἂν#4 ← ὁμολογοῖεν @ σῴζειν	FIX				ὁμολογοῖεν ... σῴζειν ἂν
+356.5	ἡμᾶς	FIX			o	the art would save us: object of σῴζειν
+356.5	τέχνην	FIX			S	τὴν μετρητικὴν σῴζειν ἂν τέχνην: subject
+356.5	ἄλλην	FIX			S	ἢ ἄλλην (τέχνην σῴζειν): subject
+F55	OK	εἴτ’ ἐγγὺς εἴτε πόρρω εἴη: "be it near or far", a condition
+F56	OK	τῷ is an article
+F57	OK	ἂν is no infinitive
+F58	OK	πρὸς is a preposition
+356.5	πλέον	FIX			o	τὸ πλέον ὀρθῶς ἔδει ἑλέσθαι: object
+356.5	αὐτὸ	FIX			o	(ἑλέσθαι) ἢ αὐτὸ πρὸς ἑαυτὸ: accusative, no subject
+356.5	ἕτερον#1	FIX			o	(ἑλέσθαι) ἢ τὸ ἕτερον πρὸς τὸ ἕτερον: object
+F59	OK	ὁμολογοῖεν ἂν ἡμῖν
+F60	OK	ἐδόκουν ... ὁμολογεῖν, subject οἱ ἄνθρωποι understood
+F61	OK	περιττοῦ is an adjective
+F62	OK	οἱ is an article
+357.1	mark+ an_inf: ἂν#4 ← ἐδόκουν @ ὁμολογεῖν	FIX				ἐδόκουν ἂν καὶ τῷ Πρωταγόρᾳ ὁμολογεῖν
+357.1	εἶεν	FIX	εἶεν	interjection	-	εἶεν, ὦ ἄνθρωποι: "well then"
+F63	OK	ὡμολογοῦμεν ἐπιστήμης μηδὲν εἶναι κρεῖττον
+F64	OK	τί ὑμεῖς αὐτό φατε εἶναι
+F65	OK	δέ is no infinitive
+F66	OK	ἀλλὰ is a conjunction
+357.3	mark+ aci: τοῦτο#1 ← ὡμολογοῦμεν#1 @ κρατεῖν#1	FIX				ἀλλὰ τοῦτο ἀεὶ κρατεῖν ... ἡδονῆς
+357.3	mark+ aci: τὴν ἡδονὴν ← ἔφατε @ κρατεῖν#2	FIX				ἔφατε τὴν ἡδονὴν πολλάκις κρατεῖν
+357.3	τοῦτο#1	FIX			S	τοῦτο ἀεὶ κρατεῖν: subject
+357.3	ἡδονὴν	FIX			S	τὴν ἡδονὴν πολλάκις κρατεῖν: subject
+357.3	ἀνθρώπου	FIX			i	κρατεῖν καὶ τοῦ εἰδότος ἀνθρώπου: governed by κρατεῖν
+357.3	τί#1	FIX			n	τί ποτ’ ἐστὶν: predicate
+357.3	τί#2	FIX			n	τί ὑμεῖς αὐτό φατε εἶναι: subject is αὐτό
+F67	OK	εἰ τότε ... εἴπομεν, κατεγελᾶτε ἂν ἡμῶν
+F68	OK	εἰ is no verb; the mark stands at κατεγελᾶτε
+357.4	mark+ aci: τοὺς ἐξαμαρτάνοντας ← ὡμολογήκατε#1 @ ἐξαμαρτάνειν	FIX				ὡμολογήκατε ἐπιστήμης ἐνδείᾳ ἐξαμαρτάνειν ... τοὺς ἐξαμαρτάνοντας
+357.4	ἐξαμαρτάνοντας	FIX			S	subject of ἐξαμαρτάνειν
+F69	OK	τὸ ἡδονῆς ἥττω εἶναι
+F70	FIX	ἧς depends on ἰατρὸς, it is no part of subject or predicate word
+357.5	mark nci: ἧς Πρωταγόρας ὅδε ἰατρὸς Πρόδικος Ἱππίας ← φησὶν @ εἶναι#2	FIX				right words: Πρωταγόρας ὅδε ἰατρὸς Πρόδικος Ἱππίας, without ἧς
+F71	OK	διὰ τὸ οἴεσθαι
+F72	OK	οἴεσθαι ἄλλο τι ἢ ἀμαθίαν εἶναι
+F73	OK	ὡς οὐ διδακτοῦ ὄντος
+F74	OK	articular infinitive there, no nominative + infinitive
+F75	OK	ἰατρὸς εἶναι has no article
+F76	OK	ὑμεῖς is a pronoun
+F77	OK	τούτων is a pronoun
+F78	OK	ὅτι is a conjunction
+357.5	παῖδας	FIX			o	οὔτε τοὺς ὑμετέρους παῖδας ... πέμπετε: object
+357.5	Πρόδικος	FIX			s	φησὶν ... καὶ Πρόδικος: subject beside Πρωταγόρας
+357.5	Ἱππίας	FIX			s	φησὶν ... καὶ Ἱππίας: subject beside Πρωταγόρας
+F79	OK	δοκῶ ὑμῖν ἀληθῆ λέγειν
+F80	OK	(δοκῶ) ἢ ψεύδεσθαι
+F81	OK	δὴ is a particle
+F82	OK	ὑμῖν is a pronoun
+358.1	mark+ nci: ἀληθῆ#2 τὰ#1 εἰρημένα ← ἐδόκει @ εἶναι#1	FIX				ἐδόκει ἅπασιν ἀληθῆ εἶναι τὰ εἰρημένα
+358.1	ἀληθῆ#2	FIX		adjective: nominative plural neuter		ἐδόκει ... ἀληθῆ εἶναι τὰ εἰρημένα: predicate of the nominative subject
+358.1	τὰ#1	FIX		definite article: nominative plural neuter		τὰ εἰρημένα is the subject of ἐδόκει
+358.1	εἰρημένα	FIX		verb: perfect middle/passive participle, nominative plural neuter		subject of ἐδόκει
+358.1	mark+ aci: τὸ#1 ἡδὺ#1 ἀγαθὸν ← ὁμολογεῖτε @ εἶναι#2	FIX				ὁμολογεῖτε τὸ μὲν ἡδὺ ἀγαθὸν εἶναι
+358.1	ἀνιαρὸν	FIX			S	τὸ δὲ ἀνιαρὸν κακόν (εἶναι): subject
+358.1	τερπνὸν	FIX			n	εἴτε ἡδὺ εἴτε τερπνὸν λέγεις: as ἡδὺ
+358.1	χαρτόν	FIX			n	εἴτε χαρτόν (λέγεις): as ἡδὺ
+F83	OK	ἐπὶ τοῦ ἀλύπως ζῆν καὶ ἡδέως
+F84	OK	τοιόνδε is a pronoun
+F85	OK	εἶναι is no participle; ἐξὸν stands in 358.3
+358.2	mark+ aci: ἄλλα βελτίω ← οἰόμενος @ εἶναι	FIX				οἰόμενος ἄλλα βελτίω εἶναι
+358.2	ἄλλα	FIX			S	ἄλλα βελτίω εἶναι: subject
+F86	OK	τὸ ἥττω εἶναι αὑτοῦ
+F87	OK	τὸ ψευδῆ ἔχειν δόξαν
+F88	OK	ἐξὸν τὰ βελτίω
+F89	OK	ἃ οἴεται κακὰ εἶναι
+F90	OK	δὲ is a particle
+F91	OK	ποιεῖ is indicative
+F92	OK	οὐδεὶς is a pronoun
+358.3	κακὰ#2	FIX			n	ἃ οἴεται κακὰ εἶναι: predicate
+358.3	βελτίω	FIX			o	ἐξὸν τὰ βελτίω (ποιεῖν): object
+F93	OK	ἃ οἴεται κακὰ εἶναι
+F94	OK	ὡς is a conjunction
+358.4	κακὰ	FIX			n	ἃ οἴεται κακὰ εἶναι: predicate
+358.4	mark+ acc_abs:  @ ἐξὸν	FIX				ἐξὸν τὸ ἔλαττον (αἱρεῖσθαι)
+358.4	ἐξὸν	FIX			P	absolute participle, no object
+358.4	ἔλαττον	FIX			o	ἐξὸν τὸ ἔλαττον (αἱρεῖσθαι): object
+358.4	mark+ nci: δέος#3 φόβος τοῦτο#3 ← ἐδόκει @ εἶναι#2	FIX				ἐδόκει Πρωταγόρᾳ ... δέος τε καὶ φόβος εἶναι τοῦτο
+358.4	τοῦτο#3	FIX			s	nominative subject of ἐδόκει
+358.4	δέος#3	FIX			n	δέος τε καὶ φόβος εἶναι τοῦτο: predicate
+358.4	φόβος	FIX			n	δέος τε καὶ φόβος εἶναι τοῦτο: predicate
+F95	OK	ἐξὸν ἐπὶ ἃ μή
+F96	OK	ἆρά is a particle
+F97	OK	λαμβάνειν is an infinitive
+358.5	mark+ aci: κακὰ ← ἡγεῖσθαι @ εἶναι	FIX				ἃ γὰρ δέδοικεν, ... ἡγεῖσθαι κακὰ εἶναι
+358.5	mark+ aci: οὐδένα ← ὡμολόγηται @ ἰέναι#2	FIX				(ὡμολόγηται) οὐδένα οὔτε ἰέναι ἐπὶ ταῦτα
+358.5	κακά	FIX			n	ἃ δὲ ἡγεῖται κακά: predicate
+F98	FIX	right mark, its words are missing
+359.1	mark gen_abs:  @ ὄντων	FIX				πέντε μορίων belongs to the mark
+359.1	mark+ gen_abs: πέντε μορίων @ ὄντων	FIX				πέντε ὄντων μορίων τῆς ἀρετῆς
+F99	OK	οὐδὲν ἔφη εἶναι τὸ ἕτερον οἷον τὸ ἕτερον
+F100	OK	τούτων ὑποκειμένων
+F101	OK	ἃ is a pronoun
+F102	OK	γὰρ is a particle
+F103	OK	γὰρ is a particle
+359.1	οἷον	FIX			n	οὐδὲν ... εἶναι τὸ ἕτερον οἷον τὸ ἕτερον: predicate "such as"
+359.1	mark+ aci: ἕκαστον ← ἔφη#1 @ ἔχειν	FIX				ἰδίαν δὲ αὑτοῦ ἕκαστον ἔχειν δύναμιν
+359.1	ἕκαστον	FIX			S	ἕκαστον ἔχειν δύναμιν: subject
+F104	OK	ἔφη (359.1) τὰ μὲν τέτταρα ... παραπλήσια ... εἶναι
+F105	OK	γνώσεσθαι δέ μ’ ἔφη
+F106	OK	δὲ is a particle
+359.2	mark+ aci: τὸ ἓν @ διαφέρειν	FIX				ἔφη (359.1) ... τὸ δὲ ἓν πάνυ πολὺ διαφέρειν
+359.2	mark+ perc: ἀνθρώπους ἀνοσιωτάτους ← εὑρήσεις @ ὄντας	FIX				εὑρήσεις ἀνθρώπους ἀνοσιωτάτους μὲν ὄντας
+359.2	mark+ obl_opt: εἰ ← ἠρόμην @ λέγοι	FIX				ἠρόμην ... εἰ τοὺς ἀνδρείους λέγοι θαρραλέους: indirect question
+359.2	θαρραλέους	FIX			n	τοὺς ἀνδρείους λέγοι θαρραλέους: predicate
+F107	OK	λέγεις ἴτας εἶναι τοὺς ἀνδρείους
+F108	OK	δή is a particle
+F109	OK	οὐ is a negative
+359.3	ὅς	FIX		demonstrative pronoun: nominative singular masculine		ἦ δ’ ὅς "said he"
+F110	OK	φῂς ἴτας εἶναι τοὺς ἀνδρείους
+F111	FIX	accusative absolute, impersonal
+359.5	mark+ acc_abs: καλὸν @ ὂν	FIX				πότερον καλὸν ὂν ἰέναι ἢ αἰσχρόν: it being noble to go
+F112	FIX	predicate
+359.5	τοὐναντίον	FIX			n	πᾶν τοὐναντίον ἐστὶν ἐπὶ ἃ ... ἔρχονται: subject is what they go to
+359.5	καλόν#2	FIX		adjective: nominative singular neuter		εἴπερ καλόν (ἐστιν), as in 360.1
+359.5	ἀγαθὸν	FIX			n	καὶ ἀγαθὸν (εἶναι) ὡμολογήσαμεν: predicate
+359.5	ἀγαθὰς	FIX			n	τὰς καλὰς πράξεις ἁπάσας ἀγαθὰς (εἶναι) ὡμολογήσαμεν: predicate
+END	25	c7e411
