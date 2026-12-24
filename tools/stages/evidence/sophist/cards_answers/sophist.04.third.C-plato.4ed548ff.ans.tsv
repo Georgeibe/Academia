@@ -1,0 +1,214 @@
+F1	FIX	subject of συμφωνήσει
+245.2	τοιοῦτον	FIX			s	τὸ τοιοῦτον ... οὐ συμφωνήσει
+245.2	ὂν#2	FIX			s	τὸ ὂν ... ἔσται: subject
+245.2	ἑνὸς#1	FIX			a	πάθος τοῦ ἑνὸς
+245.2	ὂν#4	FIX			P	ταὐτὸν ὂν φανεῖται: participle, the subject is τὸ ὂν
+245.2	ὄν	FIX			S	ὅλον εἶναι τὸ ὄν: subject of εἶναι
+F2	FIX	ὑπ’ ἐκείνου
+245.3	ὑπ’	FIX			g	ὑπ’ ἐκείνου
+F3	FIX	subject of the genitive absolute
+245.3	ὄντος#1	FIX			S	τοῦ τε ὄντος καὶ τοῦ ὅλου ... εἰληφότος
+245.3	mark+ gen_abs: ὄντος#1 ὅλου#1 ἑκατέρου @ εἰληφότος	FIX				τοῦ ὄντος καὶ τοῦ ὅλου ἑκατέρου φύσιν εἰληφότος
+245.3	χωρὶς	FIX		adverb	d	χωρὶς ἰδίαν φύσιν εἰληφότος: separately, no case
+245.3	αὐτὸ	FIX			a	αὐτὸ τὸ ὅλον
+F4	FIX	nominative + infinitive
+245.4	mark+ nci: ταῦθ’ ← ἔοικε @ ἔχειν	FIX				ἔοικε ταῦθ’ οὕτως ἔχειν
+F5	FIX	predicate of εἶναι
+245.4	τοσοῦτον	FIX			n	ὁπόσον ἂν ᾖ, τοσοῦτον ... αὐτὸ εἶναι
+245.4	ὅλον#4	FIX			n	τοσοῦτον ὅλον εἶναι: the subject is αὐτὸ
+245.4	ὁποσονοῦν	FIX			n	οὐδ’ ὁποσονοῦν τι εἶναι: predicate, the subject is τὸ μὴ ὅλον
+245.4	ὁπόσον	FIX			n	ὁπόσον ἂν ᾖ: predicate
+245.4	ὄντι	FIX			i	ὑπάρχει τῷ ὄντι
+245.4	mark art_inf: ὁποσονοῦν τι#1 τὸ#4 ὅλον#3 @ εἶναι#2	FIX				τὸ belongs to μὴ ὅλον; εἶναι depends on δεῖ
+245.4	mark+ aci: ὅλον#3 ὁποσονοῦν ← δεῖ#2 @ εἶναι#2	FIX				οὐδ’ ὁποσονοῦν τι δεῖ τὸ μὴ ὅλον εἶναι
+245.4	mark+ aci: αὐτὸ ὅλον#4 ← ἀναγκαῖον @ εἶναι#3	FIX				τοσοῦτον ὅλον ἀναγκαῖον αὐτὸ εἶναι
+F6	FIX	accusative + infinitive
+245.5	mark+ aci: ὂν ← λέγοντι @ εἶναι	FIX				τὸ ὂν εἴτε δύο τινὲ εἴτε ἓν εἶναι λέγοντι
+245.5	ὂν	FIX			S	subject of εἶναι
+F7	FIX	attribute of πλάνην
+245.5	μείζω	FIX			a	μείζω ... πλάνην
+F8	FIX	attribute of πλάνην
+245.5	χαλεπωτέραν	FIX			a	χαλεπωτέραν ... πλάνην
+F9	OK	member d stays, with ῥηθέντων; the parse is an adverb, see the line
+245.5	ἔμπροσθεν	FIX		adverb		τῶν ἔμπροσθεν ῥηθέντων: governs no case
+F10	FIX	ὄντος πέρι
+245.5	πέρι	FIX			g	ὄντος τε πέρι καὶ μή
+F11	FIX	predicate of εἶναι
+245.5	δύο	FIX			n	τὸ ὂν δύο τινὲ εἶναι
+F12	FIX	beside the predicate δύο
+245.5	τινὲ	FIX			a	δύο τινὲ: goes with δύο, the predicate
+245.5	mark gen_abs:  @ ὄντος	FIX				ὄντος is governed by πέρι
+245.5	διακριβολογουμένους	FIX			o	object of διεληλύθαμεν
+245.5	εἴ#1	FIX	εἴτε			split εἴτε
+245.5	τε#1	FIX	εἴτε			split εἴτε
+245.5	εἴ#2	FIX	εἴτε			split εἴτε
+245.5	τε#2	FIX	εἴτε			split εἴτε
+F13	FIX	nominative + infinitive
+246.1	mark+ nci: γιγαντομαχία ← ἔοικέ @ εἶναι#1	FIX				ἔοικέ ... γιγαντομαχία τις εἶναι
+F14	FIX	subject: there seems to be a battle
+246.1	γιγαντομαχία	FIX			s	ἔοικέ ἐν αὐτοῖς γιγαντομαχία τις εἶναι: subject
+246.1	οὐδὲν	FIX			d	οὐδὲν εὐπορώτερον: in no way easier
+F15	FIX	accusative + infinitive, predicate included
+246.2	mark+ aci: εἴδη οὐσίαν#2 ← βιαζόμενοι @ εἶναι#2	FIX				εἴδη βιαζόμενοι τὴν ἀληθινὴν οὐσίαν εἶναι
+F16	FIX	same construction as F15, one mark
+246.2	εἴδη	FIX			n	true being is certain forms: predicate, οὐσίαν is the subject
+F17	FIX	ὑπ’ αὐτῶν
+246.2	ὑπ’	FIX			g	ὑπ’ αὐτῶν
+246.2	ταὐτὸν	FIX			n	ταὐτὸν σῶμα καὶ οὐσίαν ὁριζόμενοι: predicate
+F18	FIX	ἂν belongs to ἐθέλοντας
+246.4	mark an_inf: ἂν @ ἀποκρίνασθαι	FIX				ἐθέλοντας ἂν = ὅτι ἐθέλοιεν ἄν; ἀποκρίνασθαι is its complement
+F19	FIX	potential participle
+246.4	mark+ an_inf: ἂν ← ὑποτιθέμενοι @ ἐθέλοντας	FIX				ὑποτιθέμενοι αὐτοὺς ἐθέλοντας ἂν ἀποκρίνασθαι
+F20	FIX	subject of εἶναι understood
+247.2	πάντα	FIX			S	φασί ... πάντα ἀόρατα (εἶναι)
+247.2	ψυχὴν	FIX			S	τὴν ψυχὴν σῶμά τι κεκτῆσθαι: subject
+247.2	mark+ aci: ψυχὴν ← δοκεῖν @ κεκτῆσθαι	FIX				τὴν ψυχὴν δοκεῖν σφίσι σῶμά τι κεκτῆσθαι
+F21	FIX	subject of ἐπαισχυνθεῖεν
+247.3	σπαρτοί	FIX			s	οἵ γε αὐτῶν σπαρτοί: subject
+F22	FIX	subject of ἐπαισχυνθεῖεν
+247.3	αὐτόχθονες	FIX			s	οἵ γε σπαρτοί τε καὶ αὐτόχθονες
+247.3	αὐτὰ	FIX			S	μηδὲν τῶν ὄντων αὐτὰ (εἶναι) ὁμολογεῖν
+247.3	μηδὲν	FIX			n	μηδὲν τῶν ὄντων αὐτὰ (εἶναι): predicate
+247.3	πάντ’	FIX			S	πάντ’ εἶναι σώματα: subject
+247.3	mark+ aci: πάντ’ σώματα ← διισχυρίζεσθαι @ εἶναι	FIX				πάντ’ εἶναι σώματα διισχυρίζεσθαι
+247.3	βελτίους	FIX			n	βελτίους γεγόνασιν: predicate
+247.3	οὐδὲν	FIX			n	τοῦτο οὐδὲν ἐστίν: predicate
+F23	FIX	participle as verbal core beside κεκτημένον
+247.5	πεφυκὸς	FIX			P	εἴτ’ εἰς τὸ ποιεῖν ... πεφυκὸς: agrees with the subject τὸ ... κεκτημένον
+247.5	ὄντα	FIX			o	ὅρον τὰ ὄντα ὡς ἔστιν: taken before the ὡς-clause
+247.5	τι	FIX			n	ἔστιν οὐκ ἄλλο τι: predicate
+247.5	δύναμις	FIX			n	οὐκ ἄλλο τι πλὴν δύναμις: predicate
+247.5	βέλτιον	FIX			o	τούτου βέλτιον λέγειν: something better, object
+247.5	εἴ#1	FIX	εἴτε			split εἴτε
+247.5	τ’#1	FIX	εἴτε			split εἴτε
+247.5	εἴ#2	FIX	εἴτε			split εἴτε
+247.5	τ’#2	FIX	εἴτε			split εἴτε
+F24	FIX	accusative + infinitive
+248.1	mark+ aci: ἣν ← φατέ @ ἔχειν	FIX				ἣν ... ὡσαύτως ἔχειν φατέ
+248.1	ἣν	FIX			S	subject of ἔχειν
+248.1	γένεσιν#2	FIX			S	γένεσιν δὲ ἄλλοτε ἄλλως (ἔχειν φατέ)
+F25	FIX	articular infinitive
+248.3	mark+ art_inf: τοῦ#1 @ πάσχειν#1	FIX				ἡ τοῦ πάσχειν ἢ δρᾶν ... δύναμις
+F26	FIX	articular infinitive
+248.3	mark+ art_inf: τοῦ#2 @ πάσχειν#2	FIX				τοῦ πάσχειν καὶ ποιεῖν δυνάμεως
+F27	FIX	οὐσίας πέρι
+248.3	πέρι	FIX			g	οὐσίας πέρι
+248.3	δύναμις	FIX			s	παρῇ ἡ ... δύναμις: subject
+248.3	τόδε	FIX			o	τόδε λέγουσιν: object
+248.3	δύναμιν	FIX			S	τὴν δύναμιν ἁρμόττειν φασίν: subject of ἁρμόττειν
+248.3	mark+ aci: δύναμιν ← φασίν @ ἁρμόττειν	FIX				τούτων οὐδετέρου τὴν δύναμιν ἁρμόττειν φασίν
+F28	FIX	accusative + infinitive
+248.4	mark+ aci: οὐσίαν ← προσομολογοῦσι @ γιγνώσκεσθαι	FIX				τὴν δ’ οὐσίαν γιγνώσκεσθαι
+248.4	mark+ aci: ψυχὴν ← προσομολογοῦσι @ γιγνώσκειν#1	FIX				τὴν μὲν ψυχὴν γιγνώσκειν
+248.4	ψυχὴν	FIX			S	subject of γιγνώσκειν
+248.4	οὐσίαν	FIX			S	subject of γιγνώσκεσθαι
+248.4	ποίημα	FIX			n	τὸ γιγνώσκειν φατε ποίημα (εἶναι): predicate
+248.4	πάθος	FIX			n	τὸ γιγνώσκειν φατε ... πάθος: predicate
+248.4	ἀμφότερον	FIX			n	τὸ γιγνώσκειν φατε ... ἀμφότερον: predicate
+248.4	θάτερον	FIX			n	τὸ δὲ θάτερον: predicate like πάθημα
+248.4	οὐδέτερον#1	FIX			S	οὐδέτερον οὐδετέρου μεταλαμβάνειν: subject
+248.4	τἀναντία	FIX			o	τἀναντία λέγοιεν: object
+248.4	ἔμπροσθεν	FIX		adverb		τοῖς ἔμπροσθεν: governs no case
+F29	FIX	accusative + infinitive
+248.5	mark+ aci: γιγνωσκόμενον ← συμβαίνει @ πάσχειν#1	FIX				τὸ γιγνωσκόμενον ἀναγκαῖον συμβαίνει πάσχειν
+248.5	γιγνωσκόμενον	FIX			S	subject of πάσχειν
+248.5	mark+ an_inf: ἂν ← φαμεν @ γενέσθαι	FIX				ὃ φαμεν οὐκ ἂν γενέσθαι
+248.5	κίνησιν	FIX			S	subject of μὴ παρεῖναι in the next section
+248.5	ζωὴν	FIX			S	subject of μὴ παρεῖναι in the next section
+248.5	ψυχὴν	FIX			S	subject of μὴ παρεῖναι in the next section
+248.5	φρόνησιν	FIX			S	subject of μὴ παρεῖναι in the next section
+F30	FIX	predicate of εἶναι
+249.1	σεμνὸν	FIX			n	σεμνὸν καὶ ἅγιον ... εἶναι
+F31	FIX	predicate of εἶναι
+249.1	ἅγιον	FIX			n	σεμνὸν καὶ ἅγιον ... εἶναι
+249.1	αὐτὸ#1	FIX			S	μηδὲ ζῆν αὐτὸ: subject
+F32	FIX	accusative + infinitive
+249.2	mark+ aci: πάντ’ φερόμενα κινούμενα ← συγχωρῶμεν @ εἶναι#3	FIX				φερόμενα καὶ κινούμενα πάντ’ εἶναι συγχωρῶμεν
+F33	FIX	dative of the possessor
+249.2	μηδενὶ	FIX			i	νοῦν μηδενὶ εἶναι: that nobody has mind
+F34	FIX	infinitive with ἄν
+249.3	mark+ an_inf: ἄν γενέσθαι	FIX				δοκεῖ σοι ... γενέσθαι ποτ’ ἄν
+F35	FIX	accusative + participle
+249.3	mark+ perc: νοῦν#1 ← καθορᾷς @ ὄντα	FIX				νοῦν καθορᾷς ὄντα
+F36	FIX	predicate: that being is both
+249.4	συναμφότερα	FIX			n	τὸ ὄν τε καὶ τὸ πᾶν συναμφότερα λέγειν: takes up ὅσα ἀκίνητα καὶ κεκινημένα
+F37	FIX	αὐτοῦ πέρι
+249.4	πέρι	FIX			g	αὐτοῦ ... πέρι
+249.4	ἀπορίαν	FIX			o	γνώσεσθαι τὴν ἀπορίαν: object
+F38	FIX	accusative + infinitive
+250.2	mark+ aci: ἀμφότερα#1 ἑκάτερον ← λέγων#1 @ κινεῖσθαι	FIX				κινεῖσθαι λέγων ἀμφότερα καὶ ἑκάτερον
+F39	FIX	accusative + infinitive
+250.2	mark+ aci: ἀμφότερα#3 ← προσεῖπας @ εἶναι#3	FIX				οὕτως εἶναι προσεῖπας ἀμφότερα
+250.2	αὐτῶν	FIX			a	αὐτῶν ... κοινωνίαν, no nominative subject
+F40	FIX	subject of τρέπειν is βουλόμενον
+250.3	mark+ aci: βουλόμενον ← χρὴ @ τρέπειν	FIX				χρὴ τὴν διάνοιαν τρέπειν τὸν βουλόμενον
+250.3	mark aci: τὴν#2 διάνοιαν ← χρὴ @ τρέπειν	FIX				διάνοιαν is the object; the subject is τὸν βουλόμενον
+250.3	βουλόμενον	FIX			S	subject of τρέπειν
+250.3	διάνοιαν	FIX			o	object of τρέπειν
+F41	FIX	predicate
+250.3	τι#2	FIX			n	τὸ ὂν (ἐστιν) ἕτερον δή τι τούτων
+F42	FIX	predicate of εἶναι understood
+250.3	ῥᾴδιον	FIX			n	οἶμαι οὐδαμόσε ἔτι ῥᾴδιον (εἶναι)
+250.3	κίνησιν	FIX			S	κίνησιν καὶ στάσιν εἶναι: that they exist
+250.3	στάσιν	FIX			S	κίνησιν καὶ στάσιν εἶναι: that they exist
+250.3	mark+ aci: κίνησιν στάσιν ← λέγωμεν @ εἶναι	FIX				κίνησιν καὶ στάσιν εἶναι λέγωμεν
+250.3	κίνησις	FIX			n	τὸ ὂν is the subject: being is not motion and rest together
+250.3	στάσις	FIX			n	τὸ ὂν is the subject: being is not motion and rest together
+F43	FIX	accusative + infinitive
+251.2	mark+ aci: πολλὰ#2 ἓν#3 ← ἀδύνατον @ εἶναι	FIX				ἀδύνατον τά τε πολλὰ ἓν καὶ τὸ ἓν πολλὰ εἶναι
+251.2	ἓν#3	FIX			S	τὸ ἓν πολλὰ εἶναι: subject
+F44	FIX	predicate of εἶναι understood
+251.2	ἕτερα	FIX			n	φαμεν αὐτὸν (εἶναι) ἀγαθὸν καὶ ἕτερα ἄπειρα
+251.2	ἀγαθὸν#1	FIX			n	ἀλλὰ καὶ ἀγαθὸν (εἶναί φαμεν): predicate
+251.2	ἀγαθὸν#2	FIX			n	ἀγαθὸν λέγειν ἄνθρωπον: predicate
+251.2	ἓν#1	FIX			n	ἓν ἕκαστον ὑποθέμενοι: positing each as one
+251.2	πολλὰ#1	FIX			n	αὐτὸ πολλὰ λέγομεν: predicate
+F45	OK	inner object: have said anything whatever about being
+251.4	διαλεχθέντας	FIX			a	πρὸς ἅπαντας ... τοὺς διαλεχθέντας: apposition
+251.4	ἔμπροσθεν	FIX		adverb		διειλέγμεθα ἔμπροσθεν: governs no case
+F46	FIX	accusative + infinitive
+251.5	mark+ aci: αὐτοὺς#2 ← τιθῶμέν @ λέγειν	FIX				τιθῶμέν γε αὐτοὺς λέγειν
+F47	FIX	infinitive with ἄν
+251.5	mark+ an_inf: ἂν ← φήσομεν @ προαιρεῖσθαι	FIX				τί ποτ’ ἂν αὐτοὺς προαιρεῖσθαι φήσομεν
+F48	FIX	ὑπὲρ αὐτῶν
+251.5	ὑπὲρ	FIX			g	ὑπὲρ αὐτῶν
+251.5	τί#1	FIX			o	object of προαιρεῖσθαι
+251.5	τί#2	FIX			d	τί οὖν οὐ ... ἐσκέψω: why not
+251.5	μηδὲν	FIX			S	μηδενὶ μηδὲν δύναμιν ἔχειν: subject
+251.5	mark+ aci: μηδὲν ← λέγειν @ ἔχειν	FIX				λέγειν μηδὲν μηδεμίαν δύναμιν ἔχειν
+F49	OK	noun after the preposition εἰς
+252.2	πέρας	FIX			o	πέρας ἔχοντα: object of ἔχοντα
+252.2	σύμμειξις	FIX			s	μηδεμία ἔστι σύμμειξις: there is no mixture, subject
+252.2	εἴ#1	FIX	εἴτε			split εἴτε
+252.2	τε#1	FIX	εἴτε			split εἴτε
+252.2	εἴ#2	FIX	εἴτε			split εἴτε
+252.2	τε#2	FIX	εἴτε			split εἴτε
+F50	FIX	quoted word "apart", without a case
+252.3	χωρὶς	FIX		adverb		τῷ “χωρὶς”: the adverb quoted
+252.3	λεγόμενον	FIX			d	τὸ λεγόμενον: as the saying is
+F51	FIX	accusative + infinitive
+252.4	mark+ aci: κίνησίν ← ἀδύνατον @ ἵστασθαι	FIX				ἀδύνατον κίνησίν τε ἵστασθαι
+F52	FIX	second accusative + infinitive
+252.4	mark+ aci: στάσιν ← ἀδύνατον @ κινεῖσθαι	FIX				ἀδύνατον ... στάσιν κινεῖσθαι
+252.4	κίνησίν	FIX			S	subject of ἵστασθαι
+252.4	στάσιν	FIX			S	subject of κινεῖσθαι
+252.4	ὅμοιόν	FIX			o	λέγεις ὅμοιόν τε καὶ ἀληθές: object
+252.4	ἀληθές	FIX			o	λέγεις ὅμοιόν τε καὶ ἀληθές: object
+252.4	πάντα	FIX			S	πάντα ἐῶμεν δύναμιν ἔχειν: subject
+252.4	mark+ aci: πάντα ← ἐῶμεν @ ἔχειν	FIX				πάντα ἐῶμεν δύναμιν ἔχειν
+252.4	mark+ pot_opt: ἂν#2 @ ἵσταιτ’	FIX				κίνησις ἵσταιτ’ ἂν: first potential optative
+252.4	mark+ ei_opt: εἴπερ @ ἐπιγιγνοίσθην	FIX				εἴπερ ἐπιγιγνοίσθην, ἵσταιτ’ ἂν
+F53	FIX	accusative + infinitive
+253.2	mark+ aci: γένη ← ὡμολογήκαμεν @ ἔχειν	FIX				τὰ γένη ... μείξεως ἔχειν ὡμολογήκαμεν
+253.2	γένη	FIX			S	subject of ἔχειν
+F54	FIX	accusative + infinitive
+253.2	mark+ aci: μέλλοντα ← ἀναγκαῖον @ πορεύεσθαι	FIX				ἀναγκαῖον ... πορεύεσθαι τὸν μέλλοντα
+253.2	μέλλοντα	FIX			S	subject of πορεύεσθαι
+F55	FIX	the infinitive of ὥστε is εἶναι
+253.3	mark+ hoste_inf: ὥστε ← ἐστιν @ εἶναι	FIX				ὥστε δυνατὰ εἶναι συμμείγνυσθαι
+253.3	mark hoste_inf: ὥστε ← ἐστιν @ συμμείγνυσθαι	FIX				συμμείγνυσθαι depends on δυνατὰ; the result infinitive is εἶναι
+253.3	αὔτ’	FIX			o	συνέχοντ’ αὔτ’: object of the participle
+253.3	ἄττ’	FIX			s	εἰ ἄττα ἐστιν συνέχοντα: subject
+253.3	τίν’	FIX			n	τίνα προσεροῦμεν ταύτην: predicate
+253.3	σοφιστὴν	FIX			o	ζητοῦντες τὸν σοφιστὴν: object
+END	28	9894c8
