@@ -1,6 +1,6 @@
 """Adjective tables. usage: build.py            all adjectives → /tmp/adj/adj.json, disagreements with frequent forms of the corpus → /tmp/adj/bad.json
        build.py --only LEMMA…   these tables anew from gen.py / manual.py into data/adjs.json; a cell is 'a' (found) if a card of the site or the corpus has the form there, else 'g' (grey)
-       build.py --check         every table of manual.py stands in data/adjs.json as it is written there (tables changed by tools/table_fixes.tsv excepted)"""
+       build.py --check         every table of manual.py stands in data/adjs.json as it is written there (tables changed by tools/table_fixes.tsv or decided in tools/nominal_tables.tsv excepted)"""
 import sys,json,collections,glob,os,re,unicodedata as U
 H=os.path.dirname(os.path.abspath(__file__)); R=os.path.dirname(os.path.dirname(H)); sys.path.insert(0,H); from gen import *
 def g2a(w): return nfc(U.normalize('NFD',w).replace(GRV,ACU))
@@ -25,7 +25,7 @@ def table(r,at):
 def main():
     p=os.path.join(R,'data','adjs.json')
     if '--check' in sys.argv:
-        D=json.load(open(p,encoding='utf8')); fx={l.split('\t')[1] for l in open(os.path.join(R,'tools','table_fixes.tsv'),encoding='utf8') if l.startswith('adjs\t')}
+        D=json.load(open(p,encoding='utf8')); fx={l.split('\t')[1] for f in ('table_fixes.tsv','nominal_tables.tsv') for l in open(os.path.join(R,'tools',f),encoding='utf8') if l.startswith('adjs\t')}
         bad=[l for l,r in MAN.items() if l in D and l not in fx and isinstance(D[l],list) and D[l][:3]!=['|'.join(w or '' for w in r[g]) for g in 'mfn']]
         for l in bad: print('data/adjs.json differs from manual.py:',l)
         print(f'{len(MAN)} tables of manual.py checked; FAIL: {len(bad)}'); return 1 if bad else 0

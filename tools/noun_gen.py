@@ -123,7 +123,7 @@ def gen_paradigm(lem, gs, g, att):
         return 2,'δῶρον',F
     pl1=[('αι',S),('ων',Lg),('αις',Lg),('ας',Lg),('αι',S)]
     if g=='f' and L[-1] in 'ηα' and G and G[-2:] in ('ης','ας'):
-        st=L[:-1]; v=L[-1]; gv=G[-2]
+        st=L[:-1]; v=L[-1]; gv='α' if L[-1]=='α' and strip_acc(L)[-2:-1]=='ϊ' or L[-1]=='α' and nfd(L)[-3:-1]=='ι\u0308' else G[-2]      # α pure after ι, also after ϊ: γελωτοποιΐα, -ας (Smyth 218)
         if v=='η': sg=[('η',Lg),('ης',Lg),('ῃ',Lg),('ην',Lg),('η',Lg)]; typ='τιμή'
         elif gv=='α': sg=[('α',Lg),('ας',Lg),('ᾳ',Lg),('αν',Lg),('α',Lg)]; typ='χώρα'
         else: sg=[('α',S),('ης',Lg),('ῃ',Lg),('αν',S),('α',S)]; typ='θάλαττα'
@@ -186,6 +186,7 @@ def gen_paradigm(lem, gs, g, att):
         for a,b in [('οντ','ου'),('αντ','α'),('εντ','ει'),('υντ','υ')]:
             if s2.endswith(a): s2=s2[:-len(a)]+b; dp=s2+'σι'; break
         else:
+            if s2.endswith('κτ'): s2=s2[:-1]      # γαλακτ-, ἀνακτ-: γάλαξι, ἄναξι (Smyth 97-98)
             if s2[-1] in 'κγχ': dp=s2[:-1]+'ξι'
             elif s2[-1] in 'πβφ': dp=s2[:-1]+'ψι'
             elif s2[-1] in 'τδθν': dp=s2[:-1]+'σι'

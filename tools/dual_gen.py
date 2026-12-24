@@ -51,7 +51,7 @@ def gen(lem,v):
     if d==1:
         if not ends(dp,'αις'): return None
         b=dp[:-3]
-        if dp.endswith('αῖς'): return [b+'ά', b+'αῖν']
+        if dp.endswith('αῖς'): return [b+('ᾶ' if nom[-1:] in 'ῆᾶ' or nom[-2:] in ('ῆς','ᾶς') else 'ά'), b+'αῖν']      # contracted: συκᾶ (Smyth 227)
         return [b+'α', b+'αιν']
     if d==3:
         if m=='πόλις': b=strip(gs)[:-3]; return [setacc(b+'ει',nom), setacc(b+'εοιν',nom)]
@@ -64,7 +64,7 @@ def gen(lem,v):
         if not ends(gs,'ος'): return None
         b=strip(gs)[:-2]
         mono=len(syllabify(strip(nom)))==1
-        nav=setacc(b+'ε',nom)
+        nav=npl[:-1] if ends(npl,'ες') else setacc(b+'ε',nom)      # like the nominative plural without -ς: δρύε, ἀκτῖνε, γῦπε (not the accent of the nominative singular)
         if m=='πατήρ' or (acs and ends(gs,'τρος') and ends(acs,'ερα')):
             b=strip(acs)[:-1]; return [setacc(b+'ε',acs), setacc(b+'οιν',acs)]
         if gs.endswith('ός') and mono: gd=b+'οῖν'
@@ -73,7 +73,7 @@ def gen(lem,v):
     return None
 OV={'ναῦς':('νῆε','νεοῖν'),'ἄστυ':('ἄστει','ἀστέοιν'),'νεώς':('νεώ','νεῴν'),'νόος':('νώ','νοῖν'),'θάλασσα':('θαλάττα','θαλάτταιν'),
 'κέρας':('κέρα','κεροῖν'),'κρέας':('κρέα','κρεοῖν'),'γῆρας':('γήρα','γηροῖν'),'πῆχυς':('πήχει','πηχέοιν'),'γυνή':('γυναῖκε','γυναικοῖν'),
-'παῖς':('παῖδε','παίδοιν'),'οὖς':('ὦτε','ὤτοιν'),'ἰχθύς':('ἰχθύε','ἰχθύοιν'),'ὀστέον':('ὀστᾶ','ὀστοῖν'),'βοῦς':('βόε','βοοῖν'),
+'παῖς':('παῖδε','παίδοιν'),'οὖς':('ὦτε','ὤτοιν'),'ἰχθύς':('ἰχθύε','ἰχθύοιν'),'ὀστέον':('ὀστώ','ὀστοῖν'),'βοῦς':('βόε','βοοῖν'),
 'πατήρ':('πατέρε','πατέροιν'),'μήτηρ':('μητέρε','μητέροιν'),'θυγάτηρ':('θυγατέρε','θυγατέροιν')}
 out={};miss=[]
 for lem,v in N.items():

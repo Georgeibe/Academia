@@ -53,7 +53,8 @@ def s3_es(lem):  # -ής/-ης, -ές/-ες
     if oxy:
         m=[st+'ής',st+'οῦς',st+'εῖ',st+'ῆ',st+'ές',st+'εῖς',st+'ῶν',st+'έσι',st+'εῖς',st+'εῖς']
         n=[st+'ές',st+'οῦς',st+'εῖ',st+'ές',st+'ές',st+'ῆ',st+'ῶν',st+'έσι',st+'ῆ',st+'ῆ']
-        if E: m[3]=st+'ᾶ'; n[5]=n[8]=n[9]=st+'ᾶ'
+        if E:      # Smyth 292 d: εα → ᾱ only (ἐνδεᾶ); ια, υα → ᾱ or η (ὑγιᾶ, ὑγιῆ; εὐφυᾶ, εὐφυῆ)
+            x=st+'ᾶ' if strip(st)[-1:]=='ε' else st+'ῆ/'+st+'ᾶ'; m[3]=x; n[5]=n[8]=n[9]=x
     else:
         m=[lem,rec(st+'ους'),rec(st+'ει'),rec(st+'η'),rec(st+'ες'),rec(st+'εις'),None,rec(st+'εσι'),rec(st+'εις'),rec(st+'εις')]
         # gen pl: persistent from lemma accent position
@@ -85,9 +86,9 @@ def s3_us(lem):  # -ύς, -εῖα, -ύ
     f=[st+'εῖα',st+'είας',st+'είᾳ',st+'εῖαν',st+'εῖα',st+'εῖαι',st+'ειῶν',st+'είαις',st+'είας',st+'εῖαι']
     n=[st+'ύ',st+'έος',st+'εῖ',st+'ύ',st+'ύ',st+'έα',st+'έων',st+'έσι',st+'έα',st+'έα']
     return {'m':[nfc(x) for x in m],'f':[nfc(x) for x in f],'n':[nfc(x) for x in n]}
-def s_ous(lem,fem):  # χρυσοῦς, -ῆ/-ᾶ, -οῦν
+def s_ous(lem,fem):  # χρυσοῦς, -ῆ/-ᾶ, -οῦν; vocative like the nominative (Smyth 290)
     st=strip(lem)[:-3]
-    m=['οῦς','οῦ','ῷ','οῦν','οῦ','οῖ','ῶν','οῖς','οῦς','οῖ']
+    m=['οῦς','οῦ','ῷ','οῦν','οῦς','οῖ','ῶν','οῖς','οῦς','οῖ']
     f=(['ῆ','ῆς','ῇ','ῆν','ῆ'] if fem=='η' else ['ᾶ','ᾶς','ᾷ','ᾶν','ᾶ'])+['αῖ','ῶν','αῖς','ᾶς','αῖ']
     n=['οῦν','οῦ','ῷ','οῦν','οῦν','ᾶ','ῶν','οῖς','ᾶ','ᾶ']
     return {'m':[nfc(st+e) for e in m],'f':[nfc(st+e) for e in f],'n':[nfc(st+e) for e in n]}

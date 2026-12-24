@@ -33,5 +33,39 @@ for f, l, c, want in (('ὅσπερ', 'ὅς', 'ὅς', '-περ'), ('οὕσπ�
     ok(f'{f} beside {c}: {nf.explained(f, l, c)}, expected {want}', nf.explained(f, l, c) == want)
 for f, c, k, want in (('ἁπλοῦν', 'ἁπλόον', 'ABSENT', 'contracted'), ('ἕτοιμος', 'ἑτοῖμος', 'ABSENT', 'accent'), ('συκῆ', '', 'ABSENT', 'empty table'), ('βασιλῆς', 'βασιλεῖς', 'ABSENT', 'other form'), ('ἄλλον', 'ἄλλο', 'ABSENT', 'other form'), ('πάντες', '', 'CELL', 'other cell')): ok(f'{f}: {nf.kind(f, c, k)}, expected {want}', nf.kind(f, c, k) == want)
 r = subprocess.run([sys.executable, os.path.join(H, 'adj', 'build.py'), '--check'], capture_output=True, text=True); ok('tables written by hand (adj/manual.py) are in data/adjs.json: ' + r.stdout[-200:], r.returncode == 0)
+# whole declension tables (nominal paradigms, first stage, Dec 24, 2026)
+import re, unicodedata as U
+run = lambda *a: subprocess.run([sys.executable, *(os.path.join(H, x) if x.endswith('.py') else x for x in a)], capture_output=True, text=True)
+for prog in ('nominal_tables.py', 'nominal_forms.py'): r = run(prog, '--check'); ok(f'{prog} --check: {(r.stdout + r.stderr)[-300:]}', r.returncode == 0)
+N, A = T.n, T.a; col = lambda v, i: v.split('|')[i].split('/'); marks = lambda w: sum(x in '\u0301\u0342' for x in U.normalize('NFD', w)); st = lambda w: t.strip(w)
+cells = [(l, x) for l, v in N.items() for c_ in (v[3] + ('|' + v[5] if len(v) > 5 else '')).split('|') for x in c_.split('/') if x] + [(l, x) for l, v in A.items() if isinstance(v, list) for g in v[:3] for c_ in g.split('|') for x in c_.split('/') if x]
+bad = [(l, x[:40]) for l, x in cells if not re.fullmatch('[\u0370-\u03ff\u1f00-\u1fff\u0313\u0314\u0301\u0342\u0308\u0345]+', x) or marks(x) != 1 and not x.endswith('περ')]; ok(f'every cell is one Greek word with one accent (a note of a maker stood in ἄθροισμα): {bad[:5]}', not bad)
+bad = sorted({l for l, v in [(l, v[3] + '|' + (v[5] if len(v) > 5 else '')) for l, v in N.items()] + [(l, '|'.join(v[:3])) for l, v in A.items() if isinstance(v, list)] for c_ in v.split('|') if len(set(c_.split('/'))) < len(c_.split('/'))}); ok(f'no form twice in one cell (second reader, Dec 24): {bad[:5]}', not bad)
+bad = [(l, x) for l, x in cells if re.search('[κγχπβφτδθ]σι$', st(x))]; ok(f'no stop before the -σι of the dative plural (γάλαξι, not γάλακσι; Smyth 97-98): {bad[:5]}', not bad)
+bad = []
+for l, v in N.items():      # the dual against the plural of the same table: third declension like the nominative plural without -ς; contracted first declension -ᾶ, second -ώ
+    if len(v) < 6: continue
+    d0 = v[5].split('|')[0].split('/'); np = [x for x in v[3].split('|')[5].split('/') if x]
+    if v[0] == 3 and np and all(x.endswith('ες') for x in np[:1]) and np[0][:-1] not in d0: bad.append((l, v[5], np))
+    if v[0] == 1 and np and np[0].endswith('αῖ') and col(v[3], 0)[0][-1:] in 'ῆᾶ' and not d0[0].endswith('ᾶ'): bad.append((l, v[5], np))
+ok(f'duals: {bad[:5]}', not bad)
+for l, i, want in (('συκῆ', 0, 'συκῆ'), ('ἁλιεύς', 5, 'ἁλιῆς'), ('ἄχος', 3, 'ἄχος'), ('Λιξίτης', 4, 'Λιξῖτα'), ('τορύνη', 5, 'τορῦναι'), ('φθοΐς', 4, 'φθοΐ'), ('συκῆ', 6, 'συκῶν'), ('συκῆ', 8, 'συκᾶς'), ('γάλα', 7, 'γάλαξι'), ('Ἐμπεδοκλῆς', 1, 'Ἐμπεδοκλέους'), ('Ἐμπεδοκλῆς', 4, 'Ἐμπεδόκλεις'), ('δρῦς', 3, 'δρῦν'), ('φώς', 3, 'φῶτα'), ('φώς', 5, 'φῶτες'), ('φάος', 1, 'φωτός'), ('γελωτοποιΐα', 2, 'γελωτοποιΐᾳ'),
+                   ('ἀνδριαντοποιΐα', 1, 'ἀνδριαντοποιΐας'), ('Πρίαμος', 1, 'Πριάμου'), ('Ναίς', 1, 'Ναΐδος'), ('οἰκήτωρ', 5, 'οἰκήτορες'), ('βασιλεύς', 5, 'βασιλῆς'), ('βασιλεύς', 5, 'βασιλεῖς'), ('ναῦς', 4, 'ναῦ'), ('Θαλῆς', 0, 'Θαλῆς')): ok(f'{l} cell {i}: {col(N[l][3], i)}, expected {want}', want in col(N[l][3], i))
+for l, want in (('συκῆ', 'συκᾶ|συκαῖν'), ('υἱός', 'υἱεῖ/ὑεῖ/υἱώ|υἱέοιν/ὑέοιν/υἱοῖν'), ('πόλις', 'πόλει/πόλεε|πολέοιν'), ('δρῦς', 'δρύε|δρυοῖν'), ('ἀκτίς', 'ἀκτῖνε|ἀκτίνοιν')): ok(f'{l}: dual {N[l][5]}', N[l][5] == want)
+ok('γάμμα is indeclinable, no dual', len(N['γάμμα']) == 5)
+for l, g, i, want, no in (('ἁπλόος', 2, 0, 'ἁπλοῦν', 'ἁπλόον'), ('ἁπλόος', 0, 4, 'ἁπλοῦς', 'ἁπλοῦ'), ('διπλόος', 1, 0, 'διπλῆ', 'διπλόη'), ('χρύσεος', 0, 4, 'χρυσοῦς', 'χρυσοῦ'), ('σῶς', 0, 5, 'σῶοι', 'σώοι'), ('σῶς', 2, 5, 'σᾶ', 'σά'), ('ἐρῆμος', 1, 0, 'ἐρήμη', 'ἔρημη'), ('ἐρῆμος', 0, 0, 'ἔρημος', 'ἐρημός'), ('ἑτοῖμος', 0, 0, 'ἕτοιμος', 'ἑτοιμός'), ('γέλοιος', 2, 0, 'γελοῖον', 'γελοιόν'),
+                          ('ἄυπνος', 0, 1, 'ἀύπνου', 'αὔπνου'), ('ἀίδιος', 0, 0, 'ἀίδιος', 'αἴδιος'), ('ἀργός', 1, 3, 'ἀργόν', 'ἀργήν'), ('χρήσιμος', 1, 5, 'χρήσιμοι', 'χρησίμοι'), ('βέβαιος', 1, 0, 'βέβαιος', 'βεβαῖα'), ('πλέως', 1, 0, 'πλέα', 'πλέως'), ('περίπλεως', 0, 2, 'περίπλεῳ', 'περιπλέῳ'), ('ἀγήραος', 0, 3, 'ἀγήρων', 'ἀγήραον'), ('πᾶς', 0, 9, 'πάντες', 'πᾶντες')):
+    x = col(A[l][g], i); ok(f'{l} {"mfn"[g]} cell {i}: {x}, expected {want}, not {no}', want in x and no not in x)
+for l, v in A.items():
+    if isinstance(v, list) and re.search('[ιυ]ής$', U.normalize('NFC', l)): x = col(v[0], 3); ok(f'{l}: accusative in -ᾶ and in -ῆ (Smyth 292 d): {x}', len(x) == 2)
+    if isinstance(v, list) and re.search('εής$', U.normalize('NFC', l)): x = col(v[0], 3); ok(f'{l}: accusative only in -ᾶ (Smyth 292 d): {x}', len(x) == 1 and x[0].endswith('ᾶ'))
+sys.path.insert(0, os.path.join(H, 'adj'))
+try:
+    import gen as ag
+    ok('generator: χρυσοῦς has its nominative as vocative', ag.s_ous('χρυσοῦς', 'η')['m'][4] == 'χρυσοῦς'); ok('generator: ὑγιῆ/ὑγιᾶ, ἐνδεᾶ', ag.s3_es('ὑγιής')['m'][3] == 'ὑγιῆ/ὑγιᾶ' and ag.s3_es('ἐνδεής')['m'][3] == 'ἐνδεᾶ')
+except ImportError: ok('Python package greek_accentuation is missing', False)
+V = nf.decided(); ok(f'{len(V)} variants, each with its ground', len(V) > 150 and all(len([y for y in l.rstrip('\n').split('\t') if y.strip()]) == 7 for l in open(os.path.join(H, 'nominal_variants.tsv'), encoding='utf8') if l.strip() and l[0] != '#'))
+pend = [l.split('\t')[1:4] for l in open(nf.OUT, encoding='utf8') if l[0] != '#']; ok(f'every form left in the list says why it is open: {[p for p in pend if V.get(tuple(p)) != "OPEN"]}', all(V.get(tuple(p)) == 'OPEN' for p in pend))
+for l, f, p in (('ναῦς', 'νῆας', 'noun: accusative plural feminine'), ('ἐκεῖνος', 'κείνων', 'demonstrative pronoun: genitive plural masculine')): ok(f'variant {f}', V.get((l, f, p), 'OPEN') != 'OPEN')
 for f in fails: print('FAIL', f)
 print(f'tables against cards: {n} cases; FAIL: {len(fails)}'); sys.exit(1 if fails else 0)
