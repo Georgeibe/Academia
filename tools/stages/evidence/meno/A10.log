@@ -1,10 +1,10 @@
-== builtin syntax: ok (11123 objects)
-== python3 tools/test_data.py: exit 0 (run of 2026-12-24 16:30:27, no file changed since)
+== builtin syntax: ok (11126 objects)
+== python3 tools/test_data.py: exit 0 (run of 2026-12-24 20:47:15, no file changed since)
 WARN no declension table: 78 nouns (Αἰθαλία Δατάμας Δαυλία Εὖρος Θούκριτος Καρδοῦχος Καρμανός Κύρνος…), 88 adjectives (Εὐβοΐς Κεῖος Κολχίς Πύθιος Τιρύνθιος Χαλκιδεύς αἴθων βρώσιμος…)
-WARN syntax: 11 marks not reviewed yet, e.g. yanzina|2.8|πονεῖν#1|art_inf, yanzina|5.19|σιγᾶν#1|hoste_inf, yanzina|5.20|ἀκούειν#1|hoste_inf (list: python3 tools/constructions_rules.py --audit)
+WARN syntax: 13 marks not reviewed yet, e.g. yanzina|2.8|πονεῖν#1|art_inf, yanzina|5.19|σιγᾶν#1|hoste_inf, yanzina|5.20|ἀκούειν#1|hoste_inf (list: python3 tools/constructions_rules.py --audit)
 WARN syntax: 183 sections without a current parse (no aci / gen_abs there; run tools/parse_texts.py), e.g. yanzina 2.2, yanzina 2.3, yanzina 2.5
 47 texts, 510055 words; FAIL: 0   WARN: 3
 
-== python3 tools/test_alt_forms.py: exit 0 (run of 2026-12-24 16:31:05, no file changed since)
+== python3 tools/test_alt_forms.py: exit 0 (run of 2026-12-24 20:48:15, no file changed since)
 alt_forms: deterministic over 8 hash seeds, 5 texts
 
