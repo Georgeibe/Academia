@@ -114,7 +114,7 @@ main.read{padding-top:18px;padding-bottom:260px}
 #card .pd td{padding:3px 18px 3px 0}
 #card .pd td.rc{opacity:.5;font-style:italic}
 #card .pd .art{opacity:.6;font-style:normal}
-#card .pd td.me{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+#card .pd td.me,.adjt span.me{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
 #card .pd .note{font-size:12px;opacity:.65;margin:8px 0 0}
 #card .ft{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 #card .ft button{min-height:40px;padding:0 12px;border:1px solid #fff4;border-radius:8px;background:none;cursor:pointer;font-size:14px}

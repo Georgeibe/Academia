@@ -290,6 +290,16 @@ async def features(b, vw, name):
         if not any(word in x for x in me) or any(x not in box for x in need) or any(x in box for x in no): F(f'{word}: marked {me}, in the table {[x for x in need if x not in box]} missing, {[x for x in no if x in box]} wrong')
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the table makes the page wider than the screen')
         await pg.keyboard.press('Escape')
+    # pronouns: the one cell of the parse is marked, of two forms in it the one of the text; no article; dual where there is one
+    for route, word, marked, need, no in (('#laches-184', 'σοῦ', ['σοῦ'], ['σφώ', 'σφῷν'], []), ('#laches-186', 'σου', ['σου'], ['ὑμεῖς'], []), ('#laches-184', 'ἔμοιγε', ['ἐμοί/μοι'], ['νῷν'], ['ἐμός']), ('#laches-186', 'ἀλλήλοιν', ['ἀλλήλοιν'], ['ἀλλήλω', 'ἄλληλα'], ['ἄλληλοι', 'ἀλλήλου\n']),
+                                          ('#anabasis-1-1', 'οὐδὲν', ['οὐδέν'], ['οὐδεμιᾶς', 'οὐδέσι'], ['ὦ', 'οὐδεμίαι']), ('#anabasis-1-9', 'ὅτου', ['ὅτου'], ['οὗτινος', 'ὅ τι'], []), ('#meno-98', 'αὐτοῖν', ['αὐτοῖν'], ['αὐταῖν'], ['αὐτέ']), ('#laches-179', 'οὗτος', ['οὗτος'], ['τούτω'], [])):
+        await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
+        if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
+        await pg.locator('#par').click(); await pg.wait_for_timeout(700); me = await pg.locator('#pd .me').all_inner_texts(); box = ' '.join(await pg.locator('#pd table').all_inner_texts()); art = await pg.locator('#pd .art').count()
+        if me != marked or art or any(x not in box for x in need) or any(x in box for x in no): F(f'{word}: marked {me}, expected {marked}; articles {art}; in the table {[x for x in need if x not in box]} missing, {[x for x in no if x in box]} wrong')
+        if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the table makes the page wider than the screen')
+        await pg.screenshot(path=f'/tmp/w8/{word}_{vw[0]}.png') if os.environ.get('SHOT') else None
+        await pg.keyboard.press('Escape')
     # εἶμι supplies the present of ἀπέρχομαι: the card of ἄπιμεν opens that verb in the active, with the table of ἄπειμι and never that of ἄπειμι "be away"; λέγω shows both aorists
     for route, word, need, no in (('#anabasis-1-3', 'ἄπιμεν', ['ἀπίασι', 'supplied by εἶμι'], ['ἄπεστι', 'ἄπεσμεν']), ('#anabasis-1-2', 'ἐπῇσαν', ['ἐπῄεσαν', 'ἐπίασι'], ['ἐπῆσαν']), ('#anabasis-1-3', 'ἔλεξε', ['εἶπεν', 'λέξω'], [])):
         await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')

@@ -14,7 +14,7 @@ def voices(tense, voice):
     in the aorist and the future they are two: ἐλύσατο is no passive, ἐλύθη no middle. A card that says middle/passive leaves the choice open; a card without a voice, all three."""
     if voice == 'middle/passive' or voice in ('middle', 'passive') and tense in ('present', 'imperfect', 'perfect', 'pluperfect', 'future perfect'): return ['m', 'p']      # the future perfect middle and passive are one set, like the perfect (Smyth 580–581)
     return {'active': ['a'], 'middle': ['m'], 'passive': ['p']}.get(voice, ['a', 'm', 'p'])
-ENCL = {'εἰμί', 'φημί', 'σύνειμι²', 'εἰμί¹'}      # the present indicative is enclitic: its accent belongs to the sentence
+ENCL = {'εἰμί', 'φημί', 'σύνειμι²', 'εἰμί¹', 'τις', 'ἐγώ', 'σύ', 'ἕ', 'σφεῖς', 'νιν', 'μιν'}      # the present indicative, the pronouns: enclitic, their accent belongs to the sentence
 def norm(s):
     """acute for grave; no accent thrown back by an enclitic; no movable nu, no capital, no elision mark; an apostrophe before the word is a lost ε (’θέλω, Smyth 76);
     a bare ι after a first vowel that carries the breathing is ι adscript (Ὤιμην at the beginning of a sentence = ᾠ-, Smyth 5)"""
@@ -51,7 +51,7 @@ class Tables:
             for g, x in [i for b in V['+'].split('|') for i in t.v[b].items() if i[0] != '#']: V[g] = '|'.join('/'.join(filter(None, p)) for p in zip(V.get(g, '|' * x.count('|')).split('|'), x.split('|')))
     def cells(t, lemma, parse):
         """(all cells as {name: forms}, the names the parse allows) or None"""
-        m = re.search(r'(nominative|genitive|dative|accusative|vocative) (singular|plural|dual)(?: (masculine|feminine|neuter))?', parse)
+        m = re.search(r'(nominative|genitive|dative|accusative|vocative) (singular|plural|dual)(?: \(dualis\))?(?: (masculine|feminine|neuter))?', parse)
         if parse.startswith('verb') and 'participle' not in parse:
             T = t.v.get(lemma)
             if not T: return None
@@ -82,11 +82,14 @@ class Tables:
             if len(T) > 5: C.update({f'dual{j}': x for j, x in enumerate(T[5].split('|'))})
             return C, [f'{CASES[i % 5][:3]}.{"sp"[i // 5]}'] if m[2] != 'dual' else ['dual0', 'dual1']
         T = t.a.get(lemma) or t.p.get(lemma)
-        if not T or m[2] == 'dual' or not m[3]: return None
-        g = ['masculine', 'feminine', 'neuter'].index(m[3]); C = {}
+        k = T[6] if T and lemma in t.p else 0; dual = T[7] if T and len(T) > 7 else None      # a pronoun: 0 three genders, 1 masculine-feminine and neuter, 2 no gender (tools/nominal_tables.py)
+        if not T or m[2] == 'dual' and not dual or not m[3] and lemma not in t.p: return None
+        g = ['masculine', 'feminine', 'neuter'].index(m[3]) if m[3] else None; C = {}
         for h in range(3):
             for j, x in enumerate((T[h] or '').split('|')): C[f'{"mfn"[h]}.{CASES[j % 5][:3]}.{"sp"[j // 5]}'] = x
-        return C, [f'{"mfn"[g]}.{CASES[i % 5][:3]}.{"sp"[i // 5]}']
+            for j, x in enumerate(dual[h].split('|') if dual else ()): C[f'{"mfn"[h]}.dual{j}'] = x
+        G = 'm' if k == 2 else ('n' if g == 2 else 'm' if g is not None else 'mn') if k == 1 else 'mfn' if g is None else 'mfn'[g]      # a card without a gender (common): any cell of its case
+        return C, [f'{x}.dual{int(m[1] in ("genitive", "dative"))}' if m[2] == 'dual' else f'{x}.{CASES[i % 5][:3]}.{"sp"[i // 5]}' for x in G]
 def check(text, T):
     d = J(text + '.json'); at = {}
     for p in d['pages']:

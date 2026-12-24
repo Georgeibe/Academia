@@ -743,8 +743,8 @@ function show(id, count = true) {
   $('same').dataset.l = w[1];
   $('dc').hidden = true; $('pd').hidden = true; $('par').hidden = true; parOpen = false; curNoun = null; curAdj = null; curVerb = null;
   if (L[2] === 'noun') nounInfo(L[0], w[0]);
-  else if (L[2] === 'adjective') adjInfo(L[0], w[0]);
-  else if (/pronoun/.test(L[2] || '')) adjInfo(L[0], w[0], true);
+  else if (L[2] === 'adjective') adjInfo(L[0], w[0], P[0]);
+  else if (/pronoun/.test(L[2] || '')) adjInfo(L[0], w[0], P[0]);
   $('gov').hidden = true; $('pt').hidden = true; chdInfo(dk); wsmInfo(dk); krsInfo(dk); lsjInfo($('lem').dataset.lsj); if (L[2] === 'verb') { govInfo(vk); ptcInfo(vk, P[0]); verbInfo(vk, w[0], P[0]); } else if (isPrep(P[0])) prepInfo(L[0], id - 1); else govInfo(vk);
   degInfo(L, P[0], w[0]); idmInfo(id - 1);
   cxShow(id);
@@ -1018,26 +1018,39 @@ function prepInfo(lem, i) {
 }
 let NOUNS = null, parOpen = false, curNoun = null, ADJS = null, curAdj = null;
 const loadAdjs = () => ADJS || (ADJS = fetch('data/adjs.json?v=c1798146367').then(r => r.json()).catch(() => ({})));
-// pronoun paradigms (tools/pronouns.py): same format, a[6] = 0 three genders, 1 m./f. + n., 2 no gender; no article
+// pronoun paradigms (tools/nominal_tables.tsv): same format, a[6] = 0 three genders, 1 m./f. + n., 2 no gender; no article
 let PRONS = null; const loadProns = () => PRONS || (PRONS = fetch('data/prons.json?v=c1798146367').then(r => r.json()).catch(() => ({})));
 const GSH = { en: { m: 'm.', f: 'f.', n: 'n.', mf: 'm./f.' }, ru: { m: 'м.', f: 'ж.', n: 'ср.', mf: 'м./ж.' }, ka: { m: 'მამრ.', f: 'მდედრ.', n: 'საშ.', mf: 'მამრ./მდედრ.' } };
 // adjective paradigm: data/adjs.json = {lemma: [m, f, n (10 forms each, '|'), m/f/n status ('a' attested in the corpus, 'g' generated), two-ending]}
-function adjInfo(lem, form, pron) {
-  const c0 = CSEQ; (pron ? loadProns() : loadAdjs()).then(A => { if (stale(c0)) return;
-    const a = A[lem];
+// the two files side by side: the part of speech of a lemma does not say in which of them its table stands (δεῖνα, οὔτις)
+const loadAdjPro = lem => Promise.all([loadProns(), loadAdjs()]).then(([P, A]) => ({ a: P[lem] || A[lem], pron: !!P[lem] }));
+function adjInfo(lem, form, parse) {
+  const c0 = CSEQ; loadAdjPro(lem).then(({ a, pron }) => { if (stale(c0)) return;
     if (!a || !$('card').classList.contains('on')) return;
-    curAdj = { a, form, pron }; curNoun = null;
+    curAdj = { a, form, pron, parse }; curNoun = null;
     $('par').hidden = false; $('par').textContent = t().par;
   });
 }
 const INDECL = { en: 'Indeclinable.', ru: 'Не склоняется.', ka: 'არ იბრუნვის.' };
-function adjParHTML(a, form, pron) {
+// a pronoun (data/prons.json, and the entries of data/adjs.json that have a dual in a[7]: οὐδείς, ἕτερος …) has no article in its table; the form of the card is marked in its own cell,
+// the one its parse names, and nowhere else (τούτου masculine is not τούτου neuter); a[7] = [m, f, n: 'nom.-acc.|gen.-dat.'], a[8] = their status
+const proCell = parse => { const m = /(nominative|genitive|dative|accusative|vocative) (singular|plural|dual)(?: \(dualis\))?(?: (masculine|feminine|neuter))?/.exec(parse || '');
+  return m && { c: ['nominative', 'genitive', 'dative', 'accusative', 'vocative'].indexOf(m[1]), n: m[2], g: m[3] ? 'mfn'.indexOf(m[3][0]) : -1 }; };
+const noAcc = f => f.normalize('NFD').replace(/[\u0300\u0301\u0342]/g, '').normalize('NFC').toLowerCase();
+function adjParHTML(a, form, pron, parse) {
   if (a === 'indecl') return `<p class="note">${esc(INDECL[S.lang] || INDECL.en)}</p>`;
   const me = form ? plainAcc(form) : null, G = GSH[S.lang] || GSH.en;
   const F = [0, 1, 2].map(i => a[i].split('|')), St = [a[3], a[4], a[5]];
   const cols = (a[6] === 2 ? [['x', 0]] : a[6] ? [['mf', 0], ['n', 2]] : [['m', 0], ['f', 1], ['n', 2]]).filter(([, g]) => F[g].some(Boolean));
-  const art = (c, i) => { if (pron) return ''; const m = ART.m[i], f = ART.f[i], x = c === 'mf' ? (m === f ? m : `${m}, ${f}`) : ART[c][i]; return artSpan(x); };
+  const pro = pron || !!a[7], at = pro && form ? proCell(parse) : null;
+  const isCol = g => at && (at.g < 0 || a[6] === 2 || at.g === g || a[6] === 1 && g === 0 && at.g === 1);
+  // the cell of the card: of several forms in it the one that stands in the text, by its accent if two differ only in that (σοῦ, σου)
+  const mine = w => { const x = w.split('/'); if (x.length < 2) return null; const n = x.filter(y => plainAcc(y) === me); return n.length ? n[0] : x.find(y => noAcc(y) === noAcc(form)) || null; };
+  const here = (w, cls, on, pre) => { const v = on && mine(w);
+    return `<td class="${cls}${on && !v ? ' me' : ''}">${pre}${v ? w.split('/').map(y => y === v ? `<span class="me">${esc(y)}</span>` : esc(y)).join('/') : esc(w)}</td>`; };
+  const art = (c, i) => { if (pro) return ''; const m = ART.m[i], f = ART.f[i], x = c === 'mf' ? (m === f ? m : `${m}, ${f}`) : ART[c][i]; return artSpan(x); };
   const cell = (g, i, c) => { const w = F[g][i]; if (!w) return '<td>—</td>';
+    if (pro) return here(w, St[g][i] === 'g' ? 'rc' : '', !!at && at.n === (i < 5 ? 'singular' : 'plural') && at.c === i % 5 && isCol(g), '');
     return `<td class="${St[g][i] === 'g' ? 'rc' : ''}${w.split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${art(c, i)}${esc(w)}</td>`; };
   let h = '';
   for (const [nm, off] of [[t().sg, 0], [t().pl, 5]]) {
@@ -1049,7 +1062,10 @@ function adjParHTML(a, form, pron) {
     }
     h += '</table>';
   }
-  if (St.some(x => x.includes('g'))) h += `<p class="note">${esc(t().recon)}</p>`;
+  const D = a[7] ? a[7].map(x => x.split('|')) : [];
+  if (D.some(x => x.some(Boolean))) h += `<table class="adjt"><tr><th>${esc(t().du)}</th>${cols.map(([c]) => `<th>${esc(G[c] || '')}</th>`).join('')}</tr>` + [0, 1].map(k =>
+    `<tr><th>${esc(k ? `${t().cases[1]} ${t().cases[2]}` : `${t().cases[0]} ${t().cases[3]}`)}</th>${cols.map(([, g]) => D[g][k] ? here(D[g][k], a[8][g][k] === 'g' ? 'rc' : '', !!at && at.n === 'dual' && (k ? at.c === 1 || at.c === 2 : at.c === 0 || at.c === 3) && isCol(g), '') : '<td>—</td>').join('')}</tr>`).join('') + '</table>';
+  if (St.some(x => x.includes('g')) || a[8] && a[8].some(x => x.includes('g'))) h += `<p class="note">${esc(t().recon)}</p>`;
   return h;
 }
 // verb paradigm: data/verbs/<hash>.json = {lemma: {group: forms}}; group = tense (p i f a r l) + mood (i s o m n p) + voice (a m p);
@@ -1551,13 +1567,9 @@ function lexEntry(X, i) {
     <p class="lexm">${pos ? `<span class="lexpos">${esc(pos)}</span> · ` : ''}${esc(X0.times(h[6]))}</p>
     ${lexGloss(h) ? `<p class="lexg">${esc(lexGloss(h))}</p>` : ''}
     <div id="lchd"></div><div id="lwsm" class="lexs"></div><div id="lkrs" class="lexs"></div><div id="llsj"></div><div id="lnoun"></div><div id="lgov"></div><div id="lex"></div></article>`;
-  if (h[2] === 'adjective') loadAdjs().then(A => {
-    const a = A[lem]; if (!a || !$('lnoun')) return;
-    $('lnoun').innerHTML = `<section class="lexgov lexnoun"><h3>${esc(t().par)}</h3>${adjParHTML(a, null)}</section>`;
-  });
-  if (/pronoun/.test(h[2] || '')) loadProns().then(A => {
-    const a = A[lem]; if (!a || !$('lnoun')) return;
-    $('lnoun').innerHTML = `<section class="lexgov lexnoun"><h3>${esc(t().par)}</h3>${adjParHTML(a, null, true)}</section>`;
+  if (h[2] === 'adjective' || /pronoun/.test(h[2] || '')) loadAdjPro(lem).then(({ a, pron }) => {
+    if (!a || !$('lnoun')) return;
+    $('lnoun').innerHTML = `<section class="lexgov lexnoun"><h3>${esc(t().par)}</h3>${adjParHTML(a, null, pron)}</section>`;
   });
   if (h[2] === 'noun') loadNouns().then(N => {
     const n = N[lem]; if (!n || !$('lnoun')) return;
@@ -1854,7 +1866,7 @@ $('cxt').addEventListener('click', () => {
 });
 $('par').addEventListener('click', () => {
   parOpen = !parOpen;
-  if (parOpen) $('pd').innerHTML = curNoun ? paradigmHTML() : curAdj ? adjParHTML(curAdj.a, curAdj.form, curAdj.pron) : curVerb ? parBoxHTML('pd') : '';
+  if (parOpen) $('pd').innerHTML = curNoun ? paradigmHTML() : curAdj ? adjParHTML(curAdj.a, curAdj.form, curAdj.pron, curAdj.parse) : curVerb ? parBoxHTML('pd') : '';
   $('pd').hidden = !parOpen; $('par').textContent = parOpen ? t().unpar : parLabel();
   if (parOpen && curVerb) { const me = $('pd').querySelector('.cjt .me'); if (me) me.scrollIntoView({ block: 'center' }); }
 });
