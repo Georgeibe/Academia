@@ -472,8 +472,8 @@ try:
         os.environ.pop('ANAGNOSIS_ROOT', None); sys.path.insert(0, here); import importlib; ST = importlib.import_module('stages')
         if ST.git('cat-file', '-e', f"{ST.registry().get('legacy_cutoff')}^{{commit}}").returncode: print('SKIP group S: the cutoff commit is not in this clone')
         else:
-            d0 = json.load(open(os.path.join(here, '..', 'data', 'cherny-2.json'), encoding='utf8')); X0 = ST.Part('2:', 'cherny-2', d0, ''); CT = ST.study_context(X0); AT = next(at for _, a, b, at in ST.study_diff(X0)[0] if b == 'ἀπῄει')
-            ev = lambda old='ἀπήει', new='ἀπῄει', sec='2:120.1', at=AT, ctx=CT, files=None, name='cherny-2': ST.study_evidence(name, sec, old, new, at, ctx, files)
+            d0 = json.load(open(os.path.join(here, '..', 'data', 'cherny-2.json'), encoding='utf8')); X0 = ST.Part('2:', 'cherny-2', d0, ''); CT = ST.study_context(X0); AT, I0 = next((at, i) for _, a, b, at, i in ST.study_diff(X0)[0] if b == 'ἀπῄει')
+            ev = lambda old='ἀπήει', new='ἀπῄει', sec='2:120.1', at=AT, i=None, ctx=CT, files=None, name='cherny-2': ST.study_evidence(name, sec, old, new, at, (I0 if at == AT else at) if i is None else i, ctx, files)
             tc, pc, why = ev(); ok('S a change proved by its correction line and the image of the printed page', bool(tc and pc) and not why, why)
             TC = 'cherny-2|120.1|ἀπήει πάλιν|ἀπῄει πάλιν|digital transcription (OCR)|Cherny ed. 6, p. 154|reason'; PC = 'cherny-2|120.1|1|ἀπήει|ἀπῄει|Cherny ed. 6|Chernyi|154|component 154|image|ἂν μὴ πείθωνται, ἀπῄει πάλιν|Claude (AI)|2026-12-24'
             def fl(tc_=TC, pc_=PC):
@@ -491,12 +491,28 @@ try:
             tc, pc, why = ev(new='ἀπῄε'); ok('S a part of the word is not the word', not tc and not pc, why)
             tc, pc, why = ev(sec='2:121.1'); ok('S the same reading in another section: no proof', not tc and not pc)
             # the same word twice in a section: the proof of the first is no proof for the second
-            two = lambda *w_: ({'W': [[x] for x in w_], 'pages': [['1', [['1', '', [1, len(w_)]]]]]}); B2, N1, N2 = ['ὁ', 'μὲν', 'ἀπήει', 'πάλιν', 'οἱ', 'δὲ', 'εἶπον', 'καὶ', 'ἀπήει', 'πάλιν', 'εὐθύς'], None, None
-            N1 = B2[:2] + ['ἀπῄει'] + B2[3:]; N2 = B2[:8] + ['ἀπῄει'] + B2[9:]; ctx2 = lambda n_: (B2, n_, {i: '1.1' for i in range(11)}, {'1.1': [0, 10]})
+            B2 = ['ὁ', 'μὲν', 'ἀπήει', 'πάλιν', 'οἱ', 'δὲ', 'εἶπον', 'καὶ', 'ἀπήει', 'πάλιν', 'εὐθύς']
+            N1 = B2[:2] + ['ἀπῄει'] + B2[3:]; N2 = B2[:8] + ['ἀπῄει'] + B2[9:]; ctx2 = lambda n_, b_=B2: (b_, n_, {'1.1': [0, len(b_) - 1]})
             t2, p2 = 'cherny-2|1.1|μὲν ἀπήει|μὲν ἀπῄει|k|Cherny ed. 6|r', PC.replace('120.1', '1.1').replace('ἂν μὴ πείθωνται, ἀπῄει πάλιν', 'ὁ μὲν ἀπῄει πάλιν')
             tc, pc, why = ev(sec='1.1', at=3, ctx=ctx2(N1), files=fl(t2, p2)); ok('S a repeated word: the first place is proved by its own lines', tc and pc, why)
             tc, pc, why = ev(sec='1.1', at=9, ctx=ctx2(N2), files=fl(t2, p2)); ok('S … and they prove nothing for the second place', not tc and not pc, why)
-            tc, pc, why = ev(sec='1.1', at=9, ctx=ctx2(N2), files=fl(t2.replace('μὲν ', ''), p2.replace('|1.1|1|', '|1.1|2|'))); ok('S a phrase that the section has twice names no place', not tc and pc, why)
+            tc, pc, why = ev(sec='1.1', at=9, ctx=ctx2(N2), files=fl(t2.replace('μὲν ', ''), p2.replace('|1.1|1|', '|1.1|2|').replace('ὁ μὲν ἀπῄει', 'καὶ ἀπῄει'))); ok('S a phrase that the section has twice names no place', not tc and pc, why)
+            for what, w_ in (('the word beside another word', 'ὄνος ἀπῄει'), ('words of another place', 'ἀπῄει πάλιν ἵππος'), ('the old reading beside the new', 'ἀπήει (corr. ἀπῄει)'), ('signs inside the word', 'πείθωνται, xἀπῄει'), ('a word joined to it', 'πείθωνται, ἀπῄει_πάλιν')):
+                tc, pc, why = ev(files=fl(pc_=PC.replace('ἂν μὴ πείθωνται, ἀπῄει πάλιν', w_))); ok(f'S the words read on the page are not the text at this place ({what})', tc and not pc, (pc, why))
+            for what, b_ in (('page 0', PC.replace('|154|', '|0|')), ('a leaf that is an OCR file', PC.replace('component 154', 'Chernyi_djvu.txt')), ('no such day', PC.replace('2026-12-24', '2026-13-99')), ('nobody', PC.replace('Claude (AI)', '?'))):
+                tc, pc, why = ev(files=fl(pc_=b_)); ok(f'S {what}: refused', tc and not pc, (pc, why))
+            tc, pc, why = ev(files=fl(TC.replace('digital transcription (OCR)', 'misprint of the edition'))); ok('S a misprint of the edition: a page that shows the new reading contradicts it', tc and not pc, why)
+            tc, pc, why = ev(files=fl(TC.replace('digital transcription (OCR)', 'misprint of the edition'), PC.replace('πείθωνται, ἀπῄει', 'πείθωνται, ἀπήει'))); ok('S … and one that shows the old reading proves it', tc and pc, why)
+            # neighbours changed too: the place comes from the comparison, it is not guessed
+            B3 = 'α ρ β χ γ σ δ ο ο ο α π β χ γ τ δ'.split(); N3 = 'α π β Χ γ τ δ ο ο ο α π β χ γ τ δ'.split(); q3 = fl('cherny-2|1.1|π β χ γ τ|π β Χ γ τ|k|Cherny ed. 6|r', 'cherny-2|1.1|2|χ|Χ|Cherny ed. 6|Chernyi|154|component 154|image|β Χ γ|Claude (AI)|2026-12-24')
+            tc, pc, why = ev('χ', 'Χ', '1.1', 4, 4, ctx2(N3, B3), q3); ok('S the proof of the second place is refused for the first though the words around it are now the same', not tc and not pc, why)
+            q3 = fl('cherny-2|1.1|ρ β χ γ|ρ β Χ γ|k|Cherny ed. 6|r', 'cherny-2|1.1|1|χ|Χ|Cherny ed. 6|Chernyi|154|component 154|image|π β Χ γ τ|Claude (AI)|2026-12-24'); tc, pc, why = ev('χ', 'Χ', '1.1', 4, 4, ctx2(N3, B3), q3); ok('S … and its own proof is accepted though two neighbours were corrected too', tc and pc, why)
+            # a word put in
+            N4 = B2[:3] + ['αὖ'] + B2[3:]; q4 = fl('cherny-2|1.1|μὲν ἀπήει|μὲν ἀπήει αὖ|k|Cherny ed. 6|r', 'cherny-2|1.1|1|ἀπήει|ἀπήει αὖ|Cherny ed. 6|Chernyi|154|component 154|image|μὲν ἀπήει αὖ πάλιν|Claude (AI)|2026-12-24')
+            tc, pc, why = ev('ἀπήει', 'ἀπήει αὖ', '1.1', 3, 3, ctx2(N4), q4); ok('S a word put in, named with the word before it, can be proved', tc and pc, why)
+            tc, pc, why = ev('ἀπήει', 'ἀπήει αὖ', '1.1', 3, 3, ctx2(N4), fl('# -', '# -')); ok('S … and is refused without proof', not tc and not pc)
+            ok('S every study text: nothing without proof at present', not [e for t_, v_ in ST.works().items() if v_['profile'] == 'study' for e in ST.chk_study_print(t_)[0]])
+            gs = __import__('inspect').getsource(ST.cmd_gate); ok('S the gate asks for the proof of every study text, whatever part of it changed', gs.index("== 'study': block +=") < gs.index('if not need: continue'))
             ED = ST.study_editions; ST.study_editions = lambda: {}
             try: tc, pc, why = ev(); ok('S a text without a declared edition: the page proves nothing', tc and not pc and 'no edition declared' in ' '.join(why), why)
             finally: ST.study_editions = ED
@@ -504,7 +520,7 @@ try:
             try: ok('S another version of study_evidence is another check: the stage goes stale', ST.algo(ST.stage(ST.registry(), 'cherny', 'A02')) != A_)
             finally: ST.SUPPORT['study_print'] = SV
             d = json.load(open(os.path.join(here, '..', 'data', 'cherny-2.json'), encoding='utf8')); X = ST.Part('2:', 'cherny-2', d, '')
-            D, n = ST.study_diff(X); ok('S the iota subscript is a difference of its own (ἀπήει → ἀπῄει found)', any(a == 'ἀπήει' and b == 'ἀπῄει' for _, a, b, _ in D) and n == len(d['W']), D)
+            D, n = ST.study_diff(X); ok('S the iota subscript is a difference of its own (ἀπήει → ἀπῄει found)', any(a == 'ἀπήει' and b == 'ἀπῄει' for _, a, b, *_ in D) and n == len(d['W']), D)
             i = next(k for k, x in enumerate(d['W']) if x[0] == 'πάλιν'); d['W'][i][0] = 'πάλιν·'; d['W'][i + 6][0] = d['W'][i + 6][0] + 'ς'
             D2, _ = ST.study_diff(X); ok('S two words changed without proof are both found', len(D2) == len(D) + 2, D2)
             old = ST.parts; ST.parts = lambda w_: [('2:', 'cherny-2', d)]

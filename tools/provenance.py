@@ -230,11 +230,16 @@ def run(text):
     import collections
     print(text, dict(collections.Counter(S)), dict(collections.Counter(Q)), 'alternatives', len(AC))
 
+def intact(f):
+    """is the source there and whole: an XML file with words that ends with its closing tag (an empty or cut-off download would give every word the status "no source")"""
+    if not os.path.isfile(f): return False
+    with open(f, 'rb') as x: t = x.read()
+    return b'<word' in t and re.search(rb'</[A-Za-z_]+>\s*\Z', t[-200:]) is not None and t.count(b'<sentence') == t.count(b'</sentence>')
 ALL = sys.argv[1:] or list(TEXTS) + STUDY
 # The sources of all texts asked for are looked for first. A missing one is BLOCKED (exit code 3) and nothing is written for any text: a text passed over in silence would keep the statuses of an older state of its cards.
-BLOCK = [(t, f) for t in ALL if t not in STUDY for f in ([GX + TEXTS[t][0] + '.xml'] if t in TEXTS else ['(unknown text)']) + [GORMAN + g for g in GORMAN_FILES.get(t, [])] if not os.path.isfile(f)]
+BLOCK = [(t, f) for t in ALL if t not in STUDY for f in ([GX + TEXTS[t][0] + '.xml'] if t in TEXTS else ['(unknown text)']) + [GORMAN + g for g in GORMAN_FILES.get(t, [])] if not intact(f)]
 if BLOCK:
-    for t, f in BLOCK: print(f'BLOCKED {t}: no source {f}')
+    for t, f in BLOCK: print(f'BLOCKED {t}: source missing, empty or cut off: {f}')
     print(f'provenance: BLOCKED, {len({t for t, _ in BLOCK})} of {len(ALL)} texts without their source; nothing written, the statuses in data/ are those of the last run. Get the sources (DATA_SOURCES.md), or name the texts that have theirs.'); sys.exit(3)
 for t in ALL:      # the hand tables of all texts first: a wrong line stops the run before anything is written
     f = os.path.join(ROOT, 'data', t + '.json')

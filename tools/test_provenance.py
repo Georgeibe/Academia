@@ -124,6 +124,11 @@ with tempfile.TemporaryDirectory() as T_:
     open(os.path.join(T_, 'glaux', '0032-006.xml'), 'w').close()
     rc, out = pv('anabasis-3', ANAGNOSIS_GLAUX=os.path.join(T_, 'glaux'), ANAGNOSIS_GORMAN=os.path.join(T_, 'gorman'))
     if rc != 3 or 'Xen_Anab_book_3.xml' not in out: fails.append(f'missing Gorman file alone: exit code {rc}, {out[-200:]!r}')
+    gx = '0059-003'      # the Crito in GLAUx
+    for what, body in (('an empty file', ''), ('a file cut off', '<treebank><sentence id="1"><word id="1" form="τί"/>'), ('a file without words', '<treebank></treebank>')):
+        open(os.path.join(T_, 'glaux', gx + '.xml'), 'w', encoding='utf8').write(body)
+        rc, out = pv('crito', ANAGNOSIS_GLAUX=os.path.join(T_, 'glaux'), ANAGNOSIS_GORMAN=os.path.join(T_, 'gorman'))
+        if rc != 3 or 'BLOCKED crito:' not in out: fails.append(f'{what} as the source: exit code {rc}, {out[-200:]!r}')
     rc, out = pv('nosuchtext')
     if rc != 3 or 'unknown text' not in out: fails.append(f'unknown text: exit code {rc}')
     if {t: dg(t) for t in was} != was: fails.append('missing source: a data file was changed')

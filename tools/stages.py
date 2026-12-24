@@ -404,75 +404,77 @@ def study_diff(X):
     import difflib
     c = registry().get('legacy_cutoff'); r = git('show', f'{c}:data/{X.name}.json')
     if r.returncode: raise FileNotFoundError(f'data/{X.name}.json at the cutoff commit {c} (a shallow clone? git fetch --depth=1000 origin main)')
-    old = [unicodedata.normalize('NFC', w[0]) for w in json.loads(r.stdout)['W']]; now = [unicodedata.normalize('NFC', w[0]) for w in X.d['W']]; sec = X.sec_of(); out = []
+    base = json.loads(r.stdout); old = [unicodedata.normalize('NFC', w[0]) for w in base['W']]; now = [unicodedata.normalize('NFC', w[0]) for w in X.d['W']]; sec = X.sec_of(); out = []
+    seen = {f'{p_}.{s_[0]}': study_words(s_[1]) for p_, ss in base['pages'] for s_ in ss}; back = {f'{p_}.{s_[0]}' for p_, ss in X.d['pages'] for s_ in ss if study_words(s_[1]) == seen.get(f'{p_}.{s_[0]}') == study_words(' '.join(now[s_[2][0] - 1:s_[2][1]])) and set(now[s_[2][0] - 1:s_[2][1]]) <= set(old)}
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, old, now, autojunk=False).get_opcodes():
         if op == 'equal': continue
-        at = min(j1, len(now) - 1); out.append((sec.get(at, '?'), ' '.join(old[i1:i2]), ' '.join(now[j1:j2]), at + 1))
+        k = sec.get(min(j1, len(now) - 1), '?')
+        if k.split(':')[-1] in back: continue      # the visible text of the section is that of the base, and the word list now says the same: a word list put right (words of the base moved to their place, none of them new), not a change of the Greek
+        if i1 == i2 or j1 == j2:                   # a word put in or left out: named with the word before it (at the beginning: after it), so that the place can be found
+            if i1 and j1: i1 -= 1; j1 -= 1
+            else: i2 += 1; j2 += 1
+        out.append((sec.get(min(j1, len(now) - 1), '?'), ' '.join(old[i1:i2]), ' '.join(now[j1:j2]), min(j1, len(now) - 1) + 1, i1 + 1))
     return out, len(now)
 def study_words(t):
-    """the Greek words of a phrase, exactly as written (accents, breathings, iota subscript, apostrophe of elision); stops, brackets and other languages left out"""
-    return re.findall(r"[\u0370-\u0373\u0376\u0377\u037b-\u037d\u0386\u0388-\u03ff\u1f00-\u1fbc\u1fbe\u1fc2-\u1fcc\u1fd0-\u1fdb\u1fe0-\u1fec\u1ff2-\u1ffc]+[’ʼ]?", unicodedata.normalize('NFC', t))
+    """the words of a phrase, exactly as written (accents, breathings, iota subscript, capitals); only stops, quotation marks and brackets at the edges are left out. Anything else inside a word stays, and makes it another word"""
+    w = [x.strip('.,·;:!?()[]<>⟨⟩{}«»"“”„‘…†*-') for x in re.split(r'[\s—–]+', re.sub("[\u02bc\u1fbd\u1fbf']", '’', unicodedata.normalize('NFC', t)))]; return [x for x in w if x]
 def study_editions(): p = os.path.join(SD, 'study_editions.json'); return json.load(open(p, encoding='utf8')) if os.path.exists(p) else {}
 def study_context(X):
-    """(words of the base transcription, words now, {word number now: section}, {section: [first, last] word number of the base}) for study_evidence"""
-    c = registry().get('legacy_cutoff'); base = json.loads(git('show', f'{c}:data/{X.name}.json').stdout); N = lambda d: [unicodedata.normalize('NFC', w[0]) for w in d['W']]
-    sec = Part(X.pre, X.name, base, '').sec_of(); R = {}
-    for i, k in sec.items(): r = R.setdefault(k.split(':')[-1], [i, i]); r[0] = min(r[0], i); r[1] = max(r[1], i)
-    return N(base), N(X.d), {i: k.split(':')[-1] for i, k in X.sec_of().items()}, R
-def study_evidence(name, key, old, new, at, ctx, files=None):
-    """(line of text_corrections.tsv, line of study_prints.tsv, what is missing) for ONE change of the Greek of a study text: the words old of the base became the words new, the first of them word number at (from 1).
-    Nothing is searched for as a part of a word: words are compared whole and exactly.
-    The correction: this text, this section, and its two phrases stand word for word at this very place, the first in the base transcription, the second in the text now; a phrase that the section has twice proves nothing (make it longer).
-    The page: this text, section and place (n-th occurrence of the old reading in the section of the base), the same old and new reading, the words read on the page, with the new reading among them; the edition declared for the text
-    (study_editions.json) and one of its scans, a page number and a leaf; seen on the IMAGE of the page: a reading of an OCR text is kept but is no proof."""
-    base, now, secs, ranges = ctx; k = key.split(':')[-1]; O, N = study_words(old), study_words(new); j = at - 1; why = []; files = files or (os.path.join(ROOT, 'tools', 'text_corrections.tsv'), os.path.join(SD, 'study_prints.tsv'))
-    if O != old.split() or N != new.split() or now[j:j + len(N)] != N: return None, None, ['the change is not what the text has at this place']
-    lo, hi = ranges.get(k, (0, -1)); hit = [i for i in range(lo, hi - len(O) + 2) if O and base[i:i + len(O)] == O]
-    same = [i for i in hit if _aligned(base, now, i, j, len(O), len(N))]
-    if not O or not N or len(same) != 1: return None, None, ['the place cannot be named: a word put in or taken out, or a section that differs too much (one correction at a time)']
-    i, n = same[0], hit.index(same[0]) + 1; tc = pc = None
+    """(words of the base transcription, words now, {section: [first, last] word of the base, from 0}) for study_evidence"""
+    c = registry().get('legacy_cutoff'); base = json.loads(git('show', f'{c}:data/{X.name}.json').stdout); N = lambda d: [' '.join(study_words(w[0])) or w[0] for w in d['W']]; R = {}
+    for i, k in Part(X.pre, X.name, base, '').sec_of().items(): r = R.setdefault(k.split(':')[-1], [i, i]); r[0] = min(r[0], i); r[1] = max(r[1], i)
+    return N(base), N(X.d), R
+def study_evidence(name, key, old, new, at, i, ctx, files=None):
+    """(line of text_corrections.tsv, line of study_prints.tsv, what is missing) for ONE change of the Greek of a study text, as study_diff gives it: the words old of the base (the first is word i there)
+    became the words new (the first is word at of the text now); numbers from 1. Words are compared whole and exactly, never as parts of words, and only at this place.
+    The correction: this text, this section; its two phrases contain this change and no other, and the first stands at this very place of the base; a phrase that the section has twice proves nothing (make it longer).
+    The page: this text, section and place (n-th occurrence of the old reading in the section of the base), the same old and new reading; the edition declared for the text (study_editions.json) and one of its scans,
+    a page number and a leaf; the words read there are a run of the text at this place, the reading with a neighbour at least; seen on the IMAGE of the page: a reading of an OCR text is kept but is no proof.
+    A correction of a misprint of the edition itself (kind 'misprint …'): the page shows the old reading."""
+    base, now, ranges = ctx; k = key.split(':')[-1]; O, N = study_words(old), study_words(new); j = at - 1; i -= 1; why = []; files = files or (os.path.join(ROOT, 'tools', 'text_corrections.tsv'), os.path.join(SD, 'study_prints.tsv'))
+    if not O or not N or i < 0 or j < 0 or now[j:j + len(N)] != N or base[i:i + len(O)] != O: return None, None, ['the change is not what the two texts have at this place']
+    lo, hi = ranges.get(k, (0, -1)); occ = lambda A: [q for q in range(lo, hi - len(A) + 2) if A and base[q:q + len(A)] == A]; hit = occ(O); tc = pc = None
+    if i not in hit: return None, None, ['the word is not in this section of the base']
+    n = hit.index(i) + 1
     for r in rows(files[0]):
-        if len(r) < 6 or r[0] != name or r[1] != k or not r[5].strip(): continue
-        A, B = study_words(r[2]), study_words(r[3])
-        if len(B) - len(A) != len(N) - len(O): continue
-        at_ = [q for q in range(lo, hi - len(A) + 2) if A and base[q:q + len(A)] == A]
-        if len(at_) != 1: continue
-        d = i - at_[0]
-        if 0 <= d <= len(A) - len(O) and A[:d] + N + A[d + len(O):] == B: tc = r; break      # the phrase changes these words and no others
+        if len(r) < 6 or r[0] != name or r[1] != k or not r[4].strip() or not r[5].strip(): continue
+        A, B = study_words(r[2]), study_words(r[3]); w = occ(A)
+        if len(w) != 1: continue
+        d = i - w[0]
+        if 0 <= d <= len(A) - len(O) and A[:d] + N + A[d + len(O):] == B: tc = r; break
     if not tc: why.append('no line in text_corrections.tsv that changes exactly these words at this place')
+    mis = bool(tc) and tc[4].lower().startswith('misprint'); V, T_, v0 = (O, base, i) if mis else (N, now, j)
     ed = study_editions().get(name) or {}; seen = []
     for r in rows(files[1]):
         if len(r) < 13 or r[0] != name or r[1] != k: continue
-        t, _, m, o, w, e, scan, page, leaf, kind, words, who, day = r[:13]; bad = []
+        _, _, m, o, w, e, scan, page, leaf, kind, words, who, day = r[:13]; bad = []; S_ = study_words(words)
         if study_words(o) != O: bad.append('another old reading')
         if study_words(w) != N: bad.append('another new reading')
         if m != str(n): bad.append(f'another place (occurrence {m}, not {n})')
         if not ed or e != ed.get('edition'): bad.append('another edition than the one declared in study_editions.json' if ed else 'no edition declared for this text in study_editions.json')
         elif scan not in ed.get('scans', []): bad.append('a scan that is not declared for this edition')
-        if not re.fullmatch(r'\d+', page) or not leaf.strip(): bad.append('no page')
-        if kind != 'image': bad.append('only the OCR was read, not the image of the page' if kind == 'ocr' else 'how it was read is not said (image or ocr)')
-        S_ = study_words(words)
-        if len(S_) <= len(N) or not any(S_[q:q + len(N)] == N for q in range(len(S_))): bad.append('the words read on the page do not show the new reading in its context')
-        if not who.strip() or not re.fullmatch(r'\d{4}-\d\d-\d\d', day): bad.append('who looked, and when, is not said')
+        if not re.fullmatch(r'[1-9][0-9]{0,3}', page) or not re.search(r'\w', leaf): bad.append('no page')
+        if kind != 'image' or leaf.lower().endswith('.txt'): bad.append('only the OCR was read, not the image of the page' if kind in ('ocr', 'image') else 'how it was read is not said (image or ocr)')
+        if len(S_) <= len(V) or not any(v0 - d >= 0 and T_[v0 - d:v0 - d + len(S_)] == S_ for d in range(len(S_) - len(V) + 1)): bad.append('the words read on the page are not the text at this place, the reading with its neighbours')
+        if not re.search(r'[^\W\d_]{2}', who) or not _isday(day): bad.append('who looked, and when, is not said')
         if not bad: pc = r; break
         seen.append(', '.join(bad))
     if not pc: why.append('no page of the print in study_prints.tsv' + (f' ({"; ".join(seen)})' if seen else ''))
     return tc, pc, why
-def _aligned(base, now, i, j, lo, ln):
-    """is word i of the base the same place as word j of the text now? The words beside it (three on each side, as far as the text goes) are compared; one of them may itself have been changed"""
-    a = [(base[i - q], now[j - q]) for q in (1, 2, 3) if i - q >= 0 and j - q >= 0] + [(base[i + lo + q], now[j + ln + q]) for q in (0, 1, 2) if i + lo + q < len(base) and j + ln + q < len(now)]
-    return sum(x != y for x, y in a) <= 1 and (len(a) < 2 or sum(x == y for x, y in a) >= 1)
+def _isday(x):
+    try: return re.fullmatch(r'\d{4}-\d\d-\d\d', x) is not None and bool(datetime.date.fromisoformat(x))
+    except ValueError: return False
 def prod_study_base(X, src):
     """A01 of a study text: every word that differs from the base transcription (study_diff)"""
     D, n = study_diff(X)
-    items = [(f'base:{X.name}:{k}:{at}:{h(a + "|" + b)[:6]}', f'sec:{k}', f'base «{a}» / now «{b}»') for k, a, b, at in D]
+    items = [(f'base:{X.name}:{k}:{at}:{h(a + "|" + b)[:6]}', f'sec:{k}', f'base «{a}» / now «{b}»') for k, a, b, at, _ in D]
     open(os.path.join(X.out, 'study_base.tsv'), 'w', encoding='utf8').write(''.join('\t'.join(i) + '\n' for i in items)); return items, n, n
 def prod_study_print(X, src):
     """A02 of a study text: every word that differs from the base, with the proof the stage asks for: a line of text_corrections.tsv (original, corrected, kind, edition)
     and a reading of the image of the printed page in study_prints.tsv (study_evidence). What lacks either is said in the item: it is decided unresolved, never accepted"""
     D, n = study_diff(X); items = []; ctx = study_context(X) if D else None
-    for k, a, b, at in D:
-        tc, pc, why = study_evidence(X.name, k, a, b, at, ctx)
+    for k, a, b, at, i in D:
+        tc, pc, why = study_evidence(X.name, k, a, b, at, i, ctx)
         what = f'base «{a}» / now «{b}» · correction: ' + ('|'.join(tc[:4]) if tc else 'NONE') + ' · page: ' + (f'{pc[5]}, p. {pc[7]}, scan {pc[6]} {pc[8]}, image' if pc else 'NOT SEEN') + (' · ' + '; '.join(why) if why else '')
         items.append((f'print:{X.name}:{k}:{at}:{h(a + "|" + b)[:6]}', f'sec:{k}', what))
     open(os.path.join(X.out, 'study_print.tsv'), 'w', encoding='utf8').write(''.join('\t'.join(i) + '\n' for i in items)); return items, n, n
@@ -482,13 +484,13 @@ def chk_study_print(work):
     err = []; n = 0
     for pre, name, d in parts(work):
         X = Part(pre, name, d, ''); D, m = study_diff(X); n += m; ctx = study_context(X) if D else None
-        for k, a, b, at in D:
-            tc, pc, why = study_evidence(name, k, a, b, at, ctx)
+        for k, a, b, at, i in D:
+            tc, pc, why = study_evidence(name, k, a, b, at, i, ctx)
             if not tc or not pc: err.append(f'{name} {k} word {at}: «{a}» → «{b}»: ' + '; '.join(why))
     return err[:40], n
 BUILTIN['study_print'] = chk_study_print
 PRODUCERS = {'align_glaux': prod_align_glaux, 'new_lemmas': prod_new_lemmas, 'study_base': prod_study_base, 'study_print': prod_study_print}
-SUPPORT = {'study_base': (study_diff,), 'study_print': (study_diff, study_words, study_editions, study_context, _aligned, study_evidence)}      # what a built-in check calls: another version of it is another check too
+SUPPORT = {'study_base': (study_diff, study_words), 'study_print': (study_diff, study_words, study_editions, study_context, _isday, study_evidence)}      # what a built-in check calls: another version of it is another check too
 PARSERS = {'mtp_diffs': par_mtp, 'burnet_tsv': par_burnet, 'critical_signs': par_signs, 'speaker_lines': par_speakers, 'morph_tsv': par_morph, 'lemming_flagged': par_lemming, 'generic': par_generic, 'edition_tsv': par_edition, 'print_tsv': par_print, 'punct_tsv': par_punct, 'cuts': par_cuts, 'speech_cuts': par_speech_cuts}
 
 def algo(st):
@@ -1021,6 +1023,7 @@ def cmd_gate(a):
         if not data_files(t): continue                       # announced, not on the site yet
         if t not in wk: block.append(f'{t}: on the site but not registered in tools/stages/works.tsv'); continue
         j = journal(t); fp = fingerprints(t); leg = wk[t]['state'] == 'legacy'; block += [f'{t} A05: {e}' for e in sense_errors(t)]
+        if wk[t]['profile'] == 'study': block += [f'{t} A02: {e}' for e in chk_study_print(t)[0]]      # always, whatever changed: the word list alone may differ while the visible text is the same
         if leg:
             b = baseline(t, reg)
             if b is None: block.append(f'{t}: listed as legacy but its data was not in the repository at the cutoff commit {reg.get("legacy_cutoff")}'); continue

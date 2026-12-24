@@ -63,3 +63,4 @@ This is agreement among AI readers, not proof of the correctness of the corpus; 
 `test_stages.py` (274 cases, group S new), `test_browser.py` (articles, dual article), `test_verb_forms.py`, `verbs/test_gen.py`, `test_ptc.py`, `test_provenance.py`; whole `check.sh` on the final state: 27 passed, 0 failed; 2 could not run here (Lemming database, Morpheus, MTP text: not in this workspace), so the publication gate would refuse this state here as well. `semdiff` and `key_check` against `paradigms-audit-3`: 0 undeclared.
 Stages: every automatic stage of the changed texts run again (81 runs, PASS); A12 of Cherny, Memorabilia, Rouse, White, Yanzina decided; **Memorabilia A06 STALE (BLOCKED here: Morpheus and the Lemming database are not in this workspace)** for the one changed card ἧσο.
 
+**Later the same day:** controlled with the sources missing here, some statements above corrected: `paradigms_audit_4_control_2026-12-24.md`.
