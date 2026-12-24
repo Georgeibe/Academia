@@ -1,10 +1,10 @@
 {
- "commit": "49532016",
+ "commit": "6a9b5fb7",
  "data": {
-  "apology.json": "5108433226bc"
+  "apology.json": "7ce0b5683b6a"
  },
  "date": "2026-12-24",
- "items_sha": "6daadc3c54bf",
+ "items_sha": "6fdbad232949",
  "mode": "delta",
  "producers": [
   {
@@ -15,7 +15,7 @@
    "error": "",
    "exit": 0,
    "expected": 1060,
-   "found": 48,
+   "found": 49,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
@@ -23,14 +23,14 @@
    "reports": {
     "apology": {
      "path": "/tmp/anagnosis_stages/371493dc878c/apology/A08/apology/new_lemmas.tsv",
-     "sha": "1a465d501523"
+     "sha": "5bb24c34bd27"
     }
    },
-   "run_id": "32fd146d26f2",
+   "run_id": "3865babc56a9",
    "sources": {}
   }
  ],
- "run_id": "32fd146d26f2",
+ "run_id": "3865babc56a9",
  "snapshot": {
   "lemmas": {
    "Αἰακός": "5b3a085cc7ab",
@@ -282,6 +282,7 @@
    "καταγέλαστος": "8c0752585580",
    "καταγελάω": "22943198d01f",
    "καταγιγνώσκω": "0adb8f069a5a",
+   "καταδέομαι": "b83092c32529",
    "καταδέω": "3d5218853ee9",
    "καταδαρθάνω": "6b06ea293041",
    "καταλαμβάνω": "f38f1fb0a78d",

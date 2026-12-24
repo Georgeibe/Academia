@@ -1,21 +1,21 @@
 {
- "commit": "49532016",
+ "commit": "6a9b5fb7",
  "data": {
-  "rouse.json": "6a3f57012ef9"
+  "rouse.json": "322d3835c9a6"
  },
  "date": "2026-12-24",
- "items_sha": "daa00ea0e7ea",
+ "items_sha": "3fb47cec1476",
  "mode": "delta",
  "producers": [
   {
-   "checked": 3182,
+   "checked": 3181,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 3182,
-   "found": 721,
+   "expected": 3181,
+   "found": 718,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
@@ -23,14 +23,14 @@
    "reports": {
     "rouse": {
      "path": "/tmp/anagnosis_stages/371493dc878c/rouse/A08/rouse/new_lemmas.tsv",
-     "sha": "bbc630c5bac2"
+     "sha": "c30d0e5ea420"
     }
    },
-   "run_id": "0b7ac3ddf22a",
+   "run_id": "2f72effab880",
    "sources": {}
   }
  ],
- "run_id": "0b7ac3ddf22a",
+ "run_id": "2f72effab880",
  "snapshot": {
   "lemmas": {
    "Αἰγίνη": "9e8e0b485e2a",
@@ -1388,6 +1388,7 @@
    "πεντακοσιοστός": "18a4564ea760",
    "πεντακόσιοι": "8ad33a4cdfdb",
    "πεντακότυλος": "826592724bcc",
+   "πενταλιθάζω": "228e61230613",
    "πενταλιθίζω": "7ab55aeee95f",
    "πεντεκαίδεκα": "79ca2466132c",
    "πεντεκαιδέκατος": "68d5f678bfb9",
@@ -2077,6 +2078,7 @@
    "φῖ": "c1a9435108f4",
    "χάλκεος": "485d708e332a",
    "χάρις": "49a7c8b834c4",
+   "χάσκω": "6e31e8f9a827",
    "χάσμα": "e1ecfaff90f4",
    "χέλυς": "6dabda13a9ae",
    "χέω": "1c9eecab4940",

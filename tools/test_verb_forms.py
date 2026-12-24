@@ -49,7 +49,9 @@ for f, l, p, want in (('’θέλεις', 'ἐθέλω', 'present active indicat
 # an exception holds for its own parse
 E0 = v.exceptions; v.exceptions = lambda: {('λύω', 'λυνύασι', 'present active indicative, 3rd person plural'): 'made up'}
 D = [('x', {'pages': [], 'W': [['λυνύασι', 0, 0], ['λυνύασι', 0, 1]], 'L': [['λύω']], 'P': [[P3], ['verb: present active subjunctive, 3rd person plural']]})]; c, o = v.survey(B, D)
-ok(f'an exception made for one parse does not cover another: {dict(c)}', c['documented exceptions'] == 1 and len(o) == 1); v.exceptions = E0
+ok(f'an exception made for one parse does not cover another: {dict(c)}', c['documented exceptions'] == 1 and len(o) == 1)
+O0 = v.only_in; v.only_in = lambda: {('λύω', 'λυνύασι', 'present active indicative, 3rd person plural'): 'y'}
+c, o = v.survey(B, D); ok(f'an exception made for a misprint of one book does not cover another text: {dict(c)}', c['documented exceptions'] == 0 and len(o) == 2); v.only_in, v.exceptions = O0, E0
 # a by-form counts for its verb and only for it
 S = v.Tables(); J = lambda f, l, p: v.judge(f, l, 'verb: ' + p, S)
 for f, p in (('ἀποκτιννύασι', 'present active indicative, 3rd person plural'), ('ἀποκτεινύασιν', 'present active indicative, 3rd person plural'), ('ἀπεκτίννυσαν', 'imperfect active indicative, 3rd person plural'), ('ἀποκτείνυμεν', 'present active indicative, 1st person plural'),
@@ -92,11 +94,13 @@ CARD = {(t, d['L'][w[1]][0], w[0]): d['P'][w[2]][0] for t, d in v.texts() if t i
 ok(f'cards: {CARD}', CARD.get(('rouse', 'αἰσθάνομαι', 'αἴσθηται'), '').startswith('verb: aorist middle subj') and CARD.get(('rouse', 'σπένδω', 'ἐσπείσαμεν'), '').startswith('verb: aorist active') and ('yanzina', 'ἵημι', 'ἧκε') not in CARD)
 # 24 December 2026: the 636 places of the classes other form, empty cell, accent, no table, each read in its sentence (tools/stages/paradigms_audit_3_2026-12-24.md)
 left = {k: [x for x in out if x[3] == k] for k in ('other form', 'empty cell', 'accent', 'no table')}
-ok(f'these classes hold only the places whose text is not certain: {left}', sorted((x[0], x[1]) for l in left.values() for x in l) == [('τελέω', 'τελέοις'), ('ἵστημι', 'ἐστήκει'), ('ὑπανίημι', 'ὑπανεῖτε')])
+ok(f'these classes hold only the places whose text is not certain: {left}', sorted((x[0], x[1]) for l in left.values() for x in l) == sorted([('τελέω', 'τελέοις'), ('ἵστημι', 'ἐστήκει'), ('ὑπανίημι', 'ὑπανεῖτε'), ('ἄπειμι (εἶμι)', 'ἀπήει'), ('ἐξαιτέω', 'ἐξήτουν')]))
 for l, k, want in (('θνῄσκω', 'asa3s', 'θάνῃ'), ('ἐφοράω', 'iia3s', 'ἐφεώρα'), ('ἐχθαίρω', 'iia3p', 'ἤχθαιρον'), ('κλαίω', 'fim1s', 'κλαύσομαι'), ('κλέπτω', 'aip3s', 'ἐκλάπη'), ('σφάζω', 'aip3s', 'ἐσφάγη'), ('κλίνω', 'anp', 'κλιθῆναι'), ('ὑπεροράω', 'fim3s', 'ὑπερόψεται'), ('προσκνάομαι', 'pnm', 'προσκνῆσθαι'),
                    ('συνάγω', 'ria2s', 'συνῆχας'), ('συγκαθείργω', 'aia1s', 'συγκατεῖρξα'), ('ὕω', 'iia3s', 'ὗε'), ('διακονέω', 'iia3s', 'ἐδιακόνει'), ('ἐκπληρόω', 'aia3p', 'ἐξεπλήρωσαν'), ('διαπορέω', 'psm1s', 'διαπορῶμαι'), ('διαπορέω', 'iia1p', 'διηποροῦμεν'), ('συνδέω', 'pim3p', 'συνδοῦνται'), ('χρίω', 'lim3s', 'ἐκέχριτο'),
                    ('δηϊόω', 'pia1p', 'δῃοῦμεν'), ('ληΐζομαι', 'pom3s', 'λῄζοιτο'), ('λούω', 'pim3s', 'λοῦται'), ('ὁράω', 'lia3s', 'ἑωράκει'), ('ἔξεστι', 'psa3s', 'ἐξῇ'), ('ἔξεστι', 'psa1p', ''), ('καταψάω', 'iia3s', 'κατέψη'), ('τίνω', 'aia1s', 'ἔτεισα'), ('ἀποκαθαίρω', 'iia1p', 'ἀπεκαθαίρομεν'), ('διατάττω', 'iia3s', 'διέταττε'), ('ἀμφιίσχω', 'pia1s', 'ἀμπίσχω')):
     c_ = V[l].get(k[:3], '').split('|'); x = c_[0] if len(k) == 3 else c_[['1s', '2s', '3s', '1p', '2p', '3p'].index(k[3:])]; ok(f'{l} {k}: {x}, expected {want}', x.replace('*', '') == want)
+for l, k, want in (('ἄγαμαι', 'pim3s', 'ἄγαται'), ('ἀναβαίνω', 'asa3p', 'ἀναβῶσι'), ('προσέρχομαι', 'aia2s', 'προσῆλθες'), ('παρέχω', 'aom3p', 'παράσχοιντο'), ('πάσχω', 'lia1p', 'ἐπεπόνθεμεν'), ('τάσσω', 'pia2p', 'τάττετε/*τάσσετε'), ('συμμείγνυμι', 'iia1s', '*συνεμείγνυν')):      # a form of the texts is not grey because it is written there with ν, elided or before an enclitic
+    x = V[l][k[:3]].split('|')[['1s', '2s', '3s', '1p', '2p', '3p'].index(k[3:])]; ok(f'{l} {k}: {x}, expected {want}', x == want)
 # a compound's augment never stands before the preverb, and the accent never before the augment
 PRE = {'κατα': 'κατ', 'παρα': 'παρ', 'απο': 'απ', 'περι': 'περι', 'προσ': 'προσ', 'υπο': 'υπ', 'επι': 'επ', 'μετα': 'μετ', 'αντι': 'αντ', 'υπερ': 'υπερ'}; bare = lambda s: v.strip(s).lower().lstrip('*'); wrong = []
 for l, X in V.items():

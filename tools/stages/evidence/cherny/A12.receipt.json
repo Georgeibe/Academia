@@ -1,11 +1,11 @@
 {
- "commit": "330b2acc",
+ "commit": "6a9b5fb7",
  "data": {
-  "cherny-1.json": "23e6adb21d6d",
-  "cherny-2.json": "bc4714a096b6",
-  "cherny-3.json": "954b3b2d9116"
+  "cherny-1.json": "1b97909df90c",
+  "cherny-2.json": "3a24017dbc99",
+  "cherny-3.json": "c377b2a2aba6"
  },
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "items_sha": "fe75e785ab82",
  "mode": "delta",
  "producers": [
@@ -20,12 +20,15 @@
    "exit": 0,
    "expected": 1560,
    "found": 23,
+   "imports": {
+    "tools/detect_grammar.py": "2bb98408d47a"
+   },
    "name": "grammar",
    "parts": {
     "cherny-1": {
      "checked": 1012,
      "cmd": "python3 tools/detect_grammar.py cherny-1",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 1012,
      "key": null,
@@ -34,7 +37,7 @@
     "cherny-2": {
      "checked": 515,
      "cmd": "python3 tools/detect_grammar.py cherny-2",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 515,
      "key": null,
@@ -43,7 +46,7 @@
     "cherny-3": {
      "checked": 33,
      "cmd": "python3 tools/detect_grammar.py cherny-3",
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "exit": 0,
      "expected": 33,
      "key": null,
@@ -54,23 +57,23 @@
    "program_sha": "2bb98408d47a",
    "reports": {
     "cherny-1": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cherny/A12/cherny-1/grammar.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A12/cherny-1/grammar.log",
      "sha": "ad5decf52779"
     },
     "cherny-2": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cherny/A12/cherny-2/grammar.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A12/cherny-2/grammar.log",
      "sha": "ff762295d26b"
     },
     "cherny-3": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/cherny/A12/cherny-3/grammar.log",
+     "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A12/cherny-3/grammar.log",
      "sha": "c40eb050af8a"
     }
    },
-   "run_id": "d9a8e47feca5",
+   "run_id": "6b589648631d",
    "sources": {}
   }
  ],
- "run_id": "d9a8e47feca5",
+ "run_id": "6b589648631d",
  "snapshot": {
   "cards": {
    "1:1.1": "6d9e10efa8e9",

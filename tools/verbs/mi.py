@@ -96,6 +96,7 @@ def nymi(lemma, V):
     from gen import rec
     st = drop(lemma, ACC)[:-3]; T = {}; past = [drop(x.lstrip('*'), ACC) for g in ('iia', 'iim') for c in V.get(g, '').split('|') for x in c.split('/') if x]
     past = [re.sub('(ν|λλ)υ.*$', r'\1', x) for x in past if re.search('(ν|λλ)υ', x)]; aug = max(set(past), key=past.count) if past and past.count(max(set(past), key=past.count)) * 2 > len(past) else None
+    if aug and 'μειγ' in drop(st, BR): aug = aug.replace('μιγ', 'μειγ')      # the rule writes ει; ι only where a text has it (below)
     for g, E in NU.items():
         s = aug if g[0] == 'i' else st
         if s is None: continue

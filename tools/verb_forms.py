@@ -67,8 +67,11 @@ def texts():
 def exceptions():
     """{(lemma, form, parse): reason}: an exception is made for one parse; the same letters in another cell are looked at again"""
     return {tuple(c[:3]): c[3] for c in (l.rstrip('\n').split('\t') for l in open(EXC, encoding='utf8') if l.strip() and l[0] != '#')}
+def only_in():
+    """{(lemma, form, parse): text} for an exception made for one book (its misprint): the same form in another text is looked at again"""
+    return {tuple(c[:3]): c[4] for c in (l.rstrip('\n').split('\t') for l in open(EXC, encoding='utf8') if l.strip() and l[0] != '#') if len(c) > 4 and c[4]}
 def survey(T=None, src=None):
-    T = T or Tables(); E = exceptions(); n = collections.Counter(); out = {}
+    T = T or Tables(); E = exceptions(); O = only_in(); n = collections.Counter(); out = {}
     for t, d in src or texts():
         at = {i: f'{p[0]}.{s[0]}' for p in d['pages'] for s in p[1] for i in range(s[2][0] - 1, s[2][1])}
         for i, w in enumerate(d['W']):
@@ -78,7 +81,7 @@ def survey(T=None, src=None):
             r = judge(w[0], L, P, T); n['tokens'] += 1
             if r is None: n['in their cell'] += 1
             elif r[0] == 'dual': n['dual, not compared'] += 1
-            elif (L, norm(w[0]), P[6:]) in E: n['documented exceptions'] += 1
+            elif (L, norm(w[0]), P[6:]) in E and O.get((L, norm(w[0]), P[6:]), t) == t: n['documented exceptions'] += 1
             else: n[r[0]] += 1; k = (L, norm(w[0]), P[6:], r[0]); x = out.setdefault(k, [0, f'{t} {at.get(i, "?")}', r[1]]); x[0] += 1
     return n, out
 def known(): return {tuple(c[:4]): c[4:] for c in (l.rstrip('\n').split('\t') for l in open(KNOWN, encoding='utf8') if l.strip() and l[0] != '#')} if os.path.exists(KNOWN) else {}

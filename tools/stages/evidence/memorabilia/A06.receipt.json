@@ -1,13 +1,13 @@
 {
- "commit": "47aa6d44",
+ "commit": "6a9b5fb7",
  "data": {
-  "memorabilia-1.json": "9c501f7cd63e",
-  "memorabilia-2.json": "846e27de624a",
-  "memorabilia-3.json": "03ee2af6f862",
-  "memorabilia-4.json": "4f4205cf45ae"
+  "memorabilia-1.json": "24c73de3e50f",
+  "memorabilia-2.json": "7e87636c4d85",
+  "memorabilia-3.json": "4333a7b39102",
+  "memorabilia-4.json": "a3168a4bff79"
  },
  "date": "2026-12-24",
- "items_sha": "a5fe4e3e19de",
+ "items_sha": "95f9afe4ed53",
  "mode": "delta",
  "producers": [
   {
@@ -21,7 +21,7 @@
    "error": "",
    "exit": 0,
    "expected": 36147,
-   "found": 1552,
+   "found": 1553,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -33,8 +33,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 8062,
-     "key": "cf37743527ad",
-     "log_sha": "45351deaf1d5"
+     "key": "5b49a9eb9628",
+     "log_sha": "4df5831d7be9"
     },
     "memorabilia-2": {
      "checked": 9096,
@@ -42,7 +42,7 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 9096,
-     "key": "549edce04b3e",
+     "key": "d1c5487ea557",
      "log_sha": "f14dfbe9add5"
     },
     "memorabilia-3": {
@@ -51,7 +51,7 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 9551,
-     "key": "41594497d372",
+     "key": "c4f020a71d62",
      "log_sha": "1b9b49e1e674"
     },
     "memorabilia-4": {
@@ -60,7 +60,7 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 9438,
-     "key": "66275b3efb2c",
+     "key": "e23bb8af9a24",
      "log_sha": "2e33e6e45c6c"
     }
    },
@@ -69,7 +69,7 @@
    "reports": {
     "memorabilia-1": {
      "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-1/morph.tsv",
-     "sha": "d555b7924945"
+     "sha": "2be03c7e71fe"
     },
     "memorabilia-2": {
      "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-2/morph.tsv",
@@ -84,7 +84,7 @@
      "sha": "55ebd82bdb52"
     }
    },
-   "run_id": "a555762cb448",
+   "run_id": "c4f4132915bd",
    "sources": {
     "morpheus:memorabilia-1": {
      "sha": "e7c5f1c318a3"
@@ -124,8 +124,8 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 8062,
-     "key": "c735a240d1b6",
-     "log_sha": "08318098e0d9"
+     "key": "edda358a3505",
+     "log_sha": "fc70f85158f6"
     },
     "memorabilia-2": {
      "checked": 9096,
@@ -133,7 +133,7 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 9096,
-     "key": "ae50d310f5f0",
+     "key": "c3fbad745659",
      "log_sha": "936a2417e624"
     },
     "memorabilia-3": {
@@ -142,7 +142,7 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 9551,
-     "key": "9f1dc02f6805",
+     "key": "08b3e9cc1255",
      "log_sha": "872e8ba29c29"
     },
     "memorabilia-4": {
@@ -151,7 +151,7 @@
      "date": "2026-12-24",
      "exit": 0,
      "expected": 9438,
-     "key": "6fcf0b1c3cfd",
+     "key": "efd32db60b5e",
      "log_sha": "cfe729e66b74"
     }
    },
@@ -175,7 +175,7 @@
      "sha": "ba764b222de3"
     }
    },
-   "run_id": "a555762cb448",
+   "run_id": "c4f4132915bd",
    "sources": {
     "lemming_db:memorabilia-1": {
      "sha": "8c2d65794591"
@@ -204,7 +204,7 @@
    }
   }
  ],
- "run_id": "a555762cb448",
+ "run_id": "c4f4132915bd",
  "snapshot": {
   "cards": {
    "1:1.1": "e073452c8c1e",
@@ -280,7 +280,7 @@
    "1:2.55": "588b4af7e0ca",
    "1:2.56": "c4df07078550",
    "1:2.57": "ab9c07d8d824",
-   "1:2.58": "fa9ae916a570",
+   "1:2.58": "bab3990345b8",
    "1:2.59": "9012e39691eb",
    "1:2.6": "c00cca5147b3",
    "1:2.60": "e721d09630ab",
