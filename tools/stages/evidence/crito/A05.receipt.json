@@ -1,16 +1,16 @@
 {
- "commit": "ca730cbd",
+ "commit": "aa0f09ab",
  "data": {
   "crito.json": "8c6efb6008b0"
  },
  "date": "2026-12-23",
- "items_sha": "e362a76bd7fb",
+ "items_sha": "b8362a1da811",
  "mode": "full",
  "producers": [
   {
    "checked": 177,
    "cmd": [
-    "python3 tools/speaker_check.py crito /tmp/anagnosis_stages/eaf8ba94502a/crito/A02/crito/burnet_speakers.json"
+    "python3 tools/speaker_check.py crito /tmp/anagnosis_stages/9f95c8a6faec/crito/A02/crito/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -23,7 +23,7 @@
    "parts": {
     "crito": {
      "checked": 177,
-     "cmd": "python3 tools/speaker_check.py crito /tmp/anagnosis_stages/eaf8ba94502a/crito/A02/crito/burnet_speakers.json",
+     "cmd": "python3 tools/speaker_check.py crito /tmp/anagnosis_stages/9f95c8a6faec/crito/A02/crito/burnet_speakers.json",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 177,
@@ -35,11 +35,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "crito": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/crito/A05/crito/speakers.log",
+     "path": "/tmp/anagnosis_stages/9f95c8a6faec/crito/A05/crito/speakers.log",
      "sha": "d3533a34a4f7"
     }
    },
-   "run_id": "4af65b8e203f",
+   "run_id": "13e740db1bce",
    "sources": {
     "perseus_grc": {
      "sha": "8083e9b4dadf"
@@ -49,7 +49,7 @@
   {
    "checked": 177,
    "cmd": [
-    "python3 tools/speaker_align.py crito /tmp/anagnosis_stages/eaf8ba94502a/crito/A02/crito/burnet_speakers.json"
+    "python3 tools/speaker_align.py crito /tmp/anagnosis_stages/9f95c8a6faec/crito/A02/crito/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -63,7 +63,7 @@
    "parts": {
     "crito": {
      "checked": 177,
-     "cmd": "python3 tools/speaker_align.py crito /tmp/anagnosis_stages/eaf8ba94502a/crito/A02/crito/burnet_speakers.json",
+     "cmd": "python3 tools/speaker_align.py crito /tmp/anagnosis_stages/9f95c8a6faec/crito/A02/crito/burnet_speakers.json",
      "date": "2026-12-23",
      "exit": 0,
      "expected": 177,
@@ -75,11 +75,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "crito": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/crito/A05/crito/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/9f95c8a6faec/crito/A05/crito/speech_cuts.log",
      "sha": "0bb05520b3ee"
     }
    },
-   "run_id": "4af65b8e203f",
+   "run_id": "13e740db1bce",
    "sources": {
     "perseus_grc": {
      "sha": "8083e9b4dadf"
@@ -94,7 +94,7 @@
    "error": "",
    "exit": 0,
    "expected": 177,
-   "found": 22,
+   "found": 21,
    "imports": {
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c"
@@ -107,23 +107,23 @@
      "date": "2026-12-23",
      "exit": 0,
      "expected": 177,
-     "key": "f7144b844509",
-     "log_sha": "96966d7e6f99"
+     "key": "a854b9975fa2",
+     "log_sha": "66690e8550c3"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "crito": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/crito/A05/crito/cuts.log",
-     "sha": "96966d7e6f99"
+     "path": "/tmp/anagnosis_stages/9f95c8a6faec/crito/A05/crito/cuts.log",
+     "sha": "66690e8550c3"
     }
    },
-   "run_id": "4af65b8e203f",
+   "run_id": "13e740db1bce",
    "sources": {}
   }
  ],
- "run_id": "4af65b8e203f",
+ "run_id": "13e740db1bce",
  "snapshot": {
   "sections": {
    "-": "7d2f1bd7bae1"

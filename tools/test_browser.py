@@ -225,6 +225,17 @@ async def features(b, vw, name):
         if k != n or shown < 5: F(f'An. 4.1 {lang}: {k} sections marked as added by an AI instead of {n} ({shown} translated)')
         if k and await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F('the mark of an added section makes the page wider than the screen')
     await pg.evaluate("() => { const e = document.getElementById('tr'); e.value = 'none'; e.dispatchEvent(new Event('change', { bubbles: true })); }")
+    # sources and licences: the page in three languages, reached from the foot; every link https; the withdrawn translations are not offered
+    SRC = json.load(open(os.path.join(ROOT, 'data', 'sources.json'), encoding='utf8'))
+    if any(not all(r[k].get(l) for l in ('en', 'ru', 'ka')) for r in SRC for k in ('title', 'licence', 'changes')) or any(q['url'] and not q['url'].startswith('https://') for r in SRC for q in r['sources']): F('sources.json: a language or an https link is missing')
+    for lang in ('en', 'ru', 'ka'):
+        await pg.goto(BASE + '#'); await pg.locator(f'.lang [data-lang={lang}]').click(); await pg.locator('#foot a').click(); await pg.wait_for_selector('.srce')
+        if await pg.locator('.srce').count() != len(SRC) or await pg.locator('.srcp a[href="https://creativecommons.org/licenses/by-sa/4.0/"]').count() < 5: F(f'sources page {lang}: {await pg.locator(".srce").count()} of {len(SRC)} entries, or the licence is not linked')
+        if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'sources page {lang}: wider than the screen')
+    await pg.goto(BASE + '#'); await pg.locator('.lang [data-lang=en]').click()
+    for r in ('#laches-178', '#memorabilia-1-1'):
+        await pg.goto(BASE + r); await pg.wait_for_selector('#text .w'); o = pg.locator('#tr option[value=en]')
+        if not await o.is_disabled() or re.search('Lamb|Marchant|Todd', await o.inner_text()) or re.search('Lamb|Todd|translation: E. C. Marchant', await pg.content()): F(f'{r}: the withdrawn English translation is still offered')
     # drag bar: the card moves right, stays there for the next card, double-tap brings it back
     await pg.goto(BASE + '#anabasis-1'); await pg.wait_for_selector('#text .w'); await click_word(pg, 'παῖδες')
     x1 = (await pg.locator('#card').bounding_box())['x']; gb = await pg.locator('#grip').bounding_box()

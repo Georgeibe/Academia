@@ -37,6 +37,7 @@ def problems():
         p = os.path.join(R, 'data', text + '.json')
         if os.path.exists(p) and (obj == 'word cards' or obj.startswith('translation ')):
             d = json.load(open(p, encoding='utf8')); n = len(d['W']) if obj == 'word cards' else len(d.get('tr', {}).get(obj.split()[1], {}))
+            if not n and obj.startswith('translation ') and [text, obj.split()[1]] in [r_[:2] for r_ in rows('tools/tr_withdrawn.tsv', '\t')]: continue      # taken off the site for its rights: the reading stays on record
             if int(of) != n: err.append(f'{t}: the text has {n}, the ledger says {of}: the check was made on another state')
     new = {r[0] for r in rows('tools/stages/works.tsv') if len(r) > 2 and r[2] == 'managed'}
     full = {r[0] for r in led if len(r) > 2 and r[1] == 'word cards' and r[2] in ('agents-full', 'main-full', 'human')}

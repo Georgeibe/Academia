@@ -91,6 +91,8 @@ fresh(); d, _ = sheet('--trial'); edit(d, kind='plain'); refused('a trial edited
 for v in ({'role': 'second'}, {'planted': 1}, {'commit': 'x'}, {'flags': {}}): fresh(); d, _ = sheet(); edit(d, **v); refused(f'.meta.json with another {list(v)[0]}', GOOD, 'changed after it was made', d=d, role=v.get('role', 'first'))
 fresh(); d, _ = sheet(); edit(d, seal=None, role=None); refused('a sheet whose seal was taken away', GOOD, 'without seal', d=d)
 
+for v in ({'seal': None, 'role': None}, {'seal': None, 'role': None, 'code': None}, {'code': None}): fresh(); d, _ = sheet(); edit(d, **v); open(os.path.join(d, 'demo.01.ans.tsv'), 'w', encoding='utf8').write(GOOD); r = run('replay', d, '--record', 'first', '--id', 'r1'); ok(f'… nor through replay --record, {len(v)} fields taken away: ' + r.out[-200:], 'pack it again' in r.out + '' or 'changed after it was made' in r.out); ok('… and nothing is recorded', not get(LEDGER))
+
 # ---------- an answer belongs to one sheet and one reader (review of December 23, 2026)
 fresh(); d, _ = sheet(); d2, _ = sheet(); raw_ = lambda d, t, rid, role='first': (open(os.path.join(d, 'raw.tsv'), 'w', encoding='utf8', newline='').write(t), run('take', d, 'demo.01', os.path.join(d, 'raw.tsv'), '--by', 'agent', '--id', rid, '--role', role))[1]
 r = raw_(d2, coded(d, GOOD), 'r1'); ok('the answer to another sheet of the same sections: refused', r.returncode and 'another sheet' in r.out and not get(LEDGER)); r = raw_(d2, GOOD, 'r1'); ok('an answer without the code: refused', r.returncode and 'the code of the sheet' in r.out and not get(LEDGER))

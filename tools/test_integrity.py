@@ -74,6 +74,11 @@ wr('tools/tr_replaced.tsv', RP(hs, 0)); ok('… old moves not counted as history
 wr('data/demo.json', two('Socr. The law, what is it?', 'Socr. A law is that?')); ok('… one word other than declared → refused', run() == 1)
 wr('data/demo.json', two('Socr. The law, what is it? Socr.', 'A law is what?')); ok('… the same words, cut otherwise than in the source file → refused', run() == 1)
 wr('tools/tr_replaced.tsv', ''); wr('tools/tr_section_moves.tsv', '')
+# --- a translation taken off the site for its rights (December 23, 2026)
+gone = json.loads(json.dumps(two('Socr. The law, what is it?', 'Socr. A law is what?'))); gone['tr'] = {k: v for k, v in gone['tr'].items() if k != 'en'}; wr('data/demo.json', gone)
+ok('a translation removed without a declaration → refused', run() == 1); wr('tools/tr_withdrawn.tsv', 'demo\ten\tsha\ttools/eng_x.json\tN. N.\t2026-12-23\trights\n'); ok('… declared as withdrawn → accepted', run() == 0); wr('tools/tr_withdrawn.tsv', 'demo\tru\tsha\ttools/x.json\tN. N.\t2026-12-23\trights\n'); ok('… another language declared → refused', run() == 1); wr('tools/tr_withdrawn.tsv', '')
+RT = os.path.join(H, '..'); WD = [l.rstrip('\n').split('\t') for l in open(os.path.join(RT, 'tools/tr_withdrawn.tsv'), encoding='utf8') if l.strip() and l[0] != '#']
+ok('what is withdrawn stands neither in data/ nor in tools/', not [r[0] for r in WD if json.load(open(os.path.join(RT, 'data', r[0] + '.json'), encoding='utf8'))['tr'].get(r[1]) or os.path.exists(os.path.join(RT, r[3]))], WD)
 # --- words of a section put in their right place (Rouse 81.11): the same words, the text unchanged
 import key_check as K
 order = lambda o, **k: text(W=[text()['W'][i] for i in o], **k); al = lambda x, y: K.align(x, y)

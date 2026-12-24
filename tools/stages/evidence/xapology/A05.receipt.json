@@ -1,21 +1,21 @@
 {
- "commit": "ca730cbd",
+ "commit": "aa0f09ab",
  "data": {
-  "xapology.json": "b9ea03131ec7"
+  "xapology.json": "acf6f0161716"
  },
  "date": "2026-12-23",
- "items_sha": "83f80ea75bcc",
+ "items_sha": "61e6a108d06d",
  "mode": "delta",
  "producers": [
   {
-   "checked": 102,
+   "checked": 68,
    "cmd": [
     "python3 tools/tr_align.py --greek xapology"
    ],
    "error": "",
    "exit": 0,
-   "expected": 102,
-   "found": 12,
+   "expected": 68,
+   "found": 9,
    "imports": {
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c"
@@ -23,13 +23,13 @@
    "name": "cuts",
    "parts": {
     "xapology": {
-     "checked": 102,
+     "checked": 68,
      "cmd": "python3 tools/tr_align.py --greek xapology",
      "date": "2026-12-23",
      "exit": 0,
-     "expected": 102,
-     "key": "a436ee788a48",
-     "log_sha": "97f8d70131ae",
+     "expected": 68,
+     "key": "36e00d2456fa",
+     "log_sha": "7d833f74dc1b",
      "reused": "disk"
     }
    },
@@ -37,15 +37,15 @@
    "program_sha": "1cd68bf9783c",
    "reports": {
     "xapology": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/xapology/A05/xapology/cuts.log",
-     "sha": "97f8d70131ae"
+     "path": "/tmp/anagnosis_stages/9f95c8a6faec/xapology/A05/xapology/cuts.log",
+     "sha": "7d833f74dc1b"
     }
    },
-   "run_id": "74e90d101d75",
+   "run_id": "76e5c8f6a0b0",
    "sources": {}
   }
  ],
- "run_id": "74e90d101d75",
+ "run_id": "76e5c8f6a0b0",
  "snapshot": {
   "greek": {
    "1.1": "21e8353b7a24",
@@ -87,40 +87,6 @@
    "-": "031ef4360654"
   },
   "tr": {
-   "en:1.1": "669355646fec",
-   "en:1.10": "b467c783c3f1",
-   "en:1.11": "5abb7918270c",
-   "en:1.12": "6cbdd7172b12",
-   "en:1.13": "3c295d0723cd",
-   "en:1.14": "cd7bdd6147d1",
-   "en:1.15": "0f26ad4b5b62",
-   "en:1.16": "35ad06da6127",
-   "en:1.17": "2256be03f3ce",
-   "en:1.18": "1514b04be12c",
-   "en:1.19": "ad071913635d",
-   "en:1.2": "60c1fd8366da",
-   "en:1.20": "75be8c0ae264",
-   "en:1.21": "aca76905d0c0",
-   "en:1.22": "33627bdc0e5a",
-   "en:1.23": "f77e54fed2cb",
-   "en:1.24": "822c0f8da11e",
-   "en:1.25": "8422f965a41e",
-   "en:1.26": "2e8840d1758b",
-   "en:1.27": "a793853943d3",
-   "en:1.28": "142a119b4f02",
-   "en:1.29": "2ace3b4a8de5",
-   "en:1.3": "e37405aaffd0",
-   "en:1.30": "eec14f7ee213",
-   "en:1.31": "38dde3ec9e4c",
-   "en:1.32": "4593f4715526",
-   "en:1.33": "79ab6a67593b",
-   "en:1.34": "d3ca7b4c21e5",
-   "en:1.4": "d1a1cac80ab9",
-   "en:1.5": "90737aa010f9",
-   "en:1.6": "3db86a806d11",
-   "en:1.7": "af1bf8a2f656",
-   "en:1.8": "13488b770a6c",
-   "en:1.9": "d79991576f5b",
    "ka:1.1": "2362b43b874c",
    "ka:1.10": "1f6a813c0947",
    "ka:1.11": "77f818215282",
