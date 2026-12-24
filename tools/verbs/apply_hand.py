@@ -29,6 +29,9 @@ def table(l):
     if p not in files: files[p] = json.load(open(p, encoding='utf8'))
     return files[p]
 corpus = json.load(gzip.open(os.path.join(ROOT, 'tools/verbs/att.json.gz'), 'rt', encoding='utf8'))
+plain = lambda s: ''.join(c for c in U.normalize('NFD', s) if not U.combining(c)).lower()
+for lem, rx, *_ in lines('att_exclude.tsv'):      # forms the corpus gives to the wrong verb, or with a wrong accent: no proof here either (gen.py leaves them out too)
+    if lem in corpus: corpus[lem] = {k: n for k, n in corpus[lem].items() if not re.search(rx, plain(k.split('|')[1]))}
 NOW = {}     # (verb, group) → its cells as decided here
 def under(lem, g): return {nfc(f) for tag, f in (x.split('|') for x in corpus.get(lem, {})) if tag[3:5] == g[:2]}
 def cells(lem, g): return NOW[lem, g] if (lem, g) in NOW else table(lem).get(lem, {}).get(g)
