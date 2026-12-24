@@ -27,3 +27,6 @@ Mem. 3.7.6 ἀγορῷ → ἀγορᾷ (print), Cyr. 3.3.29 ἡμέρα → �
 
 ## The Anabasis is `managed`
 A01, A02, A05, A06, A08, A12 run over the whole text (`exec --full`); 154 items that the runs of changes had not asked about, or whose section had changed since, decided: 70 of A01 (69 crases GLAUx divides, one misprint of GLAUx), 4 of A02 (three gaps and a word divided at the line end, page images seen before), 66 cuts of A05 (each border read beside the Greek), 13 of A06, 1 of A12. No rule or test was loosened.
+
+## Before publication
+Every change against 7540c568 declared word by word: 40,477 lines of `token_changes.tsv`, each tied to the line that decided it (hand tables, or the shift of the marks, checked by program), 53 of `changes.tsv`. The check found and corrected: the member of ἀγορᾷ (Mem. 3.7.6), lost with the corrected spelling; two faulty lines of `tr_typos.tsv`. Words 510,055 before and after, none lost; two forms corrected (Mem. 3.7.6, Cyr. 3.3.29).

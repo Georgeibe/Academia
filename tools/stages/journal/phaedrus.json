@@ -1346,7 +1346,7 @@
     "speakers": 1044,
     "speech_cuts": 1044
    },
-   "commit": "15259474",
+   "commit": "78e2dee0",
    "counts": {
     "accepted": 50,
     "fixed": 115,
@@ -1354,7 +1354,7 @@
     "unresolved": 0
    },
    "data": {
-    "phaedrus.json": "28d289933df8"
+    "phaedrus.json": "968907f65b65"
    },
    "date": "2026-12-24",
    "decisions_sha": "ef7341f18f7e",
@@ -1395,7 +1395,7 @@
        "sha": "92e021570f5a"
       }
      },
-     "run_id": "1d77cafa39f6",
+     "run_id": "ea85469ff547",
      "sources": {
       "perseus_grc": {
        "sha": "88adfe015464"
@@ -1435,7 +1435,7 @@
        "sha": "dd9a51a4af52"
       }
      },
-     "run_id": "1d77cafa39f6",
+     "run_id": "ea85469ff547",
      "sources": {
       "perseus_grc": {
        "sha": "88adfe015464"
@@ -1463,8 +1463,8 @@
        "date": "2026-12-24",
        "exit": 0,
        "expected": 1044,
-       "key": "6f5fd974e162",
-       "log_sha": "f5f6b062ec67"
+       "key": "a85faba37b9e",
+       "log_sha": "73be686be591"
       }
      },
      "program": "tools/tr_align.py",
@@ -1472,18 +1472,18 @@
      "reports": {
       "phaedrus": {
        "path": "/tmp/anagnosis_stages/371493dc878c/phaedrus/A05/phaedrus/cuts.log",
-       "sha": "f5f6b062ec67"
+       "sha": "73be686be591"
       }
      },
-     "run_id": "1d77cafa39f6",
+     "run_id": "ea85469ff547",
      "sources": {}
     }
    ],
-   "receipt_sha": "f80d266a27c2",
-   "reports_confirmed": "2026-12-24T11:09:04",
+   "receipt_sha": "1520af83e88c",
+   "reports_confirmed": "2026-12-24T12:51:57",
    "rules": {
     "tools/tr_section_moves.tsv": "184afae8ca9f",
-    "tools/tr_typos.tsv": "fd5273b324d2"
+    "tools/tr_typos.tsv": "a3ccff11944a"
    },
    "snapshot": {
     "sections": {
