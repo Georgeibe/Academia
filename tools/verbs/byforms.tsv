@@ -1,0 +1,12 @@
+# By-forms of a verb: a second present stem with its own forms, kept in the same dictionary entry (tools/verbs/apply_hand.py writes them).
+# lemma<TAB>by-form<TAB>heading<TAB>group<TAB>cells<TAB>reference      cells as in hand_groups.tsv: '|' between persons, '/' between spellings of one form.
+# data/verbs: the table of the by-form stands under its own name (key "#" = heading), the verb names it under "+". js/app.js shows it below the verb's own forms.
+# A form is written without '*' only if the site's texts or the corpus (att.json.gz, Attic prose, under the lemma) have it. Participles of a by-form
+# are variants of the verb's own participle (ptc_fix.tsv).
+# A verb is entered here only after its forms were looked up in a dictionary or a grammar; never to make a found form fit.
+ἀποκτείνω	ἀποκτείνυμι	ἀποκτείνυμι, ἀποκτίννυμι	pia	ἀποκτείνυμι/ἀποκτίννυμι|ἀποκτείνυς/ἀποκτίννυς|ἀποκτείνυσι/ἀποκτίννυσι|ἀποκτείνυμεν/ἀποκτίννυμεν|ἀποκτείνυτε/ἀποκτίννυτε|ἀποκτεινύασι/ἀποκτιννύασι	LSJ s.v. ἀποκτείνυμι or ἀποκτίννυμι (Lys. 12.7, Pl. Grg. 469a, X. An. 6.3.5, D. 20.158); Smyth 733 (ἀπο)κτείνυμι often written -κτίννυμι; endings of δείκνυμι, Smyth 418
+ἀποκτείνω	ἀποκτείνυμι	ἀποκτείνυμι, ἀποκτίννυμι	iia	ἀπεκτείνυν/ἀπεκτίννυν|ἀπεκτείνυς/ἀπεκτίννυς|ἀπεκτείνυ/ἀπεκτίννυ|ἀπεκτείνυμεν/ἀπεκτίννυμεν|ἀπεκτείνυτε/ἀπεκτίννυτε|ἀπεκτείνυσαν/ἀπεκτίννυσαν	as above; X. An. 6.5.28 ἀπεκτίννυσαν; endings of ἐδείκνυν, Smyth 418
+ἀποκτείνω	ἀποκτείνυμι	ἀποκτείνυμι, ἀποκτίννυμι	psa	ἀποκτεινύω/ἀποκτιννύω|ἀποκτεινύῃς/ἀποκτιννύῃς|ἀποκτεινύῃ/ἀποκτιννύῃ|ἀποκτεινύωμεν/ἀποκτιννύωμεν|ἀποκτεινύητε/ἀποκτιννύητε|ἀποκτεινύωσι/ἀποκτιννύωσι	as above
+ἀποκτείνω	ἀποκτείνυμι	ἀποκτείνυμι, ἀποκτίννυμι	poa	ἀποκτεινύοιμι/ἀποκτιννύοιμι|ἀποκτεινύοις/ἀποκτιννύοις|ἀποκτεινύοι/ἀποκτιννύοι|ἀποκτεινύοιμεν/ἀποκτιννύοιμεν|ἀποκτεινύοιτε/ἀποκτιννύοιτε|ἀποκτεινύοιεν/ἀποκτιννύοιεν	as above
+ἀποκτείνω	ἀποκτείνυμι	ἀποκτείνυμι, ἀποκτίννυμι	pma	|ἀποκτείνυ/ἀποκτίννυ|ἀποκτεινύτω/ἀποκτιννύτω||ἀποκτείνυτε/ἀποκτίννυτε|ἀποκτεινύντων/ἀποκτιννύντων	as above
+ἀποκτείνω	ἀποκτείνυμι	ἀποκτείνυμι, ἀποκτίννυμι	pna	ἀποκτεινύναι/ἀποκτιννύναι	as above

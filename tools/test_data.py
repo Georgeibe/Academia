@@ -104,7 +104,7 @@ for rel in files:
     if caps: fail(f'{tid}: capital letter inside a word: {caps[:5]} (tools/text_corrections.tsv)')   # every text, new ones included
     if 'Q' in d and ('AF' not in d or len(d.get('PG', [])) != len(P)):   # other analyses (tools/alt_forms.py, after provenance.py)
         fail(f'{tid}: other analyses missing or stale: rerun tools/alt_forms.py')
-    if 'Q' in d and set(d['Q']) - set('mihad'): fail(f"{tid}: unknown review status {set(d['Q']) - set('mihad')}")
+    if 'Q' in d and set(d['Q']) - set('mihadr'): fail(f"{tid}: unknown review status {set(d['Q']) - set('mihadr')}")
     for k, rows in d.get('AF', {}).items():
         if any(not (0 <= r[3] < len(d['AP'])) for r in rows): fail(f'{tid}: AF {k}: bad AP index'); break
     if 'R' in d and len(d['R']) != len(W):   # sentence members (tools/roles.py) must be rebuilt after any change of the token list

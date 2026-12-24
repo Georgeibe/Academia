@@ -63,6 +63,20 @@ for (t, i), (n, lem, en) in F.items():
     if not equivalent(lem, en, L[0], L[2], P0, w[0], nb):
         fails.append(f'token_fixes {t} {lines[n][1]} {lines[n][2]}: card {L[0]} / {P0} differs from the decision {lem or "(lemma kept)"} / {en}')
     elif 'Q' in D and D['Q'][i] not in 'idh': fails.append(f'token_fixes {t} {lines[n][1]} {lines[n][2]}: status {D["Q"][i]!r}, not checked')
+# 6. the reading by AI: AR is what card_read.py counts from the kept answers for the cards as they are now; r only there, no a left there
+sys.path.insert(0, here); import card_read as _c
+def _conf(t, D): E_ = _c.evaluate(t, D) if os.path.exists(_c.ledger(t)) else {}; return {i for k, _, a, b in _c.sections(D) if E_.get(k, {}).get('state') == 'confirmed' for i in range(a, b)}
+nread = 0
+for t in sorted(REQ):
+    D = allc.get(t)
+    if not D or 'Q' not in D: continue
+    want, got = _conf(t, D), {i for a, b in D.get('AR', []) for i in range(a - 1, b)}; nread += len(got)
+    if want != got: fails.append(f'{t}: reading by AI shown for {len(got - want)} words without proof, not shown for {len(want - got)} (rerun tools/provenance.py)')
+    bad = [i + 1 for i, q in enumerate(D['Q']) if (q == 'r') != (i in got and q in 'ra')]
+    if bad: fails.append(f'{t}: status and reading contradict each other at word {bad[:5]}')
+_D = json.loads(json.dumps(allc['crito'])); _x = _D['pages'][0][1][0][2]; _i = next(i for i in range(_x[0] - 1, _x[1]) if _D['W'][i][2] is not None); _D['W'][_i][2] = (_D['W'][_i][2] + 1) % len(_D['P'])
+if _conf('crito', allc['crito']) >= set(range(_x[0] - 1, _x[1])) and _conf('crito', _D) & set(range(_x[0] - 1, _x[1])): fails.append('self-test: a card changed after the reading still counts as read')
+print(f'{nread} words read in their sentence by two AI readers (proof kept, cards unchanged since)')
 # 5. nouns of both genders: the gender in the card agrees with the article right before it (Rouse 63.14 τῶν αἰγῶν)
 NG = json.load(open(os.path.join(here, '..', 'data', 'nouns.json'), encoding='utf8')); _g = lambda p: _re.search(r'\b(masculine|feminine)\b', p)
 for t in REQ:

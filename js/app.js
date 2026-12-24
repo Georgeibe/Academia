@@ -637,15 +637,15 @@ const gloss = l => { const g = glossLang(); return g === 'ru' ? (l[4] || l[3]) :
 // ---------- reading options added after B. Crowell's review (Dec 2026) ----------
 const UIX = {
   en: { orn: 'Ornament in the margins', ornm: 'Moving birds', gll: 'Meanings in', auto: 'as the translation', col: 'Colour marking', fold: 'Hide controls', unfold: 'Show controls',
-        src: 'Analysis', st: { m: 'original hand annotation', i: 'checked with AI assistance (recorded review)', h: 'checked by a person', a: 'automatic, not further checked', d: 'ambiguous: see alternatives' },
+        src: 'Analysis', st: { m: 'original hand annotation', i: 'checked with AI assistance (recorded review)', h: 'checked by a person', r: 'read in its sentence by two AI readers', a: 'automatic, not further checked', d: 'ambiguous: see alternatives' },
         so: { a: 'Perseus AGDT', p: 'Pedalion', g: 'V. Gorman', x: 'GLAUx (automatic)', e: 'Anagnosis tagging (no treebank)' }, fix: 'differs: corrected by Anagnosis',
         altc: 'Also possible in this context', altm: 'Same form, other analyses (out of context)', lsj: 'LSJ (Perseus digitisation, abridged: main senses only)' },
   ru: { orn: 'Орнамент на полях', ornm: 'Живые птицы', gll: 'Значения на', auto: 'как перевод', col: 'Цветовая разметка', fold: 'Скрыть панель', unfold: 'Показать панель',
-        src: 'Разбор', st: { m: 'исходная ручная разметка', i: 'проверено с помощью ИИ (записанная проверка)', h: 'проверено человеком', a: 'автоматически, без дополнительной проверки', d: 'неоднозначно: см. альтернативы' },
+        src: 'Разбор', st: { m: 'исходная ручная разметка', i: 'проверено с помощью ИИ (записанная проверка)', h: 'проверено человеком', r: 'прочитано в предложении двумя читателями-ИИ', a: 'автоматически, без дополнительной проверки', d: 'неоднозначно: см. альтернативы' },
         so: { a: 'Perseus AGDT', p: 'Pedalion', g: 'В. Горман', x: 'GLAUx (автоматически)', e: 'разметка Anagnosis (без трибанка)' }, fix: 'расходится: исправлено Anagnosis',
         altc: 'В этом контексте возможно также', altm: 'Та же форма, другие разборы (вне контекста)', lsj: 'LSJ (оцифровка Perseus, сокращённо: только основные значения)' },
   ka: { orn: 'ორნამენტი აშიებზე', ornm: 'მოძრავი ჩიტები', gll: 'მნიშვნელობები', auto: 'თარგმანის მიხედვით', col: 'ფერადი მონიშვნა', fold: 'პანელის დამალვა', unfold: 'პანელის ჩვენება',
-        src: 'ანალიზი', st: { m: 'ორიგინალური ხელით მონიშვნა', i: 'შემოწმებულია ხელოვნური ინტელექტის დახმარებით (ჩაწერილი შემოწმება)', h: 'შემოწმებულია ადამიანის მიერ', a: 'ავტომატური, დამატებით შეუმოწმებელი', d: 'ორაზროვანი: იხ. ალტერნატივები' },
+        src: 'ანალიზი', st: { m: 'ორიგინალური ხელით მონიშვნა', i: 'შემოწმებულია ხელოვნური ინტელექტის დახმარებით (ჩაწერილი შემოწმება)', h: 'შემოწმებულია ადამიანის მიერ', r: 'წინადადებაში წაიკითხა ორმა ხელოვნურმა ინტელექტმა', a: 'ავტომატური, დამატებით შეუმოწმებელი', d: 'ორაზროვანი: იხ. ალტერნატივები' },
         so: { a: 'Perseus AGDT', p: 'Pedalion', g: 'ვ. გორმანი', x: 'GLAUx (ავტომატური)', e: 'Anagnosis-ის მონიშვნა (ტრიბანკის გარეშე)' }, fix: 'შესწორებულია Anagnosis-ის მიერ',
         altc: 'ამ კონტექსტში შესაძლებელია აგრეთვე', altm: 'იგივე ფორმა, სხვა ანალიზი (კონტექსტის გარეშე)', lsj: 'LSJ (Perseus-ის დიგიტალიზაცია, შემოკლებით: მხოლოდ ძირითადი მნიშვნელობები)' } };
 const ux = () => UIX[S.lang] || UIX.en;
@@ -654,7 +654,8 @@ function provInfo(id) {
   const el = $('prov'); const s = D.S ? D.S[id - 1] : null, q = D.Q ? D.Q[id - 1] : null;
   if ((!s || s === '-' && !q) && !(D.TN && D.TN[id])) { el.hidden = true; return; }
   const X = ux(), so = s ? X.so[s.toLowerCase()] : '', fixed = !!s && s !== s.toLowerCase();
-  const parts = [so, fixed ? X.fix : '', q && X.st[q]].filter(Boolean);
+  const read = q !== 'r' && (D.AR || []).some(([a, b]) => id >= a && id <= b);   // the reading by AI stands beside a hand annotation, a correction, a check by a person
+  const parts = [so, fixed ? X.fix : '', q && X.st[q], read && X.st.r].filter(Boolean);
   if (!parts.length && !(D.TN && D.TN[id])) { el.hidden = true; return; }
   el.innerHTML = (parts.length ? `<span class="pth">${esc(X.src)}:</span> ${parts.map(esc).join(' · ')}` : '') + tnote(id);
   el.hidden = false;
@@ -1055,7 +1056,10 @@ function adjParHTML(a, form, pron) {
 // finite groups hold 6 forms (1–3 sg, 1–3 pl) joined by '|', participles m,f,n joined by ','; '*' marks a form not found in the corpus (generated)
 const VBK = {}, VST = {};
 const vbHash = s => { let x = 5381; for (const c of s) x = (x * 33 + c.codePointAt(0)) >>> 0; return x % 64; };
-const loadVerb = lem => { const k = vbHash(lem); return (VBK[k] = VBK[k] || fetch(`data/verbs/${k}.json?v=c1798055364`).then(r => r.json()).catch(() => ({}))).then(B => B[lem]); };
+const loadVb = lem => { const k = vbHash(lem); return (VBK[k] = VBK[k] || fetch(`data/verbs/${k}.json?v=c1798055364`).then(r => r.json()).catch(() => ({}))).then(B => B[lem]); };
+// a second present stem of the same verb (ἀποκτείνω: ἀποκτείνυμι) has a table of its own, named under "+"; tools/verbs/byforms.tsv
+const loadVerb = lem => loadVb(lem).then(V => V && V['+'] ? Promise.all(V['+'].split('|').map(loadVb)).then(B => { VBY.set(V, B.filter(Boolean)); return V; }) : V);
+const VBY = new Map();
 const VPL = {
   en: { t: { p: 'Present', i: 'Imperfect', f: 'Future', a: 'Aorist', r: 'Perfect', l: 'Pluperfect' }, v: { a: 'Active', m: 'Middle', p: 'Passive', mp: 'Middle/Passive' },
         m: { i: 'Ind.', s: 'Subj.', o: 'Opt.', m: 'Imp.' }, pn: ['1 sg.', '2 sg.', '3 sg.', '1 pl.', '2 pl.', '3 pl.'], inf: 'Infinitive', ptc: 'Participle',
@@ -1094,8 +1098,8 @@ function verbParHTML(id) {
   const grp = (t, m) => V[t + m + v] ? [V[t + m + v], false] : (v === 'p' && 'pirl'.includes(t) && V[t + m + 'm']) ? [V[t + m + 'm'], true] : [null, false];
   const vlab = x => x === 'm' && !hasP ? X.v.mp : X.v[x];
   let gen = false;
-  const fm = w => { const g = w[0] === '*'; if (g) gen = true; const f = g ? w.slice(1) : w;
-    return `<span class="${g ? 'rc' : ''}${f.split('/').some(y => plainAcc(y) === me) ? ' me' : ''}">${esc(f)}</span>`; };
+  const fm = w => w.split('/').map(y => { const g = y[0] === '*'; if (g) gen = true; const f = g ? y.slice(1) : y;
+    return `<span class="${g ? 'rc' : ''}${plainAcc(f) === me ? ' me' : ''}">${esc(f)}</span>`; }).join('/');
   const hasPtc = PKEYS.some(([t0, v0]) => V[t0 + 'p' + v0]);
   let h = (hasPtc ? ptcNav(id, 'conj') : '') + (Vs.length > 1 ? `<div class="vtabs vv">${Vs.map(x => `<button class="vtab${x === v ? ' on' : ''}" data-vp="${id}" data-vv="${x}">${esc(vlab(x))}</button>`).join('')}</div>` : `<p class="vlab">${esc(vlab(v))}</p>`);
   for (const [m, gr, ts] of VMOOD) {
@@ -1115,6 +1119,15 @@ function verbParHTML(id) {
       blocks += `<div class="cjt"><div class="cjh">${esc(X.t[t])}${shared ? `<small>= ${esc(MN.mp)}</small>` : ''}</div>${rows}</div>`;
     }
     if (blocks) h += `<div class="cjm"><span lang="grc">${gr}</span> <small>${esc(MN[m])}</small></div><div class="cjg">${blocks}</div>`;
+  }
+  for (const B of VBY.get(V) || []) {   // the by-form: its own present and imperfect
+    let b = '';
+    for (const [m, gr, ts] of VMOOD) for (const t of ts) {
+      const g = B[t + m + v]; if (!g) continue;
+      const rows = m === 'n' ? `<div>${fm(g)}</div>` : g.split('|').map((w, i) => w ? `<div><span class="pr">${esc(X.pn[i])}</span> ${fm(w)}</div>` : '').join('');
+      b += `<div class="cjt"><div class="cjh">${esc(X.t[t])}<small>${esc(MN[m])}</small></div>${rows}</div>`;
+    }
+    if (b) h += `<div class="cjm byf"><span lang="grc">${esc(B['#'])}</span> <small>${esc(PX().nt.byf)}</small></div><div class="cjg">${b}</div>`;
   }
   if (gen) h += `<p class="note">${esc(X.note)}</p>`;
   if (S0.alsoPtc && S0.alsoPtc.length && id === 'pd') {

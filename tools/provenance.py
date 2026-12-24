@@ -8,7 +8,11 @@ Writes into data/<text>.json (one character per token of W, like R from tools/ro
      m original hand annotation (treebank sentence marked manual, card agrees with it) ·
      i checked with AI assistance: the token's own correction in tools/token_fixes.tsv, or a whole-text card review
        recorded in tools/review_log.tsv · h checked by a person (tools/review_human.tsv) ·
+     r read in its sentence by two independent AI readers, a third where they differ (tools/card_read.py: the section is "confirmed", counted from
+       the kept answers and sheets for the cards as they are now, never typed in) ·
      a automatic, not further checked (also cards changed only by site-wide rules) · d ambiguous/disputed (AC)
+  AR the words of the confirmed sections, [[first, last], …]: that reading is a check by AI beside m, i, h, d and says nothing about the source S;
+     r replaces a only. A card, mark or sentence member changed after the reading takes its section out (rerun this program)
   AC alternative readings in context: {token number: [[lemma, parse, note], …]} from tools/alt_context.tsv
   TN textual notes (variant readings): {token number: [en, ru, ka]} from tools/text_notes.tsv
 Hand annotation is decided per sentence (GLAUx analysis="manual"), never for a whole work. Anabasis I and III take
@@ -133,6 +137,21 @@ def gorman(text, d, S, Q):
                     Q[j] = 'm' if S[j] == 'g' else 'a'
                     break
     return n
+def confirmed(text, d):
+    """word numbers (from 1) of the sections whose reading holds for the cards as they are now"""
+    import card_read as c
+    if not os.path.exists(c.ledger(text)): return []
+    E = c.evaluate(text, d); out = []
+    for k, _, a, b in c.sections(d):
+        if E[k]['state'] != 'confirmed' or b <= a: continue
+        if out and out[-1][1] == a: out[-1][1] = b
+        else: out.append([a + 1, b])
+    return out
+def read(text, d, Q):
+    AR = confirmed(text, d)
+    for a, b in AR: Q[a - 1:b] = ['r' if q == 'a' else q for q in Q[a - 1:b]]
+    if AR: d['AR'] = AR
+    else: d.pop('AR', None)
 def status(text, d, sec, S, Q):
     """Q from procedures actually carried out: review_log (whole text), token_fixes (one by one), review_human."""
     W = d['W']; _force(text, d)
@@ -150,7 +169,7 @@ def run_study(text):
     for p, ss in d['pages']:
         for s_ in ss:
             for i in range(s_[2][0] - 1, s_[2][1]): sec.setdefault(f'{p}.{s_[0]}', []).append(i)
-    status(text, d, sec, S, Q)
+    status(text, d, sec, S, Q); read(text, d, Q)
     d['S'] = ''.join(S); d['Q'] = ''.join(Q)
     json.dump(d, open(dataf, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     import collections
@@ -195,6 +214,7 @@ def run(text):
     for i, x in alt: AC.setdefault(str(i + 1), []).append([x[3], x[4], x[5] if len(x) > 5 else ''] + (x[6:10] if len(x) >= 10 else [])); Q[i] = 'd'
     for i, _ in human:
         if Q[i] != 'd': Q[i] = 'h'
+    read(text, d, Q)
     d['S'] = ''.join(S); d['Q'] = ''.join(Q)
     if AC: d['AC'] = AC
     else: d.pop('AC', None)

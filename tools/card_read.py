@@ -16,10 +16,13 @@ usage: card_read.py pack DIR TEXT [--role first|second|third] [--words 1900] [--
                  kept answers (*.ans.tsv) once more through the receiver, against the data the sheet was made from: the .meta.json has them, for sheets made before December 23, 2026 (hashes only) they come
                  from --at COMMIT and are compared with the hashes and with the sheet word by word. Writes nothing without --record; --partly records also an answer with refused lines: each of them
                  stays an open question of its section, for a third reader
+       card_read.py planted [WORK]                   the planted errors of all kept answers, counted anew: found in full, in part, missed (by work and by role)
        card_read.py import INDEX.tsv --at COMMIT [--doubts FILE]
                  links the answers of the reading of December 23, 2026 (list with sha256 and role of each file; answers, sheets and decisions of the third readers beside it) like replay --partly. Every file must have
                  the hash of the list. --doubts: file, section, words, state, …, what to look at (last column): sections of the state CHECK or RECOVERED get that as an open question
-Planted errors on a production sheet are allowed: they measure the very reading that is credited, not another one. A planted error is found only by a FIX or MEANING that restores the falsified value (of two falsified fields: one is restored and none left as it was; another value for the second is a finding about the true card). More than
+Planted errors on a production sheet are allowed: they measure the very reading that is credited, not another one. Each is counted as one of three: found in full = a FIX or MEANING restores every falsified field;
+found in part = at least one falsified field is restored, another is not; missed = none is. In part is never reported as found. Where a false value was left standing the word counts as missed for the acceptance of the sheet; where
+another value was given for the second field, this is a finding about the true card, for a third reader. More than
 one in four missed (so also: the only one): the answer is refused. Of a missed one the reader never saw the true card, nor missed
 nothing: that word stays an open question of its section. What he says about other fields of a word with a planted error counts as said of the true card.
 Record: tools/stages/evidence/WORK/cards.read.tsv, one line per section, role and answer; lines are added, never replaced. The answer, and the sheet with the cards, marks and Greek it showed (.sheet.json.gz),
@@ -279,18 +282,19 @@ def judge(m, planted, text):
         elif said == 'FIX' and not any(touches(g, t, w, False) for g in G for t in T + on.get(k, [])): why = f'FIX without a FIX line that changes what was asked ({names}) for the word {word(S[k], w)}'
         if why: E.append((F[f][0], k, F[f][2], why))
         if not said or why and len(q) > 4: left.append({'k': k, 'verdict': 'ASK', 'fix': False, 'why': what, 'text': what, 'target': ('l', f'{f} {what}')})      # what readers differ about is not decided by a contradiction
-    miss = []
+    miss = []; count = {'full': [], 'part': [], 'missed': []}
     for q, v in planted.items():
         k, i = q.split('|'); i = int(i); true = [nfc(y) for y in S[k]['cards'][i]]; p = seen.get((k, i)); false = [j for j in range(1, 5) if nfc(v[j]) != true[j]]
         if p: props.remove(p)
-        if not p or not p['fix'] or any(p['new'][j] == nfc(v[j]) for j in false) or all(p['new'][j] != true[j] for j in false):       # nothing false may stay and a true value must be named
+        right = [j for j in false if p and p['fix'] and p['new'][j] == true[j]]; count['full' if len(right) == len(false) else 'part' if right else 'missed'].append(q)
+        if not right or any(p['new'][j] == nfc(v[j]) for j in false):       # nothing false may stay and a true value must be named
             miss.append((q, 'not reported' if not p else 'reported, but the right value was not named')); props.append({'k': k, 'line': 0, 'word': i, 'was': true, 'new': true, 'verdict': 'ASK', 'fix': False, 'why': 'a wrong card was shown here in its place and not recognised: nobody has judged the true one', 'val': []})
         if p and p['verdict'] != 'ASK':                                       # what he says beyond the planted error is about the real card
             new = [true[j] if j in false and p['new'][j] in (true[j], nfc(v[j])) or p['new'][j] == nfc(v[j]) else p['new'][j] for j in range(5)]
             if new != true: props.append(dict(p, was=true, new=new))
     if len(miss) * 4 > len(planted): E.append((0, None, '', f'{len(miss)} of {len(planted)} planted errors missed: the reading is not taken over'))
     bad = {e[1] for e in E if e[1]}
-    return {'problems': E, 'props': props, 'left': left, 'flags': {f: F[f][1] for f in m['flags'] if f in F}, 'planted': len(planted), 'missed': miss, 'whole': not any(e[1] is None for e in E), 'good': [k for k in S if k not in bad]}
+    return {'problems': E, 'props': props, 'left': left, 'flags': {f: F[f][1] for f in m['flags'] if f in F}, 'planted': len(planted), 'count': count, 'missed': miss, 'whole': not any(e[1] is None for e in E), 'good': [k for k in S if k not in bad]}
 def judge_third(m, text):
     """the decisions of a third reader of December 23, 2026: D-number, YES | NO | OWN | number of the proposal taken, lemma, parse, member, reason; m['third'] = what each D-number asked"""
     A = {r[0]: r + [''] * 6 for l in text.split('\n') for r in [l.split('\t')]}; props, asked = [], collections.defaultdict(list)
@@ -412,6 +416,20 @@ def evaluate(t, d, pending=False):
         e['ask'] = A; out[k] = e
     return out
 # ---------- taking over ----------
+def tally(c): return f'planted {sum(map(len, c.values()))}: found in full {len(c["full"])}, in part {len(c["part"])}, missed {len(c["missed"])}'
+def planted(work=None):
+    """the planted errors of the kept answers, judged once more; nothing is read again and nothing written"""
+    A = collections.defaultdict(lambda: {'full': [], 'part': [], 'missed': []}); n = collections.Counter(); low = 0
+    for p in sorted(glob.glob(os.path.join(s.SD, 'evidence', '*', 'cards_answers', '*.ans.tsv*'))):
+        w = p.split(os.sep)[-3]
+        if work and w != work: continue
+        K = kept(p[:p.index('.ans.tsv')])
+        if not K or not K[1].get('planted'): n['sheets without planted errors'] += 1; continue
+        n['sheets with planted errors'] += 1; c = K[1]['count']; low += 4 * len(c['full']) < 3 * K[1]['planted']
+        for k in (w, 'role ' + K[0].get('role', '?'), 'all'):
+            for x in c: A[k][x] += c[x]
+    for k in sorted(A, key=lambda k: (k == 'all', k.startswith('role'), k)): t = sum(map(len, A[k].values())); print(f'{k:16} {tally(A[k])}  ({", ".join(f"{100 * len(v) / t:.1f}%" for v in A[k].values())})')
+    print(dict(n), f'; sheets with less than three quarters found in full: {low}')
 def report(name, j, all_=False):
     for i, k, l, w in j['problems'][:None if all_ else 40]: print(f'  REFUSED {name}' + (f' line {i}' if i else '') + (f' [{k}]' if k and not l.startswith(k) else '') + f': {w}' + (f'   {l[:150]!r}' if l else ''))
     for q, w in j['missed']: print(f'  planted error missed: {q}: {w}')
@@ -452,7 +470,7 @@ def take(d_, sheet, ans, by, role, rid, key=None):
     except UnicodeDecodeError: sys.exit('refused: the answer is not UTF-8')
     P = key_of(m, d_, key); j = judge(m, P, text); report(sheet, j)
     if len(P) != m['planted']: sys.exit('the key does not have the planted errors of the sheet')
-    print(f'{sheet} ({m["kind"]}): {len(m["S"])} sections; planted {j["planted"]}, found {j["planted"] - len(j["missed"])}; findings {dict(collections.Counter(p["verdict"] for p in j["props"]))}; open items {len(j["flags"])} of {len(m["flags"])}; lines refused {len(j["problems"])}')
+    print(f'{sheet} ({m["kind"]}): {len(m["S"])} sections; {tally(j["count"])}; findings {dict(collections.Counter(p["verdict"] for p in j["props"]))}; open items {len(j["flags"])} of {len(m["flags"])}; lines refused {len(j["problems"])}')
     if trial: print('trial: nothing recorded'); sys.exit(1 if j['problems'] else 0)
     if j['problems']: sys.exit('refused: nothing was written')
     n = record(m, P, j, ans, role, by, rid, sheet); L = {f: l.split('\t') for l in open(ans, encoding='utf8').read().split('\n') for f in [l.split('\t')[0]]}
@@ -507,7 +525,7 @@ def replay(paths, sheets, at, key, role, partly, by, rid):
         except (ValueError, KeyError, UnicodeDecodeError) as e: print(f'{name}: REFUSED: {e}'); tot['refused'] += 1; continue
         ok = not j['problems']; tot['accepted' if ok else 'refused'] += 1; tot['sections'] += len(m['S']); g = j['good'] if j['whole'] else []; tot['sections clean'] += len(g); tot['lines refused'] += len(j['problems'])
         for x in j['problems']: why[re.sub(r"'.*?'|\"[^\"]*\"|\d+|\(there:.*|(?<=already:).*|(?<=for the word ).*", '…', x[3])] += 1
-        print(f'{name}: {"accepted" if ok else "REFUSED"}; sections {len(m["S"])}, without a refused line or a missed planted error {len(g)}; planted {j["planted"]}, found {j["planted"] - len(j["missed"])}; {dict(collections.Counter(p["verdict"] for p in j["props"]))}; open items {len(j["flags"])} of {len(m["flags"])}; lines refused {len(j["problems"])}'); report(name, j, True)
+        print(f'{name}: {"accepted" if ok else "REFUSED"}; sections {len(m["S"])}, without a refused line or a missed planted error {len(g)}; {tally(j["count"])}; {dict(collections.Counter(p["verdict"] for p in j["props"]))}; open items {len(j["flags"])} of {len(m["flags"])}; lines refused {len(j["problems"])}'); report(name, j, True)
         if role and (ok or partly and j['whole']):
             if m['kind'] == 'trial': print('  trial: not recorded'); continue
             print(f'  recorded: {record(m, P, j, a, role, by, rid or os.path.basename(here), n)} sections')
@@ -562,6 +580,7 @@ if __name__ == '__main__':
     if '--key' in a and not os.path.exists(opt('--key') or ''): sys.exit(f'no such key: {opt("--key")}')
     if a[0] == 'coverage': coverage(free[1:] or list(s.works()), '--list' in a)
     elif a[0] == 'pack': reports(free[2]); pack(free[1], free[2], int(opt('--words', 1900)), opt('--key'), opt('--role', 'first'), '--trial' in a, '--old' in a, '--pending' in a)
+    elif a[0] == 'planted': planted(free[1] if len(free) > 1 else None)
     elif a[0] == 'take': take(free[1], free[2], free[3], opt('--by'), opt('--role', 'first'), opt('--id'), opt('--key'))
     elif a[0] == 'replay': replay(free[1:], [x for x in (opt('--sheets') or '').split(',') if x], opt('--at'), opt('--key'), opt('--record'), '--partly' in a, opt('--by', 'agent'), opt('--id'))
     elif a[0] == 'import' and opt('--at'): import_(free[1], opt('--at'), opt('--doubts'))

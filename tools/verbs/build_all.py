@@ -31,6 +31,11 @@ def other_tense(v,form,t):
     for tag,c in v.att.items():
         if tag[3]!=t and form in c: n=max(n,c[form])
     return n
+def other_present(gen,top):
+    """top belongs to another present stem than the table: ἀποκτείνυμεν (ἀποκτείνυμι) is no form of ἀποκτείνω. GLAUx counts both under one lemma.
+    By-forms have a table of their own (byforms.tsv)."""
+    ny=lambda w: bool(re.search('νυ(μι|ς|σι|σιν|μεν|τε|ασι|ασιν|ν|σαν|ναι|τω|ντων)?$',bare(w)))
+    return ny(top) and not ny(gen)
 def choose(v,key,gen,pn=None,gc=('m','n'),tg=False):
     a=att_cell(v,key,pn,gc)
     if gen:
@@ -39,7 +44,7 @@ def choose(v,key,gen,pn=None,gc=('m','n'),tg=False):
             top,n=a.most_common(1)[0]
             r=difflib.SequenceMatcher(None,bare(top),bare(gen)).ratio()
             same=plain(top)[:2]==plain(gen)[:2] or (key[1]=='i' and key[0] in 'ial' and r>=0.75)
-            if same and ((n>=2 and r>=0.6 and other_tense(v,top,key[0])<n) or n>=20): return top,'a'
+            if same and not (key[0] in 'pi' and other_present(gen,top)) and ((n>=2 and r>=0.6 and other_tense(v,top,key[0])<n) or n>=20): return top,'a'
         return gen,'g'
     if not a: return None,None
     top,n=a.most_common(1)[0]

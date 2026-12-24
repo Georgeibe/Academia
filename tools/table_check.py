@@ -30,6 +30,8 @@ class Tables:
     def __init__(t):
         t.n, t.a, t.p = J('nouns.json'), J('adjs.json'), J('prons.json'); t.v = {}
         for f in os.listdir(os.path.join(R, 'data/verbs')): t.v.update({k: v for k, v in J('verbs/' + f).items() if isinstance(v, dict)})
+        for V in [v for v in t.v.values() if v.get('+')]:                      # by-forms (tools/verbs/byforms.tsv): their cells stand beside the verb's own, as the card shows them
+            for g, x in [i for b in V['+'].split('|') for i in t.v[b].items() if i[0] != '#']: V[g] = '|'.join('/'.join(filter(None, p)) for p in zip(V.get(g, '|' * x.count('|')).split('|'), x.split('|')))
     def cells(t, lemma, parse):
         """(all cells as {name: forms}, the names the parse allows) or None"""
         m = re.search(r'(nominative|genitive|dative|accusative|vocative) (singular|plural|dual)(?: (masculine|feminine|neuter))?', parse)

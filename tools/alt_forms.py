@@ -72,16 +72,17 @@ for lem, a in ADJS.items():
 TN = dict(p='present', i='imperfect', f='future', a='aorist', r='perfect', l='pluperfect')
 MD = dict(i='indicative', s='subjunctive', o='optative', m='imperative', n='infinitive')
 PER = ['1st person singular', '2nd person singular', '3rd person singular', '1st person plural', '2nd person plural', '3rd person plural']
-for vf in glob.glob(os.path.join(D, 'verbs', '*.json')):
-    for lem, V in json.load(open(vf, encoding='utf8')).items():
-        for g, cells in V.items():
-            if len(g) != 3 or g[1] not in MD or g[0] not in TN or not isinstance(cells, str): continue
-            vo = {'a': 'active', 'p': 'passive', 'm': 'middle' if g[0] in 'af' else 'middle/passive'}[g[2]]
-            head = f'verb: {TN[g[0]]} {vo} {MD[g[1]]}'
-            if g[1] == 'n': add(cells, lem, head, True)
-            else:
-                for i, fm in enumerate(cells.split('|')[:6]):
-                    if fm: add(fm, lem, f'{head}, {PER[i]}', True)
+VT = {l: V for vf in glob.glob(os.path.join(D, 'verbs', '*.json')) for l, V in json.load(open(vf, encoding='utf8')).items()}
+OWNER = {b: l for l, V in VT.items() for b in V.get('+', '').split('|') if b}      # a by-form (ἀποκτείνυμι) belongs to the entry of its verb (byforms.tsv)
+for lem, V in ((OWNER.get(l, l), V) for l, V in VT.items()):
+    for g, cells in V.items():
+        if len(g) != 3 or g[1] not in MD or g[0] not in TN or not isinstance(cells, str): continue
+        vo = {'a': 'active', 'p': 'passive', 'm': 'middle' if g[0] in 'af' else 'middle/passive'}[g[2]]
+        head = f'verb: {TN[g[0]]} {vo} {MD[g[1]]}'
+        if g[1] == 'n': add(cells, lem, head, True)
+        else:
+            for i, fm in enumerate(cells.split('|')[:6]):
+                if fm: add(fm, lem, f'{head}, {PER[i]}', True)
 
 POSF = {'verb': 'v', 'noun': 'n', 'adjective': 'a', 'numeral': 'a', 'adverb': 'd', 'definite article': 'l', 'preposition': 'r',
         'conjunction': 'c', 'particle': 'c', 'interjection': 'i'}
