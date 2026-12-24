@@ -1,5 +1,5 @@
 {
- "commit": "15259474",
+ "commit": "0a04120a",
  "data": {
   "anabasis-1.json": "38946414980f",
   "anabasis-2.json": "900765499108",
@@ -10,8 +10,8 @@
   "anabasis-7.json": "77ce00654af0"
  },
  "date": "2026-12-24",
- "items_sha": "c38408e4e100",
- "mode": "delta",
+ "items_sha": "33b3c0a076a8",
+ "mode": "full",
  "producers": [
   {
    "checked": 57465,
@@ -136,7 +136,7 @@
      "sha": "c1470549b62c"
     }
    },
-   "run_id": "5e5ae45388d1",
+   "run_id": "be37ab033c47",
    "sources": {
     "morpheus:anabasis-1": {
      "sha": "e7c5f1c318a3"
@@ -199,7 +199,8 @@
      "exit": 0,
      "expected": 6792,
      "key": "08756d139382",
-     "log_sha": "30ded1b8e069"
+     "log_sha": "30ded1b8e069",
+     "reused": "disk"
     },
     "anabasis-3": {
      "checked": 6985,
@@ -218,7 +219,8 @@
      "exit": 0,
      "expected": 8260,
      "key": "082a8c40c645",
-     "log_sha": "b1244e8ffaf2"
+     "log_sha": "b1244e8ffaf2",
+     "reused": "disk"
     },
     "anabasis-5": {
      "checked": 8187,
@@ -247,7 +249,8 @@
      "exit": 0,
      "expected": 11060,
      "key": "9e557edcfb19",
-     "log_sha": "a1dbd1ce9732"
+     "log_sha": "a1dbd1ce9732",
+     "reused": "disk"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -282,7 +285,7 @@
      "sha": "76bc30dc9993"
     }
    },
-   "run_id": "5e5ae45388d1",
+   "run_id": "be37ab033c47",
    "sources": {
     "lemming_db:anabasis-1": {
      "sha": "8c2d65794591"
@@ -329,7 +332,7 @@
    }
   }
  ],
- "run_id": "5e5ae45388d1",
+ "run_id": "be37ab033c47",
  "snapshot": {
   "cards": {
    "1:1.1": "d0a7ecae1a2a",

@@ -24,3 +24,6 @@ Mem. 3.7.6 ἀγορῷ → ἀγορᾷ (print), Cyr. 3.3.29 ἡμέρα → �
 
 ## Programs
 `apply_glosses.py` stopped on `data/sources.json` (a list): repaired. Neuter participle of impersonal verbs with the accent further back (μεταμέλον, μέλον) had no table: `ptc_att.py`, `js/app.js`. `card_read.py`: a planted error in two fields counts as found if one is restored.
+
+## The Anabasis is `managed`
+A01, A02, A05, A06, A08, A12 run over the whole text (`exec --full`); 154 items that the runs of changes had not asked about, or whose section had changed since, decided: 70 of A01 (69 crases GLAUx divides, one misprint of GLAUx), 4 of A02 (three gaps and a word divided at the line end, page images seen before), 66 cuts of A05 (each border read beside the Greek), 13 of A06, 1 of A12. No rule or test was loosened.
