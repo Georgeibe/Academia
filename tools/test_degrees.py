@@ -71,6 +71,23 @@ r = subprocess.run([sys.executable, os.path.join(dt.R, 'tools', 'degree_tables.p
 B = json.load(open(os.path.join(dt.R, 'data', 'degs.json'), encoding='utf8')); A = json.load(open(os.path.join(dt.R, 'data', 'adjs.json'), encoding='utf8'))
 ok('a lemma that is itself a comparative or superlative has its own word among its degrees (λωΐων: the texts have the Attic λῴων)', [l for l, d in B['own'].items() if l != 'λωΐων' and isinstance(A.get(l), list) and A[l][0].split('|')[0] not in [x.split(':')[-1] for x in B['deg'].get(l, [[], []])[d == 's']] and l not in B['adv']] == [])
 ok('a table that stands in adjs.json too has the same forms there (but for the vocative, left out there in ἥττων and μείων)', [l for l, v in A.items() if isinstance(v, list) and v[0].split('|')[0] in B['tab'] and any(x and x != y for g in range(3) for x, y in zip(v[g].split('|'), B['tab'][v[0].split('|')[0]][g].split('|')))] == [])
+# ο or ω before -τερος, -τατος: by the last syllable of the stem (Smyth 314). Where the letters hide the quantity (α, ι, υ before one consonant), the long ones are named here (LSJ); any other long one is an error, and so is a short one with ο
+import unicodedata as U
+LONG = set('ἰσχυρός πρόθυμος ἔντιμος εὔθυμος φιλότιμος ἀκίνδυνος ἄτιμος ἄθυμος ἄλυπος ἄκυρος ἀνεπαφρόδιτος ἀνιαρός ἐπικίνδυνος μανός ῥᾴθυμος φιλοκίνδυνος'.split())
+OTHER = {'πρότερος': 'from πρό', 'στενότερος': 'Smyth 314 b', 'στενότατος': 'Smyth 314 b', 'πρᾳότερος': 'ᾱ before ο', 'πρᾳότατος': 'ᾱ before ο', 'πρωιμώτατος': 'πρώϊμος, two syllables', 'τελεώτερος': 'from τέλεος', 'τελεώτατος': 'from τέλεος'}
+def quantity(lem, nom):
+    """None where the rule does not speak, else is the vowel right"""
+    bare_ = lambda x: ''.join(c for c in U.normalize('NFD', x.lower()) if c not in '\u0300\u0301\u0342\u0313\u0314\u0308'); x = bare_(nom)[-6]; m = re.search('([αειουηω]+\u0345?)([^αειουηω\u0345]*)ος$', bare_(lem))
+    if x not in 'οω' or not m: return None
+    v, c = m[1], m[2]; heavy = len(c) > 1 or c != '' and c in 'ζξψ' or v[-1] in 'ηω\u0345' or v[-2:] in ('αι', 'ει', 'οι', 'ευ', 'αυ', 'ου') or lem in LONG
+    return x == ('ο' if heavy else 'ω')
+for l_, n_, x_ in (('σοφός', 'σοφώτερος', True), ('σοφός', 'σοφότερος', False), ('δεινός', 'δεινότερος', True), ('δεινός', 'δεινώτερος', False), ('πικρός', 'πικρότατος', True), ('πικρός', 'πικρώτατος', False), ('ἀθάνατος', 'ἀθανατώτερος', True), ('ἀθάνατος', 'ἀθανατότερος', False), ('ἀνιαρός', 'ἀνιαρώτατος', False), ('ἄξιος', 'ἀξιότερος', False)): ok(f'{l_}, {n_}: {x_}', quantity(l_, n_) == x_)
+ok('ο or ω in every formation', [(r[0], r[2]) for r in R_ if r[3] in ('τερος', 'τατος') and r[2] not in OTHER and quantity(r[0], r[2]) is False] == []); ok('the exceptions are still there', set(OTHER) <= set(T))
+# no degree is made for a word that has none in the texts: every table and adverb is that of a card (two are dictionary words that a card of another degree leads to)
+S_ = set(); 
+for _, _, _, w_, l_, p_, x_ in dt.degreed(): S_.add(dt.stands(w_, l_, p_, x_))
+ok('every table belongs to a formation that stands in the texts', set(T) - S_ == ONLY) if (ONLY := {'φέρτατος', 'ὑπέρτατος'}) else None      # φέρτερος leads to the one; the other stands in a Doric quotation (degree_known.tsv)
+ok('a word without a positive gets none: it is itself a comparative or superlative, or an adverb', all(l_ in ae.degree() for l_ in ('κατώτατος', 'φέριστος', 'πρῶτος', 'ὕστατος', 'κύντερος')))
 LX = {h[0]: h for h in json.load(open(os.path.join(dt.R, 'data', 'lexicon.json'), encoding='utf8'))['h']}; X_ = {l: [[y.split(':')[-1] for y in z] for z in v] for l, v in B['deg'].items()}
 ok('πρότερος, πρῶτος, ὕστερος, ὕστατος are headwords of the lexicon, each with the way to the other degree (Smyth 320); "first" is still a meaning of πρῶτος', all(l in LX for l in ('πρότερος', 'πρῶτος', 'ὕστερος', 'ὕστατος')) and 'first' in LX['πρῶτος'][3] and all('πρότερος' in X_[l][0] and 'πρῶτος' in X_[l][1] for l in ('πρότερος', 'πρῶτος')) and all(X_[l] == [['ὕστερος'], ['ὕστατος']] for l in ('ὕστερος', 'ὕστατος')))
 W_ = [(l, p) for f in glob.glob(os.path.join(dt.R, 'data', '*.json')) for d in [json.load(open(f, encoding='utf8'))] if isinstance(d, dict) and 'W' in d and 'P' in d for w in d['W'] if w[1] is not None and w[2] is not None for l, p in [(d['L'][w[1]][0], d['P'][w[2]][0])] if l in ('πρῶτος', 'ὕστατος', 'ὕστερος')]

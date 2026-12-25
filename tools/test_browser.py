@@ -343,17 +343,19 @@ async def features(b, vw, name):
       card('gen', 'ἀγαθός', 'ἄριστον', as_ + 'accusative singular masculine (superlative)', P.a); card('fem', 'ἀγαθός', 'βελτίστη', as_ + 'nominative singular feminine (superlative)', P.a); card('du', 'μέγας', 'μεγίστω', as_ + 'nominative dual (dualis) masculine (superlative)', A_['μέγας']);
       card('wrong', 'ἀγαθός', 'ἄριστον', as_ + 'genitive singular masculine (superlative)', P.a); card('ph', 'φίλος', 'φίλταθ’', as_ + 'vocative singular masculine (superlative)', A_['φίλος'], 'ἑταῖρε'); card('phno', 'φίλος', 'φίλταθ’', as_ + 'vocative singular masculine (superlative)', A_['φίλος'], 'ἄνδρες');
       card('cras', 'ἀγαθός', 'ὤριστε', 'crasis of ὦ + ἀγαθός · ' + as_ + 'vocative singular masculine (superlative)', P.a); card('voc', 'μέγας', 'μεγίστω', as_ + 'vocative dual (dualis) masculine (superlative)', A_['μέγας']);
+      card('hetairos', 'ἑταῖρος', 'ἑταιροτάτους', as_ + 'accusative plural masculine (superlative)'); card('low', 'κατώτατος', 'κατώτατον', as_ + 'accusative singular neuter (superlative)', A_['κατώτατος']); card('soph', 'σοφός', 'σοφωτέρας', as_ + 'genitive singular feminine (comparative)', A_['σοφός']); card('kad', 'ἄδικος', 'κἀδικώτατος', 'crasis of καί + ἄδικος · ' + as_ + 'nominative singular masculine (superlative)', A_['ἄδικος']);
       out.like = [el('μᾶλλο’', 'μᾶλλον'), el('ἄριστο’', 'ἄριστος'), el('ἀρίστ’', 'ἀρίστη'), el('ἄριστο’', 'ἄριστοι'), el('σοφωτέρ’', 'σοφωτέρα'), el('φίλταθ’', 'φίλτατε', 'ἄνδρες'), el('φίλτατ’', 'φίλτατε', 'ἑταῖρε'), el('φίλταθ’', 'φίλτατε', 'ἑταῖρε'), el('μάλιστ’', 'μάλιστα'), el('σοφώτερ’', 'σοφώτερα')];
       out.bad = Object.entries(G.deg).flatMap(([l, x]) => x.flat().filter(y => !G.tab[degName(y)] || y[0] === '=' && !(G.deg[y.slice(1, y.indexOf(':'))] || []).flat().includes(degName(y)))); return out; }''')
     for k_, on_, me_ in (('protos', ['πρῶτος'], 'πρῶτος'), ('encl', ['κακίων'], 'κακίονες'), ('elid', ['βέλτιστος'], 'βέλτιστα'), ('elad', [], 'μάλιστα'), ('eggys', [], 'ἐγγύς'), ('dtat', ['φέρτατος'], None), ('tachy', ['ταχύς'], 'ταχύ'), ('pleist', [], 'πλειστάκις')):
         r_ = g_[k_]
         if r_['on'] != on_ or (me_ is None) != (not r_['me']) or me_ and not any(me_ in x for x in r_['me']): F(f'degrees, {k_}: open {r_["on"]}, marked {r_["me"]}, expected {on_} {me_}')
     # gender, number and case decide which cell is marked, and only that one; a card whose form stands in no such cell gets no table called its own
-    for k_, on_, me_ in (('gen', ['ἄριστος'], 'ἄριστον'), ('fem', ['βέλτιστος'], 'βελτίστη'), ('du', ['μέγιστος'], 'μεγίστω'), ('ph', None, 'φίλτατε'), ('cras', ['ἄριστος'], 'ἄριστε'), ('voc', ['μέγιστος'], 'μεγίστω'), ('pos', ['ἀγαθός'], 'ἀγαθοῦ')):
+    for k_, on_, me_ in (('gen', ['ἄριστος'], 'ἄριστον'), ('fem', ['βέλτιστος'], 'βελτίστη'), ('du', ['μέγιστος'], 'μεγίστω'), ('ph', None, 'φίλτατε'), ('cras', ['ἄριστος'], 'ἄριστε'), ('voc', ['μέγιστος'], 'μεγίστω'), ('pos', ['ἀγαθός'], 'ἀγαθοῦ'), ('hetairos', ['ἑταιρότατος'], 'ἑταιροτάτους'), ('low', ['κατώτατος'], 'κατώτατον'), ('soph', ['σοφώτερος'], 'σοφωτέρας'), ('kad', ['ἀδικώτατος'], 'ἀδικώτατος')):
         r_ = g_[k_]
         if on_ and r_['on'] != on_ or len(r_['me']) != 1 or me_ not in r_['me'][0]: F(f'degrees, {k_}: open {r_["on"]}, marked {r_["me"]}, expected {on_} and one {me_}')
     for k_, on_, say_ in (('wrong', [], 'none of these tables'), ('phno', ['φίλτατος'], 'does not stand in this table')):
         if g_[k_]['on'] != on_ or g_[k_]['me'] or bool(g_[k_]['tables']) != bool(on_) or say_ not in g_[k_]['text']: F(f'degrees, {k_}: a table is given out as that of the form: {g_[k_]}')
+    if any(x in g_['low']['text'] for x in ('Positive', 'Положительная')): F('degrees: a positive made up for κατώτατος')
     if g_['like'] != [False] * 7 + [True] * 3: F(f'degrees, elision: {g_["like"]}')
     # every comparative and superlative of the texts: the table that the card opens is the one tools/degree_tables.py finds
     import degree_tables as dt_
