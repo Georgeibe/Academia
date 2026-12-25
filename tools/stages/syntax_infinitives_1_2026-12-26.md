@@ -7,7 +7,7 @@ Task of the owner: find **missing** syntax marks (not read the existing ones aga
 2. Rules from Smyth (1969–2024, text read in the Alpheios edition) and Goodwin (1879, §§134, 258–269, scan OCR): EDITORIAL.md §15, rule 14.
 3. 715 infinitives read: 687 without any mark and 28 with a mark beside which a second could be missing (ἄν). Two readers apart, six packages each; they saw no candidate and no answer of the other.
 4. 100 places where they differed in anything or one was not sure: a third reader.
-5. Every mark that was put in read once more in its sentence by a further reader (106 questions).
+5. Every mark that was put in read once more in its sentence by a further reader (106 questions, three of them about other things).
 6. Register `tools/infinitives.tsv`: one line for each infinitive, with mark, function, subject, governing word and the answers of the readers. `tools/infinitives.py --check` fails if an infinitive has no line, or text and register differ.
 
 ## 2. Result
