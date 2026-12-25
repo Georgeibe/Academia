@@ -76,5 +76,5 @@ The figures above are those of d5d75def.
 - Tim. 21e ἀρχηγός: feminine, for θεός is the goddess Neith / Athena; the tag "masculine" is wrong. Predicate noun or adjective stays open. So it proves nothing for the masculine and is not counted for the feminine.
 - Rep. 411b σκληροῦ: word, case and number are sure in all five readings; neuter (of τι θυμοειδές) is likelier, masculine (of σίδηρος, inside the comparison) is possible. Counted without a gender: «род?».
 - Ὀλύνθιοι ἱππεῖς (Hell. 5.2.42, 5.3.3, 5.3.4) is the adjective: confirmed. ἀπείρου, Βυζαντίου, ἱερῷ (neuter), δίων, ποιώ (masculine): read to the end, refused.
-- δοῦλος masculine: 172 of the 175 are the noun; in Dem. 24.75, Laws 665c and 875d the adjective is preferred, the noun possible: left open.
+- δοῦλος masculine: 172 of the 175 are the noun; in Dem. 24.75, Laws 665c and 875d the adjective is preferred, the noun possible: left open. The accusative plural stays confirmed by Dem. 59.9, the one place that GLAUx tags as an adjective and that two readers had read so.
 Marks changed by this: Ὀλύνθιος nom. pl. masc. model → checked; σκληρός gen. sg. found without a gender.
