@@ -61,6 +61,7 @@ for name, l, v, cards_, corp_, kw, want in (
     ('nominative is no vocative', 'δῶρον', DW, {('δῶρον', 5): [('δῶρα', 'n')]}, {}, {}, ('gggggagggg', g5, {})),
     ('dual: an automatic parse proves none of its cases before reading', 'δῶρον', DW, {}, {'δῶρον': AU_('dng|δώροιν', 'dnn|δώρω', 'dna|δώρω')}, {}, ('gggggggggg', g5, {})),
     ('… the place that was read does, in the case that was read, whatever the parse', 'δῶρον', DW, {}, {'δῶρον': AU_('dng|δώροιν')}, {'dual': {('n', 'δῶρον', 12): [('δώροιν', 'n', 'x 1')]}}, ('gggggggggg', 'ggagg', {})),
+    ('… an older confirmation of the form does not let the parse through', 'δῶρον', DW, {}, {'δῶρον': AU_('dnn|δώρω')}, {'read': {('δῶρον', 10, 'δώρω'): ''}}, ('gggggggggg', g5, {})),
     ('… of this very noun and gender', 'δῶρον', DW, {}, {}, {'dual': {('a', 'δῶρον', 12): [('δώροιν', 'n', 'x 1')], ('n', 'δῶρον', 11): [('δώροιν', 'm', 'x 1')], ('n', 'δῶρον', 10): [('δώροιν', 'n', 'x 1')]}}, ('gggggggggg', g5, {})),
     ('dual: a hand annotation counts, unless refused after reading', 'δῶρον', DW, {}, {'δῶρον': EV_('dng|δώροιν', 'dnd|δώροιν')}, {'no': {('δῶρον', 12, 'δώροιν')}}, ('gggggggggg', 'gaggg', {})),
     ('dual: genitive is no dative', 'δῶρον', DW, {}, {'δῶρον': EV_('dng|δώροιν')}, {}, ('gggggggggg', 'gaggg', {})),
@@ -151,6 +152,7 @@ for name, l, v, cards_, corp_, kw, want in (
     ('… but not where the site has a noun of its own', 'φιλόσοφος', adj_('φιλόσοφος', '', ''), {('φιλόσοφος', 0): [('φιλόσοφος', 'm', '', True, 'a')]}, {'φιλόσοφος': EV_('smn+|φιλόσοφος')}, {'own_noun': {'φιλόσοφος'}}, [g9, e9, e9]),
     ('… unless the sentence was read and has the adjective', 'φιλόσοφος', adj_('φιλόσοφος', '', ''), {}, {'φιλόσοφος': AU_('smn+|φιλόσοφος')}, {'own_noun': {'φιλόσοφος'}, 'read': {('φιλόσοφος', 'm0', 'φιλόσοφος'): ''}}, [a9, e9, e9]),
     ('dual: an automatic parse proves none of its cases before reading', 'σοφός', DU, {}, {'σοφός': AU_('dmg|σοφοῖν', 'dma|σοφώ')}, {}, [g9, e9, e9, [g5, n5, g5]]),
+    ('… an older confirmation of the form does not let the parse through', 'σοφός', DU, {}, {'σοφός': AU_('dma|σοφώ')}, {'read': {('σοφός', 'm13', 'σοφώ'): ''}}, [g9, e9, e9, [g5, n5, g5]]),
     ('… the place that was read does, in its case and gender only', 'σοφός', DU, {}, {'σοφός': AU_('dmg|σοφοῖν')}, {'dual': {('a', 'σοφός', 12): [('σοφοῖν', 'n', 'x 1')], ('a', 'σοφός', 13): [('σοφώ', 'm', 'x 1')]}}, [g9, e9, e9, ['gggag', n5, 'ggagg']]),
     ('dual: each case for itself', 'σοφός', DU, {('σοφός', 11): [('σοφοῖν', 'm')]}, {'σοφός': EV_('dna|σοφώ')}, {}, ['g' + N9, e9, e9, ['gaggg', n5, 'gggag']]),
     ('two forms of a cell', 'ἄρρην', TT2, {('ἄρρην', 0): [('ἄρρην', 'm')]}, {'ἄρρην': AU_('smn|ἄρσην')}, {}, ['p' + N9, g9, e9, {'m0': 'au'}]),
@@ -261,6 +263,9 @@ for name, words, study, want in (
     try: g_ = site_(words, study)
     except Exception as x_: g_ = repr(x_)
     ok(f'cards, {name}: {g_}, expected {want}', g_ == want)
+DR_ = ne.ROW('dual_read.tsv'); TB_ = {t: json.load(open(os.path.join(ne.R, 'data', f + '.json'), encoding='utf8')) for t, f in (('n', 'nouns'), ('a', 'adjs'), ('p', 'prons'))}
+bad_ = [r[:6] for r in DR_ if len(r) != 10 or r[0] not in TB_ or r[1] not in TB_[r[0]] or r[2] not in ('m', 'f', 'n', '-') or r[0] == 'n' and r[2] == '-' and r[3] != '-' or r[3] not in ('-', '10', '11', '12', '13', '14') or not re.fullmatch(r'\d{4}-\d{3} [\w.]+', r[5]) or not r[7].strip() or 'AI' not in r[8]]
+ok(f'dual_read.tsv: table, gender, cell, place, ground and reader of every line {bad_[:4]}', not bad_)
 r = subprocess.run([sys.executable, os.path.join(ne.R, 'tools', 'pron_evidence.py'), '--check'], capture_output=True, text=True); ok('every mark of data/prons.json is the one the evidence gives (pron_evidence.py --check): ' + r.stdout[-300:], r.returncode == 0)
 rep_ = json.load(open(os.path.join(ne.R, 'data', 'prons.json'), encoding='utf8'))
 for l, row, at in (('οὗτος', 3, 0), ('τις', 3, 1), ('ὅς', 4, 0)):

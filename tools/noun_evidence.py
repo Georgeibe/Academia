@@ -128,11 +128,11 @@ def genders(v, i, form):
 def found(lem, gender, i, form):
     """[(mark a u s, gender, tokens, place)] for one form in one cell"""
     out = [(q, g, n, 'site') for l in dict.fromkeys((lem, *other().get(lem, ()))) for (f, g, q), n in cards().get((l, i), {}).items() if same(form, f, i, True)]; mine = len(out)
-    k = 'spd'[i // 5]; c = 'ngdav'[i % 5]; seen = (lem, i, form) in read()
+    k = 'spd'[i // 5]; c = 'ngdav'[i % 5]; seen = i < 10 and (lem, i, form) in read()      # a dual: dual_read.tsv, place by place
     if (lem, i, form) not in refused() and (seen or lem not in homonyms()):
         for name in lemma_names(lem):
             for key, (h, a, at) in corpus().get(name, {}).items():
-                if key[0] == k and key[2] == c and same(form, key[4:], i) and (i < 10 or h or seen): out.append(('a' if h or seen else 'u', seen and read()[lem, i, form] or (key[1] if key[1] in 'mfn' else '-'), h + a, at))
+                if key[0] == k and key[2] == c and same(form, key[4:], i) and (i < 10 or h): out.append(('a' if h or seen else 'u', seen and read()[lem, i, form] or (key[1] if key[1] in 'mfn' else '-'), h + a, at))
     out += [('a', g, 1, at) for f, g, at in dual().get(('n', lem, i), ()) if same(form, f, i)]; t = twins().get(lem, ())
     return [x for n, x in enumerate(out) if (x[1] == '-' or x[1] in gender) and not (n >= mine and t and (x[1] == '-' or any(x[1] in g for g in t)))]
 BEST = lambda q: next((x for x in 'aus' if x in q), 'g')

@@ -69,7 +69,7 @@ def found(lem, i, form, kind=0):
     for name in lemma_names(lem):
         for key, (h, a, at) in corpus().get(name, {}).items():
             tag, f = key.split('|', 1)
-            g = tag[1] if tag[1] in 'mfn' else '-'; x = (lem, f'{g}{i}', form); seen = x in read()
+            g = tag[1] if tag[1] in 'mfn' else '-'; x = (lem, f'{g}{i}', form); seen = i < 10 and x in read()      # a dual: dual_read.tsv, place by place
             if tag[0] != k or tag[2] != c or not ok(name, tag[3:].strip('+'), tag.endswith('+'), seen) or not same(form, f, i): continue
             if x in refused() or not seen and (i >= 10 and not h or lem in homonyms() or lem[-1] in '¹²³⁴' or (g, i, ne.norm(form)) in noun_forms()): continue
             out.append(('a' if h or seen else 'u', g_(seen and read()[x] or g), h + a, at))
