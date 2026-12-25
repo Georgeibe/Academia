@@ -2891,23 +2891,23 @@
     "lemming": 22511,
     "morpheus": 22511
    },
-   "commit": "7387ff5b",
+   "commit": "a1deb6c8",
    "counts": {
-    "accepted": 1138,
+    "accepted": 1145,
     "fixed": 0,
-    "found": 1138,
+    "found": 1145,
     "unresolved": 0
    },
    "data": {
-    "phaedo.json": "98c2156d5fcf"
+    "phaedo.json": "1ad68b17c63a"
    },
    "date": "2026-12-25",
-   "decisions_sha": "e945f53583ac",
+   "decisions_sha": "c4758a2cc72a",
    "evidence": "tools/stages/evidence/phaedo/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "a6fad5ba66a1",
+   "items_sha": "19fb99c30ee2",
    "mode": "delta",
    "producers": [
     {
@@ -2930,7 +2930,7 @@
        "date": "2026-12-25",
        "exit": 0,
        "expected": 22511,
-       "key": "dde16c98f7f1",
+       "key": "30be9092d3b5",
        "log_sha": "98bb74de5d67"
       }
      },
@@ -2942,7 +2942,7 @@
        "sha": "9a3d1392c5b6"
       }
      },
-     "run_id": "91f803d67bf9",
+     "run_id": "d08386c04c25",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -2970,8 +2970,8 @@
        "date": "2026-12-25",
        "exit": 0,
        "expected": 22511,
-       "key": "e84a0fe424f5",
-       "log_sha": "36ae9f38cf56"
+       "key": "4dc6a412541d",
+       "log_sha": "0f0ae3564b20"
       }
      },
      "program": "tools/eval/lemming_six.py",
@@ -2982,7 +2982,7 @@
        "sha": "cde5d36e42bc"
       }
      },
-     "run_id": "91f803d67bf9",
+     "run_id": "d08386c04c25",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -2993,11 +2993,11 @@
      }
     }
    ],
-   "receipt_sha": "5935c2ae1cfb",
-   "reports_confirmed": "2026-12-25T07:29:42",
+   "receipt_sha": "f6f4e7c862e8",
+   "reports_confirmed": "2026-12-25T16:57:41",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "d22065294465"
+    "tools/token_fixes.tsv": "dabd6de125d7"
    },
    "snapshot": {
     "cards": {
@@ -3232,7 +3232,7 @@
      "85.1": "22aeb57a8fd6",
      "85.2": "f9bd39656c65",
      "85.3": "03e35ac0ff51",
-     "85.4": "175b441e6673",
+     "85.4": "380ab8d1481f",
      "85.5": "ddf8c831afb2",
      "86.1": "d89835e41282",
      "86.2": "0020bd042857",
@@ -3241,7 +3241,7 @@
      "86.5": "762b5c0d3f02",
      "87.1": "6161241f6f22",
      "87.2": "6e50ac12c5d4",
-     "87.3": "7f05c3bbbb81",
+     "87.3": "a62ab6a8a36b",
      "87.4": "ddf5c98bf911",
      "87.5": "2208d2efaddc",
      "88.1": "7d705614030e",
@@ -3278,7 +3278,7 @@
      "94.2": "9032302498f7",
      "94.3": "c6484166d20a",
      "94.4": "8fecf9517758",
-     "94.5": "0d8dde9c97ef",
+     "94.5": "981071facbf7",
      "95.1": "09157c8c5e92",
      "95.2": "b0154da54970",
      "95.3": "3ad1502b93b4",
@@ -3321,9 +3321,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "7387ff5b",
+   "commit": "a1deb6c8",
    "data": {
-    "phaedo.json": "98c2156d5fcf"
+    "phaedo.json": "1ad68b17c63a"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/phaedo/A07.log",
@@ -3334,7 +3334,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "d51649a00b12",
+   "log_sha": "e4fde23bff31",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "cb0bfefb5d7b"
    },
@@ -3571,7 +3571,7 @@
      "85.1": "22aeb57a8fd6",
      "85.2": "f9bd39656c65",
      "85.3": "03e35ac0ff51",
-     "85.4": "175b441e6673",
+     "85.4": "380ab8d1481f",
      "85.5": "ddf8c831afb2",
      "86.1": "d89835e41282",
      "86.2": "0020bd042857",
@@ -3580,7 +3580,7 @@
      "86.5": "762b5c0d3f02",
      "87.1": "6161241f6f22",
      "87.2": "6e50ac12c5d4",
-     "87.3": "7f05c3bbbb81",
+     "87.3": "a62ab6a8a36b",
      "87.4": "ddf5c98bf911",
      "87.5": "2208d2efaddc",
      "88.1": "7d705614030e",
@@ -3617,7 +3617,7 @@
      "94.2": "9032302498f7",
      "94.3": "c6484166d20a",
      "94.4": "8fecf9517758",
-     "94.5": "0d8dde9c97ef",
+     "94.5": "981071facbf7",
      "95.1": "09157c8c5e92",
      "95.2": "b0154da54970",
      "95.3": "3ad1502b93b4",
@@ -5652,9 +5652,9 @@
     "provenance": 22511,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "05fd9069",
+   "commit": "a1deb6c8",
    "data": {
-    "phaedo.json": "98c2156d5fcf"
+    "phaedo.json": "1ad68b17c63a"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/phaedo/A09.log",
@@ -5674,7 +5674,7 @@
     "tools/token_select.py": "7a4419426021",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "a9ca91d9800f",
+   "log_sha": "befc0f456928",
    "rules": {
     "tools/review_log.tsv": "5560ee7c7946"
    },
@@ -5911,7 +5911,7 @@
      "85.1": "22aeb57a8fd6",
      "85.2": "f9bd39656c65",
      "85.3": "03e35ac0ff51",
-     "85.4": "175b441e6673",
+     "85.4": "380ab8d1481f",
      "85.5": "ddf8c831afb2",
      "86.1": "d89835e41282",
      "86.2": "0020bd042857",
@@ -5920,7 +5920,7 @@
      "86.5": "762b5c0d3f02",
      "87.1": "6161241f6f22",
      "87.2": "6e50ac12c5d4",
-     "87.3": "7f05c3bbbb81",
+     "87.3": "a62ab6a8a36b",
      "87.4": "ddf5c98bf911",
      "87.5": "2208d2efaddc",
      "88.1": "7d705614030e",
@@ -5957,7 +5957,7 @@
      "94.2": "9032302498f7",
      "94.3": "c6484166d20a",
      "94.4": "8fecf9517758",
-     "94.5": "0d8dde9c97ef",
+     "94.5": "981071facbf7",
      "95.1": "09157c8c5e92",
      "95.2": "b0154da54970",
      "95.3": "3ad1502b93b4",
@@ -6312,9 +6312,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 25270
    },
-   "commit": "199e368a",
+   "commit": "a1deb6c8",
    "data": {
-    "phaedo.json": "09fe65a60b4b"
+    "phaedo.json": "1ad68b17c63a"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/phaedo/A10.log",
@@ -6328,7 +6328,7 @@
     "tools/test_alt_forms.py": "50e104571711",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "55389daedfe9",
+   "log_sha": "740fe955495d",
    "rules": {
     "tools/alt_context.tsv": "0079e4ba62a6",
     "tools/hortative.tsv": "f4fc30090901",
@@ -7080,7 +7080,7 @@
      "κόσμιοι": "0be98eb190dc",
      "κύκνοι": "db7d3774b489",
      "κύνα": "df68ed1f7113",
-     "κύντερον": "ced366d43975",
+     "κύντερον": "6a3872cc1fb3",
      "κῦμα": "fd740a846e24",
      "λάβῃ": "24b0fb0e051f",
      "λέγετε": "58279018c23d",
@@ -11004,21 +11004,21 @@
    "checked": {
     "grammar": 303
    },
-   "commit": "7387ff5b",
+   "commit": "a1deb6c8",
    "counts": {
-    "accepted": 519,
+    "accepted": 522,
     "fixed": 0,
-    "found": 519,
+    "found": 522,
     "unresolved": 0
    },
    "data": {
-    "phaedo.json": "98c2156d5fcf"
+    "phaedo.json": "1ad68b17c63a"
    },
    "date": "2026-12-25",
-   "decisions_sha": "818b93e6a65d",
+   "decisions_sha": "a595a58451f6",
    "evidence": "tools/stages/evidence/phaedo/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "b1604e22e3c0",
+   "items_sha": "253bd093b22c",
    "mode": "delta",
    "producers": [
     {
@@ -11053,14 +11053,14 @@
        "sha": "65f87bb1fabe"
       }
      },
-     "run_id": "f9108bb96340",
+     "run_id": "737b9d295b98",
      "sources": {}
     }
    ],
-   "receipt_sha": "619517ec741e",
-   "reports_confirmed": "2026-12-25T07:29:42",
+   "receipt_sha": "eeb0e2ba2efd",
+   "reports_confirmed": "2026-12-25T16:57:42",
    "rules": {
-    "tools/token_fixes.tsv": "d22065294465"
+    "tools/token_fixes.tsv": "dabd6de125d7"
    },
    "snapshot": {
     "cards": {
@@ -11295,7 +11295,7 @@
      "85.1": "22aeb57a8fd6",
      "85.2": "f9bd39656c65",
      "85.3": "03e35ac0ff51",
-     "85.4": "175b441e6673",
+     "85.4": "380ab8d1481f",
      "85.5": "ddf8c831afb2",
      "86.1": "d89835e41282",
      "86.2": "0020bd042857",
@@ -11304,7 +11304,7 @@
      "86.5": "762b5c0d3f02",
      "87.1": "6161241f6f22",
      "87.2": "6e50ac12c5d4",
-     "87.3": "7f05c3bbbb81",
+     "87.3": "a62ab6a8a36b",
      "87.4": "ddf5c98bf911",
      "87.5": "2208d2efaddc",
      "88.1": "7d705614030e",
@@ -11341,7 +11341,7 @@
      "94.2": "9032302498f7",
      "94.3": "c6484166d20a",
      "94.4": "8fecf9517758",
-     "94.5": "0d8dde9c97ef",
+     "94.5": "981071facbf7",
      "95.1": "09157c8c5e92",
      "95.2": "b0154da54970",
      "95.3": "3ad1502b93b4",

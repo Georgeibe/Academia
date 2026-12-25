@@ -743,8 +743,9 @@ function show(id, count = true) {
   $('same').dataset.l = w[1];
   $('dc').hidden = true; $('pd').hidden = true; $('par').hidden = true; parOpen = false; curNoun = null; curAdj = null; curVerb = null;
   // which table: by the parse of this very word (an entry shared with an adverb or a noun has one part of speech for all: φιλόφρων, ἱκανός, ἀδελφός); without a table there, by the entry
-  const tk = /(^|· )noun\b/.test(P[0]) ? 'n' : /(^|· )(adjective|numeral|[a-z]+ pronoun|pronoun)\b/.test(P[0]) ? 'a' : L[2] === 'noun' ? 'n' : L[2] === 'adjective' || /pronoun/.test(L[2] || '') || degOf(P[0]) || L[2] === 'adverb' ? 'a' : '';
+  const tk = /(^|· )noun\b/.test(P[0]) ? 'n' : /(^|· )(adjective|numeral|[a-z]+ pronoun|pronoun)\b/.test(P[0]) ? 'a' : L[2] === 'noun' ? 'n' : L[2] === 'adjective' || /pronoun/.test(L[2] || '') ? 'a' : degOf(P[0]) || L[2] === 'adverb' ? 'd' : '';
   if (tk === 'n') nounInfo(L[0], w[0], L[2] !== 'noun' && (() => adjInfo(L[0], w[0], P[0])));
+  else if (tk === 'd') adjInfo(L[0], w[0], P[0], null, true);
   else if (tk === 'a') adjInfo(L[0], w[0], P[0], L[2] === 'noun' && (() => nounInfo(L[0], w[0])));
   $('gov').hidden = true; $('pt').hidden = true; chdInfo(dk); wsmInfo(dk); krsInfo(dk); lsjInfo($('lem').dataset.lsj); if (L[2] === 'verb') { govInfo(vk); ptcInfo(vk, P[0]); verbInfo(vk, w[0], P[0]); } else if (isPrep(P[0])) prepInfo(L[0], id - 1); else govInfo(vk);
   degInfo(L, P[0], w[0]); idmInfo(id - 1);
@@ -1035,37 +1036,44 @@ const DGT = {
 const DST = {};      // the box on the card (pd) and the one in the lexicon (lnoun): what is shown, which degree is chosen
 const degOf = p => (/\((comparative|superlative)\)/.exec(p || '') || ['', ''])[1][0] || '';
 const degName = x => x[0] === '=' ? x.slice(x.indexOf(':') + 1) : x;
-// the table that has the form of this card in the cell of its parse; '' = the positive
+// a word of the text as the tables write it: acute for grave, without the second accent of an enclitic, small letter (tools/degree_tables.py, like): Ἄμεινόν = ἄμεινον; and is it this form, whole or elided (βέλτιστ’, φίλταθ’)
+function degPlain(f) { let n = 0; return f.normalize('NFD').replace(/\u0300/g, '\u0301').replace(/[\u0301\u0342]/g, x => n++ ? '' : x).normalize('NFC').toLowerCase(); }
+function degLike(w, y) { const f = degPlain(w), c = degPlain(y); if (f === c || f === c + 'ν' && /[σξψ]ι$/.test(c)) return true; if (!/[’᾽']$/.test(f)) return false;
+  const s = f.slice(0, -1); return s === c.slice(0, -1) || s === c.slice(0, -2) + ({ 'τ': 'θ', 'π': 'φ', 'κ': 'χ' }[c.slice(-2, -1)] || '?'); }
+// the degree of a card: named in its parse, or that of the word itself (πρῶτος is a superlative whether the card says so or not)
+function degHere(G, lem, parse) { return degOf(parse) || G.own[lem] || ''; }
+// the table that has the form of this card in the cell of its parse, and that form as the table writes it; '' = the positive
 function degPick(G, lem, form, parse) {
-  const d = degOf(parse); if (!d || !form || !G.deg[lem]) return '';
-  const f = plainAcc(form), c = proCell(parse), l = G.deg[lem][d === 's' ? 1 : 0], has = x => { const v = G.tab[degName(x)]; if (!v) return false;
+  const d = degHere(G, lem, parse); if (!d || !G.deg[lem]) return ['', null];
+  let y0 = null; const c = proCell(parse), l = G.deg[lem][d === 's' ? 1 : 0], has = x => { const v = G.tab[degName(x)]; if (!v || !form) return false;
     const i = c && c.n !== 'dual' ? c.c + (c.n === 'plural' ? 5 : 0) : -1;
-    return [0, 1, 2].some(g => v[g].split('|').some((y, k) => (i < 0 || k === i) && y.split('/').some(z => isMe(z, f, k)))); };
-  return l.find(has) || l.find(x => x[0] !== '=') || '';
+    return [0, 1, 2].some(g => v[g].split('|').some((y, k) => (i < 0 || k === i) && y.split('/').some(z => degLike(form, z) && (y0 = z)))); };
+  const x = l.find(has); return [x || l.find(x => x[0] !== '=') || l[0] || '', x ? y0 : form];
 }
 function degBoxHTML(id) {
-  const S0 = DST[id]; if (!S0) return ''; const { a, form, pron, parse, lem, G } = S0, X = DGT[S.lang] || DGT.en, L = G.deg[lem] || [[], []], A = G.adv[lem] || [[], []], own = degOf(parse), pos = a && !G.own[lem];
+  const S0 = DST[id]; if (!S0) return ''; const { a, form, pron, parse, lem, G } = S0, X = DGT[S.lang] || DGT.en, L = G.deg[lem] || [[], []], A = G.adv[lem] || [[], []], own = degHere(G, lem, parse), pos = a && !G.own[lem];
   if (!L.some(x => x.length) && !A.some(x => x.length)) return a ? adjParHTML(a, form, pron, parse, lem) : '';
   const adv = /(^|· )adverb\b/.test(parse || ''), cur = S0.deg, head = a && a !== 'indecl' ? (a[0].split('|')[0] || a[2].split('|')[0] || lem) : lem;
   const tab = (v, y) => `<button type="button" class="vtab${v === cur ? ' on' : ''}" data-dg="${id}" data-dv="${esc(v)}" aria-pressed="${v === cur}" lang="grc">${esc(y)}</button>`;
-  const row = (nm, h) => h ? `<div class="dgr"><span class="pth">${esc(nm)}:</span> ${h}</div>` : '', me = form && adv ? plainAcc(form).toLowerCase() : null;
-  const line = j => L[j].map(x => tab(x, degName(x))).join(' ') + (A[j].length ? ` <span class="dga">${esc(X.adv)}: ${A[j].map(y => `<span lang="grc"${me && degOf(parse) === 'cs'[j] && plainAcc(y).toLowerCase() === me ? ' class="me"' : ''}>${esc(y)}</span>`).join(', ')}</span>` : '');
-  let h = `<div class="dgs">${row(X.p, pos ? tab('', head) : G.own[lem] ? '' : `<span lang="grc">${esc(lem)}</span>`)}${row(X.c, line(0))}${row(X.s, line(1))}</div>`;
+  const row = (nm, h) => h ? `<div class="dgr"><span class="pth">${esc(nm)}:</span> ${h}</div>` : '', mine = (y, j) => form && adv && own === 'cs'[j] && degLike(form, y);
+  const line = j => L[j].map(x => tab(x, degName(x))).join(' ') + (A[j].length ? ` <span class="dga">${esc(X.adv)}: ${A[j].map(y => `<span lang="grc"${mine(y, j) ? ' class="me"' : ''}>${esc(y)}</span>`).join(', ')}</span>` : '');
+  let h = `<div class="dgs">${row(X.p, pos ? tab('', head) : G.own[lem] || A.flat().includes(lem) ? '' : `<span lang="grc"${form && !own ? ' class="me"' : ''}>${esc(lem)}</span>`)}${row(X.c, line(0))}${row(X.s, line(1))}</div>`;
   const nm = degName(cur), T = cur ? G.tab[nm] : null, k = S.lang === 'ru' ? 1 : S.lang === 'ka' ? 2 : 0;
   if (T) { if (G.gl[nm]) h += `<p class="dgm"><b lang="grc">${esc(nm)}</b> — ${esc(G.gl[nm][k])}</p>`;
     if (cur[0] === '=') h += `<p class="note">${esc(X.own.replace('{l}', cur.slice(1, cur.indexOf(':'))).replace('{p}', head))}</p>`;
-    h += adjParHTML(T, own && !adv && L[own === 's' ? 1 : 0].includes(cur) && S0.pick === cur ? form : null, false, parse, nm); }
-  else if (pos) h += adjParHTML(a, own || adv ? null : form, pron, parse, lem);
+    h += adjParHTML(T, own && !adv && L[own === 's' ? 1 : 0].includes(cur) && S0.pick === cur ? S0.shown : null, false, parse, nm); }
+  else if (pos) h += adjParHTML(a, own ? null : form, pron, parse, lem);
   if (A.some(x => x.length)) h += `<p class="note">${esc(X.no + (L.some(x => x.length) ? ' ' + X.nn : ''))}</p>`;
   return h;
 }
-function degSet(id, o) { const p = degPick(o.G, o.lem, o.form, o.parse), L = o.G.deg[o.lem]; DST[id] = { ...o, pick: p, deg: p || (o.a && !o.G.own[o.lem] ? '' : L ? L[0][0] || L[1][0] || '' : '') }; }
+function degSet(id, o) { const [p, y] = degPick(o.G, o.lem, o.form, o.parse); DST[id] = { ...o, pick: p, shown: y, deg: p }; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-dg]'); if (!b || !DST[b.dataset.dg]) return; const id = b.dataset.dg; DST[id].deg = b.dataset.dv;
   const box = b.closest('.dgbox'); box.innerHTML = degBoxHTML(id); const n = [...box.querySelectorAll('[data-dg]')].find(x => x.dataset.dv === DST[id].deg); if (n) n.focus({ preventScroll: true }); });
-function adjInfo(lem, form, parse, other) {
+// only: the word is an adverb of an entry of its own (μᾶλλον, ἐγγύς): a table only if it has degrees
+function adjInfo(lem, form, parse, other, only) {
   const c0 = CSEQ; Promise.all([loadAdjPro(lem), loadDegs()]).then(([{ a, pron }, G]) => { if (stale(c0)) return;
     const dg = !pron && (G.deg[lem] || G.adv[lem]); if (!a && other && !dg) return other();
-    if (!a && !dg || !$('card').classList.contains('on')) return;
+    if (!a && !dg || only && !dg || !$('card').classList.contains('on')) return;
     if (dg) degSet('pd', { a, form, pron, parse, lem, G });
     curAdj = { a, form, pron, parse, lem, dg: !!dg }; curNoun = null;
     $('par').hidden = false; $('par').textContent = t().par;
@@ -1699,9 +1707,9 @@ function lexEntry(X, i) {
     if (dg) degSet('lnoun', { a, form: null, pron, parse: null, lem, G });
     $('lnoun').innerHTML = `<section class="lexgov lexnoun"><h3>${esc(t().par)}</h3>${dg ? `<div class="dgbox">${degBoxHTML('lnoun')}</div>` : adjParHTML(a, null, pron, null, lem)}</section>`;
   });
-  if (h[2] === 'noun') loadNouns().then(N => {
-    const n = N[lem]; if (!n || !$('lnoun')) return;
-    $('lnoun').innerHTML = `<section class="lexgov lexnoun"><h3>${esc(t().par)}</h3><p class="lexm">${esc(declLabel(lem, n))}</p>${n[3] || n[1] === 'indecl' ? paradigmHTML(n, null) : ''}</section>`;
+  if (h[2] === 'noun') Promise.all([loadNouns(), loadDegs(), loadAdjs()]).then(([N, G, A]) => {
+    const n = N[lem]; if (!n || !$('lnoun')) return; const dg = G.deg[lem] || G.adv[lem]; if (dg) degSet('lnoun', { a: A[lem], form: null, pron: false, parse: 'comparative: (comparative)', lem, G });
+    $('lnoun').innerHTML = `<section class="lexgov lexnoun"><h3>${esc(t().par)}</h3><p class="lexm">${esc(declLabel(lem, n))}</p>${n[3] || n[1] === 'indecl' ? paradigmHTML(n, null) : ''}${dg ? `<div class="dgbox">${degBoxHTML('lnoun')}</div>` : ''}</section>`;
   });
   loadChd().then(C => { if (!C[lem] || !$('lchd')) return; $('lchd').innerHTML = `<p class="lexs"><span class="pth">${esc(CHDH[lg] || CHDH.ru)}:</span> ${esc(C[lem])}</p>`; });
   loadWsm().then(W => { if (!W[lem] || !$('lwsm')) return; wsmHTML(W[lem], $('lwsm')); });

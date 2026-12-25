@@ -2555,23 +2555,23 @@
     "lemming": 16742,
     "morpheus": 16742
    },
-   "commit": "05fd9069",
+   "commit": "a1deb6c8",
    "counts": {
-    "accepted": 456,
+    "accepted": 459,
     "fixed": 0,
-    "found": 456,
+    "found": 459,
     "unresolved": 0
    },
    "data": {
-    "phaedrus.json": "def48b5715ae"
+    "phaedrus.json": "17ebb235df62"
    },
    "date": "2026-12-25",
-   "decisions_sha": "19c71d85f62b",
+   "decisions_sha": "a0b1741b22ee",
    "evidence": "tools/stages/evidence/phaedrus/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "08f9e8a5c2c6",
+   "items_sha": "b2284639d0b7",
    "mode": "delta",
    "producers": [
     {
@@ -2594,7 +2594,7 @@
        "date": "2026-12-25",
        "exit": 0,
        "expected": 16742,
-       "key": "e1b2a58792ea",
+       "key": "7f651335caef",
        "log_sha": "fd4a5fbf83de"
       }
      },
@@ -2606,7 +2606,7 @@
        "sha": "b1d1587adb8c"
       }
      },
-     "run_id": "fbd432c78879",
+     "run_id": "fc2629040df5",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -2634,8 +2634,8 @@
        "date": "2026-12-25",
        "exit": 0,
        "expected": 16742,
-       "key": "69f2bd23a9c9",
-       "log_sha": "41a406bd6381"
+       "key": "7bc9814f353e",
+       "log_sha": "5c86a39dd93c"
       }
      },
      "program": "tools/eval/lemming_six.py",
@@ -2646,7 +2646,7 @@
        "sha": "57219f9125fa"
       }
      },
-     "run_id": "fbd432c78879",
+     "run_id": "fc2629040df5",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -2657,11 +2657,11 @@
      }
     }
    ],
-   "receipt_sha": "a55915e90c66",
-   "reports_confirmed": "2026-12-25T07:57:49",
+   "receipt_sha": "4070b1701efd",
+   "reports_confirmed": "2026-12-25T16:57:42",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "f0efe5029fa6"
+    "tools/token_fixes.tsv": "61eba94ad73f"
    },
    "snapshot": {
     "cards": {
@@ -2781,7 +2781,7 @@
      "249.5": "cad11c7904e0",
      "250.1": "030173d9e89d",
      "250.2": "29b1e403e9b7",
-     "250.3": "c129b7a224a8",
+     "250.3": "2398bfb4e910",
      "250.4": "4ce330365d9f",
      "250.5": "21ff13ee61d9",
      "251.1": "ddce2887082f",
@@ -2943,9 +2943,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "05fd9069",
+   "commit": "a1deb6c8",
    "data": {
-    "phaedrus.json": "def48b5715ae"
+    "phaedrus.json": "17ebb235df62"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/phaedrus/A07.log",
@@ -2956,7 +2956,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "33c2fdffb84f",
+   "log_sha": "e4fde23bff31",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "4486b49d6453"
    },
@@ -3078,7 +3078,7 @@
      "249.5": "cad11c7904e0",
      "250.1": "030173d9e89d",
      "250.2": "29b1e403e9b7",
-     "250.3": "c129b7a224a8",
+     "250.3": "2398bfb4e910",
      "250.4": "4ce330365d9f",
      "250.5": "21ff13ee61d9",
      "251.1": "ddce2887082f",
@@ -5571,9 +5571,9 @@
     "provenance": 16742,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "05fd9069",
+   "commit": "a1deb6c8",
    "data": {
-    "phaedrus.json": "def48b5715ae"
+    "phaedrus.json": "17ebb235df62"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/phaedrus/A09.log",
@@ -5593,7 +5593,7 @@
     "tools/token_select.py": "7a4419426021",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "a0b786c5bfee",
+   "log_sha": "6488a905d2bb",
    "rules": {
     "tools/review_log.tsv": "e1652c721d47"
    },
@@ -5715,7 +5715,7 @@
      "249.5": "cad11c7904e0",
      "250.1": "030173d9e89d",
      "250.2": "29b1e403e9b7",
-     "250.3": "c129b7a224a8",
+     "250.3": "2398bfb4e910",
      "250.4": "4ce330365d9f",
      "250.5": "21ff13ee61d9",
      "251.1": "ddce2887082f",
@@ -11117,21 +11117,21 @@
    "checked": {
     "grammar": 261
    },
-   "commit": "05fd9069",
+   "commit": "a1deb6c8",
    "counts": {
-    "accepted": 341,
+    "accepted": 342,
     "fixed": 0,
-    "found": 341,
+    "found": 342,
     "unresolved": 0
    },
    "data": {
-    "phaedrus.json": "def48b5715ae"
+    "phaedrus.json": "17ebb235df62"
    },
    "date": "2026-12-25",
-   "decisions_sha": "c6987cbfbc37",
+   "decisions_sha": "b8a4bdc059fd",
    "evidence": "tools/stages/evidence/phaedrus/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "53a12c0af0e0",
+   "items_sha": "905a8c6e8fc3",
    "mode": "delta",
    "producers": [
     {
@@ -11166,14 +11166,14 @@
        "sha": "b285b57b9d80"
       }
      },
-     "run_id": "3900b3a565a5",
+     "run_id": "5fefb75da34a",
      "sources": {}
     }
    ],
-   "receipt_sha": "48e822ff4d3b",
-   "reports_confirmed": "2026-12-25T07:57:50",
+   "receipt_sha": "da67fe432fd5",
+   "reports_confirmed": "2026-12-25T16:57:43",
    "rules": {
-    "tools/token_fixes.tsv": "f0efe5029fa6"
+    "tools/token_fixes.tsv": "61eba94ad73f"
    },
    "snapshot": {
     "cards": {
@@ -11293,7 +11293,7 @@
      "249.5": "cad11c7904e0",
      "250.1": "030173d9e89d",
      "250.2": "29b1e403e9b7",
-     "250.3": "c129b7a224a8",
+     "250.3": "2398bfb4e910",
      "250.4": "4ce330365d9f",
      "250.5": "21ff13ee61d9",
      "251.1": "ddce2887082f",
