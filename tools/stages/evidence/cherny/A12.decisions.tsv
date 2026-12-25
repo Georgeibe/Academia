@@ -66,3 +66,5 @@ chg:cards:3:25.1:ff94bc2d8fbb	accepted	tools/stages/card_rules.tsv:πρῶτος
 chg:cards:1:38.3:ae687bcfd090	fixed	tools/token_fixes.tsv:cherny-1|38.3|κἀδικώτατος	card corrected with the degrees of comparison, second part; its word read in the sentence; no grammar detector reports it; AI	8a6c3a8b167e	e3b0c44298fc	155b858561a3
 chg:cards:2:116.2:0d7e829eac98	fixed	tools/token_fixes.tsv:cherny-2|116.2|αἱρετώτερόν	card corrected with the degrees of comparison, second part; its word read in the sentence; no grammar detector reports it; AI	5489cbdc3b57	e3b0c44298fc	155b858561a3
 chg:cards:2:114.10:77781bf78b99	accepted		only the headword of the verbal adjective changed (-τέον → -τέος, tools/lemma_merge.json); parse and member are as before, no grammar detector depends on it; AI	f280cfe51351	e3b0c44298fc	70455db623aa
+chg:cards:2:114.9:e0fda06842ea	accepted		only an accent of ἄν changed after the print; no card changed; AI	e33d06624fe0	e3b0c44298fc	a5b372024b6f
+chg:cards:2:114.10:50f6cb682cf2	fixed	tools/token_fixes.tsv:cherny-2|114.10|μελλητέον	μελλητέον after the print, headword μελλητέος; impersonal, nominative; AI	480dfa2fb641	e3b0c44298fc	a5b372024b6f
