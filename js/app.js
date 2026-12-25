@@ -1489,17 +1489,22 @@ function paradigmHTML(n0, form0) {
   const F = n[3].split('|'), st = n[4], me = form ? plainAcc(form) : null;
   const hasPl = F.slice(5).some(Boolean);
   const A = n[2] === 'mf' ? ART.m.map((x, i) => x === ART.f[i] ? x : `${x}/${ART.f[i]}`) : ART[n[2]], art = i => A ? artSpan(A[i]) : '';
-  const cell = i => F[i] ? `<td class="${st[i] === 'g' || st[i] === 'd' ? 'rc' : ''}${F[i].split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${art(i)}${esc(F[i])}</td>` : '<td>—</td>';
+  // p = only some of the forms of the cell are found, or a noun of two genders in one of them: n[7] = {cell: a mark for each form}; m, f = found in that gender only
+  const X = n[7] || {}, GS = GSH[S.lang] || GSH.en;
+  const parts = (w, i) => { const o = X[i] || ''; return w.split('/').map((y, k) => o[k] === 'g' ? `<span class="rc">${esc(y)}</span>` : o[k] === 'm' || o[k] === 'f' ? `${esc(y)}<sup class="ev">${esc(GS[o[k]])}</sup>` : esc(y)).join('/'); };
+  const mfx = i => /[mf]/.test(X[i] || '');
+  const cell = i => F[i] ? `<td class="${st[i] === 'g' || st[i] === 'd' ? 'rc' : st[i] === 'p' ? 'pt' : ''}${F[i].split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${art(i)}${st[i] === 'p' ? parts(F[i], i) : esc(F[i])}</td>` : '<td>—</td>';
   // a model dual (grey) only where the noun has both numbers, and in a case that the table has: not for Ἅιδης or δικαιότης; a dual that is attested, or that stands in the text, is always shown
   const ds = n[6] || '', dI = [0, 1, 1, 0, 0], both = F.slice(0, 5).some(Boolean) && hasPl, D0 = n[5] ? n[5].split('|') : [];
   const dst = c => ds.length === 5 ? ds[c] : ds[dI[c]];
   const dw = c => { const w = D0[dI[c]]; return w && (dst(c) !== 'g' || plainAcc(w) === me || both && (F[c] || F[c + 5])) ? w : ''; };
   const DU = [0, 1, 2, 3, 4].some(dw);
-  const dcell = c => { const w = dw(c); return w ? `<td class="${dst(c) === 'g' ? 'rc' : ''}${plainAcc(w) === me ? ' me' : ''}">${artSpan(c === 4 ? 'ὦ' : dI[c] ? 'τοῖν' : 'τὼ')}${esc(w)}</td>` : '<td>—</td>'; };
+  const dcell = c => { const w = dw(c); return w ? `<td class="${dst(c) === 'g' ? 'rc' : ''}${plainAcc(w) === me ? ' me' : ''}">${artSpan(c === 4 ? 'ὦ' : dI[c] ? 'τοῖν' : 'τὼ')}${dst(c) === 'p' ? parts(w, 10 + c) : esc(w)}</td>` : '<td>—</td>'; };
   let h = `<table><tr><th></th><th>${esc(t().sg)}</th>${hasPl ? `<th>${esc(t().pl)}</th>` : ''}${DU ? `<th>${esc(t().du)}</th>` : ''}</tr>`;
   for (let c = 0; c < 5; c++) h += `<tr><th>${esc(t().cases[c])}</th>${cell(c)}${hasPl ? cell(c + 5) : ''}${DU ? dcell(c) : ''}</tr>`;
   h += '</table>';
-  if (st.includes('g') || [0, 1, 2, 3, 4].some(c => dw(c) && dst(c) === 'g')) h += `<p class="note">${esc(t().recon)}</p>`;
+  if (/class="rc/.test(h) && (st.includes('g') || [0, 1, 2, 3, 4].some(c => dw(c) && 'gp'.includes(dst(c))) || /<span class="rc/.test(h))) h += `<p class="note">${esc(t().recon)}</p>`;
+  if (Object.keys(X).some(i => mfx(i) && (i < 10 || dw(i - 10)))) h += `<p class="note">${esc(SHARED.g[S.lang] || SHARED.g.en)}</p>`;
   if (st.includes('d')) h += `<p class="note">${esc(t().dictf)}</p>`;
   return h;
 }

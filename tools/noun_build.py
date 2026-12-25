@@ -1,3 +1,4 @@
+# The first generator of data/nouns.json (November 2026). Not run any more: the tables are corrected since by tools/table_fixes.tsv and tools/nominal_tables.tsv. Its marks plain/grey are not by the rule; after any rebuild tools/noun_evidence.py writes them (its --check runs in tools/check.sh).
 import json, glob, sys, collections
 sys.path.insert(0,'/tmp/nouns')
 from gen import *

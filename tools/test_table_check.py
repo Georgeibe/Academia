@@ -43,6 +43,44 @@ for l, g, i, want, no in (('ἐγώ', 0, 1, 'μου', 'μοῦ'), ('ἐγώ', 0,
 for l, g, want in (('ἐγώ', 0, ['νώ', 'νῷν']), ('σύ', 0, ['σφώ', 'σφῷν']), ('οὗτος', 1, ['τούτω', 'τούτοιν']), ('τις', 0, ['τινέ', 'τινοῖν']), ('τίς', 0, ['τίνε', 'τίνοιν']), ('ὅς', 0, ['ὥ', 'οἷν']), ('ἀλλήλων', 0, ['ἀλλήλω', 'ἀλλήλοιν'])): ok(f'dual of {l}: {P_[l][7][g]}', P_[l][7][g].split('|') == want)
 for l in ('ἑαυτοῦ', 'ἐμαυτοῦ', 'σεαυτοῦ', 'ἕ', 'σφεῖς', 'νιν', 'μιν', 'δεῖνα'): ok(f'{l} has no dual', len(P_[l]) == 7)
 ok('οὐδείς, μηδείς: marked as pronouns (no article), but without a dual', all(len(A_[l]) > 7 and not any(x.strip('|') for x in A_[l][7]) for l in ('οὐδείς', 'μηδείς')))
+# what is found of each noun form (tools/noun_evidence.py): the same letters in another cell, or of another word, prove nothing. Tables made here, evidence made here; then the real ones
+import noun_evidence as ne, collections as co, copy
+def world(cards, corp, **k):
+    for f in (ne.cards, ne.corpus, ne.refused, ne.other, ne.twins, ne.given): f.cache_clear()
+    keep = {x: getattr(ne, x) for x in ('cards', 'corpus', 'refused', 'other', 'twins', 'given')}
+    ne.cards = lambda: co.defaultdict(co.Counter, {q: co.Counter({w: 1 for w in v}) for q, v in cards.items()}); ne.corpus = lambda: corp; ne.refused = lambda: k.get('no', set()); ne.other = lambda: k.get('names', {}); ne.twins = lambda: k.get('twins', {}); ne.given = lambda: k.get('given', set())
+    return keep
+def back(keep):
+    for x, f in keep.items(): setattr(ne, x, f)
+DW = [2, 'δῶρον', 'n', 'δῶρον|δώρου|δώρῳ|δῶρον|δῶρον|δῶρα|δώρων|δώροις|δῶρα|δῶρα', 'a' * 10, 'δώρω|δώροιν', 'aa']; EV_ = lambda *a: {x: [1, 0, ''] for x in a}
+for name, l, v, cards_, corp_, kw, want in (
+    ('accusative of a neuter is no nominative and no vocative', 'δῶρον', DW, {}, {'δῶρον': EV_('sna|δῶρον')}, {}, ('gggagggggg', 'ggggg', {})),
+    ('nominative is no vocative', 'δῶρον', DW, {('δῶρον', 5): [('δῶρα', 'n')]}, {}, {}, ('gggggagggg', 'ggggg', {})),
+    ('dual: genitive is no dative', 'δῶρον', DW, {}, {'δῶρον': EV_('dng|δώροιν')}, {}, ('gggggggggg', 'gaggg', {})),
+    ('another lemma', 'δῶρον', DW, {}, {'δωρεά': EV_('sna|δῶρον')}, {}, ('gggggggggg', 'ggggg', {})),
+    ('another gender', 'δῶρον', DW, {('δῶρον', 0): [('δῶρον', 'm')]}, {'δῶρον': EV_('sma|δῶρον')}, {}, ('gggggggggg', 'ggggg', {})),
+    ('another accent, another breathing', 'δῶρον', DW, {('δῶρον', 0): [('δώρον', 'n')]}, {}, {}, ('gggggggggg', 'ggggg', {})),
+    ('grave and the second accent before an enclitic are the same form', 'δῶρον', DW, {('δῶρον', 0): [('δῶρόν', 'n')]}, {}, {}, ('aggggggggg', 'ggggg', {})),
+    ('a capital at the beginning of a sentence', 'δῶρον', DW, {('δῶρον', 0): [('Δῶρον', 'n')]}, {}, {}, ('aggggggggg', 'ggggg', {})),
+    ('an elided form proves none', 'δῶρον', DW, {('δῶρον', 5): [('δῶρ’', 'n')]}, {}, {}, ('gggggggggg', 'ggggg', {})),
+    ('refused after reading', 'δῶρον', DW, {}, {'δῶρον': EV_('sna|δῶρον')}, {'no': {('δῶρον', 3, 'δῶρον')}}, ('gggggggggg', 'ggggg', {})),
+    ('one of two forms in a cell', 'θάλασσα', [1, '', 'f', 'θάλαττα/θάλασσα|||||||||', '-' * 10], {('θάλασσα', 0): [('θάλασσα', 'f')]}, {}, {}, ('p---------', '-----', {'0': 'ga'})),
+    ('both forms of a cell', 'θάλασσα', [1, '', 'f', 'θάλαττα/θάλασσα|||||||||', '-' * 10], {('θάλασσα', 0): [('θάλασσα', 'f'), ('θάλαττα', 'f')]}, {}, {}, ('a---------', '-----', {})),
+    ('two genders: found as a feminine only', 'ὄνος', [2, 'λόγος', 'mf', 'ὄνος|||||||||', '-' * 10], {('ὄνος', 0): [('ὄνος', 'f')]}, {}, {}, ('p---------', '-----', {'0': 'f'})),
+    ('two genders: found in both', 'ὄνος', [2, 'λόγος', 'mf', 'ὄνος|||||||||', '-' * 10], {('ὄνος', 0): [('ὄνος', 'f'), ('ὄνος', 'm')]}, {}, {}, ('a---------', '-----', {})),
+    ('homonyms of one gender: a corpus that does not part them proves neither', 'ἔφοδος²', [2, 'λόγος', 'm', 'ἔφοδος|||||||||', '-' * 10], {}, {'ἔφοδος': EV_('smn|ἔφοδος')}, {'twins': {'ἔφοδος²': {'m'}}}, ('g---------', '-----', {})),
+    ('homonyms of two genders: each has its own', 'ἔφοδος²', [2, 'λόγος', 'm', 'ἔφοδος|||||||||', '-' * 10], {}, {'ἔφοδος': EV_('smn|ἔφοδος')}, {'twins': {'ἔφοδος²': {'f'}}}, ('a---------', '-----', {})),
+    ('a plural of another gender: σῖτα', 'σῖτος', [2, 'λόγος', 'm', '|||||σῖτα||||', '-' * 10], {('σῖτος', 5): [('σῖτα', 'n')]}, {}, {}, ('-----a----', '-----', {})),
+    ('movable ν in the dative plural', 'φύλαξ', [3, '-κ-', 'm', '|||||||φύλαξι||', '-' * 10], {('φύλαξ', 7): [('φύλαξιν', 'm')]}, {}, {}, ('-------a--', '-----', {})),
+    ('movable ν nowhere else', 'πόλις', [3, '', 'f', '||||πόλι|||||', '-' * 10], {('πόλις', 4): [('πόλιν', 'f')]}, {}, {}, ('----g-----', '-----', {})),
+    ('given by a dictionary, found in no text', 'ὤψ', [3, '', 'f', 'ὤψ|||||||||', '-' * 10], {}, {}, {'given': {('ὤψ', 0)}}, ('d---------', '-----', {}))):
+    k_ = world(cards_, corp_, **kw); g_ = ne.marks(l, v); back(k_); ok(f'evidence, {name}: {g_}, expected {want}', g_ == want)
+r = subprocess.run([sys.executable, os.path.join(ne.R, 'tools', 'noun_evidence.py'), '--check'], capture_output=True, text=True); ok('every mark of data/nouns.json is the one the evidence gives (noun_evidence.py --check): ' + r.stdout[-300:], r.returncode == 0)
+real = json.load(open(os.path.join(ne.R, 'data', 'nouns.json'), encoding='utf8'))
+for l, at, wrong in (('λόγος', 0, 'g'), ('δαίμων', 9, 'a'), ('θάλασσα', 4, 'a'), ('ὄνος', 0, 'a')):      # a mark set wrong by hand, or brought back by an old program, is found
+    v = copy.deepcopy(real[l]); was = v[4][at]; v[4] = v[4][:at] + wrong + v[4][at + 1:]; ok(f'{l}, cell {at}: {was} set to {wrong} is noticed', was != wrong and ne.entry(l, v) != v and ne.entry(l, v) == real[l])
+old = [*real['λόγος'][:4], 'a' * 10, real['λόγος'][5], 'aa']; ok('an entry in the old form (one mark for two cases of the dual) is brought to the rule', ne.entry('λόγος', old) == real['λόγος'])
+ok('no refused evidence without place and ground', all(len(x) >= 6 and x[3].strip() and x[4].strip() for x in ne.ROW('noun_evidence_fixes.tsv')))
 # third stage (nominal-paradigms-3, December 25, 2026): no word of the texts is left without a table or a note; defective words get no invented cells
 N_ = T.n; al = lambda v: [x for g in v[:3] for x in g.split('|') if x]
 ok('every noun, adjective, pronoun and numeral of the texts has a table or a note', [r for f in sorted(os.listdir(os.path.join(H, '..', 'data'))) if f.endswith('.json') and t.J(f).__class__ is dict and 'W' in t.J(f) and 'pages' in t.J(f) for r in t.check(f[:-5], T)[1] if r[6] == 'NOTABLE' and not r[5].startswith('verb')] == [])
@@ -85,7 +123,7 @@ bad = sorted({l for l, v in [(l, v[3] + '|' + (v[5] if len(v) > 5 else '')) for 
 bad = [(l, x) for l, x in cells if re.search('[κγχπβφτδθ]σι$', st(x))]; ok(f'no stop before the -σι of the dative plural (γάλαξι, not γάλακσι; Smyth 97-98): {bad[:5]}', not bad)
 bad = []
 for l, v in N.items():      # the dual against the plural of the same table: third declension like the nominative plural without -ς; contracted first declension -ᾶ, second -ώ
-    if len(v) < 6: continue
+    if len(v) < 6 or not v[5]: continue
     d0 = v[5].split('|')[0].split('/'); np = [x for x in v[3].split('|')[5].split('/') if x]
     if v[0] == 3 and np and all(x.endswith('ες') for x in np[:1]) and np[0][:-1] not in d0: bad.append((l, v[5], np))
     if v[0] == 1 and np and np[0].endswith('αῖ') and col(v[3], 0)[0][-1:] in 'ῆᾶ' and not d0[0].endswith('ᾶ'): bad.append((l, v[5], np))

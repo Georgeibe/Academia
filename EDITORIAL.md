@@ -246,6 +246,7 @@ Kept apart, and named by its own word in every table of evidence and report; the
 | known to a morphological analyser | Morpheus, Lemming: a program that makes forms by rule. It supports a form, it does not attest it; its silence is no proof of an error |
 | unconfirmed proposal of an AI | said so; never entered as a decision with a source |
 
+- In the tables of nouns each cell, each form in a cell, each case of the dual and each gender of a noun of two genders needs its own evidence (`tools/noun_evidence.py`; 25 December 2026): a neuter accusative does not attest the nominative, a nominative not the vocative. A namesake is the same name; another word of the same letters is not the same noun. An automatic tag is evidence only where the form fits one cell of one word, else the sentence is read.
 - A source that cannot be opened is reported as not accessible; the question stays open or BLOCKED. No paragraph number, page or entry is ever supplied by guess.
 - A line that cites a source not opened says so («not opened»), or does not cite it.
 - An OCR text of a page is read for finding, not for proof (§4, `references/textual-criticism.md`).
