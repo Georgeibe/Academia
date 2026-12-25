@@ -33,3 +33,11 @@ Four AI readers, none of them the author, read all the tables; 39 forms had been
 ## 5. Outside this task, registered in TODO.md
 - **Plain and grey in the older tables (row 40).** The strict rule (plain only if the form is attested in this very cell) holds for the 554 lines of `nominal_tables.tsv` and not for the rest. Measured against GLAUx (Attic prose) and our cards: of the cells shown plain, 4,459 of adjectives (1,569 lemmas) and 2,191 of nouns (1,633 lemmas) are not attested in that cell, only their spelling elsewhere: ἱμάτια as a vocative, κάθαρμα nominative, ἀζήμιος feminine, πωλική vocative, μακαρίοις neuter. And 1,032 + 5,128 cells are grey though attested: ὄκνους, συνθήκης, ὀδόντες, πρεσβευτῶν, λαμπραί.
 - **Verbal adjectives in -τέος (row 41).** 148 older tables give three genders and ten cells; 118 of these words stand in our texts only in the neuter singular, and those of verbs that take no accusative have no personal construction at all (Smyth 2151–2152): βιωτέος, φιλοψυχητέος.
+
+## 6. After an external audit of ca5de26f (25 December 2026)
+The audit found, and it was reproduced: in 96 adjectives of two endings the masculine and the feminine of one spelling have different marks (210 cells: 180 found as masculine only, 30 as feminine only), and the common column m./f. showed the mark of the masculine. The dual had the same fault twice: 7 cells of the common column, and one mark for two cases.
+- The data keep every gender apart, as before; the dual now has a mark for each case (the evidence of a nominative is none for the accusative).
+- The common column stays; a small m., f. or case name after the form says where it was found, with a sentence under the table. Nothing found: grey; everything found: plain.
+- Pronouns: τίς, τις, οὔτις have one column for m. and f.; the sources of the parses do not tell the genders apart there, and the table says so. Pronouns with three columns and those without gender are not concerned.
+- Cases that look alike (nominative and vocative, nominative and accusative of the neuter) have cells of their own, each with its own mark.
+- Found on the way: the card of φιλόφρων had no table at all, because the entry, shared with φιλοφρόνως, is called an adverb. The table now follows the parse of the word: 207 cards (116 had no table, 91 the table of the noun for an adjective or the reverse).

@@ -324,6 +324,59 @@ async def features(b, vw, name):
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the table makes the page wider than the screen')
         await pg.screenshot(path=f'/tmp/w9/{word}_{vw[0]}.png') if os.environ.get('SHOT') else None
         await pg.keyboard.press('Escape')
+    # the table follows the parse of the word, not the part of speech of an entry shared with another word: ἕως "dawn" beside the conjunction; ἱκανός beside its adverb; πρεσβύτατοι without an adjective's table keeps that of the noun
+    for route, word, need in (('#anabasis-2-4', 'ἕως', 'ἕῳ'), ('#sophist-243', 'ἀρχηγοῦ', 'ἀρχηγοῖς'), ('#anabasis-3-3', 'πρεσβύτατοι', 'πρέσβεις')):
+        await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
+        if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
+        if await pg.locator('#par').is_hidden(): F(f'{word}: no button for the table'); continue
+        await pg.locator('#par').click(); await pg.wait_for_timeout(700); box = await pg.locator('#pd').inner_text(); await pg.keyboard.press('Escape')
+        if need not in box: F(f'{word}: not the table of this word: {box[:80]!r}')
+        if word == 'ἀρχηγοῦ' and 'n.' not in box: F('ἀρχηγοῦ: an adjective here, but the table is the noun’s')
+    # one cell for two genders (m./f.) or two cases (the dual): each says for itself what was found. All tables of data/adjs.json and data/prons.json, the cells of the page against the marks of the data
+    TT_ = {f: json.load(open(os.path.join(ROOT, 'data', f + '.json'), encoding='utf8')) for f in ('adjs', 'prons')}
+    def said_(a):
+        '''what each cell must show, from the data alone: '' all found, 'rc' none, else the names of what was found'''
+        k, F = a[6], [x.split('|') for x in a[:3]]; cols = [[('x', 0)]] if k == 2 else [[('m.', 0), ('f.', 1)], [('n.', 2)]] if k == 1 else [[('m.', 0)], [('f.', 1)], [('n.', 2)]]; D = [x.split('|') for x in a[7]] if len(a) > 7 else None
+        cols = [c for c in cols if any(F[c[0][1]]) or D and len(a[7][c[0][1]]) > 1]; out = []; cn = ('nom.', 'gen.', 'dat.', 'acc.', 'voc.')
+        one = lambda c, g: [(n, q) for n, q in c if not (c is not None and len(c) > 1 and g(q) != g(0))]
+        def lab(S):
+            ok = [x for x in S if x[2] == 'a']
+            if len(ok) in (0, len(S)): return '' if ok else 'rc'
+            G_, C_ = {x[0] for x in S}, {x[1] for x in S}
+            if len(C_) == 1: return ', '.join(x[0] for x in ok)
+            if len(G_) == 1: return ', '.join(cn[x[1]] for x in ok)
+            return ', '.join(n + ('' if len(o) == len(C_) else ' ' + ' '.join(cn[x[1]] for x in o)) for n in dict.fromkeys(x[0] for x in S) for o in [[x for x in ok if x[0] == n]] if o)
+        for off in (0, 5):
+            for c in range(5):
+                if any(F[q[0][1]][off + c] for q in cols):
+                    for q in cols: out.append('-' if not F[q[0][1]][off + c] else lab([(n, c, a[3 + g][off + c]) for n, g in one(q, lambda g: F[g][off + c])]))
+        if D and any(any(x) for x in D):
+            none = not any(any(f) for f in F)
+            for k_, cs in ((0, (0, 3)), (1, (1, 2))):
+                cs = [c for c in cs if none or any(f[c] or f[c + 5] for f in F)]
+                for q in cols: out.append('-' if not D[q[0][1]][k_] else lab([(n, c, a[8][g][c]) for n, g in one(q, lambda g: D[g][k_]) for c in cs]))
+        return out
+    seen_ = await pg.evaluate('''T => Object.fromEntries(Object.entries(T).map(([f, X]) => [f, Object.fromEntries(Object.entries(X).filter(([l, a]) => Array.isArray(a)).map(([l, a]) => { const d = document.createElement('div'); d.innerHTML = adjParHTML(a, null, f === 'prons', null, l);
+        return [l, { c: [...d.querySelectorAll('td')].map(x => { const s = x.querySelector('sup.ev'); return x.textContent === '—' ? '-' : x.classList.contains('rc') ? 'rc' : s ? s.textContent : ''; }), n: [...d.querySelectorAll('.note')].map(x => x.textContent).join(' ') }]; }))]))''', TT_)
+    n_ = 0
+    for f_ in TT_:
+        for l_, a_ in TT_[f_].items():
+            if not isinstance(a_, list): continue
+            w_, g_ = said_(a_), seen_[f_][l_]; part_ = any(x not in ('', 'rc', '-') for x in w_); n_ += sum(x in ('m.', 'f.') for x in w_)
+            if g_['c'] != w_: F(f'{f_} {l_}: the page says {g_["c"]}, the data {w_}')
+            if part_ != ('found in the corpus only' in g_['n']) or ('rc' in w_) != ('reconstructed from the pattern' in g_['n']): F(f'{f_} {l_}: the note under the table does not fit its cells')
+    if n_ < 100: F(f'only {n_} cells of adjectives of two endings are found in one gender only: the test sees nothing')
+    for bad_, need_ in ((['ἄδικος' + '|' * 9, 'ἄδικος' + '|' * 9, '|' * 9, 'a---------', 'g---------', '----------', 1], 'm.'), (['ἄδικος' + '|' * 9, 'ἄδικος' + '|' * 9, '|' * 9, 'g---------', 'a---------', '----------', 1], 'f.'), (['ἄδικος' + '|' * 9, 'ἄδικος' + '|' * 9, '|' * 9, 'a---------', 'a---------', '----------', 1], None)):
+        g_ = await pg.evaluate("a => { const d = document.createElement('div'); d.innerHTML = adjParHTML(a, null, false, null, 'x'); const s = d.querySelector('sup.ev'); return s && s.textContent; }", bad_)
+        if g_ != need_: F(f'two genders in one cell: {g_}, expected {need_}')
+    await pg.goto(BASE + '#memorabilia-3-1'); await pg.wait_for_selector('#text .w')      # φιλόφρων: nominative found only as a feminine, accusative only as a masculine
+    if not await click_word(pg, 'φιλόφρονά'): F('X. Mem. 3.1: φιλόφρονά not found')
+    else:
+        await pg.locator('#par').click(); await pg.wait_for_timeout(700); r_ = [x.strip() for x in await pg.locator('#pd td:not(.rc):has(sup.ev)').all_inner_texts()]
+        if r_ != ['ὁ, ἡ φιλόφρωνf.', 'τὸν, τὴν φιλόφροναm.']: F(f'φιλόφρων: {r_}')
+        if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F('φιλόφρων: the table makes the page wider than the screen')
+        await pg.screenshot(path=f'/tmp/w9/philophron_{vw[0]}.png') if os.environ.get('SHOT') else None
+        await pg.keyboard.press('Escape')
     # which of two forms of a cell is marked (proForm): by rules for the very lemma, never by cutting off letters; null = the whole cell
     PF = [('ἔμοιγε', 'ἐγώ', 'ἐμοί/μοι', 'ἐμοί'), ('ἔμοιγ’', 'ἐγώ', 'ἐμοί/μοι', 'ἐμοί'), ('ἔμεγε', 'ἐγώ', 'ἐμέ/με', 'ἐμέ'), ('κἄμ’', 'ἐγώ', 'ἐμέ/με', 'ἐμέ'), ('σοίγε', 'σύ', 'σοί/σοι', 'σοί'), ('σὲ', 'σύ', 'σέ/σε', 'σέ'), ('σε', 'σύ', 'σέ/σε', 'σε'), ('σ’', 'σύ', 'σέ/σε', None), ('τοι', 'σύ', 'σοί/σοι', None),
           ('ἄττ’', 'τις', 'τινά/ἄττα', 'ἄττα'), ('ἅττ’', 'ὅστις', 'ἅτινα/ἅττα', 'ἅττα'), ('ὅτιπερ', 'ὅστις', 'ὅ τι/ὅτι', 'ὅτι'), ('ἕθεν', 'ἕ', 'οὗ/οὑ', None), ('ἔμοιγε', 'ἐμός', 'ἐμοί/μοι', None), ('ὅγε', 'ὅς', 'ὅ/ὅν', None), ('λόγε', 'ἐγώ', 'ἐμοί/μοι', None)]
