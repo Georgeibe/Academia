@@ -1540,29 +1540,29 @@
     "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/eval/lemming_six_flag.py": "e48ece1d3076",
     "tools/morph_check.py": "513eea9446d2",
-    "tools/token_select.py": "7a4419426021"
+    "tools/token_select.py": "a7fb40c01558"
    },
    "checked": {
     "lemming": 9578,
     "morpheus": 9578
    },
-   "commit": "15259474",
+   "commit": "d7925617",
    "counts": {
-    "accepted": 314,
+    "accepted": 334,
     "fixed": 0,
-    "found": 314,
+    "found": 334,
     "unresolved": 0
    },
    "data": {
-    "symposium.json": "647a5ffb0eba"
+    "symposium.json": "c70c58935e8d"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "355b5863b370",
+   "date": "2026-12-25",
+   "decisions_sha": "c13c3753f0fa",
    "evidence": "tools/stages/evidence/symposium/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "fe5130bff5ca",
+   "items_sha": "44bd0b15b659",
    "mode": "delta",
    "producers": [
     {
@@ -1582,10 +1582,10 @@
       "symposium": {
        "checked": 9578,
        "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/symposium.json /tmp/anagnosis_stages/371493dc878c/symposium/A06/symposium/morph.tsv",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 9578,
-       "key": "7ce432ac08c0",
+       "key": "35ed94d16ca6",
        "log_sha": "2edddbcafd4a"
       }
      },
@@ -1597,7 +1597,7 @@
        "sha": "2173b197df74"
       }
      },
-     "run_id": "75239fc1e64e",
+     "run_id": "a9a694bb26eb",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -1622,10 +1622,10 @@
       "symposium": {
        "checked": 9578,
        "cmd": "LEMSIX_TEXTS=symposium LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/symposium/A06/symposium/lem.tsv && LEMSIX_TEXTS=symposium LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/symposium/A06/symposium/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/symposium/A06/symposium/lem.tsv /tmp/anagnosis_stages/371493dc878c/symposium/A06/symposium/lem_flagged.tsv",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 9578,
-       "key": "c331b0ed2a1f",
+       "key": "a1b1f7c4de04",
        "log_sha": "fc23aa571840"
       }
      },
@@ -1637,7 +1637,7 @@
        "sha": "0e165b1952aa"
       }
      },
-     "run_id": "75239fc1e64e",
+     "run_id": "a9a694bb26eb",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -1648,8 +1648,8 @@
      }
     }
    ],
-   "receipt_sha": "a46b1a92a9dc",
-   "reports_confirmed": "2026-12-24T11:54:03",
+   "receipt_sha": "18657574f7ba",
+   "reports_confirmed": "2026-12-25T19:21:15",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "53b37d786daf"
@@ -1779,7 +1779,7 @@
      "4.9": "3221d2c94883",
      "5.1": "910a703a69ec",
      "5.10": "1824fef7fe88",
-     "5.2": "05d7b69d9d16",
+     "5.2": "deb6940ab884",
      "5.3": "4ad7b35e94b3",
      "5.4": "6d570b1d474d",
      "5.5": "fd644af0959d",
@@ -1810,7 +1810,7 @@
      "8.14": "6a8e7f79a0b8",
      "8.15": "539e8619c5cf",
      "8.16": "4a769eff0eab",
-     "8.17": "59c08a1e43a7",
+     "8.17": "7e9c749d3bca",
      "8.18": "77a3d87d22c8",
      "8.19": "0bc0e2d6460e",
      "8.2": "1960d638ee97",
@@ -1846,8 +1846,8 @@
      "8.8": "9de8bc49519d",
      "8.9": "96f1e5f1f9cd",
      "9.1": "49fcd3715233",
-     "9.2": "bc4f652cc1ed",
-     "9.3": "2c4d7b402ba5",
+     "9.2": "34229bc258fd",
+     "9.3": "e957b67b0787",
      "9.4": "fc3d41e5d6da",
      "9.5": "f39f96f71196",
      "9.6": "b231380378a2",
@@ -3683,7 +3683,7 @@
     "provenance": 9578,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "2b2470e5",
+   "commit": "d7925617",
    "data": {
     "symposium.json": "c70c58935e8d"
    },
@@ -3705,7 +3705,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "bd730c20aa02",
+   "log_sha": "a392efaf5b9b",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -4109,7 +4109,7 @@
    },
    "status": "FAIL",
    "type": "auto",
-   "why": "441043 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19509 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nFAIL sophis"
+   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nFAIL cyropa"
   },
   "A10": {
    "algo": {
@@ -4129,14 +4129,14 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 11104
    },
-   "commit": "2b2470e5",
+   "commit": "d7925617",
    "data": {
-    "symposium.json": "21238630b871"
+    "symposium.json": "c70c58935e8d"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/symposium/A10.log",
    "exits": {
-    "python3 tools/test_alt_forms.py": 1,
+    "python3 tools/test_alt_forms.py": 0,
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
@@ -4145,7 +4145,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "07f3e61ea738",
+   "log_sha": "92b96fb57c1f",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -5603,9 +5603,9 @@
      "9.7": "0e32957de102"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "WARN no declension table: 9 nouns (ΣΩ βῆτα εἶ νῦ σῖγμα ω̅ ἰῶτα ὀνησίπολις…), 9 adjectives (Χαλκιδεύς δεῖνα μιν νιν οὔτις πλησίος ἀδάμας ἰπνοπλάθος…)\nWARN syntax: 13 marks not reviewed yet, e.g. yanzina|2.8|πονεῖν#1|art_inf, yanzina|5.19|σιγᾶν#1|hoste_inf, yanzina|5.20|ἀκούειν#1|hoste_inf (list: pyth"
+   "why": ""
   },
   "A11": {
    "algo": {
@@ -7502,21 +7502,21 @@
    "checked": {
     "grammar": 196
    },
-   "commit": "15259474",
+   "commit": "d7925617",
    "counts": {
-    "accepted": 163,
+    "accepted": 167,
     "fixed": 0,
-    "found": 163,
+    "found": 167,
     "unresolved": 0
    },
    "data": {
-    "symposium.json": "647a5ffb0eba"
+    "symposium.json": "c70c58935e8d"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "154c806382c9",
+   "date": "2026-12-25",
+   "decisions_sha": "66fabe7292a1",
    "evidence": "tools/stages/evidence/symposium/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "58a944dcd26d",
+   "items_sha": "1f380de81d48",
    "mode": "delta",
    "producers": [
     {
@@ -7536,7 +7536,7 @@
       "symposium": {
        "checked": 196,
        "cmd": "python3 tools/detect_grammar.py symposium",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 196,
        "key": null,
@@ -7551,12 +7551,12 @@
        "sha": "339d84118a13"
       }
      },
-     "run_id": "05618e2b2e95",
+     "run_id": "08eb2543b046",
      "sources": {}
     }
    ],
-   "receipt_sha": "4dce73ce716a",
-   "reports_confirmed": "2026-12-24T11:54:04",
+   "receipt_sha": "fe98bfd16dfd",
+   "reports_confirmed": "2026-12-25T19:21:15",
    "rules": {
     "tools/token_fixes.tsv": "53b37d786daf"
    },
@@ -7685,7 +7685,7 @@
      "4.9": "3221d2c94883",
      "5.1": "910a703a69ec",
      "5.10": "1824fef7fe88",
-     "5.2": "05d7b69d9d16",
+     "5.2": "deb6940ab884",
      "5.3": "4ad7b35e94b3",
      "5.4": "6d570b1d474d",
      "5.5": "fd644af0959d",
@@ -7716,7 +7716,7 @@
      "8.14": "6a8e7f79a0b8",
      "8.15": "539e8619c5cf",
      "8.16": "4a769eff0eab",
-     "8.17": "59c08a1e43a7",
+     "8.17": "7e9c749d3bca",
      "8.18": "77a3d87d22c8",
      "8.19": "0bc0e2d6460e",
      "8.2": "1960d638ee97",
@@ -7752,8 +7752,8 @@
      "8.8": "9de8bc49519d",
      "8.9": "96f1e5f1f9cd",
      "9.1": "49fcd3715233",
-     "9.2": "bc4f652cc1ed",
-     "9.3": "2c4d7b402ba5",
+     "9.2": "34229bc258fd",
+     "9.3": "e957b67b0787",
      "9.4": "fc3d41e5d6da",
      "9.5": "f39f96f71196",
      "9.6": "b231380378a2",

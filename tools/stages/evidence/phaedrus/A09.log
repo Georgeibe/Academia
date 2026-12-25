@@ -1,23 +1,8 @@
 == builtin provenance: ok (16742 objects)
 == python3 tools/test_provenance.py: exit 1
-Traceback (most recent call last):
-  File "/tmp/phil/tools/test_provenance.py", line 73, in <module>
-    want, got = _conf(t, D), {i for a, b in D.get('AR', []) for i in range(a - 1, b)}; nread += len(got)
-                ~~~~~^^^^^^
-  File "/tmp/phil/tools/test_provenance.py", line 68, in _conf
-    def _conf(t, D): E_ = _c.evaluate(t, D) if os.path.exists(_c.ledger(t)) else {}; return {i for k, _, a, b in _c.sections(D) if E_.get(k, {}).get('state') == 'confirmed' for i in range(a, b)}
-                          ~~~~~~~~~~~^^^^^^
-  File "/tmp/phil/tools/card_read.py", line 408, in evaluate
-    if len(r) != 13: continue
-    
-  File "/tmp/phil/tools/card_read.py", line 341, in kept
-    t = open(a, encoding='utf8').read(); j = judge_third(m, t) if 'third' in m else judge(m, m['key_cards'], t)
-                                                                                    ~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/phil/tools/card_read.py", line 241, in judge
-    E, props, left, F, seen, on = [], [], [], {}, {}, {}; L = [(i, l.rstrip('\r').split('\t')) for i, l in enumerate(text.lstrip('\ufeff').split('\n'), 1) if l.strip()]; K = codes(); S = m['S']; got = {}
-                                                                                                                                                                              ~~~~~^^
-  File "/tmp/phil/tools/card_read.py", line 170, in codes
-    m = re.search(r'const SXF = \{(.*?)\};', open(os.path.join(R, 'js', 'app.js'), encoding='utf8').read(), re.S); return set(re.findall(r'(\w+): *\'', m[1]))
-                                                                                                                                                        ~^^^
-TypeError: 'NoneType' object is not subscriptable
+441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)
+19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status
+FAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)
+FAIL cyropaedia-2: reading by AI shown for 232 words without proof, not shown for 0 (rerun tools/provenance.py)
+provenance: selector cases and 2501 token_fixes lines with #n / previous word; FAIL: 2
 

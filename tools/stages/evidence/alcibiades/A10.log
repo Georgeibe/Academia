@@ -1,4 +1,4 @@
-== builtin syntax: ok (11896 objects)
+== builtin syntax: ok (11895 objects)
 == python3 tools/test_data.py: exit 0
 WARN no declension table: 9 nouns (ΣΩ βῆτα εἶ νῦ σῖγμα ω̅ ἰῶτα ὀνησίπολις…), 9 adjectives (Χαλκιδεύς δεῖνα μιν νιν οὔτις πλησίος ἀδάμας ἰπνοπλάθος…)
 WARN syntax: 13 marks not reviewed yet, e.g. yanzina|2.8|πονεῖν#1|art_inf, yanzina|5.19|σιγᾶν#1|hoste_inf, yanzina|5.20|ἀκούειν#1|hoste_inf (list: python3 tools/constructions_rules.py --audit)
@@ -7,5 +7,5 @@ WARN syntax: 183 sections without a current parse (no aci / gen_abs there; run t
 
 == python3 tools/test_alt_forms.py: exit 0
 alt_forms: deterministic over 8 hash seeds, 5 texts
-alt_forms: each form by its own mark (11 made-up cases, 33056 analyses of the site)
+alt_forms: each form by its own mark (11 made-up cases, 32688 analyses of the site)
 

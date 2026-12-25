@@ -1,16 +1,16 @@
 {
- "commit": "bf7f128a",
+ "commit": "d7925617",
  "data": {
-  "cherny-1.json": "66ad1d72af4f",
-  "cherny-2.json": "0037135ff855",
-  "cherny-3.json": "6c8caf7d3566"
+  "cherny-1.json": "d7486318fb48",
+  "cherny-2.json": "a83ae13f6191",
+  "cherny-3.json": "f8520f70ecd7"
  },
  "date": "2026-12-25",
- "items_sha": "f4bcd44e9ee2",
+ "items_sha": "c79b9a318bb6",
  "mode": "delta",
  "producers": [
   {
-   "checked": 3390,
+   "checked": 3389,
    "cmd": [
     "new_lemmas",
     "new_lemmas",
@@ -18,8 +18,8 @@
    ],
    "error": "",
    "exit": 0,
-   "expected": 3390,
-   "found": 270,
+   "expected": 3389,
+   "found": 269,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
@@ -27,7 +27,7 @@
    "reports": {
     "cherny-1": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A08/cherny-1/new_lemmas.tsv",
-     "sha": "3f1c7434dec1"
+     "sha": "51b90e994b55"
     },
     "cherny-2": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A08/cherny-2/new_lemmas.tsv",
@@ -38,11 +38,11 @@
      "sha": "a2622faf3372"
     }
    },
-   "run_id": "9b72d1f9525c",
+   "run_id": "0450a0a55a28",
    "sources": {}
   }
  ],
- "run_id": "9b72d1f9525c",
+ "run_id": "0450a0a55a28",
  "snapshot": {
   "lemmas": {
    "1:Αἰγινήτης": "77744b8cd6d9",
@@ -2832,7 +2832,7 @@
    "2:ὕβρις": "f64d043e0e5f",
    "2:ὕδωρ": "cf1a851e372e",
    "2:ὕπαρχος": "c77ba42f7831",
-   "2:ὕστατος": "2e52a23d7f2b",
+   "2:ὕστατος": "626b012a0391",
    "2:ὕστερος": "39ab66431d36",
    "2:ὗς": "5c7261f86aec",
    "2:ὠθέω": "e5699bbcad1d",

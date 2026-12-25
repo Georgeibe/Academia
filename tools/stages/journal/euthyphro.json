@@ -2066,35 +2066,35 @@
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
     "tools/provenance.py": "6724d6edb482",
-    "tools/test_provenance.py": "dbb3497343b8"
+    "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 5201,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "05fd9069",
+   "commit": "d7925617",
    "data": {
-    "euthyphro.json": "6f60b7355eaf"
+    "euthyphro.json": "4fa89c0933eb"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/euthyphro/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "550b006dc250",
+    "tools/card_read.py": "e6e03c09110f",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
     "tools/safe_store.py": "41f46c54b504",
     "tools/table_check.py": "9a9b70b8a390",
-    "tools/token_select.py": "7a4419426021",
+    "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "0bd3020ba3ca",
+   "log_sha": "e785b9c0d6a4",
    "rules": {
     "tools/review_log.tsv": "d28386344fa9"
    },
@@ -2244,15 +2244,15 @@
      "9.5": "264affe298cb"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nprovenance:"
   },
   "A10": {
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "25e3809470bb",
+    "tools/alt_forms.py": "311cd9b5de5a",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
@@ -2266,9 +2266,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 6041
    },
-   "commit": "199e368a",
+   "commit": "d7925617",
    "data": {
-    "euthyphro.json": "39d1218efa85"
+    "euthyphro.json": "4fa89c0933eb"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/euthyphro/A10.log",
@@ -2279,10 +2279,10 @@
    },
    "imports": {
     "tools/mixed_script.py": "c517bc520d0b",
-    "tools/test_alt_forms.py": "50e104571711",
-    "tools/token_select.py": "7a4419426021"
+    "tools/test_alt_forms.py": "051ec11b8c0d",
+    "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "17057872596c",
+   "log_sha": "71a1ba781eb7",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -2314,7 +2314,7 @@
      "άτοπα": "43054a13edfb",
      "έγκλημα": "bf74f46f4037",
      "έκαστόν": "a77efd1e9507",
-     "έλαττον": "ff957496a6e1",
+     "έλαττον": "3e6de0f1cf97",
      "έλεγον": "f0dc3473d53b",
      "έν": "88fcf65537af",
      "έοικε": "0e7db30c5400",
@@ -2449,7 +2449,7 @@
      "εκείνῳ": "9faa3c210a60",
      "εκεῖνο": "3db82d079248",
      "εκεῖνό": "116ed3227b2a",
-     "ελάττονος": "c459c9b0e7d5",
+     "ελάττονος": "1fa92a2084da",
      "εμαυτοῦ": "f05d1f476881",
      "εμαυτόν": "f36c8727971a",
      "εμοί": "207be76459b7",
@@ -2626,11 +2626,11 @@
      "προσέχω": "551eddfa371c",
      "προσφιλές": "fcba2e703aef",
      "προυκαλούμην": "1e4cd8acc1bd",
-     "πρότερα": "22ae40f347b8",
-     "πρότερον": "89b11aeb82c8",
+     "πρότερα": "a3585425f86b",
+     "πρότερον": "23dbca004a95",
      "πρᾶγμα": "b92ca9ae1106",
      "πρᾶξαι": "04c67c27a689",
-     "πρῶτον": "209e0b631bb9",
+     "πρῶτον": "ddcfaca0bdeb",
      "πόλει": "12e3b673cb9a",
      "πότερον": "f9076cc0da34",
      "πᾶν": "88cf7d213a53",

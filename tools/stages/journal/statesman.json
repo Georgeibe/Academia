@@ -2637,29 +2637,29 @@
     "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/eval/lemming_six_flag.py": "e48ece1d3076",
     "tools/morph_check.py": "513eea9446d2",
-    "tools/token_select.py": "7a4419426021"
+    "tools/token_select.py": "a7fb40c01558"
    },
    "checked": {
     "lemming": 17098,
     "morpheus": 17098
    },
-   "commit": "f26cbbf3",
+   "commit": "d7925617",
    "counts": {
-    "accepted": 703,
+    "accepted": 733,
     "fixed": 0,
-    "found": 703,
+    "found": 733,
     "unresolved": 0
    },
    "data": {
-    "statesman.json": "b860087849d9"
+    "statesman.json": "d84b4af6da4a"
    },
    "date": "2026-12-25",
-   "decisions_sha": "421128ef7ef9",
+   "decisions_sha": "9f58116ce257",
    "evidence": "tools/stages/evidence/statesman/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "1a412cdfc6a2",
+   "items_sha": "a5d074711ab2",
    "mode": "delta",
    "producers": [
     {
@@ -2682,9 +2682,8 @@
        "date": "2026-12-25",
        "exit": 0,
        "expected": 17098,
-       "key": "e004e8435836",
-       "log_sha": "59c6efa37468",
-       "reused": "disk"
+       "key": "b67b5e088ca8",
+       "log_sha": "59c6efa37468"
       }
      },
      "program": "tools/morph_check.py",
@@ -2692,10 +2691,10 @@
      "reports": {
       "statesman": {
        "path": "/tmp/anagnosis_stages/371493dc878c/statesman/A06/statesman/morph.tsv",
-       "sha": "fc842d1f8a41"
+       "sha": "64c355ced958"
       }
      },
-     "run_id": "5ee4f5bca99a",
+     "run_id": "977611f6c76a",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -2710,7 +2709,7 @@
      "error": "",
      "exit": 0,
      "expected": 17098,
-     "found": 197,
+     "found": 198,
      "imports": {
       "tools/eval/lemming_six.py": "4cfdb9b700de",
       "tools/safe_store.py": "41f46c54b504"
@@ -2723,9 +2722,8 @@
        "date": "2026-12-25",
        "exit": 0,
        "expected": 17098,
-       "key": "886da1879d3f",
-       "log_sha": "c0fc7cc9b621",
-       "reused": "disk"
+       "key": "11b46f1f4503",
+       "log_sha": "499c6cb541cc"
       }
      },
      "program": "tools/eval/lemming_six.py",
@@ -2733,10 +2731,10 @@
      "reports": {
       "statesman": {
        "path": "/tmp/anagnosis_stages/371493dc878c/statesman/A06/statesman/lem_flagged.tsv",
-       "sha": "bffc8717889c"
+       "sha": "0fd3d6179913"
       }
      },
-     "run_id": "5ee4f5bca99a",
+     "run_id": "977611f6c76a",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -2747,11 +2745,11 @@
      }
     }
    ],
-   "receipt_sha": "d012be179705",
-   "reports_confirmed": "2026-12-25T08:14:22",
+   "receipt_sha": "4ac29b3abf83",
+   "reports_confirmed": "2026-12-25T19:21:14",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "8331a71cfdb7"
+    "tools/token_fixes.tsv": "905810363033"
    },
    "snapshot": {
     "cards": {
@@ -2801,7 +2799,7 @@
      "265.5": "1a2537d82938",
      "266.1": "ab8b406c2a4f",
      "266.2": "ff2337135626",
-     "266.3": "46b5a7ed33c3",
+     "266.3": "bb4dc7541126",
      "266.4": "65d351a3f6ce",
      "266.5": "815a186d709c",
      "267.1": "a122f6f03134",
@@ -2822,12 +2820,12 @@
      "270.1": "ef4fb9df7fa9",
      "270.2": "fee1de10d060",
      "270.3": "f5ce55871cca",
-     "270.4": "3f2b797c9532",
+     "270.4": "d762248db61d",
      "270.5": "89277b806110",
-     "271.1": "d78327f9c8b2",
+     "271.1": "a51158d548b1",
      "271.2": "aa1d94621252",
      "271.3": "68354ecf194c",
-     "271.4": "f0c40c46bac5",
+     "271.4": "4ae7700d9286",
      "271.5": "f4a86947e6d5",
      "272.1": "6a65802580aa",
      "272.2": "9a0fa2721b0b",
@@ -2841,9 +2839,9 @@
      "273.5": "80f3e11b219c",
      "274.1": "66ab50e58a4e",
      "274.2": "35f037279208",
-     "274.3": "a913858e341d",
+     "274.3": "74265eb8e4ac",
      "274.4": "e314fde457c8",
-     "274.5": "189a09a14e6e",
+     "274.5": "7c6314205708",
      "275.1": "210c2104873b",
      "275.2": "fb7f5c679019",
      "275.3": "e527e64e63ac",
@@ -2851,7 +2849,7 @@
      "275.5": "95e51bb38e54",
      "276.1": "d7e6023de6e6",
      "276.2": "6a2a17f429a5",
-     "276.3": "b955db3ad70e",
+     "276.3": "8ec4aae9cc62",
      "276.4": "b286a530f09c",
      "276.5": "cc2ead2202c4",
      "277.1": "0e93eb3044f5",
@@ -2859,11 +2857,11 @@
      "277.3": "eadd67d73e09",
      "277.4": "425fd56b77bb",
      "277.5": "80a924789b52",
-     "278.1": "1bdd709ddb4e",
+     "278.1": "3bbd587891c7",
      "278.2": "842129b88ab4",
      "278.3": "9604098f0325",
      "278.4": "ed3fccd12780",
-     "278.5": "1b0008256c70",
+     "278.5": "f7bcbdbc5dbb",
      "279.1": "2be35b64450b",
      "279.2": "364214b34764",
      "279.3": "af199a184322",
@@ -2877,7 +2875,7 @@
      "281.1": "34209d2ec617",
      "281.2": "fb5203accab2",
      "281.3": "0e5f76232816",
-     "281.4": "c5d82619758a",
+     "281.4": "035dfba14a28",
      "281.5": "b4b74a4879a2",
      "282.1": "64877db880a6",
      "282.2": "56037aa828c2",
@@ -2886,7 +2884,7 @@
      "282.5": "616bf4026ee2",
      "283.1": "c9486c91e52d",
      "283.2": "daf40bc4b29f",
-     "283.3": "e710e2dbb760",
+     "283.3": "1c57900c84c0",
      "283.4": "76c788787fac",
      "283.5": "f2544c4aeda2",
      "284.1": "6adc090c7bd3",
@@ -2902,10 +2900,10 @@
      "286.1": "261271a0c7de",
      "286.2": "f42dd964d97d",
      "286.3": "818cc67a1448",
-     "286.4": "6a02ea33107b",
+     "286.4": "0ddf29cac36f",
      "286.5": "7bf8eb882198",
      "287.1": "54a6e8729952",
-     "287.2": "dcfb6bddb869",
+     "287.2": "f30636ab6167",
      "287.3": "7e41eeba984f",
      "287.4": "9d0abc8d34e0",
      "287.5": "8f070f4e0d79",
@@ -2930,7 +2928,7 @@
      "291.4": "f234e8d52766",
      "291.5": "1d8306c76fc7",
      "292.1": "b38b7ddef402",
-     "292.2": "15e9094939e6",
+     "292.2": "e16b23984999",
      "292.3": "ffc6a3f8a93e",
      "292.4": "06e139f9b142",
      "292.5": "1f29d20c8b72",
@@ -2958,14 +2956,14 @@
      "297.2": "b49d193126bf",
      "297.3": "1ccde6064a55",
      "297.4": "824f960d62a7",
-     "297.5": "298b8df5a186",
+     "297.5": "d9b79ca7d1d4",
      "298.1": "b62099d5f86f",
      "298.2": "437f7019d183",
      "298.3": "3817f1f55473",
      "298.4": "0aa95ce0ef32",
      "298.5": "b22ce8489f8c",
      "299.1": "c4523b5bd924",
-     "299.2": "c14fdb4de35c",
+     "299.2": "2abaccbe4dc6",
      "299.3": "f84ada7a6e2f",
      "299.4": "7a1e3319dd15",
      "299.5": "231c9b8ad3d9",
@@ -2985,9 +2983,9 @@
      "302.4": "65c12c917bfb",
      "302.5": "5eb633c16c65",
      "303.1": "8e88ae3c7c5e",
-     "303.2": "4af7c556f17d",
+     "303.2": "61f3800516b3",
      "303.3": "f6746378066d",
-     "303.4": "4e6047eca6f4",
+     "303.4": "687382a37852",
      "303.5": "d54b78c8f282",
      "304.1": "b328310d6e38",
      "304.2": "9a2ba096a13f",
@@ -3003,7 +3001,7 @@
      "306.2": "be25f3c04cce",
      "306.3": "946d4d46ef05",
      "306.4": "e95eada0597a",
-     "306.5": "c5b016f9cb49",
+     "306.5": "a8dbe325ee32",
      "307.1": "a5126b83e088",
      "307.2": "936fc0e4d1bf",
      "307.3": "dacb4769d380",
@@ -3012,11 +3010,11 @@
      "308.1": "0d07d4a929b9",
      "308.2": "8f1148fb1b86",
      "308.3": "cc5f8c507594",
-     "308.4": "33eca175d834",
+     "308.4": "72d53f87f4bb",
      "308.5": "6ab87dda7438",
      "309.1": "5bf64e9dfce6",
      "309.2": "86f8c7b7b30e",
-     "309.3": "5af18091bd64",
+     "309.3": "9b720375a7f0",
      "309.4": "b147b5192a6d",
      "309.5": "56b75183ede0",
      "310.1": "f827c1318a01",
@@ -3348,33 +3346,33 @@
     "stages.py:new_lemmas": "7d199232473b"
    },
    "checked": {
-    "new_lemmas": 1920
+    "new_lemmas": 1921
    },
-   "commit": "bf7f128a",
+   "commit": "d7925617",
    "counts": {
-    "accepted": 138,
+    "accepted": 139,
     "fixed": 0,
-    "found": 138,
+    "found": 139,
     "unresolved": 0
    },
    "data": {
-    "statesman.json": "118a18283997"
+    "statesman.json": "d84b4af6da4a"
    },
    "date": "2026-12-25",
-   "decisions_sha": "19ef7530713a",
+   "decisions_sha": "9324ca7e3eae",
    "evidence": "tools/stages/evidence/statesman/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "8f9d9cf5f015",
+   "items_sha": "7850ed3762cc",
    "mode": "delta",
    "producers": [
     {
-     "checked": 1920,
+     "checked": 1921,
      "cmd": [
       "new_lemmas"
      ],
      "error": "",
      "exit": 0,
-     "expected": 1920,
+     "expected": 1921,
      "found": 282,
      "name": "new_lemmas",
      "parts": {},
@@ -3386,12 +3384,12 @@
        "sha": "02dd2a2244c8"
       }
      },
-     "run_id": "f52693b69676",
+     "run_id": "cb7bf5b7dc94",
      "sources": {}
     }
    ],
-   "receipt_sha": "fd82f34595d7",
-   "reports_confirmed": "2026-12-25T00:59:14",
+   "receipt_sha": "0f89f034465b",
+   "reports_confirmed": "2026-12-25T19:21:15",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -5367,6 +5365,7 @@
      "ὕδωρ": "cf1a851e372e",
      "ὕλη": "1c0165bcf500",
      "ὕπαρ": "ee63593b4e24",
+     "ὕστατος": "626b012a0391",
      "ὕστερος": "39ab66431d36",
      "ὕφασμα": "ae5e0d97b6a5",
      "ὠνητός": "3e25830970ed",
@@ -5409,9 +5408,9 @@
     "provenance": 17098,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "2b2470e5",
+   "commit": "d7925617",
    "data": {
-    "statesman.json": "6f842c72c2e1"
+    "statesman.json": "d84b4af6da4a"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/statesman/A09.log",
@@ -5431,7 +5430,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "6497da83bf74",
+   "log_sha": "53cffa0f8932",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -5914,7 +5913,7 @@
      "297.2": "dfb243404942",
      "297.3": "c0702a84e9de",
      "297.4": "28c24fa661d9",
-     "297.5": "a7aae4cd7624",
+     "297.5": "bb951eeface3",
      "298.1": "d10766d76629",
      "298.2": "742020916173",
      "298.3": "88867dd77ee7",
@@ -5987,7 +5986,7 @@
    },
    "status": "FAIL",
    "type": "auto",
-   "why": "441043 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19509 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nFAIL sophis"
+   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nFAIL cyropa"
   },
   "A10": {
    "algo": {
@@ -6007,14 +6006,14 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 19633
    },
-   "commit": "2b2470e5",
+   "commit": "d7925617",
    "data": {
-    "statesman.json": "b40708658359"
+    "statesman.json": "d84b4af6da4a"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/statesman/A10.log",
    "exits": {
-    "python3 tools/test_alt_forms.py": 1,
+    "python3 tools/test_alt_forms.py": 0,
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
@@ -6023,7 +6022,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "aa47857583ce",
+   "log_sha": "accb3e58845a",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "d009776140ca",
@@ -8238,9 +8237,9 @@
      "311.3": "d085fdcafca5"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "WARN no declension table: 9 nouns (ΣΩ βῆτα εἶ νῦ σῖγμα ω̅ ἰῶτα ὀνησίπολις…), 9 adjectives (Χαλκιδεύς δεῖνα μιν νιν οὔτις πλησίος ἀδάμας ἰπνοπλάθος…)\nWARN syntax: 13 marks not reviewed yet, e.g. yanzina|2.8|πονεῖν#1|art_inf, yanzina|5.19|σιγᾶν#1|hoste_inf, yanzina|5.20|ἀκούειν#1|hoste_inf (list: pyth"
+   "why": ""
   },
   "A11": {
    "algo": {
@@ -8252,20 +8251,20 @@
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
-    "paradigms": 1851,
+    "paradigms": 1852,
     "python3 tools/test_ptc.py": "whole corpus",
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "2b2470e5",
+   "commit": "d7925617",
    "data": {
-    "statesman.json": "b40708658359"
+    "statesman.json": "d84b4af6da4a"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/statesman/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -8279,7 +8278,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "6a06699ccd8c",
+   "log_sha": "ef830f4a00df",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -8837,7 +8836,7 @@
      "Κένταυρος": "57a4f776c555",
      "Κενταυρικός": "99a7297c5279",
      "Κρόνος": "773f709b5629",
-     "Λυδός": "f53f40c2de18",
+     "Λυδός": "e9e857a5f9f5",
      "Νεῖλος": "7d06fc2e26ae",
      "Προμηθεύς": "e7f5a1710997",
      "Σάτυρος": "f873583e03cc",
@@ -9287,7 +9286,7 @@
      "λεκτικός": "ccb23cb60259",
      "λεπτουργέω": "36b8c913fb45",
      "λευκός": "54fb11748bbb",
-     "λεῖος": "1d6f66eacf21",
+     "λεῖος": "097c3aeac9d3",
      "λογίζομαι": "2fe94129c663",
      "λογισμός": "def3924d359d",
      "λογιστής": "ea2088059bfb",
@@ -9928,7 +9927,7 @@
      "χάρις": "0141ba1c4904",
      "χίλιοι": "23bf12dedceb",
      "χαίρω": "2ec887634b42",
-     "χαλεπός": "6980118daf65",
+     "χαλεπός": "07610c862640",
      "χαλκοτυπικός": "de3fc5c9a6fd",
      "χαλκός": "61be30929dd8",
      "χαρίεις": "4e2465b69a84",
@@ -10076,7 +10075,7 @@
      "ἀνισόω": "257598c31c07",
      "ἀνομία": "210cdddf292e",
      "ἀνομοιότης": "03389e57e4f8",
-     "ἀντάξιος": "f8c1d330d5bf",
+     "ἀντάξιος": "8669a4153229",
      "ἀντιλέγω": "5b4b8cb9ebd7",
      "ἀντιποιέω": "bb2c44e5f8c9",
      "ἀντιρρητέος": "93e0ed54389f",
@@ -10201,6 +10200,7 @@
      "ἄπυρος": "1f8f0936706f",
      "ἄργυρος": "2b237cc43ed2",
      "ἄρσην": "69e356bff66f",
+     "ἄρτιος": "014a5df5b6d8",
      "ἄρχω": "53f6bf1d6024",
      "ἄρχων": "30557a3ab342",
      "ἄσκησις": "91146d4e44d6",
@@ -10555,9 +10555,9 @@
      "ῥῆμα": "a797ad09fa17"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from /tmp/vb/att.json\nsite participles: \nFAIL data/verbs is not up to date: run tools/verbs/ptc_att.py\nFAIL"
+   "why": ""
   },
   "A12": {
    "algo": {
@@ -10568,21 +10568,21 @@
    "checked": {
     "grammar": 272
    },
-   "commit": "f26cbbf3",
+   "commit": "d7925617",
    "counts": {
-    "accepted": 395,
+    "accepted": 416,
     "fixed": 0,
-    "found": 395,
+    "found": 416,
     "unresolved": 0
    },
    "data": {
-    "statesman.json": "b860087849d9"
+    "statesman.json": "d84b4af6da4a"
    },
    "date": "2026-12-25",
-   "decisions_sha": "dc5c2b6205b3",
+   "decisions_sha": "76d0b3026123",
    "evidence": "tools/stages/evidence/statesman/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "85b5660fe885",
+   "items_sha": "ce6659512519",
    "mode": "delta",
    "producers": [
     {
@@ -10617,14 +10617,14 @@
        "sha": "9a76bef9fdee"
       }
      },
-     "run_id": "e364a0e8b598",
+     "run_id": "e0524e470885",
      "sources": {}
     }
    ],
-   "receipt_sha": "b6efad19e77f",
-   "reports_confirmed": "2026-12-25T08:14:23",
+   "receipt_sha": "476b23b01a3d",
+   "reports_confirmed": "2026-12-25T19:21:15",
    "rules": {
-    "tools/token_fixes.tsv": "8331a71cfdb7"
+    "tools/token_fixes.tsv": "905810363033"
    },
    "snapshot": {
     "cards": {
@@ -10674,7 +10674,7 @@
      "265.5": "1a2537d82938",
      "266.1": "ab8b406c2a4f",
      "266.2": "ff2337135626",
-     "266.3": "46b5a7ed33c3",
+     "266.3": "bb4dc7541126",
      "266.4": "65d351a3f6ce",
      "266.5": "815a186d709c",
      "267.1": "a122f6f03134",
@@ -10695,12 +10695,12 @@
      "270.1": "ef4fb9df7fa9",
      "270.2": "fee1de10d060",
      "270.3": "f5ce55871cca",
-     "270.4": "3f2b797c9532",
+     "270.4": "d762248db61d",
      "270.5": "89277b806110",
-     "271.1": "d78327f9c8b2",
+     "271.1": "a51158d548b1",
      "271.2": "aa1d94621252",
      "271.3": "68354ecf194c",
-     "271.4": "f0c40c46bac5",
+     "271.4": "4ae7700d9286",
      "271.5": "f4a86947e6d5",
      "272.1": "6a65802580aa",
      "272.2": "9a0fa2721b0b",
@@ -10714,9 +10714,9 @@
      "273.5": "80f3e11b219c",
      "274.1": "66ab50e58a4e",
      "274.2": "35f037279208",
-     "274.3": "a913858e341d",
+     "274.3": "74265eb8e4ac",
      "274.4": "e314fde457c8",
-     "274.5": "189a09a14e6e",
+     "274.5": "7c6314205708",
      "275.1": "210c2104873b",
      "275.2": "fb7f5c679019",
      "275.3": "e527e64e63ac",
@@ -10724,7 +10724,7 @@
      "275.5": "95e51bb38e54",
      "276.1": "d7e6023de6e6",
      "276.2": "6a2a17f429a5",
-     "276.3": "b955db3ad70e",
+     "276.3": "8ec4aae9cc62",
      "276.4": "b286a530f09c",
      "276.5": "cc2ead2202c4",
      "277.1": "0e93eb3044f5",
@@ -10732,11 +10732,11 @@
      "277.3": "eadd67d73e09",
      "277.4": "425fd56b77bb",
      "277.5": "80a924789b52",
-     "278.1": "1bdd709ddb4e",
+     "278.1": "3bbd587891c7",
      "278.2": "842129b88ab4",
      "278.3": "9604098f0325",
      "278.4": "ed3fccd12780",
-     "278.5": "1b0008256c70",
+     "278.5": "f7bcbdbc5dbb",
      "279.1": "2be35b64450b",
      "279.2": "364214b34764",
      "279.3": "af199a184322",
@@ -10750,7 +10750,7 @@
      "281.1": "34209d2ec617",
      "281.2": "fb5203accab2",
      "281.3": "0e5f76232816",
-     "281.4": "c5d82619758a",
+     "281.4": "035dfba14a28",
      "281.5": "b4b74a4879a2",
      "282.1": "64877db880a6",
      "282.2": "56037aa828c2",
@@ -10759,7 +10759,7 @@
      "282.5": "616bf4026ee2",
      "283.1": "c9486c91e52d",
      "283.2": "daf40bc4b29f",
-     "283.3": "e710e2dbb760",
+     "283.3": "1c57900c84c0",
      "283.4": "76c788787fac",
      "283.5": "f2544c4aeda2",
      "284.1": "6adc090c7bd3",
@@ -10775,10 +10775,10 @@
      "286.1": "261271a0c7de",
      "286.2": "f42dd964d97d",
      "286.3": "818cc67a1448",
-     "286.4": "6a02ea33107b",
+     "286.4": "0ddf29cac36f",
      "286.5": "7bf8eb882198",
      "287.1": "54a6e8729952",
-     "287.2": "dcfb6bddb869",
+     "287.2": "f30636ab6167",
      "287.3": "7e41eeba984f",
      "287.4": "9d0abc8d34e0",
      "287.5": "8f070f4e0d79",
@@ -10803,7 +10803,7 @@
      "291.4": "f234e8d52766",
      "291.5": "1d8306c76fc7",
      "292.1": "b38b7ddef402",
-     "292.2": "15e9094939e6",
+     "292.2": "e16b23984999",
      "292.3": "ffc6a3f8a93e",
      "292.4": "06e139f9b142",
      "292.5": "1f29d20c8b72",
@@ -10831,14 +10831,14 @@
      "297.2": "b49d193126bf",
      "297.3": "1ccde6064a55",
      "297.4": "824f960d62a7",
-     "297.5": "298b8df5a186",
+     "297.5": "d9b79ca7d1d4",
      "298.1": "b62099d5f86f",
      "298.2": "437f7019d183",
      "298.3": "3817f1f55473",
      "298.4": "0aa95ce0ef32",
      "298.5": "b22ce8489f8c",
      "299.1": "c4523b5bd924",
-     "299.2": "c14fdb4de35c",
+     "299.2": "2abaccbe4dc6",
      "299.3": "f84ada7a6e2f",
      "299.4": "7a1e3319dd15",
      "299.5": "231c9b8ad3d9",
@@ -10858,9 +10858,9 @@
      "302.4": "65c12c917bfb",
      "302.5": "5eb633c16c65",
      "303.1": "8e88ae3c7c5e",
-     "303.2": "4af7c556f17d",
+     "303.2": "61f3800516b3",
      "303.3": "f6746378066d",
-     "303.4": "4e6047eca6f4",
+     "303.4": "687382a37852",
      "303.5": "d54b78c8f282",
      "304.1": "b328310d6e38",
      "304.2": "9a2ba096a13f",
@@ -10876,7 +10876,7 @@
      "306.2": "be25f3c04cce",
      "306.3": "946d4d46ef05",
      "306.4": "e95eada0597a",
-     "306.5": "c5b016f9cb49",
+     "306.5": "a8dbe325ee32",
      "307.1": "a5126b83e088",
      "307.2": "936fc0e4d1bf",
      "307.3": "dacb4769d380",
@@ -10885,11 +10885,11 @@
      "308.1": "0d07d4a929b9",
      "308.2": "8f1148fb1b86",
      "308.3": "cc5f8c507594",
-     "308.4": "33eca175d834",
+     "308.4": "72d53f87f4bb",
      "308.5": "6ab87dda7438",
      "309.1": "5bf64e9dfce6",
      "309.2": "86f8c7b7b30e",
-     "309.3": "5af18091bd64",
+     "309.3": "9b720375a7f0",
      "309.4": "b147b5192a6d",
      "309.5": "56b75183ede0",
      "310.1": "f827c1318a01",

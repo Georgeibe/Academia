@@ -1,9 +1,9 @@
 {
- "commit": "47aa6d44",
+ "commit": "d7925617",
  "data": {
-  "crito.json": "89a407c61523"
+  "crito.json": "f72c0f833441"
  },
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "items_sha": "a60ca0d6d05b",
  "mode": "full",
  "producers": [
@@ -24,10 +24,10 @@
     "crito": {
      "checked": 4243,
      "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/crito.json /tmp/anagnosis_stages/371493dc878c/crito/A06/crito/morph.tsv",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 4243,
-     "key": "60dfc160287b",
+     "key": "0c4273bf0180",
      "log_sha": "68f289c9f9da"
     }
    },
@@ -39,7 +39,7 @@
      "sha": "819e2f4013b5"
     }
    },
-   "run_id": "84041197a2b2",
+   "run_id": "daf0612f73c1",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -64,10 +64,10 @@
     "crito": {
      "checked": 4243,
      "cmd": "LEMSIX_TEXTS=crito LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/crito/A06/crito/lem.tsv && LEMSIX_TEXTS=crito LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/crito/A06/crito/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/crito/A06/crito/lem.tsv /tmp/anagnosis_stages/371493dc878c/crito/A06/crito/lem_flagged.tsv",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 4243,
-     "key": "e8ac7ab20d17",
+     "key": "1918b4060b59",
      "log_sha": "afc08d4d0362"
     }
    },
@@ -79,7 +79,7 @@
      "sha": "636d023a449c"
     }
    },
-   "run_id": "84041197a2b2",
+   "run_id": "daf0612f73c1",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -90,7 +90,7 @@
    }
   }
  ],
- "run_id": "84041197a2b2",
+ "run_id": "daf0612f73c1",
  "snapshot": {
   "cards": {
    "43.1": "8f72e64150ae",

@@ -1519,29 +1519,29 @@
     "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/eval/lemming_six_flag.py": "e48ece1d3076",
     "tools/morph_check.py": "513eea9446d2",
-    "tools/token_select.py": "7a4419426021"
+    "tools/token_select.py": "a7fb40c01558"
    },
    "checked": {
     "lemming": 9806,
     "morpheus": 9806
    },
-   "commit": "7387ff5b",
+   "commit": "d7925617",
    "counts": {
-    "accepted": 335,
+    "accepted": 351,
     "fixed": 0,
-    "found": 335,
+    "found": 351,
     "unresolved": 0
    },
    "data": {
-    "meno.json": "c8cd8b81b39b"
+    "meno.json": "2b344d111544"
    },
    "date": "2026-12-25",
-   "decisions_sha": "cc965c6ce0d3",
+   "decisions_sha": "410839d1017e",
    "evidence": "tools/stages/evidence/meno/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "9f413c23a533",
+   "items_sha": "dca94580ff2e",
    "mode": "delta",
    "producers": [
     {
@@ -1564,7 +1564,7 @@
        "date": "2026-12-25",
        "exit": 0,
        "expected": 9806,
-       "key": "7aa6b091e1d6",
+       "key": "212096465d55",
        "log_sha": "70c8a03609e4"
       }
      },
@@ -1576,7 +1576,7 @@
        "sha": "358048fd40ac"
       }
      },
-     "run_id": "7a6054de37d7",
+     "run_id": "14d65009e16c",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -1604,7 +1604,7 @@
        "date": "2026-12-25",
        "exit": 0,
        "expected": 9806,
-       "key": "0fec5a866abb",
+       "key": "40e9b3820861",
        "log_sha": "29ac16008b4f"
       }
      },
@@ -1616,7 +1616,7 @@
        "sha": "5fab88a338a7"
       }
      },
-     "run_id": "7a6054de37d7",
+     "run_id": "14d65009e16c",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -1627,8 +1627,8 @@
      }
     }
    ],
-   "receipt_sha": "0dd34f7577c9",
-   "reports_confirmed": "2026-12-25T07:29:40",
+   "receipt_sha": "8c2431df8041",
+   "reports_confirmed": "2026-12-25T19:21:11",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "01b6c183ed4b"
@@ -1639,13 +1639,13 @@
      "100.2": "c22e75c55396",
      "100.3": "8af3b21a52b6",
      "70.1": "8f84b537e47e",
-     "70.2": "784e5ca676c5",
+     "70.2": "8f39fe95358e",
      "70.3": "76f5947b0878",
      "71.1": "a69c00bdfd43",
      "71.2": "0b4ced75f0ab",
      "71.3": "6a5a1f1122f3",
      "71.4": "afafa2e5440f",
-     "71.5": "f85ed96ac3ea",
+     "71.5": "0707b73ceffb",
      "72.1": "d04ed415ff21",
      "72.2": "1c3619288610",
      "72.3": "5b9559b24f2f",
@@ -1706,7 +1706,7 @@
      "83.3": "0a5c668c0c15",
      "83.4": "3fc439f5e14b",
      "83.5": "cfb49d888c2b",
-     "84.1": "924c090b9ae8",
+     "84.1": "b4972b76d055",
      "84.2": "5de5a3258a0e",
      "84.3": "aa7560fe4362",
      "84.4": "f4ead2b661db",
@@ -1718,11 +1718,11 @@
      "85.5": "e121cf9573b3",
      "86.1": "b7d51c8ad8a4",
      "86.2": "8ebd5a64bc47",
-     "86.3": "7780ac26ab48",
-     "86.4": "9a874f538ed1",
+     "86.3": "ba418bc36680",
+     "86.4": "1d97d767893a",
      "86.5": "2ae22e1d70c6",
      "87.1": "66f63994c298",
-     "87.2": "7da65b50ed95",
+     "87.2": "35da69e68b9d",
      "87.3": "b0a4e42747ff",
      "87.4": "e7e4f40f134e",
      "87.5": "9fa53cb87ff9",
@@ -1736,7 +1736,7 @@
      "89.3": "16fbadd54253",
      "89.4": "70dc7137ece9",
      "89.5": "8bd6db05de56",
-     "90.1": "b908652ae4f1",
+     "90.1": "6d011bd41f8d",
      "90.2": "3695adde3dc9",
      "90.3": "e80c183ffabf",
      "90.4": "36d99be957e1",
@@ -1761,7 +1761,7 @@
      "94.3": "775ea790c1a2",
      "94.4": "d92c46939ec6",
      "94.5": "6ae6c4fdf126",
-     "95.1": "7e1cef34ba5b",
+     "95.1": "966d00ebcf85",
      "95.2": "dca53b29a39e",
      "95.3": "ca2549450209",
      "95.4": "ef221b48e599",
@@ -1776,7 +1776,7 @@
      "97.3": "1ccb1c7818c7",
      "97.4": "c94c7f55c092",
      "97.5": "b3f014b4e362",
-     "98.1": "8021581d8e88",
+     "98.1": "1411d79ea618",
      "98.2": "ed8df953132c",
      "98.3": "440fb78e6a86",
      "98.4": "6a521f741d32",
@@ -1803,9 +1803,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "7387ff5b",
+   "commit": "d7925617",
    "data": {
-    "meno.json": "c8cd8b81b39b"
+    "meno.json": "2b344d111544"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/meno/A07.log",
@@ -1816,7 +1816,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "d51649a00b12",
+   "log_sha": "d04318dabc9d",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "2ce1b801b80a"
    },
@@ -1826,13 +1826,13 @@
      "100.2": "c22e75c55396",
      "100.3": "8af3b21a52b6",
      "70.1": "8f84b537e47e",
-     "70.2": "784e5ca676c5",
+     "70.2": "8f39fe95358e",
      "70.3": "76f5947b0878",
      "71.1": "a69c00bdfd43",
      "71.2": "0b4ced75f0ab",
      "71.3": "6a5a1f1122f3",
      "71.4": "afafa2e5440f",
-     "71.5": "f85ed96ac3ea",
+     "71.5": "0707b73ceffb",
      "72.1": "d04ed415ff21",
      "72.2": "1c3619288610",
      "72.3": "5b9559b24f2f",
@@ -1893,7 +1893,7 @@
      "83.3": "0a5c668c0c15",
      "83.4": "3fc439f5e14b",
      "83.5": "cfb49d888c2b",
-     "84.1": "924c090b9ae8",
+     "84.1": "b4972b76d055",
      "84.2": "5de5a3258a0e",
      "84.3": "aa7560fe4362",
      "84.4": "f4ead2b661db",
@@ -1905,11 +1905,11 @@
      "85.5": "e121cf9573b3",
      "86.1": "b7d51c8ad8a4",
      "86.2": "8ebd5a64bc47",
-     "86.3": "7780ac26ab48",
-     "86.4": "9a874f538ed1",
+     "86.3": "ba418bc36680",
+     "86.4": "1d97d767893a",
      "86.5": "2ae22e1d70c6",
      "87.1": "66f63994c298",
-     "87.2": "7da65b50ed95",
+     "87.2": "35da69e68b9d",
      "87.3": "b0a4e42747ff",
      "87.4": "e7e4f40f134e",
      "87.5": "9fa53cb87ff9",
@@ -1923,7 +1923,7 @@
      "89.3": "16fbadd54253",
      "89.4": "70dc7137ece9",
      "89.5": "8bd6db05de56",
-     "90.1": "b908652ae4f1",
+     "90.1": "6d011bd41f8d",
      "90.2": "3695adde3dc9",
      "90.3": "e80c183ffabf",
      "90.4": "36d99be957e1",
@@ -1948,7 +1948,7 @@
      "94.3": "775ea790c1a2",
      "94.4": "d92c46939ec6",
      "94.5": "6ae6c4fdf126",
-     "95.1": "7e1cef34ba5b",
+     "95.1": "966d00ebcf85",
      "95.2": "dca53b29a39e",
      "95.3": "ca2549450209",
      "95.4": "ef221b48e599",
@@ -1963,7 +1963,7 @@
      "97.3": "1ccb1c7818c7",
      "97.4": "c94c7f55c092",
      "97.5": "b3f014b4e362",
-     "98.1": "8021581d8e88",
+     "98.1": "1411d79ea618",
      "98.2": "ed8df953132c",
      "98.3": "440fb78e6a86",
      "98.4": "6a521f741d32",
@@ -2971,35 +2971,35 @@
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
     "tools/provenance.py": "6724d6edb482",
-    "tools/test_provenance.py": "dbb3497343b8"
+    "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 9806,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "05fd9069",
+   "commit": "d7925617",
    "data": {
-    "meno.json": "c8cd8b81b39b"
+    "meno.json": "2b344d111544"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/meno/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "550b006dc250",
+    "tools/card_read.py": "e6e03c09110f",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
     "tools/safe_store.py": "41f46c54b504",
     "tools/table_check.py": "9a9b70b8a390",
-    "tools/token_select.py": "7a4419426021",
+    "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "7b5e051ed3cf",
+   "log_sha": "cf67f275fdfd",
    "rules": {
     "tools/review_log.tsv": "e10ddcf2c6f8"
    },
@@ -3009,13 +3009,13 @@
      "100.2": "c22e75c55396",
      "100.3": "8af3b21a52b6",
      "70.1": "8f84b537e47e",
-     "70.2": "784e5ca676c5",
+     "70.2": "8f39fe95358e",
      "70.3": "76f5947b0878",
      "71.1": "a69c00bdfd43",
      "71.2": "0b4ced75f0ab",
      "71.3": "6a5a1f1122f3",
      "71.4": "afafa2e5440f",
-     "71.5": "f85ed96ac3ea",
+     "71.5": "0707b73ceffb",
      "72.1": "d04ed415ff21",
      "72.2": "1c3619288610",
      "72.3": "5b9559b24f2f",
@@ -3076,7 +3076,7 @@
      "83.3": "0a5c668c0c15",
      "83.4": "3fc439f5e14b",
      "83.5": "cfb49d888c2b",
-     "84.1": "924c090b9ae8",
+     "84.1": "b4972b76d055",
      "84.2": "5de5a3258a0e",
      "84.3": "aa7560fe4362",
      "84.4": "f4ead2b661db",
@@ -3088,11 +3088,11 @@
      "85.5": "e121cf9573b3",
      "86.1": "b7d51c8ad8a4",
      "86.2": "8ebd5a64bc47",
-     "86.3": "7780ac26ab48",
-     "86.4": "9a874f538ed1",
+     "86.3": "ba418bc36680",
+     "86.4": "1d97d767893a",
      "86.5": "2ae22e1d70c6",
      "87.1": "66f63994c298",
-     "87.2": "7da65b50ed95",
+     "87.2": "35da69e68b9d",
      "87.3": "b0a4e42747ff",
      "87.4": "e7e4f40f134e",
      "87.5": "9fa53cb87ff9",
@@ -3106,7 +3106,7 @@
      "89.3": "16fbadd54253",
      "89.4": "70dc7137ece9",
      "89.5": "8bd6db05de56",
-     "90.1": "b908652ae4f1",
+     "90.1": "6d011bd41f8d",
      "90.2": "3695adde3dc9",
      "90.3": "e80c183ffabf",
      "90.4": "36d99be957e1",
@@ -3131,7 +3131,7 @@
      "94.3": "775ea790c1a2",
      "94.4": "d92c46939ec6",
      "94.5": "6ae6c4fdf126",
-     "95.1": "7e1cef34ba5b",
+     "95.1": "966d00ebcf85",
      "95.2": "dca53b29a39e",
      "95.3": "ca2549450209",
      "95.4": "ef221b48e599",
@@ -3146,7 +3146,7 @@
      "97.3": "1ccb1c7818c7",
      "97.4": "c94c7f55c092",
      "97.5": "b3f014b4e362",
-     "98.1": "8021581d8e88",
+     "98.1": "1411d79ea618",
      "98.2": "ed8df953132c",
      "98.3": "440fb78e6a86",
      "98.4": "6a521f741d32",
@@ -3311,15 +3311,15 @@
      "99.5": "2fefc02cea8b"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nFAIL cyropa"
   },
   "A10": {
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "25e3809470bb",
+    "tools/alt_forms.py": "311cd9b5de5a",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
@@ -3331,11 +3331,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 11131
+    "syntax": 11130
    },
-   "commit": "199e368a",
+   "commit": "d7925617",
    "data": {
-    "meno.json": "e800a3722c9e"
+    "meno.json": "2b344d111544"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/meno/A10.log",
@@ -3346,10 +3346,10 @@
    },
    "imports": {
     "tools/mixed_script.py": "c517bc520d0b",
-    "tools/test_alt_forms.py": "50e104571711",
-    "tools/token_select.py": "7a4419426021"
+    "tools/test_alt_forms.py": "051ec11b8c0d",
+    "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "efb2219e0450",
+   "log_sha": "e08e4da538ba",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "c0ffe67e42e3",
@@ -3389,7 +3389,7 @@
      "έθος": "4918953ae7b5",
      "έκαστα": "dccda6ae0e26",
      "έκαστον": "c3a80f5de17a",
-     "έλαττον": "ff957496a6e1",
+     "έλαττον": "3e6de0f1cf97",
      "έλεγον": "f0dc3473d53b",
      "έλλην": "fe4e16d9dea1",
      "έμαθον": "9cd51fa0b1a5",
@@ -3577,9 +3577,9 @@
      "εκείνων": "80ec70e092ba",
      "εκείνῳ": "9faa3c210a60",
      "εκεῖνο": "3db82d079248",
-     "ελάττονος": "c459c9b0e7d5",
-     "ελάττους": "3665289f1597",
-     "ελάττω": "058a565d1d16",
+     "ελάττονος": "1fa92a2084da",
+     "ελάττους": "4512bc018c4e",
+     "ελάττω": "9b3972ffc63e",
      "ελευθέρου": "c931244c2d5f",
      "ελθόντα": "8c1780c35647",
      "εμοί": "207be76459b7",
@@ -3853,11 +3853,10 @@
      "προσεκτέον": "98ce286316cd",
      "προσεῖναι": "6640884ac9ba",
      "προσομολογῇ": "f5759d0a8b9d",
-     "προτέρων": "13448018a10d",
-     "πρότερον": "89b11aeb82c8",
-     "πρώτους": "ca949ce420a5",
+     "προτέρων": "5ec5c0050010",
+     "πρότερον": "23dbca004a95",
      "πρᾶγμα": "b92ca9ae1106",
-     "πρῶτον": "209e0b631bb9",
+     "πρῶτον": "ddcfaca0bdeb",
      "πόδες": "5904296f5d05",
      "πόλει": "12e3b673cb9a",
      "πόλεις": "8bd1428e7c2a",
@@ -5645,21 +5644,21 @@
    "checked": {
     "grammar": 151
    },
-   "commit": "7387ff5b",
+   "commit": "d7925617",
    "counts": {
-    "accepted": 199,
+    "accepted": 208,
     "fixed": 0,
-    "found": 199,
+    "found": 208,
     "unresolved": 0
    },
    "data": {
-    "meno.json": "c8cd8b81b39b"
+    "meno.json": "2b344d111544"
    },
    "date": "2026-12-25",
-   "decisions_sha": "e26fd385c81c",
+   "decisions_sha": "1878eb42e791",
    "evidence": "tools/stages/evidence/meno/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "fec3a0a53d10",
+   "items_sha": "26bc8b82dfd3",
    "mode": "delta",
    "producers": [
     {
@@ -5694,12 +5693,12 @@
        "sha": "cc46988cef59"
       }
      },
-     "run_id": "2a313b0f5f96",
+     "run_id": "6fa16c389283",
      "sources": {}
     }
    ],
-   "receipt_sha": "da57c29a7797",
-   "reports_confirmed": "2026-12-25T07:29:41",
+   "receipt_sha": "6ac1f302fcc3",
+   "reports_confirmed": "2026-12-25T19:21:11",
    "rules": {
     "tools/token_fixes.tsv": "01b6c183ed4b"
    },
@@ -5709,13 +5708,13 @@
      "100.2": "c22e75c55396",
      "100.3": "8af3b21a52b6",
      "70.1": "8f84b537e47e",
-     "70.2": "784e5ca676c5",
+     "70.2": "8f39fe95358e",
      "70.3": "76f5947b0878",
      "71.1": "a69c00bdfd43",
      "71.2": "0b4ced75f0ab",
      "71.3": "6a5a1f1122f3",
      "71.4": "afafa2e5440f",
-     "71.5": "f85ed96ac3ea",
+     "71.5": "0707b73ceffb",
      "72.1": "d04ed415ff21",
      "72.2": "1c3619288610",
      "72.3": "5b9559b24f2f",
@@ -5776,7 +5775,7 @@
      "83.3": "0a5c668c0c15",
      "83.4": "3fc439f5e14b",
      "83.5": "cfb49d888c2b",
-     "84.1": "924c090b9ae8",
+     "84.1": "b4972b76d055",
      "84.2": "5de5a3258a0e",
      "84.3": "aa7560fe4362",
      "84.4": "f4ead2b661db",
@@ -5788,11 +5787,11 @@
      "85.5": "e121cf9573b3",
      "86.1": "b7d51c8ad8a4",
      "86.2": "8ebd5a64bc47",
-     "86.3": "7780ac26ab48",
-     "86.4": "9a874f538ed1",
+     "86.3": "ba418bc36680",
+     "86.4": "1d97d767893a",
      "86.5": "2ae22e1d70c6",
      "87.1": "66f63994c298",
-     "87.2": "7da65b50ed95",
+     "87.2": "35da69e68b9d",
      "87.3": "b0a4e42747ff",
      "87.4": "e7e4f40f134e",
      "87.5": "9fa53cb87ff9",
@@ -5806,7 +5805,7 @@
      "89.3": "16fbadd54253",
      "89.4": "70dc7137ece9",
      "89.5": "8bd6db05de56",
-     "90.1": "b908652ae4f1",
+     "90.1": "6d011bd41f8d",
      "90.2": "3695adde3dc9",
      "90.3": "e80c183ffabf",
      "90.4": "36d99be957e1",
@@ -5831,7 +5830,7 @@
      "94.3": "775ea790c1a2",
      "94.4": "d92c46939ec6",
      "94.5": "6ae6c4fdf126",
-     "95.1": "7e1cef34ba5b",
+     "95.1": "966d00ebcf85",
      "95.2": "dca53b29a39e",
      "95.3": "ca2549450209",
      "95.4": "ef221b48e599",
@@ -5846,7 +5845,7 @@
      "97.3": "1ccb1c7818c7",
      "97.4": "c94c7f55c092",
      "97.5": "b3f014b4e362",
-     "98.1": "8021581d8e88",
+     "98.1": "1411d79ea618",
      "98.2": "ed8df953132c",
      "98.3": "440fb78e6a86",
      "98.4": "6a521f741d32",

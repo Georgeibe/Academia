@@ -1,6 +1,8 @@
 == builtin provenance: ok (8500 objects)
-== python3 tools/test_provenance.py: exit 0 (run of 2026-12-25 17:26:37, no file changed since)
-442196 words read in their sentence by two AI readers (proof kept, cards unchanged since)
-19500 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status
-provenance: selector cases and 2501 token_fixes lines with #n / previous word; FAIL: 0
+== python3 tools/test_provenance.py: exit 1
+441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)
+19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status
+FAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)
+FAIL cyropaedia-2: reading by AI shown for 232 words without proof, not shown for 0 (rerun tools/provenance.py)
+provenance: selector cases and 2501 token_fixes lines with #n / previous word; FAIL: 2
 

@@ -1266,29 +1266,29 @@
     "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/eval/lemming_six_flag.py": "e48ece1d3076",
     "tools/morph_check.py": "513eea9446d2",
-    "tools/token_select.py": "7a4419426021"
+    "tools/token_select.py": "a7fb40c01558"
    },
    "checked": {
     "lemming": 7738,
     "morpheus": 7738
    },
-   "commit": "15259474",
+   "commit": "d7925617",
    "counts": {
-    "accepted": 288,
+    "accepted": 297,
     "fixed": 0,
-    "found": 288,
+    "found": 297,
     "unresolved": 0
    },
    "data": {
-    "laches.json": "cddba275603c"
+    "laches.json": "9c3e02555e5b"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "4e3382b52017",
+   "date": "2026-12-25",
+   "decisions_sha": "f88478044076",
    "evidence": "tools/stages/evidence/laches/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "8e606f8a9778",
+   "items_sha": "c2c9884604fe",
    "mode": "delta",
    "producers": [
     {
@@ -1308,10 +1308,10 @@
       "laches": {
        "checked": 7738,
        "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/laches.json /tmp/anagnosis_stages/371493dc878c/laches/A06/laches/morph.tsv",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 7738,
-       "key": "92bbce1e9e97",
+       "key": "3dc9bbe0907b",
        "log_sha": "389a935a643a"
       }
      },
@@ -1323,7 +1323,7 @@
        "sha": "eb1947f65d23"
       }
      },
-     "run_id": "96f46079f804",
+     "run_id": "7aceb9f051f7",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -1348,10 +1348,10 @@
       "laches": {
        "checked": 7738,
        "cmd": "LEMSIX_TEXTS=laches LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/laches/A06/laches/lem.tsv && LEMSIX_TEXTS=laches LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/laches/A06/laches/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/laches/A06/laches/lem.tsv /tmp/anagnosis_stages/371493dc878c/laches/A06/laches/lem_flagged.tsv",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 7738,
-       "key": "4b5cb370347b",
+       "key": "9fb73d6c5518",
        "log_sha": "cebbeb9899ae"
       }
      },
@@ -1363,7 +1363,7 @@
        "sha": "83a97150a3df"
       }
      },
-     "run_id": "96f46079f804",
+     "run_id": "7aceb9f051f7",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -1374,8 +1374,8 @@
      }
     }
    ],
-   "receipt_sha": "1fb739f3748a",
-   "reports_confirmed": "2026-12-24T11:56:13",
+   "receipt_sha": "8075e3e469f3",
+   "reports_confirmed": "2026-12-25T19:21:10",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "7710315840df"
@@ -1391,7 +1391,7 @@
      "179.5": "ee52e4097b20",
      "180.1": "4e6019c8eb14",
      "180.2": "50b0d1f4cbbd",
-     "180.3": "36a6b01b9996",
+     "180.3": "22f05c0c23a4",
      "180.4": "19b03a69bbbe",
      "180.5": "775382a2bdee",
      "181.1": "693d401dbb2c",
@@ -1413,18 +1413,18 @@
      "184.2": "dc5eacff0701",
      "184.3": "cd45d6147812",
      "184.4": "3e957374330b",
-     "184.5": "454debc3de94",
+     "184.5": "f903b4c64f26",
      "185.1": "eb72eb804fa9",
      "185.2": "5b69bc04554f",
      "185.3": "5c81d287e556",
      "185.4": "ed833967b321",
      "185.5": "3b6668e8e479",
-     "186.1": "fc4e4f3f55ff",
-     "186.2": "4b15e368f4a2",
+     "186.1": "ec78dbedd800",
+     "186.2": "36fd01627261",
      "186.3": "84294ab94868",
      "186.4": "5198db49e3b8",
      "186.5": "0425dac7dda9",
-     "187.1": "aae158eda9b6",
+     "187.1": "634e2ce5a44a",
      "187.2": "f8dad9381228",
      "187.3": "dc9240e97fc7",
      "187.4": "e3d285cc84fd",
@@ -1441,14 +1441,14 @@
      "189.5": "68d8e6fe0ca2",
      "190.1": "190e56319e0f",
      "190.2": "ea7288934dae",
-     "190.3": "2f4adcb4db28",
-     "190.4": "e6d6bd00341a",
+     "190.3": "7d2b94de5753",
+     "190.4": "ba10226444bd",
      "190.5": "c91cfcdd83dd",
      "191.1": "6c2e00dd426d",
      "191.2": "e8e7aee17413",
      "191.3": "e97a4189d3e9",
      "191.4": "8cae4cd2a52d",
-     "191.5": "de598a7dbfa7",
+     "191.5": "fcccd9e4238d",
      "192.1": "8c77c92940b6",
      "192.2": "3072d5feca0a",
      "192.3": "285ca7414f6b",
@@ -1514,11 +1514,11 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "15259474",
+   "commit": "d7925617",
    "data": {
-    "laches.json": "cddba275603c"
+    "laches.json": "9c3e02555e5b"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/laches/A07.log",
    "exits": {
     "python3 tools/test_corpus.py": 0,
@@ -1527,7 +1527,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "7189ad3c416f",
+   "log_sha": "d04318dabc9d",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "ee6230777975"
    },
@@ -1542,7 +1542,7 @@
      "179.5": "ee52e4097b20",
      "180.1": "4e6019c8eb14",
      "180.2": "50b0d1f4cbbd",
-     "180.3": "36a6b01b9996",
+     "180.3": "22f05c0c23a4",
      "180.4": "19b03a69bbbe",
      "180.5": "775382a2bdee",
      "181.1": "693d401dbb2c",
@@ -1564,18 +1564,18 @@
      "184.2": "dc5eacff0701",
      "184.3": "cd45d6147812",
      "184.4": "3e957374330b",
-     "184.5": "454debc3de94",
+     "184.5": "f903b4c64f26",
      "185.1": "eb72eb804fa9",
      "185.2": "5b69bc04554f",
      "185.3": "5c81d287e556",
      "185.4": "ed833967b321",
      "185.5": "3b6668e8e479",
-     "186.1": "fc4e4f3f55ff",
-     "186.2": "4b15e368f4a2",
+     "186.1": "ec78dbedd800",
+     "186.2": "36fd01627261",
      "186.3": "84294ab94868",
      "186.4": "5198db49e3b8",
      "186.5": "0425dac7dda9",
-     "187.1": "aae158eda9b6",
+     "187.1": "634e2ce5a44a",
      "187.2": "f8dad9381228",
      "187.3": "dc9240e97fc7",
      "187.4": "e3d285cc84fd",
@@ -1592,14 +1592,14 @@
      "189.5": "68d8e6fe0ca2",
      "190.1": "190e56319e0f",
      "190.2": "ea7288934dae",
-     "190.3": "2f4adcb4db28",
-     "190.4": "e6d6bd00341a",
+     "190.3": "7d2b94de5753",
+     "190.4": "ba10226444bd",
      "190.5": "c91cfcdd83dd",
      "191.1": "6c2e00dd426d",
      "191.2": "e8e7aee17413",
      "191.3": "e97a4189d3e9",
      "191.4": "8cae4cd2a52d",
-     "191.5": "de598a7dbfa7",
+     "191.5": "fcccd9e4238d",
      "192.1": "8c77c92940b6",
      "192.2": "3072d5feca0a",
      "192.3": "285ca7414f6b",
@@ -2647,35 +2647,35 @@
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
     "tools/provenance.py": "6724d6edb482",
-    "tools/test_provenance.py": "dbb3497343b8"
+    "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 7738,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "05fd9069",
+   "commit": "d7925617",
    "data": {
-    "laches.json": "a8db69ac409a"
+    "laches.json": "9c3e02555e5b"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/laches/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "550b006dc250",
+    "tools/card_read.py": "e6e03c09110f",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
     "tools/safe_store.py": "41f46c54b504",
     "tools/table_check.py": "9a9b70b8a390",
-    "tools/token_select.py": "7a4419426021",
+    "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "09f9993a3048",
+   "log_sha": "2288131936e0",
    "rules": {
     "tools/review_log.tsv": "3980bd61ca86"
    },
@@ -2690,7 +2690,7 @@
      "179.5": "ee52e4097b20",
      "180.1": "4e6019c8eb14",
      "180.2": "50b0d1f4cbbd",
-     "180.3": "36a6b01b9996",
+     "180.3": "22f05c0c23a4",
      "180.4": "19b03a69bbbe",
      "180.5": "775382a2bdee",
      "181.1": "693d401dbb2c",
@@ -2712,18 +2712,18 @@
      "184.2": "dc5eacff0701",
      "184.3": "cd45d6147812",
      "184.4": "3e957374330b",
-     "184.5": "454debc3de94",
+     "184.5": "f903b4c64f26",
      "185.1": "eb72eb804fa9",
      "185.2": "5b69bc04554f",
      "185.3": "5c81d287e556",
      "185.4": "ed833967b321",
      "185.5": "3b6668e8e479",
-     "186.1": "fc4e4f3f55ff",
-     "186.2": "4b15e368f4a2",
+     "186.1": "ec78dbedd800",
+     "186.2": "36fd01627261",
      "186.3": "84294ab94868",
      "186.4": "5198db49e3b8",
      "186.5": "0425dac7dda9",
-     "187.1": "aae158eda9b6",
+     "187.1": "634e2ce5a44a",
      "187.2": "f8dad9381228",
      "187.3": "dc9240e97fc7",
      "187.4": "e3d285cc84fd",
@@ -2740,14 +2740,14 @@
      "189.5": "68d8e6fe0ca2",
      "190.1": "190e56319e0f",
      "190.2": "ea7288934dae",
-     "190.3": "2f4adcb4db28",
-     "190.4": "e6d6bd00341a",
+     "190.3": "7d2b94de5753",
+     "190.4": "ba10226444bd",
      "190.5": "c91cfcdd83dd",
      "191.1": "6c2e00dd426d",
      "191.2": "e8e7aee17413",
      "191.3": "e97a4189d3e9",
      "191.4": "8cae4cd2a52d",
-     "191.5": "de598a7dbfa7",
+     "191.5": "fcccd9e4238d",
      "192.1": "8c77c92940b6",
      "192.2": "3072d5feca0a",
      "192.3": "285ca7414f6b",
@@ -2915,15 +2915,15 @@
      "201.3": "8233ee828ac6"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nFAIL cyropa"
   },
   "A10": {
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "25e3809470bb",
+    "tools/alt_forms.py": "311cd9b5de5a",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
@@ -2935,11 +2935,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 8960
+    "syntax": 8959
    },
-   "commit": "199e368a",
+   "commit": "d7925617",
    "data": {
-    "laches.json": "83854b27daa6"
+    "laches.json": "9c3e02555e5b"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/laches/A10.log",
@@ -2950,10 +2950,10 @@
    },
    "imports": {
     "tools/mixed_script.py": "c517bc520d0b",
-    "tools/test_alt_forms.py": "50e104571711",
-    "tools/token_select.py": "7a4419426021"
+    "tools/test_alt_forms.py": "051ec11b8c0d",
+    "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "e3261b9bb6ed",
+   "log_sha": "706302a239f1",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "7545b9968d60",
@@ -3173,8 +3173,8 @@
      "εκείνῳ": "9faa3c210a60",
      "εκεῖνο": "3db82d079248",
      "εκόντα": "e9f354b675da",
-     "ελάττους": "3665289f1597",
-     "ελάττω": "058a565d1d16",
+     "ελάττους": "4512bc018c4e",
+     "ελάττω": "9b3972ffc63e",
      "ελευθέρῳ": "6b1a385ce9c9",
      "ελεύθεροι": "5423ed136963",
      "ελληνική": "6240a4e827a7",
@@ -3290,8 +3290,8 @@
      "κοινωνούς": "70ebe648690e",
      "κοινῇ": "90cf3a035d2e",
      "κραιπνά": "3dd48544bffc",
-     "κρείττω": "78b5de843489",
-     "κρεῖττον": "a59fa7e92c38",
+     "κρείττω": "e2561839229a",
+     "κρεῖττον": "63765cd9f630",
      "κρῖναι": "51ba273a260b",
      "κυνηγέσιον": "be956e84a58b",
      "λάχης": "5e80f5b913d9",
@@ -3448,10 +3448,9 @@
      "προσιέναι": "337155540397",
      "προσλάβῃ": "c88eea5f3de1",
      "προσοιστέον": "d873758a13d3",
-     "πρότερον": "89b11aeb82c8",
+     "πρότερον": "23dbca004a95",
      "πρᾶγμα": "b92ca9ae1106",
-     "πρῶτον": "209e0b631bb9",
-     "πρῶτος": "89d7b2ce330a",
+     "πρῶτον": "ddcfaca0bdeb",
      "πτῶμα": "4ca656a2f1d5",
      "πόλεις": "8bd1428e7c2a",
      "πότερα": "3bdfced829eb",
@@ -3618,7 +3617,7 @@
      "ότι": "38c731d75401",
      "ότῳ": "a6fec8f78b22",
      "όφελος": "880b414d6b28",
-     "ύστερον": "2cc8d0b9c88f",
+     "ύστερον": "8905f02696f6",
      "ῆ": "5f1ca94c6871",
      "ῆν": "f53b97acccd5",
      "ῇ": "a50ed2dc080c",
@@ -5150,21 +5149,21 @@
    "checked": {
     "grammar": 115
    },
-   "commit": "15259474",
+   "commit": "d7925617",
    "counts": {
-    "accepted": 149,
+    "accepted": 157,
     "fixed": 0,
-    "found": 149,
+    "found": 157,
     "unresolved": 0
    },
    "data": {
-    "laches.json": "cddba275603c"
+    "laches.json": "9c3e02555e5b"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "57236f639aa8",
+   "date": "2026-12-25",
+   "decisions_sha": "3788646d1793",
    "evidence": "tools/stages/evidence/laches/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "9f638d243888",
+   "items_sha": "e4871e3550e4",
    "mode": "delta",
    "producers": [
     {
@@ -5184,7 +5183,7 @@
       "laches": {
        "checked": 115,
        "cmd": "python3 tools/detect_grammar.py laches",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 115,
        "key": null,
@@ -5199,12 +5198,12 @@
        "sha": "28d82d43b887"
       }
      },
-     "run_id": "2230560e2d94",
+     "run_id": "43b0937fbbb6",
      "sources": {}
     }
    ],
-   "receipt_sha": "694a25356f8f",
-   "reports_confirmed": "2026-12-24T11:56:13",
+   "receipt_sha": "3256c4ffc218",
+   "reports_confirmed": "2026-12-25T19:21:10",
    "rules": {
     "tools/token_fixes.tsv": "7710315840df"
    },
@@ -5219,7 +5218,7 @@
      "179.5": "ee52e4097b20",
      "180.1": "4e6019c8eb14",
      "180.2": "50b0d1f4cbbd",
-     "180.3": "36a6b01b9996",
+     "180.3": "22f05c0c23a4",
      "180.4": "19b03a69bbbe",
      "180.5": "775382a2bdee",
      "181.1": "693d401dbb2c",
@@ -5241,18 +5240,18 @@
      "184.2": "dc5eacff0701",
      "184.3": "cd45d6147812",
      "184.4": "3e957374330b",
-     "184.5": "454debc3de94",
+     "184.5": "f903b4c64f26",
      "185.1": "eb72eb804fa9",
      "185.2": "5b69bc04554f",
      "185.3": "5c81d287e556",
      "185.4": "ed833967b321",
      "185.5": "3b6668e8e479",
-     "186.1": "fc4e4f3f55ff",
-     "186.2": "4b15e368f4a2",
+     "186.1": "ec78dbedd800",
+     "186.2": "36fd01627261",
      "186.3": "84294ab94868",
      "186.4": "5198db49e3b8",
      "186.5": "0425dac7dda9",
-     "187.1": "aae158eda9b6",
+     "187.1": "634e2ce5a44a",
      "187.2": "f8dad9381228",
      "187.3": "dc9240e97fc7",
      "187.4": "e3d285cc84fd",
@@ -5269,14 +5268,14 @@
      "189.5": "68d8e6fe0ca2",
      "190.1": "190e56319e0f",
      "190.2": "ea7288934dae",
-     "190.3": "2f4adcb4db28",
-     "190.4": "e6d6bd00341a",
+     "190.3": "7d2b94de5753",
+     "190.4": "ba10226444bd",
      "190.5": "c91cfcdd83dd",
      "191.1": "6c2e00dd426d",
      "191.2": "e8e7aee17413",
      "191.3": "e97a4189d3e9",
      "191.4": "8cae4cd2a52d",
-     "191.5": "de598a7dbfa7",
+     "191.5": "fcccd9e4238d",
      "192.1": "8c77c92940b6",
      "192.2": "3072d5feca0a",
      "192.3": "285ca7414f6b",

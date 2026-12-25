@@ -1352,29 +1352,29 @@
     "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/eval/lemming_six_flag.py": "e48ece1d3076",
     "tools/morph_check.py": "513eea9446d2",
-    "tools/token_select.py": "7a4419426021"
+    "tools/token_select.py": "a7fb40c01558"
    },
    "checked": {
     "lemming": 8872,
     "morpheus": 8872
    },
-   "commit": "a1deb6c8",
+   "commit": "d7925617",
    "counts": {
-    "accepted": 555,
+    "accepted": 556,
     "fixed": 0,
-    "found": 555,
+    "found": 556,
     "unresolved": 0
    },
    "data": {
-    "apology.json": "2e903b4da5b4"
+    "apology.json": "f0d091dd7d7f"
    },
    "date": "2026-12-25",
-   "decisions_sha": "bc49d24db034",
+   "decisions_sha": "063091f1a287",
    "evidence": "tools/stages/evidence/apology/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "107e0fdeb5df",
+   "items_sha": "0597ea73c5a7",
    "mode": "delta",
    "producers": [
     {
@@ -1397,7 +1397,7 @@
        "date": "2026-12-25",
        "exit": 0,
        "expected": 8872,
-       "key": "3547807e92e1",
+       "key": "334e5d7465b8",
        "log_sha": "0fc201cb96a7"
       }
      },
@@ -1409,7 +1409,7 @@
        "sha": "460a6a72a16a"
       }
      },
-     "run_id": "fa87ac5eefde",
+     "run_id": "83abfbcb7040",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -1437,7 +1437,7 @@
        "date": "2026-12-25",
        "exit": 0,
        "expected": 8872,
-       "key": "e0c3aede988e",
+       "key": "188c09ffa098",
        "log_sha": "775bb29ed674"
       }
      },
@@ -1449,7 +1449,7 @@
        "sha": "5355790fb96c"
       }
      },
-     "run_id": "fa87ac5eefde",
+     "run_id": "83abfbcb7040",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -1460,8 +1460,8 @@
      }
     }
    ],
-   "receipt_sha": "5e2dd469559d",
-   "reports_confirmed": "2026-12-25T16:57:38",
+   "receipt_sha": "acac67bde19b",
+   "reports_confirmed": "2026-12-25T19:21:07",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "b4273a179bcc"
@@ -1476,7 +1476,7 @@
      "18.2": "f308715694f2",
      "18.3": "bb0367bff47a",
      "18.4": "422e27f4f841",
-     "18.5": "32051c21fcc8",
+     "18.5": "62941b501112",
      "19.1": "21a347e97672",
      "19.2": "0163c98ad24e",
      "19.3": "074817ea0333",
@@ -1610,9 +1610,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "a1deb6c8",
+   "commit": "d7925617",
    "data": {
-    "apology.json": "2e903b4da5b4"
+    "apology.json": "f0d091dd7d7f"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/apology/A07.log",
@@ -1623,7 +1623,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "bdf933de68b9",
+   "log_sha": "d04318dabc9d",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "7c55ae0e8dab"
    },
@@ -1637,7 +1637,7 @@
      "18.2": "f308715694f2",
      "18.3": "bb0367bff47a",
      "18.4": "422e27f4f841",
-     "18.5": "32051c21fcc8",
+     "18.5": "62941b501112",
      "19.1": "21a347e97672",
      "19.2": "0163c98ad24e",
      "19.3": "074817ea0333",
@@ -2904,35 +2904,35 @@
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
     "tools/provenance.py": "6724d6edb482",
-    "tools/test_provenance.py": "dbb3497343b8"
+    "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 8872,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "2424aeff",
+   "commit": "d7925617",
    "data": {
-    "apology.json": "968d7a20d003"
+    "apology.json": "f0d091dd7d7f"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/apology/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "550b006dc250",
+    "tools/card_read.py": "e6e03c09110f",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
     "tools/safe_store.py": "41f46c54b504",
     "tools/table_check.py": "9a9b70b8a390",
-    "tools/token_select.py": "7a4419426021",
+    "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "ab8a7b616db7",
+   "log_sha": "b789a7ec6421",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -2946,7 +2946,7 @@
      "18.2": "f308715694f2",
      "18.3": "bb0367bff47a",
      "18.4": "422e27f4f841",
-     "18.5": "32051c21fcc8",
+     "18.5": "62941b501112",
      "19.1": "21a347e97672",
      "19.2": "0163c98ad24e",
      "19.3": "074817ea0333",
@@ -3192,15 +3192,15 @@
      "42.1": "61335aa3058c"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nprovenance:"
   },
   "A10": {
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "25e3809470bb",
+    "tools/alt_forms.py": "311cd9b5de5a",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
@@ -3214,9 +3214,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 10219
    },
-   "commit": "2424aeff",
+   "commit": "d7925617",
    "data": {
-    "apology.json": "968d7a20d003"
+    "apology.json": "f0d091dd7d7f"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/apology/A10.log",
@@ -3227,10 +3227,10 @@
    },
    "imports": {
     "tools/mixed_script.py": "c517bc520d0b",
-    "tools/test_alt_forms.py": "50e104571711",
-    "tools/token_select.py": "7a4419426021"
+    "tools/test_alt_forms.py": "051ec11b8c0d",
+    "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "dcef7af361a1",
+   "log_sha": "17ca5e632ff9",
    "rules": {
     "tools/alt_context.tsv": "fead3700ea10",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -3307,7 +3307,7 @@
      "ήν": "9197fe80a7da",
      "ήπερ": "1e82b40982a3",
      "ήρετο": "c9dba51c3635",
-     "ήττω": "5a8c59219e7f",
+     "ήττω": "8ef0379acb1e",
      "ίθι": "de633d692d96",
      "ίστε": "9b811e3fae2e",
      "ίτω": "9c7fec9fc660",
@@ -3518,7 +3518,7 @@
      "εκκλησιασταί": "f62e8b1f6035",
      "εκτείσω": "00e4b815d6f7",
      "εκόντα": "e9f354b675da",
-     "ελάττω": "058a565d1d16",
+     "ελάττω": "9b3972ffc63e",
      "ελέγξω": "aeff2bebef07",
      "ελεινά": "c87c1fb06c13",
      "ελθόντα": "8c1780c35647",
@@ -3644,7 +3644,7 @@
      "κλαζομενίου": "b133df9bbbd8",
      "κρίνωνται": "212cf18e85fd",
      "κρίτων": "7ae19c27ed02",
-     "κρείττω": "78b5de843489",
+     "κρείττω": "e2561839229a",
      "κρῖναι": "51ba273a260b",
      "κύνα": "df68ed1f7113",
      "λέγοντος": "eb9a9e422d4a",
@@ -3815,12 +3815,12 @@
      "προσέταττον": "b75862e65015",
      "προσδοκησάτω": "46973c0cd7ad",
      "προῖκα": "4269a5b67033",
-     "πρότερον": "89b11aeb82c8",
+     "πρότερον": "23dbca004a95",
      "πρόχειρα": "0f54305653a6",
      "πρᾶγμα": "b92ca9ae1106",
      "πρᾶξαι": "04c67c27a689",
-     "πρῶτον": "209e0b631bb9",
-     "πρῶτόν": "a6b72decf62e",
+     "πρῶτον": "ddcfaca0bdeb",
+     "πρῶτόν": "c40eebb545fc",
      "πυθία": "a6a5121e4780",
      "πυκνή": "b9916f33fb2a",
      "πόλει": "12e3b673cb9a",
@@ -3941,7 +3941,7 @@
      "υπέλαβον": "081210b9cb04",
      "υπεσχόμην": "4682eaac83b6",
      "υπολαμβάνω": "19003dd8c272",
-     "υστέρῳ": "6b10b7459c8f",
+     "υστέρῳ": "679ec98a1b22",
      "φήμη": "24a3b313e3c5",
      "φίλοις": "c573ff758e3e",
      "φίλον": "15adbf50f1c3",
@@ -3998,7 +3998,7 @@
      "ότου": "4435506e7f9b",
      "ότῳ": "a6fec8f78b22",
      "όφελος": "880b414d6b28",
-     "ύστερον": "2cc8d0b9c88f",
+     "ύστερον": "8905f02696f6",
      "ώρα": "960ec791d81f",
      "ώς": "ad06874435f3",
      "ῄδη": "4afa67eb4db9",
@@ -5792,21 +5792,21 @@
    "checked": {
     "grammar": 125
    },
-   "commit": "2424aeff",
+   "commit": "d7925617",
    "counts": {
-    "accepted": 142,
+    "accepted": 143,
     "fixed": 0,
-    "found": 142,
+    "found": 143,
     "unresolved": 0
    },
    "data": {
-    "apology.json": "968d7a20d003"
+    "apology.json": "f0d091dd7d7f"
    },
    "date": "2026-12-25",
-   "decisions_sha": "c4370ec73816",
+   "decisions_sha": "1a6a3fab8f41",
    "evidence": "tools/stages/evidence/apology/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "1f25044c1e56",
+   "items_sha": "9c32346bd1b9",
    "mode": "delta",
    "producers": [
     {
@@ -5841,12 +5841,12 @@
        "sha": "6f5f51bba1d1"
       }
      },
-     "run_id": "f167e554271c",
+     "run_id": "86b2db1eba84",
      "sources": {}
     }
    ],
-   "receipt_sha": "ca45995843b1",
-   "reports_confirmed": "2026-12-25T17:29:32",
+   "receipt_sha": "dc3b6ba5ea20",
+   "reports_confirmed": "2026-12-25T19:21:07",
    "rules": {
     "tools/token_fixes.tsv": "b4273a179bcc"
    },
@@ -5860,7 +5860,7 @@
      "18.2": "f308715694f2",
      "18.3": "bb0367bff47a",
      "18.4": "422e27f4f841",
-     "18.5": "32051c21fcc8",
+     "18.5": "62941b501112",
      "19.1": "21a347e97672",
      "19.2": "0163c98ad24e",
      "19.3": "074817ea0333",

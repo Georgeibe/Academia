@@ -1908,35 +1908,35 @@
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
     "tools/provenance.py": "6724d6edb482",
-    "tools/test_provenance.py": "dbb3497343b8"
+    "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 4243,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "05fd9069",
+   "commit": "d7925617",
    "data": {
-    "crito.json": "befcd427596a"
+    "crito.json": "f72c0f833441"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/crito/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "550b006dc250",
+    "tools/card_read.py": "e6e03c09110f",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
     "tools/safe_store.py": "41f46c54b504",
     "tools/table_check.py": "9a9b70b8a390",
-    "tools/token_select.py": "7a4419426021",
+    "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "d544a648a916",
+   "log_sha": "568dfd33472c",
    "rules": {
     "tools/review_log.tsv": "30465cb9fc59"
    },
@@ -2064,15 +2064,15 @@
      "54.5": "af6ee0374a03"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nprovenance:"
   },
   "A10": {
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "25e3809470bb",
+    "tools/alt_forms.py": "311cd9b5de5a",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
@@ -2086,9 +2086,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 4948
    },
-   "commit": "199e368a",
+   "commit": "d7925617",
    "data": {
-    "crito.json": "c5e8b7c88924"
+    "crito.json": "f72c0f833441"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/crito/A10.log",
@@ -2099,10 +2099,10 @@
    },
    "imports": {
     "tools/mixed_script.py": "c517bc520d0b",
-    "tools/test_alt_forms.py": "50e104571711",
-    "tools/token_select.py": "7a4419426021"
+    "tools/test_alt_forms.py": "051ec11b8c0d",
+    "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "53eb757d3ff1",
+   "log_sha": "fb63da84bddb",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -2273,7 +2273,7 @@
      "εκβαλεῖν": "6257b944b1b3",
      "εκείνου": "51ff235d5e92",
      "εκεῖνο": "3db82d079248",
-     "ελάττω": "058a565d1d16",
+     "ελάττω": "9b3972ffc63e",
      "εμά": "060e66f218f5",
      "εμμένω": "da0384fc9c7d",
      "εμοί": "207be76459b7",
@@ -2454,9 +2454,9 @@
      "προστάττῃ": "0ccb4a772935",
      "προτιθέντων": "a96f97c6c2e8",
      "πρόγονοι": "82f6db9d0df8",
-     "πρότερον": "89b11aeb82c8",
+     "πρότερον": "23dbca004a95",
      "πρᾶγμα": "b92ca9ae1106",
-     "πρῶτον": "209e0b631bb9",
+     "πρῶτον": "ddcfaca0bdeb",
      "πόλει": "12e3b673cb9a",
      "πόλεις": "8bd1428e7c2a",
      "πότερον": "f9076cc0da34",

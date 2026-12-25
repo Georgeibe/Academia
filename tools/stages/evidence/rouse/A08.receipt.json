@@ -1,21 +1,21 @@
 {
- "commit": "bf7f128a",
+ "commit": "d7925617",
  "data": {
-  "rouse.json": "20144a0d67f0"
+  "rouse.json": "f67d7613269e"
  },
  "date": "2026-12-25",
- "items_sha": "2e835e033915",
+ "items_sha": "1d670f4cfab3",
  "mode": "delta",
  "producers": [
   {
-   "checked": 3185,
+   "checked": 3183,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 3185,
-   "found": 721,
+   "expected": 3183,
+   "found": 720,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
@@ -23,14 +23,14 @@
    "reports": {
     "rouse": {
      "path": "/tmp/anagnosis_stages/371493dc878c/rouse/A08/rouse/new_lemmas.tsv",
-     "sha": "18fcdac54f37"
+     "sha": "aec5649a8cb1"
     }
    },
-   "run_id": "2986679a2f1b",
+   "run_id": "f36fc1285268",
    "sources": {}
   }
  ],
- "run_id": "2986679a2f1b",
+ "run_id": "f36fc1285268",
  "snapshot": {
   "lemmas": {
    "Αἰγίνη": "9e8e0b485e2a",
@@ -3225,7 +3225,7 @@
    "ὕπερθεν": "50193fdd30eb",
    "ὕπνος": "f140d077a36c",
    "ὕπτιος": "5dfa635240fb",
-   "ὕστατος": "2e52a23d7f2b",
+   "ὕστατος": "626b012a0391",
    "ὕστερος": "39ab66431d36",
    "ὕφασμα": "ae5e0d97b6a5",
    "ὕψος": "bd37689d30b4",

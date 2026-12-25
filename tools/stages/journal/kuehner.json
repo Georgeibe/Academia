@@ -1156,9 +1156,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "7387ff5b",
+   "commit": "d7925617",
    "data": {
-    "kuehner.json": "4dfaa935205d"
+    "kuehner.json": "0147e002fb6e"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/kuehner/A07.log",
@@ -1169,7 +1169,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "d51649a00b12",
+   "log_sha": "d04318dabc9d",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "32b0e02a5017"
    },
@@ -2139,7 +2139,7 @@
      "66.9": "f67c2b35f2a9",
      "67.1": "8ccee9539eb3",
      "67.10": "11de634cb9a2",
-     "67.11": "aee67f8a9bcf",
+     "67.11": "9364c20e1fb0",
      "67.12": "0b8e3c1cb534",
      "67.2": "1f9a4eeb94b8",
      "67.3": "13039622da0d",
@@ -4007,35 +4007,35 @@
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
     "tools/provenance.py": "6724d6edb482",
-    "tools/test_provenance.py": "dbb3497343b8"
+    "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 7287,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "05fd9069",
+   "commit": "d7925617",
    "data": {
-    "kuehner.json": "4dfaa935205d"
+    "kuehner.json": "0147e002fb6e"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/kuehner/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "550b006dc250",
+    "tools/card_read.py": "e6e03c09110f",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
     "tools/safe_store.py": "41f46c54b504",
     "tools/table_check.py": "9a9b70b8a390",
-    "tools/token_select.py": "7a4419426021",
+    "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "1983b54023c0",
+   "log_sha": "5d3caf1689fb",
    "rules": {
     "tools/review_log.tsv": "9450c8db8d89"
    },
@@ -5005,7 +5005,7 @@
      "66.9": "f67c2b35f2a9",
      "67.1": "8ccee9539eb3",
      "67.10": "11de634cb9a2",
-     "67.11": "aee67f8a9bcf",
+     "67.11": "9364c20e1fb0",
      "67.12": "0b8e3c1cb534",
      "67.2": "1f9a4eeb94b8",
      "67.3": "13039622da0d",
@@ -6277,15 +6277,15 @@
      "9.9": "fa743d173ac9"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nFAIL cyropa"
   },
   "A10": {
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "25e3809470bb",
+    "tools/alt_forms.py": "311cd9b5de5a",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
@@ -6297,11 +6297,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 1214
+    "syntax": 1213
    },
-   "commit": "199e368a",
+   "commit": "d7925617",
    "data": {
-    "kuehner.json": "f3c8fa9629f0"
+    "kuehner.json": "0147e002fb6e"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/kuehner/A10.log",
@@ -6312,10 +6312,10 @@
    },
    "imports": {
     "tools/mixed_script.py": "c517bc520d0b",
-    "tools/test_alt_forms.py": "50e104571711",
-    "tools/token_select.py": "7a4419426021"
+    "tools/test_alt_forms.py": "051ec11b8c0d",
+    "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "a5f8133439ad",
+   "log_sha": "59f74cb71bc3",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -6831,9 +6831,9 @@
      "κορίνθιοι": "94127dbb3d57",
      "κράνη": "c1bab38b780f",
      "κρέα": "bf196d11c423",
-     "κρείττονα": "8dfe643ef7dc",
+     "κρείττονα": "fe310a2b350d",
      "κρείττων": "3e8b51b8e8b5",
-     "κρεῖττον": "a59fa7e92c38",
+     "κρεῖττον": "63765cd9f630",
      "κρισαίῳ": "db0728ce467a",
      "κριταί": "b02529a85211",
      "κρυπτά": "9e27e892555c",
@@ -6906,7 +6906,7 @@
      "μανθάνουσιν": "6e1c3d0db577",
      "μαρτυρίαι": "943fd9bbecd1",
      "μείζονα": "fb490209ac81",
-     "μείω": "5a82d2dd2097",
+     "μείω": "adf92d9056b5",
      "μεγάλα": "80de349adbfa",
      "μεγάλη": "1083ff640315",
      "μεγάλων": "a95158a5af29",
@@ -7083,10 +7083,9 @@
      "προυδίδοσαν": "7af7524410a9",
      "προυδίδοτο": "57acf3446806",
      "πρόβατα": "26f354b9c191",
-     "πρότερον": "89b11aeb82c8",
+     "πρότερον": "23dbca004a95",
      "πρᾷον": "b82eb859b2a2",
-     "πρῶτον": "209e0b631bb9",
-     "πρῶτος": "89d7b2ce330a",
+     "πρῶτον": "ddcfaca0bdeb",
      "πτωχοῖς": "b8d6da7e8bdf",
      "πτωχῷ": "9bcc0266c91d",
      "πόλει": "12e3b673cb9a",
@@ -7234,7 +7233,7 @@
      "φίλοις": "c573ff758e3e",
      "φίλον": "15adbf50f1c3",
      "φίλου": "d5f2c3279f89",
-     "φίλτερον": "c5889f6e168e",
+     "φίλτερον": "3270aee9b358",
      "φίλων": "62503f153f66",
      "φίλῳ": "62434009d5a3",
      "φαίνει": "17df164415d7",

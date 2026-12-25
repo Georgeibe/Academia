@@ -1,14 +1,11 @@
 == builtin syntax: ok (25587 objects)
-== python3 tools/test_data.py: exit 1
+== python3 tools/test_data.py: exit 0 (run of 2026-12-25 19:09:32, no file changed since)
 WARN no declension table: 9 nouns (ΣΩ βῆτα εἶ νῦ σῖγμα ω̅ ἰῶτα ὀνησίπολις…), 9 adjectives (Χαλκιδεύς δεῖνα μιν νιν οὔτις πλησίος ἀδάμας ἰπνοπλάθος…)
 WARN syntax: 13 marks not reviewed yet, e.g. yanzina|2.8|πονεῖν#1|art_inf, yanzina|5.19|σιγᾶν#1|hoste_inf, yanzina|5.20|ἀκούειν#1|hoste_inf (list: python3 tools/constructions_rules.py --audit)
 WARN syntax: 183 sections without a current parse (no aci / gen_abs there; run tools/parse_texts.py), e.g. yanzina 2.2, yanzina 2.3, yanzina 2.5
-FAIL data/anabasis-1.json: bad JSON Expecting value: line 1 column 107461 (char 107460)
-FAIL cyropaedia-2 parse 513: missing en/ru/ka ['numeral: genitive plural neuter', 'числительное: род. п. мн. ч. ср. р.']
-FAIL cyropaedia-2: other analyses missing or stale: rerun tools/alt_forms.py
-47 texts, 500693 words; FAIL: 3   WARN: 3
+47 texts, 510055 words; FAIL: 0   WARN: 3
 
-== python3 tools/test_alt_forms.py: exit 0
+== python3 tools/test_alt_forms.py: exit 0 (run of 2026-12-25 19:10:05, no file changed since)
 alt_forms: deterministic over 8 hash seeds, 5 texts
 alt_forms: each form by its own mark (11 made-up cases, 32688 analyses of the site)
 
