@@ -1,0 +1,49 @@
+# The dual of nouns and adjectives: evidence only from places that were read (branch `nominal-evidence-dual`, 25 December 2026)
+
+Task of the owner, 25 December 2026: close the question of the dual from TODO 44. All reading is by AI. **No word form was changed**; one card of a study book was corrected (§4).
+
+## 1. What was wrong
+The dual has two forms for five cases. The automatic parse of GLAUx chooses among the cases, and often wrongly. Every dual of a noun, adjective or numeral of GLAUx (without δύο: cards of the site prove its cases, and its unread parses no longer count) that has a form of our tables was read, 218 places, without showing its tag to the reader:
+
+| tag of GLAUx | right | another case | not a dual | open |
+|---|---|---|---|---|
+| genitive | 80 | 27 | 0 | 2 |
+| dative | 7 | 5 | 0 | 1 |
+| nominative | 33 | 4 | 2 | 0 |
+| accusative | 45 | 6 | 5 | 1 |
+
+So the first question was only half of it: nominative and accusative have the same fault. "Not a dual": a dative singular that lost its iota in the source: Isoc. διανοία, ὁμονοία, ὠφελία, Lys. χρόνω, ἔργω (all for -ᾳ, -ῳ). Two hand annotations are wrong too: μηνοῖν, Dem. 50.10 and Xen. Hell. 1.1.24, is a genitive of measure.
+
+## 2. The rule now
+- No automatic parse of a dual counts in any case, and no unread card of the site (`noun_evidence.py`, `adj_evidence.py`, `pron_evidence.py`).
+- A place that was read counts for the case and gender that its sentence shows, whatever the parse says: `tools/dual_read.tsv`, 228 lines, each with place, tag, ground and reader. Lines without a cell (open, not a dual) prove nothing.
+- The evidence for one case is none for the other: θεός dat. rests on Xen. Lac. 13.3, not on the genitives.
+- Nothing was changed in the tables to suit a tag.
+
+## 3. What changed
+Marks of 66 words: 55 nouns, 10 adjectives, σύ.
+
+| before → now | nouns | adjectives | σύ |
+|---|---|---|---|
+| automatic → read and confirmed | 39 | 7 | 3 |
+| automatic → model (nothing left) | 14 | 10 | 0 |
+| model → read and confirmed | 17 | 6 | 0 |
+| checked → model (μηνοῖν dat.) | 1 | 0 | 0 |
+| study book → ancient text (ὀβολοῖν dat.) | 1 | 0 | 0 |
+
+No dual rests on an automatic parse any more. Examples: πολίταιν, πύκταιν, ψυχαῖν, σκελοῖν, ἀνδροῖν are datives where the parse has genitives; οἰκίαιν (Laws 775e) is a genitive where it has a dative.
+
+## 4. The cards of the site
+All 134 genitives and datives of nouns, adjectives and numerals were read as well, and 40 of the 164 other duals (without δύο) drawn at random. One card was wrong: Rouse 102.6 περὶ σκελοῖν δὲ κνημίς is a dative (armour round a part of the body; two readers), corrected. The site allows one place where the sentence leaves both cases: Prot. 337a ἀμφοῖν τοῖν διαλεγομένοιν (with ἀκροατάς or κοινούς), and in Tht. 203b ἐπὶ δυοῖν one reader preferred the genitive, the other left it open. Neither card was changed; no mark rests on them alone.
+
+## 5. The reading
+Five readers, each a fifth, without the tags. A second reader, apart, got every place that disagreed with its tag, every place on which a mark now depends, and the 10 duals of σύ: 172. They never named two different cases. In three places one named a case and the other left it open: Dem. 56.44 ἀγκύραιν (ἐπί with ὁρμεῖν), Symp. 212d φίλω, Tht. 203b δυοῖν (a card of the site, §4); the first two do not count. Open and not counted: Thuc. 4.8.6 νεοῖν, Xen. Hell. 6.4.17 ὑπολοίποιν, Dem. 56.44 ἀγκύραιν, Symp. 212d φίλω.
+
+## 6. TODO 45, closed
+A fourth reader got the five places with the question "does the syntax require the adjective, the noun, or allow both". The answers stay open by nature; no further reading can settle them, so the row is taken out of TODO and the decision is recorded here:
+- Dem. 24.75 ἄνανδροι καὶ δοῦλοι: a predicate among adjectives; style favours the adjective, the noun is as grammatical. Open.
+- Laws 665c ἐλεύθερον καὶ δοῦλον: beside ἄνδρα καὶ παῖδα both an attribute and an apposition. Open.
+- Laws 875d νοῦν οὐδενὸς ὑπήκοον οὐδὲ δοῦλον: ὑπήκοον speaks for the adjective, ἄρχοντα for the noun. Open.
+- Tim. 21e θεὸς ἀρχηγός τις: feminine by Νηίθ / Ἀθηνᾶ; attribute, predicate or apposition. Open.
+- Rep. 411b σκληροῦ: the adjective is certain; the gender is not shown by the form (neuter of τι θυμοειδές is preferable, σίδηρον is only the comparison). Counted without a gender.
+These places prove nothing for the noun nor for the adjective; no mark changes.

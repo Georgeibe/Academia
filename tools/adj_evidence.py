@@ -14,7 +14,7 @@ usage: adj_evidence.py            write the marks (after any change of the table
        adj_evidence.py --list LEMMA"""
 import collections, functools, gzip, json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); import noun_evidence as ne
-from noun_evidence import ROW, CASE, BEST, same
+from noun_evidence import ROW, CASE, BEST, same, dual
 LAB = re.compile(r'(adjective|numeral|noun|(?:\w+ )?pronoun): (\w+) (singular|plural|dual)(?: \(dualis\))?(?: (masculine|feminine|neuter|common))?(?: \((comparative|superlative)\))?$')
 @functools.lru_cache(None)
 def other():
@@ -71,9 +71,9 @@ def found(lem, i, form, kind=0):
             tag, f = key.split('|', 1)
             g = tag[1] if tag[1] in 'mfn' else '-'; x = (lem, f'{g}{i}', form); seen = x in read()
             if tag[0] != k or tag[2] != c or not ok(name, tag[3:].strip('+'), tag.endswith('+'), seen) or not same(form, f, i): continue
-            if x in refused() or not seen and (lem in homonyms() or lem[-1] in '¹²³⁴' or (g, i, ne.norm(form)) in noun_forms()): continue
+            if x in refused() or not seen and (i >= 10 and not h or lem in homonyms() or lem[-1] in '¹²³⁴' or (g, i, ne.norm(form)) in noun_forms()): continue
             out.append(('a' if h or seen else 'u', g_(seen and read()[x] or g), h + a, at))
-    return out
+    return out + [('a', g_(g), 1, at) for f, g, at in dual().get(('a', lem, i), ()) if same(form, f, i)]
 def cells(v, g):
     """the forms of the fifteen cells of one gender"""
     d = (v[7][g] if len(v) > 7 and v[7] else '|').split('|'); return v[g].split('|') + [d[0], d[1], d[1], d[0], d[0]]

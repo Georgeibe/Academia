@@ -1,0 +1,230 @@
+# Duals of GLAUx (nouns, adjectives and numerals, pronouns) read in their sentences, every place by itself. The dual has one form for nominative, accusative and vocative and one for genitive and dative, and the automatic parse is wrong too often to prove a case
+# n noun | a adjective or numeral | p pronoun<TAB>lemma<TAB>gender that the sentence or the word shows, - none<TAB>cell read: 10 nom, 11 gen, 12 dat, 13 acc, 14 voc; - counts for none (open, or not a dual)<TAB>form<TAB>place in GLAUx<TAB>tag of GLAUx (number gender case)<TAB>ground<TAB>reader<TAB>date. Read by tools/noun_evidence.py, adj_evidence.py, pron_evidence.py
+a	κακός	n	11	κακοῖν	0059-021 306a	dng	ἐκ	Claude (AI)	2026-12-25
+a	κακός	n	13	κακώ	0059-021 306c	dma	predicate with αὐτὼ ἀμφοτέρω, subject of inf. εἶναι after ὁμολογῆσαι; neuter as κακὰ ἀμφότερα, τὸ μὲν ... τὸ δέ	two readers, Claude (AI), apart	2026-12-25
+a	μόνος	f	10	μόνω	0059-034 777c	dnn	agrees with μηχανά, subject of λείπεσθον	two readers, Claude (AI), apart	2026-12-25
+a	μόνος	m	10	μόνω	0059-017 129b	dma	agrees with αὐτώ, subject of ἠπιστάσθην	two readers, Claude (AI), apart	2026-12-25
+a	μόνος	m	10	μόνω	0059-020 211c	dmn	with αὐτώ, subject of ἑστιᾶσθον	Claude (AI)	2026-12-25
+a	μόνος	m	10	μόνω	0059-021 304a	dmn	agrees with αὐτώ, subject of διαλέγεσθον	Claude (AI)	2026-12-25
+a	μόνος	m	10	μόνω	0059-028 236d	dmn	predicate with ἐσμέν	Claude (AI)	2026-12-25
+a	μόνος	m	10	μόνω	0059-029 406a	dmn	predicate with ὄντε, subj. of τυγχάνομεν	Claude (AI)	2026-12-25
+a	μόνος	n	10	μόνω	0059-031 67a	dna	agrees with τό θ’ ἡδὺ καὶ τὸ λυπηρόν, subj. of λέγεσθον	two readers, Claude (AI), apart	2026-12-25
+a	μόνος	n	13	μόνω	0059-031 31b	dma	with δύο, subject of inf. συνίστασθαι	two readers, Claude (AI), apart	2026-12-25
+a	ξένος	m	10	ξένω	0059-021 277d	dma	subject of ποιεῖτον	two readers, Claude (AI), apart	2026-12-25
+a	ξένος	m	10	ξένω	0059-021 277e	dna	subject of ἐνδείκνυσθον	two readers, Claude (AI), apart	2026-12-25
+a	ξένος	m	11	ξένοιν	0059-021 293a	dmg	with δεόμενος	two readers, Claude (AI), apart	2026-12-25
+a	ξένος	m	12	ξένοιν	0059-021 272c	dmg	indirect obj. of περιάψω, parallel to Κόννῳ	two readers, Claude (AI), apart	2026-12-25
+a	ξένος	m	12	ξένοιν	0059-021 272c	dmg	with ὀνειδίσῃ (τινί τι)	two readers, Claude (AI), apart	2026-12-25
+a	ποιός	f	10	ποιώ	0059-010 37c	dmn	predicate of (γίγνεσθον), subject ἡδονή and λύπη	two readers, Claude (AI), apart	2026-12-25
+a	ποιός	f	10	ποιώ	0059-010 37c	dmn	predicate with γίγνεσθον, subject ἡδονὴ καὶ λύπη	two readers, Claude (AI), apart	2026-12-25
+a	σοφός	m	10	σοφώ	0059-021 271d	dmn	predicate with αὐτώ, subject	Claude (AI)	2026-12-25
+a	σοφός	m	10	σοφώ	0059-021 272c	dma	predicate of ἤστην	two readers, Claude (AI), apart	2026-12-25
+a	σοφός	m	10	σοφώ	0059-021 273c	dmn	predicate of τώδε τὼ ἄνδρε, ἐστόν understood	Claude (AI)	2026-12-25
+a	φίλος	m	-	φίλω	0059-020 212d	dma	open: predicate with ἄμφω, subject of inf. εἶναι (after ἔδοξεν)	two readers, Claude (AI), apart	2026-12-25
+a	φίλος	m	10	φίλω	0059-020 207c	dmn	predicate with ἐστόν	Claude (AI)	2026-12-25
+a	φίλος	m	10	φίλω	0059-036 333e	dmn	with τούτω τὼ συγκαταγαγόντε, subject of ἐγενέσθην	Claude (AI)	2026-12-25
+a	φίλος	m	13	φίλω	0059-036 333e	dmn	predicate with γεγονότε, agrees with ἀδελφώ, obj. of προσλαμβάνει	two readers, Claude (AI), apart	2026-12-25
+a	ἀγαθός	n	11	ἀγαθοῖν	0003-001 4.28.5	dng	partitive with τοῦ ἑτέρου	Claude (AI)	2026-12-25
+a	ἀγαθός	n	11	ἀγαθοῖν	0003-001 4.64.5	dng	gen. of separation with στερήσομεν	Claude (AI)	2026-12-25
+a	ἀγαθός	n	11	ἀγαθοῖν	0010-016 37	dng	gen. abs. with προτεινομένοιν	Claude (AI)	2026-12-25
+a	ἀγαθός	n	11	ἀγαθοῖν	0014-020 25	dng	gen. abs. with ὄντοιν	Claude (AI)	2026-12-25
+a	ἀγαθός	n	11	ἀγαθοῖν	0014-023 113	dng	gen. abs. with ὄντοιν	Claude (AI)	2026-12-25
+a	ἀγαθός	n	11	ἀγαθοῖν	0014-023 195	dng	partitive with θάτερον	Claude (AI)	2026-12-25
+a	ἀγαθός	n	11	ἀγαθοῖν	0014-062 44.2	dng	partitive with θάτερον	Claude (AI)	2026-12-25
+a	ἀγαθός	n	11	ἀγαθοῖν	0014-062 47.2	dng	partitive with θατέρου	Claude (AI)	2026-12-25
+a	ἀγαθός	n	11	ἀγαθοῖν	0059-021 306a	dng	ἐκ	Claude (AI)	2026-12-25
+a	ἀμφότερος	f	11	ἀμφοτέροιν	0010-011 139	dmg	agrees with τοῖν πολέοιν, gen. with περιγεγενημένον (ἅμα is adverb)	two readers, Claude (AI), apart	2026-12-25
+a	ἀμφότερος	f	13	ἀμφοτέρα	0059-030 410e	dfa	with τούτω τὼ φύσει, obj. of ἔχειν (subject τοὺς φύλακας)	two readers, Claude (AI), apart	2026-12-25
+a	ἀμφότερος	m	10	ἀμφοτέρω	0059-021 294e	dmn	agrees with the subject of ἐφάτην	Claude (AI)	2026-12-25
+a	ἀμφότερος	m	10	ἀμφοτέρω	0059-026 370e	dmn	subject of ἐστόν	Claude (AI)	2026-12-25
+a	ἀμφότερος	m	13	ἀμφοτέρω	0059-026 370e	dma	subject of εἶναι after ἡγούμενος	Claude (AI)	2026-12-25
+a	ἀμφότερος	n	10	ἀμφοτέρω	0059-030 583e	dmn	subject of ἐστόν, τὸ ἡδύ and τὸ λυπηρόν	two readers, Claude (AI), apart	2026-12-25
+a	ἀμφότερος	n	11	ἀμφοτέροιν	0010-011 134	dmg	gen. abs. with αὐτοῖν ὄντοιν (the two στρατόπεδα)	two readers, Claude (AI), apart	2026-12-25
+a	ἀμφότερος	n	11	ἀμφοτέροιν	0059-021 306a	dmg	obj. of μετέχοντα	two readers, Claude (AI), apart	2026-12-25
+a	ἀμφότερος	n	13	ἀμφοτέρω	0059-021 306c	dma	subject of εἶναι after ὁμολογῆσαι; neuter by τὸ μὲν ... τὸ δέ	two readers, Claude (AI), apart	2026-12-25
+a	ἁλμυρός	n	10	ἁλμυρώ	0059-031 60d	dmn	predicate with ὄντε, agrees with the subject τώ; neuter by τὸ μὲν ... γένος, τὸ δ’	two readers, Claude (AI), apart	2026-12-25
+a	ἐναντίος	f	11	ἐναντίαιν	0059-034 757b	dfg	agrees with ἰσοτήτοιν οὔσαιν, gen. abs./partitive with τὴν ἑτέραν	two readers, Claude (AI), apart	2026-12-25
+a	ἐναντίος	f	12	ἐναντίαιν	0003-001 4.23.2	dfg	agrees with δυοῖν νεοῖν, dat. with περιπλέοντες	two readers, Claude (AI), apart	2026-12-25
+a	ἐναντίος	m	13	ἐναντίω	0059-034 644c	dma	agrees with συμβούλω, obj. of κεκτημένον	two readers, Claude (AI), apart	2026-12-25
+a	ἐναντίος	n	13	ἐναντίω	0059-030 391c	dna	agrees with νοσήματε, obj. of ἔχειν	two readers, Claude (AI), apart	2026-12-25
+a	ἑκάτερος	n	10	ἑκατέρω	0059-030 547b	dmn	agrees with τὼ γένει, subj. of εἱλκέτην	two readers, Claude (AI), apart	2026-12-25
+a	ἕτερος	m	12	ἑτέροιν	0003-001 6.46.2	dmg	dative of the person judging with ἀλογώτερα (ἦν), parallel to τῷ Νικίᾳ	two readers, Claude (AI), apart	2026-12-25
+a	ὑπόλοιπος	f	-	ὑπολοίποιν	0032-001 6.4.17	dfd	open: g or d: with μόραιν, "levy of" (φρουράν) or "proclaimed to" (ἔφαινον)	two readers, Claude (AI), apart	2026-12-25
+n	βίος	m	10	βίω	0059-034 662d	dmn	subject of ἐστόν, with τινε	Claude (AI)	2026-12-25
+n	βακτηρία	f	12	βακτηρίαιν	0540-024 12	dfd	obj. of χρῶμαι	two readers, Claude (AI), apart	2026-12-25
+n	βασιλεύς	m	11	βασιλέοιν	0014-023 172	dmg	παρά + gen. with ἀπολαβεῖν	two readers, Claude (AI), apart	2026-12-25
+n	γέρων	m	10	γέροντε	0059-021 272b	dmn	predicate with ὄντε, agrees with αὐτὼ τούτω, subject of ἠρξάσθην	two readers, Claude (AI), apart	2026-12-25
+n	δακτύλιος	m	10	δακτυλίω	0059-030 360b	dmn	subject of γενοίσθην	two readers, Claude (AI), apart	2026-12-25
+n	διάνοια	f	-	διανοία	0010-017 74	dfn	not a dual: instrumental with θεωρήσητε, τῇ; lost iota (διανοίᾳ)	two readers, Claude (AI), apart	2026-12-25
+n	διάνοια	f	-	διανοία	0010-021 15	dfn	not a dual: lost iota: τῇ διανοίᾳ, dat. of respect with διεστώτων	two readers, Claude (AI), apart	2026-12-25
+n	διαφορά	f	12	διαφοραῖν	0059-030 470b	dfg	ἐπί + dat., cf. ἐπὶ τῇ ἔχθρᾳ	two readers, Claude (AI), apart	2026-12-25
+n	διδάσκαλος	m	13	διδασκάλω	0059-021 274e	dma	predicate with σφώ, subj. of εἶναι	two readers, Claude (AI), apart	2026-12-25
+n	δικαστήριον	n	11	δικαστηρίοιν	0014-024 9	dng	gen. abs. with ἐψηφισμένων	two readers, Claude (AI), apart	2026-12-25
+n	εἰσφορά	f	11	εἰσφοραῖν	0059-034 955d	dfg	gen. abs. with οὔσαιν	two readers, Claude (AI), apart	2026-12-25
+n	ζῷον	n	12	ζῴοιν	0059-030 455d	dng	ἐν	two readers, Claude (AI), apart	2026-12-25
+n	θάνατος	m	11	θανάτοιν	0059-034 908e	dmg	with ἄξια	two readers, Claude (AI), apart	2026-12-25
+n	θεός	f	10	θεώ	0540-006 3	dmn	subject of τιμωρεῖτον; the two goddesses (Demeter and Kore), gender from the matter, not the form	two readers, Claude (AI), apart	2026-12-25
+n	θεός	m	11	θεοῖν	0059-034 774e	dmg	gen. with οἱ ταμίαι, parallel τοὺς ταμίας τοὺς τῆς Ἥρας; Hera and Zeus	two readers, Claude (AI), apart	2026-12-25
+n	θεός	m	12	θεοῖν	0032-010 13.3	dmg	καλλιερηθῇ (sacrifice to); Zeus and Athena, mixed pair	two readers, Claude (AI), apart	2026-12-25
+n	θεός	m	13	θεώ	0059-021 273e	dfa	ὥσπερ, parallel to σφώ, obj. of προσαγορεύω	two readers, Claude (AI), apart	2026-12-25
+n	θυγάτηρ	f	12	θυγατέροιν	0540-019 17	dfd	indirect obj. of ἐπέδωκε, parallel to τῷ ὑεῖ	two readers, Claude (AI), apart	2026-12-25
+n	κηδεστής	m	11	κηδεσταῖν	0014-019 287	dmg	gen. abs. with παρεστηκότοιν	two readers, Claude (AI), apart	2026-12-25
+n	λόγος	m	11	λόγοιν	0010-019 67	dmg	obj. of ἀκηκόατε	two readers, Claude (AI), apart	2026-12-25
+n	λόγος	m	11	λόγοιν	0059-010 44d	dmg	ἐξ	two readers, Claude (AI), apart	2026-12-25
+n	λόγος	m	13	λόγω	0003-001 5.76.3	dma	obj. of φέρων	two readers, Claude (AI), apart	2026-12-25
+n	λόγος	m	13	λόγω	0010-009 1	dma	obj. of ἀντειπεῖν	two readers, Claude (AI), apart	2026-12-25
+n	λόφος	m	10	λόφω	0003-001 3.112.1	dmn	predicate with ἐστόν, ἡ Ἰδομενή	two readers, Claude (AI), apart	2026-12-25
+n	λόφος	m	11	λόφοιν	0003-001 4.127.2	dmg	μεταξύ	two readers, Claude (AI), apart	2026-12-25
+n	μίμημα	n	13	μιμήματε	0059-030 395a	dna	predicate accusative with τούτω, obj. of ἐκάλεις	two readers, Claude (AI), apart	2026-12-25
+n	μείς	m	11	μηνοῖν	0003-001 6.34.4	dmg	gen. of measure with τροφῆς (itself after μετά)	Claude (AI)	2026-12-25
+n	μείς	m	11	μηνοῖν	0014-050 10	dmd	with μισθόν (pay of two months)	two readers, Claude (AI), apart	2026-12-25
+n	μείς	m	11	μηνοῖν	0014-050 14	dmg	with μισθός (pay of two months)	Claude (AI)	2026-12-25
+n	μείς	m	11	μηνοῖν	0014-050 20	dmg	gen. abs. with ἐπιτετριηραρχημένων	Claude (AI)	2026-12-25
+n	μείς	m	11	μηνοῖν	0032-001 1.1.24	dmd	gen. of measure with ἐφόδιον	two readers, Claude (AI), apart	2026-12-25
+n	μείς	m	11	μηνοῖν	0032-001 6.2.16	dmg	with τὸν μισθόν, pay of two months	Claude (AI)	2026-12-25
+n	μειράκιον	n	10	μειρακίω	0059-016 132b	dnn	subj. of εἴτην	two readers, Claude (AI), apart	2026-12-25
+n	μειράκιον	n	10	μειρακίω	0059-016 133a	dnn	subj. of ἐσιγησάτην	two readers, Claude (AI), apart	2026-12-25
+n	μειράκιον	n	11	μειρακίοιν	0540-032 9	dng	partitive with τοῦ πρεσβυτέρου	two readers, Claude (AI), apart	2026-12-25
+n	μηρός	m	12	μηροῖν	0032-013 7.5	dmg	dative of means with ἔχοιτο (τοῦ ἵππου is its genitive)	two readers, Claude (AI), apart	2026-12-25
+n	μηχανή	f	10	μηχανά	0059-034 777c	dfn	subj. of λείπεσθον	two readers, Claude (AI), apart	2026-12-25
+n	μνᾶ	f	11	μναῖν	0032-011 3.10	dfg	ἐγγύς (nearly two minas), measure of πρόσοδον	Claude (AI)	2026-12-25
+n	μνᾶ	f	11	μναῖν	0059-034 754e	dfg	gen. of measure/value with τίμημα, parallel τεττάρων μνῶν	Claude (AI)	2026-12-25
+n	μνᾶ	f	11	μναῖν	0059-034 774d	dfg	price/worth with ἄξια understood, parallel to μνᾶς	Claude (AI)	2026-12-25
+n	μνᾶ	f	12	μναῖν	0010-002 14	dfd	ἐπί, terms of the settlement	two readers, Claude (AI), apart	2026-12-25
+n	ναυμαχία	f	12	ναυμαχίαιν	0003-001 1.23.1	dfd	instrumental with ταχεῖαν τὴν κρίσιν ἔσχεν	two readers, Claude (AI), apart	2026-12-25
+n	ναῦς	f	-	νεοῖν	0003-001 4.8.6	d-g	open: with διάπλουν: g (measure, of two ships) or d (interest, for two ships)	two readers, Claude (AI), apart	2026-12-25
+n	ναῦς	f	12	νεοῖν	0003-001 4.23.2	d-g	instrumental/military dative with περιπλέοντες	two readers, Claude (AI), apart	2026-12-25
+n	ναῦς	f	12	νεοῖν	0003-001 8.63.2	d-g	dative of means/accompaniment with παραπλεύσας	two readers, Claude (AI), apart	2026-12-25
+n	νομοθέτης	m	11	νομοθέταιν	0059-034 913d	dmg	gen. with καταφρονήσαντα	two readers, Claude (AI), apart	2026-12-25
+n	νόσημα	n	13	νοσήματε	0059-030 391c	dna	obj. of ἔχειν	two readers, Claude (AI), apart	2026-12-25
+n	οἰκία	f	11	οἰκίαιν	0059-034 775e	dfd	partitive with τὴν ἑτέραν	two readers, Claude (AI), apart	2026-12-25
+n	παγκρατιαστής	m	13	παγκρατιαστά	0059-021 271c	dmn	apposition to τὼ Ἀκαρνᾶνε after κατά (taken up by ἐκείνω); subject of ἐγενέσθην formally possible but against the sense	two readers, Claude (AI), apart	2026-12-25
+n	πεντηκόντορος	f	12	πεντηκοντόροιν	0003-001 6.43.1	dmg	military dat. with ἐπεραιοῦντο, parallel to τριήρεσι	two readers, Claude (AI), apart	2026-12-25
+n	πολίτης	m	12	πολίταιν	0032-001 6.3.6	dmg	apposition to Διοσκούροιν, indirect obj. of δεῖξαι	two readers, Claude (AI), apart	2026-12-25
+n	πούς	m	12	ποδοῖν	0032-014 9.20	dmg	dat. of means with παίει (understood)	two readers, Claude (AI), apart	2026-12-25
+n	πούς	m	12	ποδοῖν	0032-014 9.20	dmg	instrumental with παίει, parallel to τοῖς κέρασι	two readers, Claude (AI), apart	2026-12-25
+n	πρᾶγμα	n	11	πραγμάτοιν	0010-021 117	dng	gen. abs. with προτεινομένοιν	Claude (AI)	2026-12-25
+n	πόλεμος	m	11	πολέμοιν	0010-021 191	dmg	περί	two readers, Claude (AI), apart	2026-12-25
+n	πόλις	f	11	πολέοιν	0003-001 8.44.2	dfg	ἐκ	two readers, Claude (AI), apart	2026-12-25
+n	πόλις	f	11	πολέοιν	0010-011 139	dfg	with περιγεγενημένον	two readers, Claude (AI), apart	2026-12-25
+n	πόλις	f	11	πολέοιν	0010-011 73	dfg	περί (about) with εἰπεῖν	two readers, Claude (AI), apart	2026-12-25
+n	πόλις	f	11	πολέοιν	0010-011 75	dfg	partitive with ἑκατέρᾳ	two readers, Claude (AI), apart	2026-12-25
+n	πόλις	f	11	πολέοιν	0010-021 108	dfg	partitive with ἑκατέρα	two readers, Claude (AI), apart	2026-12-25
+n	πόλις	f	11	πολέοιν	0010-021 262	dfg	περί (about)	two readers, Claude (AI), apart	2026-12-25
+n	πόλις	f	11	πολέοιν	0010-021 48	dfg	partitive with ἑκατέρα	two readers, Claude (AI), apart	2026-12-25
+n	πόλις	f	11	πολέοιν	0010-021 94	dfg	περί	two readers, Claude (AI), apart	2026-12-25
+n	πόλις	f	11	πολέοιν	0010-021 97	dfg	with κατηγοροῦσιν	two readers, Claude (AI), apart	2026-12-25
+n	πόλις	f	12	πολέοιν	0003-001 5.29.2	dfg	dat. with δοκῇ, apposition Λακεδαιμονίοις καὶ Ἀθηναίοις	two readers, Claude (AI), apart	2026-12-25
+n	πόλις	f	13	πόλεε	0003-001 5.23.1	dfa	subj. of infinitive καταλύειν (make peace)	two readers, Claude (AI), apart	2026-12-25
+n	πόλις	f	13	πόλεε	0003-001 5.23.2	dfa	subject of inf. καταλύειν	two readers, Claude (AI), apart	2026-12-25
+n	πόλις	f	13	πόλεε	0010-021 156	dfa	subject of inf. γεγενῆσθαι	two readers, Claude (AI), apart	2026-12-25
+n	πόλις	f	13	πόλεε	0010-021 157	dfa	obj. of ἀνελεῖν	two readers, Claude (AI), apart	2026-12-25
+n	πύκτης	m	12	πύκταιν	0059-030 422b	dmg	with μάχεσθαι	two readers, Claude (AI), apart	2026-12-25
+n	πύργος	m	13	πύργω	0003-001 3.51.3	dma	obj. of ἑλών	two readers, Claude (AI), apart	2026-12-25
+n	σκέλος	n	12	σκελοῖν	0032-013 10.16	dng	dat. of manner with γαυριώμενος φέρεται, parallel to τῷ σχήματι	two readers, Claude (AI), apart	2026-12-25
+n	σκέλος	n	12	σκελοῖν	0032-013 7.5	dng	dat. of means/respect with διαβεβηκώς	two readers, Claude (AI), apart	2026-12-25
+n	στάδιον	n	11	σταδίοιν	0059-032 115e	dng	gen. of measure, predicate of ὁ ὑγρός (πλάτος acc. of respect); gender from the dictionary form only	Claude (AI)	2026-12-25
+n	στοῖχος	m	11	στοίχοιν	0003-001 4.47.3	dmg	διά, between two rows	two readers, Claude (AI), apart	2026-12-25
+n	στρατηγός	m	13	στρατηγώ	0032-001 1.1.22	dma	obj. of ἐγκαταλιπόντες; apposition Θηραμένην καὶ Εὔμαχον	two readers, Claude (AI), apart	2026-12-25
+n	στρατηγός	m	13	στρατηγώ	0032-001 5.4.19	dma	obj. of κρίναντες / ἀπέκτειναν, divided by τὸν μέν, τὸν δέ	two readers, Claude (AI), apart	2026-12-25
+n	στρατόπεδον	n	11	στρατοπέδοιν	0010-011 134	dng	partitive with τῷ μὲν ... τὸ δέ	two readers, Claude (AI), apart	2026-12-25
+n	σύμβουλος	m	13	συμβούλω	0059-031 69d	dma	in apposition to θάρρος καὶ φόβον, objects	two readers, Claude (AI), apart	2026-12-25
+n	σύμβουλος	m	13	συμβούλω	0059-034 644c	dma	obj. of κεκτημένον	two readers, Claude (AI), apart	2026-12-25
+n	τάλαντον	n	11	ταλάντοιν	0014-021 176	dng	gen. of amount, predicate with ἦν (δίκη)	two readers, Claude (AI), apart	2026-12-25
+n	τάλαντον	n	11	ταλάντοιν	0014-027 65	dng	gen. of price with ἀξιωθεῖσα	two readers, Claude (AI), apart	2026-12-25
+n	τάλαντον	n	11	ταλάντοιν	0014-036 39	dnd	gen. of measure with προσόδου, which depends on ἄξια	two readers, Claude (AI), apart	2026-12-25
+n	τάλαντον	n	11	ταλάντοιν	0014-037 32	dnd	genitive of price/assessment with προσδικάζεται	two readers, Claude (AI), apart	2026-12-25
+n	τάλαντον	n	11	ταλάντοιν	0014-037 46	dng	gen. of the penalty with εἷλε δίκην	two readers, Claude (AI), apart	2026-12-25
+n	τάλαντον	n	11	ταλάντοιν	0014-037 50	dng	sum at stake with φεύγω δίκην	two readers, Claude (AI), apart	2026-12-25
+n	τάλαντον	n	11	ταλάντοιν	0540-019 48	dng	gen. of value, predicate with τίμημά ἐστι	two readers, Claude (AI), apart	2026-12-25
+n	τάλαντον	n	11	ταλάντοιν	0540-032 25	dng	gen. of value with ὁλκάδα	two readers, Claude (AI), apart	2026-12-25
+n	τάλαντον	n	12	ταλάντοιν	0014-028 19	dng	ἐπί, with προικί, parallel to ἐπ’ ὀγδοήκοντα μναῖς	two readers, Claude (AI), apart	2026-12-25
+n	τέχνη	f	11	τέχναιν	0014-027 31	dfg	obj. of ἐπιμελούμενον	Claude (AI)	2026-12-25
+n	τέχνη	f	13	τέχνα	0059-030 411e	dfa	obj. of δεδωκέναι	two readers, Claude (AI), apart	2026-12-25
+n	τέχνη	f	13	τέχνα	0059-030 452a	dfa	obj. of ἀποδοτέον (impersonal)	two readers, Claude (AI), apart	2026-12-25
+n	τέχνη	f	13	τέχνα	0059-034 679b	dfa	with τούτω, subject of πορίζειν (its object is ταῦτα πάντα)	two readers, Claude (AI), apart	2026-12-25
+n	τεῖχος	n	11	τειχοῖν	0003-001 7.24.1	dng	partitive with τὸ ἕτερον	two readers, Claude (AI), apart	2026-12-25
+n	τριήρης	f	11	τριήροιν	0032-001 5.4.56	dfg	ἐπί + gen., on board, with πέμπουσιν	two readers, Claude (AI), apart	2026-12-25
+n	τριήρης	f	12	τριήροιν	0032-001 1.5.19	dfd	obj. of περιτυχών	two readers, Claude (AI), apart	2026-12-25
+n	τρόπος	m	11	τρόποιν	0059-030 572d	dmg	dependent on εἰς μέσον	two readers, Claude (AI), apart	2026-12-25
+n	υἱός	m	10	ὑεῖ	0540-019 46	dmn	subject of ἐνειμάσθην	Claude (AI)	2026-12-25
+n	φυλή	f	11	φυλαῖν	0014-020 28	dfg	dependent on ἕνα χορηγόν, parallel to μιᾶς	two readers, Claude (AI), apart	2026-12-25
+n	φύλαξ	m	10	φύλακε	0032-001 4.4.8	dmn	predicate with ἐγενέσθην, subj. τὼ ἄνδρε	two readers, Claude (AI), apart	2026-12-25
+n	φύλαξ	m	10	φύλακε	0059-030 465a	dmn	subject of nominal clause with ἱκανώ; apposition δέος τε καὶ αἰδώς	two readers, Claude (AI), apart	2026-12-25
+n	χαλινός	m	11	χαλινοῖν	0032-013 10.6	dmg	comparison with μεῖον	two readers, Claude (AI), apart	2026-12-25
+n	χείρ	f	12	χεροῖν	0010-019 14	dfd	ἐν	Claude (AI)	2026-12-25
+n	χείρ	f	12	χεροῖν	0059-016 132b	dfd	instrumental with ἐμιμοῦντο	Claude (AI)	2026-12-25
+n	χείρ	f	13	χεῖρε	0003-001 4.4.2	dfa	obj. of ξυμπλέκοντες	Claude (AI)	2026-12-25
+n	χείρ	f	13	χεῖρε	0014-019 47	dfa	obj. of δήσαντες	Claude (AI)	2026-12-25
+n	χείρ	f	13	χεῖρε	0014-021 204	dfa	obj. of ἔχειν	Claude (AI)	2026-12-25
+n	χείρ	f	13	χεῖρε	0014-021 69	dfa	obj. of ἀποσχέσθαι	Claude (AI)	2026-12-25
+n	χείρ	f	13	χεῖρε	0014-025 55	dfa	obj. of ἀπεσχῆσθαι (keep one's hands off, + gen.)	Claude (AI)	2026-12-25
+n	χείρ	f	13	χεῖρε	0014-047 59	dfa	acc. of respect/retained acc. with pass. ἀποστρεφομένης	Claude (AI)	2026-12-25
+n	χείρ	f	13	χεῖρε	0032-001 3.3.11	dfa	acc. of respect with δεδεμένος	Claude (AI)	2026-12-25
+n	χείρ	f	13	χεῖρε	0032-010 3.4	dfa	obj. of ἔχειν	Claude (AI)	2026-12-25
+n	χείρ	f	13	χεῖρε	0540-001 25	dfa	obj. of περιαγαγών	Claude (AI)	2026-12-25
+n	χείρ	f	13	χεῖρε	0540-001 27	dfa	obj. of περιέστρεψα	Claude (AI)	2026-12-25
+n	χρόνος	m	-	χρόνω	0540-006 20	dma	not a dual: dat. of time "in time" with δεδωκότας; lost iota (χρόνῳ)	two readers, Claude (AI), apart	2026-12-25
+n	ψυχή	f	12	ψυχαῖν	0059-036 357b	dfg	ἐν	two readers, Claude (AI), apart	2026-12-25
+n	ἀδελφός	m	13	ἀδελφώ	0059-021 271c	dmn	apposition to τὼ Ἀκαρνᾶνε after κατά (taken up by ἐκείνω); subject of ἐγενέσθην formally possible but against the sense	two readers, Claude (AI), apart	2026-12-25
+n	ἀδελφός	m	13	ἀδελφώ	0059-036 333e	dmn	obj. of προσλαμβάνει	two readers, Claude (AI), apart	2026-12-25
+n	ἀνήρ	m	10	ἄνδρε	0032-001 4.4.7	dmn	subject of ἐπιχειρεῖτον	Claude (AI)	2026-12-25
+n	ἀνήρ	m	10	ἄνδρε	0032-001 4.4.8	dmn	subject of ἐγενέσθην	Claude (AI)	2026-12-25
+n	ἀνήρ	m	10	ἄνδρε	0059-021 273c	dmn	subj. of the clause, predicate σοφώ	Claude (AI)	2026-12-25
+n	ἀνήρ	m	10	ἄνδρε	0059-021 303a	dmn	subject of nominal clause with ἀμάχω	Claude (AI)	2026-12-25
+n	ἀνήρ	m	10	ἄνδρε	0059-036 334c	dmn	predicate with γενομένω, agrees with τὼ ἀποκτείναντε, subject of γεγόνατον	Claude (AI)	2026-12-25
+n	ἀνήρ	m	11	ἀνδροῖν	0059-021 272d	dmg	possessive with τὴν σοφίαν	Claude (AI)	2026-12-25
+n	ἀνήρ	m	11	ἀνδροῖν	0059-021 276d	dmg	dependent on οἱ ἐρασταί	Claude (AI)	2026-12-25
+n	ἀνήρ	m	11	ἀνδροῖν	0059-021 288c	dmg	gen. of separation with ἀφιώμεθα	Claude (AI)	2026-12-25
+n	ἀνήρ	m	11	ἀνδροῖν	0059-021 301b	dmg	possessive with τὴν σοφίαν	Claude (AI)	2026-12-25
+n	ἀνήρ	m	11	ἀνδροῖν	0059-026 363b	dmg	περί	Claude (AI)	2026-12-25
+n	ἀνήρ	m	11	ἀνδροῖν	0059-026 364c	dmg	περί	Claude (AI)	2026-12-25
+n	ἀνήρ	m	11	ἀνδροῖν	0059-026 370d	dmg	partitive with ὁπότερος	Claude (AI)	2026-12-25
+n	ἀνήρ	m	11	ἀνδροῖν	0059-030 361d	dmg	partitive with ἑκάτερον	Claude (AI)	2026-12-25
+n	ἀνήρ	m	11	ἀνδροῖν	0059-030 588a	dmg	with τῆς διαφορότητος; in apposition τοῦ δικαίου καὶ τοῦ ἀδίκου	Claude (AI)	2026-12-25
+n	ἀνήρ	m	12	ἀνδροῖν	0059-021 272b	dmg	indirect obj. of παραδοῦναι	two readers, Claude (AI), apart	2026-12-25
+n	ἀνήρ	m	12	ἀνδροῖν	0059-021 303b	dmg	ἐπί with ἐθορύβησαν (at, over)	two readers, Claude (AI), apart	2026-12-25
+n	ἀνήρ	m	12	ἀνδροῖν	0540-016 14	dmg	indirect obj. of ἔδωκα	two readers, Claude (AI), apart	2026-12-25
+n	ἀνήρ	m	13	ἄνδρε	0032-001 4.4.7	dma	obj. of γιγνώσκων, with ἀξιοπίστω ὄντε	Claude (AI)	2026-12-25
+n	ἀνήρ	m	13	ἄνδρε	0059-021 303b	dma	obj. of ὑπερεπῄνεσε	Claude (AI)	2026-12-25
+n	ἀνήρ	m	13	ἄνδρε	0059-021 304c	dma	παρά of going to (συμφοιτήσεις)	Claude (AI)	2026-12-25
+n	ἄγκυρα	f	-	ἀγκύραιν	0014-056 44	dfg	open: g or d: ἐπί with ὁρμεῖν takes either	two readers, Claude (AI), apart	2026-12-25
+n	ἐλαία	f	11	ἐλάαιν	0014-043 71	dfg	μέχρι	two readers, Claude (AI), apart	2026-12-25
+n	ἐραστής	m	11	ἐρασταῖν	0059-016 132d	dmg	partitive with οὗτος μέν … ὁ δ’ ἕτερος	two readers, Claude (AI), apart	2026-12-25
+n	ἑστία	f	11	ἑστίαιν	0059-034 771c	dfg	gen. abs. with ἀπονεμηθείσαιν	two readers, Claude (AI), apart	2026-12-25
+n	ἑταῖρος	m	10	ἑταίρω	0059-036 333e	dmn	predicate with ἐγενέσθην	Claude (AI)	2026-12-25
+n	ἔργον	n	-	ἔργω	0540-020 18	dna	not a dual: dat. of respect, parallel to τῷ ὀνόματι; lost iota (ἔργῳ)	two readers, Claude (AI), apart	2026-12-25
+n	ἔργον	n	-	ἔργω	0540-031 31	dna	not a dual: instrumental with προὔδωκεν; lost iota, ἔργῳ	two readers, Claude (AI), apart	2026-12-25
+n	ἔτος	n	11	ἐτοῖν	0014-027 21	dng	gen. of measure/time with τὴν πρόσοδον	two readers, Claude (AI), apart	2026-12-25
+n	ἔτος	n	11	ἐτοῖν	0014-028 12	dng	gen. of measure/time with τὴν πρόσοδον	two readers, Claude (AI), apart	2026-12-25
+n	ἔτος	n	11	ἐτοῖν	0032-001 5.4.56	dng	gen. of time within which, with μὴ εἰληφέναι	two readers, Claude (AI), apart	2026-12-25
+n	ἔτος	n	11	ἐτοῖν	0059-034 789e	dng	μέχρι	two readers, Claude (AI), apart	2026-12-25
+n	ἔτος	n	12	ἐτοῖν	0032-009 1.34	dng	ἐν	two readers, Claude (AI), apart	2026-12-25
+n	ἔτος	n	12	ἐτοῖν	0540-030 21	dng	ἐν	two readers, Claude (AI), apart	2026-12-25
+n	ἡμέρα	f	11	ἡμέραιν	0003-001 8.101.1	dfg	time within which with ἐπισιτισάμεναι	two readers, Claude (AI), apart	2026-12-25
+n	ἡμέρα	f	11	ἡμέραιν	0032-001 5.4.49	dfg	gen. of measure with ὁδόν	two readers, Claude (AI), apart	2026-12-25
+n	ἡμέρα	f	12	ἡμέραιν	0003-001 8.62.1	dfg	measure of difference with ὕστερον	two readers, Claude (AI), apart	2026-12-25
+n	ἱππότης	m	10	ἱππότα	0032-013 8.10	dma	subject with συνθεμένω, divided into ὁ μὲν φεύγῃ … ὁ δὲ διώκῃ	two readers, Claude (AI), apart	2026-12-25
+n	ἵππος	m	11	ἵπποιν	0059-032 119b	dmg	with ἀμφοῖν, dependent on ἡνίοχον	two readers, Claude (AI), apart	2026-12-25
+n	ὀβολός	m	11	ὀβολοῖν	0014-013 10	dmg	after ἤ, same case as πλείονος, gen. of price with ἀξίους	two readers, Claude (AI), apart	2026-12-25
+n	ὀβολός	m	11	ὀβολοῖν	0014-013 10	dmg	with μέμνηνται understood from μέμνηται	two readers, Claude (AI), apart	2026-12-25
+n	ὀβολός	m	12	ὀβολοῖν	0014-018 28	dmg	ἐν	two readers, Claude (AI), apart	2026-12-25
+n	ὀβολός	m	13	ὀβολώ	0014-047 64	dma	obj. of λαβών, with the sum in drachmas	two readers, Claude (AI), apart	2026-12-25
+n	ὀβολός	m	13	ὀβολώ	0014-047 64	dma	obj. of ἐξέτινον	two readers, Claude (AI), apart	2026-12-25
+n	ὀβολός	m	13	ὀβολώ	0014-047 77	dma	apposition to τὸ ἀργύριον, obj. of ἀπέλαβε	two readers, Claude (AI), apart	2026-12-25
+n	ὀβολός	m	13	ὀβολώ	0014-047 81	dma	amount paid, apposition to τὴν δίκην, obj. of ἐκτετεικότος	two readers, Claude (AI), apart	2026-12-25
+n	ὀβολός	m	13	ὀβολώ	0014-049 44	dma	obj. of δανεῖσαι, in series with τὰς χιλίας	two readers, Claude (AI), apart	2026-12-25
+n	ὀβολός	m	13	ὀβολώ	0014-049 6	dma	obj. of χρῆσαι	two readers, Claude (AI), apart	2026-12-25
+n	ὀβολός	m	13	ὀβολώ	0014-049 8	dma	joined by καί to τὰς χιλίας ... δραχμάς, the sum received (obj.)	two readers, Claude (AI), apart	2026-12-25
+n	ὁμόνοια	f	-	ὁμονοία	0010-014 41	dfa	not a dual: ἐν; lost iota, ὁμονοίᾳ	two readers, Claude (AI), apart	2026-12-25
+n	ὠφέλεια	f	-	ὠφελία	0010-017 72	dfa	not a dual: lost iota: ἐπ’ ὠφελίᾳ, parallel ἐπὶ βλάβῃ	two readers, Claude (AI), apart	2026-12-25
+p	σύ	-	10	σφώ	0059-021 275b	dcn	subject of ἥκετον	Claude (AI)	2026-12-25
+p	σύ	-	10	σφώ	0059-021 293e	dcn	subject of ἐπίστασθον	Claude (AI)	2026-12-25
+p	σύ	-	10	σφώ	0059-034 646b	dca	subject of ἔφατον	Claude (AI)	2026-12-25
+p	σύ	-	10	σφώ	0059-034 705d	dca	subject of ἐλεγέτην	Claude (AI)	2026-12-25
+p	σύ	-	10	σφώ	0059-035 979e	dca	subject of understood ἀποκάμητον, with ἀκούοντε	Claude (AI)	2026-12-25
+p	σύ	-	13	σφώ	0059-021 273e	dca	obj. of μέμνημαι, with ἐπαγγελλομένω	Claude (AI)	2026-12-25
+p	σύ	-	13	σφώ	0059-021 273e	dca	obj. of προσαγορεύω; the men of σφὼ ἐπαγγελλομένω, Euthydemus and Dionysodorus	Claude (AI)	2026-12-25
+p	σύ	-	13	σφώ	0059-021 274e	dca	subject of εἶναι (διδασκάλω predicate)	Claude (AI)	2026-12-25
+p	σύ	-	13	σφώ	0059-034 702c	dca	obj. of ἀποκρύψομαι (hide something from someone, two acc.)	Claude (AI)	2026-12-25
+p	σύ	-	14	σφώ	0059-021 303c	dcv	address, ὦ μακάριοι	Claude (AI)	2026-12-25

@@ -45,12 +45,12 @@ for l in ('ἑαυτοῦ', 'ἐμαυτοῦ', 'σεαυτοῦ', 'ἕ', 'σφ�
 ok('οὐδείς, μηδείς: marked as pronouns (no article), but without a dual', all(len(A_[l]) > 7 and not any(x.strip('|') for x in A_[l][7]) for l in ('οὐδείς', 'μηδείς')))
 # what is found of each noun form (tools/noun_evidence.py): the same letters in another cell, or of another word, prove nothing. Tables made here, evidence made here; then the real ones
 import noun_evidence as ne, collections as co, copy
-W_ = ('cards', 'corpus', 'refused', 'other', 'twins', 'given', 'read', 'homonyms')
+W_ = ('cards', 'corpus', 'refused', 'other', 'twins', 'given', 'read', 'homonyms', 'dual')
 def world(cards, corp, **k):
     for x in W_: getattr(ne, x).cache_clear()
     keep = {x: getattr(ne, x) for x in W_}
     ne.cards = lambda: co.defaultdict(co.Counter, {q: co.Counter({(w if len(w) == 3 else (*w, 'a')): 1 for w in v}) for q, v in cards.items()}); ne.corpus = lambda: corp
-    ne.refused = lambda: k.get('no', set()); ne.other = lambda: k.get('names', {}); ne.twins = lambda: k.get('twins', {}); ne.given = lambda: k.get('given', set()); ne.read = lambda: k.get('read', {}); ne.homonyms = lambda: k.get('homonyms', set())
+    ne.dual = lambda: k.get('dual', {}); ne.refused = lambda: k.get('no', set()); ne.other = lambda: k.get('names', {}); ne.twins = lambda: k.get('twins', {}); ne.given = lambda: k.get('given', set()); ne.read = lambda: k.get('read', {}); ne.homonyms = lambda: k.get('homonyms', set())
     return keep
 def back(keep):
     for x, f in keep.items(): setattr(ne, x, f)
@@ -59,6 +59,10 @@ ON_ = [2, 'λόγος', 'mf', 'ὄνος|||||||||', '-' * 10]; TH_ = [1, '', 'f'
 for name, l, v, cards_, corp_, kw, want in (
     ('accusative of a neuter is no nominative and no vocative', 'δῶρον', DW, {}, {'δῶρον': EV_('sna|δῶρον')}, {}, ('gggagggggg', g5, {})),
     ('nominative is no vocative', 'δῶρον', DW, {('δῶρον', 5): [('δῶρα', 'n')]}, {}, {}, ('gggggagggg', g5, {})),
+    ('dual: an automatic parse proves none of its cases before reading', 'δῶρον', DW, {}, {'δῶρον': AU_('dng|δώροιν', 'dnn|δώρω', 'dna|δώρω')}, {}, ('gggggggggg', g5, {})),
+    ('… the place that was read does, in the case that was read, whatever the parse', 'δῶρον', DW, {}, {'δῶρον': AU_('dng|δώροιν')}, {'dual': {('n', 'δῶρον', 12): [('δώροιν', 'n', 'x 1')]}}, ('gggggggggg', 'ggagg', {})),
+    ('… of this very noun and gender', 'δῶρον', DW, {}, {}, {'dual': {('a', 'δῶρον', 12): [('δώροιν', 'n', 'x 1')], ('n', 'δῶρον', 11): [('δώροιν', 'm', 'x 1')], ('n', 'δῶρον', 10): [('δώροιν', 'n', 'x 1')]}}, ('gggggggggg', g5, {})),
+    ('dual: a hand annotation counts, unless refused after reading', 'δῶρον', DW, {}, {'δῶρον': EV_('dng|δώροιν', 'dnd|δώροιν')}, {'no': {('δῶρον', 12, 'δώροιν')}}, ('gggggggggg', 'gaggg', {})),
     ('dual: genitive is no dative', 'δῶρον', DW, {}, {'δῶρον': EV_('dng|δώροιν')}, {}, ('gggggggggg', 'gaggg', {})),
     ('another lemma', 'δῶρον', DW, {}, {'δωρεά': EV_('sna|δῶρον')}, {}, ('gggggggggg', g5, {})),
     ('another gender', 'δῶρον', DW, {('δῶρον', 0): [('δῶρον', 'm')]}, {'δῶρον': EV_('sma|δῶρον')}, {}, ('gggggggggg', g5, {})),
@@ -115,11 +119,12 @@ kinds_ = co.Counter(w[2] for v in ne.cards().values() for w in v); ok(f'cards of
 ok('Yanzina: a phrase compared with an open edition is an ancient text, one marked ⚠ is not', ne.compared('yanzina', '2', 1) and not ne.compared('yanzina', *ne.unchecked_phrases()[0]) and not ne.compared('rouse', '1', 1))
 # the adjectives (tools/adj_evidence.py): gender, degree, the dual by case, forms of one cell, nouns of the same letters
 import adj_evidence as ae, re
-AW_ = ('cards', 'corpus', 'refused', 'other', 'given', 'read', 'homonyms', 'own_noun', 'degree', 'noun_forms', 'degree_tags')
+AW_ = ('dual', 'cards', 'corpus', 'refused', 'other', 'given', 'read', 'homonyms', 'own_noun', 'degree', 'noun_forms', 'degree_tags')
 def aworld(cards, corp, **k):
     for x in AW_: getattr(ae, x).cache_clear()
     keep = {x: getattr(ae, x) for x in AW_}; ae.cards = lambda: co.defaultdict(co.Counter, {q: co.Counter({(*w, *('', False, 'a')[len(w) - 2:]): 1 for w in v}) for q, v in cards.items()}); ae.corpus = lambda: corp
     for x, d in (('refused', set()), ('other', {}), ('given', set()), ('read', {}), ('homonyms', set()), ('own_noun', set()), ('degree', {}), ('noun_forms', set()), ('degree_tags', set())): setattr(ae, x, lambda x=x, d=d: k.get(x, d))
+    ae.dual = lambda: k.get('dual', {})
     return keep
 def adj_(m, f, n, kind=0, dual=0): return [x + '|' * (9 - x.count('|')) for x in (m, f, n)] + ['-' * 10] * 3 + [kind] + ([dual, 0] if dual else [])
 g9 = 'g' + N9; a9 = 'a' + N9; e9 = '-' * 10; S3 = adj_('σοφός', 'σοφή', 'σοφόν'); S2 = adj_('ἄδικος', 'ἄδικος', 'ἄδικον', 1); SV = adj_('|||σοφόν', '', 'σοφόν|||σοφόν'); DU = adj_('σοφός', '', '', 0, ['σοφώ|σοφοῖν', '|', 'σοφώ|σοφοῖν']); TT2 = adj_('ἄρρην/ἄρσην', 'ἄρρην/ἄρσην', '', 1)
@@ -145,6 +150,8 @@ for name, l, v, cards_, corp_, kw, want in (
     ('used as a noun it is still the adjective', 'σοφός', S3, {}, {'σοφός': AU_('smn+|σοφός')}, {}, ['u' + N9, g9, g9]),
     ('… but not where the site has a noun of its own', 'φιλόσοφος', adj_('φιλόσοφος', '', ''), {('φιλόσοφος', 0): [('φιλόσοφος', 'm', '', True, 'a')]}, {'φιλόσοφος': EV_('smn+|φιλόσοφος')}, {'own_noun': {'φιλόσοφος'}}, [g9, e9, e9]),
     ('… unless the sentence was read and has the adjective', 'φιλόσοφος', adj_('φιλόσοφος', '', ''), {}, {'φιλόσοφος': AU_('smn+|φιλόσοφος')}, {'own_noun': {'φιλόσοφος'}, 'read': {('φιλόσοφος', 'm0', 'φιλόσοφος'): ''}}, [a9, e9, e9]),
+    ('dual: an automatic parse proves none of its cases before reading', 'σοφός', DU, {}, {'σοφός': AU_('dmg|σοφοῖν', 'dma|σοφώ')}, {}, [g9, e9, e9, [g5, n5, g5]]),
+    ('… the place that was read does, in its case and gender only', 'σοφός', DU, {}, {'σοφός': AU_('dmg|σοφοῖν')}, {'dual': {('a', 'σοφός', 12): [('σοφοῖν', 'n', 'x 1')], ('a', 'σοφός', 13): [('σοφώ', 'm', 'x 1')]}}, [g9, e9, e9, ['gggag', n5, 'ggagg']]),
     ('dual: each case for itself', 'σοφός', DU, {('σοφός', 11): [('σοφοῖν', 'm')]}, {'σοφός': EV_('dna|σοφώ')}, {}, ['g' + N9, e9, e9, ['gaggg', n5, 'gggag']]),
     ('two forms of a cell', 'ἄρρην', TT2, {('ἄρρην', 0): [('ἄρρην', 'm')]}, {'ἄρρην': AU_('smn|ἄρσην')}, {}, ['p' + N9, g9, e9, {'m0': 'au'}]),
     ('a dictionary gives one of two forms, for one gender', 'ἄρρην', TT2, {}, {}, {'given': {('ἄρρην', 'm0', 'ἄρσην')}}, ['p' + N9, g9, e9, {'m0': 'gd'}]),
@@ -186,11 +193,12 @@ ok('the numbered words of the quotations and capitals are those of the texts', [
 ok("every reading that confirms a form names its place and its reader", all(len(x) >= 6 and x[3].strip() and "AI" in x[4] for x in ne.ROW("noun_evidence_read.tsv")))
 # the pronouns (tools/pron_evidence.py): common gender, enclitic and accented forms, two words, crasis, elision
 import pron_evidence as pe
-PW_ = ('cards', 'corpus', 'refused', 'other', 'given', 'read', 'homonyms')
+PW_ = ('dual', 'cards', 'corpus', 'refused', 'other', 'given', 'read', 'homonyms')
 def pworld(cards, corp, **k):
     for x in PW_: getattr(pe, x).cache_clear()
     keep = {x: getattr(pe, x) for x in PW_}; pe.cards = lambda: co.defaultdict(co.Counter, {q: co.Counter({(*w, *('a',)[len(w) - 2:]): 1 for w in v}) for q, v in cards.items()}); pe.corpus = lambda: corp
     for x, d in (('refused', set()), ('other', {}), ('given', set()), ('read', {}), ('homonyms', set())): setattr(pe, x, lambda x=x, d=d: k.get(x, d))
+    pe.dual = lambda: k.get('dual', {})
     return keep
 OU3 = adj_('|τούτου', '|ταύτης', '|τούτου'); TIS = adj_('τις|τινός', '', 'τι|τινός', 1); SU = adj_('|σοῦ/σου|σοί/σοι', '', '', 2); g2 = '-g--------'; a2 = '-a--------'; RE_ = adj_('||||||ἡμῶν αὐτῶν', '||||||ἡμῶν αὐτῶν', '')
 for name, l, v, cards_, corp_, kw, want in (
@@ -208,13 +216,13 @@ for name, l, v, cards_, corp_, kw, want in (
     ('two words, read and reflexive, in this gender only', 'ἐμαυτοῦ', RE_, {}, {}, {'read': {('ἐμαυτοῦ', 'm6', 'ἡμῶν αὐτῶν'): 'x'}}, ['------a---', '------g---', e9]),
     ('ὅ τι in two words', 'ὅστις', adj_('', '', 'ὅ τι/ὅτι'), {('ὅστις', 0): [('ὅ τι', 'n')]}, {}, {}, [e9, e9, 'p' + N9, {'n0': 'ag'}]),
     ('… ὅ alone under the lemma ὅστις proves nothing', 'ὅστις', adj_('', '', 'ὅ τι/ὅτι'), {('ὅστις', 0): [('ὅ', 'n'), ('τι', 'n')]}, {'ὅστις': EV_('snn|ὅ')}, {}, [e9, e9, g9]),
-    ('an unread card proves no genitive or dative of the dual', 'οὗτος', adj_('', '', '', 0, ['τούτω|τούτοιν', '|', '|']), {('οὗτος', 12): [('τούτοιν', 'm', 'u')], ('οὗτος', 10): [('τούτω', 'm', 'u')]}, {}, {}, [e9, e9, e9, ['ugggg', n5, n5]]),
+    ('an unread card proves no case of the dual', 'οὗτος', adj_('', '', '', 0, ['τούτω|τούτοιν', '|', '|']), {('οὗτος', 12): [('τούτοιν', 'm', 'u')], ('οὗτος', 10): [('τούτω', 'm', 'u')]}, {}, {}, [e9, e9, e9, [g5, n5, n5]]),
     ('… a card that was read does', 'οὗτος', adj_('', '', '', 0, ['τούτω|τούτοιν', '|', '|']), {('οὗτος', 12): [('τούτοιν', 'm', 'a')]}, {}, {}, [e9, e9, e9, ['ggagg', n5, n5]]),
     ('… and in one', 'ὅστις', adj_('', '', 'ὅ τι/ὅτι'), {}, {'ὅστις': EV_('snn|ὅτι')}, {}, [e9, e9, 'p' + N9, {'n0': 'ga'}]),
     ('the relative ὅς beside its homonym', 'ὅς', adj_('ὅς', '', ''), {}, {'ὅς': EV_('smn|ὅς')}, {'homonyms': {'ὅς'}}, [g9, e9, e9]),
-    ('the automatic dative of a dual in -οιν proves no case', 'οὗτος', adj_('', '', '', 0, ['τούτω|τούτοιν', '|', '|']), {}, {'οὗτος': AU_('dmd|τούτοιν', 'dmn|τούτω')}, {}, [e9, e9, e9, ['ugggg', n5, n5]]),
+    ('an automatic parse proves no case of the dual', 'οὗτος', adj_('', '', '', 0, ['τούτω|τούτοιν', '|', '|']), {}, {'οὗτος': AU_('dmd|τούτοιν', 'dmn|τούτω')}, {}, [e9, e9, e9, [g5, n5, n5]]),
     ('… the sentence that was read does', 'οὗτος', adj_('', '', '', 0, ['τούτω|τούτοιν', '|', '|']), {}, {'οὗτος': AU_('dmd|τούτοιν')}, {'read': {('οὗτος', 'm11', 'τούτοιν'): 'x'}}, [e9, e9, e9, ['gaggg', n5, n5]]),
-    ('dual of the reciprocal: each case, each gender', 'ἀλλήλων', adj_('', '', '', 0, ['ἀλλήλω|ἀλλήλοιν', 'ἀλλήλα/ἀλλήλω|', '|']), {('ἀλλήλων', 13): [('ἀλλήλω', 'm')], ('ἀλλήλων', 11): [('ἀλλήλοιν', 'm')]}, {'ἀλλήλων': AU_('dfa|ἀλλήλω')}, {}, [e9, e9, e9, ['gagag', 'g--pg', n5], {'f13': 'gu'}])):
+    ('dual of the reciprocal: each case, each gender', 'ἀλλήλων', adj_('', '', '', 0, ['ἀλλήλω|ἀλλήλοιν', 'ἀλλήλα/ἀλλήλω|', '|']), {('ἀλλήλων', 13): [('ἀλλήλω', 'm')], ('ἀλλήλων', 11): [('ἀλλήλοιν', 'm')]}, {'ἀλλήλων': EV_('dfa|ἀλλήλω')}, {}, [e9, e9, e9, ['gagag', 'g--pg', n5], {'f13': 'ga'}])):
     k_ = pworld(cards_, corp_, **kw)
     try: q_ = pe.entry(l, v); g_ = [*q_[3:6], *[x for x in q_[7:] if x and x != v[7 if len(v) > 7 else 0]]]
     except Exception as x_: g_ = repr(x_)
@@ -248,8 +256,8 @@ for name, words, study, want in (
     ('ὅ and the indefinite τις', [('ὅ', 'ὅστις', rel_, 'r'), ('τι', 'τις', 'indefinite pronoun: nominative singular neuter', 'r')], 0, [('τις', 0, 'τι', 'a')]),
     ('ὅ and τι in two cases', [('ὅ', 'ὅστις', rel_, 'r'), ('τι', 'ὅστις', acc_, 'r')], 0, []),
     ('ὅ τι where one of the two words was not read', [('ὅ', 'ὅστις', rel_, 'r'), ('τι', 'ὅστις', rel_, 'a')], 0, [('ὅστις', 0, 'ὅ τι', 'u')]),
-    ('dual dative, not read', [('τούτοιν', 'οὗτος', dd_, 'a')], 0, []), ('… disputed', [('τούτοιν', 'οὗτος', dd_, 'd')], 0, []), ('… not read, in a study book', [('τούτοιν', 'οὗτος', dd_, 'a')], 1, []),
-    ('… read', [('τούτοιν', 'οὗτος', dd_, 'i')], 0, [('οὗτος', 12, 'τούτοιν', 'a')]), ('dual nominative, not read', [('τούτω', 'οὗτος', dn_, 'a')], 0, [('οὗτος', 10, 'τούτω', 'u')])):
+    ('dual dative, not read', [('τούτοιν', 'οὗτος', dd_, 'a')], 0, []), ('… disputed', [('τούτοιν', 'οὗτος', dd_, 'd')], 0, []), ('… nominative, not read', [('τούτω', 'οὗτος', dn_, 'a')], 0, []), ('… not read, in a study book', [('τούτοιν', 'οὗτος', dd_, 'a')], 1, []),
+    ('… read', [('τούτοιν', 'οὗτος', dd_, 'i')], 0, [('οὗτος', 12, 'τούτοιν', 'a')])):
     try: g_ = site_(words, study)
     except Exception as x_: g_ = repr(x_)
     ok(f'cards, {name}: {g_}, expected {want}', g_ == want)

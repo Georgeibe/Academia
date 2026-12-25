@@ -7,14 +7,14 @@ and the form of the entry: tools/adj_evidence.py (without degrees). What is diff
   accentless form that has the accent of the next enclitic (μού τι).
 - Two words. ὅ τι: the cards have ὅστις on ὅ and on τι; it counts only where the two stand side by side with one parse. ἡμῶν αὐτῶν, σφᾶς αὐτούς as the plural of the reflexives: the same two words also mean "us ourselves", so they count only where the sentence was read and is reflexive
   (tools/pron_evidence_read.tsv).
-- Genitive and dative of the dual are one form, and the automatic parse of GLAUx calls nearly every one a dative (of 25 places of τούτοιν read, 22 were genitives): for these two cases no source proves anything before the sentence was read, a card of the site no more than GLAUx.
+- Genitive and dative of the dual are one form, nominative, accusative and vocative another; the automatic parse of GLAUx calls nearly every τούτοιν a dative (of 25 places read, 22 were genitives): for the dual no source proves anything before the sentence was read, a card of the site no more than GLAUx.
 - ἔγωγε, οὑτοσί, elided forms (μ’, ταῦτ’) and crasis (κἀμοί, ταὐτά) are other forms and prove no full one.
 usage: pron_evidence.py            write the marks (after any change of the tables, cards or evidence; tools/nominal_tables.py takes the marks from here)
        pron_evidence.py --check    exit 1 when a mark is not the one the evidence gives now
        pron_evidence.py --list LEMMA"""
 import collections, functools, gzip, json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); import noun_evidence as ne, adj_evidence as ae
-from noun_evidence import ROW, CASE
+from noun_evidence import ROW, CASE, dual
 ENCLITIC = {'τις', 'ἐγώ', 'σύ', 'ἕ', 'σφεῖς', 'νιν', 'μιν'}
 @functools.lru_cache(None)
 def other():
@@ -52,13 +52,13 @@ def found(lem, i, form, kind=0, cell=None):
     cell = cell or form; g_ = lambda g: '*' if kind == 2 else 'm' if kind == 1 and g != 'n' else g; k = 'spd'[i // 5]; c = 'ngdav'[i % 5]; out = []
     out += [('a', g_(g), 1, read()[lem, f'{g}{i}', form]) for g in 'mfn' if (lem, f'{g}{i}', form) in read()]      # read in its sentence: counts whatever the automatic parse says
     if ' ' in form and form != 'ὅ τι': return out
-    for l in lemma_names(lem): out += [(q, g_(g), n, 'site') for (f, g, q), n in cards().get((l, i), {}).items() if (q != 'u' or i not in (11, 12)) and same(lem, cell, form, f, i, True)]
+    for l in lemma_names(lem): out += [(q, g_(g), n, 'site') for (f, g, q), n in cards().get((l, i), {}).items() if (q != 'u' or i < 10) and same(lem, cell, form, f, i, True)]
     for name in lemma_names(lem):
         for key, (h, a, at) in corpus().get(name, {}).items():
             tag, f = key.split('|', 1); g = tag[1] if tag[1] in 'mfn' else '-'; x = (lem, f'{g}{i}', form)
-            if tag[0] != k or tag[2] != c or tag[3:].strip('+') or not same(lem, cell, form, f, i) or x in refused() or x not in read() and (lem in homonyms() or i in (11, 12) and not h): continue
+            if tag[0] != k or tag[2] != c or tag[3:].strip('+') or not same(lem, cell, form, f, i) or x in refused() or x not in read() and (lem in homonyms() or i >= 10 and not h): continue
             out.append(('a' if h or x in read() else 'u', g_(g), h + a, at))
-    return out
+    return out + [('a', g_(g), 1, at) for f, g, at in dual().get(('p', lem, i), ()) if same(lem, cell, form, f, i)]
 def entry(lem, v):
     """the entry with the marks that the evidence gives"""
     C = {(i, y): x for g in range(3) for i, x in enumerate(ae.cells(v, g)) for y in x.split('/')}

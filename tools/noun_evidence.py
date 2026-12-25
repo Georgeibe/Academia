@@ -55,8 +55,8 @@ def spoken():
 READ = 'mirh'      # DEVELOPMENT.md: annotated by hand, the token's own correction or a text read whole, read by AI, read by a person
 def site_words(label):
     """every word of the site's cards whose parse label(text of the parse) → x is not None: (lemma, x, form, a | u | s). A small-letter lemma with a capital inside a sentence (Νύμφαις, Θεῶν Ὄχημα) is used as a name and
-    proves no form of the common word: left out. ὅ τι: one form where ὅ and τι, both of ὅστις and with one parse, stand side by side in one section; each of the two alone proves nothing. A genitive or dative of the dual
-    (cells 11, 12: one form) counts only where the card was read, in a study book too. Used for nouns here, for adjectives and pronouns by adj_evidence.py, pron_evidence.py"""
+    proves no form of the common word: left out. ὅ τι: one form where ὅ and τι, both of ὅστις and with one parse, stand side by side in one section; each of the two alone proves nothing. A form of the dual
+    (cells 10-14: one form for nominative, accusative, vocative, one for genitive and dative) counts only where the card was read, in a study book too. Used for nouns here, for adjectives and pronouns by adj_evidence.py, pron_evidence.py"""
     for f in sorted(glob.glob(os.path.join(R, 'data', '*.json'))):
         d = json.load(open(f, encoding='utf8')); text = os.path.basename(f)[:-5]
         if not (isinstance(d, dict) and 'W' in d and 'P' in d): continue
@@ -73,7 +73,7 @@ def site_words(label):
                         v = d['W'][k + 1] if k + 1 < b else None
                         if norm(form).lower() != 'ὅ' or not v or norm(v[0]) not in ('τι', 'τί') or v[1:3] != w[1:3] or not txt[q:].startswith(' ' + v[0]): continue
                         form = 'ὅ τι'; read = read and d['Q'][k + 1] in READ
-                    if K[w[2]][0] in (11, 12) and not read: continue
+                    if K[w[2]][0] >= 10 and not read: continue
                     if w[0][:1] != w[0][:1].lower() and l[:1] == l[:1].lower() and not starts(before) and (text, k + 1, w[0]) not in spoken(): continue
                     yield l, K[w[2]], form, 's' if text in STUDY and not compared(text, page, n) and (text, k + 1, w[0]) not in quoted() else 'a' if read else 'u'
                 last = txt[-3:]
@@ -97,6 +97,13 @@ def refused():
 def read():
     """tools/noun_evidence_read.tsv: evidence of GLAUx read in its sentence and confirmed: this noun in this meaning, this cell, this form → the gender that the sentence shows (only asked for nouns of two genders)"""
     return {(r[0], int(r[1]), r[2]): r[6] if len(r) > 6 else '' for r in ROW('noun_evidence_read.tsv')}
+@functools.lru_cache(None)
+def dual():
+    """tools/dual_read.tsv: duals of GLAUx read in their sentences. (n noun | a adjective, numeral | p pronoun, lemma, cell 10-14) → [(form, gender or '-', place)]; the cell is the one the sentence shows, whatever the parse says"""
+    o = collections.defaultdict(list)
+    for r in ROW('dual_read.tsv'):
+        if r[3] != '-': o[r[0], r[1], int(r[3])].append((r[4], r[2], r[5]))
+    return o
 @functools.lru_cache(None)
 def homonyms():
     """lemmas of data/nouns.json with several entries of the same letters in LSJ: tools/noun_homonyms.tsv"""
@@ -125,8 +132,8 @@ def found(lem, gender, i, form):
     if (lem, i, form) not in refused() and (seen or lem not in homonyms()):
         for name in lemma_names(lem):
             for key, (h, a, at) in corpus().get(name, {}).items():
-                if key[0] == k and key[2] == c and same(form, key[4:], i): out.append(('a' if h or seen else 'u', seen and read()[lem, i, form] or (key[1] if key[1] in 'mfn' else '-'), h + a, at))
-    t = twins().get(lem, ())
+                if key[0] == k and key[2] == c and same(form, key[4:], i) and (i < 10 or h or seen): out.append(('a' if h or seen else 'u', seen and read()[lem, i, form] or (key[1] if key[1] in 'mfn' else '-'), h + a, at))
+    out += [('a', g, 1, at) for f, g, at in dual().get(('n', lem, i), ()) if same(form, f, i)]; t = twins().get(lem, ())
     return [x for n, x in enumerate(out) if (x[1] == '-' or x[1] in gender) and not (n >= mine and t and (x[1] == '-' or any(x[1] in g for g in t)))]
 BEST = lambda q: next((x for x in 'aus' if x in q), 'g')
 def cells(v):
