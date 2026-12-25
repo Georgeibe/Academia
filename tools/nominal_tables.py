@@ -11,7 +11,7 @@ prons: the same; third column 0 three genders, 1 masculine-feminine and neuter (
 cells: nom gen dat acc voc singular, then plural, separated by |; second forms after / ; '' = the cell does not exist or nothing is known of it.
 corpus marks (adjs, prons; for nouns the column is history, their evidence is tools/noun_att.json.gz): a = the first or another form of the cell stands in this very cell in the Attic prose of GLAUx (or, for a plural of a name, nowhere: g). A cell is shown plain when it has this mark or a card of the site has the form in this very cell; else grey (EDITORIAL.md §16)."""
 import collections, glob, json, os, re, sys, unicodedata as U
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from noun_evidence import entry as noun_entry
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from noun_evidence import entry as noun_entry; from table_check import movable
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F = os.path.join(R, 'tools', 'nominal_tables.tsv'); CASE = ['nominative', 'genitive', 'dative', 'accusative', 'vocative']
 def form(s):
     s = U.normalize('NFD', s).replace('\u0300', '\u0301').replace('\u2019', ''); p = [i for i, c in enumerate(s) if c in '\u0301\u0342']; return U.normalize('NFC', s[:p[1]] + s[p[1] + 1:] if len(p) > 1 else s).lower()
@@ -33,7 +33,7 @@ def dual_marks(dual, corpus, have):
     d = dual.split('|'); return marks('|'.join((d[0], d[1], d[1], d[0], d[0])), corpus, have)
 def marks(cells, corpus, have):
     """a = found in this very cell, g = made by the model, - = empty"""
-    return ''.join('-' if not c else 'a' if corpus[i:i + 1] == 'a' or any(form(x) in have(i) or form(x) + 'ν' in have(i) or form(x).replace(' ', '') in have(i) for x in c.split('/')) else 'g' for i, c in enumerate(cells.split('|')))
+    return ''.join('-' if not c else 'a' if corpus[i:i + 1] == 'a' or any(form(x) in have(i) or i == 7 and movable(form(x), 'dat.p') and form(x) + 'ν' in have(i) or form(x).replace(' ', '') in have(i) for x in c.split('/')) else 'g' for i, c in enumerate(cells.split('|')))
 ENC = {'τις', 'ἐγώ', 'σύ', 'ἕ', 'σφεῖς', 'νιν', 'μιν'}      # enclitic: in a text their accent may be missing or stand on the word before
 NUM = {'τρεῖς', 'τέσσαρες'}      # their cards may name no gender
 bare = lambda s: U.normalize('NFC', ''.join(c for c in U.normalize('NFD', s) if c not in '\u0301\u0342'))

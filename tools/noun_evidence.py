@@ -15,7 +15,8 @@ usage: noun_evidence.py            write the marks (run last after any change of
        noun_evidence.py --check    exit 1 when a mark is not the one the evidence gives now
        noun_evidence.py --list LEMMA"""
 import collections, functools, glob, gzip, json, os, re, sys, unicodedata as U
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); CASE = ('nominative', 'genitive', 'dative', 'accusative', 'vocative'); nfc = lambda s: U.normalize('NFC', s); D = lambda s: U.normalize('NFD', s)
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); from table_check import movable
+CASE = ('nominative', 'genitive', 'dative', 'accusative', 'vocative'); nfc = lambda s: U.normalize('NFC', s); D = lambda s: U.normalize('NFD', s)
 strip = lambda s: ''.join(c for c in D(s) if not U.combining(c))
 ROW = lambda f: [l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools', f), encoding='utf8') if l.strip() and l[0] != '#']
 @functools.lru_cache(None)
@@ -28,9 +29,9 @@ def norm(s):
     """acute for grave; one accent (the second comes from an enclitic, Smyth 183); no capital at the beginning of a sentence is taken away: a name and a common noun are two words"""
     s = D(s).replace('\u0300', '\u0301'); p = [i for i, c in enumerate(s) if c in '\u0301\u0342']; return nfc(s[:p[1]] + s[p[1] + 1:] if len(p) > 1 else s)
 def same(cell, form, i, card=False):
-    """is this word of a text this form of the table: accent, breathing, letters. Movable ν only in the dative plural in -σι (Smyth 134); an elided word proves no full form. A name and a common noun are two words:
+    """is this word of a text this form of the table: accent, breathing, letters. Movable ν only in the dative plural in -σι, -ξι, -ψι, accented or not (table_check.movable, Smyth 134); an elided word proves no full form. A name and a common noun are two words:
     a capital of the text stands for a small letter of the table only on a card, whose lemma was read and whose capital is that of a sentence (cards()); never in GLAUx, never the other way round"""
-    f, c = norm(form), norm(cell); eq = lambda f: f == c or i == 7 and c.endswith('ι') and f == c + 'ν'
+    f, c = norm(form), norm(cell); eq = lambda f: f == c or i == 7 and movable(c, 'dat.p') and f == c + 'ν'
     return eq(f) or card and c[:1] == c[:1].lower() and f[:1] != f[:1].lower() and eq(nfc(D(f)[:1].lower() + D(f)[1:]))
 def starts(before):
     """does a sentence begin after these words"""

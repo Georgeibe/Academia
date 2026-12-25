@@ -1102,7 +1102,7 @@ function adjParHTML(a, form, pron, parse, lem) {
   const srcOf = (c, g, i) => (c === 'mf' && F[1][i] === F[0][i] ? [['m', i % 5, St[0][i]], ['f', i % 5, St[1][i]]] : [[c, i % 5, St[g][i]]]);
   const cell = (g, i, c) => { const w = F[g][i]; if (!w) return '<td>—</td>'; const [cls, sup] = ev(srcOf(c, g, i));
     if (pro) return here(w, cls, !!at && at.n === (i < 5 ? 'singular' : 'plural') && at.c === i % 5 && isCol(g), '', sup);
-    return `<td class="${cls}${w.split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${art(c, i)}${esc(w)}${sup}</td>`; };
+    return `<td class="${cls}${w.split('/').some(x => isMe(x, me, i)) ? ' me' : ''}">${art(c, i)}${esc(w)}${sup}</td>`; };
   let h = '';
   for (const [nm, off] of [[t().sg, 0], [t().pl, 5]]) {
     if (!F.some(f => f.slice(off, off + 5).some(Boolean))) continue;
@@ -1461,6 +1461,8 @@ function ptcAlsoPtc(V, lem, form) {
 }
 const loadNouns = () => NOUNS || (NOUNS = fetch('data/nouns.json?v=c1798179906').then(r => r.json()).catch(() => ({})));
 const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').normalize('NFC').toLowerCase();
+// is this form of cell i the one of the card (me)? ν may follow only the dative plural in -σι, -ξι, -ψι, accented or not (Smyth 134; tools/table_check.py movable)
+const isMe = (y, me, i) => { const p = plainAcc(y); return p === me || i === 7 && /[σξψ][ιί]$/.test(p) && p + 'ν' === me; };
 // declension label: "II declension", "II declension (Attic)" for the νεώς type, "(like X)" / "(stem in -X-)", gender
 function declLabel(lem, n) {
   const [d, typ, g] = n;
@@ -1506,7 +1508,7 @@ function paradigmHTML(n0, form0) {
     const lab = (q, z) => { used.add(q); return `<span class="${CL[q]}">${esc(z + (q === 's' ? ' ' + ES.s : ''))}</span>`; }; used.add(k).add('m');
     return `<span class="${CL[k]}">${esc(y)}</span><sup class="ev">${[c === k && m !== k && f !== k ? lab(c, ES.mf) : '', m !== 'g' ? lab(m, GS.m) : '', f !== 'g' ? lab(f, GS.f) : ''].filter(Boolean).join(' ')}</sup>`; };
   const forms = (w, i, k) => w.split('/').map((y, j) => k !== 'p' ? say(y, k, '') : mf ? two(y, X[i].slice(3 * j, 3 * j + 3)) : say(y, X[i][j], '')).join('/');
-  const cell = i => F[i] ? `<td class="${F[i].split('/').some(x => plainAcc(x) === me) ? 'me' : ''}">${art(i)}${forms(F[i], i, st[i])}</td>` : '<td>—</td>';
+  const cell = i => F[i] ? `<td class="${F[i].split('/').some(x => isMe(x, me, i)) ? 'me' : ''}">${art(i)}${forms(F[i], i, st[i])}</td>` : '<td>—</td>';
   // a model dual (grey) only where the noun has both numbers, and in a case that the table has: not for Ἅιδης or δικαιότης; a dual that is attested, or that stands in the text, is always shown
   const ds = n[6] || '', dI = [0, 1, 1, 0, 0], both = F.slice(0, 5).some(Boolean) && hasPl, D0 = n[5] ? n[5].split('|') : [];
   const dst = c => ds.length === 5 ? ds[c] : ds[dI[c]];

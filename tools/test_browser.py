@@ -377,6 +377,11 @@ async def features(b, vw, name):
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F('φιλόφρων: the table makes the page wider than the screen')
         await pg.screenshot(path=f'/tmp/w9/philophron_{vw[0]}.png') if os.environ.get('SHOT') else None
         await pg.keyboard.press('Escape')
+    # the form of the card is marked in its table also with movable ν, but only in the dative plural (κυσὶν, Anab. 5.7.26; φύσιν is no vocative φύσι)
+    nn_ = json.load(open(os.path.join(ROOT, 'data', 'nouns.json'), encoding='utf8'))
+    for l_, f_, want_ in (('κύων', 'κυσὶν', ['κυσί']), ('φύλαξ', 'φύλαξιν', ['φύλαξι']), ('φύσις', 'φύσιν', ['φύσιν']), ('κύων', 'κύσιν', []), ('κύων', 'κυνίν', [])):
+        got_ = await pg.evaluate('''([n, f]) => { const d = document.createElement('div'); d.innerHTML = paradigmHTML(n, f); return [...d.querySelectorAll('td.me')].map(x => [...x.children].filter(e => !e.matches('.art, sup')).map(e => e.textContent).join('/')); }''', [nn_[l_], f_])
+        if got_ != want_: F(f'{f_}: marked in the table {got_}, expected {want_}')
     # the noun tables: every form of the page has the class and the sign of its own mark (data/nouns.json: a u s d g, p with marks for each form; of a noun of two genders three for each form)
     NN_ = json.load(open(os.path.join(ROOT, 'data', 'nouns.json'), encoding='utf8'))
     def nsaid_(n):
