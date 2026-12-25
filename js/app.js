@@ -1029,9 +1029,9 @@ const loadAdjPro = lem => Promise.all([loadProns(), loadAdjs()]).then(([P, A]) =
 // adv the same for the adverbs, which are not declined; own: the table of data/adjs.json is itself a comparative or superlative; gl: meanings of the irregular words
 let DEGS = null; const loadDegs = () => DEGS || (DEGS = fetch('data/degs.json?v=c1798196003').then(r => r.json()).catch(() => ({ deg: {}, tab: {}, adv: {}, own: {}, gl: {} })));
 const DGT = {
-  en: { p: 'Positive', c: 'Comparative', s: 'Superlative', adv: 'adverb', no: 'The adverbs are not declined. The neuter of the adjective may have the same form.', own: 'A word of its own (dictionary: {l}); it also serves as a degree of {p}, not always in the same sense.', adj: 'adjective' },
-  ru: { p: 'Положительная', c: 'Сравнительная', s: 'Превосходная', adv: 'наречие', no: 'Наречия не склоняются. Средний род прилагательного может иметь ту же форму.', own: 'Самостоятельное слово (в словаре — {l}); служит и степенью к {p}, но не всегда в том же значении.', adj: 'прилагательное' },
-  ka: { p: 'დადებითი', c: 'შედარებითი', s: 'აღმატებითი', adv: 'ზმნიზედა', no: 'ზმნიზედები არ იბრუნვის. ზედსართავის საშუალო სქესს შეიძლება იგივე ფორმა ჰქონდეს.', own: 'დამოუკიდებელი სიტყვა (ლექსიკონში — {l}); {p}-ის ხარისხადაც იხმარება, მაგრამ არა ყოველთვის იმავე მნიშვნელობით.', adj: 'ზედსართავი' } };
+  en: { p: 'Positive', c: 'Comparative', s: 'Superlative', adv: 'adverb', no: 'The adverbs are not declined.', nn: 'The neuter of the adjective may have the same form.', own: 'A word of its own (dictionary: {l}); it also serves as a degree of {p}, not always in the same sense.', adj: 'adjective' },
+  ru: { p: 'Положительная', c: 'Сравнительная', s: 'Превосходная', adv: 'наречие', no: 'Наречия не склоняются.', nn: 'Средний род прилагательного может иметь ту же форму.', own: 'Самостоятельное слово (в словаре — {l}); служит и степенью к {p}, но не всегда в том же значении.', adj: 'прилагательное' },
+  ka: { p: 'დადებითი', c: 'შედარებითი', s: 'აღმატებითი', adv: 'ზმნიზედა', no: 'ზმნიზედები არ იბრუნვის.', nn: 'ზედსართავის საშუალო სქესს შეიძლება იგივე ფორმა ჰქონდეს.', own: 'დამოუკიდებელი სიტყვა (ლექსიკონში — {l}); {p}-ის ხარისხადაც იხმარება, მაგრამ არა ყოველთვის იმავე მნიშვნელობით.', adj: 'ზედსართავი' } };
 const DST = {};      // the box on the card (pd) and the one in the lexicon (lnoun): what is shown, which degree is chosen
 const degOf = p => (/\((comparative|superlative)\)/.exec(p || '') || ['', ''])[1][0] || '';
 const degName = x => x[0] === '=' ? x.slice(x.indexOf(':') + 1) : x;
@@ -1056,7 +1056,7 @@ function degBoxHTML(id) {
     if (cur[0] === '=') h += `<p class="note">${esc(X.own.replace('{l}', cur.slice(1, cur.indexOf(':'))).replace('{p}', head))}</p>`;
     h += adjParHTML(T, own && !adv && L[own === 's' ? 1 : 0].includes(cur) && S0.pick === cur ? form : null, false, parse, nm); }
   else if (pos) h += adjParHTML(a, own || adv ? null : form, pron, parse, lem);
-  if (A.some(x => x.length)) h += `<p class="note">${esc(X.no)}</p>`;
+  if (A.some(x => x.length)) h += `<p class="note">${esc(X.no + (L.some(x => x.length) ? ' ' + X.nn : ''))}</p>`;
   return h;
 }
 function degSet(id, o) { const p = degPick(o.G, o.lem, o.form, o.parse), L = o.G.deg[o.lem]; DST[id] = { ...o, pick: p, deg: p || (o.a && !o.G.own[o.lem] ? '' : L ? L[0][0] || L[1][0] || '' : '') }; }
