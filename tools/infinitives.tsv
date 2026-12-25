@@ -1,0 +1,956 @@
+# The infinitives of the Anabasis, books I-III, each one: which mark it has in the Syntax mode, and what it does in the sentence. Read by tools/infinitives.py, which explains the columns and checks every line against the text.
+# text<TAB>section<TAB>infinitive (FORM or FORM#n)<TAB>marks (aci nci an_inf art_inf hoste_inf prin, + between two; - none)<TAB>function<TAB>subject<TAB>governing word<TAB>status<TAB>first reader<TAB>second reader<TAB>third reader (mark function subject; ? not sure)<TAB>note
+# Read on 25 December 2026 by two AI readers apart (Claude), a third where they differed or were not sure. An AI review, no person's. A mark that stood before was not read again: · = its function and subject were not asked, except where it served as a control.
+anabasis-1	1.1	παρεῖναι	aci	C	acc	ἐβούλετο	added	aci C acc	aci C acc		
+anabasis-1	1.5	εἶναι	hoste_inf	R	accp	διατιθεὶς	marked before	hos R accp			
+anabasis-1	1.5	πολεμεῖν	-	E	same	ἱκανοὶ	no mark	- E same	- E same		
+anabasis-1	1.6	λαμβάνειν	-	C	dat	παρήγγειλε	no mark	- C dat	- C dat		
+anabasis-1	1.7	ἀποστῆναι	-	C	same	βουλευομένους	no mark	- C same	- C same		
+anabasis-1	1.7	κατάγειν	-	C	same	ἐπειρᾶτο	no mark	- C same	- C same		
+anabasis-1	1.7	ἁθροίζειν	art_inf	A	·	-	marked before				
+anabasis-1	1.8	δοθῆναι	aci	·	·	ἠξίου	marked before				
+anabasis-1	1.8	ἄρχειν	aci	C	acc	ἠξίου	marked before	aci C acc	aci C acc		
+anabasis-1	1.8	δαπανᾶν	aci	O	acc	ἐνόμιζε	marked before	aci O acc	aci O acc		
+anabasis-1	1.10	καταλῦσαι	-	C	gen	δεῖται	no mark	- C gen	- C gen		
+anabasis-1	1.11	παραγενέσθαι	aci	C	acc	ἐκέλευσε	marked before		aci C acc		
+anabasis-1	1.11	στρατεύεσθαι	-	C	same	βουλόμενος	no mark	- C same	- C same		
+anabasis-1	1.11	ἐλθεῖν	aci	C	acc	ἐκέλευσεν	marked before		aci C acc		
+anabasis-1	2.1	πορεύεσθαι	-	S	dat	ἐδόκει	no mark	- S dat	- S dat		
+anabasis-1	2.1	ἐκβαλεῖν	-	C	same	βουλόμενος	no mark	- C same	- C same		
+anabasis-1	2.1	ἥκειν#1	-	C	dat	παραγγέλλει#1	no mark	- C dat	- C dat		
+anabasis-1	2.1	ἀποπέμψαι	-	C	dat	παραγγέλλει#1	no mark	- C dat	- C dat		
+anabasis-1	2.1	ἥκειν#2	-	C	dat	παραγγέλλει#2	no mark	- C dat	- C dat		
+anabasis-1	2.1	φυλάττειν	-	E	same	ἱκανοὶ	no mark	- E same	- E same		
+anabasis-1	2.2	στρατεύεσθαι	aci	C	acc	ἐκέλευσε	marked before		aci C acc		
+anabasis-1	2.2	παύσεσθαι	-	O	same	ὑποσχόμενος	no mark	- O same	- O same		
+anabasis-1	2.4	εἶναι	aci	O	acc	ἡγησάμενος	added	aci O acc	aci O acc		
+anabasis-1	2.7	γυμνάσαι	-	C	same	βούλοιτο	no mark	- C same	- C same		
+anabasis-1	2.8	ἐκδεῖραι	nci	O	nom	λέγεται	added	nci O nom	nci O nom		
+anabasis-1	2.8	κρεμάσαι	nci	O	nom	λέγεται	added	nci O nom	nci O nom		
+anabasis-1	2.9	οἰκοδομῆσαι	nci	O	nom	λέγεται	added	nci O nom	nci O nom		
+anabasis-1	2.11	ἀποδιδόναι	-	S	accp	ἦν#2	no mark	- S accp	- S accp		
+anabasis-1	2.12	δοῦναι	nci	O	nom	ἐλέγετο#1	added	nci O nom	nci O nom		
+anabasis-1	2.12	συγγενέσθαι	aci	O	acc	ἐλέγετο#2	marked before		aci O acc		
+anabasis-1	2.13	θηρεῦσαι	nci	O	nom	λέγεται	marked before	nci O nom	nci O nom		
+anabasis-1	2.14	δεηθῆναι	nci	O	nom	λέγεται	marked before	nci O nom			
+anabasis-1	2.14	ἐπιδεῖξαι#1	-	C	gen	δεηθῆναι	no mark	- C gen	- C gen		
+anabasis-1	2.14	ἐπιδεῖξαι#2	-	C	same	βουλόμενος	no mark	- C same	- C same		
+anabasis-1	2.15	ταχθῆναι	aci	C	acc	ἐκέλευσε	added	aci C acc	aci C acc		
+anabasis-1	2.15	στῆναι	aci	C	acc	ἐκέλευσε	added	aci C acc	aci C acc		
+anabasis-1	2.15	συντάξαι	aci	·	·	ἐκέλευσε	marked before				
+anabasis-1	2.17	προβαλέσθαι	-	C	ctx	ἐκέλευσε	open	- C ctx ?	- C ctx	- C ctx ?	open: the generals and their men understood, τὰ ὅπλα object; or aci with ὅλην τὴν φάλαγγα 27,28,29 as subject of both infinitives
+anabasis-1	2.17	ἐπιχωρῆσαι	aci	C	acc	ἐκέλευσε	added	aci C acc	aci C acc		
+anabasis-1	2.19	διαρπάσαι	-	F	dat	ἐπέτρεψε	no mark	- F dat ?	- F dat ?	- F dat	handed over to plunder; χώραν object of ἐπέτρεψε
+anabasis-1	2.20	ἐπιβουλεύειν	-	O	ctx	αἰτιασάμενος	no mark	- O ctx ?	- O ctx ?	- O ctx	the accused men, understood from ἄνδρα and τινα, objects of ἀπέκτεινεν
+anabasis-1	2.21	εἰσβάλλειν	-	C	same	ἐπειρῶντο	no mark	- C same	- C same		
+anabasis-1	2.21	εἰσελθεῖν	-	E	dat	ἀμήχανος	no mark	- E dat	- E dat		
+anabasis-1	2.21	εἶναι	nci	O	nom	ἐλέγετο	added	nci O nom	nci O nom		
+anabasis-1	2.25	κατακοπῆναι	-	O	accp	ἔφασαν	no mark	- O accp	- O accp		
+anabasis-1	2.25	εὑρεῖν	-	C	same	δυναμένους	no mark	- C same	- C same		
+anabasis-1	2.25	ἀπολέσθαι	-	O	accp	ἔφασαν	no mark	- O accp	- O accp		
+anabasis-1	2.26	ἐλθεῖν	-	O	same	ἔφη	no mark	- O same	- O same		
+anabasis-1	2.26	ἰέναι	-	C	same	ἤθελε	no mark	- C same	- C same		
+anabasis-1	2.27	διαρπάζεσθαι	aci	C	acc	ἔδωκε	added	aci C acc ?	aci C acc ?	aci C acc	passive infinitive, χώραν its subject; grant after ἔδωκε
+anabasis-1	2.27	ἀπολαμβάνειν	-	C	ctx	ἔδωκε	no mark	- C ctx ?	- C dat ?	- C ctx	his people (plural ἐντυγχάνωσιν); ἐκείνῳ/18 is the receiver of the grant; ἀνδράποδα object
+anabasis-1	3.1	ἰέναι#1	-	O	same	ἔφασαν#1	no mark	- O same	- O same		
+anabasis-1	3.1	ἰέναι#2	-	O	same	ὑπώπτευον	no mark	- O same	- O same		
+anabasis-1	3.1	μισθωθῆναι	-	O	same	ἔφασαν#2	no mark	- O same	- O same		
+anabasis-1	3.1	ἰέναι#3	-	C	obj	ἐβιάζετο	no mark	- C obj	- C obj		
+anabasis-1	3.1	προϊέναι	-	C	same	ἄρξαιντο	no mark	- C same	- C same		
+anabasis-1	3.2	καταπετρωθῆναι	-	C	same	ἐξέφυγε	no mark	- C same	- C same		
+anabasis-1	3.2	βιάσασθαι	-	C	same	δυνήσεται	no mark	- C same	- C same		
+anabasis-1	3.4	ἀφαιρεῖσθαι	-	C	same	βουλομένους	no mark	- C same	- C same		
+anabasis-1	3.5	συμπορεύεσθαι	-	C	same	βούλεσθε	no mark	- C same	- C same		
+anabasis-1	3.5	χρῆσθαι	-	S	dat	ἀνάγκη	no mark	- S dat	- S dat		
+anabasis-1	3.5	εἶναι	-	S	dat	ἀνάγκη	no mark	- S dat	- S dat		
+anabasis-1	3.6	πείθεσθαι	-	C	same	θέλετε	no mark	- C same	- C same		
+anabasis-1	3.6	εἶναι#1	aci	O	acc	νομίζω	marked before	aci O acc	aci O acc		
+anabasis-1	3.6	εἶναι#2	an_inf+nci	O	nomp	οἶμαι#1	marked before	an+nci O nomp	an+nci O nomp		
+anabasis-1	3.6	εἶναι#3	an_inf+nci	O	nomp	οἶμαι#2	marked before	an+nci O nomp	an+nci O nomp		
+anabasis-1	3.6	ὠφελῆσαι	-	E	same	ἱκανὸς	no mark	- E same ?	- E same ?	- E same	with ἱκανός; ἄν/51 repeats the ἄν of εἶναι/48
+anabasis-1	3.6	ἀλέξασθαι	-	E	same	ἱκανὸς	no mark	- E same ?	- E same ?	- E same	with ἱκανός; ἄν/56 repeats the ἄν of εἶναι/48
+anabasis-1	3.7	πορεύεσθαι	-	O	same	φαίη	no mark	- O same	- O same		
+anabasis-1	3.8	ἰέναι#1	-	C	same	ἤθελε	no mark	- C same	- C same		
+anabasis-1	3.8	θαρρεῖν	-	C	ctx	ἔλεγε	no mark	- C ctx	- C ctx ?	- C ctx	ἔλεγε as a command; the person is Cyrus, αὐτῷ/22 stands with πέμπων
+anabasis-1	3.8	μεταπέμπεσθαι	aci	·	·	ἐκέλευεν	marked before				
+anabasis-1	3.8	ἰέναι#2	-	O	same	ἔφη	no mark	- O same	- O same		
+anabasis-1	3.10	ἀδικεῖσθαι	-	O	same	νομίζει#1	no mark	- O same	- O same		
+anabasis-1	3.10	ἐλθεῖν	-	C	same	ἐθέλω	no mark	- C same	- C same		
+anabasis-1	3.10	ἠδικῆσθαι	-	O	same	νομίζει#2	no mark	- O same	- O same		
+anabasis-1	3.11	εἶναι#1	-	O	imp	δοκεῖ#1	no mark	nci O nomp ?	nci O nom ?	- O imp	ὥρα εἶναι impersonal, its subject is καθεύδειν
+anabasis-1	3.11	καθεύδειν	-	S	dat	ὥρα	no mark	- S dat	- S dat		
+anabasis-1	3.11	ἀμελεῖν	-	S	dat	ὥρα	no mark	- S dat	- S dat		
+anabasis-1	3.11	βουλεύεσθαι	-	S	dat	ὥρα	no mark	- S dat	- S dat		
+anabasis-1	3.11	ποιεῖν	-	S	ctx	χρὴ	no mark	- S ctx	- S ctx		
+anabasis-1	3.11	εἶναι#2	-	O	imp	δοκεῖ#2	no mark	- O ctx ?	nci O nom ?	- O imp	σκεπτέον εἶναι impersonal
+anabasis-1	3.11	ἀπιέναι	-	S	ctx	δοκεῖ#3	no mark	- S ctx	- S ctx		
+anabasis-1	3.12	καθῆσθαι	nci	·	·	δοκοῦμέν	marked before				
+anabasis-1	3.12	λέγειν	-	S	gnr	ὥρα	no mark	- S gnr	- S gnr		
+anabasis-1	3.12	εἶναι	aci	O	acc	γιγνώσκει	added	aci O acc	aci O acc		
+anabasis-1	3.13	μένειν	-	E	ctx	ἀπορία	no mark	- E ctx	- E ctx		
+anabasis-1	3.13	ἀπιέναι	-	E	ctx	ἀπορία	no mark	- E ctx	- E ctx		
+anabasis-1	3.14	σπεύδειν	-	O	same	προσποιούμενος	no mark	- C same ?	- C same ?	- O same	claiming falsely that he was eager; the same construction as 2.1.7.37
+anabasis-1	3.14	πορεύεσθαι	-	C	same	σπεύδειν	no mark	- C same	- C same		
+anabasis-1	3.14	ἑλέσθαι	-	C	ctx	εἶπε#1	no mark	- C ctx	- C ctx		
+anabasis-1	3.14	ἀπάγειν	-	C	same	βούλεται	no mark	- C same	- C same		
+anabasis-1	3.14	ἀγοράζεσθαι	-	C	ctx	εἶπε#1	no mark	- C ctx	- C ctx		
+anabasis-1	3.14	συσκευάζεσθαι	-	C	ctx	εἶπε#1	no mark	- C ctx	- C ctx		
+anabasis-1	3.14	αἰτεῖν#1	-	C	accp	εἶπε#1	no mark	- C accp	- C accp		
+anabasis-1	3.14	αἰτεῖν#2	-	C	ctx	εἶπε#1	no mark	- C ctx	- C ctx		
+anabasis-1	3.14	συντάττεσθαι	-	C	ctx	εἶπε#1	no mark	- C ctx	- C ctx		
+anabasis-1	3.14	πέμψαι	-	C	ctx	εἶπε#1	no mark	- C ctx	- C ctx		
+anabasis-1	3.15	ἄρχεσθαι	-	C	same	ἐπίσταμαι	no mark	- C same	- C same		
+anabasis-1	3.16	αἰτεῖν#1	-	C	ctx	κελεύοντος	no mark	- C ctx	- C ctx		
+anabasis-1	3.16	αἰτεῖν#2	-	S	ctx	εὔηθες	no mark	- S ctx	- S gnr	- S ctx	we (λυμαινόμεθα); ἡγεμόνα object
+anabasis-1	3.16	κελεύειν	-	C	ctx	κωλύει	no mark	- C ctx	- C ctx		
+anabasis-1	3.16	προκαταλαβεῖν	aci	C	acc	κελεύειν	marked before	aci C acc	aci C acc		
+anabasis-1	3.17	ἐμβαίνειν	-	C	same	ὀκνοίην	no mark	- C same	- C same		
+anabasis-1	3.17	ἕπεσθαι	-	C	same	φοβοίμην	no mark	- C same	- C same		
+anabasis-1	3.17	ἐξελθεῖν	-	S	ctx	ἔσται	no mark	- S ctx	- S ctx		
+anabasis-1	3.17	λαθεῖν	-	C	same	βουλοίμην	no mark	- C same	- C same		
+anabasis-1	3.18	εἶναι#1	aci	O	acc	φημι	marked before		aci O acc		
+anabasis-1	3.18	ἐρωτᾶν	aci	S	acc	δοκεῖ	added	aci S acc	aci S acc		
+anabasis-1	3.18	χρῆσθαι	-	C	same	βούλεται	no mark	- C same	- C same		
+anabasis-1	3.18	ἕπεσθαι	aci	S	acc	δοκεῖ	added	aci S acc	aci S acc		
+anabasis-1	3.18	εἶναι#2	aci	S	acc	δοκεῖ	added	aci S acc	aci S acc		
+anabasis-1	3.19	ἀξιοῦν	-	S	ctx	-	no mark	- S ctx	- S ctx		
+anabasis-1	3.19	ἄγειν	-	C	accp	ἀξιοῦν	no mark	- C accp	- C accp		
+anabasis-1	3.19	ἀφιέναι	-	C	accp	ἀξιοῦν	no mark	- C accp	- C accp		
+anabasis-1	3.19	ἀπαγγεῖλαι	-	S	ctx	-	no mark	- S ctx	- S ctx		
+anabasis-1	3.19	βουλεύεσθαι	aci	S	acc	-	added	aci S acc	aci S acc		
+anabasis-1	3.20	εἶναι	aci	·	·	ἀκούει	marked before				
+anabasis-1	3.20	βούλεσθαι	-	O	same	ἔφη#1	no mark	- O same	- O same		
+anabasis-1	3.20	ἐλθεῖν	-	C	same	βούλεσθαι	no mark	- C same	- C same		
+anabasis-1	3.20	χρῄζειν	-	O	same	ἔφη#2	no mark	- O same	- O same		
+anabasis-1	3.20	ἐπιθεῖναι	-	C	same	χρῄζειν	no mark	- C same	- C same		
+anabasis-1	3.21	ἕπεσθαι	-	S	ctx	ἐδόκει	no mark	- S ctx	- S ctx		
+anabasis-1	3.21	δώσειν	-	O	same	ὑπισχνεῖται	no mark	- O same	- O same		
+anabasis-1	4.4	φυλάττειν	nci	O	nom	ἐλέγετο	added	nci O nom	nci O nom		
+anabasis-1	4.4	παρελθεῖν	-	S	gnr	ἦν#1	no mark	- S gnr	- S gnr		
+anabasis-1	4.5	ποιήσειν	aci	·	·	ᾤετο	marked before				
+anabasis-1	4.7	ἔχειν	aci	·	·	εἴα	marked before				
+anabasis-1	4.7	ληφθῆναι	aci	C	acc	ηὔχοντο	marked before		aci C acc		
+anabasis-1	4.8	ἑλεῖν	hoste_inf	R	·	ἔχω#1	marked before				
+anabasis-1	4.8	ἀπιέναι	-	C	same	βούληται	no mark	- C same	- C same		
+anabasis-1	4.9	ἀδικεῖν	-	C	gnr	εἴων	no mark	- C gnr	- C gnr		
+anabasis-1	4.11	λέγειν	aci	C	acc	κελεύει	marked before		aci C acc		
+anabasis-1	4.11	ἀναπείθειν	aci	C	acc	κελεύει	marked before	aci C acc			
+anabasis-1	4.11	ἕπεσθαι	-	C	ctx	ἀναπείθειν	no mark	- C ctx	- C ctx		
+anabasis-1	4.12	κρύπτειν	aci	·	·	ἔφασαν#1	marked before				
+anabasis-1	4.12	ἰέναι	-	O	same	ἔφασαν#2	no mark	- O same	- O same		
+anabasis-1	4.13	δώσειν	-	O	same	ὑπέσχετο	no mark	- O same	- O same		
+anabasis-1	4.13	εἶναι	prin	T	accp	συνέλεξε	marked before	pri T accp			
+anabasis-1	4.14	ποιῆσαι	-	C	ctx	κελεύω	no mark	- C ctx	- C ctx		
+anabasis-1	4.14	ἕπεσθαι	aci	·	·	δεῖται	marked before				
+anabasis-1	4.14	χρῆναι	-	O	imp	φημι	no mark	- O ctx ?	- O - ?	- O imp	ὑμᾶς belongs to διαβῆναι
+anabasis-1	4.14	διαβῆναι	aci	S	acc	χρῆναι	marked before	aci S acc	aci S acc		
+anabasis-1	4.14	εἶναι	prin	T	accp	διαβῆναι	marked before		pri T accp		
+anabasis-1	4.15	ἕπεσθαι	-	C	same	ψηφίσωνται	no mark	- C same	- C same		
+anabasis-1	4.15	εἶναι	nci	O	nomp	δόξετε	marked before	nci O nomp			
+anabasis-1	4.15	διαβαίνειν	art_inf	A	·	-	marked before				
+anabasis-1	4.16	ἀποκρίνασθαι	prin	T	·	διέβησαν	marked before				
+anabasis-1	4.17	εὐτυχῆσαι	aci	·	·	ηὔχοντο	marked before				
+anabasis-1	4.17	πέμψαι	nci	O	nom	ἐλέγετο	added	nci O nom	nci O nom		
+anabasis-1	4.18	εἶναι	-	O	imp	ἐδόκει	open	nci O nomp ?	nci O nom ?	- O imp ?	open: impersonal, coordinate with ὑποχωρῆσαι τὸν ποταμόν; or nci 29, "the event seemed to be divine"
+anabasis-1	4.18	ὑποχωρῆσαι	aci	O	acc	ἐδόκει	marked before	aci O acc			
+anabasis-1	5.2	λαβεῖν	-	S	gnr	ἦν#1	no mark	- S gnr	- S gnr		
+anabasis-1	5.3	λαμβάνειν	-	S	gnr	ἔστι	no mark	- S gnr	- S gnr		
+anabasis-1	5.6	πρίασθαι	-	S	gnr	ἦν	no mark	- S gnr	- S gnr		
+anabasis-1	5.7	διατελέσαι	-	C	same	βούλοιτο	no mark	- C same	- C same		
+anabasis-1	5.7	συνεκβιβάζειν	-	C	obj	ἔταξε	no mark	- C obj ?	- C obj ?	- C obj	Γλοῦν and Πίγρητα are the object of ἔταξε
+anabasis-1	5.8	ποιεῖν	nci	·	·	ἐδόκουν	marked before				
+anabasis-1	5.8	συνεπισπεῦσαι	aci	·	·	ἐκέλευσε	marked before				
+anabasis-1	5.8	θεάσασθαι	-	S	gnr	ἦν	no mark	- S gnr	- S gnr		
+anabasis-1	5.9	μαχεῖσθαι	-	O	same	νομίζων	no mark	- O same	- O same		
+anabasis-1	5.9	συναγείρεσθαι	aci	O	acc	νομίζων	marked before		aci O acc		
+anabasis-1	5.9	συνιδεῖν	-	S	dat	ἦν#2	no mark	- S dat	- S dat		
+anabasis-1	5.9	διεσπάσθαι	art_inf	A	acc	-	marked before	art A acc			
+anabasis-1	5.10	ἅπτεσθαι	hoste_inf	R	·	συνέσπων	marked before				
+anabasis-1	5.11	ἀδικεῖν	aci	O	acc	κρίνας	marked before		aci O acc		
+anabasis-1	5.13	μεῖναι	aci	·	·	ἐκέλευσε	marked before				
+anabasis-1	5.13	ἐκπεπλῆχθαι	hoste_inf	R	·	ἤλαυνεν	marked before				
+anabasis-1	5.13	τρέχειν	hoste_inf	R	acc	-	added	hos R acc	hos R acc		
+anabasis-1	5.14	ποιεῖν	-	C	gen	ἐδεῖτο	no mark	- C gen	- C gen		
+anabasis-1	5.14	καταλευσθῆναι	-	C	same	δεήσαντος	no mark	- C same	- C same		
+anabasis-1	5.14	ἐξίστασθαι	aci	·	·	ἐκέλευσέ	marked before				
+anabasis-1	5.16	κατακεκόψεσθαι	aci	·	·	νομίζετε	marked before				
+anabasis-1	6.1	εἶναι	nci	·	·	εἰκάζετο	marked before				
+anabasis-1	6.2	καίειν	art_inf	A	obj	κωλύσειε	marked before		art A obj		
+anabasis-1	6.2	δύνασθαι	hoste_inf	R	·	ποιήσειεν	marked before				
+anabasis-1	6.2	διαγγεῖλαι	-	C	same	δύνασθαι	no mark	- C same	- C same		
+anabasis-1	6.2	εἶναι	nci	O	nomp	ἐδόκει	marked before	nci O nomp			
+anabasis-1	6.2	λαμβάνειν	aci	C	acc	ἐκέλευεν	marked before	aci C acc			
+anabasis-1	6.3	εἶναι	aci	·	·	νομίσας	marked before				
+anabasis-1	6.3	φράσαι	-	C	ctx	ἐκέλευεν	no mark	- C ctx	- C ctx		
+anabasis-1	6.3	ὑποδέχεσθαι	-	C	dat	φράσαι	no mark	- C dat	- C dat		
+anabasis-1	6.4	ἀγαγεῖν	aci	C	acc	ἐκέλευσεν	marked before		aci C acc		
+anabasis-1	6.4	θέσθαι	aci	C	acc	ἐκέλευσεν	marked before		aci C acc		
+anabasis-1	6.5	προτιμηθῆναι	nci	O	nom	ἐδόκει	marked before	nci O nom			
+anabasis-1	6.6	ἄρχειν	aci	·	·	ἔφη#1	marked before				
+anabasis-1	6.6	εἶναι	-	F	obj	ἔδωκεν	no mark	- F obj	- F obj		
+anabasis-1	6.6	δόξαι	hoste_inf	R	·	ἐποίησα	marked before				
+anabasis-1	6.6	παύσασθαι	-	S	dat	δόξαι	no mark	- S dat	- S dat		
+anabasis-1	6.7	μεταμέλειν	-	O	dat	ἔφησθα	no mark	- O dat	- O dat		
+anabasis-1	6.8	γεγενῆσθαι	nci	·	·	ὁμολογεῖς	marked before				
+anabasis-1	6.9	ποιεῖσθαι	-	C	ctx	συμβουλεύω	no mark	- C ctx	- C ctx		
+anabasis-1	6.9	φυλάττεσθαι	-	S	ctx	δέῃ	no mark	- S ctx	- S ctx ?	- S ctx	we; τοῦτον object
+anabasis-1	6.9	εἶναι	art_inf	A	·	-	marked before				
+anabasis-1	6.9	ποιεῖν	-	S	dat	σχολὴ	no mark	- S dat	- S dat		
+anabasis-1	6.10	προσθέσθαι	aci	O	acc	ἔφη#1	marked before	aci O acc	aci O acc		
+anabasis-1	7.1	ἥξειν	aci	·	·	ἐδόκει	marked before				
+anabasis-1	7.1	ἡγεῖσθαι	aci	·	·	ἐκέλευε	marked before				
+anabasis-1	7.3	εἶναι	aci	·	·	νομίζων	marked before				
+anabasis-1	7.4	αἰσχύνεσθαί	nci	·	·	δοκῶ	marked before				
+anabasis-1	7.4	ἀπιέναι	-	C	same	βουλόμενον	no mark	- C same	- C same		
+anabasis-1	7.4	ἀπελθεῖν	aci	C	acc	ποιήσω	added	aci C acc	aci C acc		
+anabasis-1	7.4	ποιήσειν	-	O	same	οἶμαι	no mark	- O same	- O same		
+anabasis-1	7.4	ἑλέσθαι	aci	C	acc	ποιήσειν	added	aci C acc	aci C acc		
+anabasis-1	7.5	εἶναι	art_inf	A	same	-	marked before	art A same			
+anabasis-1	7.5	μεμνήσεσθαί	aci	O	acc	φασιν	marked before	aci O acc			
+anabasis-1	7.5	δύνασθαι	an_inf	O	ctx	φασιν	marked before	an O ctx	an O ctx ?	an O ctx	σέ/35 understood from the clause before; φασίν understood with ἔνιοι
+anabasis-1	7.5	ἀποδοῦναι	-	C	same	δύνασθαι	no mark	- C same	- C same		
+anabasis-1	7.6	οἰκεῖν	-	C	same	δύνανται	no mark	- C same	- C same		
+anabasis-1	7.7	ποιῆσαι	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
+anabasis-1	7.8	εἰδέναι	-	C	same	ἀξιοῦντες	no mark	- C same	- C same		
+anabasis-1	7.9	μάχεσθαι	-	C	dat	παρεκελεύοντο	no mark	- C dat	- C dat		
+anabasis-1	7.9	τάττεσθαι	-	C	dat	παρεκελεύοντο	no mark	- C dat	- C dat		
+anabasis-1	7.9	μαχεῖσθαι	aci	O	acc	οἴει	marked before	aci O acc	aci O acc		
+anabasis-1	7.11	εἶναι	nci	·	·	ἐλέγοντο	marked before				
+anabasis-1	7.14	μαχεῖσθαι	aci	O	acc	ᾤετο	marked before	aci O acc			
+anabasis-1	7.19	διαβαίνειν	-	C	obj	ἐκώλυε	no mark	- C obj	- C obj		
+anabasis-1	7.19	ἀπεγνωκέναι	nci	O	nom	ἔδοξε	added	nci O nom	nci O nom	nci O nom	the king seemed to have given up; βασιλεύς stands in the ἐπεί clause of the same sentence
+anabasis-1	7.19	μάχεσθαι	art_inf	A	same	ἀπεγνωκέναι	marked before		art A same		
+anabasis-1	8.1	καταλύειν	-	C	same	ἔμελλε	no mark	- C same	- C same		
+anabasis-1	8.2	ἐπιπεσεῖσθαι	-	O	ctx	ἐδόκουν	no mark	- O ctx	- O ctx		
+anabasis-1	8.3	ἐξοπλίζεσθαι	-	C	dat	παρήγγελλεν	no mark	- C dat	- C dat		
+anabasis-1	8.3	καθίστασθαι	aci	C	acc	παρήγγελλεν	added	aci C acc	aci C acc ?	aci C acc	ἕκαστον accusative subject after the dative τοῖς ἄλλοις
+anabasis-1	8.6	διακινδυνεύειν	aci	·	·	λέγεται	marked before				
+anabasis-1	8.9	ἄρχειν	nci	O	nom	ἐλέγετο	marked before	nci O nom	nci O nom		
+anabasis-1	8.9	εἶναι	nci	O	nomp	ἐλέγοντο	marked before		nci O nomp		
+anabasis-1	8.10	διακόπτειν	hoste_inf	R	ctx	-	added	hos R ctx	hos R ctx		
+anabasis-1	8.11	ἀνέχεσθαι	-	C	dat	παρεκελεύετο	no mark	- C dat	- C dat		
+anabasis-1	8.12	ἄγειν	-	C	dat	ἐβόα	no mark	- C dat	- C dat		
+anabasis-1	8.13	ἀποσπάσαι	-	C	same	ἤθελεν	no mark	- C same	- C same		
+anabasis-1	8.15	συναντῆσαι	hoste_inf	R	same	-	added	hos R same	hos R same		
+anabasis-1	8.15	λέγειν	-	C	ctx	ἐκέλευε	no mark	- C ctx	- C ctx		
+anabasis-1	8.17	ἰέναι	-	C	nomp	ἤρχοντο	no mark	- C nomp	- C nomp		
+anabasis-1	8.18	θεῖν	-	C	same	ἤρξατο	no mark	- C same	- C same		
+anabasis-1	8.19	ἐξικνεῖσθαι	prin	T	acc	-	marked before		pri T acc		
+anabasis-1	8.19	θεῖν	-	C	dat	ἐβόων	no mark	- C dat	- C dat		
+anabasis-1	8.19	ἕπεσθαι	-	C	dat	ἐβόων	no mark	- C dat	- C dat		
+anabasis-1	8.20	παθεῖν	aci	O	acc	ἔφασαν	marked before		aci O acc		
+anabasis-1	8.20	τοξευθῆναί	nci	·	·	ἐλέγετο	marked before				
+anabasis-1	8.21	διώκειν	-	C	same	ἐξήχθη	no mark	- C same	- C same		
+anabasis-1	8.22	εἶναι	-	O	same	νομίζοντες	no mark	- O same	- O same		
+anabasis-1	8.22	παραγγεῖλαι	-	C	same	χρῄζοιεν	no mark	- C same	- C same		
+anabasis-1	8.22	αἰσθάνεσθαι	aci+an_inf	O	acc	νομίζοντες	added	aci+an O acc	aci+an O acc		
+anabasis-1	8.24	ἀποκτεῖναι	nci	O	nom	λέγεται	marked before	nci O nom			
+anabasis-1	8.25	διώκειν	art_inf	A	·	-	marked before				
+anabasis-1	8.26	ἰᾶσθαι	-	O	same	φησι#2	no mark	- O same	- O same		
+anabasis-1	8.28	περιπεσεῖν	nci	O	nom	λέγεται	marked before	nci O nom			
+anabasis-1	8.29	κελεῦσαί	aci	O	acc	φασι	marked before		aci O acc		
+anabasis-1	8.29	ἐπισφάξαι	aci	·	·	κελεῦσαί	marked before				
+anabasis-1	8.29	ἐπισφάξασθαι	-	O	accp	φασι	no mark	- O accp ?	- O accp ?	- O accp	ἑαυτόν object, σπασάμενον shows the subject; φασί understood
+anabasis-1	9.1	ἄρχειν	-	E	same	ἀξιώτατος	no mark	- E same	- E same		
+anabasis-1	9.1	γενέσθαι	-	O	nom	δοκούντων	no mark	- O nom ?	nci O nom ?	- O nom	personal δοκῶ as a participle in the genitive, no nominative
+anabasis-1	9.3	ἀκοῦσαι	-	S	gnr	ἔστι	no mark	- S gnr	- S gnr		
+anabasis-1	9.3	ἰδεῖν	-	S	gnr	ἔστι	no mark	- S gnr	- S gnr		
+anabasis-1	9.4	ἄρχειν	-	C	same	μανθάνουσιν	no mark	- C same	- C same		
+anabasis-1	9.4	ἄρχεσθαι	-	C	same	μανθάνουσιν	no mark	- C same	- C same		
+anabasis-1	9.5	εἶναι#1	nci	O	nomp	ἐδόκει	marked before		nci O nomp		
+anabasis-1	9.5	πείθεσθαι	nci	O	nom	ἐδόκει	added	nci O nom	nci O nom		
+anabasis-1	9.5	χρῆσθαι	nci	O	nom	ἐδόκει	added	nci O nom	nci O nom		
+anabasis-1	9.5	εἶναι#2	aci	O	acc	ἔκρινον	marked before	aci O acc			
+anabasis-1	9.7	ἁθροίζεσθαι	-	S	dat	καθήκει	no mark	- S dat	- S dat		
+anabasis-1	9.7	ψεύδεσθαι	-	C	same	ποιοῖτο	no mark	- C same	- C same		
+anabasis-1	9.8	παθεῖν	an_inf	O	same	ἐπίστευε	marked before	an O same	an O same		
+anabasis-1	9.9	προέσθαι	-	C	same	ἤθελε	no mark	- C same	- C same		
+anabasis-1	9.11	νικᾶν	-	C	same	πειρώμενος	no mark	- C same	- C same		
+anabasis-1	9.11	ζῆν	-	C	same	εὔχοιτο	no mark	- C same	- C same		
+anabasis-1	9.12	προέσθαι	-	C	same	ἐπεθύμησαν	no mark	- C same	- C same		
+anabasis-1	9.13	καταγελᾶν	aci	C	acc	εἴα	marked before	aci C acc	aci C acc		
+anabasis-1	9.13	ἰδεῖν	-	S	gnr	ἦν	no mark	- S gnr	- S gnr		
+anabasis-1	9.13	πορεύεσθαι	-	S	dat	ἐγένετο	no mark	- S dat	- S dat		
+anabasis-1	9.14	τιμᾶν	nci	O	nom	ὡμολόγητο	added	nci O nom	nci O nom ?	nci O nom	personal ὡμολόγητο, Cyrus in the ending; ἀγαθούς object
+anabasis-1	9.14	κινδυνεύειν	-	C	same	ἐθέλοντας	no mark	- C same	- C same		
+anabasis-1	9.15	φαίνεσθαι	hoste_inf	R	acc	-	marked before		hos R acc		
+anabasis-1	9.15	ἀξιοῦσθαι	hoste_inf	R	acc	-	added	hos R acc	hos R acc		
+anabasis-1	9.15	εἶναι	-	C	accp	ἀξιοῦσθαι	no mark	- C accp ?	- C accp ?	- C accp	after passive ἀξιοῦσθαι, whose subject is τοὺς κακούς; text in daggers
+anabasis-1	9.15	κινδυνεύειν	-	C	same	ἐθελόντων	no mark	- C same	- C same		
+anabasis-1	9.15	αἰσθήσεσθαι	aci	O	acc	οἴοιτο	marked before	aci O acc			
+anabasis-1	9.16	ἐπιδείκνυσθαι	-	C	same	βουλόμενος	no mark	- C same	- C same		
+anabasis-1	9.16	ποιεῖν	-	C	same	ἐποιεῖτο	no mark	- C same	- C same		
+anabasis-1	9.17	εἶναι	-	O	imp	ἔγνωσαν	no mark	- O accp ?	- O accp ?	- O imp	its subject is the infinitive πειθαρχεῖν, κερδαλεώτερον/26 predicate
+anabasis-1	9.17	πειθαρχεῖν	-	S	ctx	κερδαλεώτερον	no mark	- S gnr	- S ctx	- S ctx	the officers who sailed to him; subject of κερδαλεώτερον εἶναι
+anabasis-1	9.18	γενέσθαι	nci	O	nom	ἐλέχθησαν	marked before		nci O nom		
+anabasis-1	9.19	χρῆσθαι	-	C	same	πειρώμενος	no mark	- C same	- C same		
+anabasis-1	9.20	εἶναι	-	E	accp	ἱκανοὺς	no mark	- E accp	aci O acc ?	- E accp	with ἱκανούς, "able to be helpers"; συνεργούς predicate
+anabasis-1	9.20	κατεργάζεσθαι	-	C	same	βουλόμενος	no mark	- C same	- C same		
+anabasis-1	9.20	γενέσθαι	nci	O	nomp	ὁμολογεῖται	marked before		nci O nomp		
+anabasis-1	9.20	θεραπεύειν	-	E	same	κράτιστος	no mark	- E same	- E same		
+anabasis-1	9.21	δεῖσθαι	-	O	same	ᾤετο	no mark	- O same	- O same		
+anabasis-1	9.21	εἶναι	-	C	nomp	ἐπειρᾶτο	no mark	- C nomp	- C nomp		
+anabasis-1	9.23	λέγειν	aci	O	acc	ἔφασαν	marked before	aci O acc			
+anabasis-1	9.23	κοσμηθῆναι	-	C	same	δύναιτο	no mark	- C same	- C same		
+anabasis-1	9.24	νικᾶν	art_inf	A	accp	θαυμαστόν	marked before		art A accp		
+anabasis-1	9.24	περιεῖναι	art_inf	A	ctx	-	marked before	art A ctx			
+anabasis-1	9.24	προθυμεῖσθαι	art_inf	A	same	περιεῖναι	marked before		art A same		
+anabasis-1	9.24	χαρίζεσθαι	-	C	same	προθυμεῖσθαι	no mark	- C same	- C same		
+anabasis-1	9.24	εἶναι	nci	O	nomp	δοκεῖ	marked before		nci O nomp		
+anabasis-1	9.25	ἐκπιεῖν	-	C	gen	δεῖταί	no mark	- C gen	- C gen		
+anabasis-1	9.26	ἐπιλέγειν	aci	C	acc	κελεύων	added	aci C acc	aci C acc		
+anabasis-1	9.26	γεύσασθαι	aci	C	acc	βούλεται	added	aci C acc	aci C acc		
+anabasis-1	9.27	παρασκευάσασθαι	-	C	same	δύναιτο	no mark	- C same	- C same		
+anabasis-1	9.27	ἔχειν	art_inf	A	same	-	marked before	art A same	art A same		
+anabasis-1	9.27	ἐμβάλλειν	aci	·	·	ἐκέλευε	marked before				
+anabasis-1	9.28	ὄψεσθαι	-	C	same	μέλλοιεν	no mark	- C same	- C same		
+anabasis-1	9.28	πεφιλῆσθαι	aci	O	acc	κρίνω	marked before		aci O acc		
+anabasis-1	9.29	εἶναι	aci	·	·	ᾤετο	marked before				
+anabasis-1	9.29	τυγχάνειν	an_inf	O	same	νομίζοντες	marked before	an O same	an O same		
+anabasis-1	9.30	κρίνειν	-	C	same	ἐδύνατο	no mark	- C same	- C same		
+anabasis-1	10.1	εἶναι	nci	·	·	ἐλέγοντο	marked before				
+anabasis-1	10.2	εἶναι	-	O	nom	λεγομένην	no mark	- O accp ?	nci O nom ?	- O nom	personal λέγομαι as an attributive participle in the accusative, no nominative
+anabasis-1	10.7	γενέσθαι	nci	O	nomp	ἐλέγετο	marked before	nci O nomp			
+anabasis-1	10.9	ἀναπτύσσειν	-	S	dat	ἐδόκει	no mark	- S dat	- S dat		
+anabasis-1	10.9	ποιήσασθαι	-	S	dat	ἐδόκει	no mark	- S dat	- S dat		
+anabasis-1	10.12	γιγνώσκειν	hoste_inf	R	·	ἐνεπλήσθη	marked before				
+anabasis-1	10.12	ὁρᾶν	-	O	same	ἔφασαν	no mark	- O same	- O same		
+anabasis-1	10.14	ἀπαγγεῖλαι	-	C	accp	κελεύει	no mark	- C accp	- C accp		
+anabasis-1	10.16	οἴχεσθαι	-	O	accp	εἴκαζον	no mark	- O accp	- O accp		
+anabasis-1	10.16	προεληλακέναι	-	O	accp	εἴκαζον	no mark	- O accp	- O accp		
+anabasis-1	10.17	ἀπιέναι	-	S	dat	ἔδοξεν	no mark	- S dat	- S dat		
+anabasis-1	10.19	καταλῦσαι	prin	T	·	ἐφάνη	marked before				
+anabasis-2	1.1	νικᾶν	-	O	same	οἰόμενοι	no mark	- O same	- O same		
+anabasis-2	1.1	ζῆν	aci	O	acc	οἰόμενοι	marked before	aci O acc			
+anabasis-2	1.2	ποιεῖν	-	S	ctx	χρὴ	no mark	- S ctx	- S ctx		
+anabasis-2	1.2	προϊέναι	-	S	dat	ἔδοξεν	no mark	- S dat	- S dat		
+anabasis-2	1.3	ἥκειν	-	C	same	μέλλοιεν	no mark	- C same	- C same		
+anabasis-2	1.3	ἀπιέναι	-	O	same	φαίη	no mark	- O same	- O same		
+anabasis-2	1.4	ζῆν	-	C	same	ὤφελε	no mark	- C same	- C same		
+anabasis-2	1.4	καθιεῖν	-	O	same	ἐπαγγελλόμεθα	no mark	- O same	- O same		
+anabasis-2	1.4	ἄρχειν	art_inf	A	gen	-	marked before	art A gen			
+anabasis-2	1.6	ἐκβάλλειν	-	C	obj	ἠνάγκαζον	no mark	- C obj	- C obj		
+anabasis-2	1.6	φέρεσθαι	-	F	same	ἦσαν	no mark	- F same ?	- F same ?	- F same	were there to be carried off
+anabasis-2	1.7	εἶναι	nci	O	nomp	προσεποιεῖτο	added	nci O nomp ?	nci O nomp ?	nci O nomp	προσποιοῦμαι "claim to be"
+anabasis-2	1.8	εὑρίσκεσθαι	aci	C	acc	κελεύει	added	aci C acc	aci C acc	aci C acc	κελεύει τοὺς Ἕλληνας
+anabasis-2	1.9	παραδιδόναι	-	S	gen	εἴη	no mark	- S gen	- S gen		
+anabasis-2	1.10	αἰτεῖν	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
+anabasis-2	1.10	λαβεῖν#1	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
+anabasis-2	1.10	λαβεῖν#2	-	C	same	βούλεται	no mark	- C same	- C same		
+anabasis-2	1.11	νικᾶν	-	O	same	ἡγεῖται	no mark	- O same	- O same		
+anabasis-2	1.11	εἶναι	aci	O	acc	νομίζει	marked before	aci O acc			
+anabasis-2	1.11	ἀγαγεῖν	-	C	same	δυνάμενος	no mark	- C same	- C same		
+anabasis-2	1.11	ἀποκτεῖναι	-	C	same	δύναισθε	no mark	- C same	- C same		
+anabasis-2	1.12	χρῆσθαι	an_inf	O	same	οἰόμεθα	added	an O same	an O same		
+anabasis-2	1.12	στερηθῆναι	an_inf	O	same	οἰόμεθα	marked before	an O same	an O same		
+anabasis-2	1.12	παραδώσειν	-	O	same	οἴου	no mark	- O same	- O same		
+anabasis-2	1.13	περιγενέσθαι	aci+an_inf	·	·	οἴει οἴει	marked before				
+anabasis-2	1.14	λέγειν	aci	O	acc	ἔφασαν	marked before		aci O acc		
+anabasis-2	1.14	γενέσθαι	-	C	nomp	βούλοιτο	no mark	- C nomp	- C nomp		
+anabasis-2	1.14	χρῆσθαι	-	C	same	θέλοι	no mark	- C same	- C same		
+anabasis-2	1.14	στρατεύειν	-	C	same	θέλοι	no mark	- C same	- C same		
+anabasis-2	1.16	ποιεῖν	-	S	ctx	χρὴ	no mark	- S ctx	- S ctx		
+anabasis-2	1.17	εἶναι	nci	O	nomp	δοκεῖ	marked before		nci O nomp		
+anabasis-2	1.17	παραδοῦναι	aci	C	acc	κελεύσων	added	aci C acc	aci C acc		
+anabasis-2	1.17	λέγεσθαι	-	S	ctx	ἀνάγκη	no mark	- S ctx	- S ctx ?	- S ctx	passive; its subject is the relative clause ἃ ἂν συμβουλεύσῃς
+anabasis-2	1.18	συμβουλεῦσαι	aci	C	acc	βουλόμενος	added	aci C acc	aci C acc		
+anabasis-2	1.18	παραδοῦναι	-	C	ctx	συμβουλεῦσαι	no mark	- C ctx	- C ctx		
+anabasis-2	1.19	σωθῆναι	-	E	dat	ἐλπίδων	no mark	- E accp	- E accp ?	- E dat	with ἐλπίδων μία; the person stands in ὑμῖν/9, though the participle πολεμοῦντας/12 is accusative
+anabasis-2	1.19	παραδιδόναι	-	C	ctx	συμβουλεύω#1	no mark	- C ctx	- C ctx		
+anabasis-2	1.19	σῴζεσθαι	-	C	dat	συμβουλεύω#2	no mark	- C dat	- C dat		
+anabasis-2	1.20	εἶναι#1	-	S	accp	δέοι#1	no mark	- S accp	- S accp		
+anabasis-2	1.20	εἶναι#2	an_inf+nci	O	nomp	οἰόμεθα	marked before	an+nci O nomp	an+nci O nomp		
+anabasis-2	1.20	πολεμεῖν#1	-	S	ctx	δέοι#2	no mark	- S ctx	- S ctx		
+anabasis-2	1.20	πολεμεῖν#2	an_inf	O	same	οἰόμεθα	marked before	an O same	an O same		
+anabasis-2	1.21	εἰπεῖν	-	C	ctx	ἐκέλευσε	no mark	- C ctx	- C ctx		
+anabasis-2	2.1	εἶναι	aci	O	acc	φαίη	marked before	aci O acc	aci O acc		
+anabasis-2	2.1	ἀνασχέσθαι	aci+an_inf	O	acc	φαίη	added	aci+an O acc	aci+an O acc		
+anabasis-2	2.1	συναπιέναι	-	C	same	βούλεσθε	no mark	- C same	- C same		
+anabasis-2	2.1	ἥκειν	-	C	ctx	κελεύει	no mark	- C ctx	- C ctx		
+anabasis-2	2.1	ἀπιέναι	-	O	same	φησίν	no mark	- O same	- O same		
+anabasis-2	2.2	ποιεῖν	-	S	ctx	χρὴ	no mark	- S ctx	- S ctx		
+anabasis-2	2.2	συμφέρειν	aci	O	acc	οἴησθε	marked before	aci O acc	aci O acc		
+anabasis-2	2.3	ἰέναι#1	-	E	dat	ἐγίγνετο#1	no mark	- F dat ?	- E dat ?	- E dat ?	open: with οὐκ ἐγίγνετο τὰ ἱερά, as ἰέναι/69 with καλὰ τὰ ἱερά; or F with θυομένῳ/15
+anabasis-2	2.3	διαβῆναι	-	C	same	δυναίμεθα	no mark	- C same	- C same		
+anabasis-2	2.3	μένειν	-	S	ctx	οἷόν	no mark	- S ctx	- S ctx		
+anabasis-2	2.3	ἔχειν	-	S	ctx	ἔστιν	no mark	- S ctx	- S ctx		
+anabasis-2	2.3	ἰέναι#2	-	E	dat	καλὰ	no mark	- E dat	- E dat		
+anabasis-2	2.4	ποιεῖν	-	S	ctx	χρὴ	no mark	- S ctx	- S ctx		
+anabasis-2	2.4	δειπνεῖν	-	S	accp	χρὴ	no mark	- S accp	- S accp		
+anabasis-2	2.4	ἀναπαύεσθαι	hoste_inf	F	ctx	σημήνῃ	added	hos F ctx ?	hos F ctx ?	hos F ctx	signal "as for resting"
+anabasis-2	2.6	εἶναι	nci	·	·	ἐλέγοντο	marked before				
+anabasis-2	2.8	προδώσειν	-	O	same	ὤμοσαν	no mark	- O same	- O same		
+anabasis-2	2.8	ἔσεσθαι	nci	O	nomp	ὤμοσαν	added	nci O nomp	nci O nomp		
+anabasis-2	2.8	ἡγήσεσθαι	-	O	same	προσώμοσαν	no mark	- O same	- O same		
+anabasis-2	2.10	ἐννενοηκέναι	nci	·	·	δοκεῖς	marked before				
+anabasis-2	2.11	λαμβάνειν	-	C	same	εἴχομεν	no mark	- C same	- C same		
+anabasis-2	2.11	πορεύεσθαι	-	C	same	ἐπινοοῦμεν	no mark	- C same	- C same		
+anabasis-2	2.12	καταλαβεῖν	-	C	same	δύνηται	no mark	- C same	- C same		
+anabasis-2	2.12	ἐφέπεσθαι	-	C	same	τολμήσει	no mark	- C same	- C same		
+anabasis-2	2.12	πορεύεσθαι	-	C	same	δυνήσεται	no mark	- C same	- C same		
+anabasis-2	2.13	ἀποδρᾶναι	-	C	ctx	δυναμένη	no mark	- C ctx ?	- C ctx ?	- C ctx	δυναμένη "amounting to"
+anabasis-2	2.13	ἀποφυγεῖν	-	C	ctx	δυναμένη	no mark	- C ctx ?	- C ctx ?	- C ctx	as ἀποδρᾶναι/10
+anabasis-2	2.13	ἥξειν	-	O	same	λογιζόμενοι	no mark	- O same	- O same		
+anabasis-2	2.14	ὁρᾶν	nci	·	·	ἔδοξαν	marked before				
+anabasis-2	2.16	φεύγειν	nci	O	nom	δοκοίη	added	nci O nom	nci O nom		
+anabasis-2	2.17	ἀκούειν	hoste_inf	R	·	ἐποίουν	marked before				
+anabasis-2	2.19	γενέσθαι	-	S	acc	εἰκὸς	open	aci S acc ?	- S ctx ?	aci S acc ?	open: οἷον (θόρυβον, δοῦπον) subject of γενέσθαι; or οἷον εἰκός "as is natural", then no mark, ctx
+anabasis-2	2.20	ἀνειπεῖν	aci	C	acc	ἐκέλευσε	marked before	aci C acc			
+anabasis-2	2.21	τίθεσθαι	aci	C	acc	παρήγγειλεν	added	aci C acc	aci C acc		
+anabasis-2	3.1	παραδιδόναι	-	C	ctx	ἐκέλευε	no mark	- C ctx	- C ctx		
+anabasis-2	3.2	κελεύειν	-	C	dat	εἶπε	no mark	- C dat	- C dat		
+anabasis-2	3.2	περιμένειν	aci	C	acc	κελεύειν	marked before	aci C acc	aci C acc		
+anabasis-2	3.3	ἔχειν	hoste_inf	R	·	κατέστησε	marked before				
+anabasis-2	3.3	ὁρᾶσθαι	-	E	accp	καλῶς	no mark	- E accp ?	- E accp ?	- E accp	with καλῶς ἔχειν; φάλαγγα πυκνήν predicate
+anabasis-2	3.3	εἶναι	hoste_inf	R	acc	κατέστησε	added	hos R acc ?	hos R acc ?	hos R acc	continues ὡς/6; καταφανῆ/18 predicate; text in daggers
+anabasis-2	3.4	ἀπαγγεῖλαι	-	E	same	ἱκανοὶ	no mark	- E same	- E same		
+anabasis-2	3.5	λέγειν	-	C	same	τολμήσων	no mark	- C same	- C same		
+anabasis-2	3.6	πράττειν	-	S	dat	ἐπετέτακτο	no mark	- S dat ?	- S dat ?	- S dat	impersonal passive ἐπετέτακτο, person ᾧ/21
+anabasis-2	3.6	λέγειν	nci	O	nom	δοκοῖεν	marked before	nci O nom	nci O nom		
+anabasis-2	3.8	ποιεῖσθαι	-	S	ctx	ἐδόκει	no mark	- S ctx	- S ctx		
+anabasis-2	3.8	ἐλθεῖν	-	S	ctx	ἐδόκει	no mark	- S ctx	- S ctx		
+anabasis-2	3.8	λαβεῖν	-	S	ctx	ἐδόκει	no mark	- S ctx	- S ctx		
+anabasis-2	3.9	ποιήσασθαι	-	S	dat	ἀποδόξῃ	no mark	- S dat	- S dat		
+anabasis-2	3.9	παρέσεσθαι	aci	·	·	οἶμαί	marked before				
+anabasis-2	3.9	εἶναι	-	O	imp	ἐδόκει	no mark	nci O nomp	nci O nomp ?	- O imp	καιρὸς εἶναι impersonal
+anabasis-2	3.9	ἡγεῖσθαι	-	C	ctx	ἐκέλευε	no mark	- C ctx	- C ctx		
+anabasis-2	3.10	δύνασθαι	hoste_inf	R	·	-	marked before				
+anabasis-2	3.10	διαβαίνειν	-	C	same	δύνασθαι	no mark	- C same	- C same		
+anabasis-2	3.11	καταμαθεῖν	-	S	gnr	ἦν	no mark	- S gnr	- S gnr		
+anabasis-2	3.11	βλακεύειν	nci	O	nom	δοκοίη	marked before	nci O nom	nci O nom		
+anabasis-2	3.11	εἶναι	hoste_inf	R	·	-	marked before				
+anabasis-2	3.11	συσπουδάζειν	-	S	dat	αἰσχύνην	no mark	- S dat	- S dat		
+anabasis-2	3.13	εἶναι	aci	O	acc	ὑποπτεύων	marked before	aci O acc			
+anabasis-2	3.13	ἄρδειν	-	E	gnr	οἵα	no mark	- E gnr	- E gnr		
+anabasis-2	3.13	ἀφεικέναι	aci	O	acc	ὑπώπτευεν	marked before	aci O acc	aci O acc		
+anabasis-2	3.14	λαμβάνειν	-	C	ctx	ἀπέδειξαν	no mark	- C ctx ?	- C ctx	- C ctx	ἀπέδειξαν "directed"; the Greeks
+anabasis-2	3.15	ἰδεῖν	-	S	gnr	ἔστιν	no mark	- S gnr	- S gnr		
+anabasis-2	3.18	αἰτήσασθαι	-	C	same	δυναίμην	no mark	- C same	- C same		
+anabasis-2	3.18	δοῦναι	-	C	gen	αἰτήσασθαι	no mark	- C gen	- C gen		
+anabasis-2	3.18	ἀποσῶσαι	-	C	dat	δοῦναι	no mark	- C dat ?	- C dat	- C dat	δοῦναι "grant", person ἐμοί/27; ὑμᾶς object
+anabasis-2	3.18	ἔχειν	an_inf	O	ctx	οἶμαι	marked before	an O ctx	an O ctx		
+anabasis-2	3.19	βουλεύσεσθαι	-	O	same	ὑπέσχετό	no mark	- O same	- O same		
+anabasis-2	3.20	ἐρέσθαι	aci	C	acc	ἐκέλευεν	marked before		aci C acc		
+anabasis-2	3.20	ἀποκρίνασθαι	-	C	dat	συμβουλεύω	no mark	- C dat	- C dat		
+anabasis-2	3.20	διαπράξασθαι	-	C	same	δύνωμαι	no mark	- C same	- C same		
+anabasis-2	3.22	προδοῦναι	-	C	same	ᾐσχύνθημεν	no mark	- C same	- C same		
+anabasis-2	3.22	ποιεῖν	-	F	ctx	παρέχοντες	no mark	- F ctx	- F ctx		
+anabasis-2	3.23	ποιεῖν	-	C	same	βουλοίμεθα	no mark	- C same	- C same		
+anabasis-2	3.23	ἀποκτεῖναι	-	C	same	ἐθέλοιμεν	no mark	- C same	- C same		
+anabasis-2	3.23	ἀμύνασθαι	-	C	same	πειρασόμεθα	no mark	- C same	- C same		
+anabasis-2	3.25	δοθῆναι	-	C	ctx	διαπεπραγμένος	no mark	- C ctx	- C ctx		
+anabasis-2	3.25	σῴζειν	-	S	dat	δοθῆναι	no mark	- S dat ?	- S dat ?	- S dat	subject of the passive δοθῆναι, person αὐτῷ/23
+anabasis-2	3.25	ἀφεῖναι	-	S	dat	ἄξιον	no mark	- S dat	- S dat		
+anabasis-2	3.26	λαβεῖν	-	S	dat	ἔξεστιν	no mark	- S dat	- S dat		
+anabasis-2	3.26	παρέξειν	-	O	ctx	πιστὰ	no mark	- O accp ?	- O ctx	- O ctx	oath after πιστά; we, from παρ’ ἡμῶν; παρέχοντας/26 goes with ἀπάξειν; τὴν χώραν object
+anabasis-2	3.26	ἀπάξειν	-	O	accp	πιστὰ	no mark	- O accp	- O accp		
+anabasis-2	3.26	πρίασθαι	-	S	ctx	ᾖ	no mark	- S ctx	- S ctx		
+anabasis-2	3.26	λαμβάνειν	aci	C	acc	ἐάσομεν	marked before	aci C acc	aci C acc		
+anabasis-2	3.27	ὀμόσαι	aci	S	acc	δεήσει	added	aci S acc	aci S acc		
+anabasis-2	3.27	πορεύσεσθαι	-	O	accp	ὀμόσαι	no mark	- O accp	- O accp		
+anabasis-2	3.27	ἕξειν	-	O	accp	ὀμόσαι	no mark	- O accp	- O accp		
+anabasis-2	4.1	μνησικακήσειν	aci	O	acc	δεξιὰς	marked before		aci O acc		
+anabasis-2	4.3	ἀπολέσαι	-	C	same	ποιήσαιτο	no mark	- C same	- C same		
+anabasis-2	4.3	στρατεύειν	-	E	dat	φόβος	no mark	- E dat ?	- E dat	- E dat	with φόβος, person τοῖς Ἕλλησι
+anabasis-2	4.3	μένειν	-	C	obj	ὑπάγεται	no mark	- C obj	- C obj		
+anabasis-2	4.3	διεσπάρθαι	art_inf	A	·	-	marked before				
+anabasis-2	4.4	ἀπαγγεῖλαι	aci	C	acc	βουλήσεται	added	aci C acc	aci C acc		
+anabasis-2	4.5	ἀπιέναι	nci	·	·	δόξομεν	marked before				
+anabasis-2	4.5	ποιεῖν	nci	·	·	δόξομεν	marked before				
+anabasis-2	4.6	διαβῆναι	-	S	gnr	ἀδύνατον	no mark	- S gnr	- S ctx	- S gnr	τὸν Εὐφράτην object, drawn forward
+anabasis-2	4.6	μάχεσθαί	-	S	ctx	δέῃ	no mark	- S ctx	- S ctx		
+anabasis-2	4.6	σωθῆναι	aci	S	acc	οἷόν	added	aci S acc	aci S acc		
+anabasis-2	4.7	ἀπολέσαι	-	C	same	προθυμεῖται	no mark	- C same	- C same		
+anabasis-2	4.7	ὀμόσαι	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
+anabasis-2	4.7	δοῦναι	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
+anabasis-2	4.7	ἐπιορκῆσαι	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
+anabasis-2	4.7	ποιῆσαι	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
+anabasis-2	4.12	εἶναι	nci	O	nomp	ἐλέγετο	added	nci O nomp	nci O nomp		
+anabasis-2	4.16	φυλάττεσθαι	-	C	ctx	κελεύουσι	no mark	- C ctx	- C ctx		
+anabasis-2	4.17	πέμψαι	-	C	ctx	κελεύουσι	no mark	- C ctx	- C ctx		
+anabasis-2	4.17	λῦσαι	-	C	same	διανοεῖται	no mark	- C same	- C same		
+anabasis-2	4.19	ἐπιθήσεσθαι	art_inf	A	ctx	ἀκόλουθα	marked before	art A ctx			
+anabasis-2	4.19	λύσειν	art_inf	A	ctx	εἴη	added	art A ctx	art A ctx	art A ctx	one article for both infinitives, subject of εἴη
+anabasis-2	4.19	νικᾶν	-	S	accp	δεήσει	no mark	- S accp	- S accp		
+anabasis-2	4.19	ἡττᾶσθαι	-	S	accp	δεήσει	no mark	- S accp	- S accp		
+anabasis-2	4.19	λύειν	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
+anabasis-2	4.20	βοηθῆσαι	-	C	same	δυνήσεται	no mark	- C same	- C same		
+anabasis-2	4.22	ποιεῖν	-	C	same	βούλοιτο	no mark	- C same	- C same		
+anabasis-2	4.24	ἐπιθήσεσθαι	-	C	same	μέλλοιεν	no mark	- C same	- C same		
+anabasis-2	4.26	γίγνεσθαι	aci	S	acc	ἀνάγκη	added	aci S acc	aci S acc		
+anabasis-2	4.26	δόξαι	hoste_inf	R	acc	-	marked before	hos R acc	hos R acc		
+anabasis-2	4.26	εἶναι	aci	·	·	δόξαι	marked before				
+anabasis-2	4.26	ἐκπεπλῆχθαι	hoste_inf	R	acc	-	marked before	hos R acc			
+anabasis-2	4.27	διαρπάσαι	-	C	dat	ἐπέτρεψε	no mark	- C dat	- C dat		
+anabasis-2	5.2	ξυγγενέσθαι#1	-	S	dat	ἔδοξεν	no mark	- S dat	- S dat		
+anabasis-2	5.2	παῦσαι	-	S	dat	ἔδοξεν	no mark	- C same	- S dat ?	- S dat	joined by καί to ξυγγενέσθαι; εἴ πως δύναιτο is inserted; τὰς ὑποψίας object
+anabasis-2	5.2	γενέσθαι	prin	T	acc	-	marked before	pri T acc	pri T acc		
+anabasis-2	5.2	ξυγγενέσθαι#2	-	C	same	χρῄζει	no mark	- C same	- C same		
+anabasis-2	5.3	ἥκειν	-	C	ctx	ἐκέλευεν	no mark	- C ctx	- C ctx		
+anabasis-2	5.3	ἀδικήσειν	-	O	dat	ὅρκους	no mark	- O dat ?	- E dat ?	- O dat	content of the oath, future infinitive; person ἡμῖν/18; ἀλλήλους object
+anabasis-2	5.4	αἰσθέσθαι	-	C	same	δύναμαι	no mark	- C same	- C same		
+anabasis-2	5.4	ποιεῖν	-	C	same	πειρώμενον	no mark	- C same	- C same		
+anabasis-2	5.4	ἐλθεῖν	-	S	dat	ἔδοξέ	no mark	- S dat	- S dat		
+anabasis-2	5.5	φθάσαι	-	C	same	βουλόμενοι	no mark	- C same	- C same		
+anabasis-2	5.5	παθεῖν	prin	T	·	φθάσαι	marked before				
+anabasis-2	5.6	παύεσθαι	aci	·	·	νομίζων	marked before				
+anabasis-2	5.6	διδάσκειν	-	C	same	βούλομαι	no mark	- C same	- C same		
+anabasis-2	5.7	εἶναι	-	C	obj	κωλύουσι	no mark	- C obj	- C obj		
+anabasis-2	5.8	εἶναι	aci	O	acc	νομίζω	marked before	aci O acc	aci O acc		
+anabasis-2	5.10	ποιεῖν	-	C	same	ἐπιχειρήσαιμι	no mark	- C same	- C same		
+anabasis-2	5.11	γενέσθαι	aci	C	acc	ἐπεθύμησά	added	aci C acc	aci C acc		
+anabasis-2	5.11	εἶναι	-	O	accp	νομίζων	no mark	- O accp	- O accp		
+anabasis-2	5.11	ποιεῖν	-	E	same	ἱκανώτατον	no mark	- E same	- E same		
+anabasis-2	5.12	εἶναι#1	-	C	nomp	βούλεται	no mark	- C nomp	- C nomp		
+anabasis-2	5.12	βουλήσεσθαι	aci	·	·	ἐλπίδας	marked before				
+anabasis-2	5.12	εἶναι#2	-	C	accp	βουλήσεσθαι	no mark	- C accp ?	- C accp	- C accp	same subject as βουλήσεσθαι, whose subject is σέ/25
+anabasis-2	5.13	παρασχεῖν	an_inf	O	same	νομίζω	marked before	an O same	an O same		
+anabasis-2	5.13	εἶναι	aci	O	acc	ἀκούω	marked before	aci O acc	aci O acc		
+anabasis-2	5.13	παῦσαι	an_inf	O	same	οἶμαι	marked before	an O same	an O same		
+anabasis-2	5.15	εἶναι	nci	O	nomp	δοκεῖ	added	nci O nomp	nci O nomp		
+anabasis-2	5.15	ἀπιστεῖν	art_inf	A	acc	δοκεῖ	marked before	art A acc	art A acc		
+anabasis-2	5.15	λέγειν	-	E	same	δεινὸς	no mark	- E same	- E same		
+anabasis-2	5.15	πεῖσαι	hoste_inf	R	same	ἐστὶ	marked before		hos R same		
+anabasis-2	5.16	εἶναι	an_inf+nci	O	nomp	δοκεῖς	marked before	an+nci O nomp	an+nci O nomp		
+anabasis-2	5.17	ἀπολέσαι	-	C	same	ἐβουλόμεθα	no mark	- C same	- C same		
+anabasis-2	5.17	ἀπορεῖν	nci	O	nom	δοκοῦμεν	marked before	nci O nom			
+anabasis-2	5.17	βλάπτειν	-	E	same	ἱκανοὶ	no mark	- E same	- E same		
+anabasis-2	5.17	ἀντιπάσχειν	-	E	ctx	κίνδυνος	no mark	- E ctx ?	- E ctx ?	- E ctx	with κίνδυνος; we
+anabasis-2	5.18	ἐπιτίθεσθαι	-	E	ctx	ἐπιτηδείων	no mark	- E ctx	- E ctx		
+anabasis-2	5.18	ἀπορεῖν	an_inf+nci	O	nom	δοκοῦμεν	marked before	an+nci O nom	an+nci O nom		
+anabasis-2	5.18	παρέχειν	-	S	dat	ἔξεστι	no mark	- S dat	- S dat		
+anabasis-2	5.18	ταμιεύεσθαι	-	S	dat	ἔξεστιν	no mark	- S dat	- S dat		
+anabasis-2	5.18	μάχεσθαι	-	C	same	βουλώμεθα	no mark	- C same	- C same		
+anabasis-2	5.19	ἀντιτάξαι	-	C	same	δυναίμεθ’	no mark	- C same	- C same		
+anabasis-2	5.19	μάχεσθαι	-	C	same	δύναισθε	no mark	- C same	- C same		
+anabasis-2	5.20	πολεμεῖν	art_inf	A	·	-	marked before				
+anabasis-2	5.21	πράττειν	-	C	same	ἐθέλουσι	no mark	- C same	- C same		
+anabasis-2	5.22	ἀπολέσαι	-	S	ctx	ἐξὸν	no mark	- S ctx	- S ctx		
+anabasis-2	5.22	γενέσθαι	art_inf	A	·	-	marked before				
+anabasis-2	5.22	καταβῆναι	art_inf	A	·	-	marked before				
+anabasis-2	5.23	ἔχειν	-	S	dat	ἔξεστιν	no mark	- S dat	- S dat		
+anabasis-2	5.24	λέγειν	nci	O	nom	ἔδοξε	marked before	nci O nom			
+anabasis-2	5.24	ποιῆσαι	-	C	same	πειρῶνται	no mark	- C same	- C same		
+anabasis-2	5.24	παθεῖν	-	E	same	ἄξιοί	no mark	- E same	- E same		
+anabasis-2	5.25	ἐλθεῖν	-	C	same	βούλεσθέ	no mark	- C same	- C same		
+anabasis-2	5.27	μένειν	aci	·	·	ἐκέλευε	marked before				
+anabasis-2	5.27	διακεῖσθαι	-	O	same	οἰόμενος	no mark	- O same	- O same		
+anabasis-2	5.27	χρῆναι	-	O	imp	ἔφη	no mark	- O -	- O ctx	- O imp	impersonal
+anabasis-2	5.27	ἰέναι	-	S	ctx	χρῆναι	no mark	- S ctx ?	- S ctx ?	- S ctx	the subject is the relative clause οὓς ἐκέλευεν, antecedent left out
+anabasis-2	5.27	τιμωρηθῆναι	aci	S	acc	χρῆναι	added	aci S acc	aci S acc		
+anabasis-2	5.28	εἶναι	aci	O	acc	ὑπώπτευε	marked before	aci O acc			
+anabasis-2	5.29	ἔχειν	aci	·	·	ἐβούλετο	marked before				
+anabasis-2	5.29	εἶναι	aci	C	acc	ἐβούλετο	marked before	aci C acc	aci C acc		
+anabasis-2	5.29	ἰέναι	aci	·	·	ἀντέλεγόν	marked before				
+anabasis-2	5.29	πιστεύειν	aci	C	acc	ἀντέλεγόν	added	aci C acc ?	aci C acc ?	aci C acc	shares the subject of ἰέναι
+anabasis-2	5.30	ἰέναι	aci	C	acc	διεπράξατο	added	aci C acc	aci C acc		
+anabasis-2	5.34	ἥξειν	aci	O	acc	νομίζοντες	marked before		aci O acc		
+anabasis-2	5.35	ὁρᾶν	-	O	same	ἔφη	no mark	- O same	- O same		
+anabasis-2	5.35	γιγνώσκειν	-	O	same	ἔφη	no mark	- O same	- O same		
+anabasis-2	5.36	προσελθεῖν	-	C	ctx	ἐκέλευον	no mark	- C ctx	- C ctx		
+anabasis-2	5.38	εἶναί	-	O	ctx	φησιν	no mark	- O ctx	- O ctx		
+anabasis-2	5.39	νομιεῖν	-	O	same	ὀμόσαντες	no mark	- O same	- O same		
+anabasis-2	5.41	ἀπόλλυσθαι	aci	S	acc	δίκαιον	added	aci S acc	aci S acc		
+anabasis-2	5.41	ξυμβουλεῦσαι	-	C	same	πειράσονται	no mark	- C same	- C same		
+anabasis-2	6.1	γενέσθαι	nci	O	nomp	δόξας	marked before	nci O nomp	nci O nomp		
+anabasis-2	6.3	ἀποστρέφειν	-	C	same	ἐπειρῶντο	no mark	- C same	- C same		
+anabasis-2	6.6	εἶναι	nci	O	nomp	δοκεῖ	marked before	nci O nomp			
+anabasis-2	6.6	ἄγειν	-	S	ctx	ἐξὸν#1	no mark	- S ctx	- S ctx		
+anabasis-2	6.6	πολεμεῖν#1	-	C	same	αἱρεῖται#1	no mark	- C same	- C same		
+anabasis-2	6.6	ῥᾳθυμεῖν	-	S	ctx	ἐξὸν#2	no mark	- S ctx	- S ctx		
+anabasis-2	6.6	πονεῖν	-	C	same	βούλεται	no mark	- C same	- C same		
+anabasis-2	6.6	πολεμεῖν#2	hoste_inf	R	·	πονεῖν	marked before				
+anabasis-2	6.6	ἔχειν	-	S	ctx	ἐξὸν#3	no mark	- S ctx	- S ctx		
+anabasis-2	6.6	ποιεῖν	-	C	same	αἱρεῖται#2	no mark	- C same	- C same		
+anabasis-2	6.6	δαπανᾶν	-	C	same	ἤθελε	no mark	- C same	- C same		
+anabasis-2	6.7	εἶναι	nci	·	·	ἐδόκει	marked before				
+anabasis-2	6.8	εἶναι	nci	O	nomp	ἐλέγετο	marked before	nci O nomp			
+anabasis-2	6.8	φροντίζειν	-	E	same	ἱκανὸς#1	no mark	- E same	- E same		
+anabasis-2	6.8	παρασκευάζειν	-	E	same	ἱκανὸς#1	no mark	- E same	- E same		
+anabasis-2	6.8	ἐμποιῆσαι	-	E	same	ἱκανὸς#2	no mark	- E same	- E same		
+anabasis-2	6.9	εἶναι	art_inf	A	nomp	-	marked before		art A nomp		
+anabasis-2	6.9	ὁρᾶν	-	E	gnr	στυγνὸς	no mark	- E gnr	- E gnr		
+anabasis-2	6.9	μεταμέλειν	hoste_inf	R	dat	ἐκόλαζέ	marked before		hos R dat		
+anabasis-2	6.10	εἶναι	aci	O	acc	ἡγεῖτο	marked before		aci O acc		
+anabasis-2	6.10	λέγειν	aci	·	·	ἔφασαν	marked before				
+anabasis-2	6.10	φοβεῖσθαι	aci	S	acc	δέοι	added	aci S acc	aci S acc		
+anabasis-2	6.10	φυλάξειν	-	C	same	μέλλοι	no mark	- C same	- C same		
+anabasis-2	6.10	ἀφέξεσθαι	-	C	same	μέλλοι	no mark	- C same	- C same		
+anabasis-2	6.10	ἰέναι	-	C	same	μέλλοι	no mark	- C same	- C same		
+anabasis-2	6.11	ἀκούειν	-	C	same	ἤθελον	no mark	- C same	- C same		
+anabasis-2	6.11	φαίνεσθαι	aci	·	·	ἔφασαν	marked before				
+anabasis-2	6.11	εἶναι	nci	O	nomp	ἐδόκει	marked before	nci O nomp			
+anabasis-2	6.12	ἀπιέναι	-	S	accp	ἐξείη	no mark	- S accp	- S accp		
+anabasis-2	6.13	δεῖσθαι	art_inf	A	same	-	marked before	art A same			
+anabasis-2	6.14	νικᾶν	-	C	same	ἄρξαιντο	no mark	- C same	- C same		
+anabasis-2	6.14	εἶναι	aci	C	acc	ποιοῦντα	added	aci C acc	aci C acc		
+anabasis-2	6.14	ἔχειν	art_inf	A	ctx	παρῆν	marked before	art A ctx			
+anabasis-2	6.14	φοβεῖσθαι	art_inf	A	·	-	marked before				
+anabasis-2	6.15	ἄρχεσθαι	-	C	same	ἐθέλειν	no mark	- C same	- C same		
+anabasis-2	6.15	ἐθέλειν	nci	·	·	ἐλέγετο	marked before				
+anabasis-2	6.16	γενέσθαι	-	C	nomp	ἐπεθύμει	no mark	- C nomp	- C nomp		
+anabasis-2	6.16	πράττειν	-	E	same	ἱκανός	no mark	- E same	- E same		
+anabasis-2	6.17	εἶναι	nci	·	·	νομίσας	marked before				
+anabasis-2	6.17	ἄρχειν	-	E	same	ἱκανὸς	no mark	- E same	- E same		
+anabasis-2	6.17	ἡττᾶσθαι	-	E	same	ἱκανὸς	no mark	- E same	- E same		
+anabasis-2	6.17	κτήσεσθαι	-	O	same	ᾤετο	no mark	- O same	- O same		
+anabasis-2	6.18	κτᾶσθαι	-	C	same	θέλοι	no mark	- C same	- C same		
+anabasis-2	6.18	δεῖν	-	O	imp	ᾤετο	no mark	- O -	- O ctx	- O imp	impersonal
+anabasis-2	6.18	τυγχάνειν	-	S	ctx	δεῖν	no mark	- S ctx	- S ctx		
+anabasis-2	6.19	ἄρχειν	-	E	same	δυνατὸς	no mark	- E same	- E same		
+anabasis-2	6.19	ἐμποιῆσαι	-	E	same	ἱκανὸς	no mark	- E same	- E same		
+anabasis-2	6.19	ἀπεχθάνεσθαι	art_inf	A	same	φοβούμενος	marked before	art A same	art A same		
+anabasis-2	6.19	ἀπιστεῖν	art_inf	A	·	-	marked before				
+anabasis-2	6.20	ἀρκεῖν	-	O	imp	ᾤετο	no mark	- O -	- O ctx	- O imp	its subject is ἐπαινεῖν, μὴ ἐπαινεῖν
+anabasis-2	6.20	εἶναι	art_inf	A	·	-	marked before				
+anabasis-2	6.20	δοκεῖν	art_inf	A	accp	-	added	art A accp	art A accp		
+anabasis-2	6.20	ἐπαινεῖν#1	-	S	gnr	ἀρκεῖν	no mark	- S gnr	- S gnr		
+anabasis-2	6.20	ἐπαινεῖν#2	-	S	gnr	ἀρκεῖν	no mark	- S gnr	- S gnr		
+anabasis-2	6.21	πλουτεῖν	-	C	same	ἐπιθυμῶν#1	no mark	- C same	- C same		
+anabasis-2	6.21	ἄρχειν	-	C	same	ἐπιθυμῶν#2	no mark	- C same	- C same		
+anabasis-2	6.21	τιμᾶσθαι	-	C	same	ἐπιθυμῶν#3	no mark	- C same	- C same		
+anabasis-2	6.21	εἶναι	-	C	nomp	ἐβούλετο	no mark	- C nomp	- C nomp		
+anabasis-2	6.22	κατεργάζεσθαι	art_inf	A	same	-	marked before		art A same		
+anabasis-2	6.22	εἶναι#1	aci	O	acc	ᾤετο	marked before		aci O acc		
+anabasis-2	6.22	ἐπιορκεῖν	art_inf	A	same	-	marked before		art A same		
+anabasis-2	6.22	ψεύδεσθαι	art_inf	A	same	-	added	art A same	art A same		
+anabasis-2	6.22	ἐξαπατᾶν	art_inf	A	same	-	added	art A same	art A same		
+anabasis-2	6.22	εἶναι#2	aci	·	·	ᾤετο	marked before				
+anabasis-2	6.23	εἶναι	nci	O	nomp	φαίη	added	nci O nomp	nci O nomp		
+anabasis-2	6.24	εἶναι	-	O	imp	ᾤετο#1	no mark	- O accp ?	- O accp ?	- O imp	its subject is the infinitive λαμβάνειν, χαλεπόν/9 predicate
+anabasis-2	6.24	λαμβάνειν#1	-	S	gnr	χαλεπὸν	no mark	- S gnr	- S gnr		
+anabasis-2	6.24	εἰδέναι	-	O	nomp	ᾤετο#2	open	nci O nomp ?	- O same ?	nci O nomp ?	open: "that he alone knew", μόνος belongs to εἰδέναι; or μόνος with ᾤετο, "he alone thought": no mark, same
+anabasis-2	6.24	λαμβάνειν#2	-	S	gnr	ῥᾷστον	no mark	- S gnr	- S gnr		
+anabasis-2	6.25	χρῆσθαι	-	C	same	ἐπειρᾶτο	no mark	- C same	- C same		
+anabasis-2	6.26	ἐξαπατᾶν	-	C	same	δύνασθαι	taken out				the article belongs to δύνασθαι (found by a later reader of the marks)
+anabasis-2	6.26	δύνασθαι	art_inf	A	same	ἠγάλλετο	added	art A same	art A same	art A same	τῷ with δύνασθαι; ἐξαπατᾶν depends on it
+anabasis-2	6.26	πλάσασθαι	art_inf	A	·	-	marked before				
+anabasis-2	6.26	διαγελᾶν	art_inf	A	·	-	marked before				
+anabasis-2	6.26	εἶναι	aci	O	acc	ἐνόμιζεν	added	aci O acc	aci O acc		
+anabasis-2	6.26	πρωτεύειν	-	C	same	ἐπεχείρει	no mark	- C same	- C same		
+anabasis-2	6.26	δεῖν	-	O	imp	ᾤετο	no mark	- O -	- O ctx	- O imp	impersonal
+anabasis-2	6.26	κτήσασθαι	-	S	ctx	δεῖν	no mark	- S ctx	- S ctx		
+anabasis-2	6.27	παρέχεσθαι	art_inf	A	·	-	marked before				
+anabasis-2	6.27	συναδικεῖν	art_inf	A	·	-	marked before				
+anabasis-2	6.27	τιμᾶσθαι	-	C	same	ἠξίου	no mark	- C same	- C same		
+anabasis-2	6.27	θεραπεύεσθαι	-	C	same	ἠξίου	no mark	- C same	- C same		
+anabasis-2	6.27	ἀδικεῖν	-	C	same	ἐθέλοι	no mark	- C same	- C same		
+anabasis-2	6.28	ψεύδεσθαι	-	S	gnr	ἔξεστι	no mark	- S gnr	- S gnr		
+anabasis-2	6.28	στρατηγεῖν	-	C	same	διεπράξατο	no mark	- C same	- C same		
+anabasis-2	6.29	εἶναι	nci	·	·	δοκεῖ	marked before				
+anabasis-2	6.29	τυχεῖν	nci	·	·	λέγεται	marked before				
+anabasis-3	1.2	παρέξειν	-	C	same	ἔμελλεν	no mark	- C same	- C same		
+anabasis-3	1.3	καθεύδειν	-	C	same	δυνάμενοι	no mark	- C same	- C same		
+anabasis-3	1.3	ὄψεσθαι	-	O	same	ἐνόμιζον	no mark	- O same	- O same		
+anabasis-3	1.4	ποιήσειν	-	O	same	ὑπισχνεῖτο	no mark	- O same	- O same		
+anabasis-3	1.4	νομίζειν	-	O	same	ἔφη	no mark	- O same	- O same		
+anabasis-3	1.5	γενέσθαι	-	S	accp	ὑπαίτιον	no mark	- S accp	- S accp		
+anabasis-3	1.5	συμπολεμῆσαι	nci	O	nom	ἐδόκει	marked before	nci O nom			
+anabasis-3	1.5	ἀνακοινῶσαι	-	C	dat	συμβουλεύει	no mark	- C dat ?	- C dat	- C dat	person τῷ Ξενοφῶντι, though the participle ἐλθόντα/42 is accusative
+anabasis-3	1.6	θύειν	-	S	ctx	ἔδει	no mark	- S ctx	- S ctx		
+anabasis-3	1.7	πορεύεσθαι	-	S	dat	λῷον	no mark	- S dat	- S dat		
+anabasis-3	1.7	μένειν	-	S	dat	λῷον	no mark	- S dat	- S dat		
+anabasis-3	1.7	εἶναι	-	O	imp	κρίνας	no mark	- O -	- O ctx	- O imp	ἰτέον εἶναι impersonal
+anabasis-3	1.7	ποιεῖν	-	S	ctx	χρὴ	no mark	- S ctx	- S ctx		
+anabasis-3	1.8	ὁρμᾶν	-	C	same	μέλλοντας	no mark	- C same	- C same		
+anabasis-3	1.9	μεῖναι	aci	C	acc	συμπρουθυμεῖτο	added	aci C acc	aci C acc		
+anabasis-3	1.9	εἶναι	nci	·	·	-	marked before				
+anabasis-3	1.10	εἶναι	-	O	imp	ἐδόκει	no mark	nci O nomp ?	nci O nomp ?	- O imp	σαφὲς εἶναι, its subject is the ὅτι clause
+anabasis-3	1.11	καθεύδειν	-	C	same	ἐδύνατο	no mark	- C same	- C same		
+anabasis-3	1.11	πεσεῖν	nci	O	nom	ἔδοξεν	marked before		nci O nom		
+anabasis-3	1.11	λάμπεσθαι	nci	O	nom	ἔδοξεν	marked before	nci O nom			
+anabasis-3	1.12	ἰδεῖν	nci	O	nom	ἔδοξε	added	nci O nom	nci O nom		
+anabasis-3	1.12	εἶναι	nci	O	nom	ἐδόκει#1	marked before	nci O nom			
+anabasis-3	1.12	λάμπεσθαι	nci	·	·	-	marked before				
+anabasis-3	1.12	ἐξελθεῖν	-	C	same	δύναιτο	no mark	- C same	- C same		
+anabasis-3	1.13	ἰδεῖν	art_inf	A	·	-	marked before				
+anabasis-3	1.13	σκοπεῖν	-	S	gnr	ἔξεστι	no mark	- S gnr	- S gnr		
+anabasis-3	1.13	ἥξειν	aci	S	acc	εἰκὸς	added	aci S acc	aci S acc		
+anabasis-3	1.13	ἀποθανεῖν	-	E	accp	ἐμποδὼν	no mark	- E accp ?	- E accp ?	- E accp	with ἐμποδών + μὴ οὐχί; ἡμᾶς understood
+anabasis-3	1.14	ἄγειν	-	S	ctx	ἐξὸν	no mark	- S ctx	- S ctx		
+anabasis-3	1.14	πράξειν	aci	O	acc	προσδοκῶ	marked before	aci O acc	aci O acc		
+anabasis-3	1.14	ἐλθεῖν	aci	C	acc	ἀναμείνω	added	aci C acc	aci C acc		
+anabasis-3	1.15	καθεύδειν	-	C	same	δύναμαι	no mark	- C same	- C same		
+anabasis-3	1.15	κατακεῖσθαι	-	C	same	δύναμαι	no mark	- C same	- C same		
+anabasis-3	1.16	παρασκευάσασθαι	-	O	same	ἐνόμισαν	no mark	- O same	- O same		
+anabasis-3	1.17	πείσεσθαι	-	O	same	οἰόμεθα#1	no mark	- O same	- O same		
+anabasis-3	1.17	παθεῖν	aci+an_inf	O	acc	οἰόμεθα#2	marked before		aci+an O acc		
+anabasis-3	1.18	στρατεῦσαί	art_inf	A	dat	φόβον	marked before	art A dat			
+anabasis-3	1.20	πορίζεσθαι	-	C	obj	κατέχοντας	no mark	- C obj	- C obj		
+anabasis-3	1.21	λελύσθαι	nci	O	nom	δοκεῖ	marked before	nci O nom	nci O nom		
+anabasis-3	1.22	ἐξεῖναί	-	O	imp	δοκεῖ	no mark	- O ctx ?	- O nom ?	- O imp	its subject is ἰέναι; ὥστε goes with the finite δοκεῖ
+anabasis-3	1.22	ἰέναι	-	S	ctx	ἐξεῖναί	no mark	- S ctx ?	- S ctx	- S ctx	we; μοι goes with δοκεῖ
+anabasis-3	1.23	φέρειν	-	E	ctx	ἱκανώτερα	no mark	- E same	- E ctx	- E ctx	the subject is σώματα/4, the noun of the adjective
+anabasis-3	1.24	ἐλθεῖν	aci	C	acc	ἀναμένωμεν	added	aci C acc	aci C acc		
+anabasis-3	1.24	ἐξορμῆσαι	art_inf	A	·	-	marked before				
+anabasis-3	1.25	ἐξορμᾶν	-	C	same	ἐθέλετε	no mark	- C same	- C same		
+anabasis-3	1.25	ἕπεσθαι	-	C	same	βούλομαι	no mark	- C same	- C same		
+anabasis-3	1.25	ἡγεῖσθαι	-	C	obj	τάττετ’	no mark	- C obj ?	- C obj ?	- C obj	ἐμέ is the object of τάττετε
+anabasis-3	1.25	ἀκμάζειν	-	O	same	ἡγοῦμαι	no mark	- O same	- O same		
+anabasis-3	1.25	ἐρύκειν	-	C	same	ἀκμάζειν	no mark	- C same ?	- E same ?	- C same	complement of the verb ἀκμάζειν "be strong enough to"
+anabasis-3	1.26	ἡγεῖσθαι	-	C	ctx	ἐκέλευον	no mark	- C ctx	- C ctx		
+anabasis-3	1.26	τυχεῖν	an_inf	O	same	λέγει	marked before	an O same	an O same		
+anabasis-3	1.26	λέγειν	-	C	same	ἤρχετο	no mark	- C same	- C same		
+anabasis-3	1.27	παραδιδόναι	-	C	ctx	ἐκέλευε	no mark	- C ctx	- C ctx		
+anabasis-3	1.29	ἀποθανεῖν	-	C	same	δύνανται	no mark	- C same	- C same		
+anabasis-3	1.29	ἀμύνασθαι	-	C	ctx	κελεύοντας	no mark	- C ctx	- C ctx		
+anabasis-3	1.29	φλυαρεῖν	aci	·	·	-	marked before				
+anabasis-3	1.29	πείθειν	-	C	accp	κελεύεις#2	no mark	- C accp	- C accp		
+anabasis-3	1.30	προσίεσθαι	-	S	ctx	δοκεῖ	no mark	- S ctx	- S ctx		
+anabasis-3	1.30	χρῆσθαι	-	S	accp	δοκεῖ	no mark	- S accp	- S accp		
+anabasis-3	1.34	λέγειν	-	C	same	ἤρχετο	no mark	- C same	- C same		
+anabasis-3	1.34	συνελθεῖν	-	S	dat	ἔδοξε	no mark	- S dat	- S dat		
+anabasis-3	1.34	παρακαλέσαι	-	S	dat	ἔδοξε	no mark	- S dat	- S dat		
+anabasis-3	1.36	μιμεῖσθαι	-	C	same	πειράσονται	no mark	- C same	- C same		
+anabasis-3	1.37	διαφέρειν	aci	S	acc	δίκαιόν	added	aci S acc	aci S acc		
+anabasis-3	1.37	ἀξιοῦν	-	S	ctx	δεῖ	no mark	- S ctx ?	- S ctx ?	- S ctx ?	open: ὑμᾶς αὐτούς taken as reflexive with εἶναι; or aci 38, ὑμᾶς subject of ἀξιοῦν
+anabasis-3	1.37	εἶναι	aci	C	acc	ἀξιοῦν	added	aci C acc ?	aci C acc ?	aci C acc ?	open: ὑμᾶς αὐτούς subject; or ὑμᾶς belongs to δεῖ ἀξιοῦν and only αὐτοὺς ἀμείνους (accp) stands here
+anabasis-3	1.37	προβουλεύειν	aci	C	acc	ἀξιοῦν	added	aci C acc ?	aci C acc ?	aci C acc ?	open: series with εἶναι, the same two readings
+anabasis-3	1.37	προπονεῖν	aci	C	acc	ἀξιοῦν	added	aci C acc ?	aci C acc ?	aci C acc ?	open: series with εἶναι, the same two readings
+anabasis-3	1.38	ὠφελῆσαι	aci+an_inf	O	acc	οἴομαι	marked before		aci+an O acc		
+anabasis-3	1.38	εἰπεῖν	-	B	gnr	-	no mark	hos B gnr	hos B dat ?	hos B dat	absolute infinitive (Smyth 2012), no result clause
+anabasis-3	1.38	σῴζειν	nci	·	·	δοκεῖ	marked before				
+anabasis-3	1.39	ποιῆσαι	aci+an_inf	O	acc	οἶμαι	marked before	aci+an O acc			
+anabasis-3	1.43	ζῆν	-	C	same	μαστεύουσι	no mark	- C same	- C same		
+anabasis-3	1.43	εἶναι	aci	O	acc	ἐγνώκασι	marked before	aci O acc			
+anabasis-3	1.43	ἀποθνῄσκειν	art_inf	A	·	-	marked before				
+anabasis-3	1.44	εἶναι	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
+anabasis-3	1.44	παρακαλεῖν	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
+anabasis-3	1.45	εἶναι#1	aci	O	accp	ἤκουον	marked before		- O accp		
+anabasis-3	1.45	εἶναι#2	aci	C	acc	βουλοίμην	marked before	aci C acc	aci C acc		
+anabasis-3	2.1	συγκαλεῖν	-	S	dat	ἔδοξεν	no mark	- S dat	- S accp	- S dat	ἔδοξεν "it seemed good", person αὐτοῖς/17, though καταστήσαντας/19 is accusative
+anabasis-3	2.3	τελέθειν	-	S	accp	δεῖ	no mark	- S accp	- S accp		
+anabasis-3	2.3	ὑφίεσθαι	-	S	ctx	δεῖ	no mark	- S ctx	- S ctx		
+anabasis-3	2.3	πειρᾶσθαι	-	S	ctx	δεῖ	no mark	- S ctx	- S ctx		
+anabasis-3	2.3	παθεῖν	aci+an_inf	O	acc	οἴομαι	marked before	aci+an O acc	aci+an O acc		
+anabasis-3	2.4	σῶσαι	-	C	same	ποιήσαιτο	no mark	- C same	- C same		
+anabasis-3	2.5	καθιστάναι	-	C	same	ἠθέλομεν	no mark	- C same	- C same		
+anabasis-3	2.5	προδώσειν	-	O	same	πιστὰ	no mark	- O same	- O same ?	- O same	pledges given and taken = promise; ἀλλήλους object
+anabasis-3	2.5	ποιεῖν	-	C	same	πειρᾶται	no mark	- C same	- C same		
+anabasis-3	2.6	ἐξαπατηθῆναι	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
+anabasis-3	2.6	πάσχειν	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
+anabasis-3	2.7	νικᾶν	art_inf	A	·	-	marked before				
+anabasis-3	2.7	πρέπειν	aci	·	·	νομίζων	marked before				
+anabasis-3	2.7	τελευτᾶν	-	S	ctx	δέοι	no mark	- S ctx	- S ctx		
+anabasis-3	2.7	ἔχειν	-	O	ctx	νομίζων	no mark	- O ctx	- O ctx		
+anabasis-3	2.7	τυγχάνειν	-	S	accp	ἔχειν	no mark	- S accp	- S accp ?	- S accp	with ὀρθῶς ἔχειν; ἑαυτόν is the object of ἀξιώσαντα
+anabasis-3	2.8	ἰέναι#1	-	C	same	βουλόμεθα	no mark	- C same	- C same		
+anabasis-3	2.8	ἔχειν	aci	S	acc	ἀνάγκη	added	aci S acc	aci S acc		
+anabasis-3	2.8	ἐπιθεῖναι	-	C	same	διανοούμεθα	no mark	- C same	- C same		
+anabasis-3	2.8	ἰέναι#2	-	C	same	διανοούμεθα	no mark	- C same	- C same		
+anabasis-3	2.9	εὔξασθαι	-	S	ctx	δοκεῖ#1	no mark	- S ctx	- S ctx		
+anabasis-3	2.9	θύσειν#1	-	O	same	εὔξασθαι	no mark	- O same	- O same		
+anabasis-3	2.9	συνεπεύξασθαι	-	S	ctx	δοκεῖ#1	no mark	- S ctx	- S ctx		
+anabasis-3	2.9	θύσειν#2	-	O	same	συνεπεύξασθαι	no mark	- O same	- O same		
+anabasis-3	2.10	εἶναι	aci	·	·	εἰκὸς	marked before				
+anabasis-3	2.10	ποιεῖν	-	E	same	ἱκανοί	no mark	- E same	- E same		
+anabasis-3	2.10	σῴζειν	-	E	same	ἱκανοί	no mark	- E same	- E same		
+anabasis-3	2.11	εἶναι	-	S	dat	προσήκει	no mark	- S dat	- S dat		
+anabasis-3	2.11	ὑποστῆναι	-	C	same	τολμήσαντες	no mark	- C same	- C same		
+anabasis-3	2.12	καταθύσειν	-	O	same	εὐξάμενοι	no mark	- O same	- O same		
+anabasis-3	2.12	εὑρεῖν	-	C	same	εἶχον	no mark	- C same	- C same		
+anabasis-3	2.12	θύειν	-	S	dat	ἔδοξεν	no mark	- S dat	- S dat		
+anabasis-3	2.13	ὁρᾶν	-	S	gnr	ἔστι	no mark	- S gnr	- S gnr ?	- S gnr	ἔστι "it is possible"; τρόπαια object, τεκμήρια predicate to it
+anabasis-3	2.15	εἶναι	aci	S	acc	προσήκει	marked before	aci S acc			
+anabasis-3	2.16	εἶναι	-	S	accp	πρέπει	no mark	- S accp	- S accp		
+anabasis-3	2.16	ἰέναι	-	C	same	ἐτολμήσατε	no mark	- C same	- C same		
+anabasis-3	2.16	δέχεσθαι	-	C	same	θέλουσι	no mark	- C same	- C same		
+anabasis-3	2.16	φοβεῖσθαι	-	S	dat	προσήκει	no mark	- S dat	- S dat		
+anabasis-3	2.17	ἔχειν	nci	·	·	δόξητε	marked before				
+anabasis-3	2.17	ἄρχειν	-	C	same	ἐθέλοντας	no mark	- C same	- C same		
+anabasis-3	2.17	ὁρᾶν	-	S	ctx	κρεῖττον	no mark	- S ctx	- S ctx		
+anabasis-3	2.19	καταπεσεῖν	art_inf	A	same	φοβούμενοι	marked before		art A same		
+anabasis-3	2.19	φεύγειν	-	S	dat	ἀσφαλέστερόν	no mark	- S dat	- S dat		
+anabasis-3	2.20	ἔχειν	-	S	ctx	κρεῖττον	no mark	- S ctx	- S ctx		
+anabasis-3	2.20	ἡγεῖσθαι	aci	C	acc	κελεύωμεν	added	aci C acc	aci C acc		
+anabasis-3	2.21	ὠνεῖσθαι	-	S	accp	κρεῖττον	no mark	- S accp	- S accp		
+anabasis-3	2.21	λαμβάνειν	-	S	accp	κρεῖττον	no mark	- S accp ?	- S accp ?	- S accp	ἡμᾶς understood; αὐτούς "ourselves"
+anabasis-3	2.22	εἶναι	aci	·	·	νομίζετε	marked before				
+anabasis-3	2.22	ἐξαπατηθῆναι	-	O	same	ἡγεῖσθε	no mark	- O same	- O same		
+anabasis-3	2.23	εἶναι	aci	O	acc	φαίημεν	marked before	aci O acc	aci O acc		
+anabasis-3	2.24	χρῆναι	-	O	ctx	ἔφην	no mark	- O ctx	- O ctx		
+anabasis-3	2.24	εἶναι	aci	S	acc	χρῆναι	marked before	aci S acc	aci S acc		
+anabasis-3	2.24	κατασκευάζεσθαι	aci	S	acc	χρῆναι	marked before	aci S acc	aci S acc		
+anabasis-3	2.24	ἐκπέμψειν	art_inf	A	same	ὁμήρους	marked before		art A same		
+anabasis-3	2.24	ἀπιέναι	-	C	same	βούλοιντο	no mark	- C same	- C same		
+anabasis-3	2.24	μένειν	-	C	same	κατασκευαζομένους	no mark	- C same ?	- C same	- C same	preparing to stay; ἡμᾶς is the object of ἑώρα
+anabasis-3	2.25	ζῆν	-	C	nomp	μάθωμεν	no mark	- C nomp	- C nomp		
+anabasis-3	2.25	βιοτεύειν	-	C	same	μάθωμεν	no mark	- C same	- C same		
+anabasis-3	2.25	ὁμιλεῖν	-	C	same	μάθωμεν	no mark	- C same	- C same		
+anabasis-3	2.26	εἶναι	-	O	imp	δοκεῖ	no mark	- O ctx ?	nci O nomp ?	- O imp	its subject is πειρᾶσθαι; εἰκὸς καὶ δίκαιον predicate
+anabasis-3	2.26	πειρᾶσθαι	-	S	ctx	εἰκὸς	no mark	- S ctx	- S ctx		
+anabasis-3	2.26	ἀφικνεῖσθαι	-	C	same	πειρᾶσθαι	no mark	- C same	- C same		
+anabasis-3	2.26	ἐπιδεῖξαι	-	S	ctx	εἰκὸς	no mark	- S ctx ?	- C same ?	- S ctx ?	open: parallel to πειρᾶσθαι; or parallel to ἀφικνεῖσθαι: C, same, governor 16
+anabasis-3	2.26	ὁρᾶν	-	S	dat	ἐξὸν	no mark	- S dat	- S dat		
+anabasis-3	2.27	λέγειν	-	S	ctx	δεῖ	no mark	- S ctx	- S ctx		
+anabasis-3	2.27	μάχεσθαι#1	-	S	ctx	δέοι	no mark	- S ctx	- S ctx		
+anabasis-3	2.27	κατακαῦσαι	-	S	ctx	δοκεῖ	no mark	- S ctx	- S ctx		
+anabasis-3	2.27	συγκατακαῦσαι	-	S	ctx	δοκεῖ	no mark	- S ctx	- S ctx		
+anabasis-3	2.27	ἄγειν	-	E	ctx	ὄχλον	no mark	- E gnr ?	- E ctx ?	- E ctx	with ὄχλον, "trouble to carry"; we
+anabasis-3	2.27	μάχεσθαι#2	art_inf	A	ctx	συνωφελοῦσι	marked before	art A ctx			
+anabasis-3	2.27	ἔχειν	art_inf	A	ctx	συνωφελοῦσι	marked before		art A ctx		
+anabasis-3	2.28	νομίζειν	-	S	ctx	δεῖ	no mark	- S ctx	- S ctx		
+anabasis-3	2.29	εἰπεῖν	-	S	dat	λοιπόν	no mark	- S dat	- S dat		
+anabasis-3	2.29	εἶναι#1	aci	·	·	νομίζω	marked before				
+anabasis-3	2.29	ἐξενεγκεῖν	-	C	same	ἐτόλμησαν	no mark	- C same	- C same		
+anabasis-3	2.29	εἶναι#2	aci	O	acc	νομίζοντες	added	aci O acc	aci O acc		
+anabasis-3	2.29	περιγενέσθαι	-	E	same	ἱκανοὺς	no mark	- E same	- E same		
+anabasis-3	2.29	ἀπολέσθαι	aci+an_inf	O	acc	ἐνόμιζον	marked before	aci+an O acc			
+anabasis-3	2.30	γενέσθαι	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
+anabasis-3	2.31	ψηφίσασθαι	-	S	ctx	-	no mark	- S ctx	- S ctx		
+anabasis-3	2.31	κολάζειν	aci	C	acc	ψηφίσασθαι	added	aci C acc	aci C acc		
+anabasis-3	2.31	εἶναι	-	C	dat	ἐπιτρέψοντας	no mark	- C dat	- C dat		
+anabasis-3	2.32	περαίνειν	-	S	ctx	ὥρα	no mark	- S ctx	- S ctx		
+anabasis-3	2.32	ἔχειν	nci	O	nom	δοκεῖ	marked before	nci O nom			
+anabasis-3	2.32	διδάσκειν	-	C	same	τολμάτω	no mark	- C same	- C same		
+anabasis-3	2.33	ποιεῖν	-	S	ctx	ἐξέσται	no mark	- S ctx	- S ctx		
+anabasis-3	2.33	ψηφίσασθαι	-	S	ctx	ἄριστον	no mark	- S ctx	- S ctx		
+anabasis-3	2.33	εἶναι	-	O	imp	δοκεῖ#1	no mark	- O ctx ?	nci O nomp ?	- O imp	its subject is ψηφίσασθαι, ἄριστον predicate
+anabasis-3	2.34	πορεύεσθαι	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
+anabasis-3	2.34	εἶναι	aci	O	acc	ἀκούω	marked before	aci O acc	aci O acc		
+anabasis-3	2.36	πορεύεσθαι	-	S	dat	ἀσφαλέστερον	no mark	- S dat	- S dat		
+anabasis-3	2.36	ἡγεῖσθαι	aci	S	acc	χρὴ	marked before	aci S acc			
+anabasis-3	2.36	κοσμεῖν	aci	S	acc	χρὴ	added	aci S acc	aci S acc		
+anabasis-3	2.36	εἶναι	aci	S	acc	χρὴ	marked before	aci S acc	aci S acc		
+anabasis-3	2.36	ὀπισθοφυλακεῖν	aci	S	acc	χρὴ	added	aci S acc	aci S acc		
+anabasis-3	2.36	βουλεύεσθαι	aci	S	acc	δέοι	added	aci S acc	aci S acc		
+anabasis-3	2.37	εἶναι	-	B	-	-	no mark	- B - ?	- B ctx ?	- B -	τὸ νῦν εἶναι "for the present", absolute; τό goes with the whole phrase
+anabasis-3	2.38	εἶναι	nci	O	nomp	δοκῇ	marked before	nci O nomp	nci O nomp		
+anabasis-3	2.39	ποιεῖν	-	S	accp	δεῖ	no mark	- S accp	- S accp		
+anabasis-3	2.39	ἰδεῖν	-	C	same	ἐπιθυμεῖ#1	no mark	- C same	- C same		
+anabasis-3	2.39	εἶναι	-	C	nomp	μεμνήσθω	no mark	- C nomp	- C nomp ?	- C nomp	"remember to be", not indirect discourse; predicate ἀνὴρ ἀγαθός 18,19
+anabasis-3	2.39	τυχεῖν	-	S	gnr	ἔστιν	no mark	- S gnr	- S gnr		
+anabasis-3	2.39	ζῆν	-	C	same	ἐπιθυμεῖ#2	no mark	- C same	- C same		
+anabasis-3	2.39	νικᾶν	-	C	same	πειράσθω#1	no mark	- C same	- C same		
+anabasis-3	2.39	καίνειν	art_inf	A	·	-	marked before				
+anabasis-3	2.39	ἀποθνῄσκειν	art_inf	A	·	-	marked before				
+anabasis-3	2.39	κρατεῖν	-	C	same	πειράσθω#2	no mark	- C same	- C same		
+anabasis-3	2.39	σῴζειν	-	S	gen	ἐστὶ	no mark	- S gen	- S gen		
+anabasis-3	2.39	λαμβάνειν	-	S	gen	ἐστὶ	no mark	- S gen	- S gen		
+anabasis-3	3.2	ποιεῖσθαι	-	C	same	βουλόμενον	no mark	- C same	- C same		
+anabasis-3	3.3	ἀποκρίνασθαι	-	S	dat	ἔδοξεν	no mark	- S dat	- S dat		
+anabasis-3	3.3	ἀπιέναι	aci	C	acc	ἐᾷ	marked before	aci C acc	aci C acc		
+anabasis-3	3.3	διαπορεύεσθαι	-	S	dat	δοκεῖ	no mark	- S dat	- S dat		
+anabasis-3	3.3	διαπολεμεῖν	-	S	dat	δοκεῖ	no mark	- S dat	- S dat		
+anabasis-3	3.4	διδάσκειν	-	C	same	ἐπειρᾶτο	no mark	- C same	- C same		
+anabasis-3	3.4	σωθῆναι	-	S	ctx	ἄπορον	no mark	- S ctx	- S ctx		
+anabasis-3	3.5	εἶναι#1	-	O	imp	ἐδόκει	no mark	- O nomp ?	- O nomp ?	- O imp	its subject is ποιήσασθαι, βέλτιον predicate
+anabasis-3	3.5	ποιήσασθαι	-	S	ctx	βέλτιον	no mark	- S ctx	- S dat	- S ctx	the generals; τοῖς στρατηγοῖς stands with ἐδόκει
+anabasis-3	3.5	εἶναι#2	aci	·	·	δόγμα	marked before				
+anabasis-3	3.7	ἐξικνεῖσθαι	hoste_inf	R	·	ἠκόντιζον	marked before				
+anabasis-3	3.8	εἶναι	-	O	imp	ἐδόκει	no mark	- O -	- O nomp ?	- O imp	διωκτέον εἶναι impersonal
+anabasis-3	3.9	καταλαμβάνειν	-	C	same	ἐδύναντο	no mark	- C same	- C same		
+anabasis-3	3.9	διώκειν	-	S	ctx	οἷόν	no mark	- S ctx	- S ctx		
+anabasis-3	3.10	ἐπαναχωρεῖν	-	S	accp	ἔδει	no mark	- S accp	- S accp		
+anabasis-3	3.11	βλάπτειν	-	C	same	ἐδύνατο	no mark	- C same	- C same		
+anabasis-3	3.12	διώκειν	-	C	same	ἠναγκάσθην	no mark	- C same	- C same		
+anabasis-3	3.12	μένειν	art_inf	A	·	-	marked before				
+anabasis-3	3.12	ἀντιποιεῖν	-	C	same	δυναμένους	no mark	- C same	- C same		
+anabasis-3	3.13	ποιεῖν	-	C	same	ἐδυνάμεθα	no mark	- C same	- C same		
+anabasis-3	3.14	βλάψαι	hoste_inf	R	same	ἦλθον	marked before		hos R same		
+anabasis-3	3.14	δηλῶσαι	hoste_inf	R	same	ἦλθον	added	hos R same	hos R same		
+anabasis-3	3.15	ἀντιτοξεύειν	-	C	same	δύνανται	no mark	- C same	- C same		
+anabasis-3	3.15	ἐξικνεῖσθαι	-	C	same	δύνανται	no mark	- C same	- C same		
+anabasis-3	3.15	διώκειν	-	S	ctx	οἷόν	no mark	- S ctx	- S ctx		
+anabasis-3	3.16	εἴργειν	-	C	same	μέλλοιμεν	no mark	- C same	- C same		
+anabasis-3	3.16	δύνασθαι	hoste_inf	R	obj	εἴργειν	marked before	hos R obj	hos R obj		
+anabasis-3	3.16	βλάπτειν	-	C	same	δύνασθαι	no mark	- C same	- C same		
+anabasis-3	3.16	εἶναι	aci	O	acc	ἀκούω	marked before	aci O acc	aci O acc		
+anabasis-3	3.16	ἐπίστασθαι	aci	·	·	φασιν	marked before				
+anabasis-3	3.16	σφενδονᾶν	-	C	same	ἐπίστασθαι	no mark	- C same	- C same		
+anabasis-3	3.16	φέρεσθαι	aci	·	·	φασιν	marked before				
+anabasis-3	3.17	σφενδονᾶν	art_inf	A	·	-	marked before				
+anabasis-3	3.17	χρῆσθαι	-	C	same	ἐπίστανται	no mark	- C same	- C same		
+anabasis-3	3.18	πλέκειν	-	C	same	ἐθέλοντι#1	no mark	- C same	- C same		
+anabasis-3	3.18	σφενδονᾶν	-	C	same	ἐθέλοντι#2	no mark	- C same	- C same		
+anabasis-3	3.18	ὠφελεῖν	-	E	same	ἱκανοὶ	no mark	- E same	- E same		
+anabasis-3	4.1	διαβῆναι	aci	S	acc	ἔδει	added	aci S acc	aci S acc		
+anabasis-3	4.2	παραδώσειν	-	O	same	ὑποσχόμενος	no mark	- O same	- O same		
+anabasis-3	4.2	ποιῆσαι	-	O	same	ἐνόμιζε	no mark	- O same	- O same		
+anabasis-3	4.3	διώκειν#1	aci	S	acc	ἔδει	added	aci S acc	aci S acc		
+anabasis-3	4.3	διώκειν#2	-	C	dat	εἴρητο	no mark	- C dat	- C dat		
+anabasis-3	4.5	ὁρᾶν	-	E	dat	φοβερώτατον	no mark	- E dat	- E dat		
+anabasis-3	4.8	ἑλεῖν	-	C	same	ἐδύνατο	no mark	- C same	- C same		
+anabasis-3	4.11	καταφυγεῖν	nci	O	nom	λέγεται	marked before		nci O nom		
+anabasis-3	4.12	ἑλεῖν	-	C	same	ἐδύνατο	no mark	- C same	- C same		
+anabasis-3	4.14	ἐμβαλεῖν	-	C	same	ἐτόλμησεν	no mark	- C same	- C same		
+anabasis-3	4.14	διακινδυνεύειν	-	C	same	ἐβούλετο	no mark	- C same	- C same		
+anabasis-3	4.14	σφενδονᾶν	-	C	ctx	παρήγγειλε	no mark	- C ctx	- C ctx		
+anabasis-3	4.14	τοξεύειν	-	C	ctx	παρήγγειλε	no mark	- C ctx	- C ctx		
+anabasis-3	4.17	τοξεύειν	-	C	same	ἐμελέτων	no mark	- C same	- C same		
+anabasis-3	4.17	χρῆσθαι	hoste_inf	R	ctx	ηὑρίσκετο	marked before		hos R ctx		
+anabasis-3	4.19	ἐκθλίβεσθαι	aci	S	acc	ἀνάγκη#1	added	aci S acc	aci S acc		
+anabasis-3	4.19	πορεύεσθαι	aci	S	acc	ἀνάγκη#1	added	aci S acc	aci S acc		
+anabasis-3	4.19	εἶναι	hoste_inf	R	accp	πορεύεσθαι	marked before	hos R accp			
+anabasis-3	4.20	διασπᾶσθαι	aci	S	acc	ἀνάγκη	added	aci S acc	aci S acc		
+anabasis-3	4.20	γίγνεσθαι	aci	S	acc	ἀνάγκη	added	aci S acc	aci S acc		
+anabasis-3	4.20	ἀθυμεῖν	aci	S	acc	ἀνάγκη	added	aci S acc	aci S acc		
+anabasis-3	4.20	διαβαίνειν	-	S	ctx	δέοι	no mark	- S ctx	- S ctx		
+anabasis-3	4.20	φθάσαι	-	C	nomp	βουλόμενος	no mark	- C nomp	- C nomp		
+anabasis-3	4.21	ἐνοχλεῖν	hoste_inf	R	same	ὑπέμενον	marked before	hos R same			
+anabasis-3	4.22	εἶναι	hoste_inf	R	acc	ἐξεπίμπλασαν	marked before	hos R acc	hos R acc		
+anabasis-3	4.23	διαβαίνειν	-	S	ctx	δέοι#1	no mark	- S ctx	- S ctx		
+anabasis-3	4.25	ἀναβαίνειν	hoste_inf	R	same	κατέβαινον	added	hos R same	hos R same		
+anabasis-3	4.27	διώκειν	-	C	same	ἐπεχείρησαν	no mark	- C same	- C same		
+anabasis-3	4.28	κινεῖν	-	S	dat	ἔδοξεν	no mark	- S dat	- S dat		
+anabasis-3	4.32	κατασκηνῆσαι	-	C	obj	ἐδίδαξεν	no mark	- C obj	- C obj		
+anabasis-3	4.32	πορεύεσθαι	-	C	obj	ἐδίδαξεν	no mark	- C obj	- C obj		
+anabasis-3	4.33	ἀκροβολίζεσθαι	-	C	same	ἐπεχείρησαν	no mark	- C same	- C same		
+anabasis-3	4.33	ἀλέξασθαι	-	S	accp	διέφερεν	no mark	- S accp	- S accp		
+anabasis-3	4.33	μάχεσθαι	-	S	accp	διέφερεν	no mark	- S accp	- S accp		
+anabasis-3	4.34	ἀπιέναι	-	S	dat	ὥρα	no mark	- S dat	- S dat		
+anabasis-3	4.35	φεύγειν	art_inf	A	·	-	marked before				
+anabasis-3	4.35	ἐπισάξαι	-	S	dat	δεῖ#1	no mark	- S dat	- S dat		
+anabasis-3	4.35	χαλινῶσαι	-	S	dat	δεῖ#1	no mark	- S dat	- S dat		
+anabasis-3	4.35	ἀναβῆναι	-	S	accp	δεῖ#2	no mark	- S accp	- S accp		
+anabasis-3	4.36	ἀπιέναι	-	C	same	βουλομένους	no mark	- C same	- C same		
+anabasis-3	4.36	συσκευάζεσθαι	-	C	dat	ἐκήρυξε	no mark	- C dat	- C dat		
+anabasis-3	4.36	λύειν	-	O	imp	ἐδόκει	no mark	- O - ?	- O nom ?	- O imp	λύειν = λυσιτελεῖν, its subject is the infinitives after it
+anabasis-3	4.36	πορεύεσθαι	aci	S	acc	λύειν	added	aci S acc ?	aci S acc ?	aci S acc	αὐτούς subject
+anabasis-3	4.36	κατάγεσθαι	aci	S	acc	λύειν	added	aci S acc ?	aci S acc ?	aci S acc	series with πορεύεσθαι
+anabasis-3	4.37	παριέναι	-	C	same	ἔμελλον	no mark	- C same	- C same		
+anabasis-3	4.38	παραγενέσθαι	-	C	accp	κελεύει	no mark	- C accp	- C accp		
+anabasis-3	4.39	ὁρᾶν	-	S	ctx	ἔξεστιν	no mark	- S ctx	- S ctx		
+anabasis-3	4.39	παρελθεῖν	-	S	ctx	ἔστι	no mark	- S ctx	- S ctx		
+anabasis-3	4.40	καταλιπεῖν	-	S	dat	ἐδόκει	no mark	- S dat	- S dat		
+anabasis-3	4.40	βουλεύεσθαι	-	S	ctx	ὥρα	no mark	- S ctx	- S ctx		
+anabasis-3	4.41	ἵεσθαι	-	S	dat	κράτιστον	no mark	- S dat	- S dat		
+anabasis-3	4.41	μένειν	-	C	same	δυνήσονται	no mark	- C same	- C same		
+anabasis-3	4.41	πορεύεσθαι	-	C	same	ἐθέλω	no mark	- C same	- C same		
+anabasis-3	4.42	ἑλέσθαι	-	C	dat	δίδωμί	no mark	- C same ?	- C dat ?	- C dat ?	open: "I leave it to you to choose whichever you wish"; or with βούλει/8 (C, same)
+anabasis-3	4.42	πορεύεσθαι	-	C	same	αἱρεῖται	no mark	- C same	- C same		
+anabasis-3	4.42	συμπέμψαι	-	C	ctx	κελεύει	no mark	- C ctx	- C ctx		
+anabasis-3	4.42	λαβεῖν	-	S	ctx	μακρὸν	no mark	- S ctx	- S ctx		
+anabasis-3	4.43	συνέπεσθαι	aci	C	acc	ἐκέλευσεν	marked before	aci C acc	aci C acc		
+anabasis-3	4.44	ἁμιλλᾶσθαι	-	C	same	ὥρμησαν	no mark	- C same	- C same		
+anabasis-3	4.46	ἁμιλλᾶσθαι	-	O	same	νομίζετε	no mark	- O same	- O same		
+anabasis-3	4.48	ὑπάγειν	-	C	dat	παρεκελεύετο	no mark	- C dat	- C dat		
+anabasis-3	4.48	παριέναι	-	C	dat	παρεκελεύετο	no mark	- C dat	- C dat		
+anabasis-3	4.49	πορεύεσθαι	-	C	accp	ἠνάγκασαν	no mark	- C accp	- C accp		
+anabasis-3	5.3	καίειν	-	C	same	ἐπεχείρησαν	no mark	- C same	- C same		
+anabasis-3	5.5	εἶναι	aci	O	acc	ὑφιέντας	added	aci O acc	aci O acc		
+anabasis-3	5.5	καίειν	-	C	ctx	διεπράττοντο	no mark	- C ctx	- C ctx		
+anabasis-3	5.6	βοηθεῖν	-	S	dat	δοκεῖ#1	no mark	- S dat	- S dat		
+anabasis-3	5.7	ὑπερέχειν	hoste_inf	R	·	-	marked before				
+anabasis-3	5.8	διαβιβάσαι	-	C	same	θέλω	no mark	- C same	- C same		
+anabasis-3	5.11	καταδῦναι	art_inf	A	·	-	marked before				
+anabasis-3	5.12	ὀλισθάνειν	hoste_inf	R	·	-	marked before				
+anabasis-3	5.12	εἶναι	nci	O	nomp	ἐδόκει	marked before		nci O nomp		
+anabasis-3	5.12	ποιεῖν	-	C	dat	ἐπέτρεπον	no mark	- C dat	- C dat		
+anabasis-3	5.13	θαυμάζειν	-	E	same	ὅμοιοι	no mark	- E same ?	- E same ?	- E same	with ὅμοιοι; text in daggers
+anabasis-3	5.15	θερίζειν	nci	O	nom	λέγεται	marked before		nci O nom		
+anabasis-3	5.16	οἰκεῖν	aci	O	acc	ἔφασαν	marked before	aci O acc			
+anabasis-3	5.16	εἶναι	aci	O	acc	ἔφασαν	added	aci O acc	aci O acc		
+anabasis-3	5.16	ἀκούειν	aci	O	acc	ἔφασαν	added	aci O acc	aci O acc		
+anabasis-3	5.16	ἐμβαλεῖν	aci	·	·	ἔφασαν	marked before				
+anabasis-3	5.16	ἀπονοστῆσαι	aci	O	acc	ἔφασαν	marked before	aci O acc	aci O acc		
+anabasis-3	5.16	ἐπιμιγνύναι	-	O	gen	ἔφασαν	no mark	- O ctx	- O gen ?	- O gen	the partitive genitives σφῶν/44 and ἐκείνων/49 ("some of") stand for the subject
+anabasis-3	5.17	εἰδέναι	-	O	same	φάσκοντας	no mark	- O same	- O same		
+anabasis-3	5.17	πορεύεσθαι#1	-	C	same	ἔμελλον	no mark	- C same	- C same		
+anabasis-3	5.17	εἶναι#1	-	O	imp	ἐδόκει	no mark	- O nomp ?	- O nomp ?	- O imp	its subject is ἐμβαλεῖν, ἀναγκαῖον predicate
+anabasis-3	5.17	ἐμβαλεῖν	-	S	ctx	ἀναγκαῖον	no mark	- S ctx	- S dat	- S ctx	the generals; τοῖς στρατηγοῖς stands with ἐδόκει
+anabasis-3	5.17	ἥξειν	aci	O	accp	ἔφασαν#1	marked before	- O accp			
+anabasis-3	5.17	εἶναι#2	-	O	imp	ἔφασαν#2	no mark	- O - ?	- O accp ?	- O imp	εὔπορον εἶναι impersonal
+anabasis-3	5.17	πορεύεσθαι#2	-	S	gnr	εὔπορον	no mark	- S gnr ?	- S gnr ?	- S gnr ?	open: with εὔπορον, "easy to go"; or with ἐθέλοι/49 (C, same)
+anabasis-3	5.18	ἀναπαύεσθαι	aci	C	acc	παρήγγειλαν	marked before	aci C acc	aci C acc		
+anabasis-3	5.18	ἕπεσθαι	aci	C	acc	παρήγγειλαν	added	aci C acc	aci C acc		

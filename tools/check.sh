@@ -40,6 +40,7 @@ t "verb tables against Lemming" 1       python3 tools/eval/verbs_vs_lemming.py /
 t "tables against cards" 0             python3 tools/test_table_check.py
 t "degrees of comparison" 0            python3 tools/test_degrees.py
 t "verbal adjectives in -τέος" 0        python3 tools/test_verbal_adjectives.py
+t "infinitives: register and marks" 0      python3 tools/test_infinitives.py
 t "verb forms of the texts against their paradigms" 0 python3 tools/test_verb_forms.py
 t "other analyses" 0                    python3 tools/test_alt_forms.py
 t "tool fixes" 0                        python3 tools/test_fixes.py
