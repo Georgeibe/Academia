@@ -298,13 +298,13 @@ async def features(b, vw, name):
         await pg.keyboard.press('Escape')
     # pronouns: the one cell of the parse is marked, of two forms in it the one of the text; no article; dual where there is one
     for route, word, marked, need, no in (('#laches-184', 'σοῦ', ['σοῦ'], ['σφώ', 'σφῷν'], []), ('#laches-186', 'σου', ['σου'], ['ὑμεῖς'], []), ('#laches-184', 'ἔμοιγε', ['ἐμοί'], ['ἐμοί/μοι', 'νῷν'], ['ἐμός']), ('#laches-186', 'ἀλλήλοιν', ['ἀλλήλοιν'], ['ἀλλήλω', 'ἄλληλα'], ['ἄλληλοι', 'ἀλλήλου\n']),
-                                          ('#anabasis-1-1', 'οὐδὲν', ['οὐδέν'], ['οὐδεμιᾶς', 'οὐδέσι'], ['ὦ', 'οὐδεμίαι']), ('#anabasis-1-9', 'ὅτου', ['ὅτου'], ['οὗτινος', 'ὅ τι'], []), ('#meno-98', 'αὐτοῖν', ['αὐτοῖν'], ['αὐταῖν'], ['αὐτέ']), ('#laches-179', 'οὗτος', ['οὗτος'], ['τούτω'], []),
+                                          ('#anabasis-1-1', 'οὐδὲν', ['οὐδέν'], ['οὐδεμιᾶς', 'οὐδέσι'], ['ὦ', 'οὐδεμίαι']), ('#anabasis-1-9', 'ὅτου', ['ὅτου'], ['οὗτινος', 'ὅ τι'], []), ('#meno-98', 'αὐτοῖν', ['αὐτοῖν'], ['αὐταῖν'], ['αὐτέ']), ('#laches-179', 'οὗτος', ['οὗτος'], ['τούτω'], []), ('#anabasis-1-2', 'τις', ['τις'], ['τι'], []),
                                           # γε, crasis, elision, movable ν, περ: the one form of the cell that the text has; τοι is neither σοί nor σοι, σ’ is both: then the whole cell
                                           ('#alcibiades-107', 'ἔγωγε', ['ἐγώ'], [], []), ('#anabasis-3-1', 'σύγε', ['σύ'], [], []), ('#rouse-43', 'ἔμουγ’', ['ἐμοῦ'], ['ἐμοῦ/μου'], []), ('#anabasis-2-3', 'κἀμοὶ', ['ἐμοί'], [], []), ('#alcibiades-126', 'μ’', ['με'], ['ἐμέ/με'], []),
                                           ('#anabasis-1-3', 'ὅ', ['ὅ τι'], [], []), ('#statesman-263', 'ὅτουπερ', ['ὅτου'], [], []), ('#ion-537', 'τοι', ['σοί/σοι'], [], []), ('#charmides-175', 'σ’', ['σέ/σε'], [], []), ('#alcibiades-127', 'οἷστισιν', ['οἷστισι'], [], []), ('#alcibiades-124', 'σαυτόν', ['σαυτόν'], [], [])):
         await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
         if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
-        await pg.locator('#par').click(); await pg.wait_for_timeout(700); me = await pg.locator('#pd .me').all_inner_texts(); box = ' '.join(await pg.locator('#pd table').all_inner_texts()); art = await pg.locator('#pd .art').count()
+        await pg.locator('#par').click(); await pg.wait_for_timeout(700); me = await pg.locator('#pd .me').evaluate_all("E => E.map(e => { const c = e.cloneNode(true); c.querySelectorAll('sup.ev').forEach(x => x.remove()); return c.textContent; })"); box = ' '.join(await pg.locator('#pd table').all_inner_texts()); art = await pg.locator('#pd .art').count()
         if me != marked or art or any(x not in box for x in need) or any(x in box for x in no): F(f'{word}: marked {me}, expected {marked}; articles {art}; in the table {[x for x in need if x not in box]} missing, {[x for x in no if x in box]} wrong')
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the table makes the page wider than the screen')
         await pg.screenshot(path=f'/tmp/w8/{word}_{vw[0]}.png') if os.environ.get('SHOT') else None
@@ -340,7 +340,7 @@ async def features(b, vw, name):
         if word == 'ἀρχηγοῦ' and 'n.' not in box: F('ἀρχηγοῦ: an adjective here, but the table is the noun’s')
     # one cell for two genders (m./f.) or two cases (the dual): each says for itself what was found. All tables of data/adjs.json and data/prons.json, every form of the page (its class, its sign) against the marks of the data
     TT_ = {f: json.load(open(os.path.join(ROOT, 'data', f + '.json'), encoding='utf8')) for f in ('adjs', 'prons')}; CL_ = {'a': 'at', 'u': 'au', 's': 'sb', 'd': 'di', 'g': 'rc'}; SG_ = {'s': ' tb.', 'd': ' dict.'}; CN_ = ('nom.', 'gen.', 'dat.', 'acc.', 'voc.')
-    def said_(a, whole):
+    def said_(a):
         '''what each cell must show, from the data alone: [form, class, sign] for each form in it'''
         k, F, X = a[6], [x.split('|') for x in a[:3]], a[10] if len(a) > 10 else {}; D = [x.split('|') for x in a[7]] if len(a) > 7 and a[7] else None
         cols = [[('', 0)]] if k == 2 else [[('m.', 0), ('f.', 1)], [('n.', 2)]] if k == 1 else [[('', 0)], [('', 1)], [('', 2)]]; cols = [c for c in cols if any(F[c[0][1]]) or D and len(a[7][c[0][1]]) > 1]; out = []
@@ -354,7 +354,7 @@ async def features(b, vw, name):
             if 'ausdg'.index(un) < min('ausdg'.index(q) for _, q in L_): L_ = [('gender?', un)] + [(n or ('m.', 'f.', 'n.')[gs[0][1]], q) for n, q in L_]      # then the gender of the column is named too
             best = min((q for _, q in L_), key='ausdg'.index)
             return [y, CL_[best], SG_.get(best, '').strip() if all(q == best for _, q in L_) else ' '.join(n + SG_.get(q, '') for n, q in L_ if q != 'g')]
-        one = lambda c, of: [x for x in c if of(x[1]) == of(c[0][1])]; forms_ = lambda w: [w] if whole else w.split('/')      # a pronoun has one mark for a cell
+        one = lambda c, of: [x for x in c if of(x[1]) == of(c[0][1])]; forms_ = lambda w: w.split('/')
         for off in (0, 5):
             for c in range(5):
                 if any(F[q[0][1]][off + c] for q in cols):
@@ -372,7 +372,7 @@ async def features(b, vw, name):
     for f_ in TT_:
         for l_, a_ in TT_[f_].items():
             if not isinstance(a_, list): continue
-            w_, g_ = said_(a_, f_ == 'prons'), seen_[f_][l_]; z_ = [x for c in w_ for x in c]; al_ += z_
+            w_, g_ = said_(a_), seen_[f_][l_]; z_ = [x for c in w_ for x in c]; al_ += z_
             if g_['c'] != w_: F(f'{f_} {l_}: the page says {[x for x in g_["c"] if x not in w_][:3]}, the data {[x for x in w_ if x not in g_["c"]][:3]}')
             for k_, c_ in (('s', 'tb.'), ('d', 'dict.')):
                 if any(c_ in x[2] for x in z_) != (k_ in g_['n']): F(f'{f_} {l_}: the note on {c_} does not fit the cells')

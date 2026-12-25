@@ -6,6 +6,7 @@ Read by tools/noun_evidence.py. The XML is not needed for that.
 usage: noun_attest.py [GLAUX_XML_DIR]   (default $ANAGNOSIS_GLAUX_DIR or /tmp/gt/glaux/xml)
        noun_attest.py --homonyms LSJ.pkl   writes tools/noun_homonyms.tsv and tools/adj_homonyms.tsv (the pickle of tools/lsj_build.py: a dict by the keys of the LSJ entries)
        noun_attest.py --adjs [DIR]         the same for the adjectives: tools/adj_att.json.gz for tools/adj_evidence.py. Words tagged as adjective, numeral, pronoun or noun; lemmas of data/adjs.json and tools/adj_lemmas.tsv;
+                                           --prons: tools/pron_att.json.gz for tools/pron_evidence.py, data/prons.json and tools/pron_lemmas.tsv;
                                            key: number gender case, then c or s for a comparative or superlative, + for a word tagged as a noun, then |form"""
 import collections, glob, gzip, json, os, re, sys, unicodedata as U
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(R, 'tools', 'noun_att.json.gz'); nfc = lambda s: U.normalize('NFC', s)
@@ -28,9 +29,9 @@ def homonyms(pkl, table='nouns', out='noun_homonyms.tsv'):
     print(n, 'homonyms', table)
 def names(table):
     """the function lemma → its names in GLAUx for this table"""
-    sys.path.insert(0, os.path.join(R, 'tools')); import noun_evidence, adj_evidence; return (adj_evidence if table == 'adjs' else noun_evidence).lemma_names
+    sys.path.insert(0, os.path.join(R, 'tools')); import noun_evidence, adj_evidence, pron_evidence; return {'adjs': adj_evidence, 'prons': pron_evidence, 'nouns': noun_evidence}[table].lemma_names
 def main(src, table='nouns'):
-    lemma_names = names(table); adj = table == 'adjs'; OUT = os.path.join(R, 'tools', 'adj_att.json.gz' if adj else 'noun_att.json.gz')
+    lemma_names = names(table); adj = table != 'nouns'; OUT = os.path.join(R, 'tools', {'adjs': 'adj', 'prons': 'pron', 'nouns': 'noun'}[table] + '_att.json.gz')
     want = {x for l in json.load(open(os.path.join(R, 'data', table + '.json'), encoding='utf8')) for x in lemma_names(l)}; skip = site_files(); A = collections.defaultdict(dict); n = 0
     rs = re.compile(r'<sentence [^>]*?analysis="(\w+)"'); rx = re.compile(r'<word [^>]*?form="([^"]*)"([^>]*?)lemma="([^"]*)"[^>]*?postag="(' + ('[ampn]' if adj else 'n') + r'[^"]{8})"')
     F = [f for f in sorted(glob.glob(os.path.join(src, '*.xml'))) if not os.path.basename(f).startswith('0016-') and os.path.basename(f)[:-4] not in skip]
@@ -47,5 +48,5 @@ def main(src, table='nouns'):
     with open(OUT, 'wb') as g, gzip.GzipFile(filename='', mode='wb', fileobj=g, mtime=0) as z: z.write(json.dumps({k: A[k] for k in sorted(A)}, ensure_ascii=False, separators=(',', ':')).encode('utf8'))
     print(f'{len(F)} files of GLAUx ({len(skip)} works of the site left out), {n} words, {len(A)} lemmas → {os.path.relpath(OUT, R)}')
 if __name__ == '__main__':
-    if sys.argv[1:2] == ['--homonyms']: homonyms(sys.argv[2]); homonyms(sys.argv[2], 'adjs', 'adj_homonyms.tsv')
-    else: a = [x for x in sys.argv[1:] if x != '--adjs']; main(a[0] if a else os.environ.get('ANAGNOSIS_GLAUX_DIR', '/tmp/gt/glaux/xml'), 'adjs' if '--adjs' in sys.argv else 'nouns')
+    if sys.argv[1:2] == ['--homonyms']: homonyms(sys.argv[2]); homonyms(sys.argv[2], 'adjs', 'adj_homonyms.tsv'); homonyms(sys.argv[2], 'prons', 'pron_homonyms.tsv')
+    else: a = [x for x in sys.argv[1:] if x[:2] != '--']; main(a[0] if a else os.environ.get('ANAGNOSIS_GLAUX_DIR', '/tmp/gt/glaux/xml'), 'adjs' if '--adjs' in sys.argv else 'prons' if '--prons' in sys.argv else 'nouns')

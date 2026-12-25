@@ -1056,9 +1056,9 @@ const EVS = {
 // one form of a table with what is known of it. src = [[label, mark] …]: one entry, or one for each gender or case that this place of the page stands for: evidence for one of them is no evidence for the other.
 // All marks the same: the form alone (with "tb." or "dict."); else the form in the class of its best evidence, and beside it every label that is proved, in the class of its own. used collects what the notes have to explain
 const EVO = 'ausdg', EVC = { a: 'at', u: 'au', s: 'sb', d: 'di', g: 'rc' };
-function evForm(y, src, used, kind, html = esc(y)) {
+function evForm(y, src, used, kind) {
   const ES = EVS[S.lang] || EVS.en, k = [...EVO].find(x => src.some(s => s[1] === x)), tag = q => q === 's' || q === 'd' ? ES[q] : ''; used.add(k);
-  const word = `<span class="${EVC[k]}">${html}</span>`; if (src.every(s => s[1] === k)) return word + (tag(k) ? `<sup class="ev">${esc(tag(k))}</sup>` : '');
+  const word = `<span class="${EVC[k]}">${esc(y)}</span>`; if (src.every(s => s[1] === k)) return word + (tag(k) ? `<sup class="ev">${esc(tag(k))}</sup>` : '');
   used.add(kind); return word + `<sup class="ev">${src.filter(s => s[1] !== 'g').map(([l, q]) => { used.add(q); return `<span class="${EVC[q]}">${esc(l + (tag(q) ? ' ' + tag(q) : ''))}</span>`; }).join(' ')}</sup>`;
 }
 function evNotes(used) {
@@ -1070,8 +1070,8 @@ function evNotes(used) {
 const INDECL = { en: 'Indeclinable.', ru: 'Не склоняется.', ka: 'არ იბრუნვის.' };
 // a pronoun (data/prons.json, and the entries of data/adjs.json that have a dual in a[7]: οὐδείς, ἕτερος …) has no article in its table; the form of the card is marked in its own cell,
 // the one its parse names, and nowhere else (τούτου masculine is not τούτου neuter); a[7] = [m, f, n: 'nom.-acc.|gen.-dat.'], a[8] = their status
-const proCell = parse => { const m = /(nominative|genitive|dative|accusative|vocative) (singular|plural|dual)(?: \(dualis\))?(?: (masculine|feminine|neuter))?/.exec(parse || '');
-  return m && { c: ['nominative', 'genitive', 'dative', 'accusative', 'vocative'].indexOf(m[1]), n: m[2], g: m[3] ? 'mfn'.indexOf(m[3][0]) : -1 }; };
+const proCell = parse => { const m = /(nominative|genitive|dative|accusative|vocative) (singular|plural|dual)(?: \(dualis\))?(?: (masculine|feminine|neuter|common))?/.exec(parse || '');
+  return m && { com: m[3] === 'common', c: ['nominative', 'genitive', 'dative', 'accusative', 'vocative'].indexOf(m[1]), n: m[2], g: m[3] ? 'mfn'.indexOf(m[3][0]) : -1 }; };
 const noAcc = f => f.normalize('NFD').replace(/[\u0300\u0301\u0342]/g, '').normalize('NFC').toLowerCase();
 // which of the forms of a cell stands in the text: by its accent (σοῦ, σου), without it (enclitics), and then only by a rule named here for this very lemma, never by cutting off letters in general;
 // null = none, or more than one is possible: then the whole cell is marked
@@ -1098,20 +1098,19 @@ function adjParHTML(a, form, pron, parse, lem) {
   const F = [0, 1, 2].map(i => a[i].split('|')), St = [a[3], a[4], a[5]];
   const cols = (a[6] === 2 ? [['x', 0]] : a[6] ? [['mf', 0], ['n', 2]] : [['m', 0], ['f', 1], ['n', 2]]).filter(([, g]) => F[g].some(Boolean) || a[7] && a[7][g].length > 1);
   const pro = pron || !!a[7] && !a[9], at = pro && form ? proCell(parse) : null;
-  const isCol = g => at && (at.g < 0 || a[6] === 2 || at.g === g || a[6] === 1 && g === 0 && at.g === 1);
+  const isCol = g => at && !(at.com && g === 2) && (at.g < 0 || a[6] === 2 || at.g === g || a[6] === 1 && g === 0 && at.g === 1);
   const mine = w => { const x = w.split('/'); return x.length < 2 ? null : proForm(form, lem, x); };
   const fits = w => !at || at.g >= 0 || a[6] !== 0 || w.split('/').some(y => proForm(form, lem, [y]));      // a card without a gender (σαυτόν): only the column that has its form
   const teon = /τέον$/.test(F[2][0]) && !F[0].some(Boolean) && !F[1].some(Boolean);      // one must …: no table of an adjective, so no article either
   const art = (c, i) => { if (pro || teon) return ''; const m = ART.m[i], f = ART.f[i], x = c === 'mf' ? (m === f ? m : `${m}, ${f}`) : ART[c][i]; return artSpan(x); };
-  // what the marks say (tools/adj_evidence.py; for the pronouns only a and g): each gender and each case of the dual for itself, evForm puts them together. X = a[10]: marks of the single forms of a cell; found without a gender
+  // what the marks say (tools/adj_evidence.py, pron_evidence.py): each gender and each case of the dual for itself, evForm puts them together. X = a[10]: marks of the single forms of a cell; found without a gender
   const X = a[10] || {}, used = new Set(), ES = EVS[S.lang] || EVS.en, cn = c => (t().cases[c] || '').toLowerCase(), GL = 'mfn';
   const mark = (g, i, j, w) => { const m = i < 10 ? St[g][i] : a[8][g][i - 10]; return m === 'p' ? X[GL[g] + i][F1(g, i).split('/').indexOf(w)] : m; }, F1 = (g, i) => i < 10 ? F[g][i] : a[7][g].split('|')[+(i === 11 || i === 12)];
   // gs = the genders, is = the cells that this place of the page stands for
   const src = (y, gs, is) => { let r = gs.flatMap(g => { const ms = is.map(i => mark(g, i, 0, y)); return ms.every(m => m === ms[0]) ? [[gs.length > 1 ? G[GL[g]] : '', ms[0], 'gender']] : is.map((i, n) => [[gs.length > 1 ? G[GL[g]] : '', cn(i % 5)].filter(Boolean).join(' '), ms[n], 'case']); });
     const k = [...EVO].find(x => r.some(s => s[1] === x)); const u = is.map(i => (X['c' + i] || {})[y]).filter(Boolean).sort((p, q) => EVO.indexOf(p) - EVO.indexOf(q))[0];
     if (u && EVO.indexOf(u) < EVO.indexOf(k)) { used.add('untold'); if (r.some(z => z[1] !== 'g')) used.add('gender'); r = [[ES.q, u], ...r.map(([l, m, z]) => [l || G[GL[gs[0]]], m, z])]; } return r; };
-  // a pronoun has one mark for a cell, not for each form in it: the forms stand together, with one sign
-  const show = (w, gs, is, on) => { const v = on && mine(w); return (pron ? [w] : w.split('/')).map(y => { const s = src(y, gs, is), x = evForm(y, s, used, null, pron && v ? w.split('/').map(z => z === v ? `<span class="me">${esc(z)}</span>` : esc(z)).join('/') : esc(y)); if (s.some(z => z[1] !== s[0][1])) { if (gs.length > 1) used.add('gender'); if (s.some(z => z[2] === 'case')) used.add('case'); }
+  const show = (w, gs, is, on) => { const v = on && mine(w); return w.split('/').map(y => { const s = src(y, gs, is), x = evForm(y, s, used); if (s.some(z => z[1] !== s[0][1])) { if (gs.length > 1) used.add('gender'); if (s.some(z => z[2] === 'case')) used.add('case'); }
     return v === y ? `<span class="me">${x}</span>` : x; }).join('/'); };
   const genders = (c, g, w, of) => c === 'mf' && of(1) === w ? [0, 1] : [g];
   const cell = (g, i, c) => { const w = F[g][i]; if (!w) return '<td>—</td>'; const gs = genders(c, g, w, k => F[k][i]);

@@ -124,7 +124,7 @@ def main():
             for k in lost + ch:
                 if ('lexicon', k[0]) not in dec: bad.append(('lexicon', k[0]))
         elif isinstance(old, dict) and old != new:
-            if t in ('nouns', 'adjs'):      # what is found of a form (plain, grey) is no change of the form: tools/noun_evidence.py and adj_evidence.py --check answer for the marks; here only what a reader learns to decline
+            if t in ('nouns', 'adjs', 'prons'):      # what is found of a form (plain, grey) is no change of the form: tools/noun_evidence.py and adj_evidence.py, pron_evidence.py --check answer for the marks; here only what a reader learns to decline
                 form = (lambda v: [*v[:4], v[5] if len(v) > 5 else ''] if isinstance(v, list) else v) if t == 'nouns' else lambda v: [*v[:3], v[6], (v[7] or 0) if len(v) > 7 else 0, (v[9] or 0) if len(v) > 9 else 0] if isinstance(v, list) and len(v) > 6 else v
                 m_ = sum(k in new and old[k] != new[k] and form(old[k]) == form(new[k]) for k in old); out.append((t, 'only the marks plain/grey', m_)); old = {k: form(v) for k, v in old.items()}; new = {k: form(v) for k, v in new.items()}
             verb = f.startswith('data/verbs/'); strip = lambda v: {k: x for k, x in v.items() if k[-1] not in '~!'} if verb and isinstance(v, dict) else v

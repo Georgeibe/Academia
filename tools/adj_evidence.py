@@ -77,25 +77,26 @@ def found(lem, i, form, kind=0):
 def cells(v, g):
     """the forms of the fifteen cells of one gender"""
     d = (v[7][g] if len(v) > 7 and v[7] else '|').split('|'); return v[g].split('|') + [d[0], d[1], d[1], d[0], d[0]]
-def marks(lem, v):
-    """(three rows of fifteen marks, details)"""
+def marks(lem, v, find=None, gave=None):
+    """(three rows of fifteen marks, details); find, gave: the evidence, here that of the adjectives; pron_evidence.py gives its own"""
+    find, gave = find or found, gave or given
     S, X, C = ['', '', ''], {}, collections.defaultdict(dict)
     for g in range(3):
         for i, x in enumerate(cells(v, g)):
             if not x: S[g] += '-'; continue
             o = ''
             for y in x.split('/'):
-                E = found(lem, i, y, v[6]); q = BEST({e[0] for e in E if e[1] in ('*', 'mfn'[g])}); o += 'd' if q == 'g' and (lem, f'{"mfn"[g]}{i}', y) in given() else q
+                E = find(lem, i, y, v[6]); q = BEST({e[0] for e in E if e[1] in ('*', 'mfn'[g])}); o += 'd' if q == 'g' and (lem, f'{"mfn"[g]}{i}', y) in gave() else q
                 c = BEST({e[0] for e in E if e[1] == '-'})
                 if 'ausg'.index(c) < 'ausg'.index(q): C[i][y] = c      # known better without a gender than for this one
             S[g] += o[0] if len(set(o)) == 1 else 'p'
             if S[g][-1] == 'p': X[f'{"mfn"[g]}{i}'] = o
     for i, c in C.items(): X[f'c{i}'] = c
     return S, X
-def entry(lem, v):
+def entry(lem, v, find=None, gave=None):
     """the entry with the marks that the evidence gives"""
     if v == 'indecl': return v
-    S, X = marks(lem, v); tail = [v[7] if len(v) > 7 and v[7] else 0]; tail += [[s[10:] for s in S] if tail[0] else 0, 1 if len(v) > 9 and v[9] else 0, X or 0]
+    S, X = marks(lem, v, find, gave); tail = [v[7] if len(v) > 7 and v[7] else 0]; tail += [[s[10:] for s in S] if tail[0] else 0, 1 if len(v) > 9 and v[9] else 0, X or 0]
     while tail and not tail[-1]: tail.pop()
     return [*v[:3], *(s[:10] for s in S), v[6], *tail]
 def main():

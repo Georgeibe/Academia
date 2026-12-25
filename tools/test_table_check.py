@@ -41,7 +41,7 @@ for l, g, i, want, no in (('ἐγώ', 0, 1, 'μου', 'μοῦ'), ('ἐγώ', 0,
                           ('οὐδείς', 1, 0, 'οὐδεμία', 'οὐδέμια'), ('οὐδείς', 1, 5, '', 'οὐδεμίαι'), ('οὐδείς', 0, 7, 'οὐδέσι', 'οὐδείσι'), ('οὐδείς', 0, 4, '', 'οὐδείς'), ('ἕτερος', 0, 4, '', 'ἕτερε'), ('ἄλλος', 2, 0, 'ἄλλο', 'ἄλλον'), ('οὔτις', 0, 1, 'οὔτινος', 'οὐτινός'), ('δεῖνα', 0, 7, '', 'δεῖσι'), ('δεῖνα', 1, 5, '', 'δεῖνες')):
     x = pc(l, g, i); ok(f'{l} {"mfn"[g]} cell {i}: {x}, expected {want!r}, not {no!r}', (want in x if want else x == ['']) and (not no or no not in x))
 for l, g, want in (('ἐγώ', 0, ['νώ', 'νῷν']), ('σύ', 0, ['σφώ', 'σφῷν']), ('οὗτος', 1, ['τούτω', 'τούτοιν']), ('τις', 0, ['τινέ', 'τινοῖν']), ('τίς', 0, ['τίνε', 'τίνοιν']), ('ὅς', 0, ['ὥ', 'οἷν']), ('ἀλλήλων', 0, ['ἀλλήλω', 'ἀλλήλοιν'])): ok(f'dual of {l}: {P_[l][7][g]}', P_[l][7][g].split('|') == want)
-for l in ('ἑαυτοῦ', 'ἐμαυτοῦ', 'σεαυτοῦ', 'ἕ', 'σφεῖς', 'νιν', 'μιν', 'δεῖνα'): ok(f'{l} has no dual', len(P_[l]) == 7)
+for l in ('ἑαυτοῦ', 'ἐμαυτοῦ', 'σεαυτοῦ', 'ἕ', 'σφεῖς', 'νιν', 'μιν', 'δεῖνα'): ok(f'{l} has no dual', len(P_[l]) == 7 or P_[l][7:9] == [0, 0])
 ok('οὐδείς, μηδείς: marked as pronouns (no article), but without a dual', all(len(A_[l]) > 7 and not any(x.strip('|') for x in A_[l][7]) for l in ('οὐδείς', 'μηδείς')))
 # what is found of each noun form (tools/noun_evidence.py): the same letters in another cell, or of another word, prove nothing. Tables made here, evidence made here; then the real ones
 import noun_evidence as ne, collections as co, copy
@@ -184,6 +184,45 @@ wd_ = {}
 for r in ne.ROW('noun_quotations.tsv') + ne.ROW('noun_capitals.tsv'): wd_.setdefault(r[0], json.load(open(os.path.join(ne.R, 'data', r[0] + '.json'), encoding='utf8'))['W'])
 ok('the numbered words of the quotations and capitals are those of the texts', [r[:3] for r in ne.ROW('noun_quotations.tsv') + ne.ROW('noun_capitals.tsv') if wd_[r[0]][int(r[1]) - 1][0] != r[2]] == [])
 ok("every reading that confirms a form names its place and its reader", all(len(x) >= 6 and x[3].strip() and "AI" in x[4] for x in ne.ROW("noun_evidence_read.tsv")))
+# the pronouns (tools/pron_evidence.py): common gender, enclitic and accented forms, two words, crasis, elision
+import pron_evidence as pe
+PW_ = ('cards', 'corpus', 'refused', 'other', 'given', 'read', 'homonyms')
+def pworld(cards, corp, **k):
+    for x in PW_: getattr(pe, x).cache_clear()
+    keep = {x: getattr(pe, x) for x in PW_}; pe.cards = lambda: co.defaultdict(co.Counter, {q: co.Counter({(*w, *('a',)[len(w) - 2:]): 1 for w in v}) for q, v in cards.items()}); pe.corpus = lambda: corp
+    for x, d in (('refused', set()), ('other', {}), ('given', set()), ('read', {}), ('homonyms', set())): setattr(pe, x, lambda x=x, d=d: k.get(x, d))
+    return keep
+OU3 = adj_('|τούτου', '|ταύτης', '|τούτου'); TIS = adj_('τις|τινός', '', 'τι|τινός', 1); SU = adj_('|σοῦ/σου|σοί/σοι', '', '', 2); g2 = '-g--------'; a2 = '-a--------'; RE_ = adj_('||||||ἡμῶν αὐτῶν', '||||||ἡμῶν αὐτῶν', '')
+for name, l, v, cards_, corp_, kw, want in (
+    ('the masculine genitive proves no neuter', 'οὗτος', OU3, {('οὗτος', 1): [('τούτου', 'm')]}, {}, {}, [a2, g2, g2]),
+    ('three genders: a source without a gender proves none', 'οὗτος', OU3, {('οὗτος', 1): [('τούτου', '-')]}, {}, {}, [g2, g2, g2, {'c1': {'τούτου': 'a'}}]),
+    ('τις: the common gender fills the one column of m. and f.', 'τις', TIS, {('τις', 0): [('τις', '-')]}, {}, {}, ['ag--------', e9, 'gg--------']),
+    ('τις: the neuter does not', 'τις', TIS, {('τις', 1): [('τινός', 'n')]}, {}, {}, ['gg--------', e9, 'ga--------']),
+    ('an enclitic without its accent', 'τις', TIS, {}, {'τις': EV_('scg|τινος')}, {}, ['ga--------', e9, 'gg--------']),
+    ('… and with the accent of the next enclitic', 'τις', TIS, {}, {'τις': AU_('scn|τίς')}, {}, ['ug--------', e9, 'gg--------']),
+    ('σου proves no σοῦ', 'σύ', SU, {('σύ', 1): [('σου', '-')]}, {}, {}, ['-pg-------', e9, e9, {'m1': 'ga'}]),
+    ('σοῦ proves no σου', 'σύ', SU, {('σύ', 1): [('σοῦ', '-')]}, {'σύ': AU_('scd|σοί')}, {}, ['-pp-------', e9, e9, {'m1': 'ag', 'm2': 'ug'}]),
+    ('no accent is excused where the pronoun is no enclitic', 'οὗτος', OU3, {('οὗτος', 1): [('τουτου', 'm')]}, {}, {}, [g2, g2, g2]),
+    ('crasis, elision, deictic -ί, -γε', 'ἐγώ', adj_('ἐγώ||ἐμοί/μοι|ἐμέ/με', '', '', 2), {('ἐγώ', 2): [('κἀμοί', '-'), ('ἔμοιγε', '-')], ('ἐγώ', 3): [('μ’', '-'), ('ἔμ’', '-')], ('ἐγώ', 0): [('ἐγᾦμαι', '-'), ('ἔγωγε', '-')]}, {}, {}, ['g-gg------', e9, e9]),
+    ('two words: the parts prove no reflexive', 'ἐμαυτοῦ', RE_, {('ἐγώ', 6): [('ἡμῶν', '-')], ('αὐτός', 6): [('αὐτῶν', 'm')]}, {}, {}, ['------g---', '------g---', e9]),
+    ('two words, read and reflexive, in this gender only', 'ἐμαυτοῦ', RE_, {}, {}, {'read': {('ἐμαυτοῦ', 'm6', 'ἡμῶν αὐτῶν'): 'x'}}, ['------a---', '------g---', e9]),
+    ('ὅ τι in two words, the card on ὅ', 'ὅστις', adj_('', '', 'ὅ τι/ὅτι'), {('ὅστις', 0): [('ὅ', 'n'), ('τι', 'n')]}, {}, {}, [e9, e9, 'p' + N9, {'n0': 'ag'}]),
+    ('… and in one', 'ὅστις', adj_('', '', 'ὅ τι/ὅτι'), {}, {'ὅστις': EV_('snn|ὅτι')}, {}, [e9, e9, 'p' + N9, {'n0': 'ga'}]),
+    ('the relative ὅς beside its homonym', 'ὅς', adj_('ὅς', '', ''), {}, {'ὅς': EV_('smn|ὅς')}, {'homonyms': {'ὅς'}}, [g9, e9, e9]),
+    ('the automatic dative of a dual in -οιν proves no case', 'οὗτος', adj_('', '', '', 0, ['τούτω|τούτοιν', '|', '|']), {}, {'οὗτος': AU_('dmd|τούτοιν', 'dmn|τούτω')}, {}, [e9, e9, e9, ['ugggg', n5, n5]]),
+    ('… the sentence that was read does', 'οὗτος', adj_('', '', '', 0, ['τούτω|τούτοιν', '|', '|']), {}, {'οὗτος': AU_('dmd|τούτοιν')}, {'read': {('οὗτος', 'm11', 'τούτοιν'): 'x'}}, [e9, e9, e9, ['gaggg', n5, n5]]),
+    ('dual of the reciprocal: each case, each gender', 'ἀλλήλων', adj_('', '', '', 0, ['ἀλλήλω|ἀλλήλοιν', 'ἀλλήλα/ἀλλήλω|', '|']), {('ἀλλήλων', 13): [('ἀλλήλω', 'm')], ('ἀλλήλων', 11): [('ἀλλήλοιν', 'm')]}, {'ἀλλήλων': AU_('dfa|ἀλλήλω')}, {}, [e9, e9, e9, ['gagag', 'g--pg', n5], {'f13': 'gu'}])):
+    k_ = pworld(cards_, corp_, **kw)
+    try: q_ = pe.entry(l, v); g_ = [*q_[3:6], *[x for x in q_[7:] if x and x != v[7 if len(v) > 7 else 0]]]
+    except Exception as x_: g_ = repr(x_)
+    finally:
+        for x, f in k_.items(): setattr(pe, x, f)
+    ok(f'pronoun, {name}: {g_}, expected {want}', g_ == want and q_[:3] == v[:3])
+r = subprocess.run([sys.executable, os.path.join(ne.R, 'tools', 'pron_evidence.py'), '--check'], capture_output=True, text=True); ok('every mark of data/prons.json is the one the evidence gives (pron_evidence.py --check): ' + r.stdout[-300:], r.returncode == 0)
+rep_ = json.load(open(os.path.join(ne.R, 'data', 'prons.json'), encoding='utf8'))
+for l, row, at in (('οὗτος', 3, 0), ('τις', 3, 1), ('ὅς', 4, 0)):
+    v = copy.deepcopy(rep_[l]); was = v[row][at]; v[row] = v[row][:at] + ('g' if was != 'g' else 'a') + v[row][at + 1:]; ok(f'{l}, row {row}, cell {at}: {was} set wrong is noticed', pe.entry(l, v) != v and pe.entry(l, v) == rep_[l])
+ok('pronouns: no evidence read or refused without place and reader or ground', all(len(x) >= 6 and re.fullmatch(r'[mfn]\d+', x[1]) and x[3].strip() and x[4].strip() for f in ('read', 'fixes') for x in ne.ROW(f'pron_evidence_{f}.tsv')) and not {tuple(x[:3]) for x in ne.ROW('pron_evidence_read.tsv')} & {tuple(x[:3]) for x in ne.ROW('pron_evidence_fixes.tsv')})
 # third stage (nominal-paradigms-3, December 25, 2026): no word of the texts is left without a table or a note; defective words get no invented cells
 N_ = T.n; al = lambda v: [x for g in v[:3] for x in g.split('|') if x]
 ok('every noun, adjective, pronoun and numeral of the texts has a table or a note', [r for f in sorted(os.listdir(os.path.join(H, '..', 'data'))) if f.endswith('.json') and t.J(f).__class__ is dict and 'W' in t.J(f) and 'pages' in t.J(f) for r in t.check(f[:-5], T)[1] if r[6] == 'NOTABLE' and not r[5].startswith('verb')] == [])
