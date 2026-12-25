@@ -3274,11 +3274,11 @@
    "checked": {
     "sections": 1560
    },
-   "commit": "bf7f128a",
+   "commit": "047095b1",
    "data": {
-    "cherny-1.json": "66ad1d72af4f",
-    "cherny-2.json": "0037135ff855",
-    "cherny-3.json": "6c8caf7d3566"
+    "cherny-1.json": "88207e5a9d58",
+    "cherny-2.json": "f0abcc915448",
+    "cherny-3.json": "17775fab35ac"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/cherny/A04.log",
@@ -4471,7 +4471,7 @@
      "2:113.8": "a2af150676eb",
      "2:113.9": "f06961540550",
      "2:114.1": "65fb1868a410",
-     "2:114.10": "4e6ef7849144",
+     "2:114.10": "a474a0244b9a",
      "2:114.11": "78c36d206bf8",
      "2:114.12": "2e435db7c007",
      "2:114.13": "b524d8770d7d",
@@ -4482,7 +4482,7 @@
      "2:114.6": "5d7c0b0bc4a9",
      "2:114.7": "37de4d3b4edd",
      "2:114.8": "b3fd174174c5",
-     "2:114.9": "b0646adc7821",
+     "2:114.9": "b3a24d04c1a9",
      "2:115.1": "cb07f88417bb",
      "2:115.10": "3d0c5752ce56",
      "2:115.11": "bbf7ddae5918",
@@ -4871,10 +4871,10 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "c4677fca",
+   "commit": "047095b1",
    "data": {
     "cherny-1.json": "88207e5a9d58",
-    "cherny-2.json": "17abafcd55aa",
+    "cherny-2.json": "f0abcc915448",
     "cherny-3.json": "17775fab35ac"
    },
    "date": "2026-12-25",
@@ -4886,7 +4886,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "caa87ff22e66",
+   "log_sha": "bdf933de68b9",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "e3b0c44298fc"
    },
@@ -6073,7 +6073,7 @@
      "2:113.8": "9ff78a71fed0",
      "2:113.9": "6d6052aeeb20",
      "2:114.1": "5788cea99d80",
-     "2:114.10": "77781bf78b99",
+     "2:114.10": "50f6cb682cf2",
      "2:114.11": "e581b7e7431f",
      "2:114.12": "2ce36db6e27d",
      "2:114.13": "be2349db56e7",
@@ -6084,7 +6084,7 @@
      "2:114.6": "c9a3de2e1f72",
      "2:114.7": "39a90f5e995c",
      "2:114.8": "79654c1f7775",
-     "2:114.9": "31850561522c",
+     "2:114.9": "e0fda06842ea",
      "2:115.1": "4d53f3d0a445",
      "2:115.10": "a94d931dc26f",
      "2:115.11": "c8bc0e223d61",
@@ -6467,23 +6467,23 @@
    "checked": {
     "new_lemmas": 3389
    },
-   "commit": "c4677fca",
+   "commit": "047095b1",
    "counts": {
-    "accepted": 294,
+    "accepted": 295,
     "fixed": 0,
-    "found": 294,
+    "found": 295,
     "unresolved": 0
    },
    "data": {
     "cherny-1.json": "88207e5a9d58",
-    "cherny-2.json": "17abafcd55aa",
+    "cherny-2.json": "f0abcc915448",
     "cherny-3.json": "17775fab35ac"
    },
    "date": "2026-12-25",
-   "decisions_sha": "b831e37f8383",
+   "decisions_sha": "1f6aa95ff3da",
    "evidence": "tools/stages/evidence/cherny/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "7b3079553feb",
+   "items_sha": "c88141303175",
    "mode": "delta",
    "producers": [
     {
@@ -6508,19 +6508,19 @@
       },
       "cherny-2": {
        "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A08/cherny-2/new_lemmas.tsv",
-       "sha": "138e29b68fcb"
+       "sha": "c1fd021d8e86"
       },
       "cherny-3": {
        "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A08/cherny-3/new_lemmas.tsv",
        "sha": "a2622faf3372"
       }
      },
-     "run_id": "e4aba3fe6582",
+     "run_id": "fcd3504e28ba",
      "sources": {}
     }
    ],
-   "receipt_sha": "cb50da7f8d97",
-   "reports_confirmed": "2026-12-25T22:21:01",
+   "receipt_sha": "95bffad09819",
+   "reports_confirmed": "2026-12-25T23:39:34",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -8360,6 +8360,7 @@
      "2:μεθύω": "6cdfc896e408",
      "2:μελητέον": "5deda42f347f",
      "2:μελητέος": "3453557557a7",
+     "2:μελλητέος": "9846ab563f4a",
      "2:μεσημβρία": "c000fd499531",
      "2:μεστός": "a11b45c315ab",
      "2:μετά": "a08734c4f19c",
@@ -10026,10 +10027,10 @@
     "provenance": 17020,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "c4677fca",
+   "commit": "047095b1",
    "data": {
     "cherny-1.json": "88207e5a9d58",
-    "cherny-2.json": "17abafcd55aa",
+    "cherny-2.json": "f0abcc915448",
     "cherny-3.json": "17775fab35ac"
    },
    "date": "2026-12-25",
@@ -10050,7 +10051,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "b3708016c745",
+   "log_sha": "88cb2c8066ab",
    "rules": {
     "tools/review_log.tsv": "a7c6cfc2c5ee"
    },
@@ -11237,7 +11238,7 @@
      "2:113.8": "9ff78a71fed0",
      "2:113.9": "6d6052aeeb20",
      "2:114.1": "5788cea99d80",
-     "2:114.10": "77781bf78b99",
+     "2:114.10": "50f6cb682cf2",
      "2:114.11": "e581b7e7431f",
      "2:114.12": "2ce36db6e27d",
      "2:114.13": "be2349db56e7",
@@ -11248,7 +11249,7 @@
      "2:114.6": "c9a3de2e1f72",
      "2:114.7": "39a90f5e995c",
      "2:114.8": "79654c1f7775",
-     "2:114.9": "31850561522c",
+     "2:114.9": "e0fda06842ea",
      "2:115.1": "4d53f3d0a445",
      "2:115.10": "a94d931dc26f",
      "2:115.11": "c8bc0e223d61",
@@ -13202,10 +13203,10 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 2844
    },
-   "commit": "c4677fca",
+   "commit": "047095b1",
    "data": {
     "cherny-1.json": "88207e5a9d58",
-    "cherny-2.json": "17abafcd55aa",
+    "cherny-2.json": "f0abcc915448",
     "cherny-3.json": "17775fab35ac"
    },
    "date": "2026-12-25",
@@ -13220,7 +13221,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "726afcb20dd8",
+   "log_sha": "9047bc20ce1c",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -14743,7 +14744,7 @@
      "2:μεγάλαι": "de0dfe490cb3",
      "2:μεγάλοις": "e7c8a76cb69f",
      "2:μεγάλου": "71a2c55a1061",
-     "2:μελητέον": "ead455feef6f",
+     "2:μελλητέον": "dd7ed9ca02d3",
      "2:μελλόντων": "978080578021",
      "2:μεσημβρίας": "d4427486f079",
      "2:μεστοί": "5780047764a2",
@@ -15968,10 +15969,10 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "1e88f6e5",
+   "commit": "047095b1",
    "data": {
     "cherny-1.json": "88207e5a9d58",
-    "cherny-2.json": "17abafcd55aa",
+    "cherny-2.json": "f0abcc915448",
     "cherny-3.json": "17775fab35ac"
    },
    "date": "2026-12-25",
@@ -15992,7 +15993,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "6fa55120a170",
+   "log_sha": "3ab112c5b20a",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -18745,7 +18746,7 @@
      "2:μεθίστημι": "5ceba7d3b9ef",
      "2:μεθύσκω": "6362a1f6964e",
      "2:μεθύω": "681c250fcdf9",
-     "2:μελητέος": "5d617f88d193",
+     "2:μελλητέος": "76551724e0ea",
      "2:μεσημβρία": "9dd9b2395de2",
      "2:μεστός": "cd9de6f24887",
      "2:μετάστασις": "c6840c31e094",
