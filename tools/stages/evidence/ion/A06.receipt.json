@@ -1,10 +1,10 @@
 {
- "commit": "47aa6d44",
+ "commit": "7387ff5b",
  "data": {
-  "ion.json": "687a14e03511"
+  "ion.json": "4d201d6ab9cf"
  },
- "date": "2026-12-24",
- "items_sha": "1a7ff0d48f29",
+ "date": "2026-12-25",
+ "items_sha": "f358488f3472",
  "mode": "delta",
  "producers": [
   {
@@ -15,7 +15,7 @@
    "error": "",
    "exit": 0,
    "expected": 3881,
-   "found": 185,
+   "found": 186,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -24,11 +24,11 @@
     "ion": {
      "checked": 3881,
      "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/ion.json /tmp/anagnosis_stages/371493dc878c/ion/A06/ion/morph.tsv",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 3881,
-     "key": "5933e4481937",
-     "log_sha": "91b0b73dad7a"
+     "key": "e83fd3f943b5",
+     "log_sha": "8e6107c6f6d1"
     }
    },
    "program": "tools/morph_check.py",
@@ -36,10 +36,10 @@
    "reports": {
     "ion": {
      "path": "/tmp/anagnosis_stages/371493dc878c/ion/A06/ion/morph.tsv",
-     "sha": "a748567e97d4"
+     "sha": "0ccacd1a3260"
     }
    },
-   "run_id": "a1ab55734908",
+   "run_id": "e0fe3a9b4928",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -64,11 +64,11 @@
     "ion": {
      "checked": 3881,
      "cmd": "LEMSIX_TEXTS=ion LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/ion/A06/ion/lem.tsv && LEMSIX_TEXTS=ion LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/ion/A06/ion/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/ion/A06/ion/lem.tsv /tmp/anagnosis_stages/371493dc878c/ion/A06/ion/lem_flagged.tsv",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 3881,
-     "key": "27a9fa5e4882",
-     "log_sha": "04f396e5a120"
+     "key": "93c216bb9b13",
+     "log_sha": "71ab2e8922b1"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -79,7 +79,7 @@
      "sha": "9293c213f290"
     }
    },
-   "run_id": "a1ab55734908",
+   "run_id": "e0fe3a9b4928",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -90,7 +90,7 @@
    }
   }
  ],
- "run_id": "a1ab55734908",
+ "run_id": "e0fe3a9b4928",
  "snapshot": {
   "cards": {
    "530.1": "480f920d1cbd",
@@ -147,7 +147,7 @@
    "540.3": "b26c5bc24da2",
    "540.4": "a398abb40b98",
    "540.5": "4f6a34e667ff",
-   "541.1": "16e050d230f4",
+   "541.1": "ccd494cfcfb3",
    "541.2": "e3744e96d665",
    "541.3": "1e4e43e7745e",
    "541.4": "05cecd757941",

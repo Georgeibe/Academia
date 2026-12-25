@@ -1,13 +1,13 @@
 {
- "commit": "ffaa306e",
+ "commit": "f26cbbf3",
  "data": {
-  "memorabilia-1.json": "0d4b55d00ac3",
-  "memorabilia-2.json": "89c90d901032",
-  "memorabilia-3.json": "06c3c0b6588f",
-  "memorabilia-4.json": "d4b1ec543636"
+  "memorabilia-1.json": "c7da2df46e12",
+  "memorabilia-2.json": "84eaf6f23ba7",
+  "memorabilia-3.json": "fc81566b2850",
+  "memorabilia-4.json": "8d86b5670fea"
  },
- "date": "2026-12-24",
- "items_sha": "ccf66497d974",
+ "date": "2026-12-25",
+ "items_sha": "e049d5f456d4",
  "mode": "delta",
  "producers": [
   {
@@ -30,7 +30,7 @@
     "memorabilia-1": {
      "checked": 144,
      "cmd": "python3 tools/detect_grammar.py memorabilia-1",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 144,
      "key": null,
@@ -39,7 +39,7 @@
     "memorabilia-2": {
      "checked": 152,
      "cmd": "python3 tools/detect_grammar.py memorabilia-2",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 152,
      "key": null,
@@ -48,7 +48,7 @@
     "memorabilia-3": {
      "checked": 176,
      "cmd": "python3 tools/detect_grammar.py memorabilia-3",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 176,
      "key": null,
@@ -57,7 +57,7 @@
     "memorabilia-4": {
      "checked": 136,
      "cmd": "python3 tools/detect_grammar.py memorabilia-4",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 136,
      "key": null,
@@ -84,11 +84,11 @@
      "sha": "08ae77a31ea7"
     }
    },
-   "run_id": "3ef6097a15de",
+   "run_id": "686be62f6f1d",
    "sources": {}
   }
  ],
- "run_id": "3ef6097a15de",
+ "run_id": "686be62f6f1d",
  "snapshot": {
   "cards": {
    "1:1.1": "e073452c8c1e",
@@ -235,7 +235,7 @@
    "1:7.3": "c3742100a35c",
    "1:7.4": "426c7144b26d",
    "1:7.5": "5b8633fef141",
-   "2:1.1": "81b20a061b78",
+   "2:1.1": "6337c661cbca",
    "2:1.10": "8d0ea424ef31",
    "2:1.11": "67af10f80735",
    "2:1.12": "681a74e7ff17",
@@ -249,7 +249,7 @@
    "2:1.2": "83a5a4d342c5",
    "2:1.20": "c1a1491e6422",
    "2:1.21": "2b483307b125",
-   "2:1.22": "f61c03c9c67d",
+   "2:1.22": "f306115cbc62",
    "2:1.23": "016d1250b0af",
    "2:1.24": "94860948db13",
    "2:1.25": "06d1f3b9cea4",
@@ -317,7 +317,7 @@
    "2:4.7": "4bc69fd30a45",
    "2:5.1": "3d947bf54d99",
    "2:5.2": "a13cf7f3ee08",
-   "2:5.3": "36927c96509b",
+   "2:5.3": "2dfdbffa8924",
    "2:5.4": "cb0b6e5d9a45",
    "2:5.5": "b3f2c6bc0710",
    "2:6.1": "bb02441c92dc",

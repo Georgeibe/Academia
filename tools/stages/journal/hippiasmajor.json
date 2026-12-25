@@ -1419,23 +1419,23 @@
     "lemming": 8500,
     "morpheus": 8500
    },
-   "commit": "15259474",
+   "commit": "7387ff5b",
    "counts": {
-    "accepted": 282,
+    "accepted": 300,
     "fixed": 0,
-    "found": 282,
+    "found": 300,
     "unresolved": 0
    },
    "data": {
-    "hippiasmajor.json": "6bbd0e0b3e4a"
+    "hippiasmajor.json": "1c48b3c06349"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "8b1a6ebb58cf",
+   "date": "2026-12-25",
+   "decisions_sha": "788ead25457c",
    "evidence": "tools/stages/evidence/hippiasmajor/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "7cac983fdf69",
+   "items_sha": "ad12baabecb6",
    "mode": "delta",
    "producers": [
     {
@@ -1446,7 +1446,7 @@
      "error": "",
      "exit": 0,
      "expected": 8500,
-     "found": 298,
+     "found": 304,
      "imports": {
       "tools/morph_check.py": "513eea9446d2"
      },
@@ -1455,11 +1455,11 @@
       "hippiasmajor": {
        "checked": 8500,
        "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/hippiasmajor.json /tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/morph.tsv",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 8500,
-       "key": "ebb179cb1533",
-       "log_sha": "79d855467722"
+       "key": "f75e450ea69f",
+       "log_sha": "3633671a7145"
       }
      },
      "program": "tools/morph_check.py",
@@ -1467,10 +1467,10 @@
      "reports": {
       "hippiasmajor": {
        "path": "/tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/morph.tsv",
-       "sha": "f7efc79bb042"
+       "sha": "ddfe7beda884"
       }
      },
-     "run_id": "12bfe6b6ed69",
+     "run_id": "f6bb78e8030a",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -1495,11 +1495,11 @@
       "hippiasmajor": {
        "checked": 8500,
        "cmd": "LEMSIX_TEXTS=hippiasmajor LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/lem.tsv && LEMSIX_TEXTS=hippiasmajor LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/lem.tsv /tmp/anagnosis_stages/371493dc878c/hippiasmajor/A06/hippiasmajor/lem_flagged.tsv",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 8500,
-       "key": "af82cefe0ea8",
-       "log_sha": "e2dd878ed73f"
+       "key": "ff0aeeaf0a99",
+       "log_sha": "19b041fc7f7f"
       }
      },
      "program": "tools/eval/lemming_six.py",
@@ -1510,7 +1510,7 @@
        "sha": "3e3723626934"
       }
      },
-     "run_id": "12bfe6b6ed69",
+     "run_id": "f6bb78e8030a",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -1521,11 +1521,11 @@
      }
     }
    ],
-   "receipt_sha": "255afbb90a70",
-   "reports_confirmed": "2026-12-24T11:56:12",
+   "receipt_sha": "9529dd0fe7a5",
+   "reports_confirmed": "2026-12-25T07:29:39",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "d19b4537f631"
+    "tools/token_fixes.tsv": "01f16329d279"
    },
    "snapshot": {
     "cards": {
@@ -1631,9 +1631,9 @@
      "301.1": "7220ae66316f",
      "301.2": "4cd99e5aecd0",
      "301.3": "4b2a4da72d10",
-     "301.4": "0753a98ef723",
-     "301.5": "d83a8fe8b463",
-     "302.1": "3c4643344312",
+     "301.4": "b86e9afa917c",
+     "301.5": "257f08e56e68",
+     "302.1": "a3e4c296bea6",
      "302.2": "3a764a6979a0",
      "302.3": "cc7f50b1fe95",
      "302.4": "78294119f5f2",
@@ -1665,11 +1665,11 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "15259474",
+   "commit": "7387ff5b",
    "data": {
-    "hippiasmajor.json": "6bbd0e0b3e4a"
+    "hippiasmajor.json": "1c48b3c06349"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/hippiasmajor/A07.log",
    "exits": {
     "python3 tools/test_corpus.py": 0,
@@ -1678,7 +1678,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "7189ad3c416f",
+   "log_sha": "d51649a00b12",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "35aaeab9d03c"
    },
@@ -1786,9 +1786,9 @@
      "301.1": "7220ae66316f",
      "301.2": "4cd99e5aecd0",
      "301.3": "4b2a4da72d10",
-     "301.4": "0753a98ef723",
-     "301.5": "d83a8fe8b463",
-     "302.1": "3c4643344312",
+     "301.4": "b86e9afa917c",
+     "301.5": "257f08e56e68",
+     "302.1": "a3e4c296bea6",
      "302.2": "3a764a6979a0",
      "302.3": "cc7f50b1fe95",
      "302.4": "78294119f5f2",
@@ -2810,9 +2810,9 @@
     "provenance": 8500,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "75c9e88f",
+   "commit": "05fd9069",
    "data": {
-    "hippiasmajor.json": "cd69bc69c9f9"
+    "hippiasmajor.json": "1c48b3c06349"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/hippiasmajor/A09.log",
@@ -2828,11 +2828,11 @@
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
     "tools/safe_store.py": "41f46c54b504",
-    "tools/table_check.py": "01344619c13e",
+    "tools/table_check.py": "9a9b70b8a390",
     "tools/token_select.py": "7a4419426021",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "a19c7b019aa7",
+   "log_sha": "79ba6a34c2cd",
    "rules": {
     "tools/review_log.tsv": "9a426df8c2c0"
    },
@@ -2940,9 +2940,9 @@
      "301.1": "7220ae66316f",
      "301.2": "4cd99e5aecd0",
      "301.3": "4b2a4da72d10",
-     "301.4": "0753a98ef723",
-     "301.5": "d83a8fe8b463",
-     "302.1": "3c4643344312",
+     "301.4": "b86e9afa917c",
+     "301.5": "257f08e56e68",
+     "302.1": "a3e4c296bea6",
      "302.2": "3a764a6979a0",
      "302.3": "cc7f50b1fe95",
      "302.4": "78294119f5f2",
@@ -3100,11 +3100,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 9698
+    "syntax": 9700
    },
-   "commit": "75c9e88f",
+   "commit": "7387ff5b",
    "data": {
-    "hippiasmajor.json": "cd69bc69c9f9"
+    "hippiasmajor.json": "1c48b3c06349"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/hippiasmajor/A10.log",
@@ -3118,7 +3118,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "601c13d0b282",
+   "log_sha": "a5aa738c6e01",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -3228,7 +3228,7 @@
      "αμφοτέρας": "a514d0675bbc",
      "αμφοτέροις": "a669f3fd4673",
      "αμφοτέρων": "125cc9685f53",
-     "αμφοῖν": "707cbab37d7e",
+     "αμφοῖν": "7462a50d58b8",
      "αμφότερα": "45158f06ce40",
      "αμφότεραι": "177904f05a09",
      "αμφότεροι": "f198feade1f1",
@@ -3315,7 +3315,7 @@
      "δυνατοί": "774870852ffb",
      "δυνατόν": "17a37e3754d6",
      "δόξαν": "e5c711f80700",
-     "δύο": "3a1aeb52b5ff",
+     "δύο": "3411ed634af7",
      "δύσφημον": "b01cc94c50e0",
      "δῆλον": "e5c19983047a",
      "δ’": "436d56b28c8e",
@@ -3499,6 +3499,7 @@
      "μνᾶς": "876fbd80b1c4",
      "μουσική": "7fa017178f36",
      "μυθολογίαι": "41d16ef05dd5",
+     "μυλίας": "875daf398e0d",
      "μυρία": "7a19d948dcb3",
      "μόνον": "3668576d62b0",
      "νέοι": "9ea2cf20d433",
@@ -3652,6 +3653,7 @@
      "συζήτει": "f69a54ccedd2",
      "συκίνη": "51dc617eabdf",
      "συμβάλλῃ": "4386b2c6d7a8",
+     "συνάπαντα": "bfdc01630182",
      "συναμφότερα": "759da8dd6623",
      "συνουσίας": "cc5cba7f1f38",
      "σχολή": "71868c6480f1",
@@ -4179,21 +4181,21 @@
   "A11": {
    "algo": {
     "stage definition": "09fb8a90e3c4",
-    "stages.py:paradigms": "43bd868304bd",
+    "stages.py:paradigms": "4ea0fd432892",
     "tools/gov_build.py": "252f55f14613",
     "tools/test_ptc.py": "64837ac2ada0",
     "tools/verbs/apply_hand.py": "aae9950a1c9a",
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
-    "paradigms": 888,
+    "paradigms": 893,
     "python3 tools/test_ptc.py": "whole corpus",
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "75c9e88f",
+   "commit": "05fd9069",
    "data": {
-    "hippiasmajor.json": "cd69bc69c9f9"
+    "hippiasmajor.json": "1c48b3c06349"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/hippiasmajor/A11.log",
@@ -4213,7 +4215,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "3e11e2d20f70",
+   "log_sha": "8c02d4921115",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -4552,7 +4554,7 @@
      "Κέως": "dcabd450cf37",
      "Λάκων": "52ad2e190739",
      "Λακεδαίμων": "591b00a0906e",
-     "Λακεδαιμόνιος": "191503f6b8eb",
+     "Λακεδαιμόνιος": "2549fec74a2d",
      "Λεοντῖνος": "47257b4f8ef1",
      "Μιλήσιος": "4fe350d51ce3",
      "Νέστωρ": "c06c4a350f15",
@@ -4571,7 +4573,7 @@
      "Τροία": "904ecfac9c64",
      "Φειδίας": "ca0fb8d97cfc",
      "Φειδόστρατος": "d9f365b62cf9",
-     "αἰσχρός": "0a98c2ec3945",
+     "αἰσχρός": "56a31b5dd972",
      "αἰσχύνω": "59553966f932",
      "αἱρέω": "2e0d81b3b7f7",
      "αἴσθησις": "ec3b8615d786",
@@ -4611,7 +4613,7 @@
      "δεινός": "8db3e9f93962",
      "δεσπότης": "f42c4022363e",
      "δεύτερος": "22b0131a50a4",
-     "δημιουργός": "a9b27d7e0028",
+     "δημιουργός": "ee53bdd5ffc1",
      "δημόσιος": "8e5d20012bf8",
      "διάκειμαι": "ef90a8db5d3a",
      "διάφορος": "6e599fb932ca",
@@ -4637,9 +4639,9 @@
      "δόξα": "7275c03d8a78",
      "δύναμαι": "3e6f61c1b10b",
      "δύναμις": "2ca34ca4d2f3",
-     "δύο": "a1f76eaf9ec5",
+     "δύο": "b833352026d5",
      "δύσφημος": "d173dbdbdd8e",
-     "δῆλος": "048b659b0276",
+     "δῆλος": "4b43d5bec063",
      "δῆμος": "293f4c1f28c9",
      "εἰμί": "161746c5c81b",
      "εἰσέρχομαι": "433aa02ba840",
@@ -4647,7 +4649,7 @@
      "εἴωθα": "e29ad73b521d",
      "εἶδος": "0a0d783d17f2",
      "εἶμι": "52aa2fc276ee",
-     "εἷς": "cf311642f895",
+     "εἷς": "3a82cbf4ba3e",
      "εὐήθης": "cd66f337e748",
      "εὐδοκιμέω": "aa9a4621c1fd",
      "εὐδόκιμος": "471ad5de9808",
@@ -4689,8 +4691,8 @@
      "κάμνω": "14ee565d88a3",
      "κήδω": "720a82469460",
      "καθίστημι": "478dd8f979f8",
-     "κακός": "b0c6be7c1e81",
-     "καλός": "fe9b7149f3d5",
+     "κακός": "ef7ffce1949a",
+     "καλός": "31e851c27eec",
      "κατέχω": "27ef06fd0c8a",
      "καταίρω": "1df70d7277c6",
      "καταβάλλω": "f580290b31c9",
@@ -4735,12 +4737,13 @@
      "μάθημα": "68b8bff0864d",
      "μάχη": "49f3945f5a1a",
      "μάχομαι": "685cebaba444",
-     "μέγας": "8904265f5dc8",
+     "μέγας": "239b81ac6206",
      "μέλλω": "1f9b11f48509",
      "μέρμερος": "c43674990278",
      "μέρος": "c56d202a54a2",
      "μέσος": "417af064c299",
      "μακάριος": "76f606c03fc6",
+     "μακαρία": "3d13090abcd9",
      "μανθάνω": "449454aca6da",
      "μαντεύομαι": "1854938d0a31",
      "μαρτυρέω": "0649de074507",
@@ -4761,15 +4764,16 @@
      "μουσική": "4203c1c91d24",
      "μυθολογέω": "e2f2417e9807",
      "μυθολογία": "5f4d6a99df51",
+     "μυλίας": "e03dd1da8d30",
      "μυρίος": "f38f42868b7d",
-     "μόνος": "47cb5bebd269",
+     "μόνος": "228632bf5985",
      "μῆνις": "42d608a70cfd",
-     "νέος": "537e5a3eea2b",
+     "νέος": "83a4f3e4da30",
      "νουθετέω": "5fbc07448b13",
      "νόμιμος": "1fd856972638",
      "νόμος": "dd0c2a603217",
      "νόος": "0a9c41961983",
-     "ξένος": "6aa54dbc751e",
+     "ξένος": "96e17ddf43bc",
      "ξενικός": "d37363be6154",
      "ξύλον": "1d4162aef667",
      "οἰκέω": "7b84442375c9",
@@ -4881,7 +4885,7 @@
      "σοφία": "044deb6315f6",
      "σοφίζω": "572c75466ff6",
      "σοφιστής": "086dba32f7ab",
-     "σοφός": "64a0b78c9702",
+     "σοφός": "7fa0234129ef",
      "σπουδάζω": "dd6d30b16e0a",
      "σπουδαστός": "c4d1f353f2cf",
      "στέργω": "f692059e0577",
@@ -4894,6 +4898,7 @@
      "συμβαίνω": "45b2573f9b89",
      "συμβουλεύω": "f578cc471399",
      "συμμαρτυρέω": "0929e15d214a",
+     "συνάπας": "84ccb8b02194",
      "συναμφότεροι": "63c569c4cdef",
      "συνδοκέω": "87824def4b71",
      "συνεπισκέπτομαι": "1fa1d2ea2106",
@@ -4947,7 +4952,7 @@
      "τύχη": "13e39ea657b3",
      "υἱός": "ca9d8360e1f0",
      "φέρω": "9de98e9b8381",
-     "φίλος": "6e7a82de1d2b",
+     "φίλος": "a49c02b62575",
      "φαίνω": "6f1e2b3215ee",
      "φανερός": "c15ccb7057be",
      "φαντάζω": "c5a290bf4260",
@@ -4988,7 +4993,7 @@
      "ψέγω": "5d8ee52bcdd8",
      "ψυχή": "203567b04672",
      "ἀβέλτερος": "a408fbeec4e1",
-     "ἀγαθός": "9dcbe66619af",
+     "ἀγαθός": "1c20807c7254",
      "ἀγαπητός": "7ddef566bf92",
      "ἀγνοέω": "646a040c996c",
      "ἀγωνίζομαι": "98af4bffba83",
@@ -5013,7 +5018,7 @@
      "ἀμαθής": "3c4bd2494eeb",
      "ἀμαθία": "d87f97c3fb54",
      "ἀμπέχω": "303d35acfe33",
-     "ἀμφότερος": "148c2d54fc9c",
+     "ἀμφότερος": "9fb0da31fc5d",
      "ἀνάγκη": "0a93f34f788b",
      "ἀνέχω": "4037a3228d63",
      "ἀνήρ": "6fb2576428f4",
@@ -5090,7 +5095,7 @@
      "ἄκων": "fbb9cc9fbf67",
      "ἄλλος": "0af5fb6db382",
      "ἄμουσος": "71e8aee467a6",
-     "ἄμφω": "c3a898ac7f5a",
+     "ἄμφω": "e4fc1e75b32c",
      "ἄνθρωπος": "208e4de59463",
      "ἄνομος": "288943fbcd2e",
      "ἄξιος": "36e6313bde94",
@@ -5132,8 +5137,8 @@
      "ἐλπίς": "d25674fe87b2",
      "ἐμαυτοῦ": "20be2aa00d08",
      "ἐμπίπτω": "db7d13ec8c26",
-     "ἐμός": "75a37729aaa3",
-     "ἐναντίος": "47438334c5cf",
+     "ἐμός": "cbfb1db5ddb0",
+     "ἐναντίος": "5a5da40fe6d4",
      "ἐναντιόομαι": "c352004c7e7b",
      "ἐνθυμέομαι": "4a3c56b1402e",
      "ἐννοέω": "5166bb2cc01c",
@@ -5201,9 +5206,9 @@
      "ἕτερος": "2bd8dbb095e9",
      "ἕψω": "e061e8d860ac",
      "Ἑλλάς": "d4e5aee96223",
-     "Ἑλληνίς": "615216459a4b",
+     "Ἑλληνίς": "f55b212823df",
      "Ἕλλην": "05bc15a34de9",
-     "ἠλίθιος": "d4d31949ffa9",
+     "ἠλίθιος": "0e33c3f4f676",
      "ἡγέομαι": "a49df6b9d6d1",
      "ἡδονή": "f2650ea81d6a",
      "ἡδύς": "6cc1e6ba723d",
@@ -5272,7 +5277,7 @@
      "ὑπόθεσις": "4de6caf85f27",
      "ὕστερος": "4a52de217c1c",
      "ὠφέλεια": "62b8ac6e99a7",
-     "ὠφέλιμος": "ba37485653a2",
+     "ὠφέλιμος": "8cb6aee95c67",
      "ὠφελέω": "3bd1218b4aaf",
      "ῥητός": "eb15e5cfe92b",
      "ῥυθμός": "baf22e11e944",
@@ -5293,21 +5298,21 @@
    "checked": {
     "grammar": 119
    },
-   "commit": "15259474",
+   "commit": "7387ff5b",
    "counts": {
-    "accepted": 159,
+    "accepted": 162,
     "fixed": 0,
-    "found": 159,
+    "found": 162,
     "unresolved": 0
    },
    "data": {
-    "hippiasmajor.json": "6bbd0e0b3e4a"
+    "hippiasmajor.json": "1c48b3c06349"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "85f2aa06b8ba",
+   "date": "2026-12-25",
+   "decisions_sha": "75cb22e69501",
    "evidence": "tools/stages/evidence/hippiasmajor/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "1f9da45ba70a",
+   "items_sha": "8b1811d99b54",
    "mode": "delta",
    "producers": [
     {
@@ -5327,7 +5332,7 @@
       "hippiasmajor": {
        "checked": 119,
        "cmd": "python3 tools/detect_grammar.py hippiasmajor",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 119,
        "key": null,
@@ -5342,14 +5347,14 @@
        "sha": "54e25d8628d0"
       }
      },
-     "run_id": "77d7cb2a9a31",
+     "run_id": "082b481ebdac",
      "sources": {}
     }
    ],
-   "receipt_sha": "c166f654b46c",
-   "reports_confirmed": "2026-12-24T11:56:12",
+   "receipt_sha": "49c21abacdc1",
+   "reports_confirmed": "2026-12-25T07:29:39",
    "rules": {
-    "tools/token_fixes.tsv": "d19b4537f631"
+    "tools/token_fixes.tsv": "01f16329d279"
    },
    "snapshot": {
     "cards": {
@@ -5455,9 +5460,9 @@
      "301.1": "7220ae66316f",
      "301.2": "4cd99e5aecd0",
      "301.3": "4b2a4da72d10",
-     "301.4": "0753a98ef723",
-     "301.5": "d83a8fe8b463",
-     "302.1": "3c4643344312",
+     "301.4": "b86e9afa917c",
+     "301.5": "257f08e56e68",
+     "302.1": "a3e4c296bea6",
      "302.2": "3a764a6979a0",
      "302.3": "cc7f50b1fe95",
      "302.4": "78294119f5f2",

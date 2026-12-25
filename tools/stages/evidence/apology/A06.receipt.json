@@ -1,10 +1,10 @@
 {
- "commit": "75c9e88f",
+ "commit": "7387ff5b",
  "data": {
-  "apology.json": "3f3141e45a78"
+  "apology.json": "2657067463d3"
  },
  "date": "2026-12-25",
- "items_sha": "ea9006d74264",
+ "items_sha": "9a7b3c93b706",
  "mode": "delta",
  "producers": [
   {
@@ -15,7 +15,7 @@
    "error": "",
    "exit": 0,
    "expected": 8872,
-   "found": 468,
+   "found": 470,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -27,8 +27,8 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 8872,
-     "key": "4db646ecc8a5",
-     "log_sha": "0c2d905794ce"
+     "key": "9e5ddf9820fc",
+     "log_sha": "0fc201cb96a7"
     }
    },
    "program": "tools/morph_check.py",
@@ -36,10 +36,10 @@
    "reports": {
     "apology": {
      "path": "/tmp/anagnosis_stages/371493dc878c/apology/A06/apology/morph.tsv",
-     "sha": "ede640d847de"
+     "sha": "460a6a72a16a"
     }
    },
-   "run_id": "95389fb20a43",
+   "run_id": "428358861968",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -67,8 +67,8 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 8872,
-     "key": "209353d11912",
-     "log_sha": "560dc8089213"
+     "key": "a2d4086bf043",
+     "log_sha": "13ebca4cf5ac"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -79,7 +79,7 @@
      "sha": "5355790fb96c"
     }
    },
-   "run_id": "95389fb20a43",
+   "run_id": "428358861968",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -90,7 +90,7 @@
    }
   }
  ],
- "run_id": "95389fb20a43",
+ "run_id": "428358861968",
  "snapshot": {
   "cards": {
    "17.1": "dc98b4b88375",
@@ -107,7 +107,7 @@
    "19.3": "074817ea0333",
    "19.4": "1fb7b9dc9c26",
    "19.5": "215b4f9e2741",
-   "20.1": "24ac115885be",
+   "20.1": "a92243d30d12",
    "20.2": "61349ed1eed4",
    "20.3": "6ace00a271e3",
    "20.4": "7f620f9a24f7",
@@ -180,7 +180,7 @@
    "34.1": "49b014525369",
    "34.2": "b898b838a20f",
    "34.3": "10cb4edebcb3",
-   "34.4": "0627085f0231",
+   "34.4": "a36821403915",
    "34.5": "eca1da49a1b9",
    "35.1": "c16c37ce02ad",
    "35.2": "83924522f4bd",

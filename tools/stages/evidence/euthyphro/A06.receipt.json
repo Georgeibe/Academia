@@ -1,10 +1,10 @@
 {
- "commit": "47aa6d44",
+ "commit": "7387ff5b",
  "data": {
-  "euthyphro.json": "560805100e3b"
+  "euthyphro.json": "6f60b7355eaf"
  },
- "date": "2026-12-24",
- "items_sha": "7b3d00dc0fd6",
+ "date": "2026-12-25",
+ "items_sha": "fca96cad694e",
  "mode": "delta",
  "producers": [
   {
@@ -15,7 +15,7 @@
    "error": "",
    "exit": 0,
    "expected": 5201,
-   "found": 211,
+   "found": 212,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -24,11 +24,11 @@
     "euthyphro": {
      "checked": 5201,
      "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/euthyphro.json /tmp/anagnosis_stages/371493dc878c/euthyphro/A06/euthyphro/morph.tsv",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 5201,
-     "key": "b55f71a221c8",
-     "log_sha": "cd1db524acf7"
+     "key": "d538959f3f9c",
+     "log_sha": "0130bd99a177"
     }
    },
    "program": "tools/morph_check.py",
@@ -36,10 +36,10 @@
    "reports": {
     "euthyphro": {
      "path": "/tmp/anagnosis_stages/371493dc878c/euthyphro/A06/euthyphro/morph.tsv",
-     "sha": "b92394f42037"
+     "sha": "8c4603c2cffe"
     }
    },
-   "run_id": "09a68469e5b3",
+   "run_id": "80ad8a11de6b",
    "sources": {
     "morpheus": {
      "sha": "e7c5f1c318a3"
@@ -64,11 +64,11 @@
     "euthyphro": {
      "checked": 5201,
      "cmd": "LEMSIX_TEXTS=euthyphro LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/euthyphro/A06/euthyphro/lem.tsv && LEMSIX_TEXTS=euthyphro LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/euthyphro/A06/euthyphro/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/euthyphro/A06/euthyphro/lem.tsv /tmp/anagnosis_stages/371493dc878c/euthyphro/A06/euthyphro/lem_flagged.tsv",
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 5201,
-     "key": "795e371c90c7",
-     "log_sha": "03b2b946f2e8"
+     "key": "cc054b85d666",
+     "log_sha": "05e0253beffa"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -79,7 +79,7 @@
      "sha": "ad60f71b7a73"
     }
    },
-   "run_id": "09a68469e5b3",
+   "run_id": "80ad8a11de6b",
    "sources": {
     "lemming_db": {
      "sha": "8c2d65794591"
@@ -90,7 +90,7 @@
    }
   }
  ],
- "run_id": "09a68469e5b3",
+ "run_id": "80ad8a11de6b",
  "snapshot": {
   "cards": {
    "10.1": "2480fdcb1634",
@@ -146,7 +146,7 @@
    "6.1": "85495941cb2b",
    "6.2": "03bac39b4dc5",
    "6.3": "a1774a737ee3",
-   "6.4": "a9f6b0d19d4c",
+   "6.4": "3dec526620c2",
    "6.5": "c443694d5670",
    "7.1": "fcb14655ea36",
    "7.2": "6bd43fe400e8",

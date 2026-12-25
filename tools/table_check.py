@@ -78,12 +78,15 @@ class Tables:
         if parse.startswith('noun'):
             T = t.n.get(lemma)
             if not T: return None
+            if T[1] == 'indecl': return {}, None      # one form for all cases: nothing to compare
             C = {f'{CASES[j % 5][:3]}.{"sp"[j // 5]}': x for j, x in enumerate(T[3].split('|'))}
             if len(T) > 5: C.update({f'dual{j}': x for j, x in enumerate(T[5].split('|'))})
             return C, [f'{CASES[i % 5][:3]}.{"sp"[i // 5]}'] if m[2] != 'dual' else ['dual0', 'dual1']
         T = t.a.get(lemma) or t.p.get(lemma)
         k = T[6] if T and lemma in t.p else 0; dual = T[7] if T and len(T) > 7 else None      # a pronoun: 0 three genders, 1 masculine-feminine and neuter, 2 no gender (tools/nominal_tables.py)
-        if not T or m[2] == 'dual' and not dual or not m[3] and lemma not in t.p: return None
+        num = parse.startswith('numeral') and isinstance(T, list)      # δύο, ἄμφω: one form for all genders; τρεῖς, τέτταρες: a card may name no gender
+        if num or T and lemma not in t.p and T[6] == 2: k = T[6] if T[6] == 2 else k
+        if not T or m[2] == 'dual' and not dual or not m[3] and lemma not in t.p and not num and k != 2: return None
         g = ['masculine', 'feminine', 'neuter'].index(m[3]) if m[3] else None; C = {}
         for h in range(3):
             for j, x in enumerate((T[h] or '').split('|')): C[f'{"mfn"[h]}.{CASES[j % 5][:3]}.{"sp"[j // 5]}'] = x
@@ -104,6 +107,7 @@ def check(text, T):
         c = T.cells(L[0], P)
         if c is None: out.append((text, at.get(i + 1, at.get(i, '?')), i, w[0], L[0], P, 'NOTABLE', '')); continue
         n += 1; C, want = c
+        if want is None: continue
         if any(same(w[0], C.get(k, ''), k) or L[0] in ENCL and unaccented(w[0], C.get(k, ''), k) for k in want): continue
         hit = [k for k, x in C.items() if x and same(w[0], x, k)]
         out.append((text, at.get(i + 1, '?'), i, w[0], L[0], P, 'CELL' if hit else 'ABSENT', ' '.join(hit[:8]) or 'cell has: ' + ' / '.join(C.get(k, '') for k in want)))

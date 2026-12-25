@@ -1601,23 +1601,23 @@
     "lemming": 10370,
     "morpheus": 10370
    },
-   "commit": "15259474",
+   "commit": "05fd9069",
    "counts": {
-    "accepted": 329,
+    "accepted": 343,
     "fixed": 0,
-    "found": 329,
+    "found": 343,
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "5dec8a5d98d5"
+    "alcibiades.json": "79f1ea29b610"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "0d3767c78c78",
+   "date": "2026-12-25",
+   "decisions_sha": "c055da44a432",
    "evidence": "tools/stages/evidence/alcibiades/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "8316f2693c47",
+   "items_sha": "bb9fd1f3eebd",
    "mode": "delta",
    "producers": [
     {
@@ -1628,7 +1628,7 @@
      "error": "",
      "exit": 0,
      "expected": 10370,
-     "found": 427,
+     "found": 432,
      "imports": {
       "tools/morph_check.py": "513eea9446d2"
      },
@@ -1637,11 +1637,11 @@
       "alcibiades": {
        "checked": 10370,
        "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/alcibiades.json /tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/morph.tsv",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 10370,
-       "key": "ff046ca78369",
-       "log_sha": "896177833421"
+       "key": "92599c76366e",
+       "log_sha": "e7e516c9706d"
       }
      },
      "program": "tools/morph_check.py",
@@ -1649,10 +1649,10 @@
      "reports": {
       "alcibiades": {
        "path": "/tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/morph.tsv",
-       "sha": "dc470ed797c2"
+       "sha": "8dc85f1ba37c"
       }
      },
-     "run_id": "cd3e0979efe0",
+     "run_id": "a3b2cc6762ff",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -1677,11 +1677,11 @@
       "alcibiades": {
        "checked": 10370,
        "cmd": "LEMSIX_TEXTS=alcibiades LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/lem.tsv && LEMSIX_TEXTS=alcibiades LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/lem.tsv /tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/lem_flagged.tsv",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 10370,
-       "key": "f257ddf9e737",
-       "log_sha": "3d48df0ef4da"
+       "key": "f5e4d2f8d3a6",
+       "log_sha": "3840b7cd3eaa"
       }
      },
      "program": "tools/eval/lemming_six.py",
@@ -1692,7 +1692,7 @@
        "sha": "e023342a538e"
       }
      },
-     "run_id": "cd3e0979efe0",
+     "run_id": "a3b2cc6762ff",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -1703,11 +1703,11 @@
      }
     }
    ],
-   "receipt_sha": "d5ac5ed1134a",
-   "reports_confirmed": "2026-12-24T11:56:10",
+   "receipt_sha": "6da223c2048a",
+   "reports_confirmed": "2026-12-25T07:57:48",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "8f68876852c5"
+    "tools/token_fixes.tsv": "29e7b35de583"
    },
    "snapshot": {
     "cards": {
@@ -1757,7 +1757,7 @@
      "112.2": "ecdd656e7b4c",
      "112.3": "99f77c95eab3",
      "112.4": "7bfcd150ead4",
-     "112.5": "e40c7ed93340",
+     "112.5": "03a0a4f2c065",
      "113.1": "c45b25cf4d3d",
      "113.2": "b942e59c9cc2",
      "113.3": "7044dd185983",
@@ -1777,7 +1777,7 @@
      "116.2": "e076a45a33ad",
      "116.3": "81d27a665dca",
      "116.4": "d581281c0e74",
-     "116.5": "d184afbb30a5",
+     "116.5": "84ddebb81b13",
      "117.1": "4fcaa2bf76e8",
      "117.2": "e86fe07381ab",
      "117.3": "64eaacbf3504",
@@ -1890,11 +1890,11 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "15259474",
+   "commit": "05fd9069",
    "data": {
-    "alcibiades.json": "5dec8a5d98d5"
+    "alcibiades.json": "79f1ea29b610"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/alcibiades/A07.log",
    "exits": {
     "python3 tools/test_corpus.py": 0,
@@ -1955,7 +1955,7 @@
      "112.2": "ecdd656e7b4c",
      "112.3": "99f77c95eab3",
      "112.4": "7bfcd150ead4",
-     "112.5": "e40c7ed93340",
+     "112.5": "03a0a4f2c065",
      "113.1": "c45b25cf4d3d",
      "113.2": "b942e59c9cc2",
      "113.3": "7044dd185983",
@@ -1975,7 +1975,7 @@
      "116.2": "e076a45a33ad",
      "116.3": "81d27a665dca",
      "116.4": "d581281c0e74",
-     "116.5": "d184afbb30a5",
+     "116.5": "84ddebb81b13",
      "117.1": "4fcaa2bf76e8",
      "117.2": "e86fe07381ab",
      "117.3": "64eaacbf3504",
@@ -3261,9 +3261,9 @@
     "provenance": 10370,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "75c9e88f",
+   "commit": "05fd9069",
    "data": {
-    "alcibiades.json": "2bcbc7726854"
+    "alcibiades.json": "79f1ea29b610"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/alcibiades/A09.log",
@@ -3279,11 +3279,11 @@
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
     "tools/safe_store.py": "41f46c54b504",
-    "tools/table_check.py": "01344619c13e",
+    "tools/table_check.py": "9a9b70b8a390",
     "tools/token_select.py": "7a4419426021",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "460298f5a4c7",
+   "log_sha": "24385aae725c",
    "rules": {
     "tools/review_log.tsv": "fef0fbe33ce8"
    },
@@ -3335,7 +3335,7 @@
      "112.2": "ecdd656e7b4c",
      "112.3": "99f77c95eab3",
      "112.4": "7bfcd150ead4",
-     "112.5": "e40c7ed93340",
+     "112.5": "03a0a4f2c065",
      "113.1": "c45b25cf4d3d",
      "113.2": "b942e59c9cc2",
      "113.3": "7044dd185983",
@@ -3355,7 +3355,7 @@
      "116.2": "e076a45a33ad",
      "116.3": "81d27a665dca",
      "116.4": "d581281c0e74",
-     "116.5": "d184afbb30a5",
+     "116.5": "84ddebb81b13",
      "117.1": "4fcaa2bf76e8",
      "117.2": "e86fe07381ab",
      "117.3": "64eaacbf3504",
@@ -3637,11 +3637,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 11894
+    "syntax": 11895
    },
-   "commit": "75c9e88f",
+   "commit": "7387ff5b",
    "data": {
-    "alcibiades.json": "2bcbc7726854"
+    "alcibiades.json": "d12b753f214f"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/alcibiades/A10.log",
@@ -3655,7 +3655,7 @@
     "tools/test_alt_forms.py": "00bdde4a6ab5",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "32debeb7fce9",
+   "log_sha": "9132c8d3e961",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "b62fd03d39db",
@@ -3914,7 +3914,7 @@
      "δρομικοί": "0eb65a4a0717",
      "δυνατόν": "17a37e3754d6",
      "δόξα": "eb618d1c18b9",
-     "δύο": "3a1aeb52b5ff",
+     "δύο": "3411ed634af7",
      "δῆλα": "c429d91c3823",
      "δῆλον": "e5c19983047a",
      "δ’": "436d56b28c8e",
@@ -4113,6 +4113,7 @@
      "μεγάλα": "80de349adbfa",
      "μεγάλοις": "e7c8a76cb69f",
      "μεγάλῳ": "deeab4667bdf",
+     "μεγαλήτορος": "518d3f313989",
      "μεγαλοφρόνων": "9247ba2eb2cd",
      "μεγαλόφρονα": "e70ff1f7d322",
      "μειράκιον": "117060d120a7",
@@ -4950,21 +4951,21 @@
   "A11": {
    "algo": {
     "stage definition": "09fb8a90e3c4",
-    "stages.py:paradigms": "43bd868304bd",
+    "stages.py:paradigms": "4ea0fd432892",
     "tools/gov_build.py": "252f55f14613",
     "tools/test_ptc.py": "64837ac2ada0",
     "tools/verbs/apply_hand.py": "aae9950a1c9a",
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
-    "paradigms": 1079,
+    "paradigms": 1086,
     "python3 tools/test_ptc.py": "whole corpus",
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "75c9e88f",
+   "commit": "05fd9069",
    "data": {
-    "alcibiades.json": "2bcbc7726854"
+    "alcibiades.json": "79f1ea29b610"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/alcibiades/A11.log",
@@ -4984,7 +4985,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "763db149b953",
+   "log_sha": "78b8f78ab38e",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5358,7 +5359,7 @@
      "Κορώνεια": "ac981a92b2f6",
      "Κῦρος": "3cdd83a67077",
      "Λακεδαίμων": "591b00a0906e",
-     "Λακεδαιμόνιος": "191503f6b8eb",
+     "Λακεδαιμόνιος": "2549fec74a2d",
      "Λαμπιδώ": "d0c4bf3b277f",
      "Λεωτυχίδης": "ba6fd5b3b831",
      "Μειδίας": "7ac67ec64fe6",
@@ -5366,7 +5367,7 @@
      "Ξάνθιππος": "9dc5fbf58dfb",
      "Ξέρξης": "fa3aea9fd385",
      "Πέρσης": "a608f07a6251",
-     "Πεπαρήθιος": "4b1c070395d2",
+     "Πεπαρήθιος": "99577b105184",
      "Περικλῆς": "dbabf825ab94",
      "Περσίς": "f5f387e2eede",
      "Περσεύς": "2169c76801ef",
@@ -5383,7 +5384,7 @@
      "Φίλιος": "34a5bbe0a464",
      "Φαιναρέτη": "8aceb385eb88",
      "αἰσθάνομαι": "101df2d96ba4",
-     "αἰσχρός": "0a98c2ec3945",
+     "αἰσχρός": "56a31b5dd972",
      "αἰσχύνω": "59553966f932",
      "αἰτία": "bb91be87b034",
      "αἰτιάομαι": "603899beedef",
@@ -5449,7 +5450,7 @@
      "δεύτερος": "22b0131a50a4",
      "δηλόω": "df30cbbc3491",
      "δημεραστής": "7de26a9ea282",
-     "δημιουργός": "a9b27d7e0028",
+     "δημιουργός": "ee53bdd5ffc1",
      "διάλογος": "b6f5228c1086",
      "διάνοια": "383ef9df984b",
      "διέρχομαι": "c79f53301acc",
@@ -5475,7 +5476,7 @@
      "δουλεύω": "68a815ab3eed",
      "δουλοπρέπεια": "150872bf982c",
      "δουλοπρεπής": "80e2c510a135",
-     "δοῦλος": "b9b9daebf547",
+     "δοῦλος": "1223e3a3e472",
      "δράω": "4ed4dda37147",
      "δρομικός": "5f73e7ab0f75",
      "δυναστεύω": "a5c48d5da496",
@@ -5483,8 +5484,8 @@
      "δόξα": "7275c03d8a78",
      "δύναμαι": "3e6f61c1b10b",
      "δύναμις": "2ca34ca4d2f3",
-     "δύο": "a1f76eaf9ec5",
-     "δῆλος": "048b659b0276",
+     "δύο": "b833352026d5",
+     "δῆλος": "4b43d5bec063",
      "δῆμος": "293f4c1f28c9",
      "εἰκάζω": "2ae47acde271",
      "εἰμί": "161746c5c81b",
@@ -5495,7 +5496,7 @@
      "εἴσειμι (εἶμι)": "ef9832f57ba0",
      "εἴωθα": "e29ad73b521d",
      "εἶμι": "52aa2fc276ee",
-     "εἷς": "cf311642f895",
+     "εἷς": "3a82cbf4ba3e",
      "εὐβουλία": "ae7064e4f4c5",
      "εὐδαίμων": "f7b275bb63ea",
      "εὐδαιμονέω": "308f9a3b78a5",
@@ -5541,9 +5542,9 @@
      "καινός": "30271e6c8695",
      "κακία": "0dec8370159d",
      "κακοῦργος": "0a0889331d68",
-     "κακός": "b0c6be7c1e81",
+     "κακός": "ef7ffce1949a",
      "καλέω": "4c28777816a6",
-     "καλός": "fe9b7149f3d5",
+     "καλός": "31e851c27eec",
      "καλύπτρα": "136093f16159",
      "καρτερία": "58772677341b",
      "καταβιόω": "26530db91cc8",
@@ -5599,7 +5600,7 @@
      "μάντις": "5bd3ee802577",
      "μάχη": "49f3945f5a1a",
      "μάχομαι": "685cebaba444",
-     "μέγας": "8904265f5dc8",
+     "μέγας": "239b81ac6206",
      "μέγεθος": "ab7a4871b098",
      "μέλλω": "1f9b11f48509",
      "μέλος": "771ca88c2928",
@@ -5615,9 +5616,10 @@
      "μανικός": "b3a84b5216e6",
      "μαντεία": "27537ca0d70a",
      "μαντικός": "73ed62040b46",
+     "μεγαλήτωρ": "d8c7fcd52d6b",
      "μεγαλαυχέω": "acd32c5b642b",
      "μεγαλοφροσύνη": "05ad68bc6a14",
-     "μεγαλόφρων": "6cdaf6cbb50f",
+     "μεγαλόφρων": "06b9a19f9f9f",
      "μειράκιον": "93ec473c0e94",
      "μεταβάλλω": "452852718d53",
      "μεταδίδωμι": "d1883e9f7c9a",
@@ -5638,11 +5640,11 @@
      "μουσικός": "c3f2af6544d0",
      "μοχθηρός": "4b3bbb225eca",
      "μοῦσα": "6528384e1546",
-     "μόνος": "47cb5bebd269",
+     "μόνος": "228632bf5985",
      "μύρον": "fc1a05ba997b",
      "μῦθος": "3a0e2f56587a",
      "νέμω": "5e754c304b73",
-     "νέος": "537e5a3eea2b",
+     "νέος": "83a4f3e4da30",
      "ναυμαχέω": "3e05afb67366",
      "ναυπηγέω": "86c4f98c1863",
      "ναυπηγία": "f08deef825f1",
@@ -5659,7 +5661,7 @@
      "νόμισμα": "899a1f21322c",
      "νόος": "0a9c41961983",
      "νόσος": "aabc2fae6fef",
-     "ξένος": "6aa54dbc751e",
+     "ξένος": "96e17ddf43bc",
      "ξύλον": "1d4162aef667",
      "οἰκέτης": "51086be1d0d9",
      "οἰκέω": "7b84442375c9",
@@ -5789,7 +5791,7 @@
      "σκώπτω": "74fe52221cb3",
      "σμίλη": "662343e9818f",
      "σοφία": "044deb6315f6",
-     "σοφός": "64a0b78c9702",
+     "σοφός": "7fa0234129ef",
      "σπιθαμή": "fb2179261a24",
      "σπουδαῖος": "07cf88ebdbeb",
      "στέρομαι": "aa99a387e92f",
@@ -5807,6 +5809,7 @@
      "συμβουλή": "62ebba1ad356",
      "συμβουλεύω": "f578cc471399",
      "συμφέρω": "9b12839992a2",
+     "συνάπας": "84ccb8b02194",
      "συνάρχω": "fa8e04b0d86e",
      "συνίημι": "8e53e6b66525",
      "συναγωνίζομαι": "2c3fa5001b39",
@@ -5826,13 +5829,13 @@
      "σύμπας": "6c52541ac5e4",
      "σύμπολλοι": "a8d415af2898",
      "σύνειμι": "cd822508dca6",
-     "σώφρων": "09789f853a4b",
+     "σώφρων": "0952a3954cfa",
      "σῴζω": "03d0393fc14f",
      "σῶμα": "3b4f60ecec1f",
      "τέλειος": "7a57006cb02b",
      "τέλος": "bc0ec5211e59",
      "τέμνω": "ea2fbbba2f82",
-     "τέσσαρες": "a90c9cdcfa38",
+     "τέσσαρες": "dde1190eaac5",
      "τέταρτος": "f3f8d8548264",
      "τέχνη": "915f239b284e",
      "τίς": "530e3e0be2ea",
@@ -5857,9 +5860,9 @@
      "τρέφω": "95551d1a6687",
      "τρίτος": "779c262db795",
      "τραῦμα": "95c1efc53dca",
-     "τρεῖς": "a38c3c45cfdf",
+     "τρεῖς": "fd29a62af2ad",
      "τριήρης": "d56b6fd51cad",
-     "τριακόσιοι": "56af461199c3",
+     "τριακόσιοι": "2e5ed26ab3c8",
      "τροφή": "3bc2de2ced38",
      "τροφός": "9af166e2033a",
      "τρυφάω": "907c063d0249",
@@ -5873,7 +5876,7 @@
      "υἱός": "ca9d8360e1f0",
      "φάσκω": "7ea9286fea38",
      "φέρω": "9de98e9b8381",
-     "φίλος": "6e7a82de1d2b",
+     "φίλος": "a49c02b62575",
      "φαίνω": "6f1e2b3215ee",
      "φαῦλος": "3dc48aae2fb3",
      "φεύγω": "a885be8a90f6",
@@ -5916,7 +5919,7 @@
      "ψεύδω": "ec89690475ab",
      "ψυχή": "203567b04672",
      "ἀβουλία": "540e6b4abe2c",
-     "ἀγαθός": "9dcbe66619af",
+     "ἀγαθός": "1c20807c7254",
      "ἀγανακτέω": "1ed8050e697a",
      "ἀγαπάω": "c0cb33f1cda2",
      "ἀγαπητός": "7ddef566bf92",
@@ -5951,7 +5954,7 @@
      "ἀμουσία": "7ed571e55139",
      "ἀμφιίσχω": "01740af48e1a",
      "ἀμφισβητέω": "06ac460ba943",
-     "ἀμφότερος": "148c2d54fc9c",
+     "ἀμφότερος": "9fb0da31fc5d",
      "ἀνάγκη": "0a93f34f788b",
      "ἀνάξιος": "f24485bd1061",
      "ἀνήρ": "6fb2576428f4",
@@ -6016,7 +6019,7 @@
      "ἄγω": "d3e2e7204658",
      "ἄδικος": "b05232aabcee",
      "ἄθεος": "f564b3347129",
-     "ἄθλιος": "150b81c42b6d",
+     "ἄθλιος": "b2f096208a9c",
      "ἄκων": "fbb9cc9fbf67",
      "ἄλλος": "0af5fb6db382",
      "ἄνθρωπος": "208e4de59463",
@@ -6067,8 +6070,8 @@
      "ἐμμελετάω": "5ff7a2ace5f1",
      "ἐμπίμπλημι": "71f2f0adc46b",
      "ἐμφαίνω": "12c324121615",
-     "ἐμός": "75a37729aaa3",
-     "ἐναντίος": "47438334c5cf",
+     "ἐμός": "cbfb1db5ddb0",
+     "ἐναντίος": "5a5da40fe6d4",
      "ἐναντίωμα": "4620e5207853",
      "ἐναντιόομαι": "c352004c7e7b",
      "ἐναργής": "c502420b3171",
@@ -6139,7 +6142,7 @@
      "ἔρομαι": "c7b3fdc343af",
      "ἔρχομαι": "3fd8185db5c8",
      "ἔρως": "398291b9de19",
-     "ἔσχατος": "ae7a703073e7",
+     "ἔσχατος": "312d71ae0cfc",
      "ἔτος": "0380e8445c92",
      "ἔφορος": "6c5d1abd71bc",
      "ἔχω": "5b29a3b2ed56",
@@ -6148,12 +6151,13 @@
      "ἕλξις": "152a791410bb",
      "ἕπομαι": "640a6d81f44e",
      "ἕτερος": "2bd8dbb095e9",
+     "ἕως": "415b4b675b12",
      "Ἐρεχθεύς": "dd4531117dca",
      "Ἑλλάς": "d4e5aee96223",
-     "Ἑλληνίς": "615216459a4b",
+     "Ἑλληνίς": "f55b212823df",
      "Ἑλληνικός": "c46ceb697408",
      "Ἕλλην": "05bc15a34de9",
-     "ἠλίθιος": "d4d31949ffa9",
+     "ἠλίθιος": "0e33c3f4f676",
      "ἡγέομαι": "a49df6b9d6d1",
      "ἡγεμών": "d784f84bf8f1",
      "ἡδονή": "f2650ea81d6a",
@@ -6211,7 +6215,7 @@
      "ὄψον": "87b6b217c414",
      "ὅδε": "ce1b2f05a7b6",
      "ὅλος": "d9243fdb01a2",
-     "ὅμοιος": "f3658fec2b41",
+     "ὅμοιος": "92afb22afd60",
      "ὅς": "8d4ded233fc1",
      "ὅσος": "6d04bbb73feb",
      "ὅστις": "fe94b5b3e74f",
@@ -6261,21 +6265,21 @@
    "checked": {
     "grammar": 162
    },
-   "commit": "15259474",
+   "commit": "05fd9069",
    "counts": {
-    "accepted": 194,
+    "accepted": 197,
     "fixed": 0,
-    "found": 194,
+    "found": 197,
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "5dec8a5d98d5"
+    "alcibiades.json": "79f1ea29b610"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "e375163b7b3a",
+   "date": "2026-12-25",
+   "decisions_sha": "67e015eb0f38",
    "evidence": "tools/stages/evidence/alcibiades/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "1d18a67aa0df",
+   "items_sha": "81d084c4b37d",
    "mode": "delta",
    "producers": [
     {
@@ -6295,7 +6299,7 @@
       "alcibiades": {
        "checked": 162,
        "cmd": "python3 tools/detect_grammar.py alcibiades",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 162,
        "key": null,
@@ -6310,14 +6314,14 @@
        "sha": "4df2c540489e"
       }
      },
-     "run_id": "8de5554285be",
+     "run_id": "ff98fc18be90",
      "sources": {}
     }
    ],
-   "receipt_sha": "7bb969b746d3",
-   "reports_confirmed": "2026-12-24T11:56:10",
+   "receipt_sha": "0e3ab44a8586",
+   "reports_confirmed": "2026-12-25T07:57:48",
    "rules": {
-    "tools/token_fixes.tsv": "8f68876852c5"
+    "tools/token_fixes.tsv": "29e7b35de583"
    },
    "snapshot": {
     "cards": {
@@ -6367,7 +6371,7 @@
      "112.2": "ecdd656e7b4c",
      "112.3": "99f77c95eab3",
      "112.4": "7bfcd150ead4",
-     "112.5": "e40c7ed93340",
+     "112.5": "03a0a4f2c065",
      "113.1": "c45b25cf4d3d",
      "113.2": "b942e59c9cc2",
      "113.3": "7044dd185983",
@@ -6387,7 +6391,7 @@
      "116.2": "e076a45a33ad",
      "116.3": "81d27a665dca",
      "116.4": "d581281c0e74",
-     "116.5": "d184afbb30a5",
+     "116.5": "84ddebb81b13",
      "117.1": "4fcaa2bf76e8",
      "117.2": "e86fe07381ab",
      "117.3": "64eaacbf3504",

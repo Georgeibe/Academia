@@ -3,6 +3,9 @@
 A line replaces the whole table of its lemma, never a single cell: a wrong cell is a sign that the paradigm was built wrong.
 nouns: nouns<TAB>lemma<TAB>declension|model|gender<TAB>10 cells<TAB>dual nom.-acc.|gen.-dat.<TAB>corpus marks<TAB>source
 adjs:  adjs<TAB>lemma<TAB>0 three endings, 1 two<TAB>masculine ## feminine ## neuter<TAB>-<TAB>corpus marks m ## f ## n<TAB>source
+       0d, 1d: an ordinary adjective whose dual stands in our texts; the fifth column holds the dual like that of a pronoun, and a tenth field of the entry (1) says that it keeps its article.
+       2: one form for all genders (δύο, ἄμφω).
+       An indeclinable noun (names of letters): 0|indecl|gender and '-' for the cells; the card shows a note, no table.
 prons: the same; third column 0 three genders, 1 masculine-feminine and neuter (τίς), 2 no gender (ἐγώ); fifth column the dual, nom.-acc.|gen.-dat. for each gender, and two more corpus marks for it.
        An adjs line with a dual (οὐδείς, ἕτερος) is a pronominal adjective: shown like a pronoun, without the article.
 cells: nom gen dat acc voc singular, then plural, separated by |; second forms after / ; '' = the cell does not exist or nothing is known of it.
@@ -28,10 +31,12 @@ def marks(cells, corpus, have):
     """a = found in this very cell, g = made by the model, - = empty"""
     return ''.join('-' if not c else 'a' if corpus[i:i + 1] == 'a' or any(form(x) in have(i) or form(x) + 'ν' in have(i) or form(x).replace(' ', '') in have(i) for x in c.split('/')) else 'g' for i, c in enumerate(cells.split('|')))
 ENC = {'τις', 'ἐγώ', 'σύ', 'ἕ', 'σφεῖς', 'νιν', 'μιν'}      # enclitic: in a text their accent may be missing or stand on the word before
+NUM = {'τρεῖς', 'τέσσαρες'}      # their cards may name no gender
 bare = lambda s: U.normalize('NFC', ''.join(c for c in U.normalize('NFD', s) if c not in '\u0301\u0342'))
 def standing(O, lem, t, kind, g):
     """what the cards have in a cell of this table: a function of the cell (0-9, dual0, dual1)"""
-    if t != 'prons' or kind == 0: G = [g]
+    if t != 'prons' and kind == 2: G = ['', 'm', 'f', 'n']
+    elif t != 'prons' or kind == 0: G = ['', g] if lem in NUM else [g]
     else: G = ['', 'm', 'f', 'n'] if kind == 2 else ['n'] if g == 'n' else ['', 'm', 'f']
     L = {'ἕ': ('ἕ', 'σφεῖς'), 'σφεῖς': ('ἕ', 'σφεῖς')}.get(lem, (lem,)); e = lem in ENC      # ἕ and σφεῖς: singular and plural of one pronoun
     def have(c):
@@ -45,17 +50,23 @@ def main(check):
         t, lem, meta, cells, dual, corp, src = r; seen.add((t, lem))
         if t == 'nouns':
             d, m, g = meta.split('|'); have = lambda i: O[lem, '', i]
+            if m == 'indecl':
+                x = [0, m, g, '', '']
+                if D[t].get(lem) != x:
+                    if check: print('not applied:', t, lem); bad += 1
+                    else: D[t][lem] = x; ch.add(t)
+                continue
             if cells.count('|') != 9: print('not ten cells:', lem); bad += 1; continue
             x = [int(d), m, g, cells, marks(cells, corp, have)]
             if dual not in ('', '-'): x += [dual, marks(dual, '', lambda i: O[lem, '', f'dual{i}'])]
         else:
-            C, K = cells.split(' ## '), corp.split(' ## ')
+            plain_adj = meta.endswith('d'); meta = meta.rstrip('d'); C, K = cells.split(' ## '), corp.split(' ## ')
             if len(C) != 3 or any(c.count('|') != 9 for c in C): print('not three genders of ten cells:', lem); bad += 1; continue
             H = [standing(O, lem, t, int(meta), g) for g in 'mfn']; x = C + [marks(c, k, h) for c, k, h in zip(C, K, H)] + [int(meta)]
             if dual not in ('', '-'):
                 Q = dual.split(' ## ')
                 if len(Q) != 3 or any(q.count('|') != 1 for q in Q): print('not three duals of two cells:', lem); bad += 1; continue
-                x += [Q, [marks(q, k[10:], lambda i, h=h: h(f'dual{i}')) for q, k, h in zip(Q, K, H)]]
+                x += [Q, [marks(q, k[10:], lambda i, h=h: h(f'dual{i}')) for q, k, h in zip(Q, K, H)]] + ([1] if plain_adj else [])
         if len(x) > 7 and t == 'prons' and not any(c.strip('|') for c in x[7]): x = x[:7]
         if D[t].get(lem) == x: continue
         if check: print('not applied:', t, lem); bad += 1; continue

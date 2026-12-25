@@ -209,6 +209,7 @@ def chk_paradigms(work):
     for l in sorted({re.sub(r'[¹²³⁴]', '', l[0]).split(' (')[0] for _, d in load(work) for l in d['L'] if l[5]}):
         if l in nouns:
             n += 1; e = nouns[l]
+            if len(e) >= 4 and e[1] == 'indecl' and e[3] == '': continue      # an indeclinable noun: a note, no cells
             if not (len(e) >= 4 and isinstance(e[3], str) and e[3].count('|') == 9): err.append(f'noun table of {l}: not 10 cells')
         if l in adjs:
             n += 1

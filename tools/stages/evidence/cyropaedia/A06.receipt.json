@@ -1,17 +1,17 @@
 {
- "commit": "bf7f128a",
+ "commit": "05fd9069",
  "data": {
-  "cyropaedia-1.json": "d110acd28c08",
-  "cyropaedia-2.json": "85b2f1d4e9a1",
-  "cyropaedia-3.json": "c0486f1ee6f0",
-  "cyropaedia-4.json": "d625ea9beee7",
-  "cyropaedia-5.json": "8c684150834c",
-  "cyropaedia-6.json": "e1a97660a4bb",
-  "cyropaedia-7.json": "04574b2e987e",
-  "cyropaedia-8.json": "48e263eb7d58"
+  "cyropaedia-1.json": "7c51a8eb7011",
+  "cyropaedia-2.json": "1c47b09a19c2",
+  "cyropaedia-3.json": "97b2c1030aec",
+  "cyropaedia-4.json": "9f9f6ba5360b",
+  "cyropaedia-5.json": "d28851bcb5f1",
+  "cyropaedia-6.json": "6d12329726d3",
+  "cyropaedia-7.json": "43bed9529be3",
+  "cyropaedia-8.json": "f8a2d1db6c73"
  },
  "date": "2026-12-25",
- "items_sha": "5a29d2228f48",
+ "items_sha": "8bfcc560ad47",
  "mode": "delta",
  "producers": [
   {
@@ -29,7 +29,7 @@
    "error": "",
    "exit": 0,
    "expected": 79759,
-   "found": 3909,
+   "found": 3932,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -41,8 +41,9 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 12197,
-     "key": "30b5466ee20b",
-     "log_sha": "82daada4c7bf"
+     "key": "7cf6a9668fa9",
+     "log_sha": "e0e67ed988d1",
+     "reused": "disk"
     },
     "cyropaedia-2": {
      "checked": 7975,
@@ -50,8 +51,9 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 7975,
-     "key": "317486acad5c",
-     "log_sha": "a4983d7e9b3a"
+     "key": "661a064d6c0a",
+     "log_sha": "9da46fd2fa3c",
+     "reused": "disk"
     },
     "cyropaedia-3": {
      "checked": 8310,
@@ -59,8 +61,9 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 8310,
-     "key": "eac2d55f8024",
-     "log_sha": "20e865fe89e8"
+     "key": "cfa724495c07",
+     "log_sha": "cf1077dfe394",
+     "reused": "disk"
     },
     "cyropaedia-4": {
      "checked": 8819,
@@ -68,8 +71,9 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 8819,
-     "key": "147d88dc8d31",
-     "log_sha": "d04c6d492b14"
+     "key": "2f816e961047",
+     "log_sha": "75c6a765f922",
+     "reused": "disk"
     },
     "cyropaedia-5": {
      "checked": 11508,
@@ -77,8 +81,9 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 11508,
-     "key": "5b0d2ac1c63a",
-     "log_sha": "b454b05b909e"
+     "key": "31ac2f264f2d",
+     "log_sha": "470e16a62cf6",
+     "reused": "disk"
     },
     "cyropaedia-6": {
      "checked": 7617,
@@ -86,8 +91,9 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 7617,
-     "key": "f7ac356a599a",
-     "log_sha": "3a61277fe090"
+     "key": "59a2a0080aea",
+     "log_sha": "9066fa281f01",
+     "reused": "disk"
     },
     "cyropaedia-7": {
      "checked": 9371,
@@ -95,8 +101,8 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 9371,
-     "key": "6fac72c62cda",
-     "log_sha": "7f0814338989"
+     "key": "224315b64822",
+     "log_sha": "aae1b5a91a65"
     },
     "cyropaedia-8": {
      "checked": 13962,
@@ -104,8 +110,9 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 13962,
-     "key": "e6ca8b28f695",
-     "log_sha": "8ce40f4670db"
+     "key": "8fdaae821e83",
+     "log_sha": "804201494741",
+     "reused": "disk"
     }
    },
    "program": "tools/morph_check.py",
@@ -113,38 +120,38 @@
    "reports": {
     "cyropaedia-1": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-1/morph.tsv",
-     "sha": "b5ca77a6bca9"
+     "sha": "f59d48246b06"
     },
     "cyropaedia-2": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-2/morph.tsv",
-     "sha": "f631891730be"
+     "sha": "35057c863353"
     },
     "cyropaedia-3": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-3/morph.tsv",
-     "sha": "904a833cbf4f"
+     "sha": "0852b25afd5f"
     },
     "cyropaedia-4": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-4/morph.tsv",
-     "sha": "f2f698e3ebf5"
+     "sha": "13901efa3c1c"
     },
     "cyropaedia-5": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-5/morph.tsv",
-     "sha": "cb9097014c9f"
+     "sha": "f705ff972f89"
     },
     "cyropaedia-6": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-6/morph.tsv",
-     "sha": "cb562219551f"
+     "sha": "13bbddd8bd14"
     },
     "cyropaedia-7": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-7/morph.tsv",
-     "sha": "b6c697069bd9"
+     "sha": "3bb688e492b0"
     },
     "cyropaedia-8": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-8/morph.tsv",
-     "sha": "f386abae2edc"
+     "sha": "b99639d2fe37"
     }
    },
-   "run_id": "02d920f73299",
+   "run_id": "c22759127b42",
    "sources": {
     "morpheus:cyropaedia-1": {
      "sha": "e7c5f1c318a3"
@@ -187,7 +194,7 @@
    "error": "",
    "exit": 0,
    "expected": 79759,
-   "found": 1232,
+   "found": 1228,
    "imports": {
     "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/safe_store.py": "41f46c54b504"
@@ -200,8 +207,9 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 12197,
-     "key": "a8e742e3b3b1",
-     "log_sha": "ab70a9e63892"
+     "key": "9463fc98e261",
+     "log_sha": "a57c7f798bb1",
+     "reused": "disk"
     },
     "cyropaedia-2": {
      "checked": 7975,
@@ -209,8 +217,9 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 7975,
-     "key": "a3b6871796aa",
-     "log_sha": "bb2dcb55f8cc"
+     "key": "b34250a374a8",
+     "log_sha": "f24a359e2541",
+     "reused": "disk"
     },
     "cyropaedia-3": {
      "checked": 8310,
@@ -218,8 +227,9 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 8310,
-     "key": "18bd7cf20a5e",
-     "log_sha": "d1a4eae61e58"
+     "key": "d81005ff39eb",
+     "log_sha": "a482804400f3",
+     "reused": "disk"
     },
     "cyropaedia-4": {
      "checked": 8819,
@@ -227,8 +237,9 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 8819,
-     "key": "499a2e4d7884",
-     "log_sha": "a8bc51421899"
+     "key": "b393faada2c2",
+     "log_sha": "feaf145ea455",
+     "reused": "disk"
     },
     "cyropaedia-5": {
      "checked": 11508,
@@ -236,8 +247,9 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 11508,
-     "key": "8482b796067c",
-     "log_sha": "2b0c94561982"
+     "key": "d61ef887a682",
+     "log_sha": "179f54aa4826",
+     "reused": "disk"
     },
     "cyropaedia-6": {
      "checked": 7617,
@@ -245,8 +257,8 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 7617,
-     "key": "971ce1d3cb3c",
-     "log_sha": "74362d4e2e9f"
+     "key": "280df692d1a8",
+     "log_sha": "1e63dd588eb6"
     },
     "cyropaedia-7": {
      "checked": 9371,
@@ -254,8 +266,8 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 9371,
-     "key": "a36dace43caa",
-     "log_sha": "548db3312eae"
+     "key": "80081d16fa62",
+     "log_sha": "12327f47ab58"
     },
     "cyropaedia-8": {
      "checked": 13962,
@@ -263,8 +275,9 @@
      "date": "2026-12-25",
      "exit": 0,
      "expected": 13962,
-     "key": "b05026c184aa",
-     "log_sha": "fe18ecb582c8"
+     "key": "c901831c0ec4",
+     "log_sha": "d0bc8c2aa4dc",
+     "reused": "disk"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -284,7 +297,7 @@
     },
     "cyropaedia-4": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-4/lem_flagged.tsv",
-     "sha": "34225aa0d818"
+     "sha": "ab15458693b9"
     },
     "cyropaedia-5": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-5/lem_flagged.tsv",
@@ -296,14 +309,14 @@
     },
     "cyropaedia-7": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-7/lem_flagged.tsv",
-     "sha": "3f06a4dfdd55"
+     "sha": "f3e4a7ca30cc"
     },
     "cyropaedia-8": {
      "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-8/lem_flagged.tsv",
-     "sha": "bcc249f8598a"
+     "sha": "f956b14760ec"
     }
    },
-   "run_id": "02d920f73299",
+   "run_id": "c22759127b42",
    "sources": {
     "lemming_db:cyropaedia-1": {
      "sha": "8c2d65794591"
@@ -356,7 +369,7 @@
    }
   }
  ],
- "run_id": "02d920f73299",
+ "run_id": "c22759127b42",
  "snapshot": {
   "cards": {
    "1:1.1": "922d94d3982a",
@@ -380,7 +393,7 @@
    "1:2.6": "35970d8c4a70",
    "1:2.7": "29abf6677a75",
    "1:2.8": "fa103f2b79c3",
-   "1:2.9": "9141f21ac60a",
+   "1:2.9": "60a5bff24f1c",
    "1:3.1": "fbfec9e8a811",
    "1:3.10": "31c0dec759b4",
    "1:3.11": "bf727bfb5ef6",
@@ -407,7 +420,7 @@
    "1:4.14": "cb8969aba093",
    "1:4.15": "4aaa39fb3fde",
    "1:4.16": "4685341cbe31",
-   "1:4.17": "fa38d0332b1e",
+   "1:4.17": "cdcfc08e7c45",
    "1:4.18": "1ffba4ab6ece",
    "1:4.19": "2b3cb6d589b7",
    "1:4.2": "ef23ed7a6872",
@@ -453,7 +466,7 @@
    "1:6.18": "fd73c774cab7",
    "1:6.19": "63f934830b2a",
    "1:6.2": "a28f55acb160",
-   "1:6.20": "401a46adf826",
+   "1:6.20": "5a19b17a5349",
    "1:6.21": "c817cab04546",
    "1:6.22": "f0267b8dafbe",
    "1:6.23": "75ed6ffd25bd",
@@ -562,7 +575,7 @@
    "2:3.19": "8cd631ac93bc",
    "2:3.2": "4adee225158d",
    "2:3.20": "7bc60d50282b",
-   "2:3.21": "2c6cb80912e3",
+   "2:3.21": "8746e17439be",
    "2:3.22": "37e2b77fc874",
    "2:3.23": "c2590d5005d4",
    "2:3.24": "b2c734139346",
@@ -581,12 +594,12 @@
    "2:4.14": "e338093a6e84",
    "2:4.15": "395db60e7b6f",
    "2:4.16": "02f3435b5144",
-   "2:4.17": "a66a0d506017",
+   "2:4.17": "711cbc08ac97",
    "2:4.18": "a687b1145a2c",
    "2:4.19": "281d7689a94e",
    "2:4.2": "772fe8e4ad6f",
    "2:4.20": "1520afacb287",
-   "2:4.21": "b88448c7d71e",
+   "2:4.21": "b0f602dc7a36",
    "2:4.22": "b959194aadb9",
    "2:4.23": "4bff5e4bc2dd",
    "2:4.24": "7069a843bc5f",
@@ -599,7 +612,7 @@
    "2:4.30": "b73bc0ce61ec",
    "2:4.31": "f6a8d5492e6c",
    "2:4.32": "d68f0ce32052",
-   "2:4.4": "5ab3fa4ed82a",
+   "2:4.4": "04f278bd56e1",
    "2:4.5": "36ba20d2a249",
    "2:4.6": "85079bcf9ff7",
    "2:4.7": "c4fed29f5db0",
@@ -676,7 +689,7 @@
    "3:2.4": "dd5af8b414b5",
    "3:2.5": "7286e733092f",
    "3:2.6": "6e4822ce665c",
-   "3:2.7": "5c4bb090c4c2",
+   "3:2.7": "d46631ab8642",
    "3:2.8": "e80d158c999f",
    "3:2.9": "c7c09b2ceea8",
    "3:3.1": "5d1b63c48bc3",
@@ -833,7 +846,7 @@
    "4:3.19": "16f6b3a38f50",
    "4:3.2": "d8e8d2d8b73a",
    "4:3.20": "def7fa04f751",
-   "4:3.21": "b4e6b3068d91",
+   "4:3.21": "3ebf1fb2f451",
    "4:3.22": "e9975022d493",
    "4:3.23": "6fb34d54d0ce",
    "4:3.3": "e0ba3edba8e7",
@@ -916,7 +929,7 @@
    "4:5.9": "fa8092c4324d",
    "4:6.1": "f5d985d7916f",
    "4:6.10": "e6700a36a317",
-   "4:6.11": "fa9c2e9534bf",
+   "4:6.11": "375d11e7b745",
    "4:6.12": "928e4a732ab5",
    "4:6.2": "e16d32a1caf5",
    "4:6.3": "978449e6796a",
@@ -1085,7 +1098,7 @@
    "5:4.37": "0ed65cce5943",
    "5:4.38": "67faeacbe480",
    "5:4.39": "3610d0866f52",
-   "5:4.4": "037fe3da6444",
+   "5:4.4": "02fa08172129",
    "5:4.40": "c68b4a96d404",
    "5:4.41": "d8c0864f2f18",
    "5:4.42": "bd434a3706b8",
@@ -1098,7 +1111,7 @@
    "5:4.49": "5249eadd8c6d",
    "5:4.5": "70bf94df2ec4",
    "5:4.50": "3644436448ee",
-   "5:4.51": "26e363b4c2f1",
+   "5:4.51": "5b116970b594",
    "5:4.6": "6b31e23f219b",
    "5:4.7": "3bd25b704ff2",
    "5:4.8": "2b257d42fbd1",
@@ -1164,7 +1177,7 @@
    "6:1.19": "dd26cff64494",
    "6:1.2": "151ef4885290",
    "6:1.20": "9e7cf04046f3",
-   "6:1.21": "512ced7ee992",
+   "6:1.21": "58c66dfbbe07",
    "6:1.22": "a0eceab55b4e",
    "6:1.23": "bec7ef347047",
    "6:1.24": "9bb835bdad5d",
@@ -1175,22 +1188,22 @@
    "6:1.29": "1922443eea0e",
    "6:1.3": "9043fdc778c8",
    "6:1.30": "6599726e4248",
-   "6:1.31": "720991f6efa9",
-   "6:1.32": "fd5fb007f4a9",
-   "6:1.33": "ba4d6d1bc715",
+   "6:1.31": "e9f523aca62d",
+   "6:1.32": "aaf7087a03c2",
+   "6:1.33": "04fe31a8c686",
    "6:1.34": "c39f61efa106",
-   "6:1.35": "b7c47a203b2e",
-   "6:1.36": "ac4200ead733",
-   "6:1.37": "26f48bd9ab46",
-   "6:1.38": "d34528c2a382",
-   "6:1.39": "9a050506cde5",
+   "6:1.35": "5cf79b34551e",
+   "6:1.36": "8cb182b87c1e",
+   "6:1.37": "c7205c45d3ba",
+   "6:1.38": "b43c516165ce",
+   "6:1.39": "1ac2fbc2140d",
    "6:1.4": "65fd71a496d2",
    "6:1.40": "d4b3a5df5d00",
-   "6:1.41": "4ef67de99585",
+   "6:1.41": "247cd52e47df",
    "6:1.42": "bc60ce8da6b9",
    "6:1.43": "24eb2d36bcd1",
-   "6:1.44": "97bad8ab9f79",
-   "6:1.45": "2d93570fa646",
+   "6:1.44": "dd82251d11f1",
+   "6:1.45": "a08cd3744d86",
    "6:1.46": "453711de7134",
    "6:1.47": "7edd00d9e0b5",
    "6:1.48": "475ccd4eeb40",
@@ -1217,7 +1230,7 @@
    "6:2.17": "8eb5bf53e173",
    "6:2.18": "fc07dbe1a9ad",
    "6:2.19": "c5dcd50368c1",
-   "6:2.2": "bfc215fc023c",
+   "6:2.2": "4c22df6e1e6c",
    "6:2.20": "caf29ec62f79",
    "6:2.21": "e16109d84c43",
    "6:2.22": "bcbc1abd1264",
@@ -1245,22 +1258,22 @@
    "6:2.5": "e78d780f3ffd",
    "6:2.6": "ab3d79eaf9cc",
    "6:2.7": "23eb8aa6355e",
-   "6:2.8": "393b6474395c",
+   "6:2.8": "1b2fe5b0ef8b",
    "6:2.9": "1c04ec4cb2fb",
    "6:3.1": "5f54a124f400",
-   "6:3.10": "1caab04db38f",
+   "6:3.10": "672b3aa0c06c",
    "6:3.11": "e1438752dfc5",
    "6:3.12": "0f7a9300c1c8",
    "6:3.13": "c437ec81659e",
    "6:3.14": "2036c8f14a60",
    "6:3.15": "953efa51adf6",
-   "6:3.16": "c5ec8afda3ca",
-   "6:3.17": "dfa05322ea6e",
-   "6:3.18": "f730ca6297e9",
+   "6:3.16": "3d374b6f29cb",
+   "6:3.17": "20391a44c2dd",
+   "6:3.18": "fe66721c6d65",
    "6:3.19": "8f865d9e8edf",
    "6:3.2": "277bbf6af397",
    "6:3.20": "f4ec5c08c94f",
-   "6:3.21": "b11128ceaa05",
+   "6:3.21": "260f04a036f2",
    "6:3.22": "0a5de65703ce",
    "6:3.23": "2e5981935d72",
    "6:3.24": "253dd921359f",
@@ -1302,7 +1315,7 @@
    "6:4.5": "d72d04f0cc50",
    "6:4.6": "67d5f04fb44e",
    "6:4.7": "33b3d549607b",
-   "6:4.8": "b69903a35d57",
+   "6:4.8": "1f61499dc6ff",
    "6:4.9": "63197f7082c8",
    "7:1.1": "5df78257ff41",
    "7:1.10": "3f2a321b79c5",
@@ -1320,7 +1333,7 @@
    "7:1.21": "0e443e4dd0bb",
    "7:1.22": "b959880c5288",
    "7:1.23": "5f0aaee741c0",
-   "7:1.24": "64a4aa4f5e19",
+   "7:1.24": "065e46c89d30",
    "7:1.25": "596313e2b252",
    "7:1.26": "08fb2e626465",
    "7:1.27": "91294373e471",
@@ -1388,7 +1401,7 @@
    "7:3.12": "fb4d4ee1cfe5",
    "7:3.13": "f6e52e90ec25",
    "7:3.14": "d1195650f577",
-   "7:3.15": "848850376d92",
+   "7:3.15": "629269b07cbe",
    "7:3.16": "e8479534a364",
    "7:3.2": "4531ac8eb72d",
    "7:3.3": "7ae5218fc317",
@@ -1422,7 +1435,7 @@
    "7:5.14": "ce8a9940a296",
    "7:5.15": "37df0198b109",
    "7:5.16": "11bb7387cc6b",
-   "7:5.17": "452c2285e2ea",
+   "7:5.17": "0980bc182718",
    "7:5.18": "18bd22ebdbe2",
    "7:5.19": "0550269ab080",
    "7:5.2": "97a115c171c4",
@@ -1491,7 +1504,7 @@
    "7:5.77": "a2038595704e",
    "7:5.78": "5ba129156dfb",
    "7:5.79": "353cadbd0739",
-   "7:5.8": "f1262bfae1cd",
+   "7:5.8": "3407bda3fa66",
    "7:5.80": "b7e1841a9149",
    "7:5.81": "19215929964c",
    "7:5.82": "302305572377",
@@ -1584,7 +1597,7 @@
    "8:3.14": "066955d6ccd1",
    "8:3.15": "94bf993a9218",
    "8:3.16": "bfe4537ead52",
-   "8:3.17": "625f94e846ff",
+   "8:3.17": "9baed9ae301f",
    "8:3.18": "f4a975bc7ac4",
    "8:3.19": "65f160017f7d",
    "8:3.2": "de0768ff0b40",
@@ -1623,7 +1636,7 @@
    "8:3.5": "514d62ab6561",
    "8:3.50": "a6531d299d5c",
    "8:3.6": "b4adb74bad9c",
-   "8:3.7": "998038e8669a",
+   "8:3.7": "5f5fe8370b64",
    "8:3.8": "354a0ff3ed6b",
    "8:3.9": "7d123cf1b097",
    "8:4.1": "8b36cc6dda20",
@@ -1704,7 +1717,7 @@
    "8:6.2": "db66bd67c36e",
    "8:6.20": "42be90cad7e2",
    "8:6.21": "4ae432a7e6ca",
-   "8:6.22": "4113c47b1092",
+   "8:6.22": "5d75e18c954f",
    "8:6.23": "ea53726ee1fd",
    "8:6.3": "5da5abd42819",
    "8:6.4": "b69fbb259d42",

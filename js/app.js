@@ -1031,6 +1031,12 @@ function adjInfo(lem, form, parse) {
     $('par').hidden = false; $('par').textContent = t().par;
   });
 }
+const DEFECT = {
+  teon: { en: 'Verbal adjective in -τέον used impersonally (“one must …”): only the neuter; it is not declined.', ru: 'Отглагольное прилагательное на -τέον в безличном употреблении («нужно …»): только средний род, не склоняется.', ka: 'ზმნური ზედსართავი -τέον, უპირო ხმარებით („საჭიროა …“): მხოლოდ საშუალო სქესი, არ იბრუნვის.' },
+  'δύο': { en: 'Declined in the dual only. Beside a genitive or dative plural δύο may also stand unchanged.', ru: 'Склоняется только в двойственном числе. При родительном и дательном множественного числа δύο может оставаться без изменения.', ka: 'იბრუნვის მხოლოდ ორობით რიცხვში. მრავლობითის ნათესაობითთან და მიცემითთან δύο შეიძლება უცვლელი დარჩეს.' },
+  'ἄμφω': { en: 'Dual only: one form for the three genders.', ru: 'Только двойственное число: одна форма для трёх родов.', ka: 'მხოლოდ ორობითი რიცხვი: ერთი ფორმა სამივე სქესისთვის.' },
+  'ἐπανάγκης': { en: 'Used only in the neuter: ἐπάναγκές (ἐστι).', ru: 'Употребляется только в среднем роде: ἐπάναγκές (ἐστι).', ka: 'იხმარება მხოლოდ საშუალო სქესში: ἐπάναγκές (ἐστι).' },
+  f: { en: 'Feminine only.', ru: 'Только женский род.', ka: 'მხოლოდ მდედრობითი სქესი.' }, m: { en: 'Masculine only.', ru: 'Только мужской род.', ka: 'მხოლოდ მამრობითი სქესი.' } };
 const INDECL = { en: 'Indeclinable.', ru: 'Не склоняется.', ka: 'არ იბრუნვის.' };
 // a pronoun (data/prons.json, and the entries of data/adjs.json that have a dual in a[7]: οὐδείς, ἕτερος …) has no article in its table; the form of the card is marked in its own cell,
 // the one its parse names, and nowhere else (τούτου masculine is not τούτου neuter); a[7] = [m, f, n: 'nom.-acc.|gen.-dat.'], a[8] = their status
@@ -1060,14 +1066,15 @@ function adjParHTML(a, form, pron, parse, lem) {
   if (a === 'indecl') return `<p class="note">${esc(INDECL[S.lang] || INDECL.en)}</p>`;
   const me = form ? plainAcc(form) : null, G = GSH[S.lang] || GSH.en;
   const F = [0, 1, 2].map(i => a[i].split('|')), St = [a[3], a[4], a[5]];
-  const cols = (a[6] === 2 ? [['x', 0]] : a[6] ? [['mf', 0], ['n', 2]] : [['m', 0], ['f', 1], ['n', 2]]).filter(([, g]) => F[g].some(Boolean));
-  const pro = pron || !!a[7], at = pro && form ? proCell(parse) : null;
+  const cols = (a[6] === 2 ? [['x', 0]] : a[6] ? [['mf', 0], ['n', 2]] : [['m', 0], ['f', 1], ['n', 2]]).filter(([, g]) => F[g].some(Boolean) || a[7] && a[7][g].length > 1);
+  const pro = pron || !!a[7] && !a[9], at = pro && form ? proCell(parse) : null;
   const isCol = g => at && (at.g < 0 || a[6] === 2 || at.g === g || a[6] === 1 && g === 0 && at.g === 1);
   const mine = w => { const x = w.split('/'); return x.length < 2 ? null : proForm(form, lem, x); };
   const fits = w => !at || at.g >= 0 || a[6] !== 0 || w.split('/').some(y => proForm(form, lem, [y]));      // a card without a gender (σαυτόν): only the column that has its form
   const here = (w, cls, on0, pre) => { const on = on0 && fits(w), v = on && mine(w);
     return `<td class="${cls}${on && !v ? ' me' : ''}">${pre}${v ? w.split('/').map(y => y === v ? `<span class="me">${esc(y)}</span>` : esc(y)).join('/') : esc(w)}</td>`; };
-  const art = (c, i) => { if (pro) return ''; const m = ART.m[i], f = ART.f[i], x = c === 'mf' ? (m === f ? m : `${m}, ${f}`) : ART[c][i]; return artSpan(x); };
+  const teon = /τέον$/.test(F[2][0]) && !F[0].some(Boolean) && !F[1].some(Boolean);      // one must …: no table of an adjective, so no article either
+  const art = (c, i) => { if (pro || teon) return ''; const m = ART.m[i], f = ART.f[i], x = c === 'mf' ? (m === f ? m : `${m}, ${f}`) : ART[c][i]; return artSpan(x); };
   const cell = (g, i, c) => { const w = F[g][i]; if (!w) return '<td>—</td>';
     if (pro) return here(w, St[g][i] === 'g' ? 'rc' : '', !!at && at.n === (i < 5 ? 'singular' : 'plural') && at.c === i % 5 && isCol(g), '');
     return `<td class="${St[g][i] === 'g' ? 'rc' : ''}${w.split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${art(c, i)}${esc(w)}</td>`; };
@@ -1082,10 +1089,14 @@ function adjParHTML(a, form, pron, parse, lem) {
     h += '</table>';
   }
   // the dual has one form for two cases; a case that the word has neither in the singular nor in the plural is not named (ἀλλήλων: no nominative)
-  const hasCase = c => F.some(f => f[c] || f[c + 5]);
+  const none = !F.some(f => f.some(Boolean)), hasCase = c => none || F.some(f => f[c] || f[c + 5]);      // δύο, ἄμφω: nothing but the dual, all four cases
   const D = a[7] ? a[7].map(x => x.split('|')) : [];
   if (D.some(x => x.some(Boolean))) h += `<table class="adjt"><tr><th>${esc(t().du)}</th>${cols.map(([c]) => `<th>${esc(G[c] || '')}</th>`).join('')}</tr>` + [0, 1].map(k =>
-    `<tr><th>${esc((k ? [1, 2] : [0, 3]).filter(hasCase).map(c => t().cases[c]).join(' '))}</th>${cols.map(([, g]) => D[g][k] ? here(D[g][k], a[8][g][k] === 'g' ? 'rc' : '', !!at && at.n === 'dual' && (k ? at.c === 1 || at.c === 2 : at.c === 0 || at.c === 3) && isCol(g), '') : '<td>—</td>').join('')}</tr>`).join('') + '</table>';
+    `<tr><th>${esc((k ? [1, 2] : [0, 3]).filter(hasCase).map(c => t().cases[c]).join(' '))}</th>${cols.map(([cc, g]) => D[g][k] && !pro ? `<td class="${a[8][g][k] === 'g' ? 'rc' : ''}${D[g][k].split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${artSpan(k ? 'τοῖν' : 'τὼ')}${esc(D[g][k])}</td>` : D[g][k] ? here(D[g][k], a[8][g][k] === 'g' ? 'rc' : '', !!at && at.n === 'dual' && (k ? at.c === 1 || at.c === 2 : at.c === 0 || at.c === 3) && isCol(g), '') : '<td>—</td>').join('')}</tr>`).join('') + '</table>';
+  // words that lack a part of their declension: said in words, not filled up with forms
+  if (teon) h += `<p class="note">${esc((DEFECT.teon)[S.lang] || DEFECT.teon.en)}</p>`;
+  else if (DEFECT[lem]) h += `<p class="note">${esc(DEFECT[lem][S.lang] || DEFECT[lem].en)}</p>`;
+  else if (a[6] === 0 && cols.length === 1 && DEFECT[cols[0][0]]) h += `<p class="note">${esc(DEFECT[cols[0][0]][S.lang] || DEFECT[cols[0][0]].en)}</p>`;
   if (St.some(x => x.includes('g')) || a[8] && a[8].some(x => x.includes('g'))) h += `<p class="note">${esc(t().recon)}</p>`;
   return h;
 }
@@ -1423,6 +1434,7 @@ const plainAcc = f => (f || '').normalize('NFD').replace(/\u0300/g, '\u0301').no
 // declension label: "II declension", "II declension (Attic)" for the νεώς type, "(like X)" / "(stem in -X-)", gender
 function declLabel(lem, n) {
   const [d, typ, g] = n;
+  if (typ === 'indecl') return (INDECL[S.lang] || INDECL.en).replace(/\.$/, '') + (t().gend[g] ? ', ' + t().gend[g] : '');
   const att = d === 2 && (typ === 'νεώς' || lem === 'νεώς');
   let s = d ? (att ? t().decl_att : t().decl[d]) : '';
   if (typ && typ !== lem) s += typ.startsWith('-') ? ` (${t().stem} ${typ})` : ` (${t().like} ${typ})`;
@@ -1436,7 +1448,7 @@ function nounInfo(lem, form) {
     const s = declLabel(lem, n);
     $('dc').textContent = s; $('dc').hidden = !s;
     curNoun = { n, form }; curAdj = null;
-    $('par').hidden = !n[3]; $('par').textContent = t().par;
+    $('par').hidden = !n[3] && n[1] !== 'indecl'; $('par').textContent = t().par;
   });
 }
 // article by gender: sg N G D A V, pl N G D A V (vocative with ὦ)
@@ -1449,7 +1461,9 @@ const ART = {
   n: ['τὸ', 'τοῦ', 'τῷ', 'τὸ', 'ὦ', 'τὰ', 'τῶν', 'τοῖς', 'τὰ', 'ὦ'],
 };
 function paradigmHTML(n0, form0) {
-  const { n, form } = n0 ? { n: n0, form: form0 } : curNoun; const F = n[3].split('|'), st = n[4], me = form ? plainAcc(form) : null;
+  const { n, form } = n0 ? { n: n0, form: form0 } : curNoun;
+  if (n[1] === 'indecl') { const a = ART[n[2]].slice(0, 4).join(', '); return `<p class="note">${esc((INDECL[S.lang] || INDECL.en).replace(/\.$/, ''))}: ${a}.</p>`; }
+  const F = n[3].split('|'), st = n[4], me = form ? plainAcc(form) : null;
   const hasPl = F.slice(5).some(Boolean);
   const A = n[2] === 'mf' ? ART.m.map((x, i) => x === ART.f[i] ? x : `${x}/${ART.f[i]}`) : ART[n[2]], art = i => A ? artSpan(A[i]) : '';
   const cell = i => F[i] ? `<td class="${st[i] === 'g' || st[i] === 'd' ? 'rc' : ''}${F[i].split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${art(i)}${esc(F[i])}</td>` : '<td>—</td>';
@@ -1593,11 +1607,11 @@ function lexEntry(X, i) {
     <div id="lchd"></div><div id="lwsm" class="lexs"></div><div id="lkrs" class="lexs"></div><div id="llsj"></div><div id="lnoun"></div><div id="lgov"></div><div id="lex"></div></article>`;
   if (h[2] === 'adjective' || /pronoun/.test(h[2] || '')) loadAdjPro(lem).then(({ a, pron }) => {
     if (!a || !$('lnoun')) return;
-    $('lnoun').innerHTML = `<section class="lexgov lexnoun"><h3>${esc(t().par)}</h3>${adjParHTML(a, null, pron)}</section>`;
+    $('lnoun').innerHTML = `<section class="lexgov lexnoun"><h3>${esc(t().par)}</h3>${adjParHTML(a, null, pron, null, lem)}</section>`;
   });
   if (h[2] === 'noun') loadNouns().then(N => {
     const n = N[lem]; if (!n || !$('lnoun')) return;
-    $('lnoun').innerHTML = `<section class="lexgov lexnoun"><h3>${esc(t().par)}</h3><p class="lexm">${esc(declLabel(lem, n))}</p>${n[3] ? paradigmHTML(n, null) : ''}</section>`;
+    $('lnoun').innerHTML = `<section class="lexgov lexnoun"><h3>${esc(t().par)}</h3><p class="lexm">${esc(declLabel(lem, n))}</p>${n[3] || n[1] === 'indecl' ? paradigmHTML(n, null) : ''}</section>`;
   });
   loadChd().then(C => { if (!C[lem] || !$('lchd')) return; $('lchd').innerHTML = `<p class="lexs"><span class="pth">${esc(CHDH[lg] || CHDH.ru)}:</span> ${esc(C[lem])}</p>`; });
   loadWsm().then(W => { if (!W[lem] || !$('lwsm')) return; wsmHTML(W[lem], $('lwsm')); });

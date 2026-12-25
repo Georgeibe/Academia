@@ -312,6 +312,18 @@ async def features(b, vw, name):
         got = await pg.evaluate("d => { const T = [...document.querySelectorAll('#pd table')], x = T.find(q => q.rows[0].cells[0].textContent === d); return x ? [...x.rows].slice(1).map(r => r.cells[0].textContent) : T.some(q => [...q.rows[0].cells].some(c => c.textContent === d)) ? 0 : null; }", DUAL)
         if got != heads: F(f'{word}: dual headings {got}, expected {heads}')
         await pg.keyboard.press('Escape')
+    # words that had no table (nominal-paradigms-3): marked form, forms that must and must not be there, the note of a defective word
+    for route, word, marked, need, no in (('#anabasis-3-3', 'αἰχμαλώτους', None, ['αἰχμαλώτοις'], ['αἰχμαλώτη']), ('#anabasis-1-1', 'δύο', ['δύο'], ['δυοῖν', 'Dual', 'Declined in the dual only'], ['Singular', 'Plural', 'δύω']), ('#anabasis-2-6', 'ἄμφω', ['ἄμφω'], ['ἀμφοῖν', 'one form for the three genders'], ['Singular']),
+                                          ('#gorgias-487', 'φίλω', ['τὼ φίλω'], ['φίλοιν', 'φίλαιν'], []), ('#cyropaedia-7-5', 'συνεκτέον', ['συνεκτέον'], ['impersonally'], ['συνεκτέος', 'συνεκτέου', 'τὸ']), ('#memorabilia-4-2', 'ἄλφα', [], ['Indeclinable', 'τοῦ'], ['Nom.']), ('#anabasis-4-8', 'Κολχίδα', None, ['Κολχίδος', 'Feminine only'], ['Κολχός']),
+                                          ('#anabasis-1-2', 'τέτταρας', None, ['τεττάρων', 'τέτταρα'], ['Dual'])):
+        await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
+        if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
+        if await pg.locator('#par').is_hidden(): F(f'{word}: no button for the table'); continue
+        await pg.locator('#par').click(); await pg.wait_for_timeout(700); me = [x.strip() for x in await pg.locator('#pd .me').all_inner_texts()]; box = await pg.locator('#pd').inner_text()
+        if marked is not None and me[:1] != marked or marked is None and not any(word in x.replace('ὰ', 'ά') for x in me) or any(x not in box for x in need) or any(x in box for x in no): F(f'{word}: marked {me}, in the box {[x for x in need if x not in box]} missing, {[x for x in no if x in box]} wrong')
+        if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the table makes the page wider than the screen')
+        await pg.screenshot(path=f'/tmp/w9/{word}_{vw[0]}.png') if os.environ.get('SHOT') else None
+        await pg.keyboard.press('Escape')
     # which of two forms of a cell is marked (proForm): by rules for the very lemma, never by cutting off letters; null = the whole cell
     PF = [('ἔμοιγε', 'ἐγώ', 'ἐμοί/μοι', 'ἐμοί'), ('ἔμοιγ’', 'ἐγώ', 'ἐμοί/μοι', 'ἐμοί'), ('ἔμεγε', 'ἐγώ', 'ἐμέ/με', 'ἐμέ'), ('κἄμ’', 'ἐγώ', 'ἐμέ/με', 'ἐμέ'), ('σοίγε', 'σύ', 'σοί/σοι', 'σοί'), ('σὲ', 'σύ', 'σέ/σε', 'σέ'), ('σε', 'σύ', 'σέ/σε', 'σε'), ('σ’', 'σύ', 'σέ/σε', None), ('τοι', 'σύ', 'σοί/σοι', None),
           ('ἄττ’', 'τις', 'τινά/ἄττα', 'ἄττα'), ('ἅττ’', 'ὅστις', 'ἅτινα/ἅττα', 'ἅττα'), ('ὅτιπερ', 'ὅστις', 'ὅ τι/ὅτι', 'ὅτι'), ('ἕθεν', 'ἕ', 'οὗ/οὑ', None), ('ἔμοιγε', 'ἐμός', 'ἐμοί/μοι', None), ('ὅγε', 'ὅς', 'ὅ/ὅν', None), ('λόγε', 'ἐγώ', 'ἐμοί/μοι', None)]
