@@ -10025,7 +10025,7 @@
     "provenance": 17020,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "ebd9306a",
+   "commit": "65e15a70",
    "data": {
     "cherny-1.json": "9294e4903bb7",
     "cherny-2.json": "3da803359221",
@@ -10035,7 +10035,7 @@
    "evidence": "tools/stages/evidence/cherny/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -10049,7 +10049,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "2833b2a54ee3",
+   "log_sha": "4e3e9c8c7b10",
    "rules": {
     "tools/review_log.tsv": "a7c6cfc2c5ee"
    },
@@ -13179,9 +13179,9 @@
      "3:9.1": "9eeaa21c1041"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "442087 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19517 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes rouse 83.4 οὐδὲν#2: overridden in full by a later line (stale)\nFAIL token_fix"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -20198,23 +20198,23 @@
    "checked": {
     "grammar": 1560
    },
-   "commit": "09cf32c1",
+   "commit": "65e15a70",
    "counts": {
     "accepted": 62,
-    "fixed": 2,
-    "found": 64,
+    "fixed": 4,
+    "found": 66,
     "unresolved": 0
    },
    "data": {
-    "cherny-1.json": "d7486318fb48",
-    "cherny-2.json": "a83ae13f6191",
-    "cherny-3.json": "f8520f70ecd7"
+    "cherny-1.json": "9294e4903bb7",
+    "cherny-2.json": "3da803359221",
+    "cherny-3.json": "17775fab35ac"
    },
    "date": "2026-12-25",
-   "decisions_sha": "381b1ba58bb9",
+   "decisions_sha": "94268fc64c2d",
    "evidence": "tools/stages/evidence/cherny/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "61bf536681b5",
+   "items_sha": "8d6c669ffdff",
    "mode": "delta",
    "producers": [
     {
@@ -20277,14 +20277,14 @@
        "sha": "c40eb050af8a"
       }
      },
-     "run_id": "577b94ad703c",
+     "run_id": "b328845a5c2c",
      "sources": {}
     }
    ],
-   "receipt_sha": "a511f807b81e",
-   "reports_confirmed": "2026-12-25T19:33:49",
+   "receipt_sha": "78056452a7d9",
+   "reports_confirmed": "2026-12-25T20:44:36",
    "rules": {
-    "tools/token_fixes.tsv": "6e14966e4905"
+    "tools/token_fixes.tsv": "9352d1d152fe"
    },
    "snapshot": {
     "cards": {
@@ -20664,7 +20664,7 @@
      "1:38.19": "573c277c5c7d",
      "1:38.2": "2ed9be97e758",
      "1:38.20": "c9eae3596d4c",
-     "1:38.3": "a90c35e7b152",
+     "1:38.3": "ae687bcfd090",
      "1:38.4": "2c4316c70a59",
      "1:38.5": "c1113b5f9aa1",
      "1:38.6": "ee66ec732652",
@@ -21502,7 +21502,7 @@
      "2:116.13": "b399a9d84535",
      "2:116.14": "911197509e11",
      "2:116.15": "5c7236e61782",
-     "2:116.2": "252ce504935a",
+     "2:116.2": "0d7e829eac98",
      "2:116.3": "97b968091ae2",
      "2:116.4": "51fb114db2f3",
      "2:116.5": "5f9b693f9ffc",

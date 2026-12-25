@@ -5662,7 +5662,7 @@
     "provenance": 30605,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "ebd9306a",
+   "commit": "65e15a70",
    "data": {
     "rouse.json": "b3e8ce739bb8"
    },
@@ -5670,7 +5670,7 @@
    "evidence": "tools/stages/evidence/rouse/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -5684,7 +5684,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "8f77312555dc",
+   "log_sha": "5b1d8361d2b7",
    "rules": {
     "tools/review_log.tsv": "b6a89a08d808"
    },
@@ -6772,9 +6772,9 @@
      "99.7": "fa743d173ac9"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "442087 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19517 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes rouse 83.4 οὐδὲν#2: overridden in full by a later line (stale)\nFAIL token_fix"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -13347,21 +13347,21 @@
    "checked": {
     "grammar": 539
    },
-   "commit": "09cf32c1",
+   "commit": "65e15a70",
    "counts": {
     "accepted": 180,
-    "fixed": 13,
-    "found": 193,
+    "fixed": 14,
+    "found": 194,
     "unresolved": 0
    },
    "data": {
-    "rouse.json": "f67d7613269e"
+    "rouse.json": "b3e8ce739bb8"
    },
    "date": "2026-12-25",
-   "decisions_sha": "8d0d2ee3b525",
+   "decisions_sha": "18c0524baea0",
    "evidence": "tools/stages/evidence/rouse/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "b98f22eac429",
+   "items_sha": "3fd37a47ce0b",
    "mode": "delta",
    "producers": [
     {
@@ -13396,14 +13396,14 @@
        "sha": "8e56e2d0a526"
       }
      },
-     "run_id": "a9b8e9102d67",
+     "run_id": "fabe40e37831",
      "sources": {}
     }
    ],
-   "receipt_sha": "0c2e843e52a7",
-   "reports_confirmed": "2026-12-25T19:33:49",
+   "receipt_sha": "6856dca22c6b",
+   "reports_confirmed": "2026-12-25T20:44:37",
    "rules": {
-    "tools/token_fixes.tsv": "e2e8ed77d371"
+    "tools/token_fixes.tsv": "ed4fe9bac7f5"
    },
    "snapshot": {
     "cards": {
@@ -13817,7 +13817,7 @@
      "83.1": "47065802b51a",
      "83.2": "79b80bb05f57",
      "83.3": "68ea344b0cb5",
-     "83.4": "427bd8f5e964",
+     "83.4": "a3d0aae3e5b3",
      "84.1": "08c238ba1c62",
      "84.10": "a4c86121f62f",
      "84.11": "2745e427a987",
