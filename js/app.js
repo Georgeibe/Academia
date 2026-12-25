@@ -1026,7 +1026,21 @@ let PRONS = null; const loadProns = () => PRONS || (PRONS = fetch('data/prons.js
 const GSH = { en: { m: 'm.', f: 'f.', n: 'n.', mf: 'm./f.' }, ru: { m: 'м.', f: 'ж.', n: 'ср.', mf: 'м./ж.' }, ka: { m: 'მამრ.', f: 'მდედრ.', n: 'საშ.', mf: 'მამრ./მდედრ.' } };
 // adjective paradigm: data/adjs.json = {lemma: [m, f, n (10 forms each, '|'), m/f/n status ('a' attested in the corpus, 'g' generated), two-ending]}
 // the two files side by side: the part of speech of a lemma does not say in which of them its table stands (δεῖνα, οὔτις)
-const loadAdjPro = lem => Promise.all([loadProns(), loadAdjs()]).then(([P, A]) => ({ a: P[lem] || A[lem], pron: !!P[lem] }));
+const loadAdjPro = lem => Promise.all([loadProns(), loadAdjs(), loadTeos()]).then(([P, A]) => ({ a: P[lem] || A[lem], pron: !!P[lem] }));
+// verbal adjectives in -τέος (tools/verbal_adjectives.py, data/teos.json): {word: [verb, government, f a personal form is found | p possible, none found | n there is no such construction | o open]}
+let TEOS = null, TEO = {}; const loadTeos = () => TEOS || (TEOS = fetch('data/teos.json?v=c1798200343').then(r => r.json()).then(d => TEO = d).catch(() => ({})));
+const TEOT = {
+  en: { of: 'Verbal adjective of {v}.', A: 'accusative', G: 'genitive', D: 'dative', I: 'infinitive or clause', or: 'or', per: 'Personal: “to be …”, agrees with its subject.', imp: 'Impersonal: -τέον, rarely -τέα, “one must …”{o}; the one who must stands in the dative.', obj: ', object in the {c}', inf: ', with {c}',
+    f: '', p: 'No personal form was found in our evidence: those forms are a model; they are possible, because the verb has an accusative object.', n: 'Only impersonal: the verb has no accusative object, so there is no personal construction, and the word is not declined.', o: 'Whether it can also be personal (“to be …”) is open: no such form was found, and none is made up here.' },
+  ru: { of: 'Отглагольное прилагательное от {v}.', A: 'винительном', G: 'родительном', D: 'дательном', I: 'инфинитивом или придаточным', or: 'или', per: 'Лично: «должный быть …», согласуется с подлежащим.', imp: 'Безлично: -τέον, реже -τέα, «нужно …»{o}; тот, кто должен, стоит в дательном.', obj: ', дополнение в {c} падеже', inf: ', с {c}',
+    f: '', p: 'Личных форм в наших источниках не найдено: эти формы — образец; они возможны, так как у глагола есть дополнение в винительном.', n: 'Только безлично: у глагола нет дополнения в винительном, поэтому личной конструкции нет, и слово не склоняется.', o: 'Возможно ли и личное употребление («должный быть …») — вопрос открытый: такой формы не найдено, и здесь она не придумана.' },
+  ka: { of: '{v}-ის ზმნური ზედსართავი.', A: 'ბრალდებითში', G: 'ნათესაობითში', D: 'მიცემითში', I: 'ინფინიტივით ან დამოკიდებული წინადადებით', or: 'ან', per: 'პიროვნული: „უნდა იქნეს …“, ეთანხმება ქვემდებარეს.', imp: 'უპირო: -τέον, იშვიათად -τέα, „საჭიროა …“{o}; ის, ვისაც მართებს, მიცემითშია.', obj: ', დამატება {c}', inf: ', {c}',
+    f: '', p: 'პიროვნული ფორმა ჩვენს წყაროებში არ მოიძებნა: ეს ფორმები ნიმუშია; შესაძლებელია, რადგან ზმნას დამატება ბრალდებითში აქვს.', n: 'მხოლოდ უპირო: ზმნას ბრალდებითში დამატება არა აქვს, ამიტომ პიროვნული კონსტრუქცია არ არსებობს და სიტყვა არ იბრუნვის.', o: 'შეიძლება თუ არა პიროვნულადაც („უნდა იქნეს …“) — ღია საკითხია: ასეთი ფორმა არ მოიძებნა და აქ არ არის გამოგონილი.' } };
+function teoNote(lem) {
+  const x = TEO[lem], X = TEOT[S.lang] || TEOT.en; if (!x) return ''; const cs = [...x[1]].filter(c => 'AGD'.includes(c)).map(c => X[c]), whole = x[2] === 'f' || x[2] === 'p';
+  const o = (cs.length ? X.obj.replace('{c}', cs.join(` ${X.or} `)) : '') + (x[1].includes('I') ? X.inf.replace('{c}', X.I) : '');
+  return [X.of.replace('{v}', x[0]), whole ? X.per : '', X.imp.replace('{o}', o), X[x[2]]].filter(Boolean).map(t => `<p class="note">${esc(t)}</p>`).join('');
+}
 // degrees of comparison (tools/degree_tables.py, data/degs.json): deg: lemma → [comparatives, superlatives], each with its own table in tab; '=lemma:word' the table of another word that also serves here (κρείττων for ἀγαθός);
 // adv the same for the adverbs, which are not declined; own: the table of data/adjs.json is itself a comparative or superlative; gl: meanings of the irregular words
 let DEGS = null; const loadDegs = () => DEGS || (DEGS = fetch('data/degs.json?v=c1798196003').then(r => r.json()).catch(() => ({ deg: {}, tab: {}, adv: {}, own: {}, gl: {} })));
@@ -1157,7 +1171,7 @@ function adjParHTML(a, form, pron, parse, lem, exact) {
   const cols = (a[6] === 2 ? [['x', 0]] : a[6] ? [['mf', 0], ['n', 2]] : [['m', 0], ['f', 1], ['n', 2]]).filter(([, g]) => F[g].some(Boolean) || a[7] && a[7][g].length > 1);
   const pro = pron || !!a[7] && !a[9], at = pro && form ? proCell(parse) : null;
   const isCol = g => at && !(at.com && g === 2) && (at.g < 0 || a[6] === 2 || at.g === g || a[6] === 1 && g === 0 && at.g === 1);
-  const ex = exact && form ? proCell(parse) : null, here = (n, c, g) => !ex || ex.n === n && c.includes(ex.c) && (ex.g < 0 ? !ex.com || g < 2 : ex.g === g || a[6] === 1 && g === 0 && ex.g === 1);
+  const ex = (exact || TEO[lem]) && form ? proCell(parse) : null, here = (n, c, g) => !ex || ex.n === n && c.includes(ex.c) && (ex.g < 0 ? !ex.com || g < 2 : ex.g === g || a[6] === 1 && g === 0 && ex.g === 1);
   const mine = w => { const x = w.split('/'); return x.length < 2 ? null : proForm(form, lem, x); };
   const fits = w => !at || at.g >= 0 || a[6] !== 0 || w.split('/').some(y => proForm(form, lem, [y]));      // a card without a gender (σαυτόν): only the column that has its form
   const teon = /τέον$/.test(F[2][0]) && !F[0].some(Boolean) && !F[1].some(Boolean);      // one must …: no table of an adjective, so no article either
@@ -1193,7 +1207,8 @@ function adjParHTML(a, form, pron, parse, lem, exact) {
       const gs = genders(cc, g, w, q => D[q][k]), is = cs.map(c => 10 + c), on = pro && !!at && at.n === 'dual' && cs.includes(at.c) && isCol(g) && fits(w);
       return pro ? `<td class="${on && !mine(w) ? 'me' : ''}">${show(w, gs, is, on)}</td>` : `<td class="${w.split('/').some(x => plainAcc(x) === me) && here('dual', k ? cs : [...cs, 4], g) ? 'me' : ''}">${artSpan(k ? 'τοῖν' : 'τὼ')}${show(w, gs, is)}</td>`; }).join('')}</tr>`; }).join('') + '</table>';
   // words that lack a part of their declension: said in words, not filled up with forms
-  if (teon) h += `<p class="note">${esc((DEFECT.teon)[S.lang] || DEFECT.teon.en)}</p>`;
+  if (TEO[lem]) h += teoNote(lem);
+  else if (teon) h += `<p class="note">${esc((DEFECT.teon)[S.lang] || DEFECT.teon.en)}</p>`;
   else if (DEFECT[lem]) h += `<p class="note">${esc(DEFECT[lem][S.lang] || DEFECT[lem].en)}</p>`;
   else if (a[6] === 0 && cols.length === 1 && DEFECT[cols[0][0]]) h += `<p class="note">${esc(DEFECT[cols[0][0]][S.lang] || DEFECT[cols[0][0]].en)}</p>`;
   h += evNotes(used);

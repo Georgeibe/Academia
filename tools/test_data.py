@@ -130,7 +130,7 @@ try:
     NO = json.load(open(os.path.join(ROOT, 'data/nouns.json'), encoding='utf8'))
     AD = json.load(open(os.path.join(ROOT, 'data/adjs.json'), encoding='utf8'))
     nn = sorted(h[0] for h in lex['h'] if h[2] == 'noun' and h[6] and h[0] not in NO)
-    na = sorted(h[0] for h in lex['h'] if h[2] == 'adjective' and h[6] and h[0] not in AD and not h[0].endswith('τέον'))
+    na = sorted(h[0] for h in lex['h'] if h[2] == 'adjective' and h[6] and h[0] not in AD)
     if nn or na:
         warn(f'no declension table: {len(nn)} nouns ({" ".join(nn[:8])}…), {len(na)} adjectives ({" ".join(na[:8])}…)')
 except Exception as e:

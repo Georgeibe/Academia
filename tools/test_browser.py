@@ -367,7 +367,9 @@ async def features(b, vw, name):
     if g_['adv']['me'] != ['βέλτιον'] or g_['neut']['on'] != ['βελτίων'] or not any('βέλτιον' in x for x in g_['neut']['me']) or g_['pos']['on'] != ['ἀγαθός'] or not any('ἀγαθοῦ' in x for x in g_['pos']['me']): F(f'degrees: βέλτιον adverb {g_["adv"]["me"]} {g_["adv"]["on"]}, neuter {g_["neut"]["on"]} {g_["neut"]["me"]}, positive {g_["pos"]["on"]}')
     # words that had no table (nominal-paradigms-3): marked form, forms that must and must not be there, the note of a defective word
     for route, word, marked, need, no in (('#anabasis-3-3', 'αἰχμαλώτους', None, ['αἰχμαλώτοις'], ['αἰχμαλώτη']), ('#anabasis-1-1', 'δύο', ['δύο'], ['δυοῖν', 'Dual', 'Declined in the dual only'], ['Singular', 'Plural', 'δύω']), ('#anabasis-2-6', 'ἄμφω', ['ἄμφω'], ['ἀμφοῖν', 'one form for the three genders'], ['Singular']),
-                                          ('#gorgias-487', 'φίλω', ['τὼ φίλω'], ['φίλοιν', 'φίλαιν'], []), ('#cyropaedia-7-5', 'συνεκτέον', ['συνεκτέον'], ['impersonally'], ['συνεκτέος', 'συνεκτέου', 'τὸ']), ('#memorabilia-4-2', 'ἄλφα', [], ['Indeclinable', 'τοῦ'], ['Nom.']), ('#anabasis-4-8', 'Κολχίδα', None, ['Κολχίδος', 'Feminine only'], ['Κολχός']),
+                                          ('#gorgias-487', 'φίλω', ['τὼ φίλω'], ['φίλοιν', 'φίλαιν'], []), ('#cyropaedia-7-5', 'συνεκτέον', ['τὸ συνεκτέον'], ['συνεκτέος', 'συνέχω', 'No personal form was found', 'object in the accusative'], ['Only impersonal', 'is open']),
+                                          ('#crito-51', 'ὑπεικτέον', ['ὑπεικτέον'], ['ὑπείκω', 'Only impersonal', 'object in the dative'], ['ὑπεικτέος', 'ὑπεικτέου', 'τὸ', 'Personal:']), ('#crito-51', 'λειπτέον', ['τὸ λειπτέον'], ['λειπτέος', 'No personal form was found'], []), ('#euthyphro-15', 'ἀφετέος', ['ὁ ἀφετέος'], ['ἀφετέα', 'Personal:'], ['No personal form', 'is open']),
+                                          ('#alcibiades-132', 'ἐπιμελητέον', ['ἐπιμελητέον'], ['is open', 'object in the genitive'], ['ἐπιμελητέος', 'Only impersonal']), ('#memorabilia-4-2', 'ἄλφα', [], ['Indeclinable', 'τοῦ'], ['Nom.']), ('#anabasis-4-8', 'Κολχίδα', None, ['Κολχίδος', 'Feminine only'], ['Κολχός']),
                                           ('#anabasis-1-2', 'τέτταρας', None, ['τεττάρων', 'τέτταρα'], ['Dual'])):
         await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
         if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
@@ -488,7 +490,7 @@ async def features(b, vw, name):
         await pg.keyboard.press('Escape')
     await pg.goto(BASE + '#anabasis-1-1'); await pg.wait_for_selector('#text .w')      # the text remembers its page: back to the first
     # a hand annotation that was also read by AI shows both, and stays a hand annotation
-    await pg.goto(BASE + '#crito'); await pg.wait_for_selector('#text .w'); D_ = json.load(open(os.path.join(ROOT, 'data/crito.json'), encoding='utf8')); i_ = D_['Q'].index('m')
+    await pg.goto(BASE + '#crito-43'); await pg.wait_for_selector('#text .w'); D_ = json.load(open(os.path.join(ROOT, 'data/crito.json'), encoding='utf8')); i_ = D_['Q'].index('m')
     await pg.evaluate("i => { const e = document.querySelector(`#text .w[data-i='${i}']`); e.scrollIntoView({block: 'center'}); e.click(); }", i_ + 1); await pg.wait_for_timeout(500); prov = await pg.locator('#prov').inner_text()
     if 'hand annotation' not in prov or 'two AI readers' not in prov: F(f'Crito: hand annotation and reading by AI: {prov!r}')
     await pg.keyboard.press('Escape')
