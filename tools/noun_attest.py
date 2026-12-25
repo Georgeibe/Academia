@@ -8,6 +8,7 @@ usage: noun_attest.py [GLAUX_XML_DIR]   (default $ANAGNOSIS_GLAUX_DIR or /tmp/gt
        noun_attest.py --adjs [DIR]         the same for the adjectives: tools/adj_att.json.gz for tools/adj_evidence.py. Words tagged as adjective, numeral, pronoun or noun; lemmas of data/adjs.json and tools/adj_lemmas.tsv;
                                            --prons: tools/pron_att.json.gz for tools/pron_evidence.py, data/prons.json and tools/pron_lemmas.tsv;
                                            key: number gender case, then c or s for a comparative or superlative, + for a word tagged as a noun, then |form
+       noun_attest.py --degrees [DIR]      every adjective, numeral, pronoun or participle-like word tagged as a comparative or superlative, same keys, by the lemma of GLAUx: tools/deg_att.json.gz for tools/degree_tables.py
        noun_attest.py --duals [DIR]        every word tagged as a dual (noun, adjective, numeral, pronoun): tools/dual_att.json.gz, [[word id of GLAUx, file, place, form, lemma, tag, 1 annotated by hand | 0 automatic] …];
                                            so that each line of tools/dual_read.tsv can be checked against the very word it speaks of, and a hand annotation that was read and found wrong be taken out alone"""
 import collections, glob, gzip, json, os, re, sys, unicodedata as U
@@ -17,6 +18,7 @@ def site_files():
     src = open(os.path.join(R, 'tools', 'roles.py'), encoding='utf8').read(); T = eval(re.search(r'TEXTS = (\{.*?\})\n', src, re.S).group(1))
     for l in re.findall(r'TEXTS\.update\((.*)\)\n', src): T.update(eval(l))
     return {v[0] for v in T.values()}
+def ne_rows(name): return [l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools', name), encoding='utf8') if l.strip() and l[0] != '#']
 def homonyms(pkl, table='nouns', out='noun_homonyms.tsv'):
     """words of a table of the site whose letters LSJ has in several numbered entries"""
     import pickle; lemma_names = names(table); from noun_evidence import D
@@ -33,8 +35,8 @@ def names(table):
     """the function lemma → its names in GLAUx for this table"""
     sys.path.insert(0, os.path.join(R, 'tools')); import noun_evidence, adj_evidence, pron_evidence; return {'adjs': adj_evidence, 'prons': pron_evidence, 'nouns': noun_evidence}[table].lemma_names
 def main(src, table='nouns'):
-    lemma_names = names(table); adj = table != 'nouns'; OUT = os.path.join(R, 'tools', {'adjs': 'adj', 'prons': 'pron', 'nouns': 'noun'}[table] + '_att.json.gz')
-    want = {x for l in json.load(open(os.path.join(R, 'data', table + '.json'), encoding='utf8')) for x in lemma_names(l)}; skip = site_files(); A = collections.defaultdict(dict); n = 0
+    deg = table == 'degs'; lemma_names = names('adjs' if deg else table); adj = table != 'nouns'; OUT = os.path.join(R, 'tools', {'adjs': 'adj', 'prons': 'pron', 'nouns': 'noun', 'degs': 'deg'}[table] + '_att.json.gz')
+    want = {x for r in ne_rows('degrees.tsv') for x in lemma_names(r[0])} if deg else {x for l in json.load(open(os.path.join(R, 'data', table + '.json'), encoding='utf8')) for x in lemma_names(l)}; skip = site_files(); A = collections.defaultdict(dict); n = 0
     rs = re.compile(r'<sentence [^>]*?analysis="(\w+)"'); rx = re.compile(r'<word [^>]*?form="([^"]*)"([^>]*?)lemma="([^"]*)"[^>]*?postag="(' + ('[ampn]' if adj else 'n') + r'[^"]{8})"')
     F = [f for f in sorted(glob.glob(os.path.join(src, '*.xml'))) if not os.path.basename(f).startswith('0016-') and os.path.basename(f)[:-4] not in skip]
     if not F: sys.exit(f'no GLAUx files in {src}')
@@ -45,7 +47,7 @@ def main(src, table='nouns'):
             if m: hand = m[1] == 'manual'; continue
             for form, div, lem, t in rx.findall(ln):
                 lem = nfc(lem)
-                if lem not in want or t[7] == '-' or t[2] == '-': continue
+                if lem not in want or t[7] == '-' or t[2] == '-' or deg and t[8] not in 'cs': continue
                 k = t[2] + t[6] + t[7] + ((t[8] if t[8] in 'cs' else '') + ('+' if t[0] == 'n' else '') if adj else '') + '|' + nfc(U.normalize('NFD', form).replace('\u0300', '\u0301')); d = re.findall(r'div_\w+="([^"]*)"', div); e = A[lem].setdefault(k, [0, 0, os.path.basename(f)[:-4] + ' ' + (d[-1] if d else '')]); e[0 if hand else 1] += 1; n += 1
     with open(OUT, 'wb') as g, gzip.GzipFile(filename='', mode='wb', fileobj=g, mtime=0) as z: z.write(json.dumps({k: A[k] for k in sorted(A)}, ensure_ascii=False, separators=(',', ':')).encode('utf8'))
     print(f'{len(F)} files of GLAUx ({len(skip)} works of the site left out), {n} words, {len(A)} lemmas → {os.path.relpath(OUT, R)}')
@@ -63,4 +65,4 @@ def duals(src):
     print(len(O), 'duals,', sum(x[6] for x in O), 'annotated by hand')
 if __name__ == '__main__':
     if sys.argv[1:2] == ['--homonyms']: homonyms(sys.argv[2]); homonyms(sys.argv[2], 'adjs', 'adj_homonyms.tsv'); homonyms(sys.argv[2], 'prons', 'pron_homonyms.tsv')
-    else: a = [x for x in sys.argv[1:] if x[:2] != '--']; (duals if '--duals' in sys.argv else main)(a[0] if a else os.environ.get('ANAGNOSIS_GLAUX_DIR', '/tmp/gt/glaux/xml'), *(() if '--duals' in sys.argv else ('adjs' if '--adjs' in sys.argv else 'prons' if '--prons' in sys.argv else 'nouns',)))
+    else: a = [x for x in sys.argv[1:] if x[:2] != '--']; (duals if '--duals' in sys.argv else main)(a[0] if a else os.environ.get('ANAGNOSIS_GLAUX_DIR', '/tmp/gt/glaux/xml'), *(() if '--duals' in sys.argv else ('degs' if '--degrees' in sys.argv else 'adjs' if '--adjs' in sys.argv else 'prons' if '--prons' in sys.argv else 'nouns',)))

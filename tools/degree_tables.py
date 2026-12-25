@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Tables of the comparatives and superlatives: data/degs.json, from tools/degrees.tsv (one line for each formation: βελτίων, ἀμείνων and κρείττων are three words, not one table).
+Declension: -τερος, -τατος, -ιστος like ἄξιος / ἀγαθός, recessive (Smyth 287, 313, 318); -ίων, -ων like βελτίων, two endings, with the short forms βελτίω, βελτίους beside βελτίονα, βελτίονες, βελτίονας (Smyth 293); the vocative singular is the
+nominative-accusative of the neuter. The neuter of -ων is written out in the line, because its accent depends on the quantity of the vowel (μεῖζον, ἔλαττον, θᾶττον). ων- is a word without the short forms: πλέων has πλέονες, but πλείους, πλείω belong to πλείων (LSJ πλείων, FORMS: Attic inscriptions have ει before ου and ω always).
+What is found of each form: the rule of tools/adj_evidence.py (EDITORIAL.md §16) for this formation, gender, number, case and degree; words of GLAUx: tools/deg_att.json.gz (noun_attest.py --degrees).
+data/degs.json: {"deg": {lemma of the cards: [[comparatives], [superlatives]]} (no key L, T or W: that is a text of the site; a form "=lemma:nominative" is the table of another lemma, whose word serves as a degree of this one too: κρείττων for ἀγαθός), "tab": {nominative: entry as in data/adjs.json},
+"adv": {lemma: [[comparative adverbs], [superlative adverbs]]} without declension, "own": {lemma: degree} where the table of data/adjs.json is itself a comparative or superlative, "gl": {nominative: [en, ru, ka]} meanings of the irregular formations (degree_meanings.tsv)}
+Words that lawfully stand outside their cell (elision, dialect of a quotation): tools/degree_known.tsv
+usage: degree_tables.py            write data/degs.json
+       degree_tables.py --check    exit 1 when the file is not what the lines and the evidence give, or a card stands against its table
+       degree_tables.py --cards    every comparative and superlative of the cards that is not in the cell of its parse
+       degree_tables.py --list NOMINATIVE"""
+import collections, functools, glob, gzip, json, os, re, sys, unicodedata as U
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); import noun_evidence as ne, adj_evidence as ae
+from noun_evidence import ROW
+nfc = lambda s: U.normalize('NFC', s); D = lambda s: U.normalize('NFD', s); ACC = '\u0300\u0301\u0342'
+bare = lambda s: nfc(''.join(c for c in D(s) if c not in ACC))
+VOW = 'αεηιουω'
+def acute(stem):
+    """the acute on the last vowel of a stem without an accent; a diphthong carries it on its second letter, before the iota subscript"""
+    s = D(stem); p = max(i for i, c in enumerate(s) if c.lower() in VOW); j = p + 1
+    while j < len(s) and U.combining(s[j]) and s[j] != '\u0345': j += 1
+    return nfc(s[:j] + '\u0301' + s[j:])
+def circumflex(s): return nfc(D(s).replace('\u0301', '\u0342'))
+def vowel_stem(nom, fem):
+    """-τερος, -τατος, -ιστος: [ten cells m, f, n], duals. πλεῖστος, ῥᾷστος, λῷστος: the long vowel stands in the penult and has the circumflex before a short ending"""
+    st = nfc(nom)[:-2]; b = bare(st); near = '\u0342' in D(st); far = None
+    m = re.match(r'(.*)(τερ|τατ|ιστ)$', b)
+    if near: s = st; l = acute(b)                               # πλεῖστ-, πλείστ-
+    else:
+        if not m: raise ValueError(nom)
+        s = acute(m[1]) + m[2]; l = m[1] + {'τερ': 'τέρ', 'τατ': 'τάτ', 'ιστ': 'ίστ'}[m[2]]
+        if m[2] == 'ιστ' and '\u0308' in D(st): l = acute(b)
+    e = {'α': ('α', 'ας', 'ᾳ', 'αν'), 'η': ('η', 'ης', 'ῃ', 'ην')}[fem]
+    M = [s + 'ος', l + 'ου', l + 'ῳ', s + 'ον', s + 'ε', s + 'οι', l + 'ων', l + 'οις', l + 'ους', s + 'οι']
+    F = [l + e[0], l + e[1], l + e[2], l + e[3], l + e[0], s + 'αι', l + 'ων', l + 'αις', l + 'ας', s + 'αι']
+    N = [s + 'ον', l + 'ου', l + 'ῳ', s + 'ον', s + 'ον', s + 'α', l + 'ων', l + 'οις', s + 'α', s + 'α']
+    return [list(map(nfc, x)) for x in (M, F, N)], [f'{l}ω|{l}οιν', f'{l}α|{l}αιν', f'{l}ω|{l}οιν'], 0
+def on_stem(nom, neut, short=True):
+    l = nfc(nom)[:-2]; b = bare(l); o = b + 'όν'; L = l + 'ονα'; S = l + 'ω'; P = l + 'ους'; j = lambda a, c: f'{a}/{c}' if short else a
+    M = [nom, l + 'ονος', l + 'ονι', j(L, S), neut, j(l + 'ονες', P), o + 'ων', l + 'οσι', j(l + 'ονας', P), j(l + 'ονες', P)]
+    N = [neut, l + 'ονος', l + 'ονι', neut, neut, j(L, S), o + 'ων', l + 'οσι', j(L, S), j(L, S)]
+    d = f'{l}ονε|{o}οιν'; return [list(map(nfc, x)) for x in (M, M, N)], [nfc(d)] * 3, 1
+def table(nom, model, neut=''):
+    C, d, kind = on_stem(nom, neut, model == 'ων') if model[:2] == 'ων' else vowel_stem(nom, 'α' if model == 'τερος' else 'η'); return ['|'.join(x) for x in C] + ['-' * 10] * 3 + [kind, d, 0, 1]
+@functools.lru_cache(None)
+def lines():
+    """[lemma, degree c | s, nominative, model τερος | τατος | ιστος | ων | adv | =, neuter of -ων, or the owner lemma of a table named with =, source, date]"""
+    return ROW('degrees.tsv')
+@functools.lru_cache(None)
+def corpus(): return json.loads(gzip.open(os.path.join(R, 'tools', 'deg_att.json.gz'), 'rt', encoding='utf8').read())
+def adverbial(g, i, d): return g == 'n' and (i in (0, 3) if d == 'c' else i in (5, 8))
+def found(lem, i, form, d):
+    """[(mark, gender, tokens, place)] of one form in one cell, of this lemma and this degree. GLAUx tags the adverbs ἧττον, κάλλιστα as neuters of the adjective, so its neuter singular of a comparative and neuter plural of a superlative
+    (nominative, accusative) prove nothing; the cards of the site keep the two apart. A dual counts only from a card that was read"""
+    out = [(q, g, n, 'site') for (f, g, x, noun, q), n in ae.cards().get((lem, i), {}).items() if x == d and ne.same(form, f, i, True)]
+    if i >= 10 or lem in ae.homonyms(): return out
+    for name in ae.lemma_names(lem):
+        for key, (h, a, at) in corpus().get(name, {}).items():
+            tag, f = key.split('|', 1); g = tag[1] if tag[1] in 'mfn' else '-'
+            if tag[0] == 'spd'[i // 5] and tag[2] == 'ngdav'[i % 5] and tag[3:] == d and not adverbial(g, i, d) and ne.same(form, f, i): out.append(('a' if h else 'u', g, h + a, at))
+    return out
+def tables():
+    """nominative → entry; the evidence of every lemma that names the table (ὕστατος stands under ὕστερος and under its own lemma). A dual that no text has is left out, as in data/adjs.json"""
+    T = {}; who = collections.defaultdict(list)
+    for l, d, nom, model, *_ in lines():
+        if model != 'adv': who[nom].append(l)
+    for l, d, nom, model, neut, src, *_ in lines():
+        if model in ('adv', '='): continue
+        if nom in T: raise ValueError(f'{nom} twice')
+        given = {(l, 'm0', nom)} if 'LSJ ' + nom in src else set(); e = lambda v: ae.entry(l, v, lambda lem, i, y, kind: [x for m in who[nom] for x in found(m, i, y, d)], lambda: given)
+        v = table(nom, model, neut); T[nom] = e(v)
+        if not set(''.join(T[nom][8])) - set('g-'): T[nom] = e(v[:7])
+    return T
+def build():
+    L, A = {}, {}
+    for l, d, nom, model, own, *_ in lines(): (A if model == 'adv' else L).setdefault(l, [[], []])[d == 's'].append(f'={own}:{nom}' if model == '=' else nom)
+    return {'deg': L, 'tab': tables(), 'adv': A, 'own': {l: d for l, d in ae.degree().items() if l in L or l in A}, 'gl': {r[0]: r[1:4] for r in ROW('degree_meanings.tsv')}}
+ELI = '’᾽\''
+def like(word, form):
+    """the word of the text is this form, capital or not; elided (μάλιστ’, φίλταθ’ before a rough breathing): the form without its last vowel"""
+    f, c = ne.norm(word).lower(), ne.norm(form).lower(); return f == c or f[-1] in ELI and f[:-1] in (c[:-1], c[:-2] + {'τ': 'θ', 'π': 'φ', 'κ': 'χ'}.get(c[-2:-1], '?'))
+def cards():
+    """comparatives and superlatives of the cards whose lemma has lines here: (word of the text, why it is not in the cell of its parse)"""
+    L = collections.defaultdict(list); T = {}; known = {(r[0], r[1], r[2]): r[3] for r in ROW('degree_known.tsv')}; n = 0; bad = []; used = set()
+    for l, d, nom, model, neut, *_ in lines():
+        L[l, d, model == 'adv'].append(nom)
+        if model not in ('adv', '='): T[nom] = table(nom, model, neut)
+    have = {k[0] for k in L}
+    for f in sorted(glob.glob(os.path.join(R, 'data', '*.json'))):
+        X = json.load(open(f, encoding='utf8')); text = os.path.basename(f)[:-5]
+        if not (isinstance(X, dict) and 'W' in X and 'P' in X): continue
+        at = {k: f'{p[0]}.{s[0]}' for p in X['pages'] for s in p[1] for k in range(s[2][0] - 1, s[2][1])}
+        for k, w in enumerate(X['W']):
+            if w[1] is None or w[2] is None: continue
+            p = X['P'][w[2]][0]; l = X['L'][w[1]][0]; m = re.search(r'\((comparative|superlative)\)', p)
+            if not m or l not in have: continue
+            n += 1; d = m[1][0]; key = (text, at.get(k, ''), w[0])
+            if key in known: used.add(key); continue
+            if p.startswith('crasis'): ok = True
+            elif 'adverb' in p.split(':')[0]: ok = any(like(w[0], a) for a in L[l, d, True])
+            else:
+                c = ae.LAB.match(p); ok = False
+                if c:
+                    i = 'nominative genitive dative accusative vocative'.split().index(c[2]) + {'singular': 0, 'plural': 5, 'dual': 10}[c[3]]
+                    for nom in L[l, d, False]:
+                        for g in ('mfn' if not c[4] or c[4] == 'common' else c[4][0]): ok = ok or any(y and (ne.same(y, w[0], i, True) or w[0][-1] in ELI and like(w[0], y)) for y in ae.cells(T[nom], 'mfn'.index(g))[i].split('/'))
+            if not ok: bad.append((*key, l, p))
+    return n, bad, sorted(set(known) - used)
+def main():
+    p = os.path.join(R, 'data', 'degs.json')
+    if '--list' in sys.argv:
+        nom = sys.argv[sys.argv.index('--list') + 1]; l, d, _, model, neut = next(r for r in lines() if r[2] == nom and r[3] not in ('adv', '='))[:5]; v = table(nom, model, neut)
+        for i in range(15):
+            for y in dict.fromkeys(y for g in range(3) for y in ae.cells(v, g)[i].split('/')): print('spd'[i // 5], ne.CASE[i % 5], y, found(l, i, y, d))
+        return 0
+    n, bad, old = cards(); print(f'comparatives and superlatives of the cards: {n}; not in their cell: {len(bad)} {bad[:20 if "--cards" not in sys.argv else None]}' + (f'; lines of degree_known.tsv without a word: {old}' if old else ''))
+    if '--cards' in sys.argv: return 1 if bad or old else 0
+    B = build(); have = json.load(open(p, encoding='utf8')) if os.path.exists(p) else None; c = collections.Counter(x for v in B['tab'].values() for s in v[3:6] for x in s); del c['-']
+    print(f'lemmas: {len(B["deg"].keys() | B["adv"].keys())}; tables: {len(B["tab"])}; marks: {dict(c)}; ' + ('as written' if B == have else 'not as written' if '--check' in sys.argv else 'written'))
+    if '--check' in sys.argv: return 1 if bad or old or B != have else 0
+    if B != have: json.dump(B, open(p, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    return 1 if bad or old else 0
+if __name__ == '__main__': sys.exit(main())

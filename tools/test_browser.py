@@ -318,6 +318,29 @@ async def features(b, vw, name):
         got = await pg.evaluate("d => { const T = [...document.querySelectorAll('#pd table')], x = T.find(q => q.rows[0].cells[0].textContent === d); return x ? [...x.rows].slice(1).map(r => r.cells[0].textContent) : T.some(q => [...q.rows[0].cells].some(c => c.textContent === d)) ? 0 : null; }", DUAL)
         if got != heads: F(f'{word}: dual headings {got}, expected {heads}')
         await pg.keyboard.press('Escape')
+    # degrees of comparison (data/degs.json): the card opens the table of its own degree and word, marks its form there, and the others are one press away; adverbs are not declined; a word of its own that serves two positives says so
+    for route, word, on, me_, tabs, need in (('#anabasis-3-2', 'κρείττονα', 'κρείττων', None, ['κρείττων', 'κρείσσων', 'κράτιστος'], ['κρεῖττον', 'κρείττονα/κρείττω']), ('#alcibiades-104', 'ἀρίστους', 'ἄριστος', 'ἀρίστους', ['ἀγαθός', 'βελτίων', 'ἀμείνων', 'κρείττων', 'λῴων', 'ἄριστος', 'βέλτιστος', 'κράτιστος', 'λῷστος'], ['ἄριστοι'])):
+        await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
+        if not await click_word(pg, word): F(f'degrees {route}: {word} not found'); continue
+        await pg.locator('#par').click(); await pg.wait_for_timeout(700); T_ = await pg.locator('#pd [data-dg]').all_inner_texts(); O_ = await pg.locator('#pd [data-dg].on').all_inner_texts(); box = ' '.join(await pg.locator('#pd table').all_inner_texts())
+        if T_ != tabs or O_ != [on] or any(x not in box for x in need): F(f'degrees {word}: tabs {T_}, open {O_}, missing {[x for x in need if x not in box]}')
+        m_ = await pg.locator('#pd .me').all_inner_texts()
+        if not any(word in x for x in m_): F(f'degrees {word}: marked {m_}')
+    if await pg.locator('#pd [data-dv="βελτίων"]').count() != 1: F('degrees: no way from ἄριστος to βελτίων')
+    else:
+        await pg.locator('#pd [data-dv="βελτίων"]').click(); box = await pg.locator('#pd').inner_text(); f_ = await pg.evaluate("document.activeElement.dataset.dv")
+        if 'βελτίονες' not in box or 'ἀρίστων' in box or await pg.locator('#pd table .me').count() or f_ != 'βελτίων': F(f'degrees: βελτίων pressed on the card of ἄριστος, focus {f_}')
+        await pg.locator('#pd [data-dv=""]').click(); box = await pg.locator('#pd').inner_text()
+        if 'ἀγαθοῖς' not in box or 'βελτίονες' in box or await pg.locator('#pd table .me').count(): F('degrees: back to the positive ἀγαθός')
+        await pg.locator('#pd [data-dv="=κρατύς:κρείττων"]').click(); box = await pg.locator('#pd').inner_text()
+        if 'κρατύς' not in box or 'κρεῖττον' not in box: F('degrees: κρείττων under ἀγαθός does not say that it is a word of its own')
+    g_ = await pg.evaluate('''async () => { const J = f => fetch('data/' + f + '.json').then(r => r.json()), [G, A_] = await Promise.all([J('degs'), J('adjs')]), P = { a: A_['ἀγαθός'] }, degName = x => x.slice(x.indexOf(':') + 1); const D = f => { const d = document.createElement('div'); d.innerHTML = f; return d; }; const out = {};
+      const card = (k, lem, form, parse, a) => { degSet('t', { a: a || null, form, pron: false, parse, lem, G }); const d = D(degBoxHTML('t')); out[k] = { on: [...d.querySelectorAll('.on')].map(x => x.textContent), me: [...d.querySelectorAll('.me')].map(x => x.textContent.trim()), tables: d.querySelectorAll('table').length, text: d.textContent }; };
+      card('adv', 'ἀγαθός', 'βέλτιον', 'adverb (comparative)', P.a); card('mala', 'μάλα', 'μᾶλλον', 'adverb (comparative)'); card('neut', 'ἀγαθός', 'βέλτιον', 'adjective: accusative singular neuter (comparative)', P.a); card('pos', 'ἀγαθός', 'ἀγαθοῦ', 'adjective: genitive singular masculine', P.a);
+      out.bad = Object.entries(G.deg).flatMap(([l, x]) => x.flat().filter(y => !G.tab[degName(y)] || y[0] === '=' && !(G.deg[y.slice(1, y.indexOf(':'))] || []).flat().includes(degName(y)))); return out; }''')
+    if g_['bad']: F(f'degrees: words without a table {g_["bad"][:5]}')
+    if g_['mala']['tables'] or 'μάλιστα' not in g_['mala']['text'] or g_['mala']['me'] != ['μᾶλλον']: F(f'degrees: μᾶλλον {g_["mala"]}')
+    if g_['adv']['me'] != ['βέλτιον'] or g_['neut']['on'] != ['βελτίων'] or not any('βέλτιον' in x for x in g_['neut']['me']) or g_['pos']['on'] != ['ἀγαθός'] or not any('ἀγαθοῦ' in x for x in g_['pos']['me']): F(f'degrees: βέλτιον adverb {g_["adv"]["me"]} {g_["adv"]["on"]}, neuter {g_["neut"]["on"]} {g_["neut"]["me"]}, positive {g_["pos"]["on"]}')
     # words that had no table (nominal-paradigms-3): marked form, forms that must and must not be there, the note of a defective word
     for route, word, marked, need, no in (('#anabasis-3-3', 'αἰχμαλώτους', None, ['αἰχμαλώτοις'], ['αἰχμαλώτη']), ('#anabasis-1-1', 'δύο', ['δύο'], ['δυοῖν', 'Dual', 'Declined in the dual only'], ['Singular', 'Plural', 'δύω']), ('#anabasis-2-6', 'ἄμφω', ['ἄμφω'], ['ἀμφοῖν', 'one form for the three genders'], ['Singular']),
                                           ('#gorgias-487', 'φίλω', ['τὼ φίλω'], ['φίλοιν', 'φίλαιν'], []), ('#cyropaedia-7-5', 'συνεκτέον', ['συνεκτέον'], ['impersonally'], ['συνεκτέος', 'συνεκτέου', 'τὸ']), ('#memorabilia-4-2', 'ἄλφα', [], ['Indeclinable', 'τοῦ'], ['Nom.']), ('#anabasis-4-8', 'Κολχίδα', None, ['Κολχίδος', 'Feminine only'], ['Κολχός']),
@@ -330,8 +353,8 @@ async def features(b, vw, name):
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the table makes the page wider than the screen')
         await pg.screenshot(path=f'/tmp/w9/{word}_{vw[0]}.png') if os.environ.get('SHOT') else None
         await pg.keyboard.press('Escape')
-    # the table follows the parse of the word, not the part of speech of an entry shared with another word: ἕως "dawn" beside the conjunction; ἱκανός beside its adverb; πρεσβύτατοι without an adjective's table keeps that of the noun
-    for route, word, need in (('#anabasis-2-4', 'ἕως', 'ἕῳ'), ('#sophist-243', 'ἀρχηγοῦ', 'ἀρχηγοῖς'), ('#anabasis-3-3', 'πρεσβύτατοι', 'πρέσβεις')):
+    # the table follows the parse of the word, not the part of speech of an entry shared with another word: ἕως "dawn" beside the conjunction; ἱκανός beside its adverb; πρεσβύτατοι, whose positive has no adjective's table, the superlative (data/degs.json)
+    for route, word, need in (('#anabasis-2-4', 'ἕως', 'ἕῳ'), ('#sophist-243', 'ἀρχηγοῦ', 'ἀρχηγοῖς'), ('#anabasis-3-3', 'πρεσβύτατοι', 'πρεσβυτάτοις')):
         await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
         if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
         if await pg.locator('#par').is_hidden(): F(f'{word}: no button for the table'); continue
