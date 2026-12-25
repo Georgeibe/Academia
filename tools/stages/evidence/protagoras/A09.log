@@ -1,6 +1,35 @@
 == builtin provenance: ok (17687 objects)
-== python3 tools/test_provenance.py: exit 0 (run of 2026-12-25 07:54:53, no file changed since)
-429668 words read in their sentence by two AI readers (proof kept, cards unchanged since)
-19466 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status
-provenance: selector cases and 2501 token_fixes lines with #n / previous word; FAIL: 0
+== python3 tools/test_provenance.py: exit 1
+Traceback (most recent call last):
+  File "/tmp/phil/tools/test_provenance.py", line 73, in <module>
+    want, got = _conf(t, D), {i for a, b in D.get('AR', []) for i in range(a - 1, b)}; nread += len(got)
+                ~~~~~^^^^^^
+  File "/tmp/phil/tools/test_provenance.py", line 68, in _conf
+    def _conf(t, D): E_ = _c.evaluate(t, D) if os.path.exists(_c.ledger(t)) else {}; return {i for k, _, a, b in _c.sections(D) if E_.get(k, {}).get('state') == 'confirmed' for i in range(a, b)}
+                          ~~~~~~~~~~~^^^^^^
+  File "/tmp/phil/tools/card_read.py", line 421, in evaluate
+    for f in flags(t, d): fl[f[0]].append(f[1])
+             ~~~~~^^^^^^
+  File "/tmp/phil/tools/card_read.py", line 152, in flags
+    for r in T.check(t, TB)[1]:
+             ~~~~~~~^^^^^^^
+  File "/tmp/phil/tools/table_check.py", line 97, in check
+    d = J(text + '.json'); at = {}
+  File "/tmp/phil/tools/table_check.py", line 9, in <lambda>
+    R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = lambda f: json.load(open(os.path.join(R, 'data', f), encoding='utf8'))
+                                                                                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 

@@ -3487,35 +3487,35 @@
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
     "tools/provenance.py": "6724d6edb482",
-    "tools/test_provenance.py": "dbb3497343b8"
+    "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 15698,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "2424aeff",
+   "commit": "2b2470e5",
    "data": {
-    "parmenides.json": "88d2d73c2b39"
+    "parmenides.json": "0d12f6e19746"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/parmenides/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "550b006dc250",
+    "tools/card_read.py": "fb89b2953233",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
     "tools/safe_store.py": "41f46c54b504",
     "tools/table_check.py": "9a9b70b8a390",
-    "tools/token_select.py": "7a4419426021",
+    "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "74df38c66c51",
+   "log_sha": "84eb267cb19d",
    "rules": {
     "tools/review_log.tsv": "3c4a8c0c1a4b"
    },
@@ -3524,20 +3524,20 @@
      "126.1": "0bdc53192b31",
      "126.2": "41f39953cf6e",
      "126.3": "9acdfd7f0cf7",
-     "127.1": "a4370d640e16",
+     "127.1": "ac8135051481",
      "127.2": "4bd54ac9bb97",
-     "127.3": "4b5ce250b9cc",
-     "127.4": "3e4df811f49e",
+     "127.3": "7c9736a90d92",
+     "127.4": "4bd1e881426f",
      "127.5": "82638d0433a2",
      "128.1": "f91951add88d",
      "128.2": "62f944b2b21f",
-     "128.3": "f8d3f2607658",
+     "128.3": "7b71705cc62b",
      "128.4": "96edc293a734",
      "128.5": "c7c1fb786125",
      "129.1": "a5f635f7ef32",
      "129.2": "aa3f434f01ef",
      "129.3": "e370678eaf1a",
-     "129.4": "e1eccd3f0f15",
+     "129.4": "c13468fc55d6",
      "129.5": "c2ec0a124a49",
      "130.1": "5b4af58b09d6",
      "130.2": "5dec98a02448",
@@ -3556,7 +3556,7 @@
      "132.5": "13837034a2f0",
      "133.1": "450e8443dfef",
      "133.2": "aacfe39747ee",
-     "133.3": "8ce834f98193",
+     "133.3": "5b50d8e699ba",
      "133.4": "64f8eb4d169c",
      "133.5": "4580c34e7819",
      "134.1": "30b3a8fc185f",
@@ -3575,7 +3575,7 @@
      "136.4": "3f68ea005ca9",
      "136.5": "7d81d5a131c4",
      "137.1": "6559c7da74fd",
-     "137.2": "fd2e40cf267c",
+     "137.2": "8a221ceb39b4",
      "137.3": "a541fae39dce",
      "137.4": "3de33bfd77bf",
      "137.5": "ab4b7e165c38",
@@ -3635,7 +3635,7 @@
      "148.4": "b366f031f9b6",
      "148.5": "dffc1acb842e",
      "149.1": "c29d88317114",
-     "149.2": "90d3589524e8",
+     "149.2": "bca4efefceb2",
      "149.3": "ee1dc2cebdd0",
      "149.4": "7f9074950c3e",
      "149.5": "feffcd0b11ba",
@@ -3654,15 +3654,15 @@
      "152.3": "5e8f72cad876",
      "152.4": "52998e6bf2a7",
      "152.5": "2fe5acd95707",
-     "153.1": "64eacea7b7f4",
-     "153.2": "7304a5345d9a",
-     "153.3": "121c8f551aec",
-     "153.4": "ea634f73745f",
-     "153.5": "cb5e27aaa96c",
+     "153.1": "5e8ceb9b0b9e",
+     "153.2": "bd520a808d61",
+     "153.3": "e3fbb0b8023f",
+     "153.4": "b817c6938054",
+     "153.5": "c159478b2ddd",
      "154.1": "12eabdd02e3c",
-     "154.2": "7c75daee6b86",
+     "154.2": "834c566cb044",
      "154.3": "3ae66faafaf5",
-     "154.4": "5e9f5c94012d",
+     "154.4": "56daa8117e5e",
      "154.5": "95214900fb4e",
      "155.1": "442659b26f47",
      "155.2": "b87dd6dbd059",
@@ -3691,8 +3691,8 @@
      "159.5": "2efffa338b2b",
      "160.1": "f6535e95bbac",
      "160.2": "8cf7b662fe6c",
-     "160.3": "2154fdfdc9ea",
-     "160.4": "f04aa709f470",
+     "160.3": "7fc3b341e5c5",
+     "160.4": "be957752c3cf",
      "160.5": "485451097078",
      "161.1": "b4a4a7165d7c",
      "161.2": "e627bd55ff5f",
@@ -3859,8 +3859,8 @@
      "152.5": "0f65fd8c9bdd",
      "153.1": "298bbcb0ed66",
      "153.2": "cf5455c33838",
-     "153.3": "12c733f8d367",
-     "153.4": "7e6863e8819d",
+     "153.3": "099a55e98325",
+     "153.4": "a09c25c78bc7",
      "153.5": "f19a2d44356e",
      "154.1": "6a54c4b90cce",
      "154.2": "5a2f924601e0",
@@ -3927,9 +3927,9 @@
      "166.3": "aa09970f07ef"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "442165 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19509 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nFAIL cyropa"
   },
   "A10": {
    "algo": {
@@ -3949,9 +3949,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 17223
    },
-   "commit": "2424aeff",
+   "commit": "2b2470e5",
    "data": {
-    "parmenides.json": "88d2d73c2b39"
+    "parmenides.json": "0d12f6e19746"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/parmenides/A10.log",
@@ -3963,9 +3963,9 @@
    "imports": {
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "50e104571711",
-    "tools/token_select.py": "7a4419426021"
+    "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "d4414b868255",
+   "log_sha": "2dbaf2d228b7",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -4465,11 +4465,10 @@
      "προτέρων": "13448018a10d",
      "πρότερα": "22ae40f347b8",
      "πρότερον": "89b11aeb82c8",
-     "πρώτην": "eeb08cd1ba7d",
-     "πρώτου": "cf4514ae4110",
-     "πρώτῳ": "6c1accd9a166",
-     "πρῶτα": "5f20c612deba",
-     "πρῶτον": "209e0b631bb9",
+     "πρώτου": "06209aeadeba",
+     "πρώτῳ": "800136643dcf",
+     "πρῶτα": "77ef2df6ed28",
+     "πρῶτον": "a42d7fd0bd0d",
      "πυνθάνῃ": "9a264c52a0af",
      "πόλλ’": "571c7d232eb6",
      "πόρρωθεν": "3615544d67db",
@@ -4616,6 +4615,7 @@
      "ότιπερ": "8bc0b6fa75f4",
      "ότου": "4435506e7f9b",
      "ότῳ": "a6fec8f78b22",
+     "ύστατον": "63b01d5d169c",
      "ύστερα": "2d704ce38185",
      "ύστερον": "2cc8d0b9c88f",
      "ώ": "cb32a1ce7bb1",
@@ -5256,14 +5256,14 @@
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
-    "paradigms": 710,
+    "paradigms": 711,
     "python3 tools/test_ptc.py": "whole corpus",
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "04229e4e",
+   "commit": "2b2470e5",
    "data": {
-    "parmenides.json": "29a7f603027f"
+    "parmenides.json": "0d12f6e19746"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/parmenides/A11.log",
@@ -5283,7 +5283,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "e6b02fa05b4f",
+   "log_sha": "190c59eed143",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -6142,6 +6142,7 @@
      "ὑπόκειμαι": "fbc3eb4797a4",
      "ὕδωρ": "f3ca7ccecdaf",
      "ὕπνος": "e75e85c97772",
+     "ὕστατος": "2d4e71a856e8",
      "ὕστερος": "caa420846b8e",
      "ῥύπος": "c65d673792e3"
     }

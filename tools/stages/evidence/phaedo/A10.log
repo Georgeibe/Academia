@@ -1,11 +1,30 @@
-== builtin syntax: ok (25269 objects)
-== python3 tools/test_data.py: exit 0 (run of 2026-12-25 17:28:08, no file changed since)
-WARN no declension table: 9 nouns (ΣΩ βῆτα εἶ νῦ σῖγμα ω̅ ἰῶτα ὀνησίπολις…), 9 adjectives (Χαλκιδεύς δεῖνα μιν νιν οὔτις πλησίος ἀδάμας ἰπνοπλάθος…)
-WARN syntax: 13 marks not reviewed yet, e.g. yanzina|2.8|πονεῖν#1|art_inf, yanzina|5.19|σιγᾶν#1|hoste_inf, yanzina|5.20|ἀκούειν#1|hoste_inf (list: python3 tools/constructions_rules.py --audit)
-WARN syntax: 183 sections without a current parse (no aci / gen_abs there; run tools/parse_texts.py), e.g. yanzina 2.2, yanzina 2.3, yanzina 2.5
-47 texts, 510055 words; FAIL: 0   WARN: 3
+== builtin syntax: ok (25267 objects)
+== python3 tools/test_data.py: exit 1
+Traceback (most recent call last):
+  File "/tmp/phil/tools/test_data.py", line 161, in <module>
+    _un, _stale, _unp = _CR.audit()
+                        ~~~~~~~~~^^
+  File "/tmp/phil/tools/constructions_rules.py", line 264, in audit
+    d = json.load(open(path, encoding='utf-8')); W = d['W']
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 413398 (char 413397)
 
-== python3 tools/test_alt_forms.py: exit 0 (run of 2026-12-25 17:28:44, no file changed since)
-alt_forms: deterministic over 8 hash seeds, 5 texts
-alt_forms: each form by its own mark (11 made-up cases, 33054 analyses of the site)
+== python3 tools/test_alt_forms.py: exit 1
+FAIL: alt_forms.py exit 1  (πρῶτος, ὕστερος, ἐλαχύς)
+                                                                                                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/altf_sga_x8_0/tools/adj_degree.tsv'
+
 

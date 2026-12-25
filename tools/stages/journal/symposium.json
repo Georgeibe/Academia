@@ -1869,11 +1869,11 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "15259474",
+   "commit": "2b2470e5",
    "data": {
-    "symposium.json": "647a5ffb0eba"
+    "symposium.json": "c70c58935e8d"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "evidence": "tools/stages/evidence/symposium/A07.log",
    "exits": {
     "python3 tools/test_corpus.py": 0,
@@ -1882,7 +1882,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "7189ad3c416f",
+   "log_sha": "bdf933de68b9",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "fa5090b05d22"
    },
@@ -2011,7 +2011,7 @@
      "4.9": "3221d2c94883",
      "5.1": "910a703a69ec",
      "5.10": "1824fef7fe88",
-     "5.2": "05d7b69d9d16",
+     "5.2": "deb6940ab884",
      "5.3": "4ad7b35e94b3",
      "5.4": "6d570b1d474d",
      "5.5": "fd644af0959d",
@@ -2042,7 +2042,7 @@
      "8.14": "6a8e7f79a0b8",
      "8.15": "539e8619c5cf",
      "8.16": "4a769eff0eab",
-     "8.17": "59c08a1e43a7",
+     "8.17": "7e9c749d3bca",
      "8.18": "77a3d87d22c8",
      "8.19": "0bc0e2d6460e",
      "8.2": "1960d638ee97",
@@ -2078,8 +2078,8 @@
      "8.8": "9de8bc49519d",
      "8.9": "96f1e5f1f9cd",
      "9.1": "49fcd3715233",
-     "9.2": "bc4f652cc1ed",
-     "9.3": "2c4d7b402ba5",
+     "9.2": "34229bc258fd",
+     "9.3": "e957b67b0787",
      "9.4": "fc3d41e5d6da",
      "9.5": "f39f96f71196",
      "9.6": "b231380378a2",
@@ -3677,35 +3677,35 @@
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
     "tools/provenance.py": "6724d6edb482",
-    "tools/test_provenance.py": "dbb3497343b8"
+    "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 9578,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "05fd9069",
+   "commit": "2b2470e5",
    "data": {
-    "symposium.json": "c2db7cb798d3"
+    "symposium.json": "c70c58935e8d"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/symposium/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "550b006dc250",
+    "tools/card_read.py": "e6e03c09110f",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
     "tools/safe_store.py": "41f46c54b504",
     "tools/table_check.py": "9a9b70b8a390",
-    "tools/token_select.py": "7a4419426021",
+    "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "fe5cddc67ad3",
+   "log_sha": "bd730c20aa02",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -3834,7 +3834,7 @@
      "4.9": "3221d2c94883",
      "5.1": "910a703a69ec",
      "5.10": "1824fef7fe88",
-     "5.2": "05d7b69d9d16",
+     "5.2": "deb6940ab884",
      "5.3": "4ad7b35e94b3",
      "5.4": "6d570b1d474d",
      "5.5": "fd644af0959d",
@@ -3865,7 +3865,7 @@
      "8.14": "6a8e7f79a0b8",
      "8.15": "539e8619c5cf",
      "8.16": "4a769eff0eab",
-     "8.17": "59c08a1e43a7",
+     "8.17": "7e9c749d3bca",
      "8.18": "77a3d87d22c8",
      "8.19": "0bc0e2d6460e",
      "8.2": "1960d638ee97",
@@ -3901,8 +3901,8 @@
      "8.8": "9de8bc49519d",
      "8.9": "96f1e5f1f9cd",
      "9.1": "49fcd3715233",
-     "9.2": "bc4f652cc1ed",
-     "9.3": "2c4d7b402ba5",
+     "9.2": "34229bc258fd",
+     "9.3": "e957b67b0787",
      "9.4": "fc3d41e5d6da",
      "9.5": "f39f96f71196",
      "9.6": "b231380378a2",
@@ -4107,15 +4107,15 @@
      "9.7": "1fcb4eb2cf5a"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "441043 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19509 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nFAIL sophis"
   },
   "A10": {
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "25e3809470bb",
+    "tools/alt_forms.py": "311cd9b5de5a",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
@@ -4129,23 +4129,23 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 11104
    },
-   "commit": "199e368a",
+   "commit": "2b2470e5",
    "data": {
-    "symposium.json": "0694146f43ee"
+    "symposium.json": "21238630b871"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/symposium/A10.log",
    "exits": {
-    "python3 tools/test_alt_forms.py": 0,
+    "python3 tools/test_alt_forms.py": 1,
     "python3 tools/test_data.py": 0,
     "syntax": 0
    },
    "imports": {
     "tools/mixed_script.py": "c517bc520d0b",
-    "tools/test_alt_forms.py": "50e104571711",
-    "tools/token_select.py": "7a4419426021"
+    "tools/test_alt_forms.py": "051ec11b8c0d",
+    "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "6863cc99a95d",
+   "log_sha": "07f3e61ea738",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -4611,7 +4611,7 @@
      "κρίνω": "db6fff2cf5bc",
      "κρείττων": "3e8b51b8e8b5",
      "κρεμάμενον": "9cc6dc9dcbf9",
-     "κρεῖττον": "a59fa7e92c38",
+     "κρεῖττον": "63765cd9f630",
      "κριταί": "b02529a85211",
      "κρόμμυον": "6a85043a5923",
      "κρόμυον": "ef148854d5e9",
@@ -4807,7 +4807,7 @@
      "προσιέναι": "337155540397",
      "προσπίπτῃ": "fd1145668b64",
      "πρόσωπον": "625038fa3f61",
-     "πρῶτον": "209e0b631bb9",
+     "πρῶτον": "ddcfaca0bdeb",
      "πυκνά": "308f77580386",
      "πόλει": "12e3b673cb9a",
      "πόλεις": "8bd1428e7c2a",
@@ -5027,7 +5027,7 @@
      "όψεις": "aaab0d163421",
      "όψον": "880852ff764f",
      "ύδωρ": "9e96d1298198",
-     "ύστερον": "2cc8d0b9c88f",
+     "ύστερον": "8905f02696f6",
      "ύψος": "0526b6be05b1",
      "ώδαξον": "4c5fdae1b256",
      "ώρα": "960ec791d81f",
@@ -5603,9 +5603,9 @@
      "9.7": "0e32957de102"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "WARN no declension table: 9 nouns (ΣΩ βῆτα εἶ νῦ σῖγμα ω̅ ἰῶτα ὀνησίπολις…), 9 adjectives (Χαλκιδεύς δεῖνα μιν νιν οὔτις πλησίος ἀδάμας ἰπνοπλάθος…)\nWARN syntax: 13 marks not reviewed yet, e.g. yanzina|2.8|πονεῖν#1|art_inf, yanzina|5.19|σιγᾶν#1|hoste_inf, yanzina|5.20|ἀκούειν#1|hoste_inf (list: pyth"
   },
   "A11": {
    "algo": {

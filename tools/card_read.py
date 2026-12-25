@@ -355,9 +355,10 @@ def rules():
 def ruled(old, new, form=''):
     """is the difference between these two cards (lemma, parse) nothing but such a rule"""
     b = lambda w: ''.join(c for c in unicodedata.normalize('NFD', w.lower()) if not unicodedata.combining(c))
-    return any(nfc(old[0]) == l and nfc(new[0]) == n and x.fullmatch(old[1]) and x.sub(to, old[1]) == new[1] and (l == n or b(form).startswith(b(n)[:-2])) for l, n, x, to in rules())
-def entered(t, v, x):
-    if t[0] == 'w' and nfc(x['cards'][t[1]][t[2]]) != v and t[2] in (1, 2):      # proposed in the wording before a rule
+    return any(nfc(old[0]) == l and nfc(new[0]) == n and x.fullmatch(old[1]) and x.fullmatch(old[1]).expand(to) == new[1] and (l == n or b(form).startswith(b(n)[:-2])) for l, n, x, to in rules())
+def entered(t, v, x, shown=None):
+    """stands the proposed value v now in the text x? shown: the section as the reader saw it. A rule of the owner completes a proposal made in the old wording; whoever saw the card as it is now and wants the old wording back has an objection, and that is not entered"""
+    if t[0] == 'w' and nfc(x['cards'][t[1]][t[2]]) != v and t[2] in (1, 2) and shown and nfc(shown['cards'][t[1]][t[2]]) != nfc(x['cards'][t[1]][t[2]]):
         c = x['cards'][t[1]]; o = [c[1], c[2]]; o[t[2] - 1] = v; return ruled(o, c[1:3], c[0])
     if t[0] == 'w': return nfc(x['cards'][t[1]][t[2]]) == v
     if t[0] == 'm': return json.loads(t[1]) not in x['marks']
@@ -381,17 +382,17 @@ def settle(now, rd, new=()):
     same = lambda r: ([c[0] for c in r['x']['cards']] == [c[0] for c in now['cards']]) and (r['form'] != 2 or all(r['x'][y] == now[y] for y in ('greek', 'before', 'after'))); ex = lambda t, c: explains(t, c, now)
     rd = [dict(r, t=[(t, v) for p in r['props'] for t, v in targets(p)], ch=changes(r['x'], now)) for r in rd if same(r)]; R12 = [r for r in rd if r['role'] != 'third']; R3 = [r for r in rd if r['role'] == 'third']
     if not R12: return {'state': None, 'why': [], 'ask': [], 'readings': []}
-    done = {id(r): [t for t, v in r['t'] if v is not None and entered(t, v, now)] for r in rd}; decided = {t: r for r in R3 for t in r['asked']}       # the last decision holds
+    done = {id(r): [t for t, v in r['t'] if v is not None and entered(t, v, now, r['x'])] for r in rd}; decided = {t: r for r in R3 for t in r['asked']}       # the last decision holds
     settled = lambda t, v: t in decided and (v in decided[t]['asked'][t] or (t, v) in decided[t]['t']); ok3 = lambda c: c in decided or any(ex(t, c) for t in decided)
     ask, pend = [], []
     for r in R12:
         for t, v in r['t']:
-            if settled(t, v) or v is not None and entered(t, v, now): continue
+            if settled(t, v) or v is not None and entered(t, v, now, r['x']): continue
             (ask if v is None or len(R12) > 1 and any((t, v) not in o['t'] for o in R12) else pend).append((t, v))
         ask += [(c, 'now') for c in r['ch'] if not ok3(c) and not any(ex(t, c) for q in rd for t in done[id(q)])]                                      # nobody proposed what stands there now
     for r in R3:
         for t, v in r['t']:
-            if decided.get(t, r) is not r or v is not None and entered(t, v, now): continue
+            if decided.get(t, r) is not r or v is not None and entered(t, v, now, r['x']): continue
             (ask if v is None else pend).append((t, v))
         ask += [(t, 'now') for t in r['asked'] if decided[t] is r and t in r['ch'] and t not in done[id(r)]]                                          # decided "stays" or another value, but it was changed
     own = lambda r: all(any(ex(t, c) for t in done[id(r)]) or ok3(c) for c in r['ch'])

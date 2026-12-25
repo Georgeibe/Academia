@@ -1,6 +1,22 @@
 == builtin provenance: ok (17498 objects)
-== python3 tools/test_provenance.py: exit 0 (run of 2026-12-25 07:54:53, no file changed since)
-429668 words read in their sentence by two AI readers (proof kept, cards unchanged since)
-19466 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status
-provenance: selector cases and 2501 token_fixes lines with #n / previous word; FAIL: 0
+== python3 tools/test_provenance.py: exit 1
+Traceback (most recent call last):
+  File "/tmp/phil/tools/test_provenance.py", line 49, in <module>
+    try: allc[t] = json.load(open(os.path.join(here, '..', 'data', t + '.json'), encoding='utf8'))
+                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 727213 (char 727212)
 

@@ -1,15 +1,37 @@
 == builtin paradigms: ok (1771 objects)
-== python3 tools/test_ptc.py: exit 0 (run of 2026-12-25 17:26:55, no file changed since)
+== python3 tools/test_ptc.py: exit 1
 reference: 48 participles, 1728 cells
 control sequences: 26 forms
 dictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4
 corpus attestation from /tmp/vb/att.json
-site participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0
-participles: all passed
+site participles: 
+FAIL data/verbs is not up to date: run tools/verbs/ptc_att.py
+FAIL data/ptco is not up to date: run tools/ptc_occ.py
+FAIL site coverage below 99 %: None
+participles: FAIL 3
 
-== python3 tools/verbs/test_gen.py: exit 0 (run of 2026-12-25 17:26:56, no file changed since)
+== python3 tools/verbs/test_gen.py: exit 0
 45/45 generator cases pass
 
-== python3 tools/verbs/apply_hand.py --check: exit 0 (run of 2026-12-25 17:27:00, no file changed since)
-166 verbs in -μι by their model, 1567 hand groups, 328 single cells, 18 second optative endings, 27 by-forms, 147 tables of attested cells only checked ; problems: 0
+== python3 tools/verbs/apply_hand.py --check: exit 1
+Traceback (most recent call last):
+  File "/tmp/phil/tools/verbs/apply_hand.py", line 58, in <module>
+    cards = SITE()
+  File "/tmp/phil/tools/verbs/apply_hand.py", line 42, in SITE
+    d = json.load(open(f, encoding='utf8'))
+  File "/usr/local/lib/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 427025 (char 427024)
 

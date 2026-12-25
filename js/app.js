@@ -1056,7 +1056,9 @@ function degPick(G, lem, form, parse, nxt) {
   const d = degHere(G, lem, parse); if (!d || !G.deg[lem]) return ['', null];
   let y0 = null; const c = proCell(parse), adv = /(^|· )adverb\b/.test(parse || ''), l = G.deg[lem][d === 's' ? 1 : 0], has = x => { const v = G.tab[degName(x)];
     return !!v && !!form && degCells(v, c, adv).some(w => w.split('/').some(z => degLike(form, z, nxt) && (y0 = z))); };
-  const x = l.find(has); return x ? [x, y0] : [l.length > 1 && form ? '?' : l[0] || '', null];
+  // a crasis (ὤριστε, τοὔλαττον): the form hidden in it, letter for letter after its first vowel; that the card is right is checked by tools/degree_tables.py (crased)
+  const hid = x => { const v = G.tab[degName(x)], b = s => noAcc(degPlain(s)).normalize('NFD').replace(/[\u0313\u0314\u0308]/g, '').normalize('NFC'); return !!v && !!form && degCells(v, c, false).some(w => w.split('/').some(z => b(form).endsWith(b(z).slice(1)) && (y0 = z))); };
+  const x = l.find(/^crasis of /.test(parse || '') ? hid : has); return x ? [x, y0] : [l.length > 1 && form ? '?' : l[0] || '', null];
 }
 function degBoxHTML(id) {
   const S0 = DST[id]; if (!S0) return ''; const { a, form, pron, parse, lem, G } = S0, X = DGT[S.lang] || DGT.en, L = G.deg[lem] || [[], []], A = G.adv[lem] || [[], []], own = degHere(G, lem, parse), pos = a && !G.own[lem];
@@ -1070,7 +1072,7 @@ function degBoxHTML(id) {
   if (T) { if (G.gl[nm]) h += `<p class="dgm"><b lang="grc">${esc(nm)}</b> — ${esc(G.gl[nm][k])}</p>`;
     if (cur[0] === '=') h += `<p class="note">${esc(X.own.replace('{l}', cur.slice(1, cur.indexOf(':'))).replace('{p}', head))}</p>`;
     h += adjParHTML(T, own && !adv && L[own === 's' ? 1 : 0].includes(cur) && S0.pick === cur ? S0.shown : null, false, parse, nm, true); }
-  else if (pos && !cur) h += adjParHTML(a, own ? null : form, pron, parse, lem);
+  else if (pos && !cur) h += adjParHTML(a, own ? null : form, pron, parse, lem, !pron);
   if (form && own && !adv && !S0.shown && S0.pick === cur && cur) h += `<p class="note">${esc(X[T ? 'out' : 'many'])}</p>`;
   if (A.some(x => x.length)) h += `<p class="note">${esc(X.no + (L.some(x => x.length) ? ' ' + X.nn : ''))}</p>`;
   return h;
@@ -1189,7 +1191,7 @@ function adjParHTML(a, form, pron, parse, lem, exact) {
   if (D.some(x => x.some(Boolean))) h += `<table class="adjt"><tr><th>${esc(t().du)}</th>${cols.map(([c]) => `<th>${esc(G[c] || '')}</th>`).join('')}</tr>` + [0, 1].map(k => { const cs = (k ? [1, 2] : [0, 3]).filter(hasCase);
     return `<tr><th>${esc(cs.map(c => t().cases[c]).join(' '))}</th>${cols.map(([cc, g]) => { const w = D[g][k]; if (!w) return '<td>—</td>';
       const gs = genders(cc, g, w, q => D[q][k]), is = cs.map(c => 10 + c), on = pro && !!at && at.n === 'dual' && cs.includes(at.c) && isCol(g) && fits(w);
-      return pro ? `<td class="${on && !mine(w) ? 'me' : ''}">${show(w, gs, is, on)}</td>` : `<td class="${w.split('/').some(x => plainAcc(x) === me) && here('dual', cs, g) ? 'me' : ''}">${artSpan(k ? 'τοῖν' : 'τὼ')}${show(w, gs, is)}</td>`; }).join('')}</tr>`; }).join('') + '</table>';
+      return pro ? `<td class="${on && !mine(w) ? 'me' : ''}">${show(w, gs, is, on)}</td>` : `<td class="${w.split('/').some(x => plainAcc(x) === me) && here('dual', k ? cs : [...cs, 4], g) ? 'me' : ''}">${artSpan(k ? 'τοῖν' : 'τὼ')}${show(w, gs, is)}</td>`; }).join('')}</tr>`; }).join('') + '</table>';
   // words that lack a part of their declension: said in words, not filled up with forms
   if (teon) h += `<p class="note">${esc((DEFECT.teon)[S.lang] || DEFECT.teon.en)}</p>`;
   else if (DEFECT[lem]) h += `<p class="note">${esc(DEFECT[lem][S.lang] || DEFECT[lem].en)}</p>`;

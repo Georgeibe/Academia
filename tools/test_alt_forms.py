@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """alt_forms.py must give the same data on every run (it iterates over sets; python randomises their order).
 Runs it with different hash seeds on a copy of a few texts and compares the files byte for byte. Then a small made-up site: each form of a cell, each gender, by its own mark; then two places of the real data."""
-import json, os, sys, shutil, subprocess, tempfile, hashlib, glob, unicodedata as U
+import json, os, re, sys, shutil, subprocess, tempfile, hashlib, glob, unicodedata as U
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEXTS = ['crito', 'protagoras', 'hippiasmajor', 'cyropaedia-1', 'apology']   # crasis cards with and without the label
 def digest(d):
@@ -12,7 +12,7 @@ def key(s): return U.normalize('NFC', ''.join(c for c in U.normalize('NFD', s.lo
 tmp = tempfile.mkdtemp(prefix='altf_')
 try:
     os.makedirs(os.path.join(tmp, 'tools')); os.makedirs(os.path.join(tmp, 'data'))
-    shutil.copy(os.path.join(ROOT, 'tools', 'alt_forms.py'), os.path.join(tmp, 'tools')); shutil.copy(os.path.join(ROOT, 'tools', 'adj_lemmas.tsv'), os.path.join(tmp, 'tools'))
+    shutil.copy(os.path.join(ROOT, 'tools', 'alt_forms.py'), os.path.join(tmp, 'tools')); shutil.copy(os.path.join(ROOT, 'tools', 'adj_lemmas.tsv'), os.path.join(tmp, 'tools')); shutil.copy(os.path.join(ROOT, 'tools', 'adj_degree.tsv'), os.path.join(tmp, 'tools'))
     for t in TEXTS + ['nouns', 'adjs', 'ptc', 'prons']:
         p = os.path.join(ROOT, 'data', t + '.json')
         if os.path.exists(p): shutil.copy(p, os.path.join(tmp, 'data'))
@@ -53,6 +53,7 @@ try:
         W = [x for x in d['W'] if x[0].lower() == w and d['L'][x[1]][0] == lem]
         if there and not n and not W or not there and n: bad.append(f'{t} {w}: {lem} {n}')
     # no form of another word that its table holds for a model stands in any text of the site
+    DEG = dict(l.split('\t')[:2] for l in open(os.path.join(ROOT, 'tools', 'adj_degree.tsv'), encoding='utf8') if l.strip() and l[0] != '#')      # πρῶτος, ὕστερος: every analysis of them names the degree
     A, N = (json.load(open(os.path.join(ROOT, 'data', x + '.json'), encoding='utf8')) for x in ('adjs', 'nouns')); C = ['nominative', 'genitive', 'dative', 'accusative', 'vocative']; seen = 0
     for f in sorted(glob.glob(os.path.join(ROOT, 'data', '*.json'))):
         d = json.load(open(f, encoding='utf8'))
@@ -62,6 +63,9 @@ try:
         for rows in d['AF'].values():
             for fm, lem, _, ap, src in rows:
                 p = d['AP'][ap][0].split(': '); T_ = {'noun': N, 'adjective': A}.get(p[0])
+                dg = {'c': '(comparative)', 's': '(superlative)'}.get(DEG.get(lem, '')) if p[0] == 'adjective' and src == 't' else None
+                if dg and dg not in p[1]: bad.append(f'{os.path.basename(f)} {fm}: {lem} {p[1]} without its degree {dg}')
+                if len(p) > 1: p[1] = re.sub(r' \((comparative|superlative)\)$', '', p[1])
                 if src != 't' or not T_ or p[1].endswith('common'): continue
                 c, num, g = p[1].split(' '); i = C.index(c) + 5 * (num == 'plural'); v = T_[lem]; k = 'mfn'.index(g[0]); cell = (v[3] if T_ is N else v[k]).split('|')[i].split('/'); low = [x.lower() for x in cell]
                 if fm not in low: bad.append(f'{f} {fm} {lem} {p}: not in its cell'); continue

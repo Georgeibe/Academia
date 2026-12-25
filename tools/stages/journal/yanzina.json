@@ -253,9 +253,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "7387ff5b",
+   "commit": "2b2470e5",
    "data": {
-    "yanzina.json": "c3e7b926c1c3"
+    "yanzina.json": "f7836a4a8dec"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/yanzina/A07.log",
@@ -266,7 +266,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "d51649a00b12",
+   "log_sha": "37b1ca9e8617",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "a07ff96f91a3"
    },
@@ -388,7 +388,7 @@
      "5.9": "cfc66d0fd83e",
      "6.1": "b47cc1b085fe",
      "6.10": "821f846fbd75",
-     "6.11": "de6344b0bda5",
+     "6.11": "0e53c7499108",
      "6.12": "f4a0d9ef6dd3",
      "6.13": "5e78e37be293",
      "6.14": "b2f82d338c19",
@@ -396,7 +396,7 @@
      "6.16": "1bf6fe7c4616",
      "6.17": "c684c12c31ac",
      "6.18": "9143acff5fe3",
-     "6.19": "210b9a0fb7d6",
+     "6.19": "4da308a3e5d3",
      "6.2": "09d05117caa3",
      "6.20": "f930cfed27c7",
      "6.21": "860017780a0f",
@@ -451,7 +451,7 @@
      "8.2": "5568b3ff9a14",
      "8.20": "605ff6f27313",
      "8.21": "62db690255e9",
-     "8.22": "85d193903b6c",
+     "8.22": "02ec666a3477",
      "8.23": "f147a15c555b",
      "8.24": "a69788b8b84e",
      "8.3": "89f173034c24",
@@ -474,7 +474,7 @@
      "9.19": "d4df719263a2",
      "9.2": "f908114f0cdc",
      "9.20": "e6a2b6a4fe83",
-     "9.21": "14efc699a833",
+     "9.21": "acaff8f5c317",
      "9.22": "4cb87e5bb73f",
      "9.23": "eeec2bf5fd13",
      "9.24": "7cd0511b9752",
@@ -1342,35 +1342,35 @@
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
     "tools/provenance.py": "6724d6edb482",
-    "tools/test_provenance.py": "dbb3497343b8"
+    "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 2016,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "05fd9069",
+   "commit": "2b2470e5",
    "data": {
-    "yanzina.json": "c3e7b926c1c3"
+    "yanzina.json": "f7836a4a8dec"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/yanzina/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "550b006dc250",
+    "tools/card_read.py": "e6e03c09110f",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
     "tools/safe_store.py": "41f46c54b504",
     "tools/table_check.py": "9a9b70b8a390",
-    "tools/token_select.py": "7a4419426021",
+    "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "485a1f8c087b",
+   "log_sha": "56b0e0ff6b76",
    "rules": {
     "tools/review_log.tsv": "2fdbf0b17f33"
    },
@@ -1492,7 +1492,7 @@
      "5.9": "cfc66d0fd83e",
      "6.1": "b47cc1b085fe",
      "6.10": "821f846fbd75",
-     "6.11": "de6344b0bda5",
+     "6.11": "0e53c7499108",
      "6.12": "f4a0d9ef6dd3",
      "6.13": "5e78e37be293",
      "6.14": "b2f82d338c19",
@@ -1500,7 +1500,7 @@
      "6.16": "1bf6fe7c4616",
      "6.17": "c684c12c31ac",
      "6.18": "9143acff5fe3",
-     "6.19": "210b9a0fb7d6",
+     "6.19": "4da308a3e5d3",
      "6.2": "09d05117caa3",
      "6.20": "f930cfed27c7",
      "6.21": "860017780a0f",
@@ -1555,7 +1555,7 @@
      "8.2": "5568b3ff9a14",
      "8.20": "605ff6f27313",
      "8.21": "62db690255e9",
-     "8.22": "85d193903b6c",
+     "8.22": "02ec666a3477",
      "8.23": "f147a15c555b",
      "8.24": "a69788b8b84e",
      "8.3": "89f173034c24",
@@ -1578,7 +1578,7 @@
      "9.19": "d4df719263a2",
      "9.2": "f908114f0cdc",
      "9.20": "e6a2b6a4fe83",
-     "9.21": "14efc699a833",
+     "9.21": "acaff8f5c317",
      "9.22": "4cb87e5bb73f",
      "9.23": "eeec2bf5fd13",
      "9.24": "7cd0511b9752",
@@ -1806,15 +1806,15 @@
      "9.9": "7319d20d2137"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "441007 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nprovenance:"
   },
   "A10": {
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "25e3809470bb",
+    "tools/alt_forms.py": "311cd9b5de5a",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
@@ -1826,11 +1826,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 486
+    "syntax": 485
    },
-   "commit": "199e368a",
+   "commit": "2b2470e5",
    "data": {
-    "yanzina.json": "407b4e8192ec"
+    "yanzina.json": "f7836a4a8dec"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/yanzina/A10.log",
@@ -1841,10 +1841,10 @@
    },
    "imports": {
     "tools/mixed_script.py": "c517bc520d0b",
-    "tools/test_alt_forms.py": "50e104571711",
-    "tools/token_select.py": "7a4419426021"
+    "tools/test_alt_forms.py": "051ec11b8c0d",
+    "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "84144406a51a",
+   "log_sha": "d059fa8da04e",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -2162,8 +2162,7 @@
      "πρόξενος": "23cea50adb69",
      "πρόσωπον": "625038fa3f61",
      "πρᾶγμα": "b92ca9ae1106",
-     "πρῶτον": "209e0b631bb9",
-     "πρῶτος": "89d7b2ce330a",
+     "πρῶτον": "ddcfaca0bdeb",
      "πόλει": "12e3b673cb9a",
      "πόνοι": "a2f5f1a5e221",
      "πᾶν": "88cf7d213a53",

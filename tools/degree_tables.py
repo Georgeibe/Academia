@@ -89,10 +89,15 @@ def elided(word, form, nxt=None):
 def like(word, form, nxt=None):
     """the word of the text is this form, capital or not, whole or elided before nxt (μάλιστ’, φίλταθ’ before a rough breathing)"""
     f, c = ne.norm(word).lower(), ne.norm(form).lower(); return f == c or elided(f, c, nxt)
-CRASIS = {'ὁ': 'τθἁ', 'ὦ': 'ὠ', 'καί': 'κχ'}
-def crased(word, first, lemma, forms):
-    """is word the crasis of first (ὁ, ὦ, καί) with one of these forms: the rule of tools/nominal_forms.py (explained), and the letter that this first word leaves (τοὔλαττον, ὤριστε, κἀγαθός)"""
-    return nf.plain(ne.norm(word).lower())[:1] in CRASIS.get(first, ()) and nf.explained(word, lemma, '/'.join(forms)) == 'crasis'
+# what the contraction leaves (Smyth 62, 63, 66, 68): (first word, cell of the article | '', first vowel of the second word, smooth) → the beginning of the crasis; whatever is not named here is refused and has to stand in degree_known.tsv
+CRASIS = {**{('ὁ', c, v): x for c in ('n0', 'n3') for v, x in (('ε', 'τοὐ'), ('ο', 'τοὐ'), ('α', 'τἀ'))}, **{('ὁ', c, v): 'τἀ' for c in ('n5', 'n8') for v in 'αε'}, **{('ὁ', c + '1', v): x for c in 'mn' for v, x in (('ε', 'τοὐ'), ('ο', 'τοὐ'), ('α', 'τἀ'))},
+          **{('ὁ', c + '2', v): x for c in 'mn' for v, x in (('ε', 'τὠ'), ('ο', 'τὠ'), ('α', 'τἀ'))}, ('ὁ', 'm0', 'α'): 'ἁ', ('ὁ', 'm0', 'ε'): 'οὑ', ('ὁ', 'm5', 'α'): 'ἁ', ('ὁ', 'm5', 'ε'): 'οὑ', ('ὦ', 'm4', 'α'): 'ὠ', ('ὦ', 'm4', 'ε'): 'ὠ', ('καί', '', 'α'): 'κἀ', ('καί', '', 'ε'): 'κἀ'}
+def crased(word, first, lemma, forms, cell=''):
+    """is word the crasis of first (ὁ, ὦ, καί) with one of these forms of this cell (m0 … n9): the rule of tools/nominal_forms.py (explained), and besides the vowel of the contraction and every letter after it, ι subscript included (τοὔλαττον, ὤριστε, κἀγαθός)"""
+    w = nf.plain(ne.norm(word).lower())
+    def fits(y):
+        y = nf.plain(ne.norm(y).lower()); b = CRASIS.get((first, cell if first != 'καί' else '', nf.strip(y[:1]))); return '\u0313' in D(y[:1]) and bool(b) and w == b + y[1:]
+    return any(fits(y) for y in forms) and nf.explained(word, lemma, '/'.join(forms)) == 'crasis'
 @functools.lru_cache(None)
 def words():
     """{(lemma, degree, adverb): [nominatives, or adverbs]}, {nominative: table}"""
@@ -111,7 +116,7 @@ def stands(word, l, p, nxt=None):
     for nom in L[l, d, False]:
         for g in ('mf' if c[4] == 'common' else c[4][0] if c[4] else 'mfn'):
             F = [y for y in ae.cells(T[nom], 'mfn'.index(g))[i].split('/') if y]
-            if F and (crased(word, x[1], l, F) if x else any(ne.same(y, word, i, True) or word[-1] in ELI and like(word, y, nxt) for y in F)): return nom
+            if F and (crased(word, x[1], l, F, f'{g}{i}') if x else any(ne.same(y, word, i, True) or word[-1] in ELI and like(word, y, nxt) for y in F)): return nom
     return None
 def stats(T):
     """three units, never to be mixed: cells (one gender, case and number of one table; the dual has five cases, as the marks do), variants (each form that a cell gives: βελτίονα / βελτίω are two), spellings (a different written form of one table, whatever the number of its cells).
@@ -149,11 +154,11 @@ def cards():
         elif not stands(w, l, p, nxt): bad.append((*key, l, p))
     return n, bad, sorted(set(known) - used)
 def expected():
-    """every different adjective card of a comparative or superlative, for the test of js/app.js (degPick): [lemma, word, parse, next word, the nominative of the table it stands in]; in a crasis or a form of degree_known.tsv the site marks nothing: null"""
+    """every different adjective card of a comparative or superlative, for the test of js/app.js (degPick): [lemma, word, parse, next word, the nominative of the table it stands in]; a form of degree_known.tsv stands in none: null"""
     out = {}
     for text, at, k, w, l, p, nxt in degreed():
         if 'adverb' in p: continue
-        out[l, w, p, nxt if w[-1] in ELI else ''] = None if p.startswith('crasis') else stands(w, l, p, nxt)
+        out[l, w, p, nxt if w[-1] in ELI else ''] = stands(w, l, p, nxt)
     return [[*k, v] for k, v in out.items()]
 def main():
     p = os.path.join(R, 'data', 'degs.json')

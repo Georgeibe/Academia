@@ -67,6 +67,7 @@ for lem, n in NOUNS.items():
                 p = st[i:i + 1] == 'p'; o = st[i:i + 1] if not p else n[7][str(i)][k] if n[2] != 'mf' else n[7][str(i)][3 * k + 'mf'.index(g)]; cell = f"noun: {CASES[i % 5]} {'singular' if i < 5 else 'plural'}"
                 add(y, lem, f'{cell} {GEN[g]}', o in FOUND)
                 if p and n[2] == 'mf' and n[7][str(i)][3 * k + 2] in FOUND: add(y, lem, f'{cell} common', True)
+OWNDEG = {r.split('\t')[0]: {'c': ' (comparative)', 's': ' (superlative)'}[r.split('\t')[1]] for r in open(os.path.join(ROOT, 'tools', 'adj_degree.tsv'), encoding='utf8') if r.strip() and r[0] != '#'}      # the table is itself a comparative or superlative (πρῶτος, ὕστερος, ἐλαχύς)
 ADJS = json.load(open(os.path.join(D, 'adjs.json'), encoding='utf8'))
 for lem, a in ADJS.items():
     if a == 'indecl' or not isinstance(a, list): continue
@@ -75,7 +76,7 @@ for lem, a in ADJS.items():
         st = a[3 + k] if isinstance(a[3 + k], str) else ''
         for i, fm in enumerate(a[k].split('|')):
             for j, y in enumerate(fm.split('/')):
-                if y: add(y, lem, f"adjective: {CASES[i % 5]} {'singular' if i < 5 else 'plural'} {GEN[g]}", (a[10][f'{g}{i}'][j] if st[i:i + 1] == 'p' else st[i:i + 1]) in FOUND)
+                if y: add(y, lem, f"adjective: {CASES[i % 5]} {'singular' if i < 5 else 'plural'} {GEN[g]}{OWNDEG.get(lem, '')}", (a[10][f'{g}{i}'][j] if st[i:i + 1] == 'p' else st[i:i + 1]) in FOUND)
 TN = dict(p='present', i='imperfect', f='future', a='aorist', r='perfect', l='pluperfect')
 MD = dict(i='indicative', s='subjunctive', o='optative', m='imperative', n='infinitive')
 PER = ['1st person singular', '2nd person singular', '3rd person singular', '1st person plural', '2nd person plural', '3rd person plural']
