@@ -61,8 +61,8 @@ for lem, n in NOUNS.items():
     for i, fm in enumerate(n[3].split('|')):
         for g in (n[2] if n[2] in ('m', 'f', 'n', 'mf') else ''):   # 'mf': common gender, both readings
             for k, y in enumerate(fm.split('/')):      # p: some forms of the cell, or one gender, are found (tools/noun_evidence.py)
-                o = n[7][str(i)][k] if st[i:i + 1] == 'p' else st[i:i + 1]
-                if y: add(y, lem, f"noun: {CASES[i % 5]} {'singular' if i < 5 else 'plural'} {GEN[g]}", o in ('a', g))
+                o = st[i:i + 1] if st[i:i + 1] != 'p' else n[7][str(i)][k] if n[2] != 'mf' else ''.join(n[7][str(i)][3 * k + j] for j in ('mf'.index(g), 2))
+                if y: add(y, lem, f"noun: {CASES[i % 5]} {'singular' if i < 5 else 'plural'} {GEN[g]}", any(x in 'aus' for x in o))
 ADJS = json.load(open(os.path.join(D, 'adjs.json'), encoding='utf8'))
 for lem, a in ADJS.items():
     if a == 'indecl' or not isinstance(a, list): continue

@@ -377,21 +377,32 @@ async def features(b, vw, name):
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F('φιλόφρων: the table makes the page wider than the screen')
         await pg.screenshot(path=f'/tmp/w9/philophron_{vw[0]}.png') if os.environ.get('SHOT') else None
         await pg.keyboard.press('Escape')
-    # the noun tables: every form of the page is plain, grey or signed as its own mark says (data/nouns.json: a, g, d, p with a mark for each form)
+    # the noun tables: every form of the page has the class and the sign of its own mark (data/nouns.json: a u s d g, p with marks for each form; of a noun of two genders three for each form)
     NN_ = json.load(open(os.path.join(ROOT, 'data', 'nouns.json'), encoding='utf8'))
     def nsaid_(n):
         F_, X_ = n[3].split('|'), n[7] if len(n) > 7 else {}; D_ = (n[5] if len(n) > 5 and n[5] else '|').split('|'); ds_ = n[6] if len(n) > 6 and n[6] else '-----'; pl_ = any(F_[5:]); both_ = any(F_[:5]) and pl_; out = []
-        one = lambda w, s, i: '-' if not w else 'rc' if s in 'gd' else '' if s == 'a' else '/'.join({'a': '', 'g': 'rc', 'm': 'm.', 'f': 'f.'}[x] for x in X_[str(i)])
+        CL_ = {'a': 'at', 'u': 'au', 's': 'sb', 'd': 'di', 'g': 'rc'}; SG_ = {'s': 'tb.', 'd': 'dict.'}
+        def form_(y, k):
+            if len(k) == 1: return (y, CL_[k], SG_.get(k, ''))
+            m, f, c = k; best = min(k, key='ausdg'.index)
+            if best in 'gd' or m == f == best: return (y, CL_[best], SG_.get(best, ''))
+            L_ = [(c, 'm./f.?')] * (c == best and best not in (m, f)) + [(q, g) for q, g in ((m, 'm.'), (f, 'f.')) if q != 'g']; return (y, CL_[best], ' '.join(g + (' tb.' if q == 's' else '') for q, g in L_))
+        def one(w, s, i):
+            if not w: return []
+            Y = w.split('/'); z = 3 if n[2] == 'mf' else 1; return [list(form_(y, s if s != 'p' else X_[str(i)][z * j:z * j + z])) for j, y in enumerate(Y)]
         W = [D_[int(c in (1, 2))] for c in range(5)]; W = [w if w and (ds_[c] != 'g' or both_ and (F_[c] or F_[c + 5])) else '' for c, w in enumerate(W)]
         for c in range(5): out += [one(F_[c], n[4][c], c)] + ([one(F_[c + 5], n[4][c + 5], c + 5)] if pl_ else []) + ([one(W[c], ds_[c], 10 + c)] if any(W) else [])
         return out
     nseen_ = await pg.evaluate('''T => Object.fromEntries(Object.entries(T).map(([l, n]) => { const d = document.createElement('div'); d.innerHTML = paradigmHTML(n, '');
-        return [l, { c: [...d.querySelectorAll('td')].map(x => { if (x.textContent === '—') return '-'; if (x.classList.contains('rc')) return 'rc'; if (!x.classList.contains('pt') && !x.querySelector('span.rc, sup')) return '';
-            const y = x.cloneNode(true); y.querySelectorAll('.art').forEach(a => a.remove()); return y.innerHTML.trim().split(/\\/(?!span|sup)/).map(p => /class="rc"/.test(p) ? 'rc' : (/<sup[^>]*>([^<]*)/.exec(p) || ['', ''])[1]).join('/'); }), n: [...d.querySelectorAll('.note')].map(x => x.textContent).join(' ') }]; }))''', {l: n for l, n in NN_.items() if n[1] != 'indecl'})
+        return [l, { c: [...d.querySelectorAll('td')].map(x => [...x.children].filter(e => e.matches('span.at,span.au,span.sb,span.di,span.rc')).map(e => [e.textContent, e.className, e.nextElementSibling && e.nextElementSibling.matches('sup.ev') ? e.nextElementSibling.textContent : ''])),
+            n: [...d.querySelectorAll('.note')].map(x => x.className.replace('note ev-', '')).join('') }]; }))''', {l: n for l, n in NN_.items() if n[1] != 'indecl'})
     bad_ = [(l, nseen_[l]['c'], nsaid_(NN_[l])) for l in nseen_ if nseen_[l]['c'] != nsaid_(NN_[l])]
     if bad_: F(f'noun tables whose page does not say what the data say: {len(bad_)}, {bad_[:2]}')
-    if sum('m.' in x or 'f.' in x for l in nseen_ for x in nseen_[l]['c']) < 20: F('nouns of two genders: no cell says in which gender it was found')
-    nb_ = [l for l in nseen_ if any('rc' in x for x in nseen_[l]['c']) and 'reconstructed' not in nseen_[l]['n'] and 'd' not in NN_[l][4]]
+    al_ = [(l, x) for l in nseen_ for t_ in nseen_[l]['c'] for x in t_]
+    for w_, sg_, least_ in (('sb', 'tb.', 500), ('di', 'dict.', 5), ('au', '', 1500), ('at', 'm./f.?', 1), ('at', 'm.', 5)):
+        if sum(x[1] == w_ and (x[2] == sg_) for _, x in al_) < least_: F(f'noun tables: fewer than {least_} forms of class {w_} with the sign {sg_!r}')
+    if any(x[1] in ('sb', 'di') and not x[2] for _, x in al_): F('a form of a study book or a dictionary is told by its colour alone')
+    nb_ = [l for l in nseen_ if any((k_ in nseen_[l]['n']) != any(x[1] == c_ for t_ in nseen_[l]['c'] for x in t_) for k_, c_ in (('g', 'rc'), ('d', 'di')))]
     if nb_: F(f'grey forms without the note under the table: {nb_[:5]}')
     # which of two forms of a cell is marked (proForm): by rules for the very lemma, never by cutting off letters; null = the whole cell
     PF = [('ἔμοιγε', 'ἐγώ', 'ἐμοί/μοι', 'ἐμοί'), ('ἔμοιγ’', 'ἐγώ', 'ἐμοί/μοι', 'ἐμοί'), ('ἔμεγε', 'ἐγώ', 'ἐμέ/με', 'ἐμέ'), ('κἄμ’', 'ἐγώ', 'ἐμέ/με', 'ἐμέ'), ('σοίγε', 'σύ', 'σοί/σοι', 'σοί'), ('σὲ', 'σύ', 'σέ/σε', 'σέ'), ('σε', 'σύ', 'σέ/σε', 'σε'), ('σ’', 'σύ', 'σέ/σε', None), ('τοι', 'σύ', 'σοί/σοι', None),

@@ -113,7 +113,10 @@ main.read{padding-top:18px;padding-bottom:260px}
 #card .pd th{font:600 12px/1.2 system-ui,sans-serif;opacity:.7;text-align:left;padding:4px 14px 4px 0}
 #card .pd td{padding:3px 18px 3px 0}
 #card .pd td.rc{opacity:.5;font-style:italic}
-.pd td.pt span.rc,.lexnoun td.pt span.rc{opacity:.5;font-style:italic}
+.pd td span.rc,.lexnoun td span.rc,.pd span.di,.lexnoun span.di{opacity:.5;font-style:italic}
+.pd span.au,.lexnoun span.au{text-decoration:underline dotted 1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent)}
+.lexnoun span.sb{color:light-dark(#835400,#d6ab62)}
+.pd span.sb{color:#d6ab62}
 .pd sup.ev,.lexnoun sup.ev{font:italic 10px/1 system-ui,sans-serif;opacity:.75;margin-left:2px;white-space:nowrap}
 #card .pd .art{opacity:.6;font-style:normal}
 #card .pd td.me,.adjt span.me{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}

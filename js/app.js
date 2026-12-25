@@ -141,7 +141,7 @@ const T = {
     lib_p: 'Tap any word to see its dictionary form, meaning and full parsing. Verbs are coloured by tense. Translations can be shown under each section.',
     open: 'Read', soon: 'Coming soon', how_h: 'How to read',
     how_p: 'Underlined words are finite verbs; participles and infinitives have their own markings (bold italic and dotted underline by default — you can change them with the ⚙ button). The colour shows the tense; tap a colour to switch it off. Use the language switch at the top for English or Russian meanings.',
-    decl: ['', '1st declension', '2nd declension', '3rd declension'], decl_att: '2nd declension, Attic', like: 'like', stem: 'stem in', gend: { m: 'masculine', f: 'feminine', n: 'neuter', mf: 'masculine or feminine' }, par: 'Declension table', unpar: 'Hide table', cases: ['Nom.', 'Gen.', 'Dat.', 'Acc.', 'Voc.'], sg: 'Singular', pl: 'Plural', du: 'Dual', recon: 'Grey forms are not found in the corpus and are reconstructed from the pattern.', dictf: 'The nominative singular is not found in the corpus; it is taken from the dictionary heading.',
+    decl: ['', '1st declension', '2nd declension', '3rd declension'], decl_att: '2nd declension, Attic', like: 'like', stem: 'stem in', gend: { m: 'masculine', f: 'feminine', n: 'neuter', mf: 'masculine or feminine' }, par: 'Declension table', unpar: 'Hide table', cases: ['Nom.', 'Gen.', 'Dat.', 'Acc.', 'Voc.'], sg: 'Singular', pl: 'Plural', du: 'Dual', recon: 'Grey forms are not found in the corpus and are reconstructed from the pattern.',
     fs: 'Text size', fsDn: 'Smaller text', fsUp: 'Larger text',
     marks: 'Marking of participles and infinitives', ptc: 'Participles', inf: 'Infinitives', sty: { bi: 'bold italic', it: 'italic', dot: 'dotted underline', dash: 'dashed underline', wavy: 'wavy underline', dbl: 'double underline', over: 'line above', box: 'frame', strike: 'strikethrough' },
     bm: 'Bookmark', bm_set: w => `Bookmark saved: ${w}`, bm_del: 'Bookmark removed', bm_cont: 'Continue reading', back: '← Library', tense: { P: 'Present', I: 'Imperfect', F: 'Future', A: 'Aorist', X: 'Perfect', Y: 'Pluperfect' },
@@ -169,7 +169,7 @@ const T = {
     lib_p: 'Нажмите на любое слово, чтобы увидеть его словарную форму, значение и полный разбор. Глаголы окрашены по времени. Перевод можно показать под каждым разделом.',
     open: 'Читать', soon: 'Скоро', how_h: 'Как читать',
     how_p: 'Подчёркнуты личные формы глагола; у причастий и инфинитивов своё обозначение (по умолчанию жирный курсив и пунктирное подчёркивание — его можно поменять кнопкой ⚙). Цвет показывает время; нажмите на цвет, чтобы его отключить. Переключатель языка вверху меняет значения слов на английские или русские.',
-    decl: ['', 'I склонение', 'II склонение', 'III склонение'], decl_att: 'II аттическое склонение', like: 'как', stem: 'основа на', gend: { m: 'муж. р.', f: 'жен. р.', n: 'ср. р.', mf: 'муж. или жен. р.' }, par: 'Парадигма', unpar: 'Скрыть парадигму', cases: ['Им.', 'Род.', 'Дат.', 'Вин.', 'Зват.'], sg: 'Ед. ч.', pl: 'Мн. ч.', du: 'Дв. ч.', recon: 'Серым — формы, которых нет в корпусе; они восстановлены по образцу.', dictf: 'Именительный ед. ч. в корпусе не встречается; он взят из словарного заглавия.',
+    decl: ['', 'I склонение', 'II склонение', 'III склонение'], decl_att: 'II аттическое склонение', like: 'как', stem: 'основа на', gend: { m: 'муж. р.', f: 'жен. р.', n: 'ср. р.', mf: 'муж. или жен. р.' }, par: 'Парадигма', unpar: 'Скрыть парадигму', cases: ['Им.', 'Род.', 'Дат.', 'Вин.', 'Зват.'], sg: 'Ед. ч.', pl: 'Мн. ч.', du: 'Дв. ч.', recon: 'Серым — формы, которых нет в корпусе; они восстановлены по образцу.',
     fs: 'Размер шрифта', fsDn: 'Мельче', fsUp: 'Крупнее',
     marks: 'Обозначение причастий и инфинитивов', ptc: 'Причастия', inf: 'Инфинитивы', sty: { bi: 'жирный курсив', it: 'курсив', dot: 'пунктир снизу', dash: 'штрихи снизу', wavy: 'волна снизу', dbl: 'двойная линия', over: 'линия сверху', box: 'рамка', strike: 'зачёркивание' },
     bm: 'Закладка', bm_set: w => `Закладка сохранена: ${w}`, bm_del: 'Закладка убрана', bm_cont: 'Продолжить чтение', back: '← Библиотека', tense: { P: 'Настоящее', I: 'Имперфект', F: 'Будущее', A: 'Аорист', X: 'Перфект', Y: 'Плюсквамперфект' },
@@ -197,7 +197,7 @@ const T = {
     lib_p: 'დააჭირეთ ნებისმიერ სიტყვას და ნახავთ მის ლექსიკონურ ფორმას, მნიშვნელობასა და სრულ გრამატიკულ ანალიზს. ზმნები დროების მიხედვით არის გაფერადებული. ყოველი მონაკვეთის ქვეშ შეგიძლიათ თარგმანის ჩვენება.',
     open: 'კითხვა', soon: 'მალე', how_h: 'როგორ ვიკითხოთ',
     how_p: 'ხაზგასმულია ზმნის პირიანი ფორმები; მიმღეობებსა და ინფინიტივებს საკუთარი აღნიშვნა აქვთ (ნაგულისხმევად მუქი დახრილი და წერტილოვანი ხაზი — შეგიძლიათ შეცვალოთ ⚙ ღილაკით). ფერი დროს აჩვენებს; ფერზე დაჭერით მას გამორთავთ.',
-    decl: ['', 'I ბრუნება', 'II ბრუნება', 'III ბრუნება'], decl_att: 'II ატიკური ბრუნება', like: 'როგორც', stem: 'ფუძე', gend: { m: 'მამრ.', f: 'მდედრ.', n: 'საშ.', mf: 'მამრ. ან მდედრ. სქ.' }, par: 'პარადიგმა', unpar: 'პარადიგმის დამალვა', cases: ['სახ.', 'ნათ.', 'მიც.', 'ბრალდ.', 'წოდ.'], sg: 'მხ.', pl: 'მრ.', du: 'ორობ.', recon: 'ნაცრისფრად — კორპუსში დაუდასტურებელი, ნიმუშით აღდგენილი ფორმები.', dictf: 'მხოლობითის სახელობითი კორპუსში არ გვხვდება; აღებულია ლექსიკონის სათაურიდან.',
+    decl: ['', 'I ბრუნება', 'II ბრუნება', 'III ბრუნება'], decl_att: 'II ატიკური ბრუნება', like: 'როგორც', stem: 'ფუძე', gend: { m: 'მამრ.', f: 'მდედრ.', n: 'საშ.', mf: 'მამრ. ან მდედრ. სქ.' }, par: 'პარადიგმა', unpar: 'პარადიგმის დამალვა', cases: ['სახ.', 'ნათ.', 'მიც.', 'ბრალდ.', 'წოდ.'], sg: 'მხ.', pl: 'მრ.', du: 'ორობ.', recon: 'ნაცრისფრად — კორპუსში დაუდასტურებელი, ნიმუშით აღდგენილი ფორმები.',
     fs: 'შრიფტის ზომა', fsDn: 'უფრო პატარა', fsUp: 'უფრო დიდი',
     marks: 'მიმღეობებისა და ინფინიტივების აღნიშვნა', ptc: 'მიმღეობები', inf: 'ინფინიტივები', sty: { bi: 'მუქი დახრილი', it: 'დახრილი', dot: 'წერტილოვანი ხაზი', dash: 'წყვეტილი ხაზი', wavy: 'ტალღოვანი ხაზი', dbl: 'ორმაგი ხაზი', over: 'ხაზი ზემოთ', box: 'ჩარჩო', strike: 'გადახაზვა' },
     bm: 'სანიშნე', bm_set: w => `სანიშნე შენახულია: ${w}`, bm_del: 'სანიშნე წაშლილია', bm_cont: 'კითხვის გაგრძელება', back: '← ბიბლიოთეკა', tense: { P: 'აწმყო', I: 'იმპერფექტი', F: 'მყოფადი', A: 'აორისტი', X: 'პერფექტი', Y: 'პლუსკვამპერფექტი' },
@@ -1045,6 +1045,14 @@ const SHARED = {
   c: { en: 'A small case name after a form of the dual: found in the corpus only in that case; for the other case it is reconstructed.', ru: 'Маленькое название падежа после формы двойственного числа: в корпусе найдена только в этом падеже, для другого восстановлена.', ka: 'ორობითის ფორმის შემდეგ პატარა ბრუნვის სახელი: კორპუსში მხოლოდ ამ ბრუნვაში დასტურდება, მეორისთვის აღდგენილია.' },
   gc: { en: 'A small gender or case after a form: found in the corpus only there; for the other gender or case it is reconstructed.', ru: 'Маленькое обозначение рода или падежа после формы: в корпусе найдена только там, для другого рода или падежа восстановлена.', ka: 'ფორმის შემდეგ სქესის ან ბრუნვის პატარა აღნიშვნა: კორპუსში მხოლოდ იქ დასტურდება, დანარჩენისთვის აღდგენილია.' },
   one: { en: 'm./f.: one form; the sources of the parses do not tell the two genders apart.', ru: 'м./ж.: одна форма; источники разборов не различают здесь мужской и женский род.', ka: 'მამრ./მდედრ.: ერთი ფორმა; გარჩევის წყაროები აქ სქესს არ განასხვავებს.' } };
+// signs of the noun tables (EDITORIAL.md §16): the colour is never the only one
+const EVS = {
+  en: { s: 'tb.', d: 'dict.', mf: 'm./f.?', uw: 'Dotted', un: '* line: found in an ancient text, but the parse is automatic and was not read.', sw: 'Ochre', sn: '* with “tb.”: found only in a textbook of the site, in no ancient text; the sentence may be its author’s own.',
+        dn: '“dict.”: found in no text; this form is given by a dictionary.', mn: '“m.” or “f.”: found in that gender; “m./f.?”: found, but the source does not tell the gender, so neither is proved.' },
+  ru: { s: 'уч.', d: 'сл.', mf: 'м./ж.?', uw: 'Пунктир', un: '*: форма найдена в античном тексте, но разбор автоматический и не проверен.', sw: 'Охристым', sn: '* и пометой «уч.» — форма найдена только в учебнике, не в античном тексте; фразу мог составить сам автор учебника.',
+        dn: '«сл.» — в текстах не найдена; эту форму приводит словарь.', mn: '«м.» или «ж.» — найдена именно в этом роде; «м./ж.?» — найдена, но источник не указывает род, и ни один из двух не доказан.' },
+  ka: { s: 'სახ.', d: 'ლექს.', mf: 'მამრ./მდედრ.?', uw: 'წერტილოვანი', un: '* ხაზი: ფორმა დასტურდება ანტიკურ ტექსტში, მაგრამ გარჩევა ავტომატურია და შეუმოწმებელი.', sw: 'ოქრისფერი', sn: '* და „სახ.“: ფორმა მხოლოდ სახელმძღვანელოშია, ანტიკურ ტექსტში არა; წინადადება შესაძლოა თვით ავტორს ეკუთვნოდეს.',
+        dn: '„ლექს.“: ტექსტებში არ დასტურდება; ამ ფორმას ლექსიკონი იძლევა.', mn: '„მამრ.“ ან „მდედრ.“: დასტურდება სწორედ ამ სქესში; „მამრ./მდედრ.?“: დასტურდება, მაგრამ წყარო სქესს არ მიუთითებს და არც ერთი არ მტკიცდება.' } };
 const INDECL = { en: 'Indeclinable.', ru: 'Не склоняется.', ka: 'არ იბრუნვის.' };
 // a pronoun (data/prons.json, and the entries of data/adjs.json that have a dual in a[7]: οὐδείς, ἕτερος …) has no article in its table; the form of the card is marked in its own cell,
 // the one its parse names, and nowhere else (τούτου masculine is not τούτου neuter); a[7] = [m, f, n: 'nom.-acc.|gen.-dat.'], a[8] = their status
@@ -1489,23 +1497,26 @@ function paradigmHTML(n0, form0) {
   const F = n[3].split('|'), st = n[4], me = form ? plainAcc(form) : null;
   const hasPl = F.slice(5).some(Boolean);
   const A = n[2] === 'mf' ? ART.m.map((x, i) => x === ART.f[i] ? x : `${x}/${ART.f[i]}`) : ART[n[2]], art = i => A ? artSpan(A[i]) : '';
-  // p = only some of the forms of the cell are found, or a noun of two genders in one of them: n[7] = {cell: a mark for each form}; m, f = found in that gender only
-  const X = n[7] || {}, GS = GSH[S.lang] || GSH.en;
-  const parts = (w, i) => { const o = X[i] || ''; return w.split('/').map((y, k) => o[k] === 'g' ? `<span class="rc">${esc(y)}</span>` : o[k] === 'm' || o[k] === 'f' ? `${esc(y)}<sup class="ev">${esc(GS[o[k]])}</sup>` : esc(y)).join('/'); };
-  const mfx = i => /[mf]/.test(X[i] || '');
-  const cell = i => F[i] ? `<td class="${st[i] === 'g' || st[i] === 'd' ? 'rc' : st[i] === 'p' ? 'pt' : ''}${F[i].split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${art(i)}${st[i] === 'p' ? parts(F[i], i) : esc(F[i])}</td>` : '<td>—</td>';
+  // what is known of a form (tools/noun_evidence.py): a = ancient text, parse checked; u = ancient text, automatic parse; s = only a study book; d = only a dictionary; g = the pattern.
+  // p = the forms of the cell differ, or the genders of a noun of two: n[7] = {cell: a mark for each form, or three for each: masculine, feminine, gender not told}. Every mark but a and g has a sign of its own beside the colour
+  const X = n[7] || {}, GS = GSH[S.lang] || GSH.en, ES = EVS[S.lang] || EVS.en, mf = n[2] === 'mf', used = new Set(), CL = { a: 'at', u: 'au', s: 'sb', d: 'di', g: 'rc' };
+  const say = (y, k, g) => { used.add(k); if (g) used.add('m'); const u = [k === 's' || k === 'd' ? ES[k] : '', g].filter(Boolean).join(' '); return `<span class="${CL[k]}">${esc(y)}</span>${u ? `<sup class="ev">${esc(u)}</sup>` : ''}`; };
+  // two genders: the word has the class of its best evidence; beside it each gender that is proved, in the class of its own evidence, and "m./f.?" where the best evidence does not tell the gender
+  const two = (y, o) => { const [m, f, c] = o, R = 'ausdg', k = [...R].find(x => o.includes(x)); if (k === 'g' || k === 'd' || m === f && m === k) return say(y, k, '');
+    const lab = (q, z) => { used.add(q); return `<span class="${CL[q]}">${esc(z + (q === 's' ? ' ' + ES.s : ''))}</span>`; }; used.add(k).add('m');
+    return `<span class="${CL[k]}">${esc(y)}</span><sup class="ev">${[c === k && m !== k && f !== k ? lab(c, ES.mf) : '', m !== 'g' ? lab(m, GS.m) : '', f !== 'g' ? lab(f, GS.f) : ''].filter(Boolean).join(' ')}</sup>`; };
+  const forms = (w, i, k) => w.split('/').map((y, j) => k !== 'p' ? say(y, k, '') : mf ? two(y, X[i].slice(3 * j, 3 * j + 3)) : say(y, X[i][j], '')).join('/');
+  const cell = i => F[i] ? `<td class="${F[i].split('/').some(x => plainAcc(x) === me) ? 'me' : ''}">${art(i)}${forms(F[i], i, st[i])}</td>` : '<td>—</td>';
   // a model dual (grey) only where the noun has both numbers, and in a case that the table has: not for Ἅιδης or δικαιότης; a dual that is attested, or that stands in the text, is always shown
   const ds = n[6] || '', dI = [0, 1, 1, 0, 0], both = F.slice(0, 5).some(Boolean) && hasPl, D0 = n[5] ? n[5].split('|') : [];
   const dst = c => ds.length === 5 ? ds[c] : ds[dI[c]];
   const dw = c => { const w = D0[dI[c]]; return w && (dst(c) !== 'g' || plainAcc(w) === me || both && (F[c] || F[c + 5])) ? w : ''; };
   const DU = [0, 1, 2, 3, 4].some(dw);
-  const dcell = c => { const w = dw(c); return w ? `<td class="${dst(c) === 'g' ? 'rc' : ''}${plainAcc(w) === me ? ' me' : ''}">${artSpan(c === 4 ? 'ὦ' : dI[c] ? 'τοῖν' : 'τὼ')}${dst(c) === 'p' ? parts(w, 10 + c) : esc(w)}</td>` : '<td>—</td>'; };
+  const dcell = c => { const w = dw(c); return w ? `<td class="${plainAcc(w) === me ? 'me' : ''}">${artSpan(c === 4 ? 'ὦ' : dI[c] ? 'τοῖν' : 'τὼ')}${forms(w, 10 + c, dst(c))}</td>` : '<td>—</td>'; };
   let h = `<table><tr><th></th><th>${esc(t().sg)}</th>${hasPl ? `<th>${esc(t().pl)}</th>` : ''}${DU ? `<th>${esc(t().du)}</th>` : ''}</tr>`;
   for (let c = 0; c < 5; c++) h += `<tr><th>${esc(t().cases[c])}</th>${cell(c)}${hasPl ? cell(c + 5) : ''}${DU ? dcell(c) : ''}</tr>`;
   h += '</table>';
-  if (/class="rc/.test(h) && (st.includes('g') || [0, 1, 2, 3, 4].some(c => dw(c) && 'gp'.includes(dst(c))) || /<span class="rc/.test(h))) h += `<p class="note">${esc(t().recon)}</p>`;
-  if (Object.keys(X).some(i => mfx(i) && (i < 10 || dw(i - 10)))) h += `<p class="note">${esc(SHARED.g[S.lang] || SHARED.g.en)}</p>`;
-  if (st.includes('d')) h += `<p class="note">${esc(t().dictf)}</p>`;
+  for (const k of 'usdgm') if (used.has(k)) h += `<p class="note ev-${k}">${k === 'g' ? esc(t().recon) : k === 'u' ? ES.un.replace('*', `<span class="au">${esc(ES.uw)}</span>`) : k === 's' ? ES.sn.replace('*', `<span class="sb">${esc(ES.sw)}</span>`) : esc(ES[k + 'n'])}</p>`;
   return h;
 }
 function hide() { cxMark(false); idmMark([]); $('card').classList.remove('on'); if (sel) sel.classList.remove('sel'); sel = null; }

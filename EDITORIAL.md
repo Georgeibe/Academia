@@ -246,7 +246,20 @@ Kept apart, and named by its own word in every table of evidence and report; the
 | known to a morphological analyser | Morpheus, Lemming: a program that makes forms by rule. It supports a form, it does not attest it; its silence is no proof of an error |
 | unconfirmed proposal of an AI | said so; never entered as a decision with a source |
 
-- In the tables of nouns each cell, each form in a cell, each case of the dual and each gender of a noun of two genders needs its own evidence (`tools/noun_evidence.py`; 25 December 2026): a neuter accusative does not attest the nominative, a nominative not the vocative. A namesake is the same name; another word of the same letters is not the same noun. An automatic tag is evidence only where the form fits one cell of one word, else the sentence is read.
+- In the tables of nouns each cell, each form in a cell, each case of the dual and each gender of a noun of two genders needs its own evidence (`tools/noun_evidence.py`; 25 December 2026): a neuter accusative does not attest the nominative, a nominative not the vocative. A source that does not tell the gender (παῖδες "common") proves the form, but neither the masculine nor the feminine.
+- **Where a form is found and how sure its parse is are two questions** (owner, 25 December 2026). The noun tables show five states, each with a sign besides its colour, never a colour alone:
+
+| state | sign on the page | what it needs |
+|---|---|---|
+| ancient text, parse checked | plain | a card of an ancient work of the site; a sentence of GLAUx annotated by hand; or a sentence of GLAUx read for this very claim (an AI's reading, recorded as such) |
+| ancient text, automatic parse | dotted line | the tag of GLAUx only. It is no checked parse, and no reading is claimed |
+| study book only | ochre, «уч.» / "tb." | Rouse, Cherny, Kühner, White: the sentence may be the author's own. Kept, never deleted, never called ancient |
+| dictionary only | grey, «сл.» / "dict." | this very form stands in the entry; it says nothing of another form of the same cell |
+| model | grey | the pattern. Absence from the texts at hand is no reason to remove or change a right form |
+
+- A study book that quotes an identified ancient place counts as that ancient text only after comparison: Yanzina's phrases without ⚠, and the words in `tools/noun_quotations.tsv`. There the word itself and at least five words in a row with it must be the same in the named place, so the form is attested there even if the book shortened the rest of the sentence; a word in a part that the book changed stays with the book, and so does a stock phrase.
+- A name and a common noun are two words (Κῦρος, κῦρος). A capital counts as that of a common noun only at the beginning of a sentence, a speech or a quotation. A namesake is the same name.
+- Another word of the same letters is another noun. Where LSJ has homonyms (`tools/noun_homonyms.tsv`) and the site has one entry, a word of GLAUx counts only after it was read for its meaning, whoever annotated its case: κόροι in Plato's Laws 794c are boys, not surfeits.
 - A source that cannot be opened is reported as not accessible; the question stays open or BLOCKED. No paragraph number, page or entry is ever supplied by guess.
 - A line that cites a source not opened says so («not opened»), or does not cite it.
 - An OCR text of a page is read for finding, not for proof (§4, `references/textual-criticism.md`).

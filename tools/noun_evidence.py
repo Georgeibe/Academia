@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 """What is found of each form in the noun tables (data/nouns.json), by the strict rule of EDITORIAL.md §16: a form is shown plain only if this very noun has this very form in this very cell (number, case, gender)
 in a text: a card of the site, or a word of the Attic prose of GLAUx outside the works of the site (tools/noun_att.json.gz). The same letters in another case, number or gender, or of another word, prove nothing.
-One mark for a cell: a = every form of the cell is found, g = none, p = some; a form found nowhere stays in the table, grey. d = found in no text, but given by a dictionary (tools/noun_dict_forms.tsv).
+Two things are told apart: where the form is found, and how sure its parse is. One mark for a form:
+  a  an ancient text, the parse checked: a card of an ancient work of the site; a sentence of GLAUx annotated by hand; a sentence of GLAUx read by an AI (tools/noun_evidence_read.tsv)
+  u  an ancient text, but only the automatic parse of GLAUx, read by nobody
+  s  only a study book of the site (Rouse, Cherny, Kühner, White): the sentence may be the author's own. A quotation compared with an edition of the ancient author (Yanzina, all phrases without ⚠; tools/noun_quotations.tsv) is an ancient text
+  d  no text, but this very form stands in a dictionary (tools/noun_dict_forms.tsv)
+  g  the pattern only; a form found nowhere stays in the table
+The mark of a cell is that of its forms; p = they differ, then the last field has the mark of each.
 Entry: [declension, model, gender, ten cells, ten marks, dual 'nom.acc.voc.|gen.dat.', five marks nom gen dat acc voc, {cell 0-14: one mark for each form in it}]; the last field only where a mark is p.
-Nouns of two genders (mf): in the last field m = found as a masculine only, f = as a feminine only, a = both; found in one is p.
+Nouns of two genders (mf): in the last field three marks for each form: as a masculine, as a feminine, and where the source does not tell the gender (παῖδες "common"), which proves neither of the two.
+A homonym in LSJ (tools/noun_homonyms.tsv; κόρος "satiety" and "boy") for which the site has no two words: GLAUx has one lemma for all its meanings, so its word counts only after it was read in its sentence.
 usage: noun_evidence.py            write the marks (run last after any change of the tables; tools/nominal_tables.py takes the marks from here)
        noun_evidence.py --check    exit 1 when a mark is not the one the evidence gives now
        noun_evidence.py --list LEMMA"""
@@ -20,24 +27,54 @@ def lemma_names(l): return [re.sub('[¹²³⁴]', '', l), *other().get(l, ())]
 def norm(s):
     """acute for grave; one accent (the second comes from an enclitic, Smyth 183); no capital at the beginning of a sentence is taken away: a name and a common noun are two words"""
     s = D(s).replace('\u0300', '\u0301'); p = [i for i, c in enumerate(s) if c in '\u0301\u0342']; return nfc(s[:p[1]] + s[p[1] + 1:] if len(p) > 1 else s)
-def same(cell, form, i):
-    """is this word of a text this form of the table: accent, breathing, letters. A capital may be that of a sentence; movable ν only in the dative plural in -σι (Smyth 134); an elided word proves no full form"""
-    f, c = norm(form), norm(cell)
-    if f == c or i == 7 and c.endswith('ι') and f == c + 'ν': return True
-    return c[:1] == c[:1].lower() and f[:1] != f[:1].lower() and (g := nfc(D(f)[:1].lower() + D(f)[1:])) is not None and (g == c or i == 7 and c.endswith('ι') and g == c + 'ν')
+def same(cell, form, i, card=False):
+    """is this word of a text this form of the table: accent, breathing, letters. Movable ν only in the dative plural in -σι (Smyth 134); an elided word proves no full form. A name and a common noun are two words:
+    a capital of the text stands for a small letter of the table only on a card, whose lemma was read and whose capital is that of a sentence (cards()); never in GLAUx, never the other way round"""
+    f, c = norm(form), norm(cell); eq = lambda f: f == c or i == 7 and c.endswith('ι') and f == c + 'ν'
+    return eq(f) or card and c[:1] == c[:1].lower() and f[:1] != f[:1].lower() and eq(nfc(D(f)[:1].lower() + D(f)[1:]))
+def starts(before):
+    """does a sentence begin after these words"""
+    b = before.rstrip(' \n«“"(—–‘[<†⟨'); return not b or b[-1] in '.;·:!?…'
+STUDY = ('rouse', 'cherny-1', 'cherny-2', 'cherny-3', 'kuehner', 'white', 'yanzina')
+@functools.lru_cache(None)
+def unchecked_phrases():
+    """Yanzina's phrases whose Greek could not be compared with an edition (⚠ under the phrase): [(lesson, number)]"""
+    P = json.load(open(os.path.join(R, 'tools', 'yanzina', 'phrases.json'), encoding='utf8'))['lessons']; return [(l, x[0]) for l, v in P.items() for x in v if not x[3]]
+def compared(text, page, section):
+    """is this section of a study text the quotation of a named ancient place that was compared with an edition"""
+    return text == 'yanzina' and (str(page), section) not in unchecked_phrases()
+@functools.lru_cache(None)
+def quoted():
+    """tools/noun_quotations.tsv: single words of the other study books that stand in a quotation of a named ancient place, compared: (text, word number, form)"""
+    return {(r[0], int(r[1]), r[2]) for r in ROW('noun_quotations.tsv')}
+@functools.lru_cache(None)
+def spoken():
+    """tools/noun_capitals.tsv: cards of a common noun with a capital inside a sentence because a speech or a quotation opens there (τὸ Ἐγγύη πάρα δ’ ἄτη): (text, word number, form)"""
+    return {(r[0], int(r[1]), r[2]) for r in ROW('noun_capitals.tsv')}
 @functools.lru_cache(None)
 def cards():
-    """(lemma, cell 0-14) → {(form, gender or '-')} from the cards of the site; a card in crasis has another form and proves none"""
+    """(lemma, cell 0-14) → {(form, gender or '-', a | u | s)} from the cards of the site; a card in crasis has another form and proves none. A small-letter lemma with a capital inside a sentence (Νύμφαις, Θεῶν Ὄχημα) is
+    used as a name and proves no form of the common noun"""
     O = collections.defaultdict(collections.Counter)
     for f in sorted(glob.glob(os.path.join(R, 'data', '*.json'))):
-        d = json.load(open(f, encoding='utf8'))
+        d = json.load(open(f, encoding='utf8')); text = os.path.basename(f)[:-5]
         if not (isinstance(d, dict) and 'W' in d and 'P' in d): continue
         K = {}
         for i, p in enumerate(d['P']):
             m = re.match(r'noun: (\w+) (singular|plural|dual)(?: \(dualis\))?(?: (masculine|feminine|neuter|common))?$', p[0])
             if m and m[1] in CASE: K[i] = (CASE.index(m[1]) + {'singular': 0, 'plural': 5, 'dual': 10}[m[2]], {'c': '-'}.get((m[3] or '-')[0], (m[3] or '-')[0]))
-        for w in d['W']:
-            if w[1] is not None and w[2] in K: O[d['L'][w[1]][0], K[w[2]][0]][nfc(w[0]), K[w[2]][1]] += 1
+        for page, secs in (x[:2] for x in d['pages']):
+            last = ''
+            for n, txt, (a, b) in (x[:3] for x in secs):
+                q = 0
+                for k in range(a - 1, b):
+                    w = d['W'][k]; j = txt.find(w[0], q); before = last + ' ' + txt[:j] if j >= 0 else 'x'; q = j + len(w[0]) if j >= 0 else q
+                    if w[1] is None or w[2] not in K: continue
+                    l = d['L'][w[1]][0]
+                    if w[0][:1] != w[0][:1].lower() and l[:1] == l[:1].lower() and not starts(before) and (text, k + 1, w[0]) not in spoken(): continue
+                    s = 's' if text in STUDY and not compared(text, page, n) and (text, k + 1, w[0]) not in quoted() else 'a' if d['Q'][k] in 'mirh' else 'u'
+                    O[l, K[w[2]][0]][nfc(w[0]), K[w[2]][1], s] += 1
+                last = txt[-3:]
     return O
 @functools.lru_cache(None)
 def corpus(): return json.loads(gzip.open(os.path.join(R, 'tools', 'noun_att.json.gz'), 'rt', encoding='utf8').read())
@@ -46,9 +83,17 @@ def refused():
     """tools/noun_evidence_fixes.tsv: evidence of GLAUx read in its sentence and refused (wrong tag, another word of the same letters): lemma, cell, form"""
     return {(r[0], int(r[1]), r[2]) for r in ROW('noun_evidence_fixes.tsv')}
 @functools.lru_cache(None)
+def read():
+    """tools/noun_evidence_read.tsv: evidence of GLAUx read in its sentence and confirmed: this noun in this meaning, this cell, this form → the gender that the sentence shows (only asked for nouns of two genders)"""
+    return {(r[0], int(r[1]), r[2]): r[6] if len(r) > 6 else '' for r in ROW('noun_evidence_read.tsv')}
+@functools.lru_cache(None)
+def homonyms():
+    """lemmas of data/nouns.json with several entries of the same letters in LSJ: tools/noun_homonyms.tsv"""
+    return {r[0] for r in ROW('noun_homonyms.tsv')}
+@functools.lru_cache(None)
 def given():
-    """cells whose form stands in a dictionary: tools/noun_dict_forms.tsv"""
-    return {(r[0], int(r[1])) for r in ROW('noun_dict_forms.tsv')}
+    """forms that stand in a dictionary: tools/noun_dict_forms.tsv, (lemma, cell, form); another form of the same cell is not given by it"""
+    return {(r[0], int(r[1]), r[2]) for r in ROW('noun_dict_forms.tsv')}
 @functools.lru_cache(None)
 def twins():
     """lemmas whose letters the site has for two words (Κόρινθος, Κόρινθος²): GLAUx has one lemma for both, so its words count only for the one whose gender they have, and for none if the genders agree"""
@@ -63,14 +108,16 @@ def genders(v, i, form):
     if v[2] == 'm' and not n or v[2] == 'n' and not m: return v[2]
     e = strip(form); return 'n' if e.endswith('α') else 'm' if e.endswith(('οι', 'ους')) else 'mn' if n and m else 'n'
 def found(lem, gender, i, form):
-    """[(source, gender, tokens, place)] for one form in one cell"""
-    out = [('site', g, n, '') for l in dict.fromkeys((lem, *other().get(lem, ()))) for (f, g), n in cards().get((l, i), {}).items() if same(form, f, i)]
-    k = 'spd'[i // 5]; c = 'ngdav'[i % 5]
-    for name in lemma_names(lem):
-        for key, (h, a, at) in corpus().get(name, {}).items():
-            if key[0] == k and key[2] == c and same(form, key[4:], i) and (lem, i, form) not in refused(): out.append(('hand' if h else 'auto', key[1] if key[1] in 'mfn' else '-', h + a, at))
+    """[(mark a u s, gender, tokens, place)] for one form in one cell"""
+    out = [(q, g, n, 'site') for l in dict.fromkeys((lem, *other().get(lem, ()))) for (f, g, q), n in cards().get((l, i), {}).items() if same(form, f, i, True)]; mine = len(out)
+    k = 'spd'[i // 5]; c = 'ngdav'[i % 5]; seen = (lem, i, form) in read()
+    if (lem, i, form) not in refused() and (seen or lem not in homonyms()):
+        for name in lemma_names(lem):
+            for key, (h, a, at) in corpus().get(name, {}).items():
+                if key[0] == k and key[2] == c and same(form, key[4:], i): out.append(('a' if h or seen else 'u', seen and read()[lem, i, form] or (key[1] if key[1] in 'mfn' else '-'), h + a, at))
     t = twins().get(lem, ())
-    return [x for x in out if (x[1] == '-' or x[1] in gender) and not (x[0] != 'site' and t and (x[1] == '-' or any(x[1] in g for g in t)))]
+    return [x for n, x in enumerate(out) if (x[1] == '-' or x[1] in gender) and not (n >= mine and t and (x[1] == '-' or any(x[1] in g for g in t)))]
+BEST = lambda q: next((x for x in 'aus' if x in q), 'g')
 def cells(v):
     """the forms of the fifteen cells"""
     d = (v[5] if len(v) > 5 and v[5] else '|').split('|'); return v[3].split('|') + [d[0], d[1], d[1], d[0], d[0]]
@@ -79,13 +126,15 @@ def marks(lem, v):
     s, X = '', {}
     for i, x in enumerate(cells(v)):
         if not x: s += '-'; continue
-        o = ''
+        o = []
         for y in x.split('/'):
-            G = {e[1] for e in found(lem, genders(v, i, y), i, y)}
-            o += 'g' if not G else 'a' if v[2] != 'mf' or {'m', 'f'} <= G or '-' in G else 'm' if 'm' in G else 'f'
-        s += 'a' if set(o) == {'a'} else 'g' if set(o) == {'g'} else 'p'
-        if s[-1] == 'p': X[str(i)] = o
-        if s[-1] == 'g' and (lem, i) in given(): s = s[:-1] + 'd'
+            E = found(lem, genders(v, i, y), i, y); z = 'd' if (lem, i, y) in given() else 'g'
+            if v[2] != 'mf': q = BEST({e[0] for e in E}); o.append(z if q == 'g' else q)
+            else: q = ''.join(BEST({e[0] for e in E if e[1] == g}) for g in 'mf-'); o.append('ggd' if q == 'ggg' and z == 'd' else q)
+        if v[2] != 'mf': s += o[0] if len(set(o)) == 1 else 'p'
+        else:
+            one = {q[0] if q[0] == q[1] != 'g' else 'g' if q == 'ggg' else 'd' if q == 'ggd' else 'p' for q in o}; s += one.pop() if len(one) == 1 else 'p'
+        if s[-1] == 'p': X[str(i)] = ''.join(o)
     return s[:10], s[10:], X
 def entry(lem, v):
     """the entry with the marks that the evidence gives"""
@@ -98,7 +147,7 @@ def main():
     if '--list' in sys.argv:
         l = sys.argv[sys.argv.index('--list') + 1]; v = N[l]; print(l, v)
         for i, x in enumerate(cells(v)):
-            for y in x.split('/') if x else (): print(' ', 'spd'[i // 5], CASE[i % 5], y, found(l, v[2], i, y))
+            for y in x.split('/') if x else (): print(' ', 'spd'[i // 5], CASE[i % 5], y, found(l, genders(v, i, y), i, y))
         return 0
     M = {l: entry(l, v) for l, v in N.items()}; bad = [l for l in N if N[l] != M[l]]; c = collections.Counter(x for v in M.values() for x in v[4] + (v[6] if len(v) > 6 else '')); del c['-']
     print(f'noun tables: {len(N)}; marks: {dict(c)}; ' + (f'not as the evidence gives them: {len(bad)} {bad[:8]}' if '--check' in sys.argv else f'changed: {len(bad)}'))
