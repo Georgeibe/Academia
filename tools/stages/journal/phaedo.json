@@ -3658,21 +3658,21 @@
    "checked": {
     "new_lemmas": 1887
    },
-   "commit": "c4677fca",
+   "commit": "1e88f6e5",
    "counts": {
-    "accepted": 157,
+    "accepted": 159,
     "fixed": 0,
-    "found": 157,
+    "found": 159,
     "unresolved": 0
    },
    "data": {
-    "phaedo.json": "6390fbe846b3"
+    "phaedo.json": "debbc8f6f801"
    },
    "date": "2026-12-25",
-   "decisions_sha": "6a1d8de55611",
+   "decisions_sha": "fe57f996ff00",
    "evidence": "tools/stages/evidence/phaedo/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "669e03a2e7c0",
+   "items_sha": "b1ba33eb9634",
    "mode": "delta",
    "producers": [
     {
@@ -3694,12 +3694,12 @@
        "sha": "3e6807bb5202"
       }
      },
-     "run_id": "5dc2362a5d1c",
+     "run_id": "75438314bdf1",
      "sources": {}
     }
    ],
-   "receipt_sha": "62fa4d209a21",
-   "reports_confirmed": "2026-12-25T22:21:05",
+   "receipt_sha": "b7c5f2846d7b",
+   "reports_confirmed": "2026-12-25T22:49:41",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -5045,7 +5045,7 @@
      "ἀπαλλάσσω": "91f6db5ea308",
      "ἀπαλλαγή": "89efbc977499",
      "ἀπαλλακτέον": "ee0ae7b9eb3c",
-     "ἀπαλλακτέος": "bf81356c8a2f",
+     "ἀπαλλακτέος": "8a1bddd0e9ad",
      "ἀπαντάω": "eb4beed55d98",
      "ἀπειθέω": "95b0ee172fbe",
      "ἀπεικάζω": "2f967d6f18b5",
@@ -5337,7 +5337,7 @@
      "ἐπιμένω": "1ed843cab511",
      "ἐπιμελέομαι": "ceb8c793709c",
      "ἐπιπέμπω": "f9e7305930b7",
-     "ἐπισκεπτέος": "b87116b7e849",
+     "ἐπισκεπτέος": "dc7adc41b46b",
      "ἐπισκοπέω": "6fa9e95a9f31",
      "ἐπιστάτης": "25b3bbf95850",
      "ἐπιστέλλω": "e40e6400c4e8",
@@ -6313,9 +6313,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 25267
    },
-   "commit": "c4677fca",
+   "commit": "1e88f6e5",
    "data": {
-    "phaedo.json": "6390fbe846b3"
+    "phaedo.json": "debbc8f6f801"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/phaedo/A10.log",
@@ -6329,7 +6329,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "1e9ca1ac8bca",
+   "log_sha": "6b3d3a51c1ae",
    "rules": {
     "tools/alt_context.tsv": "0079e4ba62a6",
     "tools/hortative.tsv": "f4fc30090901",
@@ -6623,7 +6623,7 @@
      "απαίδευτοι": "7faa0a82f2c6",
      "απαλλαγή": "946453194b9d",
      "απαλλαγῇ": "17976606c9fc",
-     "απαλλακτέον": "be66802d1d20",
+     "απαλλακτέον": "b60cf9fafc2d",
      "απαντήσῃ": "989dc9f37a92",
      "απαντᾷ": "b1d42ab249fe",
      "απιέναι": "c11b6c2f7480",
@@ -8675,9 +8675,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c4677fca",
+   "commit": "1e88f6e5",
    "data": {
-    "phaedo.json": "6390fbe846b3"
+    "phaedo.json": "debbc8f6f801"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/phaedo/A11.log",
@@ -8697,7 +8697,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "29c7c203a04b",
+   "log_sha": "de51c9ef5e9b",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -10502,7 +10502,7 @@
      "ἀπαγορεύω": "6ee5089cd61f",
      "ἀπαλλάσσω": "9dbfdbb25025",
      "ἀπαλλαγή": "a8fc2ef1caba",
-     "ἀπαλλακτέος": "7198e7b4895a",
+     "ἀπαλλακτέος": "ea596365bfea",
      "ἀπαντάω": "5f679a7c3523",
      "ἀπειθέω": "c8a3a512f835",
      "ἀπεικάζω": "d0538f464ca6",

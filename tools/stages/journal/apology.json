@@ -1769,21 +1769,21 @@
    "checked": {
     "new_lemmas": 1060
    },
-   "commit": "c4677fca",
+   "commit": "1e88f6e5",
    "counts": {
-    "accepted": 113,
+    "accepted": 114,
     "fixed": 0,
-    "found": 113,
+    "found": 114,
     "unresolved": 0
    },
    "data": {
-    "apology.json": "c12b40d4855f"
+    "apology.json": "fb7908508303"
    },
    "date": "2026-12-25",
-   "decisions_sha": "20b607467f3c",
+   "decisions_sha": "471c3c5ceeb8",
    "evidence": "tools/stages/evidence/apology/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "7c394dc6998e",
+   "items_sha": "92d2fa4bfa08",
    "mode": "delta",
    "producers": [
     {
@@ -1805,12 +1805,12 @@
        "sha": "5bb24c34bd27"
       }
      },
-     "run_id": "590ba1b1b623",
+     "run_id": "453923ab2fe8",
      "sources": {}
     }
    ],
-   "receipt_sha": "31286e003d5d",
-   "reports_confirmed": "2026-12-25T22:21:00",
+   "receipt_sha": "d8ebef36880a",
+   "reports_confirmed": "2026-12-25T22:49:38",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -2736,7 +2736,7 @@
      "ἐπιτρέπω": "16481cc8fb03",
      "ἐπιτυγχάνω": "0892c2736a4e",
      "ἐπιχειρέω": "cd0b14f54266",
-     "ἐπιχειρητέος": "02f18bc729ec",
+     "ἐπιχειρητέος": "81bc389e2f09",
      "ἐπονείδιστος": "976bc4fddb84",
      "ἐργάζομαι": "e2e3539e9c4a",
      "ἐρευνάω": "d01a22f50d56",
@@ -4428,9 +4428,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c4677fca",
+   "commit": "1e88f6e5",
    "data": {
-    "apology.json": "c12b40d4855f"
+    "apology.json": "fb7908508303"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/apology/A11.log",
@@ -4450,7 +4450,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "4488151407ff",
+   "log_sha": "70c1416da7ea",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5662,7 +5662,7 @@
      "ἐπιτρέπω": "57ee0c8f294b",
      "ἐπιτυγχάνω": "8c27a326c80b",
      "ἐπιχειρέω": "9f3a845cddc3",
-     "ἐπιχειρητέος": "3e5c3778edec",
+     "ἐπιχειρητέος": "3db298e0bce4",
      "ἐπονείδιστος": "cf5aae7a48de",
      "ἐργάζομαι": "21fc1db772db",
      "ἐρευνάω": "8a541006f1b6",

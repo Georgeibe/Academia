@@ -3348,21 +3348,21 @@
    "checked": {
     "new_lemmas": 1921
    },
-   "commit": "c4677fca",
+   "commit": "1e88f6e5",
    "counts": {
-    "accepted": 165,
+    "accepted": 170,
     "fixed": 0,
-    "found": 165,
+    "found": 170,
     "unresolved": 0
    },
    "data": {
-    "statesman.json": "d469683df6dd"
+    "statesman.json": "29ca40160977"
    },
    "date": "2026-12-25",
-   "decisions_sha": "b83c63eb5772",
+   "decisions_sha": "1f484a7fcc4b",
    "evidence": "tools/stages/evidence/statesman/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "acc2ea200809",
+   "items_sha": "c8f65b09a642",
    "mode": "delta",
    "producers": [
     {
@@ -3384,12 +3384,12 @@
        "sha": "02dd2a2244c8"
       }
      },
-     "run_id": "360594bedd3f",
+     "run_id": "b880e48b3e40",
      "sources": {}
     }
    ],
-   "receipt_sha": "bf4e0a46eb59",
-   "reports_confirmed": "2026-12-25T22:21:07",
+   "receipt_sha": "edd0eea98a19",
+   "reports_confirmed": "2026-12-25T22:49:44",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -3731,7 +3731,7 @@
      "ζεύγω": "4f87b3152bea",
      "ζημιόω": "6b737dd7252e",
      "ζητέω": "9272678e678c",
-     "ζητητέος": "d6db8d82b18d",
+     "ζητητέος": "5c1a34879a9d",
      "ζῳογενής": "c3cc78be023e",
      "ζῳοτροφία": "c0dbf7827c7c",
      "ζῳοτροφικός": "4ccb840a30ce",
@@ -3752,7 +3752,7 @@
      "θεραπευτικός": "3cde9a7d3245",
      "θεραπεύω": "fe6e899d9038",
      "θερμός": "0fc4e86af59b",
-     "θετέος": "238a64dfe210",
+     "θετέος": "58c5a519339d",
      "θεός": "1c0ff91719dd",
      "θεῖος": "ec7388bfe48a",
      "θηρίον": "5cb6dd804d58",
@@ -4833,7 +4833,7 @@
      "ἀπαγριόομαι": "612ae23b3b87",
      "ἀπαλλάσσω": "91f6db5ea308",
      "ἀπαλλακτέον": "ee0ae7b9eb3c",
-     "ἀπαλλακτέος": "bf81356c8a2f",
+     "ἀπαλλακτέος": "8a1bddd0e9ad",
      "ἀπεικάζω": "2f967d6f18b5",
      "ἀπεργάζομαι": "c11afcfae2aa",
      "ἀπερημόω": "b659411e873e",
@@ -4991,7 +4991,7 @@
      "Ἄμμων": "1bd489e6fda4",
      "ἐάν": "dd6300fa789d",
      "ἐάω": "74ef9001497b",
-     "ἐατέος": "e5b79fd09880",
+     "ἐατέος": "bfef45d648a8",
      "ἐγγίγνομαι": "daf62d31fb09",
      "ἐγγύθεν": "1279e53ff374",
      "ἐγγύς": "24ae6a3749d2",
@@ -5120,7 +5120,7 @@
      "ἐπιφέρω": "eccea742081d",
      "ἐπιχέω": "c9ade9cfec95",
      "ἐπιχειρέω": "cd0b14f54266",
-     "ἐπιχειρητέος": "02f18bc729ec",
+     "ἐπιχειρητέος": "81bc389e2f09",
      "ἐπονείδιστος": "976bc4fddb84",
      "ἐπονομάζω": "6337b7b583e8",
      "ἐργάζομαι": "e2e3539e9c4a",
@@ -6006,9 +6006,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 19633
    },
-   "commit": "c4677fca",
+   "commit": "1e88f6e5",
    "data": {
-    "statesman.json": "d469683df6dd"
+    "statesman.json": "29ca40160977"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/statesman/A10.log",
@@ -6022,7 +6022,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "704788eecaf8",
+   "log_sha": "3cda5cda8520",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "d009776140ca",
@@ -6254,7 +6254,7 @@
      "αξιοῖ": "772a9c79d883",
      "απάντων": "83ffa8692b0b",
      "απέραντον": "3f80e5a93cc8",
-     "απαλλακτέον": "be66802d1d20",
+     "απαλλακτέον": "b60cf9fafc2d",
      "απείροις": "e09f16e789d3",
      "απιστησάντων": "e47a222ec0d5",
      "απλανές": "a0d3b451f30e",
@@ -8256,9 +8256,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c4677fca",
+   "commit": "1e88f6e5",
    "data": {
-    "statesman.json": "d469683df6dd"
+    "statesman.json": "29ca40160977"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/statesman/A11.log",
@@ -8278,7 +8278,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "95373769de0f",
+   "log_sha": "51e44a60a106",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -9683,7 +9683,7 @@
      "σημεῖον": "cbceb9ecd0d3",
      "σιτουργός": "6751677aacbf",
      "σκέπασμα": "2b5b1313b08e",
-     "σκεπτέος": "a750600d9ab8",
+     "σκεπτέος": "24b3c8de8354",
      "σκευουργία": "515a2cc2e917",
      "σκληρός": "f203b2fd35cb",
      "σκοπέω": "0788ec47e953",
@@ -10088,7 +10088,7 @@
      "ἀπέραντος": "5b9bee4c8192",
      "ἀπαγριόομαι": "2b4ba078a853",
      "ἀπαλλάσσω": "9dbfdbb25025",
-     "ἀπαλλακτέος": "7198e7b4895a",
+     "ἀπαλλακτέος": "ea596365bfea",
      "ἀπεικάζω": "d0538f464ca6",
      "ἀπεργάζομαι": "537dc397b25c",
      "ἀπερημόω": "8f123d469ae5",
@@ -10161,7 +10161,7 @@
      "ἀφίημι": "dd04bf1ba1a7",
      "ἀφίστημι": "2dc1f53f4d7f",
      "ἀφαιρέω": "0a6949ec94a8",
-     "ἀφαιρετέος": "760cc91002ff",
+     "ἀφαιρετέος": "fbd687b67a37",
      "ἀφαιρετός": "e075ffe78cf7",
      "ἀφανίζω": "9d6e910e24cc",
      "ἀφικνέομαι": "20e7372bae95",
@@ -10328,7 +10328,7 @@
      "ἐπιφέρω": "9408a9b7e838",
      "ἐπιχέω": "30e2d4ee67de",
      "ἐπιχειρέω": "9f3a845cddc3",
-     "ἐπιχειρητέος": "3e5c3778edec",
+     "ἐπιχειρητέος": "3db298e0bce4",
      "ἐπονείδιστος": "cf5aae7a48de",
      "ἐπονομάζω": "ab55fc5a2971",
      "ἐργάζομαι": "21fc1db772db",

@@ -4058,21 +4058,21 @@
    "checked": {
     "new_lemmas": 1989
    },
-   "commit": "c4677fca",
+   "commit": "1e88f6e5",
    "counts": {
-    "accepted": 164,
+    "accepted": 167,
     "fixed": 0,
-    "found": 164,
+    "found": 167,
     "unresolved": 0
    },
    "data": {
-    "theaetetus.json": "872c8b6f695c"
+    "theaetetus.json": "ef2302a276f8"
    },
    "date": "2026-12-25",
-   "decisions_sha": "13b15cbf9136",
+   "decisions_sha": "4aeafaa6ba78",
    "evidence": "tools/stages/evidence/theaetetus/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "56758aff70cb",
+   "items_sha": "0332e474dfa7",
    "mode": "delta",
    "producers": [
     {
@@ -4094,12 +4094,12 @@
        "sha": "b990af68f2f4"
       }
      },
-     "run_id": "1540904fdc6e",
+     "run_id": "041fae4b128c",
      "sources": {}
     }
    ],
-   "receipt_sha": "2157d4ef9eee",
-   "reports_confirmed": "2026-12-25T22:21:07",
+   "receipt_sha": "c439b3f1577f",
+   "reports_confirmed": "2026-12-25T22:49:45",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -4448,7 +4448,7 @@
      "θερμός": "0fc4e86af59b",
      "θερμότης": "516d2a3c1700",
      "θεσπέσιος": "0e011243d22a",
-     "θετέος": "238a64dfe210",
+     "θετέος": "58c5a519339d",
      "θεωρέω": "9962567beac3",
      "θεός": "1c0ff91719dd",
      "θεῖος": "ec7388bfe48a",
@@ -5541,7 +5541,7 @@
      "ἀποδέχομαι": "7f3d29d3c4ec",
      "ἀποδίδωμι": "a8431a5d3bf8",
      "ἀποδείκνυμι": "c1e2b64854e7",
-     "ἀποδεκτέος": "39b79e5f2416",
+     "ἀποδεκτέος": "c928bc8037c4",
      "ἀποδιδράσκω": "a9b3f6cd7c4b",
      "ἀποδοκιμάζω": "b59133d16e93",
      "ἀποδοκιμάω": "050c0d7b76e9",
@@ -5705,7 +5705,7 @@
      "Ἄρτεμις": "2115facf353e",
      "ἐάν": "dd6300fa789d",
      "ἐάω": "74ef9001497b",
-     "ἐατέος": "e5b79fd09880",
+     "ἐατέος": "bfef45d648a8",
      "ἐγγίγνομαι": "daf62d31fb09",
      "ἐγγύθεν": "1279e53ff374",
      "ἐγγύς": "24ae6a3749d2",
@@ -9509,9 +9509,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c4677fca",
+   "commit": "1e88f6e5",
    "data": {
-    "theaetetus.json": "872c8b6f695c"
+    "theaetetus.json": "ef2302a276f8"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/theaetetus/A11.log",
@@ -9531,7 +9531,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "59649fd4b36b",
+   "log_sha": "c38a45a7e0da",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -10939,7 +10939,7 @@
      "σιμότης": "676ccbb4a6f2",
      "σκέψις": "c7de957f887f",
      "σκήπτω": "c6e1bb0f73b1",
-     "σκεπτέος": "a750600d9ab8",
+     "σκεπτέος": "24b3c8de8354",
      "σκευάζω": "f89d4b2723b2",
      "σκεῦος": "9e01d87b4898",
      "σκιαγράφημα": "bad8963804ef",

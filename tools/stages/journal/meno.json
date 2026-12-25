@@ -1988,21 +1988,21 @@
    "checked": {
     "new_lemmas": 904
    },
-   "commit": "c4677fca",
+   "commit": "1e88f6e5",
    "counts": {
-    "accepted": 80,
+    "accepted": 83,
     "fixed": 0,
-    "found": 80,
+    "found": 83,
     "unresolved": 0
    },
    "data": {
-    "meno.json": "d8d97aca6af1"
+    "meno.json": "8701019d8730"
    },
    "date": "2026-12-25",
-   "decisions_sha": "b98a663ee830",
+   "decisions_sha": "69ab1e2447c3",
    "evidence": "tools/stages/evidence/meno/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "29b8080fac02",
+   "items_sha": "8a57440b15e6",
    "mode": "delta",
    "producers": [
     {
@@ -2024,12 +2024,12 @@
        "sha": "6d6ccb867d5c"
       }
      },
-     "run_id": "1f3988bfbb99",
+     "run_id": "61ffff28a727",
      "sources": {}
     }
    ],
-   "receipt_sha": "a15ecac6b5c1",
-   "reports_confirmed": "2026-12-25T22:21:04",
+   "receipt_sha": "0339deab8f77",
+   "reports_confirmed": "2026-12-25T22:49:40",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -2195,7 +2195,7 @@
      "ζάω": "66ed8794b4a9",
      "ζήτησις": "31d1e50d19b8",
      "ζητέω": "9272678e678c",
-     "ζητητέος": "d6db8d82b18d",
+     "ζητητέος": "5c1a34879a9d",
      "ζητητικός": "e6c2486192dd",
      "θάρσος": "26826b4f30ec",
      "θαλάσσιος": "8345736c7d5b",
@@ -2456,7 +2456,7 @@
      "προσαναπληρόω": "93243a9ae13d",
      "προσανερωτάω": "ff5780cfb484",
      "προσγίγνομαι": "a571d8eb0fab",
-     "προσεκτέος": "bb84867922b1",
+     "προσεκτέος": "ba018d589018",
      "προσκαλέω": "2627e2ff9d38",
      "προσλαμβάνω": "e57561222415",
      "προσομολογέω": "eda656260505",
@@ -4541,9 +4541,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c4677fca",
+   "commit": "1e88f6e5",
    "data": {
-    "meno.json": "d8d97aca6af1"
+    "meno.json": "8701019d8730"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/meno/A11.log",
@@ -4563,7 +4563,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "339e14c5b95f",
+   "log_sha": "93083fa76a3e",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5223,7 +5223,7 @@
      "προσαναπληρόω": "bab6aed35f14",
      "προσανερωτάω": "77385d7a594e",
      "προσγίγνομαι": "b2724b51a8ab",
-     "προσεκτέος": "2415f1247019",
+     "προσεκτέος": "b75989d73558",
      "προσκαλέω": "1d390e2c7762",
      "προσλαμβάνω": "f105bf27542b",
      "προσομολογέω": "1b021ac53529",
@@ -5246,7 +5246,7 @@
      "σεαυτοῦ": "69a671465292",
      "σθένος": "f17bfe231bd0",
      "σκέψις": "c7de957f887f",
-     "σκεπτέος": "a750600d9ab8",
+     "σκεπτέος": "24b3c8de8354",
      "σκιά": "64e02381607e",
      "σκοπέω": "0788ec47e953",
      "σκυτοτόμος": "9a43316b80b0",
