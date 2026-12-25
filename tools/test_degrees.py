@@ -17,11 +17,14 @@ for nom, model, neut, want in (
     for x in want.split('|'): k, y = x.split(' '); g = cell(nom, model, neut, k[0], int(k[1:])); ok(f'{nom} {k}: {g}, expected {y}', g == y)
 def world(cards, corp, lines, **k):
     for f in (dt.lines, dt.corpus, ae.cards, ae.homonyms, ae.other): f.cache_clear() if hasattr(f, 'cache_clear') else None
-    keep = dt.lines, dt.corpus, ae.cards, ae.homonyms, ae.other
+    keep = dt.lines, dt.corpus, ae.cards, ae.homonyms, ae.other; more = {n_: getattr(ae, n_) for n_ in ('own_noun', 'noun_forms', 'read', 'refused', 'misread', 'dual')}
+    for n_, empty in (('own_noun', set()), ('noun_forms', set()), ('read', {}), ('refused', set()), ('misread', co.Counter()), ('dual', {})): setattr(ae, n_, lambda v=k.get(n_, empty): v)
     dt.lines = lambda: lines; dt.corpus = lambda: corp; ae.cards = lambda: co.defaultdict(co.Counter, {q: co.Counter({w: 1 for w in v}) for q, v in cards.items()}); ae.homonyms = lambda: k.get('homonyms', set()); ae.other = lambda: {}
     try: return dt.tables()
     except Exception as x: return repr(x)
-    finally: dt.lines, dt.corpus, ae.cards, ae.homonyms, ae.other = keep
+    finally:
+        dt.lines, dt.corpus, ae.cards, ae.homonyms, ae.other = keep
+        for n_, f in more.items(): setattr(ae, n_, f)
 SO = [['σοφός', 'c', 'σοφώτερος', 'τερος', '', 'Smyth 314', 'd'], ['σοφός', 's', 'σοφώτατος', 'τατος', '', 'Smyth 314', 'd']]; g9 = 'g' * 10
 for name, cards, corp, lines, k, nom, want in (
     ('its own cell and degree', {('σοφός', 0): [('σοφώτερος', 'm', 'c', False, 'a')]}, {}, SO, {}, 'σοφώτερος', ['a' + 'g' * 9, g9, g9]),
@@ -35,10 +38,27 @@ for name, cards, corp, lines, k, nom, want in (
     ('the neuter plural of a comparative is no adverb', {}, {'σοφός': {'pnac|σοφώτερα': [0, 1, 'x']}}, SO, {}, 'σοφώτερος', [g9, g9, 'g' * 8 + 'ug']),
     ('a study book', {('σοφός', 5): [('σοφώτεροι', 'm', 'c', False, 's')]}, {}, SO, {}, 'σοφώτερος', ['gggggsgggg', g9, g9]),
     ('a homonym in LSJ: GLAUx does not count', {}, {'σοφός': {'smnc|σοφώτερος': [1, 0, 'x']}}, SO, {'homonyms': {'σοφός'}}, 'σοφώτερος', [g9, g9, g9]),
+    # the rules of adj_evidence.py hold here too: homonyms, nouns, refusals, readings, untold gender, dual
+    ('a homonym read in its sentence counts, and as checked', {}, {'σοφός': {'smnc|σοφώτερος': [0, 1, 'x']}}, SO, {'homonyms': {'σοφός'}, 'read': {('σοφός', 'm0', 'σοφώτερος'): ''}}, 'σοφώτερος', ['a' + 'g' * 9, g9, g9]),
+    ('evidence refused after reading', {}, {'σοφός': {'smnc|σοφώτερος': [1, 4, 'x']}}, SO, {'refused': {('σοφός', 'm0', 'σοφώτερος')}}, 'σοφώτερος', [g9, g9, g9]),
+    ('… is refused for that form, gender and cell only', {}, {'σοφός': {'smnc|σοφώτερος': [1, 4, 'x'], 'smgc|σοφωτέρου': [0, 1, 'x']}}, SO, {'refused': {('σοφός', 'm0', 'σοφώτερος'), ('σοφός', 'n1', 'σοφωτέρου')}}, 'σοφώτερος', ['gu' + 'g' * 8, g9, g9]),
+    ('an automatic parse read and confirmed is checked', {}, {'σοφός': {'smgc|σοφωτέρου': [0, 1, 'x']}}, SO, {'read': {('σοφός', 'm1', 'σοφωτέρου'): ''}}, 'σοφώτερος', ['ga' + 'g' * 8, g9, g9]),
+    ('used as a noun it is still this adjective', {('σοφός', 5): [('σοφώτεροι', 'm', 'c', True, 'a')]}, {'σοφός': {'pmgc+|σοφωτέρων': [0, 1, 'x']}}, SO, {}, 'σοφώτερος', ['gggggauggg', g9, g9]),
+    ('but not where the site has a noun of its own', {('σοφός', 5): [('σοφώτεροι', 'm', 'c', True, 'a')]}, {'σοφός': {'pmgc+|σοφωτέρων': [0, 1, 'x']}}, SO, {'own_noun': {'σοφός'}}, 'σοφώτερος', [g9, g9, g9]),
+    ('a noun of the site has the same form in the same cell', {}, {'σοφός': {'sfnc|σοφωτέρα': [2, 0, 'x']}}, SO, {'noun_forms': {('f', 0, 'σοφωτέρα')}}, 'σοφώτερος', [g9, g9, g9]),
+    ('… until the place is read', {}, {'σοφός': {'sfnc|σοφωτέρα': [2, 0, 'x']}}, SO, {'noun_forms': {('f', 0, 'σοφωτέρα')}, 'read': {('σοφός', 'f0', 'σοφωτέρα'): ''}}, 'σοφώτερος', [g9, 'a' + g9[1:], g9]),
+    ('a gender that is not told proves none', {('σοφός', 6): [('σοφωτέρων', '-', 'c', False, 'a')]}, {}, SO, {}, 'σοφώτερος', [g9, g9, g9]),
+    ('a gender that the reading found not to be shown', {}, {'σοφός': {'pmgc|σοφωτέρων': [1, 0, 'x']}}, SO, {'read': {('σοφός', 'm6', 'σοφωτέρων'): '-'}}, 'σοφώτερος', [g9, g9, g9]),
     ('two words of one positive: βελτίων is no proof of ἀμείνων', {('ἀγαθός', 0): [('βελτίων', 'm', 'c', False, 'a')]}, {}, [['ἀγαθός', 'c', 'ἀμείνων', 'ων', 'ἄμεινον', 'x', 'd'], ['ἀγαθός', 'c', 'βελτίων', 'ων', 'βέλτιον', 'x', 'd']], {}, 'ἀμείνων', [g9, g9, g9]),
     ('a headword of LSJ', {}, {}, [['ἀγαθός', 'c', 'ἀμείνων', 'ων', 'ἄμεινον', 'Smyth 319; LSJ ἀμείνων', 'd']], {}, 'ἀμείνων', ['d' + 'g' * 9, g9, g9]),
     ('a word under two lemmas has one table with the proofs of both', {('ὕστατος', 0): [('ὕστατος', 'm', 's', False, 'a')]}, {}, [['ὕστερος', 's', 'ὕστατος', 'τατος', '', 'x', 'd'], ['ὕστατος', 's', 'ὕστατος', '=', 'ὕστερος', 'x', 'd']], {}, 'ὕστατος', ['a' + 'g' * 9, g9, g9])):
     T = world(cards, corp, lines, **k); g = T[nom][3:6] if isinstance(T, dict) else T; ok(f'{name}: {g}, expected {want}', g == want)
+def dual_marks(**k): return world({('σοφός', 13): [('σοφωτέρω', 'n', 'c', False, 'a')]} if k.pop('card', 0) else {}, k.pop('corp', {}), SO, **k)['σοφώτερος'][8:9]
+ok('no text has a dual: none in the table', dual_marks() == [])
+ok('the automatic parse of a dual proves nothing', dual_marks(corp={'σοφός': {'dmnc|σοφωτέρω': [0, 3, 'x']}}) == [])
+ok('annotated by hand: that case and gender', dual_marks(corp={'σοφός': {'dmnc|σοφωτέρω': [1, 0, 'x']}}) == [['agggg', 'ggggg', 'ggggg']])
+ok('… unless its place was read and stands in dual_read.tsv, which decides', dual_marks(corp={'σοφός': {'dmnc|σοφωτέρω': [1, 0, 'x']}}, misread=co.Counter({('a', 'σοφός', 'dmnc|σοφωτέρω'): 1})) == [])
+ok('… there in the gender and case that was read', dual_marks(corp={'σοφός': {'dmnc|σοφωτέρω': [1, 0, 'x']}}, misread=co.Counter({('a', 'σοφός', 'dmnc|σοφωτέρω'): 1}), dual={('a', 'σοφός', 13): [('σοφωτέρω', 'n', 'x')]}) == [['ggggg', 'ggggg', 'gggag']])
 ok('one word has one table', 'twice' in str(world({}, {}, SO + [SO[0]])))
 for w, f, x in (('μάλιστ’', 'μάλιστα', True), ('Μᾶλλον', 'μᾶλλον', True), ('μάλιστ’', 'μᾶλλον', False), ('ἧττον', 'ἥττων', False), ('βέλτιστ’', 'βέλτιστα', True), ('βέλτιστ', 'βέλτιστα', False), ('βελτίον’', 'βελτίονα', True), ('βελτίον’', 'βελτίονε', True),
                 ('μᾶλλο’', 'μᾶλλον', False), ('βέλτιο’', 'βέλτιον', False), ('ἄριστο’', 'ἄριστος', False), ('ἀρίστου’', 'ἀρίστους', False), ('ἀρίστ’', 'ἀρίστη', False), ('ἀρίστ’', 'ἀρίστῳ', False), ('ἀρίστ’', 'ἀρίστῃ', False), ('βελτί’', 'βελτίω', False), ('ἄριστο’', 'ἄριστοι', False), ('ἄρισται’', 'ἄρισταις', False),
@@ -66,6 +86,11 @@ ok('the declension is that of the word', [r[2] for r in T.values() if not r[2].e
 ok('= names a table that its owner has, of the same degree', [r[:5] for r in R_ if r[3] == '=' and not (r[2] in T and T[r[2]][0] == r[4] and T[r[2]][1] == r[1])] == [])
 ok('no lemma has a word twice', [k for k, v in co.Counter((r[0], r[1], r[2], r[3] == 'adv') for r in R_).items() if v > 1] == [])
 M_ = ne.ROW('degree_meanings.tsv'); ok('meanings in three languages, of words that have a table', [r[0] for r in M_ if len(r) != 4 or not all(x.strip() for x in r) or r[0] not in T] == []); ok('the words that are not formed from their positive have a meaning of their own', [n_ for n_, r in T.items() if r[3] in ('ων', 'ων-', 'ιστος') and n_ not in {m[0] for m in M_}] == [])
+# a lemma that nobody has entered in degrees.tsv is found by its cards, not passed over
+FAKE = [('fake', {'pages': [['1', [['1', 'μωρότερος σοφώτερος σοφός', [1, 3]]]]], 'W': [['μωρότερος', 0, 0], ['σοφώτερος', 1, 0], ['σοφός', 1, 1]], 'L': [['ἄγραφοςχ'], ['σοφός']], 'P': [['adjective: nominative singular masculine (comparative)'], ['adjective: nominative singular masculine']]})]
+keep_ = dt.texts; dt.texts = lambda: FAKE; n_, b_, _ = dt.cards(); dt.texts = keep_
+ok(f'a lemma without a line in degrees.tsv is reported, one with a line is not: {n_} {b_}', n_ == 2 and [x[:4] for x in b_] == [('fake', '1.1', 'μωρότερος', 'ἄγραφοςχ')])
+ok('every card of the site with a degree is looked at, whatever its lemma', sum(1 for _ in dt.degreed()) == sum('(comparative)' in d_['P'][w_[2]][0] or '(superlative)' in d_['P'][w_[2]][0] for _, d_ in dt.texts() for w_ in d_['W'] if w_[1] is not None and w_[2] is not None))
 c, b, old = dt.cards(); ok(f'every comparative and superlative of the cards in the cell of its parse ({c} words): {b[:5]} {old}', c > 7000 and not b and not old)
 r = subprocess.run([sys.executable, os.path.join(dt.R, 'tools', 'degree_tables.py'), '--check'], capture_output=True, text=True); ok('data/degs.json is what the lines and the evidence give: ' + r.stdout[-300:], r.returncode == 0)
 B = json.load(open(os.path.join(dt.R, 'data', 'degs.json'), encoding='utf8')); A = json.load(open(os.path.join(dt.R, 'data', 'adjs.json'), encoding='utf8'))

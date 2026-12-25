@@ -16,13 +16,13 @@ The rule of Smyth 314 is now a test over every formation of both parts. Where th
 - Adverb or neuter adjective: 223 places by both. In 214 both agree with the card, in 2 one of them. In 7 both read otherwise: three were corrected (Cherny 116.2, Cyr. 5.5.9, Rouse 83.4: case of the predicate); at Sph. 267d a third reader kept the card (κἂν εἰ τολμηρότερον εἰρῆσθαι, adjective); Prm. 140e, 141a and Phd. 87b stay open by nature (`tools/open_readings.tsv`).
 - Cherny 38.3 κἀδικώτατος is named as crasis (καὶ ἀδικώτατος).
 - Headword lines put right after LSJ: ἄθλιος, νόμιμος, χαῦνος, λάβρος ("also ος, ον" was run together), εὔχροος, κωλυτικός, εὔϊππος, αἰσχυντηρός, φέριστος.
-- `tools/test_degrees.py`: 160 cases. Browser: the table that the card opens is compared with that of `degree_tables.py` for each of the 2,044 different cards; besides, single cases for a noun as positive, no positive, crasis, feminine.
+- `tools/test_degrees.py`: 177 cases. Browser: the table that the card opens is compared with that of `degree_tables.py` for each of the 2,044 different cards; besides, single cases for a noun as positive, no positive, crasis, feminine.
 
 ## 4. Evidence (both parts, `degree_tables.py --stats`)
 | | cells | variants in the cells | different spellings of one table |
 |---|---|---|---|
-| ancient text, checked parse | 1,838 | 1,883 | 1,578 |
-| ancient text, automatic parse | 909 | 918 | 719 |
+| ancient text, checked parse | 1,840 | 1,885 | 1,580 |
+| ancient text, automatic parse | 907 | 916 | 717 |
 | study book only | 101 | 104 | 91 |
 | dictionary only | 18 | 18 | 17 |
 | model | 17,264 | 17,427 | 8,499 |
@@ -32,3 +32,8 @@ The rule of Smyth 314 is now a test over every formation of both parts. Where th
 
 ## 5. Left
 The forms on unread automatic parses (TODO 44). Not begun, as ordered: -τέος, syntax at large.
+
+## 6. Remarks of the outside audit before the publication (25 December 2026, night)
+- **Completeness**: `degree_tables.py` looked only at cards whose lemma had a line in `degrees.tsv`; a lemma that nobody had entered was passed over in silence. Now every card with a degree is looked at (8,967, the same number: nothing had been missed), and a lemma without a line is an error (test with a made-up text).
+- **One rule of evidence**: `degree_tables.py` had its own, shorter copy of the rule of `adj_evidence.py`. Made-up cases showed eleven differences: evidence refused after reading was counted, places read and confirmed were not (homonyms) or only as automatic, a word used as a noun, a noun of the site with the same form, a gender found not to be shown, the dual of GLAUx. The copy is gone: `adj_evidence.found` itself is called, with the words of `deg_att.json.gz` and the degree of the table.
+- **What changed in the real tables**: two forms, both from "automatic" to "checked", because their places had been read before (`adj_evidence_read.tsv`): ἥττοσι, dative plural masculine (0014-015 29; 0059-030 338d); ὑστάτου, genitive singular neuter (0059-005 422c). No other mark changed, and no table was read again.

@@ -53,14 +53,8 @@ def corpus(): return json.loads(gzip.open(os.path.join(R, 'tools', 'deg_att.json
 def adverbial(g, i, d): return g == 'n' and (i in (0, 3) if d == 'c' else i in (5, 8))
 def found(lem, i, form, d):
     """[(mark, gender, tokens, place)] of one form in one cell, of this lemma and this degree. GLAUx tags the adverbs ἧττον, κάλλιστα as neuters of the adjective, so its neuter singular of a comparative and neuter plural of a superlative
-    (nominative, accusative) prove nothing; the cards of the site keep the two apart. A dual counts only from a card that was read"""
-    out = [(q, g, n, 'site') for (f, g, x, noun, q), n in ae.cards().get((lem, i), {}).items() if x == d and ne.same(form, f, i, True)]
-    if i >= 10 or lem in ae.homonyms(): return out
-    for name in ae.lemma_names(lem):
-        for key, (h, a, at) in corpus().get(name, {}).items():
-            tag, f = key.split('|', 1); g = tag[1] if tag[1] in 'mfn' else '-'
-            if tag[0] == 'spd'[i // 5] and tag[2] == 'ngdav'[i % 5] and tag[3:] == d and not adverbial(g, i, d) and ne.same(form, f, i): out.append(('a' if h else 'u', g, h + a, at))
-    return out
+    (nominative, accusative) prove nothing; the cards of the site keep the two apart. Everything else (homonyms, words used as nouns, what was read, confirmed or refused, a gender not told, the dual) is the rule and the code of tools/adj_evidence.py"""
+    return ae.found(lem, i, form, 0, corpus(), d, lambda g, j: adverbial(g, j, d))
 def tables():
     """nominative → entry; the evidence of every lemma that names the table (ὕστατος stands under ὕστερος and under its own lemma). A dual that no text has is left out, as in data/adjs.json"""
     T = {}; who = collections.defaultdict(list)
@@ -134,19 +128,21 @@ def stats(T):
                 for y, x in zip(Y, M): S[y].add(x)
         C['spellings'].update(min(x, key=best.index) for x in S.values())
     return C
-def degreed():
-    """the comparatives and superlatives of the cards whose lemma has lines here: text, section, index, word, lemma, parse, next word"""
-    have = {k[0] for k in words()[0]}
+def texts():
+    """(name, data) of every text of the site"""
     for f in sorted(glob.glob(os.path.join(R, 'data', '*.json'))):
-        X = json.load(open(f, encoding='utf8')); text = os.path.basename(f)[:-5]
-        if not (isinstance(X, dict) and 'W' in X and 'P' in X): continue
+        X = json.load(open(f, encoding='utf8'))
+        if isinstance(X, dict) and 'W' in X and 'P' in X: yield os.path.basename(f)[:-5], X
+def degreed():
+    """every comparative and superlative of the cards, whether its lemma has lines here or not: text, section, index, word, lemma, parse, next word"""
+    for text, X in texts():
         at = {k: f'{p[0]}.{s[0]}' for p in X['pages'] for s in p[1] for k in range(s[2][0] - 1, s[2][1])}
         for k, w in enumerate(X['W']):
             if w[1] is None or w[2] is None: continue
             p = X['P'][w[2]][0]; l = X['L'][w[1]][0]
-            if re.search(r'\((comparative|superlative)\)', p) and l in have: yield text, at.get(k, ''), k, w[0], l, p, X['W'][k + 1][0] if k + 1 < len(X['W']) else ''
+            if re.search(r'\((comparative|superlative)\)', p): yield text, at.get(k, ''), k, w[0], l, p, X['W'][k + 1][0] if k + 1 < len(X['W']) else ''
 def cards():
-    """comparatives and superlatives of the cards whose lemma has lines here: (word of the text, why it is not in the cell of its parse)"""
+    """comparatives and superlatives of all cards → (how many, those that stand in no cell of their parse, a lemma without lines in degrees.tsv among them, lines of degree_known.tsv without a word)"""
     known = {(r[0], r[1], r[2]): r[3] for r in ROW('degree_known.tsv')}; n = 0; bad = []; used = set()
     for text, at, k, w, l, p, nxt in degreed():
         n += 1; key = (text, at, w)

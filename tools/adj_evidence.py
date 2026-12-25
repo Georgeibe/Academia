@@ -62,17 +62,18 @@ def read():
 def refused(): return {(r[0], r[1], r[2]) for r in ROW('adj_evidence_fixes.tsv')}
 @functools.lru_cache(None)
 def given(): return {(r[0], r[1], r[2]) for r in ROW('adj_dict_forms.tsv')}
-def found(lem, i, form, kind=0):
-    """[(mark a u s, gender m f n or '-', tokens, place)] for one form in one cell, all genders; kind 2 = a word without genders: every source counts for the one column"""
-    own = lemma_names(lem)[0]; ok = lambda name, d, noun, seen=False: degree_ok(lem, name, d) and (seen or not (noun and lem in own_noun())); g_ = lambda g: '*' if kind == 2 else g
+def found(lem, i, form, kind=0, att=None, deg=None, skip=None):
+    """[(mark a u s, gender m f n or '-', tokens, place)] for one form in one cell, all genders; kind 2 = a word without genders: every source counts for the one column.
+    For tools/degree_tables.py: att = another collection of words of GLAUx, deg = the degree that the table has (then only words with this very degree), skip(gender, cell) = tags that prove nothing before they are read"""
+    own = lemma_names(lem)[0]; ok = lambda name, d, noun, seen=False: (d == deg if deg else degree_ok(lem, name, d)) and (seen or not (noun and lem in own_noun())); g_ = lambda g: '*' if kind == 2 else g
     out = [(q, g_(g), n, 'site') for (f, g, d, noun, q), n in cards().get((lem, i), {}).items() if ok(own, d, noun) and same(form, f, i, True)]; k = 'spd'[i // 5]; c = 'ngdav'[i % 5]
     for name in lemma_names(lem):
-        for key, (h, a, at) in corpus().get(name, {}).items():
+        for key, (h, a, at) in (corpus() if att is None else att).get(name, {}).items():
             tag, f = key.split('|', 1)
             g = tag[1] if tag[1] in 'mfn' else '-'; x = (lem, f'{g}{i}', form); seen = i < 10 and x in read()      # a dual: dual_read.tsv, place by place
             if tag[0] != k or tag[2] != c or not ok(name, tag[3:].strip('+'), tag.endswith('+'), seen) or not same(form, f, i): continue
             if i >= 10: h -= misread().get(('a', name, key), 0)
-            if i < 10 and x in refused() or not seen and (i >= 10 and h < 1 or lem in homonyms() or lem[-1] in '¹²³⁴' or (g, i, ne.norm(form)) in noun_forms()): continue
+            if i < 10 and x in refused() or not seen and (skip and skip(g, i) or i >= 10 and h < 1 or lem in homonyms() or lem[-1] in '¹²³⁴' or (g, i, ne.norm(form)) in noun_forms()): continue
             out.append(('a' if h or seen else 'u', g_(seen and read()[x] or g), h + a, at))
     return out + [('a', g_(g), 1, at) for f, g, at in dual().get(('a', lem, i), ()) if same(form, f, i)]
 def cells(v, g):
