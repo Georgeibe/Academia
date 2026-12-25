@@ -3,6 +3,7 @@
 Every bad answer must be refused, with a reason and without a traceback, and must write nothing; a good one is recorded, and the state of a section follows from the kept answers and the data alone.
 CARD_READ=FILE runs the same cases against another version of the program (so the faults of the first version were shown, December 23, 2026)."""
 import json, os, re, shutil, subprocess, sys, tempfile
+import importlib; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); cr_ = importlib.import_module('card_read')
 HERE = os.path.dirname(os.path.abspath(__file__)); TOOL = os.environ.get('CARD_READ', os.path.join(HERE, 'card_read.py')); T = tempfile.mkdtemp(); ROOT = os.path.join(T, 'root'); bad = n = 0; num = 0
 def ok(name, x):
     global bad, n; n += 1
@@ -114,6 +115,9 @@ P_ = [subprocess.Popen([sys.executable, os.path.join(ROOT, 'tools', 'card_read.p
 x = [l.split('\t') for l in get(LEDGER).splitlines()[1:]]; ok(f'eight takes at once, two of them the same answer: seven recorded, no line lost ({len(x)} of 21)', len(x) == 21 and len({r[12] for r in x}) == 7 and sum(p.returncode == 0 for p in P_) == 7 and sum('in the ledger already' in y for y in o) == 1)
 
 # ---------- states
+for a_, b_, f_, x_ in ((('πρῶτος', 'adverb'), ('πρῶτος', 'adverb (superlative)'), 'πρῶτον', True), (('πρῶτος', 'adjective: accusative singular neuter'), ('πρῶτος', 'adjective: accusative singular neuter (superlative)'), 'πρῶτον', True), (('πρῶτος', 'adverb'), ('πρῶτος', 'adjective: accusative singular neuter (superlative)'), 'πρῶτον', False), (('πρῶτος', 'adjective: accusative singular masculine'), ('πρῶτος', 'adjective: accusative singular neuter (superlative)'), 'πρῶτον', False),
+                      (('πρότερος', 'adverb'), ('πρότερος', 'adverb (superlative)'), 'πρότερον', False), (('ὕστερος', 'adverb (superlative)'), ('ὕστατος', 'adverb (superlative)'), 'ὕστατα', True), (('ὕστερος', 'adverb (comparative)'), ('ὕστατος', 'adverb (superlative)'), 'ὕστερον', False), (('ὕστερος', 'adverb (superlative)'), ('ὕστατος', 'adverb (superlative)'), 'ὕστερα', False), (('πρῶτος', 'adjective: dative singular neuter (comparative)'), ('πρῶτος', 'adjective: dative singular neuter (superlative)'), 'πρώτῳ', False)):
+    ok(f'a rule of the owner accounts for {a_} → {b_}: {x_}', cr_.ruled(a_, b_, f_) == x_)
 fresh(); d, _ = sheet(); ok('not read', states() == ['not read'] * 3); take(d, GOOD); ok('read: the proposal is not entered; without a proposal nothing is left to do', states() == ['corrected', 'read', 'corrected'])
 DONE = data(change('2', 2, parse='noun: accusative plural neuter', member='o')); put('data/demo.json', DONE); ok('corrected: entered as proposed', states() == ['corrected'] * 3)
 put('data/demo.json', data(change('2', 2, parse='noun: vocative plural neuter', member='o'))); ok('entered otherwise than proposed: open', states()[1] == 'open'); put('data/demo.json', DONE)

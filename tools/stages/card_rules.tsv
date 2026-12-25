@@ -1,0 +1,4 @@
+# Rules of the owner that write one thing on a whole class of cards, whatever the sentence. Read by tools/card_read.py: a card that differs from the one a reader saw only by such a rule stays read. No rule for anything that depends on the sentence.
+# lemma before<TAB>lemma now<TAB>parse before (whole, regular expression)<TAB>parse now<TAB>rule<TAB>date
+πρῶτος	πρῶτος	(adverb|adjective: [^()]+(?: \(dualis\)(?: \w+)?)?)	\1 (superlative)	πρῶτος is the superlative of the defective set πρό, πρότερος, πρῶτος (Smyth 320, LSJ), also where it means "first" (owner)	2026-12-25
+ὕστερος	ὕστατος	(.*\(superlative\))	\1	the superlative ὕστατος is a headword of its own beside the comparative ὕστερος, as πρῶτος beside πρότερος (Smyth 320; owner)	2026-12-25

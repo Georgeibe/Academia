@@ -110,6 +110,10 @@ for args, want in [(('', 'verb: present middle indicative, 3rd person plural', '
                    (('ἐξέρχομαι', 'verb: present active subjunctive, 3rd person singular', 'ἔξειμι (εἶμι)', 'verb', 'verb: present active subjunctive, 3rd person singular', 'ἐξίῃ', ('', '')), True),
                    (('ὅς', 'relative pronoun: nominative singular neuter', 'ὅστις', 'relative pronoun', 'relative pronoun: nominative singular neuter', 'ὅ', ('', 'τι')), True),
                    (('ὅς', 'relative pronoun: nominative singular neuter', 'ὅστις', 'relative pronoun', 'relative pronoun: nominative singular neuter', 'ὅ', ('', 'καί')), False),
+                   (('', 'adverb', 'πρῶτος', 'adjective', 'adverb (superlative)', 'πρῶτον', ('', '')), True),   # the degree of πρῶτος is a rule (EDITORIAL.md §16)
+                   (('', 'adverb', 'πρῶτος', 'adjective', 'adverb (comparative)', 'πρῶτον', ('', '')), False),
+                   (('', 'adverb', 'πρῶτος', 'adjective', 'adjective: accusative singular neuter (superlative)', 'πρῶτον', ('', '')), False),
+                   (('', 'adverb', 'ὕστερος', 'adjective', 'adverb (superlative)', 'ὕστατον', ('', '')), False),   # and of no other word
                    (('πείθω', 'verb: present active indicative, 1st person singular', 'πειθώ', 'noun', 'verb: present active indicative, 1st person singular', 'πείθω', ('', '')), False)]:
     if E(*args) != want: fails.append(f'convention case {args[0] or args[2]} {args[1]!r} vs {args[4]!r}: expected {want}')
 # 5. a missing source is BLOCKED: said for each text, exit code 3, nothing written (Dec 24, 2026: a text without its GLAUx file was passed over and kept old statuses)

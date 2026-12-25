@@ -335,14 +335,29 @@ async def features(b, vw, name):
         await pg.locator('#pd [data-dv="=κρατύς:κρείττων"]').click(); box = await pg.locator('#pd').inner_text()
         if 'κρατύς' not in box or 'κρεῖττον' not in box: F('degrees: κρείττων under ἀγαθός does not say that it is a word of its own')
     g_ = await pg.evaluate('''async () => { const J = f => fetch('data/' + f + '.json').then(r => r.json()), [G, A_] = await Promise.all([J('degs'), J('adjs')]), P = { a: A_['ἀγαθός'] }, degName = x => x.slice(x.indexOf(':') + 1); const D = f => { const d = document.createElement('div'); d.innerHTML = f; return d; }; const out = {};
-      const card = (k, lem, form, parse, a) => { degSet('t', { a: a || null, form, pron: false, parse, lem, G }); const d = D(degBoxHTML('t')); out[k] = { on: [...d.querySelectorAll('.on')].map(x => x.textContent), me: [...d.querySelectorAll('.me')].map(x => x.textContent.trim()), tables: d.querySelectorAll('table').length, text: d.textContent }; };
+      const card = (k, lem, form, parse, a, next) => { degSet('t', { a: a || null, form, pron: false, parse, lem, G, next }); const d = D(degBoxHTML('t')); out[k] = { on: [...d.querySelectorAll('.on')].map(x => x.textContent), me: [...d.querySelectorAll('.me')].map(x => x.textContent.trim()), tables: d.querySelectorAll('table').length, text: d.textContent }; };
       card('adv', 'ἀγαθός', 'βέλτιον', 'adverb (comparative)', P.a); card('mala', 'μάλα', 'μᾶλλον', 'adverb (comparative)'); card('neut', 'ἀγαθός', 'βέλτιον', 'adjective: accusative singular neuter (comparative)', P.a); card('pos', 'ἀγαθός', 'ἀγαθοῦ', 'adjective: genitive singular masculine', P.a);
       card('protos', 'πρῶτος', 'πρῶτος', 'adjective: nominative singular masculine', A_['πρῶτος']); card('encl', 'κακός', 'κακίονές', 'adjective: nominative plural masculine (comparative)', A_['κακός']); card('elid', 'ἀγαθός', 'βέλτιστ’', 'adjective: accusative plural neuter (superlative)', P.a);
       card('elad', 'μάλα', 'μάλιστ’', 'adverb (superlative)'); card('eggys', 'ἐγγύς', 'ἐγγὺς', 'adverb'); card('dtat', 'φέρτατος', null, null, A_['φέρτατος']); card('tachy', 'ταχύς', 'ταχύ', 'adverb', A_['ταχύς']); card('pleist', 'πλειστάκις', 'πλειστάκις', 'adverb (superlative)');
+      const as_ = 'adjective: ', el = (w, y, x) => degLike(w, y, x);
+      card('gen', 'ἀγαθός', 'ἄριστον', as_ + 'accusative singular masculine (superlative)', P.a); card('fem', 'ἀγαθός', 'βελτίστη', as_ + 'nominative singular feminine (superlative)', P.a); card('du', 'μέγας', 'μεγίστω', as_ + 'nominative dual (dualis) masculine (superlative)', A_['μέγας']);
+      card('wrong', 'ἀγαθός', 'ἄριστον', as_ + 'genitive singular masculine (superlative)', P.a); card('ph', 'φίλος', 'φίλταθ’', as_ + 'vocative singular masculine (superlative)', A_['φίλος'], 'ἑταῖρε'); card('phno', 'φίλος', 'φίλταθ’', as_ + 'vocative singular masculine (superlative)', A_['φίλος'], 'ἄνδρες');
+      out.like = [el('μᾶλλο’', 'μᾶλλον'), el('ἄριστο’', 'ἄριστος'), el('ἀρίστ’', 'ἀρίστη'), el('ἄριστο’', 'ἄριστοι'), el('σοφωτέρ’', 'σοφωτέρα'), el('φίλταθ’', 'φίλτατε', 'ἄνδρες'), el('φίλτατ’', 'φίλτατε', 'ἑταῖρε'), el('φίλταθ’', 'φίλτατε', 'ἑταῖρε'), el('μάλιστ’', 'μάλιστα'), el('σοφώτερ’', 'σοφώτερα')];
       out.bad = Object.entries(G.deg).flatMap(([l, x]) => x.flat().filter(y => !G.tab[degName(y)] || y[0] === '=' && !(G.deg[y.slice(1, y.indexOf(':'))] || []).flat().includes(degName(y)))); return out; }''')
     for k_, on_, me_ in (('protos', ['πρῶτος'], 'πρῶτος'), ('encl', ['κακίων'], 'κακίονες'), ('elid', ['βέλτιστος'], 'βέλτιστα'), ('elad', [], 'μάλιστα'), ('eggys', [], 'ἐγγύς'), ('dtat', ['φέρτατος'], None), ('tachy', ['ταχύς'], 'ταχύ'), ('pleist', [], 'πλειστάκις')):
         r_ = g_[k_]
         if r_['on'] != on_ or (me_ is None) != (not r_['me']) or me_ and not any(me_ in x for x in r_['me']): F(f'degrees, {k_}: open {r_["on"]}, marked {r_["me"]}, expected {on_} {me_}')
+    # gender, number and case decide which cell is marked, and only that one; a card whose form stands in no such cell gets no table called its own
+    for k_, on_, me_ in (('gen', ['ἄριστος'], 'ἄριστον'), ('fem', ['βέλτιστος'], 'βελτίστη'), ('du', ['μέγιστος'], 'μεγίστω'), ('ph', None, 'φίλτατε')):
+        r_ = g_[k_]
+        if on_ and r_['on'] != on_ or len(r_['me']) != 1 or me_ not in r_['me'][0]: F(f'degrees, {k_}: open {r_["on"]}, marked {r_["me"]}, expected {on_} and one {me_}')
+    for k_, on_, say_ in (('wrong', [], 'none of these tables'), ('phno', ['φίλτατος'], 'does not stand in this table')):
+        if g_[k_]['on'] != on_ or g_[k_]['me'] or bool(g_[k_]['tables']) != bool(on_) or say_ not in g_[k_]['text']: F(f'degrees, {k_}: a table is given out as that of the form: {g_[k_]}')
+    if g_['like'] != [False] * 7 + [True] * 3: F(f'degrees, elision: {g_["like"]}')
+    # every comparative and superlative of the texts: the table that the card opens is the one tools/degree_tables.py finds
+    import degree_tables as dt_
+    E_ = dt_.expected(); r_ = await pg.evaluate('''async E => { const G = await fetch('data/degs.json').then(r => r.json()); return E.filter(([l, w, p, n, y]) => { const [x, s] = degPick(G, l, w, p, n); return (s === null ? null : x.slice(x[0] === '=' ? x.indexOf(':') + 1 : 0)) !== y; }).slice(0, 5); }''', E_)
+    if r_ or len(E_) < 1400: F(f'degrees: table of the card, {len(E_)} different cards: {r_}')
     if 'Positive' in g_['pleist']['text'] or 'Положительная' in g_['pleist']['text']: F('degrees: πλειστάκις called its own positive')
     if g_['bad']: F(f'degrees: words without a table {g_["bad"][:5]}')
     if g_['mala']['tables'] or 'μάλιστα' not in g_['mala']['text'] or g_['mala']['me'] != ['μᾶλλον']: F(f'degrees: μᾶλλον {g_["mala"]}')

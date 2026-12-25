@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests of tools/degree_tables.py: declension of comparatives and superlatives, evidence by degree, the links between the degrees, the cards against the tables. Every rule has a case that must fail."""
-import collections as co, copy, json, os, subprocess, sys
+import collections as co, copy, glob, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import degree_tables as dt, adj_evidence as ae, noun_evidence as ne
 n = bad = 0
 def ok(what, x):
@@ -40,7 +40,23 @@ for name, cards, corp, lines, k, nom, want in (
     ('a word under two lemmas has one table with the proofs of both', {('ὕστατος', 0): [('ὕστατος', 'm', 's', False, 'a')]}, {}, [['ὕστερος', 's', 'ὕστατος', 'τατος', '', 'x', 'd'], ['ὕστατος', 's', 'ὕστατος', '=', 'ὕστερος', 'x', 'd']], {}, 'ὕστατος', ['a' + 'g' * 9, g9, g9])):
     T = world(cards, corp, lines, **k); g = T[nom][3:6] if isinstance(T, dict) else T; ok(f'{name}: {g}, expected {want}', g == want)
 ok('one word has one table', 'twice' in str(world({}, {}, SO + [SO[0]])))
-for w, f, x in (('μάλιστ’', 'μάλιστα', True), ('Μᾶλλον', 'μᾶλλον', True), ('μάλιστ’', 'μᾶλλον', False), ('ἧττον', 'ἥττων', False), ('βέλτιστ’', 'βέλτιστα', True), ('φίλταθ’', 'φίλτατε', True), ('φίλταφ’', 'φίλτατε', False), ('βέλτιστ', 'βέλτιστα', False)): ok(f'{w} is {f}: {x}', dt.like(w, f) == x)
+for w, f, x in (('μάλιστ’', 'μάλιστα', True), ('Μᾶλλον', 'μᾶλλον', True), ('μάλιστ’', 'μᾶλλον', False), ('ἧττον', 'ἥττων', False), ('βέλτιστ’', 'βέλτιστα', True), ('βέλτιστ', 'βέλτιστα', False), ('βελτίον’', 'βελτίονα', True), ('βελτίον’', 'βελτίονε', True),
+                ('μᾶλλο’', 'μᾶλλον', False), ('βέλτιο’', 'βέλτιον', False), ('ἄριστο’', 'ἄριστος', False), ('ἀρίστου’', 'ἀρίστους', False), ('ἀρίστ’', 'ἀρίστη', False), ('ἀρίστ’', 'ἀρίστῳ', False), ('ἀρίστ’', 'ἀρίστῃ', False), ('βελτί’', 'βελτίω', False), ('ἄριστο’', 'ἄριστοι', False), ('ἄρισται’', 'ἄρισταις', False),
+                ('σοφωτέρ’', 'σοφωτέρα', False), ('σοφώτερ’', 'σοφώτερα', True), ('φίλταθ’', 'φίλτατε', False)): ok(f'{w} is {f}: {x}', dt.like(w, f) == x)
+for w, f, nxt, x in (('φίλταθ’', 'φίλτατε', 'ἑταῖρε', True), ('φίλταθ’', 'φίλτατε', 'Ἑρμῆ', True), ('φίλταθ’', 'φίλτατε', 'αὑτῷ', True), ('φίλταθ’', 'φίλτατε', 'ἄνδρες', False), ('φίλταθ’', 'φίλτατε', 'Σώκρατες', False), ('φίλτατ’', 'φίλτατε', 'ἄνδρες', True), ('φίλτατ’', 'φίλτατε', 'ἑταῖρε', False), ('φίλταφ’', 'φίλτατε', 'ἑταῖρε', False), ('μεῖζον’', 'μείζονα', 'ὅτι', False), ('μείζον’', 'μείζονα', 'ὅτι', True)):
+    ok(f'{w} before {nxt} is {f}: {x}', dt.like(w, f, nxt) == x)
+ok('the breathing of the next word', [dt.rough(x) for x in ('ἑταῖρε', 'Ὦ', 'ὦ', 'οἱ', '«Ἥ', 'ῥεῖ', '', None, 'υἱός')] == [True, False, False, True, True, False, False, False, True])
+for w, first, l, F, x in (('τοὔλαττον', 'ὁ', 'ἐλαχύς', ['ἔλαττον'], True), ('ὤριστε', 'ὦ', 'ἀγαθός', ['ἄριστε'], True), ('τἀληθέστατα', 'ὁ', 'ἀληθής', ['ἀληθέστατα'], True), ('τοὔλαττον', 'ὦ', 'ἐλαχύς', ['ἔλαττον'], False), ('τοὔλαττον', 'καί', 'ἐλαχύς', ['ἔλαττον'], False), ('τοὔλαττον', 'ὁ', 'ἐλαχύς', ['ἐλάττονος'], False), ('ἔλαττον', 'ὁ', 'ἐλαχύς', ['ἔλαττον'], False), ('τἀληθέστατα', 'ὁ', 'ἀληθής', ['ἀληθέστατον'], False)):
+    ok(f'{w} = {first} + {F}: {x}', dt.crased(w, first, l, F) == x)
+A9 = 'adjective: '
+for w, l, p, nxt, x in (('βελτίστη', 'ἀγαθός', A9 + 'nominative singular feminine (superlative)', None, 'βέλτιστος'), ('βελτίστη', 'ἀγαθός', A9 + 'nominative singular masculine (superlative)', None, None), ('ἄριστον', 'ἀγαθός', A9 + 'accusative singular masculine (superlative)', None, 'ἄριστος'), ('ἄριστον', 'ἀγαθός', A9 + 'nominative singular masculine (superlative)', None, None),
+                        ('ἄριστον', 'ἀγαθός', A9 + 'accusative singular neuter (comparative)', None, None), ('ἀρίστω', 'ἀγαθός', A9 + 'nominative dual (dualis) masculine (superlative)', None, 'ἄριστος'), ('ἀρίστω', 'ἀγαθός', A9 + 'accusative singular masculine (superlative)', None, None), ('ἀρίστοιν', 'ἀγαθός', A9 + 'nominative dual (dualis) masculine (superlative)', None, None),
+                        ('τοὐλάχιστον', 'ἐλαχύς', 'crasis of ὁ + ἐλαχύς · adjective: accusative singular neuter (superlative)', None, 'ἐλάχιστος'), ('τοὐλάχιστον', 'ἐλαχύς', 'crasis of ὁ + ἐλαχύς · adjective: genitive singular neuter (superlative)', None, None), ('τοὐλάχιστον', 'ἐλαχύς', 'crasis of ὁ + ἐλαχύς · adjective: accusative singular neuter (comparative)', None, None), ('τοὐλάττονα', 'ἐλαχύς', 'crasis of ὁ + ἐλαχύς · adjective: accusative singular neuter (superlative)', None, None)):
+    g = dt.stands(w, l, p, nxt); ok(f'{w}, {p}: {g}, expected {x}', g == x)
+# the three units of the statistics
+G1 = world({('ἀγαθός', 3): [('βελτίω', 'm', 'c', False, 'a')]}, {}, [['ἀγαθός', 'c', 'βελτίων', 'ων', 'βέλτιον', 'x', 'd']]); Z = dt.stats(G1); z = {u: (sum(c.values()), c['a']) for u, c in Z.items()}
+ok(f'βελτίων: 30 cells, 41 variants in them, 11 spellings; βελτίω found in one: {z}', z == {'cells': (30, 1), 'variants': (41, 1), 'spellings': (11, 1)})
+G2 = world({('μέγας', 10): [('μεγίστω', 'm', 's', False, 'a')]}, {}, [['μέγας', 's', 'μέγιστος', 'ιστος', '', 'x', 'd']]); z = {u: (sum(c.values()), c['a']) for u, c in dt.stats(G2).items()}; ok(f'the dual is counted, five cases in each gender: {z}', z['cells'][0] == 45 and z['cells'][1] >= 1)
 # the real lines
 R_ = dt.lines(); T = {r[2]: r for r in R_ if r[3] not in ('adv', '=')}; import re
 ok('every line: lemma, degree, word, declension, source, date', [r[:3] for r in R_ if len(r) != 7 or r[1] not in 'cs' or r[3] not in ('τερος', 'τατος', 'ιστος', 'ων', 'ων-', 'adv', '=') or not r[5].strip() or not re.fullmatch(r'\d{4}-\d\d-\d\d', r[6])] == [])
@@ -53,4 +69,8 @@ r = subprocess.run([sys.executable, os.path.join(dt.R, 'tools', 'degree_tables.p
 B = json.load(open(os.path.join(dt.R, 'data', 'degs.json'), encoding='utf8')); A = json.load(open(os.path.join(dt.R, 'data', 'adjs.json'), encoding='utf8'))
 ok('a lemma that is itself a comparative or superlative has its own word among its degrees (λωΐων: the texts have the Attic λῴων)', [l for l, d in B['own'].items() if l != 'λωΐων' and isinstance(A.get(l), list) and A[l][0].split('|')[0] not in [x.split(':')[-1] for x in B['deg'].get(l, [[], []])[d == 's']] and l not in B['adv']] == [])
 ok('a table that stands in adjs.json too has the same forms there (but for the vocative, left out there in ἥττων and μείων)', [l for l, v in A.items() if isinstance(v, list) and v[0].split('|')[0] in B['tab'] and any(x and x != y for g in range(3) for x, y in zip(v[g].split('|'), B['tab'][v[0].split('|')[0]][g].split('|')))] == [])
+LX = {h[0]: h for h in json.load(open(os.path.join(dt.R, 'data', 'lexicon.json'), encoding='utf8'))['h']}; X_ = {l: [[y.split(':')[-1] for y in z] for z in v] for l, v in B['deg'].items()}
+ok('πρότερος, πρῶτος, ὕστερος, ὕστατος are headwords of the lexicon, each with the way to the other degree (Smyth 320); "first" is still a meaning of πρῶτος', all(l in LX for l in ('πρότερος', 'πρῶτος', 'ὕστερος', 'ὕστατος')) and 'first' in LX['πρῶτος'][3] and all('πρότερος' in X_[l][0] and 'πρῶτος' in X_[l][1] for l in ('πρότερος', 'πρῶτος')) and all(X_[l] == [['ὕστερος'], ['ὕστατος']] for l in ('ὕστερος', 'ὕστατος')))
+W_ = [(l, p) for f in glob.glob(os.path.join(dt.R, 'data', '*.json')) for d in [json.load(open(f, encoding='utf8'))] if isinstance(d, dict) and 'W' in d and 'P' in d for w in d['W'] if w[1] is not None and w[2] is not None for l, p in [(d['L'][w[1]][0], d['P'][w[2]][0])] if l in ('πρῶτος', 'ὕστατος', 'ὕστερος')]
+ok('every card of πρῶτος and ὕστατος is a superlative, every one of ὕστερος a comparative', len(W_) > 800 and all(p.endswith('(comparative)' if l == 'ὕστερος' else '(superlative)') for l, p in W_))
 print(f'degrees of comparison: {n} cases; FAIL: {bad}'); sys.exit(1 if bad else 0)

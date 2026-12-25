@@ -348,7 +348,17 @@ def targets(p):
     if 'target' in p: return [(tuple(p['target']), None if ask else 'change')]
     if 'word' in p: return [(('w', p['word'], j), None if ask else p['new'][j]) for j in range(1, 5) if ask or p['new'][j] != p['was'][j]]
     t = ('m', json.dumps(p['mark'])) if 'mark' in p else ('p', json.dumps(p['mark+'])); return [(t, None if ask else 'change')]
+@functools.lru_cache(None)
+def rules():
+    """tools/stages/card_rules.tsv: a rule of the owner that writes one thing for a whole class of cards (πρῶτος always "superlative"). A reader who confirmed the card in its old wording confirmed all that needs reading in the sentence"""
+    return [(nfc(r[0]), nfc(r[1]), re.compile(r[2]), r[3]) for r in s.rows(os.path.join(s.SD, 'card_rules.tsv'), '\t')]
+def ruled(old, new, form=''):
+    """is the difference between these two cards (lemma, parse) nothing but such a rule"""
+    b = lambda w: ''.join(c for c in unicodedata.normalize('NFD', w.lower()) if not unicodedata.combining(c))
+    return any(nfc(old[0]) == l and nfc(new[0]) == n and x.fullmatch(old[1]) and x.sub(to, old[1]) == new[1] and (l == n or b(form).startswith(b(n)[:-2])) for l, n, x, to in rules())
 def entered(t, v, x):
+    if t[0] == 'w' and nfc(x['cards'][t[1]][t[2]]) != v and t[2] in (1, 2):      # proposed in the wording before a rule
+        c = x['cards'][t[1]]; o = [c[1], c[2]]; o[t[2] - 1] = v; return ruled(o, c[1:3], c[0])
     if t[0] == 'w': return nfc(x['cards'][t[1]][t[2]]) == v
     if t[0] == 'm': return json.loads(t[1]) not in x['marks']
     if t[0] == 'q': c, f = json.loads(t[1]); return any(y[1] == c and set(f) <= forms(x, y) for y in x['marks'])
@@ -357,7 +367,7 @@ def entered(t, v, x):
     c, I = json.loads(t[1]); return any(y[1] == c and set(I) <= {y[0], *y[2], *y[3]} for y in x['marks'])
 def changes(a, b):
     """what differs between the state read and the state now"""
-    return {('w', i, j) for i, (c, e) in enumerate(zip(a['cards'], b['cards'])) for j in range(1, 5) if nfc(c[j]) != nfc(e[j])} | {('m', json.dumps(y)) for y in a['marks'] if y not in b['marks']} | {('+', json.dumps(y)) for y in b['marks'] if y not in a['marks']}
+    return {('w', i, j) for i, (c, e) in enumerate(zip(a['cards'], b['cards'])) for j in range(1, 5) if nfc(c[j]) != nfc(e[j]) and not (j < 3 and ruled(c[1:3], e[1:3], e[0]))} | {('m', json.dumps(y)) for y in a['marks'] if y not in b['marks']} | {('+', json.dumps(y)) for y in b['marks'] if y not in a['marks']}
 def explains(t, c, x):
     """does the entered proposal t account for the change c"""
     if t == c: return True

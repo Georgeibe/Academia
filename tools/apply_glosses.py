@@ -6,7 +6,7 @@ into the lemma tables of data/*.json. Also shows GLAUx's gap marker "G?" as "[�
 L entry: [lemma, display, pos, glossEN, glossRU, count, glossKA]
 Run after export_site.py:  python3 tools/apply_glosses.py
 """
-import json, glob, os, re
+import collections, json, glob, os, re
 here = os.path.dirname(os.path.abspath(__file__))
 ka = json.load(open(os.path.join(here, 'gloss_ka.json'), encoding='utf-8'))
 import sys as _sys; _sys.path.insert(0, here)
@@ -1124,6 +1124,25 @@ print('common-gender nouns given the gender of their context', _cg)
 
 # ---------- individual decisions take priority over the site-wide rules above (tools/token_select.py: equivalent) ----------
 _apply_token_fixes(final=True)
+
+# ---------- degrees by rule (owner, 25 December 2026; EDITORIAL.md §16; Smyth 320): every πρῶτος is a superlative, also as "first" and as adverb; ὕστατος is a headword of its own, as πρῶτος beside πρότερος ----------
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if 'P' not in d or 'W' not in d or 'L' not in d: continue
+    n = m = 0; ix = {unicodedata.normalize('NFC', l[0]): i for i, l in enumerate(d['L'])}
+    for w in d['W']:
+        if w[1] is None or w[2] is None: continue
+        l, p = unicodedata.normalize('NFC', d['L'][w[1]][0]), d['P'][w[2]][0]
+        if l == 'πρῶτος' and re.search(r'(^|· )(adverb$|adjective: )', p) and '(' not in p.replace('(dualis)', ''): w[2] = _pidx(d, p + ' (superlative)'); n += 1
+        if l == 'ὕστερος' and _plain(w[0]).startswith('υστατ'):
+            if 'ὕστατος' not in ix: src = _ALL['ὕστατος']; d['L'].append(list(src[:5]) + [0] + list(src[6:])); ix['ὕστατος'] = len(d['L']) - 1
+            w[1] = ix['ὕστατος']; m += 1
+    if not n and not m: continue
+    cnt = collections.Counter(w[1] for w in d['W'])
+    for i, l in enumerate(d['L']): l[5] = cnt.get(i, 0)
+    for p_ in d['P']:
+        if len(p_) < 3: p_.append(parse_ka(p_[0]))
+    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print(os.path.basename(f), 'πρῶτος (superlative)', n, 'ὕστατος', m)
 
 # ---------- meanings that hold for one text only (tools/text_glosses.tsv: text|lemma|en|ru|ka) ----------
 # The same word can be a technical term in one dialogue (Prm.: οὐσία 'being', ἄπειρος 'unlimited'); the entry of the

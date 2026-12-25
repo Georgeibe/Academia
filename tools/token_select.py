@@ -68,6 +68,7 @@ def parse_norm(p, lemma, lpos, form, nb):
     base = nfc(lemma).split(' (')[0]
     if base in GENDERLESS: h = re.sub(r' (masculine|feminine|common)\b', '', h)
     if base == 'ὅστις' and otti(form, nb): h = re.sub(r'^(indefinite|relative) pronoun', 'relative pronoun', h)
+    if base == 'πρῶτος': h = re.sub(r' \(superlative\)$', '', h)        # every card of πρῶτος gets this degree by rule (EDITORIAL.md §16, degrees); an older single decision that does not name it says nothing else
     return h.strip()
 def equivalent(fix_lem, fix_parse, card_lem, card_pos, card_parse, form, nb):
     if not lemma_ok(fix_lem, card_lem, form, nb): return False

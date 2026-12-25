@@ -27,13 +27,18 @@ Sources read: Smyth §§293, 313–324 (Alpheios and CCEL texts), LSJ under each
 ## 3. Evidence of the forms
 By the rules of EDITORIAL.md §16 and by degree. A new danger here: GLAUx calls nearly every adverb ἧττον, κάλλιον, κάλλιστα a neuter of the adjective; such neuters prove nothing.
 
-| forms (cells of all genders) | |
-|---|---|
-| ancient text, checked parse | 1,229 |
-| ancient text, automatic parse | 607 |
-| study book only | 83 |
-| dictionary only | 16 |
-| model | 8,634 |
+Three units, which must not be mixed (`degree_tables.py --stats`; a cell or spelling with several forms or places counts by its best mark):
+
+| | cells (gender × case × number, dual with five cases) | variants in the cells (βελτίονα / βελτίω are two) | different spellings of one table |
+|---|---|---|---|
+| ancient text, checked parse | 1,251 | 1,296 | 1,022 |
+| ancient text, automatic parse | 600 | 609 | 459 |
+| study book only | 81 | 84 | 73 |
+| dictionary only | 16 | 16 | 15 |
+| model | 8,657 | 8,820 | 4,117 |
+| together | 10,605 | 10,825 | 5,686 |
+
+The numbers given before (1,229 checked, 8,634 model) were variants without the dual; the audit of the owner counted the dual with them (1,282 and 8,835). The small difference from those is the work of §7: cards of πρῶτος are now evidence for their degree.
 
 ## 4. Corrected cards
 - Degree missing: ὕστερος 15, ὕστατος 7, κύντερον (Phd. 94d), περαιτέρω and προσωτέρω (Rouse).
@@ -46,9 +51,18 @@ Each is declared in `tools/stages/token_changes.tsv`.
 - The first 349 tables by two readers apart, with 24 planted errors (accent, -α/-η, ο/ω, neuter): both found all 24. They agree with every other table; one asked about στενωτέρα (Cyr. 6.3.3), which is the reading of the text.
 - Neuter or adverb: 174 places (114 suspected, 60 at random) by two readers apart. In 152 both agree with the card. In 18 (πλέον, μεῖον of measure) both prefer the adjective: a question of rule, not of the place (TODO 46). Lach. 181e βέλτιον, Prm. 140e πρεσβύτερον (case) and Cyr. 1.6.18 ἄριστα stay as they are, one reader against the other; Cyr. 4.2.36 πλέον, both for a nominative, belongs to the same question.
 - A third agent checked links, meanings and sources against LSJ: 16 remarks, all looked at. One was an error of the coordinator: the neuter of μάσσων is μάσσον, as the site had it.
-- `tools/test_degrees.py`: 89 cases, among them comparative against superlative, adverb against neuter, one word of a positive against another, elision. Browser test: the way ἄριστος → βελτίων → ἀγαθός → κρείττων, the marked form, μᾶλλον without a table.
+- `tools/test_degrees.py`: 89 cases (137 after §7), among them comparative against superlative, adverb against neuter, one word of a positive against another, elision. Browser test: the way ἄριστος → βελτίων → ἀγαθός → κρείττων, the marked form, μᾶλλον without a table.
 
 - **Independent review of the branch**: ten remarks, nine led to corrections: a card of πρῶτος without degree opened πρότερος; elided and enclitic forms opened another word of the same positive, or were not marked; φέρτατος could not be reached; πλειστάκις and λωΐων had a false "positive"; the noun entries (πρέσβυς) did not show their degrees; positive adverbs lost their mark; three groups of cards (§4). The errors of display have cases in the browser test. One remark was left: the note on πρᾶος.
 
 ## 6. Left
-259 lemmas, 928 words (TODO 34); three questions of rule for the owner (TODO 46); 607 forms on unread automatic parses (TODO 44).
+259 lemmas, 928 words (TODO 34); the three questions of TODO 46 were decided by the owner (§7); 609 forms on unread automatic parses (TODO 44).
+
+## 7. Decisions of the owner and remarks of the outside audit (25 December 2026, evening)
+- **πρῶτος** is a superlative on every card (631 cards more), with its meaning "first" and no made-up positive. **ὕστατος**: all 16 cards under its own headword, linked both ways with ὕστερος. So the inventory of §1 grows to 8,967 words with a degree, 8,039 of them with the 258 lemmas; the 928 words left stay the same. Both by rule (`tools/stages/card_rules.tsv`); the reading of these cards stays valid, for nothing else changed on them.
+- **πλέον, ἔλαττον, μεῖον** after Smyth 1074–1075: all 262 places of the neuter singular read by two readers who did not see the cards. In 251 both agree with the card, so the change to adjectives that was proposed before is refused. Six cards became adverbs (Oec. 2.3, Cyr. 6.1.54, Phd. 114e, Hp. Ma. 282d-e twice, Anab. 2.4.10), Plt. 274e got its accusative with the three words beside it; three stay (Cyr. 3.3.55 τι πλέον, twice Anab. 7.7.24); Sph. 258c and Anab. 7.7.24 stand in `tools/open_readings.tsv`.
+- **Elision**: only a short vowel put back, never a consonant, diphthong or long vowel; φ, θ, χ only before a rough breathing.
+- **The table on the card** is chosen, and its cell marked, by gender, number, case and degree, dual included; a form that stands in no such cell gets no table called its own. The site and `degree_tables.py` agree on every different card.
+- **Crasis** (6 words) is opened by its first word and the form it hides; all six stand in their cell, no exception was needed.
+- **φέρτατος**: read a second time by a reader apart, among tables with four planted errors, all found; no error in it.
+- `tools/test_degrees.py` has 137 cases.
