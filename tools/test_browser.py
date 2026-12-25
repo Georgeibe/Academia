@@ -375,7 +375,7 @@ async def features(b, vw, name):
         if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
         if await pg.locator('#par').is_hidden(): F(f'{word}: no button for the table'); continue
         await pg.locator('#par').click(); await pg.wait_for_timeout(700); me = [x.strip() for x in await pg.locator('#pd .me').all_inner_texts()]; box = await pg.locator('#pd').inner_text()
-        if marked is not None and me[:1] != marked or marked is None and not any(word in x.replace('ὰ', 'ά') for x in me) or any(x not in box for x in need) or any(x in box for x in no): F(f'{word}: marked {me}, in the box {[x for x in need if x not in box]} missing, {[x for x in no if x in box]} wrong')
+        if marked is not None and (me if 'τέο' in word else me[:1]) != marked or marked is None and not any(word in x.replace('ὰ', 'ά') for x in me) or any(x not in box for x in need) or any(x in box for x in no): F(f'{word}: marked {me}, in the box {[x for x in need if x not in box]} missing, {[x for x in no if x in box]} wrong')
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the table makes the page wider than the screen')
         await pg.screenshot(path=f'/tmp/w9/{word}_{vw[0]}.png') if os.environ.get('SHOT') else None
         await pg.keyboard.press('Escape')

@@ -1690,21 +1690,21 @@
    "checked": {
     "new_lemmas": 878
    },
-   "commit": "49532016",
+   "commit": "c4677fca",
    "counts": {
-    "accepted": 87,
+    "accepted": 88,
     "fixed": 1,
-    "found": 88,
+    "found": 89,
     "unresolved": 0
    },
    "data": {
-    "charmides.json": "655f0b49a2c9"
+    "charmides.json": "0709647e73fa"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "821cbe37d109",
+   "date": "2026-12-25",
+   "decisions_sha": "293b3087ad83",
    "evidence": "tools/stages/evidence/charmides/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "61b607e6ed52",
+   "items_sha": "5027fddc3244",
    "mode": "delta",
    "producers": [
     {
@@ -1726,12 +1726,12 @@
        "sha": "1404cf5d9780"
       }
      },
-     "run_id": "d1e86865784b",
+     "run_id": "cd8e8a3012c9",
      "sources": {}
     }
    ],
-   "receipt_sha": "ca68142a0166",
-   "reports_confirmed": "2026-12-24T15:39:05",
+   "receipt_sha": "dd771689d604",
+   "reports_confirmed": "2026-12-25T22:21:00",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -2152,7 +2152,7 @@
      "σαφής": "e3b57a64561d",
      "σεαυτοῦ": "3d9446eb7653",
      "σκέψις": "95f19704977d",
-     "σκεπτέος": "c777232b1f10",
+     "σκεπτέος": "6664c4d90264",
      "σκεῦος": "249336d1e899",
      "σκληρός": "1be62f9be44b",
      "σκοπέω": "eefae0ec419f",
@@ -2950,16 +2950,16 @@
     "tools/idioms.py": "fcdc10b42194",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "319b0a87ca73"
+    "tools/test_data.py": "882f87186e2f"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 9582
    },
-   "commit": "d7925617",
+   "commit": "c4677fca",
    "data": {
-    "charmides.json": "ba279453b11c"
+    "charmides.json": "0709647e73fa"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/charmides/A10.log",
@@ -2973,7 +2973,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "d034be94713f",
+   "log_sha": "e4a3402365ee",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "ef90139ff0b2",

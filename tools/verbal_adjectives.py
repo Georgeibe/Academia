@@ -4,7 +4,7 @@ Personal ("to be done", agrees with its subject): only of a verb with an accusat
   found     a personal form is met in a text, or LSJ has the word with three genders                      whole table
   possible  the verb has an accusative object, no personal form was found                                   whole table; what no text has is marked as model, and the card says so
   none      the verb has no accusative object in Attic prose                                                 only the neuter
-  open      nothing decides (cognate accusative, accusative of the way, another sense of the verb)           only the neuter, with a note that it is open; nothing is made up
+  open      nothing decides (cognate accusative, accusative of the way, or an accusative only in another sense or voice of the verb, or rarely)   only the neuter, with a note that it is open; nothing is made up
 Writes data/teos.json: {word: [verb, government in the letters A G D I 0, f | p | n | o]}, for the note under the table (js/app.js teoNote). The tables themselves stand in data/adjs.json (those decided by hand: tools/nominal_tables.tsv), the marks come from adj_evidence.py.
 usage: verbal_adjectives.py            write data/teos.json
        verbal_adjectives.py --check    exit 1 when the file is not what the lines give, or a table or card stands against its line"""
@@ -12,6 +12,7 @@ import collections, glob, json, os, re, sys, unicodedata as U
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); import adj_evidence as ae
 from noun_evidence import ROW
 KINDS = {'found': 'f', 'possible': 'p', 'none': 'n', 'open': 'o'}; bare = lambda s: ''.join(c for c in U.normalize('NFD', s.lower()) if not U.combining(c)).replace('ς', 'σ')
+LETTERS = re.compile('τε(οσ|ον|α|οι|αι|ουσ|ασ|αν|ων|οισ|αισ)$'); OTHER = ('τεοσ', 'οστεον', 'πλατυσ')
 def lines(): return ROW('verbal_adjectives.tsv')
 def verbal(lem): return bare(lem).endswith(('τεοσ', 'τεον')) and lem not in ('τεός', 'ὀστέον')
 def forms(lem):
@@ -23,7 +24,8 @@ def cards():
         X = json.load(open(f, encoding='utf8')); t = os.path.basename(f)[:-5]
         if isinstance(X, dict) and 'W' in X and 'P' in X:
             for w in X['W']:
-                if w[1] is not None and w[2] is not None and verbal(X['L'][w[1]][0]): yield t, w[0], X['L'][w[1]][0], X['P'][w[2]][0]
+                l, p = X['L'][w[1]][0] if w[1] is not None else '', X['P'][w[2]][0] if w[2] is not None else ''
+                if verbal(l) or LETTERS.search(bare(w[0])) and ('τέ' in w[0] and (not l or p.startswith('adjective'))) and bare(l) not in OTHER: yield t, w[0], l, p
 def problems(rows, adjs, words):
     """[what is wrong]: a line that is not one, a table that is not the one its kind asks for, a card without a line, a card that says personal where the line says there is no such construction"""
     bad = []; K = {}
@@ -34,9 +36,11 @@ def problems(rows, adjs, words):
         K[r[0]] = r[3]; v = adjs.get(r[0])
         if not isinstance(v, list): bad.append(('no table', r[0])); continue
         want = [forms(r[0])] if r[3] in ('found', 'possible') else [neuter(r[0]), neuter(r[0], True)]
+        if len(v) > 5 and v[:3] == neuter(r[0], True) != want[0] and r[3] in ('none', 'open') and v[5][5] == 'g': bad.append(('a plural -τέα that nothing attests', r[0]))
         if v[:3] not in want: bad.append((f'the table is not that of a word of the kind "{r[3]}"', r[0]))
     for t, w, l, p in words:
-        if l not in K: bad.append(('a card without a line', (t, w, l)))
+        if not p: bad.append(('a card without a parse', (t, w, l)))
+        elif l not in K: bad.append(('a card without a line', (t, w, l)))
         elif K[l] in ('none', 'open') and not p.endswith('neuter'): bad.append(('a personal card of a word that has no such construction', (t, w, p)))
     return bad
 def build(): return {r[0]: [r[1], r[2], KINDS[r[3]]] for r in lines()}

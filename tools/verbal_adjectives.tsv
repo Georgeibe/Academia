@@ -1,5 +1,6 @@
 # Verbal adjectives in -τέος, one line for each word of the texts. Read by tools/verbal_adjectives.py, which explains the kinds.
 # word<TAB>verb<TAB>government of the verb in the sense of the word: A accusative, G genitive, D dative, I infinitive or clause, 0 no object<TAB>personal construction: found | possible | none | open<TAB>ground: a place, LSJ, or the verb with an accusative object (example from data/gov.json)<TAB>date
+# One rule for the sense: the government is that of the verb in the sense that the word has in our texts. Where only another sense or another voice of the verb takes the accusative (ἀπολείπω "leave" beside ἀπολείπομαι "stay behind"), or takes it only rarely, the personal construction is open: neither granted nor denied. "none" is for verbs without an accusative object in Attic prose in any voice (poets, late writers and the cognate accusative apart).
 # Read by two AI readers apart (177 words with LSJ and meanings, 489 places of Plato and Xenophon), the coordinator where they doubted. An AI review, not a person's.
 ἀγωνιστέος	ἀγωνίζομαι	D0	open	ἀγωνίζομαι: only cognate acc., but a passive “be contested” (LSJ ἀγωνίζομαι)	2026-12-25
 ἀδικητέος	ἀδικέω	A	possible	ἀδικέω + accusative: Anab. 1.6.6 ὅ τι σε ἠδίκησα; no personal form found	2026-12-25
@@ -13,32 +14,32 @@
 ἀμυντέος	ἀμύνω	AD	possible	ἀμύνω + accusative: Cyr. 5.4.21 ἀμυνούμεθα τοὺς πολεμίους; no personal form found	2026-12-25
 ἀναληπτέος	ἀναλαμβάνω	A	found	LSJ ἀναληπτέος	2026-12-25
 ἀναχωρητέος	ἀναχωρέω	0	none	ἀναχωρέω: no accusative object in Attic prose (LSJ ἀναχωρέω; two readers, AI)	2026-12-25
-ἀνδριστέος	ἀνδρίζομαι	0	none	ἀνδρίζομαι: no accusative object in Attic prose (LSJ ἀνδρίζω; two readers, AI)	2026-12-25
+ἀνδριστέος	ἀνδρίζομαι	0	open	here ἀνδρίζομαι “play the man”, without object; the accusative belongs to the active ἀνδρίζω “make a man of” (X. Oec. 5.4) in another sense (LSJ ἀνδρίζω)	2026-12-25
 ἀνεκτέος	ἀνέχομαι	AG	found	LSJ ἀνεκτέος	2026-12-25
 ἀνετέος	ἀνίημι	AG	possible	ἀνίημι + accusative: Cyr. 1.4.22 οὐδὲν μᾶλλον ἀνίει; no personal form found	2026-12-25
 ἀνευρετέος	ἀνευρίσκω	A	possible	ἀνευρίσκω + accusative: Cyr. 1.6.40 αὐτὸν ἀνηύρισκον; no personal form found	2026-12-25
 ἀντιρρητέος	ἀντιλέγω	D	open	ἀντιλέγω + dat.; acc. only of what is said (LSJ ἀντιλέγω)	2026-12-25
-ἀπαλλακτέος	ἀπαλλάττω	AG	possible	ἀπαλλάττω + accusative: LSJ ἀπαλλάσσω; no personal form found	2026-12-25
+ἀπαλλακτέος	ἀπαλλάττομαι	G	open	here ἀπαλλάττομαι “get rid of” + gen. (Pl. Phd. 66e); the accusative belongs to the active ἀπαλλάττω in another sense (LSJ ἀπαλλακτέον)	2026-12-25
 ἀπαντητέος	ἀπαντάω	D0	none	ἀπαντάω: no accusative object in Attic prose (LSJ ἀπαντάω; two readers, AI)	2026-12-25
 ἀπεικαστέος	ἀπεικάζω	A	possible	ἀπεικάζω + accusative: Mem. 3.10.7 τοῖς τῶν ζώντων εἴδεσιν ἀπεικάζων τὸ ἔργον; no personal form found	2026-12-25
 ἀπιτέος	ἄπειμι	0	open	ἄπειμι: acc. of the way (Pl. Phdr. 272c, LSJ ἄπειμι); compare πορευτέος, personal in X. An. 2.5.18	2026-12-25
 ἀποδεικτέος	ἀποδείκνυμι	A	possible	ἀποδείκνυμι + accusative: Anab. 1.1.2 στρατηγὸν δὲ αὐτὸν ἀπέδειξε πάντων ὅσοι ἐς Καστωλοῦ πεδίον ἁθροίζονται; no personal form found	2026-12-25
 ἀποδεκτέος	ἀποδέχομαι	AG	found	LSJ ἀποδεκτέος	2026-12-25
 ἀποκριτέος	ἀποκρίνομαι	AD	possible	ἀποκρίνομαι + accusative: Anab. 1.4.14 ὅ τι οἱ ἄλλοι Ἕλληνες ἀποκρινοῦνται Κύρῳ; no personal form found	2026-12-25
-ἀπολειπτέος	ἀπολείπω	AG	possible	ἀπολείπω + accusative: two readers, AI; no personal form found	2026-12-25
+ἀπολειπτέος	ἀπολείπομαι	G0	open	here ἀπολείπομαι “stay behind” (X. Oec. 7.38); the accusative belongs to the active ἀπολείπω in another sense (LSJ ἀπολειπτέον)	2026-12-25
 ἀπολογητέος	ἀπολογέομαι	A	possible	ἀπολογέομαι + accusative: LSJ ἀπολογέομαι; no personal form found	2026-12-25
-ἀπορρητέος	ἀπαγορεύω	AD	possible	ἀπαγορεύω + accusative: LSJ ἀπαγορεύω; no personal form found	2026-12-25
-ἀποστατέος	ἀφίσταμαι	G	none	ἀφίσταμαι: no accusative object in Attic prose (LSJ ἀφίστημι; two readers, AI)	2026-12-25
+ἀπορρητέος	ἀπαγορεύω	D0	open	here “give up, despair” (Pl. Alc. 1.124d); the accusative belongs to ἀπαγορεύω “forbid” in another sense (LSJ ἀπαγορεύω, ἀπορρητέον)	2026-12-25
+ἀποστατέος	ἀφίσταμαι	GA	open	ἀφίσταμαι + gen.; rarely + acc. “avoid, shrink from”, X. An. 2.5.7 τὸν πόλεμον (LSJ ἀφίστημι)	2026-12-25
 ἀρκτέος	ἄρχω	G	open	ἄρχω, ἄρχομαι + gen.; but S. Aj. 853 ἀρκτέον τὸ πρᾶγμα, and ἄρχω has a personal passive (LSJ ἀρκτέον, ἄρχω)	2026-12-25
 ἀσκητέος	ἀσκέω	A	found	LSJ ἀσκητέος; cherny-1 78.1 ἀσκητέα; cherny-1 78.6 ἀσκητέα	2026-12-25
 ἀτιμαστέος	ἀτιμάζω	A	found	LSJ ἀτιμαστέος	2026-12-25
 ἀφαιρετέος	ἀφαιρέω	A	found	LSJ ἀφαιρετέος; 0059-030 387c ἀφαιρετέα; 0059-030 398e ἀφαιρετέαι	2026-12-25
-ἀφεκτέος	ἀπέχομαι	G	none	ἀπέχομαι: no accusative object in Attic prose (LSJ ἀπέχω; two readers, AI)	2026-12-25
+ἀφεκτέος	ἀπέχομαι	G	open	here ἀπέχομαι “abstain from” + gen.; the accusative belongs to the active ἀπέχω “keep off” in another sense (LSJ ἀφεκτέον, ἀπέχω)	2026-12-25
 ἀφετέος	ἀφίημι	A	found	LSJ ἀφετέος; euthyphro 15.4 ἀφετέος; 0059-001 15d ἀφετέος	2026-12-25
 βιωτέος	βιόω	0	open	βιόω: no object, but a personal passive (βεβιωμένα, LSJ βιόω)	2026-12-25
 βλεπτέος	βλέπω	A0	possible	βλέπω + accusative: LSJ βλέπω; no personal form found	2026-12-25
 βουλευτέος	βουλεύω	AI0	possible	βουλεύω + accusative: Anab. 1.1.7 αὐτὰ ταῦτα βουλευομένους; no personal form found	2026-12-25
-γνωστέος	γιγνώσκω	A	found	LSJ γνωστέος	2026-12-25
+γνωστέος	γιγνώσκω	A	found	LSJ γνωστέον (“Adj. γνωστέα, τά, things that must be known”, Gal., late)	2026-12-25
 γυμναστέος	γυμνάζω	A	found	LSJ γυμναστέος	2026-12-25
 δεικτέος	δείκνυμι	A	possible	δείκνυμι + accusative: Anab. 4.7.27 κώμην δὲ δείξας αὐτοῖς οὗ σκηνήσουσι; no personal form found	2026-12-25
 διαβατέος	διαβαίνω	A	found	LSJ διαβατέος; anabasis-2 4.6 διαβατέος; 0032-006 2.4.6 διαβατέος	2026-12-25
@@ -46,9 +47,9 @@
 διαληπτέος	διαλαμβάνω	A	possible	διαλαμβάνω + accusative: Anab. 5.3.4 τὴν δεκάτην ἣν τῷ Ἀπόλλωνι ἐξεῖλον καὶ τῇ Ἐφεσίᾳ Ἀρτέμιδι διέλαβον; no personal form found	2026-12-25
 διαμαχετέος	διαμάχομαι	DI0	none	διαμάχομαι: no accusative object in Attic prose (LSJ διαμάχομαι; two readers, AI)	2026-12-25
 διανεμητέος	διανέμω	A	possible	διανέμω + accusative: Anab. 7.5.2 τὰ δ’ ἄλλα διανεῖμαι τοῖς στρατηγοῖς; no personal form found	2026-12-25
-διανοητέος	διανοέομαι	AI	possible	διανοέομαι + accusative: two readers, AI; no personal form found	2026-12-25
+διανοητέος	διανοέομαι	AI	possible	διανοέομαι + accusative: LSJ διανοέομαι; no personal form found	2026-12-25
 διασκηνητέος	διασκηνέω	0	none	διασκηνέω: no accusative object in Attic prose (LSJ διασκηνέω; two readers, AI)	2026-12-25
-διερευνητέος	διερευνάω	A	possible	διερευνάω + accusative: two readers, AI; no personal form found	2026-12-25
+διερευνητέος	διερευνάω	A	possible	διερευνάω + accusative: LSJ διερευνάω; no personal form found	2026-12-25
 διομολογητέος	διομολογέομαι	AI	found	parmenides 142.2 διομολογητέα	2026-12-25
 διωκτέος	διώκω	A	found	LSJ διωκτέος; cherny-1 78.1 διωκτέα; 0016-001 9.58.4 διωκτέοι	2026-12-25
 δοτέος	δίδωμι	AI	found	LSJ δοτέος; statesman 304.4 δοτέον	2026-12-25
@@ -58,7 +59,7 @@
 ἐγχειρητέος	ἐγχειρέω	DI	open	ἐγχειρέω + dat., inf.; acc. only later (LSJ ἐγχειρέω)	2026-12-25
 ἐδεστέος	ἐσθίω	A	possible	ἐσθίω + accusative: Anab. 1.5.6 κρέα οὖν ἐσθίοντες; no personal form found	2026-12-25
 ἐθιστέος	ἐθίζω	AI	possible	ἐθίζω + accusative: Apol. 35c ἐθίζειν ὑμᾶς ἐπιορκεῖν; no personal form found	2026-12-25
-ἐκκριτέος	ἐκκρίνω	A	possible	ἐκκρίνω + accusative: two readers, AI; no personal form found	2026-12-25
+ἐκκριτέος	ἐκκρίνω	A	possible	ἐκκρίνω + accusative: LSJ ἐκκρίνω; no personal form found	2026-12-25
 ἑκτέος	ἔχω	A	found	LSJ ἑκτέος	2026-12-25
 ἐξαιρετέος	ἐξαιρέω	A	found	LSJ ἐξαιρετέος; cyropaedia-2 2.23 ἐξαιρετέους; cyropaedia-2 2.25 ἐξαιρετέοι	2026-12-25
 ἐξαπατητέος	ἐξαπατάω	A	possible	ἐξαπατάω + accusative: Anab. 5.7.6 τοῦτο ἂν δύναιτο ὑμᾶς ἐξαπατῆσαι; no personal form found	2026-12-25
@@ -72,15 +73,15 @@
 ἐπιμελητέος	ἐπιμελέομαι	GI	open	ἐπιμελέομαι + gen.; cognate acc. Pl. Prt. 325c (LSJ ἐπιμελέομαι)	2026-12-25
 ἐπισκεπτέος	ἐπισκέπτομαι	A	found	LSJ ἐπισκεπτέος; phaedo 107.2 ἐπισκεπτέαι; 0059-004 107b ἐπισκεπτέαι	2026-12-25
 ἐπιστατητέος	ἐπιστατέω	GD	none	ἐπιστατέω: no accusative object in Attic prose (LSJ ἐπιστατέω; two readers, AI)	2026-12-25
-ἐπισχετέος	ἐπέχω	AG0	possible	ἐπέχω + accusative: two readers, AI; no personal form found	2026-12-25
+ἐπισχετέος	ἐπέχω	AG0	possible	ἐπέχω + accusative: LSJ ἐπέχω; no personal form found	2026-12-25
 ἐπιτηδευτέος	ἐπιτηδεύω	A	found	LSJ ἐπιτηδευτέος	2026-12-25
 ἐπιτρεπτέος	ἐπιτρέπω	DAI	possible	ἐπιτρέπω + accusative: Anab. 6.1.31 ὑμῖν τε ἐμοὶ ἐπιτρέψαι ταύτην τὴν ἀρχὴν; no personal form found	2026-12-25
-ἐπιχειρητέος	ἐπιχειρέω	ADI	found	LSJ ἐπιχειρητέος; 0003-001 1.118.2 ἐπιχειρητέα	2026-12-25
+ἐπιχειρητέος	ἐπιχειρέω	ADI	found	LSJ ἐπιχειρητέον (“ἐπιχειρητέος, α, ον, to be attempted”, Antipho 2.2.4); Th. 1.118.2 ἐπιχειρητέα is impersonal (LSJ)	2026-12-25
 ἐργαστέος	ἐργάζομαι	A0	found	oeconomicus 13.3 ἐργαστέα	2026-12-25
 ἐρευνητέος	ἐρευνάω	A	possible	ἐρευνάω + accusative: Apol. 23b ἐρευνῶ κατὰ τὸν θεὸν καὶ τῶν ἀστῶν καὶ ξένων ἄν τινα; no personal form found	2026-12-25
 εὐεργετητέος	εὐεργετέω	A	possible	εὐεργετέω + accusative: LSJ εὐεργετέω; no personal form found	2026-12-25
 εὐθυμητέος	εὐθυμέω	0	none	εὐθυμέω: no accusative object in Attic prose (LSJ εὐθυμέω; two readers, AI)	2026-12-25
-εὐλαβητέος	εὐλαβέομαι	AI	found	LSJ εὐλαβητέος	2026-12-25
+εὐλαβητέος	εὐλαβέομαι	AI	possible	εὐλαβέομαι + accusative: LSJ εὐλαβητέον (c. acc., Pl. Grg. 480e, 527b); εὐλαβητέος of LSJ is a glossary word in another sense (verecundus)	2026-12-25
 ζητητέος	ζητέω	A	found	LSJ ζητητέος; statesman 264.1 ζητητέα; statesman 275.3 ζητητέοι	2026-12-25
 ἡγητέος	ἡγέομαι	AIG	possible	ἡγέομαι + accusative: Cyr. 3.1.20 οὓς δ’ ἂν βελτίους τινὲς ἑαυτῶν ἡγήσωνται; no personal form found	2026-12-25
 θαυμαστέος	θαυμάζω	AG	found	LSJ θαυμαστέος	2026-12-25
@@ -101,18 +102,18 @@
 κολαστέος	κολάζω	A	found	LSJ κολαστέος; gorgias 527.2 κολαστέος; 0059-023 527b κολαστέος	2026-12-25
 κριτέος	κρίνω	A	found	LSJ κριτέος	2026-12-25
 κτητέος	κτάομαι	A	found	LSJ κτητέος	2026-12-25
-λειπτέος	λείπω	A	possible	λείπω + accusative: two readers, AI; no personal form found	2026-12-25
+λειπτέος	λείπω	A	possible	λείπω + accusative: LSJ λείπω; no personal form found	2026-12-25
 λεκτέος	λέγω	A	found	LSJ λεκτέος; phaedrus 244.1 λεκτέος; 0010-019 59 λεκτέων	2026-12-25
 ληπτέος	λαμβάνω	A	found	LSJ ληπτέος; protagoras 356.2 ληπτέα	2026-12-25
-λιπαρητέος	λιπαρέω	AD0	possible	λιπαρέω + accusative: two readers, AI; no personal form found	2026-12-25
-λυπητέος	λυπέομαι	0	open	here λυπέομαι “grieve”, without object; the active λυπέω + acc. is another sense (LSJ λυπέω)	2026-12-25
+λιπαρητέος	λιπαρέω	AD0	possible	λιπαρέω + accusative: LSJ λιπαρέω; no personal form found	2026-12-25
+λυπητέος	λυπέομαι	D0	open	here λυπέομαι “grieve”; the accusative belongs to the active λυπέω in another sense (LSJ λυπητέον, λυπέω)	2026-12-25
 λυτέος	λύω	A	found	LSJ λυτέος; 0014-024 78 λυτέος	2026-12-25
 μαθητέος	μανθάνω	A	found	LSJ μαθητέος	2026-12-25
 μαλθακιστέος	μαλθακίζομαι	0	none	μαλθακίζομαι: no accusative object in Attic prose (LSJ μαλθακίζομαι; two readers, AI)	2026-12-25
 μαχετέος	μάχομαι	D0	none	μάχομαι: no accusative object in Attic prose (LSJ μάχομαι; two readers, AI)	2026-12-25
 μελετητέος	μελετάω	AI	found	LSJ μελετητέος	2026-12-25
 μελητέος	μέλω	G	none	μέλω: no accusative object in Attic prose (LSJ μέλω; two readers, AI)	2026-12-25
-μεταβλητέος	μεταβάλλω	A0	possible	μεταβάλλω + accusative: two readers, AI; no personal form found	2026-12-25
+μεταβλητέος	μεταβάλλω	A0	possible	μεταβάλλω + accusative: LSJ μεταβάλλω; no personal form found	2026-12-25
 μεταδοτέος	μεταδίδωμι	GDA	possible	μεταδίδωμι + accusative: LSJ μεταδίδωμι; no personal form found	2026-12-25
 μεταληπτέος	μεταλαμβάνω	AG	possible	μεταλαμβάνω + accusative: LSJ μεταλαμβάνω; no personal form found	2026-12-25
 μηχανητέος	μηχανάομαι	AI	possible	μηχανάομαι + accusative: Cyr. 2.2.14 γέλωτα αὐτοῖς μηχανώμενος; no personal form found	2026-12-25
@@ -141,27 +142,27 @@
 προαιρετέος	προαιρέομαι	AI	possible	προαιρέομαι + accusative: LSJ προαιρέω; no personal form found	2026-12-25
 προδοτέος	προδίδωμι	A	possible	προδίδωμι + accusative: Anab. 3.1.14 προδῶ ἐμαυτὸν τοῖς πολεμίοις; no personal form found	2026-12-25
 προθυμητέος	προθυμέομαι	AI	possible	προθυμέομαι + accusative: LSJ προθυμέομαι; no personal form found	2026-12-25
-προνοητέος	προνοέω	GAI	possible	προνοέω + accusative: two readers, AI; no personal form found	2026-12-25
+προνοητέος	προνοέω	GAI	possible	προνοέω + accusative: LSJ προνοέω; no personal form found	2026-12-25
 προσαγορευτέος	προσαγορεύω	A	found	LSJ προσαγορευτέος; phaedo 104.1 προσαγορευτέα	2026-12-25
-προσαναγκαστέος	προσαναγκάζω	AI	possible	προσαναγκάζω + accusative: two readers, AI; no personal form found	2026-12-25
-προσεκτέος	προσέχω	AD	possible	προσέχω + accusative: LSJ προσέχω; no personal form found	2026-12-25
+προσαναγκαστέος	προσαναγκάζω	AI	possible	προσαναγκάζω + accusative: LSJ προσαναγκάζω; no personal form found	2026-12-25
+προσεκτέος	προσέχω	AD	found	LSJ προσεκτέον (“προσεκτέος, α, ον, to be taken into consideration”, Vett. Val. 332.22, late)	2026-12-25
 προσθετέος	προστίθημι	AD	possible	προστίθημι + accusative: Cyr. 2.2.18 τὰς τιμὰς ἑκάστῳ προστιθέναι; no personal form found	2026-12-25
 προσιτέος	πρόσειμι	D0	none	πρόσειμι: no accusative object in Attic prose (LSJ πρόσειμι; two readers, AI)	2026-12-25
-προσμαθητέος	προσμανθάνω	A	possible	προσμανθάνω + accusative: two readers, AI; no personal form found	2026-12-25
+προσμαθητέος	προσμανθάνω	A	possible	προσμανθάνω + accusative: LSJ προσμανθάνω; no personal form found	2026-12-25
 προσοιστέος	προσφέρω	AD	found	LSJ προσοιστέος	2026-12-25
-προσρητέος	προσαγορεύω	A	found	LSJ προσρητέος; 0059-030 428b προσρητέα; 0059-034 812b προσρητέος	2026-12-25
-προτακτέος	προτάττω	AG	possible	προτάττω + accusative: two readers, AI; no personal form found	2026-12-25
+προσρητέος	προσερῶ	A	found	LSJ προσρητέος; 0059-030 428b προσρητέα; 0059-034 812b προσρητέος	2026-12-25
+προτακτέος	προτάττω	AG	possible	προτάττω + accusative: LSJ προτάσσω; no personal form found	2026-12-25
 ῥητέος	λέγω	A	found	LSJ ῥητέος; 0014-022 62 ῥητέαι	2026-12-25
-σκεπτέος	σκέπτομαι	A	found	phaedrus 269.1 σκεπτέα	2026-12-25
-συγγνωστέος	συγγιγνώσκω	AD	found	phaedrus 236.1 συγγνωστέα	2026-12-25
+σκεπτέος	σκέπτομαι	A	found	LSJ σκεπτέον (“ἡ ἀλήθεια σκεπτέα αὐτῶν”, Antipho 3.4.2); phaedrus 269.1 σκεπτέα	2026-12-25
+συγγνωστέος	συγγιγνώσκω	AD	possible	συγγιγνώσκω + accusative of the thing: LSJ συγγιγνώσκω; Phdr. 236a συγγνωστέα can be personal or impersonal (open_readings.tsv)	2026-12-25
 συγχωρητέος	συγχωρέω	ADI	found	LSJ συγχωρητέος	2026-12-25
 συνεκτέος	συνέχω	A	possible	συνέχω + accusative: Anab. 7.2.8 συνέχειν τε αὐτὸ; no personal form found	2026-12-25
 συνεστέος	σύνειμι	D	none	σύνειμι: no accusative object in Attic prose (LSJ σύνειμι; two readers, AI)	2026-12-25
-συσκεπτέος	συσκέπτομαι	A	possible	συσκέπτομαι + accusative: two readers, AI; no personal form found	2026-12-25
+συσκεπτέος	συσκέπτομαι	A	possible	συσκέπτομαι + accusative: LSJ συσκοπέω; no personal form found	2026-12-25
 τιμητέος	τιμάω	A	found	LSJ τιμητέος; 0059-030 561c τιμητέας; 0059-030 595c τιμητέος	2026-12-25
-τμητέος	τέμνω	A	possible	τέμνω + accusative: two readers, AI; no personal form found	2026-12-25
+τμητέος	τέμνω	A	possible	τέμνω + accusative: LSJ τέμνω; no personal form found	2026-12-25
 τολμητέος	τολμάω	IA	possible	τολμάω + accusative: LSJ τολμάω; no personal form found	2026-12-25
-ὑπακουστέος	ὑπακούω	AGD	possible	ὑπακούω + accusative: two readers, AI; no personal form found	2026-12-25
+ὑπακουστέος	ὑπακούω	AGD	possible	ὑπακούω + accusative: LSJ ὑπακούω; no personal form found	2026-12-25
 ὑπεικτέος	ὑπείκω	D	none	ὑπείκω: no accusative object in Attic prose (LSJ ὑπείκω; two readers, AI)	2026-12-25
 ὑποβλητέος	ὑποβάλλω	AD	found	LSJ ὑποβλητέος; oeconomicus 19.9 ὑποβλητέα; 0032-003 19.9 ὑποβλητέα	2026-12-25
 ὑποληπτέος	ὑπολαμβάνω	AI	possible	ὑπολαμβάνω + accusative: LSJ ὑπολαμβάνω; no personal form found	2026-12-25
@@ -171,7 +172,7 @@
 φιλοψυχητέος	φιλοψυχέω	0	none	φιλοψυχέω: no accusative object in Attic prose (LSJ φιλοψυχέω; two readers, AI)	2026-12-25
 φοιτητέος	φοιτάω	0	none	φοιτάω: no accusative object in Attic prose (LSJ φοιτάω; two readers, AI)	2026-12-25
 φονευτέος	φονεύω	A	found	cherny-1 78.4 φονευτέον	2026-12-25
-φρονητέος	φρονέω	0	open	φρονέω + adverbial acc. (μέγα, μεῖον), acc. of the thing thought (LSJ φρονέω)	2026-12-25
+φρονητέος	φρονέω	A	open	φρονέω + acc. of the thing thought and adverbial acc. (μέγα, μεῖον), hardly an object that could be the subject (LSJ φρονητέον, φρονέω)	2026-12-25
 φροντιστέος	φροντίζω	AGI	possible	φροντίζω + accusative: LSJ φροντίζω; no personal form found	2026-12-25
 φυλακτέος	φυλάττω	A	found	LSJ φυλακτέος; cyropaedia-5 3.43 φυλακτέα; 0032-007 5.3.43 φυλακτέα	2026-12-25
 χαριστέος	χαρίζομαι	DA	possible	χαρίζομαι + accusative: Anab. 2.1.10 αὐτῷ ταῦτα χαρίσωνται; no personal form found	2026-12-25

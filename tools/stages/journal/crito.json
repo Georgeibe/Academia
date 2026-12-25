@@ -1161,21 +1161,21 @@
    "checked": {
     "new_lemmas": 676
    },
-   "commit": "65e15a70",
+   "commit": "c4677fca",
    "counts": {
-    "accepted": 25,
-    "fixed": 3,
+    "accepted": 26,
+    "fixed": 2,
     "found": 28,
     "unresolved": 0
    },
    "data": {
-    "crito.json": "723f873ac9c4"
+    "crito.json": "f5631ff57214"
    },
    "date": "2026-12-25",
-   "decisions_sha": "f815596a4e12",
+   "decisions_sha": "d080fff2f0a7",
    "evidence": "tools/stages/evidence/crito/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "62af6646cbf8",
+   "items_sha": "29d2248390fa",
    "mode": "full",
    "producers": [
     {
@@ -1197,12 +1197,12 @@
        "sha": "5d9992cdbb72"
       }
      },
-     "run_id": "ccd39896ca7f",
+     "run_id": "af4eeb38aa28",
      "sources": {}
     }
    ],
-   "receipt_sha": "d339a9540cb4",
-   "reports_confirmed": "2026-12-25T20:44:35",
+   "receipt_sha": "3d1f1d098aea",
+   "reports_confirmed": "2026-12-25T22:21:01",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -1254,7 +1254,7 @@
      "γεννητής": "32db73310d51",
      "γλίσχρος": "4f09bfbf45ee",
      "γυμνάζω": "02306568e5a4",
-     "γυμναστέος": "2775d4fc5561",
+     "γυμναστέος": "0e3b4f62b28d",
      "γυμναστικός": "5d473fd48b7e",
      "γυνή": "6d1fb7b07f90",
      "δέ": "bd7f66025fd5",
@@ -1490,7 +1490,7 @@
      "ποῦ": "7128dbff0715",
      "πράσσω": "bf867cd713f8",
      "πρίν": "8cb3c04378a2",
-     "πρακτέος": "5837b3423c97",
+     "πρακτέος": "24f67143e323",
      "πρεσβεύω": "f7a1d9abe871",
      "προαγορεύω": "6e39b0be3494",
      "προαιρέω": "824a2e254874",
@@ -1528,7 +1528,7 @@
      "σιγή": "2f460e08fa6b",
      "σκέμμα": "a27579b5965a",
      "σκέψις": "95f19704977d",
-     "σκεπτέος": "c777232b1f10",
+     "σκεπτέος": "6664c4d90264",
      "σκευή": "90bab1601541",
      "σκοπέω": "eefae0ec419f",
      "σοφός": "6040d767ae42",
@@ -1660,7 +1660,7 @@
      "ἀνανδρία": "c31ae86c0993",
      "ἀνατρέπω": "c3bd681bb821",
      "ἀναχωρέω": "db8f84ab3bb8",
-     "ἀναχωρητέος": "a6cabc81f8fa",
+     "ἀναχωρητέος": "70cffc0864c0",
      "ἀνδρεῖος": "45fdebdb910c",
      "ἀνθρώπειος": "2289ad5b46ae",
      "ἀνταδικέω": "97bcd80e08ae",
@@ -1880,7 +1880,7 @@
      "ὑπέρχομαι": "8bf5feb68b88",
      "ὑπακούω": "881dce4ea082",
      "ὑπείκω": "6a5c47399add",
-     "ὑπεικτέος": "6afaae3ef87c",
+     "ὑπεικτέος": "59b58a20da52",
      "ὑποβλέπω": "8a72b393c89d",
      "ὑποδέχομαι": "951a74c7c02d",
      "ὑπολογίζομαι": "88cb75efe98e",
@@ -2081,16 +2081,16 @@
     "tools/idioms.py": "fcdc10b42194",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "319b0a87ca73"
+    "tools/test_data.py": "882f87186e2f"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 4948
    },
-   "commit": "d7925617",
+   "commit": "c4677fca",
    "data": {
-    "crito.json": "f72c0f833441"
+    "crito.json": "f5631ff57214"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/crito/A10.log",
@@ -2104,7 +2104,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "fb63da84bddb",
+   "log_sha": "46ba77318a9d",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -2188,7 +2188,7 @@
      "ανάξια": "24f8cc9b3893",
      "ανάπηροι": "4cdb348cb522",
      "ανήρ": "fa6dc66fd2ea",
-     "αναχωρητέον": "d8467c26a88c",
+     "αναχωρητέον": "cce406ba59dd",
      "ανοήτων": "768b74c6167b",
      "αξία": "1cfdea02243d",
      "απάντων": "83ffa8692b0b",
@@ -2555,7 +2555,7 @@
      "φλυαρία": "b2b338f8c699",
      "φοβῇ": "79231344f858",
      "φρονίμων": "c95c4fbf72b9",
-     "φροντιστέον": "9dac6636f747",
+     "φροντιστέον": "3d7f2b81885a",
      "φρόνιμον": "ffadc0749c8b",
      "φύλαξ": "470bafebfe2c",
      "χρήματα": "f9323f33aa49",
@@ -2792,9 +2792,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "04229e4e",
+   "commit": "c4677fca",
    "data": {
-    "crito.json": "c5e8b7c88924"
+    "crito.json": "f5631ff57214"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/crito/A11.log",
@@ -2814,7 +2814,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "dd4983b083d8",
+   "log_sha": "5a10fb487986",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -3118,7 +3118,7 @@
      "γεννητής": "553ea8fc9768",
      "γλίσχρος": "82d41db7a03d",
      "γυμνάζω": "5f170db03fbb",
-     "γυμναστέος": "292a643841c1",
+     "γυμναστέος": "6515823ea475",
      "γυμναστικός": "0bd2c35e20fb",
      "γυνή": "631fd843c799",
      "δέω": "9ccf6e107841",
@@ -3383,7 +3383,7 @@
      "φοιτάω": "8624c17f8226",
      "φράζω": "47a482fbd3cf",
      "φροντίζω": "986d3d1af914",
-     "φροντιστέος": "1be67258f1f4",
+     "φροντιστέος": "8e5311adbc20",
      "φρόνιμος": "fef93126afc3",
      "φυγή": "7a69a4819d8c",
      "φυτεύω": "390a35b8a85f",
@@ -3434,7 +3434,7 @@
      "ἀναλαμβάνω": "505b8d78b7e8",
      "ἀνανδρία": "5d4e7dbc0d73",
      "ἀνατρέπω": "b20aee571473",
-     "ἀναχωρητέος": "d0b2171a24e3",
+     "ἀναχωρητέος": "101b59fe4e4d",
      "ἀνδρεῖος": "ea8a86bcb741",
      "ἀνθρώπειος": "c785400a3d13",
      "ἀνταδικέω": "4843d3800013",

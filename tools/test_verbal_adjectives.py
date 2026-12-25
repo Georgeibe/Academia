@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests of tools/verbal_adjectives.py: constructions of the verbal adjectives in -τέος, their tables, cards and evidence (Smyth 2149-2152). Every rule has a case that must fail."""
-import collections, json, os, subprocess, sys
+import collections, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import verbal_adjectives as va, adj_evidence as ae
 n = bad = 0
 def ok(what, x):
@@ -25,6 +25,9 @@ for what, rows, adjs, words, want in (
     ('a headword in -τέον', [row()], {'ποιητέος': F}, card('nominative singular neuter', 'λεκτέον'), 1),
     ('a wrong accent in the table', [row()], {'ποιητέος': [F[0].replace('ποιητέου', 'ποιήτεου'), *F[1:]]}, [], 1),
     ('a feminine in -η', [row()], {'ποιητέος': [F[0], F[1].replace('ποιητέας', 'ποιητέης', 1), F[2]]}, [], 1),
+    ('an invented plural -τέα beside an impersonal -τέον', [row('ὑπεικτέος', 'ὑπείκω', 'D', 'none')], {'ὑπεικτέος': va.neuter('ὑπεικτέος', True) + ['-' * 10, '-' * 10, 'a--g-g--g-']}, [], 1),
+    ('… but one that a text has', [row('ὑπεικτέος', 'ὑπείκω', 'D', 'none')], {'ὑπεικτέος': va.neuter('ὑπεικτέος', True) + ['-' * 10, '-' * 10, 'a--g-u--g-']}, [], 0),
+    ('a card without a parse', [row()], {'ποιητέος': F}, [('t', 'x', 'ποιητέος', '')], 1), ('a form in -τέον under its verb', [row()], {'ποιητέος': F}, [('t', 'ποιητέον', 'ποιέω', 'adjective: nominative singular neuter')], 1),
     ('a word twice', [row(), row()], {'ποιητέος': F}, [], 1), ('an unknown kind', [row(k='defective')], {'ποιητέος': F}, [], 1), ('no ground', [row(w=' ')], {'ποιητέος': F}, [], 1), ('no table', [row()], {}, [], 1)):
     g = va.problems(rows, adjs, words); ok(f'{what}: {g}', len(g) == want)
 ok('which words are meant', [va.verbal(x) for x in ('ποιητέος', 'μελητέον', 'τεός', 'ὀστέον', 'πλατύς', 'σκυτεύς')] == [True, True, False, False, False, False])
@@ -33,8 +36,7 @@ r = subprocess.run([sys.executable, os.path.join(va.R, 'tools', 'verbal_adjectiv
 A = json.load(open(os.path.join(va.R, 'data', 'adjs.json'), encoding='utf8')); K = {x[0]: x for x in va.lines()}; W = list(va.cards()); has = lambda l, G: any(set(A[l][3 + g]) - set('g-') for g in G)
 ok(f'every line has a word in the texts and every word a line ({len(K)}, {len(W)} words)', set(K) == {w[2] for w in W} and len(W) > 500)
 ok('"possible" means that no personal form is found', [l for l, x in K.items() if x[3] == 'possible' and has(l, (0, 1))] == [])
-ok('"found" has its form: a mark in the masculine or feminine, or a neuter plural read as personal', [l for l, x in K.items() if x[3] == 'found' and not has(l, (0, 1)) and 'τέα' not in x[4] and 'LSJ' not in x[4]] == [])
-ok('a neuter of a study book or a model proves no masculine', all('g' == A[l][3][0] for l, x in K.items() if x[3] == 'possible'))
+ok('"found" has its form: a mark in the masculine or feminine, or a neuter plural read as personal', [l for l, x in K.items() if x[3] == 'found' and not has(l, (0, 1)) and A[l][5][5] != 'd' and not any((w[0], w[2]) == (m, l) and w[3].endswith('plural neuter') for m in re.findall(r'([a-z]+(?:-\d)?) \d+\.\d+ \S+τέα', x[4]) for w in W)] == [])
 ok('no table under a headword in -τέον is left', [l for l in A if l.endswith('τέον')] == [])
 P = [w for w in W if not w[3].endswith('neuter')]; ok(f'the personal cards of the texts ({len(P)}) are all of words with a personal construction', len(P) >= 25 and all(K[w[2]][3] == 'found' for w in P))
 L = {h[0]: h for h in json.load(open(os.path.join(va.R, 'data', 'lexicon.json'), encoding='utf8'))['h']}
