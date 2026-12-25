@@ -86,9 +86,6 @@ morph:phaedo:18517:κἂν	sec:107.2	9b01cb7816c3	morpheus	LEMMA: ἐάν · cra
 morph:phaedo:18524:περαιτέρω	sec:107.2	9b01cb7816c3	morpheus	LEMMA: πέρα · adverb (comparative)
 morph:phaedo:19401:κατιδεῖν	sec:109.5	ed5f2e8ef401	morpheus	LEMMA: καθοράω · verb: aorist active infinitive
 morph:phaedo:19421:κατιδεῖν	sec:109.5	ed5f2e8ef401	morpheus	LEMMA: καθοράω · verb: aorist active infinitive
-morph:phaedo:20423:πλείους	sec:112.4	ca21c0dce8f5	morpheus	LEMMA: πολύς · adjective: accusative plural masculine (comparative)
-morph:phaedo:20426:ἐλάττους	sec:112.4	ca21c0dce8f5	morpheus	LEMMA: ἐλαχύς · adjective: accusative plural masculine (comparative)
-morph:phaedo:20457:ἐξέπεσεν	sec:112.4	ca21c0dce8f5	morpheus	LEMMA: ἐκπίπτω · verb: aorist active indicative, 3rd person singular
 morph:phaedo:20639:ἄλλοσέ	sec:113.2	fd9e6e551bba	morpheus	LEMMA: ἄλλοσε · adverb
 morph:phaedo:20649:συμμειγνύμενος	sec:113.2	fd9e6e551bba	morpheus	LEMMA: συμμείγνυμι · verb: present middle/passive participle, nominative singular masculine
 morph:phaedo:20660:Ταρτάρου	sec:113.2	fd9e6e551bba	morpheus	LEMMA PARSE: Τάρταρος · noun: genitive singular masculine
@@ -131,7 +128,6 @@ lem:phaedo:98.3:15139:κάθημαι	sec:98.3	2b91259b455c	lemming	morph: κάθ
 lem:phaedo:107.2:18475:μόνον	sec:107.2	9b01cb7816c3	lemming	pos: μόνος · adverb
 lem:phaedo:109.5:19401:κατιδεῖν	sec:109.5	ed5f2e8ef401	lemming	lemma: καθοράω · verb: aorist active infinitive
 lem:phaedo:109.5:19421:κατιδεῖν	sec:109.5	ed5f2e8ef401	lemming	lemma: καθοράω · verb: aorist active infinitive
-lem:phaedo:112.4:20437:κατωτέρω	sec:112.4	ca21c0dce8f5	lemming	degree: κάτω · adverb (comparative)
 lem:phaedo:113.4:20782:οἷ	sec:113.4	d50c687c8c15	lemming	lemma: οἷ · adverb
 chg:cards:100.1:6927e19d3b53	sec:100.1	56e78516214e	fixed earlier	no longer reported after the correction: cards changed since the baseline
 chg:cards:100.2:e0189d55c0d5	sec:100.2	85bfd4b1dbb1	fixed earlier	no longer reported after the correction: cards changed since the baseline
@@ -1127,20 +1123,26 @@ chg:cards:89.3:5e0dd404075e	sec:89.3	44af60aada71	change	cards changed since the
 chg:cards:96.5:843fff196288	sec:96.5	254ea73dc1fa	change	cards changed since the last check
 chg:cards:97.1:799324725ab4	sec:97.1	d96f457bacfb	change	cards changed since the last check
 chg:cards:97.2:411fa244bd70	sec:97.2	08818e38b636	change	cards changed since the last check
-morph:phaedo:10419:ἐπειδὴ	sec:85.4	f36e774f4901	morpheus	LEMMA: ἐπειδή · conjunction
-morph:phaedo:10424:οὐ	sec:85.4	f36e774f4901	morpheus	LEMMA: οὐδέ · adverb
-morph:phaedo:10434:εἶπον	sec:85.4	f36e774f4901	morpheus	LEMMA: λέγω · verb: aorist active indicative, 1st person singular
-morph:phaedo:10442:ἐπειδὴ	sec:85.4	f36e774f4901	morpheus	LEMMA: ἐπειδή · conjunction
-morph:phaedo:10451:εἰρημένα	sec:85.4	f36e774f4901	morpheus	LEMMA: λέγω · verb: perfect middle/passive participle, accusative plural neuter
-morph:phaedo:10456:εἰρῆσθαι	sec:85.4	f36e774f4901	morpheus	LEMMA: λέγω · verb: perfect middle/passive infinitive
 morph:phaedo:11067:μᾶλλον	sec:87.3	6ad0fbef8e22	morpheus	LEMMA: μάλα · adverb (comparative)
 morph:phaedo:11073:ἐπειδὴ	sec:87.3	6ad0fbef8e22	morpheus	LEMMA: ἐπειδή · conjunction
 morph:phaedo:13781:τινὸς	sec:94.5	4c98c455c9ac	morpheus	PARSE: τις · indefinite pronoun: genitive singular neuter
 morph:phaedo:13787:Δία	sec:94.5	4c98c455c9ac	morpheus	LEMMA PARSE: Ζεύς · noun: accusative singular masculine
 morph:phaedo:13795:ἄριστε	sec:94.5	4c98c455c9ac	morpheus	LEMMA: ἀγαθός · adjective: vocative singular masculine (superlative)
-lem:phaedo:85.4:10425:δ’	sec:85.4	f36e774f4901	lemming	lemma: οὐδέ · adverb
 lem:phaedo:87.3:11040:πότερον	sec:87.3	6ad0fbef8e22	lemming	pos: πότερος · particle
 lem:phaedo:94.5:13786:νὴ	sec:94.5	4c98c455c9ac	lemming	pos: νή · particle
 chg:cards:85.4:380ab8d1481f	sec:85.4	f36e774f4901	change	cards changed since the last check
 chg:cards:87.3:a62ab6a8a36b	sec:87.3	6ad0fbef8e22	change	cards changed since the last check
 chg:cards:94.5:981071facbf7	sec:94.5	4c98c455c9ac	change	cards changed since the last check
+morph:phaedo:10419:ἐπειδὴ	sec:85.4	5f08ae794c4e	morpheus	LEMMA: ἐπειδή · conjunction
+morph:phaedo:10424:οὐ	sec:85.4	5f08ae794c4e	morpheus	LEMMA: οὐδέ · adverb
+morph:phaedo:10434:εἶπον	sec:85.4	5f08ae794c4e	morpheus	LEMMA: λέγω · verb: aorist active indicative, 1st person singular
+morph:phaedo:10442:ἐπειδὴ	sec:85.4	5f08ae794c4e	morpheus	LEMMA: ἐπειδή · conjunction
+morph:phaedo:10451:εἰρημένα	sec:85.4	5f08ae794c4e	morpheus	LEMMA: λέγω · verb: perfect middle/passive participle, accusative plural neuter
+morph:phaedo:10456:εἰρῆσθαι	sec:85.4	5f08ae794c4e	morpheus	LEMMA: λέγω · verb: perfect middle/passive infinitive
+morph:phaedo:20423:πλείους	sec:112.4	9ccd7af9331b	morpheus	LEMMA: πολύς · adjective: accusative plural masculine (comparative)
+morph:phaedo:20426:ἐλάττους	sec:112.4	9ccd7af9331b	morpheus	LEMMA: ἐλαχύς · adjective: accusative plural masculine (comparative)
+morph:phaedo:20457:ἐξέπεσεν	sec:112.4	9ccd7af9331b	morpheus	LEMMA: ἐκπίπτω · verb: aorist active indicative, 3rd person singular
+lem:phaedo:85.4:10425:δ’	sec:85.4	5f08ae794c4e	lemming	lemma: οὐδέ · adverb
+lem:phaedo:112.4:20437:κατωτέρω	sec:112.4	9ccd7af9331b	lemming	degree: κάτω · adverb (comparative)
+chg:cards:112.4:a5eeddceec75	sec:112.4	9ccd7af9331b	change	cards changed since the last check
+chg:cards:85.4:8b4d8db803d2	sec:85.4	5f08ae794c4e	change	cards changed since the last check

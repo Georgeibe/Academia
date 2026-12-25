@@ -2910,9 +2910,9 @@
     "provenance": 8872,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "a1deb6c8",
+   "commit": "2424aeff",
    "data": {
-    "apology.json": "2e903b4da5b4"
+    "apology.json": "968d7a20d003"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/apology/A09.log",
@@ -2932,7 +2932,7 @@
     "tools/token_select.py": "7a4419426021",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "e5f74dfb7e8d",
+   "log_sha": "ab8a7b616db7",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -3100,7 +3100,7 @@
      "23.4": "d61b10b1bd8c",
      "23.5": "2b15026027f8",
      "24.1": "f70f21646f58",
-     "24.2": "fa0c57b44a79",
+     "24.2": "ee4c14f922a8",
      "24.3": "84b18ab43a58",
      "24.4": "14a53e0a52a9",
      "24.5": "6758eb694ed3",
@@ -3214,9 +3214,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 10219
    },
-   "commit": "a1deb6c8",
+   "commit": "2424aeff",
    "data": {
-    "apology.json": "2e903b4da5b4"
+    "apology.json": "968d7a20d003"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/apology/A10.log",
@@ -3235,7 +3235,7 @@
     "tools/alt_context.tsv": "fead3700ea10",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "ee45bd5eae25",
-    "tools/role_fixes.tsv": "fbe54b361899",
+    "tools/role_fixes.tsv": "57c4e91d0e95",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -4175,7 +4175,7 @@
      "17.3": "fa6e041fec37",
      "17.4": "75a0487390ba",
      "18.1": "0c53c59aa9b0",
-     "18.2": "6c77b84cf7ac",
+     "18.2": "0c6a048c9b8a",
      "18.3": "8737a06559b9",
      "18.4": "471d1fb9533b",
      "18.5": "e2bd0d908d03",
@@ -5792,21 +5792,21 @@
    "checked": {
     "grammar": 125
    },
-   "commit": "a1deb6c8",
+   "commit": "2424aeff",
    "counts": {
-    "accepted": 141,
+    "accepted": 142,
     "fixed": 0,
-    "found": 141,
+    "found": 142,
     "unresolved": 0
    },
    "data": {
-    "apology.json": "2e903b4da5b4"
+    "apology.json": "968d7a20d003"
    },
    "date": "2026-12-25",
-   "decisions_sha": "50b504601250",
+   "decisions_sha": "c4370ec73816",
    "evidence": "tools/stages/evidence/apology/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "0081ccf56472",
+   "items_sha": "1f25044c1e56",
    "mode": "delta",
    "producers": [
     {
@@ -5841,12 +5841,12 @@
        "sha": "6f5f51bba1d1"
       }
      },
-     "run_id": "590b541629e8",
+     "run_id": "f167e554271c",
      "sources": {}
     }
    ],
-   "receipt_sha": "83e01590ffa1",
-   "reports_confirmed": "2026-12-25T16:57:39",
+   "receipt_sha": "ca45995843b1",
+   "reports_confirmed": "2026-12-25T17:29:32",
    "rules": {
     "tools/token_fixes.tsv": "b4273a179bcc"
    },
@@ -5984,7 +5984,7 @@
      "17.3": "fa6e041fec37",
      "17.4": "75a0487390ba",
      "18.1": "0c53c59aa9b0",
-     "18.2": "6c77b84cf7ac",
+     "18.2": "0c6a048c9b8a",
      "18.3": "8737a06559b9",
      "18.4": "471d1fb9533b",
      "18.5": "e2bd0d908d03",
