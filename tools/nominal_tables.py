@@ -9,9 +9,9 @@ adjs:  adjs<TAB>lemma<TAB>0 three endings, 1 two<TAB>masculine ## feminine ## ne
 prons: the same; third column 0 three genders, 1 masculine-feminine and neuter (τίς), 2 no gender (ἐγώ); fifth column the dual, nom.-acc.|gen.-dat. for each gender, and five more corpus marks for it, one for each case (nom gen dat acc voc): one form serves two cases, and to be found in one of them is no proof of the other.
        An adjs line with a dual (οὐδείς, ἕτερος) is a pronominal adjective: shown like a pronoun, without the article.
 cells: nom gen dat acc voc singular, then plural, separated by |; second forms after / ; '' = the cell does not exist or nothing is known of it.
-corpus marks (adjs, prons; for nouns the column is history, their evidence is tools/noun_att.json.gz): a = the first or another form of the cell stands in this very cell in the Attic prose of GLAUx (or, for a plural of a name, nowhere: g). A cell is shown plain when it has this mark or a card of the site has the form in this very cell; else grey (EDITORIAL.md §16)."""
+corpus marks (prons; for nouns and adjectives the column is history, their evidence is in tools/noun_evidence.py and tools/adj_evidence.py): a = the first or another form of the cell stands in this very cell in the Attic prose of GLAUx (or, for a plural of a name, nowhere: g). A cell is shown plain when it has this mark or a card of the site has the form in this very cell; else grey (EDITORIAL.md §16)."""
 import collections, glob, json, os, re, sys, unicodedata as U
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from noun_evidence import entry as noun_entry; from table_check import movable
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from noun_evidence import entry as noun_entry; from adj_evidence import entry as adj_entry; from table_check import movable
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F = os.path.join(R, 'tools', 'nominal_tables.tsv'); CASE = ['nominative', 'genitive', 'dative', 'accusative', 'vocative']
 def form(s):
     s = U.normalize('NFD', s).replace('\u0300', '\u0301').replace('\u2019', ''); p = [i for i, c in enumerate(s) if c in '\u0301\u0342']; return U.normalize('NFC', s[:p[1]] + s[p[1] + 1:] if len(p) > 1 else s).lower()
@@ -70,6 +70,7 @@ def main(check):
                 Q = dual.split(' ## ')
                 if len(Q) != 3 or any(q.count('|') != 1 for q in Q): print('not three duals of two cells:', lem); bad += 1; continue
                 x += [Q, [dual_marks(q, k[10:], lambda i, h=h: h(f'dual{i}')) for q, k, h in zip(Q, K, H)]] + ([1] if plain_adj else [])
+        if t == 'adjs': x = adj_entry(lem, x)      # the marks of adjectives: tools/adj_evidence.py alone decides
         if len(x) > 7 and t == 'prons' and not any(c.strip('|') for c in x[7]): x = x[:7]
         if D[t].get(lem) == x: continue
         if check: print('not applied:', t, lem); bad += 1; continue

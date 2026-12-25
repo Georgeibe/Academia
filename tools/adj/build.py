@@ -1,5 +1,5 @@
 """Adjective tables. usage: build.py            all adjectives → /tmp/adj/adj.json, disagreements with frequent forms of the corpus → /tmp/adj/bad.json
-       build.py --only LEMMA…   these tables anew from gen.py / manual.py into data/adjs.json; a cell is 'a' (found) if a card of the site or the corpus has the form there, else 'g' (grey)
+       build.py --only LEMMA…   these tables anew from gen.py / manual.py into data/adjs.json; the marks are only provisional: run tools/adj_evidence.py afterwards
        build.py --check         every table of manual.py stands in data/adjs.json as it is written there (tables changed by tools/table_fixes.tsv or decided in tools/nominal_tables.tsv excepted)"""
 import sys,json,collections,glob,os,re,unicodedata as U
 H=os.path.dirname(os.path.abspath(__file__)); R=os.path.dirname(os.path.dirname(H)); sys.path.insert(0,H); from gen import *

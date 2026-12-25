@@ -1041,18 +1041,32 @@ const DEFECT = {
   f: { en: 'Feminine only.', ru: 'Только женский род.', ka: 'მხოლოდ მდედრობითი სქესი.' }, m: { en: 'Masculine only.', ru: 'Только мужской род.', ka: 'მხოლოდ მამრობითი სქესი.' } };
 // notes under a table whose cell stands for more than one gender or case
 const SHARED = {
-  g: { en: 'A small m. or f. after a form: found in the corpus only in that gender; for the other gender it is reconstructed.', ru: 'Маленькое «м.» или «ж.» после формы: в корпусе найдена только в этом роде, для другого рода восстановлена.', ka: 'ფორმის შემდეგ პატარა „მამრ.“ ან „მდედრ.“: კორპუსში მხოლოდ ამ სქესში დასტურდება, მეორე სქესისთვის აღდგენილია.' },
-  c: { en: 'A small case name after a form of the dual: found in the corpus only in that case; for the other case it is reconstructed.', ru: 'Маленькое название падежа после формы двойственного числа: в корпусе найдена только в этом падеже, для другого восстановлена.', ka: 'ორობითის ფორმის შემდეგ პატარა ბრუნვის სახელი: კორპუსში მხოლოდ ამ ბრუნვაში დასტურდება, მეორისთვის აღდგენილია.' },
-  gc: { en: 'A small gender or case after a form: found in the corpus only there; for the other gender or case it is reconstructed.', ru: 'Маленькое обозначение рода или падежа после формы: в корпусе найдена только там, для другого рода или падежа восстановлена.', ka: 'ფორმის შემდეგ სქესის ან ბრუნვის პატარა აღნიშვნა: კორპუსში მხოლოდ იქ დასტურდება, დანარჩენისთვის აღდგენილია.' },
+  g: { en: 'A small m. or f. after a form: the gender in which it was found; for a gender not named it is reconstructed.', ru: 'Маленькое «м.» или «ж.» после формы: род, в котором она найдена; для неназванного рода восстановлена.', ka: 'ფორმის შემდეგ პატარა „მამრ.“ ან „მდედრ.“: სქესი, რომელშიც ის დასტურდება; დაუსახელებელი სქესისთვის აღდგენილია.' },
+  c: { en: 'A small case name after a form of the dual: the case in which it was found; for a case not named it is reconstructed.', ru: 'Маленькое название падежа после формы двойственного числа: падеж, в котором она найдена; для неназванного восстановлена.', ka: 'ორობითის ფორმის შემდეგ პატარა ბრუნვის სახელი: ბრუნვა, რომელშიც ის დასტურდება; დაუსახელებლისთვის აღდგენილია.' },
+  gc: { en: 'A small gender or case after a form: where it was found; for a gender or case not named it is reconstructed.', ru: 'Маленькое обозначение рода или падежа после формы: где она найдена; для неназванного рода или падежа восстановлена.', ka: 'ფორმის შემდეგ სქესის ან ბრუნვის პატარა აღნიშვნა: სად დასტურდება; დაუსახელებლისთვის აღდგენილია.' },
   one: { en: 'm./f.: one form; the sources of the parses do not tell the two genders apart.', ru: 'м./ж.: одна форма; источники разборов не различают здесь мужской и женский род.', ka: 'მამრ./მდედრ.: ერთი ფორმა; გარჩევის წყაროები აქ სქესს არ განასხვავებს.' } };
 // signs of the noun tables (EDITORIAL.md §16): the colour is never the only one
 const EVS = {
-  en: { s: 'tb.', d: 'dict.', mf: 'm./f.?', uw: 'Dotted', un: '* line: found in an ancient text, but the parse is automatic and was not read.', sw: 'Ochre', sn: '* with “tb.”: found only in a textbook of the site, in no ancient text; the sentence may be its author’s own.',
+  en: { s: 'tb.', d: 'dict.', q: 'gender?', qn: '“gender?”: found, but the source does not tell the gender, so none is proved.', mf: 'm./f.?', uw: 'Dotted', un: '* line: found in an ancient text, but the parse is automatic and was not read.', sw: 'Ochre', sn: '* with “tb.”: found only in a textbook of the site, in no ancient text; the sentence may be its author’s own.',
         dn: '“dict.”: found in no text; this form is given by a dictionary.', mn: '“m.” or “f.”: found in that gender; “m./f.?”: found, but the source does not tell the gender, so neither is proved.' },
-  ru: { s: 'уч.', d: 'сл.', mf: 'м./ж.?', uw: 'Пунктир', un: '*: форма найдена в античном тексте, но разбор автоматический и не проверен.', sw: 'Охристым', sn: '* и пометой «уч.» — форма найдена только в учебнике, не в античном тексте; фразу мог составить сам автор учебника.',
+  ru: { s: 'уч.', d: 'сл.', q: 'род?', qn: '«род?» — найдена, но источник не указывает род, и ни один не доказан.', mf: 'м./ж.?', uw: 'Пунктир', un: '*: форма найдена в античном тексте, но разбор автоматический и не проверен.', sw: 'Охристым', sn: '* и пометой «уч.» — форма найдена только в учебнике, не в античном тексте; фразу мог составить сам автор учебника.',
         dn: '«сл.» — в текстах не найдена; эту форму приводит словарь.', mn: '«м.» или «ж.» — найдена именно в этом роде; «м./ж.?» — найдена, но источник не указывает род, и ни один из двух не доказан.' },
-  ka: { s: 'სახ.', d: 'ლექს.', mf: 'მამრ./მდედრ.?', uw: 'წერტილოვანი', un: '* ხაზი: ფორმა დასტურდება ანტიკურ ტექსტში, მაგრამ გარჩევა ავტომატურია და შეუმოწმებელი.', sw: 'ოქრისფერი', sn: '* და „სახ.“: ფორმა მხოლოდ სახელმძღვანელოშია, ანტიკურ ტექსტში არა; წინადადება შესაძლოა თვით ავტორს ეკუთვნოდეს.',
+  ka: { s: 'სახ.', d: 'ლექს.', q: 'სქესი?', qn: '„სქესი?“: დასტურდება, მაგრამ წყარო სქესს არ მიუთითებს და არც ერთი არ მტკიცდება.', mf: 'მამრ./მდედრ.?', uw: 'წერტილოვანი', un: '* ხაზი: ფორმა დასტურდება ანტიკურ ტექსტში, მაგრამ გარჩევა ავტომატურია და შეუმოწმებელი.', sw: 'ოქრისფერი', sn: '* და „სახ.“: ფორმა მხოლოდ სახელმძღვანელოშია, ანტიკურ ტექსტში არა; წინადადება შესაძლოა თვით ავტორს ეკუთვნოდეს.',
         dn: '„ლექს.“: ტექსტებში არ დასტურდება; ამ ფორმას ლექსიკონი იძლევა.', mn: '„მამრ.“ ან „მდედრ.“: დასტურდება სწორედ ამ სქესში; „მამრ./მდედრ.?“: დასტურდება, მაგრამ წყარო სქესს არ მიუთითებს და არც ერთი არ მტკიცდება.' } };
+// one form of a table with what is known of it. src = [[label, mark] …]: one entry, or one for each gender or case that this place of the page stands for: evidence for one of them is no evidence for the other.
+// All marks the same: the form alone (with "tb." or "dict."); else the form in the class of its best evidence, and beside it every label that is proved, in the class of its own. used collects what the notes have to explain
+const EVO = 'ausdg', EVC = { a: 'at', u: 'au', s: 'sb', d: 'di', g: 'rc' };
+function evForm(y, src, used, kind, html = esc(y)) {
+  const ES = EVS[S.lang] || EVS.en, k = [...EVO].find(x => src.some(s => s[1] === x)), tag = q => q === 's' || q === 'd' ? ES[q] : ''; used.add(k);
+  const word = `<span class="${EVC[k]}">${html}</span>`; if (src.every(s => s[1] === k)) return word + (tag(k) ? `<sup class="ev">${esc(tag(k))}</sup>` : '');
+  used.add(kind); return word + `<sup class="ev">${src.filter(s => s[1] !== 'g').map(([l, q]) => { used.add(q); return `<span class="${EVC[q]}">${esc(l + (tag(q) ? ' ' + tag(q) : ''))}</span>`; }).join(' ')}</sup>`;
+}
+function evNotes(used) {
+  const ES = EVS[S.lang] || EVS.en, P = (k, x) => `<p class="note ev-${k}">${x}</p>`; let h = '';
+  if (used.has('u')) h += P('u', ES.un.replace('*', `<span class="au">${esc(ES.uw)}</span>`)); if (used.has('s')) h += P('s', ES.sn.replace('*', `<span class="sb">${esc(ES.sw)}</span>`));
+  if (used.has('d')) h += P('d', esc(ES.dn)); if (used.has('g')) h += P('g', esc(t().recon)); if (used.has('m')) h += P('m', esc(ES.mn));
+  const c = used.has('gender') ? used.has('case') ? 'gc' : 'g' : used.has('case') ? 'c' : ''; if (c) h += P('m', esc(SHARED[c][S.lang] || SHARED[c].en)); if (used.has('untold')) h += P('q', esc(ES.qn)); return h;
+}
 const INDECL = { en: 'Indeclinable.', ru: 'Не склоняется.', ka: 'არ იბრუნვის.' };
 // a pronoun (data/prons.json, and the entries of data/adjs.json that have a dual in a[7]: οὐδείς, ἕτερος …) has no article in its table; the form of the card is marked in its own cell,
 // the one its parse names, and nowhere else (τούτου masculine is not τούτου neuter); a[7] = [m, f, n: 'nom.-acc.|gen.-dat.'], a[8] = their status
@@ -1087,22 +1101,22 @@ function adjParHTML(a, form, pron, parse, lem) {
   const isCol = g => at && (at.g < 0 || a[6] === 2 || at.g === g || a[6] === 1 && g === 0 && at.g === 1);
   const mine = w => { const x = w.split('/'); return x.length < 2 ? null : proForm(form, lem, x); };
   const fits = w => !at || at.g >= 0 || a[6] !== 0 || w.split('/').some(y => proForm(form, lem, [y]));      // a card without a gender (σαυτόν): only the column that has its form
-  const here = (w, cls, on0, pre, sup = '') => { const on = on0 && fits(w), v = on && mine(w);
-    return `<td class="${cls}${on && !v ? ' me' : ''}">${pre}${v ? w.split('/').map(y => y === v ? `<span class="me">${esc(y)}</span>` : esc(y)).join('/') : esc(w)}${sup}</td>`; };
   const teon = /τέον$/.test(F[2][0]) && !F[0].some(Boolean) && !F[1].some(Boolean);      // one must …: no table of an adjective, so no article either
   const art = (c, i) => { if (pro || teon) return ''; const m = ART.m[i], f = ART.f[i], x = c === 'mf' ? (m === f ? m : `${m}, ${f}`) : ART[c][i]; return artSpan(x); };
-  // one cell for several genders (m./f.) or several cases (the dual): evidence for one of them is no evidence for the other. src = [[gender, case, status] …];
-  // none found: grey; all: plain; some: plain, with a small sign for what was found (φιλόφρων f.), explained under the table
-  const PC = [], cn = c => (t().cases[c] || '').toLowerCase();
-  const ev = src => { const ok = src.filter(x => x[2] === 'a'); if (!ok.length) return ['rc', '']; if (ok.length === src.length) return ['', ''];
-    const gs = [...new Set(src.map(x => x[0]))], cs = [...new Set(src.map(x => x[1]))], both = (k, n) => ok.filter(x => x[k] === n).length;
-    const lab = cs.length < 2 ? ok.map(x => G[x[0]]) : gs.length < 2 ? ok.map(x => cn(x[1])) : gs.filter(g => both(0, g)).map(g => `${G[g]}${both(0, g) < cs.length ? ' ' + ok.filter(x => x[0] === g).map(x => cn(x[1])).join(' ') : ''}`);
-    if (gs.length > 1) PC.push('g'); if (cs.length > 1) PC.push('c');
-    return ['pt', `<sup class="ev">${esc(lab.join(', '))}</sup>`]; };
-  const srcOf = (c, g, i) => (c === 'mf' && F[1][i] === F[0][i] ? [['m', i % 5, St[0][i]], ['f', i % 5, St[1][i]]] : [[c, i % 5, St[g][i]]]);
-  const cell = (g, i, c) => { const w = F[g][i]; if (!w) return '<td>—</td>'; const [cls, sup] = ev(srcOf(c, g, i));
-    if (pro) return here(w, cls, !!at && at.n === (i < 5 ? 'singular' : 'plural') && at.c === i % 5 && isCol(g), '', sup);
-    return `<td class="${cls}${w.split('/').some(x => isMe(x, me, i)) ? ' me' : ''}">${art(c, i)}${esc(w)}${sup}</td>`; };
+  // what the marks say (tools/adj_evidence.py; for the pronouns only a and g): each gender and each case of the dual for itself, evForm puts them together. X = a[10]: marks of the single forms of a cell; found without a gender
+  const X = a[10] || {}, used = new Set(), ES = EVS[S.lang] || EVS.en, cn = c => (t().cases[c] || '').toLowerCase(), GL = 'mfn';
+  const mark = (g, i, j, w) => { const m = i < 10 ? St[g][i] : a[8][g][i - 10]; return m === 'p' ? X[GL[g] + i][F1(g, i).split('/').indexOf(w)] : m; }, F1 = (g, i) => i < 10 ? F[g][i] : a[7][g].split('|')[+(i === 11 || i === 12)];
+  // gs = the genders, is = the cells that this place of the page stands for
+  const src = (y, gs, is) => { let r = gs.flatMap(g => { const ms = is.map(i => mark(g, i, 0, y)); return ms.every(m => m === ms[0]) ? [[gs.length > 1 ? G[GL[g]] : '', ms[0], 'gender']] : is.map((i, n) => [[gs.length > 1 ? G[GL[g]] : '', cn(i % 5)].filter(Boolean).join(' '), ms[n], 'case']); });
+    const k = [...EVO].find(x => r.some(s => s[1] === x)); const u = is.map(i => (X['c' + i] || {})[y]).filter(Boolean).sort((p, q) => EVO.indexOf(p) - EVO.indexOf(q))[0];
+    if (u && EVO.indexOf(u) < EVO.indexOf(k)) { used.add('untold'); r = [[ES.q, u], ...r.map(([l, m, z]) => [l || G[GL[gs[0]]], m, z])]; } return r; };
+  // a pronoun has one mark for a cell, not for each form in it: the forms stand together, with one sign
+  const show = (w, gs, is, on) => { const v = on && mine(w); return (pron ? [w] : w.split('/')).map(y => { const s = src(y, gs, is), x = evForm(y, s, used, null, pron && v ? w.split('/').map(z => z === v ? `<span class="me">${esc(z)}</span>` : esc(z)).join('/') : esc(y)); if (s.some(z => z[1] !== s[0][1])) { if (gs.length > 1) used.add('gender'); if (s.some(z => z[2] === 'case')) used.add('case'); }
+    return v === y ? `<span class="me">${x}</span>` : x; }).join('/'); };
+  const genders = (c, g, w, of) => c === 'mf' && of(1) === w ? [0, 1] : [g];
+  const cell = (g, i, c) => { const w = F[g][i]; if (!w) return '<td>—</td>'; const gs = genders(c, g, w, k => F[k][i]);
+    if (pro) { const on = !!at && at.n === (i < 5 ? 'singular' : 'plural') && at.c === i % 5 && isCol(g) && fits(w); return `<td class="${on && !mine(w) ? 'me' : ''}">${show(w, gs, [i], on)}</td>`; }
+    return `<td class="${w.split('/').some(x => isMe(x, me, i)) ? 'me' : ''}">${art(c, i)}${show(w, gs, [i])}</td>`; };
   let h = '';
   for (const [nm, off] of [[t().sg, 0], [t().pl, 5]]) {
     if (!F.some(f => f.slice(off, off + 5).some(Boolean))) continue;
@@ -1118,15 +1132,13 @@ function adjParHTML(a, form, pron, parse, lem) {
   const D = a[7] ? a[7].map(x => x.split('|')) : [];
   if (D.some(x => x.some(Boolean))) h += `<table class="adjt"><tr><th>${esc(t().du)}</th>${cols.map(([c]) => `<th>${esc(G[c] || '')}</th>`).join('')}</tr>` + [0, 1].map(k => { const cs = (k ? [1, 2] : [0, 3]).filter(hasCase);
     return `<tr><th>${esc(cs.map(c => t().cases[c]).join(' '))}</th>${cols.map(([cc, g]) => { const w = D[g][k]; if (!w) return '<td>—</td>';
-      const [cls, sup] = ev((cc === 'mf' && D[1][k] === w ? [['m', 0], ['f', 1]] : [[cc, g]]).flatMap(([n, q]) => cs.map(c => [n, c, a[8][q][c]])));
-      return pro ? here(w, cls, !!at && at.n === 'dual' && cs.includes(at.c) && isCol(g), '', sup)
-        : `<td class="${cls}${w.split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${artSpan(k ? 'τοῖν' : 'τὼ')}${esc(w)}${sup}</td>`; }).join('')}</tr>`; }).join('') + '</table>';
+      const gs = genders(cc, g, w, q => D[q][k]), is = cs.map(c => 10 + c), on = pro && !!at && at.n === 'dual' && cs.includes(at.c) && isCol(g) && fits(w);
+      return pro ? `<td class="${on && !mine(w) ? 'me' : ''}">${show(w, gs, is, on)}</td>` : `<td class="${w.split('/').some(x => plainAcc(x) === me) ? 'me' : ''}">${artSpan(k ? 'τοῖν' : 'τὼ')}${show(w, gs, is)}</td>`; }).join('')}</tr>`; }).join('') + '</table>';
   // words that lack a part of their declension: said in words, not filled up with forms
   if (teon) h += `<p class="note">${esc((DEFECT.teon)[S.lang] || DEFECT.teon.en)}</p>`;
   else if (DEFECT[lem]) h += `<p class="note">${esc(DEFECT[lem][S.lang] || DEFECT[lem].en)}</p>`;
   else if (a[6] === 0 && cols.length === 1 && DEFECT[cols[0][0]]) h += `<p class="note">${esc(DEFECT[cols[0][0]][S.lang] || DEFECT[cols[0][0]].en)}</p>`;
-  if (/class="rc/.test(h)) h += `<p class="note">${esc(t().recon)}</p>`;
-  if (PC.length) h += `<p class="note">${esc(SHARED[PC.includes('g') ? PC.includes('c') ? 'gc' : 'g' : 'c'][S.lang] || SHARED[PC.includes('g') ? PC.includes('c') ? 'gc' : 'g' : 'c'].en)}</p>`;
+  h += evNotes(used);
   if (pron && a[6] === 1) h += `<p class="note">${esc(SHARED.one[S.lang] || SHARED.one.en)}</p>`;
   return h;
 }
@@ -1501,13 +1513,11 @@ function paradigmHTML(n0, form0) {
   const A = n[2] === 'mf' ? ART.m.map((x, i) => x === ART.f[i] ? x : `${x}/${ART.f[i]}`) : ART[n[2]], art = i => A ? artSpan(A[i]) : '';
   // what is known of a form (tools/noun_evidence.py): a = ancient text, parse checked; u = ancient text, automatic parse; s = only a study book; d = only a dictionary; g = the pattern.
   // p = the forms of the cell differ, or the genders of a noun of two: n[7] = {cell: a mark for each form, or three for each: masculine, feminine, gender not told}. Every mark but a and g has a sign of its own beside the colour
-  const X = n[7] || {}, GS = GSH[S.lang] || GSH.en, ES = EVS[S.lang] || EVS.en, mf = n[2] === 'mf', used = new Set(), CL = { a: 'at', u: 'au', s: 'sb', d: 'di', g: 'rc' };
-  const say = (y, k, g) => { used.add(k); if (g) used.add('m'); const u = [k === 's' || k === 'd' ? ES[k] : '', g].filter(Boolean).join(' '); return `<span class="${CL[k]}">${esc(y)}</span>${u ? `<sup class="ev">${esc(u)}</sup>` : ''}`; };
-  // two genders: the word has the class of its best evidence; beside it each gender that is proved, in the class of its own evidence, and "m./f.?" where the best evidence does not tell the gender
-  const two = (y, o) => { const [m, f, c] = o, R = 'ausdg', k = [...R].find(x => o.includes(x)); if (k === 'g' || k === 'd' || m === f && m === k) return say(y, k, '');
-    const lab = (q, z) => { used.add(q); return `<span class="${CL[q]}">${esc(z + (q === 's' ? ' ' + ES.s : ''))}</span>`; }; used.add(k).add('m');
-    return `<span class="${CL[k]}">${esc(y)}</span><sup class="ev">${[c === k && m !== k && f !== k ? lab(c, ES.mf) : '', m !== 'g' ? lab(m, GS.m) : '', f !== 'g' ? lab(f, GS.f) : ''].filter(Boolean).join(' ')}</sup>`; };
-  const forms = (w, i, k) => w.split('/').map((y, j) => k !== 'p' ? say(y, k, '') : mf ? two(y, X[i].slice(3 * j, 3 * j + 3)) : say(y, X[i][j], '')).join('/');
+  const X = n[7] || {}, GS = GSH[S.lang] || GSH.en, ES = EVS[S.lang] || EVS.en, mf = n[2] === 'mf', used = new Set();
+  // two genders: each that is proved, and "m./f.?" where the best evidence does not tell the gender; a dictionary form has no gender of its own here
+  const say = (y, k) => evForm(y, [['', k]], used);
+  const two = (y, o) => { const [m, f, c] = o, k = [...EVO].find(x => o.includes(x)); return k === 'g' || k === 'd' ? say(y, k) : evForm(y, [...(c === k && m !== k && f !== k ? [[ES.mf, c]] : []), [GS.m, m], [GS.f, f]], used, 'm'); };
+  const forms = (w, i, k) => w.split('/').map((y, j) => k !== 'p' ? say(y, k) : mf ? two(y, X[i].slice(3 * j, 3 * j + 3)) : say(y, X[i][j])).join('/');
   const cell = i => F[i] ? `<td class="${F[i].split('/').some(x => isMe(x, me, i)) ? 'me' : ''}">${art(i)}${forms(F[i], i, st[i])}</td>` : '<td>—</td>';
   // a model dual (grey) only where the noun has both numbers, and in a case that the table has: not for Ἅιδης or δικαιότης; a dual that is attested, or that stands in the text, is always shown
   const ds = n[6] || '', dI = [0, 1, 1, 0, 0], both = F.slice(0, 5).some(Boolean) && hasPl, D0 = n[5] ? n[5].split('|') : [];
@@ -1518,7 +1528,7 @@ function paradigmHTML(n0, form0) {
   let h = `<table><tr><th></th><th>${esc(t().sg)}</th>${hasPl ? `<th>${esc(t().pl)}</th>` : ''}${DU ? `<th>${esc(t().du)}</th>` : ''}</tr>`;
   for (let c = 0; c < 5; c++) h += `<tr><th>${esc(t().cases[c])}</th>${cell(c)}${hasPl ? cell(c + 5) : ''}${DU ? dcell(c) : ''}</tr>`;
   h += '</table>';
-  for (const k of 'usdgm') if (used.has(k)) h += `<p class="note ev-${k}">${k === 'g' ? esc(t().recon) : k === 'u' ? ES.un.replace('*', `<span class="au">${esc(ES.uw)}</span>`) : k === 's' ? ES.sn.replace('*', `<span class="sb">${esc(ES.sw)}</span>`) : esc(ES[k + 'n'])}</p>`;
+  h += evNotes(used);
   return h;
 }
 function hide() { cxMark(false); idmMark([]); $('card').classList.remove('on'); if (sel) sel.classList.remove('sel'); sel = null; }

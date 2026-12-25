@@ -332,48 +332,57 @@ async def features(b, vw, name):
         await pg.locator('#par').click(); await pg.wait_for_timeout(700); box = await pg.locator('#pd').inner_text(); await pg.keyboard.press('Escape')
         if need not in box: F(f'{word}: not the table of this word: {box[:80]!r}')
         if word == 'ἀρχηγοῦ' and 'n.' not in box: F('ἀρχηγοῦ: an adjective here, but the table is the noun’s')
-    # one cell for two genders (m./f.) or two cases (the dual): each says for itself what was found. All tables of data/adjs.json and data/prons.json, the cells of the page against the marks of the data
-    TT_ = {f: json.load(open(os.path.join(ROOT, 'data', f + '.json'), encoding='utf8')) for f in ('adjs', 'prons')}
-    def said_(a):
-        '''what each cell must show, from the data alone: '' all found, 'rc' none, else the names of what was found'''
-        k, F = a[6], [x.split('|') for x in a[:3]]; cols = [[('x', 0)]] if k == 2 else [[('m.', 0), ('f.', 1)], [('n.', 2)]] if k == 1 else [[('m.', 0)], [('f.', 1)], [('n.', 2)]]; D = [x.split('|') for x in a[7]] if len(a) > 7 else None
-        cols = [c for c in cols if any(F[c[0][1]]) or D and len(a[7][c[0][1]]) > 1]; out = []; cn = ('nom.', 'gen.', 'dat.', 'acc.', 'voc.')
-        one = lambda c, g: [(n, q) for n, q in c if not (c is not None and len(c) > 1 and g(q) != g(0))]
-        def lab(S):
-            ok = [x for x in S if x[2] == 'a']
-            if len(ok) in (0, len(S)): return '' if ok else 'rc'
-            G_, C_ = {x[0] for x in S}, {x[1] for x in S}
-            if len(C_) == 1: return ', '.join(x[0] for x in ok)
-            if len(G_) == 1: return ', '.join(cn[x[1]] for x in ok)
-            return ', '.join(n + ('' if len(o) == len(C_) else ' ' + ' '.join(cn[x[1]] for x in o)) for n in dict.fromkeys(x[0] for x in S) for o in [[x for x in ok if x[0] == n]] if o)
+    # one cell for two genders (m./f.) or two cases (the dual): each says for itself what was found. All tables of data/adjs.json and data/prons.json, every form of the page (its class, its sign) against the marks of the data
+    TT_ = {f: json.load(open(os.path.join(ROOT, 'data', f + '.json'), encoding='utf8')) for f in ('adjs', 'prons')}; CL_ = {'a': 'at', 'u': 'au', 's': 'sb', 'd': 'di', 'g': 'rc'}; SG_ = {'s': ' tb.', 'd': ' dict.'}; CN_ = ('nom.', 'gen.', 'dat.', 'acc.', 'voc.')
+    def said_(a, whole):
+        '''what each cell must show, from the data alone: [form, class, sign] for each form in it'''
+        k, F, X = a[6], [x.split('|') for x in a[:3]], a[10] if len(a) > 10 else {}; D = [x.split('|') for x in a[7]] if len(a) > 7 and a[7] else None
+        cols = [[('', 0)]] if k == 2 else [[('m.', 0), ('f.', 1)], [('n.', 2)]] if k == 1 else [[('', 0)], [('', 1)], [('', 2)]]; cols = [c for c in cols if any(F[c[0][1]]) or D and len(a[7][c[0][1]]) > 1]; out = []
+        def form_(y, gs, cells, w):      # gs = [(name, gender)], cells = the cells of the table (0-14) that this place stands for
+            def m_(g, i): m = a[3 + g][i] if i < 10 else a[8][g][i - 10]; return X['mfn'[g] + str(i)][w.split('/').index(y)] if m == 'p' else m
+            L_ = []
+            for n, g in gs:
+                q = [m_(g, i) for i in cells]
+                L_ += [(n if len(gs) > 1 else '', q[0])] if len(set(q)) == 1 else [(((n + ' ') if len(gs) > 1 else '') + CN_[i % 5], x) for i, x in zip(cells, q)]
+            un = min((X[f'c{i}'][y] for i in cells if y in X.get(f'c{i}', {})), key='ausdg'.index, default='g')
+            if 'ausdg'.index(un) < min('ausdg'.index(q) for _, q in L_): L_ = [('gender?', un)] + [(n or ('m.', 'f.', 'n.')[gs[0][1]], q) for n, q in L_]      # then the gender of the column is named too
+            best = min((q for _, q in L_), key='ausdg'.index)
+            return [y, CL_[best], SG_.get(best, '').strip() if all(q == best for _, q in L_) else ' '.join(n + SG_.get(q, '') for n, q in L_ if q != 'g')]
+        one = lambda c, of: [x for x in c if of(x[1]) == of(c[0][1])]; forms_ = lambda w: [w] if whole else w.split('/')      # a pronoun has one mark for a cell
         for off in (0, 5):
             for c in range(5):
                 if any(F[q[0][1]][off + c] for q in cols):
-                    for q in cols: out.append('-' if not F[q[0][1]][off + c] else lab([(n, c, a[3 + g][off + c]) for n, g in one(q, lambda g: F[g][off + c])]))
+                    for q in cols: w = F[q[0][1]][off + c]; gs = one(q, lambda g: F[g][off + c]); out.append([form_(y, gs, [off + c], w) for y in forms_(w)] if w else [])
         if D and any(any(x) for x in D):
             none = not any(any(f) for f in F)
             for k_, cs in ((0, (0, 3)), (1, (1, 2))):
                 cs = [c for c in cs if none or any(f[c] or f[c + 5] for f in F)]
-                for q in cols: out.append('-' if not D[q[0][1]][k_] else lab([(n, c, a[8][g][c]) for n, g in one(q, lambda g: D[g][k_]) for c in cs]))
+                for q in cols: w = D[q[0][1]][k_]; gs = one(q, lambda g: D[g][k_]); out.append([form_(y, gs, [10 + c for c in cs], w) for y in forms_(w)] if w else [])
         return out
     seen_ = await pg.evaluate('''T => Object.fromEntries(Object.entries(T).map(([f, X]) => [f, Object.fromEntries(Object.entries(X).filter(([l, a]) => Array.isArray(a)).map(([l, a]) => { const d = document.createElement('div'); d.innerHTML = adjParHTML(a, null, f === 'prons', null, l);
-        return [l, { c: [...d.querySelectorAll('td')].map(x => { const s = x.querySelector('sup.ev'); return x.textContent === '—' ? '-' : x.classList.contains('rc') ? 'rc' : s ? s.textContent : ''; }), n: [...d.querySelectorAll('.note')].map(x => x.textContent).join(' ') }]; }))]))''', TT_)
-    n_ = 0
+        return [l, { c: [...d.querySelectorAll('td')].map(x => [...x.children].filter(e => e.matches('span.at,span.au,span.sb,span.di,span.rc')).map(e => [e.textContent, e.className, e.nextElementSibling && e.nextElementSibling.matches('sup.ev') ? e.nextElementSibling.textContent : ''])),
+            n: [...d.querySelectorAll('.note')].map(x => (/ev-(\\w)/.exec(x.className) || ['', ''])[1]).join('') }]; }))]))''', TT_)
+    al_ = []
     for f_ in TT_:
         for l_, a_ in TT_[f_].items():
             if not isinstance(a_, list): continue
-            w_, g_ = said_(a_), seen_[f_][l_]; part_ = any(x not in ('', 'rc', '-') for x in w_); n_ += sum(x in ('m.', 'f.') for x in w_)
-            if g_['c'] != w_: F(f'{f_} {l_}: the page says {g_["c"]}, the data {w_}')
-            if part_ != ('found in the corpus only' in g_['n']) or ('rc' in w_) != ('reconstructed from the pattern' in g_['n']): F(f'{f_} {l_}: the note under the table does not fit its cells')
-    if n_ < 100: F(f'only {n_} cells of adjectives of two endings are found in one gender only: the test sees nothing')
-    for bad_, need_ in ((['ἄδικος' + '|' * 9, 'ἄδικος' + '|' * 9, '|' * 9, 'a---------', 'g---------', '----------', 1], 'm.'), (['ἄδικος' + '|' * 9, 'ἄδικος' + '|' * 9, '|' * 9, 'g---------', 'a---------', '----------', 1], 'f.'), (['ἄδικος' + '|' * 9, 'ἄδικος' + '|' * 9, '|' * 9, 'a---------', 'a---------', '----------', 1], None)):
-        g_ = await pg.evaluate("a => { const d = document.createElement('div'); d.innerHTML = adjParHTML(a, null, false, null, 'x'); const s = d.querySelector('sup.ev'); return s && s.textContent; }", bad_)
+            w_, g_ = said_(a_, f_ == 'prons'), seen_[f_][l_]; z_ = [x for c in w_ for x in c]; al_ += z_
+            if g_['c'] != w_: F(f'{f_} {l_}: the page says {[x for x in g_["c"] if x not in w_][:3]}, the data {[x for x in w_ if x not in g_["c"]][:3]}')
+            for k_, c_ in (('s', 'tb.'), ('d', 'dict.')):
+                if any(c_ in x[2] for x in z_) != (k_ in g_['n']): F(f'{f_} {l_}: the note on {c_} does not fit the cells')
+            if any(x[1] == 'rc' for x in z_) != ('g' in g_['n']) or any(x[2].replace('tb.', '').replace('dict.', '').replace('gender?', '').strip() for x in z_) and 'm' not in g_['n']: F(f'{f_} {l_}: the notes {g_["n"]!r} do not fit the cells')
+    if any(x[1] in ('sb', 'di') and not x[2] for x in al_): F('an adjective form of a study book or a dictionary is told by its colour alone')
+    for w_, sg_, least_ in (('at', '', 5000), ('au', '', 3000), ('sb', 'tb.', 200), ('di', 'dict.', 500), ('at', 'm.', 50), ('at', 'f.', 30), ('at', 'gender?', 1)):
+        if sum(x[1] == w_ and x[2] == sg_ for x in al_) < least_: F(f'adjective tables: fewer than {least_} forms of class {w_} with the sign {sg_!r}')
+    B_ = lambda m, f, *t: ['ἄδικος' + '|' * 9, 'ἄδικος' + '|' * 9, '|' * 9, m + '-' * 9, f + '-' * 9, '-' * 10, 1, *t]
+    for bad_, need_ in ((B_('a', 'g'), ['at', 'm.']), (B_('g', 'a'), ['at', 'f.']), (B_('a', 'a'), ['at', '']), (B_('g', 'g'), ['rc', '']), (B_('s', 's'), ['sb', 'tb.']), (B_('u', 's'), ['au', 'm. f. tb.']), (B_('d', 'g'), ['di', 'm. dict.']), (B_('g', 'g', 0, 0, 0, {'c0': {'ἄδικος': 'a'}}), ['at', 'gender?']), (B_('u', 'g', 0, 0, 0, {'c0': {'ἄδικος': 'a'}}), ['at', 'gender? m.'])):
+        g_ = await pg.evaluate("a => { const d = document.createElement('div'); d.innerHTML = adjParHTML(a, null, false, null, 'x'); const e = d.querySelector('td > span:not(.art)'), s = d.querySelector('sup.ev'); return [e.className, s ? s.textContent : '']; }", bad_)
         if g_ != need_: F(f'two genders in one cell: {g_}, expected {need_}')
     await pg.goto(BASE + '#memorabilia-3-1'); await pg.wait_for_selector('#text .w')      # φιλόφρων: nominative found only as a feminine, accusative only as a masculine
     if not await click_word(pg, 'φιλόφρονά'): F('X. Mem. 3.1: φιλόφρονά not found')
     else:
-        await pg.locator('#par').click(); await pg.wait_for_timeout(700); r_ = [x.strip() for x in await pg.locator('#pd td:not(.rc):has(sup.ev)').all_inner_texts()]
-        if r_ != ['ὁ, ἡ φιλόφρωνf.', 'τὸν, τὴν φιλόφροναm.']: F(f'φιλόφρων: {r_}')
+        await pg.locator('#par').click(); await pg.wait_for_timeout(700); r_ = [x.strip() for x in await pg.locator('#pd td:has(sup.ev)').all_inner_texts()]
+        if r_ != ['ὁ, ἡ φιλόφρωνf. m. dict.', 'τὸν, τὴν φιλόφροναm.'] and r_ != ['ὁ, ἡ φιλόφρωνm. dict. f.', 'τὸν, τὴν φιλόφροναm.']: F(f'φιλόφρων: {r_}')
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F('φιλόφρων: the table makes the page wider than the screen')
         await pg.screenshot(path=f'/tmp/w9/philophron_{vw[0]}.png') if os.environ.get('SHOT') else None
         await pg.keyboard.press('Escape')

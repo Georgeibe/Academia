@@ -113,6 +113,58 @@ for name, l, v, cards_, corp_, kw, want in (
 for t_, want in (('', 1), ('τέλος. ', 1), ('ἔφη· «', 1), ('τί; ', 1), ('καὶ τῷ ', 0), ('τὸν ἀκόλουθον, ', 0)): ok(f'a capital after {t_!r} is that of a sentence: {want}', ne.starts(t_) == bool(want))
 kinds_ = co.Counter(w[2] for v in ne.cards().values() for w in v); ok(f'cards of ancient texts and of study books are told apart: {dict(kinds_)}', kinds_['a'] > 9000 and kinds_['s'] > 3000)
 ok('Yanzina: a phrase compared with an open edition is an ancient text, one marked ⚠ is not', ne.compared('yanzina', '2', 1) and not ne.compared('yanzina', *ne.unchecked_phrases()[0]) and not ne.compared('rouse', '1', 1))
+# the adjectives (tools/adj_evidence.py): gender, degree, the dual by case, forms of one cell, nouns of the same letters
+import adj_evidence as ae, re
+AW_ = ('cards', 'corpus', 'refused', 'other', 'given', 'read', 'homonyms', 'own_noun', 'degree', 'noun_forms')
+def aworld(cards, corp, **k):
+    for x in AW_: getattr(ae, x).cache_clear()
+    keep = {x: getattr(ae, x) for x in AW_}; ae.cards = lambda: co.defaultdict(co.Counter, {q: co.Counter({(*w, *('', False, 'a')[len(w) - 2:]): 1 for w in v}) for q, v in cards.items()}); ae.corpus = lambda: corp
+    for x, d in (('refused', set()), ('other', {}), ('given', set()), ('read', {}), ('homonyms', set()), ('own_noun', set()), ('degree', {}), ('noun_forms', set())): setattr(ae, x, lambda x=x, d=d: k.get(x, d))
+    return keep
+def adj_(m, f, n, kind=0, dual=0): return [x + '|' * (9 - x.count('|')) for x in (m, f, n)] + ['-' * 10] * 3 + [kind] + ([dual, 0] if dual else [])
+g9 = 'g' + N9; a9 = 'a' + N9; e9 = '-' * 10; S3 = adj_('σοφός', 'σοφή', 'σοφόν'); S2 = adj_('ἄδικος', 'ἄδικος', 'ἄδικον', 1); SV = adj_('|||σοφόν', '', 'σοφόν|||σοφόν'); DU = adj_('σοφός', '', '', 0, ['σοφώ|σοφοῖν', '|', 'σοφώ|σοφοῖν']); TT2 = adj_('ἄρρην/ἄρσην', 'ἄρρην/ἄρσην', '', 1)
+for name, l, v, cards_, corp_, kw, want in (
+    ('its own cell', 'σοφός', S3, {('σοφός', 0): [('σοφός', 'm')]}, {}, {}, [a9, g9, g9]),
+    ('two endings: the masculine proves no feminine', 'ἄδικος', S2, {('ἄδικος', 0): [('ἄδικος', 'm')]}, {}, {}, [a9, g9, g9]),
+    ('two endings: the feminine proves no masculine', 'ἄδικος', S2, {}, {'ἄδικος': AU_('sfn|ἄδικος')}, {}, [g9, 'u' + N9, g9]),
+    ('two endings: each with its own evidence', 'ἄδικος', S2, {('ἄδικος', 0): [('ἄδικος', 'm', '', False, 's')]}, {'ἄδικος': EV_('sfn|ἄδικος')}, {}, ['s' + N9, a9, g9]),
+    ('the gender not told proves none', 'ἄδικος', S2, {('ἄδικος', 0): [('ἄδικος', '-')]}, {}, {}, [g9, g9, g9, {'c0': {'ἄδικος': 'a'}}]),
+    ('the gender not told, the masculine proved: the feminine is not', 'ἄδικος', S2, {('ἄδικος', 0): [('ἄδικος', '-'), ('ἄδικος', 'm')]}, {}, {}, [a9, g9, g9, {'c0': {'ἄδικος': 'a'}}]),
+    ('the masculine accusative proves no neuter', 'σοφός', SV, {('σοφός', 3): [('σοφόν', 'm')]}, {}, {}, ['---a------', e9, 'g--g------']),
+    ('the neuter accusative proves no nominative', 'σοφός', SV, {}, {'σοφός': EV_('sna|σοφόν')}, {}, ['---g------', e9, 'g--a------']),
+    ('a comparative proves no positive', 'σοφός', S3, {('σοφός', 0): [('σοφός', 'm', 'c')]}, {'σοφός': EV_('smnc|σοφός', 'smns|σοφός')}, {}, [g9, g9, g9]),
+    ('a table of a comparative', 'πρότερος', adj_('πρότερος', '', ''), {('πρότερος', 0): [('πρότερος', 'm', 'c')]}, {}, {'degree': {'πρότερος': 'c'}}, [a9, e9, e9]),
+    ('used as a noun it is still the adjective', 'σοφός', S3, {}, {'σοφός': AU_('smn+|σοφός')}, {}, ['u' + N9, g9, g9]),
+    ('… but not where the site has a noun of its own', 'φιλόσοφος', adj_('φιλόσοφος', '', ''), {('φιλόσοφος', 0): [('φιλόσοφος', 'm', '', True, 'a')]}, {'φιλόσοφος': EV_('smn+|φιλόσοφος')}, {'own_noun': {'φιλόσοφος'}}, [g9, e9, e9]),
+    ('… unless the sentence was read and has the adjective', 'φιλόσοφος', adj_('φιλόσοφος', '', ''), {}, {'φιλόσοφος': AU_('smn+|φιλόσοφος')}, {'own_noun': {'φιλόσοφος'}, 'read': {('φιλόσοφος', 'm0', 'φιλόσοφος'): ''}}, [a9, e9, e9]),
+    ('dual: each case for itself', 'σοφός', DU, {('σοφός', 11): [('σοφοῖν', 'm')]}, {'σοφός': EV_('dna|σοφώ')}, {}, ['g' + N9, e9, e9, ['gaggg', n5, 'gggag']]),
+    ('two forms of a cell', 'ἄρρην', TT2, {('ἄρρην', 0): [('ἄρρην', 'm')]}, {'ἄρρην': AU_('smn|ἄρσην')}, {}, ['p' + N9, g9, e9, {'m0': 'au'}]),
+    ('a dictionary gives one of two forms, for one gender', 'ἄρρην', TT2, {}, {}, {'given': {('ἄρρην', 'm0', 'ἄρσην')}}, ['p' + N9, g9, e9, {'m0': 'gd'}]),
+    ('a homonym in LSJ before its meaning is read', 'ἄπειρος', adj_('ἄπειρος', '', ''), {}, {'ἄπειρος': EV_('smn|ἄπειρος')}, {'homonyms': {'ἄπειρος'}}, [g9, e9, e9]),
+    ('the same, read', 'ἄπειρος', adj_('ἄπειρος', '', ''), {}, {'ἄπειρος': EV_('smn|ἄπειρος')}, {'homonyms': {'ἄπειρος'}, 'read': {('ἄπειρος', 'm0', 'ἄπειρος'): ''}}, [a9, e9, e9]),
+    ('read, the sentence does not show the gender', 'σοφός', adj_('|σοφοῦ', '', '|σοφοῦ'), {}, {'σοφός': AU_('smg|σοφοῦ')}, {'read': {('σοφός', 'm1', 'σοφοῦ'): '-'}}, ['-g--------', e9, '-g--------', {'c1': {'σοφοῦ': 'a'}}]),
+    ('a noun of the site has the same form in the same cell: Βυζάντιον, the city', 'Βυζάντιος', adj_('', '', 'Βυζάντιον'), {}, {'Βυζάντιος': EV_('snn|Βυζάντιον')}, {'noun_forms': {('n', 0, 'Βυζάντιον')}}, [e9, e9, g9]),
+    ('the same, read and found to be the adjective', 'Βυζάντιος', adj_('', '', 'Βυζάντιον'), {}, {'Βυζάντιος': EV_('snn|Βυζάντιον')}, {'noun_forms': {('n', 0, 'Βυζάντιον')}, 'read': {('Βυζάντιος', 'n0', 'Βυζάντιον'): ''}}, [e9, e9, a9]),
+    ('a noun of another gender does no harm', 'Βυζάντιος', adj_('', '', 'Βυζάντιον'), {}, {'Βυζάντιος': EV_('snn|Βυζάντιον')}, {'noun_forms': {('m', 0, 'Βυζάντιον')}}, [e9, e9, a9]),
+    ('checked without a gender, by a program with one', 'ἄδικος', S2, {('ἄδικος', 0): [('ἄδικος', '-')]}, {'ἄδικος': AU_('smn|ἄδικος')}, {}, ['u' + N9, g9, g9, {'c0': {'ἄδικος': 'a'}}]),
+    ('refused after reading', 'σοφός', S3, {}, {'σοφός': EV_('smn|σοφός')}, {'refused': {('σοφός', 'm0', 'σοφός')}}, [g9, g9, g9]),
+    ('crasis, elision, a dialect form, another accent', 'σοφός', adj_('', '', '|||||σοφά'), {('σοφός', 5): [('τἀσοφά', 'n'), ('σόφ’', 'n'), ('σόφα', 'n')]}, {'σοφός': EV_('pnn|σοφὰς')}, {}, [e9, e9, '-----g----']),
+    ('movable ν after an accented ending', 'πᾶς', adj_('|||||||πᾶσι', '', '|||||||πᾶσι'), {('πᾶς', 7): [('πᾶσιν', 'm')]}, {'πᾶς': AU_('pnd|πᾶσίν')}, {}, ['-------a--', e9, '-------u--']),
+    ('ν after another ending is no movable ν', 'σοφός', adj_('||||σοφέ', '', ''), {('σοφός', 4): [('σοφέν', 'm')]}, {}, {}, ['----g-----', e9, e9]),
+    ('a name proves no common adjective, a common one no name', 'μέλας', adj_('μέλας', '', ''), {('Μέλας', 0): [('Μέλας', 'm')]}, {'μέλας': EV_('smn|Μέλας'), 'Μέλας': EV_('smn|Μέλας')}, {}, [g9, e9, e9]),
+    ('δύο has no genders: any source counts', 'δύο', adj_('', '', '', 2, ['δύο|δυοῖν'] * 3), {('δύο', 10): [('δύο', '-')], ('δύο', 11): [('δυοῖν', 'f')]}, {}, {}, [e9, e9, e9, ['aaggg'] * 3])):
+    k_ = aworld(cards_, corp_, **kw)
+    try: q_ = ae.entry(l, v); g_ = [*q_[3:6], *[x for x in q_[7:] if x and x != v[7 if len(v) > 7 else 0]]]
+    except Exception as x_: g_ = repr(x_)
+    finally:
+        for x, f in k_.items(): setattr(ae, x, f)
+    ok(f'adjective, {name}: {g_}, expected {want}', g_ == want and q_[:3] == v[:3])
+r = subprocess.run([sys.executable, os.path.join(ne.R, 'tools', 'adj_evidence.py'), '--check'], capture_output=True, text=True); ok('every mark of data/adjs.json is the one the evidence gives (adj_evidence.py --check): ' + r.stdout[-300:], r.returncode == 0)
+rea_ = json.load(open(os.path.join(ne.R, 'data', 'adjs.json'), encoding='utf8'))
+for l, row, at in (('ἀγαθός', 3, 0), ('φιλόφρων', 3, 0), ('ἄδικος', 4, 1), ('σοφός', 5, 6)):      # a mark set wrong by hand, or brought back by an old program, is found
+    v = copy.deepcopy(rea_[l]); was = v[row][at]; v[row] = v[row][:at] + ('g' if was != 'g' else 'a') + v[row][at + 1:]; ok(f'{l}, row {row}, cell {at}: {was} set wrong is noticed', ae.entry(l, v) != v and ae.entry(l, v) == rea_[l])
+ok('adjectives: a dictionary is named only for forms found in no text', [r[:3] for r in ne.ROW('adj_dict_forms.tsv') if any(e[1] in ('*', r[1][0]) for e in ae.found(r[0], int(r[1][1:]), r[2], rea_[r[0]][6]))] == [])
+ok('adjectives: no evidence read or refused without place and reader or ground', all(len(x) >= 6 and re.fullmatch(r'[mfn]\d+', x[1]) and x[3].strip() and x[4].strip() for f in ('read', 'fixes') for x in ne.ROW(f'adj_evidence_{f}.tsv')) and not {tuple(x[:3]) for x in ne.ROW('adj_evidence_read.tsv')} & {tuple(x[:3]) for x in ne.ROW('adj_evidence_fixes.tsv')})
 r = subprocess.run([sys.executable, os.path.join(ne.R, 'tools', 'noun_evidence.py'), '--check'], capture_output=True, text=True); ok('every mark of data/nouns.json is the one the evidence gives (noun_evidence.py --check): ' + r.stdout[-300:], r.returncode == 0)
 real = json.load(open(os.path.join(ne.R, 'data', 'nouns.json'), encoding='utf8'))
 for l, at, wrong in (('λόγος', 0, 'g'), ('δαίμων', 9, 'a'), ('θάλασσα', 4, 'a'), ('ὄνος', 0, 'a'), ('παῖς', 9, 'a')):      # a mark set wrong by hand, or brought back by an old program, is found

@@ -52,18 +52,13 @@ def quoted():
 def spoken():
     """tools/noun_capitals.tsv: cards of a common noun with a capital inside a sentence because a speech or a quotation opens there (τὸ Ἐγγύη πάρα δ’ ἄτη): (text, word number, form)"""
     return {(r[0], int(r[1]), r[2]) for r in ROW('noun_capitals.tsv')}
-@functools.lru_cache(None)
-def cards():
-    """(lemma, cell 0-14) → {(form, gender or '-', a | u | s)} from the cards of the site; a card in crasis has another form and proves none. A small-letter lemma with a capital inside a sentence (Νύμφαις, Θεῶν Ὄχημα) is
-    used as a name and proves no form of the common noun"""
-    O = collections.defaultdict(collections.Counter)
+def site_words(label):
+    """every word of the site's cards whose parse label(text of the parse) → x is not None: (lemma, x, form, a | u | s). A small-letter lemma with a capital inside a sentence (Νύμφαις, Θεῶν Ὄχημα) is used as a name and
+    proves no form of the common word: left out. Used for nouns here, for adjectives by adj_evidence.py"""
     for f in sorted(glob.glob(os.path.join(R, 'data', '*.json'))):
         d = json.load(open(f, encoding='utf8')); text = os.path.basename(f)[:-5]
         if not (isinstance(d, dict) and 'W' in d and 'P' in d): continue
-        K = {}
-        for i, p in enumerate(d['P']):
-            m = re.match(r'noun: (\w+) (singular|plural|dual)(?: \(dualis\))?(?: (masculine|feminine|neuter|common))?$', p[0])
-            if m and m[1] in CASE: K[i] = (CASE.index(m[1]) + {'singular': 0, 'plural': 5, 'dual': 10}[m[2]], {'c': '-'}.get((m[3] or '-')[0], (m[3] or '-')[0]))
+        K = {i: x for i, p in enumerate(d['P']) if (x := label(p[0])) is not None}
         for page, secs in (x[:2] for x in d['pages']):
             last = ''
             for n, txt, (a, b) in (x[:3] for x in secs):
@@ -73,9 +68,17 @@ def cards():
                     if w[1] is None or w[2] not in K: continue
                     l = d['L'][w[1]][0]
                     if w[0][:1] != w[0][:1].lower() and l[:1] == l[:1].lower() and not starts(before) and (text, k + 1, w[0]) not in spoken(): continue
-                    s = 's' if text in STUDY and not compared(text, page, n) and (text, k + 1, w[0]) not in quoted() else 'a' if d['Q'][k] in 'mirh' else 'u'
-                    O[l, K[w[2]][0]][nfc(w[0]), K[w[2]][1], s] += 1
+                    yield l, K[w[2]], nfc(w[0]), 's' if text in STUDY and not compared(text, page, n) and (text, k + 1, w[0]) not in quoted() else 'a' if d['Q'][k] in 'mirh' else 'u'
                 last = txt[-3:]
+def noun_label(p):
+    """the parse of a noun card → (cell 0-14, gender or '-'); a card in crasis has another form and proves none"""
+    m = re.match(r'noun: (\w+) (singular|plural|dual)(?: \(dualis\))?(?: (masculine|feminine|neuter|common))?$', p)
+    return (CASE.index(m[1]) + {'singular': 0, 'plural': 5, 'dual': 10}[m[2]], {'c': '-'}.get((m[3] or '-')[0], (m[3] or '-')[0])) if m and m[1] in CASE else None
+@functools.lru_cache(None)
+def cards():
+    """(lemma, cell 0-14) → {(form, gender or '-', a | u | s)} from the cards of the site"""
+    O = collections.defaultdict(collections.Counter)
+    for l, (i, g), form, q in site_words(noun_label): O[l, i][form, g, q] += 1
     return O
 @functools.lru_cache(None)
 def corpus(): return json.loads(gzip.open(os.path.join(R, 'tools', 'noun_att.json.gz'), 'rt', encoding='utf8').read())

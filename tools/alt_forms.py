@@ -70,7 +70,7 @@ for lem, a in ADJS.items():
         if not a[k]: continue
         st = a[3 + k] if isinstance(a[3 + k], str) else ''
         for i, fm in enumerate(a[k].split('|')):
-            if fm: add(fm, lem, f"adjective: {CASES[i % 5]} {'singular' if i < 5 else 'plural'} {GEN[g]}", st[i:i + 1] == 'a')
+            if fm: add(fm, lem, f"adjective: {CASES[i % 5]} {'singular' if i < 5 else 'plural'} {GEN[g]}", any(x in 'aus' for x in (a[10][f'{g}{i}'] if st[i:i + 1] == 'p' else st[i:i + 1])))      # marks: tools/adj_evidence.py
 TN = dict(p='present', i='imperfect', f='future', a='aorist', r='perfect', l='pluperfect')
 MD = dict(i='indicative', s='subjunctive', o='optative', m='imperative', n='infinitive')
 PER = ['1st person singular', '2nd person singular', '3rd person singular', '1st person plural', '2nd person plural', '3rd person plural']
