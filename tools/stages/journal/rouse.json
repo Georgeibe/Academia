@@ -1780,9 +1780,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "2b2470e5",
+   "commit": "ebd9306a",
    "data": {
-    "rouse.json": "82a5f5598481"
+    "rouse.json": "b3e8ce739bb8"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/rouse/A07.log",
@@ -1793,7 +1793,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "bdf933de68b9",
+   "log_sha": "dfbe0dc29956",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "6a065a4a2a6f"
    },
@@ -2209,7 +2209,7 @@
      "83.1": "47065802b51a",
      "83.2": "79b80bb05f57",
      "83.3": "68ea344b0cb5",
-     "83.4": "427bd8f5e964",
+     "83.4": "a3d0aae3e5b3",
      "84.1": "08c238ba1c62",
      "84.10": "a4c86121f62f",
      "84.11": "2745e427a987",
@@ -2353,21 +2353,21 @@
    "checked": {
     "new_lemmas": 3183
    },
-   "commit": "d7925617",
+   "commit": "ebd9306a",
    "counts": {
-    "accepted": 182,
+    "accepted": 185,
     "fixed": 0,
-    "found": 182,
+    "found": 185,
     "unresolved": 0
    },
    "data": {
-    "rouse.json": "f67d7613269e"
+    "rouse.json": "b3e8ce739bb8"
    },
    "date": "2026-12-25",
-   "decisions_sha": "b095f1836c13",
+   "decisions_sha": "13978cafd87f",
    "evidence": "tools/stages/evidence/rouse/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "1d670f4cfab3",
+   "items_sha": "3985cd2e628b",
    "mode": "delta",
    "producers": [
     {
@@ -2389,12 +2389,12 @@
        "sha": "aec5649a8cb1"
       }
      },
-     "run_id": "f36fc1285268",
+     "run_id": "8696ce364e83",
      "sources": {}
     }
    ],
-   "receipt_sha": "5c7c8420ceee",
-   "reports_confirmed": "2026-12-25T19:21:14",
+   "receipt_sha": "2d4019ab9469",
+   "reports_confirmed": "2026-12-25T20:34:39",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -3278,7 +3278,7 @@
      "κῦδος": "21c41952668e",
      "κῦμα": "07704fe4ef8e",
      "κῶμα": "9b627b42532d",
-     "λάβρος": "40e0e9148c5b",
+     "λάβρος": "ff4173d59d9c",
      "λάθρᾳ": "abbb8bfa77ff",
      "λάθρῃ": "c3eeb272f20e",
      "λάμπω": "2f8fa899632b",
@@ -4830,7 +4830,7 @@
      "ἄδηλος": "ebbc52df5bf0",
      "ἄδικος": "73b073db9646",
      "ἄδωρος": "577a93db5794",
-     "ἄθλιος": "2c6de5226079",
+     "ἄθλιος": "e3051cdee173",
      "ἄθυρμα": "8866b2565780",
      "ἄκανθα": "52458c11868c",
      "ἄκλητος": "f40965448f38",
@@ -5662,15 +5662,15 @@
     "provenance": 30605,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "09cf32c1",
+   "commit": "ebd9306a",
    "data": {
-    "rouse.json": "f67d7613269e"
+    "rouse.json": "b3e8ce739bb8"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/rouse/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -5684,7 +5684,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "aa608f52e44b",
+   "log_sha": "8f77312555dc",
    "rules": {
     "tools/review_log.tsv": "b6a89a08d808"
    },
@@ -6100,7 +6100,7 @@
      "83.1": "47065802b51a",
      "83.2": "79b80bb05f57",
      "83.3": "68ea344b0cb5",
-     "83.4": "427bd8f5e964",
+     "83.4": "a3d0aae3e5b3",
      "84.1": "08c238ba1c62",
      "84.10": "a4c86121f62f",
      "84.11": "2745e427a987",
@@ -6772,9 +6772,9 @@
      "99.7": "fa743d173ac9"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "442087 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19517 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes rouse 83.4 οὐδὲν#2: overridden in full by a later line (stale)\nFAIL token_fix"
   },
   "A10": {
    "algo": {
