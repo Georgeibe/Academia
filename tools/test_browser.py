@@ -291,8 +291,11 @@ async def features(b, vw, name):
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the table makes the page wider than the screen')
         await pg.keyboard.press('Escape')
     # pronouns: the one cell of the parse is marked, of two forms in it the one of the text; no article; dual where there is one
-    for route, word, marked, need, no in (('#laches-184', 'σοῦ', ['σοῦ'], ['σφώ', 'σφῷν'], []), ('#laches-186', 'σου', ['σου'], ['ὑμεῖς'], []), ('#laches-184', 'ἔμοιγε', ['ἐμοί/μοι'], ['νῷν'], ['ἐμός']), ('#laches-186', 'ἀλλήλοιν', ['ἀλλήλοιν'], ['ἀλλήλω', 'ἄλληλα'], ['ἄλληλοι', 'ἀλλήλου\n']),
-                                          ('#anabasis-1-1', 'οὐδὲν', ['οὐδέν'], ['οὐδεμιᾶς', 'οὐδέσι'], ['ὦ', 'οὐδεμίαι']), ('#anabasis-1-9', 'ὅτου', ['ὅτου'], ['οὗτινος', 'ὅ τι'], []), ('#meno-98', 'αὐτοῖν', ['αὐτοῖν'], ['αὐταῖν'], ['αὐτέ']), ('#laches-179', 'οὗτος', ['οὗτος'], ['τούτω'], [])):
+    for route, word, marked, need, no in (('#laches-184', 'σοῦ', ['σοῦ'], ['σφώ', 'σφῷν'], []), ('#laches-186', 'σου', ['σου'], ['ὑμεῖς'], []), ('#laches-184', 'ἔμοιγε', ['ἐμοί'], ['ἐμοί/μοι', 'νῷν'], ['ἐμός']), ('#laches-186', 'ἀλλήλοιν', ['ἀλλήλοιν'], ['ἀλλήλω', 'ἄλληλα'], ['ἄλληλοι', 'ἀλλήλου\n']),
+                                          ('#anabasis-1-1', 'οὐδὲν', ['οὐδέν'], ['οὐδεμιᾶς', 'οὐδέσι'], ['ὦ', 'οὐδεμίαι']), ('#anabasis-1-9', 'ὅτου', ['ὅτου'], ['οὗτινος', 'ὅ τι'], []), ('#meno-98', 'αὐτοῖν', ['αὐτοῖν'], ['αὐταῖν'], ['αὐτέ']), ('#laches-179', 'οὗτος', ['οὗτος'], ['τούτω'], []),
+                                          # γε, crasis, elision, movable ν, περ: the one form of the cell that the text has; τοι is neither σοί nor σοι, σ’ is both: then the whole cell
+                                          ('#alcibiades-107', 'ἔγωγε', ['ἐγώ'], [], []), ('#anabasis-3-1', 'σύγε', ['σύ'], [], []), ('#rouse-43', 'ἔμουγ’', ['ἐμοῦ'], ['ἐμοῦ/μου'], []), ('#anabasis-2-3', 'κἀμοὶ', ['ἐμοί'], [], []), ('#alcibiades-126', 'μ’', ['με'], ['ἐμέ/με'], []),
+                                          ('#anabasis-1-3', 'ὅ', ['ὅ τι'], [], []), ('#statesman-263', 'ὅτουπερ', ['ὅτου'], [], []), ('#ion-537', 'τοι', ['σοί/σοι'], [], []), ('#charmides-175', 'σ’', ['σέ/σε'], [], []), ('#alcibiades-127', 'οἷστισιν', ['οἷστισι'], [], []), ('#alcibiades-124', 'σαυτόν', ['σαυτόν'], [], [])):
         await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
         if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
         await pg.locator('#par').click(); await pg.wait_for_timeout(700); me = await pg.locator('#pd .me').all_inner_texts(); box = ' '.join(await pg.locator('#pd table').all_inner_texts()); art = await pg.locator('#pd .art').count()
@@ -300,6 +303,21 @@ async def features(b, vw, name):
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the table makes the page wider than the screen')
         await pg.screenshot(path=f'/tmp/w8/{word}_{vw[0]}.png') if os.environ.get('SHOT') else None
         await pg.keyboard.press('Escape')
+    # the dual row names only the cases that the word has: ἀλλήλων has no nominative; a pronoun with all its cases keeps both. A model dual is not shown for a noun without a plural (Ἅιδης, δικαιότης), but an ordinary noun has it
+    CASES, DUAL = ('Nom.', 'Gen.', 'Dat.', 'Acc.'), 'Dual'
+    for route, word, heads in (('#laches-186', 'ἀλλήλοιν', [CASES[3], f'{CASES[1]} {CASES[2]}']), ('#laches-179', 'οὗτος', [f'{CASES[0]} {CASES[3]}', f'{CASES[1]} {CASES[2]}']), ('#apology-29', 'Ἅιδου', None), ('#anabasis-2-6', 'δικαιότητι', None), ('#anabasis-1-1', 'παῖδες', 0)):
+        await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
+        if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
+        await pg.locator('#par').click(); await pg.wait_for_timeout(700)
+        got = await pg.evaluate("d => { const T = [...document.querySelectorAll('#pd table')], x = T.find(q => q.rows[0].cells[0].textContent === d); return x ? [...x.rows].slice(1).map(r => r.cells[0].textContent) : T.some(q => [...q.rows[0].cells].some(c => c.textContent === d)) ? 0 : null; }", DUAL)
+        if got != heads: F(f'{word}: dual headings {got}, expected {heads}')
+        await pg.keyboard.press('Escape')
+    # which of two forms of a cell is marked (proForm): by rules for the very lemma, never by cutting off letters; null = the whole cell
+    PF = [('ἔμοιγε', 'ἐγώ', 'ἐμοί/μοι', 'ἐμοί'), ('ἔμοιγ’', 'ἐγώ', 'ἐμοί/μοι', 'ἐμοί'), ('ἔμεγε', 'ἐγώ', 'ἐμέ/με', 'ἐμέ'), ('κἄμ’', 'ἐγώ', 'ἐμέ/με', 'ἐμέ'), ('σοίγε', 'σύ', 'σοί/σοι', 'σοί'), ('σὲ', 'σύ', 'σέ/σε', 'σέ'), ('σε', 'σύ', 'σέ/σε', 'σε'), ('σ’', 'σύ', 'σέ/σε', None), ('τοι', 'σύ', 'σοί/σοι', None),
+          ('ἄττ’', 'τις', 'τινά/ἄττα', 'ἄττα'), ('ἅττ’', 'ὅστις', 'ἅτινα/ἅττα', 'ἅττα'), ('ὅτιπερ', 'ὅστις', 'ὅ τι/ὅτι', 'ὅτι'), ('ἕθεν', 'ἕ', 'οὗ/οὑ', None), ('ἔμοιγε', 'ἐμός', 'ἐμοί/μοι', None), ('ὅγε', 'ὅς', 'ὅ/ὅν', None), ('λόγε', 'ἐγώ', 'ἐμοί/μοι', None)]
+    for f_, l_, c_, w_ in PF:
+        g_ = await pg.evaluate("([f, l, c]) => proForm(f, l, c.split('/'))", [f_, l_, c_])
+        if g_ != w_: F(f'proForm {f_} ({l_}) in {c_}: {g_}, expected {w_}')
     # εἶμι supplies the present of ἀπέρχομαι: the card of ἄπιμεν opens that verb in the active, with the table of ἄπειμι and never that of ἄπειμι "be away"; λέγω shows both aorists
     for route, word, need, no in (('#anabasis-1-3', 'ἄπιμεν', ['ἀπίασι', 'supplied by εἶμι'], ['ἄπεστι', 'ἄπεσμεν']), ('#anabasis-1-2', 'ἐπῇσαν', ['ἐπῄεσαν', 'ἐπίασι'], ['ἐπῆσαν']), ('#anabasis-1-3', 'ἔλεξε', ['εἶπεν', 'λέξω'], [])):
         await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')

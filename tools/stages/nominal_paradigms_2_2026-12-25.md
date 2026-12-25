@@ -31,3 +31,12 @@ Tests: `tools/test_table_check.py` (what exists and what does not, duals, compar
 
 ## VI. Not done here
 Possessive pronouns (ἐμός …) are adjectives and keep the article; their vocative cells (ἐμέ, σέ) come from the generator and are grey. Numerals, the 489 words without a table, the 5,363 degrees of comparison: not started.
+
+## Two further checks before publication (25 December 2026, asked by the owner)
+
+1. **Case names of the dual.** Of all pronouns and pronominal adjectives only ἀλλήλων has a dual and lacks a case in every number (no nominative): its row is now headed "Acc." alone; the heading is computed from the cells of the table, not written for this word.
+   In the noun tables a model dual (grey) stood also beside nouns without a plural (Ἅιδης, δικαιότης, ἀνδρειότης, γῆ, νόος, ὤψ …) or without a singular (γερροφόροι, λωτοφάγοι, ἀμφιδρόμια …), and in cases that the table leaves empty (κηδεμών, τάπις, θέμις …). It is no longer shown there. A dual that is attested, or that stands in the text, is always shown. The data are unchanged: the rule is one of display (`paradigmHTML`).
+2. **The one form of a cell with two.** `proForm` (js/app.js) marks in ἐμοί/μοι only ἐμοί for ἔμοιγε, ἐμοῦ for ἔμουγ’, με for μ’, ἐμοί for κἀμοί (crasis), ὅτου for ὅτουπερ, οἷστισι for οἷστισιν, ὅ τι for ὅ τι written in two words. Each rule is bound to its lemma; nothing cuts off letters in general.
+   Where two forms are possible (σ’ = σέ or σε) or none is the form of the text (τοι, ἕθεν), the whole cell stays marked.
+
+Tests: `tools/test_browser.py` (17 cards of pronouns, 5 headings of the dual, 16 cases of `proForm`, of them 6 where nothing may be chosen), seen to fail on the program before the change.

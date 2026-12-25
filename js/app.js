@@ -1027,7 +1027,7 @@ const loadAdjPro = lem => Promise.all([loadProns(), loadAdjs()]).then(([P, A]) =
 function adjInfo(lem, form, parse) {
   const c0 = CSEQ; loadAdjPro(lem).then(({ a, pron }) => { if (stale(c0)) return;
     if (!a || !$('card').classList.contains('on')) return;
-    curAdj = { a, form, pron, parse }; curNoun = null;
+    curAdj = { a, form, pron, parse, lem }; curNoun = null;
     $('par').hidden = false; $('par').textContent = t().par;
   });
 }
@@ -1037,16 +1037,35 @@ const INDECL = { en: 'Indeclinable.', ru: 'Не склоняется.', ka: 'ა
 const proCell = parse => { const m = /(nominative|genitive|dative|accusative|vocative) (singular|plural|dual)(?: \(dualis\))?(?: (masculine|feminine|neuter))?/.exec(parse || '');
   return m && { c: ['nominative', 'genitive', 'dative', 'accusative', 'vocative'].indexOf(m[1]), n: m[2], g: m[3] ? 'mfn'.indexOf(m[3][0]) : -1 }; };
 const noAcc = f => f.normalize('NFD').replace(/[\u0300\u0301\u0342]/g, '').normalize('NFC').toLowerCase();
-function adjParHTML(a, form, pron, parse) {
+// which of the forms of a cell stands in the text: by its accent (σοῦ, σου), without it (enclitics), and then only by a rule named here for this very lemma, never by cutting off letters in general;
+// null = none, or more than one is possible: then the whole cell is marked
+function proForm(form, lem, x) {
+  const one = l => l.length === 1 ? l[0] : null, f = noAcc(form).replace(/['᾽]$/, '’');
+  const exact = x.filter(y => plainAcc(y) === plainAcc(form)); if (exact.length) return exact[0];
+  const same = b => { const l = x.filter(y => noAcc(y) === b); return l.length > 1 ? l.find(y => noAcc(y) !== y.toLowerCase()) : l[0] || null; };      // of σοί and σοι the accented one
+  if (same(f)) return same(f);
+  if (lem === 'ἐγώ' || lem === 'σύ') {
+    const g = /^(ἐγω|ἐμοι|ἐμου|ἐμε|συ|σοι|σου|σε)γ[ε’]$/.exec(f); if (g) return same(g[1]);      // ἔμοιγε: γε joins only the accented forms (Smyth 186 a, 325 b)
+    const k = /^κἀ?ἀ?μ(οι|ου|ε|’)$/.exec(f); if (k && lem === 'ἐγώ') return same('ἐμ' + (k[1] === '’' ? 'ε' : k[1]));      // κἀμοί = καὶ ἐμοί
+  }
+  if (lem === 'ὅστις') {
+    if (f === 'ὁ' || f === 'τι') return x.find(y => /^ὅ τι$/.test(y.normalize('NFC'))) || null;      // ὅ τι written in two words
+    const p = /^(ὁτι|ὁτου|ὁτῳ|ὁντινα)περ$/.exec(f); if (p) return same(p[1]);
+  }
+  if (/[ιε]ν$/.test(f)) { const v = same(f.slice(0, -1)); if (v) return v; }      // movable ν: οἷστισιν
+  if (f.endsWith('’')) return one(x.filter(y => { const n = noAcc(y); return n.length === f.length && n.startsWith(f.slice(0, -1)) && /[αειο]$/.test(n); }));      // μ’ = με, ἄττ’ = ἄττα
+  return null;
+}
+function adjParHTML(a, form, pron, parse, lem) {
   if (a === 'indecl') return `<p class="note">${esc(INDECL[S.lang] || INDECL.en)}</p>`;
   const me = form ? plainAcc(form) : null, G = GSH[S.lang] || GSH.en;
   const F = [0, 1, 2].map(i => a[i].split('|')), St = [a[3], a[4], a[5]];
   const cols = (a[6] === 2 ? [['x', 0]] : a[6] ? [['mf', 0], ['n', 2]] : [['m', 0], ['f', 1], ['n', 2]]).filter(([, g]) => F[g].some(Boolean));
   const pro = pron || !!a[7], at = pro && form ? proCell(parse) : null;
   const isCol = g => at && (at.g < 0 || a[6] === 2 || at.g === g || a[6] === 1 && g === 0 && at.g === 1);
-  // the cell of the card: of several forms in it the one that stands in the text, by its accent if two differ only in that (σοῦ, σου)
-  const mine = w => { const x = w.split('/'); if (x.length < 2) return null; const n = x.filter(y => plainAcc(y) === me); return n.length ? n[0] : x.find(y => noAcc(y) === noAcc(form)) || null; };
-  const here = (w, cls, on, pre) => { const v = on && mine(w);
+  const mine = w => { const x = w.split('/'); return x.length < 2 ? null : proForm(form, lem, x); };
+  const fits = w => !at || at.g >= 0 || a[6] !== 0 || w.split('/').some(y => proForm(form, lem, [y]));      // a card without a gender (σαυτόν): only the column that has its form
+  const here = (w, cls, on0, pre) => { const on = on0 && fits(w), v = on && mine(w);
     return `<td class="${cls}${on && !v ? ' me' : ''}">${pre}${v ? w.split('/').map(y => y === v ? `<span class="me">${esc(y)}</span>` : esc(y)).join('/') : esc(w)}</td>`; };
   const art = (c, i) => { if (pro) return ''; const m = ART.m[i], f = ART.f[i], x = c === 'mf' ? (m === f ? m : `${m}, ${f}`) : ART[c][i]; return artSpan(x); };
   const cell = (g, i, c) => { const w = F[g][i]; if (!w) return '<td>—</td>';
@@ -1062,9 +1081,11 @@ function adjParHTML(a, form, pron, parse) {
     }
     h += '</table>';
   }
+  // the dual has one form for two cases; a case that the word has neither in the singular nor in the plural is not named (ἀλλήλων: no nominative)
+  const hasCase = c => F.some(f => f[c] || f[c + 5]);
   const D = a[7] ? a[7].map(x => x.split('|')) : [];
   if (D.some(x => x.some(Boolean))) h += `<table class="adjt"><tr><th>${esc(t().du)}</th>${cols.map(([c]) => `<th>${esc(G[c] || '')}</th>`).join('')}</tr>` + [0, 1].map(k =>
-    `<tr><th>${esc(k ? `${t().cases[1]} ${t().cases[2]}` : `${t().cases[0]} ${t().cases[3]}`)}</th>${cols.map(([, g]) => D[g][k] ? here(D[g][k], a[8][g][k] === 'g' ? 'rc' : '', !!at && at.n === 'dual' && (k ? at.c === 1 || at.c === 2 : at.c === 0 || at.c === 3) && isCol(g), '') : '<td>—</td>').join('')}</tr>`).join('') + '</table>';
+    `<tr><th>${esc((k ? [1, 2] : [0, 3]).filter(hasCase).map(c => t().cases[c]).join(' '))}</th>${cols.map(([, g]) => D[g][k] ? here(D[g][k], a[8][g][k] === 'g' ? 'rc' : '', !!at && at.n === 'dual' && (k ? at.c === 1 || at.c === 2 : at.c === 0 || at.c === 3) && isCol(g), '') : '<td>—</td>').join('')}</tr>`).join('') + '</table>';
   if (St.some(x => x.includes('g')) || a[8] && a[8].some(x => x.includes('g'))) h += `<p class="note">${esc(t().recon)}</p>`;
   return h;
 }
@@ -1432,12 +1453,15 @@ function paradigmHTML(n0, form0) {
   const hasPl = F.slice(5).some(Boolean);
   const A = n[2] === 'mf' ? ART.m.map((x, i) => x === ART.f[i] ? x : `${x}/${ART.f[i]}`) : ART[n[2]], art = i => A ? artSpan(A[i]) : '';
   const cell = i => F[i] ? `<td class="${st[i] === 'g' || st[i] === 'd' ? 'rc' : ''}${F[i].split('/').some(x => plainAcc(x) === me) ? ' me' : ''}">${art(i)}${esc(F[i])}</td>` : '<td>—</td>';
-  const DU = n[5] ? n[5].split('|') : null, ds = n[6] || '', dI = [0, 1, 1, 0, 0];
-  const dcell = c => { const w = DU[dI[c]]; return w ? `<td class="${ds[dI[c]] === 'g' ? 'rc' : ''}${plainAcc(w) === me ? ' me' : ''}">${artSpan(c === 4 ? 'ὦ' : dI[c] ? 'τοῖν' : 'τὼ')}${esc(w)}</td>` : '<td>—</td>'; };
+  // a model dual (grey) only where the noun has both numbers, and in a case that the table has: not for Ἅιδης or δικαιότης; a dual that is attested, or that stands in the text, is always shown
+  const ds = n[6] || '', dI = [0, 1, 1, 0, 0], both = F.slice(0, 5).some(Boolean) && hasPl, D0 = n[5] ? n[5].split('|') : [];
+  const dw = c => { const w = D0[dI[c]]; return w && (ds[dI[c]] !== 'g' || plainAcc(w) === me || both && (F[c] || F[c + 5])) ? w : ''; };
+  const DU = [0, 1, 2, 3, 4].some(dw);
+  const dcell = c => { const w = dw(c); return w ? `<td class="${ds[dI[c]] === 'g' ? 'rc' : ''}${plainAcc(w) === me ? ' me' : ''}">${artSpan(c === 4 ? 'ὦ' : dI[c] ? 'τοῖν' : 'τὼ')}${esc(w)}</td>` : '<td>—</td>'; };
   let h = `<table><tr><th></th><th>${esc(t().sg)}</th>${hasPl ? `<th>${esc(t().pl)}</th>` : ''}${DU ? `<th>${esc(t().du)}</th>` : ''}</tr>`;
   for (let c = 0; c < 5; c++) h += `<tr><th>${esc(t().cases[c])}</th>${cell(c)}${hasPl ? cell(c + 5) : ''}${DU ? dcell(c) : ''}</tr>`;
   h += '</table>';
-  if (st.includes('g') || ds.includes('g')) h += `<p class="note">${esc(t().recon)}</p>`;
+  if (st.includes('g') || [0, 1, 2, 3, 4].some(c => dw(c) && ds[dI[c]] === 'g')) h += `<p class="note">${esc(t().recon)}</p>`;
   if (st.includes('d')) h += `<p class="note">${esc(t().dictf)}</p>`;
   return h;
 }
@@ -1866,7 +1890,7 @@ $('cxt').addEventListener('click', () => {
 });
 $('par').addEventListener('click', () => {
   parOpen = !parOpen;
-  if (parOpen) $('pd').innerHTML = curNoun ? paradigmHTML() : curAdj ? adjParHTML(curAdj.a, curAdj.form, curAdj.pron, curAdj.parse) : curVerb ? parBoxHTML('pd') : '';
+  if (parOpen) $('pd').innerHTML = curNoun ? paradigmHTML() : curAdj ? adjParHTML(curAdj.a, curAdj.form, curAdj.pron, curAdj.parse, curAdj.lem) : curVerb ? parBoxHTML('pd') : '';
   $('pd').hidden = !parOpen; $('par').textContent = parOpen ? t().unpar : parLabel();
   if (parOpen && curVerb) { const me = $('pd').querySelector('.cjt .me'); if (me) me.scrollIntoView({ block: 'center' }); }
 });
