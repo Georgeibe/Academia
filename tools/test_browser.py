@@ -274,6 +274,12 @@ async def features(b, vw, name):
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F('the by-form makes the page wider than the screen')
         await pg.screenshot(path=f'/tmp/w4/byform_{vw[0]}.png') if os.environ.get('SHOT') else None
         await pg.keyboard.press('Escape')
+    # other analyses: a form of another word only if this very form is found, not the one beside it in the cell; the word's own paradigm in full (Pl. Ap. 28c σῷ, Anab. 1.7.3 ἐλευθερίαν)
+    for route, word, need, no in (('#apology-28', 'σῷ', ['dative singular neuter'], ['σῶς']), ('#anabasis-1-7', 'ἐλευθερίαν', [], ['ἐλευθέριος']), ('#anabasis-1-1', 'παῖδες', [], [])):
+        await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
+        if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
+        box = await pg.evaluate("(() => { const e = document.querySelector('#alts'); return e.hidden ? '' : e.textContent; })()"); await pg.keyboard.press('Escape')
+        if any(x not in box for x in need) or any(x in box for x in no): F(f'{word}: other analyses {box[:300]!r}')
     # ἄλλος: the neuter is ἄλλο, in the table the card opens
     await pg.goto(BASE + '#anabasis-1'); await pg.wait_for_selector('#text .w')
     if not await click_word(pg, 'ἄλλο'): F('Anab. I: ἄλλο not found')

@@ -60,3 +60,21 @@ An independent reviewer (AI) read the program and the data. Its chief finding wa
 - 4,416 forms rest on unread automatic parses (TODO 44); TODO 45 names the forms not read to the end.
 - For the nouns the reverse case (GLAUx puts an adjective under a noun) was covered only by the reading of 25 December 2026, not by a rule.
 - The 118 tables in -τέος got their marks by the same rule; their forms were not judged.
+
+## 9. Corrections before publication (external audit of d5d75def, 25 December 2026)
+The figures above are those of d5d75def.
+
+**Other analyses on the word card** (`tools/alt_forms.py`). Right: the program asked whether any form of a cell was found and passed the answer to all of them. 233 cells held a found form beside a model or dictionary form (240 such forms). σῷ "nom. pl. of σῶς" (Ap. 28c) and ἐλευθερίαν "of ἐλευθέριος" (Anab. 1.7.3) came from there. Now every form has its own mark. The word's own paradigm is shown in full, as before.
+- Nouns: single forms were right; for the two genders a source without a gender was taken for both (12 forms: παῖς, βοῦς, ὗς, μόσχος). Now neither is proved by it; the analysis stands as "common".
+- Verbs: `*` stands before each form and was read so; checked with a test. Pronouns and participles have no analyses from tables, only from cards.
+- One word under two entries of the site (ἄριστος and ἀγαθός superlative, κρείττων and κρατύς, ἁπλοῦς and ἁπλόος) was shown as a homonym of itself; the new marks had made this common. Now it is not shown. A numeral beside an adjective (μύριοι, μυρίος) stays two words.
+- Changed cards: 37 by the first correction alone (9 word forms, 21 texts); 834 with the third against d5d75def; against the published state 6ec24f26 296 cards (80 word forms).
+
+**Degree.** Right: `not d or lem in degree()` only asked whether the lemma is in the list. Now the tag must be the degree of the table (`degree_ok`). No tag means the positive; under the very lemma of a comparative or superlative table it means that nobody wrote the degree down. Three wrong or missing tags of GLAUx are named one by one with their ground in `adj_degree_tags.tsv`: πρῶτος under πρότερος tagged comparative (171 words), ὕστατος under ὕστερος without a tag, κράτιστος once without a tag. Changed marks: none. Without the named exceptions only ὕστατος would change.
+
+**The open places of TODO 45.** A third reader got them without any hint, among other places; 175 more passages of δοῦλος were read by two.
+- Tim. 21e ἀρχηγός: feminine, for θεός is the goddess Neith / Athena; the tag "masculine" is wrong. Predicate noun or adjective stays open. So it proves nothing for the masculine and is not counted for the feminine.
+- Rep. 411b σκληροῦ: word, case and number are sure in all five readings; neuter (of τι θυμοειδές) is likelier, masculine (of σίδηρος, inside the comparison) is possible. Counted without a gender: «род?».
+- Ὀλύνθιοι ἱππεῖς (Hell. 5.2.42, 5.3.3, 5.3.4) is the adjective: confirmed. ἀπείρου, Βυζαντίου, ἱερῷ (neuter), δίων, ποιώ (masculine): read to the end, refused.
+- δοῦλος masculine: 172 of the 175 are the noun; in Dem. 24.75, Laws 665c and 875d the adjective is preferred, the noun possible: left open.
+Marks changed by this: Ὀλύνθιος nom. pl. masc. model → checked; σκληρός gen. sg. found without a gender.

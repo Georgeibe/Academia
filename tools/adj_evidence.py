@@ -3,7 +3,7 @@
 A form counts only for this very adjective in this very cell: gender, number, case and degree. The same letters in another gender, case, number or degree, or of another word, prove nothing.
 Marks a u s d g (what each means: noun_evidence.py), one for each cell of each gender; p = the forms of the cell differ.
 - Gender: the masculine and the feminine of an adjective of two endings each have their own mark, though the page has one column for them. A source that does not tell the gender proves the form, but none of the genders.
-- Degree: a table holds one degree, mostly the positive (tools/adj_degree.tsv names the others: πρότερος, ἐλάττων); a comparative or superlative proves no positive, and the other way round.
+- Degree: a table holds one degree, mostly the positive (tools/adj_degree.tsv names the others: πρότερος, ἐλάττων); a word counts only if it is tagged with this very degree. Exceptions one by one: tools/adj_degree_tags.tsv.
 - Used as a noun (οἱ σοφοί, tagged or parsed as a noun) it is still this adjective, unless the site has a noun of its own for it (data/nouns.json: ἀδελφός, δοῦλος): then it belongs to the noun.
 - Crasis (τἀγαθά), elision (ἀγάθ’) and dialect forms are other forms and prove no full Attic form; an adverb is no adjective.
 - Homonyms in LSJ (tools/adj_homonyms.tsv), words with an index of the site (Λύκιος²), and forms that a noun of the site has in the same cell (Βυζάντιον the city, μουσική the art): GLAUx counts only after reading (tools/adj_evidence_read.tsv; refused: adj_evidence_fixes.tsv).
@@ -45,6 +45,14 @@ def own_noun():
 @functools.lru_cache(None)
 def degree(): return {r[0]: r[1] for r in ROW('adj_degree.tsv')}
 @functools.lru_cache(None)
+def degree_tags():
+    """(lemma, lemma of GLAUx, tag of degree) that counts though it is not the degree of the table: tools/adj_degree_tags.tsv, each with its ground"""
+    return {(r[0], r[1], r[2].strip('-')) for r in ROW('adj_degree_tags.tsv')}
+def degree_ok(lem, name, d):
+    """is a word of this lemma (name: the site's or GLAUx's), tagged with this degree ('' c s), of the degree of the table? No tag means the positive; under the very lemma of a table that is itself a comparative or
+    superlative (πρῶτος, ὕστερος) it only means that nobody wrote the degree down, for this lemma has no other"""
+    D = degree().get(lem, ''); return d == D or bool(D) and not d and name == lemma_names(lem)[0] or (lem, name, d) in degree_tags()
+@functools.lru_cache(None)
 def homonyms(): return {r[0] for r in ROW('adj_homonyms.tsv')}
 @functools.lru_cache(None)
 def read():
@@ -56,13 +64,13 @@ def refused(): return {(r[0], r[1], r[2]) for r in ROW('adj_evidence_fixes.tsv')
 def given(): return {(r[0], r[1], r[2]) for r in ROW('adj_dict_forms.tsv')}
 def found(lem, i, form, kind=0):
     """[(mark a u s, gender m f n or '-', tokens, place)] for one form in one cell, all genders; kind 2 = a word without genders: every source counts for the one column"""
-    ok = lambda d, noun, seen=False: (not d or lem in degree()) and (seen or not (noun and lem in own_noun())); g_ = lambda g: '*' if kind == 2 else g
-    out = [(q, g_(g), n, 'site') for (f, g, d, noun, q), n in cards().get((lem, i), {}).items() if ok(d, noun) and same(form, f, i, True)]; k = 'spd'[i // 5]; c = 'ngdav'[i % 5]
+    own = lemma_names(lem)[0]; ok = lambda name, d, noun, seen=False: degree_ok(lem, name, d) and (seen or not (noun and lem in own_noun())); g_ = lambda g: '*' if kind == 2 else g
+    out = [(q, g_(g), n, 'site') for (f, g, d, noun, q), n in cards().get((lem, i), {}).items() if ok(own, d, noun) and same(form, f, i, True)]; k = 'spd'[i // 5]; c = 'ngdav'[i % 5]
     for name in lemma_names(lem):
         for key, (h, a, at) in corpus().get(name, {}).items():
             tag, f = key.split('|', 1)
             g = tag[1] if tag[1] in 'mfn' else '-'; x = (lem, f'{g}{i}', form); seen = x in read()
-            if tag[0] != k or tag[2] != c or not ok(tag[3:].strip('+'), tag.endswith('+'), seen) or not same(form, f, i): continue
+            if tag[0] != k or tag[2] != c or not ok(name, tag[3:].strip('+'), tag.endswith('+'), seen) or not same(form, f, i): continue
             if x in refused() or not seen and (lem in homonyms() or lem[-1] in '¹²³⁴' or (g, i, ne.norm(form)) in noun_forms()): continue
             out.append(('a' if h or seen else 'u', g_(seen and read()[x] or g), h + a, at))
     return out

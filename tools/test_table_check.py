@@ -115,11 +115,11 @@ kinds_ = co.Counter(w[2] for v in ne.cards().values() for w in v); ok(f'cards of
 ok('Yanzina: a phrase compared with an open edition is an ancient text, one marked ⚠ is not', ne.compared('yanzina', '2', 1) and not ne.compared('yanzina', *ne.unchecked_phrases()[0]) and not ne.compared('rouse', '1', 1))
 # the adjectives (tools/adj_evidence.py): gender, degree, the dual by case, forms of one cell, nouns of the same letters
 import adj_evidence as ae, re
-AW_ = ('cards', 'corpus', 'refused', 'other', 'given', 'read', 'homonyms', 'own_noun', 'degree', 'noun_forms')
+AW_ = ('cards', 'corpus', 'refused', 'other', 'given', 'read', 'homonyms', 'own_noun', 'degree', 'noun_forms', 'degree_tags')
 def aworld(cards, corp, **k):
     for x in AW_: getattr(ae, x).cache_clear()
     keep = {x: getattr(ae, x) for x in AW_}; ae.cards = lambda: co.defaultdict(co.Counter, {q: co.Counter({(*w, *('', False, 'a')[len(w) - 2:]): 1 for w in v}) for q, v in cards.items()}); ae.corpus = lambda: corp
-    for x, d in (('refused', set()), ('other', {}), ('given', set()), ('read', {}), ('homonyms', set()), ('own_noun', set()), ('degree', {}), ('noun_forms', set())): setattr(ae, x, lambda x=x, d=d: k.get(x, d))
+    for x, d in (('refused', set()), ('other', {}), ('given', set()), ('read', {}), ('homonyms', set()), ('own_noun', set()), ('degree', {}), ('noun_forms', set()), ('degree_tags', set())): setattr(ae, x, lambda x=x, d=d: k.get(x, d))
     return keep
 def adj_(m, f, n, kind=0, dual=0): return [x + '|' * (9 - x.count('|')) for x in (m, f, n)] + ['-' * 10] * 3 + [kind] + ([dual, 0] if dual else [])
 g9 = 'g' + N9; a9 = 'a' + N9; e9 = '-' * 10; S3 = adj_('σοφός', 'σοφή', 'σοφόν'); S2 = adj_('ἄδικος', 'ἄδικος', 'ἄδικον', 1); SV = adj_('|||σοφόν', '', 'σοφόν|||σοφόν'); DU = adj_('σοφός', '', '', 0, ['σοφώ|σοφοῖν', '|', 'σοφώ|σοφοῖν']); TT2 = adj_('ἄρρην/ἄρσην', 'ἄρρην/ἄρσην', '', 1)
@@ -134,6 +134,14 @@ for name, l, v, cards_, corp_, kw, want in (
     ('the neuter accusative proves no nominative', 'σοφός', SV, {}, {'σοφός': EV_('sna|σοφόν')}, {}, ['---g------', e9, 'g--a------']),
     ('a comparative proves no positive', 'σοφός', S3, {('σοφός', 0): [('σοφός', 'm', 'c')]}, {'σοφός': EV_('smnc|σοφός', 'smns|σοφός')}, {}, [g9, g9, g9]),
     ('a table of a comparative', 'πρότερος', adj_('πρότερος', '', ''), {('πρότερος', 0): [('πρότερος', 'm', 'c')]}, {}, {'degree': {'πρότερος': 'c'}}, [a9, e9, e9]),
+    ('a superlative proves no comparative', 'πρότερος', adj_('πρότερος', '', ''), {('πρότερος', 0): [('πρότερος', 'm', 's')]}, {'πρότερος': EV_('smns|πρότερος')}, {'degree': {'πρότερος': 'c'}}, [g9, e9, e9]),
+    ('a comparative proves no superlative: GLAUx has πρῶτος under πρότερος', 'πρῶτος', adj_('πρῶτος', '', ''), {('πρῶτος', 0): [('πρῶτος', 'm', 'c')]}, {'πρότερος': EV_('smnc|πρῶτος')}, {'degree': {'πρῶτος': 's'}, 'other': {'πρῶτος': ['πρότερος']}}, [g9, e9, e9]),
+    ('… unless the tag is named as wrong, with its ground', 'πρῶτος', adj_('πρῶτος', '', ''), {}, {'πρότερος': EV_('smnc|πρῶτος')}, {'degree': {'πρῶτος': 's'}, 'other': {'πρῶτος': ['πρότερος']}, 'degree_tags': {('πρῶτος', 'πρότερος', 'c')}}, [a9, e9, e9]),
+    ('… and that for this tag only', 'πρῶτος', adj_('πρῶτος', '', ''), {}, {'πρότερος': EV_('smn|πρῶτος')}, {'degree': {'πρῶτος': 's'}, 'other': {'πρῶτος': ['πρότερος']}, 'degree_tags': {('πρῶτος', 'πρότερος', 'c')}}, [g9, e9, e9]),
+    ('no tag under the lemma of the table itself: nobody wrote the degree down', 'πρῶτος', adj_('πρῶτος', '', ''), {}, {'πρῶτος': AU_('smn|πρῶτος')}, {'degree': {'πρῶτος': 's'}}, ['u' + N9, e9, e9]),
+    ('no tag under the positive proves no superlative', 'κράτιστος', adj_('κράτιστος', '', ''), {}, {'κρατύς': EV_('smn|κράτιστος')}, {'degree': {'κράτιστος': 's'}, 'other': {'κράτιστος': ['κρατύς']}}, [g9, e9, e9]),
+    ('the superlative under its positive', 'κράτιστος', adj_('κράτιστος', '', ''), {}, {'κρατύς': EV_('smns|κράτιστος')}, {'degree': {'κράτιστος': 's'}, 'other': {'κράτιστος': ['κρατύς']}}, [a9, e9, e9]),
+    ('reading a sentence does not change the degree', 'σοφός', S3, {}, {'σοφός': AU_('smnc|σοφός')}, {'read': {('σοφός', 'm0', 'σοφός'): ''}}, [g9, g9, g9]),
     ('used as a noun it is still the adjective', 'σοφός', S3, {}, {'σοφός': AU_('smn+|σοφός')}, {}, ['u' + N9, g9, g9]),
     ('… but not where the site has a noun of its own', 'φιλόσοφος', adj_('φιλόσοφος', '', ''), {('φιλόσοφος', 0): [('φιλόσοφος', 'm', '', True, 'a')]}, {'φιλόσοφος': EV_('smn+|φιλόσοφος')}, {'own_noun': {'φιλόσοφος'}}, [g9, e9, e9]),
     ('… unless the sentence was read and has the adjective', 'φιλόσοφος', adj_('φιλόσοφος', '', ''), {}, {'φιλόσοφος': AU_('smn+|φιλόσοφος')}, {'own_noun': {'φιλόσοφος'}, 'read': {('φιλόσοφος', 'm0', 'φιλόσοφος'): ''}}, [a9, e9, e9]),

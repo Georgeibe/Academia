@@ -7,7 +7,8 @@ Sources, only the site's own checked data (nothing from Morpheus, Lemming or oth
   c  the same form with this lemma and parse in a word card whose review status is m, h or i (tools/provenance.py)
      in any text of the site — pronouns, articles, numerals, participles, finite verbs, infinitives, homonyms
   t  the cell of the word's own table (data/nouns.json, data/adjs.json, data/verbs) that has exactly this form;
-     for another word's table only attested cells (nouns/adjectives 'a', verbs without '*')
+     for another word's table only attested forms, each form of a cell by its own mark (nouns, adjectives a u s, tools/noun_evidence.py and adj_evidence.py; verbs without '*'): of σῷ/σῶοι the one says
+     nothing of the other. A noun of two genders found without a gender proves neither: it stands here as "common". Pronouns and participles come only from cards
 The browser sorts them into: other cells of the same paradigm · homonymous forms of other words · forms that differ
 only in breathing (an editor's choice); readings in context come separately from AC (tools/alt_context.tsv).
 usage: alt_forms.py   (after provenance.py)"""
@@ -54,6 +55,7 @@ def add(fm, lem, en, attested):
         if not v: continue
         star = v.startswith('*'); v = v.lstrip('*')
         if en in EN: TAB[key(v)].add((form(v), lem, en, not (attested and not star)))
+FOUND = tuple('aus')      # marks of the noun and adjective tables that stand for a text
 NOUNS = json.load(open(os.path.join(D, 'nouns.json'), encoding='utf8'))
 for lem, n in NOUNS.items():
     if not isinstance(n, list) or len(n) < 4 or not n[3]: continue
@@ -61,8 +63,10 @@ for lem, n in NOUNS.items():
     for i, fm in enumerate(n[3].split('|')):
         for g in (n[2] if n[2] in ('m', 'f', 'n', 'mf') else ''):   # 'mf': common gender, both readings
             for k, y in enumerate(fm.split('/')):      # p: some forms of the cell, or one gender, are found (tools/noun_evidence.py)
-                o = st[i:i + 1] if st[i:i + 1] != 'p' else n[7][str(i)][k] if n[2] != 'mf' else ''.join(n[7][str(i)][3 * k + j] for j in ('mf'.index(g), 2))
-                if y: add(y, lem, f"noun: {CASES[i % 5]} {'singular' if i < 5 else 'plural'} {GEN[g]}", any(x in 'aus' for x in o))
+                if not y: continue
+                p = st[i:i + 1] == 'p'; o = st[i:i + 1] if not p else n[7][str(i)][k] if n[2] != 'mf' else n[7][str(i)][3 * k + 'mf'.index(g)]; cell = f"noun: {CASES[i % 5]} {'singular' if i < 5 else 'plural'}"
+                add(y, lem, f'{cell} {GEN[g]}', o in FOUND)
+                if p and n[2] == 'mf' and n[7][str(i)][3 * k + 2] in FOUND: add(y, lem, f'{cell} common', True)
 ADJS = json.load(open(os.path.join(D, 'adjs.json'), encoding='utf8'))
 for lem, a in ADJS.items():
     if a == 'indecl' or not isinstance(a, list): continue
@@ -70,7 +74,8 @@ for lem, a in ADJS.items():
         if not a[k]: continue
         st = a[3 + k] if isinstance(a[3 + k], str) else ''
         for i, fm in enumerate(a[k].split('|')):
-            if fm: add(fm, lem, f"adjective: {CASES[i % 5]} {'singular' if i < 5 else 'plural'} {GEN[g]}", any(x in 'aus' for x in (a[10][f'{g}{i}'] if st[i:i + 1] == 'p' else st[i:i + 1])))      # marks: tools/adj_evidence.py
+            for j, y in enumerate(fm.split('/')):
+                if y: add(y, lem, f"adjective: {CASES[i % 5]} {'singular' if i < 5 else 'plural'} {GEN[g]}", (a[10][f'{g}{i}'][j] if st[i:i + 1] == 'p' else st[i:i + 1]) in FOUND)
 TN = dict(p='present', i='imperfect', f='future', a='aorist', r='perfect', l='pluperfect')
 MD = dict(i='indicative', s='subjunctive', o='optative', m='imperative', n='infinitive')
 PER = ['1st person singular', '2nd person singular', '3rd person singular', '1st person plural', '2nd person plural', '3rd person plural']
@@ -91,6 +96,12 @@ POSF = {'verb': 'v', 'noun': 'n', 'adjective': 'a', 'numeral': 'a', 'adverb': 'd
 LPOS = {}
 for f_, d_ in TEXTS:
     for l in d_['L']: LPOS.setdefault(l[0], l[2])
+# one word under two entries of the site (ἄριστος and ἀγαθός superlative, κρείττων and κρατύς, ἁπλοῦς and ἁπλόος; tools/adj_lemmas.tsv) is no homonym of itself;
+# a noun beside its adjective (Θρᾷξ, Θρᾴκιος) and a numeral beside an adjective (μύριοι, μυρίος) are two words
+TWIN = collections.defaultdict(set); pos_ = lambda l: LPOS.get(l) or ('adjective' if l in ADJS else 'noun')
+for r_ in open(os.path.join(ROOT, 'tools', 'adj_lemmas.tsv'), encoding='utf8'):
+    x_ = r_.split('\t')
+    if r_[0] != '#' and len(x_) > 1 and 'noun' not in (pos_(x_[0]), pos_(x_[1])) and (pos_(x_[0]) == 'numeral') == (pos_(x_[1]) == 'numeral'): TWIN[x_[0]].add(x_[1]); TWIN[x_[1]].add(x_[0])
 def fam(kind): return 'p' if 'pronoun' in kind else POSF.get(kind.split(' (')[0], kind)
 def prune(out, corpus):
     """drop: cards whose part of speech contradicts their lemma's (stray card errors); table rows whose word class
@@ -122,12 +133,14 @@ def run(f, d):
     AP, API, AF = [], {}, {}
     for k in sorted(keys):
         lems = {x for pair in own[k] for x in pair}
+        cards = {x[1] for x in IDX.get(k, ())}; twin = lambda lem: lem not in lems and TWIN.get(lem, set()) & lems      # the other entry of this very word
         out = {}
         # sets have no stable order: of two labels with one signature the same one must win on every run
         # (the crasis label, else the last in sort order), or a rebuild changes the data at random
-        for (fm, lem, en, src) in sorted(IDX.get(k, ()), key=lambda x: ('crasis' in x[2], x)): out[(fm, lem, sig(en))] = (fm, lem, en, src)
+        for (fm, lem, en, src) in sorted(IDX.get(k, ()), key=lambda x: ('crasis' in x[2], x)):
+            if not twin(lem): out[(fm, lem, sig(en))] = (fm, lem, en, src)
         for (fm, lem, en, own_only) in sorted(TAB.get(k, ())):
-            if own_only and lem not in lems: continue
+            if own_only and lem not in lems or twin(lem) or lem not in lems and TWIN.get(lem, set()) & cards: continue      # the last: the cards show it under its other entry already
             out.setdefault((fm, lem, sig(en)), (fm, lem, en, 't'))
         out = prune(out, IDX.get(k, ()))
         if not out or len(out) == 1 and all((lem, sg) in mine[k] for (_f, lem, sg) in out): continue   # a single analysis, the token's own
