@@ -7,7 +7,9 @@ usage: noun_attest.py [GLAUX_XML_DIR]   (default $ANAGNOSIS_GLAUX_DIR or /tmp/gt
        noun_attest.py --homonyms LSJ.pkl   writes tools/noun_homonyms.tsv and tools/adj_homonyms.tsv (the pickle of tools/lsj_build.py: a dict by the keys of the LSJ entries)
        noun_attest.py --adjs [DIR]         the same for the adjectives: tools/adj_att.json.gz for tools/adj_evidence.py. Words tagged as adjective, numeral, pronoun or noun; lemmas of data/adjs.json and tools/adj_lemmas.tsv;
                                            --prons: tools/pron_att.json.gz for tools/pron_evidence.py, data/prons.json and tools/pron_lemmas.tsv;
-                                           key: number gender case, then c or s for a comparative or superlative, + for a word tagged as a noun, then |form"""
+                                           key: number gender case, then c or s for a comparative or superlative, + for a word tagged as a noun, then |form
+       noun_attest.py --duals [DIR]        every word tagged as a dual (noun, adjective, numeral, pronoun): tools/dual_att.json.gz, [[word id of GLAUx, file, place, form, lemma, tag, 1 annotated by hand | 0 automatic] …];
+                                           so that each line of tools/dual_read.tsv can be checked against the very word it speaks of, and a hand annotation that was read and found wrong be taken out alone"""
 import collections, glob, gzip, json, os, re, sys, unicodedata as U
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(R, 'tools', 'noun_att.json.gz'); nfc = lambda s: U.normalize('NFC', s)
 def site_files():
@@ -47,6 +49,18 @@ def main(src, table='nouns'):
                 k = t[2] + t[6] + t[7] + ((t[8] if t[8] in 'cs' else '') + ('+' if t[0] == 'n' else '') if adj else '') + '|' + nfc(U.normalize('NFD', form).replace('\u0300', '\u0301')); d = re.findall(r'div_\w+="([^"]*)"', div); e = A[lem].setdefault(k, [0, 0, os.path.basename(f)[:-4] + ' ' + (d[-1] if d else '')]); e[0 if hand else 1] += 1; n += 1
     with open(OUT, 'wb') as g, gzip.GzipFile(filename='', mode='wb', fileobj=g, mtime=0) as z: z.write(json.dumps({k: A[k] for k in sorted(A)}, ensure_ascii=False, separators=(',', ':')).encode('utf8'))
     print(f'{len(F)} files of GLAUx ({len(skip)} works of the site left out), {n} words, {len(A)} lemmas → {os.path.relpath(OUT, R)}')
+def duals(src):
+    rs = re.compile(r'<sentence [^>]*?analysis="(\w+)"'); rx = re.compile(r'<word id="(\d+)" form="([^"]*)"([^>]*?)lemma="([^"]*)"[^>]*?postag="([ampn].d[^"]{6})"'); O = []; skip = site_files()
+    for f in sorted(glob.glob(os.path.join(src, '*.xml'))):
+        b = os.path.basename(f)[:-4]; hand = 0
+        if b.startswith('0016-') or b in skip: continue
+        for ln in open(f, encoding='utf8'):
+            m = rs.search(ln)
+            if m: hand = int(m[1] == 'manual'); continue
+            for i, form, div, lem, t in rx.findall(ln): O.append([int(i), b, (re.findall(r'div_\w+="([^"]*)"', div) or [''])[-1], nfc(U.normalize('NFD', form).replace('\u0300', '\u0301')), nfc(lem), t, hand])
+    if not O: sys.exit(f'no GLAUx files in {src}')
+    with open(os.path.join(R, 'tools', 'dual_att.json.gz'), 'wb') as g, gzip.GzipFile(filename='', mode='wb', fileobj=g, mtime=0) as z: z.write(json.dumps(O, ensure_ascii=False, separators=(',', ':')).encode('utf8'))
+    print(len(O), 'duals,', sum(x[6] for x in O), 'annotated by hand')
 if __name__ == '__main__':
     if sys.argv[1:2] == ['--homonyms']: homonyms(sys.argv[2]); homonyms(sys.argv[2], 'adjs', 'adj_homonyms.tsv'); homonyms(sys.argv[2], 'prons', 'pron_homonyms.tsv')
-    else: a = [x for x in sys.argv[1:] if x[:2] != '--']; main(a[0] if a else os.environ.get('ANAGNOSIS_GLAUX_DIR', '/tmp/gt/glaux/xml'), 'adjs' if '--adjs' in sys.argv else 'prons' if '--prons' in sys.argv else 'nouns')
+    else: a = [x for x in sys.argv[1:] if x[:2] != '--']; (duals if '--duals' in sys.argv else main)(a[0] if a else os.environ.get('ANAGNOSIS_GLAUX_DIR', '/tmp/gt/glaux/xml'), *(() if '--duals' in sys.argv else ('adjs' if '--adjs' in sys.argv else 'prons' if '--prons' in sys.argv else 'nouns',)))

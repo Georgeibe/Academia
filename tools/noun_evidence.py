@@ -105,6 +105,38 @@ def dual():
         if r[3] != '-': o[r[0], r[1], int(r[3])].append((r[4], r[2], r[5]))
     return o
 @functools.lru_cache(None)
+def tokens(): return json.loads(gzip.open(os.path.join(R, 'tools', 'dual_att.json.gz'), 'rt', encoding='utf8').read())
+@functools.lru_cache(None)
+def misread():
+    """words of GLAUx annotated by hand as a dual that have a line of their own in dual_read.tsv: there the reading decides, not the annotation. (n | a, lemma of GLAUx, key of noun_att / adj_att, pron_att) → how many; only these are taken from the count,
+    the other words with the same form and tag stay"""
+    seen = {int(r[6]) for r in ROW('dual_read.tsv')}; o = collections.Counter()
+    for i, f, place, form, lem, t, hand in tokens():
+        if hand and i in seen:
+            k = t[2] + t[6] + t[7]; o['a', lem, k + (t[8] if t[8] in 'cs' else '') + ('+' if t[0] == 'n' else '') + '|' + form] += 1
+            if t[0] == 'n': o['n', lem, k + '|' + form] += 1
+    return o
+def dual_bad(rows, toks):
+    """lines of dual_read.tsv that do not say what they must, or not of a word that stands in the source: the word id names one word of GLAUx (two equal forms of a section are two words), and its place, form, tag and lemma are those of the line"""
+    T = {t[0]: t for t in toks}; bad = []; used = set(); import adj_evidence, pron_evidence; names = {'n': lemma_names, 'a': adj_evidence.lemma_names, 'p': pron_evidence.lemma_names}
+    for r in rows:
+        why = []; t = T.get(int(r[6])) if len(r) > 6 and r[6].isdigit() else None
+        if len(r) != 11 or r[0] not in names: bad.append((r, 'not a line')); continue
+        if not t: why.append('no such word in GLAUx')
+        else:
+            if f'{t[1]} {t[2]}' != r[5]: why.append('another place')
+            if norm(t[3]) != norm(r[4]): why.append('another form')
+            if t[5][2] + t[5][6] + t[5][7] != r[7]: why.append('another tag')
+            if t[4] not in names[r[0]](r[1]): why.append('another lemma')
+            if t[0] in used: why.append('read twice')
+            used.add(t[0])
+        if r[3] not in ('-', '10', '11', '12', '13', '14') or r[3] != '-' and (r[3] in ('11', '12')) != ''.join(c for c in D(r[4]) if U.combining(c) == 0).endswith(('οιν', 'αιν', 'ων')): why.append('cell')
+        if r[2] not in ('m', 'f', 'n', '-') or r[0] == 'n' and r[2] == '-' and r[3] != '-': why.append('gender')
+        if not r[8].strip() or r[3] == '-' and not re.match('open: |not a dual: ', r[8]): why.append('ground')
+        if 'AI' not in r[9] or not re.fullmatch(r'\d{4}-\d\d-\d\d', r[10]): why.append('reader or date')
+        if why: bad.append((r[:7], '; '.join(why)))
+    return bad
+@functools.lru_cache(None)
 def homonyms():
     """lemmas of data/nouns.json with several entries of the same letters in LSJ: tools/noun_homonyms.tsv"""
     return {r[0] for r in ROW('noun_homonyms.tsv')}
@@ -129,10 +161,10 @@ def found(lem, gender, i, form):
     """[(mark a u s, gender, tokens, place)] for one form in one cell"""
     out = [(q, g, n, 'site') for l in dict.fromkeys((lem, *other().get(lem, ()))) for (f, g, q), n in cards().get((l, i), {}).items() if same(form, f, i, True)]; mine = len(out)
     k = 'spd'[i // 5]; c = 'ngdav'[i % 5]; seen = i < 10 and (lem, i, form) in read()      # a dual: dual_read.tsv, place by place
-    if (lem, i, form) not in refused() and (seen or lem not in homonyms()):
+    if (i >= 10 or (lem, i, form) not in refused()) and (seen or lem not in homonyms()):
         for name in lemma_names(lem):
             for key, (h, a, at) in corpus().get(name, {}).items():
-                if key[0] == k and key[2] == c and same(form, key[4:], i) and (i < 10 or h): out.append(('a' if h or seen else 'u', seen and read()[lem, i, form] or (key[1] if key[1] in 'mfn' else '-'), h + a, at))
+                if key[0] == k and key[2] == c and same(form, key[4:], i) and (i < 10 or (h := h - misread().get(('n', name, key), 0)) > 0): out.append(('a' if h or seen else 'u', seen and read()[lem, i, form] or (key[1] if key[1] in 'mfn' else '-'), h + a, at))
     out += [('a', g, 1, at) for f, g, at in dual().get(('n', lem, i), ()) if same(form, f, i)]; t = twins().get(lem, ())
     return [x for n, x in enumerate(out) if (x[1] == '-' or x[1] in gender) and not (n >= mine and t and (x[1] == '-' or any(x[1] in g for g in t)))]
 BEST = lambda q: next((x for x in 'aus' if x in q), 'g')

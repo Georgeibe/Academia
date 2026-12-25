@@ -14,7 +14,7 @@ usage: pron_evidence.py            write the marks (after any change of the tabl
        pron_evidence.py --list LEMMA"""
 import collections, functools, gzip, json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); import noun_evidence as ne, adj_evidence as ae
-from noun_evidence import ROW, CASE, dual
+from noun_evidence import ROW, CASE, dual, misread
 ENCLITIC = {'τις', 'ἐγώ', 'σύ', 'ἕ', 'σφεῖς', 'νιν', 'μιν'}
 @functools.lru_cache(None)
 def other():
@@ -50,14 +50,15 @@ def same(lem, cell, y, form, i, card=False):
 def found(lem, i, form, kind=0, cell=None):
     """[(mark a u s, gender m f n, '-' not told, '*' no gender, tokens, place)] for one form in one cell"""
     cell = cell or form; g_ = lambda g: '*' if kind == 2 else 'm' if kind == 1 and g != 'n' else g; k = 'spd'[i // 5]; c = 'ngdav'[i % 5]; out = []
-    out += [('a', g_(g), 1, read()[lem, f'{g}{i}', form]) for g in 'mfn' if (lem, f'{g}{i}', form) in read()]      # read in its sentence: counts whatever the automatic parse says
+    out += [('a', g_(g), 1, read()[lem, f'{g}{i}', form]) for g in 'mfn' if i < 10 and (lem, f'{g}{i}', form) in read()]      # read in its sentence: counts whatever the automatic parse says
     if ' ' in form and form != 'ὅ τι': return out
     for l in lemma_names(lem): out += [(q, g_(g), n, 'site') for (f, g, q), n in cards().get((l, i), {}).items() if (q != 'u' or i < 10) and same(lem, cell, form, f, i, True)]
     for name in lemma_names(lem):
         for key, (h, a, at) in corpus().get(name, {}).items():
-            tag, f = key.split('|', 1); g = tag[1] if tag[1] in 'mfn' else '-'; x = (lem, f'{g}{i}', form)
-            if tag[0] != k or tag[2] != c or tag[3:].strip('+') or not same(lem, cell, form, f, i) or x in refused() or x not in read() and (lem in homonyms() or i >= 10 and not h): continue
-            out.append(('a' if h or x in read() else 'u', g_(g), h + a, at))
+            tag, f = key.split('|', 1); g = tag[1] if tag[1] in 'mfn' else '-'; x = (lem, f'{g}{i}', form); seen = i < 10 and x in read()      # a dual: dual_read.tsv, word by word
+            if i >= 10: h -= misread().get(('a', name, key), 0)
+            if tag[0] != k or tag[2] != c or tag[3:].strip('+') or not same(lem, cell, form, f, i) or i < 10 and x in refused() or not seen and (lem in homonyms() or i >= 10 and h < 1): continue
+            out.append(('a' if h or seen else 'u', g_(g), h + a, at))
     return out + [('a', g_(g), 1, at) for f, g, at in dual().get(('p', lem, i), ()) if same(lem, cell, form, f, i)]
 def entry(lem, v):
     """the entry with the marks that the evidence gives"""
