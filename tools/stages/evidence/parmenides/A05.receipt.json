@@ -1,16 +1,16 @@
 {
- "commit": "aa0f09ab",
+ "commit": "b0d0b288",
  "data": {
-  "parmenides.json": "20bd254c1a23"
+  "parmenides.json": "2319675675e8"
  },
- "date": "2026-12-23",
- "items_sha": "f1c0fd46ead8",
+ "date": "2026-12-25",
+ "items_sha": "19cae7010da9",
  "mode": "full",
  "producers": [
   {
    "checked": 804,
    "cmd": [
-    "python3 tools/speaker_check.py parmenides /tmp/anagnosis_stages/9f95c8a6faec/parmenides/A02/parmenides/burnet_speakers.json"
+    "python3 tools/speaker_check.py parmenides /tmp/anagnosis_stages/51bca23e93fb/parmenides/A02/parmenides/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -23,8 +23,8 @@
    "parts": {
     "parmenides": {
      "checked": 804,
-     "cmd": "python3 tools/speaker_check.py parmenides /tmp/anagnosis_stages/9f95c8a6faec/parmenides/A02/parmenides/burnet_speakers.json",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/speaker_check.py parmenides /tmp/anagnosis_stages/51bca23e93fb/parmenides/A02/parmenides/burnet_speakers.json",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 804,
      "key": null,
@@ -35,11 +35,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "parmenides": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/parmenides/A05/parmenides/speakers.log",
+     "path": "/tmp/anagnosis_stages/51bca23e93fb/parmenides/A05/parmenides/speakers.log",
      "sha": "360f35b0e6da"
     }
    },
-   "run_id": "2b8a3d339791",
+   "run_id": "eb8ecc3d67ff",
    "sources": {
     "perseus_grc": {
      "sha": "e0c75d9e5856"
@@ -49,7 +49,7 @@
   {
    "checked": 804,
    "cmd": [
-    "python3 tools/speaker_align.py parmenides /tmp/anagnosis_stages/9f95c8a6faec/parmenides/A02/parmenides/burnet_speakers.json"
+    "python3 tools/speaker_align.py parmenides /tmp/anagnosis_stages/51bca23e93fb/parmenides/A02/parmenides/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -63,8 +63,8 @@
    "parts": {
     "parmenides": {
      "checked": 804,
-     "cmd": "python3 tools/speaker_align.py parmenides /tmp/anagnosis_stages/9f95c8a6faec/parmenides/A02/parmenides/burnet_speakers.json",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/speaker_align.py parmenides /tmp/anagnosis_stages/51bca23e93fb/parmenides/A02/parmenides/burnet_speakers.json",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 804,
      "key": null,
@@ -75,11 +75,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "parmenides": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/parmenides/A05/parmenides/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/51bca23e93fb/parmenides/A05/parmenides/speech_cuts.log",
      "sha": "2739b9c98f4a"
     }
    },
-   "run_id": "2b8a3d339791",
+   "run_id": "eb8ecc3d67ff",
    "sources": {
     "perseus_grc": {
      "sha": "e0c75d9e5856"
@@ -94,7 +94,7 @@
    "error": "",
    "exit": 0,
    "expected": 804,
-   "found": 168,
+   "found": 167,
    "imports": {
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c"
@@ -104,11 +104,11 @@
     "parmenides": {
      "checked": 804,
      "cmd": "python3 tools/tr_align.py --greek --dialogue parmenides",
-     "date": "2026-12-23",
+     "date": "2026-12-25",
      "exit": 0,
      "expected": 804,
-     "key": "cd42c72e3b9e",
-     "log_sha": "e7609bc22946",
+     "key": "d4e2d6b06fd2",
+     "log_sha": "7170ea67a3d1",
      "reused": "disk"
     }
    },
@@ -116,15 +116,15 @@
    "program_sha": "1cd68bf9783c",
    "reports": {
     "parmenides": {
-     "path": "/tmp/anagnosis_stages/9f95c8a6faec/parmenides/A05/parmenides/cuts.log",
-     "sha": "e7609bc22946"
+     "path": "/tmp/anagnosis_stages/51bca23e93fb/parmenides/A05/parmenides/cuts.log",
+     "sha": "7170ea67a3d1"
     }
    },
-   "run_id": "2b8a3d339791",
+   "run_id": "eb8ecc3d67ff",
    "sources": {}
   }
  ],
- "run_id": "2b8a3d339791",
+ "run_id": "eb8ecc3d67ff",
  "snapshot": {
   "sections": {
    "-": "0d82245fc40f"
@@ -182,7 +182,7 @@
    "en:136b": "72e5632d6018",
    "en:136c": "fc80a2cbbe43",
    "en:136d": "cb5d6e3157f4",
-   "en:136e": "4822b47b18f2",
+   "en:136e": "02fc7c7a0cd0",
    "en:137a": "59636537feea",
    "en:137b": "9296154ed1ff",
    "en:137c": "1e1c9063febe",

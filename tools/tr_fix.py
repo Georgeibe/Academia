@@ -3,7 +3,8 @@
 where there is one, and the log tools/tr_typos.tsv.
 usage: tr_fix.py LIST.tsv [--dry]
 LIST: text|lang|section <TAB> old words <TAB> new words <TAB> reason. The old words must stand exactly once in the section, otherwise nothing at all is written.
-A historical translation (tr_read.py HISTORICAL) is corrected only as a fault of the digital copy: the reason must begin with "print:" and name edition and page seen.
+A historical translation (tr_read.py HISTORICAL) is corrected as a fault of the digital copy (reason "print:", edition and page seen) or under EDITORIAL §17
+(reason "EDITORIAL §17:", the first edition and page, the class and the ground; a note to the reader in tr_notes.tsv and a line in tr_editions.tsv).
 Afterwards: tr_check.py --update, tr_moves.py REF, and the corrected sections read again (tr_read.py record)."""
 import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tr_read as R
@@ -22,7 +23,7 @@ def main(lst, dry):
     for r in rows:
         if len(r) != 4 or not r[3].strip() or not r[1] or r[1] == r[2]: err.append(f'{r[0]}: four columns, two different texts and a reason'); continue
         t, lang, sec = r[0].split('|'); old, new, why = r[1:]
-        if lang in R.HISTORICAL[R.family(t)] and not why.startswith('print:'): err.append(f'{r[0]}: a historical translation: reason "print: edition, page"'); continue
+        if lang in R.HISTORICAL[R.family(t)] and not why.startswith(('print:', 'EDITORIAL §17:')): err.append(f'{r[0]}: a historical translation: reason "print: edition, page" (fault of the digital copy) or "EDITORIAL §17: first edition, page, class, ground"'); continue
         f = load(os.path.join(root, 'data', t + '.json')); T = f[0]['tr'].get(lang, {}); k = next((k for k in keys(sec) if isinstance(T.get(k), str)), None)
         if not k or T[k].count(old) != 1: err.append(f'{r[0]}: {old!r} stands {T[k].count(old) if k else 0} times'); continue
         whole = T[k]; a, b = widen(T, whole, old, new); T[k] = whole.replace(old, new); f[2] = True; log.append('\t'.join((t, lang, k, a, b, why))); hit = 0

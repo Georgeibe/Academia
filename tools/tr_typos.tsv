@@ -1364,7 +1364,7 @@ cyropaedia-8	ka	2.27	მსაჯულებთან ერთად მის
 cyropaedia-5	ka	4.14	„ზევს, — თქვა	„ზევსო, — თქვა	sense, two AI readers: vocative
 cyropaedia-5	ka	4.14	რომ ისინი, ვისაც აქებ	რომ მათ, ვისაც აქებ	sense, two AI readers: the verb wants the dative
 cyropaedia-8	ka	4.15	ბევრად უფრო ადრე მიმიღებს	გაცილებით უფრო ადვილად მიმიღებს	sense, two AI readers: πολὺ μᾶλλον, no word of time
-apology	en	38b	Aristobulus	Apollodorus	print: archive.org plato-06-republic-02-books-6-10, file "Plato 01 …" n155
+apology	en	38b	Aristobulus	Apollodorus	variant between editions and editorial correction of Anagnosis (EDITORIAL §17): Fowler's first issue (title page MCMXIII, archive.org 30081001351083 n6) prints "Aristobulus", p. 135 n158, and so does Perseus; the Harvard reprint of 2005 (plato01plat n5; the file "Plato 01 … Fowler 1914 LCL" of plato-06-republic-02-books-6-10 n155 is the same reprint) reads "Apollodorus". Shown as "Apollodorus" because the Greek has Ἀπολλόδωρος (owner, 25 December 2026); not a fault of the digital copy (corrected classification); tools/tr_editions.tsv, note in tools/tr_notes.tsv
 euthyphro	en	7d	the gods, Euthyphro. If	the gods, Euthyphro? If	print: archive.org plato-06-republic-02-books-6-10, file "Plato 01 …" n47
 euthyphro	en	10d	is holy, Euthyphro. It	is holy, Euthyphro? It	print: archive.org plato-06-republic-02-books-6-10, file "Plato 01 …" n59
 euthyphro	en	11a	that the two are different from	that the two are entirely different from	print: archive.org plato-06-republic-02-books-6-10, file "Plato 01 …" n61
@@ -1376,7 +1376,7 @@ hippiasmajor	en	296c	powerful for surely	powerful; for surely	print: archive.org
 hippiasmajor	en	297b	Certainly for what	Certainly; for what	print: archive.org bwb_C0-AUM-874_6 n409
 hippiasmajor	en	297d	of of statements	of our statements	print: archive.org bwb_C0-AUM-874_6 n411
 phaedo	en	60d	why you never wrote	why you who never wrote	print: archive.org plato-06-republic-02-books-6-10, file "Plato 01 …" n231
-phaedo	en	99a	by Dog	by the Dog	print: archive.org plato-06-republic-02-books-6-10, file "Plato 01 …" n361
+phaedo	en	99a	by Dog	by the Dog	variant between editions and editorial correction of Anagnosis (EDITORIAL §17): Fowler's first issue (title page MCMXIII, archive.org 30081001351083 n6) prints "by Dog", p. 341 n364, and so does Perseus; the Harvard reprint of 2005 (plato01plat n5, n364; plato-06-republic-02-books-6-10 n361) reads "by the Dog". Not a fault of the digital copy (corrected classification). Superseded on the same day by the owner's decision to follow the first edition: see the later line "For, by the Dog, I fancy → For, by Dog, I fancy"; tools/tr_editions.tsv, note in tools/tr_notes.tsv
 phaedo	en	103a	was fitted in	was admitted in	print: archive.org plato-06-republic-02-books-6-10, file "Plato 01 …" n373
 phaedo	en	103a	saying, this can	saying that this can	print: archive.org plato-06-republic-02-books-6-10, file "Plato 01 …" n373
 phaedrus	en	231b	cannot ever neglect	cannot aver neglect	print: archive.org plato-06-republic-02-books-6-10, file "Plato 01 …" n445
@@ -1434,3 +1434,6 @@ theaetetus	ka	159c	განა ჩემით ისე ისარგებ�
 theaetetus	ka	159d	განა, პირველ ყოვლისა, ჭეშმარიტად	პირველ ყოვლისა, ხომ ჭეშმარიტად	sense, two AI readers: polarity of the question: yes: not the same man; ხომ cut off by a comma is unnatural, moved to its clause
 theaetetus	ka	195e	განა ამ მსჯელობის	ხომ ამ მსჯელობის	sense, two AI readers: polarity of the question: yes: he would never think so; განა … ვერასოდეს turned it round
 theaetetus	ka	209a	განა იმას, რითაც	ხომ იმას, რითაც	sense, two AI readers: polarity of the question: yes: I touched none of these; ხომ asks for assent
+phaedo	en	99a	For, by the Dog, I fancy	For, by Dog, I fancy	EDITORIAL §17: back to Fowler's first edition (London: Heinemann, title page MCMXIII, p. 341, archive.org 30081001351083 n364): "by Dog"; "by the Dog" is the reading of the Harvard reprint of 2005 (plato01plat n364). The missing article is not taken as a proved misprint (Fowler also prints "by dog" in Hippias Major, 1926, p. 399); owner, 25 December 2026; note in tr_notes.tsv
+parmenides	en	136e	he himself and Antisthenes and the rest	he himself and Aristoteles and the rest	EDITORIAL §17: error of the translator corrected: Fowler's first edition (Plato VI, London: Heinemann, MCMXXVI, p. 235, archive.org bwb_C0-AUM-874_6 n248) prints "Antisthenes"; the Greek (p. 234, n247; Burnet) has τὸν Ἀριστοτέλη, and Fowler calls him Aristoteles at 127d, 135d, 137c; owner, 25 December 2026; note in tr_notes.tsv
+phaedo	en	99a	than to escape and run away. Phaedo. But it is most absurd	than to escape and run away. But it is most absurd	print: Fowler, Plato I, first edition (London: Heinemann, title page MCMXIII), p. 341, archive.org 30081001351083 n364: no speaker label here, Socrates goes on speaking; "Phaedo." is a label of the digital copy (Perseus markup), not the translator's words

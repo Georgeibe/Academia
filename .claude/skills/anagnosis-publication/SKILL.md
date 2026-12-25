@@ -130,7 +130,7 @@ slices (`cut -f1,5 … | head`), never the whole list into the conversation. Pro
   (`tools/mtp_base.py`), never the GLAUx text compared with it afterwards.
 - Meanings of technical terms that hold for one work: `tools/text_glosses.tsv`; a philosophical work gets a trilingual
   glossary in `tools/plato_tr_notes/` BEFORE its cards are glossed and before it is translated.
-- Historical translators' words are never changed; only section cuts move, and each move is logged.
+- Historical translators' words are not changed, except a proved error corrected under EDITORIAL §17 (first printed edition as base; the first edition's reading in a note to the reader and in `tools/tr_editions.tsv`; no modernising, no correction of the translator's style); section cuts move, and each move is logged.
 - MTP terms (DEVELOPMENT.md, "Modern Translation Project corpus"): Greek text only; no modern translations, no
   Sanskrit material, source archives never published whole; attribution kept.
 - Not applicable is decided by the profile in `registry.json`, with its reason. Do not invent it for a single text.

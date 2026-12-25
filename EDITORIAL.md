@@ -269,6 +269,23 @@ Kept apart, and named by its own word in every table of evidence and report; the
 - An OCR text of a page is read for finding, not for proof (§4, `references/textual-criticism.md`).
 - Older references are not all looked up again for this rule; one that is used for a new decision is.
 
+## 17. Historical translations: the first printed edition is the base (decided by the owner on 25 December 2026)
+1. The base source of a historical translation (Fowler, Lamb, Brownson, Miller, Marchant, Todd, Karpov, Solovyov, Yanchevetsky …) is its **first printed edition**. Where the digital text follows a later printing, the difference is checked on the first edition.
+2. An obvious misprint, or an error that distorts the sense of the original, may be corrected in the text the site shows. The first edition's reading and the ground of the correction are then kept in a note to the reader under the section (`tools/tr_notes.tsv`) and in the register `tools/tr_editions.tsv`. A corrected text is never presented as a literal reproduction of the first edition.
+3. Each such place is classed as one of five, and the class is named in the log and in the note:
+   - **digital transcription**: the scan or file differs from the printed page;
+   - **misprint of the printed edition**: the printer's fault, clear from the page itself or from the translator's usage elsewhere;
+   - **error of the translator**: what the translator wrote does not render the Greek (a wrong name, a reversed sense);
+   - **variant between editions**: printings of the same translation differ;
+   - **editorial correction of Anagnosis**: the site shows a reading the first edition does not have.
+   One place can be of two classes (a variant between editions that the site adopts is also an editorial correction of Anagnosis).
+4. A change found in a later printing or edition is not taken over by itself. It is adopted only after its content is judged against the Greek and its legal status is considered; the ground recorded is the Greek, not the later printing.
+5. **Bibliographic details are read on the image of the title page and of the imprint or reprint page** of the scan: translator, volume, publisher, year on the title page, and "first published … reprinted …". The name of a file, the title or date of an archive item and the catalogue metadata are not evidence: archive.org `plato01plat`, catalogued as 1914, and the file "Fowler 1914 LCL" are both the Harvard reprint of 2005. The register names the leaf of the title page that was read.
+6. "Printed so" is said of the printing that was seen. That a reading is found in a later printing says nothing of when it first appeared; that is stated only where the printings between were seen.
+7. Errors of the translator and misprints that are kept are recorded in `tools/tr_editions.tsv` too, with the decision "kept as printed".
+8. **Proved errors are corrected; the language is not modernised and the translator's own style is not corrected.** A form that may be the translator's usage (an oath without the article, "by Dog"; an old spelling; an unusual turn) stays as printed unless a misprint is proved. A rendering that departs from the Greek because of the translator's interpretation is not rewritten: the words stay, and a note gives the Greek, a literal rendering and the difference (Sophist 261a). A plain slip of fact, such as a wrong name where the translator gives the right one elsewhere, is corrected with a note (Parmenides 136e).
+9. A correction under this paragraph is made with `tools/tr_fix.py`, reason beginning "EDITORIAL §17:" (the first edition and page, the class, the ground); a fault of the digital copy keeps the reason "print:". The section is read again for its sense afterwards (`tools/tr_read.py`).
+
 ## A historical translation in modern spelling
 
 Used for the Russian Crito and Apology (M. S. Solovyov, 1903; `tools/extract_solovyov1903.py`) and Cyropaedia (G. A. Yanchevetsky, 1878; every doubtful place read on the page, `tools/stages/evidence/cyropaedia/print_1878`). The old print is typed letter for letter and kept in the repository; the site shows it in modern spelling.

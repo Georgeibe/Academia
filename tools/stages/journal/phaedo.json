@@ -1514,27 +1514,27 @@
     "speakers": 1212,
     "speech_cuts": 1212
    },
-   "commit": "15259474",
+   "commit": "b0d0b288",
    "counts": {
-    "accepted": 50,
+    "accepted": 51,
     "fixed": 15,
-    "found": 65,
+    "found": 66,
     "unresolved": 0
    },
    "data": {
-    "phaedo.json": "07723db3d9f0"
+    "phaedo.json": "3afca89b2617"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "1e50a36e58f9",
+   "date": "2026-12-25",
+   "decisions_sha": "4f91a60bfd51",
    "evidence": "tools/stages/evidence/phaedo/A05.decisions.tsv",
    "imports": {},
-   "items_sha": "b5e2d3f9622c",
+   "items_sha": "0c7fe6971ec0",
    "mode": "delta",
    "producers": [
     {
      "checked": 1212,
      "cmd": [
-      "python3 tools/speaker_check.py phaedo /tmp/anagnosis_stages/371493dc878c/phaedo/A02/phaedo/burnet_speakers.json"
+      "python3 tools/speaker_check.py phaedo /tmp/anagnosis_stages/51bca23e93fb/phaedo/A02/phaedo/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1547,8 +1547,8 @@
      "parts": {
       "phaedo": {
        "checked": 1212,
-       "cmd": "python3 tools/speaker_check.py phaedo /tmp/anagnosis_stages/371493dc878c/phaedo/A02/phaedo/burnet_speakers.json",
-       "date": "2026-12-24",
+       "cmd": "python3 tools/speaker_check.py phaedo /tmp/anagnosis_stages/51bca23e93fb/phaedo/A02/phaedo/burnet_speakers.json",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 1212,
        "key": null,
@@ -1559,11 +1559,11 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "phaedo": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/phaedo/A05/phaedo/speakers.log",
+       "path": "/tmp/anagnosis_stages/51bca23e93fb/phaedo/A05/phaedo/speakers.log",
        "sha": "29b9ac2f21ee"
       }
      },
-     "run_id": "b2d0d84380fe",
+     "run_id": "7a3be3ca4fa8",
      "sources": {
       "perseus_grc": {
        "sha": "f7e26d7d4126"
@@ -1573,7 +1573,7 @@
     {
      "checked": 1212,
      "cmd": [
-      "python3 tools/speaker_align.py phaedo /tmp/anagnosis_stages/371493dc878c/phaedo/A02/phaedo/burnet_speakers.json"
+      "python3 tools/speaker_align.py phaedo /tmp/anagnosis_stages/51bca23e93fb/phaedo/A02/phaedo/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1587,8 +1587,8 @@
      "parts": {
       "phaedo": {
        "checked": 1212,
-       "cmd": "python3 tools/speaker_align.py phaedo /tmp/anagnosis_stages/371493dc878c/phaedo/A02/phaedo/burnet_speakers.json",
-       "date": "2026-12-24",
+       "cmd": "python3 tools/speaker_align.py phaedo /tmp/anagnosis_stages/51bca23e93fb/phaedo/A02/phaedo/burnet_speakers.json",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 1212,
        "key": null,
@@ -1599,11 +1599,11 @@
      "program_sha": "e028ff36272a",
      "reports": {
       "phaedo": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/phaedo/A05/phaedo/speech_cuts.log",
+       "path": "/tmp/anagnosis_stages/51bca23e93fb/phaedo/A05/phaedo/speech_cuts.log",
        "sha": "9c4a432ba034"
       }
      },
-     "run_id": "b2d0d84380fe",
+     "run_id": "7a3be3ca4fa8",
      "sources": {
       "perseus_grc": {
        "sha": "f7e26d7d4126"
@@ -1628,30 +1628,31 @@
       "phaedo": {
        "checked": 1212,
        "cmd": "python3 tools/tr_align.py --greek --dialogue phaedo",
-       "date": "2026-12-24",
+       "date": "2026-12-25",
        "exit": 0,
        "expected": 1212,
-       "key": "ae4feab36133",
-       "log_sha": "edfd102a62c4"
+       "key": "a4a276a2fd3e",
+       "log_sha": "2093c173f181",
+       "reused": "disk"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "phaedo": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/phaedo/A05/phaedo/cuts.log",
-       "sha": "edfd102a62c4"
+       "path": "/tmp/anagnosis_stages/51bca23e93fb/phaedo/A05/phaedo/cuts.log",
+       "sha": "2093c173f181"
       }
      },
-     "run_id": "b2d0d84380fe",
+     "run_id": "7a3be3ca4fa8",
      "sources": {}
     }
    ],
-   "receipt_sha": "83598630d231",
-   "reports_confirmed": "2026-12-24T11:09:05",
+   "receipt_sha": "e4b189dd1e81",
+   "reports_confirmed": "2026-12-25T16:20:00",
    "rules": {
     "tools/tr_section_moves.tsv": "60b348237335",
-    "tools/tr_typos.tsv": "4d95f38aa403"
+    "tools/tr_typos.tsv": "eddea4052ec9"
    },
    "snapshot": {
     "sections": {
@@ -1956,7 +1957,7 @@
      "en:98c": "4600bd942db3",
      "en:98d": "52278bf68b83",
      "en:98e": "dbdb0aba38d0",
-     "en:99a": "bf7f820842b1",
+     "en:99a": "cb5bbfd0626f",
      "en:99b": "cc31127d687e",
      "en:99c": "92ed9b677416",
      "en:99d": "f2e37376a2b2",
