@@ -1109,7 +1109,7 @@ function adjParHTML(a, form, pron, parse, lem) {
   // gs = the genders, is = the cells that this place of the page stands for
   const src = (y, gs, is) => { let r = gs.flatMap(g => { const ms = is.map(i => mark(g, i, 0, y)); return ms.every(m => m === ms[0]) ? [[gs.length > 1 ? G[GL[g]] : '', ms[0], 'gender']] : is.map((i, n) => [[gs.length > 1 ? G[GL[g]] : '', cn(i % 5)].filter(Boolean).join(' '), ms[n], 'case']); });
     const k = [...EVO].find(x => r.some(s => s[1] === x)); const u = is.map(i => (X['c' + i] || {})[y]).filter(Boolean).sort((p, q) => EVO.indexOf(p) - EVO.indexOf(q))[0];
-    if (u && EVO.indexOf(u) < EVO.indexOf(k)) { used.add('untold'); r = [[ES.q, u], ...r.map(([l, m, z]) => [l || G[GL[gs[0]]], m, z])]; } return r; };
+    if (u && EVO.indexOf(u) < EVO.indexOf(k)) { used.add('untold'); if (r.some(z => z[1] !== 'g')) used.add('gender'); r = [[ES.q, u], ...r.map(([l, m, z]) => [l || G[GL[gs[0]]], m, z])]; } return r; };
   // a pronoun has one mark for a cell, not for each form in it: the forms stand together, with one sign
   const show = (w, gs, is, on) => { const v = on && mine(w); return (pron ? [w] : w.split('/')).map(y => { const s = src(y, gs, is), x = evForm(y, s, used, null, pron && v ? w.split('/').map(z => z === v ? `<span class="me">${esc(z)}</span>` : esc(z)).join('/') : esc(y)); if (s.some(z => z[1] !== s[0][1])) { if (gs.length > 1) used.add('gender'); if (s.some(z => z[2] === 'case')) used.add('case'); }
     return v === y ? `<span class="me">${x}</span>` : x; }).join('/'); };
