@@ -4916,15 +4916,15 @@
     "provenance": 16142,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "d7925617",
+   "commit": "09cf32c1",
    "data": {
-    "sophist.json": "22836eb7b7a2"
+    "sophist.json": "02f6512d7bfb"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/sophist/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -4938,7 +4938,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "0ef15ec34735",
+   "log_sha": "9707630a8c4c",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -5438,7 +5438,7 @@
      "261.5": "7c8847f51f05",
      "262.1": "0ab856d9e88d",
      "262.2": "e375e16afea6",
-     "262.3": "8060e5ac7661",
+     "262.3": "3987f76bd2e1",
      "262.4": "827091ce2d58",
      "262.5": "1b5ab7b14a5b",
      "263.1": "1289c2e4614a",
@@ -5472,9 +5472,9 @@
      "268.4": "65a064798163"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nFAIL cyropa"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -7530,9 +7530,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "d7925617",
+   "commit": "09cf32c1",
    "data": {
-    "sophist.json": "22836eb7b7a2"
+    "sophist.json": "02f6512d7bfb"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/sophist/A11.log",
@@ -7552,7 +7552,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "ac7bf65bd294",
+   "log_sha": "3e43725aa2f3",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -8724,7 +8724,7 @@
      "συνάπτω": "c5f7eec96751",
      "συνέπομαι": "7deed461fdbe",
      "συνέρχομαι": "f4eb1a35e504",
-     "συνέχεια": "73f6b2dc95dc",
+     "συνέχεια": "cbfa49df886c",
      "συνέχω": "c6011dc9daab",
      "συνήθεια": "a5dd9b5ad796",
      "συνίημι": "8e53e6b66525",
@@ -9031,7 +9031,7 @@
      "ἀποτυγχάνω": "6a94f8b23270",
      "ἀποφαίνω": "b8cca5fbcf24",
      "ἀποχωρίζω": "4b11ed1636a4",
-     "ἀπραξία": "f7784310a110",
+     "ἀπραξία": "6c650b730205",
      "ἀπωθέω": "116246683427",
      "ἀπόδειξις": "f737f729da69",
      "ἀπόκρισις": "33194f09c851",

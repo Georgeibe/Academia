@@ -1416,7 +1416,7 @@
     "provenance": 2029,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "d7925617",
+   "commit": "09cf32c1",
    "data": {
     "xapology.json": "fd83876b4dcf"
    },
@@ -1424,7 +1424,7 @@
    "evidence": "tools/stages/evidence/xapology/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -1438,7 +1438,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "9ad70a0ddd7b",
+   "log_sha": "33e3c854e2fa",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -1516,9 +1516,9 @@
      "1.9": "96a378fd9099"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nFAIL cyropa"
+   "why": ""
   },
   "A10": {
    "algo": {

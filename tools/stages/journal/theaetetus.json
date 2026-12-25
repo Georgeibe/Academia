@@ -6181,15 +6181,15 @@
     "provenance": 22752,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "d7925617",
+   "commit": "09cf32c1",
    "data": {
-    "theaetetus.json": "bfadc8700a5a"
+    "theaetetus.json": "87fc00795a24"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/theaetetus/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -6203,7 +6203,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "ae35d7538ee8",
+   "log_sha": "420864b9ae79",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -6771,7 +6771,7 @@
      "185.1": "b5d14594ffa3",
      "185.2": "f2896ff2682d",
      "185.3": "cc42e62b32b5",
-     "185.4": "9b7eccba2151",
+     "185.4": "2bda67a7eed4",
      "185.5": "a262895ca5f1",
      "186.1": "3aaad71a2c34",
      "186.2": "117f06c93cc9",
@@ -6794,7 +6794,7 @@
      "189.4": "950b9d057d95",
      "189.5": "30ee233ad08a",
      "190.1": "165e81b0da52",
-     "190.2": "996c77ee9505",
+     "190.2": "17a360c9bdc1",
      "190.3": "155985631ba0",
      "190.4": "2dac107db7a0",
      "190.5": "0b159be0c68e",
@@ -6833,7 +6833,7 @@
      "197.3": "0bd75de952fb",
      "197.4": "213454ebb41d",
      "197.5": "146ee91c1c36",
-     "198.1": "1678e7cbf065",
+     "198.1": "886eaba9cb0c",
      "198.2": "969b6c842e91",
      "198.3": "54efc0a0985f",
      "198.4": "b005fc7af136",
@@ -6899,9 +6899,9 @@
      "210.4": "1e45b16de7b3"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nFAIL cyropa"
+   "why": ""
   },
   "A10": {
    "algo": {

@@ -11143,7 +11143,7 @@
     "lemming": 57465,
     "morpheus": 57465
    },
-   "commit": "d7925617",
+   "commit": "09cf32c1",
    "counts": {
     "accepted": 3024,
     "fixed": 0,
@@ -11195,7 +11195,8 @@
        "exit": 0,
        "expected": 9362,
        "key": "0137f653d8cc",
-       "log_sha": "5d9eca62f8a0"
+       "log_sha": "5d9eca62f8a0",
+       "reused": "disk"
       },
       "anabasis-2": {
        "checked": 6792,
@@ -11204,7 +11205,8 @@
        "exit": 0,
        "expected": 6792,
        "key": "d0bbb0596155",
-       "log_sha": "c8278b15407d"
+       "log_sha": "c8278b15407d",
+       "reused": "disk"
       },
       "anabasis-3": {
        "checked": 6985,
@@ -11213,7 +11215,8 @@
        "exit": 0,
        "expected": 6985,
        "key": "acc311d6c340",
-       "log_sha": "120d217f58a6"
+       "log_sha": "120d217f58a6",
+       "reused": "disk"
       },
       "anabasis-4": {
        "checked": 8260,
@@ -11222,7 +11225,8 @@
        "exit": 0,
        "expected": 8260,
        "key": "e9d5dd929d3a",
-       "log_sha": "014c656affcb"
+       "log_sha": "014c656affcb",
+       "reused": "disk"
       },
       "anabasis-5": {
        "checked": 8187,
@@ -11231,7 +11235,8 @@
        "exit": 0,
        "expected": 8187,
        "key": "638c6c3a196d",
-       "log_sha": "35dd3d0e09a8"
+       "log_sha": "35dd3d0e09a8",
+       "reused": "disk"
       },
       "anabasis-6": {
        "checked": 6819,
@@ -11240,7 +11245,8 @@
        "exit": 0,
        "expected": 6819,
        "key": "216f759d920f",
-       "log_sha": "c4de3fb08164"
+       "log_sha": "c4de3fb08164",
+       "reused": "disk"
       },
       "anabasis-7": {
        "checked": 11060,
@@ -11249,7 +11255,8 @@
        "exit": 0,
        "expected": 11060,
        "key": "b1ab3101cbed",
-       "log_sha": "fc7235ebfcdd"
+       "log_sha": "fc7235ebfcdd",
+       "reused": "disk"
       }
      },
      "program": "tools/morph_check.py",
@@ -11284,7 +11291,7 @@
        "sha": "d7728583d75d"
       }
      },
-     "run_id": "ae3a1683eee8",
+     "run_id": "e1b0fcd9936a",
      "sources": {
       "morpheus:anabasis-1": {
        "sha": "e7c5f1c318a3"
@@ -11337,7 +11344,8 @@
        "exit": 0,
        "expected": 9362,
        "key": "caf16b4b4021",
-       "log_sha": "cc576d3cc5fe"
+       "log_sha": "cc576d3cc5fe",
+       "reused": "disk"
       },
       "anabasis-2": {
        "checked": 6792,
@@ -11345,7 +11353,7 @@
        "date": "2026-12-25",
        "exit": 0,
        "expected": 6792,
-       "key": "09606eb3b2c4",
+       "key": "ddb97f82bd88",
        "log_sha": "642ec0856e6c"
       },
       "anabasis-3": {
@@ -11355,7 +11363,8 @@
        "exit": 0,
        "expected": 6985,
        "key": "365d0e32aeb6",
-       "log_sha": "408535d18ed8"
+       "log_sha": "408535d18ed8",
+       "reused": "disk"
       },
       "anabasis-4": {
        "checked": 8260,
@@ -11364,7 +11373,8 @@
        "exit": 0,
        "expected": 8260,
        "key": "69fe0b5d3140",
-       "log_sha": "deaf73aa16fb"
+       "log_sha": "deaf73aa16fb",
+       "reused": "disk"
       },
       "anabasis-5": {
        "checked": 8187,
@@ -11373,7 +11383,8 @@
        "exit": 0,
        "expected": 8187,
        "key": "2b0171dfb201",
-       "log_sha": "2c2b2931c2e9"
+       "log_sha": "2c2b2931c2e9",
+       "reused": "disk"
       },
       "anabasis-6": {
        "checked": 6819,
@@ -11382,7 +11393,8 @@
        "exit": 0,
        "expected": 6819,
        "key": "51df4e40fd11",
-       "log_sha": "fe4f7fcef75b"
+       "log_sha": "fe4f7fcef75b",
+       "reused": "disk"
       },
       "anabasis-7": {
        "checked": 11060,
@@ -11391,7 +11403,8 @@
        "exit": 0,
        "expected": 11060,
        "key": "988444ba406f",
-       "log_sha": "c467d16ce550"
+       "log_sha": "c467d16ce550",
+       "reused": "disk"
       }
      },
      "program": "tools/eval/lemming_six.py",
@@ -11426,7 +11439,7 @@
        "sha": "76bc30dc9993"
       }
      },
-     "run_id": "ae3a1683eee8",
+     "run_id": "e1b0fcd9936a",
      "sources": {
       "lemming_db:anabasis-1": {
        "sha": "8c2d65794591"
@@ -11473,11 +11486,11 @@
      }
     }
    ],
-   "receipt_sha": "47c24283be4f",
-   "reports_confirmed": "2026-12-25T19:21:06",
+   "receipt_sha": "1a262c89ce3d",
+   "reports_confirmed": "2026-12-25T19:33:47",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "7404c726608f"
+    "tools/token_fixes.tsv": "b5b069267e35"
    },
    "snapshot": {
     "cards": {
@@ -23754,7 +23767,7 @@
     "provenance": 57465,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "d7925617",
+   "commit": "09cf32c1",
    "data": {
     "anabasis-1.json": "858f61c46193",
     "anabasis-2.json": "ff963db52dc2",
@@ -23768,7 +23781,7 @@
    "evidence": "tools/stages/evidence/anabasis/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -23782,7 +23795,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "37b7dcb276f7",
+   "log_sha": "c51f0eef8f13",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -26730,9 +26743,9 @@
      "7:8.9": "38cdab0135f6"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nprovenance:"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -47517,7 +47530,7 @@
    "checked": {
     "grammar": 1469
    },
-   "commit": "d7925617",
+   "commit": "09cf32c1",
    "counts": {
     "accepted": 94,
     "fixed": 0,
@@ -47656,14 +47669,14 @@
        "sha": "fd7c8531186e"
       }
      },
-     "run_id": "c674f9b51380",
+     "run_id": "5c9cf058ea17",
      "sources": {}
     }
    ],
-   "receipt_sha": "c01d7f44ecca",
-   "reports_confirmed": "2026-12-25T19:21:07",
+   "receipt_sha": "b477b3ad0cee",
+   "reports_confirmed": "2026-12-25T19:33:48",
    "rules": {
-    "tools/token_fixes.tsv": "7404c726608f"
+    "tools/token_fixes.tsv": "b5b069267e35"
    },
    "snapshot": {
     "cards": {

@@ -3375,7 +3375,7 @@
     "provenance": 10588,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "d7925617",
+   "commit": "09cf32c1",
    "data": {
     "white.json": "2a535b6fd5f7"
    },
@@ -3383,7 +3383,7 @@
    "evidence": "tools/stages/evidence/white/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -3397,7 +3397,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "b14ad495b440",
+   "log_sha": "6c8b4d9bb4e0",
    "rules": {
     "tools/review_log.tsv": "582293605856"
    },
@@ -5541,9 +5541,9 @@
      "9.9": "7033f237442f"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nFAIL cyropa"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -8352,21 +8352,21 @@
    "checked": {
     "grammar": 1067
    },
-   "commit": "2424aeff",
+   "commit": "09cf32c1",
    "counts": {
-    "accepted": 45,
+    "accepted": 54,
     "fixed": 1,
-    "found": 46,
+    "found": 55,
     "unresolved": 0
    },
    "data": {
-    "white.json": "cc0e66f18f09"
+    "white.json": "2a535b6fd5f7"
    },
    "date": "2026-12-25",
-   "decisions_sha": "44ca2da4aa6b",
+   "decisions_sha": "5c6f3681a1ca",
    "evidence": "tools/stages/evidence/white/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "a8aa5d6e2b2b",
+   "items_sha": "699291b7bef5",
    "mode": "delta",
    "producers": [
     {
@@ -8401,12 +8401,12 @@
        "sha": "ec40b06dfdb1"
       }
      },
-     "run_id": "819a14f5ac61",
+     "run_id": "d3b31f062f5a",
      "sources": {}
     }
    ],
-   "receipt_sha": "60aa3afc10fe",
-   "reports_confirmed": "2026-12-25T17:31:51",
+   "receipt_sha": "6b14e74dc230",
+   "reports_confirmed": "2026-12-25T19:33:50",
    "rules": {
     "tools/token_fixes.tsv": "1d7d7ead1713"
    },
@@ -8606,7 +8606,7 @@
      "23.8": "beb2182ef854",
      "23.9": "0516609aeaf5",
      "24.1": "0916b7bfbc5e",
-     "24.10": "a30ee5b0f35a",
+     "24.10": "2f7995d774a0",
      "24.11": "b81b3e8cb649",
      "24.12": "2ffc6c11db1b",
      "24.2": "1ee354262880",
@@ -8615,7 +8615,7 @@
      "24.5": "821173449ead",
      "24.6": "6404e9e1a84e",
      "24.7": "6bd2ed6575c5",
-     "24.8": "0d5d904944f8",
+     "24.8": "acce9b9c6a6f",
      "24.9": "d7cebb196d39",
      "25.1": "28aee85878d9",
      "25.10": "2116a27834ab",
@@ -8650,8 +8650,8 @@
      "27.10": "7ab7e85c0ea8",
      "27.11": "c50c429c4390",
      "27.12": "5fd31e725ae8",
-     "27.13": "714b0962f1f8",
-     "27.14": "13c1d7f60142",
+     "27.13": "1d6e0133d35e",
+     "27.14": "dad67f701309",
      "27.2": "c560e734ea28",
      "27.3": "63bc59558cfc",
      "27.4": "3826759ef87f",
@@ -8700,7 +8700,7 @@
      "3.9": "a0dfafe9f4fa",
      "30.1": "4636fbe2d1e8",
      "30.10": "13d68550aae4",
-     "30.11": "da551e096abf",
+     "30.11": "4d411384a3da",
      "30.12": "af9f9cfa5225",
      "30.13": "1ac7d1d201f5",
      "30.14": "b4b8b1c4d361",
@@ -9057,7 +9057,7 @@
      "54.11": "d0f3a3830907",
      "54.12": "07dcfe0e4239",
      "54.13": "ec9bb124e961",
-     "54.14": "d2279c441ef8",
+     "54.14": "4778e8ba4031",
      "54.2": "4676feeadb21",
      "54.3": "6b4a6b5ed83f",
      "54.4": "edc7847b36dd",
@@ -9097,7 +9097,7 @@
      "56.9": "0e6a34d96f79",
      "57.1": "d947ec815b1a",
      "57.10": "40686f184213",
-     "57.11": "326bdea93ed1",
+     "57.11": "192e1a2c6d1e",
      "57.12": "13747fb810b5",
      "57.13": "4223ebee63b8",
      "57.2": "f92d5914c966",
@@ -9189,7 +9189,7 @@
      "63.12": "aa95a2c860ec",
      "63.13": "529002fbc1a0",
      "63.14": "97e5e15d23ae",
-     "63.2": "1eb1cca2b5a4",
+     "63.2": "2ddd30002ed9",
      "63.3": "f10a88d93587",
      "63.4": "b152ecd2a45d",
      "63.5": "ff6a44df229b",
@@ -9240,7 +9240,7 @@
      "66.6": "bfed458e4558",
      "66.7": "78494cf77037",
      "66.8": "83c1a6bdae7a",
-     "66.9": "aeaf30933bd4",
+     "66.9": "204cfe3cd3ec",
      "67.1": "c4495f8a36ae",
      "67.10": "83712add0643",
      "67.11": "1f4a8f86fa04",

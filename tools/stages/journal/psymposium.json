@@ -4951,15 +4951,15 @@
     "provenance": 17498,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "d7925617",
+   "commit": "09cf32c1",
    "data": {
-    "psymposium.json": "2ece51118f13"
+    "psymposium.json": "f7ae7dd07905"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/psymposium/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -4973,7 +4973,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "d3b683ce7208",
+   "log_sha": "8370a225eb9a",
    "rules": {
     "tools/review_log.tsv": "0ec7c6e71e10"
    },
@@ -5497,9 +5497,9 @@
      "223.4": "6163d53be7b5"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nFAIL cyropa"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -7727,9 +7727,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "d7925617",
+   "commit": "09cf32c1",
    "data": {
-    "psymposium.json": "2ece51118f13"
+    "psymposium.json": "f7ae7dd07905"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/psymposium/A11.log",
@@ -7749,7 +7749,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "37f3aca44671",
+   "log_sha": "67ae1a5b38fe",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -9504,7 +9504,7 @@
      "ἀνθρώπινος": "3d86ebe26560",
      "ἀνοίγνυμι": "729e7ea0da3b",
      "ἀνομολογέομαι": "eb0c8362fa3f",
-     "ἀντάξιος": "8669a4153229",
+     "ἀντάξιος": "f8c1d330d5bf",
      "ἀντιβόλησις": "4790aed0e04a",
      "ἀντιλέγω": "5b4b8cb9ebd7",
      "ἀνυπόδητος": "3c7bf12cf630",

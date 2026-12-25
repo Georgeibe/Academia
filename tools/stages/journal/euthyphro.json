@@ -1037,13 +1037,13 @@
     "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/eval/lemming_six_flag.py": "e48ece1d3076",
     "tools/morph_check.py": "513eea9446d2",
-    "tools/token_select.py": "7a4419426021"
+    "tools/token_select.py": "a7fb40c01558"
    },
    "checked": {
     "lemming": 5201,
     "morpheus": 5201
    },
-   "commit": "7387ff5b",
+   "commit": "09cf32c1",
    "counts": {
     "accepted": 240,
     "fixed": 0,
@@ -1051,7 +1051,7 @@
     "unresolved": 0
    },
    "data": {
-    "euthyphro.json": "6f60b7355eaf"
+    "euthyphro.json": "4fa89c0933eb"
    },
    "date": "2026-12-25",
    "decisions_sha": "96fd8716a139",
@@ -1083,7 +1083,8 @@
        "exit": 0,
        "expected": 5201,
        "key": "d538959f3f9c",
-       "log_sha": "0130bd99a177"
+       "log_sha": "0130bd99a177",
+       "reused": "disk"
       }
      },
      "program": "tools/morph_check.py",
@@ -1094,7 +1095,7 @@
        "sha": "8c4603c2cffe"
       }
      },
-     "run_id": "80ad8a11de6b",
+     "run_id": "782c882e6860",
      "sources": {
       "morpheus": {
        "sha": "e7c5f1c318a3"
@@ -1122,8 +1123,9 @@
        "date": "2026-12-25",
        "exit": 0,
        "expected": 5201,
-       "key": "cc054b85d666",
-       "log_sha": "05e0253beffa"
+       "key": "34e2b09df5e7",
+       "log_sha": "05e0253beffa",
+       "reused": "disk"
       }
      },
      "program": "tools/eval/lemming_six.py",
@@ -1134,7 +1136,7 @@
        "sha": "ad60f71b7a73"
       }
      },
-     "run_id": "80ad8a11de6b",
+     "run_id": "782c882e6860",
      "sources": {
       "lemming_db": {
        "sha": "8c2d65794591"
@@ -1145,8 +1147,8 @@
      }
     }
    ],
-   "receipt_sha": "831a9dfaddf3",
-   "reports_confirmed": "2026-12-25T07:29:37",
+   "receipt_sha": "90e20126d78e",
+   "reports_confirmed": "2026-12-25T19:33:46",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "3a75da0390be"
@@ -2072,7 +2074,7 @@
     "provenance": 5201,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "d7925617",
+   "commit": "09cf32c1",
    "data": {
     "euthyphro.json": "4fa89c0933eb"
    },
@@ -2080,7 +2082,7 @@
    "evidence": "tools/stages/evidence/euthyphro/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -2094,7 +2096,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "e785b9c0d6a4",
+   "log_sha": "0ea946349bf9",
    "rules": {
     "tools/review_log.tsv": "d28386344fa9"
    },
@@ -2244,9 +2246,9 @@
      "9.5": "264affe298cb"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nprovenance:"
+   "why": ""
   },
   "A10": {
    "algo": {

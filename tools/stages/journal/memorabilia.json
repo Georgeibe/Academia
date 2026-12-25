@@ -10995,7 +10995,7 @@
     "provenance": 36147,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "d7925617",
+   "commit": "09cf32c1",
    "data": {
     "memorabilia-1.json": "75dd7cc04ac0",
     "memorabilia-2.json": "0ce06a949556",
@@ -11006,7 +11006,7 @@
    "evidence": "tools/stages/evidence/memorabilia/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -11020,7 +11020,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "971cd842e74c",
+   "log_sha": "8d24a57c6d53",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -12246,9 +12246,9 @@
      "4:8.9": "e56e6fd1a64e"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "441381 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19512 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes anabasis-2 4.10 πλέον: overridden in full by a later line (stale)\nFAIL cyropa"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -17369,7 +17369,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "d7925617",
+   "commit": "09cf32c1",
    "data": {
     "memorabilia-1.json": "75dd7cc04ac0",
     "memorabilia-2.json": "0ce06a949556",
@@ -17394,7 +17394,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "d631cf34b2af",
+   "log_sha": "032454e0ee5e",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -21225,7 +21225,7 @@
      "2:ἀνθρώπειος": "c785400a3d13",
      "2:ἀνθρώπιον": "7e8ecf51f1a4",
      "2:ἀνιάω": "b5b59d844b66",
-     "2:ἀντάξιος": "8669a4153229",
+     "2:ἀντάξιος": "f8c1d330d5bf",
      "2:ἀντίπαλος": "d8b8e7739e25",
      "2:ἀνταγωνιστής": "efe97e22ef3c",
      "2:ἀντεπιθυμέω": "7a36b09f9b94",
