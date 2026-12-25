@@ -4,7 +4,9 @@ where there is one, and the log tools/tr_typos.tsv.
 usage: tr_fix.py LIST.tsv [--dry]
 LIST: text|lang|section <TAB> old words <TAB> new words <TAB> reason. The old words must stand exactly once in the section, otherwise nothing at all is written.
 A historical translation (tr_read.py HISTORICAL) is corrected as a fault of the digital copy (reason "print:", edition and page seen) or under EDITORIAL §17
-(reason "EDITORIAL §17:", the first edition and page, the class and the ground; a note to the reader in tr_notes.tsv and a line in tr_editions.tsv).
+(reason "EDITORIAL §17:"). A §17 correction is refused unless tr_editions.tsv has its line (the first edition with its year, the reading quoted, page and scan leaf;
+the reading the site is to show; one of the five classes; the decision; the ground; the owner's decision) and tr_notes.tsv a note under the section in English,
+Russian and Georgian (editorial(), tested in test_fixes.py F26).
 Afterwards: tr_check.py --update, tr_moves.py REF, and the corrected sections read again (tr_read.py record)."""
 import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tr_read as R
@@ -15,6 +17,28 @@ def widen(T, whole, old, new):
     i = whole.index(old); j = i + len(old); once = lambda w: sum(str(x).count(w) for x in T.values()) == 1
     while not once(whole[i:j]) and (i, j) != (0, len(whole)): i = max(0, whole.rfind(' ', 0, max(0, i - 1)) + 1); j = len(whole) if (q := whole.find(' ', j + 1)) < 0 else q
     a = whole[i:j].strip(); return a, a.replace(old, new)
+CLASSES = ('digital transcription', 'misprint of the printed edition', 'error of the translator', 'variant between editions', 'editorial correction of Anagnosis')
+def editorial(t, lang, sec, old, new, root):
+    """what is missing for a correction under EDITORIAL §17 of section sec (letter form, 136e) of translation lang of text t: [] when nothing"""
+    E = [l.rstrip('\n').split('|') for l in open(os.path.join(root, 'tools', 'tr_editions.tsv'), encoding='utf8') if l.strip() and l[0] != '#'] if os.path.exists(os.path.join(root, 'tools', 'tr_editions.tsv')) else []
+    row = next((r for r in E if len(r) == 11 and r[0] == t and r[1] == lang and r[2].split()[0] == sec), None)
+    if not row: return [f'a line "{t}|{lang}|{sec}|…" in tools/tr_editions.tsv']
+    miss = []; first, shows, cls, dec, ground = row[4], row[7], row[8], row[9], row[10]
+    q = re.findall(r'"([^"]+)"', first)
+    if not any(x in old or x in new for x in q): miss.append('the first edition\'s reading, quoted, as it stands in the old or the new words')
+    if not re.search(r'\b1[5-9]\d\d\b', first): miss.append('the year of the first edition')
+    if not re.search(r'\bp\. ?\d+', first): miss.append('the page of the first edition')
+    if not re.search(r'\S+ n\d+', first): miss.append('the scan and leaf of the page that was read')
+    if not (shows.split(' (')[0].strip().strip('"') and shows.split(' (')[0].strip().strip('"') in new): miss.append('the reading the site is to show (column "site shows") as it stands in the new words')
+    if not any(c in cls for c in CLASSES): miss.append('one of the five classes of EDITORIAL §17.3')
+    if not dec.strip(): miss.append('the decision')
+    if len(ground.strip()) < 20: miss.append('the ground')
+    if 'owner' not in dec + ground: miss.append('the owner\'s decision')
+    N = [l.rstrip('\n').split('|') for l in open(os.path.join(root, 'tools', 'tr_notes.tsv'), encoding='utf8') if l.strip() and l[0] != '#'] if os.path.exists(os.path.join(root, 'tools', 'tr_notes.tsv')) else []
+    note = next((n for n in N if len(n) >= 6 and n[0] == t and n[1] == sec and lang in n[2].split(',')), None)
+    if not note: miss.append(f'a note to the reader "{t}|{sec}|{lang}|…" in tools/tr_notes.tsv')
+    else: miss += [f'the note in {L}' for L, x in zip(('English', 'Russian', 'Georgian'), note[3:6]) if len(x.strip()) < 20]
+    return miss
 def main(lst, dry):
     rows = [l.rstrip('\n').split('\t') for l in open(lst, encoding='utf8') if l.strip() and l[0] != '#']; root = R.s.ROOT; F = {}; err = []; log = []; no = set()
     def load(p):
@@ -26,6 +50,7 @@ def main(lst, dry):
         if lang in R.HISTORICAL[R.family(t)] and not why.startswith(('print:', 'EDITORIAL §17:')): err.append(f'{r[0]}: a historical translation: reason "print: edition, page" (fault of the digital copy) or "EDITORIAL §17: first edition, page, class, ground"'); continue
         f = load(os.path.join(root, 'data', t + '.json')); T = f[0]['tr'].get(lang, {}); k = next((k for k in keys(sec) if isinstance(T.get(k), str)), None)
         if not k or T[k].count(old) != 1: err.append(f'{r[0]}: {old!r} stands {T[k].count(old) if k else 0} times'); continue
+        if why.startswith('EDITORIAL §17:') and (m := editorial(t, lang, k, old, new, root)): err.append(f'{r[0]}: EDITORIAL §17: missing ' + '; '.join(m)); continue
         whole = T[k]; a, b = widen(T, whole, old, new); T[k] = whole.replace(old, new); f[2] = True; log.append('\t'.join((t, lang, k, a, b, why))); hit = 0
         base = re.sub(r'-(\d+)$', r'\1', t); pre = {'en': 'eng', 'ka': 'kat'}.get(lang, 'rus2' if lang == 'ru2' else 'rus')
         for p in glob.glob(os.path.join(root, 'tools', f'{pre}*_{base}.json')) + glob.glob(os.path.join(root, 'tools', f'{pre}_{base}.json')):

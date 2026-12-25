@@ -186,7 +186,7 @@ The rules of §12 hold for Marchant's edition too (Anabasis: t. III, Oxford 1904
 - Punctuation stands inside or outside the bracket as printed, also where the print is odd (1.7.15 γέφυραι, δ’ ἔπεισιν).
 - **Translations.** Words deleted inside a section are not translated (§12). A section that is bracketed as a whole would be empty: its
   translation on this site renders it and stands in [ ] as a whole; the Russian and Georgian of these ten sections were added by an AI and are marked so under the
-  section (`tools/tr_added.tsv`), never credited to the translator of the rest. Historical translations keep the translator's own words and brackets.
+  section (`tools/tr_added.tsv`), never credited to the translator of the rest. Historical translations keep the translator's own words and brackets (a proved error excepted, §17).
 - Register of the pages: `tools/stages/restored_signs_marchant.tsv` (Anabasis, 81 lines), `tools/stages/restored_signs_marchant_2_4.tsv` (Apology, Symposium, Oeconomicus,
   Memorabilia, Cyropaedia: signs, differing words and the editor's addenda, 449 lines); all seen on the page; not repeated without a reason.
 
@@ -284,7 +284,7 @@ Kept apart, and named by its own word in every table of evidence and report; the
 6. "Printed so" is said of the printing that was seen. That a reading is found in a later printing says nothing of when it first appeared; that is stated only where the printings between were seen.
 7. Errors of the translator and misprints that are kept are recorded in `tools/tr_editions.tsv` too, with the decision "kept as printed".
 8. **Proved errors are corrected; the language is not modernised and the translator's own style is not corrected.** A form that may be the translator's usage (an oath without the article, "by Dog"; an old spelling; an unusual turn) stays as printed unless a misprint is proved. A rendering that departs from the Greek because of the translator's interpretation is not rewritten: the words stay, and a note gives the Greek, a literal rendering and the difference (Sophist 261a). A plain slip of fact, such as a wrong name where the translator gives the right one elsewhere, is corrected with a note (Parmenides 136e).
-9. A correction under this paragraph is made with `tools/tr_fix.py`, reason beginning "EDITORIAL §17:" (the first edition and page, the class, the ground); a fault of the digital copy keeps the reason "print:". The section is read again for its sense afterwards (`tools/tr_read.py`).
+9. A correction under this paragraph is made with `tools/tr_fix.py`, reason beginning "EDITORIAL §17:"; a fault of the digital copy keeps the reason "print:". `tr_fix.py` refuses a §17 correction unless `tools/tr_editions.tsv` has its line (the first edition with year, the reading quoted, page and scan leaf; the reading the site is to show; the class; the decision; the ground; the owner's decision) and `tools/tr_notes.tsv` a note under the section in English, Russian and Georgian (tested in `tools/test_fixes.py`, F26). The section is read again for its sense afterwards (`tools/tr_read.py`).
 
 ## A historical translation in modern spelling
 

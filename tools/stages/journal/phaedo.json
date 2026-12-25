@@ -1514,21 +1514,21 @@
     "speakers": 1212,
     "speech_cuts": 1212
    },
-   "commit": "b0d0b288",
+   "commit": "2903e2e7",
    "counts": {
-    "accepted": 51,
+    "accepted": 56,
     "fixed": 15,
-    "found": 66,
+    "found": 71,
     "unresolved": 0
    },
    "data": {
-    "phaedo.json": "3afca89b2617"
+    "phaedo.json": "b84a180f43bd"
    },
    "date": "2026-12-25",
-   "decisions_sha": "4f91a60bfd51",
+   "decisions_sha": "582f759ab503",
    "evidence": "tools/stages/evidence/phaedo/A05.decisions.tsv",
    "imports": {},
-   "items_sha": "0c7fe6971ec0",
+   "items_sha": "943f9dde6af1",
    "mode": "delta",
    "producers": [
     {
@@ -1563,7 +1563,7 @@
        "sha": "29b9ac2f21ee"
       }
      },
-     "run_id": "7a3be3ca4fa8",
+     "run_id": "929a166d0fd3",
      "sources": {
       "perseus_grc": {
        "sha": "f7e26d7d4126"
@@ -1603,7 +1603,7 @@
        "sha": "9c4a432ba034"
       }
      },
-     "run_id": "7a3be3ca4fa8",
+     "run_id": "929a166d0fd3",
      "sources": {
       "perseus_grc": {
        "sha": "f7e26d7d4126"
@@ -1618,7 +1618,7 @@
      "error": "",
      "exit": 0,
      "expected": 1212,
-     "found": 214,
+     "found": 213,
      "imports": {
       "tools/speaker_check.py": "fe7cab298971",
       "tools/tr_align.py": "1cd68bf9783c"
@@ -1631,8 +1631,8 @@
        "date": "2026-12-25",
        "exit": 0,
        "expected": 1212,
-       "key": "a4a276a2fd3e",
-       "log_sha": "2093c173f181",
+       "key": "77d21bec1f62",
+       "log_sha": "6c7c9c8a8975",
        "reused": "disk"
       }
      },
@@ -1641,18 +1641,18 @@
      "reports": {
       "phaedo": {
        "path": "/tmp/anagnosis_stages/51bca23e93fb/phaedo/A05/phaedo/cuts.log",
-       "sha": "2093c173f181"
+       "sha": "6c7c9c8a8975"
       }
      },
-     "run_id": "7a3be3ca4fa8",
+     "run_id": "929a166d0fd3",
      "sources": {}
     }
    ],
-   "receipt_sha": "e4b189dd1e81",
-   "reports_confirmed": "2026-12-25T16:20:00",
+   "receipt_sha": "820ab4071d3b",
+   "reports_confirmed": "2026-12-25T19:18:15",
    "rules": {
-    "tools/tr_section_moves.tsv": "60b348237335",
-    "tools/tr_typos.tsv": "eddea4052ec9"
+    "tools/tr_section_moves.tsv": "ffe052781d62",
+    "tools/tr_typos.tsv": "9b70fdae737f"
    },
    "snapshot": {
     "sections": {
@@ -1677,8 +1677,8 @@
      "en:103a": "779ba003f298",
      "en:103b": "3df78547ba33",
      "en:103c": "56bf62a02efb",
-     "en:103d": "2788ffc102a5",
-     "en:103e": "d32819c83041",
+     "en:103d": "a571061faef8",
+     "en:103e": "e8e6df280df6",
      "en:104a": "86ff2f977f43",
      "en:104b": "b38424edb32a",
      "en:104c": "d920e746e556",
@@ -1826,7 +1826,7 @@
      "en:72b": "8d58aa3a383a",
      "en:72c": "a890edab10ef",
      "en:72d": "61fc655233c1",
-     "en:72e": "2217a8cf782c",
+     "en:72e": "49afc92405b3",
      "en:73a": "b6d60908bae1",
      "en:73b": "d83b48ab966a",
      "en:73c": "05dc3e57c40f",
@@ -1885,9 +1885,9 @@
      "en:84a": "7862b53afdf6",
      "en:84b": "23c957f856d0",
      "en:84c": "335b7406b860",
-     "en:84d": "9b08be249cc0",
+     "en:84d": "e0f2ac0daa74",
      "en:84e": "abc872abed1f",
-     "en:85a": "8eee4630544f",
+     "en:85a": "2ccea43ded44",
      "en:85b": "42fc8b7fe28d",
      "en:85c": "b1e2584984e1",
      "en:85d": "9b4de9d83e17",
