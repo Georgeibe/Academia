@@ -6285,7 +6285,7 @@
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "3b63c561edec",
+    "tools/alt_forms.py": "25e3809470bb",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
@@ -6297,11 +6297,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 1220
+    "syntax": 1214
    },
-   "commit": "29a87a58",
+   "commit": "199e368a",
    "data": {
-    "kuehner.json": "7b3a59fd3282"
+    "kuehner.json": "f3c8fa9629f0"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/kuehner/A10.log",
@@ -6312,10 +6312,10 @@
    },
    "imports": {
     "tools/mixed_script.py": "c517bc520d0b",
-    "tools/test_alt_forms.py": "00bdde4a6ab5",
+    "tools/test_alt_forms.py": "50e104571711",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "46d11bdf2fc1",
+   "log_sha": "a5f8133439ad",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -6355,8 +6355,8 @@
      "άπασιν": "ff26fdd58f91",
      "άπει": "873532a3fc52",
      "άπειρος": "7fd15d6a0c52",
-     "άριστα": "becf44442de8",
-     "άριστον": "bc74b9b822a8",
+     "άριστα": "88d7a922cdaa",
+     "άριστον": "999906f67cdb",
      "άρματα": "a95ffd4d37a1",
      "άροτρον": "3056dc6f34c5",
      "άστεγον": "e83aca48872c",
@@ -6400,9 +6400,9 @@
      "ήν": "9197fe80a7da",
      "ήσυχος": "ed8ad6b8e4fe",
      "ήττων": "751958f728e2",
-     "ίλεω": "733799b1e2a5",
-     "ίλεως": "574083ec813d",
-     "ίλεῳ": "85fe86ce5510",
+     "ίλεω": "0ee3f988e887",
+     "ίλεως": "62c6ce44cea1",
+     "ίλεῳ": "4be8033f8c53",
      "ίπποι": "e72b6918b8eb",
      "ίππω": "4f1067b9a2d7",
      "ίσθι": "cb1ee31014f7",
@@ -6485,12 +6485,10 @@
      "απέφυγον": "3c397324f120",
      "απέχεσθε": "b9ba4800b96e",
      "απίῃς": "95e3ce848e5c",
-     "απλοῦς": "d27bd341df6b",
-     "απλῆν": "bb8a6f2d754d",
+     "απλοῦς": "356274ac2249",
      "αποκτείνῃς": "3b3bae0d2217",
      "αποσπᾷ": "81a15db24579",
      "απόντων": "033fd1e2037f",
-     "αρίστην": "1def826ee1c6",
      "αργαλέον": "b4a5ddbd2623",
      "αργυροῦν": "f46a55c89f27",
      "αργυρᾶς": "6dcdc6d2b23e",
@@ -6832,11 +6830,10 @@
      "κολακεία": "1d1f0e1fa362",
      "κορίνθιοι": "94127dbb3d57",
      "κράνη": "c1bab38b780f",
-     "κράτιστος": "2226ffb775cd",
      "κρέα": "bf196d11c423",
-     "κρείττονα": "56d22c29191a",
-     "κρείττων": "d5433f69e0af",
-     "κρεῖττον": "9a8ecb1a9ee3",
+     "κρείττονα": "8dfe643ef7dc",
+     "κρείττων": "3e8b51b8e8b5",
+     "κρεῖττον": "a59fa7e92c38",
      "κρισαίῳ": "db0728ce467a",
      "κριταί": "b02529a85211",
      "κρυπτά": "9e27e892555c",
@@ -6954,7 +6951,6 @@
      "νεανίας": "aab4b1888053",
      "νεκρῶν": "7627ba647a30",
      "νεότης": "b35637035cfa",
-     "νεώτερος": "e620305b455a",
      "νεῴ": "1164b897bb65",
      "νικᾷ": "c5e1628a229e",
      "νομίζετε": "c4cafda21e29",
@@ -7192,7 +7188,6 @@
      "ταῴ": "929b9cb70223",
      "τε": "57d6feaea270",
      "τείχη": "a2f953c1d194",
-     "τελέοις": "fe511ffd9bd6",
      "τελευτῶντα": "74f0e13e8329",
      "τεττάρων": "c25ab7f1fdb2",
      "τεύξῃ": "923fc81c4029",
@@ -7268,7 +7263,6 @@
      "φῶρες": "c3f75da348e4",
      "φῶς": "c1749b65bfda",
      "χάριν": "cc8646091acb",
-     "χίλιοι": "9fd3b17b2c18",
      "χαίρουσιν": "11746dd1b901",
      "χαίρῃ": "836e9737a345",
      "χαλεπαί": "9e56aa15ada8",
@@ -7551,9 +7545,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "29a87a58",
+   "commit": "199e368a",
    "data": {
-    "kuehner.json": "7b3a59fd3282"
+    "kuehner.json": "f3c8fa9629f0"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/kuehner/A11.log",
@@ -7573,7 +7567,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "7d4475eea1ac",
+   "log_sha": "cc66c3a80b99",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -8890,7 +8884,7 @@
      "σιωπή": "4d8c10cdb6ff",
      "σιωπηλός": "76d61f2d46e2",
      "σκεδάννυμι": "2ff020a1f198",
-     "σκληρός": "66a6fae066c6",
+     "σκληρός": "f203b2fd35cb",
      "σκολιός": "fd084250a51c",
      "σκώπτω": "74fe52221cb3",
      "σκῆπτρον": "841f499f21a0",

@@ -6558,7 +6558,7 @@
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "3b63c561edec",
+    "tools/alt_forms.py": "25e3809470bb",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
@@ -6570,11 +6570,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 20354
+    "syntax": 20349
    },
-   "commit": "29a87a58",
+   "commit": "199e368a",
    "data": {
-    "oeconomicus.json": "d3542471aab5"
+    "oeconomicus.json": "1de5908d0800"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/oeconomicus/A10.log",
@@ -6585,10 +6585,10 @@
    },
    "imports": {
     "tools/mixed_script.py": "c517bc520d0b",
-    "tools/test_alt_forms.py": "00bdde4a6ab5",
+    "tools/test_alt_forms.py": "50e104571711",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "07b0ae90edee",
+   "log_sha": "26f2461bb2a3",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -6631,10 +6631,9 @@
      "άπασι": "ab9dc81c26bc",
      "άπει": "873532a3fc52",
      "άπερ": "b91f22fb78be",
-     "άριστα": "becf44442de8",
-     "άριστον": "bc74b9b822a8",
-     "άριστος": "f59c58cf3f2a",
-     "άρρεν": "f8993ad8c9fe",
+     "άριστα": "88d7a922cdaa",
+     "άριστον": "999906f67cdb",
+     "άρρεν": "ad431f971b80",
      "άρχοντα": "5d140c11f3e5",
      "άρχοντας": "e99122f6c2ad",
      "άρχοντες": "22ac88728514",
@@ -6829,7 +6828,6 @@
      "αποφαίνω": "549fb2bfea97",
      "απόρους": "391e46dfd1dc",
      "αρήγῃ": "4b275f53922c",
-     "αρίστους": "ecda19b561d1",
      "αργία": "2dff13d591e3",
      "αργούς": "037a8013d3ad",
      "αργοῦ": "39fd1b872e1d",
@@ -7301,13 +7299,10 @@
      "κοινόν": "ace516284cc4",
      "κοινῷ": "1fae6afa2cba",
      "κοῖλα": "0e74ec665587",
-     "κράτιστα": "341c4781e39b",
-     "κράτιστον": "6c4060f6c8f2",
-     "κράτιστος": "2226ffb775cd",
-     "κρατίστην": "a446d024b53c",
-     "κρείττω": "fab275c93c93",
+     "κράτιστον": "bc7bf06de993",
+     "κρείττω": "78b5de843489",
      "κρεμαστῶν": "a32b10f4dd46",
-     "κρεῖττον": "9a8ecb1a9ee3",
+     "κρεῖττον": "a59fa7e92c38",
      "κτήματα": "76fd5f5874d1",
      "κτήσῃ": "5db4471f7603",
      "κτῆμά": "07090b81a0a7",
@@ -7461,7 +7456,7 @@
      "οῖον": "713f1b384d4e",
      "οῖς": "9fdbaf08615a",
      "οῖόν": "7689e5660aa5",
-     "οῖόνπερ": "d904152fc59f",
+     "οῖόνπερ": "f8b493630652",
      "οῦ": "4ac46be0abf6",
      "οῦσι": "b686eb09f629",
      "πάμφορος": "dcb3a263361f",
@@ -7676,7 +7671,7 @@
      "σῶα": "b544f434addc",
      "σῶμα": "fe2588b71390",
      "σῶν": "ab57e21b1489",
-     "σῷ": "d600a5c1cca2",
+     "σῷ": "c3f71699860e",
      "τά": "2a96695ffe22",
      "τάδε": "c1835323f762",
      "τάξεις": "a914e74c1443",
@@ -8924,9 +8919,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "29a87a58",
+   "commit": "199e368a",
    "data": {
-    "oeconomicus.json": "d3542471aab5"
+    "oeconomicus.json": "1de5908d0800"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/oeconomicus/A11.log",
@@ -8946,7 +8941,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "ed0426752ad8",
+   "log_sha": "7d5e74d0226d",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -10443,7 +10438,7 @@
      "σκιά": "64e02381607e",
      "σκιάζω": "9057107ec878",
      "σκιατραφέω": "656ef78977a5",
-     "σκληρός": "66a6fae066c6",
+     "σκληρός": "f203b2fd35cb",
      "σκοπέω": "0788ec47e953",
      "σμῆνος": "ba6fdeaf1e06",
      "σοφός": "e081d1195103",

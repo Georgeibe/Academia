@@ -2943,7 +2943,7 @@
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "3b63c561edec",
+    "tools/alt_forms.py": "25e3809470bb",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
@@ -2955,11 +2955,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 9584
+    "syntax": 9582
    },
-   "commit": "29a87a58",
+   "commit": "199e368a",
    "data": {
-    "charmides.json": "54d008a97686"
+    "charmides.json": "39ef6fedab8b"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/charmides/A10.log",
@@ -2970,10 +2970,10 @@
    },
    "imports": {
     "tools/mixed_script.py": "c517bc520d0b",
-    "tools/test_alt_forms.py": "00bdde4a6ab5",
+    "tools/test_alt_forms.py": "50e104571711",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "d35752763071",
+   "log_sha": "1585dc16cf72",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "ef90139ff0b2",
@@ -3000,7 +3000,6 @@
      "άνθρωποι": "79c7e1025c00",
      "άξιον": "b4c35f39b651",
      "άπαντα": "49df9fc7ccef",
-     "άριστε": "45d41e62097a",
      "άτη": "a6b420537ca8",
      "άτινα": "421eaa6441a1",
      "άτοπα": "43054a13edfb",
@@ -3361,8 +3360,7 @@
      "μόνη": "a7077b4c46ac",
      "μόνον": "3668576d62b0",
      "νέων": "9adb9ee4c766",
-     "νεώτερον": "2fbcc3b3c631",
-     "νεώτερος": "e620305b455a",
+     "νεώτερον": "608633d50f38",
      "νοσήματα": "303799c30373",
      "νοσώδους": "dc7060e94dce",
      "νοσῶδες": "1240c939528c",
@@ -3402,7 +3400,7 @@
      "οῖος": "f434c64cd956",
      "οῖς": "9fdbaf08615a",
      "οῖόν": "7689e5660aa5",
-     "οῖόνπερ": "d904152fc59f",
+     "οῖόνπερ": "f8b493630652",
      "οῦ": "4ac46be0abf6",
      "οῦπερ": "13f0aad0d511",
      "πάντα": "f462cfa17d40",
@@ -4015,9 +4013,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "29a87a58",
+   "commit": "199e368a",
    "data": {
-    "charmides.json": "54d008a97686"
+    "charmides.json": "39ef6fedab8b"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/charmides/A11.log",
@@ -4037,7 +4035,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "54712cafe541",
+   "log_sha": "331d4165db7b",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -4681,7 +4679,7 @@
      "σκέψις": "c7de957f887f",
      "σκεπτέος": "a750600d9ab8",
      "σκεῦος": "9e01d87b4898",
-     "σκληρός": "66a6fae066c6",
+     "σκληρός": "f203b2fd35cb",
      "σκοπέω": "0788ec47e953",
      "σκυτικός": "fb2cb738e0db",
      "σκυτοτομέω": "ba0592577e4d",

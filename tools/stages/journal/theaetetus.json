@@ -6909,7 +6909,7 @@
    "algo": {
     "stage definition": "f77254baed7c",
     "stages.py:syntax": "1986796dd725",
-    "tools/alt_forms.py": "3b63c561edec",
+    "tools/alt_forms.py": "25e3809470bb",
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
@@ -6921,11 +6921,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 25596
+    "syntax": 25591
    },
-   "commit": "29a87a58",
+   "commit": "199e368a",
    "data": {
-    "theaetetus.json": "5c2f7edb0135"
+    "theaetetus.json": "b5aa4bbf7bc2"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/theaetetus/A10.log",
@@ -6936,10 +6936,10 @@
    },
    "imports": {
     "tools/mixed_script.py": "c517bc520d0b",
-    "tools/test_alt_forms.py": "00bdde4a6ab5",
+    "tools/test_alt_forms.py": "50e104571711",
     "tools/token_select.py": "7a4419426021"
    },
-   "log_sha": "66891351a9f3",
+   "log_sha": "0012132fdceb",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -6998,8 +6998,6 @@
      "άπερ": "b91f22fb78be",
      "άπιστον": "4cc361f60465",
      "άπορον": "0bbd444241b6",
-     "άριστε": "45d41e62097a",
-     "άριστος": "f59c58cf3f2a",
      "άρχοντας": "e99122f6c2ad",
      "άτεχνον": "46a78d20a9ab",
      "άτοπα": "43054a13edfb",
@@ -7062,7 +7060,7 @@
      "ίδιαι": "95a13fca315f",
      "ίδιον": "07936221439f",
      "ίθι": "de633d692d96",
-     "ίλεῳ": "6cb279dba822",
+     "ίλεῳ": "f1568be70e10",
      "ίππον": "a5f72cc88cf7",
      "ίσθι": "cb1ee31014f7",
      "ίσθ’": "496da6ae5a25",
@@ -7233,8 +7231,8 @@
      "απειρίας": "9f6eb6c3bd87",
      "απηλλάγμεθα": "06f781beb8f1",
      "απιέναι": "c11b6c2f7480",
-     "απλοῦ": "d145c6eb1eea",
-     "απλοῦν": "abced75a0452",
+     "απλοῦ": "3caf687dc723",
+     "απλοῦν": "02cae82bf4e4",
      "αποβάλλω": "29158dee62c4",
      "αποδέχῃ": "9a0b549e16ca",
      "αποδείξεις": "20801fd11b66",
@@ -7252,7 +7250,6 @@
      "αποφαίνῃ": "523187283d05",
      "απῆλθον": "297f30b57d9b",
      "αρέσῃ": "768354a8b2bf",
-     "αρίστους": "ecda19b561d1",
      "αργίας": "83303846eb7c",
      "αργύριον": "379844e3fc03",
      "αρεσκόντων": "aa97a7889e71",
@@ -7767,7 +7764,7 @@
      "κούφων": "70b1afffbea4",
      "κοῦφα": "773e057761a5",
      "κοῦφον": "12e81ddf7bb8",
-     "κρεῖττον": "9a8ecb1a9ee3",
+     "κρεῖττον": "a59fa7e92c38",
      "κριτήριον": "856a8baf6b6f",
      "κυνί": "bbacb0825992",
      "κυνοκέφαλος": "d952777f8429",
@@ -7892,10 +7889,8 @@
      "νέου": "5780b4c318e8",
      "νέων": "9adb9ee4c766",
      "νεογενές": "296b72ee53fd",
-     "νεωτέρῳ": "8978e8440231",
      "νεότης": "b35637035cfa",
-     "νεώτερον": "2fbcc3b3c631",
-     "νεώτερος": "e620305b455a",
+     "νεώτερον": "608633d50f38",
      "νηνεμίας": "841666978e2f",
      "νομίζῃ": "0841c3646a55",
      "νομοθεσίαι": "393c27b8ca59",
@@ -7972,7 +7967,7 @@
      "ουσίας": "11a463a1bf24",
      "ού": "5746bec693cf",
      "οῖά": "8098f6ba8528",
-     "οῖάπερ": "cbe77c9c6f99",
+     "οῖάπερ": "f64a85a4c571",
      "οῖα": "8a0de5c0a4e6",
      "οῖον": "713f1b384d4e",
      "οῖος": "f434c64cd956",
@@ -8263,7 +8258,7 @@
      "σώματα": "487f6677f276",
      "σῶμα": "fe2588b71390",
      "σῶν": "ab57e21b1489",
-     "σῷ": "d600a5c1cca2",
+     "σῷ": "c3f71699860e",
      "τά": "2a96695ffe22",
      "τάδε": "c1835323f762",
      "τάχος": "06163201992d",
@@ -9519,9 +9514,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "29a87a58",
+   "commit": "199e368a",
    "data": {
-    "theaetetus.json": "5c2f7edb0135"
+    "theaetetus.json": "b5aa4bbf7bc2"
    },
    "date": "2026-12-25",
    "evidence": "tools/stages/evidence/theaetetus/A11.log",
@@ -9541,7 +9536,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "42b2aeaeb587",
+   "log_sha": "9c06c98b9e85",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -10953,7 +10948,7 @@
      "σκευάζω": "f89d4b2723b2",
      "σκεῦος": "9e01d87b4898",
      "σκιαγράφημα": "bad8963804ef",
-     "σκληρός": "66a6fae066c6",
+     "σκληρός": "f203b2fd35cb",
      "σκληρότης": "b87d18dd397a",
      "σκολιός": "fd084250a51c",
      "σκοπέω": "0788ec47e953",
