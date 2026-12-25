@@ -24,7 +24,7 @@ Gender told, common or none; enclitic and stressed forms; two-word reflexives; �
 
 ## 4. The reading
 Two readers apart, 47 questions with 111 passages, among them 12 places where the corpus has another cell than the one asked. They agreed in all but one passage (Cyr. 7.5.78 ἡμῖν αὐτοῖς with a verbal adjective: left out). Then the 25 places of τούτοιν masculine and 30 more duals.
-- Reflexives of two words: confirmed for ἡμῶν / ὑμῶν / σφῶν αὐτῶν, ἡμῖν / ὑμῖν / σφίσιν αὐτοῖς, ἡμᾶς / ὑμᾶς / σφᾶς αὐτούς and σφίσιν αὐταῖς, σφᾶς αὐτάς. Xen. Mem. 2.7.14 ὑμᾶς αὐτάς refused: "you yourselves", the subject is the dog.
+- Reflexives of two words: confirmed for ἡμῶν / ὑμῶν / σφῶν αὐτῶν, ἡμῖν / ὑμῖν / σφίσιν αὐτοῖς, ἡμᾶς / ὑμᾶς / σφᾶς αὐτούς and σφίσιν αὐταῖς, σφᾶς αὐτάς. Xen. Mem. 2.7.14 ὑμᾶς αὐτάς refused. ἐγὼ γάρ εἰμι ὁ καὶ ὑμᾶς αὐτὰς σῴζων: "it is I who save you yourselves too". The dog speaks (ἐγώ) and does the saving; ὑμᾶς αὐτάς, the sheep, is the object, so it does not refer back to the subject.
 - ὥπερ (Isoc., two places) is ὥσπερ that lost its sigma in the source.
 - **Dual in -οιν, σφῷν.** GLAUx calls nearly every one a dative. Of 25 places of τούτοιν masculine 22 were genitives; of 11 neuter ones 10. An automatic parse therefore proves neither case; the sentences read do (τούτοιν dat.: Dem. 27.4, Xen. Lac. 13.3, neuter Isoc. Ep. 9.19; σφῷν dat.: Euthd. 274a and others). Open: οἷν f. Laws 644c, σφῷν Laws 900c.
 - Refused: ὅσῳπερ as masculine ([Dem.] 58.41, Laws 902e: neuter of measure).
@@ -36,3 +36,8 @@ Each form of a pronoun cell has its own sign now; before, one sign stood for the
 ## 6. Not done
 - οὔτις (nom.) and ὅδε f. τῶνδε stand on sentences of the study book Rouse that may be quotations from tragedy. No edition was compared, so the mark stays "study book".
 - Nouns and adjectives with a dual in -οιν that rests on an automatic parse (5 marks of adjectives): the same doubt applies, TODO 44.
+
+## 7. Two remarks of the audit before publication
+- A card of the site that was not read could prove a genitive or dative of the dual. Closed for cards as for GLAUx (study books too). The site has no such card: all its duals were read or annotated by hand. Marks changed: 0.
+- ὅ τι was accepted wherever ὅ stood under the lemma ὅστις. Now ὅ and τι must stand side by side in one section, both of ὅστις, with one parse. All 311 places of the site do (256 + 17 in ancient texts, 38 in study books). Marks changed: 0.
+- 17 regression cases in `tools/test_table_check.py`; 14 of them failed before the change.

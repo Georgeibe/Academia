@@ -206,7 +206,10 @@ for name, l, v, cards_, corp_, kw, want in (
     ('crasis, elision, deictic -ί, -γε', 'ἐγώ', adj_('ἐγώ||ἐμοί/μοι|ἐμέ/με', '', '', 2), {('ἐγώ', 2): [('κἀμοί', '-'), ('ἔμοιγε', '-')], ('ἐγώ', 3): [('μ’', '-'), ('ἔμ’', '-')], ('ἐγώ', 0): [('ἐγᾦμαι', '-'), ('ἔγωγε', '-')]}, {}, {}, ['g-gg------', e9, e9]),
     ('two words: the parts prove no reflexive', 'ἐμαυτοῦ', RE_, {('ἐγώ', 6): [('ἡμῶν', '-')], ('αὐτός', 6): [('αὐτῶν', 'm')]}, {}, {}, ['------g---', '------g---', e9]),
     ('two words, read and reflexive, in this gender only', 'ἐμαυτοῦ', RE_, {}, {}, {'read': {('ἐμαυτοῦ', 'm6', 'ἡμῶν αὐτῶν'): 'x'}}, ['------a---', '------g---', e9]),
-    ('ὅ τι in two words, the card on ὅ', 'ὅστις', adj_('', '', 'ὅ τι/ὅτι'), {('ὅστις', 0): [('ὅ', 'n'), ('τι', 'n')]}, {}, {}, [e9, e9, 'p' + N9, {'n0': 'ag'}]),
+    ('ὅ τι in two words', 'ὅστις', adj_('', '', 'ὅ τι/ὅτι'), {('ὅστις', 0): [('ὅ τι', 'n')]}, {}, {}, [e9, e9, 'p' + N9, {'n0': 'ag'}]),
+    ('… ὅ alone under the lemma ὅστις proves nothing', 'ὅστις', adj_('', '', 'ὅ τι/ὅτι'), {('ὅστις', 0): [('ὅ', 'n'), ('τι', 'n')]}, {'ὅστις': EV_('snn|ὅ')}, {}, [e9, e9, g9]),
+    ('an unread card proves no genitive or dative of the dual', 'οὗτος', adj_('', '', '', 0, ['τούτω|τούτοιν', '|', '|']), {('οὗτος', 12): [('τούτοιν', 'm', 'u')], ('οὗτος', 10): [('τούτω', 'm', 'u')]}, {}, {}, [e9, e9, e9, ['ugggg', n5, n5]]),
+    ('… a card that was read does', 'οὗτος', adj_('', '', '', 0, ['τούτω|τούτοιν', '|', '|']), {('οὗτος', 12): [('τούτοιν', 'm', 'a')]}, {}, {}, [e9, e9, e9, ['ggagg', n5, n5]]),
     ('… and in one', 'ὅστις', adj_('', '', 'ὅ τι/ὅτι'), {}, {'ὅστις': EV_('snn|ὅτι')}, {}, [e9, e9, 'p' + N9, {'n0': 'ga'}]),
     ('the relative ὅς beside its homonym', 'ὅς', adj_('ὅς', '', ''), {}, {'ὅς': EV_('smn|ὅς')}, {'homonyms': {'ὅς'}}, [g9, e9, e9]),
     ('the automatic dative of a dual in -οιν proves no case', 'οὗτος', adj_('', '', '', 0, ['τούτω|τούτοιν', '|', '|']), {}, {'οὗτος': AU_('dmd|τούτοιν', 'dmn|τούτω')}, {}, [e9, e9, e9, ['ugggg', n5, n5]]),
@@ -218,6 +221,38 @@ for name, l, v, cards_, corp_, kw, want in (
     finally:
         for x, f in k_.items(): setattr(pe, x, f)
     ok(f'pronoun, {name}: {g_}, expected {want}', g_ == want and q_[:3] == v[:3])
+# the cards themselves (noun_evidence.site_words), on a text made up for it: ὅ τι only where the two words stand side by side with one parse, the oblique cases of the dual only where the card was read
+import tempfile
+def site_(words, study=False):
+    """words: (form, lemma, parse, review status); every word follows the one before after a space, a form '|' is a comma"""
+    T_, W_, L_, P_c, Q_ = '', [], [], [], ''
+    for f, l, p, q in words:
+        if f == '|': T_ += ','; continue
+        T_ += (' ' if T_ else '') + f
+        for x, X in ((l, L_), (p, P_c)):
+            if [x] not in X: X.append([x])
+        W_.append([f, L_.index([l]), P_c.index([p])]); Q_ += q
+    keep = ne.R
+    with tempfile.TemporaryDirectory() as t_:
+        os.mkdir(os.path.join(t_, 'data')); json.dump({'W': W_, 'L': L_, 'P': P_c, 'Q': Q_, 'pages': [[1, [[1, T_, [1, len(W_)]]]]]}, open(os.path.join(t_, 'data', (sorted(ne.STUDY)[0] if study else 'x') + '.json'), 'w', encoding='utf8'))
+        ne.R = t_
+        try: return sorted((l, i, f, q) for l, (i, g), f, q in ne.site_words(pe.label))
+        finally: ne.R = keep
+rel_ = 'relative pronoun: nominative singular neuter'; acc_ = 'relative pronoun: accusative singular neuter'; dd_ = 'demonstrative pronoun: dative dual masculine'; dn_ = 'demonstrative pronoun: nominative dual masculine'
+for name, words, study, want in (
+    ('ὅ τι side by side is one form', [('ὅ', 'ὅστις', rel_, 'r'), ('τι', 'ὅστις', rel_, 'r')], 0, [('ὅστις', 0, 'ὅ τι', 'a')]),
+    ('ὅ τί with the accent of an enclitic too', [('ὅ', 'ὅστις', rel_, 'r'), ('τί', 'ὅστις', rel_, 'r')], 0, [('ὅστις', 0, 'ὅ τι', 'a')]),
+    ('ὅ with the wrong lemma ὅστις and no τι is no ὅ τι', [('ὅ', 'ὅστις', rel_, 'r'), ('δεῖ', 'δεῖ', 'verb', 'r')], 0, []),
+    ('ὅ and τι apart', [('ὅ', 'ὅστις', rel_, 'r'), ('δεῖ', 'δεῖ', 'verb', 'r'), ('τι', 'ὅστις', rel_, 'r')], 0, []),
+    ('ὅ, τι with a comma between', [('ὅ', 'ὅστις', rel_, 'r'), ('|', '', '', ''), ('τι', 'ὅστις', rel_, 'r')], 0, []),
+    ('ὅ and the indefinite τις', [('ὅ', 'ὅστις', rel_, 'r'), ('τι', 'τις', 'indefinite pronoun: nominative singular neuter', 'r')], 0, [('τις', 0, 'τι', 'a')]),
+    ('ὅ and τι in two cases', [('ὅ', 'ὅστις', rel_, 'r'), ('τι', 'ὅστις', acc_, 'r')], 0, []),
+    ('ὅ τι where one of the two words was not read', [('ὅ', 'ὅστις', rel_, 'r'), ('τι', 'ὅστις', rel_, 'a')], 0, [('ὅστις', 0, 'ὅ τι', 'u')]),
+    ('dual dative, not read', [('τούτοιν', 'οὗτος', dd_, 'a')], 0, []), ('… disputed', [('τούτοιν', 'οὗτος', dd_, 'd')], 0, []), ('… not read, in a study book', [('τούτοιν', 'οὗτος', dd_, 'a')], 1, []),
+    ('… read', [('τούτοιν', 'οὗτος', dd_, 'i')], 0, [('οὗτος', 12, 'τούτοιν', 'a')]), ('dual nominative, not read', [('τούτω', 'οὗτος', dn_, 'a')], 0, [('οὗτος', 10, 'τούτω', 'u')])):
+    try: g_ = site_(words, study)
+    except Exception as x_: g_ = repr(x_)
+    ok(f'cards, {name}: {g_}, expected {want}', g_ == want)
 r = subprocess.run([sys.executable, os.path.join(ne.R, 'tools', 'pron_evidence.py'), '--check'], capture_output=True, text=True); ok('every mark of data/prons.json is the one the evidence gives (pron_evidence.py --check): ' + r.stdout[-300:], r.returncode == 0)
 rep_ = json.load(open(os.path.join(ne.R, 'data', 'prons.json'), encoding='utf8'))
 for l, row, at in (('οὗτος', 3, 0), ('τις', 3, 1), ('ὅς', 4, 0)):

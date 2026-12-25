@@ -52,9 +52,11 @@ def quoted():
 def spoken():
     """tools/noun_capitals.tsv: cards of a common noun with a capital inside a sentence because a speech or a quotation opens there (τὸ Ἐγγύη πάρα δ’ ἄτη): (text, word number, form)"""
     return {(r[0], int(r[1]), r[2]) for r in ROW('noun_capitals.tsv')}
+READ = 'mirh'      # DEVELOPMENT.md: annotated by hand, the token's own correction or a text read whole, read by AI, read by a person
 def site_words(label):
     """every word of the site's cards whose parse label(text of the parse) → x is not None: (lemma, x, form, a | u | s). A small-letter lemma with a capital inside a sentence (Νύμφαις, Θεῶν Ὄχημα) is used as a name and
-    proves no form of the common word: left out. Used for nouns here, for adjectives by adj_evidence.py"""
+    proves no form of the common word: left out. ὅ τι: one form where ὅ and τι, both of ὅστις and with one parse, stand side by side in one section; each of the two alone proves nothing. A genitive or dative of the dual
+    (cells 11, 12: one form) counts only where the card was read, in a study book too. Used for nouns here, for adjectives and pronouns by adj_evidence.py, pron_evidence.py"""
     for f in sorted(glob.glob(os.path.join(R, 'data', '*.json'))):
         d = json.load(open(f, encoding='utf8')); text = os.path.basename(f)[:-5]
         if not (isinstance(d, dict) and 'W' in d and 'P' in d): continue
@@ -66,9 +68,14 @@ def site_words(label):
                 for k in range(a - 1, b):
                     w = d['W'][k]; j = txt.find(w[0], q); before = last + ' ' + txt[:j] if j >= 0 else 'x'; q = j + len(w[0]) if j >= 0 else q
                     if w[1] is None or w[2] not in K: continue
-                    l = d['L'][w[1]][0]
+                    l = d['L'][w[1]][0]; form = nfc(w[0]); read = d['Q'][k] in READ
+                    if l == 'ὅστις' and norm(form).lower() in ('ὅ', 'τι', 'τί'):
+                        v = d['W'][k + 1] if k + 1 < b else None
+                        if norm(form).lower() != 'ὅ' or not v or norm(v[0]) not in ('τι', 'τί') or v[1:3] != w[1:3] or not txt[q:].startswith(' ' + v[0]): continue
+                        form = 'ὅ τι'; read = read and d['Q'][k + 1] in READ
+                    if K[w[2]][0] in (11, 12) and not read: continue
                     if w[0][:1] != w[0][:1].lower() and l[:1] == l[:1].lower() and not starts(before) and (text, k + 1, w[0]) not in spoken(): continue
-                    yield l, K[w[2]], nfc(w[0]), 's' if text in STUDY and not compared(text, page, n) and (text, k + 1, w[0]) not in quoted() else 'a' if d['Q'][k] in 'mirh' else 'u'
+                    yield l, K[w[2]], form, 's' if text in STUDY and not compared(text, page, n) and (text, k + 1, w[0]) not in quoted() else 'a' if read else 'u'
                 last = txt[-3:]
 def noun_label(p):
     """the parse of a noun card → (cell 0-14, gender or '-'); a card in crasis has another form and proves none"""

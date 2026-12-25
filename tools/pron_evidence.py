@@ -5,9 +5,9 @@ and the form of the entry: tools/adj_evidence.py (without degrees). What is diff
   says that the form is found there, not in which of the two. Kind 2 (ἐγώ, σύ, ἕ): no gender.
 - Accent. Of σοῦ/σου, ἐμοί/μοι, ἕ/ἑ each form has its own evidence: σου is no proof of σοῦ, nor σοῦ of σου. An enclitic without its accent (τινος) is the form of the table (τινός) where the cell has no other form of these letters; so is an
   accentless form that has the accent of the next enclitic (μού τι).
-- Two words. ὅ τι: the cards have ὅστις on ὅ and on τι. ἡμῶν αὐτῶν, σφᾶς αὐτούς as the plural of the reflexives: the same two words also mean "us ourselves", so they count only where the sentence was read and is reflexive
+- Two words. ὅ τι: the cards have ὅστις on ὅ and on τι; it counts only where the two stand side by side with one parse. ἡμῶν αὐτῶν, σφᾶς αὐτούς as the plural of the reflexives: the same two words also mean "us ourselves", so they count only where the sentence was read and is reflexive
   (tools/pron_evidence_read.tsv).
-- Genitive and dative of the dual are one form, and the automatic parse of GLAUx calls nearly every one a dative (of 25 places of τούτοιν read, 22 were genitives): for these two cases it proves nothing before the sentence was read.
+- Genitive and dative of the dual are one form, and the automatic parse of GLAUx calls nearly every one a dative (of 25 places of τούτοιν read, 22 were genitives): for these two cases no source proves anything before the sentence was read, a card of the site no more than GLAUx.
 - ἔγωγε, οὑτοσί, elided forms (μ’, ταῦτ’) and crasis (κἀμοί, ταὐτά) are other forms and prove no full one.
 usage: pron_evidence.py            write the marks (after any change of the tables, cards or evidence; tools/nominal_tables.py takes the marks from here)
        pron_evidence.py --check    exit 1 when a mark is not the one the evidence gives now
@@ -43,7 +43,7 @@ def given(): return {(r[0], r[1], r[2]) for r in ROW('pron_dict_forms.tsv')}
 bare = lambda s: ne.nfc(''.join(c for c in ne.D(s) if c not in '\u0300\u0301\u0342'))
 def same(lem, cell, y, form, i, card=False):
     """is this word of a text the form y of this cell (its forms joined by /)"""
-    if y == 'ὅ τι': return ne.norm(form) == 'ὅ'
+    if 'ὅ τι' in (y, form): return y == form      # noun_evidence.site_words puts the two words together
     if ne.same(y, form, i, card): return True
     f, x = ne.norm(form), ne.norm(y); acc = lambda s: bare(s) != s
     return lem in ENCLITIC and acc(f) != acc(x) and ne.same(bare(x), bare(f), i, card) and not any(z != y and bare(ne.norm(z)) == bare(x) for z in cell.split('/'))
@@ -52,7 +52,7 @@ def found(lem, i, form, kind=0, cell=None):
     cell = cell or form; g_ = lambda g: '*' if kind == 2 else 'm' if kind == 1 and g != 'n' else g; k = 'spd'[i // 5]; c = 'ngdav'[i % 5]; out = []
     out += [('a', g_(g), 1, read()[lem, f'{g}{i}', form]) for g in 'mfn' if (lem, f'{g}{i}', form) in read()]      # read in its sentence: counts whatever the automatic parse says
     if ' ' in form and form != 'ὅ τι': return out
-    for l in lemma_names(lem): out += [(q, g_(g), n, 'site') for (f, g, q), n in cards().get((l, i), {}).items() if same(lem, cell, form, f, i, True)]
+    for l in lemma_names(lem): out += [(q, g_(g), n, 'site') for (f, g, q), n in cards().get((l, i), {}).items() if (q != 'u' or i not in (11, 12)) and same(lem, cell, form, f, i, True)]
     for name in lemma_names(lem):
         for key, (h, a, at) in corpus().get(name, {}).items():
             tag, f = key.split('|', 1); g = tag[1] if tag[1] in 'mfn' else '-'; x = (lem, f'{g}{i}', form)
