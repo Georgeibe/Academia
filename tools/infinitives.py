@@ -82,8 +82,20 @@ def rule(d, js):
             if lem(k) != 'ὁ' and not (par(k).startswith('numeral (indeclinable') or par(k).startswith(('adjective', 'numeral')) and case(k + 1) == case(k) and lem(k + 1) != 'ὁ'): break
             k += 1
     left = [j for j in js if j not in out and lem(j) not in ('οὐ', 'μή')]; return [j for j in left if 'genitive' not in par(j)] or left
-def governed(rows, texts, bk=None, extra=None):
-    """the governing word of a line is the one the readers settled (the third, or the two where they agree) unless a note says why not, and that of the mark where the data name one"""
+def decisions():
+    """{(text, section, infinitive, what, other value, decided value): reason} from tools/stages/infinitives_decisions.tsv; a line without all its seven fields decides nothing"""
+    L = [l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools', 'stages', 'infinitives_decisions.tsv'), encoding='utf8') if l.strip() and l[0] != '#']; return {tuple(r[:6]): r[6] for r in L if len(r) == 7 and all(v.strip() for v in r) and len(r[6].strip()) > 9}
+USED = set()   # the decisions that a check has needed
+def decided(kept, *k):
+    if k in kept: USED.add(k)
+    return k in kept
+def idle(kept, texts): return [('a decision of infinitives_decisions.tsv that nothing needs', *k) for k in kept if k[0] in texts and k not in USED]
+def governs(d, j):
+    """can this word govern an infinitive at all? A number one too high or too low mostly falls on a word that cannot"""
+    w = d['W'][j]; return w[2] is not None and not d['P'][w[2]][0].startswith(('particle', 'conjunction', 'preposition', 'definite')) and d['L'][w[1]][0] not in ('οὐ', 'μή', 'ὁ')
+def governed(rows, texts, bk=None, extra=None, kept=None):
+    """the governing word of a line is the one the readers settled (the third, or the two where they agree) unless infinitives_decisions.tsv decides for exactly another word, and that of the mark where the data name one"""
+    kept = decisions() if kept is None else kept
     bk = bk or {t: v for t, v in books()[0].items() if t in texts}; extra = [z for z in more() if z[0] in bk] if extra is None else extra; F = names(bk, extra); late = {z[2] for z in extra}; A = {}; bad = []
     for f in sorted(F, key=lambda f: f in late):
         for who, r in saved(f):
@@ -96,8 +108,9 @@ def governed(rows, texts, bk=None, extra=None):
         try: i = one(W, *S[r[1]], r[2]); g = [] if r[6] == '-' else [at(W, S, r[1], r[6])]
         except (KeyError, ValueError): continue   # problems() names it
         v = A.get((r[0], i), {}); want = v[3] if 3 in v else v[1] if 1 in v and 2 in v and v[1] == v[2] else None
-        if want is not None and want != g and not r[11]: bad.append(('the governing word is not the one the readers settled, and no note says why', *r[:3], r[6], ' '.join(W[j][0] for j in want) or '-'))
-        bad += [('the mark has another governing word than the register', *r[:3], c[1], ' '.join(W[j][0] for j in c[3]), r[6]) for c in d['C'] if c[0] == i and c[1] in ('aci', 'nci') and c[3] and c[3] != g and not r[11]]
+        say = lambda js: ' '.join(W[j][0] for j in js) or '-'
+        if want is not None and want != g and not decided(kept, *r[:3], 'governor', say(want), r[6]): bad.append(('the governing word is not the one the readers settled, and no decision says so', *r[:3], r[6], say(want)))
+        bad += [('the mark has another governing word than the register', *r[:3], c[1], say(c[3]), r[6]) for c in d['C'] if c[0] == i and c[1] in ('aci', 'nci') and c[3] and c[3] != g and not decided(kept, *r[:3], 'governor of the mark', say(c[3]), r[6])]
     return bad
 def composition(texts, extra=None, bk=None, kept=None):
     """marks aci and nci whose words are not those the readers settled in full: the third reader, or the two where they agree; differences of the two that nobody decided. kept: the reasoned exceptions of tools/stages/infinitives_words.tsv"""
@@ -200,11 +213,11 @@ def fit(rows, texts):
         if r[7] != 'open' and '·' in r[4:6]: bad.append(('function or subject not determined', *r[:6]))
     return bad
 def stale(rows, texts): return [('CP of the data is not that of the register: run tools/infinitives.py --write', t) for t, d in texts.items() if d.get('CP', []) != understood(rows, d, t)]
-def everything(rows, texts, listed=None): bk, fi = listed or books(); return missing(rows, bk, required()) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts, [z for z in more() if z[0] in bk])) + reread(rows, texts) + stale(rows, texts) + unasked(rows) + fit(rows, texts) + composition({t: texts[t] for t in bk if t in texts}, None, bk) + governed(rows, {t: texts[t] for t in bk if t in texts}, bk)
+def everything(rows, texts, listed=None): bk, fi = listed or books(); USED.clear(); return missing(rows, bk, required()) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts, [z for z in more() if z[0] in bk])) + reread(rows, texts) + stale(rows, texts) + unasked(rows) + fit(rows, texts) + composition({t: texts[t] for t in bk if t in texts}, None, bk) + governed(rows, {t: texts[t] for t in bk if t in texts}, bk) + idle(decisions(), [t for t in bk if t in texts])
 def understood(rows, d, t): return sorted(one(d['W'], *sections(d)[r[1]], r[2]) for r in rows if r[0] == t and r[5] == 'accp' and 'aci' in r[3].split('+'))
-def problems(rows, texts):
+def problems(rows, texts, kept=None):
     """[what is wrong]; rows: the lines, texts: {name: data} of the texts that must be complete"""
-    bad, seen = [], collections.Counter()
+    bad, seen = [], collections.Counter(); kept = decisions() if kept is None else kept
     for r in rows:
         if len(r) != 12 or r[0] not in texts: bad.append(('line', r[:3])); continue
         d = texts[r[0]]; S = sections(d); W, P = d['W'], d['P']; par = lambda i: P[W[i][2]][0] if W[i][2] is not None else ''
@@ -215,18 +228,18 @@ def problems(rows, texts):
         if say != have: bad.append(('the mark is not that of the text', r[:4], sorted(have)))
         if r[4] not in FU and r[4] != '·' or r[5] not in SU or r[7] not in ST: bad.append(('unknown code', r[:8])); continue
         if r[7] in ('marked before', 'added') and not say or r[7] in ('no mark', 'open', 'taken out') and say: bad.append(('status against mark', r[:8]))
-        if r[7] not in ('marked before', 'taken out') and (r[4] == '·' or not r[8] or not r[9]): bad.append(('not read by two', r[:4]))
+        if (r[7] not in ('marked before', 'taken out') or r[0].rsplit('-', 1)[0] in COMPLETE) and (r[4] == '·' or not r[8] or not r[9]): bad.append(('not read by two', r[:4]))
         if r[7] == 'open' and not r[11].startswith('open'): bad.append(('open without the two readings', r[:4]))
         if r[7] == 'added' and 'aci' in say and r[5] not in ('acc', 'accp'): bad.append(('aci without a subject of its own', r[:6]))
         if r[7] == 'added' and 'nci' in say and (r[5] not in ('nom', 'nomp') or r[4] != 'O'): bad.append(('nci without the subject of the governing verb', r[:6]))
         if r[7] == 'no mark' and r[5] == 'acc': bad.append(('a subject in the accusative and no mark', r[:6]))
         for c in M:
             if c[1] == 'aci' and r[5] == 'accp' and not (c[2] and all('accusative' in par(j) and d.get('R', 'P' * len(W))[j] in 'nPad' and ('pronoun' not in par(j) or d['L'][W[j][1]][0] == 'αὐτός') and d['L'][W[j][1]][0] != 'ὁ' for j in c[2])): bad.append(('accp: a word of the mark is no agreeing predicate or participle', r[:4], [W[j][0] for j in c[2]]))
-        v = r[10] or (r[8] if r[8].rstrip(' ?') == r[9].rstrip(' ?') else '')   # what the readers settled; another code needs its reason in the note
-        if r[7] != 'open' and v and not r[11] and v.split()[1:3] != [r[4], r[5]]: bad.append(('two readers agree, or the third says it, and the line says something else', r[:3], r[4:6], v))
+        v = r[10] or (r[8] if r[8].rstrip(' ?') == r[9].rstrip(' ?') else '')   # what the readers settled; another code needs its line in infinitives_decisions.tsv
+        if r[7] != 'open' and v and v.split()[1:3] != [r[4], r[5]] and not decided(kept, *r[:3], 'code', v, f'{r[4]} {r[5]}'): bad.append(('two readers agree, or the third says it, and the line says something else', r[:3], r[4:6], v))
         if r[6] != '-':
             try:
-                if par(at(W, S, r[1], r[6])).startswith(('particle', 'conjunction', 'preposition', 'definite')) or d['L'][W[at(W, S, r[1], r[6])][1]][0] in ('οὐ', 'μή', 'ὁ'): bad.append(('a particle, conjunction or article cannot govern: a word miscounted?', r[:3], r[6]))
+                if not governs(d, at(W, S, r[1], r[6])): bad.append(('a particle, conjunction or article cannot govern: a word miscounted?', r[:3], r[6]))
             except ValueError: bad.append(('no such governing word', r[:3], r[6]))
         if r[7] == 'no mark' and r[5] == 'accp': bad.append(('a subject shown by an accusative but left out and no mark', r[:6]))
         if r[7] == 'added':

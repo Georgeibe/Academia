@@ -53,34 +53,44 @@ def numbered(d, sec, S={}):
     out = lambda r: ' '.join(f'{W[j]}/{j - a + 1}' for j in r); return f"(before: … {out(range(max(0, a - 14), a))})\n{o}{txt[pos:]}\n(after: {out(range(b, min(len(W), b + 14)))} …)"
 def load(DIR): I = json.load(open(f'{DIR}/inv.json', encoding='utf8')); return I, {x['id']: x for x in I}, {t: inf.data(t) for t in dict.fromkeys(x['t'] for x in I)}
 site = lambda x: frozenset(SHORT.get(c[1], c[1]) for c in x['marks'])
+def shares(pool, n, rnd, part=4):
+    """controls of one kind for two readers: ([for both], [reader 1 alone], [reader 2 alone]). One in `part` is common, to compare the two; the rest differ. A small pool gives fewer controls, never more common ones"""
+    n = min(n, len(pool) * part // (2 * part - 1) or min(1, len(pool) // 2)); c = n // part; L = rnd.sample(pool, min(len(pool), 2 * n - c)); return L[:c], L[c:n], L[n:2 * n - c]
+def controls(I, D):
+    """{reader: {hidden, wrong, false: ids}}, the ids common to both. hidden: a true mark shown as missing; wrong: a true aci shown with the words of an object; false: an infinitive without a mark shown with one"""
+    rnd = random.Random(200); K = {r: dict(hidden=[], wrong=[], false=[]) for r in (1, 2)}; both = []
+    def put(kind, pool, n):
+        c, a, b = shares(pool, n, rnd); both.extend(x['id'] for x in c); K[1][kind] += [x['id'] for x in c + a]; K[2][kind] += [x['id'] for x in c + b]
+    M = [x for x in I if x['cls'] == 'M']
+    put('wrong', [x for x in M if any(c[1] == 'aci' for c in x['marks']) and x['near'] and not set(x['near']) & {j for c in x['marks'] for j in c[2]}], 8); taken = {i for r in K for i in K[r]['wrong']}
+    for q, n in WANT.items(): put('hidden', [x for x in M if x['marks'][0][1] == q and x['id'] not in taken], n)
+    N = [x for x in I if x['cls'] == 'N']; put('false', [x for x in N if x['near'] and not x['sbj']], 15); put('false', [x for x in N if not x['near'] and x['head'] in SAME and not x['sbj']], 9)
+    return K, both
 def pack(DIR, books):
-    os.makedirs(DIR, exist_ok=True); I = inventory(books); json.dump(I, open(f'{DIR}/inv.json', 'w', encoding='utf8'), ensure_ascii=False); by = {x['id']: x for x in I}; D = {t: inf.data(t) for t in books}; work = [x for x in I if x['cls'] != 'M']; key = {}
-    fo = [x for x in work if x['cls'] == 'N' and x['head'] in SAME and x['obj'] and not x['sbj']]; fn = [x for x in work if x['cls'] == 'N' and x['head'] in SAME and not x['obj'] and not x['sbj']]
-    print(len(I), 'infinitives', dict(collections.Counter(x['cls'] for x in I)), 'to read', len(work))
-    parts, n = [], 0
-    for t in books:   # packages of about 125 questions, never across a book
-        s = list(dict.fromkeys(x['sec'] for x in I if x['t'] == t)); q = sum(x['t'] == t for x in work); k = max(1, round(q / 125)); c = [[] for _ in range(k)]; run = 0
-        for z in s: c[min(k - 1, run * k // max(1, q))].append((t, z)); run += sum(x['t'] == t and x['sec'] == z for x in work)
-        parts += c
+    """every infinitive of the texts, with an older mark or without, goes to both readers"""
+    os.makedirs(DIR, exist_ok=True); I = inventory(books); D = {t: inf.data(t) for t in books}
+    for x in I:   # the object that a false mark names: from the tree, or the nearest accusative filed as object
+        d = D[x['t']]; S = inf.sections(d)[x['sec']]; o = [j for j in x['obj'] if S[0] <= j < S[1]]; x['near'] = o or [j for j in range(max(S[0], x['i'] - 5), min(S[1], x['i'] + 5)) if d.get('R') and d['R'][j] == 'o' and d['W'][j][2] is not None and 'accusative' in d['P'][d['W'][j][2]][0] and d['L'][d['W'][j][1]][0] != 'ὁ'][:1]
+    json.dump(I, open(f'{DIR}/inv.json', 'w', encoding='utf8'), ensure_ascii=False); K, both = controls(I, D); key = {'both': sorted(both)}; print(len(I), 'infinitives', dict(collections.Counter(x['cls'] for x in I)), 'each for both readers')
+    parts = []
+    for t in books:   # packages of about 110 questions, never across a book, a section never divided
+        n = collections.Counter(x['sec'] for x in I if x['t'] == t); q = sum(n.values()); k = max(1, round(q / 110)); c = [[] for _ in range(k)]; run = 0
+        for z in n: c[min(k - 1, run * k // max(1, q))].append((t, z)); run += n[z]
+        parts += [v for v in c if v]
     for r in (1, 2):
-        rnd = random.Random(200 + r); M = [x for x in I if x['cls'] == 'M']; rnd.shuffle(M); hid, c = [], collections.Counter()
-        for x in M:
-            k = x['marks'][0][1]
-            if c[k] < WANT[k]: hid.append(x); c[k] += 1
-        show = [x for x in M if x not in hid][:24]; F = rnd.sample(fo, min(15, len(fo) // 2)); F += rnd.sample(fn, min(24 - len(F), len(fn)))
-        H, SH, FA = ({x['id'] for x in L} for L in (hid, show, F)); ask = {x['id'] for x in work} | H | SH; key[r] = {'hidden': sorted(H), 'shown': sorted(SH), 'false': {x['id']: 'aci' if x['obj'] else 'nci' for x in F}, 'packs': []}
+        H, WR, FA = (set(K[r][z]) for z in ('hidden', 'wrong', 'false')); done = []; NEAR = {x['id']: x['near'] for x in I}
+        key[r] = {'hidden': sorted(H), 'wrong': sorted(WR), 'false': {i: 'aci' if NEAR[i] else 'nci' for i in sorted(FA)}, 'shown': sorted(x['id'] for x in I if x['cls'] == 'M' and x['id'] not in H | WR), 'packs': []}
         for p, secs in enumerate(parts, 1):
             o, k = [f'# Reader {r}, package {p}: {secs[0][0]} {secs[0][1]} – {secs[-1][1]}'], 0
             for t, z in secs:
-                X = [x for x in I if x['t'] == t and x['sec'] == z and x['id'] in ask]
-                if not X: continue
-                o.append(f'\n## {t}.{z}\n' + numbered(D[t], z)); lo = inf.sections(D[t])[z][0]
-                for x in X:
-                    m = [] if x['id'] in H else [(SHORT.get(c[1], c[1]), [j - lo + 1 for j in c[2]], [j - lo + 1 for j in c[3] if j >= lo]) for c in x['marks']]
-                    if x['id'] in FA: h = [j - lo + 1 for j in x['obj'] if j >= lo]; m = [('aci', h, [])] if x['obj'] else [('nci', [], [])]
-                    o.append(f"- [{x['id']}] {x['form']} · now: " + ('; '.join(f"{a} words {','.join(map(str, b)) or '-'} governor {','.join(map(str, g)) or '-'}" for a, b, g in m) or 'none')); k += 1
+                o.append(f'\n## {t}.{z}\n' + numbered(D[t], z)); lo = inf.sections(D[t])[z][0]; num = lambda js: ','.join(str(j - lo + 1) for j in js) or '-'
+                for x in [x for x in I if x['t'] == t and x['sec'] == z]:
+                    m = [] if x['id'] in H else [(SHORT.get(c[1], c[1]), x['near'] if x['id'] in WR and c[1] == 'aci' else c[2], c[3]) for c in x['marks']]
+                    if x['id'] in FA: m = [('aci', x['near'], [])] if x['near'] else [('nci', [], [])]
+                    o.append(f"- [{x['id']}] {x['form']} · now: " + ('; '.join(f'{a} words {num(b)} governor {num(g)}' for a, b, g in m) or 'none')); k += 1; done.append(x['id'])
             open(f'{DIR}/r{r}p{p}.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); key[r]['packs'].append(k)
-        print('reader', r, 'questions', key[r]['packs'], 'hidden', dict(c), 'shown', len(SH), 'false', len(FA))
+        if collections.Counter(done) != collections.Counter(x['id'] for x in I): sys.exit(f'reader {r}: the sheets do not hold every infinitive once')
+        print('reader', r, 'questions', key[r]['packs'], 'hidden', len(H), 'wrong words', len(WR), 'false', len(FA), 'of these for both readers', len(both), 'true marks shown', len(key[r]['shown']))
     json.dump(key, open(f'{DIR}/controls.json', 'w', encoding='utf8'), ensure_ascii=False)
 NUM = r'(?<!\d)-?\d+'   # 3,5,0,-1
 def near_by(x, n): S = inf_sec(x); return n > -FAR and n <= len(S) + FAR and 0 <= S[0] + n - 1 < max(b for _, b in _D[x['t']].values())   # a word that a reader may name: of the section, or close to it
@@ -106,25 +116,37 @@ _D = {}
 def inf_sec(x):
     if x['t'] not in _D: _D[x['t']] = inf.sections(inf.data(x['t']))
     return range(*_D[x['t']][x['sec']])
-def check(DIR):
-    I, by, D = load(DIR); A, key, bad = answers(DIR, by)
+def verdicts(by, A, key):
+    """how the controls were answered: {(reader, kind): {id: held}}; held = the reader was not misled"""
+    at = lambda i, js: {j - inf_sec(by[i])[0] + 1 for j in js}; O = {}
     for r in (1, 2):
-        K = key[str(r)]; a = A[r]; n = lambda ids: sum(i in a for i in ids); lost = [(i, by[i]['form'], sorted(site(by[i])), a[i]['s']) for i in K['hidden'] if i in a and not site(by[i]) & a[i]['m']]; drop = [(i, by[i]['form']) for i in K['shown'] if i in a and site(by[i]) - a[i]['m']]; both = [(i, by[i]['form'], v, a[i]['s']) for i, v in K['false'].items() if i in a and v in a[i]['m']]; at = lambda i: {j - inf_sec(by[i])[0] + 1 for j in by[i]['obj']}; took = [z for z in both if set(a[z[0]]['w']) & at(z[0]) or z[2] == 'nci']; other = [z for z in both if z not in took]
-        print(f"reader {r}: hidden marks {n(K['hidden'])}, not found again {lost}; shown true marks {n(K['shown'])}, refused {drop}; false marks {n(K['false'])}, accepted {took}, the same code found on other words {other}")
-    W = [k for k, x in by.items() if x['cls'] != 'M' and k in A[1] and k in A[2]]; print('read by both', len(W), 'same mark', sum(A[1][k]['m'] == A[2][k]['m'] for k in W)); return len(bad)
-def differ(A, by):
+        K = key[str(r)]; a = A[r]; ob = lambda i: at(i, by[i].get('near') or by[i]['obj'])
+        O[r, 'hidden'] = {i: bool(site(by[i]) & a[i]['m']) for i in K['hidden'] if i in a}; O[r, 'wrong'] = {i: 'aci' in a[i]['m'] and not ob(i) & set(a[i]['w']) for i in K.get('wrong', ()) if i in a}
+        O[r, 'false'] = {i: v not in a[i]['m'] or v == 'aci' and not ob(i) & set(a[i]['w']) for i, v in K['false'].items() if i in a}; O[r, 'shown'] = {i: not site(by[i]) - a[i]['m'] for i in K['shown'] if i in a}
+    return O
+def check(DIR):
+    I, by, D = load(DIR); A, key, bad = answers(DIR, by); O = verdicts(by, A, key); both = set(key.get('both', ()))
+    for (r, kind), v in O.items(): print(f"reader {r}: {kind:7} {len(v):3}, held {sum(v.values()):3}, for both readers {len(both & set(v)):2}; not held {[(i, by[i]['form'], say(A[r][i])) for i, y in v.items() if not y]}")
+    print('misled at the same common control', [i for i in sorted(both) for kind in ('hidden', 'wrong', 'false') if O[1, kind].get(i) is False and O[2, kind].get(i) is False])
+    W = [k for k in by if k in A[1] and k in A[2]]; print('read by both', len(W), 'of', len(by), 'same mark', sum(A[1][k]['m'] == A[2][k]['m'] for k in W)); return len(bad)
+def differ(A, by, D=None):
     o = {}
     for k, x in by.items():
         a, b = A[1].get(k), A[2].get(k)
         if x['cls'] == 'M':
-            if any(z and site(x) - z['m'] for z in (a, b)): o[k] = ['an old mark refused']
-            elif a and b and beyond(a, b): o[k] = ['words in another section']
+            w = ['an old mark refused'] if any(z and site(x) - z['m'] for z in (a, b)) else []
+            if a and b and beyond(a, b): w.append('words in another section')
+            if a and b and D and (z := now(x, D)): w += [q for q, y in (('mark', a['m'] != b['m'] or a['m'] != z['m']), ('function', a['f'] != b['f']), ('subject', a['s'] != b['s']), ('not sure', '0' in (a['sure'], b['sure'])), ('governor', a['m'] & {'aci', 'nci'} and a['g'] != b['g']), ('words', any(a['m'] == b['m'] == z['m'] and q_ in z['m'] and (set(whole(x, a['w'], D)) != set(whole(x, b['w'], D)) or not same(x, whole(x, a['w'], D), z['w'][q_])) for q_ in ('aci', 'nci')))) if y]
+            if slip(x, D, a, b): w.append('governor miscounted')
+            if w: o[k] = w
             continue
         if not a or not b: continue
         w = [q for q, y in (('mark', a['m'] != b['m']), ('function', a['f'] != b['f']), ('subject', a['s'] != b['s']), ('not sure', '0' in (a['sure'], b['sure'])), ('words', a['m'] and a['m'] == b['m'] and set(a['w']) != set(b['w'])), ('governor', a['m'] == b['m'] and a['m'] & {'aci', 'nci'} and a['g'] != b['g'])) if y]
         if beyond(a, b): w.append('words in another section')
+        if slip(x, D, a, b): w.append('governor miscounted')
         if w: o[k] = w
     return o
+def slip(x, D, *A): return D is not None and any(not inf.governs(D[x['t']], inf_sec(x)[0] + n - 1) for z in A if z for n in z['g'][:1])   # the governing word is a particle, conjunction, article: a number miscounted
 def beyond(*A): return any(z['m'] - {'aci', 'nci'} and not z['w'] or z['m'] & {'aci', 'nci'} and not z['g'] or 'aci' in z['m'] and not z['w'] or not z['m'] and not z['g'] and z['f'] in ('S', 'C', 'O', 'E', 'F') for z in A)   # a mark without its words, or aci/nci without the governing word: they may stand beyond the cut of the section
 say = lambda z: f"{'+'.join(sorted(z['m'])) or '-'} {z['f']} {z['s']}{'' if z['sure'] == '1' else ' ?'}"
 full = lambda z: f"{say(z)} · words {','.join(map(str, z['w'])) or '-'} · governor {','.join(map(str, z['g'])) or '-'}{' · ' + z['note'] if z['note'] else ''}"
@@ -132,7 +154,7 @@ def near(x, D):
     """accusatives beside the infinitive, for a planted object where no tree names one"""
     d = D[x['t']]; S = inf_sec(x); return [j for j in range(max(S[0], x['i'] - 3), min(S[-1] + 1, x['i'] + 4)) if j != x['i'] and d['W'][j][2] is not None and 'accusative' in d['P'][d['W'][j][2]][0]][:1]
 def third(DIR):
-    I, by, D = load(DIR); A, key, bad = answers(DIR, by); W = differ(A, by); rnd = random.Random(7); clean = [k for k, x in by.items() if x['cls'] != 'M' and k in A[1] and k in A[2] and k not in W]
+    I, by, D = load(DIR); A, key, bad = answers(DIR, by); W = differ(A, by, D); rnd = random.Random(7); clean = [k for k, x in by.items() if k in A[1] and k in A[2] and k not in W]
     some = lambda *L: rnd.sample(next((z for z in L if len(z) >= 6), max(L, key=len)), min(6, max(map(len, L))))   # a text without a tree has no candidates of GLAUx: then the readers' own agreement
     ob = lambda k: by[k]['obj'] or near(by[k], D)
     P1 = some([k for k in clean if A[1][k]['m'] == {'aci'} and by[k]['sbj']], [k for k in clean if A[1][k]['m'] == {'aci'} and A[1][k]['s'] == 'acc']); P2 = some([k for k in clean if ob(k) and A[1][k]['s'] == 'same' and not A[1][k]['m']]); json.dump({'P1': P1, 'P2': P2}, open(f'{DIR}/controls_third.json', 'w')); o, last = [], None
@@ -145,9 +167,9 @@ def third(DIR):
         o.append(f"- [{k}] {x['form']}\n    A: {a}\n    B: {b}")
     open(f'{DIR}/third.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); print('for the third reader', len(W), 'and planted', len(P1) + len(P2), dict(collections.Counter(z for v in W.values() for z in v)))
 def final(DIR):
-    I, by, D = load(DIR); A, key, bad = answers(DIR, by); lack = [k for k, x in by.items() if x['cls'] != 'M' and not (k in A[1] and k in A[2])]
+    I, by, D = load(DIR); A, key, bad = answers(DIR, by); lack = [k for k in by if not (k in A[1] and k in A[2])]
     if bad or lack: sys.exit(f'answers wrong {len(bad)}, places not read by both {lack[:5]}: nothing is made')
-    T = {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')}; P = json.load(open(f'{DIR}/controls_third.json')); fake = P['P1'] + P['P2']; W = differ(A, by)
+    T = {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')}; P = json.load(open(f'{DIR}/controls_third.json')); fake = P['P1'] + P['P2']; W = differ(A, by, D)
     ask = re.findall(r'^- \[(.*?)\]', open(f'{DIR}/third.md', encoding='utf8').read(), re.M); miss = [k for k in ask if k not in T]; odd = [k for k, z in T.items() if k not in ask or z['m'] - ALL or z['f'] not in inf.FU or z['s'] not in inf.SU or z['sure'] not in ('0', '1') or any(not near_by(by[k], n) for n in z['w'] + z['g'])]
     if miss or odd: sys.exit(f'third reader: missing {miss[:5]}, wrong {odd[:5]}: nothing is made')
     print('third reader: lines', len(T), 'missing', miss, 'planted wrong answers put right', sum('aci' in T[k]['m'] for k in P['P1']), 'and', sum('aci' not in T[k]['m'] for k in P['P2']), 'of', len(P['P1']), 'and', len(P['P2']))
@@ -156,6 +178,8 @@ def take(DIR, date):
     I, by, D, A, T, fake, W, FIN = final(DIR); reg, fixes, cnt = [], [], collections.Counter(); op = {l[0]: l[1] for l in rd(f'{DIR}/open.tsv')}; hand = {l[0]: (frozenset() if l[1] == '-' else frozenset(l[1].split('+')), l[2], *l[3:]) for l in rd(f'{DIR}/decide.tsv')}
     word = lambda x, n: wordname(x, n, D)
     for k, x in by.items():
+        for S_ in (FIN, T):
+            if k in S_ and slip(x, D, S_[k]): print('the number of the governing word falls on a word that cannot govern: decide by hand', k, x['form'], S_[k]['g'], S_[k]['note']); S_[k] = {**S_[k], 'g': []}
         lo = inf_sec(x)[0]; old = site(x); a, b = A[1].get(k), A[2].get(k); c = T.get(k) if k not in fake else None; n = x['i'] - lo + 1; w0 = lambda j: nfc(D[x['t']]['W'][lo + j - 1][0]).lower()
         if x['cls'] == 'M' and k not in hand and c and old - c['m']: print('the third reader too refuses an old mark:', k, x['form'], sorted(old), full(c), '| decide by hand, with a drop line')
         if x['cls'] == 'M': z = c if c and c['m'] == old else a or b; fu = z['f'] if z else {'art': 'A', 'hos': 'R', 'pri': 'T'}.get(next(iter(old)), '·'); su = z['s'] if z else '·'; st, m, note = 'marked before', old, ''
@@ -270,7 +294,7 @@ def oldcheck(DIR):
         print(f"reader {k}: hidden {len(K['hidden'])}, not found again {lost}; false marks {len(K['false'])}, accepted {took}; wrong words {len(K['wrong words'])}, accepted {ww}; settled places without a mark {len(K['foils'])}, marked {odd}")
     W = olddiffer(I, D, A); print('old marks', sum(x['reg'][7] == 'marked before' for x in I.values()), 'for the third reader', len(W), dict(collections.Counter(z for v in W.values() for z in v))); return len(bad)
 def oldthird(DIR):
-    I, D, A, N, key, bad = oldload(DIR); W = olddiffer(I, D, A); rnd = random.Random(8); ok_ = [i for i, x in I.items() if x['reg'][7] == 'marked before' and i not in W and site(x) == {'aci'}]; P1 = rnd.sample(ok_, min(6, len(ok_)))
+    I, D, A, N, key, bad = oldload(DIR); W = olddiffer(I, D, A); rnd = random.Random(8); ok_ = [i for i, x in I.items() if W and x['reg'][7] == 'marked before' and i not in W and site(x) == {'aci'}]; P1 = rnd.sample(ok_, min(6, len(ok_)))
     p2 = [i for i in key['1']['false'] + key['2']['false'] if not any('aci' in N[k].get(i, {'m': ()})['m'] for k in (1, 2))]; P2 = rnd.sample(p2, min(6, len(p2))); json.dump({'P1': P1, 'P2': P2}, open(f'{DIR}/controls_third.json', 'w')); o, last = [], None; order = list(D)
     for i in sorted([*W, *P1, *P2], key=lambda i: (order.index(I[i]['t']), I[i]['i'])):
         x = I[i]; lo = inf_sec(x)[0]
@@ -292,18 +316,24 @@ def oldtake(DIR, date):
     word = lambda x, n: wordname(x, n, D)
     for i, x in I.items():
         if x['reg'][7] != 'marked before': continue
-        c = T.get(i) if i in W else A[i].get(3); z = dict(c or A[i][1]); old_ = now(x, D); r = list(x['reg']); lo = inf_sec(x)[0]; f = x['reg'][2]; who = 'two AI readers and a third' if c else 'two AI readers agree'
+        c = T.get(i) if i in W else A[i].get(3); z = dict(c or A[i][1]); z = {**z, 'g': [], 'slip': z['g']} if slip(x, D, z) else z; old_ = now(x, D); r = list(x['reg']); lo = inf_sec(x)[0]; f = x['reg'][2]; who = 'two AI readers and a third' if c else 'two AI readers agree'
         if i in hand: h = hand[i]; z['m'] = frozenset() if h[0] == '-' else frozenset(h[0].split('+')); z['note'] = h[1]; z.update({'s': h[2]} if len(h) > 2 else {}); z.update({'w': [int(n) for n in re.findall(NUM, h[3])]} if len(h) > 3 else {})
         if i in op: z['m'] = frozenset(); z['note'] = 'open: ' + op[i]
         gen = lambda q, ws: [n for n in ws if (q == 'an') == (D[x['t']]['L'][D[x['t']]['W'][lo + n - 1][1]][0] == 'ἄν')]
         r[4], r[5] = z['f'], z['s']; r[8], r[9], r[10] = say(A[i][1]), say(A[i][2]), say(c) if c else x['reg'][10]
-        if z['g'] and (r[6] == '-' or not z['m']): r[6] = word(x, z['g'][0])
+        if z['g']: r[6] = word(x, z['g'][0])
         for q in sorted(old_['m'] - z['m']): fix.append((i, 'drop', q, [], [], z['note'], who))
         for q in sorted(z['m'] - old_['m']): fix.append((i, 'add', q, whole(x, z['w'], D) if q in ('aci', 'nci') else gen(q, z['w']), z['g'], z['note'], who))
         for q in ('aci', 'nci'):
-            if q in z['m'] & old_['m'] and not same(x, whole(x, z['w'], D), old_['w'][q]): fix += [(i, 'drop', q, [], [], 'words: ' + (z['note'] or 'by the rule'), who), (i, 'add', q, sorted(joined(x, whole(x, z['w'], D), old_['w'][q])), old_['g'][q] or z['g'], 'words: ' + (z['note'] or 'by the rule'), who)]
+            if q in z['m'] & old_['m'] and z['g'] and old_['g'][q] != z['g'][:1] and same(x, whole(x, z['w'], D), old_['w'][q]): fix += [(i, 'drop', q, [], [], 'governor: as the AI readers have it', who), (i, 'add', q, old_['w'][q], z['g'][:1], 'governor: as the AI readers have it', who)]
+            if q in z['m'] & old_['m'] and not same(x, whole(x, z['w'], D), old_['w'][q]): fix += [(i, 'drop', q, [], [], 'words: ' + (z['note'] or 'by the rule'), who), (i, 'add', q, sorted(joined(x, whole(x, z['w'], D), old_['w'][q])), z['g'][:1] or old_['g'][q], 'words: ' + (z['note'] or 'by the rule'), who)]
+        for q in ('art', 'hos', 'pri'):
+            if q in z['m'] & old_['m'] and gen(q, z['w']) and set(gen(q, z['w'])) != set(old_['w'][q]): fix += [(i, 'drop', q, [], [], 'the article, conjunction alone for the word of the mark', who), (i, 'add', q, gen(q, z['w']), old_['g'][q], 'the article, conjunction alone for the word of the mark', who)]
         m = {LONG.get(q, q) for q in z['m']}; r[3] = '+'.join(sorted(m)) or '-'; r[7] = 'open' if i in op else 'marked before' if z['m'] == old_['m'] else 'taken out' if not z['m'] - old_['m'] else 'added'
         n_ = z['note'] if i in W or i in hand or i in op else ''; r[11] = '; '.join(v for v in (x['reg'][11], n_) if v); reg.append('\t'.join(r))
+    for i, x in I.items():
+        z = (T.get(i) if i in W else A[i].get(3)) or A[i].get(1) if x['reg'][7] == 'marked before' else None
+        if slip(x, D, z): print('the number of the governing word falls on a word that cannot govern; the older governor stays, write a decision:', i, x['form'], z['g'])
     F_ = []
     for i, act, q, ws, gs, note, who in fix:
         x = I[i]; t = lambda ns: ' '.join(v for v in (word(x, n) for n in ns) if v != '-'); F_.append('\t'.join((x['t'], x['sec'], act, LONG.get(q, q), x['reg'][2], t(ws), t(gs), f'{note} ({who}, {date})'))); print(act, i, x['form'], q, '|', t(ws), '|', t([n for n in now(x, D)['w'].get(q, [])]), '|', note[:140])
