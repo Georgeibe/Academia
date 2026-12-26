@@ -2,7 +2,7 @@
 """Register of the infinitives (tools/infinitives.tsv): every infinitive of the finished books has one line, so none can lack a mark unnoticed.
 Which books are finished stands apart from it, in tools/stages/infinitives_books.tsv, with the answer files of the readers and their hashes: a book that vanishes from the register, a changed answer file, or a reader column that is not the saved answer, is an error.
 marks     what stands in data[...]['C'] on this word: aci, nci, an_inf, art_inf, hoste_inf, prin
-function  S subject of an impersonal verb or expression (Smyth 1984-85, Goodwin 1879 §259) · C complement or object of a verb of will, power, effort, command (Smyth 1989-2000, Goodwin §260.1) ·
+function  S subject (or predicate infinitive) of an impersonal verb or expression (Smyth 1984-85, Goodwin 1879 §259) · C complement or object of a verb of will, power, effort, command (Smyth 1989-2000, Goodwin §260.1) ·
           O indirect discourse (Smyth 2016-22, Goodwin §260.2) · F purpose (Smyth 2008-10, Goodwin §265) · E with an adjective, adverb or noun (Smyth 2001-07, Goodwin §261) · A articular · R result · T with πρίν · B absolute (Smyth 2012) · · not asked
 subject   acc its own, in the accusative · accp left out, an accusative predicate or participle shows it (Smyth 1978, 1980): marked aci like acc, the page adds "subject understood" (tools/infinitives.py writes the list into data[...]['CP']) · nom personal construction · nomp a nominative predicate shows it · same that of the governing verb, understood ·
           obj / dat / gen a word of the governing clause · ctx another, from the context · gnr people in general · imp none: impersonal, or a clause or infinitive · - none
@@ -85,7 +85,7 @@ def rule(d, js):
 def decisions():
     """{(text, section, infinitive, what, other value, decided value): reason} from tools/stages/infinitives_decisions.tsv; a line without all its seven fields decides nothing"""
     L = [l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools', 'stages', 'infinitives_decisions.tsv'), encoding='utf8') if l.strip() and l[0] != '#']; return {tuple(r[:6]): r[6] for r in L if len(r) == 7 and all(v.strip() for v in r) and len(r[6].strip()) > 9}
-USED = set()   # the decisions that a check has needed
+SHORT = {'an_inf': 'an', 'art_inf': 'art', 'hoste_inf': 'hos', 'prin': 'pri'}; USED = set()   # the decisions that a check has needed
 def decided(kept, *k):
     if k in kept: USED.add(k)
     return k in kept
@@ -239,7 +239,8 @@ def problems(rows, texts, kept=None):
         for c in M:
             if c[1] == 'aci' and r[5] == 'accp' and not (c[2] and all('accusative' in par(j) and d.get('R', 'P' * len(W))[j] in 'nPad' and ('pronoun' not in par(j) or d['L'][W[j][1]][0] == 'αὐτός') and d['L'][W[j][1]][0] != 'ὁ' for j in c[2])): bad.append(('accp: a word of the mark is no agreeing predicate or participle', r[:4], [W[j][0] for j in c[2]]))
         v = r[10] or (r[8] if r[8].rstrip(' ?') == r[9].rstrip(' ?') else '')   # what the readers settled; another code needs its line in infinitives_decisions.tsv
-        if r[7] != 'open' and v and v.split()[1:3] != [r[4], r[5]] and not decided(kept, *r[:3], 'code', v, f'{r[4]} {r[5]}'): bad.append(('two readers agree, or the third says it, and the line says something else', r[:3], r[4:6], v))
+        now_ = f"{'+'.join(sorted(SHORT.get(q, q) for q in r[3].split('+')))} {r[4]} {r[5]}"   # mark, function and subject, as the answers write them
+        if r[7] != 'open' and v and v.removesuffix(' ?') != now_ and not decided(kept, *r[:3], 'code', v, now_): bad.append(('two readers agree, or the third says it, and the line says something else', r[:3], r[4:6], v))
         if r[6] != '-':
             try:
                 if not governs(d, at(W, S, r[1], r[6])): bad.append(('a particle, conjunction or article cannot govern: a word miscounted?', r[:3], r[6]))
