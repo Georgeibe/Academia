@@ -113,11 +113,11 @@ anabasis-1	3.18	ἐρωτᾶν	aci	S	acc	δοκεῖ	added	aci S acc	aci S acc
 anabasis-1	3.18	χρῆσθαι	-	C	same	βούλεται	no mark	- C same	- C same		
 anabasis-1	3.18	ἕπεσθαι	aci	S	acc	δοκεῖ	added	aci S acc	aci S acc		
 anabasis-1	3.18	εἶναι#2	aci	S	acc	δοκεῖ	added	aci S acc	aci S acc		
-anabasis-1	3.19	ἀξιοῦν	-	S	ctx	-	no mark	- S ctx	- S ctx		
+anabasis-1	3.19	ἀξιοῦν	-	S	ctx	δοκεῖ@3.18	no mark	- S ctx	- S ctx		
 anabasis-1	3.19	ἄγειν	aci	C	accp	ἀξιοῦν	added	- C accp	- C accp		read again for the subject left out, 26 December: two AI readers agree
 anabasis-1	3.19	ἀφιέναι	aci	C	accp	ἀξιοῦν	added	- C accp	- C accp		read again for the subject left out, 26 December: two AI readers agree
-anabasis-1	3.19	ἀπαγγεῖλαι	-	S	ctx	-	no mark	- S ctx	- S ctx		
-anabasis-1	3.19	βουλεύεσθαι	aci	S	acc	-	added	aci S acc	aci S acc		
+anabasis-1	3.19	ἀπαγγεῖλαι	-	S	ctx	δοκεῖ@3.18	no mark	- S ctx	- S ctx		
+anabasis-1	3.19	βουλεύεσθαι	aci	S	acc	δοκεῖ@3.18	added	aci S acc	aci S acc		
 anabasis-1	3.20	εἶναι	aci	O	acc	ἀκούει	marked before	aci O acc	aci O acc		
 anabasis-1	3.20	βούλεσθαι	-	O	same	ἔφη#1	no mark	- O same	- O same		
 anabasis-1	3.20	ἐλθεῖν	-	C	same	βούλεσθαι	no mark	- C same	- C same		
@@ -797,7 +797,7 @@ anabasis-3	2.29	εἶναι#2	aci	O	acc	νομίζοντες	added	aci O acc	aci
 anabasis-3	2.29	περιγενέσθαι	-	E	same	ἱκανοὺς	no mark	- E same	- E same		
 anabasis-3	2.29	ἀπολέσθαι	aci+an_inf	O	acc	ἐνόμιζον	marked before	aci+an O acc	aci+an O acc		
 anabasis-3	2.30	γενέσθαι	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
-anabasis-3	2.31	ψηφίσασθαι	-	S	ctx	-	no mark	- S ctx	- S ctx		
+anabasis-3	2.31	ψηφίσασθαι	-	S	ctx	δεῖ@2.30	no mark	- S ctx	- S ctx		
 anabasis-3	2.31	κολάζειν	aci	C	acc	ψηφίσασθαι	added	aci C acc	aci C acc		
 anabasis-3	2.31	εἶναι	-	C	dat	ἐπιτρέψοντας	no mark	- C dat	- C dat		
 anabasis-3	2.32	περαίνειν	-	S	ctx	ὥρα	no mark	- S ctx	- S ctx		
@@ -1043,7 +1043,7 @@ anabasis-4	3.12	εἶναι#2	-	O	imp	-	no mark	- O imp	- O imp
 anabasis-4	3.12	διαβαίνειν	nci	O	nomp	ἔφασαν	added	nci O nomp	nci O nomp		
 anabasis-4	3.12	διαβῆναι#2	-	O	same	ἔφασαν	no mark	- O same	- O same		
 anabasis-4	3.12	βρέξαι	prin	T	same	διαβῆναι#2	marked before	pri T same	pri T same		
-anabasis-4	3.13	ἥκειν	-	O	same	-	no mark	- O same	- O same		
+anabasis-4	3.13	ἥκειν	-	O	same	ἔφασαν@3.12	no mark	- O same	- O same		
 anabasis-4	3.13	ἐγχεῖν	-	C	ctx	ἐκέλευε	no mark	- C ctx	- C ctx		
 anabasis-4	3.13	εὔχεσθαι	-	C	ctx	ἐκέλευε	no mark	- C ctx	- C ctx		
 anabasis-4	3.13	ἐπιτελέσαι	-	C	dat	εὔχεσθαι	no mark	- C dat	- C dat		
@@ -1532,7 +1532,7 @@ anabasis-5	7.18	πλεῖν	-	C	same	μέλλειν	no mark	- C same	- C same
 anabasis-5	7.18	λέξαι	hoste_inf	R	same	πλεῖν	added	hos R same	hos R same		
 anabasis-5	7.18	κελεύειν	hoste_inf	R	same	πλεῖν	added	hos R same ?	hos R same ?	hos R same	joined to λέξαι under ὡς, the purpose of the voyage; less likely parallel to ἥδεσθαι, μέλλειν
 anabasis-5	7.18	θάπτειν	aci	C	acc	κελεύειν	marked before	aci C acc	aci C acc		
-anabasis-5	7.19	τυχεῖν	aci	O	acc	-	added	aci O acc	aci O acc		
+anabasis-5	7.19	τυχεῖν	aci	O	acc	ἔφασαν@7.18	added	aci O acc	aci O acc		
 anabasis-5	7.19	βάλλειν	-	C	same	ἐτόλμησαν	no mark	- C same	- C same		
 anabasis-5	7.25	ἵεσθαι	-	O	ctx	νομίζοντες	no mark	- O ctx	- O ctx		
 anabasis-5	7.25	νεῖν	-	C	same	ἐπιστάμενος	no mark	- C same	- C same		
@@ -2143,7 +2143,7 @@ anabasis-7	6.23	εἶναι	nci	O	nom	ἐδοκεῖτε	marked before	nci O nom
 anabasis-7	6.24	εἰσιέναι	aci	C	acc	εἴα	marked before	aci C acc	aci C acc		
 anabasis-7	6.24	μένειν	-	S	ctx	ἀνάγκη	no mark	- S ctx	- S ctx		
 anabasis-7	6.25	διαπλεῖν	-	C	obj	ἐκώλυον	no mark	- C obj	- C obj		
-anabasis-7	6.25	εἶναι	-	S	ctx	-	no mark	- S ctx	- S ctx		
+anabasis-7	6.25	εἶναι	-	S	ctx	ἀνάγκη@6.24	no mark	- S ctx	- S ctx		
 anabasis-7	6.26	λαμβάνειν	-	C	same	ἐδυνάμεθα	no mark	- C same	- C same		
 anabasis-7	6.27	βεβουλεῦσθαι	nci	O	nom	ἐδόκουν	marked before	nci O nom	nci O nom		
 anabasis-7	6.28	ἀναγκάζεσθαι	art_inf	A	acc	-	marked before	art A acc	art A acc		

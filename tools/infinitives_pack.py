@@ -45,13 +45,13 @@ def inventory(texts):
                 m = {c[1] for c in x['marks']}; x['cls'] = 'N' if not m else 'P' if m & {'aci', 'nci'} and x['an'] and 'an_inf' not in m or m == {'an_inf'} else 'M'; I.append(x)
     return I
 def numbered(d, sec, S={}):
-    """the text of a section, every word with its number; the 14 words before it and after it, numbered on: 0, -1, -2 backwards, and beyond the last word"""
+    """the text of a section, every word with its number; the 30 words before it and 20 after it, numbered on: 0, -1, -2 backwards, and beyond the last word"""
     a, b = inf.sections(d)[sec]; W = [w[0] for w in d['W']]; txt = next(s[1] for p in d['pages'] for s in p[1] if f'{p[0]}.{s[0]}' == sec); pos, o = 0, ''
     for j in range(a, b):
         q = txt.find(W[j], pos)
         if q < 0: o += f' {W[j]}/{j - a + 1}'; continue
         o += txt[pos:q + len(W[j])] + f'/{j - a + 1}'; pos = q + len(W[j])
-    out = lambda r: ' '.join(f'{W[j]}/{j - a + 1}' for j in r); return f"(before: … {out(range(max(0, a - 14), a))})\n{o}{txt[pos:]}\n(after: {out(range(b, min(len(W), b + 14)))} …)"
+    out = lambda r: ' '.join(f'{W[j]}/{j - a + 1}' for j in r); return f"(before: … {out(range(max(0, a - 30), a))})\n{o}{txt[pos:]}\n(after: {out(range(b, min(len(W), b + 20)))} …)"
 def load(DIR): I = json.load(open(f'{DIR}/inv.json', encoding='utf8')); return I, {x['id']: x for x in I}, {t: inf.data(t) for t in dict.fromkeys(x['t'] for x in I)}
 site = lambda x: frozenset(SHORT.get(c[1], c[1]) for c in x['marks'])
 def shares(pool, n, rnd, part=4):
