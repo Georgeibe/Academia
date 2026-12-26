@@ -1,4 +1,6 @@
-# For a later check, not read yet: older aci marks of all texts whose words hold only an adjective, participle or numeral, no subject. Each is either an aci with the subject left out (EDITORIAL.md §15, rule 14: then it gets the note "subject understood"), or lacks a word, or is wrong. Made by tools/infinitives.py --old-aci, 26 December 2026; 374 places.
+# For a later check, not read yet: older aci marks of all texts whose words hold no expressed subject by the look of a program: none at all, or only adjectives, participles, numerals and nouns filed as predicate. 409 places, made by tools/infinitives.py --old-aci, 26 December 2026.
+# Each is an aci with the subject left out (EDITORIAL.md §15, rule 14: then it gets the note "subject understood"), or a substantivised adjective or participle is the subject after all, or a word of the mark is missing, or the mark is wrong.
+# What the list cannot see: a mark that names an object beside the agreeing word (as σε in An. 3.1.45, corrected), and a predicate noun not filed as predicate.
 # text	section	infinitive	words of the mark	governor
 alcibiades	104.1	εἶναι#2	ὑπάρχοντά μεγάλα	φῂς
 alcibiades	104.2	εἶναι	φίλους συγγενεῖς πλείστους ἀρίστους	οἴει
@@ -36,8 +38,15 @@ charmides	156.5	ὡρμῆσθαι	πάντα	ἔφη
 charmides	157.2	εἶναι#2	πλούσιον μηδένα γενναῖον καλόν	ἐνετέλλετο
 charmides	157.5	ἔχειν	ἄλλον οὐδένα	οἶμαι
 charmides	161.5	ὑφαίνειν#2	ἕκαστον	κελεύοντος
+charmides	162.5	ἀγνοεῖν	-	θαυμαστὸν
 charmides	166.4	γίγνεσθαι	καταφανὲς ἕκαστον	οἴει
+charmides	173.3	εἶναι#2	μαντικὴν ἐπιστήμην	συγχωρήσωμεν
 charmides	174.1	εἶναι#2	οὐδένα ἐπιστημονέστερον ζῶντα	εἴποις
+cherny-1	60.10	πέμψαι	Ἀθηναίους	ἔπεισε
+cherny-1	62.10	σῶσαι	Ἀθηναίους	ἔπεισε
+cherny-1	65.5	πεφιλῆσθαι	οὐδένα	οἶμαι
+cherny-1	66.3	πεπρᾶχθαι	πάντα	ἐνόμιζον
+cherny-2	110.6	μεμνῆσθαι	ἄρχοντα	ἔφη
 crito	49.2	ἀνταδικεῖν	ἀδικούμενον	-
 cyropaedia-1	1.5	ἐπιχειρεῖν	μηδένα	-
 cyropaedia-1	3.12	φθάσαι	ἄλλον	ἦν
@@ -82,6 +91,7 @@ cyropaedia-3	1.31	περαίνεσθαι	πάντα	-
 cyropaedia-3	2.20	νέμειν	Ἀρμενίους	-
 cyropaedia-3	2.23	εἶναι#1	ἐλευθέρους ἀμφοτέρους	-
 cyropaedia-3	3.6	ἔχειν	ὅλον	-
+cyropaedia-3	3.8	εἶναι	ἄνδρας ἀγαθοὺς	χρὴ
 cyropaedia-3	3.10	ἔχειν	συμμάχους	-
 cyropaedia-3	3.12	διδάσκειν	ἕκαστον#2	-
 cyropaedia-3	3.28	εἶναι	πολέμια φοβερώτερα	-
@@ -144,11 +154,15 @@ cyropaedia-8	7.13	τίθεσθαι	ἕκαστον	δεῖ
 euthyphro	6.4	εἶναι	ἄλλα πολλὰ ὅσια#1	φῂς
 euthyphro	14.5	δωροφορεῖν	διδόντα	εἴη#1
 gorgias	449.3	εἰπεῖν	μηδένα	φημι
+gorgias	456.2	αἱρεθῆναι	ὁπότερον ἰατρόν#2	δεῖ
 gorgias	465.2	ἀμελεῖν	ἐφελκομένους	ποιεῖν
 gorgias	472.2	πεπεράνθαι	οὐδὲν	οἶμαι
 gorgias	486.3	διδόναι	τύπτοντα	ἔξεστιν
+gorgias	486.3	εἶναι	ληρήματα	φάναι
 gorgias	499.1	εἶναι#2	ἀγαθὸν#1 φρόνιμον ἀνδρεῖόν	φαμεν
+gorgias	505.3	εἶναι	θέμις	φασὶ
 gorgias	509.5	ἀδικεῖν#1	μηδένα	ὡμολογήσαμεν
+hippiasmajor	281.1	εἶναι	δικαστὴν ἄγγελον ἱκανώτατον	ἡγουμένη
 hippiasmajor	283.2	εἶναι	σοφὸν#1 σοφὸν#2	-
 hippiasmajor	288.3	εἶναι#3	καλὸν#2 καλὸν#3	-
 hippiasmajor	288.5	εἶναι#1	καλὴν	-
@@ -162,6 +176,7 @@ hippiasmajor	301.5	εἶναι#1	δύο#2 ἑκάτερον#1	ἀνάγκη#1
 hippiasmajor	302.2	εἶναι	ἑκάτερον ἀμφοτέρους	ἀνάγκη
 hippiasmajor	303.1	εἶναι	ἀμφότερα καλὰ	φῶμεν#1
 hippiasmajor	303.2	εἶναι#2	ἑκάτερα	κωλύει
+ion	541.1	εἶναι	τέχνην	λέγεις#2
 laches	188.1	εἶναι	οὐδὲν κακὸν	οἶμαι
 memorabilia-1	1.14	κινεῖσθαι	πάντα#1	-
 memorabilia-1	1.14	κινηθῆναι	οὐδὲν#2	-
@@ -211,16 +226,21 @@ memorabilia-4	6.6	εἶναι	δικαίους εἰδότας#3	ὁριζόμε
 memorabilia-4	7.4	γίγνεσθαι	ἐμπείρους	ἐκέλευε
 memorabilia-4	7.6	χαρίζεσθαι	ζητοῦντα	ἡγεῖτο
 memorabilia-4	7.6	κινδυνεῦσαι	μεριμνῶντα	ἔφη
+memorabilia-4	7.9	εἶναι	ἔργον	ἔφη
 meno	72.3	δηλῶσαι	ἀποκρινόμενον	ἔχει
+meno	74.4	εἶναι	οὐδὲν#2 σχῆμα#1	φῂς
 meno	77.4	ὠφελεῖν#1	κακὰ#1	ἡγούμενος
 meno	77.4	ὠφελεῖν#2	κακὰ#3	ἡγούμενοι#1
 meno	77.4	ὠφελεῖν#3	κακὰ#5	ἡγούμενοι#2
 meno	77.5	βλάπτειν	κακὰ	ἡγούμενοι
+meno	78.3	εἶναι#2	ἀρετὴν	φῂς
 meno	83.5	εἶναι#2	διπλάσιον	ἔδει
 meno	98.5	εἶναι#5	ὠφέλιμον ἀγαθὸν ἡγούμενον	ὁμολογοῦμεν
 oeconomicus	8.2	κεῖσθαι	ἕκαστα	χρὴ
+oeconomicus	10.11	εἶναι	ἀγαθὸν γυμνάσιον	ἔφην#1
 oeconomicus	14.5	θανατοῦσθαι	ἐγχειροῦντας	-
 oeconomicus	21.2	διαφέρειν	ἑτέρους	-
+parmenides	127.5	εἶναι#5	τεκμήριον ἕκαστον	οἴει
 parmenides	131.2	εἶναι	ἓν#4 ὅλον#2	φαίης
 phaedo	81.2	εἶναι	μηδὲν ἄλλο ἀληθὲς	δοκεῖν
 phaedo	87.4	κατατρίβειν	ἑκάστην	φαίη
@@ -232,6 +252,7 @@ phaedo	98.1	πάσχειν	ἕκαστον	ἄμεινόν ἐστιν
 phaedo	99.3	συνδεῖν	ἀγαθὸν δέον	οἴονται#2
 phaedo	99.3	συνέχειν	ἀγαθὸν δέον	οἴονται#2
 phaedo	102.2	εἶναι#2	ἀμφότερα	λέγεις#2
+phaedo	103.4	ἔσεσθαι	χιόνα#1	δοκεῖ
 phaedo	104.3	ἀπολεῖσθαι	τρία#1	φήσομεν
 phaedo	109.2	οἰκεῖν	ἄλλους πολλοὺς	ἔφη(other section)
 phaedrus	232.1	πυθέσθαι	πολλοὺς	ἀνάγκη
@@ -248,9 +269,13 @@ protagoras	319.2	εἶναι#3	Ἀθηναίους σοφοὺς	φημὶ
 protagoras	323.2	εἶναι#2	πάντας δικαίους	φάναι
 protagoras	325.1	μετέχειν	πάντας	δεῖ
 protagoras	327.1	ἰδιωτεύειν	οὐδένα	δεῖ
+protagoras	331.4	ἐλέγχεσθαι	-	-
 protagoras	332.4	εἶναι	ἓν ἐναντίον	ὡμολογήκαμεν#1
+protagoras	335.2	εἶναι#2	ἐμὸν ἔργον	ἡγησάμενος
 protagoras	336.4	ἀποφαίνεσθαι	ἕκαστον	χρὴ
+protagoras	337.5	διαφέρεσθαι	-	-
 protagoras	338.1	τεμεῖν	ἀμφοτέρους	-
+protagoras	338.5	εἶναι#2	μέγιστον μέρος	ἡγοῦμαι
 protagoras	342.2	ἀσκήσειν	πάντας	ἡγούμενοι
 protagoras	345.5	ἐξαμαρτάνειν	οὐδένα	ἡγεῖται
 protagoras	349.3	ἐπικεῖσθαι	ἕκαστον	ἔφησθα(other section)
@@ -274,6 +299,8 @@ psymposium	198.1	ἀναθορυβῆσαι	πάντας	ἔφη
 psymposium	200.4	παρεῖναι	παρόντα#1	-
 psymposium	205.1	βούλεσθαι	πάντας#1	οἴει
 psymposium	205.1	ἐρᾶν	πάντας#2	φαμεν
+rouse	79.18	ζητεῖν	ἄμφω	ἐκέλευσεν
+rouse	84.5	ποιεῖν	γεωργοῦντας	οἴονται
 sophist	219.2	ποιεῖσθαί	ἀγόμενον	φαμεν
 sophist	222.2	εἰρῆσθαί	ὁπότερ’ φίλον	ἡγῇ#2
 sophist	223.3	τέμνεσθαι	ἀγοραστικὴν	φήσομεν
@@ -292,6 +319,7 @@ sophist	245.1	ἔχειν	μεμερισμένον	ἀποκωλύει
 sophist	245.1	εἶναι#2	πεπονθὸς ἓν#2	ἀδύνατον
 sophist	245.1	εἰρῆσθαι	ἀμερὲς ἓν#3	δεῖ#1
 sophist	245.5	εἶναι	ὂν	λέγοντι
+sophist	247.3	εἶναι	πάντ’ σώματα	διισχυρίζεσθαι
 sophist	247.4	εἶναι#1	ἀμφότερα	λέγουσι
 sophist	248.5	πάσχειν#1	γιγνωσκόμενον	συμβαίνει
 sophist	249.2	εἶναι#3	φερόμενα κινούμενα πάντ’	συγχωρῶμεν
@@ -309,6 +337,7 @@ sophist	255.5	εἶναι#2	ἕκαστον ἕτερον#1	φήσομεν
 sophist	256.4	εἶναι#3	ὂν	ἔστιν
 sophist	257.1	εἶναι	ὂν#1 ἕτερον	-
 sophist	258.4	εἶναι	ἐόντα	δαμῇ
+sophist	259.4	εἶναι	-	φῇ
 sophist	260.1	μείγνυσθαι	ἕτερον	ἐᾶν
 sophist	260.3	εἶναι#1	ἀληθῆ πάντ’	ἀναγκαῖον
 sophist	260.3	εἶναι#2	πάντα μεστὰ	-
@@ -318,11 +347,13 @@ sophist	264.2	εἶναι	ψευδῆ ἔνια	ἀνάγκη
 sophist	265.5	ποιεῖσθαι	λεγόμενα συνιστάμενα	θήσω
 sophist	268.2	ἐναντιολογεῖν	ἀναγκάζοντα προσδιαλεγόμενον	-
 statesman	269.5	στρέφεσθαι	ὅλον	φάναι
+statesman	270.1	συμποδηγεῖσθαι	-	-
 statesman	280.1	διαφέρειν	ὑφαντικήν	φῶμεν
 statesman	283.2	εἶναι	πλεκτικὴν ὑφαντικήν	ἀπεκρινάμεθα
 statesman	284.2	εἶναι	ὄν	προσηναγκάσαμεν
 statesman	284.2	γίγνεσθαι	πλέον ἔλαττον μετρητὰ	προσαναγκαστέον
 statesman	284.4	μετρεῖσθαι	μεῖζόν ἔλαττον	ἡγητέον
+statesman	289.1	εἰρῆσθαι	-	οἶμαι
 statesman	289.3	γενήσεσθαι	ἀμφισβητοῦντας καταφανεῖς	μαντεύομαι
 statesman	290.5	ἀποδεδόσθαι	σεμνότατα πάτρια	φασιν
 statesman	294.3	ποιεῖν	μηδένα#1	-
@@ -354,6 +385,7 @@ theaetetus	157.1	γίγνεσθαι	πάντα παντοῖα	-
 theaetetus	157.1	εἶναί	ποιοῦν#1 πάσχον#1	νοῆσαι
 theaetetus	158.1	εἶναι#2	οὐδὲν	-
 theaetetus	158.5	εἶναι#1	δοκοῦντα ἀληθῆ#2	ὁριζόμενοι
+theaetetus	166.4	εἶναι#1	μέτρον ἕκαστον	φημι
 theaetetus	166.4	διαφέρειν	ἕτερον	φημι
 theaetetus	168.2	κινεῖσθαί	πάντα	ἀποφαινόμενοι
 theaetetus	170.3	εἶναι	ἕτερον ἀμαθῆ	ἡγεῖται
@@ -362,6 +394,7 @@ theaetetus	171.5	διαφέρειν#1	ἄλλον#1	συγχωρήσεται
 theaetetus	171.5	διαφέρειν#2	ἄλλον#2	-
 theaetetus	177.3	ἐθέλειν	λέγοντας	-
 theaetetus	178.3	ἀποβήσεσθαι	μέλλον	-
+theaetetus	179.1	εἶναι	ἀνάγκην	ὁμολογοῖ
 theaetetus	179.2	εἶναι#1	σοφώτερόν ἄλλον	ὁμολογεῖν
 theaetetus	180.1	εἶναι	μηδὲν βέβαιον	-
 theaetetus	180.3	εἰδέναι	ἕτερον	-
@@ -372,5 +405,9 @@ theaetetus	182.1	φέρεσθαι	ἕκαστον	-
 theaetetus	183.4	ἑστάναι	πᾶν	-
 theaetetus	188.1	δοξάζειν	δοξάζοντα	-
 theaetetus	190.4	δοξάζειν#1	μηδένα	-
+theaetetus	191.2	εἶναι#2	Σωκράτη#2	ᾠήθην
 theaetetus	199.3	γίγνεσθαι	οὐδὲν	-
+theaetetus	210.1	εἶναι	δόξαν ὀρθὴν	φάναι
+white	19.13	συστρατεύεσθαι	ἄλλους	ἐκέλευσε
+white	61.15	βουλήσεσθαι	πολλοὺς	οἶμαι
 xapology	1.14	εἶναι	μηδένα	ἀνεῖλεν

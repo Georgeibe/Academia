@@ -33,6 +33,8 @@ ok('a word that is no infinitive', has(P(rows(b=(2, 'πόλιν'))), 'no infinit
 # an accusative predicate or participle shows a subject that is left out: aci with the note accp
 B = [7, 'aci', [6], [0]]
 ok('aci with the subject left out (accp) is sound', P(rows(b=(3, 'aci'), ) [:1] + [['t', '1.1', 'λαβεῖν', 'aci', 'C', 'accp', 'βούλεται', 'added', '- C accp', '- C accp', '', '']] + rows()[2:], [A, B, N]) == [])
+ok('accp with an article among the words', has(P([rows()[0], ['t', '1.1', 'λαβεῖν', 'aci', 'C', 'accp', 'βούλεται', 'added', '- C accp', '- C accp', '', ''], rows()[2]], [A, [7, 'aci', [5, 6], [0]], N]), 'no agreeing predicate'))
+ok('both readers agree, the code of the line is another', has(P(rows(b=(5, 'dat'))), 'two readers agree'))
 ok('accp of two readers without a mark', has(P(rows(b=(5, 'accp'))), 'left out and no mark'))
 ok('accp where another mark stands (πρίν, ὥστε, article) needs no aci', not has(inf.problems([['t', '1.1', 'λαβεῖν', 'art_inf', 'A', 'accp', '-', 'marked before', '- A accp', '- A accp', '', '']], {'t': text([[7, 'art_inf', [5], []]])['t']}), 'left out'))
 # the list of finished books stands apart from the register: a book that vanishes there is an error, and the other way round
@@ -55,7 +57,8 @@ ok('three books at least, all infinitives', {'anabasis-1', 'anabasis-2', 'anabas
 ok('the register without book II', has(inf.everything([r for r in L if r[0] != 'anabasis-2'], T), 'finished book has no lines'))
 ok('the list names a book of which the register has nothing', has(inf.missing(L, {**BK, 'anabasis-8': ('8', '-')}), 'finished book has no lines'))
 x = next(k for k, r in enumerate(L) if r[8] and r[9]); ok('one reader column of the real register changed', has(inf.everything(L[:x] + [L[x][:8] + ['aci S acc ?'] + L[x][9:]] + L[x + 1:], T), 'not the saved answer'))
-x = next(k for k, r in enumerate(L) if r[5] == 'accp'); ok('a settled accp turned into something else', has(inf.reread(L[:x] + [L[x][:5] + ['same'] + L[x][6:]] + L[x + 1:], T), 'second reading'))
+x = next(k for k, r in enumerate(L) if r[5] == 'accp'); ok('CP of the data emptied', has(inf.everything(L, {t: {**d, 'CP': []} for t, d in T.items()}), 'CP of the data'))
+ok('a settled accp turned into something else', has(inf.reread(L[:x] + [L[x][:5] + ['same'] + L[x][6:]] + L[x + 1:], T), 'second reading'))
 ok('an answer file changed since it was recorded', has(inf.files({k: '0' * 12 for k in FI}), 'changed since')); ok('an answer file that is not in the list', has(inf.files({}), 'not in the list'))
 K = {tuple(r[:3]): r for r in L}
 for k, m, s in ((('anabasis-1', '1.1', 'παρεῖναι'), 'aci', 'acc'), (('anabasis-1', '2.9', 'οἰκοδομῆσαι'), 'nci', 'nom'), (('anabasis-1', '3.11', 'εἶναι#2'), '-', 'imp'), (('anabasis-1', '6.3', 'ὑποδέχεσθαι'), '-', 'dat'), (('anabasis-3', '3.16', 'σφενδονᾶν'), '-', 'same'), (('anabasis-2', '4.3', 'μένειν'), '-', 'obj')): ok(f'{k}: {K.get(k, ["none"])[3:6]}', K.get(k) and K[k][3] == m and K[k][5] == s)

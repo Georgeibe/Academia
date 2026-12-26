@@ -63,20 +63,21 @@ def reread(rows, texts, L=None):
         if not r or (v.count('accp') > 1) != (r[5] == 'accp') or (v.count('aci') > 1) != (r[5] == 'acc'): bad.append(('the second reading of the subjects left out says otherwise', k, v, r and r[3:8]))
     return bad
 def old_aci():
-    """aci of every text whose words hold no noun, pronoun, article or infinitive: only an adjective, participle or numeral; without those the register has settled"""
+    """aci of every text whose words hold no expressed subject by their look: none at all, or only adjectives, participles, numerals and nouns filed as predicate; without those the register has settled"""
     done = {(r[0], r[1], r[2]) for r in lines() if r[7] != 'marked before' or r[5] == 'accp'}; o = []
     for f in sorted(x for x in os.listdir(os.path.join(R, 'data')) if x.endswith('.json')):
         d = json.load(open(os.path.join(R, 'data', f), encoding='utf8'))
-        if not isinstance(d, dict) or not d.get('C') or 'pages' not in d or d.get('Csrc') == 'rules': continue
+        if not isinstance(d, dict) or not d.get('C') or 'pages' not in d: continue
         W = d['W']; par = lambda i: d['P'][W[i][2]][0] if W[i][2] is not None else ''; S = sections(d)
         for i, code, m, g in d['C']:
-            if code != 'aci' or not m or not all(par(j).startswith(('adjective', 'numeral')) and d['L'][W[j][1]][0] != 'ὁ' or 'participle' in par(j) for j in m): continue
+            if code != 'aci' or not all(par(j).startswith('noun') and d.get('R') and d['R'][j] == 'n' or par(j).startswith(('adjective', 'numeral')) and d['L'][W[j][1]][0] != 'ὁ' or 'participle' in par(j) for j in m): continue
             sec = next(s for s, (a, b) in S.items() if a <= i < b); a, b = S[sec]
             def name(j):
                 f_ = unicodedata.normalize('NFC', W[j][0]); js = [q for q in range(a, b) if unicodedata.normalize('NFC', W[q][0]) == f_]; return f_ if len(js) == 1 else f'{f_}#{js.index(j) + 1}' if j in js else f_ + '(other section)'
-            if (f[:-5], sec, name(i)) not in done: o.append('\t'.join((f[:-5], sec, name(i), ' '.join(map(name, m)), ' '.join(map(name, g)) or '-')))
+            if (f[:-5], sec, name(i)) not in done: o.append('\t'.join((f[:-5], sec, name(i), ' '.join(map(name, m)) or '-', ' '.join(map(name, g)) or '-')))
     return o
-def everything(rows, texts): bk, fi = books(); return missing(rows, bk) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts)) + reread(rows, texts)
+def stale(rows, texts): return [('CP of the data is not that of the register: run tools/infinitives.py --write', t) for t, d in texts.items() if d.get('CP', []) != understood(rows, d, t)]
+def everything(rows, texts): bk, fi = books(); return missing(rows, bk) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts)) + reread(rows, texts) + stale(rows, texts)
 def understood(rows, d, t): return sorted(one(d['W'], *sections(d)[r[1]], r[2]) for r in rows if r[0] == t and r[5] == 'accp' and 'aci' in r[3].split('+'))
 def problems(rows, texts):
     """[what is wrong]; rows: the lines, texts: {name: data} of the texts that must be complete"""
@@ -96,6 +97,9 @@ def problems(rows, texts):
         if r[7] == 'added' and 'aci' in say and r[5] not in ('acc', 'accp'): bad.append(('aci without a subject of its own', r[:6]))
         if r[7] == 'added' and 'nci' in say and (r[5] not in ('nom', 'nomp') or r[4] != 'O'): bad.append(('nci without the subject of the governing verb', r[:6]))
         if r[7] == 'no mark' and r[5] == 'acc': bad.append(('a subject in the accusative and no mark', r[:6]))
+        for c in M:
+            if c[1] == 'aci' and r[5] == 'accp' and not (c[2] and all('accusative' in par(j) and d.get('R', 'P' * len(W))[j] in 'nPa' and ('pronoun' not in par(j) or d['L'][W[j][1]][0] == 'αὐτός') and d['L'][W[j][1]][0] != 'ὁ' for j in c[2])): bad.append(('accp: a word of the mark is no agreeing predicate or participle', r[:4], [W[j][0] for j in c[2]]))
+        if r[7] in ('no mark', 'added') and r[8] and r[8] == r[9] and '?' not in r[8] and not r[10] and not r[11] and r[8].split()[1:] != [r[4], r[5]]: bad.append(('two readers agree and the line says something else', r[:3], r[4:6], r[8]))
         if r[7] == 'no mark' and r[5] == 'accp': bad.append(('a subject shown by an accusative but left out and no mark', r[:6]))
         if r[7] == 'added':
             for c in M:
@@ -115,7 +119,7 @@ def main():
     for t, d in T.items():
         u = understood(L, d, t)
         if u != d.get('CP', []) and '--write' in sys.argv: d['CP'] = u; write_all({os.path.join(R, 'data', t + '.json'): d})
-    bad = everything(L, T) + [('CP of the data is not that of the register: run tools/infinitives.py --write', t) for t, d in T.items() if d.get('CP', []) != understood(L, d, t)]
+    bad = everything(L, T)
     for b in bad[:20]: print('WRONG', *b)
     if '--stats' in sys.argv:
         for code in CODES: print(f'{code:10} {sum(code in r[3].split("+") for r in L):4}')
