@@ -21,8 +21,10 @@ def sections(d): return {f'{p[0]}.{s[0]}': (s[2][0] - 1, s[2][1]) for p in d['pa
 def books():
     """{text: (book number, folder of the answers)}, {answer file: hash}"""
     L = [l.rstrip('\n').split('\t') for l in open(BOOKS, encoding='utf8') if l.strip() and l[0] != '#']; return {r[1]: (r[2], r[3]) for r in L if r[0] == 'book'}, {r[1]: r[2] for r in L if r[0] == 'file'}
-def missing(rows, bk):
-    have = {r[0] for r in rows}; return [('a finished book has no lines in the register', t) for t in bk if t not in have] + [('not in the list of finished books', t) for t in sorted(have - set(bk))]
+COMPLETE = {'anabasis': 7}   # works whose infinitives are all done, and the number of their books: the third anchor, for a book gone from the register and from the list at once
+def required(): return [f'{w}-{k}' if n > 1 else w for w, n in COMPLETE.items() for k in range(1, n + 1)]
+def missing(rows, bk, req=()):
+    have = {r[0] for r in rows}; return [('a finished book has no lines in the register', t) for t in bk if t not in have] + [('not in the list of finished books', t) for t in sorted(have - set(bk))] + [('a book of a complete work is gone from the list of finished books', t) for t in req if t not in bk]
 def sets(bk): return sorted({f for _, f in bk.values()})
 def on_disk(f): return sorted(x for x in os.listdir(os.path.join(R, 'tools', 'stages', f)) if x.endswith(('.tsv', '.json', '.md')))
 def files(listed):
@@ -39,6 +41,7 @@ def answers(bk, texts):
             for l in open(os.path.join(p, x), encoding='utf8') if who else ():
                 r = l.rstrip('\n').split('\t'); b, sec, n = r[0].split('.', 1)[0], r[0].split('.', 1)[1].rsplit('.', 1)[0], int(r[0].rsplit('.', 1)[1])
                 if who == 3 and r[0] in fake: continue
+                if b not in num: A.setdefault((f'{f}: book {b} is not in the list', r[0]), {}); continue
                 A.setdefault((num[b], S[num[b]][sec][0] + n - 1), {})[who] = f"{'+'.join(sorted(r[1].split('+')))} {r[2]} {r[3] or '-'}{'' if r[6] == '1' else ' ?'}"
     return A
 def unlike(rows, texts, A):
@@ -76,8 +79,12 @@ def old_aci():
                 f_ = unicodedata.normalize('NFC', W[j][0]); js = [q for q in range(a, b) if unicodedata.normalize('NFC', W[q][0]) == f_]; return f_ if len(js) == 1 else f'{f_}#{js.index(j) + 1}' if j in js else f_ + '(other section)'
             if (f[:-5], sec, name(i)) not in done: o.append('\t'.join((f[:-5], sec, name(i), ' '.join(map(name, m)) or '-', ' '.join(map(name, g)) or '-')))
     return o
+def unasked(rows):
+    """every open infinitive of the register has its two readings in tools/open_readings.tsv"""
+    O = {(r[0], w) for r in (l.split('\t') for l in open(os.path.join(R, 'tools', 'open_readings.tsv'), encoding='utf8') if l.strip() and l[0] != '#') for w in r[1].split()}
+    return [('open in the register, not in open_readings.tsv', *r[:3]) for r in rows if r[7] == 'open' and r[0].startswith('anabasis-') and (f'An. {r[0][-1]}.{r[1]}', r[2].split('#')[0]) not in O]
 def stale(rows, texts): return [('CP of the data is not that of the register: run tools/infinitives.py --write', t) for t, d in texts.items() if d.get('CP', []) != understood(rows, d, t)]
-def everything(rows, texts): bk, fi = books(); return missing(rows, bk) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts)) + reread(rows, texts) + stale(rows, texts)
+def everything(rows, texts, listed=None): bk, fi = listed or books(); return missing(rows, bk, required()) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts)) + reread(rows, texts) + stale(rows, texts) + unasked(rows)
 def understood(rows, d, t): return sorted(one(d['W'], *sections(d)[r[1]], r[2]) for r in rows if r[0] == t and r[5] == 'accp' and 'aci' in r[3].split('+'))
 def problems(rows, texts):
     """[what is wrong]; rows: the lines, texts: {name: data} of the texts that must be complete"""

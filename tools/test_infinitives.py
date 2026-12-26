@@ -53,11 +53,13 @@ ok('an answer without a line', has(inf.unlike(rows()[:2], T1, AN), 'answer witho
 ok('an answer of the third reader left out', has(inf.unlike(rows(), T1, ch(w10={3: '- O imp'})), 'not the saved answer'))
 # the real register
 L = inf.lines(); BK, FI = inf.books(); T = {t: inf.data(t) for t in BK}; g = inf.everything(L, T); ok(f'the real register: {g[:3]}', g == [])
-ok('three books at least, all infinitives', {'anabasis-1', 'anabasis-2', 'anabasis-3'} <= set(BK) and len(L) > 900)
+SEVEN = [f'anabasis-{n}' for n in range(1, 8)]; ok('all seven books of the Anabasis, in the list, the register and the demand', SEVEN == inf.required() == [t for t in BK if t.startswith('anabasis')] and set(SEVEN) <= {r[0] for r in L} and len(L) >= 2313)
+ok('the data holds no further book of a complete work', all(sum(f.startswith(w + '-') and f.endswith('.json') for f in os.listdir(os.path.join(inf.R, 'data'))) in (n, 0 if n == 1 else n) for w, n in inf.COMPLETE.items()))
+for t in SEVEN: ok(f'{t} gone from the register and from the list at once', has(inf.everything([r for r in L if r[0] != t], {k: d for k, d in T.items() if k != t}, ({k: v for k, v in BK.items() if k != t}, FI)), 'gone from the list'))
 ok('the register without book II', has(inf.everything([r for r in L if r[0] != 'anabasis-2'], T), 'finished book has no lines'))
 ok('the list names a book of which the register has nothing', has(inf.missing(L, {**BK, 'anabasis-8': ('8', '-')}), 'finished book has no lines'))
 x = next(k for k, r in enumerate(L) if r[8] and r[9]); ok('one reader column of the real register changed', has(inf.everything(L[:x] + [L[x][:8] + ['aci S acc ?'] + L[x][9:]] + L[x + 1:], T), 'not the saved answer'))
-x = next(k for k, r in enumerate(L) if r[5] == 'accp'); ok('CP of the data emptied', has(inf.everything(L, {t: {**d, 'CP': []} for t, d in T.items()}), 'CP of the data'))
+x = next(k for k, r in enumerate(L) if r[5] == 'accp'); ok('an open place that open_readings.tsv does not know', has(inf.unasked([['anabasis-1', '1.1', 'παρεῖναι', '-', 'C', 'acc', '-', 'open', '', '', '', '']]), 'open_readings')); ok('CP of the data emptied', has(inf.everything(L, {t: {**d, 'CP': []} for t, d in T.items()}), 'CP of the data'))
 ok('a settled accp turned into something else', has(inf.reread(L[:x] + [L[x][:5] + ['same'] + L[x][6:]] + L[x + 1:], T), 'second reading'))
 ok('an answer file changed since it was recorded', has(inf.files({k: '0' * 12 for k in FI}), 'changed since')); ok('an answer file that is not in the list', has(inf.files({}), 'not in the list'))
 K = {tuple(r[:3]): r for r in L}
