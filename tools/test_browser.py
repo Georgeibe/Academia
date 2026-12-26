@@ -12,6 +12,11 @@ Starts a local server on a free port and, on a phone-size and a desktop-size pag
     size kept after reload, folding the controls, colours off, meaning language independent of the translation,
     other analyses (αὐτόν Anab. 1.2.20: reading in context and the breathing variant αὑτόν; ἔλεγον 1st sg./3rd pl.),
     source and review status line, and no stale paradigm after a fast switch between cards;
+  - the start page: one row per reading text with icon, title and extent in the three languages, one column on a phone and two on
+    a wide screen, nothing wider than a 360 px screen; the cards of the study materials with icon, title in the interface language
+    first and Greek name second (ONLY_LIBRARY=1 runs this part alone);
+  - the way to the vase painting: a turning amphora in the top bar beside the language switcher, only in a dialogue that has
+    one, leading to the same page and back, fitting a 360 px screen, with a plain outline if it cannot be painted (ONLY_VASE=1);
   - no JavaScript errors.
 Exit code 1 on any failure; 2 if Playwright or a browser is missing (then the test is skipped by check.sh).
 """
@@ -91,11 +96,11 @@ async def run(b, vw, name):
         await pg.locator('#pd table.psum .pbtn').first.click(); await pg.wait_for_timeout(600)
         if await pg.locator('#pd table.ptct').count() != 1: fails.append(f'{name} Participia → declension failed')
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
-    # the vase painting: amphora above the text → same place of the dialogue → word card → back to the same section
+    # the vase painting: amphora in the top bar → same place of the dialogue → word card → back to the same section
     for dlg, sec, n, ends in (('sophist', '236', 624, (267, 268)), ('meno', '85', 337, (99, 100))):
         await pg.goto(BASE + f'?v={sec}#{dlg}-{sec}')
         try:
-            await pg.wait_for_selector('.vase canvas', timeout=15000); await pg.click('.vase'); await pg.wait_for_selector('#gr .w', timeout=15000)
+            await pg.wait_for_selector('.top .vasesw', timeout=15000); await pg.click('.top .vasesw'); await pg.wait_for_selector('#gr .w', timeout=15000)
             if not (await pg.inner_text('#ref')).startswith(sec): fails.append(f'{name} vase {dlg}: opens at {await pg.inner_text("#ref")}, not {sec}')
             await pg.click('#gr .w')
             if not await pg.inner_text('#cm'): fails.append(f'{name} vase {dlg}: empty word card')
@@ -542,6 +547,193 @@ async def features(b, vw, name):
     for e in errs: F(f'JS error: {e[:200]}')
     await ctx.close()
 
+# ---------- the start page: contents list of the tab "Texts" ----------
+ENTRIES = [block[a:b] for a, b in zip([m.start() for m in re.finditer(r"\{ id: '", block)], [m.start() for m in re.finditer(r"\{ id: '", block)][1:] + [len(block)])]
+NREAD = sum('study: true' not in e for e in ENTRIES)
+STUDY = [re.match(r"\{ id: '(\w+)'", e).group(1) for e in ENTRIES if 'study: true' in e]
+NAUTH = len({re.search(r"author: \{ en: '([^']+)'", e).group(1) for e in ENTRIES if 'study: true' not in e})
+async def library_page(b, vw, name):
+    ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]})   # empty localStorage: a first visit
+    pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    F = lambda m: fails.append(f'{name} start page: {m}')
+    await pg.goto(BASE)
+    try:
+        await pg.wait_for_selector('.tocrow', timeout=10000)
+    except Exception:
+        F('no contents list (.tocrow)'); await ctx.close(); return
+    ext = lambda h: pg.evaluate("h => { const a = document.querySelector(`.tocrow[href='${h}'] .ext`); return a ? a.textContent : null }", h)
+    async def lang(l): await pg.locator(f'.lang button[data-lang={l}]').click(); await pg.wait_for_selector('.tocrow')
+    rows = await pg.locator('.tocrow').count()
+    if rows != NREAD: F(f'{rows} rows, {NREAD} reading texts in TEXTS')
+    heads = await pg.locator('.toc h2').count()
+    if heads != NAUTH: F(f'{heads} author headings, {NAUTH} authors in TEXTS')
+    bad = await pg.evaluate("[...document.querySelectorAll('.tocrow')].filter(a => !a.querySelector('svg.ic path') || !a.querySelector('.ext').textContent.trim() || !a.querySelector('.tt b').textContent.trim()).map(a => a.getAttribute('href'))")
+    if bad: F(f'rows without icon, title or extent: {bad}')
+    if '[' in (await pg.evaluate("document.querySelector(\".tocrow[href='#xapology'] .tt b\").textContent")): F('Apology of Xenophon: the bracketed part of the title is shown in the list')
+    for l, want in (('en', {'#apology': '17a–42a', '#anabasis-1': '7 books', '#symposium': '9 chapters', '#xapology': '34 sections'}),
+                    ('ka', {'#anabasis-1': '7 წიგნი', '#symposium': '9 თავი', '#xapology': '34 პარაგრაფი'}),
+                    ('ru', {'#apology': '17a–42a', '#anabasis-1': '7 книг', '#memorabilia-1': '4 книги', '#xapology': '34 параграфа', '#symposium': '9 глав', '#oeconomicus': '21 глава'})):
+        await lang(l)
+        for h, w in want.items():
+            got = await ext(h)
+            if got != w: F(f'{l} {h}: extent {got!r}, expected {w!r}')
+        # the page still says that a translation can be shown (the sentence moved from the heading to "How to read")
+        said = {'en': 'Translations can be shown under each section', 'ru': 'Перевод можно показать под каждым разделом', 'ka': 'ყოველი მონაკვეთის ქვეშ შეგიძლიათ თარგმანის ჩვენება'}[l]
+        if said not in await pg.evaluate("document.getElementById('app').innerText"): F(f'{l}: the start page no longer says that translations can be shown')
+    sub = await pg.evaluate("[...document.querySelectorAll('.tocsub span:last-child')].map(x => x.textContent)")
+    if sub != ['18 сочинений', '6 сочинений'] and NREAD == 24: F(f'ru: numbers of works {sub}')
+    pl = re.search(r"const plRu = (.*?);\n", app)
+    if not pl: F('plRu: not found in js/app.js')
+    else:
+        got = await pg.evaluate(f"[21, 22, 25, 11, 1, 3, 112].map(n => ({pl.group(1)})(n, 'сочинение', 'сочинения', 'сочинений'))")
+        if got != ['сочинение', 'сочинения', 'сочинений', 'сочинений', 'сочинение', 'сочинения', 'сочинений']: F(f'plRu: {got}')
+    if await pg.evaluate("icon('nosuchtext') !== icon('_roll') || !icon('nosuchtext').includes('<path')"): F('a text without an icon does not get the neutral roll')
+    gap = await pg.evaluate("document.querySelector('.howto').getBoundingClientRect().top - document.querySelector('.tocs').getBoundingClientRect().bottom")
+    if gap > 1: F(f'{round(gap)} px of an empty block between the list and "How to read"')
+    cols = await pg.evaluate("new Set([...document.querySelectorAll('.toc')[0].querySelectorAll('.tocrow')].map(a => Math.round(a.getBoundingClientRect().left))).size")
+    if cols != (2 if vw[0] >= 1000 else 1): F(f'{cols} columns of rows at width {vw[0]}')
+    if vw[0] < 1000:
+        await pg.set_viewport_size({'width': 360, 'height': 800}); await pg.wait_for_timeout(200)
+        over = await pg.evaluate("[document.documentElement.scrollWidth > innerWidth ? 'page' : '', ...[...document.querySelectorAll('.tocrow')].filter(a => a.scrollWidth > a.clientWidth + 1 || a.getBoundingClientRect().right > innerWidth).map(a => a.getAttribute('href'))].filter(Boolean)")
+        if over: F(f'wider than a 360 px screen: {over}')
+        await pg.set_viewport_size({'width': vw[0], 'height': vw[1]})
+    # a choice of author saved by the old start page is ignored
+    await pg.evaluate("localStorage.setItem('anagnosis', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('anagnosis') || '{}'), { auth: 'Plato' })))")
+    await pg.reload(); await pg.wait_for_selector('.tocrow')
+    if await pg.locator('.tocrow').count() != NREAD or await pg.locator('.toc h2').count() != NAUTH: F('with an author saved by the old page not all works are shown')
+    # the tab of the study materials: cards, each with an icon, the title in the interface language first and the Greek name second
+    await pg.locator('[data-tab=study]').click(); await pg.wait_for_timeout(200)
+    n = await pg.locator('.shelf .book').count()
+    if n != len(STUDY) + 3 or await pg.locator('.tocrow').count(): F(f'tab "Study materials": {n} cards ({len(STUDY)} study texts and 3 pages expected), or the contents list is shown there')
+    bad = await pg.evaluate("[...document.querySelectorAll('.shelf .book')].filter(a => { const t = a.querySelector('.ti'), g = a.querySelector('.grs'); return !a.querySelector('svg.ic path') || !t || !g || !t.textContent.trim() || !g.textContent.trim() || !(t.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING); }).map(a => a.getAttribute('href'))")
+    if bad: F(f'study cards without an icon, or without the title first and the Greek name second: {bad}')
+    roll = await pg.evaluate(f"{json.dumps(STUDY + ['lexicon', 'luo', 'syntax'])}.filter(k => icon(k) === icon('_roll'))")
+    if roll: F(f'study materials without an icon of their own: {roll}')
+    for l, want in (('en', {'#cherny-1': ('Book of Exercises in Greek Etymology', 'Βιβλίον ἀσκήσεων'), '#lexicon': ('Lexicon', 'Λεξικόν')}),
+                    ('ka', {'#cherny-1': ('სავარჯიშოების წიგნი ბერძნულ ეტიმოლოგიაში', 'Βιβλίον ἀσκήσεων')}),
+                    ('ru', {'#cherny-1': ('Книга упражнений в греческой этимологии', 'Βιβλίον ἀσκήσεων'), '#lexicon': ('Лексикон', 'Λεξικόν'), '#syntax': ('Пособия по синтаксису', 'Συντακτικά')})):
+        await pg.locator(f'.lang button[data-lang={l}]').click(); await pg.wait_for_selector('.shelf .book')
+        for h, w in want.items():
+            got = await pg.evaluate("h => { const a = document.querySelector(`.shelf .book[href='${h}']`); return a && a.querySelector('.ti') && a.querySelector('.grs') ? [a.querySelector('.ti').textContent, a.querySelector('.grs').textContent] : null }", h)
+            if got != list(w): F(f'{l} study card {h}: {got}, expected {list(w)}')
+    if vw[0] < 1000:
+        await pg.set_viewport_size({'width': 360, 'height': 800}); await pg.wait_for_timeout(200)
+        over = await pg.evaluate("[document.documentElement.scrollWidth > innerWidth ? 'page' : '', ...[...document.querySelectorAll('.shelf .book')].filter(a => a.scrollWidth > a.clientWidth + 1 || a.getBoundingClientRect().right > innerWidth).map(a => a.getAttribute('href'))].filter(Boolean)")
+        if over: F(f'study cards wider than a 360 px screen: {over}')
+        await pg.set_viewport_size({'width': vw[0], 'height': vw[1]})
+    await pg.locator('[data-tab=texts]').click(); await pg.wait_for_selector('.tocrow')
+    await pg.locator('.tocrow').first.click()
+    try:
+        await pg.wait_for_selector('#text .w', timeout=15000)
+        if await pg.evaluate('location.hash') != '#apology': F(f"first row opens {await pg.evaluate('location.hash')}")
+    except Exception:
+        F('a click on the first row does not open the text')
+    for e in errs: F(f'JS error: {e[:200]}')
+    await ctx.close()
+    # the icons are an ornament: if js/icons.js does not arrive, the list is still there
+    ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]})
+    await ctx.route('**/js/icons.js*', lambda r: r.abort())
+    pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.goto(BASE); await pg.wait_for_timeout(1500)
+    rows = await pg.locator('.tocrow').count()
+    if rows != NREAD or errs: F(f'without js/icons.js: {rows} rows of {NREAD}, errors {[e[:80] for e in errs]}')
+    await ctx.close()
+
+async def vase_switch(b, vw, name):
+    """The way to the vase painting: a small turning amphora in the top bar, beside the language switcher, only inside a dialogue
+    that has a vase painting; in the vase painting a link leads back to the same page of the plain text."""
+    ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]})   # empty localStorage: a first visit, interface in English
+    pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    F = lambda m: fails.append(f'{name} vase switch: {m}')
+    BOX = "s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height } }"
+    box = lambda s: pg.evaluate(BOX, s)
+    painted = "() => { const c = document.querySelector('.top .vasesw canvas'); return !!c && c.getContext('2d').getImageData(c.width >> 1, c.height >> 1, 1, 1).data[3] > 0 }"
+    try:
+        await pg.goto(BASE); await pg.wait_for_selector('.tocrow', timeout=10000)
+        if await pg.locator('.vasesw').count(): F('an amphora on the start page')
+        top0 = (await box('.top'))['h']
+        await pg.goto(BASE + '#apology'); await pg.wait_for_selector('#text .w', timeout=15000)
+        if await pg.locator('.vasesw').count(): F('an amphora in the Apology, which has no vase painting')
+        await pg.goto(BASE + '#sophist-236'); await pg.wait_for_selector('#text .w', timeout=15000)
+        if await pg.locator('#app .vase').count(): F('the block with the amphora still stands above the text')
+        if await pg.locator('.top .vasesw').count() != 1:
+            F('no amphora in the top bar of the Sophist'); await ctx.close(); return
+        s, l, br, bm, top = [await box(q) for q in ('.top .vasesw', '.top .lang', '.top .brand', '#bm', '.top')]
+        if s['w'] < 40 or s['h'] < 40: F(f"the amphora is {s['w']:.0f} x {s['h']:.0f} px, too small to tap")
+        if not (0 <= l['l'] - s['r'] <= 24 and abs((s['t'] + s['b']) - (l['t'] + l['b'])) <= 12): F(f'the amphora is not just left of the language switcher: {s} / {l}')
+        if br['r'] > s['l'] + 1: F('the amphora overlaps the name of the site')
+        if bm['l'] < l['r'] - 1: F('the bookmark no longer stands right of the language switcher')
+        if abs(top['h'] - top0) > 1: F(f"the top bar grew from {top0:.0f} to {top['h']:.0f} px")
+        if not (await pg.get_attribute('.top .vasesw', 'href') or '').endswith('vase/sophist.html#236'): F(f"it leads to {await pg.get_attribute('.top .vasesw', 'href')}")
+        if await pg.get_attribute('.top .vasesw', 'aria-label') != 'Read the dialogue as a vase painting': F(f"English label: {await pg.get_attribute('.top .vasesw', 'aria-label')}")
+        try:
+            await pg.wait_for_function(painted, timeout=10000)
+            a = await pg.evaluate("document.querySelector('.top .vasesw canvas').toDataURL()"); await pg.wait_for_timeout(1500)
+            if a == await pg.evaluate("document.querySelector('.top .vasesw canvas').toDataURL()"): F('the amphora does not turn')
+        except Exception: F('the amphora is not painted')
+        if await pg.locator('.top .vasesw.plain').count(): F('the plain outline is shown although the amphora is painted')
+        # another page of the dialogue: the same amphora (not painted anew), leading to the new page; another language: its label
+        await pg.evaluate("document.querySelector('.top .vasesw canvas').dataset.k = 1")
+        await pg.goto(BASE + '#sophist-240'); await pg.wait_for_function("document.querySelector('.pages [aria-current=true][data-p]').textContent === '240'", timeout=15000)
+        if not await pg.locator('.top .vasesw canvas[data-k]').count(): F('the amphora is made anew on every page')
+        if not (await pg.get_attribute('.top .vasesw', 'href') or '').endswith('#240'): F('on page 240 it does not lead to 240')
+        await pg.locator('.lang button[data-lang=ru]').click(); await pg.wait_for_timeout(400)
+        if await pg.get_attribute('.top .vasesw', 'aria-label') != 'Прочитать диалог в формате вазописи': F(f"Russian label: {await pg.get_attribute('.top .vasesw', 'aria-label')}")
+        if await pg.locator('.top .vasesw').count() != 1: F('two amphoras after a change of language')
+        # narrow phones (360 and 320 px): nothing wider than the screen, nothing on top of anything else, neither the name of the site
+        # nor the language buttons squeezed or cut off
+        for w, lw in ((360, 40), (320, 36)):
+            await pg.set_viewport_size({'width': w, 'height': 780}); await pg.wait_for_timeout(300)
+            s, l, br, bm = [await box(q) for q in ('.top .vasesw', '.top .lang', '.top .brand', '#bm')]
+            if await pg.evaluate('document.documentElement.scrollWidth > document.documentElement.clientWidth'): F(f'{w} px: the page is wider than the screen')
+            if s['l'] < 0 or bm['r'] > w + .5 or br['r'] > s['l'] + 1 or s['r'] > l['l'] + 1 or bm['l'] < l['r'] - 1: F(f'{w} px: the top bar does not fit: name {br}, amphora {s}, languages {l}, bookmark {bm}')
+            cut = await pg.evaluate("lw => { const l = document.querySelector('.top .lang').getBoundingClientRect(); return [...document.querySelectorAll('.top .lang button')].filter(b => { const r = b.getBoundingClientRect(); return r.right > l.right + .5 || r.left < l.left - .5 || r.width < lw }).map(b => b.textContent) }", lw)
+            if cut: F(f'{w} px: the language buttons {cut} are squeezed or cut off beside the amphora')
+            if await pg.evaluate("(() => { const b = document.querySelector('.top .brand'); return b.scrollWidth > b.clientWidth + 1 })()"): F(f'{w} px: the name of the site is squeezed beside the amphora')
+            if s['w'] < 30: F(f"{w} px: the amphora is only {s['w']:.0f} px wide")
+        await pg.set_viewport_size({'width': vw[0], 'height': vw[1]})
+        # into the vase painting at the same page, and back to the same page of the plain text
+        await pg.click('.top .vasesw'); await pg.wait_for_selector('#gr .w', timeout=15000)
+        if not (await pg.inner_text('#ref')).startswith('240'): F(f"the vase painting opens at {await pg.inner_text('#ref')}, not at 240")
+        if not (await pg.inner_text('#back')).strip() or not await pg.locator('#back').is_visible(): F('no way back to the plain text in the vase painting')
+        await pg.click('#back'); await pg.wait_for_selector('#text .w', timeout=15000)
+        if '#sophist-240' not in pg.url: F(f'the way back leads to {pg.url}')
+        if await pg.locator('.top .vasesw').count() != 1: F('no amphora after coming back')
+        await pg.goto(BASE + '#'); await pg.wait_for_selector('.tocrow', timeout=10000)
+        if await pg.locator('.vasesw').count(): F('the amphora stays in the top bar after leaving the dialogue')
+    except Exception as e: F(str(e).splitlines()[0][:160])
+    if errs: F(f'JavaScript errors: {errs[:2]}')
+    await ctx.close()
+    # the amphora cannot be painted (its program or its picture did not arrive): a plain outline of an amphora leads the same way
+    for what, pat in (('js/amphora.js', '**/js/amphora.js*'), ('the picture', '**/img/vase/*')):
+        ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}); pg = await ctx.new_page()
+        await pg.route(pat, lambda r: r.abort())
+        try:
+            await pg.goto(BASE + '#sophist-236'); await pg.wait_for_selector('#text .w', timeout=15000)
+            await pg.wait_for_selector('.top .vasesw.plain', timeout=10000)
+            s = await box('.top .vasesw')
+            mark = await pg.evaluate("(() => { const c = getComputedStyle(document.querySelector('.top .vasesw'), '::before'); return c.content !== 'none' && parseFloat(c.width) >= 20 && parseFloat(c.height) >= 28 })()")
+            if not mark or s['w'] < 40 or s['h'] < 40: F(f'without {what}: nothing to see or to tap ({s})')
+            if not (await pg.get_attribute('.top .vasesw', 'href') or '').endswith('vase/sophist.html#236'): F(f'without {what}: the outline leads nowhere')
+        except Exception as e: F(f'without {what}: {str(e).splitlines()[0][:140]}')
+        await ctx.close()
+    # a copy of the site behind an address that sends pictures on to another one (a preview of a branch): the amphora is painted all the same
+    class Far(Quiet):                                                    # the other address answers any site
+        def end_headers(self): self.send_header('Access-Control-Allow-Origin', '*'); super().end_headers()
+    far = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Far, directory=ROOT))
+    class Near(Quiet):
+        def do_GET(self):
+            if self.path.startswith('/img/vase/'): self.send_response(302); self.send_header('Location', f'http://127.0.0.1:{far.server_port}{self.path}'); self.end_headers()
+            else: super().do_GET()
+    near = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Near, directory=ROOT))
+    for s in (far, near): threading.Thread(target=s.serve_forever, daemon=True).start()
+    ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}); pg = await ctx.new_page()
+    try:
+        await pg.goto(f'http://localhost:{near.server_port}/#sophist-236'); await pg.wait_for_selector('#text .w', timeout=15000)
+        await pg.wait_for_function(painted, timeout=8000)
+    except Exception: F('the picture of the amphora comes from another address: the amphora is not painted')
+    await ctx.close(); near.shutdown(); far.shutdown()
+
 async def main():
     async with async_playwright() as p:
         try:
@@ -550,6 +742,10 @@ async def main():
             print('SKIP: no browser:', str(e).splitlines()[0]); sys.exit(2)
         for vw, name in (((430, 900), 'phone'), ((1280, 900), 'desktop')):
             try:
+                if os.environ.get('ONLY_VASE'): await vase_switch(b, vw, name); continue
+                await library_page(b, vw, name)
+                if os.environ.get('ONLY_LIBRARY'): continue
+                await vase_switch(b, vw, name)
                 if not os.environ.get('ONLY_FEATURES'): await run(b, vw, name)
                 await features(b, vw, name)
             except Exception as e:

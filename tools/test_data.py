@@ -146,6 +146,14 @@ idx = open(os.path.join(ROOT, 'index.html'), encoding='utf8').read()
 for f in re.findall(r'(?:src|href)="([^"?#:]+)(?:\?[^"]*)?"', idx):
     if not f.startswith(('http', '//', 'mailto')) and not os.path.exists(os.path.join(ROOT, f)):
         fail(f'index.html: {f} missing')
+# the vase painting keeps the stamp of the site (?v= of js/app.js in index.html) on the files that change with a publication, so that
+# tools/publish.sh renews it there too (it renews the stamp in index.html and js/*.js): steps and word cards must arrive together
+_st = re.search(r'js/app\.js\?v=([^"]+)"', idx)
+for _f, _pat, _what in (('js/vase-core.js', r"data/[\w/${}.]+\.json\?v=([\w]+)", 'data'), ('js/app.js', r"img/vase/[^?'\"`]+\?v=([\w]+)", 'the picture of the amphora'), ('index.html', r'js/amphora\.js\?v=([^"]+)"', 'js/amphora.js')):
+    _vs = re.findall(_pat, open(os.path.join(ROOT, _f), encoding='utf8').read())
+    if not _vs: fail(f'{_f}: no ?v= on {_what}')
+    for _v in _vs:
+        if not _st or _v != _st.group(1): fail(f'{_f}: {_what} has the stamp {_v}, the site has {_st.group(1) if _st else None}: tools/publish.sh would not renew it')
 
 # mixed alphabets inside one word (Greek with Cyrillic / Latin look-alikes): tools/mixed_script.py
 import glob as _g, mixed_script as _MS

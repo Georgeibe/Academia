@@ -30,7 +30,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,.w:focus-visible{outli
 
 /* library */
 .hero{padding:clamp(28px,5vw,56px) 0 8px}
-.hero h1{font:700 clamp(32px,6vw,52px)/1.05 "Gentium Book Plus",serif;margin:0 0 10px;text-wrap:balance}
+.hero h1{font:700 clamp(30px,5vw,44px)/1.07 "Gentium Book Plus",serif;margin:0 0 10px;text-wrap:balance}
 .hero p{max-width:62ch;margin:0;color:var(--mute);font-size:17px}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;padding:24px 0 48px}
 .book{display:block;border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);background:var(--soft)}
@@ -40,6 +40,27 @@ button:focus-visible,select:focus-visible,a:focus-visible,.w:focus-visible{outli
 .book .meta{font-size:14px;color:var(--mute)}
 .book.soon{opacity:.6;pointer-events:none}
 .book .tag{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-top:10px}
+/* contents list of the tab "Texts": a row for every work; one column on a phone, two on a wide screen (read down, then across) */
+.tocs{padding:0 0 48px}
+.toc{padding:26px 0 0}
+.toc h2{font:700 27px/1.1 "Gentium Book Plus",serif;margin:0}
+.tocsub{display:flex;justify-content:space-between;gap:10px;margin:4px 0 10px;color:var(--mute);font-size:14px}
+.toclist{border-top:2px solid var(--ink);columns:2 380px;column-gap:44px}
+.tocrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;column-gap:14px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;break-inside:avoid}
+.tocrow:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.tocrow .tt b{display:block;font:700 19px/1.2 "Gentium Book Plus",serif}
+.tocrow .tt span{display:block;margin-top:1px;font-size:13.5px;line-height:1.3;color:var(--mute)}
+.tocrow .ext{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tocrow.soon{opacity:.6;pointer-events:none}
+/* cards of the tab "Study materials": icon, the title in the interface language, the Greek name under it */
+.bkh{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;align-items:start;margin:0 0 10px}
+.bkh .ti{font:700 21px/1.2 "Gentium Book Plus",serif;overflow-wrap:anywhere}
+.bkh .grs{font:400 18px/1.3 "Gentium Book Plus",serif;margin-top:3px}
+.book .bkh+.au{margin-top:0}
+/* icons of the works (js/icons.js): line drawings in the colour of the text */
+.ic{width:40px;height:40px;flex:none;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.ic .d{stroke-width:1.5}
+.ic .s{fill:currentColor;stroke:none}
 .howto{border-top:1px solid var(--line);padding:24px 0 56px;color:var(--mute);font-size:15px}
 .howto h2{font:700 20px/1.2 "Gentium Book Plus",serif;color:var(--ink);margin:0 0 8px}
 
@@ -389,8 +410,6 @@ table.psum th{font:600 12px system-ui,sans-serif;text-align:left}
 .ptrt{display:block;font-size:13px;opacity:.85;margin-top:2px}
 .ptw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media (max-width:480px){table.ptct td{font-size:15px;padding-left:3px;padding-right:3px}table.ptct .art{font-size:12px}}
-.book.authb{text-align:left;font:inherit;cursor:pointer;width:100%}
-.authback{padding:20px 0 0}
 
 /* sentence members in the reader (js/app.js rlMark): the legend replaces the tense buttons */
 .bar.rlon,#text.rlon{--r-subj:light-dark(#1f5fa8,#86b8f2);--r-pred:light-dark(#c0392b,#ff8a7a);--r-pnom:light-dark(#a0306e,#f08cc4);--r-obj:light-dark(#2e7d32,#7fd18a);--r-iobj:light-dark(#00796b,#5fd3c4);--r-attr:light-dark(#7b4fb3,#c4a2f0);--r-adv:light-dark(#9a5a00,#eeb35c);--r-conj:light-dark(#777,#a0a0a0);--r-art:light-dark(#9a9a9a,#808080);--r-gov:light-dark(#2e7d32,#7fd18a);--r-comp:light-dark(#8e44ad,#d39cf0);--r-mod:light-dark(#9a6a00,#e8b84a)}
@@ -462,10 +481,15 @@ table.psum th{font:600 12px system-ui,sans-serif;text-align:left}
 .srce p{margin:2px 0;font-size:14px;overflow-wrap:anywhere}
 .srce b{font-weight:600;color:var(--mute)}
 
-/* the way to the vase painting: a turning amphora above the text */
-.vase{display:flex;align-items:center;gap:clamp(14px,3vw,28px);margin-top:18px;padding:12px clamp(14px,3vw,26px);border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);text-decoration:none}
-.vase canvas{flex:none;width:112px;height:149px}
-.vase b{display:block;font:700 clamp(20px,3.4vw,27px)/1.2 "Gentium Book Plus",serif;text-wrap:balance}
-.vase small{display:block;margin-top:6px;font-size:15px;color:var(--mute);max-width:46ch}
-.vase:hover{border-color:var(--ink)}.vase:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.vase.small{gap:14px;margin-top:12px;padding:6px 14px}.vase.small canvas{width:45px;height:60px}.vase.small b{font-size:18px}.vase.small small{display:none}
+/* the way to the vase painting: a small turning amphora in the top bar, left of the language switcher, only in a dialogue that has one;
+   .plain: a flat outline of the same amphora (profile of js/amphora.js), when the amphora could not be painted.
+   On a narrow screen the amphora gives way first (flex-shrink), so that the language buttons are never squeezed. */
+.vasesw{flex:0 999 44px;min-width:30px;display:grid;place-items:center;height:52px;border-radius:10px;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.vasesw canvas{display:block;width:36px;max-width:100%;height:auto}
+/* room for the amphora on a narrow phone: only where the amphora stands, the rest of the site keeps its top bar */
+@media (max-width:400px){.top .wrap:has(.vasesw){gap:6px}}
+@media (max-width:380px){.top .wrap:has(.vasesw) .lang button{min-width:40px}}
+@media (max-width:340px){.top .wrap:has(.vasesw){gap:4px}.top .wrap:has(.vasesw) .brand{font-size:19px}.top .wrap:has(.vasesw) .lang button{min-width:36px}}
+.vasesw:hover{background:var(--soft)}
+.vasesw.plain canvas{display:none}
+.vasesw.plain::before{content:"";width:30px;height:40px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 200'%3E%3Cpath d='M42,4L40,14L49,16L52,24L51,46L42,54L27,62L15,74L9,90L9,106L15,124L27,142L40,158L52,172L57,180L56,184L43,188L41,196L109,196L107,188L94,184L93,180L98,172L110,158L123,142L135,124L141,106L141,90L135,74L123,62L108,54L99,46L98,24L101,16L110,14L108,4Z'/%3E%3Cpath d='M98,21C137,12 135,44 122,65M52,21C13,12 15,44 28,65' fill='none' stroke='%23000' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 200'%3E%3Cpath d='M42,4L40,14L49,16L52,24L51,46L42,54L27,62L15,74L9,90L9,106L15,124L27,142L40,158L52,172L57,180L56,184L43,188L41,196L109,196L107,188L94,184L93,180L98,172L110,158L123,142L135,124L141,106L141,90L135,74L123,62L108,54L99,46L98,24L101,16L110,14L108,4Z'/%3E%3Cpath d='M98,21C137,12 135,44 122,65M52,21C13,12 15,44 28,65' fill='none' stroke='%23000' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
