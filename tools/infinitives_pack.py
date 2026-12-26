@@ -1,33 +1,45 @@
 #!/usr/bin/env python3
 """Reading of the infinitives of further books for tools/infinitives.tsv: inventory, sheets for two readers apart, planted controls, comparison, sheet for the third reader, register lines and mark lines. All reading is AI review.
 The tree of GLAUx only names candidates for the statistics; no reader sees it and no mark comes from it.
-usage: infinitives_pack.py pack DIR BOOK…        DIR/inv.json, controls.json, sheets r1pN.md, r2pN.md (the readers answer in r1pN.ans.tsv …: id, mark, function, subject, words, governor, sure, note)
+Items are named TEXT.SECTION.WORD (crito.45.4.3), never by the number of a book: Anabasis 1, Memorabilia 1 and Cyropaedia 1 can stand in one folder.
+usage: infinitives_pack.py pack DIR TEXT…        DIR/inv.json, controls.json, sheets r1pN.md, r2pN.md (the readers answer in r1pN.ans.tsv …: id, mark, function, subject, words, governor, sure, note)
        infinitives_pack.py check DIR [BOOK…]     lines missing or wrong in the answers; how the controls were answered
        infinitives_pack.py third DIR             third.md with every place where the two differ or one is not sure, and planted questions (controls_third.json)
        infinitives_pack.py take DIR              lines for tools/infinitives.tsv and tools/mark_fixes.tsv (DIR/reg.tsv, DIR/fix.tsv; DIR/open.tsv: id, the two readings; DIR/decide.tsv: id, marks, reason and, if they change, subject, words and governor, where the coordinator decides by hand); nothing in the repository is written
        infinitives_pack.py stat DIR              the numbers
-The tree: env GLAUX (folder with 0032-006.xml). The sheets and the seeds are the same on every run with the same data."""
-import collections, difflib, json, os, random, re, sys, unicodedata as U
+       infinitives_pack.py old DIR TEXT…         sheets for marks that stood before and lack a reader; oldcheck, oldthird, oldtake DIR: as check, third, take
+The tree: env GLAUX (folder of the XML files; which file and book, says tools/roles.py). The sheets and the seeds are the same on every run with the same data."""
+import ast, collections, difflib, json, os, random, re, sys, unicodedata as U
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); import infinitives as inf
 from token_select import one
 GL = os.environ.get('GLAUX', '/tmp/gt/glaux/xml'); SHORT = {'an_inf': 'an', 'art_inf': 'art', 'hoste_inf': 'hos', 'prin': 'pri'}; LONG = {v: k for k, v in SHORT.items()}; ALL = {'aci', 'nci', 'an', 'art', 'hos', 'pri'}
 SAME = {'βούλομαι', 'δύναμαι', 'ἐθέλω', 'πειράω', 'μέλλω', 'τολμάω', 'ἐπιχειρέω', 'ἐπιθυμέω'}; WANT = {'aci': 24, 'nci': 12, 'art_inf': 8, 'hoste_inf': 6, 'an_inf': 6, 'prin': 2}
 nfc = lambda s: U.normalize('NFC', s); base = lambda s: nfc(''.join(c for c in U.normalize('NFD', s.lower()) if not U.combining(c)))
-def inventory(books):
-    T = [dict(re.findall(r'(\w+)="([^"]*)"', nfc(l))) for l in open(os.path.join(GL, '0032-006.xml'), encoding='utf8') if '<word' in l]; I = []
-    for t in books:
-        X = inf.data(t); W = X['W']; P = [p[0] for p in X['P']]; S = [a for a in T if a.get('div_book') == t[-1] and a.get('postag', '-')[:1] != 'u' and base(a['form'])]; M = {}
+def trees():
+    """{text: (GLAUx file, book or None)}: the table of tools/roles.py, read without running it"""
+    env = {}; src = open(os.path.join(R, 'tools', 'roles.py'), encoding='utf8').read()
+    for n in ast.parse(src).body:
+        if 'TEXTS' in (ast.get_source_segment(src, n) or '').split('(')[0].split('=')[0] and isinstance(n, (ast.Assign, ast.Expr)): exec(compile(ast.Module([n], []), 'roles.py', 'exec'), env)
+    return env['TEXTS']
+def inventory(texts):
+    """every infinitive of the texts; the tree of GLAUx, where there is one, adds candidates only"""
+    I, TR, files = [], trees(), {}
+    for t in texts:
+        X = inf.data(t); W = X['W']; P = [p[0] for p in X['P']]; f, book = TR.get(t, (None, None)); path = os.path.join(GL, f'{f}.xml'); M = {}
+        if f and not os.path.exists(path): sys.exit(f'{path} is missing: the inventory of {t} needs it (env GLAUX)')
+        if f and f not in files: files[f] = [dict(re.findall(r'([\w:]+)="([^"]*)"', nfc(l))) for l in open(path, encoding='utf8') if '<word' in l]
+        S = [a for a in files.get(f, ()) if (book is None or a.get('div_book') == book) and a.get('postag', '-')[:1] != 'u' and base(a['form'])]
         for x, y, n in difflib.SequenceMatcher(None, [base(w[0]) for w in W], [base(a['form']) for a in S], autojunk=False).get_matching_blocks(): M.update({x + k: S[y + k] for k in range(n)})
         byid = {a['id']: a for a in S}; pos = {a['id']: k for k, a in M.items()}; ch = collections.defaultdict(list); marks = collections.defaultdict(list)
         for a in S: ch[a.get('head', '')].append(a)
-        for c in X['C']: marks[c[0]].append(c)
+        for c in X.get('C', []): marks[c[0]].append(c)
         for sec, (lo, hi) in inf.sections(X).items():
             for i in range(lo, hi):
                 if W[i][2] is None or 'infinitive' not in P[W[i][2]]: continue
                 a = M.get(i); h = byid.get(a.get('head', '')) if a else None
                 while h is not None and h.get('relation', '').split('_')[0] in ('COORD', 'APOS', 'AuxX', 'AuxY', 'AuxZ'): h = byid.get(h.get('head', ''))
                 acc = lambda rel: [pos[k['id']] for k in (ch[a['id']] if a else []) if k.get('relation', '').startswith(rel) and k.get('postag', '')[7:8] == 'a' and k['id'] in pos]
-                x = dict(t=t, sec=sec, i=i, id=f'{t[-1]}.{sec}.{i - lo + 1}', form=W[i][0], marks=[c for c in marks[i] if c[1] in inf.CODES], head=h.get('lemma') if h else None, sbj=acc('SBJ'), obj=acc('OBJ'), an=[k for k in range(max(lo, i - 12), min(hi, i + 8)) if X['L'][W[k][1]][0] == 'ἄν'])
+                x = dict(t=t, sec=sec, i=i, id=inf.ident(t, sec, i - lo + 1), form=W[i][0], marks=[c for c in marks[i] if c[1] in inf.CODES], head=h.get('lemma') if h else None, sbj=acc('SBJ'), obj=acc('OBJ'), an=[k for k in range(max(lo, i - 12), min(hi, i + 8)) if X['L'][W[k][1]][0] == 'ἄν'])
                 m = {c[1] for c in x['marks']}; x['cls'] = 'N' if not m else 'P' if m & {'aci', 'nci'} and x['an'] and 'an_inf' not in m or m == {'an_inf'} else 'M'; I.append(x)
     return I
 def numbered(d, sec, S={}):
@@ -57,11 +69,11 @@ def pack(DIR, books):
         show = [x for x in M if x not in hid][:24]; F = rnd.sample(fo, min(15, len(fo) // 2)); F += rnd.sample(fn, min(24 - len(F), len(fn)))
         H, SH, FA = ({x['id'] for x in L} for L in (hid, show, F)); ask = {x['id'] for x in work} | H | SH; key[r] = {'hidden': sorted(H), 'shown': sorted(SH), 'false': {x['id']: 'aci' if x['obj'] else 'nci' for x in F}, 'packs': []}
         for p, secs in enumerate(parts, 1):
-            o, k = [f'# Reader {r}, package {p}: Anabasis {secs[0][0][-1]}.{secs[0][1]} – {secs[-1][1]}'], 0
+            o, k = [f'# Reader {r}, package {p}: {secs[0][0]} {secs[0][1]} – {secs[-1][1]}'], 0
             for t, z in secs:
                 X = [x for x in I if x['t'] == t and x['sec'] == z and x['id'] in ask]
                 if not X: continue
-                o.append(f'\n## {t[-1]}.{z}\n' + numbered(D[t], z)); lo = inf.sections(D[t])[z][0]
+                o.append(f'\n## {t}.{z}\n' + numbered(D[t], z)); lo = inf.sections(D[t])[z][0]
                 for x in X:
                     m = [] if x['id'] in H else [(SHORT.get(c[1], c[1]), [j - lo + 1 for j in c[2]], [j - lo + 1 for j in c[3] if j >= lo]) for c in x['marks']]
                     if x['id'] in FA: h = [j - lo + 1 for j in x['obj'] if j >= lo]; m = [('aci', h, [])] if x['obj'] else [('nci', [], [])]
@@ -151,7 +163,7 @@ def take(DIR, date):
 def stat(DIR):
     I, by, D = load(DIR); A, *_ = answers(DIR, by, False); K = {}
     for r in inf.lines():
-        if r[0] in D: a, b = inf.sections(D[r[0]])[r[1]]; K[f"{r[0][-1]}.{r[1]}.{one(D[r[0]]['W'], a, b, r[2]) - a + 1}"] = r
+        if r[0] in D: a, b = inf.sections(D[r[0]])[r[1]]; K[inf.ident(r[0], r[1], one(D[r[0]]['W'], a, b, r[2]) - a + 1)] = r
     NH = {'δοκέω', 'φαίνω', 'λέγω', 'ἔοικα', 'ὁμολογέω', 'ἀγγέλλω', 'νομίζω', 'οἴομαι', 'ἡγέομαι', 'φημί', 'ὄμνυμι', 'ὑπισχνέομαι', 'προσποιέω', 'φάσκω'}; said = lambda x, q: any(q in A[r].get(x['id'], {'m': ()})['m'] for r in (1, 2))
     for t in [None, *D]:
         L = [x for x in I if t in (None, x['t'])]; N = [x for x in L if x['cls'] != 'M']; has = lambda x, q: q in K[x['id']][3].split('+')
@@ -160,9 +172,38 @@ def stat(DIR):
         for q, C in cand.items():
             b = [x for x in L if any(c[1] == q for c in x['marks'])]; ad = [x for x in L if has(x, q) and x not in b]; op = [x for x in C if K[x['id']][7] == 'open']; rej = [x for x in C if x not in b and x not in ad and x not in op]; print(f'{q:10} found {len(b) + len(ad) + len(rej) + len(op):4} before {len(b):4} added {len(ad):3} rejected {len(rej):3} open {len(op)}')
         print('subject left out among the added aci', sum(has(x, 'aci') and K[x['id']][5] == 'accp' and x not in [y for y in L if any(c[1] == 'aci' for c in y['marks'])] for x in L)); print('function', dict(collections.Counter(K[x['id']][4] for x in L).most_common()))
+# --- marks that stood before and have not been read by two readers ---
+def old(DIR, texts, packs=3):
+    """sheets for the register lines "marked before" that lack a reader: reader 1 gets those without a first column, reader 2 those without a second.
+    Among them: true marks hidden, true aci shown with the words of an object, and foils (settled places without a mark, half of them with a false one); keys in controls.json, foils.json"""
+    os.makedirs(DIR, exist_ok=True); D = {t: inf.data(t) for t in texts}; U_ = {1: [], 2: []}; I = {}; foils = []
+    for r in inf.lines():
+        if r[0] not in D: continue
+        d = D[r[0]]; a, b = inf.sections(d)[r[1]]; i = one(d['W'], a, b, r[2]); x = dict(t=r[0], sec=r[1], i=i, id=inf.ident(r[0], r[1], i - a + 1), form=d['W'][i][0], marks=[c for c in d['C'] if c[0] == i and c[1] in inf.CODES], reg=r)
+        x['near'] = [j for j in range(max(a, i - 5), min(b, i + 5)) if d['R'][j] == 'o' and 'accusative' in d['P'][d['W'][j][2]][0] and d['L'][d['W'][j][1]][0] != 'ὁ']
+        if r[7] == 'marked before': I[x['id']] = x; [U_[k].append(x) for k in (1, 2) if not r[7 + k]]
+        elif r[7] == 'no mark' and r[8] == r[9] and '?' not in r[8] and r[5] in ('same', 'obj', 'dat', 'ctx') and not r[10] and not r[11]: foils.append(x)
+    key = {}; allf = set()
+    for k in (1, 2):
+        rnd = random.Random(300 + k); hid = {x['id'] for x in rnd.sample(U_[k], len(U_[k]) // 5)}; aci = [x for x in U_[k] if x['id'] not in hid and x['reg'][3] == 'aci' and x['near'] and not set(x['near']) & {j for c in x['marks'] for j in c[2]}]
+        wrong = {x['id'] for x in rnd.sample(aci, min(12, len(aci)))}; fo = rnd.sample([x for x in foils if x['id'] not in allf and x['near']], 15) + rnd.sample([x for x in foils if x['id'] not in allf and not x['near']], 15); fo = list({x['id']: x for x in fo}.values()); allf |= {x['id'] for x in fo}
+        for x in fo: I[x['id']] = x
+        false = {x['id'] for x in fo[:15]}; order = {t: n for n, t in enumerate(texts)}; L = sorted(U_[k] + fo, key=lambda x: (order[x['t']], x['i'])); size = -(-len(L) // packs); key[k] = {'hidden': sorted(hid), 'wrong words': sorted(wrong), 'false': sorted(false), 'foils': sorted(x['id'] for x in fo), 'packs': []}
+        for p in range(packs):
+            o, last = [f'# Reader {k}, package {p + 1}'], None
+            for x in L[p * size:(p + 1) * size]:
+                d = D[x['t']]; lo = inf.sections(d)[x['sec']][0]; num = lambda js: ','.join(str(j - lo + 1) for j in js if j >= lo) or '-'
+                if (x['t'], x['sec']) != last: last = (x['t'], x['sec']); o.append(f"\n## {x['t']}.{x['sec']}\n" + numbered(d, x['sec']))
+                m = [] if x['id'] in hid else [(SHORT.get(c[1], c[1]), x['near'] if x['id'] in wrong and c[1] == 'aci' else c[2], c[3]) for c in x['marks']]
+                if x['id'] in false: m = [('aci', x['near'], [])]
+                o.append(f"- [{x['id']}] {x['form']} · now: " + ('; '.join(f'{c} words {num(w)} governor {num(g)}' for c, w, g in m) or 'none'))
+            open(f'{DIR}/r{k}p{p + 1}.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); key[k]['packs'].append(sum(l.startswith('- [') for l in o))
+        print('reader', k, 'old marks', len(U_[k]), 'hidden', len(hid), 'wrong words', len(wrong), 'foils', len(fo), 'of them with a false mark', len(false), 'packages', key[k]['packs'])
+    json.dump(key, open(f'{DIR}/controls.json', 'w', encoding='utf8'), ensure_ascii=False); json.dump(sorted(allf), open(f'{DIR}/foils.json', 'w')); json.dump(I, open(f'{DIR}/old.json', 'w', encoding='utf8'), ensure_ascii=False)
 if __name__ == '__main__':
     c, a = (sys.argv[1:2] or [''])[0], sys.argv[2:]
     if c == 'pack' and len(a) > 1: pack(a[0], a[1:])
+    elif c == 'old' and len(a) > 1: old(a[0], a[1:])
     elif c == 'check' and a: sys.exit(1 if check(a[0]) else 0)
     elif c == 'third' and a: third(a[0])
     elif c == 'take' and len(a) == 2: take(*a)

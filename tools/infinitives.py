@@ -9,7 +9,7 @@ subject   acc its own, in the accusative · accp left out, an accusative predica
 status    marked before · added (from this reading; the mark itself comes from tools/mark_fixes.tsv) · no mark (read, none of the six) · taken out (a mark that stood before was wrong; the drop line is in mark_fixes.tsv) · open (the Greek allows two
           readings; no mark was put)
 Rules (EDITORIAL.md §15, rule 14): aci only with a subject of its own, expressed in the accusative or shown by an agreeing accusative; an accusative that is the object of the infinitive or of the governing verb makes none.
-reader1, reader2, third: mark, function, subject, ? = not sure, as answered (tools/stages/infinitives_1/ and so on; an item there is BOOK.CHAPTER.SECTION.WORD, the word counted in its section)
+reader1, reader2, third: mark, function, subject, ? = not sure, as answered (tools/stages/infinitives_1/ and so on; an item there is TEXT.SECTION.WORD, the word counted in its section; in the first two folders the bare number of the book of the Anabasis stands for the text)
 usage: infinitives.py [--check]   problems, exit 1 · --write   put CP into the data · --stats   the numbers · --unmarked   list of the read infinitives without a mark · --old-aci   the older aci of all texts with nothing but an adjective or participle for their words (kept in tools/stages/aci_to_check.tsv)"""
 import collections, hashlib, json, os, sys, unicodedata
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); from token_select import one, write_all
@@ -25,24 +25,48 @@ COMPLETE = {'anabasis': 7}   # works whose infinitives are all done, and the num
 def required(): return [f'{w}-{k}' if n > 1 else w for w, n in COMPLETE.items() for k in range(1, n + 1)]
 def missing(rows, bk, req=()):
     have = {r[0] for r in rows}; return [('a finished book has no lines in the register', t) for t in bk if t not in have] + [('not in the list of finished books', t) for t in sorted(have - set(bk))] + [('a book of a complete work is gone from the list of finished books', t) for t in req if t not in bk]
-def sets(bk): return sorted({f for _, f in bk.values()})
+def sets(bk): return sorted({f for _, f in bk.values()} | {f for t, _, f in more() if t in bk})
 def on_disk(f): return sorted(x for x in os.listdir(os.path.join(R, 'tools', 'stages', f)) if x.endswith(('.tsv', '.json', '.md')))
 def files(listed):
     """the answer files against the hashes of the list"""
     now = {f'{f}/{x}': hashlib.sha256(open(os.path.join(R, 'tools', 'stages', f, x), 'rb').read()).hexdigest()[:12] for f in sorted(set(sets(books()[0])) | {k.rsplit('/', 1)[0] for k in listed}) for x in on_disk(f)}
     return [('an answer file changed since it was recorded, or is gone', k) for k, h in listed.items() if now.get(k) != h] + [('an answer file that is not in the list', k) for k in now if k not in listed]
-def answers(bk, texts):
-    """{(text, word): {1, 2, 3: 'mark function subject[ ?]'}} from the saved files; the questions planted for the third reader are left out"""
-    A = {}; num = {n: t for t, (n, _) in bk.items()}; S = {t: sections(d) for t, d in texts.items()}
-    for f in sets(bk):
-        p = os.path.join(R, 'tools', 'stages', f); fake = {k for v in json.load(open(os.path.join(p, 'controls_third.json'), encoding='utf8')).values() for k in v}
-        for x in on_disk(f):
-            who = 3 if x.startswith('third') else int(x[1]) if x[0] == 'r' and x.endswith('.tsv') else 0
-            for l in open(os.path.join(p, x), encoding='utf8') if who else ():
-                r = l.rstrip('\n').split('\t'); b, sec, n = r[0].split('.', 1)[0], r[0].split('.', 1)[1].rsplit('.', 1)[0], int(r[0].rsplit('.', 1)[1])
-                if who == 3 and r[0] in fake: continue
-                if b not in num: A.setdefault((f'{f}: book {b} is not in the list', r[0]), {}); continue
-                A.setdefault((num[b], S[num[b]][sec][0] + n - 1), {})[who] = f"{'+'.join(sorted(r[1].split('+')))} {r[2]} {r[3] or '-'}{'' if r[6] == '1' else ' ?'}"
+def more():
+    """further readings of finished books: [(text, prefix of the ids, folder)]"""
+    return [(r[1], r[2], r[3]) for r in (l.rstrip('\n').split('\t') for l in open(BOOKS, encoding='utf8')) if r[0] == 'more']
+def names(bk, extra=()):
+    """{folder: {prefix of its item ids: text}}. The prefix is the text itself (anabasis-4.5.20.11, crito.45.4.3); the folders infinitives_1 and _2 have the bare number of the book, which means a book of the Anabasis there and nowhere else.
+    A prefix that means two texts in one folder, or a bare number in another folder, is refused: Anabasis 1, Memorabilia 1 and Cyropaedia 1 must never meet."""
+    F = {}
+    for t, n, f in [(t, n, f) for t, (n, f) in bk.items()] + list(extra):
+        if F.setdefault(f, {}).setdefault(n, t) != t: raise ValueError(f'{f}: the prefix {n} means {F[f][n]} and {t}')
+        if n != t and not (f in ('infinitives_1', 'infinitives_2') and t == f'anabasis-{n}'): raise ValueError(f'{f}: the prefix of {t} must be the text itself, not {n}')
+    return F
+def place(k, pre):
+    """item id -> (text, section, word from 1), or None for a text the folder does not know"""
+    b, rest = k.split('.', 1); sec, n = rest.rsplit('.', 1); return (pre[b], sec, int(n)) if b in pre else None
+def ident(t, sec, n): return f'{t}.{sec}.{n}'
+def saved(f):
+    """the answer lines of one folder: [(reader 1, 2 or 3, fields)]; planted questions are left out"""
+    p = os.path.join(R, 'tools', 'stages', f); js = lambda x: json.load(open(os.path.join(p, x), encoding='utf8')) if os.path.exists(os.path.join(p, x)) else {}
+    fake = {k for v in js('controls_third.json').values() for k in v}; foil = set(js('foils.json')); o = []
+    for x in on_disk(f):
+        if not x.endswith('.ans.tsv'): continue
+        who = 3 if x.startswith('third') else int(x[1]) if x[0] == 'r' else 0
+        for l in open(os.path.join(p, x), encoding='utf8') if who else ():
+            r = l.rstrip('\n').split('\t')
+            if r[0] not in (fake if who == 3 else foil): o.append((who, r))
+    return o
+def answers(bk, texts, extra=()):
+    """{(text, word): {1, 2, 3: 'mark function subject[ ?]'}} from the saved files"""
+    A = {}; S = {t: sections(d) for t, d in texts.items()}
+    for f, pre in names(bk, extra).items():
+        for who, r in saved(f):
+            z = place(r[0], pre)
+            if z is None or z[1] not in S.get(z[0], {}): A.setdefault((f'{f}: no such text or section in the list', r[0]), {}); continue
+            k = (z[0], S[z[0]][z[1]][0] + z[2] - 1); say = f"{'+'.join(sorted(r[1].split('+')))} {r[2]} {r[3] or '-'}{'' if r[6] == '1' else ' ?'}"
+            if who in A.setdefault(k, {}): A.setdefault((f'{f}: two answers of reader {who}', r[0]), {}); continue
+            A[k][who] = say
     return A
 def unlike(rows, texts, A):
     bad, seen = [], set()
@@ -58,9 +82,9 @@ def reread(rows, texts, L=None):
     p = os.path.join(R, 'tools', 'stages', 'infinitives_1_accp'); V = {}; bad = []
     for x in 'abc':
         for l in open(os.path.join(p, x + '.ans.tsv'), encoding='utf8') if L is None else L.get(x, []): r = l.split('\t'); V.setdefault(r[0], []).append(r[1])
-    K = {}
+    K = {}; BK_ = books()[0]
     for r in rows:
-        if r[0] in texts and r[1] in sections(texts[r[0]]): a, b = sections(texts[r[0]])[r[1]]; K[f"{books()[0].get(r[0], (r[0], ''))[0]}.{r[1]}.{one(texts[r[0]]['W'], a, b, r[2]) - a + 1}"] = r
+        if BK_.get(r[0], ('', ''))[1] == 'infinitives_1' and r[0] in texts and r[1] in sections(texts[r[0]]): a, b = sections(texts[r[0]])[r[1]]; K[f"{BK_[r[0]][0]}.{r[1]}.{one(texts[r[0]]['W'], a, b, r[2]) - a + 1}"] = r
     for k, v in V.items():
         r = K.get(k)
         if not r or (v.count('accp') > 1) != (r[5] == 'accp') or (v.count('aci') > 1) != (r[5] == 'acc'): bad.append(('the second reading of the subjects left out says otherwise', k, v, r and r[3:8]))
@@ -82,9 +106,9 @@ def old_aci():
 def unasked(rows):
     """every open infinitive of the register has its two readings in tools/open_readings.tsv"""
     O = {(r[0], w) for r in (l.split('\t') for l in open(os.path.join(R, 'tools', 'open_readings.tsv'), encoding='utf8') if l.strip() and l[0] != '#') for w in r[1].split()}
-    return [('open in the register, not in open_readings.tsv', *r[:3]) for r in rows if r[7] == 'open' and r[0].startswith('anabasis-') and (f'An. {r[0][-1]}.{r[1]}', r[2].split('#')[0]) not in O]
+    return [('open in the register, not in open_readings.tsv', *r[:3]) for r in rows if r[7] == 'open' and (f'An. {r[0][-1]}.{r[1]}' if r[0].startswith('anabasis-') else f'{r[0]} {r[1]}', r[2].split('#')[0]) not in O]
 def stale(rows, texts): return [('CP of the data is not that of the register: run tools/infinitives.py --write', t) for t, d in texts.items() if d.get('CP', []) != understood(rows, d, t)]
-def everything(rows, texts, listed=None): bk, fi = listed or books(); return missing(rows, bk, required()) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts)) + reread(rows, texts) + stale(rows, texts) + unasked(rows)
+def everything(rows, texts, listed=None): bk, fi = listed or books(); return missing(rows, bk, required()) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts, [z for z in more() if z[0] in bk])) + reread(rows, texts) + stale(rows, texts) + unasked(rows)
 def understood(rows, d, t): return sorted(one(d['W'], *sections(d)[r[1]], r[2]) for r in rows if r[0] == t and r[5] == 'accp' and 'aci' in r[3].split('+'))
 def problems(rows, texts):
     """[what is wrong]; rows: the lines, texts: {name: data} of the texts that must be complete"""

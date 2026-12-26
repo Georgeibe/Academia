@@ -51,6 +51,16 @@ ok('a reader was not sure, the register is silent about it', has(inf.unlike(rows
 ok('a column without an answer', has(inf.unlike(rows(), T1, {k: v for k, v in AN.items() if k[1] != 7}), 'not the saved answer'))
 ok('an answer without a line', has(inf.unlike(rows()[:2], T1, AN), 'answer without a line'))
 ok('an answer of the third reader left out', has(inf.unlike(rows(), T1, ch(w10={3: '- O imp'})), 'not the saved answer'))
+# other works: the number of a book is no name of a text
+def no(f):
+    try: f(); return False
+    except ValueError: return True
+ok('three first books in one folder, each under its own name', inf.names({t: (t, 'x') for t in ('anabasis-1', 'memorabilia-1', 'cyropaedia-1', 'crito')}) == {'x': {t: t for t in ('anabasis-1', 'memorabilia-1', 'cyropaedia-1', 'crito')}})
+ok('the bare number 1 for Memorabilia I is refused', no(lambda: inf.names({'memorabilia-1': ('1', 'infinitives_9')})))
+ok('... also in a folder of the Anabasis', no(lambda: inf.names({'anabasis-1': ('1', 'infinitives_1'), 'memorabilia-1': ('1', 'infinitives_1')})))
+ok('one prefix for two texts is refused, by a further reading too', no(lambda: inf.names({'crito': ('crito', 'x')}, [('ion', 'crito', 'x')])))
+ok('ids: Anabasis, a Stephanus page, a page with a letter', [inf.place(k, {'4': 'anabasis-4', 'crito': 'crito', 'memorabilia-1': 'memorabilia-1'}) for k in ('4.5.20.11', 'crito.45.4.3', 'memorabilia-1.1.1.2', 'ion.530.1.1')] == [('anabasis-4', '5.20', 11), ('crito', '45.4', 3), ('memorabilia-1', '1.1', 2), None] and inf.ident('crito', '45.4', 3) == 'crito.45.4.3')
+ok('an open place of another work needs its line too', has(inf.unasked([['memorabilia-1', '1.1', 'εἶναι', '-', 'O', 'acc', '-', 'open', '', '', '', '']]), 'open_readings'))
 # the real register
 L = inf.lines(); BK, FI = inf.books(); T = {t: inf.data(t) for t in BK}; g = inf.everything(L, T); ok(f'the real register: {g[:3]}', g == [])
 SEVEN = [f'anabasis-{n}' for n in range(1, 8)]; ok('all seven books of the Anabasis, in the list, the register and the demand', SEVEN == inf.required() == [t for t in BK if t.startswith('anabasis')] and set(SEVEN) <= {r[0] for r in L} and len(L) >= 2313)
