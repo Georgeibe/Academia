@@ -21,6 +21,7 @@ t() {
 }
 t "tools and sources the checks need" 0 python3 tools/sources.py env
 t "data structure" 0                    python3 tools/test_data.py
+t "start page: icons, subjects, extents" 0 python3 tools/test_library.py
 t "section text against word list" 0    python3 tools/test_text_tokens.py
 t "word cards: known error classes" 0   python3 tools/test_corpus.py
 t "translations: text and completeness" 12 python3 tools/tr_check.py
