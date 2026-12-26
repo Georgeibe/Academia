@@ -9,9 +9,18 @@ also  the same for a second construction of the same word and code, on purpose: 
 All drops are done before all adds. Each line must be true of the data afterwards. Every line of every text is checked first; if one is wrong, no file is written."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from token_select import at, one, write_all
+from token_select import one, write_all
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F = os.path.join(R, 'tools', 'mark_fixes.tsv')
 CODES = set('aci nci art_inf an_inf prin hoste_inf hoste_ind gen_abs acc_abs tygx perc fut_ptc pot_opt final_opt iter_opt obl_opt ei_opt wish_opt unreal hort_q'.split())
+FAR = 99   # words before or after a section that a line, or a reader's answer (tools/infinitives_pack.py), may name
+def at(W, S, sec, form):
+    """one() for a word of the section sec, or of another section named after @: 'ὥστε@50.5', 'δεῖ#2@43.3' (a sentence may run over the end of a section). S: {section: (a, b)}"""
+    f, sep, s = form.partition('@')
+    if sep and s not in S: raise ValueError(f'no such section: {form}')
+    if sep and not s or s == sec: raise ValueError(f'{form}: another section is named after @, not the section of the line itself')
+    j = one(W, *S[s or sec], f); a, b = S[sec]
+    if not a - FAR <= j < b + FAR: raise ValueError(f'{form}: too far from the section {sec} for one sentence')
+    return j
 def correct(d, lines):
     """the marks of the text after the lines, and [(line, what is wrong)]"""
     W = d['W']; S = {f'{g[0]}.{x[0]}': (x[2][0] - 1, x[2][1]) for g in d['pages'] for x in g[1]}; C = [list(c) for c in d.get('C') or []]; L, bad = [], []

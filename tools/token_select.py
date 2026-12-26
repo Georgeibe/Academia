@@ -17,12 +17,6 @@ def one(W, a, b, form):
     if not n and len(js) > 1: raise ValueError(f'{f} stands {len(js)} times in the section: say which one, {f}#n')
     if len(js) < (n or 1): raise ValueError(f'no such word: {form}')
     return js[(n or 1) - 1]
-def at(W, S, sec, form):
-    """one() for a word of the section sec, or of another section named after @: 'ὥστε@50.5', 'δεῖ#2@43.3' (a sentence may run over the end of a section). S: {section: (a, b)}"""
-    f, sep, s = form.partition('@')
-    if sep and s not in S: raise ValueError(f'no such section: {form}')
-    if s == sec: raise ValueError(f'{form}: the section of the line itself is not named')
-    return one(W, *S[s or sec], f)
 def one_in(d, sec, form):
     """the same for a section 'page.section' of a text"""
     x = next((s[2] for p in d['pages'] for s in p[1] if f'{p[0]}.{s[0]}' == sec), None)

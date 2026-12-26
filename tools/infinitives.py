@@ -12,7 +12,7 @@ Rules (EDITORIAL.md §15, rule 14): aci only with a subject of its own, expresse
 reader1, reader2, third: mark, function, subject, ? = not sure, as answered (tools/stages/infinitives_1/ and so on; an item there is TEXT.SECTION.WORD, the word counted in its section; in the first two folders the bare number of the book of the Anabasis stands for the text)
 usage: infinitives.py [--check]   problems, exit 1 · --write   put CP into the data · --stats   the numbers · --unmarked   list of the read infinitives without a mark · --old-aci   the older aci of all texts with nothing but an adjective or participle for their words (kept in tools/stages/aci_to_check.tsv)"""
 import collections, hashlib, json, os, re, sys, unicodedata
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); from token_select import at, one, write_all
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); from token_select import one, write_all; from mark_fixes import at
 F = os.path.join(R, 'tools', 'infinitives.tsv'); BOOKS = os.path.join(R, 'tools', 'stages', 'infinitives_books.tsv'); CODES = ('aci', 'nci', 'an_inf', 'art_inf', 'hoste_inf', 'prin'); ST = {'marked before', 'added', 'no mark', 'open', 'taken out'}
 FU = dict(S='subject', C='complement or object of a verb', O='indirect discourse', F='purpose', E='with an adjective, adverb or noun', A='articular', R='result', T='πρίν', B='absolute'); SU = set('acc accp nom nomp same obj dat gen ctx gnr imp - ·'.split())
 def lines(): return [l.rstrip('\n').split('\t') for l in open(F, encoding='utf8') if l.strip() and l[0] != '#']
@@ -72,7 +72,7 @@ def answers(bk, texts, extra=()):
             A[k][who] = say
     return A
 def rule(d, js):
-    """the words of an aci or nci by the rule of EDITORIAL.md: without ἄν, prepositional phrases and genitives (a mark of genitives only is left as it is)"""
+    """the words of an aci or nci by the rule of EDITORIAL.md: without ἄν, οὐ and μή, prepositional phrases and genitives (a mark of genitives only is left as it is)"""
     par = lambda j: d['P'][d['W'][j][2]][0] if d['W'][j][2] is not None else ''; lem = lambda j: d['L'][d['W'][j][1]][0]; js = sorted(set(js)); out = {j for j in js if lem(j) == 'ἄν'}
     for j in js:
         if not par(j).startswith('preposition'): continue
@@ -81,7 +81,24 @@ def rule(d, js):
             out.add(k); case = lambda n: par(n).split(':')[-1].split()[:1]
             if lem(k) != 'ὁ' and not (par(k).startswith('numeral (indeclinable') or par(k).startswith(('adjective', 'numeral')) and case(k + 1) == case(k) and lem(k + 1) != 'ὁ'): break
             k += 1
-    left = [j for j in js if j not in out]; return [j for j in left if 'genitive' not in par(j)] or left
+    left = [j for j in js if j not in out and lem(j) not in ('οὐ', 'μή')]; return [j for j in left if 'genitive' not in par(j)] or left
+def governed(rows, texts, bk=None, extra=None):
+    """the governing word of a line is the one the readers settled (the third, or the two where they agree) unless a note says why not, and that of the mark where the data name one"""
+    bk = bk or {t: v for t, v in books()[0].items() if t in texts}; extra = [z for z in more() if z[0] in bk] if extra is None else extra; F = names(bk, extra); late = {z[2] for z in extra}; A = {}; bad = []
+    for f in sorted(F, key=lambda f: f in late):
+        for who, r in saved(f):
+            z = place(r[0], F[f])
+            if z is None or z[1] not in sections(texts[z[0]]) or len(r) < 6: continue   # answers() names it
+            A.setdefault((z[0], sections(texts[z[0]])[z[1]][0] + z[2] - 1), {})[who] = [sections(texts[z[0]])[z[1]][0] + int(n) - 1 for n in re.findall(r'(?<!\d)-?\d+', r[5])][:1]
+    for r in rows:
+        if r[0] not in texts: continue
+        d = texts[r[0]]; S = sections(d); W = d['W']
+        try: i = one(W, *S[r[1]], r[2]); g = [] if r[6] == '-' else [at(W, S, r[1], r[6])]
+        except (KeyError, ValueError): continue   # problems() names it
+        v = A.get((r[0], i), {}); want = v[3] if 3 in v else v[1] if 1 in v and 2 in v and v[1] == v[2] else None
+        if want is not None and want != g and not r[11]: bad.append(('the governing word is not the one the readers settled, and no note says why', *r[:3], r[6], ' '.join(W[j][0] for j in want) or '-'))
+        bad += [('the mark has another governing word than the register', *r[:3], c[1], ' '.join(W[j][0] for j in c[3]), r[6]) for c in d['C'] if c[0] == i and c[1] in ('aci', 'nci') and c[3] and c[3] != g and not r[11]]
+    return bad
 def composition(texts, extra=None, bk=None, kept=None):
     """marks aci and nci whose words are not those the readers settled in full: the third reader, or the two where they agree; differences of the two that nobody decided. kept: the reasoned exceptions of tools/stages/infinitives_words.tsv"""
     bk = bk or {t: v for t, v in books()[0].items() if t in texts}; extra = [z for z in more() if z[0] in bk] if extra is None else extra; A = {}; bad = []; S = {t: sections(d) for t, d in texts.items()}
@@ -164,6 +181,7 @@ def fit(rows, texts):
             no = lambda why, *x: bad.append((why, *r[:4], *x))
             if i in m or i in g or set(m) & set(g): no('the infinitive or the governing word among the words of the mark')
             if c in LONE and (not m or any(lem(j) not in LONE[c] for j in m) or len({lem(j) for j in m}) != 1 or c != 'an_inf' and len(m) != 1 or c == 'art_inf' and not all('neuter' in par(j) and 'singular' in par(j) for j in m)): no('this mark has the article, the conjunction or ἄν alone for its word', [W[j][0] for j in m])
+            if c in LONE and c != 'an_inf' and m and not 0 < i - min(m) <= 60: no('the word of the mark stands after the infinitive or too far before it', W[m[0]][0])   # the longest true distance is far shorter
             if c in ('aci', 'nci'):
                 case, S = ('accusative', 'S') if c == 'aci' else ('nominative', 's')
                 for j in m:
@@ -182,7 +200,7 @@ def fit(rows, texts):
         if r[7] != 'open' and '·' in r[4:6]: bad.append(('function or subject not determined', *r[:6]))
     return bad
 def stale(rows, texts): return [('CP of the data is not that of the register: run tools/infinitives.py --write', t) for t, d in texts.items() if d.get('CP', []) != understood(rows, d, t)]
-def everything(rows, texts, listed=None): bk, fi = listed or books(); return missing(rows, bk, required()) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts, [z for z in more() if z[0] in bk])) + reread(rows, texts) + stale(rows, texts) + unasked(rows) + fit(rows, texts) + composition({t: texts[t] for t in bk if t in texts}, None, bk)
+def everything(rows, texts, listed=None): bk, fi = listed or books(); return missing(rows, bk, required()) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts, [z for z in more() if z[0] in bk])) + reread(rows, texts) + stale(rows, texts) + unasked(rows) + fit(rows, texts) + composition({t: texts[t] for t in bk if t in texts}, None, bk) + governed(rows, {t: texts[t] for t in bk if t in texts}, bk)
 def understood(rows, d, t): return sorted(one(d['W'], *sections(d)[r[1]], r[2]) for r in rows if r[0] == t and r[5] == 'accp' and 'aci' in r[3].split('+'))
 def problems(rows, texts):
     """[what is wrong]; rows: the lines, texts: {name: data} of the texts that must be complete"""

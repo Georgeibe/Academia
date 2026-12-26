@@ -12,7 +12,7 @@ Order for a new work: pack, check, third, take, lines into the register and mark
 The tree: env GLAUX (folder of the XML files; which file and book, says tools/roles.py). The sheets and the seeds are the same on every run with the same data."""
 import ast, collections, difflib, json, os, random, re, sys, unicodedata as U
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); import infinitives as inf
-from token_select import one
+from token_select import one; from mark_fixes import FAR
 GL = os.environ.get('GLAUX', '/tmp/gt/glaux/xml'); SHORT = {'an_inf': 'an', 'art_inf': 'art', 'hoste_inf': 'hos', 'prin': 'pri'}; LONG = {v: k for k, v in SHORT.items()}; ALL = {'aci', 'nci', 'an', 'art', 'hos', 'pri'}
 SAME = {'βούλομαι', 'δύναμαι', 'ἐθέλω', 'πειράω', 'μέλλω', 'τολμάω', 'ἐπιχειρέω', 'ἐπιθυμέω'}; WANT = {'aci': 24, 'nci': 12, 'art_inf': 8, 'hoste_inf': 6, 'an_inf': 6, 'prin': 2}
 nfc = lambda s: U.normalize('NFC', s); base = lambda s: nfc(''.join(c for c in U.normalize('NFD', s.lower()) if not U.combining(c)))
@@ -83,9 +83,10 @@ def pack(DIR, books):
         print('reader', r, 'questions', key[r]['packs'], 'hidden', dict(c), 'shown', len(SH), 'false', len(FA))
     json.dump(key, open(f'{DIR}/controls.json', 'w', encoding='utf8'), ensure_ascii=False)
 NUM = r'(?<!\d)-?\d+'   # 3,5,0,-1
-def near_by(x, n): S = inf_sec(x); return -99 <= n <= len(S) + 99 and 0 <= S[0] + n - 1 < max(b for _, b in _D[x['t']].values())   # a word that a reader may name: of the section, or close to it
+def near_by(x, n): S = inf_sec(x); return n > -FAR and n <= len(S) + FAR and 0 <= S[0] + n - 1 < max(b for _, b in _D[x['t']].values())   # a word that a reader may name: of the section, or close to it
 def line(f):
-    f = f + [''] * (8 - len(f)); num = lambda s: [int(z) for z in re.findall(NUM, s)]; return dict(m=frozenset() if f[1] == '-' else frozenset(f[1].split('+')), f=f[2], s=f[3] or '-', w=num(f[4]), g=num(f[5]), sure=f[6], note=f[7])
+    f = f + [''] * (8 - len(f)); num = lambda s: [int(z) for z in re.findall(NUM, s)] if re.fullmatch(r'-?|-?\d+([ ,]+-?\d+)*', s.strip()) else [10 ** 6]   # a range or a typographic minus: refused as a word that is not there
+    return dict(m=frozenset() if f[1] == '-' else frozenset(f[1].split('+')), f=f[2], s=f[3] or '-', w=num(f[4]), g=num(f[5]), sure=f[6], note=f[7])
 def rd(p): return [l.rstrip('\n').split('\t') for l in open(p, encoding='utf8') if l.strip()] if os.path.exists(p) else []
 def answers(DIR, by, verbose=True):
     A = {1: {}, 2: {}}; key = json.load(open(f'{DIR}/controls.json', encoding='utf8')); bad = []
@@ -124,7 +125,7 @@ def differ(A, by):
         if beyond(a, b): w.append('words in another section')
         if w: o[k] = w
     return o
-def beyond(*A): return any(z['m'] - {'aci', 'nci'} and not z['w'] or z['m'] & {'aci', 'nci'} and not z['g'] or 'aci' in z['m'] and not z['w'] for z in A)   # a mark without its words, or aci/nci without the governing word: they may stand beyond the cut of the section
+def beyond(*A): return any(z['m'] - {'aci', 'nci'} and not z['w'] or z['m'] & {'aci', 'nci'} and not z['g'] or 'aci' in z['m'] and not z['w'] or not z['m'] and not z['g'] and z['f'] in ('S', 'C', 'O', 'E', 'F') for z in A)   # a mark without its words, or aci/nci without the governing word: they may stand beyond the cut of the section
 say = lambda z: f"{'+'.join(sorted(z['m'])) or '-'} {z['f']} {z['s']}{'' if z['sure'] == '1' else ' ?'}"
 full = lambda z: f"{say(z)} · words {','.join(map(str, z['w'])) or '-'} · governor {','.join(map(str, z['g'])) or '-'}{' · ' + z['note'] if z['note'] else ''}"
 def near(x, D):
@@ -243,6 +244,7 @@ def wordname(x, n, D):
     d = D[x['t']]; i = inf_sec(x)[0] + n - 1; sec = next((s for s, (a, b) in inf.sections(d).items() if a <= i < b), None)
     return '-' if sec is None else inf.name(d, x['t'], sec, i) + ('' if sec == x['sec'] else '@' + sec)
 def inside(x, ws): return {n for n in ws if 1 <= n <= len(inf_sec(x))}
+def joined(x, ws, old): return {*ws, *(() if set(ws) - inside(x, ws) else set(old) - inside(x, old))}   # words of another section stay where the readers named none
 def same(x, ws, old): ws = set(ws); return ws == (set(old) if ws != inside(x, ws) else inside(x, old))   # words of another section count when the readers named any
 def now(x, D): lo = inf_sec(x)[0]; return dict(m=site(x), w={SHORT.get(c[1], c[1]): [j - lo + 1 for j in c[2]] for c in x['marks']}, g={SHORT.get(c[1], c[1]): [j - lo + 1 for j in c[3]] for c in x['marks']})
 def olddiffer(I, D, A):
@@ -299,7 +301,7 @@ def oldtake(DIR, date):
         for q in sorted(old_['m'] - z['m']): fix.append((i, 'drop', q, [], [], z['note'], who))
         for q in sorted(z['m'] - old_['m']): fix.append((i, 'add', q, whole(x, z['w'], D) if q in ('aci', 'nci') else gen(q, z['w']), z['g'], z['note'], who))
         for q in ('aci', 'nci'):
-            if q in z['m'] & old_['m'] and not same(x, whole(x, z['w'], D), old_['w'][q]): fix += [(i, 'drop', q, [], [], 'words: ' + (z['note'] or 'by the rule'), who), (i, 'add', q, sorted({*whole(x, z['w'], D), *(set() if set(z['w']) - inside(x, z['w']) else set(old_['w'][q]) - inside(x, old_['w'][q]))}), old_['g'][q] or z['g'], 'words: ' + (z['note'] or 'by the rule'), who)]
+            if q in z['m'] & old_['m'] and not same(x, whole(x, z['w'], D), old_['w'][q]): fix += [(i, 'drop', q, [], [], 'words: ' + (z['note'] or 'by the rule'), who), (i, 'add', q, sorted(joined(x, whole(x, z['w'], D), old_['w'][q])), old_['g'][q] or z['g'], 'words: ' + (z['note'] or 'by the rule'), who)]
         m = {LONG.get(q, q) for q in z['m']}; r[3] = '+'.join(sorted(m)) or '-'; r[7] = 'open' if i in op else 'marked before' if z['m'] == old_['m'] else 'taken out' if not z['m'] - old_['m'] else 'added'
         n_ = z['note'] if i in W or i in hand or i in op else ''; r[11] = '; '.join(v for v in (x['reg'][11], n_) if v); reg.append('\t'.join(r))
     F_ = []

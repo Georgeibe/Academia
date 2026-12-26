@@ -65,7 +65,8 @@ ok('an open place of another work needs its line too', has(inf.unasked([['memora
 L = inf.lines(); BK, FI = inf.books(); T = {t: inf.data(t) for t in BK}; g = inf.everything(L, T); ok(f'the real register: {g[:3]}', g == [])
 SEVEN = [f'anabasis-{n}' for n in range(1, 8)]; ok('all seven books of the Anabasis, in the list, the register and the demand', SEVEN == [t for t in inf.required() if t.startswith('anabasis')] == [t for t in BK if t.startswith('anabasis')] and set(SEVEN) <= {r[0] for r in L} and len(L) >= 2313)
 ok('the data holds no further book of a complete work', all(sum(f.startswith(w + '-') and f.endswith('.json') for f in os.listdir(os.path.join(inf.R, 'data'))) in (n, 0 if n == 1 else n) for w, n in inf.COMPLETE.items()))
-for t in SEVEN: ok(f'{t} gone from the register and from the list at once', has(inf.everything([r for r in L if r[0] != t], {k: d for k, d in T.items() if k != t}, ({k: v for k, v in BK.items() if k != t}, FI)), 'gone from the list'))
+ok('the Crito is demanded too', 'crito' in inf.required())
+for t in [*SEVEN, 'crito']: ok(f'{t} gone from the register and from the list at once', has(inf.everything([r for r in L if r[0] != t], {k: d for k, d in T.items() if k != t}, ({k: v for k, v in BK.items() if k != t}, FI)), 'gone from the list'))
 ok('the register without book II', has(inf.everything([r for r in L if r[0] != 'anabasis-2'], T), 'finished book has no lines'))
 ok('the list names a book of which the register has nothing', has(inf.missing(L, {**BK, 'anabasis-8': ('8', '-')}), 'finished book has no lines'))
 x = next(k for k, r in enumerate(L) if r[8] and r[9]); ok('one reader column of the real register changed', has(inf.everything(L[:x] + [L[x][:8] + ['aci S acc ?'] + L[x][9:]] + L[x + 1:], T), 'not the saved answer'))
@@ -120,7 +121,7 @@ with tempfile.TemporaryDirectory() as tmp:
         with open(os.path.join(tmp, 'tools', 'open_readings.tsv'), 'w', encoding='utf8') as f_: f_.write('\t'.join(v) + '\n')
         old, inf.R = inf.R, tmp; got.append(has(inf.unasked([['crito', '45.4', 'εἶναι', '-', 'O', 'acc', '-', 'open', '', '', '', 'open: ' + 'x' * 30]]), 'not in open_readings')); inf.R = old
 ok('a line of open_readings.tsv counts only with all its nine fields', got == [False, True, True])
-ok('another finished work may join the demand', (inf.COMPLETE.update({'crito': 1}), inf.required(), inf.COMPLETE.pop('crito'))[1] == SEVEN + ['crito'])
+ok('another finished work may join the demand', (inf.COMPLETE.update({'ion': 1}), inf.required(), inf.COMPLETE.pop('ion'))[1] == [*SEVEN, 'crito', 'ion'])
 # the whole way of another work through infinitives_pack.py, without the tree: two texts whose books and sections have the same numbers
 import contextlib, io, infinitives_pack as pk
 OW = ['memorabilia-1', 'cyropaedia-1']
@@ -130,23 +131,27 @@ def run(f, *a):
 with tempfile.TemporaryDirectory() as tmp:
     pk.trees = lambda: {}; run(pk.pack, tmp, OW); I_, by_, D_ = pk.load(tmp)
     ok('each infinitive its own id, though the numbers of book and section are the same', len(by_) == len(I_) and {x['t'] for x in I_} == set(OW) and len({k.split('.', 1)[1] for k in by_}) < len(by_) and all(inf.place(k, {t: t for t in OW}) == (x['t'], x['sec'], x['i'] - pk.inf_sec(x)[0] + 1) for k, x in by_.items()))
+    def verb_(x):   # a governing word: the first verb of the section, or the last word that is one before it
+        d = D_[x['t']]; lo = pk.inf_sec(x)[0]; return str(next(j - lo + 1 for j in [*pk.inf_sec(x), *range(lo - 1, 0, -1), *range(lo, len(d['W']))] if j != x['i'] and d['W'][j][2] is not None and d['P'][d['W'][j][2]][0].startswith('verb') and 'infinitive' not in d['P'][d['W'][j][2]][0] and abs(j - lo) < 90))
     def reply(k, r):   # an old mark is given back; every third unmarked infinitive with an accusative beside it is called aci, one in fifty is a difference of the readers
         x = by_[k]; lo = pk.inf_sec(x)[0]; m = {pk.SHORT.get(c[1], c[1]): [j - lo + 1 for j in c[2]] for c in x['marks']}; q = pk.near(x, D_); num = sorted(by_).index(k)
         if not m and q and num % 3 == 0 and not (r == 2 and num % 50 == 0): m = {'aci': [q[0] - lo + 1]}
-        return '\t'.join((k, '+'.join(sorted(m)) or '-', 'A' if 'art' in m else 'T' if 'pri' in m else 'R' if 'hos' in m else 'C', 'acc' if 'aci' in m else 'nom' if 'nci' in m else 'same', ','.join(str(j) for v in m.values() for j in v), '1' if set(m) & {'aci', 'nci'} else '', '1', ''))
+        return '\t'.join((k, '+'.join(sorted(m)) or '-', 'A' if 'art' in m else 'T' if 'pri' in m else 'R' if 'hos' in m else 'C', 'acc' if 'aci' in m else 'nom' if 'nci' in m else 'same', ','.join(str(j) for v in m.values() for j in v), '' if k == SPEC and r < 3 else verb_(x) if not set(m) - {'aci', 'nci'} else '', '1', ''))
     import re
     asked = lambda f: re.findall(r'^- \[(.*?)\]', open(os.path.join(tmp, f), encoding='utf8').read(), re.M); put = lambda f, L_: open(os.path.join(tmp, f), 'w', encoding='utf8').write('\n'.join(L_) + '\n')
+    both_ = [set().union(*(asked(f) for f in os.listdir(tmp) if f.startswith(f'r{n_}'))) for n_ in (1, 2)]; SPEC = next(k for k, x in by_.items() if k in both_[0] & both_[1] and pk.site(x) == {'aci'} and x['cls'] == 'M')   # an older mark whose governing word both readers leave out
     for f in sorted(os.listdir(tmp)):
         if f.endswith('.md'): put(f[:-3] + '.ans.tsv', [reply(k, int(f[1])) for k in asked(f)])
     ok('the answers of both readers are accepted', 'WRONG' not in run(pk.check, tmp)); told = run(pk.third, tmp); ctl = json.load(open(os.path.join(tmp, 'controls_third.json')))
     ok('planted wrong answers for the third reader without a tree', len(ctl['P1']) == len(ctl['P2']) == 6)
-    T3 = [reply(k, 1) for k in asked('third.md')]
+    T3 = [reply(k, 3) for k in asked('third.md')]
     def stops(L_):
         put('third.ans.tsv', L_)
         try: run(pk.take, tmp, 'a test'); return False
         except SystemExit: return True
     ok('take: a line of the third reader missing, of a place not asked, with an unknown code, with a word outside the section', all(stops(v) for v in (T3[1:], T3 + [reply(next(k for k in by_ if k not in asked('third.md')), 1)], [T3[0].replace('\tC\t', '\tQ\t')] + T3[1:], ['\t'.join(T3[0].split('\t')[:4] + ['999'] + T3[0].split('\t')[5:])] + T3[1:])))
     put('third.ans.tsv', T3); run(pk.take, tmp, 'a test'); rg = [l.split('\t') for l in open(os.path.join(tmp, 'reg.tsv'), encoding='utf8').read().rstrip('\n').split('\n')]; fx = [l.split('\t') for l in open(os.path.join(tmp, 'fix.tsv'), encoding='utf8').read().rstrip('\n').split('\n')]
+    ok('take: the governing word of an older mark from the third reader', SPEC in asked('third.md') and next(r_[6] for r_, x in zip(rg, I_) if x['id'] == SPEC) == pk.wordname(by_[SPEC], int(verb_(by_[SPEC])), D_))
     ok('take: one line for each infinitive, each under its own text', [r[0] for r in rg] == [x['t'] for x in I_] and {r[0] for r in fx} == set(OW) and all(r[2] == 'add' and r[3] == 'aci' for r in fx))
     for r in fx: X_ = D_[r[0]]; a, b = inf.sections(X_)[r[1]]; X_['C'].append([inf.one(X_['W'], a, b, r[4]), r[3], [inf.one(X_['W'], a, b, w) for w in r[5].split()], [inf.one(X_['W'], a, b, w) for w in r[6].split()]])
     left = {z[0] for z in inf.problems(rg, D_)}; ok(f'the register takes the new lines; what is left are the older words: {left}', left <= {'the words of the mark do not fit it', 'no such governing word'})
@@ -190,19 +195,43 @@ gen5 = next(j for j in range(*inf.sections(X5)[sound[1]]) if X5['W'][j][2] is no
 ok('a genitive that one reader adds is no difference by the rule', gen5 is None or sid not in cycle({sid: [*have, gen5]})[1])
 # the rule itself, and the standing comparison of the saved answers with the words of the data
 def words5(t, sec, s_): d = T[t]; a, b = inf.sections(d)[sec]; js = [next(j for j in range(a, b - 1) if [w_[0] for w_ in d['W'][j:j + s_.count(' ') + 1]] == s_.split())]; js = range(js[0], js[0] + s_.count(' ') + 1); return ' '.join(d['W'][j][0] for j in inf.rule(d, js))
-ok('the rule: prepositional phrases and genitives out, articles and attributes in', [words5(*v) for v in (('anabasis-7', '3.46', 'τοὺς εἰς τριάκοντα ἔτη'), ('anabasis-1', '5.8', 'τοὺς περὶ αὐτὸν Πέρσας τοὺς κρατίστους'), ('anabasis-7', '1.20', 'οἱ ἐν τῇ ἀκροπόλει'), ('anabasis-7', '2.22', 'Τήρης ὁ τούτου πρόγονος'))] == ['τοὺς', 'τοὺς Πέρσας τοὺς κρατίστους', 'οἱ', 'Τήρης ὁ πρόγονος'])
+ok('the rule: prepositional phrases and genitives out, articles and attributes in', [words5(*v) for v in (('anabasis-7', '3.46', 'τοὺς εἰς τριάκοντα ἔτη'), ('anabasis-1', '5.8', 'τοὺς περὶ αὐτὸν Πέρσας τοὺς κρατίστους'), ('anabasis-7', '1.20', 'οἱ ἐν τῇ ἀκροπόλει'), ('anabasis-7', '2.22', 'Τήρης ὁ τούτου πρόγονος'))] == ['τοὺς', 'τοὺς Πέρσας τοὺς κρατίστους', 'οἱ', 'Τήρης ὁ πρόγονος'] and words5('crito', '51.5', 'τὸν μὴ πειθόμενον') == 'τὸν πειθόμενον')
 ok('no difference between saved answers and data is left without a decision', inf.composition(T) == [])
 def cut(t, sec, w, q, out): d = copy.deepcopy(T[t]); i = inf.one(d['W'], *inf.sections(d)[sec], w); c = next(c for c in d['C'] if c[0] == i and c[1] == q); c[2] = [j for j in c[2] if d['W'][j][0] not in out]; return {**T, t: d}
 for v in (('anabasis-7', '3.29', 'ὀρέξαι', 'aci', ('τὸν',)), ('anabasis-2', '5.6', 'παύεσθαι', 'aci', ('τοιαύτας',)), ('anabasis-5', '2.18', 'ἀνειπεῖν', 'aci', ('τὸν', 'κήρυκα'))): ok(f'... {v[4]} lost at {v[1]} is noticed, by everything() too', has(inf.composition(cut(*v)), 'not those the readers settled') and (v[1] != '5.6' or has(inf.everything(L, cut(*v)), 'not those the readers settled')))
 ok('a difference with a reason is accepted only while it is one', has(inf.composition(T, kept=set()), 'not those the readers settled') and has(inf.composition(T, kept={(B5, '1.1', 'x', 'aci', 'y')}), 'that nothing needs'))
 # a sentence that runs over the cut of a section (Crito): words are numbered on, 0, -1 … backwards and beyond the last word; FORM@SECTION in the tables
-import mark_fixes as mf, token_select as ts
+import mark_fixes as mf
 TC = inf.data('crito'); SC = inf.sections(TC); a_, b_ = SC['43.4']; xc = dict(t='crito', sec='43.4', i=a_ + 1, marks=[], reg=['crito', '43.4', 'τεθνάναι'])
 ok('the sheet numbers the words before and after the section', 'δεῖ/0' in pk.numbered(TC, '43.4') and f"{TC['W'][b_][0]}/{b_ - a_ + 1}" in pk.numbered(TC, '43.4').rsplit('(after:', 1)[1])
-ok('δεῖ of the section before, there and back', pk.wordname(xc, 0, {'crito': TC}) == 'δεῖ@43.3' and ts.at(TC['W'], SC, '43.4', 'δεῖ@43.3') == a_ - 1 and ts.at(TC['W'], SC, '43.4', 'με') == a_ + 2)
-ok('no such section, the own section named, a word that is not there', all(no(lambda: ts.at(TC['W'], SC, '43.4', w_)) for w_ in ('δεῖ@99.9', 'με@43.4', 'δεῖ@43.1')))
-ok('numbers of an answer', pk.line(['id', 'aci', 'S', 'acc', '3,0,-1', '-', '1'])['w'] == [3, 0, -1] and pk.line(['id', '-', 'S', 'acc', '2-5', '-', '1'])['g'] == []); ok('a word far away is refused', pk.near_by(xc, 0) and pk.near_by(xc, -99) and not pk.near_by(xc, -100) and not pk.near_by(xc, b_ - a_ + 100))
-z_ = lambda m, w, g: dict(m=frozenset(m), w=w, g=g); ok('marks whose words may stand beyond the cut go to the third reader', pk.beyond(z_(['hos'], [], [])) and pk.beyond(z_(['aci'], [3], [])) and not pk.beyond(z_(['aci'], [3], [0])) and not pk.beyond(z_([], [], [])))
+ok('δεῖ of the section before, there and back', pk.wordname(xc, 0, {'crito': TC}) == 'δεῖ@43.3' and mf.at(TC['W'], SC, '43.4', 'δεῖ@43.3') == a_ - 1 and mf.at(TC['W'], SC, '43.4', 'με') == a_ + 2)
+ok('no such section, the own section named, a word that is not there', all(no(lambda: mf.at(TC['W'], SC, '43.4', w_)) for w_ in ('δεῖ@99.9', 'με@43.4', 'δεῖ@43.1', 'με@', 'ὥστε@50.5')))
+ok('numbers of an answer', pk.line(['id', 'aci', 'S', 'acc', '3,0,-1', '-', '1'])['w'] == [3, 0, -1] and pk.line(['id', '-', 'S', 'acc', '-', '-', '1'])['g'] == []); ok('a range or a typographic minus is refused', all(not pk.near_by(xc, pk.line(['id', '-', 'S', 'acc', v_, '-', '1'])['w'][0]) for v_ in ('2-5', '−1', '3.4'))); ok('a word far away is refused', pk.near_by(xc, 0) and pk.near_by(xc, -98) and not pk.near_by(xc, -99) and not pk.near_by(xc, b_ - a_ + 100))
+z_ = lambda m, w, g, f='A': dict(m=frozenset(m), w=w, g=g, f=f, s='same', sure='1'); ok('marks whose words may stand beyond the cut go to the third reader', pk.beyond(z_(['hos'], [], [])) and pk.beyond(z_(['aci'], [3], [])) and not pk.beyond(z_(['aci'], [3], [0])) and not pk.beyond(z_([], [], [])) and pk.beyond(z_([], [], [], 'C')) and not pk.beyond(z_([], [], [2], 'C')))
 C2, w2 = mf.correct({**TC, 'C': []}, [['crito', '43.4', 'add', 'aci', 'τεθνάναι', 'με', 'δεῖ@43.3', 'a test']]); ok('mark_fixes.py: a governor in the section before', C2 == [[a_ + 1, 'aci', [a_ + 2], [a_ - 1]]] and w2 == []); ok('... and in no section', bool(mf.correct({**TC, 'C': []}, [['crito', '43.4', 'add', 'aci', 'τεθνάναι', 'με', 'δεῖ@43.9', 'a test']])[1]))
 ok('words of another section count only when a reader named any', pk.same(xc, [3], [3, 0]) and not pk.same(xc, [3, 0], [3]) and pk.same(xc, [3, 0], [3, 0]))
+first = dict(t='crito', sec='43.1', i=0); last_ = [*SC][-1]; end = dict(t='crito', sec=last_, i=SC[last_][0])
+ok('nothing before the first word of a text and after the last', pk.near_by(first, 1) and not pk.near_by(first, 0) and pk.near_by(end, SC[last_][1] - SC[last_][0]) and not pk.near_by(end, SC[last_][1] - SC[last_][0] + 1) and pk.wordname(first, 0, {'crito': TC}) == '-')
+def sent(cls, a, b, marks=()): return pk.differ({1: {'k': a}, 2: {'k': b}}, {'k': dict(cls=cls, marks=[[0, m_, [], []] for m_ in marks])}).get('k', [])
+g_ = z_(['hos'], [], [], 'R'); ok('differ: ὥστε beyond the cut, on an older mark and on a new one', sent('M', g_, g_, ['hoste_inf']) == ['words in another section'] == sent('N', g_, g_) and sent('M', z_(['hos'], [2], [], 'R'), z_(['hos'], [2], [], 'R'), ['hoste_inf']) == [])
+ok('differ: no mark and no governing word where there must be one', sent('N', z_([], [], [], 'C'), z_([], [], [], 'C')) == ['words in another section'] and sent('N', z_([], [], [2], 'C'), z_([], [], [2], 'C')) == [])
+ok('joined: older words of another section stay only where the readers named none', pk.joined(xc, [3], [3, 0]) == {3, 0} and pk.joined(xc, [3, -1], [3, 0]) == {3, -1})
+# places a third reader settled before are not asked again; his words, also those of another section, are entered
+def bent(sec, w, q, ws): d = copy.deepcopy(T['crito']); i = inf.one(d['W'], *inf.sections(d)[sec], w); next(c for c in d['C'] if c[0] == i and c[1] == q)[2][:] = ws; return d
+BC = bent('44.2', 'καλέσαι', 'nci', [])
+with tempfile.TemporaryDirectory() as tmp:
+    inf.data = lambda t: copy.deepcopy(BC) if t == 'crito' else REAL[1](t); pk._D.clear()
+    try:
+        run(pk.old, tmp, ['crito']); none = not any(f.endswith('.md') for f in os.listdir(tmp)); run(pk.oldthird, tmp); q3 = re.findall(r'^- \[(.*?)\]', open(os.path.join(tmp, 'third.md'), encoding='utf8').read(), re.M); P3 = json.load(open(os.path.join(tmp, 'controls_third.json'))); IC = json.load(open(os.path.join(tmp, 'old.json'), encoding='utf8'))
+        with open(os.path.join(tmp, 'third.ans.tsv'), 'w', encoding='utf8') as f_: f_.write(''.join('\t'.join((k_, 'aci', IC[k_]['reg'][4], 'acc', '1', '1', '1', '')) + '\n' for k_ in q3))
+        run(pk.oldtake, tmp, 'a test'); FC = [l.split('\t') for l in open(os.path.join(tmp, 'oldfix.tsv'), encoding='utf8').read().split('\n') if l]; RC = [l.split('\t') for l in open(os.path.join(tmp, 'oldreg.tsv'), encoding='utf8').read().split('\n') if l]
+    finally: inf.data = REAL[1]; pk._D.clear()
+ok('both readers have answered every older mark: no sheet for them', none); ok('a place settled by a third reader is not asked again', set(q3) == {k_ for v_ in P3.values() for k_ in v_})
+ok('... and his words are entered', [r[1:6] for r in FC] == [['44.2', 'drop', 'nci', 'καλέσαι', ''], ['44.2', 'add', 'nci', 'καλέσαι', 'τίς@44.1 γυνὴ@44.1 καλὴ@44.1 εὐειδής@44.1']] and next(r[10] for r in RC if r[1:3] == ['44.2', 'καλέσαι']) == 'nci O nom')
+ok('composition: words of another section that the readers named are missed', has(inf.composition({**T, 'crito': BC}), 'not those the readers settled')); d7 = copy.deepcopy(T['anabasis-7']); i7 = inf.one(d7['W'], *inf.sections(d7)['3.29'], 'ὀρέξαι'); next(c for c in d7['C'] if c[0] == i7 and c[1] == 'aci')[2].insert(0, inf.sections(d7)['3.29'][0] - 2); ok('... but where no reader named any they are no difference', inf.composition({**T, 'anabasis-7': d7}) == [])
+# the governing words
+def gov_(t, sec, w, g): return [r if r[:3] != [t, sec, w] else r[:6] + [g] + r[7:] for r in L]
+ok('the governing words agree', inf.governed(L, T) == []); ok('a governing word that no reader gave, or none', all(has(inf.everything(gov_('crito', '43.4', 'τεθνάναι', g), T), 'no note says why') or has(inf.governed(gov_('crito', '43.2', 'τελευτᾶν', g), T), 'no note says why') for g in ('σιγῇ', '-')))
+dg = copy.deepcopy(T['crito']); ig = inf.one(dg['W'], *SC['47.4'], 'ἕπεσθαι'); next(c for c in dg['C'] if c[0] == ig and c[1] == 'aci')[3][:] = [0]; ok('the mark has another governing word than the register', has(inf.everything(L, {**T, 'crito': dg}), 'another governing word'))
+ok('a conjunction cannot govern', has(inf.problems(gov_('crito', '46.4', 'προσέχειν', 'ὅτι#1'), T), 'cannot govern')); dh = copy.deepcopy(T['crito']); ih = inf.one(dh['W'], *SC['51.1'], 'ἀντιλέγειν'); next(c for c in dh['C'] if c[0] == ih and c[1] == 'hoste_inf')[2][:] = [next(j for j, w_ in enumerate(dh['W']) if w_[0] == 'ὥστε')]; ok('ὥστε of another sentence', has(inf.fit(L, {**T, 'crito': dh}), 'too far before it'))
 print(f'infinitives: {n} cases; FAIL: {bad}'); sys.exit(1 if bad else 0)

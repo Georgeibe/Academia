@@ -1916,11 +1916,11 @@
     "provenance": 4243,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "09cf32c1",
+   "commit": "01fe44bb",
    "data": {
-    "crito.json": "f72c0f833441"
+    "crito.json": "5c00034b281b"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "evidence": "tools/stages/evidence/crito/A09.log",
    "exits": {
     "provenance": 0,
@@ -1938,7 +1938,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "c5517a420f95",
+   "log_sha": "11eb09ce32f6",
    "rules": {
     "tools/review_log.tsv": "30465cb9fc59"
    },
@@ -2086,13 +2086,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 4948
+    "syntax": 4963
    },
-   "commit": "c4677fca",
+   "commit": "01fe44bb",
    "data": {
-    "crito.json": "f5631ff57214"
+    "crito.json": "5c00034b281b"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "evidence": "tools/stages/evidence/crito/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -2104,12 +2104,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "46ba77318a9d",
+   "log_sha": "7069b2bd8074",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "d5b27ea6d1e9",
-    "tools/role_fixes.tsv": "d30f87645082",
+    "tools/role_fixes.tsv": "5680cef81c21",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -2688,7 +2688,7 @@
      "48.4": "fdc048684fb5",
      "48.5": "5a55c8b86127",
      "49.1": "6a7a52e5f6c4",
-     "49.2": "2ee7ca165dd4",
+     "49.2": "a7798ebab8b9",
      "49.3": "55f0cd683e76",
      "49.4": "5969614bcefa",
      "49.5": "54a4d8d8f749",
@@ -2720,54 +2720,54 @@
     },
     "syntax": {
      "43.1": "76993592d8a7",
-     "43.2": "c7966451cfe4",
+     "43.2": "cd00f2c987e7",
      "43.3": "be48312c996b",
-     "43.4": "92d3e237b7d7",
+     "43.4": "190350e06602",
      "44.1": "907e6ef1f2e5",
-     "44.2": "b28590a27351",
+     "44.2": "ddf3d07f109c",
      "44.3": "0162a6cf5fa2",
      "45.1": "1fccf9928ae4",
      "45.2": "edb8b6aa95db",
-     "45.3": "03ed809d7e2c",
-     "45.4": "df7ec0ed30eb",
-     "45.5": "a9bec862f7b0",
+     "45.3": "feb40e49dfe8",
+     "45.4": "e517ffe0bf25",
+     "45.5": "d9087872e783",
      "46.1": "b653bce919e8",
      "46.2": "674a0b865322",
      "46.3": "a8eae10d9ccd",
-     "46.4": "c351f9b495a5",
-     "46.5": "a632787d13d8",
+     "46.4": "86dc04a0ff56",
+     "46.5": "d699213fff2b",
      "47.1": "1cdea5d29e87",
      "47.2": "eb2589bd03a1",
-     "47.4": "690bcde34b15",
+     "47.4": "06bd2e0c1ee5",
      "47.5": "802de32e5446",
      "48.1": "22d0fa552183",
-     "48.2": "958bcd49f7ef",
+     "48.2": "0fb1d08f498d",
      "48.3": "aa80fd0830ff",
-     "48.4": "bc0f4184e60e",
+     "48.4": "1b7d06ba17e2",
      "48.5": "12a4af516f53",
      "49.1": "a84c241f27e6",
-     "49.2": "9594776b363f",
-     "49.3": "06a296e5a734",
-     "49.4": "4e66914e80a6",
+     "49.2": "f9f82c5b5508",
+     "49.3": "6682cfa2171f",
+     "49.4": "4a9f392648ee",
      "50.1": "d003f6d5d0f1",
-     "50.2": "d272eea4af64",
-     "50.3": "39a68ab723b9",
+     "50.2": "a1b4180b70c6",
+     "50.3": "338219bd5fb9",
      "50.4": "4e2e926f7e02",
      "50.5": "8f89c1cc5533",
-     "51.1": "f567379f2dc7",
-     "51.2": "b3f32837bc09",
-     "51.3": "af0ce6c83898",
-     "51.4": "08ab736fb4a1",
+     "51.1": "8f546a78eb02",
+     "51.2": "3b81f2704223",
+     "51.3": "d521ab27288a",
+     "51.4": "16d6a5259483",
      "51.5": "affcc103b339",
-     "52.1": "0447531aa9a9",
+     "52.1": "4cac68112a6b",
      "52.2": "409c89c7fec6",
      "52.3": "b0dc0f5c7143",
      "52.4": "25f3d0bd2ac7",
      "52.5": "7e344c9b0141",
      "53.1": "432e93c6a75e",
-     "53.2": "632b102a026a",
-     "53.3": "7f024400c3f0",
-     "53.4": "ddd02fc9756d",
+     "53.2": "817de764ee2a",
+     "53.3": "c7aa41b1ba02",
+     "53.4": "8a84da988bd3",
      "54.1": "1d0c22de276a",
      "54.2": "b151a4267952",
      "54.4": "687843ac2ba2"
@@ -3629,7 +3629,7 @@
    "checked": {
     "grammar": 59
    },
-   "commit": "15259474",
+   "commit": "01fe44bb",
    "counts": {
     "accepted": 2,
     "fixed": 0,
@@ -3637,9 +3637,9 @@
     "unresolved": 0
    },
    "data": {
-    "crito.json": "89a407c61523"
+    "crito.json": "5c00034b281b"
    },
-   "date": "2026-12-24",
+   "date": "2026-12-26",
    "decisions_sha": "b793b88f4394",
    "evidence": "tools/stages/evidence/crito/A12.decisions.tsv",
    "imports": {},
@@ -3663,7 +3663,7 @@
       "crito": {
        "checked": 59,
        "cmd": "python3 tools/detect_grammar.py crito",
-       "date": "2026-12-24",
+       "date": "2026-12-26",
        "exit": 0,
        "expected": 59,
        "key": null,
@@ -3674,16 +3674,16 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "crito": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/crito/A12/crito/grammar.log",
+       "path": "/tmp/anagnosis_stages/ce780bdd4171/crito/A12/crito/grammar.log",
        "sha": "dcd813cac264"
       }
      },
-     "run_id": "f1cd76ed64bf",
+     "run_id": "b3086f5ca494",
      "sources": {}
     }
    ],
-   "receipt_sha": "654faf8716bc",
-   "reports_confirmed": "2026-12-24T11:08:37",
+   "receipt_sha": "eb157fcb40ac",
+   "reports_confirmed": "2026-12-26T14:58:14",
    "rules": {
     "tools/token_fixes.tsv": "cea8d88cb77d"
    },
@@ -3780,7 +3780,7 @@
      "48.4": "fdc048684fb5",
      "48.5": "5a55c8b86127",
      "49.1": "6a7a52e5f6c4",
-     "49.2": "2ee7ca165dd4",
+     "49.2": "a7798ebab8b9",
      "49.3": "55f0cd683e76",
      "49.4": "5969614bcefa",
      "49.5": "54a4d8d8f749",
