@@ -74,7 +74,7 @@ const TEXTS = [
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1879)', ru: 'Русский — В. Н. Карпов (1879)', ka: 'რუსული — ვ. კარპოვი (1879)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'sophist', enLabel: { en: 'English — H. N. Fowler (1921)', ru: 'Английский — Г. Н. Фаулер (1921)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1921)' }, file: 'data/sophist.json', range: '216a–268d', gr: 'Σοφιστής', title: { en: 'Sophist', ru: 'Софист', ka: 'სოფისტი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'sophist', vase: { at: 216, steps: 624 }, enLabel: { en: 'English — H. N. Fowler (1921)', ru: 'Английский — Г. Н. Фаулер (1921)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1921)' }, file: 'data/sophist.json', range: '216a–268d', gr: 'Σοφιστής', title: { en: 'Sophist', ru: 'Софист', ka: 'სოფისტი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1879)', ru: 'Русский — В. Н. Карпов (1879)', ka: 'რუსული — ვ. კარპოვი (1879)' },
@@ -306,6 +306,14 @@ function library() {
 }
 
 // ---------- reader ----------
+// ---------- the dialogue as a vase painting: a turning amphora above the text (js/amphora.js) leads to vase/<text>.html ----------
+const VASE = {
+  en: ['Read the dialogue as a vase painting', n => `The whole dialogue in ${n} painted scenes, with the Greek text, word cards and translation`],
+  ru: ['Прочитать диалог в формате вазописи', n => `Весь диалог в ${n} рисованных шагах, с греческим текстом, карточками слов и переводом`],
+  ka: ['წაიკითხეთ დიალოგი ლარნაკის მხატვრობის სახით', n => `მთელი დიალოგი ${n} დახატულ ნაბიჯად, ბერძნული ტექსტით, სიტყვების ბარათებითა და თარგმანით`] };
+const vaseHTML = x => { const V = VASE[S.lang] || VASE.en;
+  return `<div class="wrap"><a class="vase${page === x.vase.at ? '' : ' small'}" href="vase/${x.id}.html#${page}"><canvas data-skin="img/vase/${x.id}.webp?v=v1" width="300" height="400" aria-hidden="true"></canvas><span><b>${esc(V[0])}</b><small>${esc(V[1](x.vase.steps))}</small></span></a></div>`; };
+
 async function reader(id, b, pg) {
   const x = TEXTS.find(a => a.id === id && ready(a));
   if (!x) { location.hash = ''; return; }
@@ -345,9 +353,11 @@ async function reader(id, b, pg) {
         </div>
       </div>
     </div></div>
+    ${x.vase ? vaseHTML(x) : ''}
     <main class="read wrap ptc-${S.ptc} inf-${S.inf}${S.nocol ? ' nocol' : ''}" id="text" style="--fs:${S.fs}"></main>`;
   $('tr').value = (S.tr === 'ru' && !hasRu) || (S.tr === 'en' && !hasEn) || (S.tr === 'ka' && !hasKa) ? 'none' : S.tr === 'ru2' && !hasRu2 ? (hasRu ? 'ru' : 'none') : S.tr;
   renderText();
+  if (x.vase && window.amphora) amphora(document.querySelector('.vase canvas'));
   document.querySelectorAll('.pages [aria-current=true]').forEach(c => c.scrollIntoView({ inline: 'center', block: 'nearest' }));
   bmButton();
   if (bmJump) { bmJump = false; if (bmHere()) bmScrollSoon(); }

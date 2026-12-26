@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Софист: вазопись · Anagnosis</title>
+<meta name="description" content="Plato, Sophist, 216a–268d: the whole dialogue as an Attic red-figure vase painting, step by step, in Ancient Greek with word cards and translations.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:wght@400;700&family=Noto+Sans+Georgian:wght@400;600&family=Noto+Sans:wght@400;600&display=swap">
+<style>
+/* One palette in both themes: black glaze, reserved clay, added white. Verb colours are those of the site. */
+:root{color-scheme:dark;--bg:#17110e;--pan:#211813;--ink:#f4e6cf;--mute:#c3a88c;--clay:#d9773f;--line:#4b3427;
+--TP:#4ed46a;--TI:#ffa54d;--TF:#6fb0ff;--TA:#ff7a76;--TX:#c18bff;--TY:#ff7bff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans","Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 16px}
+button:focus-visible,.w:focus-visible{outline:3px solid #ffd9a8;outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+.in{max-width:1000px;margin:auto;padding-inline:max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header .in{max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-block:8px}
+h1{font:700 clamp(21px,3vw,28px)/1.1 "Gentium Book Plus",serif;margin:0}
+header p{margin:0;color:var(--mute);font-size:15px;flex:1 1 170px}
+#back{color:var(--clay);text-decoration:none;min-height:44px;display:flex;align-items:center;font-size:15px}#back:hover{text-decoration:underline}#back:focus-visible{outline:3px solid #ffd9a8;outline-offset:2px}
+.lang{display:flex;gap:4px}.lang button{padding:0 11px;border-color:transparent}
+.lang [aria-pressed=true]{background:var(--clay);color:#17110e;font-weight:600}
+canvas{display:block;width:100%;height:clamp(300px,54vh,620px)}
+</style>
+<header><div class="in"><a id="back" href="../index.html#sophist"></a><h1 id="ttl">Софист</h1><p id="sub">Платон, 216a–268d</p>
+<div class="lang" role="group" aria-label="Language"><button id="l-ru" data-l="ru" aria-pressed="true">RU</button><button id="l-en" data-l="en" aria-pressed="false">EN</button><button id="l-ka" data-l="ka" aria-pressed="false">GE</button></div></div></header>
+<canvas id="c" role="img" aria-label="Встреча у портика: Феодор, Чужеземец, Сократ, Теэтет; рисунок в стиле краснофигурной вазы"></canvas>
+<style>
+main{background:var(--pan);position:relative;padding-block:18px 28px}
+#notch{position:absolute;top:-13px;width:28px;height:14px;margin-left:-14px;background:var(--pan);clip-path:polygon(50% 0,100% 100%,0 100%);transition:left .3s}
+.who{display:flex;align-items:baseline;gap:12px;color:var(--clay);font:700 19px/1.2 "Gentium Book Plus",serif}
+.who small{font:400 14px/1 "Noto Sans",sans-serif;color:var(--mute)}
+#gr{font:400 clamp(23px,3.1vw,31px)/1.55 "Gentium Book Plus",serif;margin:6px 0 10px;min-height:3.1em}
+.w{cursor:pointer;border-radius:4px;padding:1px 0}.w:hover{background:#3b2a20}.w.on{background:#5b3b26}
+.v{font-weight:700}.TP{color:var(--TP)}.TI{color:var(--TI)}.TF{color:var(--TF)}.TA{color:var(--TA)}.TX{color:var(--TX)}.TY{color:var(--TY)}
+#tr{white-space:pre-line;color:var(--mute);max-width:68ch;margin:0 0 14px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.side{position:absolute;top:0;bottom:0;width:clamp(42px,7vw,76px);padding:0;border:0;border-radius:0;color:var(--clay);display:flex;justify-content:center;align-items:flex-start;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.side span{position:sticky;top:38vh;margin-top:64px;line-height:0}.side:hover:not(:disabled),.side:active:not(:disabled){background:#2c2019}
+.side:focus-visible{outline-offset:-3px}#prev{left:0}#next{right:0}.side:disabled{opacity:.25}
+main .in{padding-inline:clamp(46px,7.6vw,84px)}
+#bar{display:block;width:100%;height:36px;margin:8px 0 0;accent-color:#d9773f}#gr .two{margin-top:6px;font-size:17px}
+#cnt{color:var(--mute);font-variant-numeric:tabular-nums;margin-left:auto}
+#key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:16px;font-size:14px;color:var(--mute)}#key b{font-weight:600}
+#card{position:sticky;bottom:0;background:#f0d9b5;color:#1d1410;padding-block:12px 14px}
+#card[hidden]{display:none}#card .in{position:relative;padding-right:max(calc(4vw + 48px),64px)}
+#card b{font:700 24px/1.2 "Gentium Book Plus",serif}#card i{font:400 19px/1.2 "Gentium Book Plus",serif;font-style:normal;margin-left:12px}
+#card p{margin:3px 0 0;white-space:pre-line}#card .ps{font-size:14px;color:#5f4431}
+#x{position:absolute;right:max(4vw,16px);top:0;border-color:#b8966c;padding:0;width:44px}
+footer{color:var(--mute);font-size:14px;padding-block:18px 26px}
+</style>
+<main><div id="notch"></div><button id="prev" class="side"><span><svg viewBox="0 0 24 64" width="24" height="64" aria-hidden="true"><path d="M18,6L6,32L18,58" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><button id="next" class="side"><span><svg viewBox="0 0 24 64" width="24" height="64" aria-hidden="true"><path d="M6,6L18,32L6,58" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="in">
+<div class="who"><span id="who"></span><small id="ref"></small></div>
+<div id="gr" lang="grc"></div><p id="err" role="alert" hidden></p><p id="tr"></p>
+<div class="nav"><button id="tog" aria-pressed="true"></button><span id="cnt"></span></div>
+<input id="bar" type="range" min="0" value="0" aria-label="Место в тексте"><div id="key"></div></div></main>
+<aside id="card" hidden aria-live="polite"><div class="in"><b id="cf" lang="grc"></b><i id="cd" lang="grc"></i><p id="cm"></p><p class="ps" id="cp"></p><button id="x" aria-label="×">×</button></div></aside>
+<footer><div class="in" id="foot"></div></footer>
+<script src="../js/vase-sophist.js?v=v1"></script>
+</body></html>
