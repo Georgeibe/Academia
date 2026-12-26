@@ -23754,15 +23754,15 @@
     "provenance": 57465,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "599eaef0",
+   "commit": "3c75d1c5",
    "data": {
     "anabasis-1.json": "93798e3f9a9e",
     "anabasis-2.json": "217f5e0197de",
     "anabasis-3.json": "7f7ee5e7b4a1",
-    "anabasis-4.json": "1359a4ea0d91",
-    "anabasis-5.json": "024948213fe4",
-    "anabasis-6.json": "56d7c4b78e38",
-    "anabasis-7.json": "f16189390bf6"
+    "anabasis-4.json": "9046007fc441",
+    "anabasis-5.json": "1728924b815e",
+    "anabasis-6.json": "efa4684eb3bd",
+    "anabasis-7.json": "864a0e4020f5"
    },
    "date": "2026-12-26",
    "evidence": "tools/stages/evidence/anabasis/A09.log",
@@ -26750,17 +26750,17 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 67200
+    "syntax": 67203
    },
-   "commit": "599eaef0",
+   "commit": "3c75d1c5",
    "data": {
     "anabasis-1.json": "93798e3f9a9e",
     "anabasis-2.json": "217f5e0197de",
     "anabasis-3.json": "7f7ee5e7b4a1",
-    "anabasis-4.json": "1359a4ea0d91",
-    "anabasis-5.json": "024948213fe4",
-    "anabasis-6.json": "56d7c4b78e38",
-    "anabasis-7.json": "f16189390bf6"
+    "anabasis-4.json": "9046007fc441",
+    "anabasis-5.json": "1728924b815e",
+    "anabasis-6.json": "efa4684eb3bd",
+    "anabasis-7.json": "864a0e4020f5"
    },
    "date": "2026-12-26",
    "evidence": "tools/stages/evidence/anabasis/A10.log",
@@ -26774,7 +26774,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "a0e4363fd24d",
+   "log_sha": "e1556338a4e3",
    "rules": {
     "tools/alt_context.tsv": "6ba605624f0b",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -35406,7 +35406,7 @@
      "4:5.17": "1627537cb039",
      "4:5.19": "05e4476c7185",
      "4:5.20": "8cf4c474d198",
-     "4:5.21": "e1a9e0735dbb",
+     "4:5.21": "0bd9cde7d11f",
      "4:5.22": "9d3ede9cb2ab",
      "4:5.23": "576822c475ad",
      "4:5.24": "448bb5a658ba",
@@ -35500,7 +35500,7 @@
      "5:2.30": "fc6f84e54af5",
      "5:2.4": "55111cfd54b0",
      "5:2.8": "4449345936a9",
-     "5:2.9": "08b8419e2129",
+     "5:2.9": "00e919601987",
      "5:3.11": "6dde4b3314c0",
      "5:3.13": "e3793381f280",
      "5:3.6": "d28b0aca0efe",
@@ -35623,7 +35623,7 @@
      "6:1.23": "93b2efb4140e",
      "6:1.24": "d5c219fa47f5",
      "6:1.25": "b34d815b8b5d",
-     "6:1.26": "077cf4b142b1",
+     "6:1.26": "825645e62534",
      "6:1.27": "c2f4b35b5b63",
      "6:1.28": "fc0162c2be6f",
      "6:1.29": "72c8a3b81b50",
@@ -35676,7 +35676,7 @@
      "6:4.24": "99e14fbe93d4",
      "6:4.27": "29e5386c7324",
      "6:4.3": "5a82ae94e5a8",
-     "6:4.7": "6c28e0af6fb0",
+     "6:4.7": "b4d5dcc61adc",
      "6:4.8": "6fe95d931eed",
      "6:5.1": "0acde451fb4b",
      "6:5.12": "5ee4ff5400dc",
@@ -35793,7 +35793,6 @@
      "7:3.28": "282608e98925",
      "7:3.29": "ad174e5fb7a3",
      "7:3.3": "e8befca97c82",
-     "7:3.30": "bf1077dc1987",
      "7:3.31": "e3f32216d31a",
      "7:3.34": "548f01d3b3b9",
      "7:3.35": "671eaa57b641",
@@ -35881,7 +35880,7 @@
      "7:7.25": "cced3e925513",
      "7:7.26": "68ccb066f0c0",
      "7:7.27": "82fc65514f90",
-     "7:7.28": "2d44dee178b3",
+     "7:7.28": "8286fd2f9e73",
      "7:7.29": "c6d7ccdddbb2",
      "7:7.30": "d8f159bfe942",
      "7:7.31": "d5b80af7473d",
@@ -47605,7 +47604,7 @@
    "checked": {
     "grammar": 1469
    },
-   "commit": "599eaef0",
+   "commit": "3c75d1c5",
    "counts": {
     "accepted": 94,
     "fixed": 0,
@@ -47616,10 +47615,10 @@
     "anabasis-1.json": "93798e3f9a9e",
     "anabasis-2.json": "217f5e0197de",
     "anabasis-3.json": "7f7ee5e7b4a1",
-    "anabasis-4.json": "1359a4ea0d91",
-    "anabasis-5.json": "024948213fe4",
-    "anabasis-6.json": "56d7c4b78e38",
-    "anabasis-7.json": "f16189390bf6"
+    "anabasis-4.json": "9046007fc441",
+    "anabasis-5.json": "1728924b815e",
+    "anabasis-6.json": "efa4684eb3bd",
+    "anabasis-7.json": "864a0e4020f5"
    },
    "date": "2026-12-26",
    "decisions_sha": "214e82b8c250",
@@ -47744,12 +47743,12 @@
        "sha": "fd7c8531186e"
       }
      },
-     "run_id": "a307a97c836e",
+     "run_id": "1e36f4a43ebf",
      "sources": {}
     }
    ],
-   "receipt_sha": "94f6c5d4b47b",
-   "reports_confirmed": "2026-12-26T07:46:55",
+   "receipt_sha": "6a1549cc0723",
+   "reports_confirmed": "2026-12-26T08:12:00",
    "rules": {
     "tools/token_fixes.tsv": "aaa167a1d5e7"
    },

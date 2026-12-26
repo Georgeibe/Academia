@@ -4,7 +4,7 @@ Task of the owner: the audit of books I–III (`syntax_infinitives_1_2026-12-26.
 
 ## 1. Way
 1. Inventory by program (`tools/infinitives_pack.py pack`): all 1,360 infinitives, 306 marks before. The automatic trees of GLAUx make candidates for the statistics only; no reader saw them.
-2. 1,106 infinitives read (1,063 without a mark, 43 with a mark beside which a second could be missing) by two readers apart, nine packages each, with the rules of EDITORIAL.md §15, rule 14, the subject left out included. Same mark in 1,090 of 1,106.
+2. 1,106 infinitives read (1,063 without a mark, 43 with a mark beside which a second could be missing) by two readers apart, nine packages each, with the rules of EDITORIAL.md §15, rule 14, the subject left out included (one case of the rule was missing in their task, see §4). Same mark in 1,090 of 1,106.
 3. 88 places (a difference in mark, words, function or subject, a doubt, or an old mark refused): a third reader.
 4. Marks and register lines made by program (`take`); the few decisions of the coordinator stand in `infinitives_2/decide.tsv` and `open.tsv`.
 5. Every new mark read once more in its sentence by a further reader (268 questions), and the corrections of that reading by another.
@@ -12,21 +12,21 @@ Task of the owner: the audit of books I–III (`syntax_infinitives_1_2026-12-26.
 ## 2. Result
 | construction | found | marked before | added | rejected | open |
 |---|---|---|---|---|---|
-| accusative with infinitive (aci) | 394 | 135 | **201** (73 with the subject left out) | 51 | 7 |
-| nominative with infinitive (nci) | 216 | 62 | **26** | 127 | 1 |
+| accusative with infinitive (aci) | 394 | 135 | **200** (73 with the subject left out) | 51 | 8 |
+| nominative with infinitive (nci) | 216 | 62 | **30** | 123 | 1 |
 | infinitive with ἄν (an_inf) | 189 | 24 | **18** | 147 | 0 |
 | articular infinitive | 48 | 38 | **10** | 0 | 0 |
 | ὥστε, ὡς with infinitive | 36 | 27 | **8** | 1 | 0 |
 | πρίν with infinitive | 23 | 20 | **3** | 0 | 0 |
 
-266 marks added on 263 infinitives, **4 old marks taken out** (they are counted under "marked before"): 4.6.13 προσβάλλειν (depends on προσποιούμενοι), 6.6.30 ἀφεῖναι (on δεῖσθαι), 7.1.20 σχεῖν (on ἱκανοί), each nci; 6.2.13 πορεύεσθαι, aci (πείθω has the person as its object).
+269 marks added on 266 infinitives, **4 old marks taken out** (they are counted under "marked before"): 4.6.13 προσβάλλειν (depends on προσποιούμενοι), 6.6.30 ἀφεῖναι (on δεῖσθαι), 7.1.20 σχεῖν (on ἱκανοί), each nci; 6.2.13 πορεύεσθαι, aci (πείθω has the person as its object).
 
 | book | infinitives | aci added | nci | ἄν | articular | ὥστε | πρίν |
 |---|---|---|---|---|---|---|---|
 | IV | 281 | 43 | 8 | 1 | 2 | 4 | 0 |
-| V | 362 | 43 | 5 | 6 | 5 | 4 | 0 |
-| VI | 276 | 58 | 7 | 4 | 0 | 0 | 2 |
-| VII | 441 | 57 | 6 | 7 | 3 | 0 | 1 |
+| V | 362 | 43 | 6 | 6 | 5 | 4 | 0 |
+| VI | 276 | 58 | 9 | 4 | 0 | 0 | 2 |
+| VII | 441 | 56 | 7 | 7 | 3 | 0 | 1 |
 
 Functions: complement or object of a verb 484, subject of an impersonal 312, indirect discourse 301, with an adjective, adverb or noun 49, articular 48, result 42, πρίν 23, purpose 20, absolute or command in an inscription 2 (5.3.13), not asked 79 (older aci, nci).
 
@@ -42,9 +42,18 @@ Functions: complement or object of a verb 484, subject of an impersonal 312, ind
 - A mere αὐτός or σφεῖς in the nominative is no nci, as in books I–III: 4.2.1, 5.7.11, 5.7.18 (the readers would have marked them; decision of the coordinator for one rule in all books).
 - Card: 7.1.28 ὄντων, second, masculine, not neuter (two readers). Members: 6.2.13 αὐτόν object, 7.6.16 ἔχοντα participle.
 
+## 4a. What the independent review changed
+A further agent (AI) read all lines and recounted the numbers. Its findings, all checked and put right:
+- 5.2.9, 6.1.26, 6.4.7, 7.7.28 εἶναι: nci, since the subject is an infinitive with the article (as 2.5.15). The task given to the readers had left this case out, so their agreement was no proof. Read once more by another reader: right.
+- 4.5.21 ἀναγκάζειν: ἀναστήσαντας shows the subject, τοὺς νεωτάτους is the object of πέμψας.
+- 7.3.30 εἶναι, second: mark taken back (βουλομένους φίλους εἶναι: accusative by agreement only). 6.5.11 ἐφέπεσθαι: open.
+- Two governing words in the register (5.6.27, 6.6.35); wording and quotations in `open_readings.tsv`; the generator now stops if an answer is missing.
+
 ## 5. Left open
-- Two readings possible, no mark (`tools/open_readings.tsv`): 4.1.13 πορίζεσθαι, φέρεσθαι; 4.5.20; 4.6.10 εἶναι; 5.3.1; 5.8.22 ὑβρίζειν; 6.6.2 εἶναι (δημόσιον); 7.2.10 γενέσθαι. 7.7.30 παραγενέσθαι has the mark for ἄν; whether aci or result stays open.
+- Two readings possible, no mark (`tools/open_readings.tsv`): 4.1.13 πορίζεσθαι, φέρεσθαι; 4.5.20; 4.6.10 εἶναι; 5.3.1; 5.8.22 ὑβρίζειν; 6.5.11 ἐφέπεσθαι; 6.6.2 εἶναι (δημόσιον); 7.2.10 γενέσθαι. 7.7.30 παραγενέσθαι has the mark for ἄν; whether aci or result stays open.
 - Seen by the way, another category, not touched (TODO 27): 7.1.40 ὡς οὐχ ἡγησόμενον lacks fut_ptc (two readers). Doubted by one reader, not decided: 6.1.32 ἄρχειν, an older aci (it depends on συνεθελῆσαι).
+- On the cards of 17 accusatives that are words of an aci (books I–VII, most of them beside κελεύω or a participle: 1.2.15 Ἕλληνας, 4.1.22 ἡμᾶς, 6.5.17 τούτους …) the sentence member is still "object", from the automatic tree. Not touched here.
+- 6.4.7 the older gen_abs of βουλομένων names no subject (τινῶν): another category.
 - 254 infinitives with an older mark (of 297) were not read again, but for those among the controls.
 
 ## 6. Evidence
