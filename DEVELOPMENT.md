@@ -53,6 +53,10 @@ A reference recalled by an AI from memory is not a verified source: the source i
 
     Phaedrus and Symposium (`phaedrus`, `psymposium` — `symposium` is Xenophon's; GLAUx 0059-012, 0059-011, automatic): same procedure as the six dialogues above. English: Fowler (Phaedrus), Lamb (Symposium; 181b split off by hand). Karpov's Wikisource anchors 330b–e of the Phaedrus are typos for 230b–e (`extract_plato_tr.py` FIX); his Symposium has no marks for 173d, 173e, 189b, 206e, 207d, 208d, 222c (split off at the nearest sentence, `tools/tr_section_moves.tsv`). Greek text: φθονερὸν δὴ ἀνάγκη restored at Phdr. 239a from Burnet's printed text (missing from GLAUx and the Perseus digitisation); Phdr. 270a keeps Burnet's διανοίας with a textual note on the card (`tools/text_notes.tsv` → data TN: variant readings and syntactic remarks such as nominativus pro vocativo, Smp. 172a); ;τί at Smp. 202d, 218c separated (`text_corrections.tsv`); Burnet's gaps in verse quotations are `Gv` cards. Georgian and modern Russian translations: experimental, by AI from the Greek in three parts per dialogue with a shared glossary (`tools/plato_tr_notes/notes_{phaedrus,psymposium}_{ka,ru2}_[abc].md`).
 
+## Vase painting (vase/)
+`vase/sophist.html` + `js/vase-sophist.js`: Plato's Sophist as an Attic red-figure vase, step by step (canvas, no libraries). The steps, `data/vase/sophist.json`, are made by `python3 tools/vase/sophist_steps.py` out of `data/sophist.json`: **run it again after every correction of the Greek text or of a translation of the Sophist** (`--check` is part of `tools/check.sh`). Word cards are read from `data/sophist.json` itself.
+The turning amphora above the text (`js/amphora.js`; entry `vase:` in `TEXTS`) is painted from `img/vase/sophist.webp`, made by `tools/vase/amphora.py`. The pictures are our own drawings; inscriptions use words of the dialogue.
+
 ## Adding a text
 1. Run `tools/build.py` on a GLAUx XML file.
 2. Write `glosses_ru.tsv` entries for any new words.
