@@ -159,7 +159,8 @@
    "memorabilia-1": "e7c5f1c318a3",
    "memorabilia-2": "e7c5f1c318a3",
    "memorabilia-3": "e7c5f1c318a3",
-   "memorabilia-4": "e7c5f1c318a3"
+   "memorabilia-4": "e7c5f1c318a3",
+   "anabasis": "6d7057ed1d8f"
   },
   "per_work": true,
   "versions": {
@@ -168,6 +169,11 @@
     "date": "2026-12-23",
     "how": "pinned by a partial hash (large file: size and both ends; folder: one program). That hash still fitted on this day; the whole content was read only then. Records made before rest on the partial hash",
     "checked": "2026-12-23, by a program (AI session): last change of all 1083 files of stemlib (ctime) 2 Dec 2026, before every recorded stage"
+   },
+   "6d7057ed1d8f": {
+    "full": "6d7057ed1d8fb5060d68674b2957664b261b8b1ff44c5cb5d413b841091b252e",
+    "date": "2026-12-26",
+    "how": "whole content read when it was pinned"
    }
   }
  },
@@ -177,7 +183,8 @@
   "about": "Lemming lemmatizer database",
   "pin": {
    "*": "8c2d65794591",
-   "memorabilia": "8c2d65794591"
+   "memorabilia": "8c2d65794591",
+   "anabasis": "f6e8355b6363"
   },
   "per_work": true,
   "versions": {
@@ -186,6 +193,11 @@
     "date": "2026-12-23",
     "how": "pinned by a partial hash (large file: size and both ends; folder: one program). That hash still fitted on this day; the whole content was read only then. Records made before rest on the partial hash",
     "checked": "2026-12-23, by a program (AI session): the first 5,864,222,720 bytes, with the two pages that the added indexes blt_form and blt_lemma changed put back, have the CRC32 58ba8c3d that lightandmatter.com/lemmatizer.sqlite.zip (30 Nov 2026) names for its file; the rest are those two indexes. Last change of the file (ctime): 14 Dec 2026, before every recorded stage. A fresh download without the indexes is another file with another hash"
+   },
+   "f6e8355b6363": {
+    "full": "f6e8355b636347ff37b13b20513e852f609af804f1a8b9de2c61a8f168c0441c",
+    "date": "2026-12-26",
+    "how": "whole content read when it was pinned"
    }
   }
  },

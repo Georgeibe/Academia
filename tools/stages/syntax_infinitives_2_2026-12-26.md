@@ -49,3 +49,4 @@ Functions: complement or object of a verb 484, subject of an impersonal 312, ind
 
 ## 6. Evidence
 `tools/stages/infinitives_2/`: answers of the readers as written, their tasks, keys of the controls; hashes in `tools/stages/infinitives_books.tsv`. The last check: `tools/stages/evidence/anabasis/cards_answers/` (reader-inf2-…), its control sheets `infinitives_2/last_check_controls/`.
+- Morpheus and the Lemming database had to be built and fetched again on the new working machine (other hashes). For stage A06, stale because of the card 7.1.28, these builds were pinned for the Anabasis; over all 57,465 words they give the same 3,024 items as the builds of 24 December, none more and none less.
