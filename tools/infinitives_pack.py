@@ -4,7 +4,7 @@ The tree of GLAUx only names candidates for the statistics; no reader sees it an
 usage: infinitives_pack.py pack DIR BOOK…        DIR/inv.json, controls.json, sheets r1pN.md, r2pN.md (the readers answer in r1pN.ans.tsv …: id, mark, function, subject, words, governor, sure, note)
        infinitives_pack.py check DIR [BOOK…]     lines missing or wrong in the answers; how the controls were answered
        infinitives_pack.py third DIR             third.md with every place where the two differ or one is not sure, and planted questions (controls_third.json)
-       infinitives_pack.py take DIR              lines for tools/infinitives.tsv and tools/mark_fixes.tsv (DIR/reg.tsv, DIR/fix.tsv; DIR/open.tsv: id, the two readings; DIR/decide.tsv: id, marks, reason and, if they change, subject and words, where the coordinator decides by hand); nothing in the repository is written
+       infinitives_pack.py take DIR              lines for tools/infinitives.tsv and tools/mark_fixes.tsv (DIR/reg.tsv, DIR/fix.tsv; DIR/open.tsv: id, the two readings; DIR/decide.tsv: id, marks, reason and, if they change, subject, words and governor, where the coordinator decides by hand); nothing in the repository is written
        infinitives_pack.py stat DIR              the numbers
 The tree: env GLAUX (folder with 0032-006.xml). The sheets and the seeds are the same on every run with the same data."""
 import collections, difflib, json, os, random, re, sys, unicodedata as U
@@ -121,7 +121,9 @@ def third(DIR):
         o.append(f"- [{k}] {x['form']}\n    A: {a}\n    B: {b}")
     open(f'{DIR}/third.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); print('for the third reader', len(W), 'and planted', 12, dict(collections.Counter(z for v in W.values() for z in v)))
 def final(DIR):
-    I, by, D = load(DIR); A, key, bad = answers(DIR, by); T = {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')}; P = json.load(open(f'{DIR}/controls_third.json')); fake = P['P1'] + P['P2']; W = differ(A, by)
+    I, by, D = load(DIR); A, key, bad = answers(DIR, by); lack = [k for k, x in by.items() if x['cls'] != 'M' and not (k in A[1] and k in A[2])]
+    if bad or lack: sys.exit(f'answers wrong {len(bad)}, places not read by both {lack[:5]}: nothing is made')
+    T = {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')}; P = json.load(open(f'{DIR}/controls_third.json')); fake = P['P1'] + P['P2']; W = differ(A, by)
     ask = re.findall(r'^- \[(.*?)\]', open(f'{DIR}/third.md', encoding='utf8').read(), re.M); miss = [k for k in ask if k not in T]; print('third reader: lines', len(T), 'missing', miss, 'planted wrong answers put right', sum('aci' in T[k]['m'] for k in P['P1']), 'and', sum('aci' not in T[k]['m'] for k in P['P2']), 'of 6 and 6')
     return I, by, D, A, T, fake, W, {k: dict(T[k], src='third') if k in W else dict(A[1][k], src='both') for k, x in by.items() if x['cls'] != 'M'}
 def take(DIR, date):
@@ -134,7 +136,7 @@ def take(DIR, date):
         if x['cls'] == 'M' and k not in hand and c and old - c['m']: print('the third reader too refuses an old mark:', k, x['form'], sorted(old), full(c), '| decide by hand, with a drop line')
         if x['cls'] == 'M': z = a or b; fu = z['f'] if z else {'art': 'A', 'hos': 'R', 'pri': 'T'}.get(next(iter(old)), '·'); su = z['s'] if z else '·'; st, m, note = 'marked before', old, ''
         else:
-            z = FIN[k] if k not in hand else dict(FIN[k], m=hand[k][0] | old, note=hand[k][1], **({'s': hand[k][2], 'w': [int(n_) for n_ in hand[k][3].split(',')]} if len(hand[k]) > 3 else {})); fu, su, m = z['f'], z['s'], z['m'] if k not in op else old; note = z['note'] if z['src'] == 'third' or z['sure'] == '0' or k in hand else ''; new = m - old; lost = old - m
+            z = FIN[k] if k not in hand else dict(FIN[k], m=hand[k][0] | old, note=hand[k][1], **({'s': hand[k][2], 'w': [int(n_) for n_ in re.findall(r'\d+', hand[k][3])]} if len(hand[k]) > 3 else {}), **({'g': [int(hand[k][4])]} if len(hand[k]) > 4 else {})); fu, su, m = z['f'], z['s'], z['m'] if k not in op else old; note = z['note'] if z['src'] == 'third' or z['sure'] == '0' or k in hand else ''; new = m - old; lost = old - m
             if lost and k not in op and k not in hand: print('an old mark refused, to be decided by hand:', k, x['form'], sorted(lost), full(z)); m = m | old
             st = 'added' if new else 'marked before' if old else 'open' if k in op else 'no mark'; note = 'open: ' + op[k] if k in op else note
             for q in sorted(new):

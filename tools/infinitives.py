@@ -24,7 +24,7 @@ def books():
 def missing(rows, bk):
     have = {r[0] for r in rows}; return [('a finished book has no lines in the register', t) for t in bk if t not in have] + [('not in the list of finished books', t) for t in sorted(have - set(bk))]
 def sets(bk): return sorted({f for _, f in bk.values()})
-def on_disk(f): return sorted(x for x in os.listdir(os.path.join(R, 'tools', 'stages', f)) if x.endswith(('.ans.tsv', '.json', '.md')))
+def on_disk(f): return sorted(x for x in os.listdir(os.path.join(R, 'tools', 'stages', f)) if x.endswith(('.tsv', '.json', '.md')))
 def files(listed):
     """the answer files against the hashes of the list"""
     now = {f'{f}/{x}': hashlib.sha256(open(os.path.join(R, 'tools', 'stages', f, x), 'rb').read()).hexdigest()[:12] for f in sorted(set(sets(books()[0])) | {k.rsplit('/', 1)[0] for k in listed}) for x in on_disk(f)}
