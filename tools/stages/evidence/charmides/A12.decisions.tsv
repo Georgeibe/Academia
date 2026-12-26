@@ -241,3 +241,18 @@ chg:cards:158.3:78d794e7cde9	accepted		cards changed after the readings; every w
 chg:cards:159.2:30a06397b992	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	b6dcf9139b63	e3b0c44298fc	4c58de3a4ceb
 chg:cards:167.2:91d8a176f0cb	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	5ed1fcf63898	e3b0c44298fc	4c58de3a4ceb
 chg:cards:169.2:79ecff31e8e4	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	2c1145bcc575	e3b0c44298fc	4c58de3a4ceb
+chg:cards:173.5:3ddcb9a70292	fixed	tools/token_fixes.tsv:charmides|173.5|τῷ#2|	τῷ εὐδαίμονα εἶναι: the article of the infinitive, neuter	6590dd2f7b42	e3b0c44298fc	246cc5859d65
+chg:cards:174.1:9f3966bce8df	fixed	tools/token_fixes.tsv:charmides|174.1|ἐπιστημονέστερον|	οὐδένα ἐπιστημονέστερον ζῶντα εἶναι: adverb with ζῶντα, as ἐπιστημόνως ζῶντα 173.5	fc74d83205e8	e3b0c44298fc	246cc5859d65
+chg:roles:174.1:d57f41641f7e	fixed	tools/role_fixes.tsv:charmides|174.1|τινα#1|	θῶμέν τινα εἶναι αὐτόν: αὐτόν subject, τινα predicate; ἐπιστημονέστερον adverbial with ζῶντα	fc74d83205e8	e3b0c44298fc	246cc5859d65
+chg:roles:155.2:215a5bd074d4	fixed	tools/role_fixes.tsv:charmides|155.2|σε|	τί σε κωλύει: object of κωλύει	b298f282909b	e3b0c44298fc	246cc5859d65
+chg:roles:155.4:49cfed216695	fixed	tools/role_fixes.tsv:charmides|155.4|μοῖραν|	νεβρὸν … μοῖραν αἱρεῖσθαι: predicate, seized as a portion; the subject is open	dab3632f59e3	e3b0c44298fc	246cc5859d65
+chg:roles:155.5:74e68bdebe3c	fixed	tools/role_fixes.tsv:charmides|155.5|αὐτὸς|	αὐτὸς ἐδόκουν: I myself	dc503abd8a8f	e3b0c44298fc	246cc5859d65
+chg:roles:157.2:e0238965f00f	fixed	tools/role_fixes.tsv:charmides|157.2|σε|	μηδείς σε πείσει: object of πείσει	26de693f11fa	e3b0c44298fc	246cc5859d65
+chg:roles:157.3:817962346eff	fixed	tools/role_fixes.tsv:charmides|157.3|ἐμὲ|	ὃς ἐμὲ πείσει: object of πείσει	386ff459daa6	e3b0c44298fc	246cc5859d65
+chg:roles:160.1:544aa6327e98	fixed	tools/role_fixes.tsv:charmides|160.1|βουλευόμενός|	ὁ ἡσυχιώτατος … καὶ βουλευόμενός τε καὶ ἀνευρίσκων: subjects under one article	0887ea907e55	e3b0c44298fc	246cc5859d65
+chg:roles:160.5:bf890093ceab	fixed	tools/role_fixes.tsv:charmides|160.5|ἄνθρωπον|	αἰσχύνεσθαι ποιεῖν … τὸν ἄνθρωπον: subject of αἰσχύνεσθαι	c02ce9ed03a6	e3b0c44298fc	246cc5859d65
+chg:roles:162.2:24a4ca077337	fixed	tools/role_fixes.tsv:charmides|162.2|λέγοντα|	οὐδὲν κωλύει τὸν λέγοντα: object of κωλύει	6dbc611dae65	e3b0c44298fc	246cc5859d65
+chg:roles:163.2:2267f2692ae7	fixed	tools/role_fixes.tsv:charmides|163.2|ὄνειδος#2|	οὐδενὶ ἂν ὄνειδος φάναι εἶναι: subject of εἶναι; the other reading stands in open_readings.tsv	46c097d50f9e	e3b0c44298fc	246cc5859d65
+chg:roles:164.1:28d24a7e91ae	fixed	tools/role_fixes.tsv:charmides|164.1|σε|	σε κωλύει and τοὺς δημιουργοὺς οὐδὲν κωλύει: objects	9b52641f3511	e3b0c44298fc	246cc5859d65
+chg:roles:167.4:351fb826d80f	fixed	tools/role_fixes.tsv:charmides|167.4|αἰσθανομένη|	αἴσθησις … μηδενὸς αἰσθανομένη second member of the predicate; τίς τοιαύτη attribute	9bc43d396a74	e3b0c44298fc	246cc5859d65
+chg:roles:175.5:2072d250d2cb	fixed	tools/role_fixes.tsv:charmides|175.5|φαῦλον|	ἐμὲ φαῦλον εἶναι ζητητήν: attribute of ζητητήν	2c503b33401e	e3b0c44298fc	246cc5859d65

@@ -21,7 +21,7 @@ def sections(d): return {f'{p[0]}.{s[0]}': (s[2][0] - 1, s[2][1]) for p in d['pa
 def books():
     """{text: (book number, folder of the answers)}, {answer file: hash}"""
     L = [l.rstrip('\n').split('\t') for l in open(BOOKS, encoding='utf8') if l.strip() and l[0] != '#']; return {r[1]: (r[2], r[3]) for r in L if r[0] == 'book'}, {r[1]: r[2] for r in L if r[0] == 'file'}
-COMPLETE = {'anabasis': 7, 'crito': 1, 'euthyphro': 1, 'apology': 1, 'laches': 1, 'ion': 1}   # works whose infinitives are all done, and the number of their books: the third anchor, for a book gone from the register and from the list at once
+COMPLETE = {'anabasis': 7, 'crito': 1, 'euthyphro': 1, 'apology': 1, 'laches': 1, 'ion': 1, 'charmides': 1, 'meno': 1}   # works whose infinitives are all done, and the number of their books: the third anchor, for a book gone from the register and from the list at once
 def required(): return [f'{w}-{k}' if n > 1 else w for w, n in COMPLETE.items() for k in range(1, n + 1)]
 def missing(rows, bk, req=()):
     have = {r[0] for r in rows}; return [('a finished book has no lines in the register', t) for t in bk if t not in have] + [('not in the list of finished books', t) for t in sorted(have - set(bk))] + [('a book of a complete work is gone from the list of finished books', t) for t in req if t not in bk]
@@ -188,6 +188,23 @@ def old_aci():
                 f_ = unicodedata.normalize('NFC', W[j][0]); js = [q for q in range(a, b) if unicodedata.normalize('NFC', W[q][0]) == f_]; return f_ if len(js) == 1 else f'{f_}#{js.index(j) + 1}' if j in js else f_ + '(other section)'
             if (f[:-5], sec, name(i)) not in done: o.append('\t'.join((f[:-5], sec, name(i), ' '.join(map(name, m)) or '-', ' '.join(map(name, g)) or '-')))
     return o
+def journal(rows, fixes=None, opened=None):
+    """is the status backed by its line? added: an add line of tools/mark_fixes.tsv; taken out: a drop line, or the reason in the note; a place of tools/open_readings.tsv without a mark: open in the register, so that nobody closes it in silence"""
+    rd = lambda *p: [l.rstrip('\n').split('\t') for l in open(os.path.join(R, *p), encoding='utf8') if l.strip() and l[0] != '#']
+    if fixes is None:
+        fixes = collections.defaultdict(set)
+        for f in rd('tools', 'mark_fixes.tsv'):
+            if len(f) > 4 and f[3] in CODES: fixes[f[0], f[1], f[4]].add(f[2])
+    opened = [f for f in rd('tools', 'open_readings.tsv') if len(f) == 9] if opened is None else opened; bad = []; at_ = collections.defaultdict(list)
+    for r in rows:
+        k = fixes.get(tuple(r[:3]), ()); at_[f'An. {r[0][-1]}.{r[1]}' if r[0].startswith('anabasis-') else f'{r[0]} {r[1]}', r[2].split('#')[0]].append(r[7])
+        if r[7] == 'added' and 'add' not in k: bad.append(('added without a line in mark_fixes.tsv', *r[:4]))
+        if r[7] == 'taken out' and 'drop' not in k and len(r[11]) < 10: bad.append(('taken out without a drop line or a reason in the note', *r[:3]))
+    for f in opened:
+        if f[4].strip() == f[5].strip(): bad.append(('the same reading twice', *f[:2]))
+        v = [z for w in f[1].split() for z in at_.get((f[0], w), ())]
+        if v and f[6].startswith(('no infinitive mark', 'no syntax mark')) and 'either case' not in f[6] and 'open' not in v: bad.append(('open_readings.tsv leaves it open, the register does not', *f[:2]))
+    return bad
 def unasked(rows, O=None):
     """every open infinitive of the register has its two readings in tools/open_readings.tsv"""
     O = {(r[0], w) for r in (l.split('\t') for l in open(os.path.join(R, 'tools', 'open_readings.tsv'), encoding='utf8') if l.strip() and l[0] != '#') if len(r) == 9 and all(z.strip() for z in r) for w in r[1].split()} if O is None else O
@@ -227,7 +244,7 @@ def fit(rows, texts):
         if r[7] != 'open' and '·' in r[4:6]: bad.append(('function or subject not determined', *r[:6]))
     return bad
 def stale(rows, texts): return [('CP of the data is not that of the register: run tools/infinitives.py --write', t) for t, d in texts.items() if d.get('CP', []) != understood(rows, d, t)]
-def everything(rows, texts, listed=None): bk, fi = listed or books(); USED.clear(); return missing(rows, bk, required()) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts, [z for z in more() if z[0] in bk])) + reread(rows, texts) + stale(rows, texts) + unasked(rows) + fit(rows, texts) + composition({t: texts[t] for t in bk if t in texts}, None, bk) + governed(rows, {t: texts[t] for t in bk if t in texts}, bk) + idle(decisions(), [t for t in bk if t in texts])
+def everything(rows, texts, listed=None): bk, fi = listed or books(); USED.clear(); return missing(rows, bk, required()) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts, [z for z in more() if z[0] in bk])) + reread(rows, texts) + stale(rows, texts) + unasked(rows) + journal(rows) + fit(rows, texts) + composition({t: texts[t] for t in bk if t in texts}, None, bk) + governed(rows, {t: texts[t] for t in bk if t in texts}, bk) + idle(decisions(), [t for t in bk if t in texts])
 def understood(rows, d, t): return sorted(one(d['W'], *sections(d)[r[1]], r[2]) for r in rows if r[0] == t and r[5] == 'accp' and 'aci' in r[3].split('+'))
 def problems(rows, texts, kept=None):
     """[what is wrong]; rows: the lines, texts: {name: data} of the texts that must be complete"""
@@ -239,6 +256,7 @@ def problems(rows, texts, kept=None):
         except (KeyError, ValueError) as e: bad.append(('no such word', r[:3], str(e))); continue
         seen[r[0], i] += 1; M = [c for c in d['C'] if c[0] == i and c[1] in CODES]; have = {c[1] for c in M}; say = set() if r[3] == '-' else set(r[3].split('+'))
         if 'infinitive' not in par(i): bad.append(('no infinitive', r[:3], par(i)))
+        if len(M) != len(have): bad.append(('the same mark twice', r[:4]))
         if say != have: bad.append(('the mark is not that of the text', r[:4], sorted(have)))
         if r[4] not in FU and r[4] != '·' or r[5] not in SU or r[7] not in ST: bad.append(('unknown code', r[:8])); continue
         if r[7] in ('marked before', 'added') and not say or r[7] in ('no mark', 'open', 'taken out') and say: bad.append(('status against mark', r[:8]))
@@ -248,7 +266,7 @@ def problems(rows, texts, kept=None):
         if r[7] == 'added' and 'nci' in say and (r[5] not in ('nom', 'nomp') or r[4] != 'O'): bad.append(('nci without the subject of the governing verb', r[:6]))
         if r[7] == 'no mark' and r[5] == 'acc': bad.append(('a subject in the accusative and no mark', r[:6]))
         for c in M:
-            if c[1] == 'aci' and r[5] == 'accp' and not (c[2] and all('accusative' in par(j) and d.get('R', 'P' * len(W))[j] in 'nPad' and ('pronoun' not in par(j) or d['L'][W[j][1]][0] == 'αὐτός') and d['L'][W[j][1]][0] != 'ὁ' for j in c[2])): bad.append(('accp: a word of the mark is no agreeing predicate or participle', r[:4], [W[j][0] for j in c[2]]))
+            if c[1] == 'aci' and r[5] == 'accp' and not (c[2] and all('accusative' in par(j) and d.get('R', 'P' * len(W))[j] in 'nPad' and ('pronoun' not in par(j) or d['L'][W[j][1]][0] in ('αὐτός', 'οἷος')) and d['L'][W[j][1]][0] != 'ὁ' for j in c[2])): bad.append(('accp: a word of the mark is no agreeing predicate or participle', r[:4], [W[j][0] for j in c[2]]))
         v = r[10] or (r[8] if r[8].rstrip(' ?') == r[9].rstrip(' ?') else '')   # what the readers settled; another code needs its line in infinitives_decisions.tsv
         now_ = f"{'+'.join(sorted(SHORT.get(q, q) for q in r[3].split('+')))} {r[4]} {r[5]}"   # mark, function and subject, as the answers write them
         if r[7] != 'open' and v and v.removesuffix(' ?') != now_ and not decided(kept, *r[:3], 'code', v, now_): bad.append(('two readers agree, or the third says it, and the line says something else', r[:3], r[4:6], v))
