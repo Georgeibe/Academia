@@ -191,7 +191,8 @@ def old_aci():
 def unasked(rows, O=None):
     """every open infinitive of the register has its two readings in tools/open_readings.tsv"""
     O = {(r[0], w) for r in (l.split('\t') for l in open(os.path.join(R, 'tools', 'open_readings.tsv'), encoding='utf8') if l.strip() and l[0] != '#') if len(r) == 9 and all(z.strip() for z in r) for w in r[1].split()} if O is None else O
-    return [('open in the register, not in open_readings.tsv', *r[:3]) for r in rows if r[7] == 'open' and (f'An. {r[0][-1]}.{r[1]}' if r[0].startswith('anabasis-') else f'{r[0]} {r[1]}', r[2].split('#')[0]) not in O] + [('open without the two readings in the note', *r[:3]) for r in rows if r[7] == 'open' and len(r[11]) < 25]
+    left = lambda r: r[7] == 'open' or (r[10] or r[8]).endswith('?')   # open, or the last reader leaves two readings, be it only of the subject or the governing word
+    return [('the readers differ and there is no third answer', *r[:3], r[8], r[9]) for r in rows if r[8] and r[9] and r[8] != r[9] and not r[10]] + [('open or in doubt in the register, not in open_readings.tsv', *r[:3]) for r in rows if left(r) and (f'An. {r[0][-1]}.{r[1]}' if r[0].startswith('anabasis-') else f'{r[0]} {r[1]}', r[2].split('#')[0]) not in O] + [('open without the two readings in the note', *r[:3]) for r in rows if r[7] == 'open' and len(r[11]) < 25]
 LONE = {'an_inf': ('ἄν',), 'art_inf': ('ὁ',), 'hoste_inf': ('ὥστε', 'ὡς'), 'prin': ('πρίν', 'πρότερος', 'πρότερον')}
 def fit(rows, texts):
     """do the words of the marks, their forms and their sentence members agree? Only the books of the register"""

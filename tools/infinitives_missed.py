@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Is an infinitive filed as something else, so that the register (tools/infinitives.py takes the infinitives from the cards) never asks for it? Three witnesses that do not know our cards: the tag of GLAUx for this very word, all analyses of Morpheus for the form, all of Lemming for the form.
 A list of candidates to look at in the Greek; no card is changed by it.
-  strong: GLAUx has an infinitive, or every analysis of Morpheus or of Lemming is one · by form: the form can be one (καλέσαι, κλῖναι; the Doric forms in -ην, -αν, -ων that no text of ours has are counted only)
+  strong: GLAUx has an infinitive, or every analysis of Morpheus or of Lemming is one · by form: the form can be one (καλέσαι, κλῖναι; the forms in -ην, -αν, -ων that are infinitives in Doric only, and those of ἦν, are counted; Attic -ᾶν, -ῆν are listed)
   and the other way round: a card with an infinitive where a witness has none
 usage: infinitives_missed.py TEXT… (env GLAUX, MORPHEUS, LEMDB)"""
 import collections, os, re, sqlite3, subprocess, sys, difflib, unicodedata as U
@@ -25,7 +25,8 @@ def judge(ours, glaux, morpheus, lemming, form):
     """'strong', 'form', 'doric', 'refused' or None. ours, glaux: is it an infinitive there (None: no word there)"""
     if ours: return 'refused' if glaux is False or 'no' in (morpheus, lemming) else None
     if glaux or 'only' in (morpheus, lemming): return 'strong'
-    if 'can' in (morpheus, lemming): return 'doric' if pk.base(form)[-2:] in ('ην', 'αν', 'ων') else 'form'
+    b = pk.base(form); attic = U.normalize('NFD', plain(form))[-2:] == '\u0342ν' and b[-2:] in ('αν', 'ην') and b not in {v + 'ην' for v in ('', 'εν', 'παρ', 'περι', 'μετ', 'συν', 'εξ', 'απ', 'επ', 'προσ', 'υπ', 'κατ')}   # τιμᾶν, ζῆν; not ἦν and its compounds
+    if 'can' in (morpheus, lemming): return 'doric' if b[-2:] in ('ην', 'αν', 'ων') and not attic else 'form'
 def main(T):
     TR, o, n = pk.trees(), [], collections.Counter(); D = {t: inf.data(t) for t in T}; V = witnesses(sorted({w[0] for d in D.values() for w in d['W']}))
     for t, d in D.items():

@@ -66,6 +66,9 @@ def controls(I, D, packs=1):
     for q, n in WANT.items(): put('hidden', [x for x in M if x['marks'][0][1] == q and x['id'] not in taken], many(n))
     N = [x for x in I if x['cls'] == 'N']; put('false', [x for x in N if x['near'] and not x['sbj']], many(15)); put('false', [x for x in N if not x['near'] and x['head'] in SAME and not x['sbj']], many(9))
     return K, both
+def verb_near(x, D):
+    """a governing word for a false mark: the nearest finite verb or participle of the section, before the infinitive if there is one. Without it a false mark gives itself away (independent review, 26 December 2026)"""
+    d = D[x['t']]; S = inf_sec(x); p = lambda j: d['P'][d['W'][j][2]][0] if d['W'][j][2] is not None else ''; V = [j for j in S if j != x['i'] and p(j).startswith('verb') and 'infinitive' not in p(j)]; return sorted(V, key=lambda j: (j > x['i'], abs(j - x['i'])))[:1]
 def pack(DIR, books):
     """every infinitive of the texts, with an older mark or without, goes to both readers"""
     books = list(dict.fromkeys(books)); os.makedirs(DIR, exist_ok=True); I = inventory(books); D = {t: inf.data(t) for t in books}
@@ -87,7 +90,7 @@ def pack(DIR, books):
                 o.append(f'\n## {t}.{z}\n' + numbered(D[t], z)); lo = inf.sections(D[t])[z][0]; num = lambda js: ','.join(str(j - lo + 1) for j in js) or '-'
                 for x in [x for x in I if x['t'] == t and x['sec'] == z]:
                     m = [] if x['id'] in H else [(SHORT.get(c[1], c[1]), x['near'] if x['id'] in WR and c[1] == 'aci' else c[2], c[3]) for c in x['marks']]
-                    if x['id'] in FA: m = [('aci', x['near'], [])] if x['near'] else [('nci', [], [])]
+                    if x['id'] in FA: m = [('aci', x['near'], verb_near(x, D))] if x['near'] else [('nci', [], verb_near(x, D))]
                     o.append(f"- [{x['id']}] {x['form']} · now: " + ('; '.join(f'{a} words {num(b)} governor {num(g)}' for a, b, g in m) or 'none')); k += 1; done.append(x['id'])
             open(f'{DIR}/r{r}p{p}.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); key[r]['packs'].append(k)
         if collections.Counter(done) != collections.Counter(x['id'] for x in I): sys.exit(f'reader {r}: the sheets do not hold every infinitive once')
@@ -265,7 +268,7 @@ def old(DIR, texts, packs=3):
                 d = D[x['t']]; lo = inf.sections(d)[x['sec']][0]; num = lambda js: ','.join(str(j - lo + 1) for j in js if j >= lo) or '-'
                 if (x['t'], x['sec']) != last: last = (x['t'], x['sec']); o.append(f"\n## {x['t']}.{x['sec']}\n" + numbered(d, x['sec']))
                 m = [] if x['id'] in hid else [(SHORT.get(c[1], c[1]), x['near'] if x['id'] in wrong and c[1] == 'aci' else c[2], c[3]) for c in x['marks']]
-                if x['id'] in false: m = [('aci', x['near'], [])]
+                if x['id'] in false: m = [('aci', x['near'], verb_near(x, D))]
                 o.append(f"- [{x['id']}] {x['form']} · now: " + ('; '.join(f'{c} words {num(w)} governor {num(g)}' for c, w, g in m) or 'none'))
             open(f'{DIR}/r{k}p{p + 1}.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); key[k]['packs'].append(sum(l.startswith('- [') for l in o))
         print('reader', k, 'old marks', len(U_[k]), 'hidden', len(hid), 'wrong words', len(wrong), 'foils', len(fo), 'of them with a false mark', len(false), 'packages', key[k]['packs'])
@@ -357,6 +360,7 @@ def oldtake(DIR, date):
     for i, x in I.items():
         if x['reg'][7] != 'marked before': continue
         c = T.get(i) if i in W else A[i].get(3); z = dict(c or A[i][1]); z = {**z, 'g': [], 'slip': z['g']} if slip(x, D, z) else z; old_ = now(x, D); r = list(x['reg']); lo = inf_sec(x)[0]; f = x['reg'][2]; who = 'two AI readers and a third' if c else 'two AI readers agree'
+        if not c and i not in hand and A[i].get(1) and A[i].get(2) and A[i][1]['g'] != A[i][2]['g']: z['g'] = []   # the two differ and a decision has settled it: the governing word of the register and of the mark stay
         if i in hand: h = hand[i]; z['m'] = frozenset() if h[0] == '-' else frozenset(h[0].split('+')); z['note'] = h[1]; z.update({'s': h[2]} if len(h) > 2 else {}); z.update({'w': [int(n) for n in re.findall(NUM, h[3])]} if len(h) > 3 else {}); z.update({'g': [int(h[4])]} if len(h) > 4 else {})
         if i in op:   # only the mark in question is taken away
             if len(old_['m']) > 1 and op3.get(i) not in old_['m']: sys.exit(f'open.tsv: {i} {x["form"]} has two marks, name the open one in the third field ({", ".join(sorted(old_["m"]))}): nothing is made')
