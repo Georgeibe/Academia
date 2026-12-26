@@ -4,7 +4,7 @@ The tree of GLAUx only names candidates for the statistics; no reader sees it an
 usage: infinitives_pack.py pack DIR BOOK…        DIR/inv.json, controls.json, sheets r1pN.md, r2pN.md (the readers answer in r1pN.ans.tsv …: id, mark, function, subject, words, governor, sure, note)
        infinitives_pack.py check DIR [BOOK…]     lines missing or wrong in the answers; how the controls were answered
        infinitives_pack.py third DIR             third.md with every place where the two differ or one is not sure, and planted questions (controls_third.json)
-       infinitives_pack.py take DIR              lines for tools/infinitives.tsv and tools/mark_fixes.tsv (DIR/reg.tsv, DIR/fix.tsv; DIR/open.tsv: id, the two readings; DIR/decide.tsv: id, marks, reason, where the coordinator decides by hand); nothing in the repository is written
+       infinitives_pack.py take DIR              lines for tools/infinitives.tsv and tools/mark_fixes.tsv (DIR/reg.tsv, DIR/fix.tsv; DIR/open.tsv: id, the two readings; DIR/decide.tsv: id, marks, reason and, if they change, subject and words, where the coordinator decides by hand); nothing in the repository is written
        infinitives_pack.py stat DIR              the numbers
 The tree: env GLAUX (folder with 0032-006.xml). The sheets and the seeds are the same on every run with the same data."""
 import collections, difflib, json, os, random, re, sys, unicodedata as U
@@ -125,7 +125,7 @@ def final(DIR):
     ask = re.findall(r'^- \[(.*?)\]', open(f'{DIR}/third.md', encoding='utf8').read(), re.M); miss = [k for k in ask if k not in T]; print('third reader: lines', len(T), 'missing', miss, 'planted wrong answers put right', sum('aci' in T[k]['m'] for k in P['P1']), 'and', sum('aci' not in T[k]['m'] for k in P['P2']), 'of 6 and 6')
     return I, by, D, A, T, fake, W, {k: dict(T[k], src='third') if k in W else dict(A[1][k], src='both') for k, x in by.items() if x['cls'] != 'M'}
 def take(DIR, date):
-    I, by, D, A, T, fake, W, FIN = final(DIR); reg, fixes, cnt = [], [], collections.Counter(); op = {l[0]: l[1] for l in rd(f'{DIR}/open.tsv')}; hand = {l[0]: (frozenset() if l[1] == '-' else frozenset(l[1].split('+')), l[2]) for l in rd(f'{DIR}/decide.tsv')}
+    I, by, D, A, T, fake, W, FIN = final(DIR); reg, fixes, cnt = [], [], collections.Counter(); op = {l[0]: l[1] for l in rd(f'{DIR}/open.tsv')}; hand = {l[0]: (frozenset() if l[1] == '-' else frozenset(l[1].split('+')), l[2], *l[3:]) for l in rd(f'{DIR}/decide.tsv')}
     def word(x, n):
         d = D[x['t']]['W']; a, b = inf_sec(x)[0], inf_sec(x)[-1] + 1; i = a + n - 1; f = nfc(d[i][0]); js = [j for j in range(a, b) if nfc(d[j][0]) == f]; return f if len(js) == 1 else f'{f}#{js.index(i) + 1}'
     par = lambda x, i: (lambda d, p: '' if p is None else d['P'][p][0])(D[x['t']], D[x['t']]['W'][i][2])   # a genitive that depends on the subject is no word of the mark
@@ -134,12 +134,12 @@ def take(DIR, date):
         if x['cls'] == 'M' and k not in hand and c and old - c['m']: print('the third reader too refuses an old mark:', k, x['form'], sorted(old), full(c), '| decide by hand, with a drop line')
         if x['cls'] == 'M': z = a or b; fu = z['f'] if z else {'art': 'A', 'hos': 'R', 'pri': 'T'}.get(next(iter(old)), '·'); su = z['s'] if z else '·'; st, m, note = 'marked before', old, ''
         else:
-            z = FIN[k] if k not in hand else dict(FIN[k], m=hand[k][0] | old, note=hand[k][1]); fu, su, m = z['f'], z['s'], z['m'] if k not in op else old; note = z['note'] if z['src'] == 'third' or z['sure'] == '0' else ''; new = m - old; lost = old - m
+            z = FIN[k] if k not in hand else dict(FIN[k], m=hand[k][0] | old, note=hand[k][1], **({'s': hand[k][2], 'w': [int(n_) for n_ in hand[k][3].split(',')]} if len(hand[k]) > 3 else {})); fu, su, m = z['f'], z['s'], z['m'] if k not in op else old; note = z['note'] if z['src'] == 'third' or z['sure'] == '0' or k in hand else ''; new = m - old; lost = old - m
             if lost and k not in op and k not in hand: print('an old mark refused, to be decided by hand:', k, x['form'], sorted(lost), full(z)); m = m | old
             st = 'added' if new else 'marked before' if old else 'open' if k in op else 'no mark'; note = 'open: ' + op[k] if k in op else note
             for q in sorted(new):
                 an = [j for j in z['w'] if w0(j) in ('ἄν', 'ἂν')]; w = an if q == 'an' else [j for j in z['w'] if j not in an]; w = [j for j in w if q not in ('aci', 'nci') or 'genitive' not in par(x, lo + j - 1)] or w; code = LONG.get(q, q); cnt[code] += 1
-                fixes.append('\t'.join((x['t'], x['sec'], 'add', code, word(x, n), ' '.join(word(x, j) for j in w), ' '.join(word(x, j) for j in z['g']) if q in ('aci', 'nci', 'an') else '', ('two AI readers agree' if z['src'] == 'both' else 'two AI readers and a third') + f', {date}' + (f"; {z['note']}" if z['note'] and z['src'] == 'third' else ''))))
+                fixes.append('\t'.join((x['t'], x['sec'], 'add', code, word(x, n), ' '.join(word(x, j) for j in w), ' '.join(word(x, j) for j in z['g']) if q in ('aci', 'nci', 'an') else '', ('two AI readers agree' if z['src'] == 'both' else 'two AI readers and a third') + f', {date}' + (f"; {z['note']}" if z['note'] and (z['src'] == 'third' or k in hand) else ''))))
         if k in hand and hand[k][0] < old:   # an old mark that is wrong
             m, st, note = hand[k][0], 'taken out', hand[k][1]; z = c or z; fu, su = z['f'], z['s']
             fixes += ['\t'.join((x['t'], x['sec'], 'drop', LONG.get(q, q), word(x, n), '', '', f'{note}, {date}')) for q in sorted(old - m)]
