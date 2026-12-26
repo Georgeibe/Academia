@@ -155,6 +155,7 @@ def differ(A, by, D=None):
             continue
         if not a or not b: continue
         w = [q for q, y in (('mark', a['m'] != b['m']), ('function', a['f'] != b['f']), ('subject', a['s'] != b['s']), ('not sure', '0' in (a['sure'], b['sure'])), ('words', a['m'] and a['m'] == b['m'] and set(a['w']) != set(b['w'])), ('governor', a['m'] == b['m'] and a['m'] & {'aci', 'nci'} and a['g'] != b['g'])) if y]
+        if site(x) - a['m'] or site(x) - b['m']: w.append('an old mark refused')
         if D and site(x) and 'words' not in w and amiss(x, a, b, D): w.append('words')   # an older mark that the inventory filed among the doubtful ones (ἄν near it)
         if beyond(a, b): w.append('words in another section')
         if slip(x, D, a, b): w.append('governor miscounted')
@@ -358,7 +359,7 @@ def oldtake(DIR, date):
             if q in z['m'] & old_['m'] and not fixed(x, q, D, K) and not same(x, whole(x, z['w'], D), old_['w'][q]): fix += [(i, 'drop', q, [], [], 'words: ' + (z['note'] or 'by the rule'), who), (i, 'add', q, sorted(joined(x, whole(x, z['w'], D), old_['w'][q])), z['g'][:1] or old_['g'][q], 'words: ' + (z['note'] or 'by the rule'), who)]
         for q in ('art', 'hos', 'pri'):
             if q in z['m'] & old_['m'] and gen(q, z['w']) and set(gen(q, z['w'])) != set(old_['w'][q]): fix += [(i, 'drop', q, [], [], 'the article, conjunction alone for the word of the mark', who), (i, 'add', q, gen(q, z['w']), old_['g'][q], 'the article, conjunction alone for the word of the mark', who)]
-        m = {LONG.get(q, q) for q in z['m']}; r[3] = '+'.join(sorted(m)) or '-'; r[7] = 'open' if i in op else 'marked before' if z['m'] == old_['m'] else 'taken out' if not z['m'] - old_['m'] else 'added'
+        m = {LONG.get(q, q) for q in z['m']}; r[3] = '+'.join(sorted(m)) or '-'; r[7] = 'open' if i in op else 'added' if z['m'] - old_['m'] else 'marked before' if z['m'] else 'taken out'
         n_ = z['note'] if i in W or i in hand or i in op else ''; r[11] = '; '.join(v for v in (x['reg'][11], n_) if v); reg.append('\t'.join(r))
     for i, x in I.items():
         z = (T.get(i) if i in W else A[i].get(3)) or A[i].get(1) if x['reg'][7] == 'marked before' else None

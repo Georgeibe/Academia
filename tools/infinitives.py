@@ -10,7 +10,7 @@ status    marked before · added (from this reading; the mark itself comes from 
           readings; no mark was put)
 Rules (EDITORIAL.md §15, rule 14): aci only with a subject of its own, expressed in the accusative or shown by an agreeing accusative; an accusative that is the object of the infinitive or of the governing verb makes none.
 reader1, reader2, third: mark, function, subject, ? = not sure, as answered (tools/stages/infinitives_1/ and so on; an item there is TEXT.SECTION.WORD, the word counted in its section; in the first two folders the bare number of the book of the Anabasis stands for the text)
-usage: infinitives.py [--check]   problems, exit 1 · --write   put CP into the data · --stats   the numbers · --unmarked   list of the read infinitives without a mark · --old-aci   the older aci of all texts with nothing but an adjective or participle for their words (kept in tools/stages/aci_to_check.tsv)"""
+usage: infinitives.py [--check]   problems, exit 1 · --write   put CP into the data · --stats   the numbers · --unmarked   list of the read infinitives without a mark · --suspects TEXT…   places for a further look: second subjects, cases of predicates · --old-aci   the older aci of all texts with nothing but an adjective or participle for their words (kept in tools/stages/aci_to_check.tsv)"""
 import collections, hashlib, json, os, re, sys, unicodedata
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); from token_select import one, write_all; from mark_fixes import at
 F = os.path.join(R, 'tools', 'infinitives.tsv'); BOOKS = os.path.join(R, 'tools', 'stages', 'infinitives_books.tsv'); CODES = ('aci', 'nci', 'an_inf', 'art_inf', 'hoste_inf', 'prin'); ST = {'marked before', 'added', 'no mark', 'open', 'taken out'}
@@ -21,7 +21,7 @@ def sections(d): return {f'{p[0]}.{s[0]}': (s[2][0] - 1, s[2][1]) for p in d['pa
 def books():
     """{text: (book number, folder of the answers)}, {answer file: hash}"""
     L = [l.rstrip('\n').split('\t') for l in open(BOOKS, encoding='utf8') if l.strip() and l[0] != '#']; return {r[1]: (r[2], r[3]) for r in L if r[0] == 'book'}, {r[1]: r[2] for r in L if r[0] == 'file'}
-COMPLETE = {'anabasis': 7, 'crito': 1, 'euthyphro': 1}   # works whose infinitives are all done, and the number of their books: the third anchor, for a book gone from the register and from the list at once
+COMPLETE = {'anabasis': 7, 'crito': 1, 'euthyphro': 1, 'apology': 1}   # works whose infinitives are all done, and the number of their books: the third anchor, for a book gone from the register and from the list at once
 def required(): return [f'{w}-{k}' if n > 1 else w for w, n in COMPLETE.items() for k in range(1, n + 1)]
 def missing(rows, bk, req=()):
     have = {r[0] for r in rows}; return [('a finished book has no lines in the register', t) for t in bk if t not in have] + [('not in the list of finished books', t) for t in sorted(have - set(bk))] + [('a book of a complete work is gone from the list of finished books', t) for t in req if t not in bk]
@@ -267,7 +267,32 @@ def problems(rows, texts, kept=None):
                 w = d['W'][i]
                 if w[2] is not None and 'infinitive' in d['P'][w[2]][0] and (t, i) not in seen: bad.append(('an infinitive without a line', t, s, w[0]))
     return bad
+def suspects(t):
+    """places to look at once more, where readers who agree may have missed the same thing (no errors by themselves): a second coordinated subject or predicate outside the mark; a predicate whose case does not fit the subject code"""
+    d = data(t); W, M = d['W'], d.get('R') or '?' * len(d['W']); S = sections(d); par = lambda j: d['P'][W[j][2]][0] if W[j][2] is not None else ''; lem = lambda j: d['L'][W[j][1]][0]; cl, se, c, s, o = [0] * len(W), [0] * len(W), 0, 0, []
+    for p in d['pages']:
+        for x in p[1]:   # clause and sentence of every word, by the punctuation of the text
+            pos = 0
+            for j in range(x[2][0] - 1, x[2][1] + 1):
+                q = x[1].find(W[j][0], pos) if j < x[2][1] else len(x[1]); gap = x[1][pos:q] if q >= 0 else ''; c += bool(re.search('[,.;·!—(]', gap)); s += bool(re.search('[.;·!]', gap))
+                if j < x[2][1]: cl[j], se[j] = c, s; pos = q + len(W[j][0]) if q >= 0 else pos
+    G = collections.defaultdict(list); [G[cl[j]].append(j) for j in range(len(W))]; used = {j for m in d['C'] for j in m[2]}; join = ('δέ', 'καί', 'οὐδέ', 'μηδέ', 'ἤ', 'ἀλλά', 'οὔτε', 'μήτε', 'τε', 'εἴτε')
+    for r in lines():
+        if r[0] != t: continue
+        i = one(W, *S[r[1]], r[2])
+        for m in (m for m in d['C'] if m[0] == i and m[1] in ('aci', 'nci')):
+            case, mem = ('accusative', 'S') if m[1] == 'aci' else ('nominative', 's'); found = set()
+            for k in range(cl[i] - 3, cl[i] + 4):   # a clause without a verb of its own, joined to that of the infinitive
+                g = G.get(k, [])
+                if g and se[g[0]] == se[i] and i not in g and not any(par(j).startswith('verb') and 'participle' not in par(j) for j in g) and any(lem(j) in join for j in g[:3]): found |= {j for j in g if case in par(j) and lem(j) != 'ὁ' and M[j] in mem + 'n?' and j not in m[2]}
+            found |= {j for j in range(max(0, i - 40), min(len(W), i + 40)) if se[j] == se[i] and M[j] == mem and case in par(j) and j not in used and any(lem(k) in join for k in (*range(max(0, j - 3), j), *range(j + 1, min(len(W), j + 3))))}
+            if found: o.append(('second subject or predicate?', *r[:4], spot(d, r[1], sorted(m[2])), spot(d, r[1], sorted(found))))
+        if lem(i) in ('εἰμί', 'γίγνομαι') and r[5] in ('same', 'nom', 'nomp'):
+            near = [j for j in range(max(0, i - 6), min(len(W), i + 7)) if M[j] == 'n' and cl[j] == cl[i] and 'accusative' in par(j)]
+            if near: o.append(('predicate in the accusative, subject that of the governing verb?', *r[:4], r[5], spot(d, r[1], near)))
+    return o
 def main():
+    if '--suspects' in sys.argv: [print(*x, sep='\t') for t in sys.argv[sys.argv.index('--suspects') + 1:] for x in suspects(t)]; return 0
     L = lines(); T = {t: data(t) for t in books()[0]}; C = collections.Counter
     for t, d in T.items():
         u = understood(L, d, t)
