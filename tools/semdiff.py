@@ -29,10 +29,10 @@ def view(d):
     v['meanings'] = [[lem(w)[3], lem(w)[4], (lem(w) + [''] * 7)[6], w[3:]] for w in W]
     v['section text and borders'] = [[pg[0], sc] for pg in d['pages'] for sc in pg[1]]
     for l, t in (d.get('tr') or {}).items(): v[f'translation {l}'] = t
-    v['syntax marks'] = d.get('C'); v['preposition marks'] = d.get('PC'); v['sentence members'] = d.get('R'); v['idioms'] = d.get('I')
+    v['syntax marks'] = d.get('C'); v['aci with the subject left out'] = d.get('CP'); v['preposition marks'] = d.get('PC'); v['sentence members'] = d.get('R'); v['idioms'] = d.get('I')
     v['source and review status'] = [d.get('S'), d.get('Q')]
     v['other analyses'] = [d.get(k) for k in ('AF', 'AP', 'PG', 'AC')]
-    v['other fields'] = {k: x for k, x in d.items() if k not in ('W', 'L', 'P', 'pages', 'tr', 'C', 'PC', 'R', 'I', 'S', 'Q', 'AF', 'AP', 'PG', 'AC', 'TN', 'TA', 'TX', 'AR')}; v['textual notes'] = d.get('TN'); v['sections translated by an AI'] = d.get('TA'); v['notes under a translation'] = d.get('TX')
+    v['other fields'] = {k: x for k, x in d.items() if k not in ('W', 'L', 'P', 'pages', 'tr', 'C', 'PC', 'R', 'I', 'S', 'Q', 'AF', 'AP', 'PG', 'AC', 'TN', 'TA', 'TX', 'AR', 'CP')}; v['textual notes'] = d.get('TN'); v['sections translated by an AI'] = d.get('TA'); v['notes under a translation'] = d.get('TX')
     return v
 def count(a, b):
     if isinstance(a, dict) and isinstance(b, dict): return sum(a.get(k) != b.get(k) for k in set(a) | set(b))
@@ -112,6 +112,9 @@ def main():
                 elif k == 'sections translated by an AI':      # declared one by one in tools/tr_added.tsv
                     from provenance_tables import added
                     if (new.get('TA') or {}) != added(t): bad.append((t, k))
+                elif k == 'aci with the subject left out':     # made from the register, tools/infinitives.tsv
+                    import infinitives as I_
+                    if (new.get('CP') or []) != I_.understood(I_.lines(), new, t): bad.append((t, k))
                 elif k not in DERIVED and k not in KEYED: bad.append((t, k))
             if t not in work and set(r) - {'other analyses'} | {k for k in r if k == 'other analyses' and old.get('AC') != new.get('AC')}:
                 ctx = ctx or K.Ctx(ref); q = K.compare(t, old, new, ctx); bad += [(t, *x[1:]) for x in q['bad']]     # word by word: token_changes.tsv

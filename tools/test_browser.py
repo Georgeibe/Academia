@@ -242,6 +242,15 @@ async def features(b, vw, name):
         if await pg.locator('.srce').count() != len(SRC) or await pg.locator('.srcp a[href="https://creativecommons.org/licenses/by-sa/4.0/"]').count() < 5: F(f'sources page {lang}: {await pg.locator(".srce").count()} of {len(SRC)} entries, or the licence is not linked')
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'sources page {lang}: wider than the screen')
     await pg.goto(BASE + '#'); await pg.locator('.lang [data-lang=en]').click()
+    # an aci whose subject is left out (data CP, tools/infinitives.py): the card and the syntax mode say so in three languages and name the agreeing word; an aci with its subject does not say it
+    AB = json.load(open(os.path.join(ROOT, 'data', 'anabasis-1.json'), encoding='utf8')); a_, b_ = next(x[2] for g in AB['pages'] if g[0] == 2 for x in g[1] if x[0] == 11); i0 = next(i for i in AB['CP'] if a_ <= i + 1 <= b_); i1 = next(c[0] for c in AB['C'] if c[1] == 'aci' and c[0] not in AB['CP'] and any(x[2][0] <= c[0] + 1 <= x[2][1] for g in AB['pages'] if g[0] == 2 for x in g[1]))
+    for lang, say in (('ru', 'подлежащее подразумевается'), ('ka', 'ქვემდებარე იგულისხმება'), ('en', 'subject understood')):
+        await pg.goto(BASE + '#'); await pg.locator(f'.lang [data-lang={lang}]').click(); await pg.goto(BASE + '#anabasis-1-2'); await pg.wait_for_selector('#text .w'); got = []
+        for i in (i0, i1): await pg.evaluate("i => document.querySelector(`#text [data-i='${i + 1}']`).click()", i); await pg.wait_for_timeout(400); got.append(await pg.locator('#cx').inner_text())
+        if say not in got[0] or 'ἔχοντα' not in got[0] or 'accusativus cum infinitivo' not in got[0].lower() or say in got[1] or not got[1].strip(): F(f'aci with the subject left out, {lang}: {got}')
+        await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300); await pg.locator('#sxb').click(timeout=5000); await pg.wait_for_timeout(300); tt = await pg.evaluate("i => document.querySelector(`#text [data-i='${i + 1}']`).title", i0)
+        if say not in tt: F(f'syntax mode, aci with the subject left out, {lang}: {tt!r}')
+        await pg.locator('#sxb').click(timeout=5000)
     for r in ('#laches-178', '#memorabilia-1-1'):
         await pg.goto(BASE + r); await pg.wait_for_selector('#text .w'); o = pg.locator('#tr option[value=en]')
         if not await o.is_disabled() or re.search('Lamb|Marchant|Todd', await o.inner_text()) or re.search('Lamb|Todd|translation: E. C. Marchant', await pg.content()): F(f'{r}: the withdrawn English translation is still offered')
