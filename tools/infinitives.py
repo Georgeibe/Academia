@@ -92,7 +92,7 @@ def reread(rows, texts, L=None):
     return bad
 def old_aci():
     """aci of every text whose words hold no expressed subject by their look: none at all, or only adjectives, participles, numerals and nouns filed as predicate; without those the register has settled"""
-    done = {(r[0], r[1], r[2]) for r in lines() if r[7] != 'marked before' or r[5] == 'accp'}; o = []
+    done = {(r[0], r[1], r[2]) for r in lines() if r[8] and r[9] or r[7] != 'marked before' or r[5] == 'accp'}; o = []
     for f in sorted(x for x in os.listdir(os.path.join(R, 'data')) if x.endswith('.json')):
         d = json.load(open(os.path.join(R, 'data', f), encoding='utf8'))
         if not isinstance(d, dict) or not d.get('C') or 'pages' not in d: continue

@@ -173,7 +173,6 @@ anabasis-2	5.22	drop	aci	ἀπολέσαι	ὑμᾶς	ἐξὸν	delete: ὑμ�
 anabasis-2	5.22	drop	aci	καταβῆναι	ἐμὲ#2	πιστεύων	delete: not governed by πιστεύων
 anabasis-2	5.23	add	gen_abs	παρόντων	ὑμῶν		ὑμῶν παρόντων
 anabasis-2	5.24	add	nci	λέγειν		ἔδοξε	personal ἔδοξε λέγειν
-anabasis-2	5.29	add	aci	ἔχειν	τὸ στράτευμα	ἐβούλετο	στράτευμα ἔχειν after ἐβούλετο
 anabasis-2	5.29	add	aci	εἶναι	τοὺς#1 παραλυποῦντας	ἐβούλετο	παραλυποῦντας εἶναι after ἐβούλετο
 anabasis-2	5.29	add	aci	ἰέναι	πάντας τοὺς#2 λοχαγοὺς στρατηγοὺς	ἀντέλεγόν	μὴ ἰέναι πάντας after ἀντέλεγον
 anabasis-2	5.32	add	iter_opt	ἐντυγχάνοιεν	ᾧτινι		general relative with optative, past main verb
@@ -5802,3 +5801,7 @@ anabasis-1	3.6	drop	aci	εἶναι#1			words: three predicate nouns with ὑμ�
 anabasis-1	3.6	add	aci	εἶναι#1	ὑμᾶς πατρίδα φίλους συμμάχους	νομίζω	words: three predicate nouns with ὑμᾶς (two AI readers and a third, 26 December 2026)
 anabasis-2	5.29	drop	aci	ἰέναι			a conjunction is no word of the mark (26 December 2026)
 anabasis-7	6.37	add	nci	εἶναι#1	κράτιστοι	-	νομιζόμενοι κράτιστοι εἶναι: nominative and infinitive (cards read by two AI readers and a third where they differ, 24 December 2026)
+anabasis-1	5.13	drop	aci	μεῖναι			αὐτοῦ is the adverb "there", no word of the subject (last check, AI, 26 December 2026)
+anabasis-1	5.13	add	aci	μεῖναι	τοὺς#1 ὁπλίτας	ἐκέλευσε	subject without the adverb (last check, AI, 26 December 2026)
+anabasis-2	5.29	drop	aci	ἔχειν			the attribute ἅπαν was missing (last check, AI, 26 December 2026)
+anabasis-2	5.29	add	aci	ἔχειν	ἅπαν τὸ στράτευμα	ἐβούλετο	subject with its attribute (last check, AI, 26 December 2026)
