@@ -121,7 +121,7 @@ with tempfile.TemporaryDirectory() as tmp:
         with open(os.path.join(tmp, 'tools', 'open_readings.tsv'), 'w', encoding='utf8') as f_: f_.write('\t'.join(v) + '\n')
         old, inf.R = inf.R, tmp; got.append(has(inf.unasked([['crito', '45.4', 'εἶναι', '-', 'O', 'acc', '-', 'open', '', '', '', 'open: ' + 'x' * 30]]), 'not in open_readings')); inf.R = old
 ok('a line of open_readings.tsv counts only with all its nine fields', got == [False, True, True])
-ok('another finished work may join the demand', (inf.COMPLETE.update({'ion': 1}), inf.required(), inf.COMPLETE.pop('ion'))[1] == [*(k_ for k_ in inf.required()), 'ion'])
+ok('another finished work may join the demand', (inf.COMPLETE.update({'phaedrus': 1}), inf.required(), inf.COMPLETE.pop('phaedrus'))[1] == [*(k_ for k_ in inf.required()), 'phaedrus'])
 # the whole way of another work through infinitives_pack.py, without the tree: two texts whose books and sections have the same numbers
 import contextlib, io, infinitives_pack as pk
 OW = ['memorabilia-1', 'cyropaedia-1']
@@ -143,9 +143,10 @@ with tempfile.TemporaryDirectory() as tmp:
         x = by_[i]; K_ = key_[str(n_)]
         if i in K_['hidden']: return t_ == 'none' != mk_(x)
         if i in K_['wrong']: return f"aci words {num_(x, x['near'])} " in t_ and t_ != mk_(x) and not set(x['near']) & {j for c in x['marks'] for j in c[2]}
-        if i in K_['false']: return mk_(x) == 'none' and t_ == (f"aci words {num_(x, x['near'])} governor -" if x['near'] else 'nci words - governor -')
+        if i in K_['false']: return mk_(x) == 'none' and t_ == (f"aci words {num_(x, x['near'])} governor {num_(x, pk.verb_near(x, D_))}" if x['near'] else f'nci words - governor {num_(x, pk.verb_near(x, D_))}')
         return t_ == mk_(x)
     ok('hidden marks are hidden, wrong words wrong, false marks shown, all others as in the data', all(fits_(n_, i, t_) for n_ in (1, 2) for i, t_ in shown_[n_].items()) and all(len(v) == len(by_) for v in shown_.values()))
+    ok('a false mark names a governing word like a true one', sum(shown_[n_][i].endswith('governor -') for n_ in (1, 2) for i in key_[str(n_)]['false']) <= 4 and all(inf.governs(D_[by_[i]['t']], j) for i in key_['1']['false'] for j in pk.verb_near(by_[i], D_)))
     ok('no place is a control of two kinds', all(len(set(key_[n_]['hidden']) | set(key_[n_]['wrong']) | set(key_[n_]['false'])) == sum(len(key_[n_][z]) for z in ('hidden', 'wrong', 'false')) for n_ in ('1', '2')))
     import random; ok('a small pool: fewer controls, not more common ones', [(len(a), len(b), len(c), len({*a, *b, *c})) for a, b, c in (pk.shares(list(range(n_)), 24, random.Random(1)) for n_ in (0, 1, 2, 3, 8, 60))] == [(0, 0, 0, 0), (0, 0, 0, 0), (0, 1, 1, 2), (0, 1, 1, 2), (1, 3, 3, 7), (6, 18, 18, 42)])
     def verb_(x):   # a governing word: the first verb of the section, or the last word that is one before it
@@ -193,14 +194,14 @@ def truth(x): return by_id.get(x['id']) or next((c[2] for c in x['marks'] if c[1
 def says5_(x, ws):   # an answer line as the register has it, with these words
     lo = pk.inf_sec(x)[0]; m = '+'.join(pk.SHORT.get(q, q) for q in x['reg'][3].split('+')); return '\t'.join((x['id'], m, x['reg'][4], x['reg'][5], ','.join(str(j - lo + 1) for j in ws if j >= lo), '', '1', ''))
 def cycle(differ=None, third=None, over=None, open_=()):
-    """old, oldcheck, oldthird, oldtake; differ: {id: words of reader 2}, third: {id: words}; over: {id: (marks, governor)} of all readers; open_: lines of open.tsv"""
-    says5 = lambda x, ws: '\t'.join((z[0], over[z[0]][0], z[2], z[3] if over[z[0]][0] == 'aci' else 'same', z[4], over[z[0]][1], *z[6:]) if (z := says5_(x, ws).split('\t'))[0] in (over or {}) else z)
+    """old, oldcheck, oldthird, oldtake; differ: {id: words of reader 2}, third: {id: words}; over: {id: (marks, governor[, governor of reader 2])} of all readers; open_: lines of open.tsv"""
+    says5 = lambda x, ws, two=False: '\t'.join((z[0], over[z[0]][0], z[2], z[3] if over[z[0]][0] == 'aci' else 'same', z[4], over[z[0]][2 if two and len(over[z[0]]) > 2 else 1], *z[6:]) if (z := says5_(x, ws).split('\t'))[0] in (over or {}) else z)
     inf.lines = lambda: R5; inf.data = lambda t: copy.deepcopy(X5) if t == B5 else REAL[1](t); pk._D.clear()
     try:
         with tempfile.TemporaryDirectory() as tmp:
             run(pk.old, tmp, [B5]); I5 = json.load(open(os.path.join(tmp, 'old.json'), encoding='utf8')); q_ = lambda f: re.findall(r'^- \[(.*?)\]', open(os.path.join(tmp, f), encoding='utf8').read(), re.M); w_ = lambda f, V: open(os.path.join(tmp, f), 'w', encoding='utf8').write('\n'.join(V) + '\n')
             for f in sorted(os.listdir(tmp)):
-                if f.endswith('.md'): w_(f[:-3] + '.ans.tsv', [says5(I5[k], (differ or {}).get(k, truth(I5[k])) if f[1] == '2' else truth(I5[k])) for k in q_(f)])
+                if f.endswith('.md'): w_(f[:-3] + '.ans.tsv', [says5(I5[k], (differ or {}).get(k, truth(I5[k])) if f[1] == '2' else truth(I5[k]), f[1] == '2') for k in q_(f)])
             good = 'WRONG' not in run(pk.oldcheck, tmp); run(pk.oldthird, tmp); sent = set(q_('third.md')) - {k for v in json.load(open(os.path.join(tmp, 'controls_third.json'))).values() for k in v}
             w_('third.ans.tsv', [says5(I5[k], (third or {}).get(k, truth(I5[k]))) for k in q_('third.md')]); w_('open.tsv', list(open_)); run(pk.oldtake, tmp, 'a test'); return good, sent, [l.split('\t') for l in open(os.path.join(tmp, 'oldfix.tsv'), encoding='utf8').read().split('\n') if l], [l.split('\t') for l in open(os.path.join(tmp, 'oldreg.tsv'), encoding='utf8').read().split('\n') if l]
     finally: inf.lines, inf.data = REAL; pk._D.clear()
@@ -217,6 +218,8 @@ _, sent, F5, _ = cycle({a_id: short}, {a_id: short}); ok('... he keeps the words
 x5 = LOST['apposition']; _, sent, F5, _ = cycle({x5[0]: x5[1][:1]}); ok('the readers differ in an apposition only', x5[0] in sent and made(F5, x5[0])[1] == sorted(x5[1]))
 gen5 = next(j for j in range(*inf.sections(X5)[sound[1]]) if X5['W'][j][2] is not None and 'genitive' in X5['P'][X5['W'][j][2]][0] and j not in have) if any(X5['W'][j][2] is not None and 'genitive' in X5['P'][X5['W'][j][2]][0] for j in range(*inf.sections(X5)[sound[1]])) else None
 ok('a genitive that one reader adds is no difference by the rule', gen5 is None or sid not in cycle({sid: [*have, gen5]})[1])
+ga5, gb5 = [j for j in range(*inf.sections(X5)[sound[1]]) if j != i_ and inf.governs(X5, j) and inf.spot(X5, sound[1], [j]) != sound[6]][:2]; dec5 = inf.decisions; k5 = (B5, *sound[1:3], 'governor', f'{inf.spot(X5, sound[1], [ga5])} | {inf.spot(X5, sound[1], [gb5])}', sound[6]); lo5 = inf.sections(X5)[sound[1]][0]
+inf.decisions = lambda: {**dec5(), k5: 'x'}; _, sent, F5, G5 = cycle(over={sid: ('aci', str(ga5 - lo5 + 1), str(gb5 - lo5 + 1))}); inf.decisions = dec5; ok('oldtake: where a decision has settled the governing word neither answer is written over it', sid not in sent and next(r[6] for r in G5 if r[1:3] == sound[1:3]) == sound[6] and not [r for r in F5 if r[1] == sound[1] and r[4] == sound[2]])
 # two marks on one word: one of them open, one of them refused; a governing word corrected; the wording of the status
 row5 = next(r for r in R5 if r[1:3] == sound[1:3]); keep5 = row5[3], len(X5['C']); X5['C'].append([i_, 'an_inf', [i_], []]); row5[3] = 'aci+an_inf'; of = lambda F_, G_: ([r[2:4] for r in F_ if r[1] == sound[1] and r[4] == sound[2]], [(r[3], r[7]) for r in G_ if r[1:3] == sound[1:3]])
 _, _, F5, G5 = cycle(open_=[f'{sid}\tone; or the other\taci']); ok('oldtake: only the open one of two marks is taken away', of(F5, G5) == ([['drop', 'aci']], [('an_inf', 'marked before')]) and next(r[11] for r in G5 if r[1:3] == sound[1:3]).count('open: one') == 1)
@@ -231,7 +234,9 @@ row5[11:] = ['open: one; or the other']; _, _, _, G5 = cycle(open_=[f'{sid}\tone
 # the rule itself, and the standing comparison of the saved answers with the words of the data
 def words5(t, sec, s_): d = T[t]; a, b = inf.sections(d)[sec]; js = [next(j for j in range(a, b - 1) if [w_[0] for w_ in d['W'][j:j + s_.count(' ') + 1]] == s_.split())]; js = range(js[0], js[0] + s_.count(' ') + 1); return ' '.join(d['W'][j][0] for j in inf.rule(d, js))
 ok('the rule: prepositional phrases and genitives out, articles and attributes in', [words5(*v) for v in (('anabasis-7', '3.46', 'τοὺς εἰς τριάκοντα ἔτη'), ('anabasis-1', '5.8', 'τοὺς περὶ αὐτὸν Πέρσας τοὺς κρατίστους'), ('anabasis-7', '1.20', 'οἱ ἐν τῇ ἀκροπόλει'), ('anabasis-7', '2.22', 'Τήρης ὁ τούτου πρόγονος'))] == ['τοὺς', 'τοὺς Πέρσας τοὺς κρατίστους', 'οἱ', 'Τήρης ὁ πρόγονος'] and words5('crito', '51.5', 'τὸν μὴ πειθόμενον') == 'τὸν πειθόμενον')
-ok('no difference between saved answers and data is left without a decision', inf.composition(T) == [])
+ok('no difference between saved answers and data is left without a decision', inf.composition(T) == []); ok('the finished works', inf.COMPLETE == {'anabasis': 7, 'crito': 1, 'euthyphro': 1, 'apology': 1, 'laches': 1, 'ion': 1})
+OP_ = [r for r in L if r[0] == 'ion' and r[8] == r[9] and not r[10]][0]; ok('two answers that differ in anything, and no third', has(inf.unasked([r if r[:3] != OP_[:3] else r[:9] + ['- E same'] + r[10:] for r in L]), 'no third answer'))
+ok('a place left in doubt belongs into open_readings.tsv, whatever its status', has(inf.unasked([r if r[:3] != OP_[:3] else r[:8] + [r[8] + ' ?', r[9] + ' ?'] + r[10:] for r in L]), 'in doubt in the register'))
 def cut(t, sec, w, q, out): d = copy.deepcopy(T[t]); i = inf.one(d['W'], *inf.sections(d)[sec], w); c = next(c for c in d['C'] if c[0] == i and c[1] == q); c[2] = [j for j in c[2] if d['W'][j][0] not in out]; return {**T, t: d}
 for v in (('anabasis-7', '3.29', 'ὀρέξαι', 'aci', ('τὸν',)), ('anabasis-2', '5.6', 'παύεσθαι', 'aci', ('τοιαύτας',)), ('anabasis-5', '2.18', 'ἀνειπεῖν', 'aci', ('τὸν', 'κήρυκα'))): ok(f'... {v[4]} lost at {v[1]} is noticed, by everything() too', has(inf.composition(cut(*v)), 'not those the readers settled') and (v[1] != '5.6' or has(inf.everything(L, cut(*v)), 'not those the readers settled')))
 ok('a difference with a reason is accepted only while it is one', has(inf.composition(T, kept={}), 'not those the readers settled') and has(inf.composition(T, kept={(B5, '1.1', 'x', 'aci', 'y'): 'z'}), 'that nothing needs'))
@@ -329,6 +334,24 @@ def suspect(t, d): old_ = inf.data; inf.data = lambda x_: d if x_ == t else old_
 for v in (('anabasis-1', '7.1', 'ἡγεῖσθαι', 'aci', ('Μένωνα', 'τὸν', 'Θετταλὸν')), ('anabasis-7', '1.39', 'εἶναι#1', 'aci', ('Ξενοφῶντα',)), ('anabasis-3', '5.12', 'εἶναι', 'nci', ('ἔργον', 'ἀδύνατον')), ('euthyphro', '9.5', 'εἶναι', 'aci', ('ἐναντίον', 'ἀνόσιον')), ('anabasis-2', '5.29', 'ἰέναι', 'aci', ('στρατηγοὺς',)), ('anabasis-4', '3.26', 'ἰέναι', 'aci', ('ἐνωμοτάρχους',)), ('anabasis-6', '2.10', 'εἶναι#1', 'aci', ('Ἀχαιούς',)), ('anabasis-7', '7.18', 'ἀπιέναι', 'aci', ('ἡμᾶς',)), ('anabasis-3', '2.10', 'εἶναι', 'aci', ('συμμάχους',)), ('anabasis-2', '5.29', 'πιστεύειν', 'aci', ('λοχαγοὺς', 'στρατηγοὺς'))):
     ok(f'the search finds the second subject that a mark lacks: {v[:3]}', any(x_[2:4] == v[1:3] for x_ in suspect(v[0], cut(*v)[v[0]])) and not any(x_[2:4] == v[1:3] for x_ in inf.suspects(v[0])))
 ok('the search names a predicate in the accusative where the subject is that of the governing verb', any(x_[0].startswith('predicate in the accusative') and x_[2:4] == ('40.1', 'εἶναι') for x_ in inf.suspects('apology')))
+# the governing word of every kind of infinitive (work on the Laches and the Ion, 26 December 2026)
+ok('differ: another governing word is a question whatever the mark', all(sent('N', z_(m_, [2], [3], f_), z_(m_, [2], [4], f_)) == ['governor'] for m_, f_ in (([], 'C'), (['art'], 'A'), (['hos'], 'R'), (['pri'], 'T'), (['an'], 'O'), (['aci'], 'O'), ([], 'E'))) and sent('N', z_(['art'], [2], [3], 'A'), z_(['art'], [2], [], 'A')) == ['governor'])
+ok('... also for an older mark', all('governor' in df(dict(a_, m=frozenset(m_)), dict(a_, m=frozenset(m_), g=[ne('ὅσιον#1')]), {**xe, 'marks': [[xe['i'], l_, [], []]]}) for a_ in [an_()] for m_, l_ in ((['art'], 'art_inf'), (['hos'], 'hoste_inf'))))
+GX = [z for z in inf.more() if z[0] in inf.books()[0] and z[2] != 'infinitives_6']; g6 = inf.governed(L, T, extra=GX); two_ = [z for z in g6 if 'nobody decided' in z[0]]
+ok(f'two readers name different words and nobody has decided: each is named ({len(two_)}), also where one names none', len(two_) == 53 and {z[1] for z in two_} > {'anabasis-1', 'crito', 'apology'} and any('-' in z[-2:] for z in two_)); ok('... a third reader settles them', inf.governed(L, T) == [])
+z1 = two_[0]; kd_ = {**KD, (*z1[1:4], 'governor', f'{z1[-2]} | {z1[-1]}', z1[4]): 'x'}; ok('... or a decision with both words and the one taken', z1[1:4] not in [z[1:4] for z in inf.governed(L, T, extra=GX, kept=kd_) if 'nobody' in z[0]] and z1[1:4] in [z[1:4] for z in inf.governed(L, T, extra=GX, kept={**KD, (*z1[1:4], 'governor', 'a | b', z1[4]): 'x'}) if 'nobody' in z[0]])
+rO = next(r for r in L if r[:3] == ['crito', '49.3', 'ποιεῖν#1']); iO = inf.one(TC['W'], *SC['49.3'], 'ποιεῖν#1'); xO = dict(t='crito', sec='49.3', i=iO, reg=rO[:10] + ['', ''], marks=[c for c in TC['C'] if c[0] == iO]); gO = inf.one(TC['W'], *SC['49.3'], 'διαφέρει') - SC['49.3'][0] + 1
+aO = lambda g: dict(m=frozenset({'art'}), f=rO[4], s=rO[5], w=[1], g=g, sure='1', note=''); oO = lambda a, b, **k: pk.olddiffer({'k': xO}, {'crito': TC}, {'k': {1: aO(a), 2: aO(b), **k}}).get('k', []); _dec = inf.decisions
+ok('olddiffer: another governing word of an older mark is asked too, whatever the mark; the same one, or a place with a third reader, is not', oO([gO], [gO + 1]) == ['governor'] == oO([gO], []) and oO([gO], [gO]) == [] and pk.olddiffer({'k': xO}, {'crito': TC}, {'k': {1: aO([gO]), 2: aO([]), 3: aO([gO])}}) == {})
+inf.decisions = lambda: {('crito', '49.3', 'ποιεῖν#1', 'governor', 'διαφέρει | -', rO[6]): 'x'}; o1, o2 = oO([gO], []), oO([], [gO]); inf.decisions = _dec; ok('... nor one that a decision settles, and only for its two words', o1 == [] and o2 == ['governor'])
+def govmark(t, sec, w, q, g): d = copy.deepcopy(T[t]); i = inf.one(d['W'], *inf.sections(d)[sec], w); next(c for c in d['C'] if c[0] == i and c[1] == q)[3][:] = g(inf.sections(d)[sec][0], i); return {**T, t: d}
+for v in (('anabasis-4', '5.19', 'διελθεῖν', 'prin'), ('anabasis-4', '2.27', 'ἀποφεύγειν', 'hoste_inf'), ('anabasis-6', '1.18', 'ὑστερίζειν', 'an_inf'), ('crito', '49.3', 'ποιεῖν#1', 'art_inf')):
+    ok(f'a mark {v[3]} may leave its governing word out, but may not name another: {v[:3]}', inf.governed(L, govmark(*v, lambda a, i: [])) == [] and has(inf.governed(L, govmark(*v, lambda a, i: [a + 1 if a + 1 != i else a + 2])), 'another governing word'))
+for v in (('anabasis-5', '3.13', 'ἐπισκευάζειν', 'aci', ('καρπούμενον',), 'second'), ('anabasis-5', '5.11', 'σκηνοῦν', 'aci', ('ἐνίους',), 'an accusative'), ('anabasis-6', '6.20', 'χρῆσθαι', 'aci', ('σὲ',), 'an accusative')):
+    ok(f'the three that the search missed before: {v[:3]}', any(x_[0].startswith(v[5]) and x_[2] == v[1] and any(w_ in x_[-1] for w_ in v[4]) for x_ in suspect(v[0], cut(*v[:5])[v[0]])) and not any(x_[0].startswith(v[5]) and x_[2] == v[1] and any(w_ in x_[-1] for w_ in v[4]) for x_ in inf.suspects(v[0])))
+import infinitives_missed as im
+ok('an infinitive filed as something else: what makes a candidate', [im.judge(*v) for v in ((False, None, 'can', 'can', 'ἐᾶν'), (False, False, 'can', 'can', 'ζῆν'), (False, False, 'no', 'can', 'ἦν'), (False, False, 'can', 'no', 'ποδῶν'), (False, True, 'can', 'can', 'καλέσαι'), (False, False, 'only', 'no', 'x'), (False, None, 'no', 'only', 'x'), (False, False, 'can', 'no', 'κλῖναι'), (False, False, 'can', 'no', 'δίκην'), (False, False, 'no', 'unknown', 'x'), (True, False, 'can', 'can', 'x'), (True, True, 'only', 'no', 'x'), (True, None, 'can', 'unknown', 'x'))] == ['form', 'form', 'doric', 'doric', 'strong', 'strong', 'strong', 'form', 'doric', None, 'refused', 'refused', None])
+ok('... the form as the dictionaries have it', im.beta('καλέσαί') == im.beta('καλέσαι') == 'kale/sai' and im.beta('εἶναί') == 'ei)=nai' and im.beta('τιμὰν') == 'tima/n' and im.say([True, False]) == 'can' and im.say([]) == 'unknown')
 # controls for a text without tree and sentence members, and for a large work
 with tempfile.TemporaryDirectory() as tmp:
     pk.trees = lambda: {}; pk._D.clear(); run(pk.pack, tmp, ['cherny-1', 'cherny-1']); kc = json.load(open(os.path.join(tmp, 'controls.json'))); ok('a text without sentence members has false marks among the questions, a text named twice stands once', len(kc['1']['false']) > 5 and len(kc['1']['packs']) == len({f for f in os.listdir(tmp) if f.startswith('r1p')}))
