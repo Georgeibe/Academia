@@ -42,4 +42,7 @@ P = [w for w in W if not w[3].endswith('neuter')]; ok(f'the personal cards of th
 L = {h[0]: h for h in json.load(open(os.path.join(va.R, 'data', 'lexicon.json'), encoding='utf8'))['h']}
 ok('the headword line says what there is: -τέος, α, ον or -τέον', [l for l, x in K.items() if L[l][1] != (l + ', α, ον' if x[3] in ('found', 'possible') else l[:-1] + 'ν')] == [])
 ok('a word that is only impersonal has no meaning "to be …"', [l for l, x in K.items() if x[3] == 'none' and L[l][3].startswith('to be ')] == [])
+neg = re.compile(r"\bnot\b|\bnever\b|\bне\b|\bнельзя\b|(?<![ა-ჰ])(არ|ნუ|ვერ)(?![ა-ჰ])"); C2 = json.load(open(os.path.join(va.R, 'data', 'cherny-2.json'), encoding='utf8'))['L']
+no = lambda h: [x for x in h if isinstance(x, str) and neg.search(x)]; ok('the pattern finds a negation in three languages', [bool(no([x])) for x in ('one must not delay', 'не надо медлить', 'არ უნდა დაყოვნდეს', 'one must delay', 'надо медлить', 'უნდა დაყოვნდეს')] == [True] * 3 + [False] * 3)
+ok('μελλητέος "one must delay": the οὐ of Cherny 114.10 is no part of the meaning', no(L['μελλητέος'][3:6]) == [] and all(no(x) == [] for x in C2 if x[0] == 'μελλητέος') and any(x[0] == 'μελλητέος' for x in C2))
 print(f'verbal adjectives: {n} cases; FAIL: {bad}'); sys.exit(1 if bad else 0)

@@ -485,6 +485,7 @@ const CXT = {
   ru: {
     head: 'Конструкция', mem: 'Связанные слова', gov: 'Зависит от', show: 'Показать конструкцию', hide: 'Скрыть конструкцию',
     auto: 'Определено автоматически по синтаксическому разбору; возможны ошибки.',
+    und: 'подлежащее подразумевается', undw: 'Подлежащего при инфинитиве нет; что оно мыслится в аккузативе, видно по согласованному с ним сказуемому или причастию:',
     c: {
       aci: ["Винительный с инфинитивом", "accusativus cum infinitivo", "Подлежащее инфинитива, если оно не совпадает с подлежащим главного глагола, стоит в винительном. Оборот обычно зависит от глагола речи, мысли, желания или приказа либо от δεῖ, χρή и переводится придаточным: «что…», «чтобы…»."],
       nci: ['Именительный с инфинитивом', 'nominativus cum infinitivo', 'Подлежащее инфинитива то же, что у управляющего глагола (δοκεῖ «кажется», λέγεται «говорят»), поэтому оно и именная часть стоят в именительном: «он, кажется, …», «говорят, что он …».'],
@@ -511,6 +512,7 @@ const CXT = {
   en: {
     head: 'Construction', mem: 'Related words', gov: 'Depends on', show: 'Show construction', hide: 'Hide construction',
     auto: 'Detected automatically from the syntactic parse; errors are possible.',
+    und: 'subject understood', undw: 'The infinitive has no subject of its own in the text; the predicate or participle agreeing with it shows that one is understood in the accusative:',
     c: {
       aci: ["Accusative and infinitive", "accusativus cum infinitivo", "The subject of the infinitive, when it differs from that of the main verb, is in the accusative. It usually depends on a verb of saying, thinking, wishing or ordering, or on δεῖ, χρή, and is translated with “that…” or “to…”."],
       nci: ['Nominative and infinitive', 'nominativus cum infinitivo', 'The infinitive has the same subject as the governing verb (δοκεῖ “seems”, λέγεται “is said”), so subject and predicate stay in the nominative: “he seems to be…”.'],
@@ -537,6 +539,7 @@ const CXT = {
   ka: {
     head: 'კონსტრუქცია', mem: 'დაკავშირებული სიტყვები', gov: 'დამოკიდებულია', show: 'კონსტრუქციის ჩვენება', hide: 'კონსტრუქციის დამალვა',
     auto: 'განსაზღვრულია ავტომატურად სინტაქსური ანალიზით; შეცდომები შესაძლებელია.',
+    und: 'ქვემდებარე იგულისხმება', undw: 'ინფინიტივს საკუთარი ქვემდებარე არ ახლავს; რომ ის აკუზატივში იგულისხმება, ჩანს მასთან შეთანხმებული შემასმენლით ან მიმღეობით:',
   },
 };
 CXT.ka.c = {
@@ -581,7 +584,7 @@ function sxMark() {
     const f = SXF[code]; if (!f) continue;
     const q = k => box.querySelector(`[data-i="${k + 1}"]`);
     const he = q(h); if (!he) continue;
-    he.classList.add('sx', 'sx-' + f, 'sxh'); he.title = CXN[code] ? CXN[code][0] : code;
+    he.classList.add('sx', 'sx-' + f, 'sxh'); he.title = (CXN[code] ? CXN[code][0] : code) + (code === 'aci' && (D.CP || []).includes(h) ? ` (${(CXT[S.lang] || CXT.en).und})` : '');
     for (const k of m) { const e = q(k); if (e) { e.classList.add('sx', 'sx-' + f); if (!e.title) e.title = he.title; } }
   }
 }
@@ -618,10 +621,10 @@ function cxShow(id) {
   if (!D.CX) { D.CX = new Map(); for (const c of D.C || []) { if (!D.CX.has(c[0])) D.CX.set(c[0], []); D.CX.get(c[0]).push(c); } }
   cxCur = D.CX.get(id - 1) || [];
   const X = CXT[S.lang] || CXT.en, words = ks => ks.map(k => D.W[k][0]).join(' ');
-  $('cx').innerHTML = cxCur.map(([, code, m, g]) => {
-    const [name, lat, ex] = X.c[code];
-    return `<div class="cxb"><div class="cxh">${esc(X.head)}</div><div class="cxn">${esc(name)} <span class="lat">· ${esc(lat)}</span></div>
-      <div class="cxe">${esc(ex)}</div>${SXH[code] ? `<div class="cxw"><a class="hlink" href="#syntax/${SXH[code]}">${esc((SXL[S.lang] || SXL.en).ho)} →</a></div>` : ''}${m.length ? `<div class="cxw">${esc(X.mem)}: <b>${esc(words(m))}</b></div>` : ''}${g.length ? `<div class="cxw">${esc(X.gov)}: <b>${esc(words(g))}</b></div>` : ''}</div>`;
+  $('cx').innerHTML = cxCur.map(([i, code, m, g]) => {
+    const [name, lat, ex] = X.c[code], und = code === 'aci' && (D.CP || []).includes(i);   // CP: aci whose subject is left out (tools/infinitives.py)
+    return `<div class="cxb"><div class="cxh">${esc(X.head)}</div><div class="cxn">${esc(name)}${und ? ` <span class="cxu">(${esc(X.und)})</span>` : ''} <span class="lat">· ${esc(lat)}</span></div>
+      <div class="cxe">${esc(ex)}</div>${SXH[code] ? `<div class="cxw"><a class="hlink" href="#syntax/${SXH[code]}">${esc((SXL[S.lang] || SXL.en).ho)} →</a></div>` : ''}${m.length ? `<div class="cxw">${esc(und ? X.undw : X.mem + ':')} <b>${esc(words(m))}</b></div>` : ''}${g.length ? `<div class="cxw">${esc(X.gov)}: <b>${esc(words(g))}</b></div>` : ''}</div>`;
   }).join('') + (cxCur.length ? `<p class="note">${esc(X.auto)}</p>` : '');
   $('cx').hidden = !cxCur.length; $('cxt').hidden = !cxCur.length;
   $('cxt').textContent = cxOn ? X.hide : X.show;

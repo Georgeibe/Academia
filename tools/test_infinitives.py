@@ -30,8 +30,33 @@ ok('status against mark', all(has(P(rows(**k)), 'status against mark') for k in 
 ok('not read by two', has(P(rows(b=(9, ''))), 'not read by two')); ok('open without the two readings', has(P(rows(b=(7, 'open'))), 'open without'))
 ok('unknown code', has(P(rows(b=(4, 'Q'))), 'unknown code')); ok('the same word twice', has(P(rows() + rows()[:1]), 'twice')); ok('a word that is not there', has(P(rows(a=(2, 'ἐλθεῖν#2'))), 'no such word'))
 ok('a word that is no infinitive', has(P(rows(b=(2, 'πόλιν'))), 'no infinitive'))
+# an accusative predicate or participle shows a subject that is left out: aci with the note accp
+B = [7, 'aci', [6], [0]]
+ok('aci with the subject left out (accp) is sound', P(rows(b=(3, 'aci'), ) [:1] + [['t', '1.1', 'λαβεῖν', 'aci', 'C', 'accp', 'βούλεται', 'added', '- C accp', '- C accp', '', '']] + rows()[2:], [A, B, N]) == [])
+ok('accp of two readers without a mark', has(P(rows(b=(5, 'accp'))), 'left out and no mark'))
+ok('accp where another mark stands (πρίν, ὥστε, article) needs no aci', not has(inf.problems([['t', '1.1', 'λαβεῖν', 'art_inf', 'A', 'accp', '-', 'marked before', '- A accp', '- A accp', '', '']], {'t': text([[7, 'art_inf', [5], []]])['t']}), 'left out'))
+# the list of finished books stands apart from the register: a book that vanishes there is an error, and the other way round
+BK = {'t': ('9', 'dir')}
+ok('a finished book is gone from the register', has(inf.missing([], BK), 'finished book has no lines'))
+ok('a book in the register that is not in the list', has(inf.missing(rows(), {}), 'not in the list of finished books'))
+ok('register and list agree', inf.missing(rows(), BK) == [])
+# the reader columns must say what the saved answers say
+AN = {('t', 3): {1: 'aci C acc', 2: 'aci C acc'}, ('t', 7): {1: '- C same', 2: '- C same'}, ('t', 10): {1: 'nci O nomp', 2: 'nci O nomp'}}
+T1 = text([A, N]); ch = lambda **k: {x: {**v, **k.get(f'w{x[1]}', {})} for x, v in AN.items()}
+ok('columns as answered', inf.unlike(rows(), T1, AN) == [])
+ok('a reader said something else', has(inf.unlike(rows(), T1, ch(w7={2: 'aci C acc'})), 'not the saved answer'))
+ok('a reader was not sure, the register is silent about it', has(inf.unlike(rows(), T1, ch(w7={1: '- C same ?'})), 'not the saved answer'))
+ok('a column without an answer', has(inf.unlike(rows(), T1, {k: v for k, v in AN.items() if k[1] != 7}), 'not the saved answer'))
+ok('an answer without a line', has(inf.unlike(rows()[:2], T1, AN), 'answer without a line'))
+ok('an answer of the third reader left out', has(inf.unlike(rows(), T1, ch(w10={3: '- O imp'})), 'not the saved answer'))
 # the real register
-L = inf.lines(); T = {t: inf.data(t) for t in dict.fromkeys(r[0] for r in L)}; g = inf.problems(L, T); ok(f'the real register: {g[:3]}', g == []); ok('three books, all infinitives', list(T) == ['anabasis-1', 'anabasis-2', 'anabasis-3'] and len(L) > 900)
+L = inf.lines(); BK, FI = inf.books(); T = {t: inf.data(t) for t in BK}; g = inf.everything(L, T); ok(f'the real register: {g[:3]}', g == [])
+ok('three books at least, all infinitives', {'anabasis-1', 'anabasis-2', 'anabasis-3'} <= set(BK) and len(L) > 900)
+ok('the register without book II', has(inf.everything([r for r in L if r[0] != 'anabasis-2'], T), 'finished book has no lines'))
+ok('the list names a book of which the register has nothing', has(inf.missing(L, {**BK, 'anabasis-8': ('8', '-')}), 'finished book has no lines'))
+x = next(k for k, r in enumerate(L) if r[8] and r[9]); ok('one reader column of the real register changed', has(inf.everything(L[:x] + [L[x][:8] + ['aci S acc ?'] + L[x][9:]] + L[x + 1:], T), 'not the saved answer'))
+x = next(k for k, r in enumerate(L) if r[5] == 'accp'); ok('a settled accp turned into something else', has(inf.reread(L[:x] + [L[x][:5] + ['same'] + L[x][6:]] + L[x + 1:], T), 'second reading'))
+ok('an answer file changed since it was recorded', has(inf.files({k: '0' * 12 for k in FI}), 'changed since')); ok('an answer file that is not in the list', has(inf.files({}), 'not in the list'))
 K = {tuple(r[:3]): r for r in L}
 for k, m, s in ((('anabasis-1', '1.1', 'παρεῖναι'), 'aci', 'acc'), (('anabasis-1', '2.9', 'οἰκοδομῆσαι'), 'nci', 'nom'), (('anabasis-1', '3.11', 'εἶναι#2'), '-', 'imp'), (('anabasis-1', '6.3', 'ὑποδέχεσθαι'), '-', 'dat'), (('anabasis-3', '3.16', 'σφενδονᾶν'), '-', 'same'), (('anabasis-2', '4.3', 'μένειν'), '-', 'obj')): ok(f'{k}: {K.get(k, ["none"])[3:6]}', K.get(k) and K[k][3] == m and K[k][5] == s)
 print(f'infinitives: {n} cases; FAIL: {bad}'); sys.exit(1 if bad else 0)

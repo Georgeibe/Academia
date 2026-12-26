@@ -1,22 +1,83 @@
 #!/usr/bin/env python3
-"""Register of the infinitives (tools/infinitives.tsv; so far Anabasis I-III): every infinitive of these texts has one line, so none can lack a mark unnoticed.
+"""Register of the infinitives (tools/infinitives.tsv): every infinitive of the finished books has one line, so none can lack a mark unnoticed.
+Which books are finished stands apart from it, in tools/stages/infinitives_books.tsv, with the answer files of the readers and their hashes: a book that vanishes from the register, a changed answer file, or a reader column that is not the saved answer, is an error.
 marks     what stands in data[...]['C'] on this word: aci, nci, an_inf, art_inf, hoste_inf, prin
 function  S subject of an impersonal verb or expression (Smyth 1984-85, Goodwin 1879 §259) · C complement or object of a verb of will, power, effort, command (Smyth 1989-2000, Goodwin §260.1) ·
           O indirect discourse (Smyth 2016-22, Goodwin §260.2) · F purpose (Smyth 2008-10, Goodwin §265) · E with an adjective, adverb or noun (Smyth 2001-07, Goodwin §261) · A articular · R result · T with πρίν · B absolute (Smyth 2012) · · not asked
-subject   acc its own, in the accusative · accp left out, an accusative predicate or participle shows it · nom personal construction · nomp a nominative predicate shows it · same that of the governing verb, understood ·
+subject   acc its own, in the accusative · accp left out, an accusative predicate or participle shows it (Smyth 1978, 1980): marked aci like acc, the page adds "subject understood" (tools/infinitives.py writes the list into data[...]['CP']) · nom personal construction · nomp a nominative predicate shows it · same that of the governing verb, understood ·
           obj / dat / gen a word of the governing clause · ctx another, from the context · gnr people in general · imp none: impersonal, or a clause or infinitive · - none
 status    marked before · added (from this reading; the mark itself comes from tools/mark_fixes.tsv) · no mark (read, none of the six) · taken out (a mark that stood before was wrong; the drop line is in mark_fixes.tsv) · open (the Greek allows two
           readings; no mark was put)
-Rules (EDITORIAL.md §15, rule 14): aci only with a subject of its own in the accusative; an accusative that is the object of the infinitive or of the governing verb makes none.
-Evidence: the answers of all readers and the keys of the controls in tools/stages/infinitives_1/; report tools/stages/syntax_infinitives_1_2026-12-26.md.
-usage: infinitives.py [--check]   problems, exit 1 · --stats   the numbers · --unmarked   list of the read infinitives without a mark"""
-import collections, json, os, sys, unicodedata
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); from token_select import one
-F = os.path.join(R, 'tools', 'infinitives.tsv'); CODES = ('aci', 'nci', 'an_inf', 'art_inf', 'hoste_inf', 'prin'); ST = {'marked before', 'added', 'no mark', 'open', 'taken out'}
+Rules (EDITORIAL.md §15, rule 14): aci only with a subject of its own, expressed in the accusative or shown by an agreeing accusative; an accusative that is the object of the infinitive or of the governing verb makes none.
+reader1, reader2, third: mark, function, subject, ? = not sure, as answered (tools/stages/infinitives_1/ and so on; an item there is BOOK.CHAPTER.SECTION.WORD, the word counted in its section)
+usage: infinitives.py [--check]   problems, exit 1 · --write   put CP into the data · --stats   the numbers · --unmarked   list of the read infinitives without a mark · --old-aci   the older aci of all texts with nothing but an adjective or participle for their words (kept in tools/stages/aci_to_check.tsv)"""
+import collections, hashlib, json, os, sys, unicodedata
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); from token_select import one, write_all
+F = os.path.join(R, 'tools', 'infinitives.tsv'); BOOKS = os.path.join(R, 'tools', 'stages', 'infinitives_books.tsv'); CODES = ('aci', 'nci', 'an_inf', 'art_inf', 'hoste_inf', 'prin'); ST = {'marked before', 'added', 'no mark', 'open', 'taken out'}
 FU = dict(S='subject', C='complement or object of a verb', O='indirect discourse', F='purpose', E='with an adjective, adverb or noun', A='articular', R='result', T='πρίν', B='absolute'); SU = set('acc accp nom nomp same obj dat gen ctx gnr imp - ·'.split())
 def lines(): return [l.rstrip('\n').split('\t') for l in open(F, encoding='utf8') if l.strip() and l[0] != '#']
 def data(t): return json.load(open(os.path.join(R, 'data', t + '.json'), encoding='utf8'))
 def sections(d): return {f'{p[0]}.{s[0]}': (s[2][0] - 1, s[2][1]) for p in d['pages'] for s in p[1]}
+def books():
+    """{text: (book number, folder of the answers)}, {answer file: hash}"""
+    L = [l.rstrip('\n').split('\t') for l in open(BOOKS, encoding='utf8') if l.strip() and l[0] != '#']; return {r[1]: (r[2], r[3]) for r in L if r[0] == 'book'}, {r[1]: r[2] for r in L if r[0] == 'file'}
+def missing(rows, bk):
+    have = {r[0] for r in rows}; return [('a finished book has no lines in the register', t) for t in bk if t not in have] + [('not in the list of finished books', t) for t in sorted(have - set(bk))]
+def sets(bk): return sorted({f for _, f in bk.values()})
+def on_disk(f): return sorted(x for x in os.listdir(os.path.join(R, 'tools', 'stages', f)) if x.endswith(('.ans.tsv', '.json', '.md')))
+def files(listed):
+    """the answer files against the hashes of the list"""
+    now = {f'{f}/{x}': hashlib.sha256(open(os.path.join(R, 'tools', 'stages', f, x), 'rb').read()).hexdigest()[:12] for f in sorted(set(sets(books()[0])) | {k.rsplit('/', 1)[0] for k in listed}) for x in on_disk(f)}
+    return [('an answer file changed since it was recorded, or is gone', k) for k, h in listed.items() if now.get(k) != h] + [('an answer file that is not in the list', k) for k in now if k not in listed]
+def answers(bk, texts):
+    """{(text, word): {1, 2, 3: 'mark function subject[ ?]'}} from the saved files; the questions planted for the third reader are left out"""
+    A = {}; num = {n: t for t, (n, _) in bk.items()}; S = {t: sections(d) for t, d in texts.items()}
+    for f in sets(bk):
+        p = os.path.join(R, 'tools', 'stages', f); fake = {k for v in json.load(open(os.path.join(p, 'controls_third.json'), encoding='utf8')).values() for k in v}
+        for x in on_disk(f):
+            who = 3 if x.startswith('third') else int(x[1]) if x[0] == 'r' and x.endswith('.tsv') else 0
+            for l in open(os.path.join(p, x), encoding='utf8') if who else ():
+                r = l.rstrip('\n').split('\t'); b, sec, n = r[0].split('.', 1)[0], r[0].split('.', 1)[1].rsplit('.', 1)[0], int(r[0].rsplit('.', 1)[1])
+                if who == 3 and r[0] in fake: continue
+                A.setdefault((num[b], S[num[b]][sec][0] + n - 1), {})[who] = f"{'+'.join(sorted(r[1].split('+')))} {r[2]} {r[3] or '-'}{'' if r[6] == '1' else ' ?'}"
+    return A
+def unlike(rows, texts, A):
+    bad, seen = [], set()
+    for r in rows:
+        if r[0] not in texts: continue
+        try: k = (r[0], one(texts[r[0]]['W'], *sections(texts[r[0]])[r[1]], r[2]))
+        except (KeyError, ValueError): continue   # problems() names it
+        seen.add(k); a = A.get(k, {})
+        bad += [('a reader column is not the saved answer', *r[:3], f'reader {n}', c or 'nothing', a.get(n, 'nothing')) for n, c in zip((1, 2, 3), r[8:11]) if c != a.get(n, '')]
+    return bad + [('an answer without a line', *k) for k in A if k not in seen]
+def reread(rows, texts, L=None):
+    """the second reading of the subjects left out (tools/stages/infinitives_1_accp: a, b, and c where they differed): two of its readers for accp and the register must agree"""
+    p = os.path.join(R, 'tools', 'stages', 'infinitives_1_accp'); V = {}; bad = []
+    for x in 'abc':
+        for l in open(os.path.join(p, x + '.ans.tsv'), encoding='utf8') if L is None else L.get(x, []): r = l.split('\t'); V.setdefault(r[0], []).append(r[1])
+    K = {}
+    for r in rows:
+        if r[0] in texts and r[1] in sections(texts[r[0]]): a, b = sections(texts[r[0]])[r[1]]; K[f"{books()[0].get(r[0], (r[0], ''))[0]}.{r[1]}.{one(texts[r[0]]['W'], a, b, r[2]) - a + 1}"] = r
+    for k, v in V.items():
+        r = K.get(k)
+        if not r or (v.count('accp') > 1) != (r[5] == 'accp') or (v.count('aci') > 1) != (r[5] == 'acc'): bad.append(('the second reading of the subjects left out says otherwise', k, v, r and r[3:8]))
+    return bad
+def old_aci():
+    """aci of every text whose words hold no noun, pronoun, article or infinitive: only an adjective, participle or numeral; without those the register has settled"""
+    done = {(r[0], r[1], r[2]) for r in lines() if r[7] != 'marked before' or r[5] == 'accp'}; o = []
+    for f in sorted(x for x in os.listdir(os.path.join(R, 'data')) if x.endswith('.json')):
+        d = json.load(open(os.path.join(R, 'data', f), encoding='utf8'))
+        if not isinstance(d, dict) or not d.get('C') or 'pages' not in d or d.get('Csrc') == 'rules': continue
+        W = d['W']; par = lambda i: d['P'][W[i][2]][0] if W[i][2] is not None else ''; S = sections(d)
+        for i, code, m, g in d['C']:
+            if code != 'aci' or not m or not all(par(j).startswith(('adjective', 'numeral')) and d['L'][W[j][1]][0] != 'ὁ' or 'participle' in par(j) for j in m): continue
+            sec = next(s for s, (a, b) in S.items() if a <= i < b); a, b = S[sec]
+            def name(j):
+                f_ = unicodedata.normalize('NFC', W[j][0]); js = [q for q in range(a, b) if unicodedata.normalize('NFC', W[q][0]) == f_]; return f_ if len(js) == 1 else f'{f_}#{js.index(j) + 1}' if j in js else f_ + '(other section)'
+            if (f[:-5], sec, name(i)) not in done: o.append('\t'.join((f[:-5], sec, name(i), ' '.join(map(name, m)), ' '.join(map(name, g)) or '-')))
+    return o
+def everything(rows, texts): bk, fi = books(); return missing(rows, bk) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts)) + reread(rows, texts)
+def understood(rows, d, t): return sorted(one(d['W'], *sections(d)[r[1]], r[2]) for r in rows if r[0] == t and r[5] == 'accp' and 'aci' in r[3].split('+'))
 def problems(rows, texts):
     """[what is wrong]; rows: the lines, texts: {name: data} of the texts that must be complete"""
     bad, seen = [], collections.Counter()
@@ -32,9 +93,10 @@ def problems(rows, texts):
         if r[7] in ('marked before', 'added') and not say or r[7] in ('no mark', 'open', 'taken out') and say: bad.append(('status against mark', r[:8]))
         if r[7] not in ('marked before', 'taken out') and (r[4] == '·' or not r[8] or not r[9]): bad.append(('not read by two', r[:4]))
         if r[7] == 'open' and not r[11].startswith('open'): bad.append(('open without the two readings', r[:4]))
-        if r[7] == 'added' and 'aci' in say and r[5] != 'acc': bad.append(('aci without a subject of its own', r[:6]))
+        if r[7] == 'added' and 'aci' in say and r[5] not in ('acc', 'accp'): bad.append(('aci without a subject of its own', r[:6]))
         if r[7] == 'added' and 'nci' in say and (r[5] not in ('nom', 'nomp') or r[4] != 'O'): bad.append(('nci without the subject of the governing verb', r[:6]))
         if r[7] == 'no mark' and r[5] == 'acc': bad.append(('a subject in the accusative and no mark', r[:6]))
+        if r[7] == 'no mark' and r[5] == 'accp': bad.append(('a subject shown by an accusative but left out and no mark', r[:6]))
         if r[7] == 'added':
             for c in M:
                 m = [par(j) for j in c[2]]; low = [unicodedata.normalize('NFC', W[j][0]).lower() for j in c[2]]
@@ -49,11 +111,16 @@ def problems(rows, texts):
                 if w[2] is not None and 'infinitive' in d['P'][w[2]][0] and (t, i) not in seen: bad.append(('an infinitive without a line', t, s, w[0]))
     return bad
 def main():
-    L = lines(); T = {t: data(t) for t in dict.fromkeys(r[0] for r in L)}; bad = problems(L, T); C = collections.Counter
+    L = lines(); T = {t: data(t) for t in books()[0]}; C = collections.Counter
+    for t, d in T.items():
+        u = understood(L, d, t)
+        if u != d.get('CP', []) and '--write' in sys.argv: d['CP'] = u; write_all({os.path.join(R, 'data', t + '.json'): d})
+    bad = everything(L, T) + [('CP of the data is not that of the register: run tools/infinitives.py --write', t) for t, d in T.items() if d.get('CP', []) != understood(L, d, t)]
     for b in bad[:20]: print('WRONG', *b)
     if '--stats' in sys.argv:
         for code in CODES: print(f'{code:10} {sum(code in r[3].split("+") for r in L):4}')
         print('status  ', dict(C(r[7] for r in L))); print('function', {k: (v, FU.get(k, 'not asked')) for k, v in C(r[4] for r in L).most_common()}); print('subject ', dict(C(r[5] for r in L).most_common()))
+    if '--old-aci' in sys.argv: print('\n'.join(old_aci())); return 0
     if '--unmarked' in sys.argv: [print(*r[:7], sep='\t') for r in L if r[3] == '-']
     print(f'infinitives: {len(L)} in {len(T)} texts; {dict(C(r[7] for r in L))}; wrong: {len(bad)}'); return 1 if bad else 0
 if __name__ == '__main__': sys.exit(main())
