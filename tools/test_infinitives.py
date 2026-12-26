@@ -133,7 +133,7 @@ with tempfile.TemporaryDirectory() as tmp:
     def reply(k, r):   # an old mark is given back; every third unmarked infinitive with an accusative beside it is called aci, one in fifty is a difference of the readers
         x = by_[k]; lo = pk.inf_sec(x)[0]; m = {pk.SHORT.get(c[1], c[1]): [j - lo + 1 for j in c[2]] for c in x['marks']}; q = pk.near(x, D_); num = sorted(by_).index(k)
         if not m and q and num % 3 == 0 and not (r == 2 and num % 50 == 0): m = {'aci': [q[0] - lo + 1]}
-        return '\t'.join((k, '+'.join(sorted(m)) or '-', 'A' if 'art' in m else 'T' if 'pri' in m else 'R' if 'hos' in m else 'C', 'acc' if 'aci' in m else 'nom' if 'nci' in m else 'same', ','.join(str(j) for v in m.values() for j in v), '', '1', ''))
+        return '\t'.join((k, '+'.join(sorted(m)) or '-', 'A' if 'art' in m else 'T' if 'pri' in m else 'R' if 'hos' in m else 'C', 'acc' if 'aci' in m else 'nom' if 'nci' in m else 'same', ','.join(str(j) for v in m.values() for j in v), '1' if set(m) & {'aci', 'nci'} else '', '1', ''))
     import re
     asked = lambda f: re.findall(r'^- \[(.*?)\]', open(os.path.join(tmp, f), encoding='utf8').read(), re.M); put = lambda f, L_: open(os.path.join(tmp, f), 'w', encoding='utf8').write('\n'.join(L_) + '\n')
     for f in sorted(os.listdir(tmp)):
@@ -195,4 +195,14 @@ ok('no difference between saved answers and data is left without a decision', in
 def cut(t, sec, w, q, out): d = copy.deepcopy(T[t]); i = inf.one(d['W'], *inf.sections(d)[sec], w); c = next(c for c in d['C'] if c[0] == i and c[1] == q); c[2] = [j for j in c[2] if d['W'][j][0] not in out]; return {**T, t: d}
 for v in (('anabasis-7', '3.29', 'ὀρέξαι', 'aci', ('τὸν',)), ('anabasis-2', '5.6', 'παύεσθαι', 'aci', ('τοιαύτας',)), ('anabasis-5', '2.18', 'ἀνειπεῖν', 'aci', ('τὸν', 'κήρυκα'))): ok(f'... {v[4]} lost at {v[1]} is noticed, by everything() too', has(inf.composition(cut(*v)), 'not those the readers settled') and (v[1] != '5.6' or has(inf.everything(L, cut(*v)), 'not those the readers settled')))
 ok('a difference with a reason is accepted only while it is one', has(inf.composition(T, kept=set()), 'not those the readers settled') and has(inf.composition(T, kept={(B5, '1.1', 'x', 'aci', 'y')}), 'that nothing needs'))
+# a sentence that runs over the cut of a section (Crito): words are numbered on, 0, -1 … backwards and beyond the last word; FORM@SECTION in the tables
+import mark_fixes as mf, token_select as ts
+TC = inf.data('crito'); SC = inf.sections(TC); a_, b_ = SC['43.4']; xc = dict(t='crito', sec='43.4', i=a_ + 1, marks=[], reg=['crito', '43.4', 'τεθνάναι'])
+ok('the sheet numbers the words before and after the section', 'δεῖ/0' in pk.numbered(TC, '43.4') and f"{TC['W'][b_][0]}/{b_ - a_ + 1}" in pk.numbered(TC, '43.4').rsplit('(after:', 1)[1])
+ok('δεῖ of the section before, there and back', pk.wordname(xc, 0, {'crito': TC}) == 'δεῖ@43.3' and ts.at(TC['W'], SC, '43.4', 'δεῖ@43.3') == a_ - 1 and ts.at(TC['W'], SC, '43.4', 'με') == a_ + 2)
+ok('no such section, the own section named, a word that is not there', all(no(lambda: ts.at(TC['W'], SC, '43.4', w_)) for w_ in ('δεῖ@99.9', 'με@43.4', 'δεῖ@43.1')))
+ok('numbers of an answer', pk.line(['id', 'aci', 'S', 'acc', '3,0,-1', '-', '1'])['w'] == [3, 0, -1] and pk.line(['id', '-', 'S', 'acc', '2-5', '-', '1'])['g'] == []); ok('a word far away is refused', pk.near_by(xc, 0) and pk.near_by(xc, -99) and not pk.near_by(xc, -100) and not pk.near_by(xc, b_ - a_ + 100))
+z_ = lambda m, w, g: dict(m=frozenset(m), w=w, g=g); ok('marks whose words may stand beyond the cut go to the third reader', pk.beyond(z_(['hos'], [], [])) and pk.beyond(z_(['aci'], [3], [])) and not pk.beyond(z_(['aci'], [3], [0])) and not pk.beyond(z_([], [], [])))
+C2, w2 = mf.correct({**TC, 'C': []}, [['crito', '43.4', 'add', 'aci', 'τεθνάναι', 'με', 'δεῖ@43.3', 'a test']]); ok('mark_fixes.py: a governor in the section before', C2 == [[a_ + 1, 'aci', [a_ + 2], [a_ - 1]]] and w2 == []); ok('... and in no section', bool(mf.correct({**TC, 'C': []}, [['crito', '43.4', 'add', 'aci', 'τεθνάναι', 'με', 'δεῖ@43.9', 'a test']])[1]))
+ok('words of another section count only when a reader named any', pk.same(xc, [3], [3, 0]) and not pk.same(xc, [3, 0], [3]) and pk.same(xc, [3, 0], [3, 0]))
 print(f'infinitives: {n} cases; FAIL: {bad}'); sys.exit(1 if bad else 0)

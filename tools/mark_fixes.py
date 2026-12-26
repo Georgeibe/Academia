@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Hand corrections of the syntax marks of the treebank texts: tools/mark_fixes.tsv → data[...]['C']. Run after constructions.py (which rebuilds the marks from the trees); --check only verifies.
 line: text<TAB>section<TAB>add|also|drop<TAB>code<TAB>marked word<TAB>members<TAB>governor<TAB>reason.   Words as FORM, or FORM#n (n-th in the section) where the section has the form more than once: without #n such a line is refused. Members separated by a space. The study texts have tools/syntax_review.tsv instead.
+A member or governor that stands in another section (the sentence runs over the cut): FORM@SECTION, FORM#n@SECTION.
 A mark is [marked word, code, members, governors].
 drop  removes the mark of this word and code; members and governors are compared when they are given ('-' = the mark has none). It must mean one mark, and it is refused if the word has only marks of this code with other members or governors.
 add   puts the mark there. It never replaces: if the word has another mark of the same code, a drop line for that one is needed.
@@ -8,7 +9,7 @@ also  the same for a second construction of the same word and code, on purpose: 
 All drops are done before all adds. Each line must be true of the data afterwards. Every line of every text is checked first; if one is wrong, no file is written."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from token_select import one, write_all
+from token_select import at, one, write_all
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F = os.path.join(R, 'tools', 'mark_fixes.tsv')
 CODES = set('aci nci art_inf an_inf prin hoste_inf hoste_ind gen_abs acc_abs tygx perc fut_ptc pot_opt final_opt iter_opt obl_opt ei_opt wish_opt unreal hort_q'.split())
 def correct(d, lines):
@@ -20,7 +21,7 @@ def correct(d, lines):
             if r[2] not in ('add', 'also', 'drop'): raise ValueError('add, also or drop')
             if r[3] not in CODES: raise ValueError(f'unknown code {r[3]}')
             if r[1] not in S: raise ValueError('no such section')
-            words = lambda s: None if not s.strip() else [] if s.strip() == '-' else sorted(one(W, *S[r[1]], x) for x in s.split())
+            words = lambda s: None if not s.strip() else [] if s.strip() == '-' else sorted(at(W, S, r[1], x) for x in s.split())
             mem, gov = words(r[5]), words(r[6]); x = (r[2], one(W, *S[r[1]], r[4]), r[3], *((mem, gov) if r[2] == 'drop' else (mem or [], gov or [])))
             if x in [y for _, y in L]: raise ValueError('the same line twice')
             L.append((r, x))

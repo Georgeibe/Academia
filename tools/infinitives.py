@@ -12,7 +12,7 @@ Rules (EDITORIAL.md §15, rule 14): aci only with a subject of its own, expresse
 reader1, reader2, third: mark, function, subject, ? = not sure, as answered (tools/stages/infinitives_1/ and so on; an item there is TEXT.SECTION.WORD, the word counted in its section; in the first two folders the bare number of the book of the Anabasis stands for the text)
 usage: infinitives.py [--check]   problems, exit 1 · --write   put CP into the data · --stats   the numbers · --unmarked   list of the read infinitives without a mark · --old-aci   the older aci of all texts with nothing but an adjective or participle for their words (kept in tools/stages/aci_to_check.tsv)"""
 import collections, hashlib, json, os, re, sys, unicodedata
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); from token_select import one, write_all
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); from token_select import at, one, write_all
 F = os.path.join(R, 'tools', 'infinitives.tsv'); BOOKS = os.path.join(R, 'tools', 'stages', 'infinitives_books.tsv'); CODES = ('aci', 'nci', 'an_inf', 'art_inf', 'hoste_inf', 'prin'); ST = {'marked before', 'added', 'no mark', 'open', 'taken out'}
 FU = dict(S='subject', C='complement or object of a verb', O='indirect discourse', F='purpose', E='with an adjective, adverb or noun', A='articular', R='result', T='πρίν', B='absolute'); SU = set('acc accp nom nomp same obj dat gen ctx gnr imp - ·'.split())
 def lines(): return [l.rstrip('\n').split('\t') for l in open(F, encoding='utf8') if l.strip() and l[0] != '#']
@@ -21,7 +21,7 @@ def sections(d): return {f'{p[0]}.{s[0]}': (s[2][0] - 1, s[2][1]) for p in d['pa
 def books():
     """{text: (book number, folder of the answers)}, {answer file: hash}"""
     L = [l.rstrip('\n').split('\t') for l in open(BOOKS, encoding='utf8') if l.strip() and l[0] != '#']; return {r[1]: (r[2], r[3]) for r in L if r[0] == 'book'}, {r[1]: r[2] for r in L if r[0] == 'file'}
-COMPLETE = {'anabasis': 7}   # works whose infinitives are all done, and the number of their books: the third anchor, for a book gone from the register and from the list at once
+COMPLETE = {'anabasis': 7, 'crito': 1}   # works whose infinitives are all done, and the number of their books: the third anchor, for a book gone from the register and from the list at once
 def required(): return [f'{w}-{k}' if n > 1 else w for w, n in COMPLETE.items() for k in range(1, n + 1)]
 def missing(rows, bk, req=()):
     have = {r[0] for r in rows}; return [('a finished book has no lines in the register', t) for t in bk if t not in have] + [('not in the list of finished books', t) for t in sorted(have - set(bk))] + [('a book of a complete work is gone from the list of finished books', t) for t in req if t not in bk]
@@ -91,7 +91,7 @@ def composition(texts, extra=None, bk=None, kept=None):
         for who, r in saved(f):
             z = place(r[0], F[f])
             if z is None or z[1] not in S.get(z[0], {}) or len(r) < 5: continue   # answers() names it
-            a = S[z[0]][z[1]][0]; k = (z[0], z[1], a + z[2] - 1); A.setdefault(k, {})[who] = (set(r[1].split('+')), [a + int(n) - 1 for n in re.findall(r'\d+', r[4])])
+            a = S[z[0]][z[1]][0]; k = (z[0], z[1], a + z[2] - 1); A.setdefault(k, {})[who] = (set(r[1].split('+')), [a + int(n) - 1 for n in re.findall(r'(?<!\d)-?\d+', r[4])])
     used = set()
     for (t, sec, i), v in A.items():
         d = texts[t]
@@ -100,7 +100,8 @@ def composition(texts, extra=None, bk=None, kept=None):
             if 3 in v and c in v[3][0]: want = has_[0]
             elif len(has_) == 2 and 3 not in v: want = has_[0] if has_[0] == has_[1] else None
             else: continue   # one reader only, or the third refused: the mark itself is the question, not its words
-            if want == {j for j in m if d['L'][d['W'][j][1]][0] != 'ἄν' and S[t][sec][0] <= j < S[t][sec][1]}: continue
+            here = lambda js: {j for j in js if S[t][sec][0] <= j < S[t][sec][1]}; m_ = {j for j in m if d['L'][d['W'][j][1]][0] != 'ἄν'}
+            if want is not None and want == (m_ if want != here(want) else here(m_)): continue   # words of another section count when the readers named any (before the Crito they could not)
             if key in kept: used.add(key); continue
             bad.append(('the words of the mark are not those the readers settled', *key[:4], w(m), w(want) if want is not None else 'the two readers differ: ' + ' | '.join(map(w, has_))))
     return bad + [('an exception of infinitives_words.tsv that nothing needs', *k) for k in kept if k[0] in texts and k not in used]
@@ -206,7 +207,8 @@ def problems(rows, texts):
         v = r[10] or (r[8] if r[8].rstrip(' ?') == r[9].rstrip(' ?') else '')   # what the readers settled; another code needs its reason in the note
         if r[7] != 'open' and v and not r[11] and v.split()[1:3] != [r[4], r[5]]: bad.append(('two readers agree, or the third says it, and the line says something else', r[:3], r[4:6], v))
         if r[6] != '-':
-            try: one(W, *S[r[1]], r[6])
+            try:
+                if par(at(W, S, r[1], r[6])).startswith(('particle', 'conjunction', 'preposition', 'definite')) or d['L'][W[at(W, S, r[1], r[6])][1]][0] in ('οὐ', 'μή', 'ὁ'): bad.append(('a particle, conjunction or article cannot govern: a word miscounted?', r[:3], r[6]))
             except ValueError: bad.append(('no such governing word', r[:3], r[6]))
         if r[7] == 'no mark' and r[5] == 'accp': bad.append(('a subject shown by an accusative but left out and no mark', r[:6]))
         if r[7] == 'added':
