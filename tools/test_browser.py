@@ -561,6 +561,9 @@ async def library_page(b, vw, name):
         for h, w in want.items():
             got = await ext(h)
             if got != w: F(f'{l} {h}: extent {got!r}, expected {w!r}')
+        # the page still says that a translation can be shown (the sentence moved from the heading to "How to read")
+        said = {'en': 'Translations can be shown under each section', 'ru': 'Перевод можно показать под каждым разделом', 'ka': 'ყოველი მონაკვეთის ქვეშ შეგიძლიათ თარგმანის ჩვენება'}[l]
+        if said not in await pg.evaluate("document.getElementById('app').innerText"): F(f'{l}: the start page no longer says that translations can be shown')
     sub = await pg.evaluate("[...document.querySelectorAll('.tocsub span:last-child')].map(x => x.textContent)")
     if sub != ['18 сочинений', '6 сочинений'] and NREAD == 24: F(f'ru: numbers of works {sub}')
     pl = re.search(r"const plRu = (.*?);\n", app)
@@ -593,6 +596,14 @@ async def library_page(b, vw, name):
     except Exception:
         F('a click on the first row does not open the text')
     for e in errs: F(f'JS error: {e[:200]}')
+    await ctx.close()
+    # the icons are an ornament: if js/icons.js does not arrive, the list is still there
+    ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]})
+    await ctx.route('**/js/icons.js*', lambda r: r.abort())
+    pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.goto(BASE); await pg.wait_for_timeout(1500)
+    rows = await pg.locator('.tocrow').count()
+    if rows != NREAD or errs: F(f'without js/icons.js: {rows} rows of {NREAD}, errors {[e[:80] for e in errs]}')
     await ctx.close()
 
 async def main():

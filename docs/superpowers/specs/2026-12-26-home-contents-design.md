@@ -14,8 +14,8 @@ every work is one tap away and has its own small picture.
   Xenophon (`7 books`, `9 chapters`, `34 sections`). The whole row is the link to the work.
 - The step "choose an author first" is gone.
 - Phone: one column. Wide screen: two columns, read down then across.
-- The heading of the page is smaller and its text is one sentence; the other two sentences already stand in
-  "How to read". "Continue reading", the two tabs and the tab "Study materials" stay as they are.
+- The heading of the page is smaller and its text is one sentence. Of the other two, the one on tense colours
+  already stands in "How to read"; the one on translations is moved there. "Continue reading", the two tabs and the tab "Study materials" stay as they are.
 - Icons are line drawings in the colour of the text, so they follow the light and the dark theme.
 
 ## Rules

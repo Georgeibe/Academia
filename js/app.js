@@ -140,7 +140,7 @@ const T = {
     tagline: 'Ancient Greek, word by word', lib_h: 'Read Ancient Greek, word by word',
     lib_p: 'Tap any word to see its dictionary form, meaning and full parsing.',
     open: 'Read', soon: 'Coming soon', how_h: 'How to read',
-    how_p: 'Underlined words are finite verbs; participles and infinitives have their own markings (bold italic and dotted underline by default — you can change them with the ⚙ button). The colour shows the tense; tap a colour to switch it off. Use the language switch at the top for English or Russian meanings.',
+    how_p: 'Underlined words are finite verbs; participles and infinitives have their own markings (bold italic and dotted underline by default — you can change them with the ⚙ button). The colour shows the tense; tap a colour to switch it off. Use the language switch at the top for English or Russian meanings. Translations can be shown under each section.',
     decl: ['', '1st declension', '2nd declension', '3rd declension'], decl_att: '2nd declension, Attic', like: 'like', stem: 'stem in', gend: { m: 'masculine', f: 'feminine', n: 'neuter', mf: 'masculine or feminine' }, par: 'Declension table', unpar: 'Hide table', cases: ['Nom.', 'Gen.', 'Dat.', 'Acc.', 'Voc.'], sg: 'Singular', pl: 'Plural', du: 'Dual', recon: 'Grey forms are not found in the corpus and are reconstructed from the pattern.',
     fs: 'Text size', fsDn: 'Smaller text', fsUp: 'Larger text',
     marks: 'Marking of participles and infinitives', ptc: 'Participles', inf: 'Infinitives', sty: { bi: 'bold italic', it: 'italic', dot: 'dotted underline', dash: 'dashed underline', wavy: 'wavy underline', dbl: 'double underline', over: 'line above', box: 'frame', strike: 'strikethrough' },
@@ -169,7 +169,7 @@ const T = {
     tagline: 'Древнегреческий, слово за словом', lib_h: 'Читайте по-древнегречески, слово за словом',
     lib_p: 'Нажмите на любое слово, чтобы увидеть его словарную форму, значение и полный разбор.',
     open: 'Читать', soon: 'Скоро', how_h: 'Как читать',
-    how_p: 'Подчёркнуты личные формы глагола; у причастий и инфинитивов своё обозначение (по умолчанию жирный курсив и пунктирное подчёркивание — его можно поменять кнопкой ⚙). Цвет показывает время; нажмите на цвет, чтобы его отключить. Переключатель языка вверху меняет значения слов на английские или русские.',
+    how_p: 'Подчёркнуты личные формы глагола; у причастий и инфинитивов своё обозначение (по умолчанию жирный курсив и пунктирное подчёркивание — его можно поменять кнопкой ⚙). Цвет показывает время; нажмите на цвет, чтобы его отключить. Переключатель языка вверху меняет значения слов на английские или русские. Перевод можно показать под каждым разделом.',
     decl: ['', 'I склонение', 'II склонение', 'III склонение'], decl_att: 'II аттическое склонение', like: 'как', stem: 'основа на', gend: { m: 'муж. р.', f: 'жен. р.', n: 'ср. р.', mf: 'муж. или жен. р.' }, par: 'Парадигма', unpar: 'Скрыть парадигму', cases: ['Им.', 'Род.', 'Дат.', 'Вин.', 'Зват.'], sg: 'Ед. ч.', pl: 'Мн. ч.', du: 'Дв. ч.', recon: 'Серым — формы, которых нет в корпусе; они восстановлены по образцу.',
     fs: 'Размер шрифта', fsDn: 'Мельче', fsUp: 'Крупнее',
     marks: 'Обозначение причастий и инфинитивов', ptc: 'Причастия', inf: 'Инфинитивы', sty: { bi: 'жирный курсив', it: 'курсив', dot: 'пунктир снизу', dash: 'штрихи снизу', wavy: 'волна снизу', dbl: 'двойная линия', over: 'линия сверху', box: 'рамка', strike: 'зачёркивание' },
@@ -198,7 +198,7 @@ const T = {
     tagline: 'ძველი ბერძნული, სიტყვა-სიტყვით', lib_h: 'იკითხეთ ძველბერძნულად, სიტყვა-სიტყვით',
     lib_p: 'დააჭირეთ ნებისმიერ სიტყვას და ნახავთ მის ლექსიკონურ ფორმას, მნიშვნელობასა და სრულ გრამატიკულ ანალიზს.',
     open: 'კითხვა', soon: 'მალე', how_h: 'როგორ ვიკითხოთ',
-    how_p: 'ხაზგასმულია ზმნის პირიანი ფორმები; მიმღეობებსა და ინფინიტივებს საკუთარი აღნიშვნა აქვთ (ნაგულისხმევად მუქი დახრილი და წერტილოვანი ხაზი — შეგიძლიათ შეცვალოთ ⚙ ღილაკით). ფერი დროს აჩვენებს; ფერზე დაჭერით მას გამორთავთ.',
+    how_p: 'ხაზგასმულია ზმნის პირიანი ფორმები; მიმღეობებსა და ინფინიტივებს საკუთარი აღნიშვნა აქვთ (ნაგულისხმევად მუქი დახრილი და წერტილოვანი ხაზი — შეგიძლიათ შეცვალოთ ⚙ ღილაკით). ფერი დროს აჩვენებს; ფერზე დაჭერით მას გამორთავთ. ყოველი მონაკვეთის ქვეშ შეგიძლიათ თარგმანის ჩვენება.',
     decl: ['', 'I ბრუნება', 'II ბრუნება', 'III ბრუნება'], decl_att: 'II ატიკური ბრუნება', like: 'როგორც', stem: 'ფუძე', gend: { m: 'მამრ.', f: 'მდედრ.', n: 'საშ.', mf: 'მამრ. ან მდედრ. სქ.' }, par: 'პარადიგმა', unpar: 'პარადიგმის დამალვა', cases: ['სახ.', 'ნათ.', 'მიც.', 'ბრალდ.', 'წოდ.'], sg: 'მხ.', pl: 'მრ.', du: 'ორობ.', recon: 'ნაცრისფრად — კორპუსში დაუდასტურებელი, ნიმუშით აღდგენილი ფორმები.',
     fs: 'შრიფტის ზომა', fsDn: 'უფრო პატარა', fsUp: 'უფრო დიდი',
     marks: 'მიმღეობებისა და ინფინიტივების აღნიშვნა', ptc: 'მიმღეობები', inf: 'ინფინიტივები', sty: { bi: 'მუქი დახრილი', it: 'დახრილი', dot: 'წერტილოვანი ხაზი', dash: 'წყვეტილი ხაზი', wavy: 'ტალღოვანი ხაზი', dbl: 'ორმაგი ხაზი', over: 'ხაზი ზემოთ', box: 'ჩარჩო', strike: 'გადახაზვა' },
@@ -275,13 +275,14 @@ const plRu = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 1
 const AUTHX = { en: { works: n => `${n} ${n === 1 ? 'work' : 'works'}` }, ru: { works: n => `${n} ${plRu(n, 'сочинение', 'сочинения', 'сочинений')}` }, ka: { works: n => `${n} თხზულება` } };
 // what a row shows on the right: the Stephanus range (x.range), the number of books, or of chapters or sections (x.n, counted in x.unit)
 const extent = x => { const u = x.unit && t().units[x.unit.en.toLowerCase()]; return x.range || (x.books ? t().units.book(nBooks(x)) : x.n && u ? u(x.n) : ''); };
+const ico = id => typeof icon === 'function' ? icon(id) : '<svg class="ic" aria-hidden="true"></svg>';   // js/icons.js did not arrive: an empty place, the list stays
 function toc() {
   const X = AUTHX[S.lang] || AUTHX.en;
   const au = [...new Set(TEXTS.filter(x => !x.study).map(x => x.author.en))];
   return `<div class="tocs">${au.map(a => { const ws = TEXTS.filter(x => !x.study && x.author.en === a), x = ws[0];
     return `<section class="toc"><h2>${esc(AUTHGR[a] || x.author[S.lang])}</h2>
       <p class="tocsub"><span>${esc((AUTHN[a] || x.author)[S.lang])}</span><span>${esc(X.works(ws.length))}</span></p>
-      <div class="toclist">${ws.map(w => `<a class="tocrow${ready(w) ? '' : ' soon'}" href="${href(w, 1)}">${icon(w.id)}<span class="tt"><b>${esc(w.gr.replace(/\s*\[.*\]$/, ''))}</b><span>${esc(w.title[S.lang])}</span></span><span class="ext">${esc(ready(w) ? extent(w) : t().soon)}</span></a>`).join('')}</div></section>`; }).join('')}</div>`;
+      <div class="toclist">${ws.map(w => `<a class="tocrow${ready(w) ? '' : ' soon'}" href="${href(w, 1)}">${ico(w.id)}<span class="tt"><b>${esc(w.gr.replace(/\s*\[.*\]$/, ''))}</b><span>${esc(w.title[S.lang])}</span></span><span class="ext">${esc(ready(w) ? extent(w) : t().soon)}</span></a>`).join('')}</div></section>`; }).join('')}</div>`;
 }
 function library() {
   D = null; text = null;
