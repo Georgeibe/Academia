@@ -2,89 +2,89 @@
 // ---------- catalogue ----------
 // A text has either one data file (file) or several books (books: number -> file).
 const TEXTS = [
-  { id: 'apology', enLabel: { en: 'English — H. N. Fowler (1914)', ru: 'Английский — Г. Н. Фаулер (1914)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1914)' }, file: 'data/apology.json', gr: 'Ἀπολογία Σωκράτους',
+  { id: 'apology', enLabel: { en: 'English — H. N. Fowler (1914)', ru: 'Английский — Г. Н. Фаулер (1914)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1914)' }, file: 'data/apology.json', range: '17a–42a', gr: 'Ἀπολογία Σωκράτους',
     title: { en: 'Apology of Socrates', ru: 'Апология Сократа', ka: 'სოკრატეს აპოლოგია' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' } },
-  { id: 'euthyphro', enLabel: { en: 'English — H. N. Fowler (1914)', ru: 'Английский — Г. Н. Фаулер (1914)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1914)' }, file: 'data/euthyphro.json', gr: 'Εὐθύφρων', title: { en: 'Euthyphro', ru: 'Евтифрон', ka: 'ევთიფრონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'euthyphro', enLabel: { en: 'English — H. N. Fowler (1914)', ru: 'Английский — Г. Н. Фаулер (1914)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1914)' }, file: 'data/euthyphro.json', range: '2a–16a', gr: 'Εὐθύφρων', title: { en: 'Euthyphro', ru: 'Евтифрон', ka: 'ევთიფრონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'crito', enLabel: { en: 'English — H. N. Fowler (1914)', ru: 'Английский — Г. Н. Фаулер (1914)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1914)' }, file: 'data/crito.json', gr: 'Κρίτων', title: { en: 'Crito', ru: 'Критон', ka: 'კრიტონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'crito', enLabel: { en: 'English — H. N. Fowler (1914)', ru: 'Английский — Г. Н. Фаулер (1914)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1914)' }, file: 'data/crito.json', range: '43a–54e', gr: 'Κρίτων', title: { en: 'Crito', ru: 'Критон', ka: 'კრიტონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — M. S. Solovyov (1903)', ru: 'Русский — М. С. Соловьёв (1903)', ka: 'რუსული — მ. სოლოვიოვი (1903)' } },
-  { id: 'phaedo', enLabel: { en: 'English — H. N. Fowler (1914)', ru: 'Английский — Г. Н. Фаулер (1914)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1914)' }, file: 'data/phaedo.json', gr: 'Φαίδων', title: { en: 'Phaedo', ru: 'Федон', ka: 'ფედონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'phaedo', enLabel: { en: 'English — H. N. Fowler (1914)', ru: 'Английский — Г. Н. Фаулер (1914)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1914)' }, file: 'data/phaedo.json', range: '57a–118a', gr: 'Φαίδων', title: { en: 'Phaedo', ru: 'Федон', ka: 'ფედონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'alcibiades', file: 'data/alcibiades.json', gr: 'Ἀλκιβιάδης α', title: { en: 'Alcibiades I', ru: 'Алкивиад I', ka: 'ალკიბიადე I' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'alcibiades', file: 'data/alcibiades.json', range: '103a–135e', gr: 'Ἀλκιβιάδης α', title: { en: 'Alcibiades I', ru: 'Алкивиад I', ka: 'ალკიბიადე I' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'hippiasmajor', enLabel: { en: 'English — H. N. Fowler (1926)', ru: 'Английский — Г. Н. Фаулер (1926)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1926)' }, file: 'data/hippiasmajor.json', gr: 'Ἱππίας μείζων', title: { en: 'Hippias Major', ru: 'Гиппий больший', ka: 'ჰიპიასი დიდი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'hippiasmajor', enLabel: { en: 'English — H. N. Fowler (1926)', ru: 'Английский — Г. Н. Фаулер (1926)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1926)' }, file: 'data/hippiasmajor.json', range: '281a–304e', gr: 'Ἱππίας μείζων', title: { en: 'Hippias Major', ru: 'Гиппий больший', ka: 'ჰიპიასი დიდი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'laches', file: 'data/laches.json', gr: 'Λάχης', title: { en: 'Laches', ru: 'Лахет', ka: 'ლაქესი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'laches', file: 'data/laches.json', range: '178a–201c', gr: 'Λάχης', title: { en: 'Laches', ru: 'Лахет', ka: 'ლაქესი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'charmides', file: 'data/charmides.json', gr: 'Χαρμίδης', title: { en: 'Charmides', ru: 'Хармид', ka: 'ქარმიდე' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'charmides', file: 'data/charmides.json', range: '153a–176d', gr: 'Χαρμίδης', title: { en: 'Charmides', ru: 'Хармид', ka: 'ქარმიდე' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'ion', file: 'data/ion.json', gr: 'Ἴων', title: { en: 'Ion', ru: 'Ион', ka: 'იონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'ion', file: 'data/ion.json', range: '530a–542b', gr: 'Ἴων', title: { en: 'Ion', ru: 'Ион', ka: 'იონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'protagoras', file: 'data/protagoras.json', gr: 'Πρωταγόρας', title: { en: 'Protagoras', ru: 'Протагор', ka: 'პროტაგორა' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'protagoras', file: 'data/protagoras.json', range: '309a–362a', gr: 'Πρωταγόρας', title: { en: 'Protagoras', ru: 'Протагор', ka: 'პროტაგორა' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'meno', file: 'data/meno.json', gr: 'Μένων', title: { en: 'Meno', ru: 'Менон', ka: 'მენონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'meno', file: 'data/meno.json', range: '70a–100c', gr: 'Μένων', title: { en: 'Meno', ru: 'Менон', ka: 'მენონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'gorgias', file: 'data/gorgias.json', gr: 'Γοργίας', title: { en: 'Gorgias', ru: 'Горгий', ka: 'გორგია' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'gorgias', file: 'data/gorgias.json', range: '447a–527e', gr: 'Γοργίας', title: { en: 'Gorgias', ru: 'Горгий', ka: 'გორგია' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'phaedrus', enLabel: { en: 'English — H. N. Fowler (1914)', ru: 'Английский — Г. Н. Фаулер (1914)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1914)' }, file: 'data/phaedrus.json', gr: 'Φαῖδρος', title: { en: 'Phaedrus', ru: 'Федр', ka: 'ფედროსი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'phaedrus', enLabel: { en: 'English — H. N. Fowler (1914)', ru: 'Английский — Г. Н. Фаулер (1914)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1914)' }, file: 'data/phaedrus.json', range: '227a–279c', gr: 'Φαῖδρος', title: { en: 'Phaedrus', ru: 'Федр', ka: 'ფედროსი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'psymposium', file: 'data/psymposium.json', gr: 'Συμπόσιον', title: { en: 'Symposium', ru: 'Пир', ka: 'ნადიმი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'psymposium', file: 'data/psymposium.json', range: '172a–223d', gr: 'Συμπόσιον', title: { en: 'Symposium', ru: 'Пир', ka: 'ნადიმი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'theaetetus', enLabel: { en: 'English — H. N. Fowler (1921)', ru: 'Английский — Г. Н. Фаулер (1921)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1921)' }, file: 'data/theaetetus.json', gr: 'Θεαίτητος', title: { en: 'Theaetetus', ru: 'Теэтет', ka: 'თეეტეტი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'theaetetus', enLabel: { en: 'English — H. N. Fowler (1921)', ru: 'Английский — Г. Н. Фаулер (1921)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1921)' }, file: 'data/theaetetus.json', range: '142a–210d', gr: 'Θεαίτητος', title: { en: 'Theaetetus', ru: 'Теэтет', ka: 'თეეტეტი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1879)', ru: 'Русский — В. Н. Карпов (1879)', ka: 'რუსული — ვ. კარპოვი (1879)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'sophist', enLabel: { en: 'English — H. N. Fowler (1921)', ru: 'Английский — Г. Н. Фаулер (1921)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1921)' }, file: 'data/sophist.json', gr: 'Σοφιστής', title: { en: 'Sophist', ru: 'Софист', ka: 'სოფისტი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'sophist', enLabel: { en: 'English — H. N. Fowler (1921)', ru: 'Английский — Г. Н. Фаулер (1921)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1921)' }, file: 'data/sophist.json', range: '216a–268d', gr: 'Σοφιστής', title: { en: 'Sophist', ru: 'Софист', ka: 'სოფისტი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1879)', ru: 'Русский — В. Н. Карпов (1879)', ka: 'რუსული — ვ. კარპოვი (1879)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'statesman', enLabel: { en: 'English — H. N. Fowler (1925)', ru: 'Английский — Г. Н. Фаулер (1925)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1925)' }, file: 'data/statesman.json', gr: 'Πολιτικός', title: { en: 'Statesman', ru: 'Политик', ka: 'პოლიტიკოსი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'statesman', enLabel: { en: 'English — H. N. Fowler (1925)', ru: 'Английский — Г. Н. Фаулер (1925)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1925)' }, file: 'data/statesman.json', range: '257a–311c', gr: 'Πολιτικός', title: { en: 'Statesman', ru: 'Политик', ka: 'პოლიტიკოსი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1879)', ru: 'Русский — В. Н. Карпов (1879)', ka: 'რუსული — ვ. კარპოვი (1879)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'parmenides', enLabel: { en: 'English — H. N. Fowler (1926)', ru: 'Английский — Г. Н. Фаулер (1926)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1926)' }, file: 'data/parmenides.json', gr: 'Παρμενίδης', title: { en: 'Parmenides', ru: 'Парменид', ka: 'პარმენიდე' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'parmenides', enLabel: { en: 'English — H. N. Fowler (1926)', ru: 'Английский — Г. Н. Фаулер (1926)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1926)' }, file: 'data/parmenides.json', range: '126a–166c', gr: 'Παρμενίδης', title: { en: 'Parmenides', ru: 'Парменид', ka: 'პარმენიდე' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental AI translation)', ru: 'Грузинский (экспериментальный перевод ИИ)', ka: 'ქართული (ხელოვნური ინტელექტის ექსპერიმენტული თარგმანი)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1879)', ru: 'Русский — В. Н. Карпов (1879)', ka: 'რუსული — ვ. კარპოვი (1879)' },
@@ -102,15 +102,15 @@ const TEXTS = [
   { id: 'memorabilia', gr: 'Ἀπομνημονεύματα', title: { en: 'Memorabilia', ru: 'Воспоминания о Сократе', ka: 'მოგონებანი სოკრატეზე' },
     author: { en: 'Xenophon', ru: 'Ксенофонт', ka: 'ქსენოფონტი' }, unit: { en: 'Chapter', ru: 'Глава', ka: 'თავი' },
     books: { 1: 'data/memorabilia-1.json', 2: 'data/memorabilia-2.json', 3: 'data/memorabilia-3.json', 4: 'data/memorabilia-4.json' }, nbooks: 4 },
-  { id: 'xapology', file: 'data/xapology.json', gr: 'Ἀπολογία Σωκράτους [πρὸς τοὺς δικαστάς]',
+  { id: 'xapology', file: 'data/xapology.json', n: 34, gr: 'Ἀπολογία Σωκράτους [πρὸς τοὺς δικαστάς]',
     title: { en: 'Apology of Socrates', ru: 'Апология Сократа', ka: 'სოკრატეს აპოლოგია' }, author: { en: 'Xenophon', ru: 'Ксенофонт', ka: 'ქსენოფონტი' },
     ruLabel: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' }, unit: { en: 'Section', ru: 'Параграф', ka: 'პარაგრაფი' } },
-  { id: 'symposium', file: 'data/symposium.json', gr: 'Συμπόσιον',
+  { id: 'symposium', file: 'data/symposium.json', n: 9, gr: 'Συμπόσιον',
     title: { en: 'Symposium', ru: 'Пир', ka: 'ნადიმი' }, author: { en: 'Xenophon', ru: 'Ксенофонт', ka: 'ქსენოფონტი' },
     ruLabel: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' }, unit: { en: 'Chapter', ru: 'Глава', ka: 'თავი' } },
-  { id: 'oeconomicus', file: 'data/oeconomicus.json', gr: 'Οἰκονομικός',
+  { id: 'oeconomicus', file: 'data/oeconomicus.json', n: 21, gr: 'Οἰκονομικός',
     title: { en: 'Oeconomicus', ru: 'Домострой', ka: 'ოიკონომიკოსი' }, author: { en: 'Xenophon', ru: 'Ксенофонт', ka: 'ქსენოფონტი' },
     ruLabel: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' }, unit: { en: 'Chapter', ru: 'Глава', ka: 'თავი' } },
@@ -138,7 +138,7 @@ const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 const T = {
   en: {
     tagline: 'Ancient Greek, word by word', lib_h: 'Read Ancient Greek, word by word',
-    lib_p: 'Tap any word to see its dictionary form, meaning and full parsing. Verbs are coloured by tense. Translations can be shown under each section.',
+    lib_p: 'Tap any word to see its dictionary form, meaning and full parsing.',
     open: 'Read', soon: 'Coming soon', how_h: 'How to read',
     how_p: 'Underlined words are finite verbs; participles and infinitives have their own markings (bold italic and dotted underline by default — you can change them with the ⚙ button). The colour shows the tense; tap a colour to switch it off. Use the language switch at the top for English or Russian meanings.',
     decl: ['', '1st declension', '2nd declension', '3rd declension'], decl_att: '2nd declension, Attic', like: 'like', stem: 'stem in', gend: { m: 'masculine', f: 'feminine', n: 'neuter', mf: 'masculine or feminine' }, par: 'Declension table', unpar: 'Hide table', cases: ['Nom.', 'Gen.', 'Dat.', 'Acc.', 'Voc.'], sg: 'Singular', pl: 'Plural', du: 'Dual', recon: 'Grey forms are not found in the corpus and are reconstructed from the pattern.',
@@ -150,6 +150,7 @@ const T = {
     times: n => `${n}× in this text`, same: 'Mark all forms on this page', unsame: 'Clear marks',
     prev: '←', next: '→', loading: 'Loading the text…', failed: 'The text could not be loaded.',
     tab_study: 'Study materials', tab_texts: 'Texts', parts: n => `${n} parts`,
+    units: { book: n => `${n} ${n === 1 ? 'book' : 'books'}`, chapter: n => `${n} ${n === 1 ? 'chapter' : 'chapters'}`, section: n => `${n} ${n === 1 ? 'section' : 'sections'}` },
     book: 'Book', books_ready: n => `Book${n > 1 ? 's' : ''} ${n === 1 ? 'I' : 'I–' + ROMAN[n]} available`,
     mtp: "Greek text provided by the Modern Translation Project and used with permission. https://moderntranslationproject.com/plato/ Modern Translation Project materials are not covered by this project's GPL-3.0 licence.",
     legend: {
@@ -166,7 +167,7 @@ const T = {
   },
   ru: {
     tagline: 'Древнегреческий, слово за словом', lib_h: 'Читайте по-древнегречески, слово за словом',
-    lib_p: 'Нажмите на любое слово, чтобы увидеть его словарную форму, значение и полный разбор. Глаголы окрашены по времени. Перевод можно показать под каждым разделом.',
+    lib_p: 'Нажмите на любое слово, чтобы увидеть его словарную форму, значение и полный разбор.',
     open: 'Читать', soon: 'Скоро', how_h: 'Как читать',
     how_p: 'Подчёркнуты личные формы глагола; у причастий и инфинитивов своё обозначение (по умолчанию жирный курсив и пунктирное подчёркивание — его можно поменять кнопкой ⚙). Цвет показывает время; нажмите на цвет, чтобы его отключить. Переключатель языка вверху меняет значения слов на английские или русские.',
     decl: ['', 'I склонение', 'II склонение', 'III склонение'], decl_att: 'II аттическое склонение', like: 'как', stem: 'основа на', gend: { m: 'муж. р.', f: 'жен. р.', n: 'ср. р.', mf: 'муж. или жен. р.' }, par: 'Парадигма', unpar: 'Скрыть парадигму', cases: ['Им.', 'Род.', 'Дат.', 'Вин.', 'Зват.'], sg: 'Ед. ч.', pl: 'Мн. ч.', du: 'Дв. ч.', recon: 'Серым — формы, которых нет в корпусе; они восстановлены по образцу.',
@@ -178,6 +179,7 @@ const T = {
     times: n => `${n}× в этом тексте`, same: 'Отметить все формы на странице', unsame: 'Снять отметки',
     prev: '←', next: '→', loading: 'Загрузка текста…', failed: 'Не удалось загрузить текст.',
     tab_study: 'Учебные материалы', tab_texts: 'Тексты', parts: n => `${n} части`,
+    units: { book: n => `${n} ${plRu(n, 'книга', 'книги', 'книг')}`, chapter: n => `${n} ${plRu(n, 'глава', 'главы', 'глав')}`, section: n => `${n} ${plRu(n, 'параграф', 'параграфа', 'параграфов')}` },
     book: 'Книга', books_ready: n => n === 1 ? 'Доступна книга I' : `Доступны книги I–${ROMAN[n]}`,
     mtp: "Греческий текст предоставлен Modern Translation Project и используется с разрешения (Greek text provided by the Modern Translation Project and used with permission). https://moderntranslationproject.com/plato/ Материалы Modern Translation Project не подпадают под лицензию GPL-3.0 нашего проекта.",
     legend: {
@@ -194,7 +196,7 @@ const T = {
   },
   ka: {
     tagline: 'ძველი ბერძნული, სიტყვა-სიტყვით', lib_h: 'იკითხეთ ძველბერძნულად, სიტყვა-სიტყვით',
-    lib_p: 'დააჭირეთ ნებისმიერ სიტყვას და ნახავთ მის ლექსიკონურ ფორმას, მნიშვნელობასა და სრულ გრამატიკულ ანალიზს. ზმნები დროების მიხედვით არის გაფერადებული. ყოველი მონაკვეთის ქვეშ შეგიძლიათ თარგმანის ჩვენება.',
+    lib_p: 'დააჭირეთ ნებისმიერ სიტყვას და ნახავთ მის ლექსიკონურ ფორმას, მნიშვნელობასა და სრულ გრამატიკულ ანალიზს.',
     open: 'კითხვა', soon: 'მალე', how_h: 'როგორ ვიკითხოთ',
     how_p: 'ხაზგასმულია ზმნის პირიანი ფორმები; მიმღეობებსა და ინფინიტივებს საკუთარი აღნიშვნა აქვთ (ნაგულისხმევად მუქი დახრილი და წერტილოვანი ხაზი — შეგიძლიათ შეცვალოთ ⚙ ღილაკით). ფერი დროს აჩვენებს; ფერზე დაჭერით მას გამორთავთ.',
     decl: ['', 'I ბრუნება', 'II ბრუნება', 'III ბრუნება'], decl_att: 'II ატიკური ბრუნება', like: 'როგორც', stem: 'ფუძე', gend: { m: 'მამრ.', f: 'მდედრ.', n: 'საშ.', mf: 'მამრ. ან მდედრ. სქ.' }, par: 'პარადიგმა', unpar: 'პარადიგმის დამალვა', cases: ['სახ.', 'ნათ.', 'მიც.', 'ბრალდ.', 'წოდ.'], sg: 'მხ.', pl: 'მრ.', du: 'ორობ.', recon: 'ნაცრისფრად — კორპუსში დაუდასტურებელი, ნიმუშით აღდგენილი ფორმები.',
@@ -206,6 +208,7 @@ const T = {
     times: n => `${n}-ჯერ ამ ტექსტში`, same: 'ამ გვერდზე ყველა ფორმის მონიშვნა', unsame: 'მონიშვნის მოხსნა',
     prev: '←', next: '→', loading: 'ტექსტი იტვირთება…', failed: 'ტექსტის ჩატვირთვა ვერ მოხერხდა.',
     tab_study: 'სასწავლო მასალა', tab_texts: 'ტექსტები', parts: n => `${n} ნაწილი`,
+    units: { book: n => `${n} წიგნი`, chapter: n => `${n} თავი`, section: n => `${n} პარაგრაფი` },
     book: 'წიგნი', books_ready: n => n === 1 ? 'ხელმისაწვდომია I წიგნი' : `ხელმისაწვდომია I–${ROMAN[n]} წიგნები`,
     mtp: "ბერძნული ტექსტი მოწოდებულია Modern Translation Project-ის მიერ და გამოიყენება ნებართვით (Greek text provided by the Modern Translation Project and used with permission). https://moderntranslationproject.com/plato/ Modern Translation Project-ის მასალებზე ჩვენი პროექტის GPL-3.0 ლიცენზია არ ვრცელდება.",
     legend: {
@@ -264,20 +267,21 @@ function setLang(l) {
 
 // ---------- library ----------
 const shelfTab = () => S.tab === 'study' ? 'study' : 'texts';
-// the texts are grouped by author: first the authors, then the chosen author's works
+// the tab "Texts" is a contents list: both authors on one page, a row for every work (icon, titles, extent)
 const AUTHGR = { Plato: 'Πλάτων', Xenophon: 'Ξενοφῶν Ἀθηναῖος' };
 const AUTHN = { Xenophon: { en: 'Xenophon of Athens', ru: 'Ксенофонт Афинский', ka: 'ქსენოფონტ ათენელი' } };
-const AUTHX = { en: { all: 'All authors', works: n => `${n} ${n === 1 ? 'work' : 'works'}` }, ru: { all: 'Все авторы', works: n => `${n} ${n === 1 ? 'сочинение' : n < 5 ? 'сочинения' : 'сочинений'}` },
-  ka: { all: 'ყველა ავტორი', works: n => `${n} თხზულება` } };
-const curAuth = () => S.auth && TEXTS.some(x => !x.study && x.author.en === S.auth) ? S.auth : null;
-function authShelf() {
-  if (shelfTab() !== 'texts') return '';
+// Russian form of a counted noun: 1 книга, 2 книги, 5 книг, 11 книг, 21 книга
+const plRu = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
+const AUTHX = { en: { works: n => `${n} ${n === 1 ? 'work' : 'works'}` }, ru: { works: n => `${n} ${plRu(n, 'сочинение', 'сочинения', 'сочинений')}` }, ka: { works: n => `${n} თხზულება` } };
+// what a row shows on the right: the Stephanus range (x.range), the number of books, or of chapters or sections (x.n, counted in x.unit)
+const extent = x => { const u = x.unit && t().units[x.unit.en.toLowerCase()]; return x.range || (x.books ? t().units.book(nBooks(x)) : x.n && u ? u(x.n) : ''); };
+function toc() {
   const X = AUTHX[S.lang] || AUTHX.en;
-  if (curAuth()) return `<div class="authback"><button class="vtab" data-auth="">← ${esc(X.all)}</button></div>`;
   const au = [...new Set(TEXTS.filter(x => !x.study).map(x => x.author.en))];
-  return `<div class="shelf">${au.map(a => { const ws = TEXTS.filter(x => !x.study && x.author.en === a), x = ws[0];
-    return `<button class="book authb" data-auth="${esc(a)}"><div class="gr">${esc(AUTHGR[a] || x.author[S.lang])}</div><div class="au">${esc((AUTHN[a] || x.author)[S.lang])}</div>
-      <div class="meta">${esc(X.works(ws.length))}: ${esc(ws.map(w => w.title[S.lang]).join(', '))}</div><span class="tag">${esc(t().open)}</span></button>`; }).join('')}</div>`;
+  return `<div class="tocs">${au.map(a => { const ws = TEXTS.filter(x => !x.study && x.author.en === a), x = ws[0];
+    return `<section class="toc"><h2>${esc(AUTHGR[a] || x.author[S.lang])}</h2>
+      <p class="tocsub"><span>${esc((AUTHN[a] || x.author)[S.lang])}</span><span>${esc(X.works(ws.length))}</span></p>
+      <div class="toclist">${ws.map(w => `<a class="tocrow${ready(w) ? '' : ' soon'}" href="${href(w, 1)}">${icon(w.id)}<span class="tt"><b>${esc(w.gr.replace(/\s*\[.*\]$/, ''))}</b><span>${esc(w.title[S.lang])}</span></span><span class="ext">${esc(ready(w) ? extent(w) : t().soon)}</span></a>`).join('')}</div></section>`; }).join('')}</div>`;
 }
 function library() {
   D = null; text = null;
@@ -288,11 +292,11 @@ function library() {
     <section class="hero"><h1>${esc(t().lib_h)}</h1><p>${esc(t().lib_p)}</p></section>
     ${bms.length ? `<div class="conts">${bms.map(([x, m]) => `<a class="cont" href="${href(x, m.book, m.page)}">${BM_SVG}<span><b>${esc(t().bm_cont)}</b><br>${esc(x.author[S.lang])}, ${esc(x.title[S.lang])} ${esc(bmWhere(m))}</span></a>`).join('')}</div>` : ''}
     <nav class="tabs" role="tablist">${['texts', 'study'].map(k => `<button role="tab" data-tab="${k}" aria-selected="${shelfTab() === k}">${esc(t()['tab_' + k])}</button>`).join('')}</nav>
-    ${authShelf()}<div class="shelf"${shelfTab() === 'texts' && !curAuth() ? ' hidden' : ''}>${TEXTS.filter(x => !!x.study === (shelfTab() === 'study') && (shelfTab() === 'study' || curAuth() && x.author.en === curAuth())).map(x => `<a class="book${ready(x) ? '' : ' soon'}" href="${href(x, 1)}">
+    ${shelfTab() === 'texts' ? toc() : `<div class="shelf">${TEXTS.filter(x => x.study).map(x => `<a class="book${ready(x) ? '' : ' soon'}" href="${href(x, 1)}">
       <div class="gr">${esc(x.gr)}</div>
       <div class="au">${esc(x.author[S.lang])} · ${esc(x.title[S.lang])}</div>
       ${x.note ? `<div class="meta">${esc(x.note[S.lang])}</div>` : x.books ? `<div class="meta">${esc(t().books_ready(nBooks(x)))}</div>` : ''}
-      <span class="tag">${esc(ready(x) ? t().open : t().soon)}</span></a>`).join('')}${shelfTab() === 'study' ? `<a class="book lexb" href="#lexicon">
+      <span class="tag">${esc(ready(x) ? t().open : t().soon)}</span></a>`).join('')}<a class="book lexb" href="#lexicon">
       <div class="gr">Λεξικόν</div>
       <div class="au">${esc(LEXT[S.lang].h)}</div>
       <div class="meta">${esc(LEXT[S.lang].note)}</div>
@@ -304,7 +308,7 @@ function library() {
       <div class="gr">Συντακτικά</div>
       <div class="au">${esc(SYNT[S.lang].h)}</div>
       <div class="meta">${esc(SYNT[S.lang].note)}</div>
-      <span class="tag">${esc(LEXT[S.lang].open)}</span></a>` : ''}</div>
+      <span class="tag">${esc(LEXT[S.lang].open)}</span></a></div>`}
     <section class="howto"><h2>${esc(t().how_h)}</h2><p>${esc(t().how_p)}</p></section></div>`;
 }
 
@@ -1965,8 +1969,6 @@ document.querySelector('.lang').addEventListener('click', e => { const b = e.tar
 $('app').addEventListener('click', e => {
   const tb = e.target.closest('[data-tab]');
   if (tb) { S.tab = tb.dataset.tab; save(); library(); return; }
-  const ab = e.target.closest('[data-auth]');
-  if (ab && !text) { S.auth = ab.dataset.auth; save(); library(); window.scrollTo({ top: 0 }); return; }
   const fb = e.target.closest('#fsdn,#fsup');
   if (fb) {
     const nv = Math.round(Math.min(2, Math.max(0.7, S.fs + (fb.id === 'fsup' ? 0.1 : -0.1))) * 10) / 10;

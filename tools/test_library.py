@@ -98,6 +98,17 @@ else:
     for k in sorted(icons - {'_roll'} - set(subjects)): fail(f'subjects.tsv: no line for the icon {k} (what it shows, the Greek words, the reference)')
     for k in sorted(set(subjects) - icons): fail(f'subjects.tsv: {k} has a line but no icon')
 
+# ---------- extent of a work, as the rows show it ----------
+for t in reading.values():
+    if not t['files'] or len(t['files']) > 1: continue          # a work in books shows the number of its books
+    d = data(t['files'][0]); pages = d['pages']
+    if d.get('scheme') == 'stephanus':
+        want = f"{pages[0][0]}{'abcde'[pages[0][1][0][0] - 1]}–{pages[-1][0]}{'abcde'[pages[-1][1][-1][0] - 1]}"
+        if t['range'] != want: fail(f"{t['id']}: TEXTS has range {t['range']!r}, the data go from {want}: write range: '{want}' into its entry in js/app.js")
+    else:
+        want = len(pages) if len(pages) > 1 else len(pages[0][1])
+        if t['n'] != want: fail(f"{t['id']}: TEXTS has n {t['n']!r}, the data have {want} {'chapters' if len(pages) > 1 else 'sections'}: write n: {want} into its entry in js/app.js")
+
 for m in notes: print('NOTE', m)
 for m in fails[:40]: print('FAIL', m)
 print(f'{len(reading)} reading texts, {len(icons - {"_roll"})} icons, {len(subjects)} subjects checked in the text; FAIL: {len(fails)}   NOTE: {len(notes)}')

@@ -12,6 +12,8 @@ Starts a local server on a free port and, on a phone-size and a desktop-size pag
     size kept after reload, folding the controls, colours off, meaning language independent of the translation,
     other analyses (αὐτόν Anab. 1.2.20: reading in context and the breathing variant αὑτόν; ἔλεγον 1st sg./3rd pl.),
     source and review status line, and no stale paradigm after a fast switch between cards;
+  - the start page: one row per reading text with icon, title and extent in the three languages, one column on a phone and two on
+    a wide screen, nothing wider than a 360 px screen, the tab of the study materials (ONLY_LIBRARY=1 runs this part alone);
   - no JavaScript errors.
 Exit code 1 on any failure; 2 if Playwright or a browser is missing (then the test is skipped by check.sh).
 """
@@ -530,6 +532,69 @@ async def features(b, vw, name):
     for e in errs: F(f'JS error: {e[:200]}')
     await ctx.close()
 
+# ---------- the start page: contents list of the tab "Texts" ----------
+ENTRIES = [block[a:b] for a, b in zip([m.start() for m in re.finditer(r"\{ id: '", block)], [m.start() for m in re.finditer(r"\{ id: '", block)][1:] + [len(block)])]
+NREAD = sum('study: true' not in e for e in ENTRIES)
+NAUTH = len({re.search(r"author: \{ en: '([^']+)'", e).group(1) for e in ENTRIES if 'study: true' not in e})
+async def library_page(b, vw, name):
+    ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]})   # empty localStorage: a first visit
+    pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    F = lambda m: fails.append(f'{name} start page: {m}')
+    await pg.goto(BASE)
+    try:
+        await pg.wait_for_selector('.tocrow', timeout=10000)
+    except Exception:
+        F('no contents list (.tocrow)'); await ctx.close(); return
+    ext = lambda h: pg.evaluate("h => { const a = document.querySelector(`.tocrow[href='${h}'] .ext`); return a ? a.textContent : null }", h)
+    async def lang(l): await pg.locator(f'.lang button[data-lang={l}]').click(); await pg.wait_for_selector('.tocrow')
+    rows = await pg.locator('.tocrow').count()
+    if rows != NREAD: F(f'{rows} rows, {NREAD} reading texts in TEXTS')
+    heads = await pg.locator('.toc h2').count()
+    if heads != NAUTH: F(f'{heads} author headings, {NAUTH} authors in TEXTS')
+    bad = await pg.evaluate("[...document.querySelectorAll('.tocrow')].filter(a => !a.querySelector('svg.ic path') || !a.querySelector('.ext').textContent.trim() || !a.querySelector('.tt b').textContent.trim()).map(a => a.getAttribute('href'))")
+    if bad: F(f'rows without icon, title or extent: {bad}')
+    if '[' in (await pg.evaluate("document.querySelector(\".tocrow[href='#xapology'] .tt b\").textContent")): F('Apology of Xenophon: the bracketed part of the title is shown in the list')
+    for l, want in (('en', {'#apology': '17a–42a', '#anabasis-1': '7 books', '#symposium': '9 chapters', '#xapology': '34 sections'}),
+                    ('ka', {'#anabasis-1': '7 წიგნი', '#symposium': '9 თავი', '#xapology': '34 პარაგრაფი'}),
+                    ('ru', {'#apology': '17a–42a', '#anabasis-1': '7 книг', '#memorabilia-1': '4 книги', '#xapology': '34 параграфа', '#symposium': '9 глав', '#oeconomicus': '21 глава'})):
+        await lang(l)
+        for h, w in want.items():
+            got = await ext(h)
+            if got != w: F(f'{l} {h}: extent {got!r}, expected {w!r}')
+    sub = await pg.evaluate("[...document.querySelectorAll('.tocsub span:last-child')].map(x => x.textContent)")
+    if sub != ['18 сочинений', '6 сочинений'] and NREAD == 24: F(f'ru: numbers of works {sub}')
+    pl = re.search(r"const plRu = (.*?);\n", app)
+    if not pl: F('plRu: not found in js/app.js')
+    else:
+        got = await pg.evaluate(f"[21, 22, 25, 11, 1, 3, 112].map(n => ({pl.group(1)})(n, 'сочинение', 'сочинения', 'сочинений'))")
+        if got != ['сочинение', 'сочинения', 'сочинений', 'сочинений', 'сочинение', 'сочинения', 'сочинений']: F(f'plRu: {got}')
+    if await pg.evaluate("icon('nosuchtext') !== icon('_roll') || !icon('nosuchtext').includes('<path')"): F('a text without an icon does not get the neutral roll')
+    gap = await pg.evaluate("document.querySelector('.howto').getBoundingClientRect().top - document.querySelector('.tocs').getBoundingClientRect().bottom")
+    if gap > 1: F(f'{round(gap)} px of an empty block between the list and "How to read"')
+    cols = await pg.evaluate("new Set([...document.querySelectorAll('.toc')[0].querySelectorAll('.tocrow')].map(a => Math.round(a.getBoundingClientRect().left))).size")
+    if cols != (2 if vw[0] >= 1000 else 1): F(f'{cols} columns of rows at width {vw[0]}')
+    if vw[0] < 1000:
+        await pg.set_viewport_size({'width': 360, 'height': 800}); await pg.wait_for_timeout(200)
+        over = await pg.evaluate("[document.documentElement.scrollWidth > innerWidth ? 'page' : '', ...[...document.querySelectorAll('.tocrow')].filter(a => a.scrollWidth > a.clientWidth + 1 || a.getBoundingClientRect().right > innerWidth).map(a => a.getAttribute('href'))].filter(Boolean)")
+        if over: F(f'wider than a 360 px screen: {over}')
+        await pg.set_viewport_size({'width': vw[0], 'height': vw[1]})
+    # a choice of author saved by the old start page is ignored
+    await pg.evaluate("localStorage.setItem('anagnosis', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('anagnosis') || '{}'), { auth: 'Plato' })))")
+    await pg.reload(); await pg.wait_for_selector('.tocrow')
+    if await pg.locator('.tocrow').count() != NREAD or await pg.locator('.toc h2').count() != NAUTH: F('with an author saved by the old page not all works are shown')
+    # the other tab keeps its cards, and has no contents list
+    await pg.locator('[data-tab=study]').click(); await pg.wait_for_timeout(200)
+    if not await pg.locator('.shelf .book').count() or await pg.locator('.tocrow').count(): F('tab "Study materials": cards missing, or the contents list is shown there')
+    await pg.locator('[data-tab=texts]').click(); await pg.wait_for_selector('.tocrow')
+    await pg.locator('.tocrow').first.click()
+    try:
+        await pg.wait_for_selector('#text .w', timeout=15000)
+        if await pg.evaluate('location.hash') != '#apology': F(f"first row opens {await pg.evaluate('location.hash')}")
+    except Exception:
+        F('a click on the first row does not open the text')
+    for e in errs: F(f'JS error: {e[:200]}')
+    await ctx.close()
+
 async def main():
     async with async_playwright() as p:
         try:
@@ -538,6 +603,8 @@ async def main():
             print('SKIP: no browser:', str(e).splitlines()[0]); sys.exit(2)
         for vw, name in (((430, 900), 'phone'), ((1280, 900), 'desktop')):
             try:
+                await library_page(b, vw, name)
+                if os.environ.get('ONLY_LIBRARY'): continue
                 if not os.environ.get('ONLY_FEATURES'): await run(b, vw, name)
                 await features(b, vw, name)
             except Exception as e:

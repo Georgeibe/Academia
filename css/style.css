@@ -30,7 +30,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,.w:focus-visible{outli
 
 /* library */
 .hero{padding:clamp(28px,5vw,56px) 0 8px}
-.hero h1{font:700 clamp(32px,6vw,52px)/1.05 "Gentium Book Plus",serif;margin:0 0 10px;text-wrap:balance}
+.hero h1{font:700 clamp(30px,5vw,44px)/1.07 "Gentium Book Plus",serif;margin:0 0 10px;text-wrap:balance}
 .hero p{max-width:62ch;margin:0;color:var(--mute);font-size:17px}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;padding:24px 0 48px}
 .book{display:block;border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);background:var(--soft)}
@@ -40,6 +40,22 @@ button:focus-visible,select:focus-visible,a:focus-visible,.w:focus-visible{outli
 .book .meta{font-size:14px;color:var(--mute)}
 .book.soon{opacity:.6;pointer-events:none}
 .book .tag{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-top:10px}
+/* contents list of the tab "Texts": a row for every work; one column on a phone, two on a wide screen (read down, then across) */
+.tocs{padding:0 0 48px}
+.toc{padding:26px 0 0}
+.toc h2{font:700 27px/1.1 "Gentium Book Plus",serif;margin:0}
+.tocsub{display:flex;justify-content:space-between;gap:10px;margin:4px 0 10px;color:var(--mute);font-size:14px}
+.toclist{border-top:2px solid var(--ink);columns:2 380px;column-gap:44px}
+.tocrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;column-gap:14px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;break-inside:avoid}
+.tocrow:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.tocrow .tt b{display:block;font:700 19px/1.2 "Gentium Book Plus",serif}
+.tocrow .tt span{display:block;margin-top:1px;font-size:13.5px;line-height:1.3;color:var(--mute)}
+.tocrow .ext{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tocrow.soon{opacity:.6;pointer-events:none}
+/* icons of the works (js/icons.js): line drawings in the colour of the text */
+.ic{width:40px;height:40px;flex:none;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.ic .d{stroke-width:1.5}
+.ic .s{fill:currentColor;stroke:none}
 .howto{border-top:1px solid var(--line);padding:24px 0 56px;color:var(--mute);font-size:15px}
 .howto h2{font:700 20px/1.2 "Gentium Book Plus",serif;color:var(--ink);margin:0 0 8px}
 
@@ -389,8 +405,6 @@ table.psum th{font:600 12px system-ui,sans-serif;text-align:left}
 .ptrt{display:block;font-size:13px;opacity:.85;margin-top:2px}
 .ptw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media (max-width:480px){table.ptct td{font-size:15px;padding-left:3px;padding-right:3px}table.ptct .art{font-size:12px}}
-.book.authb{text-align:left;font:inherit;cursor:pointer;width:100%}
-.authback{padding:20px 0 0}
 
 /* sentence members in the reader (js/app.js rlMark): the legend replaces the tense buttons */
 .bar.rlon,#text.rlon{--r-subj:light-dark(#1f5fa8,#86b8f2);--r-pred:light-dark(#c0392b,#ff8a7a);--r-pnom:light-dark(#a0306e,#f08cc4);--r-obj:light-dark(#2e7d32,#7fd18a);--r-iobj:light-dark(#00796b,#5fd3c4);--r-attr:light-dark(#7b4fb3,#c4a2f0);--r-adv:light-dark(#9a5a00,#eeb35c);--r-conj:light-dark(#777,#a0a0a0);--r-art:light-dark(#9a9a9a,#808080);--r-gov:light-dark(#2e7d32,#7fd18a);--r-comp:light-dark(#8e44ad,#d39cf0);--r-mod:light-dark(#9a6a00,#e8b84a)}
