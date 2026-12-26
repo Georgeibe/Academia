@@ -285,7 +285,7 @@ def suspects(t):
             case, mem = ('accusative', 'S') if m[1] == 'aci' else ('nominative', 's'); found = set()
             near = {j for q in d['C'] if q[1] == m[1] and q[0] != i and se[q[0]] == se[i] and set(q[2]) & set(m[2]) for j in q[2]}   # an infinitive beside it with a word in common has more words
             found |= {j for j in range(max(0, i - 40), min(len(W), i + 40)) if se[j] == se[i] and j not in m[2] and lem(j) != 'ὁ' and case in par(j) and M[j] in mem + 'n?' and any(lem(k) in join and (k - 1 in m[2] if k < j else k + 1 in m[2] or k + 2 in m[2]) for k in (j - 1, j - 2, j + 1))}   # joined to a word of the mark without a comma
-            for k in range(cl[i] - 3, cl[i] + 4):   # a clause without a verb of its own, joined to that of the infinitive
+            for k in range(cl[i] - 1, cl[i] + 2):   # a clause without a verb of its own, joined to that of the infinitive
                 g = G.get(k, [])
                 if g and se[g[0]] == se[i] and i not in g and not any(par(j).startswith('verb') and 'participle' not in par(j) for j in g) and any(lem(j) in join for j in g[:3]): found |= {j for j in g if case in par(j) and lem(j) != 'ὁ' and M[j] in mem + 'n?' and j not in m[2]}
             found |= {j for j in range(max(0, i - 40), min(len(W), i + 40)) if se[j] == se[i] and M[j] == mem and case in par(j) and j not in m[2] and j not in used - near and any(lem(k) in join for k in (*range(max(0, j - 3), j), *range(j + 1, min(len(W), j + 3))))}
