@@ -26,10 +26,11 @@ def required(): return [f'{w}-{k}' if n > 1 else w for w, n in COMPLETE.items() 
 def missing(rows, bk, req=()):
     have = {r[0] for r in rows}; return [('a finished book has no lines in the register', t) for t in bk if t not in have] + [('not in the list of finished books', t) for t in sorted(have - set(bk))] + [('a book of a complete work is gone from the list of finished books', t) for t in req if t not in bk]
 def sets(bk): return sorted({f for _, f in bk.values()} | {f for t, _, f in more() if t in bk})
-def on_disk(f): return sorted(x for x in os.listdir(os.path.join(R, 'tools', 'stages', f)) if x.endswith(('.tsv', '.json', '.md')))
+def on_disk(f, deep=False):
+    p = os.path.join(R, 'tools', 'stages', f); return sorted(os.path.relpath(os.path.join(a, x), p) for a, _, X in os.walk(p) for x in X if x.endswith(('.tsv', '.json', '.md')) and (deep or a == p))
 def files(listed):
     """the answer files against the hashes of the list"""
-    now = {f'{f}/{x}': hashlib.sha256(open(os.path.join(R, 'tools', 'stages', f, x), 'rb').read()).hexdigest()[:12] for f in sorted(set(sets(books()[0])) | {k.rsplit('/', 1)[0] for k in listed}) for x in on_disk(f)}
+    now = {f'{f}/{x}': hashlib.sha256(open(os.path.join(R, 'tools', 'stages', f, x), 'rb').read()).hexdigest()[:12] for f in sorted(set(sets(books()[0])) | {k.split('/', 1)[0] for k in listed}) for x in on_disk(f, True)}
     return [('an answer file changed since it was recorded, or is gone', k) for k, h in listed.items() if now.get(k) != h] + [('an answer file that is not in the list', k) for k in now if k not in listed]
 def more():
     """further readings of finished books: [(text, prefix of the ids, folder)]"""
@@ -64,6 +65,7 @@ def answers(bk, texts, extra=()):
         for who, r in saved(f):
             z = place(r[0], pre)
             if z is None or z[1] not in S.get(z[0], {}): A.setdefault((f'{f}: no such text or section in the list', r[0]), {}); continue
+            if not 1 <= z[2] <= S[z[0]][z[1]][1] - S[z[0]][z[1]][0]: A.setdefault((f'{f}: no such word in the section', r[0]), {}); continue
             k = (z[0], S[z[0]][z[1]][0] + z[2] - 1); say = f"{'+'.join(sorted(r[1].split('+')))} {r[2]} {r[3] or '-'}{'' if r[6] == '1' else ' ?'}"
             if who in A.setdefault(k, {}) and not (who == 3 and f in {z_[2] for z_ in extra}):   # a third reader of a further reading decides anew
                 A.setdefault((f'{f}: two answers of reader {who}', r[0]), {}); continue
@@ -85,7 +87,10 @@ def reread(rows, texts, L=None):
         for l in open(os.path.join(p, x + '.ans.tsv'), encoding='utf8') if L is None else L.get(x, []): r = l.split('\t'); V.setdefault(r[0], []).append(r[1])
     K = {}; BK_ = books()[0]
     for r in rows:
-        if BK_.get(r[0], ('', ''))[1] == 'infinitives_1' and r[0] in texts and r[1] in sections(texts[r[0]]): a, b = sections(texts[r[0]])[r[1]]; K[f"{BK_[r[0]][0]}.{r[1]}.{one(texts[r[0]]['W'], a, b, r[2]) - a + 1}"] = r
+        if BK_.get(r[0], ('', ''))[1] == 'infinitives_1' and r[0] in texts and r[1] in sections(texts[r[0]]):
+            a, b = sections(texts[r[0]])[r[1]]
+            try: K[f"{BK_[r[0]][0]}.{r[1]}.{one(texts[r[0]]['W'], a, b, r[2]) - a + 1}"] = r
+            except ValueError: continue   # problems() names it
     for k, v in V.items():
         r = K.get(k)
         if not r or (v.count('accp') > 1) != (r[5] == 'accp') or (v.count('aci') > 1) != (r[5] == 'acc'): bad.append(('the second reading of the subjects left out says otherwise', k, v, r and r[3:8]))
@@ -104,17 +109,18 @@ def old_aci():
                 f_ = unicodedata.normalize('NFC', W[j][0]); js = [q for q in range(a, b) if unicodedata.normalize('NFC', W[q][0]) == f_]; return f_ if len(js) == 1 else f'{f_}#{js.index(j) + 1}' if j in js else f_ + '(other section)'
             if (f[:-5], sec, name(i)) not in done: o.append('\t'.join((f[:-5], sec, name(i), ' '.join(map(name, m)) or '-', ' '.join(map(name, g)) or '-')))
     return o
-def unasked(rows):
+def unasked(rows, O=None):
     """every open infinitive of the register has its two readings in tools/open_readings.tsv"""
-    O = {(r[0], w) for r in (l.split('\t') for l in open(os.path.join(R, 'tools', 'open_readings.tsv'), encoding='utf8') if l.strip() and l[0] != '#') for w in r[1].split()}
-    return [('open in the register, not in open_readings.tsv', *r[:3]) for r in rows if r[7] == 'open' and (f'An. {r[0][-1]}.{r[1]}' if r[0].startswith('anabasis-') else f'{r[0]} {r[1]}', r[2].split('#')[0]) not in O]
+    O = {(r[0], w) for r in (l.split('\t') for l in open(os.path.join(R, 'tools', 'open_readings.tsv'), encoding='utf8') if l.strip() and l[0] != '#') if len(r) == 9 and all(z.strip() for z in r) for w in r[1].split()} if O is None else O
+    return [('open in the register, not in open_readings.tsv', *r[:3]) for r in rows if r[7] == 'open' and (f'An. {r[0][-1]}.{r[1]}' if r[0].startswith('anabasis-') else f'{r[0]} {r[1]}', r[2].split('#')[0]) not in O] + [('open without the two readings in the note', *r[:3]) for r in rows if r[7] == 'open' and len(r[11]) < 25]
 LONE = {'an_inf': ('ἄν',), 'art_inf': ('ὁ',), 'hoste_inf': ('ὥστε', 'ὡς'), 'prin': ('πρίν', 'πρότερος', 'πρότερον')}
 def fit(rows, texts):
     """do the words of the marks, their forms and their sentence members agree? Only the books of the register"""
     bad = []
     for r in rows:
-        if r[0] not in texts or 'R' not in texts[r[0]]: continue
-        d = texts[r[0]]; W, M = d['W'], d['R']; par = lambda j: d['P'][W[j][2]][0] if W[j][2] is not None else ''; lem = lambda j: d['L'][W[j][1]][0]
+        if r[0] not in texts: continue
+        d = texts[r[0]]; W, M = d['W'], d.get('R') or '?' * len(d['W']);   # a text without sentence members (Cherny): forms and words only
+        par = lambda j: d['P'][W[j][2]][0] if W[j][2] is not None else ''; lem = lambda j: d['L'][W[j][1]][0]
         try: i = one(W, *sections(d)[r[1]], r[2])
         except (KeyError, ValueError): continue
         for h, c, m, g in d['C']:
@@ -128,8 +134,11 @@ def fit(rows, texts):
                     p = par(j); other = 'nominative' if c == 'aci' else 'accusative'
                     if other in p and lem(j) != 'ὁ': no(f'a word in the {other}', W[j][0])
                     if p.startswith(('conjunction', 'particle')) and W[j][0] != 'ἢ': no('a conjunction or particle among the words', W[j][0])
+                    if 'genitive' in p: no('a genitive that depends on the subject is no word of the mark', W[j][0])
+                    z = lambda k: tuple(par(k).split(':')[-1].split()[-3:])
+                    if j and j - 1 not in m and lem(j - 1) == 'ὁ' and p.startswith(('noun', 'adjective')) and z(j - 1)[:2] == z(j)[:2] and not par(j + 1).startswith('verb') and not any(q[1] == 'art_inf' and j - 1 in q[2] for q in d['C']): no('the article of a word of the mark is missing', W[j][0])
                     if case in p and M[j] in ('o', 's' if c == 'aci' else 'S'): no('the member of a word is not that of the mark', W[j][0], M[j])
-                if c == 'aci' and r[5] == 'acc' and not any(M[j] == S or par(j).endswith('infinitive') or lem(j) == 'ὁ' and j + 1 not in m or par(j).startswith('adverb') for j in m): no('no word of the mark is a subject', [W[j][0] for j in m])
+                if c == 'aci' and r[5] == 'acc' and d.get('R') and not any(M[j] == S or par(j).endswith('infinitive') or lem(j) == 'ὁ' and j + 1 not in m or par(j).startswith('adverb') for j in m): no('no word of the mark is a subject', [W[j][0] for j in m])
         s = set(r[3].split('+'))
         for q, f in (('art_inf', 'A'), ('prin', 'T')):
             if (q in s) != (r[4] == f): bad.append(('function and mark', *r[:5]))
@@ -159,7 +168,11 @@ def problems(rows, texts):
         if r[7] == 'no mark' and r[5] == 'acc': bad.append(('a subject in the accusative and no mark', r[:6]))
         for c in M:
             if c[1] == 'aci' and r[5] == 'accp' and not (c[2] and all('accusative' in par(j) and d.get('R', 'P' * len(W))[j] in 'nPad' and ('pronoun' not in par(j) or d['L'][W[j][1]][0] == 'αὐτός') and d['L'][W[j][1]][0] != 'ὁ' for j in c[2])): bad.append(('accp: a word of the mark is no agreeing predicate or participle', r[:4], [W[j][0] for j in c[2]]))
-        if r[7] in ('no mark', 'added') and r[8] and r[8] == r[9] and '?' not in r[8] and not r[10] and not r[11] and r[8].split()[1:] != [r[4], r[5]]: bad.append(('two readers agree and the line says something else', r[:3], r[4:6], r[8]))
+        v = r[10] or (r[8] if r[8].rstrip(' ?') == r[9].rstrip(' ?') else '')   # what the readers settled; another code needs its reason in the note
+        if r[7] != 'open' and v and not r[11] and v.split()[1:3] != [r[4], r[5]]: bad.append(('two readers agree, or the third says it, and the line says something else', r[:3], r[4:6], v))
+        if r[6] != '-':
+            try: one(W, *S[r[1]], r[6])
+            except ValueError: bad.append(('no such governing word', r[:3], r[6]))
         if r[7] == 'no mark' and r[5] == 'accp': bad.append(('a subject shown by an accusative but left out and no mark', r[:6]))
         if r[7] == 'added':
             for c in M:

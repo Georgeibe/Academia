@@ -63,7 +63,7 @@ ok('ids: Anabasis, a Stephanus page, a page with a letter', [inf.place(k, {'4': 
 ok('an open place of another work needs its line too', has(inf.unasked([['memorabilia-1', '1.1', 'εἶναι', '-', 'O', 'acc', '-', 'open', '', '', '', '']]), 'open_readings'))
 # the real register
 L = inf.lines(); BK, FI = inf.books(); T = {t: inf.data(t) for t in BK}; g = inf.everything(L, T); ok(f'the real register: {g[:3]}', g == [])
-SEVEN = [f'anabasis-{n}' for n in range(1, 8)]; ok('all seven books of the Anabasis, in the list, the register and the demand', SEVEN == inf.required() == [t for t in BK if t.startswith('anabasis')] and set(SEVEN) <= {r[0] for r in L} and len(L) >= 2313)
+SEVEN = [f'anabasis-{n}' for n in range(1, 8)]; ok('all seven books of the Anabasis, in the list, the register and the demand', SEVEN == [t for t in inf.required() if t.startswith('anabasis')] == [t for t in BK if t.startswith('anabasis')] and set(SEVEN) <= {r[0] for r in L} and len(L) >= 2313)
 ok('the data holds no further book of a complete work', all(sum(f.startswith(w + '-') and f.endswith('.json') for f in os.listdir(os.path.join(inf.R, 'data'))) in (n, 0 if n == 1 else n) for w, n in inf.COMPLETE.items()))
 for t in SEVEN: ok(f'{t} gone from the register and from the list at once', has(inf.everything([r for r in L if r[0] != t], {k: d for k, d in T.items() if k != t}, ({k: v for k, v in BK.items() if k != t}, FI)), 'gone from the list'))
 ok('the register without book II', has(inf.everything([r for r in L if r[0] != 'anabasis-2'], T), 'finished book has no lines'))
@@ -85,4 +85,71 @@ ok('a settled accp turned into something else', has(inf.reread(L[:x] + [L[x][:5]
 ok('an answer file changed since it was recorded', has(inf.files({k: '0' * 12 for k in FI}), 'changed since')); ok('an answer file that is not in the list', has(inf.files({}), 'not in the list'))
 K = {tuple(r[:3]): r for r in L}
 for k, m, s in ((('anabasis-1', '1.1', 'παρεῖναι'), 'aci', 'acc'), (('anabasis-1', '2.9', 'οἰκοδομῆσαι'), 'nci', 'nom'), (('anabasis-1', '3.11', 'εἶναι#2'), '-', 'imp'), (('anabasis-1', '6.3', 'ὑποδέχεσθαι'), '-', 'dat'), (('anabasis-3', '3.16', 'σφενδονᾶν'), '-', 'same'), (('anabasis-2', '4.3', 'μένειν'), '-', 'obj')): ok(f'{k}: {K.get(k, ["none"])[3:6]}', K.get(k) and K[k][3] == m and K[k][5] == s)
+# what the independent review of 26 December 2026 could change without a test noticing it
+ok('two readers agree and an older mark says something else', has(P([['t', '1.1', 'ἐλθεῖν', 'aci', 'S', 'acc', 'βούλεται', 'marked before', 'aci C acc', 'aci C acc', '', '']] + rows()[1:]), 'says something else'))
+ok('the third reader decided and the line says something else', has(P(rows(a=(10, 'aci S acc'))), 'says something else')); ok('... but a reason in the note is enough', not has(P([rows(a=(10, 'aci S acc'))[0][:11] + ['a reason']] + rows()[1:]), 'says something else'))
+ok('a governing word that is not in the section, or twice', all(has(P(rows(a=(6, g_))), 'no such governing word') for g_ in ('δοκεῖ', 'βούλεται βούλεται', '')))
+keep = inf.saved; line = lambda k_, m='aci', f='C', s_='acc': [k_, m, f, s_, '', '', '1', '']
+def ans(L_, extra=()):
+    inf.saved = lambda f: L_.get(f, [])
+    try: return inf.answers({'t': ('t', 'x')}, text([A, N]), extra)
+    finally: inf.saved = keep
+says = lambda a_, w: any(isinstance(k_[0], str) and w in k_[0] for k_ in a_)
+ok('answers: read as they are', ans({'x': [(1, line('t.1.1.4')), (2, line('t.1.1.4'))]}) == {('t', 3): {1: 'aci C acc', 2: 'aci C acc'}})
+ok('answers: no such text, section, word', all(says(ans({'x': [(1, line(i_))]}), w_) for i_, w_ in (('u.1.1.4', 'no such text'), ('t.9.9.4', 'no such text'), ('t.1.1.9', 'no such word'), ('t.1.1.0', 'no such word'))))
+ok('answers: one reader twice', says(ans({'x': [(1, line('t.1.1.4')), (1, line('t.1.1.4', '-'))]}), 'two answers')); ok('... a further reading does not overrule the first two readers', says(ans({'x': [(1, line('t.1.1.4'))], 'y': [(1, line('t.1.1.4', '-'))]}, [('t', 't', 'y')]), 'two answers'))
+ok('... only its third reader decides anew', ans({'x': [(3, line('t.1.1.4'))], 'y': [(3, line('t.1.1.4', '-'))]}, [('t', 't', 'y')]) == {('t', 3): {3: '- C acc'}})
+x = next(k for k, r in enumerate(L) if r[0] == 'anabasis-1' and r[5] == 'acc' and r[8] and inf.reread(L[:k] + [r[:5] + ['same'] + r[6:]] + L[k + 1:], T)); ok('a subject expressed according to the second reading, and the register says otherwise', has(inf.reread(L[:x] + [L[x][:5] + ['same'] + L[x][6:]] + L[x + 1:], T), 'second reading'))
+x = next(k for k, r in enumerate(L) if r[7] == 'open'); ok('everything() asks for the readings of open places', has(inf.everything(L[:x] + [L[x][:2] + ['ἀγνοεῖν'] + L[x][3:]] + L[x + 1:], T), 'open_readings')); ok('an open note without the readings', has(inf.unasked([L[x][:11] + ['open: ?']], {(f'An. {L[x][0][-1]}.{L[x][1]}', L[x][2].split('#')[0])}), 'without the two readings'))
+d1 = copy.deepcopy(T['anabasis-4']); d1['R'] = d1['R'][:d1['C'][next(k for k, c in enumerate(d1['C']) if c[1] == 'aci')][2][0]] + 'o' + d1['R'][d1['C'][next(k for k, c in enumerate(d1['C']) if c[1] == 'aci')][2][0] + 1:]; ok('everything() asks for the agreement of words and members', has(inf.everything(L, {**T, 'anabasis-4': d1}), 'the member of a word'))
+x = next(k for k, r in enumerate(L) if r[3] == 'art_inf'); ok('an articular infinitive with another function', has(inf.fit(L[:x] + [L[x][:4] + ['O'] + L[x][5:]] + L[x + 1:], T), 'function and mark')); ok('function A without the article', has(inf.fit([['anabasis-1', '1.1', 'παρεῖναι', 'aci', 'A', 'acc'] + L[0][6:]], T), 'function and mark'))
+mark = lambda q: lambda d, i: next(c for c in d['C'] if c[1] == q and i in c[2])
+ok('no word of the mark is a subject', has(spoil('anabasis-4', '1.22', 'ἡμᾶς', lambda d, i: d.update(R=''.join('P' if j in mark('aci')(d, i)[2] else m for j, m in enumerate(d['R'])))), 'no word of the mark is a subject'))
+ok('the infinitive among its own words', has(spoil('anabasis-4', '1.22', 'ἡμᾶς', lambda d, i: mark('aci')(d, i)[2].append(mark('aci')(d, i)[0])), 'among the words of the mark'))
+ok('a genitive among the words', has(spoil('anabasis-5', '7.13', 'τινες', lambda d, i: mark('nci')(d, i)[2].append(i - 1)), 'a genitive'))
+ok('the article of a word left out', has(spoil('anabasis-7', '3.29', 'οἰνοχόον', lambda d, i: mark('aci')(d, i)[2].remove(i - 1)), 'the article of a word'))
+ok('a text without sentence members is no reason to skip the words', has(inf.fit(L, {**T, 'anabasis-4': {k: v for k, v in d1.items() if k != 'R'} | {'P': [[p[0].replace('accusative', 'nominative')] for p in d1['P']]}}), 'a word in the nominative'))
+ok('a folder of the list that is gone is a finding, not a crash', has(inf.files({'infinitives_none/r1.ans.tsv': '0'}), 'or is gone'))
+import json, tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    old, inf.R = inf.R, tmp; q_ = os.path.join(tmp, 'tools', 'stages', 'z', 'sub'); os.makedirs(q_); open(os.path.join(q_, 'r1.ans.tsv'), 'w').close(); deep = inf.on_disk('z', True); flat = inf.on_disk('z'); inf.R = old
+ok('an answer file in a subfolder is seen', deep == [os.path.join('sub', 'r1.ans.tsv')] and flat == [])
+with tempfile.TemporaryDirectory() as tmp:
+    os.makedirs(os.path.join(tmp, 'tools')); full = ['crito 45.4', 'εἶναι', 'a quotation', 'the question', 'one reading', 'the other', 'the data', 'who', '2026-12-26']; got = []
+    for v in (full, full[:5], full[:5] + [''] + full[6:]):
+        with open(os.path.join(tmp, 'tools', 'open_readings.tsv'), 'w', encoding='utf8') as f_: f_.write('\t'.join(v) + '\n')
+        old, inf.R = inf.R, tmp; got.append(has(inf.unasked([['crito', '45.4', 'εἶναι', '-', 'O', 'acc', '-', 'open', '', '', '', 'open: ' + 'x' * 30]]), 'not in open_readings')); inf.R = old
+ok('a line of open_readings.tsv counts only with all its nine fields', got == [False, True, True])
+ok('another finished work may join the demand', (inf.COMPLETE.update({'crito': 1}), inf.required(), inf.COMPLETE.pop('crito'))[1] == SEVEN + ['crito'])
+# the whole way of another work through infinitives_pack.py, without the tree: two texts whose books and sections have the same numbers
+import contextlib, io, infinitives_pack as pk
+OW = ['memorabilia-1', 'cyropaedia-1']
+def run(f, *a):
+    with contextlib.redirect_stdout(io.StringIO()) as o: f(*a)
+    return o.getvalue()
+with tempfile.TemporaryDirectory() as tmp:
+    pk.trees = lambda: {}; run(pk.pack, tmp, OW); I_, by_, D_ = pk.load(tmp)
+    ok('each infinitive its own id, though the numbers of book and section are the same', len(by_) == len(I_) and {x['t'] for x in I_} == set(OW) and len({k.split('.', 1)[1] for k in by_}) < len(by_) and all(inf.place(k, {t: t for t in OW}) == (x['t'], x['sec'], x['i'] - pk.inf_sec(x)[0] + 1) for k, x in by_.items()))
+    def reply(k, r):   # an old mark is given back; every third unmarked infinitive with an accusative beside it is called aci, one in fifty is a difference of the readers
+        x = by_[k]; lo = pk.inf_sec(x)[0]; m = {pk.SHORT.get(c[1], c[1]): [j - lo + 1 for j in c[2]] for c in x['marks']}; q = pk.near(x, D_); num = sorted(by_).index(k)
+        if not m and q and num % 3 == 0 and not (r == 2 and num % 50 == 0): m = {'aci': [q[0] - lo + 1]}
+        return '\t'.join((k, '+'.join(sorted(m)) or '-', 'A' if 'art' in m else 'T' if 'pri' in m else 'R' if 'hos' in m else 'C', 'acc' if 'aci' in m else 'nom' if 'nci' in m else 'same', ','.join(str(j) for v in m.values() for j in v), '', '1', ''))
+    import re
+    asked = lambda f: re.findall(r'^- \[(.*?)\]', open(os.path.join(tmp, f), encoding='utf8').read(), re.M); put = lambda f, L_: open(os.path.join(tmp, f), 'w', encoding='utf8').write('\n'.join(L_) + '\n')
+    for f in sorted(os.listdir(tmp)):
+        if f.endswith('.md'): put(f[:-3] + '.ans.tsv', [reply(k, int(f[1])) for k in asked(f)])
+    ok('the answers of both readers are accepted', 'WRONG' not in run(pk.check, tmp)); told = run(pk.third, tmp); ctl = json.load(open(os.path.join(tmp, 'controls_third.json')))
+    ok('planted wrong answers for the third reader without a tree', len(ctl['P1']) == len(ctl['P2']) == 6)
+    T3 = [reply(k, 1) for k in asked('third.md')]
+    def stops(L_):
+        put('third.ans.tsv', L_)
+        try: run(pk.take, tmp, 'a test'); return False
+        except SystemExit: return True
+    ok('take: a line of the third reader missing, of a place not asked, with an unknown code, with a word outside the section', all(stops(v) for v in (T3[1:], T3 + [reply(next(k for k in by_ if k not in asked('third.md')), 1)], [T3[0].replace('\tC\t', '\tQ\t')] + T3[1:], ['\t'.join(T3[0].split('\t')[:4] + ['999'] + T3[0].split('\t')[5:])] + T3[1:])))
+    put('third.ans.tsv', T3); run(pk.take, tmp, 'a test'); rg = [l.split('\t') for l in open(os.path.join(tmp, 'reg.tsv'), encoding='utf8').read().rstrip('\n').split('\n')]; fx = [l.split('\t') for l in open(os.path.join(tmp, 'fix.tsv'), encoding='utf8').read().rstrip('\n').split('\n')]
+    ok('take: one line for each infinitive, each under its own text', [r[0] for r in rg] == [x['t'] for x in I_] and {r[0] for r in fx} == set(OW) and all(r[2] == 'add' and r[3] == 'aci' for r in fx))
+    for r in fx: X_ = D_[r[0]]; a, b = inf.sections(X_)[r[1]]; X_['C'].append([inf.one(X_['W'], a, b, r[4]), r[3], [inf.one(X_['W'], a, b, w) for w in r[5].split()], [inf.one(X_['W'], a, b, w) for w in r[6].split()]])
+    left = {z[0] for z in inf.problems(rg, D_)}; ok(f'the register takes the new lines; what is left are the older words: {left}', left <= {'the words of the mark do not fit it', 'no such governing word'})
+    ok('... and names the old marks whose function nobody has determined', has(inf.fit(rg, D_), 'function or subject not determined'))
+    ok('a first book of one work is not taken for that of the other', has(inf.problems([['cyropaedia-1'] + r[1:] if r[0] == 'memorabilia-1' else r for r in rg], D_), 'no such word') and has(inf.missing([r for r in rg if r[0] != 'cyropaedia-1'], {t: (t, 'x') for t in OW}, []), 'no lines'))
 print(f'infinitives: {n} cases; FAIL: {bad}'); sys.exit(1 if bad else 0)

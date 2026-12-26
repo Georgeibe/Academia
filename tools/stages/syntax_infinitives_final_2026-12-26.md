@@ -15,15 +15,15 @@ Of 2,313 infinitives 545 had a mark that stood before these branches. 111 of the
 | older marks now read by two | **545 of 545** |
 | confirmed | 538 |
 | taken out | aci: 6.1.19 ὑποστῆναι (ἔπειθεν has the person as object), 6.1.32 ἄρχειν (depends on συνεθελῆσαι; αὐτόν is the subject of that verb), 7.6.12 ἐλθεῖν (object of πείσαιμι); nci: 7.2.17 ἰέναι (with καλά), 7.6.37 εἶναι, second (καιρός predicate, the subject is κατακαίνειν) |
-| open now | 7.7.45 ἔχειν: με object of αἰτιᾶσθαι or subject; the older aci taken back |
+| open now | 7.7.45 ἔχειν: με object of αἰτιᾶσθαι or subject; the older aci taken back; so also 6.2.9 διαφθείρειν with the same verb (no mark before or now; §8) |
 | added | ἄν with γνῶναι, 6.1.31 |
-| words of the mark corrected | 27 (20 aci, 7 nci): mostly the predicate was missing, or a word too many (καί, ἄκρατος, αὐτοῦ "there", τὸ στράτευμα of the governing infinitive) |
+| words of the mark corrected | 27 (20 aci, 7 nci), and 36 more after the independent review (§8). The 27: mostly the predicate was missing, or a word too many (καί, ἄκρατος, αὐτοῦ "there", τὸ στράτευμα of the governing infinitive) |
 | functions of the 143 | O 100, C 37, S 4, E 2; none is left without function and subject |
 | subject left out (accp) | 1 more, 2.4.26 εἶναι |
 
 The 16 places of the Anabasis on the list `aci_to_check.tsv` are settled: 15 have an expressed subject (a substantivised adjective or participle, οὐδείς, ἕκαστος …), one a subject left out (7.6.16). 393 places of other texts stay on the list, not read.
 
-**Open on purpose: 19 infinitives**, each with both readings in `tools/open_readings.tsv`; 1.6.2 (does ταῦτα belong to ἐδόκει or to ἀκούσαντι) is there too, though the mark is certain.
+**Open on purpose: 20 infinitives**, each with both readings in `tools/open_readings.tsv`; 1.6.2 (does ταῦτα belong to ἐδόκει or to ἀκούσαντι) is there too, though the mark is certain.
 
 ## 4. Controls
 - True marks shown as missing, 65 for each reader: 64 found by each; the two others are 7.7.45 and 6.1.32, both really wrong or open.
@@ -35,7 +35,7 @@ The 16 places of the Anabasis on the list `aci_to_check.tsv` are settled: 15 hav
 A program compared every mark with the forms and the sentence members (now a standing check, `fit` in `tools/infinitives.py`, with tests on spoiled data). Put right:
 - **One form for the words**: article, ὥστε, πρίν alone; 27 marks named the subject too, 137 did not.
 - **Members**, two readers apart each (63 and 33 questions, with 14 and 10 controls), some by the readers of the last check: 26 cards. 16 words called subject are objects, most of them the person with τάττω, πείθω, ἀναγκάζω, βιάζομαι, κωλύω, ἐπαίρω, ὑπάγομαι (1.5.7, 2.4.3, 3.1.25, 5.7.8, 5.8.8, 5.8.16, 6.1.19, 7.6.12 …); two nominatives of a personal construction were S and are s (3.1.11, 6.3.19); τόν (1.5.11), τοὺς ἄνω ὄντας (4.2.1), τοὺς φίλους γεγενημένους (7.7.16) stand as nouns; 2.5.15 σε is the object of πεῖσαι.
-- 2.5.28 τὸν διαβάλλοντα is the subject of εἶναι, Μένωνα the predicate, αὐτόν the subject of the participles after εἰδώς. 2.3.11 αἰσχύνην is predicate for both readers, both with a doubt.
+- 2.5.28 τὸν διαβάλλοντα is the subject of εἶναι, Μένωνα the predicate, αὐτόν the subject of the participles after εἰδώς. 2.3.11 αἰσχύνην is predicate for both readers, both with a doubt; the subject of εἶναι is then the infinitive.
 - The last check: 101 questions, all answered "right", and 13 remarks nobody had asked for; each decided by another reader: 7 entered (above), the member of participles left by the custom of the site, 7.6.37 καιρός left without nci by rule 14. By the way 7.6.22: the mark of the participle φυλαξαμένους loses its object πᾶσαν.
 
 ## 6. The mechanism for other works
@@ -45,3 +45,12 @@ A program compared every mark with the forms and the sentence members (now a sta
 
 ## 7. Evidence
 `tools/stages/infinitives_3/` (tasks, answers, keys, `members_check/`, `subjects_check/`), hashes in `tools/stages/infinitives_books.tsv`; the last check in `tools/stages/evidence/anabasis/cards_answers/`.
+
+## 8. Independent review (AI) of commit `36120f68`, and what it changed
+Another AI agent read the branch against the saved answers and tried to break the programs. It confirmed the 143 functions, the changed marks and members, the hashes, and found:
+- **A fault of `infinitives_pack.py`**: when both readers gave the same words and the data had others, only the core of the words was compared; missing articles, attributes and appositions were not shown. Now shown (`olddiffer`), and `fit` names a genitive among the words and an article left out. **36 marks corrected** (aci 25, nci 11; 5.2.11 for the second time): e.g. 1.3.20 Ἀβροκόμαν ἐχθρὸν ἄνδρα, 2.5.6 τὰς τοιαύτας ἀγνωμοσύνας, 5.2.18 Τολμίδην τὸν κήρυκα, 7.2.22 Τήρης ὁ πρόγονος. Prepositional phrases and genitives (παρὰ θαλάττῃ, τῶν λοχαγῶν) stay out by the rule of the added marks. All read once more by one further AI reader; it refused νῦν at 7.7.27 (it belongs to the participle), so the older words stay there.
+- **Register**: governing words that were stale (6.1.32, 7.2.17) or written twice (2.1.13, 7.6.32, 7.7.14, 7.8.9); 2.3.11 εἶναι `imp`; the personal construction is `nom` in all books (2.4.12, 2.5.15, 2.5.16, 3.2.38). A subject code of the register that differs from the readers' has its reason in the note; `problems` now asks for that at older and withdrawn marks too.
+- **6.2.9 διαφθείρειν** is open like 7.7.45 (αἰτιάομαι with accusative and infinitive); both readers had been in doubt. 5.5.19 stays aci: αἴτιον is a predicate, both readers sure.
+- **Quotations** of `open_readings.tsv` at 1.9.15, 3.2.26, 6.5.17 are now letter for letter those of the text, with its signs.
+- **Other works**: texts without sentence members or without a tree no longer stop `third`, `old`, `fit`; the lines of the third reader are checked before anything is made; words outside the section, folders that are gone, files in subfolders, unfinished lines of `open_readings.tsv` are named. A test takes Memorabilia I and Cyropaedia I together through pack, check, third and take with invented answers (nothing of it is kept). The older-marks part (`old` … `oldtake`) has been run on the Anabasis only.
+- Eleven changes of the program that no test had noticed, or might not, are each caught now: `tools/test_infinitives.py` has 99 cases.
