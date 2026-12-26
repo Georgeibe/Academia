@@ -91,14 +91,17 @@ def inf_sec(x): d = _D.setdefault(x['t'], inf.data(x['t'])); a, b = inf.sections
 def check(DIR):
     I, by, D = load(DIR); A, key, bad = answers(DIR, by)
     for r in (1, 2):
-        K = key[str(r)]; a = A[r]; n = lambda ids: sum(i in a for i in ids); lost = [(i, by[i]['form'], sorted(site(by[i])), a[i]['s']) for i in K['hidden'] if i in a and not site(by[i]) & a[i]['m']]; drop = [(i, by[i]['form']) for i in K['shown'] if i in a and site(by[i]) - a[i]['m']]; took = [(i, by[i]['form'], v, a[i]['s']) for i, v in K['false'].items() if i in a and v in a[i]['m']]
-        print(f"reader {r}: hidden marks {n(K['hidden'])}, not found again {lost}; shown true marks {n(K['shown'])}, refused {drop}; false marks {n(K['false'])}, accepted {took}")
+        K = key[str(r)]; a = A[r]; n = lambda ids: sum(i in a for i in ids); lost = [(i, by[i]['form'], sorted(site(by[i])), a[i]['s']) for i in K['hidden'] if i in a and not site(by[i]) & a[i]['m']]; drop = [(i, by[i]['form']) for i in K['shown'] if i in a and site(by[i]) - a[i]['m']]; both = [(i, by[i]['form'], v, a[i]['s']) for i, v in K['false'].items() if i in a and v in a[i]['m']]; at = lambda i: {j - inf_sec(by[i])[0] + 1 for j in by[i]['obj']}; took = [z for z in both if set(a[z[0]]['w']) & at(z[0]) or z[2] == 'nci']; other = [z for z in both if z not in took]
+        print(f"reader {r}: hidden marks {n(K['hidden'])}, not found again {lost}; shown true marks {n(K['shown'])}, refused {drop}; false marks {n(K['false'])}, accepted {took}, the same code found on other words {other}")
     W = [k for k, x in by.items() if x['cls'] != 'M' and k in A[1] and k in A[2]]; print('read by both', len(W), 'same mark', sum(A[1][k]['m'] == A[2][k]['m'] for k in W)); return len(bad)
 def differ(A, by):
     o = {}
     for k, x in by.items():
         a, b = A[1].get(k), A[2].get(k)
-        if x['cls'] == 'M' or not a or not b: continue
+        if x['cls'] == 'M':
+            if any(z and site(x) - z['m'] for z in (a, b)): o[k] = ['an old mark refused']
+            continue
+        if not a or not b: continue
         w = [q for q, y in (('mark', a['m'] != b['m']), ('function', a['f'] != b['f']), ('subject', a['s'] != b['s']), ('not sure', '0' in (a['sure'], b['sure'])), ('words', a['m'] and a['m'] == b['m'] and set(a['w']) != set(b['w'])), ('governor', a['m'] == b['m'] and a['m'] & {'aci', 'nci'} and a['g'] != b['g'])) if y]
         if w: o[k] = w
     return o
@@ -110,7 +113,7 @@ def third(DIR):
     for k, x in by.items():
         if k not in W and k not in P1 + P2: continue
         if (x['t'], x['sec']) != last: last = (x['t'], x['sec']); o.append(f"\n## {k.rsplit('.', 1)[0]}\n" + numbered(D[x['t']], x['sec']))
-        a, b = full(A[1][k]), full(A[2][k]); lo = inf_sec(x)[0]
+        lo = inf_sec(x)[0]; old = '; '.join(f"{SHORT.get(c[1], c[1])} · words {','.join(str(j - lo + 1) for j in c[2]) or '-'}" for c in x['marks']); a, b = (full(A[r][k]) if k in A[r] else old for r in (1, 2))
         if k in P1: a = '- C same · words - · governor ' + (','.join(map(str, A[1][k]['g'])) or '-'); b = a
         if k in P2: a = f"aci C acc · words {','.join(str(j - lo + 1) for j in x['obj'] if j >= lo) or '-'} · governor {','.join(map(str, A[1][k]['g'])) or '-'}"
         o.append(f"- [{k}] {x['form']}\n    A: {a}\n    B: {b}")
@@ -125,6 +128,7 @@ def take(DIR, date):
         d = D[x['t']]['W']; a, b = inf_sec(x)[0], inf_sec(x)[-1] + 1; i = a + n - 1; f = nfc(d[i][0]); js = [j for j in range(a, b) if nfc(d[j][0]) == f]; return f if len(js) == 1 else f'{f}#{js.index(i) + 1}'
     for k, x in by.items():
         lo = inf_sec(x)[0]; old = site(x); a, b = A[1].get(k), A[2].get(k); c = T.get(k) if k not in fake else None; n = x['i'] - lo + 1; w0 = lambda j: nfc(D[x['t']]['W'][lo + j - 1][0]).lower()
+        if x['cls'] == 'M' and c and old - c['m']: print('the third reader too refuses an old mark:', k, x['form'], sorted(old), full(c), '| decide by hand, with a drop line')
         if x['cls'] == 'M': z = a or b; fu = z['f'] if z else {'art': 'A', 'hos': 'R', 'pri': 'T'}.get(next(iter(old)), '·'); su = z['s'] if z else '·'; st, m, note = 'marked before', old, ''
         else:
             z = FIN[k]; fu, su, m = z['f'], z['s'], z['m'] if k not in op else old; note = z['note'] if z['src'] == 'third' or z['sure'] == '0' else ''; new = m - old; lost = old - m
