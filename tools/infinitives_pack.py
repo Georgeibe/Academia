@@ -177,11 +177,11 @@ def unsure(DIR, A, T=()):
             if isinstance(v, dict) and v.get('sure') == '0': o.setdefault(i, 'in doubt')
     return o
 def settled(by, D):
-    """{id: why}: controls whose old mark the finished register no longer has: the key was wrong, not the reader"""
+    """{id: why}: controls whose old mark the finished register no longer has, or whose false mark it has now: the key was wrong, not the reader"""
     K = {tuple(r[:3]): {SHORT.get(q, q) for q in r[3].split('+')} - {'-'} for r in inf.lines()}; o = {}
     for i, x in by.items():
         d = D[x['t']]; m = K.get((x['t'], x['sec'], inf.name(d, x['t'], x['sec'], x['i']))); q = {SHORT.get(c[1], c[1]) for c in x['marks']}
-        if m is not None and q - m: o[i] = 'the key was wrong'
+        if m is not None and (q - m or not q and x.get('fk') and x['fk'][0] in m): o[i] = 'the key was wrong'   # an old mark that was wrong, or a "false" one that is right
     return o
 def tally(v, U):
     """a control in two counts: as answered, and without the open and doubtful places. {id: held} -> text"""
