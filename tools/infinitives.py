@@ -10,7 +10,7 @@ status    marked before · added (from this reading; the mark itself comes from 
           readings; no mark was put)
 Rules (EDITORIAL.md §15, rule 14): aci only with a subject of its own, expressed in the accusative or shown by an agreeing accusative; an accusative that is the object of the infinitive or of the governing verb makes none.
 reader1, reader2, third: mark, function, subject, ? = not sure, as answered (tools/stages/infinitives_1/ and so on; an item there is TEXT.SECTION.WORD, the word counted in its section; in the first two folders the bare number of the book of the Anabasis stands for the text)
-usage: infinitives.py [--check]   problems, exit 1 · --write   put CP into the data · --stats   the numbers · --unmarked   list of the read infinitives without a mark · --suspects TEXT…   places for a further look: second subjects, cases of predicates · --old-aci   the older aci of all texts with nothing but an adjective or participle for their words (kept in tools/stages/aci_to_check.tsv)"""
+usage: infinitives.py [--check]   problems, exit 1 · --write   put CP into the data · --stats   the numbers · --unmarked   list of the read infinitives without a mark · --count   write the numbers of the register down, after a change that is meant · --suspects TEXT…   places for a further look: second subjects, cases of predicates · --old-aci   the older aci of all texts with nothing but an adjective or participle for their words (kept in tools/stages/aci_to_check.tsv)"""
 import collections, hashlib, json, os, re, sys, unicodedata
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); from token_select import one, write_all; from mark_fixes import at
 F = os.path.join(R, 'tools', 'infinitives.tsv'); BOOKS = os.path.join(R, 'tools', 'stages', 'infinitives_books.tsv'); CODES = ('aci', 'nci', 'an_inf', 'art_inf', 'hoste_inf', 'prin'); ST = {'marked before', 'added', 'no mark', 'open', 'taken out'}
@@ -203,8 +203,36 @@ def journal(rows, fixes=None, opened=None):
     for f in opened:
         if f[4].strip() == f[5].strip(): bad.append(('the same reading twice', *f[:2]))
         v = [z for w in f[1].split() for z in at_.get((f[0], w), ())]
+        if v and re.match(r'(the )?mark .*certain', f[6]) and set(v) == {'open'}: bad.append(('open_readings.tsv has a certain mark, the register an open place', *f[:2]))
         if v and f[6].startswith(('no infinitive mark', 'no syntax mark')) and 'either case' not in f[6] and 'open' not in v: bad.append(('open_readings.tsv leaves it open, the register does not', *f[:2]))
     return bad
+def tallies(rows):
+    """{text: its numbers in words}: how many infinitives of each status, how many with a third answer, with a note"""
+    o = {}
+    for t in dict.fromkeys(r[0] for r in rows):
+        v = [r for r in rows if r[0] == t]; c = collections.Counter(r[7] for r in v); o[t] = ' · '.join([f'{k} {c[k]}' for k in sorted(ST) if c[k]] + [f'third {sum(bool(r[10]) for r in v)}', f'notes {sum(bool(r[11].strip()) for r in v)}'])
+    return o
+def counted(rows, said=None):
+    """the numbers written down for each book (infinitives_books.tsv, `count`, by --count) are those of the register: a status, a third answer or a note that changes in silence changes them"""
+    said = {r[1]: r[2] for r in (l.rstrip('\n').split('\t') for l in open(BOOKS, encoding='utf8')) if r[0] == 'count'} if said is None else said; now = tallies(rows)
+    return [('the numbers of the register are not those written down (if the change is meant: infinitives.py --count)', t, now.get(t, 'none'), said.get(t, 'none')) for t in sorted({*now, *said}) if now.get(t) != said.get(t)]
+def evidence(rows, bk, texts, root=None):
+    """the files beside the answers: none is empty that said something, controls have their false marks, an open place stands in open.tsv of its folder"""
+    root = root or os.path.join(R, 'tools', 'stages'); bad = []; one_ = {}
+    for t, (_, f) in bk.items(): one_.setdefault(f, []).append(t)
+    for f, T in one_.items():
+        rd = lambda x: open(os.path.join(root, f, x), encoding='utf8').read(); has = lambda x: os.path.exists(os.path.join(root, f, x))
+        bad += [('an empty file among the evidence', f, x) for x in on_disk(f) if has(x) and not rd(x).strip()]
+        if has('controls.json'):
+            K = json.loads(rd('controls.json')); bad += [('controls without a false mark', f, r) for r in '12' if isinstance(K, dict) and isinstance(K.get(r), dict) and 'false' in K[r] and not K[r]['false']]
+        if has('open.tsv') and f in LISTED:
+            ids = {l.split('\t')[0] for l in rd('open.tsv').split('\n')}
+            for r in rows:
+                if r[0] in T and r[7] == 'open':
+                    d = texts[r[0]]; a, b = sections(d)[r[1]]
+                    if f'{r[0]}.{r[1]}.{one(d["W"], a, b, r[2]) - a + 1}' not in ids: bad.append(('open in the register, not in open.tsv of the evidence', *r[:3]))
+    return bad
+LISTED = {'infinitives_charmides_meno', 'infinitives_hippias_alcibiades'}   # folders whose open.tsv names every open place; the older ones have the later ones in tools/open_readings.tsv alone
 def unasked(rows, O=None):
     """every open infinitive of the register has its two readings in tools/open_readings.tsv"""
     O = {(r[0], w) for r in (l.split('\t') for l in open(os.path.join(R, 'tools', 'open_readings.tsv'), encoding='utf8') if l.strip() and l[0] != '#') if len(r) == 9 and all(z.strip() for z in r) for w in r[1].split()} if O is None else O
@@ -244,7 +272,7 @@ def fit(rows, texts):
         if r[7] != 'open' and '·' in r[4:6]: bad.append(('function or subject not determined', *r[:6]))
     return bad
 def stale(rows, texts): return [('CP of the data is not that of the register: run tools/infinitives.py --write', t) for t, d in texts.items() if d.get('CP', []) != understood(rows, d, t)]
-def everything(rows, texts, listed=None): bk, fi = listed or books(); USED.clear(); return missing(rows, bk, required()) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts, [z for z in more() if z[0] in bk])) + reread(rows, texts) + stale(rows, texts) + unasked(rows) + journal(rows) + fit(rows, texts) + composition({t: texts[t] for t in bk if t in texts}, None, bk) + governed(rows, {t: texts[t] for t in bk if t in texts}, bk) + idle(decisions(), [t for t in bk if t in texts])
+def everything(rows, texts, listed=None): bk, fi = listed or books(); USED.clear(); return missing(rows, bk, required()) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts, [z for z in more() if z[0] in bk])) + reread(rows, texts) + stale(rows, texts) + unasked(rows) + journal(rows) + counted(rows) + evidence(rows, bk, texts) + fit(rows, texts) + composition({t: texts[t] for t in bk if t in texts}, None, bk) + governed(rows, {t: texts[t] for t in bk if t in texts}, bk) + idle(decisions(), [t for t in bk if t in texts])
 def understood(rows, d, t): return sorted(one(d['W'], *sections(d)[r[1]], r[2]) for r in rows if r[0] == t and r[5] == 'accp' and 'aci' in r[3].split('+'))
 def problems(rows, texts, kept=None):
     """[what is wrong]; rows: the lines, texts: {name: data} of the texts that must be complete"""
@@ -318,6 +346,8 @@ def suspects(t):
     for sec, (a, b) in S.items() if any(r[0] == t for r in lines()) else (): o += [('an accusative filed as subject of an infinitive that stands in no mark', t, sec, spot(d, sec, [j])) for j in range(a, b) if M[j] == 'S' and 'accusative' in par(j) and j not in used and not any(abs(i - j) < 15 for i in other)]
     return o
 def main():
+    if '--count' in sys.argv:
+        L = [l for l in open(BOOKS, encoding='utf8').read().rstrip('\n').split('\n') if not l.startswith('count\t')]; open(BOOKS, 'w', encoding='utf8').write('\n'.join(L + [f'count\t{t}\t{v}' for t, v in tallies(lines()).items()]) + '\n'); return 0
     if '--suspects' in sys.argv: [print(*x, sep='\t') for t in sys.argv[sys.argv.index('--suspects') + 1:] for x in suspects(t)]; return 0
     L = lines(); T = {t: data(t) for t in books()[0]}; C = collections.Counter
     for t, d in T.items():

@@ -386,4 +386,13 @@ PG_ = {t_: inf.data(t_) for t_ in ('protagoras', 'gorgias')}; IP_ = pk.inventory
 ok(f'{len(FA_)} false aci: cut down to the shares of the true ones', len(FA_) > 15 and max(sum(t_[k_] == v_ for t_ in FA_) / len(FA_) - sum(t_[k_] == v_ for t_ in TV_) / len(TV_) for k_ in TV_[0] for v_ in {t_[k_] for t_ in FA_}) < .2)
 twin_ = lambda x_: min(sum(t_[k_] != x_['tr'][k_] for k_ in t_) for t_ in TV_)
 ok('every false aci has a true twin that differs in one trait at the most', all(twin_(by_[i_]) <= 1 for i_ in {*KV_[1]['false'], *KV_[2]['false']} if by_[i_]['fk'][0] == 'aci'))
+# what the review of the Charmides and Meno changed on purpose and nothing noticed
+one_of = lambda f_: next(k_ for k_, r in enumerate(L) if f_(r)); put_ = lambda k_, i_, v_: L[:k_] + [[*L[k_][:i_], v_, *L[k_][i_ + 1:]]] + L[k_ + 1:]
+ok('a status changed in silence', all(inf.counted(put_(one_of(lambda r: r[7] == a_), 7, b_)) for a_, b_ in (('marked before', 'added'), ('added', 'marked before'), ('taken out', 'no mark')))); ok('a note or a third answer lost', inf.counted(put_(one_of(lambda r: r[10] and r[11]), 11, '')) and inf.counted(put_(one_of(lambda r: r[10]), 10, ''))); ok('the numbers of the real register', inf.counted(L) == [])
+ok('open_readings.tsv calls a mark certain where the register is open', has(J_(L, opened=[['meno 89.4', 'λέγεσθαι', 'x', 'q', 'the one', 'the other', 'mark aci, certain', 'w', 'd']]), 'has a certain mark') and not J_(L, opened=[['meno 89.4', 'λέγεσθαι', 'x', 'q', 'the one', 'the other', 'no infinitive mark', 'w', 'd']]))
+with tempfile.TemporaryDirectory() as tmp:
+    import shutil
+    ev_, F_ = {'meno': BK['meno'], 'charmides': BK['charmides']}, 'infinitives_charmides_meno'; shutil.copytree(os.path.join(inf.R, 'tools', 'stages', F_), f'{tmp}/{F_}'); E_ = lambda: inf.evidence(L, ev_, T, tmp); rd_ = lambda x: open(f'{tmp}/{F_}/{x}', encoding='utf8').read(); ok('the evidence of the Charmides and the Meno', E_() == [])
+    for x_, f_, w_ in (('decide.tsv', lambda s_: '\n', 'empty file'), ('open.tsv', lambda s_: s_.split('\n', 1)[1], 'not in open.tsv'), ('controls.json', lambda s_: json.dumps({**json.loads(s_), '1': {**json.loads(s_)['1'], 'false': {}}}), 'without a false mark')):
+        s_ = rd_(x_); open(f'{tmp}/{F_}/{x_}', 'w', encoding='utf8').write(f_(s_)); ok(f'evidence: {x_} spoiled', has(E_(), w_)); open(f'{tmp}/{F_}/{x_}', 'w', encoding='utf8').write(s_)
 print(f'infinitives: {n} cases; FAIL: {bad}'); sys.exit(1 if bad else 0)

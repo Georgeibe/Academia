@@ -50,6 +50,7 @@ def numbered(d, sec, S={}):
     a, b = inf.sections(d)[sec]; W = [w[0] for w in d['W']]; txt = next(s[1] for p in d['pages'] for s in p[1] if f'{p[0]}.{s[0]}' == sec); pos, o = 0, ''
     for j in range(a, b):
         m = re.compile(r'[⟨⟩\[\]†]*'.join(map(re.escape, W[j]))).search(txt, pos)   # the signs of the editor may stand inside a word
+        m = m or re.compile(r'\[[^\]]*\]' + re.escape(base(W[j])[:1]) + '?.?' + re.escape(W[j][1:])).search(txt, pos)   # [παρ]έχοιμι for ἔχοιμι
         if not m: o += f' {W[j]}/{j - a + 1}'; continue
         o += txt[pos:m.end()] + f'/{j - a + 1}'; pos = m.end()
     out = lambda r: ' '.join(f'{W[j]}/{j - a + 1}' for j in r); return f"(before: … {out(range(max(0, a - 30), a))})\n{o}{txt[pos:]}\n(after: {out(range(b, min(len(W), b + 20)))} …)"
