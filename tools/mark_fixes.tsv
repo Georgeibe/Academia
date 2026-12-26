@@ -16,9 +16,7 @@ anabasis-1	2.13	add	nci	θηρεῦσαι	Μίδας	λέγεται	nci: Μίδ�
 anabasis-1	2.15	drop	aci	συντάξαι	ἕκαστον τοὺς#2 ἑαυτοῦ	ἐκέλευσε	aci: ἕκαστον ← ἐκέλευσε
 anabasis-1	2.15	add	aci	συντάξαι	ἕκαστον	ἐκέλευσε	aci: ἕκαστον ← ἐκέλευσε
 anabasis-1	3.1	drop	art_inf	ἰέναι#1	τοῦ		τοῦ goes with πρόσω; no articular infinitive, remove the mark
-anabasis-1	3.6	drop	aci	εἶναι#1	ὑμᾶς πατρίδα φίλους συμμάχους	νομίζω	aci: ὑμᾶς ← νομίζω
 anabasis-1	3.6	drop	an_inf	ἀλέξασθαι			optatives read by two agents, or sample control; read by the main AI
-anabasis-1	3.6	add	aci	εἶναι#1	ὑμᾶς	νομίζω	aci: ὑμᾶς ← νομίζω
 anabasis-1	3.10	add	hoste_ind	ἐθέλω	ὥστε		ὥστε with the indicative had no mark; read by the main AI
 anabasis-1	3.13	add	obl_opt	εἴη	οἵα	ἐπιδεικνύντες	two readers agree: indirect question
 anabasis-1	3.14	add	final_opt	ἀποπλέοιεν	ὡς#3	αἰτεῖν#1	two readers agree: purpose
@@ -55,7 +53,6 @@ anabasis-1	7.17	drop	gen_abs	ὑποχωρούντων			ὑποχωρούντω
 anabasis-1	7.19	add	hoste_ind	ἐπορεύετο	ὥστε	ἔδοξε	ὥστε … ἐπορεύετο
 anabasis-1	8.2	drop	nci	ἐπιπεσεῖσθαι	οἱ Ἕλληνες	ἐδόκουν	ἐδόκουν "thought"; the king is understood as subject; remove the mark
 anabasis-1	8.9	add	nci	ἄρχειν	Τισσαφέρνης	ἐλέγετο	personal passive with nominative and infinitive
-anabasis-1	8.9	add	nci	εἶναι	οὗτοι#1	ἐλέγοντο	nci: οὗτοι ← ἐλέγοντο
 anabasis-1	8.10	add	iter_opt	ἐντυγχάνοιεν	ὅτῳ		two readers agree: whatever they met
 anabasis-1	8.13	add	final_opt	κυκλωθείη	μὴ	φοβούμενος	two readers agree: fear
 anabasis-1	8.15	add	ei_opt	παραγγέλλοι	εἴ	ἤρετο	two readers agree: whether
@@ -68,7 +65,6 @@ anabasis-1	8.24	add	nci	ἀποκτεῖναι	αὐτὸς	λέγεται	nomin
 anabasis-1	8.28	add	nci	περιπεσεῖν	Ἀρταπάτης	λέγεται	personal passive with nominative and infinitive
 anabasis-1	9.1	drop	gen_abs	δοκούντων	τῶν#2 Κύρου		τῶν δοκούντων belongs to παρὰ πάντων; remove the mark
 anabasis-1	9.4	add	hoste_ind	μανθάνουσιν	ὥστε	ἀκούουσι	hoste_ind: ὥστε ← ἀκούουσι
-anabasis-1	9.5	add	aci	εἶναι#2	αὐτὸν	ἔκρινον	ἔκρινον αὐτὸν … εἶναι
 anabasis-1	9.7	add	ei_opt	ὑπόσχοιτό	εἴ#3	ποιοῖτο	readers differ in one point, decided by the main AI: like the two coordinated εἴ-clauses
 anabasis-1	9.10	add	ei_opt	πράξειαν	εἰ	προοῖτο	two readers agree: coordinated with γένοιντο
 anabasis-1	9.11	drop	fut_ptc	ἀλεξόμενος			ἀλεξόμενος is present; remove the mark
@@ -98,9 +94,7 @@ anabasis-1	9.28	add	final_opt	δηλοίη	ὡς	ἐσπουδαιολογεῖ�
 anabasis-1	9.28	add	hoste_ind	κρίνω	ὥστε		hoste_ind: ὥστε ←
 anabasis-1	9.28	add	ei_opt	μέλλοιεν	εἰ	ἐσπουδαιολογεῖτο	two readers agree: coordinated, if ever
 anabasis-1	9.29	drop	aci	εἶναι	ὃν πιστόν αὐτὸν	ᾤετο	aci: ὃν ← ᾤετο
-anabasis-1	9.29	add	aci	εἶναι	ὃν	ᾤετο	aci: ὃν ← ᾤετο
 anabasis-1	10.1	add	nci	εἶναι	τέτταρες παρασάγγαι	ἐλέγοντο	personal passive with nominative and infinitive
-anabasis-1	10.7	add	nci	γενέσθαι	φρόνιμος	ἐλέγετο	nominative with the infinitive, subject Cyrus understood
 anabasis-1	10.9	add	final_opt	προσάγοιεν	μὴ	ἔδεισαν	two readers agree: fear
 anabasis-1	10.9	add	final_opt	κατακόψειαν	μὴ	ἔδεισαν	two readers agree: fear, coordinated
 anabasis-1	10.18	drop	final_opt	διαδιδοίη	ἵνα	καταλαμβάνουσι	final_opt: ἵνα ← παρεσκευάσατο
@@ -181,7 +175,7 @@ anabasis-2	5.23	add	gen_abs	παρόντων	ὑμῶν		ὑμῶν παρόντ
 anabasis-2	5.24	add	nci	λέγειν		ἔδοξε	personal ἔδοξε λέγειν
 anabasis-2	5.29	add	aci	ἔχειν	τὸ στράτευμα	ἐβούλετο	στράτευμα ἔχειν after ἐβούλετο
 anabasis-2	5.29	add	aci	εἶναι	τοὺς#1 παραλυποῦντας	ἐβούλετο	παραλυποῦντας εἶναι after ἐβούλετο
-anabasis-2	5.29	add	aci	ἰέναι	πάντας τοὺς#2 λοχαγοὺς καὶ#3 στρατηγοὺς	ἀντέλεγόν	μὴ ἰέναι πάντας after ἀντέλεγον
+anabasis-2	5.29	add	aci	ἰέναι	πάντας τοὺς#2 λοχαγοὺς στρατηγοὺς	ἀντέλεγόν	μὴ ἰέναι πάντας after ἀντέλεγον
 anabasis-2	5.32	add	iter_opt	ἐντυγχάνοιεν	ᾧτινι		general relative with optative, past main verb
 anabasis-2	5.35	drop	aci	ὁρᾶν			third reader; placed by the main AI
 anabasis-2	5.35	drop	aci	γιγνώσκειν			third reader; placed by the main AI
@@ -195,7 +189,6 @@ anabasis-2	6.13	add	iter_opt	παρείησαν	οἵτινες		οἵτινες
 anabasis-2	6.15	add	nci	ἐθέλειν		ἐλέγετο	personal ἐλέγετο ἐθέλειν
 anabasis-2	6.20	add	art_inf	εἶναι	τὸ		πρὸς τὸ εἶναι καὶ δοκεῖν
 anabasis-2	6.22	drop	aci	εἶναι#2			the number named another word of the same form (found 23 December 2026, AI)
-anabasis-2	6.22	add	aci	εἶναι#2	τὸ#2 ἁπλοῦν καὶ#3 ἀληθὲς	ᾤετο	aci: τὸ ἁπλοῦν καὶ ἀληθὲς ← ᾤετο; the number named another word of the same form (found 23 December 2026, AI)
 anabasis-2	6.22	add	iter_opt	ἐπιθυμοίη	ὧν		ὧν ἐπιθυμοίη, past main verb
 anabasis-2	6.22	add	art_inf	ἐπιορκεῖν	τοῦ		διὰ τοῦ ἐπιορκεῖν
 anabasis-2	6.23	add	iter_opt	φαίη	ὅτῳ		ὅτῳ φαίη … ἐγίγνετο
@@ -343,7 +336,6 @@ anabasis-4	2.15	add	aci	ἀπολιπεῖν	αὐτοὺς	ὑπώπτευον	
 anabasis-4	2.15	add	final_opt	πολιορκοῖντο	μὴ	δείσαντας	two readers agree: fear
 anabasis-4	2.24	add	iter_opt	εἴη	ὅπῃ	ἐκώλυον	repeated action in the past
 anabasis-4	2.25	add	iter_opt	κωλύοιεν	ὁπότε	ἔλυε	repeated action in the past
-anabasis-4	3.4	add	nci	εἶναι	οἱ Χαλδαῖοι#2	ἐλέγοντο	personal passive + infinitive
 anabasis-4	3.7	drop	perc	κωλύσοντας			third reader; placed by the main AI
 anabasis-4	3.7	add	perc	συνειλεγμένους	τοὺς#1 Καρδούχους#1	ἑώρων	verb of perceiving + participle
 anabasis-4	3.10	add	ei_opt	ἔχοι	εἴ	εἰπεῖν	two readers agree: if anyone had something to tell
@@ -435,7 +427,6 @@ anabasis-5	5.17	drop	art_inf	εἶναι	τὸ λαμβάνειν		art_inf: τ�
 anabasis-5	5.17	add	art_inf	εἶναι	τὸ		art_inf: τὸ εἶναι
 anabasis-5	5.18	add	aci	εἶναι	Μάκρωνας φίλους	ἐνομίζομεν	Μάκρωνας φίλους εἶναι
 anabasis-5	5.22	drop	aci	ποιεῖσθαι	τὸν Παφλαγόνα	δοκῇ#2	object of ποιεῖσθαι; no aci
-anabasis-5	6.2	add	art_inf	ξυμβουλεύειν	τῷ εἶναι		τῷ εἶναι καὶ ξυμβουλεύειν
 anabasis-5	6.3	drop	aci	εἶναι	φίλους τοὺς Ἕλληνας	ἐξὸν	τοὺς Ἕλληνας is object of αἱρήσονται; no such mark
 anabasis-5	6.4	add	wish_opt	γένοιτο			two readers agree: wish
 anabasis-5	6.11	drop	obl_opt	ἐργάζοιντο	ὡς#2	λέγειν#2	final_opt: ὡς ← λέγειν
@@ -476,7 +467,6 @@ anabasis-6	1.16	add	aci	ἔσεσθαι	μισθοφορὰν	ὑπισχνεῖ
 anabasis-6	1.18	add	gen_abs	οὔσης	πολυαρχίας		πολυαρχίας οὔσης
 anabasis-6	1.21	add	obl_opt	εἴη	ὅτι	ἐνθυμοῖτο	two readers agree: reported thought
 anabasis-6	1.26	add	aci	δοῦναί	τοὺς θεοὺς	εὔχομαι	τοὺς θεοὺς δοῦναι after εὔχομαι
-anabasis-6	1.27	add	aci	εἶναι	Λακεδαιμονίους	ὁμολογεῖν	Λακεδαιμονίους ἡγεμόνας εἶναι
 anabasis-6	1.29	add	gen_abs	ἄρχοντος	ἑνὸς		ἑνὸς ἄρχοντος
 anabasis-6	1.29	add	ei_opt	εὕροιτε	εἴ	θαυμάσαιμι	condition εἰ + optative with ἂν θαυμάσαιμι
 anabasis-6	2.5	add	gen_abs	καθημένων	ἡμῶν		ἡμῶν καθημένων
@@ -517,7 +507,6 @@ anabasis-6	5.13	add	obl_opt	εἴη#2	ὅτι	λέγει	εἴη after historica
 anabasis-6	5.13	add	obl_opt	εἴη#1	ὅ τι	θαυμάσας	two readers agree: indirect question
 anabasis-6	5.14	add	perc	προξενήσαντα	με	ἴστε	με … προξενήσαντα after ἴστε
 anabasis-6	5.17	add	pot_opt	ἀποχωροίην	ἂν		two readers agree: ἄν from ἐπιοίην
-anabasis-6	5.19	add	aci	εἶναι	τὸ#1 νάπος	νομίζει	τὸ νάπος φοβερὸν εἶναι
 anabasis-6	5.22	drop	aci	γενέσθαι	ἁθρόον τὸ στράτευμα	ἐδόκει	nci: ἁθρόον τὸ στράτευμα ← ἐδόκει
 anabasis-6	5.22	add	nci	γενέσθαι	ἁθρόον τὸ στράτευμα	ἐδόκει	nci: ἁθρόον τὸ στράτευμα ← ἐδόκει
 anabasis-6	5.22	add	tygx	ἐτύγχανε	ὤν	ἐτύγχανε	ἐτύγχανε … ὤν
@@ -610,7 +599,6 @@ anabasis-7	4.23	add	obl_opt	λέγοιεν	ἃ	ἐπεδείκνυεν	two reade
 anabasis-7	5.6	add	final_opt	ἐκβληθείη	μὴ	ἔδεισε	two readers agree: fear
 anabasis-7	5.9	drop	obl_opt	ἀγάγοιεν	ὅτι	λέγειν	pot_opt: ἂν ← 
 anabasis-7	5.9	add	pot_opt	ἀγάγοιεν	ἂν		pot_opt: ἂν ← 
-anabasis-7	5.9	add	aci	παρέσεσθαι	μισθὸν	ὑπισχνεῖτο	μισθὸν … παρέσεσθαι
 anabasis-7	5.13	drop	prin	ὁρίσασθαι	πρὶν	ἔλεγον	prin: πρὶν ← ἀποθνῄσκειν
 anabasis-7	5.13	add	prin	ὁρίσασθαι	πρὶν	ἀποθνῄσκειν	prin: πρὶν ← ἀποθνῄσκειν
 anabasis-7	5.13	add	aci	ἀποθνῄσκειν	πολλοὺς	ἔλεγον	πολλοὺς ἀποθνῄσκειν
@@ -635,7 +623,6 @@ anabasis-7	6.32	add	an_inf	εἰδέναι	ἂν	φημι	an_inf: ἂν ← φη
 anabasis-7	6.36	add	gen_abs	ὄντων	θεῶν ἵλεων		θεῶν ἵλεων ὄντων, own subject
 anabasis-7	6.37	drop	nci	εἶναι#2	ὑμεῖς καιρὸς	δοκεῖ	nci: καιρὸς ← δοκεῖ
 anabasis-7	6.37	drop	nci	εἶναι#1			the number named another word of the same form (found 23 December 2026, AI)
-anabasis-7	6.37	add	nci	εἶναι#2	καιρὸς	δοκεῖ	the number named another word of the same form (found 23 December 2026, AI)
 anabasis-7	6.38	add	hoste_ind	δοκεῖτε	ὥστε		ὥστε with the indicative had no mark; read by the main AI
 anabasis-7	6.39	add	obl_opt	εἴη	τίς	ἐρωτῶντος	two readers agree: indirect question
 anabasis-7	6.43	add	obl_opt	ἀποθανοῖτο	ὡς	ἀκήκοε	ὡς ἀποθανοῖτο, indirect statement after historic present λέγει
@@ -747,14 +734,11 @@ anabasis-2	3.7	drop	ei_opt	ἔσοιντο	εἰ	ἠρώτα	second half of the 
 anabasis-2	3.7	add	obl_opt	ἔσοιντο	εἰ	ἠρώτα	indirect question, future optative after past ἠρώτα (third reader)
 anabasis-2	4.1	add	aci	μνησικακήσειν	βασιλέα	ἔφερον	δεξιὰς ἔφερον = brought pledges that the king would not bear a grudge (third reader)
 anabasis-2	4.24	add	gen_abs	διαβαινόντων#1			subject understood; ἐπιθήσεσθαι takes the dative, so the genitive is absolute (third reader)
-anabasis-2	4.26	add	hoste_inf	ἐκπεπλῆχθαι	ὥστε τὸν Πέρσην		second infinitive of the same ὥστε, joined by καί to δόξαι (third reader)
 anabasis-2	5.11	add	perc	ἔχοντα	σὲ	ὁρῶ	I see you having: participle with ὁρῶ, as 5.18 ὁρᾶτε (third reader)
 anabasis-2	5.11	add	perc	σῴζοντα	σὲ	ὁρῶ	second participle with σὲ ὁρῶ (third reader)
 anabasis-2	5.11	add	perc	οὖσαν	ταύτην	ὁρῶ	δύναμιν ... ταύτην ξύμμαχον οὖσαν depends on ὁρῶ (third reader)
 anabasis-2	5.18	drop	ei_opt	διαπορεύοιμεν	εἰ	εἰσὶ#2	apodosis is ἂν διαβαίητε, not εἰσί: take away, see mark+ ei_opt (third reader)
 anabasis-2	5.18	add	ei_opt	διαπορεύοιμεν	εἰ	διαβαίητε	you could not cross, if we did not carry you over (third reader)
-anabasis-2	5.22	add	art_inf	καταβῆναι	τὸ ἐμὲ#2		second infinitive under the same τό, joined by καί to γενέσθαι (third reader)
-anabasis-2	6.1	add	nci	γενέσθαι	ἀνὴρ	δόξας	personal δόξας with nominative ἀνὴρ and infinitive (third reader)
 anabasis-2	6.6	drop	hoste_inf	πολεμεῖν#2	ὥστε	ῥᾳθυμεῖν	ὥστε depends on πονεῖν, not on ῥᾳθυμεῖν: take away, see mark+ hoste_inf (third reader)
 anabasis-2	6.6	add	hoste_inf	πολεμεῖν#2	ὥστε	πονεῖν	βούλεται πονεῖν ὥστε πολεμεῖν (third reader)
 anabasis-2	6.17	add	nci	εἶναι	ἱκανὸς	νομίσας	subject of νομίσας and εἶναι the same: nominative ἱκανὸς with the infinitive (third reader)
@@ -762,7 +746,6 @@ anabasis-3	2.36	drop	aci	ἡγεῖσθαι	τίνας#1 τοῦ πλαισίο�
 anabasis-3	2.36	add	aci	ἡγεῖσθαι	τίνας#1	χρὴ	the same mark without the genitive, only τίνας#1: τοῦ πλαισίου is governed by ἡγεῖσθαι (third reader)
 anabasis-3	4.13	drop	hoste_ind	ἐφάνη	ὥστε	ἔδωκεν	the result follows from the main clause ἐπεφάνη, not from the relative clause ὅσους ἔδωκεν (third reader)
 anabasis-3	4.13	add	hoste_ind	ἐφάνη	ὥστε	ἐπεφάνη	the same mark with the right governing verb (third reader)
-anabasis-3	2.10	add	aci	εἶναι	τοὺς#3 θεούς	εἰκὸς	εἰκὸς + accusative τοὺς θεούς ἐναντίους εἶναι (third reader)
 anabasis-3	2.24	add	perc	κατασκευαζομένους	ἡμᾶς#2	ἑώρα	ἑώρα ἡμᾶς κατασκευαζομένους, as ἑώρων ἡμᾶς πάσχοντας in 3.12 (third reader)
 anabasis-3	3.5	add	aci	εἶναι#2	τὸν πόλεμον ἀκήρυκτον	δόγμα	content of δόγμα ποιήσασθαι: that the war be without heralds (third reader)
 anabasis-3	3.16	add	aci	φέρεσθαι	τὸ βέλος	φασιν	καὶ continues φασιν: τὸ βέλος φέρεσθαι (third reader)
@@ -777,18 +760,14 @@ anabasis-5	4.20	add	nci	εἶναι	ἱκανοὶ	ἡγησάμενοι	ἱκα
 anabasis-5	6.4	drop	nci	εἶναι#2	αὐτὴ ἡ ἱερὰ ξυμβουλὴ	δοκεῖ#2	εἶναι depends on λεγομένη (said to be sacred), δοκεῖ governs παρεῖναι (third reader)
 anabasis-5	6.4	add	nci	εἶναι#2	ἡ ἱερὰ ξυμβουλὴ	λεγομένη	ἡ ἱερὰ ξυμβουλὴ λεγομένη εἶναι: which is said to be sacred (third reader)
 anabasis-5	6.4	drop	nci	παρεῖναι	αὐτὴ ἡ ἱερὰ	δοκεῖ#2	the subject lacks its noun ξυμβουλὴ (third reader)
-anabasis-5	6.4	add	nci	παρεῖναι	αὐτὴ ἡ ἱερὰ ξυμβουλὴ	δοκεῖ#2	αὐτὴ ἡ ξυμβουλὴ δοκεῖ μοι παρεῖναι (third reader)
-anabasis-5	6.29	add	aci	εἶναι	τὰ ἱερὰ	ἀπεκρίνατο	ἀπεκρίνατο τὰ ἱερὰ καλὰ εἶναι (third reader)
 anabasis-5	6.29	add	perc	ὄντα	ἐμὲ	ᾔδει	ᾔδει ἐμὲ οὐκ ἄπειρον ὄντα, participle after οἶδα (third reader)
 anabasis-5	7.18	add	aci	ἥδεσθαί	αὐτοὺς#1	ἔφασαν	ἔφασαν ἥδεσθαί τε αὐτοὺς (third reader)
 anabasis-5	7.18	add	aci	μέλλειν	αὐτοὺς#1	ἔφασαν	ἔφασαν αὐτοὺς καὶ μέλλειν πλεῖν (third reader)
 anabasis-5	7.18	add	aci	θάπτειν	αὐτοὺς#2	κελεύειν	κελεύειν αὐτοὺς θάπτειν λαβόντας (third reader)
 anabasis-6	1.23	add	aci	ἐπιτίθεσθαι	ὄρνεα	ἔλεγεν	report of ἔλεγεν goes on in the infinitive, ὄρνεα its subject (third reader)
-anabasis-6	1.23	add	aci	εἶναι	οἰωνόν	ἔλεγεν	report of ἔλεγεν goes on, τὸν οἰωνόν subject of εἶναι (third reader)
 anabasis-6	1.23	add	aci	λαμβάνειν	αἰετὸν#2	ἔλεγεν	report of ἔλεγεν goes on, αἰετὸν πετόμενον subject of λαμβάνειν (third reader)
 anabasis-6	4.23	add	aci	ἰέναι	βουλόμενον	ἐκήρυξε	ἐκήρυξε τὸν βουλόμενον ἰέναι, accusative subject of the infinitive (third reader)
 anabasis-6	5.25	add	aci	διώκειν	μηδένα	παρήγγελτο	παρήγγελτο … μηδένα διώκειν, accusative subject of the infinitive (third reader)
-anabasis-6	6.27	add	aci	εἶναι	ληφθέντα	δόγμα	δόγμα ἦν … δημόσια εἶναι τὰ ληφθέντα, accusative subject of the infinitive (third reader)
 anabasis-7	3.18	drop	iter_opt	καλέσαι	ὁπότε		optative from reported speech: νομίζεται ὁπόταν καλέσῃ, a present custom, as ἐπεὶ διαβαίης 2.27 (third reader)
 anabasis-7	3.18	add	obl_opt	καλέσαι	ὁπότε	ἔλεγεν	optative from reported speech: νομίζεται ὁπόταν καλέσῃ, a present custom, as ἐπεὶ διαβαίης 2.27 (third reader)
 anabasis-7	3.42	drop	ei_opt	εἴη	εἰ	ἐσκέψατο	indirect question «whether», as εἰ ἀληθῆ εἴη 2.25: obl_opt (third reader)
@@ -5276,7 +5255,6 @@ anabasis-5	6.1	add	an_inf	εἶναι#1	ἂν#1	-	χρήσιμοι ἂν ἐδό
 anabasis-5	6.1	add	an_inf	εἶναι#2	ἂν#2	-	μόνοι ἂν ἐδόκουν ἱκανοὶ εἶναι: seemed that they alone would be able, ἄν belongs to εἶναι (cards read by two AI readers and a third where they differ, 24 December 2026)
 anabasis-5	6.27	add	aci	πείθειν	Ξενοφῶντα	-	δεινὸν εἴη Ξενοφῶντα πείθειν: accusative subject and infinitive (cards read by two AI readers and a third where they differ, 24 December 2026)
 anabasis-6	4.12	add	aci	παρασκευάζεσθαι	ὑμᾶς	-	ὑμᾶς δεῖ παρασκευάζεσθαι: accusative subject and infinitive (cards read by two AI readers and a third where they differ, 24 December 2026)
-anabasis-7	6.37	add	nci	εἶναι#1	κράτιστοι	-	νομιζόμενοι κράτιστοι εἶναι: nominative and infinitive (cards read by two AI readers and a third where they differ, 24 December 2026)
 anabasis-1	5.14	add	tygx	ἑπομένη	τάξις	ἔτυχε	ἔτυχε governs both participles, προσιὼν καὶ τάξις αὐτῷ ἑπομένη (third reader of the cards, 25 December 2026)
 cyropaedia-4	2.13	drop	aci	γενήσεσθαι	ὑμᾶς	νομίζομεν	γενήσεσθαι is the second member of the ὡς clause of result, ὡς οὐχ ἡμᾶς ἔσεσθαι, ἀλλὰ ὑμᾶς γενήσεσθαι (third reader of the cards, 25 December 2026)
 cyropaedia-4	2.13	add	hoste_inf	γενήσεσθαι	ὡς#2 ὑμᾶς	-	ὡς οὐχ ἡμᾶς ἔσεσθαι, ἀλλὰ ὑμᾶς γενήσεσθαι (third reader of the cards, 25 December 2026)
@@ -5306,7 +5284,6 @@ anabasis-1	3.18	add	aci	εἶναι#2	ἡμᾶς κακίους	δοκεῖ	two 
 anabasis-1	3.19	add	aci	βουλεύεσθαι	ἡμᾶς#2		two AI readers agree, 25 December 2026
 anabasis-1	4.4	add	nci	φυλάττειν	φυλακὴ	ἐλέγετο	two AI readers agree, 25 December 2026
 anabasis-1	4.17	add	nci	πέμψαι		ἐλέγετο	two AI readers agree, 25 December 2026
-anabasis-1	5.13	add	hoste_inf	τρέχειν	ὥστ’ ἐκείνους αὐτὸν Μένωνα		two AI readers agree, 25 December 2026
 anabasis-1	7.4	add	aci	ἀπελθεῖν	τὸν βουλόμενον ζηλωτὸν	ποιήσω	two AI readers agree, 25 December 2026
 anabasis-1	7.4	add	aci	ἑλέσθαι	πολλοὺς	ποιήσειν	two AI readers agree, 25 December 2026
 anabasis-1	7.7	add	aci	ποιῆσαι	ἡμᾶς	δεῖ	two AI readers agree, 25 December 2026
@@ -5318,7 +5295,6 @@ anabasis-1	8.22	add	aci	αἰσθάνεσθαι	τὸ#2 στράτευμα	νο�
 anabasis-1	9.5	add	nci	πείθεσθαι	Κῦρος	ἐδόκει	two AI readers agree, 25 December 2026
 anabasis-1	9.5	add	nci	χρῆσθαι	Κῦρος	ἐδόκει	two AI readers agree, 25 December 2026
 anabasis-1	9.14	add	nci	τιμᾶν		ὡμολόγητο	two AI readers and a third, 25 December 2026; personal ὡμολόγητο, Cyrus in the ending; ἀγαθούς object
-anabasis-1	9.15	add	hoste_inf	ἀξιοῦσθαι	ὥστε τοὺς#2 κακοὺς		two AI readers agree, 25 December 2026
 anabasis-1	9.26	add	aci	ἐπιλέγειν	τὸν φέροντα	κελεύων	two AI readers agree, 25 December 2026
 anabasis-1	9.26	add	aci	γεύσασθαι	σὲ	βούλεται	two AI readers agree, 25 December 2026
 anabasis-2	1.7	add	nci	εἶναι	ἐπιστήμων	προσεποιεῖτο	two AI readers and a third, 25 December 2026; προσποιοῦμαι "claim to be"
@@ -5333,7 +5309,6 @@ anabasis-2	2.4	add	hoste_inf	ἀναπαύεσθαι	ὡς		two AI readers and a
 anabasis-2	2.8	add	nci	ἔσεσθαι	οἵ Ἕλληνες ὁ Ἀριαῖος οἱ#3 κράτιστοι σύμμαχοί	ὤμοσαν	two AI readers agree, 25 December 2026
 anabasis-2	2.16	add	nci	φεύγειν		δοκοίη	two AI readers agree, 25 December 2026
 anabasis-2	2.21	add	aci	τίθεσθαι	τοὺς Ἕλληνας	παρήγγειλεν	two AI readers agree, 25 December 2026
-anabasis-2	3.3	add	hoste_inf	εἶναι	ὡς μηδένα		two AI readers and a third, 25 December 2026; continues ὡς/6; καταφανῆ/18 predicate; text in daggers
 anabasis-2	3.27	add	aci	ὀμόσαι	ὑμᾶς	δεήσει	two AI readers agree, 25 December 2026
 anabasis-2	4.4	add	aci	ἀπαγγεῖλαι	ἡμᾶς	βουλήσεται	two AI readers agree, 25 December 2026
 anabasis-2	4.6	add	aci	σωθῆναι	οὐδένα	οἷόν	two AI readers agree, 25 December 2026
@@ -5717,3 +5692,113 @@ anabasis-7	1.40	add	fut_ptc	ἡγησόμενον	ὡς#2		ὡς οὐχ ἡγη
 anabasis-6	4.7	drop	gen_abs	βουλομένων			the mark had no subject; entered anew
 anabasis-6	4.7	add	gen_abs	βουλομένων	τινῶν		βουλομένων τινῶν κατοικίσαι πόλιν (three AI readers, 26 December 2026)
 anabasis-3	2.20	drop	aci	ἡγεῖσθαι			οὓς … ἄνδρας shared by λαβόντες and κελεύωμεν: open (tools/open_readings.tsv), two AI readers, 26 December 2026
+anabasis-1	3.18	drop	aci	εἶναι#1			words: φλυαρίας predicate (two AI readers and a third, 26 December 2026)
+anabasis-1	3.18	add	aci	εἶναι#1	ταῦτα φλυαρίας	φημι	words: φλυαρίας predicate (two AI readers and a third, 26 December 2026)
+anabasis-1	8.9	drop	nci	εἶναι			words: personal ἐλέγοντο; Αἰγύπτιοι predicate (two AI readers and a third, 26 December 2026)
+anabasis-1	8.9	add	nci	εἶναι	Αἰγύπτιοι οὗτοι#1	ἐλέγοντο	words: personal ἐλέγοντο; Αἰγύπτιοι predicate (two AI readers and a third, 26 December 2026)
+anabasis-1	9.5	drop	aci	εἶναι#2			words: both predicates belong to the one εἶναι (two AI readers and a third, 26 December 2026)
+anabasis-1	9.5	add	aci	εἶναι#2	αὐτὸν φιλομαθέστατον μελετηρότατον	ἔκρινον	words: both predicates belong to the one εἶναι (two AI readers and a third, 26 December 2026)
+anabasis-1	9.29	drop	aci	εἶναι			words: ὅν subject, πιστόν predicate; αὐτόν belongs to ηὗρε (two AI readers and a third, 26 December 2026)
+anabasis-1	9.29	add	aci	εἶναι	ὃν πιστόν	ᾤετο	words: ὅν subject, πιστόν predicate; αὐτόν belongs to ηὗρε (two AI readers and a third, 26 December 2026)
+anabasis-1	10.7	drop	nci	γενέσθαι			words: personal ἐλέγετο; Ἐπισθένης Ἀμφιπολίτης is the expressed subject of ἦρχε and ἐλέγετο (two AI readers and a third, 26 December 2026)
+anabasis-1	10.7	add	nci	γενέσθαι	Ἐπισθένης Ἀμφιπολίτης φρόνιμος	ἐλέγετο	words: personal ἐλέγετο; Ἐπισθένης Ἀμφιπολίτης is the expressed subject of ἦρχε and ἐλέγετο (two AI readers and a third, 26 December 2026)
+anabasis-2	4.26	drop	aci	εἶναι			words: τὸ στράτευμα stands with the governing δόξαι; πάμπολυ agrees (two AI readers and a third, 26 December 2026)
+anabasis-2	4.26	add	aci	εἶναι	πάμπολυ	δόξαι	words: τὸ στράτευμα stands with the governing δόξαι; πάμπολυ agrees (two AI readers and a third, 26 December 2026)
+anabasis-2	5.28	drop	aci	εἶναι			words: τὸν διαβάλλοντα and Μένωνα are subject and predicate (two AI readers and a third, 26 December 2026)
+anabasis-2	5.28	add	aci	εἶναι	τὸν διαβάλλοντα Μένωνα	ὑπώπτευε	words: τὸν διαβάλλοντα and Μένωνα are subject and predicate (two AI readers and a third, 26 December 2026)
+anabasis-2	6.1	drop	nci	γενέσθαι			words: personal δόξας, therefore nom (two AI readers and a third, 26 December 2026)
+anabasis-2	6.1	add	nci	γενέσθαι	Κλέαρχος ἀνὴρ πολεμικὸς φιλοπόλεμος	δόξας	words: personal δόξας, therefore nom (two AI readers and a third, 26 December 2026)
+anabasis-2	6.22	add	aci	εἶναι#2	τὸ#2 ἁπλοῦν ἀληθὲς τὸ#3 αὐτὸ	ᾤετο	words: predicate τὸ αὐτό; καί/22 does not belong (two AI readers and a third, 26 December 2026)
+anabasis-3	2.10	drop	aci	εἶναι			words: one εἶναι with two predicates, ἐναντίους and συμμάχους (two AI readers and a third, 26 December 2026)
+anabasis-3	2.10	add	aci	εἶναι	ἐναντίους τοὺς#3 θεούς συμμάχους	εἰκὸς	words: one εἶναι with two predicates, ἐναντίους and συμμάχους (two AI readers and a third, 26 December 2026)
+anabasis-3	2.34	drop	aci	εἶναι			words: ἀπεχούσας agrees with κώμας as attribute (or predicate) (two AI readers and a third, 26 December 2026)
+anabasis-3	2.34	add	aci	εἶναι	κώμας καλὰς ἀπεχούσας	ἀκούω	words: ἀπεχούσας agrees with κώμας as attribute (or predicate) (two AI readers and a third, 26 December 2026)
+anabasis-4	3.4	drop	nci	εἶναι			words: personal ἐλέγοντο (two AI readers and a third, 26 December 2026)
+anabasis-4	3.4	add	nci	εἶναι	οἱ Χαλδαῖοι#2 ἐλεύθεροί ἄλκιμοι	ἐλέγοντο	words: personal ἐλέγοντο (two AI readers and a third, 26 December 2026)
+anabasis-5	4.29	drop	nci	εἶναι			words: ἄκρατος μέν and κερασθεὶς δέ are circumstantial; predicates ὀξύς, then εὐώδης and ἡδύς with the same ἐφαίνετο εἶναι (two AI readers and a third, 26 December 2026)
+anabasis-5	4.29	add	nci	εἶναι	ὃς ὀξὺς εὐώδης ἡδύς	ἐφαίνετο	words: ἄκρατος μέν and κερασθεὶς δέ are circumstantial; predicates ὀξύς, then εὐώδης and ἡδύς with the same ἐφαίνετο εἶναι (two AI readers and a third, 26 December 2026)
+anabasis-5	6.4	drop	nci	παρεῖναι			words: ἡ … λεγομένη is one subject phrase, so the participle belongs to it (two AI readers and a third, 26 December 2026)
+anabasis-5	6.4	add	nci	παρεῖναι	αὐτὴ ἡ ἱερὰ ξυμβουλὴ λεγομένη	δοκεῖ#2	words: ἡ … λεγομένη is one subject phrase, so the participle belongs to it (two AI readers and a third, 26 December 2026)
+anabasis-5	6.29	drop	aci	εἶναι			words: καλά predicate (two AI readers and a third, 26 December 2026)
+anabasis-5	6.29	add	aci	εἶναι	τὰ ἱερὰ καλὰ	ἀπεκρίνατο	words: καλά predicate (two AI readers and a third, 26 December 2026)
+anabasis-6	1.19	drop	aci	ὑποστῆναι			αὐτόν object of ἔπειθεν (two AI readers and a third, 26 December 2026)
+anabasis-6	1.23	drop	aci	εἶναι			words: χρηματιστικόν predicate; indirect speech after ἔλεγεν continued (two AI readers and a third, 26 December 2026)
+anabasis-6	1.23	add	aci	εἶναι	χρηματιστικὸν τὸν#1 οἰωνόν	ἔλεγεν	words: χρηματιστικόν predicate; indirect speech after ἔλεγεν continued (two AI readers and a third, 26 December 2026)
+anabasis-6	1.27	drop	aci	εἶναι			words: ἡγεμόνας predicate (two AI readers and a third, 26 December 2026)
+anabasis-6	1.27	add	aci	εἶναι	Λακεδαιμονίους ἡγεμόνας	ὁμολογεῖν	words: ἡγεμόνας predicate (two AI readers and a third, 26 December 2026)
+anabasis-6	1.31	add	an_inf	γνῶναι	ἂν	ἐσήμηναν	ἄν with γνῶναι (potential); subject ἰδιώτην (two AI readers and a third, 26 December 2026)
+anabasis-6	1.32	drop	aci	ἄρχειν			complement of συνεθελῆσαι; αὐτόν is the subject of that verb (two AI readers and a third, 26 December 2026)
+anabasis-6	5.19	drop	aci	εἶναι			words: τὸ νάπος τοῦτο put before εἴ, φοβερόν predicate (two AI readers and a third, 26 December 2026)
+anabasis-6	5.19	add	aci	εἶναι	τὸ#1 νάπος τοῦτο φοβερὸν	νομίζει	words: τὸ νάπος τοῦτο put before εἴ, φοβερόν predicate (two AI readers and a third, 26 December 2026)
+anabasis-6	6.20	drop	aci	χρῆσθαι			words: σε taken up again by σὲ αὐτόν; κρίναντα circumstantial (two AI readers and a third, 26 December 2026)
+anabasis-6	6.20	add	aci	χρῆσθαι	σε σὲ αὐτὸν	κελεύουσί	words: σε taken up again by σὲ αὐτόν; κρίναντα circumstantial (two AI readers and a third, 26 December 2026)
+anabasis-6	6.27	drop	aci	εἶναι			words: content of the δόγμα; δημόσια predicate (two AI readers and a third, 26 December 2026)
+anabasis-6	6.27	add	aci	εἶναι	δημόσια#2 τὰ#2 ληφθέντα	δόγμα	words: content of the δόγμα; δημόσια predicate (two AI readers and a third, 26 December 2026)
+anabasis-7	2.17	drop	nci	ἰέναι			with καλά "favourable for going"; τὰ ἱερά belongs to εἶναι (two AI readers and a third, 26 December 2026)
+anabasis-7	5.9	drop	aci	παρέσεσθαι			words: ἔκπλεων predicate; the genitive δυοῖν μηνοῖν depends on μισθόν and does not agree (48,49 only if genitive attributes are counted) (two AI readers and a third, 26 December 2026)
+anabasis-7	5.9	add	aci	παρέσεσθαι	τόν μισθὸν ἔκπλεων	ὑπισχνεῖτο	words: ἔκπλεων predicate; the genitive δυοῖν μηνοῖν depends on μισθόν and does not agree (48,49 only if genitive attributes are counted) (two AI readers and a third, 26 December 2026)
+anabasis-7	6.10	drop	nci	ἔχειν			words: personal δοκῶ μοι; ἐγώ expressed; ἄν with ἔχειν (two AI readers and a third, 26 December 2026)
+anabasis-7	6.10	add	nci	ἔχειν	ἐγὼ	δοκῶ	words: personal δοκῶ μοι; ἐγώ expressed; ἄν with ἔχειν (two AI readers and a third, 26 December 2026)
+anabasis-7	6.12	drop	aci	ἐλθεῖν			ὑμᾶς object of πείσαιμι (two AI readers and a third, 26 December 2026)
+anabasis-7	6.37	drop	nci	εἶναι#2			καιρός predicate; the subject is the infinitive κατακαίνειν (two AI readers and a third, 26 December 2026)
+anabasis-7	7.16	drop	aci	πάσχειν			words: the whole phrase τοὺς φίλους … γεγενημένους is the subject; its head is τοὺς … γεγενημένους (see X1) (two AI readers and a third, 26 December 2026)
+anabasis-7	7.16	add	aci	πάσχειν	τοὺς φίλους γεγενημένους	ἀξιοῦμεν	words: the whole phrase τοὺς φίλους … γεγενημένους is the subject; its head is τοὺς … γεγενημένους (see X1) (two AI readers and a third, 26 December 2026)
+anabasis-7	7.45	drop	aci	ἔχειν			open: με the object of αἰτιᾶσθαι, "accuse me of having" (no mark); or the subject of ἔχειν, "allege that I have" (aci) (two AI readers and a third, 26 December 2026)
+anabasis-1	4.16	drop	prin	ἀποκρίνασθαι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-1	4.16	add	prin	ἀποκρίνασθαι	πρὶν	διέβησαν	the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-1	5.13	drop	hoste_inf	ἐκπεπλῆχθαι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-1	5.13	add	hoste_inf	ἐκπεπλῆχθαι	ὥστ’	ἤλαυνεν	the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-1	5.13	drop	hoste_inf	τρέχειν			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-1	5.13	add	hoste_inf	τρέχειν	ὥστ’		the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-1	9.15	drop	hoste_inf	φαίνεσθαι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-1	9.15	add	hoste_inf	φαίνεσθαι	ὥστε		the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-1	9.15	drop	hoste_inf	ἀξιοῦσθαι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-1	9.15	add	hoste_inf	ἀξιοῦσθαι	ὥστε		the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-2	2.17	drop	hoste_inf	ἀκούειν			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-2	2.17	add	hoste_inf	ἀκούειν	ὥστε#1	ἐποίουν	the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-2	3.3	drop	hoste_inf	εἶναι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-2	3.3	add	hoste_inf	εἶναι	ὡς		the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-2	3.11	drop	hoste_inf	εἶναι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-2	3.11	add	hoste_inf	εἶναι	ὥστε		the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-2	4.26	drop	hoste_inf	ἐκπεπλῆχθαι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-2	4.26	add	hoste_inf	ἐκπεπλῆχθαι	ὥστε		the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-2	5.2	drop	prin	γενέσθαι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-2	5.2	add	prin	γενέσθαι	πρὶν	παῦσαι	the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-2	5.15	drop	art_inf	ἀπιστεῖν			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-2	5.15	add	art_inf	ἀπιστεῖν	τὸ#1		the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-2	5.15	drop	hoste_inf	πεῖσαι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-2	5.15	add	hoste_inf	πεῖσαι	ὥστε#2	ἐστὶ	the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-2	5.22	drop	art_inf	γενέσθαι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-2	5.22	add	art_inf	γενέσθαι	τὸ		the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-2	5.22	drop	art_inf	καταβῆναι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-2	5.22	add	art_inf	καταβῆναι	τὸ		the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-3	4.22	drop	hoste_inf	εἶναι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-3	4.22	add	hoste_inf	εἶναι	ὥστε		the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-4	1.4	drop	prin	καταλαβεῖν			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-4	1.4	add	prin	καταλαβεῖν	πρὶν	φθάσαι	the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-4	1.7	drop	prin	αἰσθέσθαι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-4	1.7	add	prin	αἰσθέσθαι	πρίν	ἀναβαίνει	the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-4	1.10	drop	art_inf	εἶναι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-4	1.10	add	art_inf	εἶναι	τὸ#1		the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-4	6.24	drop	prin	εἶναι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-4	6.24	add	prin	εἶναι	πρὶν	συμμιγνύασιν	the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-5	6.2	drop	art_inf	ξυμβουλεύειν			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-5	6.2	add	art_inf	ξυμβουλεύειν	τῷ		the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-5	6.33	drop	prin	εἶναι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-5	6.33	add	prin	εἶναι	πρὶν	ληφθῇ	the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-6	1.9	drop	hoste_inf	φαίνεσθαι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-6	1.9	add	hoste_inf	φαίνεσθαι	ὥστε	ἐξεκυβίστα	the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-6	1.26	drop	art_inf	προκριθῆναι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-6	1.26	add	art_inf	προκριθῆναι	τὸ		the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-6	5.26	drop	prin	κελεύειν			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-6	5.26	add	prin	κελεύειν	πρίν	ἔθεον	the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-7	1.41	drop	hoste_inf	γενέσθαι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-7	1.41	add	hoste_inf	γενέσθαι	ὥστε	ἐνέδει	the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-7	6.28	drop	art_inf	ἀναγκάζεσθαι			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-7	6.28	add	art_inf	ἀναγκάζεσθαι	τὸ		the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-7	7.35	drop	prin	ἐλθεῖν			the word of the mark is the article or conjunction alone (EDITORIAL.md §15, rule 14)
+anabasis-7	7.35	add	prin	ἐλθεῖν	πρὶν		the subject is seen from the member S; one form for all books (26 December 2026)
+anabasis-1	3.6	drop	aci	εἶναι#1			words: three predicate nouns with ὑμᾶς (two AI readers and a third, 26 December 2026)
+anabasis-1	3.6	add	aci	εἶναι#1	ὑμᾶς πατρίδα φίλους συμμάχους	νομίζω	words: three predicate nouns with ὑμᾶς (two AI readers and a third, 26 December 2026)
+anabasis-2	5.29	drop	aci	ἰέναι			a conjunction is no word of the mark (26 December 2026)
+anabasis-7	6.37	add	nci	εἶναι#1	κράτιστοι	-	νομιζόμενοι κράτιστοι εἶναι: nominative and infinitive (cards read by two AI readers and a third where they differ, 24 December 2026)

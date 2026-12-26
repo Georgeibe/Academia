@@ -69,7 +69,18 @@ for t in SEVEN: ok(f'{t} gone from the register and from the list at once', has(
 ok('the register without book II', has(inf.everything([r for r in L if r[0] != 'anabasis-2'], T), 'finished book has no lines'))
 ok('the list names a book of which the register has nothing', has(inf.missing(L, {**BK, 'anabasis-8': ('8', '-')}), 'finished book has no lines'))
 x = next(k for k, r in enumerate(L) if r[8] and r[9]); ok('one reader column of the real register changed', has(inf.everything(L[:x] + [L[x][:8] + ['aci S acc ?'] + L[x][9:]] + L[x + 1:], T), 'not the saved answer'))
-x = next(k for k, r in enumerate(L) if r[5] == 'accp'); ok('an open place that open_readings.tsv does not know', has(inf.unasked([['anabasis-1', '1.1', 'παρεῖναι', '-', 'C', 'acc', '-', 'open', '', '', '', '']]), 'open_readings')); ok('CP of the data emptied', has(inf.everything(L, {t: {**d, 'CP': []} for t, d in T.items()}), 'CP of the data'))
+x = next(k for k, r in enumerate(L) if r[5] == 'accp'); ok('an open place that open_readings.tsv does not know', has(inf.unasked([['anabasis-1', '1.1', 'παρεῖναι', '-', 'C', 'acc', '-', 'open', '', '', '', '']]), 'open_readings')); # words, forms and members of the marks agree; one word of the real data changed is noticed
+import copy
+def spoil(t, sec, w, f):
+    d = copy.deepcopy(T[t]); a, b = inf.sections(d)[sec]; i = inf.one(d['W'], a, b, w); f(d, i); return inf.fit(L, {**T, t: d})
+ok('words, forms and members of all marks agree', inf.fit(L, T) == [])
+ok('a subject called object', has(spoil('anabasis-4', '1.22', 'ἡμᾶς', lambda d, i: d.update(R=d['R'][:i] + 'o' + d['R'][i + 1:])), 'the member of a word'))
+ok('the nominative of a personal construction called S', has(spoil('anabasis-6', '3.19', 'στράτευμα', lambda d, i: d.update(R=d['R'][:i] + 'S' + d['R'][i + 1:])), 'the member of a word'))
+ok('a nominative in an aci', has(spoil('anabasis-4', '1.22', 'ἡμᾶς', lambda d, i: d['P'].__setitem__(d['W'][i][2], ['personal pronoun: nominative plural'])), 'a word in the nominative'))
+ok('a conjunction among the words', has(spoil('anabasis-4', '1.22', 'ἡμᾶς', lambda d, i: next(c for c in d['C'] if c[1] == 'aci' and i in c[2])[2].append(i + 1)), 'a conjunction'))
+ok('ὥστε with a second word', has(spoil('anabasis-2', '4.26', 'Πέρσην', lambda d, i: next(c for c in d['C'] if c[1] == 'hoste_inf' and abs(c[0] - i) < 3)[2].append(i)), 'alone for its word'))
+x = next(k for k, r in enumerate(L) if r[7] == 'marked before'); ok('a function not determined', has(inf.fit(L[:x] + [L[x][:4] + ['·'] + L[x][5:]] + L[x + 1:], T), 'not determined'))
+ok('CP of the data emptied', has(inf.everything(L, {t: {**d, 'CP': []} for t, d in T.items()}), 'CP of the data'))
 ok('a settled accp turned into something else', has(inf.reread(L[:x] + [L[x][:5] + ['same'] + L[x][6:]] + L[x + 1:], T), 'second reading'))
 ok('an answer file changed since it was recorded', has(inf.files({k: '0' * 12 for k in FI}), 'changed since')); ok('an answer file that is not in the list', has(inf.files({}), 'not in the list'))
 K = {tuple(r[:3]): r for r in L}

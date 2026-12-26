@@ -65,7 +65,8 @@ def answers(bk, texts, extra=()):
             z = place(r[0], pre)
             if z is None or z[1] not in S.get(z[0], {}): A.setdefault((f'{f}: no such text or section in the list', r[0]), {}); continue
             k = (z[0], S[z[0]][z[1]][0] + z[2] - 1); say = f"{'+'.join(sorted(r[1].split('+')))} {r[2]} {r[3] or '-'}{'' if r[6] == '1' else ' ?'}"
-            if who in A.setdefault(k, {}): A.setdefault((f'{f}: two answers of reader {who}', r[0]), {}); continue
+            if who in A.setdefault(k, {}) and not (who == 3 and f in {z_[2] for z_ in extra}):   # a third reader of a further reading decides anew
+                A.setdefault((f'{f}: two answers of reader {who}', r[0]), {}); continue
             A[k][who] = say
     return A
 def unlike(rows, texts, A):
@@ -107,8 +108,36 @@ def unasked(rows):
     """every open infinitive of the register has its two readings in tools/open_readings.tsv"""
     O = {(r[0], w) for r in (l.split('\t') for l in open(os.path.join(R, 'tools', 'open_readings.tsv'), encoding='utf8') if l.strip() and l[0] != '#') for w in r[1].split()}
     return [('open in the register, not in open_readings.tsv', *r[:3]) for r in rows if r[7] == 'open' and (f'An. {r[0][-1]}.{r[1]}' if r[0].startswith('anabasis-') else f'{r[0]} {r[1]}', r[2].split('#')[0]) not in O]
+LONE = {'an_inf': ('ἄν',), 'art_inf': ('ὁ',), 'hoste_inf': ('ὥστε', 'ὡς'), 'prin': ('πρίν', 'πρότερος', 'πρότερον')}
+def fit(rows, texts):
+    """do the words of the marks, their forms and their sentence members agree? Only the books of the register"""
+    bad = []
+    for r in rows:
+        if r[0] not in texts or 'R' not in texts[r[0]]: continue
+        d = texts[r[0]]; W, M = d['W'], d['R']; par = lambda j: d['P'][W[j][2]][0] if W[j][2] is not None else ''; lem = lambda j: d['L'][W[j][1]][0]
+        try: i = one(W, *sections(d)[r[1]], r[2])
+        except (KeyError, ValueError): continue
+        for h, c, m, g in d['C']:
+            if h != i or c not in CODES: continue
+            no = lambda why, *x: bad.append((why, *r[:4], *x))
+            if i in m or i in g or set(m) & set(g): no('the infinitive or the governing word among the words of the mark')
+            if c in LONE and (not m or any(lem(j) not in LONE[c] for j in m) or len({lem(j) for j in m}) != 1 or c != 'an_inf' and len(m) != 1 or c == 'art_inf' and not all('neuter' in par(j) and 'singular' in par(j) for j in m)): no('this mark has the article, the conjunction or ἄν alone for its word', [W[j][0] for j in m])
+            if c in ('aci', 'nci'):
+                case, S = ('accusative', 'S') if c == 'aci' else ('nominative', 's')
+                for j in m:
+                    p = par(j); other = 'nominative' if c == 'aci' else 'accusative'
+                    if other in p and lem(j) != 'ὁ': no(f'a word in the {other}', W[j][0])
+                    if p.startswith(('conjunction', 'particle')) and W[j][0] != 'ἢ': no('a conjunction or particle among the words', W[j][0])
+                    if case in p and M[j] in ('o', 's' if c == 'aci' else 'S'): no('the member of a word is not that of the mark', W[j][0], M[j])
+                if c == 'aci' and r[5] == 'acc' and not any(M[j] == S or par(j).endswith('infinitive') or lem(j) == 'ὁ' and j + 1 not in m or par(j).startswith('adverb') for j in m): no('no word of the mark is a subject', [W[j][0] for j in m])
+        s = set(r[3].split('+'))
+        for q, f in (('art_inf', 'A'), ('prin', 'T')):
+            if (q in s) != (r[4] == f): bad.append(('function and mark', *r[:5]))
+        if 'hoste_inf' in s and r[4] not in 'RF': bad.append(('function and mark', *r[:5]))
+        if r[7] != 'open' and '·' in r[4:6]: bad.append(('function or subject not determined', *r[:6]))
+    return bad
 def stale(rows, texts): return [('CP of the data is not that of the register: run tools/infinitives.py --write', t) for t, d in texts.items() if d.get('CP', []) != understood(rows, d, t)]
-def everything(rows, texts, listed=None): bk, fi = listed or books(); return missing(rows, bk, required()) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts, [z for z in more() if z[0] in bk])) + reread(rows, texts) + stale(rows, texts) + unasked(rows)
+def everything(rows, texts, listed=None): bk, fi = listed or books(); return missing(rows, bk, required()) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts, [z for z in more() if z[0] in bk])) + reread(rows, texts) + stale(rows, texts) + unasked(rows) + fit(rows, texts)
 def understood(rows, d, t): return sorted(one(d['W'], *sections(d)[r[1]], r[2]) for r in rows if r[0] == t and r[5] == 'accp' and 'aci' in r[3].split('+'))
 def problems(rows, texts):
     """[what is wrong]; rows: the lines, texts: {name: data} of the texts that must be complete"""
