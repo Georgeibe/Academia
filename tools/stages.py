@@ -110,6 +110,7 @@ def fingerprints(work, loaded=None, tab=None):
         # syntax marks, prepositions and idioms: one hash per section (a mark belongs to the section of its first word)
         acc = {}
         for c in d.get('C', []): acc.setdefault(('syntax', where.get(c[0] if isinstance(c[0], int) else -1, '?')), []).append(c)
+        for i in d.get('CP', []): acc.setdefault(('syntax', where.get(i, '?')), []).append(['CP', i])   # aci whose subject is left out (tools/infinitives.py)
         for k, v in (d.get('PC') or {}).items(): acc.setdefault(('prep', where.get(int(k), '?')), []).append([k, v])
         for it in d.get('I', []): acc.setdefault(('idioms', where.get(it[0][0] if it and it[0] else -1, '?')), []).append(it)
         for (c, k), v in acc.items(): fp[c][k if k == '?' else k] = jh(v)
