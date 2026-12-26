@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Reading of the infinitives of further books for tools/infinitives.tsv: inventory, sheets for two readers apart, planted controls, comparison, sheet for the third reader, register lines and mark lines. All reading is AI review.
+The tree of GLAUx only names candidates for the statistics; no reader sees it and no mark comes from it.
+usage: infinitives_pack.py pack DIR BOOK…        DIR/inv.json, controls.json, sheets r1pN.md, r2pN.md (the readers answer in r1pN.ans.tsv …: id, mark, function, subject, words, governor, sure, note)
+       infinitives_pack.py check DIR [BOOK…]     lines missing or wrong in the answers; how the controls were answered
+       infinitives_pack.py third DIR             third.md with every place where the two differ or one is not sure, and planted questions (controls_third.json)
+       infinitives_pack.py take DIR              lines for tools/infinitives.tsv and tools/mark_fixes.tsv (DIR/reg.tsv, DIR/fix.tsv); nothing in the repository is written
+       infinitives_pack.py stat DIR              the numbers
+The tree: env GLAUX (folder with 0032-006.xml). The sheets and the seeds are the same on every run with the same data."""
+import collections, difflib, json, os, random, re, sys, unicodedata as U
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); import infinitives as inf
+from token_select import one
+GL = os.environ.get('GLAUX', '/tmp/gt/glaux/xml'); SHORT = {'an_inf': 'an', 'art_inf': 'art', 'hoste_inf': 'hos', 'prin': 'pri'}; LONG = {v: k for k, v in SHORT.items()}; ALL = {'aci', 'nci', 'an', 'art', 'hos', 'pri'}
+SAME = {'βούλομαι', 'δύναμαι', 'ἐθέλω', 'πειράω', 'μέλλω', 'τολμάω', 'ἐπιχειρέω', 'ἐπιθυμέω'}; WANT = {'aci': 24, 'nci': 12, 'art_inf': 8, 'hoste_inf': 6, 'an_inf': 6, 'prin': 2}
+nfc = lambda s: U.normalize('NFC', s); base = lambda s: nfc(''.join(c for c in U.normalize('NFD', s.lower()) if not U.combining(c)))
+def inventory(books):
+    T = [dict(re.findall(r'(\w+)="([^"]*)"', nfc(l))) for l in open(os.path.join(GL, '0032-006.xml'), encoding='utf8') if '<word' in l]; I = []
+    for t in books:
+        X = inf.data(t); W = X['W']; P = [p[0] for p in X['P']]; S = [a for a in T if a.get('div_book') == t[-1] and a.get('postag', '-')[:1] != 'u' and base(a['form'])]; M = {}
+        for x, y, n in difflib.SequenceMatcher(None, [base(w[0]) for w in W], [base(a['form']) for a in S], autojunk=False).get_matching_blocks(): M.update({x + k: S[y + k] for k in range(n)})
+        byid = {a['id']: a for a in S}; pos = {a['id']: k for k, a in M.items()}; ch = collections.defaultdict(list); marks = collections.defaultdict(list)
+        for a in S: ch[a.get('head', '')].append(a)
+        for c in X['C']: marks[c[0]].append(c)
+        for sec, (lo, hi) in inf.sections(X).items():
+            for i in range(lo, hi):
+                if W[i][2] is None or 'infinitive' not in P[W[i][2]]: continue
+                a = M.get(i); h = byid.get(a.get('head', '')) if a else None
+                while h is not None and h.get('relation', '').split('_')[0] in ('COORD', 'APOS', 'AuxX', 'AuxY', 'AuxZ'): h = byid.get(h.get('head', ''))
+                acc = lambda rel: [pos[k['id']] for k in (ch[a['id']] if a else []) if k.get('relation', '').startswith(rel) and k.get('postag', '')[7:8] == 'a' and k['id'] in pos]
+                x = dict(t=t, sec=sec, i=i, id=f'{t[-1]}.{sec}.{i - lo + 1}', form=W[i][0], marks=[c for c in marks[i] if c[1] in inf.CODES], head=h.get('lemma') if h else None, sbj=acc('SBJ'), obj=acc('OBJ'), an=[k for k in range(max(lo, i - 12), min(hi, i + 8)) if X['L'][W[k][1]][0] == 'ἄν'])
+                m = {c[1] for c in x['marks']}; x['cls'] = 'N' if not m else 'P' if m & {'aci', 'nci'} and x['an'] and 'an_inf' not in m or m == {'an_inf'} else 'M'; I.append(x)
+    return I
+def numbered(d, sec, S={}):
+    """the text of a section, every word with its number; the 14 words before it"""
+    a, b = inf.sections(d)[sec]; W = [w[0] for w in d['W']]; txt = next(s[1] for p in d['pages'] for s in p[1] if f'{p[0]}.{s[0]}' == sec); pos, o = 0, ''
+    for j in range(a, b):
+        q = txt.find(W[j], pos)
+        if q < 0: o += f' {W[j]}/{j - a + 1}'; continue
+        o += txt[pos:q + len(W[j])] + f'/{j - a + 1}'; pos = q + len(W[j])
+    return f"(before: … {' '.join(W[max(0, a - 14):a])})\n{o}{txt[pos:]}"
+def load(DIR): I = json.load(open(f'{DIR}/inv.json', encoding='utf8')); return I, {x['id']: x for x in I}, {t: inf.data(t) for t in dict.fromkeys(x['t'] for x in I)}
+site = lambda x: frozenset(SHORT.get(c[1], c[1]) for c in x['marks'])
+def pack(DIR, books):
+    os.makedirs(DIR, exist_ok=True); I = inventory(books); json.dump(I, open(f'{DIR}/inv.json', 'w', encoding='utf8'), ensure_ascii=False); by = {x['id']: x for x in I}; D = {t: inf.data(t) for t in books}; work = [x for x in I if x['cls'] != 'M']; key = {}
+    fo = [x for x in work if x['cls'] == 'N' and x['head'] in SAME and x['obj'] and not x['sbj']]; fn = [x for x in work if x['cls'] == 'N' and x['head'] in SAME and not x['obj'] and not x['sbj']]
+    print(len(I), 'infinitives', dict(collections.Counter(x['cls'] for x in I)), 'to read', len(work))
+    parts, n = [], 0
+    for t in books:   # packages of about 125 questions, never across a book
+        s = list(dict.fromkeys(x['sec'] for x in I if x['t'] == t)); q = sum(x['t'] == t for x in work); k = max(1, round(q / 125)); c = [[] for _ in range(k)]; run = 0
+        for z in s: c[min(k - 1, run * k // max(1, q))].append((t, z)); run += sum(x['t'] == t and x['sec'] == z for x in work)
+        parts += c
+    for r in (1, 2):
+        rnd = random.Random(200 + r); M = [x for x in I if x['cls'] == 'M']; rnd.shuffle(M); hid, c = [], collections.Counter()
+        for x in M:
+            k = x['marks'][0][1]
+            if c[k] < WANT[k]: hid.append(x); c[k] += 1
+        show = [x for x in M if x not in hid][:24]; F = rnd.sample(fo, min(15, len(fo) // 2)); F += rnd.sample(fn, min(24 - len(F), len(fn)))
+        H, SH, FA = ({x['id'] for x in L} for L in (hid, show, F)); ask = {x['id'] for x in work} | H | SH; key[r] = {'hidden': sorted(H), 'shown': sorted(SH), 'false': {x['id']: 'aci' if x['obj'] else 'nci' for x in F}, 'packs': []}
+        for p, secs in enumerate(parts, 1):
+            o, k = [f'# Reader {r}, package {p}: Anabasis {secs[0][0][-1]}.{secs[0][1]} – {secs[-1][1]}'], 0
+            for t, z in secs:
+                X = [x for x in I if x['t'] == t and x['sec'] == z and x['id'] in ask]
+                if not X: continue
+                o.append(f'\n## {t[-1]}.{z}\n' + numbered(D[t], z)); lo = inf.sections(D[t])[z][0]
+                for x in X:
+                    m = [] if x['id'] in H else [(SHORT.get(c[1], c[1]), [j - lo + 1 for j in c[2]], [j - lo + 1 for j in c[3] if j >= lo]) for c in x['marks']]
+                    if x['id'] in FA: h = [j - lo + 1 for j in x['obj'] if j >= lo]; m = [('aci', h, [])] if x['obj'] else [('nci', [], [])]
+                    o.append(f"- [{x['id']}] {x['form']} · now: " + ('; '.join(f"{a} words {','.join(map(str, b)) or '-'} governor {','.join(map(str, g)) or '-'}" for a, b, g in m) or 'none')); k += 1
+            open(f'{DIR}/r{r}p{p}.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); key[r]['packs'].append(k)
+        print('reader', r, 'questions', key[r]['packs'], 'hidden', dict(c), 'shown', len(SH), 'false', len(FA))
+    json.dump(key, open(f'{DIR}/controls.json', 'w', encoding='utf8'), ensure_ascii=False)
+def line(f):
+    f = f + [''] * (8 - len(f)); num = lambda s: [int(z) for z in re.findall(r'\d+', s)]; return dict(m=frozenset() if f[1] == '-' else frozenset(f[1].split('+')), f=f[2], s=f[3] or '-', w=num(f[4]), g=num(f[5]), sure=f[6], note=f[7])
+def rd(p): return [l.rstrip('\n').split('\t') for l in open(p, encoding='utf8') if l.strip()] if os.path.exists(p) else []
+def answers(DIR, by, verbose=True):
+    A = {1: {}, 2: {}}; key = json.load(open(f'{DIR}/controls.json', encoding='utf8')); bad = []
+    for r in (1, 2):
+        for p in range(1, len(key[str(r)]['packs']) + 1):
+            ask = re.findall(r'^- \[(.*?)\]', open(f'{DIR}/r{r}p{p}.md', encoding='utf8').read(), re.M); L = rd(f'{DIR}/r{r}p{p}.ans.tsv')
+            if not L: bad.append((r, p, 'no answers yet')); continue
+            if [f[0] for f in L] != ask: bad.append((r, p, 'not the asked places', len(L), len(ask), sorted(set(ask) ^ {f[0] for f in L})[:5]))
+            for f in L:
+                a = line(f); n = len(inf_sec(by[f[0]])) if f[0] in by else 0
+                if len(f) not in (7, 8) or a['m'] - ALL or a['f'] not in inf.FU or a['s'] not in inf.SU or a['sure'] not in ('0', '1') or any(not 1 <= z <= n for z in a['w'] + a['g']) or 'aci' in a['m'] and (not a['w'] or a['s'] not in ('acc', 'accp')) or a['s'] in ('acc', 'accp') and not a['m']: bad.append((r, p, 'line', f))
+                A[r][f[0]] = a
+    if verbose:
+        for b in bad: print('WRONG', *b)
+    return A, key, bad
+_D = {}
+def inf_sec(x): d = _D.setdefault(x['t'], inf.data(x['t'])); a, b = inf.sections(d)[x['sec']]; return range(a, b)
+def check(DIR):
+    I, by, D = load(DIR); A, key, bad = answers(DIR, by)
+    for r in (1, 2):
+        K = key[str(r)]; a = A[r]; n = lambda ids: sum(i in a for i in ids); lost = [(i, by[i]['form'], sorted(site(by[i])), a[i]['s']) for i in K['hidden'] if i in a and not site(by[i]) & a[i]['m']]; drop = [(i, by[i]['form']) for i in K['shown'] if i in a and site(by[i]) - a[i]['m']]; took = [(i, by[i]['form'], v, a[i]['s']) for i, v in K['false'].items() if i in a and v in a[i]['m']]
+        print(f"reader {r}: hidden marks {n(K['hidden'])}, not found again {lost}; shown true marks {n(K['shown'])}, refused {drop}; false marks {n(K['false'])}, accepted {took}")
+    W = [k for k, x in by.items() if x['cls'] != 'M' and k in A[1] and k in A[2]]; print('read by both', len(W), 'same mark', sum(A[1][k]['m'] == A[2][k]['m'] for k in W)); return len(bad)
+def differ(A, by):
+    o = {}
+    for k, x in by.items():
+        a, b = A[1].get(k), A[2].get(k)
+        if x['cls'] == 'M' or not a or not b: continue
+        w = [q for q, y in (('mark', a['m'] != b['m']), ('function', a['f'] != b['f']), ('subject', a['s'] != b['s']), ('not sure', '0' in (a['sure'], b['sure'])), ('words', a['m'] and a['m'] == b['m'] and set(a['w']) != set(b['w'])), ('governor', a['m'] == b['m'] and a['m'] & {'aci', 'nci'} and a['g'] != b['g'])) if y]
+        if w: o[k] = w
+    return o
+say = lambda z: f"{'+'.join(sorted(z['m'])) or '-'} {z['f']} {z['s']}{'' if z['sure'] == '1' else ' ?'}"
+full = lambda z: f"{say(z)} · words {','.join(map(str, z['w'])) or '-'} · governor {','.join(map(str, z['g'])) or '-'}{' · ' + z['note'] if z['note'] else ''}"
+def third(DIR):
+    I, by, D = load(DIR); A, key, bad = answers(DIR, by); W = differ(A, by); rnd = random.Random(7); clean = [k for k, x in by.items() if x['cls'] != 'M' and k in A[1] and k in A[2] and k not in W]
+    P1 = rnd.sample([k for k in clean if A[1][k]['m'] == {'aci'} and by[k]['sbj']], 6); P2 = rnd.sample([k for k in clean if by[k]['obj'] and A[1][k]['s'] == 'same' and not A[1][k]['m']], 6); json.dump({'P1': P1, 'P2': P2}, open(f'{DIR}/controls_third.json', 'w')); o, last = [], None
+    for k, x in by.items():
+        if k not in W and k not in P1 + P2: continue
+        if (x['t'], x['sec']) != last: last = (x['t'], x['sec']); o.append(f"\n## {k.rsplit('.', 1)[0]}\n" + numbered(D[x['t']], x['sec']))
+        a, b = full(A[1][k]), full(A[2][k]); lo = inf_sec(x)[0]
+        if k in P1: a = '- C same · words - · governor ' + (','.join(map(str, A[1][k]['g'])) or '-'); b = a
+        if k in P2: a = f"aci C acc · words {','.join(str(j - lo + 1) for j in x['obj'] if j >= lo) or '-'} · governor {','.join(map(str, A[1][k]['g'])) or '-'}"
+        o.append(f"- [{k}] {x['form']}\n    A: {a}\n    B: {b}")
+    open(f'{DIR}/third.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); print('for the third reader', len(W), 'and planted', 12, dict(collections.Counter(z for v in W.values() for z in v)))
+def final(DIR):
+    I, by, D = load(DIR); A, key, bad = answers(DIR, by); T = {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')}; P = json.load(open(f'{DIR}/controls_third.json')); fake = P['P1'] + P['P2']; W = differ(A, by)
+    ask = re.findall(r'^- \[(.*?)\]', open(f'{DIR}/third.md', encoding='utf8').read(), re.M); miss = [k for k in ask if k not in T]; print('third reader: lines', len(T), 'missing', miss, 'planted wrong answers put right', sum('aci' in T[k]['m'] for k in P['P1']), 'and', sum('aci' not in T[k]['m'] for k in P['P2']), 'of 6 and 6')
+    return I, by, D, A, T, fake, W, {k: dict(T[k], src='third') if k in W else dict(A[1][k], src='both') for k, x in by.items() if x['cls'] != 'M'}
+def take(DIR, date):
+    I, by, D, A, T, fake, W, FIN = final(DIR); reg, fixes, cnt = [], [], collections.Counter(); op = {l[0]: l[1] for l in rd(f'{DIR}/open.tsv')}
+    def word(x, n):
+        d = D[x['t']]['W']; a, b = inf_sec(x)[0], inf_sec(x)[-1] + 1; i = a + n - 1; f = nfc(d[i][0]); js = [j for j in range(a, b) if nfc(d[j][0]) == f]; return f if len(js) == 1 else f'{f}#{js.index(i) + 1}'
+    for k, x in by.items():
+        lo = inf_sec(x)[0]; old = site(x); a, b = A[1].get(k), A[2].get(k); c = T.get(k) if k not in fake else None; n = x['i'] - lo + 1; w0 = lambda j: nfc(D[x['t']]['W'][lo + j - 1][0]).lower()
+        if x['cls'] == 'M': z = a or b; fu = z['f'] if z else {'art': 'A', 'hos': 'R', 'pri': 'T'}.get(next(iter(old)), '·'); su = z['s'] if z else '·'; st, m, note = 'marked before', old, ''
+        else:
+            z = FIN[k]; fu, su, m = z['f'], z['s'], z['m'] if k not in op else old; note = z['note'] if z['src'] == 'third' or z['sure'] == '0' else ''; new = m - old; lost = old - m
+            if lost and k not in op: print('an old mark refused, to be decided by hand:', k, x['form'], sorted(lost), full(z)); m = m | old
+            st = 'added' if new else 'marked before' if old else 'open' if k in op else 'no mark'; note = 'open: ' + op[k] if k in op else note
+            for q in sorted(new):
+                an = [j for j in z['w'] if w0(j) in ('ἄν', 'ἂν')]; w = an if q == 'an' else [j for j in z['w'] if j not in an]; code = LONG.get(q, q); cnt[code] += 1
+                fixes.append('\t'.join((x['t'], x['sec'], 'add', code, word(x, n), ' '.join(word(x, j) for j in w), ' '.join(word(x, j) for j in z['g']) if q in ('aci', 'nci', 'an') else '', ('two AI readers agree' if z['src'] == 'both' else 'two AI readers and a third') + f', {date}' + (f"; {z['note']}" if z['note'] and z['src'] == 'third' else ''))))
+        g = ' '.join(word(x, j) for j in z['g']) if z else ' '.join(word(x, j - lo + 1) for c_ in x['marks'] for j in c_[3][:1] if j in inf_sec(x))
+        reg.append('\t'.join((x['t'], x['sec'], word(x, n), '+'.join(sorted(LONG.get(q, q) for q in m)) or '-', fu, su, g or '-', st, *(say(v) if v else '' for v in (a, b, c)), note)))
+    open(f'{DIR}/reg.tsv', 'w', encoding='utf8').write('\n'.join(reg) + '\n'); open(f'{DIR}/fix.tsv', 'w', encoding='utf8').write('\n'.join(fixes) + '\n'); print(dict(cnt), len(reg), dict(collections.Counter(r.split('\t')[7] for r in reg))); print('open', [k for k in FIN if FIN[k]['sure'] == '0'])
+def stat(DIR):
+    I, by, D = load(DIR); A, *_ = answers(DIR, by, False); K = {}
+    for r in inf.lines():
+        if r[0] in D: a, b = inf.sections(D[r[0]])[r[1]]; K[f"{r[0][-1]}.{r[1]}.{one(D[r[0]]['W'], a, b, r[2]) - a + 1}"] = r
+    NH = {'δοκέω', 'φαίνω', 'λέγω', 'ἔοικα', 'ὁμολογέω', 'ἀγγέλλω', 'νομίζω', 'οἴομαι', 'ἡγέομαι', 'φημί', 'ὄμνυμι', 'ὑπισχνέομαι', 'προσποιέω', 'φάσκω'}; said = lambda x, q: any(q in A[r].get(x['id'], {'m': ()})['m'] for r in (1, 2))
+    for t in [None, *D]:
+        L = [x for x in I if t in (None, x['t'])]; N = [x for x in L if x['cls'] != 'M']; has = lambda x, q: q in K[x['id']][3].split('+')
+        cand = {'aci': [x for x in N if x['sbj'] or said(x, 'aci')], 'nci': [x for x in N if K[x['id']][4] == 'O' and not has(x, 'aci') and (x['head'] in NH or said(x, 'nci') or has(x, 'nci'))], 'an_inf': [x for x in N if x['an']], 'art_inf': [x for x in N if said(x, 'art')], 'hoste_inf': [x for x in N if said(x, 'hos')], 'prin': [x for x in N if said(x, 'pri')]}
+        print('==', t or 'all', len(L))
+        for q, C in cand.items():
+            b = [x for x in L if any(c[1] == q for c in x['marks'])]; ad = [x for x in L if has(x, q) and x not in b]; op = [x for x in C if K[x['id']][7] == 'open']; rej = [x for x in C if x not in b and x not in ad and x not in op]; print(f'{q:10} found {len(b) + len(ad) + len(rej) + len(op):4} before {len(b):4} added {len(ad):3} rejected {len(rej):3} open {len(op)}')
+        print('subject left out among the added aci', sum(has(x, 'aci') and K[x['id']][5] == 'accp' and x not in [y for y in L if any(c[1] == 'aci' for c in y['marks'])] for x in L)); print('function', dict(collections.Counter(K[x['id']][4] for x in L).most_common()))
+if __name__ == '__main__':
+    c, a = (sys.argv[1:2] or [''])[0], sys.argv[2:]
+    if c == 'pack' and len(a) > 1: pack(a[0], a[1:])
+    elif c == 'check' and a: sys.exit(1 if check(a[0]) else 0)
+    elif c == 'third' and a: third(a[0])
+    elif c == 'take' and len(a) == 2: take(*a)
+    elif c == 'stat' and a: stat(a[0])
+    else: sys.exit(__doc__)
