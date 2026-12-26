@@ -2728,8 +2728,8 @@ apology	17.2	εἶναι#2	nci	O	nomp	ὁμολογοίην	marked before	nci O 
 apology	17.3	εἶναι	aci	O	accp	πιστεύω	added	aci O accp	aci O accp		
 apology	17.3	εἰσιέναι	-	S	dat	πρέποι	no mark	- S dat	- S dat		
 apology	17.3	λέγειν	-	C	same	εἴωθα	no mark	- C same	- C same		
-apology	17.4	θαυμάζειν	-	C	gen	-	no mark	- C gen	- C gen	- C gen	governor δέομαι 17.3/53 (ὑμῶν δέομαι)
-apology	17.4	θορυβεῖν	-	C	gen	-	no mark	- C gen	- C gen	- C gen	governor δέομαι 17.3/53 (ὑμῶν δέομαι)
+apology	17.4	θαυμάζειν	-	C	gen	δέομαι@17.3	no mark	- C gen	- C gen	- C gen	governor δέομαι 17.3/53 (ὑμῶν δέομαι)
+apology	17.4	θορυβεῖν	-	C	gen	δέομαι@17.3	no mark	- C gen	- C gen	- C gen	governor δέομαι 17.3/53 (ὑμῶν δέομαι)
 apology	18.1	ἐᾶν	-	C	gen	δέομαι	no mark	- C gen	- C gen		
 apology	18.1	σκοπεῖν	-	C	gen	δέομαι	no mark	- C gen	- C gen		
 apology	18.1	προσέχειν	-	C	gen	δέομαι	no mark	- C gen	- C gen		
@@ -2803,7 +2803,7 @@ apology	22.4	εἰπεῖν	-	B	-	-	no mark	- B -	- B -
 apology	22.4	ἔχειν	nci	O	nom	ἔδοξαν	marked before	nci O nom	nci O nom		
 apology	22.4	ἐξεργάζεσθαι	art_inf	A	same	ἠξίου	marked before	art A same	art A same		
 apology	22.4	εἶναι	nci	O	nomp	ἠξίου	added	nci O nomp	nci O nomp		
-apology	22.5	ἀποκρύπτειν	nci	O	nom	-	added	nci O nom	nci O nom	nci O nom	αὕτη ἡ πλημμέλεια nominative; governor ἔδοξαν 22.4/39, understood again as ἔδοξε
+apology	22.5	ἀποκρύπτειν	nci	O	nom	ἔδοξαν@22.4	added	nci O nom	nci O nom	nci O nom	αὕτη ἡ πλημμέλεια nominative; governor ἔδοξαν 22.4/39, understood again as ἔδοξε
 apology	22.5	ἀνερωτᾶν	hoste_inf	R	acc	ἀποκρύπτειν	marked before	hos R acc	hos R acc	hos R acc	subject με/3, ἐμαυτόν is the object; result of ἀποκρύπτειν (itself under ἔδοξαν); only the governor could be disputed
 apology	22.5	ἔχειν#1	-	C	same	δεξαίμην	no mark	- C same	- C same		
 apology	22.5	ἔχειν#2	-	C	same	δεξαίμην	no mark	- C same	- C same		
@@ -3035,7 +3035,7 @@ apology	36.3	εἶναι#2	-	C	nomp	ἔμελλον	no mark	- C nomp	- C nomp
 apology	36.3	εὐεργετεῖν	art_inf	A	same	ᾖα#2	marked before	art A same	art A same		
 apology	36.3	πείθειν	-	C	same	ἐπιχειρῶν	no mark	- C same	- C same		
 apology	36.3	ἐπιμελεῖσθαι	-	C	obj	πείθειν	no mark	- C obj	- C obj		
-apology	36.4	ἐπιμελεῖσθαι	-	C	obj	-	no mark	- C obj	- C obj	- C obj	governor πείθειν 36.3/45, object ἕκαστον 36.3/43
+apology	36.4	ἐπιμελεῖσθαι	-	C	obj	πείθειν@36.3	no mark	- C obj	- C obj	- C obj	governor πείθειν 36.3/45, object ἕκαστον 36.3/43
 apology	36.4	παθεῖν	-	E	same	ἄξιος	no mark	- E same	- E same		
 apology	36.4	τιμᾶσθαι	-	S	ctx	δεῖ	no mark	- S ctx	- S ctx		
 apology	36.4	ἄγειν	-	C	same	δεομένῳ	no mark	- C same	- C same		

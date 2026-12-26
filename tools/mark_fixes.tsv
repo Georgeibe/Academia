@@ -2691,7 +2691,6 @@ apology	29.3	add	aci	εἰσελθεῖν	ἐμὲ	δεῖν	ἐμὲ is the sub
 apology	29.4	add	ei_opt	ἀφίοιτε	εἰ	-	εἰ ἀφίοιτε, εἴποιμ’ ἄν (cards read by two AI readers and a third where they differ, 24 December 2026)
 apology	30.3	add	gen_abs	ποιήσαντος	-	-	ὡς ἐμοῦ οὐκ ἂν ποιήσαντος (cards read by two AI readers and a third where they differ, 24 December 2026)
 apology	30.4	add	pot_opt	ἀτιμώσειεν	μεντἂν	-	ἢ ἀτιμώσειεν under the same ἄν (cards read by two AI readers and a third where they differ, 24 December 2026)
-apology	31.2	add	art_inf	ἠμεληκέναι	τὸ#1	-	τὸ ... ἠμεληκέναι (cards read by two AI readers and a third where they differ, 24 December 2026)
 apology	31.4	drop	art_inf	πράττειν#1	ὃ#2	-	ὃ is the relative; πράττειν depends on μέλλω and has no article (cards read by two AI readers and a third where they differ, 24 December 2026)
 apology	32.2	add	gen_abs	ὄντων	ἑτοίμων τῶν#2 ῥητόρων	-	subject ῥητόρων, predicate ἑτοίμων (cards read by two AI readers and a third where they differ, 24 December 2026)
 apology	32.2	add	gen_abs	κελευόντων	ὑμῶν	-	ὑμῶν its subject (cards read by two AI readers and a third where they differ, 24 December 2026)
@@ -5989,7 +5988,6 @@ apology	21.3	add	nci	εἶναι#3	σοφός	οἴοιτο	two AI readers agree
 apology	21.4	add	nci	εἶναι#1	σοφώτερος	ἔοικα	two AI readers agree, 26 December 2026
 apology	22.1	add	nci	εἶναι#2	ἄλλοι δοκοῦντες ἐπιεικέστεροι ἄνδρες#2	ἔδοξάν	two AI readers and a third, 26 December 2026; ἔδοξαν understood again; φαυλότεροι is the complement of δοκοῦντες, not of εἶναι
 apology	22.4	add	nci	εἶναι	ἕκαστος σοφώτατος	ἠξίου	two AI readers agree, 26 December 2026
-apology	22.5	add	nci	ἀποκρύπτειν	αὕτη@22.4 ἡ@22.4 πλημμέλεια@22.4		two AI readers and a third, 26 December 2026; αὕτη ἡ πλημμέλεια nominative; governor ἔδοξαν 22.4/39, understood again as ἔδοξε
 apology	23.1	add	hoste_inf	λέγεσθαι	ὥστε		two AI readers and a third, 26 December 2026; mark certain, subject open: "I am called by this name" (με understood, ὄνομα τοῦτο internal accusative; preferred because of the nominative σοφός), or ὄνομα τοῦτο is the subject (acc)
 apology	23.1	add	nci	λέγειν#2		φαίνεται	two AI readers agree, 26 December 2026
 apology	23.1	add	nci	προσκεχρῆσθαι		φαίνεται	two AI readers agree, 26 December 2026
@@ -6127,3 +6125,17 @@ apology	41.3	drop	aci	διανοεῖσθαι			governor: as the AI readers have
 apology	41.3	add	aci	διανοεῖσθαι	ὑμᾶς	χρή	governor: as the AI readers have it (two AI readers agree, 26 December 2026)
 apology	41.5	drop	nci	εἶναι#1			words: subject in the ending; τι predicate (two AI readers and a third, 26 December 2026)
 apology	41.5	add	nci	εἶναι#1	τι#1	δοκῶσί	words: subject in the ending; τι predicate (two AI readers and a third, 26 December 2026)
+apology	26.4	drop	hoste_inf	εἰδέναι			governing word as in the register and the answers (independent AI audit, 26 December 2026)
+apology	26.4	add	hoste_inf	εἰδέναι	ὥστε	ἀπείρους	governing word as in the register and the answers (independent AI audit, 26 December 2026)
+apology	36.3	drop	hoste_inf	σῴζεσθαι			governing word as in the register and the answers (independent AI audit, 26 December 2026)
+apology	36.3	add	hoste_inf	σῴζεσθαι	ὥστε	ἐπιεικέστερον	governing word as in the register and the answers (independent AI audit, 26 December 2026)
+apology	38.4	drop	hoste_inf	ἀποφυγεῖν			governing word as in the register and the answers (independent AI audit, 26 December 2026)
+apology	38.4	add	hoste_inf	ἀποφυγεῖν	ὥστε	ποιεῖν	governing word as in the register and the answers (independent AI audit, 26 December 2026)
+apology	31.2	drop	art_inf	ἠμεληκέναι			governing word as in the register and the answers (independent AI audit, 26 December 2026)
+apology	31.2	add	art_inf	ἠμεληκέναι	τὸ#1	ἔοικε	governing word as in the register and the answers (independent AI audit, 26 December 2026)
+apology	40.5	drop	an_inf	εὑρεῖν			ἄν three times for one infinitive; governing word as with the aci (independent AI audit, 26 December 2026)
+apology	40.5	add	an_inf	εὑρεῖν	ἂν#2@40.4 ἂν#3@40.4 ἂν	οἶμαι#2@40.4	ἄν three times for one infinitive; governing word as with the aci (independent AI audit, 26 December 2026)
+apology	22.5	drop	nci	ἀποκρύπτειν			governing word as in the register and the answers (independent AI audit, 26 December 2026)
+apology	22.5	add	nci	ἀποκρύπτειν	αὕτη@22.4 ἡ@22.4 πλημμέλεια@22.4	ἔδοξαν@22.4	governing word as in the register and the answers (independent AI audit, 26 December 2026)
+apology	26.3	drop	aci	εἶναί			ἑτέρους takes up τινας θεούς after the parenthesis (independent AI audit, 26 December 2026)
+apology	26.3	add	aci	εἶναί	τινας θεούς#1 ἑτέρους#1	νομίζειν#1	ἑτέρους takes up τινας θεούς after the parenthesis (independent AI audit, 26 December 2026)
