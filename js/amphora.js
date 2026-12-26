@@ -14,6 +14,7 @@
   window.amphora = async cv => {
     if (!cv || !cv.getContext) return;
     const w = cv.width, h = cv.height, k = h / H, g = cv.getContext('2d'), im = new Image();
+    im.crossOrigin = 'anonymous';   // a copy of the site may send its pictures on to another address; the pixels must stay readable
     im.src = cv.dataset.skin; try { await im.decode(); } catch (e) { return; }
     const TW = Math.round(2 * Math.PI * 66 * k), tc = document.createElement('canvas'); tc.width = TW; tc.height = h;
     const tg = tc.getContext('2d', { willReadFrequently: true }); tg.imageSmoothingQuality = 'high'; tg.drawImage(im, 0, 0, TW, h);

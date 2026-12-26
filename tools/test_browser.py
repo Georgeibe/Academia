@@ -716,6 +716,22 @@ async def vase_switch(b, vw, name):
             if not (await pg.get_attribute('.top .vasesw', 'href') or '').endswith('vase/sophist.html#236'): F(f'without {what}: the outline leads nowhere')
         except Exception as e: F(f'without {what}: {str(e).splitlines()[0][:140]}')
         await ctx.close()
+    # a copy of the site behind an address that sends pictures on to another one (a preview of a branch): the amphora is painted all the same
+    class Far(Quiet):                                                    # the other address answers any site
+        def end_headers(self): self.send_header('Access-Control-Allow-Origin', '*'); super().end_headers()
+    far = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Far, directory=ROOT))
+    class Near(Quiet):
+        def do_GET(self):
+            if self.path.startswith('/img/vase/'): self.send_response(302); self.send_header('Location', f'http://127.0.0.1:{far.server_port}{self.path}'); self.end_headers()
+            else: super().do_GET()
+    near = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Near, directory=ROOT))
+    for s in (far, near): threading.Thread(target=s.serve_forever, daemon=True).start()
+    ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}); pg = await ctx.new_page()
+    try:
+        await pg.goto(f'http://localhost:{near.server_port}/#sophist-236'); await pg.wait_for_selector('#text .w', timeout=15000)
+        await pg.wait_for_function(painted, timeout=8000)
+    except Exception: F('the picture of the amphora comes from another address: the amphora is not painted')
+    await ctx.close(); near.shutdown(); far.shutdown()
 
 async def main():
     async with async_playwright() as p:
