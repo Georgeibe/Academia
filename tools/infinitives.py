@@ -121,8 +121,8 @@ def governed(rows, texts, bk=None, extra=None, kept=None):
         bad += [('the mark has another governing word than the register', *r[:3], c[1], say(c[3]), r[6]) for c in d['C'] if c[0] == i and c[1] in ('aci', 'nci') and c[3] != g and not decided(kept, *r[:3], 'governor of the mark', say(c[3]), r[6])]
     return bad
 def excepted():
-    """{(text, section, infinitive, code, words by their places)}: marks whose words were decided against the readers' answers, tools/stages/infinitives_words.tsv"""
-    return {tuple(l.rstrip('\n').split('\t')[:5]) for l in open(os.path.join(R, 'tools', 'stages', 'infinitives_words.tsv'), encoding='utf8') if l.strip() and l[0] != '#'}
+    """{(text, section, infinitive, code, words by their places): what the answers have}: marks whose words were decided against the readers' answers, tools/stages/infinitives_words.tsv; a line without its seven fields and a real reason excuses nothing"""
+    L = [l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools', 'stages', 'infinitives_words.tsv'), encoding='utf8') if l.strip() and l[0] != '#']; return {tuple(r[:5]): r[5] for r in L if len(r) == 7 and all(v.strip() for v in r) and len(r[6].strip()) > 9}
 def composition(texts, extra=None, bk=None, kept=None):
     """marks aci and nci whose words are not those the readers settled in full: the third reader, or the two where they agree; differences of the two that nobody decided. kept: the reasoned exceptions of tools/stages/infinitives_words.tsv"""
     bk = bk or {t: v for t, v in books()[0].items() if t in texts}; extra = [z for z in more() if z[0] in bk] if extra is None else extra; A = {}; bad = []; S = {t: sections(d) for t, d in texts.items()}
@@ -143,8 +143,9 @@ def composition(texts, extra=None, bk=None, kept=None):
             else: continue   # one reader only, or the third refused: the mark itself is the question, not its words
             here = lambda js: {j for j in js if S[t][sec][0] <= j < S[t][sec][1]}; m_ = {j for j in m if d['L'][d['W'][j][1]][0] != 'ἄν'}
             if want is not None and loose(d, want) == loose(d, m_ if want != here(want) else here(m_)): continue   # words of another section count when the readers named any (before the Crito they could not)
-            if key in kept: used.add(key); continue
-            bad.append(('the words of the mark are not those the readers settled', *key[:4], w(m), w(want) if want is not None else 'the two readers differ: ' + ' | '.join(map(w, has_))))
+            said = w(want) if want is not None else 'the two readers differ: ' + ' | '.join(map(w, has_))
+            if key in kept and kept[key] == said: used.add(key); continue
+            bad.append(('the words of the mark are not those the readers settled', *key[:4], w(m), said))
     return bad + [('an exception of infinitives_words.tsv that nothing needs', *k) for k in kept if k[0] in texts and k not in used]
 def name(d, t, sec, i):
     a, b = sections(d)[sec]; f = unicodedata.normalize('NFC', d['W'][i][0]); js = [j for j in range(a, b) if unicodedata.normalize('NFC', d['W'][j][0]) == f]; return f if len(js) == 1 else f'{f}#{js.index(i) + 1}'
@@ -268,7 +269,7 @@ def problems(rows, texts, kept=None):
                 if w[2] is not None and 'infinitive' in d['P'][w[2]][0] and (t, i) not in seen: bad.append(('an infinitive without a line', t, s, w[0]))
     return bad
 def suspects(t):
-    """places to look at once more, where readers who agree may have missed the same thing (no errors by themselves): a second coordinated subject or predicate outside the mark; a predicate whose case does not fit the subject code"""
+    """places to look at once more, where readers who agree may have missed the same thing (no errors by themselves): a second coordinated subject or predicate outside the mark; a predicate whose case does not fit the subject code. It does not find everything: what it misses only a reader sees (measured in the report on the Apology, 26 December 2026)"""
     d = data(t); W, M = d['W'], d.get('R') or '?' * len(d['W']); S = sections(d); par = lambda j: d['P'][W[j][2]][0] if W[j][2] is not None else ''; lem = lambda j: d['L'][W[j][1]][0]; cl, se, c, s, o = [0] * len(W), [0] * len(W), 0, 0, []
     for p in d['pages']:
         for x in p[1]:   # clause and sentence of every word, by the punctuation of the text
@@ -282,10 +283,12 @@ def suspects(t):
         i = one(W, *S[r[1]], r[2])
         for m in (m for m in d['C'] if m[0] == i and m[1] in ('aci', 'nci')):
             case, mem = ('accusative', 'S') if m[1] == 'aci' else ('nominative', 's'); found = set()
+            near = {j for q in d['C'] if q[1] == m[1] and q[0] != i and se[q[0]] == se[i] and set(q[2]) & set(m[2]) for j in q[2]}   # an infinitive beside it with a word in common has more words
+            found |= {j for j in range(max(0, i - 40), min(len(W), i + 40)) if se[j] == se[i] and j not in m[2] and lem(j) != 'ὁ' and case in par(j) and M[j] in mem + 'n?' and any(lem(k) in join and (k - 1 in m[2] if k < j else k + 1 in m[2] or k + 2 in m[2]) for k in (j - 1, j - 2, j + 1))}   # joined to a word of the mark without a comma
             for k in range(cl[i] - 3, cl[i] + 4):   # a clause without a verb of its own, joined to that of the infinitive
                 g = G.get(k, [])
                 if g and se[g[0]] == se[i] and i not in g and not any(par(j).startswith('verb') and 'participle' not in par(j) for j in g) and any(lem(j) in join for j in g[:3]): found |= {j for j in g if case in par(j) and lem(j) != 'ὁ' and M[j] in mem + 'n?' and j not in m[2]}
-            found |= {j for j in range(max(0, i - 40), min(len(W), i + 40)) if se[j] == se[i] and M[j] == mem and case in par(j) and j not in used and any(lem(k) in join for k in (*range(max(0, j - 3), j), *range(j + 1, min(len(W), j + 3))))}
+            found |= {j for j in range(max(0, i - 40), min(len(W), i + 40)) if se[j] == se[i] and M[j] == mem and case in par(j) and j not in m[2] and j not in used - near and any(lem(k) in join for k in (*range(max(0, j - 3), j), *range(j + 1, min(len(W), j + 3))))}
             if found: o.append(('second subject or predicate?', *r[:4], spot(d, r[1], sorted(m[2])), spot(d, r[1], sorted(found))))
         if lem(i) in ('εἰμί', 'γίγνομαι') and r[5] in ('same', 'nom', 'nomp'):
             near = [j for j in range(max(0, i - 6), min(len(W), i + 7)) if M[j] == 'n' and cl[j] == cl[i] and 'accusative' in par(j)]

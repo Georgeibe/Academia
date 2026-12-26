@@ -171,6 +171,11 @@ with tempfile.TemporaryDirectory() as tmp:
     ok('take: a number that falls on a particle is not taken over', all(r_[6] != pk.wordname(x, SLIP[1], D_) for r_, x in zip(rg, I_) if x['id'] == SLIP[0]))
     ok('take: the governing word of an older mark from the third reader', SPEC in asked('third.md') and next(r_[6] for r_, x in zip(rg, I_) if x['id'] == SPEC) == pk.wordname(by_[SPEC], int(verb_(by_[SPEC])), D_))
     ok('take: one line for each infinitive, each under its own text', [r[0] for r in rg] == [x['t'] for x in I_] and {r[0] for r in fx} == set(OW) and all(r[2] == 'add' and r[3] == 'aci' for r in fx))
+    two_ = next(k for k in asked('third.md') if by_[k]['cls'] == 'P' and pk.site(by_[k]) == {'aci'} and k not in ctl['P1'] + ctl['P2']); one1 = next(k for k, x in by_.items() if x['cls'] == 'P' and pk.site(x) == {'aci'} and k not in [two_, *ctl['P1'], *ctl['P2']])
+    inv_ = json.load(open(os.path.join(tmp, 'inv.json'), encoding='utf8')); inv2 = copy.deepcopy(inv_); [x['marks'].append([x['i'], 'an_inf', [x['i']], []]) for x in inv2 if x['id'] == two_]; json.dump(inv2, open(os.path.join(tmp, 'inv.json'), 'w', encoding='utf8'))   # a second older mark
+    put('decide.tsv', [f'{one1}\tan\ta reason in words'] + [f'{two_}\tan\ta reason in words']); run(pk.take, tmp, 'a test'); rows_ = lambda f, k: [r_ for r_ in (l.split('\t') for l in open(os.path.join(tmp, f), encoding='utf8').read().rstrip('\n').split('\n')) if r_[:2] == [by_[k]['t'], by_[k]['sec']] and pk.wordname(by_[k], by_[k]['i'] - pk.inf_sec(by_[k])[0] + 1, D_) == r_[2 if f == 'reg.tsv' else 4]]
+    ok('take: a decision names all the marks of the word: aci against an_inf', [r_[2:4] for r_ in rows_('fix.tsv', one1)] == [['add', 'an_inf'], ['drop', 'aci']] and [r_[3] + r_[7] for r_ in rows_('reg.tsv', one1)] == ['an_infadded'])
+    ok('take: one of two older marks is wrong, the other stays', [r_[2:4] for r_ in rows_('fix.tsv', two_)] == [['drop', 'aci']] and [r_[3] + r_[7] for r_ in rows_('reg.tsv', two_)] == ['an_infmarked before']); os.remove(os.path.join(tmp, 'decide.tsv')); json.dump(inv_, open(os.path.join(tmp, 'inv.json'), 'w', encoding='utf8'))
     for r in fx: X_ = D_[r[0]]; a, b = inf.sections(X_)[r[1]]; X_['C'].append([inf.one(X_['W'], a, b, r[4]), r[3], [inf.one(X_['W'], a, b, w) for w in r[5].split()], [inf.one(X_['W'], a, b, w) for w in r[6].split()]])
     left = {z[0] for z in inf.problems(rg, D_)}; ok(f'the register takes the new lines; what is left are the older words: {left}', left <= {'the words of the mark do not fit it', 'no such governing word'})
     ok('... and no old mark is left without two readers and a function', all(r[8] and r[9] and '·' not in r[4:6] for r in rg) and not has(inf.fit(rg, D_), 'function or subject not determined'))
@@ -185,10 +190,11 @@ LOST = {'article': lose(*art, 'aci', ('τὸν', 'τοὺς', 'τὴν')), 'attr
 for r in R5:
     if r[3] != '-' and r[7] in ('added', 'marked before'): r[7:12] = ['marked before', '', '', '', '']
 def truth(x): return by_id.get(x['id']) or next((c[2] for c in x['marks'] if c[1] in ('aci', 'nci')), [c[2] for c in x['marks']][0] if x['marks'] else [])
-def says5(x, ws):   # an answer line as the register has it, with these words
+def says5_(x, ws):   # an answer line as the register has it, with these words
     lo = pk.inf_sec(x)[0]; m = '+'.join(pk.SHORT.get(q, q) for q in x['reg'][3].split('+')); return '\t'.join((x['id'], m, x['reg'][4], x['reg'][5], ','.join(str(j - lo + 1) for j in ws if j >= lo), '', '1', ''))
-def cycle(differ=None, third=None):
-    """old, oldcheck, oldthird, oldtake; differ: {id: words of reader 2}, third: {id: words}"""
+def cycle(differ=None, third=None, over=None, open_=()):
+    """old, oldcheck, oldthird, oldtake; differ: {id: words of reader 2}, third: {id: words}; over: {id: (marks, governor)} of all readers; open_: lines of open.tsv"""
+    says5 = lambda x, ws: '\t'.join((z[0], over[z[0]][0], z[2], z[3] if over[z[0]][0] == 'aci' else 'same', z[4], over[z[0]][1], *z[6:]) if (z := says5_(x, ws).split('\t'))[0] in (over or {}) else z)
     inf.lines = lambda: R5; inf.data = lambda t: copy.deepcopy(X5) if t == B5 else REAL[1](t); pk._D.clear()
     try:
         with tempfile.TemporaryDirectory() as tmp:
@@ -196,7 +202,7 @@ def cycle(differ=None, third=None):
             for f in sorted(os.listdir(tmp)):
                 if f.endswith('.md'): w_(f[:-3] + '.ans.tsv', [says5(I5[k], (differ or {}).get(k, truth(I5[k])) if f[1] == '2' else truth(I5[k])) for k in q_(f)])
             good = 'WRONG' not in run(pk.oldcheck, tmp); run(pk.oldthird, tmp); sent = set(q_('third.md')) - {k for v in json.load(open(os.path.join(tmp, 'controls_third.json'))).values() for k in v}
-            w_('third.ans.tsv', [says5(I5[k], (third or {}).get(k, truth(I5[k]))) for k in q_('third.md')]); run(pk.oldtake, tmp, 'a test'); return good, sent, [l.split('\t') for l in open(os.path.join(tmp, 'oldfix.tsv'), encoding='utf8').read().split('\n') if l], [l.split('\t') for l in open(os.path.join(tmp, 'oldreg.tsv'), encoding='utf8').read().split('\n') if l]
+            w_('third.ans.tsv', [says5(I5[k], (third or {}).get(k, truth(I5[k]))) for k in q_('third.md')]); w_('open.tsv', list(open_)); run(pk.oldtake, tmp, 'a test'); return good, sent, [l.split('\t') for l in open(os.path.join(tmp, 'oldfix.tsv'), encoding='utf8').read().split('\n') if l], [l.split('\t') for l in open(os.path.join(tmp, 'oldreg.tsv'), encoding='utf8').read().split('\n') if l]
     finally: inf.lines, inf.data = REAL; pk._D.clear()
 def made(F_, id_):   # the words of the correction for one item
     t, sec, k = inf.place(id_, {B5: B5}); i = inf.sections(X5)[sec][0] + k - 1; g = [r for r in F_ if r[1] == sec and at5(sec, r[4]) == i]; return [r[2] for r in g], [at5(sec, w) for r in g if r[2] == 'add' for w in r[5].split()]
@@ -211,13 +217,24 @@ _, sent, F5, _ = cycle({a_id: short}, {a_id: short}); ok('... he keeps the words
 x5 = LOST['apposition']; _, sent, F5, _ = cycle({x5[0]: x5[1][:1]}); ok('the readers differ in an apposition only', x5[0] in sent and made(F5, x5[0])[1] == sorted(x5[1]))
 gen5 = next(j for j in range(*inf.sections(X5)[sound[1]]) if X5['W'][j][2] is not None and 'genitive' in X5['P'][X5['W'][j][2]][0] and j not in have) if any(X5['W'][j][2] is not None and 'genitive' in X5['P'][X5['W'][j][2]][0] for j in range(*inf.sections(X5)[sound[1]])) else None
 ok('a genitive that one reader adds is no difference by the rule', gen5 is None or sid not in cycle({sid: [*have, gen5]})[1])
+# two marks on one word: one of them open, one of them refused; a governing word corrected; the wording of the status
+row5 = next(r for r in R5 if r[1:3] == sound[1:3]); keep5 = row5[3], len(X5['C']); X5['C'].append([i_, 'an_inf', [i_], []]); row5[3] = 'aci+an_inf'; of = lambda F_, G_: ([r[2:4] for r in F_ if r[1] == sound[1] and r[4] == sound[2]], [(r[3], r[7]) for r in G_ if r[1:3] == sound[1:3]])
+_, _, F5, G5 = cycle(open_=[f'{sid}\tone; or the other\taci']); ok('oldtake: only the open one of two marks is taken away', of(F5, G5) == ([['drop', 'aci']], [('an_inf', 'marked before')]) and next(r[11] for r in G5 if r[1:3] == sound[1:3]).count('open: one') == 1)
+try: cycle(open_=[f'{sid}\tone; or the other']); st5 = False
+except SystemExit: st5 = True
+ok('... and open.tsv must say which', st5)
+_, sent, F5, G5 = cycle(over={sid: ('an', '')}); ok('oldtake: one of two marks refused by all readers', sid in sent and of(F5, G5) == ([['drop', 'aci']], [('an_inf', 'marked before')]))
+row5[3] = keep5[0]; del X5['C'][keep5[1]:]
+_, sent, F5, G5 = cycle(over={sid: ('-', '')}); ok('oldtake: the only mark refused is taken out', of(F5, G5) == ([['drop', 'aci']], [('-', 'taken out')]))
+lo5 = inf.sections(X5)[sound[1]][0]; gv5 = next(c[3] for c in X5['C'] if c[0] == i_ and c[1] == 'aci'); gn5 = next(j for j in range(*inf.sections(X5)[sound[1]]) if [j] != gv5 and j != i_ and inf.governs(X5, j)); _, _, F5, G5 = cycle(over={sid: ('aci', str(gn5 - lo5 + 1))}); ok('oldtake: another governing word from the readers', [at5(r[1], r[6]) for r in F5 if r[1] == sound[1] and r[4] == sound[2] and r[2] == 'add'] == [gn5] and next(at5(r[1], r[6]) for r in G5 if r[1:3] == sound[1:3]) == gn5)
+row5[11:] = ['open: one; or the other']; _, _, _, G5 = cycle(open_=[f'{sid}\tone; or the other']); ok('oldtake: a note does not stand twice', next(r[11] for r in G5 if r[1:3] == sound[1:3]) == 'open: one; or the other'); row5[11:] = ['']
 # the rule itself, and the standing comparison of the saved answers with the words of the data
 def words5(t, sec, s_): d = T[t]; a, b = inf.sections(d)[sec]; js = [next(j for j in range(a, b - 1) if [w_[0] for w_ in d['W'][j:j + s_.count(' ') + 1]] == s_.split())]; js = range(js[0], js[0] + s_.count(' ') + 1); return ' '.join(d['W'][j][0] for j in inf.rule(d, js))
 ok('the rule: prepositional phrases and genitives out, articles and attributes in', [words5(*v) for v in (('anabasis-7', '3.46', 'τοὺς εἰς τριάκοντα ἔτη'), ('anabasis-1', '5.8', 'τοὺς περὶ αὐτὸν Πέρσας τοὺς κρατίστους'), ('anabasis-7', '1.20', 'οἱ ἐν τῇ ἀκροπόλει'), ('anabasis-7', '2.22', 'Τήρης ὁ τούτου πρόγονος'))] == ['τοὺς', 'τοὺς Πέρσας τοὺς κρατίστους', 'οἱ', 'Τήρης ὁ πρόγονος'] and words5('crito', '51.5', 'τὸν μὴ πειθόμενον') == 'τὸν πειθόμενον')
 ok('no difference between saved answers and data is left without a decision', inf.composition(T) == [])
 def cut(t, sec, w, q, out): d = copy.deepcopy(T[t]); i = inf.one(d['W'], *inf.sections(d)[sec], w); c = next(c for c in d['C'] if c[0] == i and c[1] == q); c[2] = [j for j in c[2] if d['W'][j][0] not in out]; return {**T, t: d}
 for v in (('anabasis-7', '3.29', 'ὀρέξαι', 'aci', ('τὸν',)), ('anabasis-2', '5.6', 'παύεσθαι', 'aci', ('τοιαύτας',)), ('anabasis-5', '2.18', 'ἀνειπεῖν', 'aci', ('τὸν', 'κήρυκα'))): ok(f'... {v[4]} lost at {v[1]} is noticed, by everything() too', has(inf.composition(cut(*v)), 'not those the readers settled') and (v[1] != '5.6' or has(inf.everything(L, cut(*v)), 'not those the readers settled')))
-ok('a difference with a reason is accepted only while it is one', has(inf.composition(T, kept=set()), 'not those the readers settled') and has(inf.composition(T, kept={(B5, '1.1', 'x', 'aci', 'y')}), 'that nothing needs'))
+ok('a difference with a reason is accepted only while it is one', has(inf.composition(T, kept={}), 'not those the readers settled') and has(inf.composition(T, kept={(B5, '1.1', 'x', 'aci', 'y'): 'z'}), 'that nothing needs'))
 # a sentence that runs over the cut of a section (Crito): words are numbered on, 0, -1 … backwards and beyond the last word; FORM@SECTION in the tables
 import mark_fixes as mf
 TC = inf.data('crito'); SC = inf.sections(TC); a_, b_ = SC['43.4']; xc = dict(t='crito', sec='43.4', i=a_ + 1, marks=[], reg=['crito', '43.4', 'τεθνάναι'])
@@ -288,14 +305,28 @@ for v in (('anabasis-1', '1.1', 'παρεῖναι'), ('crito', '47.4', 'ἕπε
 none_ = [r for r in L if r[6] == '-' and set(r[3].split('+')) & {'aci', 'nci'} and r[7] != 'open']; ok(f'{len(none_)} marks have no governing word on purpose, and the register says so', none_ and inf.governed(none_, T) == [])
 f3 = lambda bad_: {**{q_: v_ for q_, v_ in KD.items() if q_[1:3] != ('53.4', 'φανεῖσθαι')}, ('crito', '53.4', 'φανεῖσθαι', 'governor', bad_, 'οἴει@53.3'): 'x'}
 ok('a decision names the place: οὐκ of 53.3, not another οὐκ', inf.governed(L, T, kept=f3('οὐκ@53.3')) == [] and all(has(inf.governed(L, T, kept=f3(b_)), 'no decision says so') for b_ in ('οὐκ', 'οὐκ#1@53.3', 'οὐκ@53.2')))
-two = [j for j in range(*SC['52.1']) if inf.unicodedata.normalize('NFC', TC['W'][j][0]) == inf.unicodedata.normalize('NFC', 'σέ')]; ok('the same form twice in a section: two places, two names', [inf.spot(TC, '52.1', [j]) for j in two] == [inf.unicodedata.normalize('NFC', v_) for v_ in ('σέ#1', 'σέ#2')] and inf.spot(TC, '53.4', [SC['53.4'][0] - 3]) == 'οἴει@53.3')
-KW = {tuple(l.rstrip('\n').split('\t')[:5]) for l in open(os.path.join(inf.R, 'tools', 'stages', 'infinitives_words.tsv'), encoding='utf8') if l[0] != '#'}; ok('an exception for words names their places too', has(inf.composition(T, kept={(*v[:4], v[4].replace('#2', '#1')) if v[1] == '4.21' else v for v in KW}), 'not those the readers settled'))
+two = [j for j in range(*SC['52.1']) if inf.unicodedata.normalize('NFC', TC['W'][j][0]) == inf.unicodedata.normalize('NFC', 'σέ')]; ok('the same form twice in a section: two places, two names', [inf.spot(TC, '52.1', [j]) for j in two] == [inf.unicodedata.normalize('NFC', v_) for v_ in ('σέ#1', 'σέ#2')] and inf.spot(TC, '53.4', [SC['53.4'][0] - 3]) == 'οἴει@53.3' and [inf.spot(TC, '52.2', [j]) for j in two] == [inf.unicodedata.normalize('NFC', v_) for v_ in ('σέ#1@52.1', 'σέ#2@52.1')])
+KW = inf.excepted(); ok('an exception for words names their places too', has(inf.composition(T, kept={((*v[:4], v[4].replace('#2', '#1')) if v[1] == '4.21' else v): z for v, z in KW.items()}), 'not those the readers settled'))
+ok('... and what the answers have: other answers later are not covered', has(inf.composition(T, kept={v: z + ' x' if v[1] == '4.21' else z for v, z in KW.items()}), 'not those the readers settled') and inf.composition(T, kept=KW) == [])
+with tempfile.TemporaryDirectory() as tmp:
+    os.makedirs(os.path.join(tmp, 'tools', 'stages')); f7 = ['t', '1.1', 'x', 'aci', 'a b', 'a', 'a reason in words']; old, inf.R = inf.R, tmp; got = []
+    for v in (f7, f7[:6], f7[:6] + ['see note'], f7[:5] + ['', f7[6]]):
+        with open(os.path.join(tmp, 'tools', 'stages', 'infinitives_words.tsv'), 'w', encoding='utf8') as f_: f_.write('\t'.join(v) + '\n')
+        got.append(len(inf.excepted()))
+    inf.R = old
+ok('an exception for words without its seven fields, or without a real reason, excuses nothing', got == [1, 0, 0, 0])
 # open and doubtful places prove nothing about a reader
 with tempfile.TemporaryDirectory() as tmp:
     open(os.path.join(tmp, 'open.tsv'), 'w').write('t.1.1.1\tone; or the other\n'); U_ = pk.unsure(tmp, {1: {'t.1.1.2': {'sure': '0'}, 't.1.1.3': {'sure': '1'}}, 2: {}}, {'t.1.1.4': {'sure': '0'}})
 ok('open and doubtful places', U_ == {'t.1.1.1': 'open', 't.1.1.2': 'in doubt', 't.1.1.4': 'in doubt'}); ok('two counts: as answered, and without them, whether they were held or not', pk.tally({'t.1.1.1': True, 't.1.1.2': False, 't.1.1.3': True, 't.1.1.5': False}, U_) == 'as answered 2 of 4; counted 1 of 2, left out t.1.1.1 (open), t.1.1.2 (in doubt)')
+U3 = pk.settled({'a': dict(t='apology', sec='31.5', i=inf.one(T['apology']['W'], *inf.sections(T['apology'])['31.5'], 'γίγνεσθαι'), marks=[[0, 'aci', [], []]]), 'b': dict(t='apology', sec='32.5', i=inf.one(T['apology']['W'], *inf.sections(T['apology'])['32.5'], 'διαγενέσθαι'), marks=[[0, 'aci', [], []]])}, {'apology': T['apology']}); ok('a control whose old mark was wrong itself proves nothing', U3 == {'a': 'the key was wrong'})
+with tempfile.TemporaryDirectory() as tmp:
+    open(os.path.join(tmp, 'open.tsv'), 'w').write('p1\tone; or the other\n'); a3 = lambda m: dict(m=frozenset(m), sure='1'); said = pk.planted(tmp, {'P1': ['p1', 'p2', 'p3'], 'P2': ['q1', 'q2']}, {'p1': a3(['aci']), 'p2': a3([]), 'p3': a3(['aci']), 'q1': a3(['aci']), 'q2': {**a3([]), 'sure': '0'}}, {})
+    ok('planted answers: what was put right, what was not, and what does not count', said[1] == 'as answered 2 of 3; counted 1 of 2, left out p1 (open)' and said[3] == 'as answered 1 of 2; counted 0 of 1, left out q2 (in doubt)')
+    pk.load, pk.answers, old_ = lambda D: ([], {}, {}), lambda D, by, *a: ({1: {}, 2: {}}, {'both': []}, []), (pk.load, pk.answers, pk.verdicts); pk.verdicts = lambda *a: {(1, 'shown'): {'p1': True, 'p2': True}}; pk_by = {'p2': 0}; told = run(pk.check, tmp); pk.load, pk.answers, pk.verdicts = old_
+    ok('the printed controls leave the open places out', 'as answered 2 of 2; counted 1 of 1, left out p1 (open)' in told)
 def suspect(t, d): old_ = inf.data; inf.data = lambda x_: d if x_ == t else old_(x_); g_ = inf.suspects(t); inf.data = old_; return g_
-for v in (('anabasis-1', '7.1', 'ἡγεῖσθαι', 'aci', ('Μένωνα', 'τὸν', 'Θετταλὸν')), ('anabasis-7', '1.39', 'εἶναι#1', 'aci', ('Ξενοφῶντα',)), ('anabasis-3', '5.12', 'εἶναι', 'nci', ('ἔργον', 'ἀδύνατον')), ('euthyphro', '9.5', 'εἶναι', 'aci', ('ἐναντίον', 'ἀνόσιον'))):
+for v in (('anabasis-1', '7.1', 'ἡγεῖσθαι', 'aci', ('Μένωνα', 'τὸν', 'Θετταλὸν')), ('anabasis-7', '1.39', 'εἶναι#1', 'aci', ('Ξενοφῶντα',)), ('anabasis-3', '5.12', 'εἶναι', 'nci', ('ἔργον', 'ἀδύνατον')), ('euthyphro', '9.5', 'εἶναι', 'aci', ('ἐναντίον', 'ἀνόσιον')), ('anabasis-2', '5.29', 'ἰέναι', 'aci', ('στρατηγοὺς',)), ('anabasis-4', '3.26', 'ἰέναι', 'aci', ('ἐνωμοτάρχους',)), ('anabasis-6', '2.10', 'εἶναι#1', 'aci', ('Ἀχαιούς',))):
     ok(f'the search finds the second subject that a mark lacks: {v[:3]}', any(x_[2:4] == v[1:3] for x_ in suspect(v[0], cut(*v)[v[0]])) and not any(x_[2:4] == v[1:3] for x_ in inf.suspects(v[0])))
 # controls for a text without tree and sentence members, and for a large work
 with tempfile.TemporaryDirectory() as tmp:

@@ -5,7 +5,7 @@ Items are named TEXT.SECTION.WORD (crito.45.4.3), never by the number of a book:
 usage: infinitives_pack.py pack DIR TEXT…        DIR/inv.json, controls.json, sheets r1pN.md, r2pN.md (the readers answer in r1pN.ans.tsv …: id, mark, function, subject, words, governor, sure, note)
        infinitives_pack.py check DIR [BOOK…]     lines missing or wrong in the answers; how the controls were answered
        infinitives_pack.py third DIR             third.md with every place where the two differ or one is not sure, and planted questions (controls_third.json)
-       infinitives_pack.py take DIR              lines for tools/infinitives.tsv and tools/mark_fixes.tsv (DIR/reg.tsv, DIR/fix.tsv; DIR/open.tsv: id, the two readings; DIR/decide.tsv: id, marks, reason and, if they change, subject, words and governor, where the coordinator decides by hand); nothing in the repository is written
+       infinitives_pack.py take DIR              lines for tools/infinitives.tsv and tools/mark_fixes.tsv (DIR/reg.tsv, DIR/fix.tsv; DIR/open.tsv: id, the two readings and, where the word has two marks, the open one; DIR/decide.tsv: id, marks, reason and, if they change, subject, words and governor, where the coordinator decides by hand); nothing in the repository is written
        infinitives_pack.py stat DIR              the numbers
        infinitives_pack.py old DIR TEXT…         sheets for marks that stood before and lack a reader; oldcheck, oldthird, oldtake DIR: as check, third, take
 Order for a new work: pack, check, third, take, lines into the register and mark_fixes.tsv, `book` lines into infinitives_books.tsv; then old … oldtake for the older marks. Until that is done, `fit` of tools/infinitives.py names every older mark whose function is not known: the work is not finished and does not belong in COMPLETE.
@@ -134,11 +134,18 @@ def unsure(DIR, A, T=()):
         for i, v in z.items():
             if isinstance(v, dict) and v.get('sure') == '0': o.setdefault(i, 'in doubt')
     return o
+def settled(by, D):
+    """{id: why}: controls whose old mark the finished register no longer has: the key was wrong, not the reader"""
+    K = {tuple(r[:3]): {SHORT.get(q, q) for q in r[3].split('+')} - {'-'} for r in inf.lines()}; o = {}
+    for i, x in by.items():
+        d = D[x['t']]; m = K.get((x['t'], x['sec'], inf.name(d, x['t'], x['sec'], x['i']))); q = {SHORT.get(c[1], c[1]) for c in x['marks']}
+        if m is not None and q - m: o[i] = 'the key was wrong'
+    return o
 def tally(v, U):
     """a control in two counts: as answered, and without the open and doubtful places. {id: held} -> text"""
     s = {i: y for i, y in v.items() if i not in U}; out = [i for i in v if i in U]; return f"as answered {sum(v.values())} of {len(v)}; counted {sum(s.values())} of {len(s)}" + (f", left out {', '.join(f'{i} ({U[i]})' for i in out)}" if out else '')
 def check(DIR):
-    I, by, D = load(DIR); A, key, bad = answers(DIR, by); O = verdicts(by, A, key); both = set(key.get('both', ())); U = unsure(DIR, A, {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')})
+    I, by, D = load(DIR); A, key, bad = answers(DIR, by); O = verdicts(by, A, key); both = set(key.get('both', ())); U = {**settled(by, D), **unsure(DIR, A, {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')})}
     for (r, kind), v in O.items(): print(f"reader {r}: {kind:7} {tally(v, U)}; for both readers {len(both & set(v)):2}; not held {[(i, by[i]['form'], say(A[r][i])) for i, y in v.items() if not y]}")
     print('misled at the same common control', [i for i in sorted(both) for kind in ('hidden', 'wrong', 'false') if O[1, kind].get(i) is False and O[2, kind].get(i) is False])
     W = [k for k in by if k in A[1] and k in A[2]]; print('read by both', len(W), 'of', len(by), 'same mark', sum(A[1][k]['m'] == A[2][k]['m'] for k in W)); return len(bad)
@@ -210,14 +217,14 @@ def take(DIR, date):
         if x['cls'] == 'M' and k not in hand and c and old - c['m']: print('the third reader too refuses an old mark:', k, x['form'], sorted(old), full(c), '| decide by hand, with a drop line')
         if x['cls'] == 'M': z = c if c and c['m'] == old else a or b; fu = z['f'] if z else {'art': 'A', 'hos': 'R', 'pri': 'T'}.get(next(iter(old)), '·'); su = z['s'] if z else '·'; st, m, note = 'marked before', old, ''
         else:
-            z = FIN[k] if k not in hand else dict(FIN[k], m=hand[k][0] | old, note=hand[k][1], **({'s': hand[k][2], 'w': [int(n_) for n_ in re.findall(NUM, hand[k][3])]} if len(hand[k]) > 3 else {}), **({'g': [int(hand[k][4])]} if len(hand[k]) > 4 else {})); fu, su, m = z['f'], z['s'], z['m'] if k not in op else old; note = z['note'] if z['src'] == 'third' or z['sure'] == '0' or k in hand else ''; new = m - old; lost = old - m
+            z = FIN[k] if k not in hand else dict(FIN[k], m=hand[k][0], note=hand[k][1], **({'s': hand[k][2], 'w': [int(n_) for n_ in re.findall(NUM, hand[k][3])]} if len(hand[k]) > 3 else {}), **({'g': [int(hand[k][4])]} if len(hand[k]) > 4 else {})); fu, su, m = z['f'], z['s'], z['m'] if k not in op else old; note = z['note'] if z['src'] == 'third' or z['sure'] == '0' or k in hand else ''; new = m - old; lost = old - m
             if lost and k not in op and k not in hand: print('an old mark refused, to be decided by hand:', k, x['form'], sorted(lost), full(z)); m = m | old
-            st = 'added' if new else 'marked before' if old else 'open' if k in op else 'no mark'; note = 'open: ' + op[k] if k in op else note
+            st = 'added' if new else 'marked before' if m else 'open' if k in op else 'no mark'; note = 'open: ' + op[k] if k in op else note
             for q in sorted(new):
                 an = [j for j in z['w'] if w0(j) in ('ἄν', 'ἂν')]; w = an if q == 'an' else [j for j in z['w'] if j not in an]; w = whole(x, w, D) if q in ('aci', 'nci') else w; code = LONG.get(q, q); cnt[code] += 1
                 fixes.append('\t'.join((x['t'], x['sec'], 'add', code, word(x, n), ' '.join(word(x, j) for j in w), ' '.join(word(x, j) for j in z['g']) if q in ('aci', 'nci', 'an') else '', ('two AI readers agree' if z['src'] == 'both' else 'two AI readers and a third') + f', {date}' + (f"; {z['note']}" if z['note'] and (z['src'] == 'third' or k in hand) else ''))))
-        if k in hand and hand[k][0] < old:   # an old mark that is wrong
-            m, st, note = hand[k][0], 'taken out', hand[k][1]; z = c or z; fu, su = z['f'], z['s']
+        if k in hand and old - hand[k][0]:   # an old mark that is wrong; a decision names all the marks that the word has in the end
+            m = hand[k][0]; st, note = 'taken out' if not m else 'added' if m - old else 'marked before', hand[k][1]; z = c or z; fu, su = z['f'], z['s']
             fixes += ['\t'.join((x['t'], x['sec'], 'drop', LONG.get(q, q), word(x, n), '', '', f'{note}, {date}')) for q in sorted(old - m)]
         g = word(x, z['g'][0]) if z and z['g'] else '' if z else ' '.join(list(dict.fromkeys(word(x, j - lo + 1) for c_ in x['marks'] for j in c_[3][:1]))[:1])
         reg.append('\t'.join((x['t'], x['sec'], word(x, n), '+'.join(sorted(LONG.get(q, q) for q in m)) or '-', fu, su, g or '-', st, *(say(v) if v else '' for v in (a, b, c)), note)))
@@ -320,8 +327,9 @@ def olddiffer(I, D, A):
 def oldcheck(DIR):
     I, D, A, N, key, bad = oldload(DIR)
     for k in (1, 2):
-        K = key[str(k)]; n = N[k]; lost = [(i, I[i]['form'], sorted(site(I[i]))) for i in K['hidden'] if not site(I[i]) & n[i]['m']]; took = [(i, I[i]['form']) for i in K['false'] if 'aci' in n[i]['m'] and {j - inf_sec(I[i])[0] + 1 for j in I[i]['near']} & set(n[i]['w'])]; ww = [(i, I[i]['form']) for i in K['wrong words'] if 'aci' in n[i]['m'] and {j - inf_sec(I[i])[0] + 1 for j in I[i]['near']} & set(n[i]['w'])]; odd = [(i, I[i]['form'], say(n[i]), '| settled', I[i]['reg'][5]) for i in K['foils'] if n[i]['m']]
+        K = key[str(k)]; n = N[k]; lost = [(i, I[i]['form'], sorted(site(I[i]))) for i in K['hidden'] if not site(I[i]) & n[i]['m']]; took = [(i, I[i]['form']) for i in K['false'] if 'aci' in n[i]['m'] and {j - inf_sec(I[i])[0] + 1 for j in I[i]['near']} & set(n[i]['w'])]; ww = [(i, I[i]['form']) for i in K['wrong words'] if 'aci' in n[i]['m'] and {j - inf_sec(I[i])[0] + 1 for j in I[i]['near']} & set(n[i]['w'])]; odd = [(i, I[i]['form'], say(n[i]), '| settled', I[i]['reg'][5]) for i in K['foils'] if n[i]['m']]; U = {**settled(I, D), **unsure(DIR, {1: N[1], 2: N[2]}, {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')})}
         print(f"reader {k}: hidden {len(K['hidden'])}, not found again {lost}; false marks {len(K['false'])}, accepted {took}; wrong words {len(K['wrong words'])}, accepted {ww}; settled places without a mark {len(K['foils'])}, marked {odd}")
+        print('   in two counts:', '; '.join(f"{w} {tally({i: i not in {v[0] for v in b} for i in K[w]}, U)}" for w, b in (('hidden', lost), ('false', took), ('wrong words', ww))))
     W = olddiffer(I, D, A); print('old marks', sum(x['reg'][7] == 'marked before' for x in I.values()), 'for the third reader', len(W), dict(collections.Counter(z for v in W.values() for z in v))); return len(bad)
 def oldthird(DIR):
     I, D, A, N, key, bad = oldload(DIR); W = olddiffer(I, D, A); rnd = random.Random(8); unsure = {l[0] for l in rd(f'{DIR}/open.tsv')} | {i for i in A if any(z['sure'] == '0' for z in A[i].values())}; ok_ = [i for i, x in I.items() if W and i not in unsure and x['reg'][7] == 'marked before' and i not in W and site(x) == {'aci'}]; P1 = rnd.sample(ok_, min(6, len(ok_)))
@@ -339,7 +347,7 @@ def oldtake(DIR, date):
     """new lines of the register for the older marks (DIR/oldreg.tsv: the three first fields find the line) and lines for mark_fixes.tsv (DIR/oldfix.tsv). What the third reader changes in a mark is printed; DIR/open.tsv and DIR/decide.tsv as with take"""
     I, D, A, N, key, bad = oldload(DIR); W = olddiffer(I, D, A)
     if bad: sys.exit('answers wrong: nothing is made')
-    K = inf.excepted(); T = {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')}; P = json.load(open(f'{DIR}/controls_third.json')); fake = P['P1'] + P['P2']; op = {l[0]: l[1] for l in rd(f'{DIR}/open.tsv')}; hand = {l[0]: l[1:] for l in rd(f'{DIR}/decide.tsv')}
+    K = inf.excepted(); T = {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')}; P = json.load(open(f'{DIR}/controls_third.json')); fake = P['P1'] + P['P2']; op = {l[0]: l[1] for l in rd(f'{DIR}/open.tsv')}; hand = {l[0]: l[1:] for l in rd(f'{DIR}/decide.tsv')}; op3 = {l[0]: l[2] for l in rd(f'{DIR}/open.tsv') if len(l) > 2 and l[2]}
     lack = [i for i in [*W, *fake] if i not in T]; odd = [i for i, z in T.items() if i not in I or z['m'] - ALL or z['f'] not in inf.FU or z['s'] not in inf.SU or z['sure'] not in ('0', '1') or any(not near_by(I[i], n) for n in z['w'] + z['g'])]
     if lack or odd: sys.exit(f'third reader: missing {lack[:5]}, wrong {odd[:5]}: nothing is made')
     print('third reader: missing', lack, '· planted wrong answers put right:', *planted(DIR, P, T, A)); reg, fix = [], []
@@ -348,7 +356,9 @@ def oldtake(DIR, date):
         if x['reg'][7] != 'marked before': continue
         c = T.get(i) if i in W else A[i].get(3); z = dict(c or A[i][1]); z = {**z, 'g': [], 'slip': z['g']} if slip(x, D, z) else z; old_ = now(x, D); r = list(x['reg']); lo = inf_sec(x)[0]; f = x['reg'][2]; who = 'two AI readers and a third' if c else 'two AI readers agree'
         if i in hand: h = hand[i]; z['m'] = frozenset() if h[0] == '-' else frozenset(h[0].split('+')); z['note'] = h[1]; z.update({'s': h[2]} if len(h) > 2 else {}); z.update({'w': [int(n) for n in re.findall(NUM, h[3])]} if len(h) > 3 else {}); z.update({'g': [int(h[4])]} if len(h) > 4 else {})
-        if i in op: z['m'] = frozenset(); z['note'] = 'open: ' + op[i]
+        if i in op:   # only the mark in question is taken away
+            if len(old_['m']) > 1 and op3.get(i) not in old_['m']: sys.exit(f'open.tsv: {i} {x["form"]} has two marks, name the open one in the third field ({", ".join(sorted(old_["m"]))}): nothing is made')
+            z['m'] = old_['m'] - {op3[i]} if op3.get(i) else frozenset(); z['note'] = 'open: ' + op[i]
         gen = lambda q, ws: [n for n in ws if (q == 'an') == (D[x['t']]['L'][D[x['t']]['W'][lo + n - 1][1]][0] == 'ἄν')]
         r[4], r[5] = z['f'], z['s']; r[8], r[9], r[10] = say(A[i][1]), say(A[i][2]), say(c) if c else x['reg'][10]
         if z['g']: r[6] = word(x, z['g'][0])
@@ -359,8 +369,8 @@ def oldtake(DIR, date):
             if q in z['m'] & old_['m'] and not fixed(x, q, D, K) and not same(x, whole(x, z['w'], D), old_['w'][q]): fix += [(i, 'drop', q, [], [], 'words: ' + (z['note'] or 'by the rule'), who), (i, 'add', q, sorted(joined(x, whole(x, z['w'], D), old_['w'][q])), z['g'][:1] or old_['g'][q], 'words: ' + (z['note'] or 'by the rule'), who)]
         for q in ('art', 'hos', 'pri'):
             if q in z['m'] & old_['m'] and gen(q, z['w']) and set(gen(q, z['w'])) != set(old_['w'][q]): fix += [(i, 'drop', q, [], [], 'the article, conjunction alone for the word of the mark', who), (i, 'add', q, gen(q, z['w']), old_['g'][q], 'the article, conjunction alone for the word of the mark', who)]
-        m = {LONG.get(q, q) for q in z['m']}; r[3] = '+'.join(sorted(m)) or '-'; r[7] = 'open' if i in op else 'added' if z['m'] - old_['m'] else 'marked before' if z['m'] else 'taken out'
-        n_ = z['note'] if i in W or i in hand or i in op else ''; r[11] = '; '.join(v for v in (x['reg'][11], n_) if v); reg.append('\t'.join(r))
+        m = {LONG.get(q, q) for q in z['m']}; r[3] = '+'.join(sorted(m)) or '-'; r[7] = 'open' if i in op and not z['m'] else 'added' if z['m'] - old_['m'] else 'marked before' if z['m'] else 'taken out'
+        n_ = z['note'] if i in W or i in hand or i in op else ''; r[11] = '; '.join(v for v in dict.fromkeys((x['reg'][11], n_)) if v); reg.append('\t'.join(r))
     for i, x in I.items():
         z = (T.get(i) if i in W else A[i].get(3)) or A[i].get(1) if x['reg'][7] == 'marked before' else None
         if slip(x, D, z): print('the number of the governing word falls on a word that cannot govern; the older governor stays, write a decision:', i, x['form'], z['g'])
