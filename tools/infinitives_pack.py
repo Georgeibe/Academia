@@ -72,9 +72,9 @@ def traits(x, D, w, g):
     """what can be seen of a mark without understanding the sentence: the shape of its words, the kind and the place of its governing word, what stands between"""
     d = D[x['t']]; S = inf_sec(x); par = lambda j: d['P'][d['W'][j][2]][0] if d['W'][j][2] is not None else ''; i = x['i']; near_ = lambda n: 'near' if n <= 3 else 'middle' if n <= 8 else 'far'
     o = {'words': ('none',) if not w else ('one' if len(w) == 1 else 'more', 'after' if min(w) > i else 'before'), 'words, distance': near_(min(abs(j - i) for j in w)) if w else 'none', 'infinitive': 'be, become' if d['L'][d['W'][i][1]][0] in ('εἰμί', 'γίγνομαι') else 'other', 'stop between word and infinitive': any(j in S and re.search('[.;·!]', gap(x, D, *sorted((j, i)))) is not None for j in w)}
-    if not g: return {**o, 'governor, usual': 'none', 'governor': 'none', 'governor, place': 'none', 'between': 'none'}
+    if not g: return {**o, 'governor, usual': 'none', 'governor': 'none', 'governor, form': 'none', 'governor, place': 'none', 'between': 'none'}
     l = d['L'][d['W'][g[0]][1]][0]; k = next((k for k, v in KIND.items() if l in v), 'verb' if par(g[0]).startswith('verb') else 'noun, adjective'); a, b = sorted((g[0], i)); q = '' if a not in S or b not in S else gap(x, D, a, b)
-    return {**o, 'governor, usual': 'yes' if l in _USUAL else 'no', 'governor': k, 'governor, place': 'after' if g[0] > i else 'other section' if g[0] not in S else near_(i - g[0]), 'between': 'stop' if re.search('[.;·!]', q) else 'infinitive' if any('infinitive' in par(j) for j in range(a + 1, b)) else 'comma' if ',' in q else 'nothing'}
+    return {**o, 'governor, usual': 'yes' if l in _USUAL else 'no', 'governor': k, 'governor, form': next((z for z in ('infinitive', 'participle') if z in par(g[0])), 'finite' if par(g[0]).startswith('verb') else 'noun, adjective'), 'governor, place': 'after' if g[0] > i else 'other section' if g[0] not in S else near_(i - g[0]), 'between': 'stop' if re.search('[.;·!]', q) else 'infinitive' if any('infinitive' in par(j) for j in range(a + 1, b)) else 'comma' if ',' in q else 'nothing'}
 _G = {}
 def gap(x, D, a, b):
     """the text between two words of a section"""
@@ -90,7 +90,7 @@ def fakes(x, D, code):
     """the false marks that this place offers: [[code, words, governing word]]. Not any words at all, which a reader sees at a glance, but the errors that lie near: aci with the object of the infinitive, with the person that is the object of πείθω, κωλύω, with the subject that stands one level higher; nci where the subject is merely the same (οἶμαι εἰδέναι) or where δοκεῖ is impersonal, never after βούλομαι or κινδυνεύω. A place that offers none is no control"""
     d = D[x['t']]; S = inf_sec(x); p = lambda j: d['P'][d['W'][j][2]][0] if d['W'][j][2] is not None else ''; L = lambda j: d['L'][d['W'][j][1]][0]; R_ = d.get('R') or '?' * len(d['W']); i = x['i']; own = [c[3] for c in x['marks'] if c[3]]
     g = own[0] if own else [x['hp']] if x.get('hp') is not None and abs(x['hp'] - i) < 40 else [j for j in range(max(S[0], i - 14), min(S[-1] + 1, i + 5)) if j != i and p(j).startswith('verb') and inf.governs(d, j)]; g = sorted(g, key=lambda j: (j > i, abs(j - i)))[:1]
-    if not g: return []
+    if not g or g[0] in S and re.search('[.;·!]', gap(x, D, *sorted((g[0], i)))): return []   # a governing word beyond a full stop shows the plant
     k = L(g[0]); case, mem = ('accusative', 'So?') if code == 'aci' else ('nominative', 'sn?')
     if code == 'aci' and k in SAME - {'βούλομαι', 'ἐθέλω'} or code == 'nci' and k not in NEAR: return []
     W_ = [j for j in range(max(S[0], i - 12), min(S[-1] + 1, i + 6)) if j != i and case in p(j) and R_[j] in mem and not re.search('[.;·!]', gap(x, D, *sorted((j, i))))]
