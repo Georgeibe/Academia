@@ -49,7 +49,7 @@ const TEXTS = [
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'meno', file: 'data/meno.json', gr: 'Μένων', title: { en: 'Meno', ru: 'Менон', ka: 'მენონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'meno', vase: { at: 70, steps: 337 }, file: 'data/meno.json', gr: 'Μένων', title: { en: 'Meno', ru: 'Менон', ka: 'მენონი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },

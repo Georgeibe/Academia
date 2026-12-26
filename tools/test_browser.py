@@ -92,16 +92,17 @@ async def run(b, vw, name):
         if await pg.locator('#pd table.ptct').count() != 1: fails.append(f'{name} Participia → declension failed')
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
     # the vase painting: amphora above the text → same place of the dialogue → word card → back to the same section
-    await pg.goto(BASE + '?v=1#sophist-236')
-    try:
-        await pg.wait_for_selector('.vase canvas', timeout=15000); await pg.click('.vase'); await pg.wait_for_selector('#gr .w', timeout=15000)
-        if not (await pg.inner_text('#ref')).startswith('236'): fails.append(f'{name} vase: opens at {await pg.inner_text("#ref")}, not 236')
-        await pg.click('#gr .w')
-        if not await pg.inner_text('#cm'): fails.append(f'{name} vase: empty word card')
-        for i in range(0, 624, 13): await pg.evaluate(f"document.getElementById('bar').value={i};document.getElementById('bar').dispatchEvent(new Event('input'))"); await pg.wait_for_timeout(20)
-        await pg.click('#back'); await pg.wait_for_selector('#text .w', timeout=15000)
-        if '#sophist-268-' not in pg.url and '#sophist-267-' not in pg.url: fails.append(f'{name} vase: the way back leads to {pg.url}')
-    except Exception as e: fails.append(f'{name} vase: {str(e)[:120]}')
+    for dlg, sec, n, ends in (('sophist', '236', 624, (267, 268)), ('meno', '85', 337, (99, 100))):
+        await pg.goto(BASE + f'?v={sec}#{dlg}-{sec}')
+        try:
+            await pg.wait_for_selector('.vase canvas', timeout=15000); await pg.click('.vase'); await pg.wait_for_selector('#gr .w', timeout=15000)
+            if not (await pg.inner_text('#ref')).startswith(sec): fails.append(f'{name} vase {dlg}: opens at {await pg.inner_text("#ref")}, not {sec}')
+            await pg.click('#gr .w')
+            if not await pg.inner_text('#cm'): fails.append(f'{name} vase {dlg}: empty word card')
+            for i in range(0, n, 13): await pg.evaluate(f"document.getElementById('bar').value={i};document.getElementById('bar').dispatchEvent(new Event('input'))"); await pg.wait_for_timeout(20)
+            await pg.click('#back'); await pg.wait_for_selector('#text .w', timeout=15000)
+            if not any(f'#{dlg}-{e}-' in pg.url for e in ends): fails.append(f'{name} vase {dlg}: the way back leads to {pg.url}')
+        except Exception as e: fails.append(f'{name} vase {dlg}: {str(e)[:120]}')
     await pg.goto(BASE + '#lexicon/' + 'λύω'); await pg.wait_for_timeout(1500)
     if await pg.locator('#lvb [data-pv=sum]').count():
         await pg.locator('#lvb [data-pv=sum]').click(); await pg.wait_for_timeout(400)

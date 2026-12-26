@@ -50,6 +50,7 @@ t "sources" 0                           python3 tools/test_sources.py
 t "provenance" 3                        python3 tools/test_provenance.py
 t "participles" 4                       python3 tools/test_ptc.py
 t "vase painting: steps of the Sophist" 1 python3 tools/vase/sophist_steps.py --check
+t "vase painting: steps of the Meno" 1 python3 tools/vase/meno_steps.py --check
 t "syntax handouts" 3                   python3 tools/test_handouts.py
 if [ "$1" = "--no-browser" ]; then echo "SKIPPED: browser test (--no-browser)"; printf 'browser\tnot run\t--no-browser\tpython3 tools/test_browser.py\t\t\t0\n' >> "$REP"; skipped=1
 else t "browser" 0 python3 tools/test_browser.py; fi
