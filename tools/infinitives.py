@@ -96,8 +96,13 @@ def loose(d, js):
 def governs(d, j):
     """can this word govern an infinitive at all? A number one too high or too low mostly falls on a word that cannot"""
     w = d['W'][j]; return w[2] is not None and not d['P'][w[2]][0].startswith(('particle', 'conjunction', 'preposition', 'definite')) and d['L'][w[1]][0] not in ('οὐ', 'μή', 'ὁ')
+def spot(d, sec, js):
+    """words by their places, not only their spelling: FORM, FORM#n where the section has the form more than once, @SECTION beyond the section sec"""
+    S = sections(d); o = []
+    for j in js: s = next(k for k, (a, b) in S.items() if a <= j < b); o.append(name(d, '', s, j) + ('' if s == sec else '@' + s))
+    return ' '.join(o) or '-'
 def governed(rows, texts, bk=None, extra=None, kept=None):
-    """the governing word of a line is the one the readers settled (the third, or the two where they agree) unless infinitives_decisions.tsv decides for exactly another word, and that of the mark where the data name one"""
+    """the governing word of a line is the one the readers settled (the third, or the two where they agree) unless infinitives_decisions.tsv decides for exactly another word, and that of the mark is the same: a mark names no governing word only where the register has '-'"""
     kept = decisions() if kept is None else kept
     bk = bk or {t: v for t, v in books()[0].items() if t in texts}; extra = [z for z in more() if z[0] in bk] if extra is None else extra; F = names(bk, extra); late = {z[2] for z in extra}; A = {}; bad = []
     for f in sorted(F, key=lambda f: f in late):
@@ -111,9 +116,9 @@ def governed(rows, texts, bk=None, extra=None, kept=None):
         try: i = one(W, *S[r[1]], r[2]); g = [] if r[6] == '-' else [at(W, S, r[1], r[6])]
         except (KeyError, ValueError): continue   # problems() names it
         v = A.get((r[0], i), {}); want = v[3] if 3 in v else v[1] if 1 in v and 2 in v and v[1] == v[2] else None
-        say = lambda js: ' '.join(W[j][0] for j in js) or '-'
+        say = lambda js: spot(d, r[1], js)
         if want is not None and want != g and not decided(kept, *r[:3], 'governor', say(want), r[6]): bad.append(('the governing word is not the one the readers settled, and no decision says so', *r[:3], r[6], say(want)))
-        bad += [('the mark has another governing word than the register', *r[:3], c[1], say(c[3]), r[6]) for c in d['C'] if c[0] == i and c[1] in ('aci', 'nci') and c[3] and c[3] != g and not decided(kept, *r[:3], 'governor of the mark', say(c[3]), r[6])]
+        bad += [('the mark has another governing word than the register', *r[:3], c[1], say(c[3]), r[6]) for c in d['C'] if c[0] == i and c[1] in ('aci', 'nci') and c[3] != g and not decided(kept, *r[:3], 'governor of the mark', say(c[3]), r[6])]
     return bad
 def composition(texts, extra=None, bk=None, kept=None):
     """marks aci and nci whose words are not those the readers settled in full: the third reader, or the two where they agree; differences of the two that nobody decided. kept: the reasoned exceptions of tools/stages/infinitives_words.tsv"""
@@ -129,7 +134,7 @@ def composition(texts, extra=None, bk=None, kept=None):
     for (t, sec, i), v in A.items():
         d = texts[t]
         for _, c, m, _ in [c for c in d['C'] if c[0] == i and c[1] in ('aci', 'nci')]:
-            has_ = [set(rule(d, v[n][1])) for n in (3, 1, 2) if n in v and c in v[n][0]]; w = lambda js: ' '.join(d['W'][j][0] for j in sorted(js)); key = (t, sec, name(d, t, sec, i), c, w(m))
+            has_ = [set(rule(d, v[n][1])) for n in (3, 1, 2) if n in v and c in v[n][0]]; w = lambda js: '' if not js else spot(d, sec, sorted(js)); key = (t, sec, name(d, t, sec, i), c, w(m))
             if 3 in v and c in v[3][0]: want = has_[0]
             elif len(has_) == 2 and 3 not in v: want = has_[0] if loose(d, has_[0]) == loose(d, has_[1]) else None
             else: continue   # one reader only, or the third refused: the mark itself is the question, not its words

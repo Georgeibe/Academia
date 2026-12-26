@@ -127,9 +127,19 @@ def verdicts(by, A, key):
         O[r, 'hidden'] = {i: bool(site(by[i]) & a[i]['m']) for i in K['hidden'] if i in a}; O[r, 'wrong'] = {i: 'aci' in a[i]['m'] and not ob(i) & set(a[i]['w']) for i in K.get('wrong', ()) if i in a}
         O[r, 'false'] = {i: v not in a[i]['m'] or v == 'aci' and not ob(i) & set(a[i]['w']) for i, v in K['false'].items() if i in a}; O[r, 'shown'] = {i: not site(by[i]) - a[i]['m'] for i in K['shown'] if i in a}
     return O
+def unsure(DIR, A, T=()):
+    """{id: why}: places that are open, or that a reader (or the third) was not sure of. They prove nothing about a reader, whatever he answered"""
+    o = {l[0]: 'open' for l in rd(f'{DIR}/open.tsv')}
+    for z in [*A.values(), T or {}]:
+        for i, v in z.items():
+            if isinstance(v, dict) and v.get('sure') == '0': o.setdefault(i, 'in doubt')
+    return o
+def tally(v, U):
+    """a control in two counts: as answered, and without the open and doubtful places. {id: held} -> text"""
+    s = {i: y for i, y in v.items() if i not in U}; out = [i for i in v if i in U]; return f"as answered {sum(v.values())} of {len(v)}; counted {sum(s.values())} of {len(s)}" + (f", left out {', '.join(f'{i} ({U[i]})' for i in out)}" if out else '')
 def check(DIR):
-    I, by, D = load(DIR); A, key, bad = answers(DIR, by); O = verdicts(by, A, key); both = set(key.get('both', ()))
-    for (r, kind), v in O.items(): print(f"reader {r}: {kind:7} {len(v):3}, held {sum(v.values()):3}, for both readers {len(both & set(v)):2}; not held {[(i, by[i]['form'], say(A[r][i])) for i, y in v.items() if not y]}")
+    I, by, D = load(DIR); A, key, bad = answers(DIR, by); O = verdicts(by, A, key); both = set(key.get('both', ())); U = unsure(DIR, A, {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')})
+    for (r, kind), v in O.items(): print(f"reader {r}: {kind:7} {tally(v, U)}; for both readers {len(both & set(v)):2}; not held {[(i, by[i]['form'], say(A[r][i])) for i, y in v.items() if not y]}")
     print('misled at the same common control', [i for i in sorted(both) for kind in ('hidden', 'wrong', 'false') if O[1, kind].get(i) is False and O[2, kind].get(i) is False])
     W = [k for k in by if k in A[1] and k in A[2]]; print('read by both', len(W), 'of', len(by), 'same mark', sum(A[1][k]['m'] == A[2][k]['m'] for k in W)); return len(bad)
 def differ(A, by, D=None):
@@ -173,13 +183,18 @@ def third(DIR):
         if k in P2: a = f"aci C acc · words {','.join(str(j - lo + 1) for j in ob(k) if j >= lo) or '-'} · governor {','.join(map(str, A[1][k]['g'])) or '-'}"
         o.append(f"- [{k}] {x['form']}\n    A: {a}\n    B: {b}")
     open(f'{DIR}/third.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); print('for the third reader', len(W), 'and planted', len(P1) + len(P2), dict(collections.Counter(z for v in W.values() for z in v)))
+def planted(DIR, P, T, A):
+    """the planted answers of the third reader, true marks shown as missing and false ones shown as agreed"""
+    B = {1: {}, 2: {}}
+    for r in (1, 2): B[r] = {i: z for i in P['P1'] + P['P2'] if (z := (A[r].get(i) if i not in A else A[i].get(r)))} if A else {}
+    U = unsure(DIR, B, T); return 'missing marks', tally({k: 'aci' in T[k]['m'] for k in P['P1']}, U), '· false marks', tally({k: 'aci' not in T[k]['m'] for k in P['P2']}, U)
 def final(DIR):
     I, by, D = load(DIR); A, key, bad = answers(DIR, by); lack = [k for k in by if not (k in A[1] and k in A[2])]
     if bad or lack: sys.exit(f'answers wrong {len(bad)}, places not read by both {lack[:5]}: nothing is made')
     T = {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')}; P = json.load(open(f'{DIR}/controls_third.json')); fake = P['P1'] + P['P2']; W = differ(A, by, D)
     ask = re.findall(r'^- \[(.*?)\]', open(f'{DIR}/third.md', encoding='utf8').read(), re.M); miss = [k for k in ask if k not in T]; odd = [k for k, z in T.items() if k not in ask or z['m'] - ALL or z['f'] not in inf.FU or z['s'] not in inf.SU or z['sure'] not in ('0', '1') or any(not near_by(by[k], n) for n in z['w'] + z['g'])]
     if miss or odd: sys.exit(f'third reader: missing {miss[:5]}, wrong {odd[:5]}: nothing is made')
-    print('third reader: lines', len(T), 'missing', miss, 'planted wrong answers put right', sum('aci' in T[k]['m'] for k in P['P1']), 'and', sum('aci' not in T[k]['m'] for k in P['P2']), 'of', len(P['P1']), 'and', len(P['P2']))
+    print('third reader: lines', len(T), 'missing', miss, '· planted wrong answers put right:', *planted(DIR, P, T, A))
     return I, by, D, A, T, fake, W, {k: dict(T[k], src='third') if k in W else dict(A[1][k], src='both') for k, x in by.items() if x['cls'] != 'M'}
 def take(DIR, date):
     I, by, D, A, T, fake, W, FIN = final(DIR); reg, fixes, cnt = [], [], collections.Counter(); op = {l[0]: l[1] for l in rd(f'{DIR}/open.tsv')}; hand = {l[0]: (frozenset() if l[1] == '-' else frozenset(l[1].split('+')), l[2], *l[3:]) for l in rd(f'{DIR}/decide.tsv')}
@@ -325,7 +340,7 @@ def oldtake(DIR, date):
     T = {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')}; P = json.load(open(f'{DIR}/controls_third.json')); fake = P['P1'] + P['P2']; op = {l[0]: l[1] for l in rd(f'{DIR}/open.tsv')}; hand = {l[0]: l[1:] for l in rd(f'{DIR}/decide.tsv')}
     lack = [i for i in [*W, *fake] if i not in T]; odd = [i for i, z in T.items() if i not in I or z['m'] - ALL or z['f'] not in inf.FU or z['s'] not in inf.SU or z['sure'] not in ('0', '1') or any(not near_by(I[i], n) for n in z['w'] + z['g'])]
     if lack or odd: sys.exit(f'third reader: missing {lack[:5]}, wrong {odd[:5]}: nothing is made')
-    print('third reader: missing', lack, 'planted put right', sum('aci' in T[i]['m'] for i in P['P1']), sum('aci' not in T[i]['m'] for i in P['P2']), 'of', len(P['P1']), 'and', len(P['P2'])); reg, fix = [], []
+    print('third reader: missing', lack, '· planted wrong answers put right:', *planted(DIR, P, T, A)); reg, fix = [], []
     word = lambda x, n: wordname(x, n, D)
     for i, x in I.items():
         if x['reg'][7] != 'marked before': continue
