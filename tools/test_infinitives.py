@@ -152,4 +152,47 @@ with tempfile.TemporaryDirectory() as tmp:
     left = {z[0] for z in inf.problems(rg, D_)}; ok(f'the register takes the new lines; what is left are the older words: {left}', left <= {'the words of the mark do not fit it', 'no such governing word'})
     ok('... and names the old marks whose function nobody has determined', has(inf.fit(rg, D_), 'function or subject not determined'))
     ok('a first book of one work is not taken for that of the other', has(inf.problems([['cyropaedia-1'] + r[1:] if r[0] == 'memorabilia-1' else r for r in rg], D_), 'no such word') and has(inf.missing([r for r in rg if r[0] != 'cyropaedia-1'], {t: (t, 'x') for t in OW}, []), 'no lines'))
+# the older marks: words left out in the data, found by the readers, confirmed by the third, corrected (independent audit, 26 December 2026)
+B5 = 'anabasis-5'; REAL = inf.lines, inf.data; X5 = copy.deepcopy(T[B5]); at5 = lambda sec, w: inf.one(X5['W'], *inf.sections(X5)[sec], w)
+def lose(sec, w, q, out):   # one mark of the real data loses words; the item id, the words it should have
+    i = at5(sec, w); c = next(c for c in X5['C'] if c[0] == i and c[1] == q); full_ = list(c[2]); c[2] = [j for j in c[2] if X5['W'][j][0] not in out]; return inf.ident(B5, sec, i - inf.sections(X5)[sec][0] + 1), full_
+R5 = [r[:] for r in L if r[0] == B5]; art = next((r[1], r[2]) for r in R5 if r[3] == 'aci' for c in X5['C'] if c[0] == at5(r[1], r[2]) and c[1] == 'aci' and any(X5['W'][j][0] in ('τὸν', 'τοὺς', 'τὴν') for j in c[2]) and len(c[2]) == 2 and (r[1], r[2]) not in (('2.18', 'ἀνειπεῖν'), ('6.25', 'ἔσεσθαι')))
+one_ = [r for r in R5 if r[3] == 'aci' and r[1] not in ('2.18', '6.25', art[0])]
+LOST = {'article': lose(*art, 'aci', ('τὸν', 'τοὺς', 'τὴν')), 'attribute': lose('6.25', 'ἔσεσθαι', 'aci', ('καλὴν',)), 'apposition': lose('2.18', 'ἀνειπεῖν', 'aci', ('τὸν', 'κήρυκα'))}; by_id = {v[0]: v[1] for v in LOST.values()}
+for r in R5:
+    if r[3] != '-' and r[7] in ('added', 'marked before'): r[7:12] = ['marked before', '', '', '', '']
+def truth(x): return by_id.get(x['id']) or next((c[2] for c in x['marks'] if c[1] in ('aci', 'nci')), [c[2] for c in x['marks']][0] if x['marks'] else [])
+def says5(x, ws):   # an answer line as the register has it, with these words
+    lo = pk.inf_sec(x)[0]; m = '+'.join(pk.SHORT.get(q, q) for q in x['reg'][3].split('+')); return '\t'.join((x['id'], m, x['reg'][4], x['reg'][5], ','.join(str(j - lo + 1) for j in ws if j >= lo), '', '1', ''))
+def cycle(differ=None, third=None):
+    """old, oldcheck, oldthird, oldtake; differ: {id: words of reader 2}, third: {id: words}"""
+    inf.lines = lambda: R5; inf.data = lambda t: copy.deepcopy(X5) if t == B5 else REAL[1](t); pk._D.clear()
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            run(pk.old, tmp, [B5]); I5 = json.load(open(os.path.join(tmp, 'old.json'), encoding='utf8')); q_ = lambda f: re.findall(r'^- \[(.*?)\]', open(os.path.join(tmp, f), encoding='utf8').read(), re.M); w_ = lambda f, V: open(os.path.join(tmp, f), 'w', encoding='utf8').write('\n'.join(V) + '\n')
+            for f in sorted(os.listdir(tmp)):
+                if f.endswith('.md'): w_(f[:-3] + '.ans.tsv', [says5(I5[k], (differ or {}).get(k, truth(I5[k])) if f[1] == '2' else truth(I5[k])) for k in q_(f)])
+            good = 'WRONG' not in run(pk.oldcheck, tmp); run(pk.oldthird, tmp); sent = set(q_('third.md')) - {k for v in json.load(open(os.path.join(tmp, 'controls_third.json'))).values() for k in v}
+            w_('third.ans.tsv', [says5(I5[k], (third or {}).get(k, truth(I5[k]))) for k in q_('third.md')]); run(pk.oldtake, tmp, 'a test'); return good, sent, [l.split('\t') for l in open(os.path.join(tmp, 'oldfix.tsv'), encoding='utf8').read().split('\n') if l], [l.split('\t') for l in open(os.path.join(tmp, 'oldreg.tsv'), encoding='utf8').read().split('\n') if l]
+    finally: inf.lines, inf.data = REAL; pk._D.clear()
+def made(F_, id_):   # the words of the correction for one item
+    t, sec, k = inf.place(id_, {B5: B5}); i = inf.sections(X5)[sec][0] + k - 1; g = [r for r in F_ if r[1] == sec and at5(sec, r[4]) == i]; return [r[2] for r in g], [at5(sec, w) for r in g if r[2] == 'add' for w in r[5].split()]
+good, sent, F5, G5 = cycle()
+ok('older marks: the answers are of the right form', good)
+for what, (id_, ws) in LOST.items(): ok(f'older marks: a missing {what} goes to the third reader and is corrected', id_ in sent and made(F5, id_) == (['drop', 'add'], sorted(ws)))
+ok(f'older marks: nothing else is sent or corrected {sent - set(by_id)} {[r[1:7] for r in F5]}', sent == set(by_id) and len(F5) == 6 and all(r[7] == 'marked before' for r in G5))
+sound = [r for r in one_ if r[7] == 'marked before'][0]; i_ = at5(sound[1], sound[2]); sid = inf.ident(B5, sound[1], i_ - inf.sections(X5)[sound[1]][0] + 1); have = next(c[2] for c in X5['C'] if c[0] == i_ and c[1] == 'aci')
+a_id, a_ws = LOST['article']; short = [j for j in a_ws if X5['W'][j][0] not in ('τὸν', 'τοὺς', 'τὴν')]
+_, sent, F5, _ = cycle({a_id: short}); ok('the readers differ in an article only: the third is asked and his full words are entered', a_id in sent and made(F5, a_id) == (['drop', 'add'], sorted(a_ws)))
+_, sent, F5, _ = cycle({a_id: short}, {a_id: short}); ok('... he keeps the words of the data: asked, nothing corrected', a_id in sent and made(F5, a_id) == ([], []))
+x5 = LOST['apposition']; _, sent, F5, _ = cycle({x5[0]: x5[1][:1]}); ok('the readers differ in an apposition only', x5[0] in sent and made(F5, x5[0])[1] == sorted(x5[1]))
+gen5 = next(j for j in range(*inf.sections(X5)[sound[1]]) if X5['W'][j][2] is not None and 'genitive' in X5['P'][X5['W'][j][2]][0] and j not in have) if any(X5['W'][j][2] is not None and 'genitive' in X5['P'][X5['W'][j][2]][0] for j in range(*inf.sections(X5)[sound[1]])) else None
+ok('a genitive that one reader adds is no difference by the rule', gen5 is None or sid not in cycle({sid: [*have, gen5]})[1])
+# the rule itself, and the standing comparison of the saved answers with the words of the data
+def words5(t, sec, s_): d = T[t]; a, b = inf.sections(d)[sec]; js = [next(j for j in range(a, b - 1) if [w_[0] for w_ in d['W'][j:j + s_.count(' ') + 1]] == s_.split())]; js = range(js[0], js[0] + s_.count(' ') + 1); return ' '.join(d['W'][j][0] for j in inf.rule(d, js))
+ok('the rule: prepositional phrases and genitives out, articles and attributes in', [words5(*v) for v in (('anabasis-7', '3.46', 'τοὺς εἰς τριάκοντα ἔτη'), ('anabasis-1', '5.8', 'τοὺς περὶ αὐτὸν Πέρσας τοὺς κρατίστους'), ('anabasis-7', '1.20', 'οἱ ἐν τῇ ἀκροπόλει'), ('anabasis-7', '2.22', 'Τήρης ὁ τούτου πρόγονος'))] == ['τοὺς', 'τοὺς Πέρσας τοὺς κρατίστους', 'οἱ', 'Τήρης ὁ πρόγονος'])
+ok('no difference between saved answers and data is left without a decision', inf.composition(T) == [])
+def cut(t, sec, w, q, out): d = copy.deepcopy(T[t]); i = inf.one(d['W'], *inf.sections(d)[sec], w); c = next(c for c in d['C'] if c[0] == i and c[1] == q); c[2] = [j for j in c[2] if d['W'][j][0] not in out]; return {**T, t: d}
+for v in (('anabasis-7', '3.29', 'ὀρέξαι', 'aci', ('τὸν',)), ('anabasis-2', '5.6', 'παύεσθαι', 'aci', ('τοιαύτας',)), ('anabasis-5', '2.18', 'ἀνειπεῖν', 'aci', ('τὸν', 'κήρυκα'))): ok(f'... {v[4]} lost at {v[1]} is noticed, by everything() too', has(inf.composition(cut(*v)), 'not those the readers settled') and (v[1] != '5.6' or has(inf.everything(L, cut(*v)), 'not those the readers settled')))
+ok('a difference with a reason is accepted only while it is one', has(inf.composition(T, kept=set()), 'not those the readers settled') and has(inf.composition(T, kept={(B5, '1.1', 'x', 'aci', 'y')}), 'that nothing needs'))
 print(f'infinitives: {n} cases; FAIL: {bad}'); sys.exit(1 if bad else 0)
