@@ -680,6 +680,20 @@ async def vase_switch(b, vw, name):
         await pg.locator('.lang button[data-lang=ru]').click(); await pg.wait_for_timeout(400)
         if await pg.get_attribute('.top .vasesw', 'aria-label') != 'Прочитать диалог в формате вазописи': F(f"Russian label: {await pg.get_attribute('.top .vasesw', 'aria-label')}")
         if await pg.locator('.top .vasesw').count() != 1: F('two amphoras after a change of language')
+        # straight from one dialogue with a vase painting to another: one amphora, with the picture and the address of the new dialogue;
+        # then straight to a dialogue without one: no amphora; and back
+        cur = "p => { const e = document.querySelector('.pages [aria-current=true][data-p]'); return !!e && e.textContent === p }"
+        await pg.goto(BASE + '#meno-85'); await pg.wait_for_function(cur, arg='85', timeout=15000); await pg.wait_for_function("location.hash.startsWith('#meno') && document.querySelector('#text .w')", timeout=15000)
+        if await pg.locator('.top .vasesw').count() != 1: F(f"from the Sophist to the Meno: {await pg.locator('.top .vasesw').count()} amphoras")
+        elif 'img/vase/meno.webp' not in (await pg.get_attribute('.top .vasesw canvas', 'data-skin') or '') or not (await pg.get_attribute('.top .vasesw', 'href') or '').endswith('vase/meno.html#85'):
+            F(f"in the Meno the amphora is still that of the Sophist: {await pg.get_attribute('.top .vasesw canvas', 'data-skin')}, {await pg.get_attribute('.top .vasesw', 'href')}")
+        else:
+            try: await pg.wait_for_function(painted, timeout=10000)
+            except Exception: F('the amphora of the Meno is not painted')
+        await pg.goto(BASE + '#apology'); await pg.wait_for_function("location.hash === '#apology' && !document.querySelector('.pages [aria-current=true][data-p]')?.textContent.startsWith('85')", timeout=15000); await pg.wait_for_timeout(600)
+        if await pg.locator('.vasesw').count(): F('from the Meno to the Apology: the amphora stays in the top bar')
+        await pg.goto(BASE + '#sophist-240'); await pg.wait_for_function(cur, arg='240', timeout=15000)
+        if await pg.locator('.top .vasesw').count() != 1 or 'sophist' not in (await pg.get_attribute('.top .vasesw canvas', 'data-skin') or ''): F('back in the Sophist: its amphora is not there')
         # narrow phones (360 and 320 px): nothing wider than the screen, nothing on top of anything else, neither the name of the site
         # nor the language buttons squeezed or cut off
         for w, lw in ((360, 40), (320, 36)):
