@@ -426,3 +426,10 @@ chg:cards:158.3:78d794e7cde9	accepted		cards changed after the readings; every w
 chg:cards:159.2:30a06397b992	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	5fd067578aa4	e3b0c44298fc	173374552a17
 chg:cards:167.2:91d8a176f0cb	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	f9bd9569e48f	e3b0c44298fc	173374552a17
 chg:cards:169.2:79ecff31e8e4	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	827c72259ce2	e3b0c44298fc	173374552a17
+morph:charmides:7388:του	accepted		ἢ ἄλλου του τῶν τοιούτων, after ξύλων, ἐρίων: some other thing, genitive neuter of τις	d7d6445eed20	67c92fbd02a9	241e32fa7d49
+morph:charmides:7420:τινων	accepted		περί τινων ἐπιστημόνως ζῶντα: about certain things, genitive plural neuter	d7d6445eed20	3dd081317877	241e32fa7d49
+morph:charmides:7433:νυνδὴ	accepted		ὃν νυνδὴ ἐγὼ ἔλεγον: just now, one word νυνδή by the convention of the site	d7d6445eed20	29b3562e34dd	241e32fa7d49
+morph:charmides:7492:εἴποις	accepted		ἂν εἴποις: aorist optative; εἶπον stands under λέγω by the convention of the site	71fe490392c6	443707986f57	241e32fa7d49
+lem:charmides:173.5:7375:Δί’	accepted		μὰ Δί’: elided accusative of Ζεύς	d7d6445eed20	e6b9274f200c	241e32fa7d49
+chg:cards:173.5:3ddcb9a70292	fixed	tools/token_fixes.tsv:charmides|173.5|τῷ#2|	τῷ εὐδαίμονα εἶναι: the article of the infinitive, neuter	d7d6445eed20	e3b0c44298fc	241e32fa7d49
+chg:cards:174.1:9f3966bce8df	fixed	tools/token_fixes.tsv:charmides|174.1|ἐπιστημονέστερον|	οὐδένα ἐπιστημονέστερον ζῶντα εἶναι: adverb with ζῶντα, as ἐπιστημόνως ζῶντα 173.5	71fe490392c6	e3b0c44298fc	241e32fa7d49

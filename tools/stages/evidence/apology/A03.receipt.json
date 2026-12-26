@@ -1,10 +1,10 @@
 {
- "commit": "330b2acc",
+ "commit": "5da23ac5",
  "data": {
-  "apology.json": "043429a1a13a"
+  "apology.json": "d91ed347098e"
  },
- "date": "2026-12-23",
- "items_sha": "1d752c7940c2",
+ "date": "2026-12-26",
+ "items_sha": "444d7cfc9de0",
  "mode": "delta",
  "producers": [
   {
@@ -16,27 +16,31 @@
    "exit": 0,
    "expected": 125,
    "found": 7,
+   "imports": {
+    "tools/eval/mtp_corpus_compare.py": "c465c1c543ec",
+    "tools/eval/mtp_critical_signs.py": "27e5dcae908d"
+   },
    "name": "signs",
    "parts": {
     "apology": {
      "checked": 125,
      "cmd": "python3 tools/eval/mtp_critical_signs.py /tmp/mtp2/src/plato-greek.json",
-     "date": "2026-12-23",
+     "date": "2026-12-26",
      "exit": 0,
      "expected": 125,
      "key": null,
-     "log_sha": "08bbb1442e82"
+     "log_sha": "c1bbf2590ab2"
     }
    },
    "program": "tools/eval/mtp_critical_signs.py",
    "program_sha": "27e5dcae908d",
    "reports": {
     "apology": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/apology/A03/apology/signs.log",
-     "sha": "08bbb1442e82"
+     "path": "/tmp/anagnosis_stages/400c0083ad65/apology/A03/apology/signs.log",
+     "sha": "c1bbf2590ab2"
     }
    },
-   "run_id": "560a84251d32",
+   "run_id": "538f8ba4882e",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -44,7 +48,7 @@
    }
   }
  ],
- "run_id": "560a84251d32",
+ "run_id": "538f8ba4882e",
  "snapshot": {
   "greek": {
    "17.1": "8f4a243027ba",
@@ -141,7 +145,7 @@
    "35.3": "abc3b9a6af53",
    "35.4": "e0fc84540db0",
    "35.5": "f03ba1ffb8e7",
-   "36.1": "895e42537217",
+   "36.1": "0d17217dc3ab",
    "36.2": "aa229e31cd5c",
    "36.3": "83c105c3b994",
    "36.4": "3c25ca9a87f4",

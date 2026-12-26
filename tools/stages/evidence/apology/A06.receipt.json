@@ -1,16 +1,16 @@
 {
- "commit": "d7925617",
+ "commit": "5da23ac5",
  "data": {
-  "apology.json": "f0d091dd7d7f"
+  "apology.json": "d91ed347098e"
  },
- "date": "2026-12-25",
- "items_sha": "0597ea73c5a7",
+ "date": "2026-12-26",
+ "items_sha": "ce39a7883179",
  "mode": "delta",
  "producers": [
   {
    "checked": 8872,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/apology.json /tmp/anagnosis_stages/371493dc878c/apology/A06/apology/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/apology.json /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/morph.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -23,11 +23,11 @@
    "parts": {
     "apology": {
      "checked": 8872,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/apology.json /tmp/anagnosis_stages/371493dc878c/apology/A06/apology/morph.tsv",
-     "date": "2026-12-25",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/apology.json /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/morph.tsv",
+     "date": "2026-12-26",
      "exit": 0,
      "expected": 8872,
-     "key": "334e5d7465b8",
+     "key": "e8f803a1b696",
      "log_sha": "0fc201cb96a7"
     }
    },
@@ -35,26 +35,26 @@
    "program_sha": "513eea9446d2",
    "reports": {
     "apology": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/apology/A06/apology/morph.tsv",
-     "sha": "460a6a72a16a"
+     "path": "/tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/morph.tsv",
+     "sha": "af0eae24c3ad"
     }
    },
-   "run_id": "83abfbcb7040",
+   "run_id": "a3bce5d4ed2b",
    "sources": {
     "morpheus": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     }
    }
   },
   {
    "checked": 8872,
    "cmd": [
-    "LEMSIX_TEXTS=apology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/apology/A06/apology/lem.tsv && LEMSIX_TEXTS=apology LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/apology/A06/apology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/apology/A06/apology/lem.tsv /tmp/anagnosis_stages/371493dc878c/apology/A06/apology/lem_flagged.tsv"
+    "LEMSIX_TEXTS=apology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem.tsv && LEMSIX_TEXTS=apology LEMSIX_COVERAGE=/tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem.tsv /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
    "expected": 8872,
-   "found": 164,
+   "found": 163,
    "imports": {
     "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/safe_store.py": "41f46c54b504"
@@ -63,34 +63,34 @@
    "parts": {
     "apology": {
      "checked": 8872,
-     "cmd": "LEMSIX_TEXTS=apology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/apology/A06/apology/lem.tsv && LEMSIX_TEXTS=apology LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/apology/A06/apology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/apology/A06/apology/lem.tsv /tmp/anagnosis_stages/371493dc878c/apology/A06/apology/lem_flagged.tsv",
-     "date": "2026-12-25",
+     "cmd": "LEMSIX_TEXTS=apology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem.tsv && LEMSIX_TEXTS=apology LEMSIX_COVERAGE=/tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem.tsv /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem_flagged.tsv",
+     "date": "2026-12-26",
      "exit": 0,
      "expected": 8872,
-     "key": "188c09ffa098",
-     "log_sha": "775bb29ed674"
+     "key": "0cdb69480e25",
+     "log_sha": "0a31476fa9c3"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "4cfdb9b700de",
    "reports": {
     "apology": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/apology/A06/apology/lem_flagged.tsv",
-     "sha": "5355790fb96c"
+     "path": "/tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem_flagged.tsv",
+     "sha": "e82d5379509c"
     }
    },
-   "run_id": "83abfbcb7040",
+   "run_id": "a3bce5d4ed2b",
    "sources": {
     "lemming_db": {
-     "sha": "8c2d65794591"
+     "sha": "f6e8355b6363"
     },
     "morpheus": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     }
    }
   }
  ],
- "run_id": "83abfbcb7040",
+ "run_id": "a3bce5d4ed2b",
  "snapshot": {
   "cards": {
    "17.1": "dc98b4b88375",
@@ -187,7 +187,7 @@
    "35.3": "ca8487fa0ef6",
    "35.4": "90fda444f36d",
    "35.5": "c0b45a180194",
-   "36.1": "70228740645e",
+   "36.1": "505c1149e69c",
    "36.2": "e296a9c28f00",
    "36.3": "fa0a921fa71d",
    "36.4": "73258a62e217",

@@ -150,11 +150,6 @@ morph:apology:5647:τοσάδε	sec:32.5	3f13f9ba383b	morpheus	PARSE: τοσόσ
 morph:apology:5667:πλείστου	sec:32.5	3f13f9ba383b	morpheus	LEMMA: πολύς · adjective: genitive singular neuter (superlative)
 morph:apology:5675:οὐ	sec:32.5	3f13f9ba383b	morpheus	LEMMA: οὐδέ · adverb
 morph:apology:5676:δὲ	sec:32.5	3f13f9ba383b	morpheus	LEMMA: οὐδέ · adverb
-morph:apology:6737:μᾶλλον	sec:36.1	d8429aaf3fcf	morpheus	LEMMA: μάλα · adverb (comparative)
-morph:apology:6766:ἀπεπεφεύγη	sec:36.1	d8429aaf3fcf	morpheus	PARSE: ἀποφεύγω · verb: pluperfect active indicative, 1st person singular
-morph:apology:6768:μέλητον	sec:36.1	d8429aaf3fcf	morpheus	LEMMA PARSE: Μέλητος · noun: accusative singular masculine
-morph:apology:6792:Λύκων	sec:36.1	d8429aaf3fcf	morpheus	LEMMA PARSE: Λύκων · noun: nominative singular masculine
-morph:apology:6795:κἂν	sec:36.1	d8429aaf3fcf	morpheus	LEMMA: ἄν · crasis of καί + ἄν · particle
 morph:apology:6977:τοιοῦτον	sec:36.4	f9c99dc52292	morpheus	PARSE: τοιοῦτος · demonstrative pronoun: accusative singular neuter
 morph:apology:6998:μᾶλλον	sec:36.4	f9c99dc52292	morpheus	LEMMA: μάλα · adverb (comparative)
 morph:apology:7013:μᾶλλον	sec:36.4	f9c99dc52292	morpheus	LEMMA: μάλα · adverb (comparative)
@@ -219,9 +214,6 @@ lem:apology:30.3:4884:τε	sec:30.3	22552175afd2	lemming	lemma: οὔτε · con
 lem:apology:30.3:4887:δὲ	sec:30.3	22552175afd2	lemming	lemma: οὐδέ · adverb
 lem:apology:31.4:5304:τ’	sec:31.4	27e0906f99b1	lemming	lemma: οὔτε · conjunction
 lem:apology:32.5:5676:δὲ	sec:32.5	3f13f9ba383b	lemming	lemma: οὐδέ · adverb
-lem:apology:36.1:6766:ἀπεπεφεύγη	sec:36.1	d8429aaf3fcf	lemming	morph: ἀποφεύγω · verb: pluperfect active indicative, 1st person singular
-lem:apology:36.1:6768:μέλητον	sec:36.1	d8429aaf3fcf	lemming	lemma: Μέλητος · noun: accusative singular masculine
-lem:apology:36.1:6779:μόνον	sec:36.1	d8429aaf3fcf	lemming	pos: μόνος · adverb
 lem:apology:36.4:7024:Ὀλυμπίασιν	sec:36.4	f9c99dc52292	lemming	lemma: Ὀλυμπίασι · adverb
 lem:apology:40.1:8110:εἰωθυῖά	sec:40.1	bda0276c36b1	lemming	lemma: εἴωθα · verb: perfect active participle, nominative singular feminine
 lem:apology:40.2:8160:τε	sec:40.2	c6942f5168e1	lemming	lemma: οὔτε · conjunction
@@ -555,3 +547,11 @@ morph:apology:597:ἐπιχειρητέον	sec:18.5	33a34dee674e	morpheus	LEMMA
 lem:apology:18.5:580:πρότερον	sec:18.5	33a34dee674e	lemming	pos: πρότερος · adverb (comparative)
 lem:apology:18.5:597:ἐπιχειρητέον	sec:18.5	33a34dee674e	lemming	lemma: ἐπιχειρητέος · adjective: nominative singular neuter
 chg:cards:18.5:62941b501112	sec:18.5	33a34dee674e	change	cards changed since the last check
+morph:apology:6737:μᾶλλον	sec:36.1	5acbbbed4e12	morpheus	LEMMA: μάλα · adverb (comparative)
+morph:apology:6766:ἀπεπεφεύγη	sec:36.1	5acbbbed4e12	morpheus	PARSE: ἀποφεύγω · verb: pluperfect active indicative, 1st person singular
+morph:apology:6768:Μέλητον	sec:36.1	5acbbbed4e12	morpheus	LEMMA PARSE: Μέλητος · noun: accusative singular masculine
+morph:apology:6792:Λύκων	sec:36.1	5acbbbed4e12	morpheus	LEMMA PARSE: Λύκων · noun: nominative singular masculine
+morph:apology:6795:κἂν	sec:36.1	5acbbbed4e12	morpheus	LEMMA: ἄν · crasis of καί + ἄν · particle
+lem:apology:36.1:6766:ἀπεπεφεύγη	sec:36.1	5acbbbed4e12	lemming	morph: ἀποφεύγω · verb: pluperfect active indicative, 1st person singular
+lem:apology:36.1:6779:μόνον	sec:36.1	5acbbbed4e12	lemming	pos: μόνος · adverb
+chg:cards:36.1:505c1149e69c	sec:36.1	5acbbbed4e12	change	cards changed since the last check
