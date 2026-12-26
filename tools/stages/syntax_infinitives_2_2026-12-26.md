@@ -59,3 +59,10 @@ A further agent (AI) read all lines and recounted the numbers. Its findings, all
 ## 6. Evidence
 `tools/stages/infinitives_2/`: answers of the readers as written, their tasks, keys of the controls; hashes in `tools/stages/infinitives_books.tsv`. The last check: `tools/stages/evidence/anabasis/cards_answers/` (reader-inf2-…), its control sheets `infinitives_2/last_check_controls/`.
 - Morpheus and the Lemming database had to be built and fetched again on the new working machine (other hashes). For stage A06, stale because of the card 7.1.28, these builds were pinned for the Anabasis; over all 57,465 words they give the same 3,024 items as the builds of 24 December, none more and none less.
+
+## 7. Before publication: remarks of the independent audit (26 December 2026)
+The numbers of §2 are those before this section.
+- **17 accusatives of an aci whose card said "object"** (§5): each read in its sentence by two readers apart, with nine true non-subjects between them (all nine kept apart; three of these are not even objects: a participle, two accusatives with a preposition). 14 are subjects of the infinitive by the rule of the site (also after κελεύω, ἐῶ, ποιῶ): member S, read once more by a third reader. 3.2.20 οὓς … ἄνδρας is the object of λαβόντες as well and 6.5.17 τούτους the object of οἶδα (prolepsis): the cards stay, **the two aci are taken back and open**, as 4.5.20 and 5.3.1. So: aci added in books IV–VII 199, in I–III (published) 42; open 9 and 8.
+- 7.1.40 ὡς οὐχ ἡγησόμενον has its fut_ptc; the genitive absolute of 6.4.7 its subject τινῶν.
+- `tools/test_infinitives.py`: all seven books are demanded (`COMPLETE` in `tools/infinitives.py`), and a book gone from the register and from the list at once is an error, tested for each of the seven. New check: every open infinitive of the register stands in `tools/open_readings.tsv` (18 of 18); all 30 older open readings are still there.
+- Evidence: `infinitives_2/members_check/`.
