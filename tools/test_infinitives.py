@@ -65,8 +65,8 @@ ok('an open place of another work needs its line too', has(inf.unasked([['memora
 L = inf.lines(); BK, FI = inf.books(); T = {t: inf.data(t) for t in BK}; g = inf.everything(L, T); ok(f'the real register: {g[:3]}', g == [])
 SEVEN = [f'anabasis-{n}' for n in range(1, 8)]; ok('all seven books of the Anabasis, in the list, the register and the demand', SEVEN == [t for t in inf.required() if t.startswith('anabasis')] == [t for t in BK if t.startswith('anabasis')] and set(SEVEN) <= {r[0] for r in L} and len(L) >= 2313)
 ok('the data holds no further book of a complete work', all(sum(f.startswith(w + '-') and f.endswith('.json') for f in os.listdir(os.path.join(inf.R, 'data'))) in (n, 0 if n == 1 else n) for w, n in inf.COMPLETE.items()))
-ok('the Crito is demanded too', 'crito' in inf.required())
-for t in [*SEVEN, 'crito']: ok(f'{t} gone from the register and from the list at once', has(inf.everything([r for r in L if r[0] != t], {k: d for k, d in T.items() if k != t}, ({k: v for k, v in BK.items() if k != t}, FI)), 'gone from the list'))
+ok('the Crito and the Euthyphro are demanded too', {'crito', 'euthyphro'} <= set(inf.required()))
+for t in inf.required(): ok(f'{t} gone from the register and from the list at once', has(inf.everything([r for r in L if r[0] != t], {k: d for k, d in T.items() if k != t}, ({k: v for k, v in BK.items() if k != t}, FI)), 'gone from the list'))
 ok('the register without book II', has(inf.everything([r for r in L if r[0] != 'anabasis-2'], T), 'finished book has no lines'))
 ok('the list names a book of which the register has nothing', has(inf.missing(L, {**BK, 'anabasis-8': ('8', '-')}), 'finished book has no lines'))
 x = next(k for k, r in enumerate(L) if r[8] and r[9]); ok('one reader column of the real register changed', has(inf.everything(L[:x] + [L[x][:8] + ['aci S acc ?'] + L[x][9:]] + L[x + 1:], T), 'not the saved answer'))
@@ -121,7 +121,7 @@ with tempfile.TemporaryDirectory() as tmp:
         with open(os.path.join(tmp, 'tools', 'open_readings.tsv'), 'w', encoding='utf8') as f_: f_.write('\t'.join(v) + '\n')
         old, inf.R = inf.R, tmp; got.append(has(inf.unasked([['crito', '45.4', 'εἶναι', '-', 'O', 'acc', '-', 'open', '', '', '', 'open: ' + 'x' * 30]]), 'not in open_readings')); inf.R = old
 ok('a line of open_readings.tsv counts only with all its nine fields', got == [False, True, True])
-ok('another finished work may join the demand', (inf.COMPLETE.update({'ion': 1}), inf.required(), inf.COMPLETE.pop('ion'))[1] == [*SEVEN, 'crito', 'ion'])
+ok('another finished work may join the demand', (inf.COMPLETE.update({'ion': 1}), inf.required(), inf.COMPLETE.pop('ion'))[1] == [*(k_ for k_ in inf.required()), 'ion'])
 # the whole way of another work through infinitives_pack.py, without the tree: two texts whose books and sections have the same numbers
 import contextlib, io, infinitives_pack as pk
 OW = ['memorabilia-1', 'cyropaedia-1']
