@@ -110,6 +110,25 @@ const bough=(a,b,t,w0,w1,c,bend)=>{ // tapered, growing
  g.beginPath();[...L,...R].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle=c;g.fill();return B(t)};
 const leaf=(x,y,r,s,c)=>at(x,y,1,()=>{g.scale(s,s);path('M0,0C8,-8 8,-20 0,-30C-8,-20 -8,-8 0,0Z',c,K,1.5);line([[0,-3],[0,-23]],K,1)},r+(still?0:Math.sin(now/900+x)*.07));
 
+/* ---------- helpers for the pictures: ground, captions, animals, buildings ---------- */
+const gr=(a,b=-a)=>line([[a,2],[b,2]],C,2),cap=(s,c=C,x=0,z=18)=>label(s,x,36,c,z),hi=(s,c=WH,x=0,y=-326,z=19)=>label(s,x,y,c,z);
+const disc=(x,y,r,f,s=K,w=3)=>{g.beginPath();g.arc(x,y,r,0,7);if(f){g.fillStyle=f;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=w;g.stroke()}};
+const dash=(f,d=[7,8])=>{g.save();g.setLineDash(d);g.lineDashOffset=still?0:-now/70;f();g.restore()};
+const fade=(a,f)=>{g.save();g.globalAlpha*=a;f();g.restore()};
+const arrow=(a,b,c=WH,w=3)=>{line([a,b],c,w);const r=Math.atan2(b[1]-a[1],b[0]-a[0]);at(b[0],b[1],1,()=>path('M6,0L-9,-7L-9,7Z',c),r)};
+const flowU=(i,n,T=2600)=>still?(i+.5)/n:(now/T+i/n)%1;
+const horse=(c=C,run=0)=>{const L=run?[[-62,-6],[-30,-18],[36,-18],[70,-10]]:[[-44,0],[-30,0],[34,0],[48,0]];for(const[i,x]of[-40,-28,30,42].entries()){const w=run&&!still?Math.sin(now/110+i*1.7)*12:0;line([[x,-66],[(x+L[i][0])/2+4,-36+w*.3],[L[i][0]+w,L[i][1]]],c,8)}
+ path('M-52,-84C-30,-100 14,-96 38,-98L58,-132L70,-154L78,-146L98,-128L108,-114L100,-106L84,-112L74,-104C72,-86 60,-62 40,-60C8,-54 -24,-56 -46,-62C-58,-66 -60,-78 -52,-84Z',c,K,2);path('M34,-98L52,-132L68,-154L58,-154L38,-128L22,-98Z',DM,K,1.4);path('M-54,-82C-76,-84 -84,-56 -78,-30C-70,-44 -66,-58 -52,-68Z',DM,K,1.4);g.beginPath();g.arc(82,-132,2.6,0,7);g.fillStyle=K;g.fill()};
+const rider=(p,o={})=>{at(-2,-44,.62,()=>man({look:1,ph:.07,sit:1,rock:1,p,head:'young',chiton:1,hem:96,near:[62,-170],far:[50,-176],...o}))};
+const owl=(c=WH)=>{path('M-15,-34C-20,-10 -14,10 0,14C14,10 20,-10 15,-34C10,-46 -10,-46 -15,-34Z',c,K,2);for(const x of[-7,7]){disc(x,-28,6,K,0);disc(x,-28,2.4,c,0)}path('M-3,-22L3,-22L0,-14Z',K);for(let i=0;i<3;i++)path(`M-8,${-8+i*7}q8,6 16,0`,0,K,1.4)};
+const bee=(c=C)=>{const f=still?0:Math.sin(now/60)*.3;for(const s of[-1,1])at(0,-5,1,()=>path('M0,0C-4,-16 12,-22 14,-10C14,-3 6,0 0,0Z',WH,K,1),s*.35+f);path('M-13,0C-10,-8 10,-8 14,0C10,8 -10,8 -13,0Z',c,K,1.6);for(const x of[-6,0,6])line([[x,-5.5],[x,5.5]],K,2.6)};
+const rayFish=(q=1)=>{const w=still?0:Math.sin(now/600)*5;path(`M0,-58C44,-60 84,${-26+w} 92,0C80,${26-w} 40,44 12,46L6,70L10,128L-2,128L-6,70L-12,46C-40,44 -80,${26-w} -92,0C-84,${-26+w} -44,-60 0,-58Z`,C,K,3);path('M-14,70L-34,84L-10,96ZM14,96L30,108L10,116Z',C,K,2);for(const x of[-16,16]){disc(x,-30,5,K,0);disc(x,-30,2,WH,0)}for(let i=0;i<5;i++)path(`M${-52+i*8},${-14+i*6}Q0,${6+i*8} ${52-i*8},${-14+i*6}`,0,K,1.3);for(let i=0;i<4;i++){const u=flowU(i,4,1500);fade(Math.sin(u*3.14)*q,()=>{g.beginPath();g.arc(0,0,96+u*46,0,7);g.strokeStyle=WH;g.lineWidth=2.4;g.setLineDash([12,16]);g.stroke()})}};
+const zig=(x,y,r,s=1)=>at(x,y,s,()=>path('M-4,-22L8,-6L0,-4L10,20L-10,2L-1,0Z',WH,K,1.4),r);
+const mask=(c=WH)=>{path('M-34,-52C0,-66 36,-52 36,-14C36,24 14,52 0,56C-16,52 -36,24 -36,-14Z',c,K,3);for(const x of[-14,16]){path(`M${x-9},-14q9,-9 18,0q-9,7 -18,0Z`,K);line([[x-10,-22],[x+10,-29]],K,2)}path('M-14,18Q2,4 18,18Q2,42 -14,18Z',K)};
+const house=(c=C)=>{path('M-46,0L-46,-58L46,-58L46,0Z',c,K,2.4);path('M-58,-58L0,-94L58,-58Z',LT,K,2.4);path('M-12,0L-12,-36L12,-36L12,0Z',K)};
+const city=()=>{for(const[x,h]of[[-66,70],[0,96],[66,70]]){path(`M${x-26},0L${x-26},${-h}L${x+26},${-h}L${x+26},0Z`,C,K,2.4);for(let i=0;i<3;i++)path(`M${x-26+i*20},${-h}l0,-12l12,0l0,12Z`,C,K,1.6)}path('M-10,0L-10,-40Q0,-52 10,-40L10,0Z',K)};
+const soulIn=(x,y,q,o)=>at(x,y,q,()=>eid(o)),ph0={look:1,ph:.07};
+
 /* ---------- the company: walking, sitting down, speaking ---------- */
 let settle=()=>{const p=DLG.place(step);for(const i in DLG.A){const a=DLG.A[i];[a.x,a.d,a.q]=p[i];a.mv=null;a.ph=0;a.g=D[step].l[0].s==i?1:0}vis=D[step].v;va=vq=vis?1:0;vt=now-2600;tv=+DLG.isTree(vis);DLG.settle?.()};
 function move(){const p=DLG.place(step);for(const i in DLG.A){const a=DLG.A[i],[x,d,q]=p[i];if(Math.abs((a.mv?a.mv.to:a.x)-x)>2){const L=Math.abs(x-a.x),c=Math.max(.5,Math.round(2*L/CYC)/2);a.mv={from:a.x,to:x,t:now,dur:c*1000,c,q}}}}
@@ -120,10 +139,11 @@ function stepActors(dt){const p=DLG.place(step),f=1-Math.exp(-dt/150);for(const 
 let gs=1,tiny=false,tv=0,bw=0;
 function draw(){const d=cv.height/H;g.setTransform(d,0,0,d,0,0);g.globalAlpha=1;g.fillStyle=K;g.fillRect(0,0,W,H);g.lineJoin=g.lineCap='round';
  const wide=W>1050,e=ease(vq),b=Math.min(1,W/(bw=still||!bw?DLG.span():lerp(bw,DLG.span(),.06)));tv=cl(tv+(DLG.isTree(D[step].v)?1:-1)*.035);const te=still?+DLG.isTree(D[step].v):ease(tv),s=lerp(b,lerp(wide?.68:Math.min(.5,W/1000),wide?.5:.36,te),e),gx=lerp(W/2-20*b,wide?W*lerp(.25,.17,te):W/2,e);
- // portico
+ if(DLG.scene){DLG.scene(e,gx,s);g.globalAlpha=1}else{ // portico
  g.globalAlpha=1-.8*e;g.strokeStyle=DM;g.lineWidth=2;const n=Math.max(2,Math.round(W/270)),st=W/n;
  for(let i=0;i<=n;i++){const x=i*st;path(`M${x-26},540L${x-21},140L${x+21},140L${x+26},540`,0,DM,2);for(const o of[-11,0,11])line([[x+o*1.1,538],[x+o*.9,146]],'#6b3d25',1.4);path(`M${x-34},118L${x+34},118L${x+22},138L${x-22},138Z`,0,DM,2)}
  line([[0,116],[W,116]],DM,2);line([[0,84],[W,84]],DM,2);for(let x=st/6;x<W;x+=st/3)for(const o of[-9,0,9])line([[x+o,86],[x+o,106]],DM,2);
+ }
  g.globalAlpha=1;line([[0,564],[W,564]],C,2.5);line([[0,580],[W,580]],'#6b3d25',1.5);
  tiny=!wide&&e>.5;gs=s;at(gx,GY,s,DLG.company);
  if(DLG.isTree(vis)){if(va>.01){g.save();g.globalAlpha=va;DLG.tree(wide);g.restore()}}else if(va>.01&&DLG.V[vis]){g.save();g.globalAlpha=va;const p=DLG.pos?.(vis)||{},edge=gx+DLG.edge()*s,free=W-edge,vs=wide?Math.min(1,(free-16)/(DLG.WD[vis]||440)):Math.min(.78,W/560);at(wide?edge+free/2:W/2,wide?GY-(p.up||0):p.low??332,wide?vs:vs*(p.q??.88),()=>DLG.V[vis](now-vt));g.restore()}
@@ -152,7 +172,7 @@ const mem={get(){try{return JSON.parse(localStorage.getItem(DLG.id+'-scene'))||{
 // the language is the one chosen on the site
 const site={get(){try{return JSON.parse(localStorage.getItem('anagnosis'))||{}}catch{return{}}},lang(l){try{localStorage.setItem('anagnosis',JSON.stringify({...site.get(),lang:l}))}catch{}}};
 /* dialogue: id (data/<id>.json, data/vase/<id>.json), UI, A speakers, place(step), company(), span(), edge(), V pictures, WD their widths,
-   pos(picture) where one stands elsewhere, enter() the first entrance; isTree, tree, treeStart, step, settle, size for a growing tree */
+   pos(picture) where one stands elsewhere, enter() the first entrance; isTree, tree, treeStart, step, settle, size for a growing tree; scene(e,x,s) another background than the portico (e: 0 the company alone, 1 beside a picture) */
 async function vase(dlg){DLG={isTree:()=>false,...dlg};const l0=site.get().lang;lang=DLG.UI[l0]?l0:'en';
 for(const i in DLG.A)Object.assign(DLG.A[i],{x:0,ph:0,d:1,q:0,g:0});
 try{

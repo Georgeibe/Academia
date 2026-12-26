@@ -16,24 +16,6 @@ function company(){for(const i of['A','P','S','M']){const a=DLG.A[i];if(!here(i)
  at(a.x,0,b?.7:1,()=>{g.scale(di,1);man({ph:a.ph,head:a.head,look:1,p:a.p,sit,...(b?{chiton:1,hem:92}:{}),near:[lerp(22-mvs,60,s),lerp(sit>.5?-168:-154,-228+swing(0)*3*s,s)],far:0})});
  label(a.n,a.x+(tiny?(i=='S'?-34:i=='M'?16:34):0),b?-252:-344+62*sit,s>.5?WH:DM,tiny?34:cl(15.5/gs,18,30))}}
 
-/* ---------- helpers of these pictures ---------- */
-const gr=(a,b=-a)=>line([[a,2],[b,2]],C,2),cap=(s,c=C,x=0,z=18)=>label(s,x,36,c,z),hi=(s,c=WH,x=0,y=-326,z=19)=>label(s,x,y,c,z);
-const disc=(x,y,r,f,s=K,w=3)=>{g.beginPath();g.arc(x,y,r,0,7);if(f){g.fillStyle=f;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=w;g.stroke()}};
-const dash=(f,d=[7,8])=>{g.save();g.setLineDash(d);g.lineDashOffset=still?0:-now/70;f();g.restore()};
-const fade=(a,f)=>{g.save();g.globalAlpha*=a;f();g.restore()};
-const arrow=(a,b,c=WH,w=3)=>{line([a,b],c,w);const r=Math.atan2(b[1]-a[1],b[0]-a[0]);at(b[0],b[1],1,()=>path('M6,0L-9,-7L-9,7Z',c),r)};
-const flowU=(i,n,T=2600)=>still?(i+.5)/n:(now/T+i/n)%1;
-const horse=(c=C,run=0)=>{const L=run?[[-62,-6],[-30,-18],[36,-18],[70,-10]]:[[-44,0],[-30,0],[34,0],[48,0]];for(const[i,x]of[-40,-28,30,42].entries()){const w=run&&!still?Math.sin(now/110+i*1.7)*12:0;line([[x,-66],[(x+L[i][0])/2+4,-36+w*.3],[L[i][0]+w,L[i][1]]],c,8)}
- path('M-52,-84C-30,-100 14,-96 38,-98L58,-132L70,-154L78,-146L98,-128L108,-114L100,-106L84,-112L74,-104C72,-86 60,-62 40,-60C8,-54 -24,-56 -46,-62C-58,-66 -60,-78 -52,-84Z',c,K,2);path('M34,-98L52,-132L68,-154L58,-154L38,-128L22,-98Z',DM,K,1.4);path('M-54,-82C-76,-84 -84,-56 -78,-30C-70,-44 -66,-58 -52,-68Z',DM,K,1.4);g.beginPath();g.arc(82,-132,2.6,0,7);g.fillStyle=K;g.fill()};
-const rider=(p,o={})=>{at(-2,-44,.62,()=>man({look:1,ph:.07,sit:1,rock:1,p,head:'young',chiton:1,hem:96,near:[62,-170],far:[50,-176],...o}))};
-const owl=(c=WH)=>{path('M-15,-34C-20,-10 -14,10 0,14C14,10 20,-10 15,-34C10,-46 -10,-46 -15,-34Z',c,K,2);for(const x of[-7,7]){disc(x,-28,6,K,0);disc(x,-28,2.4,c,0)}path('M-3,-22L3,-22L0,-14Z',K);for(let i=0;i<3;i++)path(`M-8,${-8+i*7}q8,6 16,0`,0,K,1.4)};
-const bee=(c=C)=>{const f=still?0:Math.sin(now/60)*.3;for(const s of[-1,1])at(0,-5,1,()=>path('M0,0C-4,-16 12,-22 14,-10C14,-3 6,0 0,0Z',WH,K,1),s*.35+f);path('M-13,0C-10,-8 10,-8 14,0C10,8 -10,8 -13,0Z',c,K,1.6);for(const x of[-6,0,6])line([[x,-5.5],[x,5.5]],K,2.6)};
-const rayFish=(q=1)=>{const w=still?0:Math.sin(now/600)*5;path(`M0,-58C44,-60 84,${-26+w} 92,0C80,${26-w} 40,44 12,46L6,70L10,128L-2,128L-6,70L-12,46C-40,44 -80,${26-w} -92,0C-84,${-26+w} -44,-60 0,-58Z`,C,K,3);path('M-14,70L-34,84L-10,96ZM14,96L30,108L10,116Z',C,K,2);for(const x of[-16,16]){disc(x,-30,5,K,0);disc(x,-30,2,WH,0)}for(let i=0;i<5;i++)path(`M${-52+i*8},${-14+i*6}Q0,${6+i*8} ${52-i*8},${-14+i*6}`,0,K,1.3);for(let i=0;i<4;i++){const u=flowU(i,4,1500);fade(Math.sin(u*3.14)*q,()=>{g.beginPath();g.arc(0,0,96+u*46,0,7);g.strokeStyle=WH;g.lineWidth=2.4;g.setLineDash([12,16]);g.stroke()})}};
-const zig=(x,y,r,s=1)=>at(x,y,s,()=>path('M-4,-22L8,-6L0,-4L10,20L-10,2L-1,0Z',WH,K,1.4),r);
-const mask=(c=WH)=>{path('M-34,-52C0,-66 36,-52 36,-14C36,24 14,52 0,56C-16,52 -36,24 -36,-14Z',c,K,3);for(const x of[-14,16]){path(`M${x-9},-14q9,-9 18,0q-9,7 -18,0Z`,K);line([[x-10,-22],[x+10,-29]],K,2)}path('M-14,18Q2,4 18,18Q2,42 -14,18Z',K)};
-const house=(c=C)=>{path('M-46,0L-46,-58L46,-58L46,0Z',c,K,2.4);path('M-58,-58L0,-94L58,-58Z',LT,K,2.4);path('M-12,0L-12,-36L12,-36L12,0Z',K)};
-const city=()=>{for(const[x,h]of[[-66,70],[0,96],[66,70]]){path(`M${x-26},0L${x-26},${-h}L${x+26},${-h}L${x+26},0Z`,C,K,2.4);for(let i=0;i<3;i++)path(`M${x-26+i*20},${-h}l0,-12l12,0l0,12Z`,C,K,1.6)}path('M-10,0L-10,-40Q0,-52 10,-40L10,0Z',K)};
-const soulIn=(x,y,q,o)=>at(x,y,q,()=>eid(o)),ph0={look:1,ph:.07};
 const four=(f,x0=-168,dx=112)=>[[INK,'beard',.92,'ΑΝΗΡ'],[INK,'girl',.86,'ΓΥΝΗ'],[OUT,'young',.56,'ΠΑΙΣ'],[{...OUT,h:WH,hl:K,o:K},'old',.86,'ΠΡΕΣΒΥΤΗΣ']].forEach(([p,h,s,n],i)=>f(x0+i*dx,s,{...ph0,p,head:h,...(h=='girl'?{chiton:1,hem:20}:h=='young'?{chiton:1,hem:92}:{}),near:[58,-206],far:[34,-180]},n,i));
 
 /* ---------- the pictures ---------- */

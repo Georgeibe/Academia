@@ -97,7 +97,7 @@ async def run(b, vw, name):
         if await pg.locator('#pd table.ptct').count() != 1: fails.append(f'{name} Participia → declension failed')
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
     # the vase painting: amphora in the top bar → same place of the dialogue → word card → back to the same section
-    for dlg, sec, n, ends in (('sophist', '236', 624, (267, 268)), ('meno', '85', 337, (99, 100))):
+    for dlg, sec, n, ends in (('sophist', '236', 624, (267, 268)), ('meno', '85', 337, (99, 100)), ('phaedrus', '246', 516, (278, 279))):
         await pg.goto(BASE + f'?v={sec}#{dlg}-{sec}')
         try:
             await pg.wait_for_selector('.top .vasesw', timeout=15000); await pg.click('.top .vasesw'); await pg.wait_for_selector('#gr .w', timeout=15000)

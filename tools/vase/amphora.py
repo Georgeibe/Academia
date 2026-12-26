@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The painted skin of the turning amphora (img/vase/<text>.webp, shown by js/amphora.js).
 
-usage: python3 tools/vase/amphora.py [sophist | meno]     both if none is named; needs Python Playwright, Chrome and Pillow
+usage: python3 tools/vase/amphora.py [sophist | meno | phaedrus]     all if none is named; needs Python Playwright, Chrome and Pillow
 
 The unrolled surface of the vase, 1320 x 600: x = once round, y = from lip to foot. The figures are drawn by js/vase-core.js itself.
 """
@@ -42,6 +42,18 @@ FIGURES = {'sophist': r''' F(70,1,{hat:1,near:[56,-176],staff:[56,-176,12],far:[
  at(1030,GR,1.3,()=>plane(C,K));
  F(1130,-1,{near:[62,-250],far:[36,-180]});                                                                                          // Anytus
  F(1250,1,{head:'king',p:L,near:[66,-240],far:[40,-190]});at(1250,GR,q,()=>pole([70,-330],[70,0],5));                                  // Themistocles
+''', 'phaedrus': r''' F(66,1,{head:'old',near:[62,-226],far:[36,-180]});F(158,-1,{head:'young',near:[60,-206],far:[36,-180]});at(112,GR-104*q,q,scrollBait);            // Socrates, Phaedrus and the scroll of Lysias
+ at(258,GR,1.62,()=>plane(C,K));                                                                                                     // the plane tree
+ const TEAM=()=>{const pw=c=>{path('M0,0C-26,-40 -66,-72 -110,-66C-94,-54 -104,-44 -92,-40C-92,-30 -84,-24 -72,-22C-62,-10 -36,2 0,14Z',c,K,2.4);for(let i=0;i<5;i++)line([[-14-i*8,-10-i*4],[-54-i*11,-14-i*10]],K,1.6)};
+  for(const[x,c]of[[66,WH],[104,DM]])at(x,-6,1,()=>{horse(c,1);at(-4,-92,.9,()=>pw(c))});path('M-132,-34L-60,-34L-54,-92C-84,-84 -112,-60 -132,-34Z',C,K,2.6);g.beginPath();g.arc(-92,-22,28,0,7);g.strokeStyle=LT;g.lineWidth=5;g.stroke();line([[-92,-50],[-92,6]],LT,3);line([[-120,-22],[-64,-22]],LT,3);
+  at(-98,-36,.66,()=>man({look:1,ph:.05,p:INK,head:'beard',wings:1,near:[84,-214],far:[66,-200]}));line([[-42,-176],[62,-128]],WH,2);line([[-42,-174],[132,-118]],WH,2)};
+ at(500,GR,.86,TEAM);                                                                                                                   // the winged team of the soul
+ at(716,GR,q,()=>man({look:1,ph:.05,p:{...INK,wr:1,w:WH},head:'young',wings:1,chiton:1,hem:110,near:[66,-270],far:[44,-236]}));       // Eros
+ at(836,GR-96,2,()=>{for(const s of[-1,1])at(0,-4,1,()=>{g.scale(s,1);path('M0,0C16,-6 26,14 20,38C10,34 2,18 0,0Z',WH,K,1.4)});path('M-9,-8C-10,8 -6,24 0,32C6,24 10,8 9,-8Z',C,K,1.6);path('M-12,-8C-10,-20 10,-20 12,-8Z',DM,K,1.4);for(const s of[-1,1]){g.beginPath();g.arc(s*10,-12,3.6,0,7);g.fillStyle=WH;g.fill()}for(let i=0;i<3;i++)line([[-7+i,6+i*7],[7-i,6+i*7]],K,1.5)}); // a cicada
+ at(950,GR,q,()=>{man({look:1,ph:.07,p:L,head:'beard',near:[66,-212],far:[52,-190]});path('M-40,-336L40,-336L36,-222L-34,-222Z',K);at(0,-262,1,()=>{path('M-10,16C-26,0 -22,-30 0,-34C22,-36 30,-16 20,-2C14,8 8,14 8,24L-10,24Z',WH,K,2.4);path('M20,-18C50,-20 64,0 62,24C50,4 36,-4 18,-4Z',K,WH,2)});at(68,-212,1,scrollBait)}); // Theuth with the letters
+ F(1070,-1,{p:L,sit:1,near:[70,-220],far:[36,-180]});                                                                                // Thamus the king
+ F(1180,1,{head:'giant',chiton:1,hem:100,near:[66,-212],far:[52,-190]});at(1180,GR,q,()=>{for(const s of[-1,1])path(`M${s*8+2},-318Q${s*30},-336 ${s*20+4},-352`,0,LT,7);for(let i=0;i<6;i++)path(`M${48+i*8},-228h7v${44-i*6}h-7Z`,LT,K,1.4)}); // Pan
+ at(1264,GR,.95,()=>plane(DM,K));
 '''}
 s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
 class Q(http.server.SimpleHTTPRequestHandler):
@@ -52,7 +64,7 @@ with sync_playwright() as p:
     core = open(os.path.join(R, 'js/vase-core.js'), encoding='utf8').read()
     for t in sys.argv[1:] or FIGURES:
         body = core + SKIN.replace('@@FIG@@', FIGURES[t])
-        pg = b.new_context(reduced_motion='reduce').new_page()
+        pg = b.new_context(reduced_motion='reduce').new_page(); pg.on('pageerror', lambda e: print('page error:', e))
         pg.route('**/js/vase-core.js*', lambda r: r.fulfill(body=body, content_type='text/javascript; charset=utf-8'))
         pg.goto(f'http://127.0.0.1:{port}/vase/{t}.html'); pg.wait_for_selector('#gr .w', timeout=20000); pg.wait_for_timeout(500)
         im = Image.open(io.BytesIO(base64.b64decode(pg.evaluate('skin()').split(',')[1]))).convert('RGB')

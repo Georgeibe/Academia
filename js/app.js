@@ -59,7 +59,7 @@ const TEXTS = [
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'phaedrus', enLabel: { en: 'English — H. N. Fowler (1914)', ru: 'Английский — Г. Н. Фаулер (1914)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1914)' }, file: 'data/phaedrus.json', range: '227a–279c', gr: 'Φαῖδρος', title: { en: 'Phaedrus', ru: 'Федр', ka: 'ფედროსი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'phaedrus', vase: true, enLabel: { en: 'English — H. N. Fowler (1914)', ru: 'Английский — Г. Н. Фаулер (1914)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1914)' }, file: 'data/phaedrus.json', range: '227a–279c', gr: 'Φαῖδρος', title: { en: 'Phaedrus', ru: 'Федр', ka: 'ფედროსი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1863)', ru: 'Русский — В. Н. Карпов (1863)', ka: 'რუსული — ვ. კარპოვი (1863)' },
