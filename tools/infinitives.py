@@ -120,10 +120,13 @@ def governed(rows, texts, bk=None, extra=None, kept=None):
         if want is not None and want != g and not decided(kept, *r[:3], 'governor', say(want), r[6]): bad.append(('the governing word is not the one the readers settled, and no decision says so', *r[:3], r[6], say(want)))
         bad += [('the mark has another governing word than the register', *r[:3], c[1], say(c[3]), r[6]) for c in d['C'] if c[0] == i and c[1] in ('aci', 'nci') and c[3] != g and not decided(kept, *r[:3], 'governor of the mark', say(c[3]), r[6])]
     return bad
+def excepted():
+    """{(text, section, infinitive, code, words by their places)}: marks whose words were decided against the readers' answers, tools/stages/infinitives_words.tsv"""
+    return {tuple(l.rstrip('\n').split('\t')[:5]) for l in open(os.path.join(R, 'tools', 'stages', 'infinitives_words.tsv'), encoding='utf8') if l.strip() and l[0] != '#'}
 def composition(texts, extra=None, bk=None, kept=None):
     """marks aci and nci whose words are not those the readers settled in full: the third reader, or the two where they agree; differences of the two that nobody decided. kept: the reasoned exceptions of tools/stages/infinitives_words.tsv"""
     bk = bk or {t: v for t, v in books()[0].items() if t in texts}; extra = [z for z in more() if z[0] in bk] if extra is None else extra; A = {}; bad = []; S = {t: sections(d) for t, d in texts.items()}
-    if kept is None: kept = {tuple(l.rstrip('\n').split('\t')[:5]) for l in open(os.path.join(R, 'tools', 'stages', 'infinitives_words.tsv'), encoding='utf8') if l.strip() and l[0] != '#'}
+    if kept is None: kept = excepted()
     F = names(bk, extra); late = {z[2] for z in extra}
     for f in sorted(F, key=lambda f: f in late):   # a further reading comes after the first
         for who, r in saved(f):

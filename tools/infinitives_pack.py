@@ -299,8 +299,9 @@ def inside(x, ws): return {n for n in ws if 1 <= n <= len(inf_sec(x))}
 def joined(x, ws, old): return {*ws, *(() if set(ws) - inside(x, ws) else set(old) - inside(x, old))}   # words of another section stay where the readers named none
 def same(x, ws, old): ws = set(ws); return ws == (set(old) if ws != inside(x, ws) else inside(x, old))   # words of another section count when the readers named any
 def now(x, D): lo = inf_sec(x)[0]; return dict(m=site(x), w={SHORT.get(c[1], c[1]): [j - lo + 1 for j in c[2]] for c in x['marks']}, g={SHORT.get(c[1], c[1]): [j - lo + 1 for j in c[3]] for c in x['marks']})
+def fixed(x, q, D, K): d = D[x['t']]; return any((x['t'], x['sec'], x['reg'][2], q, inf.spot(d, x['sec'], sorted(c[2]))) in K for c in x['marks'] if SHORT.get(c[1], c[1]) == q)   # its words were decided against the answers: not asked, not changed
 def olddiffer(I, D, A):
-    o = {}
+    o = {}; K = inf.excepted()
     for i, x in I.items():
         if x['reg'][7] != 'marked before': continue
         a, b = A[i].get(1), A[i].get(2); z = now(x, D); w = []
@@ -311,7 +312,7 @@ def olddiffer(I, D, A):
         if a['s'] != b['s'] or x['reg'][5] not in ('·', a['s']): w.append('subject')
         if '0' in (a['sure'], b['sure']): w.append('not sure')
         for q in ('aci', 'nci'):
-            if q in z['m'] and q in a['m'] and q in b['m']:
+            if q in z['m'] and q in a['m'] and q in b['m'] and not fixed(x, q, D, K):
                 if set(whole(x, a['w'], D)) != set(whole(x, b['w'], D)) or not same(x, whole(x, a['w'], D), z['w'][q]): w.append('words')   # in full, by the rule: articles, attributes and appositions count
         if w: o[i] = w
     return o
@@ -337,7 +338,7 @@ def oldtake(DIR, date):
     """new lines of the register for the older marks (DIR/oldreg.tsv: the three first fields find the line) and lines for mark_fixes.tsv (DIR/oldfix.tsv). What the third reader changes in a mark is printed; DIR/open.tsv and DIR/decide.tsv as with take"""
     I, D, A, N, key, bad = oldload(DIR); W = olddiffer(I, D, A)
     if bad: sys.exit('answers wrong: nothing is made')
-    T = {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')}; P = json.load(open(f'{DIR}/controls_third.json')); fake = P['P1'] + P['P2']; op = {l[0]: l[1] for l in rd(f'{DIR}/open.tsv')}; hand = {l[0]: l[1:] for l in rd(f'{DIR}/decide.tsv')}
+    K = inf.excepted(); T = {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')}; P = json.load(open(f'{DIR}/controls_third.json')); fake = P['P1'] + P['P2']; op = {l[0]: l[1] for l in rd(f'{DIR}/open.tsv')}; hand = {l[0]: l[1:] for l in rd(f'{DIR}/decide.tsv')}
     lack = [i for i in [*W, *fake] if i not in T]; odd = [i for i, z in T.items() if i not in I or z['m'] - ALL or z['f'] not in inf.FU or z['s'] not in inf.SU or z['sure'] not in ('0', '1') or any(not near_by(I[i], n) for n in z['w'] + z['g'])]
     if lack or odd: sys.exit(f'third reader: missing {lack[:5]}, wrong {odd[:5]}: nothing is made')
     print('third reader: missing', lack, '· planted wrong answers put right:', *planted(DIR, P, T, A)); reg, fix = [], []
@@ -354,7 +355,7 @@ def oldtake(DIR, date):
         for q in sorted(z['m'] - old_['m']): fix.append((i, 'add', q, whole(x, z['w'], D) if q in ('aci', 'nci') else gen(q, z['w']), z['g'], z['note'], who))
         for q in ('aci', 'nci'):
             if q in z['m'] & old_['m'] and z['g'] and old_['g'][q] != z['g'][:1] and same(x, whole(x, z['w'], D), old_['w'][q]): fix += [(i, 'drop', q, [], [], 'governor: as the AI readers have it', who), (i, 'add', q, old_['w'][q], z['g'][:1], 'governor: as the AI readers have it', who)]
-            if q in z['m'] & old_['m'] and not same(x, whole(x, z['w'], D), old_['w'][q]): fix += [(i, 'drop', q, [], [], 'words: ' + (z['note'] or 'by the rule'), who), (i, 'add', q, sorted(joined(x, whole(x, z['w'], D), old_['w'][q])), z['g'][:1] or old_['g'][q], 'words: ' + (z['note'] or 'by the rule'), who)]
+            if q in z['m'] & old_['m'] and not fixed(x, q, D, K) and not same(x, whole(x, z['w'], D), old_['w'][q]): fix += [(i, 'drop', q, [], [], 'words: ' + (z['note'] or 'by the rule'), who), (i, 'add', q, sorted(joined(x, whole(x, z['w'], D), old_['w'][q])), z['g'][:1] or old_['g'][q], 'words: ' + (z['note'] or 'by the rule'), who)]
         for q in ('art', 'hos', 'pri'):
             if q in z['m'] & old_['m'] and gen(q, z['w']) and set(gen(q, z['w'])) != set(old_['w'][q]): fix += [(i, 'drop', q, [], [], 'the article, conjunction alone for the word of the mark', who), (i, 'add', q, gen(q, z['w']), old_['g'][q], 'the article, conjunction alone for the word of the mark', who)]
         m = {LONG.get(q, q) for q in z['m']}; r[3] = '+'.join(sorted(m)) or '-'; r[7] = 'open' if i in op else 'marked before' if z['m'] == old_['m'] else 'taken out' if not z['m'] - old_['m'] else 'added'
