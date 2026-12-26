@@ -133,7 +133,7 @@ with tempfile.TemporaryDirectory() as tmp:
     ok('each infinitive its own id, though the numbers of book and section are the same', len(by_) == len(I_) and {x['t'] for x in I_} == set(OW) and len({k.split('.', 1)[1] for k in by_}) < len(by_) and all(inf.place(k, {t: t for t in OW}) == (x['t'], x['sec'], x['i'] - pk.inf_sec(x)[0] + 1) for k, x in by_.items()))
     # every infinitive in the sheets of both readers, the controls mostly different
     M_ = [x for x in I_ if x['cls'] == 'M']; key_ = json.load(open(os.path.join(tmp, 'controls.json'))); import re
-    sheets = {n_: sum((re.findall(r'^- \[(.*?)\]', open(os.path.join(tmp, f), encoding='utf8').read(), re.M) for f in sorted(os.listdir(tmp)) if re.fullmatch(rf'r{n_}p\d+\.md', f)), []) for n_ in (1, 2)}
+    import random; sheets = {n_: sum((re.findall(r'^- \[(.*?)\]', open(os.path.join(tmp, f), encoding='utf8').read(), re.M) for f in sorted(os.listdir(tmp)) if re.fullmatch(rf'r{n_}p\d+\.md', f)), []) for n_ in (1, 2)}
     ok(f'both readers get every infinitive once, the {len(M_)} old marks too, in {len(key_["1"]["packs"])} packages', all(sorted(v) == sorted(by_) for v in sheets.values()) and len(M_) > 100 and len(key_['1']['packs']) > 3)
     for kind in ('hidden', 'wrong', 'false'): a_, b_ = (set(key_[n_][kind]) for n_ in ('1', '2')); ok(f'controls "{kind}": as many for each reader ({len(a_)}), some common ({len(a_ & b_)}), most of them not', len(a_) == len(b_) and 0 < len(a_ & b_) <= len(a_) / 3 and a_ & b_ <= set(key_['both']))
     # the sheets themselves show what the key says
@@ -143,10 +143,12 @@ with tempfile.TemporaryDirectory() as tmp:
         x = by_[i]; K_ = key_[str(n_)]
         if i in K_['hidden']: return t_ == 'none' != mk_(x)
         if i in K_['wrong']: return f"aci words {num_(x, x['near'])} " in t_ and t_ != mk_(x) and not set(x['near']) & {j for c in x['marks'] for j in c[2]}
-        if i in K_['false']: return mk_(x) == 'none' and t_ == (f"aci words {num_(x, x['near'])} governor {num_(x, pk.verb_near(x, D_))}" if x['near'] else f'nci words - governor {num_(x, pk.verb_near(x, D_))}')
+        if i in K_['false']: return mk_(x) == 'none' and t_ == f"{x['fk'][0]} words {num_(x, x['fk'][1])} governor {num_(x, x['fk'][2])}"
         return t_ == mk_(x)
     ok('hidden marks are hidden, wrong words wrong, false marks shown, all others as in the data', all(fits_(n_, i, t_) for n_ in (1, 2) for i, t_ in shown_[n_].items()) and all(len(v) == len(by_) for v in shown_.values()))
-    ok('a false mark names a governing word like a true one', sum(shown_[n_][i].endswith('governor -') for n_ in (1, 2) for i in key_[str(n_)]['false']) <= 4 and all(inf.governs(D_[by_[i]['t']], j) for i in key_['1']['false'] for j in pk.verb_near(by_[i], D_)))
+    tl_, tn_ = pk.tells(tmp); ok(f'no technical trait tells a false mark from a true one {[(k_, v_) for k_, v_ in tl_.items() if abs(v_[0] - v_[1]) > .2]} {tn_}', all(abs(a_ - b_) <= .2 for a_, b_ in tl_.values()) and min(tn_['aci'] + tn_['nci']) >= 20)
+    ok('a governing word of a false mark stands before the infinitive and can govern; only an nci is without words', all((not x['fk'][2] or x['fk'][2][0] < x['i'] and inf.governs(D_[x['t']], x['fk'][2][0])) and (x['fk'][1] or x['fk'][0] == 'nci') for x in I_ if 'fk' in x) and all('fk' in by_[i] for n_ in '12' for i in (*key_[n_]['false'], *key_[n_]['wrong'])))
+    nf_ = [x for x in I_ if x['cls'] == 'N' and not x['marks']]; bare_ = next(x for x in nf_ if not pk.verb_near(x, D_) or pk.verb_near(x, D_)[0] > x['i']); ok('a place that offers no such mark is no control', pk.fakes(bare_, D_, 'aci') == {} and pk.like([dict(bare_)], [('one word', 'before')], 1, D_, 'aci', random.Random(1)) == [] and bare_['id'] not in {i for n_ in '12' for i in key_[n_]['false']})
     ok('no place is a control of two kinds', all(len(set(key_[n_]['hidden']) | set(key_[n_]['wrong']) | set(key_[n_]['false'])) == sum(len(key_[n_][z]) for z in ('hidden', 'wrong', 'false')) for n_ in ('1', '2')))
     import random; ok('a small pool: fewer controls, not more common ones', [(len(a), len(b), len(c), len({*a, *b, *c})) for a, b, c in (pk.shares(list(range(n_)), 24, random.Random(1)) for n_ in (0, 1, 2, 3, 8, 60))] == [(0, 0, 0, 0), (0, 0, 0, 0), (0, 1, 1, 2), (0, 1, 1, 2), (1, 3, 3, 7), (6, 18, 18, 42)])
     def verb_(x):   # a governing word: the first verb of the section, or the last word that is one before it
@@ -161,6 +163,8 @@ with tempfile.TemporaryDirectory() as tmp:
         if f.endswith('.md'): put(f[:-3] + '.ans.tsv', [reply(k, int(f[1])) for k in asked(f)])
     ok('the answers of both readers are accepted', 'WRONG' not in run(pk.check, tmp)); told = run(pk.third, tmp); ctl = json.load(open(os.path.join(tmp, 'controls_third.json')))
     ok('planted wrong answers for the third reader without a tree', len(ctl['P1']) == len(ctl['P2']) == 6)
+    th_ = {i: (a, b) for i, a, b in re.findall(r'^- \[(.*?)\].*\n    A: (.*)\n    B: (.*)$', open(os.path.join(tmp, 'third.md'), encoding='utf8').read(), re.M)}; true_ = {i: [pk.full(pk.line(reply(i, r_).split('\t'))) for r_ in (1, 2)] for i in ctl['P1'] + ctl['P2']}
+    ok('a planted answer stands beside the true one of the other reader, now as A, now as B, and has his governing word', all(sum(v_ == w_ for v_, w_ in zip(th_[i], true_[i])) == 1 and th_[i][0].split('governor')[1] == th_[i][1].split('governor')[1] for i in true_) and len({th_[i][0] == true_[i][0] for i in true_}) == 2)
     T3 = [reply(k, 3) for k in asked('third.md')]
     SLIP = next((k, next(j - pk.inf_sec(by_[k])[0] + 1 for j in pk.inf_sec(by_[k]) if not inf.governs(D_[by_[k]['t']], j))) for k in asked('third.md') if k != SPEC and k not in ctl['P1'] + ctl['P2'] and by_[k]['cls'] != 'M' and any(not inf.governs(D_[by_[k]['t']], j) for j in pk.inf_sec(by_[k]))); T3 = ['\t'.join(z[:5] + [str(SLIP[1])] + z[6:]) if (z := l_.split('\t'))[0] == SLIP[0] else l_ for l_ in T3]   # his number falls on a particle or article
     def stops(L_):
