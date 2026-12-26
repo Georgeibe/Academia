@@ -1083,11 +1083,11 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "d7925617",
+   "commit": "687de925",
    "data": {
-    "ion.json": "9026d2493743"
+    "ion.json": "5e5b85928a8e"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "evidence": "tools/stages/evidence/ion/A07.log",
    "exits": {
     "python3 tools/test_corpus.py": 0,
@@ -1096,7 +1096,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "d04318dabc9d",
+   "log_sha": "4532e73486ce",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "1ec3e64e123c"
    },
@@ -1951,11 +1951,11 @@
     "provenance": 3881,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "09cf32c1",
+   "commit": "687de925",
    "data": {
-    "ion.json": "9026d2493743"
+    "ion.json": "5e5b85928a8e"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "evidence": "tools/stages/evidence/ion/A09.log",
    "exits": {
     "provenance": 0,
@@ -1973,7 +1973,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "c8d5936206c3",
+   "log_sha": "b30edbabff99",
    "rules": {
     "tools/review_log.tsv": "a19ec6083930"
    },
@@ -2125,13 +2125,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 4515
+    "syntax": 4523
    },
-   "commit": "c4677fca",
+   "commit": "687de925",
    "data": {
-    "ion.json": "9026d2493743"
+    "ion.json": "5e5b85928a8e"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "evidence": "tools/stages/evidence/ion/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -2143,12 +2143,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "d0f3452a9818",
+   "log_sha": "b327fc339572",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "9a9a52de16d3",
-    "tools/role_fixes.tsv": "51f9e9649fd6",
+    "tools/role_fixes.tsv": "55db25ff0145",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -2702,18 +2702,19 @@
      "541.4": "6dd9d7a9b766",
      "541.5": "e493e5cd4ff7",
      "542.1": "29f4c51b5908",
-     "542.2": "8a62a077c6a5"
+     "542.2": "d6aef80187b2"
     },
     "syntax": {
+     "530.1": "067bcf3895c7",
      "530.2": "5831aaa1a0aa",
-     "530.3": "b764639ea06f",
+     "530.3": "349ec5b9a6ca",
      "530.4": "d079fb155d90",
      "531.1": "6b1003d42491",
      "531.2": "cc79aedb1044",
      "531.4": "5ce91a86ecba",
      "531.5": "558b0af23237",
-     "532.1": "78b2b497c7a5",
-     "532.2": "0b01059e9422",
+     "532.1": "4ae65168f6c6",
+     "532.2": "5b45215c4202",
      "532.3": "b0cd2093deaf",
      "532.4": "c7cb4fb9814c",
      "532.5": "9be2d7cd0bab",
@@ -2724,24 +2725,26 @@
      "534.5": "c6465401acd2",
      "535.1": "b05a82cf3963",
      "535.4": "e1865e8ff13c",
-     "536.4": "a5c0c70668c8",
+     "535.5": "3e489e280e97",
+     "536.4": "84d7bd554891",
      "536.5": "7ebcb398b3f5",
+     "537.2": "9d9a21ee7416",
      "537.3": "62b9fb0aa1cb",
-     "537.4": "9b3224728552",
-     "537.5": "b047caa118fe",
+     "537.4": "a0c2caea76f0",
+     "537.5": "caa00c5d0c12",
      "538.4": "42ed0fe2926f",
-     "539.4": "d43800129096",
      "539.5": "f2ea4ead1567",
-     "540.1": "381247ab8c4e",
+     "540.1": "aa832718c848",
      "540.3": "9113a8f3ca30",
-     "540.4": "03879a53953a",
+     "540.4": "509020c38cad",
      "540.5": "c9adfca6964e",
-     "541.1": "b4475f9f504c",
-     "541.3": "09f14bf6028c",
+     "541.1": "1ccef9f0aa66",
+     "541.2": "ab98e614a9b2",
+     "541.3": "c45f580330f5",
      "541.4": "5c208a3d31db",
      "541.5": "3e8bb5646b3c",
-     "542.1": "25890cf420c8",
-     "542.2": "1a7936da16e9"
+     "542.1": "967d8bafb861",
+     "542.2": "656800ab7dfb"
     }
    },
    "status": "PASS",
@@ -3565,21 +3568,21 @@
    "checked": {
     "grammar": 61
    },
-   "commit": "d7925617",
+   "commit": "687de925",
    "counts": {
     "accepted": 77,
-    "fixed": 0,
-    "found": 77,
+    "fixed": 1,
+    "found": 78,
     "unresolved": 0
    },
    "data": {
-    "ion.json": "9026d2493743"
+    "ion.json": "5e5b85928a8e"
    },
-   "date": "2026-12-25",
-   "decisions_sha": "7483a01ddf63",
+   "date": "2026-12-26",
+   "decisions_sha": "7d069256d06e",
    "evidence": "tools/stages/evidence/ion/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "732cdd45acfa",
+   "items_sha": "0d712ba6840f",
    "mode": "delta",
    "producers": [
     {
@@ -3599,7 +3602,7 @@
       "ion": {
        "checked": 61,
        "cmd": "python3 tools/detect_grammar.py ion",
-       "date": "2026-12-25",
+       "date": "2026-12-26",
        "exit": 0,
        "expected": 61,
        "key": null,
@@ -3610,16 +3613,16 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "ion": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/ion/A12/ion/grammar.log",
+       "path": "/tmp/anagnosis_stages/c544676ea975/ion/A12/ion/grammar.log",
        "sha": "86b14de334d3"
       }
      },
-     "run_id": "35981db8d05a",
+     "run_id": "712218314e82",
      "sources": {}
     }
    ],
-   "receipt_sha": "f987be56b08e",
-   "reports_confirmed": "2026-12-25T19:21:10",
+   "receipt_sha": "4936766fd787",
+   "reports_confirmed": "2026-12-26T21:20:41",
    "rules": {
     "tools/token_fixes.tsv": "7fe6cb52fb48"
    },
@@ -3748,7 +3751,7 @@
      "541.4": "6dd9d7a9b766",
      "541.5": "e493e5cd4ff7",
      "542.1": "29f4c51b5908",
-     "542.2": "8a62a077c6a5"
+     "542.2": "d6aef80187b2"
     }
    },
    "status": "PASS",
