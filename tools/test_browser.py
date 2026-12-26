@@ -13,7 +13,8 @@ Starts a local server on a free port and, on a phone-size and a desktop-size pag
     other analyses (αὐτόν Anab. 1.2.20: reading in context and the breathing variant αὑτόν; ἔλεγον 1st sg./3rd pl.),
     source and review status line, and no stale paradigm after a fast switch between cards;
   - the start page: one row per reading text with icon, title and extent in the three languages, one column on a phone and two on
-    a wide screen, nothing wider than a 360 px screen, the tab of the study materials (ONLY_LIBRARY=1 runs this part alone);
+    a wide screen, nothing wider than a 360 px screen; the cards of the study materials with icon, title in the interface language
+    first and Greek name second (ONLY_LIBRARY=1 runs this part alone);
   - no JavaScript errors.
 Exit code 1 on any failure; 2 if Playwright or a browser is missing (then the test is skipped by check.sh).
 """
@@ -535,6 +536,7 @@ async def features(b, vw, name):
 # ---------- the start page: contents list of the tab "Texts" ----------
 ENTRIES = [block[a:b] for a, b in zip([m.start() for m in re.finditer(r"\{ id: '", block)], [m.start() for m in re.finditer(r"\{ id: '", block)][1:] + [len(block)])]
 NREAD = sum('study: true' not in e for e in ENTRIES)
+STUDY = [re.match(r"\{ id: '(\w+)'", e).group(1) for e in ENTRIES if 'study: true' in e]
 NAUTH = len({re.search(r"author: \{ en: '([^']+)'", e).group(1) for e in ENTRIES if 'study: true' not in e})
 async def library_page(b, vw, name):
     ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]})   # empty localStorage: a first visit
@@ -585,9 +587,26 @@ async def library_page(b, vw, name):
     await pg.evaluate("localStorage.setItem('anagnosis', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('anagnosis') || '{}'), { auth: 'Plato' })))")
     await pg.reload(); await pg.wait_for_selector('.tocrow')
     if await pg.locator('.tocrow').count() != NREAD or await pg.locator('.toc h2').count() != NAUTH: F('with an author saved by the old page not all works are shown')
-    # the other tab keeps its cards, and has no contents list
+    # the tab of the study materials: cards, each with an icon, the title in the interface language first and the Greek name second
     await pg.locator('[data-tab=study]').click(); await pg.wait_for_timeout(200)
-    if not await pg.locator('.shelf .book').count() or await pg.locator('.tocrow').count(): F('tab "Study materials": cards missing, or the contents list is shown there')
+    n = await pg.locator('.shelf .book').count()
+    if n != len(STUDY) + 3 or await pg.locator('.tocrow').count(): F(f'tab "Study materials": {n} cards ({len(STUDY)} study texts and 3 pages expected), or the contents list is shown there')
+    bad = await pg.evaluate("[...document.querySelectorAll('.shelf .book')].filter(a => { const t = a.querySelector('.ti'), g = a.querySelector('.grs'); return !a.querySelector('svg.ic path') || !t || !g || !t.textContent.trim() || !g.textContent.trim() || !(t.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING); }).map(a => a.getAttribute('href'))")
+    if bad: F(f'study cards without an icon, or without the title first and the Greek name second: {bad}')
+    roll = await pg.evaluate(f"{json.dumps(STUDY + ['lexicon', 'luo', 'syntax'])}.filter(k => icon(k) === icon('_roll'))")
+    if roll: F(f'study materials without an icon of their own: {roll}')
+    for l, want in (('en', {'#cherny-1': ('Book of Exercises in Greek Etymology', 'Βιβλίον ἀσκήσεων'), '#lexicon': ('Lexicon', 'Λεξικόν')}),
+                    ('ka', {'#cherny-1': ('სავარჯიშოების წიგნი ბერძნულ ეტიმოლოგიაში', 'Βιβλίον ἀσκήσεων')}),
+                    ('ru', {'#cherny-1': ('Книга упражнений в греческой этимологии', 'Βιβλίον ἀσκήσεων'), '#lexicon': ('Лексикон', 'Λεξικόν'), '#syntax': ('Пособия по синтаксису', 'Συντακτικά')})):
+        await pg.locator(f'.lang button[data-lang={l}]').click(); await pg.wait_for_selector('.shelf .book')
+        for h, w in want.items():
+            got = await pg.evaluate("h => { const a = document.querySelector(`.shelf .book[href='${h}']`); return a && a.querySelector('.ti') && a.querySelector('.grs') ? [a.querySelector('.ti').textContent, a.querySelector('.grs').textContent] : null }", h)
+            if got != list(w): F(f'{l} study card {h}: {got}, expected {list(w)}')
+    if vw[0] < 1000:
+        await pg.set_viewport_size({'width': 360, 'height': 800}); await pg.wait_for_timeout(200)
+        over = await pg.evaluate("[document.documentElement.scrollWidth > innerWidth ? 'page' : '', ...[...document.querySelectorAll('.shelf .book')].filter(a => a.scrollWidth > a.clientWidth + 1 || a.getBoundingClientRect().right > innerWidth).map(a => a.getAttribute('href'))].filter(Boolean)")
+        if over: F(f'study cards wider than a 360 px screen: {over}')
+        await pg.set_viewport_size({'width': vw[0], 'height': vw[1]})
     await pg.locator('[data-tab=texts]').click(); await pg.wait_for_selector('.tocrow')
     await pg.locator('.tocrow').first.click()
     try:

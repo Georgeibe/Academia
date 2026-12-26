@@ -4,8 +4,9 @@
 usage: python3 tools/test_library.py
 
   - js/icons.js is what tools/icons/build.py makes from tools/icons/glyphs.py;
-  - every icon belongs to a reading text of js/app.js (TEXTS) and has a line in tools/icons/subjects.tsv; the neutral
-    roll (_roll) exists. A reading text without an icon of its own is a NOTE, not a failure: it is shown with the roll;
+  - every icon belongs to a text of js/app.js (TEXTS) or to one of the three pages of the study materials (lexicon, luo,
+    syntax); the icon of a reading text has a line in tools/icons/subjects.tsv; the neutral roll (_roll) exists. A text or
+    page without an icon of its own is a NOTE, not a failure: it is shown with the roll;
   - what an icon shows stands in the work: the Greek words of its line in subjects.tsv are in the site's text at the
     reference given there;
   - the extent shown in a row: `range` of a Stephanus text is the first and the last section of its data, `n` of a
@@ -62,6 +63,8 @@ def section(t, ref):
 
 T = texts()
 reading = {t['id']: t for t in T if not t['study']}
+study = {t['id']: t for t in T if t['study']}
+PAGES = ('lexicon', 'luo', 'syntax')          # the three pages of the tab "Study materials" that are not texts
 
 # ---------- icons ----------
 build = os.path.join(ROOT, 'tools/icons/build.py')
@@ -77,8 +80,8 @@ if not os.path.exists(p):
 else:
     icons = set(re.findall(r"^  (\w+): '", open(p, encoding='utf8').read(), re.M))
     if '_roll' not in icons: fail('js/icons.js: the neutral roll (_roll) is missing')
-    for k in sorted(icons - {'_roll'} - set(reading)): fail(f'js/icons.js: icon {k} is not a reading text of TEXTS')
-    for k in sorted(set(reading) - icons): notes.append(f'{k}: no icon of its own yet (shown with the roll); draw one in tools/icons/glyphs.py')
+    for k in sorted(icons - {'_roll'} - set(reading) - set(study) - set(PAGES)): fail(f'js/icons.js: icon {k} is neither a text of TEXTS nor a page of the study materials')
+    for k in sorted((set(reading) | set(study) | set(PAGES)) - icons): notes.append(f'{k}: no icon of its own yet (shown with the roll); draw one in tools/icons/glyphs.py')
 subjects = {}
 p = os.path.join(ROOT, 'tools/icons/subjects.tsv')
 if not os.path.exists(p):
@@ -95,7 +98,7 @@ else:
         s = section(reading[tid], ref)
         if s is None: fail(f'subjects.tsv {tid}: no section {ref} in the data')
         elif N(greek) not in N(s): fail(f'subjects.tsv {tid}: «{greek}» does not stand in {ref}')
-    for k in sorted(icons - {'_roll'} - set(subjects)): fail(f'subjects.tsv: no line for the icon {k} (what it shows, the Greek words, the reference)')
+    for k in sorted((icons & set(reading)) - set(subjects)): fail(f'subjects.tsv: no line for the icon {k} (what it shows, the Greek words, the reference)')
     for k in sorted(set(subjects) - icons): fail(f'subjects.tsv: {k} has a line but no icon')
 
 # ---------- extent of a work, as the rows show it ----------
@@ -111,5 +114,5 @@ for t in reading.values():
 
 for m in notes: print('NOTE', m)
 for m in fails[:40]: print('FAIL', m)
-print(f'{len(reading)} reading texts, {len(icons - {"_roll"})} icons, {len(subjects)} subjects checked in the text; FAIL: {len(fails)}   NOTE: {len(notes)}')
+print(f'{len(reading)} reading texts, {len(study)} study texts and {len(PAGES)} pages, {len(icons - {"_roll"})} icons, {len(subjects)} subjects checked in the text; FAIL: {len(fails)}   NOTE: {len(notes)}')
 sys.exit(1 if fails else 0)

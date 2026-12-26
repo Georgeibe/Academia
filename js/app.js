@@ -284,6 +284,11 @@ function toc() {
       <p class="tocsub"><span>${esc((AUTHN[a] || x.author)[S.lang])}</span><span>${esc(X.works(ws.length))}</span></p>
       <div class="toclist">${ws.map(w => `<a class="tocrow${ready(w) ? '' : ' soon'}" href="${href(w, 1)}">${ico(w.id)}<span class="tt"><b>${esc(w.gr.replace(/\s*\[.*\]$/, ''))}</b><span>${esc(w.title[S.lang])}</span></span><span class="ext">${esc(ready(w) ? extent(w) : t().soon)}</span></a>`).join('')}</div></section>`; }).join('')}</div>`;
 }
+// a card of the tab "Study materials": icon, the title in the interface language, the Greek name under it, then author and note
+const studyCard = (id, to, title, gr, author, meta, tag, cls) => `<a class="book${cls}" href="${to}">
+      <div class="bkh">${ico(id)}<div><div class="ti">${esc(title)}</div><div class="grs">${esc(gr)}</div></div></div>
+      ${author ? `<div class="au">${esc(author)}</div>` : ''}${meta ? `<div class="meta">${esc(meta)}</div>` : ''}
+      <span class="tag">${esc(tag)}</span></a>`;
 function library() {
   D = null; text = null;
   document.title = 'Anagnosis: Greek reader';
@@ -293,23 +298,10 @@ function library() {
     <section class="hero"><h1>${esc(t().lib_h)}</h1><p>${esc(t().lib_p)}</p></section>
     ${bms.length ? `<div class="conts">${bms.map(([x, m]) => `<a class="cont" href="${href(x, m.book, m.page)}">${BM_SVG}<span><b>${esc(t().bm_cont)}</b><br>${esc(x.author[S.lang])}, ${esc(x.title[S.lang])} ${esc(bmWhere(m))}</span></a>`).join('')}</div>` : ''}
     <nav class="tabs" role="tablist">${['texts', 'study'].map(k => `<button role="tab" data-tab="${k}" aria-selected="${shelfTab() === k}">${esc(t()['tab_' + k])}</button>`).join('')}</nav>
-    ${shelfTab() === 'texts' ? toc() : `<div class="shelf">${TEXTS.filter(x => x.study).map(x => `<a class="book${ready(x) ? '' : ' soon'}" href="${href(x, 1)}">
-      <div class="gr">${esc(x.gr)}</div>
-      <div class="au">${esc(x.author[S.lang])} · ${esc(x.title[S.lang])}</div>
-      ${x.note ? `<div class="meta">${esc(x.note[S.lang])}</div>` : x.books ? `<div class="meta">${esc(t().books_ready(nBooks(x)))}</div>` : ''}
-      <span class="tag">${esc(ready(x) ? t().open : t().soon)}</span></a>`).join('')}<a class="book lexb" href="#lexicon">
-      <div class="gr">Λεξικόν</div>
-      <div class="au">${esc(LEXT[S.lang].h)}</div>
-      <div class="meta">${esc(LEXT[S.lang].note)}</div>
-      <span class="tag">${esc(LEXT[S.lang].open)}</span></a><a class="book lexb" href="#luo">
-      <div class="gr">Συζυγία ῥήματος</div>
-      <div class="au">${esc((PART[S.lang] || PART.en).h)}</div>
-      <div class="meta">${esc((PART[S.lang] || PART.en).card)}</div>
-      <span class="tag">${esc(LEXT[S.lang].open)}</span></a><a class="book lexb" href="#syntax">
-      <div class="gr">Συντακτικά</div>
-      <div class="au">${esc(SYNT[S.lang].h)}</div>
-      <div class="meta">${esc(SYNT[S.lang].note)}</div>
-      <span class="tag">${esc(LEXT[S.lang].open)}</span></a></div>`}
+    ${shelfTab() === 'texts' ? toc() : `<div class="shelf">${TEXTS.filter(x => x.study).map(x => studyCard(x.id, href(x, 1), x.title[S.lang], x.gr, x.author[S.lang], x.note ? x.note[S.lang] : x.books ? t().books_ready(nBooks(x)) : '', ready(x) ? t().open : t().soon, ready(x) ? '' : ' soon')).join('')}${
+      studyCard('lexicon', '#lexicon', LEXT[S.lang].h, 'Λεξικόν', '', LEXT[S.lang].note, LEXT[S.lang].open, ' lexb')}${
+      studyCard('luo', '#luo', (PART[S.lang] || PART.en).h, 'Συζυγία ῥήματος', '', (PART[S.lang] || PART.en).card, LEXT[S.lang].open, ' lexb')}${
+      studyCard('syntax', '#syntax', SYNT[S.lang].h, 'Συντακτικά', '', SYNT[S.lang].note, LEXT[S.lang].open, ' lexb')}</div>`}
     <section class="howto"><h2>${esc(t().how_h)}</h2><p>${esc(t().how_p)}</p></section></div>`;
 }
 

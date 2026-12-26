@@ -11,7 +11,8 @@ An icon is a list of (kind, path[, transform]):
   hole   a dot inside a shape (an eye, a hole) drawn filled (class s)
 The difference between fill and line, and between solid and hole, matters only if the icons are ever drawn as
 silhouettes (dark figure with light detail); for the line drawings of the site each pair looks the same.
-To add an icon: G['<text id>'] = [...] here, a line in subjects.tsv, then python3 tools/icons/build.py.
+To add an icon: G['<text id>'] = [...] here, a line in subjects.tsv (reading texts only), then python3 tools/icons/build.py.
+The study materials share one book, book(...), with a different sign on the cover.
 """
 import math
 def C(cx, cy, r):  # circle as path
@@ -232,6 +233,29 @@ def wheat():
     out.append(('line', "M32 55C39.5 53.5 44.5 49 46.5 43"))
     return out
 G['oeconomicus'] = wheat()
+
+# ---------- study materials: one book for all, a different sign on each cover ----------
+def book(*sign):
+    return [('fill', "M18.25 7H52V57H18.25A6.25 6.25 0 0 1 12 50.75V13.25A6.25 6.25 0 0 1 18.25 7Z"),
+            ('line', "M12 50.75A6.25 6.25 0 0 1 18.25 44.5H52")] + list(sign)
+# Cherny, book of exercises: a pencil
+G['cherny'] = book(('fill', "M27 35L41.5 20.5L45.5 24.5L31 39L25 41Z"), ('cut', "M27 35L31 39M38.6 23.4L42.6 27.4"))
+# Kühner, sentences for translation: lines of text
+G['kuehner'] = book(('cut', "M21.5 17H44.5M21.5 23.5H44.5M21.5 30H44.5M21.5 36.5H35.5"))
+# Rouse, A Greek Boy at Home: a house
+G['rouse'] = book(('fill', "M22.5 27.5L33 17L43.5 27.5V38.5H22.5Z"), ('cut', "M30.5 38.5V31.5H35.5V38.5"))
+# White, First Greek Book: the letter alpha
+G['white'] = book(('line', "M24.5 38.5L33 15.5L41.5 38.5M27.6 30.5H38.4"))
+# phrases of ancient authors for the lessons of a textbook: quotation marks
+G['yanzina'] = book(('solid', "M23 31C23 24.5 26 20.5 31 19V22.5C28.7 23.4 27.6 24.8 27.4 26.5H31V34H23Z"),
+                    ('solid', "M35 31C35 24.5 38 20.5 43 19V22.5C40.7 23.4 39.6 24.8 39.4 26.5H43V34H35Z"))
+# the lexicon: a magnifying glass
+G['lexicon'] = book(('line', C(30.5, 24.5, 7.8)), ('line', "M36.3 30.3L44 38"))
+# the conjugation of λύω: a table
+G['luo'] = book(('fill', "M21 15.5H45V38.5H21Z"), ('cut', "M21 23.2H45M21 30.8H45M29 15.5V38.5M37 15.5V38.5"))
+# the syntax handouts: a tree of a sentence
+G['syntax'] = book(('solid', C(33, 17.5, 2.7)), ('solid', C(23.5, 36, 2.7)), ('solid', C(33, 36, 2.7)), ('solid', C(42.5, 36, 2.7)),
+                   ('cut', "M33 20.2V33.3M23.5 33.3V26.6H42.5V33.3"))
 
 # the neutral roll: shown for a work that has no icon of its own yet
 G['_roll'] = [
