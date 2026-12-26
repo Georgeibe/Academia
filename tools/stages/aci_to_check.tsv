@@ -1,20 +1,7 @@
-# For a later check, not read yet: older aci marks of all texts whose words hold no expressed subject by the look of a program: none at all, or only adjectives, participles, numerals and nouns filed as predicate. 368 places (the 17 of the Charmides and the Meno, the 2 of the Laches and the Ion, the three of the Apology, that of the Crito, 49.2, the two of the Euthyphro, 6.4 with an expressed subject and 14.5 with one left out, and the 16 of the Anabasis are done: 15 have an expressed subject, one a subject left out, 7.6.16), made by tools/infinitives.py --old-aci, 26 December 2026.
+# For a later check, not read yet: older aci marks of all texts whose words hold no expressed subject by the look of a program: none at all, or only adjectives, participles, numerals and nouns filed as predicate. 341 places (the 27 of the Hippias Major and the Alcibiades I, the 17 of the Charmides and the Meno, the 2 of the Laches and the Ion, the three of the Apology, that of the Crito, 49.2, the two of the Euthyphro, 6.4 with an expressed subject and 14.5 with one left out, and the 16 of the Anabasis are done: 15 have an expressed subject, one a subject left out, 7.6.16), made by tools/infinitives.py --old-aci, 26 December 2026.
 # Each is an aci with the subject left out (EDITORIAL.md §15, rule 14: then it gets the note "subject understood"), or a substantivised adjective or participle is the subject after all, or a word of the mark is missing, or the mark is wrong.
 # What the list cannot see: a mark that names an object beside the agreeing word (as σε in An. 3.1.45, corrected), and a predicate noun not filed as predicate.
 # text	section	infinitive	words of the mark	governor
-alcibiades	104.1	εἶναι#2	ὑπάρχοντά μεγάλα	φῂς
-alcibiades	104.2	εἶναι	φίλους συγγενεῖς πλείστους ἀρίστους	οἴει
-alcibiades	105.3	γεγονέναι	οὐδένα ἄξιον	ἡγεῖσθαι
-alcibiades	111.2	ὁμολογεῖν	εἰδότας	-
-alcibiades	116.3	εἶναι	ἀναγκαῖον	οἶμαί
-alcibiades	119.2	ἰέναι	ἐπιχειροῦντα	-
-alcibiades	120.5	γίγνεσθαι	φύντας τελέους	-
-alcibiades	123.2	καλεῖν	ἐπιχωρίους	ἔφη
-alcibiades	123.3	ἔχειν	ἑκάστους	-
-alcibiades	127.5	ποιεῖν	αἰσθανόμενον	-
-alcibiades	130.1	οἰηθῆναι	οὐδένα	οἶμαι
-alcibiades	130.2	ἄρχειν	συναμφότερον#2	μηχανὴ
-alcibiades	133.4	γιγνώσκειν	γιγνώσκοντα	-
 cherny-1	60.10	πέμψαι	Ἀθηναίους	ἔπεισε
 cherny-1	62.10	σῶσαι	Ἀθηναίους	ἔπεισε
 cherny-1	65.5	πεφιλῆσθαι	οὐδένα	οἶμαι
@@ -132,20 +119,6 @@ gorgias	486.3	εἶναι	ληρήματα	φάναι
 gorgias	499.1	εἶναι#2	ἀγαθὸν#1 φρόνιμον ἀνδρεῖόν	φαμεν
 gorgias	505.3	εἶναι	θέμις	φασὶ
 gorgias	509.5	ἀδικεῖν#1	μηδένα	ὡμολογήσαμεν
-hippiasmajor	281.1	εἶναι	δικαστὴν ἄγγελον ἱκανώτατον	ἡγουμένη
-hippiasmajor	283.2	εἶναι	σοφὸν#1 σοφὸν#2	-
-hippiasmajor	288.3	εἶναι#3	καλὸν#2 καλὸν#3	-
-hippiasmajor	288.5	εἶναι#1	καλὴν	-
-hippiasmajor	288.5	εἶναι#2	ὂν#1 καλὸν#2	φαῖμεν
-hippiasmajor	291.1	πρέπειν	συκίνην	-
-hippiasmajor	294.3	φαίνεσθαι#2	ὄντα	-
-hippiasmajor	295.5	εἶναι	καλόν#1	-
-hippiasmajor	296.4	εἶναι	δυνατόν#2 χρήσιμον#3 καλόν#2	-
-hippiasmajor	300.2	πεπονθέναι	ἀμφοτέρας	εἴη
-hippiasmajor	301.5	εἶναι#1	δύο#2 ἑκάτερον#1	ἀνάγκη#1
-hippiasmajor	302.2	εἶναι	ἑκάτερον ἀμφοτέρους	ἀνάγκη
-hippiasmajor	303.1	εἶναι	ἀμφότερα καλὰ	φῶμεν#1
-hippiasmajor	303.2	εἶναι#2	ἑκάτερα	κωλύει
 memorabilia-1	1.14	κινεῖσθαι	πάντα#1	-
 memorabilia-1	1.14	κινηθῆναι	οὐδὲν#2	-
 memorabilia-1	1.14	γίγνεσθαί	πάντα#2	-

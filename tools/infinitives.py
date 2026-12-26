@@ -200,10 +200,12 @@ def journal(rows, fixes=None, opened=None):
         k = fixes.get(tuple(r[:3]), ()); at_[f'An. {r[0][-1]}.{r[1]}' if r[0].startswith('anabasis-') else f'{r[0]} {r[1]}', r[2].split('#')[0]].append(r[7])
         if r[7] == 'added' and 'add' not in k: bad.append(('added without a line in mark_fixes.tsv', *r[:4]))
         if r[7] == 'taken out' and 'drop' not in k and len(r[11]) < 10: bad.append(('taken out without a drop line or a reason in the note', *r[:3]))
+    for (pl, w), v in at_.items():   # an open place has a line that says so, not only one with a certain mark
+        L_ = [f[6] for f in opened if f[0] == pl and w in f[1].split()]
+        if 'open' in v and L_ and not any(z.startswith(('no infinitive mark', 'no syntax mark', 'only the mark', 'no mark')) for z in L_): bad.append(('open_readings.tsv has a certain mark, the register an open place', pl, w))
     for f in opened:
         if f[4].strip() == f[5].strip(): bad.append(('the same reading twice', *f[:2]))
         v = [z for w in f[1].split() for z in at_.get((f[0], w), ())]
-        if v and set(v) == {'open'} and not f[6].startswith(('no infinitive mark', 'no syntax mark', 'only the mark')): bad.append(('open_readings.tsv has a certain mark, the register an open place', *f[:2]))
         if v and f[6].startswith(('no infinitive mark', 'no syntax mark')) and 'either case' not in f[6] and 'open' not in v: bad.append(('open_readings.tsv leaves it open, the register does not', *f[:2]))
     return bad
 def tallies(rows):
