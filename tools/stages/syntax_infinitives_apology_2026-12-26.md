@@ -61,7 +61,7 @@ Where the older mark was wrong, the readers had refused it although the key call
 Full marks do not measure what readers of one family miss together: see the next section.
 
 ## 5. What two agreeing readers had missed
-- The search and the third reader: 26.4 νομίζειν, the second object of thought σελήνην … γῆν.
+- The search and the third reader: 26.4 second εἶναι, the second subject σελήνην with its predicate γῆν.
 - The audit (two AI auditors, all 429 lines): no kind of mark wrong or missing; 26.3 ἑτέρους left out of the words; the governing words of 17.4 twice, 22.5, 26.4, 31.2, 36.3, 36.4, 38.4, 40.5; ten sentence members.
 - The last reading of every changed section (138 questions, then those of the 14 sections still open in the three works): no mark wrong, one member, 35.3 ὑμᾶς.
 - Not decided, no fault of the marks: 36.1 begins with a small letter, μέλητον; the print must be seen before the text is touched (TODO.md).

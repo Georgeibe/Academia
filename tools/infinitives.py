@@ -102,7 +102,7 @@ def spot(d, sec, js):
     for j in js: s = next(k for k, (a, b) in S.items() if a <= j < b); o.append(name(d, '', s, j) + ('' if s == sec else '@' + s))
     return ' '.join(o) or '-'
 def governed(rows, texts, bk=None, extra=None, kept=None):
-    """the governing word of a line is the one the readers settled (the third, or the two where they agree) unless infinitives_decisions.tsv decides for exactly another word, and that of the mark is the same: a mark names no governing word only where the register has '-'"""
+    """the governing word of a line is the one the readers settled (the third, or the two where they agree) unless infinitives_decisions.tsv decides for exactly another word, and that of the mark is the same. Two readers who name different words, and no third: a decision is needed, whatever the mark. aci, nci: the mark names the word of the register, none only where that has '-'. art_inf, hoste_inf, prin, an_inf: by the custom of the site the mark may leave the word out (the article, ὥστε, πρίν, ἄν say what the infinitive is), but if it names one, it is that of the register"""
     kept = decisions() if kept is None else kept
     bk = bk or {t: v for t, v in books()[0].items() if t in texts}; extra = [z for z in more() if z[0] in bk] if extra is None else extra; F = names(bk, extra); late = {z[2] for z in extra}; A = {}; bad = []
     for f in sorted(F, key=lambda f: f in late):
@@ -118,7 +118,8 @@ def governed(rows, texts, bk=None, extra=None, kept=None):
         v = A.get((r[0], i), {}); want = v[3] if 3 in v else v[1] if 1 in v and 2 in v and v[1] == v[2] else None
         say = lambda js: spot(d, r[1], js)
         if want is not None and want != g and not decided(kept, *r[:3], 'governor', say(want), r[6]): bad.append(('the governing word is not the one the readers settled, and no decision says so', *r[:3], r[6], say(want)))
-        bad += [('the mark has another governing word than the register', *r[:3], c[1], say(c[3]), r[6]) for c in d['C'] if c[0] == i and c[1] in ('aci', 'nci') and c[3] != g and not decided(kept, *r[:3], 'governor of the mark', say(c[3]), r[6])]
+        if 1 in v and 2 in v and 3 not in v and v[1] != v[2] and not decided(kept, *r[:3], 'governor', f'{say(v[1])} | {say(v[2])}', r[6]): bad.append(('the two readers name different governing words and nobody decided', *r[:3], r[6], say(v[1]), say(v[2])))
+        bad += [('the mark has another governing word than the register', *r[:3], c[1], say(c[3]), r[6]) for c in d['C'] if c[0] == i and c[1] in CODES and c[3] != g and (c[3] or c[1] in ('aci', 'nci')) and not decided(kept, *r[:3], 'governor of the mark', say(c[3]), r[6])]
     return bad
 def excepted():
     """{(text, section, infinitive, code, words by their places): what the answers have}: marks whose words were decided against the readers' answers, tools/stages/infinitives_words.tsv; a line without its seven fields and a real reason excuses nothing"""
@@ -283,7 +284,8 @@ def suspects(t):
         i = one(W, *S[r[1]], r[2])
         for m in (m for m in d['C'] if m[0] == i and m[1] in ('aci', 'nci')):
             case, mem = ('accusative', 'S') if m[1] == 'aci' else ('nominative', 's'); found = set()
-            near = {j for q in d['C'] if q[1] == m[1] and q[0] != i and se[q[0]] == se[i] and set(q[2]) & set(m[2]) for j in q[2]}   # an infinitive beside it with a word in common has more words
+            near = {j for q in d['C'] if q[1] == m[1] and q[0] != i and set(q[2]) & set(m[2]) for j in q[2]}   # an infinitive beside it, or in the next sentence with the subject carried on, has a word in common and more words
+            found |= {j for j in near if se[j] != se[i] and j not in m[2] and M[j] == mem and any(lem(k) in join for k in (*range(max(0, j - 3), j), *range(j + 1, min(len(W), j + 3))))}
             found |= {j for j in range(max(0, i - 40), min(len(W), i + 40)) if se[j] == se[i] and j not in m[2] and lem(j) != 'ὁ' and case in par(j) and M[j] in mem + 'n?' and any(lem(k) in join and (k - 1 in m[2] if k < j else k + 1 in m[2] or k + 2 in m[2]) for k in (j - 1, j - 2, j + 1))}   # joined to a word of the mark without a comma
             for k in range(cl[i] - 1, cl[i] + 2):   # a clause without a verb of its own, joined to that of the infinitive
                 g = G.get(k, [])
@@ -293,6 +295,8 @@ def suspects(t):
         if lem(i) in ('εἰμί', 'γίγνομαι') and r[5] in ('same', 'nom', 'nomp'):
             near = [j for j in range(max(0, i - 6), min(len(W), i + 7)) if M[j] == 'n' and cl[j] == cl[i] and 'accusative' in par(j)]
             if near: o.append(('predicate in the accusative, subject that of the governing verb?', *r[:4], r[5], spot(d, r[1], near)))
+    other = [c[0] for c in d['C'] if c[1] in ('art_inf', 'hoste_inf', 'prin')]   # with these the subject stands in no mark
+    for sec, (a, b) in S.items() if any(r[0] == t for r in lines()) else (): o += [('an accusative filed as subject of an infinitive that stands in no mark', t, sec, spot(d, sec, [j])) for j in range(a, b) if M[j] == 'S' and 'accusative' in par(j) and j not in used and not any(abs(i - j) < 15 for i in other)]
     return o
 def main():
     if '--suspects' in sys.argv: [print(*x, sep='\t') for t in sys.argv[sys.argv.index('--suspects') + 1:] for x in suspects(t)]; return 0

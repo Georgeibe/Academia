@@ -156,12 +156,12 @@ def differ(A, by, D=None):
         if x['cls'] == 'M':
             w = ['an old mark refused'] if any(z and site(x) - z['m'] for z in (a, b)) else []
             if a and b and beyond(a, b): w.append('words in another section')
-            if a and b and D: w += [q for q, y in (('mark', a['m'] != b['m'] or a['m'] != site(x)), ('function', a['f'] != b['f']), ('subject', a['s'] != b['s']), ('not sure', '0' in (a['sure'], b['sure'])), ('governor', a['m'] & {'aci', 'nci'} and a['g'] != b['g']), ('words', amiss(x, a, b, D))) if y]
+            if a and b and D: w += [q for q, y in (('mark', a['m'] != b['m'] or a['m'] != site(x)), ('function', a['f'] != b['f']), ('subject', a['s'] != b['s']), ('not sure', '0' in (a['sure'], b['sure'])), ('governor', a['g'] != b['g']), ('words', amiss(x, a, b, D))) if y]
             if slip(x, D, a, b): w.append('governor miscounted')
             if w: o[k] = w
             continue
         if not a or not b: continue
-        w = [q for q, y in (('mark', a['m'] != b['m']), ('function', a['f'] != b['f']), ('subject', a['s'] != b['s']), ('not sure', '0' in (a['sure'], b['sure'])), ('words', a['m'] and a['m'] == b['m'] and set(a['w']) != set(b['w'])), ('governor', a['m'] == b['m'] and a['m'] & {'aci', 'nci'} and a['g'] != b['g'])) if y]
+        w = [q for q, y in (('mark', a['m'] != b['m']), ('function', a['f'] != b['f']), ('subject', a['s'] != b['s']), ('not sure', '0' in (a['sure'], b['sure'])), ('words', a['m'] and a['m'] == b['m'] and set(a['w']) != set(b['w'])), ('governor', a['g'] != b['g'])) if y]
         if site(x) - a['m'] or site(x) - b['m']: w.append('an old mark refused')
         if D and site(x) and 'words' not in w and amiss(x, a, b, D): w.append('words')   # an older mark that the inventory filed among the doubtful ones (ἄν near it)
         if beyond(a, b): w.append('words in another section')
@@ -308,8 +308,9 @@ def joined(x, ws, old): return {*ws, *(() if set(ws) - inside(x, ws) else set(ol
 def same(x, ws, old): ws = set(ws); return ws == (set(old) if ws != inside(x, ws) else inside(x, old))   # words of another section count when the readers named any
 def now(x, D): lo = inf_sec(x)[0]; return dict(m=site(x), w={SHORT.get(c[1], c[1]): [j - lo + 1 for j in c[2]] for c in x['marks']}, g={SHORT.get(c[1], c[1]): [j - lo + 1 for j in c[3]] for c in x['marks']})
 def fixed(x, q, D, K): d = D[x['t']]; return any((x['t'], x['sec'], x['reg'][2], q, inf.spot(d, x['sec'], sorted(c[2]))) in K for c in x['marks'] if SHORT.get(c[1], c[1]) == q)   # its words were decided against the answers: not asked, not changed
+def decided(x, D, KD, a, b): d = D[x['t']]; lo = inf_sec(x)[0]; v = [inf.spot(d, x['sec'], [lo + n - 1 for n in z['g'][:1]]) for z in (a, b)]; return (*x['reg'][:3], 'governor', ' | '.join(v), x['reg'][6]) in KD
 def olddiffer(I, D, A):
-    o = {}; K = inf.excepted()
+    o = {}; K = inf.excepted(); KD = inf.decisions()
     for i, x in I.items():
         if x['reg'][7] != 'marked before': continue
         a, b = A[i].get(1), A[i].get(2); z = now(x, D); w = []
@@ -319,6 +320,7 @@ def olddiffer(I, D, A):
         if a['f'] != b['f'] or x['reg'][4] not in ('·', a['f']): w.append('function')
         if a['s'] != b['s'] or x['reg'][5] not in ('·', a['s']): w.append('subject')
         if '0' in (a['sure'], b['sure']): w.append('not sure')
+        if a['g'] != b['g'] and not decided(x, D, KD, a, b): w.append('governor')   # whatever the mark: no difference is settled by taking one of the two
         for q in ('aci', 'nci'):
             if q in z['m'] and q in a['m'] and q in b['m'] and not fixed(x, q, D, K):
                 if set(whole(x, a['w'], D)) != set(whole(x, b['w'], D)) or not same(x, whole(x, a['w'], D), z['w'][q]): w.append('words')   # in full, by the rule: articles, attributes and appositions count
