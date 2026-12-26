@@ -136,17 +136,21 @@ def differ(A, by, D=None):
         if x['cls'] == 'M':
             w = ['an old mark refused'] if any(z and site(x) - z['m'] for z in (a, b)) else []
             if a and b and beyond(a, b): w.append('words in another section')
-            if a and b and D and (z := now(x, D)): w += [q for q, y in (('mark', a['m'] != b['m'] or a['m'] != z['m']), ('function', a['f'] != b['f']), ('subject', a['s'] != b['s']), ('not sure', '0' in (a['sure'], b['sure'])), ('governor', a['m'] & {'aci', 'nci'} and a['g'] != b['g']), ('words', any(a['m'] == b['m'] == z['m'] and q_ in z['m'] and (set(whole(x, a['w'], D)) != set(whole(x, b['w'], D)) or not same(x, whole(x, a['w'], D), z['w'][q_])) for q_ in ('aci', 'nci')))) if y]
+            if a and b and D: w += [q for q, y in (('mark', a['m'] != b['m'] or a['m'] != site(x)), ('function', a['f'] != b['f']), ('subject', a['s'] != b['s']), ('not sure', '0' in (a['sure'], b['sure'])), ('governor', a['m'] & {'aci', 'nci'} and a['g'] != b['g']), ('words', amiss(x, a, b, D))) if y]
             if slip(x, D, a, b): w.append('governor miscounted')
             if w: o[k] = w
             continue
         if not a or not b: continue
         w = [q for q, y in (('mark', a['m'] != b['m']), ('function', a['f'] != b['f']), ('subject', a['s'] != b['s']), ('not sure', '0' in (a['sure'], b['sure'])), ('words', a['m'] and a['m'] == b['m'] and set(a['w']) != set(b['w'])), ('governor', a['m'] == b['m'] and a['m'] & {'aci', 'nci'} and a['g'] != b['g'])) if y]
+        if D and site(x) and 'words' not in w and amiss(x, a, b, D): w.append('words')   # an older mark that the inventory filed among the doubtful ones (ἄν near it)
         if beyond(a, b): w.append('words in another section')
         if slip(x, D, a, b): w.append('governor miscounted')
         if w: o[k] = w
     return o
 def slip(x, D, *A): return D is not None and any(not inf.governs(D[x['t']], inf_sec(x)[0] + n - 1) for z in A if z for n in z['g'][:1])   # the governing word is a particle, conjunction, article: a number miscounted
+def amiss(x, a, b, D):
+    """an older aci or nci that both readers have too: do the two and the data agree in all its words?"""
+    z = now(x, D); return any(a['m'] == b['m'] and q in z['m'] & a['m'] and (set(whole(x, a['w'], D)) != set(whole(x, b['w'], D)) or not same(x, whole(x, a['w'], D), z['w'][q])) for q in ('aci', 'nci'))
 def beyond(*A): return any(z['m'] - {'aci', 'nci'} and not z['w'] or z['m'] & {'aci', 'nci'} and not z['g'] or 'aci' in z['m'] and not z['w'] or not z['m'] and not z['g'] and z['f'] in ('S', 'C', 'O', 'E', 'F') for z in A)   # a mark without its words, or aci/nci without the governing word: they may stand beyond the cut of the section
 say = lambda z: f"{'+'.join(sorted(z['m'])) or '-'} {z['f']} {z['s']}{'' if z['sure'] == '1' else ' ?'}"
 full = lambda z: f"{say(z)} · words {','.join(map(str, z['w'])) or '-'} · governor {','.join(map(str, z['g'])) or '-'}{' · ' + z['note'] if z['note'] else ''}"
@@ -236,6 +240,9 @@ def old(DIR, texts, packs=3):
                 o.append(f"- [{x['id']}] {x['form']} · now: " + ('; '.join(f'{c} words {num(w)} governor {num(g)}' for c, w, g in m) or 'none'))
             open(f'{DIR}/r{k}p{p + 1}.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); key[k]['packs'].append(sum(l.startswith('- [') for l in o))
         print('reader', k, 'old marks', len(U_[k]), 'hidden', len(hid), 'wrong words', len(wrong), 'foils', len(fo), 'of them with a false mark', len(false), 'packages', key[k]['packs'])
+    calm = [x for x in foils if x['near'] and x['id'] not in allf]; key['settled'] = []
+    if not U_[1] and not U_[2]:   # no sheet, so no control for the third reader either: settled places without a mark, for a planted one
+        for x in random.Random(302).sample(calm, min(6, len(calm))): I[x['id']] = x; key['settled'].append(x['id'])
     json.dump(key, open(f'{DIR}/controls.json', 'w', encoding='utf8'), ensure_ascii=False); json.dump(sorted(allf), open(f'{DIR}/foils.json', 'w')); json.dump(I, open(f'{DIR}/old.json', 'w', encoding='utf8'), ensure_ascii=False)
 def oldload(DIR, verbose=True):
     """items, texts, answers {id: {1, 2}} with those of the earlier folders in the free columns, key; and what is wrong with the files"""
@@ -295,7 +302,7 @@ def oldcheck(DIR):
     W = olddiffer(I, D, A); print('old marks', sum(x['reg'][7] == 'marked before' for x in I.values()), 'for the third reader', len(W), dict(collections.Counter(z for v in W.values() for z in v))); return len(bad)
 def oldthird(DIR):
     I, D, A, N, key, bad = oldload(DIR); W = olddiffer(I, D, A); rnd = random.Random(8); ok_ = [i for i, x in I.items() if W and x['reg'][7] == 'marked before' and i not in W and site(x) == {'aci'}]; P1 = rnd.sample(ok_, min(6, len(ok_)))
-    p2 = [i for i in key['1']['false'] + key['2']['false'] if not any('aci' in N[k].get(i, {'m': ()})['m'] for k in (1, 2))]; P2 = rnd.sample(p2, min(6, len(p2))); json.dump({'P1': P1, 'P2': P2}, open(f'{DIR}/controls_third.json', 'w')); o, last = [], None; order = list(D)
+    p2 = [i for i in key['1']['false'] + key['2']['false'] + (key.get('settled', []) if W else []) if not any('aci' in N[k].get(i, {'m': ()})['m'] for k in (1, 2))]; P2 = rnd.sample(p2, min(6, len(p2))); json.dump({'P1': P1, 'P2': P2}, open(f'{DIR}/controls_third.json', 'w')); o, last = [], None; order = list(D)
     for i in sorted([*W, *P1, *P2], key=lambda i: (order.index(I[i]['t']), I[i]['i'])):
         x = I[i]; lo = inf_sec(x)[0]
         if (x['t'], x['sec']) != last: last = (x['t'], x['sec']); o.append(f"\n## {x['t']}.{x['sec']}\n" + numbered(D[x['t']], x['sec']))

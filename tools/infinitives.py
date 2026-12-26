@@ -21,7 +21,7 @@ def sections(d): return {f'{p[0]}.{s[0]}': (s[2][0] - 1, s[2][1]) for p in d['pa
 def books():
     """{text: (book number, folder of the answers)}, {answer file: hash}"""
     L = [l.rstrip('\n').split('\t') for l in open(BOOKS, encoding='utf8') if l.strip() and l[0] != '#']; return {r[1]: (r[2], r[3]) for r in L if r[0] == 'book'}, {r[1]: r[2] for r in L if r[0] == 'file'}
-COMPLETE = {'anabasis': 7, 'crito': 1}   # works whose infinitives are all done, and the number of their books: the third anchor, for a book gone from the register and from the list at once
+COMPLETE = {'anabasis': 7, 'crito': 1, 'euthyphro': 1}   # works whose infinitives are all done, and the number of their books: the third anchor, for a book gone from the register and from the list at once
 def required(): return [f'{w}-{k}' if n > 1 else w for w, n in COMPLETE.items() for k in range(1, n + 1)]
 def missing(rows, bk, req=()):
     have = {r[0] for r in rows}; return [('a finished book has no lines in the register', t) for t in bk if t not in have] + [('not in the list of finished books', t) for t in sorted(have - set(bk))] + [('a book of a complete work is gone from the list of finished books', t) for t in req if t not in bk]
@@ -90,6 +90,9 @@ def decided(kept, *k):
     if k in kept: USED.add(k)
     return k in kept
 def idle(kept, texts): return [('a decision of infinitives_decisions.tsv that nothing needs', *k) for k in kept if k[0] in texts and k not in USED]
+def loose(d, js):
+    """the words without an adverb that qualifies a participle (τοὺς ἄνω ὄντας, τὰ νῦν πεπραγμένα): readers take it in or leave it out, neither is an error, so it is not compared"""
+    par = lambda j: d['P'][d['W'][j][2]][0] if d['W'][j][2] is not None else ''; return {j for j in js if not (par(j).startswith('adverb') and any(k in js and 'participle' in par(k) for k in (j + 1, j + 2)))}
 def governs(d, j):
     """can this word govern an infinitive at all? A number one too high or too low mostly falls on a word that cannot"""
     w = d['W'][j]; return w[2] is not None and not d['P'][w[2]][0].startswith(('particle', 'conjunction', 'preposition', 'definite')) and d['L'][w[1]][0] not in ('οὐ', 'μή', 'ὁ')
@@ -128,10 +131,10 @@ def composition(texts, extra=None, bk=None, kept=None):
         for _, c, m, _ in [c for c in d['C'] if c[0] == i and c[1] in ('aci', 'nci')]:
             has_ = [set(rule(d, v[n][1])) for n in (3, 1, 2) if n in v and c in v[n][0]]; w = lambda js: ' '.join(d['W'][j][0] for j in sorted(js)); key = (t, sec, name(d, t, sec, i), c, w(m))
             if 3 in v and c in v[3][0]: want = has_[0]
-            elif len(has_) == 2 and 3 not in v: want = has_[0] if has_[0] == has_[1] else None
+            elif len(has_) == 2 and 3 not in v: want = has_[0] if loose(d, has_[0]) == loose(d, has_[1]) else None
             else: continue   # one reader only, or the third refused: the mark itself is the question, not its words
             here = lambda js: {j for j in js if S[t][sec][0] <= j < S[t][sec][1]}; m_ = {j for j in m if d['L'][d['W'][j][1]][0] != 'ἄν'}
-            if want is not None and want == (m_ if want != here(want) else here(m_)): continue   # words of another section count when the readers named any (before the Crito they could not)
+            if want is not None and loose(d, want) == loose(d, m_ if want != here(want) else here(m_)): continue   # words of another section count when the readers named any (before the Crito they could not)
             if key in kept: used.add(key); continue
             bad.append(('the words of the mark are not those the readers settled', *key[:4], w(m), w(want) if want is not None else 'the two readers differ: ' + ' | '.join(map(w, has_))))
     return bad + [('an exception of infinitives_words.tsv that nothing needs', *k) for k in kept if k[0] in texts and k not in used]
