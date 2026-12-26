@@ -9,7 +9,7 @@ usage: infinitives_pack.py pack DIR TEXT…        DIR/inv.json, controls.json, 
        infinitives_pack.py take DIR              lines for tools/infinitives.tsv and tools/mark_fixes.tsv (DIR/reg.tsv, DIR/fix.tsv; DIR/open.tsv: id, the two readings and, where the word has two marks, the open one; DIR/decide.tsv: id, marks, reason and, if they change, subject, words and governor, where the coordinator decides by hand); nothing in the repository is written
        infinitives_pack.py stat DIR              the numbers
        infinitives_pack.py audit DIR TEXT…       sheets for independent auditors (DIR/auN; their task: tools/stages/infinitives_charmides_meno_2/AUDIT.md); audited DIR: their findings
-       infinitives_pack.py old DIR TEXT…         sheets for marks that stood before and lack a reader; oldcheck, oldthird, oldtake DIR: as check, third, take
+       infinitives_pack.py old DIR TEXT…         sheets for marks that stood before and lack a reader; oldcheck, oldthird, oldtake DIR: as check, third, take (its false marks are the nearest object, not twins of true ones as in pack)
 Order for a new work: pack, check, third, take, lines into the register and mark_fixes.tsv, `book` lines into infinitives_books.tsv; then old … oldtake for the older marks. Until that is done, `fit` of tools/infinitives.py names every older mark whose function is not known: the work is not finished and does not belong in COMPLETE.
 The tree: env GLAUX (folder of the XML files; which file and book, says tools/roles.py). The sheets and the seeds are the same on every run with the same data."""
 import ast, collections, difflib, json, math, os, random, re, sys, unicodedata as U
@@ -180,17 +180,18 @@ def pack(DIR, books):
     void = [(r, z) for r in (1, 2) for z in ('hidden', 'wrong', 'false') if not K[r][z]]; bare = [(r, p) for r in (1, 2) for p, secs in enumerate(parts, 1) if not any((x['t'], x['sec']) in secs and x['id'] in {i for z in K[r].values() for i in z} for x in I)]
     if void or bare: print('NO CONTROLS of this kind (reader, kind):', void, '· packages without any (reader, package):', bare, '· say so in the report')
     tame = [(r, p) for r in (1, 2) for p, secs in enumerate(parts, 1) if (r, p) not in bare and not any((x['t'], x['sec']) in secs and x['id'] in {*K[r]['wrong'], *K[r]['false']} for x in I)]
+    print('false marks wanted and found (reader):', {r: (round((15 + 9) * max(1, len(parts) / 4)), len(K[r]['false'])) for r in (1, 2)}, 'wrong words:', {r: (round(8 * max(1, len(parts) / 4)), len(K[r]['wrong'])) for r in (1, 2)}, '· fewer where no true mark has a twin: say so in the report')
     if tame: print('packages without a false or wrong mark (reader, package):', tame, '· say so in the report')
-    json.dump(key, open(f'{DIR}/controls.json', 'w', encoding='utf8'), ensure_ascii=False); guard(DIR)
+    json.dump(key, open(f'{DIR}/controls.json', 'w', encoding='utf8'), ensure_ascii=False); guard(DIR, [f'r{r}p{p}.md' for r in (1, 2) for p in range(1, len(parts) + 1)])
 NUM = r'(?<!\d)-?\d+'   # 3,5,0,-1
 def near_by(x, n): S = inf_sec(x); return n > -FAR and n <= len(S) + FAR and 0 <= S[0] + n - 1 < max(b for _, b in _D[x['t']].values())   # a word that a reader may name: of the section, or close to it
 def line(f):
     f = f + [''] * (8 - len(f)); num = lambda s: [int(z) for z in re.findall(NUM, s)] if re.fullmatch(r'-?|-?\d+([ ,]+-?\d+)*', s.strip()) else [10 ** 6]   # a range or a typographic minus: refused as a word that is not there
     return dict(m=frozenset() if f[1] == '-' else frozenset(f[1].split('+')), f=f[2], s=f[3] or '-', w=num(f[4]), g=num(f[5]), sure=f[6], note=f[7])
 def rd(p): return [l.rstrip('\n').split('\t') for l in open(p, encoding='utf8') if l.strip()] if os.path.exists(p) else []
-def guard(DIR):
-    """every sheet of the folder against the text of the site (tools/sheet_guard.py): when it is made, and when the answers are read"""
-    sheet_guard.stop(sorted(f'{DIR}/{f}' for f in os.listdir(DIR) if re.fullmatch(r'r\dp\d+\.md', f) or f == 'third.md' and open(f'{DIR}/{f}', encoding='utf8').read().strip()))   # no question for the third reader: an empty sheet
+def guard(DIR, made=()):
+    """made: sheets that were just written, they are compared with the text of the site and sealed (tools/sheet_guard.py); without it: the sheets are still those that were made"""
+    sheet_guard.seal(DIR, [x for x in made if open(f'{DIR}/{x}', encoding='utf8').read().strip()]) if made else sheet_guard.sealed(DIR)   # no question for the third reader: an empty sheet
 def audit(DIR, books, parts=3):
     """sheets for independent auditors: DIR/auN with every section, its infinitives as the site has them now, the rule, the open places, the hints of the program"""
     E = open(os.path.join(R, 'EDITORIAL.md'), encoding='utf8').read().split('\n'); a = next(i for i, l in enumerate(E) if l.startswith('14. **Infinitives')); b = next(i for i in range(a + 1, len(E)) if E[i][:1] != ' '); n = 0; O = rd(os.path.join(R, 'tools', 'open_readings.tsv')); every = inf.lines()
@@ -206,10 +207,10 @@ def audit(DIR, books, parts=3):
             put = lambda f, v: open(f'{F}/{f}', 'w', encoding='utf8').write('\n'.join(v) + '\n')
             put('lines.md', o); put('RULES.md', E[a:b]); put('open.tsv', ['\t'.join(f) for f in O if f[0].split(' ')[0] == t and f[0].split(' ')[1] in ss]); put('suspects.txt', ['\t'.join(map(str, x)) for x in X if x[2] in ss])
             print(F, ss[0], ss[-1], sum(l.startswith('- ') for l in o))
-    audited(DIR, False)
+    sheet_guard.seal(DIR, [f'au{k}/lines.md' for k in range(1, n + 1)])
 def audited(DIR, answers=True):
     """the sheets of the auditors against the text, before they are given out and before a finding is read"""
-    A = sorted(f for f in os.listdir(DIR) if re.fullmatch(r'au\d+', f)); sheet_guard.stop([f'{DIR}/{f}/lines.md' for f in A])
+    A = sorted(f for f in os.listdir(DIR) if re.fullmatch(r'au\d+', f)); sheet_guard.sealed(DIR)
     if answers: [print(f, *r, sep='\t') for f in A for r in rd(f'{DIR}/{f}/findings.tsv')]
 def answers(DIR, by, verbose=True):
     guard(DIR)
@@ -254,7 +255,7 @@ def settled(by, D, A=None, key=None, T=()):
     for i, x in by.items():
         d = D[x['t']]; m = K.get((x['t'], x['sec'], inf.name(d, x['t'], x['sec'], x['i']))); q = {SHORT.get(c[1], c[1]) for c in x['marks']}
         else_ = lambda c: A is None or i in T and c in T[i]['m'] or any(i in A[r] and i not in key[str(r)]['false'] and c in A[r][i]['m'] for r in (1, 2)) or any(k[:4] == (x['t'], x['sec'], inf.name(d, x['t'], x['sec'], x['i']), 'code') for k in inf.decisions())
-        if m is not None and (q - m or not q and x.get('fk') and x['fk'][0] in m and else_(x['fk'][0])): o[i] = 'the key was wrong'   # an old mark that was wrong, or a "false" one that is right
+        if m is not None and (q - m or not q and x.get('fk') and x['fk'][0] in m and else_(x['fk'][0]) or key and any(i in key[str(r)].get('wrong', ()) for r in (1, 2)) and x.get('near') and any(set(x['near']) <= set(c[2]) for c in d['C'] if c[0] == x['i'] and c[1] == 'aci')): o[i] = 'the key was wrong'   # an old mark that was wrong, or a "false" one that is right
     return o
 def tally(v, U):
     """a control in two counts: as answered, and without the open and doubtful places. {id: held} -> text"""
@@ -305,7 +306,7 @@ def third(DIR):
         if k in P1 + P2:   # one of the two answers is changed, the other stays as it is: as in a true difference
             z = dict(A[1][k], note='', **(dict(m=frozenset(), s='same', w=[]) if k in P1 else dict(m=frozenset({'aci'}), s='acc', w=[j - lo + 1 for j in ob(k) if j >= lo]))); a, b = (full(z), full(A[2][k])) if rnd.random() < .5 else (full(A[1][k]), full(z))
         o.append(f"- [{k}] {x['form']}\n    A: {a}\n    B: {b}")
-    open(f'{DIR}/third.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); guard(DIR); print('for the third reader', len(W), 'and planted', len(P1) + len(P2), dict(collections.Counter(z for v in W.values() for z in v)))
+    open(f'{DIR}/third.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); guard(DIR, ['third.md']); print('for the third reader', len(W), 'and planted', len(P1) + len(P2), dict(collections.Counter(z for v in W.values() for z in v)))
 def planted(DIR, P, T, A):
     """the planted answers of the third reader, true marks shown as missing and false ones shown as agreed"""
     B = {1: {}, 2: {}}
@@ -388,7 +389,7 @@ def old(DIR, texts, packs=3):
     calm = [x for x in foils if x['near'] and x['id'] not in allf]; key['settled'] = []
     if not U_[1] and not U_[2]:   # no sheet, so no control for the third reader either: settled places without a mark, for a planted one
         for x in random.Random(302).sample(calm, min(6, len(calm))): I[x['id']] = x; key['settled'].append(x['id'])
-    guard(DIR); json.dump(key, open(f'{DIR}/controls.json', 'w', encoding='utf8'), ensure_ascii=False); json.dump(sorted(allf), open(f'{DIR}/foils.json', 'w')); json.dump(I, open(f'{DIR}/old.json', 'w', encoding='utf8'), ensure_ascii=False)
+    guard(DIR, [f'r{r}p{p + 1}.md' for r in (1, 2) for p in range(len(key[r]['packs']))]) if key[1]['packs'] or key[2]['packs'] else json.dump({}, open(f'{DIR}/sheets.json', 'w')); json.dump(key, open(f'{DIR}/controls.json', 'w', encoding='utf8'), ensure_ascii=False); json.dump(sorted(allf), open(f'{DIR}/foils.json', 'w')); json.dump(I, open(f'{DIR}/old.json', 'w', encoding='utf8'), ensure_ascii=False)
 def oldload(DIR, verbose=True):
     guard(DIR)
     """items, texts, answers {id: {1, 2}} with those of the earlier folders in the free columns, key; and what is wrong with the files"""
@@ -461,7 +462,7 @@ def oldthird(DIR):
         elif i in P2: q_ = next((N[k][i] for k in (1, 2) if i in N[k]), dict(m=frozenset(), f=x['reg'][4], s=x['reg'][5], g=[j - lo + 1 for j in verb_near(x, D)], w=[], sure='1', note='')); w = [j - lo + 1 for j in x['near']]; s_ = f"aci words {','.join(map(str, w))} governor {','.join(map(str, q_['g'])) or '-'}"; z_ = dict(q_, m=frozenset({'aci'}), s='acc', w=w, note=''); a, b = (full(z_), full(q_)) if rnd.random() < .5 else (full(q_), full(z_))
         else: a, b = full(A[i][1]), full(A[i][2])
         o.append(f"- [{i}] {x['form']}\n    data: {s_}\n    A: {a}\n    B: {b}")
-    open(f'{DIR}/third.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); guard(DIR); print('for the third reader', len(W), 'and planted', len(P1) + len(P2))
+    open(f'{DIR}/third.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); guard(DIR, ['third.md']); print('for the third reader', len(W), 'and planted', len(P1) + len(P2))
 def oldtake(DIR, date):
     """new lines of the register for the older marks (DIR/oldreg.tsv: the three first fields find the line) and lines for mark_fixes.tsv (DIR/oldfix.tsv). What the third reader changes in a mark is printed; DIR/open.tsv and DIR/decide.tsv as with take"""
     I, D, A, N, key, bad = oldload(DIR); W = olddiffer(I, D, A)

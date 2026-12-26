@@ -2,10 +2,11 @@
 """Is the Greek of a sheet for readers or auditors that of the site? A sheet is made by a program and then lies in a folder: a careless command can change it (Meno 91.3, 26 December 2026: λάβοι became μανία
 in the sheet of an auditor, who then reported a fault in the text). Here every Greek word of a sheet is compared with data/TEXT.json, when the sheet is made, before it is given out, and when the answer comes back.
 usage: sheet_guard.py [--text TEXT] SHEET.md…            exit 1 and one line for each difference
+A sheet made by a program is sealed too (seal, sealed): its hash is kept, so that nothing in it can change, words, numbers, items, sections or punctuation.
 What is compared, by the headings "## TEXT.SECTION" or "## N. TEXT SECTION …": the text of the section must stand there whole and unchanged, words, accents and capitals; what stands before and after it
-("before: …", "after: …") must be a passage of the same text; in a list line "- [id] FORM" the form must be the word that the id names, in "- FORM | mark: words ← word | …" every form must be a word of the section
+("before: …", "after: …") must be the words that adjoin the section; a number after a word (WORD/12) must be its number; in a list line "- [id] FORM" the form must be the word that the id names, in "- FORM | mark: words ← word | …" every form must be a word of the section
 or of FORM@SECTION. Notes and the answers of readers ("note:", "A:", "B:") are free. A sheet without a single heading, or a heading whose text or section does not exist, is an error, never "nothing to compare"."""
-import functools, os, re, sys, unicodedata
+import functools, hashlib, json, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import infinitives as inf
 G = r"[Ͱ-Ͽἀ-῿̀-ͯ’ʼ]"; nfc = lambda s: unicodedata.normalize('NFC', s).replace('ʼ', '’')
 letters = lambda s: ''.join(re.findall(G, nfc(s))).replace(';', '').replace('·', '')
@@ -18,7 +19,7 @@ def forms(t, sec):
     S, W, _, _ = text(t); return set(W[slice(*S[sec])]) if sec in S else set()
 def check(sheet, name='', of=None):
     """[what differs]; sheet: the words of the file; of: the text of headings that name the section alone"""
-    bad = []; at = None; n = 0; seen = {}
+    bad = []; at = None; n = 0; seen = {}; ends = {}
     for k, l in enumerate(sheet.split('\n'), 1):
         no = lambda why, *x: bad.append((name, k, *(at or ()), why, *x)); m = HEAD.match(l)
         if l.startswith('#'):
@@ -30,6 +31,7 @@ def check(sheet, name='', of=None):
                 else: seen.setdefault((at, k), False); now = (at, k)
             elif l.startswith('## '): at = None; bad.append((name, k, 'a heading without text and section', l[:60]))
             continue
+        if at and l.startswith(('(before', '(after')): ends.setdefault(now, set()).add(l[1:3])
         if not at or not re.search(G, l): continue
         S, W, whole, own = text(at[0]); t = at[0]
         if re.match(r'\s*[AB]: |Question: ', l): continue   # the answers of two readers, a question
@@ -46,13 +48,22 @@ def check(sheet, name='', of=None):
                 for w in re.findall(rf'({G}+)(?:#\d+)?(?:@(\d+\.\d+))?', nfc(x)):
                     if w[0] not in (forms(t, w[1]) if w[1] else near) and not any(w[0] in forms(t, q) for q in _next(t, at[1])): no('a form that the text does not have there', w[0])
             continue
+        a, b = S[at[1]]
+        for w, k_ in re.findall(rf'(\S*{G})[⟩\]†]*/(-?\d+)', l):   # a word with its number: readers answer by the number
+            j = a + int(k_) - 1; w = ''.join(re.findall(G, nfc(w)))
+            if not 0 <= j < len(W) or w != letters(W[j]) and not w.endswith(letters(W[j])[1:]): no('a number that is not that of the word', f'{w}/{k_}')
         body = re.sub(r'/-?\d+', '', l).replace('**', ''); free = re.match(r'\((before|after)', body)
+        if free:
+            p = letters(body[7:]); q = letters(''.join(W[max(0, a - 80):a] if free.group(1) == 'before' else W[b:b + 80]))
+            if not (q.endswith(p) if free.group(1) == 'before' else q.startswith(p)): no(f'not the words {free.group(1)} the section', p[:30])
+            continue
         for p in re.split(r'…|\(before:|\(after:', body):
             p = letters(p)
             if p and not any(p in z for z in whole): no('no passage of the text', nearest(p, whole))
-        if not free and any(letters(body) == z for z in own[at[1]]): seen[now] = True
+        if any(letters(body) == z for z in own[at[1]]): seen[now] = True
     for (a, k), y in seen.items():
         if not y: bad.append((name, k, *a, 'the text of the section does not stand there whole'))
+    bad += [(name, k, *a, 'the words before or after the section are missing') for (a, k), z in ends.items() if len(z) < 2]
     if not n: bad.append((name, 'no section named: nothing could be compared'))
     return bad
 def _next(t, s): K = list(text(t)[0]); i = K.index(s); return K[max(0, i - 1):i + 2]
@@ -63,6 +74,18 @@ def nearest(p, whole):
         mid = (lo + hi + 1) // 2; lo, hi = (mid, hi) if p[:mid] in z else (lo, mid - 1)
     return f'… {p[max(0, lo - 12):lo]}|{p[lo:lo + 14]} …'
 def files(paths, of=None): return [y for p in paths for y in check(open(p, encoding='utf8').read(), os.path.basename(p), of)]
+def seal(DIR, names):
+    """when sheets are made: their Greek is compared, and their hashes are kept in DIR/sheets.json"""
+    stop([os.path.join(DIR, x) for x in names]); p = os.path.join(DIR, 'sheets.json'); old = json.load(open(p, encoding='utf8')) if os.path.exists(p) else {}
+    json.dump({**old, **{x: sha(os.path.join(DIR, x)) for x in names}}, open(p, 'w', encoding='utf8'), indent=0)
+def sealed(DIR):
+    """before a sheet is given out or an answer is read: every sheet is byte for byte the one that was made, none is missing; then the Greek once more, against the site of now"""
+    p = os.path.join(DIR, 'sheets.json')
+    if not os.path.exists(p): sys.exit(f'{p} is missing: nobody knows whether the sheets are those that were made')
+    K = json.load(open(p, encoding='utf8')); b = [x for x, h in K.items() if not os.path.exists(os.path.join(DIR, x)) or sha(os.path.join(DIR, x)) != h]
+    if b: sys.exit(f'a sheet is not the one that was made: {", ".join(b)}. The Greek of a sheet that was changed is not that of the site until it is made again')
+    stop([os.path.join(DIR, x) for x in K])
+sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 def stop(paths, of=None):
     """for the programs that make sheets or take answers"""
     b = files(paths, of)

@@ -203,28 +203,31 @@ def journal(rows, fixes=None, opened=None):
     for f in opened:
         if f[4].strip() == f[5].strip(): bad.append(('the same reading twice', *f[:2]))
         v = [z for w in f[1].split() for z in at_.get((f[0], w), ())]
-        if v and re.match(r'(the )?mark .*certain', f[6]) and set(v) == {'open'}: bad.append(('open_readings.tsv has a certain mark, the register an open place', *f[:2]))
+        if v and set(v) == {'open'} and not f[6].startswith(('no infinitive mark', 'no syntax mark', 'only the mark')): bad.append(('open_readings.tsv has a certain mark, the register an open place', *f[:2]))
         if v and f[6].startswith(('no infinitive mark', 'no syntax mark')) and 'either case' not in f[6] and 'open' not in v: bad.append(('open_readings.tsv leaves it open, the register does not', *f[:2]))
     return bad
 def tallies(rows):
     """{text: its numbers in words}: how many infinitives of each status, how many with a third answer, with a note"""
     o = {}
     for t in dict.fromkeys(r[0] for r in rows):
-        v = [r for r in rows if r[0] == t]; c = collections.Counter(r[7] for r in v); o[t] = ' · '.join([f'{k} {c[k]}' for k in sorted(ST) if c[k]] + [f'third {sum(bool(r[10]) for r in v)}', f'notes {sum(bool(r[11].strip()) for r in v)}'])
+        v = [r for r in rows if r[0] == t]; c = collections.Counter(r[7] for r in v); o[t] = ' · '.join([f'{k} {c[k]}' for k in sorted(ST) if c[k]] + [f'third {sum(bool(r[10]) for r in v)}', f'notes {sum(bool(r[11].strip()) for r in v)}', hashlib.sha256('\n'.join('\t'.join((*r[1:3], r[7], r[11])) for r in v).encode()).hexdigest()[:10]])
     return o
 def counted(rows, said=None):
-    """the numbers written down for each book (infinitives_books.tsv, `count`, by --count) are those of the register: a status, a third answer or a note that changes in silence changes them"""
+    """the numbers written down for each book (infinitives_books.tsv, `count`, by --count) are those of the register: a status, a third answer or a note that changes in silence changes them, or the hash of statuses and notes at the end"""
     said = {r[1]: r[2] for r in (l.rstrip('\n').split('\t') for l in open(BOOKS, encoding='utf8')) if r[0] == 'count'} if said is None else said; now = tallies(rows)
     return [('the numbers of the register are not those written down (if the change is meant: infinitives.py --count)', t, now.get(t, 'none'), said.get(t, 'none')) for t in sorted({*now, *said}) if now.get(t) != said.get(t)]
 def evidence(rows, bk, texts, root=None):
     """the files beside the answers: none is empty that said something, controls have their false marks, an open place stands in open.tsv of its folder"""
     root = root or os.path.join(R, 'tools', 'stages'); bad = []; one_ = {}
     for t, (_, f) in bk.items(): one_.setdefault(f, []).append(t)
+    bad += [('an empty file among the evidence', x) for x in (books()[1] if root == os.path.join(R, 'tools', 'stages') else ()) if os.path.getsize(os.path.join(root, x)) < 2]
     for f, T in one_.items():
         rd = lambda x: open(os.path.join(root, f, x), encoding='utf8').read(); has = lambda x: os.path.exists(os.path.join(root, f, x))
         bad += [('an empty file among the evidence', f, x) for x in on_disk(f) if has(x) and not rd(x).strip()]
         if has('controls.json'):
             K = json.loads(rd('controls.json')); bad += [('controls without a false mark', f, r) for r in '12' if isinstance(K, dict) and isinstance(K.get(r), dict) and 'false' in K[r] and not K[r]['false']]
+        if f in LISTED:
+            K = json.loads(rd('controls.json')); bad += [('controls without a reader or a kind', f, r, q) for r in '12' for q in ('hidden', 'wrong', 'false', 'shown') if not K.get(r, {}).get(q)]
         if has('open.tsv') and f in LISTED:
             ids = {l.split('\t')[0] for l in rd('open.tsv').split('\n')}
             for r in rows:
