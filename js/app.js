@@ -74,7 +74,7 @@ const TEXTS = [
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1879)', ru: 'Русский — В. Н. Карпов (1879)', ka: 'რუსული — ვ. კარპოვი (1879)' },
     ru2Label: { en: 'Russian (experimental)', ru: 'Русский (экспериментальный)', ka: 'რუსული (ექსპერიმენტული)' } },
-  { id: 'sophist', vase: { at: 216, steps: 624 }, enLabel: { en: 'English — H. N. Fowler (1921)', ru: 'Английский — Г. Н. Фаулер (1921)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1921)' }, file: 'data/sophist.json', range: '216a–268d', gr: 'Σοφιστής', title: { en: 'Sophist', ru: 'Софист', ka: 'სოფისტი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
+  { id: 'sophist', vase: true, enLabel: { en: 'English — H. N. Fowler (1921)', ru: 'Английский — Г. Н. Фаулер (1921)', ka: 'ინგლისური — ჰ. ნ. ფაულერი (1921)' }, file: 'data/sophist.json', range: '216a–268d', gr: 'Σοφιστής', title: { en: 'Sophist', ru: 'Софист', ka: 'სოფისტი' }, author: { en: 'Plato', ru: 'Платон', ka: 'პლატონი' },
     unit: { en: 'Stephanus page', ru: 'страница Стефана', ka: 'სტეფანუსის გვერდი' },
     kaLabel: { en: 'Georgian (experimental)', ru: 'Грузинский (экспериментальный)', ka: 'ქართული (ექსპერიმენტული)' },
     ruLabel: { en: 'Russian — V. N. Karpov (1879)', ru: 'Русский — В. Н. Карпов (1879)', ka: 'რუსული — ვ. კარპოვი (1879)' },
@@ -306,13 +306,23 @@ function library() {
 }
 
 // ---------- reader ----------
-// ---------- the dialogue as a vase painting: a turning amphora above the text (js/amphora.js) leads to vase/<text>.html ----------
-const VASE = {
-  en: ['Read the dialogue as a vase painting', n => `The whole dialogue in ${n} painted scenes, with the Greek text, word cards and translation`],
-  ru: ['Прочитать диалог в формате вазописи', n => `Весь диалог в ${n} рисованных шагах, с греческим текстом, карточками слов и переводом`],
-  ka: ['წაიკითხეთ დიალოგი ლარნაკის მხატვრობის სახით', n => `მთელი დიალოგი ${n} დახატულ ნაბიჯად, ბერძნული ტექსტით, სიტყვების ბარათებითა და თარგმანით`] };
-const vaseHTML = x => { const V = VASE[S.lang] || VASE.en;
-  return `<div class="wrap"><a class="vase${page === x.vase.at ? '' : ' small'}" href="vase/${x.id}.html#${page}"><canvas data-skin="img/vase/${x.id}.webp?v=v1" width="300" height="400" aria-hidden="true"></canvas><span><b>${esc(V[0])}</b><small>${esc(V[1](x.vase.steps))}</small></span></a></div>`; };
+// ---------- the dialogue as a vase painting (vase/<text>.html): a small turning amphora (js/amphora.js) in the top bar, left of the
+// language switcher, shown only inside a text with `vase` in TEXTS; it opens the vase painting at the page being read.
+// If the amphora cannot be painted (its program or its picture did not arrive), a plain outline of it stands there instead (.plain).
+const VASE = { en: 'Read the dialogue as a vase painting', ru: 'Прочитать диалог в формате вазописи', ka: 'წაიკითხეთ დიალოგი ლარნაკის მხატვრობის სახით' };
+function vaseSwitch() {
+  const x = text && text.vase ? text : null; let a = document.querySelector('.top .vasesw');
+  if (a && (!x || a.dataset.id !== x.id)) { a.remove(); a = null; }
+  if (!x) return;
+  if (!a) {
+    a = document.createElement('a'); a.className = 'vasesw'; a.dataset.id = x.id;
+    a.innerHTML = `<canvas data-skin="img/vase/${x.id}.webp?v=v1" width="150" height="200" aria-hidden="true"></canvas>`;
+    document.querySelector('.top .lang').before(a);
+    const cv = a.firstChild, plain = () => { let ok = 0; try { ok = cv.getContext('2d').getImageData(cv.width >> 1, cv.height >> 1, 1, 1).data[3]; } catch (e) {} a.classList.toggle('plain', !ok); };
+    if (window.amphora) amphora(cv).then(plain, plain); else plain();
+  }
+  const V = VASE[S.lang] || VASE.en; a.href = `vase/${x.id}.html#${page}`; a.title = V; a.setAttribute('aria-label', V);
+}
 
 async function reader(id, b, pg) {
   const x = TEXTS.find(a => a.id === id && ready(a));
@@ -353,11 +363,9 @@ async function reader(id, b, pg) {
         </div>
       </div>
     </div></div>
-    ${x.vase ? vaseHTML(x) : ''}
     <main class="read wrap ptc-${S.ptc} inf-${S.inf}${S.nocol ? ' nocol' : ''}" id="text" style="--fs:${S.fs}"></main>`;
   $('tr').value = (S.tr === 'ru' && !hasRu) || (S.tr === 'en' && !hasEn) || (S.tr === 'ka' && !hasKa) ? 'none' : S.tr === 'ru2' && !hasRu2 ? (hasRu ? 'ru' : 'none') : S.tr;
   renderText();
-  if (x.vase && window.amphora) amphora(document.querySelector('.vase canvas'));
   document.querySelectorAll('.pages [aria-current=true]').forEach(c => c.scrollIntoView({ inline: 'center', block: 'nearest' }));
   bmButton();
   if (bmJump) { bmJump = false; if (bmHere()) bmScrollSoon(); }
@@ -378,7 +386,7 @@ const bmList = () => Object.values(S.bms).map(m => [TEXTS.find(a => a.id === m.i
 const bmHere = () => { const m = bmOf(); return !!(m && (m.book || null) === (book || null) && String(m.page) === String(page)); };
 const barBottom = () => { const b = document.querySelector('.bar'); return b && getComputedStyle(b).position === 'sticky' ? Math.max(0, b.getBoundingClientRect().bottom) : 0; };
 function bmButton() {
-  const b = $('bm'); b.hidden = !text; document.body.classList.toggle('reading', !!text); bmPlace(); ornLater();
+  const b = $('bm'); b.hidden = !text; document.body.classList.toggle('reading', !!text); vaseSwitch(); bmPlace(); ornLater();
   b.setAttribute('aria-pressed', bmHere()); b.title = t().bm; b.setAttribute('aria-label', t().bm);
   document.querySelectorAll('.sec.bmk').forEach(e => e.classList.remove('bmk'));
   if (bmHere()) { const e = $('s' + bmOf().key); if (e) e.classList.add('bmk'); }
