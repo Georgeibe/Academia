@@ -364,4 +364,23 @@ with tempfile.TemporaryDirectory() as tmp:
 with tempfile.TemporaryDirectory() as tmp:
     CY = [f'cyropaedia-{k_}' for k_ in (1, 2, 3, 4)]; pk._D.clear(); told = run(pk.pack, tmp, CY); kc = json.load(open(os.path.join(tmp, 'controls.json'))); np_ = len(kc['1']['packs']); ids_ = [set(re.findall(r'^- \[(.*?)\]', open(os.path.join(tmp, f'r1p{p_}.md'), encoding='utf8').read(), re.M)) for p_ in range(1, np_ + 1)]; c1 = {*kc['1']['hidden'], *kc['1']['wrong'], *kc['1']['false']}
     ok(f'a large work: {np_} packages, {len(c1)} controls, none without', np_ > 12 and all(v & c1 for v in ids_) and 'NO CONTROLS' not in told and len(kc['1']['false']) >= 12)
+# the journal: a status is backed by its line, an open place cannot be closed in silence (review of the Charmides and Meno)
+import copy as cp_
+J_ = lambda R, **k: inf.journal(R, **k); ok('the journal of the real register', J_(L) == [])
+xo_ = next(k_ for k_, r in enumerate(L) if r[:3] == ['meno', '84.3', 'λέγειν']); no_ = lambda k_, *v: L[:k_] + [[*L[k_][:7], v[0], *L[k_][8:11], *v[1:]]] + L[k_ + 1:]
+ok('an open place closed in silence', has(J_(no_(xo_, 'no mark', '')), 'open_readings.tsv leaves it open')); xt_ = next(k_ for k_, r in enumerate(L) if r[7] == 'taken out')
+ok('taken out without a line that says so', has(J_(L, fixes={}), 'taken out without')); ok('added without a line that enters it', has(J_(L, fixes={}), 'added without'))
+ok('two readings that are one', has(J_(L, opened=[['meno 84.3', 'λέγειν', 'x', 'q', 'the same', 'the same', 'no infinitive mark', 'w', 'd']]), 'the same reading twice')); ok('a mark twice', has(P(rows(), [A, A, N]), 'the same mark twice'))
+# controls that a reader accepted: a third reader sees them; without him the register cannot excuse the reader
+xk_ = dict(id='k', t='charmides', sec='169.3', i=inf.one(T['charmides']['W'], *inf.sections(T['charmides'])['169.3'], 'εἶναι'), marks=[], cls='N', fk=['nci', [], []], sbj=[], obj=[], form='εἶναι', reg=['charmides', '169.3', 'εἶναι'])
+zk_ = lambda m: dict(m=frozenset(m), f='O', s='nomp', w=[], g=[1], sure='1', note=''); AK_ = {1: {'k': zk_({'nci'})}, 2: {'k': zk_({'nci'})}}; KK_ = {str(r): dict(hidden=[], wrong=[], false={'k': 'nci'}, shown=[]) for r in (1, 2)}
+ok('verdicts: an accepted false mark is not held, a refused one is', pk.verdicts({'k': xk_}, AK_, KK_)[1, 'false'] == {'k': False} and pk.verdicts({'k': xk_}, {1: {'k': zk_(())}, 2: {}}, KK_)[1, 'false'] == {'k': True})
+ok('... and it goes to the third reader', pk.misled({'k': xk_}, AK_, KK_) == {'k'}); ok('... nobody but a third reader or a decision makes a false mark a right one', 'k' not in pk.settled({'k': xk_}, T, AK_, KK_) and pk.settled({'k': xk_}, T, AK_, KK_, {'k': zk_({'nci'})}) == {'k': 'the key was wrong'} and pk.settled({'k': xk_}, T, {1: AK_[1], 2: {'k': zk_({'nci'})}}, {'1': KK_['1'], '2': dict(KK_['2'], false={})}) == {'k': 'the key was wrong'})
+# the kinds of false marks
+IV_ = pk.inventory(['charmides', 'meno']); DV_ = {t_: T[t_] for t_ in ('charmides', 'meno')}; FV_ = [(x_, f_) for x_ in IV_ if x_['cls'] == 'N' for q_ in ('aci', 'nci') for f_ in pk.fakes(x_, DV_, q_)]; lm_ = lambda x_, j_: DV_[x_['t']]['L'][DV_[x_['t']]['W'][j_][1]][0]
+ok(f'{len(FV_)} false marks: the infinitive and its governing word are no words of it; no stop between', len(FV_) > 100 and all(x_['i'] not in f_[1] and not set(f_[1]) & set(f_[2]) and not any(pk.re.search('[.;·!]', pk.gap(x_, DV_, *sorted((j_, x_['i'])))) for j_ in f_[1] if f_[0] == 'nci') for x_, f_ in FV_))
+ok('no false nci after a verb that gives itself away', all(lm_(x_, f_[2][0]) in pk.NEAR for x_, f_ in FV_ if f_[0] == 'nci' and f_[2]))
+ok('the person of πείθω, κωλύω is among the words, as object', all(any(DV_[x_['t']]['R'][j_] == 'o' for j_ in f_[1]) for x_, f_ in FV_ if f_[0] == 'aci' and f_[2] and lm_(x_, f_[2][0]) in pk.PERSON))
+PG_ = {t_: inf.data(t_) for t_ in ('protagoras', 'gorgias')}; IP_ = pk.inventory(list(PG_)); KV_, _ = pk.controls(IP_, PG_, 19); by_ = {x_['id']: x_ for x_ in IP_}; TV_ = [pk.traits(x_, PG_, c_[2], c_[3]) for x_ in IP_ if x_['cls'] == 'M' for c_ in x_['marks'] if c_[1] == 'aci']; FA_ = [by_[i_]['tr'] for i_ in {*KV_[1]['false'], *KV_[2]['false']} if by_[i_]['fk'][0] == 'aci']
+ok(f'{len(FA_)} false aci: cut down to the shares of the true ones', len(FA_) > 15 and max(sum(t_[k_] == v_ for t_ in FA_) / len(FA_) - sum(t_[k_] == v_ for t_ in TV_) / len(TV_) for k_ in TV_[0] for v_ in {t_[k_] for t_ in FA_}) < .2)
 print(f'infinitives: {n} cases; FAIL: {bad}'); sys.exit(1 if bad else 0)

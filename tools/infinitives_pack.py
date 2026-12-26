@@ -85,13 +85,14 @@ def gap(x, D, a, b):
         _G[k] = t, o
     t, o = _G[k]; return t[o[a][1]:o[b][0]]
 PERSON = {'πείθω', 'κωλύω', 'διακωλύω', 'διδάσκω', 'ἀναγκάζω', 'αἰτέω', 'πέμπω', 'ἐθίζω', 'παρακαλέω', 'προτρέπω', 'παρασκευάζω', 'παρέχω', 'δίδωμι', 'ἐπιτρέπω'}   # a person beside them is their object, no subject of the infinitive
+NEAR = KIND['say'] | KIND['seem'] - {'κινδυνεύω'}   # after these a true nci stands; after a verb of will or κινδυνεύω never, as the task of the readers says: a false one there would give itself away
 def fakes(x, D, code):
-    """the false marks that this place offers: [[code, words, governing word]]. Not any words at all, which a reader sees at a glance, but the errors that lie near: aci with the object of the infinitive, with the person that is the object of πείθω, κωλύω, with the subject that stands one level higher; nci where the subject is merely the same (οἶμαι εἰδέναι), after κινδυνεύω, βούλομαι, or where δοκεῖ is impersonal. A place that offers none is no control"""
+    """the false marks that this place offers: [[code, words, governing word]]. Not any words at all, which a reader sees at a glance, but the errors that lie near: aci with the object of the infinitive, with the person that is the object of πείθω, κωλύω, with the subject that stands one level higher; nci where the subject is merely the same (οἶμαι εἰδέναι) or where δοκεῖ is impersonal, never after βούλομαι or κινδυνεύω. A place that offers none is no control"""
     d = D[x['t']]; S = inf_sec(x); p = lambda j: d['P'][d['W'][j][2]][0] if d['W'][j][2] is not None else ''; L = lambda j: d['L'][d['W'][j][1]][0]; R_ = d.get('R') or '?' * len(d['W']); i = x['i']; own = [c[3] for c in x['marks'] if c[3]]
     g = own[0] if own else [x['hp']] if x.get('hp') is not None and abs(x['hp'] - i) < 40 else [j for j in range(max(S[0], i - 14), min(S[-1] + 1, i + 5)) if j != i and p(j).startswith('verb') and inf.governs(d, j)]; g = sorted(g, key=lambda j: (j > i, abs(j - i)))[:1]
     if not g: return []
     k = L(g[0]); case, mem = ('accusative', 'So?') if code == 'aci' else ('nominative', 'sn?')
-    if code == 'aci' and k in SAME - {'βούλομαι', 'ἐθέλω'} or code == 'nci' and k not in KIND['say'] | KIND['seem'] | {'βούλομαι', 'ἐθέλω', 'δύναμαι', 'μέλλω'}: return []
+    if code == 'aci' and k in SAME - {'βούλομαι', 'ἐθέλω'} or code == 'nci' and k not in NEAR: return []
     W_ = [j for j in range(max(S[0], i - 12), min(S[-1] + 1, i + 6)) if j != i and case in p(j) and R_[j] in mem and not re.search('[.;·!]', gap(x, D, *sorted((j, i))))]
     head = [j for j in W_ if R_[j] != 'n' and not p(j).startswith(('definite', 'verb', 'preposition', 'relative')) and not any(q in S and p(q).startswith('preposition') for q in (j - 1, j - 2, j - 3))]; P_ = list(dict.fromkeys(tuple(phrase(d, j, S)) for j in sorted(head, key=lambda j: abs(j - i))))[:3]; pred = [j for j in W_ if R_[j] == 'n']
     up = [tuple(j for j in c[2] if j in S) for c in d.get('C', []) if c[0] == g[0] and c[1] == code and c[2]]   # the subject of the governing infinitive
@@ -109,7 +110,7 @@ def like(pool, true, n, D, code, rnd, bar=lambda x: ()):
         f, t = max(can, key=lambda z: sum(left[k][v] / math.ceil(n * T[k][v] / m) for k, v in z[1].items() if true) + rnd.random() / 10); x['fk'] = f; x['near'] = f[1]; o.append(x)
         x['tr'] = t
         for k, v in t.items() if true else (): left[k][v] -= 1
-    while true and len(o) > n // 3:   # the scarce kinds are not filled: then the others are cut down to their share
+    while true and len(o) > n // 5:   # the scarce kinds are not filled: then the others are cut down to their share
         over = max(((sum(x['tr'][k] == v for x in o) / len(o) - T[k][v] / m, k, v) for k in T for v in T[k]), key=lambda z: z[0])
         if over[0] <= .1: break
         z = rnd.choice([x for x in o if x['tr'][over[1]] == over[2]]); o.remove(z); del z['fk']
@@ -169,6 +170,8 @@ def pack(DIR, books):
         print('reader', r, 'questions', key[r]['packs'], 'hidden', len(H), 'wrong words', len(WR), 'false', len(FA), 'of these for both readers', len(both), 'true marks shown', len(key[r]['shown']))
     void = [(r, z) for r in (1, 2) for z in ('hidden', 'wrong', 'false') if not K[r][z]]; bare = [(r, p) for r in (1, 2) for p, secs in enumerate(parts, 1) if not any((x['t'], x['sec']) in secs and x['id'] in {i for z in K[r].values() for i in z} for x in I)]
     if void or bare: print('NO CONTROLS of this kind (reader, kind):', void, '· packages without any (reader, package):', bare, '· say so in the report')
+    tame = [(r, p) for r in (1, 2) for p, secs in enumerate(parts, 1) if (r, p) not in bare and not any((x['t'], x['sec']) in secs and x['id'] in {*K[r]['wrong'], *K[r]['false']} for x in I)]
+    if tame: print('packages without a false or wrong mark (reader, package):', tame, '· say so in the report')
     json.dump(key, open(f'{DIR}/controls.json', 'w', encoding='utf8'), ensure_ascii=False)
 NUM = r'(?<!\d)-?\d+'   # 3,5,0,-1
 def near_by(x, n): S = inf_sec(x); return n > -FAR and n <= len(S) + FAR and 0 <= S[0] + n - 1 < max(b for _, b in _D[x['t']].values())   # a word that a reader may name: of the section, or close to it
@@ -209,18 +212,22 @@ def unsure(DIR, A, T=()):
         for i, v in z.items():
             if isinstance(v, dict) and v.get('sure') == '0': o.setdefault(i, 'in doubt')
     return o
-def settled(by, D):
-    """{id: why}: controls whose old mark the finished register no longer has, or whose false mark it has now: the key was wrong, not the reader"""
+def misled(by, A, key):
+    """the ids of the wrong and false controls that a reader accepted: a third reader sees them, also where the two agree"""
+    return {i for (r, kind), v in verdicts(by, A, key).items() if kind in ('wrong', 'false') for i, held in v.items() if not held}
+def settled(by, D, A=None, key=None, T=()):
+    """{id: why}: controls whose old mark the finished register no longer has, or whose false mark it has now: the key was wrong, not the reader. A false mark is not made right by the readers who were shown it: somebody else must have it, the third reader (T), a reader who saw the place without it, or a decision"""
     K = {tuple(r[:3]): {SHORT.get(q, q) for q in r[3].split('+')} - {'-'} for r in inf.lines()}; o = {}
     for i, x in by.items():
         d = D[x['t']]; m = K.get((x['t'], x['sec'], inf.name(d, x['t'], x['sec'], x['i']))); q = {SHORT.get(c[1], c[1]) for c in x['marks']}
-        if m is not None and (q - m or not q and x.get('fk') and x['fk'][0] in m): o[i] = 'the key was wrong'   # an old mark that was wrong, or a "false" one that is right
+        else_ = lambda c: A is None or i in T and c in T[i]['m'] or any(i in A[r] and i not in key[str(r)]['false'] and c in A[r][i]['m'] for r in (1, 2)) or any(k[:4] == (x['t'], x['sec'], inf.name(d, x['t'], x['sec'], x['i']), 'code') for k in inf.decisions())
+        if m is not None and (q - m or not q and x.get('fk') and x['fk'][0] in m and else_(x['fk'][0])): o[i] = 'the key was wrong'   # an old mark that was wrong, or a "false" one that is right
     return o
 def tally(v, U):
     """a control in two counts: as answered, and without the open and doubtful places. {id: held} -> text"""
     s = {i: y for i, y in v.items() if i not in U}; out = [i for i in v if i in U]; return f"as answered {sum(v.values())} of {len(v)}; counted {sum(s.values())} of {len(s)}" + (f", left out {', '.join(f'{i} ({U[i]})' for i in out)}" if out else '')
 def check(DIR):
-    I, by, D = load(DIR); A, key, bad = answers(DIR, by); O = verdicts(by, A, key); both = set(key.get('both', ())); U = {**settled(by, D), **unsure(DIR, A, {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')})}
+    I, by, D = load(DIR); A, key, bad = answers(DIR, by); O = verdicts(by, A, key); both = set(key.get('both', ())); T3 = {f[0]: line(f) for f in rd(f'{DIR}/third.ans.tsv')}; U = {**settled(by, D, A, key, T3), **unsure(DIR, A, T3)}
     for (r, kind), v in O.items(): print(f"reader {r}: {kind:7} {tally(v, U)}; for both readers {len(both & set(v)):2}; not held {[(i, by[i]['form'], say(A[r][i])) for i, y in v.items() if not y]}")
     print('misled at the same common control', [i for i in sorted(both) for kind in ('hidden', 'wrong', 'false') if O[1, kind].get(i) is False and O[2, kind].get(i) is False])
     W = [k for k in by if k in A[1] and k in A[2]]; print('read by both', len(W), 'of', len(by), 'same mark', sum(A[1][k]['m'] == A[2][k]['m'] for k in W)); return len(bad)
@@ -254,7 +261,7 @@ def near(x, D):
     """accusatives beside the infinitive, for a planted object where no tree names one"""
     d = D[x['t']]; S = inf_sec(x); return [j for j in range(max(S[0], x['i'] - 3), min(S[-1] + 1, x['i'] + 4)) if j != x['i'] and d['W'][j][2] is not None and 'accusative' in d['P'][d['W'][j][2]][0]][:1]
 def third(DIR):
-    I, by, D = load(DIR); A, key, bad = answers(DIR, by); W = differ(A, by, D); rnd = random.Random(7); clean = [k for k, x in by.items() if k in A[1] and k in A[2] and k not in W]
+    I, by, D = load(DIR); A, key, bad = answers(DIR, by); W = differ(A, by, D); [W.setdefault(i, []).append('a control accepted') for i in sorted(misled(by, A, key))]; rnd = random.Random(7); clean = [k for k, x in by.items() if k in A[1] and k in A[2] and k not in W]
     some = lambda *L: rnd.sample(next((z for z in L if len(z) >= 6), max(L, key=len)), min(6, max(map(len, L))))   # a text without a tree has no candidates of GLAUx: then the readers' own agreement
     ob = lambda k: by[k].get('near') or by[k]['obj'] or near(by[k], D)
     P1 = some([k for k in clean if A[1][k]['m'] == {'aci'} and by[k]['sbj']], [k for k in clean if A[1][k]['m'] == {'aci'} and A[1][k]['s'] == 'acc']); P2 = some([k for k in clean if ob(k) and A[1][k]['s'] == 'same' and not A[1][k]['m']]); json.dump({'P1': P1, 'P2': P2}, open(f'{DIR}/controls_third.json', 'w')); o, last = [], None
