@@ -8,11 +8,12 @@ usage: infinitives_pack.py pack DIR TEXT…        DIR/inv.json, controls.json, 
        infinitives_pack.py third DIR             third.md with every place where the two differ or one is not sure, and planted questions (controls_third.json)
        infinitives_pack.py take DIR              lines for tools/infinitives.tsv and tools/mark_fixes.tsv (DIR/reg.tsv, DIR/fix.tsv; DIR/open.tsv: id, the two readings and, where the word has two marks, the open one; DIR/decide.tsv: id, marks, reason and, if they change, subject, words and governor, where the coordinator decides by hand); nothing in the repository is written
        infinitives_pack.py stat DIR              the numbers
+       infinitives_pack.py audit DIR TEXT…       sheets for independent auditors (DIR/auN; their task: tools/stages/infinitives_charmides_meno_2/AUDIT.md); audited DIR: their findings
        infinitives_pack.py old DIR TEXT…         sheets for marks that stood before and lack a reader; oldcheck, oldthird, oldtake DIR: as check, third, take
 Order for a new work: pack, check, third, take, lines into the register and mark_fixes.tsv, `book` lines into infinitives_books.tsv; then old … oldtake for the older marks. Until that is done, `fit` of tools/infinitives.py names every older mark whose function is not known: the work is not finished and does not belong in COMPLETE.
 The tree: env GLAUX (folder of the XML files; which file and book, says tools/roles.py). The sheets and the seeds are the same on every run with the same data."""
 import ast, collections, difflib, json, math, os, random, re, sys, unicodedata as U
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); import infinitives as inf
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); import infinitives as inf, sheet_guard
 from token_select import one; from mark_fixes import FAR
 GL = os.environ.get('GLAUX', '/tmp/gt/glaux/xml'); SHORT = {'an_inf': 'an', 'art_inf': 'art', 'hoste_inf': 'hos', 'prin': 'pri'}; LONG = {v: k for k, v in SHORT.items()}; ALL = {'aci', 'nci', 'an', 'art', 'hos', 'pri'}
 SAME = {'βούλομαι', 'δύναμαι', 'ἐθέλω', 'πειράω', 'μέλλω', 'τολμάω', 'ἐπιχειρέω', 'ἐπιθυμέω'}; WANT = {'aci': 24, 'nci': 12, 'art_inf': 8, 'hoste_inf': 6, 'an_inf': 6, 'prin': 2}
@@ -48,9 +49,9 @@ def numbered(d, sec, S={}):
     """the text of a section, every word with its number; the 30 words before it and 20 after it, numbered on: 0, -1, -2 backwards, and beyond the last word"""
     a, b = inf.sections(d)[sec]; W = [w[0] for w in d['W']]; txt = next(s[1] for p in d['pages'] for s in p[1] if f'{p[0]}.{s[0]}' == sec); pos, o = 0, ''
     for j in range(a, b):
-        q = txt.find(W[j], pos)
-        if q < 0: o += f' {W[j]}/{j - a + 1}'; continue
-        o += txt[pos:q + len(W[j])] + f'/{j - a + 1}'; pos = q + len(W[j])
+        m = re.compile(r'[⟨⟩\[\]†]*'.join(map(re.escape, W[j]))).search(txt, pos)   # the signs of the editor may stand inside a word
+        if not m: o += f' {W[j]}/{j - a + 1}'; continue
+        o += txt[pos:m.end()] + f'/{j - a + 1}'; pos = m.end()
     out = lambda r: ' '.join(f'{W[j]}/{j - a + 1}' for j in r); return f"(before: … {out(range(max(0, a - 30), a))})\n{o}{txt[pos:]}\n(after: {out(range(b, min(len(W), b + 20)))} …)"
 def load(DIR): I = json.load(open(f'{DIR}/inv.json', encoding='utf8')); return I, {x['id']: x for x in I}, {t: inf.data(t) for t in dict.fromkeys(x['t'] for x in I)}
 site = lambda x: frozenset(SHORT.get(c[1], c[1]) for c in x['marks'])
@@ -99,20 +100,27 @@ def fakes(x, D, code):
     V = [*(w for w in up if w), *P_, *(tuple(sorted({*a, *pred})) for a in P_[:2] if pred), *([tuple(pred)] if pred else []), *(tuple(sorted({*a, *b})) for a in P_[:1] for b in P_[1:])] + ([()] if code == 'nci' else [])
     if code == 'aci' and k in PERSON: V = [w for w in V if any(R_[j] == 'o' for j in w)]
     return [[code, list(w), z] for w in dict.fromkeys(V) for z in (g, []) if i not in w and g[0] not in w]
+def odds(x, w, g):
+    """the numbers behind the traits, for the choice of a twin"""
+    i = x['i']; cut = lambda n: max(-12, min(12, n)); return (len(w), min((abs(j - i) for j in w), default=0), cut(g[0] - i) if g else 0, max(w) - min(w) if w else 0)
 def like(pool, true, n, D, code, rnd, bar=lambda x: ()):
-    """n places of the pool with false marks whose traits are spread as those of the true ones, each trait by itself: no trait is given out more often than it is due. Where the places do not offer enough of one kind there are fewer controls, never another kind in its stead"""
-    T = {k: collections.Counter(t[k] for t in true) for k in (true[0] if true else ())}; m = max(1, len(true)); left = {k: {v: math.ceil(n * c / m) for v, c in q.items()} for k, q in T.items()}; o = []
-    P_ = [x for x in pool if 'fk' not in x]; rnd.shuffle(P_); F = {x['id']: [(f, traits(x, D, f[1], f[2])) for f in fakes(x, D, code) if not set(f[1]) & set(bar(x))] for x in P_}
-    for x in P_:
+    """n places of the pool with false marks, each the twin of a true one: drawn at random from the true marks (true: [(traits, numbers)]), then the place whose false mark differs from it least in all traits together, in one of them at the most. A true mark without a twin is passed over, so there may be fewer controls, never an odd one; at the end the kinds that are too many are cut down"""
+    P_ = [x for x in pool if 'fk' not in x]; rnd.shuffle(P_); F = [(x, f, traits(x, D, f[1], f[2]), odds(x, f[1], f[2])) for x in P_ for f in fakes(x, D, code) if not set(f[1]) & set(bar(x))]; o = []; used = set()
+    if not true:   # a text without any true mark of this kind has nothing to be like
+        for x, f, t, z in F:
+            if len(o) < n and x['id'] not in used: used.add(x['id']); x['fk'] = f; x['near'] = f[1]; x['tr'] = t; o.append(x)
+        return o
+    T = true[:]; rnd.shuffle(T); T = (T * (2 * n // len(T) + 1))[:2 * n]
+    for t0, z0 in T:
         if len(o) >= n: break
-        can = [(f, t) for f, t in F[x['id']] if not true or all(left[k].get(v, 0) > 0 for k, v in t.items())]   # a text without any true mark of this kind has nothing to be like
-        if not can: continue
-        f, t = max(can, key=lambda z: sum(left[k][v] / math.ceil(n * T[k][v] / m) for k, v in z[1].items() if true) + rnd.random() / 10); x['fk'] = f; x['near'] = f[1]; o.append(x)
-        x['tr'] = t
-        for k, v in t.items() if true else (): left[k][v] -= 1
-    while true and len(o) > n // 5:   # the scarce kinds are not filled: then the others are cut down to their share
-        over = max(((sum(x['tr'][k] == v for x in o) / len(o) - T[k][v] / m, k, v) for k in T for v in T[k]), key=lambda z: z[0])
-        if over[0] <= .1: break
+        best = min(((sum(t[k] != t0[k] for k in t0) + sum(min(4, abs(a - b)) for a, b in zip(z, z0)) / 8 + rnd.random() / 50, m) for m, (x, f, t, z) in enumerate(F) if x['id'] not in used), default=None)
+        if best is None: break
+        if best[0] > 1.3: continue
+        x, f, t, z = F[best[1]]; used.add(x['id']); x['fk'] = f; x['near'] = f[1]; x['tr'] = t; o.append(x)
+    S_ = {k: collections.Counter(t[k] for t, _ in true) for k in true[0][0]}
+    while len(o) > n // 4:
+        over = max(((sum(x['tr'][k] == v for x in o) / len(o) - S_[k][v] / len(true), k, v) for k in S_ for v in {x['tr'][k] for x in o}), key=lambda z: z[0])
+        if over[0] <= .06: break
         z = rnd.choice([x for x in o if x['tr'][over[1]] == over[2]]); o.remove(z); del z['fk']
     return o
 def controls(I, D, packs=1):
@@ -120,7 +128,7 @@ def controls(I, D, packs=1):
     rnd = random.Random(200); many = lambda n: round(n * max(1, packs / 4)); K = {r: dict(hidden=[], wrong=[], false=[]) for r in (1, 2)}; both = []
     def put(kind, pool, n):
         c, a, b = shares(pool, n, rnd); both.extend(x['id'] for x in c); K[1][kind] += [x['id'] for x in c + a]; K[2][kind] += [x['id'] for x in c + b]
-    usual(I, D); M = [x for x in I if x['cls'] == 'M']; two = lambda n: 2 * n - n // 4; seen = lambda q: [traits(x, D, c[2], c[3]) for x in M for c in x['marks'] if c[1] == q]; own = lambda x: [j for c in x['marks'] for j in c[2]]
+    usual(I, D); M = [x for x in I if x['cls'] == 'M']; two = lambda n: 2 * n - n // 4; seen = lambda q: [(traits(x, D, c[2], c[3]), odds(x, c[2], c[3])) for x in M for c in x['marks'] if c[1] == q]; own = lambda x: [j for c in x['marks'] for j in c[2]]
     put('wrong', like([x for x in M if any(c[1] == 'aci' for c in x['marks'])], seen('aci'), two(many(8)), D, 'aci', rnd, own), many(8)); taken = {i for r in K for i in K[r]['wrong']}
     for q, n in WANT.items(): put('hidden', [x for x in M if x['marks'][0][1] == q and x['id'] not in taken], many(n))
     N = [x for x in I if x['cls'] == 'N' and not x['sbj']]; put('false', like(N, seen('aci'), two(many(15)), D, 'aci', rnd), many(15)); put('false', like(N, seen('nci'), two(many(9)), D, 'nci', rnd), many(9))
@@ -172,14 +180,38 @@ def pack(DIR, books):
     if void or bare: print('NO CONTROLS of this kind (reader, kind):', void, '· packages without any (reader, package):', bare, '· say so in the report')
     tame = [(r, p) for r in (1, 2) for p, secs in enumerate(parts, 1) if (r, p) not in bare and not any((x['t'], x['sec']) in secs and x['id'] in {*K[r]['wrong'], *K[r]['false']} for x in I)]
     if tame: print('packages without a false or wrong mark (reader, package):', tame, '· say so in the report')
-    json.dump(key, open(f'{DIR}/controls.json', 'w', encoding='utf8'), ensure_ascii=False)
+    json.dump(key, open(f'{DIR}/controls.json', 'w', encoding='utf8'), ensure_ascii=False); guard(DIR)
 NUM = r'(?<!\d)-?\d+'   # 3,5,0,-1
 def near_by(x, n): S = inf_sec(x); return n > -FAR and n <= len(S) + FAR and 0 <= S[0] + n - 1 < max(b for _, b in _D[x['t']].values())   # a word that a reader may name: of the section, or close to it
 def line(f):
     f = f + [''] * (8 - len(f)); num = lambda s: [int(z) for z in re.findall(NUM, s)] if re.fullmatch(r'-?|-?\d+([ ,]+-?\d+)*', s.strip()) else [10 ** 6]   # a range or a typographic minus: refused as a word that is not there
     return dict(m=frozenset() if f[1] == '-' else frozenset(f[1].split('+')), f=f[2], s=f[3] or '-', w=num(f[4]), g=num(f[5]), sure=f[6], note=f[7])
 def rd(p): return [l.rstrip('\n').split('\t') for l in open(p, encoding='utf8') if l.strip()] if os.path.exists(p) else []
+def guard(DIR):
+    """every sheet of the folder against the text of the site (tools/sheet_guard.py): when it is made, and when the answers are read"""
+    sheet_guard.stop(sorted(f'{DIR}/{f}' for f in os.listdir(DIR) if re.fullmatch(r'r\dp\d+\.md', f) or f == 'third.md' and open(f'{DIR}/{f}', encoding='utf8').read().strip()))   # no question for the third reader: an empty sheet
+def audit(DIR, books, parts=3):
+    """sheets for independent auditors: DIR/auN with every section, its infinitives as the site has them now, the rule, the open places, the hints of the program"""
+    E = open(os.path.join(R, 'EDITORIAL.md'), encoding='utf8').read().split('\n'); a = next(i for i, l in enumerate(E) if l.startswith('14. **Infinitives')); b = next(i for i in range(a + 1, len(E)) if E[i][:1] != ' '); n = 0; O = rd(os.path.join(R, 'tools', 'open_readings.tsv')); every = inf.lines()
+    for t in books:
+        d = inf.data(t); S = inf.sections(d); W = d['W']; T = {f'{q[0]}.{x[0]}': x[1] for q in d['pages'] for x in q[1]}; L = [r for r in every if r[0] == t]; secs = [s for s in S if any(r[1] == s for r in L)]; h = -(-len(secs) // parts); X = list(inf.suspects(t))
+        for k in range(parts):
+            n += 1; ss = secs[k * h:(k + 1) * h]; o = []; F = f'{DIR}/au{n}'; os.makedirs(F, exist_ok=True)
+            for s in ss:
+                a_, b_ = S[s]; o.append(f"\n## {t}.{s}\n(before: … {' '.join(w[0] for w in W[max(0, a_ - 25):a_])})\n{T[s]}\n(after: {' '.join(w[0] for w in W[b_:b_ + 20])} …)")
+                for r in [r for r in L if r[1] == s]:
+                    i = one(W, a_, b_, r[2]); M = [c for c in d['C'] if c[0] == i and c[1] in inf.CODES]; m = '; '.join(f"{c[1]}: {inf.spot(d, s, c[2])} ← {inf.spot(d, s, c[3])}" for c in M); c_ = ', '.join(f"{W[j][0]}={d['R'][j]}/{d['P'][W[j][2]][0].split(':')[-1].strip()[:28]}" for j in sorted({j for c in M if c[1] in ('aci', 'nci') for j in c[2]}))
+                    o.append(f"- {r[2]} | {m or 'no mark'} | function {r[4]} | subject {r[5]} | governor {r[6]} | {r[7]}" + (f' | cards {c_}' if c_ else '') + (f' | note: {r[11]}' if r[11] else ''))
+            put = lambda f, v: open(f'{F}/{f}', 'w', encoding='utf8').write('\n'.join(v) + '\n')
+            put('lines.md', o); put('RULES.md', E[a:b]); put('open.tsv', ['\t'.join(f) for f in O if f[0].split(' ')[0] == t and f[0].split(' ')[1] in ss]); put('suspects.txt', ['\t'.join(map(str, x)) for x in X if x[2] in ss])
+            print(F, ss[0], ss[-1], sum(l.startswith('- ') for l in o))
+    audited(DIR, False)
+def audited(DIR, answers=True):
+    """the sheets of the auditors against the text, before they are given out and before a finding is read"""
+    A = sorted(f for f in os.listdir(DIR) if re.fullmatch(r'au\d+', f)); sheet_guard.stop([f'{DIR}/{f}/lines.md' for f in A])
+    if answers: [print(f, *r, sep='\t') for f in A for r in rd(f'{DIR}/{f}/findings.tsv')]
 def answers(DIR, by, verbose=True):
+    guard(DIR)
     A = {1: {}, 2: {}}; key = json.load(open(f'{DIR}/controls.json', encoding='utf8')); bad = []
     for r in (1, 2):
         for p in range(1, len(key[str(r)]['packs']) + 1):
@@ -272,7 +304,7 @@ def third(DIR):
         if k in P1 + P2:   # one of the two answers is changed, the other stays as it is: as in a true difference
             z = dict(A[1][k], note='', **(dict(m=frozenset(), s='same', w=[]) if k in P1 else dict(m=frozenset({'aci'}), s='acc', w=[j - lo + 1 for j in ob(k) if j >= lo]))); a, b = (full(z), full(A[2][k])) if rnd.random() < .5 else (full(A[1][k]), full(z))
         o.append(f"- [{k}] {x['form']}\n    A: {a}\n    B: {b}")
-    open(f'{DIR}/third.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); print('for the third reader', len(W), 'and planted', len(P1) + len(P2), dict(collections.Counter(z for v in W.values() for z in v)))
+    open(f'{DIR}/third.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); guard(DIR); print('for the third reader', len(W), 'and planted', len(P1) + len(P2), dict(collections.Counter(z for v in W.values() for z in v)))
 def planted(DIR, P, T, A):
     """the planted answers of the third reader, true marks shown as missing and false ones shown as agreed"""
     B = {1: {}, 2: {}}
@@ -355,8 +387,9 @@ def old(DIR, texts, packs=3):
     calm = [x for x in foils if x['near'] and x['id'] not in allf]; key['settled'] = []
     if not U_[1] and not U_[2]:   # no sheet, so no control for the third reader either: settled places without a mark, for a planted one
         for x in random.Random(302).sample(calm, min(6, len(calm))): I[x['id']] = x; key['settled'].append(x['id'])
-    json.dump(key, open(f'{DIR}/controls.json', 'w', encoding='utf8'), ensure_ascii=False); json.dump(sorted(allf), open(f'{DIR}/foils.json', 'w')); json.dump(I, open(f'{DIR}/old.json', 'w', encoding='utf8'), ensure_ascii=False)
+    guard(DIR); json.dump(key, open(f'{DIR}/controls.json', 'w', encoding='utf8'), ensure_ascii=False); json.dump(sorted(allf), open(f'{DIR}/foils.json', 'w')); json.dump(I, open(f'{DIR}/old.json', 'w', encoding='utf8'), ensure_ascii=False)
 def oldload(DIR, verbose=True):
+    guard(DIR)
     """items, texts, answers {id: {1, 2}} with those of the earlier folders in the free columns, key; and what is wrong with the files"""
     I = json.load(open(f'{DIR}/old.json', encoding='utf8')); key = json.load(open(f'{DIR}/controls.json', encoding='utf8')); D = {t: inf.data(t) for t in dict.fromkeys(x['t'] for x in I.values())}; bad = []; A = collections.defaultdict(dict); N = {1: {}, 2: {}}
     for k in (1, 2):
@@ -427,7 +460,7 @@ def oldthird(DIR):
         elif i in P2: q_ = next((N[k][i] for k in (1, 2) if i in N[k]), dict(m=frozenset(), f=x['reg'][4], s=x['reg'][5], g=[j - lo + 1 for j in verb_near(x, D)], w=[], sure='1', note='')); w = [j - lo + 1 for j in x['near']]; s_ = f"aci words {','.join(map(str, w))} governor {','.join(map(str, q_['g'])) or '-'}"; z_ = dict(q_, m=frozenset({'aci'}), s='acc', w=w, note=''); a, b = (full(z_), full(q_)) if rnd.random() < .5 else (full(q_), full(z_))
         else: a, b = full(A[i][1]), full(A[i][2])
         o.append(f"- [{i}] {x['form']}\n    data: {s_}\n    A: {a}\n    B: {b}")
-    open(f'{DIR}/third.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); print('for the third reader', len(W), 'and planted', len(P1) + len(P2))
+    open(f'{DIR}/third.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); guard(DIR); print('for the third reader', len(W), 'and planted', len(P1) + len(P2))
 def oldtake(DIR, date):
     """new lines of the register for the older marks (DIR/oldreg.tsv: the three first fields find the line) and lines for mark_fixes.tsv (DIR/oldfix.tsv). What the third reader changes in a mark is printed; DIR/open.tsv and DIR/decide.tsv as with take"""
     I, D, A, N, key, bad = oldload(DIR); W = olddiffer(I, D, A)
@@ -475,5 +508,7 @@ if __name__ == '__main__':
     elif c == 'check' and a: sys.exit(1 if check(a[0]) else 0)
     elif c == 'third' and a: third(a[0])
     elif c == 'take' and len(a) == 2: take(*a)
+    elif c == 'audit' and len(a) > 1: audit(a[0], a[1:])
+    elif c == 'audited' and a: audited(a[0])
     elif c == 'stat' and a: stat(a[0])
     else: sys.exit(__doc__)
