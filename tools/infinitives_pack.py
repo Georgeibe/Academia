@@ -11,7 +11,7 @@ usage: infinitives_pack.py pack DIR TEXT…        DIR/inv.json, controls.json, 
        infinitives_pack.py old DIR TEXT…         sheets for marks that stood before and lack a reader; oldcheck, oldthird, oldtake DIR: as check, third, take
 Order for a new work: pack, check, third, take, lines into the register and mark_fixes.tsv, `book` lines into infinitives_books.tsv; then old … oldtake for the older marks. Until that is done, `fit` of tools/infinitives.py names every older mark whose function is not known: the work is not finished and does not belong in COMPLETE.
 The tree: env GLAUX (folder of the XML files; which file and book, says tools/roles.py). The sheets and the seeds are the same on every run with the same data."""
-import ast, collections, difflib, json, os, random, re, sys, unicodedata as U
+import ast, collections, difflib, json, math, os, random, re, sys, unicodedata as U
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); import infinitives as inf
 from token_select import one; from mark_fixes import FAR
 GL = os.environ.get('GLAUX', '/tmp/gt/glaux/xml'); SHORT = {'an_inf': 'an', 'art_inf': 'art', 'hoste_inf': 'hos', 'prin': 'pri'}; LONG = {v: k for k, v in SHORT.items()}; ALL = {'aci', 'nci', 'an', 'art', 'hos', 'pri'}
@@ -41,7 +41,7 @@ def inventory(texts):
                 a = M.get(i); h = byid.get(a.get('head', '')) if a else None
                 while h is not None and h.get('relation', '').split('_')[0] in ('COORD', 'APOS', 'AuxX', 'AuxY', 'AuxZ'): h = byid.get(h.get('head', ''))
                 acc = lambda rel: [pos[k['id']] for k in (ch[a['id']] if a else []) if k.get('relation', '').startswith(rel) and k.get('postag', '')[7:8] == 'a' and k['id'] in pos]
-                x = dict(t=t, sec=sec, i=i, id=inf.ident(t, sec, i - lo + 1), form=W[i][0], marks=[c for c in marks[i] if c[1] in inf.CODES], head=h.get('lemma') if h else None, sbj=acc('SBJ'), obj=acc('OBJ'), an=[k for k in range(max(lo, i - 12), min(hi, i + 8)) if X['L'][W[k][1]][0] == 'ἄν'])
+                x = dict(t=t, sec=sec, i=i, id=inf.ident(t, sec, i - lo + 1), form=W[i][0], marks=[c for c in marks[i] if c[1] in inf.CODES], head=h.get('lemma') if h else None, hp=pos.get(h['id']) if h else None, sbj=acc('SBJ'), obj=acc('OBJ'), an=[k for k in range(max(lo, i - 12), min(hi, i + 8)) if X['L'][W[k][1]][0] == 'ἄν'])
                 m = {c[1] for c in x['marks']}; x['cls'] = 'N' if not m else 'P' if m & {'aci', 'nci'} and x['an'] and 'an_inf' not in m or m == {'an_inf'} else 'M'; I.append(x)
     return I
 def numbered(d, sec, S={}):
@@ -63,37 +63,70 @@ def phrase(d, j, S):
     while ok(a - 1): a -= 1
     while ok(b + 1) and d['L'][d['W'][b][1]][0] != 'ὁ' and d['L'][d['W'][b + 1][1]][0] != 'ὁ': b += 1
     return list(range(a, b + 1))
-def cell(x, w): return ('no words',) if not w else ('one word' if len(w) == 1 else 'more', 'after' if min(w) > x['i'] else 'before')
+KIND = {'say': {'φημί', 'οἴομαι', 'νομίζω', 'ἡγέομαι', 'λέγω', 'ὁμολογέω', 'δηλόω', 'συγχωρέω', 'φάσκω', 'ἀκούω', 'ἐλπίζω', 'ὑπισχνέομαι', 'ὑπολαμβάνω', 'τίθημι', 'ὄμνυμι', 'σύμφημι', 'ὑποπτεύω', 'πιστεύω'}, 'seem': {'δοκέω', 'φαίνω', 'ἔοικα', 'κινδυνεύω'}, 'must': {'δεῖ', 'χρή', 'ἔξεστι', 'ἔξεστιν', 'προσήκω', 'πρέπω', 'συμβαίνω', 'δέω'}, 'will': {*SAME, 'δέομαι', 'κελεύω', 'ἐάω', 'ἀξιόω', 'ποιέω', 'ἀναγκάζω', 'κωλύω', 'πείθω', 'διδάσκω', 'οἷός'}}
+_USUAL = set()
+def usual(I, D):
+    """the governing words that three or more true aci and nci of these sheets have"""
+    _USUAL.clear(); _USUAL.update(l for l, n in collections.Counter(D[x['t']]['L'][D[x['t']]['W'][c[3][0]][1]][0] for x in I if x['cls'] == 'M' for c in x['marks'] if c[1] in ('aci', 'nci') and c[3]).items() if n > 2)
+def traits(x, D, w, g):
+    """what can be seen of a mark without understanding the sentence: the shape of its words, the kind and the place of its governing word, what stands between"""
+    d = D[x['t']]; S = inf_sec(x); par = lambda j: d['P'][d['W'][j][2]][0] if d['W'][j][2] is not None else ''; i = x['i']; near_ = lambda n: 'near' if n <= 3 else 'middle' if n <= 8 else 'far'
+    o = {'words': ('none',) if not w else ('one' if len(w) == 1 else 'more', 'after' if min(w) > i else 'before'), 'words, distance': near_(min(abs(j - i) for j in w)) if w else 'none', 'infinitive': 'be, become' if d['L'][d['W'][i][1]][0] in ('εἰμί', 'γίγνομαι') else 'other', 'stop between word and infinitive': any(j in S and re.search('[.;·!]', gap(x, D, *sorted((j, i)))) is not None for j in w)}
+    if not g: return {**o, 'governor, usual': 'none', 'governor': 'none', 'governor, place': 'none', 'between': 'none'}
+    l = d['L'][d['W'][g[0]][1]][0]; k = next((k for k, v in KIND.items() if l in v), 'verb' if par(g[0]).startswith('verb') else 'noun, adjective'); a, b = sorted((g[0], i)); q = '' if a not in S or b not in S else gap(x, D, a, b)
+    return {**o, 'governor, usual': 'yes' if l in _USUAL else 'no', 'governor': k, 'governor, place': 'after' if g[0] > i else 'other section' if g[0] not in S else near_(i - g[0]), 'between': 'stop' if re.search('[.;·!]', q) else 'infinitive' if any('infinitive' in par(j) for j in range(a + 1, b)) else 'comma' if ',' in q else 'nothing'}
+_G = {}
+def gap(x, D, a, b):
+    """the text between two words of a section"""
+    d = D[x['t']]; k = (x['t'], x['sec'])
+    if k not in _G:
+        t = next(s[1] for p in d['pages'] for s in p[1] if f'{p[0]}.{s[0]}' == x['sec']); pos, o = 0, {}
+        for j in inf_sec(x): q = t.find(d['W'][j][0], pos); q = pos if q < 0 else q; o[j] = (q, q + len(d['W'][j][0])); pos = o[j][1]
+        _G[k] = t, o
+    t, o = _G[k]; return t[o[a][1]:o[b][0]]
+PERSON = {'πείθω', 'κωλύω', 'διακωλύω', 'διδάσκω', 'ἀναγκάζω', 'αἰτέω', 'πέμπω', 'ἐθίζω', 'παρακαλέω', 'προτρέπω', 'παρασκευάζω', 'παρέχω', 'δίδωμι', 'ἐπιτρέπω'}   # a person beside them is their object, no subject of the infinitive
 def fakes(x, D, code):
-    """{technical shape: [code, words, governing word]}: the false marks that this place offers, looking like true ones. A place that offers none is no control"""
-    d = D[x['t']]; S = inf_sec(x); g = verb_near(x, D); p = lambda j: d['P'][d['W'][j][2]][0] if d['W'][j][2] is not None else ''; R_ = d.get('R') or '?' * len(d['W']); o = {}
-    if not g or g[0] > x['i']: return o
-    case, mem = ('accusative', 'o?') if code == 'aci' else ('nominative', 's?'); W_ = [j for j in range(max(S[0], x['i'] - (6 if code == 'aci' else 8)), min(S[-1] + 1, x['i'] + 5)) if j != x['i'] and case in p(j)]
-    head = [j for j in W_ if R_[j] in mem and not p(j).startswith(('definite', 'verb', 'preposition', 'relative')) and not (j - 1 in S and p(j - 1).startswith('preposition'))]; P_ = list(dict.fromkeys(tuple(phrase(d, j, S)) for j in sorted(head, key=lambda j: abs(j - x['i']))))
-    more = [j for j in W_ if p(j).startswith(('adjective', 'participle', 'noun')) and R_[j] in 'na?']
-    for w in [*P_, *(tuple(sorted({*a, *b})) for a in P_[:2] for b in P_ if b != a), *(tuple(sorted({*a, j})) for a in P_[:2] for j in more if j not in a)]: o.setdefault(cell(x, w), [code, list(w), g])
-    if code == 'nci': o[('no words',)] = [code, [], g]
-    return o
-def like(pool, true, n, D, code, rnd, bar=lambda x: (), bare=0):
-    """n places of the pool whose false marks have the shapes of the true ones in the same proportion; where a shape is rare among the places there are fewer controls, never another shape in its stead. bare: the share of the true marks that name no governing word; as many false ones leave it out"""
-    T = collections.Counter(true); F = {x['id']: {c: f for c, f in fakes(x, D, code).items() if not set(f[1]) & set(bar(x))} for x in pool}; pool = sorted((x for x in pool if F[x['id']]), key=lambda x: rnd.random()); o = []
-    for c in sorted(T, key=lambda c: sum(c in F[x['id']] for x in pool)):   # the scarcest shape first
-        for x in [x for x in pool if c in F[x['id']] and 'fk' not in x][:round(n * T[c] / max(1, sum(T.values())))]: x['fk'] = F[x['id']][c]; x['near'] = x['fk'][1]; o.append(x)
-    for x in rnd.sample(o, round(len(o) * bare)): x['fk'][2] = []
+    """the false marks that this place offers: [[code, words, governing word]]. Not any words at all, which a reader sees at a glance, but the errors that lie near: aci with the object of the infinitive, with the person that is the object of πείθω, κωλύω, with the subject that stands one level higher; nci where the subject is merely the same (οἶμαι εἰδέναι), after κινδυνεύω, βούλομαι, or where δοκεῖ is impersonal. A place that offers none is no control"""
+    d = D[x['t']]; S = inf_sec(x); p = lambda j: d['P'][d['W'][j][2]][0] if d['W'][j][2] is not None else ''; L = lambda j: d['L'][d['W'][j][1]][0]; R_ = d.get('R') or '?' * len(d['W']); i = x['i']; own = [c[3] for c in x['marks'] if c[3]]
+    g = own[0] if own else [x['hp']] if x.get('hp') is not None and abs(x['hp'] - i) < 40 else [j for j in range(max(S[0], i - 14), min(S[-1] + 1, i + 5)) if j != i and p(j).startswith('verb') and inf.governs(d, j)]; g = sorted(g, key=lambda j: (j > i, abs(j - i)))[:1]
+    if not g: return []
+    k = L(g[0]); case, mem = ('accusative', 'So?') if code == 'aci' else ('nominative', 'sn?')
+    if code == 'aci' and k in SAME - {'βούλομαι', 'ἐθέλω'} or code == 'nci' and k not in KIND['say'] | KIND['seem'] | {'βούλομαι', 'ἐθέλω', 'δύναμαι', 'μέλλω'}: return []
+    W_ = [j for j in range(max(S[0], i - 12), min(S[-1] + 1, i + 6)) if j != i and case in p(j) and R_[j] in mem and not re.search('[.;·!]', gap(x, D, *sorted((j, i))))]
+    head = [j for j in W_ if R_[j] != 'n' and not p(j).startswith(('definite', 'verb', 'preposition', 'relative')) and not any(q in S and p(q).startswith('preposition') for q in (j - 1, j - 2, j - 3))]; P_ = list(dict.fromkeys(tuple(phrase(d, j, S)) for j in sorted(head, key=lambda j: abs(j - i))))[:3]; pred = [j for j in W_ if R_[j] == 'n']
+    up = [tuple(j for j in c[2] if j in S) for c in d.get('C', []) if c[0] == g[0] and c[1] == code and c[2]]   # the subject of the governing infinitive
+    V = [*(w for w in up if w), *P_, *(tuple(sorted({*a, *pred})) for a in P_[:2] if pred), *([tuple(pred)] if pred else []), *(tuple(sorted({*a, *b})) for a in P_[:1] for b in P_[1:])] + ([()] if code == 'nci' else [])
+    if code == 'aci' and k in PERSON: V = [w for w in V if any(R_[j] == 'o' for j in w)]
+    return [[code, list(w), z] for w in dict.fromkeys(V) for z in (g, []) if i not in w and g[0] not in w]
+def like(pool, true, n, D, code, rnd, bar=lambda x: ()):
+    """n places of the pool with false marks whose traits are spread as those of the true ones, each trait by itself: no trait is given out more often than it is due. Where the places do not offer enough of one kind there are fewer controls, never another kind in its stead"""
+    T = {k: collections.Counter(t[k] for t in true) for k in (true[0] if true else ())}; m = max(1, len(true)); left = {k: {v: math.ceil(n * c / m) for v, c in q.items()} for k, q in T.items()}; o = []
+    P_ = [x for x in pool if 'fk' not in x]; rnd.shuffle(P_); F = {x['id']: [(f, traits(x, D, f[1], f[2])) for f in fakes(x, D, code) if not set(f[1]) & set(bar(x))] for x in P_}
+    for x in P_:
+        if len(o) >= n: break
+        can = [(f, t) for f, t in F[x['id']] if not true or all(left[k].get(v, 0) > 0 for k, v in t.items())]   # a text without any true mark of this kind has nothing to be like
+        if not can: continue
+        f, t = max(can, key=lambda z: sum(left[k][v] / math.ceil(n * T[k][v] / m) for k, v in z[1].items() if true) + rnd.random() / 10); x['fk'] = f; x['near'] = f[1]; o.append(x)
+        x['tr'] = t
+        for k, v in t.items() if true else (): left[k][v] -= 1
+    while true and len(o) > n // 3:   # the scarce kinds are not filled: then the others are cut down to their share
+        over = max(((sum(x['tr'][k] == v for x in o) / len(o) - T[k][v] / m, k, v) for k in T for v in T[k]), key=lambda z: z[0])
+        if over[0] <= .1: break
+        z = rnd.choice([x for x in o if x['tr'][over[1]] == over[2]]); o.remove(z); del z['fk']
     return o
 def controls(I, D, packs=1):
     """{reader: {hidden, wrong, false: ids}}, the ids common to both. The numbers grow with the packages (those of the head of the file are for up to four). hidden: a true mark shown as missing; wrong: a true aci shown with the words of an object; false: an infinitive without a mark shown with one"""
     rnd = random.Random(200); many = lambda n: round(n * max(1, packs / 4)); K = {r: dict(hidden=[], wrong=[], false=[]) for r in (1, 2)}; both = []
     def put(kind, pool, n):
         c, a, b = shares(pool, n, rnd); both.extend(x['id'] for x in c); K[1][kind] += [x['id'] for x in c + a]; K[2][kind] += [x['id'] for x in c + b]
-    M = [x for x in I if x['cls'] == 'M']; two = lambda n: 2 * n - n // 4; seen = lambda q: [cell(x, c[2]) for x in M for c in x['marks'] if c[1] == q]; none = lambda q: sum(not c[3] for x in M for c in x['marks'] if c[1] == q) / max(1, len(seen(q))); own = lambda x: [j for c in x['marks'] for j in c[2]]
+    usual(I, D); M = [x for x in I if x['cls'] == 'M']; two = lambda n: 2 * n - n // 4; seen = lambda q: [traits(x, D, c[2], c[3]) for x in M for c in x['marks'] if c[1] == q]; own = lambda x: [j for c in x['marks'] for j in c[2]]
     put('wrong', like([x for x in M if any(c[1] == 'aci' for c in x['marks'])], seen('aci'), two(many(8)), D, 'aci', rnd, own), many(8)); taken = {i for r in K for i in K[r]['wrong']}
     for q, n in WANT.items(): put('hidden', [x for x in M if x['marks'][0][1] == q and x['id'] not in taken], many(n))
-    N = [x for x in I if x['cls'] == 'N' and not x['sbj']]; put('false', like(N, seen('aci'), two(many(15)), D, 'aci', rnd, bare=none('aci')), many(15)); put('false', like([x for x in N if x['head'] in SAME or not x['head']], seen('nci'), two(many(9)), D, 'nci', rnd, bare=none('nci')), many(9))
+    N = [x for x in I if x['cls'] == 'N' and not x['sbj']]; put('false', like(N, seen('aci'), two(many(15)), D, 'aci', rnd), many(15)); put('false', like(N, seen('nci'), two(many(9)), D, 'nci', rnd), many(9))
     return K, both
 def tells(DIR):
     """can a false mark be known without reading the Greek? For every technical trait of a mark as the sheets show it: its share among the false ones and among the true ones, for aci and nci apart"""
-    I, by, D = load(DIR); key = json.load(open(f'{DIR}/controls.json', encoding='utf8')); T = {q: collections.defaultdict(lambda: [0, 0]) for q in ('aci', 'nci')}; N = {q: [0, 0] for q in T}
+    I, by, D = load(DIR); usual(I, D); key = json.load(open(f'{DIR}/controls.json', encoding='utf8')); T = {q: collections.defaultdict(lambda: [0, 0]) for q in ('aci', 'nci')}; N = {q: [0, 0] for q in T}
     for r in (1, 2):
         FA, WR = key[str(r)]['false'], set(key[str(r)]['wrong'])
         for f in sorted(os.listdir(DIR)):
@@ -102,7 +135,7 @@ def tells(DIR):
                 x = by[i]; d = D[x['t']]; lo = inf_sec(x)[0]; p = lambda j: d['P'][d['W'][j][2]][0] if d['W'][j][2] is not None else ''; L = lambda j: d['L'][d['W'][j][1]][0]
                 for q, w, g in re.findall(r'(aci|nci) words (\S+) governor (\S+?)(?:;|$)', now_):
                     k = i not in FA and i not in WR; w, g = ([lo + int(n) - 1 for n in re.findall(NUM, v)] for v in (w, g)); N[q][k] += 1; case = 'accusative' if q == 'aci' else 'nominative'
-                    for t, y in {'no governing word': not g, 'governing word after the infinitive': g and g[0] > x['i'], 'governing word far away': g and abs(g[0] - x['i']) > 12, 'governing word no verb': g and not p(g[0]).startswith('verb'), 'no words': not w, 'one word': len(w) == 1, 'more than one word': len(w) > 1, 'words after the infinitive': w and min(w) > x['i'], 'words far away': w and min(abs(j - x['i']) for j in w) > 6, 'article left out before a word': any(j - 1 not in w and j > 0 and L(j - 1) == 'ὁ' and p(j - 1).split(':')[-1].split()[:3] == p(j).split(':')[-1].split()[:3] for j in w), 'words in another case': w and not any(case in p(j) for j in w), 'other marks beside it': ';' in now_}.items(): T[q][t][k] += bool(y)
+                    for t, y in {**{f'{a_}: {b_}': 1 for a_, b_ in traits(x, D, w, g).items()}, 'article left out before a word': any(j - 1 not in w and j > 0 and L(j - 1) == 'ὁ' and p(j - 1).split(':')[-1].split()[:3] == p(j).split(':')[-1].split()[:3] for j in w), 'words in another case': w and not any(case in p(j) for j in w), 'other marks beside it': ';' in now_}.items(): T[q][t][k] += bool(y)
     return {(q, t): (round(v[0] / max(1, N[q][0]), 2), round(v[1] / max(1, N[q][1]), 2)) for q in T for t, v in T[q].items()}, N
 def verb_near(x, D):
     """a governing word for a false mark: the nearest finite verb or participle of the section, before the infinitive if there is one. Without it a false mark gives itself away (independent review, 26 December 2026)"""
@@ -128,7 +161,7 @@ def pack(DIR, books):
             for t, z in secs:
                 o.append(f'\n## {t}.{z}\n' + numbered(D[t], z)); lo = inf.sections(D[t])[z][0]; num = lambda js: ','.join(str(j - lo + 1) for j in js) or '-'
                 for x in [x for x in I if x['t'] == t and x['sec'] == z]:
-                    m = [] if x['id'] in H else [(SHORT.get(c[1], c[1]), x['fk'][1] if x['id'] in WR and c[1] == 'aci' else c[2], c[3]) for c in x['marks']]
+                    m = [] if x['id'] in H else [(SHORT.get(c[1], c[1]), x['fk'][1] if x['id'] in WR and c[1] == 'aci' else c[2], x['fk'][2] if x['id'] in WR and c[1] == 'aci' else c[3]) for c in x['marks']]
                     if x['id'] in FA: m = [tuple(FK[x['id']])]
                     o.append(f"- [{x['id']}] {x['form']} · now: " + ('; '.join(f'{a} words {num(b)} governor {num(g)}' for a, b, g in m) or 'none')); k += 1; done.append(x['id'])
             open(f'{DIR}/r{r}p{p}.md', 'w', encoding='utf8').write('\n'.join(o) + '\n'); key[r]['packs'].append(k)

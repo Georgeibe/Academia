@@ -21,7 +21,7 @@ def sections(d): return {f'{p[0]}.{s[0]}': (s[2][0] - 1, s[2][1]) for p in d['pa
 def books():
     """{text: (book number, folder of the answers)}, {answer file: hash}"""
     L = [l.rstrip('\n').split('\t') for l in open(BOOKS, encoding='utf8') if l.strip() and l[0] != '#']; return {r[1]: (r[2], r[3]) for r in L if r[0] == 'book'}, {r[1]: r[2] for r in L if r[0] == 'file'}
-COMPLETE = {'anabasis': 7, 'crito': 1, 'euthyphro': 1, 'apology': 1, 'laches': 1, 'ion': 1}   # works whose infinitives are all done, and the number of their books: the third anchor, for a book gone from the register and from the list at once
+COMPLETE = {'anabasis': 7, 'crito': 1, 'euthyphro': 1, 'apology': 1, 'laches': 1, 'ion': 1, 'charmides': 1, 'meno': 1}   # works whose infinitives are all done, and the number of their books: the third anchor, for a book gone from the register and from the list at once
 def required(): return [f'{w}-{k}' if n > 1 else w for w, n in COMPLETE.items() for k in range(1, n + 1)]
 def missing(rows, bk, req=()):
     have = {r[0] for r in rows}; return [('a finished book has no lines in the register', t) for t in bk if t not in have] + [('not in the list of finished books', t) for t in sorted(have - set(bk))] + [('a book of a complete work is gone from the list of finished books', t) for t in req if t not in bk]
@@ -248,7 +248,7 @@ def problems(rows, texts, kept=None):
         if r[7] == 'added' and 'nci' in say and (r[5] not in ('nom', 'nomp') or r[4] != 'O'): bad.append(('nci without the subject of the governing verb', r[:6]))
         if r[7] == 'no mark' and r[5] == 'acc': bad.append(('a subject in the accusative and no mark', r[:6]))
         for c in M:
-            if c[1] == 'aci' and r[5] == 'accp' and not (c[2] and all('accusative' in par(j) and d.get('R', 'P' * len(W))[j] in 'nPad' and ('pronoun' not in par(j) or d['L'][W[j][1]][0] == 'αὐτός') and d['L'][W[j][1]][0] != 'ὁ' for j in c[2])): bad.append(('accp: a word of the mark is no agreeing predicate or participle', r[:4], [W[j][0] for j in c[2]]))
+            if c[1] == 'aci' and r[5] == 'accp' and not (c[2] and all('accusative' in par(j) and d.get('R', 'P' * len(W))[j] in 'nPad' and ('pronoun' not in par(j) or d['L'][W[j][1]][0] in ('αὐτός', 'οἷος')) and d['L'][W[j][1]][0] != 'ὁ' for j in c[2])): bad.append(('accp: a word of the mark is no agreeing predicate or participle', r[:4], [W[j][0] for j in c[2]]))
         v = r[10] or (r[8] if r[8].rstrip(' ?') == r[9].rstrip(' ?') else '')   # what the readers settled; another code needs its line in infinitives_decisions.tsv
         now_ = f"{'+'.join(sorted(SHORT.get(q, q) for q in r[3].split('+')))} {r[4]} {r[5]}"   # mark, function and subject, as the answers write them
         if r[7] != 'open' and v and v.removesuffix(' ?') != now_ and not decided(kept, *r[:3], 'code', v, now_): bad.append(('two readers agree, or the third says it, and the line says something else', r[:3], r[4:6], v))
