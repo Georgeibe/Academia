@@ -9,7 +9,7 @@ ka:{ttl:'სოფისტი',sub:'პლატონი, 216a–268d',T:'თ�
 let D;
 try{
  const get=async f=>{const r=await fetch(f);if(!r.ok)throw r.status;return r.json()};
- const[ST,d]=await Promise.all([get('../data/vase/sophist.json?v=v1'),get('../data/sophist.json?v=c1798301073')]);
+ const[ST,d]=await Promise.all([get('../data/vase/sophist.json?v=c1798307211'),get('../data/sophist.json?v=c1798307211')]);
  const word=(f,i)=>{const w=d.W[i-1],L=d.L[w[1]],P=d.P[w[2]],j=f.endsWith('+');return{f:j?f.slice(0,-1):f,j,t:w[3],d:L[1]+(L[7]?' → '+L[7]:''),m:{en:L[3],ru:L[4],ka:L[6]},p:{en:P[0],ru:P[1],ka:P[2]}}};
  let i=1;D=ST.map(([v,n,ref,l])=>({v,...(n?{n}:{}),ref,l:l.map(([s,g,ru,en,ka])=>({s,w:g.split(' ').map(f=>word(f,i++)),tr:{ru,en,ka}}))}));
 }catch(e){let l='en';try{l=JSON.parse(localStorage.getItem('anagnosis')).lang}catch{}const p=document.getElementById('err');p.hidden=false;p.textContent=(UI[l]||UI.en).fail;return}

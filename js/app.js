@@ -316,7 +316,7 @@ function vaseSwitch() {
   if (!x) return;
   if (!a) {
     a = document.createElement('a'); a.className = 'vasesw'; a.dataset.id = x.id;
-    a.innerHTML = `<canvas data-skin="img/vase/${x.id}.webp?v=v1" width="150" height="200" aria-hidden="true"></canvas>`;
+    a.innerHTML = `<canvas data-skin="img/vase/${x.id}.webp?v=c1798307211" width="150" height="200" aria-hidden="true"></canvas>`;
     document.querySelector('.top .lang').before(a);
     const cv = a.firstChild, plain = () => { let ok = 0; try { ok = cv.getContext('2d').getImageData(cv.width >> 1, cv.height >> 1, 1, 1).data[3]; } catch (e) {} a.classList.toggle('plain', !ok); };
     if (window.amphora) amphora(cv).then(plain, plain); else plain();
