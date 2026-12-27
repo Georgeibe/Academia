@@ -234,6 +234,23 @@ S.dict = Object.assign({ chd: 1, wsm: 1, krs: 1, lsj: 1 }, S.dict || {});
 const DICTS = [['chd', { ru: 'Черный', en: 'Cherny (Russian)', ka: 'ჩერნი (რუს.)' }], ['wsm', { ru: 'Вейсман', en: 'Weisman (Russian)', ka: 'ვეისმანი (რუს.)' }],
   ['krs', { ru: 'Краузе (Гомер)', en: 'Krause, Homer (Russian)', ka: 'კრაუზე, ჰომეროსი (რუს.)' }], ['lsj', { ru: 'LSJ (англ., сокращённо, Perseus)', en: 'LSJ (English, abridged, Perseus)', ka: 'LSJ (ინგლ., შემოკლებით, Perseus)' }]];
 const DICTL = { ru: 'Словари', en: 'Dictionaries', ka: 'ლექსიკონები' };
+// ---------- reading ruler: a band across the window, its lower edge above the line one reads; off until asked for ----------
+const rulerRoom = () => [Math.max(0, document.querySelector('.bar')?.getBoundingClientRect().bottom || 0), innerHeight - 60];   // under the controls, above the lower edge
+function rulerAt(y, keep) { const r = $('rule'), [a, b] = rulerRoom(); y = Math.round(Math.max(a, Math.min(b, y)));
+  r.style.top = y + 'px'; r.setAttribute('aria-valuemin', Math.round(a)); r.setAttribute('aria-valuemax', b); r.setAttribute('aria-valuenow', y); if (keep) { S.rulerY = y; save(); } return y; }
+function rulerShow() {
+  const on = !!S.ruler && document.body.classList.contains('reading'); let r = $('rule');
+  if (!on) { if (r) r.hidden = true; return; }
+  if (!r) {
+    r = document.createElement('div'); r.id = 'rule'; r.tabIndex = 0; r.setAttribute('role', 'slider'); r.setAttribute('aria-orientation', 'vertical'); document.body.append(r); let d = null;
+    r.addEventListener('pointerdown', e => { d = e.clientY - r.getBoundingClientRect().top; r.setPointerCapture(e.pointerId); });
+    r.addEventListener('pointermove', e => { if (d !== null) rulerAt(e.clientY - d); });
+    const end = () => { if (d !== null) { d = null; rulerAt(r.getBoundingClientRect().top, true); } }; r.addEventListener('pointerup', end); r.addEventListener('pointercancel', end);
+    r.addEventListener('keydown', e => { const s = { ArrowUp: -8, ArrowDown: 8, PageUp: -80, PageDown: 80 }[e.key]; if (s) { e.preventDefault(); e.stopPropagation(); rulerAt(r.getBoundingClientRect().top + s, true); } });
+    const again = () => { if (!r.hidden) rulerAt(S.rulerY ?? innerHeight * .4); }; addEventListener('resize', again); addEventListener('scroll', again, { passive: true });
+  }
+  r.hidden = false; r.setAttribute('aria-label', ux().rulerT); r.title = ux().rulerT; rulerAt(S.rulerY ?? innerHeight * .4);
+}
 const save = () => { try { localStorage.setItem('anagnosis', JSON.stringify(S)); } catch (e) {} };
 const cache = {};
 let D = null, text = null, book = null, page = null, sel = null, sameLem = null;
@@ -352,7 +369,7 @@ async function reader(id, b, pg) {
       ${bookNav}
       <nav class="pages" aria-label="${esc(x.unit[S.lang])}">${pages.map(p => `<button data-p="${p}" aria-current="${p === page}">${p}</button>`).join('')}</nav>
       <div class="ctrl">
-        <div class="key" role="group">${TENSES.map(k => `<button class="T${k}" data-t="${k}" aria-pressed="${!!S.on[k]}"><i></i>${esc(t().tense[k])}</button>`).join('')}${D.R ? rlLegend() : ''}<span class="gearw"><button class="gear" id="gear" aria-expanded="false" title="${esc(t().marks)}" aria-label="${esc(t().marks)}">⚙</button><div class="marks" id="marks" hidden><div><span class="fsl">${esc(t().fs)}</span><div class="fsrow"><button id="fsdn" aria-label="${esc(t().fsDn)}" title="${esc(t().fsDn)}"><small>A</small>−</button><span id="fsv">${Math.round(S.fs * 100)}%</span><button id="fsup" aria-label="${esc(t().fsUp)}" title="${esc(t().fsUp)}">A+</button></div></div><div><label for="mptc">${esc(t().ptc)}</label><select id="mptc">${STY.map(k => `<option value="${k}" ${S.ptc === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div><div><label for="minf">${esc(t().inf)}</label><select id="minf">${STY.map(k => `<option value="${k}" ${S.inf === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div><div><label for="mgll">${esc(ux().gll)}</label><select id="mgll">${[['auto', ux().auto], ['en', 'English'], ['ru', 'Русский'], ['ka', 'ქართული']].map(([k, n]) => `<option value="${k}" ${(S.gll || 'auto') === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div><div><label class="dck"><input type="checkbox" id="mcol" ${S.nocol ? '' : 'checked'}> ${esc(ux().col)}</label></div><div class="ornset"><label class="dck"><input type="checkbox" id="morn" ${S.ornOff ? '' : 'checked'}> ${esc(ux().orn)}</label><label class="dck"><input type="checkbox" id="morm" ${S.ornStill ? '' : 'checked'}${S.ornOff ? ' disabled' : ''}> ${esc(ux().ornm)}</label></div></div></span></div>
+        <div class="key" role="group">${TENSES.map(k => `<button class="T${k}" data-t="${k}" aria-pressed="${!!S.on[k]}"><i></i>${esc(t().tense[k])}</button>`).join('')}${D.R ? rlLegend() : ''}<span class="gearw"><button class="gear" id="gear" aria-expanded="false" title="${esc(t().marks)}" aria-label="${esc(t().marks)}">⚙</button><div class="marks" id="marks" hidden><div><span class="fsl">${esc(t().fs)}</span><div class="fsrow"><button id="fsdn" aria-label="${esc(t().fsDn)}" title="${esc(t().fsDn)}"><small>A</small>−</button><span id="fsv">${Math.round(S.fs * 100)}%</span><button id="fsup" aria-label="${esc(t().fsUp)}" title="${esc(t().fsUp)}">A+</button></div></div><div><label for="mptc">${esc(t().ptc)}</label><select id="mptc">${STY.map(k => `<option value="${k}" ${S.ptc === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div><div><label for="minf">${esc(t().inf)}</label><select id="minf">${STY.map(k => `<option value="${k}" ${S.inf === k ? 'selected' : ''}>${esc(t().sty[k])}</option>`).join('')}</select></div><div><label for="mgll">${esc(ux().gll)}</label><select id="mgll">${[['auto', ux().auto], ['en', 'English'], ['ru', 'Русский'], ['ka', 'ქართული']].map(([k, n]) => `<option value="${k}" ${(S.gll || 'auto') === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div><div><label class="dck"><input type="checkbox" id="mcol" ${S.nocol ? '' : 'checked'}> ${esc(ux().col)}</label></div><div class="ornset"><label class="dck"><input type="checkbox" id="morn" ${S.ornOff ? '' : 'checked'}> ${esc(ux().orn)}</label><label class="dck"><input type="checkbox" id="morm" ${S.ornStill ? '' : 'checked'}${S.ornOff ? ' disabled' : ''}> ${esc(ux().ornm)}</label></div></div></span><label class="rulerl"><input type="checkbox" id="ruler" ${S.ruler ? 'checked' : ''}> ${esc(ux().ruler)}</label></div>
         <div class="opts">
           <label for="tr" ${x.study ? 'hidden' : ''}>${esc(t().trans)}</label>
           <select id="tr" ${x.study ? 'hidden' : ''}><option value="none">${esc(t().none)}</option><option value="en" ${hasEn ? '' : 'disabled'}>${esc(!hasEn && !x.study ? t().en_soon : x.enLabel ? x.enLabel[S.lang] : t().en)}</option>
@@ -386,7 +403,7 @@ const bmList = () => Object.values(S.bms).map(m => [TEXTS.find(a => a.id === m.i
 const bmHere = () => { const m = bmOf(); return !!(m && (m.book || null) === (book || null) && String(m.page) === String(page)); };
 const barBottom = () => { const b = document.querySelector('.bar'); return b && getComputedStyle(b).position === 'sticky' ? Math.max(0, b.getBoundingClientRect().bottom) : 0; };
 function bmButton() {
-  const b = $('bm'); b.hidden = !text; document.body.classList.toggle('reading', !!text); vaseSwitch(); bmPlace(); ornLater();
+  const b = $('bm'); b.hidden = !text; document.body.classList.toggle('reading', !!text); rulerShow(); vaseSwitch(); bmPlace(); ornLater();
   b.setAttribute('aria-pressed', bmHere()); b.title = t().bm; b.setAttribute('aria-label', t().bm);
   document.querySelectorAll('.sec.bmk').forEach(e => e.classList.remove('bmk'));
   if (bmHere()) { const e = $('s' + bmOf().key); if (e) e.classList.add('bmk'); }
@@ -654,15 +671,15 @@ const gloss = l => { const g = glossLang(); return g === 'ru' ? (l[4] || l[3]) :
 
 // ---------- reading options added after B. Crowell's review (Dec 2026) ----------
 const UIX = {
-  en: { orn: 'Ornament in the margins', ornm: 'Moving birds', gll: 'Meanings in', auto: 'as the translation', col: 'Colour marking', fold: 'Hide controls', unfold: 'Show controls',
+  en: { ruler: 'Ruler', rulerT: 'Reading ruler: drag it up or down, or use the arrow keys', orn: 'Ornament in the margins', ornm: 'Moving birds', gll: 'Meanings in', auto: 'as the translation', col: 'Colour marking', fold: 'Hide controls', unfold: 'Show controls',
         src: 'Analysis', st: { m: 'original hand annotation', i: 'checked with AI assistance (recorded review)', h: 'checked by a person', r: 'read in its sentence by two AI readers', a: 'automatic, not further checked', d: 'ambiguous: see alternatives' },
         so: { a: 'Perseus AGDT', p: 'Pedalion', g: 'V. Gorman', x: 'GLAUx (automatic)', e: 'Anagnosis tagging (no treebank)' }, fix: 'differs: corrected by Anagnosis',
         altc: 'Also possible in this context', altm: 'Same form, other analyses (out of context)', lsj: 'LSJ (Perseus digitisation, abridged: main senses only)' },
-  ru: { orn: 'Орнамент на полях', ornm: 'Живые птицы', gll: 'Значения на', auto: 'как перевод', col: 'Цветовая разметка', fold: 'Скрыть панель', unfold: 'Показать панель',
+  ru: { ruler: 'Линейка', rulerT: 'Линейка для чтения: двигайте её вверх и вниз пальцем, мышью или стрелками', orn: 'Орнамент на полях', ornm: 'Живые птицы', gll: 'Значения на', auto: 'как перевод', col: 'Цветовая разметка', fold: 'Скрыть панель', unfold: 'Показать панель',
         src: 'Разбор', st: { m: 'исходная ручная разметка', i: 'проверено с помощью ИИ (записанная проверка)', h: 'проверено человеком', r: 'прочитано в предложении двумя читателями-ИИ', a: 'автоматически, без дополнительной проверки', d: 'неоднозначно: см. альтернативы' },
         so: { a: 'Perseus AGDT', p: 'Pedalion', g: 'В. Горман', x: 'GLAUx (автоматически)', e: 'разметка Anagnosis (без трибанка)' }, fix: 'расходится: исправлено Anagnosis',
         altc: 'В этом контексте возможно также', altm: 'Та же форма, другие разборы (вне контекста)', lsj: 'LSJ (оцифровка Perseus, сокращённо: только основные значения)' },
-  ka: { orn: 'ორნამენტი აშიებზე', ornm: 'მოძრავი ჩიტები', gll: 'მნიშვნელობები', auto: 'თარგმანის მიხედვით', col: 'ფერადი მონიშვნა', fold: 'პანელის დამალვა', unfold: 'პანელის ჩვენება',
+  ka: { ruler: 'სახაზავი', rulerT: 'საკითხავი სახაზავი: გადაადგილეთ ზემოთ და ქვემოთ თითით, მაუსით ან ისრებით', orn: 'ორნამენტი აშიებზე', ornm: 'მოძრავი ჩიტები', gll: 'მნიშვნელობები', auto: 'თარგმანის მიხედვით', col: 'ფერადი მონიშვნა', fold: 'პანელის დამალვა', unfold: 'პანელის ჩვენება',
         src: 'ანალიზი', st: { m: 'ორიგინალური ხელით მონიშვნა', i: 'შემოწმებულია ხელოვნური ინტელექტის დახმარებით (ჩაწერილი შემოწმება)', h: 'შემოწმებულია ადამიანის მიერ', r: 'წინადადებაში წაიკითხა ორმა ხელოვნურმა ინტელექტმა', a: 'ავტომატური, დამატებით შეუმოწმებელი', d: 'ორაზროვანი: იხ. ალტერნატივები' },
         so: { a: 'Perseus AGDT', p: 'Pedalion', g: 'ვ. გორმანი', x: 'GLAUx (ავტომატური)', e: 'Anagnosis-ის მონიშვნა (ტრიბანკის გარეშე)' }, fix: 'შესწორებულია Anagnosis-ის მიერ',
         altc: 'ამ კონტექსტში შესაძლებელია აგრეთვე', altm: 'იგივე ფორმა, სხვა ანალიზი (კონტექსტის გარეშე)', lsj: 'LSJ (Perseus-ის დიგიტალიზაცია, შემოკლებით: მხოლოდ ძირითადი მნიშვნელობები)' } };
@@ -861,6 +878,7 @@ function lsjInfo(lem) {
 // ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
 let IDM = null;
 const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1798351310').then(r => r.json()).catch(() => ({})));
+const IDMX = { ru: 'Конструкция с ἔχω', en: 'Construction with ἔχω', ka: 'კონსტრუქცია ἔχω-სთან' };   // uses of ἔχω (ids echo_…, tools/echo_uses.tsv): grammar, not a fixed expression
 const IDMH = { ru: 'Устойчивое выражение', en: 'Fixed expression', ka: 'მყარი გამოთქმა' };
 function idmMark(ks) {
   document.querySelectorAll('.id-m').forEach(e => e.classList.remove('id-m'));
@@ -873,7 +891,7 @@ function idmInfo(i) {
     if (!$('card').classList.contains('on') || !sel || +sel.dataset.i !== i + 1) return;
     const lg = glossLang(), k = lg === 'ru' ? 1 : lg === 'ka' ? 3 : 2;
     el.innerHTML = occ.map(([ks, id]) => { const r = T[id]; if (!r) return '';
-      return `<div class="cxb idb"><div class="cxh">${esc(IDMH[lg] || IDMH.en)}</div><div class="cxn" lang="grc">${esc(r[0])}</div>` +
+      return `<div class="cxb idb"><div class="cxh">${(id.startsWith('echo_') ? esc(IDMX[lg] || IDMX.en).replace('ἔχω', '<span lang="grc" style="text-transform:none;font-size:14px">ἔχω</span>') : esc(IDMH[lg] || IDMH.en))}</div><div class="cxn" lang="grc">${esc(r[0])}</div>` +
         `<div class="cxe">${esc(r[k] || r[2])}</div><div class="cxw"><b lang="grc">${esc(ks.map((x, j) => (j && x - ks[j - 1] > 1 ? '… ' : '') + D.W[x][0]).join(' '))}</b></div></div>`; }).join('');
     el.hidden = false; idmMark([].concat(...occ.map(m => m[0])));
   });
@@ -1999,6 +2017,7 @@ $('app').addEventListener('click', e => {
   if (e.target.id === 'fold') { S.fold = !S.fold; save(); const b = document.querySelector('.bar'); b.classList.toggle('folded', S.fold); e.target.textContent = S.fold ? '▸' : '▾'; e.target.setAttribute('aria-expanded', !S.fold); e.target.title = S.fold ? ux().unfold : ux().fold; return; }
   if (e.target.id === 'morn') { S.ornOff = !e.target.checked; save(); $('morm').disabled = S.ornOff; placeMargins(); return; }
   if (e.target.id === 'morm') { S.ornStill = !e.target.checked; save(); placeMargins(); return; }
+  if (e.target.id === 'ruler') { S.ruler = e.target.checked; save(); rulerShow(); return; }
   if (e.target.id === 'mcol') { S.nocol = !e.target.checked; save(); $('text').classList.toggle('nocol', S.nocol); return; }
   if (e.target.id === 'gear') { const m = $('marks'); m.hidden = !m.hidden; e.target.setAttribute('aria-expanded', !m.hidden); return; }
   if ($('marks') && !$('marks').hidden && !e.target.closest('.gearw')) { $('marks').hidden = true; $('gear').setAttribute('aria-expanded', 'false'); }

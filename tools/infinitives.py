@@ -12,7 +12,7 @@ Rules (EDITORIAL.md §15, rule 14): aci only with a subject of its own, expresse
 reader1, reader2, third: mark, function, subject, ? = not sure, as answered (tools/stages/infinitives_1/ and so on; an item there is TEXT.SECTION.WORD, the word counted in its section; in the first two folders the bare number of the book of the Anabasis stands for the text)
 usage: infinitives.py [--check]   problems, exit 1 · --write   put CP into the data · --stats   the numbers · --unmarked   list of the read infinitives without a mark · --count   write the numbers of the register down, after a change that is meant · --suspects TEXT…   places for a further look: second subjects, cases of predicates · --old-aci   the older aci of all texts with nothing but an adjective or participle for their words (kept in tools/stages/aci_to_check.tsv)"""
 import collections, hashlib, json, os, re, sys, unicodedata
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); from token_select import one, write_all; from mark_fixes import at
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); from token_select import one, write_all; from mark_fixes import at, far, FAR
 F = os.path.join(R, 'tools', 'infinitives.tsv'); BOOKS = os.path.join(R, 'tools', 'stages', 'infinitives_books.tsv'); CODES = ('aci', 'nci', 'an_inf', 'art_inf', 'hoste_inf', 'prin'); ST = {'marked before', 'added', 'no mark', 'open', 'taken out'}
 FU = dict(S='subject', C='complement or object of a verb', O='indirect discourse', F='purpose', E='with an adjective, adverb or noun', A='articular', R='result', T='πρίν', B='absolute'); SU = set('acc accp nom nomp same obj dat gen ctx gnr imp - ·'.split())
 def lines(): return [l.rstrip('\n').split('\t') for l in open(F, encoding='utf8') if l.strip() and l[0] != '#']
@@ -99,7 +99,7 @@ def governs(d, j):
 def spot(d, sec, js):
     """words by their places, not only their spelling: FORM, FORM#n where the section has the form more than once, @SECTION beyond the section sec"""
     S = sections(d); o = []
-    for j in js: s = next(k for k, (a, b) in S.items() if a <= j < b); o.append(name(d, '', s, j) + ('' if s == sec else '@' + s))
+    for j in js: s = next(k for k, (a, b) in S.items() if a <= j < b); o.append(name(d, '', s, j) + ('' if s == sec else ('@' if S[sec][0] - FAR <= j < S[sec][1] + FAR else '@@') + s))
     return ' '.join(o) or '-'
 def governed(rows, texts, bk=None, extra=None, kept=None):
     """the governing word of a line is the one the readers settled (the third, or the two where they agree) unless infinitives_decisions.tsv decides for exactly another word, and that of the mark is the same. Two readers who name different words, and no third: a decision is needed, whatever the mark. aci, nci: the mark names the word of the register, none only where that has '-'. art_inf, hoste_inf, prin, an_inf: by the custom of the site the mark may leave the word out (the article, ὥστε, πρίν, ἄν say what the infinitive is), but if it names one, it is that of the register"""
@@ -277,7 +277,7 @@ def fit(rows, texts):
         if r[7] != 'open' and '·' in r[4:6]: bad.append(('function or subject not determined', *r[:6]))
     return bad
 def stale(rows, texts): return [('CP of the data is not that of the register: run tools/infinitives.py --write', t) for t, d in texts.items() if d.get('CP', []) != understood(rows, d, t)]
-def everything(rows, texts, listed=None): bk, fi = listed or books(); USED.clear(); return missing(rows, bk, required()) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts, [z for z in more() if z[0] in bk])) + reread(rows, texts) + stale(rows, texts) + unasked(rows) + journal(rows) + counted(rows) + evidence(rows, bk, texts) + fit(rows, texts) + composition({t: texts[t] for t in bk if t in texts}, None, bk) + governed(rows, {t: texts[t] for t in bk if t in texts}, bk) + idle(decisions(), [t for t in bk if t in texts])
+def everything(rows, texts, listed=None): bk, fi = listed or books(); USED.clear(); have = {(*r[:3], r[6]) for r in rows}; return [('a line of far_governors.tsv that the register does not use', *k) for k in far() if k not in have] + missing(rows, bk, required()) + files(fi) + problems(rows, {t: texts[t] for t in bk}) + unlike(rows, texts, answers(bk, texts, [z for z in more() if z[0] in bk])) + reread(rows, texts) + stale(rows, texts) + unasked(rows) + journal(rows) + counted(rows) + evidence(rows, bk, texts) + fit(rows, texts) + composition({t: texts[t] for t in bk if t in texts}, None, bk) + governed(rows, {t: texts[t] for t in bk if t in texts}, bk) + idle(decisions(), [t for t in bk if t in texts])
 def understood(rows, d, t): return sorted(one(d['W'], *sections(d)[r[1]], r[2]) for r in rows if r[0] == t and r[5] == 'accp' and 'aci' in r[3].split('+'))
 def problems(rows, texts, kept=None):
     """[what is wrong]; rows: the lines, texts: {name: data} of the texts that must be complete"""
@@ -303,6 +303,7 @@ def problems(rows, texts, kept=None):
         v = r[10] or (r[8] if r[8].rstrip(' ?') == r[9].rstrip(' ?') else '')   # what the readers settled; another code needs its line in infinitives_decisions.tsv
         now_ = f"{'+'.join(sorted(SHORT.get(q, q) for q in r[3].split('+')))} {r[4]} {r[5]}"   # mark, function and subject, as the answers write them
         if r[7] != 'open' and v and v.removesuffix(' ?') != now_ and not decided(kept, *r[:3], 'code', v, now_): bad.append(('two readers agree, or the third says it, and the line says something else', r[:3], r[4:6], v))
+        if '@@' in r[6] and (*r[:3], r[6]) not in far(): bad.append(('a governing word far back without its line in far_governors.tsv', r[:3], r[6]))
         if r[6] != '-':
             try:
                 if not governs(d, at(W, S, r[1], r[6])): bad.append(('a particle, conjunction or article cannot govern: a word miscounted?', r[:3], r[6]))

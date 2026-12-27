@@ -17,6 +17,7 @@ Starts a local server on a free port and, on a phone-size and a desktop-size pag
     first and Greek name second (ONLY_LIBRARY=1 runs this part alone);
   - the way to the vase painting: a turning amphora in the top bar beside the language switcher, only in a dialogue that has
     one, leading to the same page and back, fitting a 360 px screen, with a plain outline if it cannot be painted (ONLY_VASE=1);
+  - the button for the translation in the vase paintings, in every language of the interface; the reading ruler (ONLY_RULER=1: these two);
   - no JavaScript errors.
 Exit code 1 on any failure; 2 if Playwright or a browser is missing (then the test is skipped by check.sh).
 """
@@ -748,6 +749,71 @@ async def vase_switch(b, vw, name):
     except Exception: F('the picture of the amphora comes from another address: the amphora is not painted')
     await ctx.close(); near.shutdown(); far.shutdown()
 
+async def vase_translation(b, vw, name):
+    """Vase paintings: the button for the translation is there in every language of the interface; where the text has no translation into
+    that language (Meno: none into English) it gives those there are, with a choice between them, and says so in the lang attribute."""
+    ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}, reduced_motion='reduce'); pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    F = lambda m: fails.append(f'{name} vase translation: {m}')
+    st = lambda: pg.evaluate("() => { const q = i => document.getElementById(i), t = q('tr'); return { tog: !q('tog').hidden && q('tog').getBoundingClientRect().height > 30, on: q('tog').getAttribute('aria-pressed'), tr: t.hidden ? '' : t.textContent, lang: t.lang, ch: q('trl').hidden ? '' : [...q('trl').children].map(x => x.textContent + (x.getAttribute('aria-pressed') === 'true' ? '*' : '')).join(' '), wide: document.documentElement.scrollWidth > innerWidth } }")
+    CY = lambda s: bool(re.search('[а-я]', s)); GE = lambda s: bool(re.search('[ა-ჰ]', s))
+    try:
+        await pg.goto(BASE + 'vase/meno.html'); await pg.wait_for_selector('#gr .w', timeout=15000)
+        z = await st()
+        if not z['tog'] or z['on'] != 'false' or z['tr']: F(f'Meno in English, first visit: the button must be there, not pressed, no translation: {z}')
+        await pg.click('#tog'); z = await st()
+        if z['on'] != 'true' or not CY(z['tr']) or z['lang'] != 'ru' or z['ch'] != 'RU* GE': F(f'Meno in English, button pressed: {z}')
+        await pg.click('#trl [data-tr=ka]'); z = await st()
+        if not GE(z['tr']) or z['lang'] != 'ka' or z['ch'] != 'RU GE*': F(f'Meno in English, Georgian chosen: {z}')
+        await pg.reload(); await pg.wait_for_selector('#gr .w', timeout=15000); z = await st()
+        if not GE(z['tr']): F(f'the choice is not kept after a reload: {z}')
+        await pg.click('#tog'); z = await st()
+        if z['on'] != 'false' or z['tr'] or z['ch']: F(f'switched off: {z}')
+        await pg.click('#tog'); await pg.click('#l-ru'); z = await st()
+        if not CY(z['tr']) or z['ch'] != 'RU* GE': F(f'Russian interface: the translation follows it: {z}')
+        await pg.click('#l-en'); z = await st()
+        if not CY(z['tr']): F(f'from Russian to English the Russian translation stays: {z}')
+        await pg.goto(BASE + 'vase/sophist.html'); await pg.wait_for_selector('#gr .w', timeout=15000); z = await st()
+        if not z['tog'] or z['on'] != 'true' or z['lang'] != 'en' or CY(z['tr']) or GE(z['tr']) or not z['tr'] or z['ch'] != 'EN* RU GE': F(f'Sophist in English: {z}')
+        await pg.set_viewport_size({'width': 320, 'height': 700}); await pg.wait_for_timeout(200); z = await st()
+        if z['wide']: F('wider than a screen of 320 px')
+        if errs: F(f'JavaScript errors: {errs[:2]}')
+    except Exception as e: F(f'stopped: {str(e).splitlines()[0][:160]}')
+    await ctx.close()
+
+async def ruler(b, vw, name):
+    """The reading ruler: off on a first visit, switched on beside the gear, across the whole window, moved by mouse and keys, kept
+    after a reload and on another page, never over the controls or the word card, not on the start page."""
+    ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}); pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    F = lambda m: fails.append(f'{name} ruler: {m}')
+    box = lambda s: pg.evaluate("s => { const e = document.querySelector(s); if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom } }", s)
+    try:
+        await pg.goto(BASE + '#anabasis-6-3'); await pg.wait_for_selector('#text .w', timeout=15000)
+        if await box('#rule'): F('shown on a first visit')
+        g, l = await box('#gear'), await box('.rulerl')
+        if l['l'] < g['r'] - 1 and l['t'] < g['b'] - 1: F(f'the switch does not stand after the gear: {g} {l}')
+        await pg.check('#ruler'); r = await box('#rule'); w = await pg.evaluate('document.documentElement.clientWidth')
+        if not r or r['l'] > 0 or r['r'] < w: F(f'not across the whole window: {r}')
+        await pg.mouse.move(w / 2, r['t'] + 10); await pg.mouse.down(); await pg.mouse.move(w / 2, r['t'] + 130, steps=4); await pg.mouse.up(); q = await box('#rule')
+        if abs(q['t'] - r['t'] - 120) > 2: F(f"dragged by 120 px it moved by {q['t'] - r['t']}")
+        await pg.focus('#rule'); await pg.keyboard.press('ArrowUp'); k = await box('#rule')
+        if abs(q['t'] - k['t'] - 8) > 1: F('the arrow key does not move it')
+        await pg.reload(); await pg.wait_for_selector('#text .w', timeout=15000); z = await box('#rule')
+        if not z or abs(z['t'] - k['t']) > 1: F(f'its place is not kept after a reload: {k} {z}')
+        await pg.evaluate('scrollTo(0, 900)'); await pg.wait_for_timeout(300)
+        await pg.mouse.move(w / 2, z['t'] + 10); await pg.mouse.down(); await pg.mouse.move(w / 2, 1, steps=4); await pg.mouse.up(); u, bar = await box('#rule'), await box('.bar')
+        if u['t'] < bar['b'] - 1: F(f'it goes over the controls: {u} {bar}')
+        await pg.evaluate("[...document.querySelectorAll('#text .w')].find(e => { const r = e.getBoundingClientRect(); return r.top > innerHeight * .55 && r.bottom < innerHeight - 40 }).click()"); await pg.wait_for_selector('#card.on'); await pg.wait_for_timeout(300)
+        if not await pg.evaluate("() => { const c = document.getElementById('card').getBoundingClientRect(), r = document.getElementById('rule'); r.style.top = c.top + 20 + 'px'; return !!document.elementFromPoint(c.left + c.width / 2, c.top + 30).closest('#card') }"): F('it lies over the word card')
+        await pg.goto(BASE + '#'); await pg.wait_for_selector('.tocrow', timeout=10000)
+        if await box('#rule'): F('shown on the start page')
+        await pg.goto(BASE + '#meno-70'); await pg.wait_for_selector('#text .w', timeout=15000)
+        if not await box('#rule'): F('not shown in another text')
+        await pg.uncheck('#ruler')
+        if await box('#rule'): F('cannot be switched off')
+        if errs: F(f'JavaScript errors: {errs[:2]}')
+    except Exception as e: F(f'stopped: {str(e).splitlines()[0][:160]}')
+    await ctx.close()
+
 async def main():
     async with async_playwright() as p:
         try:
@@ -756,10 +822,11 @@ async def main():
             print('SKIP: no browser:', str(e).splitlines()[0]); sys.exit(2)
         for vw, name in (((430, 900), 'phone'), ((1280, 900), 'desktop')):
             try:
-                if os.environ.get('ONLY_VASE'): await vase_switch(b, vw, name); continue
+                if os.environ.get('ONLY_RULER'): await ruler(b, vw, name); await vase_translation(b, vw, name); continue
+                if os.environ.get('ONLY_VASE'): await vase_switch(b, vw, name); await vase_translation(b, vw, name); continue
                 await library_page(b, vw, name)
                 if os.environ.get('ONLY_LIBRARY'): continue
-                await vase_switch(b, vw, name)
+                await vase_switch(b, vw, name); await vase_translation(b, vw, name); await ruler(b, vw, name)
                 if not os.environ.get('ONLY_FEATURES'): await run(b, vw, name)
                 await features(b, vw, name)
             except Exception as e:

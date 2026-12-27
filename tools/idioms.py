@@ -8,7 +8,8 @@ Pattern elements: 'L:lemma|lemma' (lemma), 'Q' (nominative participle), 'S' (sup
 full match), suffix '?' = optional. Mode 'seq' = in this order with at most `gap` words between
 neighbours; 'bag' = in any order within `win` consecutive words. Never across a sentence end.
 """
-import json, glob, os, re, unicodedata as ud
+import json, glob, os, re, sys, unicodedata as ud
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import echo_uses
 
 here = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(here, '..', 'data')
@@ -34,7 +35,7 @@ ID = {
  'peri_pollou': ('seq', 3, ['F:περι', 'F:πολλου|πλειονος|πλεισ?του|παντος|ολιγου|ουδενος|μηδενος|ελαχιστου|μεγαλου', 'L:ποιέω|ἡγέομαι'],
    'περὶ πολλοῦ (πλείστου, παντός, ὀλίγου, οὐδενός) ποιεῖσθαι',
    'высоко (выше всего, мало, ни во что) ценить', 'value highly (above all, little, not at all)', 'მაღლა (ყველაფერზე მეტად, ცოტად, არაფრად) დაფასება'),
- 'diken_didonai': ('bag', 4, ['F:δικην|δικας', 'L:δίδωμι'], 'δίκην διδόναι',
+ 'diken_didonai': ('bag', 4, ['F:δικην|δικας', 'L:δίδωμι|δοτέος'], 'δίκην διδόναι',
    'нести наказание, быть наказанным', 'pay the penalty, be punished', 'სასჯელის მიღება, დასჯა'),
  'diken_lambanein': ('bag', 2, ['F:δικην|δικας', 'L:λαμβάνω'], 'δίκην λαμβάνειν (παρά τινος)',
    'наказывать (кого-л.), получать удовлетворение', 'punish (sb.), exact a penalty', 'დასჯა (ვინმესი)'),
@@ -171,6 +172,32 @@ ID = {
  'machen_poieisthai': ('bag', 3, ['F:μαχην|μαχας', 'L:ποιέω|συνάπτω|συμβάλλω'], 'μάχην ποιεῖσθαι (συνάπτειν)',
    'дать сражение, вступить в бой', 'fight a battle, join battle', 'ბრძოლის გამართვა'),
 
+ # ἔχω: in Plato and Xenophon these marks are placed by hand, from tools/echo_uses.tsv (every form read in its sentence); None = no pattern. LSJ s.v. A.III, B; Smyth 1438, 1441, 599 b, 1963, 2062 a
+ 'echo_inf': (None, 0, [], 'ἔχω εἰπεῖν (ποιεῖν, λέγειν …)',
+   'мочь, быть в состоянии (сделать что-л.): ἔχω с инфинитивом. ἔχεις μοι εἰπεῖν; — можешь ли ты мне сказать? οὐκ ἔχω λέγειν — не могу сказать. Инфинитив может подразумеваться: οὐκ ἔχω — не могу (сказать)',
+   'be able, have the means (to do sth.): ἔχω with the infinitive. ἔχεις μοι εἰπεῖν; - can you tell me? οὐκ ἔχω λέγειν - I cannot say. The infinitive may be understood: οὐκ ἔχω - I cannot (say)',
+   'შეძლება, ძალა შესწევს (რისიმე გაკეთება): ἔχω ინფინიტივთან. ἔχεις μοι εἰπεῖν; — შეგიძლია მითხრა? οὐκ ἔχω λέγειν — ვერ ვიტყვი. ინფინიტივი შეიძლება იგულისხმებოდეს: οὐκ ἔχω — ვერ (ვიტყვი)'),
+ 'echo_adv': (None, 0, [], 'ὀρθῶς, οἰκείως, ἀσθενῶς … ἔχειν',
+   'быть в каком-л. состоянии: ἔχω с наречием (без дополнения) = «быть» с прилагательным. ἀσθενῶς ἔχειν — быть слабым, ὀρθῶς ἔχει — (это) верно, οἰκείως ἔχειν τινί — быть близким кому-л.; с род. п.: «в отношении чего-л.»',
+   'be in a certain state: ἔχω with an adverb (and no object) = “be” with an adjective. ἀσθενῶς ἔχειν - be weak, ὀρθῶς ἔχει - it is right, οἰκείως ἔχειν τινί - be on close terms with sb.; with the genitive: “as regards sth.”',
+   'რაიმე მდგომარეობაში ყოფნა: ἔχω ზმნიზედასთან (დამატების გარეშე) = „ყოფნა“ ზედსართავთან. ἀσθενῶς ἔχειν — სისუსტე, სუსტად ყოფნა, ὀρθῶς ἔχει — სწორია, οἰκείως ἔχειν τινί — ვინმესთან სიახლოვე; ნათესაობითთან: „რაიმეს მხრივ“'),
+ 'echo_houtos': (None, 0, [], 'οὕτως ἔχει, πῶς ἔχει, ἄλλως ἔχει',
+   'обстоять, быть таким-то образом: οὕτως ἔχει — дело обстоит так, это так; πῶς ἔχει; — как обстоит дело? ἄλλως ἔχει — дело обстоит иначе; ὡς εἶχεν — как был. О человеке: быть настроенным, чувствовать себя (πῶς ἔχεις;)',
+   'be so, stand (of affairs): οὕτως ἔχει - it is so, that is how things stand; πῶς ἔχει; - how is it? ἄλλως ἔχει - it is otherwise; ὡς εἶχεν - just as he was. Of a person: be disposed, feel (πῶς ἔχεις;)',
+   'საქმის ვითარება: οὕτως ἔχει — ასეა საქმე, ეს ასეა; πῶς ἔχει; — როგორ არის საქმე? ἄλλως ἔχει — სხვაგვარადაა; ὡς εἶχεν — როგორც იყო. პირზე: განწყობა, თავის გრძნობა (πῶς ἔχεις;)'),
+ 'echo_ptc': (None, 0, [], 'ἔχω + μετοχή: θαυμάσας ἔχω, καταλαβὼν ἔχω',
+   'результат, который сохраняется: ἔχω с причастием аориста (реже перфекта) — «сделал, и так оно и остаётся». θαυμάσας ἔχω — я давно дивлюсь. В аттической прозе ἔχω при этом обычно сохраняет и своё значение: καταλαβὼν ἔχει — захватил и (теперь) держит',
+   'a result that lasts: ἔχω with an aorist (more rarely perfect) participle, “have done and keep it so”. θαυμάσας ἔχω - I have long wondered. In Attic prose ἔχω usually keeps its own force as well: καταλαβὼν ἔχει - he has seized and (now) holds',
+   'შედეგი, რომელიც გრძელდება: ἔχω აორისტის (იშვიათად პერფექტის) მიმღეობასთან — „გააკეთა და ასე რჩება“. θαυμάσας ἔχω — დიდი ხანია მიკვირს. ატიკურ პროზაში ἔχω ჩვეულებრივ თავის მნიშვნელობასაც ინარჩუნებს: καταλαβὼν ἔχει — დაიკავა და (ახლა) უჭირავს'),
+ 'echo_q': (None, 0, [], 'οὐκ ἔχω ὅ τι (ὅπως, ποῖ, τί) …',
+   'не знать, что (как, куда) …: ἔχω с косвенным вопросом. οὐκ ἔχω ὅ τι εἴπω — не знаю, что сказать; οὐκ ἔχω ὅπως — не вижу, как. Без отрицания: знать, что …',
+   'not know what (how, where to) …: ἔχω with a dependent question. οὐκ ἔχω ὅ τι εἴπω - I do not know what to say; οὐκ ἔχω ὅπως - I do not see how. Without a negative: know what …',
+   'არ იცოდე, რა (როგორ, საით) …: ἔχω ირიბ კითხვასთან. οὐκ ἔχω ὅ τι εἴπω — არ ვიცი, რა ვთქვა; οὐκ ἔχω ὅπως — ვერ ვხედავ, როგორ. უარყოფის გარეშე: იცოდე, რა …'),
+ 'echo_echon': (None, 0, [], 'φλυαρεῖς ἔχων, ληρεῖς ἔχων',
+   'делать что-л. не переставая: причастие ἔχων при глаголах «болтать вздор, медлить». φλυαρεῖς ἔχων — ты всё болтаешь вздор',
+   'keep on doing: the participle ἔχων with verbs of talking nonsense, dawdling. φλυαρεῖς ἔχων - you keep talking nonsense',
+   'რისიმე განუწყვეტლივ კეთება: მიმღეობა ἔχων ზმნებთან „სისულელის ლაპარაკი, ყოყმანი“. φλυαρεῖς ἔχων — სულ სისულელეს ლაპარაკობ'),
+
 }
 
 PERS = set(ud.normalize('NFC', x) for x in 'βασιλεύς ἀνήρ ἄνθρωπος στρατηγός σατράπης τύραννος πατήρ μήτηρ ἀδελφός γυνή παῖς ἑταῖρος δεσπότης θεός ἡγεμών ἄρχων πρέσβυς ἐγώ σύ αὐτός ἑαυτοῦ ἐκεῖνος'.split())
@@ -201,7 +228,7 @@ def compile_el(e):
     v = ''.join(c for c in ud.normalize('NFD', v) if not ud.combining(c))
     return ('F', re.compile('(?:' + v + ')$'), False)
 
-PAT = {k: (m, n, [compile_el(e) for e in els]) for k, (m, n, els, *_) in ID.items()}
+PAT = {k: (m, n, [compile_el(e) for e in els]) for k, (m, n, els, *_) in ID.items() if m}
 
 def ok(el, tok):
     k, v, _ = el
@@ -240,6 +267,7 @@ def find(toks):
                     if max(chain) - min(chain) <= gap: res.append((sorted(chain), key))
     return res
 
+ECHO = echo_uses.lines()
 total = {}
 for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
     try:
@@ -278,12 +306,15 @@ for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
                     ctx = ' '.join(t['f'] for t in sent[max(0, c0 - 1):c0 + 3])
                     if ctx in HOS_EXCL:  # ὡς + participle, not "to"
                         continue
+                if key == 'hos_sup' and sent[chain[-1]]['f'].startswith('πρωτ'): continue   # ὅτι πρῶτον = "that first", ὡς πρώτους = "since … first"
                 if key == 'allo_ti_e':   # οὐκ ἄλλο τι ἢ / δι’ ἄλλο τι ἢ = 'nothing (no reason) other than'; ᾖ is a verb
                     c0 = chain[0]
                     if c0 and sent[c0 - 1]['f'] in ('ουκ', 'ουχ', 'ου', 'μη', 'δι', 'δια', 'ουδεν', 'μηδεν'): continue
                     if sent[chain[-1]]['a'] not in ('ἤ', 'ἢ'): continue
                 out.append([[sent[c]['i'] for c in chain], key])
             s = i + 1
+    t = os.path.basename(f)[:-5]
+    if t in echo_uses.TEXTS: out = [m for m in out if m[1] not in echo_uses.OLD] + echo_uses.marks(t, d, ECHO)
     # drop matches fully contained in a longer one of another idiom
     out.sort(key=lambda x: -len(x[0]))
     keep = []

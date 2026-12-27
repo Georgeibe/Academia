@@ -23,6 +23,7 @@ header p{margin:0;color:var(--mute);font-size:15px;flex:1 1 170px}
 #back{color:var(--clay);text-decoration:none;min-height:44px;display:flex;align-items:center;font-size:15px}#back:hover{text-decoration:underline}#back:focus-visible{outline:3px solid #ffd9a8;outline-offset:2px}
 .lang{display:flex;gap:4px}.lang button{padding:0 11px;border-color:transparent}
 .lang [aria-pressed=true]{background:var(--clay);color:#17110e;font-weight:600}
+#trl[hidden]{display:none}#tog[aria-pressed=true]{border-color:var(--clay);color:var(--clay)}
 canvas{display:block;width:100%;height:clamp(300px,54vh,620px)}
 </style>
 <header><div class="in"><a id="back" href="../index.html#sophist"></a><h1 id="ttl">Sophist</h1><p id="sub">Plato, 216a–268d</p>
@@ -55,10 +56,10 @@ footer{color:var(--mute);font-size:14px;padding-block:18px 26px}
 <main><div id="notch"></div><button id="prev" class="side"><span><svg viewBox="0 0 24 64" width="24" height="64" aria-hidden="true"><path d="M18,6L6,32L18,58" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><button id="next" class="side"><span><svg viewBox="0 0 24 64" width="24" height="64" aria-hidden="true"><path d="M6,6L18,32L6,58" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="in">
 <div class="who"><span id="who"></span><small id="ref"></small></div>
 <div id="gr" lang="grc"></div><p id="err" role="alert" hidden></p><p id="tr"></p>
-<div class="nav"><button id="tog" aria-pressed="true"></button><span id="cnt"></span></div>
+<div class="nav"><button id="tog" aria-pressed="true"></button><span id="trl" class="lang" role="group" hidden></span><span id="cnt"></span></div>
 <input id="bar" type="range" min="0" value="0" aria-label="Place in the text"><div id="key"></div></div></main>
 <aside id="card" hidden aria-live="polite"><div class="in"><b id="cf" lang="grc"></b><i id="cd" lang="grc"></i><p id="cm"></p><p class="ps" id="cp"></p><button id="x" aria-label="×">×</button></div></aside>
 <footer><div class="in" id="foot"></div></footer>
-<script src="../js/vase-core.js?v=v2"></script>
-<script src="../js/vase-sophist.js?v=v2"></script>
+<script src="../js/vase-core.js?v=v3"></script>
+<script src="../js/vase-sophist.js?v=v3"></script>
 </body></html>

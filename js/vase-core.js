@@ -3,7 +3,7 @@
    places and its pictures. Drawing: canvas, no libraries. Units: 660 high, ground at 562; a picture stands on y=0, about 330 high, x=0 in the middle. */
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cv=$('c'),g=cv.getContext('2d'),H=660,GY=562,K='#17110e',C='#d9773f',LT='#f0a468',WH='#f4e6cf',RD='#9c3040',DM='#a55c33',S=35,CYC=2*S/.6;
-let W=1000,k=1,now=0,vq=0,va=0,vis='',vt=0,D=null,DLG=null,step=0,lang='en',showTr=true,sel=null;
+let W=1000,k=1,now=0,vq=0,va=0,vis='',vt=0,D=null,DLG=null,step=0,lang='en',showTr=true,trl=null,sel=null;   // trl: the language of the translation, if not that of the interface
 const lerp=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=t=>t*t*(3-2*t);
 const path=(d,f,s,w)=>{const p=typeof d=='string'?new Path2D(d):d;if(f){g.fillStyle=f;g.fill(p)}if(s){g.strokeStyle=s;g.lineWidth=w||2;g.stroke(p)}};
 const line=(pts,c,w)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.strokeStyle=c;g.lineWidth=w;g.stroke()};
@@ -137,16 +137,19 @@ function tick(t){const dt=Math.min(50,t-now);now=t;stepActors(dt);DLG.step?.(dt)
 function size(){const r=cv.getBoundingClientRect(),p=Math.min(2,devicePixelRatio||1);cv.width=r.width*p;cv.height=r.height*p;k=r.height/H;W=r.width/k;const p2=DLG.place(step);for(const i in DLG.A)if(!DLG.A[i].mv)DLG.A[i].x=p2[i][0];DLG.size?.();draw()}
 
 /* ---------- text ---------- */
+// a text need not have a translation into every language of the site (Meno: none into English): the button stays all the same, and gives those there are
+const trs=()=>['en','ru','ka'].filter(x=>D.some(r=>r.l.some(l=>l.tr[x]))),trLang=()=>{const a=trs();return a.includes(trl)?trl:a.includes(lang)?lang:null};
 function text(){const u=DLG.UI[lang],r=D[step],l0=r.l[0];document.documentElement.lang=lang;for(const i of['ttl','sub','tog','foot'])$(i).textContent=u[i];$('prev').setAttribute('aria-label',u.prev);
  $('next').setAttribute('aria-label',step==D.length-1?u.again:u.next);$('prev').disabled=!step;$('who').textContent=u[l0.s];$('ref').textContent=r.ref;$('cnt').textContent=`${step+1} / ${D.length}`;$('bar').value=step;
  let n=0;const all=r.l.flatMap(l=>l.w);
  $('gr').innerHTML=r.l.map((l,j)=>(j?`<div class="who two">${u[l.s]}</div>`:'')+'<div>'+l.w.map(w=>{const i=n++;return`<span class="w${w.t?' v T'+w.t:''}${sel===i?' on':''}" role="button" tabindex="0" data-i="${i}">${w.f}</span>${w.j?'':' '}`}).join('')+'</div>').join('');
- const has=r.l.some(l=>l.tr[lang]);   // some texts have no translation into one of the languages
- $('tr').textContent=r.l.filter(l=>l.tr[lang]).map(l=>(r.l.length>1?u[l.s].split(' ')[0]+': ':'')+l.tr[lang]).join('\n');$('tr').hidden=!showTr||!has;$('tog').hidden=!has;$('tog').setAttribute('aria-pressed',showTr);
+ const a=trs(),tl=trLang(),on=showTr&&!!tl;
+ $('tr').textContent=on?r.l.filter(l=>l.tr[tl]).map(l=>(r.l.length>1?DLG.UI[tl][l.s].split(' ')[0]+': ':'')+l.tr[tl]).join('\n'):'';$('tr').lang=tl||lang;$('tr').hidden=!on;$('tog').hidden=!a.length;$('tog').setAttribute('aria-pressed',on);
+ $('trl').hidden=!on||a.length<2;$('trl').setAttribute('aria-label',u.tog);$('trl').innerHTML=a.map(x=>`<button data-tr="${x}" aria-pressed="${x==tl}">${x=='ka'?'GE':x.toUpperCase()}</button>`).join('');
  $('key').innerHTML=[...new Set(all.map(w=>w.t).filter(Boolean))].map(t=>`<b class="T${t}">${u.V[t]}</b>`).join('');
- for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l==lang);
+ for(const b of document.querySelectorAll('.lang [data-l]'))b.setAttribute('aria-pressed',b.dataset.l==lang);
  const w=sel===null?null:all[sel];$('card').hidden=!w;if(w){$('cf').textContent=w.f.replace(/[.,;·]+$/,'');$('cd').textContent=w.d;$('cm').textContent=w.m[lang];$('cp').textContent=w.p[lang]}
- mem.set({step,tr:showTr});$('back').textContent=u.back;$('back').href=`../index.html#${DLG.id}-${parseInt(r.ref)}-${r.ref.match(/[a-e]/)[0]}`;document.title=`${u.ttl} ${r.ref} · Anagnosis`}
+ mem.set({step,tr:showTr,trl});$('back').textContent=u.back;$('back').href=`../index.html#${DLG.id}-${parseInt(r.ref)}-${r.ref.match(/[a-e]/)[0]}`;document.title=`${u.ttl} ${r.ref} · Anagnosis`}
 function go(n){if(n<0)return;if(n>=D.length)n=0;const jump=Math.abs(n-step)>1||n<step;step=n;sel=null;if(still||jump){settle();if(still)draw()}else move();text()}
 const mem={get(){try{return JSON.parse(localStorage.getItem(DLG.id+'-scene'))||{}}catch{return{}}},set(o){try{localStorage.setItem(DLG.id+'-scene',JSON.stringify(o))}catch{}}};
 // the language is the one chosen on the site
@@ -161,14 +164,15 @@ try{
  const word=(f,i)=>{const w=d.W[i-1],L=d.L[w[1]],P=d.P[w[2]],j=f.endsWith('+');return{f:j?f.slice(0,-1):f,j,t:w[3],d:L[1]+(L[7]?' → '+L[7]:''),m:{en:L[3],ru:L[4],ka:L[6]},p:{en:P[0],ru:P[1],ka:P[2]}}};
  let i=1;D=ST.map(([v,n,ref,l])=>({v,...(n?{n}:{}),ref,l:l.map(([s,g,ru,en,ka])=>({s,w:g.split(' ').map(f=>word(f,i++)),tr:{ru,en,ka}}))}));
 }catch(e){const p=$('err');p.hidden=false;p.textContent=DLG.UI[lang].fail;return}
-const m0=mem.get();step=Math.min(D.length-1,Math.max(0,m0.step|0));showTr=m0.tr!==false;
+const m0=mem.get();step=Math.min(D.length-1,Math.max(0,m0.step|0));showTr=m0.tr!==false;trl=m0.trl||null;
 // #236 or #236b opens that place, unless the reader stopped on that very page
 const no=x=>+x.match(/\d+/)[0]*10+' abcde'.indexOf(x.match(/[a-e]/)?.[0]||'a'),m=location.hash.match(/^#(\d{2,3})([a-e])?$/);
 if(m&&(m[2]||parseInt(D[step].ref)!=m[1])){const i=D.findIndex(r=>no(r.ref)>=no(m[1]+(m[2]||'a')));if(i>=0)step=i}
 $('bar').max=D.length-1;$('bar').addEventListener('input',e=>go(+e.target.value));
 $('next').addEventListener('click',()=>go(step+1));$('prev').addEventListener('click',()=>go(step-1));
-$('tog').addEventListener('click',()=>{showTr=!showTr;text()});$('x').addEventListener('click',()=>{sel=null;text()});
-document.querySelector('.lang').addEventListener('click',e=>{if(e.target.dataset.l){lang=e.target.dataset.l;site.lang(lang);text()}});
+$('tog').addEventListener('click',()=>{showTr=!(showTr&&trLang());if(showTr&&!trLang())trl=trs()[0];text()});
+$('trl').addEventListener('click',e=>{const x=e.target.dataset.tr;if(x){trl=x==lang?null:x;text();$('trl').querySelector(`[data-tr=${x}]`).focus()}});$('x').addEventListener('click',()=>{sel=null;text()});
+document.querySelector('.lang').addEventListener('click',e=>{if(e.target.dataset.l){const was=showTr?trLang():null;lang=e.target.dataset.l;trl=trs().includes(lang)?null:was;site.lang(lang);text()}});
 const pick=e=>{const w=e.target.closest('.w');if(!w)return;const i=+w.dataset.i;sel=sel===i?null:i;text();$('gr').querySelector(`[data-i="${i}"]`).focus({preventScroll:true})};
 $('gr').addEventListener('click',pick);
 addEventListener('keydown',e=>{if(e.target.id=='bar')return;if(e.key=='ArrowRight')go(step+1);else if(e.key=='ArrowLeft')go(step-1);else if(e.key=='Escape'){sel=null;text()}else if((e.key=='Enter'||e.key==' ')&&e.target.closest?.('.w')){e.preventDefault();pick(e)}});
