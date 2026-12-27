@@ -1851,8 +1851,8 @@ function lexEntry(X, i) {
       `<div class="govr">${r[4] ? `<b lang="grc">${esc(r[4])}</b> ` : ''}<span class="gc ${govCls(r[0])}">${esc(govLabel(r[0], GX))}</span> ${itl(r[k] || r[2])}` +
       (r[5] ? `<div class="gove"><span lang="grc">${esc(r[5])}</span> — <a class="lexa" href="#${esc(r[7])}">${esc(r[6])}</a></div>` : '') + '</div>').join('') + '</section>';
   });
-  if (h[2] !== 'verb' && h[2] !== 'adverb') return;
   loadVox().then(() => { const q = SNS.s[lem], el = $('lsen'); if (q && el) el.innerHTML = `<ol class="lsen">${Object.values(q).map(w => `<li>${esc(lg === 'ru' ? w[2] : lg === 'ka' ? w[3] : w[1])}</li>`).join('')}</ol>`; });
+  if (h[2] !== 'verb' && h[2] !== 'adverb') return;
   if (h[2] === 'verb') loadVerb(lem).then(V0 => {
     const V = vv ? voxTable(V0, vv) : V0; if (!V || !$('lnoun')) return;
     VST.lvb = { V, lem, nm: vv ? hd : '', morph: hd, gl: lexGloss(h), form: null, ...vbSel(V, '') };

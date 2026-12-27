@@ -16,12 +16,15 @@ def senses(rows=None):
         if r[0] in V: raise SystemExit(f'{r[0]} stands in voice_heads.tsv too: one rule for a lemma')
         S[r[0]][r[1]] = r[2:7]
     return dict(S)
+SHEET = {}
 def places(D, S):
     """{id: (lemma, text, section, token)} of every word that needs a sense; ids as in the sheets of the readers"""
     out = {}
     for t, d in D.items():
         if not any(l[0] in S for l in d['L']): continue
-        for i, a, j, line in e.sheet(t, d, lambda j: d['L'][d['W'][j][1]][0] in S, True, 30, 25): out[i] = (d['L'][d['W'][j][1]][0], t, i[len(t) + 1:].rsplit('.', 1)[0], j)
+        k = (id(d), tuple(sorted(S)))
+        if k not in SHEET: SHEET[k] = (d, e.sheet(t, d, lambda j: d['L'][d['W'][j][1]][0] in S, True, 30, 25))
+        for i, a, j, line in SHEET[k][1]: out[i] = (d['L'][d['W'][j][1]][0], t, i[len(t) + 1:].rsplit('.', 1)[0], j)
     return out
 def answers(folder):
     A = collections.defaultdict(dict); now, bad = e.kept(folder)

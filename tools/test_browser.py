@@ -180,6 +180,40 @@ async def adverbs(pg, F):
     elif not (await pg.locator('#lem').inner_text()).startswith('ἀνδρεῖος') or 'adverb' not in await pg.locator('#ps').inner_text(): F('La. 194 ἀνδρείως: the card has another lemma or parse')
     await pg.keyboard.press('Escape')
 
+voice_of = lambda p: 'a' if re.search(r'\bactive\b', p) else 'm' if re.search('middle|passive', p) else None
+async def senses_by_place(pg, F):
+    """tools/senses.py: the card shows the bearer of the name who stands at this place and names the other one; a place without a sense shows the short meaning of the lemma; a verb with senses by place does not ask the voice of its parse (made-up data)."""
+    G = {'ru': ('рапсод', 'иониец', 'ассириец', 'персидский', 'Кирен', 'фессалиец', 'муз', 'Афродит'), 'en': ('rhapsode', 'an Ionian', 'Assyrian', 'Persian', 'Cyrene', 'Thessalian', 'Muses', 'Aphrodite'), 'ka': ('რაფსოდი', 'იონიელი', 'ასურელი', 'სპარსელი', 'კირენელი', 'თესალიელი', 'მუზა', 'აფროდიტე')}
+    for lang, (rh, io, assy, pers, cyr, thes, muse, aphr) in G.items():
+        await pg.goto(BASE); await pg.wait_for_selector(f'.lang button[data-lang={lang}]', timeout=10000); await pg.locator(f'.lang button[data-lang={lang}]').click()
+        for route, word, yes, no in (('#ion-535', 'Ἴων', rh, io), ('#psymposium-220', 'Ἰώνων', io, rh), ('#cyropaedia-5-2', 'Γωβρύας', assy, pers), ('#anabasis-1-7', 'Γωβρύας', pers, assy), ('#memorabilia-2-1', 'Ἀρίστιππος', cyr, thes), ('#phaedo-59', 'Ἀρίστιππος', cyr, thes), ('#meno-70', 'Ἀρίστιππος', thes, cyr), ('#phaedrus-259', 'Οὐρανίᾳ', muse, aphr), ('#psymposium-187', 'Οὐρανίας', muse, aphr), ('#psymposium-181', 'Οὐρανίας', aphr, muse), ('#white-62', 'Ἀρίστιππος', cyr, None)):
+            await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
+            if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
+            await pg.wait_for_timeout(250); gl = await pg.locator('#gl').inner_text(); vi = pg.locator('#voxi'); other = await vi.inner_text() if await vi.is_visible() else ''
+            if yes not in gl or (no and (no in gl or no not in other)) or (no is None and other): F(f'{lang} {route} {word}: {gl!r}, other: {other!r}')
+            await pg.keyboard.press('Escape')
+        await pg.goto(BASE + '#lexicon/Γωβρύας')
+        try: await pg.wait_for_function("document.querySelectorAll('#lsen li').length === 2", timeout=6000)
+        except Exception: F(f'lexicon ({lang}): Γωβρύας has no two bearers')
+    await pg.goto(BASE); await pg.wait_for_selector('.lang button[data-lang=en]'); await pg.locator('.lang button[data-lang=en]').click()
+    for route, word, head in (('#phaedrus-258', 'τέττιγες', 'τέττιξ, ιγος, ὁ'), ('#oeconomicus-17', 'εἰκόνας', 'εἰκών, όνος, ἡ'), ('#anabasis-1-7', 'Ἀρβάκης', 'Ἀρβάκης, ου, ὁ (also Ἀρβάκας)'), ('#theaetetus-203', 'βῆτα', 'βῆτα, τό (нескл.)')):
+        await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
+        if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
+        await pg.wait_for_timeout(200)
+        if await pg.locator('#lem').inner_text() != head: F(f"{word}: {await pg.locator('#lem').inner_text()!r}, expected {head!r}")
+    # one passive form with the sense of the active and the whole table, the next with that of the middle
+    c2 = await pg.context.browser.new_context(); p2 = await c2.new_page()
+    async def made(r): await r.fulfill(status=200, content_type='application/json', body=json.dumps({'s': {'πείθω': {'P': ['πείθω', 'PERSUADE', 'x', 'x', '*'], 'O': ['πείθομαι', 'OBEY', 'x', 'x', 'm']}}, 'x': {'crito': {str(a): 'P', str(b): 'O'}}}))
+    d = json.load(open(os.path.join(ROOT, 'data', 'crito.json'), encoding='utf8')); q = [i + 1 for i, w in enumerate(d['W']) if d['L'][w[1]][0] == 'πείθω' and voice_of(d['P'][w[2]][0]) == 'm']; a, b = q[0], q[1]
+    await p2.route('**/data/senses.json*', made); await p2.goto(BASE); await p2.wait_for_selector('.lang button[data-lang=en]'); await p2.locator('.lang button[data-lang=en]').click()
+    for i, head, gl, act in ((a, 'πείθω', 'PERSUADE', True), (b, 'πείθομαι', 'OBEY', False)):
+        page = next(p[0] for p in d['pages'] for s in p[1] if s[2][0] <= i <= s[2][1]); await p2.goto(BASE + f'#crito-{page}'); await p2.wait_for_selector(f'#text .w[data-i="{i}"]'); await p2.locator(f'#text .w[data-i="{i}"]').click(); await p2.wait_for_timeout(400)
+        got = [await p2.locator(x).inner_text() for x in ('#lem', '#gl')]; await p2.locator('#par').click(); await p2.wait_for_timeout(400)
+        tabs = await p2.evaluate("(() => { let s = ''; const n = document.querySelectorAll('#pd .vtab').length; for (let i = 0; i < n; i++) { const b = document.querySelectorAll('#pd .vtab')[i]; if (b && !b.classList.contains('ptab')) b.click(); s += document.querySelector('#pd').innerText } return s })()")
+        if got != [head, gl] or ('πείθομεν' in tabs) != act: F(f'πείθω by place, word {i}: {got}, active in the table: {"πείθομεν" in tabs}')
+        await p2.keyboard.press('Escape')
+    await c2.close()
+
 async def voices(pg, F):
     """διαλέγομαι "converse" and διαλέγω "sort" (tools/voice_heads.tsv): the card shows the headword and the meaning of the word that is used, the table its paradigm with the cell of the parse, the other word one tap away; the lexicon has both."""
     G = {'ru': ('беседовать', 'разбирать'), 'en': ('converse', 'sort'), 'ka': ('საუბარი', 'დახარისხება')}
@@ -615,7 +649,7 @@ async def features(b, vw, name):
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the paradigm is wider than the screen')
         await pg.screenshot(path=f'/tmp/w4/eimi_{vw[0]}_{word}.png') if os.environ.get('SHOT') else None
         await pg.keyboard.press('Escape')
-    await verb_cells(pg, F); await adverbs(pg, F); await voices(pg, F)
+    await verb_cells(pg, F); await adverbs(pg, F); await voices(pg, F); await senses_by_place(pg, F)
     await pg.goto(BASE + '#anabasis-1-1'); await pg.wait_for_selector('#text .w')      # the text remembers its page: back to the first
     # a hand annotation that was also read by AI shows both, and stays a hand annotation
     await pg.goto(BASE + '#crito-43'); await pg.wait_for_selector('#text .w'); D_ = json.load(open(os.path.join(ROOT, 'data/crito.json'), encoding='utf8')); i_ = D_['Q'].index('m')
@@ -974,6 +1008,8 @@ async def main():
                     ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}); pg = await ctx.new_page(); await adverbs(pg, lambda m: fails.append(f'{name} {m}')); await ctx.close(); continue
                 if os.environ.get('ONLY_VOICE'):
                     ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}); pg = await ctx.new_page(); await voices(pg, lambda m: fails.append(f'{name} {m}')); await ctx.close(); continue
+                if os.environ.get('ONLY_SENSES'):
+                    ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}); pg = await ctx.new_page(); await senses_by_place(pg, lambda m: fails.append(f'{name} {m}')); await ctx.close(); continue
                 if os.environ.get('ONLY_CELLS'):
                     ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}); pg = await ctx.new_page(); await verb_cells(pg, lambda m: fails.append(f'{name} {m}')); await ctx.close(); continue
                 if os.environ.get('ONLY_VASE'): await vase_switch(b, vw, name); await vase_translation(b, vw, name); continue
