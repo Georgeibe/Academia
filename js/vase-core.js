@@ -160,7 +160,7 @@ async function vase(dlg){DLG={isTree:()=>false,...dlg};const l0=site.get().lang;
 for(const i in DLG.A)Object.assign(DLG.A[i],{x:0,ph:0,d:1,q:0,g:0});
 try{
  const get=async f=>{const r=await fetch(f);if(!r.ok)throw r.status;return r.json()};
- const[ST,d]=await Promise.all([get(`../data/vase/${DLG.id}.json?v=c1798379126`),get(`../data/${DLG.id}.json?v=c1798379126`)]);
+ const[ST,d]=await Promise.all([get(`../data/vase/${DLG.id}.json?v=c1798401384`),get(`../data/${DLG.id}.json?v=c1798401384`)]);
  const word=(f,i)=>{const w=d.W[i-1],L=d.L[w[1]],P=d.P[w[2]],j=f.endsWith('+');return{f:j?f.slice(0,-1):f,j,t:w[3],d:L[1]+(L[7]?' → '+L[7]:''),m:{en:L[3],ru:L[4],ka:L[6]},p:{en:P[0],ru:P[1],ka:P[2]}}};
  let i=1;D=ST.map(([v,n,ref,l])=>({v,...(n?{n}:{}),ref,l:l.map(([s,g,ru,en,ka])=>({s,w:g.split(' ').map(f=>word(f,i++)),tr:{ru,en,ka}}))}));
 }catch(e){const p=$('err');p.hidden=false;p.textContent=DLG.UI[lang].fail;return}
