@@ -2353,21 +2353,21 @@
    "checked": {
     "new_lemmas": 3183
    },
-   "commit": "49db4222",
+   "commit": "e8dca9c0",
    "counts": {
     "accepted": 189,
-    "fixed": 5,
-    "found": 194,
+    "fixed": 8,
+    "found": 197,
     "unresolved": 0
    },
    "data": {
-    "rouse.json": "f3e70a32d6a1"
+    "rouse.json": "11557374d47c"
    },
-   "date": "2026-12-27",
-   "decisions_sha": "02239cda5d90",
+   "date": "2026-12-28",
+   "decisions_sha": "236f839de3f9",
    "evidence": "tools/stages/evidence/rouse/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "3b86983a6138",
+   "items_sha": "ae93438da100",
    "mode": "delta",
    "producers": [
     {
@@ -2385,16 +2385,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "rouse": {
-       "path": "/tmp/anagnosis_stages/6ad62af16de8/rouse/A08/rouse/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/rouse/A08/rouse/new_lemmas.tsv",
        "sha": "aec5649a8cb1"
       }
      },
-     "run_id": "d8521f63f288",
+     "run_id": "4c9b7888ea11",
      "sources": {}
     }
    ],
-   "receipt_sha": "cc991b37577f",
-   "reports_confirmed": "2026-12-27T18:09:28",
+   "receipt_sha": "ec5bba087cdb",
+   "reports_confirmed": "2026-12-28T00:29:58",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -2883,7 +2883,7 @@
      "εἰκοσάκις": "59207ec21c0d",
      "εἰκοστός": "7d5371b5cb30",
      "εἰκόσορος": "fc4d7ca6f8d1",
-     "εἰκών": "987fc7cc417d",
+     "εἰκών": "13e259812513",
      "εἰκῇ": "d21719e39b99",
      "εἰμί": "9e8faa56cab4",
      "εἰρήνη": "3de354bbbf7e",
@@ -4237,7 +4237,7 @@
      "τέρπω": "4ce4f4dcfce1",
      "τέσσαρες": "255c9292b4ce",
      "τέταρτος": "8cc13ce0cf14",
-     "τέττιξ": "6efefe4832d6",
+     "τέττιξ": "4c6a0793372a",
      "τέχνη": "077a2314d16d",
      "τέως": "2c35442e9347",
      "τίθημι": "1f5375feefa9",
@@ -5410,7 +5410,7 @@
      "Ἰνδός": "71f4d18a510f",
      "Ἰουερνία": "34e3cb3976fd",
      "Ἰταλία": "000c0e949da8",
-     "Ἴων": "764814fd565b",
+     "Ἴων": "322bd4d6f44c",
      "Ἵππαρχος": "1187f32decfc",
      "ὀβελός": "dc5195bac5d6",
      "ὀβολός": "84bb3528e049",
@@ -6788,18 +6788,18 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "882f87186e2f"
+    "tools/test_data.py": "b1cbf2029010"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 3426
    },
-   "commit": "49db4222",
+   "commit": "e8dca9c0",
    "data": {
-    "rouse.json": "f3e70a32d6a1"
+    "rouse.json": "11557374d47c"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/rouse/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -6811,7 +6811,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "8fecd0666356",
+   "log_sha": "b853ad999e6c",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",

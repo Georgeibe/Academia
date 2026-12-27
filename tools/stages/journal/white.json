@@ -2208,21 +2208,21 @@
    "checked": {
     "new_lemmas": 1071
    },
-   "commit": "c4677fca",
+   "commit": "e8dca9c0",
    "counts": {
     "accepted": 112,
-    "fixed": 0,
-    "found": 112,
+    "fixed": 2,
+    "found": 114,
     "unresolved": 0
    },
    "data": {
-    "white.json": "119660bcd713"
+    "white.json": "c3c9f5264d01"
    },
-   "date": "2026-12-25",
-   "decisions_sha": "c1bd4622a59c",
+   "date": "2026-12-28",
+   "decisions_sha": "feceefe70725",
    "evidence": "tools/stages/evidence/white/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "c16b243115df",
+   "items_sha": "c622624bbbce",
    "mode": "delta",
    "producers": [
     {
@@ -2240,16 +2240,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "white": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/white/A08/white/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/white/A08/white/new_lemmas.tsv",
        "sha": "07f9c931793e"
       }
      },
-     "run_id": "e7aa33cb334a",
+     "run_id": "ef66bcd7df15",
      "sources": {}
     }
    ],
-   "receipt_sha": "317e12eed475",
-   "reports_confirmed": "2026-12-25T22:21:08",
+   "receipt_sha": "1f7468fcec1c",
+   "reports_confirmed": "2026-12-28T00:30:10",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -2952,7 +2952,7 @@
      "φοβέω": "dad25130f7d2",
      "φοβερός": "88d5f16a50f7",
      "φοινικιστής": "cd072648e6e2",
-     "φοῖνιξ": "a40a25a4c11f",
+     "φοῖνιξ": "a9e4696d5fe6",
      "φράζω": "336bff6cae9a",
      "φρούραρχος": "2df3fbc276d5",
      "φυγάς": "a79aa7429345",
@@ -3118,7 +3118,7 @@
      "Ἀπόλλων": "06b01efca67e",
      "Ἀράβιος": "8c826bc95577",
      "Ἀράξης": "54f7065c2b0b",
-     "Ἀρίστιππος": "e5d58ee35a74",
+     "Ἀρίστιππος": "87849e6774ab",
      "Ἀραβία": "69076e9ec408",
      "Ἀριαῖος": "54fa77ec28ae",
      "Ἀρκάς": "8f95ad5a6b73",
@@ -5556,18 +5556,18 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "882f87186e2f"
+    "tools/test_data.py": "b1cbf2029010"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 1441
    },
-   "commit": "f6290cd1",
+   "commit": "e8dca9c0",
    "data": {
-    "white.json": "119660bcd713"
+    "white.json": "c3c9f5264d01"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/white/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -5579,7 +5579,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "fed18a0e83f9",
+   "log_sha": "93cc40a321ce",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",

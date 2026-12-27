@@ -2915,11 +2915,11 @@
     "provenance": 8872,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "5da23ac5",
+   "commit": "e8dca9c0",
    "data": {
-    "apology.json": "d91ed347098e"
+    "apology.json": "7cde20ab43df"
    },
-   "date": "2026-12-26",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/apology/A09.log",
    "exits": {
     "provenance": 0,
@@ -2937,7 +2937,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "743bef4200a4",
+   "log_sha": "96a03f3adb8e",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -3105,9 +3105,9 @@
      "23.4": "d61b10b1bd8c",
      "23.5": "2b15026027f8",
      "24.1": "f70f21646f58",
-     "24.2": "ee4c14f922a8",
+     "24.2": "fa0c57b44a79",
      "24.3": "84b18ab43a58",
-     "24.4": "14a53e0a52a9",
+     "24.4": "e321126e1c7b",
      "24.5": "6758eb694ed3",
      "25.1": "87922d151a1b",
      "25.2": "f41c5f5fb13f",
@@ -3212,18 +3212,18 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "882f87186e2f"
+    "tools/test_data.py": "b1cbf2029010"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 10282
    },
-   "commit": "49db4222",
+   "commit": "e8dca9c0",
    "data": {
-    "apology.json": "906c7ec63e6d"
+    "apology.json": "7cde20ab43df"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/apology/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3235,12 +3235,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "ba7ef00cf60c",
+   "log_sha": "1f2c3e9a2e8c",
    "rules": {
     "tools/alt_context.tsv": "fead3700ea10",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "ee45bd5eae25",
-    "tools/role_fixes.tsv": "5b7a1abdf7b1",
+    "tools/role_fixes.tsv": "1d2506ada4d7",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -4226,9 +4226,9 @@
      "23.4": "01f97edd9365",
      "23.5": "8b5d7b5838e2",
      "24.1": "d26baf4b28fb",
-     "24.2": "12cbe63d6d8a",
+     "24.2": "46fe696f6309",
      "24.3": "9aa1ae000fe2",
-     "24.4": "b3afe9b923c9",
+     "24.4": "924896662014",
      "24.5": "36c9c7a5d18f",
      "25.1": "e7038dbd90af",
      "25.2": "647800f0b622",
@@ -5814,21 +5814,21 @@
    "checked": {
     "grammar": 125
    },
-   "commit": "5da23ac5",
+   "commit": "e8dca9c0",
    "counts": {
-    "accepted": 144,
+    "accepted": 146,
     "fixed": 10,
-    "found": 154,
+    "found": 156,
     "unresolved": 0
    },
    "data": {
-    "apology.json": "d91ed347098e"
+    "apology.json": "7cde20ab43df"
    },
-   "date": "2026-12-26",
-   "decisions_sha": "b18c88b2ea17",
+   "date": "2026-12-28",
+   "decisions_sha": "dee942a06dbd",
    "evidence": "tools/stages/evidence/apology/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "38cc5394466a",
+   "items_sha": "20163b7a4ac1",
    "mode": "delta",
    "producers": [
     {
@@ -5848,7 +5848,7 @@
       "apology": {
        "checked": 125,
        "cmd": "python3 tools/detect_grammar.py apology",
-       "date": "2026-12-26",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 125,
        "key": null,
@@ -5859,16 +5859,16 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "apology": {
-       "path": "/tmp/anagnosis_stages/400c0083ad65/apology/A12/apology/grammar.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/apology/A12/apology/grammar.log",
        "sha": "6f5f51bba1d1"
       }
      },
-     "run_id": "c55760b1aeb5",
+     "run_id": "c0c133631d63",
      "sources": {}
     }
    ],
-   "receipt_sha": "8aee5b6f4ba0",
-   "reports_confirmed": "2026-12-26T23:49:18",
+   "receipt_sha": "1ad6af0207cb",
+   "reports_confirmed": "2026-12-28T00:30:19",
    "rules": {
     "tools/token_fixes.tsv": "b4273a179bcc"
    },
@@ -6036,9 +6036,9 @@
      "23.4": "01f97edd9365",
      "23.5": "8b5d7b5838e2",
      "24.1": "d26baf4b28fb",
-     "24.2": "12cbe63d6d8a",
+     "24.2": "46fe696f6309",
      "24.3": "9aa1ae000fe2",
-     "24.4": "b3afe9b923c9",
+     "24.4": "924896662014",
      "24.5": "36c9c7a5d18f",
      "25.1": "e7038dbd90af",
      "25.2": "647800f0b622",

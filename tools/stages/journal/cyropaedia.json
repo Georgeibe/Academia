@@ -14062,28 +14062,28 @@
    "checked": {
     "new_lemmas": 10750
    },
-   "commit": "da74ccec",
+   "commit": "e8dca9c0",
    "counts": {
     "accepted": 1085,
-    "fixed": 6,
-    "found": 1091,
+    "fixed": 15,
+    "found": 1100,
     "unresolved": 0
    },
    "data": {
-    "cyropaedia-1.json": "98824f5e2b66",
+    "cyropaedia-1.json": "3d358c9e89ca",
     "cyropaedia-2.json": "3ae00c38a06f",
-    "cyropaedia-3.json": "412bfa3ad6b1",
-    "cyropaedia-4.json": "4f97312aee8a",
-    "cyropaedia-5.json": "5b4ca92e0682",
-    "cyropaedia-6.json": "b8588b128fc9",
-    "cyropaedia-7.json": "68a6d1633267",
-    "cyropaedia-8.json": "bd98350b1f4b"
+    "cyropaedia-3.json": "ac3bfe53f92c",
+    "cyropaedia-4.json": "d21b0ac8ccff",
+    "cyropaedia-5.json": "ef0dac222252",
+    "cyropaedia-6.json": "5ad6791042ff",
+    "cyropaedia-7.json": "06403acb8bd7",
+    "cyropaedia-8.json": "5960e07a1e97"
    },
-   "date": "2026-12-27",
-   "decisions_sha": "7152597017f3",
+   "date": "2026-12-28",
+   "decisions_sha": "b23f24ab2d34",
    "evidence": "tools/stages/evidence/cyropaedia/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "21f3e5dbf516",
+   "items_sha": "026de0a2a94b",
    "mode": "delta",
    "producers": [
     {
@@ -14108,44 +14108,44 @@
      "program_sha": "7d199232473b",
      "reports": {
       "cyropaedia-1": {
-       "path": "/tmp/anagnosis_stages/6ad62af16de8/cyropaedia/A08/cyropaedia-1/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A08/cyropaedia-1/new_lemmas.tsv",
        "sha": "817fb41728dc"
       },
       "cyropaedia-2": {
-       "path": "/tmp/anagnosis_stages/6ad62af16de8/cyropaedia/A08/cyropaedia-2/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A08/cyropaedia-2/new_lemmas.tsv",
        "sha": "057495ea5034"
       },
       "cyropaedia-3": {
-       "path": "/tmp/anagnosis_stages/6ad62af16de8/cyropaedia/A08/cyropaedia-3/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A08/cyropaedia-3/new_lemmas.tsv",
        "sha": "78e872f274d9"
       },
       "cyropaedia-4": {
-       "path": "/tmp/anagnosis_stages/6ad62af16de8/cyropaedia/A08/cyropaedia-4/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A08/cyropaedia-4/new_lemmas.tsv",
        "sha": "a342d200e0eb"
       },
       "cyropaedia-5": {
-       "path": "/tmp/anagnosis_stages/6ad62af16de8/cyropaedia/A08/cyropaedia-5/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A08/cyropaedia-5/new_lemmas.tsv",
        "sha": "e92108a5252b"
       },
       "cyropaedia-6": {
-       "path": "/tmp/anagnosis_stages/6ad62af16de8/cyropaedia/A08/cyropaedia-6/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A08/cyropaedia-6/new_lemmas.tsv",
        "sha": "7abd174753af"
       },
       "cyropaedia-7": {
-       "path": "/tmp/anagnosis_stages/6ad62af16de8/cyropaedia/A08/cyropaedia-7/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A08/cyropaedia-7/new_lemmas.tsv",
        "sha": "13877b745032"
       },
       "cyropaedia-8": {
-       "path": "/tmp/anagnosis_stages/6ad62af16de8/cyropaedia/A08/cyropaedia-8/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A08/cyropaedia-8/new_lemmas.tsv",
        "sha": "439b5690eb69"
       }
      },
-     "run_id": "31f983260bca",
+     "run_id": "201ee07a5fec",
      "sources": {}
     }
    ],
-   "receipt_sha": "f60e06a184a4",
-   "reports_confirmed": "2026-12-27T18:36:10",
+   "receipt_sha": "81e10301c3e7",
+   "reports_confirmed": "2026-12-28T00:29:24",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -18153,7 +18153,7 @@
      "3:ῥᾴδιος": "76e0cd5e5fd3",
      "4:G": "a5c48b47bedd",
      "4:Βάκτριος": "dd648c25aae4",
-     "4:Γωβρύας": "e45978bae6ee",
+     "4:Γωβρύας": "e983f87c9da6",
      "4:Ζεύς": "aba573f4a0ad",
      "4:Κάρ": "7cc75d044c54",
      "4:Κίλιξ": "907fc1f4fb4d",
@@ -19372,7 +19372,7 @@
      "5:Βαβυλών": "3f1238384af4",
      "5:Βαβυλώνιος": "26d4f1a58b6f",
      "5:Γαδάτας": "cf664c46ec6c",
-     "5:Γωβρύας": "e45978bae6ee",
+     "5:Γωβρύας": "e983f87c9da6",
      "5:Δατάμας": "95716c7baa46",
      "5:Δατάμης": "8422aef2bdb3",
      "5:Ζεύς": "aba573f4a0ad",
@@ -20162,7 +20162,7 @@
      "5:φιλόφρων": "0c791e51a818",
      "5:φοβέω": "dad25130f7d2",
      "5:φοβερός": "88d5f16a50f7",
-     "5:φοῖνιξ": "a40a25a4c11f",
+     "5:φοῖνιξ": "a9e4696d5fe6",
      "5:φραστήρ": "67b739150016",
      "5:φρονέω": "99a2403a82de",
      "5:φροντίς": "26fa5cae7db9",
@@ -20729,7 +20729,7 @@
      "6:Αἰολεύς": "10cb8c12c679",
      "6:Βαβυλών": "3f1238384af4",
      "6:Γαδάτας": "cf664c46ec6c",
-     "6:Γωβρύας": "e45978bae6ee",
+     "6:Γωβρύας": "e983f87c9da6",
      "6:Δαοῦχος": "f53cff25279e",
      "6:Εὐφράτας": "9213195d1cde",
      "6:Εὐφράτης": "a37287c4b96d",
@@ -21464,7 +21464,7 @@
      "6:φιλόπονος": "9a1c7c9571af",
      "6:φοβέω": "dad25130f7d2",
      "6:φοινικίς": "ec3e7153e7f0",
-     "6:φοῖνιξ": "a40a25a4c11f",
+     "6:φοῖνιξ": "a9e4696d5fe6",
      "6:φροντίς": "26fa5cae7db9",
      "6:φρουρέω": "4cbb5732069d",
      "6:φρούριον": "7970c78fe85b",
@@ -21882,7 +21882,7 @@
      "6:ἵππος": "8bd0100e3a32",
      "6:ἵστημι": "f6b32626552d",
      "6:Ἰνδός": "71f4d18a510f",
-     "6:Ἴων": "764814fd565b",
+     "6:Ἴων": "322bd4d6f44c",
      "6:ὀκνέω": "8fd43ec25e14",
      "6:ὀκτάρρυμος": "9fd1b8a171c1",
      "6:ὀκτώ": "fb7a0b1f5809",
@@ -21989,7 +21989,7 @@
      "7:Βαβυλών": "3f1238384af4",
      "7:Βαβυλώνιος": "26d4f1a58b6f",
      "7:Γαδάτας": "cf664c46ec6c",
-     "7:Γωβρύας": "e45978bae6ee",
+     "7:Γωβρύας": "e983f87c9da6",
      "7:Δελφοί": "79ccf358069f",
      "7:Ζεύς": "aba573f4a0ad",
      "7:Θύμβραρα": "75a52c49fc92",
@@ -22830,7 +22830,7 @@
      "7:φοβερός": "88d5f16a50f7",
      "7:φοινίκεος": "a195090d69dd",
      "7:φονεύω": "007187319361",
-     "7:φοῖνιξ": "a40a25a4c11f",
+     "7:φοῖνιξ": "a9e4696d5fe6",
      "7:φρονέω": "99a2403a82de",
      "7:φροντίς": "26fa5cae7db9",
      "7:φρουρά": "926acb3d4bc8",
@@ -23408,7 +23408,7 @@
      "8:Αἴγυπτος": "ae3aaf58c931",
      "8:Βαβυλών": "3f1238384af4",
      "8:Γαδάτας": "cf664c46ec6c",
-     "8:Γωβρύας": "e45978bae6ee",
+     "8:Γωβρύας": "e983f87c9da6",
      "8:Γῆ": "d61a9ed30b9b",
      "8:Δατάμας": "95716c7baa46",
      "8:Δατάμης": "8422aef2bdb3",
@@ -25151,18 +25151,18 @@
     "provenance": 79759,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "c4677fca",
+   "commit": "e8dca9c0",
    "data": {
-    "cyropaedia-1.json": "ec3059244f4f",
-    "cyropaedia-2.json": "3f829703b520",
-    "cyropaedia-3.json": "d8563a113b7f",
-    "cyropaedia-4.json": "1aa0d85709f3",
-    "cyropaedia-5.json": "1224ca4925aa",
-    "cyropaedia-6.json": "0a79a8c837ca",
-    "cyropaedia-7.json": "77676761f16f",
-    "cyropaedia-8.json": "c7b3dcceb200"
+    "cyropaedia-1.json": "3d358c9e89ca",
+    "cyropaedia-2.json": "3ae00c38a06f",
+    "cyropaedia-3.json": "ac3bfe53f92c",
+    "cyropaedia-4.json": "d21b0ac8ccff",
+    "cyropaedia-5.json": "ef0dac222252",
+    "cyropaedia-6.json": "5ad6791042ff",
+    "cyropaedia-7.json": "06403acb8bd7",
+    "cyropaedia-8.json": "5960e07a1e97"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/cyropaedia/A09.log",
    "exits": {
     "provenance": 0,
@@ -25180,7 +25180,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "44b3b6e25bdb",
+   "log_sha": "5290ccd46a86",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -26846,7 +26846,7 @@
      "3:1.1": "d3509cfc1a21",
      "3:1.10": "56bb170830b0",
      "3:1.11": "57225d1fb4f6",
-     "3:1.12": "d4689e05c738",
+     "3:1.12": "6dc42967a2a5",
      "3:1.13": "147112cf7d0e",
      "3:1.14": "8a97430eae48",
      "3:1.15": "9ab9cf3ffd98",
@@ -27143,7 +27143,7 @@
      "4:5.51": "758838fd7a6d",
      "4:5.52": "6b196d2a30af",
      "4:5.53": "066e0eca5bc4",
-     "4:5.54": "c610535a899d",
+     "4:5.54": "e08db4bfea11",
      "4:5.55": "b0f23ef5100b",
      "4:5.56": "1b8ba1dca7ee",
      "4:5.57": "29d81f220891",
@@ -27546,7 +27546,7 @@
      "7:1.10": "72bac9c13cc5",
      "7:1.11": "da028995bf7f",
      "7:1.12": "dcf0ba32ba42",
-     "7:1.13": "6b230fc8dd2a",
+     "7:1.13": "04c4b707f8d5",
      "7:1.14": "7c8847f51f05",
      "7:1.15": "12b8d8dfed78",
      "7:1.16": "a02b074cc119",
@@ -27796,7 +27796,7 @@
      "8:2.16": "09a6838c0559",
      "8:2.17": "c610535a899d",
      "8:2.18": "91d2b5d99e44",
-     "8:2.19": "d4689e05c738",
+     "8:2.19": "6dc42967a2a5",
      "8:2.2": "89bf702f75f4",
      "8:2.20": "a1a38acc06ba",
      "8:2.21": "2b4b61196c50",
@@ -27868,7 +27868,7 @@
      "8:4.10": "383e9cfd500d",
      "8:4.11": "f5bb07786c26",
      "8:4.12": "1d365452dbe2",
-     "8:4.13": "b3b34ef49106",
+     "8:4.13": "8338f88b3d6b",
      "8:4.14": "b8506b4aacfe",
      "8:4.15": "7e448bad0345",
      "8:4.16": "8b2c9b932c0d",
@@ -27881,7 +27881,7 @@
      "8:4.22": "b6c8c951fe95",
      "8:4.23": "ea1c756ed2f0",
      "8:4.24": "329f34552485",
-     "8:4.25": "900273af83b4",
+     "8:4.25": "b1b1b237f041",
      "8:4.26": "ccb5db5d8ea8",
      "8:4.27": "e210d3d9537d",
      "8:4.28": "a2b39b810847",
@@ -28023,25 +28023,25 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "882f87186e2f"
+    "tools/test_data.py": "b1cbf2029010"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 92633
    },
-   "commit": "49db4222",
+   "commit": "e8dca9c0",
    "data": {
-    "cyropaedia-1.json": "c70a2092e16d",
+    "cyropaedia-1.json": "3d358c9e89ca",
     "cyropaedia-2.json": "3ae00c38a06f",
-    "cyropaedia-3.json": "412bfa3ad6b1",
-    "cyropaedia-4.json": "4f97312aee8a",
-    "cyropaedia-5.json": "5b4ca92e0682",
-    "cyropaedia-6.json": "ea1e6eab2a40",
-    "cyropaedia-7.json": "68a6d1633267",
-    "cyropaedia-8.json": "bd98350b1f4b"
+    "cyropaedia-3.json": "ac3bfe53f92c",
+    "cyropaedia-4.json": "d21b0ac8ccff",
+    "cyropaedia-5.json": "ef0dac222252",
+    "cyropaedia-6.json": "5ad6791042ff",
+    "cyropaedia-7.json": "06403acb8bd7",
+    "cyropaedia-8.json": "5960e07a1e97"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/cyropaedia/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -28053,12 +28053,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "482070b7aff5",
+   "log_sha": "8352da5b9bb8",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "c2087303c742",
     "tools/prep_case_fixes.tsv": "48841244666d",
-    "tools/role_fixes.tsv": "d3dfc7af294c",
+    "tools/role_fixes.tsv": "6d37a869e6c9",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -36959,7 +36959,7 @@
      "3:1.1": "f3f85b9975e9",
      "3:1.10": "3275aa2fffe2",
      "3:1.11": "e49b827d6196",
-     "3:1.12": "e8996bd7c3ae",
+     "3:1.12": "e42163287f59",
      "3:1.13": "3f901d2c15e5",
      "3:1.14": "c7b3f1cbbcd8",
      "3:1.15": "d9eae17c5cd4",
@@ -37256,7 +37256,7 @@
      "4:5.51": "53e2d10c5c02",
      "4:5.52": "760bf33edd00",
      "4:5.53": "6e73ca27f83b",
-     "4:5.54": "3d6e51ed2bbe",
+     "4:5.54": "eebbfe6cd435",
      "4:5.55": "2a34dc072faf",
      "4:5.56": "00b9fd2efa64",
      "4:5.57": "4ff243da10a8",
@@ -37659,7 +37659,7 @@
      "7:1.10": "f850bd5c9b86",
      "7:1.11": "30ca79ffa361",
      "7:1.12": "f3557a371d05",
-     "7:1.13": "fb80c6d3c298",
+     "7:1.13": "b939e2325225",
      "7:1.14": "90d4280a8b52",
      "7:1.15": "04f8459fea6b",
      "7:1.16": "29b8e8c0e339",
@@ -37909,7 +37909,7 @@
      "8:2.16": "9ba0a461d72b",
      "8:2.17": "8e0edd0cb457",
      "8:2.18": "1749d3664532",
-     "8:2.19": "efc9a4b8c262",
+     "8:2.19": "7320fb74fe17",
      "8:2.2": "d24437f3c045",
      "8:2.20": "b5ce7b10861e",
      "8:2.21": "37f904f92185",
@@ -37981,7 +37981,7 @@
      "8:4.10": "59f1016d4acd",
      "8:4.11": "98bc0c6d0acd",
      "8:4.12": "4cf4bbfca816",
-     "8:4.13": "4abca869d4a6",
+     "8:4.13": "0933f26704da",
      "8:4.14": "773ded159e43",
      "8:4.15": "f6a9061db998",
      "8:4.16": "43d01245f19a",
@@ -37994,7 +37994,7 @@
      "8:4.22": "c1d343f33dfe",
      "8:4.23": "b1e5296f25aa",
      "8:4.24": "ceb9120eaca4",
-     "8:4.25": "171f64401127",
+     "8:4.25": "7e3e1d103de5",
      "8:4.26": "acd6ab95c2ad",
      "8:4.27": "c53f696012c3",
      "8:4.28": "a9e71b5ab474",
@@ -53592,28 +53592,28 @@
    "checked": {
     "grammar": 1409
    },
-   "commit": "c4677fca",
+   "commit": "e8dca9c0",
    "counts": {
-    "accepted": 1511,
+    "accepted": 1517,
     "fixed": 0,
-    "found": 1511,
+    "found": 1517,
     "unresolved": 0
    },
    "data": {
-    "cyropaedia-1.json": "ec3059244f4f",
-    "cyropaedia-2.json": "3f829703b520",
-    "cyropaedia-3.json": "d8563a113b7f",
-    "cyropaedia-4.json": "1aa0d85709f3",
-    "cyropaedia-5.json": "1224ca4925aa",
-    "cyropaedia-6.json": "0a79a8c837ca",
-    "cyropaedia-7.json": "77676761f16f",
-    "cyropaedia-8.json": "c7b3dcceb200"
+    "cyropaedia-1.json": "3d358c9e89ca",
+    "cyropaedia-2.json": "3ae00c38a06f",
+    "cyropaedia-3.json": "ac3bfe53f92c",
+    "cyropaedia-4.json": "d21b0ac8ccff",
+    "cyropaedia-5.json": "ef0dac222252",
+    "cyropaedia-6.json": "5ad6791042ff",
+    "cyropaedia-7.json": "06403acb8bd7",
+    "cyropaedia-8.json": "5960e07a1e97"
    },
-   "date": "2026-12-25",
-   "decisions_sha": "f58829ac2a3d",
+   "date": "2026-12-28",
+   "decisions_sha": "105d143fd6d4",
    "evidence": "tools/stages/evidence/cyropaedia/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "88b9e1a7cef1",
+   "items_sha": "d1fbebcc426e",
    "mode": "delta",
    "producers": [
     {
@@ -53640,7 +53640,7 @@
       "cyropaedia-1": {
        "checked": 128,
        "cmd": "python3 tools/detect_grammar.py cyropaedia-1",
-       "date": "2026-12-25",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 128,
        "key": null,
@@ -53649,7 +53649,7 @@
       "cyropaedia-2": {
        "checked": 118,
        "cmd": "python3 tools/detect_grammar.py cyropaedia-2",
-       "date": "2026-12-25",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 118,
        "key": null,
@@ -53658,7 +53658,7 @@
       "cyropaedia-3": {
        "checked": 144,
        "cmd": "python3 tools/detect_grammar.py cyropaedia-3",
-       "date": "2026-12-25",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 144,
        "key": null,
@@ -53667,7 +53667,7 @@
       "cyropaedia-4": {
        "checked": 177,
        "cmd": "python3 tools/detect_grammar.py cyropaedia-4",
-       "date": "2026-12-25",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 177,
        "key": null,
@@ -53676,7 +53676,7 @@
       "cyropaedia-5": {
        "checked": 225,
        "cmd": "python3 tools/detect_grammar.py cyropaedia-5",
-       "date": "2026-12-25",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 225,
        "key": null,
@@ -53685,7 +53685,7 @@
       "cyropaedia-6": {
        "checked": 153,
        "cmd": "python3 tools/detect_grammar.py cyropaedia-6",
-       "date": "2026-12-25",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 153,
        "key": null,
@@ -53694,7 +53694,7 @@
       "cyropaedia-7": {
        "checked": 196,
        "cmd": "python3 tools/detect_grammar.py cyropaedia-7",
-       "date": "2026-12-25",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 196,
        "key": null,
@@ -53703,7 +53703,7 @@
       "cyropaedia-8": {
        "checked": 268,
        "cmd": "python3 tools/detect_grammar.py cyropaedia-8",
-       "date": "2026-12-25",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 268,
        "key": null,
@@ -53714,44 +53714,44 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "cyropaedia-1": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-1/grammar.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-1/grammar.log",
        "sha": "408a5eea8344"
       },
       "cyropaedia-2": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-2/grammar.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-2/grammar.log",
        "sha": "53d773ffa391"
       },
       "cyropaedia-3": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-3/grammar.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-3/grammar.log",
        "sha": "56edc42071ae"
       },
       "cyropaedia-4": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-4/grammar.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-4/grammar.log",
        "sha": "de8c2a8a2940"
       },
       "cyropaedia-5": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-5/grammar.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-5/grammar.log",
        "sha": "a791e9a2b080"
       },
       "cyropaedia-6": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-6/grammar.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-6/grammar.log",
        "sha": "efb0165e4345"
       },
       "cyropaedia-7": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-7/grammar.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-7/grammar.log",
        "sha": "4aa5c1548396"
       },
       "cyropaedia-8": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-8/grammar.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-8/grammar.log",
        "sha": "435f98004952"
       }
      },
-     "run_id": "54edef403cbc",
+     "run_id": "8b1d42f62620",
      "sources": {}
     }
    ],
-   "receipt_sha": "784309911a5b",
-   "reports_confirmed": "2026-12-25T22:21:04",
+   "receipt_sha": "9cbda608beff",
+   "reports_confirmed": "2026-12-28T00:32:43",
    "rules": {
     "tools/token_fixes.tsv": "e57e4f23972e"
    },
@@ -55417,7 +55417,7 @@
      "3:1.1": "f3f85b9975e9",
      "3:1.10": "3275aa2fffe2",
      "3:1.11": "e49b827d6196",
-     "3:1.12": "e8996bd7c3ae",
+     "3:1.12": "e42163287f59",
      "3:1.13": "3f901d2c15e5",
      "3:1.14": "c7b3f1cbbcd8",
      "3:1.15": "d9eae17c5cd4",
@@ -55714,7 +55714,7 @@
      "4:5.51": "53e2d10c5c02",
      "4:5.52": "760bf33edd00",
      "4:5.53": "6e73ca27f83b",
-     "4:5.54": "3d6e51ed2bbe",
+     "4:5.54": "eebbfe6cd435",
      "4:5.55": "2a34dc072faf",
      "4:5.56": "00b9fd2efa64",
      "4:5.57": "4ff243da10a8",
@@ -56117,7 +56117,7 @@
      "7:1.10": "f850bd5c9b86",
      "7:1.11": "30ca79ffa361",
      "7:1.12": "f3557a371d05",
-     "7:1.13": "fb80c6d3c298",
+     "7:1.13": "b939e2325225",
      "7:1.14": "90d4280a8b52",
      "7:1.15": "04f8459fea6b",
      "7:1.16": "29b8e8c0e339",
@@ -56367,7 +56367,7 @@
      "8:2.16": "9ba0a461d72b",
      "8:2.17": "8e0edd0cb457",
      "8:2.18": "1749d3664532",
-     "8:2.19": "efc9a4b8c262",
+     "8:2.19": "7320fb74fe17",
      "8:2.2": "d24437f3c045",
      "8:2.20": "b5ce7b10861e",
      "8:2.21": "37f904f92185",
@@ -56439,7 +56439,7 @@
      "8:4.10": "59f1016d4acd",
      "8:4.11": "98bc0c6d0acd",
      "8:4.12": "4cf4bbfca816",
-     "8:4.13": "4abca869d4a6",
+     "8:4.13": "0933f26704da",
      "8:4.14": "773ded159e43",
      "8:4.15": "f6a9061db998",
      "8:4.16": "43d01245f19a",
@@ -56452,7 +56452,7 @@
      "8:4.22": "c1d343f33dfe",
      "8:4.23": "b1e5296f25aa",
      "8:4.24": "ceb9120eaca4",
-     "8:4.25": "171f64401127",
+     "8:4.25": "7e3e1d103de5",
      "8:4.26": "acd6ab95c2ad",
      "8:4.27": "c53f696012c3",
      "8:4.28": "a9e71b5ab474",

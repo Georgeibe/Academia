@@ -500,21 +500,21 @@
    "checked": {
     "new_lemmas": 778
    },
-   "commit": "49db4222",
+   "commit": "e8dca9c0",
    "counts": {
     "accepted": 67,
-    "fixed": 2,
-    "found": 69,
+    "fixed": 3,
+    "found": 70,
     "unresolved": 0
    },
    "data": {
-    "yanzina.json": "c2d74930f688"
+    "yanzina.json": "8b743c2b496e"
    },
-   "date": "2026-12-27",
-   "decisions_sha": "6ece3efae8d8",
+   "date": "2026-12-28",
+   "decisions_sha": "5e1c4ee45502",
    "evidence": "tools/stages/evidence/yanzina/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "d1abed6821ee",
+   "items_sha": "0464af93f18f",
    "mode": "delta",
    "producers": [
     {
@@ -532,16 +532,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "yanzina": {
-       "path": "/tmp/anagnosis_stages/6ad62af16de8/yanzina/A08/yanzina/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/yanzina/A08/yanzina/new_lemmas.tsv",
        "sha": "36bcb71d006d"
       }
      },
-     "run_id": "c5e0cdce2ab8",
+     "run_id": "4c2f9f21330d",
      "sources": {}
     }
    ],
-   "receipt_sha": "cd01f2cad123",
-   "reports_confirmed": "2026-12-27T18:09:42",
+   "receipt_sha": "aa53be78eff2",
+   "reports_confirmed": "2026-12-28T00:30:12",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -1043,7 +1043,7 @@
      "φημί": "3ebbd5294f0b",
      "φιλία": "1ed05f891e48",
      "φιλαθήναιος": "c3a935d011d5",
-     "φοῖνιξ": "a40a25a4c11f",
+     "φοῖνιξ": "a9e4696d5fe6",
      "φρέαρ": "21145a66cc09",
      "φρόνησις": "d9ed20560a8f",
      "φρόνιμος": "d1f46e240c16",
@@ -1821,18 +1821,18 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "882f87186e2f"
+    "tools/test_data.py": "b1cbf2029010"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 487
    },
-   "commit": "49db4222",
+   "commit": "e8dca9c0",
    "data": {
-    "yanzina.json": "c2d74930f688"
+    "yanzina.json": "8b743c2b496e"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/yanzina/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -1844,7 +1844,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "ed67f6cbcf74",
+   "log_sha": "8fedefcb8432",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",

@@ -1,16 +1,16 @@
 {
- "commit": "47aa6d44",
+ "commit": "e8dca9c0",
  "data": {
-  "statesman.json": "c00e759f5a4f"
+  "statesman.json": "a8bc5d00a452"
  },
- "date": "2026-12-24",
- "items_sha": "b4e7eb98fc7a",
+ "date": "2026-12-28",
+ "items_sha": "cf05a5a97501",
  "mode": "delta",
  "producers": [
   {
    "checked": 1088,
    "cmd": [
-    "python3 tools/speaker_check.py statesman /tmp/anagnosis_stages/371493dc878c/statesman/A02/statesman/burnet_speakers.json"
+    "python3 tools/speaker_check.py statesman /tmp/anagnosis_stages/cc19da2073e3/statesman/A02/statesman/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -23,8 +23,8 @@
    "parts": {
     "statesman": {
      "checked": 1088,
-     "cmd": "python3 tools/speaker_check.py statesman /tmp/anagnosis_stages/371493dc878c/statesman/A02/statesman/burnet_speakers.json",
-     "date": "2026-12-24",
+     "cmd": "python3 tools/speaker_check.py statesman /tmp/anagnosis_stages/cc19da2073e3/statesman/A02/statesman/burnet_speakers.json",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 1088,
      "key": null,
@@ -35,11 +35,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "statesman": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/statesman/A05/statesman/speakers.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/statesman/A05/statesman/speakers.log",
      "sha": "205c9e7c3cc6"
     }
    },
-   "run_id": "12a3fbb281bb",
+   "run_id": "ef3e72faff29",
    "sources": {
     "perseus_grc": {
      "sha": "87c46a79067e"
@@ -49,7 +49,7 @@
   {
    "checked": 1088,
    "cmd": [
-    "python3 tools/speaker_align.py statesman /tmp/anagnosis_stages/371493dc878c/statesman/A02/statesman/burnet_speakers.json"
+    "python3 tools/speaker_align.py statesman /tmp/anagnosis_stages/cc19da2073e3/statesman/A02/statesman/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -63,8 +63,8 @@
    "parts": {
     "statesman": {
      "checked": 1088,
-     "cmd": "python3 tools/speaker_align.py statesman /tmp/anagnosis_stages/371493dc878c/statesman/A02/statesman/burnet_speakers.json",
-     "date": "2026-12-24",
+     "cmd": "python3 tools/speaker_align.py statesman /tmp/anagnosis_stages/cc19da2073e3/statesman/A02/statesman/burnet_speakers.json",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 1088,
      "key": null,
@@ -75,11 +75,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "statesman": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/statesman/A05/statesman/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/statesman/A05/statesman/speech_cuts.log",
      "sha": "a0fb9935de0d"
     }
    },
-   "run_id": "12a3fbb281bb",
+   "run_id": "ef3e72faff29",
    "sources": {
     "perseus_grc": {
      "sha": "87c46a79067e"
@@ -104,26 +104,27 @@
     "statesman": {
      "checked": 1088,
      "cmd": "python3 tools/tr_align.py --greek --dialogue statesman",
-     "date": "2026-12-24",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 1088,
-     "key": "ab815c78e7e5",
-     "log_sha": "2d6bf2135b99"
+     "key": "b12d2f515637",
+     "log_sha": "2d6bf2135b99",
+     "reused": "disk"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "statesman": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/statesman/A05/statesman/cuts.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/statesman/A05/statesman/cuts.log",
      "sha": "2d6bf2135b99"
     }
    },
-   "run_id": "12a3fbb281bb",
+   "run_id": "ef3e72faff29",
    "sources": {}
   }
  ],
- "run_id": "12a3fbb281bb",
+ "run_id": "ef3e72faff29",
  "snapshot": {
   "sections": {
    "-": "49c1cf4c1ad0"
@@ -654,7 +655,7 @@
    "ka:307b": "f6cbd8977cd9",
    "ka:307c": "2dadc6b35695",
    "ka:307d": "000ca02035ae",
-   "ka:307e": "0e1c20620690",
+   "ka:307e": "ff65fcc3b75e",
    "ka:308a": "5152e59b5be2",
    "ka:308b": "f69323d2bf85",
    "ka:308c": "355420ec0744",
@@ -926,7 +927,7 @@
    "ru2:307b": "f70b7b718b30",
    "ru2:307c": "7dfb56f29742",
    "ru2:307d": "fed4fd84bd9d",
-   "ru2:307e": "6559345fb505",
+   "ru2:307e": "1da197c9a43b",
    "ru2:308a": "588310df3b06",
    "ru2:308b": "c8a0b87bdb9c",
    "ru2:308c": "831d3776241d",

@@ -1,17 +1,17 @@
 {
- "commit": "c4677fca",
+ "commit": "e8dca9c0",
  "data": {
-  "cyropaedia-1.json": "ec3059244f4f",
-  "cyropaedia-2.json": "3f829703b520",
-  "cyropaedia-3.json": "d8563a113b7f",
-  "cyropaedia-4.json": "1aa0d85709f3",
-  "cyropaedia-5.json": "1224ca4925aa",
-  "cyropaedia-6.json": "0a79a8c837ca",
-  "cyropaedia-7.json": "77676761f16f",
-  "cyropaedia-8.json": "c7b3dcceb200"
+  "cyropaedia-1.json": "3d358c9e89ca",
+  "cyropaedia-2.json": "3ae00c38a06f",
+  "cyropaedia-3.json": "ac3bfe53f92c",
+  "cyropaedia-4.json": "d21b0ac8ccff",
+  "cyropaedia-5.json": "ef0dac222252",
+  "cyropaedia-6.json": "5ad6791042ff",
+  "cyropaedia-7.json": "06403acb8bd7",
+  "cyropaedia-8.json": "5960e07a1e97"
  },
- "date": "2026-12-25",
- "items_sha": "88b9e1a7cef1",
+ "date": "2026-12-28",
+ "items_sha": "d1fbebcc426e",
  "mode": "delta",
  "producers": [
   {
@@ -38,7 +38,7 @@
     "cyropaedia-1": {
      "checked": 128,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-1",
-     "date": "2026-12-25",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 128,
      "key": null,
@@ -47,7 +47,7 @@
     "cyropaedia-2": {
      "checked": 118,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-2",
-     "date": "2026-12-25",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 118,
      "key": null,
@@ -56,7 +56,7 @@
     "cyropaedia-3": {
      "checked": 144,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-3",
-     "date": "2026-12-25",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 144,
      "key": null,
@@ -65,7 +65,7 @@
     "cyropaedia-4": {
      "checked": 177,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-4",
-     "date": "2026-12-25",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 177,
      "key": null,
@@ -74,7 +74,7 @@
     "cyropaedia-5": {
      "checked": 225,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-5",
-     "date": "2026-12-25",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 225,
      "key": null,
@@ -83,7 +83,7 @@
     "cyropaedia-6": {
      "checked": 153,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-6",
-     "date": "2026-12-25",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 153,
      "key": null,
@@ -92,7 +92,7 @@
     "cyropaedia-7": {
      "checked": 196,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-7",
-     "date": "2026-12-25",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 196,
      "key": null,
@@ -101,7 +101,7 @@
     "cyropaedia-8": {
      "checked": 268,
      "cmd": "python3 tools/detect_grammar.py cyropaedia-8",
-     "date": "2026-12-25",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 268,
      "key": null,
@@ -112,43 +112,43 @@
    "program_sha": "2bb98408d47a",
    "reports": {
     "cyropaedia-1": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-1/grammar.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-1/grammar.log",
      "sha": "408a5eea8344"
     },
     "cyropaedia-2": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-2/grammar.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-2/grammar.log",
      "sha": "53d773ffa391"
     },
     "cyropaedia-3": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-3/grammar.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-3/grammar.log",
      "sha": "56edc42071ae"
     },
     "cyropaedia-4": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-4/grammar.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-4/grammar.log",
      "sha": "de8c2a8a2940"
     },
     "cyropaedia-5": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-5/grammar.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-5/grammar.log",
      "sha": "a791e9a2b080"
     },
     "cyropaedia-6": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-6/grammar.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-6/grammar.log",
      "sha": "efb0165e4345"
     },
     "cyropaedia-7": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-7/grammar.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-7/grammar.log",
      "sha": "4aa5c1548396"
     },
     "cyropaedia-8": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A12/cyropaedia-8/grammar.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/cyropaedia/A12/cyropaedia-8/grammar.log",
      "sha": "435f98004952"
     }
    },
-   "run_id": "54edef403cbc",
+   "run_id": "8b1d42f62620",
    "sources": {}
   }
  ],
- "run_id": "54edef403cbc",
+ "run_id": "8b1d42f62620",
  "snapshot": {
   "cards": {
    "1:1.1": "922d94d3982a",
@@ -1811,7 +1811,7 @@
    "3:1.1": "f3f85b9975e9",
    "3:1.10": "3275aa2fffe2",
    "3:1.11": "e49b827d6196",
-   "3:1.12": "e8996bd7c3ae",
+   "3:1.12": "e42163287f59",
    "3:1.13": "3f901d2c15e5",
    "3:1.14": "c7b3f1cbbcd8",
    "3:1.15": "d9eae17c5cd4",
@@ -2108,7 +2108,7 @@
    "4:5.51": "53e2d10c5c02",
    "4:5.52": "760bf33edd00",
    "4:5.53": "6e73ca27f83b",
-   "4:5.54": "3d6e51ed2bbe",
+   "4:5.54": "eebbfe6cd435",
    "4:5.55": "2a34dc072faf",
    "4:5.56": "00b9fd2efa64",
    "4:5.57": "4ff243da10a8",
@@ -2511,7 +2511,7 @@
    "7:1.10": "f850bd5c9b86",
    "7:1.11": "30ca79ffa361",
    "7:1.12": "f3557a371d05",
-   "7:1.13": "fb80c6d3c298",
+   "7:1.13": "b939e2325225",
    "7:1.14": "90d4280a8b52",
    "7:1.15": "04f8459fea6b",
    "7:1.16": "29b8e8c0e339",
@@ -2761,7 +2761,7 @@
    "8:2.16": "9ba0a461d72b",
    "8:2.17": "8e0edd0cb457",
    "8:2.18": "1749d3664532",
-   "8:2.19": "efc9a4b8c262",
+   "8:2.19": "7320fb74fe17",
    "8:2.2": "d24437f3c045",
    "8:2.20": "b5ce7b10861e",
    "8:2.21": "37f904f92185",
@@ -2833,7 +2833,7 @@
    "8:4.10": "59f1016d4acd",
    "8:4.11": "98bc0c6d0acd",
    "8:4.12": "4cf4bbfca816",
-   "8:4.13": "4abca869d4a6",
+   "8:4.13": "0933f26704da",
    "8:4.14": "773ded159e43",
    "8:4.15": "f6a9061db998",
    "8:4.16": "43d01245f19a",
@@ -2846,7 +2846,7 @@
    "8:4.22": "c1d343f33dfe",
    "8:4.23": "b1e5296f25aa",
    "8:4.24": "ceb9120eaca4",
-   "8:4.25": "171f64401127",
+   "8:4.25": "7e3e1d103de5",
    "8:4.26": "acd6ab95c2ad",
    "8:4.27": "c53f696012c3",
    "8:4.28": "a9e71b5ab474",

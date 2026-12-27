@@ -6467,23 +6467,23 @@
    "checked": {
     "new_lemmas": 3389
    },
-   "commit": "047095b1",
+   "commit": "e8dca9c0",
    "counts": {
     "accepted": 295,
-    "fixed": 0,
-    "found": 295,
+    "fixed": 3,
+    "found": 298,
     "unresolved": 0
    },
    "data": {
-    "cherny-1.json": "88207e5a9d58",
-    "cherny-2.json": "f0abcc915448",
+    "cherny-1.json": "327d621b1dee",
+    "cherny-2.json": "ee9e9211196a",
     "cherny-3.json": "17775fab35ac"
    },
-   "date": "2026-12-25",
-   "decisions_sha": "1f6aa95ff3da",
+   "date": "2026-12-28",
+   "decisions_sha": "32a40008c3d5",
    "evidence": "tools/stages/evidence/cherny/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "c88141303175",
+   "items_sha": "6b0984eb204c",
    "mode": "delta",
    "producers": [
     {
@@ -6503,24 +6503,24 @@
      "program_sha": "7d199232473b",
      "reports": {
       "cherny-1": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A08/cherny-1/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cherny/A08/cherny-1/new_lemmas.tsv",
        "sha": "51b90e994b55"
       },
       "cherny-2": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A08/cherny-2/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cherny/A08/cherny-2/new_lemmas.tsv",
        "sha": "c1fd021d8e86"
       },
       "cherny-3": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A08/cherny-3/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/cherny/A08/cherny-3/new_lemmas.tsv",
        "sha": "a2622faf3372"
       }
      },
-     "run_id": "fcd3504e28ba",
+     "run_id": "76fcdb810b7a",
      "sources": {}
     }
    ],
-   "receipt_sha": "95bffad09819",
-   "reports_confirmed": "2026-12-25T23:39:34",
+   "receipt_sha": "d7f07332ac95",
+   "reports_confirmed": "2026-12-28T00:29:07",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -7663,7 +7663,7 @@
      "1:Ἰοβάτης": "c2b7421b958b",
      "1:Ἰοῦγκος": "43f31cfa6f43",
      "1:Ἱμέρα": "870def5f2e06",
-     "1:Ἴων": "764814fd565b",
+     "1:Ἴων": "322bd4d6f44c",
      "1:ὀγδοηκοστός": "76565f91f4e7",
      "1:ὀδούς": "50b25d9e44cf",
      "1:ὀκτώ": "fb7a0b1f5809",
@@ -8124,7 +8124,7 @@
      "2:δῆμος": "aed7b575707c",
      "2:δῶρον": "6cf1c25be527",
      "2:εἰ": "84299723930b",
-     "2:εἰκών": "987fc7cc417d",
+     "2:εἰκών": "13e259812513",
      "2:εἰμί": "9e8faa56cab4",
      "2:εἰρηνικός": "988d5a54cb1f",
      "2:εἰς": "ace220838bc3",
@@ -9234,7 +9234,7 @@
      "2:Ἰωνικός": "a1025abbfee4",
      "2:Ἱπποκράτης": "f8917b2980b0",
      "2:Ἴλιος": "f6638416cb12",
-     "2:Ἴων": "764814fd565b",
+     "2:Ἴων": "322bd4d6f44c",
      "2:ὀγδοήκοντα": "c91b62c22382",
      "2:ὀδούς": "50b25d9e44cf",
      "2:ὀλίγος": "7a46e9eb6084",
@@ -13196,20 +13196,20 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "882f87186e2f"
+    "tools/test_data.py": "b1cbf2029010"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 2845
    },
-   "commit": "49db4222",
+   "commit": "e8dca9c0",
    "data": {
-    "cherny-1.json": "88207e5a9d58",
-    "cherny-2.json": "ed8817b701c0",
+    "cherny-1.json": "327d621b1dee",
+    "cherny-2.json": "ee9e9211196a",
     "cherny-3.json": "17775fab35ac"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/cherny/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -13221,7 +13221,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "0cb5f25fbfb2",
+   "log_sha": "667b26a33aeb",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",

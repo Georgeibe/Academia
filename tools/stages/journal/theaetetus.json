@@ -422,7 +422,7 @@
     "burnet": 22521,
     "mtp": 343
    },
-   "commit": "7a040ff3",
+   "commit": "e8dca9c0",
    "counts": {
     "accepted": 0,
     "fixed": 21,
@@ -430,9 +430,9 @@
     "unresolved": 0
    },
    "data": {
-    "theaetetus.json": "9a6e4c24178f"
+    "theaetetus.json": "79e372a24f24"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "decisions_sha": "2ffd0a60257d",
    "evidence": "tools/stages/evidence/theaetetus/A02.decisions.tsv",
    "imports": {},
@@ -442,7 +442,7 @@
     {
      "checked": 343,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/mtp theaetetus"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/cc19da2073e3/theaetetus/A02/theaetetus/mtp theaetetus"
      ],
      "error": "",
      "exit": 0,
@@ -455,11 +455,11 @@
      "parts": {
       "theaetetus": {
        "checked": 343,
-       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/mtp theaetetus",
-       "date": "2026-12-27",
+       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/cc19da2073e3/theaetetus/A02/theaetetus/mtp theaetetus",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 343,
-       "key": "b42b25328bd7",
+       "key": "68af7a1dfb03",
        "log_sha": "88f77c516279"
       }
      },
@@ -467,11 +467,11 @@
      "program_sha": "c465c1c543ec",
      "reports": {
       "theaetetus": {
-       "path": "/tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/theaetetus/A02/theaetetus/mtp/diffs.tsv",
        "sha": "2ee42036b38d"
       }
      },
-     "run_id": "c220b453ec6c",
+     "run_id": "257e8ccd4f7d",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -481,7 +481,7 @@
     {
      "checked": 22521,
      "cmd": [
-      "python3 tools/burnet_compare.py theaetetus /tmp/gt/canonical-greekLit/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/burnet"
+      "python3 tools/burnet_compare.py theaetetus /tmp/gt/canonical-greekLit/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/cc19da2073e3/theaetetus/A02/theaetetus/burnet"
      ],
      "error": "",
      "exit": 0,
@@ -494,8 +494,8 @@
      "parts": {
       "theaetetus": {
        "checked": 22521,
-       "cmd": "python3 tools/burnet_compare.py theaetetus /tmp/gt/canonical-greekLit/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/burnet",
-       "date": "2026-12-27",
+       "cmd": "python3 tools/burnet_compare.py theaetetus /tmp/gt/canonical-greekLit/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/cc19da2073e3/theaetetus/A02/theaetetus/burnet",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 22521,
        "key": null,
@@ -506,11 +506,11 @@
      "program_sha": "766f0df9873f",
      "reports": {
       "theaetetus": {
-       "path": "/tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/theaetetus/A02/theaetetus/burnet.tsv",
        "sha": "0a19cb379151"
       }
      },
-     "run_id": "c220b453ec6c",
+     "run_id": "257e8ccd4f7d",
      "sources": {
       "perseus_grc": {
        "sha": "b1457d6fe4b3"
@@ -518,8 +518,8 @@
      }
     }
    ],
-   "receipt_sha": "b9397ab2ebd4",
-   "reports_confirmed": "2026-12-27T04:03:22",
+   "receipt_sha": "618b2c9616f8",
+   "reports_confirmed": "2026-12-28T00:28:05",
    "rules": {
     "tools/text_corrections.tsv": "d28aefe7ca7a"
    },
@@ -1695,27 +1695,27 @@
     "speakers": 1372,
     "speech_cuts": 1372
    },
-   "commit": "7a040ff3",
+   "commit": "e8dca9c0",
    "counts": {
-    "accepted": 60,
-    "fixed": 597,
-    "found": 657,
+    "accepted": 61,
+    "fixed": 599,
+    "found": 660,
     "unresolved": 0
    },
    "data": {
-    "theaetetus.json": "9a6e4c24178f"
+    "theaetetus.json": "79e372a24f24"
    },
-   "date": "2026-12-27",
-   "decisions_sha": "30205a7b9114",
+   "date": "2026-12-28",
+   "decisions_sha": "cdd9d85e6a88",
    "evidence": "tools/stages/evidence/theaetetus/A05.decisions.tsv",
    "imports": {},
-   "items_sha": "51942d9d5045",
+   "items_sha": "95401696e820",
    "mode": "delta",
    "producers": [
     {
      "checked": 1372,
      "cmd": [
-      "python3 tools/speaker_check.py theaetetus /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/burnet_speakers.json"
+      "python3 tools/speaker_check.py theaetetus /tmp/anagnosis_stages/cc19da2073e3/theaetetus/A02/theaetetus/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1728,8 +1728,8 @@
      "parts": {
       "theaetetus": {
        "checked": 1372,
-       "cmd": "python3 tools/speaker_check.py theaetetus /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/burnet_speakers.json",
-       "date": "2026-12-27",
+       "cmd": "python3 tools/speaker_check.py theaetetus /tmp/anagnosis_stages/cc19da2073e3/theaetetus/A02/theaetetus/burnet_speakers.json",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 1372,
        "key": null,
@@ -1740,11 +1740,11 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "theaetetus": {
-       "path": "/tmp/anagnosis_stages/519acd69a40f/theaetetus/A05/theaetetus/speakers.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/theaetetus/A05/theaetetus/speakers.log",
        "sha": "8bbd86a4bb72"
       }
      },
-     "run_id": "da49c77be904",
+     "run_id": "12e39c2b76b8",
      "sources": {
       "perseus_grc": {
        "sha": "b1457d6fe4b3"
@@ -1754,7 +1754,7 @@
     {
      "checked": 1372,
      "cmd": [
-      "python3 tools/speaker_align.py theaetetus /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/burnet_speakers.json"
+      "python3 tools/speaker_align.py theaetetus /tmp/anagnosis_stages/cc19da2073e3/theaetetus/A02/theaetetus/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1768,8 +1768,8 @@
      "parts": {
       "theaetetus": {
        "checked": 1372,
-       "cmd": "python3 tools/speaker_align.py theaetetus /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/burnet_speakers.json",
-       "date": "2026-12-27",
+       "cmd": "python3 tools/speaker_align.py theaetetus /tmp/anagnosis_stages/cc19da2073e3/theaetetus/A02/theaetetus/burnet_speakers.json",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 1372,
        "key": null,
@@ -1780,11 +1780,11 @@
      "program_sha": "e028ff36272a",
      "reports": {
       "theaetetus": {
-       "path": "/tmp/anagnosis_stages/519acd69a40f/theaetetus/A05/theaetetus/speech_cuts.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/theaetetus/A05/theaetetus/speech_cuts.log",
        "sha": "fc4b9873e48c"
       }
      },
-     "run_id": "da49c77be904",
+     "run_id": "12e39c2b76b8",
      "sources": {
       "perseus_grc": {
        "sha": "b1457d6fe4b3"
@@ -1809,30 +1809,31 @@
       "theaetetus": {
        "checked": 1372,
        "cmd": "python3 tools/tr_align.py --greek --dialogue theaetetus",
-       "date": "2026-12-27",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 1372,
-       "key": "df21975b0050",
-       "log_sha": "4089b9aef526"
+       "key": "a3f59da6d2d8",
+       "log_sha": "4089b9aef526",
+       "reused": "disk"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "theaetetus": {
-       "path": "/tmp/anagnosis_stages/519acd69a40f/theaetetus/A05/theaetetus/cuts.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/theaetetus/A05/theaetetus/cuts.log",
        "sha": "4089b9aef526"
       }
      },
-     "run_id": "da49c77be904",
+     "run_id": "12e39c2b76b8",
      "sources": {}
     }
    ],
-   "receipt_sha": "76a6c68047a1",
-   "reports_confirmed": "2026-12-27T04:03:27",
+   "receipt_sha": "7af55e933c1a",
+   "reports_confirmed": "2026-12-28T00:28:51",
    "rules": {
     "tools/tr_section_moves.tsv": "c1c19a2c385d",
-    "tools/tr_typos.tsv": "669e118629fd"
+    "tools/tr_typos.tsv": "33e2eb46467e"
    },
    "snapshot": {
     "sections": {
@@ -2262,7 +2263,7 @@
      "ka:157d": "5bca86803d4a",
      "ka:157e": "e60eb55a8188",
      "ka:158a": "c8ebcf6450fc",
-     "ka:158b": "e4b67ab7234c",
+     "ka:158b": "8fe367b731fd",
      "ka:158c": "cef6a46968dc",
      "ka:158d": "6b327769d8cf",
      "ka:158e": "0f56e16aa7b6",
@@ -2605,7 +2606,7 @@
      "ru2:157d": "ff83356e9db9",
      "ru2:157e": "8ef48564551a",
      "ru2:158a": "d22934cccdb2",
-     "ru2:158b": "827487b59060",
+     "ru2:158b": "002472a035bc",
      "ru2:158c": "e2bfbe8ec90c",
      "ru2:158d": "1326c589a2c9",
      "ru2:158e": "1d518529ecda",
@@ -4079,21 +4080,21 @@
    "checked": {
     "new_lemmas": 1989
    },
-   "commit": "da74ccec",
+   "commit": "e8dca9c0",
    "counts": {
     "accepted": 167,
-    "fixed": 27,
-    "found": 194,
+    "fixed": 32,
+    "found": 199,
     "unresolved": 0
    },
    "data": {
-    "theaetetus.json": "995bbc92fb22"
+    "theaetetus.json": "79e372a24f24"
    },
-   "date": "2026-12-27",
-   "decisions_sha": "6f01eb41c3bd",
+   "date": "2026-12-28",
+   "decisions_sha": "2de0ae1e943b",
    "evidence": "tools/stages/evidence/theaetetus/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "f578b55c4a20",
+   "items_sha": "3714b0cc45e9",
    "mode": "delta",
    "producers": [
     {
@@ -4111,16 +4112,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "theaetetus": {
-       "path": "/tmp/anagnosis_stages/6ad62af16de8/theaetetus/A08/theaetetus/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/theaetetus/A08/theaetetus/new_lemmas.tsv",
        "sha": "b990af68f2f4"
       }
      },
-     "run_id": "7364b5016fd5",
+     "run_id": "4d2c0655a188",
      "sources": {}
     }
    ],
-   "receipt_sha": "49d6c55d9514",
-   "reports_confirmed": "2026-12-27T18:36:17",
+   "receipt_sha": "9c84d00a68fc",
+   "reports_confirmed": "2026-12-28T00:30:07",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -4222,7 +4223,7 @@
      "βραδύς": "36b94703064e",
      "βραχύς": "3070bcd535eb",
      "βόσκημα": "a26ec8956a20",
-     "βῆτα": "3937f624b67a",
+     "βῆτα": "520935512d08",
      "γάρ": "3cba3708137d",
      "γέλοιος": "0ebd34069256",
      "γέλως": "9a761ad1937f",
@@ -4482,7 +4483,7 @@
      "θωπεύω": "2136a2ce4af1",
      "θύλακος": "7d15b66a98e4",
      "θώψ": "e3451308e46a",
-     "θῆτα": "ee619ef42a9e",
+     "θῆτα": "368e97153b1f",
      "κάθημαι": "20bda0d1f9e0",
      "κάμνω": "292e77677c28",
      "κάμπτω": "290b118c1239",
@@ -6148,7 +6149,7 @@
      "ὑψηλός": "445c956f4baa",
      "ὕδωρ": "cf1a851e372e",
      "ὕθλος": "5cc755f3ac18",
-     "ὕπαρ": "ee63593b4e24",
+     "ὕπαρ": "47dd5c6d57ff",
      "ὕπερον": "5a4966735f8e",
      "ὕπνος": "f140d077a36c",
      "ὕστερος": "39ab66431d36",
@@ -6935,18 +6936,18 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "882f87186e2f"
+    "tools/test_data.py": "b1cbf2029010"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 25649
    },
-   "commit": "49db4222",
+   "commit": "e8dca9c0",
    "data": {
-    "theaetetus.json": "5c55345de9fb"
+    "theaetetus.json": "79e372a24f24"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/theaetetus/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -6958,7 +6959,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "a3b381ab749b",
+   "log_sha": "28ef1573291c",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",

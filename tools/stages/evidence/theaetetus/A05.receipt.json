@@ -1,16 +1,16 @@
 {
- "commit": "7a040ff3",
+ "commit": "e8dca9c0",
  "data": {
-  "theaetetus.json": "bf42b2836134"
+  "theaetetus.json": "79e372a24f24"
  },
- "date": "2026-12-27",
- "items_sha": "51942d9d5045",
+ "date": "2026-12-28",
+ "items_sha": "95401696e820",
  "mode": "delta",
  "producers": [
   {
    "checked": 1372,
    "cmd": [
-    "python3 tools/speaker_check.py theaetetus /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/burnet_speakers.json"
+    "python3 tools/speaker_check.py theaetetus /tmp/anagnosis_stages/cc19da2073e3/theaetetus/A02/theaetetus/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -23,8 +23,8 @@
    "parts": {
     "theaetetus": {
      "checked": 1372,
-     "cmd": "python3 tools/speaker_check.py theaetetus /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/burnet_speakers.json",
-     "date": "2026-12-27",
+     "cmd": "python3 tools/speaker_check.py theaetetus /tmp/anagnosis_stages/cc19da2073e3/theaetetus/A02/theaetetus/burnet_speakers.json",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 1372,
      "key": null,
@@ -35,11 +35,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "theaetetus": {
-     "path": "/tmp/anagnosis_stages/519acd69a40f/theaetetus/A05/theaetetus/speakers.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/theaetetus/A05/theaetetus/speakers.log",
      "sha": "8bbd86a4bb72"
     }
    },
-   "run_id": "da49c77be904",
+   "run_id": "12e39c2b76b8",
    "sources": {
     "perseus_grc": {
      "sha": "b1457d6fe4b3"
@@ -49,7 +49,7 @@
   {
    "checked": 1372,
    "cmd": [
-    "python3 tools/speaker_align.py theaetetus /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/burnet_speakers.json"
+    "python3 tools/speaker_align.py theaetetus /tmp/anagnosis_stages/cc19da2073e3/theaetetus/A02/theaetetus/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -63,8 +63,8 @@
    "parts": {
     "theaetetus": {
      "checked": 1372,
-     "cmd": "python3 tools/speaker_align.py theaetetus /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/burnet_speakers.json",
-     "date": "2026-12-27",
+     "cmd": "python3 tools/speaker_align.py theaetetus /tmp/anagnosis_stages/cc19da2073e3/theaetetus/A02/theaetetus/burnet_speakers.json",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 1372,
      "key": null,
@@ -75,11 +75,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "theaetetus": {
-     "path": "/tmp/anagnosis_stages/519acd69a40f/theaetetus/A05/theaetetus/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/theaetetus/A05/theaetetus/speech_cuts.log",
      "sha": "fc4b9873e48c"
     }
    },
-   "run_id": "da49c77be904",
+   "run_id": "12e39c2b76b8",
    "sources": {
     "perseus_grc": {
      "sha": "b1457d6fe4b3"
@@ -104,26 +104,27 @@
     "theaetetus": {
      "checked": 1372,
      "cmd": "python3 tools/tr_align.py --greek --dialogue theaetetus",
-     "date": "2026-12-27",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 1372,
-     "key": "df21975b0050",
-     "log_sha": "4089b9aef526"
+     "key": "a3f59da6d2d8",
+     "log_sha": "4089b9aef526",
+     "reused": "disk"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "theaetetus": {
-     "path": "/tmp/anagnosis_stages/519acd69a40f/theaetetus/A05/theaetetus/cuts.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/theaetetus/A05/theaetetus/cuts.log",
      "sha": "4089b9aef526"
     }
    },
-   "run_id": "da49c77be904",
+   "run_id": "12e39c2b76b8",
    "sources": {}
   }
  ],
- "run_id": "da49c77be904",
+ "run_id": "12e39c2b76b8",
  "snapshot": {
   "sections": {
    "-": "3ccba213d765"
@@ -552,7 +553,7 @@
    "ka:157d": "5bca86803d4a",
    "ka:157e": "e60eb55a8188",
    "ka:158a": "c8ebcf6450fc",
-   "ka:158b": "e4b67ab7234c",
+   "ka:158b": "8fe367b731fd",
    "ka:158c": "cef6a46968dc",
    "ka:158d": "6b327769d8cf",
    "ka:158e": "0f56e16aa7b6",
@@ -895,7 +896,7 @@
    "ru2:157d": "ff83356e9db9",
    "ru2:157e": "8ef48564551a",
    "ru2:158a": "d22934cccdb2",
-   "ru2:158b": "827487b59060",
+   "ru2:158b": "002472a035bc",
    "ru2:158c": "e2bfbe8ec90c",
    "ru2:158d": "1326c589a2c9",
    "ru2:158e": "1d518529ecda",

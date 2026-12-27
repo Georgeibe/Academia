@@ -1,13 +1,13 @@
 {
- "commit": "c4677fca",
+ "commit": "e8dca9c0",
  "data": {
-  "memorabilia-1.json": "818a47507fd9",
-  "memorabilia-2.json": "10ab2afd2258",
-  "memorabilia-3.json": "03f96804e15b",
-  "memorabilia-4.json": "4bef49743edd"
+  "memorabilia-1.json": "fa82c599b636",
+  "memorabilia-2.json": "0b9ab13ca441",
+  "memorabilia-3.json": "ca46ed0cbacf",
+  "memorabilia-4.json": "ad1e1f3ee0c9"
  },
- "date": "2026-12-25",
- "items_sha": "124d9245924f",
+ "date": "2026-12-28",
+ "items_sha": "2b0f58a5411a",
  "mode": "delta",
  "producers": [
   {
@@ -30,7 +30,7 @@
     "memorabilia-1": {
      "checked": 144,
      "cmd": "python3 tools/detect_grammar.py memorabilia-1",
-     "date": "2026-12-25",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 144,
      "key": null,
@@ -39,7 +39,7 @@
     "memorabilia-2": {
      "checked": 152,
      "cmd": "python3 tools/detect_grammar.py memorabilia-2",
-     "date": "2026-12-25",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 152,
      "key": null,
@@ -48,7 +48,7 @@
     "memorabilia-3": {
      "checked": 176,
      "cmd": "python3 tools/detect_grammar.py memorabilia-3",
-     "date": "2026-12-25",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 176,
      "key": null,
@@ -57,7 +57,7 @@
     "memorabilia-4": {
      "checked": 136,
      "cmd": "python3 tools/detect_grammar.py memorabilia-4",
-     "date": "2026-12-25",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 136,
      "key": null,
@@ -68,27 +68,27 @@
    "program_sha": "2bb98408d47a",
    "reports": {
     "memorabilia-1": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A12/memorabilia-1/grammar.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/memorabilia/A12/memorabilia-1/grammar.log",
      "sha": "6470e384291b"
     },
     "memorabilia-2": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A12/memorabilia-2/grammar.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/memorabilia/A12/memorabilia-2/grammar.log",
      "sha": "f391f1db9f35"
     },
     "memorabilia-3": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A12/memorabilia-3/grammar.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/memorabilia/A12/memorabilia-3/grammar.log",
      "sha": "8306b6d73077"
     },
     "memorabilia-4": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A12/memorabilia-4/grammar.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/memorabilia/A12/memorabilia-4/grammar.log",
      "sha": "08ae77a31ea7"
     }
    },
-   "run_id": "69497114c67f",
+   "run_id": "9d4200713b5f",
    "sources": {}
   }
  ],
- "run_id": "69497114c67f",
+ "run_id": "9d4200713b5f",
  "snapshot": {
   "cards": {
    "1:1.1": "e073452c8c1e",
@@ -845,8 +845,8 @@
    "1:7.3": "2bf262f410b1",
    "1:7.4": "1ec365d11a53",
    "1:7.5": "b795c57e0777",
-   "2:1.1": "dba1eb232830",
-   "2:1.10": "bf9c80e79450",
+   "2:1.1": "9707635734f2",
+   "2:1.10": "9b575df69f0b",
    "2:1.11": "82908d22427b",
    "2:1.12": "0db5577e5303",
    "2:1.13": "76423e336faf",

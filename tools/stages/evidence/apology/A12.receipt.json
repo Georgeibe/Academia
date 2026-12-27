@@ -1,10 +1,10 @@
 {
- "commit": "5da23ac5",
+ "commit": "e8dca9c0",
  "data": {
-  "apology.json": "d91ed347098e"
+  "apology.json": "7cde20ab43df"
  },
- "date": "2026-12-26",
- "items_sha": "38cc5394466a",
+ "date": "2026-12-28",
+ "items_sha": "20163b7a4ac1",
  "mode": "delta",
  "producers": [
   {
@@ -24,7 +24,7 @@
     "apology": {
      "checked": 125,
      "cmd": "python3 tools/detect_grammar.py apology",
-     "date": "2026-12-26",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 125,
      "key": null,
@@ -35,15 +35,15 @@
    "program_sha": "2bb98408d47a",
    "reports": {
     "apology": {
-     "path": "/tmp/anagnosis_stages/400c0083ad65/apology/A12/apology/grammar.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/apology/A12/apology/grammar.log",
      "sha": "6f5f51bba1d1"
     }
    },
-   "run_id": "c55760b1aeb5",
+   "run_id": "c0c133631d63",
    "sources": {}
   }
  ],
- "run_id": "c55760b1aeb5",
+ "run_id": "c0c133631d63",
  "snapshot": {
   "cards": {
    "17.1": "dc98b4b88375",
@@ -208,9 +208,9 @@
    "23.4": "01f97edd9365",
    "23.5": "8b5d7b5838e2",
    "24.1": "d26baf4b28fb",
-   "24.2": "12cbe63d6d8a",
+   "24.2": "46fe696f6309",
    "24.3": "9aa1ae000fe2",
-   "24.4": "b3afe9b923c9",
+   "24.4": "924896662014",
    "24.5": "36c9c7a5d18f",
    "25.1": "e7038dbd90af",
    "25.2": "647800f0b622",

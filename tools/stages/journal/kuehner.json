@@ -2306,21 +2306,21 @@
    "checked": {
     "new_lemmas": 1612
    },
-   "commit": "ebd9306a",
+   "commit": "e8dca9c0",
    "counts": {
     "accepted": 110,
-    "fixed": 0,
-    "found": 110,
+    "fixed": 1,
+    "found": 111,
     "unresolved": 0
    },
    "data": {
-    "kuehner.json": "673b656e45cd"
+    "kuehner.json": "e89c92e59892"
    },
-   "date": "2026-12-25",
-   "decisions_sha": "41ead812581f",
+   "date": "2026-12-28",
+   "decisions_sha": "11aeaf7fe05a",
    "evidence": "tools/stages/evidence/kuehner/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "63884f326baa",
+   "items_sha": "ad3d8adb9042",
    "mode": "delta",
    "producers": [
     {
@@ -2338,16 +2338,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "kuehner": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/kuehner/A08/kuehner/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/kuehner/A08/kuehner/new_lemmas.tsv",
        "sha": "d38631aa351a"
       }
      },
-     "run_id": "1d7fb60626a3",
+     "run_id": "6f32a03a6e80",
      "sources": {}
     }
    ],
-   "receipt_sha": "27d7bb6f3d3e",
-   "reports_confirmed": "2026-12-25T20:34:36",
+   "receipt_sha": "f6d83bdbff49",
+   "reports_confirmed": "2026-12-28T00:29:31",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -3308,7 +3308,7 @@
      "τέρας": "f92894cf781b",
      "τέρπω": "4ce4f4dcfce1",
      "τέσσαρες": "255c9292b4ce",
-     "τέττιξ": "6efefe4832d6",
+     "τέττιξ": "4c6a0793372a",
      "τέχνη": "077a2314d16d",
      "τήκω": "8a538a99c505",
      "τίθημι": "1f5375feefa9",
@@ -6292,18 +6292,18 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "882f87186e2f"
+    "tools/test_data.py": "b1cbf2029010"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 1214
    },
-   "commit": "49db4222",
+   "commit": "e8dca9c0",
    "data": {
-    "kuehner.json": "04bf70e9b316"
+    "kuehner.json": "e89c92e59892"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/kuehner/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -6315,7 +6315,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "8cf4311cc7be",
+   "log_sha": "4430d7a17648",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",

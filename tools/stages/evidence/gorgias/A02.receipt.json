@@ -1,21 +1,21 @@
 {
- "commit": "d961cd12",
+ "commit": "e8dca9c0",
  "data": {
-  "gorgias.json": "fd35463cfb49"
+  "gorgias.json": "d3101e7a686c"
  },
- "date": "2026-12-23",
+ "date": "2026-12-28",
  "items_sha": "2e299153c2d8",
  "mode": "delta",
  "producers": [
   {
    "checked": 404,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/eaf8ba94502a/gorgias/A02/gorgias/mtp gorgias"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/mtp gorgias"
    ],
    "error": "",
    "exit": 0,
    "expected": 404,
-   "found": 23,
+   "found": 20,
    "imports": {
     "tools/eval/mtp_corpus_compare.py": "c465c1c543ec"
    },
@@ -23,23 +23,24 @@
    "parts": {
     "gorgias": {
      "checked": 404,
-     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/eaf8ba94502a/gorgias/A02/gorgias/mtp gorgias",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/mtp gorgias",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 404,
-     "key": "8bb6629a01e9",
-     "log_sha": "ef654aa6b554"
+     "key": "d8f68ebf922a",
+     "log_sha": "a0f096391b07",
+     "reused": "disk"
     }
    },
    "program": "tools/eval/mtp_corpus_compare.py",
    "program_sha": "c465c1c543ec",
    "reports": {
     "gorgias": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/gorgias/A02/gorgias/mtp/diffs.tsv",
-     "sha": "a6954be98919"
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/mtp/diffs.tsv",
+     "sha": "69b0ef90efe7"
     }
    },
-   "run_id": "bdd807e19ff9",
+   "run_id": "de2b0028f049",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -49,7 +50,7 @@
   {
    "checked": 26280,
    "cmd": [
-    "python3 tools/burnet_compare.py gorgias /tmp/gt/canonical-greekLit/data/tlg0059/tlg023/tlg0059.tlg023.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/gorgias/A02/gorgias/burnet"
+    "python3 tools/burnet_compare.py gorgias /tmp/gt/canonical-greekLit/data/tlg0059/tlg023/tlg0059.tlg023.perseus-grc2.xml /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/burnet"
    ],
    "error": "",
    "exit": 0,
@@ -62,8 +63,8 @@
    "parts": {
     "gorgias": {
      "checked": 26280,
-     "cmd": "python3 tools/burnet_compare.py gorgias /tmp/gt/canonical-greekLit/data/tlg0059/tlg023/tlg0059.tlg023.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/gorgias/A02/gorgias/burnet",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/burnet_compare.py gorgias /tmp/gt/canonical-greekLit/data/tlg0059/tlg023/tlg0059.tlg023.perseus-grc2.xml /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/burnet",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 26280,
      "key": null,
@@ -74,11 +75,11 @@
    "program_sha": "766f0df9873f",
    "reports": {
     "gorgias": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/gorgias/A02/gorgias/burnet.tsv",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/burnet.tsv",
      "sha": "35f9d256194a"
     }
    },
-   "run_id": "bdd807e19ff9",
+   "run_id": "de2b0028f049",
    "sources": {
     "perseus_grc": {
      "sha": "3077dca55b53"
@@ -86,7 +87,7 @@
    }
   }
  ],
- "run_id": "bdd807e19ff9",
+ "run_id": "de2b0028f049",
  "snapshot": {
   "greek": {
    "447.1": "f6d550ac7d81",

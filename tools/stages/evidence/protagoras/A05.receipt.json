@@ -1,16 +1,16 @@
 {
- "commit": "47aa6d44",
+ "commit": "e8dca9c0",
  "data": {
-  "protagoras.json": "900885972911"
+  "protagoras.json": "35de51747f3d"
  },
- "date": "2026-12-24",
- "items_sha": "0b49fecd398b",
+ "date": "2026-12-28",
+ "items_sha": "d6853f4f8627",
  "mode": "delta",
  "producers": [
   {
    "checked": 795,
    "cmd": [
-    "python3 tools/speaker_check.py protagoras /tmp/anagnosis_stages/371493dc878c/protagoras/A02/protagoras/burnet_speakers.json"
+    "python3 tools/speaker_check.py protagoras /tmp/anagnosis_stages/cc19da2073e3/protagoras/A02/protagoras/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -23,8 +23,8 @@
    "parts": {
     "protagoras": {
      "checked": 795,
-     "cmd": "python3 tools/speaker_check.py protagoras /tmp/anagnosis_stages/371493dc878c/protagoras/A02/protagoras/burnet_speakers.json",
-     "date": "2026-12-24",
+     "cmd": "python3 tools/speaker_check.py protagoras /tmp/anagnosis_stages/cc19da2073e3/protagoras/A02/protagoras/burnet_speakers.json",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 795,
      "key": null,
@@ -35,11 +35,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "protagoras": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/protagoras/A05/protagoras/speakers.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/protagoras/A05/protagoras/speakers.log",
      "sha": "f6a4ecb8b721"
     }
    },
-   "run_id": "7b783839c11b",
+   "run_id": "5ad614d68288",
    "sources": {
     "perseus_grc": {
      "sha": "1ff1780c6c39"
@@ -49,7 +49,7 @@
   {
    "checked": 795,
    "cmd": [
-    "python3 tools/speaker_align.py protagoras /tmp/anagnosis_stages/371493dc878c/protagoras/A02/protagoras/burnet_speakers.json"
+    "python3 tools/speaker_align.py protagoras /tmp/anagnosis_stages/cc19da2073e3/protagoras/A02/protagoras/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -63,8 +63,8 @@
    "parts": {
     "protagoras": {
      "checked": 795,
-     "cmd": "python3 tools/speaker_align.py protagoras /tmp/anagnosis_stages/371493dc878c/protagoras/A02/protagoras/burnet_speakers.json",
-     "date": "2026-12-24",
+     "cmd": "python3 tools/speaker_align.py protagoras /tmp/anagnosis_stages/cc19da2073e3/protagoras/A02/protagoras/burnet_speakers.json",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 795,
      "key": null,
@@ -75,11 +75,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "protagoras": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/protagoras/A05/protagoras/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/protagoras/A05/protagoras/speech_cuts.log",
      "sha": "113e2961eae8"
     }
    },
-   "run_id": "7b783839c11b",
+   "run_id": "5ad614d68288",
    "sources": {
     "perseus_grc": {
      "sha": "1ff1780c6c39"
@@ -104,26 +104,27 @@
     "protagoras": {
      "checked": 795,
      "cmd": "python3 tools/tr_align.py --greek --dialogue protagoras",
-     "date": "2026-12-24",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 795,
-     "key": "c7ec194e85c4",
-     "log_sha": "ba2e9a8cd2e9"
+     "key": "b355f79b80db",
+     "log_sha": "f69e18be8152",
+     "reused": "disk"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "protagoras": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/protagoras/A05/protagoras/cuts.log",
-     "sha": "ba2e9a8cd2e9"
+     "path": "/tmp/anagnosis_stages/cc19da2073e3/protagoras/A05/protagoras/cuts.log",
+     "sha": "f69e18be8152"
     }
    },
-   "run_id": "7b783839c11b",
+   "run_id": "5ad614d68288",
    "sources": {}
   }
  ],
- "run_id": "7b783839c11b",
+ "run_id": "5ad614d68288",
  "snapshot": {
   "sections": {
    "-": "ff85dd09fa0a"
@@ -399,7 +400,7 @@
    "ru2:309c": "d14172066e09",
    "ru2:309d": "af3cfacb9b35",
    "ru2:310a": "3bb5bc5bde59",
-   "ru2:310b": "133de922fbab",
+   "ru2:310b": "fbd7b293533d",
    "ru2:310c": "5acc555116a8",
    "ru2:310d": "9d5f572dcdd0",
    "ru2:310e": "af7711280582",
@@ -655,7 +656,7 @@
    "ru2:360e": "b766b44603c5",
    "ru2:361a": "b9c36c86c5dc",
    "ru2:361b": "6f4e944f38fc",
-   "ru2:361c": "656d0e8cd664",
+   "ru2:361c": "cfe5e5aa38fb",
    "ru2:361d": "19e8612e8dd6",
    "ru2:361e": "75ac8455f0fb",
    "ru2:362a": "67d562fc2b6e",

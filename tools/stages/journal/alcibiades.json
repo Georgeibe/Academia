@@ -3634,18 +3634,18 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "882f87186e2f"
+    "tools/test_data.py": "b1cbf2029010"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 11972
    },
-   "commit": "f6290cd1",
+   "commit": "e8dca9c0",
    "data": {
-    "alcibiades.json": "0e18bf506d0c"
+    "alcibiades.json": "42b80b380eb3"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/alcibiades/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3657,12 +3657,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "2792bb9cceb3",
+   "log_sha": "715a9e19fec0",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "b62fd03d39db",
     "tools/prep_case_fixes.tsv": "d6ba13b068d5",
-    "tools/role_fixes.tsv": "8d4d60968fe8",
+    "tools/role_fixes.tsv": "bddff7d73c9c",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -4667,7 +4667,7 @@
     "roles": {
      "103.1": "207e78fc96ef",
      "103.2": "0b58fdd5f9fe",
-     "104.1": "358a379be880",
+     "104.1": "336efd7e7057",
      "104.2": "2439588c7756",
      "104.3": "4cad4829b719",
      "104.4": "48dcf15b3e05",
@@ -6286,21 +6286,21 @@
    "checked": {
     "grammar": 162
    },
-   "commit": "7a040ff3",
+   "commit": "e8dca9c0",
    "counts": {
-    "accepted": 209,
+    "accepted": 210,
     "fixed": 4,
-    "found": 213,
+    "found": 214,
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "61af471d8599"
+    "alcibiades.json": "42b80b380eb3"
    },
-   "date": "2026-12-27",
-   "decisions_sha": "f3af0677da18",
+   "date": "2026-12-28",
+   "decisions_sha": "89e8d5fd0b65",
    "evidence": "tools/stages/evidence/alcibiades/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "ce5efb05b251",
+   "items_sha": "a9f0884a9163",
    "mode": "delta",
    "producers": [
     {
@@ -6320,7 +6320,7 @@
       "alcibiades": {
        "checked": 162,
        "cmd": "python3 tools/detect_grammar.py alcibiades",
-       "date": "2026-12-27",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 162,
        "key": null,
@@ -6331,16 +6331,16 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/519acd69a40f/alcibiades/A12/alcibiades/grammar.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/alcibiades/A12/alcibiades/grammar.log",
        "sha": "4df2c540489e"
       }
      },
-     "run_id": "f4da91489dac",
+     "run_id": "ae84fdbbb27d",
      "sources": {}
     }
    ],
-   "receipt_sha": "ccfd4d667140",
-   "reports_confirmed": "2026-12-27T04:03:38",
+   "receipt_sha": "1b27f9c382da",
+   "reports_confirmed": "2026-12-28T00:30:14",
    "rules": {
     "tools/token_fixes.tsv": "29e7b35de583"
    },
@@ -6512,7 +6512,7 @@
     "roles": {
      "103.1": "207e78fc96ef",
      "103.2": "0b58fdd5f9fe",
-     "104.1": "358a379be880",
+     "104.1": "336efd7e7057",
      "104.2": "2439588c7756",
      "104.3": "4cad4829b719",
      "104.4": "48dcf15b3e05",

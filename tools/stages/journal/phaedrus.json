@@ -3259,21 +3259,21 @@
    "checked": {
     "new_lemmas": 2197
    },
-   "commit": "49db4222",
+   "commit": "e8dca9c0",
    "counts": {
     "accepted": 182,
-    "fixed": 16,
-    "found": 198,
+    "fixed": 19,
+    "found": 201,
     "unresolved": 0
    },
    "data": {
-    "phaedrus.json": "6ca9a6f6bbe8"
+    "phaedrus.json": "c8080902b922"
    },
-   "date": "2026-12-27",
-   "decisions_sha": "eaa21619436b",
+   "date": "2026-12-28",
+   "decisions_sha": "76298d67d8fe",
    "evidence": "tools/stages/evidence/phaedrus/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "5716dbdb3058",
+   "items_sha": "2f3ba1abcf22",
    "mode": "delta",
    "producers": [
     {
@@ -3291,16 +3291,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "phaedrus": {
-       "path": "/tmp/anagnosis_stages/6ad62af16de8/phaedrus/A08/phaedrus/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/phaedrus/A08/phaedrus/new_lemmas.tsv",
        "sha": "d672fbdf6543"
       }
      },
-     "run_id": "aa8666a75499",
+     "run_id": "419f3ccb4196",
      "sources": {}
     }
    ],
-   "receipt_sha": "5a4ab885a063",
-   "reports_confirmed": "2026-12-27T18:09:22",
+   "receipt_sha": "81e6add7f9d0",
+   "reports_confirmed": "2026-12-28T00:29:51",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -3346,7 +3346,7 @@
      "Ναύκρατις": "ca44e16f7d81",
      "Νεῖλος": "378b84b2349e",
      "Νύμφη": "cdab7a952510",
-     "Οὐρανία": "a22ac773b8f2",
+     "Οὐρανία": "b6e912663ee9",
      "Πάν": "b0653a63cac8",
      "Πάριος": "b471e52111fd",
      "Πέργαμον": "4eeb3d839e1a",
@@ -4520,7 +4520,7 @@
      "τέρπω": "4ce4f4dcfce1",
      "τέσσαρες": "255c9292b4ce",
      "τέταρτος": "8cc13ce0cf14",
-     "τέττιξ": "6efefe4832d6",
+     "τέττιξ": "4c6a0793372a",
      "τέχνη": "077a2314d16d",
      "τέχνημα": "8663bad62e1a",
      "τήκω": "8a538a99c505",
@@ -5535,7 +5535,7 @@
      "ὕβρις": "f64d043e0e5f",
      "ὕδωρ": "cf1a851e372e",
      "ὕμνος": "1ab51280bb2a",
-     "ὕπαρ": "ee63593b4e24",
+     "ὕπαρ": "47dd5c6d57ff",
      "ὕπτιος": "5dfa635240fb",
      "ὕσπληξ": "d2ecae463499",
      "ὕστατος": "626b012a0391",
@@ -6162,18 +6162,18 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "882f87186e2f"
+    "tools/test_data.py": "b1cbf2029010"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 19338
    },
-   "commit": "49db4222",
+   "commit": "e8dca9c0",
    "data": {
-    "phaedrus.json": "6ca9a6f6bbe8"
+    "phaedrus.json": "c8080902b922"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/phaedrus/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -6185,12 +6185,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "c69cc3340751",
+   "log_sha": "610c57a61931",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "019ef262b982",
-    "tools/role_fixes.tsv": "bca47a3cf095",
+    "tools/role_fixes.tsv": "8c2594a64c86",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -8131,7 +8131,7 @@
      "240.2": "db5890050a2c",
      "240.3": "f4e1c8e97195",
      "240.4": "a7bf7a5837f3",
-     "240.5": "4c29ff96797c",
+     "240.5": "dd35dfd0e964",
      "241.1": "68c3fcca530b",
      "241.2": "02ddd1e1d190",
      "241.3": "c07c9889ad2d",
@@ -11169,21 +11169,21 @@
    "checked": {
     "grammar": 261
    },
-   "commit": "7a040ff3",
+   "commit": "e8dca9c0",
    "counts": {
-    "accepted": 363,
+    "accepted": 364,
     "fixed": 1,
-    "found": 364,
+    "found": 365,
     "unresolved": 0
    },
    "data": {
-    "phaedrus.json": "7f748e23252f"
+    "phaedrus.json": "c8080902b922"
    },
-   "date": "2026-12-27",
-   "decisions_sha": "3492ebb4c9fc",
+   "date": "2026-12-28",
+   "decisions_sha": "97c24103f2ad",
    "evidence": "tools/stages/evidence/phaedrus/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "7da466c5f1b5",
+   "items_sha": "4e7ea94ff997",
    "mode": "delta",
    "producers": [
     {
@@ -11203,7 +11203,7 @@
       "phaedrus": {
        "checked": 261,
        "cmd": "python3 tools/detect_grammar.py phaedrus",
-       "date": "2026-12-27",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 261,
        "key": null,
@@ -11214,16 +11214,16 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "phaedrus": {
-       "path": "/tmp/anagnosis_stages/519acd69a40f/phaedrus/A12/phaedrus/grammar.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/phaedrus/A12/phaedrus/grammar.log",
        "sha": "b285b57b9d80"
       }
      },
-     "run_id": "d140bd4a8397",
+     "run_id": "d9ca52d76f7d",
      "sources": {}
     }
    ],
-   "receipt_sha": "c4f985c26527",
-   "reports_confirmed": "2026-12-27T04:03:21",
+   "receipt_sha": "6c0f221334c8",
+   "reports_confirmed": "2026-12-28T00:30:31",
    "rules": {
     "tools/token_fixes.tsv": "78c70153b7cc"
    },
@@ -11560,7 +11560,7 @@
      "240.2": "db5890050a2c",
      "240.3": "f4e1c8e97195",
      "240.4": "a7bf7a5837f3",
-     "240.5": "4c29ff96797c",
+     "240.5": "dd35dfd0e964",
      "241.1": "68c3fcca530b",
      "241.2": "02ddd1e1d190",
      "241.3": "c07c9889ad2d",
