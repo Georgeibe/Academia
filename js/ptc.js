@@ -176,14 +176,15 @@
   const tidy = s => { s = s.replace(/\u0300/g, '\u0301').replace(/^\*/, '').normalize('NFD').replace(/\u0300/g, '\u0301').toLowerCase().replace(/[’ʼ']/g, '');
     const p = [...s.matchAll(/[\u0301\u0342]/g)]; return (p.length > 1 ? s.slice(0, p[1].index) + s.slice(p[1].index + 1) : s).normalize('NFC'); };   // the accent an enclitic throws back
   const noNu = s => s.replace(/ν$/, ''), hard = s => s.replace(/φ$/, 'π').replace(/θ$/, 'τ').replace(/χ$/, 'κ');
-  // how like the form of the text is the form of a cell: 5 the same, 4 but for movable ν or the accent of an enclitic, 3 but for accents, 2 elided, 0 another form
+  // how like the form of the text is the form of a cell: 5 the same, 4 but for movable ν or the accent an enclitic throws back, 3 an enclitic without its accent (ἐστιν, φησι; ἔστι beside ἐστί), 2 elided,
+  // 1 the letters are the same, but accent, breathing or ι subscript differ (ἤθροιζε, ἀφίῃ), 0 another spelling or form. 1 and 0 are never shown as the form of the text
   function likeness(form, x) {
     const el = /[’ʼ']$/.test(form), a = tidy(form), b = tidy(x);
     if (!x) return 0;
     if (!el && a === b) return 5;
     if (!el && noNu(a) === noNu(b)) return 4;
     const p = plain(a), q = plain(b);
-    if (!el) return noNu(p) === noNu(q) ? 3 : 0;
+    if (!el) return noNu(p) !== noNu(q) ? 0 : !/[\u0301\u0342]/.test(form.normalize('NFD').replace(/\u0300/g, '\u0301')) || /^ἔσ(τ|θ)/i.test(form.normalize('NFC')) && /^\*?ἐστ/.test(x.normalize('NFC')) ? 3 : 1;
     return [q.slice(0, -1), noNu(q).slice(0, -1), q.replace(/αι$/, '')].some(z => z && hard(z) === hard(p)) ? 2 : 0;
   }
   // where the form stands: tables = [the table of the verb, its by-forms …]; {s: number of the table, g, i, v: [variants of the cell], as: likeness}.

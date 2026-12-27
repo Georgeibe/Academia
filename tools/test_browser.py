@@ -161,14 +161,15 @@ async def verb_cells(pg, F):
     the table of ἀπέρχομαι one tap away); a verb of motion with ἐπί "against" keeps its meaning, and the construction is explained beside it."""
     WHERE = "() => [...document.querySelectorAll('#pd .cjt .me')].map(e => [e.textContent, e.closest('.cjt').querySelector('.cjh').textContent, (e.parentElement.querySelector('.pr') || { textContent: '' }).textContent, e.closest('.cjg').previousElementSibling.querySelector('small').textContent].join('|'))"
     for route, word, nth, want in (('#anabasis-6-3', 'ἀπῆλθον', -1, 'ἀπῆλθον|Aorist|3 pl.|indicative'), ('#anabasis-6-3', 'ἀπῇσαν', -1, 'ἀπῇσαν|Imperfect|3 pl.|indicative'), ('#anabasis-6-3', 'ἥξειν', 0, 'ἥξειν|Future||infinitive'), ('#apology-17', 'λέγω', 0, 'λέγω|Present|1 sg.|indicative'),
-                                   ('#anabasis-1-3', 'εἶπεν', 0, 'εἶπεν|Aorist|3 sg.|indicative'), ('#anabasis-1-1', 'ἦν', 0, 'ἦν|Imperfect|3 sg.|indicative'), ('#apology-20', 'ἔστιν', 0, 'ἐστίν|Present|3 sg.|indicative'), ('#crito-43', 'λέγεις', 0, None)):
+                                   ('#anabasis-1-3', 'εἶπεν', 0, 'εἶπεν|Aorist|3 sg.|indicative'), ('#anabasis-1-1', 'ἦν', 0, 'ἦν|Imperfect|3 sg.|indicative'), ('#apology-20', 'ἔστιν', 0, 'ἐστίν|Present|3 sg.|indicative'), ('#cyropaedia-4-2', 'θέλωσιν', 0, None), ('#white-16', 'ἤθροιζε', 0, None)):
         await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
         i = await pg.evaluate("([f, n]) => { const E = [...document.querySelectorAll('#text .w')].filter(x => x.textContent.normalize('NFC') === f), e = n < 0 ? E[E.length + n] : E[n]; if (!e) return 0; e.scrollIntoView({ block: 'center' }); e.click(); return +e.dataset.i }", [word, nth]); await pg.wait_for_timeout(700)
         if not i:
-            if want: F(f'{route}: {word} not found')
-            continue
+            F(f'{route}: {word} not found'); continue
         await pg.locator('#par').click(); await pg.wait_for_timeout(700); me = await pg.evaluate(WHERE)
         if len(me) != 1 or want and me != [want]: F(f'{word}: the table marks {me}, expected {want}')
+        n_ = await pg.locator('#pd .mept').all_inner_texts()
+        if n_ and not await pg.locator('#pd .me.mep').count() or bool(n_) != (word in ('θέλωσιν', 'ἤθροιζε')): F(f'{word}: the note on another spelling: {n_}')
         if word == 'ἀπῇσαν':
             if 'ἀπέρχομαι' not in await pg.locator('#pd .vbalt').inner_text() or 'ἀπῆλθον' in await pg.locator('#pd').inner_text(): F('ἀπῇσαν: not the table of ἄπειμι (εἶμι), or no way to that of ἀπέρχομαι')
             if 'ἀπέρχομαι' not in await pg.locator('#mainent').inner_text(): F('ἀπῇσαν: the main dictionary entry is gone')

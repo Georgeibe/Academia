@@ -1308,7 +1308,9 @@ function verbParHTML(id) {
   let gen = false;
   const fm = (w, s, gk, i) => w.split('/').map((y, n) => { const g = y[0] === '*'; if (g) gen = true; const f = g ? y.slice(1) : y;
     const k = MK.find(x => x.s === s && x.g === gk && x.i === i && x.v.includes(n));
-    return `<span class="${g ? 'rc' : ''}${k ? k.as ? ' me' : ' me mep' : ''}"${k && !k.as ? ` title="${esc(X.txt + ' ' + form)}"` : ''}>${esc(f)}</span>`; }).join('/');
+    return `<span class="${g ? 'rc' : ''}${k ? k.as > 1 ? ' me' : ' me mep' : ''}">${esc(f)}</span>`; }).join('/') +
+    // the cell is the right one, but it does not have the form as the text writes it: said in words, not only by the broken line
+    (MK.some(x => x.s === s && x.g === gk && x.i === i && x.as < 2) ? ` <small class="mept">${esc(X.txt)} <span lang="grc">${esc(form)}</span></small>` : '');
   const hasPtc = PKEYS.some(([t0, v0]) => V[t0 + 'p' + v0]);
   const alt = S0.alt ? `<p class="note vbalt"><b lang="grc">${esc(S0.lem.replace(EIMI_TAG, ''))}</b> · <button class="pbtn" data-vbalt="${id}">${esc(X.alt)}: <span lang="grc">${esc(S0.alt.lem.replace(EIMI_TAG, ''))}</span></button></p>` : '';
   let h = alt + (hasPtc ? ptcNav(id, 'conj') : '') + (Vs.length > 1 ? `<div class="vtabs vv">${Vs.map(x => `<button class="vtab${x === v ? ' on' : ''}" data-vp="${id}" data-vv="${x}">${esc(vlab(x))}</button>`).join('')}</div>` : `<p class="vlab">${esc(vlab(v))}</p>`);

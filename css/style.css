@@ -323,7 +323,7 @@ table.vbt .art,.adjt .art{opacity:.6;font-style:normal}
 .pd .cjt .du,.lexverb .cjt .du{border-top:1px dotted rgba(128,128,128,.35)}
 .pd .cjt .du~.du,.lexverb .cjt .du~.du{border-top:0}
 .pd .cjt .rc,.lexverb .cjt .rc{opacity:.5;font-style:italic}
-.pd .cjt .mep{text-decoration-style:dashed!important}
+.pd .cjt .me.mep{text-decoration-style:dashed;font-weight:400}.cjt .mept{display:block;font-size:12px;opacity:.8;padding-left:2.6em}.cjt .mept span{font:14px "Gentium Book Plus",serif}
 .pd .cjt .me,.lexverb .cjt .me{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em;font-weight:700}
 /* syntax handouts */
 .syn h1{font:700 30px/1.2 "Gentium Book Plus",serif;margin:8px 0 2px}
