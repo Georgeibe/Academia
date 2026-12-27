@@ -254,7 +254,7 @@ function rulerShow() {
 }
 const save = () => { try { localStorage.setItem('anagnosis', JSON.stringify(S)); } catch (e) {} };
 const cache = {};
-let D = null, text = null, book = null, page = null, sel = null, sameLem = null;
+let D = null, text = null, book = null, page = null, sel = null, sameLem = null, sameVox = '';   // sameVox: of a verb with two words (VOX) only the one that was tapped
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -345,8 +345,9 @@ function vaseSwitch() {
 // verbs whose middle is a word of its own: διαλέγω "sort", διαλέγομαι "converse" (data/voice.json from tools/voice_heads.tsv: lemma -> { a, m: [headword, en, ru, ka] }). The lemma of the texts, the dictionaries and
 // the parse stay what they are; the voice of the parse says which word is shown, and every form of such a verb has been read for it (tools/voice_uses.py)
 let VOX = {}, VOXP = null;
-const loadVox = () => VOXP || (VOXP = fetch('data/voice.json?v=c1798379126').then(r => r.json()).then(d => { VOX = d; }).catch(() => {}));
+const loadVox = () => VOXP || (VOXP = fetch('data/voice.json?v=c1798379126').then(r => r.json()).then(d => { VOX = d; }).catch(() => { VOXP = null; }));
 const voxOf = (lem, parse) => { const v = VOX[lem] && (/\bactive\b/.test(parse) ? 'a' : /middle|passive/.test(parse) ? 'm' : ''); return v ? { v, w: VOX[lem][v], o: VOX[lem][v === 'a' ? 'm' : 'a'] } : null; };
+const voxN = (l, v) => D.W.reduce((n, w) => n + (w[1] === l && (voxOf(D.L[l][0], D.P[w[2]][0]) || {}).v === v ? 1 : 0), 0);   // how often the text has this word
 const voxGl = w => { const g = glossLang(); return g === 'ru' ? w[2] : g === 'ka' ? w[3] : w[1]; };
 const VOXT = {
   en: { m: 'Middle (deponent) of', a: 'Active; the middle is a word of its own:', p: 'Aorist passive in form, not in meaning.', l: ['Middle of', 'Middle, a word of its own'] },
@@ -356,7 +357,8 @@ const VOXT = {
 const VOXV = new WeakMap();
 function voxTable(V, v) {
   if (!V) return V; if (!VOXV.has(V)) VOXV.set(V, {}); const c = VOXV.get(V);
-  return c[v] || (c[v] = Object.fromEntries(Object.entries(V).filter(([k]) => !/^[pifarlt][isomnp][amp]/.test(k) || (k[2] === 'a') === (v === 'a'))));
+  if (!c[v]) { c[v] = Object.fromEntries(Object.entries(V).filter(([k]) => !/^[pifarlt][isomnp][amp]/.test(k) || (k[2] === 'a') === (v === 'a'))); if (VBY.has(V)) VBY.set(c[v], VBY.get(V).map(B => voxTable(B, v))); }   // a by-form stays with its table
+  return c[v];
 }
 async function reader(id, b, pg) {
   const x = TEXTS.find(a => a.id === id && ready(a));
@@ -368,9 +370,10 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = (await Promise.all([fetch(file + '?v=c1798379126').then(r => r.json()), loadVox()]))[0]; }
+    try { cache[file] = await (await fetch(file + '?v=c1798379126')).json(); }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
+  await loadVox();   // also for a text the page of a participle has fetched already (ptcTr)
   D = cache[file]; text = x; book = b;
   const pages = D.pages.map(p => p[0]);
   page = pages.includes(pg) ? pg : (last.book === b && pages.includes(last.page) ? last.page : pages[0]);
@@ -472,7 +475,7 @@ function sectionHTML(txt, rng) {
       const tn = w[3] === 'Z' ? 'X' : w[3];
       cls += ` vb T${tn}${S.on[tn] ? '' : ' off'}${w[4] === 'P' ? ' ptc' : w[4] === 'N' ? ' inf' : ''}`;
     }
-    if (sameLem !== null && w[1] === sameLem) cls += ' same';
+    if (sameLem !== null && w[1] === sameLem && (!sameVox || (voxOf(D.L[w[1]][0], D.P[w[2]][0]) || {}).v === sameVox)) cls += ' same';
     out += `<span class="${cls}" tabindex="0" data-i="${id}">${esc(shown)}</span>`;
     cur = i + shown.length;
   }
@@ -487,7 +490,7 @@ function vocabHTML(p) {
   const rows = [...seen.keys()].map(i => D.L[i]).filter(l => l[2] !== 'definite article').sort((a, b) => b[5] - a[5]);
   const where = text.books ? `${ROMAN[book]}.${p[0]}` : p[0];
   return `<section class="vocab"><h2>${esc(t().vocab_h(where))}</h2><table><tbody>${rows.map(l =>
-    `<tr><td class="g">${vx[l[0]] ? [...vx[l[0]].values()].map(w => esc(w[0])).join('<br>') : esc(l[1])}</td><td class="gl">${vx[l[0]] ? [...vx[l[0]].values()].map(w => esc(voxGl(w))).join('<br>') : esc(gloss(l))}</td><td class="n">${l[5] + D.L.reduce((s, m) => s + (m[7] === l[0] ? m[5] : 0), 0)}</td></tr>`).join('')}</tbody></table></section>`;
+    `<tr><td class="g">${vx[l[0]] ? [...vx[l[0]].values()].map(w => esc(w[0])).join('<br>') : esc(l[1])}</td><td class="gl">${vx[l[0]] ? [...vx[l[0]].values()].map(w => esc(voxGl(w))).join('<br>') : esc(gloss(l))}</td><td class="n">${vx[l[0]] ? [...vx[l[0]].keys()].map(v => voxN(D.L.indexOf(l), v)).join('<br>') : l[5] + D.L.reduce((s, m) => s + (m[7] === l[0] ? m[5] : 0), 0)}</td></tr>`).join('')}</tbody></table></section>`;
 }
 
 // copy button next to every section number: copies the Greek of the whole section
@@ -787,14 +790,14 @@ function show(id, count = true) {
   $('lem').textContent = vox ? vox.w[0] : L[1]; $('lem').dataset.l = dk; $('lem').dataset.v = vk;
   $('lem').dataset.lsj = L[7] && dk !== L[0] ? L[7] : dk;   // LSJ merges the εἰμί/εἶμι homonyms: show the main entry
   if (count) { VIEWS[L[0]] = (VIEWS[L[0]] || 0) + 1; try { localStorage.setItem('anagnosis_views', JSON.stringify(VIEWS)); } catch (e) {} }
-  $('cnt').innerHTML = `${esc(t().times(L[5]))}<span class="seen">${esc((SEEN[S.lang] || SEEN.en)(VIEWS[L[0]] || 0))}</span>`;
+  $('cnt').innerHTML = `${esc(t().times(vox ? voxN(w[1], vox.v) : L[5]))}<span class="seen">${esc((SEEN[S.lang] || SEEN.en)(VIEWS[L[0]] || 0))}</span>`;
   $('gl').textContent = vox ? voxGl(vox.w) : gloss(L);
   mainInfo(L); voxInfo(vox, P[0]);
   $('ps').textContent = S.lang === 'ru' ? P[1] : S.lang === 'ka' ? (P[2] || P[0]) : P[0];
   provInfo(id); altInfo(id);
   if (L[0] === 'G' || L[0] === 'Gv') { $('ps').textContent = ''; $('alts').hidden = true; }   // the sign of a gap is no word: no part of speech, no other analyses
-  $('same').textContent = sameLem === w[1] ? t().unsame : t().same;
-  $('same').dataset.l = w[1];
+  $('same').dataset.l = w[1]; $('same').dataset.x = vox ? vox.v : '';
+  $('same').textContent = sameLem === w[1] && sameVox === $('same').dataset.x ? t().unsame : t().same;
   $('dc').hidden = true; $('pd').hidden = true; $('par').hidden = true; parOpen = false; curNoun = null; curAdj = null; curVerb = null;
   // which table: by the parse of this very word (an entry shared with an adverb or a noun has one part of speech for all: φιλόφρων, ἱκανός, ἀδελφός); without a table there, by the entry
   const tk = /(^|· )noun\b/.test(P[0]) ? 'n' : /(^|· )(adjective|numeral|[a-z]+ pronoun|pronoun)\b/.test(P[0]) ? 'a' : L[2] === 'noun' ? 'n' : L[2] === 'adjective' || /pronoun/.test(L[2] || '') ? 'a' : degOf(P[0]) || L[2] === 'adverb' ? 'd' : '';
@@ -1540,7 +1543,7 @@ function ptcDeclHTML(id) {
   const nom = ['m', 'f', 'n'].filter(g => !(x.imp && g !== 'n')).map(g => `<span class="art">${ART[g][0]}</span> ${esc(R[g].sg[0])}`).join(' · ');
   let h = ptcNav(id, '');
   h += `<div class="phd"><div class="pnom" lang="grc">${nom}</div><div class="lexm">${esc(ptcLabel(P0.k, mpm))}</div>` +
-    `<div class="lexm"><b lang="grc">${esc(S0.morph || lem)}</b>${S0.morph && S0.morph !== lem ? ` → <b lang="grc">${esc(lem)}</b> (${esc(X.main)})` : ''}${S0.gl ? ` «${esc(S0.gl)}»` : ''}</div>` +
+    `<div class="lexm"><b lang="grc">${esc(S0.morph || lem)}</b>${!S0.nm && S0.morph && S0.morph !== lem ? ` → <b lang="grc">${esc(lem)}</b> (${esc(X.main)})` : ''}${S0.gl ? ` «${esc(S0.gl)}»` : ''}</div>` +
     `<div class="lexm">${esc(ptcType(P0.k, R))}${x.note ? ` · ${esc(X.nt[x.note] || '')}` : ''}</div></div>`;
   if (vs.length > 1) h += `<div class="vtabs vv">${vs.map((y, i) => `<button class="vtab ptab${i === vi ? ' on' : ''}" data-vp="${id}" data-pvi="${i}" lang="grc">${esc(y.R.m.sg[0])}${y.note && X.nt[y.note] ? ` <small>${esc(X.nt[y.note])}</small>` : ''}</button>`).join('')}</div>`;
   h += `<div class="vtabs vv">${['sg', 'pl', 'du'].map(n => `<button class="vtab ptab${n === nm ? ' on' : ''}" data-vp="${id}" data-pn="${n}">${esc(t()[n])}</button>`).join('')}</div>`;
@@ -1846,7 +1849,7 @@ function lexEntry(X, i) {
   if (h[2] !== 'verb' && h[2] !== 'adverb') return;
   if (h[2] === 'verb') loadVerb(lem).then(V0 => {
     const V = vv ? voxTable(V0, vv) : V0; if (!V || !$('lnoun')) return;
-    VST.lvb = { V, lem, morph: hd, gl: lexGloss(h), form: null, ...vbSel(V, '') };
+    VST.lvb = { V, lem, nm: vv ? hd : '', morph: hd, gl: lexGloss(h), form: null, ...vbSel(V, '') };
     $('lnoun').innerHTML = `<section class="lexgov lexnoun lexverb"><h3>${esc((VPL[S.lang] || VPL.en).h)}</h3><div id="lvb">${parBoxHTML('lvb')}</div></section>`;
   });
   loadLexEx().then(E => {
@@ -2127,7 +2130,7 @@ $('par').addEventListener('click', () => {
   if (parOpen && curVerb) { const me = $('pd').querySelector('.cjt .me'); if (me) me.scrollIntoView({ block: 'center' }); }
 });
 $('same').addEventListener('click', e => {
-  const l = +e.target.dataset.l; sameLem = sameLem === l ? null : l;
+  const l = +e.target.dataset.l, x = e.target.dataset.x || ''; sameLem = sameLem === l && sameVox === x ? null : l; sameVox = x;
   const id = sel ? +sel.dataset.i : null; renderText(); if (id) show(id, false);
 });
 document.addEventListener('keydown', e => {

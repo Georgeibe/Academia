@@ -214,6 +214,19 @@ async def voices(pg, F):
             if ('διαλέγω' if lem != 'διαλέγω' else 'διαλέγομαι') not in await pg.locator('#lent .lexkin').inner_text(): F(f'lexicon ({lang}) {lem}: no way to the other word')
             if (await pg.locator('#lgov .govr').count() > 0) != (lem == 'διαλέγομαι'): F(f'lexicon ({lang}) {lem}: government of the wrong word')
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'voices ({lang}): wider than the screen')
+    # the number of the card and "the same word" are those of the word, not of the lemma (Mem. 4: two of thirteen are "sort"); the participle is «διαλέγομαι» with its own meaning, no arrow to διαλέγω
+    await pg.goto(BASE + '#memorabilia-4-5'); await pg.wait_for_selector('#text .w'); await click_word(pg, 'διαλέγοντας'); await pg.wait_for_timeout(300)
+    if not re.search(r'\b2\b', (await pg.locator('#cnt').inner_text()).split('\n')[0]): F(f"διαλέγοντας: {await pg.locator('#cnt').inner_text()!r}, expected 2")
+    await pg.locator('#same').click(); await pg.wait_for_timeout(300); mk = await pg.evaluate("[...document.querySelectorAll('#text .w.same')].map(e => e.textContent)")
+    if not mk or any('διαλέγοντα' not in x for x in mk): F(f'the same word as διαλέγοντας: {mk}')
+    # a text that the examples of a participle have fetched before any text was opened
+    c2 = await pg.context.browser.new_context(); p2 = await c2.new_page(); await p2.goto(BASE + '#lexicon/διαλέγομαι'); await p2.wait_for_selector('#lvb .cjt', timeout=10000)
+    await p2.locator('#lvb .ptab').nth(1).click(); await p2.locator('#lvb .psum .pbtn').first.click(); await p2.wait_for_selector('#lvb .pocc', timeout=8000); hd = await p2.locator('#lvb .phd').inner_text()
+    if '→' in hd or 'διαλέγομαι' not in hd: F(f'the participle of διαλέγομαι: {hd!r}')
+    await p2.locator('#lvb .pocc').first.click(); await p2.locator('#lvb .ptr').first.click(); await p2.wait_for_timeout(1200); await p2.locator('#lvb .pex .lexa').first.click(); await p2.wait_for_selector('#text .w', timeout=8000)
+    i = await p2.evaluate("(() => { const e = [...document.querySelectorAll('#text .w')].find(x => /^διαλεγομέν|^διαλεγόμεν/.test(x.textContent.normalize('NFC'))); if (e) e.click(); return !!e })()"); await p2.wait_for_timeout(500)
+    if not i or await p2.locator('#lem').inner_text() != 'διαλέγομαι': F(f"after an example of the lexicon: {i} {await p2.locator('#lem').inner_text()!r}")
+    await c2.close()
 
 async def verb_cells(pg, F):
     """The table marks the one cell the parse of the card names (An. 6.3.25: ἀπῆλθον 3rd plural, not the 1st singular as well), in the table of the morphological lemma (ἀπῇσαν: ἄπειμι (εἶμι),

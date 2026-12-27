@@ -122,14 +122,14 @@ for stem, tid, book, lab, authored in TEXTS:
                 if i < 0:
                     continue
                 cur = i + len(f)
-                if P[w[2]][0].startswith('adverb') and L[w[1]][0] in ADV and L[w[1]][2] != 'adverb':
+                if P[w[2]][0].startswith('adverb') and L[w[1]][0] in ADV:
                     own = [a[1] for a in ADV[L[w[1]][0]] if a[0] == plain(f)]
                     # a comparative or superlative leads to every adverb of its adjective (θᾶττον: ταχέως, ταχύ)
                     for a in own or ([a[1] for a in ADV[L[w[1]][0]]] if '(' in P[w[2]][0] else []):
                         forms[plain(f)].add(a)
                         DEG[plain(f)][a] += 0 if own else 1
                     if not own: continue
-                    lem = own[0]; ADVN[lem] += 1
+                    lem = own[0]; ADVN[lem] += L[w[1]][2] != 'adverb'      # ἀτεχνῶς is a lemma itself: its words are counted already, only the examples are taken here
                 elif L[w[1]][2] != 'verb':
                     if L[w[1]][0] in ADV: NOADV[plain(f)] += 1
                     continue

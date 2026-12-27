@@ -35,9 +35,17 @@ for f in sorted(glob.glob(os.path.join(R, 'data/*.json'))):
     d = json.load(open(f, encoding='utf8'))
     if isinstance(d, dict) and 'W' in d and 'pages' in d:
         for k in {w[1] for w in d['W'] if w[1] is not None}: POS[d['L'][k][0], d['L'][k][1]].add(d['L'][k][2])
+# an "adverb" whose headword is not the adverb of its own words: προσποίητος (Tht. προσποιήτως)
+FORM = collections.defaultdict(set)
+for f in sorted(glob.glob(os.path.join(R, 'data/*.json'))):
+    d = json.load(open(f, encoding='utf8'))
+    if isinstance(d, dict) and 'W' in d and 'pages' in d:
+        for w in d['W']:
+            if w[1] is not None and d['L'][w[1]][2] == 'adverb' and w[2] is not None and d['P'][w[2]][0] == 'adverb': FORM[d['L'][w[1]][0]].add(plain(w[0]))
+odd = sorted(l for l, q in FORM.items() if any(x.endswith('ωσ') for x in q) and not re.search('ωσ?$', plain(l))); ok(f'no adverb in -ως under a headword that is no adverb {odd}', not odd)
 # not decided yet (TODO.md): the lexicon calls each of them by one of its two uses
 OPEN = {'ἀδελφός', 'πάρεργος', 'ὑπόλογος', 'τηλικοῦτος', 'μέχρι', 'ἐκτός', 'καταντικρύ', 'ἀτάρ', 'περ', 'εἴθε', 'ἄγε', 'τῷ', 'προὔργου'}
 wrong = sorted(l for (l, h), p in POS.items() if l not in OPEN and 'adverb' in p and (ADJ.search(h.split(' (')[0]) or 'adjective' in p)); ok(f'no adjective is called an adverb {wrong[:9]}', not wrong)
 two = {l for (l, h), p in POS.items() if len(set.union(*(q for (m, _), q in POS.items() if m == l))) > 1}; ok(f'one part of speech in every text {sorted(two - OPEN)[:9]}, open {sorted(OPEN - two)}', two <= OPEN)
-ok('χαρίεις, ἀνδρικός in the lexicon', I['χαρίεις'][2] == I['ἀνδρικός'][2] == 'adjective' and I['ἀνδρικῶς'][2] == 'adverb')
+ok('ἀτεχνῶς keeps its number and has examples', I['ἀτεχνῶς'][6] == 46 and len(EX['ἀτεχνῶς']) > 3); ok('χαρίεις, ἀνδρικός in the lexicon', I['χαρίεις'][2] == I['ἀνδρικός'][2] == 'adjective' and I['ἀνδρικῶς'][2] == 'adverb')
 print(f'adverbs of adjectives: {len(T)} headwords, {sum(cards.values())} words of the texts, {n} cases; FAIL: {bad}'); sys.exit(1 if bad else 0)

@@ -8,9 +8,9 @@ site participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0
 FAIL data/verbs is not up to date: run tools/verbs/ptc_att.py
 participles: FAIL 1
 
-== python3 tools/verbs/test_gen.py: exit 0 (run of 2026-12-27 17:55:59, no file changed since)
+== python3 tools/verbs/test_gen.py: exit 0
 45/45 generator cases pass
 
-== python3 tools/verbs/apply_hand.py --check: exit 0 (run of 2026-12-27 17:56:02, no file changed since)
+== python3 tools/verbs/apply_hand.py --check: exit 0
 166 verbs in -μι by their model, 1575 hand groups, 328 single cells, 18 second optative endings, 27 by-forms, 147 tables of attested cells only checked ; problems: 0
 
