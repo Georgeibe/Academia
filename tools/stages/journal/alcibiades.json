@@ -3641,9 +3641,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 11972
    },
-   "commit": "90f5e698",
+   "commit": "a829bb69",
    "data": {
-    "alcibiades.json": "e2068ff85102"
+    "alcibiades.json": "ddd800bac075"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/alcibiades/A10.log",
@@ -3659,12 +3659,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "ea78009a3e88",
+   "log_sha": "715a9e19fec0",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "b62fd03d39db",
     "tools/prep_case_fixes.tsv": "d6ba13b068d5",
-    "tools/role_fixes.tsv": "b43818a3738b",
+    "tools/role_fixes.tsv": "bddff7d73c9c",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -4769,7 +4769,7 @@
      "123.3": "2d50bf897756",
      "123.4": "f41cbfb9e448",
      "123.5": "cdaa4e55710c",
-     "124.1": "ddf51a048816",
+     "124.1": "5f2433c3c7ec",
      "124.2": "ff6296adc009",
      "124.3": "27828c94a868",
      "124.4": "bb7c397790cc",
@@ -4986,11 +4986,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "da74ccec",
+   "commit": "a829bb69",
    "data": {
-    "alcibiades.json": "0c1d3d73fbe1"
+    "alcibiades.json": "ddd800bac075"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/alcibiades/A11.log",
    "exits": {
     "paradigms": 0,
@@ -5008,7 +5008,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "58c45d8eeda7",
+   "log_sha": "d836f9137bf7",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5605,7 +5605,7 @@
      "κόσμος": "37b30d1c5cf6",
      "κύριος": "765b74bf89c7",
      "λέγω": "29f62396c7e8",
-     "λέων": "3411f7fb99b7",
+     "λέων": "0a8f6e8f9b1a",
      "λήγω": "0cfc7ca9bdc1",
      "λίθος": "1dfd52805636",
      "λαμβάνω": "85add6f82c27",
@@ -5673,7 +5673,7 @@
      "ναυπηγία": "3fd91262dcf0",
      "ναυτικός": "6ea2c40879f4",
      "ναυτιλία": "59f270928a20",
-     "ναός": "270927107fb0",
+     "ναός": "85c3ec3387b3",
      "ναῦς": "963892fdca08",
      "νεανικός": "bafce9a5cd3c",
      "νεώριον": "5a5af6a543d4",
@@ -5909,7 +5909,7 @@
      "φιλία": "f733fa5c2d71",
      "φιλονικία": "b00f2aa78837",
      "φιλοπονία": "ea9d68eaacd8",
-     "φιλοτιμία": "7979f692f175",
+     "φιλοτιμία": "4eecc2c0a735",
      "φοβέω": "7fcee86c815c",
      "φοιτάω": "8624c17f8226",
      "φοιτητής": "f31aecbded49",
@@ -5942,7 +5942,7 @@
      "ψεύδω": "ec89690475ab",
      "ψυχή": "62a3813391cc",
      "ἀβουλία": "e25cc67b0653",
-     "ἀγαθός": "a5e0b87166ee",
+     "ἀγαθός": "49a8df8c9f4c",
      "ἀγανακτέω": "1ed8050e697a",
      "ἀγαπάω": "c0cb33f1cda2",
      "ἀγαπητός": "b63ce0a2cc98",
@@ -6288,7 +6288,7 @@
    "checked": {
     "grammar": 162
    },
-   "commit": "90f5e698",
+   "commit": "a829bb69",
    "counts": {
     "accepted": 211,
     "fixed": 4,
@@ -6296,7 +6296,7 @@
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "e2068ff85102"
+    "alcibiades.json": "ddd800bac075"
    },
    "date": "2026-12-28",
    "decisions_sha": "cdcc45d8acb7",
@@ -6337,12 +6337,12 @@
        "sha": "4df2c540489e"
       }
      },
-     "run_id": "9b559ddbc81d",
+     "run_id": "646f73e1edcf",
      "sources": {}
     }
    ],
-   "receipt_sha": "de5c50b80896",
-   "reports_confirmed": "2026-12-28T01:34:21",
+   "receipt_sha": "eac5a2f7873a",
+   "reports_confirmed": "2026-12-28T02:22:36",
    "rules": {
     "tools/token_fixes.tsv": "29e7b35de583"
    },
@@ -6614,7 +6614,7 @@
      "123.3": "2d50bf897756",
      "123.4": "f41cbfb9e448",
      "123.5": "cdaa4e55710c",
-     "124.1": "ddf51a048816",
+     "124.1": "5f2433c3c7ec",
      "124.2": "ff6296adc009",
      "124.3": "27828c94a868",
      "124.4": "bb7c397790cc",
