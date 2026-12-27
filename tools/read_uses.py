@@ -21,14 +21,14 @@ OI = '''# οἴχομαι (and its compounds) in Plato and Xenophon, every form.
 # code: K the participle carries the main idea, οἴχομαι adds "off, away" (marked if sure) · P οἴχομαι in its full sense "be gone, go off", the participle a circumstance · N no participle belongs to it
 '''
 class Use:
-    """one construction: name, id of the mark, code of the readers that means the mark, the codes kept in the register (None: all others are O), head, the word asked about, width of the sheets"""
-    def __init__(u, name, mark, code, codes, head, asked, words, right, back): u.name, u.mark, u.code, u.codes, u.head, u.asked, u.words, u.right, u.back = name, mark, code, codes, head, asked, words, right, back; u.here = os.path.join(e.R, 'tools', 'stages', f'{name}_uses'); u.file = os.path.join(e.R, 'tools', f'{name}_uses.tsv'); u.sheets = {}
+    """one construction: name, id of the mark, code of the readers that means the mark, the codes kept in the register (None: all others are O), the codes a reader may give, head, the word asked about, width of the sheets"""
+    def __init__(u, name, mark, code, codes, allowed, head, asked, words, right, back): u.name, u.mark, u.code, u.codes, u.allowed, u.head, u.asked, u.words, u.right, u.back = name, mark, code, codes, allowed, head, asked, words, right, back; u.here = os.path.join(e.R, 'tools', 'stages', f'{name}_uses'); u.file = os.path.join(e.R, 'tools', f'{name}_uses.tsv'); u.sheets = {}
     def lines(u): return [l.rstrip('\n').split('\t') for l in open(u.file, encoding='utf8') if l.strip() and l[0] != '#']
     def places(u, t, d):
-        if (t, id(d)) not in u.sheets: u.sheets[t, id(d)] = (d, [x[:3] for x in e.sheet(t, d, u.asked(d), True, u.right, u.back)])
+        if (t, id(d)) not in u.sheets: u.sheets[t, id(d)] = (d, [(*x[:3], max(map(int, re.findall(r'/(\d+)', x[3])))) for x in e.sheet(t, d, u.asked(d), True, u.right, u.back)])   # the last: how many words the reader saw
         return u.sheets[t, id(d)][1]
-USES = [Use('epi', 'epi_hostile', 'H', None, EPI, lambda d: lambda j: d['L'][d['W'][j][1]][0] == 'ἐπί' and (d.get('PC') or {}).get(str(j)) == 'a', ('ἐπί', 'ἐπὶ', 'ἐπ’', 'ἐφ’', 'Ἐπὶ'), 30, 10),
-        Use('oichomai', 'oichetai_ptc', 'K', 'KPN', OI, lambda d: lambda j: d['L'][d['W'][j][1]][0] in OICH, None, 45, 10)]
+USES = [Use('epi', 'epi_hostile', 'H', None, 'HDFN', EPI, lambda d: lambda j: d['L'][d['W'][j][1]][0] == 'ἐπί' and (d.get('PC') or {}).get(str(j)) == 'a', ('ἐπί', 'ἐπὶ', 'ἐπ’', 'ἐφ’', 'Ἐπὶ'), 30, 10),
+        Use('oichomai', 'oichetai_ptc', 'K', 'KPN', 'KPN', OI, lambda d: lambda j: d['L'][d['W'][j][1]][0] in OICH, None, 45, 10)]
 IDS = {u.mark for u in USES}
 def marks(u, t, d, rows):
     S = inf.sections(d); return [[sorted([inf.one(d['W'], *S[r[1]], r[2]), *(at(d['W'], S, r[1], f) for f in r[4].split())]), u.mark] for r in rows if r[0] == t and r[3] == u.code and r[5] == '1']
@@ -36,17 +36,20 @@ def answers(u):
     out = ({}, {}, {}); now, bad = e.kept(u.here)
     for f in sorted(now):
         m = re.fullmatch(r'(?:r([12])p\d|third)\.ans\.tsv', f)
-        for r in e.rd(f, u.here) if m else []:
-            if r[0] != 'END': out[int(m[1]) - 1 if m[1] else 2][r[0]] = (r + [''] * 4)[1:5]
+        if m: bad += e.take(f, u.here, u.allowed, out[int(m[1]) - 1 if m[1] else 2])
     return out, bad
 def made(u, D, A):
     """the register that follows from the answers, and what is wrong with them"""
     bad, out, ids = [], [], set(); one, two, third = A; planted = json.load(open(os.path.join(u.here, 'planted_third.json')))
     for t, d in D.items():
         W, S = d['W'], inf.sections(d)
-        for i, a, j in u.places(t, d):
+        for i, a, j, size in u.places(t, d):
             ids.add(i); x, y, z = one.get(i), two.get(i), third.get(i); s = i[len(t) + 1:].rsplit('.', 1)[0]
             if not x or not y: bad.append(('not read by two', i)); continue
+            odd = [('unusable answer', i, w) for w in (e.fault(q, u.allowed) for q in (x, y, z) if q) if w]
+            # the words of every reader are looked at, also of the one who is not followed
+            odd = odd or [('a word that is not there', i, c) for q in (x, y, z) if q and q[1] != '-' for c in q[1].split(',') for n, _, f in [c.strip().partition(':')] if int(n) > size or W[a + int(n) - 1][0] != f]
+            if odd: bad += odd; continue
             W2 = lambda q: frozenset(c.strip() for c in q[1].split(',') if ':' in c)
             one_ = lambda q: q[0] if u.codes else q[0] == u.code
             differ = one_(x) != one_(y) or x[0] == u.code and W2(x) != W2(y) or '0' in (x[2], y[2])
@@ -54,10 +57,8 @@ def made(u, D, A):
             if z and not differ and i not in planted: bad.append(('a third reading that nothing asked for', i))
             q = z if differ else x; js = []
             for c in sorted(W2(q), key=lambda c: int(c.split(':')[0])):
-                n, _, f = c.partition(':'); k = a + int(n) - 1
-                if W[k][0] != f: bad.append(('a word that is not there', i, c)); continue
-                js.append(k)
-            H = q[0] == u.code; keep = H or u.codes and q[0] == 'P'; out.append([t, s, inf.spot(d, s, [j]), q[0] if u.codes else u.code if H else 'O', ' '.join(inf.spot(d, s, [k]) for k in js) or '-' if keep else '-', q[2] or '1', 'third' if differ else 'two', q[3] if keep or q[2] == '0' else ''])
+                js.append(a + int(c.split(':')[0]) - 1)
+            H = q[0] == u.code; keep = H or u.codes and q[0] == 'P'; out.append([t, s, inf.spot(d, s, [j]), q[0] if u.codes else u.code if H else 'O', ' '.join(inf.spot(d, s, [k]) for k in js) or '-' if keep else '-', q[2], 'third' if differ else 'two', q[3] if keep or q[2] == '0' else ''])
             if H and not js: bad.append(('a mark without its other word', i))
     return out, bad + [('an answer for no place', i) for i in (one.keys() | two.keys() | third.keys()) - ids]
 def check(u, rows, D, A, listed):
