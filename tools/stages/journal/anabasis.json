@@ -36054,21 +36054,21 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "49b7ee94",
+   "commit": "49db4222",
    "data": {
-    "anabasis-1.json": "03c48bef0b57",
-    "anabasis-2.json": "1d3dfea997f5",
-    "anabasis-3.json": "190cebe0581e",
-    "anabasis-4.json": "f776b2699e19",
-    "anabasis-5.json": "662cb2ef5467",
-    "anabasis-6.json": "2ff38b2c4f07",
-    "anabasis-7.json": "64955de036f8"
+    "anabasis-1.json": "d27b19f053c2",
+    "anabasis-2.json": "a25965297987",
+    "anabasis-3.json": "fa4a7b66ad59",
+    "anabasis-4.json": "c3235b8f262a",
+    "anabasis-5.json": "eb98701ca703",
+    "anabasis-6.json": "9eab3cc415db",
+    "anabasis-7.json": "d8f59d0af292"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/anabasis/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 0,
+    "python3 tools/test_ptc.py": 1,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -36082,7 +36082,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "27832515d49e",
+   "log_sha": "116c15527060",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -40070,7 +40070,7 @@
      "1:διακινδυνεύω": "f95943be57ec",
      "1:διακόπτω": "d461d6bfa05e",
      "1:διακόσιοι": "7dac78860e57",
-     "1:διαλέγω": "9a49290fa4d9",
+     "1:διαλέγω": "349f1152c2f1",
      "1:διαλείπω": "05b47db010f7",
      "1:διαπέμπω": "4b6cd1cc4dde",
      "1:διαρπάζω": "0b2ed8c9d255",
@@ -41251,7 +41251,7 @@
      "2:διαγελάω": "a1a6d8bccbd6",
      "2:διαιρέω": "09d9eb115384",
      "2:διακόσιοι": "7dac78860e57",
-     "2:διαλέγω": "9a49290fa4d9",
+     "2:διαλέγω": "349f1152c2f1",
      "2:διανοέω": "71e6110f59c5",
      "2:διαπορεύω": "60197826c76d",
      "2:διαπράσσω": "c68c32f8ce16",
@@ -43226,7 +43226,7 @@
      "4:διακελεύομαι": "e6065033fe66",
      "4:διακονέω": "61eb3867c152",
      "4:διακόπτω": "d461d6bfa05e",
-     "4:διαλέγω": "9a49290fa4d9",
+     "4:διαλέγω": "349f1152c2f1",
      "4:διαλαγχάνω": "13a726ff962e",
      "4:διαλαμβάνω": "bd3f175ad953",
      "4:διαλείπω": "05b47db010f7",
@@ -44391,7 +44391,7 @@
      "5:διαγκυλόω": "8099d9a0f2e9",
      "5:διαδίδωμι": "d74cffc60bd1",
      "5:διαιρέω": "09d9eb115384",
-     "5:διαλέγω": "9a49290fa4d9",
+     "5:διαλέγω": "349f1152c2f1",
      "5:διαλαμβάνω": "bd3f175ad953",
      "5:διαμάχομαι": "110389e08f46",
      "5:διανοέω": "71e6110f59c5",
@@ -45527,7 +45527,7 @@
      "6:διακινδυνεύω": "f95943be57ec",
      "6:διακρίνω": "94cc9d30de17",
      "6:διακόσιοι": "7dac78860e57",
-     "6:διαλέγω": "9a49290fa4d9",
+     "6:διαλέγω": "349f1152c2f1",
      "6:διανοέω": "71e6110f59c5",
      "6:διαπορέω": "f9357378ef01",
      "6:διαπορεύω": "60197826c76d",
@@ -46590,7 +46590,7 @@
      "7:διακλάω": "a633ae5338bc",
      "7:διακόπτω": "d461d6bfa05e",
      "7:διακόσιοι": "7dac78860e57",
-     "7:διαλέγω": "9a49290fa4d9",
+     "7:διαλέγω": "349f1152c2f1",
      "7:διαμάχομαι": "110389e08f46",
      "7:διαμένω": "3ded898f2c1f",
      "7:διαμετρέω": "0ce01c79ce72",
@@ -47702,9 +47702,9 @@
      "7:Ῥωπάρας": "d60b66b79409"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
   },
   "A12": {
    "algo": {

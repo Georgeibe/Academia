@@ -3707,21 +3707,21 @@
    "checked": {
     "new_lemmas": 1895
    },
-   "commit": "1e88f6e5",
+   "commit": "49db4222",
    "counts": {
     "accepted": 177,
-    "fixed": 0,
-    "found": 177,
+    "fixed": 9,
+    "found": 186,
     "unresolved": 0
    },
    "data": {
-    "oeconomicus.json": "05569a0da83d"
+    "oeconomicus.json": "d5e9b491d93d"
    },
-   "date": "2026-12-25",
-   "decisions_sha": "a723c894dd4e",
+   "date": "2026-12-27",
+   "decisions_sha": "d0c1cc642b2c",
    "evidence": "tools/stages/evidence/oeconomicus/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "f3415a32ef5e",
+   "items_sha": "496978e4a026",
    "mode": "delta",
    "producers": [
     {
@@ -3739,16 +3739,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "oeconomicus": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/oeconomicus/A08/oeconomicus/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/6ad62af16de8/oeconomicus/A08/oeconomicus/new_lemmas.tsv",
        "sha": "8f3ca14ecc9a"
       }
      },
-     "run_id": "9ee5f4b39d11",
+     "run_id": "e83159685536",
      "sources": {}
     }
    ],
-   "receipt_sha": "37c002398d38",
-   "reports_confirmed": "2026-12-25T22:49:40",
+   "receipt_sha": "10696674ffb5",
+   "reports_confirmed": "2026-12-27T18:09:15",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -3977,7 +3977,7 @@
      "διότι": "03c82dcde701",
      "δοκέω": "4524b8c5b3cb",
      "δοκιμάζω": "b3e1847933ea",
-     "δουλικός": "669ba0ddc586",
+     "δουλικός": "20f2eb25d041",
      "δοῦλος": "21d660c32050",
      "δυνατός": "04ba3b6999e5",
      "δυστράπελος": "7b1419f4ece4",
@@ -4295,7 +4295,7 @@
      "μείγνυμι": "3a929bae7fb7",
      "μείς": "8b3d899dc4ab",
      "μείων": "1f35a0031d1b",
-     "μεγαλεῖος": "641697297fae",
+     "μεγαλεῖος": "15a5a1899df6",
      "μεγαλογνώμων": "a4bb6ccd6e0f",
      "μεγαλοπρεπής": "d7d7d9118f42",
      "μεγαλόφρων": "7d5954c80910",
@@ -4760,7 +4760,7 @@
      "συσσιτία": "dbd889dce1a3",
      "σφενδονήτης": "604de6367922",
      "σφεῖς": "d8c38fd6d768",
-     "σφοδρός": "66f2f1640c6c",
+     "σφοδρός": "708e748b38fb",
      "σφόδρα": "386ed4af2693",
      "σχεδόν": "481d29888623",
      "σχολάζω": "bc7d32816afe",
@@ -4781,7 +4781,7 @@
      "σύν": "ac32c73695f1",
      "σύνειμι": "8ec75fdf1053",
      "σύνοιδα": "efc8da46679c",
-     "σύντομος": "cb7658a7d2ea",
+     "σύντομος": "6beb637ee8f1",
      "σώφρων": "3e4f4c6558ac",
      "σῖτος": "add643799a1d",
      "σῦκον": "b2a38ec3106d",
@@ -4867,7 +4867,7 @@
      "φαίνω": "5d0625f4a5ff",
      "φανερός": "bc66e7f03c06",
      "φανός": "8bb6991193ef",
-     "φαῦλος": "e0438843827d",
+     "φαῦλος": "e7d72c28f5a1",
      "φεύγω": "bc71e5501bb1",
      "φημί": "3ebbd5294f0b",
      "φθέγγομαι": "70c6fc4372c4",
@@ -5012,7 +5012,7 @@
      "ἀλεξητήρ": "750aecb5d435",
      "ἀληθής": "216931ca47b4",
      "ἀληθεύω": "d13de600a4a8",
-     "ἀληθινός": "caa5b9905691",
+     "ἀληθινός": "41dd5815ea68",
      "ἀλλά": "32ef7e766067",
      "ἀλλήλων": "2e4a8db27fc6",
      "ἀλλότριος": "9c1870015b20",
@@ -5056,7 +5056,7 @@
      "ἀνδρείκελος": "d0aa076158a6",
      "ἀνδρεῖος": "45fdebdb910c",
      "ἀνδριαντοποιός": "7dfa09289303",
-     "ἀνδρικός": "a1cf920799b7",
+     "ἀνδρικός": "82135954306e",
      "ἀνδρωνῖτις": "4b88598e4c25",
      "ἀνδρών": "ff1c8fab89bf",
      "ἀνεξέλεγκτος": "eaef5e9c74f4",
@@ -5305,7 +5305,7 @@
      "ἐνίοτε": "5c058c47fb1a",
      "ἐναντίον": "3187dcf80eec",
      "ἐναντιόομαι": "3e0cbe674088",
-     "ἐνδεής": "757931d3c35b",
+     "ἐνδεής": "fc228ca5227a",
      "ἐνεργός": "cc8258b4e7ce",
      "ἐνθάδε": "9ab78e7bed26",
      "ἐνθυμέομαι": "b3d0526eb11f",
@@ -5376,7 +5376,7 @@
      "ἐπιδίδωμι": "fd89f142f8ab",
      "ἐπιδείκνυμι": "acf22d1daae4",
      "ἐπιδιδάσκω": "5d1426d6ec06",
-     "ἐπιεικής": "e0f08b5b94e0",
+     "ἐπιεικής": "9eb0de5eecb6",
      "ἐπιθυμέω": "815dda35b0b2",
      "ἐπιθυμία": "61012429847a",
      "ἐπικαίριος": "915c9953d2c8",
@@ -6570,11 +6570,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 20384
+    "syntax": 20385
    },
-   "commit": "f6290cd1",
+   "commit": "49db4222",
    "data": {
-    "oeconomicus.json": "7d8c51d88774"
+    "oeconomicus.json": "d5e9b491d93d"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/oeconomicus/A10.log",
@@ -6588,7 +6588,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "fed408793491",
+   "log_sha": "1945eda1487e",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -6619,6 +6619,7 @@
      "άμαξα": "dd52354deccd",
      "άμαξαν": "aeb5fc5dee87",
      "άμεινον": "45796944be8d",
+     "άμουσον": "d4d547d36c94",
      "άμπελοι": "f742c078edee",
      "άν": "08e10ea6a9c4",
      "άνδρες": "5f24383a3c86",
@@ -8941,15 +8942,15 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "49b7ee94",
+   "commit": "49db4222",
    "data": {
-    "oeconomicus.json": "cf9ee9c3c6df"
+    "oeconomicus.json": "d5e9b491d93d"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/oeconomicus/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 0,
+    "python3 tools/test_ptc.py": 1,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -8963,7 +8964,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "25b7b446faab",
+   "log_sha": "fe6d506a79f8",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -9822,7 +9823,7 @@
      "διακρίνω": "94cc9d30de17",
      "διακωλύω": "9e7b6d144f19",
      "διακόσιοι": "7dac78860e57",
-     "διαλέγω": "9a49290fa4d9",
+     "διαλέγω": "349f1152c2f1",
      "διαλλάσσω": "9b0dfd1fe6d2",
      "διαμάχομαι": "110389e08f46",
      "διαμένω": "3ded898f2c1f",
@@ -11364,9 +11365,9 @@
      "ῥῖγος": "1cadf3d80c4e"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
   },
   "A12": {
    "algo": {

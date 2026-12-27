@@ -1344,21 +1344,21 @@
    "checked": {
     "new_lemmas": 653
    },
-   "commit": "c4677fca",
+   "commit": "49db4222",
    "counts": {
     "accepted": 59,
-    "fixed": 0,
-    "found": 59,
+    "fixed": 7,
+    "found": 66,
     "unresolved": 0
    },
    "data": {
-    "euthyphro.json": "8380565d9008"
+    "euthyphro.json": "3cf32cb053ec"
    },
-   "date": "2026-12-25",
-   "decisions_sha": "c34299d1d67a",
+   "date": "2026-12-27",
+   "decisions_sha": "07afa0602dbb",
    "evidence": "tools/stages/evidence/euthyphro/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "bdf6ba5536dc",
+   "items_sha": "a66c83bd51d7",
    "mode": "delta",
    "producers": [
     {
@@ -1376,16 +1376,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "euthyphro": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/euthyphro/A08/euthyphro/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/6ad62af16de8/euthyphro/A08/euthyphro/new_lemmas.tsv",
        "sha": "79a8b8025b49"
       }
      },
-     "run_id": "99e63a8f7118",
+     "run_id": "1ed33a5589cf",
      "sources": {}
     }
    ],
-   "receipt_sha": "144d5843e8f5",
-   "reports_confirmed": "2026-12-25T22:21:01",
+   "receipt_sha": "333b19443f90",
+   "reports_confirmed": "2026-12-27T18:09:00",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -1485,7 +1485,7 @@
      "δοῦλος": "21d660c32050",
      "δράω": "77f14efa1018",
      "δυσμαθής": "2900ae9898b9",
-     "δυσχερής": "0b6358e9d992",
+     "δυσχερής": "bea3d17f37be",
      "δωρέω": "a32b56916366",
      "δωροφορέω": "43d65b6f6cae",
      "δόξα": "b1f4e8c5a324",
@@ -1605,7 +1605,7 @@
      "νέος": "62e3c0fae92b",
      "νή": "c805fedf06e9",
      "νίκη": "336feedd5fd7",
-     "ναί": "81affafbaf6f",
+     "ναί": "6d04c7e12cd2",
      "ναυπηγός": "9e1166d25dcb",
      "νεικέω": "36f12a9d26b3",
      "νεώτερος": "44c528e72479",
@@ -1708,14 +1708,14 @@
      "πρόθυμος": "890ecb79dc15",
      "πρός": "96d23e27d763",
      "πρόσθεν": "e7e957462797",
-     "πρόσω": "309fac9f8c40",
+     "πρόσω": "db4f56e73fb5",
      "πρότερος": "b6ab250b0332",
      "πρόχειρος": "04825c430342",
      "πρᾶγμα": "65af03373834",
      "πρᾶξις": "b640a2afb3ff",
      "πρῶτος": "4132752b8f70",
      "πυνθάνομαι": "f3a760bd66c8",
-     "πως": "aa69cc577c89",
+     "πως": "b835480a8b2b",
      "πόλεμος": "02d6fe6da4e0",
      "πόλις": "b50bb693498a",
      "πότε": "c7a2c7f1795e",
@@ -1820,7 +1820,7 @@
      "ἀδικέω": "38bb11f67e50",
      "ἀεί": "83bb04831dd2",
      "ἀηδής": "1f1e7d1e75bc",
-     "ἀκίνητος": "363e89e00f5d",
+     "ἀκίνητος": "70a88ccf9477",
      "ἀκολουθέω": "423854e35711",
      "ἀκούω": "a2a7dc2510a2",
      "ἀκριβής": "c0d27a7856cc",
@@ -1993,11 +1993,11 @@
      "ἰσοσκελής": "278682a157ec",
      "ἱδρύω": "78bc753742c9",
      "ἱερός": "1771771daab3",
-     "ἱκανός": "c1ebeac1f2ac",
+     "ἱκανός": "4a38bd0e8a42",
      "ἱππικός": "9681f1fce650",
      "ἴδιος": "129c7eac009a",
      "ἴσος": "3ce37416e907",
-     "ἴσως": "32f0ae8dfc34",
+     "ἴσως": "902ead2bf5ab",
      "ἵνα": "b7bee3f04c0a",
      "ἵππος": "8bd0100e3a32",
      "ἵστημι": "f6b32626552d",
@@ -2264,11 +2264,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 6068
+    "syntax": 6071
    },
-   "commit": "f6290cd1",
+   "commit": "49db4222",
    "data": {
-    "euthyphro.json": "92b388fe32c0"
+    "euthyphro.json": "3cf32cb053ec"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/euthyphro/A10.log",
@@ -2282,7 +2282,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "6c9b8eb8b7a1",
+   "log_sha": "f6849ed16322",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -2498,6 +2498,9 @@
      "θεομισές": "f95d12fd1cb0",
      "θεομισής": "c3c9968037dc",
      "θεομισῆ": "1ef883c5d4f1",
+     "θεοφιλές": "ad8aaa6e70f0",
+     "θεοφιλής": "75014c5e98ee",
+     "θεοφιλῆ": "65d2bfbde32b",
      "θεραπεία": "7b389ab56c85",
      "θεραπευομένου": "a212589f8961",
      "θεῖα": "850fa61faccc",

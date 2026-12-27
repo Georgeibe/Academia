@@ -3217,11 +3217,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 10281
+    "syntax": 10282
    },
-   "commit": "f6290cd1",
+   "commit": "49db4222",
    "data": {
-    "apology.json": "eb6dfe7f2d57"
+    "apology.json": "906c7ec63e6d"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/apology/A10.log",
@@ -3235,7 +3235,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "231723f4a106",
+   "log_sha": "ba7ef00cf60c",
    "rules": {
     "tools/alt_context.tsv": "fead3700ea10",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -3548,6 +3548,7 @@
      "εξελέγξω": "7d2cfff208f5",
      "εξετάσω": "d2f843d57f1e",
      "επαΐω": "3a0602723078",
+     "επιεικῆ": "4f49e7c52824",
      "επιθυμῶ": "228a684f827a",
      "επιμελῇ": "6023af3310cc",
      "επιστήμων": "8da25aa720f6",
@@ -4449,15 +4450,15 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "49b7ee94",
+   "commit": "49db4222",
    "data": {
-    "apology.json": "27903c9a0146"
+    "apology.json": "906c7ec63e6d"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/apology/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 0,
+    "python3 tools/test_ptc.py": 1,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -4471,7 +4472,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "6502f7687205",
+   "log_sha": "b78b7fe2af11",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5020,7 +5021,7 @@
      "διαγίγνομαι": "2d5bad1f1479",
      "διακινδυνεύω": "f95943be57ec",
      "διακωλύω": "9e7b6d144f19",
-     "διαλέγω": "9a49290fa4d9",
+     "διαλέγω": "349f1152c2f1",
      "διαμυθολογέω": "07c0e2ffc0d1",
      "διανοέω": "71e6110f59c5",
      "διαπειράομαι": "6f2c65605a4e",
@@ -5800,9 +5801,9 @@
      "Ῥαδάμανθυς": "19738647c388"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
   },
   "A12": {
    "algo": {

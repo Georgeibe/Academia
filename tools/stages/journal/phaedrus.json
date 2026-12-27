@@ -3259,21 +3259,21 @@
    "checked": {
     "new_lemmas": 2197
    },
-   "commit": "1e88f6e5",
+   "commit": "49db4222",
    "counts": {
     "accepted": 182,
-    "fixed": 0,
-    "found": 182,
+    "fixed": 16,
+    "found": 198,
     "unresolved": 0
    },
    "data": {
-    "phaedrus.json": "521c76498b73"
+    "phaedrus.json": "6ca9a6f6bbe8"
    },
-   "date": "2026-12-25",
-   "decisions_sha": "79f3dec6c66c",
+   "date": "2026-12-27",
+   "decisions_sha": "eaa21619436b",
    "evidence": "tools/stages/evidence/phaedrus/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "8582d176f85e",
+   "items_sha": "5716dbdb3058",
    "mode": "delta",
    "producers": [
     {
@@ -3291,16 +3291,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "phaedrus": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/phaedrus/A08/phaedrus/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/6ad62af16de8/phaedrus/A08/phaedrus/new_lemmas.tsv",
        "sha": "d672fbdf6543"
       }
      },
-     "run_id": "a8275a2e3e3d",
+     "run_id": "aa8666a75499",
      "sources": {}
     }
    ],
-   "receipt_sha": "847df92c6256",
-   "reports_confirmed": "2026-12-25T22:49:42",
+   "receipt_sha": "5a4ab885a063",
+   "reports_confirmed": "2026-12-27T18:09:22",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -3337,11 +3337,11 @@
      "Λυκοῦργος": "5b12eaa3f13e",
      "Λυσίας": "a9cb6c40c4cf",
      "Λύσιος": "280546d0fcc5",
-     "Μέγαρα": "1b97b24b334f",
+     "Μέγαρα": "4e85cb3db2ab",
      "Μίδας": "fd75a20a43f8",
      "Μορύχιος": "20ab26beee50",
      "Μοῦσα": "75ca12d3c890",
-     "Μυρρινούσιος": "3b6af2c3abeb",
+     "Μυρρινούσιος": "92f46646c5e1",
      "Νέστωρ": "152f4a70b14c",
      "Ναύκρατις": "ca44e16f7d81",
      "Νεῖλος": "378b84b2349e",
@@ -3685,7 +3685,7 @@
      "εὔπνους": "170deca414e0",
      "εὔροια": "d7c7941bc6fb",
      "εὔσελμος": "5ac400563482",
-     "εὔφημος": "8e2ba8324ae1",
+     "εὔφημος": "b3542d68961e",
      "εὔχομαι": "e838ef792c4d",
      "εὕδω": "f8c305b2aa00",
      "εὕρεσις": "5cdcfb092ae7",
@@ -3941,7 +3941,7 @@
      "μαλθακός": "a0ac067ce5db",
      "μανία": "094ccb52cbce",
      "μανθάνω": "97d0e0e5cb42",
-     "μανικός": "b907628b36e0",
+     "μανικός": "7573172cb534",
      "μαντεία": "6434c97152ec",
      "μαντεύομαι": "fe4648f65f90",
      "μαντικός": "3f5e0e19af9c",
@@ -4420,7 +4420,7 @@
      "στίλβω": "753326944777",
      "σταθερός": "cb58e1960948",
      "στασιάζω": "dbd07550800f",
-     "στασιωτικός": "49c3b1a328e7",
+     "στασιωτικός": "e0f8caee6952",
      "στερέω": "e53f22b4fb25",
      "στερεός": "c875aa029dad",
      "στρέφω": "f723fec56c03",
@@ -4504,7 +4504,7 @@
      "σύνεσις": "7cc68058289d",
      "σύνοδος": "6cb3e74120f8",
      "σύνοιδα": "efc8da46679c",
-     "σύντονος": "bb8a53c92c02",
+     "σύντονος": "febaca75d380",
      "σύσκιος": "389dfb019a6d",
      "σύστασις": "f0d4b4fe87da",
      "σώφρων": "3e4f4c6558ac",
@@ -4690,7 +4690,7 @@
      "χῆτος": "b8134aa12978",
      "ψέγω": "6c859bfc62ca",
      "ψεύδω": "d27d9f5c6bcd",
-     "ψιλός": "d3bb13dcd236",
+     "ψιλός": "8be4c8b59e12",
      "ψοφοδεής": "cc03589809fc",
      "ψυχή": "3d6c3bc4fda7",
      "ψυχαγωγία": "b28dac398a84",
@@ -4709,7 +4709,7 @@
      "ἀγαπητός": "26e1240f84e7",
      "ἀγγέλλω": "18e8e879ffea",
      "ἀγγεῖον": "9f9c2959ee85",
-     "ἀγεννής": "670cab8a6bd6",
+     "ἀγεννής": "4cb82ffc0290",
      "ἀγκών": "349a95d123f7",
      "ἀγνοέω": "cc1300685e57",
      "ἀγνώμων": "e526ec1d9e90",
@@ -4855,7 +4855,7 @@
      "ἀπεικαστέον": "10e2de3ef653",
      "ἀπεικαστέος": "cef99a13213b",
      "ἀπειλητικός": "97c6a5e4f428",
-     "ἀπειρόκαλος": "2c8cc32ee5e3",
+     "ἀπειρόκαλος": "3d4386f0ffa1",
      "ἀπεργάζομαι": "c11afcfae2aa",
      "ἀπεχθάνομαι": "26c1d78c1cc0",
      "ἀπηχής": "fc4ead122bbb",
@@ -4892,7 +4892,7 @@
      "ἀποχράω": "ae51c82a905f",
      "ἀποψύχω": "8d6c5a431218",
      "ἀπρέπεια": "44192ff89182",
-     "ἀπρεπής": "cd546c6b3e8f",
+     "ἀπρεπής": "8020c4c5f4d5",
      "ἀπωθέω": "4d8ec041f5ff",
      "ἀπωτέρω": "68cf7e17ab76",
      "ἀπό": "68aa722d42ff",
@@ -4915,7 +4915,7 @@
      "ἀρύω": "582e5ea05fd1",
      "ἀσήμαντος": "3f25507fd180",
      "ἀσεβής": "63c26b79b60e",
-     "ἀσθενής": "d0117a5650c7",
+     "ἀσθενής": "53f159cf781f",
      "ἀσπάζομαι": "dd7bd235bf57",
      "ἀστεῖος": "e6ace389ab2c",
      "ἀστράπτω": "f2957fd87da5",
@@ -4925,7 +4925,7 @@
      "ἀτάρ": "6aae451b170b",
      "ἀτελής": "e0cad609fdee",
      "ἀτεχνία": "8361eea92400",
-     "ἀτεχνῶς": "856bfcb1b7dc",
+     "ἀτεχνῶς": "4fea442744a6",
      "ἀτιμάζω": "5c50c4c79924",
      "ἀτιμαστέος": "9efed55f2506",
      "ἀτοπία": "bd95dcc95caf",
@@ -4961,7 +4961,7 @@
      "ἄγαμαι": "285487bfbdcc",
      "ἄγαμος": "bd53a5b4a523",
      "ἄγνος": "dda958d04baa",
-     "ἄγριος": "24d03eba864d",
+     "ἄγριος": "842ace8a1ded",
      "ἄγροικος": "f56ef3cd0ec5",
      "ἄγω": "41cf3b9a09d0",
      "ἄδηλος": "ebbc52df5bf0",
@@ -4977,7 +4977,7 @@
      "ἄλλοσε": "8cea511c529c",
      "ἄλλοτε": "92b95bccf48f",
      "ἄλλῃ": "90f56ed0cb0a",
-     "ἄλογος": "69f5cd000659",
+     "ἄλογος": "7f888f463586",
      "ἄμοιρος": "4a6256fa3805",
      "ἄμουσος": "2fb183ed4f25",
      "ἄμφω": "f4e981c6c65d",
@@ -5363,7 +5363,7 @@
      "ἰσχίον": "a40432a1e21a",
      "ἰσχυρός": "c33ce2add22a",
      "ἰσόθεος": "655b9737066e",
-     "ἰσόρροπος": "70fe3404f2ae",
+     "ἰσόρροπος": "50bf4324e6df",
      "ἰσότης": "b1b45713069c",
      "ἰσόω": "cbc64a368856",
      "ἰτέος": "65e223cddeab",
@@ -6167,11 +6167,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 19332
+    "syntax": 19338
    },
-   "commit": "f6290cd1",
+   "commit": "49db4222",
    "data": {
-    "phaedrus.json": "7b03121f807e"
+    "phaedrus.json": "6ca9a6f6bbe8"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/phaedrus/A10.log",
@@ -6185,7 +6185,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "83fd12b725c3",
+   "log_sha": "c69cc3340751",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -6223,6 +6223,7 @@
      "άμεινον": "45796944be8d",
      "άμιλλα": "91f8e453982f",
      "άμοιρος": "c9a3e57af190",
+     "άμουσον": "d4d547d36c94",
      "άμφω": "9416935a5dc9",
      "άν": "08e10ea6a9c4",
      "άναντες": "87303099af46",
@@ -6447,6 +6448,7 @@
      "ανδραποδώδεις": "0b18874f7df9",
      "ανδρείου": "504f4e41969c",
      "ανδρείων": "c41570eb1342",
+     "ανδρικοῦ": "030c1c45b488",
      "ανεκτῷ": "7557434d1aff",
      "ανελευθέρῳ": "db914fc608f2",
      "ανηῦρον": "5c720d268499",
@@ -6642,7 +6644,6 @@
      "διαφέρουσι": "a66d2e33a55d",
      "διαφανῆ": "aafc3fbd2519",
      "διδῷ": "3937f556dd54",
-     "διείπομεν": "b960ea23ba37",
      "διενοήθημεν": "45ba8881cce0",
      "δικαίου": "bf2adcfabc2f",
      "δικαίων": "3d6838409f56",
@@ -6764,6 +6765,7 @@
      "επαινέσῃ": "2a608ff3b61f",
      "επαινετέον": "c5539a85c384",
      "επαισχεῖς": "61eb64d6ba4c",
+     "επιεικῆ": "4f49e7c52824",
      "επιθυμία": "11536f3dc837",
      "επιθυμίας": "a5489f2ae1b9",
      "επιθυμῶ": "228a684f827a",
@@ -7099,6 +7101,8 @@
      "μοίρας": "27415a8e377d",
      "μουσεῖα": "569f02d57286",
      "μουσεῖον": "b0bf2045e7f3",
+     "μουσικοῦ": "1926d173e6d9",
+     "μουσικόν": "e9ac0c8c1860",
      "μουσῶν": "1bb5c6f248c7",
      "μούσας": "709f3767ef7f",
      "μοῦσαι": "e76db04bda00",
@@ -7106,6 +7110,7 @@
      "μυθολόγημα": "b147024b173a",
      "μυρία": "7a19d948dcb3",
      "μυρίων": "151a5af8383b",
+     "μυρρινουσίου": "9a1ff8743b93",
      "μόνη": "a7077b4c46ac",
      "μόνοις": "d4461dfa9cb7",
      "μόνον": "3668576d62b0",
@@ -7579,6 +7584,7 @@
      "τῶνδε": "7fd059c8741f",
      "τῷ": "94d1b0cbc688",
      "τ’": "68ac7230ccfc",
+     "υβριστικόν": "92744b04ccc8",
      "υγιές": "7bde3a228d56",
      "υδάτια": "bc316b04add7",
      "υδάτιον": "a99c93ce61a2",
@@ -8526,15 +8532,15 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "49b7ee94",
+   "commit": "49db4222",
    "data": {
-    "phaedrus.json": "7b03121f807e"
+    "phaedrus.json": "6ca9a6f6bbe8"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/phaedrus/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 0,
+    "python3 tools/test_ptc.py": 1,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -8548,7 +8554,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "3267a89424ec",
+   "log_sha": "d2ebf775b7fc",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -9406,7 +9412,7 @@
      "διαισθάνομαι": "bf5be5198d32",
      "διακοσμέω": "a6e3aca42e43",
      "διακωλυτής": "028304a14687",
-     "διαλέγω": "9a49290fa4d9",
+     "διαλέγω": "349f1152c2f1",
      "διαλεκτικός": "b277316eb188",
      "διαμαρτάνω": "30cf447ac223",
      "διαμαρτύρομαι": "834141c6449f",
@@ -11150,9 +11156,9 @@
      "ῥῆσις": "7837c478dcae"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
   },
   "A12": {
    "algo": {

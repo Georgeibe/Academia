@@ -803,21 +803,21 @@
    "checked": {
     "new_lemmas": 540
    },
-   "commit": "1e88f6e5",
+   "commit": "49db4222",
    "counts": {
     "accepted": 64,
-    "fixed": 0,
-    "found": 64,
+    "fixed": 3,
+    "found": 67,
     "unresolved": 0
    },
    "data": {
-    "xapology.json": "d08e64a29bde"
+    "xapology.json": "a45208ea3b97"
    },
-   "date": "2026-12-25",
-   "decisions_sha": "c9b4d4799ed7",
+   "date": "2026-12-27",
+   "decisions_sha": "ec52e3d62bbd",
    "evidence": "tools/stages/evidence/xapology/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "fe1118bc3ea1",
+   "items_sha": "10e61f853967",
    "mode": "delta",
    "producers": [
     {
@@ -835,16 +835,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "xapology": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/xapology/A08/xapology/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/6ad62af16de8/xapology/A08/xapology/new_lemmas.tsv",
        "sha": "3b103326906d"
       }
      },
-     "run_id": "4845d02c3445",
+     "run_id": "904e9ec2d1d6",
      "sources": {}
     }
    ],
-   "receipt_sha": "982947015d1d",
-   "reports_confirmed": "2026-12-25T22:49:45",
+   "receipt_sha": "5a136d0024c3",
+   "reports_confirmed": "2026-12-27T18:09:41",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -1227,7 +1227,7 @@
      "ἀνατίθημι": "ad6b1aefb33e",
      "ἀναφαίνω": "7eb2f74c411e",
      "ἀνδραπόδισις": "c527d482219e",
-     "ἀνελεύθερος": "483ca2027245",
+     "ἀνελεύθερος": "45ccbbea4462",
      "ἀντί": "816ccb0fb944",
      "ἀντίδικος": "853c687a58de",
      "ἀντιδίδωμι": "08301d8c3b37",
@@ -1328,7 +1328,7 @@
      "ἔνθα": "b6ed52a03a0d",
      "ἔξεστι": "8fd2592bb5c8",
      "ἔξω": "7f0f007644b1",
-     "ἔοικα": "caa5dd4b97a9",
+     "ἔοικα": "149f839f9bfc",
      "ἔπειμι (εἶμι)": "7903f4a4951c",
      "ἔπειτα": "eb25db7c6eb5",
      "ἔργον": "eec63148127f",
@@ -1357,7 +1357,7 @@
      "ἰσχυρός": "c33ce2add22a",
      "ἱέρεια": "8bc8464b7213",
      "ἱεροσυλία": "5db186082098",
-     "ἱλαρός": "ff21bdd91f19",
+     "ἱλαρός": "2b5e8421cffe",
      "ἴσως": "902ead2bf5ab",
      "ἵνα": "b7bee3f04c0a",
      "Ἱππόνικος": "0e0e79cf4193",
@@ -1540,11 +1540,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 2495
+    "syntax": 2496
    },
-   "commit": "f6290cd1",
+   "commit": "49db4222",
    "data": {
-    "xapology.json": "a9670ba9e10e"
+    "xapology.json": "a45208ea3b97"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/xapology/A10.log",
@@ -1558,7 +1558,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "852c9e84ca46",
+   "log_sha": "d16e628a5f45",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -1685,6 +1685,7 @@
      "θαυμαστά": "cefd0db38b4e",
      "θαυμαστόν": "5e58c9daaecb",
      "θεοί": "0dc9f0465df9",
+     "θεοφιλοῦς": "359ac923ec9d",
      "θεοῦ": "65763eda469c",
      "θεόν": "1c8d99b78723",
      "θεός": "bf5d64954502",
@@ -1979,15 +1980,15 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "49b7ee94",
+   "commit": "49db4222",
    "data": {
-    "xapology.json": "a9670ba9e10e"
+    "xapology.json": "a45208ea3b97"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/xapology/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 0,
+    "python3 tools/test_ptc.py": 1,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -2001,7 +2002,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "c681e46ad888",
+   "log_sha": "7fd2ca67a8c6",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -2270,7 +2271,7 @@
      "διαβιόω": "6253c1850968",
      "διαγίγνομαι": "2d5bad1f1479",
      "διαγγέλλω": "c7cbd3edf649",
-     "διαλέγω": "9a49290fa4d9",
+     "διαλέγω": "349f1152c2f1",
      "διαλείπω": "05b47db010f7",
      "διαμένω": "3ded898f2c1f",
      "διαπράσσω": "c68c32f8ce16",
@@ -2671,9 +2672,9 @@
      "ῥᾴδιος": "6dfa190214a6"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
   },
   "A12": {
    "algo": {

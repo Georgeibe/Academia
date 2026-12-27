@@ -2099,21 +2099,21 @@
    "checked": {
     "new_lemmas": 1475
    },
-   "commit": "c4677fca",
+   "commit": "49db4222",
    "counts": {
     "accepted": 133,
-    "fixed": 0,
-    "found": 133,
+    "fixed": 7,
+    "found": 140,
     "unresolved": 0
    },
    "data": {
-    "symposium.json": "771e88caef7f"
+    "symposium.json": "b9bd02111cc6"
    },
-   "date": "2026-12-25",
-   "decisions_sha": "9843979c50a6",
+   "date": "2026-12-27",
+   "decisions_sha": "f950c73feedc",
    "evidence": "tools/stages/evidence/symposium/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "f702df143579",
+   "items_sha": "a1ed2aea87b4",
    "mode": "delta",
    "producers": [
     {
@@ -2131,16 +2131,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "symposium": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/symposium/A08/symposium/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/6ad62af16de8/symposium/A08/symposium/new_lemmas.tsv",
        "sha": "76b14a498bb6"
       }
      },
-     "run_id": "9c0cd051eaa2",
+     "run_id": "4c636b54d4c3",
      "sources": {}
     }
    ],
-   "receipt_sha": "6dc32cd5e628",
-   "reports_confirmed": "2026-12-25T22:21:08",
+   "receipt_sha": "341ccbbb8b7d",
+   "reports_confirmed": "2026-12-27T18:09:35",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -2366,7 +2366,7 @@
      "εὐπατρίδης": "1a9c365ddc9c",
      "εὐπειθής": "039b2785a208",
      "εὐτέλεια": "20b40a24ec51",
-     "εὐτελής": "03f82f0109af",
+     "εὐτελής": "1373e008cd42",
      "εὐτύχημα": "49a3ba4e0752",
      "εὐφημέω": "3c04a7a68b69",
      "εὐφραίνω": "4a1730886c58",
@@ -2514,7 +2514,7 @@
      "λέβης": "60c21864acf7",
      "λέγω": "98dc9bf49f79",
      "λήγω": "1d2b12552d3d",
-     "λίθινος": "e052393df571",
+     "λίθινος": "c31cf1d3ee4e",
      "λαγχάνω": "943ecbff6b0f",
      "λαμβάνω": "b015554e39d1",
      "λαμπρός": "b1ff0b792ea7",
@@ -2829,7 +2829,7 @@
      "πῶς": "9afc0aff5399",
      "σάσσω": "86075d1d5bfc",
      "σάττω": "9e514a3fe7a0",
-     "σατυρικός": "06816106e37b",
+     "σατυρικός": "876a0cb458fc",
      "σαφής": "e3b57a64561d",
      "σεαυτοῦ": "3d9446eb7653",
      "σεμνός": "8f5085e0b785",
@@ -2977,7 +2977,7 @@
      "τοιοῦτος": "c309aba811eb",
      "τοιχωρυχέω": "6ae305a6df98",
      "τολμάω": "a8642fbebee7",
-     "τολμηρός": "c2b1f0bec4d0",
+     "τολμηρός": "f50c3b603cf3",
      "τοσοῦτος": "cbe8f88d000b",
      "τοτέ": "dc3e3e170114",
      "τοῖχος": "6528a5e3eacf",
@@ -3016,7 +3016,7 @@
      "φιλέω": "00d09171e3b1",
      "φιλία": "1ed05f891e48",
      "φιλικός": "5e97f127ebad",
-     "φιλοκίνδυνος": "c3b5c53fbc9f",
+     "φιλοκίνδυνος": "9efe14731573",
      "φιλοσοφέω": "abd365cae186",
      "φιλοσοφία": "ec2effad0179",
      "φιλοφροσύνη": "c15530285e5b",
@@ -3024,7 +3024,7 @@
      "φιλόκαλος": "f06f091fbc9e",
      "φιλόπονος": "9a1c7c9571af",
      "φιλότιμος": "5c48549fdb91",
-     "φιλόφρων": "b517dc766313",
+     "φιλόφρων": "0c791e51a818",
      "φλόξ": "d5ebb0d9503c",
      "φοβέω": "dad25130f7d2",
      "φοβερός": "88d5f16a50f7",
@@ -3102,7 +3102,7 @@
      "ἀλεεινός": "b056da3cc3df",
      "ἀλεκτρυών": "a8d5acfeb184",
      "ἀληθής": "216931ca47b4",
-     "ἀληθινός": "caa5b9905691",
+     "ἀληθινός": "41dd5815ea68",
      "ἀλλά": "32ef7e766067",
      "ἀλλήλων": "2e4a8db27fc6",
      "ἀλλότριος": "9c1870015b20",
@@ -4129,11 +4129,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 11115
+    "syntax": 11116
    },
-   "commit": "f6290cd1",
+   "commit": "49db4222",
    "data": {
-    "symposium.json": "ea89a454f732"
+    "symposium.json": "b9bd02111cc6"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/symposium/A10.log",
@@ -4147,7 +4147,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "bb0804252c00",
+   "log_sha": "d39c39fd2754",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -4968,6 +4968,7 @@
      "φιλίας": "f88a646bc797",
      "φιλοσοφίας": "e7b81213094c",
      "φιλούντων": "75e4cd71cc41",
+     "φιλόφρων": "907c1601ffc8",
      "φλειάσιον": "78e674b62464",
      "φοῖνιξ": "71f4a300708a",
      "φρονιμώτερον": "03e3cd7f0842",
@@ -5631,15 +5632,15 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "49b7ee94",
+   "commit": "49db4222",
    "data": {
-    "symposium.json": "c52dec1a3992"
+    "symposium.json": "b9bd02111cc6"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/symposium/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 0,
+    "python3 tools/test_ptc.py": 1,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -5653,7 +5654,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "b8b3d31def3b",
+   "log_sha": "fdcbec4a7f04",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -6335,7 +6336,7 @@
      "διάγω": "5c5fad4e8995",
      "διέρχομαι": "c79f53301acc",
      "διακρίνω": "94cc9d30de17",
-     "διαλέγω": "9a49290fa4d9",
+     "διαλέγω": "349f1152c2f1",
      "διαλείπω": "05b47db010f7",
      "διανοέω": "71e6110f59c5",
      "διαπνέω": "23e82b3138af",
@@ -7498,9 +7499,9 @@
      "ῥῆμα": "a797ad09fa17"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
   },
   "A12": {
    "algo": {

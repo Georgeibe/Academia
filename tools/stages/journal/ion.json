@@ -1178,21 +1178,21 @@
    "checked": {
     "new_lemmas": 687
    },
-   "commit": "bf7f128a",
+   "commit": "49db4222",
    "counts": {
     "accepted": 62,
-    "fixed": 0,
-    "found": 62,
+    "fixed": 2,
+    "found": 64,
     "unresolved": 0
    },
    "data": {
-    "ion.json": "430cb73a5f68"
+    "ion.json": "16b24a26d0c6"
    },
-   "date": "2026-12-25",
-   "decisions_sha": "7b551ac646b3",
+   "date": "2026-12-27",
+   "decisions_sha": "cb061e1f4724",
    "evidence": "tools/stages/evidence/ion/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "5ce28b516921",
+   "items_sha": "f5a88110ef06",
    "mode": "delta",
    "producers": [
     {
@@ -1210,16 +1210,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "ion": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/ion/A08/ion/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/6ad62af16de8/ion/A08/ion/new_lemmas.tsv",
        "sha": "d06f83fbd6e4"
       }
      },
-     "run_id": "5f5130cbdd2b",
+     "run_id": "26dd73740cd6",
      "sources": {}
     }
    ],
-   "receipt_sha": "f3054cecbdbf",
-   "reports_confirmed": "2026-12-25T00:59:09",
+   "receipt_sha": "d535f2aaeb0b",
+   "reports_confirmed": "2026-12-27T18:09:06",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -1257,7 +1257,7 @@
      "Τύννιχος": "d9cfdf8ced62",
      "Φήμιος": "57947ac14f20",
      "Φανοσθένης": "f01f9148cff8",
-     "Χαλκιδεύς": "d78ca80027ef",
+     "Χαλκιδεύς": "968846a5a142",
      "αιγ̔ͅδσκω": "da9e7f8670d4",
      "αἰσθάνομαι": "a3b80ba5000f",
      "αἱͅδω": "17d26c1bd706",
@@ -1312,7 +1312,7 @@
      "δημιουργός": "dc82834c3e59",
      "διά": "df1dc69aa18f",
      "διάνοια": "65d701ddca7f",
-     "διάφορος": "fe67f46a65bd",
+     "διάφορος": "d933c381b79f",
      "διέρχομαι": "8048f245682e",
      "διαγιγνώσκω": "c1d89732f94b",
      "διακρίνω": "e9c07389ffdc",
@@ -2125,11 +2125,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 4530
+    "syntax": 4531
    },
-   "commit": "f6290cd1",
+   "commit": "49db4222",
    "data": {
-    "ion.json": "65f3d51895a3"
+    "ion.json": "16b24a26d0c6"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/ion/A10.log",
@@ -2143,7 +2143,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "6b9352cd8fed",
+   "log_sha": "6369adb4afe4",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -2388,6 +2388,7 @@
      "μελοποιοί": "3f28932ab199",
      "μηδέν": "3e304c87677f",
      "μηδενός": "4652b2e30de4",
+     "μουσικῆς": "a271355033e4",
      "μουσῶν": "1bb5c6f248c7",
      "μούσης": "86d5aafc0e53",
      "μοῦσα": "ae1cca5b6b57",
@@ -2770,15 +2771,15 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "49b7ee94",
+   "commit": "49db4222",
    "data": {
-    "ion.json": "f58865ff7cb5"
+    "ion.json": "16b24a26d0c6"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/ion/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 0,
+    "python3 tools/test_ptc.py": 1,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -2792,7 +2793,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "a577c53787a5",
+   "log_sha": "0404709252a5",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -3067,7 +3068,7 @@
      "διέρχομαι": "c79f53301acc",
      "διαγιγνώσκω": "b77e701af884",
      "διακρίνω": "94cc9d30de17",
-     "διαλέγω": "9a49290fa4d9",
+     "διαλέγω": "349f1152c2f1",
      "διατρίβω": "4f8d20d22969",
      "διαφέρω": "ca56d6d19942",
      "διαφεύγω": "6dd9f99e13a1",
@@ -3559,9 +3560,9 @@
      "ῥῆμα": "a797ad09fa17"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
   },
   "A12": {
    "algo": {

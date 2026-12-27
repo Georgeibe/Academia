@@ -13201,12 +13201,12 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 2844
+    "syntax": 2845
    },
-   "commit": "f6290cd1",
+   "commit": "49db4222",
    "data": {
     "cherny-1.json": "88207e5a9d58",
-    "cherny-2.json": "f0abcc915448",
+    "cherny-2.json": "ed8817b701c0",
     "cherny-3.json": "17775fab35ac"
    },
    "date": "2026-12-27",
@@ -13221,7 +13221,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "57b910e95a9c",
+   "log_sha": "0cb5f25fbfb2",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -14758,6 +14758,7 @@
      "2:μιλησίοις": "e6fc24cd1966",
      "2:μισῶ": "391ff7a7a6a8",
      "2:μορφαί": "e0c54be1454e",
+     "2:μουσικῆς": "a271355033e4",
      "2:μουσῶν": "1bb5c6f248c7",
      "2:μούσαις": "66492bee2769",
      "2:μυρίους": "4344f076a8c7",
@@ -15969,17 +15970,17 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "49b7ee94",
+   "commit": "49db4222",
    "data": {
     "cherny-1.json": "88207e5a9d58",
-    "cherny-2.json": "f0abcc915448",
+    "cherny-2.json": "ed8817b701c0",
     "cherny-3.json": "17775fab35ac"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/cherny/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 0,
+    "python3 tools/test_ptc.py": 1,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -15993,7 +15994,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "4d29756203ca",
+   "log_sha": "795c02348c16",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -18488,7 +18489,7 @@
      "2:διαγιγνώσκω": "b77e701af884",
      "2:διαδίδωμι": "d74cffc60bd1",
      "2:διακόσιοι": "7dac78860e57",
-     "2:διαλέγω": "9a49290fa4d9",
+     "2:διαλέγω": "349f1152c2f1",
      "2:διανέμω": "0a7fbc2021de",
      "2:διαπορθέω": "79a21420f07d",
      "2:διασκάπτω": "071ec365f644",
@@ -19670,7 +19671,7 @@
      "3:δεσπότης": "77504afcbd4d",
      "3:δηλόω": "df30cbbc3491",
      "3:διαβαίνω": "1053b98fde05",
-     "3:διαλέγω": "9a49290fa4d9",
+     "3:διαλέγω": "349f1152c2f1",
      "3:διασῴζω": "2de8092a7240",
      "3:διαφθείρω": "b2c0e2fe05bc",
      "3:διδάσκω": "362082066d1a",
@@ -20187,9 +20188,9 @@
      "3:ῥᾴδιος": "6dfa190214a6"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
   },
   "A12": {
    "algo": {

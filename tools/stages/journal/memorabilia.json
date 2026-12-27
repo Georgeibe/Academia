@@ -5757,24 +5757,24 @@
    "checked": {
     "new_lemmas": 5046
    },
-   "commit": "1e88f6e5",
+   "commit": "49db4222",
    "counts": {
     "accepted": 487,
-    "fixed": 0,
-    "found": 487,
+    "fixed": 1,
+    "found": 488,
     "unresolved": 0
    },
    "data": {
-    "memorabilia-1.json": "d0ddfe0dcaca",
-    "memorabilia-2.json": "f12290c5b082",
-    "memorabilia-3.json": "3e448f1d839d",
-    "memorabilia-4.json": "722803f1f461"
+    "memorabilia-1.json": "fa82c599b636",
+    "memorabilia-2.json": "6c09cd5c085f",
+    "memorabilia-3.json": "ec0e63cfe961",
+    "memorabilia-4.json": "ad1e1f3ee0c9"
    },
-   "date": "2026-12-25",
-   "decisions_sha": "51f575c92732",
+   "date": "2026-12-27",
+   "decisions_sha": "5db9f1c9c93c",
    "evidence": "tools/stages/evidence/memorabilia/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "eae654227b4e",
+   "items_sha": "3ef3e51277fb",
    "mode": "delta",
    "producers": [
     {
@@ -5795,28 +5795,28 @@
      "program_sha": "7d199232473b",
      "reports": {
       "memorabilia-1": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A08/memorabilia-1/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/6ad62af16de8/memorabilia/A08/memorabilia-1/new_lemmas.tsv",
        "sha": "a5ad38332cca"
       },
       "memorabilia-2": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A08/memorabilia-2/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/6ad62af16de8/memorabilia/A08/memorabilia-2/new_lemmas.tsv",
        "sha": "19139dd7f083"
       },
       "memorabilia-3": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A08/memorabilia-3/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/6ad62af16de8/memorabilia/A08/memorabilia-3/new_lemmas.tsv",
        "sha": "7b3590cbab0c"
       },
       "memorabilia-4": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A08/memorabilia-4/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/6ad62af16de8/memorabilia/A08/memorabilia-4/new_lemmas.tsv",
        "sha": "73103d2464c7"
       }
      },
-     "run_id": "6703c5d9f062",
+     "run_id": "23ab5b88216e",
      "sources": {}
     }
    ],
-   "receipt_sha": "806a40e71e91",
-   "reports_confirmed": "2026-12-25T22:49:39",
+   "receipt_sha": "046500dbb3f8",
+   "reports_confirmed": "2026-12-27T18:10:15",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -9267,7 +9267,7 @@
      "3:φιλόνικος": "cc81d2fa1179",
      "3:φιλόπονος": "9a1c7c9571af",
      "3:φιλότιμος": "5c48549fdb91",
-     "3:φιλόφρων": "b517dc766313",
+     "3:φιλόφρων": "0c791e51a818",
      "3:φοβέω": "dad25130f7d2",
      "3:φορτίον": "19b42d47fba5",
      "3:φρονέω": "99a2403a82de",
@@ -12266,14 +12266,14 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 42294
+    "syntax": 42298
    },
-   "commit": "f6290cd1",
+   "commit": "49db4222",
    "data": {
     "memorabilia-1.json": "fa82c599b636",
     "memorabilia-2.json": "6c09cd5c085f",
-    "memorabilia-3.json": "614557cdc897",
-    "memorabilia-4.json": "58756c24f816"
+    "memorabilia-3.json": "ec0e63cfe961",
+    "memorabilia-4.json": "ad1e1f3ee0c9"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/memorabilia/A10.log",
@@ -12287,7 +12287,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "51ecc073181c",
+   "log_sha": "6dd877a461a1",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "1d229c02e22a",
@@ -14317,6 +14317,7 @@
      "3:θαυμαστόν": "5e58c9daaecb",
      "3:θείου": "bbd045e61ba5",
      "3:θεοδότη": "844bd6564d56",
+     "3:θεοφιλῆ": "65d2bfbde32b",
      "3:θερμόν": "16f8625812a5",
      "3:θερμῷ": "1bfe5df0acf3",
      "3:θεῖον": "df5e77e5011e",
@@ -14725,6 +14726,7 @@
      "3:τῶν": "a7d9d4887f1f",
      "3:τῷ": "94d1b0cbc688",
      "3:τ’": "68ac7230ccfc",
+     "3:υβριστικόν": "92744b04ccc8",
      "3:υγιεινότερον": "a786e96917c6",
      "3:υπαρχόντων": "a5675074061e",
      "3:υπηκόους": "5faead4d2ad8",
@@ -14861,6 +14863,7 @@
      "4:άριστα": "88d7a922cdaa",
      "4:άριστον": "999906f67cdb",
      "4:άρχων": "a70c6ad8a7cd",
+     "4:άσκεπτον": "8f23267529f7",
      "4:άστρα": "e2dd7445bbe9",
      "4:έκαστα": "dccda6ae0e26",
      "4:έκαστον": "c3a80f5de17a",
@@ -15271,6 +15274,7 @@
      "4:ματαίους": "228432654180",
      "4:μείζω": "c4179707d255",
      "4:μεγάλα": "80de349adbfa",
+     "4:μεγαλεῖον": "528b2fd0005b",
      "4:μελλόντων": "978080578021",
      "4:μεστά": "ee36947088a9",
      "4:μετιέναι": "edc0a04bba92",
@@ -17402,18 +17406,18 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "49b7ee94",
+   "commit": "49db4222",
    "data": {
     "memorabilia-1.json": "fa82c599b636",
-    "memorabilia-2.json": "46c0466e6dd7",
-    "memorabilia-3.json": "614557cdc897",
-    "memorabilia-4.json": "58756c24f816"
+    "memorabilia-2.json": "6c09cd5c085f",
+    "memorabilia-3.json": "ec0e63cfe961",
+    "memorabilia-4.json": "ad1e1f3ee0c9"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/memorabilia/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 0,
+    "python3 tools/test_ptc.py": 1,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -17427,7 +17431,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "85cd8301c7bd",
+   "log_sha": "86c99e9a4118",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -19511,7 +19515,7 @@
      "1:διαθρύπτω": "f7ab6d80240f",
      "1:διαιτάω": "7ee0a29fedec",
      "1:διακρίνω": "94cc9d30de17",
-     "1:διαλέγω": "9a49290fa4d9",
+     "1:διαλέγω": "349f1152c2f1",
      "1:διαλανθάνω": "d30b49f7727f",
      "1:διαμιμνήσκομαι": "991167aca5a7",
      "1:διαμνημονεύω": "ea934113196b",
@@ -20585,7 +20589,7 @@
      "2:διαιτάω": "7ee0a29fedec",
      "2:διακωλύω": "9e7b6d144f19",
      "2:διαλάμπω": "dea36c983081",
-     "2:διαλέγω": "9a49290fa4d9",
+     "2:διαλέγω": "349f1152c2f1",
      "2:διανύω": "d3a7969b0905",
      "2:διαπονέω": "512804b178bf",
      "2:διαπράσσω": "c68c32f8ce16",
@@ -21724,7 +21728,7 @@
      "3:διαζάω": "c89550bf8816",
      "3:διαζώννυμι": "cecf50235656",
      "3:διαιτάω": "7ee0a29fedec",
-     "3:διαλέγω": "9a49290fa4d9",
+     "3:διαλέγω": "349f1152c2f1",
      "3:διαλαμβάνω": "bd3f175ad953",
      "3:διαλογίζομαι": "ed1082c0a2e1",
      "3:διαμάχομαι": "110389e08f46",
@@ -22948,7 +22952,7 @@
      "4:διαγίγνομαι": "2d5bad1f1479",
      "4:διαγιγνώσκω": "b77e701af884",
      "4:διαθρύπτω": "f7ab6d80240f",
-     "4:διαλέγω": "9a49290fa4d9",
+     "4:διαλέγω": "349f1152c2f1",
      "4:διαλεκτικός": "b277316eb188",
      "4:διαμένω": "3ded898f2c1f",
      "4:διαμαρτάνω": "30cf447ac223",
@@ -23832,9 +23836,9 @@
      "4:ῥᾴδιος": "6dfa190214a6"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
   },
   "A12": {
    "algo": {

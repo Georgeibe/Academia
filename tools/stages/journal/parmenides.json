@@ -2639,7 +2639,7 @@
    "checked": {
     "new_lemmas": 767
    },
-   "commit": "1e88f6e5",
+   "commit": "49db4222",
    "counts": {
     "accepted": 24,
     "fixed": 0,
@@ -2647,9 +2647,9 @@
     "unresolved": 0
    },
    "data": {
-    "parmenides.json": "333341d22376"
+    "parmenides.json": "72c03c719bb4"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-27",
    "decisions_sha": "bf371015874d",
    "evidence": "tools/stages/evidence/parmenides/A08.decisions.tsv",
    "imports": {},
@@ -2671,16 +2671,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "parmenides": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/parmenides/A08/parmenides/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/6ad62af16de8/parmenides/A08/parmenides/new_lemmas.tsv",
        "sha": "d32570b77222"
       }
      },
-     "run_id": "81c0e32f217b",
+     "run_id": "bd06050591ea",
      "sources": {}
     }
    ],
-   "receipt_sha": "7fbcadc845d6",
-   "reports_confirmed": "2026-12-25T22:49:41",
+   "receipt_sha": "81158d84f604",
+   "reports_confirmed": "2026-12-27T18:09:16",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -2825,7 +2825,7 @@
      "καίτοι": "bfdbd8607e05",
      "καθοράω": "a1c0e9718bc3",
      "καινός": "76fa5e08ecbd",
-     "κακός": "f18c2e78bf59",
+     "κακός": "fc843be482f9",
      "καλέω": "146e475405fb",
      "καλός": "a2bb052f9b7b",
      "κατά": "a0a069d87631",
@@ -3399,7 +3399,7 @@
      "ἰσότης": "b1b45713069c",
      "ἰσόω": "cbc64a368856",
      "ἰχνεύω": "722365edcda7",
-     "ἱκανός": "c1ebeac1f2ac",
+     "ἱκανός": "4a38bd0e8a42",
      "ἱππικός": "9681f1fce650",
      "ἱστίον": "e03f588a30fa",
      "ἴσος": "3ce37416e907",
@@ -5278,15 +5278,15 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "49b7ee94",
+   "commit": "49db4222",
    "data": {
-    "parmenides.json": "9b1e6d0f1354"
+    "parmenides.json": "72c03c719bb4"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/parmenides/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 0,
+    "python3 tools/test_ptc.py": 1,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -5300,7 +5300,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "b7288385082f",
+   "log_sha": "e43ae7a14580",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5635,7 +5635,7 @@
      "διαιρέω": "09d9eb115384",
      "διακούω": "5bde7babae44",
      "διακρίνω": "94cc9d30de17",
-     "διαλέγω": "9a49290fa4d9",
+     "διαλέγω": "349f1152c2f1",
      "διαμάχομαι": "110389e08f46",
      "διαμελετάω": "825c78be4e01",
      "διανέμω": "0a7fbc2021de",
@@ -6164,9 +6164,9 @@
      "ῥύπος": "c65d673792e3"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
   },
   "A12": {
    "algo": {

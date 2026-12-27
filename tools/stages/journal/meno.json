@@ -1988,21 +1988,21 @@
    "checked": {
     "new_lemmas": 904
    },
-   "commit": "1e88f6e5",
+   "commit": "49db4222",
    "counts": {
     "accepted": 83,
-    "fixed": 0,
-    "found": 83,
+    "fixed": 2,
+    "found": 85,
     "unresolved": 0
    },
    "data": {
-    "meno.json": "8701019d8730"
+    "meno.json": "2a5682fac0a8"
    },
-   "date": "2026-12-25",
-   "decisions_sha": "69ab1e2447c3",
+   "date": "2026-12-27",
+   "decisions_sha": "8b937100c1a5",
    "evidence": "tools/stages/evidence/meno/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "8a57440b15e6",
+   "items_sha": "87083fe46459",
    "mode": "delta",
    "producers": [
     {
@@ -2020,16 +2020,16 @@
      "program_sha": "7d199232473b",
      "reports": {
       "meno": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/meno/A08/meno/new_lemmas.tsv",
+       "path": "/tmp/anagnosis_stages/6ad62af16de8/meno/A08/meno/new_lemmas.tsv",
        "sha": "6d6ccb867d5c"
       }
      },
-     "run_id": "61ffff28a727",
+     "run_id": "b79071f9160a",
      "sources": {}
     }
    ],
-   "receipt_sha": "0339deab8f77",
-   "reports_confirmed": "2026-12-25T22:49:40",
+   "receipt_sha": "fd3e9a43f721",
+   "reports_confirmed": "2026-12-27T18:09:12",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -2731,7 +2731,7 @@
      "ἄρσην": "865420aee80a",
      "ἄρτι": "a4af5eb31110",
      "ἄρχω": "009b1ed48339",
-     "ἄφοβος": "efcfcb6c2c4b",
+     "ἄφοβος": "a49338ea1c33",
      "ἄφρων": "835c219958f9",
      "ἄχθομαι": "e03cc16ba4d1",
      "ἅλιος": "695c923d666f",
@@ -2881,7 +2881,7 @@
      "ἱέρεια": "8bc8464b7213",
      "ἱερεία": "b89a61176a05",
      "ἱερεύς": "9aaa2cfb7e6a",
-     "ἱκανός": "c1ebeac1f2ac",
+     "ἱκανός": "4a38bd0e8a42",
      "ἱμάτιον": "a17f7aba9cef",
      "ἱππεύς": "94a9187582b1",
      "ἱππικός": "9681f1fce650",
@@ -4557,15 +4557,15 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "49b7ee94",
+   "commit": "49db4222",
    "data": {
-    "meno.json": "c3eacc0febd1"
+    "meno.json": "2a5682fac0a8"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/meno/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 0,
+    "python3 tools/test_ptc.py": 1,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -4579,7 +4579,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "24ee9a38a43b",
+   "log_sha": "1290845157f9",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -4986,7 +4986,7 @@
      "διάμετρος": "16ee9dc0233c",
      "διέρχομαι": "c79f53301acc",
      "διαβιόω": "6253c1850968",
-     "διαλέγω": "9a49290fa4d9",
+     "διαλέγω": "349f1152c2f1",
      "διαλεκτικός": "b277316eb188",
      "διαμάχομαι": "110389e08f46",
      "διαφέρω": "ca56d6d19942",
@@ -5647,9 +5647,9 @@
      "ῥᾴδιος": "6dfa190214a6"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
   },
   "A12": {
    "algo": {
