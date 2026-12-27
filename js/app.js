@@ -1728,10 +1728,11 @@ function lexFind(X, q) {
     const ql = q.toLowerCase().trim(), hits = [];
     const lg = /[\u0400-\u04FF]/.test(ql) ? 'ru' : /[\u10A0-\u10FF]/.test(ql) ? 'ka' : 'en';
     const col = lg === 'ru' ? 4 : lg === 'ka' ? 5 : 3, C = CHDX || {};
+    const full = new RegExp('(^|[^\\p{L}])' + ql.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}])', 'u');   // the whole word first: «храбро» before «храбрость»
     const wb = new RegExp('(^|[^\\p{L}])' + ql.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'u');
     X.h.forEach((h, i) => {
       const g = (h[col] || '').toLowerCase(), c = lg === 'ru' ? (C[h[0]] || '').toLowerCase() : '';
-      if (g.includes(ql)) hits.push([i, wb.test(g) ? 0 : 1]);
+      if (g.includes(ql)) hits.push([i, full.test(g) ? -1 : wb.test(g) ? 0 : 1]);
       else if (c.includes(ql)) hits.push([i, wb.test(c) ? 2 : 3]);
     });
     if (hits.length < 8 && ql.length >= 5) {     // убить -> уби(вать), kill -> kil(l)…: also try the stem
@@ -1777,13 +1778,20 @@ function lexList(q) {
         return `<a class="lexr" href="#lexicon/${encodeURIComponent(h[0])}"><b lang="grc">${esc(h[1] || h[0])}</b> <span>${esc(g || '')}</span>${h[6] ? `<small>${h[6]}×</small>` : ''}</a>`; }).join('');
   });
 }
+// an adverb and the adjective it belongs to (X.a, tools/adverbs.tsv): two entries, each with the way to the other
+const LEXKIN = { ru: ['Наречие от', 'Наречие'], en: ['Adverb of', 'Adverb'], ka: ['ზმნიზედა სიტყვისგან', 'ზმნიზედა'] };
+function lexKin(X, lem) {
+  const K = LEXKIN[S.lang] || LEXKIN.en, A = X.a || {}, at = l => X.h.find(h => h[0] === l), a = h => `<a href="#lexicon/${encodeURIComponent(h[0])}" lang="grc">${esc(h[1] || h[0])}</a>${lexGloss(h) ? ' — ' + esc(lexGloss(h)) : ''}`;
+  const from = A[lem] && at(A[lem]), to = Object.keys(A).filter(k => A[k] === lem).map(at).filter(Boolean);
+  return (from ? `<p class="lexs lexkin"><span class="pth">${esc(K[0])}:</span> ${a(from)}</p>` : '') + (to.length ? `<p class="lexs lexkin"><span class="pth">${esc(K[1])}:</span> ${to.map(a).join('; ')}</p>` : '');
+}
 function lexEntry(X, i) {
   const h = X.h[i], lem = h[0], X0 = LEXT[S.lang] || LEXT.en, lg = S.lang;
   const pos = h[2] ? ((LEXPOS[lg] || {})[h[2]] || h[2]) : '';
   $('lent').innerHTML = `<article class="lexe">
     <h2 lang="grc">${esc(h[1] || lem)}</h2>
     <p class="lexm">${pos ? `<span class="lexpos">${esc(pos)}</span> · ` : ''}${esc(X0.times(h[6]))}</p>
-    ${lexGloss(h) ? `<p class="lexg">${esc(lexGloss(h))}</p>` : ''}
+    ${lexGloss(h) ? `<p class="lexg">${esc(lexGloss(h))}</p>` : ''}${lexKin(X, lem)}
     <div id="lchd"></div><div id="lwsm" class="lexs"></div><div id="lkrs" class="lexs"></div><div id="llsj"></div><div id="lnoun"></div><div id="lgov"></div><div id="lex"></div></article>`;
   if (h[2] === 'adjective' || h[2] === 'adverb' || /pronoun/.test(h[2] || '')) Promise.all([loadAdjPro(lem), loadDegs()]).then(([{ a, pron }, G]) => {
     const dg = !pron && (G.deg[lem] || G.adv[lem]); if (!a && !dg || h[2] === 'adverb' && !dg || !$('lnoun')) return;
@@ -1805,8 +1813,8 @@ function lexEntry(X, i) {
       `<div class="govr">${r[4] ? `<b lang="grc">${esc(r[4])}</b> ` : ''}<span class="gc ${govCls(r[0])}">${esc(govLabel(r[0], GX))}</span> ${itl(r[k] || r[2])}` +
       (r[5] ? `<div class="gove"><span lang="grc">${esc(r[5])}</span> — <a class="lexa" href="#${esc(r[7])}">${esc(r[6])}</a></div>` : '') + '</div>').join('') + '</section>';
   });
-  if (h[2] !== 'verb') return;
-  loadVerb(lem).then(V => {
+  if (h[2] !== 'verb' && !(X.a || {})[lem]) return;
+  if (h[2] === 'verb') loadVerb(lem).then(V => {
     if (!V || !$('lnoun')) return;
     VST.lvb = { V, lem, gl: lexGloss(h), form: null, ...vbSel(V, '') };
     $('lnoun').innerHTML = `<section class="lexgov lexnoun lexverb"><h3>${esc((VPL[S.lang] || VPL.en).h)}</h3><div id="lvb">${parBoxHTML('lvb')}</div></section>`;

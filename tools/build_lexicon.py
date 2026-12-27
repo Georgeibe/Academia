@@ -4,7 +4,11 @@
 data/lexicon.json  = {"h": [[lemma, display, pos, en, ru, ka, count, main?], ...],   headwords (sorted); main = main
                                                                          dictionary entry of a morphological lemma
                       "f": {plain_form: [headword idx, ...]}}                  inflected forms seen in the texts
-data/lexex.json    = {lemma: [[hash, label, before, form, after], ...]}        examples for verbs from the site's texts
+                      "a": {adverb: adjective}}                                adverbs whose cards belong to an adjective
+data/lexex.json    = {lemma: [[hash, label, before, form, after], ...]}        examples for verbs and those adverbs from the site's texts
+
+An adverb such as ἀνδρείως has the card of ἀνδρεῖος in the texts (parse "adverb"), and that stays so. Here it is a headword of its
+own, with meanings from tools/adverbs.tsv, so that a reader finds it by a form, by «храбро», "bravely" or „მამაცურად“.
 
 Meanings (Cherny, LSJ) and verb government are read by the page from data/chdict.json,
 data/lsj.json and data/gov.json, the same files the word card uses.
@@ -51,6 +55,13 @@ def sentence(txt, i, j):
         post = post[:k] + ' …' if k > 0 else post
     return pre, post
 
+
+ADV = defaultdict(list)          # lemma of the card -> [(plain adverb, headword, en, ru, ka)]
+for l in open(os.path.join(here, 'adverbs.tsv'), encoding='utf-8'):
+    if l.strip() and l[0] != '#':
+        c = l.rstrip('\n').split('\t')
+        ADV[c[0]].append((plain(c[1]), c[1], *c[2:5]))
+FROM, ADVN = {}, defaultdict(int)   # adverb headword -> adjective; its words in the texts that are filed under the adjective
 
 heads = {}                       # lemma -> [display, pos, en, ru, ka, count]
 MAIN, MAINCNT = {}, {}           # morphological lemma -> main dictionary entry; main entry -> words counted under it
@@ -101,7 +112,14 @@ for stem, tid, book, lab, authored in TEXTS:
                 if i < 0:
                     continue
                 cur = i + len(f)
-                if L[w[1]][2] != 'verb':
+                if P[w[2]][0].startswith('adverb') and L[w[1]][0] in ADV and L[w[1]][2] != 'adverb':
+                    own = [a[1] for a in ADV[L[w[1]][0]] if a[0] == plain(f)]
+                    # a comparative or superlative leads to every adverb of its adjective (θᾶττον: ταχέως, ταχύ)
+                    for a in own or ([a[1] for a in ADV[L[w[1]][0]]] if '(' in P[w[2]][0] else []):
+                        forms[plain(f)].add(a)
+                    if not own: continue
+                    lem = own[0]; ADVN[lem] += 1
+                elif L[w[1]][2] != 'verb':
                     continue
                 pre, post = sentence(txt, i, cur)
                 ex = [hsh, label, pre, f, post]
@@ -130,6 +148,23 @@ for fn in ('chdict', 'lsj'):
 for lem in json.load(open(os.path.join(here, 'lemma_merge.json'), encoding='utf-8')):   # spelling duplicates merged into one lemma
     if heads.get(lem, [0] * 6)[5] == 0:
         heads.pop(lem, None)
+
+# adverbs filed under an adjective: a headword of their own; one that has a headword already keeps its meanings
+KEY = {}
+for adj, L_ in ADV.items():
+    if adj not in heads: raise SystemExit(f'adverbs.tsv: no lemma {adj}')
+    for _, a, en, ru, ka in L_:
+        h = heads.get(a)
+        k = a if h is None or h[1] in ('', 'adverb') else a + ' (adv.)'       # εὐθύς is also the adjective itself
+        KEY[a] = k
+        if h is None or h[1] != 'adverb': heads[k] = [a, 'adverb', en, ru, ka, 0]
+        heads[k][5] += ADVN[a]
+        if k != adj: FROM[k] = adj
+        if k != a:
+            for ls in forms.values():
+                if a in ls and ADVN[a] and adj in ls: ls.add(k)
+for a, k in KEY.items():
+    if k != a and a in cands: cands[k] = cands.pop(a)
 
 # one vocabulary: a main entry counts the forms filed under its morphological lemmas too
 for m, c in MAINCNT.items():
@@ -166,7 +201,7 @@ for lem, by in cands.items():
                 ex = u.pop(k)[1]; used.add(ex[3]); out.append(ex)
     EX[lem] = out
 
-json.dump({'h': H, 'f': F}, open(os.path.join(DATA, 'lexicon.json'), 'w', encoding='utf-8'),
+json.dump({'h': H, 'f': F, 'a': FROM}, open(os.path.join(DATA, 'lexicon.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 json.dump(EX, open(os.path.join(DATA, 'lexex.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))

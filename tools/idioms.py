@@ -9,7 +9,7 @@ full match), suffix '?' = optional. Mode 'seq' = in this order with at most `gap
 neighbours; 'bag' = in any order within `win` consecutive words. Never across a sentence end.
 """
 import json, glob, os, re, sys, unicodedata as ud
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import echo_uses, epi_uses
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import echo_uses, read_uses
 
 here = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(here, '..', 'data')
@@ -57,8 +57,9 @@ ID = {
    '«как можно …»: ὡς τάχιστα — как можно скорее, ὡς πλεῖστοι — как можно больше', '“as … as possible”: ὡς τάχιστα — as fast as possible', '«რაც შეიძლება …»: ὡς τάχιστα — რაც შეიძლება სწრაფად'),
  'hos_acc': ('seq', 0, ['A:ὡς', 'P'], 'ὡς + вин. п. (о лице)',
    'к (кому-л.) — только с лицами, после глаголов движения: ὡς βασιλέα — к царю', 'to (a person), only with persons, after verbs of motion: ὡς βασιλέα - to the king', 'ვინმესთან (მხოლოდ პირებზე, მოძრაობის ზმნებთან): ὡς βασιλέα - მეფესთან'),
+ # in Plato and Xenophon from tools/oichomai_uses.tsv (tools/read_uses.py); the pattern serves the study texts
  'oichetai_ptc': ('bag', 3, ['L:οἴχομαι', 'Q'], 'οἴχομαι + причастие (ᾤχετο ἀπιών)',
-   'поспешно (сразу) уйти, умчаться; действие передаёт причастие, οἴχομαι — «и был таков»: ᾤχετο ἀπιών — ушёл прочь, ᾤχετο ἀπελαύνων — ускакал', 'be off, be gone (doing): the participle gives the action, οἴχομαι adds “and was gone”: ᾤχετο ἀπιών - he was off, ᾤχετο ἀπελαύνων - he rode off', 'წავიდა და გაქრა; მოქმედებას მიმღეობა გადმოსცემს: ᾤχετο ἀπιών - წავიდა, ᾤχετο ἀπελαύνων - გაჭენდა'),
+   'уйти прочь, умчаться, скрыться: главную мысль несёт причастие, οἴχομαι добавляет «прочь, и был таков»: ᾤχετο ἀπιών — ушёл прочь, ᾤχετο ἀπελαύνων — ускакал, ᾤχετο ἀποδράς — тайком бежал, ᾤχετο ἄγων — увёл с собой', 'be off, be gone (doing): the participle carries the main idea, οἴχομαι adds “off, away, and was gone”: ᾤχετο ἀπιών - he was off, ᾤχετο ἀπελαύνων - he rode off, ᾤχετο ἀποδράς - he stole away, ᾤχετο ἄγων - he took (him) off with him', 'წავიდა და გაქრა: მთავარ აზრს მიმღეობა გადმოსცემს, οἴχομαι უმატებს „შორს, და გაქრა“: ᾤχετο ἀπιών — წავიდა, ᾤχετο ἀπελαύνων — გაჭენდა, ᾤχετο ἀποδράς — მალულად გაიქცა, ᾤχετο ἄγων — თან წაიყვანა'),
  'ten_tachisten': ('seq', 0, ['F:την', 'F:ταχιστην'], 'τὴν ταχίστην (ὁδόν)',
    'кратчайшим путём, как можно скорее', 'by the quickest way, as fast as possible', 'უმოკლესი გზით, რაც შეიძლება სწრაფად'),
  'ou_monon': ('seq', 12, ['F:ου|ουκ|ουχ|μη', 'F:μονον', 'F:αλλα|αλλ', 'F:και'], 'οὐ μόνον … ἀλλὰ καί',
@@ -197,7 +198,7 @@ ID = {
    'ἔχω с причастием, возможны два понимания. 1) ἔχω сохраняет своё значение, причастие говорит, как или после чего: «захватили и держим» (это понимание вероятнее). 2) Описательный перфект, одна глагольная мысль: «захватили». Само предложение не решает',
    'ἔχω with a participle, two readings are possible. 1) ἔχω keeps its own force and the participle says how or after what: “we have seized and hold” (the more likely one). 2) A periphrastic perfect, one verbal idea: “we have seized”. The sentence itself does not decide',
    'ἔχω მიმღეობასთან, შესაძლებელია ორი გაგება. 1) ἔχω ინარჩუნებს საკუთარ მნიშვნელობას, მიმღეობა ამბობს, როგორ ან რის შემდეგ: „ჩავიგდეთ და გვიჭირავს“ (ეს გაგება უფრო სავარაუდოა). 2) აღწერითი პერფექტი, ერთი ზმნური აზრი: „ჩავიგდეთ“. თავად წინადადება არ წყვეტს'),
- # ἐπί + accusative "against": placed by hand from tools/epi_uses.tsv, in Plato and Xenophon. Smyth 1689.3 d; Middle Liddell s.v. ἐπί
+ # ἐπί + accusative "against": placed by hand from tools/epi_uses.tsv (tools/read_uses.py), in Plato and Xenophon. Smyth 1689.3 d; Middle Liddell s.v. ἐπί
  'epi_hostile': (None, 0, [], 'ἰέναι (ἥκειν, πορεύεσθαι …) ἐπί τινα',
    'идти, выступить против кого-л., напасть на кого-л.: ἐπί с винительным здесь значит «против, на». ἥκειν ἐπὶ τοὺς πολεμίους — выступить против неприятеля, напасть на него. Сам глагол значит только «идти, прийти» (вести, послать, собраться …); враждебный смысл дают ἐπί и контекст. В другом контексте ἐπί с винительным — просто «к, на (куда)»',
    'go, march against sb., attack sb.: ἐπί with the accusative means “against” here. ἥκειν ἐπὶ τοὺς πολεμίους - march against the enemy, attack him. The verb itself means only “go, come” (lead, send, band together …); the hostile sense comes from ἐπί and the context. Elsewhere ἐπί with the accusative is simply “to, towards”',
@@ -280,7 +281,7 @@ def find(toks):
                     if max(chain) - min(chain) <= gap: res.append((sorted(chain), key))
     return res
 
-ECHO = echo_uses.lines(); EPI = epi_uses.lines()
+ECHO = echo_uses.lines(); READ = [(u, u.lines()) for u in read_uses.USES]
 total = {}
 for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
     try:
@@ -327,7 +328,7 @@ for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
                 out.append([[sent[c]['i'] for c in chain], key])
             s = i + 1
     t = os.path.basename(f)[:-5]
-    if t in echo_uses.TEXTS: out = [m for m in out if m[1] not in echo_uses.OLD] + echo_uses.marks(t, d, ECHO) + epi_uses.marks(t, d, EPI)
+    if t in echo_uses.TEXTS: out = [m for m in out if m[1] not in echo_uses.OLD | read_uses.IDS] + echo_uses.marks(t, d, ECHO) + [m for u, rows in READ for m in read_uses.marks(u, t, d, rows)]
     # drop matches fully contained in a longer one of another idiom
     out.sort(key=lambda x: -len(x[0]))
     keep = []

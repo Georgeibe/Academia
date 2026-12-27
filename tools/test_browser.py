@@ -156,6 +156,27 @@ async def click_word(pg, form, nth=0):
       const e = els[n]; if (!e) return 0; e.scrollIntoView({block: 'center'}); e.click(); return +e.dataset.i }""", [form, nth])
     await pg.wait_for_timeout(700); return i
 
+async def adverbs(pg, F):
+    """The lexicon finds an adverb of its own by Greek, Latin letters, Russian, English and Georgian, whatever the language of the interface; the entry shows examples and the way to the adjective, which shows the way back."""
+    for lang in ('ru', 'en', 'ka'):
+        await pg.goto(BASE); await pg.wait_for_selector(f'.lang button[data-lang={lang}]', timeout=10000); await pg.locator(f'.lang button[data-lang={lang}]').click(); await pg.goto(BASE + '#lexicon'); await pg.wait_for_selector('#lq', timeout=10000)
+        for q, want, top in (('храбро', 'ἀνδρείως', 3), ('bravely', 'ἀνδρείως', 3), ('მამაცურად', 'ἀνδρείως', 3), ('ἀνδρείως', 'ἀνδρείως', 2), ('ανδρειως', 'ἀνδρείως', 2), ('andreios', 'ἀνδρείως', 3), ('храбрый', 'ἀνδρεῖος, α, ον', 3), ('справедливо', 'δικαίως', 4), ('θᾶττον', 'ταχέως', 4), ('σαφέστερον', 'σαφῶς', 2), ('εὐθύς', 'εὐθύς', 2)):
+            await pg.fill('#lq', q)
+            try: await pg.wait_for_function("([q, w]) => document.getElementById('lq').value === q && [...document.querySelectorAll('#lres .lexr b')].some(b => b.textContent === w)", arg=[q, want], timeout=6000)
+            except Exception: F(f'lexicon ({lang}): {q} does not find {want}: {(await pg.locator("#lres .lexr b").all_inner_texts())[:5]}'); continue
+            got = await pg.locator('#lres .lexr b').all_inner_texts()
+            if want not in got[:top]: F(f'lexicon ({lang}): {q}: {want} is only number {got.index(want) + 1}: {got[:5]}')
+        await pg.goto(BASE + '#lexicon/ἀνδρείως'); await pg.wait_for_selector('#lex .lexex', timeout=10000); box = await pg.locator('#lent').inner_text()
+        if 'ἀνδρεῖος' not in await pg.locator('#lent .lexkin').inner_text() or 'La. ' not in box and 'Tht. ' not in box: F(f'lexicon ({lang}): the entry of ἀνδρείως {box[:200]!r}')
+        await pg.locator('#lent .lexkin a').click(); await pg.wait_for_function("document.querySelector('#lent h2').textContent.startsWith('ἀνδρεῖος')", timeout=6000)
+        if 'ἀνδρείως' not in await pg.locator('#lent .lexkin').inner_text(): F(f'lexicon ({lang}): ἀνδρεῖος does not lead to ἀνδρείως')
+        if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'lexicon ({lang}): wider than the screen')
+    await pg.goto(BASE); await pg.wait_for_selector('.lang button[data-lang=en]'); await pg.locator('.lang button[data-lang=en]').click()
+    await pg.goto(BASE + '#laches-194'); await pg.wait_for_selector('#text .w')      # the card of the text is what it was
+    if not await click_word(pg, 'ἀνδρείως'): F('La. 194: ἀνδρείως not found')
+    elif not (await pg.locator('#lem').inner_text()).startswith('ἀνδρεῖος') or 'adverb' not in await pg.locator('#ps').inner_text(): F('La. 194 ἀνδρείως: the card has another lemma or parse')
+    await pg.keyboard.press('Escape')
+
 async def verb_cells(pg, F):
     """The table marks the one cell the parse of the card names (An. 6.3.25: ἀπῆλθον 3rd plural, not the 1st singular as well), in the table of the morphological lemma (ἀπῇσαν: ἄπειμι (εἶμι),
     the table of ἀπέρχομαι one tap away); a verb of motion with ἐπί "against" keeps its meaning, and the construction is explained beside it."""
@@ -542,7 +563,7 @@ async def features(b, vw, name):
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the paradigm is wider than the screen')
         await pg.screenshot(path=f'/tmp/w4/eimi_{vw[0]}_{word}.png') if os.environ.get('SHOT') else None
         await pg.keyboard.press('Escape')
-    await verb_cells(pg, F)
+    await verb_cells(pg, F); await adverbs(pg, F)
     await pg.goto(BASE + '#anabasis-1-1'); await pg.wait_for_selector('#text .w')      # the text remembers its page: back to the first
     # a hand annotation that was also read by AI shows both, and stays a hand annotation
     await pg.goto(BASE + '#crito-43'); await pg.wait_for_selector('#text .w'); D_ = json.load(open(os.path.join(ROOT, 'data/crito.json'), encoding='utf8')); i_ = D_['Q'].index('m')
@@ -897,6 +918,8 @@ async def main():
         for vw, name in (((430, 900), 'phone'), ((1280, 900), 'desktop')):
             try:
                 if os.environ.get('ONLY_RULER'): await ruler(b, vw, name); await ruler_touch(b, vw, name); await vase_translation(b, vw, name); continue
+                if os.environ.get('ONLY_LEX'):
+                    ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}); pg = await ctx.new_page(); await adverbs(pg, lambda m: fails.append(f'{name} {m}')); await ctx.close(); continue
                 if os.environ.get('ONLY_CELLS'):
                     ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}); pg = await ctx.new_page(); await verb_cells(pg, lambda m: fails.append(f'{name} {m}')); await ctx.close(); continue
                 if os.environ.get('ONLY_VASE'): await vase_switch(b, vw, name); await vase_translation(b, vw, name); continue
