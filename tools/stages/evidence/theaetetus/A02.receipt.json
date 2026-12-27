@@ -1,16 +1,16 @@
 {
- "commit": "d961cd12",
+ "commit": "7a040ff3",
  "data": {
-  "theaetetus.json": "67dc4bb0727c"
+  "theaetetus.json": "bf42b2836134"
  },
- "date": "2026-12-23",
- "items_sha": "b6d76489e08e",
+ "date": "2026-12-27",
+ "items_sha": "6b31f1c52f04",
  "mode": "delta",
  "producers": [
   {
    "checked": 343,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/eaf8ba94502a/theaetetus/A02/theaetetus/mtp theaetetus"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/mtp theaetetus"
    ],
    "error": "",
    "exit": 0,
@@ -23,23 +23,23 @@
    "parts": {
     "theaetetus": {
      "checked": 343,
-     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/eaf8ba94502a/theaetetus/A02/theaetetus/mtp theaetetus",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/mtp theaetetus",
+     "date": "2026-12-27",
      "exit": 0,
      "expected": 343,
-     "key": "23e9350723dd",
-     "log_sha": "6e96de27dc41"
+     "key": "b42b25328bd7",
+     "log_sha": "88f77c516279"
     }
    },
    "program": "tools/eval/mtp_corpus_compare.py",
    "program_sha": "c465c1c543ec",
    "reports": {
     "theaetetus": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/theaetetus/A02/theaetetus/mtp/diffs.tsv",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/mtp/diffs.tsv",
      "sha": "2ee42036b38d"
     }
    },
-   "run_id": "33ff36c6cc10",
+   "run_id": "c220b453ec6c",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -49,7 +49,7 @@
   {
    "checked": 22521,
    "cmd": [
-    "python3 tools/burnet_compare.py theaetetus /tmp/gt/canonical-greekLit/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/theaetetus/A02/theaetetus/burnet"
+    "python3 tools/burnet_compare.py theaetetus /tmp/gt/canonical-greekLit/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/burnet"
    ],
    "error": "",
    "exit": 0,
@@ -62,8 +62,8 @@
    "parts": {
     "theaetetus": {
      "checked": 22521,
-     "cmd": "python3 tools/burnet_compare.py theaetetus /tmp/gt/canonical-greekLit/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/theaetetus/A02/theaetetus/burnet",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/burnet_compare.py theaetetus /tmp/gt/canonical-greekLit/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml /tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/burnet",
+     "date": "2026-12-27",
      "exit": 0,
      "expected": 22521,
      "key": null,
@@ -74,11 +74,11 @@
    "program_sha": "766f0df9873f",
    "reports": {
     "theaetetus": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/theaetetus/A02/theaetetus/burnet.tsv",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/theaetetus/A02/theaetetus/burnet.tsv",
      "sha": "0a19cb379151"
     }
    },
-   "run_id": "33ff36c6cc10",
+   "run_id": "c220b453ec6c",
    "sources": {
     "perseus_grc": {
      "sha": "b1457d6fe4b3"
@@ -86,7 +86,7 @@
    }
   }
  ],
- "run_id": "33ff36c6cc10",
+ "run_id": "c220b453ec6c",
  "snapshot": {
   "greek": {
    "142.1": "d68785d7f1c4",
@@ -297,7 +297,7 @@
    "183.2": "c6801031d984",
    "183.3": "1b334c8a87d7",
    "183.4": "e99db8c60f3e",
-   "183.5": "40e2cc1fe0e4",
+   "183.5": "c50fba9224aa",
    "184.1": "ad68676fc965",
    "184.2": "a6b4768d9446",
    "184.3": "d3bb58600e20",

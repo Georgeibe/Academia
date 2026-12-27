@@ -1,10 +1,10 @@
 {
- "commit": "e22dd0a",
+ "commit": "7a040ff3",
  "data": {
-  "theaetetus.json": "bddde8fb187c"
+  "theaetetus.json": "bf42b2836134"
  },
- "date": "2026-12-22",
- "items_sha": "b6d76489e08e",
+ "date": "2026-12-27",
+ "items_sha": "6b31f1c52f04",
  "mode": "delta",
  "producers": [
   {
@@ -16,16 +16,31 @@
    "exit": 0,
    "expected": 343,
    "found": 32,
+   "imports": {
+    "tools/eval/mtp_corpus_compare.py": "c465c1c543ec",
+    "tools/eval/mtp_critical_signs.py": "27e5dcae908d"
+   },
    "name": "signs",
+   "parts": {
+    "theaetetus": {
+     "checked": 343,
+     "cmd": "python3 tools/eval/mtp_critical_signs.py /tmp/mtp2/src/plato-greek.json",
+     "date": "2026-12-27",
+     "exit": 0,
+     "expected": 343,
+     "key": null,
+     "log_sha": "c1bbf2590ab2"
+    }
+   },
    "program": "tools/eval/mtp_critical_signs.py",
    "program_sha": "27e5dcae908d",
    "reports": {
     "theaetetus": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/theaetetus/A03/theaetetus/signs.log",
-     "sha": "a154e812bb67"
+     "path": "/tmp/anagnosis_stages/519acd69a40f/theaetetus/A03/theaetetus/signs.log",
+     "sha": "c1bbf2590ab2"
     }
    },
-   "run_id": "87cdb0f292c6",
+   "run_id": "de8b7c085206",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -33,7 +48,7 @@
    }
   }
  ],
- "run_id": "87cdb0f292c6",
+ "run_id": "de8b7c085206",
  "snapshot": {
   "greek": {
    "142.1": "d68785d7f1c4",
@@ -244,7 +259,7 @@
    "183.2": "c6801031d984",
    "183.3": "1b334c8a87d7",
    "183.4": "e99db8c60f3e",
-   "183.5": "40e2cc1fe0e4",
+   "183.5": "c50fba9224aa",
    "184.1": "ad68676fc965",
    "184.2": "a6b4768d9446",
    "184.3": "d3bb58600e20",

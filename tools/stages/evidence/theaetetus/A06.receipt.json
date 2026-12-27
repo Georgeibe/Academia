@@ -1,16 +1,16 @@
 {
- "commit": "d7925617",
+ "commit": "7a040ff3",
  "data": {
-  "theaetetus.json": "bfadc8700a5a"
+  "theaetetus.json": "bf42b2836134"
  },
- "date": "2026-12-25",
- "items_sha": "08e00e047a30",
+ "date": "2026-12-27",
+ "items_sha": "e811d183df29",
  "mode": "delta",
  "producers": [
   {
    "checked": 22752,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/theaetetus.json /tmp/anagnosis_stages/371493dc878c/theaetetus/A06/theaetetus/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/theaetetus.json /tmp/anagnosis_stages/519acd69a40f/theaetetus/A06/theaetetus/morph.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -23,11 +23,11 @@
    "parts": {
     "theaetetus": {
      "checked": 22752,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/theaetetus.json /tmp/anagnosis_stages/371493dc878c/theaetetus/A06/theaetetus/morph.tsv",
-     "date": "2026-12-25",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/theaetetus.json /tmp/anagnosis_stages/519acd69a40f/theaetetus/A06/theaetetus/morph.tsv",
+     "date": "2026-12-27",
      "exit": 0,
      "expected": 22752,
-     "key": "d5bfdd82acac",
+     "key": "1c85ee3ab1c9",
      "log_sha": "9791737c2523"
     }
    },
@@ -35,21 +35,21 @@
    "program_sha": "513eea9446d2",
    "reports": {
     "theaetetus": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/theaetetus/A06/theaetetus/morph.tsv",
-     "sha": "12018e6c7ca6"
+     "path": "/tmp/anagnosis_stages/519acd69a40f/theaetetus/A06/theaetetus/morph.tsv",
+     "sha": "47e9eacbf7a7"
     }
    },
-   "run_id": "a260fff1cf34",
+   "run_id": "e0f3b806ff1b",
    "sources": {
     "morpheus": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     }
    }
   },
   {
    "checked": 22752,
    "cmd": [
-    "LEMSIX_TEXTS=theaetetus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/theaetetus/A06/theaetetus/lem.tsv && LEMSIX_TEXTS=theaetetus LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/theaetetus/A06/theaetetus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/theaetetus/A06/theaetetus/lem.tsv /tmp/anagnosis_stages/371493dc878c/theaetetus/A06/theaetetus/lem_flagged.tsv"
+    "LEMSIX_TEXTS=theaetetus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/519acd69a40f/theaetetus/A06/theaetetus/lem.tsv && LEMSIX_TEXTS=theaetetus LEMSIX_COVERAGE=/tmp/anagnosis_stages/519acd69a40f/theaetetus/A06/theaetetus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/519acd69a40f/theaetetus/A06/theaetetus/lem.tsv /tmp/anagnosis_stages/519acd69a40f/theaetetus/A06/theaetetus/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -63,34 +63,34 @@
    "parts": {
     "theaetetus": {
      "checked": 22752,
-     "cmd": "LEMSIX_TEXTS=theaetetus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/theaetetus/A06/theaetetus/lem.tsv && LEMSIX_TEXTS=theaetetus LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/theaetetus/A06/theaetetus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/theaetetus/A06/theaetetus/lem.tsv /tmp/anagnosis_stages/371493dc878c/theaetetus/A06/theaetetus/lem_flagged.tsv",
-     "date": "2026-12-25",
+     "cmd": "LEMSIX_TEXTS=theaetetus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/519acd69a40f/theaetetus/A06/theaetetus/lem.tsv && LEMSIX_TEXTS=theaetetus LEMSIX_COVERAGE=/tmp/anagnosis_stages/519acd69a40f/theaetetus/A06/theaetetus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/519acd69a40f/theaetetus/A06/theaetetus/lem.tsv /tmp/anagnosis_stages/519acd69a40f/theaetetus/A06/theaetetus/lem_flagged.tsv",
+     "date": "2026-12-27",
      "exit": 0,
      "expected": 22752,
-     "key": "2d61543110a4",
-     "log_sha": "72550c8d613e"
+     "key": "83319d0bb771",
+     "log_sha": "03dce6972aa7"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "4cfdb9b700de",
    "reports": {
     "theaetetus": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/theaetetus/A06/theaetetus/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/theaetetus/A06/theaetetus/lem_flagged.tsv",
      "sha": "13ca3c49fc37"
     }
    },
-   "run_id": "a260fff1cf34",
+   "run_id": "e0f3b806ff1b",
    "sources": {
     "lemming_db": {
-     "sha": "8c2d65794591"
+     "sha": "f6e8355b6363"
     },
     "morpheus": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     }
    }
   }
  ],
- "run_id": "a260fff1cf34",
+ "run_id": "e0f3b806ff1b",
  "snapshot": {
   "cards": {
    "142.1": "1ec3cc5be7af",
@@ -301,7 +301,7 @@
    "183.2": "ab176073fbde",
    "183.3": "baa7f6a1e1ba",
    "183.4": "9812ef81571f",
-   "183.5": "7e55b63db502",
+   "183.5": "981aa902a52e",
    "184.1": "f4ba7033c2a3",
    "184.2": "c0ab979d843a",
    "184.3": "0649958f4168",

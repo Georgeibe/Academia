@@ -1,10 +1,10 @@
 {
- "commit": "fad5ab3",
+ "commit": "7a040ff3",
  "data": {
-  "phaedrus.json": "91e069691332"
+  "phaedrus.json": "7f748e23252f"
  },
- "date": "2026-12-22",
- "items_sha": "63b48ff0cdbb",
+ "date": "2026-12-27",
+ "items_sha": "81b105b390a2",
  "mode": "delta",
  "producers": [
   {
@@ -16,16 +16,31 @@
    "exit": 0,
    "expected": 261,
    "found": 26,
+   "imports": {
+    "tools/eval/mtp_corpus_compare.py": "c465c1c543ec",
+    "tools/eval/mtp_critical_signs.py": "27e5dcae908d"
+   },
    "name": "signs",
+   "parts": {
+    "phaedrus": {
+     "checked": 261,
+     "cmd": "python3 tools/eval/mtp_critical_signs.py /tmp/mtp2/src/plato-greek.json",
+     "date": "2026-12-27",
+     "exit": 0,
+     "expected": 261,
+     "key": null,
+     "log_sha": "c1bbf2590ab2"
+    }
+   },
    "program": "tools/eval/mtp_critical_signs.py",
    "program_sha": "27e5dcae908d",
    "reports": {
     "phaedrus": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/phaedrus/A03/phaedrus/signs.log",
-     "sha": "3f5398c8d6e6"
+     "path": "/tmp/anagnosis_stages/519acd69a40f/phaedrus/A03/phaedrus/signs.log",
+     "sha": "c1bbf2590ab2"
     }
    },
-   "run_id": "cc3968ae1ca9",
+   "run_id": "b9ba0334f5b6",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -33,7 +48,7 @@
    }
   }
  ],
- "run_id": "cc3968ae1ca9",
+ "run_id": "b9ba0334f5b6",
  "snapshot": {
   "greek": {
    "227.1": "f03f5310f17e",
@@ -226,7 +241,7 @@
    "264.4": "bfd6425501f1",
    "264.5": "a0fc4377f7e2",
    "265.1": "95eb8896e938",
-   "265.2": "4fd56a117351",
+   "265.2": "ced0e9f1fb3c",
    "265.3": "1c98f2bd2cb9",
    "265.4": "26b436e32efa",
    "265.5": "7a44b092e4b1",

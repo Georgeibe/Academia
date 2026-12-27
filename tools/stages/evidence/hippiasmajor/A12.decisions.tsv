@@ -219,3 +219,13 @@ chg:cards:282.5:6455b3435e88	accepted		cards changed after the readings; every w
 chg:roles:282.5:4ee01dc36cad	accepted		members changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	dafcd109b9b8	e3b0c44298fc	ab4fa681ca0d
 chg:cards:286.4:ab69655f469e	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	917e8a3d6d77	e3b0c44298fc	ab4fa681ca0d
 chg:cards:297.4:11c9a6a823ee	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	c1f098cf7a7f	e3b0c44298fc	ab4fa681ca0d
+chg:roles:288.5:48034fb9b110	fixed	tools/role_fixes.tsv:hippiasmajor|288.5|ὂν#1|	καλὸν ὂν … εἶναι: agrees with the subject left out	adb107752e16	e3b0c44298fc	5df17e9b6843
+chg:roles:290.1:865f54420e06	fixed	tools/role_fixes.tsv:hippiasmajor|290.1|ἀγαθὸν|	attribute of δημιουργὸν	e1c149b194a4	e3b0c44298fc	5df17e9b6843
+chg:roles:297.4:1572ead4a908	fixed	tools/role_fixes.tsv:hippiasmajor|297.4|ἕκαστον|	ἓν ἕκαστον: second subject	94428baee141	e3b0c44298fc	5df17e9b6843
+chg:roles:297.5:3f3f29f7a47d	fixed	tools/role_fixes.tsv:hippiasmajor|297.5|ἡδονάς|	πάσας τὰς ἡδονάς: second subject, denied	ecc1713df8a9	e3b0c44298fc	5df17e9b6843
+chg:roles:302.3:82075a18028b	fixed	tools/role_fixes.tsv:hippiasmajor|302.3|ἀμφοτέρας|	with αὐτὰς	54fdf6f1cb5a	e3b0c44298fc	5df17e9b6843
+chg:roles:303.2:2c89a53f67ae	fixed	tools/role_fixes.tsv:hippiasmajor|303.2|ἑκάτερα|	object of κωλύει, as συναμφότερα	608f6473d98f	e3b0c44298fc	5df17e9b6843
+chg:roles:303.3:daa73adc51b4	fixed	tools/role_fixes.tsv:hippiasmajor|303.3|ἀμφοτέρους#1|	with ἡμᾶς	1ad4ba2fcdb9	e3b0c44298fc	5df17e9b6843
+chg:roles:304.2:20bdc0a4720c	fixed	tools/role_fixes.tsv:hippiasmajor|304.2|σμικρολογίας|	χαίρειν ἐάσαντα τὰς σμικρολογίας: subject of χαίρειν	275db42c4e83	e3b0c44298fc	5df17e9b6843
+chg:cards:293.2:dc36b62ac873	fixed	tools/token_fixes.tsv:hippiasmajor|293.2|τὸ#1|	τὸ … ταφῆναι αἰσχρὸν εἶναι is the subject of δοκεῖ: nominative	f96e9e05f3c1	e3b0c44298fc	5df17e9b6843
+chg:cards:293.3:c3a55c86630d	fixed	tools/token_fixes.tsv:hippiasmajor|293.3|αἰσχρὸν|	predicate of τὸ ταφῆναι with δοκεῖ: nominative	407591e3214c	e3b0c44298fc	5df17e9b6843

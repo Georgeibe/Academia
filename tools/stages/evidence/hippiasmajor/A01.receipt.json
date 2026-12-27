@@ -1,9 +1,9 @@
 {
- "commit": "fad5ab3",
+ "commit": "7a040ff3",
  "data": {
-  "hippiasmajor.json": "f6c391c17538"
+  "hippiasmajor.json": "45f177f8b738"
  },
- "date": "2026-12-22",
+ "date": "2026-12-27",
  "items_sha": "9036fe1dc682",
  "mode": "delta",
  "producers": [
@@ -17,15 +17,16 @@
    "expected": 8500,
    "found": 27,
    "name": "align",
+   "parts": {},
    "program": "tools/stages.py:align_glaux",
    "program_sha": "8870b89dcecd",
    "reports": {
     "hippiasmajor": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/hippiasmajor/A01/hippiasmajor/align.tsv",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/hippiasmajor/A01/hippiasmajor/align.tsv",
      "sha": "69422178cb7f"
     }
    },
-   "run_id": "90f7ba9c7c3d",
+   "run_id": "a441885b9b35",
    "sources": {
     "glaux_dir": {
      "sha": "5c93e81aeb1d"
@@ -33,7 +34,7 @@
    }
   }
  ],
- "run_id": "90f7ba9c7c3d",
+ "run_id": "a441885b9b35",
  "snapshot": {
   "greek": {
    "281.1": "22e8fd1ca01b",

@@ -1,10 +1,10 @@
 {
- "commit": "fad5ab3",
+ "commit": "7a040ff3",
  "data": {
-  "phaedo.json": "162bbde2d9f1"
+  "phaedo.json": "f1f816ac3730"
  },
- "date": "2026-12-22",
- "items_sha": "58fa736fb3b2",
+ "date": "2026-12-27",
+ "items_sha": "f4cde2402815",
  "mode": "delta",
  "producers": [
   {
@@ -16,16 +16,31 @@
    "exit": 0,
    "expected": 303,
    "found": 54,
+   "imports": {
+    "tools/eval/mtp_corpus_compare.py": "c465c1c543ec",
+    "tools/eval/mtp_critical_signs.py": "27e5dcae908d"
+   },
    "name": "signs",
+   "parts": {
+    "phaedo": {
+     "checked": 303,
+     "cmd": "python3 tools/eval/mtp_critical_signs.py /tmp/mtp2/src/plato-greek.json",
+     "date": "2026-12-27",
+     "exit": 0,
+     "expected": 303,
+     "key": null,
+     "log_sha": "c1bbf2590ab2"
+    }
+   },
    "program": "tools/eval/mtp_critical_signs.py",
    "program_sha": "27e5dcae908d",
    "reports": {
     "phaedo": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/phaedo/A03/phaedo/signs.log",
-     "sha": "3f5398c8d6e6"
+     "path": "/tmp/anagnosis_stages/519acd69a40f/phaedo/A03/phaedo/signs.log",
+     "sha": "c1bbf2590ab2"
     }
    },
-   "run_id": "6af2457e67f9",
+   "run_id": "d4c0cc023afc",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -33,7 +48,7 @@
    }
   }
  ],
- "run_id": "6af2457e67f9",
+ "run_id": "d4c0cc023afc",
  "snapshot": {
   "greek": {
    "100.1": "babfb095a98d",
@@ -103,7 +118,7 @@
    "112.5": "0ca2f1ea6276",
    "113.1": "df408a4af63d",
    "113.2": "d2d913cf1de3",
-   "113.3": "d50bc6deb690",
+   "113.3": "7b2a868f36e8",
    "113.4": "f52de338eb1d",
    "113.5": "450bef1a1b5f",
    "114.1": "fbf67281186f",
@@ -154,7 +169,7 @@
    "62.3": "f981fcaf098a",
    "62.4": "9516cb4ecd29",
    "62.5": "ebadd7bbc5b8",
-   "63.1": "97a3b8b1e55d",
+   "63.1": "5be8afe1602d",
    "63.2": "6b159dfe7760",
    "63.3": "6cb47fba2510",
    "63.4": "e48fd6904c35",
@@ -207,8 +222,8 @@
    "73.1": "a2934a27edea",
    "73.2": "a608736c0d08",
    "73.3": "528c44859bc9",
-   "73.4": "a635bbea00a4",
-   "73.5": "11eaaa7ade5f",
+   "73.4": "489b00fdec3f",
+   "73.5": "9643a33a95ba",
    "74.1": "d30fed0b8259",
    "74.2": "99a13c8bed54",
    "74.3": "a75a2712ec81",
@@ -272,7 +287,7 @@
    "86.1": "cfa9fa5c0c5d",
    "86.2": "f4fbac8cc581",
    "86.3": "5ced087f18b8",
-   "86.4": "6e91e2c3c3a2",
+   "86.4": "21f564521308",
    "86.5": "76d66fecb70a",
    "87.1": "b3f9e96cef23",
    "87.2": "86c3e9ac8bee",
@@ -286,7 +301,7 @@
    "88.5": "d95078321925",
    "89.1": "f22ba47b9fc9",
    "89.2": "da88455a7bc1",
-   "89.3": "03efd5522582",
+   "89.3": "c4e69e6f2b13",
    "89.4": "a2031805f1e0",
    "89.5": "a3bb728a702d",
    "90.1": "9611b13b78e5",

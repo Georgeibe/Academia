@@ -1,16 +1,16 @@
 {
- "commit": "2b2470e5",
+ "commit": "7a040ff3",
  "data": {
-  "phaedrus.json": "a33e4627171f"
+  "phaedrus.json": "7f748e23252f"
  },
- "date": "2026-12-25",
- "items_sha": "78197389a0f7",
+ "date": "2026-12-27",
+ "items_sha": "e50046b7359c",
  "mode": "delta",
  "producers": [
   {
    "checked": 16742,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/371493dc878c/phaedrus/A06/phaedrus/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/morph.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -23,11 +23,11 @@
    "parts": {
     "phaedrus": {
      "checked": 16742,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/371493dc878c/phaedrus/A06/phaedrus/morph.tsv",
-     "date": "2026-12-25",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/morph.tsv",
+     "date": "2026-12-27",
      "exit": 0,
      "expected": 16742,
-     "key": "d31d768794ff",
+     "key": "79c9e7dbd822",
      "log_sha": "fd4a5fbf83de"
     }
    },
@@ -35,21 +35,21 @@
    "program_sha": "513eea9446d2",
    "reports": {
     "phaedrus": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/phaedrus/A06/phaedrus/morph.tsv",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/morph.tsv",
      "sha": "b1d1587adb8c"
     }
    },
-   "run_id": "127b77428146",
+   "run_id": "37f90aa67d45",
    "sources": {
     "morpheus": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     }
    }
   },
   {
    "checked": 16742,
    "cmd": [
-    "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/371493dc878c/phaedrus/A06/phaedrus/lem_flagged.tsv"
+    "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -63,34 +63,34 @@
    "parts": {
     "phaedrus": {
      "checked": 16742,
-     "cmd": "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/371493dc878c/phaedrus/A06/phaedrus/lem_flagged.tsv",
-     "date": "2026-12-25",
+     "cmd": "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem_flagged.tsv",
+     "date": "2026-12-27",
      "exit": 0,
      "expected": 16742,
-     "key": "2376e02e4c34",
-     "log_sha": "e3d19c90225e"
+     "key": "ee0cf15ed89f",
+     "log_sha": "6f7d6b33a7f2"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "4cfdb9b700de",
    "reports": {
     "phaedrus": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/phaedrus/A06/phaedrus/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem_flagged.tsv",
      "sha": "57219f9125fa"
     }
    },
-   "run_id": "127b77428146",
+   "run_id": "37f90aa67d45",
    "sources": {
     "lemming_db": {
-     "sha": "8c2d65794591"
+     "sha": "f6e8355b6363"
     },
     "morpheus": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     }
    }
   }
  ],
- "run_id": "127b77428146",
+ "run_id": "37f90aa67d45",
  "snapshot": {
   "cards": {
    "227.1": "d4e5c60430d5",
@@ -283,7 +283,7 @@
    "264.4": "58bc8ab1ed10",
    "264.5": "6a8a93e0175e",
    "265.1": "aa80483696d6",
-   "265.2": "5662dddacc50",
+   "265.2": "908dc519cf31",
    "265.3": "83f26920081c",
    "265.4": "ef4d748d3179",
    "265.5": "ec6217060136",

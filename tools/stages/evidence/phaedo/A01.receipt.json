@@ -1,10 +1,10 @@
 {
- "commit": "fad5ab3",
+ "commit": "7a040ff3",
  "data": {
-  "phaedo.json": "162bbde2d9f1"
+  "phaedo.json": "f1f816ac3730"
  },
- "date": "2026-12-22",
- "items_sha": "060e38457b95",
+ "date": "2026-12-27",
+ "items_sha": "9f53854885e8",
  "mode": "delta",
  "producers": [
   {
@@ -17,15 +17,16 @@
    "expected": 22511,
    "found": 129,
    "name": "align",
+   "parts": {},
    "program": "tools/stages.py:align_glaux",
    "program_sha": "8870b89dcecd",
    "reports": {
     "phaedo": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/phaedo/A01/phaedo/align.tsv",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/phaedo/A01/phaedo/align.tsv",
      "sha": "e824b013cb23"
     }
    },
-   "run_id": "413b9aaa13a5",
+   "run_id": "c7490c6c2abb",
    "sources": {
     "glaux_dir": {
      "sha": "2ef075249e7b"
@@ -33,7 +34,7 @@
    }
   }
  ],
- "run_id": "413b9aaa13a5",
+ "run_id": "c7490c6c2abb",
  "snapshot": {
   "greek": {
    "100.1": "babfb095a98d",
@@ -103,7 +104,7 @@
    "112.5": "0ca2f1ea6276",
    "113.1": "df408a4af63d",
    "113.2": "d2d913cf1de3",
-   "113.3": "d50bc6deb690",
+   "113.3": "7b2a868f36e8",
    "113.4": "f52de338eb1d",
    "113.5": "450bef1a1b5f",
    "114.1": "fbf67281186f",
@@ -154,7 +155,7 @@
    "62.3": "f981fcaf098a",
    "62.4": "9516cb4ecd29",
    "62.5": "ebadd7bbc5b8",
-   "63.1": "97a3b8b1e55d",
+   "63.1": "5be8afe1602d",
    "63.2": "6b159dfe7760",
    "63.3": "6cb47fba2510",
    "63.4": "e48fd6904c35",
@@ -207,8 +208,8 @@
    "73.1": "a2934a27edea",
    "73.2": "a608736c0d08",
    "73.3": "528c44859bc9",
-   "73.4": "a635bbea00a4",
-   "73.5": "11eaaa7ade5f",
+   "73.4": "489b00fdec3f",
+   "73.5": "9643a33a95ba",
    "74.1": "d30fed0b8259",
    "74.2": "99a13c8bed54",
    "74.3": "a75a2712ec81",
@@ -272,7 +273,7 @@
    "86.1": "cfa9fa5c0c5d",
    "86.2": "f4fbac8cc581",
    "86.3": "5ced087f18b8",
-   "86.4": "6e91e2c3c3a2",
+   "86.4": "21f564521308",
    "86.5": "76d66fecb70a",
    "87.1": "b3f9e96cef23",
    "87.2": "86c3e9ac8bee",
@@ -286,7 +287,7 @@
    "88.5": "d95078321925",
    "89.1": "f22ba47b9fc9",
    "89.2": "da88455a7bc1",
-   "89.3": "03efd5522582",
+   "89.3": "c4e69e6f2b13",
    "89.4": "a2031805f1e0",
    "89.5": "a3bb728a702d",
    "90.1": "9611b13b78e5",

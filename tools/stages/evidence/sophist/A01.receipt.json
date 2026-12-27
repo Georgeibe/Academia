@@ -1,10 +1,10 @@
 {
- "commit": "e22dd0a",
+ "commit": "7a040ff3",
  "data": {
-  "sophist.json": "71fc48111b67"
+  "sophist.json": "fc8d064cfe7c"
  },
- "date": "2026-12-22",
- "items_sha": "c3f0f2bffdfa",
+ "date": "2026-12-27",
+ "items_sha": "d48508270b90",
  "mode": "delta",
  "producers": [
   {
@@ -17,15 +17,16 @@
    "expected": 16142,
    "found": 193,
    "name": "align",
+   "parts": {},
    "program": "tools/stages.py:align_glaux",
    "program_sha": "8870b89dcecd",
    "reports": {
     "sophist": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A01/sophist/align.tsv",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/sophist/A01/sophist/align.tsv",
      "sha": "813d7fbe4fb7"
     }
    },
-   "run_id": "e596d4ab862e",
+   "run_id": "3550710a7e8c",
    "sources": {
     "glaux_dir": {
      "sha": "874d600bbcd3"
@@ -33,7 +34,7 @@
    }
   }
  ],
- "run_id": "e596d4ab862e",
+ "run_id": "3550710a7e8c",
  "snapshot": {
   "greek": {
    "216.1": "6ddf689f4a71",
@@ -169,7 +170,7 @@
    "242.3": "e97c90a4c43e",
    "242.4": "03e6ce11c2f0",
    "242.5": "9f3590b7976e",
-   "243.1": "467e760b4354",
+   "243.1": "c67da0650bec",
    "243.2": "332bb6ee338a",
    "243.3": "c6f483e3abd9",
    "243.4": "a67f647733b2",

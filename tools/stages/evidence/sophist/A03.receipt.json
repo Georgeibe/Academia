@@ -1,10 +1,10 @@
 {
- "commit": "e22dd0a",
+ "commit": "7a040ff3",
  "data": {
-  "sophist.json": "71fc48111b67"
+  "sophist.json": "fc8d064cfe7c"
  },
- "date": "2026-12-22",
- "items_sha": "99aee95bddb6",
+ "date": "2026-12-27",
+ "items_sha": "3d534b6bbc56",
  "mode": "delta",
  "producers": [
   {
@@ -16,16 +16,31 @@
    "exit": 0,
    "expected": 262,
    "found": 58,
+   "imports": {
+    "tools/eval/mtp_corpus_compare.py": "c465c1c543ec",
+    "tools/eval/mtp_critical_signs.py": "27e5dcae908d"
+   },
    "name": "signs",
+   "parts": {
+    "sophist": {
+     "checked": 262,
+     "cmd": "python3 tools/eval/mtp_critical_signs.py /tmp/mtp2/src/plato-greek.json",
+     "date": "2026-12-27",
+     "exit": 0,
+     "expected": 262,
+     "key": null,
+     "log_sha": "c1bbf2590ab2"
+    }
+   },
    "program": "tools/eval/mtp_critical_signs.py",
    "program_sha": "27e5dcae908d",
    "reports": {
     "sophist": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/sophist/A03/sophist/signs.log",
-     "sha": "a154e812bb67"
+     "path": "/tmp/anagnosis_stages/519acd69a40f/sophist/A03/sophist/signs.log",
+     "sha": "c1bbf2590ab2"
     }
    },
-   "run_id": "a7372451dc25",
+   "run_id": "77a7f6ffa7d5",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -33,7 +48,7 @@
    }
   }
  ],
- "run_id": "a7372451dc25",
+ "run_id": "77a7f6ffa7d5",
  "snapshot": {
   "greek": {
    "216.1": "6ddf689f4a71",
@@ -169,7 +184,7 @@
    "242.3": "e97c90a4c43e",
    "242.4": "03e6ce11c2f0",
    "242.5": "9f3590b7976e",
-   "243.1": "467e760b4354",
+   "243.1": "c67da0650bec",
    "243.2": "332bb6ee338a",
    "243.3": "c6f483e3abd9",
    "243.4": "a67f647733b2",

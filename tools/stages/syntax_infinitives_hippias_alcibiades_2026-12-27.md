@@ -25,6 +25,8 @@ Tried on a new sample, texts that had no part in the making of the generator (Oe
 ### Thirteen names with a small letter
 Page images of Burnet and Marchant, looked at by the main AI. Capital in the print, corrected: Phaedo 63a, 73d, 73e, 86d, 89c Κέβητος, 113c Κωκυτός; Phaedrus 265b, Sophist 243a Ἀφροδίτης; Theaetetus 183e Μέλισσον; An. 5.6.37 Αἰήτου. Small letter in the print too, not touched: Phaedo 69d βάκχοι, Xen. Symp. 3.1 ἀφροδίτην, Ion 539a ἔρεβόσδε. Leaves: `print_checks.tsv`.
 
+The sections with a corrected name were read again: 17 sections, every word card by two AI readers, by a third where they differed; the four translations of those sections by other AI readers. Entered: 7 missing marks in the Phaedo and the Theaetetus, 4 cards; Phaedo 86c in the literal Russian translation (καίπερ οὖσαν θειοτάτην): «хотя она и божественнейшая», before «хотя бы она и была божественнейшей». For An. 5.6.37 stage A02 of the Anabasis was run again: the Perseus file and the two OCR layers were fetched, the two readings with the Greek model of Tesseract made again; the hash was the recorded one, no new difference.
+
 ## 2. Hippias Major and Alcibiades I
 Inventory: every infinitive form of our cards, compared with GLAUx, Morpheus and Lemming; none missed.
 

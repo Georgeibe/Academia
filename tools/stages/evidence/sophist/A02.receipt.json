@@ -1,16 +1,16 @@
 {
- "commit": "d961cd12",
+ "commit": "7a040ff3",
  "data": {
-  "sophist.json": "deced979672d"
+  "sophist.json": "fc8d064cfe7c"
  },
- "date": "2026-12-23",
- "items_sha": "9525da73e675",
+ "date": "2026-12-27",
+ "items_sha": "b0a2cd75284e",
  "mode": "delta",
  "producers": [
   {
    "checked": 262,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/eaf8ba94502a/sophist/A02/sophist/mtp sophist"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/519acd69a40f/sophist/A02/sophist/mtp sophist"
    ],
    "error": "",
    "exit": 0,
@@ -23,23 +23,23 @@
    "parts": {
     "sophist": {
      "checked": 262,
-     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/eaf8ba94502a/sophist/A02/sophist/mtp sophist",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/519acd69a40f/sophist/A02/sophist/mtp sophist",
+     "date": "2026-12-27",
      "exit": 0,
      "expected": 262,
-     "key": "919b0b041b49",
-     "log_sha": "54557c8d7f23"
+     "key": "a3af208f694e",
+     "log_sha": "1d21813f4567"
     }
    },
    "program": "tools/eval/mtp_corpus_compare.py",
    "program_sha": "c465c1c543ec",
    "reports": {
     "sophist": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/sophist/A02/sophist/mtp/diffs.tsv",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/sophist/A02/sophist/mtp/diffs.tsv",
      "sha": "d7ab20310aac"
     }
    },
-   "run_id": "7f40fc24f6b7",
+   "run_id": "f9be6b90a293",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -49,7 +49,7 @@
   {
    "checked": 16033,
    "cmd": [
-    "python3 tools/burnet_compare.py sophist /tmp/gt/canonical-greekLit/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/sophist/A02/sophist/burnet"
+    "python3 tools/burnet_compare.py sophist /tmp/gt/canonical-greekLit/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/519acd69a40f/sophist/A02/sophist/burnet"
    ],
    "error": "",
    "exit": 0,
@@ -62,8 +62,8 @@
    "parts": {
     "sophist": {
      "checked": 16033,
-     "cmd": "python3 tools/burnet_compare.py sophist /tmp/gt/canonical-greekLit/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/sophist/A02/sophist/burnet",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/burnet_compare.py sophist /tmp/gt/canonical-greekLit/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml /tmp/anagnosis_stages/519acd69a40f/sophist/A02/sophist/burnet",
+     "date": "2026-12-27",
      "exit": 0,
      "expected": 16033,
      "key": null,
@@ -74,11 +74,11 @@
    "program_sha": "766f0df9873f",
    "reports": {
     "sophist": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/sophist/A02/sophist/burnet.tsv",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/sophist/A02/sophist/burnet.tsv",
      "sha": "810d31c5637c"
     }
    },
-   "run_id": "7f40fc24f6b7",
+   "run_id": "f9be6b90a293",
    "sources": {
     "perseus_grc": {
      "sha": "83a44ba4eb09"
@@ -86,7 +86,7 @@
    }
   }
  ],
- "run_id": "7f40fc24f6b7",
+ "run_id": "f9be6b90a293",
  "snapshot": {
   "greek": {
    "216.1": "6ddf689f4a71",
@@ -222,7 +222,7 @@
    "242.3": "e97c90a4c43e",
    "242.4": "03e6ce11c2f0",
    "242.5": "9f3590b7976e",
-   "243.1": "467e760b4354",
+   "243.1": "c67da0650bec",
    "243.2": "332bb6ee338a",
    "243.3": "c6f483e3abd9",
    "243.4": "a67f647733b2",

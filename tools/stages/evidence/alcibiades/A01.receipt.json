@@ -1,9 +1,9 @@
 {
- "commit": "fad5ab3",
+ "commit": "7a040ff3",
  "data": {
-  "alcibiades.json": "b589614f65e7"
+  "alcibiades.json": "61af471d8599"
  },
- "date": "2026-12-22",
+ "date": "2026-12-27",
  "items_sha": "bd3567bd9b18",
  "mode": "delta",
  "producers": [
@@ -17,15 +17,16 @@
    "expected": 10370,
    "found": 39,
    "name": "align",
+   "parts": {},
    "program": "tools/stages.py:align_glaux",
    "program_sha": "8870b89dcecd",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A01/alcibiades/align.tsv",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/alcibiades/A01/alcibiades/align.tsv",
      "sha": "6d668c834dba"
     }
    },
-   "run_id": "f28b924ba9f8",
+   "run_id": "acda94281baf",
    "sources": {
     "glaux_dir": {
      "sha": "33359005831d"
@@ -33,7 +34,7 @@
    }
   }
  ],
- "run_id": "f28b924ba9f8",
+ "run_id": "acda94281baf",
  "snapshot": {
   "greek": {
    "103.1": "3852e79b14e4",

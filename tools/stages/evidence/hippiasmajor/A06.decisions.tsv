@@ -348,3 +348,10 @@ chg:cards:281.1:4691158a6c56	accepted		cards changed after the readings; every w
 chg:cards:282.5:6455b3435e88	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	45f4af5c313f	e3b0c44298fc	eb096a35c549
 chg:cards:286.4:ab69655f469e	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	2826021cf760	e3b0c44298fc	eb096a35c549
 chg:cards:297.4:11c9a6a823ee	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	b487aae2cd19	e3b0c44298fc	eb096a35c549
+chg:cards:293.2:dc36b62ac873	fixed	tools/token_fixes.tsv:hippiasmajor|293.2|τὸ#1|	τὸ … ταφῆναι αἰσχρὸν εἶναι is the subject of δοκεῖ: nominative	2bd67ab7963e	e3b0c44298fc	790b9e176bd7
+chg:cards:293.3:c3a55c86630d	fixed	tools/token_fixes.tsv:hippiasmajor|293.3|αἰσχρὸν|	predicate of τὸ ταφῆναι with δοκεῖ: nominative	1d985cc935a7	e3b0c44298fc	790b9e176bd7
+morph:hippiasmajor:4059:οὐ	accepted		οὐ δὲ τοῖς ἥρωσιν: οὐδέ printed apart	2bd67ab7963e	8beefa0b087e	790b9e176bd7
+lem:hippiasmajor:293.2:4060:δὲ	accepted		second part of οὐδέ printed apart	2bd67ab7963e	b02c2fa62bee	790b9e176bd7
+morph:hippiasmajor:4060:δὲ	accepted		second part of οὐδέ printed apart	2bd67ab7963e	8beefa0b087e	790b9e176bd7
+morph:hippiasmajor:4136:μᾶλλον	accepted		ἔτι δὲ μᾶλλον: comparative of μάλα; headword by the convention of the site	1d985cc935a7	ee134c97438b	790b9e176bd7
+morph:hippiasmajor:4160:ταὐτὸν	accepted		ταὐτὸν πέπονθε: crasis, accusative neuter, object	1d985cc935a7	b4b3fbfdc7f0	790b9e176bd7

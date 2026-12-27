@@ -522,3 +522,8 @@ chg:cards:271.1:e3dcd4dabf1b	accepted		cards changed after the readings; every w
 chg:cards:274.3:98f72b56d67a	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	07d3857a4cf1	e3b0c44298fc	127b77428146
 chg:cards:275.2:2594d6b1f930	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	d6bb869208e9	e3b0c44298fc	127b77428146
 chg:cards:278.1:004536d772fd	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	871f334f21d9	e3b0c44298fc	127b77428146
+chg:cards:265.2:908dc519cf31	fixed	tools/text_corrections.tsv:phaedrus|265.2|ἀφροδίτης καὶ|	the word itself with its capital; its card is the same	c69e451f23a2	e3b0c44298fc	37f90aa67d45
+morph:phaedrus:12221:Μουσῶν	accepted		Μουσῶν δ’ αὖ ποιητικήν: genitive plural of Μοῦσα; a proper name the analyser does not know or writes otherwise	c69e451f23a2	600ae7e2e5b1	37f90aa67d45
+morph:phaedrus:12234:ἀρίστην	accepted		μανίαν ἀρίστην εἶναι: superlative of ἀγαθός; headword by the convention of the site	c69e451f23a2	f98d9fb7a752	37f90aa67d45
+morph:phaedrus:12247:τινος	accepted		ἀληθοῦς τινος ἐφαπτόμενοι: neuter, something true	c69e451f23a2	67c92fbd02a9	37f90aa67d45
+morph:phaedrus:12253:ἄλλοσε	accepted		ἄλλοσε παραφερόμενοι: adverb of place, a headword of its own	c69e451f23a2	a72bc96686ca	37f90aa67d45

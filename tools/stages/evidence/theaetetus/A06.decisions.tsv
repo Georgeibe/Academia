@@ -124,7 +124,6 @@ morph:theaetetus:13784:Σωκράτει	accepted		convention of the site or a na
 morph:theaetetus:13791:μεντἂν	accepted		read in its sentence by an AI, the card is right: μέντοι ἄν with ἤκουσα, potential of the past	1d41b7a93e13	f49aff7428fe
 morph:theaetetus:13800:Σωκράτη	accepted		convention of the site or a name the analyser does not know (EDITORIAL.md 1, 2, 5); the card did not change: Σωκράτης, noun: accusative singular masculine	1d41b7a93e13	ea53fbb3adbb
 morph:theaetetus:13826:μέλισσον	accepted		convention of the site or a name the analyser does not know (EDITORIAL.md 1, 2, 5); the card did not change: Μέλισσος, noun: accusative singular masculine	857b94263137	d50ec003505d
-morph:theaetetus:13861:συμπροσέμειξα	accepted		read in its sentence by an AI, the card is right: συμπροσέμειξα τῷ ἀνδρί, first person aorist	857b94263137	307dbfaf4d49
 morph:theaetetus:15066:ὄντοιν	accepted		read in its sentence by an AI, the card is right: δυοῖν ὄντοιν ἰδέαιν, genitive absolute with a feminine noun	6a3bba2e83bd	450fb9ad0174
 morph:theaetetus:15252:ἐπιλανθάνεσθαι	accepted		read in its sentence by an AI, the card is right: coordinated with μανθάνειν, object of χαίρειν λέγω; middle under the active headword	ced0db299658	70f8c592149f
 morph:theaetetus:15668:οὔ	accepted		convention of the site or a name the analyser does not know (EDITORIAL.md 1, 2, 5); the card did not change: οὔτε, conjunction	4b7f16b2d308	7e9ac6863fe7
@@ -174,7 +173,6 @@ lem:theaetetus:180.1:12620:δέ	accepted		convention of the site or a name the a
 lem:theaetetus:183.1:13618:δὲ	accepted		convention of the site or a name the analyser does not know (EDITORIAL.md 1, 2, 5); the card did not change: οὐδέ, adverb	d6d1c26aeb6e	b02c2fa62bee
 lem:theaetetus:183.1:13624:δὲ	accepted		convention of the site or a name the analyser does not know (EDITORIAL.md 1, 2, 5); the card did not change: οὐδέ, adverb	d6d1c26aeb6e	b02c2fa62bee
 lem:theaetetus:183.4:13791:μεντἂν	accepted		read in its sentence by an AI, the card is right: μέντοι ἄν with ἤκουσα, potential of the past	1d41b7a93e13	93c1d706d20c
-lem:theaetetus:183.5:13861:συμπροσέμειξα	accepted		read in its sentence by an AI, the card is right: συμπροσέμειξα τῷ ἀνδρί, first person aorist	857b94263137	bf7eb1306777
 lem:theaetetus:187.3:15037:δυοῖν	accepted		read in its sentence by an AI, the card is right: δυοῖν θάτερα, 'one of two', partitive	6a3bba2e83bd	1d32a046d678
 lem:theaetetus:187.3:15065:δυοῖν	accepted		read in its sentence by an AI, the card is right: δυοῖν ὄντοιν ἰδέαιν, genitive absolute	6a3bba2e83bd	1d32a046d678
 lem:theaetetus:189.2:15669:τε	accepted		convention of the site or a name the analyser does not know (EDITORIAL.md 1, 2, 5); the card did not change: οὔτε, conjunction	4b7f16b2d308	86befa05201c
@@ -1092,3 +1090,7 @@ chg:cards:203.3:04102b5a973d	accepted		cards changed after the readings; every w
 chg:cards:205.3:64edaf0f8e32	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	261308425282	e3b0c44298fc	a260fff1cf34
 chg:cards:206.4:519321334d5c	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	a7522155c1c4	e3b0c44298fc	a260fff1cf34
 chg:cards:208.1:1c7cf800f404	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	263a2306ea9c	e3b0c44298fc	a260fff1cf34
+chg:cards:183.5:981aa902a52e	fixed	tools/text_corrections.tsv:theaetetus|183.5|μέλισσον μὲν|	the word itself with its capital; its card is the same	7489a76f6e58	e3b0c44298fc	e0f3b806ff1b
+morph:theaetetus:13826:Μέλισσον	accepted		Μέλισσον μὲν καὶ τοὺς ἄλλους: accusative; a proper name the analyser does not know or writes otherwise	7489a76f6e58	d50ec003505d	e0f3b806ff1b
+lem:theaetetus:183.5:13861:συμπροσέμειξα	accepted		συμπροσέμειξα τῷ ἀνδρί: aorist of συμπροσμείγνυμι; headword by the convention of the site	7489a76f6e58	bf7eb1306777	e0f3b806ff1b
+morph:theaetetus:13861:συμπροσέμειξα	accepted		συμπροσέμειξα τῷ ἀνδρί: aorist of συμπροσμείγνυμι; headword by the convention of the site	7489a76f6e58	307dbfaf4d49	e0f3b806ff1b

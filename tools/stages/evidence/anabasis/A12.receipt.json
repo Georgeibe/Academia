@@ -1,15 +1,15 @@
 {
- "commit": "5da23ac5",
+ "commit": "7a040ff3",
  "data": {
   "anabasis-1.json": "8b83ada95fe4",
   "anabasis-2.json": "c15562f6e321",
   "anabasis-3.json": "2e37d5f37c76",
   "anabasis-4.json": "575a779ebd46",
-  "anabasis-5.json": "0f14cc24c6f9",
+  "anabasis-5.json": "e9dbd827104a",
   "anabasis-6.json": "ee98715b5602",
   "anabasis-7.json": "2e6057e10f47"
  },
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "items_sha": "2c00ba0547d5",
  "mode": "full",
  "producers": [
@@ -36,7 +36,7 @@
     "anabasis-1": {
      "checked": 205,
      "cmd": "python3 tools/detect_grammar.py anabasis-1",
-     "date": "2026-12-26",
+     "date": "2026-12-27",
      "exit": 0,
      "expected": 205,
      "key": null,
@@ -45,7 +45,7 @@
     "anabasis-2": {
      "checked": 173,
      "cmd": "python3 tools/detect_grammar.py anabasis-2",
-     "date": "2026-12-26",
+     "date": "2026-12-27",
      "exit": 0,
      "expected": 173,
      "key": null,
@@ -54,7 +54,7 @@
     "anabasis-3": {
      "checked": 173,
      "cmd": "python3 tools/detect_grammar.py anabasis-3",
-     "date": "2026-12-26",
+     "date": "2026-12-27",
      "exit": 0,
      "expected": 173,
      "key": null,
@@ -63,7 +63,7 @@
     "anabasis-4": {
      "checked": 230,
      "cmd": "python3 tools/detect_grammar.py anabasis-4",
-     "date": "2026-12-26",
+     "date": "2026-12-27",
      "exit": 0,
      "expected": 230,
      "key": null,
@@ -72,7 +72,7 @@
     "anabasis-5": {
      "checked": 219,
      "cmd": "python3 tools/detect_grammar.py anabasis-5",
-     "date": "2026-12-26",
+     "date": "2026-12-27",
      "exit": 0,
      "expected": 219,
      "key": null,
@@ -81,7 +81,7 @@
     "anabasis-6": {
      "checked": 175,
      "cmd": "python3 tools/detect_grammar.py anabasis-6",
-     "date": "2026-12-26",
+     "date": "2026-12-27",
      "exit": 0,
      "expected": 175,
      "key": null,
@@ -90,7 +90,7 @@
     "anabasis-7": {
      "checked": 294,
      "cmd": "python3 tools/detect_grammar.py anabasis-7",
-     "date": "2026-12-26",
+     "date": "2026-12-27",
      "exit": 0,
      "expected": 294,
      "key": null,
@@ -101,39 +101,39 @@
    "program_sha": "2bb98408d47a",
    "reports": {
     "anabasis-1": {
-     "path": "/tmp/anagnosis_stages/400c0083ad65/anabasis/A12/anabasis-1/grammar.log",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/anabasis/A12/anabasis-1/grammar.log",
      "sha": "3100273602e2"
     },
     "anabasis-2": {
-     "path": "/tmp/anagnosis_stages/400c0083ad65/anabasis/A12/anabasis-2/grammar.log",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/anabasis/A12/anabasis-2/grammar.log",
      "sha": "c1b2dbf29519"
     },
     "anabasis-3": {
-     "path": "/tmp/anagnosis_stages/400c0083ad65/anabasis/A12/anabasis-3/grammar.log",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/anabasis/A12/anabasis-3/grammar.log",
      "sha": "74e45ca27e44"
     },
     "anabasis-4": {
-     "path": "/tmp/anagnosis_stages/400c0083ad65/anabasis/A12/anabasis-4/grammar.log",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/anabasis/A12/anabasis-4/grammar.log",
      "sha": "307ebd4111f2"
     },
     "anabasis-5": {
-     "path": "/tmp/anagnosis_stages/400c0083ad65/anabasis/A12/anabasis-5/grammar.log",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/anabasis/A12/anabasis-5/grammar.log",
      "sha": "8e4414ef2a3c"
     },
     "anabasis-6": {
-     "path": "/tmp/anagnosis_stages/400c0083ad65/anabasis/A12/anabasis-6/grammar.log",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/anabasis/A12/anabasis-6/grammar.log",
      "sha": "a8b258851606"
     },
     "anabasis-7": {
-     "path": "/tmp/anagnosis_stages/400c0083ad65/anabasis/A12/anabasis-7/grammar.log",
+     "path": "/tmp/anagnosis_stages/519acd69a40f/anabasis/A12/anabasis-7/grammar.log",
      "sha": "fd7c8531186e"
     }
    },
-   "run_id": "b4309e4dff2e",
+   "run_id": "ee1116703798",
    "sources": {}
   }
  ],
- "run_id": "b4309e4dff2e",
+ "run_id": "ee1116703798",
  "snapshot": {
   "cards": {
    "1:1.1": "489c9c4190d9",
@@ -1068,7 +1068,7 @@
    "5:6.34": "3658151a4091",
    "5:6.35": "548caa3c0337",
    "5:6.36": "c682a13fb9b2",
-   "5:6.37": "fd703d0da35e",
+   "5:6.37": "2362dba77ba9",
    "5:6.4": "6aaa2f9a2ff0",
    "5:6.5": "c800c0469678",
    "5:6.6": "ef3ce2c1c383",

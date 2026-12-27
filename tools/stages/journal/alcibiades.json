@@ -11,19 +11,20 @@
    "checked": {
     "align": 10370
    },
-   "commit": "fad5ab3",
+   "commit": "7a040ff3",
    "counts": {
-    "accepted": 9,
-    "fixed": 14,
+    "accepted": 14,
+    "fixed": 9,
     "found": 23,
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "b589614f65e7"
+    "alcibiades.json": "61af471d8599"
    },
-   "date": "2026-12-22",
-   "decisions_sha": "bab874c13971",
+   "date": "2026-12-27",
+   "decisions_sha": "625a1578291d",
    "evidence": "tools/stages/evidence/alcibiades/A01.decisions.tsv",
+   "imports": {},
    "items_sha": "bd3567bd9b18",
    "mode": "delta",
    "producers": [
@@ -37,15 +38,16 @@
      "expected": 10370,
      "found": 39,
      "name": "align",
+     "parts": {},
      "program": "tools/stages.py:align_glaux",
      "program_sha": "8870b89dcecd",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/f21e94f41fc6/alcibiades/A01/alcibiades/align.tsv",
+       "path": "/tmp/anagnosis_stages/519acd69a40f/alcibiades/A01/alcibiades/align.tsv",
        "sha": "6d668c834dba"
       }
      },
-     "run_id": "f28b924ba9f8",
+     "run_id": "acda94281baf",
      "sources": {
       "glaux_dir": {
        "sha": "33359005831d"
@@ -53,8 +55,8 @@
      }
     }
    ],
-   "receipt_sha": "2893e7dbfd29",
-   "reports_confirmed": "2026-12-22T13:19:18",
+   "receipt_sha": "e4fa24789976",
+   "reports_confirmed": "2026-12-27T04:10:05",
    "rules": {},
    "snapshot": {
     "greek": {
@@ -1601,7 +1603,7 @@
     "lemming": 10370,
     "morpheus": 10370
    },
-   "commit": "d7925617",
+   "commit": "7a040ff3",
    "counts": {
     "accepted": 361,
     "fixed": 0,
@@ -1609,9 +1611,9 @@
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "dd1dc284fc24"
+    "alcibiades.json": "61af471d8599"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-27",
    "decisions_sha": "cfe0597b1ecf",
    "evidence": "tools/stages/evidence/alcibiades/A06.decisions.tsv",
    "imports": {
@@ -1623,7 +1625,7 @@
     {
      "checked": 10370,
      "cmd": [
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/alcibiades.json /tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/morph.tsv"
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/alcibiades.json /tmp/anagnosis_stages/519acd69a40f/alcibiades/A06/alcibiades/morph.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -1636,11 +1638,11 @@
      "parts": {
       "alcibiades": {
        "checked": 10370,
-       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/alcibiades.json /tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/morph.tsv",
-       "date": "2026-12-25",
+       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/alcibiades.json /tmp/anagnosis_stages/519acd69a40f/alcibiades/A06/alcibiades/morph.tsv",
+       "date": "2026-12-27",
        "exit": 0,
        "expected": 10370,
-       "key": "52d0b4ebb1cc",
+       "key": "a1494d65309e",
        "log_sha": "e7e516c9706d"
       }
      },
@@ -1648,21 +1650,21 @@
      "program_sha": "513eea9446d2",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/morph.tsv",
+       "path": "/tmp/anagnosis_stages/519acd69a40f/alcibiades/A06/alcibiades/morph.tsv",
        "sha": "8dc85f1ba37c"
       }
      },
-     "run_id": "564064c6db60",
+     "run_id": "901668e8d53c",
      "sources": {
       "morpheus": {
-       "sha": "e7c5f1c318a3"
+       "sha": "6d7057ed1d8f"
       }
      }
     },
     {
      "checked": 10370,
      "cmd": [
-      "LEMSIX_TEXTS=alcibiades LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/lem.tsv && LEMSIX_TEXTS=alcibiades LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/lem.tsv /tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/lem_flagged.tsv"
+      "LEMSIX_TEXTS=alcibiades LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/519acd69a40f/alcibiades/A06/alcibiades/lem.tsv && LEMSIX_TEXTS=alcibiades LEMSIX_COVERAGE=/tmp/anagnosis_stages/519acd69a40f/alcibiades/A06/alcibiades/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/519acd69a40f/alcibiades/A06/alcibiades/lem.tsv /tmp/anagnosis_stages/519acd69a40f/alcibiades/A06/alcibiades/lem_flagged.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -1676,35 +1678,35 @@
      "parts": {
       "alcibiades": {
        "checked": 10370,
-       "cmd": "LEMSIX_TEXTS=alcibiades LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/lem.tsv && LEMSIX_TEXTS=alcibiades LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/lem.tsv /tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/lem_flagged.tsv",
-       "date": "2026-12-25",
+       "cmd": "LEMSIX_TEXTS=alcibiades LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/519acd69a40f/alcibiades/A06/alcibiades/lem.tsv && LEMSIX_TEXTS=alcibiades LEMSIX_COVERAGE=/tmp/anagnosis_stages/519acd69a40f/alcibiades/A06/alcibiades/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/519acd69a40f/alcibiades/A06/alcibiades/lem.tsv /tmp/anagnosis_stages/519acd69a40f/alcibiades/A06/alcibiades/lem_flagged.tsv",
+       "date": "2026-12-27",
        "exit": 0,
        "expected": 10370,
-       "key": "2e88ae25a9a1",
-       "log_sha": "3840b7cd3eaa"
+       "key": "8b70b72e97e2",
+       "log_sha": "2fd13512acee"
       }
      },
      "program": "tools/eval/lemming_six.py",
      "program_sha": "4cfdb9b700de",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/alcibiades/A06/alcibiades/lem_flagged.tsv",
+       "path": "/tmp/anagnosis_stages/519acd69a40f/alcibiades/A06/alcibiades/lem_flagged.tsv",
        "sha": "e023342a538e"
       }
      },
-     "run_id": "564064c6db60",
+     "run_id": "901668e8d53c",
      "sources": {
       "lemming_db": {
-       "sha": "8c2d65794591"
+       "sha": "f6e8355b6363"
       },
       "morpheus": {
-       "sha": "e7c5f1c318a3"
+       "sha": "6d7057ed1d8f"
       }
      }
     }
    ],
-   "receipt_sha": "048d32180808",
-   "reports_confirmed": "2026-12-25T19:21:06",
+   "receipt_sha": "ab4287a87e00",
+   "reports_confirmed": "2026-12-27T04:03:37",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "29e7b35de583"
@@ -1890,11 +1892,11 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "d7925617",
+   "commit": "7a040ff3",
    "data": {
-    "alcibiades.json": "dd1dc284fc24"
+    "alcibiades.json": "61af471d8599"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-27",
    "evidence": "tools/stages/evidence/alcibiades/A07.log",
    "exits": {
     "python3 tools/test_corpus.py": 0,
@@ -3261,11 +3263,11 @@
     "provenance": 10370,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "09cf32c1",
+   "commit": "7a040ff3",
    "data": {
-    "alcibiades.json": "dd1dc284fc24"
+    "alcibiades.json": "61af471d8599"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-27",
    "evidence": "tools/stages/evidence/alcibiades/A09.log",
    "exits": {
     "provenance": 0,
@@ -3283,7 +3285,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "d57b8164b19d",
+   "log_sha": "31fa84f0eca0",
    "rules": {
     "tools/review_log.tsv": "fef0fbe33ce8"
    },
@@ -3637,13 +3639,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 11895
+    "syntax": 11929
    },
-   "commit": "1e88f6e5",
+   "commit": "7a040ff3",
    "data": {
-    "alcibiades.json": "a7f99c88e177"
+    "alcibiades.json": "61af471d8599"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-27",
    "evidence": "tools/stages/evidence/alcibiades/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3655,12 +3657,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "047445a512e1",
+   "log_sha": "c4eb04001e5f",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "b62fd03d39db",
     "tools/prep_case_fixes.tsv": "d6ba13b068d5",
-    "tools/role_fixes.tsv": "daa0f8505c99",
+    "tools/role_fixes.tsv": "8d4d60968fe8",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -4651,7 +4653,7 @@
      "103.1": "207e78fc96ef",
      "103.2": "0b58fdd5f9fe",
      "104.1": "358a379be880",
-     "104.2": "6ef92770a335",
+     "104.2": "2439588c7756",
      "104.3": "4cad4829b719",
      "104.4": "48dcf15b3e05",
      "104.5": "1552c4251f1b",
@@ -4686,7 +4688,7 @@
      "110.4": "5acc3965ce37",
      "110.5": "f20f7601195c",
      "111.1": "4792a2b64006",
-     "111.2": "8cc13866c9d4",
+     "111.2": "11ead45059cc",
      "111.3": "d5cdfe802dd7",
      "111.4": "c47ecfe2d983",
      "111.5": "bc609a26db96",
@@ -4700,7 +4702,7 @@
      "113.3": "9a5da92ae8a3",
      "113.4": "7748e385c256",
      "113.5": "885b6d021eed",
-     "114.1": "43859815ed75",
+     "114.1": "8810ea376aae",
      "114.2": "724e653285f4",
      "114.3": "e8cc8ae6e9c7",
      "114.4": "d3b63f67938f",
@@ -4780,7 +4782,7 @@
      "129.3": "be9ddb209354",
      "129.4": "cede9344e6b1",
      "129.5": "3dadd8195df7",
-     "130.1": "6acec0c962af",
+     "130.1": "cf7916585bbb",
      "130.2": "7974057fe1f1",
      "130.3": "a070d4984c4e",
      "130.4": "0a2abf2ae7b0",
@@ -4813,132 +4815,136 @@
     },
     "syntax": {
      "103.1": "a1cea3d37155",
-     "103.2": "557734f625d3",
-     "104.1": "0701ac8ebdc6",
-     "104.2": "e67c43b74db5",
+     "103.2": "4321a715e6f4",
+     "104.1": "bd15403f6895",
+     "104.2": "0ddb74ebc84a",
      "104.3": "5dcfd0f953f5",
      "104.4": "f5c0d46994ae",
      "104.5": "95d0cecad6fb",
      "105.1": "25e37cc5e068",
-     "105.2": "bc4a42864cef",
-     "105.3": "8d7391dc2470",
-     "105.4": "b5c3e58772a9",
-     "105.5": "b0b4c49d2c3c",
+     "105.2": "fbd2b07a013a",
+     "105.3": "5fe1bf866147",
+     "105.4": "666ef36c455c",
+     "105.5": "74ba319a7146",
      "106.1": "3b6b34d5a261",
      "106.2": "678254f2748d",
      "106.3": "675aa2777445",
      "106.4": "26fcfa430978",
      "106.5": "cd90359e2841",
      "107.1": "e9d2415f59af",
-     "107.3": "2836b6764aaf",
+     "107.3": "59c3a996f22d",
      "107.5": "6dc75df9bb82",
+     "108.1": "3e69d66611ec",
      "108.2": "89f259b169e4",
      "108.3": "7d50d759955a",
      "108.4": "4bf241eb6cb0",
-     "108.5": "65cd6f3b66b6",
-     "109.1": "4e15c30dc045",
-     "109.3": "fba62157328f",
+     "108.5": "f26f612841ff",
+     "109.1": "b30c6cadbcfd",
+     "109.3": "91427b2e739b",
      "109.4": "02f6fc1dc48f",
      "109.5": "bf2a97d13ab7",
      "110.2": "8382c75f6736",
      "110.4": "e4e645d35c01",
      "110.5": "43c2e4265292",
-     "111.1": "e2a6c6858bec",
-     "111.2": "2d2b12cb5dba",
-     "111.3": "10c26877d258",
+     "111.1": "ca13941c0fcf",
+     "111.2": "c225ed030931",
+     "111.3": "f50ded8bba58",
      "111.4": "ad2447e4f120",
      "111.5": "6df5a2e569ca",
-     "112.1": "9abc2226510d",
-     "112.3": "04046a404eac",
-     "112.4": "5ff8b3a19c8e",
+     "112.1": "273487492988",
+     "112.3": "f3c7ba0354d8",
+     "112.4": "efed79d971d4",
      "112.5": "f28e91b4e693",
      "113.2": "20c725f3cec9",
      "113.4": "4298549047aa",
      "113.5": "cc04992bb5ed",
-     "114.1": "a8e31803a20c",
-     "114.2": "6518bacdfa88",
+     "114.1": "d461158a6589",
+     "114.2": "9da4ffb246c4",
      "114.5": "85e77fdd16c4",
-     "115.1": "0fd9848e0c64",
+     "115.1": "90df2079bf8e",
      "115.2": "e7c9933362b4",
-     "115.3": "b425ba69427c",
+     "115.3": "81b5da748fd5",
      "115.4": "060d504ef670",
-     "115.5": "48230475362f",
+     "115.5": "a461f9caf4f1",
      "116.1": "a08394fb9101",
      "116.2": "203103477f1f",
-     "116.3": "4caf67dbb5d2",
-     "116.4": "ae3345909781",
-     "116.5": "d9df1168abc0",
+     "116.3": "f2f718f66f7a",
+     "116.4": "a33e79b9345e",
+     "116.5": "d34fadd446c9",
      "117.1": "ae059c17eed0",
-     "117.2": "1d077afaaa88",
+     "117.2": "d9ab4dcd8979",
      "117.3": "6a64ec491a43",
      "117.4": "600fa200f283",
      "117.5": "1c9911a8d3d6",
      "118.2": "1c2aa31f8797",
      "118.3": "34da687feead",
      "118.5": "2e0a11247368",
-     "119.2": "f69ec7a41369",
+     "119.1": "3c05eddff17f",
+     "119.2": "cbe9d627acd5",
      "119.3": "ce5d43dc8105",
-     "119.4": "8184772a0692",
-     "119.5": "fa13eb3717e8",
-     "120.1": "3c782dd2bb81",
-     "120.2": "09cd47f96aa5",
-     "120.3": "c3b47916ad29",
-     "120.4": "7dac7aaf36eb",
-     "120.5": "b50bd114356e",
-     "121.2": "3e95d0ecea02",
+     "119.4": "1b9ff8f55545",
+     "119.5": "b7480f920214",
+     "120.1": "7b82ad7f2fef",
+     "120.2": "8fef8c7aed51",
+     "120.3": "183e2c1a1b9f",
+     "120.4": "75a97ac17c08",
+     "120.5": "49c3981b1d91",
+     "121.2": "94a5bc0bdb75",
      "121.3": "8f43d696894d",
-     "121.4": "3a8c9cca5877",
+     "121.4": "e271916204bd",
      "122.2": "3117102abdef",
      "122.3": "5edd4b0b30d2",
      "122.4": "690bb024f40c",
-     "122.5": "d2661511be77",
+     "122.5": "d50eaba0cdca",
      "123.1": "28ec2eebb92a",
-     "123.2": "e0675128dce1",
-     "123.3": "1980e4668e85",
+     "123.2": "7724303ac6d4",
+     "123.3": "90cda62d070f",
      "123.4": "4102ee27ff75",
-     "123.5": "f56d25ce5ba3",
-     "124.1": "0dbe283a708e",
+     "123.5": "16e2137ae2d4",
+     "124.1": "f3323c0189e8",
      "124.2": "6ce73be11f26",
      "124.3": "aca61d176d66",
      "124.4": "b1cf10f5efb0",
      "125.2": "31f0adfa303d",
      "125.4": "3029cd7e8a31",
+     "125.5": "805f915f978c",
      "126.1": "550b05759675",
      "126.2": "bfc441f83edf",
      "126.3": "c15e1967d068",
-     "126.5": "955637f42e0f",
+     "126.5": "59936f1836e5",
      "127.1": "25d8a6ecd025",
-     "127.2": "4ac759c14fda",
-     "127.3": "51ff170d1934",
-     "127.4": "ffb0531895c5",
-     "127.5": "fb7415ea2f86",
+     "127.2": "da0c5c92bf50",
+     "127.3": "97799569c6a4",
+     "127.4": "81d270b45bbb",
+     "127.5": "1f948d57fff9",
      "128.1": "3bc19f4e73bc",
      "128.4": "507bb1a4db12",
      "128.5": "d4fa6b9f958e",
-     "129.1": "1bd7b7e033ee",
+     "129.1": "f74bab7b1b17",
      "129.2": "242e597a2515",
      "129.3": "07610d6911d8",
-     "129.4": "45c5e7697746",
-     "130.1": "7650603d5c41",
-     "130.2": "7b8bb09509f0",
-     "130.3": "f9b88b30679e",
+     "129.4": "05f2b363d680",
+     "130.1": "4da6b0c2f12e",
+     "130.2": "8da4d7dc8241",
+     "130.3": "fc9855e168e9",
      "130.4": "1944b8c18c2a",
      "130.5": "37a56f326761",
-     "131.2": "31a2e0524035",
+     "131.2": "cec2add3538b",
      "131.4": "446c5349029d",
-     "131.5": "2fdf14a6f3f1",
-     "132.2": "cb853a8a7c0c",
+     "131.5": "eccdd7d18c7a",
+     "132.2": "e7809eef9e24",
      "132.3": "1af8490edb0f",
-     "132.4": "a6e85f097c64",
+     "132.4": "ed4e368d2cf0",
      "132.5": "b156b384d7fc",
      "133.1": "253b7253f5d9",
      "133.2": "eabc90413210",
-     "133.3": "510de75b7851",
-     "133.4": "48b751141012",
+     "133.3": "1ad4b0ebc941",
+     "133.4": "d4784fefe4d6",
      "133.5": "db63af9483df",
+     "134.1": "8487096ee4d2",
      "134.3": "19405ed43cc3",
-     "134.5": "d7af04b1880c",
-     "135.1": "71b77bea6a9e",
+     "134.5": "060124122b2b",
+     "135.1": "e8e2426e77fe",
      "135.2": "a7d006019e1d",
      "135.3": "239fc4c61723",
      "135.5": "7e7ec140e01b"
@@ -4963,11 +4969,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "1e88f6e5",
+   "commit": "7a040ff3",
    "data": {
-    "alcibiades.json": "a7f99c88e177"
+    "alcibiades.json": "61af471d8599"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-27",
    "evidence": "tools/stages/evidence/alcibiades/A11.log",
    "exits": {
     "paradigms": 0,
@@ -4985,7 +4991,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "1a4f8c610f63",
+   "log_sha": "cac46af0b14e",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -6265,21 +6271,21 @@
    "checked": {
     "grammar": 162
    },
-   "commit": "d7925617",
+   "commit": "7a040ff3",
    "counts": {
     "accepted": 209,
-    "fixed": 0,
-    "found": 209,
+    "fixed": 4,
+    "found": 213,
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "dd1dc284fc24"
+    "alcibiades.json": "61af471d8599"
    },
-   "date": "2026-12-25",
-   "decisions_sha": "96e1d5e7c5c6",
+   "date": "2026-12-27",
+   "decisions_sha": "f3af0677da18",
    "evidence": "tools/stages/evidence/alcibiades/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "37d9062d6fd9",
+   "items_sha": "ce5efb05b251",
    "mode": "delta",
    "producers": [
     {
@@ -6299,7 +6305,7 @@
       "alcibiades": {
        "checked": 162,
        "cmd": "python3 tools/detect_grammar.py alcibiades",
-       "date": "2026-12-25",
+       "date": "2026-12-27",
        "exit": 0,
        "expected": 162,
        "key": null,
@@ -6310,16 +6316,16 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/alcibiades/A12/alcibiades/grammar.log",
+       "path": "/tmp/anagnosis_stages/519acd69a40f/alcibiades/A12/alcibiades/grammar.log",
        "sha": "4df2c540489e"
       }
      },
-     "run_id": "40f611aae0f8",
+     "run_id": "f4da91489dac",
      "sources": {}
     }
    ],
-   "receipt_sha": "e327c7868d75",
-   "reports_confirmed": "2026-12-25T19:21:06",
+   "receipt_sha": "ccfd4d667140",
+   "reports_confirmed": "2026-12-27T04:03:38",
    "rules": {
     "tools/token_fixes.tsv": "29e7b35de583"
    },
@@ -6492,7 +6498,7 @@
      "103.1": "207e78fc96ef",
      "103.2": "0b58fdd5f9fe",
      "104.1": "358a379be880",
-     "104.2": "6ef92770a335",
+     "104.2": "2439588c7756",
      "104.3": "4cad4829b719",
      "104.4": "48dcf15b3e05",
      "104.5": "1552c4251f1b",
@@ -6527,7 +6533,7 @@
      "110.4": "5acc3965ce37",
      "110.5": "f20f7601195c",
      "111.1": "4792a2b64006",
-     "111.2": "8cc13866c9d4",
+     "111.2": "11ead45059cc",
      "111.3": "d5cdfe802dd7",
      "111.4": "c47ecfe2d983",
      "111.5": "bc609a26db96",
@@ -6541,7 +6547,7 @@
      "113.3": "9a5da92ae8a3",
      "113.4": "7748e385c256",
      "113.5": "885b6d021eed",
-     "114.1": "43859815ed75",
+     "114.1": "8810ea376aae",
      "114.2": "724e653285f4",
      "114.3": "e8cc8ae6e9c7",
      "114.4": "d3b63f67938f",
@@ -6621,7 +6627,7 @@
      "129.3": "be9ddb209354",
      "129.4": "cede9344e6b1",
      "129.5": "3dadd8195df7",
-     "130.1": "6acec0c962af",
+     "130.1": "cf7916585bbb",
      "130.2": "7974057fe1f1",
      "130.3": "a070d4984c4e",
      "130.4": "0a2abf2ae7b0",
