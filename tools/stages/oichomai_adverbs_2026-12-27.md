@@ -25,3 +25,6 @@ Cause: the card of ἀνδρείως (La. 194a) belongs to ἀνδρεῖος, s
 
 ## Review
 A separate AI reviewer compared the lexicon and the search before and after: 11,555 old headwords, none lost or altered; all 28 changed marks agree with the Greek; 40 random adverbs right. Corrected after the review, each with a test that failed first: μεῖζον, πλεῖστα open the adjective first; ἀτεχνῶς comes before ἀτέχνως; «храбро» leads to ἀνδρεῖος as well; ἀτεχνῶς shows its examples. Left: the number of an adjective includes its adverb's words (DEVELOPMENT.md); TODO row 52.
+
+## Intake of the answers
+`tools/read_uses.py` takes the answers through the same strict intake as `echo_uses.py` (`take`, `fault`; report `verb_cards_2026-12-27.md`, last section): a doubled, incomplete or impossible answer is refused, for ἐπί and for οἴχομαι; 24 cases with a spoilt copy of the files. Both registers written anew are the same to the letter.
