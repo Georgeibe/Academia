@@ -1,0 +1,5 @@
+# Verbs whose middle has a meaning of its own: the card, the table and the lexicon show the headword of the voice the word is used in. The lemma of the texts stays one (EDITORIAL.md 5); nothing in data/TEXT.json depends on this file.
+# Every form of such a verb is read first (tools/voice_uses.py; two AI readers); the voice of the parse then decides (active: a; middle, middle/passive, passive: m), because the reading found no place where voice and meaning part.
+# Meanings: AI, the Georgian not checked by a native speaker. lemma<TAB>a|m<TAB>headword<TAB>en<TAB>ru<TAB>ka<TAB>source
+διαλέγω	a	διαλέγω	pick out, sort, separate	отбирать, разбирать, сортировать	გადარჩევა, დახარისხება	LSJ s.v. διαλέγω A; Weisman s.v. («выбирать, отделять»); X. Oec. 8.9, Mem. 4.5.11-12
+διαλέγω	m	διαλέγομαι	converse, discuss	беседовать, рассуждать	საუბარი, მსჯელობა	LSJ s.v. διαλέγω B; Weisman s.v. (διαλέξομαι, rarely διαλεχθήσομαι, διελέχθην, διείλεγμαι)

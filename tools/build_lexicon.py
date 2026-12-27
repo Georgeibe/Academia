@@ -7,6 +7,9 @@ data/lexicon.json  = {"h": [[lemma, display, pos, en, ru, ka, count, main?], ...
                       "a": {adverb: adjective}}                                adverbs whose cards belong to an adjective
 data/lexex.json    = {lemma: [[hash, label, before, form, after], ...]}        examples for verbs and those adverbs from the site's texts
 
+A verb whose middle is a word of its own (tools/voice_heads.tsv: διαλέγω "sort", διαλέγομαι "converse") has two headwords: the parse of each form says which one it
+belongs to (tools/voice_uses.py). A form of the middle leads to the middle first and to the lemma after it; "v" {middle: lemma} tells the page where the dictionaries, the government and the table are.
+
 An adverb such as ἀνδρείως has the card of ἀνδρεῖος in the texts (parse "adverb"), and that stays so. Here it is a headword of its
 own, with meanings from tools/adverbs.tsv, so that a reader finds it by a form, by «храбро», "bravely" or „მამაცურად“.
 
@@ -16,6 +19,7 @@ Run after apply_glosses.py:  python3 tools/build_lexicon.py
 """
 import json, os, re, unicodedata as ud
 from collections import defaultdict
+from voice_uses import heads as voice_heads, voice
 
 here = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(here, '..', 'data')
@@ -61,6 +65,7 @@ for l in open(os.path.join(here, 'adverbs.tsv'), encoding='utf-8'):
     if l.strip() and l[0] != '#':
         c = l.rstrip('\n').split('\t')
         ADV[c[0]].append((plain(c[1]), c[1], *c[2:5]))
+VOICE, VN = voice_heads(), defaultdict(lambda: defaultdict(int))   # lemma -> its two words; words of the texts of each; forms -> the middle
 FROM, ADVN = {}, defaultdict(int)   # adverb headword -> adjective; its words in the texts that are filed under the adjective
 
 DEG, NOADV = defaultdict(lambda: defaultdict(int)), defaultdict(int)   # comparative or superlative form -> its adverbs with the places; the places where it is the adjective
@@ -110,6 +115,9 @@ for stem, tid, book, lab, authored in TEXTS:
                 if len(L[w[1]]) > 7:               # morphological lemma (εἶμι form): also under its main entry
                     lem = L[w[1]][7]
                     forms[plain(f)].add(lem)
+                vx = VOICE.get(lem) and voice(P[w[2]][0])
+                if vx:
+                    VN[lem][vx] += 1; lem = VOICE[lem][vx][0]; forms[plain(f)].add(lem)
                 i = txt.find(f, cur)
                 if i < 0:
                     continue
@@ -170,6 +178,15 @@ for adj, L_ in ADV.items():
 for a, k in KEY.items():
     if k != a and a in cands: cands[k] = cands.pop(a)
 
+# the two words of a verb (voice_heads.tsv)
+MID = {}
+for lem, x in VOICE.items():
+    for v in 'am':
+        k, en, ru, ka = x[v]
+        if v == 'm' and k in heads: raise SystemExit(f'voice_heads.tsv: {k} is a headword already')
+        heads[k] = [k, 'verb', en, ru, ka, VN[lem][v]]
+    MID[x['m'][0]] = lem
+
 # one vocabulary: a main entry counts the forms filed under its morphological lemmas too
 for m, c in MAINCNT.items():
     if m in heads:
@@ -183,6 +200,8 @@ for f, ls in forms.items():
     late = {idx[KEY[a]] for a, k in DEG[f].items() if k and k <= NOADV[f]} if f in DEG else ()
     if late:                     # μεῖζον: 91 of 97 places are the adjective, so μέγας stands before μεγάλως; θᾶττον the other way
         F[f].sort(key=lambda i: i in late)
+    if any(m in ls and lem in ls for m, lem in MID.items()):      # the word that is used before the lemma that has the dictionaries
+        F[f].sort(key=lambda i: order[i] in MID.values())
 # a form identical to the plain headword adds nothing
 for i, lem in enumerate(order):
     if F.get(plain(lem)) == [i]:
@@ -208,7 +227,7 @@ for lem, by in cands.items():
                 ex = u.pop(k)[1]; used.add(ex[3]); out.append(ex)
     EX[lem] = out
 
-json.dump({'h': H, 'f': F, 'a': FROM}, open(os.path.join(DATA, 'lexicon.json'), 'w', encoding='utf-8'),
+json.dump({'h': H, 'f': F, 'a': FROM, 'v': MID}, open(os.path.join(DATA, 'lexicon.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 json.dump(EX, open(os.path.join(DATA, 'lexex.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))

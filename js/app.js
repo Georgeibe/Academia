@@ -342,6 +342,22 @@ function vaseSwitch() {
   const V = VASE[S.lang] || VASE.en; a.href = `vase/${x.id}.html#${page}`; a.title = V; a.setAttribute('aria-label', V);
 }
 
+// verbs whose middle is a word of its own: διαλέγω "sort", διαλέγομαι "converse" (data/voice.json from tools/voice_heads.tsv: lemma -> { a, m: [headword, en, ru, ka] }). The lemma of the texts, the dictionaries and
+// the parse stay what they are; the voice of the parse says which word is shown, and every form of such a verb has been read for it (tools/voice_uses.py)
+let VOX = {}, VOXP = null;
+const loadVox = () => VOXP || (VOXP = fetch('data/voice.json?v=c1798365171').then(r => r.json()).then(d => { VOX = d; }).catch(() => {}));
+const voxOf = (lem, parse) => { const v = VOX[lem] && (/\bactive\b/.test(parse) ? 'a' : /middle|passive/.test(parse) ? 'm' : ''); return v ? { v, w: VOX[lem][v], o: VOX[lem][v === 'a' ? 'm' : 'a'] } : null; };
+const voxGl = w => { const g = glossLang(); return g === 'ru' ? w[2] : g === 'ka' ? w[3] : w[1]; };
+const VOXT = {
+  en: { m: 'Middle (deponent) of', a: 'Active; the middle is a word of its own:', p: 'Aorist passive in form, not in meaning.', l: ['Middle of', 'Middle, a word of its own'] },
+  ru: { m: 'Средний (отложительный) залог глагола', a: 'Действительный залог; средний — отдельное слово:', p: 'Аорист страдательный по форме, но не по значению.', l: ['Средний залог глагола', 'Средний залог, отдельное слово'] },
+  ka: { m: 'საშუალი (დეპონენტური) გვარი ზმნისა', a: 'მოქმედებითი გვარი; საშუალი ცალკე სიტყვაა:', p: 'ფორმით ვნებითი აორისტი, მნიშვნელობით — არა.', l: ['საშუალი გვარი ზმნისა', 'საშუალი გვარი, ცალკე სიტყვა'] } };
+// the groups of the table that belong to one of the two words: the active ones, or middle and passive together (διαλέξομαι, διελέχθην, διείλεγμαι)
+const VOXV = new WeakMap();
+function voxTable(V, v) {
+  if (!V) return V; if (!VOXV.has(V)) VOXV.set(V, {}); const c = VOXV.get(V);
+  return c[v] || (c[v] = Object.fromEntries(Object.entries(V).filter(([k]) => !/^[pifarlt][isomnp][amp]/.test(k) || (k[2] === 'a') === (v === 'a'))));
+}
 async function reader(id, b, pg) {
   const x = TEXTS.find(a => a.id === id && ready(a));
   if (!x) { location.hash = ''; return; }
@@ -352,7 +368,7 @@ async function reader(id, b, pg) {
   const file = x.books ? x.books[b] : x.file;
   if (!cache[file]) {
     $('app').innerHTML = `<p class="wrap empty">${esc(t().loading)}</p>`;
-    try { cache[file] = await (await fetch(file + '?v=c1798365171')).json(); }
+    try { cache[file] = (await Promise.all([fetch(file + '?v=c1798365171').then(r => r.json()), loadVox()]))[0]; }
     catch (e) { $('app').innerHTML = `<p class="wrap empty">${esc(t().failed)}</p>`; return; }
   }
   D = cache[file]; text = x; book = b;
@@ -466,11 +482,12 @@ function sectionHTML(txt, rng) {
 function vocabHTML(p) {
   const seen = new Map();
   const mainIx = i => { const m = D.L[i][7]; if (!m) return i; const k = D.L.findIndex(l => l[0] === m); return k < 0 ? i : k; };
-  for (const [, , rng] of p[1]) for (let id = rng[0]; id <= rng[1]; id++) seen.set(mainIx(D.W[id - 1][1]), 1);
+  const vx = {};   // lemma -> the words of the page: διαλέγομαι, not διαλέγω, where only the middle stands
+  for (const [, , rng] of p[1]) for (let id = rng[0]; id <= rng[1]; id++) { const w = D.W[id - 1]; seen.set(mainIx(w[1]), 1); const x = voxOf(D.L[w[1]][0], D.P[w[2]][0]); if (x) (vx[D.L[w[1]][0]] = vx[D.L[w[1]][0]] || new Map()).set(x.v, x.w); }
   const rows = [...seen.keys()].map(i => D.L[i]).filter(l => l[2] !== 'definite article').sort((a, b) => b[5] - a[5]);
   const where = text.books ? `${ROMAN[book]}.${p[0]}` : p[0];
   return `<section class="vocab"><h2>${esc(t().vocab_h(where))}</h2><table><tbody>${rows.map(l =>
-    `<tr><td class="g">${esc(l[1])}</td><td class="gl">${esc(gloss(l))}</td><td class="n">${l[5] + D.L.reduce((s, m) => s + (m[7] === l[0] ? m[5] : 0), 0)}</td></tr>`).join('')}</tbody></table></section>`;
+    `<tr><td class="g">${vx[l[0]] ? [...vx[l[0]].values()].map(w => esc(w[0])).join('<br>') : esc(l[1])}</td><td class="gl">${vx[l[0]] ? [...vx[l[0]].values()].map(w => esc(voxGl(w))).join('<br>') : esc(gloss(l))}</td><td class="n">${l[5] + D.L.reduce((s, m) => s + (m[7] === l[0] ? m[5] : 0), 0)}</td></tr>`).join('')}</tbody></table></section>`;
 }
 
 // copy button next to every section number: copies the Greek of the whole section
@@ -766,12 +783,13 @@ function show(id, count = true) {
   const w = D.W[id - 1], L = D.L[w[1]], P = D.P[w[2]];
   // L[7]: main dictionary entry of a morphological lemma (εἶμι forms → ἔρχομαι verbs; EDITORIAL.md)
   const dk = dictKey(L), vk = L[7] || L[0];
-  $('lem').textContent = L[1]; $('lem').dataset.l = dk; $('lem').dataset.v = vk;
+  const vox = voxOf(L[0], P[0]);
+  $('lem').textContent = vox ? vox.w[0] : L[1]; $('lem').dataset.l = dk; $('lem').dataset.v = vk;
   $('lem').dataset.lsj = L[7] && dk !== L[0] ? L[7] : dk;   // LSJ merges the εἰμί/εἶμι homonyms: show the main entry
   if (count) { VIEWS[L[0]] = (VIEWS[L[0]] || 0) + 1; try { localStorage.setItem('anagnosis_views', JSON.stringify(VIEWS)); } catch (e) {} }
   $('cnt').innerHTML = `${esc(t().times(L[5]))}<span class="seen">${esc((SEEN[S.lang] || SEEN.en)(VIEWS[L[0]] || 0))}</span>`;
-  $('gl').textContent = gloss(L);
-  mainInfo(L);
+  $('gl').textContent = vox ? voxGl(vox.w) : gloss(L);
+  mainInfo(L); voxInfo(vox, P[0]);
   $('ps').textContent = S.lang === 'ru' ? P[1] : S.lang === 'ka' ? (P[2] || P[0]) : P[0];
   provInfo(id); altInfo(id);
   if (L[0] === 'G' || L[0] === 'Gv') { $('ps').textContent = ''; $('alts').hidden = true; }   // the sign of a gap is no word: no part of speech, no other analyses
@@ -784,7 +802,7 @@ function show(id, count = true) {
   if (tk === 'n') nounInfo(L[0], w[0], L[2] !== 'noun' && (() => adjInfo(L[0], w[0], P[0], null, false, nx)));
   else if (tk === 'd') adjInfo(L[0], w[0], P[0], null, true, nx);
   else if (tk === 'a') adjInfo(L[0], w[0], P[0], L[2] === 'noun' && (() => nounInfo(L[0], w[0])), false, nx);
-  $('gov').hidden = true; $('pt').hidden = true; chdInfo(dk); wsmInfo(dk); krsInfo(dk); lsjInfo($('lem').dataset.lsj); if (L[2] === 'verb') { govInfo(vk); ptcInfo(vk, P[0]); verbInfo(vk, w[0], P[0], L); } else if (isPrep(P[0])) prepInfo(L[0], id - 1); else govInfo(vk);
+  $('gov').hidden = true; $('pt').hidden = true; chdInfo(dk); wsmInfo(dk); krsInfo(dk); lsjInfo($('lem').dataset.lsj); if (L[2] === 'verb') { govInfo(vk, vox); ptcInfo(vk, P[0]); verbInfo(vk, w[0], P[0], L, vox); } else if (isPrep(P[0])) prepInfo(L[0], id - 1); else govInfo(vk);
   degInfo(L, P[0], w[0]); idmInfo(id - 1);
   cxShow(id);
   $('card').classList.add('on'); cardX(S.cardX);
@@ -801,6 +819,11 @@ const MAINT = {
   ru: { h: 'Основная словарная статья', eimi: 'Форма глагола εἶμι «идти» (морфологическая лемма). В аттической прозе изъявительное наклонение настоящего времени εἶμι обычно имеет значение будущего; в сослагательном — всегда будущее; в желательном, инфинитиве и причастии — настоящее или будущее (Smyth 1880).' },
   en: { h: 'Main dictionary entry', eimi: 'A form of εἶμι “go” (morphological lemma). In Attic prose the present indicative of εἶμι is regularly future; the subjunctive always future; optative, infinitive and participle either present or future (Smyth 1880).' },
   ka: { h: 'ძირითადი ლექსიკონური სტატია', eimi: 'ზმნა εἶμι «სვლის» ფორმა (მორფოლოგიური ლემა). ატიკურ პროზაში εἶμι-ის აწმყოს თხრობითი კილო ჩვეულებრივ მომავლის მნიშვნელობისაა; კავშირებითი — ყოველთვის მომავალი; ნატვრითი, ინფინიტივი და მიმღეობა — აწმყო ან მომავალი (Smyth 1880).' } };
+function voxInfo(x, parse) {
+  const el = $('voxi'); if (!el) return; el.hidden = !x; if (!x) { el.innerHTML = ''; return; }
+  const X = VOXT[S.lang] || VOXT.en;
+  el.innerHTML = `<span class="pth">${esc(X[x.v])}</span> <a href="#lexicon/${encodeURIComponent(x.o[0])}" lang="grc">${esc(x.o[0])}</a> — ${esc(voxGl(x.o))}` + (x.v === 'm' && /aorist passive/.test(parse) ? `<div class="men">${esc(X.p)}</div>` : '');
+}
 function mainInfo(L) {
   const el = $('mainent'); if (!el) return;
   if (!L[7]) { el.hidden = true; return; }
@@ -1013,9 +1036,11 @@ const GOVT = {
 const govLabel = (c, X) => c === '0' ? X['0'] : '+ ' + (c === 'aa' ? X.aa : c.split('').map(k => X[k]).join(' + '));
 const govCls = c => c === '0' ? 'nil' : c === 'i' || c === 'p' ? 'inf' : c[0] === 'g' ? 'gen' : c[0] === 'd' || c === 'nd' ? 'dat' : 'acc';
 const itl = s => esc(s).replace(/_([^_]+)_/g, '<i>$1</i>');
-function govInfo(lem) {
+// of the two words of a verb: a row that names the middle (διαλέγομαι + dat.) belongs to it alone
+const voxGov = (rows, v) => { const R = rows && v ? rows.filter(r => /μαι$/.test(r[4] || '') === (v === 'm')) : rows; return R && R.length ? R : null; };
+function govInfo(lem, vox) {
   loadGov().then(G => {
-    const rows = G[lem];
+    const rows = voxGov(G[lem], vox && vox.v);
     if (!rows || !$('card').classList.contains('on') || $('lem').dataset.v !== lem) return;
     const lg = glossLang(), k = lg === 'ru' ? 1 : lg === 'ka' ? 3 : 2, X = GOVT[lg] || GOVT.en;
     $('gov').innerHTML = `<div class="govh">${esc(X.h)}</div>` + rows.map(r =>
@@ -1312,7 +1337,7 @@ function verbParHTML(id) {
     // the cell is the right one, but it does not have the form as the text writes it: said in words, not only by the broken line
     (MK.some(x => x.s === s && x.g === gk && x.i === i && x.as < 2) ? ` <small class="mept">${esc(X.txt)} <span lang="grc">${esc(form)}</span></small>` : '');
   const hasPtc = PKEYS.some(([t0, v0]) => V[t0 + 'p' + v0]);
-  const alt = S0.alt ? `<p class="note vbalt"><b lang="grc">${esc(S0.lem.replace(EIMI_TAG, ''))}</b> · <button class="pbtn" data-vbalt="${id}">${esc(X.alt)}: <span lang="grc">${esc(S0.alt.lem.replace(EIMI_TAG, ''))}</span></button></p>` : '';
+  const alt = S0.alt ? `<p class="note vbalt"><b lang="grc">${esc((S0.nm || S0.lem).replace(EIMI_TAG, ''))}</b> · <button class="pbtn" data-vbalt="${id}">${esc(X.alt)}: <span lang="grc">${esc((S0.alt.nm || S0.alt.lem).replace(EIMI_TAG, ''))}</span></button></p>` : '';
   let h = alt + (hasPtc ? ptcNav(id, 'conj') : '') + (Vs.length > 1 ? `<div class="vtabs vv">${Vs.map(x => `<button class="vtab${x === v ? ' on' : ''}" data-vp="${id}" data-vv="${x}">${esc(vlab(x))}</button>`).join('')}</div>` : `<p class="vlab">${esc(vlab(v))}</p>`);
   for (const [m, gr, ts] of VMOOD) {
     let blocks = '';
@@ -1355,15 +1380,15 @@ function verbParHTML(id) {
   return h;
 }
 let curVerb = null;
-function verbInfo(lem, form, parse, T0) {
+function verbInfo(lem, form, parse, T0, vox) {
   // εἶμι and its compounds: the card belongs to the dictionary entry of ἔρχομαι, but a finite form or infinitive stands in the table of its own morphological lemma (EDITORIAL.md 1);
   // the table of the entry is one tap away, and the participles stay there
   const own0 = T0 && T0[7] === lem && PTCD.verbCells(parse) ? loadVerb(T0[0]) : null;
   const c0 = CSEQ; Promise.all([loadVerb(lem), own0]).then(([M, O]) => { if (stale(c0)) return;
-    const own = O && PTCD.verbMarks([O], form, parse).length > 0, V = own ? O : M;
+    const own = O && PTCD.verbMarks([O], form, parse).length > 0, V = own ? O : vox ? voxTable(M, vox.v) : M;
     if (!V || V['='] && ptcParse(parse) || !$('card').classList.contains('on') || $('lem').dataset.v !== lem) return;
     const L0 = T0;
-    VST.pd = { V, form, parse, lem: own ? T0[0] : lem, alt: own && M ? { V: M, lem } : null, morph: L0 ? L0[0] : lem, gl: $('gl').textContent, ...vbSel(V, parse, form) }; curVerb = true; curNoun = null; curAdj = null;
+    VST.pd = { V, form, parse, lem: own ? T0[0] : lem, alt: own && M ? { V: M, lem } : vox ? { V: voxTable(M, vox.v === 'a' ? 'm' : 'a'), lem, nm: vox.o[0], gl: voxGl(vox.o) } : null, nm: vox ? vox.w[0] : '', morph: vox ? vox.w[0] : L0 ? L0[0] : lem, gl: $('gl').textContent, ...vbSel(V, parse, form) }; curVerb = true; curNoun = null; curAdj = null;
     const pp = ptcParse(parse);
     if (pp) {   // a participle: its declension, the cell from the parse; the conjugation and Participia one tap away
       const k = pkeyOf(V, pp.k), vs = ptcVars(V, lem, k), me = plainAcc(form);
@@ -1379,7 +1404,7 @@ function verbInfo(lem, form, parse, T0) {
 }
 document.addEventListener('click', e => {   // from the table of εἶμι to that of ἔρχομαι and back
   const b = e.target.closest('[data-vbalt]'), S0 = b && VST[b.dataset.vbalt]; if (!S0 || !S0.alt) return;
-  const to = S0.alt; S0.alt = { V: S0.V, lem: S0.lem }; S0.V = to.V; S0.lem = to.lem; Object.assign(S0, vbSel(to.V, S0.parse, S0.form)); S0.pv = null; $('pd').innerHTML = parBoxHTML('pd');
+  const to = S0.alt; S0.alt = { V: S0.V, lem: S0.lem, nm: S0.nm, gl: S0.gl }; S0.V = to.V; S0.lem = to.lem; S0.nm = to.nm; if (to.nm) { S0.morph = to.nm; S0.gl = to.gl; } Object.assign(S0, vbSel(to.V, S0.parse, S0.form)); S0.pv = null; $('pd').innerHTML = parBoxHTML('pd');
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('.vtab'); if (!b || b.classList.contains('ptab')) return;
@@ -1429,8 +1454,8 @@ const PDU = ['τὼ', 'τοῖν'];   // the Attic dual article, one form for th
 // the variants of one participle key: [{R (declension), att (36 booleans), note, m}]
 const PVC = new Map();
 function ptcVars(V, lem, k) {
-  const ck = lem + '|' + k; if (PVC.has(ck)) return PVC.get(ck);
-  const val = V[k]; if (!val || typeof PTCD === 'undefined') return [];
+  const val = V[k], ck = lem + '|' + k; if (val && PVC.has(ck)) return PVC.get(ck);
+  if (!val || typeof PTCD === 'undefined') return [];
   const hints = Object.keys(V).filter(kk => kk.length === 3 && kk[0] === k[0]).flatMap(kk => V[kk].split(/[|,]/)).flatMap(x => x.split('/')).filter(Boolean);
   let [ms, fs, ns] = (val.split(',').concat(['', ''])).slice(0, 3).map(x => x.split('/'));
   const imp = (V[k + '!'] || '') === 'imp'; if (!ms.some(Boolean) && ns[0]) ms = [ns[0].replace(/όν$/, 'ών').replace(/ον$/, 'ων').replace(/ός$/, 'ώς')];
@@ -1785,15 +1810,18 @@ const LEXKIN = { ru: ['Наречие от', 'Наречие'], en: ['Adverb of'
 function lexKin(X, lem) {
   const K = LEXKIN[S.lang] || LEXKIN.en, A = X.a || {}, at = l => X.h.find(h => h[0] === l), a = h => `<a href="#lexicon/${encodeURIComponent(h[0])}" lang="grc">${esc(h[1] || h[0])}</a>${lexGloss(h) ? ' — ' + esc(lexGloss(h)) : ''}`;
   const from = A[lem] && at(A[lem]), to = Object.keys(A).filter(k => A[k] === lem).map(at).filter(Boolean);
+  const Q = X.v || {}, VK = (VOXT[S.lang] || VOXT.en).l, vf = Q[lem] && at(Q[lem]), vt = Object.keys(Q).filter(k => Q[k] === lem).map(at).filter(Boolean), kin = (l, hs) => `<p class="lexs lexkin"><span class="pth">${esc(l)}:</span> ${hs.map(a).join('; ')}</p>`;
+  if (vf || vt.length) return (vf ? kin(VK[0], [vf]) : '') + (vt.length ? kin(VK[1], vt) : '');
   return (from ? `<p class="lexs lexkin"><span class="pth">${esc(K[0])}:</span> ${a(from)}</p>` : '') + (to.length ? `<p class="lexs lexkin"><span class="pth">${esc(K[1])}:</span> ${to.map(a).join('; ')}</p>` : '');
 }
 function lexEntry(X, i) {
-  const h = X.h[i], lem = h[0], X0 = LEXT[S.lang] || LEXT.en, lg = S.lang;
+  const h = X.h[i], hd = h[0], X0 = LEXT[S.lang] || LEXT.en, lg = S.lang;
+  const lem = (X.v || {})[hd] || hd, vv = lem !== hd ? 'm' : Object.values(X.v || {}).includes(hd) ? 'a' : '';   // διαλέγομαι: dictionaries, government and table stand under διαλέγω
   const pos = h[2] ? ((LEXPOS[lg] || {})[h[2]] || h[2]) : '';
   $('lent').innerHTML = `<article class="lexe">
-    <h2 lang="grc">${esc(h[1] || lem)}</h2>
+    <h2 lang="grc">${esc(h[1] || hd)}</h2>
     <p class="lexm">${pos ? `<span class="lexpos">${esc(pos)}</span> · ` : ''}${esc(X0.times(h[6]))}</p>
-    ${lexGloss(h) ? `<p class="lexg">${esc(lexGloss(h))}</p>` : ''}${lexKin(X, lem)}
+    ${lexGloss(h) ? `<p class="lexg">${esc(lexGloss(h))}</p>` : ''}${lexKin(X, hd)}
     <div id="lchd"></div><div id="lwsm" class="lexs"></div><div id="lkrs" class="lexs"></div><div id="llsj"></div><div id="lnoun"></div><div id="lgov"></div><div id="lex"></div></article>`;
   if (h[2] === 'adjective' || h[2] === 'adverb' || /pronoun/.test(h[2] || '')) Promise.all([loadAdjPro(lem), loadDegs()]).then(([{ a, pron }, G]) => {
     const dg = !pron && (G.deg[lem] || G.adv[lem]); if (!a && !dg || h[2] === 'adverb' && !dg || !$('lnoun')) return;
@@ -1809,20 +1837,20 @@ function lexEntry(X, i) {
   loadKrs().then(K => { if (!K[lem] || !$('lkrs')) return; wsmHTML(K[lem], $('lkrs'), KRSH, KRSN); });
   loadLsj().then(L => { if (!L[lem] || !$('llsj')) return; $('llsj').innerHTML = `<p class="lexs"><span class="pth">${esc(ux().lsj)}:</span> ${esc(L[lem])}</p>`; });
   loadGov().then(G => {
-    const rows = G[lem]; if (!rows || !$('lgov')) return;
+    const rows = voxGov(G[lem], vv); if (!rows || !$('lgov')) return;
     const k = lg === 'ru' ? 1 : lg === 'ka' ? 3 : 2, GX = GOVT[lg] || GOVT.en;
     $('lgov').innerHTML = `<section class="lexgov"><h3>${esc(GX.h)}</h3>` + rows.map(r =>
       `<div class="govr">${r[4] ? `<b lang="grc">${esc(r[4])}</b> ` : ''}<span class="gc ${govCls(r[0])}">${esc(govLabel(r[0], GX))}</span> ${itl(r[k] || r[2])}` +
       (r[5] ? `<div class="gove"><span lang="grc">${esc(r[5])}</span> — <a class="lexa" href="#${esc(r[7])}">${esc(r[6])}</a></div>` : '') + '</div>').join('') + '</section>';
   });
   if (h[2] !== 'verb' && h[2] !== 'adverb') return;
-  if (h[2] === 'verb') loadVerb(lem).then(V => {
-    if (!V || !$('lnoun')) return;
-    VST.lvb = { V, lem, gl: lexGloss(h), form: null, ...vbSel(V, '') };
+  if (h[2] === 'verb') loadVerb(lem).then(V0 => {
+    const V = vv ? voxTable(V0, vv) : V0; if (!V || !$('lnoun')) return;
+    VST.lvb = { V, lem, morph: hd, gl: lexGloss(h), form: null, ...vbSel(V, '') };
     $('lnoun').innerHTML = `<section class="lexgov lexnoun lexverb"><h3>${esc((VPL[S.lang] || VPL.en).h)}</h3><div id="lvb">${parBoxHTML('lvb')}</div></section>`;
   });
   loadLexEx().then(E => {
-    const ex = E[lem]; if (!ex || !ex.length || !$('lex')) return;
+    const ex = E[hd]; if (!ex || !ex.length || !$('lex')) return;
     $('lex').innerHTML = `<section class="lexex"><h3>${esc(X0.ex)}</h3>` + ex.map(e =>
       `<p><span lang="grc">${esc(e[2])}<b>${esc(e[3])}</b>${esc(e[4])}</span> — <a class="lexa" href="#${esc(e[0])}">${esc(lexLab(e[1]))}</a></p>`).join('') + '</section>';
   });
@@ -2004,7 +2032,7 @@ async function syntax(id) {
     });
     window.scrollTo(0, 0); return;
   }
-  let H; try { H = await (await fetch(`data/handouts/${id}.json?v=c1798365171`)).json(); } catch (e) { location.hash = '#syntax'; return; }
+  let H; try { H = (await Promise.all([fetch(`data/handouts/${id}.json?v=c1798365171`).then(r => r.json()), loadVox()]))[0]; } catch (e) { location.hash = '#syntax'; return; }
   document.title = `${L3(H.title)} · Anagnosis`;
   D = Object.assign({ tr: {}, C: [], I: [], pages: [] }, H.D || { W: [], L: [], P: [] });
   const RL = ROLE_L[S.lang] || ROLE_L.en;

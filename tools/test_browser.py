@@ -180,6 +180,41 @@ async def adverbs(pg, F):
     elif not (await pg.locator('#lem').inner_text()).startswith('ἀνδρεῖος') or 'adverb' not in await pg.locator('#ps').inner_text(): F('La. 194 ἀνδρείως: the card has another lemma or parse')
     await pg.keyboard.press('Escape')
 
+async def voices(pg, F):
+    """διαλέγομαι "converse" and διαλέγω "sort" (tools/voice_heads.tsv): the card shows the headword and the meaning of the word that is used, the table its paradigm with the cell of the parse, the other word one tap away; the lexicon has both."""
+    G = {'ru': ('беседовать', 'разбирать'), 'en': ('converse', 'sort'), 'ka': ('საუბარი', 'დახარისხება')}
+    for lang, (mid, act) in G.items():
+        await pg.goto(BASE); await pg.wait_for_selector(f'.lang button[data-lang={lang}]', timeout=10000); await pg.locator(f'.lang button[data-lang={lang}]').click()
+        for route, word, head, gl, mark, tabs in (('#apology-19', 'διαλεγομένου', 'διαλέγομαι', mid, 'διαλεγομένου', 0), ('#parmenides-126', 'διελέχθησαν', 'διαλέγομαι', mid, 'διελέχθησαν', 2), ('#sophist-218', 'διείλεγμαι', 'διαλέγομαι', mid, 'διείλεγμαι', 2), ('#protagoras-335', 'διαλέξομαι', 'διαλέγομαι', mid, 'διαλέξομαι', 2), ('#memorabilia-4-5', 'διαλέγοντας', 'διαλέγω', act, 'διαλέγοντας', 0), ('#oeconomicus-8', 'διαλέγειν', 'διαλέγω', act, 'διαλέγειν', 1)):
+            await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
+            if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
+            await pg.wait_for_timeout(500); c = [await pg.locator(q).inner_text() for q in ('#lem', '#gl', '#voxi')]
+            if c[0] != head or gl not in c[1] or ('διαλέγω' if head != 'διαλέγω' else 'διαλέγομαι') not in c[2]: F(f'{lang} {word}: the card says {c}')
+            await pg.locator('#par').click(); await pg.wait_for_timeout(500); box = await pg.locator('#pd').inner_text(); me = await pg.evaluate("[...document.querySelectorAll('#pd .me')].map(e => e.textContent)")
+            if not me or not all(mark in m for m in me): F(f'{lang} {word}: marked {me}')
+            if tabs:
+                if 'διείπομεν' in box or (head == 'διαλέγομαι') == ('διαλέγειν' in box): F(f'{lang} {word}: the table is not that of {head}: {box[:150]!r}')
+                b = pg.locator('#pd [data-vbalt]')
+                if await b.count() != 1: F(f'{lang} {word}: no way to the other word')
+                else:
+                    await b.click(); await pg.wait_for_timeout(200); box2 = await pg.locator('#pd').inner_text()
+                    if (head == 'διαλέγομαι') != ('διαλέγειν' in box2): F(f'{lang} {word}: the other table: {box2[:150]!r}')
+            await pg.keyboard.press('Escape')
+        await pg.goto(BASE + '#lexicon'); await pg.wait_for_selector('#lq', timeout=10000)
+        for q, want in (('беседовать', 'διαλέγομαι'), ('converse', 'διαλέγομαι'), ('διαλέγομαι', 'διαλέγομαι'), ('διελέχθη', 'διαλέγομαι'), ('dialegomai', 'διαλέγομαι'), ('διαλέγω', 'διαλέγω'), ('დახარისხება', 'διαλέγω'), ('сортировать', 'διαλέγω')):
+            await pg.fill('#lq', q)
+            try: await pg.wait_for_function("([q, w]) => document.getElementById('lq').value === q && [...document.querySelectorAll('#lres .lexr b')].slice(0, 3).some(b => b.textContent === w)", arg=[q, want], timeout=6000)
+            except Exception: F(f'lexicon ({lang}): {q}: {want} is not among the first: {(await pg.locator("#lres .lexr b").all_inner_texts())[:4]}')
+        for lem, yes, no in (('διαλέγομαι', 'διελέχθην', 'διαλέγειν'), ('διαλέγω', 'διαλέγειν', 'διελέχθην')):
+            await pg.goto(BASE + '#lexicon/' + lem)
+            try: await pg.wait_for_function("w => document.querySelector('#lent h2').textContent === w && document.querySelector('#lvb .cjt') && document.querySelector('#lex .lexex') && document.querySelector('#lwsm').textContent && document.querySelector('#llsj').textContent", arg=lem, timeout=8000)
+            except Exception: F(f'lexicon ({lang}) {lem}: table, examples or dictionaries are missing'); continue
+            tx = await pg.evaluate("async () => { let s = ''; for (let i = 0; i < 9; i++) { const b = document.querySelectorAll('#lvb .vtab:not(.ptab)')[i]; if (!b) break; b.click(); s += document.querySelector('#lvb').innerText } return s + document.querySelector('#lvb').innerText }")
+            if yes not in tx or no in tx: F(f'lexicon ({lang}) {lem}: another table: {tx[:200]!r}')
+            if ('διαλέγω' if lem != 'διαλέγω' else 'διαλέγομαι') not in await pg.locator('#lent .lexkin').inner_text(): F(f'lexicon ({lang}) {lem}: no way to the other word')
+            if (await pg.locator('#lgov .govr').count() > 0) != (lem == 'διαλέγομαι'): F(f'lexicon ({lang}) {lem}: government of the wrong word')
+        if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'voices ({lang}): wider than the screen')
+
 async def verb_cells(pg, F):
     """The table marks the one cell the parse of the card names (An. 6.3.25: ἀπῆλθον 3rd plural, not the 1st singular as well), in the table of the morphological lemma (ἀπῇσαν: ἄπειμι (εἶμι),
     the table of ἀπέρχομαι one tap away); a verb of motion with ἐπί "against" keeps its meaning, and the construction is explained beside it."""
@@ -566,7 +601,7 @@ async def features(b, vw, name):
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the paradigm is wider than the screen')
         await pg.screenshot(path=f'/tmp/w4/eimi_{vw[0]}_{word}.png') if os.environ.get('SHOT') else None
         await pg.keyboard.press('Escape')
-    await verb_cells(pg, F); await adverbs(pg, F)
+    await verb_cells(pg, F); await adverbs(pg, F); await voices(pg, F)
     await pg.goto(BASE + '#anabasis-1-1'); await pg.wait_for_selector('#text .w')      # the text remembers its page: back to the first
     # a hand annotation that was also read by AI shows both, and stays a hand annotation
     await pg.goto(BASE + '#crito-43'); await pg.wait_for_selector('#text .w'); D_ = json.load(open(os.path.join(ROOT, 'data/crito.json'), encoding='utf8')); i_ = D_['Q'].index('m')
@@ -923,6 +958,8 @@ async def main():
                 if os.environ.get('ONLY_RULER'): await ruler(b, vw, name); await ruler_touch(b, vw, name); await vase_translation(b, vw, name); continue
                 if os.environ.get('ONLY_LEX'):
                     ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}); pg = await ctx.new_page(); await adverbs(pg, lambda m: fails.append(f'{name} {m}')); await ctx.close(); continue
+                if os.environ.get('ONLY_VOICE'):
+                    ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}); pg = await ctx.new_page(); await voices(pg, lambda m: fails.append(f'{name} {m}')); await ctx.close(); continue
                 if os.environ.get('ONLY_CELLS'):
                     ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}); pg = await ctx.new_page(); await verb_cells(pg, lambda m: fails.append(f'{name} {m}')); await ctx.close(); continue
                 if os.environ.get('ONLY_VASE'): await vase_switch(b, vw, name); await vase_translation(b, vw, name); continue
