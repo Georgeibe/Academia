@@ -7,7 +7,7 @@ usage: epi_uses.py            the register against the answers, the texts and to
 import collections, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import echo_uses as e, infinitives as inf
 from mark_fixes import at
-HERE = os.path.join(e.R, 'tools', 'stages', 'epi_uses'); FILE = os.path.join(e.R, 'tools', 'epi_uses.tsv'); TEXTS = e.TEXTS; ID = 'epi_hostile'
+HERE = os.path.join(e.R, 'tools', 'stages', 'epi_uses'); FILE = os.path.join(e.R, 'tools', 'epi_uses.tsv'); TEXTS = e.TEXTS; ID = 'epi_hostile'; CODES = 'HDFN'
 HEAD = '''# ἐπί (ἐπ’, ἐφ’) + accusative in Plato and Xenophon, every one: against somebody or not. Two AI readers apart, a third where they differ or doubt. AI review, no person has checked it. Written by tools/epi_uses.py --write, never by hand.
 # text<TAB>section<TAB>the ἐπί (FORM#n)<TAB>code<TAB>verb and object (FORM#n, @SECTION beyond the section)<TAB>sure 1/0<TAB>settled by two readers or the third<TAB>note
 # code: H against, hostile (marked if sure) · O anything else: to, towards; for, to fetch; over, upon, extent (no mark: the card of ἐπί has these meanings)
@@ -20,31 +20,33 @@ def answers():
     out = ({}, {}, {}); now, bad = e.kept(HERE)
     for f in sorted(now):
         m = re.fullmatch(r'(?:r([12])p\d|third)\.ans\.tsv', f)
-        for r in e.rd(f, HERE) if m else []:
-            if r[0] != 'END': out[int(m[1]) - 1 if m[1] else 2][r[0]] = (r + [''] * 4)[1:5]
+        if m: bad += e.take(f, HERE, CODES, out[int(m[1]) - 1 if m[1] else 2])
     return out, bad
 SHEETS = {}
 def places(t, d):
-    if (t, id(d)) not in SHEETS: SHEETS[t, id(d)] = (d, [x[:3] for x in e.sheet(t, d, asked(d), True, 30, 10)])
+    if (t, id(d)) not in SHEETS: SHEETS[t, id(d)] = (d, [(*x[:3], max(map(int, re.findall(r'/(\d+)', x[3])))) for x in e.sheet(t, d, asked(d), True, 30, 10)])   # the last: how many words the reader saw
     return SHEETS[t, id(d)][1]
 def made(D, A):
     """the register that follows from the answers, and what is wrong with them"""
     bad, out, ids = [], [], set(); one, two, third = A; planted = json.load(open(os.path.join(HERE, 'planted_third.json')))
     for t, d in D.items():
         W, S = d['W'], inf.sections(d)
-        for i, a, j in places(t, d):
+        for i, a, j, size in places(t, d):
             ids.add(i); x, y, z = one.get(i), two.get(i), third.get(i); s = i[len(t) + 1:].rsplit('.', 1)[0]
             if not x or not y: bad.append(('not read by two', i)); continue
+            odd = [(i, w) for w in (e.fault(q, CODES) for q in (x, y, z) if q) if w]
+            if odd: bad += [('unusable answer', *o) for o in odd]; continue
+            # the words of every reader are looked at, also of the one who is not followed
+            odd = [('a word that is not there', i, c) for q in (x, y, z) if q and q[1] != '-' for c in q[1].split(',') for n, _, f in [c.strip().partition(':')] if int(n) > size or W[a + int(n) - 1][0] != f]
+            if odd: bad += odd; continue
             W2 = lambda q: frozenset(c.strip() for c in q[1].split(',') if ':' in c)
             differ = (x[0] == 'H') != (y[0] == 'H') or x[0] == 'H' and W2(x) != W2(y) or '0' in (x[2], y[2])
             if differ and not z: bad.append(('the readers differ and no third decided', i)); continue
             if z and not differ and i not in planted: bad.append(('a third reading that nothing asked for', i))
             q = z if differ else x; js = []
             for c in sorted(W2(q), key=lambda c: int(c.split(':')[0])):
-                n, _, f = c.partition(':'); k = a + int(n) - 1
-                if W[k][0] != f: bad.append(('a word that is not there', i, c)); continue
-                js.append(k)
-            H = q[0] == 'H'; out.append([t, s, inf.spot(d, s, [j]), 'H' if H else 'O', ' '.join(inf.spot(d, s, [k]) for k in js) if H else '-', q[2] or '1', 'third' if differ else 'two', q[3] if H or q[2] == '0' else ''])
+                js.append(a + int(c.split(':')[0]) - 1)
+            H = q[0] == 'H'; out.append([t, s, inf.spot(d, s, [j]), 'H' if H else 'O', ' '.join(inf.spot(d, s, [k]) for k in js) if H else '-', q[2], 'third' if differ else 'two', q[3] if H or q[2] == '0' else ''])
             if H and not js: bad.append(('against whom?', i))
     return out, bad + [('an answer for no place', i) for i in (one.keys() | two.keys() | third.keys()) - ids]
 def check(rows, D, A, listed):

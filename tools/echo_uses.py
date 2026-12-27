@@ -74,15 +74,30 @@ def kept(here):
     """files of a folder of answers that are not as they were recorded (files.tsv)"""
     now = {f: digest(open(os.path.join(here, f), 'rb').read()) for f in os.listdir(here) if f != 'files.tsv'}; was = {f[0]: f[1] for f in rd('files.tsv', here)}
     return now, [('a kept file changed, is gone or is not in the list', f) for f in sorted(now.keys() | was.keys()) if now.get(f) != was.get(f)]
+def fault(q, codes, least=1):
+    """why an answer [code, companions, sure, note] cannot be used, or None: nothing is guessed for what a reader left out (no certainty is not certainty)"""
+    if len(q) != 4: return 'not five fields'
+    if q[0] not in set(codes): return f'unknown code {q[0]!r}'
+    if q[2] not in ('0', '1'): return f'certainty is neither 0 nor 1: {q[2]!r}'
+    for c in q[1].split(',') if q[1] != '-' else []:
+        m = re.fullmatch(r'(\d+):(\S+)', c.strip())
+        if not m or int(m[1]) < least: return f'not number:word: {c!r}'
+def take(f, here, codes, into, least=1, end=True):
+    """the answers of one file into {id: [code, companions, sure, note]}; returns what is wrong. A second answer for a place never replaces the first; the last line is END and the number of answers"""
+    bad, L = [], rd(f, here); stop = [r for r in L if r[0] == 'END']; L = [r for r in L if r[0] != 'END']
+    if end and (len(stop) != 1 or rd(f, here)[-1] != ['END', str(len(L))]): bad.append(('incomplete: the last line is not END and the number of answers', f, len(L)))
+    for r in L:
+        why = fault(r[1:], codes, least)
+        if why: bad.append(('unusable answer', f, r[0], why))
+        elif r[0] in into: bad.append(('answered twice', f, r[0]))
+        else: into[r[0]] = r[1:]
+    return bad
 def answers():
     """(first reader, second, third): {id: [code, companions, sure, note]}, the third with the answers to planted differences; and what is wrong with the files"""
     out = ({}, {}, {}); now, bad = kept(HERE)
     for f in sorted(now):
         m = re.fullmatch(r'(?:r([12])[PX]\d|(third))\.ans\.tsv', f)
-        for r in rd(f) if m else []:
-            k = out[int(m[1]) - 1 if m[1] else 2]; r += [''] * (5 - len(r))
-            if r[0] in k: bad.append(('answered twice', f, r[0]))
-            k[r[0]] = r[1:5]
+        if m: bad += take(f, HERE, MARK, out[int(m[1]) - 1 if m[1] else 2], 0, False)     # number 0: a word beyond the sentence shown; these files have no last line
     return out, bad
 def expected(D, A, decisions):
     """{(text, index of the ἔχω): (code, companions as indices, sure, who)} that follows from the answers and the decisions; and what is wrong"""
@@ -114,7 +129,7 @@ def expected(D, A, decisions):
                 except (KeyError, ValueError) as e: bad.append(('decision: no such word', i, str(e))); continue
                 if (code2, sorted(js2), sure2) == (code, sorted(js), sure): bad.append(('a decision that decides nothing', i))
                 code, js, sure = code2, js2, sure2
-            out[t, j] = (code, tuple(sorted(js)) if code in 'IASREQ' or i in dec else (), sure or '1', who)
+            out[t, j] = (code, tuple(sorted(js)) if code in 'IASREQ' or i in dec else (), sure, who)
     bad += [('a decision for no place', i) for i in dec.keys() - used] + [('an answer for no place', i) for i in (one.keys() | two.keys() | third.keys()) - ids if i != 'END']; return out, bad
 def against(rows, D, A, decisions):
     """what in the register does not follow from the answers of the readers and the decisions (tools/stages/echo_uses/decisions.tsv)"""

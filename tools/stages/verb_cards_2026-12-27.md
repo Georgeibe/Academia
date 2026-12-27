@@ -22,3 +22,6 @@ The infinitives of Plato's Symposium. Natural cut for two parts: 198a, after the
 
 ## After the publication of echo-uses (59dfce62)
 `main` was merged into this branch. The only conflict was the publication stamp in one line of `js/app.js`; the branch differs from the new `main` in the same 119 files and lines as from the old one.
+
+## Intake of the answers (independent audit of 27 December 2026)
+The audit found that `epi_uses.py` let a second answer for a place replace the first, and took a missing certainty for "sure". Now `echo_uses.take` and `fault`, shared by the registers of ἔχω and ἐπί, refuse: a place answered twice, a certainty other than 0 or 1, an unknown code, a line without its five fields, a file whose last line is not END and the true number, a word that does not stand at its number or beyond the sentence shown (also of the reader who is not followed). Each case has a test that failed before the repair. The kept answers have none of these faults: both registers written anew are the same to the letter.
