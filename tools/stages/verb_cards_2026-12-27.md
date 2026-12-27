@@ -19,3 +19,6 @@ Sources: Smyth 1689.3 d (ἔπλεον ἐπὶ τοὺς Ἀθηναίους, T
 
 ## Not begun
 The infinitives of Plato's Symposium. Natural cut for two parts: 198a, after the speech of Agathon.
+
+## After the publication of echo-uses (59dfce62)
+`main` was merged into this branch. The only conflict was the publication stamp in one line of `js/app.js`; the branch differs from the new `main` in the same 119 files and lines as from the old one.
