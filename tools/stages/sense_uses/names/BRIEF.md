@@ -1,0 +1,5 @@
+# Which bearer of the name? (AI review)
+/tmp/v15/names_sheet.md: every place of four names in the texts, the name between ** **, words numbered. Decide each place from its sentence, and where that is not enough from the text around it (field `pages` in /tmp/phil15/data/TEXT.json, read only; TEXT = first part of the id). Never decide by the text's title alone: a book can hold two bearers.
+One line each, 4 fields separated by TAB: id, code, sure 1/0, ground (English, up to 12 words: the words that show it; for a run of places about the same man in one conversation "as SECTION" is enough).
+Codes: Ἴων `R` Ion the rhapsode of Ephesus · `I` an Ionian, the Ionians — Γωβρύας `A` the Assyrian who goes over to Cyrus the Great · `P` a Persian, one of the commanders of Artaxerxes II — Ἀρίστιππος `C` of Cyrene, the companion of Socrates · `T` the Thessalian (of Larisa) — Οὐρανία `M` the Muse · `V` Aphrodite Urania. `X` another bearer: say who.
+No web, no agents, no scripts that judge. Write ans.tsv in your folder, last line `END<TAB>number of items`. Reply in at most three lines.

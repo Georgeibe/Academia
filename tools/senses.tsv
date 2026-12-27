@@ -1,0 +1,12 @@
+# Words whose meaning is chosen place by place, whatever the parse says: two bearers of one name now; later the verbs whose voice does not decide (EDITORIAL.md 5). The lemma of the texts stays one; its own short meaning (tools/glosses*.tsv) names all the senses.
+# Every place of such a lemma stands in tools/sense_uses.tsv, read in its sentence. tools/senses.py checks both files and writes data/senses.json.
+# table (verbs only): a = active groups of the table, m = middle and passive, * = the whole table; - = no verb. Georgian: AI, not checked by a native speaker.
+# lemma<TAB>sense (one capital letter)<TAB>headword<TAB>en<TAB>ru<TAB>ka<TAB>table<TAB>source
+Ἴων	R	Ἴων, ωνος, ὁ	Ion (rhapsode of Ephesus)	Ион (рапсод из Эфеса)	იონი (რაფსოდი ეფესოდან)	-	Pl. Ion 530a, 533c; LSJ gives only the tribe
+Ἴων	I	Ἴων, ωνος, ὁ	an Ionian; (pl.) the Ionians	иониец; (мн. ч.) ионийцы	იონიელი; (მრ. რ.) იონიელები	-	LSJ s.v. Ἴων
+Γωβρύας	A	Γωβρύας, ου, ὁ	Gobryas (an Assyrian who goes over to Cyrus the Great)	Гобрий (ассириец, перешедший к Киру Великому)	გობრიასი (ასურელი, რომელიც კიროს დიდის მხარეს გადავიდა)	-	X. Cyr. 4.6.1-2
+Γωβρύας	P	Γωβρύας, ου, ὁ	Gobryas (Persian commander of Artaxerxes II)	Гобрий (персидский военачальник Артаксеркса II)	გობრიასი (არტაქსერქსე II-ის სპარსელი სარდალი)	-	X. An. 1.7.12
+Ἀρίστιππος	C	Ἀρίστιππος, ου, ὁ	Aristippus (of Cyrene, companion of Socrates)	Аристипп (из Кирены, собеседник Сократа)	არისტიპოსი (კირენელი, სოკრატეს თანამოსაუბრე)	-	X. Mem. 2.1, 3.8; Pl. Phd. 59c; D.L. 2.65
+Ἀρίστιππος	T	Ἀρίστιππος, ου, ὁ	Aristippus (Thessalian, of Larisa)	Аристипп (фессалиец, из Ларисы)	არისტიპოსი (თესალიელი, ლარისიდან)	-	X. An. 1.1.10; Pl. Men. 70b
+Οὐρανία	M	Οὐρανία, ας, ἡ	Urania (one of the Muses)	Урания (одна из муз)	ურანია (ერთ-ერთი მუზა)	-	Pl. Phdr. 259d, Smp. 187d; LSJ s.v. Οὐρανία
+Οὐρανία	V	Οὐρανία, ας, ἡ	Urania, the Heavenly (epithet of Aphrodite)	Урания, Небесная (эпитет Афродиты)	ურანია, ზეციერი (აფროდიტეს ეპითეტი)	-	Pl. Smp. 180d; X. Smp. 8.9; LSJ s.v. οὐράνιος
