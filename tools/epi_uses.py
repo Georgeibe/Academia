@@ -4,7 +4,7 @@ tools/epi_uses.tsv has one line for each; tools/idioms.py takes its marks (epi_h
 The register is made from the kept answers (tools/stages/epi_uses): two readers apart; where they differ on H, on its words, or one is in doubt, the third. Smyth 1689.3 d (ἔπλεον ἐπὶ τοὺς Ἀθηναίους, Th. 2.90); Middle Liddell s.v. ἐπί (accusative: in hostile sense, against); Goodwin and White on An. 1.2.1.
 usage: epi_uses.py            the register against the answers, the texts and tools/open_readings.tsv; exit 1 on a fault
        epi_uses.py --write    write it anew from the answers"""
-import json, os, re, sys
+import collections, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import echo_uses as e, infinitives as inf
 from mark_fixes import at
 HERE = os.path.join(e.R, 'tools', 'stages', 'epi_uses'); FILE = os.path.join(e.R, 'tools', 'epi_uses.tsv'); TEXTS = e.TEXTS; ID = 'epi_hostile'
@@ -50,10 +50,9 @@ def made(D, A):
 def check(rows, D, A, listed):
     want, bad = made(D, A); a, b = {tuple(r) for r in rows}, {tuple(r) for r in want}
     bad += [('not what the readers say', *r) for r in sorted(a - b)] + [('missing', *r) for r in sorted(b - a)]
-    U = {(f'{r[0]} {r[1]}', r[2]) for r in rows if r[5] == '0'}; O = {(r[0], r[1]) for r in listed if r[1].split('#')[0] in ('ἐπί', 'ἐπὶ', 'ἐπ’', 'ἐφ’', 'Ἐπὶ') and r[0].split(' ')[0] in D}
+    U = collections.Counter((f'{r[0]} {r[1]}', r[2].split('#')[0]) for r in rows if r[5] == '0'); O = collections.Counter((r[0], r[1]) for r in listed if r[1] in ('ἐπί', 'ἐπὶ', 'ἐπ’', 'ἐφ’', 'Ἐπὶ') and r[0].split(' ')[0] in D)
     return bad + [('unsure, and not in the journal of open readings', *x) for x in sorted(U - O)] + [('open in the journal, sure in the register', *x) for x in sorted(O - U)]
 if __name__ == '__main__':
-    import collections
     D = {t: inf.data(t) for t in TEXTS}; A, b = answers()
     if '--write' in sys.argv:
         rows, w = made(D, A); b += w; [print(*x) for x in b]
