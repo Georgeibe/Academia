@@ -4079,21 +4079,21 @@
    "checked": {
     "new_lemmas": 1989
    },
-   "commit": "49db4222",
+   "commit": "da74ccec",
    "counts": {
     "accepted": 167,
-    "fixed": 25,
-    "found": 192,
+    "fixed": 27,
+    "found": 194,
     "unresolved": 0
    },
    "data": {
-    "theaetetus.json": "5c55345de9fb"
+    "theaetetus.json": "995bbc92fb22"
    },
    "date": "2026-12-27",
-   "decisions_sha": "62f691d70783",
+   "decisions_sha": "6f01eb41c3bd",
    "evidence": "tools/stages/evidence/theaetetus/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "fa0d4dd8d553",
+   "items_sha": "f578b55c4a20",
    "mode": "delta",
    "producers": [
     {
@@ -4115,12 +4115,12 @@
        "sha": "b990af68f2f4"
       }
      },
-     "run_id": "944ae9c05569",
+     "run_id": "7364b5016fd5",
      "sources": {}
     }
    ],
-   "receipt_sha": "cb5abd57b423",
-   "reports_confirmed": "2026-12-27T18:09:40",
+   "receipt_sha": "49d6c55d9514",
+   "reports_confirmed": "2026-12-27T18:36:17",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -5014,7 +5014,7 @@
      "προσοιστέος": "9503bbb0012a",
      "προσπίπτω": "ca780672556f",
      "προσπαλαίω": "580e8b5aca56",
-     "προσποίητος": "2bfe050de60b",
+     "προσποίητος": "823c71538e0e",
      "προσποιέω": "9e8b4fefd8d3",
      "προσρητέος": "97c5b0c59ee6",
      "προστάσσω": "9345f43447ec",
@@ -9568,15 +9568,15 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "49db4222",
+   "commit": "da74ccec",
    "data": {
-    "theaetetus.json": "5c55345de9fb"
+    "theaetetus.json": "995bbc92fb22"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/theaetetus/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -9590,7 +9590,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "5762db59fe95",
+   "log_sha": "ec29c3ba3f84",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -11942,9 +11942,9 @@
      "ῥῆμα": "a797ad09fa17"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
+   "why": ""
   },
   "A12": {
    "algo": {

@@ -5757,24 +5757,24 @@
    "checked": {
     "new_lemmas": 5046
    },
-   "commit": "49db4222",
+   "commit": "da74ccec",
    "counts": {
     "accepted": 487,
-    "fixed": 1,
-    "found": 488,
+    "fixed": 3,
+    "found": 490,
     "unresolved": 0
    },
    "data": {
     "memorabilia-1.json": "fa82c599b636",
     "memorabilia-2.json": "6c09cd5c085f",
-    "memorabilia-3.json": "ec0e63cfe961",
+    "memorabilia-3.json": "e4114aab0ee6",
     "memorabilia-4.json": "ad1e1f3ee0c9"
    },
    "date": "2026-12-27",
-   "decisions_sha": "5db9f1c9c93c",
+   "decisions_sha": "d21f81571dbe",
    "evidence": "tools/stages/evidence/memorabilia/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "3ef3e51277fb",
+   "items_sha": "bceb3105e57e",
    "mode": "delta",
    "producers": [
     {
@@ -5811,12 +5811,12 @@
        "sha": "73103d2464c7"
       }
      },
-     "run_id": "23ab5b88216e",
+     "run_id": "8742bf64db18",
      "sources": {}
     }
    ],
-   "receipt_sha": "046500dbb3f8",
-   "reports_confirmed": "2026-12-27T18:10:15",
+   "receipt_sha": "9864ef96964b",
+   "reports_confirmed": "2026-12-27T18:36:15",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -9272,7 +9272,7 @@
      "3:φορτίον": "19b42d47fba5",
      "3:φρονέω": "99a2403a82de",
      "3:φροντίζω": "baf249b8e388",
-     "3:φροντιστικός": "030fad8c56a0",
+     "3:φροντιστικός": "3633f49a6a03",
      "3:φρουρός": "f5e7752142e6",
      "3:φρόνημα": "6d1f6e4e117e",
      "3:φρόνιμος": "d1f46e240c16",
@@ -17406,18 +17406,18 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "49db4222",
+   "commit": "da74ccec",
    "data": {
     "memorabilia-1.json": "fa82c599b636",
     "memorabilia-2.json": "6c09cd5c085f",
-    "memorabilia-3.json": "ec0e63cfe961",
+    "memorabilia-3.json": "e4114aab0ee6",
     "memorabilia-4.json": "ad1e1f3ee0c9"
    },
    "date": "2026-12-27",
    "evidence": "tools/stages/evidence/memorabilia/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -17431,7 +17431,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "86c99e9a4118",
+   "log_sha": "6183b83fe140",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -23836,9 +23836,9 @@
      "4:ῥᾴδιος": "6dfa190214a6"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
+   "why": ""
   },
   "A12": {
    "algo": {

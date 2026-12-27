@@ -14062,28 +14062,28 @@
    "checked": {
     "new_lemmas": 10750
    },
-   "commit": "49db4222",
+   "commit": "da74ccec",
    "counts": {
     "accepted": 1085,
-    "fixed": 2,
-    "found": 1087,
+    "fixed": 6,
+    "found": 1091,
     "unresolved": 0
    },
    "data": {
-    "cyropaedia-1.json": "c70a2092e16d",
+    "cyropaedia-1.json": "98824f5e2b66",
     "cyropaedia-2.json": "3ae00c38a06f",
     "cyropaedia-3.json": "412bfa3ad6b1",
     "cyropaedia-4.json": "4f97312aee8a",
     "cyropaedia-5.json": "5b4ca92e0682",
-    "cyropaedia-6.json": "ea1e6eab2a40",
+    "cyropaedia-6.json": "b8588b128fc9",
     "cyropaedia-7.json": "68a6d1633267",
     "cyropaedia-8.json": "bd98350b1f4b"
    },
    "date": "2026-12-27",
-   "decisions_sha": "f0ae41c4349d",
+   "decisions_sha": "7152597017f3",
    "evidence": "tools/stages/evidence/cyropaedia/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "ca1af5decb71",
+   "items_sha": "21f3e5dbf516",
    "mode": "delta",
    "producers": [
     {
@@ -14140,12 +14140,12 @@
        "sha": "439b5690eb69"
       }
      },
-     "run_id": "6181948e5d73",
+     "run_id": "31f983260bca",
      "sources": {}
     }
    ],
-   "receipt_sha": "5eeed124d93a",
-   "reports_confirmed": "2026-12-27T18:10:11",
+   "receipt_sha": "f60e06a184a4",
+   "reports_confirmed": "2026-12-27T18:36:10",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -15718,7 +15718,7 @@
      "1:ὑπάγω": "9f88f23d1656",
      "1:ὑπάρχω": "62b2345d27f9",
      "1:ὑπέρ": "1e18ca354f62",
-     "1:ὑπέρηδυς": "f599a78dd3b1",
+     "1:ὑπέρηδυς": "c20576510349",
      "1:ὑπήκοος": "96768f559a20",
      "1:ὑπακούω": "881dce4ea082",
      "1:ὑπαντάω": "367b2b8e7f9f",
@@ -21898,7 +21898,7 @@
      "6:ὁδός": "8332465adcc8",
      "6:ὁμολογέω": "d8fc9e01c000",
      "6:ὁμοῦ": "d7d70274b139",
-     "6:ὁμόνους": "597e9cac320f",
+     "6:ὁμόνους": "06f856830ef5",
      "6:ὁπλίζω": "865e2d63f29a",
      "6:ὁπλίτης": "631ef9938cf2",
      "6:ὁπλοφόρος": "caa87fd63e74",
@@ -39229,14 +39229,14 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "49db4222",
+   "commit": "da74ccec",
    "data": {
-    "cyropaedia-1.json": "c70a2092e16d",
+    "cyropaedia-1.json": "98824f5e2b66",
     "cyropaedia-2.json": "3ae00c38a06f",
     "cyropaedia-3.json": "412bfa3ad6b1",
     "cyropaedia-4.json": "4f97312aee8a",
     "cyropaedia-5.json": "5b4ca92e0682",
-    "cyropaedia-6.json": "ea1e6eab2a40",
+    "cyropaedia-6.json": "b8588b128fc9",
     "cyropaedia-7.json": "68a6d1633267",
     "cyropaedia-8.json": "bd98350b1f4b"
    },
@@ -39244,7 +39244,7 @@
    "evidence": "tools/stages/evidence/cyropaedia/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -39258,7 +39258,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "294d9fdcf7c9",
+   "log_sha": "886d57fa3b68",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -53579,9 +53579,9 @@
      "8:Ῥεομίθρης": "1cb9573765dd"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
+   "why": ""
   },
   "A12": {
    "algo": {

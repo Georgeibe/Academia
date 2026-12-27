@@ -36054,7 +36054,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "49db4222",
+   "commit": "da74ccec",
    "data": {
     "anabasis-1.json": "d27b19f053c2",
     "anabasis-2.json": "a25965297987",
@@ -36068,7 +36068,7 @@
    "evidence": "tools/stages/evidence/anabasis/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -36082,7 +36082,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "116c15527060",
+   "log_sha": "727d738eda95",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -47702,9 +47702,9 @@
      "7:Ῥωπάρας": "d60b66b79409"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
+   "why": ""
   },
   "A12": {
    "algo": {
