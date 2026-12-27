@@ -442,3 +442,24 @@ chg:cards:357.2:7ac2a2cb9b09	accepted		cards changed after the readings; every w
 chg:cards:359.1:bf8e0b253544	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	10170c26d52a	e3b0c44298fc	d529e7dee9f3
 chg:cards:360.5:165c1ee467ea	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	4ecbed2f5560	e3b0c44298fc	d529e7dee9f3
 chg:cards:338.5:5e36e4da78d7	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	4f9f14006f10	e3b0c44298fc	5206618429a6
+chg:roles:317.2:2ba043d1361d	fixed	tools/role_fixes.tsv:protagoras|317.2|ταύτην|	ταύτην: subject of εἶναι: demonstrative beside a noun without article; εὐλάβειαν: predicate: "that this is a better precaution"; βελτίω: with the predicate εὐλάβειαν	b4499c08f588	e3b0c44298fc	0aafac659bc7
+chg:roles:321.2:2fe1d7381da1	fixed	tools/role_fixes.tsv:protagoras|321.2|τροφὴν|	τροφὴν: predicate with εἶναι: "to be food"; βοράν: subject of εἶναι, or object of ἔδωκεν: open	5ca1066e536b	e3b0c44298fc	0aafac659bc7
+chg:roles:323.4:3fe79cf853fa	fixed	tools/role_fixes.tsv:protagoras|323.4|ὅσα|	ὅσα: with ἀγαθά: all the good things that	4098c3872549	e3b0c44298fc	0aafac659bc7
+chg:roles:326.2:1391305a127e	fixed	tools/role_fixes.tsv:protagoras|326.2|ῥυθμούς|	ῥυθμούς: object of ἀναγκάζουσιν; ἁρμονίας: object of ἀναγκάζουσιν	061883f57a69	e3b0c44298fc	0aafac659bc7
+chg:roles:328.4:f2319bb7d02c	fixed	tools/role_fixes.tsv:protagoras|328.4|με|	με: object of προύτρεψας	028393db31d5	e3b0c44298fc	0aafac659bc7
+chg:roles:333.2:dad7bd61972e	fixed	tools/role_fixes.tsv:protagoras|333.2|μόνον|	μόνον: with ἕν (third reader); or adverb with ἑνί: open	eaf484c3dec6	e3b0c44298fc	0aafac659bc7
+chg:roles:333.3:c02cb3a82828	fixed	tools/role_fixes.tsv:protagoras|333.3|ἀποκρινόμενον|	ἀποκρινόμενον: second subject: another person than ἐμέ	80f5cf8dbf89	e3b0c44298fc	0aafac659bc7
+chg:roles:333.4:78ad44170e68	fixed	tools/role_fixes.tsv:protagoras|333.4|ἄττα|	ἄττα: with ἀγαθά: some good things	80a32daeb54c	e3b0c44298fc	0aafac659bc7
+chg:roles:339.2:534d2f18a96a	fixed	tools/role_fixes.tsv:protagoras|339.2|τετράγωνον|	τετράγωνον: goes on with the predicate ἀγαθόν; τετυγμένον: participle, goes on with the predicate ἀγαθόν	6308d5c53e90	e3b0c44298fc	0aafac659bc7
+chg:roles:344.1:b258ed696ee5	fixed	tools/role_fixes.tsv:protagoras|344.1|τετράγωνον|	τετράγωνον: goes on with the predicate ἀγαθόν; τετυγμένον: participle, goes on with the predicate ἀγαθόν	45511cf5d354	e3b0c44298fc	0aafac659bc7
+chg:roles:344.3:2dcc7cbf37c1	fixed	tools/role_fixes.tsv:protagoras|344.3|ἀγαθόν|	ἀγαθόν: predicate, as 344.2	b5ec04da4d50	e3b0c44298fc	0aafac659bc7
+chg:roles:345.5:5dec204b4ef9	fixed	tools/role_fixes.tsv:protagoras|345.5|αὑτὸν|	αὑτὸν: object of ἐπαναγκάζειν; ἑκόντα#1: predicative "willingly", as 358.5; ἑκόντα#2: predicative "willingly", as 358.5	630cb267d833	e3b0c44298fc	0aafac659bc7
+chg:roles:346.1:2986da9d06a3	fixed	tools/role_fixes.tsv:protagoras|346.1|ἁσμένους|	ἁσμένους: predicative "gladly"	4c0d753c1d29	e3b0c44298fc	0aafac659bc7
+chg:roles:346.2:f69e48be90ed	fixed	tools/role_fixes.tsv:protagoras|346.2|ἑαυτοὺς#2|	ἑαυτοὺς#2: object of προσαναγκάζοντας	0397516953c0	e3b0c44298fc	0aafac659bc7
+chg:roles:347.5:9bf29d4f56a3	fixed	tools/role_fixes.tsv:protagoras|347.5|συνουσίας|	συνουσίας: τὰς τοιαύτας συνουσίας ἐῶσιν χαίρειν: subject of χαίρειν	cb1350259340	e3b0c44298fc	0aafac659bc7
+chg:roles:349.2:7514b153e361	fixed	tools/role_fixes.tsv:protagoras|349.2|ὀνόματα#2|	ὀνόματα#2: predicate, subject ταῦτα understood from the question	f7822e454ac8	e3b0c44298fc	0aafac659bc7
+chg:roles:350.2:dd73a9330b4d	fixed	tools/role_fixes.tsv:protagoras|350.2|ἀνδρείους|	ἀνδρείους: subject of εἶναι, predicate τοὺς θαρραλέους	32a87fe3157b	e3b0c44298fc	0aafac659bc7
+chg:roles:355.1:184ed11f2904	fixed	tools/role_fixes.tsv:protagoras|355.1|κακὸν#2|	κακὸν#2: second predicate beside ἀγαθόν	2cffc1c037fd	e3b0c44298fc	0aafac659bc7
+chg:roles:358.3:61733ca13b56	fixed	tools/role_fixes.tsv:protagoras|358.3|ἃ#2|	ἃ#2: subject of εἶναι in ἃ οἴεται κακὰ εἶναι; δυνατά: second predicate beside βελτίω (358.2)	518dd14e64fe	e3b0c44298fc	0aafac659bc7
+chg:roles:358.4:da6c50ced1c4	fixed	tools/role_fixes.tsv:protagoras|358.4|ἃ|	ἃ: subject of εἶναι in ἃ οἴεται κακὰ εἶναι	2430051a2ad8	e3b0c44298fc	0aafac659bc7
+chg:roles:359.4:e7a7664692a0	fixed	tools/role_fixes.tsv:protagoras|359.4|ἃ|	ἃ: subject of εἶναι in ἃ δεινὰ ἡγεῖται εἶναι	91223a923881	e3b0c44298fc	0aafac659bc7
