@@ -21,6 +21,18 @@ for why, x, y in (('two numbers exchanged', 'μανία/22 λάβοι/23', 'μα
 other = pk.numbered(d, '80.1').split('\n')[0]; ok('the words before another section', g.check(num.replace(num.split('\n')[1], other))); ok('the words after it are left out', g.check('\n'.join(l for l in num.split('\n') if not l.startswith('(after'))))
 ok('the id names another word', g.check(num.replace('] λωβηθῆναι', '] ὠφελοῦσιν'))); ok('nothing to compare is an error', g.check('no heading') and g.check('## 91.3\nτί;') and g.check(f'## {T}.999.9\nτί;') and g.check('## nosuch.1.1\nτί;'))
 dc = inf.data('cyropaedia-4'); q = pk.numbered(dc, '2.24'); ok('a word with the signs of the editor inside stands once', 'κατα⟩καινόντων/28·' in q and q.count('καινόντων') == 1 and g.check('## cyropaedia-4.2.24\n' + q) == [])
+# one word of a sheet against one word of the site: every letter counts, only true signs of the editor are free (until December 27, 2026 the first letter was not compared and anything could stand before the word)
+for z, w, y in (('μανία', 'μανία', 1), ('φανία', 'μανία', 0), ('ἀμανία', 'μανία', 0), ('ανία', 'μανία', 0), ('μανίαν', 'μανία', 0), ('⟨κατα⟩καινόντων', 'κατακαινόντων', 1), ('⟨μετα⟩καινόντων', 'κατακαινόντων', 0), ('[παρ]έχοιμι', 'ἔχοιμι', 1), ('[παρ]ἕχοιμι', 'ἔχοιμι', 0),
+                ('[παρ]έχοιμεν', 'ἔχοιμι', 0), ('[παρ]άχοιμι', 'ἔχοιμι', 0), ('παρέχοιμι', 'ἔχοιμι', 0), ('.’ ὦ', 'ὦ', 1), ('’στι', 'στι', 1), ('ὁ ὦ', 'ὦ', 0), ('[ὁ] ὦ', 'ὦ', 0), ('τ’', 'τ’', 1), ('; […]', '[…]', 1), ('— “[…]', '[…]', 1), ('Σμ. ὑμῖν', 'ὑμῖν', 1), ('Σμ. ἡμῖν', 'ὑμῖν', 0), ('ὁ. ὑμῖν', 'ὑμῖν', 0), ('Σμ ὑμῖν', 'ὑμῖν', 0), ('[…]', 'ὦ', 0), ('ὦ', '[…]', 0), ('ὦ […]', '[…]', 0), ('δ’', 'τ’', 0), ('τ', 'τ’', 0)):
+    ok(f'{z} is{"" if y else " not"} {w}', g.is_word(z, w) == bool(y))
+k0 = W[a:b].index('λωβηθῆναι') + 1; item = f'[{T}.{s}.{k0}]'; ok('the item stands in the sheet', item in num); L_ = b - a
+for why, x, form in (('of another work', f'ion.{s}.{k0}', 'λωβηθῆναι'), ('of the same work and word, but another section', f'{T}.91.4.1', W[b]), ('beyond the last word of the section', f'{T}.{s}.{L_ + 1}', W[b]), ('before its first word', f'{T}.{s}.0', W[a - 1]), ('negative', f'{T}.{s}.-1', W[a - 2]),
+                     ('written with a nought', f'{T}.{s}.0{k0}', 'λωβηθῆναι'), ('with a sign', f'{T}.{s}.+{k0}', 'λωβηθῆναι'), ('without the work', f'{s}.{k0}', 'λωβηθῆναι'), ('a text whose name begins alike', f'{T}x.{s}.{k0}', 'λωβηθῆναι')):
+    ok(f'an id {why}', any('id' in str(y) for y in g.check(num.replace(f'{item} λωβηθῆναι', f'[{x}] {form}'))))
+ok('an id of a work that exists, with the word that stands there', any('id' in str(y) for y in g.check(num.replace(f'{item} λωβηθῆναι', f"[ion.541.1.1] {g.text('ion')[1][g.text('ion')[0]['541.1'][0]]}"))))
+last = f'{W[b - 1]}/{L_}'; ok('a word of the next section with its number in the text of this one', last in num and g.check(num.replace(last, f'{last} {W[b]}/{L_ + 1}', 1)))
+ok('a word without a number among the numbered', g.check(num.replace(f'{W[a + 3]}/4', W[a + 3], 1))); ok('a first letter exchanged in a line of its own', g.check(num + 'φανία/22\n'))
+dg = inf.data('gorgias'); dr = inf.data('rouse'); ok('the abbreviated name of a speaker, a quotation that ends the section', all(g.check(f'## rouse.{x}\n' + pk.numbered(dr, x)) == [] for x in ('80.2', '79.14'))); ok('a gap of the tradition, […], keeps its number', all(g.check(f'## gorgias.{x}\n' + pk.numbered(dg, x)) == [] for x in ('492.5', '493.1')))
 with tempfile.TemporaryDirectory() as tmp:
     import contextlib, io
     with contextlib.redirect_stdout(io.StringIO()): pk.audit(tmp, ['ion'], 2)

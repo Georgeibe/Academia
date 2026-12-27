@@ -4,12 +4,20 @@ in the sheet of an auditor, who then reported a fault in the text). Here every G
 usage: sheet_guard.py [--text TEXT] SHEET.md…            exit 1 and one line for each difference
 A sheet made by a program is sealed too (seal, sealed): its hash is kept, so that nothing in it can change, words, numbers, items, sections or punctuation.
 What is compared, by the headings "## TEXT.SECTION" or "## N. TEXT SECTION …": the text of the section must stand there whole and unchanged, words, accents and capitals; what stands before and after it
-("before: …", "after: …") must be the words that adjoin the section; a number after a word (WORD/12) must be its number; in a list line "- [id] FORM" the form must be the word that the id names, in "- FORM | mark: words ← word | …" every form must be a word of the section
+("before: …", "after: …") must be the words that adjoin the section; a number after a word (WORD/12) must be its number, in the text of the section between 1 and its last word; in a list line "- [TEXT.SECTION.N] FORM" the id must be of the text and section of the heading, N a word of that section and FORM that word, in "- FORM | mark: words ← word | …" every form must be a word of the section
 or of FORM@SECTION. Notes and the answers of readers ("note:", "A:", "B:") are free. A sheet without a single heading, or a heading whose text or section does not exist, is an error, never "nothing to compare"."""
 import functools, hashlib, json, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import infinitives as inf
 G = r"[Ͱ-Ͽἀ-῿̀-ͯ’ʼ]"; nfc = lambda s: unicodedata.normalize('NFC', s).replace('ʼ', '’')
 letters = lambda s: ''.join(re.findall(G, nfc(s))).replace(';', '').replace('·', '')
+def is_word(z, w):
+    """z, as a sheet writes one word, is the word w of the site: letter by letter, with accents and breathing. Free are only true signs of the editor (⟨κατα⟩καινόντων), a mark that closes the quotation before it (.’ ὦ), and letters in [ ] that the site
+    leaves out: [παρ]έχοιμι for ἔχοιμι, where the first letter that is left takes its breathing"""
+    z = re.sub(r'^(\W*)[Α-Ω][α-ω]{0,3}\. ', r'\1', nfc(z)); a, b = letters(z), letters(w)   # Σμ. ὑμῖν: the speaker's name, shortened
+    if not b: return not a and nfc(w) == '[…]' and nfc(z).endswith('[…]')   # a gap of the tradition is counted as a word
+    if a == b or a.lstrip('’') == b.lstrip('’') and a.endswith(b): return True
+    m = re.search(r'(?:^|\s)\[[^\]\s]+\](\S+)$', nfc(z).strip()); c = unicodedata.normalize('NFD', b)
+    return bool(m) and letters(m.group(1)) == nfc(re.sub('^([^\u0300-\u036f][\u0300-\u0312]*)[\u0313\u0314]', r'\1', c))
 HEAD = re.compile(r'^## (?:\d+\. )?(?:([a-z]+(?:-\d+)?)[. ])?(\d+\.\d+)\b')
 @functools.lru_cache(None)
 def text(t):
@@ -36,10 +44,10 @@ def check(sheet, name='', of=None):
         S, W, whole, own = text(at[0]); t = at[0]
         if re.match(r'\s*[AB]: |Question: ', l): continue   # the answers of two readers, a question
         if l.startswith('- ['):
-            i = re.match(r'- \[([^\]]+)\] (\S+)', l)
-            try: a, w = i.group(1).rsplit('.', 1); sec = a.split('.', 1)[1]; j = S[sec][0] + int(w); ok = int(w) > 0 and nfc(i.group(2)) == W[j - 1]   # the ids count from 1
-            except (AttributeError, ValueError, KeyError, IndexError): ok = False
-            if not ok: no('the form is not the word of the id', l[:60])
+            i = re.match(r'- \[(.+)\.([1-9][0-9]*)\] (\S+)', l); a, b = S[at[1]]
+            if not i or i.group(1) != f'{t}.{at[1]}': no('the id is not one of this text and section', l[:60])
+            elif int(i.group(2)) > b - a: no('the id names a word beyond the section', l[:60], f'{b - a} words')
+            elif nfc(i.group(3)) != W[a + int(i.group(2)) - 1]: no('the form is not the word of the id', l[:60])
             continue
         if l.startswith('- '):
             own_, *rest = l[2:].split(' | note:')[0].split(' | '); near = forms(t, at[1])
@@ -49,10 +57,12 @@ def check(sheet, name='', of=None):
                     if w[0] not in (forms(t, w[1]) if w[1] else near) and not any(w[0] in forms(t, q) for q in _next(t, at[1])): no('a form that the text does not have there', w[0])
             continue
         a, b = S[at[1]]
-        for w, k_ in re.findall(rf'(\S*{G})[⟩\]†]*/(-?\d+)', l):   # a word with its number: readers answer by the number
-            j = a + int(k_) - 1; w = ''.join(re.findall(G, nfc(w)))
-            if not 0 <= j < len(W) or w != letters(W[j]) and not w.endswith(letters(W[j])[1:]): no('a number that is not that of the word', f'{w}/{k_}')
-        body = re.sub(r'/-?\d+', '', l).replace('**', ''); free = re.match(r'\((before|after)', body)
+        body = re.sub(r'/-?\d+', '', l).replace('**', ''); free = re.match(r'\((before|after)', body); lo, hi = {'before': (1 - a, 0), 'after': (b - a + 1, len(W) - a)}[free.group(1)] if free else (1, b - a)
+        N = re.findall(r'([^/]*)/(-?\d+)', re.sub(r'^\((before|after):', '', l).replace('**', ''))   # a word with its number: readers answer by the number. What stands between two numbers is one word
+        for w, k_ in N:
+            if not lo <= int(k_) <= hi: no('a number outside the section' if not free else f'a number that does not lie {free.group(1)} the section', f'{w.strip()}/{k_}')
+            elif not is_word(re.sub(r'^\s*…\s', '', w), W[a + int(k_) - 1]): no('a number that is not that of the word', f'{w.strip()}/{k_}')
+        if N and letters(l[l.rindex('/') + 1:].lstrip('-0123456789')).strip('’'): no('a word without its number', l[l.rindex('/'):][:40])
         if free:
             p = letters(body[7:]); q = letters(''.join(W[max(0, a - 80):a] if free.group(1) == 'before' else W[b:b + 80]))
             if not (q.endswith(p) if free.group(1) == 'before' else q.startswith(p)): no(f'not the words {free.group(1)} the section', p[:30])

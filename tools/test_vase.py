@@ -21,6 +21,14 @@ for i in ids:
             if f'../js/{s}?v=' not in rd(f'vase/{i}.html'): fail(f'vase/{i}.html does not load js/{s}')
 for f in sorted(os.listdir(os.path.join(ROOT, 'vase'))):
     if f.endswith('.html') and f[:-5] not in ids: fail(f"vase/{f}: no text '{f[:-5]}' with `vase: true` in TEXTS, so no amphora leads to it")
+# the languages stand in the order of the main pages, and before the program runs the page is in the default one, the first
+bar = lambda h, a: re.findall(rf'<button[^>]*{a}="(\w\w)" aria-pressed="(\w+)">(\w\w)</button>', h); main = bar(idx, 'data-lang')
+if not main: fail('index.html: the language switcher was not found')
+for i in ids:
+    h = rd(f'vase/{i}.html')
+    if bar(h, 'data-l') != main: fail(f'vase/{i}.html: languages {bar(h, "data-l")}, on the main pages {main}')
+    if f'<html lang="{main[0][0] if main else "en"}">' not in h: fail(f'vase/{i}.html: lang of the page is not that of the default language')
+    if re.search('[А-Яа-яЁё]', re.sub(r'<style>.*?</style>|<script.*?</script>|<!--.*?-->', '', h, flags=re.S)): fail(f'vase/{i}.html: Russian words stand in the page before the program has run')
 st = re.search(r'js/app\.js\?v=([^"]+)"', idx)
 for f, pat, what in (('js/vase-core.js', r"data/[\w/${}.]+\.json\?v=([\w]+)", 'data'), ('js/app.js', r"img/vase/[^?'\"`]+\?v=([\w]+)", 'the picture of the amphora'), ('index.html', r'js/amphora\.js\?v=([^"]+)"', 'js/amphora.js')):
     vs = re.findall(pat, rd(f))
