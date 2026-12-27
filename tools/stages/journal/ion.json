@@ -2117,7 +2117,7 @@
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
-    "tools/idioms.py": "fcdc10b42194",
+    "tools/idioms.py": "e411f5da8f98",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
     "tools/test_data.py": "882f87186e2f"
@@ -2125,13 +2125,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 4523
+    "syntax": 4529
    },
-   "commit": "687de925",
+   "commit": "49b7ee94",
    "data": {
-    "ion.json": "5e5b85928a8e"
+    "ion.json": "f58865ff7cb5"
    },
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "evidence": "tools/stages/evidence/ion/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -2143,7 +2143,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "b327fc339572",
+   "log_sha": "227bc5bc117c",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -2569,16 +2569,19 @@
     "idioms": {
      "530.1": "ed7d51f59fd4",
      "530.2": "6d8fc72688ea",
+     "530.4": "09ab221d9b7d",
      "531.2": "2e5ed16b4302",
      "531.4": "63ff2cea1282",
      "531.5": "ae6311a3f075",
      "532.1": "704d84af06e8",
      "532.3": "71309ec66142",
      "532.5": "7b7def6ca7b1",
-     "533.1": "d1cc30d9b0bf",
-     "533.2": "f54d34b09695",
+     "533.1": "5600d2ed7b27",
+     "533.2": "bbc7e2332df5",
+     "533.3": "80e36b1448e9",
      "533.4": "3d5cde9fd179",
      "534.5": "840ceb65b187",
+     "535.3": "766e9793ea93",
      "535.5": "d284d0875ca4",
      "537.3": "3b7dcecbb06c",
      "537.4": "c78b502f8dcc",
@@ -2761,16 +2764,16 @@
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
-    "paradigms": 655,
+    "paradigms": 656,
     "python3 tools/test_ptc.py": "whole corpus",
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "04229e4e",
+   "commit": "49b7ee94",
    "data": {
-    "ion.json": "af7e99394d93"
+    "ion.json": "f58865ff7cb5"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-27",
    "evidence": "tools/stages/evidence/ion/A11.log",
    "exits": {
     "paradigms": 0,
@@ -2788,7 +2791,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "baae5d64fba2",
+   "log_sha": "a577c53787a5",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -2966,7 +2969,7 @@
      "ἔργω": "3e02e5cc8dbb",
      "ἔρομαι": "dacf649f28c2",
      "ἔρχομαι": "bf8b234306b8",
-     "ἔχω": "1cda048a5f59",
+     "ἔχω": "28e62b0b6a52",
      "ἕλκω": "6ebf4e5fe553",
      "ἕτερος": "1597ba7d06ee",
      "ἱερός": "71bf39fdc58f",

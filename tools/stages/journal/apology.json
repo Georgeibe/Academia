@@ -3209,7 +3209,7 @@
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
-    "tools/idioms.py": "fcdc10b42194",
+    "tools/idioms.py": "e411f5da8f98",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
     "tools/test_data.py": "882f87186e2f"
@@ -3217,13 +3217,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 10253
+    "syntax": 10280
    },
-   "commit": "5da23ac5",
+   "commit": "49b7ee94",
    "data": {
-    "apology.json": "d91ed347098e"
+    "apology.json": "27903c9a0146"
    },
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "evidence": "tools/stages/evidence/apology/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3235,7 +3235,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "e638a9c4a40a",
+   "log_sha": "9193fbd16942",
    "rules": {
     "tools/alt_context.tsv": "fead3700ea10",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -4023,35 +4023,43 @@
     },
     "idioms": {
      "17.1": "7c4ccc1a1489",
-     "17.4": "65359acbe5d9",
+     "17.4": "831129d36969",
      "18.1": "00a9302386e3",
      "18.4": "8ccb007d727c",
      "19.2": "c21fd70ca985",
      "19.3": "a54dd5f0bf8c",
      "19.4": "6c78d485cf2b",
      "19.5": "00c1682ba4fb",
+     "20.1": "6f787bd18041",
      "20.2": "198bce7d7eba",
      "20.4": "e88cb8db9144",
+     "20.5": "4369791ab9db",
      "21.4": "652f9bfbfd36",
      "21.5": "5f0f910a1602",
+     "22.1": "fe9830b37e37",
      "22.4": "d88c27ed442c",
+     "22.5": "0bcee7f5e55a",
      "23.1": "4d68182faa89",
      "23.2": "d62e17efb428",
+     "23.4": "3a4f14fd7385",
      "23.5": "260e1318f72a",
      "24.1": "65ea1a2c29a6",
-     "24.3": "3b0a91bb5d45",
-     "24.4": "3f90d79e50ec",
+     "24.2": "f1898401e815",
+     "24.3": "c1e416385490",
+     "24.4": "986bacbd521e",
      "24.5": "f9aeeefab88d",
-     "25.1": "827c6c7f126f",
-     "25.2": "0020e28a6eed",
+     "25.1": "18ad54c1d7e8",
+     "25.2": "4f90eca93b82",
      "25.3": "eebf2673f61f",
      "25.4": "106c2711ee6a",
      "26.2": "b8f8022eddb9",
      "26.5": "770d79d18979",
      "27.1": "4420862102f5",
+     "27.3": "30ea85425182",
      "27.4": "4f2e08605fa7",
      "27.5": "23dd12b314a9",
      "28.1": "ed2a8c131dc0",
+     "28.4": "c859da06bf5f",
      "29.2": "2a1a93daa7c1",
      "29.3": "f6593c3b5995",
      "29.4": "854a2e2e65b3",
@@ -4065,8 +4073,12 @@
      "32.4": "45363fb84a0d",
      "32.5": "c2e556fc4655",
      "33.2": "c1e8147586e9",
-     "34.3": "86a5ccfb5db5",
-     "35.4": "a44467932179",
+     "34.1": "5f400b2d6f91",
+     "34.2": "5ed3d6951627",
+     "34.3": "b63dbdcd12a9",
+     "34.4": "53705dd50a8f",
+     "34.5": "053d3a598725",
+     "35.4": "2f314fee721c",
      "36.1": "caec86f11b96",
      "36.2": "6a010bbde473",
      "36.3": "f7981d15abcc",
@@ -4075,7 +4087,9 @@
      "37.3": "8e2a762e7835",
      "37.4": "5c9854723b1d",
      "37.5": "44f22a99569a",
+     "38.1": "c5080c11562f",
      "38.4": "d1530ef7a0c1",
+     "39.2": "9efe7360d30a",
      "39.4": "518892aff53f"
     },
     "prep": {
@@ -4429,16 +4443,16 @@
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
-    "paradigms": 1104,
+    "paradigms": 1105,
     "python3 tools/test_ptc.py": "whole corpus",
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "1e88f6e5",
+   "commit": "49b7ee94",
    "data": {
-    "apology.json": "fb7908508303"
+    "apology.json": "27903c9a0146"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-27",
    "evidence": "tools/stages/evidence/apology/A11.log",
    "exits": {
     "paradigms": 0,
@@ -4456,7 +4470,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "70c1416da7ea",
+   "log_sha": "6502f7687205",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -4849,7 +4863,7 @@
      "ἔοικα": "f316cb0e5473",
      "ἔρομαι": "dacf649f28c2",
      "ἔρχομαι": "bf8b234306b8",
-     "ἔχω": "1cda048a5f59",
+     "ἔχω": "28e62b0b6a52",
      "ἕτερος": "1597ba7d06ee",
      "ἠμί": "de203eb206c5",
      "ἡβάω": "ba43638e22e5",

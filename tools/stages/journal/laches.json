@@ -2927,7 +2927,7 @@
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
-    "tools/idioms.py": "fcdc10b42194",
+    "tools/idioms.py": "e411f5da8f98",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
     "tools/test_data.py": "882f87186e2f"
@@ -2935,13 +2935,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 9000
+    "syntax": 9018
    },
-   "commit": "687de925",
+   "commit": "49b7ee94",
    "data": {
-    "laches.json": "de6595210531"
+    "laches.json": "202b4c12a432"
    },
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "evidence": "tools/stages/evidence/laches/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -2953,7 +2953,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "89c1f18dd16e",
+   "log_sha": "1e5b2eb90f3c",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "7545b9968d60",
@@ -3631,9 +3631,11 @@
     "idioms": {
      "179.1": "b4c0eb481c2c",
      "179.2": "4d6f5f49c958",
+     "179.3": "45d53e226a0c",
      "179.4": "877cde7e4062",
-     "180.3": "58e56fcb8995",
-     "180.4": "f227076713eb",
+     "180.1": "e640db5fc6ad",
+     "180.3": "05c590cd0f85",
+     "180.4": "da7e5915c361",
      "181.1": "21de3cd936ee",
      "181.2": "606cb89ce687",
      "181.4": "3e67c2b1fc51",
@@ -3647,18 +3649,20 @@
      "185.1": "af7d1ddebb94",
      "185.3": "82dbb6957b20",
      "185.4": "55e952be9bba",
+     "185.5": "4ce1699c71f1",
      "186.1": "02c1378ca037",
-     "186.3": "6de183cf0c22",
+     "186.2": "5a0d55387be6",
+     "186.3": "be2d8d8c01dc",
      "187.1": "d453d65d76d5",
      "187.3": "f5df9784edbd",
      "187.5": "14fa58af4edf",
-     "188.3": "a993c6adff6d",
+     "188.3": "a12bb0e2503f",
      "188.4": "69240308b0f8",
      "189.4": "32a2e31fa6ee",
      "189.5": "89edfa76cb7e",
      "190.1": "7c12db9d3622",
      "190.2": "b84acd984506",
-     "190.3": "89f7f04af396",
+     "190.3": "e7b0bb84644e",
      "190.5": "48fc8b13ce0a",
      "191.1": "6a5fc13d0574",
      "191.4": "d6d9cfa078eb",
@@ -3676,16 +3680,18 @@
      "196.2": "47b7a9736680",
      "196.3": "846d5cb97ed9",
      "196.4": "07cdd0efaac4",
+     "197.3": "90d7dd2a8312",
      "197.5": "8aed81f0d47a",
      "198.1": "437744d1cce1",
      "198.2": "15f3b68dc593",
      "198.3": "300add0c7e66",
-     "199.2": "bff9e7bec472",
-     "199.3": "a025f935ce2d",
+     "198.5": "a0438bae2483",
+     "199.2": "7346793d4b99",
+     "199.3": "d8eeedf6fd60",
      "200.3": "6a33902eac5d",
      "200.4": "0d7a122249b9",
      "200.5": "fe0c95803566",
-     "201.1": "1082f94493eb",
+     "201.1": "77b7193d0237",
      "201.2": "cc323848300b"
     },
     "prep": {
@@ -4022,16 +4028,16 @@
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
-    "paradigms": 901,
+    "paradigms": 902,
     "python3 tools/test_ptc.py": "whole corpus",
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "1e88f6e5",
+   "commit": "49b7ee94",
    "data": {
-    "laches.json": "3c5c63befe17"
+    "laches.json": "202b4c12a432"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-27",
    "evidence": "tools/stages/evidence/laches/A11.log",
    "exits": {
     "paradigms": 0,
@@ -4049,7 +4055,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "540f6d4a96bc",
+   "log_sha": "3649b3c18278",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -4360,7 +4366,7 @@
      "ἔοικα": "f316cb0e5473",
      "ἔρομαι": "dacf649f28c2",
      "ἔρχομαι": "bf8b234306b8",
-     "ἔχω": "1cda048a5f59",
+     "ἔχω": "28e62b0b6a52",
      "ἕλκω": "6ebf4e5fe553",
      "ἕτερος": "1597ba7d06ee",
      "ἡγέομαι": "9f1af06b6a48",
@@ -5004,7 +5010,7 @@
      "ἐξετάζω": "3822152a03de",
      "ἐξευλαβέομαι": "18ecc117f66b",
      "ἐξευρίσκω": "6f9e46011c84",
-     "ἐπίσκεψις": "c66714590b80",
+     "ἐπίσκεψις": "68f4d10017b7",
      "ἐπίσταμαι": "3a19c1b7a1d5",
      "ἐπίφθονος": "94e905e613e9",
      "ἐπαΐω": "3546833bdbce",

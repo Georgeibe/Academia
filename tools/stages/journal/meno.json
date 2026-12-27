@@ -3323,7 +3323,7 @@
     "tools/constructions.py": "ad227ae7b02d",
     "tools/constructions_rules.py": "9cbe472535ca",
     "tools/hortative.py": "b8f053886fc4",
-    "tools/idioms.py": "fcdc10b42194",
+    "tools/idioms.py": "e411f5da8f98",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
     "tools/test_data.py": "882f87186e2f"
@@ -3331,13 +3331,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 11185
+    "syntax": 11213
    },
-   "commit": "5da23ac5",
+   "commit": "49b7ee94",
    "data": {
-    "meno.json": "d521b8b82218"
+    "meno.json": "c3eacc0febd1"
    },
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "evidence": "tools/stages/evidence/meno/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3349,7 +3349,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "235f043ed230",
+   "log_sha": "0462ee1ee13e",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "c0ffe67e42e3",
@@ -4062,36 +4062,42 @@
      "ῷ": "df70617b7d53"
     },
     "idioms": {
+     "70.1": "53f4177d2b2a",
      "70.2": "9b84e4d3dc76",
-     "71.2": "1b65af6f28e9",
-     "71.3": "0220ff77fcca",
+     "71.2": "a2cc7cdf6b29",
+     "71.3": "9c4bab593d98",
      "71.5": "5cf76d98ffe5",
-     "72.3": "168b795162bf",
+     "72.3": "0c3798408f05",
      "73.1": "bbed39e86329",
      "73.2": "a70721ca40f8",
      "73.3": "4672d52d2527",
      "73.4": "5e2e753b0007",
      "73.5": "bcbd5e3e0f46",
-     "74.2": "631c62887e23",
+     "74.2": "fc2e8cec420c",
      "74.4": "345888ba7886",
      "74.5": "20f4ea82f3c7",
+     "75.1": "38e822219bdf",
      "75.2": "89c0381211e2",
      "75.4": "f73927c5bb91",
      "76.1": "eab471bbbbfd",
      "76.3": "42afaa1fe639",
-     "76.4": "e3983f0899cd",
+     "76.4": "44a1a3af6acc",
      "76.5": "81b309c995e1",
      "77.1": "67f425875190",
      "77.2": "949828cf5066",
      "77.4": "2b93091aad34",
      "77.5": "8fa009f95c95",
      "78.2": "dd76fd31188b",
-     "78.3": "1fef777b5057",
+     "78.3": "5142b69c8544",
      "79.2": "7aa5624e0dff",
+     "80.2": "7a12000f1462",
      "80.4": "1c98278fae53",
+     "81.1": "1df751573f7a",
      "81.2": "481a7dcf4780",
      "81.3": "1fac0e7af3e7",
      "81.4": "f3a09053a205",
+     "81.5": "cf6ccf006c7b",
+     "82.1": "d72b3d25d0ff",
      "82.2": "87e82d36c116",
      "82.3": "4bb7fd1b689f",
      "82.4": "9d9f177a2a8e",
@@ -4099,6 +4105,7 @@
      "83.1": "ec30f3f57c04",
      "83.2": "8e6b592cfca9",
      "83.5": "4503f5f189cd",
+     "84.2": "80e918f30f6f",
      "84.4": "45cdc6017ad3",
      "84.5": "feec57893366",
      "85.1": "f59252ab7a3b",
@@ -4111,12 +4118,13 @@
      "87.4": "e5291343fd68",
      "88.1": "1199a9358e39",
      "88.5": "67ccb49f6209",
-     "89.1": "c1dadb461161",
+     "89.1": "f61f023ed68f",
      "89.3": "3709b3ee8b84",
      "89.5": "60cabd8cb7ee",
      "90.3": "8483a682351a",
      "90.5": "bb96ab60182b",
      "91.3": "b37075f21448",
+     "91.4": "b4c27508ecf7",
      "91.5": "a382d8302171",
      "92.5": "0a3936518381",
      "93.1": "8704559725eb",
@@ -4125,16 +4133,19 @@
      "94.3": "4aa9bce8850c",
      "94.5": "ac92c5fffc69",
      "95.1": "5e8cf5bcf787",
+     "95.3": "be8aa6674d43",
+     "96.1": "8815f1a7f1cc",
      "96.2": "fea85d7f6e82",
-     "97.1": "87a3c70b9dd6",
+     "96.3": "a48ae6e53e62",
+     "97.1": "b0e358285f63",
      "97.2": "deac3c9503dc",
-     "97.4": "4a57f1f021c7",
+     "97.4": "b7a5407f1adf",
      "98.2": "dea50be00207",
      "98.3": "bac81fa021be",
      "98.4": "801101cbbb73",
      "98.5": "0fd8fc4dac05",
-     "99.2": "8d139dbe77a5",
-     "99.3": "a17077d6f5b8",
+     "99.2": "655742417956",
+     "99.3": "011d62009299",
      "99.4": "8c8563b6c57c"
     },
     "prep": {
@@ -4541,16 +4552,16 @@
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
-    "paradigms": 895,
+    "paradigms": 896,
     "python3 tools/test_ptc.py": "whole corpus",
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "1e88f6e5",
+   "commit": "49b7ee94",
    "data": {
-    "meno.json": "8701019d8730"
+    "meno.json": "c3eacc0febd1"
    },
-   "date": "2026-12-25",
+   "date": "2026-12-27",
    "evidence": "tools/stages/evidence/meno/A11.log",
    "exits": {
     "paradigms": 0,
@@ -4568,7 +4579,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "93083fa76a3e",
+   "log_sha": "24ee9a38a43b",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -4865,7 +4876,7 @@
      "ἔοικα": "f316cb0e5473",
      "ἔρομαι": "dacf649f28c2",
      "ἔρχομαι": "bf8b234306b8",
-     "ἔχω": "1cda048a5f59",
+     "ἔχω": "28e62b0b6a52",
      "ἕπομαι": "0f3eae9f7bcb",
      "ἕτερος": "1597ba7d06ee",
      "ἡγέομαι": "9f1af06b6a48",
