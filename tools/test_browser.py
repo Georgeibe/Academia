@@ -214,6 +214,7 @@ async def voices(pg, F):
             if ('διαλέγω' if lem != 'διαλέγω' else 'διαλέγομαι') not in await pg.locator('#lent .lexkin').inner_text(): F(f'lexicon ({lang}) {lem}: no way to the other word')
             if (await pg.locator('#lgov .govr').count() > 0) != (lem == 'διαλέγομαι'): F(f'lexicon ({lang}) {lem}: government of the wrong word')
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'voices ({lang}): wider than the screen')
+    await pg.goto(BASE); await pg.wait_for_selector('.lang button[data-lang=en]'); await pg.locator('.lang button[data-lang=en]').click()      # the language the checks after this one expect
     # the number of the card and "the same word" are those of the word, not of the lemma (Mem. 4: two of thirteen are "sort"); the participle is «διαλέγομαι» with its own meaning, no arrow to διαλέγω
     await pg.goto(BASE + '#memorabilia-4-5'); await pg.wait_for_selector('#text .w'); await click_word(pg, 'διαλέγοντας'); await pg.wait_for_timeout(300)
     if not re.search(r'\b2\b', (await pg.locator('#cnt').inner_text()).split('\n')[0]): F(f"διαλέγοντας: {await pg.locator('#cnt').inner_text()!r}, expected 2")
