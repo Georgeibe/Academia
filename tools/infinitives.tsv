@@ -5427,8 +5427,8 @@ protagoras	325.1	πράττειν#1	-	C	same	βούληται	no mark	- C same	-
 protagoras	325.1	πράττειν#2	aci	S	acc	δεῖ	added	aci S acc	aci S acc		
 protagoras	325.1	διδάσκειν	-	S	gnr	δεῖ	no mark	- S gnr	- S gnr		
 protagoras	325.1	κολάζειν	-	S	gnr	δεῖ	no mark	- S gnr	- S gnr		
-protagoras	325.2	ἐκβάλλειν	-	S	gnr	-	no mark	- S gnr	- S gnr	- S gnr	governor δεῖ in section 325.1 (word 21 by the readers' number), beyond the cut; τοῦτον is the object
-protagoras	325.2	ἀποκτείνειν	-	S	gnr	-	no mark	- S gnr	- S gnr	- S gnr	governor δεῖ in section 325.1 (word 21 by the readers' number), beyond the cut; τοῦτον is the object
+protagoras	325.2	ἐκβάλλειν	-	S	gnr	δεῖ@325.1	no mark	- S gnr	- S gnr	- S gnr	governor δεῖ in section 325.1 (word 21 by the readers' number), beyond the cut; τοῦτον is the object
+protagoras	325.2	ἀποκτείνειν	-	S	gnr	δεῖ@325.1	no mark	- S gnr	- S gnr	- S gnr	governor δεῖ in section 325.1 (word 21 by the readers' number), beyond the cut; τοῦτον is the object
 protagoras	325.3	εἰπεῖν	-	B	-	-	no mark	- B -	- B -		
 protagoras	325.3	οἴεσθαί	-	S	gnr	χρή	no mark	- S gnr	- S ctx	- S gnr	general "one must suppose"
 protagoras	325.4	ἐπιμελεῖσθαι	-	C	ctx	ἐντέλλονται	no mark	- C ctx	- C ctx		
@@ -5487,7 +5487,7 @@ protagoras	330.3	εἶναι	-	E	nomp	οἷον	no mark	- E nomp	- E nomp
 protagoras	330.4	εἶναι#1	aci	O	acc	φατε#1	marked before	aci O acc	aci O acc		
 protagoras	330.4	εἶναι#2	aci	O	acc	φατε#2	marked before	aci O acc	aci O acc		
 protagoras	330.4	πεφυκέναι	aci	O	acc	φατε#3	marked before	aci O acc	aci O acc		
-protagoras	330.4	εἶναι#3	aci	R	accp	οἷον#1	added	aci E accp ?	aci E accp	aci R accp	τοιοῦτον … οἷον with infinitive; the subject stands only with πεφυκέναι; function E also possible
+protagoras	330.4	εἶναι#3	aci	E	accp	οἷον#1	added	aci E accp ?	aci E accp	aci R accp	τοιοῦτον … οἷον with infinitive; the subject stands only with πεφυκέναι; function E also possible
 protagoras	330.5	φάναι	nci	O	nom	ἐδόξατέ	marked before	nci O nom	nci O nom		
 protagoras	330.5	εἶναι#1	aci	O	acc	φάναι	marked before	aci O acc	aci O acc	aci O acc	
 protagoras	330.5	εἶναι#2	hoste_inf	R	acc	ἔχοντα	marked before	hos R acc	hos R acc		
@@ -5552,7 +5552,7 @@ protagoras	334.5	ἀποκρίνεσθαι	-	S	ctx	δεῖν	no mark	- S ctx	- S
 protagoras	334.5	διδάξαι	-	E	same	οἷός	no mark	- E same	- E same		
 protagoras	334.5	λέγειν	-	E	same	οἷός	no mark	- E same	- E same ?	- E same	with οἷός τ’ εἶ: μακρὰ λέγειν … καὶ αὖ βραχέα is his own skill (αὐτός; σοῦ in the result clause)
 protagoras	334.5	ἐπιλιπεῖν	hoste_inf	R	acc	λέγειν	marked before	hos R acc	hos R acc		
-protagoras	335.1	εἰπεῖν	hoste_inf	R	acc	βραχέα@334.5	marked before	hos R acc	hos R acc		
+protagoras	335.1	εἰπεῖν	hoste_inf	R	acc	λέγειν@334.5	marked before	hos R acc	hos R acc		
 protagoras	335.1	διαλέξεσθαι	-	C	same	μέλλεις	no mark	- C same	- C same		
 protagoras	335.1	διαλέγεσθαι	aci	C	acc	ἐκέλευέν	marked before	aci C acc	aci C acc		
 protagoras	335.2	εἶναι#1	-	B	nomp	-	no mark	- B nomp	- B nomp		
@@ -5683,7 +5683,7 @@ protagoras	340.4	εἶναι	-	O	imp	φαίη	no mark	- O imp	- O imp
 protagoras	340.4	θεῖναι	aci	O	acc	φαίη	marked before	aci O acc	aci O acc		
 protagoras	340.4	πέλειν	aci	O	accp	φαίη	added	aci O accp	aci O accp		
 protagoras	340.4	ἐκτῆσθαι	-	E	gnr	ῥηϊδίην	no mark	- E gnr	- E gnr		
-protagoras	340.5	εἶναι	-	O	imp	φησιν	taken out	- O imp ?	- O imp ?	- O imp	the subject is ἐκτῆσθαι τὴν ἀρετήν: ὅ ἐστιν πάντων χαλεπώτατον takes up the infinitive; the subject is τὴν ἀρετὴν ἐκτῆσθαι, φαῦλόν τι its predicate; ὅ ἐστιν πάντων χαλεπώτατον takes up the infinitive. Two readers prefer it, in doubt (the other reading: τὴν ἀρετήν subject, ἐκτῆσθαι epexegetic), the third is sure
+protagoras	340.5	εἶναι	-	O	imp	φησιν	open	- O imp ?	- O imp ?	- O imp	open: the subject is τὴν ἀρετὴν ἐκτῆσθαι; or aci with τὴν ἀρετήν, ἐκτῆσθαι completing φαῦλόν
 protagoras	340.5	ἐκτῆσθαι	-	S	gnr	φαῦλόν	no mark	- S gnr ?	- S gnr ?	- S gnr	subject of φαῦλόν τι εἶναι; τὴν ἀρετήν is its object
 protagoras	341.1	εἶναι#1	-	C	nomp	κινδυνεύει@340.5	no mark	- C nomp	- C nomp		
 protagoras	341.1	εἶναι#2	nci	O	nom	φαίνῃ	marked before	nci O nom	nci O nom		
@@ -5771,11 +5771,11 @@ protagoras	346.1	ἐπιδεικνύναι	aci	O	acc	ἡγεῖτο@345.5	added	
 protagoras	346.1	κατηγορεῖν	aci	O	acc	ἡγεῖτο@345.5	added	aci O acc	aci O acc		
 protagoras	346.1	ψέγειν	hoste_inf	R	same	κατηγορεῖν	marked before	hos R same	hos R same		
 protagoras	346.2	προστίθεσθαι	hoste_inf	R	same	κατηγορεῖν@346.1	added	hos R same	hos R same		
-protagoras	346.2	ἐπικρύπτεσθαί	-	O	acc	-	open	aci O acc ?	- C same ?	aci O acc ?	open: parallel to ἐπιδεικνύναι of the bad men, under ἡγεῖτο (345e): aci with τοὺς ἀγαθούς; or with ἐπαινεῖν under ἀναγκάζεσθαι: no mark
+protagoras	346.2	ἐπικρύπτεσθαί	-	O	acc	ἡγεῖτο@345.5	open	aci O acc ?	- C same ?	aci O acc ?	open: parallel to ἐπιδεικνύναι of the bad men, under ἡγεῖτο (345e): aci with τοὺς ἀγαθούς; or with ἐπαινεῖν under ἀναγκάζεσθαι: no mark
 protagoras	346.2	ἐπαινεῖν#1	-	C	same	ἀναγκάζεσθαι	no mark	- C same	- C same		
-protagoras	346.2	ἀναγκάζεσθαι	aci	O	acc	-	marked before	aci O acc	aci O acc	aci O acc	
-protagoras	346.2	παραμυθεῖσθαι	aci	O	acc	-	added	aci O acc	aci O acc	aci O acc	governor ἡγεῖτο 345.5 (sheet 346.1, -12); αὐτούς only strengthens the reflexive object
-protagoras	346.2	διαλλάττεσθαι	aci	O	acc	-	added	aci O acc	aci O acc	aci O acc	governor ἡγεῖτο 345.5 (sheet 346.1, -12); as παραμυθεῖσθαι
+protagoras	346.2	ἀναγκάζεσθαι	aci	O	acc	ἡγεῖτο@345.5	marked before	aci O acc	aci O acc	aci O acc	
+protagoras	346.2	παραμυθεῖσθαι	aci	O	acc	ἡγεῖτο@345.5	added	aci O acc	aci O acc	aci O acc	governor ἡγεῖτο 345.5 (sheet 346.1, -12); αὐτούς only strengthens the reflexive object
+protagoras	346.2	διαλλάττεσθαι	aci	O	acc	ἡγεῖτο@345.5	added	aci O acc	aci O acc	aci O acc	governor ἡγεῖτο 345.5 (sheet 346.1, -12); as παραμυθεῖσθαι
 protagoras	346.2	φιλεῖν	-	C	obj	προσαναγκάζοντας	no mark	- C obj	- C obj		
 protagoras	346.2	ἐπαινεῖν#2	-	C	obj	προσαναγκάζοντας	no mark	- C obj	- C obj		
 protagoras	346.2	ἐπαινέσαι	nci	O	nomp	ἡγήσατο	added	nci O nomp ?	nci O nomp ?	nci O nomp	ἑκών is a nominative adjective inside the infinitive phrase; ἀναγκαζόμενος alone would not suffice
@@ -5789,7 +5789,7 @@ protagoras	347.2	ἐρωτᾶν#1	-	C	same	βούλεται#1	no mark	- C same	-
 protagoras	347.2	ἀποκρίνεσθαι#1	aci	S	acc	δίκαιόν	added	aci S acc	aci S acc		
 protagoras	347.2	ἀποκρίνεσθαι#2	-	C	same	βούλεται#2	no mark	- C same	- C same		
 protagoras	347.2	ἐρωτᾶν#2	aci	S	acc	δίκαιόν	added	aci S acc	aci S acc		
-protagoras	347.3	διαλέγεσθαι	art_inf	A	gnr	δοκεῖ	marked before	art A gnr	art A gnr	art A gnr	
+protagoras	347.3	διαλέγεσθαι	art_inf	A	gnr	ὁμοιότατον	marked before	art A gnr	art A gnr	art A gnr	
 protagoras	347.3	εἶναι	nci	O	nom	δοκεῖ	added	nci O nom	nci O nom		
 protagoras	347.3	δύνασθαι	art_inf	A	same	ποιοῦσι	marked before	art A same	art A same		
 protagoras	347.3	συνεῖναι	-	C	same	δύνασθαι	no mark	- C same	- C same		
@@ -5929,8 +5929,8 @@ protagoras	356.4	πράττειν#2	art_inf	A	dat	ἦν	marked before	art A dat	
 protagoras	356.4	λαμβάνειν	art_inf	A	dat	ἦν	added	art A dat	art A dat		
 protagoras	356.4	φεύγειν	art_inf	A	dat	ἦν	added	art A dat	art A dat		
 protagoras	356.4	πράττειν#3	art_inf	A	dat	ἦν	added	art A dat	art A dat		
-protagoras	356.4	μεταλαμβάνειν	aci	C	acc	ἐποίει	added	aci C acc ?	aci C acc ?	aci C acc	ἡμᾶς stands before both coordinated verbs and belongs to both
-protagoras	356.4	μεταμέλειν	aci	C	acc	ἐποίει	added	aci C acc ?	aci C acc ?	aci C acc	as μεταλαμβάνειν; μεταμέλειν personal here
+protagoras	356.4	μεταλαμβάνειν	-	C	acc	ἐποίει	open	aci C acc ?	aci C acc ?	aci C acc	open: ἡμᾶς shared by ἐπλάνα and ἐποίει: aci; or ἡμᾶς the object of ἐπλάνα alone, only understood with ἐποίει: no mark
+protagoras	356.4	μεταμέλειν	-	C	acc	ἐποίει	open	aci C acc ?	aci C acc ?	aci C acc	open: ἡμᾶς shared by ἐπλάνα and ἐποίει: aci; or ἡμᾶς the object of ἐπλάνα alone, only understood with ἐποίει: no mark
 protagoras	356.5	ἔχειν	aci	C	acc	ἐποίησεν	added	aci C acc	aci C acc		
 protagoras	356.5	σῴζειν	aci+an_inf	O	acc	ὁμολογοῖεν	marked before	aci+an O acc	aci+an O acc	aci+an O acc	
 protagoras	356.5	ἑλέσθαι	-	S	ctx	ἔδει	no mark	- S ctx	- S ctx		
@@ -6013,8 +6013,8 @@ xapology	1.3	ἀπολογεῖσθαι	-	C	same	μελετῶν	taken out	- C s
 xapology	1.3	διαβεβιωκέναι	nci	O	nom	δοκῶ	marked before	nci O nom	nci O nom		
 xapology	1.3	ἐρέσθαι	aci	O	acc	ἔφη@1.2	added	aci O acc	aci O acc		
 xapology	1.3	εἶναι	aci	O	acc	νομίζω	marked before	aci O acc	aci O acc		
-xapology	1.4	λέγειν	aci	O	acc	-	added	aci O acc	aci O acc	aci O acc	governor ἔφη 1.2 word 24, beyond the sheet
-xapology	1.4	φάναι	aci	O	acc	-	added	aci O acc	aci O acc	aci O acc	governor ἔφη 1.2 word 24, beyond the sheet
+xapology	1.4	λέγειν	aci	O	acc	ἔφη@1.2	added	aci O acc	aci O acc	aci O acc	governor ἔφη 1.2 word 24, beyond the sheet
+xapology	1.4	φάναι	aci	O	acc	ἔφη@1.2	added	aci O acc	aci O acc	aci O acc	governor ἔφη 1.2 word 24, beyond the sheet
 xapology	1.4	σκοπεῖν	-	C	same	ἐπιχειρήσαντός	no mark	- C same	- C same		
 xapology	1.5	εἰπεῖν	aci	O	acc	-	added	aci O acc	aci O acc	aci O acc	governor ἔφη 1.2 word 24, beyond the sheet
 xapology	1.5	ἀποκρίνασθαι	aci	O	acc	-	added	aci O acc	aci O acc	aci O acc	governor ἔφη 1.2 word 24, beyond the sheet
@@ -6069,10 +6069,10 @@ xapology	1.17	δωρεῖσθαι	-	C	same	ἐπιθυμεῖν	no mark	- C same
 xapology	1.17	ἀπαιτεῖσθαι	art_inf	A	acc	τεκμήρια	marked before	art A acc	art A acc		
 xapology	1.17	ὁμολογεῖν	art_inf	A	acc	τεκμήρια	added	art A acc	art A acc		
 xapology	1.17	ὀφείλειν	-	O	same	ὁμολογεῖν	no mark	- O same	- O same		
-xapology	1.18	οἰκτίρειν	art_inf	A	acc	-	marked before	art A acc	art A acc		
-xapology	1.18	διάγειν	art_inf	A	acc	-	added	art A acc	art A acc		
-xapology	1.18	πορίζεσθαι	art_inf	A	acc	-	marked before	art A acc	art A acc		
-xapology	1.18	μηχανᾶσθαι	art_inf	A	acc	-	added	art A acc	art A acc		
+xapology	1.18	οἰκτίρειν	art_inf	A	acc	τεκμήρια@1.17	marked before	art A acc	art A acc		
+xapology	1.18	διάγειν	art_inf	A	acc	τεκμήρια@1.17	added	art A acc	art A acc		
+xapology	1.18	πορίζεσθαι	art_inf	A	acc	τεκμήρια@1.17	marked before	art A acc	art A acc		
+xapology	1.18	μηχανᾶσθαι	art_inf	A	acc	τεκμήρια@1.17	added	art A acc	art A acc		
 xapology	1.18	ἐξελέγξαι	-	C	same	δύναιτ’	no mark	- C same	- C same		
 xapology	1.19	διαφθείρειν	aci	O	acc	φῄς	marked before	aci O acc	aci O acc		
 xapology	1.20	πείθεσθαι	-	C	obj	πέπεικας	no mark	- C obj	- C obj		
@@ -6113,7 +6113,7 @@ xapology	1.29	εἰπεῖν	nci	O	nom	λέγεται	marked before	nci O nom	nc
 xapology	1.29	χρῆναι	-	O	imp	ἔφην	no mark	- O imp	- O imp		
 xapology	1.29	παιδεύειν	-	S	ctx	χρῆναι	no mark	- S ctx	- S ctx		
 xapology	1.29	εἰδέναι	nci	O	nom	ἔοικεν	added	nci O nom	nci O nom	nci O nom	
-xapology	1.30	φάναι	aci	O	acc	-	added	aci O acc	aci O acc	aci O acc	governor λέγεται 1.29 word 1 (the report goes on), or the older ἔφη 1.10 word 5
+xapology	1.30	φάναι	aci	O	acc	λέγεται@1.29	added	aci O acc	aci O acc	aci O acc	governor λέγεται 1.29 word 1 (the report goes on), or the older ἔφη 1.10 word 5
 xapology	1.30	προγιγνώσκειν	-	C	dat	ἀνέθηκε	no mark	- C dat	- C dat		
 xapology	1.30	χρησμῳδῆσαί	-	C	same	βούλομαι	no mark	- C same	- C same		
 xapology	1.30	εἶναι	nci	O	nom	ἔδοξέ	marked before	nci O nom	nci O nom		
