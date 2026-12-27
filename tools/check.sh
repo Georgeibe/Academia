@@ -43,8 +43,10 @@ t "degrees of comparison" 0            python3 tools/test_degrees.py
 t "verbal adjectives in -τέος" 0        python3 tools/test_verbal_adjectives.py
 t "infinitives: register and marks" 0      python3 tools/test_infinitives.py
 t "uses of ἔχω: register and expressions" 0 python3 tools/test_echo_uses.py
+t "ἐπί against somebody: register and marks" 0 python3 tools/test_epi_uses.py
 t "sheets for readers and auditors" 0     python3 tools/test_sheet_guard.py
 t "verb forms of the texts against their paradigms" 0 python3 tools/test_verb_forms.py
+t "cells marked in the verb tables" 0      python3 tools/test_verb_marks.py
 t "other analyses" 0                    python3 tools/test_alt_forms.py
 t "tool fixes" 0                        python3 tools/test_fixes.py
 t "comparisons for Xenophon" 0          python3 tools/test_xenophon.py

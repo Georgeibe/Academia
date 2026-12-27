@@ -161,6 +161,44 @@
   // forms as they are written in a text: dative plural in -σι also with movable ν
   const variants = w => /σι$/.test(w) ? [w, w + 'ν'] : [w];
   const show = w => /σι$/.test(w) ? w + '(ν)' : w;
-  const API = { decline, model, variants, show, plain, unacc, MODELS, MEND, toks, nuclei, join };
+  // ---------- the cell of a finite form or an infinitive (the same rule as Tables.cells in tools/table_check.py) ----------
+  // The parse decides, not the spelling: ἀπῆλθον as 3rd plural stands in one cell, though the 1st singular is written alike.
+  const TENSE = { present: 'p', imperfect: 'i', future: 'f', aorist: 'a', perfect: 'r', pluperfect: 'l', 'future perfect': 't' };
+  const MOOD = { indicative: 'i', subjunctive: 's', optative: 'o', imperative: 'm', infinitive: 'n' };
+  // [{g: group of data/verbs (aia, pna, iiad for the dual), i: cell}]; null = no finite form and no infinitive
+  function verbCells(parse) {
+    const m = /^verb: (future perfect|\w+)(?: ([\w/-]+))? (indicative|subjunctive|optative|imperative|infinitive)(?:, (\d)\w\w person (\w+))?/.exec(parse || '');
+    if (!m || !TENSE[m[1]]) return null;
+    const vo = m[2] || 'active', one = !['aorist', 'future'].includes(m[1]);   // one set of forms for middle and passive (Smyth 356, 580)
+    const vs = vo === 'middle/passive' || (vo === 'middle' || vo === 'passive') && one ? (vo === 'passive' ? ['p', 'm'] : ['m', 'p']) : { active: ['a'], middle: ['m'], passive: ['p'] }[vo] || ['a', 'm', 'p'];
+    return vs.map(v => ({ g: TENSE[m[1]] + MOOD[m[3]] + v + (m[5] === 'dual' ? 'd' : ''), i: m[4] ? +m[4] - 1 + (m[5] === 'plural' ? 3 : 0) : 0 }));
+  }
+  const tidy = s => { s = s.replace(/\u0300/g, '\u0301').replace(/^\*/, '').normalize('NFD').replace(/\u0300/g, '\u0301').toLowerCase().replace(/[’ʼ']/g, '');
+    const p = [...s.matchAll(/[\u0301\u0342]/g)]; return (p.length > 1 ? s.slice(0, p[1].index) + s.slice(p[1].index + 1) : s).normalize('NFC'); };   // the accent an enclitic throws back
+  const noNu = s => s.replace(/ν$/, ''), hard = s => s.replace(/φ$/, 'π').replace(/θ$/, 'τ').replace(/χ$/, 'κ');
+  // how like the form of the text is the form of a cell: 5 the same, 4 but for movable ν or the accent of an enclitic, 3 but for accents, 2 elided, 0 another form
+  function likeness(form, x) {
+    const el = /[’ʼ']$/.test(form), a = tidy(form), b = tidy(x);
+    if (!x) return 0;
+    if (!el && a === b) return 5;
+    if (!el && noNu(a) === noNu(b)) return 4;
+    const p = plain(a), q = plain(b);
+    if (!el) return noNu(p) === noNu(q) ? 3 : 0;
+    return [q.slice(0, -1), noNu(q).slice(0, -1), q.replace(/αι$/, '')].some(z => z && hard(z) === hard(p)) ? 2 : 0;
+  }
+  // where the form stands: tables = [the table of the verb, its by-forms …]; {s: number of the table, g, i, v: [variants of the cell], as: likeness}.
+  // If the cell the parse names has only another spelling (ξυν-, θέλω), the whole cell is given with as = 0: the place is right, the form is written otherwise.
+  function verbMarks(tables, form, parse) {
+    const W = verbCells(parse); if (!W || !form) return [];
+    let best = 0; const at = [], bare = [];
+    tables.forEach((T, s) => W.forEach(({ g, i }) => {
+      const c = T && typeof T[g] === 'string' ? T[g].split('|')[i] : ''; if (!c) return;
+      const vs = c.split('/'), k = vs.map(x => likeness(form, x)), m = Math.max(...k); bare.push({ s, g, i, v: vs.map((_, n) => n), as: 0 });
+      if (m > best) { best = m; at.length = 0; }
+      if (m && m === best) at.push({ s, g, i, v: k.flatMap((y, n) => y === m ? [n] : []), as: m });
+    }));
+    return at.length ? at : bare.slice(0, 1);
+  }
+  const API = { verbCells, verbMarks, likeness, decline, model, variants, show, plain, unacc, MODELS, MEND, toks, nuclei, join };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.PTCD = API;
 })(typeof window !== 'undefined' ? window : globalThis);

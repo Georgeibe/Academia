@@ -156,6 +156,32 @@ async def click_word(pg, form, nth=0):
       const e = els[n]; if (!e) return 0; e.scrollIntoView({block: 'center'}); e.click(); return +e.dataset.i }""", [form, nth])
     await pg.wait_for_timeout(700); return i
 
+async def verb_cells(pg, F):
+    """The table marks the one cell the parse of the card names (An. 6.3.25: ἀπῆλθον 3rd plural, not the 1st singular as well), in the table of the morphological lemma (ἀπῇσαν: ἄπειμι (εἶμι),
+    the table of ἀπέρχομαι one tap away); a verb of motion with ἐπί "against" keeps its meaning, and the construction is explained beside it."""
+    WHERE = "() => [...document.querySelectorAll('#pd .cjt .me')].map(e => [e.textContent, e.closest('.cjt').querySelector('.cjh').textContent, (e.parentElement.querySelector('.pr') || { textContent: '' }).textContent, e.closest('.cjg').previousElementSibling.querySelector('small').textContent].join('|'))"
+    for route, word, nth, want in (('#anabasis-6-3', 'ἀπῆλθον', -1, 'ἀπῆλθον|Aorist|3 pl.|indicative'), ('#anabasis-6-3', 'ἀπῇσαν', -1, 'ἀπῇσαν|Imperfect|3 pl.|indicative'), ('#anabasis-6-3', 'ἥξειν', 0, 'ἥξειν|Future||infinitive'), ('#apology-17', 'λέγω', 0, 'λέγω|Present|1 sg.|indicative'),
+                                   ('#anabasis-1-3', 'εἶπεν', 0, 'εἶπεν|Aorist|3 sg.|indicative'), ('#anabasis-1-1', 'ἦν', 0, 'ἦν|Imperfect|3 sg.|indicative'), ('#apology-20', 'ἔστιν', 0, 'ἐστίν|Present|3 sg.|indicative'), ('#crito-43', 'λέγεις', 0, None)):
+        await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
+        i = await pg.evaluate("([f, n]) => { const E = [...document.querySelectorAll('#text .w')].filter(x => x.textContent.normalize('NFC') === f), e = n < 0 ? E[E.length + n] : E[n]; if (!e) return 0; e.scrollIntoView({ block: 'center' }); e.click(); return +e.dataset.i }", [word, nth]); await pg.wait_for_timeout(700)
+        if not i:
+            if want: F(f'{route}: {word} not found')
+            continue
+        await pg.locator('#par').click(); await pg.wait_for_timeout(700); me = await pg.evaluate(WHERE)
+        if len(me) != 1 or want and me != [want]: F(f'{word}: the table marks {me}, expected {want}')
+        if word == 'ἀπῇσαν':
+            if 'ἀπέρχομαι' not in await pg.locator('#pd .vbalt').inner_text() or 'ἀπῆλθον' in await pg.locator('#pd').inner_text(): F('ἀπῇσαν: not the table of ἄπειμι (εἶμι), or no way to that of ἀπέρχομαι')
+            if 'ἀπέρχομαι' not in await pg.locator('#mainent').inner_text(): F('ἀπῇσαν: the main dictionary entry is gone')
+            await pg.locator('#pd [data-vbalt]').click(); await pg.wait_for_timeout(300); box = await pg.locator('#pd').inner_text()
+            if 'ἀπῆλθον' not in box or 'ἀπῇσαν' not in box: F('ἀπῇσαν: the button does not open the table of ἀπέρχομαι')
+            await pg.locator('#pd [data-vbalt]').click(); await pg.wait_for_timeout(300)
+            if await pg.evaluate(WHERE) != [want]: F('ἀπῇσαν: the way back does not lead to the marked cell')
+        if word == 'ἥξειν':
+            box = await pg.locator('#idm').inner_text(); gl = await pg.locator('#gl').inner_text()
+            if 'against' not in box or 'ἐπὶ' not in box or 'πολεμίους' not in box or re.search('attack|against', gl): F(f'ἥξειν: construction {box[:120]!r}, meaning {gl!r}')
+        if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the page is wider than the screen')
+        await pg.keyboard.press('Escape')
+
 async def features(b, vw, name):
     ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]})   # empty localStorage: a first visit
     pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -506,15 +532,16 @@ async def features(b, vw, name):
     for f_, l_, c_, w_ in PF:
         g_ = await pg.evaluate("([f, l, c]) => proForm(f, l, c.split('/'))", [f_, l_, c_])
         if g_ != w_: F(f'proForm {f_} ({l_}) in {c_}: {g_}, expected {w_}')
-    # εἶμι supplies the present of ἀπέρχομαι: the card of ἄπιμεν opens that verb in the active, with the table of ἄπειμι and never that of ἄπειμι "be away"; λέγω shows both aorists
-    for route, word, need, no in (('#anabasis-1-3', 'ἄπιμεν', ['ἀπίασι', 'supplied by εἶμι'], ['ἄπεστι', 'ἄπεσμεν']), ('#anabasis-1-2', 'ἐπῇσαν', ['ἐπῄεσαν', 'ἐπίασι'], ['ἐπῆσαν']), ('#anabasis-1-3', 'ἔλεξε', ['εἶπεν', 'λέξω'], [])):
+    # εἶμι supplies the present of ἀπέρχομαι: the card of ἄπιμεν opens the table of ἄπειμι (εἶμι), its morphological lemma, never that of ἄπειμι "be away"; λέγω shows both aorists
+    for route, word, need, no in (('#anabasis-1-3', 'ἄπιμεν', ['ἀπίασι', 'ἀπέρχομαι'], ['ἄπεστι', 'ἄπεσμεν', 'ἀπῆλθον']), ('#anabasis-1-2', 'ἐπῇσαν', ['ἐπῄεσαν', 'ἐπίασι'], ['ἐπῆσαν']), ('#anabasis-1-3', 'ἔλεξε', ['εἶπεν', 'λέξω'], [])):
         await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
         if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
         await pg.locator('#par').click(); await pg.wait_for_timeout(700); me = await pg.locator('#pd .cjt .me').all_inner_texts(); box = await pg.locator('#pd').inner_text()
-        if word not in me or any(x not in box for x in need) or any(x in box for x in no) or '*' in box: F(f'{word}: marked {me}, in the box {[x for x in need if x not in box]} missing, {[x for x in no if x in box]} wrong')
+        if me != [word] or any(x not in box for x in need) or any(x in box for x in no) or '*' in box: F(f'{word}: marked {me}, in the box {[x for x in need if x not in box]} missing, {[x for x in no if x in box]} wrong')
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'{word}: the paradigm is wider than the screen')
         await pg.screenshot(path=f'/tmp/w4/eimi_{vw[0]}_{word}.png') if os.environ.get('SHOT') else None
         await pg.keyboard.press('Escape')
+    await verb_cells(pg, F)
     await pg.goto(BASE + '#anabasis-1-1'); await pg.wait_for_selector('#text .w')      # the text remembers its page: back to the first
     # a hand annotation that was also read by AI shows both, and stays a hand annotation
     await pg.goto(BASE + '#crito-43'); await pg.wait_for_selector('#text .w'); D_ = json.load(open(os.path.join(ROOT, 'data/crito.json'), encoding='utf8')); i_ = D_['Q'].index('m')
@@ -869,6 +896,8 @@ async def main():
         for vw, name in (((430, 900), 'phone'), ((1280, 900), 'desktop')):
             try:
                 if os.environ.get('ONLY_RULER'): await ruler(b, vw, name); await ruler_touch(b, vw, name); await vase_translation(b, vw, name); continue
+                if os.environ.get('ONLY_CELLS'):
+                    ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}); pg = await ctx.new_page(); await verb_cells(pg, lambda m: fails.append(f'{name} {m}')); await ctx.close(); continue
                 if os.environ.get('ONLY_VASE'): await vase_switch(b, vw, name); await vase_translation(b, vw, name); continue
                 await library_page(b, vw, name)
                 if os.environ.get('ONLY_LIBRARY'): continue

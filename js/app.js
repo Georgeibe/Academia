@@ -784,7 +784,7 @@ function show(id, count = true) {
   if (tk === 'n') nounInfo(L[0], w[0], L[2] !== 'noun' && (() => adjInfo(L[0], w[0], P[0], null, false, nx)));
   else if (tk === 'd') adjInfo(L[0], w[0], P[0], null, true, nx);
   else if (tk === 'a') adjInfo(L[0], w[0], P[0], L[2] === 'noun' && (() => nounInfo(L[0], w[0])), false, nx);
-  $('gov').hidden = true; $('pt').hidden = true; chdInfo(dk); wsmInfo(dk); krsInfo(dk); lsjInfo($('lem').dataset.lsj); if (L[2] === 'verb') { govInfo(vk); ptcInfo(vk, P[0]); verbInfo(vk, w[0], P[0]); } else if (isPrep(P[0])) prepInfo(L[0], id - 1); else govInfo(vk);
+  $('gov').hidden = true; $('pt').hidden = true; chdInfo(dk); wsmInfo(dk); krsInfo(dk); lsjInfo($('lem').dataset.lsj); if (L[2] === 'verb') { govInfo(vk); ptcInfo(vk, P[0]); verbInfo(vk, w[0], P[0], L); } else if (isPrep(P[0])) prepInfo(L[0], id - 1); else govInfo(vk);
   degInfo(L, P[0], w[0]); idmInfo(id - 1);
   cxShow(id);
   $('card').classList.add('on'); cardX(S.cardX);
@@ -879,7 +879,7 @@ function lsjInfo(lem) {
 // ---------- fixed expressions (data/idioms.json: id -> [greek, ru, en, ka]; D.I = [[token idx...], id]) ----------
 let IDM = null;
 const loadIdm = () => IDM || (IDM = fetch('data/idioms.json?v=c1798351310').then(r => r.json()).catch(() => ({})));
-const IDMX = { ru: 'Конструкция с ἔχω', en: 'Construction with ἔχω', ka: 'კონსტრუქცია ἔχω-სთან' };   // uses of ἔχω (ids echo_…, tools/echo_uses.tsv): grammar, not a fixed expression
+const IDMX = { ru: 'Конструкция с ', en: 'Construction with ', ka: 'კონსტრუქცია: ' }, IDMG = { echo: 'ἔχω', epi: 'ἐπί' };   // uses of ἔχω (ids echo_…, tools/echo_uses.tsv): grammar, not a fixed expression
 const IDMH = { ru: 'Устойчивое выражение', en: 'Fixed expression', ka: 'მყარი გამოთქმა' };
 function idmMark(ks) {
   document.querySelectorAll('.id-m').forEach(e => e.classList.remove('id-m'));
@@ -892,7 +892,7 @@ function idmInfo(i) {
     if (!$('card').classList.contains('on') || !sel || +sel.dataset.i !== i + 1) return;
     const lg = glossLang(), k = lg === 'ru' ? 1 : lg === 'ka' ? 3 : 2;
     el.innerHTML = occ.map(([ks, id]) => { const r = T[id]; if (!r) return '';
-      return `<div class="cxb idb"><div class="cxh">${(id.startsWith('echo_') ? esc(IDMX[lg] || IDMX.en).replace('ἔχω', '<span lang="grc" style="text-transform:none;font-size:14px">ἔχω</span>') : esc(IDMH[lg] || IDMH.en))}</div><div class="cxn" lang="grc">${esc(r[0])}</div>` +
+      return `<div class="cxb idb"><div class="cxh">${(IDMG[id.split('_')[0]] ? esc(IDMX[lg] || IDMX.en) + `<span lang="grc" style="text-transform:none;font-size:14px">${IDMG[id.split('_')[0]]}</span>` : esc(IDMH[lg] || IDMH.en))}</div><div class="cxn" lang="grc">${esc(r[0])}</div>` +
         `<div class="cxe">${esc(r[k] || r[2])}</div><div class="cxw"><b lang="grc">${esc(ks.map((x, j) => (j && x - ks[j - 1] > 1 ? '… ' : '') + D.W[x][0]).join(' '))}</b></div></div>`; }).join('');
     el.hidden = false; idmMark([].concat(...occ.map(m => m[0])));
   });
@@ -1262,20 +1262,24 @@ const loadVerb = lem => loadVb(lem).then(V => V && V['+'] ? Promise.all(V['+'].s
 const VBY = new Map();
 const VPL = {
   en: { t: { p: 'Present', i: 'Imperfect', f: 'Future', a: 'Aorist', r: 'Perfect', l: 'Pluperfect', t: 'Future perfect' }, v: { a: 'Active', m: 'Middle', p: 'Passive', mp: 'Middle/Passive' },
-        m: { i: 'Ind.', s: 'Subj.', o: 'Opt.', m: 'Imp.' }, pn: ['1 sg.', '2 sg.', '3 sg.', '1 pl.', '2 pl.', '3 pl.'], du: ['1 du.', '2 du.', '3 du.'], inf: 'Infinitive', ptc: 'Participle',
+        m: { i: 'Ind.', s: 'Subj.', o: 'Opt.', m: 'Imp.' }, pn: ['1 sg.', '2 sg.', '3 sg.', '1 pl.', '2 pl.', '3 pl.'], du: ['1 du.', '2 du.', '3 du.'], txt: 'In the text:', alt: 'Table of the other verb of this entry', inf: 'Infinitive', ptc: 'Participle',
         note: 'Grey forms are not found in the corpus (Attic prose: Thucydides, Lysias, Isocrates, Plato, Xenophon, Demosthenes) and are generated from the attested stems or from the principal parts in Weisman’s dictionary. The dual is shown only where a text of the site has it.', only: 'Only the finite forms and infinitives that stand in the texts of this site; there is no full paradigm of this verb here.', h: 'Conjugation' },
   ru: { t: { p: 'Настоящее', i: 'Имперфект', f: 'Будущее', a: 'Аорист', r: 'Перфект', l: 'Плюсквамперфект', t: 'Будущее совершенное' }, v: { a: 'Действ.', m: 'Средний', p: 'Страдат.', mp: 'Средне-страд.' },
-        m: { i: 'Изъяв.', s: 'Сосл.', o: 'Желат.', m: 'Повел.' }, pn: ['1 ед.', '2 ед.', '3 ед.', '1 мн.', '2 мн.', '3 мн.'], du: ['1 дв.', '2 дв.', '3 дв.'], inf: 'Инфинитив', ptc: 'Причастие',
+        m: { i: 'Изъяв.', s: 'Сосл.', o: 'Желат.', m: 'Повел.' }, pn: ['1 ед.', '2 ед.', '3 ед.', '1 мн.', '2 мн.', '3 мн.'], du: ['1 дв.', '2 дв.', '3 дв.'], txt: 'В тексте:', alt: 'Таблица другого глагола этой статьи', inf: 'Инфинитив', ptc: 'Причастие',
         note: 'Серым — формы, которых нет в корпусе (аттическая проза: Фукидид, Лисий, Исократ, Платон, Ксенофонт, Демосфен); они образованы от засвидетельствованных основ или от основных форм, приведённых у Вейсмана. Двойственное число показано только там, где оно встречается в текстах сайта.', only: 'Показаны только личные формы и инфинитивы, которые встречаются в текстах сайта; полной таблицы этого глагола нет.', h: 'Спряжение' },
   ka: { t: { p: 'აწმყო', i: 'იმპერფექტი', f: 'მყოფადი', a: 'აორისტი', r: 'პერფექტი', l: 'პლუსკვამპერფექტი', t: 'futurum exactum' }, v: { a: 'მოქმ.', m: 'საშუალი', p: 'ვნებ.', mp: 'საშუალ-ვნებ.' },
-        m: { i: 'თხრობ.', s: 'კავშ.', o: 'ნატვრ.', m: 'ბრძან.' }, pn: ['1 მხ.', '2 მხ.', '3 მხ.', '1 მრ.', '2 მრ.', '3 მრ.'], du: ['1 ორ.', '2 ორ.', '3 ორ.'], inf: 'ინფინიტივი', ptc: 'მიმღეობა',
+        m: { i: 'თხრობ.', s: 'კავშ.', o: 'ნატვრ.', m: 'ბრძან.' }, pn: ['1 მხ.', '2 მხ.', '3 მხ.', '1 მრ.', '2 მრ.', '3 მრ.'], du: ['1 ორ.', '2 ორ.', '3 ორ.'], txt: 'ტექსტში:', alt: 'ამ სტატიის მეორე ზმნის ცხრილი', inf: 'ინფინიტივი', ptc: 'მიმღეობა',
         note: 'ნაცრისფრად — კორპუსში დაუდასტურებელი ფორმები, ნაწარმოები დადასტურებული ფუძეებიდან ან ვეისმანის ლექსიკონის ძირითადი ფორმებიდან. ორობითი რიცხვი ნაჩვენებია მხოლოდ იქ, სადაც ის საიტის ტექსტებში გვხვდება.', only: 'ნაჩვენებია მხოლოდ ის პირიანი ფორმები და ინფინიტივები, რომლებიც საიტის ტექსტებში გვხვდება; ამ ზმნის სრული ცხრილი არ არის.', h: 'უღლება' } };
 const VTENSE = 'pifarlt';
 function vbTenses(V) { return [...VTENSE].filter(t => Object.keys(V).some(k => k[0] === t)); }
 function vbVoices(V, t) { return [...'amp'].filter(v => Object.keys(V).some(k => k[0] === t && k[2] === v)); }
 // tense and voice of a parsed form ("verb: aorist passive participle …")
-function vbSel(V, parse) {
-  const p = parse || '';
+function vbSel(V, parse, form) {
+  const p = parse || '', S1 = vbSel0(V, p), K = form ? PTCD.verbMarks([V, ...(VBY.get(V) || [])], form, p) : [];
+  // the voice on show must be the one in which the cell of the parse stands
+  return K.length && !K.some(k => k.g[2] === S1.v || S1.v === 'p' && k.g[2] === 'm' && 'pirlt'.includes(k.g[0]) && !V[k.g.slice(0, 2) + 'p']) ? { t: S1.t, v: K[0].g[2] } : S1;
+}
+function vbSel0(V, p) {
   const t = /pluperfect/.test(p) ? 'l' : /future perfect/.test(p) ? 't' : /perfect/.test(p) ? 'r' : /imperfect/.test(p) ? 'i' : /future/.test(p) ? 'f' : /aorist/.test(p) ? 'a' : /present/.test(p) ? 'p' : null;
   const T = vbTenses(V), tt = T.includes(t) ? t : T[0];
   const vv = /passive/.test(p) && !/middle/.test(p) ? 'p' : /middle/.test(p) ? 'm' : /active/.test(p) ? 'a' : null;
@@ -1291,7 +1295,9 @@ const VMN = { en: { i: 'indicative', s: 'subjunctive', o: 'optative', m: 'impera
 function vbAllVoices(V) { return [...'amp'].filter(v => [V, ...(VBY.get(V) || [])].some(X => Object.keys(X).some(k => k.length === 3 && k[2] === v))); }
 function verbParHTML(id) {
   const S0 = VST[id]; if (!S0) return '';
-  const { V, form } = S0, X = VPL[S.lang] || VPL.en, MN = VMN[S.lang] || VMN.en, me = form ? plainAcc(form) : null;
+  const { V, form } = S0, X = VPL[S.lang] || VPL.en, MN = VMN[S.lang] || VMN.en, bys = VBY.get(V) || [];
+  // marked is the cell the parse of the card names, never every cell that is written alike (js/ptc.js, verbMarks)
+  const MK = form ? PTCD.verbMarks([V, ...bys], form, S0.parse) : [], me = form && ptcParse(S0.parse) ? plainAcc(form) : null;
   const Vs = vbAllVoices(V); if (!Vs.length) return '';
   const v = Vs.includes(S0.v) ? S0.v : Vs[0];
   const hasP = Vs.includes('p');
@@ -1300,35 +1306,37 @@ function verbParHTML(id) {
   const dual = (t, m, shared) => V[t + m + (shared ? 'm' : v) + 'd'] || '';   // the dual of a group, only where the table has it: 1st|2nd|3rd person
   const vlab = x => x === 'm' && !hasP ? X.v.mp : X.v[x];
   let gen = false;
-  const fm = w => w.split('/').map(y => { const g = y[0] === '*'; if (g) gen = true; const f = g ? y.slice(1) : y;
-    return `<span class="${g ? 'rc' : ''}${plainAcc(f) === me ? ' me' : ''}">${esc(f)}</span>`; }).join('/');
+  const fm = (w, s, gk, i) => w.split('/').map((y, n) => { const g = y[0] === '*'; if (g) gen = true; const f = g ? y.slice(1) : y;
+    const k = MK.find(x => x.s === s && x.g === gk && x.i === i && x.v.includes(n));
+    return `<span class="${g ? 'rc' : ''}${k ? k.as ? ' me' : ' me mep' : ''}"${k && !k.as ? ` title="${esc(X.txt + ' ' + form)}"` : ''}>${esc(f)}</span>`; }).join('/');
   const hasPtc = PKEYS.some(([t0, v0]) => V[t0 + 'p' + v0]);
-  let h = (hasPtc ? ptcNav(id, 'conj') : '') + (Vs.length > 1 ? `<div class="vtabs vv">${Vs.map(x => `<button class="vtab${x === v ? ' on' : ''}" data-vp="${id}" data-vv="${x}">${esc(vlab(x))}</button>`).join('')}</div>` : `<p class="vlab">${esc(vlab(v))}</p>`);
+  const alt = S0.alt ? `<p class="note vbalt"><b lang="grc">${esc(S0.lem.replace(EIMI_TAG, ''))}</b> · <button class="pbtn" data-vbalt="${id}">${esc(X.alt)}: <span lang="grc">${esc(S0.alt.lem.replace(EIMI_TAG, ''))}</span></button></p>` : '';
+  let h = alt + (hasPtc ? ptcNav(id, 'conj') : '') + (Vs.length > 1 ? `<div class="vtabs vv">${Vs.map(x => `<button class="vtab${x === v ? ' on' : ''}" data-vp="${id}" data-vv="${x}">${esc(vlab(x))}</button>`).join('')}</div>` : `<p class="vlab">${esc(vlab(v))}</p>`);
   for (const [m, gr, ts] of VMOOD) {
     let blocks = '';
     for (const t of ts) {
-      const [g, shared] = grp(t, m); if (!g) continue;
+      const [g, shared] = grp(t, m), gk = t + m + (shared ? 'm' : v); if (!g) continue;
       let rows = '';
-      if (m === 'n') rows = `<div>${fm(g)}</div>`;
+      if (m === 'n') rows = `<div>${fm(g, 0, gk, 0)}</div>`;
       else if (m === 'p') {   // the participle: generated nominatives, each opens its declension
         const pk = shared ? t + 'pm' : t + 'p' + v;
         rows = ptcVars(V, S0.lem, pk).map((x, i) => `<div><button class="pbtn" data-vp="${id}" data-pk="${pk}" data-pi="${i}" lang="grc">` +
           ['m', 'f', 'n'].filter(g2 => !(x.imp && g2 !== 'n')).map((g2, j) => `<span class="${x.att['mfn'.indexOf(g2) * 12] ? '' : 'rc'}${plainAcc(x.R[g2].sg[0]) === me ? ' me' : ''}">${esc(x.R[g2].sg[0])}</span>`).join(', ') + '</button></div>').join('');
         if (rows.includes(' rc')) gen = true;
       }
-      else rows = g.split('|').map((w, i) => w ? `<div><span class="pr">${esc(X.pn[i])}</span> ${fm(w)}</div>` : '').join('') +
-        dual(t, m, shared).split('|').map((w, i) => w ? `<div class="du"><span class="pr">${esc(X.du[i])}</span> ${fm(w)}</div>` : '').join('');
+      else rows = g.split('|').map((w, i) => w ? `<div><span class="pr">${esc(X.pn[i])}</span> ${fm(w, 0, gk, i)}</div>` : '').join('') +
+        dual(t, m, shared).split('|').map((w, i) => w ? `<div class="du"><span class="pr">${esc(X.du[i])}</span> ${fm(w, 0, gk + 'd', i)}</div>` : '').join('');
       if (!rows.replace(/<[^>]+>/g, '').trim()) continue;
       blocks += `<div class="cjt"><div class="cjh">${esc(X.t[t])}${shared ? `<small>= ${esc(MN.mp)}</small>` : ''}</div>${rows}</div>`;
     }
     if (blocks) h += `<div class="cjm"><span lang="grc">${gr}</span> <small>${esc(MN[m])}</small></div><div class="cjg">${blocks}</div>`;
   }
-  for (const [bi, B] of (VBY.get(V) || []).entries()) {   // the by-form: its own present and imperfect
+  for (const [bi, B] of bys.entries()) {   // the by-form: its own present and imperfect
     const bn = (V['+'] || '').split('|')[bi] || '', eimi = bn === 'εἶμι' || bn.endsWith(EIMI_TAG);
     let b = '';
     for (const [m, gr, ts] of VMOOD) for (const t of ts) {
       const g = B[t + m + v]; if (!g) continue;
-      const rows = m === 'n' ? `<div>${fm(g)}</div>` : g.split('|').map((w, i) => w ? `<div><span class="pr">${esc(X.pn[i])}</span> ${fm(w)}</div>` : '').join('');
+      const rows = m === 'n' ? `<div>${fm(g, bi + 1, t + m + v, 0)}</div>` : g.split('|').map((w, i) => w ? `<div><span class="pr">${esc(X.pn[i])}</span> ${fm(w, bi + 1, t + m + v, i)}</div>` : '').join('');
       b += `<div class="cjt"><div class="cjh">${esc(X.t[t])}<small>${esc(MN[m])}</small></div>${rows}</div>`;
     }
     if (b) h += `<div class="cjm byf"><span lang="grc">${esc(B['#'])}</span> <small>${esc(PX().nt[eimi ? 'eimi' : 'byf'])}</small></div><div class="cjg">${b}</div>`;
@@ -1345,11 +1353,15 @@ function verbParHTML(id) {
   return h;
 }
 let curVerb = null;
-function verbInfo(lem, form, parse) {
-  const c0 = CSEQ; loadVerb(lem).then(V => { if (stale(c0)) return;
+function verbInfo(lem, form, parse, T0) {
+  // εἶμι and its compounds: the card belongs to the dictionary entry of ἔρχομαι, but a finite form or infinitive stands in the table of its own morphological lemma (EDITORIAL.md 1);
+  // the table of the entry is one tap away, and the participles stay there
+  const own0 = T0 && T0[7] === lem && PTCD.verbCells(parse) ? loadVerb(T0[0]) : null;
+  const c0 = CSEQ; Promise.all([loadVerb(lem), own0]).then(([M, O]) => { if (stale(c0)) return;
+    const own = O && PTCD.verbMarks([O], form, parse).length > 0, V = own ? O : M;
     if (!V || V['='] && ptcParse(parse) || !$('card').classList.contains('on') || $('lem').dataset.v !== lem) return;
-    const L0 = D && sel ? D.L[D.W[+sel.dataset.i - 1][1]] : null;
-    VST.pd = { V, form, lem, morph: L0 ? L0[0] : lem, gl: $('gl').textContent, ...vbSel(V, parse) }; curVerb = true; curNoun = null; curAdj = null;
+    const L0 = T0;
+    VST.pd = { V, form, parse, lem: own ? T0[0] : lem, alt: own && M ? { V: M, lem } : null, morph: L0 ? L0[0] : lem, gl: $('gl').textContent, ...vbSel(V, parse, form) }; curVerb = true; curNoun = null; curAdj = null;
     const pp = ptcParse(parse);
     if (pp) {   // a participle: its declension, the cell from the parse; the conjugation and Participia one tap away
       const k = pkeyOf(V, pp.k), vs = ptcVars(V, lem, k), me = plainAcc(form);
@@ -1359,10 +1371,14 @@ function verbInfo(lem, form, parse) {
       const SX = CXT[S.lang] || CXT.en;
       VST.pd.pv.ho = (cxCur || []).filter(c => ['gen_abs', 'acc_abs', 'tygx', 'perc', 'fut_ptc'].includes(c[1]) && SXH[c[1]]).map(c =>
         `<p class="note">${esc(PX().here)}: ${esc(SX.c[c[1]][0])} — <a class="hlink" href="#syntax/${SXH[c[1]]}">${esc(PX().ho)} →</a></p>`).join('');
-    } else VST.pd.alsoPtc = ptcAlsoPtc(V, lem, form);
+    } else if (!own) VST.pd.alsoPtc = ptcAlsoPtc(V, lem, form);
     $('par').hidden = false; $('par').textContent = parLabel();
   });
 }
+document.addEventListener('click', e => {   // from the table of εἶμι to that of ἔρχομαι and back
+  const b = e.target.closest('[data-vbalt]'), S0 = b && VST[b.dataset.vbalt]; if (!S0 || !S0.alt) return;
+  const to = S0.alt; S0.alt = { V: S0.V, lem: S0.lem }; S0.V = to.V; S0.lem = to.lem; Object.assign(S0, vbSel(to.V, S0.parse, S0.form)); S0.pv = null; $('pd').innerHTML = parBoxHTML('pd');
+});
 document.addEventListener('click', e => {
   const b = e.target.closest('.vtab'); if (!b || b.classList.contains('ptab')) return;
   const id = b.dataset.vp, S0 = VST[id]; if (!S0) return;

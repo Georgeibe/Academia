@@ -46,7 +46,7 @@ SHEETS = {}
 def places(t, d):
     if (t, id(d)) not in SHEETS: SHEETS[t, id(d)] = (d, [x[:3] for x in sheet(t, d)])
     return SHEETS[t, id(d)][1]
-def sheet(t, d):
+def sheet(t, d, asked=None, every=False, right=45, back=8):
     """[(id, first word of the shown sentence, the ἔχω, line)] as the readers had it: the number of a word in an answer counts from that first word"""
     W, S = d['W'], inf.sections(d); after = [''] * len(W); out = []; P = {f'{q[0]}.{x[0]}': x[1] for q in d['pages'] for x in q[1]}
     for s, (a, b) in S.items():
@@ -59,21 +59,24 @@ def sheet(t, d):
         after[b - 1] = P[s][pos:].strip()
     for s, (first, last) in S.items():
         for j in range(first, last):
-            if d['L'][W[j][1]][0] != 'ἔχω': continue
+            if not (asked(j) if asked else d['L'][W[j][1]][0] == 'ἔχω'): continue
             a = b = j
             while a > 0 and j - a < 45 and not re.search('[.;]', after[a - 1]): a -= 1
-            while b < len(W) - 1 and b - j < 45 and not re.search('[.;]', after[b]): b += 1
-            if j - a < 4: a = max(0, a - 8)
+            while b < len(W) - 1 and b - j < right and not re.search('[.;]', after[b]): b += 1
+            if j - a < 4: a = max(0, a - back)
             par = lambda k: d['P'][W[k][2]][0] if W[k][2] is not None else ''
-            num = lambda k: f'/{k - a + 1}' if k == j or re.search('infinitive|participle|adverb|interrogative|relative|conjunction', par(k)) or par(k).startswith('verbal') else ''
+            num = lambda k: f'/{k - a + 1}' if k == j or every or re.search('infinitive|participle|adverb|interrogative|relative|conjunction', par(k)) or par(k).startswith('verbal') else ''
             out.append((f'{t}.{s}.{j - first + 1}', a, j, ' '.join((f'**{W[k][0]}**' if k == j else W[k][0]) + num(k) + after[k] for k in range(a, b + 1))))
     return out
-def rd(f): return [l.rstrip('\n').split('\t') for l in open(os.path.join(HERE, f), encoding='utf8') if l.strip() and l[0] != '#']
+def rd(f, here=None): return [l.rstrip('\n').split('\t') for l in open(os.path.join(here or HERE, f), encoding='utf8') if l.strip() and l[0] != '#']
 def digest(b): return hashlib.sha256(b).hexdigest()
+def kept(here):
+    """files of a folder of answers that are not as they were recorded (files.tsv)"""
+    now = {f: digest(open(os.path.join(here, f), 'rb').read()) for f in os.listdir(here) if f != 'files.tsv'}; was = {f[0]: f[1] for f in rd('files.tsv', here)}
+    return now, [('a kept file changed, is gone or is not in the list', f) for f in sorted(now.keys() | was.keys()) if now.get(f) != was.get(f)]
 def answers():
     """(first reader, second, third): {id: [code, companions, sure, note]}, the third with the answers to planted differences; and what is wrong with the files"""
-    out, bad = ({}, {}, {}), []; now = {f: digest(open(os.path.join(HERE, f), 'rb').read()) for f in os.listdir(HERE) if f != 'files.tsv'}; was = {f[0]: f[1] for f in rd('files.tsv')}
-    bad += [('a kept file changed, is gone or is not in the list', f) for f in sorted(now.keys() | was.keys()) if now.get(f) != was.get(f)]
+    out = ({}, {}, {}); now, bad = kept(HERE)
     for f in sorted(now):
         m = re.fullmatch(r'(?:r([12])[PX]\d|(third))\.ans\.tsv', f)
         for r in rd(f) if m else []:

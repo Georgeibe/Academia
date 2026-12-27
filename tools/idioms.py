@@ -9,7 +9,7 @@ full match), suffix '?' = optional. Mode 'seq' = in this order with at most `gap
 neighbours; 'bag' = in any order within `win` consecutive words. Never across a sentence end.
 """
 import json, glob, os, re, sys, unicodedata as ud
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import echo_uses
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import echo_uses, epi_uses
 
 here = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(here, '..', 'data')
@@ -197,6 +197,11 @@ ID = {
    'ἔχω с причастием, возможны два понимания. 1) ἔχω сохраняет своё значение, причастие говорит, как или после чего: «захватили и держим» (это понимание вероятнее). 2) Описательный перфект, одна глагольная мысль: «захватили». Само предложение не решает',
    'ἔχω with a participle, two readings are possible. 1) ἔχω keeps its own force and the participle says how or after what: “we have seized and hold” (the more likely one). 2) A periphrastic perfect, one verbal idea: “we have seized”. The sentence itself does not decide',
    'ἔχω მიმღეობასთან, შესაძლებელია ორი გაგება. 1) ἔχω ინარჩუნებს საკუთარ მნიშვნელობას, მიმღეობა ამბობს, როგორ ან რის შემდეგ: „ჩავიგდეთ და გვიჭირავს“ (ეს გაგება უფრო სავარაუდოა). 2) აღწერითი პერფექტი, ერთი ზმნური აზრი: „ჩავიგდეთ“. თავად წინადადება არ წყვეტს'),
+ # ἐπί + accusative "against": placed by hand from tools/epi_uses.tsv, in Plato and Xenophon. Smyth 1689.3 d; Middle Liddell s.v. ἐπί
+ 'epi_hostile': (None, 0, [], 'ἰέναι (ἥκειν, πορεύεσθαι …) ἐπί τινα',
+   'идти, выступить против кого-л., напасть на кого-л.: ἐπί с винительным здесь значит «против, на». ἥκειν ἐπὶ τοὺς πολεμίους — выступить против неприятеля, напасть на него. Сам глагол значит только «идти, прийти» (вести, послать, собраться …); враждебный смысл дают ἐπί и контекст. В другом контексте ἐπί с винительным — просто «к, на (куда)»',
+   'go, march against sb., attack sb.: ἐπί with the accusative means “against” here. ἥκειν ἐπὶ τοὺς πολεμίους - march against the enemy, attack him. The verb itself means only “go, come” (lead, send, band together …); the hostile sense comes from ἐπί and the context. Elsewhere ἐπί with the accusative is simply “to, towards”',
+   'ვინმეს წინააღმდეგ წასვლა, გალაშქრება, თავდასხმა: ἐπί ბრალდებითთან აქ ნიშნავს „წინააღმდეგ“. ἥκειν ἐπὶ τοὺς πολεμίους — მტრის წინააღმდეგ გამოსვლა, მასზე თავდასხმა. თავად ზმნა ნიშნავს მხოლოდ „წასვლას, მოსვლას“ (წაყვანას, გაგზავნას, შეკრებას …); მტრულ აზრს იძლევა ἐπί და კონტექსტი. სხვაგან ἐπί ბრალდებითთან უბრალოდ „-კენ, -ზე“-ა'),
  'echo_q': (None, 0, [], 'οὐκ ἔχω ὅ τι (ὅπως, ποῖ, τί) …',
    'не знать, что (как, куда) …: ἔχω с косвенным вопросом. οὐκ ἔχω ὅ τι εἴπω — не знаю, что сказать; οὐκ ἔχω ὅπως — не вижу, как. Без отрицания: знать, что …',
    'not know what (how, where to) …: ἔχω with a dependent question. οὐκ ἔχω ὅ τι εἴπω - I do not know what to say; οὐκ ἔχω ὅπως - I do not see how. Without a negative: know what …',
@@ -275,7 +280,7 @@ def find(toks):
                     if max(chain) - min(chain) <= gap: res.append((sorted(chain), key))
     return res
 
-ECHO = echo_uses.lines()
+ECHO = echo_uses.lines(); EPI = epi_uses.lines()
 total = {}
 for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
     try:
@@ -322,7 +327,7 @@ for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
                 out.append([[sent[c]['i'] for c in chain], key])
             s = i + 1
     t = os.path.basename(f)[:-5]
-    if t in echo_uses.TEXTS: out = [m for m in out if m[1] not in echo_uses.OLD] + echo_uses.marks(t, d, ECHO)
+    if t in echo_uses.TEXTS: out = [m for m in out if m[1] not in echo_uses.OLD] + echo_uses.marks(t, d, ECHO) + epi_uses.marks(t, d, EPI)
     # drop matches fully contained in a longer one of another idiom
     out.sort(key=lambda x: -len(x[0]))
     keep = []
