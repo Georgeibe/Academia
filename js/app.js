@@ -244,6 +244,7 @@ function rulerShow() {
   if (!r) {
     r = document.createElement('div'); r.id = 'rule'; r.tabIndex = 0; r.setAttribute('role', 'slider'); r.setAttribute('aria-orientation', 'vertical'); document.body.append(r); let d = null;
     r.addEventListener('pointerdown', e => { d = e.clientY - r.getBoundingClientRect().top; r.setPointerCapture(e.pointerId); });
+    r.addEventListener('touchmove', e => e.preventDefault(), { passive: false });   // or the browser takes a quick move for a flick of the page and swallows the next tap
     r.addEventListener('pointermove', e => { if (d !== null) rulerAt(e.clientY - d); });
     const end = () => { if (d !== null) { d = null; rulerAt(r.getBoundingClientRect().top, true); } }; r.addEventListener('pointerup', end); r.addEventListener('pointercancel', end);
     r.addEventListener('keydown', e => { const s = { ArrowUp: -8, ArrowDown: 8, PageUp: -80, PageDown: 80 }[e.key]; if (s) { e.preventDefault(); e.stopPropagation(); rulerAt(r.getBoundingClientRect().top + s, true); } });

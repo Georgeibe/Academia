@@ -814,6 +814,52 @@ async def ruler(b, vw, name):
     except Exception as e: F(f'stopped: {str(e).splitlines()[0][:160]}')
     await ctx.close()
 
+async def ruler_touch(b, vw, name):
+    """The reading ruler under a finger (touch events of the browser, not mouse events): switched on by a tap, it follows the finger, the page
+    stays where it is meanwhile; a swipe over the text scrolls the page and leaves the ruler; a tap, a second finger and a gesture the
+    system breaks off do no harm; the line below it can still be tapped."""
+    ctx = await b.new_context(viewport={'width': vw[0], 'height': vw[1]}, has_touch=True, is_mobile=vw[0] < 600); pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    F = lambda m: fails.append(f'{name} ruler by touch: {m}'); cdp = await ctx.new_cdp_session(pg)
+    async def send(kind, *p): await cdp.send('Input.dispatchTouchEvent', {'type': 'touch' + kind, 'touchPoints': [{'x': x, 'y': y, 'id': i} for i, (x, y) in enumerate(p)]})
+    async def drag(x, y, y2, end='End', steps=8):
+        await send('Start', (x, y))
+        for k in range(1, steps + 1): await send('Move', (x, y + (y2 - y) * k / steps)); await pg.wait_for_timeout(16)
+        await send(end); await pg.wait_for_timeout(250)
+    st = lambda: pg.evaluate("() => { const r = document.getElementById('rule'), q = r && !r.hidden && r.getBoundingClientRect(); return { y: scrollY, t: q ? q.top : null, b: q ? q.bottom : null, kept: JSON.parse(localStorage.getItem('anagnosis') || '{}').rulerY } }")
+    try:
+        await pg.goto(BASE + '#anabasis-6-3'); await pg.wait_for_selector('#text .w', timeout=15000)
+        c = await pg.evaluate("() => { const r = document.querySelector('.rulerl').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, h: r.height } }")
+        if c['h'] < 36: F(f"the switch is {c['h']:.0f} px high")
+        await pg.touchscreen.tap(c['x'], c['y']); a = await st()
+        if a['t'] is None: F('a tap does not switch it on'); await ctx.close(); return
+        await pg.evaluate('scrollTo(0, 700)'); await pg.wait_for_timeout(300); a = await st(); x = vw[0] / 2
+        await drag(x, a['t'] + 15, a['t'] + 135); q = await st()
+        if abs(q['t'] - a['t'] - 120) > 3: F(f"the finger went 120 px, the ruler {q['t'] - a['t']:.0f}")
+        if abs(q['y'] - a['y']) > 1: F(f"the page scrolled by {q['y'] - a['y']:.0f} px while the ruler was moved")
+        if q['kept'] != round(q['t']): F(f'its place is not kept: {q}')
+        await drag(x, q['t'] - 7, q['t'] - 67); z = await st()                # taken a little above the band
+        if abs(q['t'] - z['t'] - 60) > 3: F(f"taken just above its upper edge it moved by {q['t'] - z['t']:.0f}, not 60")
+        await drag(x, z['b'] + 120, z['b'] - 60); w = await st()              # a swipe that starts on the text
+        if w['y'] - z['y'] < 60: F('a swipe over the text does not scroll the page')
+        if abs(w['t'] - z['t']) > 1: F('a swipe over the text moves the ruler')
+        await pg.touchscreen.tap(x, w['t'] + 15); v = await st()
+        if abs(v['t'] - w['t']) > 1: F('a tap moves it')
+        await send('Start', (x, v['t'] + 15)); await send('Move', (x, v['t'] + 55)); await send('Move', (x, v['t'] + 55), (x + 60, v['t'] + 300)); await send('Move', (x, v['t'] + 65), (x + 60, v['t'] + 420)); await send('End'); await pg.wait_for_timeout(200); u = await st()
+        if not 40 <= u['t'] - v['t'] <= 60: F(f"a second finger on the screen: the ruler went {u['t'] - v['t']:.0f} px, the first finger 50")
+        await drag(x, u['t'] + 15, u['t'] + 55, end='Cancel'); await pg.wait_for_timeout(100); k = await st(); await send('Start', (3, k['b'] + 90)); await send('Move', (3, k['b'] + 95)); await send('End')   # in the margin: a tap on the text would open a card
+        if (await st())['t'] != k['t'] or k['kept'] != round(k['t']): F('after a gesture broken off by the system it hangs on the finger or forgets its place')
+        await drag(x, k['t'] + 15, vw[1] - 2); m = await st()
+        if m['b'] > vw[1]: F('it can be drawn out of the window')
+        await drag(x, m['t'] + 15, m['t'] - 200)
+        p = await pg.evaluate("() => { const r = document.getElementById('rule').getBoundingClientRect(); for (const e of document.querySelectorAll('#text .w')) { const q = e.getBoundingClientRect(); if (q.top > r.bottom && q.top < r.bottom + 60 && q.left > 40) return { x: q.left + q.width / 2, y: q.top + q.height / 2, i: e.dataset.i } } return null }")
+        if p:
+            await pg.touchscreen.tap(p['x'], p['y']); await pg.wait_for_timeout(400)
+            if not await pg.locator('#card.on').count(): F('a word just below the ruler cannot be tapped right after the ruler was moved')
+        else: F('no word below the ruler: the test shows nothing')
+        if errs: F(f'JavaScript errors: {errs[:2]}')
+    except Exception as e: F(f'stopped: {str(e).splitlines()[0][:160]}')
+    await ctx.close()
+
 async def main():
     async with async_playwright() as p:
         try:
@@ -822,11 +868,11 @@ async def main():
             print('SKIP: no browser:', str(e).splitlines()[0]); sys.exit(2)
         for vw, name in (((430, 900), 'phone'), ((1280, 900), 'desktop')):
             try:
-                if os.environ.get('ONLY_RULER'): await ruler(b, vw, name); await vase_translation(b, vw, name); continue
+                if os.environ.get('ONLY_RULER'): await ruler(b, vw, name); await ruler_touch(b, vw, name); await vase_translation(b, vw, name); continue
                 if os.environ.get('ONLY_VASE'): await vase_switch(b, vw, name); await vase_translation(b, vw, name); continue
                 await library_page(b, vw, name)
                 if os.environ.get('ONLY_LIBRARY'): continue
-                await vase_switch(b, vw, name); await vase_translation(b, vw, name); await ruler(b, vw, name)
+                await vase_switch(b, vw, name); await vase_translation(b, vw, name); await ruler(b, vw, name); await ruler_touch(b, vw, name)
                 if not os.environ.get('ONLY_FEATURES'): await run(b, vw, name)
                 await features(b, vw, name)
             except Exception as e:

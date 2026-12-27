@@ -2,12 +2,12 @@
 """The uses of ἔχω in Plato and Xenophon: tools/echo_uses.tsv has one line for every form (codes in its head). tools/idioms.py takes from here the marks of ἔχω for these texts, instead of looking for εὖ, κακῶς + ἔχω by pattern; the textbooks keep the pattern.
 Sources of the classes: LSJ s.v. ἔχω A.III (have means or power, be able; know), B (with adverbs of manner; ἔχων with a present); Smyth 1438, 1441 (adverb, with genitive), 599 b, 1963 (aorist participle; a: in Attic prose ἔχω usually keeps its own force), 2062 a (ἔχων, persistently).
 usage: echo_uses.py        checks the register against the texts; exit 1 on a fault"""
-import os, sys
+import hashlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import infinitives as inf; from mark_fixes import at
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEXTS = 'apology euthyphro crito phaedo alcibiades hippiasmajor laches charmides ion protagoras meno gorgias phaedrus psymposium theaetetus sophist statesman parmenides'.split() + \
     [f'anabasis-{k}' for k in range(1, 8)] + [f'cyropaedia-{k}' for k in range(1, 9)] + [f'memorabilia-{k}' for k in range(1, 5)] + ['oeconomicus', 'symposium', 'xapology']
-MARK = {'I': {'echo_inf'}, 'A': {'echo_adv', 'eu_echein', 'kakos_echein'}, 'S': {'echo_houtos'}, 'R': {'echo_ptc'}, 'Q': {'echo_q'}, 'E': {'echo_echon'}, 'M': set(), 'N': set(), 'F': set(), 'P': set()}
+MARK = {'I': {'echo_inf'}, 'A': {'echo_adv', 'eu_echein', 'kakos_echein'}, 'S': {'echo_houtos'}, 'R': {'echo_ptc'}, 'H': {'echo_ptc_own', 'echo_ptc_open'}, 'Q': {'echo_q'}, 'E': {'echo_echon'}, 'M': set(), 'N': set(), 'F': set(), 'P': set()}
 IDS = {m for v in MARK.values() for m in v}
 OLD = {'eu_echein', 'kakos_echein'}   # marks that stood before the register: with τὸ σῶμα as object they may stay, though the code is P and the place is open (tools/open_readings.tsv)
 def lines(): return [l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools', 'echo_uses.tsv'), encoding='utf8') if l.strip() and l[0] != '#']
@@ -30,17 +30,105 @@ def check(rows, D):
         if d['L'][W[j][1]][0] != 'ἔχω': no('no form of ἔχω'); continue
         want = MARK[code]
         if mark == '-':
-            if want and (sure == '1' or code == 'R'): no('a sure place without its mark')
+            if want and sure == '1': no('a sure place without its mark')
         elif mark not in want and not (code == 'P' and mark in OLD and ' or A' in note): no('the mark is not that of the code', mark)
-        elif sure == '0' and code != 'R' and not (code == 'P' and mark in OLD): no('unsure, and marked')
+        elif (sure == '0') != (mark == 'echo_ptc_open') and not (code == 'P' and mark in OLD): no('unsure, and marked')
         if code == 'I' and any('infinitive' not in par(k) for k in js): no('a word that is no infinitive')
-        if code == 'R' and (not js or any('participle' not in par(k) for k in js)): no('no participle')
+        if code in 'RH' and (not js or any('participle' not in par(k) for k in js)): no('no participle')
         if code == 'E' and ('participle' not in par(j) or not js): no('no participle ἔχων, or no verb')
         if code in 'ISAQ' and not js and len(note) < 5: no('the word to be understood is not named in the note')
     for t, d in D.items():
         S = inf.sections(d); left = [k for k, w in enumerate(d['W']) if d['L'][w[1]][0] == 'ἔχω' and (t, k) not in seen]
         bad += [('an ἔχω without a line', t, inf.spot(d, next(s for s, (a, b) in S.items() if a <= k < b), [k])) for k in left]
     return bad
+HERE = os.path.join(R, 'tools', 'stages', 'echo_uses'); PACKS = dict(P=(TEXTS[:18], 7), X=(TEXTS[18:], 5))
+SHEETS = {}
+def places(t, d):
+    if (t, id(d)) not in SHEETS: SHEETS[t, id(d)] = (d, [x[:3] for x in sheet(t, d)])
+    return SHEETS[t, id(d)][1]
+def sheet(t, d):
+    """[(id, first word of the shown sentence, the ἔχω, line)] as the readers had it: the number of a word in an answer counts from that first word"""
+    W, S = d['W'], inf.sections(d); after = [''] * len(W); out = []; P = {f'{q[0]}.{x[0]}': x[1] for q in d['pages'] for x in q[1]}
+    for s, (a, b) in S.items():
+        pos = 0
+        for j in range(a, b):
+            m = re.compile(r'[⟨⟩\[\]†]*'.join(map(re.escape, W[j][0]))).search(P[s], pos)
+            if not m: continue
+            if j > a: after[j - 1] = P[s][pos:m.start()].strip()
+            pos = m.end()
+        after[b - 1] = P[s][pos:].strip()
+    for s, (first, last) in S.items():
+        for j in range(first, last):
+            if d['L'][W[j][1]][0] != 'ἔχω': continue
+            a = b = j
+            while a > 0 and j - a < 45 and not re.search('[.;]', after[a - 1]): a -= 1
+            while b < len(W) - 1 and b - j < 45 and not re.search('[.;]', after[b]): b += 1
+            if j - a < 4: a = max(0, a - 8)
+            par = lambda k: d['P'][W[k][2]][0] if W[k][2] is not None else ''
+            num = lambda k: f'/{k - a + 1}' if k == j or re.search('infinitive|participle|adverb|interrogative|relative|conjunction', par(k)) or par(k).startswith('verbal') else ''
+            out.append((f'{t}.{s}.{j - first + 1}', a, j, ' '.join((f'**{W[k][0]}**' if k == j else W[k][0]) + num(k) + after[k] for k in range(a, b + 1))))
+    return out
+def rd(f): return [l.rstrip('\n').split('\t') for l in open(os.path.join(HERE, f), encoding='utf8') if l.strip() and l[0] != '#']
+def digest(b): return hashlib.sha256(b).hexdigest()
+def answers():
+    """(first reader, second, third): {id: [code, companions, sure, note]}, the third with the answers to planted differences; and what is wrong with the files"""
+    out, bad = ({}, {}, {}), []; now = {f: digest(open(os.path.join(HERE, f), 'rb').read()) for f in os.listdir(HERE) if f != 'files.tsv'}; was = {f[0]: f[1] for f in rd('files.tsv')}
+    bad += [('a kept file changed, is gone or is not in the list', f) for f in sorted(now.keys() | was.keys()) if now.get(f) != was.get(f)]
+    for f in sorted(now):
+        m = re.fullmatch(r'(?:r([12])[PX]\d|(third))\.ans\.tsv', f)
+        for r in rd(f) if m else []:
+            k = out[int(m[1]) - 1 if m[1] else 2]; r += [''] * (5 - len(r))
+            if r[0] in k: bad.append(('answered twice', f, r[0]))
+            k[r[0]] = r[1:5]
+    return out, bad
+def expected(D, A, decisions):
+    """{(text, index of the ἔχω): (code, companions as indices, sure, who)} that follows from the answers and the decisions; and what is wrong"""
+    one, two, third = A; bad, out, used = [], {}, set(); dec = {}
+    for r in decisions:
+        if len(r) != 5 or len(r[4]) < 20: bad.append(('a decision needs five fields and a reason', *r[:2])); continue
+        if r[0] in dec: bad.append(('two decisions for one place', r[0]))
+        dec[r[0]] = r
+    planted = {k for k in json.load(open(os.path.join(HERE, 'planted_third.json')))}; ids = set()
+    for t, d in D.items():
+        S = inf.sections(d); W = d['W']
+        for i, a, j in places(t, d):
+            ids.add(i); x, y, z = one.get(i), two.get(i), third.get(i)
+            if not x or not y: bad.append(('not read by two', i)); continue
+            differ = x[0] != y[0] or set(x[1].split(',')) != set(y[1].split(',')) and x[0] in 'IASREQ' or '0' in (x[2], y[2])
+            if differ and not z: bad.append(('the readers differ and no third decided', i)); continue
+            if z and not differ and i not in planted: bad.append(('a third reading that nothing asked for', i))
+            code, w, sure = (z if differ else x)[:3]; js = []
+            for c in w.split(','):
+                n, _, f = c.strip().partition(':')
+                if not f: continue
+                k = a + int(n) - 1 if int(n) else min((k for k in range(max(0, a), min(len(W), j + 60)) if W[k][0] == f), key=lambda k: abs(k - j), default=-1)
+                if k < 0 or W[k][0] != f: bad.append(('a word that is not there', i, c)); continue
+                js.append(k)
+            who = 'third' if differ else 'two'
+            if i in dec:
+                _, code2, w2, sure2, why = dec[i]; used.add(i); s = i[len(t) + 1:].rsplit('.', 1)[0]
+                try: js2 = [at(W, S, s, f) for f in w2.split() if f != '-']
+                except (KeyError, ValueError) as e: bad.append(('decision: no such word', i, str(e))); continue
+                if (code2, sorted(js2), sure2) == (code, sorted(js), sure): bad.append(('a decision that decides nothing', i))
+                code, js, sure = code2, js2, sure2
+            out[t, j] = (code, tuple(sorted(js)) if code in 'IASREQ' or i in dec else (), sure or '1', who)
+    bad += [('a decision for no place', i) for i in dec.keys() - used] + [('an answer for no place', i) for i in (one.keys() | two.keys() | third.keys()) - ids if i != 'END']; return out, bad
+def against(rows, D, A, decisions):
+    """what in the register does not follow from the answers of the readers and the decisions (tools/stages/echo_uses/decisions.tsv)"""
+    E, bad = expected(D, A, decisions); seen = set()
+    for r in rows:
+        try: d = D[r[0]]; S = inf.sections(d); j = inf.one(d['W'], *S[r[1]], r[2]); got = (r[3], tuple(sorted(words(d, S, r))), r[6], r[7])
+        except (KeyError, ValueError, IndexError): continue   # check() names it
+        e = E.get((r[0], j)); seen.add((r[0], j))
+        if e is None: bad.append(('no reading for this line', *r[:3]))
+        elif e != got: bad += [(f'not what the readers and decisions say: {w}', *r[:3], str(x), str(y)) for w, x, y in zip(('code', 'words', 'sure', 'who'), got, e) if x != y]
+    return bad + [('a reading without a line', t, str(j)) for t, j in E if (t, j) not in seen]
+OTHER = {('laches 186.2', 'ἔχειν'), ('charmides 176.2', 'ἔχειν')}   # in the journal for the infinitive, not for the use of ἔχω
+def journal(rows, D, listed):
+    """an unsure line without its entry in tools/open_readings.tsv, or an entry for a line that is sure"""
+    F = {w[0] for d in D.values() for w in d['W'] if d['L'][w[1]][0] == 'ἔχω'}; U = {(f'{r[0]} {r[1]}', r[2].split('#')[0]) for r in rows if r[6] == '0'}; O = {(r[0], r[1]) for r in listed if r[0].split(' ')[0] in D and r[1] in F}
+    return [('unsure, and not in the journal of open readings', *x) for x in sorted(U - O)] + [('open in the journal, sure in the register', *x) for x in sorted(O - U - OTHER)]
+def opened(): return [l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools', 'open_readings.tsv'), encoding='utf8') if l.strip() and l[0] != '#']
 if __name__ == '__main__':
     import collections
-    L = lines(); b = check(L, {t: inf.data(t) for t in TEXTS}); [print(*y) for y in b]; print(len(L), 'forms of ἔχω;', dict(collections.Counter(r[3] for r in L)), '; wrong:', len(b)); sys.exit(1 if b else 0)
+    L = lines(); D = {t: inf.data(t) for t in TEXTS}; A, b = answers(); b += check(L, D) + against(L, D, A, rd('decisions.tsv')) + journal(L, D, opened()); [print(*y) for y in b]; print(len(L), 'forms of ἔχω;', dict(collections.Counter(r[3] for r in L)), '; wrong:', len(b)); sys.exit(1 if b else 0)

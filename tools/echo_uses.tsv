@@ -1,6 +1,6 @@
 # Every form of ἔχω in Plato and Xenophon on the site, and what it is in its sentence. Two AI readers apart, a third where they differ or doubt; independent audit. AI review, no person has checked it (tools/stages/echo_uses_2026-12-27.md).
 # text<TAB>section<TAB>the form (FORM#n)<TAB>code<TAB>mark (id of tools/idioms.py, or -)<TAB>words that go with it (FORM#n, @SECTION beyond the section)<TAB>sure 1/0<TAB>settled by two readers or the third<TAB>note
-# code: I + infinitive, be able · A + adverb of quality, be in a state · S + οὕτως, πῶς, ὡς, ἄλλως …, matters stand · R + participle, result kept · Q + dependent question, know (not) what · E ἔχων "keep on" · M middle · N other intransitive · F fixed phrase with an object · P have, hold
+# code: I + infinitive, be able · A + adverb of quality, be in a state · S + οὕτως, πῶς, ὡς, ἄλλως …, matters stand · R + participle, periphrasis: one verbal idea · H + participle that says how or after what, ἔχω with its own force and the same object · Q + dependent question, know (not) what · E ἔχων "keep on" · M middle · N other intransitive · F fixed phrase with an object · P have, hold
 apology	17.4	ἔχει	S	echo_houtos	οὑτωσί	1	two	
 apology	17.4	ἔχω	A	echo_adv	ξένως	1	two	with genitive τῆς ἐνθάδε λέξεως
 apology	19.1	ἔσχετε	P	-	-	1	two	
@@ -123,8 +123,8 @@ phaedo	74.1	ἔχει	S	echo_houtos	οὕτως	1	two
 phaedo	74.5	ἔχειν	A	echo_adv	ἐνδεεστέρως	1	two	
 phaedo	75.1	ἔχει	A	echo_adv	ἐνδεεστέρως	1	two	
 phaedo	75.2	εἴχομεν	P	-	-	1	two	
-phaedo	75.3	ἔχοντες	P	-	-	1	third	ἔχοντες "in possession of it" goes with ἐγενόμεθα; λαβόντες is an earlier separate act
-phaedo	75.4	ἔχειν	R	echo_ptc	λαβόντα	0	third	own force: having got knowledge, to have it still (shared object, opposed to ἀπολωλεκέναι); or P
+phaedo	75.3	ἔχοντες	H	echo_ptc_own	λαβόντες	1	third	own force: got it before birth and still had it at birth; the object αὐτήν is shared
+phaedo	75.4	ἔχειν	H	echo_ptc_own	λαβόντα	1	third	own force: having got knowledge, to have it still, opposed to ἀπολωλεκέναι
 phaedo	75.5	εἴχομεν	P	-	-	1	two	
 phaedo	76.1	ἔχει	S	echo_houtos	οὕτως	1	two	
 phaedo	76.2	ἔχω	I	echo_inf	ἑλέσθαι#1	1	two	
@@ -637,7 +637,7 @@ gorgias	452.5	ἕξεις	P	-	-	1	two	predicate object: have as slave
 gorgias	453.1	ἔχεις	I	echo_inf	λέγειν	1	two	
 gorgias	454.1	ἕξομεν	I	echo_inf	ἀποδεῖξαι	1	two	
 gorgias	455.3	ἔχει	A	eu_echein	εὖ	1	two	
-gorgias	456.1	ἔχει	R	echo_ptc	συλλαβοῦσα	0	third	own force: has gathered and holds under itself (shared object τὰς δυνάμεις); or P
+gorgias	456.1	ἔχει	H	echo_ptc_own	συλλαβοῦσα	1	third	own force: ὑφ’ αὑτῇ ἔχει, holds under itself all the powers it has gathered
 gorgias	456.4	ἔχων	A	eu_echein	εὖ	1	two	τὸ σῶμα acc. of respect
 gorgias	459.2	ἔχει#1	S	echo_houtos	ὡσαύτως	1	two	
 gorgias	459.2	ἔχει#2	S	echo_houtos	ὅπως	1	two	
@@ -1133,7 +1133,7 @@ theaetetus	199.1	ἔχειν	P	-	-	1	two
 theaetetus	199.2	ἔχειν	P	-	-	1	two	
 theaetetus	199.2	ἔχει	F	-	-	1	two	λόγον ἔχειν, make sense
 theaetetus	199.4	ἔχοντα	P	-	-	1	two	
-theaetetus	200.1	ἔχειν	R	echo_ptc	τεθηρευκὼς	0	third	own force: has caught and holds knowledge (shared object); or P
+theaetetus	200.1	ἔχειν	H	echo_ptc_own	τεθηρευκὼς	1	third	own force: has caught knowledge and has it in hand (ἔχειν against κεκτῆσθαι, 197b)
 theaetetus	200.3	ἔχῃ	P	-	-	1	two	
 theaetetus	200.3	ἔχω	Q	echo_q	τί#2	1	two	
 theaetetus	200.5	ἔχω	P	-	-	1	third	expressed object ἄλλο οὐδέν: have nothing else
@@ -1200,7 +1200,7 @@ sophist	223.3	ἔχον	P	-	-	1	two
 sophist	226.4	ἔχω#1	P	-	-	1	two	
 sophist	226.4	ἔχω#2	P	-	-	1	two	ὄνομα understood
 sophist	227.1	ἔσχεν	P	-	-	1	two	
-sophist	227.3	ἐχέτω	R	echo_ptc	συνδῆσαν	0	third	own force: keep apart (χωρίς), having bound together (shared object πάντα); or P
+sophist	227.3	ἐχέτω	H	echo_ptc_open	συνδῆσαν	0	third	own force: keep apart (χωρίς) all that it has bound together; or periphrasis: only let it have bound together all else
 sophist	228.1	ἔχω	Q	echo_q	τί	1	two	
 sophist	228.2	ἐχόντων	A	echo_adv	φλαύρως	1	two	
 sophist	229.2	ἔχει	P	-	-	1	two	
@@ -1328,7 +1328,7 @@ parmenides	128.5	ἔχειν	S	echo_houtos	ὡς	1	two
 parmenides	129.5	ἔχοι	I	echo_inf	ἐπιδεῖξαι@130.1	1	two	ἔχοι … ἐπιδεῖξαι, infinitive at the end
 parmenides	130.2	ἔχομεν	P	-	-	1	two	
 parmenides	130.4	ἔχειν	P	-	-	1	two	
-parmenides	131.4	ἕξει#1	P	-	-	1	two	
+parmenides	131.4	ἕξει#1	P	-	-	0	two	object τι ᾧ …, ἀπολαβόν with μέρος; or own force with the participle: having received a part, it will have it
 parmenides	131.4	ἔχον	P	-	-	1	two	
 parmenides	131.4	ἕξει#2	P	-	-	1	two	
 parmenides	131.5	ἔχεις	S	echo_houtos	πῶς	1	two	
@@ -1464,7 +1464,7 @@ anabasis-1	3.6	ἔχετε	F	-	-	1	two	γνώμην ἔχειν, with οὕτω 
 anabasis-1	3.9	ἔχει	S	echo_houtos	οὕτως	1	two	answered by ὥσπερ τὰ ἡμέτερα
 anabasis-1	3.11	ἕξομεν	P	-	-	1	two	
 anabasis-1	3.12	ἔχει	P	-	-	1	two	
-anabasis-1	3.14	ἔχομεν	R	echo_ptc	ἀνηρπακότες	0	third	own force: have seized and still hold (shared object); or P
+anabasis-1	3.14	ἔχομεν	H	echo_ptc_open	ἀνηρπακότες	0	third	own force: we have seized and hold (Goodwin and White: "equivalent to ἀνηρπάκαμεν καὶ ἔχομεν"); or periphrasis: whom we have plundered
 anabasis-1	4.2	ἔχων	P	-	-	1	two	
 anabasis-1	4.3	ἔχων	P	-	-	1	two	
 anabasis-1	4.4	εἶχε	P	-	-	1	two	
@@ -1663,7 +1663,7 @@ anabasis-4	6.17	ἔχω	P	-	-	1	two
 anabasis-4	6.20	ἔχων	P	-	-	1	two	
 anabasis-4	6.20	ἔχοιεν	P	-	-	1	two	
 anabasis-4	6.22	ἐχόμενον	M	-	-	1	two	passive, being held
-anabasis-4	7.1	εἶχον	R	echo_ptc	ἀνακεκομισμένοι	0	third	own force: had carried up and kept there (shared object τὰ ἐπιτήδεια); or P
+anabasis-4	7.1	εἶχον	H	echo_ptc_own	ἀνακεκομισμένοι	1	third	own force: carried up and kept there (so Goodwin and White on the place)
 anabasis-4	7.2	εἶχεν	P	-	-	1	two	
 anabasis-4	7.13	ἔχοντα	P	-	-	1	two	
 anabasis-4	7.15	εἶχον	P	-	-	1	two	
@@ -1838,7 +1838,7 @@ anabasis-7	6.33	ἔχει	S	echo_houtos	ὡς	1	two
 anabasis-7	6.33	ἔχων#1	P	-	-	1	two	
 anabasis-7	6.33	ἔχων#2	P	-	-	1	two	
 anabasis-7	6.35	ἔχετε	F	-	-	1	third	γνώμην ἔχειν περί τινος = think of
-anabasis-7	6.36	ἔχετε	R	echo_ptc	λαβόντες	0	third	own force: you have me in your power, having caught me (shared object με); or P
+anabasis-7	6.36	ἔχετε	H	echo_ptc_own	λαβόντες	1	third	own force: you have me in your power; the participle says how you did not catch me
 anabasis-7	6.39	ἔχω	I	echo_inf	μαρτυρῆσαι	1	two	
 anabasis-7	6.39	εἶχε	I	echo_inf	μέμψασθαι	1	two	
 anabasis-7	6.41	ἑξόμεθα	M	-	-	1	two	lay hold of him
@@ -1851,7 +1851,7 @@ anabasis-7	7.15	ἔχοντες	P	-	-	1	two
 anabasis-7	7.15	ἔχεις	I	echo_inf	λέγειν	1	two	
 anabasis-7	7.15	ἔχομεν	I	echo_inf	-	1	two	infinitive λέγειν understood from the first clause
 anabasis-7	7.17	ἔχοιεν	P	-	-	1	two	
-anabasis-7	7.27	ἔχεις	R	echo_ptc	καταστρεψάμενος	0	third	own force: have subdued and now hold (shared object ἃ); or P
+anabasis-7	7.27	ἔχεις	H	echo_ptc_own	καταστρεψάμενος	1	third	own force: νῦν … ἔχεις, what you have subdued and now hold
 anabasis-7	7.33	ἔχων	P	-	-	1	two	
 anabasis-7	7.39	ἔχω	P	-	-	1	two	
 anabasis-7	7.40	ἔχοντα	A	kakos_echein	κακῶς	1	two	
@@ -1897,7 +1897,7 @@ cyropaedia-1	3.14	ἔχειν	A	echo_adv	μετρίως	1	two
 cyropaedia-1	3.17	ἔχων	P	-	-	1	two	
 cyropaedia-1	3.17	ἔχοντα	P	-	-	1	two	
 cyropaedia-1	3.17	ἔχειν#1	P	-	-	1	two	
-cyropaedia-1	3.17	ἔχειν#2	R	echo_ptc	ἀφελόμενον	0	third	own force: to hold after taking by force (shared object, parallel πριάμενον κεκτῆσθαι); or P
+cyropaedia-1	3.17	ἔχειν#2	H	echo_ptc_own	ἀφελόμενον	1	third	own force: the question is κτῆσις; to keep what one took by force, beside κεκτῆσθαι
 cyropaedia-1	3.18	ἔχειν#1	P	-	-	1	two	
 cyropaedia-1	3.18	ἔχειν#2	P	-	-	1	two	
 cyropaedia-1	3.18	ἔχειν#3	P	-	-	1	two	
@@ -2445,7 +2445,7 @@ cyropaedia-8	8.18	ἔχωσι	P	-	-	1	two
 cyropaedia-8	8.19	ἔχουσιν	P	-	-	1	two	
 cyropaedia-8	8.20	ἔχοντας	P	-	-	1	two	
 cyropaedia-8	8.23	ἔχουσι	P	-	-	1	two	
-cyropaedia-8	8.24	εἶχε	P	-	-	1	two	participles and ἔχω do not share the object, so not R
+cyropaedia-8	8.24	εἶχε	P	-	-	0	two	participles and ἔχω do not share the object, so not R
 memorabilia-1	1.11	ἔχει	S	echo_houtos	ὅπως	1	two	
 memorabilia-1	2.1	ἔχειν	P	-	-	1	two	
 memorabilia-1	2.7	ἕξειν	P	-	-	1	two	
@@ -2652,7 +2652,7 @@ oeconomicus	7.20	ἕξειν	P	-	-	1	two
 oeconomicus	7.25	ἔχοντα	P	-	-	1	two	
 oeconomicus	7.26	ἔχοις	I	echo_inf	διελεῖν	1	two	
 oeconomicus	7.32	ἔχουσα	P	-	-	1	two	
-oeconomicus	7.41	ἔχῃς	P	-	-	1	third	have her worth everything: predicate ἀξίαν; ποιησαμένη has its own predicates
+oeconomicus	7.41	ἔχῃς	H	echo_ptc_own	παραλαβοῦσα ποιησαμένη	1	third	own force: having made the housekeeper skilled, you have her, worth everything
 oeconomicus	8.1	εἶχέ	I	echo_inf	δοῦναι	1	two	
 oeconomicus	8.2	ἔχεις	I	echo_inf	δοῦναι	1	two	
 oeconomicus	8.2	ἔχειν	I	echo_inf	χρῆσθαι	1	two	
@@ -2727,7 +2727,7 @@ symposium	2.20	ἔχειν	P	-	-	1	two
 symposium	3.5	ἔχει	P	-	-	1	two	
 symposium	3.7	ἕξεις	I	echo_inf	λέγειν	1	two	
 symposium	4.2	ἔχειν	P	-	-	1	two	
-symposium	4.2	ἕξουσιν	P	-	-	1	two	
+symposium	4.2	ἕξουσιν	H	echo_ptc_own	πριάμενοι	1	two	own force: having bought provisions they will have them
 symposium	4.3	ἔχουσιν	A	echo_adv	ἐχθιόνως	1	two	
 symposium	4.9	ἔχει	A	eu_echein	καλῶς	1	two	
 symposium	4.13	ἔχων	F	-	-	1	two	
