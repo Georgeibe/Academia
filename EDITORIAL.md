@@ -81,6 +81,10 @@ A word has one lemma on the whole site. Variants of the same word are merged int
 ("(mid.) …"). Different words that only look alike stay apart (νόμος / νομός, ὄρος / ὅρος, θέα / θεά, a common noun and a
 name: λύκος / Λύκος).
 
+Where the middle is a dictionary word of its own (διαλέγω "sort", διαλέγομαι "converse"; owner, 27 December 2026), the lemma of the texts still stays one, but the reader is shown the word that is used: headword, meaning and
+paradigm of διαλέγομαι on the card, two linked headwords in the lexicon (`tools/voice_heads.tsv`). The parse names the form, not the meaning: διελέχθην is an aorist passive and means "conversed". A verb is entered there only
+after every form of it has been read (`tools/voice_uses.py`); the candidates: `tools/stages/pending/voice_candidates.tsv`.
+
 ## 6. After any change
 
 Rebuild with `python3 tools/apply_glosses.py && python3 tools/build_lexicon.py` (and, for handouts,

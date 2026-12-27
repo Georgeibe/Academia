@@ -45,6 +45,7 @@ t "infinitives: register and marks" 0      python3 tools/test_infinitives.py
 t "uses of ἔχω: register and expressions" 0 python3 tools/test_echo_uses.py
 t "ἐπί against, οἴχομαι with participle: registers and marks" 0 python3 tools/test_read_uses.py
 t "adverbs in the lexicon" 0             python3 tools/test_adverbs.py
+t "διαλέγω, διαλέγομαι: two words" 0      python3 tools/test_voice_uses.py
 t "sheets for readers and auditors" 0     python3 tools/test_sheet_guard.py
 t "verb forms of the texts against their paradigms" 0 python3 tools/test_verb_forms.py
 t "cells marked in the verb tables" 0      python3 tools/test_verb_marks.py
