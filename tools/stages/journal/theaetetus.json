@@ -6203,9 +6203,9 @@
     "provenance": 22752,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "f33b2463",
+   "commit": "90f5e698",
    "data": {
-    "theaetetus.json": "f1f9f802357c"
+    "theaetetus.json": "ce7ad2c64ed3"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/theaetetus/A09.log",
@@ -6225,7 +6225,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "4692a8ad6aaa",
+   "log_sha": "62cd3d00c63a",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -6582,7 +6582,7 @@
      "142.4": "f2d73aaf44b7",
      "143.1": "28f6b744c66c",
      "143.2": "73aa82b22cf6",
-     "143.3": "c610535a899d",
+     "143.3": "e08db4bfea11",
      "143.4": "f81f5dffdaf0",
      "143.5": "55ab370690d1",
      "144.1": "d5e244858457",
@@ -6936,16 +6936,16 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "5b892b4f8d36"
+    "tools/test_data.py": "4f5730dca373"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 25649
    },
-   "commit": "f33b2463",
+   "commit": "90f5e698",
    "data": {
-    "theaetetus.json": "f1f9f802357c"
+    "theaetetus.json": "ce7ad2c64ed3"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/theaetetus/A10.log",
@@ -6955,16 +6955,18 @@
     "syntax": 0
    },
    "imports": {
+    "tools/infinitives.py": "1cd7c731974a",
+    "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "92098e92e5fa",
+   "log_sha": "a2b3328d3b45",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "a6628d985162",
-    "tools/role_fixes.tsv": "b730433f754e",
+    "tools/role_fixes.tsv": "6fde725bce14",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -8949,7 +8951,7 @@
      "142.4": "f715c1b99805",
      "143.1": "91e9171cb53d",
      "143.2": "22da80fcda14",
-     "143.3": "3ee045337b6a",
+     "143.3": "cd8811187505",
      "143.4": "38d30f52349d",
      "143.5": "f36bd112b7ea",
      "144.1": "4a23e45d0a90",
@@ -11956,21 +11958,21 @@
    "checked": {
     "grammar": 343
    },
-   "commit": "f33b2463",
+   "commit": "90f5e698",
    "counts": {
-    "accepted": 517,
+    "accepted": 518,
     "fixed": 2,
-    "found": 519,
+    "found": 520,
     "unresolved": 0
    },
    "data": {
-    "theaetetus.json": "f1f9f802357c"
+    "theaetetus.json": "ce7ad2c64ed3"
    },
    "date": "2026-12-28",
-   "decisions_sha": "44d8e0b37ccd",
+   "decisions_sha": "bcf21b292047",
    "evidence": "tools/stages/evidence/theaetetus/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "5dc0bb0c1843",
+   "items_sha": "f3d14182a0ce",
    "mode": "delta",
    "producers": [
     {
@@ -12005,12 +12007,12 @@
        "sha": "036c1b04ff71"
       }
      },
-     "run_id": "3ba3ed9bc241",
+     "run_id": "9bcf407eccb8",
      "sources": {}
     }
    ],
-   "receipt_sha": "2de1d5f93c18",
-   "reports_confirmed": "2026-12-28T01:09:11",
+   "receipt_sha": "ba0c6a24385b",
+   "reports_confirmed": "2026-12-28T01:34:23",
    "rules": {
     "tools/token_fixes.tsv": "2076e1df6428"
    },
@@ -12367,7 +12369,7 @@
      "142.4": "f715c1b99805",
      "143.1": "91e9171cb53d",
      "143.2": "22da80fcda14",
-     "143.3": "3ee045337b6a",
+     "143.3": "cd8811187505",
      "143.4": "38d30f52349d",
      "143.5": "f36bd112b7ea",
      "144.1": "4a23e45d0a90",

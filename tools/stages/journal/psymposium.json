@@ -5512,14 +5512,14 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "5b892b4f8d36"
+    "tools/test_data.py": "4f5730dca373"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 20074
    },
-   "commit": "f33b2463",
+   "commit": "90f5e698",
    "data": {
     "psymposium.json": "632a5ceffb82"
    },
@@ -5531,11 +5531,13 @@
     "syntax": 0
    },
    "imports": {
+    "tools/infinitives.py": "1cd7c731974a",
+    "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "17575908718c",
+   "log_sha": "6d44d6cab128",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "dcf9214ef934",

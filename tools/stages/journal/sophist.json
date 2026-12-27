@@ -4937,9 +4937,9 @@
     "provenance": 16142,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "f33b2463",
+   "commit": "90f5e698",
    "data": {
-    "sophist.json": "3bd09997728b"
+    "sophist.json": "ba5510f3766d"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/sophist/A09.log",
@@ -4959,7 +4959,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "f77fa54911f5",
+   "log_sha": "8ee3b6b4eac5",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -5468,7 +5468,7 @@
      "263.4": "e17d8efa7629",
      "263.5": "fbcb1b220a2c",
      "264.1": "8b72d390669b",
-     "264.2": "c8af7775af7c",
+     "264.2": "ab40f13b8f39",
      "264.3": "3e82fbf9a99f",
      "264.4": "e909a3f7179d",
      "264.5": "3d875318f60a",
@@ -5508,16 +5508,16 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "5b892b4f8d36"
+    "tools/test_data.py": "4f5730dca373"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 18506
    },
-   "commit": "f33b2463",
+   "commit": "90f5e698",
    "data": {
-    "sophist.json": "3bd09997728b"
+    "sophist.json": "ba5510f3766d"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/sophist/A10.log",
@@ -5527,16 +5527,18 @@
     "syntax": 0
    },
    "imports": {
+    "tools/infinitives.py": "1cd7c731974a",
+    "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "5890c305e947",
+   "log_sha": "b588d3d943fa",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "42f6489d4b3d",
     "tools/prep_case_fixes.tsv": "0593a7dd5ea3",
-    "tools/role_fixes.tsv": "a12e7b3f8eeb",
+    "tools/role_fixes.tsv": "b8530133630f",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -7322,7 +7324,7 @@
      "263.4": "10ef7f58854a",
      "263.5": "7a499e4a6d72",
      "264.1": "9cea81a06bb4",
-     "264.2": "a30282e37b68",
+     "264.2": "9241a7460ae4",
      "264.3": "605a0be6ac96",
      "264.4": "ca85eb27f390",
      "264.5": "84e90dd99e4d",
@@ -9421,21 +9423,21 @@
    "checked": {
     "grammar": 262
    },
-   "commit": "f33b2463",
+   "commit": "90f5e698",
    "counts": {
-    "accepted": 446,
+    "accepted": 447,
     "fixed": 1,
-    "found": 447,
+    "found": 448,
     "unresolved": 0
    },
    "data": {
-    "sophist.json": "3bd09997728b"
+    "sophist.json": "ba5510f3766d"
    },
    "date": "2026-12-28",
-   "decisions_sha": "ce211634c772",
+   "decisions_sha": "3ae6a7e8edbe",
    "evidence": "tools/stages/evidence/sophist/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "71082fd27bd8",
+   "items_sha": "e3321b02e400",
    "mode": "delta",
    "producers": [
     {
@@ -9470,12 +9472,12 @@
        "sha": "6fb261d46a05"
       }
      },
-     "run_id": "742dbef3233e",
+     "run_id": "5e5ab73f5570",
      "sources": {}
     }
    ],
-   "receipt_sha": "94b6b74509a4",
-   "reports_confirmed": "2026-12-28T01:09:13",
+   "receipt_sha": "20676f04a22d",
+   "reports_confirmed": "2026-12-28T01:34:24",
    "rules": {
     "tools/token_fixes.tsv": "f37fa556fe7c"
    },
@@ -9984,7 +9986,7 @@
      "263.4": "10ef7f58854a",
      "263.5": "7a499e4a6d72",
      "264.1": "9cea81a06bb4",
-     "264.2": "a30282e37b68",
+     "264.2": "9241a7460ae4",
      "264.3": "605a0be6ac96",
      "264.4": "ca85eb27f390",
      "264.5": "84e90dd99e4d",

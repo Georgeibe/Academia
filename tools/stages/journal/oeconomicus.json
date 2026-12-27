@@ -6565,14 +6565,14 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "5b892b4f8d36"
+    "tools/test_data.py": "4f5730dca373"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 20385
    },
-   "commit": "f33b2463",
+   "commit": "90f5e698",
    "data": {
     "oeconomicus.json": "32595087c1ad"
    },
@@ -6584,11 +6584,13 @@
     "syntax": 0
    },
    "imports": {
+    "tools/infinitives.py": "1cd7c731974a",
+    "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "9b8221657a4d",
+   "log_sha": "ffa2c12ac1d3",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",

@@ -22,6 +22,13 @@ import json, os, re, sys, unicodedata
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 N = lambda s: unicodedata.normalize('NFC', s)
 NAMED = [l.rstrip('\n').split('\t') for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stages', 'finite_verbs', 'named.tsv'), encoding='utf8') if l[0] != '#']
+FINITE = re.compile(r'(crasis [^·]*· )?verb: .*(indicative|subjunctive|optative|imperative)')
+def named_at(d):
+    """((section, form or form#n), code) of every finite verb that is no predicate: the place, not only the form (a text has the form ἔστι many times)"""
+    import infinitives as inf
+    js = [i for i, c in enumerate(d['R']) if c != 'p' and d['W'][i][2] is not None and FINITE.match(d['P'][d['W'][i][2]][0])]; S = inf.sections(d)
+    at = {i: next(k for k, (a, b) in S.items() if a <= i < b) for i in js}
+    return {((at[i], inf.name(d, '', at[i], i)), d['R'][i]) for i in js}
 fails, warns = [], []
 def fail(m): fails.append(m)
 def warn(m): warns.append(m)
@@ -109,9 +116,8 @@ for rel in files:
     for k, rows in d.get('AF', {}).items():
         if any(not (0 <= r[3] < len(d['AP'])) for r in rows): fail(f'{tid}: AF {k}: bad AP index'); break
     if 'R' in d and len(d['R']) == len(W):       # a finite verb is a predicate, also ἔφη inside a speech; only the forms the text names as words (tools/stages/finite_verbs/named.tsv) take the member of a noun (EDITORIAL.md 15a)
-        odd = [(W[i][0], c) for i, c in enumerate(d['R']) if c != 'p' and W[i][2] is not None and re.match(r'(crasis [^·]*· )?verb: .*(indicative|subjunctive|optative|imperative)', d['P'][W[i][2]][0])]
-        named = sorted(r[2].split('#')[0] + ' ' + r[3] for r in NAMED if r[0] == tid)
-        if sorted(f'{w} {c}' for w, c in odd) != named: fail(f"{tid}: finite verbs that are no predicate: {[x for x in odd if f'{x[0]} {x[1]}' not in named][:6]} ({len(odd)}), named as words by the register: {len(named)}; read them, then tools/role_fixes.tsv")
+        got = named_at(d); want = {((r[1], r[2]), r[3]) for r in NAMED if r[0] == tid}
+        if got != want: fail(f"{tid}: finite verbs that are no predicate and not in named.tsv: {sorted(got - want)[:6]}; in named.tsv, but not so in the text: {sorted(want - got)[:6]}; read them, then tools/role_fixes.tsv")
     if 'R' in d and len(d['R']) != len(W):   # sentence members (tools/roles.py) must be rebuilt after any change of the token list
         fail(f"{tid}: sentence-member codes R has {len(d['R'])} entries for {len(W)} words: rerun tools/roles.py {tid}")
     for it in d.get('I', []):

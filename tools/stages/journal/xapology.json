@@ -1535,14 +1535,14 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "5b892b4f8d36"
+    "tools/test_data.py": "4f5730dca373"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 2496
    },
-   "commit": "f33b2463",
+   "commit": "90f5e698",
    "data": {
     "xapology.json": "a45208ea3b97"
    },
@@ -1554,11 +1554,13 @@
     "syntax": 0
    },
    "imports": {
+    "tools/infinitives.py": "1cd7c731974a",
+    "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "0b4eee82a024",
+   "log_sha": "b55175054f7e",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",

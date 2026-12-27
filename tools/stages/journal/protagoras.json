@@ -5375,16 +5375,16 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "5b892b4f8d36"
+    "tools/test_data.py": "4f5730dca373"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 20187
    },
-   "commit": "f33b2463",
+   "commit": "90f5e698",
    "data": {
-    "protagoras.json": "35de51747f3d"
+    "protagoras.json": "d44f56ba7bad"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/protagoras/A10.log",
@@ -5394,16 +5394,18 @@
     "syntax": 0
    },
    "imports": {
+    "tools/infinitives.py": "1cd7c731974a",
+    "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "8f69770ab8a9",
+   "log_sha": "728014e9f0be",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "1a6637b74625",
     "tools/prep_case_fixes.tsv": "8963b5edf101",
-    "tools/role_fixes.tsv": "d80d0500ab47",
+    "tools/role_fixes.tsv": "30b8b3bf6523",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -7008,7 +7010,7 @@
      "330.5": "00db141d0b90",
      "331.1": "dc515745b54d",
      "331.2": "22bc7327fd2f",
-     "331.3": "c252b9c0f7a8",
+     "331.3": "ad906687ddb9",
      "331.4": "48f09ee93ff5",
      "331.5": "26c36b2ae8a3",
      "332.1": "42cb84c1d670",
@@ -7067,7 +7069,7 @@
      "342.4": "4ff5e2ec596b",
      "342.5": "173fe66f8e4f",
      "343.1": "7afa12cefa0c",
-     "343.2": "6ea33c1ce5b6",
+     "343.2": "dd43e5f91965",
      "343.3": "e8f979da5197",
      "343.4": "66b13aa0558c",
      "343.5": "0a3605cd83c1",
@@ -7085,7 +7087,7 @@
      "346.2": "f69e48be90ed",
      "346.3": "f05baf67efa7",
      "346.4": "715305fdfd5d",
-     "346.5": "78af788ffa95",
+     "346.5": "9b1677246810",
      "347.1": "515f7fd07f9b",
      "347.2": "ac9df681308b",
      "347.3": "0ebb5278fcfe",
@@ -9454,21 +9456,21 @@
    "checked": {
     "grammar": 265
    },
-   "commit": "2699efb7",
+   "commit": "90f5e698",
    "counts": {
-    "accepted": 362,
+    "accepted": 365,
     "fixed": 21,
-    "found": 383,
+    "found": 386,
     "unresolved": 0
    },
    "data": {
-    "protagoras.json": "c3a6107b1103"
+    "protagoras.json": "d44f56ba7bad"
    },
-   "date": "2026-12-27",
-   "decisions_sha": "c2464e030892",
+   "date": "2026-12-28",
+   "decisions_sha": "be6b65cccb22",
    "evidence": "tools/stages/evidence/protagoras/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "23479efa5377",
+   "items_sha": "28215a1f380b",
    "mode": "delta",
    "producers": [
     {
@@ -9488,7 +9490,7 @@
       "protagoras": {
        "checked": 265,
        "cmd": "python3 tools/detect_grammar.py protagoras",
-       "date": "2026-12-27",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 265,
        "key": null,
@@ -9499,16 +9501,16 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "protagoras": {
-       "path": "/tmp/anagnosis_stages/b4ee777b8d23/protagoras/A12/protagoras/grammar.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/protagoras/A12/protagoras/grammar.log",
        "sha": "93524ad1776b"
       }
      },
-     "run_id": "0aafac659bc7",
+     "run_id": "5f731d0e8cb3",
      "sources": {}
     }
    ],
-   "receipt_sha": "0250d2191665",
-   "reports_confirmed": "2026-12-27T08:57:36",
+   "receipt_sha": "1e4680b944d5",
+   "reports_confirmed": "2026-12-28T01:34:22",
    "rules": {
     "tools/token_fixes.tsv": "b25a2340dabb"
    },
@@ -9892,7 +9894,7 @@
      "330.5": "00db141d0b90",
      "331.1": "dc515745b54d",
      "331.2": "22bc7327fd2f",
-     "331.3": "c252b9c0f7a8",
+     "331.3": "ad906687ddb9",
      "331.4": "48f09ee93ff5",
      "331.5": "26c36b2ae8a3",
      "332.1": "42cb84c1d670",
@@ -9951,7 +9953,7 @@
      "342.4": "4ff5e2ec596b",
      "342.5": "173fe66f8e4f",
      "343.1": "7afa12cefa0c",
-     "343.2": "6ea33c1ce5b6",
+     "343.2": "dd43e5f91965",
      "343.3": "e8f979da5197",
      "343.4": "66b13aa0558c",
      "343.5": "0a3605cd83c1",
@@ -9969,7 +9971,7 @@
      "346.2": "f69e48be90ed",
      "346.3": "f05baf67efa7",
      "346.4": "715305fdfd5d",
-     "346.5": "78af788ffa95",
+     "346.5": "9b1677246810",
      "347.1": "515f7fd07f9b",
      "347.2": "ac9df681308b",
      "347.3": "0ebb5278fcfe",

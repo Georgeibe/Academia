@@ -1,7 +1,8 @@
-# Finite verb forms that the text names as words or sayings (τὸ ἦν, τὸ Γνῶθι σαυτόν): they take the member of a noun (EDITORIAL.md 15a). AI review, two readers apart (named/). tools/test_data.py holds the texts to this list: no other finite verb may have another code than p.
+# Finite verb forms that the text names as words or sayings (τὸ ἦν, τὸ Γνῶθι σαυτόν): they take the member of a noun (EDITORIAL.md 15a). AI review, two readers apart (named/, named2/). tools/test_data.py holds the texts to this list: no other finite verb may have another code than p.
 # text	section	form	code	readers	note
+alcibiades	124.1	γνῶθι	a	agreed	Delphic saying, in apposition to τῷ ἐν Δελφοῖς γράμματι
 charmides	164.4	χαῖρε	d	agreed	τοῦ χαῖρε: the greeting as a noun, genitive after the preposition ἀντί
-charmides	164.5	Σωφρόνει#1	o	agreed	maxim, object of λέγει after οὐκ ἄλλο τι ἤ
+charmides	164.5	Σωφρόνει#1	o	agreed	maxim, object of λέγει after οὐκ ἄλλο τι ἤ; or p, direct speech (φησίν follows)
 charmides	164.5	Γνῶθι	s	agreed	τὸ Γνῶθι σαυτόν: maxim with article, subject of ἔστιν (ταὐτόν predicate)
 charmides	164.5	Σωφρόνει#2	s	agreed	τὸ Σωφρόνει: second subject of ἔστιν ταὐτόν, joined by καί to τὸ Γνῶθι σαυτόν
 charmides	165.1	Γνῶθι	S	agreed	τὸ Γνῶθι σαυτόν: subject of εἶναι after ᾠήθησαν; συμβουλήν is the predicate
@@ -22,9 +23,16 @@ parmenides	152.1	ἦν	s	agreed	τὸ ἦν: subject of ἐστὶ κοινων�
 parmenides	152.1	ἔσται	s	agreed	τὸ ἔσται: second subject of ἐστὶ κοινωνία in the ὥσπερ clause
 parmenides	163.3	ἔστιν#1	o	agreed, unsure	o: τὸ μὴ ἔστιν object of λέγωμεν, put before ὅταν; or s: subject of σημαίνει
 parmenides	163.3	ἔστι#2	s	agreed	τοῦτο τὸ μὴ ἔστι: subject of σημαίνει, with λεγόμενον agreeing
+parmenides	152.2	ἦν	a	agreed	τοῦ ἦν after μεταξύ, the phrase attribute of χρόνον; or d (one of four readers)
+parmenides	152.2	ἔσται	a	agreed	ἔσται after μεταξύ, the phrase attribute of χρόνον; or d (one of four readers)
+protagoras	346.5	ἐπαίνημι	o	agreed	first verb of the verse cited with τό; stands for the whole, object of λέγων
+protagoras	343.2	γνῶθι	a	agreed	Delphic saying, in apposition to ταῦτα ἃ πάντες ὑμνοῦσιν
+protagoras	331.3	βούλει#2	S	agreed, unsure	τὸ “εἰ βούλει”: subject of ἐλέγχεσθαι, the verb for the whole; or p in the clause cited
+protagoras	331.3	δοκεῖ#2	S	agreed, unsure	“εἴ σοι δοκεῖ”: subject of ἐλέγχεσθαι, the verb for the whole; or p in the clause cited
 sophist	262.2	βαδίζει	s	agreed, unsure	example verb after οἷον, with τἆλλα ῥήματα; s: subject of ἀπεργάζεται; or o: of εἴπῃ, resumed by αὔτ’
 sophist	262.2	τρέχει	s	agreed, unsure	as βαδίζει, listed beside it; s: subject of ἀπεργάζεται; or o: of εἴπῃ, resumed by αὔτ’
 sophist	262.2	καθεύδει	s	agreed, unsure	as βαδίζει, listed beside it; s: subject of ἀπεργάζεται; or o: of εἴπῃ, resumed by αὔτ’
+sophist	264.2	φαίνεται	s	agreed, unsure	“φαίνεται” as a term: subject, σύμμειξις predicate; or object, what λέγομεν says
 theaetetus	152.2	φαίνεται#2	s	agreed	τὸ φαίνεται: the word, subject of ἐστιν; αἰσθάνεσθαι is the predicate
 theaetetus	164.2	ὁρᾷ#1	s	agreed	τὸ οὐχ ὁρᾷ: subject of ἐστιν
 theaetetus	164.2	ἐπίσταταί	n	agreed	οὐκ ἐπίσταται: predicate with ἐστιν
@@ -36,3 +44,5 @@ theaetetus	196.5	γιγνώσκομεν#1	o	agreed	τὸ γιγνώσκομεν:
 theaetetus	196.5	γιγνώσκομεν#2	o	agreed	οὐ γιγνώσκομεν: a separate expression under the same τό, object of εἰρήκαμεν
 theaetetus	196.5	ἐπιστάμεθα#1	o	agreed	ἐπιστάμεθα: a separate expression under the same τό, object of εἰρήκαμεν
 theaetetus	196.5	ἐπιστάμεθα#2	o	agreed	οὐκ ἐπιστάμεθα: a separate expression under the same τό, object of εἰρήκαμεν
+theaetetus	143.3	συνέφη	a	agreed, unsure	formula after οἷον, apposition to διηγήσεις; or p, verb of the ὅτι-clause
+theaetetus	143.3	ὡμολόγει	a	agreed, unsure	formula after οἷον, apposition to διηγήσεις; or p, verb of the ὅτι-clause

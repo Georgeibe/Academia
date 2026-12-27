@@ -3943,16 +3943,16 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "5b892b4f8d36"
+    "tools/test_data.py": "4f5730dca373"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 17262
    },
-   "commit": "f33b2463",
+   "commit": "90f5e698",
    "data": {
-    "parmenides.json": "8588b2039e5b"
+    "parmenides.json": "c5aa0fc73adc"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/parmenides/A10.log",
@@ -3962,16 +3962,18 @@
     "syntax": 0
    },
    "imports": {
+    "tools/infinitives.py": "1cd7c731974a",
+    "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "dc2ecdb727b0",
+   "log_sha": "af1d97137d4c",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "88e5df5f41b2",
-    "tools/role_fixes.tsv": "b41cce5507b9",
+    "tools/role_fixes.tsv": "e829f335c8e4",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -5009,7 +5011,7 @@
      "151.4": "69fccaf7e6e0",
      "151.5": "ee560b498cce",
      "152.1": "518a6e7a17f8",
-     "152.2": "f3f7bf3cc37e",
+     "152.2": "9d47dfda7568",
      "152.3": "65af67aecd6f",
      "152.4": "a9f471c6b0d1",
      "152.5": "a7818c1cf5d9",
@@ -6177,7 +6179,7 @@
    "checked": {
     "grammar": 201
    },
-   "commit": "f33b2463",
+   "commit": "90f5e698",
    "counts": {
     "accepted": 8,
     "fixed": 0,
@@ -6185,7 +6187,7 @@
     "unresolved": 0
    },
    "data": {
-    "parmenides.json": "8588b2039e5b"
+    "parmenides.json": "c5aa0fc73adc"
    },
    "date": "2026-12-28",
    "decisions_sha": "848ceb8a14b5",
@@ -6226,12 +6228,12 @@
        "sha": "a75a27bba2c5"
       }
      },
-     "run_id": "98c51d52b201",
+     "run_id": "05ed180de87e",
      "sources": {}
     }
    ],
-   "receipt_sha": "e09324aa2710",
-   "reports_confirmed": "2026-12-28T01:09:14",
+   "receipt_sha": "5cc53b1af28f",
+   "reports_confirmed": "2026-12-28T01:34:25",
    "rules": {
     "tools/token_fixes.tsv": "ed73068f24ec"
    },
@@ -6569,7 +6571,7 @@
      "151.4": "69fccaf7e6e0",
      "151.5": "ee560b498cce",
      "152.1": "518a6e7a17f8",
-     "152.2": "f3f7bf3cc37e",
+     "152.2": "9d47dfda7568",
      "152.3": "65af67aecd6f",
      "152.4": "a9f471c6b0d1",
      "152.5": "a7818c1cf5d9",

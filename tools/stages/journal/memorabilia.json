@@ -12261,14 +12261,14 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "5b892b4f8d36"
+    "tools/test_data.py": "4f5730dca373"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 42298
    },
-   "commit": "f33b2463",
+   "commit": "90f5e698",
    "data": {
     "memorabilia-1.json": "fa82c599b636",
     "memorabilia-2.json": "0b9ab13ca441",
@@ -12283,16 +12283,18 @@
     "syntax": 0
    },
    "imports": {
+    "tools/infinitives.py": "1cd7c731974a",
+    "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "5c386f9176f9",
+   "log_sha": "dc31ca44c451",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "1d229c02e22a",
     "tools/prep_case_fixes.tsv": "77176f967fb8",
-    "tools/role_fixes.tsv": "06ccef0878bf",
+    "tools/role_fixes.tsv": "c820db567677",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
