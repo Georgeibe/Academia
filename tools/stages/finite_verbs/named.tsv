@@ -1,0 +1,38 @@
+# Finite verb forms that the text names as words or sayings (τὸ ἦν, τὸ Γνῶθι σαυτόν): they take the member of a noun (EDITORIAL.md 15a). AI review, two readers apart (named/). tools/test_data.py holds the texts to this list: no other finite verb may have another code than p.
+# text	section	form	code	readers	note
+charmides	164.4	χαῖρε	d	agreed	τοῦ χαῖρε: the greeting as a noun, genitive after the preposition ἀντί
+charmides	164.5	Σωφρόνει#1	o	agreed	maxim, object of λέγει after οὐκ ἄλλο τι ἤ
+charmides	164.5	Γνῶθι	s	agreed	τὸ Γνῶθι σαυτόν: maxim with article, subject of ἔστιν (ταὐτόν predicate)
+charmides	164.5	Σωφρόνει#2	s	agreed	τὸ Σωφρόνει: second subject of ἔστιν ταὐτόν, joined by καί to τὸ Γνῶθι σαυτόν
+charmides	165.1	Γνῶθι	S	agreed	τὸ Γνῶθι σαυτόν: subject of εἶναι after ᾠήθησαν; συμβουλήν is the predicate
+cyropaedia-3	3.59	ἄγετ’#1	o	agreed	τὸ ἄγετ’ ἄνδρες φίλοι: cry with article, object of λέγοντες; first verb, stands for the whole
+ion	536.1	κατέχεται	n	agreed	named: predicate accusative to αὐτό with ὀνομάζομεν
+memorabilia-4	2.24	γνῶθι	o	agreed, unsure	o: object of κατέμαθες, with γεγραμμένον as predicate participle; or S: subject of the participle γεγραμμένον
+parmenides	141.4	ἦν	s	agreed	τὸ ἦν: the word, subject of δοκεῖ (σημαίνειν)
+parmenides	141.4	γέγονε	s	agreed	τὸ γέγονε: the word, subject of δοκεῖ (σημαίνειν), joined to τὸ ἦν
+parmenides	141.4	ἐγίγνετο	s	agreed	τὸ ἐγίγνετο: the word, subject of δοκεῖ (σημαίνειν), joined to τὸ ἦν
+parmenides	141.5	ἔσται#1	s	agreed	τὸ ἔσται: subject of δοκεῖ σημαίνειν understood from the preceding question
+parmenides	141.5	γενήσεται#1	s	agreed	τὸ γενήσεται: subject of δοκεῖ σημαίνειν understood from the preceding question
+parmenides	141.5	γενηθήσεται#1	s	agreed	τὸ γενηθήσεται: subject of δοκεῖ σημαίνειν understood from the preceding question
+parmenides	141.5	ἔστι#1	s	agreed	τὸ ἔστι: subject of δοκεῖ σημαίνειν understood from the earlier question
+parmenides	141.5	γίγνεται#1	s	agreed	τὸ γίγνεται: subject of δοκεῖ σημαίνειν understood from the earlier question
+parmenides	142.3	ἔστι	S	agreed	τὸ ἔστι: subject of the participle σημαῖνον (accusative absolute with ὡς)
+parmenides	142.4	ἔστι#1	s	agreed	τὸ ἔστι: the word, subject of λέγεται
+parmenides	152.1	ἦν	s	agreed	τὸ ἦν: subject of ἐστὶ κοινωνία in the ὥσπερ clause
+parmenides	152.1	ἔσται	s	agreed	τὸ ἔσται: second subject of ἐστὶ κοινωνία in the ὥσπερ clause
+parmenides	163.3	ἔστιν#1	o	agreed, unsure	o: τὸ μὴ ἔστιν object of λέγωμεν, put before ὅταν; or s: subject of σημαίνει
+parmenides	163.3	ἔστι#2	s	agreed	τοῦτο τὸ μὴ ἔστι: subject of σημαίνει, with λεγόμενον agreeing
+sophist	262.2	βαδίζει	s	agreed, unsure	example verb after οἷον, with τἆλλα ῥήματα; s: subject of ἀπεργάζεται; or o: of εἴπῃ, resumed by αὔτ’
+sophist	262.2	τρέχει	s	agreed, unsure	as βαδίζει, listed beside it; s: subject of ἀπεργάζεται; or o: of εἴπῃ, resumed by αὔτ’
+sophist	262.2	καθεύδει	s	agreed, unsure	as βαδίζει, listed beside it; s: subject of ἀπεργάζεται; or o: of εἴπῃ, resumed by αὔτ’
+theaetetus	152.2	φαίνεται#2	s	agreed	τὸ φαίνεται: the word, subject of ἐστιν; αἰσθάνεσθαι is the predicate
+theaetetus	164.2	ὁρᾷ#1	s	agreed	τὸ οὐχ ὁρᾷ: subject of ἐστιν
+theaetetus	164.2	ἐπίσταταί	n	agreed	οὐκ ἐπίσταται: predicate with ἐστιν
+theaetetus	164.2	ὁρᾷ#2	s	agreed	τὸ ὁρᾷ: subject of ἐστιν understood; ἐπίσταται is the predicate
+theaetetus	164.2	ἐπίσταται	n	agreed	predicate to τὸ ὁρᾷ, ἐστιν understood
+theaetetus	185.3	ἔστιν	o	agreed	τὸ ἔστιν: the word applied as a name, object of ἐπονομάζεις
+theaetetus	185.3	ἔστι	o	agreed	τὸ οὐκ ἔστι: object of ἐπονομάζεις, joined to τὸ ἔστιν
+theaetetus	196.5	γιγνώσκομεν#1	o	agreed	τὸ γιγνώσκομεν: the word, object of εἰρήκαμεν
+theaetetus	196.5	γιγνώσκομεν#2	o	agreed	οὐ γιγνώσκομεν: a separate expression under the same τό, object of εἰρήκαμεν
+theaetetus	196.5	ἐπιστάμεθα#1	o	agreed	ἐπιστάμεθα: a separate expression under the same τό, object of εἰρήκαμεν
+theaetetus	196.5	ἐπιστάμεθα#2	o	agreed	οὐκ ἐπιστάμεθα: a separate expression under the same τό, object of εἰρήκαμεν

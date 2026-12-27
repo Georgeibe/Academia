@@ -14,6 +14,10 @@ at = {}
 for r in U: at.setdefault((r[0], r[1]), set()).add(r[4])
 for k, want in ((('Ἴων', 'ion'), {'R'}), (('Ἴων', 'psymposium'), {'I'}), (('Γωβρύας', 'cyropaedia-5'), {'A'}), (('Γωβρύας', 'anabasis-1'), {'P'}), (('Ἀρίστιππος', 'phaedo'), {'C'}), (('Ἀρίστιππος', 'meno'), {'T'}), (('Ἀρίστιππος', 'memorabilia-2'), {'C'}), (('Οὐρανία', 'phaedrus'), {'M'}), (('Οὐρανία', 'psymposium'), {'M', 'V'})): ok(f'{k}: {at.get(k)}', at.get(k) == want)
 ok('Smp. 187 is the Muse, 180 Aphrodite', {(r[2].split('.')[0], r[4]) for r in U if r[:2] == ['Οὐρανία', 'psymposium']} == {('180', 'V'), ('181', 'V'), ('187', 'M')})
+# the bearer in every text, as the works themselves have it, so that a mistake of both readers is seen too
+WHO = {'Γωβρύας': lambda t: {'P'} if t.startswith('anabasis') else {'A'}, 'Ἴων': lambda t: {'R'} if t == 'ion' else {'I'}, 'Ἀρίστιππος': lambda t: {'C'} if t.startswith('memorabilia') or t == 'phaedo' else {'T', '?'} if t == 'white' else {'T'}}
+for k, x in at.items():
+    if k[0] in WHO: ok(f'{k}: {x}', x <= WHO[k[0]](k[1]))
 def spoilt(why, change):
     with tempfile.TemporaryDirectory() as tmp:
         h = os.path.join(tmp, 'a'); shutil.copytree(s.HERE, h); q = os.path.join(h, 'names', 'r1.ans.tsv'); L = open(q, encoding='utf8').read().rstrip('\n').split('\n'); change(L); open(q, 'w', encoding='utf8').write('\n'.join(L) + '\n')
@@ -23,7 +27,7 @@ def put(k, y):
     return go
 for why, f in (('doubled', lambda L: (L.insert(0, L[0]), L.__setitem__(-1, f'END\t{len(L) - 1}'))), ('no last line', lambda L: L.pop()), ('one missing', lambda L: (L.pop(0), L.__setitem__(-1, f'END\t{len(L) - 1}'))), ('no certainty', put(2, '')), ('unknown sense', put(1, 'Z')), ('small letter', put(1, 'r'))): ok(f'refused: {why}', spoilt(why, f)[1])
 w, x = spoilt('unsure', put(2, '0')); ok('an unsure answer leaves the place open', not x and sum(r[4] == '?' for r in w) == sum(r[4] == '?' for r in U) + 1)
-ok('noticed: a place without a sense', s.data(U[1:], D, S)[1]); ok('noticed: a sense the lemma does not have', s.data([[*U[0][:4], 'Z', 'x'], *U[1:]], D, S)[1]); ok('noticed: twice', s.data([U[0], *U], D, S)[1])
+ok('noticed: a place without a sense', s.data(U[1:], D, S)[1]); ok('noticed: a sense the lemma does not have', s.data([[*U[0][:4], 'Z', 'x'], *U[1:]], D, S)[1]); ok('noticed: twice', s.data([U[0], *U], D, S)[1]); ok('noticed: twice, the first line open', s.data([[*U[0][:4], '?', 'x'], *U], D, S)[1])
 try: s.senses([['διαλέγω', 'A', 'x', 'x', 'x', 'x', 'a', 'x']]); ok('a lemma with a rule by voice too is refused', False)
 except SystemExit: ok('a lemma with a rule by voice too is refused', True)
 # a verb with one sense in forms of both voices, two senses in forms of one: the program takes it as it is read

@@ -212,6 +212,14 @@ async def senses_by_place(pg, F):
         tabs = await p2.evaluate("(() => { let s = ''; const n = document.querySelectorAll('#pd .vtab').length; for (let i = 0; i < n; i++) { const b = document.querySelectorAll('#pd .vtab')[i]; if (b && !b.classList.contains('ptab')) b.click(); s += document.querySelector('#pd').innerText } return s })()")
         if got != [head, gl] or ('πείθομεν' in tabs) != act: F(f'πείθω by place, word {i}: {got}, active in the table: {"πείθομεν" in tabs}')
         await p2.keyboard.press('Escape')
+    # a true passive with a sense of its own is not called "passive in form, not in meaning"; one file that does not load leaves the other rule at work
+    d = json.load(open(os.path.join(ROOT, 'data', 'alcibiades.json'), encoding='utf8')); c = next(i + 1 for i, w in enumerate(d['W']) if w[2] is not None and d['L'][w[1]][0] == 'πείθω' and 'aorist passive' in d['P'][w[2]][0])
+    async def made2(r): await r.fulfill(status=200, content_type='application/json', body=json.dumps({'s': {'πείθω': {'P': ['πείθω', 'PERSUADE', 'x', 'x', '*'], 'O': ['πείθομαι', 'OBEY', 'x', 'x', 'm']}}, 'x': {'alcibiades': {str(c): 'O'}}}))
+    await c2.close(); c2 = await pg.context.browser.new_context(); p2 = await c2.new_page(); await p2.route('**/data/senses.json*', made2); await p2.goto(BASE); await p2.wait_for_selector('.lang button[data-lang=en]'); await p2.locator('.lang button[data-lang=en]').click(); page = next(p[0] for p in d['pages'] for s in p[1] if s[2][0] <= c <= s[2][1])
+    await p2.goto(BASE + f'#alcibiades-{page}'); await p2.wait_for_selector(f'#text .w[data-i="{c}"]'); await p2.locator(f'#text .w[data-i="{c}"]').click(); await p2.wait_for_timeout(400); vi = await p2.locator('#voxi').inner_text()
+    if 'PERSUADE' not in vi or 'not in meaning' in vi: F(f'πείθω by place, aorist passive: {vi!r}')
+    await c2.close(); c2 = await pg.context.browser.new_context(service_workers='block'); p2 = await c2.new_page(); await p2.route('**/data/senses.json*', lambda r: r.abort()); await p2.goto(BASE + '#apology-19'); await p2.wait_for_selector('#text .w')
+    if not await click_word(p2, 'διαλεγομένου') or await p2.locator('#lem').inner_text() != 'διαλέγομαι': F('without senses.json the card of διαλέγομαι loses its headword')
     await c2.close()
 
 async def voices(pg, F):

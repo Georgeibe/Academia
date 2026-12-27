@@ -345,7 +345,7 @@ function vaseSwitch() {
 // verbs whose middle is a word of its own: διαλέγω "sort", διαλέγομαι "converse" (data/voice.json from tools/voice_heads.tsv: lemma -> { a, m: [headword, en, ru, ka] }). The lemma of the texts, the dictionaries and
 // the parse stay what they are; the voice of the parse says which word is shown, and every form of such a verb has been read for it (tools/voice_uses.py)
 let VOX = {}, SNS = { s: {}, x: {} }, VOXP = null;   // SNS: the sense chosen for each place, whatever its voice (data/senses.json, tools/senses.py): two bearers of a name; it comes before the rule by voice
-const loadVox = () => VOXP || (VOXP = Promise.all(['voice', 'senses'].map(f => fetch(`data/${f}.json?v=c1798379126`).then(r => r.json()))).then(d => { [VOX, SNS] = d; }).catch(() => { VOXP = null; }));
+const loadVox = () => VOXP || (VOXP = Promise.all(['voice', 'senses'].map(f => fetch(`data/${f}.json?v=c1798379126`).then(r => r.json()).catch(() => null))).then(d => { if (d[0]) VOX = d[0]; if (d[1]) SNS = d[1]; if (!d[0] || !d[1]) VOXP = null; }));
 // the word shown for a form: { v: a, m or the letter of the sense, w: [headword, en, ru, ka], t: groups of its table (a, m, * all, - none), o: the other words of the lemma, k: chosen by place }
 const voxOf = (lem, parse, id) => {
   const q = SNS.s[lem]; if (q) { const v = (SNS.x[D && D.f] || {})[id]; return q[v] ? { v, w: q[v], t: q[v][4], o: Object.keys(q).filter(k => k !== v).map(k => ({ w: q[k], t: q[k][4] })), k: 1 } : null; }
@@ -830,7 +830,7 @@ function voxInfo(x, parse) {
   const el = $('voxi'); if (!el) return; el.hidden = !x; if (!x) { el.innerHTML = ''; return; }
   const X = VOXT[S.lang] || VOXT.en;
   const lab = !x.k ? X[x.v] : x.t === '-' ? X.n : X.s, link = q => x.t === '-' ? '' : `<a href="#lexicon/${encodeURIComponent(q.w[0])}" lang="grc">${esc(q.w[0])}</a> — `;
-  el.innerHTML = `<span class="pth">${esc(lab)}</span> ${x.o.map(q => link(q) + esc(voxGl(q.w))).join('; ')}` + (x.t === 'm' && /aorist passive/.test(parse) ? `<div class="men">${esc(X.p)}</div>` : '');
+  el.innerHTML = `<span class="pth">${esc(lab)}</span> ${x.o.map(q => link(q) + esc(voxGl(q.w))).join('; ')}` + (!x.k && x.t === 'm' && /aorist passive/.test(parse) ? `<div class="men">${esc(X.p)}</div>` : '');
 }
 function mainInfo(L) {
   const el = $('mainent'); if (!el) return;

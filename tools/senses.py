@@ -55,13 +55,14 @@ def made(D, S, folder=HERE):
     return out, bad + [('an answer for no place', i) for i in A if i not in P]
 def data(rows, D, S):
     """data/senses.json, with every place of the lemmas covered once; faults"""
-    x, bad, P = collections.defaultdict(dict), [], {(p[0], p[1], p[2], inf.spot(D[p[1]], p[2], [p[3]])): p[3] for p in places(D, S).values()}
+    x, bad, seen, P = collections.defaultdict(dict), [], set(), {(p[0], p[1], p[2], inf.spot(D[p[1]], p[2], [p[3]])): p[3] for p in places(D, S).values()}
     for r in rows:
         k = tuple(r[:4])
         if len(r) != 6 or k not in P: bad.append(('no such place', *r[:5])); continue
         if r[4] not in [*S[r[0]], '?']: bad.append(('no such sense', *r[:5])); continue
         n = str(P[k] + 1)
-        if n in x[r[1]]: bad.append(('twice', *r[:5]))
+        if k in seen: bad.append(('twice', *r[:5]))
+        seen.add(k)
         if r[4] != '?': x[r[1]][n] = r[4]
     return {'s': S, 'x': {t: dict(sorted(q.items(), key=lambda z: int(z[0]))) for t, q in x.items()}}, bad + [('a place without a sense', *k) for k in P if k not in {tuple(r[:4]) for r in rows}]
 if __name__ == '__main__':

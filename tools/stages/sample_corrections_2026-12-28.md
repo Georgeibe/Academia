@@ -12,14 +12,16 @@ Every place of four names, 145, read by two readers apart (`tools/stages/sense_u
 | Ἀρίστιππος | of Cyrene 9 (Mem. 2.1, 3.8, Phd. 59c), the Thessalian 9 (Anabasis, Meno, White), open 1 (White 62.3, a sentence without context: both unsure) |
 | Οὐρανία | the Muse 2 (Phdr. 259d, Smp. 187d), Aphrodite 5 |
 
-The card shows the bearer who stands at the place and names the other. Headings corrected: τέττιξ, εἰκών, φοῖνιξ, Ἀρβάκης, ὕπαρ, βῆτα, θῆτα. Not changed: the spelling of a name on the card and in a translation (Севт / Севф), which needs a rule of the owner.
+The card shows the bearer who stands at the place and names the other. Headings corrected: τέττιξ, εἰκών, φοῖνιξ, Ἀρβάκης, ὕπαρ, βῆτα, θῆτα. Not changed: the spelling of a name on the card and in a translation (Севт / Севф), which needs a rule of the owner. The practice handouts keep the cards of an earlier day: `an` and `acc_ptc` still call the Assyrian Gobryas a Persian commander, `gen_mat` has the old heading of φοῖνιξ (TODO.md, row 56).
 
 ## 2. Finite verbs that were called particles
 Program: every finite verb of the 40 texts with sentence members (54,222) whose code is not p: 154; and infinitives and participles coded c or without code: 10. All 164 read by two readers with 10 control words (10 of 10 right).
 - 146 verbs c → p (φημί 134, οἴομαι 4, βούλομαι, λέγω, ἔοικα 2 each, ὁράω, εἰμί). 4 without code → p (ἔα Cri. 54d, Chrm. 163d, X. Smp. 6.8; εἴη Prm. 131b).
 - Left: the four maxims of Chrm. 164d-165a (Γνῶθι, Σωφρόνει), which stand as nouns with an article or as an object.
-- φάναι (Smp. 194c, Cyr. 8.2.19) and εἰρῆσθαι (X. Smp. 4.25) c → P; two infinitives (Prm. 131a, 157d) and three participles (Alc. I 104a, Phdr. 240e, Prm. 141d) got their code. Two bracketed words of the Parmenides (162a, 164a) stay without: the readers were not sure.
-`tools/test_data.py` now fails for any finite verb that is no predicate.
+- The same fault the other way round, shown by the independent audit: verb forms the text only names, coded p. A program (neuter article before a finite verb) and two readers apart (48 items with controls, `finite_verbs/named/`): 32 forms got the member of a noun (Prm. 141d-e, 142c, 152a-b, 163c; Tht. 152b, 164b, 185c, 196d-e; Sph. 262b; Chrm. 164d χαῖρε; Mem. 4.2.24 γνῶθι; Cyr. 3.3.59; Ion 536a κατέχεται). Six of them both readers call open; the other code stands in the reason of the line. Prm. 152b (μεταξὺ τοῦ ἦν τε καὶ ἔσται) and Sph. 262c (μανθάνει): the readers differ, p stays. Forms named without an article were looked for only in the sections read.
+- The brief gave the readers the rule (a parenthesis is a clause of its own); their agreement shows how the rule is applied, not that it is right. The ground of the rule is the owner's decision of 27 December 2026.
+- φάναι (Smp. 194c, Cyr. 8.2.19) and εἰρῆσθαι (X. Smp. 4.25) c → P; two infinitives (Prm. 131a, 157d) and three participles (Alc. I 104a, Phdr. 240e, Prm. 141d) got their code. Of two bracketed words of the Parmenides 164a ὄντος got a (same code from both, both unsure); 162a εἶναι stays without: the readers differ.
+`tools/test_data.py` now fails for any finite verb that is no predicate and is not in the list `finite_verbs/named.tsv`.
 
 ## 3. Our translations
 Seven corrections in five places (Grg. 501a ka; Tht. 158b ru, ka; Plt. 307e ru, ka; Prt. 361c, 310b ru). A second reader chose the new wording blind in all seven; the 18 sections touched were read again whole: 18 ok. One slip noted there and left for the next work on this text: Tht. 158c ru «То, о чём мы сейчас беседовали» → «Тому, о чём …».
