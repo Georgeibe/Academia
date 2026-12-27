@@ -4937,11 +4937,11 @@
     "provenance": 16142,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "7a040ff3",
+   "commit": "f33b2463",
    "data": {
-    "sophist.json": "fc8d064cfe7c"
+    "sophist.json": "3bd09997728b"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/sophist/A09.log",
    "exits": {
     "provenance": 0,
@@ -4959,7 +4959,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "20302d5ba76e",
+   "log_sha": "f77fa54911f5",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -5458,7 +5458,7 @@
      "261.4": "296c176e1da3",
      "261.5": "7c8847f51f05",
      "262.1": "0ab856d9e88d",
-     "262.2": "e375e16afea6",
+     "262.2": "2702cc46fa46",
      "262.3": "3987f76bd2e1",
      "262.4": "827091ce2d58",
      "262.5": "1b5ab7b14a5b",
@@ -5508,16 +5508,16 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "b1cbf2029010"
+    "tools/test_data.py": "5b892b4f8d36"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 18506
    },
-   "commit": "e8dca9c0",
+   "commit": "f33b2463",
    "data": {
-    "sophist.json": "2f09377c29bb"
+    "sophist.json": "3bd09997728b"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/sophist/A10.log",
@@ -5531,12 +5531,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "0ec92c892347",
+   "log_sha": "5890c305e947",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "42f6489d4b3d",
     "tools/prep_case_fixes.tsv": "0593a7dd5ea3",
-    "tools/role_fixes.tsv": "c7c57382ae16",
+    "tools/role_fixes.tsv": "a12e7b3f8eeb",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -7312,7 +7312,7 @@
      "261.4": "b2a754e8d791",
      "261.5": "1a6c0c10b196",
      "262.1": "45241b9b5a1e",
-     "262.2": "c9d2dfdce57e",
+     "262.2": "48586a87f556",
      "262.3": "b724aa2c485e",
      "262.4": "04073c3584bb",
      "262.5": "d717708f9988",
@@ -9421,21 +9421,21 @@
    "checked": {
     "grammar": 262
    },
-   "commit": "7a040ff3",
+   "commit": "f33b2463",
    "counts": {
-    "accepted": 445,
+    "accepted": 446,
     "fixed": 1,
-    "found": 446,
+    "found": 447,
     "unresolved": 0
    },
    "data": {
-    "sophist.json": "fc8d064cfe7c"
+    "sophist.json": "3bd09997728b"
    },
-   "date": "2026-12-27",
-   "decisions_sha": "ab9b4a6a41b2",
+   "date": "2026-12-28",
+   "decisions_sha": "ce211634c772",
    "evidence": "tools/stages/evidence/sophist/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "3bde46cfa347",
+   "items_sha": "71082fd27bd8",
    "mode": "delta",
    "producers": [
     {
@@ -9455,7 +9455,7 @@
       "sophist": {
        "checked": 262,
        "cmd": "python3 tools/detect_grammar.py sophist",
-       "date": "2026-12-27",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 262,
        "key": null,
@@ -9466,16 +9466,16 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "sophist": {
-       "path": "/tmp/anagnosis_stages/519acd69a40f/sophist/A12/sophist/grammar.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/sophist/A12/sophist/grammar.log",
        "sha": "6fb261d46a05"
       }
      },
-     "run_id": "b1c54eafbd68",
+     "run_id": "742dbef3233e",
      "sources": {}
     }
    ],
-   "receipt_sha": "8870ef45c7cb",
-   "reports_confirmed": "2026-12-27T04:03:36",
+   "receipt_sha": "94b6b74509a4",
+   "reports_confirmed": "2026-12-28T01:09:13",
    "rules": {
     "tools/token_fixes.tsv": "f37fa556fe7c"
    },
@@ -9974,7 +9974,7 @@
      "261.4": "b2a754e8d791",
      "261.5": "1a6c0c10b196",
      "262.1": "45241b9b5a1e",
-     "262.2": "c9d2dfdce57e",
+     "262.2": "48586a87f556",
      "262.3": "b724aa2c485e",
      "262.4": "04073c3584bb",
      "262.5": "d717708f9988",

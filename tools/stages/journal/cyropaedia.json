@@ -25151,11 +25151,11 @@
     "provenance": 79759,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "e8dca9c0",
+   "commit": "f33b2463",
    "data": {
     "cyropaedia-1.json": "3d358c9e89ca",
     "cyropaedia-2.json": "3ae00c38a06f",
-    "cyropaedia-3.json": "ac3bfe53f92c",
+    "cyropaedia-3.json": "e9de3777a25a",
     "cyropaedia-4.json": "d21b0ac8ccff",
     "cyropaedia-5.json": "ef0dac222252",
     "cyropaedia-6.json": "5ad6791042ff",
@@ -25180,7 +25180,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "5290ccd46a86",
+   "log_sha": "eb1d0ccc6c40",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -26971,7 +26971,7 @@
      "3:3.56": "045beb31fade",
      "3:3.57": "c3754cef9412",
      "3:3.58": "11dbebbb7e41",
-     "3:3.59": "55c83f5daa98",
+     "3:3.59": "b89a2667cbdb",
      "3:3.6": "4a973518ced1",
      "3:3.60": "75dddb55130e",
      "3:3.61": "7ed99902d36c",
@@ -28023,18 +28023,18 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "b1cbf2029010"
+    "tools/test_data.py": "5b892b4f8d36"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 92633
    },
-   "commit": "e8dca9c0",
+   "commit": "f33b2463",
    "data": {
     "cyropaedia-1.json": "3d358c9e89ca",
     "cyropaedia-2.json": "3ae00c38a06f",
-    "cyropaedia-3.json": "ac3bfe53f92c",
+    "cyropaedia-3.json": "e9de3777a25a",
     "cyropaedia-4.json": "d21b0ac8ccff",
     "cyropaedia-5.json": "ef0dac222252",
     "cyropaedia-6.json": "5ad6791042ff",
@@ -28053,12 +28053,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "8352da5b9bb8",
+   "log_sha": "2b741e97da5d",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "c2087303c742",
     "tools/prep_case_fixes.tsv": "48841244666d",
-    "tools/role_fixes.tsv": "6d37a869e6c9",
+    "tools/role_fixes.tsv": "a949c5d7a5ae",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -37084,7 +37084,7 @@
      "3:3.56": "1a4ddfedd8b0",
      "3:3.57": "22bd08136a18",
      "3:3.58": "7b7c69e2f62c",
-     "3:3.59": "3a95ef4e0bb1",
+     "3:3.59": "0560cdd72abe",
      "3:3.6": "4096570244e3",
      "3:3.60": "ae17971e2e68",
      "3:3.61": "1f7f076f816e",
@@ -53592,17 +53592,17 @@
    "checked": {
     "grammar": 1409
    },
-   "commit": "e8dca9c0",
+   "commit": "f33b2463",
    "counts": {
-    "accepted": 1517,
+    "accepted": 1518,
     "fixed": 0,
-    "found": 1517,
+    "found": 1518,
     "unresolved": 0
    },
    "data": {
     "cyropaedia-1.json": "3d358c9e89ca",
     "cyropaedia-2.json": "3ae00c38a06f",
-    "cyropaedia-3.json": "ac3bfe53f92c",
+    "cyropaedia-3.json": "e9de3777a25a",
     "cyropaedia-4.json": "d21b0ac8ccff",
     "cyropaedia-5.json": "ef0dac222252",
     "cyropaedia-6.json": "5ad6791042ff",
@@ -53610,10 +53610,10 @@
     "cyropaedia-8.json": "5960e07a1e97"
    },
    "date": "2026-12-28",
-   "decisions_sha": "105d143fd6d4",
+   "decisions_sha": "6b86c6941846",
    "evidence": "tools/stages/evidence/cyropaedia/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "d1fbebcc426e",
+   "items_sha": "fa529ef2ffc3",
    "mode": "delta",
    "producers": [
     {
@@ -53746,12 +53746,12 @@
        "sha": "435f98004952"
       }
      },
-     "run_id": "8b1d42f62620",
+     "run_id": "ab242456cb7f",
      "sources": {}
     }
    ],
-   "receipt_sha": "9cbda608beff",
-   "reports_confirmed": "2026-12-28T00:32:43",
+   "receipt_sha": "e30ce32e0f3a",
+   "reports_confirmed": "2026-12-28T01:09:17",
    "rules": {
     "tools/token_fixes.tsv": "e57e4f23972e"
    },
@@ -55542,7 +55542,7 @@
      "3:3.56": "1a4ddfedd8b0",
      "3:3.57": "22bd08136a18",
      "3:3.58": "7b7c69e2f62c",
-     "3:3.59": "3a95ef4e0bb1",
+     "3:3.59": "0560cdd72abe",
      "3:3.6": "4096570244e3",
      "3:3.60": "ae17971e2e68",
      "3:3.61": "1f7f076f816e",

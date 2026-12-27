@@ -2120,16 +2120,16 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "b1cbf2029010"
+    "tools/test_data.py": "5b892b4f8d36"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 4531
    },
-   "commit": "e8dca9c0",
+   "commit": "f33b2463",
    "data": {
-    "ion.json": "ab9974bebf63"
+    "ion.json": "6b4e0caa3c38"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/ion/A10.log",
@@ -2143,12 +2143,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "b6168d0bd209",
+   "log_sha": "66d74065c370",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "9a9a52de16d3",
-    "tools/role_fixes.tsv": "55db25ff0145",
+    "tools/role_fixes.tsv": "6f5b069bcbf8",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -2676,7 +2676,7 @@
      "535.3": "ecb703c78866",
      "535.4": "3484fa665ddd",
      "535.5": "d602fdeff897",
-     "536.1": "8b7dd16ab63d",
+     "536.1": "296ce5af236e",
      "536.2": "d87e41bd57a1",
      "536.3": "bd0410a73fef",
      "536.4": "8a50154b55da",
@@ -3573,21 +3573,21 @@
    "checked": {
     "grammar": 61
    },
-   "commit": "687de925",
+   "commit": "f33b2463",
    "counts": {
-    "accepted": 77,
+    "accepted": 78,
     "fixed": 1,
-    "found": 78,
+    "found": 79,
     "unresolved": 0
    },
    "data": {
-    "ion.json": "5e5b85928a8e"
+    "ion.json": "6b4e0caa3c38"
    },
-   "date": "2026-12-26",
-   "decisions_sha": "7d069256d06e",
+   "date": "2026-12-28",
+   "decisions_sha": "d101b001a6a4",
    "evidence": "tools/stages/evidence/ion/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "0d712ba6840f",
+   "items_sha": "872520dc4e66",
    "mode": "delta",
    "producers": [
     {
@@ -3607,7 +3607,7 @@
       "ion": {
        "checked": 61,
        "cmd": "python3 tools/detect_grammar.py ion",
-       "date": "2026-12-26",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 61,
        "key": null,
@@ -3618,16 +3618,16 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "ion": {
-       "path": "/tmp/anagnosis_stages/c544676ea975/ion/A12/ion/grammar.log",
+       "path": "/tmp/anagnosis_stages/cc19da2073e3/ion/A12/ion/grammar.log",
        "sha": "86b14de334d3"
       }
      },
-     "run_id": "712218314e82",
+     "run_id": "e3c0ae115283",
      "sources": {}
     }
    ],
-   "receipt_sha": "4936766fd787",
-   "reports_confirmed": "2026-12-26T21:20:41",
+   "receipt_sha": "02d5811bdf7b",
+   "reports_confirmed": "2026-12-28T01:09:10",
    "rules": {
     "tools/token_fixes.tsv": "7fe6cb52fb48"
    },
@@ -3725,7 +3725,7 @@
      "535.3": "ecb703c78866",
      "535.4": "3484fa665ddd",
      "535.5": "d602fdeff897",
-     "536.1": "8b7dd16ab63d",
+     "536.1": "296ce5af236e",
      "536.2": "d87e41bd57a1",
      "536.3": "bd0410a73fef",
      "536.4": "8a50154b55da",

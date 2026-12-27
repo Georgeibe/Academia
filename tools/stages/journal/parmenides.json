@@ -3943,16 +3943,16 @@
     "tools/idioms.py": "c3cd5d885de9",
     "tools/prep_cases.py": "b666e560ed55",
     "tools/roles.py": "404e63e25d6c",
-    "tools/test_data.py": "b1cbf2029010"
+    "tools/test_data.py": "5b892b4f8d36"
    },
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 17262
    },
-   "commit": "e8dca9c0",
+   "commit": "f33b2463",
    "data": {
-    "parmenides.json": "098b4b710464"
+    "parmenides.json": "8588b2039e5b"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/parmenides/A10.log",
@@ -3966,12 +3966,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "44215ede1e11",
+   "log_sha": "dc2ecdb727b0",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "88e5df5f41b2",
-    "tools/role_fixes.tsv": "5c6615960388",
+    "tools/role_fixes.tsv": "b41cce5507b9",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -4956,12 +4956,12 @@
      "141.1": "4e0789f57ee4",
      "141.2": "f57f77f63b8d",
      "141.3": "64e5fbbc1d9e",
-     "141.4": "491c09c26c1e",
-     "141.5": "fc32267bd5fb",
+     "141.4": "33dde1a871ac",
+     "141.5": "0bf123699502",
      "142.1": "e05a4fbc0519",
      "142.2": "59b64e520c69",
-     "142.3": "3c87a265db91",
-     "142.4": "2bdb2a46018e",
+     "142.3": "99dabacf316a",
+     "142.4": "6afa9bb90188",
      "142.5": "5052f138fe81",
      "143.1": "454b78393a25",
      "143.2": "566ce8e232e9",
@@ -5008,7 +5008,7 @@
      "151.3": "c16475f368fe",
      "151.4": "69fccaf7e6e0",
      "151.5": "ee560b498cce",
-     "152.1": "0913910c6afb",
+     "152.1": "518a6e7a17f8",
      "152.2": "f3f7bf3cc37e",
      "152.3": "65af67aecd6f",
      "152.4": "a9f471c6b0d1",
@@ -5065,10 +5065,10 @@
      "162.5": "2ab6899b52be",
      "163.1": "76b8ad1f5739",
      "163.2": "fae86d0f806c",
-     "163.3": "b9f84671fa46",
+     "163.3": "896cea9a6d3a",
      "163.4": "05492c28682b",
      "163.5": "2da1256a7c9d",
-     "164.1": "b2a948a6761b",
+     "164.1": "701c15a3bb06",
      "164.2": "632683659a18",
      "164.3": "d7ee8a0c6939",
      "164.4": "879a3abb5635",
@@ -6177,7 +6177,7 @@
    "checked": {
     "grammar": 201
    },
-   "commit": "e8dca9c0",
+   "commit": "f33b2463",
    "counts": {
     "accepted": 8,
     "fixed": 0,
@@ -6185,7 +6185,7 @@
     "unresolved": 0
    },
    "data": {
-    "parmenides.json": "098b4b710464"
+    "parmenides.json": "8588b2039e5b"
    },
    "date": "2026-12-28",
    "decisions_sha": "848ceb8a14b5",
@@ -6226,12 +6226,12 @@
        "sha": "a75a27bba2c5"
       }
      },
-     "run_id": "eb5113744821",
+     "run_id": "98c51d52b201",
      "sources": {}
     }
    ],
-   "receipt_sha": "1899956759b4",
-   "reports_confirmed": "2026-12-28T00:30:29",
+   "receipt_sha": "e09324aa2710",
+   "reports_confirmed": "2026-12-28T01:09:14",
    "rules": {
     "tools/token_fixes.tsv": "ed73068f24ec"
    },
@@ -6516,12 +6516,12 @@
      "141.1": "4e0789f57ee4",
      "141.2": "f57f77f63b8d",
      "141.3": "64e5fbbc1d9e",
-     "141.4": "491c09c26c1e",
-     "141.5": "fc32267bd5fb",
+     "141.4": "33dde1a871ac",
+     "141.5": "0bf123699502",
      "142.1": "e05a4fbc0519",
      "142.2": "59b64e520c69",
-     "142.3": "3c87a265db91",
-     "142.4": "2bdb2a46018e",
+     "142.3": "99dabacf316a",
+     "142.4": "6afa9bb90188",
      "142.5": "5052f138fe81",
      "143.1": "454b78393a25",
      "143.2": "566ce8e232e9",
@@ -6568,7 +6568,7 @@
      "151.3": "c16475f368fe",
      "151.4": "69fccaf7e6e0",
      "151.5": "ee560b498cce",
-     "152.1": "0913910c6afb",
+     "152.1": "518a6e7a17f8",
      "152.2": "f3f7bf3cc37e",
      "152.3": "65af67aecd6f",
      "152.4": "a9f471c6b0d1",
@@ -6625,10 +6625,10 @@
      "162.5": "2ab6899b52be",
      "163.1": "76b8ad1f5739",
      "163.2": "fae86d0f806c",
-     "163.3": "b9f84671fa46",
+     "163.3": "896cea9a6d3a",
      "163.4": "05492c28682b",
      "163.5": "2da1256a7c9d",
-     "164.1": "b2a948a6761b",
+     "164.1": "701c15a3bb06",
      "164.2": "632683659a18",
      "164.3": "d7ee8a0c6939",
      "164.4": "879a3abb5635",
