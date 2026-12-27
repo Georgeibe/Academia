@@ -44,6 +44,7 @@ with tempfile.TemporaryDirectory() as tmp:
         ok(f'{why}: the sheet is not the one that was made', f_(v) != v and (open(p, 'w', encoding='utf8').write(f_(v)) or run().returncode != 0))
     open(p, 'w', encoding='utf8').write(v); ok('put back as it was, it is read again', run().returncode == 0); os.remove(f'{tmp}/sheets.json'); ok('without the hashes nobody knows', run().returncode != 0)
 with tempfile.TemporaryDirectory() as tmp:
+    pk.trees = dict   # no tree is needed here: the test must run where GLAUx is not (GitHub Actions)
     with contextlib.redirect_stdout(io.StringIO()): pk.pack(tmp, ['ion'])
     ok('pack: its sheets are true and sealed', g.files([f'{tmp}/r1p1.md', f'{tmp}/r2p1.md']) == [] and g.sealed(tmp) is None); p = f'{tmp}/r1p1.md'; v = open(p, encoding='utf8').read(); open(p, 'w', encoding='utf8').write(re.sub(r'καὶ/(\d+)', r'δὲ/\1', v, count=1)); I_, by, _ = pk.load(tmp)
     try: pk.answers(tmp, by, False); ok('answers to a changed sheet are refused', False)
