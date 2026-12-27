@@ -20,7 +20,7 @@ Eleventh and twelfth work. **All reading is AI review; no person has checked it.
 | older marks with other words or another governing word | 79 | 14 |
 | open, without a mark | 8 | 2 |
 
-Taken out: Prot. 316d συνεῖναι, 326b οἰκειοῦσθαι (object of πείθω, ἀναγκάζω); 335b, 338e εἶναι (the subject is an infinitive); 336c διαλέγεσθαι (τοῦ belongs to οἷός τ’ εἶναι); 340e εἶναι (open); Ap. 3 ἀπολογεῖσθαι (object of μελετῶν).
+Taken out: Prot. 316c συνεῖναι, 326b οἰκειοῦσθαι (object of πείθω, ἀναγκάζω); 335b, 338e εἶναι (the subject is an infinitive); 336b διαλέγεσθαι (τοῦ belongs to οἷός τ’ εἶναι); 340e εἶναι (open); Ap. 3 ἀπολογεῖσθαι (object of μελετῶν).
 
 ## 3. Readings and controls
 Two readers apart, 8 packages each: the same mark in 888 of 892. Third reader: 151 places and 12 planted, 12 of 12 put right.
@@ -34,11 +34,11 @@ Two readers apart, 8 packages each: the same mark in 888 of 892. Third reader: 1
 Counted leaves out places where the key was wrong or the place is in doubt. Of the marks planted as false and accepted, all proved right and stand now: Prot. 323b φάναι, 352d second πράττειν, Ap. 29 εἰδέναι, 32 τετυχηκέναι. The controls are few (wanted 48 false, found 11), and two packages of reader 2 had none.
 
 ## 4. Audit
-Two independent auditors for every section (8 agents, 89 findings, many of them the same). No wrong mark and no missing infinitive. Entered: words of four marks (Prot. 316d ξένον ἄνδρα, 323a τις, 333a ἀνόμοια αὐτὰ αἱ δυνάμεις, 358c δυνατά), governing words, one function, about 35 sentence members. Not entered: τὸν δέ as subject (by convention the article), articular infinitives as subject (always P).
+Two independent auditors for every section (8 agents, 89 findings, many of them the same). No wrong mark and no missing infinitive. Entered: words of four marks (Prot. 316d ξένον ἄνδρα, 323a τις, 333a ἀνόμοια αὐτὰ αἱ δυνάμεις, 358b δυνατά), governing words, one function, about 35 sentence members. Not entered: τὸν δέ as subject (by convention the article), articular infinitives as subject (always P).
 Afterwards every section with a change was read once more by a deciding reader of the cards (six sheets, then the older refused proposals): 311 questions and 13, three corrections. All 299 sections of the two works are confirmed.
 
 ## 5. Open
-Without a mark: Prot. 313a πράττειν, 316c διαλέγεσθαι, 321b εἶναι, 332e/333a first εἶναι, 340e εἶναι, 346b ἐπικρύπτεσθαι, 356d μεταλαμβάνειν and μεταμέλειν; Ap. 15 προσειπεῖν, 23 εἶναι. With a mark, but another point open: Prot. 328b, 333b μόνον, 338b ἕνα, 340c; Ap. 15 ὑπερφέρειν. No mark in either case: Prot. 339e, 362a. Both readings of each: `tools/open_readings.tsv`.
+Without a mark: Prot. 313a πράττειν, 316c διαλέγεσθαι, 321b εἶναι, 332e/333a first εἶναι, 340e εἶναι, 346b ἐπικρύπτεσθαι, 356d μεταλαμβάνειν and μεταμέλειν; Ap. 15 προσειπεῖν, 23 εἶναι. With a mark, but another point open: Prot. 328b, 333b μόνον, 338e ἕνα, 340c; Ap. 15 ὑπερφέρειν. No mark in either case: Prot. 339e, 362a. Both readings of each: `tools/open_readings.tsv`.
 Left as a question of the rule: whether τοὺς μέν … τοὺς δέ that divide the subject (Prot. 316d) and a contrasted second predicate without its infinitive (323b) belong to the words of a mark.
 
 ## 6. Limits
