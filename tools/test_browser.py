@@ -160,7 +160,7 @@ async def adverbs(pg, F):
     """The lexicon finds an adverb of its own by Greek, Latin letters, Russian, English and Georgian, whatever the language of the interface; the entry shows examples and the way to the adjective, which shows the way back."""
     for lang in ('ru', 'en', 'ka'):
         await pg.goto(BASE); await pg.wait_for_selector(f'.lang button[data-lang={lang}]', timeout=10000); await pg.locator(f'.lang button[data-lang={lang}]').click(); await pg.goto(BASE + '#lexicon'); await pg.wait_for_selector('#lq', timeout=10000)
-        for q, want, top in (('храбро', 'ἀνδρείως', 3), ('bravely', 'ἀνδρείως', 3), ('მამაცურად', 'ἀνδρείως', 3), ('ἀνδρείως', 'ἀνδρείως', 2), ('ανδρειως', 'ἀνδρείως', 2), ('andreios', 'ἀνδρείως', 3), ('храбрый', 'ἀνδρεῖος, α, ον', 3), ('справедливо', 'δικαίως', 4), ('θᾶττον', 'ταχέως', 4), ('σαφέστερον', 'σαφῶς', 2), ('εὐθύς', 'εὐθύς', 2)):
+        for q, want, top in (('храбро', 'ἀνδρείως', 3), ('bravely', 'ἀνδρείως', 3), ('მამაცურად', 'ἀνδρείως', 3), ('ἀνδρείως', 'ἀνδρείως', 2), ('ανδρειως', 'ἀνδρείως', 2), ('andreios', 'ἀνδρείως', 3), ('храбрый', 'ἀνδρεῖος, α, ον', 3), ('справедливо', 'δικαίως', 4), ('θᾶττον', 'ταχέως', 4), ('σαφέστερον', 'σαφῶς', 2), ('εὐθύς', 'εὐθύς', 2), ('ἀτεχνῶς', 'ἀτεχνῶς', 1), ('atechnos', 'ἀτεχνῶς', 1), ('μεῖζον', 'μέγας, μεγάλη, μέγα', 1), ('храбро', 'ἀνδρεῖος, α, ον', 12)):
             await pg.fill('#lq', q)
             try: await pg.wait_for_function("([q, w]) => document.getElementById('lq').value === q && [...document.querySelectorAll('#lres .lexr b')].some(b => b.textContent === w)", arg=[q, want], timeout=6000)
             except Exception: F(f'lexicon ({lang}): {q} does not find {want}: {(await pg.locator("#lres .lexr b").all_inner_texts())[:5]}'); continue
@@ -170,6 +170,9 @@ async def adverbs(pg, F):
         if 'ἀνδρεῖος' not in await pg.locator('#lent .lexkin').inner_text() or 'La. ' not in box and 'Tht. ' not in box: F(f'lexicon ({lang}): the entry of ἀνδρείως {box[:200]!r}')
         await pg.locator('#lent .lexkin a').click(); await pg.wait_for_function("document.querySelector('#lent h2').textContent.startsWith('ἀνδρεῖος')", timeout=6000)
         if 'ἀνδρείως' not in await pg.locator('#lent .lexkin').inner_text(): F(f'lexicon ({lang}): ἀνδρεῖος does not lead to ἀνδρείως')
+        await pg.goto(BASE + '#lexicon/ἀτεχνῶς')
+        try: await pg.wait_for_function("document.querySelector('#lent h2').textContent === 'ἀτεχνῶς' && document.querySelector('#lex .lexex')", timeout=6000)
+        except Exception: F(f'lexicon ({lang}): ἀτεχνῶς has no examples')
         if await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): F(f'lexicon ({lang}): wider than the screen')
     await pg.goto(BASE); await pg.wait_for_selector('.lang button[data-lang=en]'); await pg.locator('.lang button[data-lang=en]').click()
     await pg.goto(BASE + '#laches-194'); await pg.wait_for_selector('#text .w')      # the card of the text is what it was

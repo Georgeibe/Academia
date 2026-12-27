@@ -63,6 +63,8 @@ for l in open(os.path.join(here, 'adverbs.tsv'), encoding='utf-8'):
         ADV[c[0]].append((plain(c[1]), c[1], *c[2:5]))
 FROM, ADVN = {}, defaultdict(int)   # adverb headword -> adjective; its words in the texts that are filed under the adjective
 
+DEG, NOADV = defaultdict(lambda: defaultdict(int)), defaultdict(int)   # comparative or superlative form -> its adverbs with the places; the places where it is the adjective
+
 heads = {}                       # lemma -> [display, pos, en, ru, ka, count]
 MAIN, MAINCNT = {}, {}           # morphological lemma -> main dictionary entry; main entry -> words counted under it
 forms = defaultdict(set)         # plain form -> lemmas
@@ -117,9 +119,11 @@ for stem, tid, book, lab, authored in TEXTS:
                     # a comparative or superlative leads to every adverb of its adjective (θᾶττον: ταχέως, ταχύ)
                     for a in own or ([a[1] for a in ADV[L[w[1]][0]]] if '(' in P[w[2]][0] else []):
                         forms[plain(f)].add(a)
+                        DEG[plain(f)][a] += 0 if own else 1
                     if not own: continue
                     lem = own[0]; ADVN[lem] += 1
                 elif L[w[1]][2] != 'verb':
+                    if L[w[1]][0] in ADV: NOADV[plain(f)] += 1
                     continue
                 pre, post = sentence(txt, i, cur)
                 ex = [hsh, label, pre, f, post]
@@ -176,6 +180,9 @@ H = [[lem] + heads[lem] + ([MAIN[lem]] if lem in MAIN else []) for lem in order]
 F = {}
 for f, ls in forms.items():
     F[f] = sorted(idx[l] for l in ls if l in idx)
+    late = {idx[KEY[a]] for a, k in DEG[f].items() if k and k <= NOADV[f]} if f in DEG else ()
+    if late:                     # μεῖζον: 91 of 97 places are the adjective, so μέγας stands before μεγάλως; θᾶττον the other way
+        F[f].sort(key=lambda i: i in late)
 # a form identical to the plain headword adds nothing
 for i, lem in enumerate(order):
     if F.get(plain(lem)) == [i]:

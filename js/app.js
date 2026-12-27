@@ -1709,8 +1709,10 @@ function lexFind(X, q) {
   if (isGreek(q)) {
     const p = lexPlain(q).replace(/[^α-ωσ]/g, '');
     if (!p) return [];
-    X.p.forEach((h, i) => { if (h === p) add(i); });
-    (X.f[p] || []).forEach(add);
+    const nq = q.normalize('NFC').toLowerCase(), own = i => (X.h[i][0].normalize('NFC').toLowerCase() === nq ? 0 : 1), eq = [];   // ἀτεχνῶς before ἀτέχνως
+    X.p.forEach((h, i) => { if (h === p) eq.push(i); });
+    eq.sort((a, b) => own(a) - own(b)).forEach(add);
+    (X.f[p] || []).slice().sort((a, b) => own(a) - own(b)).forEach(add);
     const pre = [];
     X.p.forEach((h, i) => { if (h !== p && h.startsWith(p)) pre.push(i); });
     pre.sort((a, b) => X.h[b][6] - X.h[a][6]).slice(0, 60).forEach(add);
@@ -1735,7 +1737,7 @@ function lexFind(X, q) {
       if (g.includes(ql)) hits.push([i, full.test(g) ? -1 : wb.test(g) ? 0 : 1]);
       else if (c.includes(ql)) hits.push([i, wb.test(c) ? 2 : 3]);
     });
-    if (hits.length < 8 && ql.length >= 5) {     // убить -> уби(вать), kill -> kil(l)…: also try the stem
+    if (hits.filter(([i]) => !(X.a || {})[X.h[i][0]]).length < 8 && ql.length >= 5) {     // adverbs of adjectives do not count, so that «храбро» still leads to ἀνδρεῖος; убить -> уби(вать), kill -> kil(l)…: also try the stem
       const st = ql.slice(0, -2);
       X.h.forEach((h, i) => { const g = (h[col] || '').toLowerCase(); if (!g.includes(ql) && g.includes(st)) hits.push([i, 4]); });
     }
@@ -1813,7 +1815,7 @@ function lexEntry(X, i) {
       `<div class="govr">${r[4] ? `<b lang="grc">${esc(r[4])}</b> ` : ''}<span class="gc ${govCls(r[0])}">${esc(govLabel(r[0], GX))}</span> ${itl(r[k] || r[2])}` +
       (r[5] ? `<div class="gove"><span lang="grc">${esc(r[5])}</span> — <a class="lexa" href="#${esc(r[7])}">${esc(r[6])}</a></div>` : '') + '</div>').join('') + '</section>';
   });
-  if (h[2] !== 'verb' && !(X.a || {})[lem]) return;
+  if (h[2] !== 'verb' && h[2] !== 'adverb') return;
   if (h[2] === 'verb') loadVerb(lem).then(V => {
     if (!V || !$('lnoun')) return;
     VST.lvb = { V, lem, gl: lexGloss(h), form: null, ...vbSel(V, '') };

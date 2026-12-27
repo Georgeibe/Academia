@@ -35,6 +35,7 @@ One list for all sessions. Nothing here is begun without the owner's word ("chec
 | 48 | Uses of ἔχω in the study texts (Rouse, White, Cherny, Kühner, Yanzina: 523 forms) | Plato and Xenophon are done (`tools/stages/echo_uses_2026-12-27.md`); 22 places open in `tools/open_readings.tsv` | the same reading, if the owner wants it |
 | 49 | The two reports of the sample check of 90 sections | queued by the owner on 27 December 2026; the reports themselves are not in the repository | no mass correction before the owner starts it; first enter the two reports, then each finding through the usual reading |
 | 50 | τρίτον, τέταρτον with the parse "adverb" (Prt., Tht., Sph.), δεύτερον (Phdr.) | seen while the adverbs were listed; may be the numeral in some places | read each place; not changed |
+| 52 | χαρίεις, ἀνδρικός have the part of speech "adverb" in the lexicon | seen by the reviewer of 27 December 2026; an older fault of the lemma list | "adjective" in the source of the lemma, with a search for others of the kind |
 | 51 | οἴχομαι + participle in the study texts | Plato and Xenophon are done (`tools/stages/oichomai_adverbs_2026-12-27.md`); four places open in `tools/open_readings.tsv` | the same reading, if the owner wants it |
 | 41 | Two notations of the article for two genders | nouns write ὁ/ἡ, adjectives of two endings «ὁ, ἡ» | one notation, if the owner wants it |
 

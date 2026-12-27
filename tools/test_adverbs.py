@@ -28,4 +28,5 @@ ok(f'every adverb in -ως finds its own entry and its adjective {list(lost)[:5]
 h = I['ἀνδρείως']; ok('ἀνδρείως', h[2] == 'adverb' and 'храбро' in h[4] and 'bravely' in h[3] and 'მამაცურად' in h[5] and A['ἀνδρείως'] == 'ἀνδρεῖος' and I['ἀνδρεῖος'][2:6] == ['adjective', 'brave', 'храбрый', 'მამაცი'])
 ok('an adverb that was a headword before keeps its meanings', I['ὁμοίως'][3:6] == ['in like manner, likewise', 'подобным образом, так же', 'მსგავსად, ასევე'] and A['ὁμοίως'] == 'ὅμοιος'); ok('εὐθύς: the adjective and the adverb', I['εὐθύς'][2] == 'adjective' and I['εὐθύς (adv.)'][1:3] == ['εὐθύς', 'adverb'])
 ok('a comparative leads to adverb and adjective', {'ταχέως', 'ταχύς'} <= {H[i][0] for i in F['θαττον']})
+for f, w in (('μειζον', 'μέγας'), ('πλειστα', 'πολύς'), ('θαττον', 'ταχέως')): ok(f'{f}: the entry most of its places belong to comes first: {w}', H[F[f][0]][0] == w)
 print(f'adverbs of adjectives: {len(T)} headwords, {sum(cards.values())} words of the texts, {n} cases; FAIL: {bad}'); sys.exit(1 if bad else 0)
