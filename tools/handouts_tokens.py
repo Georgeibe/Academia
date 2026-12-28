@@ -2,9 +2,9 @@
 (lemma + morphological tag) and store a small text-like table per handout (W, L, P as in the text files)
 plus, per example, the index of each word ("w").  Run after handouts_build.py:
   python3 tools/handouts_tokens.py"""
-import json, glob, os, re, sys, unicodedata as U, collections
+import difflib, json, glob, os, re, sys, unicodedata as U, collections
 here = os.path.dirname(os.path.abspath(__file__)); data = os.path.join(here, '..', 'data')
-sys.path.insert(0, here); import handouts_gx as gx; import lemma_entries
+sys.path.insert(0, here); import handouts_gx as gx; import lemma_entries, handouts_site as hs
 N = lambda s: U.normalize('NFC', s)
 def wn(w): return re.sub(r"[^\w’']", '', N(U.normalize('NFD', w).replace('\u0345', '').replace('\u0300', '\u0301')).lower()).replace("'", '’').replace('ʼ', '’')
 # --- site resources
@@ -46,7 +46,9 @@ def en_parse(tag, lem):
     if cat == 'verb': cat = 'adjective'
     # the commonest part of speech of the lemma must fit the form: πρώτῃ is no adverb because πρῶτον often is one, εὐπετέως no adjective
     fixed = ('adverb', 'conjunction', 'preposition', 'particle', 'interjection')
-    if cng() and cat in fixed: cat = next((c for c, _ in CAT[lem].most_common() if c not in fixed and c != 'verb'), POS.get(pos, 'adjective'))
+    neuter = t[6] == 'n' and t[7] == 'a'         # GLAUx tags σαφέστερον, ὀρθότατα beside a verb as adjectives: here the use on the site speaks
+    if pos == 'r' and CAT.get(lem, {}).get('preposition'): cat = 'preposition'          # πλὴν ταύτης, though πλήν is oftener a conjunction
+    elif cng() and cat in fixed and not neuter: cat = next((c for c, _ in CAT[lem].most_common() if c not in fixed and c != 'verb'), POS.get(pos, 'adjective'))
     elif pos == 'd' and not cng() and cat not in fixed: cat = 'adverb'
     deg = ' (comparative)' if t[8] == 'c' else ' (superlative)' if t[8] == 's' else ''
     if cat in ('adverb', 'conjunction', 'preposition', 'particle', 'interjection'): return [cat + deg, cat]
@@ -134,17 +136,16 @@ for p in sorted(glob.glob(os.path.join(data, 'handouts', '*.json'))):
             gw = cands[i] + (cands[i + 1] if i + 1 < len(cands) else []) + (cands[i - 1] if i else [])
         forms = ['\0' if x['form'].endswith('-') else wn(x['form'].replace('-', '')) for x in gw]
         e['w'] = []
-        sp = site_page(e['anchor']) if e.get('anchor') else None
+        at = hs.page(e); sp = site_page(at) if at else None          # also an example without a link: Pl. Phdr. 275e
         SM = {}
         if sp:   # align with the site's own (corrected) tokens of that page; words not found fall back to GLAUx
             d, idx = sp; sf = [wn(d['W'][i][0]) for i in idx]; kw = [wn(w) for w in words]
-            best = []
+            # the longest runs of the same words first: a single δέ must not be caught by the nearest other one
+            best, score = {}, (0, 0)
             for st in [x for x in range(len(sf)) if sf[x] in kw[:3]]:
-                j, m = st, {}
-                for q, k_ in enumerate(kw):
-                    jj = next((x for x in range(j, min(len(sf), j + 25)) if sf[x] == k_), None)
-                    if jj is not None: m[q] = jj; j = jj + 1
-                if len(m) > len(best): best = m
+                win = sf[max(0, st - 3):st + len(kw) + 40]; B = [b for b in difflib.SequenceMatcher(None, kw, win, autojunk=False).get_matching_blocks() if b.size]
+                m = {b.a + x: max(0, st - 3) + b.b + x for b in B for x in range(b.size)}; sc = (len(m), -len(B))
+                if sc > score: best, score = m, sc
             if len(best) >= 0.6 * len(kw): SM = {q: idx[jj] for q, jj in best.items()}
         for qi, w in enumerate(words):
             if qi in SM:

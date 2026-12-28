@@ -332,4 +332,5 @@ Used for the Russian Crito and Apology (M. S. Solovyov, 1903; `tools/extract_sol
 4. A rule of spelling must not turn the sense round: 49d «ни в каком случае не правильно» is written apart, as the modern rule asks after «ни в каком случае»; written together it would say the opposite of the Greek.
 5. A stress mark that tells two words apart (*что́*) is kept.
 6. Names keep the translator's form (*Зевес*, *Артаваз* beside *Артабаз*, ѳ = ф: *Мифридат*); what is clearly printed stays even where the sense asks for another word (Cyr. 7.5.84 «возможна удача»), and is noted.
-7. The page of the site names the edition, its pages and the scan. A text whose edition is not known is not shown under a translator's name.
+7. §17 goes before 2, 3 and 6: a proved error or misprint may be corrected by the owner's decision, with a note that gives what is printed (Cyr. 2.1.11, 5.2.1).
+8. The page of the site names the edition, its pages and the scan. A text whose edition is not known is not shown under a translator's name.

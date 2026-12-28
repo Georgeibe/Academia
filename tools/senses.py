@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The meaning of a word chosen for each place, apart from its parse: tools/senses.tsv (the senses of a lemma) and tools/sense_uses.tsv (which one stands where) give data/senses.json for js/app.js.
 Now: names with two bearers. A verb whose meaning does not follow its voice (πείθω, ἄρχω) goes the same way: its senses here, every place read; the rule by voice (tools/voice_heads.tsv) must not hold the same lemma.
-A set of answers of two readers is kept in tools/stages/sense_uses/SET (rN.ans.tsv: id, code, sure, ground; sheet.md: the sentences as they were given to the readers; files.tsv). An answer counts only while the text shows the very sentence that was read; another word in it, and the place is read again (new sheet, new answers). `--write` makes sense_uses.tsv from them: a doubled, incomplete or unknown answer stops it; where the readers differ or one is unsure the place gets `?`: the card shows the short meaning of the lemma, says that the sense here is not established, and names all of them, first the one both readers held to be likelier.
+A set of answers of two readers is kept in tools/stages/sense_uses/SET (rN.ans.tsv: id, code, sure, ground; sheet.md: the sentences as they were given to the readers; codes.tsv: what each letter meant; files.tsv). An answer counts only while the text shows the very sentence that was read; another word in it, and the place is read again (new sheet, new answers). The comparison covers the sentence on the sheet (up to 45 words before, 25 after), not what a reader looked up beyond it. `--write` makes sense_uses.tsv from them: a doubled, incomplete or unknown answer stops it; where the readers differ or one is unsure the place gets `?`: the card shows the short meaning of the lemma, says that the sense here is not established, and names all of them, first the one both readers held to be likelier.
 usage: senses.py [--write]      exit 1 on a fault"""
 import collections, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import echo_uses as e, infinitives as inf, voice_uses as v
@@ -36,6 +36,11 @@ def shown(folder):
         if b[0][4:] in out: bad.append(('twice on the sheet', b[0][4:]))
         out[b[0][4:]] = b[1]
     return out, bad
+def codes(folder, S):
+    """faults where a letter of senses.tsv no longer means what it meant to the readers of the set (codes.tsv: lemma, letter, headword, English meaning)"""
+    q = os.path.join(folder, 'codes.tsv')
+    if not os.path.exists(q): return [('no codes kept', os.path.basename(folder))]
+    return [('the letter had another meaning when it was read', l, c) for l, c, w, g in (r.rstrip('\n').split('\t') for r in open(q, encoding='utf8')) if S.get(l, {}).get(c, [None])[:2] != [w, g]]
 def answers(folder):
     A = collections.defaultdict(dict); now, bad = e.kept(folder)
     for f in sorted(now):
@@ -51,7 +56,7 @@ def answers(folder):
 def made(D, S, folder=HERE):
     out, bad, P = [], [], places(D, S); A = {}; READ = {}
     for s in sorted(os.listdir(folder)):
-        B, b = answers(os.path.join(folder, s)); bad += b; T, b = shown(os.path.join(folder, s)); bad += b; READ.update(T)
+        B, b = answers(os.path.join(folder, s)); bad += b; T, b = shown(os.path.join(folder, s)); bad += b + codes(os.path.join(folder, s), S); READ.update(T)
         if set(B) != {'1', '2'}: bad.append(('two readers are needed', s)); continue
         for i in sorted(set(B['1']) | set(B['2'])):
             if i in A: bad.append(('in two sets', i))

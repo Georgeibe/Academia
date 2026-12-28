@@ -103,6 +103,12 @@ for i, h in H.items():
                 w_, l_, pe = base(W[j][0]), L[W[j][1]], P[W[j][2]][0]
                 if pe.split(' (')[0] in ('adverb', 'particle', 'conjunction', 'preposition') and l_[2] == 'adjective' and re.search(r'(ηι|ης|ος|ου|ους|ων|ην|ας|αις|οις|ησι|οισι)$', w_.replace('ῃ', 'ηι')): F(f'{tag}: "{W[j][0]}" ({l_[1]}) is called {pe}')
                 if pe in ('adjective', 'noun', 'adjective (comparative)', 'adjective (superlative)'): F(f'{tag}: "{W[j][0]}" ({l_[1]}) is called {pe} without a case')
+            # πλήν before a genitive with no verb of its own is the preposition; μᾶλλον, ὀρθότατα … beside a verb are adverbs (EDITORIAL.md 15.3), πότερα "whether" the particle (15.9)
+            for q, j in enumerate(wi):
+                if j is None: continue
+                pe = P[W[j][2]][0]; nx = next((P[W[k][2]][0] for k in wi[q + 1:q + 2] if k is not None), '')
+                if L[W[j][1]][0] == 'πλήν' and 'genitive' in nx and pe != 'preposition': F(f'{tag}: πλήν before a genitive is called {pe}')
+                if base(W[j][0]) == 'ποτερα' and 'nominative' not in pe and pe != 'particle': F(f'{tag}: πότερα is called {pe}')
             # verbs: a finite verb card should not be tagged as a noun role, and vice versa (consistency of manual roles and morphology)
             for q, (w, j) in enumerate(zip(ws, wi)):
                 if j is None or q >= len(r) or not (0 <= j < len(W)): continue
@@ -122,6 +128,8 @@ for i, h in H.items():
             for x in p[0].split():
                 if wjs(x) and wjs(x) not in gw: F(f'{tag}: part word "{x}" not in the Greek')
     titles[i] = h['title']
+import handouts_site as hs
+for i, n, w, want, got in hs.against_site(H): F(f'{i} ex {n}: "{w}" is {got} here, {want} in the text of the site')
 print(f'{len(H)} handouts, {nex} examples, {nwords} Greek words')
 print(f'FAIL: {len(fails)}   WARN: {len(warns)}')
 for m in fails[:200]: print('  FAIL', m)

@@ -41,6 +41,8 @@ def sheet(change, listed=True):
 ok('the kept sheet is that of the text', sheet(lambda L: L) == set())
 ok('refused: no sheet kept', 'no sheet kept' in sheet(lambda L: None)); ok('refused: a place not on the sheet', 'not on the sheet' in sheet(lambda L: L[1:])); ok('refused: a place twice on the sheet', 'twice on the sheet' in sheet(lambda L: [L[0], *L]))
 ok('refused: a sheet changed after it was recorded', 'a kept file changed, is gone or is not in the list' in sheet(lambda L: [L[0] + ' x', *L[1:]], False))
+X = copy.deepcopy(S); X['Ἀρίστιππος'] = {'C': S['Ἀρίστιππος']['T'], 'T': S['Ἀρίστιππος']['C']}
+ok('refused: the letters of two senses exchanged since the reading', {z[:3] for z in s.made(D, X)[1]} >= {('the letter had another meaning when it was read', 'Ἀρίστιππος', 'C'), ('the letter had another meaning when it was read', 'Ἀρίστιππος', 'T')})
 def context(change):
     """made() on a text changed near the first place of the Ion: {(fault, id)}"""
     d = copy.deepcopy(D['ion']); j = next(i for i, w in enumerate(d['W']) if d['L'][w[1]][0] == 'Ἴων'); change(d, j); return {z[:2] for z in s.made({**D, 'ion': d}, S)[1]}
