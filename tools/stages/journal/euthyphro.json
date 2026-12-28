@@ -2072,7 +2072,7 @@
     "provenance": 5201,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "191f3eb4",
+   "commit": "d5502b9c",
    "data": {
     "euthyphro.json": "3cf32cb053ec"
    },
@@ -2080,7 +2080,7 @@
    "evidence": "tools/stages/evidence/euthyphro/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -2094,7 +2094,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "986b97c3933b",
+   "log_sha": "e2148a99c249",
    "rules": {
     "tools/review_log.tsv": "d28386344fa9"
    },
@@ -2244,9 +2244,9 @@
      "9.5": "264affe298cb"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "441891 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19548 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL charmides: reading by AI shown for 0 words without proof, not shown for 45 (rerun tools/p"
+   "why": ""
   },
   "A10": {
    "algo": {

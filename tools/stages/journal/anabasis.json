@@ -23782,7 +23782,7 @@
     "provenance": 57465,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "191f3eb4",
+   "commit": "d5502b9c",
    "data": {
     "anabasis-1.json": "4461910bba8b",
     "anabasis-2.json": "5b2c25c0e932",
@@ -23796,7 +23796,7 @@
    "evidence": "tools/stages/evidence/anabasis/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -23810,7 +23810,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "70cbeb7a0d27",
+   "log_sha": "dbdd3ab4a817",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -26758,9 +26758,9 @@
      "7:8.9": "38cdab0135f6"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "441891 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19548 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL charmides: reading by AI shown for 0 words without proof, not shown for 45 (rerun tools/p"
+   "why": ""
   },
   "A10": {
    "algo": {
