@@ -214,7 +214,7 @@ async def senses_by_place(pg, F):
         if lm.split(',')[0] != head.split(',')[0] or ('ῖκος' in lm) or any(x not in gl for x in gl_): F(f'{route} {word}: {lm!r} {gl!r}')
         await pg.keyboard.press('Escape')
     # one passive form with the sense of the active and the whole table, the next with that of the middle
-    c2 = await pg.context.browser.new_context(); p2 = await c2.new_page()
+    c2 = await pg.context.browser.new_context(service_workers='block'); p2 = await c2.new_page()
     async def made(r): await r.fulfill(status=200, content_type='application/json', body=json.dumps({'s': {'πείθω': {'P': ['πείθω', 'PERSUADE', 'x', 'x', '*'], 'O': ['πείθομαι', 'OBEY', 'x', 'x', 'm']}}, 'x': {'crito': {str(a): 'P', str(b): 'O'}}}))
     d = json.load(open(os.path.join(ROOT, 'data', 'crito.json'), encoding='utf8')); q = [i + 1 for i, w in enumerate(d['W']) if d['L'][w[1]][0] == 'πείθω' and voice_of(d['P'][w[2]][0]) == 'm']; a, b = q[0], q[1]
     await p2.route('**/data/senses.json*', made); await p2.goto(BASE); await p2.wait_for_selector('.lang button[data-lang=en]'); await p2.locator('.lang button[data-lang=en]').click()
