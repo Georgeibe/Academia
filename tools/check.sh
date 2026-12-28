@@ -54,6 +54,7 @@ t "other analyses" 0                    python3 tools/test_alt_forms.py
 t "tool fixes" 0                        python3 tools/test_fixes.py
 t "comparisons for Xenophon" 0          python3 tools/test_xenophon.py
 t "stage gate: its own tests" 4         python3 tools/test_stages.py
+t "reference books: access and places read" 0 python3 tools/test_refbooks.py
 t "sources" 0                           python3 tools/test_sources.py
 t "provenance" 3                        python3 tools/test_provenance.py
 t "participles" 4                       python3 tools/test_ptc.py

@@ -48,3 +48,5 @@ a correction.
 
 Which witness each statement rests on; that accents and stops of the print were read by an AI once, if so; how many places were seen of how many reported. "Agrees with
 Perseus" is not a check of the text.
+
+A grammar or commentary is cited only after its page was opened for this very place: EDITORIAL.md §16a, `.claude/skills/anagnosis-publication/references/library.md`. An AI reading is never called a check by source.
