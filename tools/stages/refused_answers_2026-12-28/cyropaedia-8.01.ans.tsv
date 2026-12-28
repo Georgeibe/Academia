@@ -1,0 +1,8 @@
+F1	OK	ἐπέγνως ἂν οὐδένα ὀργιζόμενον
+F2	FIX	construction right, half of ὅ τι is missing
+3.38	mark iter_opt: ὅ ← ἀπεδίδου @ λάβοι	FIX				ὅ τι is one word printed as two
+3.38	mark+ iter_opt: ὅ τι#1 ← ἀπεδίδου @ λάβοι	FIX				ὅ τι λάβοι σπέρμα; so An. 1.9.13 ὅ τι @ προχωροίη
+F3	FIX	construction right, words wrong: the article alone
+4.32	mark art_inf: τὸ δοκοῦντα @ φαίνεσθαι#2	FIX				δοκοῦντα is the accusative subject, seen from its member S
+4.32	mark+ art_inf: τὸ @ φαίνεσθαι#2	FIX				art_inf holds the article alone (EDITORIAL 15.14)
+END	3	c123a3

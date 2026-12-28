@@ -1916,7 +1916,7 @@
     "provenance": 4243,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "9c414124",
+   "commit": "191f3eb4",
    "data": {
     "crito.json": "3b0754ed06aa"
    },
@@ -1924,11 +1924,11 @@
    "evidence": "tools/stages/evidence/crito/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "80831dc266c8",
+    "tools/card_read.py": "4a9a28edd421",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
@@ -1938,7 +1938,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "75c2e7b0e588",
+   "log_sha": "fbaa397f00e0",
    "rules": {
     "tools/review_log.tsv": "30465cb9fc59"
    },
@@ -2066,9 +2066,9 @@
      "54.5": "af6ee0374a03"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "441891 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19548 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL charmides: reading by AI shown for 0 words without proof, not shown for 45 (rerun tools/p"
   },
   "A10": {
    "algo": {

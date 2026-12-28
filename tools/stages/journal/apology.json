@@ -2916,19 +2916,19 @@
     "provenance": 8872,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "9c414124",
+   "commit": "191f3eb4",
    "data": {
-    "apology.json": "c7a6bccd22d2"
+    "apology.json": "9615a2384786"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/apology/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "80831dc266c8",
+    "tools/card_read.py": "4a9a28edd421",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
@@ -2938,7 +2938,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "afacda49b835",
+   "log_sha": "29f5ce6d03d7",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -3198,9 +3198,9 @@
      "42.1": "61335aa3058c"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "441891 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19548 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL charmides: reading by AI shown for 0 words without proof, not shown for 45 (rerun tools/p"
   },
   "A10": {
    "algo": {
@@ -3218,11 +3218,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 10285
+    "syntax": 10286
    },
-   "commit": "b8f770f7",
+   "commit": "191f3eb4",
    "data": {
-    "apology.json": "8f641511a47f"
+    "apology.json": "9615a2384786"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/apology/A10.log",
@@ -3238,7 +3238,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "7ed27433b487",
+   "log_sha": "8265bd644a7c",
    "rules": {
     "tools/alt_context.tsv": "fead3700ea10",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -4339,7 +4339,7 @@
      "20.4": "9efb4b50aecd",
      "20.5": "ebb3424b1a2d",
      "21.1": "0a98fb57e631",
-     "21.2": "4a0edbb3649f",
+     "21.2": "3b341279f474",
      "21.3": "ba0804402549",
      "21.4": "b063dfe86b8a",
      "22.1": "603ab84b2cb0",

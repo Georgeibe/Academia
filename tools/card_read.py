@@ -379,7 +379,7 @@ def explains(t, c, x):
     return y[1] == o[0] and set(o[1]) <= T
 def settle(now, rd, new=()):
     """the state of one section. rd: [{role, id, sha, form, x (the section as shown), props, asked: {target: [values]}}] in the order in which they were made, new: open items of the programs that no reader was given.
-    A decision of a third reader covers what he was asked, and what was proposed before it. Whoever proposes the same later, or a value he was not shown, has brought something new: it is open until somebody is asked about it after that"""
+    A decision of a third reader covers what he was asked, and what was proposed before it. Whoever proposes the same later, or a value he was not shown, has brought something new: it is open until somebody is asked about it after that. A mark that he refused and that was entered all the same is open too"""
     same = lambda r: ([c[0] for c in r['x']['cards']] == [c[0] for c in now['cards']]) and (r['form'] != 2 or all(r['x'][y] == now[y] for y in ('greek', 'before', 'after'))); ex = lambda t, c: explains(t, c, now)
     rd = [dict(r, n=n, t=[(t, v) for p in r['props'] for t, v in targets(p)], ch=changes(r['x'], now)) for n, r in enumerate(rd) if same(r)]; R12 = [r for r in rd if r['role'] != 'third']; R3 = [r for r in rd if r['role'] == 'third']
     if not R12: return {'state': None, 'why': [], 'ask': [], 'readings': []}
@@ -397,6 +397,9 @@ def settle(now, rd, new=()):
             if decided.get(t) is not r and settled(r, t, v) or v is not None and entered(t, v, now, r['x']): continue
             (ask if v is None or t in decided and decided[t] is not r else pend).append((t, v))
         ask += [(t, 'now') for t in r['asked'] if decided[t] is r and t in r['ch'] and t not in done[id(r)]]                                          # decided "stays" or another value, but it was changed
+        for t in r['asked']:                                                                                                                       # he refused a missing mark, and it was entered: his word is against what stands, until a later one sees it
+            if decided[t] is not r or t[0] not in 'pq' or t in done[id(r)]: continue
+            ask += [(c, 'now') for c in r['ch'] if c[0] == '+' and ex(t, c) and not (c in decided and decided[c]['n'] > r['n']) and not any(ex(q, c) for o in R3 if o['n'] >= r['n'] for q in done[id(o)])]
     own = lambda r: all(any(ex(t, c) for t in done[id(r)]) or ok3(c) for c in r['ch'])
     two = any(a['role'] == 'first' and b['role'] == 'second' and a['id'].casefold() != b['id'].casefold() and a['sha'] != b['sha'] and own(a) and own(b) for a in R12 for b in R12)
     differ = [(c, 'now') for r in R12 for c in r['ch'] if len({o['role'] for o in R12}) > 1 and not ok3(c) and not any(ex(t, c) for t in done[id(r)])]  # entered, but another reader did not ask for it

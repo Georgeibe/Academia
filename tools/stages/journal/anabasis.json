@@ -23782,25 +23782,25 @@
     "provenance": 57465,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "9c414124",
+   "commit": "191f3eb4",
    "data": {
-    "anabasis-1.json": "624c6bbf4b11",
-    "anabasis-2.json": "74d2b07805dc",
+    "anabasis-1.json": "4461910bba8b",
+    "anabasis-2.json": "5b2c25c0e932",
     "anabasis-3.json": "13416fb77771",
     "anabasis-4.json": "c3235b8f262a",
-    "anabasis-5.json": "7e59687d3043",
+    "anabasis-5.json": "0c22533e7c13",
     "anabasis-6.json": "9eab3cc415db",
-    "anabasis-7.json": "2380e30c7a57"
+    "anabasis-7.json": "ead89d3ac59d"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/anabasis/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "80831dc266c8",
+    "tools/card_read.py": "4a9a28edd421",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
@@ -23810,7 +23810,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "244b498fc4aa",
+   "log_sha": "70cbeb7a0d27",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -26758,9 +26758,9 @@
      "7:8.9": "38cdab0135f6"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "441891 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19548 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL charmides: reading by AI shown for 0 words without proof, not shown for 45 (rerun tools/p"
   },
   "A10": {
    "algo": {
@@ -26778,17 +26778,17 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 67321
+    "syntax": 67327
    },
-   "commit": "9c414124",
+   "commit": "191f3eb4",
    "data": {
-    "anabasis-1.json": "624c6bbf4b11",
-    "anabasis-2.json": "74d2b07805dc",
+    "anabasis-1.json": "4461910bba8b",
+    "anabasis-2.json": "5b2c25c0e932",
     "anabasis-3.json": "13416fb77771",
     "anabasis-4.json": "c3235b8f262a",
-    "anabasis-5.json": "7e59687d3043",
+    "anabasis-5.json": "0c22533e7c13",
     "anabasis-6.json": "9eab3cc415db",
-    "anabasis-7.json": "2380e30c7a57"
+    "anabasis-7.json": "ead89d3ac59d"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/anabasis/A10.log",
@@ -26804,7 +26804,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "5e96cff47d29",
+   "log_sha": "61b06685e015",
    "rules": {
     "tools/alt_context.tsv": "6ba605624f0b",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -35096,7 +35096,7 @@
      "1:2.8": "3cb44d30b3cb",
      "1:2.9": "914ff795cad4",
      "1:3.1": "ad0a952a141a",
-     "1:3.10": "dc667161a337",
+     "1:3.10": "f1ffb6356a81",
      "1:3.12": "9eb3053a624a",
      "1:3.13": "6e6099a03a13",
      "1:3.14": "18d905493de8",
@@ -35198,7 +35198,7 @@
      "2:1.10": "051395f15de3",
      "2:1.11": "92bc04f00aec",
      "2:1.12": "f79f348ade20",
-     "2:1.13": "332ce3a5ccd5",
+     "2:1.13": "099dc1762822",
      "2:1.14": "bd0ab6002657",
      "2:1.15": "ad5388e11fdd",
      "2:1.17": "d84c78db2cf0",
@@ -35294,7 +35294,7 @@
      "2:5.41": "79058481df66",
      "2:5.5": "a8d51aa32d9b",
      "2:5.6": "bd7f55485730",
-     "2:5.7": "db98acce83a6",
+     "2:5.7": "9cd65b09e9b1",
      "2:5.8": "c305709dd39e",
      "2:6.1": "f1d8338f248b",
      "2:6.10": "e01279e39dd1",
@@ -35715,6 +35715,7 @@
      "5:8.11": "b6a9696bfdd5",
      "5:8.12": "1586c3803e34",
      "5:8.13": "891015fd4e63",
+     "5:8.14": "949db2800ef1",
      "5:8.15": "4fd390673863",
      "5:8.16": "d0a75fd24759",
      "5:8.17": "6fb52b5e0ef9",
@@ -35951,7 +35952,7 @@
      "7:5.9": "214c6bb784eb",
      "7:6.1": "d4d514ba5f45",
      "7:6.10": "952d06034bd8",
-     "7:6.11": "d3b59b2a6a2a",
+     "7:6.11": "14beaf0be1cf",
      "7:6.12": "17e56721c84a",
      "7:6.13": "b5d9258afaf3",
      "7:6.14": "a99ef7602cf4",

@@ -3375,9 +3375,9 @@
     "provenance": 10588,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "9c414124",
+   "commit": "191f3eb4",
    "data": {
-    "white.json": "c3c9f5264d01"
+    "white.json": "bfd97db9edd5"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/white/A09.log",
@@ -3387,7 +3387,7 @@
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "80831dc266c8",
+    "tools/card_read.py": "4a9a28edd421",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
@@ -3397,7 +3397,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "4a61d39a62a4",
+   "log_sha": "513858a0e0d7",
    "rules": {
     "tools/review_log.tsv": "582293605856"
    },
@@ -5561,11 +5561,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 1441
+    "syntax": 1442
    },
-   "commit": "90f5e698",
+   "commit": "191f3eb4",
    "data": {
-    "white.json": "c3c9f5264d01"
+    "white.json": "bfd97db9edd5"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/white/A10.log",
@@ -5581,13 +5581,13 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "a143f36361d4",
+   "log_sha": "ce6fe9ea505c",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "0aeed30bb456",
     "tools/role_fixes.tsv": "e3b0c44298fc",
-    "tools/syntax_review.tsv": "b0f213b96c10"
+    "tools/syntax_review.tsv": "4966379a2ff2"
    },
    "snapshot": {
     "alt": {
@@ -6910,6 +6910,7 @@
      "77.13": "b5f01c117a1a",
      "77.5": "071c423e8218",
      "78.10": "3f7697b1c35d",
+     "78.12": "3d7d55a5cb16",
      "78.14": "a7c40bbd81ff",
      "78.16": "46f6f9562417",
      "79.4": "b0337801e459",

@@ -5409,9 +5409,9 @@
     "provenance": 17098,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "9c414124",
+   "commit": "191f3eb4",
    "data": {
-    "statesman.json": "a8bc5d00a452"
+    "statesman.json": "6be38b82e9f5"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/statesman/A09.log",
@@ -5421,7 +5421,7 @@
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "80831dc266c8",
+    "tools/card_read.py": "4a9a28edd421",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
@@ -5431,7 +5431,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "c2f804071448",
+   "log_sha": "ea03c7bdd88d",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -5799,7 +5799,7 @@
      "274.2": "eef534835ce2",
      "274.3": "f24c71969bfd",
      "274.4": "ae2f956cc34a",
-     "274.5": "fdafcd649538",
+     "274.5": "620866bb6e6f",
      "275.1": "be7973474312",
      "275.2": "b4fcc119d96f",
      "275.3": "36c988f25291",
@@ -6007,9 +6007,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 19646
    },
-   "commit": "90f5e698",
+   "commit": "191f3eb4",
    "data": {
-    "statesman.json": "a8bc5d00a452"
+    "statesman.json": "6be38b82e9f5"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/statesman/A10.log",
@@ -6025,7 +6025,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "4c0138e5e9c9",
+   "log_sha": "7d62de1d5e57",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "d009776140ca",
@@ -8205,7 +8205,7 @@
      "299.4": "230afc781a74",
      "299.5": "d84dbff257c7",
      "300.1": "740fc773d779",
-     "300.2": "cedc09b86aa5",
+     "300.2": "b6327c4449af",
      "300.3": "9274d698f238",
      "300.4": "32a0acd62c17",
      "300.5": "f68ae9b89e59",
@@ -8269,9 +8269,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "680a8103",
+   "commit": "191f3eb4",
    "data": {
-    "statesman.json": "a8bc5d00a452"
+    "statesman.json": "6be38b82e9f5"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/statesman/A11.log",
@@ -8291,7 +8291,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "ac41066b40f7",
+   "log_sha": "684aac45a871",
    "rules": {},
    "snapshot": {
     "gov": {

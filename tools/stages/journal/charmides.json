@@ -2667,19 +2667,19 @@
     "provenance": 8397,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "9c414124",
+   "commit": "191f3eb4",
    "data": {
-    "charmides.json": "0c4a1932f903"
+    "charmides.json": "07f841386c48"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/charmides/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "80831dc266c8",
+    "tools/card_read.py": "4a9a28edd421",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
@@ -2689,7 +2689,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "f950dfe19892",
+   "log_sha": "1f5774331e18",
    "rules": {
     "tools/review_log.tsv": "334be9380521"
    },
@@ -2935,9 +2935,9 @@
      "176.4": "c1dac2bf45d2"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "441891 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19548 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL charmides: reading by AI shown for 0 words without proof, not shown for 45 (rerun tools/p"
   },
   "A10": {
    "algo": {
@@ -2957,9 +2957,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 9659
    },
-   "commit": "680a8103",
+   "commit": "191f3eb4",
    "data": {
-    "charmides.json": "0c4a1932f903"
+    "charmides.json": "07f841386c48"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/charmides/A10.log",
@@ -2975,7 +2975,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "cda897eb5a06",
+   "log_sha": "4f2dac3e4e20",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "ef90139ff0b2",
@@ -3900,7 +3900,7 @@
     "syntax": {
      "153.2": "9fe3c57347df",
      "153.3": "ad64f06dcd82",
-     "153.4": "3f88ced628f3",
+     "153.4": "f8f968153d9f",
      "154.1": "cfea5fd613ff",
      "154.2": "2874f22f7827",
      "154.3": "38f0e6362ece",
@@ -4029,9 +4029,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "680a8103",
+   "commit": "191f3eb4",
    "data": {
-    "charmides.json": "0c4a1932f903"
+    "charmides.json": "dac86724fcf1"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/charmides/A11.log",
@@ -4051,7 +4051,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "15b620d2d224",
+   "log_sha": "732cb5d67693",
    "rules": {},
    "snapshot": {
     "gov": {

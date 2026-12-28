@@ -142,6 +142,13 @@ e = w_(rd_('first', 'a'), rd_('second', 'b'), rd_('third', 'n', member_('d')), r
 e = w_(rd_('first', 'a'), rd_('second', 'b'), rd_('third', 'n', member_('d')), rd_('third', 'c', (), {TW_: ['o', 'd']})); ok('… and does when it was shown', e['state'] == 'confirmed' and not e['why'])
 e = w_(rd_('first', 'a'), rd_('second', 'b'), rd_('third', 'c', (), {TW_: ['o']}), rd_('third', 'n', member_('i'))); ok('a later proposal that stands in the text already asks nothing', e['state'] == 'confirmed')
 e = w_(rd_('first', 'a'), rd_('second', 'b'), rd_('third', 'c', member_('d'), {TW_: ['o']})); ok('the own proposal of the reader who decided waits to be entered, no question', e['state'] == 'read')
+# a mark entered against the last word of a third reader (Pl. Smp. 198c ἐνενόησα καταγέλαστος ὤν, refused on 24 December because "perc is accusative + participle", entered after the decision of 28 December): the refusal is no proof of what stands now
+MN_ = dict(MK_, marks=[[2, 'perc', [0], [1]]]); NT_ = ('+', json.dumps([2, 'perc', [0], [1]])); wn_ = lambda *R_: cr_.settle(MN_, list(R_))
+e = wn_(R1_, R2_, C_); ok(f'refused by the last reader and entered all the same: open, the new mark is the question: {e["state"]}', e['state'] == 'open' and [t for t, _ in e['ask']] == [NT_])
+e = wn_(R1_, R2_, C_, rd_('third', 'l', (), {NT_: ['now']}, x=MN_)); ok('until a reader is asked about it as it stands', e['state'] == 'confirmed' and not e['why'])
+e = wn_(R1_, R2_, C_, rd_('third', 'n', PM_)); ok('… or a later third reader proposes it', e['state'] == 'confirmed')
+e = wn_(R1_, R2_, rd_('third', 'c', PM_, {TM_: ['change']})); ok('asked and proposed by the same reader: entered', e['state'] == 'confirmed')
+e = wn_(R1_, R2_, rd_('third', 'n', PM_), C_); ok('proposed first and refused afterwards: open', e['state'] == 'open')
 fresh(); d, _ = sheet(); ok('not read', states() == ['not read'] * 3); take(d, GOOD); ok('read: the proposal is not entered; without a proposal nothing is left to do', states() == ['corrected', 'read', 'corrected'])
 DONE = data(change('2', 2, parse='noun: accusative plural neuter', member='o')); put('data/demo.json', DONE); ok('corrected: entered as proposed', states() == ['corrected'] * 3)
 put('data/demo.json', data(change('2', 2, parse='noun: vocative plural neuter', member='o'))); ok('entered otherwise than proposed: open', states()[1] == 'open'); put('data/demo.json', DONE)
