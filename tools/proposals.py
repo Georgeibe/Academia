@@ -2,6 +2,7 @@
 """What became of each proposal of a reader of cards.
 
   python3 tools/proposals.py table SUFFIX READERS [--write FILE]   e.g. table 2812 N: the proposals of the readers N…-2812
+  python3 tools/proposals.py compare SUFFIX READERS FILE           the table kept in FILE against today: it is dated and never rewritten; a result that changed since stands in tools/stages/proposals_later.tsv with its reason
   python3 tools/proposals.py alts [--write FILE]                   every alternative (ALT) in the kept answers that nobody judged
 
 card_read.py asks the third readers about corrections and questions, not about ALT: an alternative does not change the card. So an ALT left no trace. Here each proposal gets one result, worked out from the
@@ -62,6 +63,13 @@ def table(suffix, first):
         out.append((t, q['k'], label(m, q), q['verdict'], who, ', '.join(f'{a[0]} {a[1]}' for a in asked) or '-', *r, q['why']))
     seen = {(t, q['k'], str(tuple(z))) for t, q, _, _ in P for z, _ in c.targets(q)}
     return out, [(t, k, what, who, F, ans, why, 'proposed by a reader of this series' if any((t, k, z) in seen for z in T) else 'older proposal') for t, k, who, F, T, what, ans, why in G]
+def changed(old, new, later):
+    """what is wrong between the results kept [(text, section, proposal, result)], those of today, and the changes declared [text, section, proposal, was, now, reason]"""
+    o, n = {x[:3]: x[3] for x in old}, {x[:3]: x[3] for x in new}; L = {tuple(r[:3]): r[3:] for r in later}; e = [f'in one table only: {x}' for x in set(o) ^ set(n)]
+    for k in set(o) & set(n):
+        if n[k] == 'open': e.append(f'open: {k}')
+        if o[k] != n[k] and (len(L.get(k, [])) != 3 or L[k][:2] != [o[k], n[k]] or not L[k][2].strip()): e.append(f'changed and not declared: {k}: {o[k]} → {n[k]}')
+    return e + [f'declared, but not so: {k}' for k in L if k not in o or n.get(k) == o[k]]
 def alts():
     have = {tuple(r[:3]) for r in s.rows(os.path.join(s.SD, 'card_alts.tsv'), '\t')}; out = {}
     for f, who, m, j in answers('*.ans.tsv'):
@@ -74,6 +82,9 @@ def alts():
 def main():
     a = sys.argv[1:]; w = a[a.index('--write') + 1] if '--write' in a else None
     if a[:1] == ['table']: rows, asked = table(a[1], a[2]); head = '# text\tsection\tproposal\tverdict\treader\tquestions made of it\tresult\tby what\tthe reader\'s reason'; count = collections.Counter(r[6] for r in rows)
+    elif a[:1] == ['compare'] and len(a) == 4:
+        c1 = lambda y: ' '.join(str(y).split()); old = [(r[0], r[1], r[2], r[6]) for r in s.rows(a[3], '\t') if not r[0].startswith('? ')]; new = [(c1(r[0]), c1(r[1]), c1(r[2]), r[6]) for r in table(a[1], a[2])[0]]
+        e = changed(old, new, s.rows(os.path.join(s.SD, 'proposals_later.tsv'), '\t')); [print('FAIL', x) for x in e]; print(f'compare: {len(old)} proposals kept, {len(new)} today; FAIL: {len(e)}'); return bool(e)
     elif a[:1] == ['alts']: rows = alts(); head = '# text\tsection\talternative\treason'; count = {}
     else: sys.exit(__doc__)
     if w: open(w, 'w', encoding='utf8').write(f'# written by tools/proposals.py {" ".join(a[:3] if a[0] == "table" else a[:1])}; all readers are AI\n{head}\n' + ''.join('\t'.join(' '.join(str(y).split()) for y in r) + '\n' for r in rows) + ('' if a[0] != 'table' else '#\n# the questions, one by one: text\tsection\tquestion\treader\tno.\tanswer\treason\twhere it came from\n' + ''.join('? ' + '\t'.join(' '.join(str(y).split()) for y in r) + '\n' for r in asked)))
