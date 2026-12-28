@@ -5,6 +5,8 @@ data/lexicon.json  = {"h": [[lemma, display, pos, en, ru, ka, count, main?], ...
                                                                          dictionary entry of a morphological lemma
                       "f": {plain_form: [headword idx, ...]}}                  inflected forms seen in the texts
                       "a": {adverb: adjective}}                                adverbs whose cards belong to an adjective
+                      "x": {lemma: {src, ka, note: [en, ru, ka]}}}             additional entries (tools/lexicon_extra.tsv): in no text, in neither dictionary; 0 uses
+                      "s": {lemma: {ru|en|ka: "words"}}}                       everyday words that only the search reads (tools/lexicon_words.tsv)
 data/lexex.json    = {lemma: [[hash, label, before, form, after], ...]}        examples for verbs and those adverbs from the site's texts
 
 A verb whose middle is a word of its own (tools/voice_heads.tsv: διαλέγω "sort", διαλέγομαι "converse") has two headwords: the parse of each form says which one it
@@ -191,6 +193,19 @@ for lem, x in VOICE.items():
 for m, c in MAINCNT.items():
     if m in heads:
         heads[m][5] += c
+# additional entries: words that no text has and neither dictionary; spellings beside the headword lead to it
+XT, SW = {}, defaultdict(dict)
+ROWS = lambda fn: [l.rstrip('\n').split('\t') for l in open(os.path.join(here, fn), encoding='utf-8') if l.strip() and l[0] != '#']
+for lem, disp, pos, en, ru, ka, var, kast, note, src in ROWS('lexicon_extra.tsv'):
+    if heads.get(lem, [0] * 6)[5]: print(f'lexicon_extra.tsv: {lem} stands in a text now, its card is used; take the line out'); continue
+    if lem in heads and heads[lem][1]: raise SystemExit(f'lexicon_extra.tsv: {lem} has an entry already')
+    heads[lem] = [disp, pos, en, ru, ka, 0]
+    XT[lem] = {'src': src, 'ka': kast, 'note': note.split('|')}
+    for v in var.split():
+        if v != '-': forms[plain(v)].add(lem)
+for lem, lg, ws, why in ROWS('lexicon_words.tsv'):
+    if lem not in heads: raise SystemExit(f'lexicon_words.tsv: no entry {lem}')
+    SW[lem][lg] = ws
 order = sorted(heads, key=lambda s: (plain(s), s))
 idx = {lem: i for i, lem in enumerate(order)}
 H = [[lem] + heads[lem] + ([MAIN[lem]] if lem in MAIN else []) for lem in order]
@@ -227,7 +242,7 @@ for lem, by in cands.items():
                 ex = u.pop(k)[1]; used.add(ex[3]); out.append(ex)
     EX[lem] = out
 
-json.dump({'h': H, 'f': F, 'a': FROM, 'v': MID}, open(os.path.join(DATA, 'lexicon.json'), 'w', encoding='utf-8'),
+json.dump({'h': H, 'f': F, 'a': FROM, 'v': MID, 'x': XT, 's': SW}, open(os.path.join(DATA, 'lexicon.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 json.dump(EX, open(os.path.join(DATA, 'lexex.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))

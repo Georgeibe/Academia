@@ -1753,31 +1753,38 @@ function lexFind(X, q) {
     X.p.forEach((h, i) => { if (h !== p && h.startsWith(p)) pre.push(i); });
     pre.sort((a, b) => X.h[b][6] - X.h[a][6]).slice(0, 60).forEach(add);
   } else {
+    // meaning search: the script of the query decides the language (Cyrillic -> Russian + Cherny, Georgian -> Georgian, Latin -> English)
+    const ql = q.toLowerCase().trim(), hits = [];
+    const lg = /[\u0400-\u04FF]/.test(ql) ? 'ru' : /[\u10A0-\u10FF]/.test(ql) ? 'ka' : 'en';
+    const col = lg === 'ru' ? 4 : lg === 'ka' ? 5 : 3, C = CHDX || {}, SW = X.s || {};
+    const rs = ql.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const sole = new RegExp('(^|[;,\\n])\\s*(an? |the )?' + rs + '\\s*($|[;,(\\n])', 'u');        // the word is a meaning by itself: «кошка; кот», "the sun, sunlight"
+    const full = new RegExp('(^|[^\\p{L}])' + rs + '($|[^\\p{L}])', 'u');   // the whole word first: «храбро» before «храбрость»
+    const wb = new RegExp('(^|[^\\p{L}])' + rs, 'u');
+    X.h.forEach((h, i) => {
+      const g = (h[col] || '').toLowerCase(), c = lg === 'ru' ? (C[h[0]] || '').toLowerCase() : '';
+      if (((SW[h[0]] || {})[lg] || '').split(' ').includes(ql)) hits.push([i, -2]);
+      else if (g.includes(ql)) hits.push([i, sole.test(g) ? -2 : full.test(g) ? -1 : wb.test(g) ? 0 : 1]);
+      else if (c.includes(ql)) hits.push([i, wb.test(c) ? 2 : 3]);
+    });
+    const byUse = (a, b) => a[1] - b[1] || X.h[b[0]][6] - X.h[a[0]][6];
     const rx = lexTranslit(q);
     if (rx) {                                     // Latin transliteration: oikos, logos, lego, theos …
       const full = new RegExp('^' + rx + '$'), pre = new RegExp('^' + rx), ex = [], pr = [];
       X.p.forEach((h, i) => { if (full.test(h)) ex.push(i); else if (pre.test(h)) pr.push(i); });
       const bc = (a, b) => X.h[b][6] - X.h[a][6];
       ex.sort(bc).forEach(add);
-      for (const f in X.f) if (full.test(f)) X.f[f].forEach(add);
-      pr.sort(bc).slice(0, 60).forEach(add);
+      const en = hits.filter(x => x[1] === -2).sort(byUse).map(([i]) => i), fm = [];
+      for (const f in X.f) if (full.test(f)) fm.push(...X.f[f]);
+      en.forEach(add);                            // an English word (cat, sun, ant) before the Greek words that only begin with these letters (κατά, συν-, ἀντι-)
+      fm.forEach(add);
+      pr.sort(bc).slice(0, 40).forEach(add);
     }
-    // meaning search: the script of the query decides the language (Cyrillic -> Russian + Cherny, Georgian -> Georgian, Latin -> English)
-    const ql = q.toLowerCase().trim(), hits = [];
-    const lg = /[\u0400-\u04FF]/.test(ql) ? 'ru' : /[\u10A0-\u10FF]/.test(ql) ? 'ka' : 'en';
-    const col = lg === 'ru' ? 4 : lg === 'ka' ? 5 : 3, C = CHDX || {};
-    const full = new RegExp('(^|[^\\p{L}])' + ql.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}])', 'u');   // the whole word first: «храбро» before «храбрость»
-    const wb = new RegExp('(^|[^\\p{L}])' + ql.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'u');
-    X.h.forEach((h, i) => {
-      const g = (h[col] || '').toLowerCase(), c = lg === 'ru' ? (C[h[0]] || '').toLowerCase() : '';
-      if (g.includes(ql)) hits.push([i, full.test(g) ? -1 : wb.test(g) ? 0 : 1]);
-      else if (c.includes(ql)) hits.push([i, wb.test(c) ? 2 : 3]);
-    });
     if (hits.filter(([i]) => !(X.a || {})[X.h[i][0]]).length < 8 && ql.length >= 5) {     // adverbs of adjectives do not count, so that «храбро» still leads to ἀνδρεῖος; убить -> уби(вать), kill -> kil(l)…: also try the stem
       const st = ql.slice(0, -2);
       X.h.forEach((h, i) => { const g = (h[col] || '').toLowerCase(); if (!g.includes(ql) && g.includes(st)) hits.push([i, 4]); });
     }
-    hits.sort((a, b) => a[1] - b[1] || X.h[b[0]][6] - X.h[a[0]][6]).slice(0, 60).forEach(([i]) => add(i));
+    hits.sort(byUse).slice(0, 60).forEach(([i]) => add(i));
   }
   return out.slice(0, 60);
 }
@@ -1825,6 +1832,14 @@ function lexKin(X, lem) {
   if (vf || vt.length) return (vf ? kin(VK[0], [vf]) : '') + (vt.length ? kin(VK[1], vt) : '');
   return (from ? `<p class="lexs lexkin"><span class="pth">${esc(K[0])}:</span> ${a(from)}</p>` : '') + (to.length ? `<p class="lexs lexkin"><span class="pth">${esc(K[1])}:</span> ${to.map(a).join('; ')}</p>` : '');
 }
+// an additional entry (X.x, tools/lexicon_extra.tsv): what is to be known of the word, whence the entry comes, and that the Georgian waits for a native speaker
+const LEXADD = { ru: ['Дополнительная статья', 'Источники'], en: ['Additional entry', 'Sources'], ka: ['დამატებითი სტატია', 'წყაროები'] };
+function lexExtra(X, hd) {
+  const x = (X.x || {})[hd]; if (!x) return '';
+  const K = LEXADD[S.lang] || LEXADD.en, nt = x.note[S.lang === 'ru' ? 1 : S.lang === 'ka' ? 2 : 0];
+  return `<p class="lexs"><span class="pth">${esc(K[0])}:</span> ${itl(nt)}</p><p class="lexs"><span class="pth">${esc(K[1])}:</span> ${itl(x.src)}</p>` +
+    (S.lang === 'ka' && x.ka === 'ai' ? '<p class="lexs">ქართული ფორმულირება ხელოვნური ინტელექტისაა და მშობლიური ენის მცოდნის შემოწმებას საჭიროებს.</p>' : '');
+}
 function lexEntry(X, i) {
   const h = X.h[i], hd = h[0], X0 = LEXT[S.lang] || LEXT.en, lg = S.lang;
   const lem = (X.v || {})[hd] || hd, vv = lem !== hd ? 'm' : Object.values(X.v || {}).includes(hd) ? 'a' : '';   // διαλέγομαι: dictionaries, government and table stand under διαλέγω
@@ -1832,7 +1847,7 @@ function lexEntry(X, i) {
   $('lent').innerHTML = `<article class="lexe">
     <h2 lang="grc">${esc(h[1] || hd)}</h2>
     <p class="lexm">${pos ? `<span class="lexpos">${esc(pos)}</span> · ` : ''}${esc(X0.times(h[6]))}</p>
-    ${lexGloss(h) ? `<p class="lexg">${esc(lexGloss(h))}</p>` : ''}${lexKin(X, hd)}<div id="lsen"></div>
+    ${lexGloss(h) ? `<p class="lexg">${esc(lexGloss(h))}</p>` : ''}${lexKin(X, hd)}${lexExtra(X, hd)}<div id="lsen"></div>
     <div id="lchd"></div><div id="lwsm" class="lexs"></div><div id="lkrs" class="lexs"></div><div id="llsj"></div><div id="lnoun"></div><div id="lgov"></div><div id="lex"></div></article>`;
   if (h[2] === 'adjective' || h[2] === 'adverb' || /pronoun/.test(h[2] || '')) Promise.all([loadAdjPro(lem), loadDegs()]).then(([{ a, pron }, G]) => {
     const dg = !pron && (G.deg[lem] || G.adv[lem]); if (!a && !dg || h[2] === 'adverb' && !dg || !$('lnoun')) return;
