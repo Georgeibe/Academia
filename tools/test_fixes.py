@@ -237,5 +237,31 @@ try:
     w('data/preps.json', {'ἐπί': {'g': 1, 'd': 1, 'a': 1}})
     for name, tsv in (('#0', 'demo|1.1|ἐπὶ#0|g\n'), ('#-1', 'demo|1.1|ἐπὶ#-1|g\n'), ('a number too high', 'demo|1.1|ἐπὶ#2|g\n'), ('two lines for one word', 'demo|1.1|ἐπὶ#1|g\ndemo|1.1|ἐπὶ#1|a\n')):
         w('data/demo.json', text([], 'ἐπὶ β')); was = raw('demo'); w('tools/prep_case_fixes.tsv', tsv); rc, out = tool('prep_cases.py'); ok(f'F25 prep_cases.py: {name} → stops, nothing written', rc != 0 and raw('demo') == was and 'Traceback' not in out, out)
+    # F26 EDITORIAL §17: a correction of a historical translation under §17 needs its line in tr_editions.tsv and a note in three languages (owner, 25 Dec 2026)
+    F26 = tempfile.mkdtemp(prefix='f26_')
+    def f26(ed, notes, reason='EDITORIAL §17: error of the translator corrected', old='he himself and Antisthenes and the rest', new='he himself and Aristoteles and the rest'):
+        for rel, x in (('data/parmenides.json', json.dumps({'id': 'parmenides', 'tr': {'en': {'136e': 'Zeno said, he himself and Antisthenes and the rest.'}}}, ensure_ascii=False)), ('tools/tr_editions.tsv', ed), ('tools/tr_notes.tsv', notes), ('tools/tr_typos.tsv', '')):
+            q = os.path.join(F26, rel); os.makedirs(os.path.dirname(q), exist_ok=True); open(q, 'w', encoding='utf8').write(x)
+        open(os.path.join(F26, 'l.tsv'), 'w', encoding='utf8').write(f'parmenides|en|136e\t{old}\t{new}\t{reason}\n')
+        r = subprocess.run([sys.executable, os.path.join(here, 'tr_fix.py'), os.path.join(F26, 'l.tsv')], capture_output=True, text=True, env=dict(os.environ, ANAGNOSIS_ROOT=F26))
+        return r.returncode, r.stdout + r.stderr, json.load(open(os.path.join(F26, 'data/parmenides.json'), encoding='utf8'))['tr']['en']['136e'], open(os.path.join(F26, 'tools/tr_typos.tsv'), encoding='utf8').read()
+    ED = ['parmenides', 'en', '136e', 'H. N. Fowler', 'Plato VI, 1926: "he himself and Antisthenes and the rest", p. 235, scan_id n248', 'none', 'Antisthenes', 'Aristoteles (corrected)', 'error of the translator; editorial correction of Anagnosis', 'corrected, with a note; owner, 25 December 2026', 'the Greek has τὸν Ἀριστοτέλη, and the translator names him Aristoteles elsewhere']
+    NOTE = 'parmenides|136e|en|Editorial note: the first edition prints Antisthenes; corrected.|Редакционное примечание: в первом издании Antisthenes; исправлено.|სარედაქციო შენიშვნა: პირველ გამოცემაში Antisthenes; შესწორებულია.\n'
+    def ed(ch=None): r = list(ED); [r.__setitem__(i, v) for i, v in (ch or {}).items()]; return '|'.join(r) + '\n'
+    rc, out, txt, log = f26(ed(), NOTE); ok('F26 §17: a complete line and a note in three languages → corrected and logged', rc == 0 and 'Aristoteles' in txt and 'EDITORIAL §17' in log, out)
+    for name, e_, n_ in (('no line in tr_editions.tsv', '', NOTE), ('no reading of the first edition quoted', ed({4: 'Plato VI, 1926: p. 235, scan_id n248'}), NOTE),
+                         ('no year of the first edition', ed({4: 'Plato VI: "he himself and Antisthenes and the rest", p. 235, scan_id n248'}), NOTE),
+                         ('no page', ed({4: 'Plato VI, 1926: "he himself and Antisthenes and the rest", scan_id n248'}), NOTE),
+                         ('no scan leaf', ed({4: 'Plato VI, 1926: "he himself and Antisthenes and the rest", p. 235'}), NOTE),
+                         ('the site is to show another reading', ed({7: 'Aristotle'}), NOTE), ('no class of §17.3', ed({8: 'a slip'}), NOTE),
+                         ('no decision', ed({9: ''}), NOTE), ('no ground', ed({10: ''}), NOTE), ('no decision of the owner', ed({9: 'corrected, with a note'}), NOTE),
+                         ('no note to the reader', ed(), ''), ('the note lacks Georgian', ed(), NOTE.rsplit('|', 1)[0] + '|\n'), ('the note lacks Russian', ed(), NOTE.replace('Редакционное примечание: в первом издании Antisthenes; исправлено.', ''))):
+        rc, out, txt, log = f26(e_, n_); ok(f'F26 §17 refused: {name} → nothing written', rc != 0 and 'Antisthenes' in txt and not log.strip() and 'EDITORIAL §17: missing' in out, out)
+    rc, out, txt, log = f26('', '', reason='print: Plato VI, 1926, p. 235'); ok('F26 a fault of the digital copy (reason print:) needs no §17 line', rc == 0 and 'Aristoteles' in txt, out)
+    rc, out, txt, log = f26('', '', reason='editorial: better'); ok('F26 a historical translation: another reason → refused', rc != 0 and 'Antisthenes' in txt, out)
+    shutil.rmtree(F26, ignore_errors=True)
+    import tr_fix as TF
+    for t_, s_, o_, n_ in (('parmenides', '136e', 'he himself and Antisthenes and the rest', 'he himself and Aristoteles and the rest'), ('phaedo', '99a', 'For, by the Dog, I fancy', 'For, by Dog, I fancy')):
+        ok(f'F26 the real register: {t_} {s_} complete under §17', TF.editorial(t_, 'en', s_, o_, n_, os.path.dirname(here)) == [], TF.editorial(t_, 'en', s_, o_, n_, os.path.dirname(here)))
 finally: shutil.rmtree(T, ignore_errors=True)
 print(f'tool fixes: {"FAIL" if fails else "ok"} ({N[0]} cases)'); [print('  FAIL', f) for f in fails]; sys.exit(1 if fails else 0)
