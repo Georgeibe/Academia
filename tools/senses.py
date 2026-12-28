@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The meaning of a word chosen for each place, apart from its parse: tools/senses.tsv (the senses of a lemma) and tools/sense_uses.tsv (which one stands where) give data/senses.json for js/app.js.
 Now: names with two bearers. A verb whose meaning does not follow its voice (πείθω, ἄρχω) goes the same way: its senses here, every place read; the rule by voice (tools/voice_heads.tsv) must not hold the same lemma.
-A set of answers of two readers is kept in tools/stages/sense_uses/SET (rN.ans.tsv: id, code, sure, ground; files.tsv). `--write` makes sense_uses.tsv from them: a doubled, incomplete or unknown answer stops it; where the readers differ or one is unsure the place gets `?` and the card shows the short meaning of the lemma, which names all senses.
+A set of answers of two readers is kept in tools/stages/sense_uses/SET (rN.ans.tsv: id, code, sure, ground; sheet.md: the sentences as they were given to the readers; files.tsv). An answer counts only while the text shows the very sentence that was read; another word in it, and the place is read again (new sheet, new answers). `--write` makes sense_uses.tsv from them: a doubled, incomplete or unknown answer stops it; where the readers differ or one is unsure the place gets `?`: the card shows the short meaning of the lemma, says that the sense here is not established, and names all of them, first the one both readers held to be likelier.
 usage: senses.py [--write]      exit 1 on a fault"""
 import collections, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import echo_uses as e, infinitives as inf, voice_uses as v
@@ -26,6 +26,16 @@ def places(D, S):
         if k not in SHEET: SHEET[k] = (d, e.sheet(t, d, lambda j: d['L'][d['W'][j][1]][0] in S, True, 30, 25))
         for i, a, j, line in SHEET[k][1]: out[i] = (d['L'][d['W'][j][1]][0], t, i[len(t) + 1:].rsplit('.', 1)[0], j)
     return out
+def shown(folder):
+    """{id: sentence} of the sheet the readers of a set had, kept as it was given to them (sheet.md: a line ### id, then the sentence); faults"""
+    q = os.path.join(folder, 'sheet.md')
+    if not os.path.exists(q): return {}, [('no sheet kept', os.path.basename(folder))]
+    B = [b.split('\n') for b in open(q, encoding='utf8').read().strip().split('\n\n')]; out = {}; bad = []
+    for b in B:
+        if len(b) != 2 or not b[0].startswith('### '): bad.append(('unreadable sheet', b[0])); continue
+        if b[0][4:] in out: bad.append(('twice on the sheet', b[0][4:]))
+        out[b[0][4:]] = b[1]
+    return out, bad
 def answers(folder):
     A = collections.defaultdict(dict); now, bad = e.kept(folder)
     for f in sorted(now):
@@ -39,14 +49,17 @@ def answers(folder):
             else: A[m[1]][r[0]] = r[1:]
     return A, bad
 def made(D, S, folder=HERE):
-    out, bad, P = [], [], places(D, S); A = {}
+    out, bad, P = [], [], places(D, S); A = {}; READ = {}
     for s in sorted(os.listdir(folder)):
-        B, b = answers(os.path.join(folder, s)); bad += b
+        B, b = answers(os.path.join(folder, s)); bad += b; T, b = shown(os.path.join(folder, s)); bad += b; READ.update(T)
         if set(B) != {'1', '2'}: bad.append(('two readers are needed', s)); continue
         for i in sorted(set(B['1']) | set(B['2'])):
             if i in A: bad.append(('in two sets', i))
             A[i] = (B['1'].get(i), B['2'].get(i))
+    now = {i: line for d, Q in SHEET.values() if any(d is z for z in D.values()) for i, a, j, line in Q}
     for i, (lem, t, s, j) in P.items():
+        if i in A and i not in READ: bad.append(('not on the sheet', i))
+        elif i in A and READ[i] != now[i]: bad.append(('the context is not the one that was read', i, READ[i], now[i]))
         x, y = A.get(i) or (None, None)
         if not x or not y: bad.append(('not read by two', i))
         elif {x[0], y[0]} - set(S[lem]): bad.append(('no such sense', i, x[0], y[0]))
@@ -64,6 +77,10 @@ def data(rows, D, S):
         if k in seen: bad.append(('twice', *r[:5]))
         seen.add(k)
         if r[4] != '?': x[r[1]][n] = r[4]
+        else:          # the card says that it is open: ?T both readers held T likelier, ?CT they were apart
+            m = re.match(r'open: ([A-Z]), ([A-Z]):', r[5])
+            if not m or {m[1], m[2]} - set(S[r[0]]): bad.append(('an open place without the answers of the readers', *r[:5])); continue
+            x[r[1]][n] = '?' + ''.join(sorted({m[1], m[2]}))
     return {'s': S, 'x': {t: dict(sorted(q.items(), key=lambda z: int(z[0]))) for t, q in x.items()}}, bad + [('a place without a sense', *k) for k in P if k not in {tuple(r[:4]) for r in rows}]
 if __name__ == '__main__':
     D = {t: inf.data(t) for t in v.TEXTS}; S = senses(); W, bad = made(D, S)

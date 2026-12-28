@@ -44,6 +44,10 @@ def en_parse(tag, lem):
         return [a, a.replace('middle/passive', 'middle'), a.replace('middle/passive', 'passive')]
     cat = CAT[lem].most_common(1)[0][0] if CAT.get(lem) else POS.get(pos, 'particle')
     if cat == 'verb': cat = 'adjective'
+    # the commonest part of speech of the lemma must fit the form: πρώτῃ is no adverb because πρῶτον often is one, εὐπετέως no adjective
+    fixed = ('adverb', 'conjunction', 'preposition', 'particle', 'interjection')
+    if cng() and cat in fixed: cat = next((c for c, _ in CAT[lem].most_common() if c not in fixed and c != 'verb'), POS.get(pos, 'adjective'))
+    elif pos == 'd' and not cng() and cat not in fixed: cat = 'adverb'
     deg = ' (comparative)' if t[8] == 'c' else ' (superlative)' if t[8] == 's' else ''
     if cat in ('adverb', 'conjunction', 'preposition', 'particle', 'interjection'): return [cat + deg, cat]
     c = cng()

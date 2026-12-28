@@ -383,6 +383,8 @@ table.vbt .art,.adjt .art{opacity:.6;font-style:normal}
 /* main dictionary entry of a morphological lemma (εἶμι forms → ἔρχομαι verbs) */
 .mainent { font-size: .9em; margin: .3em 0 .2em; }
 .mainent a { color: inherit; font-weight: 600; }
+.mainent .vopen { border-left: 3px solid currentColor; padding-left: .6em; }
+.mainent .vopen ul { margin: .2em 0 0; padding-left: 1.2em; }
 .mainent .men { color: inherit; opacity: .78; font-size: .92em; margin-top: .2em; }
 .syn .synnote{font-size:.85em;color:var(--mut,#7a6a55);margin:-4px 0 8px}
 /* participles: declension tables (js/ptc.js) and the Participia summary */

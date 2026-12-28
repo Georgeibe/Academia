@@ -350,13 +350,15 @@ const loadVox = () => VOXP || (VOXP = Promise.all(['voice', 'senses'].map(f => f
 const voxOf = (lem, parse, id) => {
   const q = SNS.s[lem]; if (q) { const v = (SNS.x[D && D.f] || {})[id]; return q[v] ? { v, w: q[v], t: q[v][4], o: Object.keys(q).filter(k => k !== v).map(k => ({ w: q[k], t: q[k][4] })), k: 1 } : null; }
   const v = VOX[lem] && (/\bactive\b/.test(parse) ? 'a' : /middle|passive/.test(parse) ? 'm' : ''), u = v === 'a' ? 'm' : 'a'; return v ? { v, w: VOX[lem][v], t: v, o: [{ w: VOX[lem][u], t: u }] } : null; };
+// a place the readers left open: { p: the senses they named, likelier first when it is one, all: every sense }
+const senseOpen = (lem, id) => { const q = SNS.s[lem], v = q && (SNS.x[D && D.f] || {})[id]; if (!v || v[0] !== '?') return null; const a = v.slice(1).split('').filter(k => q[k]); return { one: a.length === 1, all: [...a, ...Object.keys(q).filter(k => !a.includes(k))].map(k => q[k]) }; };
 const voxAt = i => { const w = D.W[i]; return voxOf(D.L[w[1]][0], D.P[w[2]][0], i + 1); };
 const voxN = (l, v) => D.W.reduce((n, w, i) => n + (w[1] === l && (voxAt(i) || {}).v === v ? 1 : 0), 0);   // how often the text has this word
 const voxGl = w => { const g = glossLang(); return g === 'ru' ? w[2] : g === 'ka' ? w[3] : w[1]; };
 const VOXT = {
-  en: { m: 'Middle (deponent) of', a: 'Active; the middle is a word of its own:', p: 'Aorist passive in form, not in meaning.', l: ['Middle of', 'Middle, a word of its own'], n: 'Another bearer of the name:', s: 'In another sense:' },
-  ru: { m: 'Средний (отложительный) залог глагола', a: 'Действительный залог; средний — отдельное слово:', p: 'Аорист страдательный по форме, но не по значению.', l: ['Средний залог глагола', 'Средний залог, отдельное слово'], n: 'Другое лицо с этим именем:', s: 'В другом значении:' },
-  ka: { m: 'საშუალი (დეპონენტური) გვარი ზმნისა', a: 'მოქმედებითი გვარი; საშუალი ცალკე სიტყვაა:', p: 'ფორმით ვნებითი აორისტი, მნიშვნელობით — არა.', l: ['საშუალი გვარი ზმნისა', 'საშუალი გვარი, ცალკე სიტყვა'], n: 'ამ სახელის სხვა მატარებელი:', s: 'სხვა მნიშვნელობით:' } };
+  en: { on: 'Which bearer of the name is meant here is not established; possible:', os: 'The sense at this place is not established; possible:', ol: 'more likely', m: 'Middle (deponent) of', a: 'Active; the middle is a word of its own:', p: 'Aorist passive in form, not in meaning.', l: ['Middle of', 'Middle, a word of its own'], n: 'Another bearer of the name:', s: 'In another sense:' },
+  ru: { on: 'Кто из носителей имени здесь имеется в виду, не установлено; возможны:', os: 'Значение в этом месте не установлено; возможны:', ol: 'вероятнее', m: 'Средний (отложительный) залог глагола', a: 'Действительный залог; средний — отдельное слово:', p: 'Аорист страдательный по форме, но не по значению.', l: ['Средний залог глагола', 'Средний залог, отдельное слово'], n: 'Другое лицо с этим именем:', s: 'В другом значении:' },
+  ka: { on: 'აქ სახელის რომელი მატარებელი იგულისხმება, დაუდგენელია; შესაძლოა:', os: 'მნიშვნელობა ამ ადგილას დაუდგენელია; შესაძლოა:', ol: 'უფრო სავარაუდოა', m: 'საშუალი (დეპონენტური) გვარი ზმნისა', a: 'მოქმედებითი გვარი; საშუალი ცალკე სიტყვაა:', p: 'ფორმით ვნებითი აორისტი, მნიშვნელობით — არა.', l: ['საშუალი გვარი ზმნისა', 'საშუალი გვარი, ცალკე სიტყვა'], n: 'ამ სახელის სხვა მატარებელი:', s: 'სხვა მნიშვნელობით:' } };
 // the groups of the table that belong to one of the two words: the active ones, or middle and passive together (διαλέξομαι, διελέχθην, διείλεγμαι)
 const VOXV = new WeakMap();
 function voxTable(V, v) {
@@ -796,7 +798,7 @@ function show(id, count = true) {
   if (count) { VIEWS[L[0]] = (VIEWS[L[0]] || 0) + 1; try { localStorage.setItem('anagnosis_views', JSON.stringify(VIEWS)); } catch (e) {} }
   $('cnt').innerHTML = `${esc(t().times(vox ? voxN(w[1], vox.v) : L[5]))}<span class="seen">${esc((SEEN[S.lang] || SEEN.en)(VIEWS[L[0]] || 0))}</span>`;
   $('gl').textContent = vox ? voxGl(vox.w) : gloss(L);
-  mainInfo(L); voxInfo(vox, P[0]);
+  mainInfo(L); voxInfo(vox, P[0], senseOpen(L[0], id));
   $('ps').textContent = S.lang === 'ru' ? P[1] : S.lang === 'ka' ? (P[2] || P[0]) : P[0];
   provInfo(id); altInfo(id);
   if (L[0] === 'G' || L[0] === 'Gv') { $('ps').textContent = ''; $('alts').hidden = true; }   // the sign of a gap is no word: no part of speech, no other analyses
@@ -826,9 +828,10 @@ const MAINT = {
   ru: { h: 'Основная словарная статья', eimi: 'Форма глагола εἶμι «идти» (морфологическая лемма). В аттической прозе изъявительное наклонение настоящего времени εἶμι обычно имеет значение будущего; в сослагательном — всегда будущее; в желательном, инфинитиве и причастии — настоящее или будущее (Smyth 1880).' },
   en: { h: 'Main dictionary entry', eimi: 'A form of εἶμι “go” (morphological lemma). In Attic prose the present indicative of εἶμι is regularly future; the subjunctive always future; optative, infinitive and participle either present or future (Smyth 1880).' },
   ka: { h: 'ძირითადი ლექსიკონური სტატია', eimi: 'ზმნა εἶμι «სვლის» ფორმა (მორფოლოგიური ლემა). ატიკურ პროზაში εἶμι-ის აწმყოს თხრობითი კილო ჩვეულებრივ მომავლის მნიშვნელობისაა; კავშირებითი — ყოველთვის მომავალი; ნატვრითი, ინფინიტივი და მიმღეობა — აწმყო ან მომავალი (Smyth 1880).' } };
-function voxInfo(x, parse) {
-  const el = $('voxi'); if (!el) return; el.hidden = !x; if (!x) { el.innerHTML = ''; return; }
+function voxInfo(x, parse, open) {
+  const el = $('voxi'); if (!el) return; el.hidden = !x && !open; if (el.hidden) { el.innerHTML = ''; return; }
   const X = VOXT[S.lang] || VOXT.en;
+  if (!x) { const nm = open.all.every(q => q[4] === '-'); el.innerHTML = `<div class="vopen"><span class="pth">${esc(nm ? X.on : X.os)}</span><ul>${open.all.map((q, i) => `<li>${esc(voxGl(q))}${open.one && !i ? ` <i>(${esc(X.ol)})</i>` : ''}</li>`).join('')}</ul></div>`; return; }
   const lab = !x.k ? X[x.v] : x.t === '-' ? X.n : X.s, link = q => x.t === '-' ? '' : `<a href="#lexicon/${encodeURIComponent(q.w[0])}" lang="grc">${esc(q.w[0])}</a> — `;
   el.innerHTML = `<span class="pth">${esc(lab)}</span> ${x.o.map(q => link(q) + esc(voxGl(q.w))).join('; ')}` + (!x.k && x.t === 'm' && /aorist passive/.test(parse) ? `<div class="men">${esc(X.p)}</div>` : '');
 }

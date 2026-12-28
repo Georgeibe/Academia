@@ -186,12 +186,17 @@ async def senses_by_place(pg, F):
     G = {'ru': ('рапсод', 'иониец', 'ассириец', 'персидский', 'Кирен', 'фессалиец', 'муз', 'Афродит'), 'en': ('rhapsode', 'an Ionian', 'Assyrian', 'Persian', 'Cyrene', 'Thessalian', 'Muses', 'Aphrodite'), 'ka': ('რაფსოდი', 'იონიელი', 'ასურელი', 'სპარსელი', 'კირენელი', 'თესალიელი', 'მუზა', 'აფროდიტე')}
     for lang, (rh, io, assy, pers, cyr, thes, muse, aphr) in G.items():
         await pg.goto(BASE); await pg.wait_for_selector(f'.lang button[data-lang={lang}]', timeout=10000); await pg.locator(f'.lang button[data-lang={lang}]').click()
-        for route, word, yes, no in (('#ion-535', 'Ἴων', rh, io), ('#psymposium-220', 'Ἰώνων', io, rh), ('#cyropaedia-5-2', 'Γωβρύας', assy, pers), ('#anabasis-1-7', 'Γωβρύας', pers, assy), ('#memorabilia-2-1', 'Ἀρίστιππος', cyr, thes), ('#phaedo-59', 'Ἀρίστιππος', cyr, thes), ('#meno-70', 'Ἀρίστιππος', thes, cyr), ('#phaedrus-259', 'Οὐρανίᾳ', muse, aphr), ('#psymposium-187', 'Οὐρανίας', muse, aphr), ('#psymposium-181', 'Οὐρανίας', aphr, muse), ('#white-62', 'Ἀρίστιππος', cyr, None)):
+        for route, word, yes, no in (('#ion-535', 'Ἴων', rh, io), ('#psymposium-220', 'Ἰώνων', io, rh), ('#cyropaedia-5-2', 'Γωβρύας', assy, pers), ('#anabasis-1-7', 'Γωβρύας', pers, assy), ('#memorabilia-2-1', 'Ἀρίστιππος', cyr, thes), ('#phaedo-59', 'Ἀρίστιππος', cyr, thes), ('#meno-70', 'Ἀρίστιππος', thes, cyr), ('#phaedrus-259', 'Οὐρανίᾳ', muse, aphr), ('#psymposium-187', 'Οὐρανίας', muse, aphr), ('#psymposium-181', 'Οὐρανίας', aphr, muse)):
             await pg.goto(BASE + route); await pg.wait_for_selector('#text .w')
             if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
             await pg.wait_for_timeout(250); gl = await pg.locator('#gl').inner_text(); vi = pg.locator('#voxi'); other = await vi.inner_text() if await vi.is_visible() else ''
             if yes not in gl or (no and (no in gl or no not in other)) or (no is None and other): F(f'{lang} {route} {word}: {gl!r}, other: {other!r}')
             await pg.keyboard.press('Escape')
+        # White 62.3: the sentence does not say who it is: the card says so, names both, the likelier first
+        await pg.goto(BASE + '#white-62'); await pg.wait_for_selector('#text .w'); ok_ = await click_word(pg, 'Ἀρίστιππος'); await pg.wait_for_timeout(250); vi = pg.locator('#voxi'); t_ = await vi.inner_text() if await vi.is_visible() else ''
+        open_, likely = {'ru': ('не установлено', 'вероятнее'), 'en': ('not established', 'more likely'), 'ka': ('დაუდგენელია', 'უფრო სავარაუდოა')}[lang]
+        if not ok_ or open_ not in t_ or likely not in t_ or cyr not in t_ or thes not in t_ or t_.index(thes) > t_.index(cyr) or await pg.locator('#voxi .vopen').count() != 1: F(f'{lang} White 62.3: the open place is not shown as open: {t_!r}')
+        await pg.keyboard.press('Escape')
         await pg.goto(BASE + '#lexicon/Γωβρύας')
         try: await pg.wait_for_function("document.querySelectorAll('#lsen li').length === 2", timeout=6000)
         except Exception: F(f'lexicon ({lang}): Γωβρύας has no two bearers')
@@ -201,6 +206,13 @@ async def senses_by_place(pg, F):
         if not await click_word(pg, word): F(f'{route}: {word} not found'); continue
         await pg.wait_for_timeout(200)
         if await pg.locator('#lem').inner_text() != head: F(f"{word}: {await pg.locator('#lem').inner_text()!r}, expected {head!r}")
+    # the handouts have the cards of today: the word by its voice, both bearers of a name, the variant of a name
+    for route, word, head, gl_ in (('#syntax/causal', 'διαλέγεσθαι', 'διαλέγομαι', ('converse',)), ('#syntax/an', 'Γωβρύας', 'Γωβρύας', ('Assyrian', 'Persian')), ('#syntax/gen_mat', 'φοίνικος', 'φοῖνιξ, ικος, ὁ', ())):
+        await pg.goto(BASE + route); await pg.wait_for_selector('.exs .w', timeout=8000); q = pg.locator('.exs .w', has_text=word).first
+        if not await q.count(): F(f'{route}: {word} not found'); continue
+        await q.click(); await pg.wait_for_timeout(300); lm, gl = await pg.locator('#lem').inner_text(), await pg.locator('#gl').inner_text()
+        if lm.split(',')[0] != head.split(',')[0] or ('ῖκος' in lm) or any(x not in gl for x in gl_): F(f'{route} {word}: {lm!r} {gl!r}')
+        await pg.keyboard.press('Escape')
     # one passive form with the sense of the active and the whole table, the next with that of the middle
     c2 = await pg.context.browser.new_context(); p2 = await c2.new_page()
     async def made(r): await r.fulfill(status=200, content_type='application/json', body=json.dumps({'s': {'πείθω': {'P': ['πείθω', 'PERSUADE', 'x', 'x', '*'], 'O': ['πείθομαι', 'OBEY', 'x', 'x', 'm']}}, 'x': {'crito': {str(a): 'P', str(b): 'O'}}}))

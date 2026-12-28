@@ -86,7 +86,8 @@ paradigm of διαλέγομαι on the card, two linked headwords in the lexico
 after every form of it has been read (`tools/voice_uses.py`); the candidates: `tools/stages/pending/voice_candidates.tsv`.
 
 **The voice decides only for διαλέγω** (owner, 28 December 2026). That its voice and its meaning never part was found by reading its 248 places and holds for no other verb: ἐπείσθην can be "was persuaded" or "obeyed", ἄρχεσθαι "begin" or "be ruled".
-For every other verb the meaning is chosen for the single place, whatever the parse says: senses in `tools/senses.tsv`, the sense of each place in `tools/sense_uses.tsv` (two readers; `?` where it stays open), `tools/senses.py`. A lemma stands in one of the two tables only.
+For every other verb the meaning is chosen for the single place, whatever the parse says: senses in `tools/senses.tsv`, the sense of each place in `tools/sense_uses.tsv` (two readers; `?` where it stays open), `tools/senses.py`. A lemma stands in one of the two tables only. A place that stays open is shown as open: the card says that the bearer or the sense is not established here and names all of them, the one that both readers held to be likelier first (White 62.3 Ἀρίστιππος; the vocabulary of the book itself, White 1896, p. 9, has only "Aristippus"). An answer holds only for the sentence that was read: the sheet of the readers is kept, and `tools/senses.py` refuses the answer when the sentence in the text is no longer the same.
+**Σεύθης** is Севт in cards, lexicon and our own translations, with «Севф» named as a variant on the card (owner, 28 December 2026); historical translators keep their own form.
 Two bearers of one name are told apart in the same way (Γωβρύας of the Cyropaedia and of the Anabasis); the name is never given its bearer by the title of the text alone.
 
 ## 6. After any change

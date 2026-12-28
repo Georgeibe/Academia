@@ -97,6 +97,12 @@ for i, h in H.items():
             if len(r) != len(ws): F(f'{tag}: {len(ws)} words but {len(r)} roles')
             bad = [x for x in r if x not in ROLES]
             if bad: F(f'{tag}: unknown roles {bad}')
+            # a part of speech that the form cannot have: a declined adjective called adverb (πρώτης), an adverb in -ως called adjective without a case
+            for j in wi:
+                if j is None or not (0 <= j < len(W)): continue
+                w_, l_, pe = base(W[j][0]), L[W[j][1]], P[W[j][2]][0]
+                if pe.split(' (')[0] in ('adverb', 'particle', 'conjunction', 'preposition') and l_[2] == 'adjective' and re.search(r'(ηι|ης|ος|ου|ους|ων|ην|ας|αις|οις|ησι|οισι)$', w_.replace('ῃ', 'ηι')): F(f'{tag}: "{W[j][0]}" ({l_[1]}) is called {pe}')
+                if pe in ('adjective', 'noun', 'adjective (comparative)', 'adjective (superlative)'): F(f'{tag}: "{W[j][0]}" ({l_[1]}) is called {pe} without a case')
             # verbs: a finite verb card should not be tagged as a noun role, and vice versa (consistency of manual roles and morphology)
             for q, (w, j) in enumerate(zip(ws, wi)):
                 if j is None or q >= len(r) or not (0 <= j < len(W)): continue

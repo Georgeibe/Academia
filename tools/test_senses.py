@@ -30,6 +30,33 @@ w, x = spoilt('unsure', put(2, '0')); ok('an unsure answer leaves the place open
 ok('noticed: a place without a sense', s.data(U[1:], D, S)[1]); ok('noticed: a sense the lemma does not have', s.data([[*U[0][:4], 'Z', 'x'], *U[1:]], D, S)[1]); ok('noticed: twice', s.data([U[0], *U], D, S)[1]); ok('noticed: twice, the first line open', s.data([[*U[0][:4], '?', 'x'], *U], D, S)[1])
 try: s.senses([['διαλέγω', 'A', 'x', 'x', 'x', 'x', 'a', 'x']]); ok('a lemma with a rule by voice too is refused', False)
 except SystemExit: ok('a lemma with a rule by voice too is refused', True)
+# the sheet the readers had is kept, and an answer counts only for the sentence it was given for
+def sheet(change, listed=True):
+    """made() on a copy of the answers whose sheet.md is changed"""
+    with tempfile.TemporaryDirectory() as tmp:
+        h = os.path.join(tmp, 'a'); shutil.copytree(s.HERE, h); o = os.path.join(h, 'names'); q = os.path.join(o, 'sheet.md'); L = change(open(q, encoding='utf8').read().rstrip('\n').split('\n\n'))
+        open(q, 'w', encoding='utf8').write('\n\n'.join(L) + '\n') if L is not None else os.remove(q)
+        if listed: open(os.path.join(o, 'files.tsv'), 'w', encoding='utf8').write(''.join(f'{g}\t{s.e.digest(open(os.path.join(o, g), "rb").read())}\n' for g in sorted(os.listdir(o)) if g != 'files.tsv'))
+        return {z[0] for z in s.made(D, S, h)[1]}
+ok('the kept sheet is that of the text', sheet(lambda L: L) == set())
+ok('refused: no sheet kept', 'no sheet kept' in sheet(lambda L: None)); ok('refused: a place not on the sheet', 'not on the sheet' in sheet(lambda L: L[1:])); ok('refused: a place twice on the sheet', 'twice on the sheet' in sheet(lambda L: [L[0], *L]))
+ok('refused: a sheet changed after it was recorded', 'a kept file changed, is gone or is not in the list' in sheet(lambda L: [L[0] + ' x', *L[1:]], False))
+def context(change):
+    """made() on a text changed near the first place of the Ion: {(fault, id)}"""
+    d = copy.deepcopy(D['ion']); j = next(i for i, w in enumerate(d['W']) if d['L'][w[1]][0] == 'Ἴων'); change(d, j); return {z[:2] for z in s.made({**D, 'ion': d}, S)[1]}
+def word(d, j, new):          # the word in the list and in the printed section
+    old = d['W'][j][0]; sec = next(k for k, (a, b) in inf.sections(d).items() if a <= j < b); d['W'][j][0] = new
+    for q in d['pages']:
+        for x in q[1]:
+            if f'{q[0]}.{x[0]}' == sec: x[1] = x[1].replace(old, new, 1)
+first = next(i for i, p_ in s.places(D, S).items() if p_[1] == 'ion')
+ok('noticed: another word in the sentence of a place, the name itself unchanged', ('the context is not the one that was read', first) in context(lambda d, j: word(d, j - 1, 'ἄλλον')))
+ok('noticed: the name itself in another case', ('the context is not the one that was read', first) in context(lambda d, j: word(d, j, 'Ἴωνος')))
+far = context(lambda d, j: word(d, len(d['W']) - 1, 'ἄλλο')); ok(f'a change elsewhere in the text touches no answer: {sorted(far)[:2]}', first not in {z[1] for z in far})
+# an open place reaches the card as open, with what the readers held to be likelier; never as a sense
+o_ = [r for r in U if r[4] == '?']; X_ = [v_ for q in J['x'].values() for v_ in q.values() if v_[0] == '?']
+ok(f'open places are handed to the card: {X_}', len(X_) == len(o_) > 0 and X_ == ['?T'])
+w, x = spoilt('apart', put(1, 'T' if W[0][0] == 'Ἀρίστιππος' else 'Z')); q_ = next(v_ for v_ in s.data(w, D, S)[0]['x']['phaedo'].values()); ok(f'two readers apart: both letters, no preference: {q_}', set(q_[1:]) == {'C', 'T'} and q_[0] == '?')
 # a verb with one sense in forms of both voices, two senses in forms of one: the program takes it as it is read
 T = s.senses([['πείθω', 'P', 'πείθω', 'persuade', 'убеждать', 'x', 'a', 'made up'], ['πείθω', 'O', 'πείθομαι', 'obey', 'слушаться', 'x', 'm', 'made up']]); E = {'crito': D['crito']}; P = s.places(E, T)
 R = [[l, t, q, inf.spot(E[t], q, [j]), 'PO'[k % 2], 'made up'] for k, (l, t, q, j) in enumerate(P.values())]; K, z = s.data(R, E, T); ok(f'a verb read place by place: {len(R)}', len(R) > 9 and not z and set(K['x']['crito'].values()) == {'P', 'O'})
