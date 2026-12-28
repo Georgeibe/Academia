@@ -3685,9 +3685,9 @@
     "provenance": 9578,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "5a9c1dc6",
+   "commit": "9c414124",
    "data": {
-    "symposium.json": "aeccce12e75d"
+    "symposium.json": "113e1a51fc4e"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/symposium/A09.log",
@@ -3697,7 +3697,7 @@
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "e6e03c09110f",
+    "tools/card_read.py": "80831dc266c8",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
@@ -3707,7 +3707,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "135f8f07da04",
+   "log_sha": "edb0a71360d2",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -4023,7 +4023,7 @@
      "4.57": "025f669dd115",
      "4.58": "32477d869f05",
      "4.59": "67b4f37dde43",
-     "4.6": "2f6c6ac50b90",
+     "4.6": "3e4b210b10ad",
      "4.60": "520e3bbec014",
      "4.61": "5ab590e2c23f",
      "4.62": "0026b541c161",
@@ -4129,11 +4129,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 11129
+    "syntax": 11132
    },
-   "commit": "5a9c1dc6",
+   "commit": "9c414124",
    "data": {
-    "symposium.json": "aeccce12e75d"
+    "symposium.json": "113e1a51fc4e"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/symposium/A10.log",
@@ -4149,12 +4149,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "d9ce19608904",
+   "log_sha": "4718728ecb3a",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "c2e1e2ee5ce5",
-    "tools/role_fixes.tsv": "57101ac98e5a",
+    "tools/role_fixes.tsv": "199bd7885830",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -5440,7 +5440,7 @@
      "8.36": "409bb90ed3cb",
      "8.37": "7e3caec4bdf6",
      "8.38": "7d12463394b6",
-     "8.39": "b3ce1baeb983",
+     "8.39": "77e7aa84dac0",
      "8.4": "314d86cb9e78",
      "8.40": "059a2539ceb8",
      "8.41": "9eba850ae96d",
@@ -5548,6 +5548,7 @@
      "4.52": "0b32d1f8a019",
      "4.53": "80b3a3c98954",
      "4.54": "f47b82dad442",
+     "4.55": "1641c0efbf8e",
      "4.57": "5c6577235b08",
      "4.59": "960455074428",
      "4.6": "6d921f56d500",
@@ -5612,7 +5613,7 @@
      "8.8": "9b09f5ccd5c8",
      "9.1": "19c9eabfe1c1",
      "9.3": "6692ec339061",
-     "9.6": "4fcf77fdfb83",
+     "9.6": "54b5f78fae87",
      "9.7": "0e32957de102"
     }
    },
@@ -7515,21 +7516,21 @@
    "checked": {
     "grammar": 196
    },
-   "commit": "5a9c1dc6",
+   "commit": "9c414124",
    "counts": {
     "accepted": 230,
-    "fixed": 12,
-    "found": 242,
+    "fixed": 13,
+    "found": 243,
     "unresolved": 0
    },
    "data": {
-    "symposium.json": "aeccce12e75d"
+    "symposium.json": "113e1a51fc4e"
    },
    "date": "2026-12-28",
-   "decisions_sha": "5720a37053ac",
+   "decisions_sha": "8ae67920b1a3",
    "evidence": "tools/stages/evidence/symposium/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "d3b544c14fa5",
+   "items_sha": "323ec445456b",
    "mode": "delta",
    "producers": [
     {
@@ -7564,12 +7565,12 @@
        "sha": "339d84118a13"
       }
      },
-     "run_id": "b6be69ee9b43",
+     "run_id": "5b15763e6b50",
      "sources": {}
     }
    ],
-   "receipt_sha": "2fb41f130887",
-   "reports_confirmed": "2026-12-28T11:35:14",
+   "receipt_sha": "65c08e9c22b6",
+   "reports_confirmed": "2026-12-28T13:45:40",
    "rules": {
     "tools/token_fixes.tsv": "191e76f7ecf0"
    },
@@ -7951,7 +7952,7 @@
      "8.36": "409bb90ed3cb",
      "8.37": "7e3caec4bdf6",
      "8.38": "7d12463394b6",
-     "8.39": "b3ce1baeb983",
+     "8.39": "77e7aa84dac0",
      "8.4": "314d86cb9e78",
      "8.40": "059a2539ceb8",
      "8.41": "9eba850ae96d",

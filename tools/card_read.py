@@ -28,7 +28,7 @@ Acceptance: full 1, in part 0.5, missed 0; under 75 % the answer is refused, aft
 nothing: that word stays an open question of its section. What he says about other fields of a word with a planted error counts as said of the true card.
 Record: tools/stages/evidence/WORK/cards.read.tsv, one line per section, role and answer; lines are added, never replaced. The answer, and the sheet with the cards, marks and Greek it showed (.sheet.json.gz),
 are kept in tools/stages/evidence/WORK/cards_answers/. Lines of 7 columns are older: a hash of the cards only, no answer: shown apart as "old proof" and never counted as read.
-States: open = without a third reader's decision: an ASK, a proposal on which two readers differ, a card or mark changed since otherwise than any reader proposed, or a new item of a program · read = answer taken, proposals not yet entered in the data · corrected = every
+States: open = put off for the whole site (tools/stages/card_deferred.tsv), or without a third reader's decision: an ASK, a proposal on which two readers differ, a card or mark changed since otherwise than any reader proposed, or a new item of a program · read = answer taken, proposals not yet entered in the data · corrected = every
 proposal is entered or decided (or there was none) · confirmed = the same, and two independent readers (or the third where they differ) hold the cards as they are now. No one types a state."""
 import collections, datetime, functools, glob, gzip, hashlib, json, lzma, os, re, secrets, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import stages as s, safe_store as store
@@ -378,22 +378,24 @@ def explains(t, c, x):
     if t[0] == 'q': return y[1] == o[0] and set(o[1]) <= forms(x, y)
     return y[1] == o[0] and set(o[1]) <= T
 def settle(now, rd, new=()):
-    """the state of one section. rd: [{role, id, sha, form, x (the section as shown), props, asked: {target: [values]}}], new: open items of the programs that no reader was given"""
+    """the state of one section. rd: [{role, id, sha, form, x (the section as shown), props, asked: {target: [values]}}] in the order in which they were made, new: open items of the programs that no reader was given.
+    A decision of a third reader covers what he was asked, and what was proposed before it. Whoever proposes the same later, or a value he was not shown, has brought something new: it is open until somebody is asked about it after that"""
     same = lambda r: ([c[0] for c in r['x']['cards']] == [c[0] for c in now['cards']]) and (r['form'] != 2 or all(r['x'][y] == now[y] for y in ('greek', 'before', 'after'))); ex = lambda t, c: explains(t, c, now)
-    rd = [dict(r, t=[(t, v) for p in r['props'] for t, v in targets(p)], ch=changes(r['x'], now)) for r in rd if same(r)]; R12 = [r for r in rd if r['role'] != 'third']; R3 = [r for r in rd if r['role'] == 'third']
+    rd = [dict(r, n=n, t=[(t, v) for p in r['props'] for t, v in targets(p)], ch=changes(r['x'], now)) for n, r in enumerate(rd) if same(r)]; R12 = [r for r in rd if r['role'] != 'third']; R3 = [r for r in rd if r['role'] == 'third']
     if not R12: return {'state': None, 'why': [], 'ask': [], 'readings': []}
     done = {id(r): [t for t, v in r['t'] if v is not None and entered(t, v, now, r['x'])] for r in rd}; decided = {t: r for r in R3 for t in r['asked']}       # the last decision holds
-    settled = lambda t, v: t in decided and (v in decided[t]['asked'][t] or (t, v) in decided[t]['t']); ok3 = lambda c: c in decided or any(ex(t, c) for t in decided)
+    after = lambda r, t: t in decided and decided[t]['n'] >= r['n']; again = lambda r, t: t in decided and decided[t]['n'] < r['n']
+    settled = lambda r, t, v: after(r, t) and (v in decided[t]['asked'][t] or (t, v) in decided[t]['t']); ok3 = lambda c: c in decided or any(ex(t, c) for t in decided)
     ask, pend = [], []
     for r in R12:
         for t, v in r['t']:
-            if settled(t, v) or v is not None and entered(t, v, now, r['x']): continue
-            (ask if v is None or len(R12) > 1 and any((t, v) not in o['t'] for o in R12) else pend).append((t, v))
+            if settled(r, t, v) or v is not None and entered(t, v, now, r['x']): continue
+            (ask if v is None or again(r, t) or len(R12) > 1 and any((t, v) not in o['t'] for o in R12) else pend).append((t, v))
         ask += [(c, 'now') for c in r['ch'] if not ok3(c) and not any(ex(t, c) for q in rd for t in done[id(q)])]                                      # nobody proposed what stands there now
     for r in R3:
         for t, v in r['t']:
-            if decided.get(t, r) is not r or v is not None and entered(t, v, now, r['x']): continue
-            (ask if v is None else pend).append((t, v))
+            if decided.get(t) is not r and settled(r, t, v) or v is not None and entered(t, v, now, r['x']): continue
+            (ask if v is None or t in decided and decided[t] is not r else pend).append((t, v))
         ask += [(t, 'now') for t in r['asked'] if decided[t] is r and t in r['ch'] and t not in done[id(r)]]                                          # decided "stays" or another value, but it was changed
     own = lambda r: all(any(ex(t, c) for t in done[id(r)]) or ok3(c) for c in r['ch'])
     two = any(a['role'] == 'first' and b['role'] == 'second' and a['id'].casefold() != b['id'].casefold() and a['sha'] != b['sha'] and own(a) and own(b) for a in R12 for b in R12)
@@ -401,6 +403,14 @@ def settle(now, rd, new=()):
     name = lambda t: f'{word(now, t[1])} {FIELDS[t[2]]}' if t[0] == 'w' else {'m': 'mark ', 'p': 'mark+ ', '+': 'new mark ', 'q': 'mark+ ', 'r': 'mark ', 'l': 'line '}[t[0]] + t[1]
     why = [f'{name(t)}: ' + ('question' if v is None else 'changed otherwise than proposed' if v == 'now' else f'proposed {v}') for t, v in dict.fromkeys(ask + pend)] + [f'new item of a program: {i}' for i in new]
     return {'state': 'open' if ask or new else 'read' if pend else 'confirmed' if two else 'corrected', 'why': why, 'ask': list(dict.fromkeys(ask + differ)), 'pend': list(dict.fromkeys(pend)), 'readings': rd}
+def deferred(t, X):
+    """tools/stages/card_deferred.tsv: text, section, word, what is not decided, where it waits: a question that is settled for the whole site at one time. Until then the section is open, whatever the readers answered: "it stays for now" is no judgement that the card is right"""
+    out = collections.defaultdict(list)
+    for r in s.rows(os.path.join(s.SD, 'card_deferred.tsv'), '\t'):
+        if r[0] != t: continue
+        if len(r) != 5 or r[1] not in X or not any(word(X[r[1]], i) == r[2] for i in range(len(X[r[1]]['cards']))): sys.exit(f'card_deferred.tsv: no such word: {" ".join(r[:3])}')
+        out[r[1]].append(f'put off: {r[2]}: {r[3]} ({r[4]})')
+    return out
 def evaluate(t, d, pending=False):
     """{section: state, reasons, readings that still hold, questions for a third reader}"""
     X = state(d); rd, given, bad = collections.defaultdict(list), collections.defaultdict(set), collections.defaultdict(list); old = old_proof(t, d); rows = [r for r in s.rows(ledger(t), '\t') if r[0] == t]; was = {r[1] for r in rows}
@@ -419,10 +429,11 @@ def evaluate(t, d, pending=False):
     fl = collections.defaultdict(list)
     if rd:
         for f in flags(t, d): fl[f[0]].append(f[1])
-    out = {}
+    out = {}; off = deferred(t, X)
     for k, x in X.items():
         new = [i for i in fl[k] if i not in given[k]]; e = settle(x, rd[k], new) if rd[k] else {'state': None, 'why': [], 'ask': [], 'readings': []}; e['new'] = new; e['why'] += bad[k]; e['ask'] = e['ask'] + (e.get('pend', []) if pending else [])
         if not e['state']: e['state'] = 'old proof' if k in old else 'changed since' if k in was else 'not read'
+        if k in off: e['state'] = 'open' if e['state'] in ('confirmed', 'corrected', 'read') else e['state']; e['why'] += off[k]
         by = {}; A = []
         for g, v in e['ask']: by.setdefault(g[1] if g[0] == 'w' else g, []).append((g, v))
         for g, l in sorted(by.items(), key=str):                               # one question for a word, whatever the number of fields and of readers

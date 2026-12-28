@@ -1,30 +1,30 @@
 {
- "commit": "c4677fca",
+ "commit": "9c414124",
  "data": {
-  "cyropaedia-1.json": "ec3059244f4f",
-  "cyropaedia-2.json": "3f829703b520",
-  "cyropaedia-3.json": "d8563a113b7f",
-  "cyropaedia-4.json": "1aa0d85709f3",
-  "cyropaedia-5.json": "1224ca4925aa",
-  "cyropaedia-6.json": "0a79a8c837ca",
-  "cyropaedia-7.json": "77676761f16f",
-  "cyropaedia-8.json": "c7b3dcceb200"
+  "cyropaedia-1.json": "ad6b394f7783",
+  "cyropaedia-2.json": "073abf67fc3e",
+  "cyropaedia-3.json": "da4ae570bb5e",
+  "cyropaedia-4.json": "220a1c5ebc87",
+  "cyropaedia-5.json": "a2efb81927c1",
+  "cyropaedia-6.json": "5ad6791042ff",
+  "cyropaedia-7.json": "ba96135e873c",
+  "cyropaedia-8.json": "5de74eb4ae24"
  },
- "date": "2026-12-25",
- "items_sha": "5d2e2d8dd254",
+ "date": "2026-12-28",
+ "items_sha": "300f66bb2a2f",
  "mode": "delta",
  "producers": [
   {
    "checked": 79759,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-1.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-1/morph.tsv",
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-2.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-2/morph.tsv",
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-3.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-3/morph.tsv",
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-4.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-4/morph.tsv",
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-5.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-5/morph.tsv",
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-6.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-6/morph.tsv",
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-7.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-7/morph.tsv",
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-8.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-8/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-1.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-1/morph.tsv",
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-2.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-2/morph.tsv",
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-3.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-3/morph.tsv",
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-4.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-4/morph.tsv",
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-5.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-5/morph.tsv",
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-6.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-6/morph.tsv",
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-7.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-7/morph.tsv",
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-8.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-8/morph.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -37,76 +37,74 @@
    "parts": {
     "cyropaedia-1": {
      "checked": 12197,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-1.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-1/morph.tsv",
-     "date": "2026-12-25",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-1.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-1/morph.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 12197,
-     "key": "662b0767924f",
+     "key": "3224a336c7ac",
      "log_sha": "e0e67ed988d1"
     },
     "cyropaedia-2": {
      "checked": 7975,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-2.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-2/morph.tsv",
-     "date": "2026-12-25",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-2.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-2/morph.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 7975,
-     "key": "79dc2c3fa9e3",
+     "key": "5a94ed3b95ad",
      "log_sha": "9da46fd2fa3c"
     },
     "cyropaedia-3": {
      "checked": 8310,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-3.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-3/morph.tsv",
-     "date": "2026-12-25",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-3.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-3/morph.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 8310,
-     "key": "89a1b2ac4aac",
-     "log_sha": "cf1077dfe394",
-     "reused": "disk"
+     "key": "7b50aea66a85",
+     "log_sha": "cf1077dfe394"
     },
     "cyropaedia-4": {
      "checked": 8819,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-4.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-4/morph.tsv",
-     "date": "2026-12-25",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-4.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-4/morph.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 8819,
-     "key": "dbd61b4b8699",
+     "key": "17d54d39044e",
      "log_sha": "75c6a765f922"
     },
     "cyropaedia-5": {
      "checked": 11508,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-5.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-5/morph.tsv",
-     "date": "2026-12-25",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-5.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-5/morph.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 11508,
-     "key": "1bafdb5ae0fd",
+     "key": "ae2186974888",
      "log_sha": "470e16a62cf6"
     },
     "cyropaedia-6": {
      "checked": 7617,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-6.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-6/morph.tsv",
-     "date": "2026-12-25",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-6.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-6/morph.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 7617,
-     "key": "a6d48f17c2d7",
-     "log_sha": "9066fa281f01",
-     "reused": "disk"
+     "key": "f5135a8b6038",
+     "log_sha": "9066fa281f01"
     },
     "cyropaedia-7": {
      "checked": 9371,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-7.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-7/morph.tsv",
-     "date": "2026-12-25",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-7.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-7/morph.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 9371,
-     "key": "bee6597b876c",
+     "key": "4d6814d52b58",
      "log_sha": "aae1b5a91a65"
     },
     "cyropaedia-8": {
      "checked": 13962,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-8.json /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-8/morph.tsv",
-     "date": "2026-12-25",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/cyropaedia-8.json /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-8/morph.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 13962,
-     "key": "ca4ee3ad44fd",
+     "key": "edf0a3e72def",
      "log_sha": "804201494741"
     }
    },
@@ -114,77 +112,77 @@
    "program_sha": "513eea9446d2",
    "reports": {
     "cyropaedia-1": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-1/morph.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-1/morph.tsv",
      "sha": "f59d48246b06"
     },
     "cyropaedia-2": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-2/morph.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-2/morph.tsv",
      "sha": "35057c863353"
     },
     "cyropaedia-3": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-3/morph.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-3/morph.tsv",
      "sha": "0852b25afd5f"
     },
     "cyropaedia-4": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-4/morph.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-4/morph.tsv",
      "sha": "13901efa3c1c"
     },
     "cyropaedia-5": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-5/morph.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-5/morph.tsv",
      "sha": "f705ff972f89"
     },
     "cyropaedia-6": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-6/morph.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-6/morph.tsv",
      "sha": "f7e8715e919b"
     },
     "cyropaedia-7": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-7/morph.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-7/morph.tsv",
      "sha": "3bb688e492b0"
     },
     "cyropaedia-8": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-8/morph.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-8/morph.tsv",
      "sha": "b99639d2fe37"
     }
    },
-   "run_id": "5b51813f68f3",
+   "run_id": "507818544b6c",
    "sources": {
     "morpheus:cyropaedia-1": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     },
     "morpheus:cyropaedia-2": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     },
     "morpheus:cyropaedia-3": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     },
     "morpheus:cyropaedia-4": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     },
     "morpheus:cyropaedia-5": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     },
     "morpheus:cyropaedia-6": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     },
     "morpheus:cyropaedia-7": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     },
     "morpheus:cyropaedia-8": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     }
    }
   },
   {
    "checked": 79759,
    "cmd": [
-    "LEMSIX_TEXTS=cyropaedia-1 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-1/lem.tsv && LEMSIX_TEXTS=cyropaedia-1 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-1/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-1/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-1/lem_flagged.tsv",
-    "LEMSIX_TEXTS=cyropaedia-2 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-2/lem.tsv && LEMSIX_TEXTS=cyropaedia-2 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-2/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-2/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-2/lem_flagged.tsv",
-    "LEMSIX_TEXTS=cyropaedia-3 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-3/lem.tsv && LEMSIX_TEXTS=cyropaedia-3 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-3/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-3/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-3/lem_flagged.tsv",
-    "LEMSIX_TEXTS=cyropaedia-4 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-4/lem.tsv && LEMSIX_TEXTS=cyropaedia-4 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-4/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-4/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-4/lem_flagged.tsv",
-    "LEMSIX_TEXTS=cyropaedia-5 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-5/lem.tsv && LEMSIX_TEXTS=cyropaedia-5 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-5/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-5/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-5/lem_flagged.tsv",
-    "LEMSIX_TEXTS=cyropaedia-6 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-6/lem.tsv && LEMSIX_TEXTS=cyropaedia-6 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-6/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-6/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-6/lem_flagged.tsv",
-    "LEMSIX_TEXTS=cyropaedia-7 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-7/lem.tsv && LEMSIX_TEXTS=cyropaedia-7 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-7/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-7/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-7/lem_flagged.tsv",
-    "LEMSIX_TEXTS=cyropaedia-8 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-8/lem.tsv && LEMSIX_TEXTS=cyropaedia-8 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-8/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-8/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-8/lem_flagged.tsv"
+    "LEMSIX_TEXTS=cyropaedia-1 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-1/lem.tsv && LEMSIX_TEXTS=cyropaedia-1 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-1/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-1/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-1/lem_flagged.tsv",
+    "LEMSIX_TEXTS=cyropaedia-2 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-2/lem.tsv && LEMSIX_TEXTS=cyropaedia-2 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-2/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-2/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-2/lem_flagged.tsv",
+    "LEMSIX_TEXTS=cyropaedia-3 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-3/lem.tsv && LEMSIX_TEXTS=cyropaedia-3 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-3/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-3/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-3/lem_flagged.tsv",
+    "LEMSIX_TEXTS=cyropaedia-4 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-4/lem.tsv && LEMSIX_TEXTS=cyropaedia-4 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-4/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-4/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-4/lem_flagged.tsv",
+    "LEMSIX_TEXTS=cyropaedia-5 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-5/lem.tsv && LEMSIX_TEXTS=cyropaedia-5 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-5/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-5/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-5/lem_flagged.tsv",
+    "LEMSIX_TEXTS=cyropaedia-6 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-6/lem.tsv && LEMSIX_TEXTS=cyropaedia-6 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-6/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-6/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-6/lem_flagged.tsv",
+    "LEMSIX_TEXTS=cyropaedia-7 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-7/lem.tsv && LEMSIX_TEXTS=cyropaedia-7 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-7/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-7/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-7/lem_flagged.tsv",
+    "LEMSIX_TEXTS=cyropaedia-8 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-8/lem.tsv && LEMSIX_TEXTS=cyropaedia-8 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-8/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-8/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-8/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -198,169 +196,167 @@
    "parts": {
     "cyropaedia-1": {
      "checked": 12197,
-     "cmd": "LEMSIX_TEXTS=cyropaedia-1 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-1/lem.tsv && LEMSIX_TEXTS=cyropaedia-1 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-1/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-1/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-1/lem_flagged.tsv",
-     "date": "2026-12-25",
+     "cmd": "LEMSIX_TEXTS=cyropaedia-1 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-1/lem.tsv && LEMSIX_TEXTS=cyropaedia-1 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-1/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-1/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-1/lem_flagged.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 12197,
-     "key": "5ff4f6a1148d",
-     "log_sha": "a57c7f798bb1"
+     "key": "d791f7e5b199",
+     "log_sha": "4e8cdd8178cb"
     },
     "cyropaedia-2": {
      "checked": 7975,
-     "cmd": "LEMSIX_TEXTS=cyropaedia-2 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-2/lem.tsv && LEMSIX_TEXTS=cyropaedia-2 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-2/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-2/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-2/lem_flagged.tsv",
-     "date": "2026-12-25",
+     "cmd": "LEMSIX_TEXTS=cyropaedia-2 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-2/lem.tsv && LEMSIX_TEXTS=cyropaedia-2 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-2/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-2/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-2/lem_flagged.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 7975,
-     "key": "77a15e7bcea2",
-     "log_sha": "b7b53433d7cb"
+     "key": "34396cd73af5",
+     "log_sha": "f9d1e01b491f"
     },
     "cyropaedia-3": {
      "checked": 8310,
-     "cmd": "LEMSIX_TEXTS=cyropaedia-3 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-3/lem.tsv && LEMSIX_TEXTS=cyropaedia-3 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-3/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-3/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-3/lem_flagged.tsv",
-     "date": "2026-12-25",
+     "cmd": "LEMSIX_TEXTS=cyropaedia-3 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-3/lem.tsv && LEMSIX_TEXTS=cyropaedia-3 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-3/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-3/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-3/lem_flagged.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 8310,
-     "key": "c9aaf085bdfd",
-     "log_sha": "a482804400f3",
-     "reused": "disk"
+     "key": "4d3b393f16bf",
+     "log_sha": "7c097e405a0e"
     },
     "cyropaedia-4": {
      "checked": 8819,
-     "cmd": "LEMSIX_TEXTS=cyropaedia-4 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-4/lem.tsv && LEMSIX_TEXTS=cyropaedia-4 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-4/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-4/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-4/lem_flagged.tsv",
-     "date": "2026-12-25",
+     "cmd": "LEMSIX_TEXTS=cyropaedia-4 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-4/lem.tsv && LEMSIX_TEXTS=cyropaedia-4 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-4/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-4/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-4/lem_flagged.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 8819,
-     "key": "d491aad11763",
-     "log_sha": "510f105aa19d"
+     "key": "2f2ef4384e07",
+     "log_sha": "49d044390250"
     },
     "cyropaedia-5": {
      "checked": 11508,
-     "cmd": "LEMSIX_TEXTS=cyropaedia-5 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-5/lem.tsv && LEMSIX_TEXTS=cyropaedia-5 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-5/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-5/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-5/lem_flagged.tsv",
-     "date": "2026-12-25",
+     "cmd": "LEMSIX_TEXTS=cyropaedia-5 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-5/lem.tsv && LEMSIX_TEXTS=cyropaedia-5 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-5/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-5/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-5/lem_flagged.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 11508,
-     "key": "ce2a7e82fbfd",
-     "log_sha": "5bafc56a0835"
+     "key": "9b6fdc899df4",
+     "log_sha": "5fced05644a1"
     },
     "cyropaedia-6": {
      "checked": 7617,
-     "cmd": "LEMSIX_TEXTS=cyropaedia-6 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-6/lem.tsv && LEMSIX_TEXTS=cyropaedia-6 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-6/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-6/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-6/lem_flagged.tsv",
-     "date": "2026-12-25",
+     "cmd": "LEMSIX_TEXTS=cyropaedia-6 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-6/lem.tsv && LEMSIX_TEXTS=cyropaedia-6 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-6/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-6/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-6/lem_flagged.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 7617,
-     "key": "f97a20f6a297",
-     "log_sha": "6e45f76c82a0",
-     "reused": "disk"
+     "key": "88aa6dd040b2",
+     "log_sha": "7b30c1a8c41e"
     },
     "cyropaedia-7": {
      "checked": 9371,
-     "cmd": "LEMSIX_TEXTS=cyropaedia-7 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-7/lem.tsv && LEMSIX_TEXTS=cyropaedia-7 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-7/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-7/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-7/lem_flagged.tsv",
-     "date": "2026-12-25",
+     "cmd": "LEMSIX_TEXTS=cyropaedia-7 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-7/lem.tsv && LEMSIX_TEXTS=cyropaedia-7 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-7/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-7/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-7/lem_flagged.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 9371,
-     "key": "1947b13170f7",
-     "log_sha": "c7a0748d62ab"
+     "key": "057729bd25d8",
+     "log_sha": "8a804a337ace"
     },
     "cyropaedia-8": {
      "checked": 13962,
-     "cmd": "LEMSIX_TEXTS=cyropaedia-8 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-8/lem.tsv && LEMSIX_TEXTS=cyropaedia-8 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-8/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-8/lem.tsv /tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-8/lem_flagged.tsv",
-     "date": "2026-12-25",
+     "cmd": "LEMSIX_TEXTS=cyropaedia-8 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-8/lem.tsv && LEMSIX_TEXTS=cyropaedia-8 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-8/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-8/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-8/lem_flagged.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 13962,
-     "key": "7a08087188fd",
-     "log_sha": "d0bc8c2aa4dc"
+     "key": "904ad5763b69",
+     "log_sha": "4bc1b29fcb57"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "4cfdb9b700de",
    "reports": {
     "cyropaedia-1": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-1/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-1/lem_flagged.tsv",
      "sha": "56830e0b26fd"
     },
     "cyropaedia-2": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-2/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-2/lem_flagged.tsv",
      "sha": "eebc664de88c"
     },
     "cyropaedia-3": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-3/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-3/lem_flagged.tsv",
      "sha": "1e19f32eac43"
     },
     "cyropaedia-4": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-4/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-4/lem_flagged.tsv",
      "sha": "ab15458693b9"
     },
     "cyropaedia-5": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-5/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-5/lem_flagged.tsv",
      "sha": "d199bbf3f0a0"
     },
     "cyropaedia-6": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-6/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-6/lem_flagged.tsv",
      "sha": "91f9fc0e0cd1"
     },
     "cyropaedia-7": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-7/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-7/lem_flagged.tsv",
      "sha": "f3e4a7ca30cc"
     },
     "cyropaedia-8": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A06/cyropaedia-8/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A06/cyropaedia-8/lem_flagged.tsv",
      "sha": "f956b14760ec"
     }
    },
-   "run_id": "5b51813f68f3",
+   "run_id": "507818544b6c",
    "sources": {
     "lemming_db:cyropaedia-1": {
-     "sha": "8c2d65794591"
+     "sha": "f6e8355b6363"
     },
     "lemming_db:cyropaedia-2": {
-     "sha": "8c2d65794591"
+     "sha": "f6e8355b6363"
     },
     "lemming_db:cyropaedia-3": {
-     "sha": "8c2d65794591"
+     "sha": "f6e8355b6363"
     },
     "lemming_db:cyropaedia-4": {
-     "sha": "8c2d65794591"
+     "sha": "f6e8355b6363"
     },
     "lemming_db:cyropaedia-5": {
-     "sha": "8c2d65794591"
+     "sha": "f6e8355b6363"
     },
     "lemming_db:cyropaedia-6": {
-     "sha": "8c2d65794591"
+     "sha": "f6e8355b6363"
     },
     "lemming_db:cyropaedia-7": {
-     "sha": "8c2d65794591"
+     "sha": "f6e8355b6363"
     },
     "lemming_db:cyropaedia-8": {
-     "sha": "8c2d65794591"
+     "sha": "f6e8355b6363"
     },
     "morpheus:cyropaedia-1": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     },
     "morpheus:cyropaedia-2": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     },
     "morpheus:cyropaedia-3": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     },
     "morpheus:cyropaedia-4": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     },
     "morpheus:cyropaedia-5": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     },
     "morpheus:cyropaedia-6": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     },
     "morpheus:cyropaedia-7": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     },
     "morpheus:cyropaedia-8": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     }
    }
   }
  ],
- "run_id": "5b51813f68f3",
+ "run_id": "507818544b6c",
  "snapshot": {
   "cards": {
    "1:1.1": "922d94d3982a",
@@ -1662,7 +1658,7 @@
    "8:4.36": "ae7e9069c749",
    "8:4.4": "35b951b09cee",
    "8:4.5": "8a75e1ed765c",
-   "8:4.6": "6680cd02b22d",
+   "8:4.6": "9ec312cd3152",
    "8:4.7": "eb03ca833e1a",
    "8:4.8": "3f9465e97e7b",
    "8:4.9": "95bda8da2187",
