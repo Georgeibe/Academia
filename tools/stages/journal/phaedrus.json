@@ -2576,29 +2576,29 @@
     "lemming": 16742,
     "morpheus": 16742
    },
-   "commit": "7a040ff3",
+   "commit": "680a8103",
    "counts": {
     "accepted": 495,
-    "fixed": 1,
-    "found": 496,
+    "fixed": 2,
+    "found": 497,
     "unresolved": 0
    },
    "data": {
-    "phaedrus.json": "7f748e23252f"
+    "phaedrus.json": "79cf9906b1cf"
    },
-   "date": "2026-12-27",
-   "decisions_sha": "94cb0a8648f7",
+   "date": "2026-12-28",
+   "decisions_sha": "86d94a1a5f5d",
    "evidence": "tools/stages/evidence/phaedrus/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "e50046b7359c",
+   "items_sha": "030c6882628f",
    "mode": "delta",
    "producers": [
     {
      "checked": 16742,
      "cmd": [
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/morph.tsv"
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/morph.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -2611,23 +2611,24 @@
      "parts": {
       "phaedrus": {
        "checked": 16742,
-       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/morph.tsv",
-       "date": "2026-12-27",
+       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/morph.tsv",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 16742,
-       "key": "79c9e7dbd822",
-       "log_sha": "fd4a5fbf83de"
+       "key": "2b4ba781c840",
+       "log_sha": "fd4a5fbf83de",
+       "reused": "disk"
       }
      },
      "program": "tools/morph_check.py",
      "program_sha": "513eea9446d2",
      "reports": {
       "phaedrus": {
-       "path": "/tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/morph.tsv",
+       "path": "/tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/morph.tsv",
        "sha": "b1d1587adb8c"
       }
      },
-     "run_id": "37f90aa67d45",
+     "run_id": "e1c2fc348c21",
      "sources": {
       "morpheus": {
        "sha": "6d7057ed1d8f"
@@ -2637,7 +2638,7 @@
     {
      "checked": 16742,
      "cmd": [
-      "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem_flagged.tsv"
+      "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem_flagged.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -2651,23 +2652,24 @@
      "parts": {
       "phaedrus": {
        "checked": 16742,
-       "cmd": "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem_flagged.tsv",
-       "date": "2026-12-27",
+       "cmd": "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem_flagged.tsv",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 16742,
-       "key": "ee0cf15ed89f",
-       "log_sha": "6f7d6b33a7f2"
+       "key": "3bc88660ba88",
+       "log_sha": "c0d59cb186f1",
+       "reused": "disk"
       }
      },
      "program": "tools/eval/lemming_six.py",
      "program_sha": "4cfdb9b700de",
      "reports": {
       "phaedrus": {
-       "path": "/tmp/anagnosis_stages/519acd69a40f/phaedrus/A06/phaedrus/lem_flagged.tsv",
+       "path": "/tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem_flagged.tsv",
        "sha": "57219f9125fa"
       }
      },
-     "run_id": "37f90aa67d45",
+     "run_id": "e1c2fc348c21",
      "sources": {
       "lemming_db": {
        "sha": "f6e8355b6363"
@@ -2678,11 +2680,11 @@
      }
     }
    ],
-   "receipt_sha": "7824729ae5c0",
-   "reports_confirmed": "2026-12-27T04:03:20",
+   "receipt_sha": "996e5a731eee",
+   "reports_confirmed": "2026-12-28T09:39:13",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "78c70153b7cc"
+    "tools/token_fixes.tsv": "9b7d955ff154"
    },
    "snapshot": {
     "cards": {
@@ -2754,7 +2756,7 @@
      "240.2": "057b5aa593ef",
      "240.3": "7fe3a2a0136c",
      "240.4": "1e983350331c",
-     "240.5": "f1c7a029b21e",
+     "240.5": "6143cb768262",
      "241.1": "c265ddd93df5",
      "241.2": "fdf1402a74ed",
      "241.3": "bb82b5cfbefa",
@@ -2964,11 +2966,11 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "7a040ff3",
+   "commit": "680a8103",
    "data": {
-    "phaedrus.json": "7f748e23252f"
+    "phaedrus.json": "79cf9906b1cf"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/phaedrus/A07.log",
    "exits": {
     "python3 tools/test_corpus.py": 0,
@@ -2977,7 +2979,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "bdf933de68b9",
+   "log_sha": "89f9aa27b5a1",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "4486b49d6453"
    },
@@ -3051,7 +3053,7 @@
      "240.2": "057b5aa593ef",
      "240.3": "7fe3a2a0136c",
      "240.4": "1e983350331c",
-     "240.5": "f1c7a029b21e",
+     "240.5": "6143cb768262",
      "241.1": "c265ddd93df5",
      "241.2": "fdf1402a74ed",
      "241.3": "bb82b5cfbefa",
@@ -5593,11 +5595,11 @@
     "provenance": 16742,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "7a040ff3",
+   "commit": "680a8103",
    "data": {
-    "phaedrus.json": "7f748e23252f"
+    "phaedrus.json": "79cf9906b1cf"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/phaedrus/A09.log",
    "exits": {
     "provenance": 0,
@@ -5615,7 +5617,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "de98a76d12d8",
+   "log_sha": "323840127b39",
    "rules": {
     "tools/review_log.tsv": "e1652c721d47"
    },
@@ -5689,7 +5691,7 @@
      "240.2": "057b5aa593ef",
      "240.3": "7fe3a2a0136c",
      "240.4": "1e983350331c",
-     "240.5": "f1c7a029b21e",
+     "240.5": "6143cb768262",
      "241.1": "c265ddd93df5",
      "241.2": "fdf1402a74ed",
      "241.3": "bb82b5cfbefa",
@@ -6167,11 +6169,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 19338
+    "syntax": 19339
    },
-   "commit": "90f5e698",
+   "commit": "680a8103",
    "data": {
-    "phaedrus.json": "c8080902b922"
+    "phaedrus.json": "79cf9906b1cf"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/phaedrus/A10.log",
@@ -6187,12 +6189,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "4f002882373a",
+   "log_sha": "3897f31b334a",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "019ef262b982",
-    "tools/role_fixes.tsv": "8c2594a64c86",
+    "tools/role_fixes.tsv": "4ee381821470",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -8133,7 +8135,7 @@
      "240.2": "db5890050a2c",
      "240.3": "f4e1c8e97195",
      "240.4": "a7bf7a5837f3",
-     "240.5": "dd35dfd0e964",
+     "240.5": "a08b4c57296f",
      "241.1": "68c3fcca530b",
      "241.2": "02ddd1e1d190",
      "241.3": "c07c9889ad2d",
@@ -8378,7 +8380,7 @@
      "240.2": "8a318b5c1a1c",
      "240.3": "99df077d8a5f",
      "240.4": "a2fb907f8d28",
-     "240.5": "3713e06a8e58",
+     "240.5": "dcb054eef8a2",
      "241.1": "9760a27317aa",
      "241.2": "c80247c06ab6",
      "241.4": "a73e3848b307",
@@ -8534,9 +8536,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "a829bb69",
+   "commit": "680a8103",
    "data": {
-    "phaedrus.json": "c8080902b922"
+    "phaedrus.json": "79cf9906b1cf"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/phaedrus/A11.log",
@@ -8556,7 +8558,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "4e69e08f9491",
+   "log_sha": "a8691d57e2a5",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -10335,7 +10337,7 @@
      "φιλοσοφέω": "04e51473945d",
      "φιλοσοφία": "ab094db319d4",
      "φιλοτιμέομαι": "ad81434c78c4",
-     "φιλοτιμία": "4eecc2c0a735",
+     "φιλοτιμία": "7979f692f175",
      "φιλόκαλος": "3320c0baa9ba",
      "φιλόλογος": "86384b4a0f9b",
      "φιλόμουσος": "fba829040dca",
@@ -10408,7 +10410,7 @@
      "ἀήθης": "9092e69de3a9",
      "ἀβλαβής": "f7641bdea0f0",
      "ἀγένητος": "6b35a7d1ffde",
-     "ἀγαθός": "49a8df8c9f4c",
+     "ἀγαθός": "a5e0b87166ee",
      "ἀγανάκτησις": "6295efafa1b6",
      "ἀγανακτέω": "1ed8050e697a",
      "ἀγαπάω": "c0cb33f1cda2",
@@ -11171,21 +11173,21 @@
    "checked": {
     "grammar": 261
    },
-   "commit": "e8dca9c0",
+   "commit": "680a8103",
    "counts": {
     "accepted": 364,
-    "fixed": 1,
-    "found": 365,
+    "fixed": 3,
+    "found": 367,
     "unresolved": 0
    },
    "data": {
-    "phaedrus.json": "c8080902b922"
+    "phaedrus.json": "79cf9906b1cf"
    },
    "date": "2026-12-28",
-   "decisions_sha": "97c24103f2ad",
+   "decisions_sha": "ea31305e5a95",
    "evidence": "tools/stages/evidence/phaedrus/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "4e7ea94ff997",
+   "items_sha": "fd709993fb6d",
    "mode": "delta",
    "producers": [
     {
@@ -11216,18 +11218,18 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "phaedrus": {
-       "path": "/tmp/anagnosis_stages/cc19da2073e3/phaedrus/A12/phaedrus/grammar.log",
+       "path": "/tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A12/phaedrus/grammar.log",
        "sha": "b285b57b9d80"
       }
      },
-     "run_id": "d9ca52d76f7d",
+     "run_id": "48e26e7f1a81",
      "sources": {}
     }
    ],
-   "receipt_sha": "6c0f221334c8",
-   "reports_confirmed": "2026-12-28T00:30:31",
+   "receipt_sha": "0f737b50b889",
+   "reports_confirmed": "2026-12-28T09:37:51",
    "rules": {
-    "tools/token_fixes.tsv": "78c70153b7cc"
+    "tools/token_fixes.tsv": "9b7d955ff154"
    },
    "snapshot": {
     "cards": {
@@ -11299,7 +11301,7 @@
      "240.2": "057b5aa593ef",
      "240.3": "7fe3a2a0136c",
      "240.4": "1e983350331c",
-     "240.5": "f1c7a029b21e",
+     "240.5": "6143cb768262",
      "241.1": "c265ddd93df5",
      "241.2": "fdf1402a74ed",
      "241.3": "bb82b5cfbefa",
@@ -11562,7 +11564,7 @@
      "240.2": "db5890050a2c",
      "240.3": "f4e1c8e97195",
      "240.4": "a7bf7a5837f3",
-     "240.5": "dd35dfd0e964",
+     "240.5": "a08b4c57296f",
      "241.1": "68c3fcca530b",
      "241.2": "02ddd1e1d190",
      "241.3": "c07c9889ad2d",

@@ -1,17 +1,17 @@
 {
- "commit": "78e2dee0",
+ "commit": "680a8103",
  "data": {
-  "cyropaedia-1.json": "31e598585431",
-  "cyropaedia-2.json": "d6c89f1f5327",
-  "cyropaedia-3.json": "b7b4b0fabd74",
-  "cyropaedia-4.json": "d4cc7b016990",
-  "cyropaedia-5.json": "9580f78048e9",
-  "cyropaedia-6.json": "fcc06494e756",
-  "cyropaedia-7.json": "fa8deda26b83",
-  "cyropaedia-8.json": "bfd35ddedf62"
+  "cyropaedia-1.json": "3d358c9e89ca",
+  "cyropaedia-2.json": "559918195250",
+  "cyropaedia-3.json": "f7640d540b7e",
+  "cyropaedia-4.json": "220a1c5ebc87",
+  "cyropaedia-5.json": "4bde55dc1433",
+  "cyropaedia-6.json": "5ad6791042ff",
+  "cyropaedia-7.json": "ba96135e873c",
+  "cyropaedia-8.json": "d4fd4e26a872"
  },
- "date": "2026-12-24",
- "items_sha": "e268148eabcd",
+ "date": "2026-12-28",
+ "items_sha": "1e5877f27c4c",
  "mode": "delta",
  "producers": [
   {
@@ -29,7 +29,7 @@
    "error": "",
    "exit": 0,
    "expected": 4227,
-   "found": 409,
+   "found": 408,
    "imports": {
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c"
@@ -39,117 +39,125 @@
     "cyropaedia-1": {
      "checked": 384,
      "cmd": "python3 tools/tr_align.py --greek cyropaedia-1",
-     "date": "2026-12-24",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 384,
-     "key": "dec6b88945c2",
-     "log_sha": "1692e7f17896"
+     "key": "fe6f4bd207e6",
+     "log_sha": "1692e7f17896",
+     "reused": "disk"
     },
     "cyropaedia-2": {
      "checked": 354,
      "cmd": "python3 tools/tr_align.py --greek cyropaedia-2",
-     "date": "2026-12-24",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 354,
-     "key": "dec6b88945c2",
-     "log_sha": "542242893ff0"
+     "key": "fe6f4bd207e6",
+     "log_sha": "0aa13a3075d3",
+     "reused": "disk"
     },
     "cyropaedia-3": {
      "checked": 432,
      "cmd": "python3 tools/tr_align.py --greek cyropaedia-3",
-     "date": "2026-12-24",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 432,
-     "key": "dec6b88945c2",
-     "log_sha": "59eb4d0aaa75"
+     "key": "fe6f4bd207e6",
+     "log_sha": "59eb4d0aaa75",
+     "reused": "disk"
     },
     "cyropaedia-4": {
      "checked": 531,
      "cmd": "python3 tools/tr_align.py --greek cyropaedia-4",
-     "date": "2026-12-24",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 531,
-     "key": "dec6b88945c2",
-     "log_sha": "22818aec25d0"
+     "key": "fe6f4bd207e6",
+     "log_sha": "22818aec25d0",
+     "reused": "disk"
     },
     "cyropaedia-5": {
      "checked": 675,
      "cmd": "python3 tools/tr_align.py --greek cyropaedia-5",
-     "date": "2026-12-24",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 675,
-     "key": "dec6b88945c2",
-     "log_sha": "b3d7b378767f"
+     "key": "fe6f4bd207e6",
+     "log_sha": "da93b73207d5",
+     "reused": "disk"
     },
     "cyropaedia-6": {
      "checked": 459,
      "cmd": "python3 tools/tr_align.py --greek cyropaedia-6",
-     "date": "2026-12-24",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 459,
-     "key": "dec6b88945c2",
-     "log_sha": "dc346dfad1d8"
+     "key": "fe6f4bd207e6",
+     "log_sha": "79f0d25901b0",
+     "reused": "disk"
     },
     "cyropaedia-7": {
      "checked": 588,
      "cmd": "python3 tools/tr_align.py --greek cyropaedia-7",
-     "date": "2026-12-24",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 588,
-     "key": "dec6b88945c2",
-     "log_sha": "cf6a106f5691"
+     "key": "fe6f4bd207e6",
+     "log_sha": "617cf1dca0cc",
+     "reused": "disk"
     },
     "cyropaedia-8": {
      "checked": 804,
      "cmd": "python3 tools/tr_align.py --greek cyropaedia-8",
-     "date": "2026-12-24",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 804,
-     "key": "dec6b88945c2",
-     "log_sha": "6d2d92e2697b"
+     "key": "fe6f4bd207e6",
+     "log_sha": "de5a10cdd9f1",
+     "reused": "disk"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "cyropaedia-1": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A05/cyropaedia-1/cuts.log",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A05/cyropaedia-1/cuts.log",
      "sha": "1692e7f17896"
     },
     "cyropaedia-2": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A05/cyropaedia-2/cuts.log",
-     "sha": "542242893ff0"
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A05/cyropaedia-2/cuts.log",
+     "sha": "0aa13a3075d3"
     },
     "cyropaedia-3": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A05/cyropaedia-3/cuts.log",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A05/cyropaedia-3/cuts.log",
      "sha": "59eb4d0aaa75"
     },
     "cyropaedia-4": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A05/cyropaedia-4/cuts.log",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A05/cyropaedia-4/cuts.log",
      "sha": "22818aec25d0"
     },
     "cyropaedia-5": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A05/cyropaedia-5/cuts.log",
-     "sha": "b3d7b378767f"
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A05/cyropaedia-5/cuts.log",
+     "sha": "da93b73207d5"
     },
     "cyropaedia-6": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A05/cyropaedia-6/cuts.log",
-     "sha": "dc346dfad1d8"
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A05/cyropaedia-6/cuts.log",
+     "sha": "79f0d25901b0"
     },
     "cyropaedia-7": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A05/cyropaedia-7/cuts.log",
-     "sha": "cf6a106f5691"
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A05/cyropaedia-7/cuts.log",
+     "sha": "617cf1dca0cc"
     },
     "cyropaedia-8": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cyropaedia/A05/cyropaedia-8/cuts.log",
-     "sha": "6d2d92e2697b"
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/cyropaedia/A05/cyropaedia-8/cuts.log",
+     "sha": "de5a10cdd9f1"
     }
    },
-   "run_id": "86f65a561c77",
+   "run_id": "c9b18ebaf624",
    "sources": {}
   }
  ],
- "run_id": "86f65a561c77",
+ "run_id": "c9b18ebaf624",
  "snapshot": {
   "greek": {
    "1:1.1": "9163af6db714",
@@ -2195,7 +2203,7 @@
    "2:ka:4.9": "0e62046c7849",
    "2:ru:1.1": "71798ab0a6d9",
    "2:ru:1.10": "433f48cbd3c9",
-   "2:ru:1.11": "4075ed199f26",
+   "2:ru:1.11": "cbfedaf5697a",
    "2:ru:1.12": "86abc7521a32",
    "2:ru:1.13": "3acc9ad7f0d7",
    "2:ru:1.14": "bd1ef9cf0e8e",
@@ -3754,7 +3762,7 @@
    "5:ru:1.7": "385e670fc255",
    "5:ru:1.8": "6d333e1175bb",
    "5:ru:1.9": "5bc1aae62cbd",
-   "5:ru:2.1": "bd0ff33325c6",
+   "5:ru:2.1": "4300706e2d8f",
    "5:ru:2.10": "cfed9a344f88",
    "5:ru:2.11": "7c5461677a6c",
    "5:ru:2.12": "33f5d4ab5823",

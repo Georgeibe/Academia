@@ -621,3 +621,6 @@ chg:cards:7.43:d2ce1657d806	accepted		cards changed after the readings; every wo
 chg:cards:7.9:62b5a476aca6	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	066c226695fe	e3b0c44298fc	f078dd297285
 chg:cards:9.2:a262aee9fd86	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	19ce63fd2fc6	e3b0c44298fc	f078dd297285
 chg:cards:9.6:bbceace4f04d	accepted		cards changed after the readings; every word card of the section read in its sentence by two independent AI readers, by a third where they differed (cards.read.tsv)	6c4df4ab2272	e3b0c44298fc	f078dd297285
+chg:cards:1.5:48f636dffba1	fixed	tools/token_fixes.tsv:oeconomicus|1.5|πάντα#2|	proposal of a reader of cards, decided by another with the last word (28 December 2026)	348124561c0f	e3b0c44298fc	fe4c431cf857
+morph:oeconomicus:182:ὅπερ	accepted		ὅσπερ under ὅς, the convention of the site; nominative after εἶναι: ἆρα ὅπερ οἰκία	348124561c0f	3937b72fce58	54132fec8d9f
+lem:oeconomicus:1.5:206:δ’	accepted		μη δ’ divided in the word list: μηδέ "not even", adverb: right	348124561c0f	48430f6e3ffc	54132fec8d9f

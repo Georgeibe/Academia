@@ -1,16 +1,16 @@
 {
- "commit": "7a040ff3",
+ "commit": "680a8103",
  "data": {
-  "sophist.json": "fc8d064cfe7c"
+  "sophist.json": "d77d1be4a64b"
  },
- "date": "2026-12-27",
- "items_sha": "99a9394e7bab",
+ "date": "2026-12-28",
+ "items_sha": "740a1403c168",
  "mode": "delta",
  "producers": [
   {
    "checked": 16142,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/sophist.json /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/sophist.json /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/morph.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -23,23 +23,24 @@
    "parts": {
     "sophist": {
      "checked": 16142,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/sophist.json /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/morph.tsv",
-     "date": "2026-12-27",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/sophist.json /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/morph.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 16142,
-     "key": "af27f15fdce0",
-     "log_sha": "1612f80093e6"
+     "key": "8a1460cef06d",
+     "log_sha": "1612f80093e6",
+     "reused": "disk"
     }
    },
    "program": "tools/morph_check.py",
    "program_sha": "513eea9446d2",
    "reports": {
     "sophist": {
-     "path": "/tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/morph.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/morph.tsv",
      "sha": "60e68d3f54b8"
     }
    },
-   "run_id": "2b32d939a407",
+   "run_id": "4327cd4ca729",
    "sources": {
     "morpheus": {
      "sha": "6d7057ed1d8f"
@@ -49,7 +50,7 @@
   {
    "checked": 16142,
    "cmd": [
-    "LEMSIX_TEXTS=sophist LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem.tsv && LEMSIX_TEXTS=sophist LEMSIX_COVERAGE=/tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem.tsv /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem_flagged.tsv"
+    "LEMSIX_TEXTS=sophist LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem.tsv && LEMSIX_TEXTS=sophist LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -63,23 +64,24 @@
    "parts": {
     "sophist": {
      "checked": 16142,
-     "cmd": "LEMSIX_TEXTS=sophist LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem.tsv && LEMSIX_TEXTS=sophist LEMSIX_COVERAGE=/tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem.tsv /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem_flagged.tsv",
-     "date": "2026-12-27",
+     "cmd": "LEMSIX_TEXTS=sophist LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem.tsv && LEMSIX_TEXTS=sophist LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem_flagged.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 16142,
-     "key": "272e308def69",
-     "log_sha": "d3492fb421ee"
+     "key": "3f29546d3fa4",
+     "log_sha": "7dde562baab4",
+     "reused": "disk"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "4cfdb9b700de",
    "reports": {
     "sophist": {
-     "path": "/tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem_flagged.tsv",
      "sha": "be2b79ef532a"
     }
    },
-   "run_id": "2b32d939a407",
+   "run_id": "4327cd4ca729",
    "sources": {
     "lemming_db": {
      "sha": "f6e8355b6363"
@@ -90,7 +92,7 @@
    }
   }
  ],
- "run_id": "2b32d939a407",
+ "run_id": "4327cd4ca729",
  "snapshot": {
   "cards": {
    "216.1": "5bc74801ca6b",
@@ -322,7 +324,7 @@
    "261.4": "0d6049639810",
    "261.5": "bc7d25f7bcfb",
    "262.1": "f84f5a58a363",
-   "262.2": "a6782f9b0dc4",
+   "262.2": "901b1e14c669",
    "262.3": "8562bc092dbc",
    "262.4": "02213c3cf6c2",
    "262.5": "0488a31c1fb5",

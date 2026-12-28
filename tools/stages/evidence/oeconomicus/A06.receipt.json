@@ -1,16 +1,16 @@
 {
- "commit": "d7925617",
+ "commit": "680a8103",
  "data": {
-  "oeconomicus.json": "25b52f5083a3"
+  "oeconomicus.json": "54d2a213a93b"
  },
- "date": "2026-12-25",
- "items_sha": "103028389f0c",
+ "date": "2026-12-28",
+ "items_sha": "07b88f65501e",
  "mode": "delta",
  "producers": [
   {
    "checked": 17949,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/oeconomicus.json /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/oeconomicus.json /tmp/anagnosis_stages/0437aadc1fa5/oeconomicus/A06/oeconomicus/morph.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -23,33 +23,34 @@
    "parts": {
     "oeconomicus": {
      "checked": 17949,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/oeconomicus.json /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/morph.tsv",
-     "date": "2026-12-25",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/oeconomicus.json /tmp/anagnosis_stages/0437aadc1fa5/oeconomicus/A06/oeconomicus/morph.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 17949,
-     "key": "1cfa02b9a2be",
-     "log_sha": "9b123a875d61"
+     "key": "04e0df99fad6",
+     "log_sha": "9b123a875d61",
+     "reused": "disk"
     }
    },
    "program": "tools/morph_check.py",
    "program_sha": "513eea9446d2",
    "reports": {
     "oeconomicus": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/morph.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/oeconomicus/A06/oeconomicus/morph.tsv",
      "sha": "060ac2cc09de"
     }
    },
-   "run_id": "f078dd297285",
+   "run_id": "54132fec8d9f",
    "sources": {
     "morpheus": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     }
    }
   },
   {
    "checked": 17949,
    "cmd": [
-    "LEMSIX_TEXTS=oeconomicus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem.tsv && LEMSIX_TEXTS=oeconomicus LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem.tsv /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem_flagged.tsv"
+    "LEMSIX_TEXTS=oeconomicus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/oeconomicus/A06/oeconomicus/lem.tsv && LEMSIX_TEXTS=oeconomicus LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/oeconomicus/A06/oeconomicus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/oeconomicus/A06/oeconomicus/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/oeconomicus/A06/oeconomicus/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -63,34 +64,35 @@
    "parts": {
     "oeconomicus": {
      "checked": 17949,
-     "cmd": "LEMSIX_TEXTS=oeconomicus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem.tsv && LEMSIX_TEXTS=oeconomicus LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem.tsv /tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem_flagged.tsv",
-     "date": "2026-12-25",
+     "cmd": "LEMSIX_TEXTS=oeconomicus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/oeconomicus/A06/oeconomicus/lem.tsv && LEMSIX_TEXTS=oeconomicus LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/oeconomicus/A06/oeconomicus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/oeconomicus/A06/oeconomicus/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/oeconomicus/A06/oeconomicus/lem_flagged.tsv",
+     "date": "2026-12-28",
      "exit": 0,
      "expected": 17949,
-     "key": "e36bcd69530a",
-     "log_sha": "d57ba8a908fc"
+     "key": "0bf2e047b9bb",
+     "log_sha": "d24c8b4272e9",
+     "reused": "disk"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "4cfdb9b700de",
    "reports": {
     "oeconomicus": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/oeconomicus/A06/oeconomicus/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/0437aadc1fa5/oeconomicus/A06/oeconomicus/lem_flagged.tsv",
      "sha": "315175bdf98f"
     }
    },
-   "run_id": "f078dd297285",
+   "run_id": "54132fec8d9f",
    "sources": {
     "lemming_db": {
-     "sha": "8c2d65794591"
+     "sha": "f6e8355b6363"
     },
     "morpheus": {
-     "sha": "e7c5f1c318a3"
+     "sha": "6d7057ed1d8f"
     }
    }
   }
  ],
- "run_id": "f078dd297285",
+ "run_id": "54132fec8d9f",
  "snapshot": {
   "cards": {
    "1.1": "75e7efd3a421",
@@ -111,7 +113,7 @@
    "1.23": "e5be7d73efb2",
    "1.3": "b0e27ca8c4a9",
    "1.4": "97c8eb8bc418",
-   "1.5": "b3d648e05c92",
+   "1.5": "48f636dffba1",
    "1.6": "cad4bb881433",
    "1.7": "2fb4f6a1a3aa",
    "1.8": "f681c2b4a64d",

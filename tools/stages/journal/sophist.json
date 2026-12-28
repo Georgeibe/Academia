@@ -2584,29 +2584,29 @@
     "lemming": 16142,
     "morpheus": 16142
    },
-   "commit": "7a040ff3",
+   "commit": "680a8103",
    "counts": {
     "accepted": 832,
-    "fixed": 1,
-    "found": 833,
+    "fixed": 2,
+    "found": 834,
     "unresolved": 0
    },
    "data": {
-    "sophist.json": "fc8d064cfe7c"
+    "sophist.json": "d77d1be4a64b"
    },
-   "date": "2026-12-27",
-   "decisions_sha": "a61a88e19085",
+   "date": "2026-12-28",
+   "decisions_sha": "e0776be2d31d",
    "evidence": "tools/stages/evidence/sophist/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "99a9394e7bab",
+   "items_sha": "740a1403c168",
    "mode": "delta",
    "producers": [
     {
      "checked": 16142,
      "cmd": [
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/sophist.json /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/morph.tsv"
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/sophist.json /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/morph.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -2619,23 +2619,24 @@
      "parts": {
       "sophist": {
        "checked": 16142,
-       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/sophist.json /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/morph.tsv",
-       "date": "2026-12-27",
+       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/sophist.json /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/morph.tsv",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 16142,
-       "key": "af27f15fdce0",
-       "log_sha": "1612f80093e6"
+       "key": "8a1460cef06d",
+       "log_sha": "1612f80093e6",
+       "reused": "disk"
       }
      },
      "program": "tools/morph_check.py",
      "program_sha": "513eea9446d2",
      "reports": {
       "sophist": {
-       "path": "/tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/morph.tsv",
+       "path": "/tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/morph.tsv",
        "sha": "60e68d3f54b8"
       }
      },
-     "run_id": "2b32d939a407",
+     "run_id": "4327cd4ca729",
      "sources": {
       "morpheus": {
        "sha": "6d7057ed1d8f"
@@ -2645,7 +2646,7 @@
     {
      "checked": 16142,
      "cmd": [
-      "LEMSIX_TEXTS=sophist LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem.tsv && LEMSIX_TEXTS=sophist LEMSIX_COVERAGE=/tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem.tsv /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem_flagged.tsv"
+      "LEMSIX_TEXTS=sophist LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem.tsv && LEMSIX_TEXTS=sophist LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem_flagged.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -2659,23 +2660,24 @@
      "parts": {
       "sophist": {
        "checked": 16142,
-       "cmd": "LEMSIX_TEXTS=sophist LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem.tsv && LEMSIX_TEXTS=sophist LEMSIX_COVERAGE=/tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem.tsv /tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem_flagged.tsv",
-       "date": "2026-12-27",
+       "cmd": "LEMSIX_TEXTS=sophist LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem.tsv && LEMSIX_TEXTS=sophist LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem_flagged.tsv",
+       "date": "2026-12-28",
        "exit": 0,
        "expected": 16142,
-       "key": "272e308def69",
-       "log_sha": "d3492fb421ee"
+       "key": "3f29546d3fa4",
+       "log_sha": "7dde562baab4",
+       "reused": "disk"
       }
      },
      "program": "tools/eval/lemming_six.py",
      "program_sha": "4cfdb9b700de",
      "reports": {
       "sophist": {
-       "path": "/tmp/anagnosis_stages/519acd69a40f/sophist/A06/sophist/lem_flagged.tsv",
+       "path": "/tmp/anagnosis_stages/0437aadc1fa5/sophist/A06/sophist/lem_flagged.tsv",
        "sha": "be2b79ef532a"
       }
      },
-     "run_id": "2b32d939a407",
+     "run_id": "4327cd4ca729",
      "sources": {
       "lemming_db": {
        "sha": "f6e8355b6363"
@@ -2686,11 +2688,11 @@
      }
     }
    ],
-   "receipt_sha": "704b72c8a2df",
-   "reports_confirmed": "2026-12-27T04:03:36",
+   "receipt_sha": "348feafcafc5",
+   "reports_confirmed": "2026-12-28T09:39:15",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "f37fa556fe7c"
+    "tools/token_fixes.tsv": "d29c73b9b4aa"
    },
    "snapshot": {
     "cards": {
@@ -2923,7 +2925,7 @@
      "261.4": "0d6049639810",
      "261.5": "bc7d25f7bcfb",
      "262.1": "f84f5a58a363",
-     "262.2": "a6782f9b0dc4",
+     "262.2": "901b1e14c669",
      "262.3": "8562bc092dbc",
      "262.4": "02213c3cf6c2",
      "262.5": "0488a31c1fb5",
@@ -2973,11 +2975,11 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "7a040ff3",
+   "commit": "680a8103",
    "data": {
-    "sophist.json": "fc8d064cfe7c"
+    "sophist.json": "d77d1be4a64b"
    },
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "evidence": "tools/stages/evidence/sophist/A07.log",
    "exits": {
     "python3 tools/test_corpus.py": 0,
@@ -2986,7 +2988,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "bdf933de68b9",
+   "log_sha": "89f9aa27b5a1",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "31c5735ea520"
    },
@@ -3221,7 +3223,7 @@
      "261.4": "0d6049639810",
      "261.5": "bc7d25f7bcfb",
      "262.1": "f84f5a58a363",
-     "262.2": "a6782f9b0dc4",
+     "262.2": "901b1e14c669",
      "262.3": "8562bc092dbc",
      "262.4": "02213c3cf6c2",
      "262.5": "0488a31c1fb5",
@@ -4937,9 +4939,9 @@
     "provenance": 16142,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "a829bb69",
+   "commit": "680a8103",
    "data": {
-    "sophist.json": "c69f28ee412a"
+    "sophist.json": "d77d1be4a64b"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/sophist/A09.log",
@@ -4959,7 +4961,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "bd031236f2df",
+   "log_sha": "7b7fa761c800",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -5194,7 +5196,7 @@
      "261.4": "0d6049639810",
      "261.5": "bc7d25f7bcfb",
      "262.1": "f84f5a58a363",
-     "262.2": "a6782f9b0dc4",
+     "262.2": "901b1e14c669",
      "262.3": "8562bc092dbc",
      "262.4": "02213c3cf6c2",
      "262.5": "0488a31c1fb5",
@@ -5458,7 +5460,7 @@
      "261.4": "296c176e1da3",
      "261.5": "7c8847f51f05",
      "262.1": "0ab856d9e88d",
-     "262.2": "2702cc46fa46",
+     "262.2": "12d5a6114d04",
      "262.3": "3987f76bd2e1",
      "262.4": "827091ce2d58",
      "262.5": "1b5ab7b14a5b",
@@ -5515,9 +5517,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 18506
    },
-   "commit": "90f5e698",
+   "commit": "680a8103",
    "data": {
-    "sophist.json": "ba5510f3766d"
+    "sophist.json": "d77d1be4a64b"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/sophist/A10.log",
@@ -5533,12 +5535,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "b588d3d943fa",
+   "log_sha": "d4426b1d35fb",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "42f6489d4b3d",
     "tools/prep_case_fixes.tsv": "0593a7dd5ea3",
-    "tools/role_fixes.tsv": "b8530133630f",
+    "tools/role_fixes.tsv": "1ad088450c9a",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -7314,7 +7316,7 @@
      "261.4": "b2a754e8d791",
      "261.5": "1a6c0c10b196",
      "262.1": "45241b9b5a1e",
-     "262.2": "48586a87f556",
+     "262.2": "76475a11c646",
      "262.3": "b724aa2c485e",
      "262.4": "04073c3584bb",
      "262.5": "d717708f9988",
@@ -7575,9 +7577,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "a829bb69",
+   "commit": "680a8103",
    "data": {
-    "sophist.json": "c69f28ee412a"
+    "sophist.json": "d77d1be4a64b"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/sophist/A11.log",
@@ -7597,7 +7599,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "ce837e46bbbe",
+   "log_sha": "61e6388be893",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -8404,7 +8406,7 @@
      "κώλυσις": "05bb1d7f7cc7",
      "λέγω": "29f62396c7e8",
      "λέξις": "b462644fc8ae",
-     "λέων": "0a8f6e8f9b1a",
+     "λέων": "3411f7fb99b7",
      "λίμνη": "f081e1e4d0f9",
      "λαγχάνω": "dc345fe7eeaf",
      "λαμβάνω": "85add6f82c27",
@@ -8721,7 +8723,7 @@
      "σκεπτέος": "24b3c8de8354",
      "σκεῦος": "9e01d87b4898",
      "σκιά": "64e02381607e",
-     "σκληρός": "b2a3446ee25e",
+     "σκληρός": "f203b2fd35cb",
      "σκοπέω": "0788ec47e953",
      "σκοπός": "de00c173d58d",
      "σκοτεινός": "d1c985942df7",
@@ -8944,7 +8946,7 @@
      "ψυχεμπορικός": "7fd477b545f9",
      "ψυχρός": "86879d44d2de",
      "ἀήθης": "9092e69de3a9",
-     "ἀγαθός": "49a8df8c9f4c",
+     "ἀγαθός": "a5e0b87166ee",
      "ἀγαπάω": "c0cb33f1cda2",
      "ἀγκιστρευτικός": "0f0ff0e12a3a",
      "ἀγνοέω": "646a040c996c",
@@ -9260,7 +9262,7 @@
      "ἑταῖρος": "49793e00691c",
      "ἔθνος": "9a5936ef19ca",
      "ἔκγονος": "316f061a5ef0",
-     "ἔλαφος": "8be040312014",
+     "ἔλαφος": "5eb3be03f6a0",
      "ἔλεγχος": "d3e098f21b56",
      "ἔμμισθος": "eaff6c99ae35",
      "ἔμπορος": "81270d696e48",
@@ -9423,21 +9425,21 @@
    "checked": {
     "grammar": 262
    },
-   "commit": "90f5e698",
+   "commit": "680a8103",
    "counts": {
     "accepted": 447,
-    "fixed": 1,
-    "found": 448,
+    "fixed": 3,
+    "found": 450,
     "unresolved": 0
    },
    "data": {
-    "sophist.json": "ba5510f3766d"
+    "sophist.json": "d77d1be4a64b"
    },
    "date": "2026-12-28",
-   "decisions_sha": "3ae6a7e8edbe",
+   "decisions_sha": "58661e8869d2",
    "evidence": "tools/stages/evidence/sophist/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "e3321b02e400",
+   "items_sha": "e839a93c7902",
    "mode": "delta",
    "producers": [
     {
@@ -9468,18 +9470,18 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "sophist": {
-       "path": "/tmp/anagnosis_stages/cc19da2073e3/sophist/A12/sophist/grammar.log",
+       "path": "/tmp/anagnosis_stages/0437aadc1fa5/sophist/A12/sophist/grammar.log",
        "sha": "6fb261d46a05"
       }
      },
-     "run_id": "5e5ab73f5570",
+     "run_id": "2dfd8dae5017",
      "sources": {}
     }
    ],
-   "receipt_sha": "20676f04a22d",
-   "reports_confirmed": "2026-12-28T01:34:24",
+   "receipt_sha": "90fd3457ea41",
+   "reports_confirmed": "2026-12-28T09:37:53",
    "rules": {
-    "tools/token_fixes.tsv": "f37fa556fe7c"
+    "tools/token_fixes.tsv": "d29c73b9b4aa"
    },
    "snapshot": {
     "cards": {
@@ -9712,7 +9714,7 @@
      "261.4": "0d6049639810",
      "261.5": "bc7d25f7bcfb",
      "262.1": "f84f5a58a363",
-     "262.2": "a6782f9b0dc4",
+     "262.2": "901b1e14c669",
      "262.3": "8562bc092dbc",
      "262.4": "02213c3cf6c2",
      "262.5": "0488a31c1fb5",
@@ -9976,7 +9978,7 @@
      "261.4": "b2a754e8d791",
      "261.5": "1a6c0c10b196",
      "262.1": "45241b9b5a1e",
-     "262.2": "48586a87f556",
+     "262.2": "76475a11c646",
      "262.3": "b724aa2c485e",
      "262.4": "04073c3584bb",
      "262.5": "d717708f9988",
