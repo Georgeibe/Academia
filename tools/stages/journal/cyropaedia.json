@@ -25155,7 +25155,7 @@
     "provenance": 79759,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "191f3eb4",
+   "commit": "48dd3e97",
    "data": {
     "cyropaedia-1.json": "3b58ab267b4e",
     "cyropaedia-2.json": "06e9bded885b",
@@ -25164,13 +25164,13 @@
     "cyropaedia-5.json": "a2efb81927c1",
     "cyropaedia-6.json": "5ad6791042ff",
     "cyropaedia-7.json": "5e27ab455911",
-    "cyropaedia-8.json": "7506f9b898ea"
+    "cyropaedia-8.json": "f5d921e05643"
    },
    "date": "2026-12-28",
    "evidence": "tools/stages/evidence/cyropaedia/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -25184,7 +25184,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "ce5cb90ab650",
+   "log_sha": "e6e8a260f68c",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -27768,7 +27768,7 @@
      "8:1.30": "556d833ca9ab",
      "8:1.31": "99d6f748b55e",
      "8:1.32": "4289b4549661",
-     "8:1.33": "8188e3594386",
+     "8:1.33": "07055c4ab447",
      "8:1.34": "7c8847f51f05",
      "8:1.35": "2c17ebf81e4a",
      "8:1.36": "b411d6d96d2a",
@@ -27849,7 +27849,7 @@
      "8:3.35": "31839acd80b3",
      "8:3.36": "183131d9280f",
      "8:3.37": "a81690137bb8",
-     "8:3.38": "ce362e451d49",
+     "8:3.38": "b48bf2ab523b",
      "8:3.39": "0a5a21012dc8",
      "8:3.4": "733d045fe829",
      "8:3.40": "97489704bed5",
@@ -27893,7 +27893,7 @@
      "8:4.3": "4cbc34b37128",
      "8:4.30": "f4c4381f3c94",
      "8:4.31": "a2da100f1ab9",
-     "8:4.32": "166b8b695aba",
+     "8:4.32": "b005fc7af136",
      "8:4.33": "36825f7bd108",
      "8:4.34": "b7bcbc3579c9",
      "8:4.35": "b04115932a82",
@@ -28012,9 +28012,9 @@
      "8:8.9": "e742a2a3638d"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "441891 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19548 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL charmides: reading by AI shown for 0 words without proof, not shown for 45 (rerun tools/p"
+   "why": ""
   },
   "A10": {
    "algo": {
