@@ -4263,40 +4263,40 @@
     "lemming": 36147,
     "morpheus": 36147
    },
-   "commit": "c4677fca",
+   "commit": "441e8c98",
    "counts": {
-    "accepted": 1481,
+    "accepted": 1591,
     "fixed": 0,
-    "found": 1481,
+    "found": 1591,
     "unresolved": 0
    },
    "data": {
-    "memorabilia-1.json": "818a47507fd9",
-    "memorabilia-2.json": "10ab2afd2258",
-    "memorabilia-3.json": "03f96804e15b",
-    "memorabilia-4.json": "4bef49743edd"
+    "memorabilia-1.json": "8632ce2749b9",
+    "memorabilia-2.json": "e7d68e2c8a61",
+    "memorabilia-3.json": "ed5c9474ef47",
+    "memorabilia-4.json": "c4ce73b1877d"
    },
-   "date": "2026-12-25",
-   "decisions_sha": "d4fa0f6413cd",
+   "date": "2026-12-29",
+   "decisions_sha": "f5ae0895e198",
    "evidence": "tools/stages/evidence/memorabilia/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "70c40b0c7799",
+   "items_sha": "8a2072c67419",
    "mode": "delta",
    "producers": [
     {
      "checked": 36147,
      "cmd": [
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-1.json /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-1/morph.tsv",
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-2.json /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-2/morph.tsv",
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-3.json /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-3/morph.tsv",
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-4.json /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-4/morph.tsv"
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-1.json /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/morph.tsv",
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-2.json /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/morph.tsv",
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-3.json /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/morph.tsv",
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-4.json /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/morph.tsv"
      ],
      "error": "",
      "exit": 0,
      "expected": 36147,
-     "found": 1558,
+     "found": 1578,
      "imports": {
       "tools/morph_check.py": "513eea9446d2"
      },
@@ -4304,38 +4304,38 @@
      "parts": {
       "memorabilia-1": {
        "checked": 8062,
-       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-1.json /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-1/morph.tsv",
-       "date": "2026-12-25",
+       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-1.json /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/morph.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 8062,
-       "key": "84cc03281dc5",
-       "log_sha": "ff58695c302e"
+       "key": "af23ddf11177",
+       "log_sha": "0167739851f3"
       },
       "memorabilia-2": {
        "checked": 9096,
-       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-2.json /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-2/morph.tsv",
-       "date": "2026-12-25",
+       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-2.json /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/morph.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 9096,
-       "key": "b042c2fdc6f9",
-       "log_sha": "4da85006268b"
+       "key": "5ee8382b6f24",
+       "log_sha": "167b761616a4"
       },
       "memorabilia-3": {
        "checked": 9551,
-       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-3.json /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-3/morph.tsv",
-       "date": "2026-12-25",
+       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-3.json /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/morph.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 9551,
-       "key": "ceb3053e8342",
-       "log_sha": "1b9b49e1e674"
+       "key": "85c375f9439b",
+       "log_sha": "b649aa47ed72"
       },
       "memorabilia-4": {
        "checked": 9438,
-       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-4.json /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-4/morph.tsv",
-       "date": "2026-12-25",
+       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-4.json /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/morph.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 9438,
-       "key": "9e78d98c6328",
+       "key": "50033dec3fbc",
        "log_sha": "355f0ec78b48"
       }
      },
@@ -4343,50 +4343,50 @@
      "program_sha": "513eea9446d2",
      "reports": {
       "memorabilia-1": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-1/morph.tsv",
-       "sha": "01f43df6ad8a"
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/morph.tsv",
+       "sha": "9e36d48d1a52"
       },
       "memorabilia-2": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-2/morph.tsv",
-       "sha": "a8dc0ce92f62"
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/morph.tsv",
+       "sha": "38f5ae4c1dbf"
       },
       "memorabilia-3": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-3/morph.tsv",
-       "sha": "9b5511b16af2"
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/morph.tsv",
+       "sha": "8a76476ba26b"
       },
       "memorabilia-4": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-4/morph.tsv",
-       "sha": "9ea6c76f7744"
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/morph.tsv",
+       "sha": "558851c60a93"
       }
      },
-     "run_id": "57f6e88903e5",
+     "run_id": "5a5d3eecf150",
      "sources": {
       "morpheus:memorabilia-1": {
-       "sha": "e7c5f1c318a3"
+       "sha": "6d7057ed1d8f"
       },
       "morpheus:memorabilia-2": {
-       "sha": "e7c5f1c318a3"
+       "sha": "6d7057ed1d8f"
       },
       "morpheus:memorabilia-3": {
-       "sha": "e7c5f1c318a3"
+       "sha": "6d7057ed1d8f"
       },
       "morpheus:memorabilia-4": {
-       "sha": "e7c5f1c318a3"
+       "sha": "6d7057ed1d8f"
       }
      }
     },
     {
      "checked": 36147,
      "cmd": [
-      "LEMSIX_TEXTS=memorabilia-1 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-1/lem.tsv && LEMSIX_TEXTS=memorabilia-1 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-1/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-1/lem.tsv /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-1/lem_flagged.tsv",
-      "LEMSIX_TEXTS=memorabilia-2 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-2/lem.tsv && LEMSIX_TEXTS=memorabilia-2 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-2/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-2/lem.tsv /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-2/lem_flagged.tsv",
-      "LEMSIX_TEXTS=memorabilia-3 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-3/lem.tsv && LEMSIX_TEXTS=memorabilia-3 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-3/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-3/lem.tsv /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-3/lem_flagged.tsv",
-      "LEMSIX_TEXTS=memorabilia-4 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-4/lem.tsv && LEMSIX_TEXTS=memorabilia-4 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-4/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-4/lem.tsv /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-4/lem_flagged.tsv"
+      "LEMSIX_TEXTS=memorabilia-1 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/lem.tsv && LEMSIX_TEXTS=memorabilia-1 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/lem_flagged.tsv",
+      "LEMSIX_TEXTS=memorabilia-2 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/lem.tsv && LEMSIX_TEXTS=memorabilia-2 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/lem_flagged.tsv",
+      "LEMSIX_TEXTS=memorabilia-3 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/lem.tsv && LEMSIX_TEXTS=memorabilia-3 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/lem_flagged.tsv",
+      "LEMSIX_TEXTS=memorabilia-4 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/lem.tsv && LEMSIX_TEXTS=memorabilia-4 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/lem_flagged.tsv"
      ],
      "error": "",
      "exit": 0,
      "expected": 36147,
-     "found": 762,
+     "found": 761,
      "imports": {
       "tools/eval/lemming_six.py": "4cfdb9b700de",
       "tools/safe_store.py": "41f46c54b504"
@@ -4395,95 +4395,95 @@
      "parts": {
       "memorabilia-1": {
        "checked": 8062,
-       "cmd": "LEMSIX_TEXTS=memorabilia-1 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-1/lem.tsv && LEMSIX_TEXTS=memorabilia-1 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-1/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-1/lem.tsv /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-1/lem_flagged.tsv",
-       "date": "2026-12-25",
+       "cmd": "LEMSIX_TEXTS=memorabilia-1 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/lem.tsv && LEMSIX_TEXTS=memorabilia-1 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/lem_flagged.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 8062,
-       "key": "c2c26812fa59",
-       "log_sha": "e422ed0867a2"
+       "key": "75b66404b802",
+       "log_sha": "0c2cb826355d"
       },
       "memorabilia-2": {
        "checked": 9096,
-       "cmd": "LEMSIX_TEXTS=memorabilia-2 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-2/lem.tsv && LEMSIX_TEXTS=memorabilia-2 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-2/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-2/lem.tsv /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-2/lem_flagged.tsv",
-       "date": "2026-12-25",
+       "cmd": "LEMSIX_TEXTS=memorabilia-2 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/lem.tsv && LEMSIX_TEXTS=memorabilia-2 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/lem_flagged.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 9096,
-       "key": "597d96b45146",
-       "log_sha": "1db594ace3c2"
+       "key": "bd4c0442317b",
+       "log_sha": "ae34695dfad4"
       },
       "memorabilia-3": {
        "checked": 9551,
-       "cmd": "LEMSIX_TEXTS=memorabilia-3 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-3/lem.tsv && LEMSIX_TEXTS=memorabilia-3 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-3/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-3/lem.tsv /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-3/lem_flagged.tsv",
-       "date": "2026-12-25",
+       "cmd": "LEMSIX_TEXTS=memorabilia-3 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/lem.tsv && LEMSIX_TEXTS=memorabilia-3 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/lem_flagged.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 9551,
-       "key": "14b648f4bf15",
-       "log_sha": "872e8ba29c29"
+       "key": "9a37104e656d",
+       "log_sha": "b6b5238f7aa3"
       },
       "memorabilia-4": {
        "checked": 9438,
-       "cmd": "LEMSIX_TEXTS=memorabilia-4 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-4/lem.tsv && LEMSIX_TEXTS=memorabilia-4 LEMSIX_COVERAGE=/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-4/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-4/lem.tsv /tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-4/lem_flagged.tsv",
-       "date": "2026-12-25",
+       "cmd": "LEMSIX_TEXTS=memorabilia-4 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/lem.tsv && LEMSIX_TEXTS=memorabilia-4 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/lem_flagged.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 9438,
-       "key": "4a1a8278095a",
-       "log_sha": "630032e7ded4"
+       "key": "b3320c306bfc",
+       "log_sha": "2a1d38435e74"
       }
      },
      "program": "tools/eval/lemming_six.py",
      "program_sha": "4cfdb9b700de",
      "reports": {
       "memorabilia-1": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-1/lem_flagged.tsv",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/lem_flagged.tsv",
        "sha": "bbe78067431c"
       },
       "memorabilia-2": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-2/lem_flagged.tsv",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/lem_flagged.tsv",
        "sha": "cdb9aa8fa340"
       },
       "memorabilia-3": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-3/lem_flagged.tsv",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/lem_flagged.tsv",
        "sha": "ea6c32779eb6"
       },
       "memorabilia-4": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/memorabilia/A06/memorabilia-4/lem_flagged.tsv",
-       "sha": "ba764b222de3"
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/lem_flagged.tsv",
+       "sha": "6c8824e099c5"
       }
      },
-     "run_id": "57f6e88903e5",
+     "run_id": "5a5d3eecf150",
      "sources": {
       "lemming_db:memorabilia-1": {
-       "sha": "8c2d65794591"
+       "sha": "f6e8355b6363"
       },
       "lemming_db:memorabilia-2": {
-       "sha": "8c2d65794591"
+       "sha": "f6e8355b6363"
       },
       "lemming_db:memorabilia-3": {
-       "sha": "8c2d65794591"
+       "sha": "f6e8355b6363"
       },
       "lemming_db:memorabilia-4": {
-       "sha": "8c2d65794591"
+       "sha": "f6e8355b6363"
       },
       "morpheus:memorabilia-1": {
-       "sha": "e7c5f1c318a3"
+       "sha": "6d7057ed1d8f"
       },
       "morpheus:memorabilia-2": {
-       "sha": "e7c5f1c318a3"
+       "sha": "6d7057ed1d8f"
       },
       "morpheus:memorabilia-3": {
-       "sha": "e7c5f1c318a3"
+       "sha": "6d7057ed1d8f"
       },
       "morpheus:memorabilia-4": {
-       "sha": "e7c5f1c318a3"
+       "sha": "6d7057ed1d8f"
       }
      }
     }
    ],
-   "receipt_sha": "331f13e53b09",
-   "reports_confirmed": "2026-12-25T22:21:03",
+   "receipt_sha": "1a5c40e01cd0",
+   "reports_confirmed": "2026-12-29T12:21:51",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "d0ddfe115613"
+    "tools/token_fixes.tsv": "0d018f1f2078"
    },
    "snapshot": {
     "cards": {
@@ -4492,10 +4492,10 @@
      "1:1.11": "a0c9abb97ef0",
      "1:1.12": "0ed502a53a94",
      "1:1.13": "aedb0605448c",
-     "1:1.14": "df8944826e6b",
+     "1:1.14": "bc7ebd4aa6e5",
      "1:1.15": "8598fb0ceef0",
      "1:1.16": "12a6cdae99dd",
-     "1:1.17": "ef56814f917c",
+     "1:1.17": "c0c78ab533aa",
      "1:1.18": "59a614024e58",
      "1:1.19": "77acae817743",
      "1:1.2": "5cf379821fd7",
@@ -4520,7 +4520,7 @@
      "1:2.19": "7a1d77822549",
      "1:2.2": "bc25932680a6",
      "1:2.20": "57f9600939f4",
-     "1:2.21": "895ce832ad44",
+     "1:2.21": "afa932d35896",
      "1:2.22": "6f836dfff1bc",
      "1:2.23": "abbe614203dd",
      "1:2.24": "64565f35f46a",
@@ -4536,7 +4536,7 @@
      "1:2.33": "9054cf28af2f",
      "1:2.34": "5440e57cfbae",
      "1:2.35": "f75738d1a122",
-     "1:2.36": "dad1c3796573",
+     "1:2.36": "ff262bc79431",
      "1:2.37": "d8b04713d27b",
      "1:2.38": "a4f8841fb00b",
      "1:2.39": "fd8c18cfcacd",
@@ -4546,12 +4546,12 @@
      "1:2.42": "3e43f37efda9",
      "1:2.43": "df918d244553",
      "1:2.44": "3a33030666a7",
-     "1:2.45": "b4a3ed98eaab",
+     "1:2.45": "d47d58817de4",
      "1:2.46": "d8958f23c848",
      "1:2.47": "bd29d6633df8",
      "1:2.48": "78fd6d97a1a3",
      "1:2.49": "658b657cfbce",
-     "1:2.5": "7638842be934",
+     "1:2.5": "e2af265fc2aa",
      "1:2.50": "021d5d80a2c1",
      "1:2.51": "38c3448037b4",
      "1:2.52": "a964ca24dad9",
@@ -4561,11 +4561,11 @@
      "1:2.56": "c4df07078550",
      "1:2.57": "ab9c07d8d824",
      "1:2.58": "12fd5e777ee0",
-     "1:2.59": "9012e39691eb",
+     "1:2.59": "b80cbf7eac91",
      "1:2.6": "c00cca5147b3",
-     "1:2.60": "e721d09630ab",
+     "1:2.60": "0d454f693970",
      "1:2.61": "42f9f412109d",
-     "1:2.62": "020d82b2c869",
+     "1:2.62": "b0e68810f10e",
      "1:2.63": "712cb4b69323",
      "1:2.64": "52465a4fe7c7",
      "1:2.7": "09e0c29fd3e5",
@@ -4581,7 +4581,7 @@
      "1:3.2": "5c9e34fe7699",
      "1:3.3": "170a734b5dad",
      "1:3.4": "f41337c70709",
-     "1:3.5": "4c5c08a35310",
+     "1:3.5": "6a8fe390cae8",
      "1:3.6": "834734e6ce48",
      "1:3.7": "51f9fffdd96a",
      "1:3.8": "ba828c26a769",
@@ -4591,7 +4591,7 @@
      "1:4.11": "d82eba089a64",
      "1:4.12": "406c98d788aa",
      "1:4.13": "99b3329744ae",
-     "1:4.14": "229784f22077",
+     "1:4.14": "87eec942770a",
      "1:4.15": "cfaba9820e6c",
      "1:4.16": "36679d119ad0",
      "1:4.17": "f57bd29551dd",
@@ -4618,7 +4618,7 @@
      "1:6.13": "758f76875240",
      "1:6.14": "30f3c2625c43",
      "1:6.15": "28af16d83840",
-     "1:6.2": "c0e23389d161",
+     "1:6.2": "ecab87a4930b",
      "1:6.3": "3fedebf11246",
      "1:6.4": "959c93b5187d",
      "1:6.5": "0c5a81e5ea1e",
@@ -4644,14 +4644,14 @@
      "2:1.19": "81250e91d6c2",
      "2:1.2": "83a5a4d342c5",
      "2:1.20": "5c6895193837",
-     "2:1.21": "2b483307b125",
+     "2:1.21": "966d8540be37",
      "2:1.22": "f306115cbc62",
      "2:1.23": "016d1250b0af",
      "2:1.24": "b5c8dc61b1ff",
      "2:1.25": "06d1f3b9cea4",
      "2:1.26": "5e534220b3a4",
-     "2:1.27": "27e0895d06a3",
-     "2:1.28": "7a4e82ab749b",
+     "2:1.27": "4d7f0b4049a3",
+     "2:1.28": "7cc51306455d",
      "2:1.29": "07cc378c87bd",
      "2:1.3": "6e0470e49f63",
      "2:1.30": "370d5c785f97",
@@ -4665,7 +4665,7 @@
      "2:1.7": "820ad8d45140",
      "2:1.8": "337801fc8226",
      "2:1.9": "d63e6ebfb4d5",
-     "2:10.1": "ef3c29ac2753",
+     "2:10.1": "065d09b17262",
      "2:10.2": "2e77e79923df",
      "2:10.3": "2f57e62392eb",
      "2:10.4": "25221f0e4f5f",
@@ -4677,7 +4677,7 @@
      "2:2.12": "3f2476055d82",
      "2:2.13": "a5b2d6719c05",
      "2:2.14": "911541b1e267",
-     "2:2.2": "12dcb95e41dd",
+     "2:2.2": "aec813951391",
      "2:2.3": "2434017ee016",
      "2:2.4": "df5c9ac4ac01",
      "2:2.5": "4bb2226ab7ac",
@@ -4691,10 +4691,10 @@
      "2:3.12": "94320952d2c5",
      "2:3.13": "8f7ec9c30c96",
      "2:3.14": "fd1d2a511fe3",
-     "2:3.15": "3f01435fb589",
+     "2:3.15": "c27268b72e88",
      "2:3.16": "1c75357a8e11",
      "2:3.17": "630617f23677",
-     "2:3.18": "e9ea0bd0f2c0",
+     "2:3.18": "e43ac685cd79",
      "2:3.19": "23aaece095ea",
      "2:3.2": "67cb255d8297",
      "2:3.3": "ad3b1410bd17",
@@ -4709,7 +4709,7 @@
      "2:4.3": "cb737b2fb7cc",
      "2:4.4": "6cd67e4ef63b",
      "2:4.5": "ab44dc1e49d9",
-     "2:4.6": "55007436f98f",
+     "2:4.6": "21f1f467e42a",
      "2:4.7": "4bc69fd30a45",
      "2:5.1": "3d947bf54d99",
      "2:5.2": "a13cf7f3ee08",
@@ -4723,7 +4723,7 @@
      "2:6.13": "169ce2b70e55",
      "2:6.14": "8b359e8c41ee",
      "2:6.15": "1028a6f7d65b",
-     "2:6.16": "f24a17bf3231",
+     "2:6.16": "5a633a4151ea",
      "2:6.17": "3dcde7a6668d",
      "2:6.18": "75161808ed55",
      "2:6.19": "8e3aba2f4e06",
@@ -4760,7 +4760,7 @@
      "2:7.11": "9f71e7e1443e",
      "2:7.12": "b9829a390d47",
      "2:7.13": "f8876dff69c3",
-     "2:7.14": "1065208fe7c0",
+     "2:7.14": "0ed80ddd3953",
      "2:7.2": "601ba24c1d25",
      "2:7.3": "c56dc76ba40f",
      "2:7.4": "0f9af74523ee",
@@ -4804,7 +4804,7 @@
      "3:10.2": "a6e654bc3c80",
      "3:10.3": "49cc3b40db35",
      "3:10.4": "bd1603fd7044",
-     "3:10.5": "5df52b8c48bc",
+     "3:10.5": "8f7134544c21",
      "3:10.6": "1b6b0153a553",
      "3:10.7": "0d483d88584e",
      "3:10.8": "5a36aecf2cc3",
@@ -4826,14 +4826,14 @@
      "3:11.6": "635e31181f5c",
      "3:11.7": "fe94f203e470",
      "3:11.8": "a6bd012ebb4e",
-     "3:11.9": "3bfa9aeb5a6d",
+     "3:11.9": "a5578b00f9f6",
      "3:12.1": "1bff8f822a4f",
      "3:12.2": "1c76833da29b",
      "3:12.3": "20e615e79beb",
      "3:12.4": "65fcdb5b596d",
      "3:12.5": "8a50ffebdec6",
      "3:12.6": "ea004c5b7601",
-     "3:12.7": "b092e162f200",
+     "3:12.7": "191ec1d805be",
      "3:12.8": "4e34b8804864",
      "3:13.1": "be0829fa90b4",
      "3:13.2": "5dad4fa1baec",
@@ -4853,7 +4853,7 @@
      "3:2.3": "b4de5b312fbe",
      "3:2.4": "a8ddd5a6f549",
      "3:3.1": "eec45ce39bef",
-     "3:3.10": "bd07c5d4479e",
+     "3:3.10": "ade936f4f319",
      "3:3.11": "06c07f5dd857",
      "3:3.12": "7be07a78848b",
      "3:3.13": "8c9e8d3eceb3",
@@ -4875,12 +4875,12 @@
      "3:4.3": "7d12e7f76b12",
      "3:4.4": "9ae642c52e77",
      "3:4.5": "2dc0473a1821",
-     "3:4.6": "aeed10d3654b",
+     "3:4.6": "2f5611a91b61",
      "3:4.7": "7f4e33ebf783",
      "3:4.8": "2a42584696eb",
      "3:4.9": "00c87b513832",
      "3:5.1": "399537ee99d5",
-     "3:5.10": "b7f8e523e354",
+     "3:5.10": "26fbb034b149",
      "3:5.11": "382426cbdefa",
      "3:5.12": "ca5676278f4f",
      "3:5.13": "a29655cd603f",
@@ -4959,7 +4959,7 @@
      "3:9.7": "2dda14ec96ee",
      "3:9.8": "ebb41f809e21",
      "3:9.9": "fb4a80f819ce",
-     "4:1.1": "bbbd59e60af4",
+     "4:1.1": "10437c85d112",
      "4:1.2": "69d1631268d9",
      "4:1.3": "3c65147ca3b8",
      "4:1.4": "bf51d2429c85",
@@ -4972,11 +4972,11 @@
      "4:2.14": "7dced8074d1d",
      "4:2.15": "10b851036846",
      "4:2.16": "5077a2d63d3e",
-     "4:2.17": "ba4173942212",
+     "4:2.17": "f9febde2c043",
      "4:2.18": "b406d8541ad9",
      "4:2.19": "d09e910a72a8",
      "4:2.2": "d19ed3efed96",
-     "4:2.20": "02119c04a2f1",
+     "4:2.20": "76e69d12946a",
      "4:2.21": "3c051bed4e06",
      "4:2.22": "b67d13b886a2",
      "4:2.23": "5935c5c028e3",
@@ -4988,7 +4988,7 @@
      "4:2.29": "3041a87854e6",
      "4:2.3": "ba91ff31a42c",
      "4:2.30": "83f26a4a2400",
-     "4:2.31": "06612adc1029",
+     "4:2.31": "b03b08d7225c",
      "4:2.32": "cd25cbcdf742",
      "4:2.33": "5c0af432a573",
      "4:2.34": "ee93fe00b774",
@@ -5004,7 +5004,7 @@
      "4:2.7": "0fbb58cf129e",
      "4:2.8": "624d6deb4d6f",
      "4:2.9": "e18716f663f9",
-     "4:3.1": "86eda8122198",
+     "4:3.1": "38844e7f4933",
      "4:3.10": "a1d0a5bd98b5",
      "4:3.11": "d468c59d3168",
      "4:3.12": "30a0dfbf3def",
@@ -5071,7 +5071,7 @@
      "4:6.4": "d784672447cd",
      "4:6.5": "de24b4ed5312",
      "4:6.6": "ac5d0972ddf4",
-     "4:6.7": "26d331377421",
+     "4:6.7": "2cee24f967e2",
      "4:6.8": "10da70564b16",
      "4:6.9": "f47c3d0c4be6",
      "4:7.1": "441261ed502b",
@@ -5082,16 +5082,16 @@
      "4:7.5": "de1f0e111282",
      "4:7.6": "5e4f0f63fb45",
      "4:7.7": "a0a5aa8422ce",
-     "4:7.8": "97098ac17fe6",
+     "4:7.8": "1f8856224e7b",
      "4:7.9": "9ff1ad4c572e",
      "4:8.1": "9fb2ff6f8570",
      "4:8.10": "72bb1b5220c8",
-     "4:8.11": "d50ef7fdcbe3",
+     "4:8.11": "35f50541e504",
      "4:8.2": "6e82f980b37c",
      "4:8.3": "8c5d2ab17995",
      "4:8.4": "a948abae5cf4",
      "4:8.5": "63b9ffd29018",
-     "4:8.6": "9a86586a897b",
+     "4:8.6": "e2a94750f228",
      "4:8.7": "6844899728bc",
      "4:8.8": "eb94d789cf93",
      "4:8.9": "b36763e9755c"
@@ -5112,12 +5112,12 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "fb723e7c",
+   "commit": "441e8c98",
    "data": {
     "memorabilia-1.json": "8632ce2749b9",
     "memorabilia-2.json": "e7d68e2c8a61",
     "memorabilia-3.json": "ed5c9474ef47",
-    "memorabilia-4.json": "118d3e872c49"
+    "memorabilia-4.json": "c4ce73b1877d"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/memorabilia/A07.log",
@@ -5128,7 +5128,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "e9bc83f23b97",
+   "log_sha": "ddb5edfa5d0d",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "e3b0c44298fc"
    },
@@ -5623,7 +5623,7 @@
      "4:2.18": "b406d8541ad9",
      "4:2.19": "d09e910a72a8",
      "4:2.2": "d19ed3efed96",
-     "4:2.20": "f8b978009479",
+     "4:2.20": "76e69d12946a",
      "4:2.21": "3c051bed4e06",
      "4:2.22": "b67d13b886a2",
      "4:2.23": "5935c5c028e3",
@@ -10996,12 +10996,12 @@
     "provenance": 36147,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "fb723e7c",
+   "commit": "441e8c98",
    "data": {
     "memorabilia-1.json": "8632ce2749b9",
     "memorabilia-2.json": "e7d68e2c8a61",
     "memorabilia-3.json": "ed5c9474ef47",
-    "memorabilia-4.json": "118d3e872c49"
+    "memorabilia-4.json": "c4ce73b1877d"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/memorabilia/A09.log",
@@ -11021,7 +11021,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "c6108a1e5697",
+   "log_sha": "f220983fb18a",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -11516,7 +11516,7 @@
      "4:2.18": "b406d8541ad9",
      "4:2.19": "d09e910a72a8",
      "4:2.2": "d19ed3efed96",
-     "4:2.20": "f8b978009479",
+     "4:2.20": "76e69d12946a",
      "4:2.21": "3c051bed4e06",
      "4:2.22": "b67d13b886a2",
      "4:2.23": "5935c5c028e3",
@@ -12126,7 +12126,7 @@
      "4:2.18": "643f6cbf2bdd",
      "4:2.19": "1f94087d807c",
      "4:2.2": "6a948911e670",
-     "4:2.20": "9337d938d659",
+     "4:2.20": "d54a1bdb51f7",
      "4:2.21": "5714722f56d2",
      "4:2.22": "2a709e6cf9a8",
      "4:2.23": "f2f2293e61e8",
@@ -12269,12 +12269,12 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 42343
    },
-   "commit": "fb723e7c",
+   "commit": "441e8c98",
    "data": {
     "memorabilia-1.json": "8632ce2749b9",
     "memorabilia-2.json": "e7d68e2c8a61",
     "memorabilia-3.json": "ed5c9474ef47",
-    "memorabilia-4.json": "118d3e872c49"
+    "memorabilia-4.json": "c4ce73b1877d"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/memorabilia/A10.log",
@@ -12290,12 +12290,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "130088300823",
+   "log_sha": "d881c13085fc",
    "rules": {
-    "tools/alt_context.tsv": "60dda2167d1e",
+    "tools/alt_context.tsv": "b76026f6f032",
     "tools/hortative.tsv": "1d229c02e22a",
     "tools/prep_case_fixes.tsv": "77176f967fb8",
-    "tools/role_fixes.tsv": "86de5fe73348",
+    "tools/role_fixes.tsv": "5563d8260769",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -16746,7 +16746,7 @@
      "4:2.18": "747362061246",
      "4:2.19": "c612e39dba5a",
      "4:2.2": "8963c44a5dd8",
-     "4:2.20": "9f6d7d8ef846",
+     "4:2.20": "a38e50bbee7e",
      "4:2.21": "a291956c91b8",
      "4:2.22": "4443b746295e",
      "4:2.23": "8df39d403edb",
@@ -17409,12 +17409,12 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "fb723e7c",
+   "commit": "441e8c98",
    "data": {
     "memorabilia-1.json": "8632ce2749b9",
     "memorabilia-2.json": "e7d68e2c8a61",
     "memorabilia-3.json": "ed5c9474ef47",
-    "memorabilia-4.json": "118d3e872c49"
+    "memorabilia-4.json": "c4ce73b1877d"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/memorabilia/A11.log",
@@ -17434,7 +17434,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "d63abeab4d40",
+   "log_sha": "a4b5af249dbe",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -23852,24 +23852,24 @@
    "checked": {
     "grammar": 608
    },
-   "commit": "fb723e7c",
+   "commit": "441e8c98",
    "counts": {
     "accepted": 643,
-    "fixed": 61,
-    "found": 704,
+    "fixed": 63,
+    "found": 706,
     "unresolved": 0
    },
    "data": {
     "memorabilia-1.json": "8632ce2749b9",
     "memorabilia-2.json": "e7d68e2c8a61",
     "memorabilia-3.json": "ed5c9474ef47",
-    "memorabilia-4.json": "118d3e872c49"
+    "memorabilia-4.json": "c4ce73b1877d"
    },
    "date": "2026-12-29",
-   "decisions_sha": "14b724ce57a8",
+   "decisions_sha": "5c1f68120420",
    "evidence": "tools/stages/evidence/memorabilia/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "a6a3376d1349",
+   "items_sha": "ef9f091b7ad3",
    "mode": "delta",
    "producers": [
     {
@@ -23946,14 +23946,14 @@
        "sha": "08ae77a31ea7"
       }
      },
-     "run_id": "0ddb74a73410",
+     "run_id": "bb9f198698bd",
      "sources": {}
     }
    ],
-   "receipt_sha": "a7bc4379df9f",
-   "reports_confirmed": "2026-12-29T11:24:40",
+   "receipt_sha": "e9abace6a38d",
+   "reports_confirmed": "2026-12-29T12:21:50",
    "rules": {
-    "tools/token_fixes.tsv": "b4dd24a08782"
+    "tools/token_fixes.tsv": "0d018f1f2078"
    },
    "snapshot": {
     "cards": {
@@ -24446,7 +24446,7 @@
      "4:2.18": "b406d8541ad9",
      "4:2.19": "d09e910a72a8",
      "4:2.2": "d19ed3efed96",
-     "4:2.20": "f8b978009479",
+     "4:2.20": "76e69d12946a",
      "4:2.21": "3c051bed4e06",
      "4:2.22": "b67d13b886a2",
      "4:2.23": "5935c5c028e3",
@@ -25056,7 +25056,7 @@
      "4:2.18": "747362061246",
      "4:2.19": "c612e39dba5a",
      "4:2.2": "8963c44a5dd8",
-     "4:2.20": "9f6d7d8ef846",
+     "4:2.20": "a38e50bbee7e",
      "4:2.21": "a291956c91b8",
      "4:2.22": "4443b746295e",
      "4:2.23": "8df39d403edb",
