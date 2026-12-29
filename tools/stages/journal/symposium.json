@@ -1546,7 +1546,7 @@
     "lemming": 9578,
     "morpheus": 9578
    },
-   "commit": "bacf6373",
+   "commit": "3651f3cb",
    "counts": {
     "accepted": 403,
     "fixed": 8,
@@ -1554,15 +1554,15 @@
     "unresolved": 0
    },
    "data": {
-    "symposium.json": "56678433121c"
+    "symposium.json": "89200cbd7850"
    },
    "date": "2026-12-29",
-   "decisions_sha": "fccdbab7eb00",
+   "decisions_sha": "307752b095e1",
    "evidence": "tools/stages/evidence/symposium/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "7c9076131a68",
+   "items_sha": "173d1a894f21",
    "mode": "delta",
    "producers": [
     {
@@ -1585,9 +1585,8 @@
        "date": "2026-12-29",
        "exit": 0,
        "expected": 9578,
-       "key": "685ab1b2f457",
-       "log_sha": "43c00a271f28",
-       "reused": "disk"
+       "key": "b8e2339e8e36",
+       "log_sha": "43c00a271f28"
       }
      },
      "program": "tools/morph_check.py",
@@ -1598,7 +1597,7 @@
        "sha": "b1736a2a22d1"
       }
      },
-     "run_id": "3d50b80187e8",
+     "run_id": "e1185860fb8e",
      "sources": {
       "morpheus": {
        "sha": "6d7057ed1d8f"
@@ -1626,9 +1625,8 @@
        "date": "2026-12-29",
        "exit": 0,
        "expected": 9578,
-       "key": "c34de1501f0c",
-       "log_sha": "0abbd19155f3",
-       "reused": "disk"
+       "key": "189af687f575",
+       "log_sha": "0abbd19155f3"
       }
      },
      "program": "tools/eval/lemming_six.py",
@@ -1639,7 +1637,7 @@
        "sha": "a8bcabffa2b2"
       }
      },
-     "run_id": "3d50b80187e8",
+     "run_id": "e1185860fb8e",
      "sources": {
       "lemming_db": {
        "sha": "f6e8355b6363"
@@ -1650,11 +1648,11 @@
      }
     }
    ],
-   "receipt_sha": "199cd81116b0",
-   "reports_confirmed": "2026-12-29T14:51:05",
+   "receipt_sha": "237a338f0f93",
+   "reports_confirmed": "2026-12-29T16:24:28",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "9c9aa31e3811"
+    "tools/token_fixes.tsv": "543de5abdfaf"
    },
    "snapshot": {
     "cards": {
@@ -1770,7 +1768,7 @@
      "4.57": "5456c5daea39",
      "4.58": "a0ea2ae76d08",
      "4.59": "ab88e0a36e7a",
-     "4.6": "881d23ce8eaf",
+     "4.6": "bc642745827d",
      "4.60": "eb724dc2d3c3",
      "4.61": "566f6a4702cc",
      "4.62": "dd2cef1787d6",
@@ -1871,9 +1869,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "c429af2b",
+   "commit": "3651f3cb",
    "data": {
-    "symposium.json": "56678433121c"
+    "symposium.json": "89200cbd7850"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/symposium/A07.log",
@@ -1884,7 +1882,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "85fb7be92236",
+   "log_sha": "74b3ed579292",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "fa5090b05d22"
    },
@@ -2002,7 +2000,7 @@
      "4.57": "5456c5daea39",
      "4.58": "a0ea2ae76d08",
      "4.59": "ab88e0a36e7a",
-     "4.6": "881d23ce8eaf",
+     "4.6": "bc642745827d",
      "4.60": "eb724dc2d3c3",
      "4.61": "566f6a4702cc",
      "4.62": "dd2cef1787d6",
@@ -3688,9 +3686,9 @@
     "provenance": 9578,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "c429af2b",
+   "commit": "3651f3cb",
    "data": {
-    "symposium.json": "56678433121c"
+    "symposium.json": "89200cbd7850"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/symposium/A09.log",
@@ -3710,7 +3708,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "c3d0568f9cd9",
+   "log_sha": "1c0dfc4ba4de",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -3828,7 +3826,7 @@
      "4.57": "5456c5daea39",
      "4.58": "a0ea2ae76d08",
      "4.59": "ab88e0a36e7a",
-     "4.6": "881d23ce8eaf",
+     "4.6": "bc642745827d",
      "4.60": "eb724dc2d3c3",
      "4.61": "566f6a4702cc",
      "4.62": "dd2cef1787d6",
@@ -5640,9 +5638,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c429af2b",
+   "commit": "3651f3cb",
    "data": {
-    "symposium.json": "56678433121c"
+    "symposium.json": "89200cbd7850"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/symposium/A11.log",
@@ -5662,7 +5660,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "e7453353797f",
+   "log_sha": "3fae8deda4e7",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -7422,6 +7420,7 @@
      "ὀσφραίνομαι": "d1fbe4e3db2f",
      "ὀφθαλμός": "a3d2933f6a50",
      "ὀφρῦς": "cbf2c30db053",
+     "ὁ": "78c98a2f42a8",
      "ὁδός": "771f7cc01b68",
      "ὁμιλέω": "51a1a17e2d0f",
      "ὁμιλία": "364fa49d604f",
@@ -7521,7 +7520,7 @@
    "checked": {
     "grammar": 196
    },
-   "commit": "bacf6373",
+   "commit": "3651f3cb",
    "counts": {
     "accepted": 242,
     "fixed": 23,
@@ -7529,7 +7528,7 @@
     "unresolved": 0
    },
    "data": {
-    "symposium.json": "56678433121c"
+    "symposium.json": "89200cbd7850"
    },
    "date": "2026-12-29",
    "decisions_sha": "de4bf2b9d215",
@@ -7570,14 +7569,14 @@
        "sha": "339d84118a13"
       }
      },
-     "run_id": "9c5d64261789",
+     "run_id": "63ea7e537f3f",
      "sources": {}
     }
    ],
-   "receipt_sha": "97ab91329608",
-   "reports_confirmed": "2026-12-29T14:51:06",
+   "receipt_sha": "1cf12fb3ef68",
+   "reports_confirmed": "2026-12-29T16:24:29",
    "rules": {
-    "tools/token_fixes.tsv": "9c9aa31e3811"
+    "tools/token_fixes.tsv": "543de5abdfaf"
    },
    "snapshot": {
     "cards": {
@@ -7693,7 +7692,7 @@
      "4.57": "5456c5daea39",
      "4.58": "a0ea2ae76d08",
      "4.59": "ab88e0a36e7a",
-     "4.6": "881d23ce8eaf",
+     "4.6": "bc642745827d",
      "4.60": "eb724dc2d3c3",
      "4.61": "566f6a4702cc",
      "4.62": "dd2cef1787d6",
