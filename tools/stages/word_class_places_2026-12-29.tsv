@@ -1,0 +1,1107 @@
+# Every place of the words whose class is decided by the sentence (EDITORIAL.md 15a, "Words of two classes"; owner, 29 December 2026): read by two AI readers apart, decided by the coordinating AI. tools/test_word_class.py compares it with the cards.
+# group	text	section	word	class	decision (changed, kept, open)	ground (reader 1)	note
+ἅμα	symposium	7.3	ἅμα	adverb	kept	ἅμα περιδινουμένου, "while whirling"; τροχοῦ is governed by ἐπί	-
+ἅμα	cyropaedia-5	4.21	ἅμα#2	adverb	kept	second member ἅμα δὲ δείξομεν; τοῖς πολεμίοις depends on δείξομεν	-
+ἅμα	parmenides	149.1	ἅμα	adverb	kept	ἐν δυοῖν χώραιν ἅμα, "in two places at once"; ἐν governs the dative	-
+ἅμα	cyropaedia-5	3.30	ἅμα#2	adverb	kept	second member ἅμα δὲ … ἐννοεῖται, "at the same time"	-
+ἅμα	cyropaedia-3	3.13	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ, "at daybreak"; τῇ ὑστεραίᾳ is separate dative of time	-
+ἅμα	psymposium	190.4	ἅμα#1	adverb	kept	ἅμα μὲν ἀσθενέστεροι, ἅμα δὲ χρησιμώτεροι, correlative adverbs	-
+ἅμα	memorabilia-4	2.33	ἅμα	adverb	kept	τῆς τε πατρίδος ἅμα καὶ τῆς ἐλευθερίας; genitives depend on ἐστερήθη	-
+ἐγγύς	anabasis-4	1.16	ἐγγὺς	adverb	kept	with προσιόντες, "coming near"; στενῶν τῶν χωρίων is genitive absolute	-
+ἅμα	cyropaedia-5	3.46	ἅμα	adverb	kept	ἅμα ἀπιόντες, "while departing"; no dative	-
+ἅμα	theaetetus	196.3	ἅμα	adverb	kept	εἰδὼς μὴ εἰδέναι ἅμα, "at the same time"; no dative	-
+ἅμα	psymposium	177.3	ἅμα#1	adverb	kept	ἅμα μὲν … εἰσενεγκεῖν, correlative; τούτῳ depends on εἰσενεγκεῖν καὶ χαρίσασθαι	-
+ἐγγύς	psymposium	198.2	ἐγγὺς	preposition	changed	governs τούτων: οὐδ’ ἐγγὺς τούτων, "not even near to these"	-
+ἐγγύς	rouse	5.1	ἐγγὺς	preposition	changed	governs τῆς οἰκίας, "garden near the house"	-
+ἅμα	statesman	257.1	ἅμα	adverb	kept	ἅμα καὶ τῆς τοῦ ξένου, "and also"; genitive depends on χάριν like γνωρίσεως	-
+ἅμα	charmides	153.3	ἅμα	adverb	kept	καὶ ἅμα με καθίζει, "at the same time"; με is accusative object	-
+ἅμα	anabasis-6	5.27	ἅμα#1	adverb	kept	καὶ ἅμα ἡ σάλπιγξ ἐφθέγξατο, "at the same time"; nominative follows	-
+ἅμα	protagoras	318.5	ἅμα	adverb	kept	καὶ ἅμα … ἀπέβλεψεν, "at the same time"; εἰς governs Ἱππίαν	-
+ἅμα	cyropaedia-5	2.17	ἅμα	adverb	kept	ἅμα ἱππεύοντες, "while riding"; no dative	-
+ἅμα	theaetetus	163.2	ἅμα	adverb	kept	πάντα ταῦτα ἅμα καὶ ἐπίστασθαι, "at the same time also"; no dative	-
+ἅμα	anabasis-7	4.6	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ, "at daybreak"; τῆς νυκτός belongs to ἀναστάντες	-
+ἅμα	anabasis-4	7.4	ἅμα	adverb	kept	sentence-opening ἅμα δ’ ἔδειξε, "at the same time"; no dative	-
+ἐγγύς	memorabilia-4	2.1	ἐγγὺς	preposition	changed	governs τῆς ἀγορᾶς: τῶν ἐγγὺς τῆς ἀγορᾶς, "those near the agora"	-
+ἅμα	cyropaedia-5	1.18	ἅμα#4	adverb	kept	ἅμα δὲ αἰσθανόμενος, fourth correlative adverb	-
+ἅμα	phaedo	115.4	ἅμα#1	adverb	kept	παραμυθούμενος ἅμα μὲν ὑμᾶς, correlative; accusative object	-
+ἅμα	theaetetus	169.3	ἅμα	adverb	kept	σαυτόν τε ἅμα καὶ ἐμέ, joins two accusatives	-
+ἅμα	oeconomicus	17.3	ἅμα#2	adverb	kept	"at the same time, all alike"; πᾶσι depends on δοκεῖ	-
+ἅμα	cyropaedia-2	3.23	ἅμα#3	adverb	kept	ἅμα δ’ ὅτι τά τε σώματα, third correlative adverb	-
+ἅμα	parmenides	131.2	ἅμα#3	adverb	kept	"at once"; πᾶσιν is governed by ἐν	-
+ἐγγύς	cyropaedia-3	2.10	ἐγγὺς	adverb	kept	attributive ἐκ τῶν ἐγγὺς οἰκήσεων, "nearby dwellings"; ἐκ governs the genitive	-
+ἅμα	cyropaedia-1	3.10	ἅμα	adverb	kept	πάντες ἅμα ἐκεκράγειτε, "all at once"; no dative	-
+ἅμα	rouse	77.2	ἅμ’#1	adverb	kept	proverb ἅμ’ ἔπος ἅμ’ ἔργον, correlative with nominatives	-
+ἅμα	cyropaedia-7	1.5	ἅμα	adverb	kept	πάντοθεν ἅμα μάχοιντο, "from all sides at once"; no dative	-
+ἅμα	phaedo	117.5	ἅμα	adverb	kept	ἅμα ἐφαπτόμενος, "while touching"; αὐτοῦ depends on ἐφαπτόμενος	-
+ἅμα	gorgias	508.5	ἅμα	adverb	kept	κλέπτειν γε ἅμα καὶ ἀνδραποδίζεσθαι, joins infinitives; no dative	-
+ἅμα	sophist	231.4	ἅμα	adverb	kept	ἅμα ἀναπαυόμενοι, "while resting"; no dative	-
+ἅμα	anabasis-6	5.25	ἅμα	adverb	kept	καὶ ἅμα ὑφηγεῖτο, "at the same time"; no dative	-
+ἐγγύς	cyropaedia-5	4.4	ἐγγὺς	preposition	changed	governs τούτων τῶν κωμῶν across ἦν, "near these villages"	-
+ἅμα	phaedrus	258.5	ἅμα	adverb	kept	καὶ ἅμα … δοκοῦσιν, "at the same time"; μοι depends on δοκοῦσιν	-
+ἐγγύς	gorgias	465.3	ἐγγὺς	adverb	kept	ἅτε ἐγγὺς ὄντων, "since they are near"; ὄντων is genitive absolute	-
+ἅμα	anabasis-7	1.34	ἅμα	adverb	kept	with ἀπαγγελλόμενα, "reported at the same time"; παρά governs Ἀναξιβίου	-
+ἅμα	psymposium	183.5	ἅμα	preposition	changed	governs τῷ τοῦ σώματος ἄνθει λήγοντι, "as soon as the bloom fades"	-
+ἅμα	protagoras	355.2	ἅμα	adverb	kept	"at the same time"; πολλοῖς ὀνόμασι depends on χρώμεθα	-
+ἐγγύς	protagoras	356.2	ἐγγὺς#1	adverb	kept	substantivised τὸ ἐγγὺς καὶ τὸ πόρρω, "the near"; no genitive	-
+ἅμα	protagoras	314.4	ἅμα	adverb	kept	καὶ ἅμα … ἐπήραξεν, "at the same time"; ἀμφοῖν τοῖν χεροῖν is instrumental	-
+ἅμα	phaedo	83.3	ἅμα	adverb	kept	ἅμα τε ἡσθῆναι … καὶ ἡγεῖσθαι, joins two infinitives	-
+ἅμα	charmides	162.2	ἅμα	adverb	kept	ἅμα with participle λέγων, "while saying"; ταῦτα is its object	-
+ἅμα	anabasis-6	3.21	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ across δέ, "at daybreak"	-
+ἅμα	cyropaedia-3	1.27	ἅμα#2	adverb	kept	second member of ἅμα τε … καὶ ἅμα with νομιοῦσι	-
+ἐγγύς	psymposium	221.4	ἐγγὺς	adverb	kept	οὐδ’ ἐγγὺς ἂν εὕροι, "not even nearly"; τῶν νῦν, τῶν παλαιῶν are partitive with τις	-
+ἅμα	phaedo	107.3	ἅμ’	adverb	kept	"at the same time"; σώματος and κακίας depend on ἀπηλλάχθαι	-
+ἅμα	gorgias	497.3	ἅμα#2	adverb	kept	ἅμα παύεται, "at the same time"; ἐπιθυμιῶν καὶ ἡδονῶν depends on παύεται	-
+ἅμα	cyropaedia-2	3.23	ἅμα#1	adverb	kept	ἅμα μὲν ὅτι, first of three correlative adverbs	-
+ἅμα	apology	22.3	ἅμα	adverb	kept	καὶ ἅμα ᾐσθόμην, "at the same time"; αὐτῶν depends on ᾐσθόμην	-
+ἅμα	memorabilia-2	3.19	ἅμα#1	adverb	kept	διέχοντα ἅμα ποιῆσαι, "do at the same time"; no dative	-
+ἅμα	parmenides	141.4	ἅμα	adverb	kept	πρεσβύτερόν τε ἅμα καὶ νεώτερον, joins comparatives; αὑτοῦ is genitive of comparison	-
+ἅμα	psymposium	177.4	ἅμα	adverb	kept	καὶ πρῶτος κατάκειται καὶ ἔστιν ἅμα πατήρ, "at the same time"; nominative follows	-
+ἐγγύς	anabasis-4	2.7	ἐγγὺς	adverb	kept	with προσελθόντες, "having come near"; no genitive	-
+ἅμα	anabasis-7	8.14	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ across δέ, "by daybreak"	-
+ἅμα	phaedo	116.4	ἅμα#1	adverb	kept	καὶ ἅμα δακρύσας, "at the same time"; no dative	-
+ἐγγύς	cyropaedia-5	4.41	ἐγγὺς	preposition	changed	governs τοῦ τείχους, "to lead very near the wall"	-
+ἐγγύς	phaedo	95.2	ἐγγὺς	adverb	kept	ἐγγὺς ἰόντες, "going near", Homeric phrase; no genitive	-
+ἅμα	rouse	68.1	ἅμ’	adverb	kept	ἅμ’ ἐπῇδε, ἅμα δὲ … ἔφη, correlative adverbs	-
+ἅμα	cyropaedia-7	4.7	ἅμα	adverb	kept	ἅμα with participle λέγων, "while saying"; ταῦτα is its object	-
+ἅμα	phaedo	108.4	ἅμα#2	adverb	kept	second member ἅμα δέ; μοι depends on δοκεῖ	-
+ἅμα	parmenides	156.3	ἅμα	adverb	kept	ἅμα μήτε κινεῖσθαι μήτε ἑστάναι, "at the same time"; no dative	-
+ἅμα	anabasis-3	4.19	ἅμα#1	adverb	kept	ἅμα μὲν πιεζομένους, ἅμα δὲ ταραττομένους, correlative adverbs	-
+ἅμα	gorgias	497.2	ἅμα#2	adverb	kept	second member καὶ ἅμα ἡδόμενος of the correlative pair	-
+ἅμα	anabasis-4	1.19	ἅμα	adverb	kept	φεύγοντες ἅμα μάχεσθαι, "to fight while fleeing"; no dative	-
+ἅμα	rouse	82.19	ἅμα	adverb	kept	περιαιρούμενος ἅμα, "at the same time taking off"; ταινίας is its object	-
+ἅμα	cyropaedia-4	5.46	ἅμα	adverb	kept	ἅμα … τε ἀπαλλαξόμεθα καὶ προσθησόμεθα; πραγμάτων depends on ἀπαλλαξόμεθα	-
+ἅμα	cyropaedia-7	1.28	ἅμα	adverb	kept	τὸ δεξιὸν καὶ τὸ εὐώνυμον ἅμα ἐνέβαλλε, "at the same time"; no dative	-
+ἐγγύς	theaetetus	208.5	ἐγγὺς	preposition	changed	governs τοῦ λεγομένου (with ὥσπερ σκιαγραφήματος), "have come near what is said"	-
+ἅμα	anabasis-4	3.3	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ across δέ, "at daybreak"	-
+ἅμα	cyropaedia-4	5.32	ἅμα	adverb	kept	φάσκοντα ἔρημον εἶναι ἅμα … ἀπειλεῖν; πολλοῖς depends on ἀπειλεῖν	-
+ἅμα	phaedo	102.5	ἅμα	adverb	kept	ἔτι ὂν … ἅμα τοὐναντίον γίγνεσθαι, "at the same time"; no dative	-
+ἐγγύς	rouse	55.1	ἐγγὺς	preposition	changed	governs τοῦ πυρός, "near the fire"	-
+ἅμα	protagoras	335.3	ἅμα	adverb	kept	ἅμα with participle εἰπών, "as I said this"; ταῦτα is its object	-
+ἅμα	psymposium	213.2	ἅμα	adverb	kept	ἅμα μεταστρεφόμενον, "while turning round"; no dative	-
+ἅμα	oeconomicus	16.7	ἅμα	adverb	kept	παρατρέχοντες ἅμα, "while running past"; ἀγρούς is object of παρατρέχοντες	-
+ἅμα	cyropaedia-5	5.11	ἅμα#1	adverb	kept	"all at once"; πᾶσιν τοῖς ἀρχομένοις depends on χαλεπαίνειν	-
+ἅμα	charmides	155.2	ἅμα	adverb	kept	καὶ ἅμα πρὸς τὸν ἀκόλουθον … ἔφη, "at the same time"; πρός governs	-
+ἅμα	cyropaedia-5	2.22	ἅμα	adverb	kept	ἅμα προϊών, "while advancing"; no dative	-
+ἅμα	parmenides	153.3	ἅμα	preposition	changed	governs τῇ τελευτῇ, "came to be together with the end"	-
+ἅμα	statesman	294.5	ἅμα#2	adverb	kept	second member ἅμα δὲ καὶ καταπαύουσι; δρόμου depends on the verb	-
+ἅμα	cyropaedia-2	2.11	ἅμα	adverb	kept	ἅμα γελῶν, "while laughing"; no dative	-
+ἅμα	anabasis-5	4.17	ἅμα	adverb	kept	καὶ ἅμα ἐχόρευον, "at the same time"; νόμῳ τινί goes with ᾄδοντες	-
+ἅμα	cyropaedia-2	4.18	ἅμα	adverb	kept	καὶ ἅμα πέμπων … ᾔτει, "at the same time"; no dative	-
+ἐγγύς	cyropaedia-3	3.28	ἐγγὺς	preposition	changed	governs ἀλλήλων with ἐγίγνοντο, "near each other"	-
+ἅμα	gorgias	520.3	ἅμα	adverb	kept	ὅτι μάλιστα ἅμα μεταδιδούς, "while giving"; τοῦ τάχους depends on μεταδιδούς	-
+ἅμα	cyropaedia-7	1.7	ἅμα	adverb	kept	ἅμα πάντοθεν, "from all sides at once"; ἡμῖν depends on προσίασι	-
+ἅμα	theaetetus	159.4	ἅμα	adverb	kept	ἅμα φερόμενα ἀμφότερα, "both moving at once"; no dative	-
+ἅμα	cyropaedia-3	1.2	ἅμα#3	adverb	kept	ἅμα μὲν … ἔπεμπε, ἅμα δὲ συνέταττε, correlative adverbs	-
+ἅμα	cyropaedia-2	3.23	ἅμα#2	adverb	kept	ἅμα δ’ ὅτι καὶ ἡμέρας, second correlative adverb	-
+ἅμα	cyropaedia-4	2.6	ἅμα	adverb	kept	καὶ ἅμα, ἔφασαν, "and besides"; no dative	-
+ἅμα	symposium	1.12	ἅμα	adverb	kept	καὶ ἅμα ἀπέβλεψεν, "at the same time"; no dative	-
+ἅμα	gorgias	452.4	ἅμα#1	adverb	kept	ἅμα μὲν ἐλευθερίας, correlative; genitive depends on αἴτιον	-
+ἅμα	oeconomicus	11.18	ἅμα	adverb	kept	ἅμα φέρων, "while carrying"; no dative	-
+ἅμα	phaedo	117.2	ἅμα	adverb	kept	καὶ ἅμα ὤρεξε, "at the same time"; τῷ Σωκράτει depends on ὤρεξε	-
+ἅμα	rouse	84.11	ἅμα	adverb	kept	αὐτοὶ ἅμα ἐδείπνουν παρατιθέντες, "at the same time"; no dative	-
+ἅμα	cherny-2	105.1	ἅμα	adverb	kept	εἰρηνικόν τε ἅμα καὶ πρᾷον, joins two adjectives	-
+ἅμα	cyropaedia-4	1.13	ἅμα#2	adverb	kept	second member ἅμα δέ … ἐδόκει; αὐτῷ depends on ἐδόκει	-
+ἐγγύς	cyropaedia-3	2.8	ἐγγὺς	adverb	open	ἐγγὺς ἡμῖν γενέσθαι, "come near us", rare dative; adv possible, ἡμῖν dative of interest	reader 2: ἐγγὺς γενέσθαι "come near", ἡμῖν dative of interest; prep if ἐγγύς governs ἡμῖν
+ἅμα	psymposium	173.2	ἅμα	adverb	kept	ἰόντες ἅμα, "while walking"; τοὺς λόγους is object of ἐποιούμεθα	-
+ἐγγύς	anabasis-7	2.23	ἐγγὺς	adverb	kept	ἐπεὶ ἐγγὺς ἦσαν, "were near"; no genitive	-
+ἅμα	cyropaedia-1	4.27	ἅμα	adverb	kept	ἅμα δὲ προσελθόντα φιλῆσαι, "at the same time"; no dative	-
+ἅμα	theaetetus	182.1	ἅμα#2	adverb	kept	ἅμα ἀλλόκοτόν τε φαίνεται … καὶ οὐ μανθάνεις, joins two verbs	-
+ἅμα	gorgias	496.5	ἅμα#1	adverb	kept	λυπούμενον χαίρειν ἅμα, "at the same time"; no dative	-
+ἅμα	symposium	3.13	ἅμα	adverb	kept	καὶ ἅμα ἐνεκλίθη, "at the same time"; αὐτῷ depends on ἐνεκλίθη	-
+ἅμα	theaetetus	166.1	ἅμα	adverb	kept	μεμνῆσθαι ἅμα καὶ μὴ εἰδέναι, joins two infinitives	-
+ἅμα	phaedo	101.5	ἅμα	adverb	kept	ἅμα δὲ οὐκ ἂν φύροιο, "at the same time"; no dative	-
+ἐγγύς	statesman	280.2	ἐγγὺς	adverb	kept	attributive τῶν ἐγγὺς συνεργῶν, "closely cooperating"; genitive depends on διώρισται	-
+ἅμα	oeconomicus	4.6	ἅμα	adverb	kept	πάντας ἅμα συνάγων, "all together"; accusative object	-
+ἅμα	parmenides	141.2	ἅμα	adverb	kept	πρεσβύτερον καὶ νεώτερον ἅμα γίγνεται; ἑαυτοῦ is genitive of comparison	-
+ἅμα	rouse	78.2	ἅμα	adverb	kept	ἅμα δὲ βοῶντες, "while shouting"; σκύτεσι is instrumental with παίουσιν	-
+ἅμα	cyropaedia-4	5.5	ἅμα#2	adverb	kept	second member of ἅμα μέν … ἅμα δέ with ἁλώσεσθαι	-
+ἅμα	cyropaedia-3	3.59	ἅμα	adverb	kept	ἅμα πορευόμενοι, "while marching"; no dative	-
+ἐγγύς	anabasis-5	7.9	ἐγγὺς	preposition	open	governs μυρίων, "close to ten thousand", beside nominative οἱ ἐξηπατημένοι	reader 2: governs μυρίων, "near ten thousand"; adv if ἐγγύς only means "nearly" beside the numeral
+ἅμα	gorgias	466.3	ἅμα	adverb	kept	δύο ἅμα με ἐρωτᾷς, "two things at once"; accusatives	-
+ἅμα	cyropaedia-1	4.11	ἅμα	adverb	kept	ἐδίδου τε … καὶ ἅμα ἔλεγεν, "at the same time"; παισί depends on ἐδίδου	-
+ἅμα	memorabilia-2	3.19	ἅμα#3	adverb	kept	τὰ ἔμπροσθεν ἅμα καὶ τὰ ὄπισθεν, joins two accusatives	-
+ἅμα	rouse	33.1	ἅμα	adverb	kept	σοφὸς ἅμα καὶ μῶρος, joins two predicates	-
+ἅμα	anabasis-1	8.18	ἅμα	adverb	kept	καὶ ἅμα ἐφθέγξαντο, "at the same time"; τῷ Ἐνυαλίῳ depends on ἐλελίζουσι	-
+ἅμα	cyropaedia-1	4.20	ἅμα	adverb	kept	ἅμα with participle θαυμάζων, "at the same time admiring"; no dative	-
+ἅμα	statesman	286.3	ἅμα#1	adverb	kept	περίεργα ἅμα καὶ μακρά, joins two adjectives	-
+ἅμα	statesman	266.3	ἅμα#2	adverb	kept	γενναιοτάτῳ καὶ ἅμα εὐχερεστάτῳ, joins adjectives; dative agrees with γένει	-
+ἅμα	phaedo	76.3	ἅμα	adverb	kept	ἅμα γιγνόμενοι, "at the moment of being born"; no dative	-
+ἅμα	rouse	82.10	ἅμα	adverb	kept	καὶ ἅμα προπίνει, "at the same time"; no dative governed	-
+ἐγγύς	anabasis-2	5.36	ἐγγὺς	adverb	kept	ἐπεὶ ἐγγὺς ἦσαν, "were near"; no genitive depends on it	-
+ἅμα	cyropaedia-5	2.21	ἅμα	adverb	kept	καὶ ἅμα … ἄξεις, "at the same time"; διά governs τῆς χώρας	-
+ἅμα	anabasis-1	2.9	ἅμα	adverb	kept	sentence-opening ἅμα δὲ καὶ, "at the same time" Σῶσις παρῆν; no dative	-
+ἅμα	cyropaedia-6	1.24	ἅμα#2	adverb	kept	ἅμα δ’ ὅπως, second correlative adverb	-
+ἐγγύς	white	75.6	ἐγγύς	adverb	kept	ἐγγύς ἐστι βασιλεύς, "the king is near"; no genitive	-
+ἐγγύς	anabasis-3	3.7	ἐγγὺς	adverb	kept	ἐπεὶ ἐγγὺς ἐγένοντο, "came near"; no genitive	-
+ἅμα	anabasis-7	3.41	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ, "at daybreak" with φαινόμεθα	-
+ἐγγύς	parmenides	126.3	ἐγγὺς	adverb	kept	οἰκεῖ ἐγγύς, "lives near by"; ἐν Μελίτῃ is separate phrase	-
+ἐγγύς	phaedrus	254.4	ἐγγὺς	adverb	kept	ἐπειδὴ ἐγγὺς ἦσαν, "were near"; no genitive	-
+ἅμα	gorgias	497.3	ἅμα#1	adverb	kept	ἅμα παύεται διψῶν καὶ ἡδόμενος, "at the same time"; no dative	-
+ἐγγύς	rouse	63.1	ἐγγὺς	preposition	changed	governs τῆς θύρας, "came near the door"	-
+ἐγγύς	cherny-3	6.1	ἐγγὺς	adverb	kept	with προσελθών, "having come near"; no genitive	-
+ἅμα	cyropaedia-7	3.8	ἅμα	adverb	kept	καὶ ἅμα ἐδεξιοῦτο αὐτόν, "at the same time"; accusative object	-
+ἅμα	anabasis-2	4.9	ἅμα	preposition	changed	governs Τισσαφέρνει καὶ Ὀρόντᾳ, "together with Tissaphernes" ἐπορεύετο	-
+ἅμα	anabasis-6	3.5	ἅμα	adverb	kept	ἅμα πορευόμενοι, "while marching"; no dative	-
+ἅμα	cyropaedia-5	5.11	ἅμα#2	adverb	kept	"all at once"; πᾶσιν depends on χαλεπαίνειν	-
+ἅμα	ion	530.2	ἅμα#1	adverb	kept	ἅμα μὲν … πρέπον εἶναι, correlative; τῇ τέχνῃ depends on πρέπον	-
+ἅμα	cyropaedia-8	5.4	ἅμα#2	adverb	kept	second member ἅμα δὲ πάντες ἀνατιθέασιν	-
+ἐγγύς	symposium	5.2	ἐγγὺς	adverb	kept	ἐγγὺς προσενεγκάτω, "bring near"; no genitive	-
+ἅμα	cyropaedia-5	1.18	ἅμα#2	adverb	kept	ἅμα δὲ αἰσθανόμενος, second correlative adverb	-
+ἅμα	white	59.15	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ, "at daybreak" with ἥκοντες	-
+ἅμα	anabasis-4	1.12	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ across δέ, "at daybreak"	-
+ἅμα	phaedo	115.4	ἅμα#2	adverb	kept	second member ἅμα δ’ ἐμαυτόν; accusative object	-
+ἅμα	statesman	282.3	ἅμα	adverb	kept	συγκριτικῆς μόριον ἅμα καὶ ταλασιουργίας; genitives depend on μόριον	-
+ἐγγύς	cyropaedia-1	5.2	ἐγγὺς	adverb	kept	attributive τῶν ἐγγὺς φύλων, "the nearby tribes"; genitive is the noun modified	-
+ἅμα	theaetetus	205.1	ἅμα	adverb	kept	ἅμα γενόμενον … τὸ αὐτό, "at once"; ἐκ governs τοῦ αὐτοῦ	-
+ἅμα	memorabilia-2	6.36	ἅμα	adverb	kept	ἅμα μισεῖν ἀλλήλους τε καὶ τὴν προμνησαμένην, "at once"; accusative objects	-
+ἅμα	theaetetus	182.1	ἅμα#1	preposition	changed	governs αἰσθήσει, "moves together with a perception"	-
+ἅμα	cyropaedia-3	3.45	ἅμα	adverb	kept	ἅμα ἑαυτούς τε καὶ τὰ ἑαυτῶν, "at once" with accusative objects	-
+ἅμα	psymposium	191.3	ἅμα#2	adverb	kept	second member ἅμα δ’ εἰ καὶ ἄρρην; ἄρρενι depends on understood ἐντύχοι	-
+ἅμα	cyropaedia-5	5.10	ἅμα	adverb	kept	ἅμα with participle λέγων, "while saying"; ταῦτα is its object	-
+ἅμα	cyropaedia-2	4.30	ἅμα	preposition	changed	governs αὐτῷ: τοῖς ἅμα αὐτῷ μέλλουσι πορεύεσθαι, "with him"	-
+ἅμα	cyropaedia-4	2.26	ἅμα#2	adverb	kept	ἅμα διώκοντες, "while pursuing"; no dative	-
+ἅμα	cyropaedia-5	4.31	ἅμα	adverb	kept	ἅμα with participle λέγων, "while saying"; ταῦτα is its object	-
+ἅμα	memorabilia-3	4.1	ἅμα	adverb	kept	ἅμα δὲ καὶ … ἐπεδείκνυεν, "at the same time also"; no dative	-
+ἅμα	anabasis-3	3.10	ἅμα	adverb	kept	φεύγοντες ἅμα ἐτίτρωσκον, "wounded even while fleeing"; no dative	-
+ἅμα	statesman	291.1	ἅμα	adverb	kept	βασιλέας ἅμα καὶ ἱερέας, joins two accusatives	-
+ἅμα	cyropaedia-6	1.41	ἅμα#3	adverb	kept	ἅμα βούλεταί τε καὶ οὐ βούλεται, joins two verbs	-
+ἅμα	parmenides	141.3	ἅμα	adverb	kept	νεώτερον ἅμα γίγνεσθαι, "at the same time"; ἑαυτοῦ is genitive of comparison	-
+ἐγγύς	anabasis-6	6.12	ἐγγὺς	adverb	kept	εἰσὶ ἐγγὺς αἱ πόλεις, "the cities are near"; no genitive	-
+ἅμα	cyropaedia-7	2.4	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ, "at daybreak" with εἰσῄει	-
+ἅμα	cyropaedia-4	2.26	ἅμα#1	adverb	kept	ἅμα πάντα συνήρπακε, "seizes all at once"; accusative object	-
+ἅμα	rouse	68.1	ἅμα	adverb	kept	second member ἅμα δὲ ἡ Ἑλένη ἔφη	-
+ἅμα	psymposium	203.3	ἅμα	adverb	kept	καὶ ἅμα φύσει ἐραστὴς ὤν, "at the same time"; φύσει is dative of respect	-
+ἅμα	rouse	80.35	ἅμα	adverb	kept	συνευρεῖν ἅμα κόσμον τινά, "at the same time"; accusative object, no dative	-
+ἅμα	phaedo	77.2	ἅμα	adverb	kept	ἅμα ἀποθνῄσκοντος, "at the moment of dying"; τοῦ ἀνθρώπου is genitive absolute	-
+ἅμα	sophist	251.1	ἅμα	adverb	open	"both at once"; ἀμφοῖν depends on διωσόμεθα, not on ἅμα	reader 2: ἀμφοῖν ἅμα: "both at once", ἀμφοῖν with διωσόμεθα; prep if ἅμα governs dative ἀμφοῖν
+ἅμα	gorgias	496.1	ἅμα#1	adverb	kept	ὑγιαίνει ἅμα τοὺς αὐτούς, "at the same time"; accusative of respect	-
+ἅμα	cyropaedia-6	1.55	ἅμα	adverb	kept	ἅμα σωτηρίαν τε καὶ δικαιοσύνην, joins accusative predicates	-
+ἐγγύς	anabasis-2	4.14	ἐγγὺς	preposition	changed	governs παραδείσου μεγάλου, "near a large park"	-
+ἅμα	symposium	2.16	ἅμα	adverb	kept	ἅμα καὶ τράχηλος καὶ σκέλη καὶ χεῖρες, "all at once"; nominatives	-
+ἅμα	parmenides	153.4	ἅμα#3	preposition	changed	governs τῷ πρώτῳ γιγνομένῳ across τε, "together with the first"	-
+ἅμα	white	43.6	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ, "at daybreak"	-
+ἅμα	phaedo	103.3	ἅμα	adverb	kept	καὶ ἅμα βλέψας … εἶπεν, with participle; πρός governs Κέβητα	-
+ἅμα	rouse	63.13	ἅμα	adverb	kept	ἅμα δ’ εὑρίσκεται, "at the same time"; nominatives follow	-
+ἅμα	symposium	9.4	ἅμα#1	adverb	kept	ἅμα μὲν ἐκρότουν, ἅμα δὲ ἐβόων, correlative adverbs	-
+ἅμα	oeconomicus	5.1	ἅμα	adverb	kept	ἅμα τε ἡδυπάθεια καὶ αὔξησις καὶ ἄσκησις, joins predicates	-
+ἅμα	statesman	265.2	ἅμα	adverb	kept	"at the same time" κατ’ ἀρχὰς καὶ μεσοῦσιν; dative agrees with ἡμῖν	-
+ἅμα	cyropaedia-3	3.38	ἅμα	adverb	kept	πράττοντες ἅμα καὶ … λήψεσθε, "at the same time also"; ὑμῶν αὐτῶν depends on πεῖραν	-
+ἅμα	rouse	80.32	ἅμ’	preposition	changed	governs ἐμοί, "walking together with me"	-
+ἅμα	symposium	8.16	ἅμα	adverb	kept	ἡγεμονική τε ἅμα καὶ φιλόφρων, joins two predicates	-
+ἅμα	cyropaedia-8	1.23	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ, "hymn the gods at daybreak"	-
+ἅμα	xapology	1.28	ἅμα	adverb	kept	καὶ ἅμα ἐπιγελάσαι, "at the same time"; no dative	-
+ἐγγύς	anabasis-6	1.17	ἐγγὺς	preposition	changed	governs preceding τῆς Ἑλλάδος, "to be getting near Greece"	-
+ἅμα	cyropaedia-2	1.8	ἅμα#2	adverb	kept	second member of ἅμα μέν … ἅμα δέ with αἰτεῖν	-
+ἅμα	parmenides	131.2	ἅμα#2	adverb	kept	πολλαχοῦ ἅμα ἐστί, "in many places at once"; no dative	-
+ἅμα	anabasis-4	1.4	ἅμα#1	adverb	kept	ἅμα μὲν λαθεῖν, ἅμα δὲ φθάσαι, correlative adverbs	-
+ἅμα	gorgias	501.4	ἅμα	adverb	kept	"at once"; ἁθρόαις (souls) depends on χαρίζεσθαι	-
+ἅμα	phaedrus	229.1	ἅμα	adverb	kept	πρόαγε καὶ σκόπει ἅμα, "at the same time"; no dative	-
+ἅμα	ion	530.2	ἅμα#2	adverb	kept	second member ἅμα δὲ ἀναγκαῖον εἶναι; ποιηταῖς depends on ἐν	-
+ἅμα	rouse	63.14	ἅμα	preposition	changed	governs τοῖς ἄλλοις, "together with the others" νέμομεν	-
+ἅμα	memorabilia-3	6.14	ἅμα	adverb	kept	"at the same time"; τοσούτων οἴκων depends on ἐπιμελεῖσθαι	-
+ἅμα	anabasis-7	6.20	ἅμα	adverb	kept	ἅμα τε ὁρῶ … καὶ γιγνώσκω, adverb joining two verbs	-
+ἅμα	theaetetus	163.3	ἅμα	adverb	kept	ἀκούειν τε ἅμα καὶ εἰδέναι, joins two infinitives	-
+ἐγγύς	cyropaedia-4	2.31	ἐγγὺς	adverb	kept	ἔτι ἐγγὺς ὄντας, "still being near"; preceding genitives depend on βασιλέα and τόν	-
+ἅμα	psymposium	213.5	ἅμ’	adverb	kept	ἅμα λαβόντα, "as he said it, taking"; αὐτόν is accusative subject	-
+ἅμα	symposium	2.8	ἅμα	adverb	kept	ἅμα τε ὠρχεῖτο καὶ ἀνερρίπτει, joins two verbs	-
+ἅμα	parmenides	144.4	ἅμα#2	adverb	kept	"at once"; ἅπασι τοῖς μέρεσιν depends on παρέσται	-
+ἅμα	phaedo	61.3	ἅμα	adverb	kept	ἅμα with participle λέγων, "while saying"; ταῦτα is its object	-
+ἐγγύς	anabasis-7	8.20	ἐγγὺς	adverb	kept	διὰ τὸ ἐγγὺς εἶναι, "because of being near"; no genitive	-
+ἅμα	cyropaedia-1	4.3	ἅμα	adverb	kept	ἅμα μὲν διὰ τὴν παιδείαν, "partly", correlative adverb; no dative	-
+ἅμα	rouse	84.1	ἅμα#2	adverb	kept	καὶ ἅμα ἠρώτα με, "at the same time"; no dative	-
+ἅμα	anabasis-3	1.47	ἅμα	adverb	kept	ἅμα with participle εἰπών, "as soon as he said"; ταῦτα is its object	-
+ἅμα	cyropaedia-3	1.2	ἅμα#1	adverb	kept	ἅμα μὲν διέπεμπεν, ἅμα δ’ ἔπεμπεν, correlative adverbs	-
+ἐγγύς	anabasis-5	4.16	ἐγγὺς	preposition	changed	governs τοῦ χωρίου across ἐγένοντο, "came near the place"	-
+ἅμα	phaedrus	278.2	ἅμα	adverb	kept	ἔκγονοί τε καὶ ἀδελφοὶ ἅμα, "at the same time"; ψυχαῖς is governed by ἐν	-
+ἅμα	symposium	1.15	ἅμα	adverb	kept	ἅμα λέγων ταῦτα, "while saying this"; no dative governed	-
+ἅμα	cyropaedia-5	3.31	ἅμα	adverb	kept	καὶ ἅμα δίκαια ποιοῖμεν ἄν, "at the same time"; accusative follows	-
+ἅμα	cyropaedia-4	1.13	ἅμα#1	adverb	kept	ἅμα μὲν ὅτι … ὑπεφθόνει, correlative adverb	-
+ἅμα	symposium	7.1	ἅμα	adverb	kept	νῦν ἂν … καὶ ἅμα ᾄσαιμεν, "sing together"; no dative	-
+ἅμα	anabasis-3	1.26	ἅμα	adverb	kept	καὶ ἅμα ἤρχετο λέγειν, "at the same time"; no dative	-
+ἐγγύς	rouse	42.1	ἐγγύς	preposition	changed	governs μου, "sets the monkey near me"	-
+ἅμα	sophist	259.3	ἅμα	adverb	kept	χαλεπὸν ἅμα καὶ καλόν, joins two adjectives	-
+ἅμα	sophist	252.1	ἅμα	adverb	kept	ἅμα τε τῶν … κινούντων καὶ τῶν … ἱστάντων, joins members; genitives depend on ἀνάστατα	-
+ἅμα	gorgias	497.2	ἅμα#1	adverb	kept	ἅμα διψῶν τε πέπαυται καὶ ἅμα ἡδόμενος, correlative adverbs	-
+ἅμα	phaedo	60.2	ἅμα#2	adverb	kept	ἅμα μὲν … μὴ ’θέλειν παραγίγνεσθαι, "at once"; τῷ ἀνθρώπῳ depends on παραγίγνεσθαι	-
+ἅμα	oeconomicus	10.10	ἅμα	adverb	kept	ἅμα ἐπιμέλεια εἶναι καὶ περίπατος; μοι depends on ἐδόκει	-
+ἅμα	protagoras	310.3	ἅμα	adverb	kept	καὶ ἅμα ἐπιψηλαφήσας, "at the same time"; σκίμποδος depends on the participle	-
+ἅμα	theaetetus	165.3	ἅμα	adverb	kept	ὁρᾷς τε καὶ οὐχ ὁρᾷς ἅμα, "at the same time"; ταὐτόν is object	-
+ἅμα	gorgias	495.5	ἅμα#1	adverb	kept	ἅμα ὑγιαίνει τε καὶ νοσεῖ, "at the same time"; no dative	-
+ἅμα	euthyphro	12.3	ἅμα	adverb	kept	πεφόβηταί τε καὶ δέδοικεν ἅμα, "at the same time"; accusative δόξαν is object	-
+ἅμα	phaedrus	267.3	ἅμα	adverb	kept	ὀργίσαι πολλοὺς ἅμα … καὶ πάλιν κηλεῖν, "at once"; no dative governed	-
+ἐγγύς	anabasis-4	2.15	ἐγγὺς	adverb	kept	ἐπεὶ ἐγγὺς ἐγένοντο οἱ Ἕλληνες, "came near"; no genitive	-
+ἐγγύς	phaedo	65.1	ἐγγύς	preposition	changed	ἐγγύς τι τείνειν governs τοῦ τεθνάναι, "come close to being dead"	-
+ἅμα	rouse	77.2	ἅμ’#2	adverb	kept	second member of proverb ἅμ’ ἔπος ἅμ’ ἔργον, nominative	-
+ἅμα	phaedo	117.3	ἅμ’	adverb	kept	ἅμα with participle εἰπών, "as he said this"; ταῦτα is its object	-
+ἅμα	parmenides	153.5	ἅμα#2	adverb	kept	opposed to πρότερον and ὕστερον, "simultaneously"; no dative expressed	-
+ἅμα	cyropaedia-7	4.4	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ across δέ, "at daybreak"	-
+ἅμα	sophist	222.1	ἅμα	adverb	kept	ἅμα … πορεύεσθον, "go together", dual nominative subjects; no dative	-
+ἅμα	psymposium	172.1	ἅμα	preposition	open	"along with the call", governs τῇ κλήσει; adv possible if τῇ κλήσει is instrumental with παίζων	reader 2: governs τῇ κλήσει, "along with the call"; adv if τῇ κλήσει is dative of manner with παίζων
+ἐγγύς	cyropaedia-8	3.25	ἐγγὺς	adverb	kept	"nearly" with τῷ ἡμίσει, dative of measure with ἀπέλιπεν	-
+ἅμα	statesman	284.4	ἅμα	adverb	kept	μεῖζόν τε ἅμα καὶ ἔλαττον, joins two comparatives	-
+ἅμα	parmenides	146.3	ἅμα	adverb	kept	ἐν ἑαυτῷ ὂν ἅμα καὶ ἐν ἑτέρῳ; datives governed by ἐν	-
+ἅμα	phaedrus	254.2	ἅμα	adverb	kept	καὶ ἅμα ἠναγκάσθη, "at the same time"; no dative	-
+ἅμα	anabasis-3	4.31	ἅμα	adverb	kept	καὶ ἅμα … εἶχον, "and also"; ἐπιτήδεια is accusative object	-
+ἅμα	rouse	84.1	ἅμα#1	preposition	changed	governs τῷ δέρματι, "carried the legs together with the skin"	-
+ἅμα	cyropaedia-3	3.62	ἅμα	adverb	kept	καὶ ἅμα ἐφθέγγετο, "at the same time"; δρόμῳ belongs to ἡγεῖτο	-
+ἅμα	cyropaedia-1	6.18	ἅμα	adverb	kept	ἅμα καὶ τὰ ἐπιτήδεια … καὶ τὰ σώματα, "at once both"; no dative	-
+ἅμα	anabasis-4	2.1	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ, "at daybreak"; τῇ σάλπιγγι is instrumental	-
+ἅμα	cyropaedia-6	1.41	ἅμα#1	adverb	kept	ἅμα ἀγαθή τέ ἐστι καὶ κακή, joins two predicates	-
+ἅμα	apology	22.2	ἅμα	adverb	kept	ἵν’ ἅμα τι καὶ μανθάνοιμι, "at the same time also"; no dative	-
+ἅμα	theaetetus	189.5	ἅμα	adverb	kept	ἤτοι ἅμα γε ἢ ἐν μέρει, "either at once or in turn"; no dative	-
+ἐγγύς	phaedo	80.2	ἐγγύς	preposition	changed	governs τούτου: ἐγγύς τι τούτου, "something close to this"	-
+ἐγγύς	apology	38.3	ἐγγύς	preposition	changed	governs preceding θανάτου, "near death", parallel to πόρρω τοῦ βίου	-
+ἅμα	anabasis-2	4.5	ἅμα	adverb	kept	"at the same time"; ταῦτα ποιούντων ἡμῶν is a genitive absolute	-
+ἅμα	cyropaedia-8	5.4	ἅμα#1	adverb	kept	ἅμα μὲν πάντες ἔρχονται, correlative adverb	-
+ἅμα	memorabilia-2	6.38	ἅμα	adverb	kept	ἅμα τε βλαβερὸς εἴης καὶ … φαίνοιο, joins two predicates	-
+ἅμα	apology	38.1	ἅμα	adverb	kept	ἐγὼ ἅμα οὐκ εἴθισμαι, "at the same time"; no dative	-
+ἅμα	anabasis-3	1.13	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ across δέ, "at daybreak"	-
+ἅμα	cyropaedia-2	1.8	ἅμα#1	adverb	kept	ἅμα μὲν διδάσκειν, ἅμα δὲ αἰτεῖν, correlative adverbs	-
+ἅμα	anabasis-6	5.27	ἅμα#2	adverb	kept	καὶ ἅμα τὰ δόρατα καθίεσαν, "at the same time"; accusative object follows	-
+ἅμα	cyropaedia-4	2.18	ἅμα	adverb	kept	καὶ ἅμα θαρρύνετε, "at the same time"; no dative	-
+ἐγγύς	anabasis-3	4.14	ἐγγὺς	adverb	kept	ἐπεὶ ἐγγὺς ἐγένετο, "came near"; τῶν τάξεων belongs to τὰς μέν	-
+ἅμα	memorabilia-2	3.19	ἅμα#2	adverb	kept	ἔλθοιεν ἅμα, "go at the same time"; no dative	-
+ἅμα	oeconomicus	20.25	ἅμα	adverb	kept	ὅ τι ποιοίη ἅμα καὶ … ἥδοιτο, joins two verbs	-
+ἅμα	cyropaedia-7	1.21	ἅμα	adverb	kept	πειρᾶσθε ἅμα … ἐλαύνειν, "at the same time"; διά governs πολεμίων	-
+ἅμα	psymposium	191.3	ἅμα#1	adverb	kept	ἅμα μὲν εἰ ἀνὴρ …, correlative; γυναικί depends on ἐντύχοι	-
+ἐγγύς	cyropaedia-2	3.2	ἐγγὺς	adverb	open	predicate "the contest is near"; ἡμῖν dative of interest; prep possible if ἐγγύς takes ἡμῖν	reader 2: ὁ ἀγὼν ἐγγύς (ἐστι): predicate adverb, ἡμῖν dative of interest; prep if ἡμῖν is governed
+ἅμα	white	22.2	ἅμα	adverb	kept	ἅμα δὲ ἐπέπεμψο, "at the same time"; no dative	-
+ἅμα	memorabilia-1	4.17	ἅμα#2	adverb	kept	ἅμα "all at once"; πάντων depends on ἐπιμελεῖσθαι	-
+ἅμα	statesman	266.3	ἅμα#1	adverb	kept	ἅμα συνειληχὸς καὶ συνδεδραμηκός, "together"; γένει depends on the participles	-
+ἐγγύς	rouse	2.4	ἐγγὺς	adverb	kept	χωρία ἐστὶν ἐγγὺς ἄλλα, "other farms are near"; no genitive	-
+ἅμα	rouse	82.1	ἅμα	adverb	kept	ἅμα with participle λέγων, "while saying"; ταῦτα is its object	-
+ἅμα	symposium	9.4	ἅμα#2	adverb	kept	second member ἅμα δὲ ἐβόων	-
+ἅμα	charmides	154.2	ἅμα	adverb	kept	"at the same moment"; ταῦτ’ αὐτοῦ λέγοντος is genitive absolute	-
+ἐγγύς	anabasis-2	4.1	ἐγγὺς	preposition	changed	governs ἀλλήλων, "encamped near each other"	-
+ἐγγύς	anabasis-7	8.18	ἐγγὺς	adverb	kept	"nearly" with nominative οἱ ἡμίσεις; no genitive	-
+ἅμα	cyropaedia-7	1.26	ἅμα	adverb	kept	ἅμα ἐπηλάλαξαν καὶ ἐξανίσταται; τῷ Ἐνυαλίῳ is dative of the god with ἐπηλάλαξαν	-
+ἅμα	anabasis-2	1.3	ἅμα	preposition	changed	governs ἡλίῳ ἀνέχοντι, "at sunrise"	-
+ἅμα	cyropaedia-2	3.3	ἅμα	adverb	kept	"all at once" πάντα; πᾶσιν with τούτοις depends on ἥκει φερόμενα	-
+ἅμα	anabasis-2	2.13	ἅμα	preposition	changed	governs ἡλίῳ δύνοντι, "at sunset"	-
+ἅμα	theaetetus	164.4	ἅμα#2	adverb	kept	ὁ Πρωταγόρειος καὶ ὁ σὸς ἅμα, "yours as well"; nominatives	-
+ἅμα	theaetetus	183.5	ἅμα	adverb	kept	αἰδοῖός τε … ἅμα δεινός τε, joins two adjectives; μοι is Homer’s dative	-
+ἅμα	laches	188.4	ἅμα	adverb	kept	θεώμενος ἅμα τόν τε λέγοντα καὶ τὰ λεγόμενα, "together"; accusative objects	-
+ἅμα	cyropaedia-3	1.2	ἅμα#4	adverb	kept	second member of ἅμα μέν … ἅμα δέ with συνέταττε	-
+ἅμα	psymposium	214.1	ἅμα	adverb	kept	ἐγχεῖν καὶ ἅμα εἰπεῖν, "at the same time"; Σωκράτει depends on ἐγχεῖν	-
+ἅμα	cyropaedia-3	1.42	ἅμα	adverb	kept	εἰπέτην ἅμα, "both spoke at once"; no dative	-
+ἅμα	cyropaedia-1	3.6	ἅμα	adverb	kept	ἅμα with participle λέγοντα, "while saying"; αὐτῷ depends on παραφέρειν	-
+ἅμα	cyropaedia-8	2.19	ἅμα	adverb	kept	θησαυροὺς καὶ φύλακας ἅμα; ἐμοῦ τε καὶ ἀγαθῶν depends on φύλακας	-
+ἅμα	cyropaedia-5	4.14	ἅμα	adverb	kept	ἅμα δὲ προσῆγε, "at the same time"; no dative	-
+ἅμα	cyropaedia-6	4.18	ἅμα	adverb	kept	ἅμα … ἱππομαχεῖν τε καὶ φαλαγγομαχεῖν, "at the same time"; no dative	-
+ἅμα	cyropaedia-4	5.18	ἅμα	adverb	kept	καὶ ἅμα … παρίσταται, "at the same time"; nominative follows	-
+ἅμα	anabasis-2	2.16	ἅμα	preposition	changed	governs τῷ ἡλίῳ δυομένῳ, "at sunset"	-
+ἅμα	anabasis-6	3.6	ἅμα	preposition	changed	governs ἡμέρᾳ, "at daybreak"; κύκλῳ is separate adverbial dative	-
+ἅμα	gorgias	497.4	ἅμα#3	adverb	kept	τῶν μὲν ἅμα παύεται, "at the same time"; genitive depends on παύεται	-
+ἅμα	kuehner	56.9	ἅμα	adverb	kept	ἔπαισεν ἅμα σπουδάζων, "while being serious"; no dative	-
+ἅμα	cyropaedia-5	1.18	ἅμα#3	adverb	kept	ἅμα δὲ θεραπεύων, third correlative adverb; no dative governed	-
+ἅμα	gorgias	496.3	ἅμα#2	adverb	kept	second member of ἅμα τε … καὶ ἅμα with ἔχει	-
+ἅμα	cyropaedia-4	2.9	ἅμα	adverb	kept	ἵνα ἅμα ἴοιεν, "that they might go together"; no dative expressed	-
+ἅμα	cyropaedia-3	3.32	ἅμα	adverb	kept	ἅμα φανερούς τε γενέσθαι καὶ ἰέναι; αὐτοῖς goes with φανερούς, "visible to them"	-
+ἅμα	sophist	230.2	ἅμα	adverb	kept	"at the same time"; αὑταῖς depends on ἐναντίας	-
+ἅμα	statesman	286.3	ἅμα#2	adverb	kept	βραχύτητος ἅμα καὶ μήκους; genitives depend on ψόγον and ἔπαινον	-
+ἅμα	parmenides	153.5	ἅμα#1	preposition	changed	governs τῷ δευτέρῳ, "together with the second", γίγνοιτ’ ἄν understood	-
+ἐγγύς	charmides	154.1	ἐγγὺς	adverb	kept	ἐγγὺς ἤδη που εἶναι, "to be somewhere near"; no genitive	-
+ἅμα	charmides	155.5	ἅμα	adverb	kept	ἐπᾴδοι ἅμα καὶ χρῷτο, joins two verbs; αὐτῷ depends on χρῷτο	-
+ἅμα	anabasis-4	1.4	ἅμα#2	adverb	kept	second member of ἅμα μέν … ἅμα δέ with φθάσαι	-
+ἅμα	statesman	262.5	ἅμα	adverb	kept	γένος ἅμα καὶ μέρος, joins two accusatives	-
+ἅμα	rouse	2.2	ἅμα	adverb	kept	οἰκοῦμεν ἅμα, "live together"; nominatives follow	-
+ἅμα	crito	46.1	ἅμα	preposition	kept	governs τῷ κακῷ, "together with the evil also shameful"	-
+ἅμα	anabasis-6	2.14	ἅμα#2	adverb	kept	second member of ἅμα μέν … ἅμα δέ with μισῶν	-
+ἅμα	theaetetus	143.2	ἅμα	adverb	kept	ἅμα ἀναπαυομένοις, "while resting"; ἡμῖν is dative with ἀναγνώσεται	-
+ἅμα	cyropaedia-3	1.2	ἅμα#2	adverb	kept	second member of ἅμα μέν … ἅμα δέ with ἔπεμπεν	-
+ἐγγύς	cyropaedia-3	3.60	ἐγγὺς	adverb	kept	ἐγγὺς ἤδη προσεμίγνυε, "was coming near"; no genitive depends on it	-
+ἅμα	anabasis-1	10.16	ἅμα	adverb	kept	καὶ ἅμα μὲν ἐθαύμαζον, "at the same time"; no dative	-
+ἅμα	gorgias	496.3	ἅμα#1	adverb	kept	ἅμα τε ἀπαλλάττεται καὶ ἅμα ἔχει, correlative adverbs	-
+ἅμα	anabasis-2	1.2	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ across δέ, "at daybreak"	-
+ἐγγύς	anabasis-4	2.12	ἐγγὺς	adverb	kept	ἐγγὺς οὐ προσίεντο, "did not let them near"; no genitive	-
+ἅμα	anabasis-4	1.5	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ, "at daybreak" with ἀφικνοῦνται	-
+ἅμα	anabasis-2	3.11	ἅμα	adverb	kept	καὶ ἅμα αὐτὸς προσελάμβανεν, "at the same time"; αὐτός is nominative	-
+ἐγγύς	white	54.4	ἐγγὺς	preposition	changed	governs παραδείσου μεγάλου, "near a large park"	-
+ἅμα	meno	76.4	ἅμα	adverb	kept	καὶ ἅμα οἶμαι ἐννοεῖς, "at the same time"; no dative	-
+ἐγγύς	anabasis-4	4.1	ἐγγὺς	preposition	changed	governs τοῦ ποταμοῦ, "villages near the river"	-
+ἐγγύς	cherny-2	118.5	ἐγγὺς	preposition	changed	governs τῆς Κυζίκου, "near Cyzicus" with ἦν	-
+ἅμα	parmenides	131.2	ἅμα#4	adverb	kept	ταὐτὸν ἅμα πολλαχοῦ, "in many places at once"; no dative	-
+ἅμα	meno	76.3	ἅμα	adverb	kept	καὶ ἅμα … κατέγνωκας, "at the same time"; ἐμοῦ depends on κατέγνωκας	-
+ἅμα	cherny-1	22.8	Ἅμα	preposition	changed	governs τῇ ἕῳ, "at dawn" the stars flee	-
+ἅμα	symposium	8.12	ἅμα	adverb	kept	ἅμα χαριζόμενος … καὶ παιδεύεις; Καλλίᾳ depends on χαριζόμενος	-
+ἅμα	statesman	289.3	ἅμα	preposition	open	governs τοῖς ἔργοις τοῖς ῥηθεῖσιν, "removed together with the works mentioned"	reader 2: governs τοῖς ἔργοις τοῖς ῥηθεῖσιν, "along with"; adv if the dative is instrument of ἀνήλωνται
+ἅμα	parmenides	144.4	ἅμα#1	adverb	kept	πολλαχοῦ ἅμα ὅλον, "in many places at once"; no dative	-
+ἅμα	gorgias	496.5	ἅμα#2	adverb	kept	ἅμα τοῦτο γίγνεται, "happen at the same time"; no dative	-
+ἅμα	cyropaedia-5	2.23	ἅμα	adverb	kept	ἅμα πάντα τὰ ὄντα, "all at once"; ὑμῖν belongs to γιγνόμενα	-
+ἅμα	parmenides	153.4	ἅμα#1	preposition	changed	governs preceding τούτῳ (the end), "together with this"	-
+ἅμα	phaedo	60.2	ἅμα#1	adverb	kept	τρίβων ἅμα, "while rubbing"; no dative	-
+ἅμα	protagoras	339.3	ἅμα	adverb	kept	καὶ ἅμα μέντοι ἐφοβούμην, "at the same time"; no dative	-
+ἅμα	memorabilia-3	14.5	ἅμα#1	adverb	kept	ἅμα πολλὰ ἐσθίων, "eating many at once"; accusative object	-
+ἅμα	alcibiades	122.2	ἅμα	adverb	kept	"at the same time" with δηλῶσαι; ταῦθ’ is accusative object or subject, no dative	-
+ἅμα	cyropaedia-5	4.21	ἅμα#1	adverb	kept	ἅμα μὲν θάψομεν, ἅμα δὲ δείξομεν, correlative adverbs	-
+ἅμα	rouse	61.2	ἅμ’	preposition	changed	governs ἕῳ, "at dawn", opposed to τῆς νυκτός	-
+ἐγγύς	cyropaedia-5	4.47	ἐγγὺς	adverb	kept	substantivised πρὸς τὸ ἐγγύς, "to a near distance"; no genitive	-
+ἅμα	gorgias	523.4	ἅμα	adverb	kept	καὶ ἅμα … δικάζουσι, "at the same time"; no dative	-
+ἅμα	cyropaedia-7	4.13	ἅμα	adverb	kept	ἅμα with participle λέγων, "while saying"; τοῖς φίλοις depends on ἔδωκε	-
+ἅμα	rouse	75.1	ἅμ’	adverb	kept	ἀλοῦσα ἅμ’ ᾄδει, "sings while grinding"; no dative	-
+ἅμα	protagoras	352.3	ἅμα	adverb	kept	καὶ ἅμα … αἰσχρόν ἐστι, "and besides"; ἐμοί depends on αἰσχρόν	-
+ἅμα	statesman	282.2	ἅμα	adverb	kept	"at once"; genitive δυοῖν τέχναιν depends on μέρη	-
+ἅμα	white	77.11	ἅμα	adverb	kept	καὶ ἅμα ἐφθέγξαντο πάντες, "at the same time"; no dative	-
+ἐγγύς	cyropaedia-6	1.18	ἐγγὺς	preposition	changed	governs ἑαυτῶν within τῶν … ὄντων, "those who are near them"	-
+ἅμα	gorgias	520.2	ἅμα	adverb	kept	"at the same time also" κατηγορεῖν; τῷ αὐτῷ λόγῳ is instrumental	-
+ἅμα	anabasis-3	3.7	ἅμα	adverb	kept	καὶ ἅμα ψιλοὶ ὄντες, "and at the same time"; no dative	-
+ἅμα	cyropaedia-8	4.23	ἅμα	adverb	kept	ἅμα εἶπεν, "at the same time"; γελώντων is genitive absolute	-
+ἅμα	cyropaedia-1	6.12	ἅμα	adverb	kept	ἅμα διδούς μοι, "while giving"; μοι depends on διδούς	-
+ἅμα	oeconomicus	8.3	ἅμα	adverb	kept	ἅμα … καὶ ἀξιοθέατοι … καὶ ἀξιάκουστοι, joins predicates; no dative	-
+ἅμα	memorabilia-1	4.18	ἅμα#1	adverb	kept	ἅμα πάντα ὁρᾶν, "see all at once"; accusative object	-
+ἅμα	anabasis-7	1.7	ἅμα	adverb	kept	ἀποπέμψων τε ἅμα καὶ ἀριθμὸν ποιήσων, adverb joining two participles	-
+ἅμα	memorabilia-1	3.8	ἅμα	adverb	kept	ἔπαιζεν ἅμα σπουδάζων, "joked while being serious"; no dative	-
+ἅμα	cyropaedia-6	4.3	ἅμα	adverb	kept	λέγουσα ἅμα ἐνέδυε, "while saying this"; no dative	-
+ἅμα	alcibiades	132.5	ἅμα	adverb	kept	ἅμα with ὁρῷμεν ἐκεῖνό τε … καὶ ἡμᾶς αὐτούς, "at once"; no dative	-
+ἅμα	theaetetus	164.4	ἅμα#1	adverb	kept	οὐκ εἰδότα … καὶ ἅμα μεμνημένον, joins two participles	-
+ἅμα	rouse	82.20	ἅμα	adverb	kept	ἵει ἅμα πάντα, "moved all at once"; accusative objects	-
+ἅμα	phaedo	108.4	ἅμα#1	adverb	kept	ἅμα μὲν ἐγώ, ἅμα δέ, correlative adverbs	-
+ἅμα	cyropaedia-3	3.27	ἅμα	adverb	kept	καὶ ἅμα … δοκεῖ, "at the same time"; αὐτοῖς depends on δοκεῖ	-
+ἅμα	statesman	265.1	ἅμα	adverb	kept	answer ἅμα γε, "at the same time (impossible)", opposed to ἐν μέρει	-
+ἐγγύς	cyropaedia-5	4.34	ἐγγὺς	preposition	changed	governs preceding τῆς μεγίστης πόλεως Βαβυλῶνος, "being near Babylon"	-
+ἐγγύς	parmenides	127.2	ἐγγὺς	preposition	changed	governs τῶν τετταράκοντα, "near forty (years)"	-
+ἅμα	statesman	275.5	ἅμα	preposition	changed	governs τοῖς ἄλλοις, "include the statesman together with the others"	-
+ἅμα	memorabilia-1	4.17	ἅμα#1	adverb	kept	ἅμα πάντα ὁρᾶν, "see all at once"; accusative object	-
+ἅμα	cyropaedia-7	3.7	ἅμα	adverb	kept	καὶ ἅμα πρόβατα πολλά, "and sheep as well"; τούτῳ depends on εἶπε	-
+ἅμα	statesman	267.3	ἅμα	adverb	kept	ἅμα βασιλικὸν … καὶ πολιτικόν, joins two predicates	-
+ἐγγύς	rouse	13.1	ἐγγύς	preposition	changed	governs κώμης across ἐστι, "near a village"	-
+ἅμα	memorabilia-3	14.5	ἅμα#2	adverb	kept	καὶ ἅμα παντοδαπὰ … λαμβάνων, "at the same time"; accusative object	-
+ἅμα	cyropaedia-1	4.25	ἅμα	adverb	kept	καὶ ἅμα ἐλπίδας ἔχων, "at the same time"; accusative follows	-
+ἐγγύς	anabasis-1	10.10	ἐγγύς	adverb	kept	ἐγγύς τε ὄντας, "being near", stands alone; no genitive	-
+ἅμα	cyropaedia-2	3.19	ἅμα#1	adverb	kept	ἅμα μὲν ἐγυμνάζοντο, first of three correlative adverbs	-
+ἅμα	laches	179.5	ἅμα#2	adverb	kept	second member ἅμα δὲ συμβούλους τε καὶ κοινωνούς	-
+ἅμα	charmides	156.2	ἅμα	adverb	kept	ἅμα καὶ τὴν κεφαλὴν θεραπεύειν, "at the same time also"; no dative	-
+ἅμα	charmides	158.4	ἅμα#1	adverb	kept	ἅμα μὲν ἄτοπον, ἅμα δὲ … ἐπιδείξω, correlative adverbs	-
+ἅμα	phaedo	102.1	ἅμα	adverb	kept	ὅ τε Σιμμίας ἅμα καὶ ὁ Κέβης, joins two nominatives	-
+ἅμα	psymposium	213.1	ἅμα	adverb	kept	περιαιρούμενον ἅμα, "at the same time taking off"; ταινίας is its object	-
+ἅμα	parmenides	131.2	ἅμα#1	adverb	kept	ὅλον ἅμα ἐνέσται, "at the same time"; πολλοῖς depends on ἐν	-
+ἅμα	parmenides	138.5	ἅμα#2	adverb	kept	ὅλον ἅμα μήτε ἐντὸς μήτε ἔξω, "at the same time"; τρόπῳ οὐδενί is manner	-
+ἅμα	parmenides	153.4	ἅμα#2	preposition	changed	governs τελευτῇ, "having come to be together with the end"	-
+ἅμα	protagoras	310.5	ἅμα#2	adverb	kept	second member ἅμα δὲ οὐδὲ ἑώρακα	-
+ἅμα	cyropaedia-4	5.5	ἅμα#1	adverb	kept	ἅμα μὲν φυλακὴν ἔσεσθαι, correlative adverb	-
+ἅμα	anabasis-2	5.16	ἅμα	adverb	kept	ἅμα … καὶ σαυτῷ "at the same time"; μοι depends on δοκεῖς, σαυτῷ on κακόνους	-
+ἅμα	gorgias	497.4	ἅμα#1	adverb	kept	ἅμα παύεται, "at the same time"; λυπῶν and ἡδονῶν depend on παύεται	-
+ἅμα	symposium	4.3	ἅμα	adverb	kept	ἔφη … ἅμα εἰσβλέπων, "while looking"; no dative	-
+ἅμα	psymposium	177.3	ἅμα#2	adverb	kept	second member ἅμα δέ … δοκεῖ; παρόντι is governed by ἐν	-
+ἅμα	hippiasmajor	301.2	ἅμα	adverb	kept	περὶ ἀμφότερα ταῦτα ἔστιν ἅμα, "together"; accusative depends on περί	-
+ἅμα	cyropaedia-6	1.24	ἅμα#3	adverb	kept	ἅμα δ’ ὅπως, third correlative adverb; ταῖς πορείαις depends on διαπονούμενοι	-
+ἐγγύς	rouse	74.3	ἐγγὺς	preposition	changed	governs τῆς Ἀμοργοῦ across δέ, "near Amorgos"	-
+ἅμα	memorabilia-1	4.18	ἅμα#2	adverb	kept	ἅμα "all at once"; πάντων depends on ἐπιμελεῖσθαι	-
+ἅμα	charmides	155.1	ἅμα	adverb	kept	ἐπιτρόπου τε ἅμα καὶ ἀνεψιοῦ, joins two genitives of the genitive phrase with σοῦ	-
+ἅμα	anabasis-6	2.14	ἅμα#1	adverb	kept	ἅμα μὲν ἀθυμῶν, ἅμα δὲ μισῶν; τοῖς γεγενημένοις depends on ἀθυμῶν	-
+ἅμα	laches	186.3	ἅμα	adverb	kept	καὶ ἅμα πρεσβύτεροι, "and at the same time older"; no dative	-
+ἐγγύς	phaedo	113.1	ἐγγὺς	preposition	changed	governs τῆς ἐκβολῆς, "near its point of issue"	-
+ἅμα	statesman	282.4	ἅμα	adverb	kept	συγκριτικὸν … καὶ ταλασιουργικὸν ἅμα, joins two adjectives	-
+ἐγγύς	anabasis-4	2.28	ἐγγὺς	adverb	kept	"nearly" with τριπήχη (accusative adjective of τόξα)	-
+ἅμα	cyropaedia-6	1.41	ἅμα#2	adverb	kept	ἅμα καλῶν τε καὶ αἰσχρῶν, "at once"; genitive ἔργων depends on ἐρᾷ	-
+ἅμα	psymposium	180.1	ἅμα	adverb	kept	οὐ μόνον … ἀλλ’ ἅμα καὶ; ἡρώων is genitive of comparison with καλλίων	-
+ἅμα	phaedo	116.4	ἅμα#2	adverb	kept	καὶ ἅμα πρὸς ἡμᾶς … ἔφη, "at the same time"; πρός governs ἡμᾶς	-
+ἅμα	protagoras	310.5	ἅμα#1	adverb	kept	ἅμα μὲν καὶ νεώτερός εἰμι, correlative adverb	-
+ἅμα	memorabilia-4	7.2	ἅμα	adverb	kept	ἅμα εἰδέναι τε … καὶ ἀπιέναι; τῇ μετρήσει depends on προσέχοντα τὸν νοῦν	-
+ἅμα	cyropaedia-6	1.24	ἅμα#1	adverb	kept	ἅμα μὲν ὅπως, first of three correlative adverbs	-
+ἅμα	charmides	158.4	ἅμα#2	adverb	kept	second member of ἅμα μέν … ἅμα δέ with ἐπιδείξω	-
+ἅμα	phaedo	115.3	ἅμα	adverb	kept	γελάσας δὲ ἅμα … καὶ ἀποβλέψας, joins two participles	-
+ἅμα	cyropaedia-7	5.32	ἅμα	preposition	open	ἅμα χαρᾷ, "weeping together with joy"; adv possible if χαρᾷ is causal with δακρύοντες	reader 2: governs χαρᾷ, "weeping together with joy"; adv if χαρᾷ is causal dative and ἅμα goes with δακρύοντες
+ἅμα	cyropaedia-7	2.24	ἅμα	adverb	kept	ἅμα τε βασιλέα καὶ ἐλεύθερον, joins two predicates	-
+ἅμα	rouse	84.5	ἅμα	adverb	kept	καὶ ἅμα ἡδὺ ὅραμα, "and at the same time"; no dative	-
+ἅμα	cyropaedia-2	4.24	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ, "at daybreak" with πορεύσομαι	-
+ἐγγύς	gorgias	520.1	ἐγγύς	adverb	kept	ἐγγύς τι καὶ παραπλήσιον, "something close and similar"; no genitive	-
+ἅμα	anabasis-2	3.19	ἅμα	preposition	changed	governs τῇ ἀγγελίᾳ: arrived with help "together with the news"	-
+ἅμα	parmenides	138.2	ἅμα	adverb	kept	ταὐτὸν ἅμα πείσεται καὶ ποιήσει, joins two verbs	-
+ἅμα	cyropaedia-7	1.8	ἅμα	adverb	kept	ἅμα δὲ παριών, "while passing along"; no dative	-
+ἅμα	laches	182.1	ἅμα	adverb	kept	καὶ ἅμα προσήκει, "at the same time"; ἐλευθέρῳ depends on προσήκει	-
+ἅμα	kuehner	62.13	ἅμα	adverb	kept	ἅμα τε ὤφθη καὶ παρενήνεκται, "no sooner … than"; no dative	-
+ἅμα	parmenides	137.2	ἅμα	adverb	kept	καὶ ἅμα … ἀνάπαυλα ἂν εἴη, "at the same time"; ἐμοί depends on ἀνάπαυλα εἴη	-
+ἅμα	cyropaedia-4	1.6	ἅμα	adverb	kept	καὶ ἅμα … προνοεῖτε, "at the same time"; accusative object follows	-
+ἅμα	cyropaedia-4	2.27	ἅμα	adverb	kept	ἅμα πορευομένους, "while marching"; τοῖς δεκαδάρχοις depends on σημαίνειν	-
+ἅμα	cyropaedia-1	3.9	ἅμα	adverb	kept	φιλοῦντα ἅμα εἰπεῖν, "while kissing"; no dative	-
+ἐγγύς	phaedo	116.2	ἐγγὺς	preposition	changed	governs ἡλίου δυσμῶν, "it was near sunset"	-
+ἅμα	laches	182.4	ἅμα	adverb	kept	οὗ ἅμα καὶ δεινότερος, "at the same time also"; τοῖς ἐχθροῖς depends on φανεῖται	-
+ἅμα	statesman	294.2	ἅμα	adverb	kept	"all at once"; πᾶσιν depends on ἐπιτάττειν	-
+ἅμα	laches	179.5	ἅμα#1	adverb	kept	ἅμα μὲν συνθεατάς, ἅμα δὲ συμβούλους, correlative adverbs	-
+ἅμα	protagoras	338.4	ἅμα	adverb	kept	καὶ ἅμα πειράσομαι, "at the same time"; αὐτῷ depends on δεῖξαι	-
+ἅμα	symposium	8.18	ἅμα	adverb	kept	ἅμα ἐρῶντες … καὶ χρώμενοι, joins participles; φιλίας depends on ἐρῶντες	-
+ἅμα	cyropaedia-5	3.30	ἅμα#1	adverb	kept	ἅμα μὲν … βουλόμενος, correlative adverb	-
+ἅμα	psymposium	190.4	ἅμα#2	adverb	kept	second member ἅμα δὲ χρησιμώτεροι; ἡμῖν depends on the adjective	-
+ἅμα	anabasis-6	5.1	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ across δέ, "at daybreak"	-
+ἅμα	cyropaedia-4	2.15	ἅμα	preposition	changed	governs κνέφᾳ, "at dusk"	-
+ἐγγύς	protagoras	356.2	ἐγγύς	adverb	kept	substantivised ὑπὸ τῶν ἐγγύς; the article’s genitive depends on ὑπό	-
+ἅμα	phaedo	63.4	ἅμα	adverb	kept	καὶ ἅμα … ἔσται, "at the same time"; σοι is dative of possessor with ἔσται	-
+ἅμα	cyropaedia-1	2.4	ἅμα	preposition	kept	governs τῇ ἡμέρᾳ, "at daybreak" with πάρεισιν	-
+ἐγγύς	anabasis-5	4.24	ἐγγὺς	adverb	kept	ἐγγὺς ἦσαν οἱ ὁπλῖται, "were near"; no genitive	-
+ἅμα	phaedo	91.3	ἅμα	adverb	kept	ἅμα ἐμαυτόν τε καὶ ὑμᾶς, "at once"; accusative objects of ἐξαπατήσας	-
+ἅμα	oeconomicus	3.8	ἅμα	adverb	kept	εὐπόρους ὄντας καὶ ἅμα ἀγαλλομένους, "at the same time"; ἐπί governs κέρδει	-
+ἅμα	sophist	250.1	ἅμα	adverb	kept	ἵνα ἅμα τι καὶ προΐωμεν, "at the same time also"; no dative	-
+ἅμα	cyropaedia-7	5.37	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ, "at daybreak" with στάς	-
+ἅμα	symposium	3.14	ἅμα	adverb	kept	πολλοὶ ἅμα ἤροντο, "many at once"; no dative governed	-
+ἅμα	cyropaedia-4	2.4	ἅμα	adverb	kept	ἅμα δὲ … διηγοῦντο, "at the same time"; πρός governs τούτοις	-
+ἅμα	gorgias	497.1	ἅμα	adverb	kept	εὖ πράττοντα κακῶς πράττειν ἅμα, "at the same time"; no dative	-
+ἅμα	white	22.13	ἅμα	adverb	kept	ἅμα δὲ καὶ Σοφαίνετος παρῆν, "at the same time also"; nominative	-
+ἅμα	cyropaedia-2	2.20	ἅμα#1	adverb	kept	ἅμα μὲν ἡμῶν συναγορευόντων, correlative; ἡμῶν is genitive absolute	-
+ἅμα	phaedo	116.5	ἅμα	adverb	kept	καὶ ἅμα ἐγὼ οἶδα, "and besides"; no dative	-
+ἅμα	cyropaedia-2	3.19	ἅμα#3	adverb	kept	ἅμα δ’ ἐνίκων, third of three correlative adverbs	-
+ἅμα	cyropaedia-5	4.19	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ across δέ, "at daybreak"	-
+ἅμα	cyropaedia-2	3.20	ἅμα	adverb	kept	ἅμα δὲ ἐπεδείκνυσαν, "at the same time"; no dative	-
+ἐγγύς	meno	91.5	ἐγγὺς	adverb	kept	ἐγγὺς καὶ ἑβδομήκοντα ἔτη, "nearly seventy years"; accusative of duration	-
+ἅμα	white	25.4	ἅμα	preposition	changed	governs τῇ ἡμέρᾳ, "at daybreak" with ἔπεμψε	-
+ἅμα	gorgias	452.4	ἅμα#2	adverb	kept	second member ἅμα δὲ τοῦ ἄρχειν; genitive depends on αἴτιον	-
+ἐγγύς	white	64.7	ἐγγύς	adverb	kept	βασιλεὺς ἐγγύς ἐστιν, "is near"; στρατεύματι is governed by σύν	-
+ἅμα	cyropaedia-2	2.20	ἅμα#2	adverb	kept	second member of ἅμα μέν … ἅμα δέ with αἰσχρὸν ὄν	-
+ἅμα	memorabilia-2	3.19	ἅμα#4	adverb	kept	πράττετον ἅμα, "act together"; ἐπί governs ὠφελείᾳ	-
+ἐγγύς	theaetetus	174.1	ἐγγὺς	adverb	kept	substantivised τῶν ἐγγύς, "things near"; the genitive is partitive with οὐδέν	-
+ἐγγύς	protagoras	356.5	ἐγγὺς	adverb	kept	εἴτ’ ἐγγὺς εἴτε πόρρω εἴη, "whether near or far"; no genitive	-
+ἅμα	cyropaedia-8	3.1	ἅμα	adverb	kept	διαδιδούς τε ἅμα … ἔλεγεν, "while distributing"; αὐτοῖς depends on ἔλεγεν	-
+ἅμα	cyropaedia-2	2.1	ἅμα	adverb	kept	εὐχαριστότατοί τε ἅμα … καὶ παρορμῶντες, joins two predicates	-
+ἅμα	phaedrus	242.1	ἅμα	adverb	kept	περιμείναντες καὶ ἅμα … διαλεχθέντες, "at the same time"; περί governs the genitive	-
+ἐγγύς	cyropaedia-6	3.10	ἐγγὺς	adverb	kept	ὡς ἐγγὺς ἤδη … προσιόντες, "already near"; no genitive	-
+ἅμα	statesman	294.5	ἅμα#1	adverb	kept	ἅμα μὲν ἐξορμῶσιν, correlative; ἁθρόοις depends on διδόντες	-
+ἅμα	anabasis-1	7.2	ἅμα	preposition	changed	governs τῇ ἐπιούσῃ ἡμέρᾳ, "at daybreak of the next day"	-
+ἅμα	memorabilia-3	14.6	ἅμα	adverb	kept	ἅμα πολλὰ ἐσθίειν, "at once"; τῷ ἐθισθέντι depends on προσγίγνεται	-
+ἅμα	phaedo	102.4	ἅμα#1	adverb	kept	ἅμα with participle μειδιάσας, "with a smile as he spoke"; no dative	-
+ἅμα	anabasis-2	2.21	ἅμα	preposition	changed	governs ὄρθρῳ across δέ, "at dawn"	-
+ἐγγύς	anabasis-2	2.15	ἐγγύς	adverb	kept	ἐγγύς που ἐστρατοπεδεύετο, "somewhere near"; no genitive	-
+ἐγγύς	anabasis-2	3.6	ἐγγύς	adverb	kept	ἐγγύς που βασιλεὺς ἦν, "somewhere near"; no genitive	-
+ἅμα	cyropaedia-5	1.18	ἅμα#1	adverb	kept	ἅμα μὲν ὁρῶν, first of four correlative adverbs	-
+ἐγγύς	symposium	4.6	ἐγγὺς	preposition	kept	governs τῆς στήλης across μέν, "turn close to the post"	-
+ἅμα	anabasis-5	5.13	ἅμα	adverb	kept	ἅμα τε … ἄγειν καὶ φέρειν καὶ μάχεσθαι; τοῖς πολεμίοις depends on μάχεσθαι	-
+ἅμα	parmenides	138.5	ἅμα#1	adverb	kept	τὸ μὲν … τὸ δὲ ἔξω εἴη ἅμα, "at the same time"; no dative	-
+ἅμα	cyropaedia-2	3.19	ἅμα#2	adverb	kept	ἅμα δ’ ηὐθυμοῦντο, second of three correlative adverbs	-
+ἐγγύς	white	69.1	ἐγγύς	adverb	kept	ἐγγύς τέ εἰσι, "are near"; no genitive	-
+ἐγγύς	protagoras	356.2	ἐγγὺς#2	adverb	kept	substantivised τὰ ἐγγύς, "the near things"; no genitive governed	-
+ἐγγύς	cyropaedia-3	3.26	ἐγγὺς	preposition	changed	governs ἀλλήλων, armies came "near each other"	-
+ἅμα	gorgias	495.5	ἅμα#2	adverb	kept	ἅμα ἀπαλλάττεται, "at the same time"; ὑγιείας τε καὶ νόσου depends on the verb	-
+ἅμα	phaedrus	273.2	ἅμα	adverb	kept	σοφὸν ἅμα καὶ τεχνικόν, joins two adjectives	-
+ἐγγύς	alcibiades	123.2	ἐγγὺς	adverb	kept	"nearly" with the measure ἡμερησίαν ὁδόν (accusative of extent), no genitive	-
+ἅμα	psymposium	221.1	ἅμα	adverb	kept	οὗτός τε ἅμα καὶ Λάχης, joins two nominatives	-
+ἅμα	psymposium	220.4	ἅμα#1	adverb	kept	ἅμα μὲν … καθηῦδον, correlative; ψύχει is governed by ἐν	-
+ἅμα	parmenides	149.3	ἅμα	adverb	kept	ἅμα ἕν τε … καὶ μία ἅψις; τῷ ἀριθμῷ depends on προσγίγνεται	-
+ἅμα	euthyphro	9.3	ἅμα	adverb	kept	ἅμα λέγοντος, "while you were speaking"; σου λέγοντος depends on ἐνενόησα	-
+ἐγγύς	cyropaedia-7	1.7	ἐγγὺς	preposition	changed	governs ἡμῶν, "if the wings come near us"	-
+ἅμα	sophist	247.4	ἅμα	adverb	kept	ἐπί τε τούτοις ἅμα καὶ ἐπ’ ἐκείνοις; datives governed by ἐπί	-
+ἅμα	symposium	2.22	ἅμα	adverb	kept	ἵει ἅμα πάντα, "moved all at once"; accusative objects	-
+ἅμα	anabasis-2	3.1	ἅμα	preposition	changed	governs ἡλίῳ ἀνατέλλοντι, "at sunrise"	-
+ἅμα	hippiasmajor	290.5	ἅμα	adverb	kept	καὶ ἅμα, ὦ ἑταῖρε, "and besides"; no dative depends on it	-
+ἅμα	anabasis-5	2.14	ἅμα	adverb	open	ἅμα τε … ἠλέλιξαν καὶ ἔθεον; τῷ Ἐνυαλίῳ is dative of the god with ἠλέλιξαν	reader 2: ἅμα τε … καὶ ἔθεον; τῷ Ἐνυαλίῳ depends on ἠλέλιξαν; prep if "with the war-cry to Enyalios"
+ἅμα	cyropaedia-1	6.36	ἅμα	adverb	kept	σχεδὸν ἅμα πάντας ἵεσθαι, "all at about the same time"; accusative subject	-
+ἅμα	rouse	63.11	ἅμα	adverb	kept	ἅμα λέγουσα, "while saying"; no dative	-
+ἅμα	cyropaedia-6	3.4	ἅμα	adverb	kept	ἅμα τε παρόντα … καὶ σαώτερα ἦν, joins predicates; no dative	-
+ἅμα	phaedo	102.4	ἅμα#2	adverb	kept	ἅμα μέγα καὶ σμικρόν, joins two predicates	-
+ἅμα	gorgias	497.4	ἅμα#2	adverb	kept	οὐχ ἅμα παύεται, "not at the same time"; ἀγαθῶν and κακῶν depend on παύεται	-
+ἅμα	gorgias	496.1	ἅμα#2	adverb	kept	τελευτῶν ἅμα, "at the same time"; ἀμφοτέρων depends on ἀπήλλακται	-
+ἅμα	psymposium	214.3	ἅμα	adverb	kept	καὶ ἅμα, ὦ μακάριε, "and besides"; no dative	-
+ἅμα	ion	540.4	ἅμα	adverb	kept	ἱππικὸς ὢν ἅμα καὶ κιθαριστικός, joins two predicates	-
+ἐγγύς	anabasis-6	4.23	ἐγγὺς	adverb	kept	κώμας ἐγγὺς εἰδέναι, "knew of villages nearby"; no genitive	-
+ἅμα	cyropaedia-3	1.27	ἅμα#1	adverb	kept	ἅμα τε εὖ ποιήσεις καὶ ἅμα … νομιοῦσι, correlative adverbs	-
+ἅμα	anabasis-3	4.19	ἅμα#2	adverb	kept	second member of ἅμα μέν … ἅμα δέ with ταραττομένους	-
+ἅμα	psymposium	220.4	ἅμα#2	adverb	kept	second member ἅμα δ’ ἐφύλαττον	-
+ἅμα	rouse	77.2	ἅμα	adverb	kept	καὶ ἅμα ὀρχεῖται, "at the same time"; ἐπί governs ξύλου	-
+ἅμα	statesman	262.2	ἅμα	adverb	kept	τὸ μέρος ἅμα εἶδος ἐχέτω, "at the same time"; accusative object	-
+ἅμα	oeconomicus	17.3	ἅμα#1	adverb	kept	"at the same time, all alike"; πᾶσι depends on δοκεῖ	-
+ἐγγύς	anabasis-7	2.18	ἐγγὺς	preposition	changed	governs αὐτοῦ across ἦσαν, "were near him"	-
+ὡς	cyropaedia-5	3.44	ὡς#1	adverb	changed	ὡς βραχυτάτας καὶ πλείστας, object complement of ποιεῖσθαι	-
+ὡς	rouse	82.2	ὡς#2	adverb	changed	ὡς ῥᾷστα πίνοιμεν after τίνι τρόπῳ ἄν, no clause of its own	-
+ὅτι	charmides	167.2	ὅτι#3	adverb	changed	εἰ ὅτι μάλιστα δυνατόν: "however much it is possible"	-
+ὡς	anabasis-4	6.9	ὡς	adverb	changed	ὡς κράτιστα with infinitive ἰέναι	-
+ὡς	memorabilia-4	5.5	ὡς	conjunction	kept	ὡς δυνατὸν … κακίστους, "the worst possible"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	cyropaedia-7	2.27	ὅτι	conjunction	kept	λέγω … ὅτι introduces διάξω	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-6	1.15	ὡς#2	adverb	changed	ὡς πλεῖστα object of infinitive παραιρεῖν	-
+ὡς	parmenides	144.4	ὡς	conjunction	kept	λέγοντες ὡς with νενεμημένη εἴη, reported statement	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-6	2.3	ὡς	conjunction	kept	ὡς δυνατὸν τάχιστα with ἥξειν	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	memorabilia-3	11.14	ὡς#2	adverb	kept	ἕως ἄν rules δεηθῶσι; ὡς only strengthens μάλιστα	-
+ὅτι	anabasis-4	3.32	ὅτι	adverb	changed	ἔφευγον … ὅτι τάχιστα, adverbial	-
+ὅτι	apology	34.4	ὅτι	conjunction	kept	λέγων ὅτι opens direct speech	ὅτι, ὡς introduces a clause
+ὅτι	anabasis-7	2.12	ὅτι	adverb	changed	ὅπως rules διαβαῖεν; ὅτι strengthens τάχιστα	-
+ὡς	cyropaedia-2	4.5	ὡς	adverb	changed	ὡς λαμπρότατον predicate of φανῆναι	-
+ὡς	cyropaedia-3	3.56	ὡς	adverb	changed	ὡς τάχιστα adverb with participle ἄγων	-
+ὅτι	cyropaedia-7	5.37	ὅτι	adverb	changed	preceding ὡς rules φανείη; ὅτι strengthens ἥκιστα	-
+ὡς	phaedrus	268.4	ὡς	conjunction	kept	ὡς οἷόν τε ὀξυτάτην, "as high as possible"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	apology	23.4	ὡς	conjunction	kept	λέγουσιν ὡς Σωκράτης … ἐστι, reported statement	ὅτι, ὡς introduces a clause
+ὅτι	xapology	1.29	ὅτι#1	conjunction	kept	causal ὅτι with οὐκ ἔφην, why he killed me	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-8	7.22	ὡς	conjunction	kept	ὡς ἔοικε parenthesis, "as it seems"	ὡς introduces a clause or a comparison
+ὅτι	laches	179.4	ὅτι#2	adverb	changed	ὅτι ἄριστοι predicate of ἂν γένοιντο	-
+ὡς	meno	81.2	ὡς	adverb	changed	ὡς ὁσιώτατα with infinitive διαβιῶναι	-
+ὅτι	symposium	4.6	ὅτι#1	conjunction	kept	ἴστε ὅτι Ὅμηρος … πεποίηκε	ὅτι, ὡς introduces a clause
+ὡς	oeconomicus	3.13	ὡς	conjunction	kept	ὡς ἐδύνατο ἐλάχιστα, "as little as she could"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	memorabilia-3	11.13	ὅτι	conjunction	kept	ὁρᾷς ὅτι introduces φαίνεται	ὅτι, ὡς introduces a clause
+ὅτι	phaedo	65.5	ὅτι	adverb	changed	ὅστις rules ἴοι; ὅτι strengthens μάλιστα	-
+ὅτι	theaetetus	149.4	ὅτι#1	conjunction	kept	τόδε ᾔσθησαι, ὅτι … εἰσι, object clause	ὅτι, ὡς introduces a clause
+ὡς	memorabilia-2	2.10	ὡς	adverb	changed	ὡς μάλιστα δύναται, "as much as she can"	-
+ὡς	cyropaedia-3	3.28	ὡς	conjunction	kept	ὡς ἐδύνατο ἐν ἀφανεστάτῳ, "in the most hidden place he could"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	anabasis-4	6.1	ὡς	conjunction	kept	ὡς ἐδύναντο πλεῖστα, "as much as they could"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	rouse	74.11	ὡς#2	conjunction	kept	λέγων περὶ τῶν προγόνων ὡς ἐγένοντο, reported statement	ὅτι, ὡς introduces a clause
+ὅτι	cyropaedia-7	5.55	ὅτι#1	conjunction	kept	causal, parallel to δι’ ἅ: ὅτι … ἦν θεραπευτέον	ὅτι, ὡς introduces a clause
+ὡς	anabasis-7	3.44	ὡς	conjunction	kept	ὡς ἂν δύνησθε τάχιστα, "as fast as you can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	cyropaedia-8	3.1	ὡς	conjunction	kept	διηγησόμεθα ὡς … ἐξήλασε, "how"; τὸ πρῶτον "first time"	ὡς introduces a clause or a comparison
+ὡς	anabasis-6	1.12	ὡς	conjunction	kept	ὡς ἐδύνατο κάλλιστα with σκευάσας	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	cyropaedia-3	2.28	ὡς	adverb	changed	ὡς ἀφθονώτατα agrees with χρήματα, object of ἔχειν	-
+ὅτι	cyropaedia-7	5.12	ὅτι#1	adverb	changed	ὅπως rules ἐοίκοι; ὅτι strengthens μάλιστα	-
+ὡς	anabasis-3	3.3	ὡς#1	conjunction	kept	ὡς ἂν δυνώμεθα ἀσινέστατα, "as harmlessly as we can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	cyropaedia-8	4.21	ὅτι#2	conjunction	kept	ἴσθι ὅτι … ἂν προσαρμόσειε	ὅτι, ὡς introduces a clause
+ὡς	symposium	8.31	ὡς#2	conjunction	kept	οὐχ ὡς παιδικοῖς … ἀλλ’ ὡς ἑταίρῳ, "as a comrade"	ὡς introduces a clause or a comparison
+ὅτι	oeconomicus	15.1	ὅτι	adverb	changed	ὅτι πλεῖστα agrees with ὡραῖα, object of ἀποδεικνύων	-
+ὡς	cyropaedia-6	2.2	ὡς#2	adverb	changed	ὡς τάχιστα with imperative ἀπαγγείλατε	-
+ὅτι	phaedo	67.1	ὅτι#1	adverb	changed	ἐάν rules ὁμιλῶμεν; ὅτι strengthens μάλιστα	-
+ὅτι	parmenides	158.3	ὅτι	adverb	changed	ὅτι ὀλίγιστον, "the least possible", object of ἀφελεῖν	-
+ὡς	oeconomicus	20.7	ὡς	conjunction	kept	οὕτως ὡς ἂν … μάχοιντο, clause "as they would best fight"	ὡς introduces a clause or a comparison
+ὅτι	laches	181.1	ὅτι#1	conjunction	kept	causal ὅτι ὀρθοῖς after εὖ γε	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-7	5.81	ὡς#2	conjunction	kept	τοσούτῳ … ὡς τεύξεται, comparative clause	ὡς introduces a clause or a comparison
+ὡς	gorgias	494.2	ὡς	adverb	changed	ἐν τῷ ὡς πλεῖστον ἐπιρρεῖν, articular infinitive	-
+ὡς	anabasis-7	6.37	ὡς	adverb	changed	ὡς τάχιστα with infinitive κατακαίνειν	-
+ὅτι	gorgias	490.4	ὅτι	conjunction	kept	δῆλον ὅτι δεῖ	ὅτι, ὡς introduces a clause
+ὡς	laches	190.1	ὡς	conjunction	kept	ὡς ἄν τις … κτήσαιτο, "how one might acquire"	ὡς introduces a clause or a comparison
+ὡς	ion	530.2	ὡς	adverb	changed	ὡς καλλίστοις φαίνεσθαι, predicate adjective with infinitive	-
+ὅτι	apology	38.1	ὅτι	conjunction	kept	λέγω ὅτι … τυγχάνει ὄν	ὅτι, ὡς introduces a clause
+ὡς	theaetetus	149.4	ὡς#2	adverb	changed	ὡς ἀρίστους παῖδας, object of τίκτειν	-
+ὡς	cyropaedia-7	5.37	ὡς#2	conjunction	kept	final ὡς rules ἂν φανείη; ὅτι strengthens ἥκιστα	ὡς introduces a clause or a comparison
+ὡς	cyropaedia-8	1.10	ὡς	adverb	changed	ὅπως rules ἔσοιντο; ὡς strengthens βέλτιστοι	-
+ὡς	memorabilia-4	3.17	ὡς	adverb	changed	εἰ rules πείθοιτο; ὡς strengthens μάλιστα	-
+ὡς	cyropaedia-1	3.2	ὡς#1	conjunction	kept	ὡς δὲ ἀφίκετο τάχιστα … εὐθύς, own finite verb	temporal, "as soon as"
+ὅτι	alcibiades	113.4	ὅτι	adverb	changed	εἰ ὅτι μάλιστα … τυγχάνει, "however much"	-
+ὅτι	phaedrus	257.5	ὅτι	conjunction	kept	λανθάνει σε ὅτι … ἐρῶσι	ὅτι, ὡς introduces a clause
+ὡς	memorabilia-4	2.8	ὡς#2	conjunction	kept	ὡς ἂν δύνωμαι πλεῖστα, "as many as I can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	alcibiades	103.1	ὅτι#1	conjunction	kept	θαυμάζειν ὅτι … ἀπαλλάττομαι	ὅτι, ὡς introduces a clause
+ὡς	parmenides	154.2	ὡς	conjunction	kept	ἔτι ἢ ὡς … διήνεγκε, comparison "than as it differed"	ὡς introduces a clause or a comparison
+ὡς	cyropaedia-2	1.23	ὡς	conjunction	kept	ἆθλα προύφηνε ὡς … ἔσεσθαι, announced content with infinitive; or as	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-5	5.12	ὡς	adverb	changed	ὡς πλεῖστα ἀγαθά, object of ποιεῖν	-
+ὅτι	euthyphro	3.1	ὅτι	conjunction	kept	δῆλον ὅτι … γενήσεται	ὅτι, ὡς introduces a clause
+ὅτι	hippiasmajor	289.2	ὅτι	conjunction	kept	Ἡράκλειτος λέγει ὅτι opens the quotation	ὅτι, ὡς introduces a clause
+ὡς	gorgias	480.1	ὡς#2	adverb	changed	ὅπου rules δώσει; ὡς strengthens τάχιστα	-
+ὡς	anabasis-7	1.22	ὡς	adverb	changed	ὡς τάχιστα with imperative θέσθε	-
+ὡς	statesman	286.4	ὡς	conjunction	kept	ὡς ἂν … εὕροιμεν, clause "how we might find"	ὡς introduces a clause or a comparison
+ὡς	cyropaedia-6	1.7	ὡς#1	conjunction	kept	ἐχρῶντο ὡς ἐκείνοις ἦν ἥδιστον, own verb ἦν	ὡς introduces a clause or a comparison
+ὡς	anabasis-3	4.5	ὡς	conjunction	kept	final ὡς rules εἴη; ὅτι strengthens φοβερώτατον	ὡς introduces a clause or a comparison
+ὅτι	phaedo	98.1	ὅτι	conjunction	kept	αἰτίαν … ἢ ὅτι βέλτιστόν ἐστιν, reason clause with ἐστίν	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-1	3.4	ὡς	adverb	kept	ὡς ἥδιστα with infinitive δειπνεῖν	-
+ὅτι	memorabilia-1	4.16	ὅτι	conjunction	kept	ὁρᾷς ὅτι … ἐστι	ὅτι, ὡς introduces a clause
+ὅτι	cyropaedia-7	5.69	ὅτι	adverb	changed	ὅπως rules εἶεν; ὅτι strengthens ταπεινότατοι	-
+ὡς	cyropaedia-8	7.25	ὡς	adverb	changed	ὡς τάχιστα with imperative ἀπόδοτε	-
+ὡς	anabasis-3	1.16	ὡς	adverb	changed	ὅπως rules ἀγωνιούμεθα; ὡς strengthens κάλλιστα	-
+ὅτι	memorabilia-4	4.15	ὅτι#2	conjunction	kept	οἶσθα ὅτι … ἄριστοί εἰσι	ὅτι, ὡς introduces a clause
+ὡς	apology	39.4	ὡς	adverb	kept	ὅπως ἔσται ὡς βέλτιστος, predicate adjective	-
+ὡς	anabasis-6	1.11	ὡς	conjunction	kept	ἐξοπλισάμενοι ὡς ἐδύναντο κάλλιστα, "as finely as they could"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	anabasis-7	3.28	ὅτι	conjunction	kept	εἶπεν ὅτι … εἴη νόμος	ὅτι, ὡς introduces a clause
+ὡς	statesman	297.5	ὡς	conjunction	kept	ὡς δεύτερον, "as a second best"; superlatives stand apart	ὡς introduces a clause or a comparison
+ὅτι	cyropaedia-5	5.30	ὅτι	conjunction	kept	οἶδ’ ὅτι … ἂν ἀδικοίη	ὅτι, ὡς introduces a clause
+ὡς	gorgias	510.1	ὡς#2	adverb	changed	ἀδικεῖσθαι ἢ ὡς ὀλίγιστα, "or as little as possible"	-
+ὡς	gorgias	512.5	ὡς#2	adverb	changed	τίν’ ἂν τρόπον rules βιοίη; ὡς strengthens ἄριστα	-
+ὡς	cyropaedia-6	1.20	ὡς	adverb	changed	ὡς τάχιστ’ with γενέσθαι, main clause ἂν δέοι	-
+ὅτι	crito	52.1	ὅτι#1	conjunction	kept	λέγοντες ὅτι … τυγχάνω	ὅτι, ὡς introduces a clause
+ὡς	anabasis-6	4.9	ὡς	conjunction	kept	ἔθαψαν ὡς ἐδύναντο κάλλιστα, "as well as they could"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	cyropaedia-5	4.40	ὡς	conjunction	kept	final ὡς rules εἴη στρατοπεδεύεσθαι	ὡς introduces a clause or a comparison
+ὡς	anabasis-4	2.1	ὡς	conjunction	kept	ὡς ἂν δύνωνται τάχιστα, "as fast as they can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	oeconomicus	21.7	ὡς	adverb	changed	ὡς ἱππικώτατα with προκινδυνεύωσιν, whose clause οἳ ἄν opens	-
+ὅτι	psymposium	192.4	ὅτι	adverb	changed	ὅτι μάλιστα with infinitive γενέσθαι ἐν τῷ αὐτῷ	-
+ὡς	apology	29.4	ὡς	adverb	kept	ὅπως rules ἔσται; ὡς πλεῖστα predicate	-
+ὅτι	memorabilia-4	2.40	ὅτι	adverb	changed	εἰ μή rules συνείη; ὅτι strengthens μάλιστα	-
+ὡς	anabasis-3	4.44	ὡς#1	conjunction	kept	ὡς ἐδύναντο τάχιστα, "as fast as they could"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	phaedrus	263.3	ὡς#2	conjunction	kept	εἰπεῖν … ὡς βλάβη ἐστί, καὶ αὖθις ὡς … τυγχάνει	ὅτι, ὡς introduces a clause
+ὡς	psymposium	214.3	ὡς	conjunction	kept	λόγον ὡς δύναιτο κάλλιστον, "as fine as he could"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	anabasis-5	1.4	ὡς	adverb	changed	ὡς τάχιστα with infinitive πλεῖν	-
+ὡς	laches	201.1	ὡς#1	adverb	changed	διδάσκαλον ὡς ἄριστον, object of ζητεῖν	-
+ὡς	memorabilia-2	1.9	ὡς	adverb	kept	ὡς πλεῖστα ἀγαθά, object of πορίζειν	-
+ὡς	cyropaedia-3	3.11	ὡς	conjunction	kept	ὡς ἐδύνατο κάλλιστά τε καὶ ἄριστα	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	euthyphro	2.4	ὅτι	adverb	kept	ὅπως ἔσονται ὅτι ἄριστοι, predicate adjective	-
+ὡς	anabasis-6	3.13	ὡς	adverb	changed	ὡς τάχιστα with infinitive βοηθεῖν	-
+ὡς	memorabilia-4	5.2	ὡς	conjunction	kept	ὡς οἷόν τέ γε μάλιστα, "as much as possible"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	anabasis-5	2.11	ὡς	conjunction	kept	ὡς ἂν κράτιστα οἴηται, "in the way he thinks best"	ὡς introduces a clause or a comparison
+ὅτι	phaedo	63.4	ὅτι	conjunction	kept	λέγει … ὅτι χρή	ὅτι, ὡς introduces a clause
+ὡς	gorgias	503.1	ὡς	adverb	changed	ὅπως rules ἔσονται; ὡς strengthens βέλτισται	-
+ὅτι	phaedrus	264.5	ὅτι	conjunction	kept	ὅτι οὐδὲν διαφέρει, object clause of ἐννοεῖς	ὅτι, ὡς introduces a clause
+ὡς	anabasis-3	2.27	ὡς#2	adverb	changed	ὡς κράτιστα μαχοίμεθα, still under ὅπως ἄν	-
+ὡς	gorgias	449.4	ὡς	conjunction	kept	ὡς οἷόν τε διὰ βραχυτάτων, "as briefly as possible"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	cyropaedia-6	3.28	ὡς	adverb	changed	ὅπως rules ἕψεται; ὡς strengthens ἐγγύτατα	-
+ὅτι	phaedo	67.5	ὅτι	adverb	changed	ὅτι ἐγγυτάτω ὄντα τοῦ τεθνάναι	-
+ὡς	memorabilia-2	2.5	ὡς	conjunction	kept	ὡς ἂν δύνηται πλεῖστα, "as many as he can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	theaetetus	149.1	ὅτι#3	conjunction	kept	οὐ λέγουσι …, ὅτι δὲ ἀτοπώτατός εἰμι, reported statement	ὅτι, ὡς introduces a clause
+ὅτι	hippiasmajor	283.2	ὅτι#1	conjunction	kept	συνδοκεῖ ὅτι … δεῖ	ὅτι, ὡς introduces a clause
+ὡς	anabasis-7	3.29	ὡς	conjunction	kept	ὡς τιμώμενος, ὡς with participle	ὡς introduces a clause or a comparison
+ὅτι	anabasis-2	6.27	ὅτι#1	conjunction	kept	ἐπιδεικνύμενος ὅτι δύναιτο καὶ ἐθέλοι ἄν; the optatives need a conjunction	ὅτι, ὡς introduces a clause
+ὅτι	cyropaedia-2	1.11	ὅτι#2	adverb	changed	ὡς ὅτι προσωτάτω ταχθέντες: ὅτι strengthens προσωτάτω	-
+ὅτι	cyropaedia-3	1.23	ὅτι	conjunction	kept	οἶσθ’ ὅτι … ἐθέλουσι	ὅτι, ὡς introduces a clause
+ὡς	anabasis-4	6.10	ὡς#1	adverb	changed	ὅπως rules μαχούμεθα; ὡς strengthens κράτιστα	-
+ὡς	oeconomicus	7.29	ὡς	adverb	changed	ὅπως precedes; ὡς strengthens βέλτιστα with διαπράττεσθαι	-
+ὡς	cyropaedia-2	4.1	ὡς#2	adverb	changed	ὡς λαμπρότατα with infinitive προσάγειν	-
+ὡς	cyropaedia-2	4.17	ὡς#3	adverb	changed	ὡς ἐχυρώτατα, predicate of αὐτά with κατασκευάσαι	-
+ὅτι	anabasis-5	6.36	ὅτι	conjunction	kept	λέγουσιν ὅτι μεταμέλοι	ὅτι, ὡς introduces a clause
+ὅτι	cyropaedia-5	2.19	ὅτι	adverb	changed	ὅτι βελτίστους, predicate with παρασκευάζειν	-
+ὡς	anabasis-3	2.28	ὡς#2	adverb	changed	ἵνα rules σκευοφορῶσι; ὡς strengthens ἐλάχιστοι	-
+ὅτι	hippiasmajor	287.1	ὅτι	adverb	changed	ἵνα rules ἐκμελετήσῃς; ὅτι strengthens μάλιστα	-
+ὅτι	oeconomicus	3.10	ὅτι	adverb	changed	ᾗ rules λυμαίνονται; ὅτι strengthens πλεῖστον	-
+ὅτι	sophist	267.3	ὅτι	adverb	changed	ὅτι μάλιστα with participle μιμούμενοι	-
+ὅτι	memorabilia-1	6.7	ὅτι	conjunction	kept	οἶσθ’ ὅτι … γίγνονται	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-7	5.58	ὡς	conjunction	kept	οὕτως ἔχοι … ὡς ἂν γένοιτο, comparative clause	ὡς introduces a clause or a comparison
+ὅτι	cyropaedia-8	1.39	ὅτι	adverb	changed	ὅπως rules φανήσοιτο; ὅτι strengthens ἄριστος	-
+ὡς	white	71.10	ὡς#2	adverb	changed	ὡς κράτιστα μαχοίμεθα under πῶς ἄν	-
+ὡς	cyropaedia-3	3.18	ὡς	adverb	changed	ἵν’ rules συμμείξωμεν; ὡς strengthens τάχιστα	-
+ὡς	anabasis-3	3.3	ὡς#2	conjunction	kept	ὡς ἂν δυνώμεθα κράτιστα, "as strongly as we can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	sophist	242.4	ὅτι	conjunction	kept	συνενόησαν ὅτι ἀσφαλέστατον [ἐστι] συμπλέκειν	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-2	1.11	ὡς#2	conjunction	kept	οὕτως ὡπλισμένοι … ὡς ταχθέντες μάχεσθαι; ὅτι is the strengthener	ὡς introduces a clause or a comparison
+ὡς	cyropaedia-5	3.21	ὡς	conjunction	kept	οὕτως ὡς ἂν … ᾖ, "so that it be"	ὡς introduces a clause or a comparison
+ὡς	cyropaedia-4	5.16	ὡς#1	adverb	changed	ὡς τάχιστα with infinitive ἰέναι	-
+ὡς	apology	29.5	ὡς	adverb	kept	ὅπως rules ἔσται; ὡς strengthens βελτίστη	-
+ὡς	parmenides	158.3	ὡς	conjunction	kept	ὡς οἷοί τέ ἐσμεν "as we are able", ὅτι already strengthens ὀλίγιστον; or poss	ὡς introduces a clause or a comparison
+ὅτι	phaedo	86.2	ὅτι	conjunction	kept	τοῦτο ἐντεθυμῆσθαι, ὅτι … ὑπολαμβάνομεν	ὅτι, ὡς introduces a clause
+ὅτι	statesman	269.5	ὅτι#2	adverb	changed	ὅτι σμικροτάτην … παράλλαξιν, in apposition, no verb of its own	-
+ὡς	memorabilia-4	2.6	ὡς#1	adverb	changed	ὡς συνεχέστατα with infinitive ποιεῖν	-
+ὅτι	cyropaedia-5	1.13	ὅτι	conjunction	kept	ὁρᾷς ὅτι σὺ … αἰτιᾷ	ὅτι, ὡς introduces a clause
+ὅτι	hippiasmajor	303.5	ὅτι#2	conjunction	kept	λέγειν ὅτι … εἰσι	ὅτι, ὡς introduces a clause
+ὅτι	ion	531.5	ὅτι#1	conjunction	kept	γνώσεται ὅτι ἄριστα λέγει	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-3	2.14	ὡς#2	conjunction	kept	ἧκε … ὡς ἐδύνατο τάχιστα, "as fast as he could"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	gorgias	510.5	ὡς#2	adverb	changed	ὡς πλεῖστα with infinitive ἀδικεῖν	-
+ὡς	cyropaedia-1	3.8	ὡς#3	conjunction	kept	ὡς ἂν ἐνδοῖεν, "in such a way as to offer"	ὡς introduces a clause or a comparison
+ὡς	cyropaedia-4	2.17	ὡς#1	adverb	changed	ὡς τάχιστα with infinitive ὑπαντᾶν	-
+ὡς	cyropaedia-8	5.18	ὡς	conjunction	kept	στολὴν ὡς δυνατὸν καλλίστην	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	rouse	57.5	ὡς#1	conjunction	kept	ὡς ἀνδρεῖον ὄντα, ὡς with participle	ὡς introduces a clause or a comparison
+ὡς	memorabilia-1	2.55	ὡς	adverb	kept	τοῦ ὡς φρονιμώτατον εἶναι, articular infinitive	-
+ὡς	anabasis-4	8.9	ὡς#2	adverb	changed	ὅπως rules ἀγωνιοῦνται; ὡς strengthens κάλλιστα	-
+ὡς	memorabilia-1	1.6	ὡς	conjunction	kept	πράττειν ὡς ἐνόμιζεν …, "as he thought"	ὡς introduces a clause or a comparison
+ὅτι	meno	80.4	ὅτι#3	adverb	changed	εἰ καὶ ὅτι μάλιστα ἐντύχοις, "however surely"	-
+ὡς	memorabilia-3	2.3	ὡς	adverb	kept	ἵνα rules ᾖ; ὡς βέλτιστος predicate	-
+ὅτι	memorabilia-4	8.1	ὅτι#3	conjunction	kept	πρῶτον μὲν ὅτι … εἶτα ὅτι ἀπέλιπεν, second ὅτι clause of a pair	ὅτι, ὡς introduces a clause
+ὡς	cherny-1	77.4	ὡς	adverb	changed	ὡς τάχιστα with imperative φεῦγε	-
+ὡς	cyropaedia-8	6.18	ὡς#1	adverb	changed	ὡς τάχιστα with participle αἰσθανόμενον	-
+ὡς	oeconomicus	4.14	ὡς	adverb	changed	ὅπως rules ἔσονται; ὡς strengthens κάλλιστα	-
+ὡς	memorabilia-3	11.14	ὡς#1	adverb	kept	ὡς κοσμιωτάτῃ ὁμιλίᾳ, dative of manner	-
+ὡς	gorgias	520.1	ὡς#2	conjunction	kept	κατηγοροῦσιν ὡς πονηροτάτης, "as being most wicked"	ὡς introduces a clause or a comparison
+ὅτι	memorabilia-1	6.5	ὅτι#2	conjunction	kept	οἶσθ’ ὅτι … δεῖται	ὅτι, ὡς introduces a clause
+ὡς	gorgias	449.3	ὡς	adverb	changed	ὡς διὰ βραχυτάτων, "as briefly as possible"	-
+ὅτι	theaetetus	176.3	ὅτι	adverb	changed	ὃς ἂν γένηται ὅτι δικαιότατος, predicate adjective	-
+ὅτι	cyropaedia-7	5.77	ὅτι	conjunction	kept	εἰδότας ὅτι … φθονοῦσι	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-5	5.45	ὡς	adverb	changed	ὅπως rules συνδοκῇ; ὡς strengthens πλείστοις	-
+ὡς	apology	32.3	ὡς	adverb	kept	ὡς πλείστους, object of ἀναπλῆσαι	-
+ὡς	protagoras	349.5	ὡς#2	conjunction	kept	ὡς οἷόν τε μάλιστα	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	gorgias	469.2	ὡς	conjunction	kept	answers πῶς: οὕτως, ὡς τυγχάνει ὄν, "inasmuch as"	ὡς introduces a clause or a comparison
+ὡς	anabasis-1	1.6	ὡς#1	adverb	changed	ὡς μάλιστα ἐδύνατο ἐπικρυπτόμενος, "as secretly as he could"	-
+ὅτι	statesman	284.3	ὅτι	adverb	changed	ὅτι μάλιστα χρή, "most of all", no clause introduced	-
+ὡς	gorgias	471.1	ὡς	adverb	kept	θαυμασίως ὡς ἄθλιος, "wonderful how wretched", set phrase; or as	θαυμασίως ὡς, set phrase
+ὅτι	anabasis-3	4.5	ὅτι	adverb	changed	ὡς rules εἴη; ὅτι strengthens φοβερώτατον	-
+ὡς	cyropaedia-5	2.2	ὡς	conjunction	kept	παρεσκευασμένα ὡς ἂν ἀπομάχοιτο, "so that one might"	ὡς introduces a clause or a comparison
+ὡς	anabasis-2	4.24	ὡς#1	conjunction	kept	ὡς οἷόν τε μάλιστα πεφυλαγμένως	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	cyropaedia-5	5.2	ὡς	adverb	changed	ὡς βέλτιστα with κατασκευάσαι	-
+ὡς	oeconomicus	19.18	ὡς	conjunction	kept	διδάσκει ὡς ἄν τις χρῷτο, "how"	ὡς introduces a clause or a comparison
+ὡς	anabasis-4	6.7	ὡς#2	adverb	changed	ὅπως rules ἀγωνιούμεθα; ὡς strengthens κάλλιστα	-
+ὡς	cyropaedia-5	1.6	ὡς#1	conjunction	kept	temporal ὡς with εἶπε, "when"; γεραίτατος is the subject	ὡς introduces a clause or a comparison
+ὡς	cyropaedia-1	6.26	ὡς#1	adverb	kept	ὡς τάχιστα with infinitive διαγωνίζεσθαι	-
+ὅτι	gorgias	527.5	ὅτι	conjunction	kept	σημαίνει ὅτι … ἄριστος	ὅτι, ὡς introduces a clause
+ὅτι	oeconomicus	20.10	ὅτι	conjunction	kept	λέγουσι πάντες ὅτι ἄριστόν ἐστι	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-5	5.14	ὡς	conjunction	kept	ὡς ἐγὼ πλεῖστα ἐδυνάμην, "as much as I could"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	charmides	174.4	ὅτι	adverb	changed	εἰ ὅτι μάλιστα … ἐστίν, "however much"	-
+ὡς	cyropaedia-4	5.22	ὡς	adverb	changed	ὡς κάλλιστα with ταχθῶμεν	-
+ὅτι	oeconomicus	6.11	ὅτι#1	conjunction	kept	ὅτι μέν … πεπεῖσθαι, object clause put first	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-5	2.31	ὡς#1	adverb	changed	ὡς ἀσφαλέστατα with infinitive ποιεῖσθαι	-
+ὡς	sophist	233.2	ὡς#1	conjunction	kept	δόξαν παρασκευάζειν ὡς εἰσὶ … σοφώτατοι, content of the belief	ὅτι, ὡς introduces a clause
+ὅτι	rouse	79.11	ὅτι	conjunction	kept	εἶπες ὅτι οἶκος ἄριστος, reported speech	ὅτι, ὡς introduces a clause
+ὡς	apology	30.2	ὡς#2	adverb	kept	ὅπως rules ἔσται; ὡς strengthens ἀρίστη	-
+ὅτι	oeconomicus	18.10	ὅτι#2	conjunction	kept	causal ὅτι καὶ ῥᾴστη ἐστί, reason for γενναιοτάτη	ὅτι, ὡς introduces a clause
+ὅτι	cyropaedia-4	1.14	ὅτι	conjunction	kept	ὅτι μὲν … μελετᾶτε, object clause of οἶδα	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-7	5.9	ὡς#1	adverb	changed	ὡς τάχιστα with infinitive ὀρύττειν	-
+ὡς	theaetetus	169.5	ὡς	adverb	changed	ὡς διὰ βραχυτάτων λάβωμεν, "as briefly as possible"	-
+ὅτι	charmides	169.2	ὅτι#1	adverb	changed	εἰ ὅτι μάλιστα ἔστι, "however much it is so"	-
+ὡς	memorabilia-3	8.1	ὡς	conjunction	kept	ὡς ἂν πεπεισμένοι, "as men persuaded", ὡς with participle	ὡς introduces a clause or a comparison
+ὅτι	apology	29.2	ὅτι#1	conjunction	kept	εἰδότες ὅτι … ἐστι	ὅτι, ὡς introduces a clause
+ὅτι	phaedrus	243.4	ὅτι#1	adverb	changed	ὅτι τάχιστα with infinitive γράψαι	-
+ὡς	anabasis-1	3.14	ὡς#2	adverb	changed	ὡς τάχιστα with infinitive ἑλέσθαι	-
+ὅτι	cyropaedia-5	3.37	ὅτι	conjunction	kept	causal ὅτι … ἐστι, reason for κελεύω	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-7	5.81	ὡς#1	conjunction	kept	ὡς ἂν ἥδιστα φαίνοιτο, object clause of παρασκευάσει	ὡς introduces a clause or a comparison
+ὅτι	psymposium	199.3	ὅτι	conjunction	kept	λέγων ὅτι … δέοι	ὅτι, ὡς introduces a clause
+ὡς	phaedrus	231.1	ὡς#2	conjunction	kept	ὡς ἂν ἄριστα βουλεύσαιντο, clause "as they would best plan"	ὡς introduces a clause or a comparison
+ὅτι	oeconomicus	2.5	ὅτι	conjunction	kept	causal ὅτι ὁρῶ, answer giving the reason	ὅτι, ὡς introduces a clause
+ὅτι	cyropaedia-5	4.42	ὅτι#1	adverb	changed	ὅτι ἐγγυτάτω with infinitive ἄγειν	-
+ὡς	cyropaedia-2	1.11	ὡς#3	adverb	changed	ὅπως rules ἔσονται; ὡς strengthens βέλτιστοι	-
+ὡς	memorabilia-2	8.6	ὡς	adverb	kept	ὡς κάλλιστα with infinitive ἐπιμελεῖσθαι	-
+ὡς	psymposium	175.3	ὡς	conjunction	kept	ὡς εἰώθει, "as he was wont"	ὡς introduces a clause or a comparison
+ὡς	gorgias	526.4	ὡς#1	adverb	changed	ὡς ὑγιεστάτην τὴν ψυχήν, predicate with ἀποφανοῦμαι	-
+ὅτι	cyropaedia-4	6.1	ὅτι	conjunction	kept	εἶπεν ὅτι … βούλοιτο	ὅτι, ὡς introduces a clause
+ὡς	symposium	5.8	ὡς	adverb	changed	ἵνα rules εἰδῶ; ὡς strengthens τάχιστα	-
+ὡς	memorabilia-1	2.54	ὡς	conjunction	kept	ὡς δύνανται πορρωτάτω, "as far as they can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	anabasis-4	6.10	ὡς#4	adverb	changed	ὅπως rules ἀποβάλωμεν; ὡς strengthens ἐλάχιστα	-
+ὅτι	cyropaedia-2	2.16	ὅτι	conjunction	kept	causal ὅτι διαφθείρεις after ἀδικεῖς	ὅτι, ὡς introduces a clause
+ὡς	gorgias	491.5	ὡς#2	adverb	changed	ἐᾶν ὡς μεγίστας εἶναι, predicate adjective	-
+ὡς	statesman	265.1	ὡς	adverb	changed	μεσοτομεῖν ὡς μάλιστα, adverbial	-
+ὡς	cyropaedia-7	2.5	ὡς#2	adverb	changed	ὡς τάχιστα with infinitive ἀπιέναι	-
+ὅτι	memorabilia-3	13.4	ὅτι	conjunction	kept	causal ὅτι … ἐστι, answers τί χαλεπαίνοι	ὅτι, ὡς introduces a clause
+ὅτι	cyropaedia-1	4.26	ὅτι	conjunction	kept	δηλοῦνθ’ ὅτι … ἠσπάζετο	ὅτι, ὡς introduces a clause
+ὅτι	charmides	157.4	ὅτι#2	conjunction	kept	ἴσθι ὅτι … δοκεῖ	ὅτι, ὡς introduces a clause
+ὅτι	protagoras	361.5	ὅτι#1	conjunction	kept	εἴρηκα ὅτι … ἄγαμαι	ὅτι, ὡς introduces a clause
+ὅτι	alcibiades	123.4	ὅτι#3	conjunction	kept	λέγοντος ὅτι χρή	ὅτι, ὡς introduces a clause
+ὅτι	anabasis-2	3.5	ὅτι	conjunction	kept	ἀπαγγέλλετε ὅτι … δεῖ	ὅτι, ὡς introduces a clause
+ὡς	psymposium	176.2	ὡς	adverb	changed	τίνι τρόπῳ ἄν rules πίνοιμεν; ὡς strengthens ῥᾷστα	-
+ὅτι	oeconomicus	16.13	ὅτι#2	adverb	changed	ὀπτὴν ὅτι μάλιστα, adverbial with the adjective	-
+ὡς	phaedo	108.5	ὡς	conjunction	kept	πέπεισμαι ὡς … μηδὲν δεῖν, content of the belief	ὅτι, ὡς introduces a clause
+ὅτι	ion	533.3	ὅτι	conjunction	kept	ἐκεῖνο σύνοιδα, ὅτι … λέγω	ὅτι, ὡς introduces a clause
+ὅτι	alcibiades	123.4	ὅτι#2	conjunction	kept	πύθοιτο ὅτι … ἐπιχειρεῖ	ὅτι, ὡς introduces a clause
+ὅτι	oeconomicus	18.10	ὅτι#1	conjunction	kept	ἔλεγον ὅτι … εἴη	ὅτι, ὡς introduces a clause
+ὅτι	gorgias	515.3	ὅτι	adverb	changed	ὅπως rules ὦμεν; ὅτι strengthens βέλτιστοι	-
+ὡς	parmenides	144.2	ὡς	conjunction	kept	ὡς οἷόν τε σμικρότατα	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	anabasis-7	8.20	ὅτι	adverb	changed	ὅπως rules ἔλθοι; ὅτι strengthens μακροτάτην	-
+ὅτι	charmides	169.4	ὅτι	adverb	changed	εἰ ὅτι μάλιστα δυνατόν, "however possible"	-
+ὡς	kuehner	30.26	ὡς	adverb	changed	ὡς ῥᾷστα with imperative φέρε	-
+ὡς	anabasis-5	7.3	ὡς	adverb	changed	ὡς τάχιστα with infinitive ξυναγαγεῖν	-
+ὅτι	phaedo	90.3	ὅτι#1	conjunction	kept	οἶσθ’ ὅτι … οἴονται	ὅτι, ὡς introduces a clause
+ὡς	sophist	230.4	ὡς	conjunction	kept	λεκτέον ὡς … ἐστι	ὅτι, ὡς introduces a clause
+ὡς	sophist	234.5	ὡς#2	adverb	changed	ὡς ἐγγύτατα with infinitive προσάγειν	-
+ὡς	rouse	74.3	ὡς#2	adverb	changed	ὑγιεινὴ ὡς μάλιστα, "as healthy as can be"	-
+ὡς	oeconomicus	18.8	ὡς	adverb	changed	συνώσας ὡς εἰς στενότατον, "into the narrowest space possible"	-
+ὡς	gorgias	513.5	ὡς#1	adverb	changed	ὅπως rules ἔσται; ὡς strengthens βέλτιστον	-
+ὡς	memorabilia-1	6.15	ὡς	adverb	kept	τοῦ ὡς πλείστους ἱκανοὺς εἶναι, articular infinitive	-
+ὡς	cyropaedia-4	2.4	ὡς	conjunction	kept	διηγοῦντο τὰ τῶν πολεμίων ὡς ἔχοι, "how they stood"	ὡς introduces a clause or a comparison
+ὅτι	euthyphro	4.4	ὅτι#2	adverb	kept	εἰ ὅτι μάλιστα ἀπέκτεινεν, "however surely"	-
+ὡς	cyropaedia-1	5.11	ὡς#3	conjunction	kept	δῆλον ὡς … ἔχουσιν, "clear that"	ὅτι, ὡς introduces a clause
+ὅτι	apology	23.2	ὅτι#1	conjunction	kept	εἴποι ὅτι opens direct speech	ὅτι, ὡς introduces a clause
+ὡς	anabasis-6	3.20	ὡς#2	conjunction	kept	ὡς ἐδύναντο πλεῖστα πυρά, "as many as they could"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	charmides	172.5	ὅτι#2	adverb	changed	εἰ ὅτι μάλιστα τοιοῦτόν ἐστιν, "however much"	-
+ὅτι	oeconomicus	16.14	ὅτι#1	adverb	changed	εἰ rules μεταβάλοι; ὅτι strengthens πλειστάκις	-
+ὡς	rouse	47.1	ὡς#3	conjunction	kept	ὡς τάχιστα ἀφίκοντο … ἤδη ἔλεγεν, own finite verb	temporal, "as soon as"
+ὅτι	phaedo	65.3	ὅτι	adverb	changed	ὅταν rules γίγνηται; ὅτι strengthens μάλιστα	-
+ὡς	phaedrus	238.5	ὡς	adverb	changed	ὡς ἥδιστον, predicate with παρασκευάζειν	-
+ὅπως	cyropaedia-1	4.14	ὅπως	conjunction	open	ὅπως ἂν ἕκαστος κράτιστα δύναιτο, "as best each could"; or as, plain ὅπως clause	a clause of its own (δύναιτο); the text has ⟨ἂν⟩; open: "as best"
+ὡς	cyropaedia-4	5.16	ὡς#2	adverb	changed	ὡς τάχιστα with infinitive ἐπιπέμπειν	-
+ὡς	psymposium	199.1	ὡς	adverb	changed	ὅπως ἄν rules φαίνηται; ὡς strengthens κάλλιστος	-
+ὡς	phaedrus	228.3	ὡς#2	conjunction	kept	set phrase ὡς ἀληθῶς, "truly"; not joined to κράτιστον	see the ground
+ὡς	cyropaedia-4	2.24	ὡς	adverb	changed	ὡς ἐλαχίστους, object of λιπεῖν	-
+ὡς	memorabilia-1	3.2	ὡς	conjunction	kept	ὡς τοὺς θεοὺς εἰδότας, ὡς with accusative participle	ὡς introduces a clause or a comparison
+ὅτι	phaedrus	240.1	ὅτι	adverb	changed	ὅτι πλεῖστον χρόνον with γενέσθαι	-
+ὡς	anabasis-1	6.9	ὡς#1	adverb	changed	ὡς τάχιστα with infinitive ποιεῖσθαι	-
+ὡς	phaedo	99.3	ὡς#1	conjunction	kept	ὡς οἷόν τε βέλτιστα with τεθῆναι	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	cherny-1	39.7	ὡς	adverb	changed	φεύγουσιν ὡς τάχιστα, one clause only	-
+ὅτι	cyropaedia-2	1.21	ὅτι#1	conjunction	kept	ἐκεῖνο καταμεμαθηκέναι ὅτι … γίγνονται	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-7	5.86	ὡς	adverb	changed	ὡς βέλτιστα παραδείγματα with παρέχειν	-
+ὅτι	parmenides	135.1	ὅτι	adverb	changed	εἰ ὅτι μάλιστα εἴη, "however much they exist"	-
+ὅτι	cyropaedia-7	3.10	ὅτι#1	conjunction	kept	οἶδ’ ὅτι … ἔπαθεν	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-8	6.18	ὡς#2	adverb	changed	ὡς τάχιστα with infinitive ἐπιμελεῖσθαι	-
+ὡς	phaedrus	240.1	ὡς	adverb	changed	ὡς πλεῖστον χρόνον with καρποῦσθαι	-
+ὡς	alcibiades	124.5	ὡς	adverb	changed	ὡς ἄριστοι, predicate of γενέσθαι	-
+ὅτι	laches	187.4	ὅτι	conjunction	kept	τοῦτο λέγει, ὅτι … βουλευόμεθα	ὅτι, ὡς introduces a clause
+ὡς	cherny-1	71.8	ὡς	adverb	changed	ὅπως rules ἀγωνιούμεθα; ὡς strengthens κάλλιστα	-
+ὅτι	anabasis-7	1.16	ὅτι	conjunction	kept	ἔλεγον ὅτι … πάσχοιεν	ὅτι, ὡς introduces a clause
+ὡς	anabasis-3	2.6	ὡς	conjunction	kept	μαχομένους ὡς ἂν δυνώμεθα κράτιστα	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	cyropaedia-4	6.2	ὡς#2	adverb	changed	φίλος ἦν ὡς μάλιστα, "as close a friend as could be"	-
+ὡς	phaedrus	253.1	ὡς	conjunction	kept	ὡς δυνατὸν ὁμοιότατον	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	gorgias	448.5	ὅτι#2	conjunction	kept	ἀπεκρινάμην ὅτι εἴη	ὅτι, ὡς introduces a clause
+ὡς	charmides	160.1	ὡς#2	adverb	changed	οὐχ ὡς ἡσυχαίτατα ἀλλ’ ὡς τάχιστα, manner of συνιέναι	-
+ὡς	cyropaedia-6	1.24	ὡς	adverb	changed	ὁπόθεν ἄν rules ὠφελοῖτο; ὡς strengthens πλεῖστα	-
+ὅτι	phaedo	91.1	ὅτι	adverb	changed	ὅπως rules δόξει; ὅτι strengthens μάλιστα	-
+ὡς	cyropaedia-3	3.14	ὡς	adverb	changed	ὡς τάχιστα with infinitive ἰέναι	-
+ὡς	anabasis-3	2.7	ὡς	conjunction	kept	ἐσταλμένος ὡς ἐδύνατο κάλλιστα	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	memorabilia-3	8.4	ὡς#2	conjunction	kept	ὡς ἔνι ἀνομοιοτάτη, "as unlike as is possible"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	sophist	239.2	ὅτι	adverb	changed	ὅτι μάλιστα δύνασαι συντείνας, "as hard as you can"	-
+ὅτι	gorgias	515.5	ὅτι	conjunction	kept	οἶδα ὅτι … ηὐδοκίμει	ὅτι, ὡς introduces a clause
+ὡς	psymposium	181.2	ὡς	conjunction	kept	ὡς ἂν δύνωνται ἀνοητοτάτων, "the most mindless they can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	anabasis-4	6.10	ὡς#3	adverb	changed	ὅπως rules λάβωμεν; ὡς strengthens ἐλάχιστα	-
+ὡς	cyropaedia-3	1.30	ὡς#2	adverb	changed	τοῦ ὡς πλείστην στρατιὰν ἐξάγειν, articular infinitive	-
+ὡς	gorgias	502.5	ὡς	adverb	changed	ὅπως rules ἔσονται; ὡς strengthens βέλτιστοι	-
+ὅτι	anabasis-7	8.10	ὅτι	conjunction	kept	εἶπεν ὅτι … εἴη	ὅτι, ὡς introduces a clause
+ὡς	white	62.9	ὡς#1	adverb	changed	ἵνα rules ὦσιν; ὡς strengthens πλεῖστοι	-
+ὅτι	psymposium	218.4	ὅτι	adverb	changed	τοῦ ὡς ὅτι βέλτιστον γενέσθαι, doubled strengthener	-
+ὅτι	statesman	287.3	ὅτι	adverb	changed	ὅτι μάλιστα with ἐγγύτατα and infinitive τέμνειν	-
+ὡς	cyropaedia-2	4.31	ὡς	adverb	changed	ὅπως rules ἀπίῃ; ὡς strengthens τάχιστα	-
+ὅτι	anabasis-3	1.9	ὅτι	conjunction	kept	εἶπε ὅτι … ἀποπέμψει; τάχιστα belongs to ἐπειδάν	ὅτι, ὡς introduces a clause
+ὅτι	alcibiades	118.1	ὅτι#2	conjunction	kept	δῆλον … ὅτι ἀγνοεῖς	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-8	3.8	ὡς	adverb	changed	ὅπως rules ἕξοι; ὡς strengthens κάλλιστα	-
+ὅτι	gorgias	455.2	ὅτι#2	conjunction	kept	δῆλον ὅτι … δεῖ	ὅτι, ὡς introduces a clause
+ὅτι	alcibiades	115.5	ὅτι	conjunction	kept	causal ἆρ’ ὅτι … ἡγῇ, "is it because"	ὅτι, ὡς introduces a clause
+ὡς	anabasis-3	2.28	ὡς#1	adverb	changed	ἵνα rules ὦσιν; ὡς strengthens πλεῖστοι	-
+ὅτι	apology	34.3	ὅτι	adverb	changed	ἵνα rules ἐλεηθείη; ὅτι strengthens μάλιστα	-
+ὅτι	theaetetus	171.1	ὅτι	conjunction	kept	οἶσθ’ ὅτι … οὐκ ἔστιν	ὅτι, ὡς introduces a clause
+ὅτι	gorgias	527.1	ὅτι	conjunction	kept	ὁρᾷς ὅτι … οὐκ ἔχετε	ὅτι, ὡς introduces a clause
+ὡς	hippiasmajor	291.4	ὡς	adverb	changed	ὡς τάχιστα with imperative λέγε	-
+ὡς	oeconomicus	19.8	ὡς	adverb	changed	βουλόμενος ὡς τάχιστα φῦναι, infinitive	-
+ὅτι	hippiasmajor	285.2	ὅτι	conjunction	kept	δῆλον ὅτι ἐκεῖνα, answer "clearly that"	ὅτι, ὡς introduces a clause
+ὡς	anabasis-2	5.14	ὡς#1	adverb	changed	φίλος ὡς μέγιστος ἂν εἴης, predicate in a main clause	-
+ὡς	memorabilia-3	6.18	ὡς	adverb	kept	ὡς μάλιστα with infinitive κατεργάσασθαι	-
+ὡς	statesman	301.5	ὡς	conjunction	kept	ὡς ἔοικεν, "as it seems"	ὡς introduces a clause or a comparison
+ὅτι	cyropaedia-6	1.43	ὅτι	adverb	changed	μένε … ὅτι πλεῖστον χρόνον	-
+ὡς	cyropaedia-6	3.2	ὡς#2	conjunction	kept	ἐπορεύετο ὡς ἐδύνατο τάχιστα	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	memorabilia-3	12.5	ὡς	adverb	changed	ὡς βέλτιστα with infinitive ἔχειν	-
+ὅτι	memorabilia-2	6.26	ὅτι	conjunction	kept	δῆλόν ἐστιν ὅτι … ἐνίκων	ὅτι, ὡς introduces a clause
+ὅτι	cyropaedia-7	2.11	ὅτι#2	conjunction	kept	οἶδ’ ὅτι … πλεονεκτήσειαν ἄν	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-7	5.25	ὡς	adverb	changed	ἀπαρασκεύους ὡς μάλιστα, ἵνα rules λάβωμεν	-
+ὡς	gorgias	510.2	ὡς	conjunction	kept	ὡς οἷόν τε μάλιστα	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	psymposium	198.4	ὡς#6	adverb	changed	τὸ ὡς μέγιστα ἀνατιθέναι, articular infinitive	-
+ὡς	rouse	47.1	ὡς#1	adverb	changed	ὡς τάχιστα with infinitive οἰκοδομεῖν	-
+ὡς	anabasis-2	2.12	ὡς#2	adverb	changed	ἵνα rules ἀποσπάσωμεν; ὡς strengthens πλεῖστον	-
+ὅτι	cyropaedia-2	4.5	ὅτι	adverb	changed	ὅτι μεγαλοπρεπέστατον, predicate of φαίνεσθαι	-
+ὡς	psymposium	198.4	ὡς#2	adverb	changed	ὡς εὐπρεπέστατα with infinitive τιθέναι	-
+ὡς	phaedo	116.4	ὡς#1	adverb	changed	ὡς ῥᾷστα with infinitive φέρειν	-
+ὅτι	laches	187.5	ὅτι	conjunction	kept	εἰδέναι ὅτι … ἀνάγκη	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-6	1.48	ὡς#2	conjunction	kept	ὡς ἂν δύνωμαι κράτιστος, "the best I can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	statesman	276.3	ὅτι#2	adverb	changed	εἰ καὶ διενοήθημεν ὅτι μάλιστα … εἶναι: infinitive, so no ὅτι clause	-
+ὡς	hippiasmajor	289.1	ὡς#2	conjunction	kept	τὸ τοῦ Ἡρακλείτου, ὡς ἄρα …, content of the saying	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-5	2.20	ὡς#2	adverb	changed	ὅπως rules ἔσται; ὡς strengthens πλεῖστα	-
+ὡς	gorgias	453.3	ὡς	conjunction	kept	οὕτω … ὡς ἂν ποιοῖ, clause "as would make"	ὡς introduces a clause or a comparison
+ὅτι	cyropaedia-7	5.9	ὅτι	adverb	changed	ὅπως rules δέῃ; ὅτι strengthens ἐλαχίστων	-
+ὡς	gorgias	521.1	ὡς#1	adverb	changed	ὅπως rules ἔσονται; ὡς strengthens βέλτιστοι	-
+ὡς	oeconomicus	7.15	ὡς	adverb	changed	ὅπως rules ἕξει; ὡς strengthens βέλτιστα	-
+ὡς	anabasis-3	2.33	ὡς	adverb	changed	ὡς τάχιστα with infinitive ψηφίσασθαι	-
+ὅτι	protagoras	334.3	ὅτι	adverb	changed	ὅτι σμικροτάτῳ, dative with χρῆσθαι	-
+ὡς	cyropaedia-1	5.14	ὡς#2	adverb	kept	ὅπως rules ἀγωνιζώμεθα; ὡς strengthens κάλλιστα	-
+ὡς	apology	29.1	ὡς#2	conjunction	kept	ὡς εὖ εἰδότες, "as if knowing", participle	ὡς introduces a clause or a comparison
+ὡς	cyropaedia-7	5.9	ὡς#2	adverb	changed	τάφρον ὡς πλατυτάτην, attribute	-
+ὡς	cherny-3	12.1	ὡς#2	conjunction	kept	λέγουσα ὡς πρέπει, reported statement	ὅτι, ὡς introduces a clause
+ὡς	white	64.10	ὡς#1	adverb	changed	πῶς ἄν rules πορευοίμεθα; ὡς strengthens ἀσφαλέστατα	-
+ὅτι	yanzina	4.23	ὅτι	conjunction	kept	ἔλεγε ὅτι σοφώτατον ὁ ἀριθμός	ὅτι, ὡς introduces a clause
+ὅτι	hippiasmajor	286.5	ὅτι	adverb	changed	ὅτι μάλιστα ἀκριβῶς εἰπεῖν, "as precisely as possible"	-
+ὡς	phaedo	58.4	ὡς#1	adverb	changed	ὡς σαφέστατα with infinitive ἀπαγγεῖλαι	-
+ὅτι	phaedo	62.5	ὅτι#2	adverb	changed	οὐ δεῖ φεύγειν ἀλλ’ ὅτι μάλιστα παραμένειν; infinitive parallel	-
+ὡς	anabasis-4	2.2	ὡς#2	adverb	changed	ὅπως … προσέχοιεν καί … λάθοιεν; ὡς strengthens μάλιστα	-
+ὅτι	anabasis-2	6.28	ὅτι	conjunction	kept	causal ὅτι ἥδετο	ὅτι, ὡς introduces a clause
+ὅτι	anabasis-1	1.11	ὅτι#1	adverb	changed	ἄνδρας ὅτι πλείστους, attribute	-
+ὡς	gorgias	479.3	ὡς	adverb	changed	ὅπως ἄν rules ὦσιν; ὡς strengthens πιθανώτατοι	-
+ὡς	phaedo	63.4	ὡς	adverb	changed	ὡς ἐλάχιστα with infinitive διαλέγεσθαι	-
+ὡς	white	80.6	ὡς	adverb	changed	ὡς τάχιστα with infinitive ἵεσθαι	-
+ὅτι	theaetetus	176.2	ὅτι	adverb	changed	ὅτι τάχιστα with infinitive φεύγειν	-
+ὡς	rouse	47.1	ὡς#2	adverb	changed	ὡς τάχιστα with infinitive οἰκοδομεῖν	-
+ὡς	cyropaedia-6	1.15	ὡς#1	adverb	changed	ὡς τάχιστα with infinitive πειρᾶσθαι	-
+ὅτι	oeconomicus	15.2	ὅτι	conjunction	kept	ἔλεξας ὅτι … εἴη	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-1	2.5	ὡς#2	conjunction	kept	ἐπιμέλονται ὡς ἂν βέλτιστοι εἶεν, clause "how they might be"	ὡς introduces a clause or a comparison
+ὡς	cyropaedia-6	1.28	ὡς	conjunction	kept	ὡς εἰκός, "as is natural"	ὡς introduces a clause or a comparison
+ὡς	rouse	84.5	ὡς#1	conjunction	kept	ὡς ἐφαίνετο, "as it appeared"	ὡς introduces a clause or a comparison
+ὡς	anabasis-3	1.38	ὡς#1	adverb	changed	ὅπως rules ἀντικατασταθῶσιν; ὡς strengthens τάχιστα	-
+ὡς	theaetetus	187.2	ὡς	conjunction	kept	μᾶλλον ἢ ὡς … ὤκνεις, comparison; τὸ πρῶτον "at first"	ὡς introduces a clause or a comparison
+ὅτι	apology	30.1	ὅτι	conjunction	kept	ὀνειδιῶ ὅτι … ποιεῖται	ὅτι, ὡς introduces a clause
+ὡς	anabasis-7	2.8	ὡς#2	conjunction	kept	ὡς ἂν πλείστους δύνηται, "as many as he can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	cyropaedia-3	3.10	ὡς	adverb	changed	ὡς τάχιστα with infinitive ἐξάγειν	-
+ὡς	crito	46.2	ὡς	conjunction	kept	ὡς ἐγὼ … τοιοῦτος, "since I am such"	ὡς introduces a clause or a comparison
+ὡς	anabasis-4	3.9	ὡς	conjunction	kept	ὡς τάχιστα ἕως ὑπέφαινεν, ἐθύοντο: own verb ὑπέφαινεν	temporal, "as soon as"
+ὡς	gorgias	520.1	ὡς#1	adverb	changed	ὅπως rules ἔσται; ὡς strengthens βελτίστη	-
+ὡς	cyropaedia-6	2.23	ὡς	adverb	changed	ὡς τάχιστα with infinitive ἰέναι	-
+ὡς	hippiasmajor	284.4	ὡς	conjunction	kept	ὡς ἀγαθὸν μέγιστον τίθενται, "as a very great good"	ὡς introduces a clause or a comparison
+ὡς	psymposium	198.5	ὡς#1	adverb	changed	ὡς κάλλιστα with ἀνατιθέναι, parallel to ὡς μέγιστα	-
+ὡς	white	71.10	ὡς#1	adverb	changed	πῶς ἄν rules πορευοίμεθα; ὡς strengthens ἀσφαλέστατα	-
+ὡς	anabasis-4	6.10	ὡς#2	adverb	changed	ὡς ῥᾷστα with infinitive ὑπερβάλλειν	-
+ὡς	white	64.10	ὡς#2	adverb	changed	πῶς ἄν rules μαχοίμεθα; ὡς strengthens κράτιστα	-
+ὡς	apology	36.3	ὡς#2	adverb	kept	ὅπως rules ἔσοιτο; ὡς strengthens βέλτιστος	-
+ὡς	cyropaedia-2	4.1	ὡς#1	adverb	changed	ὡς τάχιστα with infinitive ἐλθεῖν	-
+ὅτι	cyropaedia-7	5.12	ὅτι#2	adverb	changed	ὅπως rules εἴη; ὅτι strengthens πλεῖστα	-
+ὡς	cherny-1	78.3	ὡς	adverb	changed	ὡς ῥᾷστα with infinitive φέρειν	-
+ὡς	phaedo	58.4	ὡς#2	conjunction	kept	ὡς ἂν δύνῃ ἀκριβέστατα, "as exactly as you can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	cyropaedia-5	3.57	ὡς#2	adverb	open	ὅπως still rules διώκοι beside ἀπαντῴη, ὡς strengthens ἐξ ἑτοιμοτάτου; or as (final)	-
+ὅτι	charmides	160.3	ὅτι	adverb	changed	εἰ ὅτι μάλιστα … τυγχάνουσιν, "however much"	-
+ὅτι	cyropaedia-2	1.13	ὅτι	conjunction	kept	γιγνώσκω ὅτι … ἐνδύονται	ὅτι, ὡς introduces a clause
+ὅτι	sophist	235.2	ὅτι	adverb	changed	ὅτι τάχιστα with infinitive διαιρεῖν	-
+ὡς	anabasis-3	2.27	ὡς#1	adverb	changed	ὅπως ἄν rules πορευοίμεθα; ὡς strengthens ἀσφαλέστατα	-
+ὡς	cyropaedia-5	2.20	ὡς#3	adverb	changed	ὅπως rules ἔσεσθε; ὡς strengthens βέλτιστοι	-
+ὅτι	anabasis-6	2.17	ὅτι	adverb	changed	ὅπως rules λάβοιεν; ὅτι strengthens πλεῖστα	-
+ὅτι	statesman	298.1	ὅτι	conjunction	kept	διανοηθεῖμεν ὅτι … πάσχομεν	ὅτι, ὡς introduces a clause
+ὅτι	symposium	4.59	ὅτι	conjunction	kept	δῆλον ὅτι ὅστις πλείστοις, elliptical "clearly that"	ὅτι, ὡς introduces a clause
+ὡς	memorabilia-4	8.6	ὡς	adverb	changed	τοῦ ὡς βελτίστους γίγνεσθαι, articular infinitive	-
+ὡς	cyropaedia-6	3.18	ὡς#1	conjunction	kept	ὡς ἂν εἰδείην ἐποίουν, clause "so that I might know"	ὡς introduces a clause or a comparison
+ὡς	anabasis-6	6.36	ὡς#2	conjunction	kept	δεξόμεθα ὡς ἂν δυνώμεθα κάλλιστα	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	anabasis-3	1.45	ὅτι	adverb	changed	ὅτι πλείστους with infinitive εἶναι	-
+ὅτι	statesman	265.1	ὅτι#1	conjunction	kept	ἐλέγομεν ὅτι δεῖ	ὅτι, ὡς introduces a clause
+ὡς	memorabilia-2	4.1	ὡς	conjunction	kept	ἀκούειν ὡς … ἂν εἴη, reported statement	ὅτι, ὡς introduces a clause
+ὅτι	cyropaedia-5	4.6	ὅτι	conjunction	kept	δῆλον ὅτι, "evidently"; ταχίστων unrelated	ὅτι, ὡς introduces a clause
+ὅτι	euthyphro	9.3	ὅτι	adverb	kept	εἰ ὅτι μάλιστα διδάξειεν, "however fully"	-
+ὅτι	theaetetus	201.5	ὅτι	conjunction	kept	ἀκούειν ὅτι … οὐκ ἔχοι	ὅτι, ὡς introduces a clause
+ὡς	laches	200.5	ὡς	adverb	changed	ὡς βελτίστῳ, predicate of γενέσθαι	-
+ὡς	laches	200.4	ὡς	adverb	changed	ὡς βελτίστοις, predicate of γενέσθαι	-
+ὡς	phaedo	98.2	ὡς#1	adverb	changed	ὡς τάχιστα οἷός τ’ ἦ, "as fast as I could"	-
+ὡς	anabasis-4	6.21	ὡς#2	adverb	changed	ὅπως rules δοκοίη; ὡς strengthens μάλιστα	-
+ὡς	phaedo	67.1	ὡς#1	conjunction	kept	ὡς ἔοικεν, "as it seems"	ὡς introduces a clause or a comparison
+ὡς	cyropaedia-6	3.1	ὡς	conjunction	kept	ὡς δυνατὸν ἐγγύτατα	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	phaedrus	239.5	ὅτι	conjunction	kept	σαφὲς τοῦτο …, ὅτι … εὔξαιτ’ ἄν	ὅτι, ὡς introduces a clause
+ὅτι	hippiasmajor	287.2	ὅτι	adverb	changed	ὅτι μάλιστα ἐκεῖνος γενόμενος, adverb with participle	-
+ὡς	cyropaedia-7	2.23	ὡς#3	conjunction	kept	ὡς ἱκανὸς ὤν, ὡς with participle	ὡς introduces a clause or a comparison
+ὅτι	anabasis-1	1.6	ὅτι#2	adverb	changed	ἄνδρας ὅτι πλείστους καὶ βελτίστους	-
+ὅτι	laches	183.1	ὅτι#2	conjunction	kept	αὐτὸ τοῦτο, ὅτι … σπουδάζουσιν	ὅτι, ὡς introduces a clause
+ὡς	psymposium	210.5	ὡς	conjunction	kept	ὡς οἷόν τε μάλιστα	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	phaedo	107.4	ὡς#1	adverb	changed	τοῦ ὡς βελτίστην γενέσθαι, articular infinitive	-
+ὅτι	alcibiades	114.5	ὅτι#1	adverb	changed	ὅτι μάλιστα with infinitive πεισθῆναι	-
+ὡς	anabasis-3	4.48	ὡς	conjunction	kept	ὡς ἐδύνατο τάχιστα, "as fast as he could"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	apology	24.4	ὡς#1	adverb	changed	ὅπως rules ἔσονται; ὡς strengthens βέλτιστοι	-
+ὡς	cyropaedia-6	2.24	ὡς	conjunction	kept	συνηγόρευον ὡς χρεὼν εἴη, reported statement; ὅτι goes with τάχιστα	ὅτι, ὡς introduces a clause
+ὅτι	cyropaedia-3	1.29	ὅτι	conjunction	kept	δῆλον ὅτι … ἂν εἰδείη	ὅτι, ὡς introduces a clause
+ὡς	gorgias	492.4	ὡς	adverb	changed	ἐῶντα αὐτὰς ὡς μεγίστας, predicate adjective	-
+ὅτι	memorabilia-4	3.3	ὅτι	conjunction	kept	οἶσθα ὅτι … δεόμεθα	ὅτι, ὡς introduces a clause
+ὅτι	phaedo	67.3	ὅτι	adverb	changed	ὅτι μάλιστα with infinitive χωρίζειν	-
+ὅτι	charmides	173.1	ὅτι#3	adverb	changed	εἰ ὅτι μάλιστα ἄρχοι, "however much"	-
+ὅτι	anabasis-2	3.19	ὅτι#2	conjunction	kept	causal ὅτι ἤγγειλα, reason for χαρίζοιτο	ὅτι, ὡς introduces a clause
+ὡς	laches	189.5	ὡς	conjunction	kept	ὡς ἄν τις … κτήσαιτο, "how one might acquire"	ὡς introduces a clause or a comparison
+ὡς	protagoras	325.4	ὡς	adverb	changed	ὅπως rules ἔσται; ὡς strengthens βέλτιστος	-
+ὡς	charmides	172.5	ὡς#2	conjunction	kept	set phrase ὡς ἀληθῶς, "truly"; μάλιστα belongs to ὅτι	see the ground
+ὅτι	phaedrus	237.1	ὅτι	adverb	changed	ἵν’ rules διαδράμω; ὅτι strengthens τάχιστα	-
+ὅτι	statesman	308.4	ὅτι	conjunction	kept	εὔδηλον ὅτι … βασανιεῖ	ὅτι, ὡς introduces a clause
+ὡς	anabasis-7	2.8	ὡς#1	adverb	changed	ὡς τάχιστα with infinitive πλεῦσαι	-
+ὅτι	xapology	1.21	ὅτι	conjunction	kept	causal ὅτι προκρίνομαι, resumed by τούτου ἕνεκα	ὅτι, ὡς introduces a clause
+ὅτι	charmides	166.3	ὅτι	adverb	changed	εἰ ὅτι μάλιστα ἐλέγχω, "however much"	-
+ὡς	gorgias	490.5	ὡς#1	adverb	changed	ὡς πλείστῳ σπέρματι with χρῆσθαι	-
+ὡς	psymposium	177.4	ὡς	conjunction	kept	ὡς ἂν δύνηται κάλλιστον, "the finest he can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	cyropaedia-3	3.3	ὡς	adverb	changed	ὡς κάλλιστα with participle κατασκευάσασα	-
+ὅτι	cyropaedia-7	5.55	ὅτι#2	adverb	changed	ὅπως rules ἐθέλοιεν; ὅτι strengthens ἥδιστα	-
+ὅτι	oeconomicus	7.12	ὅτι#1	adverb	changed	ὅπως rules παιδεύσομεν; ὅτι strengthens βέλτιστα	-
+ὡς	hippiasmajor	282.2	ὡς#2	conjunction	kept	ὡς ἱκανώτατος ὤν, ὡς with participle	ὡς introduces a clause or a comparison
+ὅτι	cyropaedia-6	3.20	ὅτι#2	adverb	changed	ὅτι πλεῖστον with infinitive ὑπερφαλαγγῆσαι	-
+ὡς	cyropaedia-8	5.8	ὡς	conjunction	kept	ὡς … οὔσης, ὡς with genitive absolute	ὡς introduces a clause or a comparison
+ὅτι	alcibiades	131.4	ὅτι	adverb	changed	ὅτι κάλλιστος, predicate of εἶναι	-
+ὡς	cyropaedia-5	5.16	ὡς	conjunction	kept	ὡς ἦν δυνατὸν πλείστους, "as many as was possible"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	oeconomicus	11.17	ὡς#2	conjunction	kept	ὡς ἂν δύνωμαι ὁμοιοτάτην, "as like as I can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	cyropaedia-8	8.19	ὡς	adverb	changed	τοῦ ὡς ἱππικωτάτους γίγνεσθαι, articular infinitive	-
+ὡς	gorgias	526.4	ὡς#2	conjunction	kept	ὡς ἂν δύνωμαι βέλτιστος ὤν, "the best I can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	theaetetus	208.4	ὅτι	conjunction	kept	ἀποδέξασθαι ὅτι τὸ λαμπρότατόν ἐστι	ὅτι, ὡς introduces a clause
+ὡς	parmenides	159.1	ὡς	conjunction	kept	ὡς οἷόν τε ἀνομοιότατα	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	statesman	269.5	ὅτι#1	adverb	changed	κατὰ δύναμιν ὅτι μάλιστα, adverbial with κινεῖται	-
+ὡς	phaedrus	230.2	ὡς#2	conjunction	kept	ὡς ἂν … παρέχοι, clause "so as to make"	ὡς introduces a clause or a comparison
+ὡς	theaetetus	176.3	ὡς#1	conjunction	kept	ὡς οἷόν τε δικαιότατος	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	cherny-1	76.6	ὅτι	conjunction	kept	causal ὅτι ἐφύτευσεν	ὅτι, ὡς introduces a clause
+ὡς	anabasis-2	2.12	ὡς#1	conjunction	kept	ὡς ἂν δυνώμεθα μακροτάτους, "as long as we can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	charmides	160.1	ὡς#1	adverb	changed	οὐχ ὡς ἡσυχαίτατα ἀλλ’ ὡς τάχιστα, manner of συνιέναι	-
+ὡς	gorgias	524.1	ὡς	adverb	changed	ἵνα rules ᾖ; ὡς strengthens δικαιοτάτη	-
+ὅτι	anabasis-1	1.6	ὅτι#1	adverb	changed	ὅπως rules λάβοι; ὅτι strengthens ἀπαρασκευότατον	-
+ὡς	cyropaedia-4	2.5	ὡς	adverb	changed	ὡς μέγιστον with infinitive φρονεῖν	-
+ὅτι	anabasis-1	1.11	ὅτι#2	adverb	changed	ἄνδρας … ὅτι πλείστους, attribute	-
+ὅτι	laches	192.3	ὅτι#2	conjunction	kept	ἴσθι ὅτι τῶν καλλίστων [ἐστί]	ὅτι, ὡς introduces a clause
+ὡς	white	62.9	ὡς#2	adverb	changed	ἵνα rules σκευοφορῶσι; ὡς strengthens ἐλάχιστοι	-
+ὡς	oeconomicus	9.1	ὡς	adverb	changed	ὡς τάχιστα with infinitive διατάξαι	-
+ὡς	cyropaedia-5	4.3	ὡς	conjunction	kept	ἐλαύνων ὡς δυνατὸν ἦν τάχιστα	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	anabasis-7	2.8	ὡς#3	adverb	changed	ὡς τάχιστα with infinitive προπέμψαι	-
+ὡς	cyropaedia-5	4.44	ὡς	conjunction	kept	οὕτω ταξάμενοι ὡς ἂν εἶεν, clause "as they would be"	ὡς introduces a clause or a comparison
+ὡς	cyropaedia-1	6.26	ὡς#2	adverb	kept	ὡς ἐν ἐχυρωτάτῳ ποιεῖσθαι, "in the safest place possible"	-
+ὡς	kuehner	58.11	Ὡς	conjunction	kept	ὡς ὤσφροντο τάχιστα, own verb, main clause ἀνέστρεφον	temporal, "as soon as"
+ὅτι	cyropaedia-8	8.1	ὅτι	conjunction	kept	ὅτι μὲν … ἐγένετο, content of μαρτυρεῖ	ὅτι, ὡς introduces a clause
+ὡς	gorgias	513.5	ὡς#2	adverb	changed	ὡς βελτίστους, predicate with ποιοῦντας	-
+ὅτι	cyropaedia-7	5.52	ὅτι#1	conjunction	kept	ἐγίγνωσκον ὅτι … εἴη	ὅτι, ὡς introduces a clause
+ὅτι	anabasis-7	3.7	ὅτι	adverb	changed	ὅπως rules εἴποι; ὅτι strengthens πλείστων	-
+ὡς	memorabilia-4	2.40	ὡς	conjunction	kept	temporal ὡς ἔγνω, "when"	ὡς introduces a clause or a comparison
+ὅτι	oeconomicus	6.10	ὅτι	conjunction	kept	causal ὅτι … δοκεῖ, resuming διὰ ταῦτα	ὅτι, ὡς introduces a clause
+ὅτι	cyropaedia-7	5.79	ὅτι#2	conjunction	kept	εἰδότας ὅτι … ἐστιν	ὅτι, ὡς introduces a clause
+ὡς	memorabilia-2	5.4	ὡς	adverb	kept	ὡς πλείστου ἄξιος εἶναι, predicate	-
+ὅτι	cyropaedia-7	2.17	ὅτι#1	conjunction	kept	causal ὅτι … ἀπεπειρώμην, answer giving the reason	ὅτι, ὡς introduces a clause
+ὅτι	cyropaedia-6	1.24	ὅτι	adverb	changed	ὅπως rules λαμβάνοι; ὅτι strengthens πλεῖστα	-
+ὡς	rouse	67.1	ὡς	adverb	changed	κατὰ θηρίον ὡς μάλιστα, "as like a beast as possible"	-
+ὅτι	symposium	3.13	ὅτι#2	conjunction	kept	οἶσθα ὅτι πλουσιώτατος εἶ	ὅτι, ὡς introduces a clause
+ὅτι	phaedo	65.1	ὅτι	adverb	changed	ὅτι μάλιστα with participle ἀπολύων	-
+ὡς	cherny-1	75.14	ὡς	adverb	changed	ὡς τάχιστα with infinitive βοηθῆσαι	-
+ὡς	crito	43.2	ὡς#2	adverb	kept	ἵνα rules διάγῃς; ὡς strengthens ἥδιστα	-
+ὅτι	anabasis-4	3.29	ὅτι#1	adverb	changed	ὅτι τάχιστα with infinitive διαβαίνειν	-
+ὅτι	cyropaedia-7	1.9	ὅτι	adverb	changed	ἐχομένους ὅτι μάλιστα τῶν ἁρμάτων	-
+ὅτι	phaedrus	257.4	ὅτι#1	conjunction	kept	σύνοισθα ὅτι … αἰσχύνονται	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-1	6.13	ὡς#3	conjunction	kept	ὡς ἄν τις μηχανῷτο, "how one might contrive"	ὡς introduces a clause or a comparison
+ὡς	phaedrus	245.2	ὡς#3	conjunction	kept	ἀποδεικτέον ὡς … δίδοται, "prove that"	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-5	3.28	ὡς#1	adverb	changed	ὡς τάχιστα with imperative ἄπιθι	-
+ὡς	cyropaedia-6	2.22	ὡς	adverb	changed	θαρροῦμεν ὡς μάλιστα, adverbial	-
+ὅτι	alcibiades	130.4	ὅτι#1	conjunction	kept	ἐρρήθη ὅτι σκεπτέον εἴη	ὅτι, ὡς introduces a clause
+ὡς	memorabilia-2	3.9	ὡς	adverb	kept	ὅπως rules ᾖ; ὡς strengthens βέλτιστος	-
+ὡς	anabasis-4	6.15	ὡς#1	adverb	changed	ὅπως rules κλέπτητε; ὡς strengthens κράτιστα	-
+ὅτι	anabasis-4	3.29	ὅτι#2	conjunction	kept	causal ὅτι … ἔσοιτο, reason for haste	ὅτι, ὡς introduces a clause
+ὅτι	anabasis-1	9.7	ὅτι	conjunction	kept	ἐπέδειξεν αὑτόν, ὅτι … ποιοῖτο, content clause	ὅτι, ὡς introduces a clause
+ὅτι	xapology	1.17	ὅτι	conjunction	kept	εἰδέναι ὅτι … ἂν ἔχοιμι	ὅτι, ὡς introduces a clause
+ὅτι	anabasis-5	6.18	ὅτι	adverb	changed	ὅτι τάχιστα with infinitive ἀφικέσθαι	-
+ὡς	cyropaedia-1	5.14	ὡς#1	adverb	kept	ὡς τάχιστα with participle μαθών; ὅπως rules παρασκευάζωμαι	-
+ὅτι	cyropaedia-4	2.35	ὅτι	conjunction	kept	ἔγνω ὅτι τούτους εἰκός	ὅτι, ὡς introduces a clause
+ὡς	anabasis-1	4.7	ὡς#1	conjunction	kept	ὡς τοῖς πλείστοις ἐδόκουν, "as they seemed to most"	ὡς introduces a clause or a comparison
+ὡς	memorabilia-3	3.7	ὡς	adverb	kept	ὡς πλείστους with infinitive βάλλειν	-
+ὡς	cyropaedia-8	2.1	ὡς#1	conjunction	kept	ὡς ἐδύνατο μάλιστα, "as much as he could"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	phaedo	61.1	ὡς	conjunction	kept	ὡς φιλοσοφίας οὔσης, ὡς with genitive absolute	ὡς introduces a clause or a comparison
+ὡς	phaedo	59.5	ὡς	adverb	changed	ὡς πρῳαίτατα with infinitive ἥκειν	-
+ὅτι	alcibiades	104.1	ὅτι	conjunction	kept	δῆλον ἰδεῖν ὅτι οὐ ψεύδῃ	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-8	8.18	ὡς	adverb	changed	ἢν rules ἔχωσι; ὡς strengthens πλεῖστα	-
+ὅτι	psymposium	221.4	ὅτι	conjunction	kept	τοῦτο παρέλιπον, ὅτι … εἰσι	ὅτι, ὡς introduces a clause
+ὅτι	gorgias	451.5	ὅτι	conjunction	kept	ᾄδοντες ὅτι opens the quoted song	ὅτι, ὡς introduces a clause
+ὡς	memorabilia-4	8.11	ὡς	conjunction	kept	ὡς ὠφελιμώτατον ὄντα, ὡς with participle	ὡς introduces a clause or a comparison
+ὡς	hippiasmajor	299.1	ὡς#1	conjunction	kept	ὡς ἥδιστον ὄν, ὡς with participle	ὡς introduces a clause or a comparison
+ὅτι	oeconomicus	7.15	ὅτι	adverb	changed	ὅπως rules προσγενήσεται; ὅτι strengthens πλεῖστα	-
+ὅτι	phaedrus	268.5	ὅτι	conjunction	kept	εἴποι ὅτι opens direct speech	ὅτι, ὡς introduces a clause
+ὡς	phaedo	82.5	ὡς	conjunction	kept	ὡς ἂν μάλιστα … εἴη, clause "how he would be"	ὡς introduces a clause or a comparison
+ὅτι	memorabilia-4	5.12	ὅτι	adverb	changed	ὅτι μάλιστα with infinitive παρασκευάζειν	-
+ὡς	anabasis-3	2.32	ὡς	adverb	changed	ὡς τάχιστα with imperative ἐπικυρωσάτω	-
+ὅτι	laches	186.1	ὅτι	adverb	changed	ὅτι ἀρίστας, predicate of γενέσθαι	-
+ὡς	phaedo	98.2	ὡς#2	adverb	changed	ἵν’ rules εἰδείην; ὡς strengthens τάχιστα	-
+ὅτι	oeconomicus	18.5	ὅτι#2	conjunction	kept	δῆλον ὅτι … ὁμαλίζοιεν ἄν	ὅτι, ὡς introduces a clause
+ὅτι	apology	29.4	ὅτι#2	conjunction	kept	λέγων ὅτι opens direct speech	ὅτι, ὡς introduces a clause
+ὡς	oeconomicus	9.2	ὡς	adverb	changed	ὅπως rules ᾖ; ὡς strengthens συμφορώτατα	-
+ὡς	gorgias	513.1	ὡς	adverb	changed	ὡς ὁμοιότατον with infinitive γίγνεσθαι	-
+ὅτι	alcibiades	114.5	ὅτι#2	conjunction	kept	λέγεις ὅτι … ἔχει	ὅτι, ὡς introduces a clause
+ὡς	phaedrus	266.2	ὡς	conjunction	kept	ἐπῄνεσεν ὡς … αἴτιον, "as the cause"	ὡς introduces a clause or a comparison
+ὡς	cyropaedia-6	1.15	ὡς#3	adverb	changed	ὡς πλεῖστα ὀχυρά with ποιεῖσθαι	-
+ὅτι	statesman	279.3	ὅτι	adverb	changed	κατὰ δύναμιν ὅτι μάλιστα with ἐπελθόντες	-
+ὅτι	euthyphro	15.4	ὅτι#1	adverb	kept	προσσχὼν τὸν νοῦν ὅτι μάλιστα, adverbial	-
+ὅτι	phaedrus	253.3	ὅτι	adverb	changed	πάντως ὅτι μάλιστα with πειρώμενοι ἄγειν	-
+ὡς	oeconomicus	12.20	ὡς	adverb	changed	ὡς τάχιστα with infinitive παχῦναι	-
+ὡς	hippiasmajor	283.5	ὡς#2	adverb	changed	ὡς βελτίστοις, predicate of γενέσθαι	-
+ὡς	cyropaedia-4	5.2	ὡς	conjunction	kept	ὡς ἂν δοκῇ κάλλιστα ἔχειν, "as seems best"	ὡς introduces a clause or a comparison
+ὡς	theaetetus	177.5	ὡς	adverb	changed	ὡς ὠφελιμωτάτους, predicate with τίθεται	-
+ὅτι	phaedo	60.1	ὅτι	conjunction	kept	εἶπεν ὅτι opens direct speech	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-2	3.14	ὡς	conjunction	kept	ηὑρημένα ὡς ἂν εἴη, clause "so that they be"	ὡς introduces a clause or a comparison
+ὅτι	alcibiades	124.2	ὅτι#2	adverb	changed	ᾧτινι τρόπῳ ἄν rules γενοίμεθα; ὅτι strengthens βέλτιστοι	-
+ὅτι	cyropaedia-4	2.23	ὅτι	adverb	changed	ὅπως rules λανθάνωμεν; ὅτι strengthens πλεῖστον	-
+ὅτι	oeconomicus	7.12	ὅτι#2	adverb	changed	ὅτι βελτίστων with infinitive τυγχάνειν	-
+ὡς	crito	43.3	ὡς#2	conjunction	kept	ὡς ἐμοὶ δοκῶ, "as I think"	ὡς introduces a clause or a comparison
+ὅτι	crito	48.2	ὅτι#1	conjunction	kept	τόνδε [λόγον] σκόπει …, ὅτι … ποιητέον, content of the principle	ὅτι, ὡς introduces a clause
+ὡς	gorgias	520.5	ὡς	adverb	changed	ὅντιν’ ἂν τρόπον rules εἴη; ὡς strengthens βέλτιστος	-
+ὅτι	phaedrus	257.1	ὅτι	adverb	changed	εἰς δύναμιν ὅτι καλλίστη καὶ ἀρίστη, with δέδοται	-
+ὅτι	protagoras	360.5	ὅτι#2	conjunction	kept	οἶδα ὅτι … ἂν γένοιτο	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-7	5.26	ὡς#2	adverb	changed	ᾗ ἐδύναντο [ὡς] τάχιστα; ὡς bracketed, adverb only	-
+ὅτι	anabasis-3	1.7	ὅτι	conjunction	kept	ᾐτιᾶτο αὐτὸν ὅτι οὐκ ἠρώτα	ὅτι, ὡς introduces a clause
+ὅτι	memorabilia-4	1.3	ὅτι	conjunction	kept	ἐδίδασκεν ὅτι … δέονται	ὅτι, ὡς introduces a clause
+ὡς	anabasis-1	4.15	ὡς#2	conjunction	kept	ὑμῖν ὡς μόνοις πειθομένοις, "as to those who alone obeyed"	ὡς introduces a clause or a comparison
+ὅτι	oeconomicus	1.19	ὅτι	conjunction	kept	ὅτι … εἰσιν, content clause with λανθάνουσιν	ὅτι, ὡς introduces a clause
+ὡς	gorgias	492.1	ὡς	adverb	open	ὡς μεγίσταις οὔσαις resumes ἐᾶν ὡς μεγίστας εἶναι; or as (ὡς with participle)	-
+ὡς	oeconomicus	18.9	ὡς	conjunction	kept	διδάσκειν ὡς ἂν γένοιτο, "how"	ὡς introduces a clause or a comparison
+ὡς	cherny-2	87.3	ὡς	conjunction	kept	ὡς τῶν νόμων … τεθειμένων, ὡς with genitive absolute	ὡς introduces a clause or a comparison
+ὅτι	anabasis-7	2.8	ὅτι	adverb	changed	ὅτι τάχιστα with infinitive διαβιβάζειν	-
+ὡς	memorabilia-1	2.52	ὡς#2	conjunction	kept	ἀναπείθοντα ὡς … εἴη, "persuading that"	ὅτι, ὡς introduces a clause
+ὡς	anabasis-4	8.2	ὡς	adverb	changed	ὡς τάχιστα with infinitive ἐξελθεῖν	-
+ὅτι	phaedo	66.1	ὅτι	adverb	changed	ἀπαλλαγεὶς ὅτι μάλιστα, adverb with participle	-
+ὡς	gorgias	481.1	ὡς	adverb	changed	ὅπως rules βιώσεται; ὡς strengthens πλεῖστον	-
+ὅτι	cyropaedia-1	2.10	ὅτι	conjunction	kept	causal ὅτι … δοκεῖ, reason for ἐπιμελεῖται	ὅτι, ὡς introduces a clause
+ὡς	hippiasmajor	299.1	ὡς#2	conjunction	kept	ὡς αἴσχιστον ὄν, ὡς with participle	ὡς introduces a clause or a comparison
+ὅτι	hippiasmajor	283.2	ὅτι#2	conjunction	kept	δῆλον ὅτι ἐκ Λακεδαίμονος, elliptical "clearly that"	ὅτι, ὡς introduces a clause
+ὡς	memorabilia-4	5.9	ὡς	conjunction	kept	ὡς ἔνι ἥδιστα, "as pleasant as is possible"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	protagoras	331.2	ὅτι#2	adverb	open	ἤτοι ταὐτόν … ἢ ὅτι ὁμοιότατον, "as like as possible"; or that, repeating ἀποκρινοίμην ὅτι	-
+ὅτι	gorgias	520.3	ὅτι	adverb	changed	ὅτι μάλιστα ἅμα, "as nearly as possible at the same time"	-
+ὡς	oeconomicus	7.16	ὡς	adverb	changed	ὡς βέλτιστα with infinitive ποιεῖν	-
+ὡς	oeconomicus	7.5	ὡς	adverb	changed	ὅπως rules ὄψοιτο; ὡς strengthens ἐλάχιστα	-
+ὅτι	cyropaedia-6	2.24	ὅτι	adverb	changed	ὅτι τάχιστα with infinitive πορεύεσθαι	-
+ὡς	cyropaedia-2	1.9	ὡς#1	adverb	changed	ὡς τάχιστα with main verb ποιοίμην ἄν	-
+ὅτι	oeconomicus	7.18	ὅτι	adverb	changed	ὅπως rules ᾖ; ὅτι strengthens ὠφελιμώτατον	-
+ὡς	symposium	4.45	ὡς#2	adverb	changed	ὡς πλείστου πλούτου, object of ἐπιθυμῶν	-
+ὡς	cyropaedia-8	2.28	ὡς	conjunction	kept	δεδήλωται ὡς ἐμηχανᾶτο, "how he contrived"	ὡς introduces a clause or a comparison
+ὡς	anabasis-7	8.14	ὡς	conjunction	kept	ὡς τὸ πρῶτον διεφάνη, "as soon as", own verb; or as (when first)	temporal, "as soon as"
+ὅτι	cyropaedia-7	2.25	ὅτι	conjunction	kept	διὰ τοῦτο ὅτι … δοκεῖς, causal	ὅτι, ὡς introduces a clause
+ὅτι	sophist	243.4	ὅτι	conjunction	kept	δῆλον ὅτι … φῄς	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-1	6.19	ὡς	adverb	kept	ὡς μάλιστα with infinitive διασῴζειν	-
+ὡς	anabasis-6	3.24	ὡς	adverb	changed	ὡς τάχιστα with infinitive συμμεῖξαι	-
+ὡς	phaedo	88.5	ὡς	conjunction	kept	δίελθε ὡς δύνασαι ἀκριβέστατα, "as exactly as you can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	hippiasmajor	304.3	ὡς#3	conjunction	kept	λέγω ἅπερ ὑμεῖς, ὡς … ἐστιν, reported statement	ὅτι, ὡς introduces a clause
+ὡς	symposium	8.32	ὡς	conjunction	kept	εἴρηκεν ὡς … ἂν γένοιτο	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-6	3.32	ὡς	conjunction	kept	παρεσκευάσθαι ὡς … δεῆσον, ὡς with participle	ὡς introduces a clause or a comparison
+ὅτι	memorabilia-3	3.11	ὅτι	conjunction	kept	ἐντεθύμησαι ὅτι … ἐμάθομεν	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-3	3.20	ὡς	adverb	changed	ὡς τάχιστα with ἐξίωμεν	-
+ὡς	cyropaedia-4	5.1	ὡς	conjunction	kept	ὡς ἡμεῖς βέλτιστα ἐδυνάμεθα, "as well as we could"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	cyropaedia-8	8.14	ὅτι	adverb	changed	ὅπως rules κακοποιῶσιν; ὅτι strengthens πλεῖστα	-
+ὡς	cyropaedia-4	5.9	ὡς	adverb	changed	ὡς τάχιστα with infinitive πορεύεσθαι	-
+ὡς	phaedo	77.1	ὡς#2	conjunction	kept	εἶναι ὡς οἷόν τε μάλιστα	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	memorabilia-1	2.16	ὡς	conjunction	kept	ὡς τάχιστα ἡγησάσθην, εὐθύς …, own finite verb	temporal, "as soon as"
+ὡς	cyropaedia-4	1.11	ὡς	adverb	changed	ὡς τάχιστα with main verb διώκομεν	-
+ὡς	oeconomicus	20.26	ὡς	conjunction	kept	ὡς ἐμοὶ δοκεῖ, "as it seems to me"	ὡς introduces a clause or a comparison
+ὅτι	theaetetus	205.3	ὅτι#2	conjunction	kept	λέγεσθαι ὅτι … οὐκ εἴη	ὅτι, ὡς introduces a clause
+ὡς	laches	179.1	ὡς	conjunction	kept	ἐπιμεληθῆναι ὡς οἷόν τε μάλιστα	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	gorgias	511.2	ὡς#2	adverb	changed	ὡς πλεῖστον χρόνον with infinitive ζῆν	-
+ὅτι	alcibiades	121.4	ὅτι	adverb	changed	ὅπως rules ἔσται; ὅτι strengthens κάλλιστος	-
+ὡς	phaedo	61.2	ὡς	adverb	changed	ὡς τάχιστα with infinitive διώκειν	-
+ὡς	symposium	7.2	ὡς	adverb	changed	ὅπως ἄν rules διάγοιεν; ὡς strengthens ῥᾷστα	-
+ὡς	anabasis-1	3.14	ὡς#1	adverb	changed	ὡς τάχιστα with infinitive πορεύεσθαι	-
+ὡς	anabasis-1	2.4	ὡς#2	preposition	kept	preposition ὡς βασιλέα, "to the King"; τάχιστα goes with ᾗ ἐδύνατο	see the ground
+ὡς	anabasis-1	6.3	ὡς#1	conjunction	kept	ἱππέας ὡς ἂν δύνηται πλείστους, "as many as he can"	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὡς	cyropaedia-7	5.69	ὡς	adverb	changed	ὡς ἀμηχανωτάτους, predicate of εἶναι	-
+ὡς	anabasis-6	4.22	ὡς#2	adverb	changed	ὡς τάχιστα with infinitive θύεσθαι	-
+ὅτι	protagoras	345.1	ὅτι#3	conjunction	kept	δῆλον ὅτι ᾧ …, "clearly that"	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-6	1.7	ὡς#2	conjunction	kept	parallel to ὡς ἐκείνοις ἦν ἥδιστον; ἡμῖν … ὡς χαλεπώτατον [ἦν]	ὡς introduces a clause or a comparison
+ὡς	memorabilia-1	6.10	ὡς	adverb	kept	τὸ δ’ ὡς ἐλαχίστων [δεῖσθαι], articular infinitive	-
+ὅτι	alcibiades	106.1	ὅτι	adverb	changed	εἰ ὅτι μάλιστα διανενόημαι, "however much"	-
+ὡς	psymposium	218.4	ὡς	adverb	changed	τοῦ ὡς ὅτι βέλτιστον γενέσθαι, ὡς doubles ὅτι, no clause	-
+ὅτι	laches	198.5	ὅτι	conjunction	kept	μαρτυρήσαιτε ὅτι … προμηθεῖται	ὅτι, ὡς introduces a clause
+ὡς	anabasis-1	4.15	ὡς#1	conjunction	kept	ὡς προθυμοτάτοις οὖσιν, ὡς with participle	ὡς introduces a clause or a comparison
+ὅτι	meno	84.1	ὅτι	conjunction	kept	ὅτι … ᾔδει μὲν οὔ, content clause explaining the progress	ὅτι, ὡς introduces a clause
+ὅτι	anabasis-5	7.23	ὅτι	conjunction	kept	λέγει ὅτι … ποιοῦσι	ὅτι, ὡς introduces a clause
+ὡς	cyropaedia-3	1.30	ὡς#1	adverb	changed	τοῦ ὡς ἥκιστα τεταραγμένα καταλιπεῖν, articular infinitive	-
+ὅτι	gorgias	510.4	ὅτι	adverb	changed	ὅπως rules ἔσται; ὅτι strengthens μάλιστα	-
+ὅτι	symposium	8.25	ὅτι	adverb	changed	ὅπως rules καρπώσεται; ὅτι strengthens πλεῖστα	-
+ὡς	memorabilia-4	2.16	ὡς	adverb	changed	ὡς ἁπλούστατον, predicate of εἶναι	-
+ὡς	memorabilia-2	2.6	ὡς	conjunction	kept	ὡς δυνατὸν βέλτιστοι	with its own verb or predicate of ability: a clause of its own, "as … can"
+ὅτι	oeconomicus	5.18	ὅτι	conjunction	kept	ὅτι δὲ … ἐστιν, δῆλον: clause put first	ὅτι, ὡς introduces a clause
+ὅτι	anabasis-7	6.2	ὅτι#2	conjunction	kept	λέγει ὅτι … γεγένηται	ὅτι, ὡς introduces a clause
+ὅτι	cyropaedia-5	4.26	ὅτι	adverb	changed	ὅτι μικρότατον with infinitive λιπεῖν	-
+ὡς	anabasis-3	4.41	ὡς	adverb	changed	ὡς τάχιστα with infinitive ἵεσθαι	-
+ὅτι	phaedrus	231.3	ὅτι#1	conjunction	kept	διὰ τοῦτο …, ὅτι φασίν, causal	ὅτι, ὡς introduces a clause
+ὡς	apology	30.2	ὡς#1	conjunction	kept	οὕτω σφόδρα ὡς τῆς ψυχῆς, comparison	ὡς introduces a clause or a comparison
