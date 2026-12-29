@@ -10814,7 +10814,7 @@
     "lemming": 79759,
     "morpheus": 79759
    },
-   "commit": "8ab82c3a",
+   "commit": "fb723e7c",
    "counts": {
     "accepted": 2979,
     "fixed": 47,
@@ -10822,14 +10822,14 @@
     "unresolved": 0
    },
    "data": {
-    "cyropaedia-1.json": "6a5eb6525e9c",
-    "cyropaedia-2.json": "16283481a20b",
+    "cyropaedia-1.json": "fa43122aba39",
+    "cyropaedia-2.json": "3ede4ea7a107",
     "cyropaedia-3.json": "52194b4a9d33",
-    "cyropaedia-4.json": "1b70023fd22f",
+    "cyropaedia-4.json": "7086024b0672",
     "cyropaedia-5.json": "d6b98d3d5fd2",
     "cyropaedia-6.json": "7be87002ea18",
-    "cyropaedia-7.json": "0cbdfd5de198",
-    "cyropaedia-8.json": "e45fef040384"
+    "cyropaedia-7.json": "1a9a1baf9ce0",
+    "cyropaedia-8.json": "29aae75b2f20"
    },
    "date": "2026-12-29",
    "decisions_sha": "9df6d8248221",
@@ -11197,7 +11197,7 @@
     }
    ],
    "receipt_sha": "4af46fd2117a",
-   "reports_confirmed": "2026-12-29T10:04:40",
+   "reports_confirmed": "2026-12-29T11:24:37",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "3f9e1509eff0"
@@ -12630,16 +12630,16 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "8ab82c3a",
+   "commit": "fb723e7c",
    "data": {
-    "cyropaedia-1.json": "6a5eb6525e9c",
-    "cyropaedia-2.json": "16283481a20b",
+    "cyropaedia-1.json": "fa43122aba39",
+    "cyropaedia-2.json": "3ede4ea7a107",
     "cyropaedia-3.json": "52194b4a9d33",
-    "cyropaedia-4.json": "1b70023fd22f",
+    "cyropaedia-4.json": "7086024b0672",
     "cyropaedia-5.json": "d6b98d3d5fd2",
     "cyropaedia-6.json": "7be87002ea18",
-    "cyropaedia-7.json": "0cbdfd5de198",
-    "cyropaedia-8.json": "e45fef040384"
+    "cyropaedia-7.json": "1a9a1baf9ce0",
+    "cyropaedia-8.json": "29aae75b2f20"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/cyropaedia/A07.log",
@@ -12650,7 +12650,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "0906c2ac644c",
+   "log_sha": "ddb5edfa5d0d",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "e3b0c44298fc"
    },
@@ -25170,7 +25170,7 @@
     "provenance": 79759,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "a7ab1eee",
+   "commit": "fb723e7c",
    "data": {
     "cyropaedia-1.json": "fa43122aba39",
     "cyropaedia-2.json": "3ede4ea7a107",
@@ -25179,13 +25179,13 @@
     "cyropaedia-5.json": "d6b98d3d5fd2",
     "cyropaedia-6.json": "7be87002ea18",
     "cyropaedia-7.json": "1a9a1baf9ce0",
-    "cyropaedia-8.json": "5472559edc25"
+    "cyropaedia-8.json": "29aae75b2f20"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/cyropaedia/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -25199,7 +25199,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "06ea2607ad75",
+   "log_sha": "d5e1a2ed4869",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -27847,7 +27847,7 @@
      "8:3.2": "4226cd0e5e49",
      "8:3.20": "163d870eb7e0",
      "8:3.21": "3c5a1e12633c",
-     "8:3.22": "1eff50dd643f",
+     "8:3.22": "931c8d095069",
      "8:3.23": "c8839d609e4b",
      "8:3.24": "9f71574fbcfe",
      "8:3.25": "027d836e192d",
@@ -28027,9 +28027,9 @@
      "8:8.9": "e742a2a3638d"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "442248 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19919 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL cyropaedia-8: reading by AI shown for 0 words without proof, not shown for 28 (rerun tool"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -28049,7 +28049,7 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 92716
    },
-   "commit": "a7ab1eee",
+   "commit": "fb723e7c",
    "data": {
     "cyropaedia-1.json": "fa43122aba39",
     "cyropaedia-2.json": "3ede4ea7a107",
@@ -28058,7 +28058,7 @@
     "cyropaedia-5.json": "d6b98d3d5fd2",
     "cyropaedia-6.json": "7be87002ea18",
     "cyropaedia-7.json": "1a9a1baf9ce0",
-    "cyropaedia-8.json": "5472559edc25"
+    "cyropaedia-8.json": "29aae75b2f20"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/cyropaedia/A10.log",
@@ -39257,16 +39257,16 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "8ab82c3a",
+   "commit": "fb723e7c",
    "data": {
-    "cyropaedia-1.json": "6a5eb6525e9c",
-    "cyropaedia-2.json": "16283481a20b",
+    "cyropaedia-1.json": "fa43122aba39",
+    "cyropaedia-2.json": "3ede4ea7a107",
     "cyropaedia-3.json": "52194b4a9d33",
-    "cyropaedia-4.json": "1b70023fd22f",
+    "cyropaedia-4.json": "7086024b0672",
     "cyropaedia-5.json": "d6b98d3d5fd2",
     "cyropaedia-6.json": "7be87002ea18",
-    "cyropaedia-7.json": "0cbdfd5de198",
-    "cyropaedia-8.json": "e45fef040384"
+    "cyropaedia-7.json": "1a9a1baf9ce0",
+    "cyropaedia-8.json": "29aae75b2f20"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/cyropaedia/A11.log",
@@ -39286,7 +39286,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "87fe76b85759",
+   "log_sha": "4cfbe3586033",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -53619,7 +53619,7 @@
    "checked": {
     "grammar": 1409
    },
-   "commit": "a7ab1eee",
+   "commit": "fb723e7c",
    "counts": {
     "accepted": 1517,
     "fixed": 81,
@@ -53634,7 +53634,7 @@
     "cyropaedia-5.json": "d6b98d3d5fd2",
     "cyropaedia-6.json": "7be87002ea18",
     "cyropaedia-7.json": "1a9a1baf9ce0",
-    "cyropaedia-8.json": "5472559edc25"
+    "cyropaedia-8.json": "29aae75b2f20"
    },
    "date": "2026-12-29",
    "decisions_sha": "b8f073ab4b8d",
@@ -53773,12 +53773,12 @@
        "sha": "435f98004952"
       }
      },
-     "run_id": "b199744e478a",
+     "run_id": "275c7a26eb01",
      "sources": {}
     }
    ],
-   "receipt_sha": "5b77bb699b30",
-   "reports_confirmed": "2026-12-29T11:16:20",
+   "receipt_sha": "df8a8d48fb33",
+   "reports_confirmed": "2026-12-29T11:24:39",
    "rules": {
     "tools/token_fixes.tsv": "3f9e1509eff0"
    },

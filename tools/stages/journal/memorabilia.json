@@ -5112,12 +5112,12 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "8ab82c3a",
+   "commit": "fb723e7c",
    "data": {
-    "memorabilia-1.json": "0bfeca265a8d",
-    "memorabilia-2.json": "679081ca0002",
-    "memorabilia-3.json": "8dafa689960d",
-    "memorabilia-4.json": "74024c70f98d"
+    "memorabilia-1.json": "8632ce2749b9",
+    "memorabilia-2.json": "e7d68e2c8a61",
+    "memorabilia-3.json": "ed5c9474ef47",
+    "memorabilia-4.json": "118d3e872c49"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/memorabilia/A07.log",
@@ -5128,7 +5128,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "0906c2ac644c",
+   "log_sha": "e9bc83f23b97",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "e3b0c44298fc"
    },
@@ -10996,12 +10996,12 @@
     "provenance": 36147,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "8ab82c3a",
+   "commit": "fb723e7c",
    "data": {
-    "memorabilia-1.json": "0bfeca265a8d",
-    "memorabilia-2.json": "679081ca0002",
-    "memorabilia-3.json": "8dafa689960d",
-    "memorabilia-4.json": "74024c70f98d"
+    "memorabilia-1.json": "8632ce2749b9",
+    "memorabilia-2.json": "e7d68e2c8a61",
+    "memorabilia-3.json": "ed5c9474ef47",
+    "memorabilia-4.json": "118d3e872c49"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/memorabilia/A09.log",
@@ -11021,7 +11021,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "d565dcc264e7",
+   "log_sha": "c6108a1e5697",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -12269,10 +12269,10 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 42343
    },
-   "commit": "a7ab1eee",
+   "commit": "fb723e7c",
    "data": {
     "memorabilia-1.json": "8632ce2749b9",
-    "memorabilia-2.json": "22cf638111a1",
+    "memorabilia-2.json": "e7d68e2c8a61",
     "memorabilia-3.json": "ed5c9474ef47",
     "memorabilia-4.json": "118d3e872c49"
    },
@@ -12290,7 +12290,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "6c7e60866a6e",
+   "log_sha": "130088300823",
    "rules": {
     "tools/alt_context.tsv": "60dda2167d1e",
     "tools/hortative.tsv": "1d229c02e22a",
@@ -17409,12 +17409,12 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "8ab82c3a",
+   "commit": "fb723e7c",
    "data": {
-    "memorabilia-1.json": "0bfeca265a8d",
-    "memorabilia-2.json": "679081ca0002",
-    "memorabilia-3.json": "8dafa689960d",
-    "memorabilia-4.json": "74024c70f98d"
+    "memorabilia-1.json": "8632ce2749b9",
+    "memorabilia-2.json": "e7d68e2c8a61",
+    "memorabilia-3.json": "ed5c9474ef47",
+    "memorabilia-4.json": "118d3e872c49"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/memorabilia/A11.log",
@@ -17434,7 +17434,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "4d52da410d14",
+   "log_sha": "d63abeab4d40",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -23852,7 +23852,7 @@
    "checked": {
     "grammar": 608
    },
-   "commit": "a7ab1eee",
+   "commit": "fb723e7c",
    "counts": {
     "accepted": 643,
     "fixed": 61,
@@ -23861,7 +23861,7 @@
    },
    "data": {
     "memorabilia-1.json": "8632ce2749b9",
-    "memorabilia-2.json": "22cf638111a1",
+    "memorabilia-2.json": "e7d68e2c8a61",
     "memorabilia-3.json": "ed5c9474ef47",
     "memorabilia-4.json": "118d3e872c49"
    },
@@ -23946,12 +23946,12 @@
        "sha": "08ae77a31ea7"
       }
      },
-     "run_id": "14681d079eac",
+     "run_id": "0ddb74a73410",
      "sources": {}
     }
    ],
-   "receipt_sha": "950cd628ba6f",
-   "reports_confirmed": "2026-12-29T11:16:21",
+   "receipt_sha": "a7bc4379df9f",
+   "reports_confirmed": "2026-12-29T11:24:40",
    "rules": {
     "tools/token_fixes.tsv": "b4dd24a08782"
    },
