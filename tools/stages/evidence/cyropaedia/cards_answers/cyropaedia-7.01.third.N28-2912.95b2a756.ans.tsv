@@ -1,0 +1,29 @@
+F1	OK	κακὸν οὐδὲν οὐδ’ αἰσχρόν: joins a second adjective to the denial
+F2	OK	second half of the same οὐδέ
+F3	OK	οὐ κατέκαινον … οὐδ’ αὐτοὶ ἀπέθνῃσκον: joins a second denied clause
+F4	OK	second half of the same οὐδέ
+F5	OK	μὴ ποιῆσαι … μηδὲ ἐᾶσαι: joins a second denied infinitive
+F6	OK	second half of the same μηδέ
+F7	OK	οὐκ ἄφρονα οὐδ’ ἀπόλεμον: joins a second denied adjective
+F8	OK	second half of the same οὐδέ
+F9	FIX	μελετᾶν depends on ἠνάγκαζε: the person is the object of ἀναγκάζω, no aci (EDITORIAL 15.14)
+4.15	mark aci: πάντας τοὺς ἀόπλους	FIX				remove the mark: ἠνάγκαζε takes the person as its object, μελετᾶν is the complement; no aci under ἀναγκάζω
+4.15	ἀόπλους	FIX			o	object of ἠνάγκαζε (forced all the unarmed to practise), not subject of an aci
+F10	OK	ἀνάγκη ἦν γενέσθαι τὴν φάλαγγα: accusative subject after an impersonal; governing word is ἀνάγκη, not named in the mark
+F11	OK	ἀνάγκη … ἐν μέσῳ δὲ τοὺς κακίστους τετάχθαι: own accusative subject; ἀνάγκη is shared with εἶναι
+F12	FIX	πρωτεύειν depends on κωλύει: the person is the object of κωλύω, no aci (EDITORIAL 15.14)
+5.61	mark aci: τὸν εὐνοῦχον	FIX				remove the mark: οὐδὲν κωλύει takes τὸν εὐνοῦχον as its object, πρωτεύειν is the complement; no aci under κωλύω
+5.61	εὐνοῦχον	FIX			o	object of κωλύει (nothing prevents the eunuch too from being first)
+F13	OK	οὐ μέντοι ἀμελέστεροι … οὐδ’ ἧττον ἱππικοί: joins a second denied predicate
+F14	OK	second half of the same οὐδέ
+F15	OK	οὐδὲ ἧττόν τι ἀκοντιστικοί: next member of the series
+F16	OK	second half of the same οὐδέ
+F17	OK	οὐδὲ ἧττον φιλότιμοι: last member of the series
+F18	OK	second half of the same οὐδέ
+F19	OK	οὔκουν δεῖ ἀμελεῖν οὐδ’ … προϊέναι: joins a second infinitive to the denial
+F20	OK	second half of the same οὐδέ
+F21	OK	οὐκέτι ἄνευ σωφροσύνης οὐδ’ ἄνευ ἐγκρατείας: joins a second phrase
+F22	OK	second half of the same οὐδέ
+F23	OK	οὐδ’ ἄνευ πολλῆς ἐπιμελείας: third phrase of the series
+F24	OK	second half of the same οὐδέ
+END	10	8f5bac
