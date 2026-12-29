@@ -1805,7 +1805,7 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "bacf6373",
+   "commit": "c429af2b",
    "data": {
     "meno.json": "ae23d5d738c0"
    },
@@ -1818,7 +1818,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "c125340d74e7",
+   "log_sha": "85fb7be92236",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "2ce1b801b80a"
    },
@@ -2980,7 +2980,7 @@
     "provenance": 9806,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "bacf6373",
+   "commit": "c429af2b",
    "data": {
     "meno.json": "ae23d5d738c0"
    },
@@ -2988,7 +2988,7 @@
    "evidence": "tools/stages/evidence/meno/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -3002,7 +3002,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "58ea73153c6d",
+   "log_sha": "6b7219829725",
    "rules": {
     "tools/review_log.tsv": "e10ddcf2c6f8"
    },
@@ -3314,9 +3314,9 @@
      "99.5": "2fefc02cea8b"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "442479 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n20522 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL gorgias: reading by AI shown for 0 words without proof, not shown for 60 (rerun tools/pro"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -3336,7 +3336,7 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 11212
    },
-   "commit": "bacf6373",
+   "commit": "c429af2b",
    "data": {
     "meno.json": "ae23d5d738c0"
    },
@@ -3354,7 +3354,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "778db8e92d77",
+   "log_sha": "e603af210d4d",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "c0ffe67e42e3",
@@ -4559,7 +4559,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "bacf6373",
+   "commit": "c429af2b",
    "data": {
     "meno.json": "ae23d5d738c0"
    },
@@ -4581,7 +4581,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "b7f8a5353ff8",
+   "log_sha": "984e875d1ec4",
    "rules": {},
    "snapshot": {
     "gov": {

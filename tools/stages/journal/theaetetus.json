@@ -3705,7 +3705,7 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "bacf6373",
+   "commit": "c429af2b",
    "data": {
     "theaetetus.json": "3d437874e31b"
    },
@@ -3718,7 +3718,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "c125340d74e7",
+   "log_sha": "85fb7be92236",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "2789df5465c2"
    },
@@ -6206,7 +6206,7 @@
     "provenance": 22752,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "bacf6373",
+   "commit": "c429af2b",
    "data": {
     "theaetetus.json": "3d437874e31b"
    },
@@ -6214,7 +6214,7 @@
    "evidence": "tools/stages/evidence/theaetetus/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -6228,7 +6228,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "dc0e36966b34",
+   "log_sha": "1b6ddf1426ec",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -6924,9 +6924,9 @@
      "210.4": "1e45b16de7b3"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "442479 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n20522 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL gorgias: reading by AI shown for 0 words without proof, not shown for 60 (rerun tools/pro"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -6944,11 +6944,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 25665
+    "syntax": 25668
    },
-   "commit": "a7ab1eee",
+   "commit": "c429af2b",
    "data": {
-    "theaetetus.json": "6f325e6025a9"
+    "theaetetus.json": "3d437874e31b"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/theaetetus/A10.log",
@@ -6964,12 +6964,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "f7214ad94ca1",
+   "log_sha": "0c4cf71e47be",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "a6628d985162",
-    "tools/role_fixes.tsv": "01b3f07e0bad",
+    "tools/role_fixes.tsv": "19f1453eabb5",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -7022,7 +7022,7 @@
      "άπειροι": "9699ea224233",
      "άπειρον": "eabd155a73d2",
      "άπειρος": "7fd15d6a0c52",
-     "άπερ": "b91f22fb78be",
+     "άπερ": "de7935e6e3dc",
      "άπιστον": "4cc361f60465",
      "άπορον": "0bbd444241b6",
      "άρχοντας": "e99122f6c2ad",
@@ -7399,7 +7399,7 @@
      "γῆ": "4a8ef5df0932",
      "γῆν": "65e91407a738",
      "γῆς": "96d1f79a9dcc",
-     "δέ": "52bfab4af42a",
+     "δέ": "d1941a47d59b",
      "δέξεται": "71c1bb54ca14",
      "δέω": "4f729697545a",
      "δέῃ": "32e7fe24ce55",
@@ -7490,7 +7490,7 @@
      "δῆλον": "e5c19983047a",
      "δῆλος": "756cca795f0f",
      "δῶρον": "2d1c13b422c7",
-     "δ’": "436d56b28c8e",
+     "δ’": "6c416b60f6b6",
      "εί": "39ac5b344b4d",
      "είδει": "ada8a93f3f42",
      "είδη": "4247c43e5240",
@@ -7690,6 +7690,7 @@
      "ησυχίαι": "ae63ce3417d1",
      "ησυχίας": "8f6643373212",
      "θάνατοι": "6f2ce8c833fc",
+     "θέμις": "356c3190aa4a",
      "θήρα": "a99453e114c8",
      "θανάτου": "74a03ce3a513",
      "θαυμάζω": "60a805fa1604",
@@ -7932,6 +7933,7 @@
      "νόμιμα": "e3e085184691",
      "νόσημα": "ee3fda9b80bd",
      "νῷν": "d09f317c9bb8",
+     "ξένους": "bc410fbee7d6",
      "ξηρά": "00720af155c0",
      "ξυλίνων": "df942e9a00a3",
      "ξύλον": "fff9179f545a",
@@ -7988,6 +7990,7 @@
      "οτιοῦν": "e9c170874093",
      "οτουοῦν": "1d73b45d388a",
      "οτῳοῦν": "fb8ac0408aef",
+     "ου": "75efe4b527ad",
      "ουδέν": "77da924559a3",
      "ουδέτερα": "a5262277a43f",
      "ουδέτερον": "86eba3ecb4aa",
@@ -8004,10 +8007,10 @@
      "οῖον": "713f1b384d4e",
      "οῖος": "f434c64cd956",
      "οῖς": "9fdbaf08615a",
-     "οῖσπερ": "a7c81f5d0b7f",
+     "οῖσπερ": "b9cd9f20b9be",
      "οῖόν": "7689e5660aa5",
      "οῦ": "4ac46be0abf6",
-     "οῦπερ": "13f0aad0d511",
+     "οῦπερ": "a62e36f4e621",
      "οῦσιν": "bb30a8f043b1",
      "πάθη": "e8d6fe5fe6ed",
      "πάθος": "cb84bd74120c",
@@ -8510,7 +8513,7 @@
      "όντοιν": "ea1ee2193206",
      "όντος": "aaf77feb2583",
      "όντων": "f0443a6a7bd0",
-     "όπερ": "2e8c8f38e676",
+     "όπερ": "5c2c79f04d60",
      "όργανα": "1dd6012d86cf",
      "όργανον": "4456556068de",
      "όρνιθας": "d7c1296382a9",
@@ -8533,17 +8536,17 @@
      "ώς": "ad06874435f3",
      "ῆ": "5f1ca94c6871",
      "ῆν": "f53b97acccd5",
-     "ῇ": "a50ed2dc080c",
+     "ῇ": "2f62030f355d",
      "ῇα": "f48946d15ae2",
-     "ῇπερ": "698baae36877",
+     "ῇπερ": "b255376ad25d",
      "ῖριν": "848b4dd3cbb4",
      "ῦς": "7cfc1f4eecd8",
      "ῶ": "6a7ef36d52ae",
      "ῶν": "cc6b6a6153c1",
-     "ῶνπερ": "644e83b69dea",
+     "ῶνπερ": "ef7a947f5c9a",
      "ῶτα": "aacabaf47e36",
      "ῷ": "df70617b7d53",
-     "ῷπερ": "21c322e4fc1e"
+     "ῷπερ": "0aa1c60d1cbd"
     },
     "idioms": {
      "142.1": "753eed48e495",
@@ -9283,7 +9286,7 @@
      "208.2": "2782e16845e4",
      "208.3": "cf14e8c11383",
      "208.4": "0120daf50cbb",
-     "208.5": "47a7719f2877",
+     "208.5": "2fc39b93f8fa",
      "209.1": "9159fd6bae11",
      "209.2": "84dd0371096c",
      "209.3": "3424aa7a3148",
@@ -9308,7 +9311,7 @@
      "144.3": "2b2e16b81d81",
      "144.4": "7c97bf720c72",
      "144.5": "aa89a85959fb",
-     "145.1": "d327a409e9ca",
+     "145.1": "335db55708c2",
      "145.2": "fb85b7f5bedd",
      "145.3": "53eefa813ccb",
      "145.4": "431e8ce2fd6d",
@@ -9326,7 +9329,7 @@
      "149.2": "2ee8ac207708",
      "149.3": "c95f4faef07d",
      "149.4": "a80de2548555",
-     "149.5": "690099ef3276",
+     "149.5": "1afd3925c033",
      "150.2": "a281ea2b8d47",
      "150.3": "40d56376d566",
      "150.4": "8667d7de123f",
@@ -9335,7 +9338,7 @@
      "151.3": "5c87c30c5908",
      "151.4": "3f46e5a4b63d",
      "151.5": "514db14ca49c",
-     "152.1": "2c96e53345f8",
+     "152.1": "6e6d72e4c72f",
      "152.2": "a57a65428a13",
      "152.4": "2ea0505aec7c",
      "153.1": "184382cb9be8",
@@ -9366,7 +9369,7 @@
      "160.1": "a5bb271fb656",
      "160.4": "14a88240d5fc",
      "160.5": "e7bed91bdd09",
-     "161.1": "1f7e700ff646",
+     "161.1": "f743160ca305",
      "161.4": "2b3a60ca9065",
      "161.5": "9936db976636",
      "162.1": "50346093109f",
@@ -9410,7 +9413,7 @@
      "171.3": "c3816b77872c",
      "171.4": "aa17d79b3752",
      "171.5": "57fe90b2c8a7",
-     "172.1": "68140497a397",
+     "172.1": "04be9bd89d68",
      "172.2": "1126a3174de7",
      "173.1": "489cadecffa0",
      "173.2": "8ed3aa419711",
@@ -9442,7 +9445,7 @@
      "180.3": "95bfc92361e6",
      "180.4": "8268177f2304",
      "180.5": "ac0001faef00",
-     "181.1": "69c95f1bcd32",
+     "181.1": "0de5b0cfbdfa",
      "181.2": "d82a19082089",
      "181.3": "65646a57586c",
      "181.4": "9161955eebb6",
@@ -9504,7 +9507,7 @@
      "196.4": "131e7db067d3",
      "196.5": "3ce0fd981e9f",
      "197.1": "850abae25035",
-     "197.2": "81522b15e64a",
+     "197.2": "4711259b61d7",
      "197.3": "d070cae04ad4",
      "197.5": "0b1da9f39095",
      "198.1": "af332b8182d4",
@@ -9571,14 +9574,14 @@
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
-    "paradigms": 1842,
+    "paradigms": 1843,
     "python3 tools/test_ptc.py": "whole corpus",
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "8ab82c3a",
+   "commit": "c429af2b",
    "data": {
-    "theaetetus.json": "cbcd7ee18111"
+    "theaetetus.json": "3d437874e31b"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/theaetetus/A11.log",
@@ -9598,7 +9601,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "61cbc2e7991c",
+   "log_sha": "ce56a455af3b",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -10750,7 +10753,7 @@
      "νόσος": "8e4d84e9ba43",
      "νύξ": "1aed07a3bdd9",
      "νώθεια": "901ebf489bf7",
-     "ξένος": "2c6cb21b7c0d",
+     "ξένος": "e5d1b758cbf8",
      "ξηρός": "cc7d8943b8f5",
      "ξύλινος": "9c8d1d5ec43c",
      "ξύλον": "95e23f7b5eca",
@@ -11880,6 +11883,7 @@
      "ὅς": "9a8d7ed3b86a",
      "ὅσιος": "73e428104944",
      "ὅσος": "8dcf5337380b",
+     "ὅσπερ": "f12919ed14ee",
      "ὅστις": "77bf97807059",
      "Ὁμήρειος": "9e5c270d1e1f",
      "Ὅμηρος": "a7b72af9cb15",

@@ -1894,7 +1894,7 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "bacf6373",
+   "commit": "c429af2b",
    "data": {
     "alcibiades.json": "a7ea272e7525"
    },
@@ -1907,7 +1907,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "17cd6d172a4d",
+   "log_sha": "85fb7be92236",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "f78bc4c24819"
    },
@@ -3267,7 +3267,7 @@
     "provenance": 10370,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "bacf6373",
+   "commit": "c429af2b",
    "data": {
     "alcibiades.json": "a7ea272e7525"
    },
@@ -3275,7 +3275,7 @@
    "evidence": "tools/stages/evidence/alcibiades/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -3289,7 +3289,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "9f70a3756a36",
+   "log_sha": "3c28a919d646",
    "rules": {
     "tools/review_log.tsv": "fef0fbe33ce8"
    },
@@ -3623,9 +3623,9 @@
      "135.5": "15f110cacbe6"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "442479 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n20522 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL gorgias: reading by AI shown for 0 words without proof, not shown for 60 (rerun tools/pro"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -3645,7 +3645,7 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 11974
    },
-   "commit": "bacf6373",
+   "commit": "c429af2b",
    "data": {
     "alcibiades.json": "a7ea272e7525"
    },
@@ -3663,7 +3663,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "03e063b84d86",
+   "log_sha": "d1f6672b24cc",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "b62fd03d39db",
@@ -4991,7 +4991,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "bacf6373",
+   "commit": "c429af2b",
    "data": {
     "alcibiades.json": "a7ea272e7525"
    },
@@ -5013,7 +5013,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "7c48a3b39843",
+   "log_sha": "49e18c61cd6f",
    "rules": {},
    "snapshot": {
     "gov": {
