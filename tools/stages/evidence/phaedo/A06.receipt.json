@@ -1,7 +1,7 @@
 {
- "commit": "8ab82c3a",
+ "commit": "a7ab1eee",
  "data": {
-  "phaedo.json": "eecc8f29d9c8"
+  "phaedo.json": "5044c29446ec"
  },
  "date": "2026-12-29",
  "items_sha": "135e77775b3c",
@@ -28,7 +28,8 @@
      "exit": 0,
      "expected": 22511,
      "key": "2a9b851918ff",
-     "log_sha": "fea9b451bbdf"
+     "log_sha": "fea9b451bbdf",
+     "reused": "disk"
     }
    },
    "program": "tools/morph_check.py",
@@ -39,7 +40,7 @@
      "sha": "b7ea961fbf5b"
     }
    },
-   "run_id": "de69a5a48fd9",
+   "run_id": "97621d6e53e2",
    "sources": {
     "morpheus": {
      "sha": "6d7057ed1d8f"
@@ -67,7 +68,7 @@
      "date": "2026-12-29",
      "exit": 0,
      "expected": 22511,
-     "key": "a36f7a892180",
+     "key": "7724fb057038",
      "log_sha": "eb645db597dc"
     }
    },
@@ -79,7 +80,7 @@
      "sha": "7b0e043e868a"
     }
    },
-   "run_id": "de69a5a48fd9",
+   "run_id": "97621d6e53e2",
    "sources": {
     "lemming_db": {
      "sha": "f6e8355b6363"
@@ -90,7 +91,7 @@
    }
   }
  ],
- "run_id": "de69a5a48fd9",
+ "run_id": "97621d6e53e2",
  "snapshot": {
   "cards": {
    "100.1": "57e8b8e35e00",

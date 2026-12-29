@@ -5513,11 +5513,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 18507
+    "syntax": 18512
    },
-   "commit": "8ab82c3a",
+   "commit": "a7ab1eee",
    "data": {
-    "sophist.json": "c1ada8db859c"
+    "sophist.json": "0823fc6c5968"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/sophist/A10.log",
@@ -5533,7 +5533,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "1920d7c67dd0",
+   "log_sha": "a804b5d614fa",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "42f6489d4b3d",
@@ -7430,7 +7430,7 @@
      "237.2": "76a64cb836ea",
      "237.3": "3bcc9b90b67f",
      "237.4": "cc11dd4f0946",
-     "237.5": "39fdfa1d28c4",
+     "237.5": "a8d134b1855b",
      "238.1": "e0d7004e11b8",
      "238.2": "b65cf16164d6",
      "238.4": "11163810d3f6",
@@ -7476,7 +7476,7 @@
      "247.5": "a5064a893a41",
      "248.1": "10cf59c35b06",
      "248.2": "d842f0777692",
-     "248.3": "b89187fe1fad",
+     "248.3": "ae87e11901fc",
      "248.4": "eb467a9fc214",
      "248.5": "47d00b13f2e9",
      "249.1": "73b9922b8f35",
@@ -7496,7 +7496,7 @@
      "253.1": "d91bc2f738eb",
      "253.2": "2c21ca8fdfa4",
      "253.3": "2f025e3463d5",
-     "253.4": "13d4513518dc",
+     "253.4": "610ebdf3d6ce",
      "253.5": "71a0c6ce2268",
      "254.2": "2d63ee8ba67c",
      "255.1": "2e2e729980f6",
@@ -7518,7 +7518,7 @@
      "259.1": "9899f31f3f2e",
      "259.2": "b4c615996162",
      "259.3": "ed1a51c3bdf6",
-     "259.4": "9912715cc6b9",
+     "259.4": "496563d1b504",
      "259.5": "66d8c8c3f8d3",
      "260.1": "f6f4787f40fe",
      "260.2": "635dcb440fe3",
@@ -9422,7 +9422,7 @@
    "checked": {
     "grammar": 262
    },
-   "commit": "8ab82c3a",
+   "commit": "a7ab1eee",
    "counts": {
     "accepted": 447,
     "fixed": 21,
@@ -9430,7 +9430,7 @@
     "unresolved": 0
    },
    "data": {
-    "sophist.json": "c1ada8db859c"
+    "sophist.json": "0823fc6c5968"
    },
    "date": "2026-12-29",
    "decisions_sha": "487d989bf514",
@@ -9476,7 +9476,7 @@
     }
    ],
    "receipt_sha": "945284d18f66",
-   "reports_confirmed": "2026-12-29T10:05:25",
+   "reports_confirmed": "2026-12-29T11:16:19",
    "rules": {
     "tools/token_fixes.tsv": "e8c07f602e8f"
    },

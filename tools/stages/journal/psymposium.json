@@ -5517,11 +5517,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 20084
+    "syntax": 20089
    },
-   "commit": "8ab82c3a",
+   "commit": "a7ab1eee",
    "data": {
-    "psymposium.json": "f475c5d02583"
+    "psymposium.json": "cae6f95f567f"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/psymposium/A10.log",
@@ -5537,7 +5537,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "7c7bae258b98",
+   "log_sha": "b5cf24509a58",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "dcf9214ef934",
@@ -7556,7 +7556,7 @@
      "176.4": "04f29d1ae4ff",
      "176.5": "f33f9e737a7f",
      "177.1": "428690929bd1",
-     "177.3": "783827f8945d",
+     "177.3": "c6ee43859eb6",
      "177.4": "250a9cf6e34e",
      "178.1": "62a632a0eba6",
      "178.2": "524e0e0037e6",
@@ -7615,7 +7615,7 @@
      "192.1": "1852bbfb1886",
      "192.3": "6944ec57f12b",
      "192.4": "1fd441fca168",
-     "192.5": "0e4dcdb5fd34",
+     "192.5": "57e02cea4473",
      "193.1": "8f1681caf453",
      "193.3": "31d8c74bca05",
      "193.4": "4bb3a86abe8a",
@@ -7679,14 +7679,14 @@
      "207.3": "d322d1b1d030",
      "208.1": "2ab9ba04ef2a",
      "208.2": "dad53fdb2f35",
-     "208.3": "00964bdf627e",
+     "208.3": "a9a5439ce170",
      "208.4": "95c50c2f5aba",
      "209.2": "e9bc09ce0157",
      "209.3": "7336bb8ef18d",
      "210.1": "1b7b886728d2",
      "210.3": "a1263b0cd779",
      "211.2": "ba6cf0fb20e6",
-     "211.3": "d7e1e988708f",
+     "211.3": "b818c1b1d95a",
      "211.4": "27eb5d25dd09",
      "212.1": "97317ec89b20",
      "212.2": "a34c60ff8aa4",
@@ -10061,7 +10061,7 @@
    "checked": {
     "grammar": 257
    },
-   "commit": "8ab82c3a",
+   "commit": "a7ab1eee",
    "counts": {
     "accepted": 356,
     "fixed": 18,
@@ -10069,7 +10069,7 @@
     "unresolved": 0
    },
    "data": {
-    "psymposium.json": "f475c5d02583"
+    "psymposium.json": "cae6f95f567f"
    },
    "date": "2026-12-29",
    "decisions_sha": "d13c4787f333",
@@ -10115,7 +10115,7 @@
     }
    ],
    "receipt_sha": "d24e66362a80",
-   "reports_confirmed": "2026-12-29T10:05:24",
+   "reports_confirmed": "2026-12-29T11:16:18",
    "rules": {
     "tools/token_fixes.tsv": "ec22702a7ae3"
    },

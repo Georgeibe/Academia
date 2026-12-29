@@ -25170,22 +25170,22 @@
     "provenance": 79759,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "8ab82c3a",
+   "commit": "a7ab1eee",
    "data": {
-    "cyropaedia-1.json": "6a5eb6525e9c",
-    "cyropaedia-2.json": "16283481a20b",
+    "cyropaedia-1.json": "fa43122aba39",
+    "cyropaedia-2.json": "3ede4ea7a107",
     "cyropaedia-3.json": "52194b4a9d33",
-    "cyropaedia-4.json": "1b70023fd22f",
+    "cyropaedia-4.json": "7086024b0672",
     "cyropaedia-5.json": "d6b98d3d5fd2",
     "cyropaedia-6.json": "7be87002ea18",
-    "cyropaedia-7.json": "0cbdfd5de198",
-    "cyropaedia-8.json": "e45fef040384"
+    "cyropaedia-7.json": "1a9a1baf9ce0",
+    "cyropaedia-8.json": "5472559edc25"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/cyropaedia/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -25199,7 +25199,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "053a07bc6198",
+   "log_sha": "06ea2607ad75",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -27847,7 +27847,7 @@
      "8:3.2": "4226cd0e5e49",
      "8:3.20": "163d870eb7e0",
      "8:3.21": "3c5a1e12633c",
-     "8:3.22": "931c8d095069",
+     "8:3.22": "1eff50dd643f",
      "8:3.23": "c8839d609e4b",
      "8:3.24": "9f71574fbcfe",
      "8:3.25": "027d836e192d",
@@ -28027,9 +28027,9 @@
      "8:8.9": "e742a2a3638d"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "442248 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n19919 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL cyropaedia-8: reading by AI shown for 0 words without proof, not shown for 28 (rerun tool"
   },
   "A10": {
    "algo": {
@@ -28047,18 +28047,18 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 92686
+    "syntax": 92716
    },
-   "commit": "8ab82c3a",
+   "commit": "a7ab1eee",
    "data": {
-    "cyropaedia-1.json": "6a5eb6525e9c",
-    "cyropaedia-2.json": "16283481a20b",
+    "cyropaedia-1.json": "fa43122aba39",
+    "cyropaedia-2.json": "3ede4ea7a107",
     "cyropaedia-3.json": "52194b4a9d33",
-    "cyropaedia-4.json": "1b70023fd22f",
+    "cyropaedia-4.json": "7086024b0672",
     "cyropaedia-5.json": "d6b98d3d5fd2",
     "cyropaedia-6.json": "7be87002ea18",
-    "cyropaedia-7.json": "0cbdfd5de198",
-    "cyropaedia-8.json": "e45fef040384"
+    "cyropaedia-7.json": "1a9a1baf9ce0",
+    "cyropaedia-8.json": "5472559edc25"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/cyropaedia/A10.log",
@@ -28074,7 +28074,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "29c3ec17085d",
+   "log_sha": "724127a2b5d3",
    "rules": {
     "tools/alt_context.tsv": "a65db862ec37",
     "tools/hortative.tsv": "c2087303c742",
@@ -38154,7 +38154,7 @@
      "1:1.4": "63985080e9a8",
      "1:1.5": "358ec201473e",
      "1:1.6": "34c4114e6019",
-     "1:2.1": "9b9257a7b11d",
+     "1:2.1": "99af7e9890e3",
      "1:2.10": "aca25db86697",
      "1:2.11": "da224dbd3df9",
      "1:2.12": "28dfc9ed6a85",
@@ -38238,7 +38238,7 @@
      "1:6.18": "37d7bf184912",
      "1:6.19": "b15a28006a68",
      "1:6.2": "3bcf6606ab40",
-     "1:6.20": "7d508ce1b8a7",
+     "1:6.20": "680da835af98",
      "1:6.21": "b096e4a98342",
      "1:6.22": "5f7300059068",
      "1:6.23": "a33543b2b9a4",
@@ -38255,7 +38255,7 @@
      "1:6.34": "0c64999c4ce7",
      "1:6.36": "240d20e4863f",
      "1:6.38": "deef13ecfddf",
-     "1:6.39": "4f549b1f3212",
+     "1:6.39": "7a2feb00de18",
      "1:6.4": "ed8d1a3a3f6b",
      "1:6.40": "2cd4152f315b",
      "1:6.41": "6fe6ff3dec52",
@@ -38266,7 +38266,7 @@
      "1:6.5": "ab72c4125df3",
      "1:6.6": "9ab756cf5899",
      "1:6.7": "9c24a2e244ff",
-     "1:6.8": "4767a8bd1d83",
+     "1:6.8": "22c7c070ac2a",
      "1:6.9": "6445c4bf8f84",
      "2:1.10": "85b1013a54e2",
      "2:1.11": "bacc87a65c98",
@@ -38295,7 +38295,7 @@
      "2:2.1": "5e2995644925",
      "2:2.10": "c8b4772d353d",
      "2:2.11": "cd46cd789632",
-     "2:2.12": "04f86bab29bf",
+     "2:2.12": "63d47ba473b9",
      "2:2.13": "5b9d45c630ec",
      "2:2.14": "c8c46aed3ded",
      "2:2.15": "6bcd7c1b3fe9",
@@ -38315,11 +38315,11 @@
      "2:2.30": "2deff90c2a21",
      "2:2.31": "2db640064cbb",
      "2:2.4": "34eb66826e2e",
-     "2:2.5": "2880042aa4a2",
+     "2:2.5": "1f1c9fc25172",
      "2:2.6": "6d712fe3d2aa",
      "2:2.7": "b344fc6cec46",
      "2:2.8": "8e3a24e466e3",
-     "2:3.10": "9346c4ae875d",
+     "2:3.10": "aea1faaff850",
      "2:3.12": "0d4829857db5",
      "2:3.14": "c2193400adc7",
      "2:3.15": "45b4eccb003f",
@@ -38348,7 +38348,7 @@
      "2:4.20": "7d1eba7902d6",
      "2:4.21": "09faffed025e",
      "2:4.22": "50023d7a617d",
-     "2:4.23": "36cdc5fa6967",
+     "2:4.23": "b72f3e2027f3",
      "2:4.25": "2c29b8a3839c",
      "2:4.26": "b6c62b619d5e",
      "2:4.27": "29ac0f4efcf6",
@@ -38538,8 +38538,8 @@
      "4:3.11": "03241e040e7a",
      "4:3.13": "3e2f819ddc48",
      "4:3.14": "24292fa372a1",
-     "4:3.16": "d717ef288a6e",
-     "4:3.17": "2c5e6ed05771",
+     "4:3.16": "e90e750afc42",
+     "4:3.17": "eb59ef9cb4fe",
      "4:3.19": "37788a7407c8",
      "4:3.2": "fd7e7efe6da9",
      "4:3.21": "8b256bb8e65d",
@@ -39009,7 +39009,7 @@
      "7:5.6": "f21a5e5c18c4",
      "7:5.60": "f07b9f10ca1d",
      "7:5.61": "c5df4e756bea",
-     "7:5.62": "579810022444",
+     "7:5.62": "7bbb52e6b3c9",
      "7:5.64": "8e1f0dda7876",
      "7:5.65": "c40e2b97d58e",
      "7:5.66": "956c2abc808a",
@@ -39053,7 +39053,7 @@
      "8:1.24": "17133d44f02b",
      "8:1.25": "586854d97784",
      "8:1.26": "899a8b5d31ec",
-     "8:1.27": "abf4e294f565",
+     "8:1.27": "6fc85cc6bc5a",
      "8:1.28": "4f439f1009f0",
      "8:1.29": "f88db00c3926",
      "8:1.3": "8538b068287c",
@@ -39081,7 +39081,7 @@
      "8:1.8": "b8f7d9684402",
      "8:1.9": "51f19b927420",
      "8:2.1": "efa7549bf4b3",
-     "8:2.10": "f90c7f6fc3c1",
+     "8:2.10": "9324c6341916",
      "8:2.11": "d400568118e7",
      "8:2.12": "49e6e926703d",
      "8:2.13": "c26903385bd9",
@@ -39110,7 +39110,7 @@
      "8:3.2": "80d00e7a46f4",
      "8:3.20": "60dfae954cda",
      "8:3.21": "5e8608b50945",
-     "8:3.22": "889aadad38b1",
+     "8:3.22": "92f82e537c9d",
      "8:3.23": "c0ba3c8b6136",
      "8:3.25": "6aa27d670308",
      "8:3.26": "753b9752fb0e",
@@ -39158,7 +39158,7 @@
      "8:4.36": "a0cb251d98bd",
      "8:4.4": "ce2ca326baeb",
      "8:4.5": "796d545b4bf0",
-     "8:4.6": "fb4d1364a081",
+     "8:4.6": "6841d3f7381d",
      "8:4.7": "0c70cb0336a8",
      "8:4.9": "675a03731f9d",
      "8:5.1": "f2b2101a4bca",
@@ -39220,9 +39220,9 @@
      "8:7.7": "593057f73f32",
      "8:7.9": "69d1bef6dfca",
      "8:8.10": "e7426ec49da4",
-     "8:8.11": "9709a8153fc3",
+     "8:8.11": "63a8ae3db47f",
      "8:8.12": "7825c0f367ad",
-     "8:8.13": "094aa00e24d0",
+     "8:8.13": "a6145890fa2b",
      "8:8.14": "1cf1aa0418df",
      "8:8.19": "f46d1886f8b5",
      "8:8.2": "3ce7394a66e9",
@@ -39234,7 +39234,7 @@
      "8:8.3": "f41e2ec047ce",
      "8:8.4": "01e4d92d6a93",
      "8:8.6": "cf231b6b6212",
-     "8:8.8": "2e9b48fb9efd",
+     "8:8.8": "473fcc06e9c9",
      "8:8.9": "d801a874050e"
     }
    },
@@ -53619,7 +53619,7 @@
    "checked": {
     "grammar": 1409
    },
-   "commit": "8ab82c3a",
+   "commit": "a7ab1eee",
    "counts": {
     "accepted": 1517,
     "fixed": 81,
@@ -53627,14 +53627,14 @@
     "unresolved": 0
    },
    "data": {
-    "cyropaedia-1.json": "6a5eb6525e9c",
-    "cyropaedia-2.json": "16283481a20b",
+    "cyropaedia-1.json": "fa43122aba39",
+    "cyropaedia-2.json": "3ede4ea7a107",
     "cyropaedia-3.json": "52194b4a9d33",
-    "cyropaedia-4.json": "1b70023fd22f",
+    "cyropaedia-4.json": "7086024b0672",
     "cyropaedia-5.json": "d6b98d3d5fd2",
     "cyropaedia-6.json": "7be87002ea18",
-    "cyropaedia-7.json": "0cbdfd5de198",
-    "cyropaedia-8.json": "e45fef040384"
+    "cyropaedia-7.json": "1a9a1baf9ce0",
+    "cyropaedia-8.json": "5472559edc25"
    },
    "date": "2026-12-29",
    "decisions_sha": "b8f073ab4b8d",
@@ -53778,7 +53778,7 @@
     }
    ],
    "receipt_sha": "5b77bb699b30",
-   "reports_confirmed": "2026-12-29T10:05:27",
+   "reports_confirmed": "2026-12-29T11:16:20",
    "rules": {
     "tools/token_fixes.tsv": "3f9e1509eff0"
    },

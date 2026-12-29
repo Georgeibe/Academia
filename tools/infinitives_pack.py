@@ -156,7 +156,7 @@ def told(DIR):
 def pack(DIR, books):
     """the sheets; the false marks are drawn by chance, and a draw by which they could be known without reading is thrown away for the next one (29 December 2026: the draw follows the data, one correction of a card can upset it)"""
     import contextlib, io
-    for seed in range(200, 212):
+    for seed in range(200, 240):
         with contextlib.redirect_stdout(io.StringIO()) as o: draw(DIR, books, seed)
         if not told(DIR): break
     print(o.getvalue(), end='')
