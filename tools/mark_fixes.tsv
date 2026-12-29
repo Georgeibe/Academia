@@ -1973,8 +1973,9 @@ cyropaedia-5	2.12	add	perc	καθημένους	τοιούτους ἄνδρας
 cyropaedia-5	2.13	drop	aci	γενέσθαι	σε#1 παῖδά	αἰτήσωμαι	σε is the person asked; the subject of γενέσθαι is τινὰ (cards read by two AI readers and a third where they differ, 24 December 2026)
 cyropaedia-5	2.13	add	aci	γενέσθαι	τινὰ παῖδά	-	ask you that one of these become my son (cards read by two AI readers and a third where they differ, 24 December 2026)
 cyropaedia-5	2.15	add	aci	εἶναι	στρώματα#1	οἴει	πότερον οἴει σοὶ εἶναι πλείω στρώματα (cards read by two AI readers and a third where they differ, 24 December 2026)
-cyropaedia-5	2.19	drop	aci	εἶναι#2	εὐωχίαν τοὺς μέλλοντας	νομίζειν	the subject is τοῦτο; μέλλοντας is the object of παρασκευάζειν (cards read by two AI readers and a third where they differ, 24 December 2026)
-cyropaedia-5	2.19	add	aci	εἶναι#2	τοῦτο εὐωχίαν	-	τοῦτο νομίζειν ἡδίστην εὐωχίαν εἶναι (cards read by two AI readers and a third where they differ, 24 December 2026)
+cyropaedia-5	2.19	drop	aci	εἶναι#1			the mark belongs to εἶναι#2; control reading, AI, 29 December 2026
+cyropaedia-5	2.19	drop	aci	εἶναι#2			the subject is τοῦτο; μέλλοντας is the object of παρασκευάζειν (cards read by two AI readers and a third where they differ, 24 December 2026)
+cyropaedia-5	2.19	add	aci	εἶναι#2	τοῦτο ἡδίστην εὐωχίαν	νομίζειν	the attribute of the predicate, the governing word; control reading, AI, 29 December 2026
 cyropaedia-5	2.22	add	obl_opt	εἴη	εἴ	ἐπεσκοπεῖτο	indirect question after ἐπεσκοπεῖτο (cards read by two AI readers and a third where they differ, 24 December 2026)
 cyropaedia-5	2.23	add	aci	εἰδέναι	τούτους	-	τούτους γὰρ ἐνόμιζεν εἰδέναι (cards read by two AI readers and a third where they differ, 24 December 2026)
 cyropaedia-5	2.24	add	acc_abs	μέλον	-	-	ὡς ... καὶ μέλον αὐτοῖς: impersonal accusative absolute (cards read by two AI readers and a third where they differ, 24 December 2026)
@@ -8035,7 +8036,6 @@ theaetetus	181.1	add	nci	λέγειν	οἱ#2 στασιῶται	δοκῶσι	
 theaetetus	197.2	drop	aci	εἶναι			the mark comes back with the right words
 theaetetus	197.2	add	aci	εἶναι	ἕξιν αὐτὸ	φασὶν	the words of the mark are the subject with its article and attributes and the predicate, no dependent genitive, object or conjunction (15, 14); read by two AI readers apart, 29 December 2026
 phaedrus	267.2	drop	aci	γενέσθαι			the mark comes back with the right words
-cyropaedia-5	2.19	add	aci	εἶναι#1	τοῦτο ἡδίστην εὐωχίαν	νομίζειν	the attribute of the predicate, the governing word; control reading, AI, 29 December 2026
 anabasis-4	3.27	drop	perc	φαινομένους			the mark comes back with the right words
 anabasis-4	3.27	add	perc	φαινομένους	τοὺς#1 ὀπισθοφύλακας ὀλίγους	ἑώρων	joined to ψιλουμένους with the same subject, its predicate ὀλίγους; control reading, AI, 29 December 2026
 gorgias	493.4	drop	aci	μετατίθεσθαι			πείθω with the person as its object has no aci (15, 14); control reading, AI, 29 December 2026
