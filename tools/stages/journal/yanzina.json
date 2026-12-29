@@ -253,9 +253,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "c429af2b",
+   "commit": "0bd21756",
    "data": {
-    "yanzina.json": "c15109a5e87f"
+    "yanzina.json": "0d24d580f1e7"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/yanzina/A07.log",
@@ -266,7 +266,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "85fb7be92236",
+   "log_sha": "dba2fe6b2df7",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "a07ff96f91a3"
    },
@@ -303,7 +303,7 @@
      "2.14": "aaec84382665",
      "2.16": "dfbb137800b7",
      "2.17": "cdac23c8e727",
-     "2.18": "97be5ac63315",
+     "2.18": "8c6e94291643",
      "2.2": "ba301ddfe815",
      "2.21": "9b72c5752cd9",
      "2.22": "a47c7aee25a9",
@@ -1348,9 +1348,9 @@
     "provenance": 2016,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "c429af2b",
+   "commit": "0bd21756",
    "data": {
-    "yanzina.json": "c15109a5e87f"
+    "yanzina.json": "0d24d580f1e7"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/yanzina/A09.log",
@@ -1370,7 +1370,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "23a40414dba7",
+   "log_sha": "0243f0dbe56e",
    "rules": {
     "tools/review_log.tsv": "2fdbf0b17f33"
    },
@@ -1407,7 +1407,7 @@
      "2.14": "aaec84382665",
      "2.16": "dfbb137800b7",
      "2.17": "cdac23c8e727",
-     "2.18": "97be5ac63315",
+     "2.18": "8c6e94291643",
      "2.2": "ba301ddfe815",
      "2.21": "9b72c5752cd9",
      "2.22": "a47c7aee25a9",
@@ -3292,21 +3292,21 @@
    "checked": {
     "grammar": 213
    },
-   "commit": "bacf6373",
+   "commit": "0bd21756",
    "counts": {
-    "accepted": 21,
+    "accepted": 22,
     "fixed": 0,
-    "found": 21,
+    "found": 22,
     "unresolved": 0
    },
    "data": {
-    "yanzina.json": "c15109a5e87f"
+    "yanzina.json": "0d24d580f1e7"
    },
    "date": "2026-12-29",
-   "decisions_sha": "51ca974d6641",
+   "decisions_sha": "d5ee023a714d",
    "evidence": "tools/stages/evidence/yanzina/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "592bcfd1bfe2",
+   "items_sha": "5788e4633999",
    "mode": "delta",
    "producers": [
     {
@@ -3341,14 +3341,14 @@
        "sha": "4fb44408c67d"
       }
      },
-     "run_id": "6bcf9a8eafea",
+     "run_id": "4aaf211e0be8",
      "sources": {}
     }
    ],
-   "receipt_sha": "872d4543ce15",
-   "reports_confirmed": "2026-12-29T14:51:12",
+   "receipt_sha": "1d96fc67518c",
+   "reports_confirmed": "2026-12-29T20:15:16",
    "rules": {
-    "tools/token_fixes.tsv": "6c3cbaeb83ab"
+    "tools/token_fixes.tsv": "511cd142f7ec"
    },
    "snapshot": {
     "cards": {
@@ -3383,7 +3383,7 @@
      "2.14": "aaec84382665",
      "2.16": "dfbb137800b7",
      "2.17": "cdac23c8e727",
-     "2.18": "97be5ac63315",
+     "2.18": "8c6e94291643",
      "2.2": "ba301ddfe815",
      "2.21": "9b72c5752cd9",
      "2.22": "a47c7aee25a9",

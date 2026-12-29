@@ -1043,23 +1043,23 @@
     "lemming": 5201,
     "morpheus": 5201
    },
-   "commit": "bacf6373",
+   "commit": "0bd21756",
    "counts": {
-    "accepted": 252,
+    "accepted": 256,
     "fixed": 2,
-    "found": 254,
+    "found": 258,
     "unresolved": 0
    },
    "data": {
-    "euthyphro.json": "cc001bed6e49"
+    "euthyphro.json": "abb305a423eb"
    },
    "date": "2026-12-29",
-   "decisions_sha": "fda2a3e73056",
+   "decisions_sha": "9a94d1a22c2d",
    "evidence": "tools/stages/evidence/euthyphro/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "b744dc6aecc0",
+   "items_sha": "050d2e4491d7",
    "mode": "delta",
    "producers": [
     {
@@ -1082,7 +1082,7 @@
        "date": "2026-12-29",
        "exit": 0,
        "expected": 5201,
-       "key": "526ebae21d19",
+       "key": "75fa7c622262",
        "log_sha": "cd1db524acf7",
        "reused": "disk"
       }
@@ -1092,10 +1092,10 @@
      "reports": {
       "euthyphro": {
        "path": "/tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/morph.tsv",
-       "sha": "e3310cf244d8"
+       "sha": "4b9a840ea714"
       }
      },
-     "run_id": "730c92f2b4cb",
+     "run_id": "8640a22f87c4",
      "sources": {
       "morpheus": {
        "sha": "6d7057ed1d8f"
@@ -1110,7 +1110,7 @@
      "error": "",
      "exit": 0,
      "expected": 5201,
-     "found": 55,
+     "found": 44,
      "imports": {
       "tools/eval/lemming_six.py": "4cfdb9b700de",
       "tools/safe_store.py": "41f46c54b504"
@@ -1123,8 +1123,8 @@
        "date": "2026-12-29",
        "exit": 0,
        "expected": 5201,
-       "key": "387729246eb1",
-       "log_sha": "bc0c65872470",
+       "key": "53261d1cfd52",
+       "log_sha": "c906ebf38ea4",
        "reused": "disk"
       }
      },
@@ -1133,10 +1133,10 @@
      "reports": {
       "euthyphro": {
        "path": "/tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/lem_flagged.tsv",
-       "sha": "32d17c01a9fa"
+       "sha": "212bc31710c9"
       }
      },
-     "run_id": "730c92f2b4cb",
+     "run_id": "8640a22f87c4",
      "sources": {
       "lemming_db": {
        "sha": "f6e8355b6363"
@@ -1147,18 +1147,18 @@
      }
     }
    ],
-   "receipt_sha": "2d19a488542c",
-   "reports_confirmed": "2026-12-29T14:50:23",
+   "receipt_sha": "844b0d3d7474",
+   "reports_confirmed": "2026-12-29T20:14:35",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "0a2ae37fad35"
+    "tools/token_fixes.tsv": "3f2e365bc438"
    },
    "snapshot": {
     "cards": {
      "10.1": "2480fdcb1634",
-     "10.2": "327f91f24ec9",
-     "10.3": "36edc1cf7438",
-     "10.4": "31d58ed4fee7",
+     "10.2": "51fe12b7d13d",
+     "10.3": "14783cac9b82",
+     "10.4": "9b437b57dcc0",
      "10.5": "f8e6903895ea",
      "11.1": "6f6359492dfb",
      "11.2": "ecbe2d930aa2",
@@ -1169,8 +1169,8 @@
      "12.2": "46ff51dd4819",
      "12.3": "fd0da17a73d8",
      "12.4": "6b4a842fc9a3",
-     "12.5": "2593daf3b30f",
-     "13.1": "e42fd0f23d28",
+     "12.5": "20630ed9f739",
+     "13.1": "e6316a4ef315",
      "13.2": "b41007406bc1",
      "13.3": "bb9cb6def929",
      "13.4": "944481911332",
@@ -1181,11 +1181,11 @@
      "14.4": "4c75ba8fb9f1",
      "14.5": "f45b0f515152",
      "15.1": "9d56e2b6e1e2",
-     "15.2": "af6193f3681e",
+     "15.2": "e6505acb9ae1",
      "15.3": "8bd9ebacbf36",
      "15.4": "22a971cb443d",
      "15.5": "f7ad4863457b",
-     "16.1": "946445a8abe6",
+     "16.1": "da4a57d2f1dd",
      "2.1": "33d75e3eafce",
      "2.2": "534ad0f6b26b",
      "2.3": "b7062d89ec21",
@@ -1199,9 +1199,9 @@
      "4.2": "9987e921e5eb",
      "4.3": "24ec38aef78d",
      "4.4": "3b77fec59c91",
-     "4.5": "d5f97c8b6ef2",
+     "4.5": "155389fdbbd6",
      "5.1": "cb7056cf653a",
-     "5.2": "0ae0610019df",
+     "5.2": "cc55c91150ef",
      "5.3": "c9be94a4a791",
      "5.4": "d80e55a7b9ec",
      "5.5": "f45461776dec",
@@ -1217,7 +1217,7 @@
      "7.5": "97f99c515ed6",
      "8.1": "4415c6637e06",
      "8.2": "f782140e7779",
-     "8.3": "c38a6039ae09",
+     "8.3": "6e1981522fd0",
      "8.4": "20b4a2b9b3cc",
      "8.5": "96b0176bb695",
      "9.1": "3671f015d3f8",
@@ -1242,9 +1242,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "c429af2b",
+   "commit": "0bd21756",
    "data": {
-    "euthyphro.json": "cc001bed6e49"
+    "euthyphro.json": "abb305a423eb"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/euthyphro/A07.log",
@@ -1255,16 +1255,16 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "85fb7be92236",
+   "log_sha": "2848e7518863",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "f15e1a32d1bb"
    },
    "snapshot": {
     "cards": {
      "10.1": "2480fdcb1634",
-     "10.2": "327f91f24ec9",
-     "10.3": "36edc1cf7438",
-     "10.4": "31d58ed4fee7",
+     "10.2": "51fe12b7d13d",
+     "10.3": "14783cac9b82",
+     "10.4": "9b437b57dcc0",
      "10.5": "f8e6903895ea",
      "11.1": "6f6359492dfb",
      "11.2": "ecbe2d930aa2",
@@ -1275,8 +1275,8 @@
      "12.2": "46ff51dd4819",
      "12.3": "fd0da17a73d8",
      "12.4": "6b4a842fc9a3",
-     "12.5": "2593daf3b30f",
-     "13.1": "e42fd0f23d28",
+     "12.5": "20630ed9f739",
+     "13.1": "e6316a4ef315",
      "13.2": "b41007406bc1",
      "13.3": "bb9cb6def929",
      "13.4": "944481911332",
@@ -1287,11 +1287,11 @@
      "14.4": "4c75ba8fb9f1",
      "14.5": "f45b0f515152",
      "15.1": "9d56e2b6e1e2",
-     "15.2": "af6193f3681e",
+     "15.2": "e6505acb9ae1",
      "15.3": "8bd9ebacbf36",
      "15.4": "22a971cb443d",
      "15.5": "f7ad4863457b",
-     "16.1": "946445a8abe6",
+     "16.1": "da4a57d2f1dd",
      "2.1": "33d75e3eafce",
      "2.2": "534ad0f6b26b",
      "2.3": "b7062d89ec21",
@@ -1305,9 +1305,9 @@
      "4.2": "9987e921e5eb",
      "4.3": "24ec38aef78d",
      "4.4": "3b77fec59c91",
-     "4.5": "d5f97c8b6ef2",
+     "4.5": "155389fdbbd6",
      "5.1": "cb7056cf653a",
-     "5.2": "0ae0610019df",
+     "5.2": "cc55c91150ef",
      "5.3": "c9be94a4a791",
      "5.4": "d80e55a7b9ec",
      "5.5": "f45461776dec",
@@ -1323,7 +1323,7 @@
      "7.5": "97f99c515ed6",
      "8.1": "4415c6637e06",
      "8.2": "f782140e7779",
-     "8.3": "c38a6039ae09",
+     "8.3": "6e1981522fd0",
      "8.4": "20b4a2b9b3cc",
      "8.5": "96b0176bb695",
      "9.1": "3671f015d3f8",
@@ -2075,9 +2075,9 @@
     "provenance": 5201,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "c429af2b",
+   "commit": "0bd21756",
    "data": {
-    "euthyphro.json": "cc001bed6e49"
+    "euthyphro.json": "abb305a423eb"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/euthyphro/A09.log",
@@ -2097,16 +2097,16 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "881c4cb7d6c4",
+   "log_sha": "3cc468258a1a",
    "rules": {
     "tools/review_log.tsv": "d28386344fa9"
    },
    "snapshot": {
     "cards": {
      "10.1": "2480fdcb1634",
-     "10.2": "327f91f24ec9",
-     "10.3": "36edc1cf7438",
-     "10.4": "31d58ed4fee7",
+     "10.2": "51fe12b7d13d",
+     "10.3": "14783cac9b82",
+     "10.4": "9b437b57dcc0",
      "10.5": "f8e6903895ea",
      "11.1": "6f6359492dfb",
      "11.2": "ecbe2d930aa2",
@@ -2117,8 +2117,8 @@
      "12.2": "46ff51dd4819",
      "12.3": "fd0da17a73d8",
      "12.4": "6b4a842fc9a3",
-     "12.5": "2593daf3b30f",
-     "13.1": "e42fd0f23d28",
+     "12.5": "20630ed9f739",
+     "13.1": "e6316a4ef315",
      "13.2": "b41007406bc1",
      "13.3": "bb9cb6def929",
      "13.4": "944481911332",
@@ -2129,11 +2129,11 @@
      "14.4": "4c75ba8fb9f1",
      "14.5": "f45b0f515152",
      "15.1": "9d56e2b6e1e2",
-     "15.2": "af6193f3681e",
+     "15.2": "e6505acb9ae1",
      "15.3": "8bd9ebacbf36",
      "15.4": "22a971cb443d",
      "15.5": "f7ad4863457b",
-     "16.1": "946445a8abe6",
+     "16.1": "da4a57d2f1dd",
      "2.1": "33d75e3eafce",
      "2.2": "534ad0f6b26b",
      "2.3": "b7062d89ec21",
@@ -2147,9 +2147,9 @@
      "4.2": "9987e921e5eb",
      "4.3": "24ec38aef78d",
      "4.4": "3b77fec59c91",
-     "4.5": "d5f97c8b6ef2",
+     "4.5": "155389fdbbd6",
      "5.1": "cb7056cf653a",
-     "5.2": "0ae0610019df",
+     "5.2": "cc55c91150ef",
      "5.3": "c9be94a4a791",
      "5.4": "d80e55a7b9ec",
      "5.5": "f45461776dec",
@@ -2165,7 +2165,7 @@
      "7.5": "97f99c515ed6",
      "8.1": "4415c6637e06",
      "8.2": "f782140e7779",
-     "8.3": "c38a6039ae09",
+     "8.3": "6e1981522fd0",
      "8.4": "20b4a2b9b3cc",
      "8.5": "96b0176bb695",
      "9.1": "3671f015d3f8",
@@ -3837,21 +3837,21 @@
    "checked": {
     "grammar": 70
    },
-   "commit": "bacf6373",
+   "commit": "0bd21756",
    "counts": {
-    "accepted": 73,
+    "accepted": 83,
     "fixed": 2,
-    "found": 75,
+    "found": 85,
     "unresolved": 0
    },
    "data": {
-    "euthyphro.json": "cc001bed6e49"
+    "euthyphro.json": "abb305a423eb"
    },
    "date": "2026-12-29",
-   "decisions_sha": "eba6022d6261",
+   "decisions_sha": "56b351449df1",
    "evidence": "tools/stages/evidence/euthyphro/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "24329001f3ff",
+   "items_sha": "6a8610990f57",
    "mode": "delta",
    "producers": [
     {
@@ -3886,21 +3886,21 @@
        "sha": "feb169419155"
       }
      },
-     "run_id": "ffef6c1789e6",
+     "run_id": "4bf32b997f55",
      "sources": {}
     }
    ],
-   "receipt_sha": "afd114bce393",
-   "reports_confirmed": "2026-12-29T14:50:24",
+   "receipt_sha": "31971564ec4c",
+   "reports_confirmed": "2026-12-29T20:14:36",
    "rules": {
-    "tools/token_fixes.tsv": "0a2ae37fad35"
+    "tools/token_fixes.tsv": "3f2e365bc438"
    },
    "snapshot": {
     "cards": {
      "10.1": "2480fdcb1634",
-     "10.2": "327f91f24ec9",
-     "10.3": "36edc1cf7438",
-     "10.4": "31d58ed4fee7",
+     "10.2": "51fe12b7d13d",
+     "10.3": "14783cac9b82",
+     "10.4": "9b437b57dcc0",
      "10.5": "f8e6903895ea",
      "11.1": "6f6359492dfb",
      "11.2": "ecbe2d930aa2",
@@ -3911,8 +3911,8 @@
      "12.2": "46ff51dd4819",
      "12.3": "fd0da17a73d8",
      "12.4": "6b4a842fc9a3",
-     "12.5": "2593daf3b30f",
-     "13.1": "e42fd0f23d28",
+     "12.5": "20630ed9f739",
+     "13.1": "e6316a4ef315",
      "13.2": "b41007406bc1",
      "13.3": "bb9cb6def929",
      "13.4": "944481911332",
@@ -3923,11 +3923,11 @@
      "14.4": "4c75ba8fb9f1",
      "14.5": "f45b0f515152",
      "15.1": "9d56e2b6e1e2",
-     "15.2": "af6193f3681e",
+     "15.2": "e6505acb9ae1",
      "15.3": "8bd9ebacbf36",
      "15.4": "22a971cb443d",
      "15.5": "f7ad4863457b",
-     "16.1": "946445a8abe6",
+     "16.1": "da4a57d2f1dd",
      "2.1": "33d75e3eafce",
      "2.2": "534ad0f6b26b",
      "2.3": "b7062d89ec21",
@@ -3941,9 +3941,9 @@
      "4.2": "9987e921e5eb",
      "4.3": "24ec38aef78d",
      "4.4": "3b77fec59c91",
-     "4.5": "d5f97c8b6ef2",
+     "4.5": "155389fdbbd6",
      "5.1": "cb7056cf653a",
-     "5.2": "0ae0610019df",
+     "5.2": "cc55c91150ef",
      "5.3": "c9be94a4a791",
      "5.4": "d80e55a7b9ec",
      "5.5": "f45461776dec",
@@ -3959,7 +3959,7 @@
      "7.5": "97f99c515ed6",
      "8.1": "4415c6637e06",
      "8.2": "f782140e7779",
-     "8.3": "c38a6039ae09",
+     "8.3": "6e1981522fd0",
      "8.4": "20b4a2b9b3cc",
      "8.5": "96b0176bb695",
      "9.1": "3671f015d3f8",

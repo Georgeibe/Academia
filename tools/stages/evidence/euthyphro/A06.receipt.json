@@ -1,10 +1,10 @@
 {
- "commit": "bacf6373",
+ "commit": "0bd21756",
  "data": {
-  "euthyphro.json": "cc001bed6e49"
+  "euthyphro.json": "abb305a423eb"
  },
  "date": "2026-12-29",
- "items_sha": "b744dc6aecc0",
+ "items_sha": "050d2e4491d7",
  "mode": "delta",
  "producers": [
   {
@@ -27,7 +27,7 @@
      "date": "2026-12-29",
      "exit": 0,
      "expected": 5201,
-     "key": "526ebae21d19",
+     "key": "75fa7c622262",
      "log_sha": "cd1db524acf7",
      "reused": "disk"
     }
@@ -37,10 +37,10 @@
    "reports": {
     "euthyphro": {
      "path": "/tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/morph.tsv",
-     "sha": "e3310cf244d8"
+     "sha": "4b9a840ea714"
     }
    },
-   "run_id": "730c92f2b4cb",
+   "run_id": "8640a22f87c4",
    "sources": {
     "morpheus": {
      "sha": "6d7057ed1d8f"
@@ -55,7 +55,7 @@
    "error": "",
    "exit": 0,
    "expected": 5201,
-   "found": 55,
+   "found": 44,
    "imports": {
     "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/safe_store.py": "41f46c54b504"
@@ -68,8 +68,8 @@
      "date": "2026-12-29",
      "exit": 0,
      "expected": 5201,
-     "key": "387729246eb1",
-     "log_sha": "bc0c65872470",
+     "key": "53261d1cfd52",
+     "log_sha": "c906ebf38ea4",
      "reused": "disk"
     }
    },
@@ -78,10 +78,10 @@
    "reports": {
     "euthyphro": {
      "path": "/tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/lem_flagged.tsv",
-     "sha": "32d17c01a9fa"
+     "sha": "212bc31710c9"
     }
    },
-   "run_id": "730c92f2b4cb",
+   "run_id": "8640a22f87c4",
    "sources": {
     "lemming_db": {
      "sha": "f6e8355b6363"
@@ -92,13 +92,13 @@
    }
   }
  ],
- "run_id": "730c92f2b4cb",
+ "run_id": "8640a22f87c4",
  "snapshot": {
   "cards": {
    "10.1": "2480fdcb1634",
-   "10.2": "327f91f24ec9",
-   "10.3": "36edc1cf7438",
-   "10.4": "31d58ed4fee7",
+   "10.2": "51fe12b7d13d",
+   "10.3": "14783cac9b82",
+   "10.4": "9b437b57dcc0",
    "10.5": "f8e6903895ea",
    "11.1": "6f6359492dfb",
    "11.2": "ecbe2d930aa2",
@@ -109,8 +109,8 @@
    "12.2": "46ff51dd4819",
    "12.3": "fd0da17a73d8",
    "12.4": "6b4a842fc9a3",
-   "12.5": "2593daf3b30f",
-   "13.1": "e42fd0f23d28",
+   "12.5": "20630ed9f739",
+   "13.1": "e6316a4ef315",
    "13.2": "b41007406bc1",
    "13.3": "bb9cb6def929",
    "13.4": "944481911332",
@@ -121,11 +121,11 @@
    "14.4": "4c75ba8fb9f1",
    "14.5": "f45b0f515152",
    "15.1": "9d56e2b6e1e2",
-   "15.2": "af6193f3681e",
+   "15.2": "e6505acb9ae1",
    "15.3": "8bd9ebacbf36",
    "15.4": "22a971cb443d",
    "15.5": "f7ad4863457b",
-   "16.1": "946445a8abe6",
+   "16.1": "da4a57d2f1dd",
    "2.1": "33d75e3eafce",
    "2.2": "534ad0f6b26b",
    "2.3": "b7062d89ec21",
@@ -139,9 +139,9 @@
    "4.2": "9987e921e5eb",
    "4.3": "24ec38aef78d",
    "4.4": "3b77fec59c91",
-   "4.5": "d5f97c8b6ef2",
+   "4.5": "155389fdbbd6",
    "5.1": "cb7056cf653a",
-   "5.2": "0ae0610019df",
+   "5.2": "cc55c91150ef",
    "5.3": "c9be94a4a791",
    "5.4": "d80e55a7b9ec",
    "5.5": "f45461776dec",
@@ -157,7 +157,7 @@
    "7.5": "97f99c515ed6",
    "8.1": "4415c6637e06",
    "8.2": "f782140e7779",
-   "8.3": "c38a6039ae09",
+   "8.3": "6e1981522fd0",
    "8.4": "20b4a2b9b3cc",
    "8.5": "96b0176bb695",
    "9.1": "3671f015d3f8",

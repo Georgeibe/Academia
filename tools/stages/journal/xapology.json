@@ -735,9 +735,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "c429af2b",
+   "commit": "0bd21756",
    "data": {
-    "xapology.json": "494831b49638"
+    "xapology.json": "4f2332323e6a"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/xapology/A07.log",
@@ -748,7 +748,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "85fb7be92236",
+   "log_sha": "dba2fe6b2df7",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "30d6efb943b0"
    },
@@ -772,7 +772,7 @@
      "1.23": "a59224bbbcd1",
      "1.24": "a37c9b847db8",
      "1.25": "2a8e2029ee42",
-     "1.26": "3cbae9a3773b",
+     "1.26": "4082c4376a8f",
      "1.27": "65136d892417",
      "1.28": "21425317e23d",
      "1.29": "012cee630668",
@@ -785,7 +785,7 @@
      "1.4": "c681c66541f0",
      "1.5": "16c336b0740c",
      "1.6": "07bc31f86409",
-     "1.7": "6bdaeb8a158f",
+     "1.7": "67022791b4bb",
      "1.8": "cc106d956fb8",
      "1.9": "617d2fd9ad73"
     }
@@ -1421,9 +1421,9 @@
     "provenance": 2029,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "c429af2b",
+   "commit": "0bd21756",
    "data": {
-    "xapology.json": "494831b49638"
+    "xapology.json": "4f2332323e6a"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/xapology/A09.log",
@@ -1443,7 +1443,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "87a3b2c42330",
+   "log_sha": "0fd030117f4b",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -1467,7 +1467,7 @@
      "1.23": "a59224bbbcd1",
      "1.24": "a37c9b847db8",
      "1.25": "2a8e2029ee42",
-     "1.26": "3cbae9a3773b",
+     "1.26": "4082c4376a8f",
      "1.27": "65136d892417",
      "1.28": "21425317e23d",
      "1.29": "012cee630668",
@@ -1480,7 +1480,7 @@
      "1.4": "c681c66541f0",
      "1.5": "16c336b0740c",
      "1.6": "07bc31f86409",
-     "1.7": "6bdaeb8a158f",
+     "1.7": "67022791b4bb",
      "1.8": "cc106d956fb8",
      "1.9": "617d2fd9ad73"
     },
@@ -1503,7 +1503,7 @@
      "1.23": "e9f85ced4d75",
      "1.24": "c6f394c874e1",
      "1.25": "33c549deb399",
-     "1.26": "bcc8698b34ef",
+     "1.26": "4da060ad13c4",
      "1.27": "6ddca003c851",
      "1.28": "dbfe6f4772dc",
      "1.29": "84e1b0c2adf4",
@@ -1516,7 +1516,7 @@
      "1.4": "17c6b66c5edf",
      "1.5": "0a9cc57a0d7d",
      "1.6": "0c481d169925",
-     "1.7": "67637afc99af",
+     "1.7": "c3687fc97ff8",
      "1.8": "dda35982468d",
      "1.9": "96a378fd9099"
     }
@@ -2690,21 +2690,21 @@
    "checked": {
     "grammar": 34
    },
-   "commit": "bacf6373",
+   "commit": "0bd21756",
    "counts": {
-    "accepted": 17,
+    "accepted": 19,
     "fixed": 8,
-    "found": 25,
+    "found": 27,
     "unresolved": 0
    },
    "data": {
-    "xapology.json": "494831b49638"
+    "xapology.json": "4f2332323e6a"
    },
    "date": "2026-12-29",
-   "decisions_sha": "3e115d10c0ef",
+   "decisions_sha": "8cba8256afa8",
    "evidence": "tools/stages/evidence/xapology/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "980cf864ac71",
+   "items_sha": "7bef13ebf376",
    "mode": "delta",
    "producers": [
     {
@@ -2739,14 +2739,14 @@
        "sha": "a29d8cd16bf3"
       }
      },
-     "run_id": "f080314323a0",
+     "run_id": "565741996237",
      "sources": {}
     }
    ],
-   "receipt_sha": "ed7b33cc3a37",
-   "reports_confirmed": "2026-12-29T14:51:05",
+   "receipt_sha": "e7185b3c7d19",
+   "reports_confirmed": "2026-12-29T20:15:09",
    "rules": {
-    "tools/token_fixes.tsv": "9001a8158056"
+    "tools/token_fixes.tsv": "d9038cf9365c"
    },
    "snapshot": {
     "cards": {
@@ -2768,7 +2768,7 @@
      "1.23": "a59224bbbcd1",
      "1.24": "a37c9b847db8",
      "1.25": "2a8e2029ee42",
-     "1.26": "3cbae9a3773b",
+     "1.26": "4082c4376a8f",
      "1.27": "65136d892417",
      "1.28": "21425317e23d",
      "1.29": "012cee630668",
@@ -2781,7 +2781,7 @@
      "1.4": "c681c66541f0",
      "1.5": "16c336b0740c",
      "1.6": "07bc31f86409",
-     "1.7": "6bdaeb8a158f",
+     "1.7": "67022791b4bb",
      "1.8": "cc106d956fb8",
      "1.9": "617d2fd9ad73"
     },
