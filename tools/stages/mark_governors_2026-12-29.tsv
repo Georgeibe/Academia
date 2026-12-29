@@ -1,0 +1,562 @@
+# Every mark aci, nci that named no governing word (559; five more stand in tools/infinitives.tsv with their reason): two AI readers apart, each with the sentences before and after, 29 December 2026 (EDITORIAL.md 15, 14). AI review. tools/test_marks_rules.py, rule 8: a mark may be without governing word only if it stands here as "none" or "open", or in the register with "-".
+# decision: named = both readers name this word; none = no word of the text can be named; open = two words are possible, both given, the field of the mark stays empty; mark taken out; named, words corrected (mark_words_3_2026-12-29.tsv)
+# text	section	mark	infinitive	words of the mark	governing word	decision	ground, reader 1	ground, reader 2
+cyropaedia-1	2.1	nci	γενέσθαι#1	ὁ#1 Κῦρος#1	λέγεται#1	named	λέγεται personal, Cyrus subject: "is said to have been born of Cambyses"	λέγεται personal, ὁ Κῦρος subject
+cyropaedia-1	2.1	nci	φῦναι	ὁ#3 Κῦρος#2 κάλλιστος φιλανθρωπότατος φιλομαθέστατος φιλοτιμότατος	λέγεται#2	named	λέγεται (καὶ ᾄδεται) personal, Cyrus subject, nominatives κάλλιστος etc. predicate	λέγεται (καὶ ᾄδεται) personal, ὁ Κῦρος subject, nominative predicates
+cyropaedia-1	2.2	aci	διάγειν	αὐτοὺς τοὺς#2 πρεσβυτέρους	ἀφεῖσαι	named	"letting... the elders themselves live as they please"; ἀφίημι = permit, treated like ἐῶ; coordinated with παιδεύειν	ἀφίημι "leave, allow" like ἐῶ: the elders are allowed to live as they wish; coordinated with παιδεύειν
+cyropaedia-1	2.9	aci	ἔχειν	τοὺς ἐξιόντας	δεῖ	named	"those who go out must have bows"	those who go out must have bows
+cyropaedia-1	2.10	aci	θήγεσθαι	τὴν ψυχὴν	ἀνάγκη#2	named	"the soul must often be whetted": τὴν ψυχήν subject of the passive	the spirit must be whetted
+cyropaedia-1	2.11	aci	ἐσθίειν	αὐτοὺς	οἴεται	named	"if anyone thinks that they eat without pleasure"	"if anyone thinks that they eat without pleasure"
+cyropaedia-1	2.11	aci	πίνειν	αὐτοὺς	οἴεται	named	coordinated with ἐσθίειν (ἢ ... ἢ): "or that they drink without pleasure"	coordinated with ἐσθίειν by ἢ … ἢ
+cyropaedia-1	3.4	aci	δειπνεῖν	τὸν#1 παῖδα	βουλόμενος	named	"wishing the boy to dine as pleasantly as possible"	wishing that the boy should dine with pleasure
+cyropaedia-1	3.4	aci	φάναι	τὸν#3 Ἀστυάγην	φασι	named	report runs on from τὸν δὲ Κῦρόν φασι λέγειν: "Astyages said"	report running on from τὸν δὲ Κῦρόν φασι λέγειν
+cyropaedia-1	3.4	nci	εἶναι	κάλλιον τόδε τὸ#1 δεῖπνον	δοκεῖ	named	δοκεῖ personal, τόδε τὸ δεῖπνον subject, κάλλιον predicate	δοκεῖ personal, τόδε τὸ δεῖπνον subject, κάλλιον nominative predicate
+cyropaedia-1	3.5	aci	φάναι#1	τὸν#1 Ἀστυάγην#1	φασι@@3.4	named	same report: "Astyages said"	report running on from φασι λέγειν ([λέγεται] in 3.4 is bracketed and belongs to ἀποκρίνασθαι)
+cyropaedia-1	3.5	aci	φάναι#2	τὸν#2 Κῦρον	φασι@@3.4	named	same report: "Cyrus said"	report running on from φασι λέγειν ([λέγεται] in 3.4 is bracketed and belongs to ἀποκρίνασθαι)
+cyropaedia-1	3.5	aci	ἐπερέσθαι	τὸν#3 Ἀστυάγην#2	φασι@@3.4	named	same report: "Astyages asked"	report running on from φασι λέγειν ([λέγεται] in 3.4 is bracketed and belongs to ἀποκρίνασθαι)
+cyropaedia-1	3.6	aci	εἰπεῖν#1	τὸν#1 Ἀστυάγην	φασι@@3.4	named	same report: "Astyages said"	report running on from φασι λέγειν ([λέγεται] in 3.4 is bracketed and belongs to ἀποκρίνασθαι)
+cyropaedia-1	3.6	aci	εἰπεῖν#2	τὸν#2 Κῦρον	φασι@@3.4	named	same report: "Cyrus said"	report running on from φασι λέγειν ([λέγεται] in 3.4 is bracketed and belongs to ἀποκρίνασθαι)
+cyropaedia-1	3.7	aci	διαδιδόναι	τὸν#1 Κῦρον	φασι@@3.4	named	same report: "Cyrus took of the meat and distributed it"	same report: Cyrus distributed the meat
+cyropaedia-1	3.8	aci	φάναι#1	τὸν#1 Ἀστυάγην#1	φασι@@3.4	named	same report, after the short closing remark τοιαῦτα ἐποίει: "Astyages said"	same report, taken up again after the narrator's short asides in finite verbs (3.7 end, 3.8)
+cyropaedia-1	3.8	aci	ἐπερέσθαι	τὸν#2 Κῦρον	φασι@@3.4	named	same report, after the explanatory aside on Sacas: "Cyrus asked"	same report, taken up again after the narrator's short asides in finite verbs (3.7 end, 3.8)
+cyropaedia-1	3.8	aci	εἰπεῖν	τὸν#3 Ἀστυάγην#2	φασι@@3.4	named	same report: "Astyages said jestingly"	same report, taken up again after the narrator's short asides in finite verbs (3.7 end, 3.8)
+cyropaedia-1	3.9	aci	κλύσαι	τὸν#3 Κῦρον#1	φασι@@3.4	named	same report: "Cyrus rinsed the cup"	same report as in 3.8, φασι still the only verb of saying of the narrator
+cyropaedia-1	3.9	aci	ἀναπηδῆσαι	τὸν#5 Κῦρον#2	φασι@@3.4	named	same report: "Cyrus himself leapt up to his grandfather"	same report as in 3.8, φασι still the only verb of saying of the narrator
+cyropaedia-1	3.9	aci	εἰπεῖν	τὸν#5 Κῦρον#2	φασι@@3.4	named	same report, coordinated with ἀναπηδῆσαι: "and said"	same report as in 3.8, φασι still the only verb of saying of the narrator
+cyropaedia-1	3.11	aci	εἰπεῖν#1	τὸν#1 Κῦρον#1	-	none	report taken up without a verb after direct narrative (3.10 ἔφη, 3.11 λέγει, εἶπεν); φασί/λέγεται understood (last φασι in 3.4)	the finite narration of 3.10-3.11 (ἔφη, λέγει, εἶπεν) has broken off the report of φασι in 3.4; report taken up again without a verb, φασί or λέγεται understood
+cyropaedia-1	3.11	aci	εἰπεῖν#2	τὸν#3 Ἀστυάγην	-	none	same resumed report without a verb: "Astyages said"; φασί/λέγεται understood	the finite narration of 3.10-3.11 (ἔφη, λέγει, εἶπεν) has broken off the report of φασι in 3.4; report taken up again without a verb, φασί or λέγεται understood
+cyropaedia-1	3.11	aci	φάναι#3	τὸν#4 Κῦρον#2	-	none	same resumed report without a verb: "Cyrus said"; φασί/λέγεται understood	the finite narration of 3.10-3.11 (ἔφη, λέγει, εἶπεν) has broken off the report of φασι in 3.4; report taken up again without a verb, φασί or λέγεται understood
+cyropaedia-1	3.15	aci	εἰπεῖν#2	τὴν μητέρα	λέγεται	named	report runs on from εἰπεῖν λέγεται (there personal, of Cyrus): "his mother said"	report goes on from εἰπεῖν λέγεται (there personal, of Cyrus) with a new subject in the accusative
+cyropaedia-1	3.16	aci	φάναι#1	τὸν Κῦρον	λέγεται@3.15	named	same report: "Cyrus said"	dialogue still hangs on εἰπεῖν λέγεται, new subject in the accusative
+cyropaedia-1	3.16	aci	εἰπεῖν	τὴν#2 Μανδάνην	λέγεται@3.15	named	same report: "Mandane said"	dialogue still hangs on εἰπεῖν λέγεται, new subject in the accusative
+cyropaedia-1	3.17	aci	εἶναι#3	τὸ#3 νόμιμον δίκαιον	ἔφη#2	named	"since, he said, the lawful is just": ἔφη in the clause itself (bracketed by the editor; without it the report hangs on the preceding τοῦτ’ ἔφη)	"he said that the lawful is just"; this ἔφη is bracketed, without it the infinitive in the ἐπεί-clause would hang on ἔφη#1 of the same sentence
+cyropaedia-1	4.7	aci	κατακρημνισθῆναι	πολλοὺς#2	ἔλεγον#2	named	γάρ clause carrying on what the attendants said: "many had been hurled down with their horses"	report goes on after ὅτι δέοι: many had fallen down cliffs
+cyropaedia-1	4.9	aci	φάναι	αὐτόν	φασιν	named	report runs on from τὸν δὲ θεῖον εἰπεῖν φασιν: "he (Cyrus) said"	report goes on from τὸν δὲ θεῖον εἰπεῖν φασιν
+cyropaedia-1	4.14	aci	διώκειν	τοὺς#2 πάντας	ἄφες	named	"let all my fellows chase"; ἀφίημι = permit, treated like ἐῶ (cf. οὐκ εἴα before)	ἀφίημι "let, allow" like ἐῶ: let all my companions chase and compete
+cyropaedia-1	4.14	aci	διαγωνίζεσθαι	τοὺς#2 πάντας	ἄφες	named	coordinated with διώκειν: "let all compete"	ἀφίημι "let, allow" like ἐῶ: let all my companions chase and compete
+cyropaedia-1	4.25	nci	εἰπεῖν	ὁ#2 Κῦρος	λέγεται	named	λέγεται personal, ὁ Κῦρος subject	λέγεται personal, ὁ Κῦρος subject
+cyropaedia-1	4.26	aci	διαδοῦναί	αὐτὸν#2	φασιν	named	"they say that he distributed many gifts"	they say that he gave away gifts and the robe
+cyropaedia-1	4.26	aci	δοῦναί	αὐτὸν#2	φασιν	named	coordinated with διαδοῦναι: "and that he gave the robe to someone"	they say that he gave away gifts and the robe
+cyropaedia-1	4.26	aci	ἀπενεγκεῖν	τοὺς λαβόντας	λέγεται#2	named	λέγεται impersonal: "it is said that those who took them brought them to Astyages"	λέγεται impersonal, the receivers brought the gifts to Astyages
+cyropaedia-1	4.26	aci	ἀποπέμψαι#1	Ἀστυάγην#1	λέγεται#2	named	same λέγεται: "that Astyages sent them back to Cyrus"	coordinated in the report after λέγεται … ἀπενεγκεῖν
+cyropaedia-1	4.26	aci	ἀποπέμψαι#2	τὸν	λέγεται#2	named	same λέγεται: "that he (Cyrus) sent them again to Media"	coordinated in the report after λέγεται … ἀπενεγκεῖν
+cyropaedia-1	4.26	aci	εἰπεῖν	τὸν	λέγεται#2	named	same λέγεται, coordinated with ἀποπέμψαι: "and said"	coordinated in the report after λέγεται … ἀπενεγκεῖν
+cyropaedia-1	4.26	aci	ποιῆσαι	Ἀστυάγην#2	λέγεται#2	named	same λέγεται: "that Astyages did as Cyrus asked"	coordinated in the report after λέγεται … ἀπενεγκεῖν
+cyropaedia-1	4.27	aci	ὑπολειφθῆναι	ἄνδρα τινα#1	λέγεται	named	λέγεται impersonal: "that a certain Mede stayed behind"	λέγεται impersonal, ἄνδρα τινά subject: he stayed behind
+cyropaedia-1	4.27	aci	εἰπεῖν#2	τὸν#1 Κῦρον#1	λέγεται	named	report runs on from λέγεται: "Cyrus said"	the same story in oratio obliqua, Cyrus subject
+cyropaedia-1	4.27	aci	εἰπεῖν#3	τὸν#2 Κῦρον#2	λέγεται	named	same report: "Cyrus said"	the same story in oratio obliqua, Cyrus subject
+cyropaedia-1	4.27	aci	φάναι#2	τὸν#3 Κῦρον#3	λέγεται	named	same report: "Cyrus said"	the same story in oratio obliqua, Cyrus subject
+cyropaedia-1	4.28	aci	ἐρέσθαι	τὸν#1 Μῆδον#1	λέγεται@@4.27	named	same report: "the Mede asked"	same story, running on into 4.28
+cyropaedia-1	4.28	aci	φιλεῖν#2	σε#1	ὥρα	named	ὥρα ἂν εἴη: "it would be time for you to kiss me again"; σε subject, ἐμέ object	ὥρα ἂν εἴη "it would be time for you to kiss me", σε subject, ἐμέ object
+cyropaedia-1	4.28	aci	ἀποπέμπειν	τὸν#2 Κῦρον#1	λέγεται@@4.27	named	same report: "Cyrus kissed him and sent him off"	the same story still hangs on λέγεται of 4.27
+cyropaedia-1	4.28	aci	ἀπιέναι	τὸν#2 Κῦρον#1	λέγεται@@4.27	named	same report, coordinated with ἀποπέμπειν: "and went away"	the same story still hangs on λέγεται of 4.27
+cyropaedia-1	4.28	aci	διηνύσθαι	ὁδόν πολλὴν	λέγεται@@4.27	named	same report: "not much of the way had been covered", ὁδόν subject of the passive	the same story still hangs on λέγεται of 4.27
+cyropaedia-1	4.28	aci	ἥκειν	τὸν#3 Μῆδον#2	λέγεται@@4.27	named	same report: "the Mede came again"	the same story still hangs on λέγεται of 4.27
+cyropaedia-1	4.28	aci	φάναι#2	τὸν#4 Κῦρον#2	λέγεται@@4.27	named	same report: "Cyrus said"	the same story still hangs on λέγεται of 4.27
+cyropaedia-1	4.28	aci	εἰπεῖν#2	τὸν#5 Κῦρον#3	λέγεται@@4.27	named	same report: "Cyrus said"	the same story still hangs on λέγεται of 4.27
+cyropaedia-1	4.28	aci	εἰπεῖν#3	τὸν#6 Μῆδον#3	λέγεται@@4.27	named	same report: "the Mede said"	the same story still hangs on λέγεται of 4.27
+cyropaedia-1	4.28	aci	γελάσαι	τὸν#7 Κῦρον#4	λέγεται@@4.27	named	same report: "Cyrus laughed"	the same story still hangs on λέγεται of 4.27
+cyropaedia-1	4.28	aci	εἰπεῖν#4	τὸν#7 Κῦρον#4	λέγεται@@4.27	named	same report, coordinated with γελάσαι: "and told him to take heart"	the same story still hangs on λέγεται of 4.27
+cyropaedia-1	5.1	nci	γενέσθαι	Κῦρος	λέγεται	named	λέγεται personal, ὁ Κῦρος subject	λέγεται personal, ὁ Κῦρος subject
+cyropaedia-1	6.5	aci	πράττειν	ἀνθρώπους	ἐδόκει#1	named	ἃ ἐδόκει ἡμῖν, ὡς + infinitive (anacoluthon): "we held that men who have learned fare better"	"it seemed to us that men who have learnt fare better…", infinitive in spite of ὡς (mixed construction)
+cyropaedia-1	6.5	aci	ἁνύτειν	ἐργαζομένους	ἐδόκει#1	named	coordinated: "that working they achieve more"; participle agrees with ἀνθρώπους	"it seemed to us that men who have learnt fare better…", infinitive in spite of ὡς (mixed construction)
+cyropaedia-1	6.5	aci	διάγειν	ἐπιμελουμένους	ἐδόκει#1	named	coordinated: "that taking care they live more safely"	"it seemed to us that men who have learnt fare better…", infinitive in spite of ὡς (mixed construction)
+cyropaedia-1	6.5	aci	αἰτεῖσθαι	παρέχοντας	δεῖν	named	ἐδόκει δεῖν αἰτεῖσθαι: "that one must ask only when showing oneself as one should"; subject shown by παρέχοντας	ἐδόκει δεῖν: one must ask when one has made oneself such as one ought; subject shown by παρέχοντας
+cyropaedia-1	6.6	aci	πείθεσθαι	με	ἀνάγκη	named	"I must obey the argument"	I must obey the argument
+cyropaedia-1	6.6	aci	αἰτεῖσθαι#1	μαθόντας	θέμις	named	οὐδὲ θέμις εἴη: "it is not even lawful for those who have not learned to ride to ask"	οὐδὲ θέμις εἴη: it is not lawful for those who have not learnt to ride to ask
+cyropaedia-1	6.6	aci	κρατεῖν	ἐπισταμένους#1	αἰτεῖσθαι#1@6.6	mark taken out	ἐπισταμένους#1 is the subject of αἰτεῖσθαι (the askers); κρατεῖν, like νικᾶν, is what they ask for themselves: "to ask to win", no subject of its own	parallel to νικᾶν: nor to ask to beat archers by shooting; same persons as subject, shown by ἐπισταμένους and τοξεύοντας
+cyropaedia-1	6.6	aci	εὔχεσθαι#1	ἐπισταμένους#2	θέμις	named	coordinated with αἰτεῖσθαι: "nor for those who cannot steer to pray"	further member of οὐδὲ θέμις εἴη
+cyropaedia-1	6.6	aci	εὔχεσθαι#2	σπείροντάς	θέμις	named	coordinated: "nor for those who do not sow to pray"	further member of οὐδὲ θέμις εἴη
+cyropaedia-1	6.6	aci	αἰτεῖσθαι#2	φυλαττομένους	θέμις	named	coordinated: "nor for those not on guard to ask for safety"	further member of οὐδὲ θέμις εἴη
+cyropaedia-1	6.6	aci	εἶναι#1	πάντα τὰ τοιαῦτα#2	λέγοντα	named	report carried on from οἶδά σε λέγοντα: "for all such things are against the ordinances of the gods"	οἶδά σε λέγοντα ὡς …, the report goes on with the infinitive: all such things are against the ordinances
+cyropaedia-1	6.6	aci	ἀπρακτεῖν	δεομένους	εἰκὸς	named	ὥσπερ clause parallel to ἀτυχεῖν, both on εἰκὸς εἶναι: "as those who ask unlawful things get nothing from men"	εἰκὸς εἶναι, parallel to ἀτυχεῖν; τοὺς δεομένους subject
+cyropaedia-1	6.9	aci	δαπανᾶν	ἐκεῖνον	ἀνάγκη	named	"he must spend on much else"	he must spend on much else
+cyropaedia-1	6.10	aci	σκοπεῖσθαι	σε#1	χρή	named	"you must consider"	χρή σε … σκοπεῖσθαι … καὶ μηχανᾶσθαι
+cyropaedia-1	6.10	aci	μηχανᾶσθαι	σε#1	χρή	named	coordinated with σκοπεῖσθαι: "and contrive"	χρή σε … σκοπεῖσθαι … καὶ μηχανᾶσθαι
+cyropaedia-1	6.14	aci	διαλέγεσθαι	με#3	ἐκέλευσας	named	"you bade me go and converse"; κελεύω by custom of the site	κελεύω with accusative, by custom of the site aci
+cyropaedia-1	6.17	aci	ἀργεῖν	στρατιάν#2	δεήσει	named	ὥστε with the indicative δεήσει: "so that an army must never be idle"	an army must never be idle; ὥστε goes with the finite δεήσει
+cyropaedia-1	6.18	aci	ἀποδείξειν	τὸν ἐργάτην στρατηγὸν	ἀναδέχομαι	named	"I warrant that the industrious general will show"	"I warrant that the active general will…"
+cyropaedia-1	6.18	aci	παρασκευάσειν	τὸν ἐργάτην στρατηγὸν	ἀναδέχομαι	named	coordinated with ἀποδείξειν: "and will make their bodies fittest"	"I warrant that the active general will…"
+cyropaedia-1	6.18	aci	ἀσκεῖσθαι	ἕκαστα#2	ποιεῖν	named	ποιεῖν "bring about" that each thing is well practised; ἕκαστα subject of the passive	ποιεῖν "bring about" that each thing is well practised
+cyropaedia-1	6.32	aci	γυμνάζειν#1	διδάσκοντα	ἀνάγκη	named	ἀνάγκη ἦν: "teaching this he had also to train the boys"; subject shown by διδάσκοντα, τοὺς παῖδας object	ἀνάγκη ἦν: the one who taught this had also to train
+cyropaedia-1	6.36	aci	παρασχεῖν	ὑμᾶς#1 τοὺς#2 πολεμίους#2	ἀνάγκη#1	named	"both you and the enemy must offer many such chances"	both you and the enemy must offer such chances
+cyropaedia-1	6.36	aci	σιτοποιεῖσθαί	ἀμφοτέρους#1	ἀνάγκη#2	named	"both must prepare food"	both must prepare food
+cyropaedia-1	6.36	aci	κοιμᾶσθαί	ἀμφοτέρους#2	ἀνάγκη#3	named	"both must sleep"	both must sleep
+cyropaedia-1	6.36	aci	ἵεσθαι	πάντας	ἀνάγκη#3	named	coordinated with κοιμᾶσθαι: "and all must go at dawn"	coordinated with κοιμᾶσθαι; πάντας subject
+cyropaedia-1	6.38	aci	χρῆσθαι	σε	δεῖ	named	"you must not only use what you learn"	δεῖ σε … χρῆσθαι
+cyropaedia-1	6.38	aci	εἶναι	αὐτὸν ποιητὴν	δεῖ	named	coordinated with χρῆσθαι: "but be yourself an inventor"; subject σε, ποιητήν predicate	coordinated: you yourself must be an inventor
+cyropaedia-2	1.29	aci	εἶναι#1	τοῦτο ἀγαθὸν#1	ἡγεῖτο#1	named	"he held this to be good"	he held that this was good for eating with pleasure
+cyropaedia-2	1.31	aci	εἶναι#2	πιστοὺς τούτους	δεῖν#1	named	ἡγεῖτο δεῖν: "that these must be trustworthy"	ἡγεῖτο δεῖν: these must be trustworthy
+cyropaedia-2	2.18	aci	εἶναι	οὐδὲν ἀνισώτερον	νομίζω	named	"I think nothing is more unequal"	I think that nothing is more unequal
+cyropaedia-2	2.21	nci	εἶναι#3	ἀνὴρ	οἴοιτο	named	same subject, nominative predicate: "whoever thought himself a man"	same subject as οἴοιτο, ἀνήρ nominative predicate
+cyropaedia-2	3.4	aci	ἀσκεῖσθαι	τὴν ἀρετὴν	οἴεται	named	"in which way he thinks valour would be better practised"	how he thinks that valour would be practised more
+cyropaedia-2	4.10	aci	εἶναι#3	φίλους ἐχθρούς τοὺς μέλλοντας φθονήσοντας προδώσοντας	δεῖ	named	"those who are to be ready allies must be friends"	those who are to be allies must be friends
+cyropaedia-3	1.19	aci	ἀποκεῖσθαι	ἃ#4 χωρία	ἐνόμιζεν	named	"the strongholds which he thought were laid up for himself"	places which he believed to lie in store as strongholds
+cyropaedia-3	1.20	nci	εἶναι	ἧττα ἱκανὴ	δοκεῖ	named	δοκεῖ personal, ἡ τοιαύτη ἧττα subject, ἱκανή predicate	δοκεῖ personal, ἡ τοιαύτη ἧττα subject, ἱκανή predicate
+cyropaedia-3	1.23	aci	καταδουλοῦσθαι	τι	οἴει	named	"do you think anything enslaves men more than strong fear?"; τι subject, ἀνθρώπους object	do you think that anything enslaves men more than fear; τι subject, ἀνθρώπους object
+cyropaedia-3	1.30	aci	ἔχειν	τὰ#1	οἴει#1	named	"do you think things here would be quieter"	do you think that things here would be quieter
+cyropaedia-3	1.30	aci	ἐξετάσαι	τίν’#1	οἴει#2	named	"who do you think would muster it better"	who do you think would muster it better
+cyropaedia-3	1.30	aci	ἐκπορίσαι	τίν’#2	νομίζεις	named	"who do you think would provide it better"	who do you think would provide money better
+cyropaedia-3	1.31	aci	περαίνεσθαι	πάντα	ἐνόμιζε	named	"he thought all was being accomplished"; πάντα subject of the passive	he thought that all was being accomplished
+cyropaedia-3	1.32	aci	ἄγειν	σὲ#1	εἰπεῖν	named	οὐδὲν ἔχω δικαιότερον εἰπεῖν ἢ + infinitives: content of the proposal, "than that I show and you take"; parallel to δεῖξαι ἐμέ	οὐδὲν ἔχω ἁπλούστερον εἰπεῖν ἢ …: proposal in the second member of the comparison, parallel to δεῖξαι ἐμέ; σέ subject
+cyropaedia-3	1.32	aci	καταλιπεῖν#1	σὲ#1	εἰπεῖν	named	coordinated with ἄγειν: "and leave the rest"	οὐδὲν ἔχω ἁπλούστερον εἰπεῖν ἢ …: proposal in the second member of the comparison, parallel to δεῖξαι ἐμέ; σέ subject
+cyropaedia-3	1.32	aci	δηλῶσαι	ἐμὲ#2	δίκαιόν	named	"it is just that I disclose"	δίκαιον (ἐστί) that I declare all
+cyropaedia-3	1.32	aci	φέρεσθαι	σὲ#2	δίκαιόν	named	same δίκαιον: "and that you take what you wish"	coordinated with δηλῶσαι ἐμέ: and that you take or leave as much as you wish
+cyropaedia-3	1.32	aci	καταλιπεῖν#2	σὲ#2	δίκαιόν	named	same δίκαιον, coordinated with φέρεσθαι: "and leave what you wish"	coordinated with δηλῶσαι ἐμέ: and that you take or leave as much as you wish
+cyropaedia-3	1.42	aci	στρατεύεσθαι	οὓς	δεήσοι	named	"those who would have to serve"	those who would have to serve
+cyropaedia-3	1.42	aci	συνακολουθεῖν	σκευοφόρον ἐμὲ	δέῃ	named	"not even if I must follow as a baggage-carrier"	even if I must follow as a baggage carrier
+cyropaedia-3	1.43	aci	ἀκοῦσαι	τὴν γυναῖκά	ἐθέλοις	named	verb of will: "for how much would you want your wife to hear"	will: for how much would you want your wife to hear
+cyropaedia-3	1.43	aci	ἀκούειν	αὐτήν	δεήσει	named	"she will not need to hear"	she will not need to hear
+cyropaedia-3	2.19	aci	γενέσθαι	γῆν ἐνεργὸν	βούλοιο	named	"would you wish the land now idle to become tilled"	would you wish that the land become tilled
+cyropaedia-3	2.19	aci	αὐξάνεσθαι	τὴν#2 πρόσοδον	ἔφη#2	named	γάρ clause carrying on ἔφη ὁ Ἀρμένιος: "for the revenue would grow"	report goes on with γάρ: the revenue would grow
+cyropaedia-3	2.20	aci	νέμειν	τοὺς Ἀρμενίους	ἐᾶν	named	"allow the Armenians to pasture"; ἐῶ by custom of the site	ἐῶ with accusative, by custom of the site aci
+cyropaedia-3	2.23	aci	εἶναι#1	ἐλευθέρους ἀμφοτέρους	συνετίθεντο	named	"they agreed that both be free of each other"	they agreed that both be free, that there be intermarriage etc.
+cyropaedia-3	2.23	aci	εἶναι#2	ἐπιγαμίας ἐπεργασίας ἐπινομίας ἐπιμαχίαν	συνετίθεντο	named	same verb: "and that there be intermarriage..."	they agreed that both be free, that there be intermarriage etc.
+cyropaedia-3	2.27	aci	μαθεῖν	τὸν#2 Ἰνδὸν#2	ἐβούλετο	named	"he wished the Indian to learn what he had done"	he wanted the Indian to learn what he had done
+cyropaedia-3	2.28	aci	προσγενέσθαι	χρήματα#1	βουλοίμην	named	"I should like more money to come to us"	I should wish that money come in to us
+cyropaedia-3	2.31	aci	λέγειν	ἀνθρώπους	ἐπεθύμει	named	desired that all men should say; πάντας ἀνθρώπους subject	desire; πάντας ἀνθρώπους subject: he wished all men to say
+cyropaedia-3	2.31	aci	ἀκούειν	ἀνθρώπους	ἐπεθύμει	named	desired that all men should hear; coordinated with λέγειν	coordinated with λέγειν; πάντας ἀνθρώπους subject
+cyropaedia-3	3.1	aci	χαρίσασθαι	ὃν	ᾤετο	named	whom he thought would please Cyaxares; ὃν subject	thinking; ὃν (the Mede) subject: who he thought would most please Cyaxares
+cyropaedia-3	3.6	aci	ἔχειν	τὸ#2 ὅλον	ἐνόμιζε	named	thought that the whole would be well; τὸ ὅλον subject	thinking; τὸ ὅλον subject of καλῶς ἔχειν
+cyropaedia-3	3.10	aci	ἔχειν	τοὺς#1 συμμάχους	ποιοῦσιν	named	dangers bring it about that allies are well disposed; ποιῶ bring about	ποιῶ 'bring about': dangers make the allies be friendly; τοὺς συμμάχους subject
+cyropaedia-3	3.12	aci	ἔχειν	κἀκείνους	ἐποίησεν	named	brought them to be eager; ποιῶ bring about, κἀκείνους subject	ποιῶ 'bring about' a state; κἀκείνους subject of ἐρωτικῶς ἔχειν
+cyropaedia-3	3.12	aci	διδάσκειν	ἕκαστον#2	εἶπεν	named	told them that each should teach his own men; ἕκαστον subject, τοὺς ἑαυτοῦ object	εἶπεν 'told, bade'; ἕκαστον is the subject, each to teach his own men (τοὺς ἑαυτοῦ object)
+cyropaedia-3	3.14	aci	ὑπομένειν	ἡμᾶς	δοκεῖ	named	impersonal ἡμῖν δοκεῖ, it seems best that we should not wait sitting; ἡμᾶς καθημένους subject	impersonal δοκεῖ 'it seems good to us'; καθημένους ἡμᾶς subject
+cyropaedia-3	3.21	aci	γενέσθαι	οὓς ἡγεμόνας παραστάτας συμμάχους συμβούλους	ἡγεῖτο	named	gods who he thought would be leaders; οὓς subject, the nouns predicate	thinking; οὓς subject, ἡγεμόνας etc. predicate
+cyropaedia-3	3.28	aci	εἶναι	πάντα τὰ πολέμια φοβερώτερα	νομίζων	named	thinking that all hostile things seen suddenly are more frightening	thinking; πάντα τὰ πολέμια subject, φοβερώτερα predicate
+cyropaedia-3	3.32	aci	γενέσθαι	φανερούς ἡμᾶς#2	δεῖ	named	we must become visible; ἡμᾶς subject, φανερούς predicate	impersonal; ἡμᾶς subject, φανερούς predicate
+cyropaedia-3	3.32	aci	ἰέναι	ἡμᾶς#2	δεῖ	named	we must go to close quarters; coordinated with γενέσθαι	coordinated with γενέσθαι; ἡμᾶς subject
+cyropaedia-3	3.34	aci	ἔσεσθαι	μάχην	προαγγέλλουσι	named	the gods foretell that there will be a battle; μάχην subject, φασί is only in the ὡς clause	gods announce that there will be a battle; μάχην subject
+cyropaedia-3	3.48	aci	λέγειν	τοὺς#2 ἀκούοντας	ἔφασαν	named	as they said that those who heard him said; τοὺς ἀκούοντας subject	saying; τοὺς ἀκούοντας subject: as they said the hearers reported
+cyropaedia-3	3.52	aci	ὑπάρξαι	νόμους	δεῖ	named	such laws must exist; νόμους subject	impersonal; νόμους subject: laws must exist
+cyropaedia-3	3.53	aci	γενέσθαι	διδασκάλους ἄρχοντας	δεῖ#1	named	teachers and rulers must be there; οἶμαι is parenthetic	impersonal (οἶμαι parenthetic); διδασκάλους καὶ ἄρχοντας subject
+cyropaedia-4	2.13	aci	ἀποκρίνασθαι	τὸν	λέγεται	named	impersonal λέγεται, it is said that he answered; τὸν subject accusative	λέγεται impersonal; τὸν subject: it is said that he answered
+cyropaedia-4	2.22	aci	ἥκειν	γέρρα κοπίδας σαγάρεις πληγὰς	νομιζόντων	named	let them think that shields, bills and blows have come	3rd pl. imperative of thinking; γέρρα, κοπίδας etc. subject: let them think that these have come
+cyropaedia-4	2.32	aci	περιελαύνειν	ἱππέας	ἐκέλευε	named	ordered the horsemen to ride round; κελεύω, aci by custom	κελεύω, aci by custom; τοὺς ἱππέας καταλειφθέντας subject
+cyropaedia-4	2.38	nci	ποιῆσαι	αὕτη ἡ εὐωχία	δοκεῖ	named	personal δοκεῖ carried on from τὸ ἄριστον; ἡ εὐωχία nominative subject	personal δοκεῖ carried over from the first member; αὕτη ἡ εὐωχία nominative subject
+cyropaedia-4	3.3	nci	ὑπομένειν	αὐτοὶ	ἐδόκουν	named	personal ἐδόκουν carried on, they themselves seemed to stay idle; αὐτοί nominative	personal ἐδόκουν carried over; αὐτοὶ nominative: they themselves seemed to stay
+cyropaedia-4	3.19	aci	ἀπορεῖν	ἱπποκενταύρους	οἶμαι	named	I think that the centaurs were at a loss	thinking; τοὺς ἱπποκενταύρους subject
+cyropaedia-5	1.7	nci	φῦναι	γυνὴ	ἔδοξε	named	personal ἔδοξε, no such woman seemed to have been born; γυνὴ τοιαύτη nominative	personal ἔδοξε; γυνὴ τοιαύτη nominative subject
+cyropaedia-5	1.11	aci	πείθεσθαι	ἀνθρώπους	διαπράξασθαι	named	no law could bring it about that men obey in this; ἀνθρώπους subject, ταῦτα accusative of respect with πείθεσθαι	'bring it about that men obey this'; ἀνθρώπους subject, ταῦτα with πείθεσθαι
+cyropaedia-5	1.16	aci	ἐνδιατρίβειν	τὴν ὄψιν	ἐᾶν	named	to let the sight dwell on the beautiful; ἐῶ, aci by custom	ἐῶ, aci by custom; τὴν ὄψιν subject: let the eye linger
+cyropaedia-5	2.13	aci	γενέσθαι	τινὰ παῖδά	αἰτήσωμαι	named	ask you that one of these become my son; the person asked is σε, τινὰ is subject and παῖδα predicate of γενέσθαι; the governor is certain; one reader: τινά may also be the second object of αἰτήσωμαι, "ask you for one of these, to be my son"	governor certain; τινὰ either subject (ask you that one of these become my son, σε the person asked: aci) or second object of αἰτήσωμαι with a final infinitive (ask you for one of these, to be my son: none)
+cyropaedia-5	2.23	aci	εἰδέναι	τούτους	ἐνόμιζεν	named	he thought that these knew best; τούτους subject	thinking; τούτους subject
+cyropaedia-5	3.3	nci	νομίζειν	ὁ Γωβρύας	δοκεῖ	named	personal δοκεῖ, Gobryas seems to think us beggars	personal δοκεῖ, ὁ Γωβρύας subject; πτωχούς τινας ἡμᾶς belongs to νομίζειν as its own complement
+cyropaedia-5	3.9	nci	εἶναι#3	φίλος#2	δοκῶν#2	named	seeming to be a friend; φίλος nominative predicate	personal δοκῶν 'seeming to be a friend'; φίλος nominative predicate
+cyropaedia-5	3.11	aci	ἐπιτετειχίσθαι	ὅ	φατε	named	which you say has been built as a menace; ὅ subject accusative of the relative clause	saying; ὅ (the fort) subject: which you say has been built
+cyropaedia-5	3.30	nci	ἐμβαλεῖν	ὁ Ἀσσύριος	ἀγγέλλεται	named	personal passive, the Assyrian is reported to be invading	personal passive; ὁ Ἀσσύριος subject
+cyropaedia-5	3.37	aci	ἕπεσθαι	ἰόντα	ἀνάγκη	named	necessary that all the faster parts follow easily; πάντα τὰ ἰόντα subject	ἀνάγκη (sc. ἐστί); πάντα τὰ θᾶττον ἰόντα subject
+cyropaedia-5	3.37	aci	διασπᾶσθαι	τὰ#2 στρατεύματα	θαυμαστὸν	named	it is no wonder that the troops are torn apart; adjective + ἐστί	οὐδέν ἐστι θαυμαστόν 'it is no wonder that'; τὰ στρατεύματα subject
+cyropaedia-5	3.49	aci	πραχθῆναι	τι	βούλοιτο	named	whenever he wished something to be done; τι subject	desire; τι subject of the passive: whenever he wished something to be done
+cyropaedia-5	3.58	aci	λυθῆναι	πᾶσαν τὴν τάξιν	εἴα	named	he never let the formation be broken; ἐῶ	ἐῶ, aci by custom; πᾶσαν τὴν τάξιν subject of the passive
+cyropaedia-5	4.1	aci	λέγειν	τὸν#2 ἰόντα	κελεύει	named	orders the messenger to say; κελεύω, aci by custom	κελεύω, aci by custom; τὸν ἰόντα subject
+cyropaedia-5	4.4	aci	φεύγειν	ἅρματα ἵππους	κελεύει	named	orders chariots and horses to flee; κελεύω, aci by custom	κελεύω, aci by custom; ἅρματα and ἵππους subject
+cyropaedia-5	4.6	aci	προσφέρεσθαι	αὐτούς	δοκεῖν	named	one must suppose (δοκεῖν χρή) that they came up gladly; αὐτούς subject of the content of δοκεῖν, not of χρή	δοκεῖν 'suppose' (itself on χρή); αὐτούς subject, ἀσμένους predicative
+cyropaedia-5	4.7	aci	διώκειν	τεταγμένους	ἐκέλευσε	named	ordered those appointed to pursue; κελεύω, aci by custom	κελεύω, aci by custom; τοὺς τεταγμένους subject
+cyropaedia-5	4.19	aci	συνιέναι	τοὺς#1 ἄρχοντας τοὺς#2 Καδουσίους ἅπαντας	κηρύξας	named	having proclaimed that the commanders and all Cadusians assemble; accusatives are subjects	proclaimed that the leaders and all the Cadusians assemble; accusatives subject
+cyropaedia-5	4.24	aci	λέγειν	τούτους	ἐκέλευε	named	ordered these to tell the Assyrian; κελεύω, aci by custom	κελεύω, aci by custom; τούτους subject
+cyropaedia-5	4.24	aci	ἐργάζεσθαι	ἐργάτας	ἐᾶν#2	named	if he too were willing to let the labourers work; ἐῶ	ἐῶ, aci by custom; τοὺς ἐργάτας subject
+cyropaedia-5	4.27	aci	εἶναι	εἰρήνην	συνθῆκαι	named	an agreement was made that there be peace for the workers; noun + ἐγένοντο, εἰρήνην subject	content of the treaty: that there be peace; εἰρήνην subject
+cyropaedia-5	4.28	aci	καταθέσθαι	φίλους	ἐκέλευσε	named	told his friends to place the pastures; φίλους subject, νομάς object	κελεύω, aci by custom; τοὺς ἑαυτοῦ φίλους subject, τὰς νομάς object
+cyropaedia-5	4.30	aci	ἀποσβῆναι	γένος ὄνομα	ἀνάγκη	named	necessary that the whole family and name be extinguished; ἀποσβῆναι intransitive	ἀνάγκη (sc. ἐστί); πᾶν τὸ γένος καὶ ὄνομα subject, ἀποσβῆναι intransitive
+cyropaedia-5	5.7	aci	ἀναπαύεσθαι	ἄλλους	ἐκέλευσεν#1	named	ordered all the others to rest; κελεύω, aci by custom	κελεύω, aci by custom; τοὺς ἄλλους πάντας subject
+cyropaedia-5	5.30	aci	φιλεῖν	αὐτὴν	ποιήσειεν	named	should bring it about that she loves him more; αὐτήν subject, ἑαυτόν object; ὥστε belongs to ποιήσειεν	ποιῶ 'bring about'; αὐτὴν subject, ἑαυτὸν object: made her love himself more (ὥστε goes with ποιήσειεν)
+cyropaedia-5	5.46	nci	εἶναι#1	ἀλκιμώτατος	δοξάζεται	named	personal passive, is held to be bravest; ἀλκιμώτατος nominative	personal passive; ἀλκιμώτατος nominative predicate
+cyropaedia-5	5.46	nci	εἶναι#2	οὗτος λεκτικώτατός πρακτικώτατος	κρίνοιτο	named	personal passive, would be judged to be most eloquent; nominative predicates	personal passive; οὗτος subject, λεκτικώτατος, πρακτικώτατος predicates
+cyropaedia-7	1.15	aci	εἶναι	σε#1 πρωτοστάτας	συνηξίωσέ	named	the god agreed in thinking it right that you and yours be in the front rank; σε καὶ τοὺς σὺν σοί subject, πρωτοστάτας predicate	'thought right with you that you and yours be first'; σε καὶ τοὺς σὺν σοί subject, πρωτοστάτας predicate
+cyropaedia-7	1.15	aci	ἀγωνίζεσθαι#1	σε#2	δέῃ	named	when you must fight; σε subject	impersonal; σε subject
+cyropaedia-7	1.15	aci	ἀγωνίζεσθαι#2	ὑμᾶς#2	ἐάσοντες	named	will not let you fight unsupported; ἐῶ, ὑμᾶς with predicate ἐρήμους	ἐῶ, aci by custom; ὑμᾶς subject, ἐρήμους predicative
+cyropaedia-7	1.22	aci	μένειν	Ἀρταγέρσαν Φαρνοῦχον	ἐκέλευσεν	named	ordered Artagersas and Pharnuchus to stay; κελεύω, aci by custom	κελεύω, aci by custom; Artagersas and Pharnuchus subject
+cyropaedia-7	2.7	aci	παύσασθαι#2	με	βούλεσθε	named	if you wish me to stop being angry; με subject	desire; με subject
+cyropaedia-7	2.21	aci	εἰδέναι	πάντα τινὰ ἄνθρωπον	ἐνόμιζον#2	named	I thought that every man knew himself; πάντα τινὰ ἄνθρωπον subject, ἑαυτόν object	thinking; πάντα τινὰ ἄνθρωπον subject, ἑαυτόν object
+cyropaedia-7	4.3	aci	λαθεῖν	σφᾶς#1	δεῖν	named	said it was necessary that they escape the notice of the opponents; σφᾶς subject, τοὺς ἐναντίους object of λαθεῖν	δεῖν (itself on ἔφη); σφᾶς subject with φίλους γενομένους, τοὺς ἐναντίους object
+cyropaedia-7	4.11	aci	ἕπεσθαι	ἐπιθυμήσαντας	κελεύειν	named	to order those who chose war all to follow with slings; κελεύω, aci by custom	κελεύω, aci by custom; τοὺς ἐπιθυμήσαντας ... πάντας subject
+cyropaedia-7	4.14	aci	ἕπεσθαι	τούτους#2	ἠνάγκασεν@4.14	mark taken out	forced these to follow; τούτους is the object of ἀναγκάζω, persons made to act	τούτους is the object, the persons forced to follow; ἀναγκάζω with a person made to act
+cyropaedia-7	5.2	aci	γενέσθαι	τὴν#2 φάλαγγα	ἀνάγκη	named	necessary that the phalanx become shallow; τὴν φάλαγγα subject	ἀνάγκη ἦν; τὴν φάλαγγα subject
+cyropaedia-7	5.5	aci	τετάχθαι	τοὺς#3 κακίστους	ἀνάγκη	named	necessary that the worst be placed in the middle; coordinated with εἶναι	ἀνάγκη carried over; τοὺς κακίστους subject
+cyropaedia-7	5.56	aci	τυχεῖν	σε	ἄξιον	named	it is right (ἐστί understood) that you get a house too; σε subject	ἄξιον (sc. ἐστί) 'it is right that'; σε subject
+cyropaedia-7	5.84	aci	συμπαρομαρτεῖν	τοῦτο#2	δεῖ#2	named	this (being good oneself) must go along with it; τοῦτο subject	impersonal; τοῦτο subject: this must go along
+cyropaedia-7	5.84	aci	ἔχειν	ἄλλο οὐδὲν	προσήκει#2	named	it is not fitting that anything else be well with him who lacks virtue; ἄλλο οὐδέν subject	impersonal: it is not fitting that anything else go well; ἄλλο οὐδέν subject
+cyropaedia-8	1.9	aci	παρέχειν	οὓς	ἐνόμιζε	named	whom he thought would provide the animals in best state; οὕς subject	thinking; οὓς subject: who he thought would provide
+cyropaedia-8	1.32	aci	ἀσκεῖσθαι	ἐγκράτειαν	ᾤετο	named	thought that self-control would best be practised; ἐγκράτειαν subject	thinking; ἐγκράτειαν subject of the passive
+cyropaedia-8	1.33	aci	ζῆν	αὐτοὺς	ἡγήσω	named	you would have thought that they lived nobly; αὐτούς shared with ἰδών	thinking; αὐτοὺς subject
+cyropaedia-8	1.42	aci	φέρειν	πάντα ταῦτα	ᾤετο	named	thought that all this contributed; πάντα ταῦτα subject	thinking; πάντα ταῦτα subject
+cyropaedia-8	2.9	nci	ποιεῖν	ἄλλος#1	λέγεται	named	personal λέγεται, who else is said to make men choose him; τίς ἄλλος nominative	personal λέγεται; τίς ἄλλος subject; αἱρεῖσθαι αὑτόν is the complement of ποιεῖν
+cyropaedia-8	2.13	nci	εἶναι	ἐκεῖνος κατάδηλος	λέγεται	named	personal λέγεται, he is said to have been manifest; κατάδηλος nominative	personal λέγεται; ἐκεῖνος subject, κατάδηλος nominative predicate
+cyropaedia-8	2.19	nci	εἰπεῖν	ὁ Κῦρος	λέγεται	named	personal λέγεται, Cyrus is said to have said	personal λέγεται; ὁ Κῦρος subject
+cyropaedia-8	2.19	aci	εἶναι	τούτους θησαυροὺς φύλακας#2 πιστοτέρους	νομίζω	named	I think that these are treasures and more faithful guards; τούτους subject	thinking; τούτους subject, θησαυρούς, φύλακας predicates
+cyropaedia-8	3.20	aci	θεραπεύεσθαι	οὓς	ἐβούλετο	named	whom he wished to be courted; οὕς subject of the passive infinitive	desire; οὓς subject of the passive
+cyropaedia-8	5.25	aci	βοηθήσειν#1	σὲ	συνθέσθαι	named	agree that you, Cyrus, will help; σέ subject, distributing ὑμᾶς	agree that you, Cyrus, will help; σὲ subject
+cyropaedia-8	5.25	aci	βοηθήσειν#2	ὑμᾶς#2	συνθέσθαι	named	agree that you, Persians, will help; ὑμᾶς subject, parallel to σὲ μέν	agree that you, Persians, will help; ὑμᾶς subject
+gorgias	456.3	aci	αἱρεθῆναι	τὸν#2 δυνατόν	φημὶ@456.2	named	I say that the able speaker would be chosen; coordinated with φανῆναι	saying, runs on from 456.2; τὸν εἰπεῖν δυνατόν subject
+gorgias	476.2	aci	εἶναι	τι#2 πάσχον#1	ἀνάγκη#1	named	necessary that there be also something affected; τι subject	ἀνάγκη (sc. ἐστί); τι subject: there must be something affected
+gorgias	476.2	aci	τύπτεσθαι	τι#3	ἀνάγκη#2	named	necessary that something be struck; τι subject	ἀνάγκη (sc. ἐστί); τι subject of the passive
+gorgias	476.3	aci	κάεσθαι#1	τι#1	ἀνάγκη	named	necessary that something be burnt; τι subject	ἀνάγκη (sc. ἐστί); τι subject of the passive
+gorgias	476.4	aci	πάσχειν#1	τὸ#4 πάσχον	ὁμολογεῖς	named	whether you agree that the affected suffers the same kind of thing as the agent does; ἔλεγον is parenthetic	agree that; τὸ πάσχον subject, τοιοῦτον internal object (ὃ ἄρτι ἔλεγον is parenthetic)
+gorgias	480.1	aci	φυλάττειν	αὐτὸν#1	δεῖ	named	one must oneself guard oneself; αὐτόν subject, ἑαυτόν object	impersonal; αὐτὸν subject, ἑαυτὸν object
+gorgias	480.1	aci	ἰέναι	αὐτὸν#2	δεῖ	named	he must go of his own will; δεῖ carried on over the reply, αὐτὸν ἑκόντα subject	δεῖ carried over from the sentence before; αὐτὸν ἑκόντα subject
+gorgias	480.2	aci	συμφωνεῖν	ταῦτα	ἀνάγκη	named	necessary that these agree with those; ταῦτα subject	logical necessity; ταῦτα subject
+gorgias	480.3	aci	ἀποδειλιᾶν	αὑτὸν τοὺς ἄλλους	ἀναγκάζειν@480.3	mark taken out	force himself and the others not to flinch; the accusatives are the object of ἀναγκάζω, persons made to act	αὑτὸν καὶ τοὺς ἄλλους are the object, the persons forced not to flinch
+gorgias	480.5	aci	συμβαίνειν	τάδε	ἀνάγκη	named	necessary that these things result; τάδε subject	logical necessity; τάδε subject
+gorgias	481.2	nci	εἶναι#1	ἡ#1 ῥητορικὴ χρήσιμος	δοκεῖ#1	named	personal δοκεῖ, rhetoric seems to be useful	personal δοκεῖ; ἡ ῥητορική subject, χρήσιμος predicate
+gorgias	483.4	aci	ἔχειν#1	τὸν#1 ἀμείνω τὸν#2 δυνατώτερον	δίκαιόν	named	it is just that the better have more; adjective + ἐστίν	δίκαιόν ἐστιν 'it is just that'; τὸν ἀμείνω subject
+gorgias	486.4	aci	τεθεραπεῦσθαι	τὴν#3 ψυχήν#2	ὁμολογήσειεν	named	if it agreed with me that the soul had been well tended; τὴν ψυχήν subject of the passive	agree that; τὴν ψυχήν subject of the passive
+gorgias	488.2	aci	ἔχειν#1	τὸ#1 δίκαιον#1	φῂς	named	how do you say that the just is; τὸ δίκαιον subject	saying; τὸ δίκαιον subject of πῶς ἔχειν
+gorgias	488.2	aci	ἄγειν	τὸν#1 κρείττω#1	φῂς	named	content of φῂς carried on, explaining τὸ δίκαιον: that the stronger carries off by force	φῂς of the question runs on, giving the content of τὸ δίκαιον; τὸν κρείττω subject
+gorgias	488.2	aci	ἄρχειν	τὸν#2 βελτίω#1	φῂς	named	content of φῂς carried on: that the better rules; coordinated with ἄγειν	φῂς runs on, coordinated with ἄγειν; τὸν βελτίω subject
+gorgias	488.2	aci	ἔχειν#2	τὸν#3 ἀμείνω	φῂς	named	content of φῂς carried on: that the superior has more; coordinated with ἄγειν	φῂς runs on, coordinated with ἄγειν; τὸν ἀμείνω subject
+gorgias	488.3	aci	ἀκροᾶσθαι	τοὺς#2 ἀσθενεστέρους	δεῖ	named	the weaker must obey the stronger; τοὺς ἀσθενεστέρους subject	impersonal; τοὺς ἀσθενεστέρους subject
+gorgias	490.1	aci	ἄρχειν#1	τοῦτον	δεῖ	named	this one must rule; τοῦτον subject	impersonal; τοῦτον subject
+gorgias	490.1	aci	ἄρχεσθαι	τοὺς	δεῖ	named	the others must be ruled; τούς subject	δεῖ carried over; τοὺς δ' subject
+gorgias	490.1	aci	ἔχειν#1	τὸν#2 ἄρχοντα	δεῖ	named	the ruler must have more; coordinated	δεῖ carried over; τὸν ἄρχοντα subject
+gorgias	490.3	aci	νέμειν	ἐκεῖνον	δεῖ	named	he must distribute all by virtue of ruling; ἐκεῖνον subject, πάντα object	impersonal; ἐκεῖνον subject, πάντα object
+gorgias	490.5	aci	περιπατεῖν	τὸν σκυτοτόμον	δεῖ#1	named	the shoemaker must walk about in the largest shoes; τὸν σκυτοτόμον subject	impersonal; τὸν σκυτοτόμον subject
+gorgias	491.4	aci	ἔχειν	τούτους	δίκαιον	named	the just is this, that these have more; noun + ἐστίν, the infinitive explains τοῦτο	τὸ δίκαιον τοῦτ' ἐστίν, the infinitive explains it: that these have more; τούτους subject
+gorgias	491.4	aci	ἄρχειν#2	αὐτὸν#2	δεῖ	named	is there no need that one rule oneself; the infinitive explains τοῦτο with δεῖ, αὐτόν subject	impersonal, the infinitive explains τοῦτο; αὐτὸν subject
+gorgias	491.5	aci	εἶναι	τὰς#1 ἐπιθυμίας μεγίστας	ἐᾶν	named	let the desires be as great as possible; ἐῶ, μεγίστας predicate	ἐῶ, aci by custom; τὰς ἐπιθυμίας subject, μεγίστας predicate
+gorgias	492.5	nci	εἶναι#2	οἱ#1 δεόμενοι εὐδαίμονες	λέγονται	named	personal passive, those who need nothing are said to be happy	personal passive; οἱ μηδενὸς δεόμενοι subject, εὐδαίμονες predicate
+gorgias	494.1	aci	εἶναι#1	τὸν#1 εὐδαιμονέστερον	λέγεις	named	do you say that the life of the unrestrained is happier; τόν (βίον) subject	saying; τὸν (βίον) τοῦ ἀκολάστου subject, εὐδαιμονέστερον predicate
+gorgias	494.1	aci	εἶναι#2	τὸν#3 βίον ἀμείνω	συγχωρῆσαι	named	persuade you to concede that the orderly life is better; content of συγχωρῆσαι, not of πείθω	concede that; τὸν κόσμιον βίον subject, ἀμείνω predicate
+gorgias	494.5	aci	εἶναι	τούτους εὐδαίμονας	λέγειν	named	will you dare to say that these are happy; τούτους subject	saying; τούτους subject, εὐδαίμονας predicate
+gorgias	498.4	aci	εἶναι#2	τὰ#1 ἀγαθὰ τὰς#1 ἡδονάς κακὰ τὰς#2 ἀνίας	φῂς	named	you say that the good things are the pleasures; φῂς carried on	φῂς carried over from the question before; τὰς ἡδονάς and τὰ ἀγαθά subject and predicate
+gorgias	499.2	aci	ἡγεῖσθαι	ἐμὲ ἄλλον ὁντινοῦν	οἴει	named	as if you think that I or anyone else does not believe; ἐμέ subject	thinking; ἐμὲ ἢ ἄλλον ὁντινοῦν subject
+gorgias	499.3	aci	ἔχειν	τὰ αὐτὰ	φάσκων	named	asserting that the same things are now so, now otherwise; τὰ αὐτά subject	saying; τὰ αὐτὰ subject of οὕτως ἔχειν
+gorgias	499.5	aci	εἶναι#2	τέλος τὸ ἀγαθόν	συνδοκεῖ	named	impersonal συνδοκεῖ σοι οὕτω, do you agree that the good is the end; τὸ ἀγαθόν subject, parallel to impersonal δεῖν	impersonal συνδοκεῖ; τὸ ἀγαθόν subject, τέλος predicate
+gorgias	499.5	aci	πράττεσθαι	πάντα τἆλλα	δεῖν	named	that all else must be done for its sake; πάντα τἆλλα subject of the passive	δεῖν (itself on συνδοκεῖ); πάντα τἆλλα subject of the passive
+gorgias	501.5	nci	εἶναι	τοιαύτη#1	δοκεῖ#1	named	personal δοκεῖ, flute playing seems to be such; τοιαύτη nominative predicate	personal δοκεῖ; ἡ αὐλητική understood as subject, τοιαύτη nominative predicate
+gorgias	502.1	nci	κιθαρῳδεῖν	-	ἐδόκει	named	personal ἐδόκει, Meles seemed to sing with an eye to the best; ὁ πατὴρ and βλέπων nominative	personal ἐδόκει; ὁ πατὴρ Μέλης subject, βλέπων nominative
+gorgias	503.4	aci	γεγονέναι	ἄνδρα τινὰ	εἴπω	named	I cannot say how any of these has been such a man; τινά subject, ἄνδρα predicate, γεγονέναι bracketed in the text	say that; τούτων τινὰ subject, τοιοῦτον ἄνδρα predicate (infinitive bracketed in the edition)
+gorgias	508.1	aci	συνέχειν	τὴν κοινωνίαν φιλίαν κοσμιότητα σωφροσύνην δικαιότητα	φασὶ@507.5	named	the wise say that community, friendship, order etc. hold heaven, earth, gods and men together	φασὶ δ' οἱ σοφοί: κοινωνία, φιλία etc. hold together heaven and earth (object)
+gorgias	508.5	aci	εἶναι	τὸ#4 τύπτειν τέμνειν αἴσχιον#1 κάκιον#1 κλέπτειν ἀνδραποδίζεσθαι τοιχωρυχεῖν ἀδικεῖν κάκιον#2 αἴσχιον#2	φημι@508.4	named	οὔ φημι ... ἀλλά: Socrates asserts that striking, cutting, stealing etc. is worse and uglier for the doer; articular infinitives are the subject	οὔ φημι ..., ἀλλὰ (φημὶ) τὸ τύπτειν ... αἴσχιον εἶναι: articular infinitives are the subject, neuter predicates; φημί carried on positively after ἀλλά
+gorgias	522.2	aci	κακηγορεῖν	με	φῇ	named	if someone says that I speak ill of the elders; με is carried on from the first member	ἐάν τίς με φῇ διαφθείρειν ... ἢ κακηγορεῖν: με subject, coordinated
+memorabilia-1	1.3	aci	εἰδέναι	τοὺς#1 ὄρνιθας τοὺς#2 ἀπαντῶντας	ὑπολαμβάνουσιν	named	they suppose that not the birds know, but that the gods give signs through them	they suppose that not the birds know
+memorabilia-1	1.3	aci	σημαίνειν	τοὺς#3 θεοὺς	ὑπολαμβάνουσιν	named	they suppose that not the birds know, but that the gods give signs through them	coordinated: but that the gods signify it through these
+memorabilia-1	1.9	aci	δαιμονᾶν#2	τοὺς#2 μαντευομένους	ἔφη#1	named	he said that those who consult oracles on what can be learnt are mad; same ἔφη as the first δαιμονᾶν	δαιμονᾶν ἔφη· δαιμονᾶν δὲ καὶ τοὺς μαντευομένους: the same ἔφη goes on
+memorabilia-1	1.9	aci	σημαίνειν	τοὺς#4 θεοὺς	ἔφη#2	named	report running on from ἔφη δὲ δεῖν: for the gods, he said, give signs to those to whom they are gracious	ἔφη δὲ δεῖν ...· τοὺς θεοὺς γὰρ ... σημαίνειν: report runs on with γάρ
+memorabilia-1	1.13	aci	δοξάζειν	τοὺς φρονοῦντας	-	none	reported reasoning after ἐπεί, taken up without a verb of saying; ἔφη is understood from ἐθαύμαζε δ’ εἰ (1.13), which itself governs only the εἰ-clause	report taken up without a verb of saying after ἐθαύμαζε εἰ ... (ἐπεὶ καὶ τοὺς ... δοξάζειν); ἔφη/ἔλεγε is understood from ἐθαύμαζε, which itself does not govern the infinitive
+memorabilia-1	1.14	aci	δεδιέναι	τοὺς#1	-	none	the reported reasoning of 1.13 goes on with no verb of saying; ἔφη understood from ἐθαύμαζε (1.13); some of the madmen fear nothing, others fear all, etc.	report taken up without a verb of saying after ἐθαύμαζε εἰ ... (ἐπεὶ καὶ τοὺς ... δοξάζειν); ἔφη/ἔλεγε is understood from ἐθαύμαζε, which itself does not govern the infinitive
+memorabilia-1	1.14	aci	φοβεῖσθαι	τοὺς#2	-	none	the reported reasoning of 1.13 goes on with no verb of saying; ἔφη understood from ἐθαύμαζε (1.13); some of the madmen fear nothing, others fear all, etc.	report taken up without a verb of saying after ἐθαύμαζε εἰ ... (ἐπεὶ καὶ τοὺς ... δοξάζειν); ἔφη/ἔλεγε is understood from ἐθαύμαζε, which itself does not govern the infinitive
+memorabilia-1	1.14	aci	τιμᾶν	τοὺς#3	-	none	the reported reasoning of 1.13 goes on with no verb of saying; ἔφη understood from ἐθαύμαζε (1.13); some of the madmen fear nothing, others fear all, etc.	report taken up without a verb of saying after ἐθαύμαζε εἰ ... (ἐπεὶ καὶ τοὺς ... δοξάζειν); ἔφη/ἔλεγε is understood from ἐθαύμαζε, which itself does not govern the infinitive
+memorabilia-1	1.14	aci	σέβεσθαι	τοὺς#4	-	none	the reported reasoning of 1.13 goes on with no verb of saying; ἔφη understood from ἐθαύμαζε (1.13); some of the madmen fear nothing, others fear all, etc.	report taken up without a verb of saying after ἐθαύμαζε εἰ ... (ἐπεὶ καὶ τοὺς ... δοξάζειν); ἔφη/ἔλεγε is understood from ἐθαύμαζε, which itself does not govern the infinitive
+memorabilia-1	1.14	aci	κινεῖσθαι	πάντα#1	δοκεῖν#3	named	τοῖς μὲν δοκεῖν ... τοῖς δέ: to some it seems that all moves, to others that nothing ever moves, comes to be or perishes	τοῖς μὲν δοκεῖν ἓν τὸ ὂν εἶναι, τοῖς δέ ...: the datives show that the same δοκεῖν goes on: to some it seems that all things are always in motion
+memorabilia-1	1.14	aci	κινηθῆναι	οὐδὲν#2	δοκεῖν#3	named	τοῖς μὲν δοκεῖν ... τοῖς δέ: to some it seems that all moves, to others that nothing ever moves, comes to be or perishes	τοῖς μὲν δοκεῖν ἓν τὸ ὂν εἶναι, τοῖς δέ ...: the datives show that the same δοκεῖν goes on: to some it seems that nothing would ever be moved
+memorabilia-1	1.14	aci	γίγνεσθαί	πάντα#2	δοκεῖν#3	named	τοῖς μὲν δοκεῖν ... τοῖς δέ: to some it seems that all moves, to others that nothing ever moves, comes to be or perishes	τοῖς μὲν δοκεῖν ἓν τὸ ὂν εἶναι, τοῖς δέ ...: the datives show that the same δοκεῖν goes on: to some it seems that all things come to be
+memorabilia-1	1.14	aci	ἀπόλλυσθαι	πάντα#2	δοκεῖν#3	named	τοῖς μὲν δοκεῖν ... τοῖς δέ: to some it seems that all moves, to others that nothing ever moves, comes to be or perishes	τοῖς μὲν δοκεῖν ἓν τὸ ὂν εἶναι, τοῖς δέ ...: the datives show that the same δοκεῖν goes on: to some it seems that all things perish
+memorabilia-1	1.14	aci	γενέσθαι	οὐδὲν#3	δοκεῖν#3	named	τοῖς μὲν δοκεῖν ... τοῖς δέ: to some it seems that all moves, to others that nothing ever moves, comes to be or perishes	τοῖς μὲν δοκεῖν ἓν τὸ ὂν εἶναι, τοῖς δέ ...: the datives show that the same δοκεῖν goes on: to some it seems that nothing would ever come to be
+memorabilia-1	1.14	aci	ἀπολεῖσθαι	οὐδὲν#3	δοκεῖν#3	named	τοῖς μὲν δοκεῖν ... τοῖς δέ: to some it seems that all moves, to others that nothing ever moves, comes to be or perishes	τοῖς μὲν δοκεῖν ἓν τὸ ὂν εἶναι, τοῖς δέ ...: the datives show that the same δοκεῖν goes on: to some it seems that nothing will ever perish
+memorabilia-1	1.16	aci	εἶναι	τοὺς#1 εἰδότας	ἡγεῖτο	named	he held that those who know these things are noble, those who do not would rightly be called slavish	he held those who know to be καλοὶ κἀγαθοί
+memorabilia-1	1.16	aci	κεκλῆσθαι	τοὺς#2 ἀγνοοῦντας	ἡγεῖτο	named	he held that those who know these things are noble, those who do not would rightly be called slavish	coordinated with εἶναι: the ignorant would justly be called slavish
+memorabilia-1	1.17	aci	παραγνῶναι	τοὺς δικαστάς	θαυμαστὸν#1	named	no wonder that the judges misjudged him	οὐδὲν θαυμαστὸν (ἐστί) that the judges misjudged
+memorabilia-1	1.19	aci	εἰδέναι#1	τοὺς θεοὺς#2	οἴονται	named	the many think that the gods know some things and not others	they think the gods know some things
+memorabilia-1	1.19	aci	εἰδέναι#2	τοὺς θεοὺς#2	οἴονται	named	the many think that the gods know some things and not others	coordinated: and do not know others
+memorabilia-1	1.19	aci	εἰδέναι#3	θεοὺς#3	ἡγεῖτο	named	Socrates held that the gods know everything	Socrates held that gods know everything
+memorabilia-1	2.4	aci	εἶναι	ταύτην τὴν#1 ἕξιν ὑγιεινήν	ἔφη	named	he said that this habit is healthy and does not hinder the care of the soul	ταύτην τὴν ἕξιν ὑγιεινὴν εἶναι ... ἔφη, verb follows
+memorabilia-1	2.4	aci	ἐμποδίζειν	ταύτην τὴν#1 ἕξιν	ἔφη	named	he said that this habit is healthy and does not hinder the care of the soul	coordinated, same ἔφη
+memorabilia-1	2.9	aci	θέλειν	μηδένα	μῶρον	named	μῶρον εἴη: it is foolish that nobody is willing to employ a pilot chosen by lot; parallel to καθιστάναι	μῶρον εἴη ... καθιστάναι, κυβερνήτῃ δὲ μηδένα θέλειν: foolish that nobody is willing
+memorabilia-1	2.10	aci	γίγνεσθαι	τοὺς#1 ἀσκοῦντας νομίζοντας βιαίους	οἶμαι	named	I think that those who practise wisdom least become violent	I think that those who practise wisdom become least violent
+memorabilia-1	2.14	aci	πράττεσθαι	πάντα	βουλομένω	named	wishing that everything be done through themselves (passive, δι’ ἑαυτῶν)	wishing that everything be done through themselves: πάντα subject of the passive
+memorabilia-1	2.21	aci	ἐπιλαθέσθαι	ἐπιλαθόμενον	θαυμαστὸν	named	no wonder that one who has forgotten these forgets moderation too; subject shown by the participle	οὐδὲν θαυμαστὸν (ἐστί) that one who forgot these forgets σωφροσύνη too; subject in the participle
+memorabilia-1	2.23	aci	σωφρονεῖν#1	σωφρονήσαντα	ἐνδέχεται	named	how is it not possible that one once moderate (able) be so no longer; subject shown by the participle	impersonal: is it not possible that one once σώφρων is so no more; participle shows the subject
+memorabilia-1	2.23	aci	ἀδυνατεῖν	δυνηθέντα	ἐνδέχεται	named	how is it not possible that one once moderate (able) be so no longer; subject shown by the participle	coordinated, δυνηθέντα shows the subject
+memorabilia-1	2.41	aci	φάναι#2	τὸν#1 Περικλέα	λέγεται@2.40	named	impersonal λέγεται Ἀλκιβιάδην διαλεχθῆναι; the whole reported dialogue with its φάναι + accusative hangs on it	λέγεται impersonal, Ἀλκιβιάδην ... διαλεχθῆναι; the φάναι of the reported dialogue hang on it
+memorabilia-1	2.41	aci	φάναι#3	τὸν#2 Ἀλκιβιάδην	λέγεται@2.40	named	impersonal λέγεται Ἀλκιβιάδην διαλεχθῆναι; the whole reported dialogue with its φάναι + accusative hangs on it	report of the dialogue runs on from λέγεται
+memorabilia-1	2.42	aci	φάναι#1	τὸν Περικλέα	λέγεται@2.40	named	impersonal λέγεται Ἀλκιβιάδην διαλεχθῆναι; the whole reported dialogue with its φάναι + accusative hangs on it	report of the dialogue runs on from λέγεται
+memorabilia-1	2.44	aci	φάναι#2	τὸν#2 Περικλέα#1	λέγεται@@2.40	named	impersonal λέγεται Ἀλκιβιάδην διαλεχθῆναι; the whole reported dialogue with its φάναι + accusative hangs on it	report runs on from λέγεται (δοκεῖ stands inside the quoted speech)
+memorabilia-1	2.44	aci	φάναι#3	τὸν#3 Περικλέα#2	λέγεται@@2.40	named	impersonal λέγεται Ἀλκιβιάδην διαλεχθῆναι; the whole reported dialogue with its φάναι + accusative hangs on it	report runs on from λέγεται (δοκεῖ stands inside the quoted speech)
+memorabilia-1	2.45	aci	φάναι	τὸν Περικλέα	λέγεται@@2.40	named	impersonal λέγεται Ἀλκιβιάδην διαλεχθῆναι; the whole reported dialogue with its φάναι + accusative hangs on it	report runs on from λέγεται (δοκεῖ stands inside the quoted speech)
+memorabilia-1	2.46	aci	φάναι#1	τὸν#1 Περικλέα	λέγεται@@2.40	named	impersonal λέγεται Ἀλκιβιάδην διαλεχθῆναι; the whole reported dialogue with its φάναι + accusative hangs on it	report of the dialogue runs on from λέγεται
+memorabilia-1	2.46	aci	φάναι#2	τὸν#2 Ἀλκιβιάδην	λέγεται@@2.40	named	impersonal λέγεται Ἀλκιβιάδην διαλεχθῆναι; the whole reported dialogue with its φάναι + accusative hangs on it	report of the dialogue runs on from λέγεται
+memorabilia-1	2.50	aci	δεδέσθαι#2	τοὺς#1 μαινομένους	ᾤετο#2	named	he thought that the mad would be bound with profit, and the ignorant would rightly learn	he thought madmen would be bound with profit
+memorabilia-1	2.50	aci	μανθάνειν	τοὺς#2 ἐπισταμένους	ᾤετο#2	named	he thought that the mad would be bound with profit, and the ignorant would rightly learn	coordinated by μέν/δέ, same ᾤετο: the ignorant would justly learn
+memorabilia-1	2.52	aci	φάσκειν	αὐτὸν#2	ἔφη	named	the accuser said that he declared	the accuser said that he (αὐτὸν) asserted
+memorabilia-1	2.52	aci	εἶναι#2	ἀξίους τοὺς#1 εἰδότας δυναμένους	φάσκειν	named	he declared that only those who know what is needful are worthy of honour; complement of φάσκειν	he asserted that only those who know are worthy of honour
+memorabilia-1	2.52	aci	διατιθέναι	αὐτόν	ἔφη	named	the accuser said that he so disposed his companions; coordinated with λέγειν and φάσκειν	accuser's report runs on: that he so disposed his companions
+memorabilia-1	2.56	aci	λέγειν	αὐτόν	ἔφη	named	the accuser said that he explained the verse so	accuser's report runs on: that he said of this verse
+memorabilia-1	2.57	aci	ἐργάζεσθαί	τοὺς#1 ποιοῦντας#1	ἔφη	named	he said that those who do something good work and are good workers	he said that those who do something good work
+memorabilia-1	2.57	aci	εἶναι#3	τοὺς#1 ποιοῦντας#1 ἐργάτας	ἔφη	named	he said that those who do something good work and are good workers	coordinated, ἐργάτας ἀγαθοὺς predicate
+memorabilia-1	2.58	aci	ἐξηγεῖσθαι	αὐτὸν#2	ἔφη	named	the accuser said that he expounded these lines so	ἔφη ὁ κατήγορος αὐτὸν λέγειν ...· ταῦτα δὴ αὐτὸν ἐξηγεῖσθαι: report runs on after the quotation
+memorabilia-1	2.58	aci	παίεσθαι	τοὺς δημότας πένητας	ἐπαινοίη	named	the poet approves that commoners and poor men be beaten; passive infinitive, state of affairs approved	that the poet approves that commoners be beaten: δημότας subject of the passive
+memorabilia-1	3.3	aci	εἶναι#1	τὰ#1 κεχαρισμένα#1	ἔφη#1	named	report after οὔ τε γὰρ ἔφη: for often the offerings of the bad would be more pleasing	οὔτε γὰρ ἔφη καλῶς ἔχειν ...· πολλάκις γὰρ ἂν ... εἶναι κεχαρισμένα: report runs on
+memorabilia-1	3.7	aci	γενέσθαι	τὸν#1 Ὀδυσσέα ὗν	οἴεσθαι	named	he said he thought that Circe made men swine, but that Odysseus did not become one; οἴεσθαι itself depends on ἔφη	οἴεσθαι ἔφη τὴν Κίρκην ποιεῖν ..., τὸν δὲ Ὀδυσσέα οὐ γενέσθαι ὗν: coordinated under οἴεσθαι
+memorabilia-1	3.9	aci	εἶναι#1	Κριτόβουλον	ἐνόμιζες	named	did you not think that Critobulus was one of the moderate	did you not think that Critobulus belongs to the σωφρονικοί
+memorabilia-1	4.1	aci	γεγονέναι	Σωκράτην κράτιστον	νομίζουσιν	named	if some think that Socrates was excellent at urging men to virtue	some think that Socrates was best at urging, κράτιστον predicate
+memorabilia-1	4.8	aci	συναρπάσαι	σε	δοκεῖς#2	named	δοκεῖς = "do you think": that you snatched up mind by luck; σε expressed, predicate not nominative	δοκεῖς "you think", not "seem": σε expressed as accusative subject, νοῦν object
+memorabilia-1	4.16	aci	ἐμφῦσαι	τοὺς θεοὺς	οἴει	named	do you think that the gods would have implanted the belief	do you think the gods would have implanted
+memorabilia-1	4.17	aci	τίθεσθαι	τὴν#1 φρόνησιν#1	οἴεσθαι	named	οἴεσθαι χρή: one must think that the wisdom in the whole orders all, and not that your eye and soul can, while the god's cannot	οἴεσθαι χρὴ: one must think that the φρόνησις in the universe disposes
+memorabilia-1	4.17	aci	δύνασθαι#1	τὸ#2 σὸν#2 ὄμμα	οἴεσθαι	named	οἴεσθαι χρή: one must think that the wisdom in the whole orders all, and not that your eye and soul can, while the god's cannot	coordinated: and not that your eye can
+memorabilia-1	4.17	aci	δύνασθαι#2	τὴν#2 σὴν ψυχὴν	οἴεσθαι	named	οἴεσθαι χρή: one must think that the wisdom in the whole orders all, and not that your eye and soul can, while the god's cannot	coordinated: nor that your soul can
+memorabilia-1	4.17	aci	εἶναι#2	τὴν#3 φρόνησιν#2 ἱκανὴν	οἴεσθαι	named	οἴεσθαι χρή: one must think that the wisdom in the whole orders all, and not that your eye and soul can, while the god's cannot	coordinated, ἱκανὴν predicate
+memorabilia-1	5.1	aci	σῶσαι	τὸν τοιοῦτον	οἰηθείημεν	named	how could we think that such a man would save us or master the enemy	how could we think that such a man would save us
+memorabilia-1	5.1	aci	κρατῆσαι	τὸν τοιοῦτον	οἰηθείημεν	named	how could we think that such a man would save us or master the enemy	coordinated: or overcome the enemy (object)
+memorabilia-1	5.3	aci	φυλάξασθαι	αὐτόν	ἄξιον	named	how is it not worth while that a man himself guard against becoming such; αὐτόν is subject	πῶς οὐκ ἄξιον (ἐστί) that one oneself (αὐτόν) guard against becoming such
+memorabilia-1	5.6	aci	καθιστάναι	τὸν λαμβάνοντα	νομίζων	named	thinking that he who takes money sets up a master over himself and is a slave	thinking that the taker of money sets up a master over himself
+memorabilia-1	5.6	aci	δουλεύειν	τὸν λαμβάνοντα	νομίζων	named	thinking that he who takes money sets up a master over himself and is a slave	coordinated with καθιστάναι
+memorabilia-1	6.8	aci	προχωρεῖν	γεωργίαν ναυκληρίαν ἄλλ’	ἡγούμενοι	named	those who think that their farming, shipping etc. goes well	believing that farming etc. goes well for them
+memorabilia-1	6.9	aci	γίγνεσθαι	ἑαυτόν βελτίω	ἡγεῖσθαι	named	the thought that one is oneself becoming better and gaining better friends; ἑαυτόν subject	ἑαυτόν ἡγεῖσθαι βελτίω γίγνεσθαι: to think that oneself becomes better, accusative expressed
+memorabilia-1	6.9	aci	κτᾶσθαι	ἑαυτόν	ἡγεῖσθαι	named	the thought that one is oneself becoming better and gaining better friends; ἑαυτόν subject	coordinated: and that one gains better friends; ἑαυτόν subject
+memorabilia-1	6.11	aci	εἶναι	τό ἱμάτιον τὴν οἰκίαν ἄλλο τι ἄξιον	νομίζων	named	thinking that the cloak or house is worth money; the nouns are also object of δοίης, but ἄξιον agrees with them as subject of εἶναι	thinking the cloak or house to be worth money
+memorabilia-1	7.4	aci	προστάττεσθαι	μείζω	ἔφη	named	he said that tasks beyond their power are laid on them; μείζω subject of the passive	he said that things beyond their power are imposed on them: μείζω subject of the passive
+memorabilia-2	1.6	aci	ἀσκεῖν	τὸν μέλλοντα	δεῖν	named	the future ruler must train himself; δεῖν itself depends on δοκεῖ	δοκεῖ σοι δεῖν τὸν μέλλοντα ἄρχειν ἀσκεῖν
+memorabilia-2	1.6	aci	φέρειν	τὸν μέλλοντα	ἀσκεῖν@1.6	mark taken out	ἀσκεῖν ... καὶ ταῦτα εὐπετῶς φέρειν = "train to bear these too with ease": complement of ἀσκεῖν, καί = "also" with ταῦτα; τὸν μέλλοντα is subject of ἀσκεῖν. Less likely: coordinated with ἀσκεῖν under δεῖν	καὶ ταῦτα "these things too" is the object of φέρειν: practise bearing these too easily; complement of ἀσκεῖν, not coordinated with it; τὸν μέλλοντα is the subject of ἀσκεῖν under δεῖν
+memorabilia-2	1.9	aci	παρασκευάζειν	τοὺς#1 θεράποντας	ἀξιῶ	named	I expect that the servants provide me with plenty and themselves touch none of it (will)	I require that the servants provide; ἀξιῶ of will
+memorabilia-2	1.9	aci	ἅπτεσθαι	τοὺς#1 θεράποντας	ἀξιῶ	named	I expect that the servants provide me with plenty and themselves touch none of it (will)	coordinated, αὐτοὺς δὲ takes the servants up
+memorabilia-2	1.9	aci	πορίζειν	τοὺς#2 ἄρχοντας	χρῆναι	named	cities think it necessary that the rulers provide goods and themselves abstain; χρῆναι depends on οἴονται	cities think it necessary that the rulers provide
+memorabilia-2	1.9	aci	ἀπέχεσθαι	τοὺς#2 ἄρχοντας	χρῆναι	named	cities think it necessary that the rulers provide goods and themselves abstain; χρῆναι depends on οἴονται	coordinated, αὐτοὺς δὲ takes the rulers up
+memorabilia-2	1.11	nci	εἶναί	ὁδός	δοκεῖ	named	δοκεῖ personal, τις μέση ὁδός nominative subject: a middle way seems to me to exist	δοκεῖ personal, τίς μέση ὁδός nominative subject
+memorabilia-2	1.19	aci	πονεῖν	τοὺς#1 πονοῦντας τούτους	οἴεσθαι	named	πῶς οὐκ οἴεσθαι χρή: one must think that these toil gladly and live in joy	οἴεσθαι χρή: one must think that these toil with pleasure
+memorabilia-2	1.19	aci	ζῆν	τοὺς#1 πονοῦντας	οἴεσθαι	named	πῶς οὐκ οἴεσθαι χρή: one must think that these toil gladly and live in joy	coordinated: and live rejoicing
+memorabilia-2	1.23	aci	ἰέναι	τὴν#1	φησὶ@@1.21	named	Prodicus' tale in unbroken report: he says that the one walked on, the other ran up and spoke	Prodicus' tale runs on from φησὶ γὰρ Ἡρακλέα
+memorabilia-2	1.23	aci	προσδραμεῖν	τὴν#2 ἑτέραν	φησὶ@@1.21	named	Prodicus' tale in unbroken report: he says that the one walked on, the other ran up and spoke	Prodicus' tale runs on from φησὶ
+memorabilia-2	1.23	aci	εἰπεῖν	τὴν#2 ἑτέραν	φησὶ@@1.21	named	Prodicus' tale in unbroken report: he says that the one walked on, the other ran up and spoke	coordinated with προσδραμεῖν, tale runs on from φησὶ
+memorabilia-2	1.27	aci	γενέσθαι	σε#2 ἐργάτην	ἐλπίζω	named	I hope that you will become a good worker and that I shall appear more honoured	I hope that you would become a good worker
+memorabilia-2	1.27	aci	φανῆναι	ἐμὲ#2	ἐλπίζω	named	I hope that you will become a good worker and that I shall appear more honoured	coordinated: and that I would appear more honoured
+memorabilia-2	1.28	aci	εἶναί	τοὺς#1 θεοὺς ἵλεως	βούλει#1	named	you wish that the gods be gracious to you	you wish the gods to be gracious to you, ἵλεως accusative plural
+memorabilia-2	1.28	aci	φέρειν	γῆν#1	βούλει#2	named	you wish that the earth bear rich fruit	you wish the land to bear fruit
+memorabilia-2	2.3	aci	εἶναι#1	οὓς	ἐποίησαν	named	ποιῶ "bring about": parents brought it about that the children exist, see and share in good things	ποιῶ "bring about": parents brought it about that they exist, οὓς subject
+memorabilia-2	2.3	aci	ἰδεῖν	οὓς	ἐποίησαν	named	ποιῶ "bring about": parents brought it about that the children exist, see and share in good things	coordinated, οὓς subject
+memorabilia-2	2.3	aci	μετασχεῖν	οὓς	ἐποίησαν	named	ποιῶ "bring about": parents brought it about that the children exist, see and share in good things	coordinated, οὓς subject
+memorabilia-2	2.5	aci	συνοίσειν	ὅσα	οἴηται	named	all that he thinks will be of use to them; relative ὅσα is the subject	whatever he thinks will benefit them: ὅσα subject
+memorabilia-2	2.9	aci	ἐλέγχειν	τὸν#1 ἐλέγχοντα	οἴονται	named	the actors do not think that the accuser accuses in order to punish, nor that the threatener threatens in order to harm	they do not think that the one who accuses accuses in order to harm
+memorabilia-2	2.9	aci	ἀπειλεῖν	τὸν#2 ἀπειλοῦντα	οἴονται	named	the actors do not think that the accuser accuses in order to punish, nor that the threatener threatens in order to harm	coordinated, τὸν ἀπειλοῦντα subject
+memorabilia-2	2.12	aci	γενέσθαι	συνοδοιπόρον σύμπλουν φίλον ἐχθρὸν	διαφέροι	named	would it make no difference to you that a fellow traveller become friend or foe; impersonal	would it make no difference that a fellow traveller become friend or enemy
+memorabilia-2	3.15	aci	ἡγεῖσθαι	τὸν πρεσβύτερον	νομίζεται	named	the opposite is the custom: that the elder lead; infinitive clause explains τἀναντία	the opposite is the custom, that the elder lead; infinitive explains τἀναντία with νομίζεται
+memorabilia-2	3.16	aci	παραχωρῆσαι	τὸν#1 νεώτερον	νομίζεται	named	it is the custom that the younger make way, rise, honour with a soft seat and yield in speech	is it not the custom that the younger give way
+memorabilia-2	3.16	aci	ὑπαναστῆναι	τὸν#1 νεώτερον	νομίζεται	named	it is the custom that the younger make way, rise, honour with a soft seat and yield in speech	coordinated, καθήμενον agrees with τὸν νεώτερον
+memorabilia-2	3.16	aci	τιμῆσαι	τὸν#1 νεώτερον	νομίζεται	named	it is the custom that the younger make way, rise, honour with a soft seat and yield in speech	coordinated, τὸν νεώτερον subject
+memorabilia-2	3.16	aci	ὑπεῖξαι	τὸν#1 νεώτερον	νομίζεται	named	it is the custom that the younger make way, rise, honour with a soft seat and yield in speech	coordinated, τὸν νεώτερον subject
+memorabilia-2	4.4	aci	φροντίζειν	αὐτοὺς	ἔφη	named	report running on from ὁρᾶν ἔφη: so much, he said, do they care for friends	ὁρᾶν ἔφη ...· τοσοῦτον αὐτοὺς φροντίζειν: report runs on; not on ὁρᾶν, which has participles
+memorabilia-2	5.4	aci	ἐξετάζειν	τινὰ	ἔχοι	named	καλῶς ἂν ἔχοι impersonal: it would be well that a man examine himself; τινὰ subject, ἑαυτόν object	καλῶς ἂν ἔχοι impersonal: it would be well that one examine oneself, τινὰ subject, ἑαυτόν object
+memorabilia-2	6.10	aci	εἶναι#2	φίλτρα	φασιν	named	they say that there are also love-charms	they say there are spells ...; and that there are φίλτρα too
+memorabilia-2	6.31	aci	ὑπομένειν#2	πάντας	φασὶν	named	they say that all stayed for the Sirens and were charmed; πάντας subject, Σειρῆνας object of ὑπομένειν	they say that all awaited the Sirens (object): πάντας subject
+memorabilia-2	6.31	aci	κηλεῖσθαι	πάντας	φασὶν	named	they say that all stayed for the Sirens and were charmed; πάντας subject, Σειρῆνας object of ὑπομένειν	coordinated: and were charmed listening
+memorabilia-2	6.36	aci	εἶναι	τὰς ἀγαθὰς προμνηστρίδας δεινὰς	ἔφη#2	named	Aspasia said that good matchmakers are clever ..., for the deceived hate each other	Aspasia said (ἔφη γάρ) that good matchmakers are skilled
+memorabilia-2	6.36	aci	μισεῖν	τοὺς ἐξαπατηθέντας	ἔφη#2	named	Aspasia said that good matchmakers are clever ..., for the deceived hate each other	report runs on with γάρ: the deceived hate each other
+memorabilia-2	7.4	aci	εἶναι#1	ἐλευθέρους#1 βελτίους#1	οἴει	named	do you think that the free persons at your house are better	do you think the free persons with you are better
+memorabilia-2	7.4	aci	εὐπορεῖν	τὸν	αἰσχρὸν	named	it is a shame that he prospers and that you are in want	αἰσχρὸν (ἐστί) that the one be well off
+memorabilia-2	7.4	aci	εἶναι#2	σὲ	αἰσχρὸν	named	it is a shame that he prospers and that you are in want	coordinated: and that you be in want
+memorabilia-2	7.9	aci	γίγνεσθαι	μείζω ἀπέχθειαν	κίνδυνος	named	κίνδυνος (ἐστί): there is danger that greater hatred arise and the former goodwill lessen	κίνδυνος (ἐστί) that greater enmity arise
+memorabilia-2	7.9	aci	μειοῦσθαι	τὴν#1 χάριν#1	κίνδυνος	named	κίνδυνος (ἐστί): there is danger that greater hatred arise and the former goodwill lessen	coordinated: and that the former goodwill lessen
+memorabilia-2	7.14	aci	εἰπεῖν	τὸν#1 κύνα#1	φασὶ@7.13	named	the fable goes on under φασὶ: they say that the dog, hearing this, said	φασὶ γὰρ ... τὴν οἶν εἰπεῖν; the fable runs on: the dog said
+memorabilia-2	8.6	aci	εἶναι	σε	οἶμαι	named	I think that you would least be blamed, best find help and live most easily	I think you would be least in blame
+memorabilia-2	8.6	aci	εὑρεῖν	σε	οἶμαι	named	I think that you would least be blamed, best find help and live most easily	coordinated, σε subject
+memorabilia-2	8.6	aci	ζῆν	σε	οἶμαι	named	I think that you would least be blamed, best find help and live most easily	coordinated, σε subject
+memorabilia-2	10.5	aci	ἐλθεῖν#1	τὸν Ἑρμογένην	κέλευσον	named	κελεύω with aci by custom: bid Hermogenes come	κελεύω + acc. and inf., by custom of the site: bid Hermogenes come
+memorabilia-3	1.2	aci	ἀμελῆσαι	τὸν βουλόμενον	αἰσχρὸν	named	αἰσχρόν (ἐστι) that the man who wishes to be general neglect it	αἰσχρὸν (ἐστι) that one who wants to be general should neglect to learn it
+memorabilia-3	1.3	aci	γίγνεσθαι	μεγάλα τά ἀγαθὰ	εἰκὸς	named	εἰκός (ἐστι) that great goods and evils come about	εἰκὸς (ἐστι) that great goods and evils result
+memorabilia-3	1.9	aci	τάττειν	σε#2	ἐκέλευσε	named	κελεύω with aci by custom: σε is to range the silver; ἀργύριον, τὸ κάλλιστον objects	κελεύω + σε τάττειν, by custom of the site: had he bidden you to arrange money
+memorabilia-3	3.3	aci	εἶναι	τοῦτο#2 ἐμὸν τὸ ἔργον	οἶμαι	named	I think this is not my task	I think this is not my task
+memorabilia-3	3.9	aci	ἐθέλειν	τοὺς ἄλλους	εἰκός	named	εἰκός (ἐστι) that the others are most willing to obey him	likely that the others are willing to obey him
+memorabilia-3	4.5	aci	ἐθέλειν	αὐτὸν	εἰκὸς	named	εἰκός (ἐστι) that he would be willing to spend	likely that he would be more willing to spend
+memorabilia-3	5.1	aci	ἔσεσθαι	τὴν πόλιν	ἐλπίδα	named	ἐλπίδα ἔχω that the city will be better and more glorious	ἐλπίδα ἔχω that the city will be better and more famous
+memorabilia-3	5.1	aci	κρατήσειν	τὴν πόλιν	ἐλπίδα	named	coordinated with ἔσεσθαι: hope that the city will overcome the enemy	coordinated with ἔσεσθαι: hope that the city will overcome the enemies
+memorabilia-3	5.8	aci	ἐπιμελεῖσθαι	αὐτοὺς#3	βουλόμεθα	named	we want them to take care to be first; αὐτοὺς subject	we want them to take care to be first in virtue; αὐτοὺς is subject of ἐπιμελεῖσθαι
+memorabilia-3	5.9	aci	γεγονέναι	προγόνους ἀρίστους	-	open	"remind them that their ancestors were the best, as they have heard" (ἀναμιμνῄσκοιμεν governs), or "remind them of the ancestors, who, as they have heard, were the best" (ἀκηκοότας governs)	reader 1: ἀναμιμνῄσκοιμεν@5.9 / ἀκηκοότας@5.9; reader 2: ἀναμιμνῄσκοιμεν@5.9
+memorabilia-3	5.13	aci	ἀμελῆσαι	Ἀθηναίους	οἶμαι	named	I think that the Athenians too neglected themselves	I think that the Athenians, far superior, neglected themselves
+memorabilia-3	5.13	aci	γεγονέναι	Ἀθηναίους χείρους	οἶμαι	named	coordinated with ἀμελῆσαι: and so became worse	coordinated with ἀμελῆσαι: and so became worse
+memorabilia-3	5.22	aci	διασῴζειν	σε#2	οἶμαί#2	named	I think that you preserve many of your father's stratagems	I think that you keep many of your father's stratagems
+memorabilia-3	5.22	aci	συνηχέναι	σε#2	οἶμαί#2	named	coordinated with διασῴζειν: and have gathered many	coordinated with διασῴζειν: and that you have gathered many
+memorabilia-3	5.23	aci	μεριμνᾶν	σε	οἶμαι	named	I think that you take much thought	I think that you take much thought
+memorabilia-3	5.23	aci	ζητεῖν	σε	οἶμαι	named	coordinated with μεριμνᾶν: and seek those who know; φειδόμενον agrees with σε	coordinated with μεριμνᾶν: and that you seek out those who know
+memorabilia-3	5.27	aci	εἶναι#1	Ἀθηναίους βλαβεροὺς	οἴει	named	do you not think that the Athenians would be harmful to the enemy	do you not think that the Athenians would be harmful to the enemies
+memorabilia-3	8.5	aci	εἶναι	ἄλλο#2 καλὸν	οἴει	named	do you think that one thing is good, another beautiful	do you think that one thing is good, another beautiful
+memorabilia-3	9.3	aci	μελετᾶν	πάντας τοὺς#2 εὐφυεστέρους τοὺς#3 ἀμβλυτέρους	χρὴ	named	all must learn and practise	χρὴ: all, gifted and dull, must learn and practise
+memorabilia-3	9.4	aci	εἶναι#1	τοὺς#1 ἐπισταμένους ποιοῦντας σοφούς ἀκρατεῖς#1	νομίζοι	named	asked if he thought that those who know but do the opposite are wise and incontinent	whether he thought those who know but do the contrary to be wise and incontinent
+memorabilia-3	9.5	aci	προελέσθαι	τοὺς#1 εἰδότας	ἔφη	named	report runs on from ἔφη: those who know this would choose nothing else	report running on from ἔφη: those who know this would choose nothing else
+memorabilia-3	9.5	aci	δύνασθαι#1	τοὺς#2 ἐπισταμένους	ἔφη	named	same report: those who do not know cannot do it	same report: those who do not know cannot do it
+memorabilia-3	9.5	aci	ἁμαρτάνειν#1	τοὺς#2 ἐπισταμένους	ἔφη	named	same report: they fail even if they try	same report: they fail even if they try
+memorabilia-3	9.5	aci	πράττειν#2	τοὺς#3 σοφοὺς#1	ἔφη	named	same report: the wise do what is fine and good	same report: the wise do what is fine and good
+memorabilia-3	9.5	aci	δύνασθαι#2	τοὺς#4 σοφοὺς#2	ἔφη	named	same report: the unwise cannot	same report: the unwise cannot
+memorabilia-3	9.5	aci	ἁμαρτάνειν#2	τοὺς#4 σοφοὺς#2	ἔφη	named	same report: they fail even if they try	same report: they fail even if they try
+memorabilia-3	9.6	aci	εἶναι#1	μανίαν#1 ἐναντίον	ἔφη#1	named	he said that madness is the opposite of wisdom	he said that madness is the contrary of wisdom
+memorabilia-3	9.6	aci	φάσκειν	τοὺς#1 πολλοὺς	ἔφη#2	named	τοὺς πολλοὺς ἔφη οὐ φάσκειν: he said that the many do not say	he said that most people do not call mad those who err in things unknown to most
+memorabilia-3	9.6	aci	καλεῖν	τοὺς#1 πολλοὺς	ἔφη#2	named	coordinated with φάσκειν: but that they call them mad	coordinated with φάσκειν: but call mad those who err in what the many know
+memorabilia-3	9.7	aci	δοκεῖν	τοὺς διαμαρτάνοντας	ἔφη#2@9.6	named	report runs on (γάρ): those who err a little do not seem mad to the many	the report runs on: those who err a little do not seem to the many to be mad
+memorabilia-3	9.7	aci	καλεῖν	αὐτοὺς	ἔφη#2@9.6	named	same report: they (αὐτούς, the many) call great derangement madness	same report: they (αὐτοὺς) call great derangement madness
+memorabilia-3	9.8	aci	συμβῆναι	τοῦτο	-	open	the report runs on from ὑπεμίμνῃσκεν ὅτι, passing into the infinitive, or takes up ἔφη	reader 1: ὑπεμίμνῃσκεν@9.8 / ἔφη@9.8; reader 2: ἔφη@9.8 / ὑπεμίμνῃσκεν@9.8
+memorabilia-3	9.8	aci	πάσχειν	τοὺς#2 ἠλιθίους	-	open	joined to συμβῆναι: ὑπεμίμνῃσκεν or ἔφη	reader 1: ὑπεμίμνῃσκεν@9.8 / ἔφη@9.8; reader 2: ἔφη@9.8 / ὑπεμίμνῃσκεν@9.8
+memorabilia-3	9.9	aci	ποιεῖν	τοὺς#2 πεττεύοντας τοὺς#3 γελωτοποιοῦντας	ἔφη#1	named	report runs on (καὶ γάρ): draught-players and jesters do something	report runs on with καὶ γάρ: draught-players and jesters too do something
+memorabilia-3	9.9	aci	σχολάζειν#2	οὐδένα	ἔφη#2	named	report runs on from πάντας ἔφη σχολάζειν: no one has leisure to go from better to worse	report runs on from πάντας ἔφη σχολάζειν: nobody has leisure to go from better to worse
+memorabilia-3	9.13	aci	γίγνεσθαι	τὸν#2 ἀποκτείνοντα ἀζήμιον	οἴει#1	named	do you think that he who kills them goes unpunished	do you think that he who kills his best allies goes unpunished
+memorabilia-3	9.13	aci	ζημιοῦσθαι	τὸν#2 ἀποκτείνοντα	οἴει#1	named	coordinated with γίγνεσθαι by ἤ	coordinated with γίγνεσθαι: or is punished lightly
+memorabilia-3	9.13	aci	σῴζεσθαι	τὸν#3 ποιοῦντα	οἴει#2	named	do you think that he who does this would be saved	do you think that he who does this would be saved
+memorabilia-3	9.13	aci	ἀπολέσθαι	τὸν#3 ποιοῦντα	οἴει#2	named	coordinated with σῴζεσθαι by ἤ: would perish	coordinated with σῴζεσθαι: or would perish
+memorabilia-3	9.15	aci	εἶναι#1	τοὺς#1 πράττοντας	ἔφη#1	named	he said that the best and dearest to the gods are those who do well; ἀρίστους predicate	he said that those who do farm work well are the best
+memorabilia-3	11.1	aci	εἰσιέναι	ζωγράφους	φήσαντος	named	genitive absolute, a man who said that painters go to her	gen. absolute: one of those present having said that painters go in to her
+memorabilia-3	12.6	nci	εἶναι	χρεία	δοκεῖ	named	δοκεῖ personal, χρεία subject, ἐλαχίστη predicate	δοκεῖ personal, ἐλαχίστη χρεία subject
+memorabilia-4	1.3	aci	γίγνεσθαι	ἀχθείσας ἀρίστας	ἐπιδεικνύων	named	showing that dogs well trained become best; the construction passes from participle (γιγνομένους) to infinitive	showing that well trained hounds become the best; the inf. takes the place of the earlier participle γιγνομένους
+memorabilia-4	8.11	nci	εἶναι#2	τοιοῦτος#2	ἐδόκει	named	ἐδόκει personal, τοιοῦτος predicate	ἐδόκει personal, Socrates subject, τοιοῦτος predicate
+oeconomicus	11.22	nci	διατελεῖν	-	δοκῶ#1	named	οὐ δοκῶ σοι διατελεῖν μελετῶν: personal, subject I, participle in the nominative	δοκῶ personal, "do I not seem to you to go on practising"
+oeconomicus	12.18	aci	ποιεῖν#1	αὐτὸν	οἷόν@12.17	named	answer continues the question εἰ οἷόν τέ ἐστιν ... ποιεῖν: no more than (it is possible) that one unmusical himself make others musical	answer to εἰ οἷόν τέ ἐστιν: no more (possible) than that one himself unmusical make others musical; οἷόν τέ ἐστι carried on from the question
+oeconomicus	13.5	nci	εἶναι	ἄξιος δυνάμενος	δοκεῖ	named	δοκεῖ personal, ὁ δυνάμενος subject, ἄξιος predicate	δοκεῖ personal, ὁ δυνάμενος subject, ἄξιος predicate
+oeconomicus	14.5	aci	θανατοῦσθαι	τοὺς ἐγχειροῦντας	γέγραπται	named	it is written that those who attempt it be put to death	it is written in the laws that those who attempt it be put to death
+oeconomicus	16.12	aci	χεῖσθαι	τὴν#1 γῆν	εἰκὸς	named	εἰκός ἐστι that the soil is loosened then	εἰκός ἐστι that the soil crumbles then
+oeconomicus	16.13	aci	ἔχειν	ταῦτα	χρῆναι	named	I think that this must be so; ἔχειν depends on χρῆναι, which depends on ἡγοῦμαι	ἡγοῦμαι χρῆναι: this must be so; ταῦτα subject of ἔχειν
+oeconomicus	18.4	aci	εἰδέναι	ταῦτα	ἡγῇ	named	do you think that these (the animals) know only so much	do you think that these (beasts) know only so much
+oeconomicus	18.7	aci	ἐπιπίπτειν	αὐτὰ	εἰκὸς	named	εἰκός (ἐστι) that the chaff falls on the grain	likely that it (chaff) falls on the grain
+oeconomicus	19.6	nci	εἶναι	ξηρὰ ὁμοία#1	δοκεῖ	named	δοκεῖ personal, ἡ περὶ τὸν Λυκαβηττόν subject, ξηρά predicate	δοκεῖ personal, ἡ (γῆ) περὶ τὸν Λυκαβηττόν subject, ξηρὰ predicate
+oeconomicus	19.8	aci	φῦναι	αὐτὰ	βουλόμενος	named	wishing that they grow as soon as possible	wishing that they (plants) grow as soon as possible
+oeconomicus	19.9	aci	ῥιζοῦσθαι	αὐτὸ	ἡγῇ	named	do you think that it would root better	do you think that it would root better
+oeconomicus	19.10	aci	ποιεῖν	ὀφθαλμοὺς	ἡγοῦμαι#1	named	I think that the buds under the earth do the same	I think that the buds under the ground do the same
+oeconomicus	19.10	aci	βλαστάνειν	ἰσχυρὸν τὸ#2 φυτὸν	ἡγοῦμαι#2	named	I think that the plant would grow fast	I think that the plant grows fast and strong
+oeconomicus	20.23	aci	εὐφραίνειν	τοῦτο	ᾤετο	named	he thought that this gives most delight; τοῦτο resumes πᾶν κτῆμα	he thought that this (what improves) gives most joy
+oeconomicus	21.2	aci	διαφέρειν	τοὺς ἑτέρους	συνομολογῶ	named	I agree that some differ much from others in judgement	I agree that some differ much from others in judgement
+oeconomicus	21.12	aci	εἶναι#2	οὓς ἀξίους	ἡγῶνται	named	whom they think to be worthy; οὕς subject, ἀξίους predicate	whom they think to be worthy; οὓς subject, ἀξίους predicate
+oeconomicus	21.12	nci	διατρίβειν	ὁ Τάνταλος	λέγεται	named	λέγεται personal, ὁ Τάνταλος subject, φοβούμενος nominative	λέγεται personal, ὁ Τάνταλος subject, φοβούμενος nominative
+parmenides	127.5	aci	φάναι#2	τὸν Ζήνωνα	ἔφη@127.4	named	report of Pythodorus runs on from ἔφη ὁ Πυθόδωρος: Zeno said	report of Pythodorus running on from ἔφη ὁ Πυθόδωρος: that Zeno said
+parmenides	130.1	aci	ἄχθεσθαι	τόν Παρμενίδην#1 τὸν#1 Ζήνωνα	οἴεσθαι	named	he thought that Parmenides and Zeno would be annoyed	Pythodorus thought that Parmenides and Zeno would be vexed
+parmenides	130.2	nci	εἶναι	τί αὐτὴ ὁμοιότης	δοκεῖ	named	δοκεῖ personal, αὐτὴ ὁμοιότης subject, τι predicate	δοκεῖ personal, αὐτὴ ὁμοιότης subject, τί predicate/indefinite
+parmenides	130.4	aci	εἶναι#3	εἶδος#2	οἰηθῆναι	named	to think that there is some form of them	to think that there is a form of them
+parmenides	130.5	nci	εἶναι	εἴδη ἄττα	δοκεῖ	named	δοκεῖ personal, εἴδη ἄττα subject: do certain forms seem to you to exist	δοκεῖ personal, εἴδη ἄττα subject ("there seem to you to be forms")
+parmenides	131.3	aci	μερίζεσθαι	τὸ#2 ἓν#1 εἶδος	φάναι#3	named	will you say that the one form is divided	will you be willing to say that the one form is divided
+parmenides	132.1	aci	εἶναι#1	ἓν#1 ἕκαστον εἶδος#1	οἴεσθαι	named	I suppose that you think that each form is one	that you think that each form is one
+parmenides	132.1	nci	εἶναι#2	πόλλ’ ἄττα μεγάλα#1	δόξῃ	named	δόξῃ personal, πόλλ’ ἄττα subject, μεγάλα predicate	δόξῃ personal, πόλλ’ ἄττα subject, μεγάλα predicate
+parmenides	132.3	aci	μετέχειν	τἆλλα	φῂς	named	by which you say that the other things partake of the forms	by which you say the other things partake of the forms
+parmenides	133.3	aci	εἶναι#1	ἄγνωστα αὐτὰ	ἀναγκάζων	named	who forces by argument that they are unknowable: a state of affairs proved, not a person forced	logical necessity: he who insists by argument that they are unknowable
+parmenides	133.3	aci	εἶναι#2	αὐτήν οὐσίαν#1	τίθεται	named	posits that there is some being itself by itself	posits that there is some essence by itself of each thing
+parmenides	134.3	aci	ἔχειν	τινα	φαίης#2	named	you would not say that anyone more than god has it	you would say that nobody rather than god has the most exact knowledge
+parmenides	137.2	aci	φάναι	τὸν Ζήνωνα	φάναι#1@136.5	named	ἔφη ὁ Ἀντιφῶν φάναι τὸν Πυθόδωρον: Pythodorus' report hangs on this φάναι (itself on ἔφη@136.5) and runs on to here	report of Pythodorus running on from ἔφη ὁ Ἀντιφῶν φάναι τὸν Πυθόδωρον: that Zeno said; φάναι itself hangs on ἔφη
+parmenides	141.4	aci	ἔχειν	ἕκαστον	ἀνάγκη#4@141.3	named	ἀνάγκη ἐστίν that each of them have the same age	ἀνάγκη ἐστίν that each of them has the same age as itself
+parmenides	141.4	aci	γίγνεσθαι	ἕκαστον πρεσβύτερόν νεώτερον	ἀνάγκη#4@141.3	named	coordinated with ἔχειν: and become older and younger	coordinated with ἔχειν: and becomes older and younger than itself
+phaedo	58.2	aci	καθαρεύειν	τὴν πόλιν	νόμος	named	νόμος ἐστίν that the city be pure	νόμος ἐστὶν that the city be pure
+phaedo	61.1	aci	ἐπικελεύειν#2	τὸ#1 ἐνύπνιον#1	ὑπελάμβανον@60.5	named	sentence runs over the section: I supposed that the dream so urged me	I supposed that the dream urged me likewise; continues the acc. and inf. of 60.5
+phaedo	70.2	aci	εἰπεῖν	τινα#2	οἶμαι	named	I do not think that anyone hearing would say	I do not think that anyone would say
+phaedo	78.3	aci	εἶναι	ταῦτα#2 τὰ#1 ἀσύνθετα	εἰκὸς	named	εἰκός (ἐστι) that these are the uncompounded things	likely that these are the uncompounded things
+phaedo	81.3	aci	ἀπαλλάξεσθαι	ψυχὴν	οἴει	named	do you think that a soul in this state will depart pure	do you think that a soul in such a state will depart pure
+phaedo	81.3	aci	εἶναι	ἐμβριθὲς τοῦτο	οἴεσθαι	named	one must think that this is heavy	one must think that this is heavy
+phaedo	82.2	aci	ἀφικνεῖσθαι	τούτους	εἰκός#1	named	εἰκός ἐστιν that these arrive at such a kind	εἰκός ἐστιν that these come into such a kind
+phaedo	83.4	aci	εἶναι	ταῦτα ἀληθῆ	δοξάζουσαν	named, words corrected	code right, words wrong: δοξάζουσαν is the governor (agrees with αὐτήν, the soul), not part of the aci; the words are ταῦτα ἀληθῆ: opining that these things are true	the construction is aci, but the words are wrong: δοξάζουσαν is the governing participle (of the soul), subject is ταῦτα, predicate ἀληθῆ; right words: ταῦτα ἀληθῆ
+phaedo	84.1	aci	λύειν	φιλοσοφίαν	χρῆναι	named	would not think that philosophy must release it; λύειν depends on χρῆναι	would not think that philosophy must release it; φιλοσοφίαν subject, αὐτὴν object
+phaedo	109.4	aci	εἶναι	τὸ ταὐτόν	πέπεισμαι@@109.1	named	the account ἔτι τοίνυν ... runs on from πρῶτον μὲν τοῦτο πέπεισμαι: I am convinced that the thing is the same; τὸ δέ is subject, not the article of the infinitive	exposition in the inf. running on from πέπεισμαι (ἔτι τοίνυν ... εἶναι): that it is the same thing
+phaedrus	232.2	aci	συμμένειν	φιλίαν#2	χαλεπὸν	named	χαλεπὸν εἶναι that friendship last	χαλεπὸν εἶναι: hard for friendship to last; φιλίαν subject
+phaedrus	235.4	aci	πεπληρῶσθαί	με	λείπεται@235.3	named	it remains that I have been filled from others' streams; οἶμαι parenthetic	λείπεται impersonal: it remains that I have been filled; οἶμαι is parenthetic
+phaedrus	237.2	nci	εἶναι	σοφὸς	δοκῶν	named, words corrected	participle δοκῶν personal, ὁ ἑταῖρος subject, σοφός predicate (δοκῶν in the words is the governor itself)	δοκῶν personal participle, ὁ ἑταῖρος subject, σοφὸς predicate
+phaedrus	272.5	aci	εἶναι#2	λέγοντα διωκτέον	φασὶ@272.4	named	governor certain, report runs on from φασί; impersonal διωκτέον εἶναι with τὸ εἰκός as object has no true subject; λέγοντα is the accusative of the agent, as with δεῖ, so aci by that analogy, else none; the governor is certain; one reader: λέγοντα is the agent of the impersonal διωκτέον, as with δεῖ, not a true subject	report running on from φασὶ: that the speaker must by all means pursue the probable; impersonal διωκτέον εἶναι, λέγοντα is the accusative of the agent with the verbal adjective
+phaedrus	278.1	aci	γεγονέναι	τοὺς#1 βελτίστους ὑπόμνησιν	ἡγούμενος@277.5	named	thinking that the best of them are a reminder for those who know	who thinks that the best of them have been a reminder for those who know
+phaedrus	278.1	aci	εἶναι#1	τό ἐναργὲς τέλεον ἄξιον	ἡγούμενος	named	thinking that only in these is the clear and perfect	who thinks that only in these is the clear, perfect and worthy
+phaedrus	278.1	aci	λέγεσθαι	τοὺς#2 τοιούτους λόγους	δεῖν	named	that such words must be called his true sons; δεῖν itself on ἡγούμενος	(thinking) that such speeches must be called his legitimate sons
+psymposium	175.1	aci	ἀπονίζειν	τὸν#2 παῖδα	ἔφη#2	named	he said that the slave washed him; ἕ object	he (Aristodemus) said that the slave washed him; παῖδα subject, ἓ object
+psymposium	176.2	aci	εἰπεῖν	τὸν#1 Ἀριστοφάνη	ἔφη#2@176.1	named	Aristodemus' report runs on from τὸν Παυσανίαν ἔφη κατάρχειν: Aristophanes said	report of Aristodemus running on from τὸν Παυσανίαν ἔφη κατάρχειν: that Aristophanes said
+psymposium	177.1	aci	εἰπεῖν	τὸν Ἐρυξίμαχον	ἔφη@176.4	named	Aristodemus' report runs on from ἔφη φάναι Φαῖδρον: Eryximachus said	report running on from ἔφη φάναι Φαῖδρον: that Eryximachus said
+psymposium	185.5	aci	φάναι	τὸν#1 Ἀριστοφάνη	ἔφη#2@185.3	named	report runs on from ἔφη ὁ Ἀριστόδημος: Aristophanes said	report running on from ἔφη ὁ Ἀριστόδημος: that Aristophanes said
+psymposium	187.1	aci	διαφέρεσθαι	ἁρμονίαν#2	φάναι	named	to say that a harmony is at variance	absurd to say that harmony is at variance
+psymposium	189.2	aci	εἰπεῖν	τὸν#1 Ἀριστοφάνη	ἔφη@189.1	named	report runs on from ἔφη εἰπεῖν τὸν Ἀριστοφάνη: Aristophanes laughed and said	report running on from ἔφη εἰπεῖν τὸν Ἀριστοφάνη: that Aristophanes laughed and said
+psymposium	194.1	aci	ἔχειν	τὸ#2 θέατρον	οἴεσθαι	named	through thinking that the audience has great expectation	from thinking that the audience has great expectation
+psymposium	194.5	aci	φάναι	τὸν#1 Ἀγάθωνα	ἔφη@194.4	named	report runs on from τὸν Φαῖδρον ἔφη εἰπεῖν: Agathon said	report running on from τὸν Φαῖδρον ἔφη εἰπεῖν: that Agathon said
+psymposium	195.1	aci	ἐπαινέσαι	ἡμᾶς	δίκαιον	named	δίκαιόν (ἐστι) that we praise Eros himself first	δίκαιον (ἐστι) that we praise Love so; ἡμᾶς subject, τὸν ἔρωτα object
+psymposium	197.1	aci	εἶναι	τήν ποίησιν σοφίαν	ἐναντιώσεται	named	who will deny that the making of living things is Eros' wisdom; μὴ οὐχί after the verb of opposing	who will oppose (μὴ οὐχὶ) that the making of living things is Love's wisdom
+psymposium	201.1	aci	φάναι#2	τὸν#2 Ἀγάθωνα	ἔφη@@200.4	named	report runs on from συμφάναι ἔφη τὸν Ἀγάθωνα, the last ἔφη of the narrator: Agathon said	report running on from συμφάναι ἔφη τὸν Ἀγάθωνα: that Agathon said
+psymposium	201.1	aci	φάναι#3	τὸν#3 Σωκράτη	ἔφη@@200.4	named	same report: Socrates said	same report: that Socrates said
+psymposium	202.2	nci	εἶναι#4	θεὸς	ὁμολογεῖταί	named	passive, personal: Eros (understood) is agreed to be a great god; θεός predicate	passive personal: Love is agreed to be a great god
+psymposium	202.3	nci	εἶναι#1	θεὸς	ὁμολογοῖτο	named	passive, personal: how would he be agreed to be a great god	passive personal: how would he be agreed to be a great god
+psymposium	202.3	aci	εἶναι#4	τινα καλόν εὐδαίμονα	φάναι	named	dare to deny that one of the gods is fair and happy	to deny that any of the gods is beautiful and happy
+psymposium	214.2	aci	εἰπεῖν#2	τὸν#3 Ἐρυξίμαχον#2	-	none	the last ἔφη of the narrator (Aristodemus) stands in 200.4, before the whole speech of Socrates and finite narration (ὡμολόγει, 201.1); the report is taken up again without a verb	reader 1: -; reader 2: ἔφη@200.4
+psymposium	214.4	aci	εἰπεῖν	τὸν#3 Ἀλκιβιάδην	-	none	the last ἔφη of the narrator (Aristodemus) stands in 200.4, before the whole speech of Socrates and finite narration (ὡμολόγει, 201.1); the report is taken up again without a verb	reader 1: -; reader 2: ἔφη@200.4
+psymposium	218.3	nci	γεγονέναι	σὺ ἐραστὴς ἄξιος	δοκεῖς	named	σὺ ἐμοὶ δοκεῖς personal, ἐραστὴς ἄξιος predicate	δοκεῖς personal, σὺ subject, ἐραστὴς ἄξιος predicate
+psymposium	220.5	aci	λαβεῖν	ἐμὲ	προθυμότερος	named	προθυμότερος ἐγένου + inf.: "you were keener that I should take the prize than you"; ἐμὲ (against σαυτόν) is subject	προθυμότερος ἐγένου + inf. "you were more eager that I receive it than yourself"; ἐμὲ (contrasted with σαυτόν) subject
+psymposium	222.3	aci	φάναι	τὸν Σωκράτη	-	none	the last ἔφη of the narrator (Aristodemus) stands in 200.4, before the whole speech of Socrates and finite narration (ὡμολόγει, 201.1); the report is taken up again without a verb	both readers named ἔφη@200.4, more than 7,500 words back; decided by the coordinating AI as for 214.2 and 214.4
+psymposium	222.4	aci	ἐρᾶν	ἐμὲ#1	δεῖν	named	οἰόμενος δεῖν ἐμὲ μὲν σοῦ ἐρᾶν: ἐμὲ is subject	"thinking that I must love you"; ἐμὲ subject
+psymposium	222.4	aci	ἐρᾶσθαι	Ἀγάθωνα#2	δεῖν	named	coordinated with ἐρᾶν under δεῖν; Ἀγάθωνα subject	coordinated with ἐρᾶν under δεῖν; Ἀγάθωνα subject
+psymposium	223.3	aci	ἐγρηγορέναι	Ἀγάθωνα Ἀριστοφάνη Σωκράτη#1	ἔφη@223.2	named	report of Aristodemus goes on ("that A., Ar. and S. alone were awake"); ἰδεῖν takes the participles καθεύδοντας, οἰχομένους, the clause then slips from ἰδεῖν into the inf. of the report	report of Aristodemus; ἰδεῖν takes the participles καθεύδοντας, οἰχομένους, the infinitive shifts back to the report "A., A. and S. alone were still awake"
+psymposium	223.4	aci	εἶναι#2	τὸν#2 ὄντα κωμῳδοποιὸν	ὁμολογεῖν	named	"to admit that he who is by art a tragic poet is also a comic poet"; second object clause of ὁμολογεῖν, beside εἶναι ἐπίστασθαι	"forced them to admit that ... the tragic poet by art is also a comic poet"; τὸν ... ὄντα subject
+rouse	80.32	aci	ἔχειν#1	αὐτὸν	ἀξιῶ@80.32	mark taken out	"but I myself claim to have them": the same subject, nominative αὐτὸς, no accusative; αὐτὸν belongs to the next sentence (αὐτὸν φημὶ δεῖν χάριν ἔχειν)	"I myself claim to keep them": subject is that of ἀξιῶ (αὐτὸς nominative), ταῦτα object; the αὐτὸν of the mark belongs to δεῖν χάριν ἔχειν (ἔχειν#2)
+sophist	230.5	aci	γεγονέναι	τὸν#3@230.4 ἀνέλεγκτον@230.4 ἀπαίδευτόν αἰσχρὸν	νομιστέον@230.4	named, words corrected	aci is right, words are wrong: subject is τὸν ἀνέλεγκτον [230.4] with ἀπαίδευτόν, αἰσχρὸν as predicate; ταῦτα (ἃ ...) is accusative of respect, not subject	"we must hold that the unrefuted man has become uneducated and ugly"; τὸν ἀνέλεγκτον subject; ταῦτα is accusative of respect
+sophist	232.5	nci	εἰρηκέναι	-	φαίνῃ@232.4	named	φαίνῃ personal, 2nd person: "you seem to me to have spoken of the Protagorean writings"; no predicate	φαίνῃ personal, "you" subject
+sophist	238.1	aci	προσγίγνεσθαι	τι#2	δυνατὸν	named, words corrected	aci is right, words are wrong: subject is τι only; δυνατὸν is predicate of εἶναι and governs προσγίγνεσθαι ("shall we say it possible that something be added to not-being")	"shall we say it is possible that something of beings is added to not-being"; τι subject (δυνατὸν is the governor, predicate of εἶναι, not of this infinitive)
+sophist	238.5	aci	δεῖν	τὸ#1 ὂν#1	ὑποθέμενος@238.5	mark taken out	δεῖν is impersonal and has no subject; τὸ μὴ ὂν is subject of μετέχειν, which depends on δεῖν: the aci belongs to μετέχειν	impersonal δεῖν after ὑποθέμενος has no subject accusative of its own; τὸ μὴ ὂν is subject of μετέχειν, there the aci belongs
+sophist	240.5	aci	εἶναι#1	τὰ#1 ὄντα#1	δοξάζουσαν	named, words corrected	aci is right, words are wrong: subject τὰ μὴ ὄντα; δοξάζουσαν (sc. τὴν ψευδῆ δόξαν) is the governor, not subject	"(opinion) judging that things that are not are not"; τὰ μὴ ὄντα subject
+sophist	240.5	aci	εἶναι#2	τὰ#2 ὄντα#2	δοξάζουσαν	named, words corrected	aci is right, words are wrong: subject τὰ μηδαμῶς ὄντα; δοξάζουσαν is the governor, not subject	coordinated by ἤ; τὰ μηδαμῶς ὄντα subject
+sophist	241.2	aci	εἶναι	τοῦτο ἀδυνατώτατον	διομολογησαμένους	named, words corrected	aci is right, words are wrong: subject τοῦτο, predicate ἀδυνατώτατον; διομολογησαμένους (with ἡμᾶς) is the governor	"having agreed that this is the most impossible of all"; τοῦτο subject, ἀδυνατώτατον predicate (διομολογησαμένους is the governor)
+sophist	254.2	aci	ἔχειν	ταῦτα	εἰκὸς	named	εἰκός (ἐστι) ταῦτα οὕτως ἔχειν	"it is likely that this too is so"; ταῦτα subject
+sophist	254.2	aci	κωλύειν	οὐδὲν	ὡμολόγηται	named	"it is agreed that ... nothing hinders some from sharing with all"; coordinated with ἐθέλειν	coordinated with κοινωνεῖν ἐθέλειν: agreed that nothing hinders; οὐδὲν subject
+sophist	255.2	aci	εἶναι#1	κίνησίν ταὐτὸν#1 θάτερον	λέγωμεν	named	μὴ λέγωμεν κίνησιν εἶναι ταὐτόν	"let us not say that motion is the same"; κίνησιν subject
+sophist	255.2	aci	εἶναι#2	κίνησιν στάσιν#2 ἀμφότερα	λέγοντες	named	λέγοντες κίνησιν καὶ στάσιν ἀμφότερα εἶναι	"saying that motion and rest both are"
+sophist	256.1	aci	εἶναι	τὴν κίνησιν ταὐτόν#1 ταὐτὸν#3	ὁμολογητέον	named	"it must be agreed that motion is the same and not the same"	"we must admit that motion is the same and not the same"
+sophist	257.1	aci	εἶναι	τὸ#1 ὂν#1 αὐτὸ ἕτερον	λεκτέον	named	"being itself must be said to be other than the rest"	"we must say that being itself is other than the rest"
+sophist	260.3	aci	εἶναι#2	πάντα μεστὰ	ἀνάγκη	named	πάντα ἀνάγκη μεστὰ εἶναι	"necessary that all is full of images"; πάντα subject
+sophist	260.4	aci	εἶναι#1	ψεῦδος	ἔξαρνον	named, words corrected	aci is right, words are wrong: subject ψεῦδος; ἔξαρνον ("denying that there is falsehood at all") is predicate of the sophist and the governor	ἔξαρνον γεγονέναι "denied that falsehood exists at all"; ψεῦδος subject (ἔξαρνον is the governor)
+sophist	260.4	aci	διανοεῖσθαί	τινα	ἔφαμεν@260.3	named	the report under ἔφαμεν runs on with the sophist's reasons (γάρ), answered by ἦν ταῦτα; τινα subject; the sophist's "saying" is only implied in ἔξαρνον	the sophist's grounds in continued indirect speech (γάρ), the report hangs on ἔφαμεν (nearer notion of saying in ἔξαρνον); τινα subject, τὸ μὴ ὂν object
+sophist	260.4	aci	λέγειν	τινα	ἔφαμεν@260.3	named	coordinated with διανοεῖσθαι (οὔτε ... οὔτε), the same report; τινα subject	coordinated with διανοεῖσθαι; τινα subject
+sophist	260.4	aci	μετέχειν#1	ὂν#2	ἔφαμεν@260.3	named	same report, further γάρ; subject τὸ μὴ ὂν	same report: "not-being has no share at all in being"; τὸ μὴ ὂν subject
+sophist	261.1	nci	εἶναι	ἀληθὲς λεχθέν	ἔοικεν	named	ἔοικεν personal, subject τὸ λεχθέν, predicate ἀληθὲς	ἔοικεν personal, τὸ λεχθέν subject, ἀληθὲς predicate
+sophist	262.5	aci	εἶναι#1	λόγον#2 λόγον#3	ἀναγκαῖον	named	"a statement must be a statement of something"	"it is necessary that speech is speech of something"
+sophist	262.5	aci	εἶναι#2	ποιόν αὐτὸν	δεῖ#1	named	ποιόν τινα αὐτὸν εἶναι δεῖ	"it must also be of some quality"; αὐτὸν subject, ποιόν τινα predicate
+sophist	267.1	aci	φαίνεσθαι	σχῆμά προσόμοιον φωνὴν	ποιῇ	named	ποιῶ "bring about": makes your figure, voice, appear like	ποιῶ "bring about that your figure or voice appears similar"
+statesman	263.2	aci	εἶναι#1	εἶδός μέρος#1 ἕτερον	-	open	content of διωρισμένον, "defined, that a form and a part are different", or of ἀκηκοέναι, "that you heard from me that"; the question τὸ ποῖον; stands between	reader 1: διωρισμένον@263.2 / ἀκηκοέναι@263.2; reader 2: διωρισμένον@263.2
+statesman	270.1	aci	συμποδηγεῖσθαι	-	φάναι@269.5	named	χρὴ φάναι τὸν κόσμον μήτε ... μήτε ..., ἀλλὰ ... συμποδηγεῖσθαι; subject τὸν κόσμον [269.5], shown by λαμβάνοντα	χρὴ φάναι ... ἀλλὰ: "we must say that it is guided"; subject τὸν κόσμον of 269.5, shown by λαμβάνοντα
+statesman	270.1	aci	ἰέναι#1	αὐτὸν	φάναι@269.5	named	coordinated τοτὲ μέν ... τοτὲ δέ; αὐτὸν = τὸν κόσμον	coordinated τοτὲ μὲν ... τοτὲ δέ; αὐτὸν subject
+statesman	284.4	aci	εἶναι	τὰς τέχνας πάσας	ἡγητέον	named	"one must hold that all the arts exist alike"	"we must hold that all arts are"
+statesman	289.1	aci	εἶναι	αὐτὸ τροφόν	ὀνομάσαντας	named, words corrected	aci is right, words are wrong: subject αὐτὸ, predicate τροφόν; ὀνομάσαντας (the speakers, agent of λεκτέον) is the governor, ὀνομάζειν τι εἶναί τι; λεκτέον goes with ἕβδομον	ὀνομάζω with εἶναι: "calling the whole of it our nurse"; αὐτὸ subject, τροφόν predicate (ὀνομάσαντας is the governor, itself with λεκτέον)
+statesman	293.5	aci	εἶναι	ταύτην#1 μόνην ὀρθὴν πολιτείαν	ῥητέον	named	"this must be said to be the only right constitution"	"we must say that this alone is a right constitution"
+statesman	294.3	aci	ποιεῖν	μηδένα#1	ἐῶντα	named	ἐῶ, by custom of the site: μηδένα subject	ἐῶ by custom of the site; μηδένα subject
+statesman	294.3	aci	ἐπερωτᾶν	μηδένα#2	ἐῶντα	named	coordinated with ποιεῖν under ἐῶντα; μηδένα subject	coordinated with ποιεῖν; μηδένα subject
+statesman	295.3	aci	μνημονεύσειν	τοὺς#1 γυμναζομένους τοὺς#2 κάμνοντας	οἰηθέντα	named	"thinking that the trainees or patients will not remember"	"thinking that the trainees or patients will not remember"
+statesman	295.3	aci	ἐθέλειν	ἰατρὸν γυμναστικὸν	εἴπωμεν@295.2	named	"let us say that a doctor ... would wish to write notes"; ἐθέλειν ἄν = potential	"let us say that the doctor or trainer would be willing"; ἂν ἐθέλειν
+statesman	295.4	aci	ἐκβαίνειν	αὐτὸν τὸν κάμνοντα	δεῖν	named	ἡγοῖτο δεῖν μὴ ἐκβαίνειν ... μήτε αὐτὸν ... μήτε τὸν κάμνοντα: subjects	ἡγοῖτο δεῖν: neither he himself nor the patient must transgress; αὐτὸν, τὸν κάμνοντα subjects
+statesman	297.4	aci	σῴζεσθαι	τὰς ἄλλας	δεῖ#2	named	τὰς ἄλλας δεῖ ... σῴζεσθαι	"the other constitutions must be preserved thus"; τὰς ἄλλας subject
+statesman	298.5	aci	ἄρχειν	καταστάντας	βουλευσαίμεθα@@298.2	named	contents of the resolution (βουλευσαίμεθα βουλήν τινα, ἐπιτρέπειν, συλλέξαι ...) go on over the interjection; καταστάντας subject	contents of the resolution (βουλευσαίμεθα βουλήν τινα), running on through 298.3-5; τοὺς καταστάντας subject
+statesman	299.1	aci	κατηγορεῖν	τὸν#1 βουλόμενον	δεήσει@298.5	named	δεήσει ... εἰσάγειν καὶ εὐθύνειν, κατηγορεῖν δὲ τὸν βουλόμενον	coordinated with εἰσάγειν, εὐθύνειν; τὸν βουλόμενον subject
+statesman	299.3	aci	εἰσάγειν	τὸν βουλόμενον	νόμον@299.2	named	contents of the law (θέσθαι νόμον ... ὀνομάζειν, εἶτα ... εἰσάγειν τὸν βουλόμενον)	θέσθαι νόμον: contents of the law, "that whoever wishes shall bring him to court"; τὸν βουλόμενον subject
+statesman	299.3	aci	εἶναι	οὐδὲν σοφώτερον	δεῖν	named	"nothing ought to be wiser than the laws"; δεῖν itself in the report of the law	"nothing must be wiser than the laws"; οὐδὲν subject
+statesman	299.3	aci	ἀγνοεῖν	οὐδένα	νόμον@299.2	named	the law's reasons in continued indirect speech (γάρ); no nearer verb of saying; coordinate with δεῖν, not dependent on it	motive of the law in indirect speech, continuing the contents of θέσθαι νόμον, parallel to δεῖν and ἐξεῖναι and not under δεῖν; οὐδένα subject
+statesman	300.3	aci	δρᾶν	ἕνα πλῆθος	ἐᾶν	named	ἐῶ, by custom of the site: μήτε ἕνα μήτε πλῆθος subject	ἐῶ by custom of the site; ἕνα, πλῆθος subjects
+statesman	300.3	aci	ποιήσειν	εἰδότα	ἔφαμεν	named	"we said that he who knows will do much"	"we said that the one who knows will do"; τὸν εἰδότα subject
+statesman	300.5	aci	εἶναι	πλῆθος#1 δυνατὸν	ὡμολογημένον	named	ὡμολογημένον κεῖται: "it stands agreed that no mass is able"	ὡμολογημένον κεῖται "it is agreed that no multitude is able"
+statesman	301.3	aci	γενέσθαι	μηδένα ἄξιον	ἀπιστησάντων	named	"disbelieving that anyone could be worthy"	"disbelieving that anyone could become worthy"; μηδένα subject
+statesman	302.3	aci	εἶναι	τρεῖς ταύτας#1	φημὶ	named	φημί ... εἶναι τρεῖς ταύτας	"I say that monarchy, rule of few and of many are these three"
+statesman	303.3	aci	ὁρᾶσθαι	Κενταυρικὸν	ἐρρήθη	named	"as was said, that a Centaur and Satyr troop is seen"; subject Κενταυρικὸν ... θίασον [303.4]; ἐρρήθη impersonal	"as was said just now, that a troop of Centaurs and Satyrs is seen"; Κενταυρικὸν ... θίασον subject
+statesman	303.5	nci	γίγνεσθαι	ταῦτα	λέγεται	named	λέγεται personal, ταῦτα subject	λέγεται personal, ταῦτα subject
+symposium	2.18	aci	ζητεῖν	με	δεήσει	named	οὐ δεήσει με ζητεῖν	"I shall not need to seek"; με subject
+symposium	2.18	aci	ἀποδύεσθαι	με	δεήσει	named	coordinated with ζητεῖν (οὐδέ); με, with πρεσβύτην ὄντα	coordinated; με ... πρεσβύτην ὄντα subject
+symposium	4.6	aci	κλινθῆναι	αὐτὸν#2	δεῖ	named	δεῖ ... κάμψαι, αὐτὸν δὲ κλινθῆναι: the Homeric imperative inf. is built by Niceratus into his δεῖ clause; αὐτὸν (the driver) subject	the Homeric line is fitted under ὅτι ... δεῖ, μέν/δέ with κάμψαι; αὐτὸν subject (in Homer itself imperatival infinitive)
+symposium	4.13	aci	κτᾶσθαι	τὸν#1 ἰσχυρὸν	δεῖ	named	τὸν ἰσχυρὸν δεῖ κτᾶσθαι	"the strong must acquire by toil"
+theaetetus	155.2	aci	εἶναι#1	τοῦτο	ἀδύνατον	named	"it is impossible that this be later without becoming"	"impossible that this should be without becoming"; τοῦτο subject
+theaetetus	157.1	aci	εἶναι#1	μηδὲν	ὑποληπτέον@156.5	named	"one must suppose that nothing is by itself"	"we must suppose that nothing is by itself"; μηδὲν subject
+theaetetus	157.1	aci	γίγνεσθαι	πάντα παντοῖα	ὑποληπτέον@156.5	named	coordinated with εἶναι (μέν ... δέ); πάντα subject	coordinated; πάντα subject
+theaetetus	158.1	aci	εἶναι#2	οὐδὲν	δεῖ	named	formally coordinated (ἀλλά) with ταῦτα καὶ εἶναι under πολλοῦ δεῖ; in sense only a positive "it is so / is agreed" is understood; οὐδὲν subject	coordinated by ἀλλὰ with the infinitive under πολλοῦ δεῖ, by zeugma: positive sense ("rather it holds that") understood; οὐδὲν subject
+theaetetus	164.4	aci	εἶναι#2	τοῦτο ἀδύνατον	-	open	"and (we proved) that this is impossible" (ἀπεδείξαμεν governs, ἀδύνατον is predicate), or "it is impossible that this be" (ἀδύνατον governs)	reader 1: ἀπεδείξαμεν@164.4 / ἀδύνατον@164.4; reader 2: ἀδύνατον@164.4 / ἀπεδείξαμεν@164.4
+theaetetus	167.3	aci	ποιεῖν	ῥήτορας	φημὶ@167.2	named	φημί καὶ τούτους ... ἐμποιεῖν, τοὺς δὲ ῥήτορας ... ποιεῖν	"I say that the good orators make"; ῥήτορας subject
+theaetetus	171.5	aci	διαφέρειν#2	ἄλλον#2	φάναι	named	ἐθελῆσαι ἂν φάναι μὴ πᾶν ... εἶναι, ἀλλὰ ἄλλον ἄλλου διαφέρειν	ἐθελῆσαι ἂν φάναι μὴ ... ἀλλὰ: "that here one differs from another"; ἄλλον subject
+theaetetus	172.1	aci	εἶναι#1	ταῦτα	-	open	the report of the doctrine goes on from φάναι over the reply, or looks forward to ὁμολογήσει of the δέ member	reader 1: φάναι@171.5 / ὁμολογήσει@172.1; reader 2: φάναι@171.5
+theaetetus	172.1	aci	εἶναι#2	σοφώτερον ἰδιώτην πόλιν	-	open	joined to the εἶναι before: φάναι or ὁμολογήσει	reader 1: φάναι@171.5 / ὁμολογήσει@172.1; reader 2: φάναι@171.5
+theaetetus	174.4	aci	ποιμαίνειν	αὐτούς	νομίζει	named	νομίζει αὐτοὺς ποιμαίνειν	"he thinks that they tend a more troublesome animal"; αὐτούς subject
+theaetetus	177.3	aci	ἐθέλειν	λέγοντας	ἔφαμεν	named	ἔφαμεν τοὺς ... λέγοντας ἐθέλειν	"we said that those who say ... are willing"; τοὺς ... λέγοντας subject
+theaetetus	178.3	aci	λήψεσθαι	πυρετὸν	οἰηθῇ#2	named	"thinks that a fever will seize him": πυρετὸν subject, reflexive αὑτὸν object	"thinks that a fever will seize him"; πυρετὸν subject, αὑτὸν object
+theaetetus	178.3	aci	ἀποβήσεσθαι	τὸ#2 μέλλον	φῶμεν	named	φῶμεν τὸ μέλλον ἀποβήσεσθαι	"shall we say that the future will turn out"; τὸ μέλλον subject
+theaetetus	179.3	aci	εἶναι#2	αὐτὰς ἐναργεῖς ἐπιστήμας	φάσκοντες	named	φάσκοντες αὐτὰς εἶναι	"those asserting that they are evident and knowledge"; αὐτὰς subject
+theaetetus	180.1	aci	εἶναι	μηδὲν βέβαιον	ἐᾶν	named	ἐῶ, by custom of the site: "let nothing be firm"	"to let nothing be firm"; μηδὲν subject, βέβαιον predicate
+theaetetus	180.3	aci	εἰδέναι	τὸν ἕτερον	ἡγεῖται	named	ὁ ἕτερος ἡγεῖται τὸν ἕτερον οὐδὲν εἰδέναι	"each thinks that the other knows nothing"; τὸν ἕτερον subject
+theaetetus	181.3	aci	κινεῖσθαι#1	τὰ πάντα	φασι	named	φασι τὰ πάντα κινεῖσθαι	"they say that all things move"
+theaetetus	181.4	aci	κινεῖσθαι	τὰ πάντα	φάσκουσιν	named	participle τοῖς φάσκουσιν: τὰ πάντα κινεῖσθαι	"those who assert that all things move"
+theaetetus	182.1	aci	φέρεσθαι	ἕκαστον	φάναι	named	ἐλέγομεν φάναι αὐτούς, φέρεσθαι ἕκαστον	"that they say that each of these moves"; ἕκαστον subject
+theaetetus	183.4	aci	ἑστάναι	τὸ πᾶν	φάσκοντας	named	φάσκοντας τὸ πᾶν ἑστάναι	"those who assert that the all stands still"
+theaetetus	185.4	nci	εἶναι	ὄργανον	δοκεῖ	named	δοκεῖ personal, ὄργανον subject ("no such organ seems to exist"); neuter, but ἡ ψυχὴ φαίνεται goes on personally	δοκεῖ personal, οὐδὲν τοιοῦτον ὄργανον subject
+theaetetus	187.5	aci	δοξάζειν	τινα	φαμεν	named	φαμεν ... τινα ἡμῶν δοξάζειν ψευδῆ	coordinated with εἶναι: "that one of us judges falsely"; τινα subject
+theaetetus	188.1	aci	δοξάζειν	τὸν δοξάζοντα	ἀνάγκη#1	named	ἀνάγκη τὸν δοξάζοντα δοξάζειν	"necessary that he who judges judges"; τὸν δοξάζοντα subject
+theaetetus	188.3	aci	εἶναι	αὐτὰ	οἴεταί	named	"does not think that what he knows is what he does not know"; αὐτὰ subject	"does not think that what he knows is what he does not know"; αὐτὰ subject
+theaetetus	189.5	aci	διανοεῖσθαι#1	αὐτὴν	ἀνάγκη#1	named	ἀνάγκη αὐτὴν (τὴν διάνοιαν) διανοεῖσθαι	"necessary that it (the mind) thinks both or one"; αὐτὴν subject
+theaetetus	190.4	aci	δοξάζειν#1	μηδένα	λέγω@190.3	named	λέγω αὐτὸ τῇδε, μηδένα δοξάζειν: "I mean it thus, that nobody judges"	"I mean it thus, that no one judges"; μηδένα subject
+theaetetus	191.1	aci	εἶναι	αὐτὰ#2	δοξάσαι	named	"impossible to judge that things one does not know are those (one knows)"; αὐτὰ in the accusative clause of δοξάσαι	"impossible to judge that they are what one does not know"; αὐτὰ subject
+theaetetus	197.2	aci	διαφέρειν	τοῦτο	φήσεις	named	φήσεις τοῦτο ἐκείνου διαφέρειν	"will you say that this differs from that"; τοῦτο subject
+theaetetus	197.2	aci	ἔχειν#2	αὐτὸν	φαῖμεν	named	οὐκ ἂν φαῖμεν αὐτὸν ἔχειν αὐτό	"we would not say that he has it"; αὐτὸν subject, αὐτό object
+theaetetus	197.3	aci	παραγεγονέναι	δύναμιν	φαῖμεν	named	same φαῖμεν ἄν goes on over the reply; δύναμιν subject	continues φαῖμεν (τρόπον μέν ... τρόπον δέ): "that a power has come to him"; δύναμιν subject
+theaetetus	198.3	aci	εἰδέναι	ὃν	ὡμολογήκαμεν	named	ὃν ὡμολογήκαμεν εἰδέναι: relative is the subject	"whom we have agreed to know every number"; relative ὃν subject
+theaetetus	199.3	aci	γίγνεσθαι	οὐδὲν	φαμεν@199.1	named	the infinitives from εἶναι on (οἷόν τ' εἶναι, ἀψευδεῖν, δοξάζειν, εἶναι, γίγνεσθαι) run on from φαμεν; οὐδὲν subject	series ἀδύνατόν φαμεν εἶναι ... οἷόν τ’ εἶναι ... ἀψευδεῖν ... εἶναι ... γίγνεσθαι; οὐδὲν subject
+theaetetus	199.4	aci	γνῶναι	τὴν ψυχὴν	ἀλογία	named	πολλὴ ἀλογία (ἐστί): "that the soul should know nothing"	πολλὴ ἀλογία (ἐστί) "great absurdity that the soul should know nothing"; τὴν ψυχὴν subject
+theaetetus	199.4	aci	ἀγνοῆσαι	τὴν ψυχὴν	ἀλογία	named	coordinated with γνῶναι; τὴν ψυχὴν subject	coordinated with γνῶναι; τὴν ψυχὴν subject
+theaetetus	199.5	aci	δοξάζειν	τὸν θηρεύοντα	-	open	joined to τιθέναι under ἔδει, "we should have … and the hunter should judge", or the content of τιθέναι, "suppose that the hunter judges"	reader 1: ἔδει@199.5; reader 2: ἔδει@199.5 / τιθέναι@199.5
+theaetetus	200.5	aci	εἶναι	τὴν ἀληθῆ#1 δόξαν ἐπιστήμην	εἰπόντες@200.4	named	the answer to "saying what of it shall we least contradict ourselves?", via ὅπερ ἐπεχειροῦμεν and τὸ ποῖον; no nearer verb (with ἐπεχειροῦμεν a λέγειν is understood)	answers τί ἂν αὐτὸ μάλιστα εἰπόντες (through ὅπερ ἐπεχειροῦμεν, τὸ ποῖον): "that true opinion is knowledge"
+theaetetus	200.5	aci	δείξειν	αὐτό	ἔφη	named	proverb αὐτὸ δείξει in indirect speech: αὐτό is subject ("it will show itself")	proverb αὐτὸ δείξει in report: "said that the thing itself would show"; αὐτό subject
+theaetetus	202.3	aci	εἶναι#2	δόξαν ἐπιστήμην#2	τίθεσαι	named	τίθεσαι ταύτῃ, δόξαν ... ἐπιστήμην εἶναι	τίθεσαι ταύτῃ "do you posit that true opinion with account is knowledge"
+theaetetus	202.5	aci	εἰπεῖν	τὸν εἰπόντα	οἴει	named	οἴει τὸν εἰπόντα εἰπεῖν	"do you think that he who said it said it looking elsewhere"; τὸν εἰπόντα subject
+theaetetus	204.1	aci	εἶναι#2	τὸ#1 ὅλον#1 μέρη#3	ἀνάγκη	named	τὸ ὅλον ἀνάγκη τὰ πάντα μέρη εἶναι	"necessary that the whole is all the parts"
+theaetetus	206.2	aci	λέγεσθαι	ἃ στοιχεῖα	ὁμολογήσειε	named	ἃ ... στοιχεῖα ... λέγεσθαι: relative is the subject, στοιχεῖα predicate	"which everyone would agree to be called elements"; relative ἃ subject
+theaetetus	206.2	aci	ἔχειν	τὸ#2 γένος	φήσομεν	named	φήσομεν τὸ γένος ἔχειν	"we shall say that the class of elements has clearer cognition"
+theaetetus	206.2	aci	παίζειν	αὐτόν	ἡγησόμεθ’	named	ἡγησόμεθα αὐτὸν παίζειν	"we shall think that he is joking"; αὐτόν subject
+theaetetus	206.3	aci	σημαίνειν	τὸν λόγον#2	βούλεται	named	"what does he want 'logos' to signify": will + own subject τὸν λόγον	"what does he want λόγος to signify to us"; τὸν λόγον subject
+theaetetus	206.4	aci	λέγειν	τὸν δρῶντα	φαμέν	named	τὸν δρῶντα λέγειν φαμέν	"we say that he who does this speaks"; τὸν δρῶντα subject
+theaetetus	207.4	aci	εἶναι#1	ἐπιστήμονα ὁντινοῦν	ἡγούμενος	named	ἡγούμενος ὁντινοῦν ἐπιστήμονα εἶναι	"thinking that anyone is a knower"; ὁντινοῦν subject, ἐπιστήμονα predicate
+theaetetus	207.5	aci	ἐπίστασθαι	τοὺς ἔχοντας	ἡγοῦμαι	named	οὐδὲ ἡγοῦμαι ἐπίστασθαι τοὺς οὕτως ἔχοντας	"I do not think that those in this state know"; τοὺς ἔχοντας subject
+theaetetus	208.1	aci	ἔχειν	τὸν#2 αὐτόν	κωλύει	named	"does anything prevent that the same man be in this state": state prevented, τὸν αὐτόν subject	"does anything prevent that the same man is so disposed": a state prevented, not an action hindered; τὸν αὐτόν subject
+theaetetus	208.3	aci	θήσεσθαι	τὸν ὁριζόμενον	ἔφαμεν	named	ἔφαμεν τὸν ὁριζόμενον θήσεσθαι	"we said that he who defines would posit"; τὸν ὁριζόμενον subject
+theaetetus	208.3	aci	εἶναι	ἐπιστήμην δόξαν ὀρθὴν	ὁριζόμενον	named	"defining knowledge to be right opinion with logos"	"defining that knowledge is right opinion with account"; ἐπιστήμην subject, δόξαν ὀρθὴν predicate
+theaetetus	208.5	nci	λέγεσθαι	τί#1	ἐφαίνετό	named	ἐφαίνετο personal, τι subject: "something seemed to me to be said"	ἐφαίνετο personal, τί (enclitic) subject: "something seemed to be said"

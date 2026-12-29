@@ -3,13 +3,18 @@
 1. a mark that names ὅ of ὅ τι names τι too; 2. hoste_inf names a form of εἰμί as governor only at the places read (εἰμί in its full sense); 3. the person beside προτρέπω is not S and has no aci;
 4. οὐδέν τι, μηδέν τι: οὐδέν accusative d, τι accusative a; 5. participles in the genitive joined by καί, ἤ, τε under one verb of hearing or perceiving: all marked or none (places read otherwise are named);
 6. art_inf, hoste_inf, prin: the words are the article, ὥστε (ὡς), πρίν alone, and the infinitive has no aci beside them (its subject is the member S);
-7. aci, nci, acc_abs, perc: a word in the genitive only where a reader found it to be the predicate or the subject itself (mark_words_2026-12-29.tsv, or a member n, s, S), and no conjunction; the marks read there and in mark_words_2_2026-12-29.tsv have the words decided there."""
+7. aci, nci, acc_abs, perc: a word in the genitive only where a reader found it to be the predicate or the subject itself (mark_words_2026-12-29.tsv, or a member n, s, S), and no conjunction; the marks read there and in mark_words_2_2026-12-29.tsv have the words decided there (the later list holds);
+8. aci, nci: a governing word, or the reason why none (mark_governors_2026-12-29.tsv, infinitives.tsv); the word is that read, and no word of its own mark; a mark taken out does not come back."""
 import glob, json, os, sys, unicodedata as ud
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = sys.argv[1] if len(sys.argv) > 1 else R; nf = lambda s: ud.normalize('NFC', s); bad = 0; n = [0] * 8
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = sys.argv[1] if len(sys.argv) > 1 else R; nf = lambda s: ud.normalize('NFC', s); bad = 0; n = [0] * 9
 KEY = {'art_inf': {'τὸ', 'τό', 'τοῦ', 'τῷ'}, 'hoste_inf': {'ὥστε', 'ὥστ’', 'ὥσθ’', 'ὡς', 'ὥς'}, 'prin': {'πρὶν', 'πρίν'}}
 FULL = {tuple(l.split('\t')[1:4]) for l in open(os.path.join(R, 'tools/stages/syntax_backlog_2026-12-29.tsv'), encoding='utf8') if l.startswith('ὥστε\t') and 'governor kept' in l}
-READ = {tuple(r[:4]): (r[5], r[8]) for f in ('mark_words_2026-12-29.tsv', 'mark_words_2_2026-12-29.tsv') for r in (l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools/stages', f), encoding='utf8') if l[0] != '#') if r[8] != 'taken out'}      # the second list holds where both have the mark
+READ = {tuple(r[:4]): (r[5], r[8]) for f in ('mark_words_2026-12-29.tsv', 'mark_words_2_2026-12-29.tsv', 'mark_words_3_2026-12-29.tsv') for r in (l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools/stages', f), encoding='utf8') if l[0] != '#')}      # the second list holds where both have the mark
+GONE = {k for k, v in READ.items() if v[1] == 'taken out'}; READ = {k: v for k, v in READ.items() if k not in GONE}
 READ.pop(('statesman', '301.5', 'aci', 'γίγνεσθαι'), None)      # personal since the second list: nci
+TAB = lambda f: [r for l in open(os.path.join(R, 'tools', f), encoding='utf8') if l.strip() and l[0] != '#' and (r := l.rstrip('\n').split('\t'))]
+GOV = {tuple(r[:4]): (r[5], r[6]) for r in TAB('stages/mark_governors_2026-12-29.tsv')}      # rule 8: text, section, mark, infinitive -> governing word, decision
+BARE = {tuple(r[:3]) for r in TAB('infinitives.tsv') if r[6] == '-'}                          # the register names none, with its reason there
 COMP = ('aci', 'nci', 'acc_abs', 'perc')
 NOT_PHRASE = {('theaetetus', '146.4')}                 # οὐδέν. τί δ’ ὅταν …: two sentences
 HEAR = {'ἀκούω', 'αἰσθάνομαι', 'πυνθάνομαι'}; APART = {('laches', '188.3'), ('alcibiades', '110.2')}     # σοφίας ὄντος ἀνδρός: attribute; ὄντος … ἀποροῦντος: read apart
@@ -42,6 +47,12 @@ for f in sorted(glob.glob(os.path.join(A, 'data', '*.json'))):
             if read and read[0] != now: fail(f'words of {c[1]} are not those read:', t, sec[c[0]][0], form(c[0]), now, '|', read[0])
             for j in c[2]:
                 if par(j) == 'conjunction' or not read and 'genitive' in par(j) and 'genitive' not in par(c[0]) and M and M[j] not in 'nsS': fail(f'word that is neither subject nor predicate in {c[1]}:', t, sec[c[0]][0], form(c[0]), w(j), par(j))
+        if c[1] in ('aci', 'nci') and c[0] in sec:
+            n[8] += 1; k = (t, sec[c[0]][0], c[1], form(c[0])); g = GOV.get(k)
+            if k in GONE: fail('a mark that was taken out is there again:', *k)
+            if not c[3] and (not g or g[1] not in ('none', 'open')) and (k[0], k[1], k[3]) not in BARE: fail('no governing word, and no reason for it in mark_governors_2026-12-29.tsv or infinitives.tsv:', *k)
+            if c[3] and g and (g[0] == '-' or w(c[3][0]) != g[0].split('@')[0].split('#')[0]): fail('governing word is not that read:', *k, w(c[3][0]), '|', g[0])
+            if set(c[2]) & set(c[3]): fail('the governing word is a word of its own mark:', *k)
         if c[1] == 'aci' and len(c) > 3 and c[3] and lem(c[3][0]) == 'προτρέπω': fail('aci under προτρέπω:', t, sec[c[0]][0], w(c[0]))
     for i, cs in marks.items():
         if i in sec and any(c[1] == 'aci' for c in cs) and any(c[1] in KEY for c in cs): fail('aci beside the article, ὥστε or πρίν:', t, sec[i][0], form(i))
@@ -54,4 +65,4 @@ for f in sorted(glob.glob(os.path.join(A, 'data', '*.json'))):
             for j in range(i + 1, min(i + 16, len(W))):
                 if 'participle' in par(j) and par(j).split('genitive')[1:] == par(i).split('genitive')[1:] and j not in marks and w(j - 1) in ('καὶ', 'ἢ') and (t, sec[i][0]) not in APART: fail('joined participle without the mark of the first:', t, sec[j][0], w(i), w(j))
 if READ: fail('marks read that are not in the data:', sorted(READ)[:5])
-print(f'rules of marks: {n[1]} marks with ὅ τι, {n[2]} ὥστε under εἰμί, {n[4]} οὐδέν τι, {n[5]} genitives after hearing, {n[6]} art_inf, hoste_inf, prin, {n[7]} aci, nci, acc_abs, perc; FAIL: {bad}'); sys.exit(bad > 0)
+print(f'rules of marks: {n[1]} marks with ὅ τι, {n[2]} ὥστε under εἰμί, {n[4]} οὐδέν τι, {n[5]} genitives after hearing, {n[6]} art_inf, hoste_inf, prin, {n[7]} aci, nci, acc_abs, perc, {n[8]} aci, nci with their governing word or the reason why none; FAIL: {bad}'); sys.exit(bad > 0)
