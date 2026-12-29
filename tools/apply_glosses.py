@@ -436,7 +436,7 @@ for line in open(os.path.join(here, 'text_corrections.tsv'), encoding='utf-8'):
             w[0] = w[0][1:]
     json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     # the word tokens follow the corrected spelling (καί τοι → καίτοι: the tokens καί + τοι stay, inside the one word)
-    _st = strip_signs
+    _st = lambda x: strip_signs(re.sub(r'^[«“]?‘|(?<=[.,·;!?])’(?=[»”]?$)', '', x))      # a closing single quotation mark after the stop (δεῦρο.’) is no elision, an opening one no part of the word
     ow, cw = [_st(x) for x in orig.split()], [_st(x) for x in corr.split()]
     if not ins and len(ow) == len(cw) and ow != cw:
         a, b = sc[2]

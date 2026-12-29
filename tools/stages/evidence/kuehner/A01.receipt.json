@@ -1,40 +1,36 @@
 {
- "commit": "330b2acc",
+ "commit": "c12f2731",
  "data": {
-  "kuehner.json": "16f0fa81be44"
+  "kuehner.json": "8c82efd908fd"
  },
- "date": "2026-12-23",
- "items_sha": "1d752c7940c2",
+ "date": "2026-12-30",
+ "items_sha": "dff8fcb57dcc",
  "mode": "delta",
  "producers": [
   {
-   "checked": 0,
+   "checked": 7287,
    "cmd": [
-    "align_glaux"
+    "study_base"
    ],
-   "error": "RuntimeError: kuehner: no GLAUx file in tools/roles.py TEXTS",
-   "exit": 99,
-   "expected": null,
-   "found": 0,
-   "name": "align",
+   "error": "",
+   "exit": 0,
+   "expected": 7287,
+   "found": 4,
+   "name": "base",
    "parts": {},
-   "program": "tools/stages.py:align_glaux",
-   "program_sha": "8870b89dcecd",
+   "program": "tools/stages.py:study_base",
+   "program_sha": "efca0ce4c22d",
    "reports": {
     "kuehner": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/kuehner/A01/kuehner/align.tsv",
-     "sha": null
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/kuehner/A01/kuehner/study_base.tsv",
+     "sha": "5212663a9fc0"
     }
    },
-   "run_id": "14f56f6a4e87",
-   "sources": {
-    "glaux_dir": {
-     "sha": "d6c862660e8b"
-    }
-   }
+   "run_id": "59b8d1d6ef15",
+   "sources": {}
   }
  ],
- "run_id": "14f56f6a4e87",
+ "run_id": "59b8d1d6ef15",
  "snapshot": {
   "greek": {
    "1.1": "4e7316c5fe56",
@@ -594,7 +590,7 @@
    "45.10": "a6015d1ef625",
    "45.11": "0e2ca0185b40",
    "45.12": "88ed3cbbc8fc",
-   "45.13": "65b9d6fce75b",
+   "45.13": "0258bd85fbdc",
    "45.14": "2f10f2253468",
    "45.15": "7bf8d7e8c6fd",
    "45.2": "fb5f14c4ade7",
@@ -734,7 +730,7 @@
    "53.13": "12b4a92ef0f7",
    "53.14": "2df892a59087",
    "53.15": "da3729880eff",
-   "53.2": "27cfffe903b8",
+   "53.2": "6f58892091ce",
    "53.3": "9301a1dde361",
    "53.4": "55308409cb24",
    "53.5": "a68532df896e",
@@ -878,7 +874,7 @@
    "6.6": "36cd33557bce",
    "6.7": "fa8b78e4a549",
    "6.8": "48aac22fa760",
-   "6.9": "1cdbab095da7",
+   "6.9": "a7e41b86bd90",
    "60.1": "f5bf8f871a7b",
    "60.10": "2a7d0adb53c8",
    "60.11": "7454823544a1",
@@ -1150,7 +1146,7 @@
    "9.4": "0e1fb255a549",
    "9.5": "2b7eea1b9851",
    "9.6": "2b21fee3b64a",
-   "9.7": "07bcb4989519",
+   "9.7": "271f5e2ac219",
    "9.8": "cdcf3c8c86b0",
    "9.9": "39fa62b5bcf0"
   }
