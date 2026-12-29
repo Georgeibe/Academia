@@ -418,8 +418,8 @@ def study_diff(X):
         out.append((sec.get(min(j1, len(now) - 1), '?'), ' '.join(old[i1:i2]), ' '.join(now[j1:j2]), min(j1, len(now) - 1) + 1, i1 + 1))
     return out, len(now)
 def study_words(t):
-    """the words of a phrase, exactly as written (accents, breathings, iota subscript, capitals); only stops, quotation marks, brackets at the edges and the stroke between two verses are left out. Anything else inside a word stays, and makes it another word"""
-    w = [x.strip('.,·;:!?()[]<>⟨⟩{}«»"“”„‘…†*-') for x in re.split(r'[\s—–/]+', re.sub("[\u02bc\u1fbd\u1fbf']", '’', unicodedata.normalize('NFC', t)))]; return [x for x in w if x]
+    """the words of a phrase, exactly as written (accents, breathings, iota subscript, capitals); only stops, quotation marks, brackets at the edges the stroke between two verses and a closing single quotation mark after a stop are left out. Anything else inside a word stays, and makes it another word"""
+    w = [x.strip('.,·;:!?()[]<>⟨⟩{}«»"“”„‘…†*-') for x in re.split(r'[\s—–/]+', re.sub(r'(?<=[.,·;!?])’(?=[»”]?(?:\s|$))', '', re.sub("[\u02bc\u1fbd\u1fbf']", '’', unicodedata.normalize('NFC', t))))]; return [x for x in w if x]
 def study_editions(): p = os.path.join(SD, 'study_editions.json'); return json.load(open(p, encoding='utf8')) if os.path.exists(p) else {}
 def study_context(X):
     """(words of the base transcription, words now, {section: [first, last] word of the base, from 0}) for study_evidence"""

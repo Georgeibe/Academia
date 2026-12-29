@@ -1,40 +1,36 @@
 {
- "commit": "330b2acc",
+ "commit": "9e53a1e1",
  "data": {
-  "white.json": "81787634219d"
+  "white.json": "4d1f6d971c28"
  },
- "date": "2026-12-23",
- "items_sha": "1d752c7940c2",
+ "date": "2026-12-30",
+ "items_sha": "96bb5895b32b",
  "mode": "delta",
  "producers": [
   {
-   "checked": 0,
+   "checked": 10588,
    "cmd": [
-    "align_glaux"
+    "study_base"
    ],
-   "error": "RuntimeError: white: no GLAUx file in tools/roles.py TEXTS",
-   "exit": 99,
-   "expected": null,
-   "found": 0,
-   "name": "align",
+   "error": "",
+   "exit": 0,
+   "expected": 10588,
+   "found": 2,
+   "name": "base",
    "parts": {},
-   "program": "tools/stages.py:align_glaux",
-   "program_sha": "8870b89dcecd",
+   "program": "tools/stages.py:study_base",
+   "program_sha": "efca0ce4c22d",
    "reports": {
     "white": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/white/A01/white/align.tsv",
-     "sha": null
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/white/A01/white/study_base.tsv",
+     "sha": "1ea2c835d0d0"
     }
    },
-   "run_id": "3e677cfac854",
-   "sources": {
-    "glaux_dir": {
-     "sha": "d6c862660e8b"
-    }
-   }
+   "run_id": "ba6da09c2378",
+   "sources": {}
   }
  ],
- "run_id": "3e677cfac854",
+ "run_id": "ba6da09c2378",
  "snapshot": {
   "greek": {
    "10.1": "8bac0b135d03",
@@ -181,7 +177,7 @@
    "20.2": "8ba9f1c56a88",
    "20.3": "4346fa9dee69",
    "20.4": "7f83045be14c",
-   "20.5": "8451146a7f24",
+   "20.5": "8642510ed9e2",
    "20.6": "52ea90ef14b5",
    "20.7": "144d2be3f14a",
    "20.8": "89612863ab52",
@@ -993,7 +989,7 @@
    "74.6": "5c9d570154ab",
    "74.7": "978d9ef5018d",
    "74.8": "6284660544e7",
-   "74.9": "2f6638c0234c",
+   "74.9": "48ff04f20759",
    "75.1": "0106d447c478",
    "75.10": "5250ac2d1064",
    "75.11": "97a49715811b",

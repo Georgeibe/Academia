@@ -23785,25 +23785,25 @@
     "provenance": 57465,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "fd9abad8",
+   "commit": "9e53a1e1",
    "data": {
-    "anabasis-1.json": "c2cc4be6c485",
-    "anabasis-2.json": "6abc22f6757e",
-    "anabasis-3.json": "304ab872c24c",
-    "anabasis-4.json": "8f8d451af3db",
-    "anabasis-5.json": "6920fd5873ce",
-    "anabasis-6.json": "8ef0fc3624fe",
-    "anabasis-7.json": "d2f6e20cadd4"
+    "anabasis-1.json": "94f75031d8ac",
+    "anabasis-2.json": "ade556765a40",
+    "anabasis-3.json": "99d49c9fe074",
+    "anabasis-4.json": "5fae7b325473",
+    "anabasis-5.json": "55fc3875146b",
+    "anabasis-6.json": "a29125bc3104",
+    "anabasis-7.json": "916bb5dea3b2"
    },
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "evidence": "tools/stages/evidence/anabasis/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "4a9a28edd421",
+    "tools/card_read.py": "39ae5e5ac925",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
@@ -23813,7 +23813,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "2e05ecebbbc1",
+   "log_sha": "fbaf221dac73",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -26761,9 +26761,9 @@
      "7:8.9": "38cdab0135f6"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "509987 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n22557 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes white 79.14 τεταγμένοις ἔμπροσθεν: overridden in full by a later line (stale)"
   },
   "A10": {
    "algo": {
