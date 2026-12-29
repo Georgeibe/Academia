@@ -3,12 +3,13 @@
 1. a mark that names ὅ of ὅ τι names τι too; 2. hoste_inf names a form of εἰμί as governor only at the places read (εἰμί in its full sense); 3. the person beside προτρέπω is not S and has no aci;
 4. οὐδέν τι, μηδέν τι: οὐδέν accusative d, τι accusative a; 5. participles in the genitive joined by καί, ἤ, τε under one verb of hearing or perceiving: all marked or none (places read otherwise are named);
 6. art_inf, hoste_inf, prin: the words are the article, ὥστε (ὡς), πρίν alone, and the infinitive has no aci beside them (its subject is the member S);
-7. aci, nci, acc_abs, perc: a word in the genitive only where a reader found it to be the predicate or the subject itself (mark_words_2026-12-29.tsv, or a member n, s, S), and no conjunction; the 148 marks read have the words decided there."""
+7. aci, nci, acc_abs, perc: a word in the genitive only where a reader found it to be the predicate or the subject itself (mark_words_2026-12-29.tsv, or a member n, s, S), and no conjunction; the marks read there and in mark_words_2_2026-12-29.tsv have the words decided there."""
 import glob, json, os, sys, unicodedata as ud
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = sys.argv[1] if len(sys.argv) > 1 else R; nf = lambda s: ud.normalize('NFC', s); bad = 0; n = [0] * 8
 KEY = {'art_inf': {'τὸ', 'τό', 'τοῦ', 'τῷ'}, 'hoste_inf': {'ὥστε', 'ὥστ’', 'ὥσθ’', 'ὡς', 'ὥς'}, 'prin': {'πρὶν', 'πρίν'}}
 FULL = {tuple(l.split('\t')[1:4]) for l in open(os.path.join(R, 'tools/stages/syntax_backlog_2026-12-29.tsv'), encoding='utf8') if l.startswith('ὥστε\t') and 'governor kept' in l}
-READ = {tuple(r[:4]): (r[5], r[8]) for r in (l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools/stages/mark_words_2026-12-29.tsv'), encoding='utf8') if l[0] != '#')}
+READ = {tuple(r[:4]): (r[5], r[8]) for f in ('mark_words_2026-12-29.tsv', 'mark_words_2_2026-12-29.tsv') for r in (l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools/stages', f), encoding='utf8') if l[0] != '#')}      # the second list holds where both have the mark
+READ.pop(('statesman', '301.5', 'aci', 'γίγνεσθαι'), None)      # personal since the second list: nci
 COMP = ('aci', 'nci', 'acc_abs', 'perc')
 NOT_PHRASE = {('theaetetus', '146.4')}                 # οὐδέν. τί δ’ ὅταν …: two sentences
 HEAR = {'ἀκούω', 'αἰσθάνομαι', 'πυνθάνομαι'}; APART = {('laches', '188.3'), ('alcibiades', '110.2')}     # σοφίας ὄντος ἀνδρός: attribute; ὄντος … ἀποροῦντος: read apart
