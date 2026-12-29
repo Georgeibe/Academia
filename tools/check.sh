@@ -57,6 +57,7 @@ t "stage gate: its own tests" 4         python3 tools/test_stages.py
 t "reference books: access and places read" 0 python3 tools/test_refbooks.py
 t "dictionary page: additional entries, search" 0 python3 tools/test_lexicon.py
 t "marks and members: rules a program can see" 0 python3 tools/test_marks_rules.py
+t "words of two classes: every place as decided" 0 python3 tools/test_word_class.py
 t "sources" 0                           python3 tools/test_sources.py
 t "provenance" 3                        python3 tools/test_provenance.py
 t "participles" 4                       python3 tools/test_ptc.py

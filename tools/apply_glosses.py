@@ -671,6 +671,27 @@ for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
         _osti += n
 print('ὅ τι cards set to ὅστις', _osti)
 
+# ---------- ὅσπερ, ἥπερ, ὅπερ: every form of ὅς with -περ is the word ὅσπερ (owner, 29 December 2026; EDITORIAL.md 15a), also ᾗ περ printed apart: both parts carry its card ----------
+_osper = 0
+for f in sorted(glob.glob(os.path.join(here, '..', 'data', '*.json'))):
+    d = json.load(open(f, encoding='utf-8'))
+    if not isinstance(d, dict) or 'W' not in d or 'pages' not in d:
+        continue
+    W, L = d['W'], d['L']; idx = {unicodedata.normalize('NFC', l[0]): i for i, l in enumerate(L)}
+    nx = [unicodedata.normalize('NFC', w[0]).lower() for w in W]; hit = []
+    for i, x in enumerate(nx):
+        if L[W[i][1]][0] == 'ὅς' and x.endswith(('περ', 'πέρ')) and x not in ('περ', 'πέρ'): hit.append((i, W[i][2]))
+        elif x in ('περ', 'πέρ') and i and L[W[i - 1][1]][0] == 'ὅς': hit += [(i - 1, W[i - 1][2]), (i, W[i - 1][2])]
+    if not hit: continue
+    if 'ὅσπερ' not in idx:
+        src = _ALL['ὅσπερ']; L.append(list(src[:5]) + [0] + list(src[6:7])); idx['ὅσπερ'] = len(L) - 1
+    for i, q in hit: W[i][1] = idx['ὅσπερ']; W[i][2] = q
+    cnt = {}
+    for w in W: cnt[w[1]] = cnt.get(w[1], 0) + 1
+    for k_, l in enumerate(L): l[5] = cnt.get(k_, 0)
+    json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); _osper += len(hit)
+print('forms in -περ set to ὅσπερ', _osper)
+
 # ---------- duplicate lemmas (accent, breathing, case or dialect spelling of one word): tools/lemma_merge.json {old: new} ----------
 _MG = {unicodedata.normalize('NFC', k): unicodedata.normalize('NFC', v) for k, v in json.load(open(os.path.join(here, 'lemma_merge.json'), encoding='utf-8')).items()}
 _ALL = {}
