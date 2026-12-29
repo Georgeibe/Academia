@@ -119,10 +119,13 @@ def like(pool, true, n, D, code, rnd, bar=lambda x: ()):
         if best[0] > 1.3: continue
         x, f, t, z = F[best[1]]; used.add(x['id']); x['fk'] = f; x['near'] = f[1]; x['tr'] = t; o.append(x)
     S_ = {k: collections.Counter(t[k] for t, _ in true) for k in true[0][0]}
-    while len(o) > n // 4:
+    floor = max(1, min(n, len(o)) // 4)   # of the places found, not of those asked for: many packages ask for more twins than two texts have
+    while len(o) > floor:
         over = max(((sum(x['tr'][k] == v for x in o) / len(o) - S_[k][v] / len(true), k, v) for k in S_ for v in {x['tr'][k] for x in o}), key=lambda z: z[0])
         if over[0] <= .06: break
-        z = rnd.choice([x for x in o if x['tr'][over[1]] == over[2]]); o.remove(z); del z['fk']
+        # of these the one without which all the traits together lie nearest to the true marks: a chance one may put another trait out (Gorgias, Protagoras, 29 December 2026)
+        C_ = {k: collections.Counter(x['tr'][k] for x in o) for k in S_}; m = len(o) - 1; off = lambda x: sum(max(0, (C_[k][v] - (x['tr'][k] == v)) / m - S_[k][v] / len(true)) ** 2 for k in S_ for v in C_[k])
+        z = min((x for x in o if x['tr'][over[1]] == over[2]), key=lambda x: (off(x), rnd.random())); o.remove(z); del z['fk']
     return o
 def controls(I, D, packs=1, seed=200):
     """{reader: {hidden, wrong, false: ids}}, the ids common to both. The numbers grow with the packages (those of the head of the file are for up to four). hidden: a true mark shown as missing; wrong: a true aci shown with the words of an object; false: an infinitive without a mark shown with one"""
