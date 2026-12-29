@@ -17,7 +17,7 @@ participle · P infinitive or participle as verbal core. These come from an auto
 - οὔ τε, οὐ δέ, μή τε stand as two words with cards οὔτε, οὐδέ; ὅ τι as two words under ὅστις.
 - Present-stem and perfect-stem forms that serve middle and passive are "m/p"; aorist and future middle and passive are kept apart. ἥκω, ᾠχόμην, οἶδα by their form (ἧκε impf; οἶδα pf).
 - Substantivised adjectives stay adjectives (οἱ πολέμιοι, οἱ βάρβαροι, ethnics in -ιος); αὐτός is "personal pronoun" everywhere; ὁ δέ, οἱ μέν are the article.
-- δύο and other undeclined numerals: "numeral (indeclinable)"; ἐμός, πᾶς, ἄλλος, ἕκαστος, οὐδείς are adjectives.
+- δύο: numeral with its case, dual, as on the cards (`numeral: accusative dual`; since 25 December 2026); other undeclined numerals: "numeral (indeclinable)"; ἐμός, πᾶς, ἄλλος, ἕκαστος, οὐδείς are adjectives.
 - Gender of a genitive or dative plural (or of a masc./neut. singular) is decided by what the word refers to here.
 
 ## Answer

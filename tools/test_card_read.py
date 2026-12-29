@@ -182,6 +182,8 @@ r = take(e, L('1.2', 'mark+ aci: πλοῖα ← ἔχοιεν', 'FIX', '', '', 
 # lines of the first form
 fresh(); C = data(); sys.path.insert(0, HERE)
 import card_read as M
+# two items of one section about the same missing mark, the readers' lines naming a word more or less: the word that does not belong to it stays as it is
+P_ = lambda *w: ('p', json.dumps(['hoste_inf', list(w)])); ok('a missing mark accepted without the word asked about: OK for that word is no contradiction', not M.touches(P_(1, 2, 3), P_(2, 3), 1, True)); ok('… but it is one for a word of the mark', M.touches(P_(1, 2, 3), P_(2, 3), 2, True) and M.touches(P_(2, 3), P_(1, 2, 3), 2, True))
 H = M.hashed(C); put(LEDGER, '#file\tsection\twords\tcorrections\tread by\tdate\thash of the cards\n' + ''.join(f'demo\t{k}\t3\t0\tagent\t2026-12-23\t{h}\n' for k, h in H.items())); r = run('coverage', 'demo')
 ok('old lines are shown apart', states() == ['old proof'] * 3 and 'answers not linked' in r.stdout); d, r = sheet(); ok('and are not packed again, which is said', 'old proof' in r.stdout and not os.path.exists(os.path.join(d, 'demo.01.txt')))
 d, r = sheet('--old'); was = get(LEDGER).splitlines()[1:]; take(d, GOOD); ok('a new line stands beside the old one', get(LEDGER).splitlines()[1:4] == was and states()[0] == 'corrected')

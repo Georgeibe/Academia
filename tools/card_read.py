@@ -232,6 +232,7 @@ def touches(g, t, w, stays):
     if g[0] == 'l': return not stays                                           # a question about a whole line: any correction in the section answers it
     if g[0] == 'w' or t[0] == 'w': return t == g
     if not stays: return any(w in I for _, I in marks_in(t))
+    if g[0] in 'pq' and t[0] in 'pq' and any(I and w in I for _, I in marks_in(g)) and not any(J is None or w in J for _, J in marks_in(t)): return False     # the mark is entered without this word: for the word nothing changes
     return not (g[0] in 'pq' and t[0] == 'm') and any(c == e and (I is None or I <= J or J <= I) for c, I in marks_in(g) for e, J in marks_in(t))
 def score(count, keys=None):
     """(points, number): found in full 1, in part 0.5, missed 0"""
