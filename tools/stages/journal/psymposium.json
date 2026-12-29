@@ -5520,11 +5520,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 20090
+    "syntax": 20088
    },
-   "commit": "0bd21756",
+   "commit": "fd9abad8",
    "data": {
-    "psymposium.json": "490ca4ee78aa"
+    "psymposium.json": "a88176c8db6f"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/psymposium/A10.log",
@@ -5534,18 +5534,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "1cd7c731974a",
+    "tools/infinitives.py": "6df1c84bb14b",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "f0975ed8b352",
+   "log_sha": "e98cdd96dc61",
    "rules": {
     "tools/alt_context.tsv": "1269d7c31df0",
     "tools/hortative.tsv": "dcf9214ef934",
     "tools/prep_case_fixes.tsv": "c8ecd9037364",
-    "tools/role_fixes.tsv": "4359f687aae5",
+    "tools/role_fixes.tsv": "fe9b4a65dbb2",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -7390,7 +7390,7 @@
      "194.2": "9e3fd7094a81",
      "194.3": "14a68f469dbb",
      "194.4": "a8707c7d6d9d",
-     "194.5": "28a9046b5a7e",
+     "194.5": "dd0cc4565fb4",
      "195.1": "3b418de46bab",
      "195.2": "f6f7b9b39220",
      "195.3": "328d23f64560",
@@ -7534,7 +7534,7 @@
      "223.1": "7111db055bdd",
      "223.2": "6bcbb2397c82",
      "223.3": "68f3c7b6b2ef",
-     "223.4": "8e7a6f55e595"
+     "223.4": "e58b59b47e87"
     },
     "syntax": {
      "172.1": "2790d1492e88",
@@ -7549,17 +7549,17 @@
      "174.3": "a07ab1074478",
      "174.4": "820820cf596e",
      "174.5": "1665a1ad1436",
-     "175.1": "26d83cd1dbec",
+     "175.1": "40920df0fd01",
      "175.2": "a856e0005f37",
      "175.3": "69ebe7e14aca",
      "175.4": "62d18967e466",
      "175.5": "d8873de2b9aa",
      "176.1": "ef94e467b332",
-     "176.2": "d2ff563d2a3e",
+     "176.2": "eecd1cac6db3",
      "176.3": "f810196b030a",
      "176.4": "04f29d1ae4ff",
      "176.5": "f33f9e737a7f",
-     "177.1": "428690929bd1",
+     "177.1": "c453e2abb65d",
      "177.3": "c6ee43859eb6",
      "177.4": "250a9cf6e34e",
      "178.1": "62a632a0eba6",
@@ -7597,16 +7597,16 @@
      "185.2": "6e724efbd4b3",
      "185.3": "02bc7611b08a",
      "185.4": "e02713a57293",
-     "185.5": "0f470504692d",
+     "185.5": "631ed09270d7",
      "186.1": "ad1fcf0f91a5",
      "186.4": "ecc87e4c1df6",
-     "187.1": "77c78f563d37",
+     "187.1": "c8cd750b3c92",
      "187.2": "c42f13f003ef",
      "187.4": "5f09b6d5ddbe",
      "187.5": "7c0ffe626d53",
      "188.4": "41fb2ec41c07",
      "189.1": "cbdb015699a8",
-     "189.2": "e8ef40c6870b",
+     "189.2": "bd23837b9db4",
      "189.3": "fd84c6bf076d",
      "189.4": "aa84687ee422",
      "190.1": "67831bfab61c",
@@ -7624,19 +7624,19 @@
      "193.3": "31d8c74bca05",
      "193.4": "4bb3a86abe8a",
      "193.5": "53b24b6f6409",
-     "194.1": "2e2eb8337713",
+     "194.1": "c96e78a72f29",
      "194.2": "01d895e68d02",
      "194.3": "18d89d179c6d",
      "194.4": "77763703d60e",
-     "194.5": "a6500735a9a9",
-     "195.1": "2668a98fd3e9",
+     "194.5": "91217ea0d3c2",
+     "195.1": "25746e491c99",
      "195.3": "612ce2a43fa6",
      "195.4": "90f1d12a71f7",
      "196.1": "dc91a083a065",
      "196.3": "65ea91701f17",
      "196.4": "33afb0afa2df",
      "196.5": "b53d3215f3c2",
-     "197.1": "6fa0859b44f9",
+     "197.1": "162bc4b05aca",
      "197.2": "08602b5f7d78",
      "197.3": "95c01aeecce0",
      "197.5": "3f174cd98e10",
@@ -7653,13 +7653,13 @@
      "200.2": "635c3a427074",
      "200.3": "7d064817c738",
      "200.4": "d91483ab9444",
-     "201.1": "43deee2d44dc",
+     "201.1": "06789d6f4b5e",
      "201.2": "48d8aad04020",
      "201.3": "224701c89cf8",
      "201.5": "866130383373",
      "202.1": "bf0aea9ce36d",
-     "202.2": "d63af659a216",
-     "202.3": "abf22af15768",
+     "202.2": "6747e716ba81",
+     "202.3": "01801a29a203",
      "202.4": "6ee4eaa7a98e",
      "202.5": "b110cf456e7f",
      "203.2": "9ea7a8b49085",
@@ -7718,7 +7718,7 @@
      "217.4": "629e69a46ef5",
      "217.5": "140b76b2da12",
      "218.1": "d8cf40685a4a",
-     "218.3": "f0d17f3123a7",
+     "218.3": "7a444b3354f3",
      "218.4": "f0a3d554d9cb",
      "218.5": "b62e3d02c286",
      "219.1": "9d54f53a3da9",
@@ -7729,7 +7729,7 @@
      "220.1": "706291f375a9",
      "220.2": "46d5e57e8e56",
      "220.4": "0fcc3090747d",
-     "220.5": "2fd8c90cb6a5",
+     "220.5": "68c0ce00e73f",
      "221.1": "ba0f96b4aa48",
      "221.2": "20906505b455",
      "221.3": "1babb4dc9b14",
@@ -7737,12 +7737,12 @@
      "221.5": "fb906cf8970b",
      "222.1": "4397b4e80972",
      "222.3": "9fd3e45c32b1",
-     "222.4": "9afe357881c3",
+     "222.4": "0b967331423e",
      "222.5": "ffb73c4fbee2",
      "223.1": "4e33432158f2",
      "223.2": "ca0823eea8b4",
-     "223.3": "e0c23cf28deb",
-     "223.4": "5ccfd4902e6d"
+     "223.3": "c0efe6229a68",
+     "223.4": "3dc01d2c7b3f"
     }
    },
    "status": "PASS",
@@ -7764,9 +7764,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "3651f3cb",
+   "commit": "fd9abad8",
    "data": {
-    "psymposium.json": "1e2296a439ef"
+    "psymposium.json": "a88176c8db6f"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/psymposium/A11.log",
@@ -7786,7 +7786,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "a0708ed14e54",
+   "log_sha": "08cec55577aa",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -8548,7 +8548,7 @@
      "γνώριμος": "9314805bab8e",
      "γοητεία": "76f43a561900",
      "γονεύς": "553817a86150",
-     "γυμναστικός": "0bd2c35e20fb",
+     "γυμναστικός": "64a0784089c8",
      "γυνή": "631fd843c799",
      "γόης": "1559353a7a18",
      "γῆ": "4cf3a69346f3",
@@ -8718,7 +8718,7 @@
      "θεά": "61979fbf03ae",
      "θεάομαι": "f5d21b35fcd3",
      "θεατός": "8661edb8cd01",
-     "θεοφιλής": "0feb07b9b359",
+     "θεοφιλής": "9694c4afc85c",
      "θεράπων": "20dadf311a45",
      "θεραπεύω": "b92e1cc1f0b1",
      "θερμός": "1e5ab3d9610b",
@@ -10067,21 +10067,21 @@
    "checked": {
     "grammar": 257
    },
-   "commit": "0bd21756",
+   "commit": "fd9abad8",
    "counts": {
-    "accepted": 401,
+    "accepted": 403,
     "fixed": 18,
-    "found": 419,
+    "found": 421,
     "unresolved": 0
    },
    "data": {
-    "psymposium.json": "490ca4ee78aa"
+    "psymposium.json": "a88176c8db6f"
    },
    "date": "2026-12-29",
-   "decisions_sha": "133847b8e91d",
+   "decisions_sha": "52b16ddeffc5",
    "evidence": "tools/stages/evidence/psymposium/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "2b77d8cd52f8",
+   "items_sha": "34a0069dd627",
    "mode": "delta",
    "producers": [
     {
@@ -10116,12 +10116,12 @@
        "sha": "2209e08f956f"
       }
      },
-     "run_id": "57bae6ded822",
+     "run_id": "3b920e3f77ad",
      "sources": {}
     }
    ],
-   "receipt_sha": "659980de6b73",
-   "reports_confirmed": "2026-12-29T20:14:53",
+   "receipt_sha": "7024fc48f27b",
+   "reports_confirmed": "2026-12-29T23:02:11",
    "rules": {
     "tools/token_fixes.tsv": "1cfea12724db"
    },
@@ -10498,7 +10498,7 @@
      "194.2": "9e3fd7094a81",
      "194.3": "14a68f469dbb",
      "194.4": "a8707c7d6d9d",
-     "194.5": "28a9046b5a7e",
+     "194.5": "dd0cc4565fb4",
      "195.1": "3b418de46bab",
      "195.2": "f6f7b9b39220",
      "195.3": "328d23f64560",
@@ -10642,7 +10642,7 @@
      "223.1": "7111db055bdd",
      "223.2": "6bcbb2397c82",
      "223.3": "68f3c7b6b2ef",
-     "223.4": "8e7a6f55e595"
+     "223.4": "e58b59b47e87"
     }
    },
    "status": "PASS",

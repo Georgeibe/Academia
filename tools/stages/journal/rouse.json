@@ -6794,11 +6794,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 3433
+    "syntax": 3432
    },
-   "commit": "0bd21756",
+   "commit": "fd9abad8",
    "data": {
-    "rouse.json": "bd58ac788ea8"
+    "rouse.json": "7c20544f3ee1"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/rouse/A10.log",
@@ -6808,15 +6808,15 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "1cd7c731974a",
+    "tools/infinitives.py": "6df1c84bb14b",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "1f1e47243a33",
+   "log_sha": "ce9e0748f422",
    "rules": {
-    "tools/alt_context.tsv": "4677cbb80dd5",
+    "tools/alt_context.tsv": "2a1b70cf8473",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "69670c17ae8d",
     "tools/role_fixes.tsv": "e3b0c44298fc",
@@ -9546,7 +9546,7 @@
      "8.1": "604e73693fd2",
      "80.10": "8fc84956a3f0",
      "80.26": "636231ead628",
-     "80.32": "a2aab67abad6",
+     "80.32": "65f1ceaf4c6f",
      "80.35": "ba0912fbc98f",
      "80.39": "0f4cb66ac8e9",
      "80.42": "e7d12e05dc39",
@@ -9612,9 +9612,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "3651f3cb",
+   "commit": "fd9abad8",
    "data": {
-    "rouse.json": "fe8309377fab"
+    "rouse.json": "7c20544f3ee1"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/rouse/A11.log",
@@ -9634,7 +9634,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "e3b67c467d0e",
+   "log_sha": "eba9be2e2c36",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -11534,7 +11534,7 @@
      "οἰμωγή": "41a2a944e516",
      "οἰμώζω": "98274ea5b505",
      "οἰνάριον": "ccf24682c748",
-     "οἰνοχόος": "fe8b904217d6",
+     "οἰνοχόος": "77a8d379c4fc",
      "οἰστράω": "3a23f6f53448",
      "οἰωνός": "3c62f4b6020f",
      "οἴκημα": "df77d0e4b467",

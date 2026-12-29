@@ -6337,11 +6337,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 25403
+    "syntax": 25402
    },
-   "commit": "0bd21756",
+   "commit": "fd9abad8",
    "data": {
-    "phaedo.json": "ab032d4d2d14"
+    "phaedo.json": "4bb621242a22"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/phaedo/A10.log",
@@ -6351,18 +6351,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "1cd7c731974a",
+    "tools/infinitives.py": "6df1c84bb14b",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "b1168d516d27",
+   "log_sha": "8f3fd2a4afe6",
    "rules": {
-    "tools/alt_context.tsv": "d1e799811f8b",
+    "tools/alt_context.tsv": "d9e2938317da",
     "tools/hortative.tsv": "f4fc30090901",
     "tools/prep_case_fixes.tsv": "2fe73237b073",
-    "tools/role_fixes.tsv": "cf0b2a716cad",
+    "tools/role_fixes.tsv": "f5241d3fde9b",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -8212,7 +8212,7 @@
      "108.2": "c675a5664e9e",
      "108.3": "8093d0279b8d",
      "108.4": "0f9112f04713",
-     "108.5": "661ccd9a4bac",
+     "108.5": "c2bd46654b69",
      "109.1": "903efc5d37d1",
      "109.2": "e4c67500de55",
      "109.3": "8cf1e32db9dc",
@@ -8507,11 +8507,11 @@
      "108.2": "bd8c75aedbdc",
      "108.3": "bfbc746af979",
      "108.4": "d89c99f7df82",
-     "108.5": "c6b9ef2bf8b8",
+     "108.5": "643b2608925b",
      "109.1": "939a31a8ed93",
      "109.2": "80035539e57a",
      "109.3": "e5c9aa1ba842",
-     "109.4": "ce39986debb5",
+     "109.4": "72e4a0675c03",
      "109.5": "6778418903a3",
      "110.1": "11ff20d99aab",
      "110.2": "a6cdb71c3ba1",
@@ -8546,7 +8546,7 @@
      "57.1": "b6dd4982ac49",
      "57.2": "888ef027a5d3",
      "58.1": "d05d99c33668",
-     "58.2": "014c31276cd2",
+     "58.2": "88a6f4a9a180",
      "58.3": "3318535a35bb",
      "58.4": "9f46f1044462",
      "58.5": "7adf67c0fb92",
@@ -8559,7 +8559,7 @@
      "60.3": "72d5ff7fbe63",
      "60.4": "d7d05eb60863",
      "60.5": "15865c5118d2",
-     "61.1": "508ec6bc6391",
+     "61.1": "96d707b84f53",
      "61.2": "ad438658f86e",
      "61.4": "ef84ea375462",
      "61.5": "1ff760fd5624",
@@ -8598,7 +8598,7 @@
      "69.2": "f2e60abd9dad",
      "69.5": "03008a9b47a9",
      "70.1": "09c5b5d6c255",
-     "70.2": "68a4ef22a784",
+     "70.2": "ba8b22ec7014",
      "70.3": "ae1d04492054",
      "70.4": "21ec9ba20461",
      "70.5": "60b1713c71a0",
@@ -8634,7 +8634,7 @@
      "77.5": "a12687c4ae42",
      "78.1": "4bcb9183dbd5",
      "78.2": "5d82605ca5c7",
-     "78.3": "c9b488c8c8f1",
+     "78.3": "652bca57a904",
      "79.1": "a9513bfb05a9",
      "79.2": "6da2f2efedf4",
      "79.3": "60868a593669",
@@ -8643,17 +8643,17 @@
      "80.2": "3d9304288c62",
      "81.1": "54c0177aeb5d",
      "81.2": "29032b1c0ee7",
-     "81.3": "8e1e9ddb0ace",
+     "81.3": "754f6c860873",
      "81.4": "4cfaf4ce9a4d",
      "81.5": "c7ff80480d89",
      "82.1": "b46c47dd912f",
-     "82.2": "ff3d7ba804d3",
+     "82.2": "1c7275541775",
      "82.3": "e41ab795f090",
      "83.1": "cb135ca82e8e",
      "83.3": "670648a69197",
-     "83.4": "555093e3bb5d",
+     "83.4": "917ad3a64be4",
      "83.5": "281783d9e07c",
-     "84.1": "7c036b65826e",
+     "84.1": "dcf221711b6a",
      "84.3": "e15bfcf22151",
      "84.4": "75a1e07bf73a",
      "84.5": "b9c688e5cdd1",
@@ -8743,9 +8743,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "3651f3cb",
+   "commit": "fd9abad8",
    "data": {
-    "phaedo.json": "13b2c8850e54"
+    "phaedo.json": "4bb621242a22"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/phaedo/A11.log",
@@ -8765,7 +8765,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "d69464cbd33a",
+   "log_sha": "7c4a10b8ddf7",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -9522,7 +9522,7 @@
      "γοητεύω": "d5bdadcbec9c",
      "γράφω": "fc5fad175d33",
      "γραφεύς": "3d14597d7142",
-     "γυμναστικός": "0bd2c35e20fb",
+     "γυμναστικός": "64a0784089c8",
      "γυνή": "631fd843c799",
      "γύψος": "e72c19316b76",
      "γῆ": "4cf3a69346f3",
@@ -10045,7 +10045,7 @@
      "πεμπτάς": "4d867ccd54da",
      "πενία": "c2ee62740dc9",
      "περίειμι (εἶμι)": "3e1cb33e729f",
-     "περίοδος": "4560d202785c",
+     "περίοδος": "752f457a0b37",
      "περαίνω": "1c8c48f8ed84",
      "περιέρχομαι": "5fdae80ebda1",
      "περιαμπέχω": "1ee6336ce66c",
@@ -10457,7 +10457,7 @@
      "ἀθρέω": "f623203496ba",
      "ἀθροίζω": "8c61e4ed6e1c",
      "ἀιδής": "39a68657c5c4",
-     "ἀκάθαρτος": "4583f2a2a183",
+     "ἀκάθαρτος": "1fdf466a6187",
      "ἀκίνδυνος": "68c780b8e5b2",
      "ἀκλινής": "89b63602baab",
      "ἀκοή": "c745f4228d1b",
@@ -11073,21 +11073,21 @@
    "checked": {
     "grammar": 303
    },
-   "commit": "0bd21756",
+   "commit": "fd9abad8",
    "counts": {
-    "accepted": 657,
+    "accepted": 658,
     "fixed": 25,
-    "found": 682,
+    "found": 683,
     "unresolved": 0
    },
    "data": {
-    "phaedo.json": "ab032d4d2d14"
+    "phaedo.json": "4bb621242a22"
    },
    "date": "2026-12-29",
-   "decisions_sha": "9127fa869d1f",
+   "decisions_sha": "c64bb6015856",
    "evidence": "tools/stages/evidence/phaedo/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "6d5de64374ea",
+   "items_sha": "56543145fc59",
    "mode": "delta",
    "producers": [
     {
@@ -11122,12 +11122,12 @@
        "sha": "65f87bb1fabe"
       }
      },
-     "run_id": "5f76e931b2f2",
+     "run_id": "fc554e394e04",
      "sources": {}
     }
    ],
-   "receipt_sha": "df9afd52609f",
-   "reports_confirmed": "2026-12-29T20:14:38",
+   "receipt_sha": "df1ae05ec1e6",
+   "reports_confirmed": "2026-12-29T23:02:08",
    "rules": {
     "tools/token_fixes.tsv": "d0a58765c9f5"
    },
@@ -11482,7 +11482,7 @@
      "108.2": "c675a5664e9e",
      "108.3": "8093d0279b8d",
      "108.4": "0f9112f04713",
-     "108.5": "661ccd9a4bac",
+     "108.5": "c2bd46654b69",
      "109.1": "903efc5d37d1",
      "109.2": "e4c67500de55",
      "109.3": "8cf1e32db9dc",

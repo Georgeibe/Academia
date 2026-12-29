@@ -6300,7 +6300,7 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 1217
    },
-   "commit": "0bd21756",
+   "commit": "fd9abad8",
    "data": {
     "kuehner.json": "39c6bf38e125"
    },
@@ -6312,15 +6312,15 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "1cd7c731974a",
+    "tools/infinitives.py": "6df1c84bb14b",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "308e285fe9b0",
+   "log_sha": "8ddafa6a396a",
    "rules": {
-    "tools/alt_context.tsv": "d89b6bbc1733",
+    "tools/alt_context.tsv": "ce58ce1de80d",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "e3b0c44298fc",
     "tools/role_fixes.tsv": "e3b0c44298fc",
@@ -7551,9 +7551,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "3651f3cb",
+   "commit": "fd9abad8",
    "data": {
-    "kuehner.json": "c719b0ac5f2c"
+    "kuehner.json": "39c6bf38e125"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/kuehner/A11.log",
@@ -7573,7 +7573,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "9867d8d57e6c",
+   "log_sha": "39845b01658e",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -8392,7 +8392,7 @@
      "εὐεστώ": "cbeeecd19156",
      "εὐθύνω": "b10b97cb7fc9",
      "εὐθύς": "5dc72005a9e6",
-     "εὐκοσμία": "d908054fae7a",
+     "εὐκοσμία": "da3e46f3cf0e",
      "εὐνομία": "06e746786190",
      "εὐσεβής": "b91659a544d4",
      "εὐτυχέω": "36b5f6f4197b",

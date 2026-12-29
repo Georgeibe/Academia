@@ -23785,11 +23785,11 @@
     "provenance": 57465,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "0bd21756",
+   "commit": "fd9abad8",
    "data": {
-    "anabasis-1.json": "5d073bcc8ecc",
+    "anabasis-1.json": "c2cc4be6c485",
     "anabasis-2.json": "6abc22f6757e",
-    "anabasis-3.json": "52a8f2a116eb",
+    "anabasis-3.json": "304ab872c24c",
     "anabasis-4.json": "8f8d451af3db",
     "anabasis-5.json": "6920fd5873ce",
     "anabasis-6.json": "8ef0fc3624fe",
@@ -23813,7 +23813,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "51fed78b77a1",
+   "log_sha": "2e05ecebbbc1",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -25447,7 +25447,7 @@
      "1:8.18": "7bffce00f68f",
      "1:8.19": "48b7cc0ba5f2",
      "1:8.2": "ce4b4e889cb3",
-     "1:8.20": "5d418108e1ea",
+     "1:8.20": "a14bd820cc66",
      "1:8.21": "02f2fa30ac6e",
      "1:8.22": "5bc81704ae59",
      "1:8.23": "e4f6f7333939",
@@ -26783,11 +26783,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 67327
    },
-   "commit": "0bd21756",
+   "commit": "fd9abad8",
    "data": {
-    "anabasis-1.json": "5d073bcc8ecc",
+    "anabasis-1.json": "c2cc4be6c485",
     "anabasis-2.json": "6abc22f6757e",
-    "anabasis-3.json": "52a8f2a116eb",
+    "anabasis-3.json": "304ab872c24c",
     "anabasis-4.json": "8f8d451af3db",
     "anabasis-5.json": "6920fd5873ce",
     "anabasis-6.json": "8ef0fc3624fe",
@@ -26801,15 +26801,15 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "1cd7c731974a",
+    "tools/infinitives.py": "6df1c84bb14b",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "cbf254bb31f7",
+   "log_sha": "87bb0bc69c68",
    "rules": {
-    "tools/alt_context.tsv": "567ca3582e71",
+    "tools/alt_context.tsv": "03fc821886bd",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "7744c9485cd0",
     "tools/role_fixes.tsv": "6dfc8b7d4fac",
@@ -36060,15 +36060,15 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "3651f3cb",
+   "commit": "fd9abad8",
    "data": {
-    "anabasis-1.json": "90907b8b9b25",
-    "anabasis-2.json": "517d555e314c",
-    "anabasis-3.json": "4225070fbb49",
-    "anabasis-4.json": "dc9f459bea10",
-    "anabasis-5.json": "6ef64acd26a8",
-    "anabasis-6.json": "9db1c0de6da6",
-    "anabasis-7.json": "f29f6c9ddf58"
+    "anabasis-1.json": "c2cc4be6c485",
+    "anabasis-2.json": "6abc22f6757e",
+    "anabasis-3.json": "304ab872c24c",
+    "anabasis-4.json": "8f8d451af3db",
+    "anabasis-5.json": "6920fd5873ce",
+    "anabasis-6.json": "8ef0fc3624fe",
+    "anabasis-7.json": "d2f6e20cadd4"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/anabasis/A11.log",
@@ -36088,7 +36088,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "de78f54e01fe",
+   "log_sha": "8b0d7407acc2",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -42468,7 +42468,7 @@
      "3:πεντηκοντήρ": "42ce0891ad45",
      "3:πεντηκοστύς": "00c5b1f39774",
      "3:περίειμι": "3e1cb33e729f",
-     "3:περίοδος": "4560d202785c",
+     "3:περίοδος": "752f457a0b37",
      "3:περίφοβος": "82ef7c69d7b8",
      "3:περαίνω": "1c8c48f8ed84",
      "3:περιγίγνομαι": "4ee4ee98d5a4",
@@ -43483,7 +43483,7 @@
      "4:οἰκέτης": "aac635665d73",
      "4:οἰκέω": "7b84442375c9",
      "4:οἰκία": "57402182645d",
-     "4:οἰνοχόος": "fe8b904217d6",
+     "4:οἰνοχόος": "77a8d379c4fc",
      "4:οἴομαι": "2054af858375",
      "4:οἴχομαι": "23fe7680c60a",
      "4:οἶδα": "ac96ff963350",
@@ -46876,7 +46876,7 @@
      "7:οἰκία": "57402182645d",
      "7:οἰκεῖος": "dd6739bf4499",
      "7:οἰκτίρω": "8bbe619377e9",
-     "7:οἰνοχόος": "fe8b904217d6",
+     "7:οἰνοχόος": "77a8d379c4fc",
      "7:οἴκημα": "df77d0e4b467",
      "7:οἴκησις": "c8b7e7c98d9d",
      "7:οἴομαι": "2054af858375",

@@ -4940,9 +4940,9 @@
     "provenance": 16142,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "0bd21756",
+   "commit": "fd9abad8",
    "data": {
-    "sophist.json": "c4e2050daeba"
+    "sophist.json": "7c79f2d78e41"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/sophist/A09.log",
@@ -4962,7 +4962,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "b3083fce175f",
+   "log_sha": "679f4cf921ee",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -5516,11 +5516,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 18512
+    "syntax": 18510
    },
-   "commit": "0bd21756",
+   "commit": "fd9abad8",
    "data": {
-    "sophist.json": "c4e2050daeba"
+    "sophist.json": "7c79f2d78e41"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/sophist/A10.log",
@@ -5530,18 +5530,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "1cd7c731974a",
+    "tools/infinitives.py": "6df1c84bb14b",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "2e855851432c",
+   "log_sha": "c315b48ac447",
    "rules": {
     "tools/alt_context.tsv": "926207c6b40b",
     "tools/hortative.tsv": "42f6489d4b3d",
     "tools/prep_case_fixes.tsv": "0593a7dd5ea3",
-    "tools/role_fixes.tsv": "a6709dc0bbab",
+    "tools/role_fixes.tsv": "f729eab1e818",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -7208,7 +7208,7 @@
      "239.5": "3f15e0a50393",
      "240.1": "7f6557ac7108",
      "240.2": "4b2671102981",
-     "240.3": "2b2df5523e03",
+     "240.3": "87f0c9d4423b",
      "240.4": "fa8e25c54c5e",
      "240.5": "76b41adfdc54",
      "241.1": "9c11204effc6",
@@ -7347,7 +7347,7 @@
      "267.4": "c813a436270c",
      "267.5": "b05f35d9d0c3",
      "268.1": "03bf54b2515d",
-     "268.2": "a6662af0e85b",
+     "268.2": "2301b1e475bd",
      "268.3": "7849f0f50435",
      "268.4": "34695915ade8"
     },
@@ -7405,12 +7405,12 @@
      "230.1": "af1a6bad457e",
      "230.2": "9a5b425e367f",
      "230.3": "af365997a2b7",
-     "230.5": "652f9da277f1",
+     "230.5": "f49c8bfc6a43",
      "231.2": "7e1214942dbb",
      "231.3": "35c85863d0da",
      "231.5": "d059604f6feb",
      "232.2": "2065ffaf2e0d",
-     "232.5": "e7d8506f019a",
+     "232.5": "16534a874405",
      "233.1": "9e8bc1dcc0bf",
      "233.2": "f913d69b6ff6",
      "233.4": "6cda155df24a",
@@ -7434,19 +7434,19 @@
      "237.3": "3bcc9b90b67f",
      "237.4": "cc11dd4f0946",
      "237.5": "a8d134b1855b",
-     "238.1": "e0d7004e11b8",
+     "238.1": "df0b52b36729",
      "238.2": "b65cf16164d6",
      "238.4": "11163810d3f6",
-     "238.5": "1431d02e48d1",
+     "238.5": "4ad2d15572e5",
      "239.1": "97dee5174fb6",
      "239.2": "acd22083d1fa",
      "239.3": "e910a567a95d",
      "240.1": "447b1ebb05b1",
-     "240.3": "6b7c22b0b6d4",
+     "240.3": "d65dbfa153a0",
      "240.4": "0b1bd6e5b716",
-     "240.5": "31efd3cd5a1f",
+     "240.5": "50992349664d",
      "241.1": "8a087cd8d727",
-     "241.2": "5dbe2726072b",
+     "241.2": "afa1dc07c459",
      "241.3": "34ac84ce1f67",
      "241.4": "6597a987a8c4",
      "241.5": "2badd3d75b57",
@@ -7501,16 +7501,16 @@
      "253.3": "2f025e3463d5",
      "253.4": "610ebdf3d6ce",
      "253.5": "71a0c6ce2268",
-     "254.2": "2d63ee8ba67c",
+     "254.2": "140a5742fa1e",
      "255.1": "2e2e729980f6",
-     "255.2": "25c7d65abcf8",
+     "255.2": "2d6d700f2437",
      "255.3": "4268873fcac3",
      "255.5": "a542766bfdfc",
-     "256.1": "8bd522a82421",
+     "256.1": "c68f56fc5324",
      "256.2": "8197b14a57eb",
      "256.3": "b0cbf678a986",
      "256.4": "0f5a1300c270",
-     "257.1": "1ebc890edbad",
+     "257.1": "96dbc4fbc880",
      "257.2": "7d1a106fad51",
      "257.3": "1c31d617709d",
      "257.4": "5397d442505c",
@@ -7525,16 +7525,16 @@
      "259.5": "66d8c8c3f8d3",
      "260.1": "f6f4787f40fe",
      "260.2": "635dcb440fe3",
-     "260.3": "e3e679254286",
-     "260.4": "dcc68d0c59d9",
+     "260.3": "8154c7113d67",
+     "260.4": "0c2f2a6f0fd2",
      "260.5": "bf66752f4177",
-     "261.1": "2f56ed212da6",
+     "261.1": "3fc98887cfde",
      "261.2": "9077a44c756c",
      "261.3": "dd34d6a612fd",
      "261.5": "a83a5df5544d",
      "262.3": "8eac4adcddfa",
      "262.4": "ee3f2011b67e",
-     "262.5": "d509e45dc377",
+     "262.5": "66a21107f00d",
      "263.1": "be866e9c06cd",
      "263.2": "e0e45eec552c",
      "263.3": "d370e79ca1e8",
@@ -7550,11 +7550,11 @@
      "266.1": "c6c3d2d8f285",
      "266.2": "f7c464c9f84b",
      "266.5": "724f4090d43d",
-     "267.1": "f3ee7914768f",
+     "267.1": "65c7a62282e4",
      "267.2": "406020ad5448",
      "267.3": "9e7112a4ef50",
      "267.4": "db2e04540567",
-     "268.2": "f00e6bb4eb4a",
+     "268.2": "1ec7ac58e97b",
      "268.4": "695d5fc444ad"
     }
    },
@@ -7577,9 +7577,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "3651f3cb",
+   "commit": "fd9abad8",
    "data": {
-    "sophist.json": "abf798b821d9"
+    "sophist.json": "7c79f2d78e41"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/sophist/A11.log",
@@ -7599,7 +7599,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "a5767a253ce0",
+   "log_sha": "6ad1929aa3d2",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -8149,7 +8149,7 @@
      "γράφω": "fc5fad175d33",
      "γραμματικός": "3c42ee474b14",
      "γραφικός": "548527cb6377",
-     "γυμναστικός": "0bd2c35e20fb",
+     "γυμναστικός": "64a0784089c8",
      "γυμνός": "0d445df31691",
      "γόης": "1559353a7a18",
      "γῆ": "4cf3a69346f3",
@@ -8253,7 +8253,7 @@
      "δρῦς": "f220cfd1fbdf",
      "δυνατός": "a8cf67826518",
      "δυσειδής": "46870815e227",
-     "δυσθήρευτος": "c9a7d0505599",
+     "δυσθήρευτος": "95ea3234358e",
      "δυσχεραντέος": "2586759db579",
      "δωρεά": "74d63c9c1f5b",
      "δωρητικός": "cbbcbafd6593",
@@ -8965,7 +8965,7 @@
      "ἀθλητής": "ffa080b99ffe",
      "ἀθυμέω": "41adaa8d2240",
      "ἀθῷος": "f81b80cb2e2e",
-     "ἀκάθαρτος": "4583f2a2a183",
+     "ἀκάθαρτος": "1fdf466a6187",
      "ἀκίνητος": "a805019485a5",
      "ἀκολασία": "58998af8b595",
      "ἀκούσιος": "5917eeec8390",
@@ -9017,7 +9017,7 @@
      "ἀναφαίνω": "7876c9a875a7",
      "ἀνδραποδιστικός": "04d7a0658ee1",
      "ἀνεπίφθονος": "1f7fe3d523e1",
-     "ἀνεπιστήμων": "ebd34095caaf",
+     "ἀνεπιστήμων": "2932b9ab859d",
      "ἀνεπιτήδειος": "cd4b07e5b7e9",
      "ἀνερωτάω": "f19a304b959f",
      "ἀνετέος": "1f24b68d1652",
@@ -9427,21 +9427,21 @@
    "checked": {
     "grammar": 262
    },
-   "commit": "0bd21756",
+   "commit": "fd9abad8",
    "counts": {
-    "accepted": 491,
+    "accepted": 493,
     "fixed": 21,
-    "found": 512,
+    "found": 514,
     "unresolved": 0
    },
    "data": {
-    "sophist.json": "c4e2050daeba"
+    "sophist.json": "443da7c06af2"
    },
    "date": "2026-12-29",
-   "decisions_sha": "a20f5a5d7216",
+   "decisions_sha": "dd2955ecbfd6",
    "evidence": "tools/stages/evidence/sophist/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "08d68a98b36b",
+   "items_sha": "056aefe701cb",
    "mode": "delta",
    "producers": [
     {
@@ -9476,12 +9476,12 @@
        "sha": "6fb261d46a05"
       }
      },
-     "run_id": "c6b7cd924258",
+     "run_id": "6505a1256303",
      "sources": {}
     }
    ],
-   "receipt_sha": "98c8aed1d530",
-   "reports_confirmed": "2026-12-29T20:14:57",
+   "receipt_sha": "70a257887299",
+   "reports_confirmed": "2026-12-29T23:02:12",
    "rules": {
     "tools/token_fixes.tsv": "208a3f0bfc16"
    },
@@ -9871,7 +9871,7 @@
      "239.5": "3f15e0a50393",
      "240.1": "7f6557ac7108",
      "240.2": "4b2671102981",
-     "240.3": "2b2df5523e03",
+     "240.3": "87f0c9d4423b",
      "240.4": "fa8e25c54c5e",
      "240.5": "76b41adfdc54",
      "241.1": "9c11204effc6",
@@ -10010,7 +10010,7 @@
      "267.4": "c813a436270c",
      "267.5": "b05f35d9d0c3",
      "268.1": "03bf54b2515d",
-     "268.2": "a6662af0e85b",
+     "268.2": "2301b1e475bd",
      "268.3": "7849f0f50435",
      "268.4": "34695915ade8"
     }
