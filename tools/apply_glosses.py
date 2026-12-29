@@ -466,9 +466,9 @@ def _ru_verb(en):
     if m:
         t, v, md, per, n = m.groups()
         return f'глагол: {_RT[t]}, {_RV[v]}, {_RM[md]}, {per}-е лицо {_RN[n]}'
-    m = re.match(r'verb: (future perfect|\w+) (active|middle|passive) infinitive$', en)
+    m = re.match(r'verb: (future perfect|\w+) (active|middle|passive|middle/passive) infinitive$', en)
     if m:
-        return f'глагол: инфинитив {_RTG[m.group(1)]} {_RVG[m.group(2)]}'
+        return f"глагол: инфинитив {_RTG[m.group(1)]} {_RVG.get(m.group(2), 'средне-страд. залога')}"
     m = re.match(r'verb: (future perfect|\w+) (active|middle|passive|middle/passive) participle, (\w+) (singular|plural|dual \(dualis\)|dual) (masculine|feminine|neuter)$', en)
     if m:
         t, v, c, n, g = m.groups()

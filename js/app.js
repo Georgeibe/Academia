@@ -546,7 +546,7 @@ const CXT = {
     auto: 'Определено автоматически по синтаксическому разбору; возможны ошибки.',
     und: 'подлежащее подразумевается', undw: 'Подлежащего при инфинитиве нет; что оно мыслится в аккузативе, видно по согласованному с ним сказуемому или причастию:',
     c: {
-      aci: ["Винительный с инфинитивом", "accusativus cum infinitivo", "Подлежащее инфинитива, если оно не совпадает с подлежащим главного глагола, стоит в винительном. Оборот обычно зависит от глагола речи, мысли, желания или приказа либо от δεῖ, χρή и переводится придаточным: «что…», «чтобы…»."],
+      aci: ["Винительный с инфинитивом", "accusativus cum infinitivo", "Подлежащее инфинитива, если оно не совпадает с подлежащим главного глагола, стоит в винительном. Оборот обычно зависит от глагола речи, мысли, желания или приказа либо от δεῖ, χρή и переводится придаточным: «что…», «чтобы…». При πείθω «убеждать», ἀναγκάζω, κωλύω винительный — дополнение самого этого глагола (убеждают, заставляют кого); такой инфинитив этой пометки не имеет."],
       nci: ['Именительный с инфинитивом', 'nominativus cum infinitivo', 'Подлежащее инфинитива то же, что у управляющего глагола (δοκεῖ «кажется», λέγεται «говорят»), поэтому оно и именная часть стоят в именительном: «он, кажется, …», «говорят, что он …».'],
       gen_abs: ['Родительный самостоятельный', 'genitivus absolutus', 'Причастие и его подлежащее стоят в родительном и грамматически не связаны с остальным предложением. Переводится придаточным: «когда…», «так как…», «хотя…», «если…».'],
       acc_abs: ["Винительный самостоятельный", "accusativus absolutus", "Причастие безличного глагола в винительном ср. р. (ἐξόν «когда (хотя) можно», δέον «когда нужно», δόξαν «когда решили») стоит вместо родительного самостоятельного. Переводится придаточным: «когда…», «так как…», «хотя…»."],
@@ -573,7 +573,7 @@ const CXT = {
     auto: 'Detected automatically from the syntactic parse; errors are possible.',
     und: 'subject understood', undw: 'The infinitive has no subject of its own in the text; the predicate or participle agreeing with it shows that one is understood in the accusative:',
     c: {
-      aci: ["Accusative and infinitive", "accusativus cum infinitivo", "The subject of the infinitive, when it differs from that of the main verb, is in the accusative. It usually depends on a verb of saying, thinking, wishing or ordering, or on δεῖ, χρή, and is translated with “that…” or “to…”."],
+      aci: ["Accusative and infinitive", "accusativus cum infinitivo", "The subject of the infinitive, when it differs from that of the main verb, is in the accusative. It usually depends on a verb of saying, thinking, wishing or ordering, or on δεῖ, χρή, and is translated with “that…” or “to…”. With πείθω “urge, persuade”, ἀναγκάζω, κωλύω the accusative is the object of that verb itself (you persuade or force somebody), and the infinitive has no such mark."],
       nci: ['Nominative and infinitive', 'nominativus cum infinitivo', 'The infinitive has the same subject as the governing verb (δοκεῖ “seems”, λέγεται “is said”), so subject and predicate stay in the nominative: “he seems to be…”.'],
       gen_abs: ['Genitive absolute', 'genitivus absolutus', 'A participle and its subject in the genitive, grammatically independent of the rest of the sentence. Translate with a clause: “when…”, “since…”, “although…”, “if…”.'],
       acc_abs: ["Accusative absolute", "accusativus absolutus", "A neuter accusative participle of an impersonal verb (ἐξόν “it being possible”, δέον “it being necessary”, δόξαν “it having been decided”), used instead of a genitive absolute. Translate with a clause: “when/since/although it was possible…”."],
@@ -602,7 +602,7 @@ const CXT = {
   },
 };
 CXT.ka.c = {
-  aci: ["ბრალდებითი ინფინიტივთან", "accusativus cum infinitivo", "ინფინიტივის ქვემდებარე, თუ ის მთავარი ზმნის ქვემდებარისგან განსხვავდება, ბრალდებითშია. კონსტრუქცია ჩვეულებრივ დამოკიდებულია თქმის, ფიქრის, სურვილის ან ბრძანების ზმნაზე ან δεῖ, χρή-ზე და ითარგმნება დამოკიდებული წინადადებით: «რომ…», «რათა…»."],
+  aci: ["ბრალდებითი ინფინიტივთან", "accusativus cum infinitivo", "ინფინიტივის ქვემდებარე, თუ ის მთავარი ზმნის ქვემდებარისგან განსხვავდება, ბრალდებითშია. კონსტრუქცია ჩვეულებრივ დამოკიდებულია თქმის, ფიქრის, სურვილის ან ბრძანების ზმნაზე ან δεῖ, χρή-ზე და ითარგმნება დამოკიდებული წინადადებით: «რომ…», «რათა…». πείθω («დაყოლიება»), ἀναγκάζω, κωλύω ზმნებთან ბრალდებითი თვით ამ ზმნის დამატებაა (ვის აიძულებენ, ვის აყოლიებენ) და ასეთ ინფინიტივს ეს ნიშანი არ აქვს."],
   nci: ['სახელობითი ინფინიტივთან', 'nominativus cum infinitivo', 'ინფინიტივს იგივე ქვემდებარე აქვს, რაც მმართველ ზმნას (δοκεῖ «ჩანს», λέγεται «ამბობენ»), ამიტომ ქვემდებარეც და სახელადი ნაწილიც სახელობითშია: «ის, როგორც ჩანს, …», «ამბობენ, რომ ის…».'],
   gen_abs: ['ნათესაობითი აბსოლუტური', 'genitivus absolutus', 'მიმღეობა და მისი ქვემდებარე ნათესაობითშია და გრამატიკულად არ უკავშირდება დანარჩენ წინადადებას. ითარგმნება დამოკიდებული წინადადებით: «როცა…», «რადგან…», «თუმცა…», «თუ…».'],
   acc_abs: ["ბრალდებითი აბსოლუტური", "accusativus absolutus", "უპირო ზმნის მიმღეობა საშუალო სქესის ბრალდებითში (ἐξόν «როცა (თუმცა) შეიძლებოდა», δέον «როცა საჭირო იყო», δόξαν «როცა გადაწყდა») იხმარება ნათესაობითი აბსოლუტურის ნაცვლად. ითარგმნება დამოკიდებული წინადადებით: «როცა…», «რადგან…», «თუმცა…»."],
