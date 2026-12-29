@@ -211,7 +211,8 @@ POS = {'verb': 'ზმნა', 'noun': 'არსებითი სახელ
        'preposition': 'წინდებული', 'conjunction': 'კავშირი', 'particle': 'ნაწილაკი', 'interjection': 'შორისდებული',
        'definite article': 'არტიკლი', 'numeral': 'რიცხვითი სახელი', 'personal pronoun': 'პირის ნაცვალსახელი',
        'demonstrative pronoun': 'ჩვენებითი ნაცვალსახელი', 'relative pronoun': 'მიმართებითი ნაცვალსახელი',
-       'interrogative pronoun': 'კითხვითი ნაცვალსახელი', 'indefinite pronoun': 'განუსაზღვრელობითი ნაცვალსახელი'}
+       'interrogative pronoun': 'კითხვითი ნაცვალსახელი', 'indefinite pronoun': 'განუსაზღვრელობითი ნაცვალსახელი',
+       'reflexive pronoun': 'უკუქცევითი ნაცვალსახელი', 'reciprocal pronoun': 'ურთიერთობითი ნაცვალსახელი'}
 CASE = {'nominative': 'სახ. ბრ.', 'genitive': 'ნათ. ბრ.', 'dative': 'მიც. ბრ.', 'accusative': 'ბრალდ. ბრ.', 'vocative': 'წოდ. ბრ.'}
 NUM = {'singular': 'მხ. რ.', 'plural': 'მრ. რ.', 'dual (dualis)': 'ორობითი რიცხვი (dualis)', 'dual': 'ორობითი რიცხვი (dualis)'}
 GEN = {'masculine': 'მამრ. სქ.', 'feminine': 'მდედრ. სქ.', 'neuter': 'საშ. სქ.', 'common': 'საერთო სქ.'}
@@ -481,7 +482,7 @@ def _ru_verb(en):
     m = re.match(r'([a-z ]+): (nominative|genitive|dative|accusative|vocative) (singular|plural|dual \(dualis\)|dual)(?: (masculine|feminine|neuter|common))?$', en)
     if m:
         pos, c, n, g = m.groups()
-        ps = next((v.split(':')[0] for k, v in _PRU.items() if k.startswith(pos + ': ')), None)
+        ps = next((v.split(':')[0] for k, v in _PRU.items() if k.startswith(pos + ': ')), None) or {'reflexive pronoun': 'возвратное местоимение', 'reciprocal pronoun': 'взаимное местоимение'}.get(pos)
         if not ps:
             raise ValueError(en)
         cs = dict(nominative='им. п.', genitive='род. п.', dative='дат. п.', accusative='вин. п.', vocative='зват. п.')[c]

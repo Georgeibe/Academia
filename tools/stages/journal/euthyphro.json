@@ -1043,34 +1043,34 @@
     "lemming": 5201,
     "morpheus": 5201
    },
-   "commit": "99dcf213",
+   "commit": "8ab82c3a",
    "counts": {
-    "accepted": 242,
-    "fixed": 0,
-    "found": 242,
+    "accepted": 244,
+    "fixed": 2,
+    "found": 246,
     "unresolved": 0
    },
    "data": {
-    "euthyphro.json": "0bc023a30677"
+    "euthyphro.json": "8dbc03f1568f"
    },
-   "date": "2026-12-26",
-   "decisions_sha": "95ac454d0d1a",
+   "date": "2026-12-29",
+   "decisions_sha": "8a993964ef5b",
    "evidence": "tools/stages/evidence/euthyphro/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "9483d171e729",
+   "items_sha": "8e969fd3734c",
    "mode": "delta",
    "producers": [
     {
      "checked": 5201,
      "cmd": [
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/euthyphro.json /tmp/anagnosis_stages/7b9054d73071/euthyphro/A06/euthyphro/morph.tsv"
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/euthyphro.json /tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/morph.tsv"
      ],
      "error": "",
      "exit": 0,
      "expected": 5201,
-     "found": 212,
+     "found": 214,
      "imports": {
       "tools/morph_check.py": "513eea9446d2"
      },
@@ -1078,23 +1078,24 @@
      "parts": {
       "euthyphro": {
        "checked": 5201,
-       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/euthyphro.json /tmp/anagnosis_stages/7b9054d73071/euthyphro/A06/euthyphro/morph.tsv",
-       "date": "2026-12-26",
+       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/euthyphro.json /tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/morph.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 5201,
-       "key": "c2b0096b09ac",
-       "log_sha": "0130bd99a177"
+       "key": "edabacf4e198",
+       "log_sha": "cfa462c652e3",
+       "reused": "disk"
       }
      },
      "program": "tools/morph_check.py",
      "program_sha": "513eea9446d2",
      "reports": {
       "euthyphro": {
-       "path": "/tmp/anagnosis_stages/7b9054d73071/euthyphro/A06/euthyphro/morph.tsv",
-       "sha": "8c4603c2cffe"
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/morph.tsv",
+       "sha": "54dd2b1411d6"
       }
      },
-     "run_id": "3e5800b16875",
+     "run_id": "6eb72bf974e5",
      "sources": {
       "morpheus": {
        "sha": "6d7057ed1d8f"
@@ -1104,7 +1105,7 @@
     {
      "checked": 5201,
      "cmd": [
-      "LEMSIX_TEXTS=euthyphro LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/7b9054d73071/euthyphro/A06/euthyphro/lem.tsv && LEMSIX_TEXTS=euthyphro LEMSIX_COVERAGE=/tmp/anagnosis_stages/7b9054d73071/euthyphro/A06/euthyphro/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/7b9054d73071/euthyphro/A06/euthyphro/lem.tsv /tmp/anagnosis_stages/7b9054d73071/euthyphro/A06/euthyphro/lem_flagged.tsv"
+      "LEMSIX_TEXTS=euthyphro LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/lem.tsv && LEMSIX_TEXTS=euthyphro LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/lem_flagged.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -1118,23 +1119,24 @@
      "parts": {
       "euthyphro": {
        "checked": 5201,
-       "cmd": "LEMSIX_TEXTS=euthyphro LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/7b9054d73071/euthyphro/A06/euthyphro/lem.tsv && LEMSIX_TEXTS=euthyphro LEMSIX_COVERAGE=/tmp/anagnosis_stages/7b9054d73071/euthyphro/A06/euthyphro/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/7b9054d73071/euthyphro/A06/euthyphro/lem.tsv /tmp/anagnosis_stages/7b9054d73071/euthyphro/A06/euthyphro/lem_flagged.tsv",
-       "date": "2026-12-26",
+       "cmd": "LEMSIX_TEXTS=euthyphro LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/lem.tsv && LEMSIX_TEXTS=euthyphro LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/lem_flagged.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 5201,
-       "key": "00282df21458",
-       "log_sha": "2f47410270d0"
+       "key": "0c963d4a2fd8",
+       "log_sha": "316b0e6bc5bf",
+       "reused": "disk"
       }
      },
      "program": "tools/eval/lemming_six.py",
      "program_sha": "4cfdb9b700de",
      "reports": {
       "euthyphro": {
-       "path": "/tmp/anagnosis_stages/7b9054d73071/euthyphro/A06/euthyphro/lem_flagged.tsv",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/euthyphro/A06/euthyphro/lem_flagged.tsv",
        "sha": "ad60f71b7a73"
       }
      },
-     "run_id": "3e5800b16875",
+     "run_id": "6eb72bf974e5",
      "sources": {
       "lemming_db": {
        "sha": "f6e8355b6363"
@@ -1145,11 +1147,11 @@
      }
     }
    ],
-   "receipt_sha": "725fb7d92d5a",
-   "reports_confirmed": "2026-12-26T16:27:52",
+   "receipt_sha": "aab72ae60c4f",
+   "reports_confirmed": "2026-12-29T10:04:33",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "d5d408745a55"
+    "tools/token_fixes.tsv": "0a2ae37fad35"
    },
    "snapshot": {
     "cards": {
@@ -1159,7 +1161,7 @@
      "10.4": "31d58ed4fee7",
      "10.5": "f8e6903895ea",
      "11.1": "6f6359492dfb",
-     "11.2": "2f3b5d4acded",
+     "11.2": "ecbe2d930aa2",
      "11.3": "1a191aea9235",
      "11.4": "cb21dde1aa56",
      "11.5": "e818cba7d8c4",
@@ -1176,7 +1178,7 @@
      "14.1": "bd6eefcf2c14",
      "14.2": "01eddf12462d",
      "14.3": "1901b6f7fd3f",
-     "14.4": "b362a753a929",
+     "14.4": "4c75ba8fb9f1",
      "14.5": "f45b0f515152",
      "15.1": "781092464f30",
      "15.2": "af6193f3681e",
@@ -2266,9 +2268,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 6072
    },
-   "commit": "bb96ff82",
+   "commit": "8ab82c3a",
    "data": {
-    "euthyphro.json": "ca8503295a33"
+    "euthyphro.json": "8dbc03f1568f"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/euthyphro/A10.log",
@@ -2284,7 +2286,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "e2839e0f1d24",
+   "log_sha": "ad9b333962d7",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -2644,7 +2646,7 @@
      "πᾶσι": "79592fd4fd90",
      "σαί": "696f40597d95",
      "σαυτοῦ": "d44a782da054",
-     "σαυτόν": "4e1c61b68271",
+     "σαυτόν": "64b863ccd595",
      "σαυτῷ": "d128ce781ad1",
      "σαφές": "15a2a744ecab",
      "σαφέστερον": "4ece4a6a836b",
@@ -3023,9 +3025,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "bb96ff82",
+   "commit": "8ab82c3a",
    "data": {
-    "euthyphro.json": "ca8503295a33"
+    "euthyphro.json": "8dbc03f1568f"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/euthyphro/A11.log",
@@ -3045,7 +3047,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "fc15b2f183e6",
+   "log_sha": "1c60a52ba96f",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -3348,7 +3350,7 @@
      "δείδω": "427341e09091",
      "δείκνυμι": "26a14851dd00",
      "δεινός": "8db3e9f93962",
-     "δεσμός": "a356e2c79683",
+     "δεσμός": "1b01036eacc1",
      "δεσπότης": "77504afcbd4d",
      "δηλόω": "df30cbbc3491",
      "διάγω": "5c5fad4e8995",

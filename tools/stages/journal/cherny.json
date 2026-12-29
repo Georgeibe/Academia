@@ -13202,12 +13202,12 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 2852
+    "syntax": 2855
    },
-   "commit": "bb96ff82",
+   "commit": "8ab82c3a",
    "data": {
-    "cherny-1.json": "ab47927af1d2",
-    "cherny-2.json": "239edeb9368d",
+    "cherny-1.json": "8485c61b512a",
+    "cherny-2.json": "d292355dc0e0",
     "cherny-3.json": "7e7a6b5a435a"
    },
    "date": "2026-12-29",
@@ -13224,7 +13224,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "0acbc001f330",
+   "log_sha": "85b9ca5ab47d",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -14037,6 +14037,8 @@
      "1:ρᾴδιον": "9eb3f382a47e",
      "1:σά": "52cad18c3b44",
      "1:σαρδολίβυες": "666a47af659f",
+     "1:σαυτόν": "64b863ccd595",
+     "1:σεαυτῷ": "2ca9b1e6db3e",
      "1:σειρῆνες": "df3e00e0cd03",
      "1:σεμέλη": "dc27278ebe66",
      "1:σεμνά": "40c17d86554d",
@@ -14923,6 +14925,7 @@
      "2:σάρδεις": "2a170d03ec25",
      "2:σαί": "696f40597d95",
      "2:σαλαμάνδρα": "88c3162c3696",
+     "2:σαυτόν": "64b863ccd595",
      "2:σικελιῶται": "86f4312de7b2",
      "2:σκαιοῖς": "e8f8158d3634",
      "2:σκεπτέον": "c38c58fc341a",
@@ -15973,10 +15976,10 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "bd7474e0",
+   "commit": "8ab82c3a",
    "data": {
-    "cherny-1.json": "ab47927af1d2",
-    "cherny-2.json": "239edeb9368d",
+    "cherny-1.json": "8485c61b512a",
+    "cherny-2.json": "d292355dc0e0",
     "cherny-3.json": "7e7a6b5a435a"
    },
    "date": "2026-12-29",
@@ -15997,7 +16000,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "a38080220f25",
+   "log_sha": "73b4845cec5e",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -19555,7 +19558,7 @@
      "2:ὁμονοέω": "0cd8ee617a24",
      "2:ὁπλίζω": "cd4b1479f885",
      "2:ὁπλιτικός": "7d8ee2ce344a",
-     "2:ὁποῖος": "e9def77b6bfc",
+     "2:ὁποῖος": "0189ae938b50",
      "2:ὁράω": "efce3be6255e",
      "2:ὁρμάω": "5188a6011bcb",
      "2:ὄζω": "4cbc07445b69",

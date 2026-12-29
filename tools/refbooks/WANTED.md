@@ -2,6 +2,8 @@
 
 State of 28 December 2026. The library has them, but they do not come through whole: the connector gives files up to 10 MB. A part of a book is enough: **a PDF of the named chapters, each file under 10 MB**, put into the same library, with the title page once. Page numbers of the Cambridge Grammar are those of its table of contents, read in an OCR text; leaf of the file = page + 44, seen at one page only, so leave some leaves at both ends.
 
+**29 December 2026: the Cambridge Grammar has come, whole, in three parts of about 9 MB (`sources.tsv`, cgcg); its three lines below are fulfilled.**
+
 ## First: asked for by open questions
 | book | what is needed | for which open work |
 |---|---|---|

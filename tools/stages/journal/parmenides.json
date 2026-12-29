@@ -2076,18 +2076,18 @@
     "lemming": 15698,
     "morpheus": 15698
    },
-   "commit": "bb96ff82",
+   "commit": "8ab82c3a",
    "counts": {
-    "accepted": 1685,
+    "accepted": 1690,
     "fixed": 43,
     "found": 1733,
     "unresolved": 0
    },
    "data": {
-    "parmenides.json": "d54af64d2e48"
+    "parmenides.json": "5045897d6a47"
    },
    "date": "2026-12-29",
-   "decisions_sha": "3b3081c46631",
+   "decisions_sha": "859919ff9945",
    "evidence": "tools/stages/evidence/parmenides/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
@@ -2116,7 +2116,8 @@
        "exit": 0,
        "expected": 15698,
        "key": "8282f7bbe497",
-       "log_sha": "107c38756062"
+       "log_sha": "107c38756062",
+       "reused": "disk"
       }
      },
      "program": "tools/morph_check.py",
@@ -2127,7 +2128,7 @@
        "sha": "429682b61599"
       }
      },
-     "run_id": "e05a06229de6",
+     "run_id": "476cb018d453",
      "sources": {
       "morpheus": {
        "sha": "6d7057ed1d8f"
@@ -2156,7 +2157,8 @@
        "exit": 0,
        "expected": 15698,
        "key": "82abdbe80b43",
-       "log_sha": "252a3ef59836"
+       "log_sha": "252a3ef59836",
+       "reused": "disk"
       }
      },
      "program": "tools/eval/lemming_six.py",
@@ -2167,7 +2169,7 @@
        "sha": "da6c3dafd916"
       }
      },
-     "run_id": "e05a06229de6",
+     "run_id": "476cb018d453",
      "sources": {
       "lemming_db": {
        "sha": "f6e8355b6363"
@@ -2178,8 +2180,8 @@
      }
     }
    ],
-   "receipt_sha": "ba61e6c8fcc6",
-   "reports_confirmed": "2026-12-29T03:45:01",
+   "receipt_sha": "d691dcbae828",
+   "reports_confirmed": "2026-12-29T10:04:38",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
     "tools/token_fixes.tsv": "f28b51947e41"
@@ -2389,10 +2391,10 @@
      "166.3": "501485e9d1cb"
     }
    },
-   "status": "IN_PROGRESS",
+   "status": "PASS",
    "type": "ai",
-   "undecided": 5,
-   "why": "5 of 1733 items not decided; next: morph:parmenides:814:τε, morph:parmenides:1426:τε, morph:parmenides:1444:τε"
+   "undecided": 0,
+   "why": ""
   },
   "A07": {
    "algo": {
@@ -3948,11 +3950,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 17275
+    "syntax": 17277
    },
-   "commit": "bb96ff82",
+   "commit": "8ab82c3a",
    "data": {
-    "parmenides.json": "d54af64d2e48"
+    "parmenides.json": "5045897d6a47"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/parmenides/A10.log",
@@ -3968,7 +3970,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "5cc3a2f6ac59",
+   "log_sha": "35ddd12e4544",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -4480,6 +4482,7 @@
      "πᾶν": "88cf7d213a53",
      "πᾶς": "5551e65f2b2b",
      "πᾶσιν": "202e0725166f",
+     "σαυτόν": "64b863ccd595",
      "σκεπτέον": "c38c58fc341a",
      "σκοπῶ": "c39815f2afcf",
      "σκύλακες": "97a5c4decc73",
@@ -5092,7 +5095,7 @@
      "127.4": "2c48dfb0f83d",
      "127.5": "a07fbab24709",
      "128.1": "d76a61a0f8f7",
-     "128.2": "1b5841a66ff7",
+     "128.2": "f0ac8b0eec28",
      "128.3": "d5005c914ab6",
      "128.4": "941d9d7e48cc",
      "128.5": "ff3e7269623b",
@@ -5172,18 +5175,18 @@
      "146.3": "340106516529",
      "146.4": "18d79c74e364",
      "146.5": "00fe121f9eec",
-     "147.1": "783319658664",
+     "147.1": "2e7d9b0e1771",
      "147.2": "b0fac7db8c32",
      "147.3": "faaf7e01f8b6",
      "147.4": "dc3af1eb41e3",
      "148.1": "3f1c7d836c2e",
-     "148.2": "64113aef646a",
+     "148.2": "912a14e4c3e8",
      "148.4": "f7d635a259ca",
      "148.5": "2de14ff7b260",
-     "149.2": "ae64c7225580",
+     "149.2": "2ee85b63c87d",
      "149.3": "4f7fadb284a2",
      "149.4": "a6f9a812e7f2",
-     "149.5": "0b6b0549fc3b",
+     "149.5": "a3a2b71e9d59",
      "150.1": "f997f7c3ffcf",
      "150.2": "6212461a970d",
      "150.3": "81723eeb68cf",
@@ -5204,12 +5207,12 @@
      "153.3": "378df3c159d9",
      "153.4": "1e5621413a22",
      "153.5": "059b856fa5f3",
-     "154.1": "abcf4e5a0f1e",
+     "154.1": "77333b83fef4",
      "154.2": "bf2bc0159906",
      "154.5": "aa7b579a85b9",
      "155.1": "dee0f9a9dc9d",
      "155.2": "f0513722e295",
-     "155.4": "d6ecd9cc2060",
+     "155.4": "298196a8aa3f",
      "155.5": "aaf81548d19e",
      "156.1": "8fa793b73fe4",
      "156.2": "f721f16214ed",
@@ -5281,9 +5284,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "bb96ff82",
+   "commit": "8ab82c3a",
    "data": {
-    "parmenides.json": "d54af64d2e48"
+    "parmenides.json": "5045897d6a47"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/parmenides/A11.log",
@@ -5303,7 +5306,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "01607e7f8ee7",
+   "log_sha": "d3acf3875643",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5625,7 +5628,7 @@
      "δείδω": "427341e09091",
      "δεινός": "8db3e9f93962",
      "δεξιός": "9407dbd48653",
-     "δεσμός": "a356e2c79683",
+     "δεσμός": "1b01036eacc1",
      "δεσποτεία": "d6dce3d5d6be",
      "δεσπόζω": "58380fc8e651",
      "δεσπότης": "77504afcbd4d",
@@ -6132,7 +6135,7 @@
      "ὁμολογέω": "f95926cc6949",
      "ὁμομήτριος": "b1d040598b89",
      "ὁμώνυμος": "f32fa3222090",
-     "ὁποῖος": "e9def77b6bfc",
+     "ὁποῖος": "0189ae938b50",
      "ὁπότερος": "73e93193ad1d",
      "ὁράω": "efce3be6255e",
      "ὁρίζω": "a7df4864a23c",

@@ -895,29 +895,29 @@
     "lemming": 3881,
     "morpheus": 3881
    },
-   "commit": "5a9c1dc6",
+   "commit": "8ab82c3a",
    "counts": {
-    "accepted": 178,
-    "fixed": 1,
-    "found": 179,
+    "accepted": 190,
+    "fixed": 5,
+    "found": 195,
     "unresolved": 0
    },
    "data": {
-    "ion.json": "5c2d23b432b8"
+    "ion.json": "c043901922e6"
    },
-   "date": "2026-12-28",
-   "decisions_sha": "aafb73d83947",
+   "date": "2026-12-29",
+   "decisions_sha": "fb6537fdc7dd",
    "evidence": "tools/stages/evidence/ion/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "c0764ce884eb",
+   "items_sha": "7fa032053a8f",
    "mode": "delta",
    "producers": [
     {
      "checked": 3881,
      "cmd": [
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/ion.json /tmp/anagnosis_stages/0437aadc1fa5/ion/A06/ion/morph.tsv"
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/ion.json /tmp/anagnosis_stages/b00cd500f0e3/ion/A06/ion/morph.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -930,23 +930,24 @@
      "parts": {
       "ion": {
        "checked": 3881,
-       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/ion.json /tmp/anagnosis_stages/0437aadc1fa5/ion/A06/ion/morph.tsv",
-       "date": "2026-12-28",
+       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/ion.json /tmp/anagnosis_stages/b00cd500f0e3/ion/A06/ion/morph.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 3881,
-       "key": "8eeb4b13f0f8",
-       "log_sha": "8e6107c6f6d1"
+       "key": "eff7222af0af",
+       "log_sha": "8e6107c6f6d1",
+       "reused": "disk"
       }
      },
      "program": "tools/morph_check.py",
      "program_sha": "513eea9446d2",
      "reports": {
       "ion": {
-       "path": "/tmp/anagnosis_stages/0437aadc1fa5/ion/A06/ion/morph.tsv",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/ion/A06/ion/morph.tsv",
        "sha": "0ccacd1a3260"
       }
      },
-     "run_id": "c24ad648fcef",
+     "run_id": "b660660f1f08",
      "sources": {
       "morpheus": {
        "sha": "6d7057ed1d8f"
@@ -956,7 +957,7 @@
     {
      "checked": 3881,
      "cmd": [
-      "LEMSIX_TEXTS=ion LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/ion/A06/ion/lem.tsv && LEMSIX_TEXTS=ion LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/ion/A06/ion/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/ion/A06/ion/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/ion/A06/ion/lem_flagged.tsv"
+      "LEMSIX_TEXTS=ion LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/ion/A06/ion/lem.tsv && LEMSIX_TEXTS=ion LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/ion/A06/ion/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/ion/A06/ion/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/ion/A06/ion/lem_flagged.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -970,23 +971,24 @@
      "parts": {
       "ion": {
        "checked": 3881,
-       "cmd": "LEMSIX_TEXTS=ion LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/ion/A06/ion/lem.tsv && LEMSIX_TEXTS=ion LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/ion/A06/ion/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/ion/A06/ion/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/ion/A06/ion/lem_flagged.tsv",
-       "date": "2026-12-28",
+       "cmd": "LEMSIX_TEXTS=ion LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/ion/A06/ion/lem.tsv && LEMSIX_TEXTS=ion LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/ion/A06/ion/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/ion/A06/ion/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/ion/A06/ion/lem_flagged.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 3881,
-       "key": "d773e938b4e0",
-       "log_sha": "260be3b89fbb"
+       "key": "3d0ccb985c16",
+       "log_sha": "04b6c35127c5",
+       "reused": "disk"
       }
      },
      "program": "tools/eval/lemming_six.py",
      "program_sha": "4cfdb9b700de",
      "reports": {
       "ion": {
-       "path": "/tmp/anagnosis_stages/0437aadc1fa5/ion/A06/ion/lem_flagged.tsv",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/ion/A06/ion/lem_flagged.tsv",
        "sha": "9293c213f290"
       }
      },
-     "run_id": "c24ad648fcef",
+     "run_id": "b660660f1f08",
      "sources": {
       "lemming_db": {
        "sha": "f6e8355b6363"
@@ -997,11 +999,11 @@
      }
     }
    ],
-   "receipt_sha": "1c8aa43ee48f",
-   "reports_confirmed": "2026-12-28T11:32:49",
+   "receipt_sha": "eb34c243db5b",
+   "reports_confirmed": "2026-12-29T10:04:35",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "cd01819754e6"
+    "tools/token_fixes.tsv": "1611202c59e4"
    },
    "snapshot": {
     "cards": {
@@ -1014,7 +1016,7 @@
      "531.3": "22534fc64cbd",
      "531.4": "267e6cfebf1f",
      "531.5": "6a22b2200d5d",
-     "532.1": "5b2cb9a3a9e9",
+     "532.1": "ae70a06e81cf",
      "532.2": "6bd8f3a9d2a0",
      "532.3": "03fdc5008897",
      "532.4": "cebe857b76c3",
@@ -1028,9 +1030,9 @@
      "534.2": "af3c447075b6",
      "534.3": "6e41b2b6344a",
      "534.4": "2e5aefd95fed",
-     "534.5": "b578c7e408f1",
+     "534.5": "0c8394b12e86",
      "535.1": "1a2d80460ed6",
-     "535.2": "263d97783c48",
+     "535.2": "fa0339a6e63e",
      "535.3": "105cf1ad2061",
      "535.4": "43fa513f3b9f",
      "535.5": "8ef1537ac289",
@@ -1064,7 +1066,7 @@
      "541.3": "1e4e43e7745e",
      "541.4": "05cecd757941",
      "541.5": "1115cb45ae85",
-     "542.1": "49f62d68255f",
+     "542.1": "942fa7ab8e06",
      "542.2": "9694856c5819"
     }
    },
@@ -2773,7 +2775,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "bb96ff82",
+   "commit": "8ab82c3a",
    "data": {
     "ion.json": "c043901922e6"
    },
@@ -2795,7 +2797,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "49ce11e6ffb3",
+   "log_sha": "815f9debdc41",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -3520,7 +3522,7 @@
      "ὁμιλία": "364fa49d604f",
      "ὁμοκλέω": "d97ecfe20b18",
      "ὁμολογέω": "f95926cc6949",
-     "ὁποῖος": "e9def77b6bfc",
+     "ὁποῖος": "0189ae938b50",
      "ὁράω": "efce3be6255e",
      "ὁρμάω": "5188a6011bcb",
      "ὁρμαθός": "a75f17131d77",

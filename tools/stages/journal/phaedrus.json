@@ -2576,34 +2576,34 @@
     "lemming": 16742,
     "morpheus": 16742
    },
-   "commit": "680a8103",
+   "commit": "8ab82c3a",
    "counts": {
-    "accepted": 495,
-    "fixed": 2,
-    "found": 497,
+    "accepted": 504,
+    "fixed": 10,
+    "found": 514,
     "unresolved": 0
    },
    "data": {
-    "phaedrus.json": "79cf9906b1cf"
+    "phaedrus.json": "5237f00296b3"
    },
-   "date": "2026-12-28",
-   "decisions_sha": "86d94a1a5f5d",
+   "date": "2026-12-29",
+   "decisions_sha": "aa0a220a2d9e",
    "evidence": "tools/stages/evidence/phaedrus/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "030c6882628f",
+   "items_sha": "5f6705c8eb51",
    "mode": "delta",
    "producers": [
     {
      "checked": 16742,
      "cmd": [
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/morph.tsv"
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/morph.tsv"
      ],
      "error": "",
      "exit": 0,
      "expected": 16742,
-     "found": 712,
+     "found": 714,
      "imports": {
       "tools/morph_check.py": "513eea9446d2"
      },
@@ -2611,12 +2611,12 @@
      "parts": {
       "phaedrus": {
        "checked": 16742,
-       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/morph.tsv",
-       "date": "2026-12-28",
+       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/morph.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 16742,
-       "key": "2b4ba781c840",
-       "log_sha": "fd4a5fbf83de",
+       "key": "3525cd34e2cf",
+       "log_sha": "05f846c209e5",
        "reused": "disk"
       }
      },
@@ -2624,11 +2624,11 @@
      "program_sha": "513eea9446d2",
      "reports": {
       "phaedrus": {
-       "path": "/tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/morph.tsv",
-       "sha": "b1d1587adb8c"
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/morph.tsv",
+       "sha": "89e3d9b3f9a8"
       }
      },
-     "run_id": "e1c2fc348c21",
+     "run_id": "92ef52ddc42e",
      "sources": {
       "morpheus": {
        "sha": "6d7057ed1d8f"
@@ -2638,7 +2638,7 @@
     {
      "checked": 16742,
      "cmd": [
-      "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem_flagged.tsv"
+      "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem_flagged.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -2652,12 +2652,12 @@
      "parts": {
       "phaedrus": {
        "checked": 16742,
-       "cmd": "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem_flagged.tsv",
-       "date": "2026-12-28",
+       "cmd": "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem_flagged.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 16742,
-       "key": "3bc88660ba88",
-       "log_sha": "c0d59cb186f1",
+       "key": "5ecd587a0417",
+       "log_sha": "35d4e451b0f5",
        "reused": "disk"
       }
      },
@@ -2665,11 +2665,11 @@
      "program_sha": "4cfdb9b700de",
      "reports": {
       "phaedrus": {
-       "path": "/tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem_flagged.tsv",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem_flagged.tsv",
        "sha": "57219f9125fa"
       }
      },
-     "run_id": "e1c2fc348c21",
+     "run_id": "92ef52ddc42e",
      "sources": {
       "lemming_db": {
        "sha": "f6e8355b6363"
@@ -2680,11 +2680,11 @@
      }
     }
    ],
-   "receipt_sha": "996e5a731eee",
-   "reports_confirmed": "2026-12-28T09:39:13",
+   "receipt_sha": "f28d3c7da889",
+   "reports_confirmed": "2026-12-29T10:04:36",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "9b7d955ff154"
+    "tools/token_fixes.tsv": "1a308b1262a1"
    },
    "snapshot": {
     "cards": {
@@ -2700,10 +2700,10 @@
      "229.1": "8691ab6369c6",
      "229.2": "49c09132179e",
      "229.3": "29c54e4c29bd",
-     "229.4": "abaebbb32dde",
+     "229.4": "d9e6fec4265b",
      "229.5": "2db43e24862e",
      "230.1": "0569f027edd7",
-     "230.2": "db353b356656",
+     "230.2": "88f6c6170834",
      "230.3": "e2df1efe0430",
      "230.4": "7ed3be31132e",
      "230.5": "a7dd79b97d59",
@@ -2740,7 +2740,7 @@
      "237.1": "9845ee971393",
      "237.2": "562fdfba39b7",
      "237.3": "d7a1d4bacdbc",
-     "237.4": "6e7d620b7c01",
+     "237.4": "6253ff7fa65c",
      "237.5": "b12a49a95dbd",
      "238.1": "04f81a9d2262",
      "238.2": "f56da3512d20",
@@ -2857,8 +2857,8 @@
      "260.3": "dd1ebf03345c",
      "260.4": "3c07cfd3d2de",
      "260.5": "b0125a184a84",
-     "261.1": "e609e0e0ae08",
-     "261.2": "01384145ef77",
+     "261.1": "c8e09c77edd7",
+     "261.2": "c0a860678195",
      "261.3": "aa83fd64afcc",
      "261.4": "7dbb0040bdf0",
      "261.5": "769d946edd36",
@@ -2907,7 +2907,7 @@
      "270.4": "9904bc8542ca",
      "270.5": "db300a3c77e1",
      "271.1": "e3dcd4dabf1b",
-     "271.2": "dc98dba05fe0",
+     "271.2": "79d835620abc",
      "271.3": "d90595e002d0",
      "271.4": "58cbcd30cef7",
      "271.5": "c89bd7af64c6",
@@ -2917,11 +2917,11 @@
      "272.4": "d6e16d27bbe6",
      "272.5": "417504a49345",
      "273.1": "65986c5fb1b9",
-     "273.2": "5f52f8798fd1",
+     "273.2": "027c24afb574",
      "273.3": "745da8c663e1",
      "273.4": "2abfff248dc7",
      "273.5": "a8ab5ca37d38",
-     "274.1": "c15d4eb0c924",
+     "274.1": "e7f70992a1c6",
      "274.2": "92ee856adfbb",
      "274.3": "98f72b56d67a",
      "274.4": "c9a194f144f5",
@@ -6172,9 +6172,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 19342
    },
-   "commit": "bb96ff82",
+   "commit": "8ab82c3a",
    "data": {
-    "phaedrus.json": "5f1b22c305f3"
+    "phaedrus.json": "5237f00296b3"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/phaedrus/A10.log",
@@ -6190,7 +6190,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "862ca61cf53d",
+   "log_sha": "e6446d767b55",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -8359,10 +8359,10 @@
      "234.1": "a085ff0783b8",
      "234.2": "d0107cfafeb9",
      "234.3": "dbe7e3fd9ff3",
-     "234.4": "0cb614a9cadb",
+     "234.4": "21f990ed41ff",
      "234.5": "ccd592e6f1b3",
      "235.1": "ee6c69c8a4ab",
-     "235.2": "e06f281cafee",
+     "235.2": "fb9a4cd8423f",
      "235.3": "16176cf3e6f9",
      "235.4": "e5752c378f97",
      "235.5": "636f06e0b9e9",
@@ -8396,7 +8396,7 @@
      "243.3": "a746298e2233",
      "243.4": "a16a068fe3c4",
      "243.5": "b7a4b90d9117",
-     "244.1": "143f4b928c57",
+     "244.1": "8411cb33f0ce",
      "244.2": "371e98265053",
      "244.3": "453798c4ac1c",
      "245.1": "00e8c29ce6b3",
@@ -8428,7 +8428,7 @@
      "254.4": "59dca460a988",
      "254.5": "f33c7942375c",
      "255.1": "1c27b70f7106",
-     "255.2": "70e2ea067243",
+     "255.2": "42c0a9ba5d95",
      "255.3": "39697546581d",
      "255.4": "0ca8b53c8eb3",
      "256.1": "2a114a112513",
@@ -8437,7 +8437,7 @@
      "257.4": "5f7af37adf7b",
      "257.5": "f88722a9f5ee",
      "258.2": "4357b18021de",
-     "258.3": "2bd9af4f745e",
+     "258.3": "26fb60e1103d",
      "258.4": "e5b9f16e5541",
      "258.5": "bf03679bd3e9",
      "259.1": "590b588faeb1",
@@ -8481,7 +8481,7 @@
      "269.1": "9d0b3a78570a",
      "269.2": "972f00d9f940",
      "269.3": "bda33807d4c4",
-     "269.4": "7f3ea1a3f3cb",
+     "269.4": "8d39c1b5c6fd",
      "270.1": "552827692756",
      "270.4": "bf23aea6544e",
      "271.1": "882e40f78e59",
@@ -8494,7 +8494,7 @@
      "273.1": "ca1d9272f925",
      "273.2": "a92e044840be",
      "273.3": "a1a528661fe2",
-     "273.4": "62c143969f91",
+     "273.4": "6a12cb200be6",
      "273.5": "c8c39c968558",
      "274.1": "35dd9ce8f8b3",
      "274.2": "2b6361b27690",
@@ -8510,7 +8510,7 @@
      "277.1": "b8310376d225",
      "277.2": "bec87c1de1b6",
      "277.3": "42f9afe742ef",
-     "277.4": "73dec93afe29",
+     "277.4": "2e60a3ca50d6",
      "277.5": "9f5d836bb25d",
      "278.1": "068d0e66807f",
      "278.2": "463208bd1f5e",
@@ -8538,9 +8538,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "bb96ff82",
+   "commit": "8ab82c3a",
    "data": {
-    "phaedrus.json": "5f1b22c305f3"
+    "phaedrus.json": "5237f00296b3"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/phaedrus/A11.log",
@@ -8560,7 +8560,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "a453b3b50881",
+   "log_sha": "ff0c24100400",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -11052,7 +11052,7 @@
      "ὁμόπτερος": "a1748917b2b0",
      "ὁμώνυμος": "f32fa3222090",
      "ὁποδαπός": "af43db856f60",
-     "ὁποῖος": "e9def77b6bfc",
+     "ὁποῖος": "0189ae938b50",
      "ὁπόσος": "ff9da6c92935",
      "ὁράω": "efce3be6255e",
      "ὁρίζω": "a7df4864a23c",

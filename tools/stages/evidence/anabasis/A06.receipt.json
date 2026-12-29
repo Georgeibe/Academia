@@ -1,13 +1,13 @@
 {
- "commit": "bb96ff82",
+ "commit": "8ab82c3a",
  "data": {
   "anabasis-1.json": "bec92fc2cf08",
-  "anabasis-2.json": "f0a65a882b08",
+  "anabasis-2.json": "55e555a8d198",
   "anabasis-3.json": "5eced228e2d7",
   "anabasis-4.json": "6c8edb3c43bc",
   "anabasis-5.json": "80a81824f823",
   "anabasis-6.json": "e8b42478f9af",
-  "anabasis-7.json": "8e059c0594ad"
+  "anabasis-7.json": "8b94d79cd83e"
  },
  "date": "2026-12-29",
  "items_sha": "1cdf79e0988a",
@@ -40,7 +40,8 @@
      "exit": 0,
      "expected": 9362,
      "key": "8b1607750b53",
-     "log_sha": "5d9eca62f8a0"
+     "log_sha": "5d9eca62f8a0",
+     "reused": "disk"
     },
     "anabasis-2": {
      "checked": 6792,
@@ -49,7 +50,8 @@
      "exit": 0,
      "expected": 6792,
      "key": "6cd8463cfd30",
-     "log_sha": "21ecbc6ce2a6"
+     "log_sha": "21ecbc6ce2a6",
+     "reused": "disk"
     },
     "anabasis-3": {
      "checked": 6985,
@@ -58,7 +60,8 @@
      "exit": 0,
      "expected": 6985,
      "key": "3f33a53b6df2",
-     "log_sha": "f2b4fab4dc53"
+     "log_sha": "f2b4fab4dc53",
+     "reused": "disk"
     },
     "anabasis-4": {
      "checked": 8260,
@@ -67,7 +70,8 @@
      "exit": 0,
      "expected": 8260,
      "key": "2e41ca828d93",
-     "log_sha": "11efe76afe8e"
+     "log_sha": "11efe76afe8e",
+     "reused": "disk"
     },
     "anabasis-5": {
      "checked": 8187,
@@ -76,7 +80,8 @@
      "exit": 0,
      "expected": 8187,
      "key": "2097798a7558",
-     "log_sha": "386333185c55"
+     "log_sha": "386333185c55",
+     "reused": "disk"
     },
     "anabasis-6": {
      "checked": 6819,
@@ -85,7 +90,8 @@
      "exit": 0,
      "expected": 6819,
      "key": "a414811d8332",
-     "log_sha": "41ab35d61d81"
+     "log_sha": "41ab35d61d81",
+     "reused": "disk"
     },
     "anabasis-7": {
      "checked": 11060,
@@ -94,7 +100,8 @@
      "exit": 0,
      "expected": 11060,
      "key": "5066c3893f77",
-     "log_sha": "aba6decc9f2c"
+     "log_sha": "aba6decc9f2c",
+     "reused": "disk"
     }
    },
    "program": "tools/morph_check.py",
@@ -129,7 +136,7 @@
      "sha": "52bc531f4c71"
     }
    },
-   "run_id": "ece8d70252db",
+   "run_id": "d914a05fffb6",
    "sources": {
     "morpheus:anabasis-1": {
      "sha": "6d7057ed1d8f"
@@ -182,7 +189,8 @@
      "exit": 0,
      "expected": 9362,
      "key": "8061ee38c3e8",
-     "log_sha": "1433ee5726f9"
+     "log_sha": "1433ee5726f9",
+     "reused": "disk"
     },
     "anabasis-2": {
      "checked": 6792,
@@ -191,7 +199,8 @@
      "exit": 0,
      "expected": 6792,
      "key": "1988d693dffa",
-     "log_sha": "d5bf119c3ef1"
+     "log_sha": "d5bf119c3ef1",
+     "reused": "disk"
     },
     "anabasis-3": {
      "checked": 6985,
@@ -200,7 +209,8 @@
      "exit": 0,
      "expected": 6985,
      "key": "c98b9864d9bd",
-     "log_sha": "12f29217f2f2"
+     "log_sha": "12f29217f2f2",
+     "reused": "disk"
     },
     "anabasis-4": {
      "checked": 8260,
@@ -209,7 +219,8 @@
      "exit": 0,
      "expected": 8260,
      "key": "873a662f5eae",
-     "log_sha": "5d526e51fbf3"
+     "log_sha": "5d526e51fbf3",
+     "reused": "disk"
     },
     "anabasis-5": {
      "checked": 8187,
@@ -218,7 +229,8 @@
      "exit": 0,
      "expected": 8187,
      "key": "84b74a85be41",
-     "log_sha": "fd222b7c95d5"
+     "log_sha": "fd222b7c95d5",
+     "reused": "disk"
     },
     "anabasis-6": {
      "checked": 6819,
@@ -227,7 +239,8 @@
      "exit": 0,
      "expected": 6819,
      "key": "3bb8b3cad169",
-     "log_sha": "ac7587b1f5f5"
+     "log_sha": "ac7587b1f5f5",
+     "reused": "disk"
     },
     "anabasis-7": {
      "checked": 11060,
@@ -236,7 +249,8 @@
      "exit": 0,
      "expected": 11060,
      "key": "4e0c9fd736d5",
-     "log_sha": "39ecb12c31d1"
+     "log_sha": "39ecb12c31d1",
+     "reused": "disk"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -271,7 +285,7 @@
      "sha": "76bc30dc9993"
     }
    },
-   "run_id": "ece8d70252db",
+   "run_id": "d914a05fffb6",
    "sources": {
     "lemming_db:anabasis-1": {
      "sha": "f6e8355b6363"
@@ -318,7 +332,7 @@
    }
   }
  ],
- "run_id": "ece8d70252db",
+ "run_id": "d914a05fffb6",
  "snapshot": {
   "cards": {
    "1:1.1": "489c9c4190d9",

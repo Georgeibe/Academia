@@ -1293,34 +1293,34 @@
     "lemming": 8397,
     "morpheus": 8397
    },
-   "commit": "5da23ac5",
+   "commit": "8ab82c3a",
    "counts": {
-    "accepted": 401,
-    "fixed": 2,
-    "found": 403,
+    "accepted": 427,
+    "fixed": 13,
+    "found": 440,
     "unresolved": 0
    },
    "data": {
-    "charmides.json": "2c80786acff5"
+    "charmides.json": "a126dcebacaa"
    },
-   "date": "2026-12-26",
-   "decisions_sha": "a5de47f9e22a",
+   "date": "2026-12-29",
+   "decisions_sha": "afcab1bb4ee8",
    "evidence": "tools/stages/evidence/charmides/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "fac8e879408c",
+   "items_sha": "cbd282f43a8c",
    "mode": "delta",
    "producers": [
     {
      "checked": 8397,
      "cmd": [
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/charmides.json /tmp/anagnosis_stages/400c0083ad65/charmides/A06/charmides/morph.tsv"
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/charmides.json /tmp/anagnosis_stages/b00cd500f0e3/charmides/A06/charmides/morph.tsv"
      ],
      "error": "",
      "exit": 0,
      "expected": 8397,
-     "found": 352,
+     "found": 364,
      "imports": {
       "tools/morph_check.py": "513eea9446d2"
      },
@@ -1328,23 +1328,24 @@
      "parts": {
       "charmides": {
        "checked": 8397,
-       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/charmides.json /tmp/anagnosis_stages/400c0083ad65/charmides/A06/charmides/morph.tsv",
-       "date": "2026-12-26",
+       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/charmides.json /tmp/anagnosis_stages/b00cd500f0e3/charmides/A06/charmides/morph.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 8397,
-       "key": "569859e359ab",
-       "log_sha": "9e38081435c5"
+       "key": "bd8014a73784",
+       "log_sha": "ddf4315f22f1",
+       "reused": "disk"
       }
      },
      "program": "tools/morph_check.py",
      "program_sha": "513eea9446d2",
      "reports": {
       "charmides": {
-       "path": "/tmp/anagnosis_stages/400c0083ad65/charmides/A06/charmides/morph.tsv",
-       "sha": "649c915d0ce5"
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/charmides/A06/charmides/morph.tsv",
+       "sha": "cb92ed485546"
       }
      },
-     "run_id": "241e32fa7d49",
+     "run_id": "6877bf76b2d7",
      "sources": {
       "morpheus": {
        "sha": "6d7057ed1d8f"
@@ -1354,7 +1355,7 @@
     {
      "checked": 8397,
      "cmd": [
-      "LEMSIX_TEXTS=charmides LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/400c0083ad65/charmides/A06/charmides/lem.tsv && LEMSIX_TEXTS=charmides LEMSIX_COVERAGE=/tmp/anagnosis_stages/400c0083ad65/charmides/A06/charmides/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/400c0083ad65/charmides/A06/charmides/lem.tsv /tmp/anagnosis_stages/400c0083ad65/charmides/A06/charmides/lem_flagged.tsv"
+      "LEMSIX_TEXTS=charmides LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/charmides/A06/charmides/lem.tsv && LEMSIX_TEXTS=charmides LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/charmides/A06/charmides/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/charmides/A06/charmides/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/charmides/A06/charmides/lem_flagged.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -1368,23 +1369,24 @@
      "parts": {
       "charmides": {
        "checked": 8397,
-       "cmd": "LEMSIX_TEXTS=charmides LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/400c0083ad65/charmides/A06/charmides/lem.tsv && LEMSIX_TEXTS=charmides LEMSIX_COVERAGE=/tmp/anagnosis_stages/400c0083ad65/charmides/A06/charmides/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/400c0083ad65/charmides/A06/charmides/lem.tsv /tmp/anagnosis_stages/400c0083ad65/charmides/A06/charmides/lem_flagged.tsv",
-       "date": "2026-12-26",
+       "cmd": "LEMSIX_TEXTS=charmides LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/charmides/A06/charmides/lem.tsv && LEMSIX_TEXTS=charmides LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/charmides/A06/charmides/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/charmides/A06/charmides/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/charmides/A06/charmides/lem_flagged.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 8397,
-       "key": "2a2c84b5f28a",
-       "log_sha": "31ee772378e0"
+       "key": "350b2f9b93a0",
+       "log_sha": "8c3e6a9008aa",
+       "reused": "disk"
       }
      },
      "program": "tools/eval/lemming_six.py",
      "program_sha": "4cfdb9b700de",
      "reports": {
       "charmides": {
-       "path": "/tmp/anagnosis_stages/400c0083ad65/charmides/A06/charmides/lem_flagged.tsv",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/charmides/A06/charmides/lem_flagged.tsv",
        "sha": "39ec03954055"
       }
      },
-     "run_id": "241e32fa7d49",
+     "run_id": "6877bf76b2d7",
      "sources": {
       "lemming_db": {
        "sha": "f6e8355b6363"
@@ -1395,11 +1397,11 @@
      }
     }
    ],
-   "receipt_sha": "a24b364395f9",
-   "reports_confirmed": "2026-12-26T23:49:19",
+   "receipt_sha": "6c0894e026b1",
+   "reports_confirmed": "2026-12-29T10:04:34",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "78b9a46562ff"
+    "tools/token_fixes.tsv": "cee8e4ace0eb"
    },
    "snapshot": {
     "cards": {
@@ -1411,15 +1413,15 @@
      "154.2": "ff907838bbe3",
      "154.3": "7ccb360690d5",
      "154.4": "94ccd47a307c",
-     "154.5": "df0db9c2c277",
-     "155.1": "bdc03bd7a498",
+     "154.5": "d8ca6528018f",
+     "155.1": "af79dce48586",
      "155.2": "cfb16376dc61",
      "155.3": "7e8dc5ff3681",
      "155.4": "0a86c64d09a2",
      "155.5": "b6e75207024c",
      "156.1": "8ea851f669ae",
      "156.2": "a30f8a510488",
-     "156.3": "33c2d19f9391",
+     "156.3": "03f0951c1bfc",
      "156.4": "51084c9dd82e",
      "156.5": "13ff03bce089",
      "157.1": "19a210738938",
@@ -1430,7 +1432,7 @@
      "158.1": "23f094bb12a8",
      "158.2": "cb85b86044dd",
      "158.3": "78d794e7cde9",
-     "158.4": "5115c960504a",
+     "158.4": "1fe6c2862497",
      "158.5": "26adc8600747",
      "159.1": "3bdfcaad1460",
      "159.2": "30a06397b992",
@@ -1444,13 +1446,13 @@
      "160.5": "500b26ac8f46",
      "161.1": "404ef6789cfd",
      "161.2": "abf206596c27",
-     "161.3": "ccb9cb921c95",
+     "161.3": "1e5ed574c23f",
      "161.4": "e45a93cdeff2",
      "161.5": "8af077240753",
      "162.1": "776b1fac54dd",
      "162.2": "76bf9f4716c1",
      "162.3": "2e92dcc4674d",
-     "162.4": "3685e8133da1",
+     "162.4": "987a3992ef40",
      "162.5": "2f25f553907e",
      "163.1": "279b6ed9d26e",
      "163.2": "3c1fc3618ff3",
@@ -1473,7 +1475,7 @@
      "166.4": "0e6172e4bb3b",
      "166.5": "6f08e9995e43",
      "167.1": "4ff8d5194edf",
-     "167.2": "91d8a176f0cb",
+     "167.2": "09e0a60cb4a6",
      "167.3": "9dbb19c4a150",
      "167.4": "21cc5d3631e5",
      "167.5": "b17786474917",
@@ -1483,9 +1485,9 @@
      "168.4": "9711b32a8334",
      "168.5": "ed820fbb2acf",
      "169.1": "4db3df6223fd",
-     "169.2": "79ecff31e8e4",
+     "169.2": "8813091e6459",
      "169.3": "765a45bb62ae",
-     "169.4": "68b63e989209",
+     "169.4": "bf61f11b92fc",
      "169.5": "d0877b7d8296",
      "170.1": "fc140304fea6",
      "170.2": "eb69663bed4a",
@@ -1502,7 +1504,7 @@
      "172.3": "a37bdfa7073c",
      "172.4": "277847d7e503",
      "172.5": "98e0cf8d7c58",
-     "173.1": "f99e75b6c76e",
+     "173.1": "b44bb5733c1a",
      "173.2": "9274fee3b5d6",
      "173.3": "39eb39078321",
      "173.4": "d58f014c4e96",
@@ -1514,7 +1516,7 @@
      "174.5": "0e4709bf5298",
      "175.1": "3f5d9d13717a",
      "175.2": "403bbc47522e",
-     "175.3": "d2885f20656d",
+     "175.3": "3896b1b42fb0",
      "175.4": "e16e3dda8f74",
      "175.5": "df54d64ea69a",
      "176.1": "3af852c36ebb",
@@ -2955,11 +2957,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 9659
+    "syntax": 9660
    },
-   "commit": "bb96ff82",
+   "commit": "8ab82c3a",
    "data": {
-    "charmides.json": "60e6e95c9055"
+    "charmides.json": "a126dcebacaa"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/charmides/A10.log",
@@ -2975,7 +2977,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "341b11070cbd",
+   "log_sha": "47ef80e0ed0b",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "ef90139ff0b2",
@@ -3466,6 +3468,7 @@
      "ρήματα": "1825342efecd",
      "ρᾴδιον": "9eb3f382a47e",
      "ρᾷόν": "8d22cd16518b",
+     "σαυτόν": "64b863ccd595",
      "σαφές": "15a2a744ecab",
      "σαφέστερον": "4ece4a6a836b",
      "σκεπτέον": "c38c58fc341a",
@@ -4029,9 +4032,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "bb96ff82",
+   "commit": "8ab82c3a",
    "data": {
-    "charmides.json": "60e6e95c9055"
+    "charmides.json": "a126dcebacaa"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/charmides/A11.log",
@@ -4051,7 +4054,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "e3f321bd7733",
+   "log_sha": "1effd8fdf127",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5043,7 +5046,7 @@
      "ὁμολογέω": "f95926cc6949",
      "ὁμολογία": "859b951b3927",
      "ὁμότεχνος": "eb080ae2c348",
-     "ὁποῖος": "e9def77b6bfc",
+     "ὁποῖος": "0189ae938b50",
      "ὁράω": "efce3be6255e",
      "ὁρίζω": "a7df4864a23c",
      "ὁρμάω": "5188a6011bcb",

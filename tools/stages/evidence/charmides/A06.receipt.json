@@ -1,10 +1,10 @@
 {
- "commit": "bb96ff82",
+ "commit": "8ab82c3a",
  "data": {
-  "charmides.json": "60e6e95c9055"
+  "charmides.json": "a126dcebacaa"
  },
  "date": "2026-12-29",
- "items_sha": "374644988872",
+ "items_sha": "cbd282f43a8c",
  "mode": "delta",
  "producers": [
   {
@@ -28,7 +28,8 @@
      "exit": 0,
      "expected": 8397,
      "key": "bd8014a73784",
-     "log_sha": "ddf4315f22f1"
+     "log_sha": "ddf4315f22f1",
+     "reused": "disk"
     }
    },
    "program": "tools/morph_check.py",
@@ -39,7 +40,7 @@
      "sha": "cb92ed485546"
     }
    },
-   "run_id": "6ccc17d06a9d",
+   "run_id": "6877bf76b2d7",
    "sources": {
     "morpheus": {
      "sha": "6d7057ed1d8f"
@@ -68,7 +69,8 @@
      "exit": 0,
      "expected": 8397,
      "key": "350b2f9b93a0",
-     "log_sha": "8c3e6a9008aa"
+     "log_sha": "8c3e6a9008aa",
+     "reused": "disk"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -79,7 +81,7 @@
      "sha": "39ec03954055"
     }
    },
-   "run_id": "6ccc17d06a9d",
+   "run_id": "6877bf76b2d7",
    "sources": {
     "lemming_db": {
      "sha": "f6e8355b6363"
@@ -90,7 +92,7 @@
    }
   }
  ],
- "run_id": "6ccc17d06a9d",
+ "run_id": "6877bf76b2d7",
  "snapshot": {
   "cards": {
    "153.1": "1a2381446430",

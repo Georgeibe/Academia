@@ -1,0 +1,297 @@
+# The words where a program (Morpheus, Lemming) differs from the card and that nobody had read for stage A06 yet: the six works whose version of Morpheus was accepted on 29 December 2026 (Crito, Protagoras, Gorgias, Symposium of Plato, Statesman, Memorabilia) and four changed sections of the Phaedo. Read one by one in their sentence by three AI readers, 99 + 99 + 96 words; no person has checked them.
+# Settled afterwards: M82 headword ἄφθονος (as in the seven other places); M172 stays open (tools/open_readings.tsv, Mem. 4.2.20), M238 is the by-form ἀμπίσχω (tools/verbs/form_exceptions.tsv).
+# no	items of the stage	verdict on the card	reason
+M1	lem:crito:50.4:2659:πρῶτον	RIGHT	πρῶτον μέν opens the Laws' list of benefits and modifies ἐγεννήσαμεν, "first of all"; no noun for it to agree with.
+M2	morph:crito:3003:οὔ	RIGHT	First half of οὔ τε … οὔ τε, joining μητέρα to πατέρα as objects of βιάζεσθαι after οὐχ ὅσιον.
+M3	morph:crito:3004:τε lem:crito:51.3:3004:τε	RIGHT	This τε completes the οὔ before μητέρα; the pair answers οὔ τε πατέρα, so it is not separate "and".
+M4	morph:crito:3006:οὔ	RIGHT	Second οὔ τε, adding πατέρα to μητέρα under βιάζεσθαι; negative correlative.
+M5	morph:crito:3007:τε lem:crito:51.3:3007:τε	RIGHT	Enclitic belongs to the οὔ standing before πατέρα and closes the pair "neither mother nor father".
+M6	lem:crito:51.3:3013:ἧττον	RIGHT	πολὺ … ἔτι ἧττον "still much less" modifies an understood ὅσιον βιάζεσθαι; τούτων is genitive of comparison; πατρίδα is feminine, so no agreement.
+M7	morph:gorgias:290:ἐπειδὴ	RIGHT	Introduces the finite clause σὺ βούλει as ground for the imperative ἀποκρίνου: "since you wish it".
+M8	morph:gorgias:315:ὅπερ	RIGHT	Answers τί as predicate accusative of an understood ὠνομάζομεν, beside the object: "what we called that man (ἐκεῖνον)"; ὅς by site convention.
+M9	lem:gorgias:448.2:334:Ἀγλαοφῶντος	RIGHT	ὁ Ἀγλαοφῶντος, "the son of Aglaophon": genitive of the father after the article referring to Ἀριστοφῶν.
+M10	morph:gorgias:2366:ἐπειδή	RIGHT	ἐπειδή γε gives the reason for ἀπόκριναι, with finite δοκεῖ and the dative σοί.
+M11	morph:gorgias:2409:πειθὼ	RIGHT	ταύτην … τὴν agree with it, and it is object of λέγειν, whose subject is σε; so accusative, not nominative.
+M12	lem:gorgias:454.2:2422:ὕστερον	RIGHT	ὀλίγον ὕστερον "a little later" dates ἀνέρωμαι; it does not qualify τοιοῦτόν τι.
+M13	morph:gorgias:2423:τοιοῦτόν lem:gorgias:454.2:2423:τοιοῦτόν	RIGHT	With τι it is the thing asked, second accusative of ἀνέρωμαι beside σε; neuter ὃ δοκεῖ picks it up.
+M14	morph:gorgias:8868:ἐρεῖς	RIGHT	Future in the indirect question ὅτι ποτ’ after εἰδέναι; Polus is addressed, as in the following λέγε; λέγω by convention.
+M15	morph:gorgias:8872:ἵν’	RIGHT	Elided ἵνα with subjunctive εἰδῇς expresses the purpose of λέγε δή μοι.
+M16	morph:gorgias:8914:ἥκιστά	RIGHT	ἥκιστά γε is the negative reply "not in the least" to κάκιον, εἴπερ αἴσχιον; ἦκα is the positive of this superlative.
+M17	morph:gorgias:11707:κρεῖττόν	RIGHT	Predicate of impersonal ἐστιν with the infinitive subject τεθνάναι, compared by ἢ ζῆν; hence neuter nominative.
+M18	morph:gorgias:11724:δὲ lem:gorgias:483.2:11724:δὲ	RIGHT	Second part of μη δέ before ἄλλῳ: unable to help himself "nor another"; whole word μηδέ.
+M19	morph:gorgias:14052:πλέον	RIGHT	Object of ἑκτέον with partitive τούτων τῶν σιτίων; ἡμῶν is the genitive compared: "more than we".
+M20	morph:gorgias:14057:βελτίων	RIGHT	Predicate of ἐστίν; the subject is the man meant by αὐτῷ and ἐκεῖνον, so masculine nominative.
+M21	morph:gorgias:14088:πλέον	RIGHT	τῶν μὲν πλέον: neuter object of ἑκτέον, "more than some", contrasted with ἔλαττον.
+M22	morph:gorgias:14091:ἔλαττον	RIGHT	τῶν δ’ ἔλαττον answers πλέον; object of the ἑκτέον directly after it, "a smaller share".
+M23	morph:gorgias:14100:ἐλάχιστον	RIGHT	Object of ἑκτέον understood from the previous clause, with πάντων "least of all"; the person stands in the dative βελτίστῳ.
+M24	morph:gorgias:14102:βελτίστῳ	RIGHT	τῷ makes it a noun, dative of agent with understood ἑκτέον; the same man is masculine in ἀσθενέστατος ὤν.
+M25	morph:gorgias:14176:βέλτιστον	RIGHT	Joined by καί to τὸν φρονιμώτατον under one article; subject of πλεονεκτεῖν after δεῖ.
+M26	morph:gorgias:14184:πλεῖστα	RIGHT	Pairs with μέγιστα in qualifying ὑποδήματα, the accusative kept with ὑποδεδεμένον: "wearing the most shoes".
+M27	morph:gorgias:14220:πλείστῳ	RIGHT	Agrees with neuter σπέρματι, dative governed by χρῆσθαι; ὡς strengthens the superlative.
+M28	morph:gorgias:14229:ταὐτὰ	RIGHT	Coronis marks τὰ αὐτά, "the same things", object of λέγεις; not ταῦτα.
+M29	lem:gorgias:490.5:14234:μόνον	RIGHT	οὐ μόνον γε … ἀλλὰ καί "not only … but also" limits the whole statement, agreeing with no noun.
+M30	morph:gorgias:14693:μηδενὸς	RIGHT	Subject of genitive absolute with ὄντος; "nobody in the way" suits the contrast with αὐτοί, who impose a δεσπότην on themselves.
+M31	morph:gorgias:15318:μή	RIGHT	First member of μή τε … μή τε, negating χαίροντα after τὸ … ζῆν.
+M32	morph:gorgias:15319:τε lem:gorgias:494.2:15319:τε	RIGHT	Joined to the μή before χαίροντα, "neither rejoicing any longer"; the correlate is before λυπούμενον.
+M33	morph:gorgias:15322:μή	RIGHT	Repeats the correlative before λυπούμενον, the second participle: "nor feeling pain".
+M34	morph:gorgias:15323:τε lem:gorgias:494.2:15323:τε	RIGHT	The τε between the second μή and λυπούμενον completes "nor"; it does not join a new clause.
+M35	morph:gorgias:15335:πλεῖστον	RIGHT	Subject of ἐπιρρεῖν, "that as much as possible flow in"; the reply takes it up as πολὺ ἐπιρρέῃ.
+M36	morph:gorgias:15350:ἄττα lem:gorgias:494.2:15350:ἄττα	RIGHT	ἄττα = τινά, softening μεγάλα, "rather large"; neuter plural with τὰ τρήματα in the accusative-infinitive after ἀνάγκη; not relative ἅττα.
+M37	morph:gorgias:15368:οὐ	RIGHT	οὐ δὲ λίθου continues οὐ νεκροῦ, adding a second rejected genitive with βίον: "nor of a stone".
+M38	morph:gorgias:15369:δὲ lem:gorgias:494.2:15369:δὲ	RIGHT	δέ here follows οὐ before λίθου and forms "nor"; no contrast of clauses begins.
+M39	lem:gorgias:496.4:16061:πότερον	RIGHT	Opens the alternative ἐρωτῶ, ἢ ὁμολογεῖς; "whether … or", with no noun of which it asks "which of two".
+M40	morph:gorgias:16064:πλείω	RIGHT	Contracted πλείονα, "more examples", object of ἐρωτῶ after ἔτι; no masculine noun is in view.
+M41	lem:gorgias:496.4:16078:εἶεν	RIGHT	Stands alone between ἐρώτα and the new question about διψῶντα: "very well"; an optative of εἰμί would lack a subject.
+M42	morph:gorgias:16263:Σωκράτης	RIGHT	Subject of ἐστιν with predicate τοιοῦτος; the vocative in this sentence is ὦ Γοργία, and he is spoken of in the third person.
+M43	morph:gorgias:16286:ὑπόσχες	RIGHT	Command to Callicles (ὦ Καλλίκλεις), "submit", completed by ἐξελέγξαι; -σχες is aorist imperative like σχές.
+M44	morph:gorgias:16287:Σωκράτει	RIGHT	Person to whom Callicles is to submit (ὑπόσχες) for refuting; he is also the understood subject of βούληται.
+M45	morph:gorgias:20857:μάλιστα	RIGHT	ὅπως ὅτι μάλιστα ὅμοιος ἔσται: superlative adverb with ὅτι heightening ὅμοιος, "as like as possible".
+M46	morph:gorgias:21578:οὐ	RIGHT	οὐ δ’ ἂν εἷς = "not even one" would escape (ἐκφύγοι) fate; emphatic οὐδέ divided by ἄν.
+M47	lem:gorgias:512.5:21579:δ’	RIGHT	Elided δέ goes with οὐ to stress εἷς, "not even one"; it does not connect clauses after ὅτι.
+M48	morph:gorgias:21587:τίν’	RIGHT	τίν’ = τίνα with τρόπον, asking "in what way" after σκεπτέον with βιοίη; τρόπον makes it masculine within "common".
+M49	morph:gorgias:21596:ἄριστα	RIGHT	ὡς ἄριστα modifies βιοίη, "live as well as possible"; no neuter plural object is present.
+M50	morph:gorgias:25103:εἴρηται	RIGHT	Impersonal passive "it has been told", τοῦτο as subject, with dative Προμηθεῖ and the order ὅπως παύσῃ; λέγω by convention.
+M51	morph:memorabilia-1:969:ᾔδεσαν	RIGHT	πάντες is subject and ὅσα object, "what all knew"; so third plural, past tense beside ἐνεθυμήθησαν.
+M52	morph:memorabilia-1:2070:ἐπιλανθανομένους	RIGHT	Agrees with τοὺς μὴ μελετῶντας, supplementary participle after ὁρῶ; genitive ἐπῶν shows the middle sense "forget".
+M53	morph:memorabilia-1:2085:ἐπιλάθηταί	RIGHT	ὅταν requires the subjunctive, τις is subject, and λόγων is the genitive of what is forgotten.
+M54	morph:memorabilia-1:2087:ἐπιλέλησται	RIGHT	Main verb after the ὅταν clause, "he has forgotten also"; its genitive is hidden in ὧν.
+M55	morph:memorabilia-1:2098:ἐπιλαθόμενον	RIGHT	"One who has forgotten these (τούτων)": accusative subject of ἐπιλαθέσθαι; masculine because it resumes τις.
+M56	morph:memorabilia-1:2104:ἐπιλαθέσθαι	RIGHT	Infinitive depending on οὐδὲν θαυμαστόν, with genitive σωφροσύνης as the thing forgotten.
+M57	lem:memorabilia-1:2.36:2892:δ’	RIGHT	μη δ’ ἐάν τι ὠνῶμαι: "not even if I am buying something"; δέ stresses the ἐάν clause.
+M58	morph:memorabilia-1:2917:εἴωθας	RIGHT	σύγε, ὦ Σώκρατες is subject, and the infinitive ἐρωτᾶν completes "you are accustomed".
+M59	morph:memorabilia-1:2922:πλεῖστα	RIGHT	Goes with ἐρωτᾶν, whose object is resumed in ταῦτα … μὴ ἐρώτα; εἰδὼς πῶς ἔχει is inserted. Nominative with ἔχει is less likely.
+M60	lem:memorabilia-1:2.36:2929:δ’	RIGHT	μη δ’ ἀποκρίνωμαι follows up the ban μὴ ἐρώτα: "am I not to answer either?"; one word μηδέ.
+M61	morph:memorabilia-1:3361:φῶμεν	RIGHT	Deliberative "are we to say", introduced by πότερον, governing βίαν … εἶναι; ω marks subjunctive against φαμέν.
+M62	morph:memorabilia-1:3364:φῶμεν	RIGHT	Negative half of the question: μή, not οὐ, confirms the deliberative subjunctive "or are we not to say".
+M63	morph:memorabilia-1:3379:εἴ	RIGHT	εἴ τε γράφων … εἴ τε μή offers two alternatives, "whether by enacting"; no conditional clause with a verb of its own.
+M64	morph:memorabilia-1:3380:τε	RIGHT	Completes the εἴ before γράφων, "whether in writing"; it joins nothing to ἀναγκάζει.
+M65	morph:memorabilia-1:3382:εἴ	RIGHT	Second alternative, before μή, with γράφων understood: "or not".
+M66	morph:memorabilia-1:3383:τε	RIGHT	Stands between εἴ and μή and so closes the correlative pair opened before γράφων.
+M67	morph:memorabilia-1:3386:μᾶλλον	RIGHT	μᾶλλον ἢ νόμος weighs βία against νόμος as predicates of the infinitive εἶναι, "force rather than law".
+M68	morph:memorabilia-1:3405:μᾶλλον	RIGHT	Alcibiades' question sets βία over νόμος as predicate of ἂν εἴη; μᾶλλον is "rather" with following ἤ.
+M69	morph:memorabilia-1:4164:Σωκράτης	RIGHT	Subject of ἔλεγε, ᾤετο and ἔφη; δέ contrasts him with ὁ ποιητής.
+M70	morph:memorabilia-1:4182:μή	RIGHT	First negative before λόγῳ, with the generic participle τοὺς … ὄντας: "useful neither in word".
+M71	morph:memorabilia-1:4183:τε lem:memorabilia-1:2.59:4183:τε	RIGHT	Enclitic after the μή of λόγῳ; answered by μή τ’ ἔργῳ.
+M72	morph:memorabilia-1:4185:μή	RIGHT	Negates ἔργῳ as counterpart of λόγῳ, both datives of respect with ὠφελίμους.
+M73	lem:memorabilia-1:2.59:4186:τ’	RIGHT	Elided τε before ἔργῳ; with its μή it makes "nor in deed".
+M74	morph:memorabilia-1:4190:μή	RIGHT	Starts the second series, with στρατεύματι as dative of the one helped, depending on βοηθεῖν ἱκανούς.
+M75	morph:memorabilia-1:4191:τε lem:memorabilia-1:2.59:4191:τε	RIGHT	Belongs to the μή before στρατεύματι, opening "neither army nor city nor people".
+M76	morph:memorabilia-1:4193:μή	RIGHT	Continues the second series with πόλει, the second possible recipient of βοηθεῖν.
+M77	morph:memorabilia-1:4194:τε lem:memorabilia-1:2.59:4194:τε	RIGHT	τε after μή and before πόλει gives "nor the city", linked to στρατεύματι.
+M78	morph:memorabilia-1:4196:μή	RIGHT	Last member of the series, before αὐτῷ τῷ δήμῳ, "nor the people itself".
+M79	morph:memorabilia-1:4197:τε lem:memorabilia-1:2.59:4197:τε	RIGHT	Attached to the μή preceding αὐτῷ, it ends the three-part list before εἴ τι δέοι.
+M80	morph:memorabilia-1:4217:κἂν	RIGHT	Subjunctive τυγχάνωσιν requires ἐάν within the crasis, "even if they happen to be very rich"; not modal ἄν.
+M81	morph:memorabilia-1:4223:Σωκράτης	RIGHT	Subject of φανερὸς ἦν, with δημοτικὸς … ὤν agreeing; γε stresses him.
+M82	morph:memorabilia-1:4251:ἀφθόνως	OPEN	Adverb is certain (modifies ἐπήρκει, "ungrudgingly"); the sentence cannot decide the headword: own entry ἀφθόνως, or ἄφθονος as in LSJ.
+M83	morph:memorabilia-1:4261:προῖκα	RIGHT	"Gratis", modifying λαβόντες and opposed to πολλοῦ … ἐπώλουν; the object is μέρη, so not the noun "dowry".
+M84	morph:memorabilia-1:4340:Σωκράτης	RIGHT	Subject of ἐδόκει, with τοιοῦτος ὤν and ἄξιος agreeing in the nominative.
+M85	morph:memorabilia-1:4349:μᾶλλον	RIGHT	Compares the two genitives depending on ἄξιος: τιμῆς "rather than" θανάτου.
+M86	morph:memorabilia-1:4390:πλεῖστον	RIGHT	Accusative of extent with ἀπεῖχεν, "was the farthest distance" from these crimes (ὧν); πάντων ἀνθρώπων goes with the superlative.
+M87	morph:memorabilia-1:4885:Σωκράτει	RIGHT	Depends on ἀρκοῦντα inside τὰ … ἀρκοῦντα, "what was enough for Socrates".
+M88	morph:memorabilia-1:6964:οὐ	RIGHT	οὐ δ’ ἂν εἷς δοῦλος, "not even one slave" would stay (μείνειε); emphatic negative divided by ἄν.
+M89	lem:memorabilia-1:6.2:6965:δ’	RIGHT	δ’ with the οὐ after ὡς intensifies εἷς δοῦλος; it is no connective, since ὡς already introduces the clause.
+M90	morph:memorabilia-1:6983:ἠμφίεσαι	RIGHT	"You are wearing", with retained accusative ἱμάτιον; second singular beside πίνεις and διατελεῖς, perfect of state.
+M91	lem:memorabilia-1:6.2:6985:μόνον	RIGHT	οὐ μόνον φαῦλον, ἀλλὰ τὸ αὐτό: "not only poor but the same"; it limits φαῦλον, not ἱμάτιον as "sole".
+M92	morph:memorabilia-1:6997:ἀχίτων	RIGHT	Coordinated with ἀνυπόδητος and predicate to the subject of διατελεῖς, Socrates; hence masculine nominative.
+M93	morph:memorabilia-2:1507:ὅπερ	RIGHT	Antecedent is neuter συγγράμματι; object of middle ἐπιδείκνυται, whose subject is Prodicus, as with ἀποφαίνεται.
+M94	morph:memorabilia-2:1510:πλείστοις	RIGHT	The audiences to whom Prodicus displays his work (ἐπιδείκνυται): persons, so masculine; καί stresses "very many".
+M95	lem:memorabilia-2:1.21:1525:Ἡρακλέα	RIGHT	Accusative subject of καθῆσθαι after φησί, with ἐξελθόντα and ἀποροῦντα agreeing.
+M96	morph:memorabilia-2:1540:εἴ	RIGHT	Opens the double indirect question after δηλοῦσιν: "whether" they will take (τρέψονται) the road through virtue.
+M97	morph:memorabilia-2:1541:τε	RIGHT	Joined to the εἴ after δηλοῦσιν; it is answered by the εἴ τε of the road διὰ κακίας.
+M98	morph:memorabilia-2:1550:εἴ	RIGHT	Second alternative, "or" the road διὰ κακίας, with τρέψονται understood; no condition.
+M99	morph:memorabilia-2:1551:τε	RIGHT	Completes the εἴ before τὴν διὰ κακίας; the two roads are alternatives, so τε is not "and".
+M100	morph:memorabilia-2:1558:καθῆσθαι	RIGHT	Infinitive of the reported story with ἐξελθόντα … ἀποροῦντα as its accusative subject; coordinated with φανῆναι; κάθημαι has only present-stem middle forms.
+M101	morph:memorabilia-2:1865:εἶπε	RIGHT	ἡ ἑτέρα γυνὴ προσελθοῦσα is the singular subject; her direct speech follows; εἶπον stands under λέγω by convention.
+M102	lem:memorabilia-2:1.27:1872:Ἡράκλεις	RIGHT	Address after ὦ, taken up by σέ and σε; Ἡράκλεις is the contracted vocative of Ἡρακλῆς.
+M103	morph:memorabilia-2:1922:ᾗπερ	RIGHT	"Just as the gods arranged reality": manner adverb with διέθεσαν, no feminine antecedent; -περ form under ᾗ as ὅπερ under ὅς.
+M104	morph:memorabilia-2:1946:εἴ	RIGHT	First εἴ of the series, with βούλει (gods gracious); first half of split εἴτε.
+M105	morph:memorabilia-2:1947:τε	RIGHT	Joined to the preceding εἴ before τοὺς θεοὺς; not a separate "and", since the second εἴ τε (ὑπὸ φίλων) answers it.
+M106	morph:memorabilia-2:1950:ἵλεως	RIGHT	Predicate of τοὺς θεοὺς, subject of εἶναι after βούλει; Attic-declension accusative plural ἵλεως, same form as the nominative singular.
+M107	morph:memorabilia-2:1957:εἴ	RIGHT	Opens the second condition, verb ἐθέλεις with ἀγαπᾶσθαι; first half of split εἴτε.
+M108	morph:memorabilia-2:1958:τε	RIGHT	Second half of εἴτε before ὑπὸ φίλων; links the friends clause to the gods clause.
+M109	morph:memorabilia-2:1966:εἴ	RIGHT	Opens the third condition, verb ἐπιθυμεῖς τιμᾶσθαι, answered by τὴν πόλιν ὠφελητέον; first half of εἴτε.
+M110	morph:memorabilia-2:1967:τε	RIGHT	Second half of εἴτε before ὑπό τινος πόλεως; the city member follows τοὺς φίλους εὐεργετητέον.
+M111	morph:memorabilia-2:1976:εἴ	RIGHT	Introduces ἀξιοῖς … θαυμάζεσθαι, the Greece member of the list; first half of εἴτε.
+M112	morph:memorabilia-2:1977:τε	RIGHT	Belongs to εἴ before ὑπὸ τῆς Ἑλλάδος πάσης; second half of the disjunctive conjunction.
+M113	morph:memorabilia-2:1991:εἴ	RIGHT	Introduces γῆν βούλει … φέρειν, whose apodosis is τὴν γῆν θεραπευτέον; first half of εἴτε.
+M114	morph:memorabilia-2:1992:τε	RIGHT	Stands between εἴ and γῆν, adding the land to the list after τὴν Ἑλλάδα πειρατέον; second half of εἴτε.
+M115	morph:memorabilia-2:2002:εἴ	RIGHT	Introduces οἴει δεῖν πλουτίζεσθαι, the herds condition; first half of εἴτε.
+M116	morph:memorabilia-2:2003:τε	RIGHT	Enclitic after εἴ, before ἀπὸ βοσκημάτων; continues the series after τὴν γῆν θεραπευτέον; second half of εἴτε.
+M117	morph:memorabilia-2:2012:εἴ	RIGHT	Introduces ὁρμᾷς αὔξεσθαι καὶ βούλει, the war condition closing the series; first half of εἴτε.
+M118	morph:memorabilia-2:2013:τε	RIGHT	Goes with εἴ before διὰ πολέμου, unlike the separate τε in τούς τε φίλους … καί later; second half of εἴτε.
+M119	morph:memorabilia-2:2612:ἐσκέψω	RIGHT	Question to the interlocutor with ἤδη ποτ’ and εἰ clause; augment and -ω (from -σασο) give second singular aorist middle; σκοπέω by convention.
+M120	morph:memorabilia-2:2656:εἴ	RIGHT	First of the pair φίλου / πολεμίου, "whether from friend or enemy", in apposition to ὑφ’ οὗ; half of εἴτε.
+M121	morph:memorabilia-2:2657:τε	RIGHT	Between εἴ and φίλου; answered by the εἴ τε before πολεμίου, so part of correlative εἴτε.
+M122	morph:memorabilia-2:2659:εἴ	RIGHT	Second of the alternatives, introducing πολεμίου against φίλου; no verb of its own, so disjunctive εἴτε.
+M123	morph:memorabilia-2:2660:τε	RIGHT	Completes εἴ before πολεμίου; closes the alternative begun at φίλου; second half of εἴτε.
+M124	morph:memorabilia-2:4192:εἶπεν	RIGHT	Subject ὁ Χαιρεκράτης; his reply ἄτοπα λέγεις follows; third singular aorist, under λέγω by convention.
+M125	morph:memorabilia-2:4375:ἀλλήλοιν	RIGHT	Dative with συλλαμβάνειν "help", like συνεργεῖν ἀλλήλοιν; refers to τὼ χεῖρε, ἅς, so feminine despite the common-gender dual ending.
+M126	morph:memorabilia-2:4377:ἀφεμένω	RIGHT	Agrees with τὼ χεῖρε, feminine subject of τράποιντο; governs genitive τούτου ("leaving this"), hence middle; common-gender dual ending.
+M127	morph:memorabilia-2:4383:ἀλλήλω	RIGHT	Object of διακωλύειν; the two hinder each other; refers to feminine τὼ χεῖρε, hence feminine dual with common ending.
+M128	morph:memorabilia-2:4799:πλεῖστα	RIGHT	Neuter plural accusative used adverbially with εὐφραίνων, whose object is εὖ πράττοντας; superlative of πολύς.
+M129	morph:memorabilia-2:4803:πλεῖστα	RIGHT	Adverbial neuter plural with ἐπανορθῶν, whose object is σφαλλομένους; superlative of πολύς.
+M130	lem:memorabilia-2:6.16:5805:Δί’	RIGHT	Accusative of oath after μά, strengthened by οὐ δῆτ’; elided Δία.
+M131	morph:memorabilia-2:8072:εἰπεῖν	RIGHT	Infinitive of the reported fable with accusative subject τὸν κύνα ἀκούσαντα; the dog's words follow; under λέγω by convention.
+M132	lem:memorabilia-2:7.14:8075:Δί’	RIGHT	Accusative after ναὶ μά in the dog's oath; elided Δία, from Ζεύς.
+M133	morph:memorabilia-2:8085:μή	RIGHT	After ὥστε, negates κλέπτεσθαι; first member of the μήτε … μήτε pair.
+M134	morph:memorabilia-2:8086:τε lem:memorabilia-2:7.14:8086:τε	RIGHT	Follows μή before ὑπ’ ἀνθρώπων; answered by μή τε ὑπὸ λύκων; second half of the first μήτε.
+M135	morph:memorabilia-2:8090:μή	RIGHT	Negates ἁρπάζεσθαι, the second consequence after ὥστε, parallel to κλέπτεσθαι; first half of the second μήτε.
+M136	morph:memorabilia-2:8091:τε lem:memorabilia-2:7.14:8091:τε	RIGHT	Stands before ὑπὸ λύκων, pairing the wolves with ὑπ’ ἀνθρώπων; second half of the second μήτε.
+M137	morph:memorabilia-2:8103:οὐ	RIGHT	"You could not even graze": negates ἂν δύναισθε in the apodosis of εἰ μὴ προφυλάττοιμι; οὐδ’ split.
+M138	lem:memorabilia-2:7.14:8104:δ’	RIGHT	Elided -δέ of οὐδ’ before ἂν νέμεσθαι; "not even", since no connection is needed after the εἰ μή clause.
+M139	morph:memorabilia-2:8136:οὐ	RIGHT	Goes with ὑφ’ ἑνὸς, "wronged by not even one", modifying ἀδικούμεναι; split οὐδ’.
+M140	lem:memorabilia-2:7.14:8137:δ’	RIGHT	Elided -δέ before ὑφ’ ἑνὸς; emphatic form of οὐδενός divided by the preposition, not adversative δέ.
+M141	morph:memorabilia-2:8869:εἰπέ	RIGHT	Command to Diodorus with μοι and vocative ὦ Διόδωρε; oxytone εἰπέ is the imperative; under λέγω by convention.
+M142	morph:memorabilia-2:8879:ἀποδρᾷ	RIGHT	ἄν (= ἐάν) with subject τίς τῶν οἰκετῶν requires subjunctive; a slave "runs away": root aorist of ἀποδιδράσκω, not a form of ἀποδράω.
+M143	morph:memorabilia-3:1278:βέλτιστος	RIGHT	Predicate with ὤν, subject ἐγώ of δῆλος ὦ; partitive αὐτῶν shows the superlative; under ἀγαθός.
+M144	lem:memorabilia-3:3.10:1314:νὴ	RIGHT	Affirmative oath with Δί’ inside πολὺ … ῥᾷον; the site's class for νή is particle.
+M145	lem:memorabilia-3:3.10:1315:Δί’	RIGHT	Accusative governed by νή, parenthetic between πολὺ and ῥᾷον; elided Δία.
+M146	morph:memorabilia-3:1328:ἀμείνω	RIGHT	Predicate of τὰ κακά with ἐστι, paired with λυσιτελέστερα; τῶν ἀγαθῶν is genitive of comparison.
+M147	morph:memorabilia-3:1818:εἴ	RIGHT	Begins the four alternatives with χοροῦ, object of προστατεύοι; first half of εἴτε.
+M148	morph:memorabilia-3:1819:τε	RIGHT	Enclitic between εἴ and χοροῦ, answered by three further εἴ τε; second half of εἴτε.
+M149	morph:memorabilia-3:1821:εἴ	RIGHT	Introduces οἴκου, the second alternative genitive under προστατεύοι; first half of εἴτε.
+M150	morph:memorabilia-3:1822:τε	RIGHT	Before οἴκου, tying household to chorus as alternatives; second half of εἴτε.
+M151	morph:memorabilia-3:1824:εἴ	RIGHT	Introduces πόλεως, the third alternative after οἴκου; disjunctive, not a new condition with its own verb.
+M152	morph:memorabilia-3:1825:τε	RIGHT	Before πόλεως; with its εἴ forms the third member of the disjunction χοροῦ … στρατεύματος.
+M153	morph:memorabilia-3:1827:εἴ	RIGHT	Introduces στρατεύματος, last alternative, directly before the common verb προστατεύοι; first half of εἴτε.
+M154	morph:memorabilia-3:1828:τε	RIGHT	Before στρατεύματος, closing the four-part disjunction; second half of εἴτε.
+M155	lem:memorabilia-3:10.5:6749:πότερον	RIGHT	Introduces the alternative ὁρᾶν … δι’ ὧν τὰ καλά … ἢ δι’ ὧν τὰ αἰσχρά; ἥδιον belongs to ὁρᾶν, so not a pronoun.
+M156	lem:memorabilia-3:10.5:6778:νὴ	RIGHT	Oath with Δί’ inserted between πολὺ and διαφέρει, affirming the difference; particle on this site.
+M157	lem:memorabilia-3:10.5:6779:Δί’	RIGHT	Accusative with νή, in the oath confirming διαφέρει; elided Δία, not dative Διί.
+M158	morph:memorabilia-3:7768:τίνι	RIGHT	Instrument with θηρῴην, "by what such means", continuing the hunting devices; τοιούτῳ agrees; φίλους is the object. Neuter fits "means".
+M159	lem:memorabilia-3:11.9:7777:νὴ	RIGHT	Oath with Δί’ inside the ἐὰν … κτήσῃ clause of the reply; affirmative particle.
+M160	lem:memorabilia-3:11.9:7778:Δί’	RIGHT	Accusative of the god sworn by after νή; stands outside the syntax of ἐὰν … κτήσῃ.
+M161	morph:memorabilia-3:8679:τοιοῦτόν lem:memorabilia-3:12.7:8679:τοιοῦτόν	RIGHT	Agrees with τι, internal object of παθεῖν; neuter τοιοῦτον beside τοιοῦτο.
+M162	morph:memorabilia-3:8684:μᾶλλον	RIGHT	"Rather" with εἰκός, setting τὰ ἐναντία against the previous claim; comparative of μάλα by convention.
+M163	morph:memorabilia-3:8702:εἰρημένοις	RIGHT	Substantival with τοῖς, dative after ἐναντίων "opposite to what has been said"; things, hence neuter; εἴρημαι under λέγω.
+M164	morph:memorabilia-4:3:Σωκράτης	RIGHT	Subject of ἦν with predicate ὠφέλιμος, nominative singular masculine.
+M165	morph:memorabilia-4:27:Σωκράτει	RIGHT	Dative governed by συνεῖναι in the articular infinitive τοῦ … συνεῖναι; resumed by μετ’ ἐκείνου.
+M166	morph:memorabilia-4:36:ὁτῳοῦν	RIGHT	Agrees with πράγματι after ἐν, so dative singular neuter; ὅστις with generalising -οῦν, parallel to ὁπουοῦν.
+M167	morph:memorabilia-4:49:εἰωθότας	RIGHT	With τοὺς, object of ὠφέλει, governs συνεῖναι "accustomed to be with"; parallel to accusative ἀποδεχομένους.
+M168	morph:memorabilia-4:1592:Σωκράτης	RIGHT	Subject of ἔφη with article ὁ, asking τί οὖν;
+M169	morph:memorabilia-4:1683:τοιοῦτον	RIGHT	Agrees with ἄλλο τι, parallel to ξίφος, object of κλέψῃ ἢ ἁρπάσῃ; neuter accusative.
+M170	lem:memorabilia-4:2.17:1690:νὴ	RIGHT	With Δί’ affirms the answer καὶ τοῦτο … πρὸς τὴν δικαιοσύνην; oath particle.
+M171	lem:memorabilia-4:2.17:1691:Δί’	RIGHT	Accusative after νή in Euthydemus' assent before πρὸς τὴν δικαιοσύνην; elided Δία.
+M172	lem:memorabilia-4:2.20:1801:πότερον	OPEN	Between particle "whether" (ὃς ἂν ἑκὼν ἢ ὃς ἂν ἄκων) and interrogative pronoun accusative singular masculine, object of κρίνεις with predicate γραμματικώτερον; pronoun somewhat likelier.
+M173	lem:memorabilia-4:2.20:1850:πότερον	RIGHT	Subjects ὁ ἑκὼν … ἢ ὁ ἄκων of οἶδεν are nominative; a pronoun would be πότερος; hence the particle.
+M174	morph:memorabilia-4:2539:Σωκράτης	RIGHT	Nominative with ὁ, subject of ἔφη after οὐκοῦν; the question γιγνώσκεις is his speech.
+M175	lem:memorabilia-4:2.31:2551:νὴ	RIGHT	Opens the affirmative reply to γιγνώσκεις; with Δί’ an oath; particle.
+M176	lem:memorabilia-4:2.31:2552:Δί’	RIGHT	Accusative depending on νή at the head of the reply, before ἔφη, εἰ γάρ; elided Δία.
+M177	morph:memorabilia-4:2557:δὲ lem:memorabilia-4:2.31:2557:δὲ	RIGHT	"If I do not know even these": μηδέ focuses ταῦτα in the εἰ clause; not connective δέ, since γάρ already connects.
+M178	lem:memorabilia-4:3.1:3279:πρότερον	RIGHT	Modifies ἐγγενέσθαι, "earlier than these things", with genitive τούτων; no noun to agree with (σωφροσύνην is feminine).
+M179	morph:memorabilia-4:7329:εἰπέ	RIGHT	Command with μοι introducing the question πότερά σοι δοκοῦσιν; oxytone imperative; under λέγω by convention.
+M180	morph:memorabilia-4:7371:τίνι	RIGHT	With ἄλλῳ, dative of means with σοφός: "by what else, if not by knowledge"; a thing, hence neuter.
+M181	morph:memorabilia-4:7412:οὐ	RIGHT	Negative answer to δυνατὸν εἶναι: "not even a tiny part", with πολλοστὸν μέρος; first half of οὐδέ.
+M182	morph:memorabilia-4:7413:δὲ lem:memorabilia-4:6.7:7413:δὲ	RIGHT	After οὐ, focuses πολλοστὸν μέρος as "not even"; opens the reply, so no adversative δέ.
+M183	lem:memorabilia-4:6.7:7415:Δί’	RIGHT	Accusative after μά in the denial οὐδὲ … ἔμοιγε; separate from the nominative-accusative μέρος.
+M184	lem:memorabilia-4:6.7:7430:Δί’	RIGHT	Accusative of oath with μά before οὐ δῆτα, rejecting σοφὸν … ἄνθρωπον εἶναι; elided Δία.
+M185	morph:memorabilia-4:9313:μάλιστα	RIGHT	Modifies ποθοῦντες, strengthened by genitive πάντων "most of all"; superlative of μάλα by convention.
+M186	morph:memorabilia-4:9347:δὲ lem:memorabilia-4:8.11:9347:δὲ	RIGHT	"Harm no one even a little": μηδέ focuses μικρόν with βλάπτειν after ὥστε; μέν already links the clause.
+M187	morph:memorabilia-4:9366:βελτίονος	RIGHT	Genitive after ἀντί, substantive with τοῦ, contrasted with neuter τὸ ἥδιον; comparative of ἀγαθός.
+M188	morph:memorabilia-4:9374:βελτίω	RIGHT	Object of κρίνων with τά, contracted from βελτίονα; paired with τὰ χείρω.
+M189	morph:memorabilia-4:9377:χείρω	RIGHT	Second object of κρίνων, opposite of τὰ βελτίω; contracted neuter plural χείρονα, comparative under κακός.
+M190	morph:memorabilia-4:9379:δὲ lem:memorabilia-4:8.11:9379:δὲ	RIGHT	Joins προσδεῖσθαι to μὴ διαμαρτάνειν after ὥστε, "nor need another"; μηδέ, classed adverb by convention.
+M191	morph:memorabilia-4:9393:εἰπεῖν	RIGHT	Depends on ἱκανός, with λόγῳ, coordinated by τε καί with aorist διορίσασθαι; under λέγω by convention.
+M192	morph:memorabilia-4:9420:ἄριστός	RIGHT	Agrees with ἀνήρ, predicate of εἴη, coordinated with εὐδαιμονέστατος; superlative of ἀγαθός.
+M193	morph:phaedo:1033:Ἀπόλλω lem:phaedo:60.4:1033:Ἀπόλλω	RIGHT	Governed by εἰς with τόν, naming the god of the προοίμιον; short Attic accusative of Ἀπόλλων.
+M194	morph:phaedo:1044:πρῴην	RIGHT	Time adverb, "the day before yesterday/lately", with Εὔηνος as subject of understood ἤρετο beside ἤδη ἤροντο.
+M195	morph:phaedo:1048:ἐπειδὴ	RIGHT	Introduces the clause δεῦρο ἦλθες, "after you came here", subordinate to ἐποίησας; one word, ἐπειδή.
+M196	lem:phaedo:60.4:1053:πρότερον	RIGHT	"Previously", modifies ποιήσας together with πώποτε; the object is οὐδέν, with which it does not agree attributively.
+M197	morph:phaedo:1076:εἰπὲ	RIGHT	Command answering εἴ τί σοι μέλει, governs τί χρὴ λέγειν; taken up by λέγε τοίνυν; under λέγω by convention.
+M198	morph:phaedo:1091:οὐ	RIGHT	Continues οὐκ ἐκείνῳ with τοῖς ποιήμασιν, "nor to his poems"; first half of οὐδέ, adverb by convention.
+M199	morph:phaedo:1092:δὲ lem:phaedo:60.4:1092:δὲ	RIGHT	Second half of οὐδέ: continues the negative οὐκ ἐκείνῳ before τοῖς ποιήμασιν, "nor to his poems".
+M200	morph:phaedo:11495:Σωκράτης	RIGHT	With the article ὁ, subject of ἔλεγε inside the relative clause ὃν … λόγον.
+M201	morph:phaedo:11524:ῥηθεὶς	RIGHT	Agrees with ὁ λόγος, subject of ὑπέμνησεν: the argument, "when stated", reminded me; passive of λέγω.
+M202	morph:phaedo:11530:προυδέδοκτο lem:phaedo:88.4:11530:προυδέδοκτο	RIGHT	Neuter plural ταῦτα is subject of the singular verb, dative μοι of the person; -δέδοκτο with augmented πρού- is pluperfect, "had seemed before".
+M203	morph:phaedo:11557:Σωκράτης	RIGHT	Subject of μετῆλθε with article ὁ; τὸν λόγον is the object.
+M204	lem:phaedo:88.4:11562:πότερον	RIGHT	Opens the double question answered by ἢ οὔ; no noun for it to agree with, κἀκεῖνος being the subject.
+M205	morph:phaedo:12703:οὐδενὶ	RIGHT	Attribute of masculine λόγῳ, dative with ἐμμένω: "as I abide by no other argument".
+M206	morph:phaedo:12729:Σωκράτης	RIGHT	Subject of ἔφη, which stands inside his speech; article ὁ is nominative, and ὦ ξένε addresses Simmias.
+M207	morph:phaedo:13540:οὐ	RIGHT	First half of οὐδέ, strengthening ὁπωστιοῦν in the denying answer: "not in any way whatever".
+M208	lem:phaedo:94.2:13541:δ’	RIGHT	Elided δέ belongs to οὐ before ὁπωστιοῦν, "not even"; no new clause that a connective δέ could join.
+M209	lem:phaedo:94.2:13566:πότερον	RIGHT	Introduces the alternatives συγχωροῦσαν … ἢ καὶ ἐναντιουμένην; feminine participles exclude agreement, so particle.
+M210	morph:protagoras:1267:εἶπον	RIGHT	Subject ἐγώ is expressed (καὶ ἐγὼ εἶπον μετὰ τοῦτο), so first singular and not third plural.
+M211	morph:protagoras:1299:περιεσκέψω	RIGHT	Potential πολλὰ ἄν with past tense, second singular like παρεκάλεις and σε; ending -ω from -σασο is aorist middle.
+M212	morph:protagoras:1300:εἴ	RIGHT	First εἴτε of the indirect question after περιεσκέψω, before ἐπιτρεπτέον; no condition is stated.
+M213	morph:protagoras:1303:εἴ	RIGHT	Second εἴτε, before bare οὔ: "or not", closing the alternative opened before ἐπιτρεπτέον.
+M214	morph:protagoras:1304:τε	RIGHT	Enclitic part of εἴτε before οὔ; it joins the negative alternative, not separate words as τούς τε φίλους does.
+M215	morph:protagoras:1323:πλείονος	RIGHT	Neuter after περί with ἡγῇ, "value more highly"; τοῦ σώματος is genitive of comparison, not its noun.
+M216	morph:protagoras:1349:οὔ	RIGHT	First of three οὔτε, before τῷ πατρί, all depending on ἐπεκοινώσω.
+M217	morph:protagoras:1350:τε lem:protagoras:313.1:1350:τε	RIGHT	Goes with οὔ before τῷ πατρί, answered by οὔ τε τῷ ἀδελφῷ: correlative "neither".
+M218	morph:protagoras:1353:οὔ	RIGHT	Second οὔτε, before τῷ ἀδελφῷ, parallel to that before τῷ πατρί.
+M219	morph:protagoras:1354:τε lem:protagoras:313.1:1354:τε	RIGHT	Completes "nor" before τῷ ἀδελφῷ, the second dative with ἐπεκοινώσω.
+M220	morph:protagoras:1358:οὔ	RIGHT	Third οὔτε, after the verb ἐπεκοινώσω, adding ἡμῶν τῶν ἑταίρων οὐδενί.
+M221	morph:protagoras:1359:τε lem:protagoras:313.2:1359:τε	RIGHT	Completes the "nor" that adds the companions (ἡμῶν τῶν ἑταίρων) to father and brother.
+M222	morph:protagoras:1363:οὐδενί	RIGHT	Dative with ἐπεκοινώσω like τῷ ἀδελφῷ; masculine by the partitive τῶν ἑταίρων.
+M223	morph:protagoras:1364:εἴ	RIGHT	Opens the indirect question that explains περὶ τούτου, before ἐπιτρεπτέον with τὴν σὴν ψυχήν: "whether".
+M224	morph:protagoras:1367:εἴ	RIGHT	Second alternative, before καὶ οὐ: "or whether indeed not", with ἐπιτρεπτέον understood.
+M225	morph:protagoras:1368:τε	RIGHT	Attached to εἴ before καὶ οὐ; καί here stresses "not", so τε is no "both … and".
+M226	morph:protagoras:1390:οὐ	RIGHT	After οὐδένα λόγον it adds the second object συμβουλήν of ποιῇ: "nor any consultation".
+M227	morph:protagoras:1391:δὲ lem:protagoras:313.2:1391:δὲ	RIGHT	Links συμβουλήν to οὐδένα λόγον under the one verb ποιῇ, so it is part of "nor", not a new clause.
+M228	morph:protagoras:1394:εἴ	RIGHT	"Whether", introducing χρὴ ἐπιτρέπειν as the matter of the consultation (συμβουλήν).
+M229	morph:protagoras:1395:τε	RIGHT	Belongs to εἴ before χρή, paired with εἴ τε μή after αὐτῷ.
+M230	morph:protagoras:1398:σαυτὸν	RIGHT	Direct object of ἐπιτρέπειν beside dative αὐτῷ; masculine, the young man addressed (ποιῇ, ἕτοιμος).
+M231	morph:protagoras:1400:εἴ	RIGHT	"Or", before μή, with χρὴ ἐπιτρέπειν understood; ἕτοιμος δ' then starts a new statement.
+M232	morph:protagoras:1401:τε	RIGHT	Joined with εἴ before μή, the negative side of εἴ τε χρή.
+M233	morph:protagoras:1409:σαυτοῦ	RIGHT	Possessive genitive with τά … χρήματα, parallel to τῶν φίλων; masculine, the person who is ἕτοιμος.
+M234	morph:protagoras:1423:οὔ	RIGHT	Negates γιγνώσκεις in the relative clause ὃν, first of the pair with οὔ τε διείλεξαι.
+M235	morph:protagoras:1424:τε lem:protagoras:313.2:1424:τε	RIGHT	Forms "neither" before γιγνώσκεις; the answering member is διείλεξαι.
+M236	morph:protagoras:1428:οὔ	RIGHT	Second negative of the pair, before διείλεξαι, strengthened by οὐδεπώποτε.
+M237	morph:protagoras:1429:τε lem:protagoras:313.2:1429:τε	RIGHT	Forms "nor" before διείλεξαι, joining it to γιγνώσκεις across the inserted ὡς φῄς.
+M238	morph:protagoras:3879:ἤμπισχεν	OPEN	Between ἀμπίσχω imperfect, favoured by parallel ἔνεμεν, ηὖξε, ἔσῳζεν, and ἀμπέχω aorist; the regular imperfect of ἀμπέχω would be ἀμπεῖχεν. Third singular active is certain.
+M239	lem:protagoras:346.3:12254:δ’	RIGHT	Continues μὴ κακὸς ᾖ with a second predicate ἄγαν ἀπάλαμνος: "nor too shiftless".
+M240	morph:protagoras:12281:ἐμπλησθείη	RIGHT	Potential with ἄν after εἴ τις χαίρει, subject that τις; "would have his fill" with participle μεμφόμενος.
+M241	morph:protagoras:12288:τοῖσί	RIGHT	Article form used as relative: antecedent πάντα (neuter plural), dative with μέμεικται, "with which".
+M242	morph:protagoras:12292:μέμεικται	RIGHT	Neuter plural αἰσχρά takes the singular verb; dative τοῖσι, "are not mixed with"; perfect state in a general saying.
+M243	morph:psymposium:887:σκέψῃ	RIGHT	οὐ with future as a command to παῖ, parallel to future εἰσάξεις.
+M244	morph:psymposium:895:Σωκράτη	RIGHT	Object of εἰσάξεις, the slave being told to bring him in.
+M245	morph:psymposium:922:Σωκράτης	RIGHT	Subject of ἕστηκεν with οὗτος and ἀναχωρήσας, in the slave's quoted report.
+M246	morph:psymposium:949:εἰπεῖν	RIGHT	Infinitive of indirect speech depending on ἔφη: he said that he said "by no means".
+M247	morph:psymposium:960:ἀποστὰς	RIGHT	Agrees with the unexpressed "he" of ἕστηκεν; intransitive "having gone apart", hence the root aorist.
+M248	morph:psymposium:2619:μᾶλλον	RIGHT	Modifies θαυμάζουσιν and is followed by ἢ ὅταν; answers μάλιστα μέν.
+M249	morph:psymposium:2653:μᾶλλον	RIGHT	With ἐτίμησαν and genitive of comparison τῆς Ἀλκήστιδος: "honoured more than Alcestis".
+M250	morph:psymposium:4232:βελτίων	RIGHT	Predicate with τοῦ γενέσθαι, nominative because its subject is that of προθυμηθείη, οὗτος.
+M251	morph:psymposium:4257:θεοῦ lem:psymposium:185.2:4257:θεοῦ	RIGHT	Feminine by τῆς οὐρανίας (the heavenly Aphrodite), genitive depending on ὁ … ἔρως.
+M252	morph:psymposium:5938:Ὤτου	RIGHT	Joined to Ἐφιάλτου by τε καί under περί; the giant Otus, resumed by ἐκείνων.
+M253	lem:psymposium:191.4:6384:δυοῖν	RIGHT	Governed by ἐκ in ποιῆσαι ἓν ἐκ δυοῖν, "one out of two", so genitive.
+M254	morph:psymposium:6404:δύο	RIGHT	Predicate to the subject ἕκαστος with τετμημένος: from one (ἐξ ἑνός) become two, hence nominative.
+M255	morph:psymposium:6424:ἀνδρόγυνον	RIGHT	Predicate with ἐκαλεῖτο, agreeing with its neuter subject ὅ (the τμῆμα / τὸ κοινόν).
+M256	morph:psymposium:9966:μάλιστά	RIGHT	With γε, a strong yes to the question ἀναγκαῖον … αἰσχρόν; no adjective or noun: "certainly".
+M257	morph:psymposium:9999:οὔ	RIGHT	First member before ἐπίστασθαί ἐστιν, answered after the parenthesis by οὔ τε ἀμαθία.
+M258	morph:psymposium:10000:τε lem:psymposium:202.1:10000:τε	RIGHT	Part of "neither" before ἐπίστασθαι; the subject is τὸ ὀρθὰ δοξάζειν for both members.
+M259	morph:psymposium:10010:οὔ	RIGHT	Takes up the construction after the parenthesis ending ἐπιστήμη: "nor is it ignorance", ἀμαθία as predicate.
+M260	morph:psymposium:10011:τε lem:psymposium:202.1:10011:τε	RIGHT	Forms "nor" with οὔ before ἀμαθία; the following τὸ γάρ gives its reason.
+M261	morph:psymposium:10025:τοιοῦτον	RIGHT	Neuter predicate with ἔστι, subject ἡ ὀρθὴ δόξα, "something of this kind", explained by μεταξύ.
+M262	morph:psymposium:10968:εἶπον	RIGHT	Stands with expressed ἐγώ and introduces the answer ὅτι γενέσθαι αὑτῷ, so first singular.
+M263	morph:psymposium:12449:μᾶλλον	RIGHT	With κυοῦσιν, strengthened by ἔτι and followed by ἢ ἐν τοῖς σώμασιν.
+M264	morph:psymposium:13745:εἰπεῖν	RIGHT	Joined by καί to ἐπιστῆναι in the reported narrative; Alcibiades' words ἄνδρες, χαίρετε follow.
+M265	morph:psymposium:13794:εἴπω	RIGHT	After ἐάν, so subjunctive; first person like ἥκω and ἀναδήσω.
+M266	morph:psymposium:13795:οὑτωσὶ	RIGHT	Modifies the verb phrase of ἀναδήσω, "just so", with deictic -ί; no agreement.
+M267	morph:psymposium:13804:κἂν	RIGHT	Concessive "even if" with ὑμεῖς γελᾶτε, answered by ὅμως; ἐάν with subjunctive, not the particle ἄν.
+M268	morph:statesman:535:ταὐτὸν	RIGHT	Agrees with neuter τοὔνομα, accusative with προσαγορεύεσθαι; "the same" is completed by ὅπερ.
+M269	morph:statesman:536:ὅπερ	RIGHT	Antecedent ταὐτὸν (ὄνομα); subject of understood "belongs to the one" before ᾧ συμβουλεύει.
+M270	morph:statesman:4731:ἐμπιμπλάμενοι	RIGHT	Agrees with the subject of διελέγοντο, the men of that time (οἱ τότε); genitives σίτων, ποτῶν of filling.
+M271	morph:statesman:5878:ταὐτὰ	RIGHT	Accusative after κατά, "in the same way as", taken up by plural καθ' ἅπερ.
+M272	morph:statesman:5888:ἀπτῆσι	RIGHT	Dative of the criterion with διῃρούμεθα, beside πεζοῖς; resumed by τοῖς αὐτοῖς τούτοις, the marks of the animals, so neuter.
+M273	morph:statesman:5890:ἀμείκτοις	RIGHT	Third in the series of dividing marks, paired with ἀκεράτοις: "not interbreeding", from ἄμικτος, here spelled with ει.
+M274	lem:statesman:285.2:8704:πρότερον	RIGHT	Modifies αἴσθηται, "first perceives", before πρὶν ἄν; κοινωνίαν is feminine, so no agreement.
+M275	morph:statesman:8715:ἴδῃ	RIGHT	After πρὶν ἄν, so subjunctive; subject τις of αἴσθηται, object τὰς διαφοράς.
+M276	morph:statesman:8743:ἕρξας	RIGHT	Object τὰ οἰκεῖα with ἐντὸς μιᾶς ὁμοιότητος: "having enclosed", not "done"; agrees with the subject of περιβάληται.
+M277	morph:statesman:8745:τινὸς	RIGHT	Agrees with γένους, which depends on οὐσίᾳ: "with the essence of some kind"; neuter.
+M278	morph:statesman:8761:εἰρήσθω	RIGHT	Impersonal "let it have been said", with ἱκανῶς and περί; closes the topic before φυλάττωμεν.
+M279	lem:statesman:285.2:8764:μόνον	RIGHT	Limits φυλάττωμεν, "let us only keep in mind that"; no noun it could agree with before ὅτι.
+M280	morph:statesman:8766:δύο	RIGHT	With γένη, neuter subject of singular ἐξηύρηται, so nominative.
+M281	morph:statesman:9144:οὐ	RIGHT	Follows οὐ τοίνυν and brings in πρὸς τοῦτο after πρὸς τὸ πρέπον: "nor everything to this either".
+M282	morph:statesman:9145:δὲ lem:statesman:286.4:9145:δὲ	RIGHT	Belongs to the negative before πρὸς τοῦτο, "not even"; τοίνυν already connects the sentence.
+M283	morph:statesman:9149:οὔ	RIGHT	Negates the first member πρὸς τὴν ἡδονήν … προσδεησόμεθα; τό τε αὖ πρὸς … ζήτησιν corresponds.
+M284	morph:statesman:9150:τε lem:statesman:286.4:9150:τε	RIGHT	With οὔ before γάρ, looking forward to τό τε αὖ in the second member.
+M285	morph:statesman:9158:προσδεησόμεθα	RIGHT	Genitive μήκους ἁρμόττοντος of the thing needed: "we shall need in addition", not "bind"; first plural future like the speakers' εὕροιμεν.
+M286	morph:statesman:9187:μάλιστα	RIGHT	Strengthened by πολύ and joined with πρῶτον, modifies τιμᾶν: "by far most of all".
+M287	morph:statesman:14731:ἡντινοῦν	RIGHT	Object of μανθάνειν with partitive τούτων, feminine for ἐπιστήμη, resumed by ταύτην: "any one whatever".
+M288	morph:statesman:14732:εἴ	RIGHT	Opens the alternative "whether we must learn", before δεῖ μανθάνειν, answered by εἴ τε μή.
+M289	morph:statesman:14733:τε	RIGHT	Part of "whether" before δεῖ; pairs the clause with the later μή.
+M290	morph:statesman:14737:εἴ	RIGHT	Second alternative after ἡμᾶς: "or not", with δεῖ μανθάνειν understood before μή.
+M291	morph:statesman:14738:τε	RIGHT	Attached to εἴ before μή, the closing half of the pair; πότερα then starts the main question.
+M292	morph:statesman:16129:οὐ	RIGHT	Before ἄρα, carries the denial over to ἡ … πολιτική, "neither then will statesmanship", with μή ποτε … συστήσηται.
+M293	lem:statesman:308.4:16130:δ’	RIGHT	Elided part of "neither" before ἄρα; the comparison with the other arts gives "not … either", no contrast.
+M294	morph:statesman:16154:παιδιᾷ	RIGHT	Dative of means with βασανιεῖ, "will test by play"; perispomenon -ιᾷ is from παιδιά, not a form of παιδίον.

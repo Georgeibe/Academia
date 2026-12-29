@@ -1364,34 +1364,34 @@
     "lemming": 8872,
     "morpheus": 8872
    },
-   "commit": "5da23ac5",
+   "commit": "8ab82c3a",
    "counts": {
-    "accepted": 555,
-    "fixed": 1,
-    "found": 556,
+    "accepted": 566,
+    "fixed": 10,
+    "found": 576,
     "unresolved": 0
    },
    "data": {
-    "apology.json": "d91ed347098e"
+    "apology.json": "f7d48b5e798a"
    },
-   "date": "2026-12-26",
-   "decisions_sha": "074b0e6dd760",
+   "date": "2026-12-29",
+   "decisions_sha": "576977c9e364",
    "evidence": "tools/stages/evidence/apology/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "ce39a7883179",
+   "items_sha": "7c284952221e",
    "mode": "delta",
    "producers": [
     {
      "checked": 8872,
      "cmd": [
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/apology.json /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/morph.tsv"
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/apology.json /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/morph.tsv"
      ],
      "error": "",
      "exit": 0,
      "expected": 8872,
-     "found": 470,
+     "found": 480,
      "imports": {
       "tools/morph_check.py": "513eea9446d2"
      },
@@ -1399,23 +1399,23 @@
      "parts": {
       "apology": {
        "checked": 8872,
-       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/apology.json /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/morph.tsv",
-       "date": "2026-12-26",
+       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/apology.json /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/morph.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 8872,
-       "key": "e8f803a1b696",
-       "log_sha": "0fc201cb96a7"
+       "key": "c8321d2492cc",
+       "log_sha": "59682ca0c380"
       }
      },
      "program": "tools/morph_check.py",
      "program_sha": "513eea9446d2",
      "reports": {
       "apology": {
-       "path": "/tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/morph.tsv",
-       "sha": "af0eae24c3ad"
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/morph.tsv",
+       "sha": "a0f8f3ad4bbe"
       }
      },
-     "run_id": "a3bce5d4ed2b",
+     "run_id": "fdec753e70c5",
      "sources": {
       "morpheus": {
        "sha": "6d7057ed1d8f"
@@ -1425,7 +1425,7 @@
     {
      "checked": 8872,
      "cmd": [
-      "LEMSIX_TEXTS=apology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem.tsv && LEMSIX_TEXTS=apology LEMSIX_COVERAGE=/tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem.tsv /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem_flagged.tsv"
+      "LEMSIX_TEXTS=apology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem.tsv && LEMSIX_TEXTS=apology LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem_flagged.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -1439,23 +1439,23 @@
      "parts": {
       "apology": {
        "checked": 8872,
-       "cmd": "LEMSIX_TEXTS=apology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem.tsv && LEMSIX_TEXTS=apology LEMSIX_COVERAGE=/tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem.tsv /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem_flagged.tsv",
-       "date": "2026-12-26",
+       "cmd": "LEMSIX_TEXTS=apology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem.tsv && LEMSIX_TEXTS=apology LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem_flagged.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 8872,
-       "key": "0cdb69480e25",
-       "log_sha": "0a31476fa9c3"
+       "key": "1ca7a7ea065b",
+       "log_sha": "03c908aa6fa3"
       }
      },
      "program": "tools/eval/lemming_six.py",
      "program_sha": "4cfdb9b700de",
      "reports": {
       "apology": {
-       "path": "/tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem_flagged.tsv",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem_flagged.tsv",
        "sha": "e82d5379509c"
       }
      },
-     "run_id": "a3bce5d4ed2b",
+     "run_id": "fdec753e70c5",
      "sources": {
       "lemming_db": {
        "sha": "f6e8355b6363"
@@ -1466,11 +1466,11 @@
      }
     }
    ],
-   "receipt_sha": "62f293c9c646",
-   "reports_confirmed": "2026-12-26T23:49:18",
+   "receipt_sha": "1f01e09ce8f2",
+   "reports_confirmed": "2026-12-29T10:04:33",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "b4273a179bcc"
+    "tools/token_fixes.tsv": "1a04bd11f50c"
    },
    "snapshot": {
     "cards": {
@@ -1525,7 +1525,7 @@
      "26.5": "683aa403b7fb",
      "27.1": "f24e5c08ca18",
      "27.2": "3bb96c4a2633",
-     "27.3": "0da07d34a04b",
+     "27.3": "b833af06af18",
      "27.4": "e72ac6edb3ee",
      "27.5": "0ca983ae0cbe",
      "28.1": "f9bbc6430e32",
@@ -1542,7 +1542,7 @@
      "30.2": "c987514b4633",
      "30.3": "a74dae97cad6",
      "30.4": "428a2a3e2a8d",
-     "30.5": "cd3c54693204",
+     "30.5": "67c667007fb5",
      "31.1": "e904cdefa78c",
      "31.2": "af3c48215395",
      "31.3": "b984c073e642",
@@ -1553,19 +1553,19 @@
      "32.3": "55302559a630",
      "32.4": "917c6fa8ed5e",
      "32.5": "28f3033c0d15",
-     "33.1": "dec7be0b719b",
-     "33.2": "5b4cbd6e1dd3",
+     "33.1": "0c8426fa7242",
+     "33.2": "385568fb2d1e",
      "33.3": "71951d9961a3",
-     "33.4": "6598d6968fe0",
+     "33.4": "307115879184",
      "33.5": "247e59295e53",
      "34.1": "49b014525369",
      "34.2": "b898b838a20f",
      "34.3": "10cb4edebcb3",
      "34.4": "a36821403915",
-     "34.5": "eca1da49a1b9",
-     "35.1": "c16c37ce02ad",
+     "34.5": "e42f8f656482",
+     "35.1": "f0da5627a773",
      "35.2": "83924522f4bd",
-     "35.3": "ca8487fa0ef6",
+     "35.3": "de0c14624c32",
      "35.4": "90fda444f36d",
      "35.5": "c0b45a180194",
      "36.1": "505c1149e69c",
@@ -1575,7 +1575,7 @@
      "36.5": "4ebd36f0ef58",
      "37.1": "a158b63c3fb7",
      "37.2": "5140e6dbef6d",
-     "37.3": "9e039ab5a00f",
+     "37.3": "30e0b9796dda",
      "37.4": "ea9fc8397a92",
      "37.5": "d07dabb57f25",
      "38.1": "8ed24782c911",
@@ -1590,7 +1590,7 @@
      "39.5": "5870f38b8ce2",
      "40.1": "2d58ee469991",
      "40.2": "8fc44e52891a",
-     "40.3": "c6e53a44a701",
+     "40.3": "c5ee06373346",
      "40.4": "1d720c3934bb",
      "40.5": "722187c38e60",
      "41.1": "02c428b8f27d",
@@ -1616,9 +1616,9 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "bb96ff82",
+   "commit": "8ab82c3a",
    "data": {
-    "apology.json": "1567883215f2"
+    "apology.json": "f7d48b5e798a"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/apology/A07.log",
@@ -1629,7 +1629,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "ddb5edfa5d0d",
+   "log_sha": "0906c2ac644c",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "7c55ae0e8dab"
    },
@@ -1726,7 +1726,7 @@
      "34.5": "e42f8f656482",
      "35.1": "f0da5627a773",
      "35.2": "83924522f4bd",
-     "35.3": "ca8487fa0ef6",
+     "35.3": "de0c14624c32",
      "35.4": "90fda444f36d",
      "35.5": "c0b45a180194",
      "36.1": "505c1149e69c",
@@ -2916,9 +2916,9 @@
     "provenance": 8872,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "bb96ff82",
+   "commit": "8ab82c3a",
    "data": {
-    "apology.json": "1567883215f2"
+    "apology.json": "f7d48b5e798a"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/apology/A09.log",
@@ -2938,7 +2938,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "e78edd992e5a",
+   "log_sha": "73d82bdd188f",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -3035,7 +3035,7 @@
      "34.5": "e42f8f656482",
      "35.1": "f0da5627a773",
      "35.2": "83924522f4bd",
-     "35.3": "ca8487fa0ef6",
+     "35.3": "de0c14624c32",
      "35.4": "90fda444f36d",
      "35.5": "c0b45a180194",
      "36.1": "505c1149e69c",
@@ -3162,7 +3162,7 @@
      "34.5": "0345345b31bc",
      "35.1": "76e7632bcf1a",
      "35.2": "743ed259944c",
-     "35.3": "a35eef3d677c",
+     "35.3": "f87c2c70e463",
      "35.4": "4b1a39561bb1",
      "35.5": "265d711789a8",
      "36.1": "6c33a0e5e7bb",
@@ -4454,9 +4454,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "bb96ff82",
+   "commit": "8ab82c3a",
    "data": {
-    "apology.json": "1567883215f2"
+    "apology.json": "f7d48b5e798a"
    },
    "date": "2026-12-29",
    "evidence": "tools/stages/evidence/apology/A11.log",
@@ -4476,7 +4476,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "47782b3637c0",
+   "log_sha": "24fccf67281c",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5011,7 +5011,7 @@
      "δείκνυμι": "26a14851dd00",
      "δεινός": "8db3e9f93962",
      "δεσμωτήριον": "01854ef2dd86",
-     "δεσμός": "a356e2c79683",
+     "δεσμός": "1b01036eacc1",
      "δημηγορία": "97fb2e8c2a0c",
      "δημιουργός": "176b2dd0bc97",
      "δημοκρατέομαι": "b0b630a89370",
@@ -5818,21 +5818,21 @@
    "checked": {
     "grammar": 125
    },
-   "commit": "bb96ff82",
+   "commit": "8ab82c3a",
    "counts": {
     "accepted": 146,
-    "fixed": 20,
-    "found": 166,
+    "fixed": 21,
+    "found": 167,
     "unresolved": 0
    },
    "data": {
-    "apology.json": "1567883215f2"
+    "apology.json": "f7d48b5e798a"
    },
    "date": "2026-12-29",
-   "decisions_sha": "f51c2533abcc",
+   "decisions_sha": "a7b5bb0d3a01",
    "evidence": "tools/stages/evidence/apology/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "fcdc400710c2",
+   "items_sha": "51f7ea60647b",
    "mode": "delta",
    "producers": [
     {
@@ -5867,14 +5867,14 @@
        "sha": "6f5f51bba1d1"
       }
      },
-     "run_id": "219e9dd451ef",
+     "run_id": "e79561b77375",
      "sources": {}
     }
    ],
-   "receipt_sha": "8678b27d9c8c",
-   "reports_confirmed": "2026-12-29T03:47:55",
+   "receipt_sha": "c8aae650f755",
+   "reports_confirmed": "2026-12-29T10:05:22",
    "rules": {
-    "tools/token_fixes.tsv": "31035b115577"
+    "tools/token_fixes.tsv": "1a04bd11f50c"
    },
    "snapshot": {
     "cards": {
@@ -5969,7 +5969,7 @@
      "34.5": "e42f8f656482",
      "35.1": "f0da5627a773",
      "35.2": "83924522f4bd",
-     "35.3": "ca8487fa0ef6",
+     "35.3": "de0c14624c32",
      "35.4": "90fda444f36d",
      "35.5": "c0b45a180194",
      "36.1": "505c1149e69c",

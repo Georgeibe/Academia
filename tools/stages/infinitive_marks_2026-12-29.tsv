@@ -1,0 +1,219 @@
+# The 215 marks art_inf, hoste_inf and prin whose words were not the article, ὥστε (ὡς) or πρίν alone, 29 December 2026 (TODO.md row 62; rule: EDITORIAL.md 15, 14; checked beside CGCG 2019, §§ 46.7-8, 47.14, 51.38-41, page images, tools/refbooks/readings.tsv).
+# Two AI readers (Claude) apart for every place: they saw the Greek sentence alone, not the mark, not the card and not each other. Both named the same key word in all 215 places. No person has checked them. 10 marks an_inf counted before with these only repeat ἄν and are right.
+# Readers disagree or are in doubt: the difference stands here and is not settled by silence. Subject and predicate are the members S and n of the cards, no words of the mark.
+# id	text	section	infinitive	mark	words before	governing word before	words now	governing word now	subject (reader 1 / reader 2)	predicate (reader 1 / reader 2)	governing word (reader 1 / reader 2)	infinitives joined, mark added	sure (1 / 2)	remark
+I1	cyropaedia-1	1.5	χαρίζεσθαι	art_inf	τοῦ πάντας#2	-	τοῦ	-	πάντας#2	-	ἐπιθυμίαν	-	sure / sure	-
+I2	cyropaedia-1	4.10	κινδυνεύειν	hoste_inf	ὥστε σε	δέομαί	ὥστε	δέομαί	σε	-	δέομαί	-	sure / sure	-
+I3	cyropaedia-1	5.14	ποιεῖσθαι	art_inf	τὸ με	-	τὸ	-	με	παρημεληκότα	θαρρεῖν	-	sure / sure	-
+I4	cyropaedia-1	6.16	κάμνειν	art_inf	τὸ#1 τὸ#2 στράτευμα	-	τὸ#1	-	τὸ#2 στράτευμα	-	μέλειν	-	sure / sure	-
+I5	cyropaedia-2	1.15	εἶναι	art_inf	τοῦ τὰ#2 ἐπιτήδεια ἀνάγκην πορίζεσθαι	-	τοῦ	-	- / ἀνάγκην	ἀνάγκην / -	ἀπελαθέντες	-	doubt / doubt	open: ἀνάγκην subject of the existential εἶναι or its predicate; (1) ἀνάγκην taken as predicate (ἀνάγκη ἐστί + infinitive πορίζεσθαι as subject); it could be called the subject of εἶναι (2) ἀνάγκην taken as subject of existential εἶναι, may be called predicate with πορίζεσθαι as subject; τὰ ἐπιτήδεια object of πορίζεσθαι
+I6	cyropaedia-2	1.25	ὑφίεσθαί	hoste_inf	ὥστε#2 τινας	ἐνῆν	ὥστε#2	πρόφασις	τινας	-	πρόφασις	-	sure / doubt	(2) governing word may be ἐνῆν (28) rather than πρόφασις; κακίω belongs to εἶναι, which depends on ὑφίεσθαι
+I7	cyropaedia-2	1.27	εἶναι#2	hoste_inf	ὥστ’ εὔδηλον	-	ὥστ’	-	-	εὔδηλον	γνωρίσματα / ἔχῃ	-	sure / doubt	(2) impersonal, the indirect question serves as subject; governing word could be γνωρίσματα (40), 'marks such that'
+I8	cyropaedia-2	2.4	τυχεῖν	art_inf	τὸ#1 κληθέντα	-	τὸ#1	-	ἐμὲ	κληθέντα	-	-	sure / doubt	(2) exclamatory infinitive after τῆς τύχης, no governor; could be apposition to τύχης (13); participle agrees with ἐμέ
+I9	cyropaedia-2	2.20	τυγχάνειν	hoste_inf	ὥστε ἕκαστον	συνελθὸν	ὥστε	ψηφίσασθαι	ἕκαστον	-	ψηφίσασθαι	πλεονεκτεῖν#1	sure / sure	-
+I10	cyropaedia-2	3.8	εἶναι#1	art_inf	τό#2 τῷ#1 προσῆκον	-	τό#2	-	-	ἄλκιμον	προκέκριται	-	sure / doubt	(2) phrase resumed by τοῦτο, subject of προκέκριται; it is also construed with the nearer προσῆκον (34)
+I11	cyropaedia-2	4.6	τιμᾶν	art_inf	τὸ σὲ	-	τὸ	-	-	-	ὑπακούω	-	sure / sure	-
+I12	cyropaedia-2	4.15	λεληθέναι	art_inf	τὸ ἡμᾶς	-	τὸ	-	ἡμᾶς	βουλεύοντας	σύμφορον / δοκεῖ	-	sure / sure	-
+I13	cyropaedia-2	4.23	ὁρᾶν	art_inf	τοῦ#2 αὐτοὺς	-	τοῦ#2	-	αὐτοὺς	-	ἐμποδὼν	-	sure / doubt	(2) στράτευμα is object; genitive depends on ἐμποδών; βουλεύεσθαι (69) may be joined loosely or be a result with ὡς
+I14	cyropaedia-2	4.25	κινεῖσθαι	prin	πρὶν τὴν θήραν	φθάνειν	πρὶν	φθάνειν	τὴν θήραν	-	φθάνειν	-	sure / sure	-
+I15	cyropaedia-3	1.41	δουλεύειν	hoste_inf	ὥστε με	πρίαιτο	ὥστε	πρίαιτο	με	-	πρίαιτο	-	sure / sure	-
+I16	cyropaedia-3	2.4	συλλεγῆναι	prin	πρὶν τοὺς πολεμίους	φθάσωμεν	πρὶν	φθάσωμεν	τοὺς πολεμίους	-	φθάσωμεν	-	sure / sure	-
+I17	cyropaedia-3	2.12	ἔχεσθαι	prin	πρὶν ἄκρα	-	πρὶν	ἐδεῖσθε	τὰ#1 ἄκρα	-	ἐδεῖσθε	-	sure / sure	-
+I18	cyropaedia-3	3.25	εἶναι#1	art_inf	τὸ#2 τὰ πυρὰ#2	-	τὸ#2	-	τὰ πυρὰ#2	-	οἰόμενοι	-	doubt / doubt	(1) cause of οἰόμενοι or of ἐνέπιπτον (6); ὄπισθεν is an adverb (2) reason goes with οἰόμενοι, but could go with ἐνέπιπτον (6)
+I19	cyropaedia-3	3.45	τάττειν	art_inf	τὸ βουλομένους	-	τὸ	-	-	βουλομένους φεύγοντας	μῶρον	-	sure / sure	-
+I20	cyropaedia-3	3.57	εἶναι#1	art_inf	τὸ#5 πάντας ἄρχοντας τοὺς πρωτοστάτας	-	τὸ#5	-	πάντας τοὺς πρωτοστάτας	ἄρχοντας	εἵποντο	-	sure / sure	-
+I21	cyropaedia-4	1.3	κατανοῆσαι	prin	πρὶν τοὺς#1 πολεμίους	ἔφθασεν	πρὶν	ἔφθασεν	τοὺς#1 πολεμίους	-	ἔφθασεν	ἐντείνασθαι ἐπαφεῖναι	sure / sure	-
+I22	cyropaedia-4	2.10	φαίνεσθαι	art_inf	τὸ#4 ἄνδρα	-	τὸ#4	-	αὐτόν / -	ἄνδρα ἀγαθὸν εὐτυχῆ	ἔχοντες	-	doubt / doubt	open: αὐτόν belongs to ἔσεσθαι; whether that depends on ἐλπίδας ἔχοντες; (1) αὐτόν stands with ἔσεσθαι, which may depend on ἐλπίδας ἔχοντες or be joined to φαίνεσθαι; phrase may qualify understood ἐξῇσαν (18) (2) subject (Cyrus) understood; phrase may qualify understood ἐξῇσαν; αὐτόν belongs to ἔσεσθαι after ἐλπίδας
+I23	cyropaedia-4	2.13	γενήσεσθαι	hoste_inf	ὡς#2 ὑμᾶς	-	ὡς#2	-	ὑμᾶς	-	ἔχειν / οὕτω#2	-	sure / sure	-
+I24	cyropaedia-4	3.13	συμφέρειν	art_inf	τὸ τὸν ἵππον	-	τὸ	-	τὸν ἵππον	-	εὐπετές	-	sure / sure	-
+I25	cyropaedia-4	3.16	γενέσθαι	prin	πρὶν αὐτὸ	φθάσαι	πρὶν	φθάσαι	αὐτὸ	-	φθάσαι	-	doubt / sure	(1) πρίν may answer φθάσαι or limit ἀκοντίσαι ἢ τοξεῦσαι (26, 28); πρόσω is an adverb
+I26	cyropaedia-4	5.31	ἐλθεῖν	prin	πρὶν ἡμᾶς	δέῃ	πρὶν	δέῃ	ἡμᾶς	-	δέῃ	-	sure / sure	-
+I27	cyropaedia-4	5.38	εἰδέναι#1	art_inf	τὸ ἡμᾶς	-	τὸ	-	ἡμᾶς	-	ἔστιν	εἰδέναι#2	sure / doubt	(2) phrase qualifies the main statement οὐ πάνυ ἔστιν ὁρᾶν; could be referred to ὁρᾶν (42) or the participles
+I28	cyropaedia-5	1.21	ἐθέλειν	art_inf	τοῦ ὑμᾶς#1	-	τοῦ	-	ὑμᾶς#1	-	λέγοντι	-	sure / sure	-
+I29	cyropaedia-5	1.21	ἐπαινεῖν	hoste_inf	ὥστε ὑμᾶς#2	ποιεῖν	ὥστε	ποιεῖν	ὑμᾶς#2	-	ποιεῖν / οὕτω	-	sure / sure	-
+I30	cyropaedia-5	2.9	ἠθεληκέναι	art_inf	τὸ μηδένα	-	τὸ	-	μηδένα	-	ἀποθνῄσκουσι	-	sure / sure	-
+I31	cyropaedia-5	4.14	εἶναι	art_inf	τοῦ τούτους#1	-	τοῦ	-	τούτους#1	τοιούτους	αἰτίῳ	-	sure / sure	-
+I32	cyropaedia-5	4.14	ξενίζεσθαι	hoste_inf	ὥστε στράτευμα	-	ὥστε	προσῆγε	πᾶν τὸ στράτευμα	-	προσῆγε	-	sure / sure	-
+I33	cyropaedia-5	4.38	ἐξιέναι	prin	πρίν σε	φθάσαι	πρίν	φθάσαι	σε	-	φθάσαι	-	sure / sure	-
+I34	cyropaedia-5	5.11	θυμοῦσθαι	art_inf	τὸ#1 σε	-	τὸ#1	-	σε	-	θαυμάζω	-	sure / sure	-
+I35	cyropaedia-5	5.11	φοβεῖσθαι	art_inf	τὸ#1 σε	-	τὸ#1	-	σε	-	θαυμάζω	-	sure / sure	-
+I36	cyropaedia-5	5.11	χαλεπαίνειν#1	art_inf	τὸ#2 ἄνδρα	-	τὸ#2	-	ἄνδρα ἄρχοντα	-	δοκεῖ	-	sure / sure	-
+I37	cyropaedia-5	5.34	ἀτιμάζεσθαι	art_inf	τὸ#1 αὐτὸν	-	τὸ#1	-	αὐτὸν	-	πλέον	-	sure / sure	-
+I38	cyropaedia-5	5.34	ἀξιοῦν	art_inf	τὸ#3 αὐτοὺς τούτους	-	τὸ#3	-	αὐτοὺς τούτους	-	ἦρχον	-	sure / sure	-
+I39	cyropaedia-5	5.40	μεταγιγνώσκειν	hoste_inf	ὥστε Κυαξάρην	-	ὥστε	ἐδωρεῖτο	τὸν#1 Κυαξάρην	-	ἐδωρεῖτο	-	sure / sure	-
+I40	cyropaedia-6	1.14	δύνασθαι	hoste_inf	ὥστε ἡμᾶς#2	-	ὥστε	ἀνακεκομισμένοι	ἡμᾶς#2	-	ἀνακεκομισμένοι	-	sure / sure	-
+I41	cyropaedia-6	1.19	ὑπάρχειν	hoste_inf	ὥστε ταῦτα	τειχιεῖσθαι	ὥστε	τειχιεῖσθαι	ταῦτα	φίλια	τειχιεῖσθαι	-	sure / sure	-
+I42	cyropaedia-6	1.35	δακρύειν	hoste_inf	ὥστε τὸν#2 Ἀράσπαν#2	λέγων	ὥστε	ἐλοιδόρησεν	τὸν#2 Ἀράσπαν#2	-	ἐλοιδόρησεν	καταδύεσθαι ἀπολωλέναι	sure / sure	-
+I43	cyropaedia-6	1.40	λεληθέναι	hoste_inf	ὥστε σε#2	ποιοῖντο	ὥστε	ποιοῖντο	ἕν	-	ποιοῖντο	-	sure / sure	-
+I44	cyropaedia-6	4.17	ποιεῖν	hoste_inf	μείζους ὡς	-	ὡς	μείζους	-	-	μείζους	ὁρᾶν	sure / sure	-
+I45	cyropaedia-7	1.24	παρεῖναι	hoste_inf	ὥστε πολὺν φόβον	-	ὥστε	προσῇσαν	πολὺν φόβον	-	προσῇσαν	-	sure / sure	-
+I46	cyropaedia-7	1.31	μένειν	art_inf	τὸ τοὺς#1	-	τὸ	-	τοὺς#1 ἔνθεν#1 καὶ#1 ἔνθεν#2 αὐτῶν	-	δυναμένων	-	sure / sure	-
+I47	cyropaedia-7	4.9	δέχεσθαι	hoste_inf	ὥστε βαρβάρους	διεπράξαντο	ὥστε	διεπράξαντο	-	-	διεπράξαντο	ἀποφέρειν στρατεύειν	sure / sure	-
+I48	cyropaedia-7	5.39	σχολάσαι	prin	πρὶν αὐτὸν	ἔφθασεν	πρὶν	ἔφθασεν	αὐτὸν	-	ἔφθασεν	συγγενέσθαι	sure / sure	-
+I49	cyropaedia-7	5.49	ἐπαινεῖν	hoste_inf	ὥστε σε	ἐπράχθη	ὥστε	ἐπράχθη	σε	-	ἐπράχθη	-	sure / doubt	(2) σε most naturally subject ('so that you approve'), but object with understood subject is possible
+I50	cyropaedia-7	5.52	συλλέγεσθαι	art_inf	τὸ πάντας ἀνθρώπους	-	τὸ	-	πάντας ἀνθρώπους	-	ἀγγελία	-	sure / sure	-
+I51	cyropaedia-7	5.75	γενέσθαι	art_inf	τὸ ἀγαθοὺς ἄνδρας	-	τὸ	-	-	ἀγαθοὺς ἄνδρας	ἀρκεῖ	-	sure / sure	-
+I52	cyropaedia-7	5.82	στερηθῆναι	art_inf	τὸ#2 λαβόντα	-	τὸ#2	-	-	λαβόντα	λυπηρόν	-	sure / sure	-
+I53	cyropaedia-8	1.13	ἔχειν	art_inf	τὸ#2 αὐτὸν	-	τὸ#2	-	αὐτὸν	-	παρέξοι	-	sure / sure	-
+I54	cyropaedia-8	1.16	εἶναι#1	art_inf	τοῦ οἵους τοὺς#1 κοινῶνας	-	τοῦ	-	τοὺς#1 κοινῶνας	οἵους	ἐπιστατεῖν	-	doubt / doubt	(1) οἵους is predicate inside the relative clause οἵους δεῖ (εἶναι), which serves as predicate; κοινῶνας shared with that clause (2) οἵους is predicate inside the relative clause (τοιούτους omitted); τοὺς κοινῶνας might belong to that clause
+I55	cyropaedia-8	1.47	εἶναι	art_inf	τὸ#3 φανερὸν	-	τὸ#3	-	-	ἀπιστοῦντα φανερὸν	ἡγήσατο	-	sure / sure	-
+I56	cyropaedia-8	2.2	εἶναι	art_inf	τῷ#3 φανερὸς	-	τῷ#3	-	-	συνηδόμενος φανερὸς συναχθόμενος	θηρεύειν	-	sure / sure	-
+I57	cyropaedia-8	2.5	δεῖσθαι	art_inf	τὸ#1 πολλοὺς ἑκάστου	-	τὸ#1	-	πολλοὺς	-	ἀρκεῖ	-	sure / sure	-
+I58	cyropaedia-8	2.12	διακεῖσθαι	art_inf	τὸ τοὺς ἀνθρώπους	-	τὸ	-	τοὺς ἀνθρώπους	-	αἰτιάσαιτο	-	doubt / doubt	(1) phrase stands loosely in front, as object or accusative of respect with αἰτιάσαιτο (2) loose accusative: the fact for which a cause is sought, with αἰτιάσαιτο; might be left hanging
+I59	cyropaedia-8	3.5	τιμᾶσθαι	art_inf	τοῦ#2 ἕκαστον	-	τοῦ#2	-	ἕκαστον	-	συνεῖπε	-	sure / sure	-
+I60	cyropaedia-8	4.23	εἰρῆσθαι	hoste_inf	ὥστε ταῦτ’	πρίαιό	ὥστε	πρίαιό	ταῦτ’	-	πρίαιό	ἀπαγγελθῆναι	sure / sure	-
+I61	cyropaedia-8	4.34	ἀγωνίζεσθαι	art_inf	τὸ ποιήσαντα	-	τὸ	-	-	ποιήσαντα	δοκεῖ	-	sure / sure	member of ποιήσαντα S > P: it agrees with the subject and is not the subject
+I62	cyropaedia-8	5.3	εἰδέναι	hoste_inf	ὥστε ἕκαστον	διετέτακτο	ὥστε	διετέτακτο	ἕκαστον	-	διετέτακτο	-	sure / sure	-
+I63	cyropaedia-8	5.14	εἶναι	art_inf	τὸ#1 ἕκαστα τὰ φῦλα	-	τὸ#1	-	ἕκαστα τὰ φῦλα	εἰλικρινῆ	δῆλα	-	sure / doubt	(2) τὰ φῦλα may instead be subject of ἦν δῆλα, leaving ἕκαστα alone as subject of the infinitive
+I64	gorgias	458.2	ἐλθεῖν	prin	πρὶν ὑμᾶς	-	πρὶν	ἐπεδειξάμην	ὑμᾶς	-	ἐπεδειξάμην	-	sure / sure	-
+I65	gorgias	459.3	φαίνεσθαι	hoste_inf	ὥστε εἰδέναι	ηὑρηκέναι	ὥστε	ηὑρηκέναι	-	-	ηὑρηκέναι	-	doubt / sure	(1) result may belong to ηὑρηκέναι or to the noun μηχανήν (25); subject (rhetoric) understood
+I66	gorgias	490.1	ἄρχειν#2	art_inf	τὸ#2 βελτίω ὄντα φρονιμώτερον	-	τὸ#2	-	-	βελτίω ὄντα φρονιμώτερον	εἶναι	-	sure / doubt	(2) general subject understood; ὄντα with its predicates could itself be counted as subject; phrase in apposition to τοῦτο, subject of εἶναι
+I67	gorgias	490.1	ἔχειν#2	art_inf	τὸ#2 βελτίω ὄντα φρονιμώτερον	-	τὸ#2	-	-	βελτίω ὄντα φρονιμώτερον	εἶναι	-	sure / doubt	(2) general subject understood; ὄντα with its predicates could itself be counted as subject; πλέον is object; phrase in apposition to τοῦτο
+I68	gorgias	508.2	εἶναι	art_inf	τὸ#1 τὸ#2 ἀδικεῖν	-	τὸ#1	-	τὸ#2 ἀδικεῖν	κάκιον	ἀληθῆ	-	sure / doubt	(2) phrase explains the clause ἃ, subject of ἀληθῆ ἦν, but could be referred to συγχωρεῖν (40); αἴσχιον is in the ὅσῳπερ clause
+I69	gorgias	509.2	διδόναι	art_inf	τὸ ἀδικοῦντα	-	τὸ	-	-	ἀδικοῦντα	μεῖζον	-	sure / sure	-
+I70	gorgias	512.3	δεῖν	art_inf	τὸ#2 γίγνεσθαι	-	τὸ#2	-	-	-	παρακαλῶν	-	sure / sure	-
+I71	memorabilia-1	2.1	πεισθῆναί	art_inf	τὸ#1 τινας	-	τὸ#1	-	τινας	-	θαυμαστὸν / φαίνεταί	-	sure / sure	-
+I72	memorabilia-1	2.6	εἶναι	art_inf	τὸ διαλέγεσθαι	-	τὸ	-	-	ἀναγκαῖον	ἀπεκάλει	-	sure / sure	-
+I73	memorabilia-1	2.44	εἶναι	art_inf	τὸ γράφει	-	τὸ	-	-	νόμον	ἀνατίθεμαι	-	sure / sure	-
+I74	memorabilia-1	2.52	εἶναι#3	hoste_inf	ὥστε τοὺς#4 ἄλλους#2	διατιθέναι	ὥστε	διατιθέναι	τοὺς#4 ἄλλους#2	-	διατιθέναι / οὕτω	-	sure / sure	-
+I75	memorabilia-1	3.5	εἶναι	hoste_inf	ὥστε#2 τὴν ἐπιθυμίαν τοῦ σίτου	παρεσκευασμένος	ὥστε#2	παρεσκευασμένος	τὴν ἐπιθυμίαν τοῦ σίτου / τὴν ἐπιθυμίαν	ὄψον	παρεσκευασμένος / οὕτω#2	-	sure / sure	-
+I76	memorabilia-1	4.6	δέχεσθαι	art_inf	τὸ#2 τὴν ἀκοὴν	-	τὸ#2	-	τὴν ἀκοὴν	-	δοκεῖ / ἐοικέναι	ἐμπίμπλασθαι εἶναι καταθεῖναι ἀποστρέψαι ἀπενεγκεῖν	sure / doubt	(2) apposition to τάδε 8, subject of ἐοικέναι under δοκεῖ 5; only 69 closely joined, the later infinitives continue loosely without new article
+I77	memorabilia-1	6.15	εἶναι	art_inf	τοῦ#2 πλείστους ἱκανοὺς	-	τοῦ#2	-	πλείστους	ἱκανοὺς	ἐπιμελοίμην	-	sure / sure	-
+I78	memorabilia-1	7.4	δοκεῖν	art_inf	τὸ#1 πλούσιον τὸ#2 ἀνδρεῖον τὸ#3 ἰσχυρὸν	-	τὸ#1 τὸ#2 τὸ#3	-	-	πλούσιον ἀνδρεῖον ἰσχυρὸν / πλούσιον ἀνδρεῖον ἰσχυρὸν ὄντα	ἀπέφαινε	-	doubt / doubt	(1) article repeated (4, 7, 10), one δοκεῖν for all; the phrase is object of ἀπέφαινε with ἀλυσιτελές predicate; ὄντα circumstantial (2) one δοκεῖν serves three articles 4, 7, 10; nearest given; ὄντα agrees with understood subject; ἀλυσιτελές 15 is predicate to the phrase
+I79	memorabilia-2	1.6	εἶναι#1	art_inf	τὸ τὰς#1 ἀναγκαιοτάτας πλείστας πράξεις	-	τὸ	-	τὰς#1 ἀναγκαιοτάτας πλείστας πράξεις	-	δοκεῖ#2 / εἶναι#2	ἔχειν	sure / sure	-
+I80	memorabilia-2	6.11	ἀπιέναι	hoste_inf	ὥστε τοὺς ἐπᾳσθέντας	κατεῖχον	ὥστε	κατεῖχον	τοὺς ἐπᾳσθέντας	-	κατεῖχον	-	sure / sure	-
+I81	memorabilia-2	7.2	εἶναι	hoste_inf	ὥστ’ τοὺς#1 ἐλευθέρους	-	ὥστ’	τοσαῦται	τοὺς#1 ἐλευθέρους	τέτταρας δέκα	τοσαῦται	-	sure / sure	-
+I82	memorabilia-2	10.5	πραχθῆναι	art_inf	τὸ#2 ταῦτα	-	τὸ#2	-	ταῦτα	-	εἶναι / ἀγαθὸν	-	sure / sure	-
+I83	memorabilia-3	1.7	εἶναι	art_inf	τὸ τακτικὸν	-	τὸ	-	-	τακτικὸν	καλὸν	-	sure / sure	-
+I84	memorabilia-3	3.10	πείθεσθαι	art_inf	τὸ#1 αὐτοὺς#1	-	τὸ#1	-	αὐτοὺς#1	-	ἀρκέσει	-	sure / sure	-
+I85	memorabilia-3	10.4	βλέπειν	art_inf	τό τὸ	-	τό τὸ	-	-	-	γίγνεται	-	sure / doubt	(2) one βλέπειν serves two articles 7 and 11; nearest given
+I86	memorabilia-3	10.6	φαίνεσθαι	art_inf	τὸ ζωτικὸν	-	τὸ	-	-	ζωτικὸν	ἐνεργάζῃ	-	sure / doubt	(2) explains ὅ 31 (subject of ψυχαγωγεῖ 34) and is resumed by τοῦτο, object of ἐνεργάζῃ
+I87	memorabilia-4	2.4	γενέσθαι	art_inf	τοῦ διδάσκαλόν τινά	-	τοῦ	-	τινά τῶν ἐπισταμένων / τινά	διδάσκαλόν	ἐπεμελήθην	-	doubt / doubt	open: διδάσκαλόν τινα together the subject, or τινά subject and διδάσκαλον predicate; the card (S) stays; (1) either τινὰ τῶν ἐπισταμένων subject and διδάσκαλον predicate, or διδάσκαλόν τινα all subject with possessive μοι (2) τινά (with partitive τῶν ἐπισταμένων 38-39) subject, διδάσκαλον predicate; or διδάσκαλόν τινα together is subject ("that I get a teacher")
+I88	memorabilia-4	2.31	ὑγιαίνειν#1	art_inf	αὐτὸ τὸ#1	-	τὸ#1	-	-	-	εἶναι	-	sure / sure	-
+I89	memorabilia-4	3.1	γίγνεσθαι	art_inf	τὸ λεκτικοὺς πρακτικοὺς μηχανικοὺς τοὺς#1 συνόντας	-	τὸ	-	τοὺς#1 συνόντας	λεκτικοὺς πρακτικοὺς μηχανικοὺς	ἔσπευδεν	-	sure / sure	-
+I90	memorabilia-4	3.8	προσιέναι#1	art_inf	τὸ τὸν#1 ἥλιον	-	τὸ	-	τὸν#1 ἥλιον	- / ἁδρύνοντα ξηραίνοντα	-	προσιέναι#2 ἀποτρέπεσθαι τρέπεσθαι προσχωρεῖν	sure / sure	-
+I91	memorabilia-4	3.9	προσιέναι	art_inf	τὸ#1 ἥλιον	-	τὸ#1	-	τὸν ἥλιον	-	-	ἀπιέναι	sure / sure	-
+I92	memorabilia-4	3.9	λανθάνειν	hoste_inf	ὥστε ἡμᾶς	ἀπιέναι	ὥστε	ἀπιέναι	ἡμᾶς	καθισταμένους	ἀπιέναι / οὕτω#2	-	doubt / doubt	(1) ἡμᾶς taken as subject with supplementary participle, but could be object; result belongs equally to προσιέναι (26) (2) ἡμᾶς subject, καθισταμένους participle complement of λανθάνειν; governor is double οὕτω 22 and 29 with προσιέναι, ἀπιέναι
+I93	memorabilia-4	3.12	συνεργεῖν	art_inf	τὸ#2 αὐτοὺς	-	τὸ#2	-	αὐτοὺς	- / φράζοντας διδάσκοντας	-	-	sure / sure	-
+I94	memorabilia-4	6.15	εἶναι#2	art_inf	τὸ ῥήτορα	-	τὸ	-	-	ἀσφαλῆ ῥήτορα	ἀναθεῖναι	-	sure / sure	-
+I95	memorabilia-4	8.2	εἶναι	art_inf	τὸ Δήλια ἐκείνου τοῦ μηνὸς	-	τὸ	-	Δήλια	-	ἐγένετο#1	ἐᾶν	sure / doubt	(2) διά phrase limits ἀνάγκη ἐγένετο; βιῶναι 11 also possible; predicate is genitive ἐκείνου τοῦ μηνός
+I96	memorabilia-4	8.6	γίγνεσθαι	art_inf	τοῦ#2 βελτίστους	-	τοῦ#2	-	-	βελτίστους	ἐπιμελομένους	-	sure / sure	-
+I97	memorabilia-4	8.9	δύνασθαι	art_inf	τὸ#3 ἑτέρους	-	τὸ#3	-	ἑτέρους	-	αἰσχρὸν#3	-	sure / sure	-
+I98	oeconomicus	6.11	λυσιτελεῖν	hoste_inf	ὡς τὴν γεωργίαν	ἐργαζομένων	ὡς	ἐργαζομένων	τὴν γεωργίαν	-	ἐργαζομένων / οὕτως	-	sure / sure	-
+I99	oeconomicus	7.4	εἶναι	hoste_inf	ὥστε οἵαν	ἐπαίδευσας	ὥστε	ἐπαίδευσας	-	οἵαν	ἐπαίδευσας	-	sure / sure	-
+I100	oeconomicus	7.7	εἶναι	hoste_inf	ὥστε προσήκει	ἐπαίδευσας	ὥστε	ἐπαίδευσας	-	ἱκανὴν	ἐπαίδευσας	-	sure / sure	-
+I101	oeconomicus	7.19	κεκτῆσθαι	art_inf	τὸ#2 γηροβοσκοὺς	-	τὸ#2	-	-	-	πορίζεται	-	sure / sure	-
+I102	oeconomicus	7.28	πεφυκέναι	art_inf	τὸ#1 τὴν φύσιν	-	τὸ#1	-	τὴν φύσιν ἀμφοτέρων / τὴν φύσιν	-	δέονται	-	sure / sure	-
+I103	oeconomicus	12.2	κεκλῆσθαι	art_inf	τὸ ἀνὴρ	-	τὸ	-	-	ἀνὴρ καλὸς κἀγαθὸς	ἐπωνυμίαν	-	sure / sure	-
+I104	oeconomicus	13.7	γίγνεσθαι	art_inf	τῷ#1 τῶν ἡδέων τι	-	τῷ#1	-	τῶν ἡδέων τι / τι	-	μανθάνουσιν	ἔχειν	sure / sure	reader 1 gave by slip the number of πράγματα for ἔχειν
+I105	oeconomicus	15.10	διδάσκειν	hoste_inf	ὥστε ἄλλον	ἐπίσταιο	ὥστε	ἐπίσταιο	-	-	ἐπίσταιο	-	sure / sure	-
+I106	oeconomicus	20.20	γίγνεσθαι	hoste_inf	ὥστε τὴν ὕλην	σκάπτωσιν	ὥστε	σκάπτωσιν	τὴν ὕλην	πλείω καλλίω	σκάπτωσιν / οὕτω	-	sure / sure	-
+I107	oeconomicus	21.2	εἶναι	art_inf	τὸ#2 ἀρχικὸν	-	τὸ#2	-	-	ἀρχικὸν	διαφέρειν / συνομολογῶ	-	doubt / doubt	(1) apposition to τόδε/τὸ κοινόν (13), resumed by τοῦτο as accusative of respect with διαφέρειν; governing word uncertain (2) either τὸ 24 ἀρχικὸν εἶναι in apposition to τόδε, or τὸ 11 … κοινὸν εἶναι with subject τὸ ἀρχικόν; governor loose via τοῦτο 27
+I108	parmenides	128.2	λέγειν	art_inf	τὸ ἑκάτερον	-	τὸ	-	ἑκάτερον	-	φαίνεται	-	doubt / doubt	(1) loose syntax: phrase stands almost absolutely before φαίνεται, whose formal subject is τὰ εἰρημένα; ἑκάτερον taken as subject (2) anacoluthon: phrase taken up by τὰ εἰρημένα; governor φαίνεται only loosely, could be none
+I109	parmenides	147.1	εἶναι	art_inf	τὸ#1 ἕτερα ἀλλήλων	-	τὸ#1	-	-	ἕτερα	ἐκφεύγοι#1	-	sure / sure	-
+I110	parmenides	148.2	εἶναι#1	art_inf	τὸ#1 τῷ#1 εἶναι#2	-	τὸ#1	-	-	ταὐτὸν	ἐστὶ	-	sure / sure	-
+I111	parmenides	149.2	εἶναι#2	art_inf	τὸ τὸν ἀριθμὸν	-	τὸ	-	τὸν ἀριθμὸν	πλείω	ἐπλεονέκτησεν	-	sure / sure	-
+I112	parmenides	149.5	εἶναι#1	art_inf	τῷ#1 τὸ#1 ἓν#2 τἆλλα#1 ἄλλα#2	-	τῷ#1	-	τὸ#1 ἓν#2 τἆλλα#1	ἓν#1 ἄλλα#2	εἴη#1	-	sure / doubt	(2) causal dative; εἶναι serves both τὸ ἕν – ἕν and τἆλλα – ἄλλα; governor εἴη or adjectives μείζω 36, ἐλάττω 40
+I113	parmenides	149.5	εἶναι#2	art_inf	τῷ#2 τοιαῦτα	-	τῷ#2	-	ἑκάτερα / -	τοιαῦτα	ἔχοιεν	-	doubt / doubt	open: ἑκάτερα subject of εἶναι or of ἔχοιεν; (1) πρὸς τῷ; ἑκάτερα may instead be nominative subject of ἔχοιεν (2) ἑκάτερα 10 taken as nominative subject of ἔχοιεν; could be accusative subject of εἶναι
+I114	parmenides	154.1	γίγνεσθαι#1	art_inf	τοῦ#2 αὐτὸ	-	τοῦ#2	-	αὐτὸ τἆλλα#3	πρεσβύτερόν#2 νεώτερον#3	-	γίγνεσθαι#2	sure / sure	-
+I115	parmenides	155.4	γίγνεσθαι	art_inf	-	-	τοῦ#2	-	-	πρεσβύτερόν νεώτερον	μετέχει	-	sure / sure	-
+I116	phaedo	58.5	παρίστασθαι	hoste_inf	ὥστε ἐκεῖνον	ἐφαίνετο	ὥστε	ἐφαίνετο	-	-	ἐφαίνετο	-	doubt / doubt	(1) ἐκεῖνον is subject of ἰέναι; that clause is subject of impersonal παρίστασθαι; result may instead depend on ἐτελεύτα (29) (2) impersonal παρίστασθαι; ἐκεῖνον 32 is subject of ἰέναι 42 and πράξειν 48; governor εὐδαίμων ἐφαίνετο or ἐτελεύτα 29
+I117	phaedo	60.2	’θέλειν	art_inf	τὸ#4 αὐτὼ	-	τὸ#4	-	αὐτὼ	-	πέφυκε	ἀναγκάζεσθαι	doubt / doubt	(1) phrase explains ὡς θαυμασίως πέφυκε (or is exclamatory); governing word uncertain (2) explanatory or exclamatory τό loosely attached to θαυμασίως πέφυκε; could be independent
+I118	phaedo	60.4	ἔχειν	art_inf	τοῦ#2 ἐμὲ	-	τοῦ#2	-	ἐμὲ	-	μέλει	-	sure / sure	-
+I119	phaedo	61.4	εἶναι	art_inf	τὸ βιάζεσθαι	-	τὸ	-	-	θεμιτὸν	λέγεις	ἐθέλειν	sure / sure	-
+I120	phaedo	62.2	εἶναι#2	art_inf	τὸ θεοὺς τοὺς#1 ἐπιμελουμένους	-	τὸ	-	θεοὺς	τοὺς#1 ἐπιμελουμένους	δοκεῖ#1 / λέγεσθαι	-	sure / sure	both readers: θεούς subject, τοὺς ἐπιμελουμένους predicate, as ἡμᾶς … ἓν τῶν κτημάτων follows; the card has it the other way round (the article speaks for a subject): open, the card stays
+I121	phaedo	62.2	εἶναι#3	art_inf	τὸ ἡμᾶς	-	τὸ	-	ἡμᾶς τοὺς#2 ἀνθρώπους	ἓν	δοκεῖ#1 / λέγεσθαι	-	sure / sure	-
+I122	phaedo	64.2	λεληθέναι	art_inf	τοῦ σφᾶς#2	-	τοῦ	-	-	-	λέγοιεν	-	sure / sure	-
+I123	phaedo	70.4	εἶναι	art_inf	τοῦ ταῦτ’	-	τοῦ	-	ταῦτ’	-	τεκμήριον	-	sure / sure	-
+I124	phaedo	75.2	ἄρξασθαι	art_inf	τοῦ#2 ἡμᾶς	-	τοῦ#2	-	ἡμᾶς	-	τυχεῖν	-	sure / doubt	(2) πρὸ τοῦ; limits τυχεῖν εἰληφότας (periphrasis) under ἔδει 18; 18 or 20 also possible as governor
+I125	phaedo	76.5	γεγονέναι#1	prin	πρὶν#1 ἡμᾶς#1	εἶναι#1	πρὶν#1	εἶναι#1	ἡμᾶς#1	-	εἶναι#1	-	sure / sure	-
+I126	phaedo	76.5	γεγονέναι#2	prin	πρὶν#2 ἡμᾶς#2	εἶναι#2	πρὶν#2	εἶναι#2	ἡμᾶς#2	-	εἶναι#2	-	sure / sure	-
+I127	phaedo	77.1	εἶναι#1	art_inf	τὸ#1 τήν ψυχὴν ἡμῶν	-	τὸ#1	-	τήν ψυχὴν ἡμῶν τὴν οὐσίαν / τήν ψυχὴν τὴν οὐσίαν	-	καταφεύγει	-	sure / sure	-
+I128	phaedo	77.1	γενέσθαι#1	prin	πρὶν#1 ἡμᾶς	εἶναι#1	πρὶν#1	εἶναι#1	ἡμᾶς	-	εἶναι#1	-	sure / sure	-
+I129	phaedo	77.1	γενέσθαι#2	prin	πρὶν#2 ἡμᾶς	ἦν	πρὶν#2	ἦν	ἡμᾶς	-	ἦν	-	sure / sure	-
+I130	phaedo	77.3	γενέσθαι#1	prin	πρὶν#1 ἡμᾶς	ἦν	πρὶν#1	ἦν	ἡμᾶς	-	ἦν	-	sure / sure	-
+I131	phaedo	77.3	γίγνεσθαι	art_inf	τὸ#1 πᾶν τὸ#2 ζῶν	-	τὸ#1	-	πᾶν τὸ#2 ζῶν	-	λόγον / ὡμολογήσαμεν	-	sure / doubt	(2) apposition to ὅν 23 (object of ὡμολογήσαμεν); λόγον 19 also possible as governor
+I132	phaedo	86.2	παθεῖν	prin	πρίν ἐκείνην	κατασαπήσεσθαι	πρίν	κατασαπήσεσθαι	ἐκείνην	-	κατασαπήσεσθαι	-	sure / sure	-
+I133	phaedo	88.1	γενέσθαι	prin	πρὶν ἡμᾶς	-	πρὶν	-	ἡμᾶς	-	χρόνῳ	-	doubt / doubt	the πρίν clause is attributive to τῷ … χρόνῳ and limits no verb directly; no governing word (both readers in doubt); (1) πρίν clause is attributive between τῷ and χρόνῳ; the verb limited by the whole phrase is εἶναι (25) (2) πρίν clause is attributive to τῷ … χρόνῳ, limits no verb directly (εἶναι 25 via the phrase); article 19 belongs to χρόνῳ
+I134	phaedo	88.4	εἶναι	art_inf	τὸ ἁρμονίαν τινὰ ἡμῶν τὴν ψυχήν	-	τὸ	-	ἡμῶν τὴν ψυχήν / τὴν ψυχήν	ἁρμονίαν τινὰ	λόγος	-	sure / sure	-
+I135	phaedo	92.1	εἶναι	art_inf	τὸ#1 ἁρμονίαν#1	-	τὸ#1	-	ἁρμονίαν#1	σύνθετον πρᾶγμα	οἴησις	συγκεῖσθαι	sure / sure	-
+I136	phaedo	92.2	εἶναι#1	prin	πρὶν#1 ἐκεῖνα	ἦν	πρὶν#1	ἦν	ἐκεῖνα	-	ἦν	-	sure / sure	-
+I137	phaedo	93.2	εἶναι#1	hoste_inf	ὥστε ἑτέραν ἑτέρας ψυχῆς αὐτὸ τοῦτο#3 ψυχήν#2	ἔστι	ὥστε	ἔστι	ἑτέραν	αὐτὸ τοῦτο#3 ψυχήν#2	ἔστι	-	sure / doubt	(2) ὥστε explains ἔστι τοῦτο; governor ἔστι ("is the case") or τοῦτο 4; ψυχήν 28 apposition to αὐτὸ τοῦτο
+I138	phaedo	94.2	εἶναι	art_inf	τὸ#1 ψυχὴν#1 ἁρμονίαν	-	τὸ#1	-	ψυχὴν#1	ἁρμονίαν	ὑπόθεσις	-	sure / sure	-
+I139	phaedo	95.3	γενέσθαι	prin	πρὶν ἡμᾶς ἀνθρώπους	ἦν#1	πρὶν	ἦν#1	ἡμᾶς	ἀνθρώπους	ἦν#1	-	sure / sure	-
+I140	phaedo	95.4	φοβεῖσθαι#1	art_inf	τὸ#2 ἕκαστον	-	τὸ#2	-	ἕκαστον ἡμῶν / ἕκαστον	-	διαφέρειν	-	sure / sure	-
+I141	phaedo	97.3	εἶναι#1	art_inf	τὸ τὸν νοῦν#1	-	τὸ	-	τὸν νοῦν#1	αἴτιον	ἔδοξέ / ἔχειν	-	sure / sure	-
+I142	phaedo	99.2	εἶναι	art_inf	τὸ#1 οἷόν	-	τὸ#1	-	-	οἷόν	-	-	sure / sure	-
+I143	phaedo	99.3	τεθῆναι	art_inf	τοῦ αὐτὰ	-	τοῦ	-	αὐτὰ	-	δύναμιν	-	sure / sure	-
+I144	phaedo	101.2	εἶναι#3	art_inf	τὸ#1 τινὰ	-	τὸ#1	-	τινὰ	μέγαν	τέρας / εἶναι#2	-	sure / sure	-
+I145	phaedo	102.2	ὑπερέχειν	art_inf	τὸ#2 τὸν Σιμμίαν#2	-	τὸ#2	-	τὸν Σιμμίαν#2	-	ἔχειν	-	doubt / doubt	(1) taken as anticipated subject of ἔχειν; could be direct object of ὁμολογεῖς (6) (2) taken as subject of ἔχειν with τὸ ἀληθές adverbial; or loosely attached to ὁμολογεῖς (6)
+I146	phaedo	103.5	ἀξιοῦσθαι	hoste_inf	ὥστε αὐτὸ τὸ#1 εἶδος τοῦ#1 αὑτοῦ ὀνόματος#1	ἔστιν	ὥστε	ἔστιν	αὐτὸ τὸ#1 εἶδος ἄλλο#1 τι	-	ἔστιν	-	sure / sure	-
+I147	phaedo	111.2	εἶναι#1	hoste_inf	ὥστε ἐκείνους	-	ὥστε	τοιαύτην	ἐκείνους	ἀνόσους	τοιαύτην	ζῆν ἀφεστάναι	sure / sure	-
+I148	phaedrus	234.4	ἐκπλαγῆναι	hoste_inf	ὥστε με	-	ὥστε	δαιμονίως	με	-	δαιμονίως	-	sure / sure	-
+I149	phaedrus	235.2	δύνασθαι	hoste_inf	ὥστε μηδέν’	παραλέλοιπεν	ὥστε	παραλέλοιπεν	μηδέν’	-	παραλέλοιπεν	-	sure / sure	-
+I150	phaedrus	244.1	εἶναι	art_inf	τὸ μανίαν	-	τὸ	-	μανίαν	κακὸν	ἁπλοῦν	-	sure / sure	-
+I151	phaedrus	255.2	προσέσθαι	art_inf	τὸ αὐτὸν	-	τὸ	-	-	-	ἤγαγεν	-	sure / sure	-
+I152	phaedrus	258.3	γενέσθαι	hoste_inf	-	-	ὥστε	ἱκανὸς	-	ἀθάνατος λογογράφος / λαβὼν ἀθάνατος λογογράφος	ἱκανὸς	-	sure / sure	-
+I153	phaedrus	269.4	γενέσθαι	hoste_inf	ὥστε ἀγωνιστὴν τέλεον	δύνασθαι	ὥστε	δύνασθαι	-	ἀγωνιστὴν τέλεον	δύνασθαι	-	sure / sure	-
+I154	phaedrus	273.4	παρελθεῖν	prin	πρὶν σὲ	τυγχάνομεν	πρὶν	τυγχάνομεν	σὲ	-	τυγχάνομεν	-	sure / sure	-
+I155	phaedrus	277.4	εἶναι	art_inf	τοῦ λέγειν γράφειν	-	τοῦ	-	τὸ#1 λέγειν γράφειν	καλὸν αἰσχρὸν	δεδήλωκεν	-	doubt / doubt	(1) subject is itself an articular infinitive phrase (λόγους its object); περί phrase loosely attached to δεδήλωκεν after elliptical τί δ’ αὖ (2) with περί; subject is an articular infinitive pair; τί δ’ αὖ περί elliptical, taken up by δεδήλωκεν
+I156	psymposium	172.3	παραγενέσθαι	hoste_inf	ὥστε ἐμὲ	ἡγῇ	ὥστε	νεωστὶ	ἐμὲ	-	νεωστὶ	-	doubt / doubt	(1) degree of νεωστί (so recently that); could be attached to γεγονέναι (17) (2) governing word uncertain: νεωστί (so recently that) or the verb γεγονέναι (17)
+I157	psymposium	178.2	εἶναι	art_inf	τὸ τὸν θεὸν	-	τὸ	-	τὸν θεὸν	πρεσβύτατον	τίμιον	-	sure / sure	-
+I158	psymposium	182.4	ἐρᾶν	art_inf	τὸ τοῦ	-	τὸ	-	-	-	λέγεται	-	sure / sure	-
+I159	psymposium	183.3	γίγνεσθαι	art_inf	τὸ#2 φίλους	-	τὸ#2	-	-	φίλους	νομίζεσθαι	-	sure / sure	-
+I160	psymposium	184.2	πεφυκέναι	art_inf	τοῦ γενναίαν φιλίαν	-	τοῦ	-	γενναίαν φιλίαν	-	δοκεῖ	-	sure / sure	-
+I161	psymposium	184.5	εἶναι	art_inf	τὸ καλὸν	-	τὸ	-	-	καλὸν	συμπίπτει	-	sure / sure	-
+I162	psymposium	185.2	γενέσθαι	art_inf	τοῦ βελτίων	-	τοῦ	-	-	βελτίων	προθυμηθείη	-	sure / sure	-
+I163	psymposium	186.1	εἶναι	art_inf	τὸ τὸν ἔρωτα	-	τὸ	-	τὸν ἔρωτα	διπλοῦν	διελέσθαι	-	sure / sure	-
+I164	psymposium	189.1	προσενεχθῆναι	prin	πρίν τὸν#2 πταρμὸν#1	ἐπαύσατο#1	πρίν	ἐπαύσατο#1	τὸν#2 πταρμὸν#1	-	ἐπαύσατο#1	-	sure / sure	-
+I165	psymposium	189.1	θαυμάζειν	hoste_inf	ὥστε με#1	προσενεχθῆναι	ὥστε	ἐπαύσατο#1	με#1	-	ἐπαύσατο#1	-	sure / sure	-
+I166	psymposium	190.4	γεγονέναι	art_inf	τὸ πλείους τὸν ἀριθμὸν	-	τὸ	-	-	πλείους	χρησιμώτεροι	-	sure / sure	-
+I167	psymposium	193.5	εἰρῆσθαι	art_inf	τὸ πολλὰ παντοδαπὰ	-	τὸ	-	πολλὰ παντοδαπὰ	-	ἀπορήσωσι	-	sure / sure	-
+I168	psymposium	198.1	ἀπορήσειν	art_inf	τὸ#2 σὲ	-	τὸ#2	-	σὲ	-	οἶμαι	-	sure / sure	-
+I169	psymposium	200.4	εἶναι	art_inf	τὸ ταῦτα#2	-	τὸ	-	ταῦτα#2	σῳζόμενα παρόντα#2	ἐστὶν	-	doubt / doubt	(1) phrase in apposition to τοῦτο, subject of ἐστίν; could instead explain the object of ἐρᾶν (10) (2) taken as explaining τοῦτο (6), subject of ἐστίν; could be attached to ἐκείνου/ἐρᾶν (10)
+I170	psymposium	202.5	συνδεδέσθαι	hoste_inf	ὥστε τὸ πᾶν αὐτὸ	συμπληροῖ	ὥστε	συμπληροῖ	τὸ πᾶν αὐτὸ	-	συμπληροῖ	-	sure / sure	-
+I171	psymposium	206.1	εἶναι#4	art_inf	τοῦ#2 τὸ#2 ἀγαθὸν#2	-	τοῦ#2	-	τὸ#2 ἀγαθὸν#2	-	ἔρως	-	doubt / sure	(1) objective genitive of ἔρως standing as predicate of ἔστιν (1); αὑτῷ is possessive dative
+I172	psymposium	206.5	ἀπολύειν	art_inf	τὸ#2 μεγάλης ὠδῖνος τὸν ἔχοντα	-	τὸ#2	-	- / τὸν ἔχοντα	-	γέγονε	-	sure / doubt	open: τὸν ἔχοντα object (subject τὸ καλόν understood) or subject of ἀπολύειν; (2) with διά; τὸν ἔχοντα taken as subject (possessor of beauty); or object, with τὸ καλόν understood as subject
+I173	psymposium	208.1	εἶναι#2	art_inf	τῷ#2 τὸ#2 αὐτὸ	-	τῷ#2	-	-	τὸ#2 αὐτὸ	σῴζεται	-	sure / sure	-
+I174	psymposium	214.2	εἰσελθεῖν	prin	πρὶν σὲ	-	πρὶν	ἔδοξε	σὲ	-	ἔδοξε	-	sure / sure	-
+I175	psymposium	215.3	εἶναι	art_inf	τὸ θεῖα	-	τὸ	-	-	θεῖα	ποιεῖ / δηλοῖ	-	doubt / sure	(1) subject understood, τὰ ἐκείνου; διά phrase qualifies ποιεῖ and δηλοῖ (46) jointly
+I176	psymposium	218.4	γενέσθαι	art_inf	τοῦ ἐμὲ	-	τοῦ	-	ἐμὲ	βέλτιστον	πρεσβύτερον	-	sure / sure	-
+I177	psymposium	223.1	κατακεῖσθαι	hoste_inf	ὥστε τουτονὶ	ηὗρεν	ὥστε	ηὗρεν	τουτονὶ	-	ηὗρεν	-	doubt / doubt	(1) result of ηὗρεν; could be attached to πιθανόν (6) or εὐπόρως (4) (2) governing word uncertain: ηὗρεν, or εὐπόρως (4)/πιθανόν (6) with exclamatory ὡς
+I178	sophist	217.2	ἐλθεῖν	prin	πρὶν ἡμᾶς#1	ἐτυγχάνομεν	πρὶν	ἐτυγχάνομεν	ἡμᾶς#1	-	ἐτυγχάνομεν	-	sure / sure	-
+I179	sophist	226.1	εἶναι	art_inf	τὸ#2 τοῦτο τὸ#3 θηρίον τὸ#4 λεγόμενον ληπτόν	-	τὸ#2	-	τοῦτο τὸ#3 θηρίον	ποικίλον / ποικίλον ληπτόν	λέγεται	-	sure / sure	-
+I180	sophist	229.3	δοκεῖν	art_inf	τὸ κατειδότα	-	τὸ	-	-	κατειδότα	-	-	sure / sure	-
+I181	sophist	231.3	πεφάνθαι	art_inf	-	-	τὸ#2	-	-	πολλὰ	ἀπορῶ	-	doubt / doubt	(1) πολλά taken as predicate of the understood sophist (appeared as many things); could be subject (2) with διά; πολλά taken as predicate of the understood sophist; or subject, many things have appeared
+I182	sophist	231.3	εἶναι#2	art_inf	τὸ τὰς ἁπάσας διαφεύγειν	-	τὸ	-	-	ῥᾴδιον	παροιμία	-	sure / sure	-
+I183	sophist	234.4	φαίνεσθαι	hoste_inf	ὥστε τὰ#1 μεγάλα	μεταβάλλειν	ὥστε	μεταβάλλειν	τὰ#1 μεγάλα τὰ#2 ῥᾴδια	σμικρὰ χαλεπὰ	μεταβάλλειν	ἀνατετράφθαι	sure / sure	-
+I184	sophist	238.4	ἀναγκάζεσθαι	hoste_inf	ὥστε αὐτὸν	καθίστησι	ὥστε	καθίστησι	αὐτὸν	-	οὕτως	-	sure / sure	οὕτως qualifies καθίστησι: with οὕτως and a verb the verb governs (15, 14)
+I185	sophist	243.5	εἶναι#2	art_inf	τὸ#1 τοῦτο	-	τὸ#1	-	-	-	ὑπολάβωμεν	-	sure / sure	-
+I186	sophist	258.1	εἶναι#2	art_inf	τὸ#4 μηδέν τι θάτερον θατέρου#1	-	τὸ#4	-	θάτερον	-	θετέον	-	sure / sure	-
+I187	sophist	260.1	εἶναι#1	art_inf	τὸ#1 τὸν λόγον#1 τι	-	τὸ#1	-	τὸν λόγον#1	ἕν τι	-	-	sure / sure	-
+I188	statesman	265.2	εἶναι	art_inf	τῷ τὴν#3 γένεσιν	-	τῷ	-	τὴν#3 γένεσιν	ἄκερων κερασφόρον	-	-	sure / sure	-
+I189	statesman	267.3	εἰρῆσθαι	art_inf	τὸ#4 τὸ#5 προτεθέν	-	τὸ#4	-	τὸ#5 προτεθέν	-	-	-	doubt / sure	(1) elliptical reply; explains the understood subject of πεπραγμένον (2)
+I190	statesman	269.2	φύεσθαι	art_inf	τὸ τοὺς	-	τὸ	-	τοὺς ἔμπροσθεν	γηγενεῖς	-	γεννᾶσθαι	sure / sure	-
+I191	statesman	271.2	ἰέναι	art_inf	τῷ τοὺς πρεσβύτας	-	τῷ	-	τοὺς πρεσβύτας	-	ἑπόμενον	-	sure / sure	-
+I192	statesman	271.4	γίγνεσθαι	art_inf	τοῦ#1 πάντα#1	-	τοῦ#1	-	πάντα#1	αὐτόματα	ἤρου	-	sure / sure	-
+I193	statesman	286.4	εἶναι	art_inf	τοῦ#2 δυνατὸν	-	τοῦ#2	-	-	δυνατὸν	μέθοδον	-	sure / sure	-
+I194	statesman	289.1	θεραπεῦσαί	art_inf	-	-	τὸ#3	-	-	-	εἴληχε / δύναμιν	-	doubt / sure	(1) εἰς phrase may qualify δύναμιν (20) rather than εἴληχε; τινα belongs to δύναμιν
+I195	statesman	293.5	δεῖν	art_inf	τὸ ἄρχειν	-	τὸ	-	-	-	ἐρρήθη	-	sure / sure	-
+I196	statesman	294.2	ἄγειν	art_inf	τὸ#3 μηδὲν	-	τὸ#3	-	μηδὲν	-	ἐῶσιν	-	sure / sure	-
+I197	statesman	303.1	διανενεμῆσθαι	art_inf	τὸ#2 τὰς#2 ἀρχὰς	-	τὸ#2	-	τὰς#2 ἀρχὰς	-	ἀσθενῆ / δυναμένην	-	doubt / sure	(1) διά phrase explains both ἀσθενῆ and δυναμένην (36)
+I198	statesman	303.4	εἶναι	art_inf	τῷ#1 συγγενές	-	τῷ#1	-	-	συγγενές δυσκαταμαθητότερον / συγγενές	χαλεπώτερον	-	sure / sure	-
+I199	statesman	306.1	εἶναί	art_inf	τὸ μέρος διάφορον	-	τὸ	-	μέρος	διάφορον	εὐεπίθετον	-	sure / sure	-
+I200	symposium	4.15	ἐμπνεῖν	art_inf	τὸ ἡμᾶς τοὺς καλοὺς	-	τὸ	-	ἡμᾶς τοὺς καλοὺς	-	ποιοῦμεν	-	sure / sure	-
+I201	symposium	4.38	ἐθέλειν	art_inf	τὸ#3 μηδένα ἄλλον	-	τὸ#3	-	μηδένα ἄλλον	-	ὑπερασπάζονταί	-	sure / sure	-
+I202	symposium	6.2	λέγειν	art_inf	τοῦ ὑμᾶς	-	τοῦ	-	ὑμᾶς	-	παρείρειε	-	sure / sure	-
+I203	symposium	8.7	εἶναι	art_inf	τὸ ἀμφοτέρους ὑμᾶς	-	τὸ	-	ἀμφοτέρους ὑμᾶς	πατέρων ὀνομαστῶν ἐπιφανεῖς	αἴτιον	-	sure / sure	-
+I204	symposium	9.6	συνομόσαι	hoste_inf	ὥστε τὸν#1 Διόνυσον τοὺς παρόντας	ἐπομνυούσης	ὥστε	ἐπομνυούσης	τὸν#1 Διόνυσον τοὺς παρόντας ἅπαντας	-	οὕτως	-	sure / sure	οὕτως qualifies ἐπομνυούσης: the participle governs
+I205	theaetetus	154.1	ἔχειν	art_inf	τὸ#3 αὐτὸν	-	τὸ#3	-	αὐτὸν	-	ταὐτὸν / -	-	doubt / sure	(1) διά phrase qualifies ταὐτόν, whose verb (φαίνεται) is understood; αὐτόν = you yourself
+I206	theaetetus	157.4	εἶναι	art_inf	τὸ#2 τι	-	τὸ#2	-	τι	ἀγαθὸν καλὸν πάντα	ἀρέσκει	-	doubt / doubt	(1) τι taken as subject, adjectives as predicates shared with γίγνεσθαι; alternatively τι predicate and the adjectives subjects (2) τι taken as subject, adjectives as predicates; or ἀγαθόν, καλόν, πάντα subjects and τι predicate of εἶναι
+I207	theaetetus	157.4	γίγνεσθαι	art_inf	τὸ#2 τι	-	τὸ#2	-	τι	ἀγαθὸν καλὸν πάντα	ἀρέσκει	-	doubt / doubt	(1) τι taken as subject of both, the adjectives as predicates; alternatively adjectives are subjects and τι predicate of εἶναι (2) τι taken as subject, adjectives as predicates; or ἀγαθόν, καλόν, πάντα subjects and τι predicate of εἶναι
+I208	theaetetus	161.5	ἀξιοῦσθαι	hoste_inf	ὥστε ἄλλων διδάσκαλος	-	ὥστε	σοφός	-	διδάσκαλος	σοφός	-	sure / sure	-
+I209	theaetetus	180.1	ἐνεῖναι	art_inf	τὸ#3 σμικρὸν	-	τὸ#3	-	σμικρὸν	-	ὑπερβάλλει	-	doubt / sure	(1) article is 35 (after πρός), not 30, which nominalises οὐδ’ οὐδέν; subject σμικρόν with partitive ἡσυχίας; ἐνεῖναι existential; construction difficult
+I210	theaetetus	182.4	εἶναι	hoste_inf	ὥστε#1 αὐτοῦ τούτου ῥοήν τῆς#1 λευκότητος μεταβολὴν	μεταβάλλει	ὥστε#1	μεταβάλλει	ῥοήν μεταβολὴν	-	μεταβάλλει	-	sure / sure	-
+I211	theaetetus	199.4	ἀγνοεῖν	art_inf	τό ἔχοντα	-	τό	-	-	ἔχοντα	ἀλογία	δοξάζειν	sure / sure	-
+I212	theaetetus	203.3	εἶναι	art_inf	τὸ#1 τὸ#2 στοιχεῖον τὴν#1 συλλαβὴν#1	-	τὸ#1	-	τὸ#2 στοιχεῖον τὴν#1 συλλαβὴν#1	γνωστὸν	ἀποδεδείγμεθα	-	sure / sure	-
+I213	theaetetus	205.4	εἶναι	art_inf	τοῦ αὐτὸ	-	τοῦ	-	αὐτὸ	μονοειδές ἀμέριστον	αἰτία	-	sure / sure	-
+I214	theaetetus	206.3	γεγονέναι	art_inf	τὸ#2 λόγον#1 προσγενόμενον τὴν ἐπιστήμην	-	τὸ#2	-	λόγον#1 / λόγον#1 προσγενόμενον	προσγενόμενον τὴν τελεωτάτην ἐπιστήμην / τὴν τελεωτάτην ἐπιστήμην	λέγεται	-	doubt / sure	open: προσγενόμενον attribute or circumstantial; (1) subject of λέγεται; προσγενόμενον circumstantial with λόγον, could be counted with the subject
+I215	theaetetus	206.5	εἶναι	art_inf	τὸ#2 ἐρωτηθέντα δυνατὸν	-	τὸ#2	-	-	ἐρωτηθέντα δυνατὸν	ἔλεγεν	-	sure / sure	-
