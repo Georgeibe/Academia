@@ -808,7 +808,7 @@ function show(id, count = true) {
   // which table: by the parse of this very word (an entry shared with an adverb or a noun has one part of speech for all: φιλόφρων, ἱκανός, ἀδελφός); without a table there, by the entry
   const tk = /(^|· )noun\b/.test(P[0]) ? 'n' : /(^|· )(adjective|numeral|[a-z]+ pronoun|pronoun)\b/.test(P[0]) ? 'a' : L[2] === 'noun' ? 'n' : L[2] === 'adjective' || /pronoun/.test(L[2] || '') ? 'a' : degOf(P[0]) || L[2] === 'adverb' ? 'd' : '';
   const nx = (D.W[id] || [''])[0];      // the next word: an elided form is judged with it
-  if (tk === 'n') nounInfo(L[0], w[0], L[2] !== 'noun' && (() => adjInfo(L[0], w[0], P[0], null, false, nx)));
+  if (tk === 'n') nounInfo(L[0], w[0], L[2] !== 'noun' && (() => adjInfo(L[0], w[0], P[0], null, false, nx)), P[0]);
   else if (tk === 'd') adjInfo(L[0], w[0], P[0], null, true, nx);
   else if (tk === 'a') adjInfo(L[0], w[0], P[0], L[2] === 'noun' && (() => nounInfo(L[0], w[0])), false, nx);
   $('gov').hidden = true; $('pt').hidden = true; chdInfo(dk); wsmInfo(dk); krsInfo(dk); lsjInfo($('lem').dataset.lsj); if (L[2] === 'verb') { govInfo(vk, vox); ptcInfo(vk, P[0]); verbInfo(vk, w[0], P[0], L, vox); } else if (isPrep(P[0])) prepInfo(L[0], id - 1); else govInfo(vk);
@@ -1649,10 +1649,11 @@ function declLabel(lem, n) {
   if (g && t().gend[g]) s += (s ? ', ' : '') + t().gend[g];
   return s;
 }
-function nounInfo(lem, form, other) {
+// a feminine noun whose word has only a masculine noun table (ἡ ξένη under ξένος): the table of the adjective, which has the feminine
+function nounInfo(lem, form, other, parse) {
   const c0 = CSEQ; loadNouns().then(N => { if (stale(c0)) return;
     const n = N[lem];
-    if (!n && other) return other();
+    if (other && (!n || n[2] === 'm' && / feminine/.test(parse || ''))) return other();
     if (!n || !$('card').classList.contains('on')) return;
     const s = declLabel(lem, n);
     $('dc').textContent = s; $('dc').hidden = !s;
