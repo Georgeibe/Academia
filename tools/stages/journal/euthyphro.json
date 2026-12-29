@@ -2075,19 +2075,19 @@
     "provenance": 5201,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "0bd21756",
+   "commit": "c3ebe8d3",
    "data": {
-    "euthyphro.json": "abb305a423eb"
+    "euthyphro.json": "c648bc7c6635"
    },
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "evidence": "tools/stages/evidence/euthyphro/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "4a9a28edd421",
+    "tools/card_read.py": "39ae5e5ac925",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
@@ -2097,7 +2097,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "3cc468258a1a",
+   "log_sha": "f348366a4e4c",
    "rules": {
     "tools/review_log.tsv": "d28386344fa9"
    },
@@ -2247,9 +2247,9 @@
      "9.5": "264affe298cb"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "510063 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n22557 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes white 79.14 τεταγμένοις ἔμπροσθεν: overridden in full by a later line (stale)"
   },
   "A10": {
    "algo": {
@@ -2269,11 +2269,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 6073
    },
-   "commit": "fd9abad8",
+   "commit": "c3ebe8d3",
    "data": {
-    "euthyphro.json": "abb305a423eb"
+    "euthyphro.json": "c648bc7c6635"
    },
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "evidence": "tools/stages/evidence/euthyphro/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -2287,7 +2287,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "28435427e578",
+   "log_sha": "ed9d501be3a1",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -2321,7 +2321,7 @@
      "έκαστόν": "a77efd1e9507",
      "έλαττον": "3e6de0f1cf97",
      "έλεγον": "f0dc3473d53b",
-     "έν": "88fcf65537af",
+     "έν": "faf803c8bd9c",
      "έοικε": "0e7db30c5400",
      "έπῃ": "a08a4c7dfe05",
      "έργα": "1995602795c0",
@@ -2413,7 +2413,7 @@
      "δήπου": "2ff821973d81",
      "δίκαια": "2d6ff5964b88",
      "δίκαιον": "71c139d862f4",
-     "δίκη": "5d46f3e6bee1",
+     "δίκη": "6b05a59454cc",
      "δίκην": "9b085945c966",
      "δίκης": "6553bca2641f",
      "δίκῃ": "bba33551acb5",
@@ -2483,7 +2483,7 @@
      "ευσεβῆ": "d75ae4a52916",
      "εχθροί": "9df56c7dec9f",
      "εχθρόν": "bc49a109dce1",
-     "εῖ": "c5ee2482fcfb",
+     "εῖ": "410b6defcf83",
      "εῖδος": "fdec4e7cb519",
      "εῖεν": "b833ad113e09",
      "εῖπον": "452f08ee86b9",
@@ -2573,7 +2573,7 @@
      "νεώτερον": "608633d50f38",
      "νοῶ": "58f45c4ca92e",
      "οί": "2b4aa8bb74d1",
-     "οι": "3f5a77feed91",
+     "οι": "36003cc2fe12",
      "οικίας": "c7a725491cd4",
      "οικείων": "a99af91e9cb5",
      "οικεῖοι": "c10c09c23847",
@@ -2641,7 +2641,7 @@
      "πρᾶξαι": "04c67c27a689",
      "πρῶτον": "ddcfaca0bdeb",
      "πόλει": "12e3b673cb9a",
-     "πότερον": "f9076cc0da34",
+     "πότερον": "19a33907e306",
      "πᾶν": "88cf7d213a53",
      "πᾶς": "5551e65f2b2b",
      "πᾶσα": "a49f2fadc1d7",
@@ -2670,7 +2670,7 @@
      "τάδε": "c1835323f762",
      "τέ": "3869b0161b26",
      "τέχνη": "bcba0420d26e",
-     "τί": "f1523191d6f4",
+     "τί": "03b4012bb9b8",
      "τίνα": "6973320b95bc",
      "τίνων": "6b99e9371ddb",
      "τίς": "b881e52799bb",
@@ -2746,7 +2746,7 @@
      "χρήματα": "f9323f33aa49",
      "ωφέλιμον": "39d2bbffeabf",
      "ωφελία": "e81ba9f3b883",
-     "ό": "0ffbae4858e5",
+     "ό": "890f00963c00",
      "όμοιον": "3cd58ea6d227",
      "όν": "8f29386f4147",
      "όντα": "6c1dbc828be4",
@@ -3022,21 +3022,21 @@
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
-    "paradigms": 655,
+    "paradigms": 656,
     "python3 tools/test_ptc.py": "whole corpus",
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "1a10296d",
+   "commit": "c3ebe8d3",
    "data": {
-    "euthyphro.json": "abb305a423eb"
+    "euthyphro.json": "c648bc7c6635"
    },
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "evidence": "tools/stages/evidence/euthyphro/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 0,
-    "python3 tools/verbs/apply_hand.py --check": 0,
+    "python3 tools/test_ptc.py": 1,
+    "python3 tools/verbs/apply_hand.py --check": 1,
     "python3 tools/verbs/test_gen.py": 0
    },
    "imports": {
@@ -3049,7 +3049,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "9cd42dfd6dba",
+   "log_sha": "598104ae0795",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -3149,7 +3149,7 @@
      "παρέχω": "c2075d67bb06",
      "παροινέω": "5192fd8ab9cc",
      "παύω": "c489388d25be",
-     "πείθω": "7eb735399fef",
+     "πείθω": "e599b56d3882",
      "πειράω": "6c4c9cf19472",
      "περίειμι (εἶμι)": "fa4a1228d522",
      "περιέρχομαι": "0e5f0c3bb176",
@@ -3328,7 +3328,7 @@
      "βλάστη": "f7a705213b08",
      "βοηλατικός": "feac000a0439",
      "βούλομαι": "f731a3cccbf7",
-     "βοῦς": "c96f445d6531",
+     "βοῦς": "4ebb7383e954",
      "βραχύς": "34745d5bd9f7",
      "γέλοιος": "ee4994c86c3b",
      "γέρας": "57f0431dd673",
@@ -3557,7 +3557,7 @@
      "πᾶς": "34fb15ed2d79",
      "σαθρός": "764ed29dfce2",
      "σαφής": "f3c791d6ddb4",
-     "σεαυτοῦ": "69a671465292",
+     "σεαυτοῦ": "1a4ddb6ecce1",
      "σκαληνός": "d033e6240fdc",
      "σκεπτέος": "24b3c8de8354",
      "σκοπέω": "0788ec47e953",
@@ -3824,9 +3824,9 @@
      "ῥῖγος": "1cadf3d80c4e"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
   },
   "A12": {
    "algo": {

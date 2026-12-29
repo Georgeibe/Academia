@@ -3267,7 +3267,7 @@
     "provenance": 10370,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "9e53a1e1",
+   "commit": "c3ebe8d3",
    "data": {
     "alcibiades.json": "3aa5b26c2c3c"
    },
@@ -3289,7 +3289,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "818b146dac49",
+   "log_sha": "2598ac798154",
    "rules": {
     "tools/review_log.tsv": "fef0fbe33ce8"
    },
@@ -3625,7 +3625,7 @@
    },
    "status": "FAIL",
    "type": "auto",
-   "why": "509987 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n22557 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes white 79.14 τεταγμένοις ἔμπροσθεν: overridden in full by a later line (stale)"
+   "why": "510063 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n22557 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes white 79.14 τεταγμένοις ἔμπροσθεν: overridden in full by a later line (stale)"
   },
   "A10": {
    "algo": {
@@ -4992,7 +4992,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "9e53a1e1",
+   "commit": "c3ebe8d3",
    "data": {
     "alcibiades.json": "3aa5b26c2c3c"
    },

@@ -2919,19 +2919,19 @@
     "provenance": 8872,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "0bd21756",
+   "commit": "c3ebe8d3",
    "data": {
-    "apology.json": "1d630f029e27"
+    "apology.json": "4e7489521b58"
    },
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "evidence": "tools/stages/evidence/apology/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 0
+    "python3 tools/test_provenance.py": 1
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
-    "tools/card_read.py": "4a9a28edd421",
+    "tools/card_read.py": "39ae5e5ac925",
     "tools/insert_tokens.py": "f03cc900394e",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
@@ -2941,7 +2941,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "332e60616a95",
+   "log_sha": "a026f0029204",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -3201,9 +3201,9 @@
      "42.1": "61335aa3058c"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "510063 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n22557 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes white 79.14 τεταγμένοις ἔμπροσθεν: overridden in full by a later line (stale)"
   },
   "A10": {
    "algo": {
@@ -3223,11 +3223,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 10288
    },
-   "commit": "fd9abad8",
+   "commit": "c3ebe8d3",
    "data": {
-    "apology.json": "595509fcea17"
+    "apology.json": "4e7489521b58"
    },
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "evidence": "tools/stages/evidence/apology/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3241,7 +3241,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "dba756110e87",
+   "log_sha": "ec6575286100",
    "rules": {
     "tools/alt_context.tsv": "0edcaea3aaf9",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -3292,11 +3292,11 @@
      "έλεγον": "f0dc3473d53b",
      "έμελλον": "796822a78662",
      "έμενον": "0264b0d892c5",
-     "έν": "88fcf65537af",
+     "έν": "faf803c8bd9c",
      "ένιοι": "f76037b83da1",
      "έοικε": "0e7db30c5400",
      "έπαθον": "dbf43d197263",
-     "έπος": "16d94b61606d",
+     "έπος": "72ef9f59ffed",
      "έπραττον": "82130fecbce1",
      "έργα": "1995602795c0",
      "έσχατα": "1e07fcf7e0d3",
@@ -3441,6 +3441,7 @@
      "βουλευταί": "085510a40f29",
      "βοώντων": "9dca5e4ac705",
      "βραδυτέρου": "cb9d41dca4ca",
+     "γένει": "96786928cedc",
      "γεγονός": "eae325cedc1a",
      "γεγονότα": "d769ac1029d1",
      "γεγονότι": "a94556ebd824",
@@ -3579,7 +3580,7 @@
      "ευδαίμονας": "e8d4ef185b6f",
      "ευδαιμονία": "eea1ec82a30c",
      "ευδαιμονίας": "1131b97605ce",
-     "εῖ": "c5ee2482fcfb",
+     "εῖ": "410b6defcf83",
      "εῖεν": "b833ad113e09",
      "εῖπον": "452f08ee86b9",
      "εῖς": "9638a8640e50",
@@ -3719,7 +3720,7 @@
      "νύξ": "1d78a252627c",
      "οί": "2b4aa8bb74d1",
      "οίεσθε": "d99697aa4004",
-     "οι": "3f5a77feed91",
+     "οι": "36003cc2fe12",
      "οικείων": "a99af91e9cb5",
      "οικεῖοι": "c10c09c23847",
      "οικονομίας": "4623036d291b",
@@ -3758,7 +3759,7 @@
      "οῦ": "4ac46be0abf6",
      "οῦσι": "b686eb09f629",
      "οῦσιν": "bb30a8f043b1",
-     "πάθη": "e8d6fe5fe6ed",
+     "πάθη": "d435e883502b",
      "πάθος": "cb84bd74120c",
      "πάντα": "f462cfa17d40",
      "πάντες": "8a8197b1b2ab",
@@ -3781,7 +3782,7 @@
      "παῖ": "e7cc0608822e",
      "παῖδές": "bf30b2ecb940",
      "παῖδας": "30166c0f6fee",
-     "παῖδες": "eefb23d161f0",
+     "παῖδες": "d58541b6be5f",
      "πείθεσθε": "44b9527886a8",
      "πείθοντα": "6655053355a4",
      "πείθω": "9464e04a496d",
@@ -3826,7 +3827,7 @@
      "πράττῃ": "dbb0c55a8e75",
      "προσέταττον": "b75862e65015",
      "προσδοκησάτω": "46973c0cd7ad",
-     "προῖκα": "4269a5b67033",
+     "προῖκα": "2f02ffbca1f0",
      "πρότερον": "23dbca004a95",
      "πρόχειρα": "0f54305653a6",
      "πρᾶγμα": "b92ca9ae1106",
@@ -3837,7 +3838,7 @@
      "πυκνή": "b9916f33fb2a",
      "πόλει": "12e3b673cb9a",
      "πότερα": "3bdfced829eb",
-     "πότερον": "f9076cc0da34",
+     "πότερον": "19a33907e306",
      "πότερόν": "689fabb42994",
      "πᾶν": "88cf7d213a53",
      "πᾶς": "5551e65f2b2b",
@@ -3873,11 +3874,11 @@
      "σόν": "32d20f22e9be",
      "σῷ": "c3f71699860e",
      "τά": "2a96695ffe22",
-     "τάν": "cc1af4c66859",
+     "τάν": "88d6283a9208",
      "τάξῃ": "3e678ef1ed47",
      "τέ": "3869b0161b26",
      "τέτταρες": "907453c4d2c9",
-     "τί": "f1523191d6f4",
+     "τί": "03b4012bb9b8",
      "τίνα": "6973320b95bc",
      "τίς": "b881e52799bb",
      "ταληθῆ": "35948b5ace4e",
@@ -3990,7 +3991,7 @@
      "ψεύδῃ": "bd2dd29d24ac",
      "ψεῦδος": "2ac09c1fc4dd",
      "ωφελούντων": "d4bdd71e3d03",
-     "ό": "0ffbae4858e5",
+     "ό": "890f00963c00",
      "όν": "8f29386f4147",
      "όναρ": "5a1d47e757e5",
      "όνομα": "7f215292471b",
@@ -4025,8 +4026,7 @@
      "ῶνπερ": "ef7a947f5c9a",
      "ῶτα": "aacabaf47e36",
      "ῷ": "df70617b7d53",
-     "ῷπερ": "0aa1c60d1cbd",
-     "ῷτε": "daf7124f8c80"
+     "ῷπερ": "0aa1c60d1cbd"
     },
     "idioms": {
      "17.1": "7c4ccc1a1489",
@@ -4452,21 +4452,21 @@
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
-    "paradigms": 1106,
+    "paradigms": 1107,
     "python3 tools/test_ptc.py": "whole corpus",
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "3651f3cb",
+   "commit": "c3ebe8d3",
    "data": {
-    "apology.json": "0b167aff20c9"
+    "apology.json": "4e7489521b58"
    },
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "evidence": "tools/stages/evidence/apology/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 0,
-    "python3 tools/verbs/apply_hand.py --check": 0,
+    "python3 tools/test_ptc.py": 1,
+    "python3 tools/verbs/apply_hand.py --check": 1,
     "python3 tools/verbs/test_gen.py": 0
    },
    "imports": {
@@ -4479,7 +4479,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "078e693478fd",
+   "log_sha": "f5a6076b4e88",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -4641,7 +4641,7 @@
      "παρασκευάζω": "83600e981648",
      "παραχωρέω": "0d7d513152e6",
      "παύω": "c489388d25be",
-     "πείθω": "7eb735399fef",
+     "πείθω": "e599b56d3882",
      "πειράω": "6c4c9cf19472",
      "περίειμι (εἶμι)": "fa4a1228d522",
      "περιάπτω": "362a7cba8c7e",
@@ -4988,7 +4988,7 @@
      "βραδύς": "2daa9da02d5e",
      "γέλοιος": "ee4994c86c3b",
      "γέμω": "37a172797794",
-     "γένος": "a39e0b5668e3",
+     "γένος": "08a20a224008",
      "γίγνομαι": "eb9bf8210fc3",
      "γενναῖος": "84134c39fedd",
      "γεωργικός": "dc1c2828c161",
@@ -5209,7 +5209,7 @@
      "μοχθηρία": "bfb8e2ae4e32",
      "μοχθηρός": "03711e9ccd69",
      "μοῖρα": "ea40eceed9a9",
-     "μυρίος": "d15fa8fb74e2",
+     "μυρίος": "c706ea08526a",
      "μόνος": "790eb46c1b99",
      "μόσχος": "35db42bbcee9",
      "μύωψ": "49442314c702",
@@ -5268,7 +5268,7 @@
      "παραχωρέω": "a0bcc41e3411",
      "πατήρ": "07e3776f63ab",
      "παύω": "ab46d9dee5b3",
-     "παῖς": "554896fb6117",
+     "παῖς": "1b1003b5301b",
      "πείθω": "15dc83541b4e",
      "πειράω": "5c1b42a6ae97",
      "πειστέος": "086005d66dbf",
@@ -5341,7 +5341,7 @@
      "πῶλος": "ce4dc031d0c3",
      "σίτησις": "fdfc2223c4c1",
      "σαφής": "f3c791d6ddb4",
-     "σεαυτοῦ": "69a671465292",
+     "σεαυτοῦ": "1a4ddb6ecce1",
      "σελήνη": "49ff159660bc",
      "σημεῖον": "cbceb9ecd0d3",
      "σιγάω": "6f032500b7cf",
@@ -5810,9 +5810,9 @@
      "Ῥαδάμανθυς": "19738647c388"
     }
    },
-   "status": "PASS",
+   "status": "FAIL",
    "type": "auto",
-   "why": ""
+   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
   },
   "A12": {
    "algo": {
