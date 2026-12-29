@@ -2076,34 +2076,34 @@
     "lemming": 15698,
     "morpheus": 15698
    },
-   "commit": "680a8103",
+   "commit": "bb96ff82",
    "counts": {
     "accepted": 1685,
     "fixed": 43,
-    "found": 1728,
+    "found": 1733,
     "unresolved": 0
    },
    "data": {
-    "parmenides.json": "e6a311fe5332"
+    "parmenides.json": "d54af64d2e48"
    },
-   "date": "2026-12-28",
-   "decisions_sha": "1490b7cc35f6",
+   "date": "2026-12-29",
+   "decisions_sha": "3b3081c46631",
    "evidence": "tools/stages/evidence/parmenides/A06.decisions.tsv",
    "imports": {
     "tools/safe_store.py": "41f46c54b504"
    },
-   "items_sha": "ece99b0c917e",
+   "items_sha": "d5d62ad5710e",
    "mode": "full",
    "producers": [
     {
      "checked": 15698,
      "cmd": [
-      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/parmenides.json /tmp/anagnosis_stages/0437aadc1fa5/parmenides/A06/parmenides/morph.tsv"
+      "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/parmenides.json /tmp/anagnosis_stages/b00cd500f0e3/parmenides/A06/parmenides/morph.tsv"
      ],
      "error": "",
      "exit": 0,
      "expected": 15698,
-     "found": 1221,
+     "found": 1226,
      "imports": {
       "tools/morph_check.py": "513eea9446d2"
      },
@@ -2111,23 +2111,23 @@
      "parts": {
       "parmenides": {
        "checked": 15698,
-       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/parmenides.json /tmp/anagnosis_stages/0437aadc1fa5/parmenides/A06/parmenides/morph.tsv",
-       "date": "2026-12-28",
+       "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/parmenides.json /tmp/anagnosis_stages/b00cd500f0e3/parmenides/A06/parmenides/morph.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 15698,
-       "key": "ca816468260d",
-       "log_sha": "1d3979fe0ffd"
+       "key": "8282f7bbe497",
+       "log_sha": "107c38756062"
       }
      },
      "program": "tools/morph_check.py",
      "program_sha": "513eea9446d2",
      "reports": {
       "parmenides": {
-       "path": "/tmp/anagnosis_stages/0437aadc1fa5/parmenides/A06/parmenides/morph.tsv",
-       "sha": "e47fab9330d6"
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/parmenides/A06/parmenides/morph.tsv",
+       "sha": "429682b61599"
       }
      },
-     "run_id": "313c78028086",
+     "run_id": "e05a06229de6",
      "sources": {
       "morpheus": {
        "sha": "6d7057ed1d8f"
@@ -2137,7 +2137,7 @@
     {
      "checked": 15698,
      "cmd": [
-      "LEMSIX_TEXTS=parmenides LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/parmenides/A06/parmenides/lem.tsv && LEMSIX_TEXTS=parmenides LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/parmenides/A06/parmenides/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/parmenides/A06/parmenides/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/parmenides/A06/parmenides/lem_flagged.tsv"
+      "LEMSIX_TEXTS=parmenides LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/parmenides/A06/parmenides/lem.tsv && LEMSIX_TEXTS=parmenides LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/parmenides/A06/parmenides/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/parmenides/A06/parmenides/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/parmenides/A06/parmenides/lem_flagged.tsv"
      ],
      "error": "",
      "exit": 0,
@@ -2151,23 +2151,23 @@
      "parts": {
       "parmenides": {
        "checked": 15698,
-       "cmd": "LEMSIX_TEXTS=parmenides LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/parmenides/A06/parmenides/lem.tsv && LEMSIX_TEXTS=parmenides LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/parmenides/A06/parmenides/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/parmenides/A06/parmenides/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/parmenides/A06/parmenides/lem_flagged.tsv",
-       "date": "2026-12-28",
+       "cmd": "LEMSIX_TEXTS=parmenides LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/parmenides/A06/parmenides/lem.tsv && LEMSIX_TEXTS=parmenides LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/parmenides/A06/parmenides/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/parmenides/A06/parmenides/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/parmenides/A06/parmenides/lem_flagged.tsv",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 15698,
-       "key": "6fe40b637b8d",
-       "log_sha": "0740036f843c"
+       "key": "82abdbe80b43",
+       "log_sha": "252a3ef59836"
       }
      },
      "program": "tools/eval/lemming_six.py",
      "program_sha": "4cfdb9b700de",
      "reports": {
       "parmenides": {
-       "path": "/tmp/anagnosis_stages/0437aadc1fa5/parmenides/A06/parmenides/lem_flagged.tsv",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/parmenides/A06/parmenides/lem_flagged.tsv",
        "sha": "da6c3dafd916"
       }
      },
-     "run_id": "313c78028086",
+     "run_id": "e05a06229de6",
      "sources": {
       "lemming_db": {
        "sha": "f6e8355b6363"
@@ -2178,16 +2178,16 @@
      }
     }
    ],
-   "receipt_sha": "1e7c843e0fff",
-   "reports_confirmed": "2026-12-28T09:39:27",
+   "receipt_sha": "ba61e6c8fcc6",
+   "reports_confirmed": "2026-12-29T03:45:01",
    "rules": {
     "tools/lemma_fixes.tsv": "e3b0c44298fc",
-    "tools/token_fixes.tsv": "9c0b8ee4a8df"
+    "tools/token_fixes.tsv": "f28b51947e41"
    },
    "snapshot": {
     "cards": {
      "126.1": "0bdc53192b31",
-     "126.2": "41f39953cf6e",
+     "126.2": "8faa1f48e7dd",
      "126.3": "9acdfd7f0cf7",
      "127.1": "ac8135051481",
      "127.2": "4bd54ac9bb97",
@@ -2197,8 +2197,8 @@
      "128.1": "f91951add88d",
      "128.2": "62f944b2b21f",
      "128.3": "7b71705cc62b",
-     "128.4": "96edc293a734",
-     "128.5": "c7c1fb786125",
+     "128.4": "f6936a04d665",
+     "128.5": "40bd77919e61",
      "129.1": "a5f635f7ef32",
      "129.2": "aa3f434f01ef",
      "129.3": "e370678eaf1a",
@@ -2206,8 +2206,8 @@
      "129.5": "c2ec0a124a49",
      "130.1": "5b4af58b09d6",
      "130.2": "5dec98a02448",
-     "130.3": "4e89d98c5976",
-     "130.4": "d8f9c56d729d",
+     "130.3": "1b9582a4bebf",
+     "130.4": "a86771639451",
      "130.5": "df2b97dc5ac8",
      "131.1": "dfedcf1e12a3",
      "131.2": "dc1d48e43d36",
@@ -2222,7 +2222,7 @@
      "133.1": "450e8443dfef",
      "133.2": "aacfe39747ee",
      "133.3": "5b50d8e699ba",
-     "133.4": "64f8eb4d169c",
+     "133.4": "774a8ee325bf",
      "133.5": "4580c34e7819",
      "134.1": "30b3a8fc185f",
      "134.2": "cf7c653cd9c4",
@@ -2389,10 +2389,10 @@
      "166.3": "501485e9d1cb"
     }
    },
-   "status": "PASS",
+   "status": "IN_PROGRESS",
    "type": "ai",
-   "undecided": 0,
-   "why": ""
+   "undecided": 5,
+   "why": "5 of 1733 items not decided; next: morph:parmenides:814:τε, morph:parmenides:1426:τε, morph:parmenides:1444:τε"
   },
   "A07": {
    "algo": {
@@ -2404,11 +2404,11 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "680a8103",
+   "commit": "bb96ff82",
    "data": {
-    "parmenides.json": "e6a311fe5332"
+    "parmenides.json": "d54af64d2e48"
    },
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "evidence": "tools/stages/evidence/parmenides/A07.log",
    "exits": {
     "python3 tools/test_corpus.py": 0,
@@ -2417,14 +2417,14 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "89f9aa27b5a1",
+   "log_sha": "2006744f789f",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "f2c1962c3887"
    },
    "snapshot": {
     "cards": {
      "126.1": "0bdc53192b31",
-     "126.2": "41f39953cf6e",
+     "126.2": "8faa1f48e7dd",
      "126.3": "9acdfd7f0cf7",
      "127.1": "ac8135051481",
      "127.2": "4bd54ac9bb97",
@@ -2434,8 +2434,8 @@
      "128.1": "f91951add88d",
      "128.2": "62f944b2b21f",
      "128.3": "7b71705cc62b",
-     "128.4": "96edc293a734",
-     "128.5": "c7c1fb786125",
+     "128.4": "f6936a04d665",
+     "128.5": "40bd77919e61",
      "129.1": "a5f635f7ef32",
      "129.2": "aa3f434f01ef",
      "129.3": "e370678eaf1a",
@@ -2443,8 +2443,8 @@
      "129.5": "c2ec0a124a49",
      "130.1": "5b4af58b09d6",
      "130.2": "5dec98a02448",
-     "130.3": "4e89d98c5976",
-     "130.4": "d8f9c56d729d",
+     "130.3": "1b9582a4bebf",
+     "130.4": "a86771639451",
      "130.5": "df2b97dc5ac8",
      "131.1": "dfedcf1e12a3",
      "131.2": "dc1d48e43d36",
@@ -2459,7 +2459,7 @@
      "133.1": "450e8443dfef",
      "133.2": "aacfe39747ee",
      "133.3": "5b50d8e699ba",
-     "133.4": "64f8eb4d169c",
+     "133.4": "774a8ee325bf",
      "133.5": "4580c34e7819",
      "134.1": "30b3a8fc185f",
      "134.2": "cf7c653cd9c4",
@@ -3494,11 +3494,11 @@
     "provenance": 15698,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "191f3eb4",
+   "commit": "bb96ff82",
    "data": {
-    "parmenides.json": "e6a311fe5332"
+    "parmenides.json": "d54af64d2e48"
    },
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "evidence": "tools/stages/evidence/parmenides/A09.log",
    "exits": {
     "provenance": 0,
@@ -3516,14 +3516,14 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "14525acc1c49",
+   "log_sha": "c1f521c6123c",
    "rules": {
     "tools/review_log.tsv": "3c4a8c0c1a4b"
    },
    "snapshot": {
     "cards": {
      "126.1": "0bdc53192b31",
-     "126.2": "41f39953cf6e",
+     "126.2": "8faa1f48e7dd",
      "126.3": "9acdfd7f0cf7",
      "127.1": "ac8135051481",
      "127.2": "4bd54ac9bb97",
@@ -3533,8 +3533,8 @@
      "128.1": "f91951add88d",
      "128.2": "62f944b2b21f",
      "128.3": "7b71705cc62b",
-     "128.4": "96edc293a734",
-     "128.5": "c7c1fb786125",
+     "128.4": "f6936a04d665",
+     "128.5": "40bd77919e61",
      "129.1": "a5f635f7ef32",
      "129.2": "aa3f434f01ef",
      "129.3": "e370678eaf1a",
@@ -3542,8 +3542,8 @@
      "129.5": "c2ec0a124a49",
      "130.1": "5b4af58b09d6",
      "130.2": "5dec98a02448",
-     "130.3": "4e89d98c5976",
-     "130.4": "d8f9c56d729d",
+     "130.3": "1b9582a4bebf",
+     "130.4": "a86771639451",
      "130.5": "df2b97dc5ac8",
      "131.1": "dfedcf1e12a3",
      "131.2": "dc1d48e43d36",
@@ -3558,7 +3558,7 @@
      "133.1": "450e8443dfef",
      "133.2": "aacfe39747ee",
      "133.3": "5b50d8e699ba",
-     "133.4": "64f8eb4d169c",
+     "133.4": "774a8ee325bf",
      "133.5": "4580c34e7819",
      "134.1": "30b3a8fc185f",
      "134.2": "cf7c653cd9c4",
@@ -3726,7 +3726,7 @@
     },
     "prov": {
      "126.1": "aca8a10d678f",
-     "126.2": "5760f7f5dcb9",
+     "126.2": "66641643a595",
      "126.3": "856d4a1994a9",
      "127.1": "83306069a20f",
      "127.2": "3a75ad8b5a7a",
@@ -3950,11 +3950,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 17275
    },
-   "commit": "680a8103",
+   "commit": "bb96ff82",
    "data": {
-    "parmenides.json": "e6a311fe5332"
+    "parmenides.json": "d54af64d2e48"
    },
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "evidence": "tools/stages/evidence/parmenides/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3968,12 +3968,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "5826c301e123",
+   "log_sha": "5cc3a2f6ac59",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "88e5df5f41b2",
-    "tools/role_fixes.tsv": "08f8622e96f1",
+    "tools/role_fixes.tsv": "64d6701ad23c",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -4076,7 +4076,7 @@
      "αμεροῦς": "c614cc39b74d",
      "αμφοτέρω": "a0232780f79c",
      "αμφοτέρων": "125cc9685f53",
-     "αμφοῖν": "7462a50d58b8",
+     "αμφοῖν": "5df9e63545e5",
      "αμφότερα": "45158f06ce40",
      "ανάγκη": "a5066e57c0d6",
      "ανάγκῃ": "3608a82f9a27",
@@ -4284,10 +4284,10 @@
      "καινόν": "1fced9ea80ad",
      "καλά": "80730df727e2",
      "καλή": "0c5be97bf3a6",
-     "καλεῖς": "5dc1799b0d48",
+     "καλεῖς": "78f64c7d711c",
      "καλεῖσθαι": "b589a13cf8e5",
      "καλοῦ": "d9313380650d",
-     "καλοῦμεν": "8ddc923d3a91",
+     "καλοῦμεν": "d4d6f8fd089f",
      "καλόν": "52ab87e2fdbe",
      "καταμανθάνω": "bfbec7d02e1f",
      "κινήσεις": "5f3a2d8d5917",
@@ -4360,7 +4360,7 @@
      "μόριον": "fce4a2f57630",
      "μόριόν": "515f6a3c54e8",
      "νέον": "1cf5b12ac81c",
-     "νέου": "5780b4c318e8",
+     "νέου": "3bd1d5d47117",
      "νεωτέρου": "8af8707715be",
      "νεώτερα": "21ea6b91b88e",
      "νεώτερον": "608633d50f38",
@@ -4883,7 +4883,7 @@
     },
     "roles": {
      "126.1": "bc68163a7dea",
-     "126.2": "82c1ecb36996",
+     "126.2": "a302d61ec4e9",
      "126.3": "7f1da8e3e921",
      "127.1": "83fe572cf1f9",
      "127.2": "ff7b0a1d83b1",
@@ -5281,11 +5281,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "680a8103",
+   "commit": "bb96ff82",
    "data": {
-    "parmenides.json": "e6a311fe5332"
+    "parmenides.json": "d54af64d2e48"
    },
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "evidence": "tools/stages/evidence/parmenides/A11.log",
    "exits": {
     "paradigms": 0,
@@ -5303,7 +5303,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "a0355bb554be",
+   "log_sha": "01607e7f8ee7",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5625,7 +5625,7 @@
      "δείδω": "427341e09091",
      "δεινός": "8db3e9f93962",
      "δεξιός": "9407dbd48653",
-     "δεσμός": "1b01036eacc1",
+     "δεσμός": "a356e2c79683",
      "δεσποτεία": "d6dce3d5d6be",
      "δεσπόζω": "58380fc8e651",
      "δεσπότης": "77504afcbd4d",
@@ -5758,7 +5758,7 @@
      "μόνος": "790eb46c1b99",
      "μόριον": "30d773441bdd",
      "νέμω": "5e754c304b73",
-     "νέος": "56e322c27260",
+     "νέος": "4ba4d895c8c8",
      "νοέω": "0aa47ddd3965",
      "νομίζω": "ff3c2f019ab1",
      "νόημα": "03f467f91b77",
@@ -6132,7 +6132,7 @@
      "ὁμολογέω": "f95926cc6949",
      "ὁμομήτριος": "b1d040598b89",
      "ὁμώνυμος": "f32fa3222090",
-     "ὁποῖος": "0189ae938b50",
+     "ὁποῖος": "e9def77b6bfc",
      "ὁπότερος": "73e93193ad1d",
      "ὁράω": "efce3be6255e",
      "ὁρίζω": "a7df4864a23c",
@@ -6180,7 +6180,7 @@
    "checked": {
     "grammar": 201
    },
-   "commit": "680a8103",
+   "commit": "bb96ff82",
    "counts": {
     "accepted": 8,
     "fixed": 0,
@@ -6188,9 +6188,9 @@
     "unresolved": 0
    },
    "data": {
-    "parmenides.json": "e6a311fe5332"
+    "parmenides.json": "d54af64d2e48"
    },
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "decisions_sha": "848ceb8a14b5",
    "evidence": "tools/stages/evidence/parmenides/A12.decisions.tsv",
    "imports": {},
@@ -6214,7 +6214,7 @@
       "parmenides": {
        "checked": 201,
        "cmd": "python3 tools/detect_grammar.py parmenides",
-       "date": "2026-12-28",
+       "date": "2026-12-29",
        "exit": 0,
        "expected": 201,
        "key": null,
@@ -6225,23 +6225,23 @@
      "program_sha": "2bb98408d47a",
      "reports": {
       "parmenides": {
-       "path": "/tmp/anagnosis_stages/0437aadc1fa5/parmenides/A12/parmenides/grammar.log",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/parmenides/A12/parmenides/grammar.log",
        "sha": "a75a27bba2c5"
       }
      },
-     "run_id": "53ffba3cf4a8",
+     "run_id": "48f315adaf71",
      "sources": {}
     }
    ],
-   "receipt_sha": "8dc290f1d25b",
-   "reports_confirmed": "2026-12-28T09:37:54",
+   "receipt_sha": "cefb22677e40",
+   "reports_confirmed": "2026-12-29T03:48:52",
    "rules": {
-    "tools/token_fixes.tsv": "9c0b8ee4a8df"
+    "tools/token_fixes.tsv": "f28b51947e41"
    },
    "snapshot": {
     "cards": {
      "126.1": "0bdc53192b31",
-     "126.2": "41f39953cf6e",
+     "126.2": "8faa1f48e7dd",
      "126.3": "9acdfd7f0cf7",
      "127.1": "ac8135051481",
      "127.2": "4bd54ac9bb97",
@@ -6251,8 +6251,8 @@
      "128.1": "f91951add88d",
      "128.2": "62f944b2b21f",
      "128.3": "7b71705cc62b",
-     "128.4": "96edc293a734",
-     "128.5": "c7c1fb786125",
+     "128.4": "f6936a04d665",
+     "128.5": "40bd77919e61",
      "129.1": "a5f635f7ef32",
      "129.2": "aa3f434f01ef",
      "129.3": "e370678eaf1a",
@@ -6260,8 +6260,8 @@
      "129.5": "c2ec0a124a49",
      "130.1": "5b4af58b09d6",
      "130.2": "5dec98a02448",
-     "130.3": "4e89d98c5976",
-     "130.4": "d8f9c56d729d",
+     "130.3": "1b9582a4bebf",
+     "130.4": "a86771639451",
      "130.5": "df2b97dc5ac8",
      "131.1": "dfedcf1e12a3",
      "131.2": "dc1d48e43d36",
@@ -6276,7 +6276,7 @@
      "133.1": "450e8443dfef",
      "133.2": "aacfe39747ee",
      "133.3": "5b50d8e699ba",
-     "133.4": "64f8eb4d169c",
+     "133.4": "774a8ee325bf",
      "133.5": "4580c34e7819",
      "134.1": "30b3a8fc185f",
      "134.2": "cf7c653cd9c4",
@@ -6444,7 +6444,7 @@
     },
     "roles": {
      "126.1": "bc68163a7dea",
-     "126.2": "82c1ecb36996",
+     "126.2": "a302d61ec4e9",
      "126.3": "7f1da8e3e921",
      "127.1": "83fe572cf1f9",
      "127.2": "ff7b0a1d83b1",

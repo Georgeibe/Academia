@@ -69,9 +69,6 @@ morph:euthyphro:4372:ἐπειδήπερ	sec:13.5	0f5ff2824061	morpheus	LEMMA: �
 morph:euthyphro:4386:εἰπὲ	sec:13.5	0f5ff2824061	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
 morph:euthyphro:4422:εἴποις	sec:14.1	d1eefd1400d0	morpheus	LEMMA: λέγω · verb: aorist active optative, 2nd person singular
 morph:euthyphro:4479:εἶπον	sec:14.1	d1eefd1400d0	morpheus	LEMMA: λέγω · verb: aorist active indicative, 1st person singular
-morph:euthyphro:4641:ὁσιότης	sec:14.4	8e706be5daa4	morpheus	PARSE: ὁσιότης · noun: nominative singular feminine
-morph:euthyphro:4654:εἶπον	sec:14.4	8e706be5daa4	morpheus	LEMMA: λέγω · verb: aorist active indicative, 1st person singular
-morph:euthyphro:4674:εἴπῃς	sec:14.4	8e706be5daa4	morpheus	LEMMA: λέγω · verb: aorist active subjunctive, 2nd person singular
 morph:euthyphro:4750:Εὐθύφρων	sec:14.5	b6a8c7b30e8e	morpheus	PARSE: Εὐθύφρων · noun: vocative singular masculine
 morph:euthyphro:4753:ὁσιότης	sec:14.5	b6a8c7b30e8e	morpheus	PARSE: ὁσιότης · noun: nominative singular feminine
 morph:euthyphro:4879:Εὐθύφρων	sec:15.2	58af1fa9b771	morpheus	PARSE: Εὐθύφρων · noun: vocative singular masculine
@@ -178,14 +175,6 @@ morph:euthyphro:2990:δὲ	sec:10.2	33b7a109dc86	morpheus	LEMMA: οὐδέ · ad
 morph:euthyphro:3003:οὐ	sec:10.2	33b7a109dc86	morpheus	LEMMA: οὐδέ · adverb
 morph:euthyphro:3004:δὲ	sec:10.2	33b7a109dc86	morpheus	LEMMA: οὐδέ · adverb
 morph:euthyphro:3015:Εὐθύφρων	sec:10.2	33b7a109dc86	morpheus	PARSE: Εὐθύφρων · noun: vocative singular masculine
-morph:euthyphro:3337:εἶπες	sec:11.2	f6ed8311fd5b	morpheus	LEMMA: λέγω · verb: aorist active indicative, 2nd person singular
-morph:euthyphro:3347:εἰπὲ	sec:11.2	f6ed8311fd5b	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
-morph:euthyphro:3355:εἴ	sec:11.2	f6ed8311fd5b	morpheus	LEMMA: εἴτε · conjunction
-morph:euthyphro:3360:εἴ	sec:11.2	f6ed8311fd5b	morpheus	LEMMA: εἴτε · conjunction
-morph:euthyphro:3362:ὁτιδὴ	sec:11.2	f6ed8311fd5b	morpheus	LEMMA PARSE: ὅστις · relative pronoun: accusative singular neuter
-morph:euthyphro:3370:εἰπὲ	sec:11.2	f6ed8311fd5b	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
-morph:euthyphro:3388:εἴπω	sec:11.2	f6ed8311fd5b	morpheus	LEMMA: λέγω · verb: aorist active subjunctive, 1st person singular
-morph:euthyphro:3411:Εὐθύφρων	sec:11.2	f6ed8311fd5b	morpheus	PARSE: Εὐθύφρων · noun: vocative singular masculine
 morph:euthyphro:3572:μᾶλλον	sec:11.4	f5bff8566887	morpheus	LEMMA: μάλα · adverb (comparative)
 morph:euthyphro:3981:δὲ	sec:12.5	88c76e8c8a88	morpheus	LEMMA: μηδέ · adverb
 morph:euthyphro:4036:Εὐθύφρων	sec:12.5	88c76e8c8a88	morpheus	PARSE: Εὐθύφρων · noun: vocative singular masculine
@@ -241,3 +230,18 @@ morph:euthyphro:3228:Εὐθύφρων	sec:10.5	deb528b9a7d2	morpheus	PARSE: Ε�
 morph:euthyphro:3303:Εὐθύφρων	sec:11.1	80003e5a6bdb	morpheus	PARSE: Εὐθύφρων · noun: vocative singular masculine
 chg:cards:10.5:f8e6903895ea	sec:10.5	deb528b9a7d2	change	cards changed since the last check
 chg:cards:11.1:6f6359492dfb	sec:11.1	80003e5a6bdb	change	cards changed since the last check
+morph:euthyphro:3337:εἶπες	sec:11.2	fa95da3de8ee	morpheus	LEMMA: λέγω · verb: aorist active indicative, 2nd person singular
+morph:euthyphro:3347:εἰπὲ	sec:11.2	fa95da3de8ee	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:euthyphro:3355:εἴ	sec:11.2	fa95da3de8ee	morpheus	LEMMA: εἴτε · conjunction
+morph:euthyphro:3356:τε	sec:11.2	fa95da3de8ee	morpheus	LEMMA: εἴτε · conjunction
+morph:euthyphro:3360:εἴ	sec:11.2	fa95da3de8ee	morpheus	LEMMA: εἴτε · conjunction
+morph:euthyphro:3361:τε	sec:11.2	fa95da3de8ee	morpheus	LEMMA: εἴτε · conjunction
+morph:euthyphro:3362:ὁτιδὴ	sec:11.2	fa95da3de8ee	morpheus	LEMMA PARSE: ὅστις · relative pronoun: accusative singular neuter
+morph:euthyphro:3370:εἰπὲ	sec:11.2	fa95da3de8ee	morpheus	LEMMA: λέγω · verb: aorist active imperative, 2nd person singular
+morph:euthyphro:3388:εἴπω	sec:11.2	fa95da3de8ee	morpheus	LEMMA: λέγω · verb: aorist active subjunctive, 1st person singular
+morph:euthyphro:3411:Εὐθύφρων	sec:11.2	fa95da3de8ee	morpheus	PARSE: Εὐθύφρων · noun: vocative singular masculine
+morph:euthyphro:4641:ὁσιότης	sec:14.4	70b6fa8ab239	morpheus	PARSE: ὁσιότης · noun: nominative singular feminine
+morph:euthyphro:4654:εἶπον	sec:14.4	70b6fa8ab239	morpheus	LEMMA: λέγω · verb: aorist active indicative, 1st person singular
+morph:euthyphro:4674:εἴπῃς	sec:14.4	70b6fa8ab239	morpheus	LEMMA: λέγω · verb: aorist active subjunctive, 2nd person singular
+chg:cards:11.2:ecbe2d930aa2	sec:11.2	fa95da3de8ee	change	cards changed since the last check
+chg:cards:14.4:4c75ba8fb9f1	sec:14.4	70b6fa8ab239	change	cards changed since the last check

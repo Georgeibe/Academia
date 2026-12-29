@@ -1,21 +1,21 @@
 {
- "commit": "5da23ac5",
+ "commit": "bb96ff82",
  "data": {
-  "apology.json": "d91ed347098e"
+  "apology.json": "1567883215f2"
  },
- "date": "2026-12-26",
- "items_sha": "ce39a7883179",
+ "date": "2026-12-29",
+ "items_sha": "41f1c2808574",
  "mode": "delta",
  "producers": [
   {
    "checked": 8872,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/apology.json /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/apology.json /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/morph.tsv"
    ],
    "error": "",
    "exit": 0,
    "expected": 8872,
-   "found": 470,
+   "found": 480,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -23,23 +23,23 @@
    "parts": {
     "apology": {
      "checked": 8872,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/apology.json /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/morph.tsv",
-     "date": "2026-12-26",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/apology.json /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/morph.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 8872,
-     "key": "e8f803a1b696",
-     "log_sha": "0fc201cb96a7"
+     "key": "2af925f28d3a",
+     "log_sha": "59682ca0c380"
     }
    },
    "program": "tools/morph_check.py",
    "program_sha": "513eea9446d2",
    "reports": {
     "apology": {
-     "path": "/tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/morph.tsv",
-     "sha": "af0eae24c3ad"
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/morph.tsv",
+     "sha": "61188b3ae6c1"
     }
    },
-   "run_id": "a3bce5d4ed2b",
+   "run_id": "53cdf88999f6",
    "sources": {
     "morpheus": {
      "sha": "6d7057ed1d8f"
@@ -49,7 +49,7 @@
   {
    "checked": 8872,
    "cmd": [
-    "LEMSIX_TEXTS=apology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem.tsv && LEMSIX_TEXTS=apology LEMSIX_COVERAGE=/tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem.tsv /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem_flagged.tsv"
+    "LEMSIX_TEXTS=apology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem.tsv && LEMSIX_TEXTS=apology LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -63,23 +63,23 @@
    "parts": {
     "apology": {
      "checked": 8872,
-     "cmd": "LEMSIX_TEXTS=apology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem.tsv && LEMSIX_TEXTS=apology LEMSIX_COVERAGE=/tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem.tsv /tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem_flagged.tsv",
-     "date": "2026-12-26",
+     "cmd": "LEMSIX_TEXTS=apology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem.tsv && LEMSIX_TEXTS=apology LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem_flagged.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 8872,
-     "key": "0cdb69480e25",
-     "log_sha": "0a31476fa9c3"
+     "key": "aec12ef04b49",
+     "log_sha": "cffc87438eb9"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "4cfdb9b700de",
    "reports": {
     "apology": {
-     "path": "/tmp/anagnosis_stages/400c0083ad65/apology/A06/apology/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/apology/A06/apology/lem_flagged.tsv",
      "sha": "e82d5379509c"
     }
    },
-   "run_id": "a3bce5d4ed2b",
+   "run_id": "53cdf88999f6",
    "sources": {
     "lemming_db": {
      "sha": "f6e8355b6363"
@@ -90,7 +90,7 @@
    }
   }
  ],
- "run_id": "a3bce5d4ed2b",
+ "run_id": "53cdf88999f6",
  "snapshot": {
   "cards": {
    "17.1": "dc98b4b88375",
@@ -144,7 +144,7 @@
    "26.5": "683aa403b7fb",
    "27.1": "f24e5c08ca18",
    "27.2": "3bb96c4a2633",
-   "27.3": "0da07d34a04b",
+   "27.3": "b833af06af18",
    "27.4": "e72ac6edb3ee",
    "27.5": "0ca983ae0cbe",
    "28.1": "f9bbc6430e32",
@@ -161,7 +161,7 @@
    "30.2": "c987514b4633",
    "30.3": "a74dae97cad6",
    "30.4": "428a2a3e2a8d",
-   "30.5": "cd3c54693204",
+   "30.5": "67c667007fb5",
    "31.1": "e904cdefa78c",
    "31.2": "af3c48215395",
    "31.3": "b984c073e642",
@@ -172,17 +172,17 @@
    "32.3": "55302559a630",
    "32.4": "917c6fa8ed5e",
    "32.5": "28f3033c0d15",
-   "33.1": "dec7be0b719b",
-   "33.2": "5b4cbd6e1dd3",
+   "33.1": "0c8426fa7242",
+   "33.2": "385568fb2d1e",
    "33.3": "71951d9961a3",
-   "33.4": "6598d6968fe0",
+   "33.4": "307115879184",
    "33.5": "247e59295e53",
    "34.1": "49b014525369",
    "34.2": "b898b838a20f",
    "34.3": "10cb4edebcb3",
    "34.4": "a36821403915",
-   "34.5": "eca1da49a1b9",
-   "35.1": "c16c37ce02ad",
+   "34.5": "e42f8f656482",
+   "35.1": "f0da5627a773",
    "35.2": "83924522f4bd",
    "35.3": "ca8487fa0ef6",
    "35.4": "90fda444f36d",
@@ -194,7 +194,7 @@
    "36.5": "4ebd36f0ef58",
    "37.1": "a158b63c3fb7",
    "37.2": "5140e6dbef6d",
-   "37.3": "9e039ab5a00f",
+   "37.3": "30e0b9796dda",
    "37.4": "ea9fc8397a92",
    "37.5": "d07dabb57f25",
    "38.1": "8ed24782c911",
@@ -209,7 +209,7 @@
    "39.5": "5870f38b8ce2",
    "40.1": "2d58ee469991",
    "40.2": "8fc44e52891a",
-   "40.3": "c6e53a44a701",
+   "40.3": "c5ee06373346",
    "40.4": "1d720c3934bb",
    "40.5": "722187c38e60",
    "41.1": "02c428b8f27d",

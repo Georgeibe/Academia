@@ -124,9 +124,9 @@ def like(pool, true, n, D, code, rnd, bar=lambda x: ()):
         if over[0] <= .06: break
         z = rnd.choice([x for x in o if x['tr'][over[1]] == over[2]]); o.remove(z); del z['fk']
     return o
-def controls(I, D, packs=1):
+def controls(I, D, packs=1, seed=200):
     """{reader: {hidden, wrong, false: ids}}, the ids common to both. The numbers grow with the packages (those of the head of the file are for up to four). hidden: a true mark shown as missing; wrong: a true aci shown with the words of an object; false: an infinitive without a mark shown with one"""
-    rnd = random.Random(200); many = lambda n: round(n * max(1, packs / 4)); K = {r: dict(hidden=[], wrong=[], false=[]) for r in (1, 2)}; both = []
+    rnd = random.Random(seed); many = lambda n: round(n * max(1, packs / 4)); K = {r: dict(hidden=[], wrong=[], false=[]) for r in (1, 2)}; both = []
     def put(kind, pool, n):
         c, a, b = shares(pool, n, rnd); both.extend(x['id'] for x in c); K[1][kind] += [x['id'] for x in c + a]; K[2][kind] += [x['id'] for x in c + b]
     usual(I, D); M = [x for x in I if x['cls'] == 'M']; two = lambda n: 2 * n - n // 4; seen = lambda q: [(traits(x, D, c[2], c[3]), odds(x, c[2], c[3])) for x in M for c in x['marks'] if c[1] == q]; own = lambda x: [j for c in x['marks'] for j in c[2]]
@@ -150,7 +150,18 @@ def tells(DIR):
 def verb_near(x, D):
     """a governing word for a false mark: the nearest finite verb or participle of the section, before the infinitive if there is one. Without it a false mark gives itself away (independent review, 26 December 2026)"""
     d = D[x['t']]; S = inf_sec(x); p = lambda j: d['P'][d['W'][j][2]][0] if d['W'][j][2] is not None else ''; V = [j for j in S if j != x['i'] and p(j).startswith('verb') and 'infinitive' not in p(j)]; return sorted(V, key=lambda j: (j > x['i'], abs(j - x['i'])))[:1]
+def told(DIR):
+    """the traits by which a false aci could be known (tells): a share more than .15 apart, .27 for the few nci"""
+    return [(k, v) for k, v in tells(DIR)[0].items() if abs(v[0] - v[1]) > (.15 if k[0] == 'aci' else .27)]
 def pack(DIR, books):
+    """the sheets; the false marks are drawn by chance, and a draw by which they could be known without reading is thrown away for the next one (29 December 2026: the draw follows the data, one correction of a card can upset it)"""
+    import contextlib, io
+    for seed in range(200, 212):
+        with contextlib.redirect_stdout(io.StringIO()) as o: draw(DIR, books, seed)
+        if not told(DIR): break
+    print(o.getvalue(), end='')
+    if seed > 200: print('draw', seed - 199, 'taken' if not told(DIR) else 'is the last, and it still shows its false marks: say so in the report')
+def draw(DIR, books, seed):
     """every infinitive of the texts, with an older mark or without, goes to both readers"""
     books = list(dict.fromkeys(books)); os.makedirs(DIR, exist_ok=True); I = inventory(books); D = {t: inf.data(t) for t in books}
     for x in I:   # the object that a false mark names: from the tree, or the nearest accusative filed as object
@@ -162,7 +173,7 @@ def pack(DIR, books):
         n = collections.Counter(x['sec'] for x in I if x['t'] == t); q = sum(n.values()); k = max(1, round(q / 110)); c = [[] for _ in range(k)]; run = 0
         for z in n: c[min(k - 1, run * k // max(1, q))].append((t, z)); run += n[z]
         parts += [v for v in c if v]
-    K, both = controls(I, D, len(parts)); key = {'both': sorted(both)}; json.dump(I, open(f'{DIR}/inv.json', 'w', encoding='utf8'), ensure_ascii=False)
+    K, both = controls(I, D, len(parts), seed); key = {'both': sorted(both)}; json.dump(I, open(f'{DIR}/inv.json', 'w', encoding='utf8'), ensure_ascii=False)
     for r in (1, 2):
         H, WR, FA = (set(K[r][z]) for z in ('hidden', 'wrong', 'false')); done = []; FK = {x['id']: x['fk'] for x in I if 'fk' in x}
         key[r] = {'hidden': sorted(H), 'wrong': sorted(WR), 'false': {i: FK[i][0] for i in sorted(FA)}, 'shown': sorted(x['id'] for x in I if x['cls'] == 'M' and x['id'] not in H | WR), 'packs': []}

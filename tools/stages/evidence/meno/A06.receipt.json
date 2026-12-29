@@ -1,16 +1,16 @@
 {
- "commit": "5da23ac5",
+ "commit": "bb96ff82",
  "data": {
-  "meno.json": "d521b8b82218"
+  "meno.json": "ee2c1e03dc3c"
  },
- "date": "2026-12-26",
- "items_sha": "5ee0270c6ba4",
+ "date": "2026-12-29",
+ "items_sha": "3e41618664a2",
  "mode": "delta",
  "producers": [
   {
    "checked": 9806,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/meno.json /tmp/anagnosis_stages/400c0083ad65/meno/A06/meno/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/meno.json /tmp/anagnosis_stages/b00cd500f0e3/meno/A06/meno/morph.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -23,11 +23,11 @@
    "parts": {
     "meno": {
      "checked": 9806,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/meno.json /tmp/anagnosis_stages/400c0083ad65/meno/A06/meno/morph.tsv",
-     "date": "2026-12-26",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/meno.json /tmp/anagnosis_stages/b00cd500f0e3/meno/A06/meno/morph.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 9806,
-     "key": "d4d47f5d3667",
+     "key": "be71b7accc66",
      "log_sha": "70c8a03609e4"
     }
    },
@@ -35,11 +35,11 @@
    "program_sha": "513eea9446d2",
    "reports": {
     "meno": {
-     "path": "/tmp/anagnosis_stages/400c0083ad65/meno/A06/meno/morph.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/meno/A06/meno/morph.tsv",
      "sha": "358048fd40ac"
     }
    },
-   "run_id": "cbc73f31a731",
+   "run_id": "17d7f7246fb9",
    "sources": {
     "morpheus": {
      "sha": "6d7057ed1d8f"
@@ -49,7 +49,7 @@
   {
    "checked": 9806,
    "cmd": [
-    "LEMSIX_TEXTS=meno LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/400c0083ad65/meno/A06/meno/lem.tsv && LEMSIX_TEXTS=meno LEMSIX_COVERAGE=/tmp/anagnosis_stages/400c0083ad65/meno/A06/meno/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/400c0083ad65/meno/A06/meno/lem.tsv /tmp/anagnosis_stages/400c0083ad65/meno/A06/meno/lem_flagged.tsv"
+    "LEMSIX_TEXTS=meno LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/meno/A06/meno/lem.tsv && LEMSIX_TEXTS=meno LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/meno/A06/meno/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/meno/A06/meno/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/meno/A06/meno/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -63,23 +63,23 @@
    "parts": {
     "meno": {
      "checked": 9806,
-     "cmd": "LEMSIX_TEXTS=meno LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/400c0083ad65/meno/A06/meno/lem.tsv && LEMSIX_TEXTS=meno LEMSIX_COVERAGE=/tmp/anagnosis_stages/400c0083ad65/meno/A06/meno/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/400c0083ad65/meno/A06/meno/lem.tsv /tmp/anagnosis_stages/400c0083ad65/meno/A06/meno/lem_flagged.tsv",
-     "date": "2026-12-26",
+     "cmd": "LEMSIX_TEXTS=meno LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/meno/A06/meno/lem.tsv && LEMSIX_TEXTS=meno LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/meno/A06/meno/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/meno/A06/meno/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/meno/A06/meno/lem_flagged.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 9806,
-     "key": "dbe6dff33c5a",
-     "log_sha": "d3c6934ca77a"
+     "key": "fd1e9eb133ee",
+     "log_sha": "55665f3d70c8"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "4cfdb9b700de",
    "reports": {
     "meno": {
-     "path": "/tmp/anagnosis_stages/400c0083ad65/meno/A06/meno/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/meno/A06/meno/lem_flagged.tsv",
      "sha": "5fab88a338a7"
     }
    },
-   "run_id": "cbc73f31a731",
+   "run_id": "17d7f7246fb9",
    "sources": {
     "lemming_db": {
      "sha": "f6e8355b6363"
@@ -90,7 +90,7 @@
    }
   }
  ],
- "run_id": "cbc73f31a731",
+ "run_id": "17d7f7246fb9",
  "snapshot": {
   "cards": {
    "100.1": "548b01c0bd54",
@@ -125,8 +125,8 @@
    "75.4": "aa6c45cbc55f",
    "75.5": "84e85e44df5f",
    "76.1": "31b187506954",
-   "76.2": "fd00808a1067",
-   "76.3": "f844a617aeb5",
+   "76.2": "490f2366e5f0",
+   "76.3": "11333f17fa5f",
    "76.4": "f79049071f74",
    "76.5": "eecdbc312a27",
    "77.1": "1eb0c77267e8",
@@ -145,7 +145,7 @@
    "79.4": "229ddb5636cb",
    "79.5": "610e627025b7",
    "80.1": "e2285363be6d",
-   "80.2": "332cf801b1f5",
+   "80.2": "501fda862ab0",
    "80.3": "06deba44c490",
    "80.4": "07ee306ed786",
    "80.5": "335cc6f7c8da",
@@ -216,8 +216,8 @@
    "93.5": "2add0f8ec87b",
    "94.1": "4664013ff94f",
    "94.2": "3c7b56a38c2a",
-   "94.3": "775ea790c1a2",
-   "94.4": "d92c46939ec6",
+   "94.3": "9002a22d7583",
+   "94.4": "f956cb6d2b26",
    "94.5": "6ae6c4fdf126",
    "95.1": "966d00ebcf85",
    "95.2": "dca53b29a39e",
@@ -229,7 +229,7 @@
    "96.3": "2372bf9bf792",
    "96.4": "ceae9fd7df72",
    "96.5": "90a90ea673f1",
-   "97.1": "fe05c1399364",
+   "97.1": "a148f4198341",
    "97.2": "22348911ffc0",
    "97.3": "1ccb1c7818c7",
    "97.4": "c94c7f55c092",

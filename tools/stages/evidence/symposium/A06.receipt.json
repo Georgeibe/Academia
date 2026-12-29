@@ -1,16 +1,16 @@
 {
- "commit": "5a9c1dc6",
+ "commit": "bb96ff82",
  "data": {
-  "symposium.json": "aeccce12e75d"
+  "symposium.json": "15861d2a10b2"
  },
- "date": "2026-12-28",
- "items_sha": "fc13527b12d8",
+ "date": "2026-12-29",
+ "items_sha": "fd44d470684b",
  "mode": "delta",
  "producers": [
   {
    "checked": 9578,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/symposium.json /tmp/anagnosis_stages/0437aadc1fa5/symposium/A06/symposium/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/symposium.json /tmp/anagnosis_stages/b00cd500f0e3/symposium/A06/symposium/morph.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -23,11 +23,11 @@
    "parts": {
     "symposium": {
      "checked": 9578,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/symposium.json /tmp/anagnosis_stages/0437aadc1fa5/symposium/A06/symposium/morph.tsv",
-     "date": "2026-12-28",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/symposium.json /tmp/anagnosis_stages/b00cd500f0e3/symposium/A06/symposium/morph.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 9578,
-     "key": "a16c496e4df1",
+     "key": "6a66c1a5b251",
      "log_sha": "2edddbcafd4a"
     }
    },
@@ -35,11 +35,11 @@
    "program_sha": "513eea9446d2",
    "reports": {
     "symposium": {
-     "path": "/tmp/anagnosis_stages/0437aadc1fa5/symposium/A06/symposium/morph.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/symposium/A06/symposium/morph.tsv",
      "sha": "2173b197df74"
     }
    },
-   "run_id": "4b056a1ead30",
+   "run_id": "763b5ca38675",
    "sources": {
     "morpheus": {
      "sha": "6d7057ed1d8f"
@@ -49,7 +49,7 @@
   {
    "checked": 9578,
    "cmd": [
-    "LEMSIX_TEXTS=symposium LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/symposium/A06/symposium/lem.tsv && LEMSIX_TEXTS=symposium LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/symposium/A06/symposium/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/symposium/A06/symposium/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/symposium/A06/symposium/lem_flagged.tsv"
+    "LEMSIX_TEXTS=symposium LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/symposium/A06/symposium/lem.tsv && LEMSIX_TEXTS=symposium LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/symposium/A06/symposium/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/symposium/A06/symposium/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/symposium/A06/symposium/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -63,23 +63,23 @@
    "parts": {
     "symposium": {
      "checked": 9578,
-     "cmd": "LEMSIX_TEXTS=symposium LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/symposium/A06/symposium/lem.tsv && LEMSIX_TEXTS=symposium LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/symposium/A06/symposium/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/symposium/A06/symposium/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/symposium/A06/symposium/lem_flagged.tsv",
-     "date": "2026-12-28",
+     "cmd": "LEMSIX_TEXTS=symposium LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/symposium/A06/symposium/lem.tsv && LEMSIX_TEXTS=symposium LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/symposium/A06/symposium/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/symposium/A06/symposium/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/symposium/A06/symposium/lem_flagged.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 9578,
-     "key": "0e58e83323e0",
-     "log_sha": "ebb4e8d2c707"
+     "key": "c767981e5be1",
+     "log_sha": "ee6c4c4068e7"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "4cfdb9b700de",
    "reports": {
     "symposium": {
-     "path": "/tmp/anagnosis_stages/0437aadc1fa5/symposium/A06/symposium/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/symposium/A06/symposium/lem_flagged.tsv",
      "sha": "0e165b1952aa"
     }
    },
-   "run_id": "4b056a1ead30",
+   "run_id": "763b5ca38675",
    "sources": {
     "lemming_db": {
      "sha": "f6e8355b6363"
@@ -90,7 +90,7 @@
    }
   }
  ],
- "run_id": "4b056a1ead30",
+ "run_id": "763b5ca38675",
  "snapshot": {
   "cards": {
    "1.1": "4109dc1a4a25",
@@ -126,7 +126,7 @@
    "2.22": "11085bda1668",
    "2.23": "23c6f0a5eebf",
    "2.24": "dc856ee5bda4",
-   "2.25": "60df8bd2e44e",
+   "2.25": "28075f873b36",
    "2.26": "16a45adb076b",
    "2.27": "98b64f723df4",
    "2.3": "ff8079d389a4",
@@ -187,7 +187,7 @@
    "4.40": "b21f734d5198",
    "4.41": "958047aadd3b",
    "4.42": "2e25816d878e",
-   "4.43": "f57ec9b26fb3",
+   "4.43": "cbe0d5652b53",
    "4.44": "6fba15c8dce9",
    "4.45": "e41e4f18a831",
    "4.46": "02033a9c88f5",
@@ -211,7 +211,7 @@
    "4.62": "dd2cef1787d6",
    "4.63": "96f298b52d7f",
    "4.64": "c98bcf9bf069",
-   "4.7": "a86a5a964081",
+   "4.7": "efdb5e3a1229",
    "4.8": "f0f47b4201be",
    "4.9": "3221d2c94883",
    "5.1": "910a703a69ec",
@@ -262,7 +262,7 @@
    "8.28": "cb34f443e394",
    "8.29": "75b72ff2c60e",
    "8.3": "d8c77de8ad8c",
-   "8.30": "60e69d4a3ce5",
+   "8.30": "f2f414fcb5d1",
    "8.31": "2ceb36f5df37",
    "8.32": "ad3d420ba2c0",
    "8.33": "b9071f551b7c",

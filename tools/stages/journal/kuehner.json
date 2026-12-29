@@ -6297,13 +6297,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 1214
+    "syntax": 1215
    },
-   "commit": "90f5e698",
+   "commit": "bb96ff82",
    "data": {
-    "kuehner.json": "e89c92e59892"
+    "kuehner.json": "a2d62c323470"
    },
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "evidence": "tools/stages/evidence/kuehner/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -6317,13 +6317,13 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "171348b074e7",
+   "log_sha": "0b5e35bdf6cd",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "e3b0c44298fc",
     "tools/role_fixes.tsv": "e3b0c44298fc",
-    "tools/syntax_review.tsv": "0ff670146e66"
+    "tools/syntax_review.tsv": "1b2f4ce84c8e"
    },
    "snapshot": {
     "alt": {
@@ -6463,7 +6463,7 @@
      "αμείνους": "d4bf0af98161",
      "αμείνω": "0a0c1e1b3578",
      "αμοιβή": "e3fb401cf329",
-     "αμφοῖν": "7462a50d58b8",
+     "αμφοῖν": "5df9e63545e5",
      "αμφότεροι": "f198feade1f1",
      "ανάγκη": "a5066e57c0d6",
      "ανέλπιστα": "2342fa917209",
@@ -7278,7 +7278,7 @@
      "χείρω": "0dd5165aa48c",
      "χεῖρον": "728e13f789d8",
      "χρήματα": "f9323f33aa49",
-     "χρήσιμον": "77966d9512a3",
+     "χρήσιμον": "f7a9ac5d7a70",
      "χρήσῃ": "9ee89349cd5c",
      "χρεία": "c824fece8698",
      "χρείας": "3a5341b24f72",
@@ -7469,6 +7469,7 @@
      "39.14": "7e5c59b10735",
      "41.3": "484fedd0bea9",
      "42.5": "37bac8107d83",
+     "43.5": "eec2ec537181",
      "44.11": "d0e1a3fbb94c",
      "44.14": "a69fa8c92471",
      "44.15": "75e47d911740",
@@ -7547,11 +7548,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "191f3eb4",
+   "commit": "bb96ff82",
    "data": {
-    "kuehner.json": "e89c92e59892"
+    "kuehner.json": "a2d62c323470"
    },
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "evidence": "tools/stages/evidence/kuehner/A11.log",
    "exits": {
     "paradigms": 0,
@@ -7569,7 +7570,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "15d3035b4a39",
+   "log_sha": "4dd6354e1d88",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -8097,7 +8098,7 @@
      "Αἴτνη": "436e7db18988",
      "Βαβυλωνία": "3545b6823c91",
      "Γανυμήδης": "a5337fc13d54",
-     "Γοργώ": "859950295830",
+     "Γοργώ": "72cda18bb033",
      "Γρύλλος": "6a5554ac41e2",
      "Δαίδαλος": "7e0d8a17af06",
      "Δαρεῖος": "b2b1d8ff04a8",
@@ -8669,7 +8670,7 @@
      "μῦς": "edd77c342a91",
      "νέκυς": "ae0d2d89988c",
      "νέμω": "5e754c304b73",
-     "νέος": "56e322c27260",
+     "νέος": "4ba4d895c8c8",
      "νίκη": "6c7d4ea3317b",
      "νίπτω": "da82374e79a9",
      "ναίω": "36da5a67ee4a",
@@ -9080,7 +9081,7 @@
      "χορός": "eaada7c6174d",
      "χράω": "da13ee1706cc",
      "χρή": "0fba792e89c7",
-     "χρήσιμος": "b31192682a08",
+     "χρήσιμος": "ab82bf7b9822",
      "χρεία": "b57e643cd44b",
      "χρεών": "cc3d8983c092",
      "χρησμοσύνη": "41d1dba78cae",
@@ -9188,7 +9189,7 @@
      "ἀνατρέπω": "b20aee571473",
      "ἀνδρεία": "584970780b36",
      "ἀνδρεῖος": "ea8a86bcb741",
-     "ἀνελευθερία": "b46947e2d493",
+     "ἀνελευθερία": "5b57472bc343",
      "ἀνθρώπινος": "3d86ebe26560",
      "ἀνορύσσω": "5f7befb878da",
      "ἀντιτάσσω": "3726cfa3125e",

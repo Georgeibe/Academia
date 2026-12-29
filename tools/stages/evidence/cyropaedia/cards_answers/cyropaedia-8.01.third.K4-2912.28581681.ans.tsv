@@ -1,0 +1,16 @@
+F1	OK	ἕνα subject, αἱρετὸν ὀφθαλμόν predicate
+F2	OK	rightly out: the subject ἕνα was missing
+F3	OK	takes up ἅρματα … τεταγμένα: neuter
+F4	OK	τοὺς συμμάχους subject of εἰδέναι: Cyrus wants the allies to know
+F5	OK	rightly out: κωλύω takes an object, rule 14
+F6	OK	object of κωλύει
+F7	OK	τὸ τακτικὸν … εἶναι "being a tactician", the articular infinitive
+F8	OK	rightly out: τοῦτο is no part of its predicate; εἶναι goes with τό
+F9	OK	predicate: "held that being a tactician is not only this"
+F10	FIX	governor βραχείας right, but the word μηδέν’ is too many: hoste_inf names ὡς alone (rule 14)
+F11	OK	the mark is there with the right governor βραχείας (οὕτω βραχείας … ὡς); ποιοῦνται refused
+F12	OK	τοσαυτάκις ὥστε: the adverb whose degree has the result
+F13	OK	rightly out: governor is the adverb
+8.11	mark hoste_inf: ὡς μηδέν’	FIX				μηδέν’ is too many: the mark should be hoste_inf: ὡς ← βραχείας @ θαυμάσαι; the subject is seen from its member S (rule 14)
+8.11	mark an_inf: ἂν	FIX				no longer agrees with hoste_inf on the same infinitive: the governor of θαυμάσαι is βραχείας, not ποιοῦνται; should be an_inf: ἂν ← βραχείας @ θαυμάσαι, or without governor (rule 14)
+END	6	428e71

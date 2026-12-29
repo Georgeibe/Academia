@@ -1,16 +1,16 @@
 {
- "commit": "687de925",
+ "commit": "bb96ff82",
  "data": {
-  "laches.json": "de6595210531"
+  "laches.json": "42954222a6d1"
  },
- "date": "2026-12-26",
- "items_sha": "b54a8a9abcac",
+ "date": "2026-12-29",
+ "items_sha": "8aaca319da41",
  "mode": "delta",
  "producers": [
   {
    "checked": 7738,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/laches.json /tmp/anagnosis_stages/c544676ea975/laches/A06/laches/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/laches.json /tmp/anagnosis_stages/b00cd500f0e3/laches/A06/laches/morph.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -23,11 +23,11 @@
    "parts": {
     "laches": {
      "checked": 7738,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/laches.json /tmp/anagnosis_stages/c544676ea975/laches/A06/laches/morph.tsv",
-     "date": "2026-12-26",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/laches.json /tmp/anagnosis_stages/b00cd500f0e3/laches/A06/laches/morph.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 7738,
-     "key": "da9183a12d14",
+     "key": "4ec4ae583ca2",
      "log_sha": "389a935a643a"
     }
    },
@@ -35,11 +35,11 @@
    "program_sha": "513eea9446d2",
    "reports": {
     "laches": {
-     "path": "/tmp/anagnosis_stages/c544676ea975/laches/A06/laches/morph.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/laches/A06/laches/morph.tsv",
      "sha": "eb1947f65d23"
     }
    },
-   "run_id": "31fb63f45397",
+   "run_id": "52ab08d207fc",
    "sources": {
     "morpheus": {
      "sha": "6d7057ed1d8f"
@@ -49,7 +49,7 @@
   {
    "checked": 7738,
    "cmd": [
-    "LEMSIX_TEXTS=laches LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/c544676ea975/laches/A06/laches/lem.tsv && LEMSIX_TEXTS=laches LEMSIX_COVERAGE=/tmp/anagnosis_stages/c544676ea975/laches/A06/laches/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/c544676ea975/laches/A06/laches/lem.tsv /tmp/anagnosis_stages/c544676ea975/laches/A06/laches/lem_flagged.tsv"
+    "LEMSIX_TEXTS=laches LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/laches/A06/laches/lem.tsv && LEMSIX_TEXTS=laches LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/laches/A06/laches/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/laches/A06/laches/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/laches/A06/laches/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -63,23 +63,23 @@
    "parts": {
     "laches": {
      "checked": 7738,
-     "cmd": "LEMSIX_TEXTS=laches LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/c544676ea975/laches/A06/laches/lem.tsv && LEMSIX_TEXTS=laches LEMSIX_COVERAGE=/tmp/anagnosis_stages/c544676ea975/laches/A06/laches/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/c544676ea975/laches/A06/laches/lem.tsv /tmp/anagnosis_stages/c544676ea975/laches/A06/laches/lem_flagged.tsv",
-     "date": "2026-12-26",
+     "cmd": "LEMSIX_TEXTS=laches LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/laches/A06/laches/lem.tsv && LEMSIX_TEXTS=laches LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/laches/A06/laches/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/laches/A06/laches/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/laches/A06/laches/lem_flagged.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 7738,
-     "key": "b0e74117ac91",
-     "log_sha": "f6ca66f6af08"
+     "key": "df92ed427424",
+     "log_sha": "f158bc29510d"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "4cfdb9b700de",
    "reports": {
     "laches": {
-     "path": "/tmp/anagnosis_stages/c544676ea975/laches/A06/laches/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/laches/A06/laches/lem_flagged.tsv",
      "sha": "83a97150a3df"
     }
    },
-   "run_id": "31fb63f45397",
+   "run_id": "52ab08d207fc",
    "sources": {
     "lemming_db": {
      "sha": "f6e8355b6363"
@@ -90,7 +90,7 @@
    }
   }
  ],
- "run_id": "31fb63f45397",
+ "run_id": "52ab08d207fc",
  "snapshot": {
   "cards": {
    "178.1": "731bc789896b",
@@ -122,7 +122,7 @@
    "183.5": "d061c6374cfb",
    "184.1": "2d944c72c22d",
    "184.2": "dc5eacff0701",
-   "184.3": "cd45d6147812",
+   "184.3": "a12538d6848d",
    "184.4": "3e957374330b",
    "184.5": "f903b4c64f26",
    "185.1": "eb72eb804fa9",
@@ -155,7 +155,7 @@
    "190.3": "7d2b94de5753",
    "190.4": "ba10226444bd",
    "190.5": "c91cfcdd83dd",
-   "191.1": "6c2e00dd426d",
+   "191.1": "171017c18f4d",
    "191.2": "e8e7aee17413",
    "191.3": "e97a4189d3e9",
    "191.4": "8cae4cd2a52d",
@@ -184,7 +184,7 @@
    "196.2": "e49e4102d369",
    "196.3": "fbf49f128393",
    "196.4": "39de8ce28e55",
-   "196.5": "d4b89daa1a96",
+   "196.5": "e295965674da",
    "197.1": "e089e356f0c1",
    "197.2": "30b12acc52c9",
    "197.3": "a440105b78f5",

@@ -1,0 +1,33 @@
+F1	OK	subject of the understood πείθεσθαι with καθήκῃ
+F2	OK	no subject of its own once αὐτούς is the object
+F3	OK	the subjects are bewitched: τῶν ἀρχομένων … αὐτῶν … αὐτούς; the likelier
+F4	OK	"to look at anything", beside οὐδὲν θαυμάζοντες
+F5	OK	οὐδέν τι θαυμαστόν: rule 16
+F6	OK	subject of εἶναι "that one man"
+F7	OK	predicate "the king's eye"
+F8	OK	"from these", εὔνοιαν and φιλίαν together, taken up by ἅ
+F9	OK	σου παραγγέλλοντος ἀκούωσι
+F10	OK	chariots four abreast (ἅρματα)
+F11	OK	οὐδέν τι πολύν: rule 16, member a stays
+F12	OK	οὐδέν τι θαυμαστὸν: rule 16
+F13	OK	rule 16
+F14	OK	ὅ τι γνοίη … ἔπραττεν: repeated action
+F15	OK	contract future γαμεῖς, same letters as the present
+F16	OK	beside δεήσει: "if you marry a tall one"; future the likelier
+F17	OK	χώραν understood
+F18	OK	"to be a tactician", of the man: εἴ τις δύναιτο
+F19	OK	future optative of γαμέομαι
+F20	OK	τίνι γαμοῖτο "whom she would marry", indirect for the future
+F21	OK	object of αἰσθανόμενον "each thing"
+F22	OK	"of all men", with τίνα
+2.11	mark aci: αἱρετὸν ὀφθαλμὸν#1 ← οἴεται#1 @ εἶναι	FIX				the subject is missing: ἕνα is now S
+2.11	mark+ aci: ἕνα αἱρετὸν ὀφθαλμὸν#1 ← οἴεται#1 @ εἶναι	FIX				ἕνα subject, αἱρετὸν ὀφθαλμὸν predicate
+3.18	αὐτῶν#2	FIX		personal pronoun: genitive plural neuter		refers to ἅρματα τεταγμένα, as τεττάρων now
+4.11	mark aci: βουλόμενον συμμάχους#2 @ εἰδέναι	FIX				βουλόμενον is the governing word, not a word of the mark
+4.11	mark+ aci: τοὺς#2 συμμάχους#2 ← βουλόμενον @ εἰδέναι	FIX				βουλόμενον εἰδέναι τοὺς συμμάχους
+4.11	mark aci: αὐτὸν#2 κρείττονα ← κωλύει @ εἶναι#2	FIX				the person with κωλύω is object, no mark (rule 14)
+4.11	αὐτὸν#2	FIX			o	object of κωλύει (rule 14)
+5.15	τοῦτο	FIX			n	τὸ τακτικὸν εἶναι οὐ τοῦτο μόνον ἡγεῖτο: predicate to the articular infinitive, now that τακτικὸν is masculine predicate
+5.15	mark aci: τακτικὸν#1 τοῦτο ← ἡγεῖτο#1 @ εἶναι#1	FIX				εἶναι has the article τὸ#1; τοῦτο is not its subject
+5.15	mark+ art_inf: τὸ#1 @ εἶναι#1	FIX				τὸ τακτικὸν εἶναι, beside τὸ διασπᾶν, τὸ τιθέναι
+END	17	64d9c8

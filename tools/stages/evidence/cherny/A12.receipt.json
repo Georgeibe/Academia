@@ -1,12 +1,12 @@
 {
- "commit": "59a57144",
+ "commit": "bb96ff82",
  "data": {
-  "cherny-1.json": "88207e5a9d58",
-  "cherny-2.json": "f0abcc915448",
-  "cherny-3.json": "17775fab35ac"
+  "cherny-1.json": "ab47927af1d2",
+  "cherny-2.json": "239edeb9368d",
+  "cherny-3.json": "7e7a6b5a435a"
  },
- "date": "2026-12-25",
- "items_sha": "0c9c8ba0f17b",
+ "date": "2026-12-29",
+ "items_sha": "38e966c8641a",
  "mode": "delta",
  "producers": [
   {
@@ -28,7 +28,7 @@
     "cherny-1": {
      "checked": 1012,
      "cmd": "python3 tools/detect_grammar.py cherny-1",
-     "date": "2026-12-25",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 1012,
      "key": null,
@@ -37,7 +37,7 @@
     "cherny-2": {
      "checked": 515,
      "cmd": "python3 tools/detect_grammar.py cherny-2",
-     "date": "2026-12-25",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 515,
      "key": null,
@@ -46,7 +46,7 @@
     "cherny-3": {
      "checked": 33,
      "cmd": "python3 tools/detect_grammar.py cherny-3",
-     "date": "2026-12-25",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 33,
      "key": null,
@@ -57,23 +57,23 @@
    "program_sha": "2bb98408d47a",
    "reports": {
     "cherny-1": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A12/cherny-1/grammar.log",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/cherny/A12/cherny-1/grammar.log",
      "sha": "ad5decf52779"
     },
     "cherny-2": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A12/cherny-2/grammar.log",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/cherny/A12/cherny-2/grammar.log",
      "sha": "ff762295d26b"
     },
     "cherny-3": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/cherny/A12/cherny-3/grammar.log",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/cherny/A12/cherny-3/grammar.log",
      "sha": "c40eb050af8a"
     }
    },
-   "run_id": "a5b372024b6f",
+   "run_id": "7bbcc2d09725",
    "sources": {}
   }
  ],
- "run_id": "a5b372024b6f",
+ "run_id": "7bbcc2d09725",
  "snapshot": {
   "cards": {
    "1:1.1": "6d9e10efa8e9",
@@ -142,7 +142,7 @@
    "1:14.4": "56887e820572",
    "1:14.5": "a661be1c9cc3",
    "1:14.6": "e145bf19f075",
-   "1:14.7": "d535388a897e",
+   "1:14.7": "65c98fea1a95",
    "1:14.8": "369407f2f47d",
    "1:14.9": "f094baa546f4",
    "1:15.1": "384a20a162f6",

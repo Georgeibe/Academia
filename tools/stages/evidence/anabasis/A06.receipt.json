@@ -1,33 +1,33 @@
 {
- "commit": "9c414124",
+ "commit": "bb96ff82",
  "data": {
-  "anabasis-1.json": "624c6bbf4b11",
-  "anabasis-2.json": "74d2b07805dc",
-  "anabasis-3.json": "13416fb77771",
-  "anabasis-4.json": "c3235b8f262a",
-  "anabasis-5.json": "7e59687d3043",
-  "anabasis-6.json": "9eab3cc415db",
-  "anabasis-7.json": "2380e30c7a57"
+  "anabasis-1.json": "bec92fc2cf08",
+  "anabasis-2.json": "f0a65a882b08",
+  "anabasis-3.json": "5eced228e2d7",
+  "anabasis-4.json": "6c8edb3c43bc",
+  "anabasis-5.json": "80a81824f823",
+  "anabasis-6.json": "e8b42478f9af",
+  "anabasis-7.json": "8e059c0594ad"
  },
- "date": "2026-12-28",
- "items_sha": "150becaeacf6",
+ "date": "2026-12-29",
+ "items_sha": "1cdf79e0988a",
  "mode": "full",
  "producers": [
   {
    "checked": 57465,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-1.json /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-1/morph.tsv",
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-2.json /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-2/morph.tsv",
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-3.json /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-3/morph.tsv",
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-4.json /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-4/morph.tsv",
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-5.json /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-5/morph.tsv",
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-6.json /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-6/morph.tsv",
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-7.json /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-7/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-1.json /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-1/morph.tsv",
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-2.json /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-2/morph.tsv",
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-3.json /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-3/morph.tsv",
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-4.json /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-4/morph.tsv",
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-5.json /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-5/morph.tsv",
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-6.json /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-6/morph.tsv",
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-7.json /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-7/morph.tsv"
    ],
    "error": "",
    "exit": 0,
    "expected": 57465,
-   "found": 2198,
+   "found": 2221,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -35,111 +35,101 @@
    "parts": {
     "anabasis-1": {
      "checked": 9362,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-1.json /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-1/morph.tsv",
-     "date": "2026-12-28",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-1.json /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-1/morph.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 9362,
-     "key": "bba667549e50",
-     "log_sha": "5d9eca62f8a0",
-     "reused": "disk"
+     "key": "8b1607750b53",
+     "log_sha": "5d9eca62f8a0"
     },
     "anabasis-2": {
      "checked": 6792,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-2.json /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-2/morph.tsv",
-     "date": "2026-12-28",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-2.json /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-2/morph.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 6792,
-     "key": "2ba3908000f3",
-     "log_sha": "f15bba57ac1b",
-     "reused": "disk"
+     "key": "6cd8463cfd30",
+     "log_sha": "21ecbc6ce2a6"
     },
     "anabasis-3": {
      "checked": 6985,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-3.json /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-3/morph.tsv",
-     "confirmed": "2026-12-28T13:45:27",
-     "date": "2026-12-26",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-3.json /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-3/morph.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 6985,
-     "key": "cb8dc1215b42",
-     "log_sha": "120d217f58a6",
-     "reused": "confirmed"
+     "key": "3f33a53b6df2",
+     "log_sha": "f2b4fab4dc53"
     },
     "anabasis-4": {
      "checked": 8260,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-4.json /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-4/morph.tsv",
-     "confirmed": "2026-12-28T13:45:27",
-     "date": "2026-12-26",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-4.json /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-4/morph.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 8260,
-     "key": "2c6a14630ce6",
-     "log_sha": "014c656affcb",
-     "reused": "confirmed"
+     "key": "2e41ca828d93",
+     "log_sha": "11efe76afe8e"
     },
     "anabasis-5": {
      "checked": 8187,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-5.json /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-5/morph.tsv",
-     "date": "2026-12-28",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-5.json /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-5/morph.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 8187,
-     "key": "695af3b661f0",
-     "log_sha": "35dd3d0e09a8",
-     "reused": "disk"
+     "key": "2097798a7558",
+     "log_sha": "386333185c55"
     },
     "anabasis-6": {
      "checked": 6819,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-6.json /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-6/morph.tsv",
-     "confirmed": "2026-12-28T13:45:27",
-     "date": "2026-12-26",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-6.json /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-6/morph.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 6819,
-     "key": "0fe955d99573",
-     "log_sha": "c4de3fb08164",
-     "reused": "confirmed"
+     "key": "a414811d8332",
+     "log_sha": "41ab35d61d81"
     },
     "anabasis-7": {
      "checked": 11060,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-7.json /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-7/morph.tsv",
-     "date": "2026-12-28",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/anabasis-7.json /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-7/morph.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 11060,
-     "key": "ae402510cedb",
-     "log_sha": "fc7235ebfcdd",
-     "reused": "disk"
+     "key": "5066c3893f77",
+     "log_sha": "aba6decc9f2c"
     }
    },
    "program": "tools/morph_check.py",
    "program_sha": "513eea9446d2",
    "reports": {
     "anabasis-1": {
-     "path": "/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-1/morph.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-1/morph.tsv",
      "sha": "eb99fee12b97"
     },
     "anabasis-2": {
-     "path": "/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-2/morph.tsv",
-     "sha": "54c377047a90"
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-2/morph.tsv",
+     "sha": "1370de1d666d"
     },
     "anabasis-3": {
-     "path": "/tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-3/morph.tsv",
-     "sha": "d3ff613789c6"
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-3/morph.tsv",
+     "sha": "4c20247500f6"
     },
     "anabasis-4": {
-     "path": "/tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-4/morph.tsv",
-     "sha": "cd91de50b110"
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-4/morph.tsv",
+     "sha": "0e9b443cad0b"
     },
     "anabasis-5": {
-     "path": "/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-5/morph.tsv",
-     "sha": "e4e6b1649011"
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-5/morph.tsv",
+     "sha": "67d01678ca63"
     },
     "anabasis-6": {
-     "path": "/tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-6/morph.tsv",
-     "sha": "4df29e2fac3d"
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-6/morph.tsv",
+     "sha": "08e8ddd0a451"
     },
     "anabasis-7": {
-     "path": "/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-7/morph.tsv",
-     "sha": "d7728583d75d"
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-7/morph.tsv",
+     "sha": "52bc531f4c71"
     }
    },
-   "run_id": "ed297dae80fe",
+   "run_id": "ece8d70252db",
    "sources": {
     "morpheus:anabasis-1": {
      "sha": "6d7057ed1d8f"
@@ -167,13 +157,13 @@
   {
    "checked": 57465,
    "cmd": [
-    "LEMSIX_TEXTS=anabasis-1 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-1/lem.tsv && LEMSIX_TEXTS=anabasis-1 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-1/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-1/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-1/lem_flagged.tsv",
-    "LEMSIX_TEXTS=anabasis-2 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-2/lem.tsv && LEMSIX_TEXTS=anabasis-2 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-2/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-2/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-2/lem_flagged.tsv",
-    "LEMSIX_TEXTS=anabasis-3 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-3/lem.tsv && LEMSIX_TEXTS=anabasis-3 LEMSIX_COVERAGE=/tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-3/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-3/lem.tsv /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-3/lem_flagged.tsv",
-    "LEMSIX_TEXTS=anabasis-4 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-4/lem.tsv && LEMSIX_TEXTS=anabasis-4 LEMSIX_COVERAGE=/tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-4/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-4/lem.tsv /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-4/lem_flagged.tsv",
-    "LEMSIX_TEXTS=anabasis-5 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-5/lem.tsv && LEMSIX_TEXTS=anabasis-5 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-5/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-5/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-5/lem_flagged.tsv",
-    "LEMSIX_TEXTS=anabasis-6 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-6/lem.tsv && LEMSIX_TEXTS=anabasis-6 LEMSIX_COVERAGE=/tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-6/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-6/lem.tsv /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-6/lem_flagged.tsv",
-    "LEMSIX_TEXTS=anabasis-7 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-7/lem.tsv && LEMSIX_TEXTS=anabasis-7 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-7/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-7/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-7/lem_flagged.tsv"
+    "LEMSIX_TEXTS=anabasis-1 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-1/lem.tsv && LEMSIX_TEXTS=anabasis-1 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-1/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-1/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-1/lem_flagged.tsv",
+    "LEMSIX_TEXTS=anabasis-2 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-2/lem.tsv && LEMSIX_TEXTS=anabasis-2 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-2/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-2/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-2/lem_flagged.tsv",
+    "LEMSIX_TEXTS=anabasis-3 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-3/lem.tsv && LEMSIX_TEXTS=anabasis-3 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-3/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-3/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-3/lem_flagged.tsv",
+    "LEMSIX_TEXTS=anabasis-4 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-4/lem.tsv && LEMSIX_TEXTS=anabasis-4 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-4/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-4/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-4/lem_flagged.tsv",
+    "LEMSIX_TEXTS=anabasis-5 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-5/lem.tsv && LEMSIX_TEXTS=anabasis-5 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-5/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-5/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-5/lem_flagged.tsv",
+    "LEMSIX_TEXTS=anabasis-6 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-6/lem.tsv && LEMSIX_TEXTS=anabasis-6 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-6/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-6/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-6/lem_flagged.tsv",
+    "LEMSIX_TEXTS=anabasis-7 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-7/lem.tsv && LEMSIX_TEXTS=anabasis-7 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-7/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-7/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-7/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -187,111 +177,101 @@
    "parts": {
     "anabasis-1": {
      "checked": 9362,
-     "cmd": "LEMSIX_TEXTS=anabasis-1 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-1/lem.tsv && LEMSIX_TEXTS=anabasis-1 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-1/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-1/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-1/lem_flagged.tsv",
-     "date": "2026-12-28",
+     "cmd": "LEMSIX_TEXTS=anabasis-1 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-1/lem.tsv && LEMSIX_TEXTS=anabasis-1 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-1/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-1/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-1/lem_flagged.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 9362,
-     "key": "6441ae5f840e",
-     "log_sha": "02a335c8924a",
-     "reused": "disk"
+     "key": "8061ee38c3e8",
+     "log_sha": "1433ee5726f9"
     },
     "anabasis-2": {
      "checked": 6792,
-     "cmd": "LEMSIX_TEXTS=anabasis-2 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-2/lem.tsv && LEMSIX_TEXTS=anabasis-2 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-2/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-2/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-2/lem_flagged.tsv",
-     "date": "2026-12-28",
+     "cmd": "LEMSIX_TEXTS=anabasis-2 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-2/lem.tsv && LEMSIX_TEXTS=anabasis-2 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-2/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-2/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-2/lem_flagged.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 6792,
-     "key": "e8aa57f9385c",
-     "log_sha": "b5b6fd670116",
-     "reused": "disk"
+     "key": "1988d693dffa",
+     "log_sha": "d5bf119c3ef1"
     },
     "anabasis-3": {
      "checked": 6985,
-     "cmd": "LEMSIX_TEXTS=anabasis-3 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-3/lem.tsv && LEMSIX_TEXTS=anabasis-3 LEMSIX_COVERAGE=/tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-3/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-3/lem.tsv /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-3/lem_flagged.tsv",
-     "confirmed": "2026-12-28T13:45:27",
-     "date": "2026-12-26",
+     "cmd": "LEMSIX_TEXTS=anabasis-3 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-3/lem.tsv && LEMSIX_TEXTS=anabasis-3 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-3/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-3/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-3/lem_flagged.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 6985,
-     "key": "5275dc5d43ea",
-     "log_sha": "68a67e07ded0",
-     "reused": "confirmed"
+     "key": "c98b9864d9bd",
+     "log_sha": "12f29217f2f2"
     },
     "anabasis-4": {
      "checked": 8260,
-     "cmd": "LEMSIX_TEXTS=anabasis-4 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-4/lem.tsv && LEMSIX_TEXTS=anabasis-4 LEMSIX_COVERAGE=/tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-4/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-4/lem.tsv /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-4/lem_flagged.tsv",
-     "confirmed": "2026-12-28T13:45:27",
-     "date": "2026-12-26",
+     "cmd": "LEMSIX_TEXTS=anabasis-4 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-4/lem.tsv && LEMSIX_TEXTS=anabasis-4 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-4/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-4/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-4/lem_flagged.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 8260,
-     "key": "7806e7bc7a9f",
-     "log_sha": "61b309cfafd8",
-     "reused": "confirmed"
+     "key": "873a662f5eae",
+     "log_sha": "5d526e51fbf3"
     },
     "anabasis-5": {
      "checked": 8187,
-     "cmd": "LEMSIX_TEXTS=anabasis-5 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-5/lem.tsv && LEMSIX_TEXTS=anabasis-5 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-5/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-5/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-5/lem_flagged.tsv",
-     "date": "2026-12-28",
+     "cmd": "LEMSIX_TEXTS=anabasis-5 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-5/lem.tsv && LEMSIX_TEXTS=anabasis-5 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-5/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-5/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-5/lem_flagged.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 8187,
-     "key": "e7b3748f7fd7",
-     "log_sha": "70959101fd11",
-     "reused": "disk"
+     "key": "84b74a85be41",
+     "log_sha": "fd222b7c95d5"
     },
     "anabasis-6": {
      "checked": 6819,
-     "cmd": "LEMSIX_TEXTS=anabasis-6 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-6/lem.tsv && LEMSIX_TEXTS=anabasis-6 LEMSIX_COVERAGE=/tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-6/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-6/lem.tsv /tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-6/lem_flagged.tsv",
-     "confirmed": "2026-12-28T13:45:27",
-     "date": "2026-12-26",
+     "cmd": "LEMSIX_TEXTS=anabasis-6 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-6/lem.tsv && LEMSIX_TEXTS=anabasis-6 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-6/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-6/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-6/lem_flagged.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 6819,
-     "key": "13518a1f398a",
-     "log_sha": "98c76fadf3ea",
-     "reused": "confirmed"
+     "key": "3bb8b3cad169",
+     "log_sha": "ac7587b1f5f5"
     },
     "anabasis-7": {
      "checked": 11060,
-     "cmd": "LEMSIX_TEXTS=anabasis-7 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-7/lem.tsv && LEMSIX_TEXTS=anabasis-7 LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-7/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-7/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-7/lem_flagged.tsv",
-     "date": "2026-12-28",
+     "cmd": "LEMSIX_TEXTS=anabasis-7 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-7/lem.tsv && LEMSIX_TEXTS=anabasis-7 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-7/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-7/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-7/lem_flagged.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 11060,
-     "key": "f3fa440659dc",
-     "log_sha": "0cfc7d022c15",
-     "reused": "disk"
+     "key": "4e0c9fd736d5",
+     "log_sha": "39ecb12c31d1"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "4cfdb9b700de",
    "reports": {
     "anabasis-1": {
-     "path": "/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-1/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-1/lem_flagged.tsv",
      "sha": "fc77b9e8e232"
     },
     "anabasis-2": {
-     "path": "/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-2/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-2/lem_flagged.tsv",
      "sha": "41599a418dca"
     },
     "anabasis-3": {
-     "path": "/tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-3/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-3/lem_flagged.tsv",
      "sha": "2380a0efd605"
     },
     "anabasis-4": {
-     "path": "/tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-4/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-4/lem_flagged.tsv",
      "sha": "66297edd5fcb"
     },
     "anabasis-5": {
-     "path": "/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-5/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-5/lem_flagged.tsv",
      "sha": "3f8a779e159e"
     },
     "anabasis-6": {
-     "path": "/tmp/anagnosis_stages/16c7c637b118/anabasis/A06/anabasis-6/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-6/lem_flagged.tsv",
      "sha": "2ce8321e3dcd"
     },
     "anabasis-7": {
-     "path": "/tmp/anagnosis_stages/0437aadc1fa5/anabasis/A06/anabasis-7/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A06/anabasis-7/lem_flagged.tsv",
      "sha": "76bc30dc9993"
     }
    },
-   "run_id": "ed297dae80fe",
+   "run_id": "ece8d70252db",
    "sources": {
     "lemming_db:anabasis-1": {
      "sha": "f6e8355b6363"
@@ -338,13 +318,13 @@
    }
   }
  ],
- "run_id": "ed297dae80fe",
+ "run_id": "ece8d70252db",
  "snapshot": {
   "cards": {
    "1:1.1": "489c9c4190d9",
    "1:1.10": "bf26e4e636bb",
    "1:1.11": "2308fd7aad63",
-   "1:1.2": "1f81b8cca18e",
+   "1:1.2": "0d3ea99b24bf",
    "1:1.3": "a92abc39196b",
    "1:1.4": "66ce5ddaee20",
    "1:1.5": "1fef2a51820f",
@@ -445,7 +425,7 @@
    "1:5.13": "1e959804d8b5",
    "1:5.14": "810155d52772",
    "1:5.15": "a0296e0b3640",
-   "1:5.16": "294379d4c2ea",
+   "1:5.16": "435f857b5508",
    "1:5.17": "d48e20c9cc97",
    "1:5.2": "1e94a254af44",
    "1:5.3": "f6640951c0c0",
@@ -471,7 +451,7 @@
    "1:7.11": "b23c630ec086",
    "1:7.12": "1827958a2946",
    "1:7.13": "947d9ce41194",
-   "1:7.14": "4b205541ab4b",
+   "1:7.14": "4de7324fedd2",
    "1:7.15": "1507e07e39cd",
    "1:7.16": "3e226b1cd361",
    "1:7.17": "4abb570a4866",
@@ -551,7 +531,7 @@
    "2:1.11": "f27990fbee00",
    "2:1.12": "d4139add3fcb",
    "2:1.13": "c256a3d79fde",
-   "2:1.14": "50ec03a7aaa9",
+   "2:1.14": "24c514c0235e",
    "2:1.15": "d4714db51005",
    "2:1.16": "9c3d5b52a404",
    "2:1.17": "5e81842aa750",
@@ -585,7 +565,7 @@
    "2:2.21": "78992c012c29",
    "2:2.3": "80866ffc6557",
    "2:2.4": "654df0f6567c",
-   "2:2.5": "b61e47e566d1",
+   "2:2.5": "4fa26711fd81",
    "2:2.6": "6b75cbfca576",
    "2:2.7": "46e3e1659369",
    "2:2.8": "e0d656181290",
@@ -661,7 +641,7 @@
    "2:5.2": "c11c748d87c2",
    "2:5.20": "7ab833580c1a",
    "2:5.21": "4a07110fbd5c",
-   "2:5.22": "f88825364a45",
+   "2:5.22": "2b307854854e",
    "2:5.23": "a5f55d65853f",
    "2:5.24": "b316a8227e4f",
    "2:5.25": "4dd3f1fb8eb2",
@@ -679,7 +659,7 @@
    "2:5.36": "206c148c24ab",
    "2:5.37": "edd8836d0304",
    "2:5.38": "1012a85962bc",
-   "2:5.39": "6f16e93ec152",
+   "2:5.39": "6c989eb65afc",
    "2:5.4": "116c72579206",
    "2:5.40": "f45ee137321a",
    "2:5.41": "8a33b058d8cd",
@@ -690,7 +670,7 @@
    "2:5.8": "8637695b23e4",
    "2:5.9": "20bfaa850373",
    "2:6.1": "04036df9ffa2",
-   "2:6.10": "59f3418f7175",
+   "2:6.10": "2579805d7874",
    "2:6.11": "dfdaaf5db18b",
    "2:6.12": "2e1578196f54",
    "2:6.13": "cf24a7ea82b8",
@@ -735,7 +715,7 @@
    "3:1.21": "c9fd7e20e54b",
    "3:1.22": "47cac32b7f44",
    "3:1.23": "e2ec78259b2f",
-   "3:1.24": "2559d925f341",
+   "3:1.24": "eb26ee461a80",
    "3:1.25": "36b10dc118bf",
    "3:1.26": "a6ec6d77dd52",
    "3:1.27": "ed9932eef206",
@@ -750,23 +730,23 @@
    "3:1.35": "5190f34d8705",
    "3:1.36": "62cb52dadc56",
    "3:1.37": "b39e426d6f91",
-   "3:1.38": "35fd4d7296b2",
-   "3:1.39": "ea81fae96894",
+   "3:1.38": "dfd8e2abbb05",
+   "3:1.39": "34eefa3d9c5e",
    "3:1.4": "71ee4f3072e1",
-   "3:1.40": "42595da14f85",
+   "3:1.40": "838fc7827dc6",
    "3:1.41": "681ee61c584c",
    "3:1.42": "91f7faf35b76",
    "3:1.43": "6e777a6f9752",
    "3:1.44": "85334d109ee3",
    "3:1.45": "83b76746cc97",
-   "3:1.46": "622f3af79eed",
+   "3:1.46": "8bfbff1d50e0",
    "3:1.47": "64fe545da30d",
-   "3:1.5": "e1718644e85d",
+   "3:1.5": "e511883d3e2a",
    "3:1.6": "cf8b707ea971",
    "3:1.7": "2bb43d8f2528",
    "3:1.8": "febcd6dc9169",
    "3:1.9": "63f074dcec6b",
-   "3:2.1": "be867758dd16",
+   "3:2.1": "d46a5a3d41c3",
    "3:2.10": "07dc1efb3eb0",
    "3:2.11": "e39a6ba94c70",
    "3:2.12": "bebb71fdac5a",
@@ -787,7 +767,7 @@
    "3:2.26": "473574ad8061",
    "3:2.27": "f809b80ca799",
    "3:2.28": "6849ed8e30ee",
-   "3:2.29": "10bc8cf45d6c",
+   "3:2.29": "93ab9384b9ab",
    "3:2.3": "710424fed41f",
    "3:2.30": "cfc9645fed88",
    "3:2.31": "a2fc7c85c275",
@@ -799,10 +779,10 @@
    "3:2.37": "d3374956fcd4",
    "3:2.38": "987862b10884",
    "3:2.39": "938230aecbce",
-   "3:2.4": "48df2273a2cb",
+   "3:2.4": "3a3be4309e8e",
    "3:2.5": "f377eeb01e1f",
    "3:2.6": "4cc56b802135",
-   "3:2.7": "1646aebe0a65",
+   "3:2.7": "e1008e44e72a",
    "3:2.8": "24b505ed6eca",
    "3:2.9": "eeb6500a9338",
    "3:3.1": "c6f78028d9d1",
@@ -924,7 +904,7 @@
    "4:2.10": "094c214da9f0",
    "4:2.11": "1c33350a7848",
    "4:2.12": "4eaecd7321b9",
-   "4:2.13": "f3d936d4db16",
+   "4:2.13": "52a6d5cc5d56",
    "4:2.14": "f097ecb590a6",
    "4:2.15": "ef56bdad663d",
    "4:2.16": "80ae1d3fd731",
@@ -1065,7 +1045,7 @@
    "4:6.5": "0dbd9a249547",
    "4:6.6": "8debd941fb76",
    "4:6.7": "7f17a1aa2798",
-   "4:6.8": "a2e25ce25dfb",
+   "4:6.8": "6e5706404354",
    "4:6.9": "7a3d3c19062d",
    "4:7.1": "b4a837ca0065",
    "4:7.10": "1d23952b9134",
@@ -1081,14 +1061,14 @@
    "4:7.2": "6caf7006a987",
    "4:7.20": "0775da72f744",
    "4:7.21": "0702fa8bd463",
-   "4:7.22": "ddfe40be5f67",
+   "4:7.22": "8c45ce91600f",
    "4:7.23": "6107a393308e",
    "4:7.24": "f27703f9b17e",
    "4:7.25": "64b602dac079",
    "4:7.26": "379a251c2c2f",
    "4:7.27": "380ca9bd81ae",
    "4:7.3": "05726d835e94",
-   "4:7.4": "691e956490ba",
+   "4:7.4": "f82139d2a312",
    "4:7.5": "d7a0a123716e",
    "4:7.6": "2eb4b875d27d",
    "4:7.7": "bf24e7e5bc95",
@@ -1243,7 +1223,7 @@
    "5:5.7": "066806c93359",
    "5:5.8": "9ac7c417c362",
    "5:5.9": "c3625c65cee4",
-   "5:6.1": "cd8aa2fbbfd9",
+   "5:6.1": "4f981ed95406",
    "5:6.10": "38678c1f368f",
    "5:6.11": "a8d567c5f862",
    "5:6.12": "b5496929fd84",
@@ -1490,11 +1470,11 @@
    "6:6.18": "b821402c1776",
    "6:6.19": "1a331a7aba23",
    "6:6.2": "1016f2941881",
-   "6:6.20": "2683a1aa3bae",
+   "6:6.20": "9474137f46fd",
    "6:6.21": "0229df636b04",
    "6:6.22": "0b4958044a95",
    "6:6.23": "c6da483cb6c2",
-   "6:6.24": "2a0975db6cf8",
+   "6:6.24": "dd020d7f2868",
    "6:6.25": "d4e9a5de8342",
    "6:6.26": "64aaf47cfe36",
    "6:6.27": "27367798ab4d",
@@ -1602,7 +1582,7 @@
    "7:3.13": "42d72953010c",
    "7:3.14": "f8451afde036",
    "7:3.15": "decf3df7a114",
-   "7:3.16": "f1b5b9aba992",
+   "7:3.16": "b4b3d89e0201",
    "7:3.17": "54cdd3ca7003",
    "7:3.18": "8608787d3f03",
    "7:3.19": "d13c309aba6e",
@@ -1717,7 +1697,7 @@
    "7:6.38": "40bf70bfd873",
    "7:6.39": "784e8b9afef6",
    "7:6.4": "884afe7054e4",
-   "7:6.40": "9eec0579a393",
+   "7:6.40": "c0d3759a9c9b",
    "7:6.41": "f3995126205e",
    "7:6.42": "1ad07ab5a946",
    "7:6.43": "94e64cf9fa4e",
@@ -1736,7 +1716,7 @@
    "7:7.15": "fbfc79512c76",
    "7:7.16": "5d95d3b3084b",
    "7:7.17": "0b1432ba15ae",
-   "7:7.18": "67b79023b79e",
+   "7:7.18": "16765c293a6d",
    "7:7.19": "5af1b3dd9511",
    "7:7.2": "4f52bd5bf2ae",
    "7:7.20": "6bf8ca48250b",

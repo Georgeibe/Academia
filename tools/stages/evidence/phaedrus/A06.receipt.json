@@ -1,21 +1,21 @@
 {
- "commit": "680a8103",
+ "commit": "bb96ff82",
  "data": {
-  "phaedrus.json": "79cf9906b1cf"
+  "phaedrus.json": "5f1b22c305f3"
  },
- "date": "2026-12-28",
- "items_sha": "030c6882628f",
+ "date": "2026-12-29",
+ "items_sha": "abca17af1740",
  "mode": "delta",
  "producers": [
   {
    "checked": 16742,
    "cmd": [
-    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/morph.tsv"
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/morph.tsv"
    ],
    "error": "",
    "exit": 0,
    "expected": 16742,
-   "found": 712,
+   "found": 714,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -23,24 +23,23 @@
    "parts": {
     "phaedrus": {
      "checked": 16742,
-     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/morph.tsv",
-     "date": "2026-12-28",
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedrus.json /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/morph.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 16742,
-     "key": "2b4ba781c840",
-     "log_sha": "fd4a5fbf83de",
-     "reused": "disk"
+     "key": "3525cd34e2cf",
+     "log_sha": "05f846c209e5"
     }
    },
    "program": "tools/morph_check.py",
    "program_sha": "513eea9446d2",
    "reports": {
     "phaedrus": {
-     "path": "/tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/morph.tsv",
-     "sha": "b1d1587adb8c"
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/morph.tsv",
+     "sha": "89e3d9b3f9a8"
     }
    },
-   "run_id": "e1c2fc348c21",
+   "run_id": "813c55af5b63",
    "sources": {
     "morpheus": {
      "sha": "6d7057ed1d8f"
@@ -50,7 +49,7 @@
   {
    "checked": 16742,
    "cmd": [
-    "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem_flagged.tsv"
+    "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem_flagged.tsv"
    ],
    "error": "",
    "exit": 0,
@@ -64,24 +63,23 @@
    "parts": {
     "phaedrus": {
      "checked": 16742,
-     "cmd": "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem_flagged.tsv",
-     "date": "2026-12-28",
+     "cmd": "LEMSIX_TEXTS=phaedrus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem.tsv && LEMSIX_TEXTS=phaedrus LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem_flagged.tsv",
+     "date": "2026-12-29",
      "exit": 0,
      "expected": 16742,
-     "key": "3bc88660ba88",
-     "log_sha": "c0d59cb186f1",
-     "reused": "disk"
+     "key": "5ecd587a0417",
+     "log_sha": "35d4e451b0f5"
     }
    },
    "program": "tools/eval/lemming_six.py",
    "program_sha": "4cfdb9b700de",
    "reports": {
     "phaedrus": {
-     "path": "/tmp/anagnosis_stages/0437aadc1fa5/phaedrus/A06/phaedrus/lem_flagged.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A06/phaedrus/lem_flagged.tsv",
      "sha": "57219f9125fa"
     }
    },
-   "run_id": "e1c2fc348c21",
+   "run_id": "813c55af5b63",
    "sources": {
     "lemming_db": {
      "sha": "f6e8355b6363"
@@ -92,7 +90,7 @@
    }
   }
  ],
- "run_id": "e1c2fc348c21",
+ "run_id": "813c55af5b63",
  "snapshot": {
   "cards": {
    "227.1": "d4e5c60430d5",
@@ -107,10 +105,10 @@
    "229.1": "8691ab6369c6",
    "229.2": "49c09132179e",
    "229.3": "29c54e4c29bd",
-   "229.4": "abaebbb32dde",
+   "229.4": "d9e6fec4265b",
    "229.5": "2db43e24862e",
    "230.1": "0569f027edd7",
-   "230.2": "db353b356656",
+   "230.2": "88f6c6170834",
    "230.3": "e2df1efe0430",
    "230.4": "7ed3be31132e",
    "230.5": "a7dd79b97d59",
@@ -147,7 +145,7 @@
    "237.1": "9845ee971393",
    "237.2": "562fdfba39b7",
    "237.3": "d7a1d4bacdbc",
-   "237.4": "6e7d620b7c01",
+   "237.4": "6253ff7fa65c",
    "237.5": "b12a49a95dbd",
    "238.1": "04f81a9d2262",
    "238.2": "f56da3512d20",
@@ -264,8 +262,8 @@
    "260.3": "dd1ebf03345c",
    "260.4": "3c07cfd3d2de",
    "260.5": "b0125a184a84",
-   "261.1": "e609e0e0ae08",
-   "261.2": "01384145ef77",
+   "261.1": "c8e09c77edd7",
+   "261.2": "c0a860678195",
    "261.3": "aa83fd64afcc",
    "261.4": "7dbb0040bdf0",
    "261.5": "769d946edd36",
@@ -314,7 +312,7 @@
    "270.4": "9904bc8542ca",
    "270.5": "db300a3c77e1",
    "271.1": "e3dcd4dabf1b",
-   "271.2": "dc98dba05fe0",
+   "271.2": "79d835620abc",
    "271.3": "d90595e002d0",
    "271.4": "58cbcd30cef7",
    "271.5": "c89bd7af64c6",
@@ -324,11 +322,11 @@
    "272.4": "d6e16d27bbe6",
    "272.5": "417504a49345",
    "273.1": "65986c5fb1b9",
-   "273.2": "5f52f8798fd1",
+   "273.2": "027c24afb574",
    "273.3": "745da8c663e1",
    "273.4": "2abfff248dc7",
    "273.5": "a8ab5ca37d38",
-   "274.1": "c15d4eb0c924",
+   "274.1": "e7f70992a1c6",
    "274.2": "92ee856adfbb",
    "274.3": "98f72b56d67a",
    "274.4": "c9a194f144f5",

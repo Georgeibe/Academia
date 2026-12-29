@@ -1,10 +1,10 @@
 {
- "commit": "e8dca9c0",
+ "commit": "bb96ff82",
  "data": {
-  "phaedrus.json": "c8080902b922"
+  "phaedrus.json": "5f1b22c305f3"
  },
- "date": "2026-12-28",
- "items_sha": "2f3ba1abcf22",
+ "date": "2026-12-29",
+ "items_sha": "c35794135955",
  "mode": "delta",
  "producers": [
   {
@@ -15,22 +15,22 @@
    "error": "",
    "exit": 0,
    "expected": 2197,
-   "found": 298,
+   "found": 297,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
    "program_sha": "7d199232473b",
    "reports": {
     "phaedrus": {
-     "path": "/tmp/anagnosis_stages/cc19da2073e3/phaedrus/A08/phaedrus/new_lemmas.tsv",
-     "sha": "d672fbdf6543"
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/phaedrus/A08/phaedrus/new_lemmas.tsv",
+     "sha": "fe37d7d774eb"
     }
    },
-   "run_id": "419f3ccb4196",
+   "run_id": "03d6acf47584",
    "sources": {}
   }
  ],
- "run_id": "419f3ccb4196",
+ "run_id": "03d6acf47584",
  "snapshot": {
   "lemmas": {
    "Αἰγύπτιος": "b3b2d7f14151",
@@ -39,6 +39,7 @@
    "Βυζάντιος": "a31656e041bf",
    "Γανυμήδης": "87b094c471e8",
    "Γοργίας": "d70e2ab3cc56",
+   "Γοργώ": "c81c77a5e2e7",
    "Γοργών": "3c87fe7910b7",
    "Δίκη": "07b1e2d8b96d",
    "Δαρεῖος": "472294ae3a0c",

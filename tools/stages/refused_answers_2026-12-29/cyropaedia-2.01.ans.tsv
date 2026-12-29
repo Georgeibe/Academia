@@ -1,0 +1,22 @@
+F1	OK	μέγεθος … ὥστε ἱκανὰς εἶναι: the noun whose degree has the result
+F2	OK	ἦσαν belongs to ὅσοι ταξίαρχοι
+F3	OK	predicative with τὸν λοχαγόν "placed him first"
+F4	OK	ἀκούετε λοιδορουμένου: genitive of the person left out
+F5	OK	οὕτως εὐθεράπευτοι ὥστ’ εἶναι: the adjective governs
+F6	OK	rule 14: the adjective, not εἰσίν
+F7	OK	τί ἄλλο (βουλόμενοι), beside ποιεῖν ἐθέλοντες
+F8	OK	goes with τί, accusative
+F9	OK	τοὺς τοιούτους οἷον οὗτος λέγει: the man he speaks of
+F10	OK	subject of πληγήσεσθαι "whatever I thought would be struck"; the likelier
+F11	OK	the company told to come up, subject of παράγειν; the likelier
+F12	OK	οὐδέν τι ὑβρισμένῃ: rule 16
+2.10	mark prin: πρὶν ← εἰσί @ εἰδέναι	FIX				wrong governor: πρὶν limits πείθονται (πρὶν εἰδέναι … πρότερον πείθονται)
+2.10	mark+ prin: πρὶν ← πείθονται @ εἰδέναι	FIX				πρὶν εἰδέναι … πρότερον πείθονται
+2.11	mark aci: τούτους ἀληθῆ ← οἴει @ λέγειν	FIX				ἀληθῆ belongs to the object ταῦτα, not to the subject
+2.11	mark+ aci: τούτους ← οἴει @ λέγειν	FIX				only τούτους is the subject of λέγειν
+2.23	πειθόμενον	FIX		verb: present middle/passive participle, accusative singular neuter		agrees with τὸ στράτευμα, beside ἐνεργὸν
+3.10	mark+ aci: ὅ#1 τι#1 ← ᾤμην @ πληγήσεσθαι	FIX				ὅ is now S: the accusative subject of πληγήσεσθαι after ᾤμην
+3.21	τρίτον#1	FIX			S	τὸν ὕστερον λόχον … καὶ τὸν τρίτον: same subject of παράγειν as λόχον, now S
+3.21	τέταρτον#1	FIX			S	joined to λόχον (S) by καί: subject of παράγειν
+3.21	mark+ aci: ὕστερον λόχον#1 τρίτον#1 τέταρτον#1 ← παραγγέλλοντα @ παράγειν	FIX				λόχον is now S; παραγγέλλω + accusative and infinitive (rule 14)
+END	9	6eaf1b

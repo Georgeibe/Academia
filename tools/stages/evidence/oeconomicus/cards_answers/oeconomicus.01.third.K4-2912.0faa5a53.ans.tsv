@@ -1,0 +1,15 @@
+F1	OK	subject, ὅ τι predicate, as in the first ὅ τι ἔργον
+F2	FIX	governor πόρρω right, but the word χρήματα#1 is too many: hoste_inf names ὥστε alone (rule 14)
+F3	OK	rightly out: governor is πόρρω
+F4	OK	ἀργύριον subject of passive ἀπωθείσθω
+F5	OK	with ἕν, "some one thing"
+F6	OK	εἴθ’ ὁ ἀνὴρ εἴθ’ ἡ γυνή
+F7	OK	εἴθ’ ὁ ἀνὴρ εἴθ’ ἡ γυνή
+F8	OK	εἴθ’ ὁ ἀνὴρ εἴθ’ ἡ γυνή
+F9	OK	εἴθ’ ὁ ἀνὴρ εἴθ’ ἡ γυνή
+F10	OK	with ὁπόσον, of τὸν σῖτον (αὐτόν): masculine
+F11	OK	τοιαῦτα … ὥστε: the word whose kind has the result
+F12	OK	rightly out: governor is τοιαῦτα
+1.14	mark hoste_inf: ὥστε#1 χρήματα#1	FIX				χρήματα#1 is too many: the mark should be hoste_inf: ὥστε#1 ← πόρρω @ εἶναι#1 (rule 14)
+7.27	mark art_inf: τὸ#1 δεῖ	FIX				δεῖ is too many: finite verb of the relative clause ὧν δεῖ, no part of τὸ ἐγκρατεῖς εἶναι; the mark should be art_inf: τὸ#1 @ εἶναι
+END	6	7c6514
