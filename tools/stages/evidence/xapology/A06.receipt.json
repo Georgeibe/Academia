@@ -1,4 +1,132 @@
 {
- "blocked": "source lemming_db is not the pinned version for xapology (f6e8355b6363 \u2260 8c2d65794591); accept it deliberately with \"stages.py pin lemming_db xapology\"",
- "date": "2026-12-29"
+ "commit": "3e01d87e",
+ "data": {
+  "xapology.json": "4f2332323e6a"
+ },
+ "date": "2026-12-29",
+ "items_sha": "e678609051d4",
+ "mode": "delta",
+ "producers": [
+  {
+   "checked": 2029,
+   "cmd": [
+    "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/xapology.json /tmp/anagnosis_stages/b00cd500f0e3/xapology/A06/xapology/morph.tsv"
+   ],
+   "error": "",
+   "exit": 0,
+   "expected": 2029,
+   "found": 140,
+   "imports": {
+    "tools/morph_check.py": "513eea9446d2"
+   },
+   "name": "morpheus",
+   "parts": {
+    "xapology": {
+     "checked": 2029,
+     "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/xapology.json /tmp/anagnosis_stages/b00cd500f0e3/xapology/A06/xapology/morph.tsv",
+     "date": "2026-12-29",
+     "exit": 0,
+     "expected": 2029,
+     "key": "cff9a869a1f4",
+     "log_sha": "1c3b6eef70e3"
+    }
+   },
+   "program": "tools/morph_check.py",
+   "program_sha": "513eea9446d2",
+   "reports": {
+    "xapology": {
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/xapology/A06/xapology/morph.tsv",
+     "sha": "f1529c579361"
+    }
+   },
+   "run_id": "5e4f710d9ed7",
+   "sources": {
+    "morpheus": {
+     "sha": "6d7057ed1d8f"
+    }
+   }
+  },
+  {
+   "checked": 2029,
+   "cmd": [
+    "LEMSIX_TEXTS=xapology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/xapology/A06/xapology/lem.tsv && LEMSIX_TEXTS=xapology LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/xapology/A06/xapology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/xapology/A06/xapology/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/xapology/A06/xapology/lem_flagged.tsv"
+   ],
+   "error": "",
+   "exit": 0,
+   "expected": 2029,
+   "found": 51,
+   "imports": {
+    "tools/eval/lemming_six.py": "4cfdb9b700de",
+    "tools/safe_store.py": "41f46c54b504"
+   },
+   "name": "lemming",
+   "parts": {
+    "xapology": {
+     "checked": 2029,
+     "cmd": "LEMSIX_TEXTS=xapology LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/xapology/A06/xapology/lem.tsv && LEMSIX_TEXTS=xapology LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/xapology/A06/xapology/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/xapology/A06/xapology/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/xapology/A06/xapology/lem_flagged.tsv",
+     "date": "2026-12-29",
+     "exit": 0,
+     "expected": 2029,
+     "key": "9233e42e950b",
+     "log_sha": "475fb6128c65"
+    }
+   },
+   "program": "tools/eval/lemming_six.py",
+   "program_sha": "4cfdb9b700de",
+   "reports": {
+    "xapology": {
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/xapology/A06/xapology/lem_flagged.tsv",
+     "sha": "01f8f7cebfdc"
+    }
+   },
+   "run_id": "5e4f710d9ed7",
+   "sources": {
+    "lemming_db": {
+     "sha": "f6e8355b6363"
+    },
+    "morpheus": {
+     "sha": "6d7057ed1d8f"
+    }
+   }
+  }
+ ],
+ "run_id": "5e4f710d9ed7",
+ "snapshot": {
+  "cards": {
+   "1.1": "1f7d086cc26e",
+   "1.10": "097a2b5587b2",
+   "1.11": "777692c1437f",
+   "1.12": "eff085ad89fa",
+   "1.13": "3e8f82c6085f",
+   "1.14": "eb1d44701c12",
+   "1.15": "668c202531f1",
+   "1.16": "c09d28b56cc9",
+   "1.17": "82a1b0f6b2dd",
+   "1.18": "de81ab75505d",
+   "1.19": "2f434abffb0f",
+   "1.2": "27e1cddbd651",
+   "1.20": "5d42a0c0dc1b",
+   "1.21": "ad1985d04357",
+   "1.22": "3b52602614a6",
+   "1.23": "a59224bbbcd1",
+   "1.24": "a37c9b847db8",
+   "1.25": "2a8e2029ee42",
+   "1.26": "4082c4376a8f",
+   "1.27": "65136d892417",
+   "1.28": "21425317e23d",
+   "1.29": "012cee630668",
+   "1.3": "19ad41622998",
+   "1.30": "d8c19eada3d4",
+   "1.31": "0a691978da24",
+   "1.32": "4970f922f650",
+   "1.33": "407ea0f37589",
+   "1.34": "0b365cc532df",
+   "1.4": "c681c66541f0",
+   "1.5": "16c336b0740c",
+   "1.6": "07bc31f86409",
+   "1.7": "67022791b4bb",
+   "1.8": "cc106d956fb8",
+   "1.9": "617d2fd9ad73"
+  }
+ }
 }
