@@ -1,20 +1,20 @@
 {
- "commit": "49db4222",
+ "commit": "bacf6373",
  "data": {
-  "gorgias.json": "4289e312011a"
+  "gorgias.json": "7b6cc16d3d56"
  },
- "date": "2026-12-27",
- "items_sha": "489a8684bc06",
+ "date": "2026-12-29",
+ "items_sha": "952f7bd3c678",
  "mode": "delta",
  "producers": [
   {
-   "checked": 1833,
+   "checked": 1834,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 1833,
+   "expected": 1834,
    "found": 141,
    "name": "new_lemmas",
    "parts": {},
@@ -22,15 +22,15 @@
    "program_sha": "7d199232473b",
    "reports": {
     "gorgias": {
-     "path": "/tmp/anagnosis_stages/6ad62af16de8/gorgias/A08/gorgias/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/gorgias/A08/gorgias/new_lemmas.tsv",
      "sha": "68d9b204d6ac"
     }
    },
-   "run_id": "cff3f32b0e5d",
+   "run_id": "9a741b126a53",
    "sources": {}
   }
  ],
- "run_id": "cff3f32b0e5d",
+ "run_id": "9a741b126a53",
  "snapshot": {
   "lemmas": {
    "G": "a5c48b47bedd",
@@ -1870,6 +1870,7 @@
    "ὅς": "eed513ded653",
    "ὅσιος": "7859d8ee8d30",
    "ὅσος": "15de7f87716a",
+   "ὅσπερ": "510f6222acae",
    "ὅστις": "957ca8b18833",
    "ὅταν": "62a58e40b69d",
    "ὅτε": "c998f072997a",

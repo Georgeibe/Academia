@@ -1,6 +1,7 @@
 == builtin provenance: ok (22752 objects)
-== python3 tools/test_provenance.py: exit 0 (run of 2026-12-29 04:37:16, no file changed since)
-441461 words read in their sentence by two AI readers (proof kept, cards unchanged since)
-19900 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status
-provenance: selector cases and 2597 token_fixes lines with #n / previous word; FAIL: 0
+== python3 tools/test_provenance.py: exit 1
+442479 words read in their sentence by two AI readers (proof kept, cards unchanged since)
+20522 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status
+FAIL gorgias: reading by AI shown for 0 words without proof, not shown for 60 (rerun tools/provenance.py)
+provenance: selector cases and 2684 token_fixes lines with #n / previous word; FAIL: 1
 

@@ -1,20 +1,20 @@
 {
- "commit": "bb96ff82",
+ "commit": "bacf6373",
  "data": {
-  "anabasis-1.json": "bec92fc2cf08",
-  "anabasis-2.json": "f0a65a882b08",
-  "anabasis-3.json": "5eced228e2d7",
-  "anabasis-4.json": "6c8edb3c43bc",
-  "anabasis-5.json": "80a81824f823",
-  "anabasis-6.json": "e8b42478f9af",
-  "anabasis-7.json": "8e059c0594ad"
+  "anabasis-1.json": "90907b8b9b25",
+  "anabasis-2.json": "517d555e314c",
+  "anabasis-3.json": "4225070fbb49",
+  "anabasis-4.json": "dc9f459bea10",
+  "anabasis-5.json": "6ef64acd26a8",
+  "anabasis-6.json": "9db1c0de6da6",
+  "anabasis-7.json": "f29f6c9ddf58"
  },
  "date": "2026-12-29",
- "items_sha": "825337af0b2a",
+ "items_sha": "fd3214c13ee2",
  "mode": "full",
  "producers": [
   {
-   "checked": 8938,
+   "checked": 8940,
    "cmd": [
     "new_lemmas",
     "new_lemmas",
@@ -26,8 +26,8 @@
    ],
    "error": "",
    "exit": 0,
-   "expected": 8938,
-   "found": 673,
+   "expected": 8940,
+   "found": 672,
    "name": "new_lemmas",
    "parts": {},
    "program": "tools/stages.py:new_lemmas",
@@ -35,7 +35,7 @@
    "reports": {
     "anabasis-1": {
      "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A08/anabasis-1/new_lemmas.tsv",
-     "sha": "2960d42a2d87"
+     "sha": "20b78c719ae8"
     },
     "anabasis-2": {
      "path": "/tmp/anagnosis_stages/b00cd500f0e3/anabasis/A08/anabasis-2/new_lemmas.tsv",
@@ -62,11 +62,11 @@
      "sha": "92764b8cb1c1"
     }
    },
-   "run_id": "18d553b8ab07",
+   "run_id": "7d59022c2c7f",
    "sources": {}
   }
  ],
- "run_id": "18d553b8ab07",
+ "run_id": "7d59022c2c7f",
  "snapshot": {
   "lemmas": {
    "1:Αἰγύπτιος": "b3b2d7f14151",
@@ -6499,6 +6499,7 @@
    "5:ὅς": "eed513ded653",
    "5:ὅσιος": "7859d8ee8d30",
    "5:ὅσος": "15de7f87716a",
+   "5:ὅσπερ": "510f6222acae",
    "5:ὅστις": "957ca8b18833",
    "5:ὅταν": "62a58e40b69d",
    "5:ὅτε": "c998f072997a",
@@ -7680,6 +7681,7 @@
    "6:ὅς": "eed513ded653",
    "6:ὅσος": "15de7f87716a",
    "6:ὅσοσπερ": "de4eb256e8a9",
+   "6:ὅσπερ": "510f6222acae",
    "6:ὅστε": "b1902b2b5505",
    "6:ὅστις": "957ca8b18833",
    "6:ὅταν": "62a58e40b69d",

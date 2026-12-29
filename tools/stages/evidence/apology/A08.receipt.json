@@ -1,20 +1,20 @@
 {
- "commit": "1e88f6e5",
+ "commit": "bacf6373",
  "data": {
-  "apology.json": "fb7908508303"
+  "apology.json": "0b167aff20c9"
  },
- "date": "2026-12-25",
- "items_sha": "92d2fa4bfa08",
+ "date": "2026-12-29",
+ "items_sha": "c4c65d1a5a87",
  "mode": "delta",
  "producers": [
   {
-   "checked": 1060,
+   "checked": 1061,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 1060,
+   "expected": 1061,
    "found": 49,
    "name": "new_lemmas",
    "parts": {},
@@ -22,15 +22,15 @@
    "program_sha": "7d199232473b",
    "reports": {
     "apology": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/apology/A08/apology/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/apology/A08/apology/new_lemmas.tsv",
      "sha": "5bb24c34bd27"
     }
    },
-   "run_id": "453923ab2fe8",
+   "run_id": "e504f36dd952",
    "sources": {}
   }
  ],
- "run_id": "453923ab2fe8",
+ "run_id": "e504f36dd952",
  "snapshot": {
   "lemmas": {
    "Αἰακός": "5b3a085cc7ab",
@@ -1073,6 +1073,7 @@
    "ὅς": "eed513ded653",
    "ὅσιος": "7859d8ee8d30",
    "ὅσος": "15de7f87716a",
+   "ὅσπερ": "510f6222acae",
    "ὅστε": "b1902b2b5505",
    "ὅστις": "957ca8b18833",
    "ὅταν": "62a58e40b69d",

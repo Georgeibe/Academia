@@ -1,20 +1,20 @@
 {
- "commit": "49db4222",
+ "commit": "bacf6373",
  "data": {
-  "charmides.json": "bb3c15d5ef50"
+  "charmides.json": "e6ca28dfa280"
  },
- "date": "2026-12-27",
- "items_sha": "809490ec5843",
+ "date": "2026-12-29",
+ "items_sha": "7a1614120d0f",
  "mode": "delta",
  "producers": [
   {
-   "checked": 878,
+   "checked": 879,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 878,
+   "expected": 879,
    "found": 35,
    "name": "new_lemmas",
    "parts": {},
@@ -22,15 +22,15 @@
    "program_sha": "7d199232473b",
    "reports": {
     "charmides": {
-     "path": "/tmp/anagnosis_stages/6ad62af16de8/charmides/A08/charmides/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/charmides/A08/charmides/new_lemmas.tsv",
      "sha": "1404cf5d9780"
     }
    },
-   "run_id": "db26fee08948",
+   "run_id": "512c96a5aac5",
    "sources": {}
   }
  ],
- "run_id": "db26fee08948",
+ "run_id": "512c96a5aac5",
  "snapshot": {
   "lemmas": {
    "·ἐπεί": "7e9cb107b7cc",
@@ -905,6 +905,7 @@
    "ὅπῃ": "c240c554d881",
    "ὅς": "eed513ded653",
    "ὅσος": "15de7f87716a",
+   "ὅσπερ": "510f6222acae",
    "ὅστις": "957ca8b18833",
    "ὅταν": "62a58e40b69d",
    "ὅτι": "2c5bdfad5860",

@@ -1,20 +1,20 @@
 {
- "commit": "49db4222",
+ "commit": "bacf6373",
  "data": {
-  "crito.json": "6774139d3c35"
+  "crito.json": "fe6d244a4f8c"
  },
- "date": "2026-12-27",
+ "date": "2026-12-29",
  "items_sha": "29d2248390fa",
  "mode": "full",
  "producers": [
   {
-   "checked": 676,
+   "checked": 677,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 676,
+   "expected": 677,
    "found": 28,
    "name": "new_lemmas",
    "parts": {},
@@ -22,15 +22,15 @@
    "program_sha": "7d199232473b",
    "reports": {
     "crito": {
-     "path": "/tmp/anagnosis_stages/6ad62af16de8/crito/A08/crito/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/crito/A08/crito/new_lemmas.tsv",
      "sha": "5d9992cdbb72"
     }
    },
-   "run_id": "ce61395625f7",
+   "run_id": "a592511591ef",
    "sources": {}
   }
  ],
- "run_id": "ce61395625f7",
+ "run_id": "a592511591ef",
  "snapshot": {
   "lemmas": {
    "Δῆλος": "f9c95b698379",
@@ -699,6 +699,7 @@
    "ὅς": "eed513ded653",
    "ὅσιος": "7859d8ee8d30",
    "ὅσος": "15de7f87716a",
+   "ὅσπερ": "510f6222acae",
    "ὅστις": "957ca8b18833",
    "ὅτι": "2c5bdfad5860",
    "ὑγιεινός": "64a2e2e0c728",

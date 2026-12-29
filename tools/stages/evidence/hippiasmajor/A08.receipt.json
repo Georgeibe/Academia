@@ -1,20 +1,20 @@
 {
- "commit": "49db4222",
+ "commit": "bacf6373",
  "data": {
-  "hippiasmajor.json": "744c607d021b"
+  "hippiasmajor.json": "12289cf1eec0"
  },
- "date": "2026-12-27",
- "items_sha": "7e6747664757",
+ "date": "2026-12-29",
+ "items_sha": "40d7ed8ca96e",
  "mode": "delta",
  "producers": [
   {
-   "checked": 905,
+   "checked": 906,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 905,
+   "expected": 906,
    "found": 42,
    "name": "new_lemmas",
    "parts": {},
@@ -22,15 +22,15 @@
    "program_sha": "7d199232473b",
    "reports": {
     "hippiasmajor": {
-     "path": "/tmp/anagnosis_stages/6ad62af16de8/hippiasmajor/A08/hippiasmajor/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/hippiasmajor/A08/hippiasmajor/new_lemmas.tsv",
      "sha": "23e035e95e6a"
     }
    },
-   "run_id": "07e3c1bb0af1",
+   "run_id": "b9413aadc8d1",
    "sources": {}
   }
  ],
- "run_id": "07e3c1bb0af1",
+ "run_id": "b9413aadc8d1",
  "snapshot": {
   "lemmas": {
    "Αἰακός": "5b3a085cc7ab",
@@ -929,6 +929,7 @@
    "ὅρος": "8f79ed820059",
    "ὅς": "eed513ded653",
    "ὅσος": "15de7f87716a",
+   "ὅσπερ": "510f6222acae",
    "ὅστις": "957ca8b18833",
    "ὅταν": "62a58e40b69d",
    "ὅτι": "2c5bdfad5860",

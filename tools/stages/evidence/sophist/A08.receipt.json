@@ -1,20 +1,20 @@
 {
- "commit": "49db4222",
+ "commit": "bacf6373",
  "data": {
-  "sophist.json": "779c17a02f73"
+  "sophist.json": "abf798b821d9"
  },
- "date": "2026-12-27",
- "items_sha": "ccb102d93e53",
+ "date": "2026-12-29",
+ "items_sha": "c2c544d22cf4",
  "mode": "delta",
  "producers": [
   {
-   "checked": 1555,
+   "checked": 1556,
    "cmd": [
     "new_lemmas"
    ],
    "error": "",
    "exit": 0,
-   "expected": 1555,
+   "expected": 1556,
    "found": 193,
    "name": "new_lemmas",
    "parts": {},
@@ -22,15 +22,15 @@
    "program_sha": "7d199232473b",
    "reports": {
     "sophist": {
-     "path": "/tmp/anagnosis_stages/6ad62af16de8/sophist/A08/sophist/new_lemmas.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/sophist/A08/sophist/new_lemmas.tsv",
      "sha": "6c3e433f957d"
     }
    },
-   "run_id": "e3523493912c",
+   "run_id": "c9de542892c2",
    "sources": {}
   }
  ],
- "run_id": "e3523493912c",
+ "run_id": "c9de542892c2",
  "snapshot": {
   "lemmas": {
    "Δίκη": "07b1e2d8b96d",
@@ -1588,6 +1588,7 @@
    "ὅρος": "8f79ed820059",
    "ὅς": "eed513ded653",
    "ὅσος": "15de7f87716a",
+   "ὅσπερ": "510f6222acae",
    "ὅστις": "957ca8b18833",
    "ὅταν": "62a58e40b69d",
    "ὅτε": "c998f072997a",
