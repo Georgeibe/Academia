@@ -7,7 +7,7 @@ Thirteenth work. **All reading is AI review; no person has checked it.** The Gre
 |---|---|
 | infinitives | 1099 |
 | added marks | 268: aci, nci, article, ἄν |
-| marks that stood before | 348 (68 lines with other words or another governing word) |
+| marks that stood before | 348 (38 with other words or another governing word) |
 | no mark, read as such | 460 |
 | open, without a mark | 22, both readings in `tools/open_readings.tsv` |
 | taken out | 108e διηγήσασθαι … δοκεῖ εἶναι: nci (the subject is an infinitive); older marks at open places are named there |

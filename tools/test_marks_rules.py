@@ -14,7 +14,7 @@ GONE = {k for k, v in READ.items() if v[1] == 'taken out'}; READ = {k: v for k, 
 READ.pop(('cherny-2', '97.6', 'aci', 'ἀναδοθῆναι'), None)     # the word is ἀναδοθῆναί since the page was looked at (30 December 2026): fourth list
 READ.pop(('statesman', '301.5', 'aci', 'γίγνεσθαι'), None)      # personal since the second list: nci
 TAB = lambda f: [r for l in open(os.path.join(R, 'tools', f), encoding='utf8') if l.strip() and l[0] != '#' and (r := l.rstrip('\n').split('\t'))]
-GOV = {tuple(r[:4]): (r[5], r[6]) for r in TAB('stages/mark_governors_2026-12-29.tsv')}      # rule 8: text, section, mark, infinitive -> governing word, decision
+GOV = {tuple(r[:4]): (r[5], r[6]) for r in TAB('stages/mark_governors_2026-12-29.tsv') + TAB('stages/mark_governors_2_2026-12-31.tsv')}      # rule 8: text, section, mark, infinitive -> governing word, decision
 BARE = {tuple(r[:3]) for r in TAB('infinitives.tsv') if r[6] == '-'}                          # the register names none, with its reason there
 COMP = ('aci', 'nci', 'acc_abs', 'perc')
 NOT_PHRASE = {('theaetetus', '146.4')}                 # οὐδέν. τί δ’ ὅταν …: two sentences
