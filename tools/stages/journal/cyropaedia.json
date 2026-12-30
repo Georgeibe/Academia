@@ -25180,7 +25180,7 @@
     "provenance": 79759,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "c3ebe8d3",
+   "commit": "0746b999",
    "data": {
     "cyropaedia-1.json": "7b607dcc11cb",
     "cyropaedia-2.json": "e6fa45c9e13b",
@@ -25195,7 +25195,7 @@
    "evidence": "tools/stages/evidence/cyropaedia/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -25209,7 +25209,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "d704a092ffcc",
+   "log_sha": "72998f0c953c",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -28037,9 +28037,9 @@
      "8:8.9": "e742a2a3638d"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "510063 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n22557 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes white 79.14 τεταγμένοις ἔμπροσθεν: overridden in full by a later line (stale)"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -39265,7 +39265,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c3ebe8d3",
+   "commit": "0746b999",
    "data": {
     "cyropaedia-1.json": "7b607dcc11cb",
     "cyropaedia-2.json": "e6fa45c9e13b",
@@ -39281,7 +39281,7 @@
    "exits": {
     "paradigms": 0,
     "python3 tools/test_ptc.py": 1,
-    "python3 tools/verbs/apply_hand.py --check": 1,
+    "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
    "imports": {
@@ -39294,7 +39294,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "051d9b0a7b69",
+   "log_sha": "2f2024c11292",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -47656,7 +47656,7 @@
      "4:αἰχμή": "45eee83c0984",
      "4:αἱρέω": "2e0d81b3b7f7",
      "4:αἴξ": "66ec25e8a123",
-     "4:αἴρω": "2239153e970f",
+     "4:αἴρω": "2161240b4b28",
      "4:αὐλέω": "fcbb655fad8e",
      "4:αὐλίζομαι": "49f5b4383107",
      "4:αὐξάνω": "32e680504024",
@@ -48054,7 +48054,7 @@
      "4:πρέσβυς": "638c0da5171b",
      "4:πρίαμαι": "1257c06c65c9",
      "4:πρεσβύτης": "27e75dd08a9b",
-     "4:προΐημι": "af089fecaa90",
+     "4:προΐημι": "51f5ab7ee7eb",
      "4:προΐστημι": "508fd2d1d2ed",
      "4:προέρχομαι": "266eb106a534",
      "4:προέχω": "f0517112d78c",
@@ -49122,7 +49122,7 @@
      "5:πρίαμαι": "1257c06c65c9",
      "5:πρακτικός": "a9a6edcf434e",
      "5:πρεσβεύω": "9319415d7094",
-     "5:προΐημι": "af089fecaa90",
+     "5:προΐημι": "51f5ab7ee7eb",
      "5:προαγγέλλω": "1be76087e0e7",
      "5:προαιρέω": "e55f5eb56c47",
      "5:προδίδωμι": "32f815181625",
@@ -50403,7 +50403,7 @@
      "6:ταράσσω": "5eed3ea261a5",
      "6:ταχύς": "149bbeec4c09",
      "6:τειχίζω": "2346104e633a",
-     "6:τελέω": "3d39ff54b5d5",
+     "6:τελέω": "3c8f8c24714a",
      "6:τελευταῖος": "6f90dd36c11d",
      "6:τεσσαράκοντα": "ab135197b463",
      "6:τετράπους": "aca1c24a1ba6",
@@ -50937,7 +50937,7 @@
      "7:αἰτιατέος": "260a3dadf1e7",
      "7:αἰχμάλωτος": "dfad26c1d834",
      "7:αἱρέω": "2e0d81b3b7f7",
-     "7:αἴρω": "2239153e970f",
+     "7:αἴρω": "2161240b4b28",
      "7:αὐτουργός": "eb172ea9294d",
      "7:αὐτόμολος": "67564f462be1",
      "7:αὐτός": "accb7b157531",
@@ -51403,7 +51403,7 @@
      "7:πούς": "c1ac30a45475",
      "7:πράσσω": "dbc325f47ec8",
      "7:πρέπω": "85f7bb369f2d",
-     "7:προΐημι": "af089fecaa90",
+     "7:προΐημι": "51f5ab7ee7eb",
      "7:προέρχομαι": "266eb106a534",
      "7:προαγορεύω": "9f5cc87b417d",
      "7:προβάλλω": "851fe35b494a",
@@ -52955,7 +52955,7 @@
      "8:ταχύς": "149bbeec4c09",
      "8:ταῦρος": "dcac9821dd09",
      "8:τεκμαίρομαι": "522692f12e9b",
-     "8:τελέω": "3d39ff54b5d5",
+     "8:τελέω": "3c8f8c24714a",
      "8:τελεστήριον": "ba5b55c03b78",
      "8:τελευτάω": "99856789aef2",
      "8:τελευτή": "2d3f01e4930d",

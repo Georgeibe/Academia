@@ -67,6 +67,7 @@ for l in open(os.path.join(here, 'adverbs.tsv'), encoding='utf-8'):
     if l.strip() and l[0] != '#':
         c = l.rstrip('\n').split('\t')
         ADV[c[0]].append((plain(c[1]), c[1], *c[2:5]))
+        if c[1] in ('θύραζε', 'μακράν'): ADV[c[1]].append((plain(c[1]), c[1], *c[2:5]))      # adverbs that some cards have as their own headword: examples from there too
 VOICE, VN = voice_heads(), defaultdict(lambda: defaultdict(int))   # lemma -> its two words; words of the texts of each; forms -> the middle
 FROM, ADVN = {}, defaultdict(int)   # adverb headword -> adjective; its words in the texts that are filed under the adjective
 

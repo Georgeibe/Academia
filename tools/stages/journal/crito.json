@@ -1917,7 +1917,7 @@
     "provenance": 4243,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "c3ebe8d3",
+   "commit": "0746b999",
    "data": {
     "crito.json": "56bd31ddc6b5"
    },
@@ -1925,7 +1925,7 @@
    "evidence": "tools/stages/evidence/crito/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -1939,7 +1939,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "e6c559e12e3d",
+   "log_sha": "bb9f212e0e41",
    "rules": {
     "tools/review_log.tsv": "30465cb9fc59"
    },
@@ -2067,9 +2067,9 @@
      "54.5": "af6ee0374a03"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "510063 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n22557 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes white 79.14 τεταγμένοις ἔμπροσθεν: overridden in full by a later line (stale)"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -2803,7 +2803,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c3ebe8d3",
+   "commit": "0746b999",
    "data": {
     "crito.json": "56bd31ddc6b5"
    },
@@ -2812,7 +2812,7 @@
    "exits": {
     "paradigms": 0,
     "python3 tools/test_ptc.py": 1,
-    "python3 tools/verbs/apply_hand.py --check": 1,
+    "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
    "imports": {
@@ -2825,7 +2825,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "87684ced5d9f",
+   "log_sha": "54dea8d1c449",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -3360,7 +3360,7 @@
      "τείνω": "ecb6a270a554",
      "τεκμήριον": "f42917a9ad54",
      "τεκμαίρομαι": "522692f12e9b",
-     "τελέω": "3d39ff54b5d5",
+     "τελέω": "3c8f8c24714a",
      "τελευτάω": "99856789aef2",
      "τελευταῖος": "6f90dd36c11d",
      "τηλικοῦτος": "0948dcddc74f",

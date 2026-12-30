@@ -23785,7 +23785,7 @@
     "provenance": 57465,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "c3ebe8d3",
+   "commit": "0746b999",
    "data": {
     "anabasis-1.json": "94f75031d8ac",
     "anabasis-2.json": "ade556765a40",
@@ -23799,7 +23799,7 @@
    "evidence": "tools/stages/evidence/anabasis/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -23813,7 +23813,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "c39025b4aaf4",
+   "log_sha": "1afdec4f890d",
    "rules": {
     "tools/review_log.tsv": "e3b0c44298fc"
    },
@@ -26761,9 +26761,9 @@
      "7:8.9": "38cdab0135f6"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "510063 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n22557 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes white 79.14 τεταγμένοις ἔμπροσθεν: overridden in full by a later line (stale)"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -36058,7 +36058,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c3ebe8d3",
+   "commit": "0746b999",
    "data": {
     "anabasis-1.json": "94f75031d8ac",
     "anabasis-2.json": "ade556765a40",
@@ -36073,7 +36073,7 @@
    "exits": {
     "paradigms": 0,
     "python3 tools/test_ptc.py": 1,
-    "python3 tools/verbs/apply_hand.py --check": 1,
+    "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
    "imports": {
@@ -36086,7 +36086,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "a83f6efcb647",
+   "log_sha": "39b2d2249ace",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -40437,7 +40437,7 @@
      "1:πρέσβυς": "638c0da5171b",
      "1:πρίαμαι": "1257c06c65c9",
      "1:πρανής": "fbdc5a21507e",
-     "1:προΐημι": "af089fecaa90",
+     "1:προΐημι": "51f5ab7ee7eb",
      "1:προΐστημι": "508fd2d1d2ed",
      "1:προαισθάνομαι": "630b8906286b",
      "1:προβάλλω": "851fe35b494a",
@@ -42631,7 +42631,7 @@
      "3:ταχύς": "149bbeec4c09",
      "3:τεκμήριον": "f42917a9ad54",
      "3:τελέθω": "b682e7ae5153",
-     "3:τελέω": "3d39ff54b5d5",
+     "3:τελέω": "3c8f8c24714a",
      "3:τελευτάω": "99856789aef2",
      "3:τελευτή": "2d3f01e4930d",
      "3:τετρακισχίλιοι": "22b65db70264",
@@ -44756,7 +44756,7 @@
      "5:πράσσω": "dbc325f47ec8",
      "5:πρέσβυς": "638c0da5171b",
      "5:πρανής": "fbdc5a21507e",
-     "5:προΐημι": "af089fecaa90",
+     "5:προΐημι": "51f5ab7ee7eb",
      "5:προηγορέω": "da21966e39f3",
      "5:προθέω": "3965c601f503",
      "5:προνομή": "6979655643cd",
@@ -46986,7 +46986,7 @@
      "7:πραγματεύομαι": "816a19337418",
      "7:πρεσβεία": "0669f9c9dcb9",
      "7:πρεσβεύω": "9319415d7094",
-     "7:προΐημι": "af089fecaa90",
+     "7:προΐημι": "51f5ab7ee7eb",
      "7:προΐστημι": "508fd2d1d2ed",
      "7:προέρχομαι": "266eb106a534",
      "7:προθυμέομαι": "8ccdb7fe899f",
@@ -47167,7 +47167,7 @@
      "7:τίς": "e3ab9084ff7a",
      "7:ταχύς": "149bbeec4c09",
      "7:τειχίζω": "2346104e633a",
-     "7:τελέω": "3d39ff54b5d5",
+     "7:τελέω": "3c8f8c24714a",
      "7:τελευτάω": "99856789aef2",
      "7:τελευταῖος": "6f90dd36c11d",
      "7:τεσσαράκοντα": "ab135197b463",

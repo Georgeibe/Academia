@@ -47,5 +47,6 @@ odd = sorted(l for l, q in FORM.items() if any(x.endswith('ωσ') for x in q) an
 OPEN = {'ἀδελφός', 'πάρεργος', 'ὑπόλογος', 'τηλικοῦτος', 'μέχρι', 'ἐκτός', 'καταντικρύ', 'ἀτάρ', 'περ', 'εἴθε', 'ἄγε', 'τῷ', 'προὔργου'}
 wrong = sorted(l for (l, h), p in POS.items() if l not in OPEN and 'adverb' in p and (ADJ.search(h.split(' (')[0]) or 'adjective' in p)); ok(f'no adjective is called an adverb {wrong[:9]}', not wrong)
 two = {l for (l, h), p in POS.items() if len(set.union(*(q for (m, _), q in POS.items() if m == l))) > 1}; ok(f'one part of speech in every text {sorted(two - OPEN)[:9]}, open {sorted(OPEN - two)}', two <= OPEN)
-ok('ἀτεχνῶς keeps its number and has examples', I['ἀτεχνῶς'][6] == 46 and len(EX['ἀτεχνῶς']) > 3); ok('χαρίεις, ἀνδρικός in the lexicon', I['χαρίεις'][2] == I['ἀνδρικός'][2] == 'adjective' and I['ἀνδρικῶς'][2] == 'adverb')
+# 45, not 46: ἀτέχνως "unskilfully", Yanzina 7.18, stands under ἄτεχνος (30 December 2026)
+ok('ἀτεχνῶς keeps its number and has examples', I['ἀτεχνῶς'][6] == 45 and len(EX['ἀτεχνῶς']) > 3); ok('χαρίεις, ἀνδρικός in the lexicon', I['χαρίεις'][2] == I['ἀνδρικός'][2] == 'adjective' and I['ἀνδρικῶς'][2] == 'adverb')
 print(f'adverbs of adjectives: {len(T)} headwords, {sum(cards.values())} words of the texts, {n} cases; FAIL: {bad}'); sys.exit(1 if bad else 0)

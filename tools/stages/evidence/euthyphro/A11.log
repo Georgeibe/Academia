@@ -8,12 +8,9 @@ site participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0
 FAIL data/verbs is not up to date: run tools/verbs/ptc_att.py
 participles: FAIL 1
 
-== python3 tools/verbs/test_gen.py: exit 0 (run of 2026-12-30 03:41:02, no file changed since)
+== python3 tools/verbs/test_gen.py: exit 0 (run of 2026-12-30 04:01:46, no file changed since)
 45/45 generator cases pass
 
-== python3 tools/verbs/apply_hand.py --check: exit 1
-decided cells not applied: προΐημι pim
-decided cells not applied: αἴρω asa
-decided cells not applied: τελέω poa
-166 verbs in -μι by their model, 1577 hand groups, 329 single cells, 19 second optative endings, 27 by-forms, 147 tables of attested cells only checked ; problems: 3
+== python3 tools/verbs/apply_hand.py --check: exit 0 (run of 2026-12-30 04:01:49, no file changed since)
+166 verbs in -μι by their model, 1577 hand groups, 329 single cells, 18 second optative endings, 27 by-forms, 147 tables of attested cells only checked ; problems: 0
 

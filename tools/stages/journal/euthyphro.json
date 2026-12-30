@@ -2075,7 +2075,7 @@
     "provenance": 5201,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "c3ebe8d3",
+   "commit": "0746b999",
    "data": {
     "euthyphro.json": "c648bc7c6635"
    },
@@ -2083,7 +2083,7 @@
    "evidence": "tools/stages/evidence/euthyphro/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -2097,7 +2097,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "f348366a4e4c",
+   "log_sha": "29a6a99d792c",
    "rules": {
     "tools/review_log.tsv": "d28386344fa9"
    },
@@ -2247,9 +2247,9 @@
      "9.5": "264affe298cb"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "510063 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n22557 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes white 79.14 τεταγμένοις ἔμπροσθεν: overridden in full by a later line (stale)"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -3027,7 +3027,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c3ebe8d3",
+   "commit": "0746b999",
    "data": {
     "euthyphro.json": "c648bc7c6635"
    },
@@ -3036,7 +3036,7 @@
    "exits": {
     "paradigms": 0,
     "python3 tools/test_ptc.py": 1,
-    "python3 tools/verbs/apply_hand.py --check": 1,
+    "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
    "imports": {
@@ -3049,7 +3049,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "598104ae0795",
+   "log_sha": "3ec176d20e50",
    "rules": {},
    "snapshot": {
     "gov": {

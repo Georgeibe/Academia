@@ -4871,7 +4871,7 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "c3ebe8d3",
+   "commit": "0746b999",
    "data": {
     "cherny-1.json": "51e1e5d28abd",
     "cherny-2.json": "ea42ff9c0e40",
@@ -4886,7 +4886,7 @@
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "23b0fb6be8de",
+   "log_sha": "5e0ce21ffe38",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "e3b0c44298fc"
    },
@@ -10041,7 +10041,7 @@
     "provenance": 17020,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "c3ebe8d3",
+   "commit": "0746b999",
    "data": {
     "cherny-1.json": "51e1e5d28abd",
     "cherny-2.json": "ea42ff9c0e40",
@@ -10051,7 +10051,7 @@
    "evidence": "tools/stages/evidence/cherny/A09.log",
    "exits": {
     "provenance": 0,
-    "python3 tools/test_provenance.py": 1
+    "python3 tools/test_provenance.py": 0
    },
    "imports": {
     "tools/base_check.py": "e1323646e655",
@@ -10065,7 +10065,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "5a3d3dda5acf",
+   "log_sha": "c88d6865be9e",
    "rules": {
     "tools/review_log.tsv": "a7c6cfc2c5ee"
    },
@@ -13195,9 +13195,9 @@
      "3:9.1": "9eeaa21c1041"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "510063 words read in their sentence by two AI readers (proof kept, cards unchanged since)\n22557 tokens with an individual decision: card agrees (documented conventions allowed); 47 texts need review status\nFAIL token_fixes white 79.14 τεταγμένοις ἔμπροσθεν: overridden in full by a later line (stale)"
+   "why": ""
   },
   "A10": {
    "algo": {
@@ -16093,7 +16093,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c3ebe8d3",
+   "commit": "0746b999",
    "data": {
     "cherny-1.json": "51e1e5d28abd",
     "cherny-2.json": "ea42ff9c0e40",
@@ -16104,7 +16104,7 @@
    "exits": {
     "paradigms": 0,
     "python3 tools/test_ptc.py": 1,
-    "python3 tools/verbs/apply_hand.py --check": 1,
+    "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
    "imports": {
@@ -16117,7 +16117,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "9ad6360d40f0",
+   "log_sha": "796bb2292201",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -17867,7 +17867,7 @@
      "1:ταῦρος": "dcac9821dd09",
      "1:τείνω": "ecb6a270a554",
      "1:τειχίζω": "2346104e633a",
-     "1:τελέω": "3d39ff54b5d5",
+     "1:τελέω": "3c8f8c24714a",
      "1:τελευτάω": "99856789aef2",
      "1:τελευτή": "2d3f01e4930d",
      "1:τελευταῖος": "6f90dd36c11d",
@@ -19022,7 +19022,7 @@
      "2:πρίαμαι": "1257c06c65c9",
      "2:πρεσβεία": "0669f9c9dcb9",
      "2:πρηστήρ": "15b1c94d5761",
-     "2:προΐημι": "af089fecaa90",
+     "2:προΐημι": "51f5ab7ee7eb",
      "2:προΐστημι": "508fd2d1d2ed",
      "2:προαγορεύω": "9f5cc87b417d",
      "2:προγίγνομαι": "dc93ea786635",
@@ -19737,7 +19737,7 @@
      "3:αἰτιάομαι": "603899beedef",
      "3:αἱρέω": "2e0d81b3b7f7",
      "3:αἴξ": "66ec25e8a123",
-     "3:αἴρω": "2239153e970f",
+     "3:αἴρω": "2161240b4b28",
      "3:αἴτιος": "94eedb79006b",
      "3:αὐτοκράτωρ": "c4100011e778",
      "3:αὐτός": "accb7b157531",
@@ -19996,7 +19996,7 @@
      "3:πράσσω": "dbc325f47ec8",
      "3:πρέπω": "85f7bb369f2d",
      "3:πρέσβυς": "638c0da5171b",
-     "3:προΐημι": "af089fecaa90",
+     "3:προΐημι": "51f5ab7ee7eb",
      "3:προακούω": "7247d9195417",
      "3:προβλέπω": "b2d1f2b9e12a",
      "3:προκρίνω": "7d0c754ee936",
