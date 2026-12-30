@@ -94,7 +94,7 @@ CARD = {(t, d['L'][w[1]][0], w[0]): d['P'][w[2]][0] for t, d in v.texts() if t i
 ok(f'cards: {CARD}', CARD.get(('rouse', 'αἰσθάνομαι', 'αἴσθηται'), '').startswith('verb: aorist middle subj') and CARD.get(('rouse', 'σπένδω', 'ἐσπείσαμεν'), '').startswith('verb: aorist active') and ('yanzina', 'ἵημι', 'ἧκε') not in CARD)
 # 24 December 2026: the 636 places of the classes other form, empty cell, accent, no table, each read in its sentence (tools/stages/paradigms_audit_3_2026-12-24.md)
 left = {k: [x for x in out if x[3] == k] for k in ('other form', 'empty cell', 'accent', 'no table')}
-ok(f'these classes hold only the places whose text is not certain: {left}', sorted((x[0], x[1]) for l in left.values() for x in l) == sorted([('οἰμώζω', 'ὤμωξε'), ('ὑπανίημι', 'ὑπανεῖτε')]))      # ἀπῄει, ἐξῄτουν corrected after the page (fourth audit); ὑποκεῖνται, τελέοις, ἡγοράσαντο corrected after the page (30 December 2026); so ἐστήκει (ἑστήκει, an exception); ὤμωξε is left at Cherny I 79.7, whose page has ᾤμοξε
+ok(f'these classes hold only the places whose text is not certain: {left}', sorted((x[0], x[1]) for l in left.values() for x in l) == [('ὑπανίημι', 'ὑπανεῖτε')])      # ἀπῄει, ἐξῄτουν corrected after the page (fourth audit); ὑποκεῖνται, τελέοις, ἡγοράσαντο corrected after the page (30 December 2026); so ἐστήκει (ἑστήκει, an exception); ὤμωξε at Cherny I 79.7 (page ᾤμοξε) is ᾤμωξε by the owner's word, 30 December 2026
 # 24 December 2026, fourth audit (tools/stages/paradigms_audit_4_2026-12-24.md): the 662 words of a missing tense, mood or voice decided; what is left is doubtful Greek, waiting for the page
 ng = sorted((x[0], x[1]) for x in out if x[3] == 'no group')
 ok(f'the class "no group" holds only the doubtful Greek of TODO.md row 39: {ng}', ng == sorted([('εἰσωθέω', 'εἰσεώθησαν'), ('ἀμφιέννυμι', 'ἀμφιέννυντο')]))
@@ -130,8 +130,11 @@ for l, X in V.items():
 ok(f'augment before the preverb: {wrong[:5]}', not wrong)
 # a verb without a paradigm shows the cells its forms have in the texts, and nothing made: no star, no second ending, never beside a real paradigm
 part = {l: X for l, X in V.items() if '=' in X}; ok(f'{len(part)} tables of attested cells only', len(part) > 140)
-ok('nothing made in them', not [l for l, X in part.items() if '*' in ''.join(X.values()) or [k for k in X if k != '=' and not re.fullmatch('[pifarl][isomn][amp]', k)]])
-hand = {x.split('\t')[0] for f in ('hand_groups.tsv', 'cell_fixes.tsv', 'byforms.tsv') for x in open(os.path.join(H, 'verbs', f), encoding='utf8') if x.strip() and x[0] != '#'}; ok(f'and none of them is decided elsewhere: {sorted(hand & set(part))}', not hand & set(part))
+ok('nothing made in them', not [l for l, X in part.items() if '*' in ''.join(X.values()) or [k for k in X if k not in ('=', '+') and not re.fullmatch('[pifarl][isomn][amp]', k)]])
+# a second present stem beside such a table (καταστρώννυμι under καταστόρνυμι, Cyr. 3.3.64) is attested cells only, too: nothing made in it, and it has no table of another kind
+second = {l: X['+'].split('|') for l, X in part.items() if '+' in X}; made = [(l, b) for l, B in second.items() for b in B if not V.get(b) or '#' not in V[b] or '*' in ''.join(x for k, x in V[b].items() if k != '#') or not any(x.strip('|') for k, x in V[b].items() if k != '#')]
+ok(f'the by-forms beside such tables have attested cells only: {second}; {made}', second == {'καταστόρνυμι': ['καταστρώννυμι']} and not made)
+hand = {x.split('\t')[0] for f in ('hand_groups.tsv', 'cell_fixes.tsv') for x in open(os.path.join(H, 'verbs', f), encoding='utf8') if x.strip() and x[0] != '#'}; ok(f'and none of them is decided elsewhere: {sorted(hand & set(part))}', not hand & set(part))
 ok('ἀνέλκω: ἀνέλκουσι and ἀνελκύσαι, no other cell', part.get('ἀνέλκω') == {'=': '1', 'pia': '|||||ἀνέλκουσι', 'ana': 'ἀνελκύσαι'}); ok('another person of such a verb is not taken for right', J('ἀνέλκει', 'ἀνέλκω', 'present active indicative, 3rd person singular'))
 js = open(os.path.join(v.R, 'js/app.js'), encoding='utf8').read(); ok('the card says that it is not the whole paradigm', js.count("only: '") == 3 and "if (V['=']) h +=" in js)
 for k, x in v.exceptions().items(): ok(f'form_exceptions.tsv: {k} has no reason or no parse', x.strip() and re.match('[a-z]', k[2]))

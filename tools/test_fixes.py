@@ -204,7 +204,7 @@ try:
         w('data/demo.json', text([], H)); was = raw('demo'); w('tools/hortative.tsv', tsv); rc, out = tool('hortative.py'); ok(f'F24 hortative.py: {name} → nothing written', rc == 1 and raw('demo') == was and 'Traceback' not in out, out)
     w('data/demo.json', text([], H)); w('tools/hortative.tsv', 'demo|1.1|λέγει#2\n'); rc, out = tool('hortative.py'); ok('F24 hortative.py: λέγει#2', rc == 0 and json.loads(raw('demo'))['C'] == [[5, 'hort_q', [3, 4], []]], out)
     psrc = open(os.path.join(here, 'provenance.py'), encoding='utf8').read(); mk = "STUDY = ['cherny-1',"; assert mk in psrc; open(os.path.join(T, 'tools', 'provenance.py'), 'w', encoding='utf8').write(psrc.replace(mk, "STUDY = ['demo', 'cherny-1',"))
-    pt = open(os.path.join(T, 'tools', 'roles.py'), encoding='utf8').read(); [w('tools/' + f, '# none\n') for f in ('alt_context.tsv', 'text_notes.tsv', 'review_log.tsv', 'token_fixes.tsv')]; w('tools/role_fixes.tsv', '# none\n')
+    pt = open(os.path.join(T, 'tools', 'roles.py'), encoding='utf8').read(); [w('tools/' + f, '# none\n') for f in ('alt_context.tsv', 'text_notes.tsv', 'review_log.tsv', 'token_fixes.tsv', 'gen_comp.tsv')]; w('tools/role_fixes.tsv', '# none\n')
     ps = importlib.util.spec_from_file_location('prov_t', os.path.join(T, 'tools', 'provenance.py')); av = sys.argv; sys.argv = ['provenance.py', 'demo']; w('data/demo.json', text([], 'α β α'))
     import contextlib, io
     PV = importlib.util.module_from_spec(ps)
