@@ -21,6 +21,7 @@ def insert_tokens(d, pos, words, sc=None):
     if d.get('PC'): d['PC'] = {str(mv(int(i))): v for i, v in d['PC'].items()}
     for key in ('AC', 'TN'):                             # keyed by the 1-based number the page uses
         if d.get(key): d[key] = {str(mv(int(i) - 1) + 1): v for i, v in d[key].items()}
+    if d.get('GC'): d['GC'] = {str(mv(int(i) - 1) + 1): [mv(j - 1) + 1 for j in v] for i, v in d['GC'].items()}
     for key in ('R', 'S', 'Q'):
         if isinstance(d.get(key), str) and len(d[key]) == len(W) - k: d[key] = d[key][:pos] + '-' * k + d[key][pos:]
 

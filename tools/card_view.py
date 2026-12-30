@@ -22,7 +22,7 @@ def place(p):
             if len(h) >= int(n or 1) and (n or len(h) == 1): return t, pg[0], h[int(n or 1) - 1], x[1]
             raise SystemExit(f'{p}: the form stands {len(h)} times in the section')
     raise SystemExit(f'{p}: no such section')
-JS = """() => { const o = {}; for (const e of document.querySelectorAll('#card > div')) { if (e.hidden || ['grip', 'ft', 'prov', 'pd', 'dc'].includes(e.id) || e.className === 'ft') continue; const s = (e.id ? '' : 'hd: ') + e.innerText.trim().replace(/\\s*\\n\\s*/g, ' / '); if (s) o[e.id || e.className] = s; } return o; }"""
+JS = """() => { const o = {}; for (const e of document.querySelectorAll('#card > div')) { if (e.hidden || ['grip', 'ft', 'prov', 'pd', 'dc'].includes(e.id) || e.className === 'ft') continue; const s = (e.id ? '' : 'hd: ') + e.innerText.trim().replace(/\\s*\\n\\s*/g, ' / '); if (s) o[e.id || e.className] = s; } document.querySelectorAll('#prov .tnote, #prov .gcomp').forEach(e => { o['note ' + e.className] = e.innerText.trim(); }); return o; }"""
 async def main():
     P = [(p, *place(p)) for p in a]; out = []
     chrome = next((c for c in ('/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser') if os.path.exists(c)), None)

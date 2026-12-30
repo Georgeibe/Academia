@@ -505,6 +505,11 @@ try:
                 tc, pc, why = ev(files=fl(pc_=b_)); ok(f'S {what}: refused', tc and not pc, (pc, why))
             tc, pc, why = ev(files=fl(TC.replace('digital transcription (OCR)', 'misprint of the edition'))); ok('S a misprint of the edition: a page that shows the new reading contradicts it', tc and not pc, why)
             tc, pc, why = ev(files=fl(TC.replace('digital transcription (OCR)', 'misprint of the edition'), PC.replace('πείθωνται, ἀπῄει', 'πείθωνται, ἀπήει'))); ok('S … and one that shows the old reading proves it', tc and pc, why)
+            # the page has a third reading, neither the old digital one nor ours (Cherny 79.7: ὤμωξε, the page ᾤμοξε, ours ᾤμωξε): the correction names it, and the words read on the page must have exactly it
+            TH = TC.replace('digital transcription (OCR)', 'misprint of the printed edition: the page has «ἀπήιει»'); P3 = lambda w_: PC.replace('πείθωνται, ἀπῄει', 'πείθωνται, ' + w_)
+            tc, pc, why = ev(files=fl(TH, P3('ἀπήιει'))); ok('S a misprint with a third reading, named in the correction: the page that has it proves it', tc and pc, why)
+            for what, a_, b_ in (('the page shows our reading', TH, PC), ('the page shows the old digital reading', TH, P3('ἀπήει')), ('the page shows a reading that the correction does not name', TH, P3('ἀπίει')), ('the third reading is not named in the correction', TH.replace(': the page has «ἀπήιει»', ''), P3('ἀπήιει')), ('no misprint is claimed', TH.replace('misprint of the printed edition: ', ''), P3('ἀπήιει'))):
+                tc, pc, why = ev(files=fl(a_, b_)); ok(f'S third reading, {what}: refused', tc and not pc, (pc, why))
             # neighbours changed too: the place comes from the comparison, it is not guessed
             B3 = 'α ρ β χ γ σ δ ο ο ο α π β χ γ τ δ'.split(); N3 = 'α π β Χ γ τ δ ο ο ο α π β χ γ τ δ'.split(); q3 = fl('cherny-2|1.1|π β χ γ τ|π β Χ γ τ|k|Cherny ed. 6|r', 'cherny-2|1.1|2|χ|Χ|Cherny ed. 6|Chernyi|154|component 154|image|β Χ γ|Claude (AI)|2026-12-24')
             tc, pc, why = ev('χ', 'Χ', '1.1', 4, 4, ctx2(N3, B3), q3); ok('S the proof of the second place is refused for the first though the words around it are now the same', not tc and not pc, why)

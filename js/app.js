@@ -715,18 +715,24 @@ const ux = () => UIX[S.lang] || UIX.en;
 // where the analysis of this token comes from (data S, Q, AC: tools/provenance.py)
 function provInfo(id) {
   const el = $('prov'); const s = D.S ? D.S[id - 1] : null, q = D.Q ? D.Q[id - 1] : null;
-  if ((!s || s === '-' && !q) && !(D.TN && D.TN[id])) { el.hidden = true; return; }
+  if ((!s || s === '-' && !q) && !tnote(id)) { el.hidden = true; return; }
   const X = ux(), so = s ? X.so[s.toLowerCase()] : '', fixed = !!s && s !== s.toLowerCase();
   const read = q !== 'r' && (D.AR || []).some(([a, b]) => id >= a && id <= b);   // the reading by AI stands beside a hand annotation, a correction, a check by a person
   const parts = [so, fixed ? X.fix : '', q && X.st[q], read && X.st.r].filter(Boolean);
-  if (!parts.length && !(D.TN && D.TN[id])) { el.hidden = true; return; }
+  if (!parts.length && !tnote(id)) { el.hidden = true; return; }
   el.innerHTML = (parts.length ? `<span class="pth">${esc(X.src)}:</span> ${parts.map(esc).join(' · ')}` : '') + tnote(id);
   el.hidden = false;
 }
 // textual note on this word (variant readings; data TN from tools/text_notes.tsv)
 function tnote(id) {
-  const n = D.TN && D.TN[id]; if (!n) return '';
-  return `<div class="tnote">${esc(S.lang === 'ru' ? n[1] : S.lang === 'ka' ? n[2] : n[0])}</div>`;
+  const n = D.TN && D.TN[id];
+  return gcomp(id) + (n ? `<div class="tnote">${esc(S.lang === 'ru' ? n[1] : S.lang === 'ka' ? n[2] : n[0])}</div>` : '');
+}
+// genitive of comparison: the comparative it depends on (data GC from tools/gen_comp.tsv)
+const GCL = { en: 'Genitive of comparison with', ru: 'Родительный сравнения при', ka: 'შედარების ნათესაობითი, სიტყვასთან' };
+function gcomp(id) {
+  const c = D.GC && D.GC[id]; if (!c) return '';
+  return `<div class="gcomp">${esc(GCL[S.lang] || GCL.en)} ${c.map(i => `<span lang="grc">${esc(D.W[i - 1][0])}</span>`).join(', ')}</div>`;
 }
 // other analyses (tools/alt_forms.py: AF/AP/PG) and readings in context (AC), folded under the main analysis
 const ALTX = {

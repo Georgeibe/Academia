@@ -32,7 +32,7 @@ def view(d):
     v['syntax marks'] = d.get('C'); v['aci with the subject left out'] = d.get('CP'); v['preposition marks'] = d.get('PC'); v['sentence members'] = d.get('R'); v['idioms'] = d.get('I')
     v['source and review status'] = [d.get('S'), d.get('Q')]
     v['other analyses'] = [d.get(k) for k in ('AF', 'AP', 'PG', 'AC')]
-    v['other fields'] = {k: x for k, x in d.items() if k not in ('W', 'L', 'P', 'pages', 'tr', 'C', 'PC', 'R', 'I', 'S', 'Q', 'AF', 'AP', 'PG', 'AC', 'TN', 'TA', 'TX', 'AR', 'CP')}; v['textual notes'] = d.get('TN'); v['sections translated by an AI'] = d.get('TA'); v['notes under a translation'] = d.get('TX')
+    v['other fields'] = {k: x for k, x in d.items() if k not in ('W', 'L', 'P', 'pages', 'tr', 'C', 'PC', 'R', 'I', 'S', 'Q', 'AF', 'AP', 'PG', 'AC', 'TN', 'TA', 'TX', 'AR', 'CP', 'GC')}; v['genitives of comparison'] = d.get('GC'); v['textual notes'] = d.get('TN'); v['sections translated by an AI'] = d.get('TA'); v['notes under a translation'] = d.get('TX')
     return v
 def count(a, b):
     if isinstance(a, dict) and isinstance(b, dict): return sum(a.get(k) != b.get(k) for k in set(a) | set(b))
@@ -112,6 +112,9 @@ def main():
                 elif k == 'sections translated by an AI':      # declared one by one in tools/tr_added.tsv
                     from provenance_tables import added
                     if (new.get('TA') or {}) != added(t): bad.append((t, k))
+                elif k == 'genitives of comparison':     # declared one by one in tools/gen_comp.tsv
+                    from provenance_tables import comparison
+                    if (new.get('GC') or {}) != comparison(t, new): bad.append((t, k))
                 elif k == 'aci with the subject left out':     # made from the register, tools/infinitives.tsv
                     import infinitives as I_
                     if (new.get('CP') or []) != I_.understood(I_.lines(), new, t): bad.append((t, k))

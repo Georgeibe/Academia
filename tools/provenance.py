@@ -15,6 +15,7 @@ Writes into data/<text>.json (one character per token of W, like R from tools/ro
      r replaces a only. A card, mark or sentence member changed after the reading takes its section out (rerun this program)
   AC alternative readings in context: {token number: [[lemma, parse, note], …]} from tools/alt_context.tsv
   TN textual notes (variant readings): {token number: [en, ru, ka]} from tools/text_notes.tsv
+  GC genitives of comparison: {token number: [token number of the comparative, …]} from tools/gen_comp.tsv
 Hand annotation is decided per sentence (GLAUx analysis="manual"), never for a whole work. Anabasis I and III take
 Gorman's morphology (tools/merge_gorman.py); their cards are compared with Gorman's original trees, so editorial
 corrections there show as G.
@@ -23,7 +24,7 @@ import sys, os, re, json, unicodedata as U
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from token_select import one_in, equivalent, last_fixes
 from insert_tokens import restored
-from provenance_tables import added, under
+from provenance_tables import added, under, comparison
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GX = os.environ.get('ANAGNOSIS_GLAUX', '/tmp/gt/glaux/xml/').rstrip('/') + '/'
 src = open(os.path.join(ROOT, 'tools/roles.py'), encoding='utf8').read()
@@ -162,6 +163,12 @@ def status(text, d, sec, S, Q):
         w = W[i]; nb = (W[i - 1][0] if i else '', W[i + 1][0] if i + 1 < len(W) else '')
         ok = equivalent(lem, en, d['L'][w[1]][0], d['L'][w[1]][2], d['P'][w[2]][0] if w[2] is not None else '', w[0], nb)
         if Q[i] != 'd': Q[i] = 'i' if ok else 'a'
+def word_notes(text, d, notes):
+    """TN and GC: what the card says under the analysis of one word, in a study text too"""
+    for k, v in (('TN', {str(i + 1): x[3:6] for i, x in notes}), ('GC', comparison(text, d))):
+        if v: d[k] = v
+        else: d.pop(k, None)
+
 def run_study(text):
     """Study texts without a treebank: the site's own tagging (DEVELOPMENT.md, Study materials)."""
     dataf = os.path.join(ROOT, 'data', text + '.json'); d = json.load(open(dataf, encoding='utf8'))
@@ -170,7 +177,7 @@ def run_study(text):
         for s_ in ss:
             for i in range(s_[2][0] - 1, s_[2][1]): sec.setdefault(f'{p}.{s_[0]}', []).append(i)
     status(text, d, sec, S, Q); read(text, d, Q)
-    d['S'] = ''.join(S); d['Q'] = ''.join(Q)
+    d['S'] = ''.join(S); d['Q'] = ''.join(Q); word_notes(text, d, named(text, d)[2])
     json.dump(d, open(dataf, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     import collections
     print(text, dict(collections.Counter(Q)))
@@ -217,9 +224,7 @@ def run(text):
     d['S'] = ''.join(S); d['Q'] = ''.join(Q)
     if AC: d['AC'] = AC
     else: d.pop('AC', None)
-    TN = {str(i + 1): x[3:6] for i, x in notes}
-    if TN: d['TN'] = TN
-    else: d.pop('TN', None)
+    word_notes(text, d, notes)
     TA = added(text)
     if TA: d['TA'] = TA
     else: d.pop('TA', None)

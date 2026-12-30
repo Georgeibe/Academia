@@ -14,3 +14,11 @@ def under(text):
         if l.strip() and l[0] != '#' and r[0] == text:
             for g in r[2].split(): T.setdefault(g, {})[r[1]] = r[3:6]
     return T
+def comparison(text, d):
+    """genitives of comparison: {number of the genitive: [number of the comparative, …]} (from 1, as the page counts) from tools/gen_comp.tsv"""
+    from token_select import one_in
+    T = {}
+    for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gen_comp.tsv'), encoding='utf8'):
+        r = l.rstrip('\n').split('|')
+        if l.strip() and l[0] != '#' and r[0] == text: w, _, sec = r[3].partition('@'); T.setdefault(str(one_in(d, r[1], r[2]) + 1), []).append(one_in(d, sec or r[1], w) + 1)
+    return T

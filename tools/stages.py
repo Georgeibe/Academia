@@ -432,7 +432,7 @@ def study_evidence(name, key, old, new, at, i, ctx, files=None):
     The correction: this text, this section; its two phrases contain this change and no other, and the first stands at this very place of the base; a phrase that the section has twice proves nothing (make it longer).
     The page: this text, section and place (n-th occurrence of the old reading in the section of the base), the same old and new reading; the edition declared for the text (study_editions.json), or a further one declared there under its own name, and one of its scans,
     a page number and a leaf; the words read there are a run of the text at this place, the reading with a neighbour at least; seen on the IMAGE of the page: a reading of an OCR text is kept but is no proof.
-    A correction of a misprint of the edition itself (kind 'misprint …'): the page shows the old reading."""
+    A correction of a misprint of the edition itself (kind 'misprint …'): the page shows the old reading, or, where the digital text had a third one, the reading that the kind names: 'misprint …: the page has «…»'."""
     base, now, ranges = ctx; k = key.split(':')[-1]; O, N = study_words(old), study_words(new); j = at - 1; i -= 1; why = []; files = files or (os.path.join(ROOT, 'tools', 'text_corrections.tsv'), os.path.join(SD, 'study_prints.tsv'))
     if not O or not N or i < 0 or j < 0 or now[j:j + len(N)] != N or base[i:i + len(O)] != O: return None, None, ['the change is not what the two texts have at this place']
     lo, hi = ranges.get(k, (0, -1)); occ = lambda A: [q for q in range(lo, hi - len(A) + 2) if A and base[q:q + len(A)] == A]; hit = occ(O); tc = pc = None
@@ -446,6 +446,8 @@ def study_evidence(name, key, old, new, at, i, ctx, files=None):
         if 0 <= d <= len(A) - len(O) and A[:d] + N + A[d + len(O):] == B: tc = r; break
     if not tc: why.append('no line in text_corrections.tsv that changes exactly these words at this place')
     mis = bool(tc) and tc[4].lower().startswith('misprint'); V, T_, v0 = (O, base, i) if mis else (N, now, j)
+    third = re.fullmatch(r'misprint[^«»]*: the page has «([^«»]+)»', tc[4], re.I) if mis else None
+    if third: V = study_words(third[1]); T_ = base[:i] + V + base[i + len(O):]
     ed = study_editions().get(name) or {}; seen = []
     for r in rows(files[1]):
         if len(r) < 13 or r[0] != name or r[1] != k: continue

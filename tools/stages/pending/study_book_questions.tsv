@@ -2,6 +2,7 @@
 # text	section	word	book page	what is expected, and why (two card readers apart: 2; one: 1)
 # Closed on 30 December 2026 with the pages of the 12th edition (cherny_missing_pages_2026-12-30.tsv), page and outcome: 19.6, 19.7, 20.1 (p. 21) οὐκ, corrected; 55.5 (55), 56.12 (56) οὐκ, corrected; 59.1 (59) εἱλκυσάτην, corrected; 61.6 (62) ἄν before the comma, corrected; 73.9 (75) Αἲξ, corrected; 122.3 (157) οὐκ, corrected; fable 20.1 (187) αὑτῆς and σῴαν, corrected; fable 22.1 (188) ἑστήκει, corrected. Nothing doubtful is left in their parses.
 # Closed: white 43.12 nci of ποιεῖν stays. ἐδόκουν is third person plural (An. 1.5.8 αὐτῷ, "they seemed to him"), so the verb is personal and cannot be the impersonal δοκεῖ; the subject of ποιεῖν is that of ἐδόκουν, the men sent to the waggons, σχολαίως goes with ποιεῖν. EDITORIAL.md, nci: "the personal construction (δοκῶ …)" needs no written nominative; the same mark without words stands at 348 other places under δοκέω, An. 1.5.8 itself among them. The two control readers asked to take it out only because no nominative can be named. The question was put again to three AI readers with the sentence and what goes before it, without the site's verdict: all three keep the mark (one of them blind; the two others had seen it before).
+# Closed by the owner, 30 December 2026: cherny-1 79.7 ὤμωξε → ᾤμωξε, editorial correction; the misprint ᾤμοξε of the page (81) stands in the note on the card. cherny-2 93.1 σῷζε → σῶζε, the spelling of the page (120) as in ἔσωζε; headword σῴζω, the other spelling in a note.
 rouse	2.3	Ἱβερνίᾳ	2	Ἰβηρίᾳ: the Pyrenees; Ἱβερνία is Ireland (2)
 rouse	11.7	χέλει χελώνη	10	the page has χέλει-χελώνη; the game is χελιχελώνη (2); so 79.2 χέλει, p. 85 (1)
 rouse	18.1	δὲ	14	the page has οὐκ ἔχω νῦν: our δὲ is extra; the program that corrects texts cannot yet take out a word with its card
@@ -41,7 +42,6 @@ kuehner	19.12	πολυλόγοι	23	πολύλογοι; the same in all three ed
 kuehner	54.8	γυίας	68	the word list of the book has "γυία, ἡ, field"; γύας from γύης expected (2)
 yanzina	9.21	τεσσαρῶν	-	τεσσάρων (1); the source is Aristotelian/Byzantine, not looked at tonight
 yanzina	10.20	λαγνὸς	-	λάγνος (2); source not looked at tonight
-cherny-1	79.7	ὤμωξε	81	the page has ᾤμοξε: ᾤμωξε expected; neither ours nor the page; at 61.4 the book itself prints ᾤμωξε (p. 62, 12th edition, seen 30 December 2026)
 cherny-1	79.11	κρῖν	82	κρῖν’ without apostrophe in the book
 cherny-2	103.8	τότε … τότε	132	τοτὲ μὲν … τοτὲ δὲ
 cherny-2	105.10	κακηγόρος	135	κακήγορος
@@ -51,7 +51,6 @@ cherny-2	121.3	αὐτοῦ	155	the page probably has αὑτοῦ (damaged brea
 cherny-2	88.8	ἀφίστασθαι	115	the page (12th edition, leaf 37 of the extract) has ἀφίστασθαι αὐτοὺς ἀπὸ Κροίσου, as ours: text settled. The construction stays in doubt: "tried to make them revolt" wants the active ἀφιστάναι (83.1); its note 3 only sends to § 43, c of the book's syntax (2)
 cherny-2	90.8	προίεσο	117	the page (leaf 39) has προίεσο, as ours: text settled. Expected προΐεσο with diaeresis; the parse (present imperative middle of προΐημι, note 9: προ-ίεσθαι) is sure (1)
 cherny-2	91.6	ὄναιτ’	118	the page (leaf 40) has Ἆρ’ ὄναιτ’ ἄνθρωπος without ἄν, as ours: text settled. A potential question wants ἄν; so no potential mark is set (2)
-cherny-2	93.1	ἔσωζε, σῷζε	120	the page (leaf 42) has ἔσωζε and σῶζε, both without iota; ours has ἔσωζε and σῷζε: one spelling is wanted, σῴζω of the site or that of the page (2)
 cherny-2	93.6	Ξέρξης … ἁρπάσαι	120	the page counts this sentence as 7; on the site it is the end of 93.6. The words agree; the program for study texts cannot yet cut a section in two
 # closed on 30 December 2026: the quotation marks of Cherny are put in from the page images (102, two readers: tools/stages/cherny_quotes_2026-12-30.tsv; owner, 30 December 2026)
 site	all texts	ἀείρω / αἴρω; στόρνυμι / στορέννυμι	-	two verbs under two headwords each; one rule for each pair is wanted from the owner. Forms, dictionaries, consequences and a recommendation (αἴρω, στόρνυμι): headword_pairs_2026-12-30.md
