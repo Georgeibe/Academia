@@ -21,7 +21,7 @@ def sections(d): return {f'{p[0]}.{s[0]}': (s[2][0] - 1, s[2][1]) for p in d['pa
 def books():
     """{text: (book number, folder of the answers)}, {answer file: hash}"""
     L = [l.rstrip('\n').split('\t') for l in open(BOOKS, encoding='utf8') if l.strip() and l[0] != '#']; return {r[1]: (r[2], r[3]) for r in L if r[0] == 'book'}, {r[1]: r[2] for r in L if r[0] == 'file'}
-COMPLETE = {'anabasis': 7, 'crito': 1, 'euthyphro': 1, 'apology': 1, 'laches': 1, 'ion': 1, 'charmides': 1, 'meno': 1, 'hippiasmajor': 1, 'alcibiades': 1, 'protagoras': 1, 'xapology': 1, 'phaedo': 1, 'gorgias': 1, 'phaedrus': 1}   # works whose infinitives are all done, and the number of their books: the third anchor, for a book gone from the register and from the list at once
+COMPLETE = {'anabasis': 7, 'crito': 1, 'euthyphro': 1, 'apology': 1, 'laches': 1, 'ion': 1, 'charmides': 1, 'meno': 1, 'hippiasmajor': 1, 'alcibiades': 1, 'protagoras': 1, 'xapology': 1, 'phaedo': 1, 'gorgias': 1, 'phaedrus': 1, 'psymposium': 1}   # works whose infinitives are all done, and the number of their books: the third anchor, for a book gone from the register and from the list at once
 def required(): return [f'{w}-{k}' if n > 1 else w for w, n in COMPLETE.items() for k in range(1, n + 1)]
 def missing(rows, bk, req=()):
     have = {r[0] for r in rows}; return [('a finished book has no lines in the register', t) for t in bk if t not in have] + [('not in the list of finished books', t) for t in sorted(have - set(bk))] + [('a book of a complete work is gone from the list of finished books', t) for t in req if t not in bk]
@@ -265,7 +265,7 @@ def fit(rows, texts):
                     p = par(j); other = 'nominative' if c == 'aci' else 'accusative'
                     if other in p and lem(j) != 'ὁ': no(f'a word in the {other}', W[j][0])
                     if p.startswith(('conjunction', 'particle')) and W[j][0] != 'ἢ': no('a conjunction or particle among the words', W[j][0])
-                    if 'genitive' in p: no('a genitive that depends on the subject is no word of the mark', W[j][0])
+                    if 'genitive' in p and M[j] != 'n': no('a genitive that depends on the subject is no word of the mark', W[j][0])
                     z = lambda k: tuple(par(k).split(':')[-1].split()[-3:])
                     if j and j - 1 not in m and lem(j - 1) == 'ὁ' and p.startswith(('noun', 'adjective')) and z(j - 1)[:2] == z(j)[:2] and not par(j + 1).startswith('verb') and not any(q[1] == 'art_inf' and j - 1 in q[2] for q in d['C']): no('the article of a word of the mark is missing', W[j][0])
                     if case in p and M[j] in ('o', 's' if c == 'aci' else 'S'): no('the member of a word is not that of the mark', W[j][0], M[j])

@@ -56,3 +56,7 @@
 2. «Федон» (1099) и «Горгий» (1272) закончены по инфинитивам вместе с аудитом: infinitives_phaedo, _2, infinitives_gorgias, _2, отчёты syntax_infinitives_*_2026-12-31.md.
 3. Идёт пересборка (/tmp/v24/run4.log), затем provenance, after.sh, контрольное чтение изменённых разделов (card_read coverage), этапы (ser9.sh), полный контроль 97.
 4. «Федр»: листы и ответы /tmp/v24/pr (r1p1–6, r2p1–6); дальше infinitives_pack.py check, third, take, /tmp/v24/enter_inf.py, old, oldtake, oldapply.py, openr.py, аудит.
+
+## 31 декабря 2026, 03:30 — та же ветка (последний коммит — см. git log; рабочая копия /tmp/phil18)
+«Федон», «Горгий», «Федр», «Пир» Платона закончены по инфинитивам вместе с аудитом. Контрольное чтение изменённых разделов: /tmp/v24/r3, /tmp/v24/r4 приняты; остаётся чтение разделов «Пира» и мест из /tmp/v24/ctl2.txt. Идёт пересборка /tmp/v24/run7.log; дальше provenance, /tmp/v18/after.sh, card_read coverage, ser9.sh, полный контроль 97, gate --checks, push.
+Следующее произведение: «Теэтет», листы /tmp/v24/th.
