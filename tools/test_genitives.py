@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genitives that depend on ἄξιος, αἴτιος or a comparative (EDITORIAL.md 15a, 30 December 2026). Usage: test_genitives.py [DIR with data/]
 1. every line of tools/gen_comp.tsv means a genitive and a comparative, never a superlative; the genitive is an adverbial (d; an article standing alone keeps t, a participle in the genitive absolute P);
-2. the page has exactly these pairs (data GC), so the card can name the comparative; 3. every genitive decided for ἄξιος, αἴτιος in tools/stages/genitives_2026-12-30.tsv is i, with the noun τὸ αἴτιον a;
+2. the page has exactly these pairs (data GC), so the card can name the comparative; 3. every genitive decided for ἄξιος, αἴτιος in tools/stages/genitives_2026-12-30.tsv is i, with the noun τὸ αἴτιον a, and every word of …_2026-12-31.tsv has the member decided there;
 4. every note of tools/text_notes.tsv stands on its card, in a study text too (30 December 2026: they had none)."""
 import glob, json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tools')); A = sys.argv[1] if len(sys.argv) > 1 else R
@@ -24,12 +24,19 @@ for t, sec, g, c in rows('gen_comp.tsv'):
     except ValueError as e: fail(t, sec, g, c, e); continue
     GC.setdefault(t, {}).setdefault(str(i + 1), []).append(j + 1); m = d['R'][i]
     if 'genitive' not in par(d, i) and 'numeral' not in par(d, i): fail('no genitive:', t, sec, g, par(d, i))
-    if 'comparative' not in par(d, j): fail('no comparative:', t, sec, c, par(d, j))
+    if 'comparative' not in par(d, j) and not re.search('πλάσιος$|πλασίων$', d['L'][d['W'][j][1]][0]): fail('no comparative:', t, sec, c, par(d, j))
     if not (m == 'd' or m == 't' and 'article' in par(d, i) or m == 'P' and 'participle' in par(d, i)): fail('a genitive of comparison is d:', t, sec, g, m)
 for f in glob.glob(os.path.join(A, 'data', '*.json')):
     t = os.path.basename(f)[:-5]; d = data(t)
     if isinstance(d, dict) and 'W' in d and (d.get('GC') or {}) != PT.comparison(t, d): fail('the page has other pairs than the register:', t)
     if isinstance(d, dict) and 'W' in d and {k: sorted(v) for k, v in (d.get('GC') or {}).items()} != {k: sorted(v) for k, v in GC.get(t, {}).items()}: fail('GC and the lines read here differ:', t)
+for r in rows('stages/genitives_2026-12-31.tsv'):      # the second group and -πλάσιος: each word has the member decided for it
+    if 'school book' in r[7]: continue
+    for w in re.split('; ', r[7]):
+        m = re.fullmatch(r'(\S+) (?:. ?→ ?|)([ida])', w)
+        if not m: continue
+        i = at(data(r[1]), r[2], m[1]); n[1] += 1
+        if data(r[1])['R'][i] != m[2]: fail(f'{m[2]} is decided:', r[1], r[2], m[1], data(r[1])['R'][i])
 for r in rows('text_notes.tsv'):
     d = data(r[0]); i = one_in(d, r[1], r[2])
     if (d.get('TN') or {}).get(str(i + 1)) != r[3:6]: fail('a note of text_notes.tsv is not on the card:', *r[:3])

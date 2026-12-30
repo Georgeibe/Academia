@@ -53,7 +53,7 @@ def check(sheet, name='', of=None):
             own_, *rest = l[2:].split(' | note:')[0].split(' | '); near = forms(t, at[1])
             for x in [own_, *rest]:
                 if x.startswith('cards '): x = re.sub(r'=[^,]*', '', x[6:])
-                for w in re.findall(rf'({G}+)(?:#\d+)?(?:@(\d+\.\d+))?', nfc(x)):
+                for w in re.findall(rf'({G}+)(?:#\d+)?(?:@@?(\d+\.\d+))?', nfc(x)):
                     if w[0] not in (forms(t, w[1]) if w[1] else near) and not any(w[0] in forms(t, q) for q in _next(t, at[1])): no('a form that the text does not have there', w[0])
             continue
         a, b = S[at[1]]

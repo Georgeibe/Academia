@@ -9,7 +9,7 @@ import glob, json, os, sys, unicodedata as ud
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = sys.argv[1] if len(sys.argv) > 1 else R; nf = lambda s: ud.normalize('NFC', s); bad = 0; n = [0] * 9
 KEY = {'art_inf': {'τὸ', 'τό', 'τοῦ', 'τῷ'}, 'hoste_inf': {'ὥστε', 'ὥστ’', 'ὥσθ’', 'ὡς', 'ὥς'}, 'prin': {'πρὶν', 'πρίν'}}
 FULL = {tuple(l.split('\t')[1:4]) for l in open(os.path.join(R, 'tools/stages/syntax_backlog_2026-12-29.tsv'), encoding='utf8') if l.startswith('ὥστε\t') and 'governor kept' in l}
-READ = {tuple(r[:4]): (r[5], r[8]) for f in ('mark_words_2026-12-29.tsv', 'mark_words_2_2026-12-29.tsv', 'mark_words_3_2026-12-29.tsv', 'mark_words_4_2026-12-30.tsv') for r in (l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools/stages', f), encoding='utf8') if l[0] != '#')}      # the second list holds where both have the mark
+READ = {tuple(r[:4]): (r[5], r[8]) for f in ('mark_words_2026-12-29.tsv', 'mark_words_2_2026-12-29.tsv', 'mark_words_3_2026-12-29.tsv', 'mark_words_4_2026-12-30.tsv', 'mark_words_5_2026-12-31.tsv') for r in (l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools/stages', f), encoding='utf8') if l[0] != '#')}      # the second list holds where both have the mark
 GONE = {k for k, v in READ.items() if v[1] == 'taken out'}; READ = {k: v for k, v in READ.items() if k not in GONE}
 READ.pop(('cherny-2', '97.6', 'aci', 'ἀναδοθῆναι'), None)     # the word is ἀναδοθῆναί since the page was looked at (30 December 2026): fourth list
 READ.pop(('statesman', '301.5', 'aci', 'γίγνεσθαι'), None)      # personal since the second list: nci
