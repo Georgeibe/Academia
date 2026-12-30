@@ -7764,7 +7764,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "2ade3597",
    "data": {
     "psymposium.json": "e79f24f016dc"
    },
@@ -7772,7 +7772,7 @@
    "evidence": "tools/stages/evidence/psymposium/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -7786,7 +7786,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "05df17e121c7",
+   "log_sha": "3c88e00146d5",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -9928,7 +9928,7 @@
      "ἱμάτιον": "4a6bbdf13b3e",
      "ἱστουργία": "30cf20ed593f",
      "ἴασις": "208ddbb19a53",
-     "ἴον": "a9e6d0293d9c",
+     "ἴον": "f282caf2f0a4",
      "ἴσος": "eafa0af20c64",
      "ἴσχω": "3324ad4725d1",
      "ἴτης": "c75dbcf133b0",
@@ -9969,7 +9969,7 @@
      "ὁποῖος": "0189ae938b50",
      "ὁπόσος": "ff9da6c92935",
      "ὁπότερος": "73e93193ad1d",
-     "ὁράω": "efce3be6255e",
+     "ὁράω": "ea635cdcb2e5",
      "ὁρίζω": "a7df4864a23c",
      "ὁρατός": "d40266d98075",
      "ὁρμάω": "5188a6011bcb",
@@ -10054,9 +10054,9 @@
      "ῥῆμα": "a797ad09fa17"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
+   "why": ""
   },
   "A12": {
    "algo": {

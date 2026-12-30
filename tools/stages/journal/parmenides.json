@@ -5285,7 +5285,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "2ade3597",
    "data": {
     "parmenides.json": "2024cbf4b721"
    },
@@ -5293,7 +5293,7 @@
    "evidence": "tools/stages/evidence/parmenides/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -5307,7 +5307,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "2075efc73cca",
+   "log_sha": "5ad61ad6954f",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -6139,7 +6139,7 @@
      "ὁμώνυμος": "f32fa3222090",
      "ὁποῖος": "0189ae938b50",
      "ὁπότερος": "73e93193ad1d",
-     "ὁράω": "efce3be6255e",
+     "ὁράω": "ea635cdcb2e5",
      "ὁρίζω": "a7df4864a23c",
      "ὁρμάω": "5188a6011bcb",
      "ὁρμή": "b62ca70af7db",
@@ -6173,9 +6173,9 @@
      "ῥύπος": "c65d673792e3"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
+   "why": ""
   },
   "A12": {
    "algo": {

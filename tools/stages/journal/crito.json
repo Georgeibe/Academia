@@ -2803,7 +2803,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "2ade3597",
    "data": {
     "crito.json": "56bd31ddc6b5"
    },
@@ -2811,7 +2811,7 @@
    "evidence": "tools/stages/evidence/crito/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -2825,7 +2825,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "54dea8d1c449",
+   "log_sha": "d4e5da0cc0dd",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -3360,7 +3360,7 @@
      "τείνω": "ecb6a270a554",
      "τεκμήριον": "f42917a9ad54",
      "τεκμαίρομαι": "522692f12e9b",
-     "τελέω": "3c8f8c24714a",
+     "τελέω": "b88ab52f458c",
      "τελευτάω": "99856789aef2",
      "τελευταῖος": "6f90dd36c11d",
      "τηλικοῦτος": "0948dcddc74f",
@@ -3600,7 +3600,7 @@
      "ὁ": "78c98a2f42a8",
      "ὁμολογέω": "f95926cc6949",
      "ὁμολογία": "859b951b3927",
-     "ὁράω": "efce3be6255e",
+     "ὁράω": "ea635cdcb2e5",
      "ὁστισοῦν": "fa3e36a26444",
      "ὄρθρος": "c783b0ad220e",
      "ὄφελος": "4eee8270468e",
@@ -3629,9 +3629,9 @@
      "ῥᾴθυμος": "1cbfd0eb0e42"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
+   "why": ""
   },
   "A12": {
    "algo": {

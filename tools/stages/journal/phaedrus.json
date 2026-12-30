@@ -8538,7 +8538,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "2ade3597",
    "data": {
     "phaedrus.json": "7d80f3f37046"
    },
@@ -8546,7 +8546,7 @@
    "evidence": "tools/stages/evidence/phaedrus/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -8560,7 +8560,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "bc3e9aaf75e9",
+   "log_sha": "b14b52dac715",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -9282,7 +9282,7 @@
      "αἰτιάομαι": "603899beedef",
      "αἱμύλος": "4866a0534eb6",
      "αἱρέω": "2e0d81b3b7f7",
-     "αἴρω": "2161240b4b28",
+     "αἴρω": "2239153e970f",
      "αἴσθησις": "7d8ac651c4f8",
      "αἴτιος": "94eedb79006b",
      "αἵρεσις": "04bc2f809e77",
@@ -10266,7 +10266,7 @@
      "τεκμήριον": "f42917a9ad54",
      "τεκμαίρομαι": "522692f12e9b",
      "τεκταίνομαι": "ad832788d0a4",
-     "τελέω": "3c8f8c24714a",
+     "τελέω": "b88ab52f458c",
      "τελεσιουργός": "7d0d72cd129e",
      "τελεστικός": "cd5a449b0c0b",
      "τελετή": "17e005f2b56a",
@@ -11055,7 +11055,7 @@
      "ὁποδαπός": "af43db856f60",
      "ὁποῖος": "0189ae938b50",
      "ὁπόσος": "ff9da6c92935",
-     "ὁράω": "efce3be6255e",
+     "ὁράω": "ea635cdcb2e5",
      "ὁρίζω": "a7df4864a23c",
      "ὁρκωμόσια": "9534659172d7",
      "ὁρμάω": "5188a6011bcb",
@@ -11164,9 +11164,9 @@
      "ῥῆσις": "7837c478dcae"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
+   "why": ""
   },
   "A12": {
    "algo": {

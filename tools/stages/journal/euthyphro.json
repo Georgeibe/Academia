@@ -3027,7 +3027,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "2ade3597",
    "data": {
     "euthyphro.json": "c648bc7c6635"
    },
@@ -3035,7 +3035,7 @@
    "evidence": "tools/stages/evidence/euthyphro/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -3049,7 +3049,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "3ec176d20e50",
+   "log_sha": "ee814ecefb6a",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -3796,7 +3796,7 @@
      "ὁμολογέω": "f95926cc6949",
      "ὁμοτράπεζος": "427a6b978569",
      "ὁπότερος": "73e93193ad1d",
-     "ὁράω": "efce3be6255e",
+     "ὁράω": "ea635cdcb2e5",
      "ὁρίζω": "a7df4864a23c",
      "ὁσιότης": "9ae4b648a462",
      "ὁστισοῦν": "fa3e36a26444",
@@ -3824,9 +3824,9 @@
      "ῥῖγος": "1cadf3d80c4e"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
+   "why": ""
   },
   "A12": {
    "algo": {

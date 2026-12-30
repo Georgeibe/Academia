@@ -9946,7 +9946,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "2ade3597",
    "data": {
     "gorgias.json": "ceb3b2bd08ae"
    },
@@ -9954,7 +9954,7 @@
    "evidence": "tools/stages/evidence/gorgias/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -9968,7 +9968,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "8a44812ecc7d",
+   "log_sha": "f160d78e114d",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -11240,7 +11240,7 @@
      "πατρίς": "79671c3b2c56",
      "παυστέος": "498b66a46ffe",
      "παχύνω": "730597c7a856",
-     "παχύς": "80034a3ff78c",
+     "παχύς": "a3031bfccb44",
      "παύω": "ab46d9dee5b3",
      "παῖς": "1b1003b5301b",
      "πείθω": "15dc83541b4e",
@@ -12130,7 +12130,7 @@
      "ὁποῖος": "0189ae938b50",
      "ὁπόσος": "ff9da6c92935",
      "ὁπότερος": "73e93193ad1d",
-     "ὁράω": "efce3be6255e",
+     "ὁράω": "ea635cdcb2e5",
      "ὁρίζω": "a7df4864a23c",
      "ὁρμάω": "5188a6011bcb",
      "ὁστισοῦν": "fa3e36a26444",
@@ -12206,9 +12206,9 @@
      "Ῥαδάμανθυς": "19738647c388"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
+   "why": ""
   },
   "A12": {
    "algo": {

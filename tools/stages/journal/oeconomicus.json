@@ -8947,7 +8947,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "2ade3597",
    "data": {
     "oeconomicus.json": "f355a991657c"
    },
@@ -8955,7 +8955,7 @@
    "evidence": "tools/stages/evidence/oeconomicus/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -8969,7 +8969,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "42001b486595",
+   "log_sha": "c03f6aa4232a",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -10292,7 +10292,7 @@
      "πατήρ": "07e3776f63ab",
      "πατρίς": "79671c3b2c56",
      "παχύνω": "730597c7a856",
-     "παχύς": "80034a3ff78c",
+     "παχύς": "a3031bfccb44",
      "παύω": "ab46d9dee5b3",
      "παῖς": "1b1003b5301b",
      "πείθω": "15dc83541b4e",
@@ -10602,7 +10602,7 @@
      "τεκμήριον": "f42917a9ad54",
      "τεκνοποιέω": "dd82510279e6",
      "τεκτονικός": "e7d46885b7a2",
-     "τελέω": "3c8f8c24714a",
+     "τελέω": "b88ab52f458c",
      "τετραίνω": "1afa0e9610cd",
      "τεχνίτης": "3bb4f09fd517",
      "τεῖχος": "b9387277e992",
@@ -11285,7 +11285,7 @@
      "ὁποῖος": "0189ae938b50",
      "ὁπόσος": "ff9da6c92935",
      "ὁπότερος": "73e93193ad1d",
-     "ὁράω": "efce3be6255e",
+     "ὁράω": "ea635cdcb2e5",
      "ὁρίζω": "a7df4864a23c",
      "ὁρμάω": "5188a6011bcb",
      "ὁρμίζω": "31e076700fcb",
@@ -11372,9 +11372,9 @@
      "ῥῖγος": "1cadf3d80c4e"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
+   "why": ""
   },
   "A12": {
    "algo": {

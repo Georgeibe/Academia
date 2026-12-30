@@ -1,14 +1,10 @@
-== python3 tools/test_corpus.py: exit 1
+== python3 tools/test_corpus.py: exit 0 (run of 2026-12-30 05:36:22, no file changed since)
 SUSPECT adv_ws           3  (not yet reviewed: 0)
-SUSPECT art_case         113  (not yet reviewed: 3)
-    new: rouse 3599 τοῦ (genitive) + πῖ (nominative)
-    new: rouse 11177 τὸ (nominative) + μηδένα (accusative)
-    new: rouse 30524 τὴν (accusative) + πλείοσιν (dative)
-SUSPECT art_gender       28  (not yet reviewed: 1)
-    new: cherny-2 4568 τὰς (feminine) + πλεῖστον (masculine)
+SUSPECT art_case         113  (not yet reviewed: 0)
+SUSPECT art_gender       28  (not yet reviewed: 0)
 SUSPECT art_pron         44  (not yet reviewed: 0)
 SURE    hn_d_egw         1
 
-== python3 tools/test_decisions.py: exit 0 (run of 2026-12-30 04:02:48, no file changed since)
+== python3 tools/test_decisions.py: exit 0 (run of 2026-12-30 05:36:24, no file changed since)
 decisions: 15 cards, 3 restored lines, critical signs, Phdr. 270a note; FAIL: 0
 

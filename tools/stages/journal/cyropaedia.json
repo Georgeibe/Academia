@@ -28057,11 +28057,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 92710
+    "syntax": 92711
    },
-   "commit": "c3ebe8d3",
+   "commit": "2ade3597",
    "data": {
-    "cyropaedia-1.json": "7b607dcc11cb",
+    "cyropaedia-1.json": "43bb8fae2b2e",
     "cyropaedia-2.json": "e6fa45c9e13b",
     "cyropaedia-3.json": "fd3e5f80fbe1",
     "cyropaedia-4.json": "b37d9877b4d8",
@@ -28084,7 +28084,7 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "67e3ae7bdb78",
+   "log_sha": "50c9444734f9",
    "rules": {
     "tools/alt_context.tsv": "b5bf84269d01",
     "tools/hortative.tsv": "c2087303c742",
@@ -28123,6 +28123,7 @@
      "1:άπειρος": "7fd15d6a0c52",
      "1:άπερ": "de7935e6e3dc",
      "1:άπορος": "9c0b59d8e8ea",
+     "1:άρας": "19ac030de65c",
      "1:άριστα": "88d7a922cdaa",
      "1:άριστον": "78a8a69b2b08",
      "1:άρκτοι": "980f3bab8296",
@@ -39265,9 +39266,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "2ade3597",
    "data": {
-    "cyropaedia-1.json": "7b607dcc11cb",
+    "cyropaedia-1.json": "43bb8fae2b2e",
     "cyropaedia-2.json": "e6fa45c9e13b",
     "cyropaedia-3.json": "fd3e5f80fbe1",
     "cyropaedia-4.json": "b37d9877b4d8",
@@ -39280,7 +39281,7 @@
    "evidence": "tools/stages/evidence/cyropaedia/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -39294,7 +39295,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "2f2024c11292",
+   "log_sha": "f66bc92b576e",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -45545,7 +45546,7 @@
      "1:ὁπλίζω": "cd4b1479f885",
      "1:ὁποῖος": "0189ae938b50",
      "1:ὁπόσος": "ff9da6c92935",
-     "1:ὁράω": "efce3be6255e",
+     "1:ὁράω": "ea635cdcb2e5",
      "1:ὁρατός": "d40266d98075",
      "1:ὁρμάω": "5188a6011bcb",
      "1:ὁστισοῦν": "fa3e36a26444",
@@ -45973,7 +45974,7 @@
      "2:πατήρ": "07e3776f63ab",
      "2:πατρίς": "79671c3b2c56",
      "2:πατριώτης": "846dd001d699",
-     "2:παχύς": "80034a3ff78c",
+     "2:παχύς": "a3031bfccb44",
      "2:παῖς": "1b1003b5301b",
      "2:πείθω": "15dc83541b4e",
      "2:πεδίον": "b3e7e9f264f7",
@@ -46565,7 +46566,7 @@
      "2:ὁπλίζω": "cd4b1479f885",
      "2:ὁποῖος": "0189ae938b50",
      "2:ὁπόσος": "ff9da6c92935",
-     "2:ὁράω": "efce3be6255e",
+     "2:ὁράω": "ea635cdcb2e5",
      "2:ὁρμάω": "5188a6011bcb",
      "2:ὁστισοῦν": "fa3e36a26444",
      "2:ὄνομα": "2de24fcdf016",
@@ -47576,7 +47577,7 @@
      "3:ὁμότιμος": "665b62f9f4e7",
      "3:ὁπόσος": "ff9da6c92935",
      "3:ὁπότερος": "73e93193ad1d",
-     "3:ὁράω": "efce3be6255e",
+     "3:ὁράω": "ea635cdcb2e5",
      "3:ὁρμή": "b62ca70af7db",
      "3:ὁστισοῦν": "fa3e36a26444",
      "3:ὄρθιος": "73d23c8a3c7a",
@@ -47656,7 +47657,7 @@
      "4:αἰχμή": "45eee83c0984",
      "4:αἱρέω": "2e0d81b3b7f7",
      "4:αἴξ": "66ec25e8a123",
-     "4:αἴρω": "2161240b4b28",
+     "4:αἴρω": "2239153e970f",
      "4:αὐλέω": "fcbb655fad8e",
      "4:αὐλίζομαι": "49f5b4383107",
      "4:αὐξάνω": "32e680504024",
@@ -48599,7 +48600,7 @@
      "4:ὁποῖος": "0189ae938b50",
      "4:ὁπόσος": "ff9da6c92935",
      "4:ὁπότερος": "73e93193ad1d",
-     "4:ὁράω": "efce3be6255e",
+     "4:ὁράω": "ea635cdcb2e5",
      "4:ὁρμάω": "5188a6011bcb",
      "4:ὁστισοῦν": "fa3e36a26444",
      "4:ὄις": "5fa1e19aec1d",
@@ -49739,7 +49740,7 @@
      "5:ὁποῖος": "0189ae938b50",
      "5:ὁπόσος": "ff9da6c92935",
      "5:ὁπότερος": "73e93193ad1d",
-     "5:ὁράω": "efce3be6255e",
+     "5:ὁράω": "ea635cdcb2e5",
      "5:ὁρμάω": "5188a6011bcb",
      "5:ὁστισοῦν": "fa3e36a26444",
      "5:ὄις": "5fa1e19aec1d",
@@ -50403,7 +50404,7 @@
      "6:ταράσσω": "5eed3ea261a5",
      "6:ταχύς": "149bbeec4c09",
      "6:τειχίζω": "2346104e633a",
-     "6:τελέω": "3c8f8c24714a",
+     "6:τελέω": "b88ab52f458c",
      "6:τελευταῖος": "6f90dd36c11d",
      "6:τεσσαράκοντα": "ab135197b463",
      "6:τετράπους": "aca1c24a1ba6",
@@ -50834,7 +50835,7 @@
      "6:ὁπλοφόρος": "cf7173074906",
      "6:ὁπόσος": "ff9da6c92935",
      "6:ὁπότερος": "73e93193ad1d",
-     "6:ὁράω": "efce3be6255e",
+     "6:ὁράω": "ea635cdcb2e5",
      "6:ὁρμάω": "5188a6011bcb",
      "6:ὁρμή": "b62ca70af7db",
      "6:ὁρμαθός": "a75f17131d77",
@@ -50937,7 +50938,7 @@
      "7:αἰτιατέος": "260a3dadf1e7",
      "7:αἰχμάλωτος": "dfad26c1d834",
      "7:αἱρέω": "2e0d81b3b7f7",
-     "7:αἴρω": "2161240b4b28",
+     "7:αἴρω": "2239153e970f",
      "7:αὐτουργός": "eb172ea9294d",
      "7:αὐτόμολος": "67564f462be1",
      "7:αὐτός": "accb7b157531",
@@ -52054,7 +52055,7 @@
      "7:ὁποῖος": "0189ae938b50",
      "7:ὁπόσος": "ff9da6c92935",
      "7:ὁπότερος": "73e93193ad1d",
-     "7:ὁράω": "efce3be6255e",
+     "7:ὁράω": "ea635cdcb2e5",
      "7:ὁρμάω": "5188a6011bcb",
      "7:ὁστισοῦν": "fa3e36a26444",
      "7:ὄμνυμι": "25e43663d912",
@@ -52955,7 +52956,7 @@
      "8:ταχύς": "149bbeec4c09",
      "8:ταῦρος": "dcac9821dd09",
      "8:τεκμαίρομαι": "522692f12e9b",
-     "8:τελέω": "3c8f8c24714a",
+     "8:τελέω": "b88ab52f458c",
      "8:τελεστήριον": "ba5b55c03b78",
      "8:τελευτάω": "99856789aef2",
      "8:τελευτή": "2d3f01e4930d",
@@ -53478,7 +53479,7 @@
      "8:ἕτερος": "8cfb77358888",
      "8:ἕψω": "e061e8d860ac",
      "8:ἕως": "415b4b675b12",
-     "8:Ἐκβάτανα": "67dd25f43814",
+     "8:Ἐκβάτανα": "ffa1158bca6c",
      "8:Ἐρυθρός": "08895b7bd324",
      "8:Ἑλλήσποντος": "884db87d3bac",
      "8:Ἕλλην": "89a027ee2c60",
@@ -53551,7 +53552,7 @@
      "8:ὁποῖος": "0189ae938b50",
      "8:ὁπόσος": "ff9da6c92935",
      "8:ὁπότερος": "73e93193ad1d",
-     "8:ὁράω": "efce3be6255e",
+     "8:ὁράω": "ea635cdcb2e5",
      "8:ὁρίζω": "a7df4864a23c",
      "8:ὁρμάω": "5188a6011bcb",
      "8:ὁστισοῦν": "fa3e36a26444",
@@ -53630,9 +53631,9 @@
      "8:Ῥεομίθρης": "1cb9573765dd"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
+   "why": ""
   },
   "A12": {
    "algo": {

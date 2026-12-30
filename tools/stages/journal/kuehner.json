@@ -2362,15 +2362,16 @@
    "checked": {
     "sections": 1116
    },
-   "commit": "330b2acc",
+   "commit": "2ade3597",
    "data": {
-    "kuehner.json": "16f0fa81be44"
+    "kuehner.json": "87d8e4442bc8"
    },
-   "date": "2026-12-23",
+   "date": "2026-12-30",
    "evidence": "tools/stages/evidence/kuehner/A04.log",
    "exits": {
     "sections": 0
    },
+   "imports": {},
    "log_sha": "a5f35a52e4b0",
    "rules": {},
    "snapshot": {
@@ -2932,7 +2933,7 @@
      "45.10": "a6015d1ef625",
      "45.11": "0e2ca0185b40",
      "45.12": "88ed3cbbc8fc",
-     "45.13": "65b9d6fce75b",
+     "45.13": "0258bd85fbdc",
      "45.14": "2f10f2253468",
      "45.15": "7bf8d7e8c6fd",
      "45.2": "fb5f14c4ade7",
@@ -3072,7 +3073,7 @@
      "53.13": "12b4a92ef0f7",
      "53.14": "2df892a59087",
      "53.15": "da3729880eff",
-     "53.2": "27cfffe903b8",
+     "53.2": "6f58892091ce",
      "53.3": "9301a1dde361",
      "53.4": "55308409cb24",
      "53.5": "a68532df896e",
@@ -3216,7 +3217,7 @@
      "6.6": "36cd33557bce",
      "6.7": "fa8b78e4a549",
      "6.8": "48aac22fa760",
-     "6.9": "1cdbab095da7",
+     "6.9": "a7e41b86bd90",
      "60.1": "f5bf8f871a7b",
      "60.10": "2a7d0adb53c8",
      "60.11": "7454823544a1",
@@ -3488,7 +3489,7 @@
      "9.4": "0e1fb255a549",
      "9.5": "2b7eea1b9851",
      "9.6": "2b21fee3b64a",
-     "9.7": "07bcb4989519",
+     "9.7": "271f5e2ac219",
      "9.8": "cdcf3c8c86b0",
      "9.9": "39fa62b5bcf0"
     },
@@ -3510,20 +3511,20 @@
     "python3 tools/test_corpus.py": "whole corpus",
     "python3 tools/test_decisions.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "2ade3597",
    "data": {
     "kuehner.json": "87d8e4442bc8"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/kuehner/A07.log",
    "exits": {
-    "python3 tools/test_corpus.py": 1,
+    "python3 tools/test_corpus.py": 0,
     "python3 tools/test_decisions.py": 0
    },
    "imports": {
     "tools/lemma_entries.py": "d2a280791f3d"
    },
-   "log_sha": "5e0ce21ffe38",
+   "log_sha": "da5cf3473c84",
    "rules": {
     "tools/test_corpus_reviewed.tsv": "32b0e02a5017"
    },
@@ -4647,9 +4648,9 @@
      "9.9": "9d566bc713e4"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "SUSPECT adv_ws           3  (not yet reviewed: 0)\nSUSPECT art_case         113  (not yet reviewed: 3)\n    new: rouse 3599 τοῦ (genitive) + πῖ (nominative)\n    new: rouse 11177 τὸ (nominative) + μηδένα (accusative)\n    new: rouse 30524 τὴν (accusative) + πλείοσιν (dative)\nSUSPECT art_gender       28 "
+   "why": ""
   },
   "A08": {
    "algo": {
@@ -9925,7 +9926,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "2ade3597",
    "data": {
     "kuehner.json": "87d8e4442bc8"
    },
@@ -9933,7 +9934,7 @@
    "evidence": "tools/stages/evidence/kuehner/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -9947,7 +9948,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "ebd357959865",
+   "log_sha": "613a6661093f",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -10912,7 +10913,7 @@
      "κρατύς": "dd66cfdf795f",
      "κραυγή": "90903ac4a5c4",
      "κριτής": "366475817cf7",
-     "κροκόδειλος": "6f6b2fd0ce00",
+     "κροκόδειλος": "ac1cfed78f14",
      "κρούω": "d3226030a88e",
      "κρυπτός": "a98b71e6a80d",
      "κρύπτω": "b5ac4b4c20d6",
@@ -11111,7 +11112,7 @@
      "πίνω": "c6ceff9973e0",
      "πίπτω": "af7f7f358489",
      "πίστις": "f86f71316059",
-     "πίων": "dcbd8a07276b",
+     "πίων": "ec65a7c43800",
      "παίζω": "c074f19d4c76",
      "παγίς": "ac8eab05f7e8",
      "παιάν": "df6841c891f4",
@@ -11364,10 +11365,10 @@
      "ταραχή": "59a66e49e37a",
      "ταυτολογία": "68e4079be5d9",
      "ταχύς": "149bbeec4c09",
-     "ταώς": "7ab8370e1904",
+     "ταώς": "177421b37f19",
      "ταῦρος": "dcac9821dd09",
      "τείρω": "deb982a6bf83",
-     "τελέω": "3c8f8c24714a",
+     "τελέω": "b88ab52f458c",
      "τελευτάω": "99856789aef2",
      "τετρακισχίλιοι": "22b65db70264",
      "τετρακόσιοι": "e64923cd2dcc",
@@ -11450,7 +11451,7 @@
      "χαρίζω": "dab18759bdaf",
      "χείρ": "21b5cc13ff96",
      "χειρόω": "581369b6fb28",
-     "χελιδών": "03b82af15c13",
+     "χελιδών": "5883a54dd146",
      "χηρόω": "a66dd8c3d053",
      "χθών": "bdcabbf58f76",
      "χιών": "681a4543a3e3",
@@ -11928,7 +11929,7 @@
      "ὁμιλία": "364fa49d604f",
      "ὁμοιότης": "149b5985c167",
      "ὁπλίτης": "81b05437304a",
-     "ὁράω": "efce3be6255e",
+     "ὁράω": "ea635cdcb2e5",
      "ὁρίζω": "a7df4864a23c",
      "ὁρμάω": "5188a6011bcb",
      "ὁρμή": "b62ca70af7db",
@@ -11983,7 +11984,7 @@
      "ῥίψ": "809a45517b16",
      "ῥεῦμα": "a87e1a9e681a",
      "ῥοδοδάκτυλος": "c84121b0684f",
-     "ῥόδον": "3b4af99e0dd6",
+     "ῥόδον": "82cf05498073",
      "ῥόπαλον": "03333a12da3b",
      "ῥώννυμι": "0676a9d0e9d8",
      "ῥᾴδιος": "6dfa190214a6",
@@ -11991,9 +11992,9 @@
      "ῥῖγος": "1cadf3d80c4e"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
+   "why": ""
   },
   "A12": {
    "algo": {

@@ -8741,7 +8741,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "2ade3597",
    "data": {
     "phaedo.json": "deba93ccd498"
    },
@@ -8749,7 +8749,7 @@
    "evidence": "tools/stages/evidence/phaedo/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -8763,7 +8763,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "d7a10a1e27fb",
+   "log_sha": "37220c912f47",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -10304,7 +10304,7 @@
      "τείνω": "ecb6a270a554",
      "τεκμήριον": "f42917a9ad54",
      "τεκμαίρομαι": "522692f12e9b",
-     "τελέω": "3c8f8c24714a",
+     "τελέω": "b88ab52f458c",
      "τελετή": "17e005f2b56a",
      "τελευτάω": "99856789aef2",
      "τελευτή": "2d3f01e4930d",
@@ -10401,7 +10401,7 @@
      "χαμαίζηλος": "1db15c56efeb",
      "χαρίεις": "4e2465b69a84",
      "χείρ": "21b5cc13ff96",
-     "χελιδών": "03b82af15c13",
+     "χελιδών": "5883a54dd146",
      "χθών": "bdcabbf58f76",
      "χιών": "681a4543a3e3",
      "χορδή": "36adcd322391",
@@ -10978,7 +10978,7 @@
      "ὁμότροφος": "8b90084733d5",
      "ὁμώνυμος": "f32fa3222090",
      "ὁποῖος": "0189ae938b50",
-     "ὁράω": "efce3be6255e",
+     "ὁράω": "ea635cdcb2e5",
      "ὁρίζω": "a7df4864a23c",
      "ὁρατός": "d40266d98075",
      "ὁρμάω": "5188a6011bcb",
@@ -11058,9 +11058,9 @@
      "ῥῆμα": "a797ad09fa17"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
+   "why": ""
   },
   "A12": {
    "algo": {

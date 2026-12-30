@@ -4992,7 +4992,7 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "2ade3597",
    "data": {
     "alcibiades.json": "3aa5b26c2c3c"
    },
@@ -5000,7 +5000,7 @@
    "evidence": "tools/stages/evidence/alcibiades/A11.log",
    "exits": {
     "paradigms": 0,
-    "python3 tools/test_ptc.py": 1,
+    "python3 tools/test_ptc.py": 0,
     "python3 tools/verbs/apply_hand.py --check": 0,
     "python3 tools/verbs/test_gen.py": 0
    },
@@ -5014,7 +5014,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "f57e9bf5eb0a",
+   "log_sha": "455a12a81f3d",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5872,7 +5872,7 @@
      "ταχύς": "149bbeec4c09",
      "τείνω": "ecb6a270a554",
      "τεκμήριον": "f42917a9ad54",
-     "τελέω": "3c8f8c24714a",
+     "τελέω": "b88ab52f458c",
      "τελευτάω": "99856789aef2",
      "τεῖχος": "b9387277e992",
      "τηλικοῦτος": "0948dcddc74f",
@@ -6233,7 +6233,7 @@
      "ὁπλιτικός": "7d8ee2ce344a",
      "ὁποῖος": "0189ae938b50",
      "ὁπότερος": "73e93193ad1d",
-     "ὁράω": "efce3be6255e",
+     "ὁράω": "ea635cdcb2e5",
      "ὁρμάω": "5188a6011bcb",
      "ὁστισοῦν": "fa3e36a26444",
      "ὄγκος": "bae402c6eefa",
@@ -6283,9 +6283,9 @@
      "ῥᾴδιος": "6dfa190214a6"
     }
    },
-   "status": "FAIL",
+   "status": "PASS",
    "type": "auto",
-   "why": "reference: 48 participles, 1728 cells\ncontrol sequences: 26 forms\ndictionary base: 3663 verbs, 12190 participle paradigms; stored nominatives differing from the generated: 4\ncorpus attestation from tools/verbs/att.json.gz\nsite participles: 'dialect': 4, 'by-form': 1} coverage 99.83% chunks changed 0"
+   "why": ""
   },
   "A12": {
    "algo": {
