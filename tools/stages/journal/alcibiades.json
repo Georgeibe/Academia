@@ -952,21 +952,21 @@
     "speakers": 486,
     "speech_cuts": 486
    },
-   "commit": "c56de449",
+   "commit": "6068b144",
    "counts": {
-    "accepted": 187,
-    "fixed": 147,
-    "found": 334,
+    "accepted": 189,
+    "fixed": 157,
+    "found": 346,
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "19eb2045a796"
+    "alcibiades.json": "e35b4bfd5e91"
    },
-   "date": "2026-12-30",
-   "decisions_sha": "dc692bcbe56d",
+   "date": "2026-12-31",
+   "decisions_sha": "cd0e13b925bd",
    "evidence": "tools/stages/evidence/alcibiades/A05.decisions.tsv",
    "imports": {},
-   "items_sha": "799cb511154c",
+   "items_sha": "4c888e9051e7",
    "mode": "delta",
    "producers": [
     {
@@ -986,7 +986,7 @@
       "alcibiades": {
        "checked": 486,
        "cmd": "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet_speakers.json",
-       "date": "2026-12-30",
+       "date": "2026-12-31",
        "exit": 0,
        "expected": 486,
        "key": null,
@@ -1001,7 +1001,7 @@
        "sha": "b1959d41f40a"
       }
      },
-     "run_id": "3815230606f4",
+     "run_id": "5cf937d0ae74",
      "sources": {
       "perseus_grc": {
        "sha": "a859e51b5494"
@@ -1026,7 +1026,7 @@
       "alcibiades": {
        "checked": 486,
        "cmd": "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet_speakers.json",
-       "date": "2026-12-30",
+       "date": "2026-12-31",
        "exit": 0,
        "expected": 486,
        "key": null,
@@ -1041,7 +1041,7 @@
        "sha": "a29664cd64f8"
       }
      },
-     "run_id": "3815230606f4",
+     "run_id": "5cf937d0ae74",
      "sources": {
       "perseus_grc": {
        "sha": "a859e51b5494"
@@ -1066,12 +1066,11 @@
       "alcibiades": {
        "checked": 486,
        "cmd": "python3 tools/tr_align.py --greek --dialogue alcibiades",
-       "date": "2026-12-30",
+       "date": "2026-12-31",
        "exit": 0,
        "expected": 486,
-       "key": "453034217c42",
-       "log_sha": "c7dc014a7526",
-       "reused": "disk"
+       "key": "10cc6dc0687a",
+       "log_sha": "84558052ef4e"
       }
      },
      "program": "tools/tr_align.py",
@@ -1079,18 +1078,18 @@
      "reports": {
       "alcibiades": {
        "path": "/tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A05/alcibiades/cuts.log",
-       "sha": "c7dc014a7526"
+       "sha": "84558052ef4e"
       }
      },
-     "run_id": "3815230606f4",
+     "run_id": "5cf937d0ae74",
      "sources": {}
     }
    ],
-   "receipt_sha": "6629f132b156",
-   "reports_confirmed": "2026-12-30T20:59:02",
+   "receipt_sha": "6f88a1d332c6",
+   "reports_confirmed": "2026-12-31T03:10:02",
    "rules": {
     "tools/tr_section_moves.tsv": "6b8bdc688cfa",
-    "tools/tr_typos.tsv": "80f03b18a50e"
+    "tools/tr_typos.tsv": "6e7fef58cead"
    },
    "snapshot": {
     "sections": {
@@ -1320,22 +1319,22 @@
      "ru2:115b": "a391f4381157",
      "ru2:115c": "266532f33012",
      "ru2:115d": "58ef3048970d",
-     "ru2:115e": "e61e663ad237",
-     "ru2:116a": "90b1a3f7f150",
+     "ru2:115e": "4f3b5298f074",
+     "ru2:116a": "bc8ace5543d6",
      "ru2:116b": "b8f37bd36239",
      "ru2:116c": "6442f60842d8",
      "ru2:116d": "441ea94165df",
      "ru2:116e": "2c58dd716cf4",
      "ru2:117a": "5ae0bfebdec0",
-     "ru2:117b": "4180d340dfc9",
+     "ru2:117b": "32ff1f1a7b3b",
      "ru2:117c": "05f7e46f4444",
      "ru2:117d": "fe9390303240",
-     "ru2:117e": "ee26a13f45ba",
+     "ru2:117e": "316e152a916b",
      "ru2:118a": "2b8956da0a03",
      "ru2:118b": "9e7e0d5081f9",
      "ru2:118c": "68c6fff15c13",
      "ru2:118d": "f2be717c2bea",
-     "ru2:118e": "b624846257e3",
+     "ru2:118e": "85bcd0b3fe91",
      "ru2:119a": "13d28e049c7d",
      "ru2:119b": "bc24c88bab16",
      "ru2:119c": "619919ba0a9e",
@@ -1376,16 +1375,16 @@
      "ru2:126c": "a18c4ed3799c",
      "ru2:126d": "6fd7174a1ab3",
      "ru2:126e": "f33153878ce3",
-     "ru2:127a": "b15e8f52436f",
+     "ru2:127a": "7c77478f7be4",
      "ru2:127b": "27ea8a12e971",
-     "ru2:127c": "49e4ca5eae18",
+     "ru2:127c": "b013509a7a74",
      "ru2:127d": "39d869a8e4b2",
      "ru2:127e": "c9a3e6b241b9",
-     "ru2:128a": "cbc4673e0a45",
-     "ru2:128b": "a9924e07dd2e",
+     "ru2:128a": "6e11a16982d8",
+     "ru2:128b": "456e69a4c81e",
      "ru2:128c": "bde02eeb3060",
      "ru2:128d": "6c0229d34c75",
-     "ru2:128e": "847586d4d00a",
+     "ru2:128e": "616083236b6a",
      "ru2:129a": "9cd49f471e5c",
      "ru2:129b": "34a4d3844b8e",
      "ru2:129c": "3236e288f061",
