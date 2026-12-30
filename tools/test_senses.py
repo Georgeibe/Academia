@@ -14,6 +14,11 @@ at = {}
 for r in U: at.setdefault((r[0], r[1]), set()).add(r[4])
 for k, want in ((('Ἴων', 'ion'), {'R'}), (('Ἴων', 'psymposium'), {'I'}), (('Γωβρύας', 'cyropaedia-5'), {'A'}), (('Γωβρύας', 'anabasis-1'), {'P'}), (('Ἀρίστιππος', 'phaedo'), {'C'}), (('Ἀρίστιππος', 'meno'), {'T'}), (('Ἀρίστιππος', 'memorabilia-2'), {'C'}), (('Οὐρανία', 'phaedrus'), {'M'}), (('Οὐρανία', 'psymposium'), {'M', 'V'})): ok(f'{k}: {at.get(k)}', at.get(k) == want)
 ok('Smp. 187 is the Muse, 180 Aphrodite', {(r[2].split('.')[0], r[4]) for r in U if r[:2] == ['Οὐρανία', 'psymposium']} == {('180', 'V'), ('181', 'V'), ('187', 'M')})
+# common words (30 December 2026): rest and being in the Sophist, strife only where the Stranger speaks of the sickness of the soul; the odd numbers of the last proof of the Phaedo
+so = [r for r in U if r[:2] == ['στάσις', 'sophist']]; ok(f'στάσις of the Sophist: {len(so)}', len(so) == 22 and {r[2].split('.')[0] for r in so if r[4] == 'S'} == {'228'} and {r[4] for r in so if r[2].split('.')[0] != '228'} == {'R'} and sum(r[4] == 'S' for r in so) == 3)
+ok('οὐσία of the Sophist is being', [r[4] for r in U if r[:2] == ['οὐσία', 'sophist']] == ['B'] * 25)
+ok('περισσός of the last proof of the Phaedo is odd', {r[4] for r in U if r[:2] == ['περισσός', 'phaedo'] and 103 <= int(r[2].split('.')[0]) <= 106} == {'O'})
+ok('the ὕλη of the Oeconomicus is weeds, not wood', {r[4] for r in U if r[:2] == ['ὕλη', 'oeconomicus']} == {'B'})
 # the bearer in every text, as the works themselves have it, so that a mistake of both readers is seen too
 WHO = {'Γωβρύας': lambda t: {'P'} if t.startswith('anabasis') else {'A'}, 'Ἴων': lambda t: {'R'} if t == 'ion' else {'I'}, 'Ἀρίστιππος': lambda t: {'C'} if t.startswith('memorabilia') or t == 'phaedo' else {'T', '?'} if t == 'white' else {'T'}}
 for k, x in at.items():
@@ -56,9 +61,9 @@ ok('noticed: another word in the sentence of a place, the name itself unchanged'
 ok('noticed: the name itself in another case', ('the context is not the one that was read', first) in context(lambda d, j: word(d, j, 'Ἴωνος')))
 far = context(lambda d, j: word(d, len(d['W']) - 1, 'ἄλλο')); ok(f'a change elsewhere in the text touches no answer: {sorted(far)[:2]}', first not in {z[1] for z in far})
 # an open place reaches the card as open, with what the readers held to be likelier; never as a sense
-o_ = [r for r in U if r[4] == '?']; X_ = [v_ for q in J['x'].values() for v_ in q.values() if v_[0] == '?']
-ok(f'open places are handed to the card: {X_}', len(X_) == len(o_) > 0 and X_ == ['?T'])
-w, x = spoilt('apart', put(1, 'T' if W[0][0] == 'Ἀρίστιππος' else 'Z')); q_ = next(v_ for v_ in s.data(w, D, S)[0]['x']['phaedo'].values()); ok(f'two readers apart: both letters, no preference: {q_}', set(q_[1:]) == {'C', 'T'} and q_[0] == '?')
+o_ = [r for r in U if r[4] == '?']; X_ = [(D[t]['L'][D[t]['W'][int(i) - 1][1]][0], v_) for t, q in J['x'].items() for i, v_ in q.items() if v_[0] == '?']
+ok(f'open places are handed to the card: {len(X_)}', len(X_) == len(o_) > 0 and all(len(z) > 1 and set(z[1:]) <= set(S[l]) for l, z in X_) and [z for l, z in X_ if l in WHO] == ['?T'])
+w, x = spoilt('apart', put(1, 'T')); q_ = next(v_ for i, v_ in s.data(w, D, S)[0]['x']['phaedo'].items() if D['phaedo']['L'][D['phaedo']['W'][int(i) - 1][1]][0] == 'Ἀρίστιππος'); ok(f'two readers apart: both letters, no preference: {q_}', set(q_[1:]) == {'C', 'T'} and q_[0] == '?')
 # a verb with one sense in forms of both voices, two senses in forms of one: the program takes it as it is read
 T = s.senses([['πείθω', 'P', 'πείθω', 'persuade', 'убеждать', 'x', 'a', 'made up'], ['πείθω', 'O', 'πείθομαι', 'obey', 'слушаться', 'x', 'm', 'made up']]); E = {'crito': D['crito']}; P = s.places(E, T)
 R = [[l, t, q, inf.spot(E[t], q, [j]), 'PO'[k % 2], 'made up'] for k, (l, t, q, j) in enumerate(P.values())]; K, z = s.data(R, E, T); ok(f'a verb read place by place: {len(R)}', len(R) > 9 and not z and set(K['x']['crito'].values()) == {'P', 'O'})

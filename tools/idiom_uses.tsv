@@ -1,0 +1,185 @@
+# Expressions settled place by place, for tools/idioms.py: where a pattern finds the words and the sentence has another sense, and where words without a pattern have the sense. Two AI readers apart (tools/stages/idiom_uses, 30 December 2026); no person has checked it. Where the two differ the mark is taken out.
+# text<TAB>section<TAB>words (FORM or FORM#n in the section)<TAB>mark of the pattern, - = none<TAB>mark that stands, - = none<TAB>codes of the two readers with 1 sure, 0 unsure (BRIEF.md): ground of the first
+anabasis-1	2.26	εἰς#2 χεῖρας ἐλθεῖν	eis_cheiras	eis_cheiras_give	Y1 Y1: Syennesis would not put himself in the hands of anyone stronger, nor meet Cyrus
+cyropaedia-2	4.15	ἔλθοι εἰς χεῖρας	eis_cheiras	eis_cheiras_give	Y0 Y0: after ὑποχειρίων γενομένων: one would fall into our hands; not fighting, nor formal surrender
+cyropaedia-7	4.10	εἰς χεῖρας ἦλθεν	eis_cheiras	eis_cheiras_give	Y1 Y1: deserted Phrygian king surrendered to Hystaspas (dat.) on terms of Cyrus's judgment
+euthyphro	12.5	τὸ#5 λοιπὸν	to_loipon	-	A1 A1: agrees with μέρος: the remaining part of the just; predicate
+meno	99.2	τὸ#2 λοιπὸν	to_loipon	to_loipon_rest	R0 R0: what is left is that it happens by right opinion; adverbial "then" also possible
+gorgias	458.4	τὸ λοιπόν	to_loipon	-	X0 X0: adverbial "then, after this": it becomes shameful for me to refuse; not "henceforth"
+theaetetus	208.3	τὸ#1 λοιπὸν	to_loipon	-	A1 A1: with εἶδος: the remaining kind of the three
+sophist	252.5	τὸ λοιπὸν	to_loipon	to_loipon_rest	R1 R1: with genitive τῶν τριῶν: the one remaining of the three, object of θήσει
+statesman	263.3	τὸ#4 λοιπὸν	to_loipon	-	A1 A1: with γένος: the remaining class of all, one
+statesman	265.2	τὸ#1 λοιπὸν	to_loipon	to_loipon_rest	R1 R1: subject: what remains (of the way) is short
+statesman	266.2	τοῦ λοιποῦ	to_loipon	-	A1 A1: genitive with γένους: of the remaining class
+statesman	268.4	τὸ λοιπὸν	to_loipon	-	X1 X0: "for the rest, after that": myth first, then division as before; sequence in the argument
+anabasis-3	4.6	τὸ λοιπὸν	to_loipon	to_loipon_rest	R1 R1: with genitive τῆς ἡμέρας: the rest of the day (accusative of duration)
+anabasis-3	4.16	τὸ λοιπὸν	to_loipon	to_loipon_rest	R1 R1: with genitive τῆς ἡμέρας: the rest of the day
+anabasis-3	4.30	τὸ#1 λοιπὸν	to_loipon	to_loipon_rest	R1 R1: with genitive τῆς ἡμέρας: the rest of the day
+anabasis-4	7.6	τὸ#2 λοιπὸν	to_loipon	to_loipon_rest	R1 R1: subject of γίγνεται: what is left (of the ground) is about half a plethron
+anabasis-5	1.2	τὸ λοιπὸν	to_loipon	-	V0 R0: to sail from now on; "the rest of the way" equally natural
+cyropaedia-4	3.10	τὸ λοιπόν	to_loipon	to_loipon_rest	R1 R1: nominal question: what then is left? answer: men are needed
+memorabilia-1	1.10	τὸ#1 λοιπὸν	to_loipon	to_loipon_rest	R1 R1: with genitive τῆς ἡμέρας, ἀεί between: the rest of the day
+cherny-2	102.8	τὸ λοιπὸν	to_loipon	to_loipon_rest	R1 R1: with genitive τῆς ἡμέρας: the rest of the day
+rouse	84.11	τὸ λοιπὸν	to_loipon	to_loipon_rest	R1 R1: with genitive τῆς ἡμέρας: the rest of the day
+white	64.6	τὸ λοιπὸν	to_loipon	to_loipon_rest	R1 R1: with genitive τῆς ἡμέρας: the rest of the day
+apology	21.4	καλὸν κἀγαθὸν	kalos_kagathos	-	N1 N1: neuter object of εἰδέναι: neither knows anything fine and good
+crito	47.3	καλῶν ἀγαθῶν	kalos_kagathos	-	N1 N1: neuter list just, unjust, base, fine, good, bad
+crito	48.1	καλῶν ἀγαθῶν	kalos_kagathos	-	N1 N1: neuter list of just, fine and good things and opposites
+alcibiades	115.3	καλόν ἀγαθόν	kalos_kagathos	-	N1 N1: helping friends: whether, as fine, it is also good
+alcibiades	115.5	καλόν ἀγαθοῦ	kalos_kagathos	-	N1 N1: not one phrase: fine by the doing of a good (κατ’ ἀγαθοῦ πρᾶξιν)
+alcibiades	116.3	καλόν#2 ἀγαθὸν	kalos_kagathos	-	N1 N1: whatever we find fine we shall find good too; separate predicates
+alcibiades	118.1	καλῶν ἀγαθῶν	kalos_kagathos	-	N1 N1: neuter list just, fine, good, advantageous things
+alcibiades	123.3	καλοὺς ἀγαθοὺς	kalos_kagathos	-	N1 N1: of places (τόπους) set apart for the queen's adornment
+hippiasmajor	297.2	καλοῦ ἀγαθόν#1	kalos_kagathos	-	N1 N1: the good comes into being by the fine; two concepts
+hippiasmajor	297.2	καλὸν ἀγαθοῦ#2	kalos_kagathos	-	N1 N1: the fine is as father of the good; two concepts
+hippiasmajor	297.3	καλὸν#1 ἀγαθόν	kalos_kagathos	-	N1 N1: the fine is not good; subject and predicate
+hippiasmajor	297.3	καλὸν#2 ἀγαθὸν#2	kalos_kagathos	-	N1 N1: the fine is not good; subject and predicate
+hippiasmajor	304.1	καλὸν#2 ἀγαθόν	kalos_kagathos	-	N1 N1: the fine would not be good; subject and predicate
+protagoras	358.2	καλὸν ἀγαθόν#1	kalos_kagathos	-	N1 N1: the fine deed is good and useful; attribute and predicate
+protagoras	359.5	καλόν#2 ἀγαθὸν	kalos_kagathos	-	N1 N1: if going to war is fine, it is agreed good too
+protagoras	360.1	καλὸν#2 ἀγαθόν#2	kalos_kagathos	-	N1 N1: going to war fine, good and pleasant; separate predicates
+meno	77.2	καλῶν#2 ἀγαθῶν	kalos_kagathos	-	N1 N1: does one who desires fine things desire good ones; two terms
+gorgias	459.4	καλὸν#1 ἀγαθὸν#1	kalos_kagathos	-	N1 N1: neuter list of base, fine, good, bad
+gorgias	518.3	καλὸν κἀγαθὸν	kalos_kagathos	-	N1 N1: neuter with οὐδέν: knowing nothing fine and good about these arts
+phaedrus	246.5	καλόν ἀγαθόν	kalos_kagathos	-	N1 N1: the divine is fine, wise, good; three separate adjectives
+phaedrus	276.3	καλῶν ἀγαθῶν	kalos_kagathos	-	N1 N1: knowledge of just, fine and good things
+phaedrus	278.1	καλῶν ἀγαθῶν	kalos_kagathos	-	N1 N1: speeches about just, fine and good things
+psymposium	202.4	καλῶν#2 ἀγαθῶν#2	kalos_kagathos	-	N1 N1: Eros without share in fine and good things
+psymposium	204.5	καλοῦ ἀγαθῷ	kalos_kagathos	-	N1 N1: replaces the word "fine" by the word "good"
+parmenides	130.2	καλοῦ ἀγαθοῦ	kalos_kagathos	-	N1 N1: Forms of just, fine and good
+cyropaedia-2	1.15	καλὸν κἀγαθὸν	kalos_kagathos	-	N1 N0: if anything fine and good comes out of it: gains
+cyropaedia-3	3.6	καλὸν#2 κἀγαθὸν	kalos_kagathos	-	N1 N1: whatever fine and good thing the army has; equipment and men
+cyropaedia-5	5.19	καλὸν κἀγαθὸν	kalos_kagathos	-	N1 N1: if anything fine and good results, share it: gains
+cyropaedia-7	2.12	καλὸν κἀγαθόν	kalos_kagathos	-	N1 N1: every fine and good thing in Sardis: possessions
+cyropaedia-8	6.6	καλὸν ἀγαθὸν	kalos_kagathos	-	N1 N1: καλόν ἢ ἀγαθόν: whatever fine or good the land has: products
+cyropaedia-8	8.4	καλὸν ἀγαθὸν	kalos_kagathos	-	N0 N0: joined with ἤ: some fine or good service; of deeds, but not the formula
+memorabilia-1	3.11	καλοῦ κἀγαθοῦ	kalos_kagathos	-	N0 N0: leisure to care for anything fine and good; neuter thing, moral shade possible
+memorabilia-1	5.1	καλόν κἀγαθὸν	kalos_kagathos	-	N1 N0: self-control as a possession (κτῆμα) fine and good for a man
+memorabilia-4	5.10	καλὸν ἀγαθὸν	kalos_kagathos	-	N0 N1: learning something fine and good, useful for body, house; moral shade possible
+oeconomicus	4.13	καλῶν κἀγαθῶν	kalos_kagathos	-	N1 N1: gardens full of all fine and good things the earth grows
+oeconomicus	6.15	καλῷ ἀγαθόν	kalos_kagathos	-	N1 N0: takes the name apart: goodness attached to beauty; articles separate them
+symposium	8.35	καλοῦ κἀγαθοῦ	kalos_kagathos	-	N0 N0: lover of a body attains nothing fine and good; neuter thing, moral shade
+alcibiades	119.3	τί#1 μάλιστα	-	ti_malista	M1 M1: what exactly, and with regard to what, do you say this?
+hippiasmajor	290.2	τί#1 μάλιστα	-	ti_malista	M1 M1: separate question, answered by ὅτι: "why exactly?", not "how much"
+laches	187.5	τί μάλιστα	-	ti_malista	M1 M1: separate question: what exactly do you mean, Nicias?
+meno	80.2	τί μάλιστα	-	ti_malista	M1 M1: separate question: "how exactly, why?" about his being nearly deceived
+gorgias	448.4	τί μάλιστα	-	ti_malista	M1 M1: separate question: what exactly (is the matter), Socrates?
+psymposium	218.3	τί μάλιστα	-	ti_malista	M1 M1: reply to "do you know what I have decided?": what exactly?
+theaetetus	189.3	τί μάλιστα	-	ti_malista	M1 M1: separate question: "why, what exactly?" after the reproach
+sophist	233.1	τί#1 μάλιστα	-	ti_malista	M1 M1: with πρός: to what exactly do you refer? he did not understand
+parmenides	126.2	τί#2 μάλιστα	-	ti_malista	M1 M1: what exactly do you want to ask? not degree of asking
+cyropaedia-8	4.12	τί#1 μάλιστα	-	ti_malista	M1 M1: separate question, answered by ὅτι: "why exactly?"
+apology	18.4	οἷόν#1 τε#1	-	hoion_te	P1 P1: not even possible to know and tell their names; ἐστί omitted
+crito	46.1	οἷόν#2 τε#3	-	hoion_te	P1 P1: impossible and no longer possible, beside ἀδύνατον
+crito	50.2	οἷόν τε#2	-	hoion_te	P1 P1: seems to you possible that the city still exist; δοκεῖ + οἷόν τε
+phaedo	66.5	οἷόν τε#2	-	hoion_te	P1 P1: if it is not possible to know anything purely with the body
+phaedo	77.1	οἷόν τε#2	-	hoion_te	P1 P1: ὡς οἷόν τε μάλιστα: as fully as possible
+phaedo	99.3	οἷόν τε#1	-	hoion_te	P1 P1: ὡς οἷόν τε βέλτιστα: in the best possible way
+alcibiades	134.1	οἷόν τε#2	-	hoion_te	P1 P1: not possible to be happy unless temperate and good
+alcibiades	134.2	οἷόν τε	-	hoion_te	P1 P1: answer: not possible
+hippiasmajor	301.5	οἷόν τε#1	-	hoion_te	P1 P1: not possible to be otherwise; ἐστί omitted
+laches	179.1	οἷόν τε	-	hoion_te	P1 P1: ὡς οἷόν τε μάλιστα: as much as possible
+laches	190.5	οἷόν τε#1	-	hoion_te	P1 P1: καθ’ ὅσον οἷόν τε: so far as possible
+laches	195.3	οἷόν τε	-	hoion_te	P0 P1: "than it is possible to say what is healthy"; ellipsis loose, sense possible/able
+charmides	156.2	οἷόν τε	-	hoion_te	P1 P1: not possible to treat the eyes alone; indirect speech
+protagoras	344.2	οἷόν τε	-	hoion_te	P1 P1: hard, yet possible for some time
+protagoras	345.3	οἷόν#1 τε#1	-	hoion_te	P1 P1: being good continuously is not possible
+protagoras	345.3	οἷόν#2 τε#2	-	hoion_te	P1 P1: becoming good is possible
+protagoras	349.5	οἷόν τε	-	hoion_te	P1 P1: ὡς οἷόν τε μάλιστα: as fine as possible
+meno	73.1	οἷόν τε#5	-	hoion_te	P1 P1: is it possible to manage well without temperance?
+meno	86.5	οἷόν τε#3	-	hoion_te	P1 P1: whether it is possible to inscribe the area; οἷον before is separate
+gorgias	449.4	οἷόν τε	-	hoion_te	P1 P1: ὡς οἷόν τε διὰ βραχυτάτων: as briefly as possible
+gorgias	509.1	οἷόν τε	-	hoion_te	P1 P1: not possible to speak well while saying otherwise
+gorgias	509.2	οἷόν τε#1	-	hoion_te	P1 P1: if possible, a greater evil still
+gorgias	510.2	οἷόν τε#1	-	hoion_te	P1 P1: ὡς οἷόν τε μάλιστα: as much as possible
+gorgias	525.2	οἷόν τε#3	-	hoion_te	P1 P1: not possible to be rid of injustice otherwise
+phaedrus	233.3	οἷόν τε	-	hoion_te	P1 P1: that strong friendship is not possible without love
+phaedrus	235.5	οἷόν τε	-	hoion_te	P1 P1: that it is possible to say other things besides
+phaedrus	268.4	οἷόν τε#2	-	hoion_te	P1 P1: ὡς οἷόν τε ὀξυτάτην: the highest possible string
+psymposium	210.5	οἷόν τε#1	-	hoion_te	P1 P1: ὡς οἷόν τε μάλιστα: attend as closely as possible
+theaetetus	165.2	οἷόν τε	-	hoion_te	P1 P1: is it possible for one who knows not to know?
+theaetetus	166.1	οἷόν τε	-	hoion_te	P1 P1: whether it is possible to remember and not know
+theaetetus	176.3	οἷόν τε#1	-	hoion_te	P1 P1: ὡς οἷόν τε δικαιότατος: as just as possible
+theaetetus	179.5	οἷόν τε	-	hoion_te	P1 P1: no more possible to converse with them than with the maddened
+theaetetus	182.4	οἷόν τέ	-	hoion_te	P1 P1: is it ever possible to name a colour rightly?
+theaetetus	185.2	οἷόν τε#5	-	hoion_te	P1 P1: neither by hearing nor by sight possible to grasp the common
+theaetetus	186.3	οἷόν τε#3	-	hoion_te	P1 P1: is it possible to reach truth without being? answer ἀδύνατον
+theaetetus	189.2	οἷόν τε#1	-	hoion_te	P1 P1: not possible to opine what is not
+theaetetus	189.4	οἷόν τε	-	hoion_te	P1 P1: asking whether it is possible for quick to become slowly
+theaetetus	192.2	οἷόν τε	-	hoion_te	P1 P1: more impossible still, if that is possible
+theaetetus	196.3	οἷόν τε	-	hoion_te	P1 P1: it is possible not to know what one knows
+theaetetus	199.2	οἷόν τε#1	-	hoion_te	P1 P1: possible not to have the knowledge of this but another
+sophist	264.1	οἷόν τε	-	hoion_te	P1 P1: is it possible to call it rightly anything but appearance?
+parmenides	132.4	οἷόν τε	-	hoion_te	P1 P1: is it possible for that form not to be like?
+parmenides	132.5	οἷόν τέ	-	hoion_te	P1 P1: not possible for anything to be like the form
+parmenides	139.2	οἷόν τε#2	-	hoion_te	P1 P1: answer: for that is not possible
+parmenides	142.2	οἷόν#2 τε#2	-	hoion_te	P1 P1: answer: not possible
+parmenides	143.4	οἷόν#1 τε#1	-	hoion_te	P1 P1: is it possible to be both but not two?
+parmenides	143.4	οἷόν#2 τε#2	-	hoion_te	P1 P1: answer: not possible
+parmenides	144.2	οἷόν τε#3	-	hoion_te	P1 P1: ὡς οἷόν τε σμικρότατα: into the smallest possible pieces
+parmenides	145.1	οἷόν τέ#2	-	hoion_te	P1 P1: is it possible for anything to be whole without these three?
+parmenides	146.2	οἷόν τε#1@146.3	-	hoion_te	P1 P1: answer: for that is not possible
+parmenides	155.5	οἷόν#2 τε#5	-	hoion_te	P1 P1: answer: not possible
+parmenides	156.3	οἷόν#2 τε#4	-	hoion_te	P1 P1: no time in which it is possible neither to move nor rest
+parmenides	159.1	οἷόν τε#1	-	hoion_te	P1 P1: ὡς οἷόν τε ἀνομοιότατα: as unlike as possible
+parmenides	160.5	οἷόν τε#3	-	hoion_te	P1 P1: not possible for the one to be
+parmenides	162.2	οἷόν#1 τε#2	-	hoion_te	P1 P1: is it possible for what is so not to be so?
+parmenides	162.2	οἷόν#2 τε#3	-	hoion_te	P1 P1: answer: not possible
+anabasis-2	2.3	οἷόν τε	-	hoion_te	P1 P1: not possible to stay here: no provisions
+anabasis-2	4.6	οἷόν τε	-	hoion_te	P1 P1: if defeated, it is possible for nobody to be saved
+anabasis-2	4.24	οἷόν τε	-	hoion_te	P1 P1: ὡς οἷόν τε μάλιστα πεφυλαγμένως: as guardedly as possible
+anabasis-3	3.15	οἷόν τε#3	-	hoion_te	P1 P1: not possible to pursue far from the army
+anabasis-6	4.9	οἷόν τε	-	hoion_te	P1 P1: no longer possible to take up the bodies; ἦν is expressed after ἔτι
+anabasis-7	3.13	οἷόν τε#3	-	hoion_te	P1 P1: not possible to live in friendly land by buying
+anabasis-7	7.22	οἷόν τέ	-	hoion_te	P1 P1: not possible for you to escape notice
+anabasis-7	7.51	οἷόν τε	-	hoion_te	P1 P1: not possible that this be so
+anabasis-7	7.52	οἷόν τε	-	hoion_te	P1 P1: not possible for me to stay
+cyropaedia-8	4.34	οἷόν#2 τε	-	hoion_te	P1 P1: what is not possible to see; parallel οἷόν τ’ ἐστίν before
+memorabilia-3	6.6	οἷόν τε	-	hoion_te	P1 P1: how is it possible to attend without knowing the expenses?
+memorabilia-3	8.4	οἷόν τε#1	-	hoion_te	P1 P1: ὡς οἷόν τε ἀνομοιότατα: as unlike as possible; μὲν οὖν stands between
+memorabilia-4	2.11	οἷόν#2 τέ#2	-	hoion_te	P1 P1: not possible to be a good citizen without justice
+memorabilia-4	5.2	οἷόν τέ	-	hoion_te	P1 P1: ὡς οἷόν τέ γε μάλιστα: as much as possible; answer
+oeconomicus	4.1	οἷόν τε#3	-	hoion_te	P1 P1: nor possible to become experienced in all of them
+oeconomicus	6.5	οἷόν τε#2	-	hoion_te	P1 P1: neither did it seem possible to us to learn all; with ἐδόκει
+oeconomicus	12.10	οἷόν τε	-	hoion_te	P1 P1: οὐδέ ἐστιν οἷόν τε: not possible to teach all; ἐστί expressed earlier
+oeconomicus	12.11	οἷόν τε	-	hoion_te	P1 P1: which ones is it possible (to teach)? infinitive understood
+symposium	5.4	οἷόν τε	-	hoion_te	P1 P1: how is it possible that unlike things are all fine?
+symposium	8.27	οἷόν τε	-	hoion_te	P1 P1: not possible to make the companion good by doing evil
+alcibiades	127.5	μὴ πολλάκις	-	me_pollakis	P1 P1: lest perchance we are unawares not caring for ourselves; fear clause with λάθωμεν
+protagoras	361.3	μὴ#2 πολλάκις	-	me_pollakis	P1 P1: lest perchance Epimetheus trip us up in the inquiry too; subjunctive σφήλῃ
+phaedo	95.1	παρὰ δόξαν	-	para_doxan	E1 E1: argument against harmony went wonderfully contrary to expectation; ἐθαύμαζον follows
+statesman	295.3	παρὰ δόξαν	-	para_doxan	E1 E1: doctor returns sooner than expected, after a shorter absence
+anabasis-2	1.18	παρὰ#2 δόξαν	-	para_doxan	E1 E1: Phalinus answers contrary to Clearchus's expectation; with article and αὐτοῦ
+anabasis-2	2.3	ἐγίγνετο#1 ἱερά	-	hiera_gignetai	F1 F1: omens not favourable for marching against the king; θυομένῳ
+anabasis-6	4.13	ἐγίγνετο ἱερά	-	hiera_gignetai	F1 F1: omens not favourable for departure; day's march stopped
+anabasis-6	4.14	ἱερὰ γίγνεται	-	hiera_gignetai	F1 F1: seer says the omens are not favourable for departure
+anabasis-6	4.16	ἐγίγνετο ἱερά	-	hiera_gignetai	F1 F1: third sacrifice, omens still not favourable for departure
+anabasis-6	4.17	ἱερὰ γίγνεται	-	hiera_gignetai	F1 F1: omens not yet favourable for the march
+anabasis-6	4.18	γίγνεται ἱερά	-	hiera_gignetai	F1 F1: naturally our omens are not favourable
+anabasis-6	4.19	ἐγίγνετο ἱερά	-	hiera_gignetai	F1 F1: sacrificed up to three times, omens not favourable
+anabasis-6	4.19	γιγνομένων ἱερῶν	-	hiera_gignetai	F1 F1: refused to lead out while omens are not favourable; genitive absolute
+anabasis-6	4.25	ἐγεγένητο ἱερὰ	-	hiera_gignetai	F1 F1: omens had not been favourable that day; pluperfect
+anabasis-6	5.2	γίγνεται ἱερὰ	-	hiera_gignetai	F1 F1: omens favourable at the first victim
+anabasis-6	6.36	ἐγίγνετο ἱερά	-	hiera_gignetai	F1 F1: three days not favourable; then οὐ τελέθει τὰ ἱερά in the same sense
+white	79.5	ἐγίγνετο ἱερά	-	hiera_gignetai	F1 F1: omens not favourable for marching against the king; from An. 2.2.3
+cyropaedia-2	2.1	λόγοι ἐμβληθήσονται	-	logon_emballo	P1 P1: passive: that most pleasant topics of talk should be brought up at table
+cyropaedia-2	2.19	ἐμβαλεῖν λόγον	-	logon_emballo	P1 P1: why bring up a discussion of this instead of announcing it?
+cyropaedia-2	3.5	ἐμβαλεῖν λόγον	-	logon_emballo	P1 P1: brought up this proposal to test whether anyone objects
+cyropaedia-6	1.13	λόγον ἐμβαλεῖν	-	logon_emballo	P1 P1: why I told Cyaxares to bring up the question of disbanding
+crito	48.3	λόγος αἱρεῖ	-	logos_hairei	R1 R1: since the argument so proves, nothing else is to be considered
+parmenides	141.4	λόγος αἱρεῖ	-	logos_hairei	R1 R1: as the argument proves: the one has no share in time
+anabasis-5	2.26	ἀμφὶ ἔχοιεν	-	echo_amphi	tools/echo_uses.tsv, code N (two): be busy with, ἀμφί τι
+anabasis-6	6.1	εἶχον ἀμφὶ	-	echo_amphi	tools/echo_uses.tsv, code N (two): ἔχειν ἀμφί τι "be busy with"
+anabasis-7	2.16	ἀμφὶ εἶχεν	-	echo_amphi	tools/echo_uses.tsv, code N (two): ἔχειν ἀμφί τι "be busy with"
+cyropaedia-4	2.35	ἀμφὶ ἔχειν	-	echo_amphi	tools/echo_uses.tsv, code N (two): ἀμφί + acc. "be busy with"
+cyropaedia-4	5.15	ἀμφὶ εἶχον	-	echo_amphi	tools/echo_uses.tsv, code N (two): ἀμφί + acc. "be busy with"
+cyropaedia-4	6.1	ἀμφὶ εἶχον#1	-	echo_amphi	tools/echo_uses.tsv, code N (two): ἀμφί + acc. "be busy with"
+cyropaedia-5	1.30	ἀμφ’ ἔχειν	-	echo_amphi	tools/echo_uses.tsv, code N (third): ἀμφ’ αὑτοὺς ἔχειν "be busy with themselves"; φυλακάς is object of καταστήσαντας
+cyropaedia-5	4.10	ἀμφὶ ἔχειν	-	echo_amphi	tools/echo_uses.tsv, code N (two): ἀμφί + acc. "be busy with"
+cyropaedia-5	5.44	ἀμφὶ εἶχεν	-	echo_amphi	tools/echo_uses.tsv, code N (two): ἀμφί + acc. "be busy with"
+cyropaedia-6	1.22	ἀμφὶ ἔχειν	-	echo_amphi	tools/echo_uses.tsv, code N (two): ἀμφί + acc. "be busy with"
+cyropaedia-7	5.52	ἔχοντα ἀμφ’#2	-	echo_amphi	tools/echo_uses.tsv, code N (two): ἀμφ’ ἵππους be busy with
+cyropaedia-8	1.13	ἀμφὶ ἔχειν	-	echo_amphi	tools/echo_uses.tsv, code N (two): ἀμφὶ ταῦτα ἔχειν be busy with
+cyropaedia-8	3.50	ἀμφὶ ἔχειν	-	echo_amphi	tools/echo_uses.tsv, code N (two): ἀμφὶ τοὺς φίλους ἔχειν be busy with
+oeconomicus	6.7	ἀμφὶ ἔχοντας	-	echo_amphi	tools/echo_uses.tsv, code N (two): ἀμφὶ γῆν ἔχειν "be busy with the land"
+rouse	84.1	ἔχων ὅποι#1	-	echo_q	Q1 Q1: register of the sample check 60-173 and the coordinator: not knowing where to save myself

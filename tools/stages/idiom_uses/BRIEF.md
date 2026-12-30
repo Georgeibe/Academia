@@ -1,0 +1,8 @@
+# Does the expression stand here? (AI review)
+sheet.md: places of five expressions, the words between ** **. (Punctuation is left out: where it matters read the section in /tmp/v21/branch/data/TEXT.json, field pages, read only.) The card of these words shows, or could show, a box «Устойчивое выражение» with a fixed meaning; the box is wrong wherever the words have another sense. Read the full sentence of each place and give a code.
+- eis_cheiras: `F` come to blows, hand-to-hand fighting · `Y` put oneself into somebody's hands, surrender, have to do with a person (+ dat.) · `X` other
+- to_loipon: `V` adverb "for the future, henceforth, from then on" · `R` the rest, the remainder of something (noun with a genitive: τὸ λοιπὸν τῆς ἡμέρας, or alone as subject, object: "what is left") · `A` attribute of a noun ("the remaining kind") · `X` other adverbial sense ("further, for the rest"): say which
+- kalos: `K` the expression καλὸς κἀγαθός of a person or, clearly by transfer, of his character or deed ("noble, gentlemanly") · `N` two adjectives in their own senses, of things ("beautiful and good") · `X` not to be decided: why
+- ti_malista: `M` "what exactly? what precisely? how much about?" · `S` "what most of all" (μάλιστα "most" with the verb) · `X`
+- hoion_te: `P` "possible" (οἷόν τε without ἐστί, also ὡς οἷόν τε, εἰς ὅσον οἷόν τε) · `Q` other sense (such as, as, for instance): say which
+One line each, 4 fields, TAB: id (as eis_cheiras.1), code, sure 1/0, ground (up to 15 words). No web, no agents, no scripts that judge, no look at other readers' answers. Work in pieces, append. Last line END<TAB>number. Reply in at most five lines: counts by code and the doubtful ones.

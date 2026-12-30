@@ -126,6 +126,27 @@ ID = {
    'распрощаться, оставить в покое', 'bid farewell, dismiss', 'გამოთხოვება, თავის დანებება'),
  'ex_isou': ('seq', 0, ['F:εξ', 'F:ισου'], 'ἐξ ἴσου',
    'поровну, на равных', 'on equal terms, equally', 'თანაბრად'),
+ # only where tools/idiom_uses.tsv puts it (read in the sentence): no pattern
+ 'eis_cheiras_give': (None, 0, [], 'εἰς χεῖρας ἰέναι (ἐλθεῖν) τινί',
+   'отдаться, попасть в чьи-л. руки; сдаться (кому: дат.)', 'put oneself, come into sb’s hands; surrender (to: dat.)', 'ვინმეს ხელში ჩავარდნა, დანებება (ვის: მიც.)'),
+ 'to_loipon_rest': (None, 0, [], 'τὸ λοιπόν (+ род. / gen.)',
+   'остальное, оставшаяся часть (чего: род.)', 'the rest, what is left (of: gen.)', 'დანარჩენი, დარჩენილი ნაწილი (რისა: ნათ.)'),
+ 'ti_malista': (None, 0, [], 'τί μάλιστα;',
+   'что именно? почему именно?', 'what exactly? why exactly?', 'კერძოდ რა? კერძოდ რატომ?'),
+ 'hoion_te': (None, 0, [], 'οἷόν τε (без ἐστί / without ἐστί)',
+   'возможно; ὡς οἷόν τε насколько возможно', 'possible; ὡς οἷόν τε as far as possible', 'შესაძლებელია; ὡς οἷόν τε რამდენადაც შესაძლებელია'),
+ 'me_pollakis': (None, 0, [], 'μὴ πολλάκις',
+   'чтобы как-нибудь не, чего доброго', 'lest perchance, that … not by some chance', 'ვაითუ, იმის შიშით რომ როგორმე'),
+ 'para_doxan': (None, 0, [], 'παρὰ δόξαν',
+   'против ожидания, неожиданно', 'contrary to expectation', 'მოლოდინის საწინააღმდეგოდ'),
+ 'hiera_gignetai': (None, 0, [], 'γίγνεται τὰ ἱερά (σφάγια)',
+   'жертвы благоприятны, знамения удались', 'the sacrifices, the omens turn out favourable', 'მსხვერპლი კარგის მომასწავებელია'),
+ 'logon_emballo': (None, 0, [], 'ἐμβάλλω λόγον',
+   'заводить речь, предлагать для обсуждения', 'bring up a subject, propose for discussion', 'საუბრის ჩამოგდება, განსახილველად წამოყენება'),
+ 'logos_hairei': (None, 0, [], 'ὁ λόγος αἱρεῖ',
+   'рассуждение доказывает, разум велит', 'the argument proves, reason requires', 'მსჯელობა ამტკიცებს, გონება მოითხოვს'),
+ 'echo_amphi': (None, 0, [], 'ἔχω ἀμφί τι',
+   'быть занятым чем-л.', 'be busy with sth.', 'რაღაცით დაკავებული ყოფნა'),
  'to_loipon': ('seq', 0, ['F:το|του', 'F:λοιπον|λοιπου'], 'τὸ λοιπόν, τοῦ λοιποῦ',
    'впредь, в будущем', 'for the future, henceforth', 'მომავალში, ამიერიდან'),
  'en_merei': ('seq', 0, ['F:εν', 'F:μερει'], 'ἐν μέρει',
@@ -220,6 +241,29 @@ MOT = set(ud.normalize('NFC', x) for x in '''ἔρχομαι εἶμι ἄγω �
  στέλλω ἀποστέλλω οἴχομαι ἀποχωρέω ἀναχωρέω φοιτάω αὐτομολέω ἀποδιδράσκω κομίζω ἀνέβη ἀναβαίνω καταβαίνω ἀπαίρω πρεσβεύω'''.split())
 HOS_EXCL = {'ελθοι ως ημας τα'}
 STOPS = set('.;·:!?')
+def uses():
+    """tools/idiom_uses.tsv: {text: [(section, [word], old mark or -, new mark or -)]}: where a pattern finds the words but not the sense, and where words without a pattern have it; two readers apart"""
+    out = {}
+    for l in open(os.path.join(here, 'idiom_uses.tsv'), encoding='utf8'):
+        if l.startswith('#') or not l.strip(): continue
+        r = l.rstrip('\n').split('\t'); assert len(r) == 6 and all(x == '-' or x in ID for x in r[3:5]) and r[3] != r[4], l
+        out.setdefault(r[0], []).append((r[1], r[2].split(' '), r[3], r[4]))
+    return out
+def settle(t, d, out, rows):
+    """the marks of a text after tools/idiom_uses.tsv; a line whose words or mark are not there stops the program"""
+    sec = {f'{p[0]}.{x[0]}': x[2] for p in d['pages'] for x in p[1]}
+    for s, words, old, new in rows:
+        if s not in sec: raise SystemExit(f'idiom_uses.tsv: {t} {s}: no such section')
+        at = []
+        for w in words:
+            w, _, z = w.partition('@'); a, b = sec[z or s]; F = [x[0] for x in d['W'][a - 1:b]]; f, _, n = w.partition('#'); h = [i for i, x in enumerate(F) if x == f]
+            if len(h) < int(n or 1) or (not n and len(h) > 1): raise SystemExit(f'idiom_uses.tsv: {t} {s} {w}: not one word')
+            at.append(a - 1 + h[int(n or 1) - 1])
+        hit = [m for m in out if m[1] == old and set(at) & set(m[0])]
+        if old != '-' and len(hit) != 1: raise SystemExit(f'idiom_uses.tsv: {t} {s} {words}: the mark {old} is not there')
+        out = [m for m in out if m not in hit] + ([[hit[0][0] if hit else at, new]] if new != '-' else [])
+    return out
+USES_I = uses()
 def acute(s):
     return ud.normalize('NFC', ud.normalize('NFD', s).replace('\u0300', '\u0301')).lower()
 
@@ -329,6 +373,7 @@ for f in sorted(glob.glob(os.path.join(DATA, '*.json'))):
             s = i + 1
     t = os.path.basename(f)[:-5]
     if t in echo_uses.TEXTS: out = [m for m in out if m[1] not in echo_uses.OLD | read_uses.IDS] + echo_uses.marks(t, d, ECHO) + [m for u, rows in READ for m in read_uses.marks(u, t, d, rows)]
+    out = settle(t, d, out, USES_I.get(t, []))
     # drop matches fully contained in a longer one of another idiom
     out.sort(key=lambda x: -len(x[0]))
     keep = []

@@ -1,15 +1,15 @@
 {
- "commit": "0bd21756",
+ "commit": "854d78ae",
  "data": {
-  "anabasis-1.json": "5d073bcc8ecc",
-  "anabasis-2.json": "6abc22f6757e",
-  "anabasis-3.json": "52a8f2a116eb",
-  "anabasis-4.json": "8f8d451af3db",
-  "anabasis-5.json": "6920fd5873ce",
-  "anabasis-6.json": "8ef0fc3624fe",
-  "anabasis-7.json": "d2f6e20cadd4"
+  "anabasis-1.json": "e65a6f9a1a59",
+  "anabasis-2.json": "54ac66a91aae",
+  "anabasis-3.json": "54307a46549e",
+  "anabasis-4.json": "fb6408b1ae4a",
+  "anabasis-5.json": "6cd77e0b7de2",
+  "anabasis-6.json": "061d6cd6c089",
+  "anabasis-7.json": "9aa72590e3f8"
  },
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "items_sha": "37d4caacc455",
  "mode": "full",
  "producers": [
@@ -36,7 +36,7 @@
     "anabasis-1": {
      "checked": 205,
      "cmd": "python3 tools/detect_grammar.py anabasis-1",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 205,
      "key": null,
@@ -45,7 +45,7 @@
     "anabasis-2": {
      "checked": 173,
      "cmd": "python3 tools/detect_grammar.py anabasis-2",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 173,
      "key": null,
@@ -54,7 +54,7 @@
     "anabasis-3": {
      "checked": 173,
      "cmd": "python3 tools/detect_grammar.py anabasis-3",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 173,
      "key": null,
@@ -63,7 +63,7 @@
     "anabasis-4": {
      "checked": 230,
      "cmd": "python3 tools/detect_grammar.py anabasis-4",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 230,
      "key": null,
@@ -72,7 +72,7 @@
     "anabasis-5": {
      "checked": 219,
      "cmd": "python3 tools/detect_grammar.py anabasis-5",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 219,
      "key": null,
@@ -81,7 +81,7 @@
     "anabasis-6": {
      "checked": 175,
      "cmd": "python3 tools/detect_grammar.py anabasis-6",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 175,
      "key": null,
@@ -90,7 +90,7 @@
     "anabasis-7": {
      "checked": 294,
      "cmd": "python3 tools/detect_grammar.py anabasis-7",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 294,
      "key": null,
@@ -129,11 +129,11 @@
      "sha": "fd7c8531186e"
     }
    },
-   "run_id": "20cdbe2b2d7b",
+   "run_id": "3329b1b2be37",
    "sources": {}
   }
  ],
- "run_id": "20cdbe2b2d7b",
+ "run_id": "3329b1b2be37",
  "snapshot": {
   "cards": {
    "1:1.1": "489c9c4190d9",
@@ -1724,7 +1724,7 @@
    "1:6.1": "fefede6c3091",
    "1:6.10": "ae085254946b",
    "1:6.11": "4d78964a68b0",
-   "1:6.2": "c788087e08e2",
+   "1:6.2": "1c43d0baef62",
    "1:6.3": "a7aeeefacf59",
    "1:6.4": "257fd3d9f88f",
    "1:6.5": "a8416cfdc03e",
@@ -1735,7 +1735,7 @@
    "1:7.1": "696ddb770f3a",
    "1:7.10": "76553df5f901",
    "1:7.11": "de176ac45479",
-   "1:7.12": "800846e47aaf",
+   "1:7.12": "c0c2005a4d61",
    "1:7.13": "a1e011aba01e",
    "1:7.14": "fc29faa73bf4",
    "1:7.15": "cfefe5876cd6",
@@ -1849,7 +1849,7 @@
    "2:2.2": "ea6d1586adc2",
    "2:2.20": "813a31b992c7",
    "2:2.21": "c36f8d412243",
-   "2:2.3": "c32a15843b98",
+   "2:2.3": "30ee3f9f7736",
    "2:2.4": "3484d725158f",
    "2:2.5": "3a9bd37d7902",
    "2:2.6": "d33bd9771c78",
@@ -1928,7 +1928,7 @@
    "2:5.20": "bd45a0d6fb48",
    "2:5.21": "7e73e7e41c65",
    "2:5.22": "f1fe9a5dd20e",
-   "2:5.23": "a97a6551ff40",
+   "2:5.23": "370697116556",
    "2:5.24": "3d08e5e2ebbc",
    "2:5.25": "1ee39f1f3107",
    "2:5.26": "63d22520c530",
@@ -2356,7 +2356,7 @@
    "4:7.3": "f5ea101d6e94",
    "4:7.4": "9822ba7c336a",
    "4:7.5": "c0a9231aee18",
-   "4:7.6": "c441aa2f7ffb",
+   "4:7.6": "aaffd3833d9c",
    "4:7.7": "3cafc1d48b3a",
    "4:7.8": "dfddd5e58312",
    "4:7.9": "831d86eaf139",
@@ -2502,7 +2502,7 @@
    "5:5.23": "641295c2c05c",
    "5:5.24": "25cec4e75c6d",
    "5:5.25": "953a58aed780",
-   "5:5.3": "06751e8446b2",
+   "5:5.3": "09f980f95c79",
    "5:5.4": "957dff1e9bf6",
    "5:5.5": "f2e16070d9ee",
    "5:5.6": "dbc3d3b037ca",
@@ -2522,7 +2522,7 @@
    "5:6.19": "d96a7506601f",
    "5:6.2": "31161be5280f",
    "5:6.20": "f6cae6619bd5",
-   "5:6.21": "64cdf0c5daf3",
+   "5:6.21": "cc68ec69e21d",
    "5:6.22": "c6f3d16e6ec3",
    "5:6.23": "f050856fbba1",
    "5:6.24": "34801c1c4430",
@@ -2873,7 +2873,7 @@
    "7:3.18": "60cc4e5859e6",
    "7:3.19": "a77fef9186ad",
    "7:3.2": "89066dc70733",
-   "7:3.20": "05e72c8a12eb",
+   "7:3.20": "8ebb402c46b3",
    "7:3.21": "2bfce17b1fff",
    "7:3.22": "ce24a709894e",
    "7:3.23": "b6e0a70fa87d",
@@ -3035,7 +3035,7 @@
    "7:7.45": "4e68e78f47e7",
    "7:7.46": "bedd35b751a4",
    "7:7.47": "45a55442cbd3",
-   "7:7.48": "5e0d2142be7a",
+   "7:7.48": "3cbbbd6c457f",
    "7:7.49": "66839dcc1278",
    "7:7.5": "74feb15b7caf",
    "7:7.50": "be1da6d403ea",

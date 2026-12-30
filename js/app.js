@@ -352,6 +352,7 @@ const voxOf = (lem, parse, id) => {
   const v = VOX[lem] && (/\bactive\b/.test(parse) ? 'a' : /middle|passive/.test(parse) ? 'm' : ''), u = v === 'a' ? 'm' : 'a'; return v ? { v, w: VOX[lem][v], t: v, o: [{ w: VOX[lem][u], t: u }] } : null; };
 // a place the readers left open: { p: the senses they named, likelier first when it is one, all: every sense }
 const senseOpen = (lem, id) => { const q = SNS.s[lem], v = q && (SNS.x[D && D.f] || {})[id]; if (!v || v[0] !== '?') return null; const a = v.slice(1).split('').filter(k => q[k]); return { one: a.length === 1, all: [...a, ...Object.keys(q).filter(k => !a.includes(k))].map(k => q[k]) }; };
+const isName = w => /^\p{Lu}/u.test(w[0]);   // senses.tsv: the bearers of a name have a capital, the senses of a word have not
 const voxAt = i => { const w = D.W[i]; return voxOf(D.L[w[1]][0], D.P[w[2]][0], i + 1); };
 const voxN = (l, v) => D.W.reduce((n, w, i) => n + (w[1] === l && (voxAt(i) || {}).v === v ? 1 : 0), 0);   // how often the text has this word
 const voxGl = w => { const g = glossLang(); return g === 'ru' ? w[2] : g === 'ka' ? w[3] : w[1]; };
@@ -831,8 +832,8 @@ const MAINT = {
 function voxInfo(x, parse, open) {
   const el = $('voxi'); if (!el) return; el.hidden = !x && !open; if (el.hidden) { el.innerHTML = ''; return; }
   const X = VOXT[S.lang] || VOXT.en;
-  if (!x) { const nm = open.all.every(q => q[4] === '-'); el.innerHTML = `<div class="vopen"><span class="pth">${esc(nm ? X.on : X.os)}</span><ul>${open.all.map((q, i) => `<li>${esc(voxGl(q))}${open.one && !i ? ` <i>(${esc(X.ol)})</i>` : ''}</li>`).join('')}</ul></div>`; return; }
-  const lab = !x.k ? X[x.v] : x.t === '-' ? X.n : X.s, link = q => x.t === '-' ? '' : `<a href="#lexicon/${encodeURIComponent(q.w[0])}" lang="grc">${esc(q.w[0])}</a> — `;
+  if (!x) { const nm = open.all.every(isName); el.innerHTML = `<div class="vopen"><span class="pth">${esc(nm ? X.on : X.os)}</span><ul>${open.all.map((q, i) => `<li>${esc(voxGl(q))}${open.one && !i ? ` <i>(${esc(X.ol)})</i>` : ''}</li>`).join('')}</ul></div>`; return; }
+  const lab = !x.k ? X[x.v] : [x.w, ...x.o.map(q => q.w)].every(isName) ? X.n : X.s, link = q => x.t === '-' ? '' : `<a href="#lexicon/${encodeURIComponent(q.w[0])}" lang="grc">${esc(q.w[0])}</a> — `;
   el.innerHTML = `<span class="pth">${esc(lab)}</span> ${x.o.map(q => link(q) + esc(voxGl(q.w))).join('; ')}` + (!x.k && x.t === 'm' && /aorist passive/.test(parse) ? `<div class="men">${esc(X.p)}</div>` : '');
 }
 function mainInfo(L) {

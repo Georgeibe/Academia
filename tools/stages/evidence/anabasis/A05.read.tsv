@@ -1580,7 +1580,6 @@ anabasis-5	ru	6.21	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	cc096e65493f
 anabasis-5	ru	6.22	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	8971849511b1
 anabasis-5	ru	6.23	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	751c81790d7c
 anabasis-5	ru	6.24	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	7af4d896f4f6
-anabasis-5	ru	6.25	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	cdd26c4eb0be
 anabasis-5	ru	6.26	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	23b63cbb69a7
 anabasis-5	ru	6.27	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	0cbf84fd7bdd
 anabasis-5	ru	6.28	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	98461fa5cb39
@@ -1591,7 +1590,6 @@ anabasis-5	ru	6.32	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	ed14e6cf21be
 anabasis-5	ru	6.33	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	f57fd295a0d8
 anabasis-5	ru	6.34	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	c1c24a0ac8c9
 anabasis-5	ru	6.35	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	740a90e37eec
-anabasis-5	ru	6.36	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	981d3e7e2aa3
 anabasis-5	ru	7.1	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	896f9ca304b7
 anabasis-5	ru	7.2	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	d3af9408a63e
 anabasis-5	ru	7.4	cut	ok	agent	2026-12-22	tools/stages/checks.tsv	c0896f66ef92
@@ -4336,13 +4334,10 @@ anabasis-5	ru	6.14	sense	ok	agent	2026-12-22		7534fd04d391
 anabasis-5	ru	6.15	sense	ok	agent	2026-12-22		d0f7cf87dbf4
 anabasis-5	ru	6.16	sense	ok	agent	2026-12-22		929bb57b18e0
 anabasis-5	ru	6.18	sense	ok	agent	2026-12-22		b760a612c176
-anabasis-5	ru	6.19	sense	ok	agent	2026-12-22		9800eaa38545
 anabasis-5	ru	6.20	sense	ok	agent	2026-12-22		f7cf4d0e448d
-anabasis-5	ru	6.21	sense	ok	agent	2026-12-22		c40f6ca7844a
 anabasis-5	ru	6.22	sense	ok	agent	2026-12-22		1726494c6f5b
 anabasis-5	ru	6.23	sense	ok	agent	2026-12-22		454322cc1f4d
 anabasis-5	ru	6.24	sense	ok	agent	2026-12-22		4028535be19d
-anabasis-5	ru	6.25	sense	ok	agent	2026-12-22	αὖθις: возможно и «затем, в свою очередь» (встал следующим), не «снова»	76926e09d4ee
 anabasis-5	ru	6.26	sense	ok	agent	2026-12-22		4cd2ee5e68f4
 anabasis-5	ru	6.27	sense	ok	agent	2026-12-22		cd54929e2c2d
 anabasis-5	ru	6.28	sense	ok	agent	2026-12-22		af6f2c7a8c95
@@ -4350,7 +4345,6 @@ anabasis-5	ru	6.31	sense	ok	agent	2026-12-22		8126dc5d124f
 anabasis-5	ru	6.32	sense	ok	agent	2026-12-22		5086fb5367ff
 anabasis-5	ru	6.33	sense	ok	agent	2026-12-22		b16d29514d8c
 anabasis-5	ru	6.34	sense	ok	agent	2026-12-22		0b831dccefde
-anabasis-5	ru	6.35	sense	ok	agent	2026-12-22		9aad2804ccf3
 anabasis-5	ru	6.36	sense	ok	agent	2026-12-22		1d179ded783f
 anabasis-5	ru	7.1	sense	ok	agent	2026-12-22		41855125d315
 anabasis-5	ru	7.3	sense	ok	agent	2026-12-22		ac611993c6e7
@@ -8792,3 +8786,9 @@ anabasis-7	ru	7.52	cut	ok	main-ai	2026-12-28	the cut read before; since then onl
 anabasis-7	ru	7.53	cut	ok	main-ai	2026-12-28	the cut read before; since then only the name Севф → Севт: with it taken back the text has the hash of that reading (28 December 2026)	01c1eebdb016
 anabasis-7	ru	7.55	cut	ok	main-ai	2026-12-28	the cut read before; since then only the name Севф → Севт: with it taken back the text has the hash of that reading (28 December 2026)	d65e7bd391e5
 anabasis-7	ru	8.26	cut	ok	main-ai	2026-12-28	the cut read before; since then only the name Севф → Севт: with it taken back the text has the hash of that reading (28 December 2026)	40ffce0e3cc4
+anabasis-5	ru	6.19	sense	ok	main-ai	2026-12-30	read with the Greek after the name Ферак → Торак	8dc2aed1cf2e
+anabasis-5	ru	6.21	sense	ok	main-ai	2026-12-30	read with the Greek after the name Ферак → Торак	6cfda1a6094e
+anabasis-5	ru	6.25	sense	ok	main-ai	2026-12-30	read with the Greek after the name Ферак → Торак	c001311c2948
+anabasis-5	ru	6.35	sense	ok	main-ai	2026-12-30	read with the Greek after the name Ферак → Торак and «с деньгами … обманули»	e20fd1fdefc4
+anabasis-5	ru	6.25	cut	ok	main-ai	2026-12-30	the section begins and ends with its Greek	4848645188be
+anabasis-5	ru	6.36	cut	ok	main-ai	2026-12-30	the section begins and ends with its Greek	0699ec61d037
