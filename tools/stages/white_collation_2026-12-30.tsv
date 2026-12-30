@@ -1,0 +1,88 @@
+# White, The First Greek Book (1896), archive.org firstgreekbook00whituoft: the Greek of every lesson on the site read letter by letter beside the page image, two AI readers apart (W1, W2: lessons 3-42; W3, W4: 43-80), 30 December 2026. AI review.
+# Last lesson compared in full: 80 (the last one on the site). Page of the file = printed page + 18. Not counted as differences: the macrons of the book, numbers of notes, English glosses, “ ” for « ».
+# No sentence of the exercises is missing on the site. In lessons 29-32, 49, 67, 68 the site gives the connected reading before the numbered sentences, the book after them; the words are the same.
+# DIFFERENCES: section	ours before	the page	printed page	readers	outcome
+D	25.4	ἡμέρᾳ, κήρυκας	ἡμέρᾳ κήρυκας	61	W1, W2: ours wrong	corrected: comma out (text_corrections.tsv)
+D	72.5	«λέξον,» ἔφη, «ἐκ τίνος ἐπλήγης.»	λέξον, ἔφη, ἐκ τίνος ἐπλήγης.	188	W3: ours wrong; W4: both possible	corrected: quotation marks out, as in 53.9 (text_corrections.tsv)
+D	27.7	σπονδαί	σπονδαι	66	W1, W2: book wrong	ours kept: accent lost in print, 28.7 has it
+D	48.11	ὅπλα.	ὅπλα	118	W3, W4: book wrong	ours kept: full stop lost in print
+D	79.2	βασιλέα	βασιλεα	209	W3, W4: book wrong	ours kept: accent lost in print, 79.5 has it
+# LESSONS: lesson	sections	printed pages	readers
+L	3	10	9	W1, W2
+L	4	10	11	W1, W2
+L	5	20	13	W1, W2
+L	6	10	15	W1, W2
+L	7	20	17	W1, W2
+L	8	10	19	W1, W2
+L	9	10	21	W1, W2
+L	10	20	24	W1, W2
+L	11	10	26	W1, W2
+L	12	20	29	W1, W2
+L	13	5	31	W1, W2
+L	14	13	33	W1, W2
+L	15	12	35	W1, W2
+L	16	13	37	W1, W2
+L	17	14	39-40	W1, W2
+L	18	13	42-43	W1, W2
+L	19	14	44-45	W1, W2
+L	20	15	47-48	W1, W2
+L	21	15	51	W1, W2
+L	22	14	53	W1, W2
+L	23	15	55-56	W1, W2
+L	24	12	58-59	W1, W2
+L	25	15	61-62	W1, W2
+L	26	14	64	W1, W2
+L	27	14	66	W1, W2
+L	28	15	68-69	W1, W2
+L	29	13	70-71	W1, W2
+L	30	14	73	W1, W2
+L	31	14	76-77	W1, W2
+L	32	15	78-79	W1, W2
+L	33	14	81-82	W1, W2
+L	34	15	84-85	W1, W2
+L	35	14	86-87	W1, W2
+L	36	12	89	W1, W2
+L	37	14	91	W1, W2
+L	38	15	93-94	W1, W2
+L	39	13	96-97	W1, W2
+L	40	14	99-100	W1, W2
+L	41	16	101-102	W1, W2
+L	42	14	104-105	W1, W2
+L	43	13	107-108	W3, W4
+L	44	11	109	W3, W4
+L	45	13	110-111	W3, W4
+L	46	14	112-113	W3, W4
+L	47	13	115-116	W3, W4
+L	48	11	117-118	W3, W4
+L	49	14	121	W3, W4
+L	50	13	123-124	W3, W4
+L	51	13	125-126	W3, W4
+L	52	13	128-129	W3, W4
+L	53	12	131-132	W3, W4
+L	54	14	133-134	W3, W4
+L	55	16	135-136	W3, W4
+L	56	13	138-139	W3, W4
+L	57	13	141-142	W3, W4
+L	58	13	144-145	W3, W4
+L	59	15	147-148	W3, W4
+L	60	11	151-152	W3, W4
+L	61	15	155-156	W3, W4
+L	62	11	158-159	W3, W4
+L	63	14	162-163	W3, W4
+L	64	16	164-165	W3, W4
+L	65	15	167-168	W3, W4
+L	66	13	169-171	W3, W4
+L	67	14	173-174	W3, W4
+L	68	14	176-177	W3, W4
+L	69	14	178-179	W3, W4
+L	70	12	180-182	W3, W4
+L	71	12	185-186	W3, W4
+L	72	14	187-189	W3, W4
+L	73	13	191-192	W3, W4
+L	74	15	194-196	W3, W4
+L	75	14	198-199	W3, W4
+L	76	19	201-202	W3, W4
+L	77	14	204-205	W3, W4
+L	78	16	207-208	W3, W4
+L	79	15	209-211	W3, W4
+L	80	12	212-213	W3, W4

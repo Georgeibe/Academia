@@ -94,10 +94,10 @@ CARD = {(t, d['L'][w[1]][0], w[0]): d['P'][w[2]][0] for t, d in v.texts() if t i
 ok(f'cards: {CARD}', CARD.get(('rouse', 'αἰσθάνομαι', 'αἴσθηται'), '').startswith('verb: aorist middle subj') and CARD.get(('rouse', 'σπένδω', 'ἐσπείσαμεν'), '').startswith('verb: aorist active') and ('yanzina', 'ἵημι', 'ἧκε') not in CARD)
 # 24 December 2026: the 636 places of the classes other form, empty cell, accent, no table, each read in its sentence (tools/stages/paradigms_audit_3_2026-12-24.md)
 left = {k: [x for x in out if x[3] == k] for k in ('other form', 'empty cell', 'accent', 'no table')}
-ok(f'these classes hold only the places whose text is not certain: {left}', sorted((x[0], x[1]) for l in left.values() for x in l) == sorted([('ἵστημι', 'ἐστήκει'), ('ὑπανίημι', 'ὑπανεῖτε')]))      # ἀπῄει, ἐξῄτουν corrected after the page (fourth audit); ὑποκεῖνται, τελέοις, ἡγοράσαντο corrected after the page (30 December 2026)
+ok(f'these classes hold only the places whose text is not certain: {left}', sorted((x[0], x[1]) for l in left.values() for x in l) == sorted([('οἰμώζω', 'ὤμωξε'), ('ὑπανίημι', 'ὑπανεῖτε')]))      # ἀπῄει, ἐξῄτουν corrected after the page (fourth audit); ὑποκεῖνται, τελέοις, ἡγοράσαντο corrected after the page (30 December 2026); so ἐστήκει (ἑστήκει, an exception); ὤμωξε is left at Cherny I 79.7, whose page has ᾤμοξε
 # 24 December 2026, fourth audit (tools/stages/paradigms_audit_4_2026-12-24.md): the 662 words of a missing tense, mood or voice decided; what is left is doubtful Greek, waiting for the page
 ng = sorted((x[0], x[1]) for x in out if x[3] == 'no group')
-ok(f'the class "no group" holds only the doubtful Greek of TODO.md row 39: {ng}', ng == sorted([('εἰσωθέω', 'εἰσεώθησαν'), ('οἰμώζω', 'ὤμωξε'), ('ἀμφιέννυμι', 'ἀμφιέννυντο')]))
+ok(f'the class "no group" holds only the doubtful Greek of TODO.md row 39: {ng}', ng == sorted([('εἰσωθέω', 'εἰσεώθησαν'), ('ἀμφιέννυμι', 'ἀμφιέννυντο')]))
 for f, l, p, want in (('καταλελύσεται', 'καταλύω', 'future perfect middle/passive indicative, 3rd person singular', None), ('κεκλείσονται', 'κλείω', 'future perfect passive indicative, 3rd person plural', None),
                       ('ἐστόν', 'εἰμί', 'present active indicative, 3rd person dual', None), ('ἐγενέσθην', 'γίγνομαι', 'aorist middle indicative, 3rd person dual', None), ('ἐστέ', 'εἰμί', 'present active indicative, 3rd person dual', 'other cell')):
     r = v.judge(f, l, 'verb: ' + p, S); ok(f'future perfect and dual: {l} {f} as {p} → {r}, expected {want}', (r and r[0]) == want)
