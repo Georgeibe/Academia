@@ -1130,12 +1130,12 @@
   "A02": {
    "algo": {
     "stage definition": "e954b34c8de2",
-    "stages.py:study_print": "9fedd1d99e84"
+    "stages.py:study_print": "cecbf562949c"
    },
    "checked": {
     "print": 10588
    },
-   "commit": "182cf63c",
+   "commit": "c56de449",
    "counts": {
     "accepted": 6,
     "fixed": 0,
@@ -1143,7 +1143,7 @@
     "unresolved": 0
    },
    "data": {
-    "white.json": "a0c1f4a080a9"
+    "white.json": "715c035faf48"
    },
    "date": "2026-12-30",
    "decisions_sha": "abd040d0df21",
@@ -1171,12 +1171,12 @@
        "sha": "f46fa7534d3b"
       }
      },
-     "run_id": "e4f8753d0e85",
+     "run_id": "c41f0957d799",
      "sources": {}
     }
    ],
-   "receipt_sha": "5e9728cad705",
-   "reports_confirmed": "2026-12-30T08:12:21",
+   "receipt_sha": "d28d8020794d",
+   "reports_confirmed": "2026-12-30T20:41:34",
    "rules": {
     "tools/text_corrections.tsv": "d378d3f38c1d"
    },
@@ -5626,16 +5626,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
-    "tools/provenance.py": "6724d6edb482",
+    "tools/provenance.py": "c2168db50ad0",
     "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 10588,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "2ade3597",
+   "commit": "c56de449",
    "data": {
-    "white.json": "70c346801e5f"
+    "white.json": "715c035faf48"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/white/A09.log",
@@ -5646,7 +5646,7 @@
    "imports": {
     "tools/base_check.py": "e1323646e655",
     "tools/card_read.py": "39ae5e5ac925",
-    "tools/insert_tokens.py": "f03cc900394e",
+    "tools/insert_tokens.py": "d364c0583e52",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
@@ -5655,7 +5655,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "fc946be01841",
+   "log_sha": "e50372c986c7",
    "rules": {
     "tools/review_log.tsv": "582293605856"
    },
@@ -9254,7 +9254,7 @@
     "stages.py:paradigms": "4ea0fd432892",
     "tools/gov_build.py": "252f55f14613",
     "tools/test_ptc.py": "64837ac2ada0",
-    "tools/verbs/apply_hand.py": "aae9950a1c9a",
+    "tools/verbs/apply_hand.py": "d33bc4995c12",
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
@@ -9263,9 +9263,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "2ade3597",
+   "commit": "c56de449",
    "data": {
-    "white.json": "70c346801e5f"
+    "white.json": "715c035faf48"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/white/A11.log",
@@ -9285,7 +9285,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "45f08689b5aa",
+   "log_sha": "8a419b3e40a1",
    "rules": {},
    "snapshot": {
     "gov": {

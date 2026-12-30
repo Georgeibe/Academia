@@ -1,16 +1,16 @@
 {
- "commit": "47aa6d44",
+ "commit": "c56de449",
  "data": {
-  "alcibiades.json": "5dec8a5d98d5"
+  "alcibiades.json": "19eb2045a796"
  },
- "date": "2026-12-24",
- "items_sha": "6a4367abbb74",
+ "date": "2026-12-30",
+ "items_sha": "799cb511154c",
  "mode": "delta",
  "producers": [
   {
    "checked": 486,
    "cmd": [
-    "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/371493dc878c/alcibiades/A02/alcibiades/burnet_speakers.json"
+    "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -23,8 +23,8 @@
    "parts": {
     "alcibiades": {
      "checked": 486,
-     "cmd": "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/371493dc878c/alcibiades/A02/alcibiades/burnet_speakers.json",
-     "date": "2026-12-24",
+     "cmd": "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet_speakers.json",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 486,
      "key": null,
@@ -35,11 +35,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/alcibiades/A05/alcibiades/speakers.log",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A05/alcibiades/speakers.log",
      "sha": "b1959d41f40a"
     }
    },
-   "run_id": "24cc35db1e0a",
+   "run_id": "3815230606f4",
    "sources": {
     "perseus_grc": {
      "sha": "a859e51b5494"
@@ -49,7 +49,7 @@
   {
    "checked": 486,
    "cmd": [
-    "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/371493dc878c/alcibiades/A02/alcibiades/burnet_speakers.json"
+    "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -63,8 +63,8 @@
    "parts": {
     "alcibiades": {
      "checked": 486,
-     "cmd": "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/371493dc878c/alcibiades/A02/alcibiades/burnet_speakers.json",
-     "date": "2026-12-24",
+     "cmd": "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet_speakers.json",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 486,
      "key": null,
@@ -75,11 +75,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/alcibiades/A05/alcibiades/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A05/alcibiades/speech_cuts.log",
      "sha": "a29664cd64f8"
     }
    },
-   "run_id": "24cc35db1e0a",
+   "run_id": "3815230606f4",
    "sources": {
     "perseus_grc": {
      "sha": "a859e51b5494"
@@ -104,26 +104,27 @@
     "alcibiades": {
      "checked": 486,
      "cmd": "python3 tools/tr_align.py --greek --dialogue alcibiades",
-     "date": "2026-12-24",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 486,
-     "key": "45093a35edcf",
-     "log_sha": "149ebcec640c"
+     "key": "453034217c42",
+     "log_sha": "c7dc014a7526",
+     "reused": "disk"
     }
    },
    "program": "tools/tr_align.py",
    "program_sha": "1cd68bf9783c",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/371493dc878c/alcibiades/A05/alcibiades/cuts.log",
-     "sha": "149ebcec640c"
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A05/alcibiades/cuts.log",
+     "sha": "c7dc014a7526"
     }
    },
-   "run_id": "24cc35db1e0a",
+   "run_id": "3815230606f4",
    "sources": {}
   }
  ],
- "run_id": "24cc35db1e0a",
+ "run_id": "3815230606f4",
  "snapshot": {
   "sections": {
    "-": "050527e4ab87"
@@ -360,8 +361,8 @@
    "ru2:116e": "2c58dd716cf4",
    "ru2:117a": "5ae0bfebdec0",
    "ru2:117b": "4180d340dfc9",
-   "ru2:117c": "1d158f6736d4",
-   "ru2:117d": "8197c3e02e29",
+   "ru2:117c": "05f7e46f4444",
+   "ru2:117d": "fe9390303240",
    "ru2:117e": "ee26a13f45ba",
    "ru2:118a": "2b8956da0a03",
    "ru2:118b": "9e7e0d5081f9",

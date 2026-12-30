@@ -1,16 +1,16 @@
 {
- "commit": "d961cd12",
+ "commit": "c56de449",
  "data": {
-  "alcibiades.json": "1e0f759cb41b"
+  "alcibiades.json": "19eb2045a796"
  },
- "date": "2026-12-23",
+ "date": "2026-12-30",
  "items_sha": "4a22fd707603",
  "mode": "delta",
  "producers": [
   {
    "checked": 162,
    "cmd": [
-    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A02/alcibiades/mtp alcibiades"
+    "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/mtp alcibiades"
    ],
    "error": "",
    "exit": 0,
@@ -23,11 +23,11 @@
    "parts": {
     "alcibiades": {
      "checked": 162,
-     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A02/alcibiades/mtp alcibiades",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/mtp alcibiades",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 162,
-     "key": "6b6b71f5b363",
+     "key": "4c90f939a723",
      "log_sha": "d9d56c3e46aa"
     }
    },
@@ -35,11 +35,11 @@
    "program_sha": "c465c1c543ec",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A02/alcibiades/mtp/diffs.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/mtp/diffs.tsv",
      "sha": "555a49ba87fb"
     }
    },
-   "run_id": "5de568c41de6",
+   "run_id": "7f3ec5b1f83f",
    "sources": {
     "mtp": {
      "sha": "b20e39a70407"
@@ -49,7 +49,7 @@
   {
    "checked": 10278,
    "cmd": [
-    "python3 tools/burnet_compare.py alcibiades /tmp/gt/canonical-greekLit/data/tlg0059/tlg013/tlg0059.tlg013.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A02/alcibiades/burnet"
+    "python3 tools/burnet_compare.py alcibiades /tmp/gt/canonical-greekLit/data/tlg0059/tlg013/tlg0059.tlg013.perseus-grc2.xml /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet"
    ],
    "error": "",
    "exit": 0,
@@ -62,8 +62,8 @@
    "parts": {
     "alcibiades": {
      "checked": 10278,
-     "cmd": "python3 tools/burnet_compare.py alcibiades /tmp/gt/canonical-greekLit/data/tlg0059/tlg013/tlg0059.tlg013.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A02/alcibiades/burnet",
-     "date": "2026-12-23",
+     "cmd": "python3 tools/burnet_compare.py alcibiades /tmp/gt/canonical-greekLit/data/tlg0059/tlg013/tlg0059.tlg013.perseus-grc2.xml /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 10278,
      "key": null,
@@ -74,11 +74,11 @@
    "program_sha": "766f0df9873f",
    "reports": {
     "alcibiades": {
-     "path": "/tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A02/alcibiades/burnet.tsv",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet.tsv",
      "sha": "eefd43ed67e7"
     }
    },
-   "run_id": "5de568c41de6",
+   "run_id": "7f3ec5b1f83f",
    "sources": {
     "perseus_grc": {
      "sha": "a859e51b5494"
@@ -86,7 +86,7 @@
    }
   }
  ],
- "run_id": "5de568c41de6",
+ "run_id": "7f3ec5b1f83f",
  "snapshot": {
   "greek": {
    "103.1": "3852e79b14e4",

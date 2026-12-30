@@ -1,12 +1,12 @@
 == builtin syntax: ok (4982 objects)
-== python3 tools/test_data.py: exit 0 (run of 2026-12-30 10:03:49, no file changed since)
+== python3 tools/test_data.py: exit 0 (run of 2026-12-30 20:45:14, no file changed since)
 WARN no declension table: 9 nouns (ΣΩ βῆτα εἶ νῦ σῖγμα ω̅ ἰῶτα ὀνησίπολις…), 19 adjectives (δεῖνα καταφρονητικός λιπαρής μιν νιν οὔτις πάγιος πλησίος…)
 WARN syntax: 14 marks not reviewed yet, e.g. yanzina|2.8|πονεῖν#1|art_inf, yanzina|5.13|ζῆν#1|art_inf, yanzina|5.19|σιγᾶν#1|hoste_inf (list: python3 tools/constructions_rules.py --audit)
 WARN syntax: 34 review lines match no mark (text changed?), e.g. cherny-1|73.9|τετροφέναι#1|aci, cherny-2|97.6|ἀναδοθῆναί#1|aci, cherny-3|4.1|ὁρμωμένων#1|gen_abs
-WARN syntax: 316 sections without a current parse (no aci / gen_abs there; run tools/parse_texts.py), e.g. cherny-1 5.12, cherny-1 6.14, cherny-1 13.5
+WARN syntax: 318 sections without a current parse (no aci / gen_abs there; run tools/parse_texts.py), e.g. cherny-1 5.12, cherny-1 6.14, cherny-1 13.5
 47 texts, 510063 words; FAIL: 0   WARN: 4
 
-== python3 tools/test_alt_forms.py: exit 0 (run of 2026-12-30 10:04:20, no file changed since)
+== python3 tools/test_alt_forms.py: exit 0 (run of 2026-12-30 20:46:00, no file changed since)
 alt_forms: deterministic over 8 hash seeds, 5 texts
 alt_forms: each form by its own mark (11 made-up cases, 32651 analyses of the site)
 

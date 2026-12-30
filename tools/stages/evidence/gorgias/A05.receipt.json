@@ -1,16 +1,16 @@
 {
- "commit": "e8dca9c0",
+ "commit": "c56de449",
  "data": {
-  "gorgias.json": "d3101e7a686c"
+  "gorgias.json": "8d374ece986c"
  },
- "date": "2026-12-28",
- "items_sha": "6dc56ba7b601",
+ "date": "2026-12-30",
+ "items_sha": "f61006b01fca",
  "mode": "delta",
  "producers": [
   {
    "checked": 1212,
    "cmd": [
-    "python3 tools/speaker_check.py gorgias /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/burnet_speakers.json"
+    "python3 tools/speaker_check.py gorgias /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A02/gorgias/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -23,8 +23,8 @@
    "parts": {
     "gorgias": {
      "checked": 1212,
-     "cmd": "python3 tools/speaker_check.py gorgias /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/burnet_speakers.json",
-     "date": "2026-12-28",
+     "cmd": "python3 tools/speaker_check.py gorgias /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A02/gorgias/burnet_speakers.json",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 1212,
      "key": null,
@@ -35,11 +35,11 @@
    "program_sha": "fe7cab298971",
    "reports": {
     "gorgias": {
-     "path": "/tmp/anagnosis_stages/cc19da2073e3/gorgias/A05/gorgias/speakers.log",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/gorgias/A05/gorgias/speakers.log",
      "sha": "14d56552a6b6"
     }
    },
-   "run_id": "82f1437d7b29",
+   "run_id": "d001aef78cfb",
    "sources": {
     "perseus_grc": {
      "sha": "3077dca55b53"
@@ -49,7 +49,7 @@
   {
    "checked": 1212,
    "cmd": [
-    "python3 tools/speaker_align.py gorgias /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/burnet_speakers.json"
+    "python3 tools/speaker_align.py gorgias /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A02/gorgias/burnet_speakers.json"
    ],
    "error": "",
    "exit": 0,
@@ -63,8 +63,8 @@
    "parts": {
     "gorgias": {
      "checked": 1212,
-     "cmd": "python3 tools/speaker_align.py gorgias /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/burnet_speakers.json",
-     "date": "2026-12-28",
+     "cmd": "python3 tools/speaker_align.py gorgias /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A02/gorgias/burnet_speakers.json",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 1212,
      "key": null,
@@ -75,11 +75,11 @@
    "program_sha": "e028ff36272a",
    "reports": {
     "gorgias": {
-     "path": "/tmp/anagnosis_stages/cc19da2073e3/gorgias/A05/gorgias/speech_cuts.log",
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/gorgias/A05/gorgias/speech_cuts.log",
      "sha": "b5b10096d235"
     }
    },
-   "run_id": "82f1437d7b29",
+   "run_id": "d001aef78cfb",
    "sources": {
     "perseus_grc": {
      "sha": "3077dca55b53"
@@ -94,7 +94,7 @@
    "error": "",
    "exit": 0,
    "expected": 1212,
-   "found": 213,
+   "found": 211,
    "imports": {
     "tools/speaker_check.py": "fe7cab298971",
     "tools/tr_align.py": "1cd68bf9783c"
@@ -104,11 +104,11 @@
     "gorgias": {
      "checked": 1212,
      "cmd": "python3 tools/tr_align.py --greek --dialogue gorgias",
-     "date": "2026-12-28",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 1212,
-     "key": "eed9fa78e77b",
-     "log_sha": "080be67c9600",
+     "key": "0d2df3e9515d",
+     "log_sha": "464fa0bcb340",
      "reused": "disk"
     }
    },
@@ -116,15 +116,15 @@
    "program_sha": "1cd68bf9783c",
    "reports": {
     "gorgias": {
-     "path": "/tmp/anagnosis_stages/cc19da2073e3/gorgias/A05/gorgias/cuts.log",
-     "sha": "080be67c9600"
+     "path": "/tmp/anagnosis_stages/b00cd500f0e3/gorgias/A05/gorgias/cuts.log",
+     "sha": "464fa0bcb340"
     }
    },
-   "run_id": "82f1437d7b29",
+   "run_id": "d001aef78cfb",
    "sources": {}
   }
  ],
- "run_id": "82f1437d7b29",
+ "run_id": "d001aef78cfb",
  "snapshot": {
   "sections": {
    "-": "0714727543f7"
@@ -1308,7 +1308,7 @@
    "ru:520d": "9eb358b544d2",
    "ru:520e": "ce8e5627c76a",
    "ru:521a": "df82fb0c2f9f",
-   "ru:521b": "e9a03f589095",
+   "ru:521b": "f8722a0600e9",
    "ru:521c": "f272a7b8baf7",
    "ru:521d": "363592becd6a",
    "ru:521e": "d701c5e61f8b",

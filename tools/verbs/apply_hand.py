@@ -85,9 +85,10 @@ for p in glob.glob(os.path.join(ROOT, 'data/verbs/*.json')):      # one that is 
         if CHECK: print('table no longer on the list:', lem); bad += 1
         else: table(lem).pop(lem)
 for lem, T in ONLY.items():
-    if table(lem).get(lem) == T: continue
+    now = table(lem).get(lem) or {}; plus = {k: v for k, v in now.items() if k == '+'}      # the name of a by-form is written and checked below
+    if now == {**T, **plus}: continue
     if CHECK: print('attested table not applied:', lem); bad += 1
-    else: table(lem)[lem] = T
+    else: table(lem)[lem] = {**T, **plus}
 # verbs in -μι (mi.py): the paradigm of the model, a second form ("?") only where the verb has it; hand_groups.tsv after it
 models = 0
 for lem in sorted({l for p in glob.glob(os.path.join(ROOT, 'data/verbs/*.json')) for l in json.load(open(p, encoding='utf8'))} - set(ONLY)):

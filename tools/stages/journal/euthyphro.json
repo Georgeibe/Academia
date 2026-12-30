@@ -2068,16 +2068,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
-    "tools/provenance.py": "6724d6edb482",
+    "tools/provenance.py": "c2168db50ad0",
     "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 5201,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "c56de449",
    "data": {
-    "euthyphro.json": "c648bc7c6635"
+    "euthyphro.json": "ea50ce960fe2"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/euthyphro/A09.log",
@@ -2088,7 +2088,7 @@
    "imports": {
     "tools/base_check.py": "e1323646e655",
     "tools/card_read.py": "39ae5e5ac925",
-    "tools/insert_tokens.py": "f03cc900394e",
+    "tools/insert_tokens.py": "d364c0583e52",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
@@ -2097,7 +2097,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "29a6a99d792c",
+   "log_sha": "0edc0fe75ecf",
    "rules": {
     "tools/review_log.tsv": "d28386344fa9"
    },
@@ -2269,9 +2269,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 6072
    },
-   "commit": "854d78ae",
+   "commit": "c56de449",
    "data": {
-    "euthyphro.json": "6209b93c4021"
+    "euthyphro.json": "ea50ce960fe2"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/euthyphro/A10.log",
@@ -2287,12 +2287,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "0d6cd6c817ba",
+   "log_sha": "a78a3eb9f61b",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "50b491f46fab",
-    "tools/role_fixes.tsv": "e8118b668430",
+    "tools/role_fixes.tsv": "89c682a2ae23",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -2883,7 +2883,7 @@
      "11.1": "a402d0e609d0",
      "11.2": "06a3d0e5a86b",
      "11.3": "1290c4066542",
-     "11.4": "e386f9f2d4e3",
+     "11.4": "ecf302b78938",
      "11.5": "86da435b2819",
      "12.1": "2f414fe48115",
      "12.2": "91b6be323201",
@@ -2901,7 +2901,7 @@
      "14.4": "bff7cfe0afce",
      "14.5": "f7fe4089628a",
      "15.1": "d3275e34021d",
-     "15.2": "7e9466171aee",
+     "15.2": "38f5646aab15",
      "15.3": "efbbe0f6bc30",
      "15.4": "f6154fb3e09b",
      "15.5": "368833f07fba",
@@ -2910,7 +2910,7 @@
      "2.2": "4a44db49a533",
      "2.3": "5b291e1dd092",
      "2.4": "fd043a0e26b7",
-     "3.1": "f9a47a98b4e8",
+     "3.1": "0a6a0e7465be",
      "3.2": "3a6d32e94634",
      "3.3": "e94aa22f1165",
      "3.4": "95ed19d1835a",
@@ -2926,7 +2926,7 @@
      "5.4": "1bdc1944a39f",
      "5.5": "449060811264",
      "6.1": "0bc2f2a2ac26",
-     "6.2": "05fd6a07f454",
+     "6.2": "d43724d7274e",
      "6.3": "a66bef5fd8cc",
      "6.4": "f56975a4c8f8",
      "6.5": "5099fb2915ec",
@@ -2941,7 +2941,7 @@
      "8.4": "bc081aaf18d4",
      "8.5": "f541778bd627",
      "9.1": "a7f83b8f0b25",
-     "9.2": "485d91bf13be",
+     "9.2": "d0215e845244",
      "9.3": "2e11733074ec",
      "9.4": "2939216dafb9",
      "9.5": "3a14cc08e429"
@@ -3017,7 +3017,7 @@
     "stages.py:paradigms": "4ea0fd432892",
     "tools/gov_build.py": "252f55f14613",
     "tools/test_ptc.py": "64837ac2ada0",
-    "tools/verbs/apply_hand.py": "aae9950a1c9a",
+    "tools/verbs/apply_hand.py": "d33bc4995c12",
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
@@ -3026,9 +3026,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "2ade3597",
+   "commit": "c56de449",
    "data": {
-    "euthyphro.json": "c648bc7c6635"
+    "euthyphro.json": "ea50ce960fe2"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/euthyphro/A11.log",
@@ -3048,7 +3048,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "ee814ecefb6a",
+   "log_sha": "64e32a65d4b3",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -3836,21 +3836,21 @@
    "checked": {
     "grammar": 70
    },
-   "commit": "0bd21756",
+   "commit": "c56de449",
    "counts": {
-    "accepted": 83,
+    "accepted": 88,
     "fixed": 2,
-    "found": 85,
+    "found": 90,
     "unresolved": 0
    },
    "data": {
-    "euthyphro.json": "abb305a423eb"
+    "euthyphro.json": "ea50ce960fe2"
    },
-   "date": "2026-12-29",
-   "decisions_sha": "56b351449df1",
+   "date": "2026-12-30",
+   "decisions_sha": "25c59d009485",
    "evidence": "tools/stages/evidence/euthyphro/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "6a8610990f57",
+   "items_sha": "8559882aca53",
    "mode": "delta",
    "producers": [
     {
@@ -3870,7 +3870,7 @@
       "euthyphro": {
        "checked": 70,
        "cmd": "python3 tools/detect_grammar.py euthyphro",
-       "date": "2026-12-29",
+       "date": "2026-12-30",
        "exit": 0,
        "expected": 70,
        "key": null,
@@ -3885,12 +3885,12 @@
        "sha": "feb169419155"
       }
      },
-     "run_id": "4bf32b997f55",
+     "run_id": "9d174841bcc6",
      "sources": {}
     }
    ],
-   "receipt_sha": "31971564ec4c",
-   "reports_confirmed": "2026-12-29T20:14:36",
+   "receipt_sha": "7d68b0210ddd",
+   "reports_confirmed": "2026-12-30T20:41:16",
    "rules": {
     "tools/token_fixes.tsv": "3f2e365bc438"
    },
@@ -3976,7 +3976,7 @@
      "11.1": "a402d0e609d0",
      "11.2": "06a3d0e5a86b",
      "11.3": "1290c4066542",
-     "11.4": "e386f9f2d4e3",
+     "11.4": "ecf302b78938",
      "11.5": "86da435b2819",
      "12.1": "2f414fe48115",
      "12.2": "91b6be323201",
@@ -3994,7 +3994,7 @@
      "14.4": "bff7cfe0afce",
      "14.5": "f7fe4089628a",
      "15.1": "d3275e34021d",
-     "15.2": "7e9466171aee",
+     "15.2": "38f5646aab15",
      "15.3": "efbbe0f6bc30",
      "15.4": "f6154fb3e09b",
      "15.5": "368833f07fba",
@@ -4003,7 +4003,7 @@
      "2.2": "4a44db49a533",
      "2.3": "5b291e1dd092",
      "2.4": "fd043a0e26b7",
-     "3.1": "f9a47a98b4e8",
+     "3.1": "0a6a0e7465be",
      "3.2": "3a6d32e94634",
      "3.3": "e94aa22f1165",
      "3.4": "95ed19d1835a",
@@ -4019,7 +4019,7 @@
      "5.4": "1bdc1944a39f",
      "5.5": "449060811264",
      "6.1": "0bc2f2a2ac26",
-     "6.2": "05fd6a07f454",
+     "6.2": "d43724d7274e",
      "6.3": "a66bef5fd8cc",
      "6.4": "f56975a4c8f8",
      "6.5": "5099fb2915ec",
@@ -4034,7 +4034,7 @@
      "8.4": "bc081aaf18d4",
      "8.5": "f541778bd627",
      "9.1": "a7f83b8f0b25",
-     "9.2": "485d91bf13be",
+     "9.2": "d0215e845244",
      "9.3": "2e11733074ec",
      "9.4": "2939216dafb9",
      "9.5": "3a14cc08e429"

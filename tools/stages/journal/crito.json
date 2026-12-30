@@ -1910,16 +1910,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
-    "tools/provenance.py": "6724d6edb482",
+    "tools/provenance.py": "c2168db50ad0",
     "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 4243,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "c56de449",
    "data": {
-    "crito.json": "56bd31ddc6b5"
+    "crito.json": "5523f8a840e8"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/crito/A09.log",
@@ -1930,7 +1930,7 @@
    "imports": {
     "tools/base_check.py": "e1323646e655",
     "tools/card_read.py": "39ae5e5ac925",
-    "tools/insert_tokens.py": "f03cc900394e",
+    "tools/insert_tokens.py": "d364c0583e52",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
@@ -1939,7 +1939,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "bb9f212e0e41",
+   "log_sha": "046b2a6ae6ea",
    "rules": {
     "tools/review_log.tsv": "30465cb9fc59"
    },
@@ -2089,9 +2089,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 4982
    },
-   "commit": "854d78ae",
+   "commit": "c56de449",
    "data": {
-    "crito.json": "97c2d0dad3d5"
+    "crito.json": "5523f8a840e8"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/crito/A10.log",
@@ -2107,12 +2107,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "5056e4f0fdbc",
+   "log_sha": "166e4cc3c9e1",
    "rules": {
     "tools/alt_context.tsv": "c84e023d9296",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "d5b27ea6d1e9",
-    "tools/role_fixes.tsv": "347121bad01c",
+    "tools/role_fixes.tsv": "f0d09bc643aa",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -2684,8 +2684,8 @@
      "45.4": "ecc27cc28d08",
      "45.5": "3cc78918cf49",
      "46.1": "6ebac1d64eaf",
-     "46.2": "ab4224a71029",
-     "46.3": "5558bc5afc5c",
+     "46.2": "4ff784c2e189",
+     "46.3": "54db68412963",
      "46.4": "620008209af5",
      "46.5": "9038866fca0f",
      "47.1": "7add12eae33d",
@@ -2794,7 +2794,7 @@
     "stages.py:paradigms": "4ea0fd432892",
     "tools/gov_build.py": "252f55f14613",
     "tools/test_ptc.py": "64837ac2ada0",
-    "tools/verbs/apply_hand.py": "aae9950a1c9a",
+    "tools/verbs/apply_hand.py": "d33bc4995c12",
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
@@ -2803,9 +2803,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "2ade3597",
+   "commit": "c56de449",
    "data": {
-    "crito.json": "56bd31ddc6b5"
+    "crito.json": "5523f8a840e8"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/crito/A11.log",
@@ -2825,7 +2825,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "d4e5da0cc0dd",
+   "log_sha": "f5082b3a01d8",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -3642,7 +3642,7 @@
    "checked": {
     "grammar": 59
    },
-   "commit": "bacf6373",
+   "commit": "c56de449",
    "counts": {
     "accepted": 2,
     "fixed": 0,
@@ -3650,9 +3650,9 @@
     "unresolved": 0
    },
    "data": {
-    "crito.json": "fe6d244a4f8c"
+    "crito.json": "5523f8a840e8"
    },
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "decisions_sha": "b793b88f4394",
    "evidence": "tools/stages/evidence/crito/A12.decisions.tsv",
    "imports": {},
@@ -3676,7 +3676,7 @@
       "crito": {
        "checked": 59,
        "cmd": "python3 tools/detect_grammar.py crito",
-       "date": "2026-12-29",
+       "date": "2026-12-30",
        "exit": 0,
        "expected": 59,
        "key": null,
@@ -3691,12 +3691,12 @@
        "sha": "dcd813cac264"
       }
      },
-     "run_id": "b36b46ef689f",
+     "run_id": "6dc55725ad3f",
      "sources": {}
     }
    ],
-   "receipt_sha": "8e84521e0c9e",
-   "reports_confirmed": "2026-12-29T14:50:26",
+   "receipt_sha": "9d3e6fa3f9d2",
+   "reports_confirmed": "2026-12-30T20:41:13",
    "rules": {
     "tools/token_fixes.tsv": "2b11a002884a"
    },
@@ -3778,8 +3778,8 @@
      "45.4": "ecc27cc28d08",
      "45.5": "3cc78918cf49",
      "46.1": "6ebac1d64eaf",
-     "46.2": "ab4224a71029",
-     "46.3": "5558bc5afc5c",
+     "46.2": "4ff784c2e189",
+     "46.3": "54db68412963",
      "46.4": "620008209af5",
      "46.5": "9038866fca0f",
      "47.1": "7add12eae33d",

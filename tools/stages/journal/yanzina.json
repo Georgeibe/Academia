@@ -1343,16 +1343,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
-    "tools/provenance.py": "6724d6edb482",
+    "tools/provenance.py": "c2168db50ad0",
     "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 2016,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "2ade3597",
+   "commit": "c56de449",
    "data": {
-    "yanzina.json": "394b1039aace"
+    "yanzina.json": "29c5684b9e8c"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/yanzina/A09.log",
@@ -1363,7 +1363,7 @@
    "imports": {
     "tools/base_check.py": "e1323646e655",
     "tools/card_read.py": "39ae5e5ac925",
-    "tools/insert_tokens.py": "f03cc900394e",
+    "tools/insert_tokens.py": "d364c0583e52",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
@@ -1372,7 +1372,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "f5dd1c38f696",
+   "log_sha": "9288d9deb7c8",
    "rules": {
     "tools/review_log.tsv": "2fdbf0b17f33"
    },
@@ -2374,7 +2374,7 @@
     "stages.py:paradigms": "4ea0fd432892",
     "tools/gov_build.py": "252f55f14613",
     "tools/test_ptc.py": "64837ac2ada0",
-    "tools/verbs/apply_hand.py": "aae9950a1c9a",
+    "tools/verbs/apply_hand.py": "d33bc4995c12",
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
@@ -2383,9 +2383,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "2ade3597",
+   "commit": "c56de449",
    "data": {
-    "yanzina.json": "394b1039aace"
+    "yanzina.json": "29c5684b9e8c"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/yanzina/A11.log",
@@ -2405,7 +2405,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "4fc9f930faf8",
+   "log_sha": "32bd30d9ea27",
    "rules": {},
    "snapshot": {
     "gov": {

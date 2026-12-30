@@ -241,7 +241,7 @@
     "burnet": 10278,
     "mtp": 162
    },
-   "commit": "ca730cbd",
+   "commit": "c56de449",
    "counts": {
     "accepted": 0,
     "fixed": 9,
@@ -249,9 +249,9 @@
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "1e0f759cb41b"
+    "alcibiades.json": "19eb2045a796"
    },
-   "date": "2026-12-23",
+   "date": "2026-12-30",
    "decisions_sha": "243ce392b982",
    "evidence": "tools/stages/evidence/alcibiades/A02.decisions.tsv",
    "imports": {},
@@ -261,7 +261,7 @@
     {
      "checked": 162,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A02/alcibiades/mtp alcibiades"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/mtp alcibiades"
      ],
      "error": "",
      "exit": 0,
@@ -274,11 +274,11 @@
      "parts": {
       "alcibiades": {
        "checked": 162,
-       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A02/alcibiades/mtp alcibiades",
-       "date": "2026-12-23",
+       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/mtp alcibiades",
+       "date": "2026-12-30",
        "exit": 0,
        "expected": 162,
-       "key": "6b6b71f5b363",
+       "key": "4c90f939a723",
        "log_sha": "d9d56c3e46aa"
       }
      },
@@ -286,11 +286,11 @@
      "program_sha": "c465c1c543ec",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A02/alcibiades/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/mtp/diffs.tsv",
        "sha": "555a49ba87fb"
       }
      },
-     "run_id": "5de568c41de6",
+     "run_id": "7f3ec5b1f83f",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -300,7 +300,7 @@
     {
      "checked": 10278,
      "cmd": [
-      "python3 tools/burnet_compare.py alcibiades /tmp/gt/canonical-greekLit/data/tlg0059/tlg013/tlg0059.tlg013.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A02/alcibiades/burnet"
+      "python3 tools/burnet_compare.py alcibiades /tmp/gt/canonical-greekLit/data/tlg0059/tlg013/tlg0059.tlg013.perseus-grc2.xml /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet"
      ],
      "error": "",
      "exit": 0,
@@ -313,8 +313,8 @@
      "parts": {
       "alcibiades": {
        "checked": 10278,
-       "cmd": "python3 tools/burnet_compare.py alcibiades /tmp/gt/canonical-greekLit/data/tlg0059/tlg013/tlg0059.tlg013.perseus-grc2.xml /tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A02/alcibiades/burnet",
-       "date": "2026-12-23",
+       "cmd": "python3 tools/burnet_compare.py alcibiades /tmp/gt/canonical-greekLit/data/tlg0059/tlg013/tlg0059.tlg013.perseus-grc2.xml /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet",
+       "date": "2026-12-30",
        "exit": 0,
        "expected": 10278,
        "key": null,
@@ -325,11 +325,11 @@
      "program_sha": "766f0df9873f",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/eaf8ba94502a/alcibiades/A02/alcibiades/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet.tsv",
        "sha": "eefd43ed67e7"
       }
      },
-     "run_id": "5de568c41de6",
+     "run_id": "7f3ec5b1f83f",
      "sources": {
       "perseus_grc": {
        "sha": "a859e51b5494"
@@ -337,8 +337,8 @@
      }
     }
    ],
-   "receipt_sha": "75105aab3162",
-   "reports_confirmed": "2026-12-23T21:51:45",
+   "receipt_sha": "91bcb47eb3c8",
+   "reports_confirmed": "2026-12-30T20:58:52",
    "rules": {
     "tools/text_corrections.tsv": "8582fc6a6a4b"
    },
@@ -952,27 +952,27 @@
     "speakers": 486,
     "speech_cuts": 486
    },
-   "commit": "15259474",
+   "commit": "c56de449",
    "counts": {
     "accepted": 187,
-    "fixed": 145,
-    "found": 332,
+    "fixed": 147,
+    "found": 334,
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "5dec8a5d98d5"
+    "alcibiades.json": "19eb2045a796"
    },
-   "date": "2026-12-24",
-   "decisions_sha": "e8d1f2e84f50",
+   "date": "2026-12-30",
+   "decisions_sha": "dc692bcbe56d",
    "evidence": "tools/stages/evidence/alcibiades/A05.decisions.tsv",
    "imports": {},
-   "items_sha": "6a4367abbb74",
+   "items_sha": "799cb511154c",
    "mode": "delta",
    "producers": [
     {
      "checked": 486,
      "cmd": [
-      "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/371493dc878c/alcibiades/A02/alcibiades/burnet_speakers.json"
+      "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -985,8 +985,8 @@
      "parts": {
       "alcibiades": {
        "checked": 486,
-       "cmd": "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/371493dc878c/alcibiades/A02/alcibiades/burnet_speakers.json",
-       "date": "2026-12-24",
+       "cmd": "python3 tools/speaker_check.py alcibiades /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet_speakers.json",
+       "date": "2026-12-30",
        "exit": 0,
        "expected": 486,
        "key": null,
@@ -997,11 +997,11 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/alcibiades/A05/alcibiades/speakers.log",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A05/alcibiades/speakers.log",
        "sha": "b1959d41f40a"
       }
      },
-     "run_id": "24cc35db1e0a",
+     "run_id": "3815230606f4",
      "sources": {
       "perseus_grc": {
        "sha": "a859e51b5494"
@@ -1011,7 +1011,7 @@
     {
      "checked": 486,
      "cmd": [
-      "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/371493dc878c/alcibiades/A02/alcibiades/burnet_speakers.json"
+      "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1025,8 +1025,8 @@
      "parts": {
       "alcibiades": {
        "checked": 486,
-       "cmd": "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/371493dc878c/alcibiades/A02/alcibiades/burnet_speakers.json",
-       "date": "2026-12-24",
+       "cmd": "python3 tools/speaker_align.py alcibiades /tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A02/alcibiades/burnet_speakers.json",
+       "date": "2026-12-30",
        "exit": 0,
        "expected": 486,
        "key": null,
@@ -1037,11 +1037,11 @@
      "program_sha": "e028ff36272a",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/alcibiades/A05/alcibiades/speech_cuts.log",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A05/alcibiades/speech_cuts.log",
        "sha": "a29664cd64f8"
       }
      },
-     "run_id": "24cc35db1e0a",
+     "run_id": "3815230606f4",
      "sources": {
       "perseus_grc": {
        "sha": "a859e51b5494"
@@ -1066,30 +1066,31 @@
       "alcibiades": {
        "checked": 486,
        "cmd": "python3 tools/tr_align.py --greek --dialogue alcibiades",
-       "date": "2026-12-24",
+       "date": "2026-12-30",
        "exit": 0,
        "expected": 486,
-       "key": "45093a35edcf",
-       "log_sha": "149ebcec640c"
+       "key": "453034217c42",
+       "log_sha": "c7dc014a7526",
+       "reused": "disk"
       }
      },
      "program": "tools/tr_align.py",
      "program_sha": "1cd68bf9783c",
      "reports": {
       "alcibiades": {
-       "path": "/tmp/anagnosis_stages/371493dc878c/alcibiades/A05/alcibiades/cuts.log",
-       "sha": "149ebcec640c"
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/alcibiades/A05/alcibiades/cuts.log",
+       "sha": "c7dc014a7526"
       }
      },
-     "run_id": "24cc35db1e0a",
+     "run_id": "3815230606f4",
      "sources": {}
     }
    ],
-   "receipt_sha": "92e56bcebd13",
-   "reports_confirmed": "2026-12-24T11:08:29",
+   "receipt_sha": "6629f132b156",
+   "reports_confirmed": "2026-12-30T20:59:02",
    "rules": {
     "tools/tr_section_moves.tsv": "6b8bdc688cfa",
-    "tools/tr_typos.tsv": "c85b61d844a4"
+    "tools/tr_typos.tsv": "80f03b18a50e"
    },
    "snapshot": {
     "sections": {
@@ -1327,8 +1328,8 @@
      "ru2:116e": "2c58dd716cf4",
      "ru2:117a": "5ae0bfebdec0",
      "ru2:117b": "4180d340dfc9",
-     "ru2:117c": "1d158f6736d4",
-     "ru2:117d": "8197c3e02e29",
+     "ru2:117c": "05f7e46f4444",
+     "ru2:117d": "fe9390303240",
      "ru2:117e": "ee26a13f45ba",
      "ru2:118a": "2b8956da0a03",
      "ru2:118b": "9e7e0d5081f9",
@@ -3260,16 +3261,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
-    "tools/provenance.py": "6724d6edb482",
+    "tools/provenance.py": "c2168db50ad0",
     "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 10370,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "c56de449",
    "data": {
-    "alcibiades.json": "3aa5b26c2c3c"
+    "alcibiades.json": "19eb2045a796"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/alcibiades/A09.log",
@@ -3280,7 +3281,7 @@
    "imports": {
     "tools/base_check.py": "e1323646e655",
     "tools/card_read.py": "39ae5e5ac925",
-    "tools/insert_tokens.py": "f03cc900394e",
+    "tools/insert_tokens.py": "d364c0583e52",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
@@ -3289,7 +3290,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "f07c7459341d",
+   "log_sha": "c34e7e7598a8",
    "rules": {
     "tools/review_log.tsv": "fef0fbe33ce8"
    },
@@ -3645,9 +3646,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 11974
    },
-   "commit": "854d78ae",
+   "commit": "c56de449",
    "data": {
-    "alcibiades.json": "709b2650ce33"
+    "alcibiades.json": "19eb2045a796"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/alcibiades/A10.log",
@@ -3663,12 +3664,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "3cff81c69b9e",
+   "log_sha": "daddae8f4f3b",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "b62fd03d39db",
     "tools/prep_case_fixes.tsv": "d6ba13b068d5",
-    "tools/role_fixes.tsv": "e7192b92feba",
+    "tools/role_fixes.tsv": "6b8b6dea992a",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -4677,15 +4678,15 @@
      "103.1": "207e78fc96ef",
      "103.2": "0b58fdd5f9fe",
      "104.1": "336efd7e7057",
-     "104.2": "2439588c7756",
+     "104.2": "6b0bc368ebb0",
      "104.3": "4cad4829b719",
      "104.4": "48dcf15b3e05",
      "104.5": "1552c4251f1b",
      "105.1": "847734bc9fd2",
      "105.2": "abed1ba53eba",
-     "105.3": "9280c6e932d7",
+     "105.3": "28feee710fc1",
      "105.4": "e7781c8a7584",
-     "105.5": "204eee128a88",
+     "105.5": "98974156548f",
      "106.1": "44cb6cfbb846",
      "106.2": "5b59dd076540",
      "106.3": "797bb36df1f1",
@@ -4720,7 +4721,7 @@
      "112.2": "b4a04eb68f09",
      "112.3": "adc752c15f4c",
      "112.4": "3114a6e80ff6",
-     "112.5": "debc626b854e",
+     "112.5": "1d30f3cb6b81",
      "113.1": "dcdcf7982be0",
      "113.2": "6ced6933bd47",
      "113.3": "9a5da92ae8a3",
@@ -4746,7 +4747,7 @@
      "117.3": "e1f0104ebd68",
      "117.4": "37097985a130",
      "117.5": "65bdc9ae7344",
-     "118.1": "22e16f173826",
+     "118.1": "8ff3fd64a3c7",
      "118.2": "da8a8b0ea075",
      "118.3": "10a4e7308d94",
      "118.4": "4c743cfd953b",
@@ -4755,7 +4756,7 @@
      "119.2": "2d479dd5d419",
      "119.3": "dcfa30f7a33f",
      "119.4": "0768919103e7",
-     "119.5": "896292981487",
+     "119.5": "4d0a7d060880",
      "120.1": "a7fcc7e6a924",
      "120.2": "b3cb7b72ecfd",
      "120.3": "e2fdf1f00520",
@@ -4764,7 +4765,7 @@
      "121.1": "d6caa55b2825",
      "121.2": "af8085ecbf47",
      "121.3": "5c3edc0ae142",
-     "121.4": "1e7f04ec86a8",
+     "121.4": "2df72bd1959c",
      "121.5": "1c0a21647162",
      "122.1": "9bdc12629798",
      "122.2": "60d5c5311844",
@@ -4773,8 +4774,8 @@
      "122.5": "a08be9d213e2",
      "123.1": "78c92167fbe4",
      "123.2": "65ca7da72dda",
-     "123.3": "66e56927f9fc",
-     "123.4": "f41cbfb9e448",
+     "123.3": "b95b7d3a2aa6",
+     "123.4": "dcac621e4fdf",
      "123.5": "cdaa4e55710c",
      "124.1": "5f2433c3c7ec",
      "124.2": "ff6296adc009",
@@ -4823,7 +4824,7 @@
      "132.5": "e6a1a0a941da",
      "133.1": "f9ca842745e8",
      "133.2": "93c693435e1b",
-     "133.3": "831715569d67",
+     "133.3": "ac4e3dcdfa36",
      "133.4": "bcfbca9dbe33",
      "133.5": "593e541f66ef",
      "134.1": "30e14387de8f",
@@ -4841,7 +4842,7 @@
      "103.1": "a1cea3d37155",
      "103.2": "4321a715e6f4",
      "104.1": "09c43033a0fa",
-     "104.2": "0ddb74ebc84a",
+     "104.2": "236df9ac5b6f",
      "104.3": "5dcfd0f953f5",
      "104.4": "f5c0d46994ae",
      "104.5": "95d0cecad6fb",
@@ -4922,7 +4923,7 @@
      "122.5": "d50eaba0cdca",
      "123.1": "28ec2eebb92a",
      "123.2": "7724303ac6d4",
-     "123.3": "90cda62d070f",
+     "123.3": "42c863efbed8",
      "123.4": "4102ee27ff75",
      "123.5": "16e2137ae2d4",
      "124.1": "f3323c0189e8",
@@ -4984,7 +4985,7 @@
     "stages.py:paradigms": "4ea0fd432892",
     "tools/gov_build.py": "252f55f14613",
     "tools/test_ptc.py": "64837ac2ada0",
-    "tools/verbs/apply_hand.py": "aae9950a1c9a",
+    "tools/verbs/apply_hand.py": "d33bc4995c12",
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
@@ -4993,9 +4994,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "a3c705c5",
+   "commit": "c56de449",
    "data": {
-    "alcibiades.json": "f838a78d8405"
+    "alcibiades.json": "19eb2045a796"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/alcibiades/A11.log",
@@ -5015,7 +5016,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "b1c976b7120d",
+   "log_sha": "375c070029e6",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -6297,21 +6298,21 @@
    "checked": {
     "grammar": 162
    },
-   "commit": "854d78ae",
+   "commit": "c56de449",
    "counts": {
-    "accepted": 253,
+    "accepted": 263,
     "fixed": 11,
-    "found": 264,
+    "found": 274,
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "709b2650ce33"
+    "alcibiades.json": "19eb2045a796"
    },
    "date": "2026-12-30",
-   "decisions_sha": "e838406f903d",
+   "decisions_sha": "97543df5f987",
    "evidence": "tools/stages/evidence/alcibiades/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "84f3d223a639",
+   "items_sha": "6e84ef775443",
    "mode": "delta",
    "producers": [
     {
@@ -6346,12 +6347,12 @@
        "sha": "4df2c540489e"
       }
      },
-     "run_id": "498d0d8f1a4f",
+     "run_id": "808e48036a97",
      "sources": {}
     }
    ],
-   "receipt_sha": "7d342a4bbb90",
-   "reports_confirmed": "2026-12-30T10:01:31",
+   "receipt_sha": "24556b4406f7",
+   "reports_confirmed": "2026-12-30T20:41:07",
    "rules": {
     "tools/token_fixes.tsv": "a57479a62582"
    },
@@ -6524,15 +6525,15 @@
      "103.1": "207e78fc96ef",
      "103.2": "0b58fdd5f9fe",
      "104.1": "336efd7e7057",
-     "104.2": "2439588c7756",
+     "104.2": "6b0bc368ebb0",
      "104.3": "4cad4829b719",
      "104.4": "48dcf15b3e05",
      "104.5": "1552c4251f1b",
      "105.1": "847734bc9fd2",
      "105.2": "abed1ba53eba",
-     "105.3": "9280c6e932d7",
+     "105.3": "28feee710fc1",
      "105.4": "e7781c8a7584",
-     "105.5": "204eee128a88",
+     "105.5": "98974156548f",
      "106.1": "44cb6cfbb846",
      "106.2": "5b59dd076540",
      "106.3": "797bb36df1f1",
@@ -6567,7 +6568,7 @@
      "112.2": "b4a04eb68f09",
      "112.3": "adc752c15f4c",
      "112.4": "3114a6e80ff6",
-     "112.5": "debc626b854e",
+     "112.5": "1d30f3cb6b81",
      "113.1": "dcdcf7982be0",
      "113.2": "6ced6933bd47",
      "113.3": "9a5da92ae8a3",
@@ -6593,7 +6594,7 @@
      "117.3": "e1f0104ebd68",
      "117.4": "37097985a130",
      "117.5": "65bdc9ae7344",
-     "118.1": "22e16f173826",
+     "118.1": "8ff3fd64a3c7",
      "118.2": "da8a8b0ea075",
      "118.3": "10a4e7308d94",
      "118.4": "4c743cfd953b",
@@ -6602,7 +6603,7 @@
      "119.2": "2d479dd5d419",
      "119.3": "dcfa30f7a33f",
      "119.4": "0768919103e7",
-     "119.5": "896292981487",
+     "119.5": "4d0a7d060880",
      "120.1": "a7fcc7e6a924",
      "120.2": "b3cb7b72ecfd",
      "120.3": "e2fdf1f00520",
@@ -6611,7 +6612,7 @@
      "121.1": "d6caa55b2825",
      "121.2": "af8085ecbf47",
      "121.3": "5c3edc0ae142",
-     "121.4": "1e7f04ec86a8",
+     "121.4": "2df72bd1959c",
      "121.5": "1c0a21647162",
      "122.1": "9bdc12629798",
      "122.2": "60d5c5311844",
@@ -6620,8 +6621,8 @@
      "122.5": "a08be9d213e2",
      "123.1": "78c92167fbe4",
      "123.2": "65ca7da72dda",
-     "123.3": "66e56927f9fc",
-     "123.4": "f41cbfb9e448",
+     "123.3": "b95b7d3a2aa6",
+     "123.4": "dcac621e4fdf",
      "123.5": "cdaa4e55710c",
      "124.1": "5f2433c3c7ec",
      "124.2": "ff6296adc009",
@@ -6670,7 +6671,7 @@
      "132.5": "e6a1a0a941da",
      "133.1": "f9ca842745e8",
      "133.2": "93c693435e1b",
-     "133.3": "831715569d67",
+     "133.3": "ac4e3dcdfa36",
      "133.4": "bcfbca9dbe33",
      "133.5": "593e541f66ef",
      "134.1": "30e14387de8f",

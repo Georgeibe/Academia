@@ -481,7 +481,7 @@
     "burnet": 26280,
     "mtp": 404
    },
-   "commit": "e8dca9c0",
+   "commit": "c56de449",
    "counts": {
     "accepted": 0,
     "fixed": 16,
@@ -489,9 +489,9 @@
     "unresolved": 0
    },
    "data": {
-    "gorgias.json": "d3101e7a686c"
+    "gorgias.json": "8d374ece986c"
    },
-   "date": "2026-12-28",
+   "date": "2026-12-30",
    "decisions_sha": "ad1ad667026a",
    "evidence": "tools/stages/evidence/gorgias/A02.decisions.tsv",
    "imports": {},
@@ -501,7 +501,7 @@
     {
      "checked": 404,
      "cmd": [
-      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/mtp gorgias"
+      "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A02/gorgias/mtp gorgias"
      ],
      "error": "",
      "exit": 0,
@@ -514,24 +514,23 @@
      "parts": {
       "gorgias": {
        "checked": 404,
-       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/mtp gorgias",
-       "date": "2026-12-28",
+       "cmd": "python3 tools/eval/mtp_corpus_compare.py /tmp/mtp2/src/plato-greek.json /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A02/gorgias/mtp gorgias",
+       "date": "2026-12-30",
        "exit": 0,
        "expected": 404,
-       "key": "d8f68ebf922a",
-       "log_sha": "a0f096391b07",
-       "reused": "disk"
+       "key": "659f7942b018",
+       "log_sha": "a0f096391b07"
       }
      },
      "program": "tools/eval/mtp_corpus_compare.py",
      "program_sha": "c465c1c543ec",
      "reports": {
       "gorgias": {
-       "path": "/tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/mtp/diffs.tsv",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/gorgias/A02/gorgias/mtp/diffs.tsv",
        "sha": "69b0ef90efe7"
       }
      },
-     "run_id": "de2b0028f049",
+     "run_id": "68236d8be829",
      "sources": {
       "mtp": {
        "sha": "b20e39a70407"
@@ -541,7 +540,7 @@
     {
      "checked": 26280,
      "cmd": [
-      "python3 tools/burnet_compare.py gorgias /tmp/gt/canonical-greekLit/data/tlg0059/tlg023/tlg0059.tlg023.perseus-grc2.xml /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/burnet"
+      "python3 tools/burnet_compare.py gorgias /tmp/gt/canonical-greekLit/data/tlg0059/tlg023/tlg0059.tlg023.perseus-grc2.xml /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A02/gorgias/burnet"
      ],
      "error": "",
      "exit": 0,
@@ -554,8 +553,8 @@
      "parts": {
       "gorgias": {
        "checked": 26280,
-       "cmd": "python3 tools/burnet_compare.py gorgias /tmp/gt/canonical-greekLit/data/tlg0059/tlg023/tlg0059.tlg023.perseus-grc2.xml /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/burnet",
-       "date": "2026-12-28",
+       "cmd": "python3 tools/burnet_compare.py gorgias /tmp/gt/canonical-greekLit/data/tlg0059/tlg023/tlg0059.tlg023.perseus-grc2.xml /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A02/gorgias/burnet",
+       "date": "2026-12-30",
        "exit": 0,
        "expected": 26280,
        "key": null,
@@ -566,11 +565,11 @@
      "program_sha": "766f0df9873f",
      "reports": {
       "gorgias": {
-       "path": "/tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/burnet.tsv",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/gorgias/A02/gorgias/burnet.tsv",
        "sha": "35f9d256194a"
       }
      },
-     "run_id": "de2b0028f049",
+     "run_id": "68236d8be829",
      "sources": {
       "perseus_grc": {
        "sha": "3077dca55b53"
@@ -578,8 +577,8 @@
      }
     }
    ],
-   "receipt_sha": "dba07a49d971",
-   "reports_confirmed": "2026-12-28T00:27:40",
+   "receipt_sha": "81400517349b",
+   "reports_confirmed": "2026-12-30T20:52:40",
    "rules": {
     "tools/text_corrections.tsv": "5173de25aa0a"
    },
@@ -1919,27 +1918,27 @@
     "speakers": 1212,
     "speech_cuts": 1212
    },
-   "commit": "e8dca9c0",
+   "commit": "c56de449",
    "counts": {
-    "accepted": 478,
-    "fixed": 193,
-    "found": 671,
+    "accepted": 476,
+    "fixed": 194,
+    "found": 670,
     "unresolved": 0
    },
    "data": {
-    "gorgias.json": "d3101e7a686c"
+    "gorgias.json": "8d374ece986c"
    },
-   "date": "2026-12-28",
-   "decisions_sha": "9352904752b0",
+   "date": "2026-12-30",
+   "decisions_sha": "43985747c728",
    "evidence": "tools/stages/evidence/gorgias/A05.decisions.tsv",
    "imports": {},
-   "items_sha": "6dc56ba7b601",
+   "items_sha": "f61006b01fca",
    "mode": "delta",
    "producers": [
     {
      "checked": 1212,
      "cmd": [
-      "python3 tools/speaker_check.py gorgias /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/burnet_speakers.json"
+      "python3 tools/speaker_check.py gorgias /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A02/gorgias/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1952,8 +1951,8 @@
      "parts": {
       "gorgias": {
        "checked": 1212,
-       "cmd": "python3 tools/speaker_check.py gorgias /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/burnet_speakers.json",
-       "date": "2026-12-28",
+       "cmd": "python3 tools/speaker_check.py gorgias /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A02/gorgias/burnet_speakers.json",
+       "date": "2026-12-30",
        "exit": 0,
        "expected": 1212,
        "key": null,
@@ -1964,11 +1963,11 @@
      "program_sha": "fe7cab298971",
      "reports": {
       "gorgias": {
-       "path": "/tmp/anagnosis_stages/cc19da2073e3/gorgias/A05/gorgias/speakers.log",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/gorgias/A05/gorgias/speakers.log",
        "sha": "14d56552a6b6"
       }
      },
-     "run_id": "82f1437d7b29",
+     "run_id": "d001aef78cfb",
      "sources": {
       "perseus_grc": {
        "sha": "3077dca55b53"
@@ -1978,7 +1977,7 @@
     {
      "checked": 1212,
      "cmd": [
-      "python3 tools/speaker_align.py gorgias /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/burnet_speakers.json"
+      "python3 tools/speaker_align.py gorgias /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A02/gorgias/burnet_speakers.json"
      ],
      "error": "",
      "exit": 0,
@@ -1992,8 +1991,8 @@
      "parts": {
       "gorgias": {
        "checked": 1212,
-       "cmd": "python3 tools/speaker_align.py gorgias /tmp/anagnosis_stages/cc19da2073e3/gorgias/A02/gorgias/burnet_speakers.json",
-       "date": "2026-12-28",
+       "cmd": "python3 tools/speaker_align.py gorgias /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A02/gorgias/burnet_speakers.json",
+       "date": "2026-12-30",
        "exit": 0,
        "expected": 1212,
        "key": null,
@@ -2004,11 +2003,11 @@
      "program_sha": "e028ff36272a",
      "reports": {
       "gorgias": {
-       "path": "/tmp/anagnosis_stages/cc19da2073e3/gorgias/A05/gorgias/speech_cuts.log",
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/gorgias/A05/gorgias/speech_cuts.log",
        "sha": "b5b10096d235"
       }
      },
-     "run_id": "82f1437d7b29",
+     "run_id": "d001aef78cfb",
      "sources": {
       "perseus_grc": {
        "sha": "3077dca55b53"
@@ -2023,7 +2022,7 @@
      "error": "",
      "exit": 0,
      "expected": 1212,
-     "found": 213,
+     "found": 211,
      "imports": {
       "tools/speaker_check.py": "fe7cab298971",
       "tools/tr_align.py": "1cd68bf9783c"
@@ -2033,11 +2032,11 @@
       "gorgias": {
        "checked": 1212,
        "cmd": "python3 tools/tr_align.py --greek --dialogue gorgias",
-       "date": "2026-12-28",
+       "date": "2026-12-30",
        "exit": 0,
        "expected": 1212,
-       "key": "eed9fa78e77b",
-       "log_sha": "080be67c9600",
+       "key": "0d2df3e9515d",
+       "log_sha": "464fa0bcb340",
        "reused": "disk"
       }
      },
@@ -2045,19 +2044,19 @@
      "program_sha": "1cd68bf9783c",
      "reports": {
       "gorgias": {
-       "path": "/tmp/anagnosis_stages/cc19da2073e3/gorgias/A05/gorgias/cuts.log",
-       "sha": "080be67c9600"
+       "path": "/tmp/anagnosis_stages/b00cd500f0e3/gorgias/A05/gorgias/cuts.log",
+       "sha": "464fa0bcb340"
       }
      },
-     "run_id": "82f1437d7b29",
+     "run_id": "d001aef78cfb",
      "sources": {}
     }
    ],
-   "receipt_sha": "d8976ea4ba56",
-   "reports_confirmed": "2026-12-28T00:28:35",
+   "receipt_sha": "e8ad6cfcd0f8",
+   "reports_confirmed": "2026-12-30T20:54:30",
    "rules": {
     "tools/tr_section_moves.tsv": "2307e67708fb",
-    "tools/tr_typos.tsv": "b9056abcb49a"
+    "tools/tr_typos.tsv": "65c54d86f94b"
    },
    "snapshot": {
     "sections": {
@@ -3242,7 +3241,7 @@
      "ru:520d": "9eb358b544d2",
      "ru:520e": "ce8e5627c76a",
      "ru:521a": "df82fb0c2f9f",
-     "ru:521b": "e9a03f589095",
+     "ru:521b": "f8722a0600e9",
      "ru:521c": "f272a7b8baf7",
      "ru:521d": "363592becd6a",
      "ru:521e": "d701c5e61f8b",
@@ -6233,16 +6232,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
-    "tools/provenance.py": "6724d6edb482",
+    "tools/provenance.py": "c2168db50ad0",
     "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 26476,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "c56de449",
    "data": {
-    "gorgias.json": "ceb3b2bd08ae"
+    "gorgias.json": "8d374ece986c"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/gorgias/A09.log",
@@ -6253,7 +6252,7 @@
    "imports": {
     "tools/base_check.py": "e1323646e655",
     "tools/card_read.py": "39ae5e5ac925",
-    "tools/insert_tokens.py": "f03cc900394e",
+    "tools/insert_tokens.py": "d364c0583e52",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
@@ -6262,7 +6261,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "e22204d61ca8",
+   "log_sha": "9263f7f04ae2",
    "rules": {
     "tools/review_log.tsv": "286b95ee4403"
    },
@@ -7100,11 +7099,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 29836
+    "syntax": 29840
    },
-   "commit": "854d78ae",
+   "commit": "c56de449",
    "data": {
-    "gorgias.json": "12e92d17814d"
+    "gorgias.json": "8d374ece986c"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/gorgias/A10.log",
@@ -7120,12 +7119,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "f4839fad4dc9",
+   "log_sha": "7942b75862ba",
    "rules": {
     "tools/alt_context.tsv": "d6171cab03be",
     "tools/hortative.tsv": "3460e19bb674",
     "tools/prep_case_fixes.tsv": "6b4a5c7ea657",
-    "tools/role_fixes.tsv": "afdcdbc6a7b7",
+    "tools/role_fixes.tsv": "dbdc6a7a5861",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -9192,7 +9191,7 @@
      "448.5": "a9520572dcb9",
      "449.1": "27d02f6f22cc",
      "449.2": "b9c21db88a3b",
-     "449.3": "36ff0ae9eb18",
+     "449.3": "274ef8949e6a",
      "449.4": "c3011d1f499d",
      "449.5": "09bdc116848d",
      "450.1": "6db4b31feee4",
@@ -9207,7 +9206,7 @@
      "451.5": "cdd4b1079c0c",
      "452.1": "9e4ec79d5ef3",
      "452.2": "9e718badca93",
-     "452.3": "0fb2987d8994",
+     "452.3": "31604cbdb9f2",
      "452.4": "8fda7ab77472",
      "452.5": "fa45d63aa919",
      "453.1": "bc993d730e7e",
@@ -9240,9 +9239,9 @@
      "458.3": "0c83220e3e41",
      "458.4": "b470195ba3c7",
      "458.5": "43fc46dbbc19",
-     "459.1": "90a9136431cd",
-     "459.2": "3b732b454b3e",
-     "459.3": "709f352a0d30",
+     "459.1": "b7df74f88c4f",
+     "459.2": "a6f83728c34a",
+     "459.3": "a76d277010cb",
      "459.4": "a3c4e112ac67",
      "459.5": "306f757d9f0b",
      "460.1": "2e062468e8ca",
@@ -9268,7 +9267,7 @@
      "464.1": "0fc81b6f5932",
      "464.2": "8d18114b7476",
      "464.3": "2693737dcede",
-     "464.4": "2f67e0592a68",
+     "464.4": "dec1bcbb1b20",
      "464.5": "8e760cd55cb7",
      "465.1": "d77b18ab91a1",
      "465.2": "971047614b28",
@@ -9304,9 +9303,9 @@
      "471.2": "12e81480ec67",
      "471.3": "ab6b37432b72",
      "471.4": "529315c4a33e",
-     "471.5": "2bdf9a600c8f",
+     "471.5": "acb85668b609",
      "472.1": "afef8d45e030",
-     "472.2": "628cbe786061",
+     "472.2": "3cbf608f473a",
      "472.3": "644151734915",
      "472.4": "eb2f2d2527d0",
      "472.5": "284081752ff5",
@@ -9344,13 +9343,13 @@
      "479.2": "54b445e5909a",
      "479.3": "f111030f45c6",
      "479.4": "d3362ad940b8",
-     "479.5": "c076688e8a9b",
+     "479.5": "5b9958bb55ef",
      "480.1": "ef6620fa8877",
      "480.2": "ba15ad4678f0",
-     "480.3": "e351aa23ac46",
+     "480.3": "9c8c0a507d21",
      "480.4": "b3c3ac095dbe",
      "480.5": "070e8a1e8423",
-     "481.1": "de331a0d4165",
+     "481.1": "cedd3f0f18ba",
      "481.2": "8a4e219a85ef",
      "481.3": "0dab298abaff",
      "481.4": "f6e5931ac246",
@@ -9362,17 +9361,17 @@
      "482.5": "acda870ce610",
      "483.1": "b7550054f33c",
      "483.2": "e6a212ec3cd6",
-     "483.3": "26fbaabde71a",
-     "483.4": "2dfb1cf5e653",
+     "483.3": "32af00616e4c",
+     "483.4": "667a743db114",
      "483.5": "2093895b7bf2",
      "484.1": "a2c3d24a4a38",
      "484.2": "0d19557e2035",
-     "484.3": "90cac38b63fa",
+     "484.3": "fd26619f34b3",
      "484.4": "e0ddfbf708f0",
      "484.5": "1d9b16969399",
      "485.1": "49dd14749785",
      "485.2": "f976d97a9399",
-     "485.3": "dde3bebde1e8",
+     "485.3": "11f07d896f6f",
      "485.4": "2150364f0e9c",
      "485.5": "a07f57e3f530",
      "486.1": "2660af0b366f",
@@ -9381,21 +9380,21 @@
      "486.4": "ae86b151adb9",
      "486.5": "f15332ea77b8",
      "487.1": "07a574e31843",
-     "487.2": "cb8726a44689",
+     "487.2": "543bf78b1a90",
      "487.3": "6738b48cfa01",
      "487.4": "49245881fa5c",
      "487.5": "e747c979bbaf",
      "488.1": "7724d4f3376d",
-     "488.2": "d71e43752621",
+     "488.2": "456e1c709ac0",
      "488.3": "38389ec1222f",
-     "488.4": "9a578a5258fa",
+     "488.4": "407ecfe39683",
      "488.5": "1be1672a1985",
      "489.1": "60eb42922ed8",
      "489.2": "26518cc7de6e",
-     "489.3": "67e55c0d5e6f",
-     "489.4": "8bcad314ede0",
+     "489.3": "51dd535e2af5",
+     "489.4": "558d7f5aedde",
      "489.5": "cb7e2b61290f",
-     "490.1": "b5ba85eb1c07",
+     "490.1": "55f987583224",
      "490.2": "60f6d3ec824e",
      "490.3": "9d50699b04a0",
      "490.4": "ac51ca6d7fbd",
@@ -9403,17 +9402,17 @@
      "491.1": "43c9e0b206b9",
      "491.2": "b09f7fad508e",
      "491.3": "1d0c02e643f3",
-     "491.4": "424c28dbd46e",
+     "491.4": "f91df9af006f",
      "491.5": "758a5be43d29",
      "492.1": "6ba80f857abc",
      "492.2": "8e4e0ec38df0",
-     "492.3": "1f361910e85b",
+     "492.3": "c9c6b8c251ce",
      "492.4": "13e046b1518a",
      "492.5": "5634e154437e",
      "493.1": "8ef6ef3aa629",
      "493.2": "6a0bfcc31486",
      "493.3": "2dbec592a288",
-     "493.4": "a4e3e1f8c5a1",
+     "493.4": "0aca232bb842",
      "493.5": "f5c034b4ffcc",
      "494.1": "da1cf892422a",
      "494.2": "0faaa56353d7",
@@ -9431,13 +9430,13 @@
      "496.4": "664ab79fe14e",
      "496.5": "3527c767df54",
      "497.1": "af56c9f70514",
-     "497.2": "9a687bfee958",
+     "497.2": "d0af74276a06",
      "497.3": "292871b89044",
      "497.4": "99421729d8db",
      "497.5": "4670e02e90c1",
      "498.1": "63bb4585afbf",
      "498.2": "4f3103af55a9",
-     "498.3": "4294baf4f996",
+     "498.3": "250d64c5bcfc",
      "498.4": "6b2828f65689",
      "498.5": "be27461eb8d4",
      "499.1": "5dc518f9fe6f",
@@ -9496,8 +9495,8 @@
      "509.4": "a29102f26134",
      "509.5": "733e46428626",
      "510.1": "804af781b5a1",
-     "510.2": "0b43d12180bb",
-     "510.3": "53b4890148b5",
+     "510.2": "66bff6f098fa",
+     "510.3": "ae6ab258cbcd",
      "510.4": "569995bd296c",
      "510.5": "317eaaae37a0",
      "511.1": "8f12ad5c311b",
@@ -9506,7 +9505,7 @@
      "511.4": "ba846fd5ab8f",
      "511.5": "a50bf23faeff",
      "512.1": "cb7d94c37a7d",
-     "512.2": "a8f5dd7e9688",
+     "512.2": "cb7c1d602108",
      "512.3": "8a10e6c661f5",
      "512.4": "9b31e575607b",
      "512.5": "002aa2636b7b",
@@ -9517,7 +9516,7 @@
      "513.5": "070e2050f8c7",
      "514.1": "dbd80375079c",
      "514.2": "562148687ec7",
-     "514.3": "ac4139a451ab",
+     "514.3": "7c83deed1760",
      "514.4": "ba5a1c6ac294",
      "514.5": "0f3b2f7f4e1f",
      "515.1": "58ad0c9a97cc",
@@ -9532,21 +9531,21 @@
      "516.5": "741b2f7fca50",
      "517.1": "64ecd2c3f463",
      "517.2": "df003e7dbc25",
-     "517.3": "65ff602b4dc6",
+     "517.3": "76bd3675a660",
      "517.4": "df37aaa3f56a",
      "517.5": "4253a9e48034",
      "518.1": "3579a726ea7a",
      "518.2": "ce4002c1874a",
      "518.3": "370c33f2ef92",
-     "518.4": "e0e3b70b75dc",
+     "518.4": "475aeb07fa90",
      "518.5": "2fc75234c240",
-     "519.1": "ab278ee4568f",
+     "519.1": "c80fb498edf9",
      "519.2": "5f73bf246e10",
      "519.3": "1fc021881ee2",
-     "519.4": "2d23cc722c73",
+     "519.4": "a8ae8bcb8c7d",
      "519.5": "0a1e7a6fc523",
-     "520.1": "47a6a836ee33",
-     "520.2": "309b32486709",
+     "520.1": "2be416d6346e",
+     "520.2": "796b484418a2",
      "520.3": "7c9265fbbbb7",
      "520.4": "1acbee5622bf",
      "520.5": "6d8a59c56baf",
@@ -9575,16 +9574,16 @@
      "525.3": "c98648e9fcad",
      "525.4": "20d4170ff1a3",
      "525.5": "70dad293d543",
-     "526.1": "7be5395d7dea",
+     "526.1": "3e9e508b1682",
      "526.2": "bbb2f4bbbcc6",
      "526.3": "10f5b71ab0fd",
      "526.4": "5a299d17310e",
      "526.5": "c9da9079f043",
-     "527.1": "7ed7d679eef1",
-     "527.2": "087a8a0476cb",
+     "527.1": "6c3f40dbe2e3",
+     "527.2": "3e118661a253",
      "527.3": "138a4c6696c5",
      "527.4": "3ed178a4661e",
-     "527.5": "2c088b454ce1"
+     "527.5": "8d54535f3057"
     },
     "syntax": {
      "447.2": "dab75c2071fa",
@@ -9641,7 +9640,7 @@
      "458.4": "2460400ecbb4",
      "458.5": "4459e4742343",
      "459.2": "a29f16898de0",
-     "459.3": "859e564496cd",
+     "459.3": "817dcfadd7a4",
      "459.4": "0ae94638fb5d",
      "459.5": "28a91444296f",
      "460.1": "184742cbb82b",
@@ -9745,7 +9744,7 @@
      "483.4": "8ac648917ce1",
      "483.5": "022286c5fe22",
      "484.2": "494fa0a22f37",
-     "484.3": "678f72f4a99f",
+     "484.3": "658a911608d6",
      "484.4": "e258ea089a73",
      "484.5": "8dc9c5c0b0c0",
      "485.2": "e481529aba6f",
@@ -9860,7 +9859,7 @@
      "510.5": "b8066cc54697",
      "511.2": "bd7f544fc55b",
      "511.3": "c95037bd47d0",
-     "512.2": "ae6d5b003ef7",
+     "512.2": "ad3a7e95ab5c",
      "512.3": "a13bb96fbf10",
      "512.4": "82cb77ea90ae",
      "512.5": "aa6e6a9063e5",
@@ -9891,7 +9890,7 @@
      "518.5": "5117d4443488",
      "519.2": "19bbee41f8dc",
      "519.3": "47476010bb81",
-     "519.4": "3175e2142daa",
+     "519.4": "818402681b74",
      "519.5": "24eec6f378a3",
      "520.1": "37c743a6399c",
      "520.2": "def96b55c96f",
@@ -9939,7 +9938,7 @@
     "stages.py:paradigms": "4ea0fd432892",
     "tools/gov_build.py": "252f55f14613",
     "tools/test_ptc.py": "64837ac2ada0",
-    "tools/verbs/apply_hand.py": "aae9950a1c9a",
+    "tools/verbs/apply_hand.py": "d33bc4995c12",
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
@@ -9948,9 +9947,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "2ade3597",
+   "commit": "c56de449",
    "data": {
-    "gorgias.json": "ceb3b2bd08ae"
+    "gorgias.json": "8d374ece986c"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/gorgias/A11.log",
@@ -9970,7 +9969,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "f160d78e114d",
+   "log_sha": "ff3940f39feb",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -12221,21 +12220,21 @@
    "checked": {
     "grammar": 404
    },
-   "commit": "854d78ae",
+   "commit": "c56de449",
    "counts": {
-    "accepted": 628,
+    "accepted": 668,
     "fixed": 26,
-    "found": 654,
+    "found": 694,
     "unresolved": 0
    },
    "data": {
-    "gorgias.json": "12e92d17814d"
+    "gorgias.json": "8d374ece986c"
    },
    "date": "2026-12-30",
-   "decisions_sha": "61afa501d58c",
+   "decisions_sha": "697632462fcb",
    "evidence": "tools/stages/evidence/gorgias/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "619d69fa6299",
+   "items_sha": "664bcfb27e6d",
    "mode": "delta",
    "producers": [
     {
@@ -12270,12 +12269,12 @@
        "sha": "5edf2212fe61"
       }
      },
-     "run_id": "5efe7f726a28",
+     "run_id": "b96e9792212d",
      "sources": {}
     }
    ],
-   "receipt_sha": "68a334cbdd30",
-   "reports_confirmed": "2026-12-30T10:01:40",
+   "receipt_sha": "3a41303aaab1",
+   "reports_confirmed": "2026-12-30T20:41:17",
    "rules": {
     "tools/token_fixes.tsv": "e247b38efb4b"
    },
@@ -12698,7 +12697,7 @@
      "448.5": "a9520572dcb9",
      "449.1": "27d02f6f22cc",
      "449.2": "b9c21db88a3b",
-     "449.3": "36ff0ae9eb18",
+     "449.3": "274ef8949e6a",
      "449.4": "c3011d1f499d",
      "449.5": "09bdc116848d",
      "450.1": "6db4b31feee4",
@@ -12713,7 +12712,7 @@
      "451.5": "cdd4b1079c0c",
      "452.1": "9e4ec79d5ef3",
      "452.2": "9e718badca93",
-     "452.3": "0fb2987d8994",
+     "452.3": "31604cbdb9f2",
      "452.4": "8fda7ab77472",
      "452.5": "fa45d63aa919",
      "453.1": "bc993d730e7e",
@@ -12746,9 +12745,9 @@
      "458.3": "0c83220e3e41",
      "458.4": "b470195ba3c7",
      "458.5": "43fc46dbbc19",
-     "459.1": "90a9136431cd",
-     "459.2": "3b732b454b3e",
-     "459.3": "709f352a0d30",
+     "459.1": "b7df74f88c4f",
+     "459.2": "a6f83728c34a",
+     "459.3": "a76d277010cb",
      "459.4": "a3c4e112ac67",
      "459.5": "306f757d9f0b",
      "460.1": "2e062468e8ca",
@@ -12774,7 +12773,7 @@
      "464.1": "0fc81b6f5932",
      "464.2": "8d18114b7476",
      "464.3": "2693737dcede",
-     "464.4": "2f67e0592a68",
+     "464.4": "dec1bcbb1b20",
      "464.5": "8e760cd55cb7",
      "465.1": "d77b18ab91a1",
      "465.2": "971047614b28",
@@ -12810,9 +12809,9 @@
      "471.2": "12e81480ec67",
      "471.3": "ab6b37432b72",
      "471.4": "529315c4a33e",
-     "471.5": "2bdf9a600c8f",
+     "471.5": "acb85668b609",
      "472.1": "afef8d45e030",
-     "472.2": "628cbe786061",
+     "472.2": "3cbf608f473a",
      "472.3": "644151734915",
      "472.4": "eb2f2d2527d0",
      "472.5": "284081752ff5",
@@ -12850,13 +12849,13 @@
      "479.2": "54b445e5909a",
      "479.3": "f111030f45c6",
      "479.4": "d3362ad940b8",
-     "479.5": "c076688e8a9b",
+     "479.5": "5b9958bb55ef",
      "480.1": "ef6620fa8877",
      "480.2": "ba15ad4678f0",
-     "480.3": "e351aa23ac46",
+     "480.3": "9c8c0a507d21",
      "480.4": "b3c3ac095dbe",
      "480.5": "070e8a1e8423",
-     "481.1": "de331a0d4165",
+     "481.1": "cedd3f0f18ba",
      "481.2": "8a4e219a85ef",
      "481.3": "0dab298abaff",
      "481.4": "f6e5931ac246",
@@ -12868,17 +12867,17 @@
      "482.5": "acda870ce610",
      "483.1": "b7550054f33c",
      "483.2": "e6a212ec3cd6",
-     "483.3": "26fbaabde71a",
-     "483.4": "2dfb1cf5e653",
+     "483.3": "32af00616e4c",
+     "483.4": "667a743db114",
      "483.5": "2093895b7bf2",
      "484.1": "a2c3d24a4a38",
      "484.2": "0d19557e2035",
-     "484.3": "90cac38b63fa",
+     "484.3": "fd26619f34b3",
      "484.4": "e0ddfbf708f0",
      "484.5": "1d9b16969399",
      "485.1": "49dd14749785",
      "485.2": "f976d97a9399",
-     "485.3": "dde3bebde1e8",
+     "485.3": "11f07d896f6f",
      "485.4": "2150364f0e9c",
      "485.5": "a07f57e3f530",
      "486.1": "2660af0b366f",
@@ -12887,21 +12886,21 @@
      "486.4": "ae86b151adb9",
      "486.5": "f15332ea77b8",
      "487.1": "07a574e31843",
-     "487.2": "cb8726a44689",
+     "487.2": "543bf78b1a90",
      "487.3": "6738b48cfa01",
      "487.4": "49245881fa5c",
      "487.5": "e747c979bbaf",
      "488.1": "7724d4f3376d",
-     "488.2": "d71e43752621",
+     "488.2": "456e1c709ac0",
      "488.3": "38389ec1222f",
-     "488.4": "9a578a5258fa",
+     "488.4": "407ecfe39683",
      "488.5": "1be1672a1985",
      "489.1": "60eb42922ed8",
      "489.2": "26518cc7de6e",
-     "489.3": "67e55c0d5e6f",
-     "489.4": "8bcad314ede0",
+     "489.3": "51dd535e2af5",
+     "489.4": "558d7f5aedde",
      "489.5": "cb7e2b61290f",
-     "490.1": "b5ba85eb1c07",
+     "490.1": "55f987583224",
      "490.2": "60f6d3ec824e",
      "490.3": "9d50699b04a0",
      "490.4": "ac51ca6d7fbd",
@@ -12909,17 +12908,17 @@
      "491.1": "43c9e0b206b9",
      "491.2": "b09f7fad508e",
      "491.3": "1d0c02e643f3",
-     "491.4": "424c28dbd46e",
+     "491.4": "f91df9af006f",
      "491.5": "758a5be43d29",
      "492.1": "6ba80f857abc",
      "492.2": "8e4e0ec38df0",
-     "492.3": "1f361910e85b",
+     "492.3": "c9c6b8c251ce",
      "492.4": "13e046b1518a",
      "492.5": "5634e154437e",
      "493.1": "8ef6ef3aa629",
      "493.2": "6a0bfcc31486",
      "493.3": "2dbec592a288",
-     "493.4": "a4e3e1f8c5a1",
+     "493.4": "0aca232bb842",
      "493.5": "f5c034b4ffcc",
      "494.1": "da1cf892422a",
      "494.2": "0faaa56353d7",
@@ -12937,13 +12936,13 @@
      "496.4": "664ab79fe14e",
      "496.5": "3527c767df54",
      "497.1": "af56c9f70514",
-     "497.2": "9a687bfee958",
+     "497.2": "d0af74276a06",
      "497.3": "292871b89044",
      "497.4": "99421729d8db",
      "497.5": "4670e02e90c1",
      "498.1": "63bb4585afbf",
      "498.2": "4f3103af55a9",
-     "498.3": "4294baf4f996",
+     "498.3": "250d64c5bcfc",
      "498.4": "6b2828f65689",
      "498.5": "be27461eb8d4",
      "499.1": "5dc518f9fe6f",
@@ -13002,8 +13001,8 @@
      "509.4": "a29102f26134",
      "509.5": "733e46428626",
      "510.1": "804af781b5a1",
-     "510.2": "0b43d12180bb",
-     "510.3": "53b4890148b5",
+     "510.2": "66bff6f098fa",
+     "510.3": "ae6ab258cbcd",
      "510.4": "569995bd296c",
      "510.5": "317eaaae37a0",
      "511.1": "8f12ad5c311b",
@@ -13012,7 +13011,7 @@
      "511.4": "ba846fd5ab8f",
      "511.5": "a50bf23faeff",
      "512.1": "cb7d94c37a7d",
-     "512.2": "a8f5dd7e9688",
+     "512.2": "cb7c1d602108",
      "512.3": "8a10e6c661f5",
      "512.4": "9b31e575607b",
      "512.5": "002aa2636b7b",
@@ -13023,7 +13022,7 @@
      "513.5": "070e2050f8c7",
      "514.1": "dbd80375079c",
      "514.2": "562148687ec7",
-     "514.3": "ac4139a451ab",
+     "514.3": "7c83deed1760",
      "514.4": "ba5a1c6ac294",
      "514.5": "0f3b2f7f4e1f",
      "515.1": "58ad0c9a97cc",
@@ -13038,21 +13037,21 @@
      "516.5": "741b2f7fca50",
      "517.1": "64ecd2c3f463",
      "517.2": "df003e7dbc25",
-     "517.3": "65ff602b4dc6",
+     "517.3": "76bd3675a660",
      "517.4": "df37aaa3f56a",
      "517.5": "4253a9e48034",
      "518.1": "3579a726ea7a",
      "518.2": "ce4002c1874a",
      "518.3": "370c33f2ef92",
-     "518.4": "e0e3b70b75dc",
+     "518.4": "475aeb07fa90",
      "518.5": "2fc75234c240",
-     "519.1": "ab278ee4568f",
+     "519.1": "c80fb498edf9",
      "519.2": "5f73bf246e10",
      "519.3": "1fc021881ee2",
-     "519.4": "2d23cc722c73",
+     "519.4": "a8ae8bcb8c7d",
      "519.5": "0a1e7a6fc523",
-     "520.1": "47a6a836ee33",
-     "520.2": "309b32486709",
+     "520.1": "2be416d6346e",
+     "520.2": "796b484418a2",
      "520.3": "7c9265fbbbb7",
      "520.4": "1acbee5622bf",
      "520.5": "6d8a59c56baf",
@@ -13081,16 +13080,16 @@
      "525.3": "c98648e9fcad",
      "525.4": "20d4170ff1a3",
      "525.5": "70dad293d543",
-     "526.1": "7be5395d7dea",
+     "526.1": "3e9e508b1682",
      "526.2": "bbb2f4bbbcc6",
      "526.3": "10f5b71ab0fd",
      "526.4": "5a299d17310e",
      "526.5": "c9da9079f043",
-     "527.1": "7ed7d679eef1",
-     "527.2": "087a8a0476cb",
+     "527.1": "6c3f40dbe2e3",
+     "527.2": "3e118661a253",
      "527.3": "138a4c6696c5",
      "527.4": "3ed178a4661e",
-     "527.5": "2c088b454ce1"
+     "527.5": "8d54535f3057"
     }
    },
    "status": "PASS",

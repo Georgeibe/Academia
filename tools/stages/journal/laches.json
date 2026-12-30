@@ -2649,16 +2649,16 @@
    "algo": {
     "stage definition": "b2f93f8eabdb",
     "stages.py:provenance": "9a6f8045a80a",
-    "tools/provenance.py": "6724d6edb482",
+    "tools/provenance.py": "c2168db50ad0",
     "tools/test_provenance.py": "16b6f1592e5b"
    },
    "checked": {
     "provenance": 7738,
     "python3 tools/test_provenance.py": "whole corpus"
    },
-   "commit": "0746b999",
+   "commit": "c56de449",
    "data": {
-    "laches.json": "3b687a320672"
+    "laches.json": "dcb1df8190e2"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/laches/A09.log",
@@ -2669,7 +2669,7 @@
    "imports": {
     "tools/base_check.py": "e1323646e655",
     "tools/card_read.py": "39ae5e5ac925",
-    "tools/insert_tokens.py": "f03cc900394e",
+    "tools/insert_tokens.py": "d364c0583e52",
     "tools/key_check.py": "0642dccb57a1",
     "tools/mtp_base.py": "5aed395ba545",
     "tools/nominal_forms.py": "e84fc2a6a97f",
@@ -2678,7 +2678,7 @@
     "tools/token_select.py": "a7fb40c01558",
     "tools/tr_read.py": "b297a6e6369d"
    },
-   "log_sha": "df9dbcf0c1cf",
+   "log_sha": "cf05bd0554f5",
    "rules": {
     "tools/review_log.tsv": "3980bd61ca86"
    },
@@ -2940,9 +2940,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 9027
    },
-   "commit": "854d78ae",
+   "commit": "c56de449",
    "data": {
-    "laches.json": "0e626f3729a1"
+    "laches.json": "dcb1df8190e2"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/laches/A10.log",
@@ -2958,12 +2958,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "3aeb050d3272",
+   "log_sha": "b7c073149bed",
    "rules": {
     "tools/alt_context.tsv": "15fc35145ccc",
     "tools/hortative.tsv": "7545b9968d60",
     "tools/prep_case_fixes.tsv": "43662724cf7d",
-    "tools/role_fixes.tsv": "1e7d5039fd48",
+    "tools/role_fixes.tsv": "e616c1c5db97",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -3809,12 +3809,12 @@
      "179.1": "9c2cf23ed6c4",
      "179.2": "4da66f8213d0",
      "179.3": "0082f66f90c6",
-     "179.4": "7b45455d3e7a",
+     "179.4": "58a4e9e5a5f6",
      "179.5": "ff9c5844bbd6",
      "180.1": "973578468b37",
      "180.2": "30afbf0728e1",
      "180.3": "6fd85005d2da",
-     "180.4": "8b24e1b8d8a7",
+     "180.4": "117a7afc7705",
      "180.5": "73b98b840ae6",
      "181.1": "703e4b0e4e3b",
      "181.2": "309ab658375d",
@@ -3823,11 +3823,11 @@
      "181.5": "dcd317a514ee",
      "182.1": "87a96eebf43c",
      "182.2": "f48326b32d04",
-     "182.3": "b9f178945749",
+     "182.3": "3d385c586a84",
      "182.4": "2b2a2de50a42",
      "182.5": "08f18732fb8f",
      "183.1": "07572c30f514",
-     "183.2": "24ef84c37bab",
+     "183.2": "14ca82ce7f79",
      "183.3": "95a950c5c8a9",
      "183.4": "6801fd902e50",
      "183.5": "a9512003530b",
@@ -3853,15 +3853,15 @@
      "187.5": "5a4918ee1581",
      "188.1": "ffd30ee27d92",
      "188.2": "9ea125d00371",
-     "188.3": "84b09ef6d3a0",
+     "188.3": "706c6902ab1a",
      "188.4": "0cac2b88ffed",
      "188.5": "e82ea95358f9",
-     "189.1": "a2482d625e97",
+     "189.1": "ed39fe9400bf",
      "189.2": "436036a374a3",
      "189.3": "0d0c5a17421b",
      "189.4": "deb5da942f47",
      "189.5": "bfcfbc9fb41e",
-     "190.1": "318a4d590c41",
+     "190.1": "8cc470cabfdd",
      "190.2": "49623150a617",
      "190.3": "5511cf79d45f",
      "190.4": "f507253537f8",
@@ -3882,7 +3882,7 @@
      "193.4": "c1d95c7dec93",
      "193.5": "60fb3f8c6026",
      "194.1": "f74b91496b91",
-     "194.2": "49c99685d112",
+     "194.2": "b8d46051036f",
      "194.3": "d45ea8fa1bab",
      "194.4": "7ad8622aedd9",
      "194.5": "2612b5153339",
@@ -3896,11 +3896,11 @@
      "196.3": "56bbbfaae2ee",
      "196.4": "fd725cb5324d",
      "196.5": "a57715a1e626",
-     "197.1": "7dd01d504ccd",
+     "197.1": "44755d3480bb",
      "197.2": "90075a6f85da",
      "197.3": "3d3df6936415",
      "197.4": "6a6211430323",
-     "197.5": "2ca5172e524d",
+     "197.5": "6956a382fcde",
      "198.1": "4084fc52b0b9",
      "198.2": "7802667b3adb",
      "198.3": "d7c6b03c726a",
@@ -4034,7 +4034,7 @@
     "stages.py:paradigms": "4ea0fd432892",
     "tools/gov_build.py": "252f55f14613",
     "tools/test_ptc.py": "64837ac2ada0",
-    "tools/verbs/apply_hand.py": "aae9950a1c9a",
+    "tools/verbs/apply_hand.py": "d33bc4995c12",
     "tools/verbs/test_gen.py": "ceffbedc8226"
    },
    "checked": {
@@ -4043,9 +4043,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "a3c705c5",
+   "commit": "c56de449",
    "data": {
-    "laches.json": "aebc71a9e8d3"
+    "laches.json": "dcb1df8190e2"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/laches/A11.log",
@@ -4065,7 +4065,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "97c3e5c5b849",
+   "log_sha": "c6c4e6d1865c",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5170,21 +5170,21 @@
    "checked": {
     "grammar": 115
    },
-   "commit": "0bd21756",
+   "commit": "c56de449",
    "counts": {
-    "accepted": 186,
+    "accepted": 196,
     "fixed": 18,
-    "found": 204,
+    "found": 214,
     "unresolved": 0
    },
    "data": {
-    "laches.json": "cba25aacd1a6"
+    "laches.json": "dcb1df8190e2"
    },
-   "date": "2026-12-29",
-   "decisions_sha": "a911d68ca227",
+   "date": "2026-12-30",
+   "decisions_sha": "ec6f6394f099",
    "evidence": "tools/stages/evidence/laches/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "b52ecc97a847",
+   "items_sha": "a7019ef48e24",
    "mode": "delta",
    "producers": [
     {
@@ -5204,7 +5204,7 @@
       "laches": {
        "checked": 115,
        "cmd": "python3 tools/detect_grammar.py laches",
-       "date": "2026-12-29",
+       "date": "2026-12-30",
        "exit": 0,
        "expected": 115,
        "key": null,
@@ -5219,12 +5219,12 @@
        "sha": "28d82d43b887"
       }
      },
-     "run_id": "9388921a4fa6",
+     "run_id": "2115ea66a015",
      "sources": {}
     }
    ],
-   "receipt_sha": "4ee1009ced43",
-   "reports_confirmed": "2026-12-29T20:14:42",
+   "receipt_sha": "960be39c70a9",
+   "reports_confirmed": "2026-12-30T20:41:19",
    "rules": {
     "tools/token_fixes.tsv": "65f2741d3fdf"
    },
@@ -5352,12 +5352,12 @@
      "179.1": "9c2cf23ed6c4",
      "179.2": "4da66f8213d0",
      "179.3": "0082f66f90c6",
-     "179.4": "7b45455d3e7a",
+     "179.4": "58a4e9e5a5f6",
      "179.5": "ff9c5844bbd6",
      "180.1": "973578468b37",
      "180.2": "30afbf0728e1",
      "180.3": "6fd85005d2da",
-     "180.4": "8b24e1b8d8a7",
+     "180.4": "117a7afc7705",
      "180.5": "73b98b840ae6",
      "181.1": "703e4b0e4e3b",
      "181.2": "309ab658375d",
@@ -5366,11 +5366,11 @@
      "181.5": "dcd317a514ee",
      "182.1": "87a96eebf43c",
      "182.2": "f48326b32d04",
-     "182.3": "b9f178945749",
+     "182.3": "3d385c586a84",
      "182.4": "2b2a2de50a42",
      "182.5": "08f18732fb8f",
      "183.1": "07572c30f514",
-     "183.2": "24ef84c37bab",
+     "183.2": "14ca82ce7f79",
      "183.3": "95a950c5c8a9",
      "183.4": "6801fd902e50",
      "183.5": "a9512003530b",
@@ -5396,15 +5396,15 @@
      "187.5": "5a4918ee1581",
      "188.1": "ffd30ee27d92",
      "188.2": "9ea125d00371",
-     "188.3": "84b09ef6d3a0",
+     "188.3": "706c6902ab1a",
      "188.4": "0cac2b88ffed",
      "188.5": "e82ea95358f9",
-     "189.1": "a2482d625e97",
+     "189.1": "ed39fe9400bf",
      "189.2": "436036a374a3",
      "189.3": "0d0c5a17421b",
      "189.4": "deb5da942f47",
      "189.5": "bfcfbc9fb41e",
-     "190.1": "318a4d590c41",
+     "190.1": "8cc470cabfdd",
      "190.2": "49623150a617",
      "190.3": "5511cf79d45f",
      "190.4": "f507253537f8",
@@ -5425,7 +5425,7 @@
      "193.4": "c1d95c7dec93",
      "193.5": "60fb3f8c6026",
      "194.1": "f74b91496b91",
-     "194.2": "49c99685d112",
+     "194.2": "b8d46051036f",
      "194.3": "d45ea8fa1bab",
      "194.4": "7ad8622aedd9",
      "194.5": "2612b5153339",
@@ -5439,11 +5439,11 @@
      "196.3": "56bbbfaae2ee",
      "196.4": "fd725cb5324d",
      "196.5": "a57715a1e626",
-     "197.1": "7dd01d504ccd",
+     "197.1": "44755d3480bb",
      "197.2": "90075a6f85da",
      "197.3": "3d3df6936415",
      "197.4": "6a6211430323",
-     "197.5": "2ca5172e524d",
+     "197.5": "6956a382fcde",
      "198.1": "4084fc52b0b9",
      "198.2": "7802667b3adb",
      "198.3": "d7c6b03c726a",
