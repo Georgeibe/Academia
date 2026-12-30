@@ -56,10 +56,11 @@ def answers(folder):
 def made(D, S, folder=HERE):
     out, bad, P = [], [], places(D, S); A = {}; READ = {}
     for s in sorted(os.listdir(folder)):
-        B, b = answers(os.path.join(folder, s)); bad += b; T, b = shown(os.path.join(folder, s)); bad += b + codes(os.path.join(folder, s), S); READ.update(T)
+        B, b = answers(os.path.join(folder, s)); bad += b; T, b = shown(os.path.join(folder, s)); bad += b + codes(os.path.join(folder, s), S); READ0 = dict(READ); READ.update(T)
+        g = os.path.join(folder, s, 'again.tsv'); AG = {l.split('\t')[0].strip() for l in open(g, encoding='utf8') if l.strip() and l[0] != '#'} if os.path.exists(g) else set()
         if set(B) != {'1', '2'}: bad.append(('two readers are needed', s)); continue
         for i in sorted(set(B['1']) | set(B['2'])):
-            if i in A: bad.append(('in two sets', i))
+            if i in A and not (i in AG and READ0.get(i) and READ0[i] != T.get(i)): bad.append(('in two sets', i))      # again.tsv: read anew because the sentence itself changed; the older answers stay where they are
             A[i] = (B['1'].get(i), B['2'].get(i))
     now = {i: line for d, Q in SHEET.values() if any(d is z for z in D.values()) for i, a, j, line in Q}
     for i, (lem, t, s, j) in P.items():

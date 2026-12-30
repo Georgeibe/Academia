@@ -46,6 +46,18 @@ def sheet(change, listed=True):
 ok('the kept sheet is that of the text', sheet(lambda L: L) == set())
 ok('refused: no sheet kept', 'no sheet kept' in sheet(lambda L: None)); ok('refused: a place not on the sheet', 'not on the sheet' in sheet(lambda L: L[1:])); ok('refused: a place twice on the sheet', 'twice on the sheet' in sheet(lambda L: [L[0], *L]))
 ok('refused: a sheet changed after it was recorded', 'a kept file changed, is gone or is not in the list' in sheet(lambda L: [L[0] + ' x', *L[1:]], False))
+# places read again because the sentence itself changed (again.tsv): the later answers count, and only then
+def again(change):
+    with tempfile.TemporaryDirectory() as tmp:
+        h = os.path.join(tmp, 'a'); shutil.copytree(s.HERE, h); change(h)
+        for o in ('life', 'quotes'): o = os.path.join(h, o); open(os.path.join(o, 'files.tsv'), 'w', encoding='utf8').write(''.join(f'{g}\t{s.e.digest(open(os.path.join(o, g), "rb").read())}\n' for g in sorted(os.listdir(o)) if g != 'files.tsv'))
+        return {z[:2] for z in s.made(D, S, h)[1]}
+P3 = 'cherny-2.101.4.4'
+ok('a place read again is taken once', not again(lambda h: None)); ok('refused: in two sets without again.tsv', ('in two sets', P3) in again(lambda h: os.remove(os.path.join(h, 'quotes', 'again.tsv'))))
+def same(h):          # the older sheet had the sentence of now: no reason to read again
+    q = os.path.join(h, 'life', 'sheet.md'); B = open(q, encoding='utf8').read().strip().split('\n\n'); new = next(b for b in open(os.path.join(h, 'quotes', 'sheet.md'), encoding='utf8').read().strip().split('\n\n') if b.startswith('### ' + P3 + '\n'))
+    open(q, 'w', encoding='utf8').write('\n\n'.join(new if b.startswith('### ' + P3 + '\n') else b for b in B) + '\n')
+ok('refused: read again though the sentence is the same', ('in two sets', P3) in again(same))
 X = copy.deepcopy(S); X['Ἀρίστιππος'] = {'C': S['Ἀρίστιππος']['T'], 'T': S['Ἀρίστιππος']['C']}
 ok('refused: the letters of two senses exchanged since the reading', {z[:3] for z in s.made(D, X)[1]} >= {('the letter had another meaning when it was read', 'Ἀρίστιππος', 'C'), ('the letter had another meaning when it was read', 'Ἀρίστιππος', 'T')})
 def context(change):

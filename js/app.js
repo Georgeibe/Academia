@@ -1836,7 +1836,10 @@ function lexKin(X, lem) {
 }
 // an additional entry (X.x, tools/lexicon_extra.tsv): what is to be known of the word, whence the entry comes, and that the Georgian waits for a native speaker
 const LEXADD = { ru: ['Дополнительная статья', 'Источники'], en: ['Additional entry', 'Sources'], ka: ['დამატებითი სტატია', 'წყაროები'] };
+// other forms of the headword (X.n, tools/head_variants.tsv): the search leads here from them
+const LEXVAR = { ru: 'Варианты', en: 'Variants', ka: 'ვარიანტები' };
 function lexExtra(X, hd) {
+  const v = (X.n || {})[hd]; if (v) return `<p class="lexs lexvar"><span class="pth">${esc(LEXVAR[S.lang] || LEXVAR.en)}:</span> ${itl(v[S.lang === 'ru' ? 1 : S.lang === 'ka' ? 2 : 0])}</p>`;
   const x = (X.x || {})[hd]; if (!x) return '';
   const K = LEXADD[S.lang] || LEXADD.en, nt = x.note[S.lang === 'ru' ? 1 : S.lang === 'ka' ? 2 : 0];
   return `<p class="lexs"><span class="pth">${esc(K[0])}:</span> ${itl(nt)}</p><p class="lexs"><span class="pth">${esc(K[1])}:</span> ${itl(x.src)}</p>` +

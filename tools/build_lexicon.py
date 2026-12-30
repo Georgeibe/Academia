@@ -204,6 +204,13 @@ for lem, disp, pos, en, ru, ka, var, kast, note, src in ROWS('lexicon_extra.tsv'
     XT[lem] = {'src': src, 'ka': kast, 'note': note.split('|')}
     for v in var.split():
         if v != '-': forms[plain(v)].add(lem)
+HV = {}                      # other forms of a headword: the search leads to it, the entry says what they are
+for lem, var, note, src in ROWS('head_variants.tsv'):
+    if lem not in heads: raise SystemExit(f'head_variants.tsv: no entry {lem}')
+    for v in var.split():
+        if heads.get(v, [0] * 6)[5]: raise SystemExit(f'head_variants.tsv: {v} has cards of its own')
+        heads.pop(v, None); forms[plain(v)] = {lem}
+    HV[lem] = note.split('|')
 for lem, lg, ws, why in ROWS('lexicon_words.tsv'):
     if lem not in heads: raise SystemExit(f'lexicon_words.tsv: no entry {lem}')
     SW[lem][lg] = ws
@@ -243,7 +250,7 @@ for lem, by in cands.items():
                 ex = u.pop(k)[1]; used.add(ex[3]); out.append(ex)
     EX[lem] = out
 
-json.dump({'h': H, 'f': F, 'a': FROM, 'v': MID, 'x': XT, 's': SW}, open(os.path.join(DATA, 'lexicon.json'), 'w', encoding='utf-8'),
+json.dump({'h': H, 'f': F, 'a': FROM, 'v': MID, 'x': XT, 's': SW, 'n': HV}, open(os.path.join(DATA, 'lexicon.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))
 json.dump(EX, open(os.path.join(DATA, 'lexex.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, separators=(',', ':'))

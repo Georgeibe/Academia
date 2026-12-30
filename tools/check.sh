@@ -47,6 +47,7 @@ t "ἐπί against, οἴχομαι with participle: registers and marks" 0 pyth
 t "adverbs in the lexicon" 0             python3 tools/test_adverbs.py
 t "διαλέγω, διαλέγομαι: two words" 0      python3 tools/test_voice_uses.py
 t "senses chosen by place" 0             python3 tools/test_senses.py
+t "headwords: articles and variants" 0      python3 tools/dict_links.py --check
 t "expressions settled in the sentence" 0   python3 tools/test_idiom_uses.py
 t "sheets for readers and auditors" 0     python3 tools/test_sheet_guard.py
 t "verb forms of the texts against their paradigms" 0 python3 tools/test_verb_forms.py

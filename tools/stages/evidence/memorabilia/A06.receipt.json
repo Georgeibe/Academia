@@ -1,13 +1,13 @@
 {
- "commit": "0bd21756",
+ "commit": "a3c705c5",
  "data": {
-  "memorabilia-1.json": "23685136ce5d",
-  "memorabilia-2.json": "932a68aaeb83",
-  "memorabilia-3.json": "66ab067bba42",
-  "memorabilia-4.json": "58c25adcf185"
+  "memorabilia-1.json": "4b27a809c77c",
+  "memorabilia-2.json": "44452df191ad",
+  "memorabilia-3.json": "2dc1475a8ee4",
+  "memorabilia-4.json": "8184270184d5"
  },
- "date": "2026-12-29",
- "items_sha": "fc93b65216fa",
+ "date": "2026-12-30",
+ "items_sha": "be204e31e1da",
  "mode": "delta",
  "producers": [
   {
@@ -21,7 +21,7 @@
    "error": "",
    "exit": 0,
    "expected": 36147,
-   "found": 1585,
+   "found": 1583,
    "imports": {
     "tools/morph_check.py": "513eea9446d2"
    },
@@ -30,42 +30,38 @@
     "memorabilia-1": {
      "checked": 8062,
      "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-1.json /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/morph.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 8062,
-     "key": "999554ef995c",
-     "log_sha": "3dc6609ca378",
-     "reused": "disk"
+     "key": "d4ada47066f5",
+     "log_sha": "3dc6609ca378"
     },
     "memorabilia-2": {
      "checked": 9096,
      "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-2.json /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/morph.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 9096,
-     "key": "c62314246e46",
-     "log_sha": "167b761616a4",
-     "reused": "disk"
+     "key": "03d9f838542e",
+     "log_sha": "167b761616a4"
     },
     "memorabilia-3": {
      "checked": 9551,
      "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-3.json /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/morph.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 9551,
-     "key": "ebceac3e506e",
-     "log_sha": "50a2bf16b1ac",
-     "reused": "disk"
+     "key": "0e2db2d62d8f",
+     "log_sha": "e1c5b8b91ecc"
     },
     "memorabilia-4": {
      "checked": 9438,
      "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/memorabilia-4.json /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/morph.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 9438,
-     "key": "92fd0ebc1d59",
-     "log_sha": "86686a0f46d6",
-     "reused": "disk"
+     "key": "ae1d5c7adfa6",
+     "log_sha": "eadbe2370ef3"
     }
    },
    "program": "tools/morph_check.py",
@@ -81,14 +77,14 @@
     },
     "memorabilia-3": {
      "path": "/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/morph.tsv",
-     "sha": "bc02e8c35b14"
+     "sha": "312415d693fe"
     },
     "memorabilia-4": {
      "path": "/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/morph.tsv",
-     "sha": "5d475270efd6"
+     "sha": "68034ef520b2"
     }
    },
-   "run_id": "bf9e2327eff8",
+   "run_id": "a959306a4bcd",
    "sources": {
     "morpheus:memorabilia-1": {
      "sha": "6d7057ed1d8f"
@@ -115,7 +111,7 @@
    "error": "",
    "exit": 0,
    "expected": 36147,
-   "found": 720,
+   "found": 718,
    "imports": {
     "tools/eval/lemming_six.py": "4cfdb9b700de",
     "tools/safe_store.py": "41f46c54b504"
@@ -125,42 +121,38 @@
     "memorabilia-1": {
      "checked": 8062,
      "cmd": "LEMSIX_TEXTS=memorabilia-1 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/lem.tsv && LEMSIX_TEXTS=memorabilia-1 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-1/lem_flagged.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 8062,
-     "key": "23241ecd723c",
-     "log_sha": "fc11024819be",
-     "reused": "disk"
+     "key": "3767f6fa35dc",
+     "log_sha": "fc11024819be"
     },
     "memorabilia-2": {
      "checked": 9096,
      "cmd": "LEMSIX_TEXTS=memorabilia-2 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/lem.tsv && LEMSIX_TEXTS=memorabilia-2 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-2/lem_flagged.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 9096,
-     "key": "2344cb900a56",
-     "log_sha": "b981c0cafb8e",
-     "reused": "disk"
+     "key": "5ec958259533",
+     "log_sha": "b981c0cafb8e"
     },
     "memorabilia-3": {
      "checked": 9551,
      "cmd": "LEMSIX_TEXTS=memorabilia-3 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/lem.tsv && LEMSIX_TEXTS=memorabilia-3 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/lem_flagged.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 9551,
-     "key": "0a2b35ebab67",
-     "log_sha": "bf0a98ea0caa",
-     "reused": "disk"
+     "key": "6505c4f73868",
+     "log_sha": "48898df1b4e1"
     },
     "memorabilia-4": {
      "checked": 9438,
      "cmd": "LEMSIX_TEXTS=memorabilia-4 LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/lem.tsv && LEMSIX_TEXTS=memorabilia-4 LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/lem_flagged.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-30",
      "exit": 0,
      "expected": 9438,
-     "key": "9757bc91442d",
-     "log_sha": "30c739112102",
-     "reused": "disk"
+     "key": "0a0e6c917ea5",
+     "log_sha": "1ac055929c64"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -176,14 +168,14 @@
     },
     "memorabilia-3": {
      "path": "/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-3/lem_flagged.tsv",
-     "sha": "4816197fc907"
+     "sha": "0a7fc207783e"
     },
     "memorabilia-4": {
      "path": "/tmp/anagnosis_stages/b00cd500f0e3/memorabilia/A06/memorabilia-4/lem_flagged.tsv",
-     "sha": "7b3e45745c40"
+     "sha": "a6b7c50a95f5"
     }
    },
-   "run_id": "bf9e2327eff8",
+   "run_id": "a959306a4bcd",
    "sources": {
     "lemming_db:memorabilia-1": {
      "sha": "f6e8355b6363"
@@ -212,7 +204,7 @@
    }
   }
  ],
- "run_id": "bf9e2327eff8",
+ "run_id": "a959306a4bcd",
  "snapshot": {
   "cards": {
    "1:1.1": "e073452c8c1e",
@@ -684,7 +676,7 @@
    "3:9.4": "7054e45289c8",
    "3:9.5": "3a79ceee1dcb",
    "3:9.6": "9f47e845e90d",
-   "3:9.7": "2dda14ec96ee",
+   "3:9.7": "ce9b7c613d6e",
    "3:9.8": "ebb41f809e21",
    "3:9.9": "fb4a80f819ce",
    "4:1.1": "10437c85d112",
@@ -755,7 +747,7 @@
    "4:4.11": "4b91475b5eb3",
    "4:4.12": "c449042267cc",
    "4:4.13": "efa8f96efafd",
-   "4:4.14": "e64964036e2d",
+   "4:4.14": "8d0e31b6e1a4",
    "4:4.15": "16e6f9fc95e1",
    "4:4.16": "c50916b468f2",
    "4:4.17": "0915c219f74d",

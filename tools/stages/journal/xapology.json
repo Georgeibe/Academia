@@ -803,21 +803,21 @@
    "checked": {
     "new_lemmas": 541
    },
-   "commit": "854d78ae",
+   "commit": "a3c705c5",
    "counts": {
-    "accepted": 88,
+    "accepted": 97,
     "fixed": 3,
-    "found": 91,
+    "found": 100,
     "unresolved": 0
    },
    "data": {
-    "xapology.json": "58f19746fc2e"
+    "xapology.json": "c571c7772057"
    },
    "date": "2026-12-30",
-   "decisions_sha": "b3aa0a469121",
+   "decisions_sha": "a9583fa3cb3e",
    "evidence": "tools/stages/evidence/xapology/A08.decisions.tsv",
    "imports": {},
-   "items_sha": "35def3ddc2c8",
+   "items_sha": "0e8fb8c752a5",
    "mode": "delta",
    "producers": [
     {
@@ -839,12 +839,12 @@
        "sha": "3b103326906d"
       }
      },
-     "run_id": "9e673399f09c",
+     "run_id": "6fa326fdf947",
      "sources": {}
     }
    ],
-   "receipt_sha": "d9a5d64fe60a",
-   "reports_confirmed": "2026-12-30T10:01:55",
+   "receipt_sha": "070e43d33723",
+   "reports_confirmed": "2026-12-30T11:50:13",
    "rules": {},
    "snapshot": {
     "lemmas": {
@@ -964,7 +964,7 @@
      "θεός": "6eab9ed6426a",
      "θνῄσκω": "28aa593372f8",
      "θορυβέω": "20a68dfa3f30",
-     "θύω": "c9a495252723",
+     "θύω": "c050e60f3ba2",
      "καί": "2d691281fcd9",
      "καίτοι": "bfdbd8607e05",
      "καινός": "76fa5e08ecbd",
@@ -1001,7 +1001,7 @@
      "λιπαρητέος": "e9e236325854",
      "λυπητέον": "f7e875a6a8bc",
      "λυπητέος": "2f488edfdac0",
-     "λόγος": "e55e5850071e",
+     "λόγος": "7ae8d0c4df4a",
      "μά": "e49727324d23",
      "μάλα": "b20c7c1cc6dd",
      "μάντις": "24bacb9a736c",
@@ -1022,7 +1022,7 @@
      "μαρτυρέω": "b8fd13ead51d",
      "μείων": "1f35a0031d1b",
      "μεγαληγορία": "b5269bee3bb1",
-     "μεγαλύνω": "6355d4f56b9b",
+     "μεγαλύνω": "150ef38acc31",
      "μελέτη": "babae706a0f5",
      "μελετάω": "2b9c66416775",
      "μετριοπότης": "70f2453c4092",
@@ -1035,7 +1035,7 @@
      "μοχθηρός": "c90acf3dc2f2",
      "μοῖρα": "ca8ddeb2b196",
      "μόνος": "bdb81a559ce2",
-     "νέος": "2108d902e710",
+     "νέος": "e053328df693",
      "ναί": "6d04c7e12cd2",
      "ναός": "01a693866f28",
      "νεανίσκος": "07b9f4f522cf",
@@ -1071,7 +1071,7 @@
      "πίνω": "20cce75a0bb2",
      "παιδεία": "02ec995a93e3",
      "παιδεύω": "72d0f571f3fc",
-     "παρά": "3e592e1b1597",
+     "παρά": "eaad4032ea96",
      "παράγω": "392794b491df",
      "παρέπομαι": "748be0957d2a",
      "παρέρχομαι": "b23aba8f6a8d",
@@ -1097,7 +1097,7 @@
      "πονέω": "e810487b5e77",
      "πονηρός": "d4cfdb2d3ba1",
      "πορίζω": "1cff7fca3ffe",
-     "ποτέ": "43de95dde444",
+     "ποτέ": "674c43bac53e",
      "που": "129d8a68cf66",
      "πράσσω": "bf867cd713f8",
      "πρέπω": "1005abb85eb4",
@@ -1204,7 +1204,7 @@
      "χρησμῳδέω": "32bebd1b4b17",
      "χρόνος": "9d6b16d0191e",
      "χρῆμα": "3e1450d4ce50",
-     "χωρίον": "e2d5e3a2f281",
+     "χωρίον": "24e010a5f23d",
      "ψεύδω": "d27d9f5c6bcd",
      "ψυχή": "3d6c3bc4fda7",
      "ἀγαθός": "d0427c6e1008",
@@ -1228,7 +1228,7 @@
      "ἀναφαίνω": "7eb2f74c411e",
      "ἀνδραπόδισις": "c527d482219e",
      "ἀνελεύθερος": "45ccbbea4462",
-     "ἀντί": "c63bc8dad749",
+     "ἀντί": "a6e796b69a5d",
      "ἀντίδικος": "853c687a58de",
      "ἀντιδίδωμι": "08301d8c3b37",
      "ἀνόσιος": "b0dcad6c1d34",
@@ -1377,7 +1377,7 @@
      "ὅπως": "aa0b06e37353",
      "ὅς": "eed513ded653",
      "ὅσιος": "7859d8ee8d30",
-     "ὅσος": "7e40f9e0194e",
+     "ὅσος": "0676ddbe3b92",
      "ὅσπερ": "510f6222acae",
      "ὅστις": "9aec91ea4426",
      "ὅταν": "62a58e40b69d",
@@ -1983,9 +1983,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "2ade3597",
+   "commit": "a3c705c5",
    "data": {
-    "xapology.json": "4325b38d5a39"
+    "xapology.json": "c571c7772057"
    },
    "date": "2026-12-30",
    "evidence": "tools/stages/evidence/xapology/A11.log",
@@ -2005,7 +2005,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "e0045a00163e",
+   "log_sha": "f6a642741a12",
    "rules": {},
    "snapshot": {
     "gov": {
