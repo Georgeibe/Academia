@@ -6171,9 +6171,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 19462
    },
-   "commit": "accd0c74",
+   "commit": "8bf8763d",
    "data": {
-    "phaedrus.json": "2d4ec2fff57e"
+    "phaedrus.json": "fc6c9e9ecdb2"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/phaedrus/A10.log",
@@ -6183,18 +6183,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "4376511f13ed",
+    "tools/infinitives.py": "51730a43adea",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "a9dac26e8ab8",
+   "log_sha": "926ef4dbea75",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "019ef262b982",
-    "tools/role_fixes.tsv": "f62e9f3dcbb2",
+    "tools/role_fixes.tsv": "48dad6aa543e",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -8119,7 +8119,7 @@
      "236.4": "55869f719d0b",
      "236.5": "924ca42c021f",
      "237.1": "55df323e9532",
-     "237.2": "b2ed35fcf3e4",
+     "237.2": "9dc0f4262ff8",
      "237.3": "6c2091dacd5c",
      "237.4": "53d106b2f1ae",
      "237.5": "91822b1e721a",
@@ -8557,9 +8557,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "accd0c74",
+   "commit": "8bf8763d",
    "data": {
-    "phaedrus.json": "2d4ec2fff57e"
+    "phaedrus.json": "fc6c9e9ecdb2"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/phaedrus/A11.log",
@@ -8579,7 +8579,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "72ff4baab5dd",
+   "log_sha": "f966e967a2ec",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -10545,7 +10545,7 @@
      "ἀντιπαρατείνω": "3767e0d6a5ee",
      "ἀντιτείνω": "1bc3362f8f5a",
      "ἀνυπόδητος": "3c7bf12cf630",
-     "ἀνόητος": "14b62eca9b96",
+     "ἀνόητος": "52e284ea08a3",
      "ἀνόμοιος": "066c7b8e4db2",
      "ἀξία": "6634f95498d6",
      "ἀξιόω": "d45198fda846",
@@ -11196,21 +11196,21 @@
    "checked": {
     "grammar": 261
    },
-   "commit": "accd0c74",
+   "commit": "8bf8763d",
    "counts": {
-    "accepted": 501,
+    "accepted": 502,
     "fixed": 16,
-    "found": 517,
+    "found": 518,
     "unresolved": 0
    },
    "data": {
-    "phaedrus.json": "2d4ec2fff57e"
+    "phaedrus.json": "fc6c9e9ecdb2"
    },
    "date": "2026-12-31",
-   "decisions_sha": "dd941dc3a7ed",
+   "decisions_sha": "d41e3144b809",
    "evidence": "tools/stages/evidence/phaedrus/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "f7af212c8d9b",
+   "items_sha": "2e255ffa9594",
    "mode": "delta",
    "producers": [
     {
@@ -11245,12 +11245,12 @@
        "sha": "b285b57b9d80"
       }
      },
-     "run_id": "9849c082cf9a",
+     "run_id": "22a6a1ff547b",
      "sources": {}
     }
    ],
-   "receipt_sha": "79cf1f9f7580",
-   "reports_confirmed": "2026-12-31T17:37:40",
+   "receipt_sha": "c6d64872ba8b",
+   "reports_confirmed": "2026-12-31T20:10:59",
    "rules": {
     "tools/token_fixes.tsv": "8e79cce64b01"
    },
@@ -11569,7 +11569,7 @@
      "236.4": "55869f719d0b",
      "236.5": "924ca42c021f",
      "237.1": "55df323e9532",
-     "237.2": "b2ed35fcf3e4",
+     "237.2": "9dc0f4262ff8",
      "237.3": "6c2091dacd5c",
      "237.4": "53d106b2f1ae",
      "237.5": "91822b1e721a",
