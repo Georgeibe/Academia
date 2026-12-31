@@ -141,7 +141,7 @@ def against(rows, D, A, decisions):
         if e is None: bad.append(('no reading for this line', *r[:3]))
         elif e != got: bad += [(f'not what the readers and decisions say: {w}', *r[:3], str(x), str(y)) for w, x, y in zip(('code', 'words', 'sure', 'who'), got, e) if x != y]
     return bad + [('a reading without a line', t, str(j)) for t, j in E if (t, j) not in seen]
-OTHER = {('laches 186.2', 'ἔχειν'), ('charmides 176.2', 'ἔχειν')}   # in the journal for the infinitive, not for the use of ἔχω
+OTHER = {('laches 186.2', 'ἔχειν'), ('charmides 176.2', 'ἔχειν'), ('gorgias 481.5', 'ἔχειν'), ('gorgias 488.5', 'ἔχειν'), ('gorgias 489.1', 'ἔχειν')}   # in the journal for the infinitive, not for the use of ἔχω
 def journal(rows, D, listed):
     """an unsure line without its entry in tools/open_readings.tsv, or an entry for a line that is sure"""
     F = {w[0] for d in D.values() for w in d['W'] if d['L'][w[1]][0] == 'ἔχω'}; U = {(f'{r[0]} {r[1]}', r[2].split('#')[0]) for r in rows if r[6] == '0'}; O = {(r[0], r[1]) for r in listed if r[0].split(' ')[0] in D and r[1] in F}
