@@ -7,7 +7,7 @@ Eighteenth work. **All reading is AI review; no person has checked it.** The Gre
 |---|---|
 | infinitives | 654 |
 | added marks | 63 |
-| marks that stood before | 281 ( with other words or another governing word) |
+| marks that stood before | 281 (56 with other words or another governing word) |
 | no mark, read as such | 293 |
 | open, without a mark | 14, both readings in `tools/open_readings.tsv` |
 | taken out | 3: 223c εἶναί, 242c ἔχειν, 247b κεκτῆσθαι |
