@@ -2130,11 +2130,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 4532
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "data": {
     "ion.json": "68d3fa93e653"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/ion/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -2142,13 +2142,13 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "6df1c84bb14b",
+    "tools/infinitives.py": "56fdaf631ad3",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "b5fbff3667da",
+   "log_sha": "33d48bb7ee7c",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",

@@ -1,10 +1,10 @@
 {
- "commit": "0bd21756",
+ "commit": "59a12cb2",
  "data": {
-  "gorgias.json": "01cc6881fca1"
+  "gorgias.json": "8a3eeddc630a"
  },
- "date": "2026-12-29",
- "items_sha": "3452e3b76e64",
+ "date": "2026-12-31",
+ "items_sha": "42c9093c869d",
  "mode": "delta",
  "producers": [
   {
@@ -24,10 +24,10 @@
     "gorgias": {
      "checked": 26476,
      "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/gorgias.json /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A06/gorgias/morph.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-31",
      "exit": 0,
      "expected": 26476,
-     "key": "14d264804a77",
+     "key": "0fab2213d8ec",
      "log_sha": "7b40a82f7042",
      "reused": "disk"
     }
@@ -40,7 +40,7 @@
      "sha": "e9634fda2db2"
     }
    },
-   "run_id": "71a0ae8d7d0f",
+   "run_id": "1da27bf76186",
    "sources": {
     "morpheus": {
      "sha": "6d7057ed1d8f"
@@ -65,12 +65,11 @@
     "gorgias": {
      "checked": 26476,
      "cmd": "LEMSIX_TEXTS=gorgias LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A06/gorgias/lem.tsv && LEMSIX_TEXTS=gorgias LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/gorgias/A06/gorgias/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A06/gorgias/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/gorgias/A06/gorgias/lem_flagged.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-31",
      "exit": 0,
      "expected": 26476,
-     "key": "5c831375d03c",
-     "log_sha": "287d540b45ab",
-     "reused": "disk"
+     "key": "fad89f56f4fa",
+     "log_sha": "72ef30f39cb9"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -81,7 +80,7 @@
      "sha": "e02f73950d5c"
     }
    },
-   "run_id": "71a0ae8d7d0f",
+   "run_id": "1da27bf76186",
    "sources": {
     "lemming_db": {
      "sha": "f6e8355b6363"
@@ -92,7 +91,7 @@
    }
   }
  ],
- "run_id": "71a0ae8d7d0f",
+ "run_id": "1da27bf76186",
  "snapshot": {
   "cards": {
    "447.1": "bebbf872e005",
@@ -171,7 +170,7 @@
    "461.5": "19e8bce3605a",
    "462.1": "711d47910810",
    "462.2": "cbff72c27f0b",
-   "462.3": "bcc5a907f408",
+   "462.3": "04799b7f5546",
    "462.4": "0e6f080cec3f",
    "462.5": "64fa9dbf639f",
    "463.1": "2298ce310d83",

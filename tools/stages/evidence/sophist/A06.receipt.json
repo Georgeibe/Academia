@@ -1,10 +1,10 @@
 {
- "commit": "0bd21756",
+ "commit": "59a12cb2",
  "data": {
-  "sophist.json": "c4e2050daeba"
+  "sophist.json": "ae958190e54e"
  },
- "date": "2026-12-29",
- "items_sha": "1a1349afcec3",
+ "date": "2026-12-31",
+ "items_sha": "e4b9386a16b3",
  "mode": "delta",
  "producers": [
   {
@@ -24,12 +24,11 @@
     "sophist": {
      "checked": 16142,
      "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/sophist.json /tmp/anagnosis_stages/b00cd500f0e3/sophist/A06/sophist/morph.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-31",
      "exit": 0,
      "expected": 16142,
-     "key": "bbf87e78852a",
-     "log_sha": "3734406aa8e9",
-     "reused": "disk"
+     "key": "9d4d8ddffc90",
+     "log_sha": "3734406aa8e9"
     }
    },
    "program": "tools/morph_check.py",
@@ -40,7 +39,7 @@
      "sha": "b2ebb785a4e7"
     }
    },
-   "run_id": "6d30e6d89d82",
+   "run_id": "110b83215d2e",
    "sources": {
     "morpheus": {
      "sha": "6d7057ed1d8f"
@@ -65,12 +64,11 @@
     "sophist": {
      "checked": 16142,
      "cmd": "LEMSIX_TEXTS=sophist LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/sophist/A06/sophist/lem.tsv && LEMSIX_TEXTS=sophist LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/sophist/A06/sophist/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/sophist/A06/sophist/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/sophist/A06/sophist/lem_flagged.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-31",
      "exit": 0,
      "expected": 16142,
-     "key": "38634652d4b9",
-     "log_sha": "56a417a8c305",
-     "reused": "disk"
+     "key": "94afe9480214",
+     "log_sha": "4d1f319a92e6"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -81,7 +79,7 @@
      "sha": "e1357b5dceb2"
     }
    },
-   "run_id": "6d30e6d89d82",
+   "run_id": "110b83215d2e",
    "sources": {
     "lemming_db": {
      "sha": "f6e8355b6363"
@@ -92,7 +90,7 @@
    }
   }
  ],
- "run_id": "6d30e6d89d82",
+ "run_id": "110b83215d2e",
  "snapshot": {
   "cards": {
    "216.1": "2daa6a58d963",
@@ -284,7 +282,7 @@
    "253.4": "3019b4c28853",
    "253.5": "dcafa47a0c77",
    "254.1": "39051cd38a70",
-   "254.2": "c652144d95d5",
+   "254.2": "dedf5fbccefc",
    "254.3": "5511c7072864",
    "254.4": "103d69660970",
    "254.5": "9abb984d64df",

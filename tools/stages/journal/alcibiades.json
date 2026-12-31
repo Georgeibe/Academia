@@ -3645,11 +3645,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 11974
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "data": {
-    "alcibiades.json": "19eb2045a796"
+    "alcibiades.json": "e35b4bfd5e91"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/alcibiades/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3657,7 +3657,7 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "6df1c84bb14b",
+    "tools/infinitives.py": "56fdaf631ad3",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
@@ -3668,7 +3668,7 @@
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "b62fd03d39db",
     "tools/prep_case_fixes.tsv": "d6ba13b068d5",
-    "tools/role_fixes.tsv": "6b8b6dea992a",
+    "tools/role_fixes.tsv": "0425ecab2b88",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -4676,7 +4676,7 @@
     "roles": {
      "103.1": "207e78fc96ef",
      "103.2": "0b58fdd5f9fe",
-     "104.1": "336efd7e7057",
+     "104.1": "974eb038be50",
      "104.2": "6b0bc368ebb0",
      "104.3": "4cad4829b719",
      "104.4": "48dcf15b3e05",
@@ -4753,7 +4753,7 @@
      "118.5": "97f5f9ba43fa",
      "119.1": "5f080400d67b",
      "119.2": "2d479dd5d419",
-     "119.3": "dcfa30f7a33f",
+     "119.3": "20a42c06ab21",
      "119.4": "0768919103e7",
      "119.5": "4d0a7d060880",
      "120.1": "a7fcc7e6a924",
@@ -4993,11 +4993,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "data": {
-    "alcibiades.json": "19eb2045a796"
+    "alcibiades.json": "e35b4bfd5e91"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/alcibiades/A11.log",
    "exits": {
     "paradigms": 0,
@@ -5015,7 +5015,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "375c070029e6",
+   "log_sha": "40a5f1ca84e6",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5719,7 +5719,7 @@
      "πέμπω": "c3899b853e51",
      "πένης": "1e92fe85ded6",
      "παίζω": "c074f19d4c76",
-     "παγχάλεπος": "3f6d625bc4fc",
+     "παγχάλεπος": "61669c397dd3",
      "παιδαγωγέω": "673f37b2316f",
      "παιδαγωγός": "f537026de76b",
      "παιδεία": "9161c4fbf535",
@@ -6297,21 +6297,21 @@
    "checked": {
     "grammar": 162
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "counts": {
-    "accepted": 263,
+    "accepted": 265,
     "fixed": 11,
-    "found": 274,
+    "found": 276,
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "19eb2045a796"
+    "alcibiades.json": "e35b4bfd5e91"
    },
-   "date": "2026-12-30",
-   "decisions_sha": "97543df5f987",
+   "date": "2026-12-31",
+   "decisions_sha": "ede79f575001",
    "evidence": "tools/stages/evidence/alcibiades/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "6e84ef775443",
+   "items_sha": "1ec841994fa0",
    "mode": "delta",
    "producers": [
     {
@@ -6331,7 +6331,7 @@
       "alcibiades": {
        "checked": 162,
        "cmd": "python3 tools/detect_grammar.py alcibiades",
-       "date": "2026-12-30",
+       "date": "2026-12-31",
        "exit": 0,
        "expected": 162,
        "key": null,
@@ -6346,12 +6346,12 @@
        "sha": "4df2c540489e"
       }
      },
-     "run_id": "808e48036a97",
+     "run_id": "19653590e008",
      "sources": {}
     }
    ],
-   "receipt_sha": "24556b4406f7",
-   "reports_confirmed": "2026-12-30T20:41:07",
+   "receipt_sha": "0a8a86a9a542",
+   "reports_confirmed": "2026-12-31T06:47:37",
    "rules": {
     "tools/token_fixes.tsv": "a57479a62582"
    },
@@ -6523,7 +6523,7 @@
     "roles": {
      "103.1": "207e78fc96ef",
      "103.2": "0b58fdd5f9fe",
-     "104.1": "336efd7e7057",
+     "104.1": "974eb038be50",
      "104.2": "6b0bc368ebb0",
      "104.3": "4cad4829b719",
      "104.4": "48dcf15b3e05",
@@ -6600,7 +6600,7 @@
      "118.5": "97f5f9ba43fa",
      "119.1": "5f080400d67b",
      "119.2": "2d479dd5d419",
-     "119.3": "dcfa30f7a33f",
+     "119.3": "20a42c06ab21",
      "119.4": "0768919103e7",
      "119.5": "4d0a7d060880",
      "120.1": "a7fcc7e6a924",

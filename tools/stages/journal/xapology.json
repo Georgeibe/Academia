@@ -1543,11 +1543,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 2496
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "data": {
-    "xapology.json": "c1cfd129010f"
+    "xapology.json": "263dc5fb5295"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/xapology/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -1555,18 +1555,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "6df1c84bb14b",
+    "tools/infinitives.py": "56fdaf631ad3",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "c2d1a025e2ac",
+   "log_sha": "78ded5671ffb",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "3c6da6b322ac",
-    "tools/role_fixes.tsv": "8688bfd237b4",
+    "tools/role_fixes.tsv": "46014c53b7ff",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -1927,7 +1927,7 @@
      "1.5": "30fb084b2b3c",
      "1.6": "83e16f858c23",
      "1.7": "cd9c2a3601b8",
-     "1.8": "50d76944812a",
+     "1.8": "9dc4cf63e9ad",
      "1.9": "7d5bde09d8ef"
     },
     "syntax": {
@@ -2690,21 +2690,21 @@
    "checked": {
     "grammar": 34
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "counts": {
-    "accepted": 28,
+    "accepted": 29,
     "fixed": 8,
-    "found": 36,
+    "found": 37,
     "unresolved": 0
    },
    "data": {
-    "xapology.json": "c1cfd129010f"
+    "xapology.json": "263dc5fb5295"
    },
-   "date": "2026-12-30",
-   "decisions_sha": "cfdbdef286be",
+   "date": "2026-12-31",
+   "decisions_sha": "ca918bbe715f",
    "evidence": "tools/stages/evidence/xapology/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "e6cbe3d36b13",
+   "items_sha": "dea153e33b07",
    "mode": "delta",
    "producers": [
     {
@@ -2724,7 +2724,7 @@
       "xapology": {
        "checked": 34,
        "cmd": "python3 tools/detect_grammar.py xapology",
-       "date": "2026-12-30",
+       "date": "2026-12-31",
        "exit": 0,
        "expected": 34,
        "key": null,
@@ -2739,12 +2739,12 @@
        "sha": "a29d8cd16bf3"
       }
      },
-     "run_id": "515f62d67b1c",
+     "run_id": "356bafe28acc",
      "sources": {}
     }
    ],
-   "receipt_sha": "12abebdf03fb",
-   "reports_confirmed": "2026-12-30T20:41:35",
+   "receipt_sha": "a3e59937d29d",
+   "reports_confirmed": "2026-12-31T06:47:57",
    "rules": {
     "tools/token_fixes.tsv": "d9038cf9365c"
    },
@@ -2818,7 +2818,7 @@
      "1.5": "30fb084b2b3c",
      "1.6": "83e16f858c23",
      "1.7": "cd9c2a3601b8",
-     "1.8": "50d76944812a",
+     "1.8": "9dc4cf63e9ad",
      "1.9": "7d5bde09d8ef"
     }
    },

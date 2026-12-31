@@ -2958,13 +2958,13 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 9661
+    "syntax": 9660
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "data": {
-    "charmides.json": "5065d445082d"
+    "charmides.json": "2ae8df116e54"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/charmides/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -2972,18 +2972,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "6df1c84bb14b",
+    "tools/infinitives.py": "56fdaf631ad3",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "f41a28405bca",
+   "log_sha": "2c8147fa5dbe",
    "rules": {
     "tools/alt_context.tsv": "49ce0745ffae",
     "tools/hortative.tsv": "ef90139ff0b2",
     "tools/prep_case_fixes.tsv": "5a9f9bc28a61",
-    "tools/role_fixes.tsv": "8f479dabc54b",
+    "tools/role_fixes.tsv": "ba45add1618a",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -3858,7 +3858,7 @@
      "167.5": "9486635f5a43",
      "168.1": "b4dec1ce8995",
      "168.2": "c42365f249b1",
-     "168.3": "1554e1a27844",
+     "168.3": "165de61424cb",
      "168.4": "e835847d2e84",
      "168.5": "2d17a6f45e12",
      "169.1": "41f44ee73751",
@@ -3976,7 +3976,7 @@
      "167.5": "ebfad613bbe7",
      "168.1": "7f3e06b3d330",
      "168.2": "9aef257aa3ef",
-     "168.3": "59d5916dcad6",
+     "168.3": "7eb196665efd",
      "168.4": "d99aef95aa3f",
      "168.5": "5d081a69ac05",
      "169.1": "cd75762e319c",
@@ -5113,21 +5113,21 @@
    "checked": {
     "grammar": 118
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "counts": {
-    "accepted": 232,
+    "accepted": 233,
     "fixed": 30,
-    "found": 262,
+    "found": 263,
     "unresolved": 0
    },
    "data": {
-    "charmides.json": "5065d445082d"
+    "charmides.json": "2ae8df116e54"
    },
-   "date": "2026-12-30",
-   "decisions_sha": "4f5e112ff025",
+   "date": "2026-12-31",
+   "decisions_sha": "370e0015d4fe",
    "evidence": "tools/stages/evidence/charmides/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "2b97bb04946b",
+   "items_sha": "00776844f891",
    "mode": "delta",
    "producers": [
     {
@@ -5147,7 +5147,7 @@
       "charmides": {
        "checked": 118,
        "cmd": "python3 tools/detect_grammar.py charmides",
-       "date": "2026-12-30",
+       "date": "2026-12-31",
        "exit": 0,
        "expected": 118,
        "key": null,
@@ -5162,12 +5162,12 @@
        "sha": "f5a563e93e7c"
       }
      },
-     "run_id": "af1b5e571132",
+     "run_id": "46a9de2f2ce0",
      "sources": {}
     }
    ],
-   "receipt_sha": "d62bb62279b5",
-   "reports_confirmed": "2026-12-30T20:41:09",
+   "receipt_sha": "ae96db815f6c",
+   "reports_confirmed": "2026-12-31T06:47:39",
    "rules": {
     "tools/token_fixes.tsv": "b36d0c11ac79"
    },
@@ -5369,7 +5369,7 @@
      "167.5": "9486635f5a43",
      "168.1": "b4dec1ce8995",
      "168.2": "c42365f249b1",
-     "168.3": "1554e1a27844",
+     "168.3": "165de61424cb",
      "168.4": "e835847d2e84",
      "168.5": "2d17a6f45e12",
      "169.1": "41f44ee73751",

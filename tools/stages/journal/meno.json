@@ -3336,11 +3336,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 11214
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "data": {
-    "meno.json": "2afa5fa8e2ea"
+    "meno.json": "27d3caf633ad"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/meno/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3348,18 +3348,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "6df1c84bb14b",
+    "tools/infinitives.py": "56fdaf631ad3",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "d1f9b3ba9b00",
+   "log_sha": "ed4ab5317315",
    "rules": {
     "tools/alt_context.tsv": "6f6e24392f82",
     "tools/hortative.tsv": "c0ffe67e42e3",
     "tools/prep_case_fixes.tsv": "d1e34d6f8c28",
-    "tools/role_fixes.tsv": "42149c53a913",
+    "tools/role_fixes.tsv": "b593393f3b4d",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -4316,7 +4316,7 @@
      "82.1": "0a28ce1303a4",
      "82.2": "f8d979a3da13",
      "82.3": "26befc2cb8be",
-     "82.4": "90401aa59452",
+     "82.4": "caee0fcf863d",
      "82.5": "bd2279a334df",
      "83.1": "56f79f2110d3",
      "83.2": "e4556004d42f",
@@ -4328,7 +4328,7 @@
      "84.3": "e74dbc8d05fd",
      "84.4": "5d54f437545f",
      "84.5": "585358418b40",
-     "85.1": "8cfc7c5dba48",
+     "85.1": "1e42f2e830e2",
      "85.2": "7ca49d48711d",
      "85.3": "1b40d76be53e",
      "85.4": "66eb2b30ba52",
@@ -4352,20 +4352,20 @@
      "89.2": "1ab00240d71f",
      "89.3": "feff36c2da7a",
      "89.4": "b7e1eb13010d",
-     "89.5": "b1705e3f5ca8",
+     "89.5": "8142dc11a198",
      "90.1": "81c837a82ee2",
      "90.2": "97307d4eb580",
      "90.3": "3255fc899f64",
      "90.4": "eb5006489002",
      "90.5": "b890aa274592",
-     "91.1": "ad86bc0c2336",
+     "91.1": "4c80d765f89e",
      "91.2": "fcb04165060a",
      "91.3": "55a5c8cf5b24",
      "91.4": "331012ad4729",
      "91.5": "5d63609f6cdd",
      "92.1": "3470b3ff5140",
-     "92.2": "c77411ce126f",
-     "92.3": "addafe897c17",
+     "92.2": "4cf9b127f41d",
+     "92.3": "1978cfe09158",
      "92.4": "321594200ae4",
      "92.5": "57f27cdec384",
      "93.1": "e865b43e8900",
@@ -5665,21 +5665,21 @@
    "checked": {
     "grammar": 151
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "counts": {
-    "accepted": 249,
+    "accepted": 255,
     "fixed": 21,
-    "found": 270,
+    "found": 276,
     "unresolved": 0
    },
    "data": {
-    "meno.json": "2afa5fa8e2ea"
+    "meno.json": "27d3caf633ad"
    },
-   "date": "2026-12-30",
-   "decisions_sha": "f222782ee5bc",
+   "date": "2026-12-31",
+   "decisions_sha": "4a17d4fa11f9",
    "evidence": "tools/stages/evidence/meno/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "f7d21aecbb9f",
+   "items_sha": "6a864685e3e3",
    "mode": "delta",
    "producers": [
     {
@@ -5699,7 +5699,7 @@
       "meno": {
        "checked": 151,
        "cmd": "python3 tools/detect_grammar.py meno",
-       "date": "2026-12-30",
+       "date": "2026-12-31",
        "exit": 0,
        "expected": 151,
        "key": null,
@@ -5714,12 +5714,12 @@
        "sha": "cc46988cef59"
       }
      },
-     "run_id": "8da0ea172a2e",
+     "run_id": "a97ef3b6ecb4",
      "sources": {}
     }
    ],
-   "receipt_sha": "3dc0fbd4ab29",
-   "reports_confirmed": "2026-12-30T20:41:21",
+   "receipt_sha": "7263155b8498",
+   "reports_confirmed": "2026-12-31T06:47:47",
    "rules": {
     "tools/token_fixes.tsv": "eb03f41529a5"
    },
@@ -5942,7 +5942,7 @@
      "82.1": "0a28ce1303a4",
      "82.2": "f8d979a3da13",
      "82.3": "26befc2cb8be",
-     "82.4": "90401aa59452",
+     "82.4": "caee0fcf863d",
      "82.5": "bd2279a334df",
      "83.1": "56f79f2110d3",
      "83.2": "e4556004d42f",
@@ -5954,7 +5954,7 @@
      "84.3": "e74dbc8d05fd",
      "84.4": "5d54f437545f",
      "84.5": "585358418b40",
-     "85.1": "8cfc7c5dba48",
+     "85.1": "1e42f2e830e2",
      "85.2": "7ca49d48711d",
      "85.3": "1b40d76be53e",
      "85.4": "66eb2b30ba52",
@@ -5978,20 +5978,20 @@
      "89.2": "1ab00240d71f",
      "89.3": "feff36c2da7a",
      "89.4": "b7e1eb13010d",
-     "89.5": "b1705e3f5ca8",
+     "89.5": "8142dc11a198",
      "90.1": "81c837a82ee2",
      "90.2": "97307d4eb580",
      "90.3": "3255fc899f64",
      "90.4": "eb5006489002",
      "90.5": "b890aa274592",
-     "91.1": "ad86bc0c2336",
+     "91.1": "4c80d765f89e",
      "91.2": "fcb04165060a",
      "91.3": "55a5c8cf5b24",
      "91.4": "331012ad4729",
      "91.5": "5d63609f6cdd",
      "92.1": "3470b3ff5140",
-     "92.2": "c77411ce126f",
-     "92.3": "addafe897c17",
+     "92.2": "4cf9b127f41d",
+     "92.3": "1978cfe09158",
      "92.4": "321594200ae4",
      "92.5": "57f27cdec384",
      "93.1": "e865b43e8900",

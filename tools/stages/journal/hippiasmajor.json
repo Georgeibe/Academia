@@ -3107,11 +3107,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 9765
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "data": {
-    "hippiasmajor.json": "aea1ac0f9672"
+    "hippiasmajor.json": "f9729e251e9c"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/hippiasmajor/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3119,18 +3119,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "6df1c84bb14b",
+    "tools/infinitives.py": "56fdaf631ad3",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "9d4be8f175d6",
+   "log_sha": "7e7dcd378eb8",
    "rules": {
     "tools/alt_context.tsv": "ed7f218224da",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "ad3ee1c791cc",
-    "tools/role_fixes.tsv": "e3606b65b897",
+    "tools/role_fixes.tsv": "445251b3ad93",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -3983,7 +3983,7 @@
      "283.1": "f9c4ac821251",
      "283.2": "0fe34b290c21",
      "283.3": "0e12b0332d74",
-     "283.4": "2d9d12dfa685",
+     "283.4": "9690c2a52eca",
      "283.5": "25532a668b6d",
      "284.1": "36a2d4368a91",
      "284.2": "7e4beb6f23f6",
@@ -4000,7 +4000,7 @@
      "286.3": "fd9738422e07",
      "286.4": "285611a80808",
      "286.5": "89a18c064ef6",
-     "287.1": "57637dd1887d",
+     "287.1": "69d2400321f4",
      "287.2": "c1cbdad5cbaa",
      "287.3": "a7a47ad332bf",
      "287.4": "2d93bc11e313",
@@ -4014,11 +4014,11 @@
      "289.2": "8da4b9b726a8",
      "289.3": "09400fd47ad6",
      "289.4": "f165daac17be",
-     "289.5": "ce5d6348de46",
+     "289.5": "3d67f0f22d63",
      "290.1": "865f54420e06",
      "290.2": "69f5b873cca7",
      "290.3": "333791cc64e6",
-     "290.4": "2f2f09fa52a3",
+     "290.4": "db63a1c1429c",
      "290.5": "9d4e0cadd10a",
      "291.1": "0dd98f7419eb",
      "291.2": "9c5e39f86357",
@@ -5322,21 +5322,21 @@
    "checked": {
     "grammar": 119
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "counts": {
-    "accepted": 211,
+    "accepted": 215,
     "fixed": 20,
-    "found": 231,
+    "found": 235,
     "unresolved": 0
    },
    "data": {
-    "hippiasmajor.json": "aea1ac0f9672"
+    "hippiasmajor.json": "f9729e251e9c"
    },
-   "date": "2026-12-30",
-   "decisions_sha": "16ab50a99067",
+   "date": "2026-12-31",
+   "decisions_sha": "90f18ff647b5",
    "evidence": "tools/stages/evidence/hippiasmajor/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "97f90b498865",
+   "items_sha": "38746676ab5a",
    "mode": "delta",
    "producers": [
     {
@@ -5356,7 +5356,7 @@
       "hippiasmajor": {
        "checked": 119,
        "cmd": "python3 tools/detect_grammar.py hippiasmajor",
-       "date": "2026-12-30",
+       "date": "2026-12-31",
        "exit": 0,
        "expected": 119,
        "key": null,
@@ -5371,12 +5371,12 @@
        "sha": "54e25d8628d0"
       }
      },
-     "run_id": "61f3f53c5194",
+     "run_id": "25e211ef4c5c",
      "sources": {}
     }
    ],
-   "receipt_sha": "55c305d5fbde",
-   "reports_confirmed": "2026-12-30T20:41:17",
+   "receipt_sha": "b31bc088086c",
+   "reports_confirmed": "2026-12-31T06:47:45",
    "rules": {
     "tools/token_fixes.tsv": "dfb049fdbca1"
    },
@@ -5515,7 +5515,7 @@
      "283.1": "f9c4ac821251",
      "283.2": "0fe34b290c21",
      "283.3": "0e12b0332d74",
-     "283.4": "2d9d12dfa685",
+     "283.4": "9690c2a52eca",
      "283.5": "25532a668b6d",
      "284.1": "36a2d4368a91",
      "284.2": "7e4beb6f23f6",
@@ -5532,7 +5532,7 @@
      "286.3": "fd9738422e07",
      "286.4": "285611a80808",
      "286.5": "89a18c064ef6",
-     "287.1": "57637dd1887d",
+     "287.1": "69d2400321f4",
      "287.2": "c1cbdad5cbaa",
      "287.3": "a7a47ad332bf",
      "287.4": "2d93bc11e313",
@@ -5546,11 +5546,11 @@
      "289.2": "8da4b9b726a8",
      "289.3": "09400fd47ad6",
      "289.4": "f165daac17be",
-     "289.5": "ce5d6348de46",
+     "289.5": "3d67f0f22d63",
      "290.1": "865f54420e06",
      "290.2": "69f5b873cca7",
      "290.3": "333791cc64e6",
-     "290.4": "2f2f09fa52a3",
+     "290.4": "db63a1c1429c",
      "290.5": "9d4e0cadd10a",
      "291.1": "0dd98f7419eb",
      "291.2": "9c5e39f86357",

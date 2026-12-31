@@ -4134,11 +4134,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 11141
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "data": {
-    "symposium.json": "a58da0a56e18"
+    "symposium.json": "c19b71d29872"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/symposium/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -4146,18 +4146,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "6df1c84bb14b",
+    "tools/infinitives.py": "56fdaf631ad3",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "030b27456e72",
+   "log_sha": "c30ee885789f",
    "rules": {
     "tools/alt_context.tsv": "da18a4043818",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "c2e1e2ee5ce5",
-    "tools/role_fixes.tsv": "2c96e47cb50b",
+    "tools/role_fixes.tsv": "e4f1d0fefa99",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -5270,7 +5270,7 @@
      "1.10": "935538aee37d",
      "1.11": "d59650647105",
      "1.12": "03e37e0b27d6",
-     "1.13": "bf4f82ad7d8f",
+     "1.13": "b8ac9d33eb02",
      "1.14": "234777fcfe4e",
      "1.15": "945844c0526a",
      "1.16": "a77b64a310f6",
@@ -7523,21 +7523,21 @@
    "checked": {
     "grammar": 196
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "counts": {
-    "accepted": 262,
+    "accepted": 263,
     "fixed": 23,
-    "found": 285,
+    "found": 286,
     "unresolved": 0
    },
    "data": {
-    "symposium.json": "a58da0a56e18"
+    "symposium.json": "c19b71d29872"
    },
-   "date": "2026-12-30",
-   "decisions_sha": "00df0ca98f56",
+   "date": "2026-12-31",
+   "decisions_sha": "6fbb395052d6",
    "evidence": "tools/stages/evidence/symposium/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "2955f63251e8",
+   "items_sha": "5695925a764b",
    "mode": "delta",
    "producers": [
     {
@@ -7557,7 +7557,7 @@
       "symposium": {
        "checked": 196,
        "cmd": "python3 tools/detect_grammar.py symposium",
-       "date": "2026-12-30",
+       "date": "2026-12-31",
        "exit": 0,
        "expected": 196,
        "key": null,
@@ -7572,12 +7572,12 @@
        "sha": "339d84118a13"
       }
      },
-     "run_id": "5e9764bd109b",
+     "run_id": "24d435c3f376",
      "sources": {}
     }
    ],
-   "receipt_sha": "a6004c4ecb67",
-   "reports_confirmed": "2026-12-30T20:49:28",
+   "receipt_sha": "0e0a96557b60",
+   "reports_confirmed": "2026-12-31T06:47:55",
    "rules": {
     "tools/token_fixes.tsv": "8eca1502fdd0"
    },
@@ -7785,7 +7785,7 @@
      "1.10": "935538aee37d",
      "1.11": "d59650647105",
      "1.12": "03e37e0b27d6",
-     "1.13": "bf4f82ad7d8f",
+     "1.13": "b8ac9d33eb02",
      "1.14": "234777fcfe4e",
      "1.15": "945844c0526a",
      "1.16": "a77b64a310f6",

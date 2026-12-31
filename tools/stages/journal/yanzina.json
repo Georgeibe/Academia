@@ -1830,11 +1830,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 515
    },
-   "commit": "854d78ae",
+   "commit": "59a12cb2",
    "data": {
-    "yanzina.json": "be76e6da5c76"
+    "yanzina.json": "29c5684b9e8c"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/yanzina/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -1842,13 +1842,13 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "6df1c84bb14b",
+    "tools/infinitives.py": "56fdaf631ad3",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "cc8ba1dd8d4e",
+   "log_sha": "df5cc0b76d4e",
    "rules": {
     "tools/alt_context.tsv": "c7c89df9b9d6",
     "tools/hortative.tsv": "e3b0c44298fc",

@@ -8657,11 +8657,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 1247
    },
-   "commit": "854d78ae",
+   "commit": "59a12cb2",
    "data": {
-    "kuehner.json": "7c3ac1ce8829"
+    "kuehner.json": "ea5f1d27883a"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/kuehner/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -8669,13 +8669,13 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "6df1c84bb14b",
+    "tools/infinitives.py": "56fdaf631ad3",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "e181fcf897f3",
+   "log_sha": "213149d72785",
    "rules": {
     "tools/alt_context.tsv": "ce58ce1de80d",
     "tools/hortative.tsv": "e3b0c44298fc",

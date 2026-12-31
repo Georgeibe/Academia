@@ -6805,11 +6805,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 3708
    },
-   "commit": "a3c705c5",
+   "commit": "59a12cb2",
    "data": {
     "rouse.json": "439620c9f377"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/rouse/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -6817,13 +6817,13 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "6df1c84bb14b",
+    "tools/infinitives.py": "56fdaf631ad3",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "8e093033cf2c",
+   "log_sha": "4cbe9293e826",
    "rules": {
     "tools/alt_context.tsv": "2a1b70cf8473",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -9665,11 +9665,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "data": {
     "rouse.json": "439620c9f377"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/rouse/A11.log",
    "exits": {
     "paradigms": 0,
@@ -9687,7 +9687,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "81a3a94fbcf3",
+   "log_sha": "451ce2e13184",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -13345,7 +13345,7 @@
      "ὕπειμι": "5cc935d99656",
      "ὕπνος": "e75e85c97772",
      "ὕπτιος": "31a641932421",
-     "ὕστατος": "2d4e71a856e8",
+     "ὕστατος": "c536fcb3aaf9",
      "ὕστερος": "caa420846b8e",
      "ὕφασμα": "37ffb2a45e37",
      "ὕψος": "bee970a31760",

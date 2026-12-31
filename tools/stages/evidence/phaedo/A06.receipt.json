@@ -1,10 +1,10 @@
 {
- "commit": "0bd21756",
+ "commit": "59a12cb2",
  "data": {
-  "phaedo.json": "ab032d4d2d14"
+  "phaedo.json": "fc7c6be0e0d6"
  },
- "date": "2026-12-29",
- "items_sha": "e1ddda0cd3f2",
+ "date": "2026-12-31",
+ "items_sha": "0b86151deb93",
  "mode": "delta",
  "producers": [
   {
@@ -24,12 +24,11 @@
     "phaedo": {
      "checked": 22511,
      "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/phaedo.json /tmp/anagnosis_stages/b00cd500f0e3/phaedo/A06/phaedo/morph.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-31",
      "exit": 0,
      "expected": 22511,
-     "key": "c45ee15d0a68",
-     "log_sha": "eca4aa933963",
-     "reused": "disk"
+     "key": "8ce2bf5c581b",
+     "log_sha": "eca4aa933963"
     }
    },
    "program": "tools/morph_check.py",
@@ -37,10 +36,10 @@
    "reports": {
     "phaedo": {
      "path": "/tmp/anagnosis_stages/b00cd500f0e3/phaedo/A06/phaedo/morph.tsv",
-     "sha": "4758518c70b2"
+     "sha": "5c3849ca4177"
     }
    },
-   "run_id": "000d8ffa06f1",
+   "run_id": "9cdfbcd40f72",
    "sources": {
     "morpheus": {
      "sha": "6d7057ed1d8f"
@@ -65,12 +64,11 @@
     "phaedo": {
      "checked": 22511,
      "cmd": "LEMSIX_TEXTS=phaedo LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/phaedo/A06/phaedo/lem.tsv && LEMSIX_TEXTS=phaedo LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/phaedo/A06/phaedo/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/phaedo/A06/phaedo/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/phaedo/A06/phaedo/lem_flagged.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-31",
      "exit": 0,
      "expected": 22511,
-     "key": "5081b96a9fc0",
-     "log_sha": "e7e64b8a5529",
-     "reused": "disk"
+     "key": "8fa64a50cdac",
+     "log_sha": "e578a309f1d1"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -81,7 +79,7 @@
      "sha": "5dd34656e590"
     }
    },
-   "run_id": "000d8ffa06f1",
+   "run_id": "9cdfbcd40f72",
    "sources": {
     "lemming_db": {
      "sha": "f6e8355b6363"
@@ -92,12 +90,12 @@
    }
   }
  ],
- "run_id": "000d8ffa06f1",
+ "run_id": "9cdfbcd40f72",
  "snapshot": {
   "cards": {
    "100.1": "57e8b8e35e00",
    "100.2": "857675508299",
-   "100.3": "e3c3ad308989",
+   "100.3": "48864b95902a",
    "100.4": "e4346377605a",
    "100.5": "975ed1832d12",
    "101.1": "b0c56f29880b",
@@ -110,7 +108,7 @@
    "102.3": "ec7969ae0050",
    "102.4": "566740948ee9",
    "102.5": "a4722ae1a7c0",
-   "103.1": "399e31834f52",
+   "103.1": "45ca125b0897",
    "103.2": "261ce569de90",
    "103.3": "44b64481a6d8",
    "103.4": "be510de39780",
@@ -325,7 +323,7 @@
    "84.5": "7f6ebe430087",
    "85.1": "a8e9e9d06d88",
    "85.2": "ca5c86654c96",
-   "85.3": "03e35ac0ff51",
+   "85.3": "dda4b4f5a915",
    "85.4": "566ed45731b6",
    "85.5": "ddf8c831afb2",
    "86.1": "d89835e41282",

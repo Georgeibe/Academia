@@ -2269,11 +2269,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 6072
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "data": {
-    "euthyphro.json": "ea50ce960fe2"
+    "euthyphro.json": "d019fbc16452"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/euthyphro/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -2281,18 +2281,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "6df1c84bb14b",
+    "tools/infinitives.py": "56fdaf631ad3",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "a78a3eb9f61b",
+   "log_sha": "574af2bd27d7",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "50b491f46fab",
-    "tools/role_fixes.tsv": "89c682a2ae23",
+    "tools/role_fixes.tsv": "93bc68be81ee",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -2890,7 +2890,7 @@
      "12.3": "6d31cb56c491",
      "12.4": "42ab6a6ef16e",
      "12.5": "c755566b0c2d",
-     "13.1": "cb76d8cf3dd1",
+     "13.1": "bf9b605214a7",
      "13.2": "9821ad0a0e6f",
      "13.3": "fbee1b79d840",
      "13.4": "c82639e314ca",
@@ -2927,7 +2927,7 @@
      "5.5": "449060811264",
      "6.1": "0bc2f2a2ac26",
      "6.2": "d43724d7274e",
-     "6.3": "a66bef5fd8cc",
+     "6.3": "33d75301c8ea",
      "6.4": "f56975a4c8f8",
      "6.5": "5099fb2915ec",
      "7.1": "1a8840739911",
@@ -3836,21 +3836,21 @@
    "checked": {
     "grammar": 70
    },
-   "commit": "c56de449",
+   "commit": "59a12cb2",
    "counts": {
-    "accepted": 88,
+    "accepted": 90,
     "fixed": 2,
-    "found": 90,
+    "found": 92,
     "unresolved": 0
    },
    "data": {
-    "euthyphro.json": "ea50ce960fe2"
+    "euthyphro.json": "d019fbc16452"
    },
-   "date": "2026-12-30",
-   "decisions_sha": "25c59d009485",
+   "date": "2026-12-31",
+   "decisions_sha": "feb665a187f0",
    "evidence": "tools/stages/evidence/euthyphro/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "8559882aca53",
+   "items_sha": "9526d5be1eb2",
    "mode": "delta",
    "producers": [
     {
@@ -3870,7 +3870,7 @@
       "euthyphro": {
        "checked": 70,
        "cmd": "python3 tools/detect_grammar.py euthyphro",
-       "date": "2026-12-30",
+       "date": "2026-12-31",
        "exit": 0,
        "expected": 70,
        "key": null,
@@ -3885,12 +3885,12 @@
        "sha": "feb169419155"
       }
      },
-     "run_id": "9d174841bcc6",
+     "run_id": "e3ca3f8ed9f1",
      "sources": {}
     }
    ],
-   "receipt_sha": "7d68b0210ddd",
-   "reports_confirmed": "2026-12-30T20:41:16",
+   "receipt_sha": "c366847f124b",
+   "reports_confirmed": "2026-12-31T06:47:43",
    "rules": {
     "tools/token_fixes.tsv": "3f2e365bc438"
    },
@@ -3983,7 +3983,7 @@
      "12.3": "6d31cb56c491",
      "12.4": "42ab6a6ef16e",
      "12.5": "c755566b0c2d",
-     "13.1": "cb76d8cf3dd1",
+     "13.1": "bf9b605214a7",
      "13.2": "9821ad0a0e6f",
      "13.3": "fbee1b79d840",
      "13.4": "c82639e314ca",
@@ -4020,7 +4020,7 @@
      "5.5": "449060811264",
      "6.1": "0bc2f2a2ac26",
      "6.2": "d43724d7274e",
-     "6.3": "a66bef5fd8cc",
+     "6.3": "33d75301c8ea",
      "6.4": "f56975a4c8f8",
      "6.5": "5099fb2915ec",
      "7.1": "1a8840739911",
