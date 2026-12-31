@@ -6574,9 +6574,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 20438
    },
-   "commit": "c05a1a43",
+   "commit": "accd0c74",
    "data": {
-    "oeconomicus.json": "bad2a8e3c484"
+    "oeconomicus.json": "e5d69bdf8842"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/oeconomicus/A10.log",
@@ -6592,12 +6592,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "2d59bc220357",
+   "log_sha": "4756996a5beb",
    "rules": {
     "tools/alt_context.tsv": "1b4f5660fd3c",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "ec9fe07380d4",
-    "tools/role_fixes.tsv": "c77c733aea53",
+    "tools/role_fixes.tsv": "879026daec6c",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -8255,7 +8255,7 @@
      "1.20": "7686ef527288",
      "1.21": "b80d07d3b3fc",
      "1.22": "6d6d333a4e0b",
-     "1.23": "913023552125",
+     "1.23": "766c9236852e",
      "1.3": "e98b93ea98ca",
      "1.4": "6478875d5e8e",
      "1.5": "94b7bce5e934",
@@ -8272,7 +8272,7 @@
      "10.3": "a38ac4275619",
      "10.4": "1ce9b20d792d",
      "10.5": "ae48d039908c",
-     "10.6": "e14c7a778ecb",
+     "10.6": "08e13071ba63",
      "10.7": "73465f28e66c",
      "10.8": "f1e704f222fe",
      "10.9": "788775ed2690",
@@ -8306,10 +8306,10 @@
      "12.11": "b9b2e4cca442",
      "12.12": "8286e86f8b66",
      "12.13": "0dc4ae716e02",
-     "12.14": "572e80a7ee87",
+     "12.14": "2209442c0132",
      "12.15": "043beceb7cf3",
      "12.16": "bf9484ef4a4c",
-     "12.17": "bc7c3bd42cf4",
+     "12.17": "61e33b5be155",
      "12.18": "00f20b3c71ba",
      "12.19": "fe135dffa5d5",
      "12.2": "bb1e3e678748",
@@ -8339,7 +8339,7 @@
      "14.3": "3313c2ead4f8",
      "14.4": "a4dfa3595024",
      "14.5": "25fcb426a7e6",
-     "14.6": "ada256fc2c0b",
+     "14.6": "913b075cac90",
      "14.7": "3ce6998ae770",
      "14.8": "82243d3f8752",
      "14.9": "e1f90f0bd5de",
@@ -8413,7 +8413,7 @@
      "19.5": "f683c49aba49",
      "19.6": "4440d1812b2b",
      "19.7": "aa1da782bc8b",
-     "19.8": "cb6bff18c960",
+     "19.8": "3fc10dd685a3",
      "19.9": "de12af7cea88",
      "2.1": "d8191f3a1f9e",
      "2.10": "756c4051d70b",
@@ -8488,7 +8488,7 @@
      "3.5": "6b2278c9335c",
      "3.6": "0f79a3fe9b35",
      "3.7": "30148f1186c0",
-     "3.8": "20ce0b35adf1",
+     "3.8": "8949cea8b0d4",
      "3.9": "82490b723b9a",
      "4.1": "f3c3bd468357",
      "4.10": "cc3ee42da1d1",
@@ -8508,7 +8508,7 @@
      "4.23": "c007819587e3",
      "4.24": "07db76ec5235",
      "4.25": "a9c63cd7d0a4",
-     "4.3": "1fddc32f8467",
+     "4.3": "54c5cb969d5b",
      "4.4": "eca0d0f3b7b5",
      "4.5": "7dbdee83b279",
      "4.6": "4c8a61a58e54",
@@ -8615,7 +8615,7 @@
      "8.4": "efb3f996e915",
      "8.5": "c09edb652ab2",
      "8.6": "6d6000b8c1c7",
-     "8.7": "1b955d23bce1",
+     "8.7": "9580719bba3a",
      "8.8": "a971c2cee08b",
      "8.9": "8a798fa5566c",
      "9.1": "6ff2322ea44d",
@@ -8909,7 +8909,7 @@
      "8.1": "4da5d8971f9c",
      "8.10": "2fd12ad3cb0c",
      "8.11": "e311fb733490",
-     "8.13": "7a11bb4ddb29",
+     "8.13": "fde308147683",
      "8.14": "57214c9542c1",
      "8.15": "f85daacaa51b",
      "8.17": "b09392c099a5",
@@ -8956,9 +8956,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c05a1a43",
+   "commit": "accd0c74",
    "data": {
-    "oeconomicus.json": "bad2a8e3c484"
+    "oeconomicus.json": "e5d69bdf8842"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/oeconomicus/A11.log",
@@ -8978,7 +8978,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "14dd3ac74765",
+   "log_sha": "adf60236eb69",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -11394,21 +11394,21 @@
    "checked": {
     "grammar": 397
    },
-   "commit": "c05a1a43",
+   "commit": "accd0c74",
    "counts": {
-    "accepted": 546,
+    "accepted": 555,
     "fixed": 29,
-    "found": 575,
+    "found": 584,
     "unresolved": 0
    },
    "data": {
-    "oeconomicus.json": "bad2a8e3c484"
+    "oeconomicus.json": "e5d69bdf8842"
    },
    "date": "2026-12-31",
-   "decisions_sha": "95d8796fb4b2",
+   "decisions_sha": "05474c4d7f27",
    "evidence": "tools/stages/evidence/oeconomicus/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "381f51ac259c",
+   "items_sha": "7f9b6f9d0d5a",
    "mode": "delta",
    "producers": [
     {
@@ -11443,12 +11443,12 @@
        "sha": "134f141cd514"
       }
      },
-     "run_id": "f69f4381ab5b",
+     "run_id": "4b7c8ff8d4f1",
      "sources": {}
     }
    ],
-   "receipt_sha": "27babfb1bfb4",
-   "reports_confirmed": "2026-12-31T12:44:26",
+   "receipt_sha": "6c7733a5662c",
+   "reports_confirmed": "2026-12-31T17:37:38",
    "rules": {
     "tools/token_fixes.tsv": "54294dd9557b"
    },
@@ -11868,7 +11868,7 @@
      "1.20": "7686ef527288",
      "1.21": "b80d07d3b3fc",
      "1.22": "6d6d333a4e0b",
-     "1.23": "913023552125",
+     "1.23": "766c9236852e",
      "1.3": "e98b93ea98ca",
      "1.4": "6478875d5e8e",
      "1.5": "94b7bce5e934",
@@ -11885,7 +11885,7 @@
      "10.3": "a38ac4275619",
      "10.4": "1ce9b20d792d",
      "10.5": "ae48d039908c",
-     "10.6": "e14c7a778ecb",
+     "10.6": "08e13071ba63",
      "10.7": "73465f28e66c",
      "10.8": "f1e704f222fe",
      "10.9": "788775ed2690",
@@ -11919,10 +11919,10 @@
      "12.11": "b9b2e4cca442",
      "12.12": "8286e86f8b66",
      "12.13": "0dc4ae716e02",
-     "12.14": "572e80a7ee87",
+     "12.14": "2209442c0132",
      "12.15": "043beceb7cf3",
      "12.16": "bf9484ef4a4c",
-     "12.17": "bc7c3bd42cf4",
+     "12.17": "61e33b5be155",
      "12.18": "00f20b3c71ba",
      "12.19": "fe135dffa5d5",
      "12.2": "bb1e3e678748",
@@ -11952,7 +11952,7 @@
      "14.3": "3313c2ead4f8",
      "14.4": "a4dfa3595024",
      "14.5": "25fcb426a7e6",
-     "14.6": "ada256fc2c0b",
+     "14.6": "913b075cac90",
      "14.7": "3ce6998ae770",
      "14.8": "82243d3f8752",
      "14.9": "e1f90f0bd5de",
@@ -12026,7 +12026,7 @@
      "19.5": "f683c49aba49",
      "19.6": "4440d1812b2b",
      "19.7": "aa1da782bc8b",
-     "19.8": "cb6bff18c960",
+     "19.8": "3fc10dd685a3",
      "19.9": "de12af7cea88",
      "2.1": "d8191f3a1f9e",
      "2.10": "756c4051d70b",
@@ -12101,7 +12101,7 @@
      "3.5": "6b2278c9335c",
      "3.6": "0f79a3fe9b35",
      "3.7": "30148f1186c0",
-     "3.8": "20ce0b35adf1",
+     "3.8": "8949cea8b0d4",
      "3.9": "82490b723b9a",
      "4.1": "f3c3bd468357",
      "4.10": "cc3ee42da1d1",
@@ -12121,7 +12121,7 @@
      "4.23": "c007819587e3",
      "4.24": "07db76ec5235",
      "4.25": "a9c63cd7d0a4",
-     "4.3": "1fddc32f8467",
+     "4.3": "54c5cb969d5b",
      "4.4": "eca0d0f3b7b5",
      "4.5": "7dbdee83b279",
      "4.6": "4c8a61a58e54",
@@ -12228,7 +12228,7 @@
      "8.4": "efb3f996e915",
      "8.5": "c09edb652ab2",
      "8.6": "6d6000b8c1c7",
-     "8.7": "1b955d23bce1",
+     "8.7": "9580719bba3a",
      "8.8": "a971c2cee08b",
      "8.9": "8a798fa5566c",
      "9.1": "6ff2322ea44d",

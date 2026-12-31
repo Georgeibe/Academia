@@ -2960,9 +2960,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 9660
    },
-   "commit": "c05a1a43",
+   "commit": "accd0c74",
    "data": {
-    "charmides.json": "b81f496a3c8e"
+    "charmides.json": "9a19fb0da13f"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/charmides/A10.log",
@@ -2978,12 +2978,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "b055da2b2350",
+   "log_sha": "236295af26cb",
    "rules": {
     "tools/alt_context.tsv": "49ce0745ffae",
     "tools/hortative.tsv": "ef90139ff0b2",
     "tools/prep_case_fixes.tsv": "5a9f9bc28a61",
-    "tools/role_fixes.tsv": "9c730067e522",
+    "tools/role_fixes.tsv": "91bcae193d22",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -3805,10 +3805,10 @@
      "157.2": "e0238965f00f",
      "157.3": "817962346eff",
      "157.4": "c896ae7e0317",
-     "157.5": "a2bcbf8aa346",
+     "157.5": "be2042241ea3",
      "158.1": "1488b737d9ed",
      "158.2": "c113759997e9",
-     "158.3": "0fa7cc1cb218",
+     "158.3": "1c74300dcbf5",
      "158.4": "760686a02a4d",
      "158.5": "db5baf03c6ef",
      "159.1": "3f06d416a32b",
@@ -3828,17 +3828,17 @@
      "161.5": "bd3586b1602d",
      "162.1": "53768d29ad7e",
      "162.2": "24a4ca077337",
-     "162.3": "b9fc364fb3e7",
+     "162.3": "d9edb7d7679a",
      "162.4": "2b4ca5186cc0",
      "162.5": "6d752acb961f",
      "163.1": "e4ba580d970c",
-     "163.2": "2267f2692ae7",
+     "163.2": "9c2b5bb1b71c",
      "163.3": "d049b572b518",
      "163.4": "622fb775fc39",
      "163.5": "c9a555bfaf92",
      "164.1": "28d24a7e91ae",
      "164.2": "15289383411d",
-     "164.3": "c1b5886507a0",
+     "164.3": "673b90612e89",
      "164.4": "533d0176d647",
      "164.5": "917cc24c6253",
      "165.1": "5606a5770473",
@@ -3846,8 +3846,8 @@
      "165.3": "444eea3fadd8",
      "165.4": "d707df817a4d",
      "165.5": "198a22ca58d9",
-     "166.1": "72d9b4c36b2e",
-     "166.2": "b0c334228015",
+     "166.1": "dd01dc8c734d",
+     "166.2": "d6bb9f3ce813",
      "166.3": "d4399ad18ecf",
      "166.4": "2d5434058d17",
      "166.5": "09d9e0bb9fce",
@@ -3871,8 +3871,8 @@
      "170.3": "9bedf5b5684e",
      "170.4": "b0d4f06527cc",
      "170.5": "c6f4c26443bc",
-     "171.1": "aab63a97963e",
-     "171.2": "b659beafd32d",
+     "171.1": "5e7a8a0e2f2e",
+     "171.2": "8fdb27e1bf7f",
      "171.3": "f511895c2ef0",
      "171.4": "819476a0133c",
      "171.5": "036677bc4804",
@@ -3886,7 +3886,7 @@
      "173.3": "7c3db9adf5d0",
      "173.4": "9ed8ab4a0c41",
      "173.5": "e267a666a399",
-     "174.1": "bb3b1a7110cc",
+     "174.1": "f5cb9e37715e",
      "174.2": "f857ea907e4a",
      "174.3": "fabf01e83177",
      "174.4": "15ed3f34b214",
@@ -4033,9 +4033,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c05a1a43",
+   "commit": "accd0c74",
    "data": {
-    "charmides.json": "b81f496a3c8e"
+    "charmides.json": "9a19fb0da13f"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/charmides/A11.log",
@@ -4055,7 +4055,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "7c2483f5ead0",
+   "log_sha": "4480c5d69f36",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5113,21 +5113,21 @@
    "checked": {
     "grammar": 118
    },
-   "commit": "c05a1a43",
+   "commit": "accd0c74",
    "counts": {
-    "accepted": 238,
+    "accepted": 248,
     "fixed": 30,
-    "found": 268,
+    "found": 278,
     "unresolved": 0
    },
    "data": {
-    "charmides.json": "b81f496a3c8e"
+    "charmides.json": "9a19fb0da13f"
    },
    "date": "2026-12-31",
-   "decisions_sha": "f1849d7b90dc",
+   "decisions_sha": "295ddc3c8fd9",
    "evidence": "tools/stages/evidence/charmides/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "532bf4cf4236",
+   "items_sha": "ee0e76fca282",
    "mode": "delta",
    "producers": [
     {
@@ -5162,12 +5162,12 @@
        "sha": "f5a563e93e7c"
       }
      },
-     "run_id": "9fdf81f4058a",
+     "run_id": "9a44138e9b43",
      "sources": {}
     }
    ],
-   "receipt_sha": "8d8a3a30b5c7",
-   "reports_confirmed": "2026-12-31T12:23:08",
+   "receipt_sha": "66ebaff30c6c",
+   "reports_confirmed": "2026-12-31T17:37:29",
    "rules": {
     "tools/token_fixes.tsv": "b36d0c11ac79"
    },
@@ -5316,10 +5316,10 @@
      "157.2": "e0238965f00f",
      "157.3": "817962346eff",
      "157.4": "c896ae7e0317",
-     "157.5": "a2bcbf8aa346",
+     "157.5": "be2042241ea3",
      "158.1": "1488b737d9ed",
      "158.2": "c113759997e9",
-     "158.3": "0fa7cc1cb218",
+     "158.3": "1c74300dcbf5",
      "158.4": "760686a02a4d",
      "158.5": "db5baf03c6ef",
      "159.1": "3f06d416a32b",
@@ -5339,17 +5339,17 @@
      "161.5": "bd3586b1602d",
      "162.1": "53768d29ad7e",
      "162.2": "24a4ca077337",
-     "162.3": "b9fc364fb3e7",
+     "162.3": "d9edb7d7679a",
      "162.4": "2b4ca5186cc0",
      "162.5": "6d752acb961f",
      "163.1": "e4ba580d970c",
-     "163.2": "2267f2692ae7",
+     "163.2": "9c2b5bb1b71c",
      "163.3": "d049b572b518",
      "163.4": "622fb775fc39",
      "163.5": "c9a555bfaf92",
      "164.1": "28d24a7e91ae",
      "164.2": "15289383411d",
-     "164.3": "c1b5886507a0",
+     "164.3": "673b90612e89",
      "164.4": "533d0176d647",
      "164.5": "917cc24c6253",
      "165.1": "5606a5770473",
@@ -5357,8 +5357,8 @@
      "165.3": "444eea3fadd8",
      "165.4": "d707df817a4d",
      "165.5": "198a22ca58d9",
-     "166.1": "72d9b4c36b2e",
-     "166.2": "b0c334228015",
+     "166.1": "dd01dc8c734d",
+     "166.2": "d6bb9f3ce813",
      "166.3": "d4399ad18ecf",
      "166.4": "2d5434058d17",
      "166.5": "09d9e0bb9fce",
@@ -5382,8 +5382,8 @@
      "170.3": "9bedf5b5684e",
      "170.4": "b0d4f06527cc",
      "170.5": "c6f4c26443bc",
-     "171.1": "aab63a97963e",
-     "171.2": "b659beafd32d",
+     "171.1": "5e7a8a0e2f2e",
+     "171.2": "8fdb27e1bf7f",
      "171.3": "f511895c2ef0",
      "171.4": "819476a0133c",
      "171.5": "036677bc4804",
@@ -5397,7 +5397,7 @@
      "173.3": "7c3db9adf5d0",
      "173.4": "9ed8ab4a0c41",
      "173.5": "e267a666a399",
-     "174.1": "bb3b1a7110cc",
+     "174.1": "f5cb9e37715e",
      "174.2": "f857ea907e4a",
      "174.3": "fabf01e83177",
      "174.4": "15ed3f34b214",

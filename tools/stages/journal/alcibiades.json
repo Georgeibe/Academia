@@ -3645,9 +3645,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 11976
    },
-   "commit": "c05a1a43",
+   "commit": "accd0c74",
    "data": {
-    "alcibiades.json": "63db49062c21"
+    "alcibiades.json": "35ea13cfc8f6"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/alcibiades/A10.log",
@@ -3668,7 +3668,7 @@
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "b62fd03d39db",
     "tools/prep_case_fixes.tsv": "d6ba13b068d5",
-    "tools/role_fixes.tsv": "cbf7e190dea3",
+    "tools/role_fixes.tsv": "d746a5a6549b",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -4703,7 +4703,7 @@
      "108.5": "ea10e7c41f72",
      "109.1": "d61ef87aa0e9",
      "109.2": "4b994be97e76",
-     "109.3": "aeedb82b68de",
+     "109.3": "3cfa553c4a92",
      "109.4": "7bb90ffc148b",
      "109.5": "336ab40a8ed4",
      "110.1": "fa37e7409292",
@@ -4722,7 +4722,7 @@
      "112.4": "3114a6e80ff6",
      "112.5": "1d30f3cb6b81",
      "113.1": "dcdcf7982be0",
-     "113.2": "6ced6933bd47",
+     "113.2": "30ccaed8b042",
      "113.3": "9a5da92ae8a3",
      "113.4": "7748e385c256",
      "113.5": "885b6d021eed",
@@ -4759,7 +4759,7 @@
      "120.1": "a7fcc7e6a924",
      "120.2": "b3cb7b72ecfd",
      "120.3": "e2fdf1f00520",
-     "120.4": "8f6352bcc9fd",
+     "120.4": "1b53b7e79f41",
      "120.5": "957a5ae44a7e",
      "121.1": "d6caa55b2825",
      "121.2": "af8085ecbf47",
@@ -4804,8 +4804,8 @@
      "129.1": "9acc43c00ace",
      "129.2": "2f69904c6cf7",
      "129.3": "be9ddb209354",
-     "129.4": "cede9344e6b1",
-     "129.5": "3dadd8195df7",
+     "129.4": "13a5fcfbaee6",
+     "129.5": "766fa5ef4545",
      "130.1": "cf7916585bbb",
      "130.2": "7974057fe1f1",
      "130.3": "a070d4984c4e",
@@ -4993,9 +4993,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c05a1a43",
+   "commit": "accd0c74",
    "data": {
-    "alcibiades.json": "63db49062c21"
+    "alcibiades.json": "35ea13cfc8f6"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/alcibiades/A11.log",
@@ -6297,21 +6297,21 @@
    "checked": {
     "grammar": 162
    },
-   "commit": "c05a1a43",
+   "commit": "accd0c74",
    "counts": {
-    "accepted": 269,
+    "accepted": 274,
     "fixed": 11,
-    "found": 280,
+    "found": 285,
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "63db49062c21"
+    "alcibiades.json": "35ea13cfc8f6"
    },
    "date": "2026-12-31",
-   "decisions_sha": "35cbe1e0bb6d",
+   "decisions_sha": "d8e04b317e08",
    "evidence": "tools/stages/evidence/alcibiades/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "d63ed3da72a5",
+   "items_sha": "b00299362b98",
    "mode": "delta",
    "producers": [
     {
@@ -6346,12 +6346,12 @@
        "sha": "4df2c540489e"
       }
      },
-     "run_id": "6e48ad81ebe2",
+     "run_id": "01ef0e26b16d",
      "sources": {}
     }
    ],
-   "receipt_sha": "ee77a1eae0db",
-   "reports_confirmed": "2026-12-31T12:23:06",
+   "receipt_sha": "ceb1c0b8c68d",
+   "reports_confirmed": "2026-12-31T17:37:27",
    "rules": {
     "tools/token_fixes.tsv": "a57479a62582"
    },
@@ -6550,7 +6550,7 @@
      "108.5": "ea10e7c41f72",
      "109.1": "d61ef87aa0e9",
      "109.2": "4b994be97e76",
-     "109.3": "aeedb82b68de",
+     "109.3": "3cfa553c4a92",
      "109.4": "7bb90ffc148b",
      "109.5": "336ab40a8ed4",
      "110.1": "fa37e7409292",
@@ -6569,7 +6569,7 @@
      "112.4": "3114a6e80ff6",
      "112.5": "1d30f3cb6b81",
      "113.1": "dcdcf7982be0",
-     "113.2": "6ced6933bd47",
+     "113.2": "30ccaed8b042",
      "113.3": "9a5da92ae8a3",
      "113.4": "7748e385c256",
      "113.5": "885b6d021eed",
@@ -6606,7 +6606,7 @@
      "120.1": "a7fcc7e6a924",
      "120.2": "b3cb7b72ecfd",
      "120.3": "e2fdf1f00520",
-     "120.4": "8f6352bcc9fd",
+     "120.4": "1b53b7e79f41",
      "120.5": "957a5ae44a7e",
      "121.1": "d6caa55b2825",
      "121.2": "af8085ecbf47",
@@ -6651,8 +6651,8 @@
      "129.1": "9acc43c00ace",
      "129.2": "2f69904c6cf7",
      "129.3": "be9ddb209354",
-     "129.4": "cede9344e6b1",
-     "129.5": "3dadd8195df7",
+     "129.4": "13a5fcfbaee6",
+     "129.5": "766fa5ef4545",
      "130.1": "cf7916585bbb",
      "130.2": "7974057fe1f1",
      "130.3": "a070d4984c4e",

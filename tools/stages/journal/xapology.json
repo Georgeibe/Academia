@@ -1543,9 +1543,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 2497
    },
-   "commit": "c05a1a43",
+   "commit": "accd0c74",
    "data": {
-    "xapology.json": "d8a1bc603930"
+    "xapology.json": "e762952e7766"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/xapology/A10.log",
@@ -1561,12 +1561,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "a39305981c5d",
+   "log_sha": "ca637c23cc09",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "3c6da6b322ac",
-    "tools/role_fixes.tsv": "787ed3ea136f",
+    "tools/role_fixes.tsv": "c5b6c9aba276",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -1901,8 +1901,8 @@
      "1.12": "14a0aaad4501",
      "1.13": "de47f723a813",
      "1.14": "f0a18afbdf1c",
-     "1.15": "543100645b55",
-     "1.16": "731802c9570a",
+     "1.15": "df72143d3e5e",
+     "1.16": "ff09f7e6ec08",
      "1.17": "16e2c065d7c3",
      "1.18": "2f14bcf68af4",
      "1.19": "9475af393e07",
@@ -1983,9 +1983,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c05a1a43",
+   "commit": "accd0c74",
    "data": {
-    "xapology.json": "d8a1bc603930"
+    "xapology.json": "e762952e7766"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/xapology/A11.log",
@@ -2005,7 +2005,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "dc15c037abb1",
+   "log_sha": "7da8683c9bd7",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -2690,21 +2690,21 @@
    "checked": {
     "grammar": 34
    },
-   "commit": "c05a1a43",
+   "commit": "accd0c74",
    "counts": {
-    "accepted": 34,
+    "accepted": 36,
     "fixed": 8,
-    "found": 42,
+    "found": 44,
     "unresolved": 0
    },
    "data": {
-    "xapology.json": "d8a1bc603930"
+    "xapology.json": "e762952e7766"
    },
    "date": "2026-12-31",
-   "decisions_sha": "f106f162ac16",
+   "decisions_sha": "3b9681cc6478",
    "evidence": "tools/stages/evidence/xapology/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "ef083cecfaff",
+   "items_sha": "470456b29172",
    "mode": "delta",
    "producers": [
     {
@@ -2739,12 +2739,12 @@
        "sha": "a29d8cd16bf3"
       }
      },
-     "run_id": "1646f3597852",
+     "run_id": "f3ae3ab0849b",
      "sources": {}
     }
    ],
-   "receipt_sha": "3e5361c77278",
-   "reports_confirmed": "2026-12-31T12:23:25",
+   "receipt_sha": "cd68de6c3b65",
+   "reports_confirmed": "2026-12-31T17:37:45",
    "rules": {
     "tools/token_fixes.tsv": "d9038cf9365c"
    },
@@ -2792,8 +2792,8 @@
      "1.12": "14a0aaad4501",
      "1.13": "de47f723a813",
      "1.14": "f0a18afbdf1c",
-     "1.15": "543100645b55",
-     "1.16": "731802c9570a",
+     "1.15": "df72143d3e5e",
+     "1.16": "ff09f7e6ec08",
      "1.17": "16e2c065d7c3",
      "1.18": "2f14bcf68af4",
      "1.19": "9475af393e07",
