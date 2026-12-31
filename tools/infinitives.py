@@ -21,7 +21,7 @@ def sections(d): return {f'{p[0]}.{s[0]}': (s[2][0] - 1, s[2][1]) for p in d['pa
 def books():
     """{text: (book number, folder of the answers)}, {answer file: hash}"""
     L = [l.rstrip('\n').split('\t') for l in open(BOOKS, encoding='utf8') if l.strip() and l[0] != '#']; return {r[1]: (r[2], r[3]) for r in L if r[0] == 'book'}, {r[1]: r[2] for r in L if r[0] == 'file'}
-COMPLETE = {'anabasis': 7, 'crito': 1, 'euthyphro': 1, 'apology': 1, 'laches': 1, 'ion': 1, 'charmides': 1, 'meno': 1, 'hippiasmajor': 1, 'alcibiades': 1, 'protagoras': 1, 'xapology': 1, 'phaedo': 1, 'gorgias': 1, 'phaedrus': 1, 'psymposium': 1, 'theaetetus': 1, 'sophist': 1, 'statesman': 1}   # works whose infinitives are all done, and the number of their books: the third anchor, for a book gone from the register and from the list at once
+COMPLETE = {'anabasis': 7, 'crito': 1, 'euthyphro': 1, 'apology': 1, 'laches': 1, 'ion': 1, 'charmides': 1, 'meno': 1, 'hippiasmajor': 1, 'alcibiades': 1, 'protagoras': 1, 'xapology': 1, 'phaedo': 1, 'gorgias': 1, 'phaedrus': 1, 'psymposium': 1, 'theaetetus': 1, 'sophist': 1, 'statesman': 1, 'cyropaedia': 8}   # works whose infinitives are all done, and the number of their books: the third anchor, for a book gone from the register and from the list at once
 def required(): return [f'{w}-{k}' if n > 1 else w for w, n in COMPLETE.items() for k in range(1, n + 1)]
 def missing(rows, bk, req=()):
     have = {r[0] for r in rows}; return [('a finished book has no lines in the register', t) for t in bk if t not in have] + [('not in the list of finished books', t) for t in sorted(have - set(bk))] + [('a book of a complete work is gone from the list of finished books', t) for t in req if t not in bk]
@@ -142,13 +142,13 @@ def composition(texts, extra=None, bk=None, kept=None):
     for (t, sec, i), v in A.items():
         d = texts[t]
         for _, c, m, _ in [c for c in d['C'] if c[0] == i and c[1] in ('aci', 'nci')]:
-            has_ = [set(rule(d, v[n][1])) for n in (3, 1, 2) if n in v and c in v[n][0]]; w = lambda js: '' if not js else spot(d, sec, sorted(js)); key = (t, sec, name(d, t, sec, i), c, w(m))
+            has_ = [set(rule(d, v[n][1])) for n in (3, 1, 2) if n in v and c in v[n][0]]; w = lambda js: '' if not js else spot(d, sec, sorted(js)); key = (t, sec, name(d, t, sec, i), c, w(m) or '-')
             if 3 in v and c in v[3][0]: want = has_[0]
             elif len(has_) == 2 and 3 not in v: want = has_[0] if loose(d, has_[0]) == loose(d, has_[1]) else None
             else: continue   # one reader only, or the third refused: the mark itself is the question, not its words
             here = lambda js: {j for j in js if S[t][sec][0] <= j < S[t][sec][1]}; m_ = {j for j in m if d['L'][d['W'][j][1]][0] != 'ἄν'}
             if want is not None and loose(d, want) == loose(d, m_ if want != here(want) else here(m_)): continue   # words of another section count when the readers named any (before the Crito they could not)
-            said = w(want) if want is not None else 'the two readers differ: ' + ' | '.join(map(w, has_))
+            said = (w(want) or '-') if want is not None else 'the two readers differ: ' + ' | '.join(map(w, has_))
             if key in kept and kept[key] == said: used.add(key); continue
             bad.append(('the words of the mark are not those the readers settled', *key[:4], w(m), said))
     return bad + [('an exception of infinitives_words.tsv that nothing needs', *k) for k in kept if k[0] in texts and k not in used]
@@ -271,7 +271,7 @@ def fit(rows, texts):
                     if p.startswith(('conjunction', 'particle')) and W[j][0] != 'ἢ': no('a conjunction or particle among the words', W[j][0])
                     if 'genitive' in p and M[j] not in ('n', S) and j not in predicates(d, m): no('a genitive that depends on the subject is no word of the mark', W[j][0])
                     z = lambda k: tuple(par(k).split(':')[-1].split()[-3:])
-                    if j and j - 1 not in m and lem(j - 1) == 'ὁ' and p.startswith(('noun', 'adjective')) and z(j - 1)[:2] == z(j)[:2] and not par(j + 1).startswith('verb') and not any(q[1] == 'art_inf' and j - 1 in q[2] for q in d['C']): no('the article of a word of the mark is missing', W[j][0])
+                    if j and j - 1 not in m and lem(j - 1) == 'ὁ' and p.startswith(('noun', 'adjective')) and z(j - 1)[:2] == z(j)[:2] and not par(j + 1).startswith('verb') and not (par(j + 1).startswith('adverb') and 'participle' in par(j + 2)) and not any(q[1] == 'art_inf' and j - 1 in q[2] for q in d['C']): no('the article of a word of the mark is missing', W[j][0])
                     if case in p and M[j] in ('o', 's' if c == 'aci' else 'S'): no('the member of a word is not that of the mark', W[j][0], M[j])
                 if c == 'aci' and r[5] == 'acc' and d.get('R') and not any(M[j] == S or par(j).endswith('infinitive') or lem(j) == 'ὁ' and j + 1 not in m or par(j).startswith('adverb') for j in m): no('no word of the mark is a subject', [W[j][0] for j in m])
         s = set(r[3].split('+'))

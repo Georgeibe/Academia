@@ -1,0 +1,9 @@
+# Third reader: participles with verbs of perceiving, knowing, showing (AI review)
+Read BRIEF.md and BRIEF_m.md of this folder for the rule and the classes (V K N A X ?). Your sheet third.md holds the items where two readers differed, or a doubt was left. Items that have "words now" carry the mark perc already; the others have no mark. Either reader, both or none may be right: decide from the whole sentence.
+Conventions, decided meanwhile:
+- The verbal core of the complement has member P. περιορῶ "allow, look on while" + participle, ἐλέγχω, ἀποδείκνυμι, ἀγγέλλω, καταλαμβάνω "find": V. φαίνομαι, τυγχάνω, χαίρω, ἀνέχομαι, παύομαι, λαμβάνω "catch": K, member P, no perc. παρέχομαι + participle "present as": K. An indefinite noun with a participle that only describes it: A. Dative participle after ἔοικα "like one who": N (i).
+- Do not choose between S, o and i for a subject: the present one stands. A bare article with μέν/δέ keeps t. An infinitive as subject keeps P. All these are no fault.
+- Words of the mark: subject (head) with article, agreeing attributes and close apposition; predicate with its agreeing attributes; all coordinated ones. Not: words that stand only in a neighbouring clause as object of another verb, dependent genitives, prepositional phrases, objects, adverbs. If the subject is a phrase without a head (τοὺς ἀμφὶ Χ.), the article.
+One line for each item, in order, 7 fields, tab-separated: `id  class  member  codes  words  governor  ground`
+- codes: `word:code` for words of the construction whose present code is wrong; `-` if none. · words: for V the full list as it should be, in the order of the text (FORM#n counted in the sentence shown if repeated), `-` if none; for the others `-`. · governor: for V the governing word; else `-`. · ground: one short reason, always; with class ? both readings.
+Answer file third.tsv. Open only the briefs and third.md; nothing in a repository, no git. Final message at most five lines.
