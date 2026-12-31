@@ -71,8 +71,12 @@ def answers(bk, texts, extra=()):
                 A.setdefault((f'{f}: two answers of reader {who}', r[0]), {}); continue
             A[k][who] = say
     return A
+def predicates(d, js):
+    """genitives among the words js that are the predicate itself (member n), with article, attributes and apposition in the same case beside them: they belong to an aci or nci (rule of the owner, 31 December 2026); a dependent genitive does not"""
+    R = d.get('R') or ''; par = lambda j: d['P'][d['W'][j][2]][0] if d['W'][j][2] is not None else ''; G = [j for j in js if 'genitive' in par(j)]; end = lambda j: par(j).split('genitive')[-1].split()[:1]
+    head = {j for j in G if R and R[j] == 'n'}; return head | {j for j in G if R and R[j] in 'taP' and any(abs(j - k) < 12 and end(j) == end(k) for k in head)}
 def rule(d, js):
-    """the words of an aci or nci by the rule of EDITORIAL.md: without ἄν, οὐ and μή, prepositional phrases and genitives (a mark of genitives only is left as it is)"""
+    """the words of an aci or nci by the rule of EDITORIAL.md: without ἄν, οὐ and μή, prepositional phrases and dependent genitives; a genitive that is itself the predicate (member n) stays with its article and attributes (rule of the owner, 31 December 2026), and a mark of genitives only is left as it is"""
     par = lambda j: d['P'][d['W'][j][2]][0] if d['W'][j][2] is not None else ''; lem = lambda j: d['L'][d['W'][j][1]][0]; js = sorted(set(js)); out = {j for j in js if lem(j) == 'ἄν'}
     for j in js:
         if not par(j).startswith('preposition'): continue
@@ -81,7 +85,7 @@ def rule(d, js):
             out.add(k); case = lambda n: par(n).split(':')[-1].split()[:1]
             if lem(k) != 'ὁ' and not (par(k).startswith('numeral (indeclinable') or par(k).startswith(('adjective', 'numeral')) and case(k + 1) == case(k) and lem(k + 1) != 'ὁ'): break
             k += 1
-    left = [j for j in js if j not in out and lem(j) not in ('οὐ', 'μή')]; return [j for j in left if 'genitive' not in par(j)] or left
+    left = [j for j in js if j not in out and lem(j) not in ('οὐ', 'μή')]; pred = predicates(d, left); return [j for j in left if 'genitive' not in par(j) or j in pred] or left
 def decisions():
     """{(text, section, infinitive, what, other value, decided value): reason} from tools/stages/infinitives_decisions.tsv; a line without all its seven fields decides nothing"""
     L = [l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools', 'stages', 'infinitives_decisions.tsv'), encoding='utf8') if l.strip() and l[0] != '#']; return {tuple(r[:6]): r[6] for r in L if len(r) == 7 and all(v.strip() for v in r) and len(r[6].strip()) > 9}
@@ -265,7 +269,7 @@ def fit(rows, texts):
                     p = par(j); other = 'nominative' if c == 'aci' else 'accusative'
                     if other in p and lem(j) != 'ὁ': no(f'a word in the {other}', W[j][0])
                     if p.startswith(('conjunction', 'particle')) and W[j][0] != 'ἢ': no('a conjunction or particle among the words', W[j][0])
-                    if 'genitive' in p and M[j] not in ('n', S): no('a genitive that depends on the subject is no word of the mark', W[j][0])
+                    if 'genitive' in p and M[j] not in ('n', S) and j not in predicates(d, m): no('a genitive that depends on the subject is no word of the mark', W[j][0])
                     z = lambda k: tuple(par(k).split(':')[-1].split()[-3:])
                     if j and j - 1 not in m and lem(j - 1) == 'ὁ' and p.startswith(('noun', 'adjective')) and z(j - 1)[:2] == z(j)[:2] and not par(j + 1).startswith('verb') and not any(q[1] == 'art_inf' and j - 1 in q[2] for q in d['C']): no('the article of a word of the mark is missing', W[j][0])
                     if case in p and M[j] in ('o', 's' if c == 'aci' else 'S'): no('the member of a word is not that of the mark', W[j][0], M[j])
@@ -300,7 +304,7 @@ def problems(rows, texts, kept=None):
         if r[7] == 'added' and 'nci' in say and (r[5] not in ('nom', 'nomp') or r[4] != 'O'): bad.append(('nci without the subject of the governing verb', r[:6]))
         if r[7] == 'no mark' and r[5] == 'acc': bad.append(('a subject in the accusative and no mark', r[:6]))
         for c in M:
-            if c[1] == 'aci' and r[5] == 'accp' and not (c[2] and all(d['L'][W[j][1]][0] == 'ὁ' and j + 1 in c[2] and d['L'][W[j + 1][1]][0] == 'αὐτός' or 'accusative' in par(j) and d.get('R', 'P' * len(W))[j] in 'nPad' and ('pronoun' not in par(j) or d['L'][W[j][1]][0] in ('αὐτός', 'οἷος', 'τοιοῦτος') or d['L'][W[j][1]][0] == 'τις' and any(d['L'][W[k][1]][0] in ('ἄλλος', 'ἕτερος') for k in c[2]) or d['L'][W[j][1]][0] == 'ὅστις' and any(d.get('R', '')[k] == 'n' and par(k).startswith('noun') for k in c[2])) and d['L'][W[j][1]][0] != 'ὁ' for j in c[2])): bad.append(('accp: a word of the mark is no agreeing predicate or participle', r[:4], [W[j][0] for j in c[2]]))
+            if c[1] == 'aci' and r[5] == 'accp' and not (c[2] and all(d['L'][W[j][1]][0] == 'ὁ' and j + 1 in c[2] and d['L'][W[j + 1][1]][0] == 'αὐτός' or 'accusative' in par(j) and d.get('R', 'P' * len(W))[j] in 'nPad' and ('pronoun' not in par(j) or d['L'][W[j][1]][0] in ('αὐτός', 'οἷος', 'τοιοῦτος') or d['L'][W[j][1]][0] == 'τις' and any(d['L'][W[k][1]][0] in ('ἄλλος', 'ἕτερος') for k in c[2]) or d['L'][W[j][1]][0] == 'ὅστις' and any(d.get('R', '')[k] == 'n' and par(k).startswith('noun') for k in c[2])) and d['L'][W[j][1]][0] != 'ὁ' for j in c[2] if j not in predicates(d, c[2]))): bad.append(('accp: a word of the mark is no agreeing predicate or participle', r[:4], [W[j][0] for j in c[2]]))
         v = r[10] or (r[8] if r[8].rstrip(' ?') == r[9].rstrip(' ?') else '')   # what the readers settled; another code needs its line in infinitives_decisions.tsv
         now_ = f"{'+'.join(sorted(SHORT.get(q, q) for q in r[3].split('+')))} {r[4]} {r[5]}"   # mark, function and subject, as the answers write them
         if r[7] != 'open' and v and v.removesuffix(' ?') != now_ and not decided(kept, *r[:3], 'code', v, now_): bad.append(('two readers agree, or the third says it, and the line says something else', r[:3], r[4:6], v))
@@ -312,7 +316,7 @@ def problems(rows, texts, kept=None):
         if r[7] == 'no mark' and r[5] == 'accp': bad.append(('a subject shown by an accusative but left out and no mark', r[:6]))
         if r[7] == 'added':
             for c in M:
-                m = [par(j) for j in c[2]]; low = [unicodedata.normalize('NFC', W[j][0]).lower() for j in c[2]]
+                m = [par(j) for j in c[2]]; low = [unicodedata.normalize('NFC', W[j][0]).lower() for j in c[2]]; m = [par(j) for j in c[2] if j not in predicates(d, c[2])]
                 if c[1] == 'aci' and not any('accusative' in p for p in m) or c[1] == 'nci' and any('nominative' not in p and 'infinitive' not in p and not p.startswith(('numeral', 'adverb')) for p in m) or c[1] == 'an_inf' and not set(low) & {'ἄν', 'ἂν', 'κἂν', 'κἄν'} \
                         or c[1] == 'art_inf' and not any(d['L'][W[j][1]][0] == 'ὁ' for j in c[2]): bad.append(('the words of the mark do not fit it', r[:4], low))
     for (t, i), n in seen.items():
