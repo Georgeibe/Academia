@@ -121,7 +121,7 @@ with tempfile.TemporaryDirectory() as tmp:
         with open(os.path.join(tmp, 'tools', 'open_readings.tsv'), 'w', encoding='utf8') as f_: f_.write('\t'.join(v) + '\n')
         old, inf.R = inf.R, tmp; got.append(has(inf.unasked([['crito', '45.4', 'εἶναι', '-', 'O', 'acc', '-', 'open', '', '', '', 'open: ' + 'x' * 30]]), 'not in open_readings')); inf.R = old
 ok('a line of open_readings.tsv counts only with all its nine fields', got == [False, True, True])
-ok('another finished work may join the demand', (inf.COMPLETE.update({'sophist': 1}), inf.required(), inf.COMPLETE.pop('sophist'))[1] == [*(k_ for k_ in inf.required()), 'sophist'])
+ok('another finished work may join the demand', (inf.COMPLETE.update({'statesman': 1}), inf.required(), inf.COMPLETE.pop('statesman'))[1] == [*(k_ for k_ in inf.required()), 'statesman'])
 # the whole way of another work through infinitives_pack.py, without the tree: two texts whose books and sections have the same numbers
 import contextlib, io, infinitives_pack as pk
 OW = ['memorabilia-1', 'cyropaedia-1']
@@ -241,7 +241,7 @@ row5[11:] = ['open: one; or the other']; _, _, _, G5 = cycle(open_=[f'{sid}\tone
 # the rule itself, and the standing comparison of the saved answers with the words of the data
 def words5(t, sec, s_): d = T[t]; a, b = inf.sections(d)[sec]; js = [next(j for j in range(a, b - 1) if [w_[0] for w_ in d['W'][j:j + s_.count(' ') + 1]] == s_.split())]; js = range(js[0], js[0] + s_.count(' ') + 1); return ' '.join(d['W'][j][0] for j in inf.rule(d, js))
 ok('the rule: prepositional phrases and genitives out, articles and attributes in', [words5(*v) for v in (('anabasis-7', '3.46', 'τοὺς εἰς τριάκοντα ἔτη'), ('anabasis-1', '5.8', 'τοὺς περὶ αὐτὸν Πέρσας τοὺς κρατίστους'), ('anabasis-7', '1.20', 'οἱ ἐν τῇ ἀκροπόλει'), ('anabasis-7', '2.22', 'Τήρης ὁ τούτου πρόγονος'))] == ['τοὺς', 'τοὺς Πέρσας τοὺς κρατίστους', 'οἱ', 'Τήρης ὁ πρόγονος'] and words5('crito', '51.5', 'τὸν μὴ πειθόμενον') == 'τὸν πειθόμενον')
-ok('no difference between saved answers and data is left without a decision', inf.composition(T) == []); ok('the finished works', inf.COMPLETE == {'anabasis': 7, 'crito': 1, 'euthyphro': 1, 'apology': 1, 'laches': 1, 'ion': 1, 'charmides': 1, 'meno': 1, 'hippiasmajor': 1, 'alcibiades': 1, 'protagoras': 1, 'xapology': 1, 'phaedo': 1, 'gorgias': 1, 'phaedrus': 1, 'psymposium': 1, 'theaetetus': 1})
+ok('no difference between saved answers and data is left without a decision', inf.composition(T) == []); ok('the finished works', inf.COMPLETE == {'anabasis': 7, 'crito': 1, 'euthyphro': 1, 'apology': 1, 'laches': 1, 'ion': 1, 'charmides': 1, 'meno': 1, 'hippiasmajor': 1, 'alcibiades': 1, 'protagoras': 1, 'xapology': 1, 'phaedo': 1, 'gorgias': 1, 'phaedrus': 1, 'psymposium': 1, 'theaetetus': 1, 'sophist': 1})
 OP_ = [r for r in L if r[0] == 'ion' and r[8] == r[9] and not r[10]][0]; ok('two answers that differ in anything, and no third', has(inf.unasked([r if r[:3] != OP_[:3] else r[:9] + ['- E same'] + r[10:] for r in L]), 'no third answer'))
 ok('a place left in doubt belongs into open_readings.tsv, whatever its status', has(inf.unasked([r if r[:3] != OP_[:3] else r[:8] + [r[8] + ' ?', r[9] + ' ?'] + r[10:] for r in L]), 'in doubt in the register'))
 def cut(t, sec, w, q, out): d = copy.deepcopy(T[t]); i = inf.one(d['W'], *inf.sections(d)[sec], w); c = next(c for c in d['C'] if c[0] == i and c[1] == q); c[2] = [j for j in c[2] if d['W'][j][0] not in out]; return {**T, t: d}
