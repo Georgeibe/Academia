@@ -27,3 +27,5 @@ Only 7 false marks and 3 marks with wrong words could be planted for each reader
 
 ## 3. Audit
 Two independent auditors for every section (6 agents, `tools/stages/infinitives_theaetetus_2`), all 1022 lines read by both. No infinitive without a line, no mark of the wrong kind. Entered: the governing word of 17 infinitives that the readers had named only in the note, 180c ἐπισκοπεῖσθαι (aci in both readings, only its words are open), 13 sentence members, three codes, the governing word at 164d, 172a (twice), 199e open again as on 29 December. Not entered, with the reasons: `decided.tsv` there.
+
+After the audit a control reader too asked for τὸ ὅτου in the words of the mark at 147c χαίρειν (a quoted word with the article, itself the subject): entered, and `tools/infinitives.py` admits a genitive that has the member S. This replaces the line on 147.3 in `decided.tsv`.

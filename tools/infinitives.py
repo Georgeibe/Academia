@@ -265,7 +265,7 @@ def fit(rows, texts):
                     p = par(j); other = 'nominative' if c == 'aci' else 'accusative'
                     if other in p and lem(j) != 'ὁ': no(f'a word in the {other}', W[j][0])
                     if p.startswith(('conjunction', 'particle')) and W[j][0] != 'ἢ': no('a conjunction or particle among the words', W[j][0])
-                    if 'genitive' in p and M[j] != 'n': no('a genitive that depends on the subject is no word of the mark', W[j][0])
+                    if 'genitive' in p and M[j] not in ('n', S): no('a genitive that depends on the subject is no word of the mark', W[j][0])
                     z = lambda k: tuple(par(k).split(':')[-1].split()[-3:])
                     if j and j - 1 not in m and lem(j - 1) == 'ὁ' and p.startswith(('noun', 'adjective')) and z(j - 1)[:2] == z(j)[:2] and not par(j + 1).startswith('verb') and not any(q[1] == 'art_inf' and j - 1 in q[2] for q in d['C']): no('the article of a word of the mark is missing', W[j][0])
                     if case in p and M[j] in ('o', 's' if c == 'aci' else 'S'): no('the member of a word is not that of the mark', W[j][0], M[j])

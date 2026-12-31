@@ -72,5 +72,6 @@ One list for all sessions. Nothing here is begun without the owner's word ("chec
 | 75 | A predicate genitive in the words of the marks aci, nci (τίνων ἔφησθα εἶναι τὸν ἔρωτα) | in the words at Smp. 201a, 207c; left out at Tht. 149e and at Smp. 197a, 205e, 207a and Phd. 85c | the owner: in or out, one rule |
 | 76 | οἴκαδε, δεῦρο: member d (72 places) or i, a (38) | found by the last control readers, 31 December 2026; adverbs of place, so d; four places of Plato’s Symposium entered | a list by program, all texts |
 | 77 | A participle with verbs of perceiving and saying (mark perc): member o (about 570), P (300), a, i | the codes differ without a rule; a control reader, 31 December 2026 | the owner: one rule? |
+| 78 | 70 notes of the last control readers on other cards of the sections they read (Theaetetus, Sophist, Statesman, single ones in Phaedrus, Gorgias, Symposium) | `tools/stages/pending/control_notes_2026-12-31.tsv`, AI review, not entered | the next batch: each one in its sentence, then a control reading |
 
 1–4 in this order by the owner's instruction of 22 December 2026; 5 is a proposal.
