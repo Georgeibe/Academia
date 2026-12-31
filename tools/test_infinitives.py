@@ -121,10 +121,18 @@ with tempfile.TemporaryDirectory() as tmp:
         with open(os.path.join(tmp, 'tools', 'open_readings.tsv'), 'w', encoding='utf8') as f_: f_.write('\t'.join(v) + '\n')
         old, inf.R = inf.R, tmp; got.append(has(inf.unasked([['crito', '45.4', 'εἶναι', '-', 'O', 'acc', '-', 'open', '', '', '', 'open: ' + 'x' * 30]]), 'not in open_readings')); inf.R = old
 ok('a line of open_readings.tsv counts only with all its nine fields', got == [False, True, True])
-ok('another finished work may join the demand', (inf.COMPLETE.update({'parmenides': 1}), inf.required(), inf.COMPLETE.pop('parmenides'))[1] == [*(k_ for k_ in inf.required()), 'parmenides'])
+inf.COMPLETE.pop('parmenides'); rq_ = [*inf.required()]; inf.COMPLETE['parmenides'] = 1; ok('another finished work may join the demand', 'parmenides' not in rq_ and [*inf.required()] == [*rq_, 'parmenides'])   # the last finished work, taken out and joined again
 # the whole way of another work through infinitives_pack.py, without the tree: two texts whose books and sections have the same numbers
 import contextlib, io, infinitives_pack as pk
 OW = ['memorabilia-1', 'cyropaedia-1']
+# the two texts as they stood before they were read: false marks are drawn only for a work whose infinitives are not yet read, so the marks that the reading added (register: added) are taken out for this whole part, as for the Gorgias below (31 December 2026)
+data_ow = inf.data
+def before_reading(t_):
+    d_ = data_ow(t_)
+    if t_ not in OW: return d_
+    S_ = inf.sections(d_); a_ = {(inf.one(d_['W'], *S_[r_[1]], r_[2]), q_) for r_ in L if r_[0] == t_ and r_[7] == 'added' for q_ in r_[3].split('+')}
+    return {**d_, 'C': [c_ for c_ in d_['C'] if (c_[0], c_[1]) not in a_]}
+ok('the state before the reading: marks taken out of both texts', all(len(data_ow(t_)['C']) - len(before_reading(t_)['C']) > 30 for t_ in OW)); inf.data = before_reading
 def run(f, *a):
     with contextlib.redirect_stdout(io.StringIO()) as o: f(*a)
     return o.getvalue()
@@ -188,6 +196,7 @@ with tempfile.TemporaryDirectory() as tmp:
     left = {z[0] for z in inf.problems(rg, D_)}; ok(f'the register takes the new lines; what is left are the older words: {left}', left <= {'the words of the mark do not fit it', 'no such governing word'})
     ok('... and no old mark is left without two readers and a function', all(r[8] and r[9] and '·' not in r[4:6] for r in rg) and not has(inf.fit(rg, D_), 'function or subject not determined'))
     ok('a first book of one work is not taken for that of the other', has(inf.problems([['cyropaedia-1'] + r[1:] if r[0] == 'memorabilia-1' else r for r in rg], D_), 'no such word') and has(inf.missing([r for r in rg if r[0] != 'cyropaedia-1'], {t: (t, 'x') for t in OW}, []), 'no lines'))
+inf.data = data_ow   # the real data again
 # the older marks: words left out in the data, found by the readers, confirmed by the third, corrected (independent audit, 26 December 2026)
 B5 = 'anabasis-5'; REAL = inf.lines, inf.data; X5 = copy.deepcopy(T[B5]); at5 = lambda sec, w: inf.one(X5['W'], *inf.sections(X5)[sec], w)
 def lose(sec, w, q, out):   # one mark of the real data loses words; the item id, the words it should have
