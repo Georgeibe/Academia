@@ -2960,9 +2960,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 9660
    },
-   "commit": "59a12cb2",
+   "commit": "c05a1a43",
    "data": {
-    "charmides.json": "2ae8df116e54"
+    "charmides.json": "b81f496a3c8e"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/charmides/A10.log",
@@ -2972,18 +2972,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "56fdaf631ad3",
+    "tools/infinitives.py": "4376511f13ed",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "2c8147fa5dbe",
+   "log_sha": "b055da2b2350",
    "rules": {
     "tools/alt_context.tsv": "49ce0745ffae",
     "tools/hortative.tsv": "ef90139ff0b2",
     "tools/prep_case_fixes.tsv": "5a9f9bc28a61",
-    "tools/role_fixes.tsv": "ba45add1618a",
+    "tools/role_fixes.tsv": "9c730067e522",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -3786,7 +3786,7 @@
      "153.2": "bee1eb2cc74d",
      "153.3": "57dcfa21a32a",
      "153.4": "dd569712ea01",
-     "154.1": "4ed00013c4b2",
+     "154.1": "0b4088c275b3",
      "154.2": "54108432274a",
      "154.3": "0a031a27bac3",
      "154.4": "08602d51acac",
@@ -3796,7 +3796,7 @@
      "155.3": "47f34b10f648",
      "155.4": "49cfed216695",
      "155.5": "74e68bdebe3c",
-     "156.1": "5e91cc87b785",
+     "156.1": "0ec0658d953e",
      "156.2": "9703184b0f50",
      "156.3": "751f8654b9f6",
      "156.4": "9f8ad19d9b79",
@@ -3852,7 +3852,7 @@
      "166.4": "2d5434058d17",
      "166.5": "09d9e0bb9fce",
      "167.1": "60f8e56a6732",
-     "167.2": "17782b52f224",
+     "167.2": "75b6af946c10",
      "167.3": "5b26665e480e",
      "167.4": "351fb826d80f",
      "167.5": "9486635f5a43",
@@ -3863,7 +3863,7 @@
      "168.5": "2d17a6f45e12",
      "169.1": "41f44ee73751",
      "169.2": "d7090515c108",
-     "169.3": "0a34d95ea021",
+     "169.3": "0b1fac74498c",
      "169.4": "b68f026d72ae",
      "169.5": "79469d1696a7",
      "170.1": "ce271ce5c050",
@@ -3877,7 +3877,7 @@
      "171.4": "819476a0133c",
      "171.5": "036677bc4804",
      "172.1": "a6b984169824",
-     "172.2": "64b1a61b75da",
+     "172.2": "7e458d92a835",
      "172.3": "dabdd6876273",
      "172.4": "21551a08e1f2",
      "172.5": "01696338a428",
@@ -3902,10 +3902,10 @@
      "176.4": "b47a20334e7c"
     },
     "syntax": {
-     "153.2": "9fe3c57347df",
+     "153.2": "f54ed978b45f",
      "153.3": "ad64f06dcd82",
      "153.4": "f8f968153d9f",
-     "154.1": "cfea5fd613ff",
+     "154.1": "d0b93fe65289",
      "154.2": "2874f22f7827",
      "154.3": "38f0e6362ece",
      "154.4": "2746fca8b3ae",
@@ -3981,7 +3981,7 @@
      "168.5": "5d081a69ac05",
      "169.1": "cd75762e319c",
      "169.2": "da489964727e",
-     "169.3": "90a47bab73c0",
+     "169.3": "f33bbff34c4c",
      "169.4": "72a53aa10852",
      "169.5": "4f4dc20ebed2",
      "170.2": "6603fef03e1b",
@@ -3991,7 +3991,7 @@
      "171.3": "eec036231998",
      "171.4": "f7a79eb3b65a",
      "172.1": "0c892074b133",
-     "172.2": "3a7a8cf94fba",
+     "172.2": "7cdc0568e6a8",
      "172.3": "487c4020ec98",
      "172.4": "83d4254383fb",
      "172.5": "fefe1bed75fe",
@@ -4033,11 +4033,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c56de449",
+   "commit": "c05a1a43",
    "data": {
-    "charmides.json": "5065d445082d"
+    "charmides.json": "b81f496a3c8e"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/charmides/A11.log",
    "exits": {
     "paradigms": 0,
@@ -4055,7 +4055,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "643ecba2270a",
+   "log_sha": "7c2483f5ead0",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5113,21 +5113,21 @@
    "checked": {
     "grammar": 118
    },
-   "commit": "59a12cb2",
+   "commit": "c05a1a43",
    "counts": {
-    "accepted": 233,
+    "accepted": 238,
     "fixed": 30,
-    "found": 263,
+    "found": 268,
     "unresolved": 0
    },
    "data": {
-    "charmides.json": "2ae8df116e54"
+    "charmides.json": "b81f496a3c8e"
    },
    "date": "2026-12-31",
-   "decisions_sha": "370e0015d4fe",
+   "decisions_sha": "f1849d7b90dc",
    "evidence": "tools/stages/evidence/charmides/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "00776844f891",
+   "items_sha": "532bf4cf4236",
    "mode": "delta",
    "producers": [
     {
@@ -5162,12 +5162,12 @@
        "sha": "f5a563e93e7c"
       }
      },
-     "run_id": "46a9de2f2ce0",
+     "run_id": "9fdf81f4058a",
      "sources": {}
     }
    ],
-   "receipt_sha": "ae96db815f6c",
-   "reports_confirmed": "2026-12-31T06:47:39",
+   "receipt_sha": "8d8a3a30b5c7",
+   "reports_confirmed": "2026-12-31T12:23:08",
    "rules": {
     "tools/token_fixes.tsv": "b36d0c11ac79"
    },
@@ -5297,7 +5297,7 @@
      "153.2": "bee1eb2cc74d",
      "153.3": "57dcfa21a32a",
      "153.4": "dd569712ea01",
-     "154.1": "4ed00013c4b2",
+     "154.1": "0b4088c275b3",
      "154.2": "54108432274a",
      "154.3": "0a031a27bac3",
      "154.4": "08602d51acac",
@@ -5307,7 +5307,7 @@
      "155.3": "47f34b10f648",
      "155.4": "49cfed216695",
      "155.5": "74e68bdebe3c",
-     "156.1": "5e91cc87b785",
+     "156.1": "0ec0658d953e",
      "156.2": "9703184b0f50",
      "156.3": "751f8654b9f6",
      "156.4": "9f8ad19d9b79",
@@ -5363,7 +5363,7 @@
      "166.4": "2d5434058d17",
      "166.5": "09d9e0bb9fce",
      "167.1": "60f8e56a6732",
-     "167.2": "17782b52f224",
+     "167.2": "75b6af946c10",
      "167.3": "5b26665e480e",
      "167.4": "351fb826d80f",
      "167.5": "9486635f5a43",
@@ -5374,7 +5374,7 @@
      "168.5": "2d17a6f45e12",
      "169.1": "41f44ee73751",
      "169.2": "d7090515c108",
-     "169.3": "0a34d95ea021",
+     "169.3": "0b1fac74498c",
      "169.4": "b68f026d72ae",
      "169.5": "79469d1696a7",
      "170.1": "ce271ce5c050",
@@ -5388,7 +5388,7 @@
      "171.4": "819476a0133c",
      "171.5": "036677bc4804",
      "172.1": "a6b984169824",
-     "172.2": "64b1a61b75da",
+     "172.2": "7e458d92a835",
      "172.3": "dabdd6876273",
      "172.4": "21551a08e1f2",
      "172.5": "01696338a428",

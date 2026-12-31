@@ -2269,9 +2269,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 6072
    },
-   "commit": "59a12cb2",
+   "commit": "c05a1a43",
    "data": {
-    "euthyphro.json": "d019fbc16452"
+    "euthyphro.json": "5b8b1f3b043b"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/euthyphro/A10.log",
@@ -2281,18 +2281,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "56fdaf631ad3",
+    "tools/infinitives.py": "4376511f13ed",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "574af2bd27d7",
+   "log_sha": "ced32a0e721f",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "50b491f46fab",
-    "tools/role_fixes.tsv": "93bc68be81ee",
+    "tools/role_fixes.tsv": "c86ab93ae32b",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -2881,8 +2881,8 @@
      "10.4": "6fcc11bdeb5d",
      "10.5": "aa15958e23fd",
      "11.1": "a402d0e609d0",
-     "11.2": "06a3d0e5a86b",
-     "11.3": "1290c4066542",
+     "11.2": "7da8ab4299ba",
+     "11.3": "08eb1f7251b8",
      "11.4": "ecf302b78938",
      "11.5": "86da435b2819",
      "12.1": "2f414fe48115",
@@ -2926,7 +2926,7 @@
      "5.4": "1bdc1944a39f",
      "5.5": "449060811264",
      "6.1": "0bc2f2a2ac26",
-     "6.2": "d43724d7274e",
+     "6.2": "eb4fd07db097",
      "6.3": "33d75301c8ea",
      "6.4": "f56975a4c8f8",
      "6.5": "5099fb2915ec",
@@ -2950,7 +2950,7 @@
      "10.1": "814caeab678a",
      "10.5": "5f1c364372f7",
      "11.1": "1e696dd348bf",
-     "11.2": "b9854fff4362",
+     "11.2": "9b339aa3f77e",
      "11.3": "52b090893d6d",
      "11.4": "c7711087f1ed",
      "11.5": "6bc620f0c1a7",
@@ -2998,7 +2998,7 @@
      "7.5": "0d6025482c50",
      "8.1": "a50c40f5dd66",
      "8.2": "1a003ff3921f",
-     "8.3": "3a7a853f19bf",
+     "8.3": "57b404ce4a54",
      "8.4": "de39a7d88b43",
      "8.5": "d68713281c03",
      "9.1": "190180bc593f",
@@ -3026,11 +3026,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c56de449",
+   "commit": "c05a1a43",
    "data": {
-    "euthyphro.json": "ea50ce960fe2"
+    "euthyphro.json": "5b8b1f3b043b"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/euthyphro/A11.log",
    "exits": {
     "paradigms": 0,
@@ -3048,7 +3048,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "64e32a65d4b3",
+   "log_sha": "fe1f26911338",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -3836,21 +3836,21 @@
    "checked": {
     "grammar": 70
    },
-   "commit": "59a12cb2",
+   "commit": "c05a1a43",
    "counts": {
-    "accepted": 90,
+    "accepted": 93,
     "fixed": 2,
-    "found": 92,
+    "found": 95,
     "unresolved": 0
    },
    "data": {
-    "euthyphro.json": "d019fbc16452"
+    "euthyphro.json": "5b8b1f3b043b"
    },
    "date": "2026-12-31",
-   "decisions_sha": "feb665a187f0",
+   "decisions_sha": "9873f4d92abb",
    "evidence": "tools/stages/evidence/euthyphro/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "9526d5be1eb2",
+   "items_sha": "a4836669df69",
    "mode": "delta",
    "producers": [
     {
@@ -3885,12 +3885,12 @@
        "sha": "feb169419155"
       }
      },
-     "run_id": "e3ca3f8ed9f1",
+     "run_id": "5b98353b9efe",
      "sources": {}
     }
    ],
-   "receipt_sha": "c366847f124b",
-   "reports_confirmed": "2026-12-31T06:47:43",
+   "receipt_sha": "65000bddf88a",
+   "reports_confirmed": "2026-12-31T12:23:12",
    "rules": {
     "tools/token_fixes.tsv": "3f2e365bc438"
    },
@@ -3974,8 +3974,8 @@
      "10.4": "6fcc11bdeb5d",
      "10.5": "aa15958e23fd",
      "11.1": "a402d0e609d0",
-     "11.2": "06a3d0e5a86b",
-     "11.3": "1290c4066542",
+     "11.2": "7da8ab4299ba",
+     "11.3": "08eb1f7251b8",
      "11.4": "ecf302b78938",
      "11.5": "86da435b2819",
      "12.1": "2f414fe48115",
@@ -4019,7 +4019,7 @@
      "5.4": "1bdc1944a39f",
      "5.5": "449060811264",
      "6.1": "0bc2f2a2ac26",
-     "6.2": "d43724d7274e",
+     "6.2": "eb4fd07db097",
      "6.3": "33d75301c8ea",
      "6.4": "f56975a4c8f8",
      "6.5": "5099fb2915ec",

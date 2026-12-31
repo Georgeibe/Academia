@@ -3951,11 +3951,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 17306
+    "syntax": 17311
    },
-   "commit": "59a12cb2",
+   "commit": "c05a1a43",
    "data": {
-    "parmenides.json": "1a73c6de089a"
+    "parmenides.json": "266140c5dcab"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/parmenides/A10.log",
@@ -3965,18 +3965,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "56fdaf631ad3",
+    "tools/infinitives.py": "4376511f13ed",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "014f88ffcc37",
+   "log_sha": "432634c8ff95",
    "rules": {
     "tools/alt_context.tsv": "c3bf8aadbd4c",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "88e5df5f41b2",
-    "tools/role_fixes.tsv": "feb3a7cf00df",
+    "tools/role_fixes.tsv": "d05c9f065d34",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -4903,11 +4903,11 @@
      "128.4": "aae869a01da8",
      "128.5": "7af1704eaf50",
      "129.1": "c51b10f2598f",
-     "129.2": "5be797b0ae00",
-     "129.3": "fc51796d9d53",
+     "129.2": "4bdceb449310",
+     "129.3": "b41fbf09b4b0",
      "129.4": "e5ceb2647fb8",
      "129.5": "a416be436632",
-     "130.1": "2534a7e4993a",
+     "130.1": "8840dd420ad8",
      "130.2": "9aa2b02f13b2",
      "130.3": "887c3e52b196",
      "130.4": "e66f400a83ae",
@@ -5052,7 +5052,7 @@
      "158.3": "872b4a7b5615",
      "158.4": "4544fa56f9f5",
      "158.5": "7ae63d746a57",
-     "159.1": "d5f91136b043",
+     "159.1": "42d481375cc1",
      "159.2": "5e5b24422efa",
      "159.3": "3598c7bea95d",
      "159.4": "5e5a393083f1",
@@ -5104,11 +5104,11 @@
      "128.4": "941d9d7e48cc",
      "128.5": "0f45f8dab70f",
      "129.1": "36dc589cdc08",
-     "129.2": "4a87f584d350",
-     "129.3": "a20c23b9607c",
+     "129.2": "92b8abb4b1ac",
+     "129.3": "222ca5df72a1",
      "129.4": "5bd5f3a36bdd",
      "129.5": "fe90a3aa4b97",
-     "130.1": "6b1cc05c7b8c",
+     "130.1": "ccaacdaab381",
      "130.2": "604e4bcecc85",
      "130.3": "99d8a8d87890",
      "130.4": "8269587d9006",
@@ -5233,7 +5233,7 @@
      "158.3": "068004f324a8",
      "158.4": "9b6495e93ef6",
      "158.5": "e0d0772aca17",
-     "159.1": "4a02a432cbb1",
+     "159.1": "7d6f9921acf6",
      "159.2": "a1c335bb0a81",
      "159.3": "40c438a5d894",
      "159.4": "3d73561ffc83",
@@ -5289,9 +5289,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "59a12cb2",
+   "commit": "c05a1a43",
    "data": {
-    "parmenides.json": "1a73c6de089a"
+    "parmenides.json": "266140c5dcab"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/parmenides/A11.log",
@@ -5311,7 +5311,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "4ccd3bab6c05",
+   "log_sha": "05a3fd68e4a5",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -6190,7 +6190,7 @@
    "checked": {
     "grammar": 201
    },
-   "commit": "59a12cb2",
+   "commit": "c05a1a43",
    "counts": {
     "accepted": 8,
     "fixed": 0,
@@ -6198,13 +6198,13 @@
     "unresolved": 0
    },
    "data": {
-    "parmenides.json": "1a73c6de089a"
+    "parmenides.json": "266140c5dcab"
    },
    "date": "2026-12-31",
-   "decisions_sha": "1de0c03405cb",
+   "decisions_sha": "038509d27307",
    "evidence": "tools/stages/evidence/parmenides/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "6a957c4ea619",
+   "items_sha": "680024470ef6",
    "mode": "full",
    "producers": [
     {
@@ -6239,12 +6239,12 @@
        "sha": "a75a27bba2c5"
       }
      },
-     "run_id": "13d8f65d36a4",
+     "run_id": "63ae00468c35",
      "sources": {}
     }
    ],
-   "receipt_sha": "c373fb07438c",
-   "reports_confirmed": "2026-12-31T06:47:48",
+   "receipt_sha": "49a929e0608f",
+   "reports_confirmed": "2026-12-31T12:23:17",
    "rules": {
     "tools/token_fixes.tsv": "090d99732815"
    },
@@ -6467,11 +6467,11 @@
      "128.4": "aae869a01da8",
      "128.5": "7af1704eaf50",
      "129.1": "c51b10f2598f",
-     "129.2": "5be797b0ae00",
-     "129.3": "fc51796d9d53",
+     "129.2": "4bdceb449310",
+     "129.3": "b41fbf09b4b0",
      "129.4": "e5ceb2647fb8",
      "129.5": "a416be436632",
-     "130.1": "2534a7e4993a",
+     "130.1": "8840dd420ad8",
      "130.2": "9aa2b02f13b2",
      "130.3": "887c3e52b196",
      "130.4": "e66f400a83ae",
@@ -6616,7 +6616,7 @@
      "158.3": "872b4a7b5615",
      "158.4": "4544fa56f9f5",
      "158.5": "7ae63d746a57",
-     "159.1": "d5f91136b043",
+     "159.1": "42d481375cc1",
      "159.2": "5e5b24422efa",
      "159.3": "3598c7bea95d",
      "159.4": "5e5a393083f1",

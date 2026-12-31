@@ -7821,7 +7821,7 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 1541
    },
-   "commit": "59a12cb2",
+   "commit": "c05a1a43",
    "data": {
     "white.json": "715c035faf48"
    },
@@ -7833,13 +7833,13 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "56fdaf631ad3",
+    "tools/infinitives.py": "4376511f13ed",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "ef7f820deb2f",
+   "log_sha": "0ad19017b7a0",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
@@ -9263,11 +9263,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c56de449",
+   "commit": "c05a1a43",
    "data": {
     "white.json": "715c035faf48"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/white/A11.log",
    "exits": {
     "paradigms": 0,
@@ -9285,7 +9285,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "8a419b3e40a1",
+   "log_sha": "73c497f32d71",
    "rules": {},
    "snapshot": {
     "gov": {

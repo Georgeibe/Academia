@@ -3643,11 +3643,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 11974
+    "syntax": 11976
    },
-   "commit": "59a12cb2",
+   "commit": "c05a1a43",
    "data": {
-    "alcibiades.json": "e35b4bfd5e91"
+    "alcibiades.json": "63db49062c21"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/alcibiades/A10.log",
@@ -3657,18 +3657,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "56fdaf631ad3",
+    "tools/infinitives.py": "4376511f13ed",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "daddae8f4f3b",
+   "log_sha": "af238d34c8b0",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "b62fd03d39db",
     "tools/prep_case_fixes.tsv": "d6ba13b068d5",
-    "tools/role_fixes.tsv": "0425ecab2b88",
+    "tools/role_fixes.tsv": "cbf7e190dea3",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -4679,8 +4679,8 @@
      "104.1": "974eb038be50",
      "104.2": "6b0bc368ebb0",
      "104.3": "4cad4829b719",
-     "104.4": "48dcf15b3e05",
-     "104.5": "1552c4251f1b",
+     "104.4": "df809d50cc85",
+     "104.5": "3d86953d3c5b",
      "105.1": "847734bc9fd2",
      "105.2": "abed1ba53eba",
      "105.3": "28feee710fc1",
@@ -4715,7 +4715,7 @@
      "111.2": "11ead45059cc",
      "111.3": "d5cdfe802dd7",
      "111.4": "c47ecfe2d983",
-     "111.5": "bc609a26db96",
+     "111.5": "b4f0d5c5a67b",
      "112.1": "438c3c339b06",
      "112.2": "b4a04eb68f09",
      "112.3": "adc752c15f4c",
@@ -4760,7 +4760,7 @@
      "120.2": "b3cb7b72ecfd",
      "120.3": "e2fdf1f00520",
      "120.4": "8f6352bcc9fd",
-     "120.5": "5d28e83a6f47",
+     "120.5": "957a5ae44a7e",
      "121.1": "d6caa55b2825",
      "121.2": "af8085ecbf47",
      "121.3": "5c3edc0ae142",
@@ -4844,7 +4844,7 @@
      "104.2": "236df9ac5b6f",
      "104.3": "5dcfd0f953f5",
      "104.4": "f5c0d46994ae",
-     "104.5": "95d0cecad6fb",
+     "104.5": "e82b78b617e8",
      "105.1": "25e37cc5e068",
      "105.2": "fbd2b07a013a",
      "105.3": "5fe1bf866147",
@@ -4901,18 +4901,18 @@
      "117.4": "600fa200f283",
      "117.5": "1c9911a8d3d6",
      "118.2": "1c2aa31f8797",
-     "118.3": "34da687feead",
+     "118.3": "49a919ffbea7",
      "118.5": "2e0a11247368",
      "119.1": "3c05eddff17f",
      "119.2": "cbe9d627acd5",
      "119.3": "ce5d43dc8105",
      "119.4": "1b9ff8f55545",
      "119.5": "b7480f920214",
-     "120.1": "7b82ad7f2fef",
+     "120.1": "a6ea269ec46c",
      "120.2": "8fef8c7aed51",
      "120.3": "183e2c1a1b9f",
      "120.4": "75a97ac17c08",
-     "120.5": "49c3981b1d91",
+     "120.5": "0f4a510a447c",
      "121.2": "94a5bc0bdb75",
      "121.3": "8f43d696894d",
      "121.4": "e271916204bd",
@@ -4944,7 +4944,7 @@
      "128.1": "3bc19f4e73bc",
      "128.4": "507bb1a4db12",
      "128.5": "d4fa6b9f958e",
-     "129.1": "f74bab7b1b17",
+     "129.1": "9397efa6d124",
      "129.2": "242e597a2515",
      "129.3": "07610d6911d8",
      "129.4": "05f2b363d680",
@@ -4993,9 +4993,9 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "59a12cb2",
+   "commit": "c05a1a43",
    "data": {
-    "alcibiades.json": "e35b4bfd5e91"
+    "alcibiades.json": "63db49062c21"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/alcibiades/A11.log",
@@ -6297,21 +6297,21 @@
    "checked": {
     "grammar": 162
    },
-   "commit": "59a12cb2",
+   "commit": "c05a1a43",
    "counts": {
-    "accepted": 265,
+    "accepted": 269,
     "fixed": 11,
-    "found": 276,
+    "found": 280,
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "e35b4bfd5e91"
+    "alcibiades.json": "63db49062c21"
    },
    "date": "2026-12-31",
-   "decisions_sha": "ede79f575001",
+   "decisions_sha": "35cbe1e0bb6d",
    "evidence": "tools/stages/evidence/alcibiades/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "1ec841994fa0",
+   "items_sha": "d63ed3da72a5",
    "mode": "delta",
    "producers": [
     {
@@ -6346,12 +6346,12 @@
        "sha": "4df2c540489e"
       }
      },
-     "run_id": "19653590e008",
+     "run_id": "6e48ad81ebe2",
      "sources": {}
     }
    ],
-   "receipt_sha": "0a8a86a9a542",
-   "reports_confirmed": "2026-12-31T06:47:37",
+   "receipt_sha": "ee77a1eae0db",
+   "reports_confirmed": "2026-12-31T12:23:06",
    "rules": {
     "tools/token_fixes.tsv": "a57479a62582"
    },
@@ -6526,8 +6526,8 @@
      "104.1": "974eb038be50",
      "104.2": "6b0bc368ebb0",
      "104.3": "4cad4829b719",
-     "104.4": "48dcf15b3e05",
-     "104.5": "1552c4251f1b",
+     "104.4": "df809d50cc85",
+     "104.5": "3d86953d3c5b",
      "105.1": "847734bc9fd2",
      "105.2": "abed1ba53eba",
      "105.3": "28feee710fc1",
@@ -6562,7 +6562,7 @@
      "111.2": "11ead45059cc",
      "111.3": "d5cdfe802dd7",
      "111.4": "c47ecfe2d983",
-     "111.5": "bc609a26db96",
+     "111.5": "b4f0d5c5a67b",
      "112.1": "438c3c339b06",
      "112.2": "b4a04eb68f09",
      "112.3": "adc752c15f4c",
@@ -6607,7 +6607,7 @@
      "120.2": "b3cb7b72ecfd",
      "120.3": "e2fdf1f00520",
      "120.4": "8f6352bcc9fd",
-     "120.5": "5d28e83a6f47",
+     "120.5": "957a5ae44a7e",
      "121.1": "d6caa55b2825",
      "121.2": "af8085ecbf47",
      "121.3": "5c3edc0ae142",

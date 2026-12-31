@@ -3334,11 +3334,11 @@
    "checked": {
     "python3 tools/test_alt_forms.py": "whole corpus",
     "python3 tools/test_data.py": "whole corpus",
-    "syntax": 11214
+    "syntax": 11215
    },
-   "commit": "59a12cb2",
+   "commit": "c05a1a43",
    "data": {
-    "meno.json": "27d3caf633ad"
+    "meno.json": "ef11985165c5"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/meno/A10.log",
@@ -3348,18 +3348,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "56fdaf631ad3",
+    "tools/infinitives.py": "4376511f13ed",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "ed4ab5317315",
+   "log_sha": "6bf178722526",
    "rules": {
     "tools/alt_context.tsv": "6f6e24392f82",
     "tools/hortative.tsv": "c0ffe67e42e3",
     "tools/prep_case_fixes.tsv": "d1e34d6f8c28",
-    "tools/role_fixes.tsv": "b593393f3b4d",
+    "tools/role_fixes.tsv": "6ca3ef5191f6",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -3856,6 +3856,7 @@
      "προσεῖναι": "6640884ac9ba",
      "προσομολογῇ": "f5759d0a8b9d",
      "προτέρων": "5ec5c0050010",
+     "προύργου": "a209380b2266",
      "πρότερον": "23dbca004a95",
      "πρᾶγμα": "b92ca9ae1106",
      "πρῶτον": "ddcfaca0bdeb",
@@ -4266,7 +4267,7 @@
      "72.1": "aaba19bb0b66",
      "72.2": "d2c241268ecc",
      "72.3": "9f759941a9b2",
-     "72.4": "800997126f03",
+     "72.4": "302fd51c01fc",
      "72.5": "e77bb6c215b3",
      "73.1": "d6c153fab57a",
      "73.2": "2e87d1c066fb",
@@ -4322,11 +4323,11 @@
      "83.2": "e4556004d42f",
      "83.3": "b34adf25b7d4",
      "83.4": "0930219c381b",
-     "83.5": "9a2c70251b19",
+     "83.5": "00ee9843992a",
      "84.1": "c76be0417d36",
      "84.2": "71782a380133",
      "84.3": "e74dbc8d05fd",
-     "84.4": "5d54f437545f",
+     "84.4": "0aac0d44c351",
      "84.5": "585358418b40",
      "85.1": "1e42f2e830e2",
      "85.2": "7ca49d48711d",
@@ -4401,7 +4402,7 @@
      "99.1": "765c0e415f55",
      "99.2": "8f44906811da",
      "99.3": "7995f609d0ae",
-     "99.4": "3f6b2c82d49e",
+     "99.4": "a9985e2ae7c5",
      "99.5": "bff73cbdf0a5"
     },
     "syntax": {
@@ -4426,7 +4427,7 @@
      "74.2": "aa0a29e9466f",
      "74.3": "0dc15ab198ba",
      "74.4": "bb585871ce51",
-     "74.5": "c8a4a8bca235",
+     "74.5": "8d120b666c22",
      "75.1": "e0349e11e3fb",
      "75.2": "f9b699bccff4",
      "75.3": "540fe22a65ec",
@@ -4467,11 +4468,11 @@
      "83.1": "a79b61c33379",
      "83.2": "29120e283cea",
      "83.4": "f9b014ce5843",
-     "83.5": "95ae1025d4ee",
+     "83.5": "c33d0c4f4a96",
      "84.1": "fa8bf7577d9e",
      "84.2": "7f18f43d5111",
      "84.3": "7c9156f7c9b9",
-     "84.4": "894a0e9c9203",
+     "84.4": "a105445ab2cd",
      "84.5": "25855c9abe5f",
      "85.1": "ae99db067c00",
      "85.2": "84b6ad0558ca",
@@ -4501,7 +4502,7 @@
      "91.1": "32ebe34397d0",
      "91.2": "04c8fbe2988d",
      "91.3": "0d119108c94a",
-     "91.4": "6ed68ca8d8f2",
+     "91.4": "29a038db2b7b",
      "91.5": "3eed04b78a52",
      "92.1": "6e4ef9d7eeca",
      "92.2": "101960a80f0a",
@@ -4560,11 +4561,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c56de449",
+   "commit": "c05a1a43",
    "data": {
-    "meno.json": "2afa5fa8e2ea"
+    "meno.json": "ef11985165c5"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/meno/A11.log",
    "exits": {
     "paradigms": 0,
@@ -4582,7 +4583,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "6d7912e2acc5",
+   "log_sha": "8badb01b5f61",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5665,21 +5666,21 @@
    "checked": {
     "grammar": 151
    },
-   "commit": "59a12cb2",
+   "commit": "c05a1a43",
    "counts": {
-    "accepted": 255,
+    "accepted": 259,
     "fixed": 21,
-    "found": 276,
+    "found": 280,
     "unresolved": 0
    },
    "data": {
-    "meno.json": "27d3caf633ad"
+    "meno.json": "ef11985165c5"
    },
    "date": "2026-12-31",
-   "decisions_sha": "4a17d4fa11f9",
+   "decisions_sha": "02e041440742",
    "evidence": "tools/stages/evidence/meno/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "6a864685e3e3",
+   "items_sha": "5b5112d5e71b",
    "mode": "delta",
    "producers": [
     {
@@ -5714,12 +5715,12 @@
        "sha": "cc46988cef59"
       }
      },
-     "run_id": "a97ef3b6ecb4",
+     "run_id": "03af37024933",
      "sources": {}
     }
    ],
-   "receipt_sha": "7263155b8498",
-   "reports_confirmed": "2026-12-31T06:47:47",
+   "receipt_sha": "df0a6412c546",
+   "reports_confirmed": "2026-12-31T12:23:16",
    "rules": {
     "tools/token_fixes.tsv": "eb03f41529a5"
    },
@@ -5892,7 +5893,7 @@
      "72.1": "aaba19bb0b66",
      "72.2": "d2c241268ecc",
      "72.3": "9f759941a9b2",
-     "72.4": "800997126f03",
+     "72.4": "302fd51c01fc",
      "72.5": "e77bb6c215b3",
      "73.1": "d6c153fab57a",
      "73.2": "2e87d1c066fb",
@@ -5948,11 +5949,11 @@
      "83.2": "e4556004d42f",
      "83.3": "b34adf25b7d4",
      "83.4": "0930219c381b",
-     "83.5": "9a2c70251b19",
+     "83.5": "00ee9843992a",
      "84.1": "c76be0417d36",
      "84.2": "71782a380133",
      "84.3": "e74dbc8d05fd",
-     "84.4": "5d54f437545f",
+     "84.4": "0aac0d44c351",
      "84.5": "585358418b40",
      "85.1": "1e42f2e830e2",
      "85.2": "7ca49d48711d",
@@ -6027,7 +6028,7 @@
      "99.1": "765c0e415f55",
      "99.2": "8f44906811da",
      "99.3": "7995f609d0ae",
-     "99.4": "3f6b2c82d49e",
+     "99.4": "a9985e2ae7c5",
      "99.5": "bff73cbdf0a5"
     }
    },

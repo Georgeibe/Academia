@@ -3107,9 +3107,9 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 9765
    },
-   "commit": "59a12cb2",
+   "commit": "c05a1a43",
    "data": {
-    "hippiasmajor.json": "f9729e251e9c"
+    "hippiasmajor.json": "580e5671998e"
    },
    "date": "2026-12-31",
    "evidence": "tools/stages/evidence/hippiasmajor/A10.log",
@@ -3119,18 +3119,18 @@
     "syntax": 0
    },
    "imports": {
-    "tools/infinitives.py": "56fdaf631ad3",
+    "tools/infinitives.py": "4376511f13ed",
     "tools/mark_fixes.py": "3a4a265f6225",
     "tools/mixed_script.py": "c517bc520d0b",
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "7e7dcd378eb8",
+   "log_sha": "49b0053e3357",
    "rules": {
     "tools/alt_context.tsv": "ed7f218224da",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "ad3ee1c791cc",
-    "tools/role_fixes.tsv": "445251b3ad93",
+    "tools/role_fixes.tsv": "fe03b08a0250",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -3976,7 +3976,7 @@
      "281.3": "8ceade7aee6c",
      "281.4": "7749ccb413db",
      "282.1": "16ce2e48ef8a",
-     "282.2": "efd780e27500",
+     "282.2": "e1d87216aaa0",
      "282.3": "80d493b9d7de",
      "282.4": "460346c9e5dd",
      "282.5": "4ee01dc36cad",
@@ -3990,7 +3990,7 @@
      "284.3": "1ba840164659",
      "284.4": "08044a096b96",
      "284.5": "dd636b5868ef",
-     "285.1": "7a15b0cc8db4",
+     "285.1": "8fce04884e51",
      "285.2": "cc50e5635958",
      "285.3": "1a79a72d707b",
      "285.4": "15e187797b3a",
@@ -4037,7 +4037,7 @@
      "293.5": "f183948c9e30",
      "294.1": "9f7283e05b6d",
      "294.2": "601047b47092",
-     "294.3": "a368778623b9",
+     "294.3": "cef7e085f69d",
      "294.4": "9a86220c6eba",
      "294.5": "a444fc30d742",
      "295.1": "617d5461c006",
@@ -4084,7 +4084,7 @@
      "303.2": "2c89a53f67ae",
      "303.3": "daa73adc51b4",
      "303.4": "759cbce26b88",
-     "303.5": "4d234a57f172",
+     "303.5": "a50e0e18e917",
      "304.1": "22d1e4e7836d",
      "304.2": "20bdc0a4720c",
      "304.3": "27a92076d141",
@@ -4185,7 +4185,7 @@
      "302.4": "b8a4b3429b70",
      "302.5": "f7df178866e3",
      "303.1": "30298fe119c1",
-     "303.2": "27c434cc7fb3",
+     "303.2": "1f23d3d3c331",
      "303.3": "d7d8c541dbc1",
      "303.4": "038f40366758",
      "303.5": "0db57d84bda0",
@@ -4215,11 +4215,11 @@
     "python3 tools/verbs/apply_hand.py --check": "whole corpus",
     "python3 tools/verbs/test_gen.py": "whole corpus"
    },
-   "commit": "c56de449",
+   "commit": "c05a1a43",
    "data": {
-    "hippiasmajor.json": "aea1ac0f9672"
+    "hippiasmajor.json": "580e5671998e"
    },
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "evidence": "tools/stages/evidence/hippiasmajor/A11.log",
    "exits": {
     "paradigms": 0,
@@ -4237,7 +4237,7 @@
     "tools/verbs/variants.py": "bfda92a7888c",
     "tools/verbs/wseeds.py": "f4df50315875"
    },
-   "log_sha": "ac057488f0cb",
+   "log_sha": "5c0feac2c3e1",
    "rules": {},
    "snapshot": {
     "gov": {
@@ -5322,21 +5322,21 @@
    "checked": {
     "grammar": 119
    },
-   "commit": "59a12cb2",
+   "commit": "c05a1a43",
    "counts": {
-    "accepted": 215,
+    "accepted": 219,
     "fixed": 20,
-    "found": 235,
+    "found": 239,
     "unresolved": 0
    },
    "data": {
-    "hippiasmajor.json": "f9729e251e9c"
+    "hippiasmajor.json": "580e5671998e"
    },
    "date": "2026-12-31",
-   "decisions_sha": "90f18ff647b5",
+   "decisions_sha": "1a88adb2703e",
    "evidence": "tools/stages/evidence/hippiasmajor/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "38746676ab5a",
+   "items_sha": "aa7ba8f0dd25",
    "mode": "delta",
    "producers": [
     {
@@ -5371,12 +5371,12 @@
        "sha": "54e25d8628d0"
       }
      },
-     "run_id": "25e211ef4c5c",
+     "run_id": "759f27aa23e7",
      "sources": {}
     }
    ],
-   "receipt_sha": "b31bc088086c",
-   "reports_confirmed": "2026-12-31T06:47:45",
+   "receipt_sha": "0873c00f4444",
+   "reports_confirmed": "2026-12-31T12:23:13",
    "rules": {
     "tools/token_fixes.tsv": "dfb049fdbca1"
    },
@@ -5508,7 +5508,7 @@
      "281.3": "8ceade7aee6c",
      "281.4": "7749ccb413db",
      "282.1": "16ce2e48ef8a",
-     "282.2": "efd780e27500",
+     "282.2": "e1d87216aaa0",
      "282.3": "80d493b9d7de",
      "282.4": "460346c9e5dd",
      "282.5": "4ee01dc36cad",
@@ -5522,7 +5522,7 @@
      "284.3": "1ba840164659",
      "284.4": "08044a096b96",
      "284.5": "dd636b5868ef",
-     "285.1": "7a15b0cc8db4",
+     "285.1": "8fce04884e51",
      "285.2": "cc50e5635958",
      "285.3": "1a79a72d707b",
      "285.4": "15e187797b3a",
@@ -5569,7 +5569,7 @@
      "293.5": "f183948c9e30",
      "294.1": "9f7283e05b6d",
      "294.2": "601047b47092",
-     "294.3": "a368778623b9",
+     "294.3": "cef7e085f69d",
      "294.4": "9a86220c6eba",
      "294.5": "a444fc30d742",
      "295.1": "617d5461c006",
@@ -5616,7 +5616,7 @@
      "303.2": "2c89a53f67ae",
      "303.3": "daa73adc51b4",
      "303.4": "759cbce26b88",
-     "303.5": "4d234a57f172",
+     "303.5": "a50e0e18e917",
      "304.1": "22d1e4e7836d",
      "304.2": "20bdc0a4720c",
      "304.3": "27a92076d141",

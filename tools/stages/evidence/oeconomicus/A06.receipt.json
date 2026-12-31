@@ -1,10 +1,10 @@
 {
- "commit": "fd9abad8",
+ "commit": "c05a1a43",
  "data": {
-  "oeconomicus.json": "85d9b2f58149"
+  "oeconomicus.json": "bad2a8e3c484"
  },
- "date": "2026-12-29",
- "items_sha": "bcedcde88ad9",
+ "date": "2026-12-31",
+ "items_sha": "a236d19792a9",
  "mode": "delta",
  "producers": [
   {
@@ -24,10 +24,10 @@
     "oeconomicus": {
      "checked": 17949,
      "cmd": "MORPHEUS=/home/claude/morpheus python3 tools/morph_check.py data/oeconomicus.json /tmp/anagnosis_stages/b00cd500f0e3/oeconomicus/A06/oeconomicus/morph.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-31",
      "exit": 0,
      "expected": 17949,
-     "key": "9464d4c5cc79",
+     "key": "16534ad8deaf",
      "log_sha": "f12e29c79dde"
     }
    },
@@ -39,7 +39,7 @@
      "sha": "d16cfea921a0"
     }
    },
-   "run_id": "d481a1a399ea",
+   "run_id": "f98f31cf11e1",
    "sources": {
     "morpheus": {
      "sha": "6d7057ed1d8f"
@@ -64,11 +64,11 @@
     "oeconomicus": {
      "checked": 17949,
      "cmd": "LEMSIX_TEXTS=oeconomicus LEMDB=/tmp/ev/lemdb/lemmatizer.sqlite MORPHEUS=/home/claude/morpheus python3 tools/eval/lemming_six.py /tmp/anagnosis_stages/b00cd500f0e3/oeconomicus/A06/oeconomicus/lem.tsv && LEMSIX_TEXTS=oeconomicus LEMSIX_COVERAGE=/tmp/anagnosis_stages/b00cd500f0e3/oeconomicus/A06/oeconomicus/lem_coverage.tsv python3 tools/eval/lemming_six_flag.py /tmp/anagnosis_stages/b00cd500f0e3/oeconomicus/A06/oeconomicus/lem.tsv /tmp/anagnosis_stages/b00cd500f0e3/oeconomicus/A06/oeconomicus/lem_flagged.tsv",
-     "date": "2026-12-29",
+     "date": "2026-12-31",
      "exit": 0,
      "expected": 17949,
-     "key": "59268a933d9e",
-     "log_sha": "acf13c24b47b"
+     "key": "860059f719d9",
+     "log_sha": "1c96f47707ec"
     }
    },
    "program": "tools/eval/lemming_six.py",
@@ -79,7 +79,7 @@
      "sha": "5b89b74551bd"
     }
    },
-   "run_id": "d481a1a399ea",
+   "run_id": "f98f31cf11e1",
    "sources": {
     "lemming_db": {
      "sha": "f6e8355b6363"
@@ -90,7 +90,7 @@
    }
   }
  ],
- "run_id": "d481a1a399ea",
+ "run_id": "f98f31cf11e1",
  "snapshot": {
   "cards": {
    "1.1": "75e7efd3a421",
@@ -391,7 +391,7 @@
    "6.1": "2c6aefa7d50f",
    "6.10": "577e13f603a7",
    "6.11": "ba262e7b875f",
-   "6.12": "4d5a257e3965",
+   "6.12": "58c6f41fba8b",
    "6.13": "b149ac05a25a",
    "6.14": "91eab1003752",
    "6.15": "cfa78fa43afd",
