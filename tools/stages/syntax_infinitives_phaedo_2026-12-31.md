@@ -22,3 +22,6 @@ Two independent auditors for every section (6 agents, `tools/stages/infinitives_
 
 ## 4. Waiting
 ὁ, ἡ, τό with μέν, δέ standing for a noun keep the article until the class is changed in all texts (TODO.md, row 54): in this dialogue the auditors name 71d, 93b–c, 108a, 109d, 110c.
+
+## Correction of the numbers (31 December 2026, later)
+Counted again from the data and the register at commit c63362db with `tools/infinitives_sum.py` (`tools/stages/infinitives_totals_2026-12-31.md`). Added 269, open 21, not 268 and 22: 84d λεχθῆναι was open without a mark when this report was written; a control reader then showed that ἄν belongs to the infinitive in both readings, so it has the mark of ἄν now and only nci stays open. Marks that stood before and have other words or another governing word: 37; the number in section 1 came from the logs of the entering program. The table above is left as it was written.

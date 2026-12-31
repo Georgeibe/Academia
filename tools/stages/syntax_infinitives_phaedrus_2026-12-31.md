@@ -25,3 +25,6 @@ The controls of the last two kinds are few: only 7 false marks and 2 marks with 
 
 ## 3. Audit
 Two independent auditors for every section (6 agents, `tools/stages/infinitives_phaedrus_2`), all 693 lines read by both. No infinitive without a line, no mark certainly wrong. Entered: 12 sentence members, two cards, the governing word of 272e, two places changed from certain to open (241d, 247c), four more with a second reading noted (254c, 260d, 267a, 269a). A term after ἤ "than" is no word of the mark (228d, 232d, 234d, 242b). Not entered, with the reasons: `decided.tsv` there.
+
+## Correction of the numbers (31 December 2026, later)
+Counted again from the data and the register at commit c63362db with `tools/infinitives_sum.py` (`tools/stages/infinitives_totals_2026-12-31.md`). Marks that stood before and have other words or another governing word: 15; the number in section 1 came from the logs of the entering program. The table above is left as it was written.

@@ -28,3 +28,6 @@ Not held: the marks at 470b and 505c counted as true proved wrong and are out no
 
 ## 3. Audit
 Two independent auditors for every section (6 agents, `tools/stages/infinitives_gorgias_2`), all 1272 lines read by both. No infinitive without a line, no mark certainly wrong. Entered: words of five marks (488b, 499e, 500e, 510b, 523e), 21 sentence members, five places changed from certain to open (470a, 480c, 488e, 489a, 489b), six more with a second reading noted. Not entered, with the reasons: `decided.tsv` there.
+
+## Correction of the numbers (31 December 2026, later)
+Counted again from the data and the register at commit c63362db with `tools/infinitives_sum.py` (`tools/stages/infinitives_totals_2026-12-31.md`). Marks that stood before and have other words or another governing word: 53; the number in section 1 came from the logs of the entering program. The table above is left as it was written.

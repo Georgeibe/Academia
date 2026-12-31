@@ -27,3 +27,6 @@ Only 2 false marks and one mark with wrong words could be planted for each reade
 
 ## 3. Audit
 Two independent auditors for every section (6 agents, `tools/stages/infinitives_statesman_2`), all 560 lines read by both. No infinitive without a line in the sections given. Entered: 16 sentence members, the words of two marks (275d, 301d), four governing words, two codes, 286e μεθιέναι open instead of taken out, nine second readings. Not entered, with the reasons: `decided.tsv` there.
+
+## Correction of the numbers (31 December 2026, later)
+Counted again from the data and the register at commit c63362db with `tools/infinitives_sum.py` (`tools/stages/infinitives_totals_2026-12-31.md`). Marks that stood before and have other words or another governing word: 37; the number in section 1 came from the logs of the entering program. The table above is left as it was written.

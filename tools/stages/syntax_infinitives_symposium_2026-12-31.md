@@ -28,3 +28,6 @@ Only 9 false marks and one mark with wrong words could be planted: these two con
 
 ## 3. Audit
 Two independent auditors for every section (6 agents, `tools/stages/infinitives_psymposium_2`), all 897 lines read by both. No infinitive without a line, no mark certainly wrong. Entered: 13 sentence members, one card, the governing word of 175d ῥεῖν, six places changed from certain to open (177b, 186d, 190e, 199d, 214c, 215c). Not entered, with the reasons: `decided.tsv` there.
+
+## Correction of the numbers (31 December 2026, later)
+Counted again from the data and the register at commit c63362db with `tools/infinitives_sum.py` (`tools/stages/infinitives_totals_2026-12-31.md`). Marks that stood before and have other words or another governing word: 25; the number in section 1 came from the logs of the entering program. The table above is left as it was written.

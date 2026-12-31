@@ -27,3 +27,6 @@ Only 4 false marks and one mark with wrong words could be planted for each reade
 
 ## 3. Audit
 Two independent auditors for every section (6 agents, `tools/stages/infinitives_sophist_2`), all 654 lines read by both. No infinitive without a line in the sections given. Entered: 17 sentence members, one card (254c τά, accusative), the words of three marks (242e, 249a, 259d), ten second readings. Not entered, with the reasons: `decided.tsv` there.
+
+## Correction of the numbers (31 December 2026, later)
+Counted again from the data and the register at commit c63362db with `tools/infinitives_sum.py` (`tools/stages/infinitives_totals_2026-12-31.md`). Marks that stood before and have other words or another governing word: 55; the number in section 1 came from the logs of the entering program. The table above is left as it was written.
