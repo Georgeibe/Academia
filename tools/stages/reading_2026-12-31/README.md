@@ -5,3 +5,5 @@ Rules of the owner of that day; sheets, answers of the readers apart, answers of
 - `perc/`: participles with verbs of perceiving, knowing, showing. `pilot.md` 70 of the 954 marks (each verb, case, old member), then `q1`–`q3` the other 884, two readers each; `m.md` 341 participles near such a verb without a mark, two readers; `third.md` the 70 places where they differed or doubted. After the pilot the brief was made clearer in two points: S, o, i at the subject are not chosen anew; which words a mark lists.
 - `notes/`: the 70 notes of the control readers, a second reader; decisions in `tools/stages/control_notes_decisions_2026-12-31.tsv`.
 - `d3/`: third reading of the 21 places of `pgen` and `allo` and 8 notes that were disputed or doubted.
+
+notes2/ — the second reading of the 275 notes of R27a–R27o (task, four answer files as given); the result: ../control_notes_2_decisions_2026-12-31.tsv

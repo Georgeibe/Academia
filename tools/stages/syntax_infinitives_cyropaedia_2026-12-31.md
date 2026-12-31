@@ -11,8 +11,8 @@ Twentieth work, 1.1.1–8.8.27, complete. **All reading is AI review; no person 
 | 4 | 394 | 62 | 115 | 10 | 212 | 4 | 1 |
 | 5 | 506 | 58 | 179 | 25 | 262 | 4 | 3 |
 | 6 | 311 | 29 | 84 | 18 | 187 | 8 | 3 |
-| 7 | 394 | 31 | 154 | 12 | 196 | 11 | 2 |
-| 8 | 635 | 70 | 259 | 15 | 287 | 13 | 6 |
+| 7 | 394 | 31 | 154 | 11 | 196 | 11 | 2 |
+| 8 | 635 | 70 | 259 | 16 | 287 | 13 | 6 |
 | all | 3718 | 377 | 1379 | 131 | 1885 | 58 | 19 |
 
 Counted from the data and `tools/infinitives.tsv` with `tools/infinitives_sum.py` against c63362db. "Corrected": other words or another governing word (some of them stand at an infinitive that got a second mark). Both readings of the open places stand in `tools/open_readings.tsv`, with some places whose mark is certain and only the words or the case are in doubt.
