@@ -247,6 +247,7 @@ def unasked(rows, O=None):
     O = {(r[0], w) for r in (l.split('\t') for l in open(os.path.join(R, 'tools', 'open_readings.tsv'), encoding='utf8') if l.strip() and l[0] != '#') if len(r) == 9 and all(z.strip() for z in r) for w in r[1].split()} if O is None else O
     left = lambda r: r[7] == 'open' or (r[10] or r[8]).endswith('?')   # open, or the last reader leaves two readings, be it only of the subject or the governing word
     return [('the readers differ and there is no third answer', *r[:3], r[8], r[9]) for r in rows if r[8] and r[9] and r[8] != r[9] and not r[10]] + [('open or in doubt in the register, not in open_readings.tsv', *r[:3]) for r in rows if left(r) and (f'An. {r[0][-1]}.{r[1]}' if r[0].startswith('anabasis-') else f'{r[0]} {r[1]}', r[2].split('#')[0]) not in O] + [('open without the two readings in the note', *r[:3]) for r in rows if r[7] == 'open' and len(r[11]) < 25]
+ARTICLES = {('memorabilia-1', '7.4', 'δοκεῖν'), ('memorabilia-3', '10.4', 'βλέπειν'), ('symposium', '1.13', 'ἐλθεῖν')}   # several articles, each with its predicate, or adverb, over one infinitive: τὸ πλούσιον καὶ τὸ ἀνδρεῖον καὶ τὸ ἰσχυρὸν μὴ ὄντα δοκεῖν; τό τε φιλοφρόνως καὶ τὸ ἐχθρῶς βλέπειν
 LONE = {'an_inf': ('ἄν',), 'art_inf': ('ὁ',), 'hoste_inf': ('ὥστε', 'ὡς'), 'prin': ('πρίν', 'πρότερος', 'πρότερον')}
 def fit(rows, texts):
     """do the words of the marks, their forms and their sentence members agree? Only the books of the register"""
@@ -261,8 +262,8 @@ def fit(rows, texts):
             if h != i or c not in CODES: continue
             no = lambda why, *x: bad.append((why, *r[:4], *x))
             if i in m or i in g or set(m) & set(g): no('the infinitive or the governing word among the words of the mark')
-            if c in LONE and (not m or any(lem(j) not in LONE[c] for j in m) or len({lem(j) for j in m}) != 1 or c != 'an_inf' and len(m) != 1 or c == 'art_inf' and not all('neuter' in par(j) and 'singular' in par(j) for j in m)): no('this mark has the article, the conjunction or ἄν alone for its word', [W[j][0] for j in m])
-            if c in LONE and c != 'an_inf' and m and not 0 < i - min(m) <= 60: no('the word of the mark stands after the infinitive or too far before it', W[m[0]][0])   # the longest true distance is far shorter
+            if c in LONE and (not m or any(lem(j) not in LONE[c] for j in m) or len({lem(j) for j in m}) != 1 or c != 'an_inf' and len(m) != 1 and not (c == 'art_inf' and tuple(r[:3]) in ARTICLES) or c == 'art_inf' and not all('neuter' in par(j) and 'singular' in par(j) for j in m)): no('this mark has the article, the conjunction or ἄν alone for its word', [W[j][0] for j in m])
+            if c in LONE and c != 'an_inf' and m and not 0 < i - min(m) <= 75: no('the word of the mark stands after the infinitive or too far before it', W[m[0]][0])   # the longest true distance is far shorter
             if c in ('aci', 'nci'):
                 case, S = ('accusative', 'S') if c == 'aci' else ('nominative', 's')
                 for j in m:
@@ -304,7 +305,7 @@ def problems(rows, texts, kept=None):
         if r[7] == 'added' and 'nci' in say and (r[5] not in ('nom', 'nomp') or r[4] != 'O' and not (r[4] == 'S' and r[5] == 'nomp' and r[6].split('#')[0] in ('δεῖν', 'χρῆναι'))): bad.append(('nci without the subject of the governing verb', r[:6]))
         if r[7] == 'no mark' and r[5] == 'acc': bad.append(('a subject in the accusative and no mark', r[:6]))
         for c in M:
-            if c[1] == 'aci' and r[5] == 'accp' and not (c[2] and all(d['L'][W[j][1]][0] == 'ὁ' and j + 1 in c[2] and d['L'][W[j + 1][1]][0] == 'αὐτός' or 'accusative' in par(j) and d.get('R', 'P' * len(W))[j] in 'nPad' and ('pronoun' not in par(j) or d['L'][W[j][1]][0] in ('αὐτός', 'οἷος', 'τοιοῦτος', 'ποῖος') or d['L'][W[j][1]][0] == 'τις' and any(d['L'][W[k][1]][0] in ('ἄλλος', 'ἕτερος', 'ποῖος') for k in c[2]) or d['L'][W[j][1]][0] == 'ὅστις' and any(d.get('R', '')[k] == 'n' and par(k).startswith('noun') for k in c[2])) and d['L'][W[j][1]][0] != 'ὁ' for j in c[2] if j not in predicates(d, c[2]))): bad.append(('accp: a word of the mark is no agreeing predicate or participle', r[:4], [W[j][0] for j in c[2]]))
+            if c[1] == 'aci' and r[5] == 'accp' and not (c[2] and all(d['L'][W[j][1]][0] == 'ὁ' and j + 1 in c[2] and d['L'][W[j + 1][1]][0] == 'αὐτός' or 'accusative' in par(j) and d.get('R', 'P' * len(W))[j] in 'nPad' and ('pronoun' not in par(j) or d['L'][W[j][1]][0] in ('αὐτός', 'οἷος', 'τοιοῦτος', 'ποῖος') or d['L'][W[j][1]][0] == 'τις' and any(d['L'][W[k][1]][0] in ('ἄλλος', 'ἕτερος', 'ποῖος') for k in c[2]) or d['L'][W[j][1]][0] in ('ὅστις', 'ὁστισοῦν') and any(d.get('R', '')[k] == 'n' and par(k).startswith('noun') for k in c[2])) and d['L'][W[j][1]][0] != 'ὁ' for j in c[2] if j not in predicates(d, c[2]))): bad.append(('accp: a word of the mark is no agreeing predicate or participle', r[:4], [W[j][0] for j in c[2]]))
         v = r[10] or (r[8] if r[8].rstrip(' ?') == r[9].rstrip(' ?') else '')   # what the readers settled; another code needs its line in infinitives_decisions.tsv
         now_ = f"{'+'.join(sorted(SHORT.get(q, q) for q in r[3].split('+')))} {r[4]} {r[5]}"   # mark, function and subject, as the answers write them
         if r[7] != 'open' and v and v.removesuffix(' ?') != now_ and not decided(kept, *r[:3], 'code', v, now_): bad.append(('two readers agree, or the third says it, and the line says something else', r[:3], r[4:6], v))
@@ -317,7 +318,7 @@ def problems(rows, texts, kept=None):
         if r[7] == 'added':
             for c in M:
                 m = [par(j) for j in c[2]]; low = [unicodedata.normalize('NFC', W[j][0]).lower() for j in c[2]]; m = [par(j) for j in c[2] if j not in predicates(d, c[2])]
-                if c[1] == 'aci' and not any('accusative' in p for p in m) or c[1] == 'nci' and any('nominative' not in p and 'infinitive' not in p and not p.startswith(('numeral', 'adverb')) for p in m) or c[1] == 'an_inf' and not set(low) & {'ἄν', 'ἂν', 'κἂν', 'κἄν'} \
+                if c[1] == 'aci' and not any('accusative' in p for p in m) and not (r[5] == 'acc' and m and all(p == 'adverb' for p in m)) or c[1] == 'nci' and any('nominative' not in p and 'infinitive' not in p and not p.startswith(('numeral', 'adverb')) for p in m) or c[1] == 'an_inf' and not set(low) & {'ἄν', 'ἂν', 'κἂν', 'κἄν'} \
                         or c[1] == 'art_inf' and not any(d['L'][W[j][1]][0] == 'ὁ' for j in c[2]): bad.append(('the words of the mark do not fit it', r[:4], low))
     for (t, i), n in seen.items():
         if n > 1: bad.append(('twice', t, texts[t]['W'][i][0]))

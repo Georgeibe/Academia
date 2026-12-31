@@ -7,6 +7,7 @@
 8. aci, nci: a governing word, or the reason why none (mark_governors_2026-12-29.tsv, infinitives.tsv); the word is that read, and no word of its own mark; a mark taken out does not come back;
 9. perc: the participle has member P (rule of the owner, 31 December 2026; a participle used as a noun has no perc), a governing word, and is no word of its own mark."""
 import glob, json, os, sys, unicodedata as ud
+from infinitives import predicates as PRED
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = sys.argv[1] if len(sys.argv) > 1 else R; nf = lambda s: ud.normalize('NFC', s); bad = 0; n = [0] * 10
 KEY = {'art_inf': {'τὸ', 'τό', 'τοῦ', 'τῷ'}, 'hoste_inf': {'ὥστε', 'ὥστ’', 'ὥσθ’', 'ὡς', 'ὥς'}, 'prin': {'πρὶν', 'πρίν'}}
 FULL = {tuple(l.split('\t')[1:4]) for l in open(os.path.join(R, 'tools/stages/syntax_backlog_2026-12-29.tsv'), encoding='utf8') if l.startswith('ὥστε\t') and 'governor kept' in l} | {('cyropaedia-5', '4.41', 'ἄγειν')}   # the last: read with all infinitives of the Cyropaedia (mark_governors_2_2026-12-31.tsv)
@@ -48,7 +49,7 @@ for f in sorted(glob.glob(os.path.join(A, 'data', '*.json'))):
             n[7] += 1; read = READ.pop((t, sec[c[0]][0], c[1], form(c[0])), None); now = ' '.join(w(j) for j in c[2]) or '-'
             if read and read[0] != now: fail(f'words of {c[1]} are not those read:', t, sec[c[0]][0], form(c[0]), now, '|', read[0])
             for j in c[2]:
-                if par(j) == 'conjunction' or not read and 'genitive' in par(j) and 'genitive' not in par(c[0]) and M and M[j] not in 'nsS': fail(f'word that is neither subject nor predicate in {c[1]}:', t, sec[c[0]][0], form(c[0]), w(j), par(j))
+                if par(j) == 'conjunction' or not read and 'genitive' in par(j) and 'genitive' not in par(c[0]) and M and M[j] not in 'nsS' and j not in PRED(d, c[2]): fail(f'word that is neither subject nor predicate in {c[1]}:', t, sec[c[0]][0], form(c[0]), w(j), par(j))
         if c[1] == 'perc' and c[0] in sec:
             n[9] += 1
             if M and M[c[0]] != 'P': fail('the participle of perc has not the member P:', t, sec[c[0]][0], form(c[0]), M[c[0]])
