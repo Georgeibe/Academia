@@ -845,7 +845,7 @@ symposium	4.53	add	an_inf	διαφθαρῆναι	ἂν	-	εἰ γένοιτο .
 symposium	4.62	add	perc	ἐρῶντα	τοῦτον	ἑώρας	ἑώρας τοῦτον ἐρῶντα (cards read by two AI readers and a third where they differ, 24 December 2026)
 symposium	4.62	add	perc	δεόμενον	ἐκεῖνον	ἑώρας	ἑώρας ἐκεῖνον δεόμενον (cards read by two AI readers and a third where they differ, 24 December 2026)
 symposium	4.64	add	perc	δυνάμενόν	σε#1	ὁρῶν	ὁρῶν σε δυνάμενόν ποιεῖν (cards read by two AI readers and a third where they differ, 24 December 2026)
-symposium	4.64	add	aci	εἶναι#1	σε#1 προαγωγὸν#1	νομίζω	νομίζω (σε) ἀγαθὸν προαγωγὸν εἶναι (cards read by two AI readers and a third where they differ, 24 December 2026)
+symposium	4.64	add	aci	εἶναι#1	σε#1 ἀγαθὸν προαγωγὸν#1	νομίζω	ἀγαθὸν is the attribute of the predicate προαγωγὸν (ταῦτα is the object of ποιεῖν) (two readers, AI, 31 December 2026)
 symposium	4.64	add	nci	δύνασθαι	οὗτος	δοκεῖ	οὗτος δοκεῖ δύνασθαι (cards read by two AI readers and a third where they differ, 24 December 2026)
 symposium	5.3	add	aci	εἶναι	τὸ καλὸν	νομίζεις	the subject with its article and attributes, and the predicate (15, 14); read by two AI readers apart, 29 December 2026
 symposium	5.5	drop	art_inf	εἶναι#1	τὸ#2 τὸ#3	-	only τὸ#3 belongs to εἶναι; τὸ#2 goes with ἐκ πλαγίου (cards read by two AI readers and a third where they differ, 24 December 2026)
@@ -12548,3 +12548,13 @@ theaetetus	171.4	drop	pot_opt	οἴχοιτο			the mark comes back corrected
 theaetetus	171.4	add	pot_opt	οἴχοιτο	ἂν#1 ἂν#2	-	ἄν is repeated with the one optative; the site names both elsewhere (160.4, 178.4, 185.1) (control reader and second reader, 31 December 2026)
 theaetetus	174.4	add	perc	εὐδαιμονιζόμενον	ἕνα συβώτην ποιμένα τινα βουκόλον	ἀκούειν	what he thinks he hears: one of the herdsmen being called happy; the three nouns are in apposition to ἕνα (control reader and second reader, 31 December 2026)
 theaetetus	180.2	add	perc	μαχομένους	τοὺς ἄνδρας	ἑώρακας	what he has seen the men do, outside article and noun (control reader and second reader, 31 December 2026)
+cyropaedia-4	2.21	drop	gen_abs	ηὑρημένων			the mark comes back corrected
+cyropaedia-4	2.21	add	gen_abs	ηὑρημένων	δούλων	-	δούλων (S) is the expressed subject of ηὑρημένων 'as when runaway slaves have been found' (two readers, AI, 31 December 2026)
+gorgias	514.3	add	perc	ᾠκοδομημένα	οἰκοδομήματα πολλὰ#1 καλὰ	ηὑρίσκομεν@514.2	εἰ ηὑρίσκομεν … διδασκάλους … γεγονότας καὶ οἰκοδομήματα … ᾠκοδομημένα: what is found true of the buildings, second member of the same construction (two readers, AI, 31 December 2026)
+memorabilia-4	6.6	add	aci	οἴεσθαι	τινὰς	οἴει#2	τινὰς is the expressed subject of οἴεσθαι after οἴει, as τινας … πείθεσθαι before it (two readers, AI, 31 December 2026)
+memorabilia-4	2.39	add	nci	εἶναι	ἀνδράποδον	νομίσας	verb of thinking with the same subject and a nominative predicate noun ἀνδράποδον (two readers, AI, 31 December 2026)
+oeconomicus	8.13	drop	hoste_inf	παρέχειν			the mark comes back corrected
+oeconomicus	8.13	add	hoste_inf	παρέχειν	ὥστε	δυσλύτως	the delay is the result of being hard to undo (δυσλύτως ἔχει), not of κατενόησα (two readers, AI, 31 December 2026)
+protagoras	321.3	add	obl_opt	εὕροι	ἥντινα	ἀπορίᾳ	indirect deliberative question that hangs on ἀπορίᾳ σχόμενος (= ἀπορῶν) with the historical present κλέπτει, as ἠπόρει ὅτι χρήσαιτο (two readers, AI, 31 December 2026)
+symposium	4.64	drop	aci	εἶναι#3			the mark comes back corrected
+symposium	4.64	add	aci	εἶναι#3	ἀγαθόν σε#2 προαγωγὸν#2	ἔφην	ἀγαθόν is the attribute of the predicate προαγωγὸν (two readers, AI, 31 December 2026)

@@ -1,0 +1,16 @@
+AI review of a Greek reading site (Plato, Xenophon). You are one of two independent readers; do not look at the other's answers, at /tmp/v26 outside your own sheets, or at tools/stages. READ-ONLY for /tmp/phil18 (you may read tools/stages/trial_cards/BRIEF.md and EDITORIAL.md 15, 15a there; the present value of the word in question is hidden on purpose, do not look it up). No git, no web, no agents; no script that judges for you.
+QUESTION: which sentence member has the marked participle «…»[N] that stands with an article after a preposition? Your sheets give the sentence, every word with its member after "/", the marked one without.
+RULE of the owner (31 December 2026): judge by function in the sentence, one place at a time; preposition + article only collects candidates.
+- A participle used as a noun (ἐν τῷ παρόντι, ἐκ τῶν λεγομένων, πρὸς τοὺς παρόντας) takes the function of the whole prepositional group, exactly the letter an ordinary noun in the same group would have beside the same verb:
+  d = circumstance (place, time, source, cause, purpose, manner, topic, accompaniment); 
+  i = governed complement in the genitive or dative (agent with ὑπό, the person or thing a verb or adjective requires with this preposition); 
+  o = governed complement in the accusative (πρὸς τοὺς φεύγοντας λέγει, ἐπὶ τοὺς ἐπιόντας ἰέναι: the site gives o to accusatives of goal, addressee, opponent; a mere circumstance in the accusative d);
+  a = the group (or the participle) qualifies a noun: ὁ περὶ τοῦ ὄντος λόγος; a = also a participle that only describes a noun expressed in the group (ἐν τῷ παρόντι χρόνῳ, ἐκ τῶν λεγομένων λόγων), the noun then carries the function;
+  n = the group is the predicate (εἶναι ἐν τοῖς γιγνομένοις); s, S where the group is the subject (rare).
+- P stays only where the participle really is the verbal centre of a construction of its own: not a noun made by this article (e.g. the article belongs to another word and the participle is circumstantial; an accusative/genitive with participle depending on the preposition as a clause, "after …ing": μετὰ Συρακούσας οἰκισθείσας; a mark-like supplementary participle). Having its own object or adverb (τοὺς τὰ χωρία ἔχοντας) does NOT make it P: with the article it is still a noun.
+Usage of the site for ordinary nouns with article after a preposition (counts): πρός o 171 d 125 a 35; εἰς o 297 d 37 a 23; ἐπί o 196 d 168 a 45 i 10; ὑπό i 133 d 14; ἀπό d 76 i 34 a 18; ἐκ d 143 i 20 a 47; ἐν d 555 a 142 n 24; περί d 179 a 103; διά d 154 a 24; παρά d 112 a 25 o 11; κατά d 130 a 28; μετά, σύν, ὑπέρ, πρό d; ἕνεκα d.
+Coordinated participles under the same article/preposition have the same function; if another word of the group is therefore wrong, say so in EXTRA.
+ANSWER FILE, one line for EVERY number of your sheets, tabs:
+N<TAB>MEMBER<TAB>EXTRA<TAB>GROUND
+MEMBER = P d i o a n s S, or OPEN:x/y when the Greek really allows both (use it honestly, not as an escape). EXTRA = "-" or `FORM letter; FORM letter` for other words of the same group whose shown member would be wrong with your answer. GROUND = one short clause: what the group does (English). Last line: END<TAB>count.
+Final message, at most six lines: counts by letter and the doubtful numbers.
