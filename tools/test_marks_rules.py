@@ -5,10 +5,11 @@
 6. art_inf, hoste_inf, prin: the words are the article, ὥστε (ὡς), πρίν alone, and the infinitive has no aci beside them (its subject is the member S);
 7. aci, nci, acc_abs, perc: a word in the genitive only where a reader found it to be the predicate or the subject itself (mark_words_2026-12-29.tsv, or a member n, s, S), and no conjunction; the marks read there and in mark_words_2_2026-12-29.tsv have the words decided there (the later list holds);
 8. aci, nci: a governing word, or the reason why none (mark_governors_2026-12-29.tsv, infinitives.tsv); the word is that read, and no word of its own mark; a mark taken out does not come back;
-9. perc: the participle has member P (rule of the owner, 31 December 2026; a participle used as a noun has no perc), a governing word, and is no word of its own mark."""
+9. perc: the participle has member P (rule of the owner, 31 December 2026; a participle used as a noun has no perc), a governing word, and is no word of its own mark.
+10. tygx: the supplementary participle has member P (rule of the owner, 1 January 2027); each one that two blind readers found (tools/stages/participles_tygchano_2027-01-01.tsv) stands in a mark with its verb, each one they refused stands in none."""
 import glob, json, os, sys, unicodedata as ud
 from infinitives import predicates as PRED
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = sys.argv[1] if len(sys.argv) > 1 else R; nf = lambda s: ud.normalize('NFC', s); bad = 0; n = [0] * 10
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = sys.argv[1] if len(sys.argv) > 1 else R; nf = lambda s: ud.normalize('NFC', s); bad = 0; n = [0] * 11
 KEY = {'art_inf': {'τὸ', 'τό', 'τοῦ', 'τῷ'}, 'hoste_inf': {'ὥστε', 'ὥστ’', 'ὥσθ’', 'ὡς', 'ὥς'}, 'prin': {'πρὶν', 'πρίν'}}
 FULL = {tuple(l.split('\t')[1:4]) for l in open(os.path.join(R, 'tools/stages/syntax_backlog_2026-12-29.tsv'), encoding='utf8') if l.startswith('ὥστε\t') and 'governor kept' in l} | {('cyropaedia-5', '4.41', 'ἄγειν')}   # the last: read with all infinitives of the Cyropaedia (mark_governors_2_2026-12-31.tsv)
 READ = {tuple(r[:4]): (r[5], r[8]) for f in ('mark_words_2026-12-29.tsv', 'mark_words_2_2026-12-29.tsv', 'mark_words_3_2026-12-29.tsv', 'mark_words_4_2026-12-30.tsv', 'mark_words_5_2026-12-31.tsv', 'mark_words_6_2026-12-31.tsv') for r in (l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools/stages', f), encoding='utf8') if l[0] != '#')}      # the second list holds where both have the mark
@@ -19,6 +20,7 @@ TAB = lambda f: [r for l in open(os.path.join(R, 'tools', f), encoding='utf8') i
 GOV = {tuple(r[:4]): (r[5], r[6]) for r in TAB('stages/mark_governors_2026-12-29.tsv') + TAB('stages/mark_governors_2_2026-12-31.tsv')}      # rule 8: text, section, mark, infinitive -> governing word, decision
 BARE = {tuple(r[:3]) for r in TAB('infinitives.tsv') if r[6] == '-'}                          # the register names none, with its reason there
 COMP = ('aci', 'nci', 'acc_abs', 'perc')
+TYGX = ('τυγχάνω', 'λανθάνω', 'φθάνω', 'διατελέω', 'διαλανθάνω'); TY = {}
 NOT_PHRASE = {('theaetetus', '146.4')}                 # οὐδέν. τί δ’ ὅταν …: two sentences
 HEAR = {'ἀκούω', 'αἰσθάνομαι', 'πυνθάνομαι'}; APART = {('laches', '188.3'), ('alcibiades', '110.2')}     # σοφίας ὄντος ἀνδρός: attribute; ὄντος … ἀποροῦντος: read apart
 def fail(*a):
@@ -55,6 +57,12 @@ for f in sorted(glob.glob(os.path.join(A, 'data', '*.json'))):
             if M and M[c[0]] != 'P': fail('the participle of perc has not the member P:', t, sec[c[0]][0], form(c[0]), M[c[0]])
             if len(c) < 4 or not c[3]: fail('perc without a governing word:', t, sec[c[0]][0], form(c[0]))
             if c[0] in c[2]: fail('the participle is a word of its own mark perc:', t, sec[c[0]][0], form(c[0]))
+        if c[1] == 'tygx' and c[0] in sec:
+            ps_ = [j for j in c[2] if 'participle' in par(j)] if lem(c[0]) in TYGX and c[2] else [c[0]]; n[10] += len(ps_)
+            if not ps_ or any('participle' not in par(j) for j in ps_): fail('tygx without a participle:', t, sec[c[0]][0], form(c[0]))
+            for j in ps_:
+                if M and M[j] != 'P': fail('the participle with τυγχάνω, λανθάνω, φθάνω, διατελέω has not the member P:', t, sec[j][0], form(j), M[j])
+                TY.setdefault((t, c[0] if lem(c[0]) in TYGX and c[2] else (c[3] or [None])[0]), set()).add(j)
         if c[1] in ('aci', 'nci') and c[0] in sec:
             n[8] += 1; k = (t, sec[c[0]][0], c[1], form(c[0])); g = GOV.get(k)
             if k in GONE: fail('a mark that was taken out is there again:', *k)
@@ -72,5 +80,15 @@ for f in sorted(glob.glob(os.path.join(A, 'data', '*.json'))):
             n[5] += 1
             for j in range(i + 1, min(i + 16, len(W))):
                 if 'participle' in par(j) and par(j).split('genitive')[1:] == par(i).split('genitive')[1:] and j not in marks and w(j - 1) in ('καὶ', 'ἢ') and (t, sec[i][0]) not in APART: fail('joined participle without the mark of the first:', t, sec[j][0], w(i), w(j))
+sys.path.insert(0, os.path.join(R, 'tools')); from token_select import one_in; D_ = {}
+for l in open(os.path.join(R, 'tools', 'stages', 'participles_tygchano_2027-01-01.tsv'), encoding='utf8'):
+    r = l.rstrip('\n').split('\t')
+    if l[0] == '#' or r[3] == 'no participle': continue
+    if r[0] not in D_: D_[r[0]] = json.load(open(os.path.join(A, 'data', r[0] + '.json'), encoding='utf8'))
+    d = D_[r[0]]; p_, _, s_ = r[3].partition('@')
+    try: v_, j = one_in(d, r[1], r[2]), one_in(d, s_ or r[1], p_)
+    except ValueError as e: fail('participle read with τυγχάνω …: no such word', *r[:4], e); continue
+    n[10] += 1
+    if (j in TY.get((r[0], v_), ())) != (r[8] == 'yes'): fail('supplementary participle and mark are not as read:', *r[:4], r[8])
 if READ: fail('marks read that are not in the data:', sorted(READ)[:5])
-print(f'rules of marks: {n[1]} marks with ὅ τι, {n[2]} ὥστε under εἰμί, {n[4]} οὐδέν τι, {n[5]} genitives after hearing, {n[6]} art_inf, hoste_inf, prin, {n[7]} aci, nci, acc_abs, perc, {n[8]} aci, nci with their governing word or the reason why none, {n[9]} perc with the participle P; FAIL: {bad}'); sys.exit(bad > 0)
+print(f'rules of marks: {n[1]} marks with ὅ τι, {n[2]} ὥστε under εἰμί, {n[4]} οὐδέν τι, {n[5]} genitives after hearing, {n[6]} art_inf, hoste_inf, prin, {n[7]} aci, nci, acc_abs, perc, {n[8]} aci, nci with their governing word or the reason why none, {n[9]} perc with the participle P, {n[10]} participles with τυγχάνω, λανθάνω, φθάνω, διατελέω; FAIL: {bad}'); sys.exit(bad > 0)

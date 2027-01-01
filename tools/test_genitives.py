@@ -47,4 +47,10 @@ for r in rows('stages/genitives_2026-12-30.tsv'):
         if w == 'inf': continue
         i = at(d, r[2], w); n[1] += 1; want = 'a' if noun else 'i'
         if d['R'][i] != want and not (d['R'][i] == 't' and 'article' in par(d, i)): fail(f'{want} is decided:', *r[1:4], w, d['R'][i])
+for r in [l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools', 'stages', 'genitives_diaphoros_2027-01-01.tsv'), encoding='utf8') if l[0] != '#']:
+    d = data(r[0]); a_, b_ = (dict(x.rsplit('=', 1) for x in y.replace('?', '').split()) if y != '-' else {} for y in r[5:7])
+    for w in a_:
+        i = at(d, r[1], w); m = d['R'][i]; n[1] += 1; both = a_[w] == b_[w] == 'D'      # 5. the genitive of difference with διάφορος is i; its article t, its attribute a; a genitive that both readers kept apart from it is never i for that reason
+        if both and m not in ('t' if 'article' in par(d, i) else 'ia'): fail('genitive of difference with διάφορος:', *r[:3], w, m)
+    if 'D' in a_.values() and not any(d['R'][at(d, r[1], w)] == 'i' for w in a_ if a_[w] == b_[w] == 'D'): fail('no i among the genitives of difference:', *r[:3])
 print(f'{n[0]} genitives of comparison, {n[1]} genitives with ἄξιος, αἴτιος; {bad} faults'); sys.exit(1 if bad or min(n) < 200 else 0)

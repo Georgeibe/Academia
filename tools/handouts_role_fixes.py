@@ -34,6 +34,13 @@ def against(H):
     """a genitive of comparison (the words the site names, GC in the data) has adv here, as it has d there. A relative attracted into the genitive (πολλαπλασίαν ἧς ἔχεις) keeps
     here the role it has in its own clause, obj: rule of the handouts"""
     return [(*p[:4], f'{p[5]} here, genitive of comparison ({p[4]}) on the site') for p in pairs(H) if str(p[7] + 1) in p[6].get('GC', {}) and p[5] != CODE[p[4]] and not (p[5] == 'obj' and p[6]['P'][p[6]['W'][p[7]][2]][0].startswith('relative pronoun'))]
+def tygchano(H):
+    """the participle that the site marks as supplementary with τυγχάνω, λανθάνω, φθάνω, διατελέω (tygx, member P) is ipred here (rule of the owner, 1 January 2027)"""
+    out = []
+    for p in pairs(H):
+        d, i = p[6], p[7]
+        if 'participle' in d['P'][d['W'][i][2]][0] and any(c[1] == 'tygx' and i in [*c[2], c[0]] for c in d.get('C', [])) and p[5] != 'ipred': out.append((*p[:4], f'{p[5]} here, supplementary participle ({p[4]}) on the site'))
+    return out
 def load(d): return {os.path.basename(f)[:-5]: json.load(open(f, encoding='utf8')) for f in sorted(glob.glob(os.path.join(d, '*.json'))) if not f.endswith('index.json')}
 if __name__ == '__main__':
     F = fixes(); src = os.path.join(R, 'handouts_src')
@@ -50,4 +57,4 @@ if __name__ == '__main__':
             p = os.path.join(src, i + '.json'); nl = open(p, encoding='utf8').read().endswith('\n'); open(p, 'w', encoding='utf8').write(json.dumps(H[i], ensure_ascii=False, indent=1) + '\n' * nl)
         print(len(F), 'lines,', n, 'roles changed')
     H = load(os.path.join(R, '..', 'data', 'handouts')) if '--check' in sys.argv else load(src)
-    b = problems(F, H) + against(H); [print(*x) for x in b]; print('wrong:', len(b)); sys.exit(1 if b else 0)
+    b = problems(F, H) + against(H) + tygchano(H); [print(*x) for x in b]; print('wrong:', len(b)); sys.exit(1 if b else 0)

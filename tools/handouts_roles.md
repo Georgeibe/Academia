@@ -33,3 +33,4 @@ A role is not taken over by the table alone: the two systems part where the hand
 `python3 tools/handouts_role_fixes.py --check` compares every word of an example with its place in the text of the site. Corrections of roles are written in `tools/handouts_role_fixes.tsv` with their ground, not into the source by hand.
 A relative attracted into the genitive of comparison (πολλαπλασίαν ἧς σὺ ἔχεις) has d on the card, but keeps the role of its own clause here: obj.
 The second member of a comparison with ἤ has the function of its counterpart (πείσομαι μᾶλλον τῷ θεῷ ἢ ὑμῖν: ὑμῖν iobj).
+The supplementary participle with τυγχάνω, λανθάνω, φθάνω, διατελέω is P on the card and ipred here, its predicate noun n and pnom (τυγχάνει ἄξιος ὤν; the owner, 1 January 2027); `handouts_role_fixes.py --check` compares them.
