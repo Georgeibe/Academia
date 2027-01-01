@@ -3645,11 +3645,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 11976
    },
-   "commit": "8bf8763d",
+   "commit": "13273edd",
    "data": {
-    "alcibiades.json": "35ea13cfc8f6"
+    "alcibiades.json": "dcc81a5012c2"
    },
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "evidence": "tools/stages/evidence/alcibiades/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3668,7 +3668,7 @@
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "b62fd03d39db",
     "tools/prep_case_fixes.tsv": "d6ba13b068d5",
-    "tools/role_fixes.tsv": "d746a5a6549b",
+    "tools/role_fixes.tsv": "91581bde0152",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -4689,8 +4689,8 @@
      "106.1": "44cb6cfbb846",
      "106.2": "5b59dd076540",
      "106.3": "797bb36df1f1",
-     "106.4": "88a16ab02abe",
-     "106.5": "cac2b10db1ea",
+     "106.4": "efeb7ac304f1",
+     "106.5": "d0d024962833",
      "107.1": "a17ba35d3313",
      "107.2": "e386f295e13c",
      "107.3": "ba988f1ddecb",
@@ -4703,7 +4703,7 @@
      "108.5": "ea10e7c41f72",
      "109.1": "d61ef87aa0e9",
      "109.2": "4b994be97e76",
-     "109.3": "3cfa553c4a92",
+     "109.3": "a38f49a0586f",
      "109.4": "7bb90ffc148b",
      "109.5": "336ab40a8ed4",
      "110.1": "fa37e7409292",
@@ -4725,7 +4725,7 @@
      "113.2": "30ccaed8b042",
      "113.3": "9a5da92ae8a3",
      "113.4": "7748e385c256",
-     "113.5": "885b6d021eed",
+     "113.5": "ed99bde0cfba",
      "114.1": "8810ea376aae",
      "114.2": "724e653285f4",
      "114.3": "e8cc8ae6e9c7",
@@ -4767,7 +4767,7 @@
      "121.4": "2df72bd1959c",
      "121.5": "1c0a21647162",
      "122.1": "9bdc12629798",
-     "122.2": "60d5c5311844",
+     "122.2": "ccfe179c8e69",
      "122.3": "69e71c073d4c",
      "122.4": "4ff4783a6aa4",
      "122.5": "a08be9d213e2",
@@ -4822,8 +4822,8 @@
      "132.4": "269c3d972481",
      "132.5": "e6a1a0a941da",
      "133.1": "f9ca842745e8",
-     "133.2": "93c693435e1b",
-     "133.3": "ac4e3dcdfa36",
+     "133.2": "6e2d61aef782",
+     "133.3": "1ecda0d1d02c",
      "133.4": "bcfbca9dbe33",
      "133.5": "593e541f66ef",
      "134.1": "30e14387de8f",
@@ -4865,7 +4865,7 @@
      "108.5": "f26f612841ff",
      "109.1": "b30c6cadbcfd",
      "109.3": "91427b2e739b",
-     "109.4": "02f6fc1dc48f",
+     "109.4": "191d7846ce13",
      "109.5": "bf2a97d13ab7",
      "110.2": "8382c75f6736",
      "110.4": "e4e645d35c01",
@@ -6297,21 +6297,21 @@
    "checked": {
     "grammar": 162
    },
-   "commit": "accd0c74",
+   "commit": "13273edd",
    "counts": {
-    "accepted": 274,
+    "accepted": 281,
     "fixed": 11,
-    "found": 285,
+    "found": 292,
     "unresolved": 0
    },
    "data": {
-    "alcibiades.json": "35ea13cfc8f6"
+    "alcibiades.json": "dcc81a5012c2"
    },
-   "date": "2026-12-31",
-   "decisions_sha": "d8e04b317e08",
+   "date": "2027-01-01",
+   "decisions_sha": "c9eb193f6e6d",
    "evidence": "tools/stages/evidence/alcibiades/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "b00299362b98",
+   "items_sha": "234a03876308",
    "mode": "delta",
    "producers": [
     {
@@ -6331,7 +6331,7 @@
       "alcibiades": {
        "checked": 162,
        "cmd": "python3 tools/detect_grammar.py alcibiades",
-       "date": "2026-12-31",
+       "date": "2027-01-01",
        "exit": 0,
        "expected": 162,
        "key": null,
@@ -6346,12 +6346,12 @@
        "sha": "4df2c540489e"
       }
      },
-     "run_id": "01ef0e26b16d",
+     "run_id": "270a3b0df2ee",
      "sources": {}
     }
    ],
-   "receipt_sha": "ceb1c0b8c68d",
-   "reports_confirmed": "2026-12-31T17:37:27",
+   "receipt_sha": "e9fa591e0fc2",
+   "reports_confirmed": "2027-01-01T14:55:09",
    "rules": {
     "tools/token_fixes.tsv": "a57479a62582"
    },
@@ -6536,8 +6536,8 @@
      "106.1": "44cb6cfbb846",
      "106.2": "5b59dd076540",
      "106.3": "797bb36df1f1",
-     "106.4": "88a16ab02abe",
-     "106.5": "cac2b10db1ea",
+     "106.4": "efeb7ac304f1",
+     "106.5": "d0d024962833",
      "107.1": "a17ba35d3313",
      "107.2": "e386f295e13c",
      "107.3": "ba988f1ddecb",
@@ -6550,7 +6550,7 @@
      "108.5": "ea10e7c41f72",
      "109.1": "d61ef87aa0e9",
      "109.2": "4b994be97e76",
-     "109.3": "3cfa553c4a92",
+     "109.3": "a38f49a0586f",
      "109.4": "7bb90ffc148b",
      "109.5": "336ab40a8ed4",
      "110.1": "fa37e7409292",
@@ -6572,7 +6572,7 @@
      "113.2": "30ccaed8b042",
      "113.3": "9a5da92ae8a3",
      "113.4": "7748e385c256",
-     "113.5": "885b6d021eed",
+     "113.5": "ed99bde0cfba",
      "114.1": "8810ea376aae",
      "114.2": "724e653285f4",
      "114.3": "e8cc8ae6e9c7",
@@ -6614,7 +6614,7 @@
      "121.4": "2df72bd1959c",
      "121.5": "1c0a21647162",
      "122.1": "9bdc12629798",
-     "122.2": "60d5c5311844",
+     "122.2": "ccfe179c8e69",
      "122.3": "69e71c073d4c",
      "122.4": "4ff4783a6aa4",
      "122.5": "a08be9d213e2",
@@ -6669,8 +6669,8 @@
      "132.4": "269c3d972481",
      "132.5": "e6a1a0a941da",
      "133.1": "f9ca842745e8",
-     "133.2": "93c693435e1b",
-     "133.3": "ac4e3dcdfa36",
+     "133.2": "6e2d61aef782",
+     "133.3": "1ecda0d1d02c",
      "133.4": "bcfbca9dbe33",
      "133.5": "593e541f66ef",
      "134.1": "30e14387de8f",

@@ -3223,11 +3223,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 10292
    },
-   "commit": "8bf8763d",
+   "commit": "13273edd",
    "data": {
-    "apology.json": "5034103fd659"
+    "apology.json": "3df4051fd89c"
    },
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "evidence": "tools/stages/evidence/apology/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -3241,12 +3241,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "5977ab821f0c",
+   "log_sha": "4f0712886ef1",
    "rules": {
     "tools/alt_context.tsv": "0edcaea3aaf9",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "ee45bd5eae25",
-    "tools/role_fixes.tsv": "233828f9122a",
+    "tools/role_fixes.tsv": "c8d5450b3073",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -4203,7 +4203,7 @@
      "18.1": "0c53c59aa9b0",
      "18.2": "0c6a048c9b8a",
      "18.3": "8737a06559b9",
-     "18.4": "8cb9e5aed242",
+     "18.4": "90fb55d0a67b",
      "18.5": "6e02ee453c75",
      "19.1": "ecf362393d2b",
      "19.2": "e2e53c58f9ff",
@@ -4255,8 +4255,8 @@
      "28.3": "ec2469b61cd2",
      "28.4": "e6d128ba08ba",
      "28.5": "8508c7625494",
-     "29.1": "607dac4fec12",
-     "29.2": "95a928723a43",
+     "29.1": "96b4efda9758",
+     "29.2": "22ec45301540",
      "29.3": "ff9556c484db",
      "29.4": "399e7e704853",
      "29.5": "81a5d6976b81",
@@ -4265,13 +4265,13 @@
      "30.3": "f4de0e773e65",
      "30.4": "c548b98d3c2e",
      "30.5": "da5cebdf881e",
-     "31.1": "26676342a677",
+     "31.1": "43c5b1dd8fe8",
      "31.2": "ef1584986da6",
      "31.3": "dc34b5683797",
      "31.4": "361260bbb9e0",
      "31.5": "955aa93b0ab1",
      "32.1": "9e6d77d57523",
-     "32.2": "86a9bd3c2c58",
+     "32.2": "9a01fe0db3a2",
      "32.3": "65d6c3d1e120",
      "32.4": "f3737de5252a",
      "32.5": "14d97fcabb02",
@@ -5822,21 +5822,21 @@
    "checked": {
     "grammar": 125
    },
-   "commit": "accd0c74",
+   "commit": "13273edd",
    "counts": {
-    "accepted": 229,
+    "accepted": 234,
     "fixed": 21,
-    "found": 250,
+    "found": 255,
     "unresolved": 0
    },
    "data": {
-    "apology.json": "5034103fd659"
+    "apology.json": "3df4051fd89c"
    },
-   "date": "2026-12-31",
-   "decisions_sha": "9c5df351f949",
+   "date": "2027-01-01",
+   "decisions_sha": "3f3c2dac2649",
    "evidence": "tools/stages/evidence/apology/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "fcfb46b5dcad",
+   "items_sha": "d9d6f87b589f",
    "mode": "delta",
    "producers": [
     {
@@ -5856,7 +5856,7 @@
       "apology": {
        "checked": 125,
        "cmd": "python3 tools/detect_grammar.py apology",
-       "date": "2026-12-31",
+       "date": "2027-01-01",
        "exit": 0,
        "expected": 125,
        "key": null,
@@ -5871,12 +5871,12 @@
        "sha": "6f5f51bba1d1"
       }
      },
-     "run_id": "03ea0e2aab58",
+     "run_id": "f99d3c074032",
      "sources": {}
     }
    ],
-   "receipt_sha": "fde3fd7de82d",
-   "reports_confirmed": "2026-12-31T17:37:29",
+   "receipt_sha": "0c59174cecd5",
+   "reports_confirmed": "2027-01-01T14:55:10",
    "rules": {
     "tools/token_fixes.tsv": "e4f14fa664aa"
    },
@@ -6016,7 +6016,7 @@
      "18.1": "0c53c59aa9b0",
      "18.2": "0c6a048c9b8a",
      "18.3": "8737a06559b9",
-     "18.4": "8cb9e5aed242",
+     "18.4": "90fb55d0a67b",
      "18.5": "6e02ee453c75",
      "19.1": "ecf362393d2b",
      "19.2": "e2e53c58f9ff",
@@ -6068,8 +6068,8 @@
      "28.3": "ec2469b61cd2",
      "28.4": "e6d128ba08ba",
      "28.5": "8508c7625494",
-     "29.1": "607dac4fec12",
-     "29.2": "95a928723a43",
+     "29.1": "96b4efda9758",
+     "29.2": "22ec45301540",
      "29.3": "ff9556c484db",
      "29.4": "399e7e704853",
      "29.5": "81a5d6976b81",
@@ -6078,13 +6078,13 @@
      "30.3": "f4de0e773e65",
      "30.4": "c548b98d3c2e",
      "30.5": "da5cebdf881e",
-     "31.1": "26676342a677",
+     "31.1": "43c5b1dd8fe8",
      "31.2": "ef1584986da6",
      "31.3": "dc34b5683797",
      "31.4": "361260bbb9e0",
      "31.5": "955aa93b0ab1",
      "32.1": "9e6d77d57523",
-     "32.2": "86a9bd3c2c58",
+     "32.2": "9a01fe0db3a2",
      "32.3": "65d6c3d1e120",
      "32.4": "f3737de5252a",
      "32.5": "14d97fcabb02",

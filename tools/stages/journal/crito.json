@@ -2089,11 +2089,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 4982
    },
-   "commit": "8bf8763d",
+   "commit": "13273edd",
    "data": {
-    "crito.json": "0e7ec8523bc1"
+    "crito.json": "12d27a0f9a1c"
    },
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "evidence": "tools/stages/evidence/crito/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -2107,12 +2107,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "9d4bad7c7376",
+   "log_sha": "9dcd7292b455",
    "rules": {
     "tools/alt_context.tsv": "c84e023d9296",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "d5b27ea6d1e9",
-    "tools/role_fixes.tsv": "0dc975b6ee5f",
+    "tools/role_fixes.tsv": "933786fc278e",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -2689,7 +2689,7 @@
      "46.4": "620008209af5",
      "46.5": "9038866fca0f",
      "47.1": "7add12eae33d",
-     "47.2": "2e2d3741852d",
+     "47.2": "f3e7b64bb38c",
      "47.3": "7b63af3a336c",
      "47.4": "860b27905270",
      "47.5": "ba74b48b5457",
@@ -2699,7 +2699,7 @@
      "48.4": "fdc048684fb5",
      "48.5": "5a55c8b86127",
      "49.1": "6a7a52e5f6c4",
-     "49.2": "a7798ebab8b9",
+     "49.2": "f679154563f9",
      "49.3": "55f0cd683e76",
      "49.4": "5969614bcefa",
      "49.5": "54a4d8d8f749",
@@ -2707,13 +2707,13 @@
      "50.2": "86f60335bd71",
      "50.3": "a81c1da7e886",
      "50.4": "e5aa2da715ca",
-     "50.5": "90b802044d46",
+     "50.5": "e8f0980d469b",
      "51.1": "267208c5f624",
      "51.2": "f2837db22d34",
      "51.3": "90e1abb85bca",
      "51.4": "5ef3e6741499",
      "51.5": "c18d87d60213",
-     "52.1": "57dea06c187f",
+     "52.1": "41cd760c877e",
      "52.2": "80181c97a682",
      "52.3": "b6dbff9d67c7",
      "52.4": "460919ef5768",
@@ -3642,7 +3642,7 @@
    "checked": {
     "grammar": 59
    },
-   "commit": "accd0c74",
+   "commit": "13273edd",
    "counts": {
     "accepted": 2,
     "fixed": 0,
@@ -3650,9 +3650,9 @@
     "unresolved": 0
    },
    "data": {
-    "crito.json": "0e7ec8523bc1"
+    "crito.json": "12d27a0f9a1c"
    },
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "decisions_sha": "b793b88f4394",
    "evidence": "tools/stages/evidence/crito/A12.decisions.tsv",
    "imports": {},
@@ -3676,7 +3676,7 @@
       "crito": {
        "checked": 59,
        "cmd": "python3 tools/detect_grammar.py crito",
-       "date": "2026-12-31",
+       "date": "2027-01-01",
        "exit": 0,
        "expected": 59,
        "key": null,
@@ -3691,12 +3691,12 @@
        "sha": "dcd813cac264"
       }
      },
-     "run_id": "033b9713a69a",
+     "run_id": "ca66bdf18f44",
      "sources": {}
     }
    ],
-   "receipt_sha": "c584414ab928",
-   "reports_confirmed": "2026-12-31T17:37:30",
+   "receipt_sha": "c811151ac76f",
+   "reports_confirmed": "2027-01-01T14:55:12",
    "rules": {
     "tools/token_fixes.tsv": "2b11a002884a"
    },
@@ -3783,7 +3783,7 @@
      "46.4": "620008209af5",
      "46.5": "9038866fca0f",
      "47.1": "7add12eae33d",
-     "47.2": "2e2d3741852d",
+     "47.2": "f3e7b64bb38c",
      "47.3": "7b63af3a336c",
      "47.4": "860b27905270",
      "47.5": "ba74b48b5457",
@@ -3793,7 +3793,7 @@
      "48.4": "fdc048684fb5",
      "48.5": "5a55c8b86127",
      "49.1": "6a7a52e5f6c4",
-     "49.2": "a7798ebab8b9",
+     "49.2": "f679154563f9",
      "49.3": "55f0cd683e76",
      "49.4": "5969614bcefa",
      "49.5": "54a4d8d8f749",
@@ -3801,13 +3801,13 @@
      "50.2": "86f60335bd71",
      "50.3": "a81c1da7e886",
      "50.4": "e5aa2da715ca",
-     "50.5": "90b802044d46",
+     "50.5": "e8f0980d469b",
      "51.1": "267208c5f624",
      "51.2": "f2837db22d34",
      "51.3": "90e1abb85bca",
      "51.4": "5ef3e6741499",
      "51.5": "c18d87d60213",
-     "52.1": "57dea06c187f",
+     "52.1": "41cd760c877e",
      "52.2": "80181c97a682",
      "52.3": "b6dbff9d67c7",
      "52.4": "460919ef5768",

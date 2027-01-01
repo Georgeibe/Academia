@@ -4134,11 +4134,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 11181
    },
-   "commit": "8bf8763d",
+   "commit": "13273edd",
    "data": {
-    "symposium.json": "7cf60d8c62c6"
+    "symposium.json": "dd2c7476bdb6"
    },
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "evidence": "tools/stages/evidence/symposium/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -4152,12 +4152,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "78e1c77cbed7",
+   "log_sha": "8118f0ab4d57",
    "rules": {
     "tools/alt_context.tsv": "da18a4043818",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "c2e1e2ee5ce5",
-    "tools/role_fixes.tsv": "1c3c47152037",
+    "tools/role_fixes.tsv": "1cad43911199",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -5274,7 +5274,7 @@
      "1.14": "234777fcfe4e",
      "1.15": "945844c0526a",
      "1.16": "a77b64a310f6",
-     "1.2": "d3d50a51616b",
+     "1.2": "12f974c64462",
      "1.3": "093578edf7c2",
      "1.4": "063aef57def8",
      "1.5": "3abc2d29c79d",
@@ -5302,13 +5302,13 @@
      "2.25": "18f0b3515e7d",
      "2.26": "81bba03d8940",
      "2.27": "8ff3c08eab59",
-     "2.3": "837c1f582f7f",
+     "2.3": "ccd3384c4073",
      "2.4": "abd74b3ce509",
      "2.5": "b2e2f2eebe62",
      "2.6": "393211817e22",
      "2.7": "e008bd500bd2",
      "2.8": "969ca97e3a9c",
-     "2.9": "6dbf4a32a386",
+     "2.9": "3536ee46e8dc",
      "3.1": "a6c8f52eba24",
      "3.10": "e9b7aee8a0e0",
      "3.11": "1e736e6adba0",
@@ -5333,7 +5333,7 @@
      "4.16": "83f58a69b397",
      "4.17": "4e9550832191",
      "4.18": "776e0a7a9593",
-     "4.19": "8eee17e1e6e7",
+     "4.19": "b61b6813fecd",
      "4.2": "37b54fd078de",
      "4.20": "911a5c8b0762",
      "4.21": "b97647b93d1a",
@@ -7530,21 +7530,21 @@
    "checked": {
     "grammar": 196
    },
-   "commit": "8bf8763d",
+   "commit": "13273edd",
    "counts": {
-    "accepted": 303,
+    "accepted": 307,
     "fixed": 23,
-    "found": 326,
+    "found": 330,
     "unresolved": 0
    },
    "data": {
-    "symposium.json": "7cf60d8c62c6"
+    "symposium.json": "dd2c7476bdb6"
    },
-   "date": "2026-12-31",
-   "decisions_sha": "dc5fc72a5075",
+   "date": "2027-01-01",
+   "decisions_sha": "44eee04843f9",
    "evidence": "tools/stages/evidence/symposium/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "e5fdcf395292",
+   "items_sha": "b1bf3b12f69f",
    "mode": "delta",
    "producers": [
     {
@@ -7564,7 +7564,7 @@
       "symposium": {
        "checked": 196,
        "cmd": "python3 tools/detect_grammar.py symposium",
-       "date": "2026-12-31",
+       "date": "2027-01-01",
        "exit": 0,
        "expected": 196,
        "key": null,
@@ -7579,12 +7579,12 @@
        "sha": "339d84118a13"
       }
      },
-     "run_id": "3e96910fb03a",
+     "run_id": "b5d83f0dd02f",
      "sources": {}
     }
    ],
-   "receipt_sha": "e663f72a759d",
-   "reports_confirmed": "2026-12-31T20:11:01",
+   "receipt_sha": "f94844000ef4",
+   "reports_confirmed": "2027-01-01T14:55:25",
    "rules": {
     "tools/token_fixes.tsv": "8eca1502fdd0"
    },
@@ -7796,7 +7796,7 @@
      "1.14": "234777fcfe4e",
      "1.15": "945844c0526a",
      "1.16": "a77b64a310f6",
-     "1.2": "d3d50a51616b",
+     "1.2": "12f974c64462",
      "1.3": "093578edf7c2",
      "1.4": "063aef57def8",
      "1.5": "3abc2d29c79d",
@@ -7824,13 +7824,13 @@
      "2.25": "18f0b3515e7d",
      "2.26": "81bba03d8940",
      "2.27": "8ff3c08eab59",
-     "2.3": "837c1f582f7f",
+     "2.3": "ccd3384c4073",
      "2.4": "abd74b3ce509",
      "2.5": "b2e2f2eebe62",
      "2.6": "393211817e22",
      "2.7": "e008bd500bd2",
      "2.8": "969ca97e3a9c",
-     "2.9": "6dbf4a32a386",
+     "2.9": "3536ee46e8dc",
      "3.1": "a6c8f52eba24",
      "3.10": "e9b7aee8a0e0",
      "3.11": "1e736e6adba0",
@@ -7855,7 +7855,7 @@
      "4.16": "83f58a69b397",
      "4.17": "4e9550832191",
      "4.18": "776e0a7a9593",
-     "4.19": "8eee17e1e6e7",
+     "4.19": "b61b6813fecd",
      "4.2": "37b54fd078de",
      "4.20": "911a5c8b0762",
      "4.21": "b97647b93d1a",

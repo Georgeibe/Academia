@@ -135,9 +135,9 @@ RF = rf.fixes()
 for x in rf.problems(RF, H) + rf.against(H) + rf.tygchano(H): F(' '.join(map(str, x)))
 # the check itself: a role put back, a word that is not there and a genitive of comparison as object must each be found
 f0 = next(f for f in RF if f[6].startswith('genitive of comparison') and f[0] == 'gen_comp'); e0 = H[f0[0]]['examples'][int(f0[1]) - 1]; k0 = int(f0[2]) - 1; r0 = e0['r'][k0]; e0['r'][k0] = 'iobj'
-s0 = H['gen_part']; k0 = rf.words(s0['examples'][7]['g']).index('ὄν'); r0 = s0['examples'][7]['r'][k0]; s0['examples'][7]['r'][k0] = 'pnom'      # a supplementary participle coded pnom must be noticed (1 January 2027)
-if r0 != 'ipred' or not any('ὄν' in x for x in rf.tygchano({'gen_part': s0})): F('a participle with τυγχάνω coded pnom passes')
-s0['examples'][7]['r'][k0] = r0
+s0 = H['gen_part']; k1 = rf.words(s0['examples'][7]['g']).index('ὄν'); r1 = s0['examples'][7]['r'][k1]; s0['examples'][7]['r'][k1] = 'pnom'      # a supplementary participle coded pnom must be noticed (1 January 2027)
+if r1 != 'ipred' or not any('ὄν' in x for x in rf.tygchano({'gen_part': s0})): F('a participle with τυγχάνω coded pnom passes')
+s0['examples'][7]['r'][k1] = r1
 if not rf.problems(RF, H) or not rf.against({f0[0]: H[f0[0]]}): F('a genitive of comparison coded iobj passes')
 e0['r'][k0] = r0
 if not rf.problems([[*f0[:3], 'οὐδέν', *f0[4:]]], H): F('a correction of another word passes')

@@ -2130,11 +2130,11 @@
     "python3 tools/test_data.py": "whole corpus",
     "syntax": 4535
    },
-   "commit": "8bf8763d",
+   "commit": "13273edd",
    "data": {
-    "ion.json": "5c94b3ae2312"
+    "ion.json": "56f9fbda3d3b"
    },
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "evidence": "tools/stages/evidence/ion/A10.log",
    "exits": {
     "python3 tools/test_alt_forms.py": 0,
@@ -2148,12 +2148,12 @@
     "tools/test_alt_forms.py": "051ec11b8c0d",
     "tools/token_select.py": "a7fb40c01558"
    },
-   "log_sha": "e9dc82d40831",
+   "log_sha": "9ff99c07333c",
    "rules": {
     "tools/alt_context.tsv": "e3b0c44298fc",
     "tools/hortative.tsv": "e3b0c44298fc",
     "tools/prep_case_fixes.tsv": "9a9a52de16d3",
-    "tools/role_fixes.tsv": "ab6e68d6d72a",
+    "tools/role_fixes.tsv": "124f45c3a10a",
     "tools/syntax_review.tsv": "e3b0c44298fc"
    },
    "snapshot": {
@@ -2686,7 +2686,7 @@
      "536.2": "d87e41bd57a1",
      "536.3": "bd0410a73fef",
      "536.4": "8a50154b55da",
-     "536.5": "156a1e5ef9e7",
+     "536.5": "ee9dfad726c1",
      "537.1": "599974b72bcf",
      "537.2": "c1d91dd9df6e",
      "537.3": "bab884524dd0",
@@ -2707,7 +2707,7 @@
      "540.3": "2d3e3f6adc75",
      "540.4": "11b6d3dd9b5a",
      "540.5": "6bba8c908b7e",
-     "541.1": "c0d8cc0ba395",
+     "541.1": "d355d9a02887",
      "541.2": "899c53bd9860",
      "541.3": "90885f2bd9cf",
      "541.4": "9c93cea6fdef",
@@ -3581,21 +3581,21 @@
    "checked": {
     "grammar": 61
    },
-   "commit": "accd0c74",
+   "commit": "13273edd",
    "counts": {
-    "accepted": 106,
+    "accepted": 108,
     "fixed": 9,
-    "found": 115,
+    "found": 117,
     "unresolved": 0
    },
    "data": {
-    "ion.json": "5c94b3ae2312"
+    "ion.json": "56f9fbda3d3b"
    },
-   "date": "2026-12-31",
-   "decisions_sha": "ee83e3651712",
+   "date": "2027-01-01",
+   "decisions_sha": "35f6f1cb8139",
    "evidence": "tools/stages/evidence/ion/A12.decisions.tsv",
    "imports": {},
-   "items_sha": "830d713ae1c6",
+   "items_sha": "9f603e13f3ab",
    "mode": "delta",
    "producers": [
     {
@@ -3615,7 +3615,7 @@
       "ion": {
        "checked": 61,
        "cmd": "python3 tools/detect_grammar.py ion",
-       "date": "2026-12-31",
+       "date": "2027-01-01",
        "exit": 0,
        "expected": 61,
        "key": null,
@@ -3630,12 +3630,12 @@
        "sha": "86b14de334d3"
       }
      },
-     "run_id": "d659bdbe7109",
+     "run_id": "757a45efbcf7",
      "sources": {}
     }
    ],
-   "receipt_sha": "4867accbfaa3",
-   "reports_confirmed": "2026-12-31T17:37:34",
+   "receipt_sha": "353d8cfa48bb",
+   "reports_confirmed": "2027-01-01T14:55:16",
    "rules": {
     "tools/token_fixes.tsv": "3b1accf6ec4a"
    },
@@ -3737,7 +3737,7 @@
      "536.2": "d87e41bd57a1",
      "536.3": "bd0410a73fef",
      "536.4": "8a50154b55da",
-     "536.5": "156a1e5ef9e7",
+     "536.5": "ee9dfad726c1",
      "537.1": "599974b72bcf",
      "537.2": "c1d91dd9df6e",
      "537.3": "bab884524dd0",
@@ -3758,7 +3758,7 @@
      "540.3": "2d3e3f6adc75",
      "540.4": "11b6d3dd9b5a",
      "540.5": "6bba8c908b7e",
-     "541.1": "c0d8cc0ba395",
+     "541.1": "d355d9a02887",
      "541.2": "899c53bd9860",
      "541.3": "90885f2bd9cf",
      "541.4": "9c93cea6fdef",
